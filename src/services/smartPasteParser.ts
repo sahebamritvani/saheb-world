@@ -308,6 +308,9 @@ function parseBlockTags(blockText: string): ParsedBlockData {
     }
 
     if (!currentKey && trimmed) {
+      if (trimmed.startsWith('#') || trimmed.startsWith('//')) {
+        continue;
+      }
       currentKey = 'RAW_BODY';
     }
     buffer.push(line);
@@ -315,6 +318,46 @@ function parseBlockTags(blockText: string): ParsedBlockData {
   flush();
 
   return { fields, orderedTurns, rawBlock: blockText };
+}
+
+export function splitSmartPasteRawBlocks(rawText: string): string[] {
+  const cleaned = (rawText || '').trim();
+  if (!cleaned) return [];
+
+  const majorChunks = cleaned
+    .split(/^\s*(?:===NEXT===|---NEXT---)\s*$/im)
+    .map((b) => b.trim())
+    .filter(Boolean);
+
+  const finalBlocks: string[] = [];
+
+  for (const chunk of majorChunks) {
+    const subBlocks = chunk
+      .split(/(?:^|\r?\n)(?=\s*\[(?:SLOT|TARGET_SLOT)\s*:)/i)
+      .map((s) => s.trim())
+      .filter((s) => {
+        if (!s) return false;
+        const nonComment = s
+          .split(/\r?\n/)
+          .map((l) => l.trim())
+          .filter((l) => l && !l.startsWith('#') && !l.startsWith('//'));
+        return nonComment.length > 0;
+      });
+
+    if (subBlocks.length > 0) {
+      finalBlocks.push(...subBlocks);
+    } else {
+      const nonComment = chunk
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter((l) => l && !l.startsWith('#') && !l.startsWith('//'));
+      if (nonComment.length > 0) {
+        finalBlocks.push(chunk);
+      }
+    }
+  }
+
+  return finalBlocks;
 }
 
 export function inspectSmartPasteSlotMismatches(
@@ -336,10 +379,7 @@ export function inspectSmartPasteSlotMismatches(
     };
   }
 
-  const rawBlocks = cleaned
-    .split(/^\s*(?:===NEXT===|---NEXT---)\s*$/im)
-    .map((b) => b.trim())
-    .filter(Boolean);
+  const rawBlocks = splitSmartPasteRawBlocks(cleaned);
 
   const mismatchMap = new Map<AdminGranthSlotId, { slotNumber: number; slotId: AdminGranthSlotId; label: string }>();
 
@@ -1617,10 +1657,7 @@ export async function executeSmartMultiSlotPaste(
     };
   }
 
-  const rawBlocks = cleaned
-    .split(/^\s*(?:===NEXT===|---NEXT---)\s*$/im)
-    .map((b) => b.trim())
-    .filter(Boolean);
+  const rawBlocks = splitSmartPasteRawBlocks(cleaned);
 
   if (rawBlocks.length === 0) {
     return {
@@ -1765,7 +1802,9 @@ export async function executeSmartMultiSlotPaste(
         const existingIdx = merged.findIndex((it) => {
           const itCh = Number(it.chapterNum || it.chapterNumber || 1);
           const itOrd = Number(it.order || it.shabadNumber || it.ang || 1);
-          return itCh === chNum && itOrd === shabNum;
+          if (itCh === chNum && itOrd === shabNum) return true;
+          if (built.ang && Number(it.ang) === Number(built.ang)) return true;
+          return false;
         });
 
         if (existingIdx >= 0) {
@@ -1860,7 +1899,44 @@ export async function executeSmartMultiSlotPaste(
 
       const existingIdx = nextItems.findIndex((it) => {
         if (builtObj!.id && it.id && String(it.id) === String(builtObj!.id)) return true;
-        if (tType === 'nitnem' && builtObj!.compositeKey && it.compositeKey === builtObj!.compositeKey) return true;
+        if (tType === 'nitnem') {
+          if (builtObj!.compositeKey && it.compositeKey === builtObj!.compositeKey) return true;
+          const bCh = Number(builtObj!.chapterNumber ?? builtObj!.chapter ?? 0);
+          const iCh = Number(it.chapterNumber ?? it.chapter ?? 0);
+          const bOrd = Number(builtObj!.order ?? builtObj!.orderNumber ?? 0);
+          const iOrd = Number(it.order ?? it.orderNumber ?? 0);
+          if (bCh === iCh && bOrd > 0 && bOrd === iOrd) return true;
+        }
+        if (tType === 'granth_5step' || tType === 'general_vani') {
+          const bCh = Number(builtObj!.chapterNumber ?? builtObj!.chapter ?? 1);
+          const iCh = Number(it.chapterNumber ?? it.chapter ?? 1);
+          const bOrd = Number(builtObj!.order ?? builtObj!.orderNumber ?? 0);
+          const iOrd = Number(it.order ?? it.orderNumber ?? 0);
+          if (bCh === iCh && bOrd > 0 && bOrd === iOrd) return true;
+          const bTitleHi = typeof builtObj!.title === 'object' ? (builtObj!.title as any)?.hi : String(builtObj!.title || '');
+          const iTitleHi = typeof it.title === 'object' ? (it.title as any)?.hi : String(it.title || '');
+          if (bTitleHi && iTitleHi && bTitleHi.trim() === iTitleHi.trim()) return true;
+        }
+        if (tType === 'kabir_sagar_dialogue') {
+          const bSec = String(builtObj!.sectionId || '').trim();
+          const iSec = String(it.sectionId || '').trim();
+          const bOrd = Number(builtObj!.order ?? builtObj!.orderNumber ?? 0);
+          const iOrd = Number(it.order ?? it.orderNumber ?? 0);
+          if (bSec && bSec === iSec && bOrd > 0 && bOrd === iOrd) return true;
+          const bPras = String(builtObj!.prasang || '').trim();
+          const iPras = String(it.prasang || '').trim();
+          if (bPras && bPras === iPras) return true;
+        }
+        if (tType === 'sanskar_baal') {
+          const bSub = String(builtObj!.subType || '');
+          const iSub = String(it.subType || '');
+          const bOrd = Number(builtObj!.order ?? builtObj!.orderNumber ?? 0);
+          const iOrd = Number(it.order ?? it.orderNumber ?? 0);
+          if (bSub === iSub && bOrd > 0 && bOrd === iOrd) return true;
+          const bTitle = typeof builtObj!.title === 'object' ? (builtObj!.title as any)?.hi : String(builtObj!.title || '');
+          const iTitle = typeof it.title === 'object' ? (it.title as any)?.hi : String(it.title || '');
+          if (bSub === iSub && bTitle && iTitle && bTitle.trim() === iTitle.trim()) return true;
+        }
         if (tType === 'media' && builtObj!.order && Number(it.order) === Number(builtObj!.order)) return true;
         if (tType === 'rehatnama' && builtObj!.ruleNumber && Number(it.ruleNumber) === Number(builtObj!.ruleNumber)) return true;
         if (tType === 'acharya_parampara' && builtObj!.vanshNumber && Number(it.vanshNumber) === Number(builtObj!.vanshNumber)) return true;

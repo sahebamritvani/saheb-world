@@ -279,7 +279,7 @@ export const PothiAngPage = forwardRef<HTMLDivElement, {
             {pageData.angNumber === 1 && !linesToRender[0]?.includes('सत्यनाम') && !linesToRender[0]?.includes('ਸਤਯਨਾਮ') && (
               <div className="mb-3 text-center">
                 <span className="inline-block px-4 py-1 rounded-full text-xs sm:text-sm font-serif font-black bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-400/50 shadow-2xs">
-                  {language === 'pb' ? '।।ਸਤਯਨਾਮ।।' : language === 'en' ? '||Satyanaam||' : '।।सत्यनाम।।'}
+                  {language === 'pb' ? '🌹।। ਸਤਯਨਾਮ ।।🌹' : language === 'en' ? '🌹|| Satyanaam ||🌹' : '🌹।। सत्यनाम ।।🌹'}
                 </span>
               </div>
             )}
@@ -380,7 +380,7 @@ export const PothiAngPage = forwardRef<HTMLDivElement, {
             {pageData.angNumber === totalPages && (
               <div className="mt-3 pt-2 text-center border-t border-amber-500/20">
                 <span className="inline-block px-4 py-1 rounded-full text-xs sm:text-sm font-serif font-black bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-400/50 shadow-2xs">
-                  {language === 'pb' ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।' : language === 'en' ? '|| Saheb Bandagi Saheb ||' : '।। साहेब बंदगी साहेब ।।'}
+                  {language === 'pb' ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।।🙏' : language === 'en' ? '|| Saheb Bandagi Saheb ||🙏' : '।। साहेब बंदगी साहेब।।🙏'}
                 </span>
               </div>
             )}

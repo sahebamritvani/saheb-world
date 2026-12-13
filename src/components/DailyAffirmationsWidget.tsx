@@ -108,6 +108,16 @@ export const DailyAffirmationsWidget: React.FC<DailyAffirmationsWidgetProps> = (
     };
   }, [language]);
 
+  useEffect(() => {
+    const syncVow = () => setVowProgress(loadVowProgress());
+    window.addEventListener('sahebworld_vow_updated', syncVow);
+    window.addEventListener('storage', syncVow);
+    return () => {
+      window.removeEventListener('sahebworld_vow_updated', syncVow);
+      window.removeEventListener('storage', syncVow);
+    };
+  }, []);
+
   const handleToggleDailyVow = () => {
     sacredHaptics.lightTap();
     setVowProgress((prev) => {
@@ -123,6 +133,7 @@ export const DailyAffirmationsWidget: React.FC<DailyAffirmationsWidgetProps> = (
       };
       try {
         localStorage.setItem(VOW_STORAGE_KEY, JSON.stringify(nextState));
+        window.dispatchEvent(new CustomEvent('sahebworld_vow_updated'));
       } catch {
         // ignore storage quota error
       }
@@ -150,7 +161,7 @@ export const DailyAffirmationsWidget: React.FC<DailyAffirmationsWidgetProps> = (
     currentAffirmation.category?.[language] ||
     currentAffirmation.category?.hi ||
     (language === 'pb'
-      ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਉਪਦੇਸ਼'
+      ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਉਪਦੇਸ਼'
       : language === 'en'
       ? 'Satguru Kabir Teachings'
       : 'सतगुरु कबीर उपदेश');
@@ -458,7 +469,7 @@ export const DailyAffirmationsWidget: React.FC<DailyAffirmationsWidgetProps> = (
             className="text-[11px] uppercase tracking-widest font-black block font-serif"
           >
             {language === 'pb'
-              ? '।। ਸਤਿਗੁਰੂ ਕਬੀਰ ਪਾਵਨ ਸੰਕਲਪ ।।'
+              ? '।। ਸਤਗੁਰੂ ਕਬੀਰ ਪਾਵਨ ਸੰਕਲਪ ।।'
               : language === 'en'
               ? '|| Satguru Kabir Sacred Affirmation ||'
               : '।। सतगुरु कबीर पावन संकल्प ।।'}

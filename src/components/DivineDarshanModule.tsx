@@ -160,20 +160,24 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
     }
     setHighlightedSection(focusSection);
 
-    const scrollTimer = window.setTimeout(() => {
+    const scrollToTarget = () => {
       const targetEl =
         focusSection === 'satyanaam-dohas'
           ? satyanaamDohasRef.current
           : shlokaDhyanamRef.current;
       targetEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 180);
+    };
+
+    const scrollTimer = window.setTimeout(scrollToTarget, 240);
+    const settleTimer = window.setTimeout(scrollToTarget, 480);
 
     const clearHighlightTimer = window.setTimeout(() => {
       setHighlightedSection(null);
-    }, 2800);
+    }, 3000);
 
     return () => {
       window.clearTimeout(scrollTimer);
+      window.clearTimeout(settleTimer);
       window.clearTimeout(clearHighlightTimer);
     };
   }, [focusSection, focusTriggerKey]);
@@ -347,12 +351,12 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
     if (onOpenBlessing) {
       onOpenBlessing(
         language === 'pb'
-          ? 'ਫੁੱਲ ਅਰਪਣ ਤੇ ਸਤਿਗੁਰੂ ਪਾਵਨ ਅਸੀਸ'
+          ? 'ਫੁੱਲ ਅਰਪਣ ਤੇ ਸਤਗੁਰੂ ਪਾਵਨ ਅਸੀਸ'
           : language === 'en'
           ? 'Offer Flowers & Satguru Sacred Blessing'
           : 'पुष्प अर्पण एवं सतगुरु पावन आशीष',
         language === 'pb'
-          ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਪਾਵਨ ਚਰਨਾਂ ਵਿੱਚ ਕੋਟਿ-ਕੋਟਿ ਪ੍ਰਣਾਮ।'
+          ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਪਾਵਨ ਚਰਨਾਂ ਵਿੱਚ ਕੋਟਿ-ਕੋਟਿ ਪ੍ਰਣਾਮ।'
           : language === 'en'
           ? 'Infinite salutations at the sacred feet of Satguru Kabir Saheb.'
           : 'सतगुरु कबीर साहेब के पावन चरणों में कोटि-कोटि वंदना।'
@@ -364,7 +368,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
     sacredHaptics.lightTap();
     const textToSpeak =
       language === 'pb'
-        ? 'ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਕੀ ਜੈ।'
+        ? 'ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਕੀ ਜੈ।'
         : language === 'en'
         ? 'Saheb Bandgi Saheb. Victory to Bandichhor Satguru Kabir Saheb.'
         : 'साहेब बंदगी साहेब। बंदीछोड़ सतगुरु कबीर साहेब की जय।';
@@ -626,19 +630,24 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
 
         {/* Toast Alert */}
         {toastMessage && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            style={{
-              backgroundColor: theme.accentGoldLight,
-              borderColor: theme.accentGold,
-              color: theme.sacredMaroon,
-            }}
-            className="p-3 rounded-2xl border text-center font-bold text-xs sm:text-sm shadow-sm"
-          >
-            {toastMessage}
-          </motion.div>
+          <div className="space-y-1.5">
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              style={{
+                backgroundColor: theme.accentGoldLight,
+                borderColor: theme.accentGold,
+                color: theme.sacredMaroon,
+              }}
+              className="p-3 rounded-2xl border text-center font-bold text-xs sm:text-sm shadow-sm"
+            >
+              {toastMessage}
+            </motion.div>
+            <div className="p-3 rounded-2xl border border-amber-500/40 bg-amber-500/12 text-amber-950 dark:text-amber-200 text-xs font-serif leading-relaxed text-center shadow-xs">
+              💡 फोन पर तुरंत सेव हो गया है। इसे APK व सभी साधकों के लिए स्थायी बनाने हेतु '📥 डेटा बैकअप डाउनलोड करें' दबाकर GitHub के src/data/saheb-world-backup.json में अपलोड करें।
+            </div>
+          </div>
         )}
 
         {/* Admin Status Banner (STRICTLY ONLY visible when Admin is authenticated) */}
@@ -672,7 +681,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
               className="text-xl sm:text-2xl md:text-3xl font-black font-serif tracking-wide leading-tight"
             >
               {language === 'pb'
-                ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਿਵਯ ਪਾਵਨ ਦਰਸ਼ਨ'
+                ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਿਵਯ ਪਾਵਨ ਦਰਸ਼ਨ'
                 : language === 'en'
                 ? 'Satguru Kabir Saheb Divine Sacred Darshan'
                 : 'सतगुरु कबीर साहेब दिव्य पावन दर्शन'}
@@ -762,7 +771,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                   className="text-lg sm:text-xl font-black font-serif tracking-wide"
                 >
                   {language === 'pb'
-                    ? '।। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ।।'
+                    ? '।। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ।।'
                     : language === 'en'
                     ? '|| Satguru Kabir Saheb ||'
                     : '।। सतगुरु कबीर साहेब ।।'}
@@ -772,7 +781,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                   className="text-xs sm:text-sm font-serif mt-2 max-w-xs leading-relaxed opacity-85"
                 >
                   {language === 'pb'
-                    ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਪਾਵਨ ਧਿਆਨ ਤੇ ਦਰਸ਼ਨ ਸਥਲ।'
+                    ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਪਾਵਨ ਧਿਆਨ ਤੇ ਦਰਸ਼ਨ ਸਥਲ।'
                     : language === 'en'
                     ? 'Satguru Kabir Saheb Sacred Contemplation & Darshan Sanctuary.'
                     : 'सतगुरु कबीर साहेब पावन ध्यान एवं दर्शन स्थल।'}
@@ -793,8 +802,9 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                   ? theme.bgSecondary
                   : '#FDF6E3',
               borderColor: theme.accentGold,
+              scrollMarginTop: '11.5rem',
             }}
-            className={`w-full max-w-2xl rounded-2xl border-2 p-4 sm:p-6 shadow-md space-y-4 text-center scroll-mt-24 transition-shadow ${
+            className={`w-full max-w-2xl rounded-2xl border-2 p-4 sm:p-6 shadow-md space-y-4 text-center scroll-mt-44 sm:scroll-mt-48 transition-shadow ${
               highlightedSection === 'satyanaam-dohas' ? 'ring-4 ring-amber-400/50' : ''
             }`}
           >
@@ -1276,8 +1286,13 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
       <div
         ref={shlokaDhyanamRef}
         id="slot14-shloka-dhyanam"
-        style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold, color: theme.textPrimary }}
-        className={`rounded-3xl border-2 p-5 sm:p-7 shadow-xl space-y-4 backdrop-blur-md scroll-mt-24 transition-shadow ${
+        style={{
+          backgroundColor: theme.cardBg,
+          borderColor: theme.accentGold,
+          color: theme.textPrimary,
+          scrollMarginTop: '11.5rem',
+        }}
+        className={`rounded-3xl border-2 p-5 sm:p-7 shadow-xl space-y-4 backdrop-blur-md scroll-mt-44 sm:scroll-mt-48 transition-shadow ${
           highlightedSection === 'shloka-dhyanam' ? 'ring-4 ring-amber-400/50' : ''
         }`}
       >
@@ -1479,13 +1494,13 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                     ) : language === 'pb' ? (
                       <div className="space-y-2" style={{ color: theme.textSecondary }}>
                         <p>
-                          <strong>੧. ਸ਼ਵੇਤ ਰੂਪ ਅਤੇ ਸ਼ਵੇਤਾਂਬਰ (ਪਰਮ ਪਵਿੱਤਰਤਾ):</strong> ਚਿੱਟਾ ਰੰਗ ਮਾਇਆ ਦੇ ਤਿੰਨਾਂ ਗੁਣਾਂ ਤੋਂ ਪਰੇ ਨਿਰਮਲ, ਅਕਲੰਕ ਆਤਮ-ਜੋਤ ਦਾ ਪ੍ਰਤੀਕ ਹੈ। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਸ਼ਵੇਤ ਸ਼ੁਭ੍ਰ ਮੁਕੁਟ, ਪਦਮਾਸਨ ਅਤੇ ਦਇਆ ਦੇ ਸਾਗਰ ਪ੍ਰਸੰਨ ਮੁਖ ਦਾ ਧਿਆਨ ਕਰਨ ਨਾਲ ਮਨ ਦੀ ਚੰਚਲਤਾ ਸ਼ਾਂਤ ਹੁੰਦੀ ਹੈ।
+                          <strong>੧. ਸ਼ਵੇਤ ਰੂਪ ਅਤੇ ਸ਼ਵੇਤਾਂਬਰ (ਪਰਮ ਪਵਿੱਤਰਤਾ):</strong> ਚਿੱਟਾ ਰੰਗ ਮਾਇਆ ਦੇ ਤਿੰਨਾਂ ਗੁਣਾਂ ਤੋਂ ਪਰੇ ਨਿਰਮਲ, ਅਕਲੰਕ ਆਤਮ-ਜੋਤ ਦਾ ਪ੍ਰਤੀਕ ਹੈ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਸ਼ਵੇਤ ਸ਼ੁਭ੍ਰ ਮੁਕੁਟ, ਪਦਮਾਸਨ ਅਤੇ ਦਇਆ ਦੇ ਸਾਗਰ ਪ੍ਰਸੰਨ ਮੁਖ ਦਾ ਧਿਆਨ ਕਰਨ ਨਾਲ ਮਨ ਦੀ ਚੰਚਲਤਾ ਸ਼ਾਂਤ ਹੁੰਦੀ ਹੈ।
                         </p>
                         <p>
                           <strong>੨. ਸੇਲੀਕੰਠ, ਊਰਧਵ ਤਿਲਕ ਅਤੇ ਯੋਗ-ਦੰਡ:</strong> ਮੱਥੇ ਤੇ ਉੱਪਰ ਵੱਲ ਜਾਂਦਾ ਸ਼ਵੇਤ ਤਿਲਕ ਸਾਡੀ ਸੁਰਤ ਨੂੰ ਸੰਸਾਰ ਤੋਂ ਚੁੱਕ ਕੇ ਦਸਮ ਦੁਆਰ ਵੱਲ ਲੈ ਜਾਣ ਦਾ ਸੰਕੇਤ ਹੈ, ਅਤੇ ਹੱਥ ਵਿੱਚ ਯੋਗ-ਦੰਡ ਇੰਦਰੀਆਂ ਦੇ ਸੰਯਮ ਦਾ ਪ੍ਰਤੀਕ ਹੈ।
                         </p>
                         <p>
-                          <strong>੩. ਧਿਆਨ ਮੂਲੰ ਗੁਰੂ ਮੂਰਤਿ:</strong> ਸਾਧਨਾ ਦਾ ਮੂਲ ਸਤਿਗੁਰੂ ਦੇ ਸਰੂਪ ਦਾ ਧਿਆਨ ਹੈ, ਸੱਚੀ ਪੂਜਾ ਗੁਰੂ-ਚਰਨਾਂ ਵਿੱਚ ਸਮਰਪਣ ਹੈ, ਸੱਚਾ ਮੰਤਰ ਸਤਿਗੁਰੂ ਦੇ ਉਪਦੇਸ਼ ਤੇ ਚੱਲਣਾ ਹੈ ਅਤੇ ਅੰਤਮ ਮੋਕਸ਼ ਸਤਿਗੁਰੂ ਦੀ ਕ੍ਰਿਪਾ ਨਾਲ ਹੀ ਪ੍ਰਾਪਤ ਹੁੰਦਾ ਹੈ।
+                          <strong>੩. ਧਿਆਨ ਮੂਲੰ ਗੁਰੂ ਮੂਰਤਿ:</strong> ਸਾਧਨਾ ਦਾ ਮੂਲ ਸਤਗੁਰੂ ਦੇ ਸਰੂਪ ਦਾ ਧਿਆਨ ਹੈ, ਸੱਚੀ ਪੂਜਾ ਗੁਰੂ-ਚਰਨਾਂ ਵਿੱਚ ਸਮਰਪਣ ਹੈ, ਸੱਚਾ ਮੰਤਰ ਸਤਗੁਰੂ ਦੇ ਉਪਦੇਸ਼ ਤੇ ਚੱਲਣਾ ਹੈ ਅਤੇ ਅੰਤਮ ਮੋਕਸ਼ ਸਤਗੁਰੂ ਦੀ ਕ੍ਰਿਪਾ ਨਾਲ ਹੀ ਪ੍ਰਾਪਤ ਹੁੰਦਾ ਹੈ।
                         </p>
                       </div>
                     ) : (
@@ -1527,7 +1542,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
             <div>
               <h2 style={{ color: theme.sacredMaroon }} className="text-lg sm:text-xl font-black font-serif">
                 {language === 'pb'
-                  ? '🪷 ਪਾਵਨ ਵਿਨਤੀ (ਸਤਿਗੁਰੂ ਸ਼ਰਣਾਗਤੀ ਪ੍ਰਾਰਥਨਾ)'
+                  ? '🪷 ਪਾਵਨ ਵਿਨਤੀ (ਸਤਗੁਰੂ ਸ਼ਰਣਾਗਤੀ ਪ੍ਰਾਰਥਨਾ)'
                   : language === 'en'
                   ? '🪷 Sacred Vinti (Prayer of Refuge & Grace)'
                   : '🪷 पावन विनती (सतगुरु करुणा एवं शरणागति प्रार्थना)'}
@@ -1714,10 +1729,10 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                     ) : language === 'pb' ? (
                       <div className="space-y-2" style={{ color: theme.textSecondary }}>
                         <p>
-                          <strong>੧. ਬਾਲਾਪੀਰ ਤੇ ਫ਼ਕੀਰੀ ਦਾ ਭਾਵ:</strong> ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਜਿਹੇ ਸਮਰੱਥ 'ਬਾਲਾਪੀਰ' ਹਨ ਜਿਨ੍ਹਾਂ ਦੀ ਸ਼ਰਨ ਵਿੱਚ ਆ ਕੇ ਪਰਿਵਾਰ ਦੇ ਬੱਚੇ-ਵੱਡੇ ਸਭ ਹਉਮੈ ਛੱਡ ਕੇ ਨਿਰਛਲ ਫ਼ਕੀਰੀ ਤੇ ਨਿਮਰਤਾ ਧਾਰਨ ਕਰਦੇ ਹਨ।
+                          <strong>੧. ਬਾਲਾਪੀਰ ਤੇ ਫ਼ਕੀਰੀ ਦਾ ਭਾਵ:</strong> ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਜਿਹੇ ਸਮਰੱਥ 'ਬਾਲਾਪੀਰ' ਹਨ ਜਿਨ੍ਹਾਂ ਦੀ ਸ਼ਰਨ ਵਿੱਚ ਆ ਕੇ ਪਰਿਵਾਰ ਦੇ ਬੱਚੇ-ਵੱਡੇ ਸਭ ਹਉਮੈ ਛੱਡ ਕੇ ਨਿਰਛਲ ਫ਼ਕੀਰੀ ਤੇ ਨਿਮਰਤਾ ਧਾਰਨ ਕਰਦੇ ਹਨ।
                         </p>
                         <p>
-                          <strong>੨. ਸੁੱਕੀ ਨਦੀ, ਭੁੱਖ ਤੇ ਵਸਤਰ (ਆਤਮਿਕ ਪ੍ਰਤੀਕ):</strong> ਮਨੁੱਖ ਦਾ ਖੁਸ਼ਕ ਤੇ ਚਿੰਤਿਤ ਹਿਰਦਾ 'ਸੁੱਕੀ ਨਦੀ' ਵਾਂਗ ਹੈ, ਜਿਸ ਵਿੱਚ ਸਤਿਗੁਰੂ ਭਗਤੀ ਦਾ ਨੀਰ ਵਹਾ ਦਿੰਦੇ ਹਨ। ਗਿਆਨ-ਭਗਤੀ ਦੀ 'ਖੀਰ' ਨਾਲ ਆਤਮਿਕ ਭੁੱਖ ਮਿਟਾਉਂਦੇ ਹਨ ਅਤੇ ਸਦਗੁਣਾਂ ਦਾ 'ਚੀਰ' (ਵਸਤਰ) ਪਹਿਨਾ ਕੇ ਆਤਮਾ ਦੀ ਇੱਜ਼ਤ ਰੱਖਦੇ ਹਨ।
+                          <strong>੨. ਸੁੱਕੀ ਨਦੀ, ਭੁੱਖ ਤੇ ਵਸਤਰ (ਆਤਮਿਕ ਪ੍ਰਤੀਕ):</strong> ਮਨੁੱਖ ਦਾ ਖੁਸ਼ਕ ਤੇ ਚਿੰਤਿਤ ਹਿਰਦਾ 'ਸੁੱਕੀ ਨਦੀ' ਵਾਂਗ ਹੈ, ਜਿਸ ਵਿੱਚ ਸਤਗੁਰੂ ਭਗਤੀ ਦਾ ਨੀਰ ਵਹਾ ਦਿੰਦੇ ਹਨ। ਗਿਆਨ-ਭਗਤੀ ਦੀ 'ਖੀਰ' ਨਾਲ ਆਤਮਿਕ ਭੁੱਖ ਮਿਟਾਉਂਦੇ ਹਨ ਅਤੇ ਸਦਗੁਣਾਂ ਦਾ 'ਚੀਰ' (ਵਸਤਰ) ਪਹਿਨਾ ਕੇ ਆਤਮਾ ਦੀ ਇੱਜ਼ਤ ਰੱਖਦੇ ਹਨ।
                         </p>
                         <p>
                           <strong>੩. ਪਾਤਾਲ ਦਾ ਪਾਣੀ ਤੇ ਕਾਲ ਤੇ ਨਿਸ਼ਾਨਾ:</strong> ਸੱਚੇ ਕਬੀਰ-ਬਾਲਕ ਆਪਣੀ ਸੁਰਤ ਨੂੰ ਗਹਿਰੀ ਸਮਾਧੀ (ਅੰਦਰੂਨੀ ਅਥਾਹ ਸਰੋਤ) ਤੋਂ ਤ੍ਰਿਪਤ ਕਰਦੇ ਹਨ। 'ਸਤਯਨਾਮ' ਦੇ ਸਿਮਰਨ ਨਾਲ ਉਹ ਕਾਲ ਦੇ ਭੈਅ ਤੇ ਜਮ ਦੇ ਜਾਲ ਨੂੰ ਕੱਟ ਕੇ ਸਦਾ ਰਹਿਣ ਵਾਲੇ ਸੁਖਧਾਮ (ਸਤਿਲੋਕ) ਨੂੰ ਪ੍ਰਾਪਤ ਕਰਦੇ ਹਨ।
@@ -1767,7 +1782,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                   {isAdmin
                     ? '👑 एडमिन मोड सक्रिय: आप नए पावन चित्र जोड़ या हटा सकते हैं।'
                     : (language === 'pb'
-                        ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਤੇ ਪਾਵਨ ਧਾਮ ਦਰਸ਼ਨ ਸੰਗ੍ਰਹਿ'
+                        ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਤੇ ਪਾਵਨ ਧਾਮ ਦਰਸ਼ਨ ਸੰਗ੍ਰਹਿ'
                         : language === 'en'
                         ? 'Satguru Kabir Saheb Sacred Darshan Collection'
                         : 'सतगुरु कबीर साहेब पावन दर्शन चित्र संग्रह')}

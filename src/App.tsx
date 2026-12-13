@@ -33,6 +33,7 @@ import {
 } from './utils/sahebDataStore';
 import { isAdminAuthenticated } from './services/adminAuth';
 import { processPendingGoogleRedirectResult } from './services/seekerProfileService';
+import { loadCustomGranthScripture } from './services/customGranthLoader';
 
 const SwadhyayReader = lazy(() => import('./components/SwadhyayReader').then(m => ({ default: m.SwadhyayReader })));
 const AkhandPath = lazy(() => import('./components/AkhandPath').then(m => ({ default: m.AkhandPath })));
@@ -100,13 +101,14 @@ import { satyanaamAudio, stopTransientSacredAudio } from './services/audioDhun';
 import { ambientAudio } from './services/ambientAudioService';
 import { analytics } from './services/analytics';
 import { initAutoUpdateListeners } from './utils/appUpdateManager';
+import { prewarmSahebWorldMediaCache } from './utils/offlineImagePreloader';
 import { motion, AnimatePresence } from 'motion/react';
 
 function MainApp() {
   const { isSahajMode, setIsSahajMode, stopMode7AutoScroll } = useAppTheme();
   const { language, setLanguage } = useLanguage();
 
-  // Initial app telemetry
+  // Initial app telemetry & media cache pre-warming
   useEffect(() => {
     analytics.logEvent({ 
       name: 'app_open', 
@@ -115,6 +117,7 @@ function MainApp() {
         version: '1.2.0' 
       } 
     });
+    prewarmSahebWorldMediaCache().catch(() => {});
   }, []);
 
   // Silent automatic version check & reload listener for new Vercel deployments
@@ -267,6 +270,7 @@ function MainApp() {
     section: Slot14FocusSection;
     triggerKey: number;
   } | null>(null);
+  const [nitnemInitialSectionId, setNitnemInitialSectionId] = useState<string | null>(null);
 
   // Stop any transient recitation or ambient sound when switching between screens
   useEffect(() => {
@@ -316,6 +320,9 @@ function MainApp() {
     if (resolvedView !== 'divine-darshan') {
       setSlot14FocusRequest(null);
     }
+    if (resolvedView !== 'nitnem-gutka') {
+      setNitnemInitialSectionId(null);
+    }
     setCurrentView(resolvedView);
     if (shouldPushHistory && typeof window !== 'undefined') {
       try {
@@ -334,8 +341,19 @@ function MainApp() {
     handleSelectView('divine-darshan');
   };
 
+  const handleOpenSlot1Section = (sectionId: string) => {
+    stopTransientSacredAudio();
+    setIsMaryadaOpen(false);
+    setIsBlessingOpen(false);
+    setNitnemInitialSectionId(sectionId || '1_vani_0_1');
+    handleSelectView('nitnem-gutka');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleOpenSlot14Ref = React.useRef(handleOpenSlot14Section);
   handleOpenSlot14Ref.current = handleOpenSlot14Section;
+  const handleOpenSlot1Ref = React.useRef(handleOpenSlot1Section);
+  handleOpenSlot1Ref.current = handleOpenSlot1Section;
 
   // Listen to browser navigation (back/forward and hash changes) and custom open view events
   useEffect(() => {
@@ -346,13 +364,25 @@ function MainApp() {
 
     const handleOpenView = (e: Event) => {
       const customEvent = e as CustomEvent;
-      const targetView = (typeof customEvent.detail === 'string'
+      const rawTarget = (typeof customEvent.detail === 'string'
         ? customEvent.detail
-        : customEvent.detail?.view) as AppView | undefined;
-      if (targetView) {
-        handleSelectView(targetView);
+        : customEvent.detail?.view) as string | undefined;
+      const sectionId =
+        typeof customEvent.detail === 'object' && customEvent.detail?.sectionId
+          ? String(customEvent.detail.sectionId)
+          : undefined;
+      if (!rawTarget) return;
+      if (rawTarget === 'nitnem' || rawTarget === 'nitnem-gutka') {
+        if (sectionId) {
+          handleOpenSlot1Ref.current(sectionId);
+          return;
+        }
+        handleSelectView('nitnem-gutka');
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
       }
+      handleSelectView(rawTarget as AppView);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     const handleOpenSlot14Event = (e: Event) => {
@@ -361,17 +391,26 @@ function MainApp() {
       handleOpenSlot14Ref.current(section);
     };
 
+    const handleOpenNitnemSectionEvent = (e: Event) => {
+      const detail = (e as CustomEvent<{ sectionId?: string }>).detail;
+      handleOpenSlot1Ref.current(detail?.sectionId || '1_vani_0_1');
+    };
+
     window.addEventListener('popstate', handleUrlChange);
     window.addEventListener('hashchange', handleUrlChange);
     window.addEventListener('sahebworld_open_view', handleOpenView as EventListener);
+    window.addEventListener('sahebworld_navigate_view', handleOpenView as EventListener);
     window.addEventListener('sahebworld:navigate', handleOpenView as EventListener);
     window.addEventListener('sahebworld_open_slot14', handleOpenSlot14Event as EventListener);
+    window.addEventListener('sahebworld_open_nitnem_section', handleOpenNitnemSectionEvent as EventListener);
     return () => {
       window.removeEventListener('popstate', handleUrlChange);
       window.removeEventListener('hashchange', handleUrlChange);
       window.removeEventListener('sahebworld_open_view', handleOpenView as EventListener);
+      window.removeEventListener('sahebworld_navigate_view', handleOpenView as EventListener);
       window.removeEventListener('sahebworld:navigate', handleOpenView as EventListener);
       window.removeEventListener('sahebworld_open_slot14', handleOpenSlot14Event as EventListener);
+      window.removeEventListener('sahebworld_open_nitnem_section', handleOpenNitnemSectionEvent as EventListener);
     };
   }, []);
   
@@ -487,7 +526,9 @@ function MainApp() {
 
   // Re-render when bulk replacements or admin slot updates are applied
   useEffect(() => {
-    hydrateAdminSlotsFromIndexedDB().catch(() => {});
+    hydrateAdminSlotsFromIndexedDB()
+      .then(() => loadCustomGranthScripture())
+      .catch(() => {});
     const handleSakhisUpdated = () => {
       setSakhiUpdateVersion((prev) => prev + 1);
     };
@@ -1041,6 +1082,8 @@ function MainApp() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
           onOpenBlessing={(title, msg) => handleOpenBlessing(title || '१० सूत्र संकल्प', msg || 'सत्यनाम साहेब!')}
+          onOpenSwadhyay={(s) => handleStartSwadhyay(s || currentDailySakhi)}
+          onOpenDiaryWithVerse={handleOpenDiaryWithVerse}
         />
       )}
 
@@ -1082,6 +1125,8 @@ function MainApp() {
         <NitnemGutkaReader
           language={language}
           onSelectLanguage={setLanguage}
+          initialSectionId={nitnemInitialSectionId}
+          onConsumeInitialSection={() => setNitnemInitialSectionId(null)}
           onClose={() => {
             setCurrentView('daily');
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1419,6 +1464,7 @@ function MainApp() {
             setCurrentView('mantra-tracker');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
+          onOpenDiaryWithVerse={handleOpenDiaryWithVerse}
           onClose={() => {
             setCurrentView('daily');
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1845,6 +1891,7 @@ function MainApp() {
           }}
           language={language}
           onOpenSlot14={(section) => handleOpenSlot14Section(section)}
+          onOpenSlot1={(sectionId) => handleOpenSlot1Section(sectionId)}
         />
       </ErrorBoundary>
 

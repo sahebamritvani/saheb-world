@@ -83,39 +83,75 @@ export const MAJOR_GRANTH_CATEGORIES: MajorGranthCategory[] = [
 
 const MAJOR_CAT_MAP = new Map(MAJOR_GRANTH_CATEGORIES.map((c) => [c.id, c]));
 
-/**
- * Complete 7-section Nitnem Gutka Saheb chapter skeleton initialized with
- * empty verse slots (`verses: []`), ready for upcoming authentic Path text.
- */
-export const NITNEM_SECTION_STUBS: NitnemSection[] = MASTER_NITNEM_INDEX.granth_suchi.flatMap((granth) => {
-  const catMeta = MAJOR_CAT_MAP.get(granth.major_category_id);
-  const majorCategoryTitle = catMeta?.title || {
-    hi: granth.hindi_title,
-    pb: granth.punjabi_title,
-    en: granth.english_title || granth.hindi_title,
-  };
+import { PRABHAT_PATH_SECTIONS } from './nitnem/prabhatPath';
+import { SANDHYA_PATH_SECTIONS } from './nitnem/sandhyaPath';
+import { GAYATRI_PATH_SECTIONS } from './nitnem/gayatriPath';
+import { POONAM_MAHATMYA_SECTIONS } from './nitnem/poonamMahatmya';
+import { CHALISA_BARAHMASI_TEESA_SECTIONS } from './nitnem/chalisaBarahmasiTeesa';
 
-  return granth.sub_chapters.map((sub) => ({
-    id: sub.section_id || sub.id,
-    majorCategoryId: granth.major_category_id,
-    majorCategoryTitle,
-    subGroup: granth.hindi_title,
-    title: {
-      hi: sub.hindi,
-      pb: sub.punjabi,
-      en: sub.english || sub.hindi,
-    },
-    subtitle: {
-      hi: sub.subtitle_hi || 'नए पावन पाठ हेतु आरक्षित रिक्त स्थान',
-      pb: sub.subtitle_pb || 'ਨਵੇਂ ਪਾਵਨ ਪਾਠ ਲਈ ਰਾਖਵੀਂ ਖਾਲੀ ਥਾਂ',
-      en: sub.subtitle_en || 'Clean space reserved for upcoming sacred Path text',
-    },
-    iconName: catMeta?.iconName || 'BookOpen',
-    estimatedMinutes: 0,
-    totalVerses: 0,
-    verses: [],
-  }));
-});
+export const AUTHENTIC_NITNEM_SECTIONS: NitnemSection[] = [
+  ...PRABHAT_PATH_SECTIONS,
+  ...SANDHYA_PATH_SECTIONS,
+  ...GAYATRI_PATH_SECTIONS,
+  ...POONAM_MAHATMYA_SECTIONS,
+  ...CHALISA_BARAHMASI_TEESA_SECTIONS,
+];
+
+const AUTHENTIC_SECTION_MAP = new Map(AUTHENTIC_NITNEM_SECTIONS.map((sec) => [sec.id, sec]));
+
+/**
+ * Complete 67-chapter Nitnem Gutka Saheb sections initialized with authentic verses.
+ */
+export const NITNEM_SECTION_STUBS: NitnemSection[] = (() => {
+  let flatIdx = 0;
+  return MASTER_NITNEM_INDEX.granth_suchi.flatMap((granth) => {
+    const catMeta = MAJOR_CAT_MAP.get(granth.major_category_id);
+    const majorCategoryTitle = catMeta?.title || {
+      hi: granth.hindi_title,
+      pb: granth.punjabi_title,
+      en: granth.english_title || granth.hindi_title,
+    };
+
+    return granth.sub_chapters.map((sub) => {
+      const secId = sub.section_id || sub.id;
+      let authSec = AUTHENTIC_SECTION_MAP.get(secId) || AUTHENTIC_NITNEM_SECTIONS.find(s => s.id === sub.id || s.id === sub.section_id);
+      if (!authSec && AUTHENTIC_NITNEM_SECTIONS[flatIdx]) {
+        authSec = AUTHENTIC_NITNEM_SECTIONS[flatIdx];
+      }
+      flatIdx++;
+
+      if (authSec && authSec.verses && authSec.verses.length > 0) {
+        return {
+          ...authSec,
+          majorCategoryId: granth.major_category_id,
+          majorCategoryTitle,
+          subGroup: granth.hindi_title,
+        };
+      }
+
+      return {
+        id: secId,
+        majorCategoryId: granth.major_category_id,
+        majorCategoryTitle,
+        subGroup: granth.hindi_title,
+        title: {
+          hi: sub.hindi,
+          pb: sub.punjabi,
+          en: sub.english || sub.hindi,
+        },
+        subtitle: {
+          hi: sub.subtitle_hi || 'पावन नितनेम पाठ',
+          pb: sub.subtitle_pb || 'ਪਾਵਨ ਨਿਤਨੇਮ ਪਾਠ',
+          en: sub.subtitle_en || 'Sacred Nitnem Recitation',
+        },
+        iconName: catMeta?.iconName || 'BookOpen',
+        estimatedMinutes: 5,
+        totalVerses: 0,
+        verses: [],
+      };
+    });
+  });
+})();
 
 function resolveNitnemSections(): NitnemSection[] {
   const deletedSet = new Set(getSlotDeletedIds(1));

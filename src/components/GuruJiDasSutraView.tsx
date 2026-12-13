@@ -13,10 +13,11 @@ import {
   Compass,
   Heart
 } from 'lucide-react';
-import { Language, SACRED_BRANDING } from '../types';
+import { Language, SACRED_BRANDING, Sakhi } from '../types';
 import { TEN_SATYA_VACHAN_SUTRAS, DAS_SUTRAS_METADATA, SatyaVachanSutra } from '../data/dasSutraData';
 import { useAppTheme } from '../theme/ThemeContext';
 import { UnifiedDohaCard } from './UnifiedDohaCard';
+import { SacredWisdomWidget } from './SacredWisdomWidget';
 import {
   SAHEB_SLOT_UPDATED_EVENT,
   SAHEB_LOCAL_STORAGE_KEY,
@@ -40,6 +41,8 @@ interface GuruJiDasSutraViewProps {
   onChangeLanguage?: (lang: Language) => void;
   onClose?: () => void;
   onOpenBlessing?: (title?: string, message?: string) => void;
+  onOpenSwadhyay?: (sakhi?: Sakhi) => void;
+  onOpenDiaryWithVerse?: (verseText: string, sakhiNumber?: number) => void;
 }
 
 type DisplayMode = 'single' | 'trilingual';
@@ -49,6 +52,8 @@ export const GuruJiDasSutraView: React.FC<GuruJiDasSutraViewProps> = ({
   onChangeLanguage,
   onClose,
   onOpenBlessing,
+  onOpenSwadhyay,
+  onOpenDiaryWithVerse,
 }) => {
   const { theme } = useAppTheme();
 
@@ -409,7 +414,7 @@ export const GuruJiDasSutraView: React.FC<GuruJiDasSutraViewProps> = ({
     },
     pb: {
       tagBadge: '੧੦ ਸਤਯ ਵਚਨ ਸੂਤਰ',
-      mainTitle: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਪਾਵਨ ਸੂਤਰ',
+      mainTitle: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਪਾਵਨ ਸੂਤਰ',
       subtitle: 'ਜੀਵਨ-ਰੂਪਾਂਤਰਣ, ਆਤਮ-ਜਾਗ੍ਰਿਤੀ ਅਤੇ ਸਤਯਨਾਮ ਅਨੁਭੂਤੀ ਦੇ ਅਮਰ ਅਧਿਆਤਮਿਕ ਸੂਤਰ',
       langTitle: 'ਭਾਸ਼ਾ ਚੁਣੋ (Select Language):',
       btnPlayAll: isPlayingAll ? 'ਬੋਲਣਾ ਰੋਕੋ (Stop)' : 'ਅਖੰਡ ਪਾਠ ਸੁਣੋ (Play All)',
@@ -790,6 +795,15 @@ export const GuruJiDasSutraView: React.FC<GuruJiDasSutraViewProps> = ({
             </motion.div>
           );
         })}
+      </div>
+
+      {/* पावन विवेक एवं अमर सूत्र (1-10) — Moved into Slot #19 */}
+      <div className="px-4 sm:px-6">
+        <SacredWisdomWidget
+          language={activeLang}
+          onOpenSwadhyay={onOpenSwadhyay}
+          onOpenDiaryWithVerse={onOpenDiaryWithVerse}
+        />
       </div>
 
       {/* 5. "समग्र समीक्षा (4-Stage Summary)" CARD AT THE BOTTOM */}

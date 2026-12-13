@@ -311,7 +311,6 @@ function parseJsonToEasyItems(raw: string): EasyHindiItem[] {
               'englishBhavarth',
               'englishMeaning',
               'arth',
-              'verses',
             ].includes(k)
           ) {
             extra[k] = v;
@@ -319,7 +318,7 @@ function parseJsonToEasyItems(raw: string): EasyHindiItem[] {
         }
         return {
           id: typeof item.id === 'string' && item.id.trim() ? item.id.trim() : undefined,
-          ...(Number.isFinite(orderNum) && orderNum > 0 ? { order: orderNum } : {}),
+          ...(Number.isFinite(orderNum) && orderNum >= 0 ? { order: orderNum } : {}),
           sectionId: typeof item.sectionId === 'string' && item.sectionId.trim() ? item.sectionId.trim() : undefined,
           compositeKey:
             typeof item.compositeKey === 'string' && item.compositeKey.trim()
@@ -3344,9 +3343,15 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
         {/* Scrollable Content */}
         <div className="saheb-modal-body space-y-4 custom-scrollbar">
           {toastMessage && (
-            <div className="p-3 rounded-xl border border-emerald-600/40 bg-emerald-600/12 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm font-bold font-serif flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>{toastMessage}</span>
+            <div className="space-y-1.5">
+              <div className="p-3 rounded-xl border border-emerald-600/40 bg-emerald-600/12 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm font-bold font-serif flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>{toastMessage}</span>
+              </div>
+              <div className="p-3 rounded-xl border border-amber-500/40 bg-amber-500/12 text-amber-950 dark:text-amber-200 text-xs font-serif leading-relaxed flex items-start gap-2 shadow-xs">
+                <span className="text-base shrink-0">💡</span>
+                <span>फोन पर तुरंत सेव हो गया है। इसे APK व सभी साधकों के लिए स्थायी बनाने हेतु '📥 डेटा बैकअप डाउनलोड करें' दबाकर GitHub के src/data/saheb-world-backup.json में अपलोड करें।</span>
+              </div>
             </div>
           )}
 

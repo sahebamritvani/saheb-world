@@ -125,9 +125,9 @@ export const DailyHukamnamaView: React.FC<DailyHukamnamaViewProps> = ({
       ? '☬ ਪਾਵਨ ਦੈਨਿਕ ਹੁਕਮਨਾਮਾ • ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ'
       : isEn
       ? '☬ Sacred Daily Hukamnama • Sri Guru Granth Sahib Ji'
-      : '☬ पावन दैनिक हुकमनामा • श्री गुरु ग्रंथ साहिब जी';
+      : '☬ पावन दैनिक हुकमनामा • श्री गुरु ग्रंथ साहेब जी';
     const sub = isPb
-      ? `ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਬਾਣੀ (ਅੰਗ ${verse.ang})`
+      ? `ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਬਾਣੀ (ਅੰਗ ${verse.ang})`
       : isEn
       ? `Satguru Kabir Saheb Vani (Ang ${verse.ang})`
       : `सतगुरु कबीर साहेब वाणी (अंग ${verse.ang})`;
@@ -249,7 +249,7 @@ export const DailyHukamnamaView: React.FC<DailyHukamnamaViewProps> = ({
                   ? 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ • ਦੈਨਿਕ ਹੁਕਮਨਾਮਾ'
                   : isEn
                   ? 'Sri Guru Granth Sahib Ji • Daily Hukamnama'
-                  : 'श्री गुरु ग्रंथ साहिब जी • दैनिक हुकमनामा'}
+                  : 'श्री गुरु ग्रंथ साहेब जी — सतगुरु कबीर साहेब वाणी'}
               </span>
             </span>
 
@@ -294,18 +294,18 @@ export const DailyHukamnamaView: React.FC<DailyHukamnamaViewProps> = ({
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-serif font-black tracking-wide text-amber-50">
-            {isPb ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਬਾਣੀ ਹੁਕਮਨਾਮਾ' : isEn ? 'Satguru Kabir Saheb Sacred Vani Hukamnama' : 'सतगुरु कबीर साहेब पावन वाणी हुकमनामा'}
+            {isPb ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਬਾਣੀ ਹੁਕਮਨਾਮਾ' : isEn ? 'Satguru Kabir Saheb Sacred Vani Hukamnama' : 'सतगुरु कबीर साहेब पावन वाणी हुकमनामा'}
           </h1>
           <p className="text-xs sm:text-sm font-serif font-bold text-amber-200">
-            {isPb ? 'बंदीछोड़ सतगुरु कबीर साहेब का आज का फरमान' : isEn ? "Bandichhor Satguru Kabir Saheb's Today's Decree" : 'बंदीछोड़ सतगुरु कबीर साहेब का आज का फरमान'}
+            {isPb ? 'ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਅੱਜ ਦਾ ਫ਼ੁਰਮਾਨ' : isEn ? "Bandichhor Satguru Kabir Saheb's Today's Decree" : 'बंदीछोड़ सतगुरु कबीर साहेब का आज का फरमान'}
           </p>
 
           <p className="text-xs sm:text-sm text-amber-100/90 font-serif max-w-2xl leading-relaxed">
             {isPb 
-              ? 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਵਿੱਚੋਂ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਪਾਵਨ ਫ਼ੁਰਮਾਨ, ਗਹਿਰਾ ਅਧਿਆਤਮਿਕ ਰਹੱਸ ਅਤੇ ਰੋਜ਼ਾਨਾ ਜੀਵਨ ਵਿੱਚ ਅਨੁਸ਼ਾਸਨ।'
+              ? 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਵਿੱਚੋਂ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਪਾਵਨ ਫ਼ੁਰਮਾਨ, ਗਹਿਰਾ ਅਧਿਆਤਮਿਕ ਰਹੱਸ ਅਤੇ ਰੋਜ਼ਾਨਾ ਜੀਵਨ ਵਿੱਚ ਅਨੁਸ਼ਾਸਨ।'
               : isEn 
               ? 'Sacred command from Sri Guru Granth Sahib Ji with deep mystical essence and practical daily life discipline guidance.'
-              : 'श्री गुरु ग्रंथ साहिब जी में दर्ज सतगुरु कबीर साहेब का पावन हुकमनामा, गहन आध्यात्मिक रहस्य एवं दैनिक जीवन में आचरण का अनुशासन।'}
+              : 'श्री गुरु ग्रंथ साहेब जी में दर्ज सतगुरु कबीर साहेब का पावन हुकमनामा, गहन आध्यात्मिक रहस्य एवं दैनिक जीवन में आचरण का अनुशासन।'}
           </p>
         </div>
       </div>
@@ -322,7 +322,7 @@ export const DailyHukamnamaView: React.FC<DailyHukamnamaViewProps> = ({
             {verse.raag
               ? `${isPb ? 'ਰਾਗ' : isEn ? 'Raag' : 'राग'} ${verse.raag}`
               : isPb
-              ? 'ਸਲੋਕ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ'
+              ? 'ਸਲੋਕ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ'
               : isEn
               ? 'Salok Satguru Kabir Saheb Ke'
               : 'सलोक सतगुरु कबीर साहेब जी'}
@@ -657,7 +657,7 @@ export const DailyHukamnamaView: React.FC<DailyHukamnamaViewProps> = ({
             <p style={{ color: theme.textPrimary }} className="text-xs leading-relaxed font-serif">
               {isPb ? (
                 <>
-                  <strong>ਸਾਧਕ ਆਚਾਰ ਸੰਹਿਤਾ:</strong> ਜਦੋਂ ਅਸੀਂ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਬਚਨਾਂ ਨੂੰ ਕੇਵਲ ਪੜ੍ਹਦੇ ਹੀ ਨਹੀਂ, ਸਗੋਂ ਆਪਣੇ ਰੋਜ਼ਾਨਾ ਜੀਵਨ ਵਿੱਚ ਢਾਲਦੇ ਹਾਂ, ਤਾਂ ਜੀਵਨ ਦੇ ਸਾਰੇ ਤਾਪ ਅਤੇ ਭਰਮ ਮਿਟ ਜਾਂਦੇ ਹਨ।
+                  <strong>ਸਾਧਕ ਆਚਾਰ ਸੰਹਿਤਾ:</strong> ਜਦੋਂ ਅਸੀਂ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਬਚਨਾਂ ਨੂੰ ਕੇਵਲ ਪੜ੍ਹਦੇ ਹੀ ਨਹੀਂ, ਸਗੋਂ ਆਪਣੇ ਰੋਜ਼ਾਨਾ ਜੀਵਨ ਵਿੱਚ ਢਾਲਦੇ ਹਾਂ, ਤਾਂ ਜੀਵਨ ਦੇ ਸਾਰੇ ਤਾਪ ਅਤੇ ਭਰਮ ਮਿਟ ਜਾਂਦੇ ਹਨ।
                 </>
               ) : isEn ? (
                 <>
@@ -682,7 +682,7 @@ export const DailyHukamnamaView: React.FC<DailyHukamnamaViewProps> = ({
           <div className="flex items-center gap-2 pb-3 border-b" style={{ borderColor: theme.cardBorder }}>
             <BookOpen className="w-5 h-5" style={{ color: theme.accentGold }} />
             <h2 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-base sm:text-xl">
-              {isPb ? 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦੇ ਪਾਵਨ ਸ਼ਬਦਾਰਥ' : isEn ? 'Sacred Vocabulary & Meanings (Shabdarth)' : 'श्री गुरु ग्रंथ साहिब जी के पावन शब्दार्थ'}
+              {isPb ? 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦੇ ਪਾਵਨ ਸ਼ਬਦਾਰਥ' : isEn ? 'Sacred Vocabulary & Meanings (Shabdarth)' : 'श्री गुरु ग्रंथ साहेब जी के पावन शब्दार्थ'}
             </h2>
           </div>
 

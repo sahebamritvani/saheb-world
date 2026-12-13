@@ -1,15 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
-import { 
-  Sparkles, 
+import {
+  Sparkles,
   ArrowLeft,
-  Flower2, 
+  Flower2,
   Volume2,
   ShieldCheck,
   ChevronDown,
   ChevronUp,
-  ExternalLink,
-  BookOpen
+  ExternalLink
 } from 'lucide-react';
 import { Language, SACRED_BRANDING } from '../types';
 import { translations } from '../data/translations';
@@ -466,12 +465,12 @@ export const RosePetalShower: React.FC<RosePetalShowerProps> = ({
                     style={{ color: theme.sacredMaroon }}
                     className="text-sm font-serif font-black flex items-center justify-center gap-1.5"
                   >
-                    <BookOpen className="w-4 h-4 shrink-0" style={{ color: theme.accentGold }} />
+                    <Sparkles className="w-4 h-4 shrink-0" style={{ color: theme.accentGold }} />
                     <span>
                       {language === 'pb'
                         ? 'ਸਤਯਨਾਮ ਮਹਿਮਾ ਪਾਵਨ ਦੋਹੇ'
                         : language === 'en'
-                        ? 'Satyanaam Mahima Pawan Dohe'
+                        ? 'Satyanaam Mahima Sacred Dohas'
                         : 'सत्यनाम महिमा पावन दोहे'}
                     </span>
                   </h3>
@@ -480,7 +479,7 @@ export const RosePetalShower: React.FC<RosePetalShowerProps> = ({
                     className="text-[11px] font-serif opacity-85"
                   >
                     {language === 'pb'
-                      ? `${SATYANAAM_SACRED_DOHAS.length} ਪਾਵਨ ਦੋਹੇ · ਭਾਵਾਰਥ ਸਮੇਤ`
+                      ? `${SATYANAAM_SACRED_DOHAS.length} ਪਾਵਨ ਦੋਹੇ · ਭਾਵਾਰਥ ਸਹਿਤ`
                       : language === 'en'
                       ? `${SATYANAAM_SACRED_DOHAS.length} Sacred Dohas · With Spiritual Meaning`
                       : `${SATYANAAM_SACRED_DOHAS.length} पावन दोहे · भावार्थ सहित`}
@@ -547,28 +546,33 @@ export const RosePetalShower: React.FC<RosePetalShowerProps> = ({
                     style={{ borderColor: theme.borderOrnament }}
                     className="pt-3 border-t space-y-3 text-center animate-fadeIn"
                   >
-                    {SATYANAAM_SACRED_DOHAS.map((doha, idx) => (
-                      <div
-                        key={doha.id}
-                        className={idx > 0 ? 'pt-3 border-t' : ''}
-                        style={idx > 0 ? { borderColor: theme.borderOrnament } : undefined}
-                      >
+                    {SATYANAAM_SACRED_DOHAS.map((doha, idx) => {
+                      const dLines = doha.lines[language] || doha.lines.hi;
+                      const dBh = doha.bhavarth[language] || doha.bhavarth.hi;
+                      return (
                         <div
-                          lang={language === 'pb' ? 'pa' : language}
-                          style={{ color: theme.sacredMaroon, textAlign: 'center' }}
-                          className="font-serif sacred-verse-typography font-bold text-sm sm:text-[15px] leading-relaxed space-y-0.5 !text-center select-text"
+                          key={doha.id}
+                          className={idx > 0 ? 'pt-3 border-t' : ''}
+                          style={idx > 0 ? { borderColor: theme.borderOrnament } : undefined}
                         >
-                          <p className="!text-center">{doha.lines[language][0]}</p>
-                          <p className="!text-center">{doha.lines[language][1]}</p>
+                          <div
+                            lang={language === 'pb' ? 'pa' : language}
+                            style={{ color: theme.sacredMaroon, textAlign: 'center' }}
+                            className="font-serif sacred-verse-typography font-bold text-sm sm:text-[15px] leading-relaxed space-y-0.5 !text-center select-text"
+                          >
+                            {dLines.map((l, lIdx) => (
+                              <p key={lIdx} className="!text-center">{l}</p>
+                            ))}
+                          </div>
+                          <p
+                            style={{ color: theme.textSecondary }}
+                            className="mt-1.5 text-[11px] sm:text-xs font-serif leading-relaxed opacity-90"
+                          >
+                            {dBh}
+                          </p>
                         </div>
-                        <p
-                          style={{ color: theme.textSecondary }}
-                          className="mt-1.5 text-[11px] sm:text-xs font-serif leading-relaxed opacity-90"
-                        >
-                          {doha.bhavarth[language]}
-                        </p>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 )}
               </div>

@@ -68,7 +68,12 @@ export interface GranthChapter {
   title: LocalizedText;
   subtitle: LocalizedText;
   description: LocalizedText;
+  lifeMessage?: LocalizedText;
   verses: GranthVerse[];
+  body?: string | { hi?: string; pb?: string; en?: string };
+  bodyHi?: string;
+  moolVani?: string;
+  content?: string;
 }
 
 export interface MasterGranth {

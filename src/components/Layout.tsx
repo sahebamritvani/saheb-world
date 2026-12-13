@@ -32,7 +32,6 @@ import {
   RefreshCw,
   RotateCcw,
   Smartphone,
-  Download,
   ExternalLink,
   CheckCircle2,
   Check,
@@ -2092,7 +2091,15 @@ export const Layout: React.FC<LayoutProps> = ({
                 title={language === 'pb' ? 'ਐਪ ਇੰਸਟਾਲ ਕਰੋ' : language === 'en' ? 'Install App' : 'ऐप इंस्टॉल करें'}
                 aria-label={language === 'pb' ? 'ਐਪ ਇੰਸਟਾਲ ਕਰੋ' : language === 'en' ? 'Install App' : 'ऐप इंस्टॉल करें'}
               >
-                <Download className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                <img
+                  src="/pwa-maskable-512x512.png"
+                  onError={(e) => {
+                    e.currentTarget.src = '/Saheb_World_icon.jpg';
+                  }}
+                  alt=""
+                  aria-hidden="true"
+                  className="w-4 h-4 rounded-[4px] object-contain shrink-0 bg-[#FAF4E6]"
+                />
                 <span className="text-[10px] sm:text-[0.6875rem] font-bold font-serif whitespace-nowrap sm:hidden">
                   {language === 'pb' ? 'ਇੰਸਟਾਲ' : language === 'en' ? 'Install' : 'इंस्टॉल'}
                 </span>
@@ -3357,7 +3364,15 @@ export const Layout: React.FC<LayoutProps> = ({
                       }}
                       className="w-full min-h-[48px] py-3.5 px-4 rounded-xl font-black font-serif text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg hover:brightness-105 active:scale-[0.98] transition cursor-pointer"
                     >
-                      <Download className="w-4 h-4 shrink-0" />
+                      <img
+                        src="/pwa-maskable-512x512.png"
+                        onError={(e) => {
+                          e.currentTarget.src = '/Saheb_World_icon.jpg';
+                        }}
+                        alt=""
+                        aria-hidden="true"
+                        className="w-5 h-5 rounded-md object-contain shrink-0 bg-[#FAF4E6]"
+                      />
                       <span>
                         {language === 'pb'
                           ? 'ਐਪ ਇੰਸਟਾਲ ਕਰੋ'
@@ -3621,7 +3636,15 @@ export const Layout: React.FC<LayoutProps> = ({
                 onClick={handleInstallClick}
                 className="min-h-[44px] px-3 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-serif font-bold text-xs flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
               >
-                <Download className="w-3.5 h-3.5 shrink-0" />
+                <img
+                  src="/pwa-maskable-512x512.png"
+                  onError={(e) => {
+                    e.currentTarget.src = '/Saheb_World_icon.jpg';
+                  }}
+                  alt=""
+                  aria-hidden="true"
+                  className="w-4 h-4 rounded-[4px] object-contain shrink-0 bg-[#FAF4E6]"
+                />
                 <span>{language === 'pb' ? 'ਇੰਸਟਾਲ' : language === 'en' ? 'Install' : 'इनस्टॉल'}</span>
               </button>
               <button

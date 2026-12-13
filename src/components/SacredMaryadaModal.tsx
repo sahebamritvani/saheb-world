@@ -9,17 +9,31 @@ import {
   WifiOff, 
   ChevronDown,
   ChevronUp,
-  ExternalLink
+  ExternalLink,
+  BookOpen
 } from 'lucide-react';
 import { Language, SACRED_BRANDING } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
 import { SHLOKA_DHYANAM_TEXT, Slot14FocusSection } from '../data/satyanaamDohas';
+import {
+  BANDICHHOD_VANDANA_ID,
+  getBandichhodVandanaPreviewStanzas,
+} from '../data/nitnem/bandichhodVandana';
+import {
+  getSlotRawJsonString,
+  SAHEB_SLOT_UPDATED_EVENT,
+} from '../utils/sahebDataStore';
+import {
+  ADMIN_SLOTS_UPDATED_EVENT,
+  SAHEB_DATA_UPDATED_EVENT,
+} from '../services/adminSlotInjectorStore';
 
 interface SacredMaryadaModalProps {
   isOpen: boolean;
   onClose: () => void;
   language: Language;
   onOpenSlot14?: (section: Slot14FocusSection) => void;
+  onOpenSlot1?: (sectionId: string) => void;
 }
 
 export const SacredMaryadaModal: React.FC<SacredMaryadaModalProps> = ({
@@ -27,17 +41,38 @@ export const SacredMaryadaModal: React.FC<SacredMaryadaModalProps> = ({
   onClose,
   language,
   onOpenSlot14,
+  onOpenSlot1,
 }) => {
   const { theme } = useAppTheme();
   const [dontShowToday, setDontShowToday] = useState(false);
   const [isTilakExpanded, setIsTilakExpanded] = useState(false);
+  const [isVandanaExpanded, setIsVandanaExpanded] = useState(false);
+  const [slot1Revision, setSlot1Revision] = useState(0);
   const modalRef = React.useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!isOpen) {
       setIsTilakExpanded(false);
+      setIsVandanaExpanded(false);
+      return;
     }
+    const refresh = () => setSlot1Revision((v) => v + 1);
+    window.addEventListener(SAHEB_SLOT_UPDATED_EVENT, refresh);
+    window.addEventListener(ADMIN_SLOTS_UPDATED_EVENT, refresh);
+    window.addEventListener(SAHEB_DATA_UPDATED_EVENT, refresh);
+    return () => {
+      window.removeEventListener(SAHEB_SLOT_UPDATED_EVENT, refresh);
+      window.removeEventListener(ADMIN_SLOTS_UPDATED_EVENT, refresh);
+      window.removeEventListener(SAHEB_DATA_UPDATED_EVENT, refresh);
+    };
   }, [isOpen]);
+
+  const vandanaData = React.useMemo(() => {
+    return getBandichhodVandanaPreviewStanzas(
+      getSlotRawJsonString(1),
+      isVandanaExpanded ? Infinity : 2
+    );
+  }, [isVandanaExpanded, slot1Revision, isOpen]);
 
   React.useEffect(() => {
     if (!isOpen) return;
@@ -81,6 +116,19 @@ export const SacredMaryadaModal: React.FC<SacredMaryadaModalProps> = ({
       window.dispatchEvent(
         new CustomEvent('sahebworld_open_slot14', {
           detail: { section: 'shloka-dhyanam' },
+        })
+      );
+    }
+  };
+
+  const handleOpenVandanaSlot1 = () => {
+    onClose();
+    if (onOpenSlot1) {
+      onOpenSlot1(BANDICHHOD_VANDANA_ID);
+    } else if (typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent('sahebworld_open_nitnem_section', {
+          detail: { sectionId: BANDICHHOD_VANDANA_ID },
         })
       );
     }
@@ -241,6 +289,130 @@ export const SacredMaryadaModal: React.FC<SacredMaryadaModalProps> = ({
               <p className="text-[10px] uppercase tracking-wider font-mono text-amber-700 dark:text-amber-400 font-bold">
                 साहेब बंदगी साहेब (Saheb Bandagi Saheb)
               </p>
+            </div>
+
+            {/* Live Slot #1 (1_vani_0_1) Bandichhod Satguru Kabir Saheb Vandana */}
+            <div
+              style={{
+                backgroundColor: theme.bgSecondary,
+                borderColor: theme.accentGold,
+              }}
+              className="p-4 rounded-2xl border-2 space-y-3 shadow-xs"
+            >
+              <div className="flex items-start gap-3">
+                <div
+                  style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold, color: theme.sacredMaroon }}
+                  className="w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 mt-0.5"
+                >
+                  <BookOpen className="w-4 h-4" />
+                </div>
+                <div className="flex-1 min-w-0 space-y-0.5">
+                  <span
+                    style={{ color: theme.accentGold }}
+                    className="text-[11px] font-bold uppercase tracking-wider block"
+                  >
+                    {language === 'pb'
+                      ? `ਨਿਤਨੇਮ ਮੰਗਲਾਚਰਨ · ${vandanaData.totalStanzas} ਪਦ (Slot #1)`
+                      : language === 'en'
+                      ? `Nitnem Invocation · ${vandanaData.totalStanzas} Stanzas (Slot #1)`
+                      : `नित्य पाठ मंगलाचरण · ${vandanaData.totalStanzas} पद (Slot #1)`}
+                  </span>
+                  <h4
+                    style={{ color: theme.sacredMaroon }}
+                    className="font-serif font-black text-sm sm:text-base leading-snug"
+                  >
+                    {vandanaData.title[language] || vandanaData.title.hi}
+                  </h4>
+                </div>
+              </div>
+
+              <div
+                style={{ borderColor: theme.borderOrnament }}
+                className="pt-2.5 border-t space-y-3 text-center"
+              >
+                {vandanaData.stanzas.map((stanza, idx) => {
+                  const stLines = stanza.lines[language] || stanza.lines.hi;
+                  const stBh = stanza.bhavarth[language] || stanza.bhavarth.hi;
+                  return (
+                    <div
+                      key={stanza.id}
+                      className={idx > 0 ? 'pt-2.5 border-t' : ''}
+                      style={idx > 0 ? { borderColor: theme.borderOrnament } : undefined}
+                    >
+                      <div
+                        lang={language === 'pb' ? 'pa' : language}
+                        style={{ color: theme.sacredMaroon, textAlign: 'center' }}
+                        className="font-serif font-bold text-xs sm:text-sm leading-relaxed space-y-0.5 !text-center select-text"
+                      >
+                        {stLines.map((lineText, lIdx) => (
+                          <p key={lIdx} className="!text-center">{lineText}</p>
+                        ))}
+                      </div>
+                      {isVandanaExpanded && stBh && (
+                        <p
+                          style={{ color: theme.textSecondary }}
+                          className="mt-1.5 text-[11px] sm:text-xs font-serif leading-relaxed opacity-90"
+                        >
+                          {stBh}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  aria-expanded={isVandanaExpanded}
+                  onClick={() => setIsVandanaExpanded((prev) => !prev)}
+                  style={{
+                    backgroundColor: theme.cardBg,
+                    borderColor: theme.cardBorder,
+                    color: theme.sacredMaroon,
+                  }}
+                  className="min-h-[44px] px-3.5 py-2 rounded-xl border text-xs font-bold font-serif flex items-center gap-1.5 hover:opacity-90 transition cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  {isVandanaExpanded ? (
+                    <ChevronUp className="w-4 h-4 shrink-0" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 shrink-0" />
+                  )}
+                  <span>
+                    {isVandanaExpanded
+                      ? language === 'pb'
+                        ? 'ਸਮੇਟੋ'
+                        : language === 'en'
+                        ? 'Collapse'
+                        : 'समेटें'
+                      : language === 'pb'
+                      ? 'ਪੂਰਾ ਪਾਠ ਇੱਥੇ ਖੋਲ੍ਹੋ'
+                      : language === 'en'
+                      ? 'Read Full Here'
+                      : 'पूरा पाठ यहीं खोलें'}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleOpenVandanaSlot1}
+                  style={{
+                    backgroundColor: theme.buttonPrimaryBg,
+                    color: theme.buttonPrimaryText,
+                  }}
+                  className="min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold font-serif flex items-center gap-1.5 shadow-sm hover:opacity-95 transition cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                  <span>
+                    {language === 'pb'
+                      ? 'Slot #1 ਖੋਲ੍ਹੋ'
+                      : language === 'en'
+                      ? 'Open Slot #1'
+                      : 'Slot #1 खोलें'}
+                  </span>
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                </button>
+              </div>
             </div>
 
             {/* Maryada Cards */}

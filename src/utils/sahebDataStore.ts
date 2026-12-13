@@ -9,6 +9,7 @@ import {
   stripSmartPasteTags,
 } from './textSanitizer';
 import bundledSahebWorldBackup from '../data/saheb-world-backup.json';
+import { BANDICHHOD_VANDANA_ID, BANDICHHOD_VANDANA_RECORD } from '../data/nitnem/bandichhodVandana';
 import { optimizeCloudinaryImageUrl } from './cloudinaryOptimizer';
 
 export const SAHEB_MASTER_DB_NAME = 'SahebWorldMasterDB';
@@ -416,7 +417,7 @@ export async function restoreDeletedKey(
     ...existing,
     deletedIds: nextDeleted,
     deletedKeys: nextDeleted,
-    updatedAt: Date.now(),
+    updatedAt: nextMonotonicTimestamp(existing.updatedAt),
   };
   await persistRecordEverywhere(nextRecord, 'update');
   return { ok: true };
@@ -433,7 +434,25 @@ export interface SlotStorageRecord {
   updatedAt: number;
 }
 
+export const RAW_CLEARED_TOMBSTONE = '__RAW_CLEARED__';
+
+export function isInternalDeletionTombstone(id: string): boolean {
+  return id === RAW_CLEARED_TOMBSTONE || id.startsWith('__title__:');
+}
+
+export function formatDeletionTombstoneLabel(id: string): string {
+  if (id.startsWith('__title__:')) {
+    return id.slice('__title__:'.length);
+  }
+  return id;
+}
+
+function nextMonotonicTimestamp(existingUpdatedAt?: number): number {
+  return Math.max(Date.now(), (existingUpdatedAt || 0) + 1);
+}
+
 const slotStoreMemory = new Map<number, SlotStorageRecord>();
+const bundledBaselineSlots = new Set<number>();
 const builtinCatalogMemory = new Map<number, SahebSlotItem[]>();
 const builtinLoadPromises = new Map<number, Promise<SahebSlotItem[]>>();
 
@@ -456,8 +475,55 @@ export function getBundledBackupData() {
   return bundledSahebWorldBackup;
 }
 
+const DUMMY_SLOT1_PHRASES = [
+  'पावन वचनों का अमृत सुमिरन',
+  'ਪਾਵਨ ਬਚਨਾਂ ਦਾ ਅੰਮ੍ਰਿਤ ਸਿਮਰਨ',
+  'sacred contemplation of satguru kabir saheb',
+];
+
+export function isDummySlot1Item(item: unknown): boolean {
+  if (!item || typeof item !== 'object') return false;
+  const obj = item as Record<string, unknown>;
+  // Never discard an item that has an authentic verses array (e.g. Vandana or 67 chapters)
+  if (Array.isArray(obj.verses) && obj.verses.length > 0) {
+    const allVersesDummy = obj.verses.every((v) => {
+      if (!v || typeof v !== 'object') return false;
+      const vo = v as Record<string, unknown>;
+      const vText = JSON.stringify(vo.lines || '').toLowerCase();
+      return DUMMY_SLOT1_PHRASES.some((p) => vText.includes(p.toLowerCase()));
+    });
+    if (!allVersesDummy) return false;
+  }
+  const linesStr = JSON.stringify(obj.lines ?? obj.content ?? obj.body ?? obj.moolVani ?? '').toLowerCase();
+  return DUMMY_SLOT1_PHRASES.some((p) => linesStr.includes(p.toLowerCase()));
+}
+
+export function stripDummySlot1Items(items: Record<string, unknown>[]): Record<string, unknown>[] {
+  return items.filter((it) => !isDummySlot1Item(it));
+}
+
+function stripDummySlot1FromRawJson(rawJson?: string): { rawJson: string; removed: number; itemCount: number } {
+  if (!rawJson || !rawJson.trim()) return { rawJson: '', removed: 0, itemCount: 0 };
+  const items = extractRawItemsFromJson(rawJson);
+  if (items.length === 0) return { rawJson, removed: 0, itemCount: 0 };
+  const cleaned = stripDummySlot1Items(items);
+  const removed = items.length - cleaned.length;
+  if (removed === 0) return { rawJson, removed: 0, itemCount: items.length };
+  return {
+    rawJson: cleaned.length > 0 ? JSON.stringify(cleaned, null, 2) : '',
+    removed,
+    itemCount: cleaned.length,
+  };
+}
+
 function isLegacyPlaceholderSlotPayload(slotNum: number, rawJson?: string): boolean {
   if (!rawJson || !rawJson.trim()) return false;
+  if (slotNum === 1) {
+    const items = extractRawItemsFromJson(rawJson);
+    if (items.length > 0 && items.every((it) => isDummySlot1Item(it))) {
+      return true;
+    }
+  }
   if (
     slotNum === 40 &&
     rawJson.includes('आचार्य परंपरा इतिहास (पावन वंशावली) — पावन प्रविष्टि') &&
@@ -526,10 +592,59 @@ try {
       itemCount: typeof rec.itemCount === 'number' ? rec.itemCount : 1,
       updatedAt: updAt,
     });
+    bundledBaselineSlots.add(slotNum);
   }
 } catch (e) {
   console.warn('Initial bundled backup memory load note:', e);
 }
+
+export function ensureSlot1BandichhodVandana(): void {
+  const slotNum = 1;
+  const slotId = 'slot-1-nitnem';
+  const existing = slotStoreMemory.get(slotNum);
+  const deletedSet = new Set([...(existing?.deletedIds || []), ...(existing?.deletedKeys || [])]);
+  if (
+    deletedSet.has(RAW_CLEARED_TOMBSTONE) ||
+    deletedSet.has(BANDICHHOD_VANDANA_ID) ||
+    deletedSet.has('__title__:बंदीछोड़ सतगुरु कबीर साहेब वंदना')
+  ) {
+    return;
+  }
+
+  const rawJson = existing?.rawJson || '';
+  const items = extractRawItemsFromJson(rawJson);
+  const foundIdx = items.findIndex((it) => {
+    if (!it || typeof it !== 'object') return false;
+    if (String(it.id || '').trim() === BANDICHHOD_VANDANA_ID) return true;
+    const titleObj = it.title;
+    const titleHi = typeof titleObj === 'string' ? titleObj : titleObj && typeof titleObj === 'object' ? String((titleObj as Record<string, unknown>).hi || '') : '';
+    return titleHi.includes('बंदीछोड़ सतगुरु कबीर साहेब वंदना');
+  });
+
+  const needsVandana =
+    foundIdx < 0 ||
+    !Array.isArray((items[foundIdx] as Record<string, unknown>).verses) ||
+    ((items[foundIdx] as Record<string, unknown>).verses as unknown[]).length < 2;
+
+  if (needsVandana) {
+    const cleaned = foundIdx >= 0 ? items.filter((_, idx) => idx !== foundIdx) : items;
+    const updatedItems = deduplicateSlotRawItems(1, cleaned, [BANDICHHOD_VANDANA_RECORD], true);
+    const rec: SlotStorageRecord = {
+      slotNumber: slotNum,
+      slotId,
+      rawJson: JSON.stringify(updatedItems, null, 2),
+      overrides: existing?.overrides || {},
+      deletedIds: Array.from(deletedSet),
+      deletedKeys: Array.from(deletedSet),
+      itemCount: updatedItems.length,
+      updatedAt: Math.max(existing?.updatedAt || 0, Date.now()),
+    };
+    slotStoreMemory.set(slotNum, rec);
+    idbPutMasterRecord(rec).catch(() => {});
+  }
+}
+
+ensureSlot1BandichhodVandana();
 
 export function extractChapterAndShabadNumbers(
   item: Record<string, unknown>,
@@ -584,7 +699,7 @@ export function extractChapterAndShabadNumbers(
     }
   }
 
-  if (chapterNum === null || !Number.isFinite(chapterNum) || chapterNum <= 0) {
+  if (chapterNum === null || !Number.isFinite(chapterNum) || chapterNum < 0) {
     chapterNum = 1;
   }
 
@@ -693,6 +808,39 @@ export function normalizeLooseText(val: string): string {
     .trim()
     .toLowerCase()
     .replace(/\s+/g, ' ');
+}
+
+export function collectRawItemDeletionTokens(
+  item: Record<string, unknown>,
+  slotId?: string,
+  idx?: number
+): string[] {
+  const tokens: string[] = [];
+  if (typeof item.id === 'string' && item.id.trim()) {
+    tokens.push(item.id.trim());
+  } else if (slotId && typeof idx === 'number') {
+    tokens.push(`${slotId}-item-${idx + 1}`);
+  }
+  if (typeof item.compositeKey === 'string' && item.compositeKey.trim()) {
+    tokens.push(item.compositeKey.trim());
+  }
+  const normTitle = normalizeLooseText(extractItemTitleText(item));
+  if (normTitle) {
+    tokens.push(`__title__:${normTitle}`);
+  }
+  return Array.from(new Set(tokens));
+}
+
+export function isRawItemDeleted(
+  item: Record<string, unknown>,
+  deletedSet: Set<string>,
+  slotId?: string,
+  idx?: number
+): boolean {
+  if (!deletedSet || deletedSet.size === 0) return false;
+  if (deletedSet.has(RAW_CLEARED_TOMBSTONE)) return true;
+  const tokens = collectRawItemDeletionTokens(item, slotId, idx);
+  return tokens.some((t) => deletedSet.has(t));
 }
 
 export function deduplicateSlotRawItems(
@@ -820,50 +968,115 @@ export function deduplicateSlotRawItems(
 
 export function mergeSlotRecordNonDestructive(
   baseRecord: SlotStorageRecord,
-  incomingRecord: Partial<SlotStorageRecord>
+  incomingRecord: Partial<SlotStorageRecord>,
+  options?: { incomingHasAuthoritativeDeletes?: boolean }
 ): SlotStorageRecord {
   const slotNum = baseRecord.slotNumber;
-  const baseItems = baseRecord.rawJson ? extractRawItemsFromJson(baseRecord.rawJson) : [];
-  const incomingRaw = typeof incomingRecord.rawJson === 'string' ? incomingRecord.rawJson : '';
-  const incomingItems = incomingRaw ? extractRawItemsFromJson(incomingRaw) : [];
+  const slotId = baseRecord.slotId;
+  const isBaseBaseline = bundledBaselineSlots.has(slotNum);
+  const incomingHasExplicitDeletes =
+    Boolean(options?.incomingHasAuthoritativeDeletes) ||
+    Array.isArray(incomingRecord.deletedIds) ||
+    Array.isArray(incomingRecord.deletedKeys);
 
-  let finalRawJson = baseRecord.rawJson;
-  let finalCount = baseRecord.itemCount;
-
-  if (incomingItems.length > 0) {
-    if (baseItems.length > 0) {
-      const mergedItems = deduplicateSlotRawItems(slotNum, baseItems, incomingItems, true);
-      finalRawJson = JSON.stringify(mergedItems, null, 2);
-      finalCount = mergedItems.length;
-    } else {
-      finalRawJson = incomingRaw;
-      finalCount = incomingItems.length;
-    }
-  }
-
-  const mergedOverrides = {
-    ...(baseRecord.overrides || {}),
-    ...((incomingRecord.overrides as Record<string, Record<string, unknown>>) || {}),
-  };
-
-  const mergedDeletedIds = Array.from(
+  const baseDeletedList = Array.from(new Set([...(baseRecord.deletedIds || []), ...(baseRecord.deletedKeys || [])]));
+  const incomingDeletedList = Array.from(
     new Set([
-      ...(baseRecord.deletedIds || []),
-      ...(baseRecord.deletedKeys || []),
       ...(Array.isArray(incomingRecord.deletedIds) ? incomingRecord.deletedIds.map(String) : []),
       ...(Array.isArray(incomingRecord.deletedKeys) ? incomingRecord.deletedKeys.map(String) : []),
     ])
   );
 
+  const baseTs = baseRecord.updatedAt || 0;
+  const incomingTs = typeof incomingRecord.updatedAt === 'number' ? incomingRecord.updatedAt : 0;
+
+  const baseHasCleared = baseDeletedList.includes(RAW_CLEARED_TOMBSTONE);
+  const incomingHasCleared = incomingDeletedList.includes(RAW_CLEARED_TOMBSTONE);
+
+  let mergedDeletedIds = Array.from(new Set([...baseDeletedList, ...incomingDeletedList]));
+  if (incomingHasExplicitDeletes && incomingTs > baseTs && !incomingHasCleared && baseHasCleared) {
+    // Incoming record represents a fresh inject or reset strictly newer than the cleared base
+    mergedDeletedIds = incomingDeletedList;
+  } else if (
+    incomingHasExplicitDeletes &&
+    incomingTs > baseTs &&
+    incomingDeletedList.length === 0 &&
+    baseDeletedList.length > 0 &&
+    incomingRecord.rawJson &&
+    incomingRecord.rawJson.trim()
+  ) {
+    // Explicit canonical reset (deletedIds intentionally reset to []) strictly newer than old deleted state
+    mergedDeletedIds = [];
+  } else if (baseHasCleared && !incomingHasCleared && incomingTs > baseTs && incomingRecord.rawJson && incomingRecord.rawJson.trim()) {
+    mergedDeletedIds = mergedDeletedIds.filter((id) => id !== RAW_CLEARED_TOMBSTONE);
+  } else if (incomingHasCleared && (isBaseBaseline || incomingTs >= baseTs)) {
+    if (!mergedDeletedIds.includes(RAW_CLEARED_TOMBSTONE)) {
+      mergedDeletedIds.push(RAW_CLEARED_TOMBSTONE);
+    }
+  }
+
+  const deletedSet = new Set(mergedDeletedIds);
+  const rawClearedActive = deletedSet.has(RAW_CLEARED_TOMBSTONE);
+  const incomingIsStaleLegacy = !isBaseBaseline && !incomingHasExplicitDeletes && incomingTs > 0 && incomingTs <= baseTs;
+
+  const rawBaseItems = baseRecord.rawJson ? extractRawItemsFromJson(baseRecord.rawJson) : [];
+  const baseItemsCleaned = slotNum === 1 ? stripDummySlot1Items(rawBaseItems) : rawBaseItems;
+  const baseItems = rawClearedActive
+    ? []
+    : baseItemsCleaned.filter((it, idx) => !isRawItemDeleted(it, deletedSet, slotId, idx));
+
+  const incomingRaw = incomingIsStaleLegacy
+    ? ''
+    : typeof incomingRecord.rawJson === 'string'
+    ? incomingRecord.rawJson
+    : '';
+  const rawIncomingItems = incomingRaw ? extractRawItemsFromJson(incomingRaw) : [];
+  const incomingItemsCleaned = slotNum === 1 ? stripDummySlot1Items(rawIncomingItems) : rawIncomingItems;
+  const incomingItems = rawClearedActive
+    ? []
+    : incomingItemsCleaned.filter((it, idx) => !isRawItemDeleted(it, deletedSet, slotId, idx));
+
+  let finalRawJson = '';
+  let finalCount = 0;
+
+  if (rawClearedActive) {
+    finalRawJson = '';
+    finalCount = 0;
+  } else if (incomingItems.length > 0 && baseItems.length > 0) {
+    const mergedItems = deduplicateSlotRawItems(slotNum, baseItems, incomingItems, true);
+    finalRawJson = JSON.stringify(mergedItems, null, 2);
+    finalCount = mergedItems.length;
+  } else if (incomingItems.length > 0) {
+    finalRawJson = JSON.stringify(incomingItems, null, 2);
+    finalCount = incomingItems.length;
+  } else if (baseItems.length > 0) {
+    finalRawJson = JSON.stringify(baseItems, null, 2);
+    finalCount = baseItems.length;
+  }
+
+  const mergedOverrides: Record<string, Record<string, unknown>> = {
+    ...(baseRecord.overrides || {}),
+    ...((incomingRecord.overrides as Record<string, Record<string, unknown>>) || {}),
+  };
+  for (const key of Object.keys(mergedOverrides)) {
+    if (deletedSet.has(key)) {
+      delete mergedOverrides[key];
+    }
+  }
+
+  if (incomingHasExplicitDeletes || incomingTs > baseTs) {
+    bundledBaselineSlots.delete(slotNum);
+  }
+
   return {
     slotNumber: slotNum,
-    slotId: baseRecord.slotId,
+    slotId,
     rawJson: finalRawJson,
     overrides: mergedOverrides,
     deletedIds: mergedDeletedIds,
     deletedKeys: mergedDeletedIds,
     itemCount: finalCount,
-    updatedAt: Math.max(baseRecord.updatedAt || 0, incomingRecord.updatedAt || Date.now()),
+    updatedAt: Math.max(baseTs, incomingTs || Date.now()),
   };
 }
 
@@ -1312,6 +1525,38 @@ async function legacyIdbPut(slotId: string, envelope: { rawJson: string; updated
   }
 }
 
+async function legacyIdbDelete(slotId: string): Promise<void> {
+  const database = await openLegacyAdminDb();
+  if (!database) return;
+  try {
+    await new Promise<void>((resolve) => {
+      const tx = database.transaction(SAHEB_LEGACY_IDB_STORE, 'readwrite');
+      tx.objectStore(SAHEB_LEGACY_IDB_STORE).delete(slotId);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    });
+  } catch {
+  } finally {
+    database.close();
+  }
+}
+
+async function legacyIdbClearAll(): Promise<void> {
+  const database = await openLegacyAdminDb();
+  if (!database) return;
+  try {
+    await new Promise<void>((resolve) => {
+      const tx = database.transaction(SAHEB_LEGACY_IDB_STORE, 'readwrite');
+      tx.objectStore(SAHEB_LEGACY_IDB_STORE).clear();
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    });
+  } catch {
+  } finally {
+    database.close();
+  }
+}
+
 // ---------------------------------------------------------------------------
 // `localStorage` Mirror (`saheb_world_injected_data_v1` + legacy keys)
 // ---------------------------------------------------------------------------
@@ -1401,13 +1646,22 @@ function hydrateSyncFromLocalStorage(): void {
             slotStoreMemory.set(slotNum, {
               slotNumber: slotNum,
               slotId,
-              rawJson: typeof vObj.rawJson === 'string' ? vObj.rawJson : '',
+              rawJson: lsDeleted.includes(RAW_CLEARED_TOMBSTONE)
+                ? ''
+                : typeof vObj.rawJson === 'string'
+                ? vObj.rawJson
+                : '',
               overrides: vObj.overrides && typeof vObj.overrides === 'object' ? vObj.overrides : {},
               deletedIds: lsDeleted,
               deletedKeys: lsDeleted,
-              itemCount: typeof vObj.itemCount === 'number' ? vObj.itemCount : 0,
+              itemCount: lsDeleted.includes(RAW_CLEARED_TOMBSTONE)
+                ? 0
+                : typeof vObj.itemCount === 'number'
+                ? vObj.itemCount
+                : 0,
               updatedAt: typeof vObj.updatedAt === 'number' ? vObj.updatedAt : Date.now(),
             });
+            bundledBaselineSlots.delete(slotNum);
           }
         }
       }
@@ -1465,6 +1719,45 @@ function hydrateSyncFromLocalStorage(): void {
     if (legacySggsMerged.length > 0) {
       mergeLegacySggsIntoSlot8(legacySggsMerged);
     }
+
+    // Boot sanitization: purge any cached dummy placeholder entries for Slot #1 in localStorage
+    const slot1Mem = slotStoreMemory.get(1);
+    if (slot1Mem?.rawJson) {
+      const cleaned = stripDummySlot1FromRawJson(slot1Mem.rawJson);
+      if (cleaned.removed > 0) {
+        const nextSlot1: SlotStorageRecord = {
+          ...slot1Mem,
+          rawJson: cleaned.rawJson,
+          itemCount: cleaned.itemCount,
+          updatedAt: Math.max(slot1Mem.updatedAt || 0, Date.now()),
+        };
+        slotStoreMemory.set(1, nextSlot1);
+      }
+    }
+    const legacySlot1Key = `${SAHEB_LEGACY_SLOT_PREFIX}slot-1-nitnem`;
+    const legacySlot1Val = localStorage.getItem(legacySlot1Key);
+    if (legacySlot1Val && DUMMY_SLOT1_PHRASES.some((p) => legacySlot1Val.toLowerCase().includes(p.toLowerCase()))) {
+      const freshSlot1 = slotStoreMemory.get(1);
+      if (freshSlot1?.rawJson) {
+        try {
+          localStorage.setItem(
+            legacySlot1Key,
+            JSON.stringify({
+              rawJson: freshSlot1.rawJson,
+              updatedAt: freshSlot1.updatedAt,
+              itemCount: freshSlot1.itemCount,
+            })
+          );
+        } catch {
+          localStorage.removeItem(legacySlot1Key);
+        }
+      } else {
+        localStorage.removeItem(legacySlot1Key);
+      }
+      syncLocalStorageMirror();
+    }
+
+    ensureSlot1BandichhodVandana();
   } catch {}
 }
 
@@ -1562,6 +1855,7 @@ async function persistRecordEverywhere(
   record: SlotStorageRecord,
   action: 'inject' | 'update' | 'delete' | 'purge-single' = 'update'
 ): Promise<{ ok: boolean; offlineSaved: boolean }> {
+  bundledBaselineSlots.delete(record.slotNumber);
   slotStoreMemory.set(record.slotNumber, record);
 
   if (typeof window !== 'undefined') {
@@ -1589,6 +1883,8 @@ async function persistRecordEverywhere(
       updatedAt: record.updatedAt,
       itemCount: record.itemCount,
     });
+  } else {
+    await legacyIdbDelete(record.slotId);
   }
 
   emitSlotUpdatedEvents(record.slotNumber, action, record.itemCount);
@@ -1599,20 +1895,24 @@ async function persistRecordEverywhere(
     const deletedIdsSafe = Array.from(
       new Set([...(record.deletedIds || []), ...(record.deletedKeys || [])])
     ).slice(0, 2000);
-    // Keep within Firestore 1MiB document limit & 900,000 rules field caps
-    if (rawJsonSafe.length <= 850_000 && overridesJson.length <= 850_000) {
+    // Keep within Firestore 1MiB document limit & exact firestore.rules allowlist
+    if (
+      record.slotNumber >= 1 &&
+      record.slotNumber <= 59 &&
+      rawJsonSafe.length <= 850_000 &&
+      overridesJson.length <= 850_000
+    ) {
       await setDoc(doc(db, 'injected_slots', record.slotId), {
         slotNumber: record.slotNumber,
         slotId: record.slotId,
         rawJson: rawJsonSafe,
         overridesJson,
         deletedIds: deletedIdsSafe,
-        deletedKeys: deletedIdsSafe,
         itemCount: record.itemCount,
         updatedAt: record.updatedAt,
       });
     }
-    if (rawJsonSafe && rawJsonSafe.length <= 850_000) {
+    if (rawJsonSafe.length <= 850_000) {
       await setDoc(doc(db, 'saheb_world_public_data', record.slotId), {
         rawJson: rawJsonSafe,
         updatedAt: record.updatedAt,
@@ -1994,8 +2294,14 @@ export function getSlotDeletedIds(slotOrId: number | string): string[] {
 }
 
 export function getSlotInjectedItemsRaw(slotOrId: number | string): Record<string, unknown>[] {
-  const rawJson = getSlotRawJsonString(slotOrId);
-  return extractRawItemsFromJson(rawJson);
+  const slotId = resolveCanonicalSlotId(slotOrId) || '';
+  const rec = getSlotRecord(slotOrId);
+  if (!rec?.rawJson) return [];
+  const deletedSet = new Set([...(rec.deletedIds || []), ...(rec.deletedKeys || [])]);
+  if (deletedSet.has(RAW_CLEARED_TOMBSTONE)) return [];
+  return extractRawItemsFromJson(rec.rawJson).filter(
+    (raw, idx) => !isRawItemDeleted(raw, deletedSet, slotId, idx)
+  );
 }
 
 /**
@@ -2007,12 +2313,13 @@ export function getSlotItems(slotNumber: number): SahebSlotItem[] {
   const slotNum = resolveSlotNumber(slotNumber);
   if (!slotNum) return [];
 
+  const slotId = SLOT_NUMBER_TO_ID.get(slotNum) || `slot-${slotNum}`;
   const record = slotStoreMemory.get(slotNum);
   const overrides = record?.overrides || {};
-  const deletedSet = new Set(record?.deletedIds || []);
+  const deletedSet = new Set([...(record?.deletedIds || []), ...(record?.deletedKeys || [])]);
 
   const builtinItems = (builtinCatalogMemory.get(slotNum) || [])
-    .filter((b) => !deletedSet.has(b.id))
+    .filter((b) => !deletedSet.has(b.id) && !(b.compositeKey && deletedSet.has(b.compositeKey)))
     .map((b, idx) => {
       const ov = overrides[b.id];
       if (!ov) return b;
@@ -2025,12 +2332,13 @@ export function getSlotItems(slotNumber: number): SahebSlotItem[] {
       return normalizeRawRecordToSlotItem(mergedRaw, slotNum, 'edited', idx);
     });
 
+  const rawCleared = deletedSet.has(RAW_CLEARED_TOMBSTONE);
   const injectedRaw =
-    record?.rawJson && !isLegacyPlaceholderSlotPayload(slotNum, record.rawJson)
+    !rawCleared && record?.rawJson && !isLegacyPlaceholderSlotPayload(slotNum, record.rawJson)
       ? extractRawItemsFromJson(record.rawJson)
       : [];
   const injectedNormalized = injectedRaw
-    .filter((raw) => !raw.id || !deletedSet.has(String(raw.id)))
+    .filter((raw, idx) => !isRawItemDeleted(raw, deletedSet, slotId, idx))
     .map((raw, idx) => normalizeRawRecordToSlotItem(raw, slotNum, 'injected', idx));
 
   // If an injected item carries the exact same id as a built-in item, let the injected item take precedence without duplicates
@@ -2068,16 +2376,110 @@ export async function setSlotInjectedPayload(
   const sanitizedRaw = sanitizeRawPayloadTags(rawJson);
   const items = extractRawItemsFromJson(sanitizedRaw);
   const existing = slotStoreMemory.get(slotNum);
-  const mergedDeleted = Array.from(new Set([...(existing?.deletedIds || []), ...(existing?.deletedKeys || [])]));
+  const itemTokenSet = new Set<string>();
+  items.forEach((it, idx) => {
+    collectRawItemDeletionTokens(it, slotId, idx).forEach((t) => itemTokenSet.add(t));
+  });
+
+  const existingDeleted = Array.from(new Set([...(existing?.deletedIds || []), ...(existing?.deletedKeys || [])]));
+  let nextDeleted: string[];
+  if (items.length > 0 && sanitizedRaw.trim()) {
+    nextDeleted = existingDeleted.filter((t) => t !== RAW_CLEARED_TOMBSTONE && !itemTokenSet.has(t));
+  } else {
+    nextDeleted = Array.from(new Set([...existingDeleted, RAW_CLEARED_TOMBSTONE]));
+  }
+
+  const record: SlotStorageRecord = {
+    slotNumber: slotNum,
+    slotId,
+    rawJson: items.length > 0 ? sanitizedRaw : '',
+    overrides: existing?.overrides || {},
+    deletedIds: nextDeleted,
+    deletedKeys: nextDeleted,
+    itemCount: items.length > 0 ? (itemCountOverride ?? items.length) : 0,
+    updatedAt: nextMonotonicTimestamp(existing?.updatedAt),
+  };
+
+  const res = await persistRecordEverywhere(record, 'inject');
+  return { ok: res.ok, itemCount: record.itemCount, offlineSaved: res.offlineSaved };
+}
+
+/**
+ * Permanently deletes items from a slot's injected/preseeded payload while recording tombstones
+ * (including RAW_CLEARED_TOMBSTONE when emptied) so bundled backups cannot resurrect them on reload.
+ */
+export async function clearOrDeleteSlotPayloadItems(
+  slotOrId: number | string,
+  nextRawJson: string,
+  nextItemCount: number,
+  deletedTokens: string[] = []
+): Promise<{ ok: boolean; itemCount: number; offlineSaved: boolean }> {
+  const slotNum = resolveSlotNumber(slotOrId);
+  const slotId = resolveCanonicalSlotId(slotOrId);
+  if (!slotNum || !slotId) {
+    return { ok: false, itemCount: 0, offlineSaved: true };
+  }
+
+  const existing = slotStoreMemory.get(slotNum);
+  const cleanRaw = nextItemCount > 0 ? sanitizeRawPayloadTags(nextRawJson) : '';
+  const items = cleanRaw ? extractRawItemsFromJson(cleanRaw) : [];
+  const finalCount = items.length > 0 ? (nextItemCount || items.length) : 0;
+
+  const nextOverrides = { ...(existing?.overrides || {}) };
+  deletedTokens.forEach((tok) => {
+    delete nextOverrides[tok];
+  });
+
+  const mergedDeleted = Array.from(
+    new Set([
+      ...(existing?.deletedIds || []),
+      ...(existing?.deletedKeys || []),
+      ...deletedTokens.filter(Boolean),
+      ...(finalCount === 0 ? [RAW_CLEARED_TOMBSTONE] : []),
+    ])
+  ).filter((tok) => (finalCount > 0 ? tok !== RAW_CLEARED_TOMBSTONE : true));
+
+  const record: SlotStorageRecord = {
+    slotNumber: slotNum,
+    slotId,
+    rawJson: finalCount > 0 ? cleanRaw : '',
+    overrides: nextOverrides,
+    deletedIds: mergedDeleted,
+    deletedKeys: mergedDeleted,
+    itemCount: finalCount,
+    updatedAt: nextMonotonicTimestamp(existing?.updatedAt),
+  };
+
+  const res = await persistRecordEverywhere(record, 'delete');
+  return { ok: res.ok, itemCount: record.itemCount, offlineSaved: res.offlineSaved };
+}
+
+/**
+ * Resets a slot cleanly to canonical data, clearing all deletion tombstones and overrides.
+ */
+export async function resetSlotToCanonicalPayload(
+  slotOrId: number | string,
+  canonicalRawJson: string,
+  itemCountOverride?: number
+): Promise<{ ok: boolean; itemCount: number; offlineSaved: boolean }> {
+  const slotNum = resolveSlotNumber(slotOrId);
+  const slotId = resolveCanonicalSlotId(slotOrId);
+  if (!slotNum || !slotId) {
+    return { ok: false, itemCount: 0, offlineSaved: true };
+  }
+
+  const sanitizedRaw = sanitizeRawPayloadTags(canonicalRawJson);
+  const items = extractRawItemsFromJson(sanitizedRaw);
+  const existing = slotStoreMemory.get(slotNum);
   const record: SlotStorageRecord = {
     slotNumber: slotNum,
     slotId,
     rawJson: sanitizedRaw,
-    overrides: existing?.overrides || {},
-    deletedIds: mergedDeleted,
-    deletedKeys: mergedDeleted,
+    overrides: {},
+    deletedIds: [],
+    deletedKeys: [],
     itemCount: itemCountOverride ?? items.length,
-    updatedAt: Date.now(),
+    updatedAt: nextMonotonicTimestamp(existing?.updatedAt),
   };
 
   const res = await persistRecordEverywhere(record, 'inject');
@@ -2114,9 +2516,12 @@ export async function saveInjectedItem(
     .sort((a, b) => (a.order !== b.order ? a.order - b.order : a.idx - b.idx))
     .map((x) => x.entry);
 
+  const savedTokens = new Set(collectRawItemDeletionTokens(cleanedItem, slotId, existingIdx >= 0 ? existingIdx : nextList.length - 1));
+  savedTokens.add(targetId);
+
   const nextDeletedAfterSave = Array.from(
     new Set([...(existing?.deletedIds || []), ...(existing?.deletedKeys || [])])
-  ).filter((id) => id !== targetId);
+  ).filter((id) => id !== RAW_CLEARED_TOMBSTONE && !savedTokens.has(id));
 
   const record: SlotStorageRecord = {
     slotNumber: slotNum,
@@ -2126,7 +2531,7 @@ export async function saveInjectedItem(
     deletedIds: nextDeletedAfterSave,
     deletedKeys: nextDeletedAfterSave,
     itemCount: nextSorted.length,
-    updatedAt: Date.now(),
+    updatedAt: nextMonotonicTimestamp(existing?.updatedAt),
   };
 
   await persistRecordEverywhere(record, 'inject');
@@ -2162,17 +2567,45 @@ export async function updateOrDeleteAnyItem(
   };
 
   const injectedList = existing.rawJson ? extractRawItemsFromJson(existing.rawJson) : [];
-  const injIdx = injectedList.findIndex((it, i) => String(it.id || `${slotId}-item-${i + 1}`) === itemId);
+  const injIdx = injectedList.findIndex(
+    (it, i) =>
+      String(it.id || `${slotId}-item-${i + 1}`) === itemId ||
+      (typeof it.compositeKey === 'string' && it.compositeKey === itemId)
+  );
 
-  // Case 1: Target is an admin-injected item
+  // Case 1: Target is an admin-injected / preseeded rawJson item
   if (injIdx >= 0) {
     if (updatedItem === null) {
-      const nextInjected = injectedList.filter((_, i) => i !== injIdx);
+      const targetRaw = injectedList[injIdx];
+      const tokens = collectRawItemDeletionTokens(targetRaw, slotId, injIdx);
+      const nextInjected = injectedList.filter(
+        (it, i) =>
+          i !== injIdx &&
+          String(it.id || `${slotId}-item-${i + 1}`) !== itemId &&
+          String(it.compositeKey || '') !== itemId
+      );
+      const nextOverrides = { ...(existing.overrides || {}) };
+      delete nextOverrides[itemId];
+      tokens.forEach((t) => delete nextOverrides[t]);
+
+      const nextDeleted = Array.from(
+        new Set([
+          ...(existing.deletedIds || []),
+          ...(existing.deletedKeys || []),
+          itemId,
+          ...tokens,
+          ...(nextInjected.length === 0 ? [RAW_CLEARED_TOMBSTONE] : []),
+        ])
+      );
+
       const nextRecord: SlotStorageRecord = {
         ...existing,
         rawJson: nextInjected.length > 0 ? JSON.stringify(nextInjected, null, 2) : '',
+        overrides: nextOverrides,
+        deletedIds: nextDeleted,
+        deletedKeys: nextDeleted,
         itemCount: nextInjected.length,
-        updatedAt: Date.now(),
+        updatedAt: nextMonotonicTimestamp(existing.updatedAt),
       };
       await persistRecordEverywhere(nextRecord, 'delete');
       return { ok: true, action: 'deleted-injected' };
@@ -2185,11 +2618,16 @@ export async function updateOrDeleteAnyItem(
       ...cleanedUpdate,
       id: itemId,
     };
+    const nextDeleted = Array.from(
+      new Set([...(existing.deletedIds || []), ...(existing.deletedKeys || [])])
+    ).filter((id) => id !== RAW_CLEARED_TOMBSTONE && id !== itemId);
     const nextRecord: SlotStorageRecord = {
       ...existing,
       rawJson: JSON.stringify(nextInjected, null, 2),
+      deletedIds: nextDeleted,
+      deletedKeys: nextDeleted,
       itemCount: nextInjected.length,
-      updatedAt: Date.now(),
+      updatedAt: nextMonotonicTimestamp(existing.updatedAt),
     };
     await persistRecordEverywhere(nextRecord, 'update');
     return { ok: true, action: 'updated-injected' };
@@ -2197,7 +2635,20 @@ export async function updateOrDeleteAnyItem(
 
   // Case 2: Target is a built-in default item (save override or deletion tombstone)
   if (updatedItem === null) {
-    const nextDeleted = Array.from(new Set([...(existing.deletedIds || []), ...(existing.deletedKeys || []), itemId]));
+    const matchedBuiltin = (builtinCatalogMemory.get(slotNum) || []).find(
+      (b) => b.id === itemId || b.compositeKey === itemId
+    );
+    const extraTokens: string[] = [];
+    if (matchedBuiltin?.compositeKey) extraTokens.push(matchedBuiltin.compositeKey);
+
+    const nextDeleted = Array.from(
+      new Set([
+        ...(existing.deletedIds || []),
+        ...(existing.deletedKeys || []),
+        itemId,
+        ...extraTokens,
+      ])
+    );
     const nextOverrides = { ...(existing.overrides || {}) };
     delete nextOverrides[itemId];
     const nextRecord: SlotStorageRecord = {
@@ -2205,7 +2656,7 @@ export async function updateOrDeleteAnyItem(
       overrides: nextOverrides,
       deletedIds: nextDeleted,
       deletedKeys: nextDeleted,
-      updatedAt: Date.now(),
+      updatedAt: nextMonotonicTimestamp(existing.updatedAt),
     };
     await persistRecordEverywhere(nextRecord, 'delete');
     return { ok: true, action: 'deleted-builtin' };
@@ -2228,7 +2679,7 @@ export async function updateOrDeleteAnyItem(
     overrides: nextOverrides,
     deletedIds: nextDeleted,
     deletedKeys: nextDeleted,
-    updatedAt: Date.now(),
+    updatedAt: nextMonotonicTimestamp(existing.updatedAt),
   };
   await persistRecordEverywhere(nextRecord, 'update');
   return { ok: true, action: 'updated-builtin' };
@@ -2258,7 +2709,7 @@ export async function restoreBuiltinItem(
     overrides: nextOverrides,
     deletedIds: nextDeleted,
     deletedKeys: nextDeleted,
-    updatedAt: Date.now(),
+    updatedAt: nextMonotonicTimestamp(existing.updatedAt),
   };
   await persistRecordEverywhere(nextRecord, 'update');
   return { ok: true };
@@ -2269,6 +2720,7 @@ export async function purgeSlotData(slotOrId: number | string): Promise<void> {
   const slotId = resolveCanonicalSlotId(slotOrId);
   if (!slotNum || !slotId) return;
 
+  bundledBaselineSlots.delete(slotNum);
   slotStoreMemory.delete(slotNum);
   if (typeof window !== 'undefined') {
     try {
@@ -2277,6 +2729,7 @@ export async function purgeSlotData(slotOrId: number | string): Promise<void> {
     syncLocalStorageMirror();
   }
   await idbDeleteMasterRecord(slotNum);
+  await legacyIdbDelete(slotId);
 
   emitSlotUpdatedEvents(slotNum, 'purge-single');
 
@@ -2288,6 +2741,7 @@ export async function purgeSlotData(slotOrId: number | string): Promise<void> {
 }
 
 export async function purgeAllSlotsData(): Promise<void> {
+  bundledBaselineSlots.clear();
   slotStoreMemory.clear();
   if (typeof window !== 'undefined') {
     try {
@@ -2299,6 +2753,7 @@ export async function purgeAllSlotsData(): Promise<void> {
     } catch {}
   }
   await idbClearAllMasterRecords();
+  await legacyIdbClearAll();
   emitSlotUpdatedEvents('all', 'purge');
 }
 
@@ -2397,19 +2852,23 @@ export async function batchRestoreSlotRecords(records: SlotStorageRecord[]): Pro
     const deletedIdsSafe = Array.from(
       new Set([...(record.deletedIds || []), ...(record.deletedKeys || [])])
     ).slice(0, 2000);
-    if (rawJsonSafe.length <= 850_000 && overridesJson.length <= 850_000) {
+    if (
+      record.slotNumber >= 1 &&
+      record.slotNumber <= 59 &&
+      rawJsonSafe.length <= 850_000 &&
+      overridesJson.length <= 850_000
+    ) {
       await setDoc(doc(db, 'injected_slots', record.slotId), {
         slotNumber: record.slotNumber,
         slotId: record.slotId,
         rawJson: rawJsonSafe,
         overridesJson,
         deletedIds: deletedIdsSafe,
-        deletedKeys: deletedIdsSafe,
         itemCount: record.itemCount,
         updatedAt: record.updatedAt,
       }).catch(() => {});
     }
-    if (rawJsonSafe && rawJsonSafe.length <= 850_000) {
+    if (rawJsonSafe.length <= 850_000) {
       await setDoc(doc(db, 'saheb_world_public_data', record.slotId), {
         rawJson: rawJsonSafe,
         updatedAt: record.updatedAt,
@@ -2445,12 +2904,28 @@ export async function hydrateSahebMasterStore(): Promise<void> {
           if (cursor) {
             const val = cursor.value as SlotStorageRecord | undefined;
             if (val && typeof val.slotNumber === 'number') {
-              const existing = slotStoreMemory.get(val.slotNumber);
+              let incomingVal = val;
+              if (val.slotNumber === 1 && val.rawJson) {
+                const cleaned = stripDummySlot1FromRawJson(val.rawJson);
+                if (cleaned.removed > 0) {
+                  incomingVal = {
+                    ...val,
+                    rawJson: cleaned.rawJson,
+                    itemCount: cleaned.itemCount,
+                  };
+                  changed = true;
+                }
+              }
+              const existing = slotStoreMemory.get(incomingVal.slotNumber);
               if (existing) {
-                slotStoreMemory.set(val.slotNumber, mergeSlotRecordNonDestructive(existing, val));
+                slotStoreMemory.set(
+                  incomingVal.slotNumber,
+                  mergeSlotRecordNonDestructive(existing, incomingVal, { incomingHasAuthoritativeDeletes: true })
+                );
                 changed = true;
-              } else {
-                slotStoreMemory.set(val.slotNumber, val);
+              } else if (!isLegacyPlaceholderSlotPayload(incomingVal.slotNumber, incomingVal.rawJson)) {
+                bundledBaselineSlots.delete(incomingVal.slotNumber);
+                slotStoreMemory.set(incomingVal.slotNumber, incomingVal);
                 changed = true;
               }
             }
@@ -2495,19 +2970,41 @@ export async function hydrateSahebMasterStore(): Promise<void> {
                   const slotId = SLOT_NUMBER_TO_ID.get(slotNum)!;
                   const existing = slotStoreMemory.get(slotNum);
                   const upd = typeof val.updatedAt === 'number' ? val.updatedAt : Date.now();
-                  if (!existing || existing.updatedAt < upd || (!existing.rawJson && val.rawJson)) {
-                    const rec: SlotStorageRecord = {
-                      slotNumber: slotNum,
-                      slotId,
-                      rawJson: val.rawJson,
-                      overrides: existing?.overrides || {},
-                      deletedIds: existing?.deletedIds || [],
-                      itemCount: val.itemCount || extractRawItemsFromJson(val.rawJson).length,
-                      updatedAt: upd,
-                    };
-                    slotStoreMemory.set(slotNum, rec);
-                    idbPutMasterRecord(rec).catch(() => {});
-                    changed = true;
+                  let candidateRaw = val.rawJson;
+                  let candidateCount = val.itemCount || extractRawItemsFromJson(val.rawJson).length;
+                  if (slotNum === 1) {
+                    const cleaned = stripDummySlot1FromRawJson(candidateRaw);
+                    if (cleaned.removed > 0) {
+                      candidateRaw = cleaned.rawJson;
+                      candidateCount = cleaned.itemCount;
+                      changed = true;
+                    }
+                  }
+                  if (candidateRaw && !isLegacyPlaceholderSlotPayload(slotNum, candidateRaw)) {
+                    if (existing) {
+                      slotStoreMemory.set(
+                        slotNum,
+                        mergeSlotRecordNonDestructive(existing, {
+                          rawJson: candidateRaw,
+                          itemCount: candidateCount,
+                          updatedAt: upd,
+                        })
+                      );
+                      changed = true;
+                    } else {
+                      const rec: SlotStorageRecord = {
+                        slotNumber: slotNum,
+                        slotId,
+                        rawJson: candidateRaw,
+                        overrides: {},
+                        deletedIds: [],
+                        itemCount: candidateCount,
+                        updatedAt: upd,
+                      };
+                      slotStoreMemory.set(slotNum, rec);
+                      idbPutMasterRecord(rec).catch(() => {});
+                      changed = true;
+                    }
                   }
                 }
               }
@@ -2533,8 +3030,17 @@ export async function hydrateSahebMasterStore(): Promise<void> {
   }
 
   // Ensure all baseline records are securely cached in master IndexedDB for offline reading
+  ensureSlot1BandichhodVandana();
   for (const rec of slotStoreMemory.values()) {
     idbPutMasterRecord(rec).catch(() => {});
+  }
+  const cleanSlot1Rec = slotStoreMemory.get(1);
+  if (cleanSlot1Rec?.rawJson) {
+    legacyIdbPut(cleanSlot1Rec.slotId, {
+      rawJson: cleanSlot1Rec.rawJson,
+      updatedAt: cleanSlot1Rec.updatedAt,
+      itemCount: cleanSlot1Rec.itemCount,
+    }).catch(() => {});
   }
 
   if (changed) {
@@ -2575,16 +3081,45 @@ export function initFirestoreInjectedSlotsListener(): void {
                 ...(Array.isArray(data.deletedKeys) ? data.deletedKeys.map(String) : []),
               ])
             );
-            const nextRec: SlotStorageRecord = {
-              slotNumber: slotNum,
-              slotId,
-              rawJson: typeof data.rawJson === 'string' ? data.rawJson : '',
-              overrides: parsedOverrides,
-              deletedIds: remoteDeleted,
-              deletedKeys: remoteDeleted,
-              itemCount: typeof data.itemCount === 'number' ? data.itemCount : 0,
-              updatedAt: serverUpdatedAt || Date.now(),
-            };
+            let incomingRaw = typeof data.rawJson === 'string' ? data.rawJson : '';
+            let incomingCount = typeof data.itemCount === 'number' ? data.itemCount : 0;
+            if (slotNum === 1 && incomingRaw) {
+              const cleaned = stripDummySlot1FromRawJson(incomingRaw);
+              incomingRaw = cleaned.rawJson;
+              incomingCount = cleaned.itemCount;
+              // Never overwrite authentic Slot #1 data with an empty/dummy Firestore snapshot
+              if (
+                !incomingRaw &&
+                existing?.rawJson &&
+                !remoteDeleted.includes(RAW_CLEARED_TOMBSTONE)
+              ) {
+                return;
+              }
+            }
+            const nextRec: SlotStorageRecord = existing
+              ? mergeSlotRecordNonDestructive(
+                  existing,
+                  {
+                    rawJson: incomingRaw,
+                    overrides: parsedOverrides,
+                    deletedIds: remoteDeleted,
+                    deletedKeys: remoteDeleted,
+                    itemCount: incomingCount,
+                    updatedAt: serverUpdatedAt || Date.now(),
+                  },
+                  { incomingHasAuthoritativeDeletes: true }
+                )
+              : {
+                  slotNumber: slotNum,
+                  slotId,
+                  rawJson: incomingRaw,
+                  overrides: parsedOverrides,
+                  deletedIds: remoteDeleted,
+                  deletedKeys: remoteDeleted,
+                  itemCount: incomingCount,
+                  updatedAt: serverUpdatedAt || Date.now(),
+                };
+            bundledBaselineSlots.delete(slotNum);
             slotStoreMemory.set(slotNum, nextRec);
             idbPutMasterRecord(nextRec).catch(() => {});
             touchedSlots.push(slotNum);

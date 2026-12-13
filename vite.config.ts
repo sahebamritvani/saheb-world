@@ -112,6 +112,20 @@ export default defineConfig(({ command }) => {
               },
             },
             {
+              urlPattern: /^https:\/\/(res\.cloudinary\.com|.*\.(?:cloudinary\.com|imgur\.com|githubusercontent\.com))\/.*/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'saheb-world-media-v1',
+                expiration: {
+                  maxEntries: 300,
+                  maxAgeSeconds: 60 * 60 * 24 * 90,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+            {
               urlPattern: ({ sameOrigin, request }) =>
                 sameOrigin &&
                 (request.destination === 'image' ||
@@ -225,6 +239,8 @@ export default defineConfig(({ command }) => {
       },
     },
     server: {
+      allowedHosts: true,
+      cors: true,
       hmr: process.env.DISABLE_HMR !== 'true',
       watch: process.env.DISABLE_HMR === 'true' ? null : { ignored: ['**/.aistudio/**'] },
     },

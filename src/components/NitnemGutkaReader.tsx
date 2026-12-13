@@ -132,6 +132,8 @@ interface NitnemGutkaReaderProps {
   onClose?: () => void;
   onOpenSettings?: () => void;
   onNavigateView?: (view: AppView) => void;
+  initialSectionId?: string | null;
+  onConsumeInitialSection?: () => void;
 }
 
 const READER_LOCAL_T: Record<Language, {
@@ -395,6 +397,8 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
   onClose,
   onOpenSettings,
   onNavigateView,
+  initialSectionId,
+  onConsumeInitialSection,
 }) => {
   const { theme, themeMode, setThemeMode, isDarkMode, globalWallpaper, fontSize, setFontSize, lineHeight, setLineHeight, widthMode, setWidthMode, fontFamily, fontStyle, setFontStyle, activeReadingMode, isAutoScrolling, autoScrollSpeed, setAutoScrollSpeed, startMode7AutoScroll, stopMode7AutoScroll, registerChapterNavigator, keepScreenAwake, setKeepScreenAwake } = useAppTheme();
   const { language: contextLang, setLanguage: contextSetLanguage, t: contextT } = useLanguage();
@@ -408,6 +412,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
   const [isLoadingCategoryData, setIsLoadingCategoryData] = useState<boolean>(false);
   const [selectedGranthCategory, setSelectedGranthCategory] = useState<string>('all');
   const [selectedSectionId, setSelectedSectionId] = useState<string>(() => {
+    if (initialSectionId) return initialSectionId;
     const initial = getAllNitnemSectionsSync();
     return initial[0]?.id || NITNEM_SECTION_STUBS[0]?.id || 'prabhat-aarambh-vandana';
   });
@@ -583,7 +588,33 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
   const [pageFlipIndex, setPageFlipIndex] = useState<number>(0);
 
   // Sikhworld Style View Mode: Selection Grid vs Actual Reader
-  const [viewMode, setViewMode] = useState<'selection' | 'reading'>('selection');
+  const [viewMode, setViewMode] = useState<'selection' | 'reading'>(() =>
+    initialSectionId ? 'reading' : 'selection'
+  );
+
+  useEffect(() => {
+    if (!initialSectionId) return;
+    setSelectedGranthCategory('all');
+    setSelectedSectionId(initialSectionId);
+    setViewMode('reading');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    onConsumeInitialSection?.();
+  }, [initialSectionId, onConsumeInitialSection]);
+
+  useEffect(() => {
+    const handleOpenSection = (e: Event) => {
+      const secId = (e as CustomEvent<{ sectionId?: string }>).detail?.sectionId;
+      if (!secId) return;
+      setSelectedGranthCategory('all');
+      setSelectedSectionId(secId);
+      setViewMode('reading');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    window.addEventListener('sahebworld_open_nitnem_section', handleOpenSection as EventListener);
+    return () => {
+      window.removeEventListener('sahebworld_open_nitnem_section', handleOpenSection as EventListener);
+    };
+  }, []);
 
   // Auto-Advance / Auto-Scroll & Pure Vani (Sirf Vani Auto-Path)
   const isAutoPlaying = activeReadingMode === 'autoplay';
@@ -3922,13 +3953,61 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                         }}
                         className="inline-block px-6 py-2 rounded-full border-2 font-serif font-black text-sm sm:text-base tracking-normal backdrop-blur-md shadow-xs"
                       >
-                        {language === 'pb' ? '।।ਸਤਯਨਾਮ।।' : language === 'en' ? '||Satyanaam||' : '।।सत्यनाम।।'}
+                        {language === 'pb' ? '🌹।। ਸਤਯਨਾਮ ।।🌹' : language === 'en' ? '🌹|| Satyanaam ||🌹' : '🌹।। सत्यनाम ।।🌹'}
                       </span>
                     </div>
 
                     {(isLoadingCategoryData || String(versesList[0]?.id ?? '').includes('-placeholder-')) ? (
                       <SacredLoader language={language} compact />
-                    ) : versesList.length === 0 ? (
+                    ) : versesList.length === 0 ? (() => {
+                      const rawBodyObj =
+                        currentSection.body && typeof currentSection.body === 'object'
+                          ? (currentSection.body as { hi?: string; pb?: string; en?: string })
+                          : null;
+                      const rawBodyCandidate =
+                        (rawBodyObj
+                          ? rawBodyObj[language] || rawBodyObj.hi || rawBodyObj.pb || rawBodyObj.en || ''
+                          : typeof currentSection.body === 'string'
+                          ? currentSection.body
+                          : '') ||
+                        currentSection.bodyHi ||
+                        currentSection.moolVani ||
+                        currentSection.content ||
+                        '';
+                      const rawBodyLines = rawBodyCandidate
+                        .split(/\r?\n/)
+                        .map((l) => l.trim())
+                        .filter(
+                          (l) =>
+                            Boolean(l) &&
+                            !l.includes('पावन वचनों का अमृत सुमिरन') &&
+                            !l.includes('ਪਾਵਨ ਬਚਨਾਂ ਦਾ ਅੰਮ੍ਰਿਤ ਸਿਮਰਨ') &&
+                            !l.toLowerCase().includes('sacred contemplation of satguru kabir saheb')
+                        );
+                      if (rawBodyLines.length > 0) {
+                        return (
+                          <article
+                            style={{
+                              backgroundColor: theme.cardBg,
+                              borderColor: theme.cardBorder,
+                              color: theme.textPrimary,
+                            }}
+                            className="max-w-3xl mx-auto my-4 rounded-2xl border backdrop-blur-md p-6 sm:p-10 space-y-4 shadow-sm text-center"
+                          >
+                            <h3 className="text-xl sm:text-2xl font-serif font-bold text-stone-900 dark:text-amber-100">
+                              {currentSection.title[language] || currentSection.title.hi}
+                            </h3>
+                            <div
+                              className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} space-y-2.5 text-base sm:text-xl leading-relaxed font-semibold`}
+                            >
+                              {rawBodyLines.map((lineText, idx) => (
+                                <p key={`raw-body-${idx}`}>{lineText}</p>
+                              ))}
+                            </div>
+                          </article>
+                        );
+                      }
+                      return (
                       <section
                         aria-label={language === 'pb' ? 'ਖਾਲੀ ਪਾਠ ਸਥਾਨ' : language === 'en' ? 'Empty Path Space' : 'रिक्त पाठ स्थान'}
                         style={{
@@ -4010,7 +4089,8 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                           )}
                         </div>
                       </section>
-                    ) : versesList.map((verse, vIdx) => {
+                      );
+                    })() : versesList.map((verse, vIdx) => {
                       const isCurrentActive = activeVerseIndex === vIdx;
                       const isRead = readVersesSet.has(verse.id);
                       const isPlayingAudio = playingVoiceVerseId === verse.id;
@@ -4724,6 +4804,28 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                       );
                     })}
 
+                    {/* Section Life Message / Jeevan Sandesh Card */}
+                    {!isPureVaniMode && versesList.length > 0 && currentSection.lifeMessage && (
+                      <div
+                        style={{
+                          backgroundColor: theme.cardBg,
+                          borderColor: theme.accentGold,
+                          color: theme.textPrimary,
+                        }}
+                        className="my-6 p-5 sm:p-6 rounded-3xl border-2 backdrop-blur-md shadow-md space-y-2.5"
+                      >
+                        <div className="flex items-center gap-2">
+                          <Sparkles size={16} style={{ color: theme.accentGold }} />
+                          <span style={{ color: theme.sacredMaroon }} className="text-xs font-black font-serif uppercase tracking-wider">
+                            {language === 'pb' ? '॥ ਜੀਵਨ ਸੰਦੇਸ਼ ॥' : language === 'en' ? '|| Life Message ||' : '।। जीवन संदेश ।।'}
+                          </span>
+                        </div>
+                        <p style={{ color: theme.textPrimary }} className="text-sm sm:text-base font-serif font-bold leading-relaxed">
+                          {currentSection.lifeMessage[language] || currentSection.lifeMessage.hi}
+                        </p>
+                      </div>
+                    )}
+
                     {/* Seamless Flow Next Sub-Chapter Card OR Peaceful End-of-Path Flower Blessing & Daily Haziri (only when verses exist) */}
                     {!isPureVaniMode && versesList.length > 0 && (
                       granthContext.nextSection ? (
@@ -4872,7 +4974,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                           {language === 'pb' ? '॥ ਸੰਪੂਰਨ ਸਮਾਪਤੀ ਵੰਦਨਾ ॥' : language === 'en' ? '|| Sacred Concluding Prostration ||' : '।। सम्पूर्ण समाप्ति वंदना ।।'}
                         </span>
                         <span className="font-serif font-black text-base sm:text-lg tracking-normal">
-                          {language === 'pb' ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।' : language === 'en' ? '|| Saheb Bandagi Saheb ||' : '।। साहेब बंदगी साहेब ।।'}
+                          {language === 'pb' ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।।🙏' : language === 'en' ? '|| Saheb Bandagi Saheb ||🙏' : '।। साहेब बंदगी साहेब।।🙏'}
                         </span>
                       </div>
                     </div>

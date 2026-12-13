@@ -35,6 +35,7 @@ import {
   getSlotRecord,
   getTemplateTypeForSlot,
   hydrateSahebMasterStore,
+  isDummySlot1Item,
   purgeAllSlotsData,
   purgeSlotData,
   purifyCommentaryText as masterPurifyCommentaryText,
@@ -657,9 +658,17 @@ export function migrateNitnemSlotRawJson(rawJson: string): { rawJson: string; mi
     }
 
     let changed = false;
+    const cleanedList = list.filter((entry) => {
+      if (isDummySlot1Item(entry)) {
+        changed = true;
+        return false;
+      }
+      return true;
+    });
+
     const seenPrabhatTitles = new Set<string>();
     const explicitSandhyaTitles = new Set<string>();
-    list.forEach((entry) => {
+    cleanedList.forEach((entry) => {
       if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return;
       const obj = entry as Record<string, unknown>;
       const tok =
@@ -673,7 +682,7 @@ export function migrateNitnemSlotRawJson(rawJson: string): { rawJson: string; mi
       }
     });
 
-    const migratedList = list.map((entry, idx) => {
+    const migratedList = cleanedList.map((entry, idx) => {
       if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return entry;
       const obj = entry as Record<string, unknown>;
       let titleHi = '';
@@ -2301,7 +2310,12 @@ export function initFirestoreSlotsSync() {
               if (canonicalId === 'slot-1-nitnem') {
                 const mig = migrateNitnemSlotRawJson(envelope.rawJson);
                 if (mig.migrated) {
-                  envelope = { ...envelope, rawJson: mig.rawJson };
+                  const parsedMig = safeJsonParse(mig.rawJson);
+                  const migCount = countParsedItems(parsedMig);
+                  if (migCount === 0) {
+                    return;
+                  }
+                  envelope = { ...envelope, rawJson: mig.rawJson, itemCount: migCount };
                 }
               }
               const unifiedRec = getSlotRecord(canonicalId);
@@ -3530,7 +3544,20 @@ function toStringLines(val: unknown): string[] {
 }
 
 function extractLocalizedLines(raw: Record<string, unknown>): { hi: string[]; pb: string[]; en: string[] } {
-  const rawLines = raw.lines ?? raw.original_text ?? raw.text ?? raw.vani ?? raw.mulvani ?? raw.couplet ?? raw.description;
+  const rawLines =
+    raw.lines ??
+    raw.moolVani ??
+    raw.mool_vani ??
+    raw.body ??
+    raw.bodyHi ??
+    raw.body_hi ??
+    raw.content ??
+    raw.original_text ??
+    raw.text ??
+    raw.vani ??
+    raw.mulvani ??
+    raw.couplet ??
+    raw.description;
   if (rawLines && typeof rawLines === 'object' && !Array.isArray(rawLines)) {
     const loc = rawLines as Record<string, unknown>;
     const hi = toStringLines(loc.hi ?? loc.hindi ?? loc.devanagari ?? loc.en);
@@ -3544,10 +3571,10 @@ function extractLocalizedLines(raw: Record<string, unknown>): { hi: string[]; pb
     };
   }
   const hi = toStringLines(rawLines);
-  const pbExplicit = toStringLines(raw.punjabi_lines ?? raw.pbLines ?? raw.moolGurmukhi).map((l) =>
+  const pbExplicit = toStringLines(raw.punjabi_lines ?? raw.pbLines ?? raw.moolGurmukhi ?? raw.bodyPa ?? raw.bodyPb ?? raw.body_pa ?? raw.body_pb).map((l) =>
     sanitizePunjabiSacredText(l)
   );
-  const enExplicit = toStringLines(raw.english_lines ?? raw.enLines ?? raw.transliteration);
+  const enExplicit = toStringLines(raw.english_lines ?? raw.enLines ?? raw.transliteration ?? raw.bodyEn ?? raw.body_en);
   return {
     hi,
     pb: pbExplicit.length > 0 ? pbExplicit : hi.map((l) => devanagariToGurmukhi(l)),
@@ -4055,7 +4082,7 @@ export function getInjectedGranthChapters(slotId: AdminGranthSlotId): GranthChap
     const title = rawTitle ? toLocalizedText(rawTitle) : toLocalizedText(`प्रविष्टि ${idx + 1}`);
 
     let verses: GranthVerse[] = [];
-    if (Array.isArray(chObj.verses)) {
+    if (Array.isArray(chObj.verses) && chObj.verses.length > 0) {
       const chBhavarthSrc =
         chObj.bhavarth ?? chObj.meaning ?? chObj.context ?? chObj.saralBhavarth ?? chObj.explanation;
       const chBhavarthLoc = chBhavarthSrc ? toLocalizedText(chBhavarthSrc) : undefined;
@@ -4119,6 +4146,8 @@ export function getInjectedGranthChapters(slotId: AdminGranthSlotId): GranthChap
         ? extractedOrder
         : idx + 1;
 
+    const chLifeMessage = chObj.lifeMessage ? toLocalizedText(chObj.lifeMessage) : undefined;
+
     chapters.push({
       id: String(chObj.id || (!isCategoryOnlyScope ? chSectionId : '') || chCompositeKey || `${slotId}-ch-${idx + 1}`),
       ...(chSectionId ? { sectionId: chSectionId } : {}),
@@ -4134,6 +4163,11 @@ export function getInjectedGranthChapters(slotId: AdminGranthSlotId): GranthChap
         : chObj.context
         ? toLocalizedText(chObj.context)
         : title,
+      ...(chLifeMessage ? { lifeMessage: chLifeMessage } : {}),
+      ...(chObj.body !== undefined ? { body: chObj.body as GranthChapter['body'] } : {}),
+      ...(typeof chObj.bodyHi === 'string' ? { bodyHi: chObj.bodyHi } : {}),
+      ...(typeof chObj.moolVani === 'string' ? { moolVani: chObj.moolVani } : {}),
+      ...(typeof chObj.content === 'string' ? { content: chObj.content } : {}),
       verses,
     });
   });
@@ -4269,6 +4303,15 @@ function applySlotToNitnemSections(
       };
     });
 
+    const isDummyPlaceholder =
+      mappedVerses.length === 0 ||
+      mappedVerses.every((v) =>
+        v.lines?.hi?.some((l) => l.includes('पावन वचनों का अमृत सुमिरन'))
+      );
+    if (isDummyPlaceholder && !ch.body && !ch.bodyHi && !ch.moolVani && !ch.content) {
+      return;
+    }
+
     const explicitOrder = typeof ch.order === 'number' ? ch.order : undefined;
     const chScope = inferNitnemScopeForEntry(
       {
@@ -4293,61 +4336,70 @@ function applySlotToNitnemSections(
     let targetIdx = -1;
 
     if (slotId === 'slot-1-nitnem') {
-      // Tier 1: Exact section-scoped stub ID or sub-chapter alias match
-      targetIdx = updated.findIndex(
-        (s, sIdx) =>
-          !matchedTargetIndices.has(sIdx) &&
-          (s.id === mappedStubId ||
-            s.id === ch.id ||
-            (getScopeFromCategoryId(s.majorCategoryId) === chScope && s.id === ch.sectionId))
-      );
-
-      // Tier 2: Canonical smart fuzzy matcher (ID / compositeKey / exact fuzzy / core-parens-stripped / global #1..67 order / token overlap)
-      if (targetIdx < 0) {
-        const fuzzyMatch = matchNitnemChapterStub(
-          {
-            id: ch.id,
-            sectionId: ch.sectionId,
-            compositeKey: chComposite,
-            title: ch.title.hi,
-            order: explicitOrder,
-          },
-          chScope
+      const isOpeningChapter0 = ch.chapterNumber === 0 || ch.id === '1_vani_0_1';
+      if (isOpeningChapter0) {
+        targetIdx = updated.findIndex(
+          (s, sIdx) =>
+            !matchedTargetIndices.has(sIdx) &&
+            (s.id === '1_vani_0_1' || s.chapterNumber === 0)
         );
-        if (fuzzyMatch) {
-          const candIdx = updated.findIndex((s) => s.id === fuzzyMatch.canonical.sectionId);
-          if (candIdx >= 0) {
-            if (!matchedTargetIndices.has(candIdx)) {
-              targetIdx = candIdx;
-            } else {
-              // Duplicate entry mapped to an already-populated canonical stub: keep whichever has richer verses,
-              // and never leak a duplicate into Prabhat / 'आरंभ वंदना'!
-              if (mappedVerses.length > (updated[candIdx].verses?.length || 0)) {
-                updated[candIdx] = {
-                  ...updated[candIdx],
-                  verses: mappedVerses,
-                  totalVerses: mappedVerses.length,
-                  estimatedMinutes: Math.max(2, Math.ceil(mappedVerses.length * 0.6)),
-                };
+      } else {
+        // Tier 1: Exact section-scoped stub ID or sub-chapter alias match
+        targetIdx = updated.findIndex(
+          (s, sIdx) =>
+            !matchedTargetIndices.has(sIdx) &&
+            (s.id === mappedStubId ||
+              s.id === ch.id ||
+              (getScopeFromCategoryId(s.majorCategoryId) === chScope && s.id === ch.sectionId))
+        );
+
+        // Tier 2: Canonical smart fuzzy matcher (ID / compositeKey / exact fuzzy / core-parens-stripped / global #1..67 order / token overlap)
+        if (targetIdx < 0) {
+          const fuzzyMatch = matchNitnemChapterStub(
+            {
+              id: ch.id,
+              sectionId: ch.sectionId,
+              compositeKey: chComposite,
+              title: ch.title.hi,
+              order: explicitOrder,
+            },
+            chScope
+          );
+          if (fuzzyMatch) {
+            const candIdx = updated.findIndex((s) => s.id === fuzzyMatch.canonical.sectionId);
+            if (candIdx >= 0) {
+              if (!matchedTargetIndices.has(candIdx)) {
+                targetIdx = candIdx;
+              } else {
+                // Duplicate entry mapped to an already-populated canonical stub: keep whichever has richer verses,
+                // and never leak a duplicate into Prabhat / 'आरंभ वंदना'!
+                if (mappedVerses.length > (updated[candIdx].verses?.length || 0)) {
+                  updated[candIdx] = {
+                    ...updated[candIdx],
+                    verses: mappedVerses,
+                    totalVerses: mappedVerses.length,
+                    estimatedMinutes: Math.max(2, Math.ceil(mappedVerses.length * 0.6)),
+                  };
+                }
+                return;
               }
-              return;
             }
           }
         }
-      }
 
-      // Tier 3: Normalized title scan strictly within same section (`sScope === chScope`)
-      if (targetIdx < 0 && chTitleNorm) {
-        targetIdx = updated.findIndex((s, sIdx) => {
-          if (matchedTargetIndices.has(sIdx)) return false;
-          const sScope = getScopeFromCategoryId(s.majorCategoryId);
-          if (sScope !== chScope) return false;
-          return (
-            normalizeNitnemTitleFuzzy(s.title.hi, false) === chTitleNorm ||
-            normalizeNitnemTitleFuzzy(s.title.pb, false) === chTitleNorm ||
-            normalizeNitnemTitleFuzzy(s.title.en, false) === chTitleNorm
-          );
-        });
+        // Tier 3: Normalized title scan strictly within same section (`sScope === chScope`)
+        if (targetIdx < 0 && chTitleNorm) {
+          targetIdx = updated.findIndex((s, sIdx) => {
+            if (matchedTargetIndices.has(sIdx)) return false;
+            const sScope = getScopeFromCategoryId(s.majorCategoryId);
+            if (sScope !== chScope) return false;
+            return (
+              normalizeNitnemTitleFuzzy(s.title.hi, false) === chTitleNorm ||
+              normalizeNitnemTitleFuzzy(s.title.pb, false) === chTitleNorm ||
+              normalizeNitnemTitleFuzzy(s.title.en, false) === chTitleNorm
+            );
+          });
+        }
       }
     } else {
       targetIdx = updated.findIndex(
@@ -4384,14 +4436,52 @@ function applySlotToNitnemSections(
       updated[targetIdx] = {
         ...existingSec,
         ...(typeof ch.order === 'number' ? { order: ch.order } : {}),
+        ...(typeof ch.chapterNumber === 'number' ? { chapterNumber: ch.chapterNumber } : {}),
         title: mergedTitle,
         subtitle: ch.subtitle || existingSec.subtitle,
-        verses: mappedVerses,
-        totalVerses: mappedVerses.length,
-        estimatedMinutes: Math.max(2, Math.ceil(mappedVerses.length * 0.6)),
+        ...(ch.lifeMessage ? { lifeMessage: ch.lifeMessage } : {}),
+        ...(ch.body !== undefined ? { body: ch.body } : {}),
+        ...(typeof ch.bodyHi === 'string' ? { bodyHi: ch.bodyHi } : {}),
+        ...(typeof ch.moolVani === 'string' ? { moolVani: ch.moolVani } : {}),
+        ...(typeof ch.content === 'string' ? { content: ch.content } : {}),
+        ...(mappedVerses.length > 0
+          ? {
+              verses: mappedVerses,
+              totalVerses: mappedVerses.length,
+              estimatedMinutes: Math.max(2, Math.ceil(mappedVerses.length * 0.6)),
+            }
+          : existingSec.verses && existingSec.verses.length > 0
+          ? {}
+          : {
+              verses: mappedVerses,
+              totalVerses: mappedVerses.length,
+            }),
       };
     } else {
-      unmatchedChapters.push({ ch, idx, scope: chScope });
+      if (ch.chapterNumber === 0 || ch.id === '1_vani_0_1') {
+        const catMeta = getCategoryMetaForScope(chScope);
+        const newSec: NitnemSection = {
+          id: ch.id || '1_vani_0_1',
+          chapterNumber: 0,
+          order: 1,
+          majorCategoryId: catMeta.categoryId,
+          majorCategoryTitle: catMeta.title,
+          title: ch.title,
+          subtitle: ch.subtitle,
+          iconName: 'BookOpen',
+          estimatedMinutes: Math.max(2, Math.ceil(mappedVerses.length * 0.6)),
+          totalVerses: mappedVerses.length,
+          verses: mappedVerses,
+          ...(ch.lifeMessage ? { lifeMessage: ch.lifeMessage } : {}),
+          ...(ch.body !== undefined ? { body: ch.body } : {}),
+          ...(typeof ch.bodyHi === 'string' ? { bodyHi: ch.bodyHi } : {}),
+          ...(typeof ch.moolVani === 'string' ? { moolVani: ch.moolVani } : {}),
+          ...(typeof ch.content === 'string' ? { content: ch.content } : {}),
+        };
+        updated.unshift(newSec);
+      } else {
+        unmatchedChapters.push({ ch, idx, scope: chScope });
+      }
     }
   });
 
@@ -4416,6 +4506,15 @@ function applySlotToNitnemSections(
           spiritualEssence: v.spiritualEssence || v.deepInsight,
         };
       });
+      const isDummyUnmatched =
+        mappedVerses.length === 0 ||
+        mappedVerses.every((v) =>
+          v.lines?.hi?.some((l) => l.includes('पावन वचनों का अमृत सुमिरन'))
+        );
+      if (isDummyUnmatched && !ch.body && !ch.bodyHi && !ch.moolVani && !ch.content) {
+        return;
+      }
+
       const catMeta = getCategoryMetaForScope(scope);
       const rawCandidateId =
         ch.id && !NITNEM_CATEGORY_SCOPES.has(ch.id.toLowerCase())
@@ -4427,9 +4526,10 @@ function applySlotToNitnemSections(
       }
       usedIds.add(uniqueId);
 
-      updated.push({
+      const newSec: NitnemSection = {
         id: uniqueId,
         ...(typeof ch.order === 'number' ? { order: ch.order } : {}),
+        ...(typeof ch.chapterNumber === 'number' ? { chapterNumber: ch.chapterNumber } : {}),
         majorCategoryId: catMeta.categoryId,
         majorCategoryTitle: catMeta.title,
         title: ch.title,
@@ -4438,7 +4538,18 @@ function applySlotToNitnemSections(
         estimatedMinutes: Math.max(2, Math.ceil(mappedVerses.length * 0.6)),
         totalVerses: mappedVerses.length,
         verses: mappedVerses,
-      });
+        ...(ch.lifeMessage ? { lifeMessage: ch.lifeMessage } : {}),
+        ...(ch.body !== undefined ? { body: ch.body } : {}),
+        ...(typeof ch.bodyHi === 'string' ? { bodyHi: ch.bodyHi } : {}),
+        ...(typeof ch.moolVani === 'string' ? { moolVani: ch.moolVani } : {}),
+        ...(typeof ch.content === 'string' ? { content: ch.content } : {}),
+      };
+
+      if (ch.chapterNumber === 0 || ch.id === '1_vani_0_1') {
+        updated.unshift(newSec);
+      } else {
+        updated.push(newSec);
+      }
     });
   }
 

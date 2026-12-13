@@ -21,12 +21,14 @@ import { useAppTheme } from '../theme/ThemeContext';
 import { satyanaamAudio } from '../services/audioDhun';
 import { sacredHaptics } from '../services/haptics';
 import { getTodayDateKey, SADHANA_GOAL_EVENT, subscribeToHaziri } from '../services/haziriStore';
+import { DailyAffirmationsWidget } from './DailyAffirmationsWidget';
 
 interface DailySadhanaGoalProps {
   language: Language;
   onNavigateToSwadhyay?: () => void;
   onNavigateToTimer?: () => void;
   onNavigateToMantra?: () => void;
+  onOpenDiaryWithVerse?: (text: string, sakhiNumber?: number) => void;
   onClose?: () => void;
 }
 
@@ -49,6 +51,7 @@ export const DailySadhanaGoal: React.FC<DailySadhanaGoalProps> = ({
   onNavigateToSwadhyay,
   onNavigateToTimer,
   onNavigateToMantra,
+  onOpenDiaryWithVerse,
   onClose
 }) => {
   const { theme } = useAppTheme();
@@ -448,6 +451,12 @@ export const DailySadhanaGoal: React.FC<DailySadhanaGoalProps> = ({
           </div>
         </div>
       </div>
+
+      {/* नित्य पावन संकल्प — Moved into Slot #28 */}
+      <DailyAffirmationsWidget
+        language={language}
+        onOpenDiaryWithVerse={onOpenDiaryWithVerse}
+      />
     </div>
   );
 };

@@ -239,16 +239,16 @@ function toStringArr(val: unknown): string[] {
   return [];
 }
 
-/**
- * Returns the first 2 stanzas of `1_vani_0_1` from live Slot #1 JSON (if present)
- * with guaranteed fallback to the canonical baseline stanzas.
- */
-export function getBandichhodVandanaPreviewStanzas(rawSlot1Json?: string): {
+export function getBandichhodVandanaPreviewStanzas(
+  rawSlot1Json?: string,
+  maxStanzas = 2
+): {
   title: { hi: string; pb: string; en: string };
   stanzas: VandanaPreviewStanza[];
+  totalStanzas: number;
 } {
   const defaultTitle = { ...BANDICHHOD_VANDANA_TITLE };
-  const defaultStanzas: VandanaPreviewStanza[] = BANDICHHOD_VANDANA_STANZAS.slice(0, 2).map((s) => ({
+  const allDefaultStanzas: VandanaPreviewStanza[] = BANDICHHOD_VANDANA_STANZAS.map((s) => ({
     id: s.id,
     lines: {
       hi: [...s.lines.hi],
@@ -257,9 +257,11 @@ export function getBandichhodVandanaPreviewStanzas(rawSlot1Json?: string): {
     },
     bhavarth: { ...s.bhavarth },
   }));
+  const limit = Number.isFinite(maxStanzas) && maxStanzas > 0 ? maxStanzas : allDefaultStanzas.length;
+  const defaultStanzas = allDefaultStanzas.slice(0, limit);
 
   if (!rawSlot1Json || !rawSlot1Json.trim()) {
-    return { title: defaultTitle, stanzas: defaultStanzas };
+    return { title: defaultTitle, stanzas: defaultStanzas, totalStanzas: allDefaultStanzas.length };
   }
 
   try {
@@ -291,7 +293,7 @@ export function getBandichhodVandanaPreviewStanzas(rawSlot1Json?: string): {
     });
 
     if (!found || !Array.isArray(found.verses) || found.verses.length === 0) {
-      return { title: defaultTitle, stanzas: defaultStanzas };
+      return { title: defaultTitle, stanzas: defaultStanzas, totalStanzas: allDefaultStanzas.length };
     }
 
     const titleObj = found.title;
@@ -310,8 +312,11 @@ export function getBandichhodVandanaPreviewStanzas(rawSlot1Json?: string): {
           }
         : defaultTitle;
 
-    const mapped = (found.verses as unknown[]).slice(0, 2).map((vRaw, idx): VandanaPreviewStanza => {
-      const fb = defaultStanzas[idx] || defaultStanzas[0];
+    const totalFound = found.verses.length;
+    const sliceCount = Number.isFinite(maxStanzas) && maxStanzas > 0 ? maxStanzas : totalFound;
+
+    const mapped = (found.verses as unknown[]).slice(0, sliceCount).map((vRaw, idx): VandanaPreviewStanza => {
+      const fb = allDefaultStanzas[idx] || allDefaultStanzas[0];
       if (!vRaw || typeof vRaw !== 'object') return fb;
       const vo = vRaw as Record<string, unknown>;
       const linesRaw = vo.lines;
@@ -367,8 +372,9 @@ export function getBandichhodVandanaPreviewStanzas(rawSlot1Json?: string): {
     return {
       title: resolvedTitle,
       stanzas: mapped.length > 0 ? mapped : defaultStanzas,
+      totalStanzas: mapped.length > 0 ? totalFound : allDefaultStanzas.length,
     };
   } catch {
-    return { title: defaultTitle, stanzas: defaultStanzas };
+    return { title: defaultTitle, stanzas: defaultStanzas, totalStanzas: allDefaultStanzas.length };
   }
 }

@@ -266,6 +266,7 @@ export interface NitnemVersePair {
 export interface NitnemSection {
   id: string;
   order?: number;
+  chapterNumber?: number;
   majorCategoryId?: 'prabhat-path' | 'sandhya-path' | 'gayatri' | 'poonam-mahatmya' | 'chalisa' | 'barahmasi' | 'teesa-yantra';
   majorCategoryTitle?: {
     hi: string;
@@ -283,10 +284,19 @@ export interface NitnemSection {
     pb: string;
     en: string;
   };
+  lifeMessage?: {
+    hi: string;
+    pb: string;
+    en: string;
+  };
   iconName?: string;
   estimatedMinutes?: number;
   totalVerses: number;
   verses: NitnemVersePair[];
+  body?: string | { hi?: string; pb?: string; en?: string };
+  bodyHi?: string;
+  moolVani?: string;
+  content?: string;
   isCustomPlaceholder?: boolean;
 }
 

@@ -3,7 +3,9 @@ import {
   Sparkles, 
   Volume2, 
   VolumeX, 
-  ChevronRight, 
+  ChevronRight,
+  ChevronDown,
+  ChevronUp,
   Share2, 
   BookOpen, 
   Compass, 
@@ -43,6 +45,7 @@ export const DailyHukamnamaCard: React.FC<DailyHukamnamaCardProps> = ({
   const [verse, setVerse] = useState<SggsKabirVerse>(() => getDailyHukamnama(new Date()));
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
+  const [showBhavarth, setShowBhavarth] = useState(false);
 
   // Hydrate today's Hukamnama asynchronously & auto-update at midnight 12:00 AM
   useEffect(() => {
@@ -117,7 +120,7 @@ export const DailyHukamnamaCard: React.FC<DailyHukamnamaCardProps> = ({
       ? '☬ ਪਾਵਨ ਦੈਨਿਕ ਹੁਕਮਨਾਮਾ • ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ'
       : isEn
       ? '☬ Sacred Daily Hukamnama • Sri Guru Granth Sahib Ji'
-      : '☬ पावन दैनिक हुकमनामा • श्री गुरु ग्रंथ साहिब जी';
+      : '☬ पावन दैनिक हुकमनामा • श्री गुरु ग्रंथ साहेब जी';
     const sub = isPb
       ? `ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਬਾਣੀ (ਅੰਗ ${verse.ang})`
       : isEn
@@ -192,10 +195,14 @@ export const DailyHukamnamaCard: React.FC<DailyHukamnamaCardProps> = ({
               </span>
             </div>
             <p className="text-[11px] font-serif text-amber-950/80 dark:text-amber-200/80 font-bold">
-              {isPb ? 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ — ਕਬੀਰ ਸਾਹਿਬ ਜੀ ਦੀ ਬਾਣੀ (ਰੋਜ਼ਾਨਾ 12:00 AM ਤਬਦੀਲ)' : isEn ? "Sri Guru Granth Sahib Ji — Kabir Ji's Vani (Auto-updates daily at 12:00 AM)" : 'श्री गुरु ग्रंथ साहिब जी — कबीर साहेब जी की पावन वाणी (दैनिक 12:00 AM स्वतः परिवर्तन)'}
+              {isPb
+                ? 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ — ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਬਾਣੀ (ਰੋਜ਼ਾਨਾ 12:00 AM ਤਬਦੀਲ)'
+                : isEn
+                ? 'Sri Guru Granth Sahib Ji — Satguru Kabir Saheb Vani (Auto-updates daily at 12:00 AM)'
+                : 'श्री गुरु ग्रंथ साहेब जी — सतगुरु कबीर साहेब वाणी (दैनिक 12:00 AM स्वतः परिवर्तन)'}
             </p>
             <p style={{ color: theme.textSecondary }} className="text-xs font-serif">
-              {isPb ? 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ' : isEn ? 'Sri Guru Granth Sahib Ji' : 'श्री गुरु ग्रंथ साहिਬ जी'} •{' '}
+              {isPb ? 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ' : isEn ? 'Sri Guru Granth Sahib Ji' : 'श्री गुरु ग्रंथ साहेब जी'} •{' '}
               {isPb ? 'ਅੰਗ' : isEn ? 'Ang' : 'अंग'} {verse.ang} {verse.raag ? `(${verse.raag})` : ''}
             </p>
           </div>
@@ -297,18 +304,66 @@ export const DailyHukamnamaCard: React.FC<DailyHukamnamaCardProps> = ({
           )}
         </div>
 
-        {/* BHAVARTH (DEEP SPIRITUAL ESSENCE) */}
-        <div className="space-y-1">
-          <span style={{ color: theme.accentGold }} className="text-[11px] font-bold flex items-center gap-1">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>{isPb ? 'ਗਹਿਰਾ ਅਧਿਆਤਮਿਕ ਭਾਵਾਰਥ:' : isEn ? 'Deep Spiritual Meaning:' : 'गहन आध्यात्मिक भावार्थ:'}</span>
-          </span>
-          <p
-            style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder, color: theme.textPrimary }}
-            className="text-xs sm:text-sm leading-relaxed font-serif p-3 rounded-xl border"
+        {/* BHAVARTH (COLLAPSED BY DEFAULT) */}
+        <div className="space-y-1.5">
+          <div
+            onClick={() => {
+              sacredHaptics.lightTap();
+              setShowBhavarth((prev) => !prev);
+            }}
+            className="flex items-center justify-between gap-2 cursor-pointer select-none"
           >
-            {bhavarthText}
-          </p>
+            <span style={{ color: theme.accentGold }} className="text-[11px] font-bold flex items-center gap-1">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>{isPb ? 'ਗਹਿਰਾ ਅਧਿਆਤਮਿਕ ਭਾਵਾਰਥ:' : isEn ? 'Deep Spiritual Meaning:' : 'गहन आध्यात्मिक भावार्थ:'}</span>
+            </span>
+            <button
+              type="button"
+              aria-expanded={showBhavarth}
+              onClick={(e) => {
+                e.stopPropagation();
+                sacredHaptics.lightTap();
+                setShowBhavarth((prev) => !prev);
+              }}
+              style={
+                showBhavarth
+                  ? {
+                      backgroundColor: theme.buttonPrimaryBg,
+                      borderColor: theme.accentGold,
+                      color: theme.buttonPrimaryText,
+                    }
+                  : {
+                      backgroundColor: theme.stepActiveBg,
+                      borderColor: theme.accentGold,
+                      color: theme.sacredMaroon,
+                    }
+              }
+              className="min-h-[34px] px-3 py-1 rounded-xl border text-xs font-bold font-serif inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0 hover:opacity-95 active:scale-95 transition shadow-2xs"
+            >
+              {showBhavarth ? <ChevronUp className="w-3.5 h-3.5 shrink-0" /> : <ChevronDown className="w-3.5 h-3.5 shrink-0" />}
+              <span>
+                {showBhavarth
+                  ? isPb
+                    ? 'ਲੁਕਾਓ'
+                    : isEn
+                    ? 'Hide'
+                    : 'छिपाएं'
+                  : isPb
+                  ? 'ਦਿਖਾਓ'
+                  : isEn
+                  ? 'Show'
+                  : 'दिखाएं'}
+              </span>
+            </button>
+          </div>
+          {showBhavarth && (
+            <p
+              style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder, color: theme.textPrimary }}
+              className="text-xs sm:text-sm leading-relaxed font-serif p-3 rounded-xl border animate-fadeIn"
+            >
+              {bhavarthText}
+            </p>
+          )}
         </div>
 
         {/* DAINIK JEEVAN ANUSHASAN (DAILY LIFE DISCIPLINE TEASER) */}

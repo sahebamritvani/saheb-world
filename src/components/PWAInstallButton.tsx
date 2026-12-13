@@ -1,5 +1,4 @@
 import React from 'react';
-import { Download, Smartphone } from 'lucide-react';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 import { Language } from '../types';
 
@@ -14,7 +13,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
   className = '',
   onFallbackOpenModal,
 }) => {
-  const { isInstallable, isIOS, isAndroid, install } = usePWAInstall();
+  const { isInstallable, install } = usePWAInstall();
 
   const label =
     language === 'pb'
@@ -44,11 +43,15 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
         'bg-amber-600 hover:bg-amber-700 text-white shadow-sm'
       }`}
     >
-      {isIOS && !isAndroid ? (
-        <Smartphone className="w-4 h-4 shrink-0" />
-      ) : (
-        <Download className="w-4 h-4 shrink-0" />
-      )}
+      <img
+        src="/pwa-maskable-512x512.png"
+        onError={(e) => {
+          e.currentTarget.src = '/Saheb_World_icon.jpg';
+        }}
+        alt=""
+        aria-hidden="true"
+        className="w-5 h-5 rounded-md object-contain shrink-0 bg-[#FAF4E6]"
+      />
       <span>{label}</span>
     </button>
   );

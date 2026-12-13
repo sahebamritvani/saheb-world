@@ -59,12 +59,12 @@ const CURATED_AMRIT_SUTRAS: CuratedAmritSutra[] = [
     transliteration: 'Sadho aisa hi guru keejai, ghat ke pat jo kholai; Anal achaitanya parakh deyi, amrit bani bolai.',
     bhavarth: {
       hi: 'सच्चे सतगुरु वही हैं जो बाहरी आडंबर से हटाकर हृदय के अज्ञान के कपाट खोल दें और सुरति को अमर सत्यनाम से जोड़ दें।',
-      pb: 'ਸੱਚੇ ਸਤਿਗੁਰੂ ਉਹੀ ਹਨ ਜੋ ਬਾਹਰੀ ਆਡੰਬਰ ਤੋਂ ਹਟਾ ਕੇ ਹਿਰਦੇ ਦੇ ਅਗਿਆਨ ਦੇ ਕਪਾਟ ਖੋਲ੍ਹ ਦਿੰਦੇ ਹਨ ਤੇ ਸੁਰਤ ਨੂੰ ਅਮਰ ਸਤਯਨਾਮ ਨਾਲ ਜੋੜਦੇ ਹਨ।',
+      pb: 'ਸੱਚੇ ਸਤਗੁਰੂ ਉਹੀ ਹਨ ਜੋ ਬਾਹਰੀ ਆਡੰਬਰ ਤੋਂ ਹਟਾ ਕੇ ਹਿਰਦੇ ਦੇ ਅਗਿਆਨ ਦੇ ਕਪਾਟ ਖੋਲ੍ਹ ਦਿੰਦੇ ਹਨ ਤੇ ਸੁਰਤ ਨੂੰ ਅਮਰ ਸਤਯਨਾਮ ਨਾਲ ਜੋੜਦੇ ਹਨ।',
       en: 'True Satguru is the one who removes outer delusion, unlocks the heart’s inner door, and unites awareness with eternal Satyanaam.',
     },
     takeaway: {
       hi: 'सच्चे सतगुरु की शरण ही भीतर के अज्ञान का पर्दा हटाकर अमर सत्यनाम का बोध कराती है।',
-      pb: 'ਸੱਚੇ ਸਤਿਗੁਰੂ ਦੀ ਸ਼ਰਨ ਹੀ ਅੰਦਰਲੇ ਅਗਿਆਨ ਦਾ ਪਰਦਾ ਹਟਾ ਕੇ ਅਮਰ ਸਤਯਨਾਮ ਦਾ ਬੋਧ ਕਰਾਉਂਦੀ ਹੈ।',
+      pb: 'ਸੱਚੇ ਸਤਗੁਰੂ ਦੀ ਸ਼ਰਨ ਹੀ ਅੰਦਰਲੇ ਅਗਿਆਨ ਦਾ ਪਰਦਾ ਹਟਾ ਕੇ ਅਮਰ ਸਤਯਨਾਮ ਦਾ ਬੋਧ ਕਰਾਉਂਦੀ ਹੈ।',
       en: 'Seek an enlightened Satguru who awakens inner truth rather than outer ritual.',
     },
   },
@@ -214,7 +214,7 @@ const CURATED_AMRIT_SUTRAS: CuratedAmritSutra[] = [
     },
     takeaway: {
       hi: 'जहाँ "मैं" (अहंकार) विदा होता है, वहीं सतगुरु के ज्ञान का प्रकाश प्रकट होता है।',
-      pb: 'ਜਿੱਥੇ "ਮੈਂ" (ਹਉਮੈ) ਮਿਟਦੀ ਹੈ, ਉੱਥੇ ਹੀ ਸਤਿਗੁਰੂ ਦੇ ਗਿਆਨ ਦਾ ਪ੍ਰਕਾਸ਼ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।',
+      pb: 'ਜਿੱਥੇ "ਮੈਂ" (ਹਉਮੈ) ਮਿਟਦੀ ਹੈ, ਉੱਥੇ ਹੀ ਸਤਗੁਰੂ ਦੇ ਗਿਆਨ ਦਾ ਪ੍ਰਕਾਸ਼ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।',
       en: 'The moment ego dissolves, the inner light of Divine presence shines forth.',
     },
   },
@@ -313,7 +313,7 @@ const CURATED_AMRIT_SUTRAS: CuratedAmritSutra[] = [
     number: 10,
     grantha: {
       hi: 'कबीर अमर सूत्र • सतगुरु विश्वास',
-      pb: 'ਕਬੀਰ ਅਮਰ ਸੂਤਰ • ਸਤਿਗੁਰੂ ਵਿਸ਼ਵਾਸ',
+      pb: 'ਕਬੀਰ ਅਮਰ ਸੂਤਰ • ਸਤਗੁਰੂ ਵਿਸ਼ਵਾਸ',
       en: 'Kabir Amar Sutra • Faith in Satguru',
     },
     categoryTitle: {
@@ -329,12 +329,12 @@ const CURATED_AMRIT_SUTRAS: CuratedAmritSutra[] = [
     transliteration: 'Dheere dheere re mana, dheere sab kuch hoy; Maali seenche sau ghada, ritu aaye phal hoy.',
     bhavarth: {
       hi: 'साधना और जीवन में उतावलापन नहीं, धैर्य व निरंतर अभ्यास आवश्यक है। समय और सतगुरु-कृपा आने पर फल अवश्य प्राप्त होता है।',
-      pb: 'ਸਾਧਨਾ ਤੇ ਜੀਵਨ ਵਿੱਚ ਕਾਹਲੀ ਨਹੀਂ, ਸਬਰ ਤੇ ਲਗਾਤਾਰ ਅਭਿਆਸ ਲੋੜੀਂਦਾ ਹੈ। ਸਮਾਂ ਅਤੇ ਸਤਿਗੁਰੂ-ਕਿਰਪਾ ਆਉਣ ਤੇ ਫ਼ਲ ਜ਼ਰੂਰ ਮਿਲਦਾ ਹੈ।',
+      pb: 'ਸਾਧਨਾ ਤੇ ਜੀਵਨ ਵਿੱਚ ਕਾਹਲੀ ਨਹੀਂ, ਸਬਰ ਤੇ ਲਗਾਤਾਰ ਅਭਿਆਸ ਲੋੜੀਂਦਾ ਹੈ। ਸਮਾਂ ਅਤੇ ਸਤਗੁਰੂ-ਕਿਰਪਾ ਆਉਣ ਤੇ ਫ਼ਲ ਜ਼ਰੂਰ ਮਿਲਦਾ ਹੈ।',
       en: 'Spiritual growth requires steady practice and patience rather than haste; Satguru’s grace matures every sincere effort in season.',
     },
     takeaway: {
       hi: 'उतावलापन छोड़कर धैर्य व निरंतर साधना रखें—उचित समय पर सतगुरु-कृपा अवश्य फलती है।',
-      pb: 'ਕਾਹਲੀ ਛੱਡ ਕੇ ਸਬਰ ਤੇ ਨਿਰੰਤਰ ਸਾਧਨਾ ਰੱਖੋ—ਸਹੀ ਸਮੇਂ ਤੇ ਸਤਿਗੁਰੂ-ਕਿਰਪਾ ਜ਼ਰੂਰ ਫਲਦੀ ਹੈ।',
+      pb: 'ਕਾਹਲੀ ਛੱਡ ਕੇ ਸਬਰ ਤੇ ਨਿਰੰਤਰ ਸਾਧਨਾ ਰੱਖੋ—ਸਹੀ ਸਮੇਂ ਤੇ ਸਤਗੁਰੂ-ਕਿਰਪਾ ਜ਼ਰੂਰ ਫਲਦੀ ਹੈ।',
       en: 'Steady patience and consistent practice always bear fruit in due season.',
     },
   },
@@ -492,7 +492,7 @@ export const SacredWisdomWidget: React.FC<SacredWisdomWidgetProps> = ({
     const textToShare = getFormattedVerseText();
     const shareTitle =
       language === 'pb'
-        ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਬਿਬੇਕ ਤੇ ਅਮਰ ਸੂਤਰ - ਸਾਹੇਬ ਵਰਲਡ'
+        ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਬਿਬੇਕ ਤੇ ਅਮਰ ਸੂਤਰ - ਸਾਹੇਬ ਵਰਲਡ'
         : language === 'en'
         ? 'Satguru Kabir Saheb Sacred Wisdom - Saheb World'
         : 'सतगुरु कबीर साहेब पावन विवेक एवं अमर सूत्र - साहेब वर्ल्ड';
@@ -741,7 +741,7 @@ export const SacredWisdomWidget: React.FC<SacredWisdomWidgetProps> = ({
               style={{ color: theme.accentGold }}
               className="text-[11px] uppercase tracking-widest font-black font-serif"
             >
-              {language === 'pb' ? '।। ਸਤਿਗੁਰੂ ਕਬੀਰ ਬਚਨਾਮ੍ਰਿਤ ।।' : language === 'en' ? '।। Satguru Kabir Sacred Word ।।' : '।। सतगुरु कबीर वचनामृत ।।'}
+              {language === 'pb' ? '।। ਸਤਗੁਰੂ ਕਬੀਰ ਬਚਨਾਮ੍ਰਿਤ ।।' : language === 'en' ? '।। Satguru Kabir Sacred Word ।।' : '।। सतगुरु कबीर वचनामृत ।।'}
             </span>
             <span className="text-[11px] font-bold font-serif px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/25">
               {activeEntry.categoryLabel}

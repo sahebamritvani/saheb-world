@@ -29,7 +29,7 @@ export const dailyAffirmations: DailyAffirmation[] = [
     },
     text: {
       hi: 'हम सत्यनाम के पावन प्रकाश और सतगुरु की अनन्य शरण में हैं।',
-      pb: 'ਅਸੀਂ ਸਤਯਨਾਮ ਦੇ ਪਾਵਨ ਪ੍ਰਕਾਸ਼ ਅਤੇ ਸਤਿਗੁਰੂ ਦੀ ਅਨੰਨ ਸ਼ਰਨ ਵਿੱਚ ਹਾਂ।',
+      pb: 'ਅਸੀਂ ਸਤਯਨਾਮ ਦੇ ਪਾਵਨ ਪ੍ਰਕਾਸ਼ ਅਤੇ ਸਤਗੁਰੂ ਦੀ ਅਨੰਨ ਸ਼ਰਨ ਵਿੱਚ ਹਾਂ।',
       en: 'We dwell in the holy light of Satyanaam and the divine shelter of Satguru.',
     },
     explanation: {
@@ -101,7 +101,7 @@ export const dailyAffirmations: DailyAffirmation[] = [
     },
     text: {
       hi: 'जीवन में जो भी प्राप्त हुआ है, उस सबके लिए हम सतगुरु के प्रति कृतज्ञ हैं।',
-      pb: 'ਜੀਵਨ ਵਿੱਚ ਜੋ ਕੁਝ ਵੀ ਮਿਲਿਆ ਹੈ, ਉਸ ਸਭ ਲਈ ਅਸੀਂ ਸਤਿਗੁਰੂ ਦੇ ਸ਼ੁਕਰਗੁਜ਼ਾਰ ਹਾਂ।',
+      pb: 'ਜੀਵਨ ਵਿੱਚ ਜੋ ਕੁਝ ਵੀ ਮਿਲਿਆ ਹੈ, ਉਸ ਸਭ ਲਈ ਅਸੀਂ ਸਤਗੁਰੂ ਦੇ ਸ਼ੁਕਰਗੁਜ਼ਾਰ ਹਾਂ।',
       en: 'For every breath and blessing received in this life, our soul is deeply grateful to Satguru.',
     },
     explanation: {
@@ -160,7 +160,7 @@ export const dailyAffirmations: DailyAffirmation[] = [
     },
     explanation: {
       hi: 'हाथ काम में और सुरति सतगुरु के पावन नाम में — यही सहज योग है।',
-      pb: 'ਹੱਥ ਕਾਰ ਵੱਲ ਤੇ ਸੁਰਤ ਸਤਿਗੁਰੂ ਦੇ ਪਾਵਨ ਨਾਮ ਵੱਲ — ਇਹੀ ਸਹਿਜ ਯੋਗ ਹੈ।',
+      pb: 'ਹੱਥ ਕਾਰ ਵੱਲ ਤੇ ਸੁਰਤ ਸਤਗੁਰੂ ਦੇ ਪਾਵਨ ਨਾਮ ਵੱਲ — ਇਹੀ ਸਹਿਜ ਯੋਗ ਹੈ।',
       en: 'Hands engaged in selfless action while consciousness remains attuned to the Divine.',
     },
   },
@@ -317,7 +317,7 @@ export const dailyAffirmations: DailyAffirmation[] = [
     },
     text: {
       hi: 'हमारे रोम-रोम में सतगुरु के पावन चरणों का अनन्य प्रेम और श्रद्धा प्रवाहित है।',
-      pb: 'ਸਾਡੇ ਰੋਮ-ਰੋਮ ਵਿੱਚ ਸਤਿਗੁਰੂ ਦੇ ਪਾਵਨ ਚਰਨਾਂ ਦਾ ਅਥਾਹ ਪ੍ਰੇਮ ਅਤੇ ਸ਼ਰਧਾ ਵਹਿ ਰਹੀ ਹੈ।',
+      pb: 'ਸਾਡੇ ਰੋਮ-ਰੋਮ ਵਿੱਚ ਸਤਗੁਰੂ ਦੇ ਪਾਵਨ ਚਰਨਾਂ ਦਾ ਅਥਾਹ ਪ੍ਰੇਮ ਅਤੇ ਸ਼ਰਧਾ ਵਹਿ ਰਹੀ ਹੈ।',
       en: 'Every fiber of our being resonates with profound devotion and love for Satguru.',
     },
     explanation: {

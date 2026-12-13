@@ -841,6 +841,35 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
     });
   }, [currentChapter, searchQuery, language]);
 
+  // Fallback direct chapter body lines when `verses` array is absent/empty
+  const rawChapterBodyLines = useMemo(() => {
+    if (!currentChapter) return [];
+    const bodyObj =
+      currentChapter.body && typeof currentChapter.body === 'object'
+        ? (currentChapter.body as { hi?: string; pb?: string; en?: string })
+        : null;
+    const rawCandidate =
+      (bodyObj
+        ? bodyObj[language] || bodyObj.hi || bodyObj.pb || bodyObj.en || ''
+        : typeof currentChapter.body === 'string'
+        ? currentChapter.body
+        : '') ||
+      currentChapter.bodyHi ||
+      currentChapter.moolVani ||
+      currentChapter.content ||
+      '';
+    return rawCandidate
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(
+        (l) =>
+          Boolean(l) &&
+          !l.includes('पावन वचनों का अमृत सुमिरन') &&
+          !l.includes('ਪਾਵਨ ਬਚਨਾਂ ਦਾ ਅੰਮ੍ਰਿਤ ਸਿਮਰਨ') &&
+          !l.toLowerCase().includes('sacred contemplation of satguru kabir saheb')
+      );
+  }, [currentChapter, language]);
+
   useEffect(() => {
     setCurrentPage(1);
   }, [searchQuery]);
@@ -5092,7 +5121,29 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
           {/* Skeuomorphic 3D Pothi Open Book Layout */}
           {(() => {
             const verse = filteredVerses[pageFlipIndex] || filteredVerses[0];
-            if (!verse) return null;
+            if (!verse) {
+              if (!searchQuery.trim() && rawChapterBodyLines.length > 0) {
+                return (
+                  <div
+                    style={{ backgroundColor: themeStyle.card, borderColor: themeStyle.border }}
+                    className="p-6 sm:p-10 rounded-3xl border shadow-md space-y-3 text-center"
+                  >
+                    <h4 className="text-lg sm:text-xl font-bold font-serif text-amber-700 dark:text-amber-300">
+                      {currentChapter?.title[language] || currentChapter?.title.hi}
+                    </h4>
+                    <div
+                      style={{ color: themeStyle.text }}
+                      className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} space-y-2.5 ${fontStyle.verse} font-bold`}
+                    >
+                      {rawChapterBodyLines.map((line, lIdx) => (
+                        <p key={`pf-raw-${lIdx}`}>{line}</p>
+                      ))}
+                    </div>
+                  </div>
+                );
+              }
+              return null;
+            }
             const isThisSpeaking = speakingVerseId === verse.id;
             const highlight = userHighlights[`${selectedGranthSlug}:${verse.id}`]?.color;
 
@@ -5428,6 +5479,23 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
 
           {(isGranthLoading || isChapterLoading) && filteredVerses.length === 0 ? (
             <SacredLoader language={language} compact />
+          ) : filteredVerses.length === 0 && !searchQuery.trim() && rawChapterBodyLines.length > 0 ? (
+            <div
+              style={{ backgroundColor: themeStyle.card, borderColor: themeStyle.border }}
+              className="p-6 sm:p-10 rounded-3xl border shadow-md space-y-3 text-center"
+            >
+              <h4 className="text-lg sm:text-xl font-bold font-serif text-amber-700 dark:text-amber-300">
+                {currentChapter?.title[language] || currentChapter?.title.hi}
+              </h4>
+              <div
+                style={{ color: themeStyle.text }}
+                className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} space-y-2.5 ${fontStyle.verse} font-bold`}
+              >
+                {rawChapterBodyLines.map((line, lIdx) => (
+                  <p key={`par-raw-${lIdx}`}>{line}</p>
+                ))}
+              </div>
+            </div>
           ) : filteredVerses.length === 0 ? (
             <div
               style={{ backgroundColor: themeStyle.card, borderColor: themeStyle.border }}
@@ -5795,6 +5863,23 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
         <div className={`mx-auto w-full transition-all duration-300 ${getWidthClass(widthMode)} space-y-6 sm:space-y-8`}>
         {(isGranthLoading || isChapterLoading) && filteredVerses.length === 0 ? (
           <SacredLoader language={language} compact />
+        ) : filteredVerses.length === 0 && !searchQuery.trim() && rawChapterBodyLines.length > 0 ? (
+          <div
+            style={{ backgroundColor: themeStyle.card, borderColor: themeStyle.border }}
+            className="p-6 sm:p-10 rounded-3xl border shadow-md space-y-3 text-center"
+          >
+            <h4 className="text-lg sm:text-xl font-bold font-serif text-amber-700 dark:text-amber-300">
+              {currentChapter?.title[language] || currentChapter?.title.hi}
+            </h4>
+            <div
+              style={{ color: themeStyle.text }}
+              className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} space-y-2.5 ${fontStyle.verse} font-bold`}
+            >
+              {rawChapterBodyLines.map((line, lIdx) => (
+                <p key={`cont-raw-${lIdx}`}>{line}</p>
+              ))}
+            </div>
+          </div>
         ) : filteredVerses.length === 0 ? (
           <div
             style={{ backgroundColor: themeStyle.card, borderColor: themeStyle.border }}
