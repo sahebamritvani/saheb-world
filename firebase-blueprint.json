@@ -124,9 +124,23 @@
         "overridesJson": { "type": "string", "maxLength": 900000 },
         "deletedIds": { "type": "array" },
         "itemCount": { "type": "integer" },
+        "isChunked": { "type": "boolean" },
+        "totalChunks": { "type": "integer" },
         "updatedAt": { "type": "integer" }
       },
       "required": ["slotNumber", "slotId", "updatedAt"]
+    },
+    "injectedSlotChunk": {
+      "title": "Injected Granth Slot Chunk",
+      "description": "Chunked JSON payload for large scripture slots exceeding 1MiB Firestore document limit.",
+      "type": "object",
+      "properties": {
+        "chunkIndex": { "type": "integer" },
+        "totalChunks": { "type": "integer" },
+        "chunkData": { "type": "string", "maxLength": 800000 },
+        "updatedAt": { "type": "integer" }
+      },
+      "required": ["chunkIndex", "totalChunks", "chunkData", "updatedAt"]
     },
     "sadhanaProfile": {
       "title": "Seeker Sadhana Profile",
@@ -152,9 +166,17 @@
       "schema": { "$ref": "#/entities/publicSlot" },
       "description": "Public scripture slot documents and master slots catalog published by Admin. Public read-only; admin/slot writes."
     },
+    "/saheb_world_public_data/{slotId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/injectedSlotChunk" },
+      "description": "Chunked data for large public slot documents."
+    },
     "/injected_slots/{slotId}": {
       "schema": { "$ref": "#/entities/injectedSlot" },
       "description": "Unified 59-slot scripture storage documents (injected verses, overrides, deletions) published by Admin for Saheb World."
+    },
+    "/injected_slots/{slotId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/injectedSlotChunk" },
+      "description": "Chunked data for large injected slots exceeding 1MiB Firestore document limit."
     },
     "/sakhis/{sakhiId}": {
       "schema": { "$ref": "#/entities/sakhi" },

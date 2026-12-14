@@ -163,6 +163,12 @@ service cloud.firestore {
       allow list: if true;
       allow create, update: if isValidId(slotId) && (isAdmin() || isValidPublicSlotEnvelope(incoming()) || isValidPublicSlotsDoc(incoming()));
       allow delete: if isAdmin() && isValidId(slotId);
+
+      match /chunks/{chunkId} {
+        allow get, list: if isValidId(slotId) && isValidId(chunkId);
+        allow create, update: if isValidId(slotId) && isValidId(chunkId) && (isAdmin() || (incoming().chunkData is string && incoming().chunkData.size() <= 800000));
+        allow delete: if isAdmin() && isValidId(slotId) && isValidId(chunkId);
+      }
     }
 
     match /injected_slots/{slotId} {
@@ -170,6 +176,12 @@ service cloud.firestore {
       allow list: if true;
       allow create, update: if isValidId(slotId) && (isAdmin() || isValidInjectedSlot(incoming()));
       allow delete: if isAdmin() && isValidId(slotId);
+
+      match /chunks/{chunkId} {
+        allow get, list: if isValidId(slotId) && isValidId(chunkId);
+        allow create, update: if isValidId(slotId) && isValidId(chunkId) && (isAdmin() || (incoming().chunkData is string && incoming().chunkData.size() <= 800000));
+        allow delete: if isAdmin() && isValidId(slotId) && isValidId(chunkId);
+      }
     }
 
     match /sacred_config/{configId} {

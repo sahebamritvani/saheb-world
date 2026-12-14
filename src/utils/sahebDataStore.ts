@@ -1,4 +1,4 @@
-import { collection, deleteDoc, doc, limit, onSnapshot, query, setDoc } from 'firebase/firestore';
+import { collection, deleteDoc, doc, getDocs, limit, onSnapshot, query, setDoc } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import {
   devanagariToGurmukhi,
@@ -1912,30 +1912,76 @@ async function persistRecordEverywhere(
     const deletedIdsSafe = Array.from(
       new Set([...(record.deletedIds || []), ...(record.deletedKeys || [])])
     ).slice(0, 2000);
-    // Keep within Firestore 1MiB document limit & exact firestore.rules allowlist
-    if (
-      record.slotNumber >= 1 &&
-      record.slotNumber <= 59 &&
-      rawJsonSafe.length <= 850_000 &&
-      overridesJson.length <= 850_000
-    ) {
+
+    const CHUNK_SIZE = 650000;
+    if (rawJsonSafe.length > CHUNK_SIZE) {
+      const totalChunks = Math.ceil(rawJsonSafe.length / CHUNK_SIZE);
       await setDoc(doc(db, 'injected_slots', record.slotId), {
         slotNumber: record.slotNumber,
         slotId: record.slotId,
-        rawJson: rawJsonSafe,
+        isChunked: true,
+        totalChunks,
+        rawJson: '',
         overridesJson,
         deletedIds: deletedIdsSafe,
         itemCount: record.itemCount,
         updatedAt: record.updatedAt,
       });
-    }
-    if (rawJsonSafe.length <= 850_000) {
+
+      for (let i = 0; i < totalChunks; i++) {
+        const chunkData = rawJsonSafe.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
+        await setDoc(doc(db, 'injected_slots', record.slotId, 'chunks', `chunk_${i}`), {
+          chunkIndex: i,
+          totalChunks,
+          chunkData,
+          updatedAt: record.updatedAt,
+        });
+      }
+
       await setDoc(doc(db, 'saheb_world_public_data', record.slotId), {
-        rawJson: rawJsonSafe,
+        rawJson: '',
+        isChunked: true,
+        totalChunks,
         updatedAt: record.updatedAt,
         itemCount: record.itemCount,
         slotId: record.slotId,
       });
+      for (let i = 0; i < totalChunks; i++) {
+        const chunkData = rawJsonSafe.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
+        await setDoc(doc(db, 'saheb_world_public_data', record.slotId, 'chunks', `chunk_${i}`), {
+          chunkIndex: i,
+          totalChunks,
+          chunkData,
+          updatedAt: record.updatedAt,
+        });
+      }
+    } else {
+      if (
+        record.slotNumber >= 1 &&
+        record.slotNumber <= 60 &&
+        rawJsonSafe.length <= 850_000 &&
+        overridesJson.length <= 850_000
+      ) {
+        await setDoc(doc(db, 'injected_slots', record.slotId), {
+          slotNumber: record.slotNumber,
+          slotId: record.slotId,
+          isChunked: false,
+          rawJson: rawJsonSafe,
+          overridesJson,
+          deletedIds: deletedIdsSafe,
+          itemCount: record.itemCount,
+          updatedAt: record.updatedAt,
+        });
+      }
+      if (rawJsonSafe.length <= 850_000) {
+        await setDoc(doc(db, 'saheb_world_public_data', record.slotId), {
+          rawJson: rawJsonSafe,
+          isChunked: false,
+          updatedAt: record.updatedAt,
+          itemCount: record.itemCount,
+          slotId: record.slotId,
+        });
+      }
     }
   })().catch((err) => {
     console.warn('Firestore unified slot sync notice (saved locally in SahebWorldMasterDB):', err);
@@ -1947,6 +1993,18 @@ async function persistRecordEverywhere(
     ok: true,
     offlineSaved: !syncedInTime || (typeof navigator !== 'undefined' && !navigator.onLine),
   };
+}
+
+export async function pushAllSlotsToFirestore(): Promise<number> {
+  let count = 0;
+  for (const slotNum of slotStoreMemory.keys()) {
+    const record = slotStoreMemory.get(slotNum);
+    if (record) {
+      await persistRecordEverywhere(record, 'update');
+      count++;
+    }
+  }
+  return count;
 }
 
 // ---------------------------------------------------------------------------
@@ -3116,49 +3174,70 @@ export function initFirestoreInjectedSlotsListener(): void {
                 ...(Array.isArray(data.deletedKeys) ? data.deletedKeys.map(String) : []),
               ])
             );
-            let incomingRaw = typeof data.rawJson === 'string' ? data.rawJson : '';
-            let incomingCount = typeof data.itemCount === 'number' ? data.itemCount : 0;
-            if (slotNum === 1 && incomingRaw) {
-              const cleaned = stripDummySlot1FromRawJson(incomingRaw);
-              incomingRaw = cleaned.rawJson;
-              incomingCount = cleaned.itemCount;
-              // Never overwrite authentic Slot #1 data with an empty/dummy Firestore snapshot
-              if (
-                !incomingRaw &&
-                existing?.rawJson &&
-                !remoteDeleted.includes(RAW_CLEARED_TOMBSTONE)
-              ) {
-                return;
+            (async () => {
+              let incomingRaw = typeof data.rawJson === 'string' ? data.rawJson : '';
+              if (data.isChunked) {
+                try {
+                  const chunksSnap = await getDocs(collection(db, 'injected_slots', docSnap.id, 'chunks'));
+                  const chunkMap: Record<number, string> = {};
+                  chunksSnap.docs.forEach((cd) => {
+                    const cdata = cd.data();
+                    if (typeof cdata.chunkIndex === 'number' && typeof cdata.chunkData === 'string') {
+                      chunkMap[cdata.chunkIndex] = cdata.chunkData;
+                    }
+                  });
+                  const total = typeof data.totalChunks === 'number' ? data.totalChunks : Object.keys(chunkMap).length;
+                  const assembled: string[] = [];
+                  for (let i = 0; i < total; i++) {
+                    if (chunkMap[i]) assembled.push(chunkMap[i]);
+                  }
+                  incomingRaw = assembled.join('');
+                } catch (chunkErr) {
+                  console.warn('Error reassembling chunked slot in listener:', chunkErr);
+                }
               }
-            }
-            const nextRec: SlotStorageRecord = existing
-              ? mergeSlotRecordNonDestructive(
-                  existing,
-                  {
+              let incomingCount = typeof data.itemCount === 'number' ? data.itemCount : 0;
+              if (slotNum === 1 && incomingRaw) {
+                const cleaned = stripDummySlot1FromRawJson(incomingRaw);
+                incomingRaw = cleaned.rawJson;
+                incomingCount = cleaned.itemCount;
+                if (
+                  !incomingRaw &&
+                  existing?.rawJson &&
+                  !remoteDeleted.includes(RAW_CLEARED_TOMBSTONE)
+                ) {
+                  return;
+                }
+              }
+              const nextRec: SlotStorageRecord = existing
+                ? mergeSlotRecordNonDestructive(
+                    existing,
+                    {
+                      rawJson: incomingRaw,
+                      overrides: parsedOverrides,
+                      deletedIds: remoteDeleted,
+                      deletedKeys: remoteDeleted,
+                      itemCount: incomingCount,
+                      updatedAt: serverUpdatedAt || Date.now(),
+                    },
+                    { incomingHasAuthoritativeDeletes: true }
+                  )
+                : {
+                    slotNumber: slotNum,
+                    slotId,
                     rawJson: incomingRaw,
                     overrides: parsedOverrides,
                     deletedIds: remoteDeleted,
                     deletedKeys: remoteDeleted,
                     itemCount: incomingCount,
                     updatedAt: serverUpdatedAt || Date.now(),
-                  },
-                  { incomingHasAuthoritativeDeletes: true }
-                )
-              : {
-                  slotNumber: slotNum,
-                  slotId,
-                  rawJson: incomingRaw,
-                  overrides: parsedOverrides,
-                  deletedIds: remoteDeleted,
-                  deletedKeys: remoteDeleted,
-                  itemCount: incomingCount,
-                  updatedAt: serverUpdatedAt || Date.now(),
-                };
-            bundledBaselineSlots.delete(slotNum);
-            slotStoreMemory.set(slotNum, nextRec);
-            idbPutMasterRecord(nextRec).catch(() => {});
-            touchedSlots.push(slotNum);
-            changed = true;
+                  };
+              bundledBaselineSlots.delete(slotNum);
+              slotStoreMemory.set(slotNum, nextRec);
+              idbPutMasterRecord(nextRec).catch(() => {});
+              syncLocalStorageMirror();
+              emitSlotUpdatedEvents(slotNum, 'firestore-sync');
+            })().catch(() => {});
           }
         });
         if (changed) {

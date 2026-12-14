@@ -106,7 +106,9 @@ import {
   restoreBuiltinItem,
   sanitizeRawPayloadTags,
   updateOrDeleteAnyItem,
+  pushAllSlotsToFirestore,
 } from '../utils/sahebDataStore';
+import { testFirebaseConnection } from '../lib/firebase';
 import { pinAudioBlobForOffline, pinAudioForOffline } from '../services/offlineAudioCache';
 import { isAdminAuthenticated } from '../services/adminAuth';
 import { SAKHI_SANGRAH_ANG_METADATA } from '../data/granths/masterGranthIndex';
@@ -822,6 +824,35 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
   const [isBackingUp, setIsBackingUp] = useState<boolean>(false);
   const [isRestoringBackup, setIsRestoringBackup] = useState<boolean>(false);
   const [backupStats, setBackupStats] = useState<BackupStatsSummary | null>(null);
+  const [isPushingCloud, setIsPushingCloud] = useState<boolean>(false);
+  const [cloudSyncStatus, setCloudSyncStatus] = useState<string | null>(null);
+
+  const handlePushAllToCloud = async () => {
+    if (isPushingCloud) return;
+    setIsPushingCloud(true);
+    setCloudSyncStatus(null);
+    try {
+      const count = await pushAllSlotsToFirestore();
+      setCloudSyncStatus(`✓ ${count} स्लॉट्स क्लाउड पर सिंक किए गए!`);
+    } catch (err) {
+      setCloudSyncStatus(`✗ सिंक त्रुटि: ${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      setIsPushingCloud(false);
+    }
+  };
+
+  const handleTestConnection = async () => {
+    setIsPushingCloud(true);
+    setCloudSyncStatus(null);
+    try {
+      const ok = await testFirebaseConnection();
+      setCloudSyncStatus(ok ? '✓ फ़ायरबेस कनेक्शन सफल है' : '✗ कनेक्शन विफल या ऑफलाइन');
+    } catch (err) {
+      setCloudSyncStatus(`✗ त्रुटि: ${String(err)}`);
+    } finally {
+      setIsPushingCloud(false);
+    }
+  };
 
   const formCardRef = useRef<HTMLDivElement>(null);
   const titleInputRef = useRef<HTMLInputElement>(null);
@@ -3569,6 +3600,76 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     : language === 'en'
                     ? '🔄 Clear Local Drafts (Reset to Bundled Backup)'
                     : '🔄 स्थानीय ड्राफ्ट साफ़ करें (Reset to Bundled Backup)'}
+                </span>
+              </button>
+            </div>
+          </div>
+
+          {/* Cloud Sync Control Card */}
+          <div
+            style={{
+              backgroundColor: isDarkMode ? 'rgba(16, 185, 129, 0.08)' : 'rgba(236, 253, 245, 0.95)',
+              borderColor: '#10B981',
+            }}
+            className="p-3.5 sm:p-4 rounded-2xl border-2 space-y-3 shadow-xs"
+          >
+            <div className="flex items-start justify-between gap-2 flex-wrap">
+              <div className="space-y-0.5 min-w-0">
+                <h3
+                  style={{ color: '#065F46' }}
+                  className="text-xs sm:text-sm font-black font-serif flex items-center gap-1.5 dark:text-emerald-300"
+                >
+                  <Database className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>
+                    {language === 'pb'
+                      ? '☁️ ਕਲਾਉਡ ਸਿਂਕ ਨਿਯੰਤਰਣ (Firestore Cloud Sync)'
+                      : language === 'en'
+                      ? '☁️ Firestore Cloud Sync Controls'
+                      : '☁️ फायरस्टोर क्लाउड सिंक नियंत्रण'}
+                  </span>
+                </h3>
+                <p className="text-[11px] font-serif opacity-85 leading-relaxed">
+                  {language === 'pb'
+                    ? 'ਸਾਰੇ ਸਲੋਟਾਂ ਨੂੰ ਕਲਾਉਡ ਡੇਟਾਬੇਸ ਵਿੱਚ ਪੁਸ਼ ਕਰੋ ਜਾਂ ਕਨੈਕਸ਼ਨ ਟੈਸਟ ਕਰੋ।'
+                    : language === 'en'
+                    ? 'Push all updated slots to Firestore or test database connectivity.'
+                    : 'सभी अपडेटेड स्लॉट्स को फायरस्टोर क्लाउड पर पुश करें या कनेक्शन टेस्ट करें।'}
+                </p>
+              </div>
+
+              {cloudSyncStatus && (
+                <span className="px-2.5 py-1 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-[11px] font-bold font-serif text-emerald-900 dark:text-emerald-200">
+                  {cloudSyncStatus}
+                </span>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={handlePushAllToCloud}
+                disabled={isPushingCloud}
+                className="min-h-[42px] px-3.5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold font-serif flex items-center justify-center gap-2 shadow-sm transition cursor-pointer disabled:opacity-60 text-center"
+              >
+                <Upload className="w-4 h-4 shrink-0" />
+                <span>
+                  {isPushingCloud
+                    ? 'सिंक हो रहा है...'
+                    : '🚀 सभी स्लॉट्स क्लाउड पर पुश करें (Push All to Cloud)'}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleTestConnection}
+                disabled={isPushingCloud}
+                className="min-h-[42px] px-3.5 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold font-serif flex items-center justify-center gap-2 shadow-sm transition cursor-pointer disabled:opacity-60 text-center"
+              >
+                <Zap className="w-4 h-4 shrink-0" />
+                <span>
+                  {isPushingCloud
+                    ? 'जांच हो रही है...'
+                    : '🟢 कनेक्शन परीक्षण (Test Cloud Connection)'}
                 </span>
               </button>
             </div>
