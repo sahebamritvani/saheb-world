@@ -12,6 +12,7 @@ interface BackupRestoreModalProps {
 
 export const BackupRestoreModal: React.FC<BackupRestoreModalProps> = ({ isOpen, onClose, language }) => {
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   if (!isOpen) return null;
 
@@ -46,17 +47,41 @@ export const BackupRestoreModal: React.FC<BackupRestoreModalProps> = ({ isOpen, 
 
   const handleImportBackup = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
+    setErrorMsg(null);
+    setSuccessMsg(null);
 
     const reader = new FileReader();
     reader.onload = (event) => {
       try {
-        const json = JSON.parse(event.target?.result as string);
-        if (json.bookmarks) localStorage.setItem('sahebworld_sacred_bookmarks', json.bookmarks);
-        if (json.diary) localStorage.setItem('sahebworld_diary_entries', json.diary);
-        if (json.malaCount) localStorage.setItem('sahebworld_mala_count', json.malaCount);
-        if (json.lastRead) localStorage.setItem('sahebworld_last_read_nitnem', json.lastRead);
-        if (json.settings) localStorage.setItem('sahebworld_settings', json.settings);
+        const cleaned = String(event.target?.result ?? '').replace(/^\uFEFF+/, '').trim();
+        if (!cleaned) {
+          throw new Error(language === 'en' ? 'Selected backup file is empty.' : 'फ़ाइल खाली है।');
+        }
+        const json = JSON.parse(cleaned);
+        if (!json || typeof json !== 'object') {
+          throw new Error(language === 'en' ? 'Expected JSON object.' : 'मान्य JSON ऑब्जेक्ट अपेक्षित था।');
+        }
+        const ls = json.localStorage && typeof json.localStorage === 'object' ? json.localStorage : json;
+        if (ls.bookmarks ?? ls.sahebworld_sacred_bookmarks) {
+          const val = ls.bookmarks ?? ls.sahebworld_sacred_bookmarks;
+          localStorage.setItem('sahebworld_sacred_bookmarks', typeof val === 'string' ? val : JSON.stringify(val));
+        }
+        if (ls.diary ?? ls.sahebworld_diary_entries) {
+          const val = ls.diary ?? ls.sahebworld_diary_entries;
+          localStorage.setItem('sahebworld_diary_entries', typeof val === 'string' ? val : JSON.stringify(val));
+        }
+        if (ls.malaCount ?? ls.sahebworld_mala_count) {
+          localStorage.setItem('sahebworld_mala_count', String(ls.malaCount ?? ls.sahebworld_mala_count));
+        }
+        if (ls.lastRead ?? ls.sahebworld_last_read_nitnem) {
+          localStorage.setItem('sahebworld_last_read_nitnem', String(ls.lastRead ?? ls.sahebworld_last_read_nitnem));
+        }
+        if (ls.settings ?? ls.sahebworld_settings) {
+          const val = ls.settings ?? ls.sahebworld_settings;
+          localStorage.setItem('sahebworld_settings', typeof val === 'string' ? val : JSON.stringify(val));
+        }
 
         setSuccessMsg(
           language === 'pb'
@@ -69,10 +94,17 @@ export const BackupRestoreModal: React.FC<BackupRestoreModalProps> = ({ isOpen, 
           window.location.reload();
         }, 2000);
       } catch (err) {
-        alert('Invalid backup file format.');
+        const reason = err instanceof Error ? err.message : String(err || 'Malformed JSON');
+        setErrorMsg(
+          language === 'pb'
+            ? `JSON ਪਾਰਸ ਗਲਤੀ: ${reason}`
+            : language === 'en'
+            ? `JSON Parse Error: ${reason}`
+            : `JSON पार्स त्रुटि: ${reason}`
+        );
       }
     };
-    reader.readAsText(file);
+    reader.readAsText(file, 'UTF-8');
   };
 
   const modalContent = (
@@ -120,6 +152,12 @@ export const BackupRestoreModal: React.FC<BackupRestoreModalProps> = ({ isOpen, 
               </p>
             </div>
 
+            {errorMsg && (
+              <div className="p-3 rounded-xl bg-red-500/15 border border-red-500/30 text-red-800 dark:text-red-300 text-xs font-bold">
+                {errorMsg}
+              </div>
+            )}
+
             {successMsg && (
               <div className="p-3 rounded-xl bg-green-500/20 border border-green-500/30 text-green-800 dark:text-green-300 text-xs font-bold flex items-center gap-2 animate-in fade-in">
                 <Check size={16} />
@@ -154,7 +192,7 @@ export const BackupRestoreModal: React.FC<BackupRestoreModalProps> = ({ isOpen, 
                 </span>
                 <input
                   type="file"
-                  accept=".json"
+                  accept=".json,.JSON,application/json,text/json"
                   onChange={handleImportBackup}
                   className="hidden"
                 />

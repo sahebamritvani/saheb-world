@@ -17,9 +17,11 @@ import {
   getSlotIdForGranthSlug,
 } from '../../services/adminSlotInjectorStore';
 import {
+  RAW_CLEARED_TOMBSTONE,
   SAHEB_SLOT_UPDATED_EVENT,
   getSlotBuiltinOverrides,
   getSlotDeletedIds,
+  isRawItemDeleted,
 } from '../../utils/sahebDataStore';
 import { stripSmartPasteTags } from '../../utils/textSanitizer';
 
@@ -95,14 +97,30 @@ function applySlotOverridesAndDeletionsToGranth(
   granth: MasterGranth,
   slotNumber: number
 ): MasterGranth {
-  const deletedSet = new Set(getSlotDeletedIds(slotNumber));
+  const deletedSet = new Set(
+    getSlotDeletedIds(slotNumber).filter((id) => id !== RAW_CLEARED_TOMBSTONE)
+  );
   const overrides = getSlotBuiltinOverrides(slotNumber);
   if (deletedSet.size === 0 && Object.keys(overrides).length === 0) {
     return granth;
   }
 
+  const slotId = getSlotIdForGranthSlug(granth.slug) || undefined;
+
   const nextChapters = granth.chapters
-    .filter((ch) => !deletedSet.has(ch.id))
+    .filter(
+      (ch, idx) =>
+        !isRawItemDeleted(
+          {
+            id: ch.id,
+            sectionId: ch.sectionId,
+            title: ch.title?.hi || ch.title?.en || '',
+          },
+          deletedSet,
+          slotId,
+          idx
+        )
+    )
     .map((ch) => {
       const chOverride = overrides[ch.id] as Record<string, unknown> | undefined;
       const rawTitle = chOverride?.title as Record<string, string> | string | undefined;
@@ -119,7 +137,19 @@ function applySlotOverridesAndDeletionsToGranth(
         : ch.title;
 
       const nextVerses = (ch.verses || [])
-        .filter((v) => !deletedSet.has(String(v.id)))
+        .filter(
+          (v, vIdx) =>
+            !isRawItemDeleted(
+              {
+                id: String(v.id),
+                sectionId: ch.sectionId || ch.id,
+                title: v.lines?.hi?.[0] || v.lines?.en?.[0] || '',
+              },
+              deletedSet,
+              slotId,
+              vIdx
+            )
+        )
         .map((v) => {
           const vOv = (overrides[String(v.id)] || chOverride) as Record<string, unknown> | undefined;
           return applyOverrideToGranthVerse(v, vOv);
@@ -544,16 +574,44 @@ if (typeof window !== 'undefined') {
   });
 }
 
+function applyAngOverridesAndDeletes(verses: GranthVerse[], angId: string): GranthVerse[] {
+  const deletedSet = new Set(
+    getSlotDeletedIds(2).filter((id) => id !== RAW_CLEARED_TOMBSTONE)
+  );
+  const overrides = getSlotBuiltinOverrides(2);
+  if (deletedSet.size === 0 && Object.keys(overrides).length === 0) {
+    return verses;
+  }
+  return verses
+    .filter(
+      (v, vIdx) =>
+        !isRawItemDeleted(
+          {
+            id: String(v.id),
+            sectionId: angId,
+            title: v.lines?.hi?.[0] || v.lines?.en?.[0] || '',
+          },
+          deletedSet,
+          'slot-2-sakhi',
+          vIdx
+        )
+    )
+    .map((v) =>
+      applyOverrideToGranthVerse(v, overrides[String(v.id)] as Record<string, unknown> | undefined)
+    );
+}
+
 async function loadRawAngVerses(angId: string): Promise<GranthVerse[]> {
   if (angVersesMemoryCache.has(angId)) {
     return angVersesMemoryCache.get(angId)!;
   }
 
-  // Try bounded offline cache first
+  // Try bounded offline cache first (still enforce live deletions and overrides)
   const cached = await offlineScriptureCache.getCachedChapter<GranthVerse[]>(`granth:sakhi-sangrah:${angId}`);
   if (Array.isArray(cached) && cached.length > 0) {
-    angVersesMemoryCache.set(angId, cached);
-    return cached;
+    const resolvedCached = applyAngOverridesAndDeletes(cached, angId);
+    angVersesMemoryCache.set(angId, resolvedCached);
+    return resolvedCached;
   }
 
   let raw: GranthVerse[] = [];
@@ -604,11 +662,7 @@ async function loadRawAngVerses(angId: string): Promise<GranthVerse[]> {
 
   const angMeta = SAKHI_SANGRAH_ANG_METADATA.find((a) => a.id === angId);
   const enriched = raw.map((v) => enrichVerseWith5Steps(v, angMeta?.title.hi || 'साखी संग्रह'));
-  const deletedSet = new Set(getSlotDeletedIds(2));
-  const overrides = getSlotBuiltinOverrides(2);
-  const resolved = enriched
-    .filter((v) => !deletedSet.has(String(v.id)))
-    .map((v) => applyOverrideToGranthVerse(v, overrides[String(v.id)] as Record<string, unknown> | undefined));
+  const resolved = applyAngOverridesAndDeletes(enriched, angId);
   angVersesMemoryCache.set(angId, resolved);
 
   // Cache opened chapter safely with LRU cap

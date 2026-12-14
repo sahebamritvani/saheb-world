@@ -24,6 +24,8 @@ import {
 import { Sakhi, Language, SACRED_BRANDING } from '../types';
 import { translations } from '../data/translations';
 import { sakhisDatabase } from '../data/sakhis';
+import { ADMIN_SLOTS_UPDATED_EVENT, getInjectedSggsVerses, getResolvedSakhisList } from '../services/adminSlotInjectorStore';
+import { RAW_CLEARED_TOMBSTONE, SAHEB_SLOT_UPDATED_EVENT, getSlotDeletedIds, isRawItemDeleted } from '../utils/sahebDataStore';
 import { SggsKabirVerse, FALLBACK_HUKAMNAMA_VERSE } from '../data/sggsKabirMetadata';
 import { satyanaamAudio } from '../services/audioDhun';
 import { downloadOrShareImage, triggerBlobDownload, GeneratedCardResult } from '../services/quoteCardGenerator';
@@ -183,7 +185,12 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
   const [customZoom, setCustomZoom] = useState<number>(1.0);
   const [customOffsetX, setCustomOffsetX] = useState<number>(0);
   const [customOffsetY, setCustomOffsetY] = useState<number>(0);
-  const [selectedSakhiId, setSelectedSakhiId] = useState<string>(sakhisDatabase[0]?.id || 'sakhi-1');
+  const [resolvedSakhis, setResolvedSakhis] = useState<Sakhi[]>(() =>
+    getResolvedSakhisList(sakhisDatabase)
+  );
+  const [selectedSakhiId, setSelectedSakhiId] = useState<string>(
+    () => getResolvedSakhisList(sakhisDatabase)[0]?.id || 'sakhi-1'
+  );
   const [selectedSalokId, setSelectedSalokId] = useState<string>(
     initialHukamnama?.verse?.id || 'sggs-salok-1'
   );
@@ -238,33 +245,69 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
   }, [initialHukamnama, activeLang]);
 
   useEffect(() => {
+    const syncSakhis = () => {
+      const next = getResolvedSakhisList(sakhisDatabase);
+      setResolvedSakhis(next);
+      setSelectedSakhiId((prev) =>
+        next.some((s) => s.id === prev) ? prev : next[0]?.id || 'sakhi-1'
+      );
+    };
+    window.addEventListener('sahebworld:sakhis-updated', syncSakhis);
+    window.addEventListener(SAHEB_SLOT_UPDATED_EVENT, syncSakhis);
+    window.addEventListener(ADMIN_SLOTS_UPDATED_EVENT, syncSakhis);
+    return () => {
+      window.removeEventListener('sahebworld:sakhis-updated', syncSakhis);
+      window.removeEventListener(SAHEB_SLOT_UPDATED_EVENT, syncSakhis);
+      window.removeEventListener(ADMIN_SLOTS_UPDATED_EVENT, syncSakhis);
+    };
+  }, []);
+
+  useEffect(() => {
     if (textMode !== 'sggs') return;
     let cancelled = false;
-    import('../data/sggsKabirBaniData')
-      .then((mod) => {
-        if (!cancelled && mod.SGGS_KABIR_VERSES_COLLECTION.length > 0) {
-          setSggsVerses((prev) => {
-            const incoming = initialHukamnama?.verse;
-            if (
-              incoming &&
-              !mod.SGGS_KABIR_VERSES_COLLECTION.some((v) => v.id === incoming.id)
-            ) {
-              return [incoming, ...mod.SGGS_KABIR_VERSES_COLLECTION];
-            }
-            if (prev.length > mod.SGGS_KABIR_VERSES_COLLECTION.length) {
-              return prev;
-            }
-            return mod.SGGS_KABIR_VERSES_COLLECTION;
-          });
-        }
-      })
-      .catch(() => {});
+    const syncSggs = () => {
+      import('../data/sggsKabirBaniData')
+        .then((mod) => {
+          if (cancelled) return;
+          const deletedSet8 = new Set(
+            getSlotDeletedIds(8).filter((id) => id !== RAW_CLEARED_TOMBSTONE)
+          );
+          const filteredBase = mod.SGGS_KABIR_VERSES_COLLECTION.filter(
+            (v, idx) =>
+              !isRawItemDeleted(
+                { id: v.id, title: v.title?.hi || v.moolDevanagari?.[0] || '' },
+                deletedSet8,
+                'slot-8-sggs',
+                idx
+              )
+          );
+          const injected = getInjectedSggsVerses();
+          const seen = new Set<string>();
+          const combined: SggsKabirVerse[] = [];
+          for (const v of [
+            ...(initialHukamnama?.verse ? [initialHukamnama.verse] : []),
+            ...injected,
+            ...filteredBase,
+          ]) {
+            if (!v || !v.id || seen.has(v.id)) continue;
+            seen.add(v.id);
+            combined.push(v);
+          }
+          setSggsVerses(combined.length > 0 ? combined : [FALLBACK_HUKAMNAMA_VERSE]);
+        })
+        .catch(() => {});
+    };
+    syncSggs();
+    window.addEventListener(SAHEB_SLOT_UPDATED_EVENT, syncSggs);
+    window.addEventListener(ADMIN_SLOTS_UPDATED_EVENT, syncSggs);
     return () => {
       cancelled = true;
+      window.removeEventListener(SAHEB_SLOT_UPDATED_EVENT, syncSggs);
+      window.removeEventListener(ADMIN_SLOTS_UPDATED_EVENT, syncSggs);
     };
   }, [textMode, initialHukamnama]);
 
-  const currentSakhi: Sakhi = sakhisDatabase.find((s: Sakhi) => s.id === selectedSakhiId) || sakhisDatabase[0];
+  const currentSakhi: Sakhi = resolvedSakhis.find((s: Sakhi) => s.id === selectedSakhiId) || resolvedSakhis[0] || sakhisDatabase[0];
   const currentSalok = sggsVerses.find((v) => v.id === selectedSalokId) || sggsVerses[0] || FALLBACK_HUKAMNAMA_VERSE;
   const t = translations[activeLang] || translations.hi;
 
@@ -1779,17 +1822,17 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
               <div className="space-y-1">
                 <label className="block text-[11px] font-bold text-amber-900 dark:text-amber-300">
                   {activeLang === 'pb'
-                    ? `ਸਾਖੀ ਚੁਣੋ (${sakhisDatabase.length} ਸਾਖੀਆਂ ਉਪਲਬਧ ਹਨ):`
+                    ? `ਸਾਖੀ ਚੁਣੋ (${resolvedSakhis.length} ਸਾਖੀਆਂ ਉਪਲਬਧ ਹਨ):`
                     : activeLang === 'en'
-                    ? `Select Sakhi (${sakhisDatabase.length} available):`
-                    : `साखी चुनें (${sakhisDatabase.length} साखियाँ उपलब्ध हैं):`}
+                    ? `Select Sakhi (${resolvedSakhis.length} available):`
+                    : `साखी चुनें (${resolvedSakhis.length} साखियाँ उपलब्ध हैं):`}
                 </label>
                 <select
                   value={selectedSakhiId}
                   onChange={(e) => setSelectedSakhiId(e.target.value)}
                   className="w-full p-2.5 rounded-xl border border-black/15 dark:border-white/15 bg-white dark:bg-zinc-900 text-amber-950 dark:text-amber-100 font-serif text-xs"
                 >
-                  {sakhisDatabase.map((s: Sakhi) => {
+                  {resolvedSakhis.map((s: Sakhi) => {
                     const [l1, l2] = formatCoupletIntoTwoLines(s.text[activeLang] || s.text.hi, activeLang);
                     return (
                       <option key={s.id} value={s.id}>

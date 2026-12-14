@@ -306,7 +306,7 @@ export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
     id: '21_media_0_1',
     order: 1,
     mediaType: 'image',
-    imageUrl: 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1796797455/Satguru_ji_01.jpg',
+    imageUrl: 'https://res.cloudinary.com/h2q54ogt/image/upload/v1797093289/Sahebji_20.jpg',
     tags: ['charo-yug', 'darshan', 'acharya-parampara'],
     title: {
       hi: 'चारों युगों के दिव्य स्वरूप — सतगुरु कबीर साहेब',

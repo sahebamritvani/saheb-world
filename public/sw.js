@@ -1,5 +1,14 @@
-const CACHE_NAME = 'saheb-world-v1.4.1';
-const urlsToCache = [
+const CACHE_NAME = 'saheb-world-v1.5.0';
+const MEDIA_CACHE_NAME = 'saheb-world-media-v1';
+const MEDIA_MAX_ENTRIES = 300;
+const PRESERVED_CACHES = new Set([
+  CACHE_NAME,
+  MEDIA_CACHE_NAME,
+  'sahebworld-sacred-scriptures-v3',
+  'sahebworld-pinned-audio-v1',
+]);
+
+const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
@@ -16,36 +25,91 @@ const urlsToCache = [
   '/pwa-512x512.png',
   '/pwa-maskable-192x192.png',
   '/pwa-maskable-512x512.png',
-  '/version.json'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(urlsToCache);
-    }).then(() => self.skipWaiting())
+    caches
+      .open(CACHE_NAME)
+      .then((cache) =>
+        Promise.allSettled(
+          PRECACHE_URLS.map((url) => cache.add(url).catch(() => {}))
+        )
+      )
+      .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cacheName) => {
-          if (cacheName !== CACHE_NAME) {
-            return caches.delete(cacheName);
-          }
-        })
-      );
-    }).then(() => self.clients.claim())
+    caches
+      .keys()
+      .then((cacheNames) =>
+        Promise.all(
+          cacheNames.map((cacheName) => {
+            if (!PRESERVED_CACHES.has(cacheName) && !cacheName.startsWith('sahebworld-')) {
+              return caches.delete(cacheName);
+            }
+            return Promise.resolve(false);
+          })
+        )
+      )
+      .then(() => self.clients.claim())
   );
 });
 
+async function putWithCap(cacheName, request, response, maxEntries) {
+  try {
+    const cache = await caches.open(cacheName);
+    await cache.put(request, response);
+    if (maxEntries) {
+      const keys = await cache.keys();
+      if (keys.length > maxEntries) {
+        const overflow = keys.length - maxEntries;
+        for (let i = 0; i < overflow; i++) {
+          await cache.delete(keys[i]);
+        }
+      }
+    }
+  } catch {
+    // Ignore storage quota errors gracefully
+  }
+}
+
+function isMediaUrl(url) {
+  return (
+    url.hostname === 'res.cloudinary.com' ||
+    url.hostname.endsWith('.cloudinary.com') ||
+    url.hostname.endsWith('.imgur.com') ||
+    url.hostname.endsWith('.githubusercontent.com')
+  );
+}
+
+function isViteDevAsset(url) {
+  return (
+    url.origin === self.location.origin &&
+    (url.pathname.startsWith('/@') ||
+      url.pathname.startsWith('/src/') ||
+      url.pathname.startsWith('/node_modules/') ||
+      url.searchParams.has('t') ||
+      url.searchParams.has('import'))
+  );
+}
+
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  const reqUrl = new URL(event.request.url);
-  
-  // Always fetch version.json with network-first for immediate update awareness
+
+  let reqUrl;
+  try {
+    reqUrl = new URL(event.request.url);
+  } catch {
+    return;
+  }
+
+  if (reqUrl.protocol !== 'http:' && reqUrl.protocol !== 'https:') return;
+  if (isViteDevAsset(reqUrl)) return;
+  if (reqUrl.origin === self.location.origin && reqUrl.pathname.startsWith('/api/')) return;
+
   if (reqUrl.origin === self.location.origin && reqUrl.pathname === '/version.json') {
     event.respondWith(
       fetch(event.request).catch(() => caches.match('/version.json'))
@@ -53,37 +117,74 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  event.respondWith(
-    caches.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
-      if (cachedResponse) {
-        // Revalidate in background if online
-        fetch(event.request).then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(event.request, networkResponse);
-            });
-          }
-        }).catch(() => {});
-        return cachedResponse;
-      }
-
-      return fetch(event.request).then((response) => {
-        if (!response || response.status !== 200 || response.type !== 'basic') {
-          return response;
+  // Cache-First strategy for Cloudinary and remote media images
+  if (isMediaUrl(reqUrl)) {
+    event.respondWith(
+      caches.open(MEDIA_CACHE_NAME).then(async (cache) => {
+        const cached = await cache.match(event.request);
+        if (cached) return cached;
+        const networkResponse = await fetch(event.request);
+        if (networkResponse && (networkResponse.ok || networkResponse.type === 'opaque')) {
+          putWithCap(MEDIA_CACHE_NAME, event.request, networkResponse.clone(), MEDIA_MAX_ENTRIES);
         }
-        const responseToCache = response.clone();
-        caches.open(CACHE_NAME).then((cache) => {
-          cache.put(event.request, responseToCache);
-        });
-        return response;
-      }).catch(async () => {
-        if (event.request.mode === 'navigate') {
+        return networkResponse;
+      })
+    );
+    return;
+  }
+
+  // Navigation requests: NetworkFirst with immediate offline HTML shell fallback
+  if (
+    event.request.mode === 'navigate' ||
+    (reqUrl.origin === self.location.origin &&
+      (reqUrl.pathname === '/' || reqUrl.pathname === '/index.html'))
+  ) {
+    event.respondWith(
+      fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.ok) {
+            putWithCap(CACHE_NAME, event.request, networkResponse.clone());
+          }
+          return networkResponse;
+        })
+        .catch(async () => {
+          const exact = await caches.match(event.request, { ignoreSearch: true });
+          if (exact) return exact;
           const indexMatch = await caches.match('/index.html');
           if (indexMatch) return indexMatch;
           const rootMatch = await caches.match('/');
           if (rootMatch) return rootMatch;
+          return new Response(
+            '<!doctype html><html lang="hi"><head><meta charset="utf-8"><title>Saheb World Offline</title></head><body><h1>Saheb World</h1><p>Offline cache ready.</p></body></html>',
+            { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+          );
+        })
+    );
+    return;
+  }
+
+  // Same-origin static assets: CacheFirst / StaleWhileRevalidate
+  if (reqUrl.origin === self.location.origin) {
+    event.respondWith(
+      caches.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
+        if (cachedResponse) {
+          fetch(event.request)
+            .then((networkResponse) => {
+              if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
+                putWithCap(CACHE_NAME, event.request, networkResponse.clone());
+              }
+            })
+            .catch(() => {});
+          return cachedResponse;
         }
-      });
-    })
-  );
+
+        return fetch(event.request).then((response) => {
+          if (response && response.status === 200 && response.type === 'basic') {
+            putWithCap(CACHE_NAME, event.request, response.clone());
+          }
+          return response;
+        });
+      })
+    );
+  }
 });

@@ -45,6 +45,8 @@ import { translations } from '../data/translations';
 import { useAppTheme } from '../theme/ThemeContext';
 import { useVoiceInput } from '../services/speechRecognition';
 import { sakhisDatabase } from '../data/sakhis';
+import { ADMIN_SLOTS_UPDATED_EVENT, getResolvedSakhisList } from '../services/adminSlotInjectorStore';
+import { SAHEB_SLOT_UPDATED_EVENT } from '../utils/sahebDataStore';
 import { StorageCapacityReport } from './StorageCapacityReport';
 import { AatmaBhushanModule } from './AatmaBhushanModule';
 import { motion, AnimatePresence } from 'motion/react';
@@ -205,6 +207,26 @@ export const SpiritualGrowthDashboard: React.FC<SpiritualGrowthDashboardProps> =
   };
 
   // --- SWADHYAY PROGRESS METRICS ---
+  const [totalSakhisCount, setTotalSakhisCount] = useState<number>(() => {
+    const resolved = getResolvedSakhisList(sakhisDatabase);
+    return resolved.length || 108;
+  });
+
+  useEffect(() => {
+    const syncSakhis = () => {
+      const resolved = getResolvedSakhisList(sakhisDatabase);
+      setTotalSakhisCount(resolved.length || 108);
+    };
+    window.addEventListener('sahebworld:sakhis-updated', syncSakhis);
+    window.addEventListener(SAHEB_SLOT_UPDATED_EVENT, syncSakhis);
+    window.addEventListener(ADMIN_SLOTS_UPDATED_EVENT, syncSakhis);
+    return () => {
+      window.removeEventListener('sahebworld:sakhis-updated', syncSakhis);
+      window.removeEventListener(SAHEB_SLOT_UPDATED_EVENT, syncSakhis);
+      window.removeEventListener(ADMIN_SLOTS_UPDATED_EVENT, syncSakhis);
+    };
+  }, []);
+
   const [stats, setStats] = useState({
     totalSakhisRead: 0,
     totalTenStepsCompleted: 0,
@@ -216,7 +238,7 @@ export const SpiritualGrowthDashboard: React.FC<SpiritualGrowthDashboardProps> =
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
-    const totalSakhis = sakhisDatabase ? sakhisDatabase.length : 108;
+    const totalSakhis = totalSakhisCount;
     let sakhisRead = 0;
     let totalStepsDone = 0;
     let highestStepOverall = 1;
@@ -247,10 +269,10 @@ export const SpiritualGrowthDashboard: React.FC<SpiritualGrowthDashboardProps> =
       lastReadSakhi: lastSakhi ? parseInt(lastSakhi, 10) : 1,
       completedStepCounts: stepCounts,
     });
-  }, []);
+  }, [totalSakhisCount]);
 
   // Calculate percentage
-  const totalPossibleSteps = (sakhisDatabase ? sakhisDatabase.length : 108) * 10;
+  const totalPossibleSteps = totalSakhisCount * 10;
   const overallPercentage = Math.min(100, Math.round((stats.totalTenStepsCompleted / Math.max(1, totalPossibleSteps)) * 100) || 12);
 
   // Dynamic Browser Storage Size Calculation (in Kilobytes)

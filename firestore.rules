@@ -128,7 +128,7 @@ service cloud.firestore {
     function isValidInjectedSlot(data) {
       return data.keys().hasAll(['slotNumber', 'slotId', 'updatedAt']) &&
              data.keys().hasOnly(['slotNumber', 'slotId', 'rawJson', 'overridesJson', 'deletedIds', 'itemCount', 'updatedAt']) &&
-             data.slotNumber is int && data.slotNumber >= 1 && data.slotNumber <= 59 &&
+             data.slotNumber is int && data.slotNumber >= 1 && data.slotNumber <= 60 &&
              data.slotId is string && data.slotId.size() >= 1 && data.slotId.size() <= 128 &&
              data.updatedAt is int &&
              (!('rawJson' in data) || (data.rawJson is string && data.rawJson.size() <= 900000)) &&

@@ -22,6 +22,8 @@ import {
 } from 'lucide-react';
 import { Language, Sakhi } from '../types';
 import { sakhisDatabase } from '../data/sakhis';
+import { ADMIN_SLOTS_UPDATED_EVENT, getResolvedSakhisList } from '../services/adminSlotInjectorStore';
+import { SAHEB_SLOT_UPDATED_EVENT } from '../utils/sahebDataStore';
 import { useAppTheme } from '../theme/ThemeContext';
 import { speechReciter, ambientReaderAudio, DhunSoundType } from '../services/audioDhun';
 import { parseSakhiInto5StepDiscourse, Discourse5StepData } from '../services/discourseParser';
@@ -40,10 +42,28 @@ export const DiscourseEngine: React.FC<DiscourseEngineProps> = ({
 }) => {
   const { theme } = useAppTheme();
 
+  const [resolvedSakhis, setResolvedSakhis] = useState<Sakhi[]>(() =>
+    getResolvedSakhisList(sakhisDatabase)
+  );
+
   // Selected or Pasted Sakhi state
   const [selectedSakhi, setSelectedSakhi] = useState<Sakhi>(() => {
-    return initialSakhi || sakhisDatabase[0];
+    return initialSakhi || getResolvedSakhisList(sakhisDatabase)[0] || sakhisDatabase[0];
   });
+
+  useEffect(() => {
+    const syncSakhis = () => {
+      setResolvedSakhis(getResolvedSakhisList(sakhisDatabase));
+    };
+    window.addEventListener('sahebworld:sakhis-updated', syncSakhis);
+    window.addEventListener(SAHEB_SLOT_UPDATED_EVENT, syncSakhis);
+    window.addEventListener(ADMIN_SLOTS_UPDATED_EVENT, syncSakhis);
+    return () => {
+      window.removeEventListener('sahebworld:sakhis-updated', syncSakhis);
+      window.removeEventListener(SAHEB_SLOT_UPDATED_EVENT, syncSakhis);
+      window.removeEventListener(ADMIN_SLOTS_UPDATED_EVENT, syncSakhis);
+    };
+  }, []);
   const [pastedSakhiText, setPastedSakhiText] = useState<string>('');
   const [isCustomMode, setIsCustomMode] = useState<boolean>(false);
   const [searchFilter, setSearchFilter] = useState<string>('');
@@ -159,15 +179,15 @@ ${discourseData.dainikChintan.questions.join('\n')}
 
   // Filtered Sakhis list
   const filteredSakhis = React.useMemo(() => {
-    if (!searchFilter.trim()) return sakhisDatabase.slice(0, 30);
+    if (!searchFilter.trim()) return resolvedSakhis.slice(0, 30);
     const q = searchFilter.toLowerCase();
-    return sakhisDatabase.filter(
+    return resolvedSakhis.filter(
       (s) =>
         s.number.toString().includes(q) ||
         s.text.hi.toLowerCase().includes(q) ||
         (s.categoryTitle?.hi || '').toLowerCase().includes(q)
     );
-  }, [searchFilter]);
+  }, [searchFilter, resolvedSakhis]);
 
   return (
     <div className="space-y-6 max-w-4xl mx-auto pb-12 animate-fadeIn">

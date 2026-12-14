@@ -48,15 +48,17 @@ if (typeof window !== 'undefined') {
   });
 }
 
-// In DEV mode, unregister any leftover Service Workers so preview reload is always fresh & never stuck
+// Clear stale Workbox dev caches safely while registering /sw.js so PWABuilder and offline detection stay active
 if (typeof window !== 'undefined' && !import.meta.env.PROD && 'serviceWorker' in navigator) {
   try {
-    navigator.serviceWorker.getRegistrations().then((regs) => {
-      regs.forEach((reg) => {
-        reg.unregister().catch(() => {});
-      });
-    }).catch(() => {});
     clearStaleStaticCaches({ includeScriptureCache: false }).catch(() => {});
+    navigator.serviceWorker
+      .register('/sw.js', { scope: '/' })
+      .then((reg) => {
+        setActiveSwRegistration(reg);
+        warmAppShellOfflineFallback().catch(() => {});
+      })
+      .catch(() => {});
   } catch {}
 }
 
@@ -97,11 +99,14 @@ if (typeof window !== 'undefined' && import.meta.env.PROD && 'serviceWorker' in 
         } catch {}
       },
       onRegisterError() {
-        // Ignore restricted sandbox frame error gracefully
+        navigator.serviceWorker
+          .register('/sw.js', { scope: '/' })
+          .then((reg) => setActiveSwRegistration(reg))
+          .catch(() => {});
       },
     });
   } catch {
-    // Ignore restricted sandbox frame error gracefully
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
   }
 }
 

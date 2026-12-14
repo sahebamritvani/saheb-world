@@ -1,7 +1,7 @@
 import { NitnemSection } from '../types';
 import { MASTER_NITNEM_INDEX } from './nitnemMasterIndex';
-import { getInjectedNitnemSections } from '../services/adminSlotInjectorStore';
-import { getSlotBuiltinOverrides, getSlotDeletedIds } from '../utils/sahebDataStore';
+import { getInjectedNitnemSections, getNitnemCompositeKey, getScopeFromCategoryId } from '../services/adminSlotInjectorStore';
+import { RAW_CLEARED_TOMBSTONE, getSlotBuiltinOverrides, getSlotDeletedIds, isRawItemDeleted } from '../utils/sahebDataStore';
 import { stripSmartPasteTags } from '../utils/textSanitizer';
 import { devanagariToGurmukhi } from '../services/transliteration';
 
@@ -154,10 +154,28 @@ export const NITNEM_SECTION_STUBS: NitnemSection[] = (() => {
 })();
 
 function resolveNitnemSections(): NitnemSection[] {
-  const deletedSet = new Set(getSlotDeletedIds(1));
+  const deletedSet = new Set(
+    getSlotDeletedIds(1).filter((id) => id !== RAW_CLEARED_TOMBSTONE)
+  );
   const overrides = getSlotBuiltinOverrides(1);
 
-  const patchedStubs = NITNEM_SECTION_STUBS.filter((sec) => !deletedSet.has(sec.id)).map((sec) => {
+  const isSecDeleted = (sec: NitnemSection, idx: number): boolean => {
+    if (deletedSet.size === 0) return false;
+    const scope = getScopeFromCategoryId(sec.majorCategoryId);
+    return isRawItemDeleted(
+      {
+        id: sec.id,
+        sectionId: scope,
+        compositeKey: getNitnemCompositeKey(scope, sec.title.hi),
+        title: sec.title,
+      },
+      deletedSet,
+      'slot-1-nitnem',
+      idx
+    );
+  };
+
+  const patchedStubs = NITNEM_SECTION_STUBS.filter((sec, idx) => !isSecDeleted(sec, idx)).map((sec) => {
     const ov = overrides[sec.id] as Record<string, unknown> | undefined;
     if (!ov) return sec;
     const rawTitle = ov.title as Record<string, string> | string | undefined;
@@ -215,7 +233,7 @@ function resolveNitnemSections(): NitnemSection[] {
     };
   });
 
-  return getInjectedNitnemSections(patchedStubs).filter((sec) => !deletedSet.has(sec.id));
+  return getInjectedNitnemSections(patchedStubs).filter((sec, idx) => !isSecDeleted(sec, idx));
 }
 
 export async function loadNitnemCategorySections(categoryId: string): Promise<NitnemSection[]> {

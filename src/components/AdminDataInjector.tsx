@@ -44,6 +44,7 @@ import {
   NITNEM_SCOPE_META,
   NITNEM_CANONICAL_CHAPTERS,
   SlotStatusInfo,
+  clearSlotInjectedItemsKeepingTombstones,
   deduplicateNitnemEasyItems,
   getAllSlotStatuses,
   getCategoryMetaForScope,
@@ -56,7 +57,6 @@ import {
   injectSlotJson,
   matchNitnemChapterStub,
   purgeAllInjectedSlots,
-  purgeSingleInjectedSlot,
   recoverNitnemSlotData,
   sortItemsAscending,
   validateAdminSlotJson,
@@ -88,10 +88,13 @@ import {
   SLOT_REGISTRY,
   Slot33SubMode,
   SlotRecordType,
+  collectRawItemDeletionTokens,
   computeDeterministicKey,
+  formatDeletionTombstoneLabel,
   getRecordTypeForSlot,
   getSlotDeletedKeys,
   getTemplateTypeForSlot,
+  isInternalDeletionTombstone,
   restoreDeletedKey,
   strictNumericalCompare,
   purifyCommentaryText,
@@ -1063,16 +1066,24 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
       refreshStatuses();
       refreshUnifiedSlotState(selectedSlotMeta.slotNumber);
       const action = (ev as CustomEvent<{ action?: string }>)?.detail?.action;
-      if (action === 'firestore-sync' || action === 'hydrate') {
+      if (
+        action === 'firestore-sync' ||
+        action === 'hydrate' ||
+        action === 'delete' ||
+        action === 'recover' ||
+        action === 'update' ||
+        action === 'purge-single' ||
+        action === 'purge'
+      ) {
         const latestRaw = getSlotRawJson(selectedSlotId);
-        if (latestRaw && editingIndex === null && !editingId && !sectionTitleInput.trim()) {
+        if (editingIndex === null && !editingId && !sectionTitleInput.trim()) {
           setJsonInput(latestRaw);
-          setItemsList(parseJsonToEasyItems(latestRaw));
+          setItemsList(latestRaw ? parseJsonToEasyItems(latestRaw) : []);
           if (selectedSlotId === 'slot-8-sggs') {
-            setSggsItemsList(parseSggsJsonToItems(latestRaw, selectedSlotId, selectedSggsChapterNum));
+            setSggsItemsList(latestRaw ? parseSggsJsonToItems(latestRaw, selectedSlotId, selectedSggsChapterNum) : []);
           }
           if (selectedSlotId === 'slot-6-ulatbaasi') {
-            setUlatbansiOverridesList(parseSlot6RawToItems(latestRaw));
+            setUlatbansiOverridesList(latestRaw ? parseSlot6RawToItems(latestRaw) : []);
           }
         }
       }
@@ -1110,6 +1121,11 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
   ]);
 
   const validation = useMemo(() => validateAdminSlotJson(jsonInput), [jsonInput]);
+
+  const visibleDeletedIds = useMemo(
+    () => slotDeletedIds.filter((id) => !isInternalDeletionTombstone(id)),
+    [slotDeletedIds]
+  );
 
   const loadedSlotsCount = useMemo(
     () => ADMIN_GRANTH_SLOTS.filter((slot) => Boolean(slotStatuses[slot.id]?.loaded)).length,
@@ -1550,15 +1566,20 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
     }
   };
 
-  const persistEasyItems = async (nextItems: EasyHindiItem[], successMsg: string) => {
+  const persistEasyItems = async (
+    nextItems: EasyHindiItem[],
+    successMsg: string,
+    deletedTokens: string[] = []
+  ) => {
     setIsSaving(true);
     setActionError(null);
     try {
       if (nextItems.length === 0) {
-        await purgeSingleInjectedSlot(selectedSlotId);
+        await clearSlotInjectedItemsKeepingTombstones(selectedSlotId, '', 0, deletedTokens);
         setItemsList([]);
         setJsonInput('');
         refreshStatuses();
+        refreshUnifiedSlotState(selectedSlotMeta.slotNumber);
         showSuccessToast(successMsg);
         return true;
       }
@@ -1570,9 +1591,17 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
         return false;
       }
 
-      const result = await injectSlotJson(selectedSlotId, payload);
+      const result =
+        deletedTokens.length > 0
+          ? await clearSlotInjectedItemsKeepingTombstones(
+              selectedSlotId,
+              payload,
+              nextItems.length,
+              deletedTokens
+            )
+          : await injectSlotJson(selectedSlotId, payload);
       if (!result.ok) {
-        setActionError(result.errorHi || result.errorEn || 'डेटा सहेजने में त्रुटि हुई');
+        setActionError('errorHi' in result ? result.errorHi || result.errorEn || 'डेटा सहेजने में त्रुटि हुई' : 'डेटा सहेजने में त्रुटि हुई');
         return false;
       }
 
@@ -1580,6 +1609,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
       setItemsList(syncedItems);
       setJsonInput(payload);
       refreshStatuses();
+      refreshUnifiedSlotState(selectedSlotMeta.slotNumber);
       showSuccessToast(
         result.offlineSaved
           ? `${successMsg} (ऑफ़लाइन सहेजा गया — इंटरनेट जुड़ते ही क्लाउड में सिंक होगा)`
@@ -1591,12 +1621,16 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
     }
   };
 
-  const persistSggsItems = async (nextItems: SggsEasyItem[], successMsg: string) => {
+  const persistSggsItems = async (
+    nextItems: SggsEasyItem[],
+    successMsg: string,
+    deletedTokens: string[] = []
+  ) => {
     setIsSaving(true);
     setActionError(null);
     try {
       if (nextItems.length === 0) {
-        await purgeSingleInjectedSlot(selectedSlotId);
+        await clearSlotInjectedItemsKeepingTombstones(selectedSlotId, '', 0, deletedTokens);
         setSggsItemsList([]);
         setItemsList([]);
         setJsonInput('');
@@ -1613,9 +1647,17 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
         return false;
       }
 
-      const result = await injectSlotJson(selectedSlotId, payload);
+      const result =
+        deletedTokens.length > 0
+          ? await clearSlotInjectedItemsKeepingTombstones(
+              selectedSlotId,
+              payload,
+              nextItems.length,
+              deletedTokens
+            )
+          : await injectSlotJson(selectedSlotId, payload);
       if (!result.ok) {
-        setActionError(result.errorHi || result.errorEn || 'डेटा सहेजने में त्रुटि हुई');
+        setActionError('errorHi' in result ? result.errorHi || result.errorEn || 'डेटा सहेजने में त्रुटि हुई' : 'डेटा सहेजने में त्रुटि हुई');
         return false;
       }
 
@@ -1750,6 +1792,9 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
   const handleDeleteLoadedSggsItem = async (idx: number) => {
     const target = sggsItemsList[idx];
     const nextItems = sggsItemsList.filter((_, i) => i !== idx);
+    const deletedTokens = target
+      ? collectRawItemDeletionTokens({ id: target.id, title: target.titleHi }, selectedSlotId, idx)
+      : [];
     if (editingIndex === idx) {
       setEditingIndex(null);
       setEditingId(undefined);
@@ -1759,7 +1804,8 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
     }
     await persistSggsItems(
       nextItems,
-      target ? `🗑️ "${target.titleHi}" हटाया गया!` : '🗑️ वाणी हटाई गई!'
+      target ? `🗑️ "${target.titleHi}" स्थायी रूप से हटाया गया!` : '🗑️ वाणी स्थायी रूप से हटाई गई!',
+      deletedTokens
     );
   };
 
@@ -1779,17 +1825,19 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
 
   const persistUlatbansiOverrides = async (
     nextSparseItems: UlatbansiSlot6Item[],
-    successMsg: string
+    successMsg: string,
+    deletedTokens: string[] = []
   ) => {
     setIsSaving(true);
     setActionError(null);
     try {
       if (nextSparseItems.length === 0) {
-        await purgeSingleInjectedSlot('slot-6-ulatbaasi');
+        await clearSlotInjectedItemsKeepingTombstones('slot-6-ulatbaasi', '', 0, deletedTokens);
         setUlatbansiOverridesList([]);
         setItemsList([]);
         setJsonInput('');
         refreshStatuses();
+        refreshUnifiedSlotState(6);
         showSuccessToast(successMsg);
         return true;
       }
@@ -1801,9 +1849,17 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
         return false;
       }
 
-      const result = await injectSlotJson('slot-6-ulatbaasi', payload);
+      const result =
+        deletedTokens.length > 0
+          ? await clearSlotInjectedItemsKeepingTombstones(
+              'slot-6-ulatbaasi',
+              payload,
+              nextSparseItems.length,
+              deletedTokens
+            )
+          : await injectSlotJson('slot-6-ulatbaasi', payload);
       if (!result.ok) {
-        setActionError(result.errorHi || result.errorEn || 'डेटा सहेजने में त्रुटि हुई');
+        setActionError('errorHi' in result ? result.errorHi || result.errorEn || 'डेटा सहेजने में त्रुटि हुई' : 'डेटा सहेजने में त्रुटि हुई');
         return false;
       }
 
@@ -1811,6 +1867,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
       setItemsList(parseJsonToEasyItems(payload));
       setJsonInput(payload);
       refreshStatuses();
+      refreshUnifiedSlotState(6);
       showSuccessToast(
         result.offlineSaved
           ? `${successMsg} (ऑफ़लाइन सहेजा गया — इंटरनेट जुड़ते ही क्लाउड में सिंक होगा)`
@@ -1888,6 +1945,9 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
   const handleDeleteUlatbansiCustom = async (id: string) => {
     const target = ulatbansiOverridesList.find((it) => it.id === id);
     const next = ulatbansiOverridesList.filter((it) => it.id !== id);
+    const deletedTokens = target
+      ? collectRawItemDeletionTokens({ id: target.id, title: target.titleHi }, 'slot-6-ulatbaasi')
+      : [id];
     if (editingId === id) {
       setEditingId(undefined);
       setEditingIndex(null);
@@ -1895,7 +1955,8 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
     }
     await persistUlatbansiOverrides(
       next,
-      target ? `🗑️ "${target.titleHi}" हटाया गया!` : '🗑️ कस्टम उलटबांसी पद हटाया गया!'
+      target ? `🗑️ "${target.titleHi}" स्थायी रूप से हटाया गया!` : '🗑️ कस्टम उलटबांसी पद स्थायी रूप से हटाया गया!',
+      deletedTokens
     );
   };
 
@@ -2749,9 +2810,18 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
       if (editingId === itemId) {
         handleCancelEdit();
       }
+      const latestRaw = getSlotRawJson(selectedSlotId);
+      setJsonInput(latestRaw);
+      setItemsList(latestRaw ? parseJsonToEasyItems(latestRaw) : []);
+      if (isSggsSlot) {
+        setSggsItemsList(latestRaw ? parseSggsJsonToItems(latestRaw, selectedSlotId, selectedSggsChapterNum) : []);
+      }
+      if (isUlatbansiSlot) {
+        setUlatbansiOverridesList(latestRaw ? parseSlot6RawToItems(latestRaw) : []);
+      }
       refreshStatuses();
       refreshUnifiedSlotState(selectedSlotMeta.slotNumber);
-      showSuccessToast(`🗑️ "${stripSmartPasteTags(titleLabel)}" स्लॉट #${selectedSlotMeta.slotNumber} से हटाया गया!`);
+      showSuccessToast(`🗑️ "${stripSmartPasteTags(titleLabel)}" स्लॉट #${selectedSlotMeta.slotNumber} से स्थायी रूप से हटाया गया!`);
     } finally {
       setIsSaving(false);
     }
@@ -2780,6 +2850,18 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
   const handleDeleteLoadedItem = async (idx: number) => {
     const target = itemsList[idx];
     const nextItems = itemsList.filter((_, i) => i !== idx);
+    const deletedTokens = target
+      ? collectRawItemDeletionTokens(
+          {
+            id: target.id,
+            sectionId: target.sectionId,
+            compositeKey: target.compositeKey,
+            title: target.title,
+          },
+          selectedSlotId,
+          idx
+        )
+      : [];
     if (editingIndex === idx) {
       setEditingIndex(null);
       setEditingId(undefined);
@@ -2795,7 +2877,8 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
     }
     await persistEasyItems(
       nextItems,
-      target ? `🗑️ "${target.title}" हटाया गया!` : '🗑️ पाठ हटाया गया!'
+      target ? `🗑️ "${target.title}" स्थायी रूप से हटाया गया!` : '🗑️ पाठ स्थायी रूप से हटाया गया!',
+      deletedTokens
     );
     refreshUnifiedSlotState(selectedSlotMeta.slotNumber);
   };
@@ -2890,6 +2973,9 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
 
   const handleRecoverNitnemData = async () => {
     setActionError(null);
+    handleCancelEdit();
+    setItemSearchQuery('');
+    setNitnemSectionFilter('all');
     setIsSaving(true);
     try {
       const res = await recoverNitnemSlotData();
@@ -2898,7 +2984,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
       if (selectedSlotId === 'slot-1-nitnem') {
         const refreshedRaw = getSlotRawJson('slot-1-nitnem');
         setJsonInput(refreshedRaw);
-        setItemsList(parseJsonToEasyItems(refreshedRaw));
+        setItemsList(refreshedRaw ? parseJsonToEasyItems(refreshedRaw) : []);
       }
       showSuccessToast(res.messageHi);
     } catch (err) {
@@ -3036,9 +3122,10 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
           return;
         }
         if (ulatbansiOverridesList.length === 0) {
-          await purgeSingleInjectedSlot('slot-6-ulatbaasi');
+          await clearSlotInjectedItemsKeepingTombstones('slot-6-ulatbaasi', '', 0, []);
           refreshStatuses();
-          showSuccessToast('✓ स्लॉट #6 सहेजा गया (सभी २५० मूल उलटबांसी पद सुरक्षित हैं)');
+          refreshUnifiedSlotState(6);
+          showSuccessToast('✓ स्लॉट #6 सहेजा गया');
           return;
         }
         await persistUlatbansiOverrides(
@@ -3056,8 +3143,9 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
           return;
         }
         if (sggsItemsList.length === 0) {
-          await purgeSingleInjectedSlot(selectedSlotId);
+          await clearSlotInjectedItemsKeepingTombstones(selectedSlotId, '', 0, []);
           refreshStatuses();
+          refreshUnifiedSlotState(8);
           showSuccessToast(`✓ ${selectedSlotMeta.label} सहेजा गया (रिक्त)`);
           return;
         }
@@ -3078,8 +3166,9 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
         return;
       }
       if (itemsList.length === 0) {
-        await purgeSingleInjectedSlot(selectedSlotId);
+        await clearSlotInjectedItemsKeepingTombstones(selectedSlotId, '', 0, []);
         refreshStatuses();
+        refreshUnifiedSlotState(selectedSlotMeta.slotNumber);
         showSuccessToast(`✓ #${selectedSlotMeta.slotNumber} सहेजा गया (रिक्त)`);
         return;
       }
@@ -3211,13 +3300,14 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
             ? result.messageEn
             : result.messageHi
         );
-      } catch {
+      } catch (err) {
+        const reason = err instanceof Error ? err.message : String(err || 'Malformed JSON');
         setActionError(
           language === 'pb'
-            ? 'ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਅਵੈਧ JSON ਹੈ।'
+            ? `ਬੈਕਅੱਪ ਰੀਸਟੋਰ ਗਲਤੀ: ${reason}`
             : language === 'en'
-            ? 'Invalid JSON backup file.'
-            : 'बैकअप फ़ाइल अमान्य JSON है।'
+            ? `Backup restore error: ${reason}`
+            : `बैकअप रिस्टोर त्रुटि: ${reason}`
         );
       } finally {
         setIsRestoringBackup(false);
@@ -3233,7 +3323,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
           : 'चयनित फ़ाइल पढ़ने में त्रुटि हुई।'
       );
     };
-    reader.readAsText(file);
+    reader.readAsText(file, 'UTF-8');
   };
 
   const handleResetToBundledBackup = async () => {
@@ -3438,7 +3528,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
               >
                 <input
                   type="file"
-                  accept=".json,application/json"
+                  accept=".json,.JSON,application/json,text/json"
                   onChange={handleImportJsonBackup}
                   disabled={isRestoringBackup || isBackingUp}
                   className="hidden"
@@ -3819,7 +3909,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     className="px-2.5 py-1 rounded-lg border border-emerald-600/45 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-900 dark:text-emerald-200 text-[11px] font-bold font-serif cursor-pointer flex items-center gap-1 shrink-0"
                   >
                     <RotateCcw className="w-3 h-3" />
-                    <span>नितनेम डेटा रिकवरी</span>
+                    <span>नितनेम डेटा रिकवरी / रीसेट</span>
                   </button>
                 )}
               </div>
@@ -4406,19 +4496,19 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                   />
                 </div>
 
-                {slotDeletedIds.length > 0 && (
+                {visibleDeletedIds.length > 0 && (
                   <div className="p-2.5 rounded-xl border border-amber-500/40 bg-amber-500/10 flex flex-wrap items-center gap-1.5 text-[11px] font-serif">
                     <span className="font-bold text-amber-900 dark:text-amber-200">
-                      हटाई गई मूल वाणियाँ ({slotDeletedIds.length}):
+                      हटाई गई मूल वाणियाँ ({visibleDeletedIds.length}):
                     </span>
-                    {slotDeletedIds.slice(0, 6).map((delId) => (
+                    {visibleDeletedIds.slice(0, 6).map((delId) => (
                       <button
                         key={delId}
                         type="button"
                         onClick={() => handleRestoreAnyBuiltinItem(delId)}
                         className="px-2 py-0.5 rounded-lg bg-white/80 dark:bg-zinc-900 border border-amber-500/40 text-amber-900 dark:text-amber-200 font-bold cursor-pointer hover:bg-amber-500/20"
                       >
-                        ↺ {delId} बहाल करें
+                        ↺ {formatDeletionTombstoneLabel(delId)} बहाल करें
                       </button>
                     ))}
                   </div>
@@ -5069,19 +5159,19 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         </div>
                       );
                     })}
-                    {slotDeletedIds.length > 0 && (
+                    {visibleDeletedIds.length > 0 && (
                       <div className="p-2.5 rounded-xl border border-amber-500/40 bg-amber-500/10 flex flex-wrap items-center gap-1.5 text-[11px] font-serif">
                         <span className="font-bold text-amber-900 dark:text-amber-200">
-                          हटाए गए मूल पद ({slotDeletedIds.length}):
+                          हटाए गए मूल पद ({visibleDeletedIds.length}):
                         </span>
-                        {slotDeletedIds.slice(0, 6).map((delId) => (
+                        {visibleDeletedIds.slice(0, 6).map((delId) => (
                           <button
                             key={delId}
                             type="button"
                             onClick={() => handleRestoreAnyBuiltinItem(delId)}
                             className="px-2 py-0.5 rounded-lg bg-white/80 dark:bg-zinc-900 border border-amber-500/40 font-bold cursor-pointer"
                           >
-                            ↺ {delId} बहाल करें
+                            ↺ {formatDeletionTombstoneLabel(delId)} बहाल करें
                           </button>
                         ))}
                       </div>
@@ -5966,19 +6056,19 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                   </div>
                 )}
 
-                {slotDeletedIds.length > 0 && (
+                {visibleDeletedIds.length > 0 && (
                   <div className="p-2.5 rounded-xl border border-amber-500/40 bg-amber-500/10 flex flex-wrap items-center gap-1.5 text-[11px] font-serif">
                     <span className="font-bold text-amber-900 dark:text-amber-200">
-                      हटाए गए मूल पाठ ({slotDeletedIds.length}):
+                      हटाए गए मूल पाठ ({visibleDeletedIds.length}):
                     </span>
-                    {slotDeletedIds.slice(0, 6).map((delId) => (
+                    {visibleDeletedIds.slice(0, 6).map((delId) => (
                       <button
                         key={delId}
                         type="button"
                         onClick={() => handleRestoreAnyBuiltinItem(delId)}
                         className="px-2 py-0.5 rounded-lg bg-white/80 dark:bg-zinc-900 border border-amber-500/40 text-amber-900 dark:text-amber-200 font-bold cursor-pointer hover:bg-amber-500/20"
                       >
-                        ↺ {delId} बहाल करें
+                        ↺ {formatDeletionTombstoneLabel(delId)} बहाल करें
                       </button>
                     ))}
                   </div>

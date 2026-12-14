@@ -115,7 +115,7 @@
     },
     "injectedSlot": {
       "title": "Injected Granth Slot",
-      "description": "Unified slot document storing admin-injected verses, built-in overrides, and deletions for Slots #1 to #59.",
+      "description": "Unified slot document storing admin-injected verses, built-in overrides, and deletions for Slots #1 to #60.",
       "type": "object",
       "properties": {
         "slotNumber": { "type": "integer" },

@@ -97,7 +97,7 @@ export const FloatingAutoScrollBar: React.FC<FloatingAutoScrollBarProps> = ({
           : 'मोड ७ स्वतः स्क्रॉल व श्वास नियंत्रक'
       }
       style={{ top: `${topOffsetPx}px` }}
-      className="fixed left-1/2 -translate-x-1/2 z-[120] flex flex-col items-center gap-1 max-w-[calc(100vw-16px)] pointer-events-none print:hidden"
+      className="fixed left-1/2 -translate-x-1/2 z-[160] flex flex-col items-center gap-1 max-w-[calc(100vw-16px)] pointer-events-none print:hidden"
     >
       <div
         style={{

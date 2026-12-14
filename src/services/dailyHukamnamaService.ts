@@ -66,17 +66,41 @@ export function getDailyHukamnama(date: Date = new Date()): SggsKabirVerse {
  * Dynamically imports sggsKabirBaniData.ts on demand and computes/caches the daily Hukamnama verse.
  */
 export async function getDailyHukamnamaAsync(date: Date = new Date()): Promise<SggsKabirVerse> {
+  const [
+    { getInjectedSggsVerses },
+    { RAW_CLEARED_TOMBSTONE, getSlotDeletedIds, isRawItemDeleted },
+  ] = await Promise.all([
+    import('./adminSlotInjectorStore'),
+    import('../utils/sahebDataStore'),
+  ]);
+  const deletedSet8 = new Set(
+    getSlotDeletedIds(8).filter((id) => id !== RAW_CLEARED_TOMBSTONE)
+  );
+  const isVerseDeleted = (v: SggsKabirVerse, idx = 0) =>
+    isRawItemDeleted(
+      { id: v.id, title: v.title?.hi || v.moolDevanagari?.[0] || '' },
+      deletedSet8,
+      'slot-8-sggs',
+      idx
+    );
+
   if (typeof window !== 'undefined') {
     try {
       const cached = localStorage.getItem(getDateCacheKey(date));
       if (cached) {
-        return JSON.parse(cached) as SggsKabirVerse;
+        const parsed = JSON.parse(cached) as SggsKabirVerse;
+        if (parsed && !isVerseDeleted(parsed, 0)) {
+          return parsed;
+        }
       }
     } catch {}
   }
 
   const { SGGS_KABIR_VERSES_COLLECTION } = await import('../data/sggsKabirBaniData');
-  const total = SGGS_KABIR_VERSES_COLLECTION.length;
+  const injected = getInjectedSggsVerses();
+  const filteredBase = SGGS_KABIR_VERSES_COLLECTION.filter((v, idx) => !isVerseDeleted(v, idx));
+  const pool = injected.length > 0 || filteredBase.length > 0 ? [...injected, ...filteredBase] : [];
+  const total = pool.length;
   if (total === 0) {
     return FALLBACK_HUKAMNAMA_VERSE;
   }
@@ -87,7 +111,7 @@ export async function getDailyHukamnamaAsync(date: Date = new Date()): Promise<S
 
   const rawIndex = (dayNumber * multiplier + offset) % total;
   const index = (rawIndex + total) % total;
-  const verse = SGGS_KABIR_VERSES_COLLECTION[index] || FALLBACK_HUKAMNAMA_VERSE;
+  const verse = pool[index] || FALLBACK_HUKAMNAMA_VERSE;
 
   if (typeof window !== 'undefined') {
     try {

@@ -5,8 +5,12 @@ import { X, ArrowRight, ShieldCheck } from 'lucide-react';
 import { Language } from '../types';
 import { REHATNAMA_50_RULES } from '../data/rehatnamaData';
 import {
+  RAW_CLEARED_TOMBSTONE,
+  SAHEB_SLOT_UPDATED_EVENT,
   ensureSlotBuiltinsLoaded,
+  getSlotDeletedIds,
   getSlotItems,
+  isRawItemDeleted,
   purifyCommentaryText,
   strictNumericalCompare,
 } from '../utils/sahebDataStore';
@@ -26,18 +30,28 @@ export const RehatnamaPreviewModal: React.FC<RehatnamaPreviewModalProps> = ({
 }) => {
   const langKey: Language = language === 'pb' ? 'pb' : language === 'en' ? 'en' : 'hi';
   const [slotItems, setSlotItems] = useState(() => getSlotItems(58));
+  const [slot58Ready, setSlot58Ready] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
     let active = true;
+    const syncSlot58 = () => {
+      if (!active) return;
+      setSlotItems(getSlotItems(58));
+    };
     ensureSlotBuiltinsLoaded(58)
       .then(() => {
         if (!active) return;
-        setSlotItems(getSlotItems(58));
+        setSlot58Ready(true);
+        syncSlot58();
       })
-      .catch(() => {});
+      .catch(() => {
+        if (active) setSlot58Ready(true);
+      });
+    window.addEventListener(SAHEB_SLOT_UPDATED_EVENT, syncSlot58);
     return () => {
       active = false;
+      window.removeEventListener(SAHEB_SLOT_UPDATED_EVENT, syncSlot58);
     };
   }, [isOpen]);
 
@@ -46,7 +60,22 @@ export const RehatnamaPreviewModal: React.FC<RehatnamaPreviewModalProps> = ({
   const sortedItems = [...slotItems].sort((a, b) =>
     strictNumericalCompare(a.raw || a, b.raw || b)
   );
-  const totalCount = sortedItems.length > 0 ? sortedItems.length : REHATNAMA_50_RULES.length;
+  const builtinDeletedSet = new Set(
+    getSlotDeletedIds(58).filter((id) => id !== RAW_CLEARED_TOMBSTONE)
+  );
+  const filteredFallback = slot58Ready
+    ? []
+    : REHATNAMA_50_RULES.filter(
+        (r, idx) =>
+          !isRawItemDeleted(
+            { id: r.id, ruleNumber: r.ruleNumber, title: r.title[langKey] || r.title.hi },
+            builtinDeletedSet,
+            'slot-58-rehatnama',
+            idx
+          )
+      );
+  const totalCount =
+    sortedItems.length > 0 ? sortedItems.length : slot58Ready ? 0 : filteredFallback.length;
 
   const previewRules =
     sortedItems.length > 0
@@ -56,7 +85,7 @@ export const RehatnamaPreviewModal: React.FC<RehatnamaPreviewModalProps> = ({
           title: purifyCommentaryText(it.title[langKey] || it.title.hi, langKey),
           ruleText: purifyCommentaryText(it.lines[langKey]?.[0] || it.lines.hi?.[0] || '', langKey),
         }))
-      : REHATNAMA_50_RULES.slice(0, 3).map((r) => ({
+      : filteredFallback.slice(0, 3).map((r) => ({
           id: r.id,
           num: r.ruleNumber,
           title: purifyCommentaryText(r.title[langKey], langKey),

@@ -16,10 +16,13 @@ import {
   RehatnamaCategoryId,
 } from '../data/rehatnamaData';
 import {
+  RAW_CLEARED_TOMBSTONE,
   SAHEB_SLOT_UPDATED_EVENT,
   SahebSlotItem,
   ensureSlotBuiltinsLoaded,
+  getSlotDeletedIds,
   getSlotItems,
+  isRawItemDeleted,
   purifyCommentaryText,
   strictNumericalCompare,
 } from '../utils/sahebDataStore';
@@ -97,6 +100,7 @@ export const RehatnamaView: React.FC<RehatnamaViewProps> = ({ language }) => {
   const ui = UI_TEXT[langKey];
 
   const [slotItems, setSlotItems] = useState<SahebSlotItem[]>(() => getSlotItems(58));
+  const [slot58Ready, setSlot58Ready] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<'all' | RehatnamaCategoryId>('all');
   const [practicedIds, setPracticedIds] = useState<string[]>(() => {
@@ -123,8 +127,14 @@ export const RehatnamaView: React.FC<RehatnamaViewProps> = ({ language }) => {
       setSlotItems(getSlotItems(58));
     };
     ensureSlotBuiltinsLoaded(58)
-      .then(() => syncSlot58())
-      .catch(() => {});
+      .then(() => {
+        if (!active) return;
+        setSlot58Ready(true);
+        syncSlot58();
+      })
+      .catch(() => {
+        if (active) setSlot58Ready(true);
+      });
 
     window.addEventListener(SAHEB_SLOT_UPDATED_EVENT, syncSlot58);
     return () => {
@@ -135,7 +145,21 @@ export const RehatnamaView: React.FC<RehatnamaViewProps> = ({ language }) => {
 
   const rules = useMemo(() => {
     if (slotItems.length === 0) {
-      return REHATNAMA_50_RULES.map((r) => ({
+      if (slot58Ready) {
+        return [];
+      }
+      const builtinDeletedSet = new Set(
+        getSlotDeletedIds(58).filter((id) => id !== RAW_CLEARED_TOMBSTONE)
+      );
+      return REHATNAMA_50_RULES.filter(
+        (r, idx) =>
+          !isRawItemDeleted(
+            { id: r.id, ruleNumber: r.ruleNumber, title: r.title[langKey] || r.title.hi },
+            builtinDeletedSet,
+            'slot-58-rehatnama',
+            idx
+          )
+      ).map((r) => ({
         id: r.id,
         ruleNumber: r.ruleNumber,
         category: r.category,

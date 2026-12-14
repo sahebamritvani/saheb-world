@@ -45,7 +45,8 @@ import {
   Languages,
   Type,
   Pin,
-  Flower2
+  Flower2,
+  ScrollText
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Language, AppView, SACRED_BRANDING, ReaderCustomTheme, ReaderFontSize, ReaderTarget, NitnemSection, NitnemVersePair } from '../types';
@@ -834,7 +835,8 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
 
     if (typeof document !== 'undefined') {
       if (willBeFullscreen) {
-        const elem = containerRef.current || document.documentElement;
+        // Request fullscreen on documentElement so GlobalMode7Controller (#global-mode7-topbar) stays inside the Top Layer
+        const elem = document.documentElement;
         if (elem.requestFullscreen) {
           elem.requestFullscreen().catch(() => {});
         } else if ((elem as any).webkitRequestFullscreen) {
@@ -1123,11 +1125,16 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
     }));
   };
 
-  // Toggle all bhavarths across the entire Nitnem Gutka Sahib
+  // Toggle all bhavarths across the unified chapter & persist in localStorage
   const toggleAllBhavarth = () => {
+    sacredHaptics.lightTap();
     const nextVal = !showBhavarthGlobal;
     setShowBhavarthGlobal(nextVal);
-    setVerseBhavarthOverrides({}); // Reset overrides so all verses follow new global state
+    setVerseBhavarthOverrides({});
+    try {
+      localStorage.setItem('sahebworld_show_bhavarth', String(nextVal));
+      window.dispatchEvent(new CustomEvent('sahebworld_bhavarth_changed', { detail: { show: nextVal } }));
+    } catch {}
   };
 
   // --- NEW TOP FEATURES: Mala Counter, Sacred Bookmarks & Resume Last Read ---
@@ -1606,7 +1613,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
 
   // Smooth manual scroll tracking without layout jitter
   const handleContainerScroll = () => {
-    const container = smoothScrollRef.current;
+    const container = (isZenMode || isFullscreen) ? containerRef.current : smoothScrollRef.current;
     const rootEl = document.getElementById('root');
     const scrollTop = (container ? container.scrollTop : 0) || (rootEl ? rootEl.scrollTop : 0) || window.scrollY || window.pageYOffset || 0;
     const scrollHeight = (container ? container.scrollHeight : 0) || (rootEl ? rootEl.scrollHeight : 0) || document.documentElement.scrollHeight;
@@ -1619,38 +1626,45 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
       setScrollProgressPercent(pct);
     }
 
-    // Identify active verse based on scroll position smoothly
+    // Identify active verse/stanza based on scroll position smoothly
     const cards = document.querySelectorAll<HTMLElement>('[data-verse-card]');
     cards.forEach((card, idx) => {
       const cardRect = card.getBoundingClientRect();
-      if (cardRect.top <= 160 && cardRect.bottom >= 40) {
+      if (cardRect.top <= 180 && cardRect.bottom >= 40) {
         setActiveVerseIndex(idx);
       }
     });
   };
 
-  // Window scroll listener for reading mode
+  // Window & fullscreen container scroll listener for reading mode
   useEffect(() => {
     if (viewMode !== 'reading') return;
     window.addEventListener('scroll', handleContainerScroll, { passive: true });
     const rootEl = document.getElementById('root');
+    const readerEl = containerRef.current;
     if (rootEl) {
       rootEl.addEventListener('scroll', handleContainerScroll, { passive: true });
+    }
+    if (readerEl) {
+      readerEl.addEventListener('scroll', handleContainerScroll, { passive: true });
     }
     return () => {
       window.removeEventListener('scroll', handleContainerScroll);
       if (rootEl) {
         rootEl.removeEventListener('scroll', handleContainerScroll);
       }
+      if (readerEl) {
+        readerEl.removeEventListener('scroll', handleContainerScroll);
+      }
     };
-  }, [viewMode]);
+  }, [viewMode, isFullscreen, isZenMode]);
 
   // When user manually scrolls/wheels the container, pause auto-scroll
   const handleManualScrollStart = () => {
     // Keep auto-playing active unless manually toggled via Settings or floating play bar
   };
 
-  // Smooth programmatic scroll to specific verse page
+  // Smooth programmatic scroll to specific verse stanza
   const scrollToVerse = (idx: number) => {
     if (idx < 0 || idx >= versesList.length) return;
     setActiveVerseIndex(idx);
@@ -1667,7 +1681,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
 
   const scrollToContainerTop = () => {
     sacredHaptics.lightTap();
-    scrollActiveReaderToTop(isZenMode ? containerRef.current : smoothScrollRef.current, 'smooth');
+    scrollActiveReaderToTop((isZenMode || isFullscreen) ? containerRef.current : smoothScrollRef.current, 'smooth');
     const readerRoot = document.getElementById('nitnem-gutka-reader-root');
     if (readerRoot) {
       readerRoot.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1708,7 +1722,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
     setReadVersesSet(new Set([1]));
     setReadingProgressCount(1);
     setScrollProgressPercent(0);
-    scrollActiveReaderToTop(isZenMode ? containerRef.current : smoothScrollRef.current, 'instant');
+    scrollActiveReaderToTop((isZenMode || isFullscreen) ? containerRef.current : smoothScrollRef.current, 'instant');
 
     if (options?.autoPlayAudio || isPureVaniModeRef.current) {
       playbackFallbackTimerRef.current = window.setTimeout(() => {
@@ -1770,7 +1784,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
       return registerChapterNavigator(null);
     }
     return registerChapterNavigator({
-      preferredContainerRef: isZenMode ? containerRef : smoothScrollRef,
+      preferredContainerRef: (isZenMode || isFullscreen) ? containerRef : smoothScrollRef,
       hasNextChapter: () =>
         nitnemNavStateRef.current.currentOverallIndex >= 0 &&
         nitnemNavStateRef.current.currentOverallIndex < nitnemNavStateRef.current.totalSections - 1,
@@ -1790,7 +1804,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
       isContentLoading: () => nitnemNavStateRef.current.isLoadingCategoryData,
       isScrollYielded: () => nitnemNavStateRef.current.isFullBaniAudioPlaying,
     });
-  }, [viewMode, isZenMode, registerChapterNavigator, selectedSectionId, versesList.length]);
+  }, [viewMode, isZenMode, isFullscreen, registerChapterNavigator, selectedSectionId, versesList.length]);
 
   // --- KEYBOARD SHORTCUTS FOR PAGE FLIP ---
   useEffect(() => {
@@ -2356,10 +2370,31 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
     });
   };
 
-  // Share / Copy verse
-  const handleCopyVerse = (verse: NitnemVersePair) => {
-    const lines = (verse.lines[language] || verse.lines.hi).join('\n');
-    const bhav = verse.bhavarth ? (verse.bhavarth[language] || verse.bhavarth.hi) : '';
+  // Strictly resolve localized Bhavarth matching active UI language ONLY (never fallback to English under Hindi/Punjabi)
+  const resolveLocalizedVerseBhavarth = (verse: NitnemVersePair): string => {
+    if (language === 'en') {
+      const explicit =
+        verse.englishTranslation?.trim() ||
+        verse.translationEn?.trim() ||
+        (verse.bhavarth?.en && verse.bhavarth.en.trim() !== (verse.bhavarth.hi || '').trim()
+          ? verse.bhavarth.en.trim()
+          : '');
+      if (explicit) return explicit;
+      const steekFallback = getVerseSteekCommentary(
+        verse,
+        selectedSectionId,
+        currentSection.title.en || currentSection.title.hi,
+        'en'
+      );
+      return steekFallback.englishTranslation || '';
+    }
+    if (language === 'pb') {
+      return verse.bhavarth?.pb?.trim() || verse.bhavarth?.hi?.trim() || '';
+    }
+    return verse.bhavarth?.hi?.trim() || '';
+  };
+
+  const buildFullChapterShareText = (): string => {
     const header =
       language === 'pb' ? '🌹 ।। ਸਤਯਨਾਮ ।। 🌹' : language === 'en' ? '🌹 || Satyanaam || 🌹' : '🌹 ।। सत्यनाम ।। 🌹';
     const footer =
@@ -2368,8 +2403,75 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
         : language === 'en'
         ? '|| Saheb Bandagi Saheb || 🙏'
         : '।। साहेब बंदगी साहेब ।। 🙏';
-    const shareText = `${header}\n\n${currentSection.title[language] || currentSection.title.hi}\n\n${lines}${bhav ? `\n\nभावार्थ:\n${bhav}` : ''}\n\n${footer}`;
-    
+    const titleText = currentSection.title[language] || currentSection.title.hi;
+
+    if (versesList.length > 0) {
+      const blocks = versesList.map((v) => {
+        const lines = (v.lines[language] || v.lines.hi).join('\n');
+        const bhav = showBhavarthGlobal ? resolveLocalizedVerseBhavarth(v) : '';
+        return bhav ? `${lines}\n— ${bhav}` : lines;
+      });
+      return `${header}\n\n${titleText}\n\n${blocks.join('\n\n')}\n\n${footer}`;
+    }
+
+    const rawBodyObj =
+      currentSection.body && typeof currentSection.body === 'object'
+        ? (currentSection.body as { hi?: string; pb?: string; en?: string })
+        : null;
+    const bodyText =
+      (rawBodyObj
+        ? rawBodyObj[language] || rawBodyObj.hi || rawBodyObj.pb || rawBodyObj.en || ''
+        : typeof currentSection.body === 'string'
+        ? currentSection.body
+        : '') ||
+      currentSection.bodyHi ||
+      currentSection.moolVani ||
+      currentSection.content ||
+      '';
+    return `${header}\n\n${titleText}\n\n${bodyText.trim()}\n\n${footer}`;
+  };
+
+  const handleCopyFullChapter = () => {
+    sacredHaptics.lightTap();
+    const shareText = buildFullChapterShareText();
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(shareText);
+      setCopiedId('chapter-unified');
+      setTimeout(() => setCopiedId(null), 2500);
+    }
+  };
+
+  const handleShareFullChapter = async () => {
+    sacredHaptics.lightTap();
+    const shareText = buildFullChapterShareText();
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: currentSection.title[language] || currentSection.title.hi,
+          text: shareText,
+        });
+        return;
+      } catch {
+        // Fallback to clipboard copy
+      }
+    }
+    handleCopyFullChapter();
+  };
+
+  // Share / Copy single verse (kept for modal / focused verse)
+  const handleCopyVerse = (verse: NitnemVersePair) => {
+    const lines = (verse.lines[language] || verse.lines.hi).join('\n');
+    const bhav = resolveLocalizedVerseBhavarth(verse);
+    const header =
+      language === 'pb' ? '🌹 ।। ਸਤਯਨਾਮ ।। 🌹' : language === 'en' ? '🌹 || Satyanaam || 🌹' : '🌹 ।। सत्यनाम ।। 🌹';
+    const footer =
+      language === 'pb'
+        ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏'
+        : language === 'en'
+        ? '|| Saheb Bandagi Saheb || 🙏'
+        : '।। साहेब बंदगी साहेब ।। 🙏';
+    const shareText = `${header}\n\n${currentSection.title[language] || currentSection.title.hi}\n\n${lines}${bhav ? `\n\n${language === 'pb' ? 'ਭਾਵਾਰਥ' : language === 'en' ? 'Meaning' : 'भावार्थ'}:\n${bhav}` : ''}\n\n${footer}`;
+
     if (navigator.clipboard) {
       navigator.clipboard.writeText(shareText);
       setCopiedId(verse.id);
@@ -2379,7 +2481,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
 
   const handleShareVerse = async (verse: NitnemVersePair) => {
     const lines = (verse.lines[language] || verse.lines.hi).join('\n');
-    const bhav = verse.bhavarth ? (verse.bhavarth[language] || verse.bhavarth.hi) : '';
+    const bhav = resolveLocalizedVerseBhavarth(verse);
     const header =
       language === 'pb' ? '🌹 ।। ਸਤਯਨਾਮ ।। 🌹' : language === 'en' ? '🌹 || Satyanaam || 🌹' : '🌹 ।। सत्यनाम ।। 🌹';
     const footer =
@@ -2388,8 +2490,8 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
         : language === 'en'
         ? '|| Saheb Bandagi Saheb || 🙏'
         : '।। साहेब बंदगी साहेब ।। 🙏';
-    const shareText = `${header}\n\n${currentSection.title[language] || currentSection.title.hi}\n\n${lines}${bhav ? `\n\nभावार्थ:\n${bhav}` : ''}\n\n${footer}`;
-    
+    const shareText = `${header}\n\n${currentSection.title[language] || currentSection.title.hi}\n\n${lines}${bhav ? `\n\n${language === 'pb' ? 'ਭਾਵਾਰਥ' : language === 'en' ? 'Meaning' : 'भावार्थ'}:\n${bhav}` : ''}\n\n${footer}`;
+
     if (navigator.share) {
       try {
         await navigator.share({
@@ -2503,7 +2605,10 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
       )}
       {/* High-Contrast Sacred Header: Shown on Index Selection OR Fullscreen Mode (Removed duplicate maroon bar during normal reading) */}
       {(viewMode === 'selection' || isFullscreen) && (
-      <div className={`bg-gradient-to-r from-[#7C1D00]/95 via-[#8B2500]/95 to-[#9A3412]/95 backdrop-blur-md text-white px-2.5 py-2.5 sm:px-4 sm:py-2.5 flex flex-col sm:flex-row sm:flex-nowrap sm:items-center sm:justify-between gap-2 sm:gap-3 shadow-md ${isFullscreen ? 'sticky top-0 z-30' : 'relative z-20 rounded-t-2xl'} border-b border-amber-300/25 w-full overflow-hidden`}>
+      <div
+        id={isFullscreen ? 'nitnem-fullscreen-topbar' : undefined}
+        className={`bg-gradient-to-r from-[#7C1D00]/95 via-[#8B2500]/95 to-[#9A3412]/95 backdrop-blur-md text-white px-2.5 py-2.5 sm:px-4 sm:py-2.5 flex flex-col sm:flex-row sm:flex-nowrap sm:items-center sm:justify-between gap-2 sm:gap-3 shadow-md ${isFullscreen ? 'sticky top-0 z-30' : 'relative z-20 rounded-t-2xl'} border-b border-amber-300/25 w-full overflow-hidden`}
+      >
         <div className="flex items-center justify-between gap-2 min-w-0 w-full sm:w-auto sm:flex-1">
           <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 flex-1">
             {viewMode === 'reading' ? (
@@ -2615,6 +2720,45 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                   : (isPureVaniMode ? 'सिर्फ वाणी ✓' : 'सिर्फ वाणी')}
               </span>
             </button>
+
+            {/* Mode #7 Auto-Scroll Quick Toggle inside Full-Screen Bar */}
+            {viewMode === 'reading' && (
+              <button
+                type="button"
+                onClick={() => {
+                  sacredHaptics.lightTap();
+                  if (isAutoPlaying) {
+                    stopMode7AutoScroll(true);
+                  } else {
+                    if (isPureVaniMode) exitPureVaniMode(false);
+                    setIsPageFlipMode(false);
+                    startMode7AutoScroll();
+                  }
+                }}
+                className={`min-h-[36px] sm:min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1 text-[11px] sm:text-xs font-bold font-serif active:scale-95 whitespace-nowrap shrink-0 ${
+                  isAutoPlaying
+                    ? 'bg-amber-300 text-amber-950 shadow-md ring-2 ring-white/80'
+                    : 'bg-white/18 hover:bg-white/28 text-white border border-white/25'
+                }`}
+                title={
+                  language === 'pb'
+                    ? 'ਮੋਡ ੭ ਆਟੋ-ਸਕ੍ਰੌਲ ਚਾਲੂ/ਬੰਦ'
+                    : language === 'en'
+                    ? 'Toggle Mode 7 Auto-Scroll'
+                    : 'मोड ७ ऑटो-स्क्रॉल चालू/बंद'
+                }
+                aria-pressed={isAutoPlaying}
+              >
+                <ScrollText size={14} className="shrink-0" />
+                <span>
+                  {language === 'pb'
+                    ? (isAutoPlaying ? 'ਆਟੋ-ਸਕ੍ਰੌਲ ✓' : 'ਆਟੋ-ਸਕ੍ਰੌਲ')
+                    : language === 'en'
+                    ? (isAutoPlaying ? 'Auto-Scroll ✓' : 'Auto-Scroll')
+                    : (isAutoPlaying ? 'ऑटो-स्क्रॉल ✓' : 'ऑटो-स्क्रॉल')}
+                </span>
+              </button>
+            )}
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0 ml-auto sm:ml-0">
@@ -3856,6 +4000,29 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                             </button>
                             <button
                               type="button"
+                              onClick={() => {
+                                sacredHaptics.lightTap();
+                                if (isAutoPlaying) {
+                                  stopMode7AutoScroll(true);
+                                } else {
+                                  if (isPureVaniMode) exitPureVaniMode(false);
+                                  setIsPageFlipMode(false);
+                                  startMode7AutoScroll();
+                                }
+                              }}
+                              className={`px-2.5 py-1 rounded-lg border text-xs font-bold flex items-center gap-1 cursor-pointer transition whitespace-nowrap ${
+                                isAutoPlaying
+                                  ? 'bg-[#8B2500] text-white border-[#8B2500] shadow-xs'
+                                  : 'border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-200 hover:bg-amber-500/20'
+                              }`}
+                              title={language === 'pb' ? 'ਮੋਡ ੭ ਆਟੋ-ਸਕ੍ਰੌਲ' : language === 'en' ? 'Mode 7 Auto-Scroll' : 'मोड ७ ऑटो-स्क्रॉल'}
+                              aria-pressed={isAutoPlaying}
+                            >
+                              <ScrollText size={13} />
+                              <span className="hidden sm:inline">{language === 'pb' ? 'ਆਟੋ-ਸਕ੍ਰੌਲ' : language === 'en' ? 'Auto-Scroll' : 'ऑटो-स्क्रॉल'}</span>
+                            </button>
+                            <button
+                              type="button"
                               onClick={toggleFullscreen}
                               className="px-2.5 py-1 rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-xs font-bold flex items-center gap-1 cursor-pointer hover:bg-amber-500/20 transition whitespace-nowrap"
                               title={language === 'pb' ? 'ਪੂਰੀ ਸਕਰੀਨ' : language === 'en' ? 'Full Screen' : 'पूर्ण स्क्रीन'}
@@ -3943,23 +4110,9 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                       </div>
                     )}
 
-                    {/* Global Sacred Invocation: Every prayer begins with '।। सत्यनाम ।।' */}
-                    <div className="text-center py-2.5 my-2">
-                      <span
-                        style={{
-                          backgroundColor: theme.cardBg,
-                          borderColor: theme.accentGold,
-                          color: theme.sacredMaroon,
-                        }}
-                        className="inline-block px-6 py-2 rounded-full border-2 font-serif font-black text-sm sm:text-base tracking-normal backdrop-blur-md shadow-xs"
-                      >
-                        {language === 'pb' ? '🌹।। ਸਤਯਨਾਮ ।।🌹' : language === 'en' ? '🌹|| Satyanaam ||🌹' : '🌹।। सत्यनाम ।।🌹'}
-                      </span>
-                    </div>
-
                     {(isLoadingCategoryData || String(versesList[0]?.id ?? '').includes('-placeholder-')) ? (
                       <SacredLoader language={language} compact />
-                    ) : versesList.length === 0 ? (() => {
+                    ) : (() => {
                       const rawBodyObj =
                         currentSection.body && typeof currentSection.body === 'object'
                           ? (currentSection.body as { hi?: string; pb?: string; en?: string })
@@ -3984,149 +4137,147 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                             !l.includes('ਪਾਵਨ ਬਚਨਾਂ ਦਾ ਅੰਮ੍ਰਿਤ ਸਿਮਰਨ') &&
                             !l.toLowerCase().includes('sacred contemplation of satguru kabir saheb')
                         );
-                      if (rawBodyLines.length > 0) {
+
+                      const hasRenderableVerses = versesList.length > 0;
+                      const hasRenderableLegacyBody = !hasRenderableVerses && rawBodyLines.length > 0;
+
+                      if (!hasRenderableVerses && !hasRenderableLegacyBody) {
                         return (
-                          <article
+                          <section
+                            aria-label={language === 'pb' ? 'ਖਾਲੀ ਪਾਠ ਸਥਾਨ' : language === 'en' ? 'Empty Path Space' : 'रिक्त पाठ स्थान'}
                             style={{
                               backgroundColor: theme.cardBg,
                               borderColor: theme.cardBorder,
                               color: theme.textPrimary,
                             }}
-                            className="max-w-3xl mx-auto my-4 rounded-2xl border backdrop-blur-md p-6 sm:p-10 space-y-4 shadow-sm text-center"
+                            className="max-w-2xl mx-auto my-6 rounded-2xl border backdrop-blur-md px-6 py-10 sm:px-10 sm:py-14 text-center space-y-5 shadow-sm"
                           >
-                            <h3 className="text-xl sm:text-2xl font-serif font-bold text-stone-900 dark:text-amber-100">
-                              {currentSection.title[language] || currentSection.title.hi}
-                            </h3>
-                            <div
-                              className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} space-y-2.5 text-base sm:text-xl leading-relaxed font-semibold`}
-                            >
-                              {rawBodyLines.map((lineText, idx) => (
-                                <p key={`raw-body-${idx}`}>{lineText}</p>
-                              ))}
+                            <p className="text-xs uppercase tracking-widest font-sans text-stone-500 dark:text-amber-300/75">
+                              <span>
+                                {MAJOR_GRANTH_CATEGORIES.find((c) => c.id === currentSection.majorCategoryId)?.title[language] ||
+                                  MAJOR_GRANTH_CATEGORIES.find((c) => c.id === currentSection.majorCategoryId)?.title.hi ||
+                                  getLocalizedBookTitle(language)}
+                              </span>
+                              <span aria-hidden="true"> · </span>
+                              <span className="tabular-nums">
+                                {language === 'pb'
+                                  ? `ਅਧਿਆਇ ${granthContext.currentIndex + 1}/${Math.max(1, granthContext.totalCount)}`
+                                  : language === 'en'
+                                  ? `Chapter ${granthContext.currentIndex + 1}/${Math.max(1, granthContext.totalCount)}`
+                                  : `अध्याय ${granthContext.currentIndex + 1}/${Math.max(1, granthContext.totalCount)}`}
+                              </span>
+                            </p>
+
+                            <div className="border-t border-b border-stone-200/90 dark:border-amber-900/35 py-6 space-y-3">
+                              <h3 className="text-2xl sm:text-3xl font-serif font-semibold text-stone-900 dark:text-amber-100 leading-snug">
+                                {currentSection.title[language] || currentSection.title.hi}
+                              </h3>
+                              <p className="max-w-prose mx-auto text-sm sm:text-base font-serif text-stone-600 dark:text-stone-300 leading-relaxed">
+                                {language === 'pb'
+                                  ? 'ਇਸ ਅਧਿਆਇ ਦਾ ਪਾਵਨ ਪਾਠ ਜੋੜੇ ਜਾਣ ਲਈ ਇਹ ਸਥਾਨ ਪੂਰੀ ਤਰ੍ਹਾਂ ਸਾਫ਼ ਅਤੇ ਤਿਆਰ ਹੈ।'
+                                  : language === 'en'
+                                  ? 'This chapter space is clean and ready for the upcoming authentic Path text.'
+                                  : 'इस अध्याय का पावन पाठ संकलित किए जाने हेतु यह स्थान पूर्णतः रिक्त एवं तैयार है।'}
+                              </p>
                             </div>
-                          </article>
+
+                            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  sacredHaptics.lightTap();
+                                  if (isPureVaniMode) {
+                                    exitPureVaniMode(true);
+                                  }
+                                  setViewMode('selection');
+                                }}
+                                className="min-h-[44px] px-5 py-2.5 rounded-xl border border-stone-300 dark:border-amber-800/60 bg-white dark:bg-zinc-900 text-stone-800 dark:text-amber-200 hover:bg-stone-100 dark:hover:bg-zinc-800 font-serif font-bold text-xs sm:text-sm transition cursor-pointer inline-flex items-center gap-2"
+                              >
+                                <ArrowLeft size={16} />
+                                <span>
+                                  {language === 'pb'
+                                    ? '੭-ਭਾਗ ਸੂਚੀ ਤੇ ਵਾਪਸ ਜਾਓ'
+                                    : language === 'en'
+                                    ? 'Back to 7-Section Index'
+                                    : '७-खंड अनुक्रमणिका पर लौटें'}
+                                </span>
+                              </button>
+
+                              {granthContext.nextSection && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    sacredHaptics.lightTap();
+                                    handleSelectSection(granthContext.nextSection!.id);
+                                  }}
+                                  className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#8B4513] hover:bg-[#72380f] text-white font-serif font-bold text-xs sm:text-sm transition cursor-pointer inline-flex items-center gap-1.5"
+                                >
+                                  <span>
+                                    {language === 'pb'
+                                      ? `ਅਗਲਾ: ${granthContext.nextSection.title.pb || granthContext.nextSection.title.hi}`
+                                      : language === 'en'
+                                      ? `Next: ${granthContext.nextSection.title.en || granthContext.nextSection.title.hi}`
+                                      : `अगला: ${granthContext.nextSection.title.hi}`}
+                                  </span>
+                                  <ChevronRight size={16} />
+                                </button>
+                              )}
+                            </div>
+                          </section>
                         );
                       }
-                      return (
-                      <section
-                        aria-label={language === 'pb' ? 'ਖਾਲੀ ਪਾਠ ਸਥਾਨ' : language === 'en' ? 'Empty Path Space' : 'रिक्त पाठ स्थान'}
-                        style={{
-                          backgroundColor: theme.cardBg,
-                          borderColor: theme.cardBorder,
-                          color: theme.textPrimary,
-                        }}
-                        className="max-w-2xl mx-auto my-6 rounded-2xl border backdrop-blur-md px-6 py-10 sm:px-10 sm:py-14 text-center space-y-5 shadow-sm"
-                      >
-                        <p className="text-xs uppercase tracking-widest font-sans text-stone-500 dark:text-amber-300/75">
-                          <span>
-                            {MAJOR_GRANTH_CATEGORIES.find((c) => c.id === currentSection.majorCategoryId)?.title[language] ||
-                              MAJOR_GRANTH_CATEGORIES.find((c) => c.id === currentSection.majorCategoryId)?.title.hi ||
-                              getLocalizedBookTitle(language)}
-                          </span>
-                          <span aria-hidden="true"> · </span>
-                          <span className="tabular-nums">
-                            {language === 'pb'
-                              ? `ਅਧਿਆਇ ${granthContext.currentIndex + 1}/${Math.max(1, granthContext.totalCount)}`
-                              : language === 'en'
-                              ? `Chapter ${granthContext.currentIndex + 1}/${Math.max(1, granthContext.totalCount)}`
-                              : `अध्याय ${granthContext.currentIndex + 1}/${Math.max(1, granthContext.totalCount)}`}
-                          </span>
-                        </p>
 
-                        <div className="border-t border-b border-stone-200/90 dark:border-amber-900/35 py-6 space-y-3">
-                          <h3 className="text-2xl sm:text-3xl font-serif font-semibold text-stone-900 dark:text-amber-100 leading-snug">
-                            {currentSection.title[language] || currentSection.title.hi}
-                          </h3>
-                          <p className="max-w-prose mx-auto text-sm sm:text-base font-serif text-stone-600 dark:text-stone-300 leading-relaxed">
-                            {language === 'pb'
-                              ? 'ਇਸ ਅਧਿਆਇ ਦਾ ਪਾਵਨ ਪਾਠ ਜੋੜੇ ਜਾਣ ਲਈ ਇਹ ਸਥਾਨ ਪੂਰੀ ਤਰ੍ਹਾਂ ਸਾਫ਼ ਅਤੇ ਤਿਆਰ ਹੈ।'
-                              : language === 'en'
-                              ? 'This chapter space is clean and ready for the upcoming authentic Path text.'
-                              : 'इस अध्याय का पावन पाठ संकलित किए जाने हेतु यह स्थान पूर्णतः रिक्त एवं तैयार है।'}
-                          </p>
-                        </div>
+                      // Normalize single-combined vs per-stanza Bhavarth across the unified chapter
+                      const legacySectionBhavObj = (currentSection as unknown as { bhavarth?: { hi?: string; pb?: string; en?: string } }).bhavarth;
+                      const legacySectionBhavText =
+                        language === 'en'
+                          ? (legacySectionBhavObj?.en && legacySectionBhavObj.en.trim() !== (legacySectionBhavObj.hi || '').trim()
+                              ? legacySectionBhavObj.en.trim()
+                              : '')
+                          : language === 'pb'
+                          ? (legacySectionBhavObj?.pb?.trim() || legacySectionBhavObj?.hi?.trim() || '')
+                          : (legacySectionBhavObj?.hi?.trim() || '');
 
-                        <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              sacredHaptics.lightTap();
-                              if (isPureVaniMode) {
-                                exitPureVaniMode(true);
-                              }
-                              setViewMode('selection');
-                            }}
-                            className="min-h-[44px] px-5 py-2.5 rounded-xl border border-stone-300 dark:border-amber-800/60 bg-white dark:bg-zinc-900 text-stone-800 dark:text-amber-200 hover:bg-stone-100 dark:hover:bg-zinc-800 font-serif font-bold text-xs sm:text-sm transition cursor-pointer inline-flex items-center gap-2"
-                          >
-                            <ArrowLeft size={16} />
-                            <span>
-                              {language === 'pb'
-                                ? '੭-ਭਾਗ ਸੂਚੀ ਤੇ ਵਾਪਸ ਜਾਓ'
-                                : language === 'en'
-                                ? 'Back to 7-Section Index'
-                                : '७-खंड अनुक्रमणिका पर लौटें'}
-                            </span>
-                          </button>
+                      const localizedPerVerseBhavs = versesList.map((v) => resolveLocalizedVerseBhavarth(v));
+                      const nonEmptyUniqueBhavs = new Set(localizedPerVerseBhavs.filter(Boolean));
+                      const useSingleBottomBhavarth =
+                        hasRenderableLegacyBody ||
+                        (versesList.length > 1 && nonEmptyUniqueBhavs.size === 1);
+                      const sharedBottomBhavarth = hasRenderableLegacyBody
+                        ? legacySectionBhavText
+                        : Array.from(nonEmptyUniqueBhavs)[0] || legacySectionBhavText || '';
 
-                          {granthContext.nextSection && (
-                            <button
-                              type="button"
-                              onClick={() => {
-                                sacredHaptics.lightTap();
-                                handleSelectSection(granthContext.nextSection!.id);
-                              }}
-                              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#8B4513] hover:bg-[#72380f] text-white font-serif font-bold text-xs sm:text-sm transition cursor-pointer inline-flex items-center gap-1.5"
-                            >
-                              <span>
-                                {language === 'pb'
-                                  ? `ਅਗਲਾ: ${granthContext.nextSection.title.pb || granthContext.nextSection.title.hi}`
-                                  : language === 'en'
-                                  ? `Next: ${granthContext.nextSection.title.en || granthContext.nextSection.title.hi}`
-                                  : `अगला: ${granthContext.nextSection.title.hi}`}
-                              </span>
-                              <ChevronRight size={16} />
-                            </button>
-                          )}
-                        </div>
-                      </section>
-                      );
-                    })() : versesList.map((verse, vIdx) => {
-                      const isCurrentActive = activeVerseIndex === vIdx;
-                      const isRead = readVersesSet.has(verse.id);
-                      const isPlayingAudio = playingVoiceVerseId === verse.id;
+                      const isBareOpeningInvocation = (lineText: string) =>
+                        /^[🌹\s।|॥]*(सत्यनाम|ਸਤਯਨਾਮ|satyana?am)[🌹\s।|॥]*$/i.test(lineText.trim());
+                      const isBareClosingSalutation = (lineText: string) =>
+                        /^[🙏\s।|॥]*(साहेब\s*बंदगी\s*साहेब|ਸਾਹੇਬ\s*ਬੰਦਗੀ\s*ਸਾਹੇਬ|saheb\s*banda?gi\s*saheb)[🙏\s।|॥]*$/i.test(lineText.trim());
 
-                      const hindiLines = verse.lines.hi || [];
-                      const punjabiLines = verse.lines.pb || [];
-                      const rawEnglishLines = verse.lines.en || [];
-                      const hasValidRomanLines =
-                        rawEnglishLines.length > 0 &&
-                        rawEnglishLines.some((l) => Boolean(l?.trim()) && !/[\u0900-\u097F\u0A00-\u0A7F]/.test(l));
-                      const englishLines = hasValidRomanLines
-                        ? rawEnglishLines
-                        : hindiLines.map((l) => (/[\u0900-\u097F]/.test(l) ? devanagariToRoman(l) : l));
+                      const activeTargetVerse = versesList[activeVerseIndex] || versesList[0] || null;
+                      const isChapterBookmarked = activeTargetVerse
+                        ? bookmarks.some((b) => b.sectionId === selectedSectionId && b.verseId === activeTargetVerse.id)
+                        : false;
+                      const isChapterPinned = Boolean(activeTargetVerse && pinnedVerseId === activeTargetVerse.id);
 
-                      const currentScript = getVerseScript(verse.id);
-                      const activeTab = getActiveVerseTab(verse.id);
-                      const steekData = getVerseSteekCommentary(
-                        verse,
-                        selectedSectionId,
-                        currentSection.title[language] || currentSection.title.hi,
-                        language
-                      );
+                      const lineSpacingNum = resolveLineHeightNumeric(lineHeight);
+                      const lineGap = getLineGapClasses(lineHeight);
 
                       // Interactive Tap-to-Mean & Santhiya Pronunciation line renderer
                       const renderInteractiveLine = (lineText: string, langCode: Language) => {
                         const line = isLarivaarMode ? lineText.replace(/\s+/g, '') : lineText;
 
-                        // Detect Chhand Sub-headings like -: सोरठा :-, -: चौपाई :-, -: साखी :-, मंगलाचरण - सोरठा
-                        const isChhandHeader = /^(मंगलाचरण\s*-\s*|\[?-:\s*)(सोरठा|चौपाई|साखी)(\s*:-]?)$/i.test(line.trim()) ||
-                          line.trim().startsWith('-: सोरठा :-') || line.trim().startsWith('-: चौपाई :-') || line.trim().startsWith('-: साखी :-') ||
-                          line.trim().startsWith('[-: सोरठा :-]') || line.trim().startsWith('[-: चौपाई :-]') || line.trim().startsWith('[-: साखी :-]');
+                        const isChhandHeader =
+                          /^(मंगलाचरण\s*-\s*|\[?-:\s*)(सोरठा|चौपाई|साखी)(\s*:-]?)$/i.test(line.trim()) ||
+                          line.trim().startsWith('-: सोरठा :-') ||
+                          line.trim().startsWith('-: चौपाई :-') ||
+                          line.trim().startsWith('-: साखी :-') ||
+                          line.trim().startsWith('[-: सोरठा :-]') ||
+                          line.trim().startsWith('[-: चौपाई :-]') ||
+                          line.trim().startsWith('[-: साखी :-]');
 
                         if (isChhandHeader) {
                           return (
-                            <div className="text-center my-3">
-                              <span className="inline-block px-4 py-1 rounded-full bg-gradient-to-r from-amber-500/20 via-orange-500/25 to-amber-500/20 text-amber-950 dark:text-amber-200 border border-amber-400/50 text-xs sm:text-sm font-black font-serif shadow-xs tracking-wider">
+                            <div className="text-center my-2">
+                              <span className="inline-block px-3.5 py-0.5 rounded-full bg-amber-500/15 text-amber-950 dark:text-amber-200 border border-amber-400/45 text-xs sm:text-sm font-black font-serif tracking-wider">
                                 ✨ {line.trim()} ✨
                               </span>
                             </div>
@@ -4134,7 +4285,6 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                         }
 
                         if (isSanthiyaMode) {
-                          // Santhiya Mode: word-by-word pronunciation reciter
                           const words = line.split(/(\s+)/);
                           return (
                             <span className="break-words [overflow-wrap:break-word] max-w-full inline-block">
@@ -4153,7 +4303,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                         ? 'bg-emerald-500 text-white shadow-md scale-110 ring-2 ring-emerald-300'
                                         : 'bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-950 dark:text-emerald-200 hover:bg-emerald-500/30 border border-emerald-400/40'
                                     }`}
-                                    title={`उच्चारण सुनें: ${word} (Tap to listen exact pronunciation)`}
+                                    title={`उच्चारण सुनें: ${word}`}
                                   >
                                     {word}
                                     <Volume2 size={10} className="inline -mt-2 ml-0.5 opacity-60 text-emerald-700 dark:text-emerald-300" />
@@ -4164,12 +4314,15 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                           );
                         }
 
-                        // Normal Mode: Sandhukkari Glossary Tap-to-Mean
                         const tokens = tokenizeVerseLine(line, langCode);
                         return (
                           <span className="break-words [overflow-wrap:break-word] max-w-full inline-block">
                             {tokens.map((tok, tIdx) => {
-                              const isVisraamWord = isVisraamHighlightEnabled && ['कहै', 'कबीर', 'सुन', 'मन', 'भाई', 'साहेब', 'सतगुरु', 'नाम', 'ज्ञान', 'जीव', 'काल', 'माया', 'सुनि'].some(p => tok.text.includes(p));
+                              const isVisraamWord =
+                                isVisraamHighlightEnabled &&
+                                ['कहै', 'कबीर', 'सुन', 'मन', 'भाई', 'साहेब', 'सतगुरु', 'नाम', 'ज्ञान', 'जीव', 'काल', 'माया', 'सुनि'].some((p) =>
+                                  tok.text.includes(p)
+                                );
 
                               if (tok.isSandhukkari && tok.term) {
                                 return (
@@ -4183,7 +4336,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                       setSelectedGlossaryTerm(tok.term || null);
                                     }}
                                     className="inline-block border-b-2 border-dotted border-amber-500/80 dark:border-amber-400/80 hover:bg-amber-400/25 text-amber-900 dark:text-amber-200 px-0.5 rounded cursor-pointer transition-colors duration-150 mx-0.5 font-bold break-words"
-                                    title={`साधुक्कड़ी शब्दार्थ: ${tok.term.word} (Tap to view meaning)`}
+                                    title={`साधुक्कड़ी शब्दार्थ: ${tok.term.word}`}
                                   >
                                     {tok.text}
                                     <Sparkles size={11} className="inline -mt-2 ml-0.5 opacity-75 text-amber-600 dark:text-amber-400" />
@@ -4194,7 +4347,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                 <span
                                   key={tIdx}
                                   className={`break-words ${isVisraamWord ? 'text-orange-600 dark:text-orange-400 font-extrabold underline decoration-orange-500/40 underline-offset-4' : ''}`}
-                                  title={isVisraamWord ? 'विश्राम (Pause Point for Correct Ucharan)' : ''}
+                                  title={isVisraamWord ? 'विश्राम (Pause Point)' : ''}
                                 >
                                   {tok.text}
                                 </span>
@@ -4204,10 +4357,14 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                         );
                       };
 
-                      const lineSpacingNum = resolveLineHeightNumeric(lineHeight);
-                      const lineGap = getLineGapClasses(lineHeight);
-                      const renderVerseLines = (lines: string[], langCode: Language, badgeLabel?: string) => (
-                        <div className="relative group w-full max-w-full overflow-x-hidden nitnem-reader-container reader-container-root select-none">
+                      const renderStanzaLines = (
+                        verse: NitnemVersePair,
+                        vIdx: number,
+                        lines: string[],
+                        langCode: Language,
+                        badgeLabel?: string
+                      ) => (
+                        <div className="relative w-full max-w-full overflow-x-hidden nitnem-reader-container reader-container-root select-none">
                           {badgeLabel && (
                             <span className="text-[0.625rem] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/20 mb-1 inline-block">
                               {badgeLabel}
@@ -4222,60 +4379,45 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                             className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} font-bold sm:font-black sacred-verse-typography [word-break:keep-all] [overflow-wrap:break-word] max-w-full w-full ${getFontSizeClass(fontSizeLevel)} ${getLineHeightClass(lineHeight)} ${currentThemeStyle.textColor}`}
                           >
                             {lines.map((line, lIdx) => {
+                              const isFirstChapterLine = vIdx === 0 && lIdx === 0;
+                              const isLastChapterLine = vIdx === versesList.length - 1 && lIdx === lines.length - 1;
+                              if (
+                                (isFirstChapterLine && isBareOpeningInvocation(line)) ||
+                                (isLastChapterLine && isBareClosingSalutation(line))
+                              ) {
+                                return null;
+                              }
+
                               const lineId = `${verse.id}-${langCode}-${lIdx}`;
                               const isLineActive = isLineGuideActive && selectedLineId === lineId;
-                              const isKaraokeSpeakingThisLine = isFullBaniAudioPlaying && activeRecitingVerseIdx === vIdx && activeRecitingLineIdx === lIdx;
-                              const isCoupletDivider = lIdx % 2 === 1 && lIdx < lines.length - 1;
+                              const isKaraokeSpeakingThisLine =
+                                isFullBaniAudioPlaying && activeRecitingVerseIdx === vIdx && activeRecitingLineIdx === lIdx;
 
                               return (
-                                <React.Fragment key={lIdx}>
-                                  <div 
-                                    id={lineId}
-                                    style={{ lineHeight: lineSpacingNum }}
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      setSelectedLineId(lineId);
-                                      setActiveVerseIndex(vIdx);
-                                      sacredHaptics.lightTap();
-                                      if (isPureVaniMode) {
-                                        playBaniFromCoord(vIdx, lIdx);
-                                      } else {
-                                        e.currentTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                                      }
-                                    }}
-                                    className={`group/line relative ${lineGap.lineBox} px-3 sm:px-4 rounded-xl transition-all duration-200 [word-break:keep-all] [overflow-wrap:break-word] max-w-full w-full cursor-pointer nitnem-selectable-line select-text ${
-                                      isKaraokeSpeakingThisLine
-                                        ? 'bg-amber-400/25 dark:bg-amber-500/25 ring-1 ring-amber-500/60 shadow-sm text-amber-950 dark:text-amber-50 font-black'
-                                        : isLineActive 
-                                        ? 'bg-amber-500/20 dark:bg-amber-500/30 ring-2 ring-amber-500/60 shadow-sm font-black' 
-                                        : 'hover:bg-amber-500/10 dark:hover:bg-amber-500/15'
-                                    }`}
-                                  >
-                                    {!isPureVaniMode && (
-                                      <div className="absolute top-1.5 right-2 opacity-0 group-hover/line:opacity-100 transition-opacity flex items-center gap-1 z-10">
-                                        <button
-                                          type="button"
-                                          onClick={(e) => {
-                                            e.stopPropagation();
-                                            navigator.clipboard.writeText(line);
-                                            sacredHaptics.lightTap();
-                                          }}
-                                          className="p-1 rounded-lg bg-white/90 dark:bg-black/70 text-amber-700 dark:text-amber-300 hover:bg-amber-100 transition shadow-xs cursor-pointer"
-                                          title="Copy line"
-                                          aria-label="Copy line"
-                                        >
-                                          <Copy size={12} />
-                                        </button>
-                                      </div>
-                                    )}
-                                    {renderInteractiveLine(line, langCode)}
-                                  </div>
-
-                                  {/* Subtle visual divider between every two lines of text (couplets) */}
-                                  {isCoupletDivider && (
-                                    <div className={`${lineGap.divider} h-[1px] w-2/3 mx-auto bg-gradient-to-r from-transparent via-amber-500/35 to-transparent select-none pointer-events-none`} />
-                                  )}
-                                </React.Fragment>
+                                <div
+                                  key={lIdx}
+                                  id={lineId}
+                                  style={{ lineHeight: lineSpacingNum }}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setSelectedLineId(lineId);
+                                    setActiveVerseIndex(vIdx);
+                                    handleMarkVerseRead(verse.id);
+                                    sacredHaptics.lightTap();
+                                    if (isPureVaniMode) {
+                                      playBaniFromCoord(vIdx, lIdx);
+                                    }
+                                  }}
+                                  className={`group/line relative ${lineGap.lineBox} px-2 sm:px-4 rounded-xl transition-all duration-150 [word-break:keep-all] [overflow-wrap:break-word] max-w-full w-full cursor-pointer nitnem-selectable-line select-text ${
+                                    isKaraokeSpeakingThisLine
+                                      ? 'bg-amber-400/25 dark:bg-amber-500/25 ring-1 ring-amber-500/60 shadow-sm text-amber-950 dark:text-amber-50 font-black'
+                                      : isLineActive
+                                      ? 'bg-amber-500/20 dark:bg-amber-500/30 ring-2 ring-amber-500/60 shadow-sm font-black'
+                                      : 'hover:bg-amber-500/8 dark:hover:bg-amber-500/12'
+                                  }`}
+                                >
+                                  {renderInteractiveLine(line, langCode)}
+                                </div>
                               );
                             })}
                           </div>
@@ -4283,526 +4425,271 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                       );
 
                       return (
-                        <div
-                          key={verse.id}
-                          id={`verse-card-${verse.id}`}
-                          data-verse-card="true"
-                          style={!isPureVaniMode ? { scrollSnapAlign: 'start' } : undefined}
-                          onClick={() => {
-                            setActiveVerseIndex(vIdx);
-                            handleMarkVerseRead(verse.id);
-                            if (isPureVaniMode) {
-                              playBaniFromCoord(vIdx, 0);
-                            }
-                          }}
-                          className={`nitnem-verse-snap-item ${!isPureVaniMode ? 'snap-start' : ''} relative scroll-mt-24 sm:scroll-mt-28 transition-colors duration-200 cursor-pointer ${
-                            isPureVaniMode
-                              ? `rounded-2xl border-b border-black/8 dark:border-white/8 px-3 py-5 sm:px-6 sm:py-6 ${
-                                  isFullBaniAudioPlaying && activeRecitingVerseIdx === vIdx
-                                    ? 'bg-amber-500/12 dark:bg-amber-900/25 ring-1 ring-amber-500/40'
-                                    : isFullBaniAudioPlaying
-                                    ? 'opacity-85 hover:opacity-100'
-                                    : ''
-                                }`
-                              : `${globalWallpaper ? 'rounded-2xl border backdrop-blur-md shadow-sm' : 'rounded-none border-0'} p-5 sm:p-7 ${currentThemeStyle.cardBg} ${currentThemeStyle.cardBorder} ${
-                                  isFullBaniAudioPlaying && activeRecitingVerseIdx === vIdx
-                                    ? 'ring-2 ring-amber-500/60 shadow-inner'
-                                    : isCurrentActive 
-                                    ? 'ring-1 ring-amber-500/35' 
-                                    : ''
-                                }`
-                          }`}
+                        <article
+                          id="nitnem-unified-chapter-card"
+                          className={`rounded-3xl border-2 backdrop-blur-md shadow-md overflow-hidden transition-colors duration-200 ${currentThemeStyle.cardBg} ${currentThemeStyle.cardBorder}`}
                         >
-                          {/* Optional Line Guide Overlay on Active Verse */}
-                          {isLineGuideActive && isCurrentActive && !isPureVaniMode && (
-                            <div className={`absolute inset-0 z-0 rounded-3xl pointer-events-none ${currentThemeStyle.highlightBg}`} />
-                          )}
-
-                          <div className="relative z-10">
-                            {/* Verse Header Row: Clean quiet ordinal in Pure Vani mode, full toolbar otherwise */}
-                            {isPureVaniMode ? (
-                              <div className="text-center mb-2">
-                                <span className={`text-xs font-serif tracking-wide ${currentThemeStyle.subText}`}>
-                                  {getVerseTypeLabel(verse.type || 'doha', verse.id, language)}
-                                  <span aria-hidden="true"> · </span>
-                                  <span className="tabular-nums">{vIdx + 1} / {versesList.length}</span>
-                                </span>
-                              </div>
-                            ) : (
-                              <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-black/5 dark:border-white/5">
-                              <div className="flex items-center gap-1.5 flex-wrap flex-1 min-w-0">
-                                {(() => {
-                                  const verseLabel = getVerseTypeLabel(verse.type || 'doha', verse.id, language);
-                                  const idStr = String(verse.id || '');
-                                  const idNumMatch = idStr.match(/\d+$/);
-                                  const displayNum = idNumMatch ? idNumMatch[0] : (vIdx + 1);
-                                  const isSpecial = verse.type === 'mangal' || verse.type === 'vandana';
-                                  
-                                  return (
-                                    <>
-                                      <span className={`w-7 h-7 sm:w-8 sm:h-8 shrink-0 rounded-xl flex items-center justify-center font-bold text-xs font-mono ${
-                                        isRead 
-                                          ? 'bg-green-600 text-white shadow-xs' 
-                                          : `bg-black/5 dark:bg-white/5 ${currentThemeStyle.textColor} opacity-80 border ${currentThemeStyle.cardBorder}`
-                                      }`}>
-                                        {isSpecial ? (vIdx + 1) : displayNum}
-                                      </span>
-                                      <span className={`text-xs font-bold font-serif truncate ${currentThemeStyle.accentText}`}>
-                                        {verseLabel}
-                                      </span>
-                                      {/* Distinct Page Badge */}
-                                      <span className="text-[0.625rem] sm:text-[0.6875rem] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/10 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30 whitespace-nowrap shrink-0">
-                                        📖 {language === 'pb' ? `ਪੰਨਾ ${vIdx + 1}` : language === 'en' ? `Page ${vIdx + 1}` : `पृष्ठ ${vIdx + 1}`} / {versesList.length}
-                                      </span>
-                                    </>
-                                  );
-                                })()}
-                              </div>
-
-                              {/* Right Action Icons */}
-                              <div className="flex items-center gap-0.5 sm:gap-1.5 shrink-0 ml-auto">
-                                {/* Pin to Top Focus button */}
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    setPinnedVerseId(pinnedVerseId === verse.id ? null : verse.id);
-                                    sacredHaptics.lightTap();
-                                  }}
-                                  title={pinnedVerseId === verse.id 
-                                    ? (language === 'pb' ? 'ਪਿਨ ਹਟਾਓ' : language === 'en' ? 'Unpin Verse' : 'पिन हटाएं')
-                                    : (language === 'pb' ? 'ਸਿਖਰ ਉੱਤੇ ਪਿਨ ਕਰੋ (Focus)' : language === 'en' ? 'Pin Verse to Top for Focused Study' : 'शीर्ष पर पिन करें (Focus)')}
-                                  className={`p-2 rounded-xl transition cursor-pointer ${
-                                    pinnedVerseId === verse.id
-                                      ? 'bg-[#8B2500] text-white shadow-xs'
-                                      : 'hover:bg-black/5 dark:hover:bg-white/5 text-gray-600 dark:text-gray-300'
-                                  }`}
-                                >
-                                  <Pin size={16} className={pinnedVerseId === verse.id ? 'rotate-45 text-white' : ''} />
-                                </button>
-
-                                {/* Sacred Bookmark Toggle */}
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    toggleBookmark(verse);
-                                  }}
-                                  title={bookmarks.some(b => b.sectionId === selectedSectionId && b.verseId === verse.id) ? "Remove Bookmark" : "Add Sacred Bookmark"}
-                                  className={`p-2 rounded-xl transition cursor-pointer ${
-                                    bookmarks.some(b => b.sectionId === selectedSectionId && b.verseId === verse.id)
-                                      ? 'bg-amber-500 text-white shadow-xs'
-                                      : 'hover:bg-black/5 dark:hover:bg-white/5 text-gray-600 dark:text-gray-300'
-                                  }`}
-                                >
-                                  {bookmarks.some(b => b.sectionId === selectedSectionId && b.verseId === verse.id) ? (
-                                    <BookmarkCheck size={16} />
-                                  ) : (
-                                    <Bookmark size={16} />
-                                  )}
-                                </button>
-
-                                {/* Individual Verse Bhavarth / Steek Toggle */}
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    toggleSingleVerseBhavarth(verse.id);
-                                  }}
-                                  title={isVerseBhavarthVisible(verse.id)
-                                    ? (language === 'pb' ? 'ਭਾਵਾਰਥ ਤੇ ਸਟੀਕ ਛੁਪਾਓ' : language === 'en' ? 'Hide Meaning & Steek' : 'भावार्थ व सटीक छुपाओ')
-                                    : (language === 'pb' ? 'ਭਾਵਾਰਥ ਤੇ ਸਟੀਕ ਦਿਖਾਓ' : language === 'en' ? 'Show Meaning & Steek' : 'भावार्थ व सटीक दिखाओ')
-                                  }
-                                  className={`p-2 rounded-xl transition cursor-pointer ${
-                                    isVerseBhavarthVisible(verse.id)
-                                      ? 'bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 shadow-xs'
-                                      : 'hover:bg-black/5 dark:hover:bg-white/5 text-gray-500 dark:text-gray-400'
-                                  }`}
-                                >
-                                  {isVerseBhavarthVisible(verse.id) ? <Eye size={16} /> : <EyeOff size={16} />}
-                                </button>
-
-                                {/* Single Verse Audio Recitation Button */}
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    handlePlayVoice(verse);
-                                  }}
-                                  title="Play Verse Audio"
-                                  className={`p-2 rounded-xl transition cursor-pointer ${
-                                    isPlayingAudio
-                                      ? 'bg-[#8B2500] text-white animate-pulse'
-                                      : 'hover:bg-black/5 dark:hover:bg-white/5 text-gray-600 dark:text-gray-300'
-                                  }`}
-                                >
-                                  <Volume2 size={16} />
-                                </button>
-
-                                {/* Copy Button */}
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    handleCopyVerse(verse);
-                                  }}
-                                  title={language === 'pb' ? 'ਕਾਪੀ ਕਰੋ' : language === 'en' ? 'Copy Verse & Meaning' : 'पद व भावार्थ कॉपी करें'}
-                                  className="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 text-gray-600 dark:text-gray-300 transition cursor-pointer"
-                                >
-                                  {copiedId === verse.id ? <Check size={16} className="text-green-600" /> : <Copy size={16} />}
-                                </button>
-
-                                {/* Share Button */}
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    handleShareVerse(verse);
-                                  }}
-                                  title={language === 'pb' ? 'ਸ਼ੇਅਰ ਕਰੋ' : language === 'en' ? 'Share Verse' : 'शेयर करें (Share)'}
-                                  className="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 text-gray-600 dark:text-gray-300 transition cursor-pointer"
-                                >
-                                  <Share2 size={16} />
-                                </button>
-                              </div>
-                              </div>
-                            )}
-
-                            {/* Render Main Text according to selected script (Side-by-side in Parallel Mode) */}
-                            {currentReadingMode === 'parallel' && !isPureVaniMode ? (
-                              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch my-2">
-                                {/* Left Column: Sacred Original Verse */}
-                                <div className="p-3 sm:p-4 rounded-2xl border border-amber-500/25 bg-white/50 dark:bg-black/20">
-                                  <span className="text-[0.625rem] font-mono font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 block mb-2 text-center">
-                                    {language === 'pb' ? 'ਮੂਲ ਪਾਵਨ ਬਾਣੀ' : language === 'en' ? 'Original Sacred Verse' : 'मूल पावन वाणी'}
+                          {/* SINGLE TOP ACTION BAR + ONE MASTER BHAVARTH TOGGLE */}
+                          <div className="px-3.5 sm:px-6 py-3 border-b border-amber-500/25 bg-amber-500/5 dark:bg-amber-950/30 flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span className={`text-xs font-serif font-bold truncate ${currentThemeStyle.accentText}`}>
+                                {language === 'pb'
+                                  ? `ਅਧਿਆਇ ${granthContext.currentIndex + 1}/${Math.max(1, granthContext.totalCount)}`
+                                  : language === 'en'
+                                  ? `Chapter ${granthContext.currentIndex + 1}/${Math.max(1, granthContext.totalCount)}`
+                                  : `अध्याय ${granthContext.currentIndex + 1}/${Math.max(1, granthContext.totalCount)}`}
+                                {hasRenderableVerses && (
+                                  <span className="opacity-75 font-mono">
+                                    {' · '}{versesList.length} {language === 'pb' ? 'ਪਦ' : language === 'en' ? 'Stanzas' : 'पद'}
                                   </span>
-                                  {currentScript === 'tri' ? (
-                                    <div className="space-y-3">
-                                      {renderVerseLines(hindiLines, 'hi', 'देवनागरी (Hindi)')}
-                                      {punjabiLines.length > 0 && renderVerseLines(punjabiLines, 'pb', 'ਗੁਰਮੁਖੀ (Gurmukhi)')}
-                                      {englishLines.length > 0 && renderVerseLines(englishLines, 'en', 'Roman Phonetic')}
-                                    </div>
-                                  ) : currentScript === 'pb' ? (
-                                    renderVerseLines(punjabiLines.length > 0 ? punjabiLines : hindiLines, 'pb')
-                                  ) : currentScript === 'en' ? (
-                                    <div className="space-y-2.5">
-                                      {englishLines.length > 0 && renderVerseLines(englishLines, 'en', 'Roman Phonetic')}
-                                      {hindiLines.length > 0 && renderVerseLines(hindiLines, 'hi', 'Devanagari Script')}
-                                    </div>
-                                  ) : (
-                                    renderVerseLines(hindiLines, 'hi')
-                                  )}
-                                </div>
-
-                                {/* Right Column: Parallel Meaning & Translation */}
-                                <div className="p-3.5 sm:p-4 rounded-2xl border border-amber-500/30 bg-amber-500/10 dark:bg-amber-950/35 flex flex-col justify-center space-y-2.5 text-left">
-                                  <span className="text-[0.625rem] font-mono font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 flex items-center gap-1">
-                                    <Sparkles size={12} />
-                                    <span>
-                                      {language === 'pb'
-                                        ? 'ਸਮਾਨਾਂਤਰ ਭਾਵਾਰਥ ਤੇ ਅਨੁਵਾਦ'
-                                        : language === 'en'
-                                        ? 'Parallel Translation & Meaning'
-                                        : 'समानांतर भावार्थ एवं अर्थ'}
-                                    </span>
-                                  </span>
-                                  <div
-                                    style={{ lineHeight: lineSpacingNum }}
-                                    className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} ${getLineHeightClass(lineHeight)} text-xs sm:text-sm text-amber-950 dark:text-amber-100`}
-                                  >
-                                    <SmartGlossaryText
-                                      text={
-                                        language === 'en'
-                                          ? (verse.englishTranslation?.trim() ||
-                                            verse.translationEn?.trim() ||
-                                            (verse.bhavarth?.en && verse.bhavarth.en.trim() !== (verse.bhavarth.hi || '').trim()
-                                              ? verse.bhavarth.en.trim()
-                                              : '') ||
-                                            steekData.englishTranslation)
-                                          : (verse.bhavarth?.[language]?.trim() ||
-                                            verse.bhavarth?.hi?.trim() ||
-                                            'सतगुरु कबीर साहेब की यह पावन वाणी जीवात्मा को सत्य का दर्शन कराती है।')
-                                      }
-                                      language={language}
-                                    />
-                                  </div>
-                                </div>
-                              </div>
-                            ) : currentScript === 'tri' ? (
-                              <div className="space-y-4 my-2">
-                                {renderVerseLines(hindiLines, 'hi', 'देवनागरी (Hindi)')}
-                                {punjabiLines.length > 0 && renderVerseLines(punjabiLines, 'pb', 'ਗੁਰਮੁਖੀ (Gurmukhi)')}
-                                {englishLines.length > 0 && renderVerseLines(englishLines, 'en', 'English (Roman Text)')}
-                              </div>
-                            ) : currentScript === 'pb' ? (
-                              renderVerseLines(punjabiLines.length > 0 ? punjabiLines : hindiLines, 'pb')
-                            ) : currentScript === 'en' ? (
-                              <div className="space-y-3 my-1">
-                                {englishLines.length > 0 && renderVerseLines(englishLines, 'en', 'Roman Phonetic')}
-                                {hindiLines.length > 0 && renderVerseLines(hindiLines, 'hi', 'Devanagari Script')}
-                              </div>
-                            ) : (
-                              renderVerseLines(hindiLines, 'hi')
-                            )}
-
-                            {/* Bhavarth & Steek Commentary Section (completely hidden in Pure Vani Mode) */}
-                            {!isPureVaniMode && (
-                            <div className="mt-4 pt-3 border-t border-black/5 dark:border-white/5">
-                              {/* Quick Toggle pill above/at the bhavarth */}
-                              <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    toggleSingleVerseBhavarth(verse.id);
-                                  }}
-                                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-serif font-bold transition-all cursor-pointer border ${
-                                    isVerseBhavarthVisible(verse.id)
-                                      ? 'bg-amber-500/15 dark:bg-amber-500/25 text-amber-800 dark:text-amber-300 border-amber-300/50 shadow-xs'
-                                      : 'bg-black/5 dark:bg-white/5 text-gray-600 dark:text-gray-400 border-black/5 hover:bg-amber-50 dark:hover:bg-zinc-800 hover:text-amber-700'
-                                  }`}
-                                >
-                                  {isVerseBhavarthVisible(verse.id) ? (
-                                    <>
-                                      <EyeOff size={13} className="text-amber-600 dark:text-amber-400" />
-                                      <span>{language === 'pb' ? 'ਭਾਵਾਰਥ ਤੇ ਸਟੀਕ ਛੁਪਾਓ' : language === 'en' ? 'Hide Meaning & Steek' : 'भावार्थ व सटीक छुपाओ'}</span>
-                                      <ChevronUp size={13} className="opacity-70" />
-                                    </>
-                                  ) : (
-                                    <>
-                                      <Eye size={13} className="text-amber-600 dark:text-amber-400" />
-                                      <span>{language === 'pb' ? 'ਭਾਵਾਰਥ ਤੇ ਸਟੀਕ ਦਿਖਾਓ' : language === 'en' ? 'Show Meaning & Steek' : 'भावार्थ व सटीक दिखाओ'}</span>
-                                      <ChevronDown size={13} className="opacity-70" />
-                                    </>
-                                  )}
-                                </button>
-
-                                {isVerseBhavarthVisible(verse.id) && (
-                                  <div className="flex flex-wrap items-center gap-1 bg-black/5 dark:bg-white/5 p-1 rounded-xl max-w-full w-full sm:w-auto">
-                                    <button
-                                      type="button"
-                                      onClick={(e) => {
-                                        e.stopPropagation();
-                                        setVerseTab(verse.id, 'bhavarth');
-                                      }}
-                                      className={`flex-1 sm:flex-initial px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-serif font-bold transition cursor-pointer whitespace-nowrap ${
-                                        activeTab === 'bhavarth'
-                                          ? 'bg-white dark:bg-zinc-800 text-amber-700 dark:text-amber-300 shadow-xs'
-                                          : 'text-gray-500 hover:text-gray-800 dark:hover:text-gray-200'
-                                      }`}
-                                    >
-                                      📖 {language === 'pb' ? 'ਭਾਵਾਰਥ ਤੇ ਅਨੁਵਾਦ' : language === 'en' ? 'Translation & Meaning' : 'भावार्थ व अनुवाद'}
-                                    </button>
-                                    <button
-                                      type="button"
-                                      onClick={(e) => {
-                                        e.stopPropagation();
-                                        setVerseTab(verse.id, 'steek');
-                                      }}
-                                      className={`flex-1 sm:flex-initial px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-serif font-bold transition cursor-pointer whitespace-nowrap ${
-                                        activeTab === 'steek'
-                                          ? 'bg-white dark:bg-zinc-800 text-amber-700 dark:text-amber-300 shadow-xs'
-                                          : 'text-gray-500 hover:text-gray-800 dark:hover:text-gray-200'
-                                      }`}
-                                    >
-                                      🔍 {language === 'pb' ? 'ਸਟੀਕ ਤੇ ਵਿਚਾਰ' : language === 'en' ? 'Steek & Context' : 'सटीक व विचार'}
-                                    </button>
-                                    <button
-                                      type="button"
-                                      onClick={(e) => {
-                                        e.stopPropagation();
-                                        setVerseTab(verse.id, 'shabdarth');
-                                      }}
-                                      className={`flex-1 sm:flex-initial px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-serif font-bold transition cursor-pointer whitespace-nowrap ${
-                                        activeTab === 'shabdarth'
-                                          ? 'bg-white dark:bg-zinc-800 text-amber-700 dark:text-amber-300 shadow-xs'
-                                          : 'text-gray-500 hover:text-gray-800 dark:hover:text-gray-200'
-                                      }`}
-                                    >
-                                      🔤 {language === 'pb' ? 'ਸ਼ਬਦਾਰਥ' : language === 'en' ? 'Vocabulary' : 'साधुक्कड़ी शब्दार्थ'}
-                                    </button>
-                                  </div>
                                 )}
-                              </div>
-
-                              {/* Collapsible Drawer Body */}
-                              <AnimatePresence>
-                                {isVerseBhavarthVisible(verse.id) && (
-                                  <motion.div
-                                    initial={{ opacity: 0, height: 0 }}
-                                    animate={{ opacity: 1, height: 'auto' }}
-                                    exit={{ opacity: 0, height: 0 }}
-                                    transition={{ duration: 0.15 }}
-                                    className="overflow-hidden space-y-3"
-                                  >
-                                    {/* TAB 1: Bhavarth & English Translation in Distinct Sacred Warm Color */}
-                                    {activeTab === 'bhavarth' && (
-                                      <div className="space-y-2.5">
-                                        {/* Hindi / Punjabi Bhavarth in Distinct Color */}
-                                        <div
-                                          style={{ lineHeight: lineSpacingNum }}
-                                          className={`p-4 rounded-2xl text-xs sm:text-sm ${getLineHeightClass(lineHeight)} border-2 shadow-xs ${
-                                          readerTheme === 'black'
-                                            ? 'bg-zinc-900/95 border-amber-500/40 text-amber-100'
-                                            : readerTheme === 'netra'
-                                            ? 'bg-emerald-950/70 border-emerald-500/50 text-emerald-100'
-                                            : 'bg-amber-500/10 dark:bg-amber-950/40 border-amber-400/50 dark:border-amber-700/60 text-amber-950 dark:text-amber-100'
-                                        }`}>
-                                          <div className="flex items-center justify-between mb-2">
-                                            <span className="font-black font-serif text-amber-900 dark:text-amber-300 text-xs sm:text-sm flex items-center gap-1.5">
-                                              <span>✨</span>
-                                              <span>
-                                                {language === 'pb'
-                                                  ? `।। ${t.bhavarthLabel.replace(':', '')} (ਦੋਹੇ/ਚੌਪਈ ਦਾ ਭਾਵਾਰਥ) ।।`
-                                                  : language === 'en'
-                                                  ? `|| ${t.bhavarthLabel.replace(':', '')} (Verse Meaning) ||`
-                                                  : `।। ${t.bhavarthLabel.replace(':', '')} (दोहे/चौपाई का भावार्थ) ।।`}
-                                              </span>
-                                            </span>
-                                            <span className="text-[0.625rem] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-900 dark:text-amber-200">
-                                              {language === 'pb' ? 'ਸਰਲ ਟੀਕਾ' : language === 'en' ? 'Couplet Meaning' : 'सरल भावार्थ'}
-                                            </span>
-                                          </div>
-                                          <div
-                                            style={{ lineHeight: lineSpacingNum }}
-                                            className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} ${getLineHeightClass(lineHeight)} text-xs sm:text-sm`}
-                                          >
-                                            <SmartGlossaryText 
-                                              text={
-                                                language === 'en'
-                                                  ? (verse.englishTranslation?.trim() ||
-                                                    verse.translationEn?.trim() ||
-                                                    (verse.bhavarth?.en && verse.bhavarth.en.trim() !== (verse.bhavarth.hi || '').trim()
-                                                      ? verse.bhavarth.en.trim()
-                                                      : '') ||
-                                                    steekData.englishTranslation)
-                                                  : (verse.bhavarth?.[language]?.trim() ||
-                                                    verse.bhavarth?.hi?.trim() ||
-                                                    'सतगुरु कबीर साहेब की यह पावन वाणी जीवात्मा को सत्य का दर्शन कराती है।')
-                                              }
-                                              language={language}
-                                            />
-                                          </div>
-                                        </div>
-
-                                        {/* Dedicated English Translation Card */}
-                                        <div className="p-3.5 rounded-2xl text-xs sm:text-sm bg-blue-50/60 dark:bg-blue-950/25 border border-blue-200/60 dark:border-blue-900/40 text-blue-950 dark:text-blue-200">
-                                          <span className="font-bold text-[0.6875rem] uppercase tracking-wider text-blue-800 dark:text-blue-300 block mb-1 font-mono">
-                                            🌐 English Translation (English Arth)
-                                          </span>
-                                          <p
-                                            style={{ lineHeight: lineSpacingNum }}
-                                            className={`italic ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} ${getLineHeightClass(lineHeight)} whitespace-pre-line`}
-                                          >
-                                            "{verse.englishTranslation?.trim() ||
-                                              verse.translationEn?.trim() ||
-                                              (verse.bhavarth?.en && verse.bhavarth.en.trim() !== (verse.bhavarth.hi || '').trim()
-                                                ? verse.bhavarth.en.trim()
-                                                : '') ||
-                                              steekData.englishTranslation}"
-                                          </p>
-                                        </div>
-                                      </div>
-                                    )}
-
-                                    {/* TAB 2: Steek & Contextual Commentary (सटीक व विचार) */}
-                                    {activeTab === 'steek' && (
-                                      <div className="space-y-2.5 text-xs sm:text-sm">
-                                        {/* Context & Satire (कटाक्ष एवं संदर्भ) */}
-                                        <div className="p-3.5 rounded-2xl bg-amber-500/10 dark:bg-amber-950/40 border border-amber-500/30 text-amber-950 dark:text-amber-100 space-y-1">
-                                          <div className="flex items-center gap-1.5 font-bold font-serif text-amber-800 dark:text-amber-300 text-xs">
-                                            <span>🎯</span>
-                                            <span>{language === 'pb' ? 'ਪ੍ਰਸੰਗ ਤੇ ਕਟਾਖਸ਼ (Context & Sharp Satire)' : language === 'en' ? 'Context & Satire' : 'कटाक्ष एवं संदर्भ (Context & Sharp Satire)'}</span>
-                                          </div>
-                                          <p style={{ lineHeight: lineSpacingNum }} className={`${getLineHeightClass(lineHeight)} ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} opacity-90`}>
-                                            {steekData.contextAndSatire[language] || steekData.contextAndSatire.hi}
-                                          </p>
-                                        </div>
-
-                                        {/* Esoteric Spiritual Meaning (गूढ़ आध्यात्मिक रहस्य) */}
-                                        <div className="p-3.5 rounded-2xl bg-purple-500/10 dark:bg-purple-950/40 border border-purple-500/30 text-purple-950 dark:text-purple-100 space-y-1">
-                                          <div className="flex items-center gap-1.5 font-bold font-serif text-purple-800 dark:text-purple-300 text-xs">
-                                            <Sparkles size={14} />
-                                            <span>{language === 'pb' ? 'ਗੂੜ੍ਹ ਅਧਿਆਤਮਿਕ ਭੇਦ (Esoteric Spiritual Secret)' : language === 'en' ? 'Esoteric Meaning' : 'गूढ़ आध्यात्मिक रहस्य (Esoteric Secret)'}</span>
-                                          </div>
-                                          <p style={{ lineHeight: lineSpacingNum }} className={`${getLineHeightClass(lineHeight)} ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} opacity-90`}>
-                                            {steekData.esotericSecret[language] || steekData.esotericSecret.hi}
-                                          </p>
-                                        </div>
-
-                                        {/* Sadhana Application (साधना सूत्र) */}
-                                        <div className="p-3.5 rounded-2xl bg-emerald-500/10 dark:bg-emerald-950/40 border border-emerald-500/30 text-emerald-950 dark:text-emerald-100 space-y-1">
-                                          <div className="flex items-center gap-1.5 font-bold font-serif text-emerald-800 dark:text-emerald-300 text-xs">
-                                            <span>🧘</span>
-                                            <span>{language === 'pb' ? 'ਸਾਧਨਾ ਕੁੰਜੀ (Practical Sadhana Key)' : language === 'en' ? 'Sadhana Key' : 'साधना सूत्र (Practical Sadhana Key)'}</span>
-                                          </div>
-                                          <p style={{ lineHeight: lineSpacingNum }} className={`${getLineHeightClass(lineHeight)} ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} opacity-90`}>
-                                            {steekData.sadhanaApplication[language] || steekData.sadhanaApplication.hi}
-                                          </p>
-                                        </div>
-                                      </div>
-                                    )}
-
-                                    {/* TAB 3: Sadhukari Vocabulary & Word Meanings */}
-                                    {activeTab === 'shabdarth' && (
-                                      <div className="p-4 rounded-2xl bg-amber-50/60 dark:bg-zinc-800/80 border border-amber-200/80 dark:border-zinc-700 space-y-3">
-                                        <div className="flex items-center justify-between">
-                                          <span className="text-xs font-bold font-serif text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
-                                            <span>🔤</span>
-                                            <span>{language === 'pb' ? 'ਇਸ ਬਾਣੀ ਦੇ ਸਾਧੁੱਕੜੀ ਸ਼ਬਦ (ਅਰਥ ਦੇਖਣ ਲਈ ਛੂਹੋ)' : language === 'en' ? 'Key Sandhukkari Terms (Tap to view meaning)' : 'इस वाणी के मुख्य साधुक्कड़ी शब्द (अर्थ जानने हेतु स्पर्श करें)'}</span>
-                                          </span>
-                                        </div>
-
-                                        {steekData.keySadhukariTerms.length > 0 ? (
-                                          <div className="flex flex-wrap gap-2">
-                                            {steekData.keySadhukariTerms.map((term, tIdx) => (
-                                              <button
-                                                key={tIdx}
-                                                type="button"
-                                                onClick={(e) => {
-                                                  e.stopPropagation();
-                                                  setSelectedGlossaryTerm(term);
-                                                }}
-                                                className="px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-amber-300 dark:border-amber-800/60 hover:border-amber-500 shadow-xs flex items-center gap-1.5 text-xs font-serif font-bold text-amber-900 dark:text-amber-200 hover:scale-105 transition cursor-pointer"
-                                              >
-                                                <span>✨ {language === 'pb' ? term.punjabi : language === 'en' ? term.transliteration : term.word}</span>
-                                                <span className="text-[0.625rem] opacity-70 font-mono">({language === 'en' ? term.word : term.transliteration})</span>
-                                              </button>
-                                            ))}
-                                          </div>
-                                        ) : (
-                                          <div className="text-xs text-gray-500 font-serif italic">
-                                            {language === 'pb' ? 'ਇਸ ਪਦ ਦੇ ਸ਼ਬਦਾਂ \'ਤੇ ਟੈਪ ਕਰਕੇ ਸਿੱਧਾ ਅਰਥ ਦੇਖ ਸਕਦੇ ਹੋ।' : language === 'en' ? 'Tap on any word in this verse to view its literal & spiritual meaning.' : 'इस पद के किसी भी शब्द पर टैप करके आप तुरंत उसका अर्थ व आध्यात्मिक रहस्य जान सकते हैं।'}
-                                          </div>
-                                        )}
-
-                                        <div className="pt-2 border-t border-black/5 dark:border-white/5 flex items-center justify-between">
-                                          <span className="text-[0.6875rem] text-gray-500 font-serif">
-                                            {language === 'pb' ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਖਿਚੜੀ / ਸਾਧੁੱਕੜੀ ਭਾਸ਼ਾ' : language === 'en' ? 'Satguru Kabir Saheb’s Khichadi / Sandhukkari Language' : 'सतगुरु कबीर साहेब की खिचड़ी / साधुक्कड़ी भाषा'}
-                                          </span>
-                                          <button
-                                            type="button"
-                                            onClick={(e) => {
-                                              e.stopPropagation();
-                                              setShowAllGlossaryModal(true);
-                                            }}
-                                            className="text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline flex items-center gap-1"
-                                          >
-                                            <span>📚 {language === 'pb' ? 'ਪੂਰਾ ਸ਼ਬਦਕੋਸ਼ ਖੋਲ੍ਹੋ' : language === 'en' ? 'Open Full Glossary' : 'पूरा शब्दकोश खोलें'}</span>
-                                            <ChevronRight size={13} />
-                                          </button>
-                                        </div>
-                                      </div>
-                                    )}
-                                  </motion.div>
-                                )}
-                                </AnimatePresence>
+                              </span>
                             </div>
-                            )}
+
+                            <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 ml-auto">
+                              {/* Master Bhavarth Show/Hide Toggle (persisted in localStorage) */}
+                              {!isPureVaniMode && (
+                                <button
+                                  type="button"
+                                  id="nitnem-master-bhavarth-toggle"
+                                  onClick={toggleAllBhavarth}
+                                  className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-serif font-bold flex items-center gap-1.5 transition cursor-pointer border whitespace-nowrap ${
+                                    showBhavarthGlobal
+                                      ? 'bg-[#8B2500] text-white border-[#8B2500] shadow-xs'
+                                      : 'bg-amber-500/10 hover:bg-amber-500/20 text-amber-900 dark:text-amber-200 border-amber-500/35'
+                                  }`}
+                                  aria-pressed={showBhavarthGlobal}
+                                >
+                                  {showBhavarthGlobal ? <EyeOff size={14} /> : <Eye size={14} />}
+                                  <span>
+                                    {showBhavarthGlobal
+                                      ? (language === 'pb' ? 'ਭਾਵਾਰਥ ਛੁਪਾਓ' : language === 'en' ? 'Hide Bhavarth' : 'भावार्थ छुपाएँ')
+                                      : (language === 'pb' ? 'ਭਾਵਾਰਥ ਦਿਖਾਓ' : language === 'en' ? 'Show Bhavarth' : 'भावार्थ दिखाएँ')}
+                                  </span>
+                                </button>
+                              )}
+
+                              {/* Pin Active Stanza */}
+                              {activeTargetVerse && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    sacredHaptics.lightTap();
+                                    setPinnedVerseId(isChapterPinned ? null : activeTargetVerse.id);
+                                  }}
+                                  title={isChapterPinned ? (language === 'pb' ? 'ਪਿਨ ਹਟਾਓ' : language === 'en' ? 'Unpin' : 'पिन हटाएं') : (language === 'pb' ? 'ਪਿਨ ਕਰੋ' : language === 'en' ? 'Pin' : 'पिन करें')}
+                                  className={`min-w-[36px] min-h-[36px] p-2 rounded-xl transition cursor-pointer flex items-center justify-center ${
+                                    isChapterPinned
+                                      ? 'bg-[#8B2500] text-white shadow-xs'
+                                      : 'hover:bg-black/5 dark:hover:bg-white/10 text-gray-700 dark:text-gray-200'
+                                  }`}
+                                  aria-label="Pin Stanza"
+                                >
+                                  <Pin size={15} className={isChapterPinned ? 'rotate-45' : ''} />
+                                </button>
+                              )}
+
+                              {/* Bookmark Chapter */}
+                              {activeTargetVerse && (
+                                <button
+                                  type="button"
+                                  onClick={() => toggleBookmark(activeTargetVerse)}
+                                  title={isChapterBookmarked ? (language === 'pb' ? 'ਬੁੱਕਮਾਰਕ ਹਟਾਓ' : language === 'en' ? 'Remove Bookmark' : 'बुकमार्क हटाएं') : (language === 'pb' ? 'ਬੁੱਕਮਾਰਕ ਕਰੋ' : language === 'en' ? 'Bookmark Chapter' : 'बुकमार्क करें')}
+                                  className={`min-w-[36px] min-h-[36px] p-2 rounded-xl transition cursor-pointer flex items-center justify-center ${
+                                    isChapterBookmarked
+                                      ? 'bg-amber-500 text-white shadow-xs'
+                                      : 'hover:bg-black/5 dark:hover:bg-white/10 text-gray-700 dark:text-gray-200'
+                                  }`}
+                                  aria-label="Bookmark Chapter"
+                                >
+                                  {isChapterBookmarked ? <BookmarkCheck size={15} /> : <Bookmark size={15} />}
+                                </button>
+                              )}
+
+                              {/* Audio Chapter Recitation */}
+                              {hasRenderableVerses && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    if (isFullBaniAudioPlaying) {
+                                      handlePauseOrResumeAudio();
+                                    } else {
+                                      playBaniFromCoord(activeVerseIndex || 0, 0);
+                                    }
+                                  }}
+                                  title={language === 'pb' ? 'ਪਾਠ ਸੁਣੋ' : language === 'en' ? 'Listen Chapter Audio' : 'संपूर्ण पाठ श्रवण'}
+                                  className={`min-w-[36px] min-h-[36px] p-2 rounded-xl transition cursor-pointer flex items-center justify-center ${
+                                    isFullBaniAudioPlaying && !isAudioPaused
+                                      ? 'bg-[#8B2500] text-white animate-pulse'
+                                      : 'hover:bg-black/5 dark:hover:bg-white/10 text-gray-700 dark:text-gray-200'
+                                  }`}
+                                  aria-label="Chapter Audio"
+                                >
+                                  {isFullBaniAudioPlaying && !isAudioPaused ? <Pause size={15} /> : <Volume2 size={15} />}
+                                </button>
+                              )}
+
+                              {/* Copy Full Chapter */}
+                              <button
+                                type="button"
+                                onClick={handleCopyFullChapter}
+                                title={language === 'pb' ? 'ਪੂਰਾ ਪਾਠ ਕਾਪੀ ਕਰੋ' : language === 'en' ? 'Copy Full Chapter' : 'संपूर्ण पाठ कॉपी करें'}
+                                className="min-w-[36px] min-h-[36px] p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-gray-700 dark:text-gray-200 transition cursor-pointer flex items-center justify-center"
+                                aria-label="Copy Chapter"
+                              >
+                                {copiedId === 'chapter-unified' ? <Check size={15} className="text-green-600" /> : <Copy size={15} />}
+                              </button>
+
+                              {/* Share Full Chapter */}
+                              <button
+                                type="button"
+                                onClick={handleShareFullChapter}
+                                title={language === 'pb' ? 'ਸ਼ੇਅਰ ਕਰੋ' : language === 'en' ? 'Share Chapter' : 'शेयर करें'}
+                                className="min-w-[36px] min-h-[36px] p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-gray-700 dark:text-gray-200 transition cursor-pointer flex items-center justify-center"
+                                aria-label="Share Chapter"
+                              >
+                                <Share2 size={15} />
+                              </button>
+                            </div>
                           </div>
-                        </div>
+
+                          {/* UNIFIED PARCHMENT BODY */}
+                          <div className="px-3.5 sm:px-8 py-5 sm:py-7 space-y-4">
+                            {/* Single Top Sacred Invocation */}
+                            <div className="text-center pb-2">
+                              <span className={`font-serif font-black text-sm sm:text-base tracking-wide ${currentThemeStyle.accentText}`}>
+                                {language === 'pb' ? '🌹 ।। ਸਤਯਨਾਮ ।। 🌹' : language === 'en' ? '🌹 || Satyanaam || 🌹' : '🌹 ।। सत्यनाम ।। 🌹'}
+                              </span>
+                            </div>
+
+                            {hasRenderableLegacyBody ? (
+                              <div className="space-y-4">
+                                <div
+                                  style={{ lineHeight: lineSpacingNum }}
+                                  className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} text-center font-bold sm:font-black sacred-verse-typography ${getFontSizeClass(fontSizeLevel)} ${getLineHeightClass(lineHeight)} ${currentThemeStyle.textColor} space-y-2`}
+                                >
+                                  {rawBodyLines.map((lineText, idx) => {
+                                    if (
+                                      (idx === 0 && isBareOpeningInvocation(lineText)) ||
+                                      (idx === rawBodyLines.length - 1 && isBareClosingSalutation(lineText))
+                                    ) {
+                                      return null;
+                                    }
+                                    return <div key={`raw-body-${idx}`}>{renderInteractiveLine(lineText, language)}</div>;
+                                  })}
+                                </div>
+
+                                {!isPureVaniMode && showBhavarthGlobal && sharedBottomBhavarth && (
+                                  <div className="mt-3 mx-auto max-w-2xl border-l-2 border-amber-500/60 bg-amber-50/60 dark:bg-amber-950/35 px-3 py-1.5 text-sm rounded-r-lg text-amber-950 dark:text-amber-100 font-serif leading-relaxed">
+                                    <SmartGlossaryText text={sharedBottomBhavarth} language={language} />
+                                  </div>
+                                )}
+                              </div>
+                            ) : (
+                              <div className="space-y-2.5">
+                                {versesList.map((verse, vIdx) => {
+                                  const hindiLines = verse.lines.hi || [];
+                                  const punjabiLines = verse.lines.pb || [];
+                                  const rawEnglishLines = verse.lines.en || [];
+                                  const hasValidRomanLines =
+                                    rawEnglishLines.length > 0 &&
+                                    rawEnglishLines.some((l) => Boolean(l?.trim()) && !/[\u0900-\u097F\u0A00-\u0A7F]/.test(l));
+                                  const englishLines = hasValidRomanLines
+                                    ? rawEnglishLines
+                                    : hindiLines.map((l) => (/[\u0900-\u097F]/.test(l) ? devanagariToRoman(l) : l));
+
+                                  const currentScript = getVerseScript(verse.id);
+                                  const localizedBhav = localizedPerVerseBhavs[vIdx];
+                                  const shouldShowInlineBhav =
+                                    !isPureVaniMode &&
+                                    showBhavarthGlobal &&
+                                    !useSingleBottomBhavarth &&
+                                    Boolean(localizedBhav);
+                                  const isSpeakingThisVerse = isFullBaniAudioPlaying && activeRecitingVerseIdx === vIdx;
+
+                                  return (
+                                    <div
+                                      key={verse.id}
+                                      id={`verse-card-${verse.id}`}
+                                      data-verse-card="true"
+                                      onClick={() => {
+                                        setActiveVerseIndex(vIdx);
+                                        handleMarkVerseRead(verse.id);
+                                      }}
+                                      className={`nitnem-verse-snap-item rounded-xl px-1.5 sm:px-3 py-1.5 transition-colors duration-150 ${
+                                        isSpeakingThisVerse ? 'bg-amber-500/10 ring-1 ring-amber-500/35' : ''
+                                      }`}
+                                    >
+                                      {currentReadingMode === 'parallel' && !isPureVaniMode && shouldShowInlineBhav ? (
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
+                                          <div>
+                                            {currentScript === 'tri' ? (
+                                              <div className="space-y-2">
+                                                {renderStanzaLines(verse, vIdx, hindiLines, 'hi', 'देवनागरी')}
+                                                {punjabiLines.length > 0 && renderStanzaLines(verse, vIdx, punjabiLines, 'pb', 'ਗੁਰਮੁਖੀ')}
+                                                {englishLines.length > 0 && renderStanzaLines(verse, vIdx, englishLines, 'en', 'Roman')}
+                                              </div>
+                                            ) : currentScript === 'pb' ? (
+                                              renderStanzaLines(verse, vIdx, punjabiLines.length > 0 ? punjabiLines : hindiLines, 'pb')
+                                            ) : currentScript === 'en' ? (
+                                              renderStanzaLines(verse, vIdx, englishLines.length > 0 ? englishLines : hindiLines, 'en')
+                                            ) : (
+                                              renderStanzaLines(verse, vIdx, hindiLines, 'hi')
+                                            )}
+                                          </div>
+                                          <div className="border-l-2 border-amber-500/60 bg-amber-50/60 dark:bg-amber-950/35 px-3 py-1.5 text-sm rounded-r-lg text-amber-950 dark:text-amber-100 font-serif leading-relaxed text-left">
+                                            <SmartGlossaryText text={localizedBhav} language={language} />
+                                          </div>
+                                        </div>
+                                      ) : (
+                                        <>
+                                          {currentScript === 'tri' ? (
+                                            <div className="space-y-2">
+                                              {renderStanzaLines(verse, vIdx, hindiLines, 'hi', 'देवनागरी (Hindi)')}
+                                              {punjabiLines.length > 0 && renderStanzaLines(verse, vIdx, punjabiLines, 'pb', 'ਗੁਰਮੁਖੀ (Gurmukhi)')}
+                                              {englishLines.length > 0 && renderStanzaLines(verse, vIdx, englishLines, 'en', 'Roman Phonetic')}
+                                            </div>
+                                          ) : currentScript === 'pb' ? (
+                                            renderStanzaLines(verse, vIdx, punjabiLines.length > 0 ? punjabiLines : hindiLines, 'pb')
+                                          ) : currentScript === 'en' ? (
+                                            <div className="space-y-1.5">
+                                              {englishLines.length > 0 && renderStanzaLines(verse, vIdx, englishLines, 'en', 'Roman Phonetic')}
+                                              {hindiLines.length > 0 && renderStanzaLines(verse, vIdx, hindiLines, 'hi', 'Devanagari')}
+                                            </div>
+                                          ) : (
+                                            renderStanzaLines(verse, vIdx, hindiLines, 'hi')
+                                          )}
+
+                                          {shouldShowInlineBhav && (
+                                            <div className="mt-1.5 mb-2.5 mx-auto max-w-2xl border-l-2 border-amber-500/60 bg-amber-50/60 dark:bg-amber-950/35 px-3 py-1.5 text-sm rounded-r-lg text-amber-950 dark:text-amber-100 font-serif leading-relaxed text-left">
+                                              <SmartGlossaryText text={localizedBhav} language={language} />
+                                            </div>
+                                          )}
+                                        </>
+                                      )}
+                                    </div>
+                                  );
+                                })}
+
+                                {/* Combined single Bhavarth strip at bottom for legacy chapters sharing one Bhavarth */}
+                                {!isPureVaniMode && showBhavarthGlobal && useSingleBottomBhavarth && sharedBottomBhavarth && (
+                                  <div className="mt-4 mx-auto max-w-2xl border-l-2 border-amber-500/60 bg-amber-50/60 dark:bg-amber-950/35 px-3 py-1.5 text-sm rounded-r-lg text-amber-950 dark:text-amber-100 font-serif leading-relaxed text-left">
+                                    <SmartGlossaryText text={sharedBottomBhavarth} language={language} />
+                                  </div>
+                                )}
+                              </div>
+                            )}
+
+                            {/* Single Bottom Sacred Closing Salutation */}
+                            <div className="text-center pt-4 mt-2 border-t border-amber-500/20">
+                              <span className={`font-serif font-black text-sm sm:text-base tracking-wide ${currentThemeStyle.accentText}`}>
+                                {language === 'pb' ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏' : language === 'en' ? '|| Saheb Bandagi Saheb || 🙏' : '।। साहेब बंदगी साहेब ।। 🙏'}
+                              </span>
+                            </div>
+                          </div>
+                        </article>
                       );
-                    })}
+                    })()}
 
                     {/* Section Life Message / Jeevan Sandesh Card */}
                     {!isPureVaniMode && versesList.length > 0 && currentSection.lifeMessage && (
@@ -4960,24 +4847,6 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                       )
                     )}
 
-                    {/* Global Sacred Concluding Salutation: Every prayer ends with '।। साहेब बंदगी साहेब ।।' */}
-                    <div className="text-center py-6 my-4 border-t-2 border-amber-500/25">
-                      <div
-                        style={{
-                          backgroundColor: theme.cardBg,
-                          borderColor: theme.accentGold,
-                          color: theme.sacredMaroon,
-                        }}
-                        className="inline-flex flex-col items-center gap-1.5 px-6 sm:px-8 py-3.5 rounded-3xl border-2 backdrop-blur-md shadow-md"
-                      >
-                        <span style={{ color: theme.accentGold }} className="text-[0.6875rem] font-mono font-bold uppercase tracking-wider">
-                          {language === 'pb' ? '॥ ਸੰਪੂਰਨ ਸਮਾਪਤੀ ਵੰਦਨਾ ॥' : language === 'en' ? '|| Sacred Concluding Prostration ||' : '।। सम्पूर्ण समाप्ति वंदना ।।'}
-                        </span>
-                        <span className="font-serif font-black text-base sm:text-lg tracking-normal">
-                          {language === 'pb' ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।।🙏' : language === 'en' ? '|| Saheb Bandagi Saheb ||🙏' : '।। साहेब बंदगी साहेब।।🙏'}
-                        </span>
-                      </div>
-                    </div>
                 </div>
               </div>
 

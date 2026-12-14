@@ -22,17 +22,20 @@ import {
   VANSH_BAYALIS_SECTIONS,
 } from '../data/acharyaParamparaData';
 import {
+  RAW_CLEARED_TOMBSTONE,
   SAHEB_SLOT_UPDATED_EVENT,
   SahebSlotItem,
   ensureSlotBuiltinsLoaded,
+  getSlotDeletedIds,
   getSlotItems,
+  isRawItemDeleted,
   purifyCommentaryText,
   strictNumericalCompare,
 } from '../utils/sahebDataStore';
 import { optimizeCloudinaryImageUrl } from '../utils/cloudinaryOptimizer';
 
 const FOUR_YUGA_BANNER_RAW_URL =
-  'https://res.cloudinary.com/h2q54ogt/image/upload/v1796797455/Satguru_ji_01.jpg';
+  'https://res.cloudinary.com/h2q54ogt/image/upload/v1797093289/Sahebji_20.jpg';
 const FOUR_YUGA_BANNER_OPTIMIZED_URL = optimizeCloudinaryImageUrl(FOUR_YUGA_BANNER_RAW_URL);
 
 interface AcharyaParamparaProps {
@@ -63,6 +66,7 @@ export const AcharyaParampara: React.FC<AcharyaParamparaProps> = ({
   });
 
   const [slotVanshItems, setSlotVanshItems] = useState<SahebSlotItem[]>(() => getSlotItems(40));
+  const [slot40Ready, setSlot40Ready] = useState<boolean>(false);
   const [bannerImgSrc, setBannerImgSrc] = useState<string>(FOUR_YUGA_BANNER_OPTIMIZED_URL);
 
   useEffect(() => {
@@ -75,14 +79,17 @@ export const AcharyaParampara: React.FC<AcharyaParamparaProps> = ({
     let active = true;
     const syncSlot40 = () => {
       if (!active) return;
-      const loaded = getSlotItems(40);
-      if (loaded.length > 0) {
-        setSlotVanshItems(loaded);
-      }
+      setSlotVanshItems(getSlotItems(40));
     };
     ensureSlotBuiltinsLoaded(40)
-      .then(() => syncSlot40())
-      .catch(() => {});
+      .then(() => {
+        if (!active) return;
+        setSlot40Ready(true);
+        syncSlot40();
+      })
+      .catch(() => {
+        if (active) setSlot40Ready(true);
+      });
 
     window.addEventListener(SAHEB_SLOT_UPDATED_EVENT, syncSlot40);
     return () => {
@@ -101,7 +108,21 @@ export const AcharyaParampara: React.FC<AcharyaParamparaProps> = ({
   // Deduplicated, strictly numerically sorted Vansh 1..16 list backed by Slot #40 store
   const lineageEntries = React.useMemo(() => {
     if (slotVanshItems.length === 0) {
-      return VANSH_1_TO_16.map((v) => ({
+      if (slot40Ready) {
+        return [];
+      }
+      const builtinDeletedSet = new Set(
+        getSlotDeletedIds(40).filter((id) => id !== RAW_CLEARED_TOMBSTONE)
+      );
+      return VANSH_1_TO_16.filter(
+        (v, idx) =>
+          !isRawItemDeleted(
+            { id: v.id, vanshNumber: v.vanshNumber, title: v.title[langKey] || v.title.hi },
+            builtinDeletedSet,
+            'slot-40-acharya-parampara',
+            idx
+          )
+      ).map((v) => ({
         id: v.id,
         num: v.vanshNumber,
         numLabel: v.numLabel[langKey],

@@ -19,6 +19,7 @@ import {
 } from '../utils/textSanitizer';
 import {
   PINNED_CORE_CONFIG,
+  RAW_CLEARED_TOMBSTONE,
   SAHEB_LOCAL_STORAGE_KEY,
   SLOT_CATEGORY_SLOTS,
   SLOT_REGISTRY,
@@ -27,7 +28,11 @@ import {
   SlotRecordType,
   SlotRegistryEntry,
   TemplateType,
+  clearOrDeleteSlotPayloadItems,
   computeDeterministicKey,
+  deduplicateSlotRawItems,
+  extractRawItemsFromJson,
+  getBundledBackupData,
   getRecordTypeForSlot,
   getSlotBuiltinOverrides,
   getSlotCategory,
@@ -36,15 +41,19 @@ import {
   getTemplateTypeForSlot,
   hydrateSahebMasterStore,
   isDummySlot1Item,
+  isRawItemDeleted,
   purgeAllSlotsData,
   purgeSlotData,
   purifyCommentaryText as masterPurifyCommentaryText,
   refreshSahebStoreFromLocalStorage,
+  resetSlotToCanonicalPayload,
   resolveCanonicalSlotId,
   resolveSlotNumber,
   sanitizeRawPayloadTags,
   setSlotInjectedPayload,
+  stripDummySlot1Items,
 } from '../utils/sahebDataStore';
+import { BANDICHHOD_VANDANA_RECORD } from '../data/nitnem/bandichhodVandana';
 import { MASTER_NITNEM_INDEX } from '../data/nitnemMasterIndex';
 import { db } from '../lib/firebase';
 import { doc, getDoc, setDoc, onSnapshot, deleteField, collection, deleteDoc, query, limit } from 'firebase/firestore';
@@ -2199,12 +2208,15 @@ export async function hydrateAdminSlotsFromIndexedDB(): Promise<void> {
   await hydrateSahebMasterStore();
   for (const slot of ADMIN_GRANTH_SLOTS) {
     const rec = getSlotRecord(slot.slotNumber);
-    if (rec && rec.rawJson) {
+    const isCleared = Boolean(rec?.deletedIds?.includes(RAW_CLEARED_TOMBSTONE));
+    if (rec && rec.rawJson && rec.rawJson.trim() && !isCleared) {
       memoryRawStore.set(slot.id, {
         rawJson: rec.rawJson,
         updatedAt: rec.updatedAt,
         itemCount: rec.itemCount || 1,
       });
+    } else if (rec) {
+      memoryRawStore.delete(slot.id);
     }
   }
 }
@@ -2213,7 +2225,8 @@ export function refreshAdminSlotStoreFromStorage(): void {
   refreshSahebStoreFromLocalStorage();
   for (const slot of ADMIN_GRANTH_SLOTS) {
     const rec = getSlotRecord(slot.slotNumber);
-    if (rec && rec.rawJson && rec.rawJson.trim()) {
+    const isCleared = Boolean(rec?.deletedIds?.includes(RAW_CLEARED_TOMBSTONE));
+    if (rec && rec.rawJson && rec.rawJson.trim() && !isCleared) {
       memoryRawStore.set(slot.id, {
         rawJson: rec.rawJson,
         updatedAt: rec.updatedAt,
@@ -2227,9 +2240,11 @@ export function refreshAdminSlotStoreFromStorage(): void {
 
 export async function syncAdminSlotsMemoryFromMasterStore(): Promise<void> {
   const envelopesToWrite: Array<{ slotId: AdminGranthSlotId; envelope: StoredSlotEnvelope }> = [];
+  const slotsToDelete: AdminGranthSlotId[] = [];
   for (const slot of ADMIN_GRANTH_SLOTS) {
     const rec = getSlotRecord(slot.slotNumber);
-    if (rec && rec.rawJson && rec.rawJson.trim()) {
+    const isCleared = Boolean(rec?.deletedIds?.includes(RAW_CLEARED_TOMBSTONE));
+    if (rec && rec.rawJson && rec.rawJson.trim() && !isCleared) {
       const env: StoredSlotEnvelope = {
         rawJson: rec.rawJson,
         updatedAt: rec.updatedAt,
@@ -2239,6 +2254,7 @@ export async function syncAdminSlotsMemoryFromMasterStore(): Promise<void> {
       envelopesToWrite.push({ slotId: slot.id, envelope: env });
     } else {
       memoryRawStore.delete(slot.id);
+      if (rec) slotsToDelete.push(slot.id);
     }
   }
 
@@ -2250,6 +2266,9 @@ export async function syncAdminSlotsMemoryFromMasterStore(): Promise<void> {
         const store = tx.objectStore(IDB_STORE);
         for (const item of envelopesToWrite) {
           store.put(item.envelope, item.slotId);
+        }
+        for (const delId of slotsToDelete) {
+          store.delete(delId);
         }
         tx.oncomplete = () => resolve();
         tx.onerror = () => resolve();
@@ -2288,11 +2307,19 @@ export function initFirestoreSlotsSync() {
                 const existing = memoryRawStore.get(canonicalId);
                 const bestExistingTs = Math.max(existing?.updatedAt || 0, unifiedRec?.updatedAt || 0);
                 if (bestExistingTs < envelope.updatedAt) {
-                  memoryRawStore.set(canonicalId, envelope);
-                  try {
-                    localStorage.setItem(getStorageKey(canonicalId), JSON.stringify(envelope));
-                    idbPutSlot(canonicalId, envelope).catch(() => {});
-                  } catch {}
+                  if (!envelope.rawJson || !envelope.rawJson.trim()) {
+                    memoryRawStore.delete(canonicalId);
+                    try {
+                      localStorage.removeItem(getStorageKey(canonicalId));
+                      idbDeleteSlot(canonicalId).catch(() => {});
+                    } catch {}
+                  } else {
+                    memoryRawStore.set(canonicalId, envelope);
+                    try {
+                      localStorage.setItem(getStorageKey(canonicalId), JSON.stringify(envelope));
+                      idbPutSlot(canonicalId, envelope).catch(() => {});
+                    } catch {}
+                  }
                   changed = true;
                 }
               }
@@ -2307,7 +2334,7 @@ export function initFirestoreSlotsSync() {
                 updatedAt: typeof data.updatedAt === 'number' ? data.updatedAt : Date.now(),
                 itemCount: typeof data.itemCount === 'number' ? data.itemCount : 1,
               };
-              if (canonicalId === 'slot-1-nitnem') {
+              if (canonicalId === 'slot-1-nitnem' && envelope.rawJson.trim()) {
                 const mig = migrateNitnemSlotRawJson(envelope.rawJson);
                 if (mig.migrated) {
                   const parsedMig = safeJsonParse(mig.rawJson);
@@ -2322,11 +2349,19 @@ export function initFirestoreSlotsSync() {
               const existing = memoryRawStore.get(canonicalId);
               const bestExistingTs = Math.max(existing?.updatedAt || 0, unifiedRec?.updatedAt || 0);
               if (bestExistingTs < envelope.updatedAt) {
-                memoryRawStore.set(canonicalId, envelope);
-                try {
-                  localStorage.setItem(getStorageKey(canonicalId), JSON.stringify(envelope));
-                  idbPutSlot(canonicalId, envelope).catch(() => {});
-                } catch {}
+                if (!envelope.rawJson || !envelope.rawJson.trim()) {
+                  memoryRawStore.delete(canonicalId);
+                  try {
+                    localStorage.removeItem(getStorageKey(canonicalId));
+                    idbDeleteSlot(canonicalId).catch(() => {});
+                  } catch {}
+                } else {
+                  memoryRawStore.set(canonicalId, envelope);
+                  try {
+                    localStorage.setItem(getStorageKey(canonicalId), JSON.stringify(envelope));
+                    idbPutSlot(canonicalId, envelope).catch(() => {});
+                  } catch {}
+                }
                 changed = true;
               }
             }
@@ -2373,7 +2408,12 @@ function maybeMigrateNitnemEnvelope(slotId: AdminGranthSlotId, env: StoredSlotEn
 function readEnvelope(slotId: AdminGranthSlotId): StoredSlotEnvelope | null {
   const canonicalId = (resolveCanonicalSlotId(slotId) as AdminGranthSlotId | null) || slotId;
   const unifiedRec = getSlotRecord(canonicalId);
-  if (unifiedRec && unifiedRec.rawJson && unifiedRec.rawJson.trim()) {
+  if (unifiedRec) {
+    const deletedSet = new Set([...(unifiedRec.deletedIds || []), ...(unifiedRec.deletedKeys || [])]);
+    if (deletedSet.has(RAW_CLEARED_TOMBSTONE) || !unifiedRec.rawJson || !unifiedRec.rawJson.trim()) {
+      memoryRawStore.delete(canonicalId);
+      return null;
+    }
     const unifiedEnv: StoredSlotEnvelope = {
       rawJson: unifiedRec.rawJson,
       updatedAt: unifiedRec.updatedAt,
@@ -2385,7 +2425,12 @@ function readEnvelope(slotId: AdminGranthSlotId): StoredSlotEnvelope | null {
   }
 
   if (memoryRawStore.has(canonicalId)) {
-    return maybeMigrateNitnemEnvelope(canonicalId, memoryRawStore.get(canonicalId)!);
+    const memEnv = memoryRawStore.get(canonicalId)!;
+    if (!memEnv.rawJson || !memEnv.rawJson.trim()) {
+      memoryRawStore.delete(canonicalId);
+      return null;
+    }
+    return maybeMigrateNitnemEnvelope(canonicalId, memEnv);
   }
   if (typeof window === 'undefined') return null;
   try {
@@ -2533,219 +2578,74 @@ export async function recoverNitnemSlotData(): Promise<{
     await hydrateAdminSlotsFromIndexedDB();
   } catch {}
 
-  let bestEnv: StoredSlotEnvelope | null = readEnvelope(slotId);
+  const preExistingRaw = getSlotRecord(1)?.rawJson || memoryRawStore.get(slotId)?.rawJson || '';
+  const preExistingNonDummy = preExistingRaw
+    ? stripDummySlot1Items(extractRawItemsFromJson(preExistingRaw))
+    : [];
 
-  const considerCandidateRaw = (candidateRaw: unknown, sourceTs?: number) => {
-    if (typeof candidateRaw !== 'string' || !candidateRaw.trim()) return;
-    try {
-      let unwrapped = candidateRaw.trim();
-      let parsed = JSON.parse(unwrapped);
-      if (typeof parsed === 'string') {
-        unwrapped = parsed;
-        parsed = JSON.parse(unwrapped);
-      }
-      const count = countParsedItems(parsed);
-      if (count <= 0) return;
-      const bestCount = bestEnv?.itemCount || 0;
-      const ts = typeof sourceTs === 'number' && Number.isFinite(sourceTs) ? sourceTs : Date.now();
-      if (!bestEnv || count > bestCount || (count === bestCount && ts > (bestEnv.updatedAt || 0))) {
-        bestEnv = {
-          rawJson: typeof parsed === 'string' ? parsed : JSON.stringify(parsed, null, 2),
-          updatedAt: ts,
-          itemCount: count,
-        };
-      }
-    } catch {}
-  };
-
-  // 1. Check unified memory store record (Slot #1)
-  const unifiedRec = getSlotRecord(1) || getSlotRecord(slotId);
-  if (unifiedRec?.rawJson) {
-    considerCandidateRaw(unifiedRec.rawJson, unifiedRec.updatedAt);
-  }
-
-  // 2. Check legacy Admin Injector IndexedDB
-  const dbRef = await openAdminDb();
-  if (dbRef) {
-    try {
-      const idbEnv = await new Promise<StoredSlotEnvelope | null>((resolve) => {
-        const tx = dbRef.transaction(IDB_STORE, 'readonly');
-        const req = tx.objectStore(IDB_STORE).get(slotId);
-        req.onsuccess = () => resolve((req.result as StoredSlotEnvelope) || null);
-        req.onerror = () => resolve(null);
-      });
-      if (idbEnv?.rawJson) {
-        considerCandidateRaw(idbEnv.rawJson, idbEnv.updatedAt);
-      }
-    } catch {
-    } finally {
-      dbRef.close();
-    }
-  }
-
-  // 3. Check SahebWorldMasterDB IndexedDB directly
-  if (typeof window !== 'undefined' && 'indexedDB' in window) {
-    try {
-      await new Promise<void>((resolve) => {
-        const req = window.indexedDB.open('SahebWorldMasterDB', 2);
-        req.onerror = () => resolve();
-        req.onsuccess = () => {
-          const masterDb = req.result;
-          try {
-            if (!masterDb.objectStoreNames.contains('slots')) {
-              masterDb.close();
-              resolve();
-              return;
-            }
-            const tx = masterDb.transaction('slots', 'readonly');
-            const store = tx.objectStore('slots');
-            const r1 = store.get('1');
-            const r2 = store.get(slotId);
-            r1.onsuccess = () => {
-              const rec1 = r1.result as { rawJson?: string; updatedAt?: number } | undefined;
-              if (rec1?.rawJson) considerCandidateRaw(rec1.rawJson, rec1.updatedAt);
-            };
-            r2.onsuccess = () => {
-              const rec2 = r2.result as { rawJson?: string; updatedAt?: number } | undefined;
-              if (rec2?.rawJson) considerCandidateRaw(rec2.rawJson, rec2.updatedAt);
-            };
-            tx.oncomplete = () => {
-              masterDb.close();
-              resolve();
-            };
-            tx.onerror = () => {
-              masterDb.close();
-              resolve();
-            };
-          } catch {
-            masterDb.close();
-            resolve();
-          }
-        };
-      });
-    } catch {}
-  }
-
-  // 4. Scan all localStorage backup & permanent keys safely
-  if (typeof window !== 'undefined') {
-    try {
-      for (let i = 0; i < window.localStorage.length; i++) {
-        const k = window.localStorage.key(i);
-        if (!k) continue;
-        const isCandidateKey =
-          k === getStorageKey(slotId) ||
-          k === CONSOLIDATED_INJECTED_STORAGE_KEY ||
-          k === 'sahebworld_nitnem_backup' ||
-          k === 'saheb_slot_nitnem' ||
-          k === 'saheb_permanent_admin_data' ||
-          k.toLowerCase().includes('nitnem');
-        if (!isCandidateKey) continue;
-        const raw = window.localStorage.getItem(k);
-        if (!raw) continue;
-        try {
-          const parsedKey = JSON.parse(raw);
-          if (parsedKey && typeof parsedKey === 'object') {
-            if (typeof (parsedKey as any).rawJson === 'string') {
-              considerCandidateRaw((parsedKey as any).rawJson, (parsedKey as any).updatedAt);
-            } else if ((parsedKey as any)[slotId]?.rawJson) {
-              considerCandidateRaw((parsedKey as any)[slotId].rawJson, (parsedKey as any)[slotId].updatedAt);
-            } else if ((parsedKey as any).slots?.['1']?.rawJson) {
-              considerCandidateRaw((parsedKey as any).slots['1'].rawJson, (parsedKey as any).slots['1'].updatedAt);
-            } else if ((parsedKey as any)['1']?.rawJson) {
-              considerCandidateRaw((parsedKey as any)['1'].rawJson, (parsedKey as any)['1'].updatedAt);
-            } else if ((parsedKey as any).slots?.[slotId]?.rawJson) {
-              considerCandidateRaw((parsedKey as any).slots[slotId].rawJson, (parsedKey as any).slots[slotId].updatedAt);
-            } else {
-              considerCandidateRaw(raw);
-            }
-          }
-        } catch {}
-      }
-    } catch {}
-  }
-
-  // 5. Check Firestore public slot backup (with short timeout so offline still works immediately)
+  // 1. Extract canonical chapters from bundled backup (Slot #1)
+  let bundledItems: Record<string, unknown>[] = [];
   try {
-    const cloudRead = (async () => {
-      const candidates = [
-        doc(db, 'saheb_world_public_data', slotId),
-        doc(db, 'saheb_world_public_data', 'slots'),
-        doc(db, 'injected_slots', slotId),
-      ];
-      for (const docRef of candidates) {
-        try {
-          const snap = await getDoc(docRef);
-          if (!snap.exists()) continue;
-          const d = snap.data() as Record<string, any>;
-          if (typeof d?.rawJson === 'string') {
-            considerCandidateRaw(d.rawJson, d.updatedAt);
-          } else if (d?.[slotId]?.rawJson) {
-            considerCandidateRaw(d[slotId].rawJson, d[slotId].updatedAt);
-          } else if (d?.['1']?.rawJson) {
-            considerCandidateRaw(d['1'].rawJson, d['1'].updatedAt);
-          }
-        } catch {}
-      }
-    })();
-    await Promise.race([cloudRead, new Promise((resolve) => setTimeout(resolve, 2500))]);
+    const backup = getBundledBackupData() as { slots?: Record<string, { rawJson?: string }> };
+    const bSlot = backup?.slots?.['1'] || backup?.slots?.[slotId];
+    if (bSlot?.rawJson) {
+      bundledItems = stripDummySlot1Items(extractRawItemsFromJson(bSlot.rawJson));
+    }
   } catch {}
 
-  // 6. If no custom uploaded data exists anywhere, recover cleanly from canonical Nitnem Gutka data
-  let recoveredFromCanonical = false;
-  if (!bestEnv || !bestEnv.rawJson || (bestEnv.itemCount || 0) === 0) {
-    try {
-      const nitnemMod = await import('../data/nitnemData');
-      const sections = await nitnemMod.loadAllNitnemSections();
-      if (Array.isArray(sections) && sections.length > 0) {
-        const canonicalPayload = {
-          chapters: sections.map((sec, idx) => ({
-            id: sec.id,
-            sectionId: sec.majorCategoryId || 'prabhat-path',
-            order: idx + 1,
-            title: sec.title,
-            subtitle: sec.subtitle,
-            verses: sec.verses,
-          })),
-        };
-        bestEnv = {
-          rawJson: JSON.stringify(canonicalPayload, null, 2),
-          updatedAt: Date.now(),
-          itemCount: canonicalPayload.chapters.length,
-        };
-        recoveredFromCanonical = true;
-      }
-    } catch {}
-  }
+  // 2. Load unfiltered canonical Nitnem stubs directly (bypassing deletedIds)
+  let stubItems: Record<string, unknown>[] = [];
+  try {
+    const nitnemMod = await import('../data/nitnemData');
+    const sections = nitnemMod.NITNEM_SECTION_STUBS || [];
+    if (Array.isArray(sections) && sections.length > 0) {
+      stubItems = sections.map((sec, idx) => ({
+        id: sec.id,
+        sectionId: sec.majorCategoryId || 'prabhat-path',
+        order: idx + 1,
+        chapterNumber: idx + 1,
+        title: sec.title,
+        subtitle: sec.subtitle,
+        verses: sec.verses,
+        ...(sec.lifeMessage ? { lifeMessage: sec.lifeMessage } : {}),
+        ...(sec.body !== undefined ? { body: sec.body } : {}),
+        ...(sec.bodyHi ? { bodyHi: sec.bodyHi } : {}),
+        ...(sec.moolVani ? { moolVani: sec.moolVani } : {}),
+        ...(sec.content ? { content: sec.content } : {}),
+      }));
+    }
+  } catch {}
 
-  if (!bestEnv || !bestEnv.rawJson) {
+  // Build canonical clean list: stubs + bundled backup (prefer bundled rich records) + Vandana
+  let canonicalBase = deduplicateSlotRawItems(1, stubItems, bundledItems, true);
+  canonicalBase = deduplicateSlotRawItems(1, canonicalBase, [BANDICHHOD_VANDANA_RECORD], true);
+
+  // Preserve only truly custom extra non-dummy chapters without letting broken/edited records override canonical chapters
+  const canonicalCombined = deduplicateSlotRawItems(1, canonicalBase, preExistingNonDummy, false);
+  const cleanedCanonical = stripDummySlot1Items(canonicalCombined);
+
+  if (cleanedCanonical.length === 0) {
     return {
       recovered: false,
       itemCount: 0,
-      messageHi: 'स्लॉट #1 नितनेम गुटका साहेब का कोई अतिरिक्त बैकअप नहीं मिला, अंतर्निहित पाठ सुरक्षित हैं।',
+      messageHi: 'स्लॉट #1 नितनेम गुटका साहेब का प्रमाणिक डेटा लोड नहीं हो सका।',
     };
   }
 
-  let normalizedRaw = bestEnv.rawJson;
   try {
-    let parsedOnce = JSON.parse(normalizedRaw);
-    if (typeof parsedOnce === 'string') {
-      parsedOnce = JSON.parse(parsedOnce);
-      normalizedRaw = JSON.stringify(parsedOnce, null, 2);
-    }
-  } catch {}
-
-  const mig = migrateNitnemSlotRawJson(normalizedRaw);
-  const finalRaw = mig.migrated ? mig.rawJson : normalizedRaw;
-  let finalCount = bestEnv.itemCount || 1;
-  try {
-    const sorted = sortSlotPayloadAscending(JSON.parse(finalRaw));
+    const rawCandidate = JSON.stringify(cleanedCanonical, null, 2);
+    const mig = migrateNitnemSlotRawJson(rawCandidate);
+    const normalizedJson = mig.migrated ? mig.rawJson : rawCandidate;
+    const sorted = sortSlotPayloadAscending(JSON.parse(normalizedJson));
     const sortedJson = JSON.stringify(sorted, null, 2);
-    finalCount = countParsedItems(sorted);
+    const finalCount = countParsedItems(sorted);
     const updatedEnv: StoredSlotEnvelope = {
       rawJson: sortedJson,
       updatedAt: Date.now(),
       itemCount: finalCount,
     };
+
+    await resetSlotToCanonicalPayload(1, sortedJson, finalCount);
     memoryRawStore.set(slotId, updatedEnv);
     if (typeof window !== 'undefined') {
       try {
@@ -2753,21 +2653,27 @@ export async function recoverNitnemSlotData(): Promise<{
         syncConsolidatedLocalStorage();
       } catch {}
     }
-    await setSlotInjectedPayload(slotId, sortedJson, finalCount);
     await idbPutSlot(slotId, updatedEnv);
+
+    if (sortedJson.length <= 200_000) {
+      const slotsDocRef = doc(db, 'saheb_world_public_data', 'slots');
+      syncPromiseWithTimeout(
+        setDoc(slotsDocRef, { [slotId]: updatedEnv, updatedAt: Date.now() }, { merge: true }),
+        1800
+      ).catch(() => {});
+    }
+
     dispatchSlotSyncEvents(slotId, 'recover', finalCount);
     return {
       recovered: true,
       itemCount: finalCount,
-      messageHi: recoveredFromCanonical
-        ? `✓ नितनेम गुटका साहेब के सभी ${finalCount} प्रमाणिक पाठ डेटाबेस से सफलतापूर्वक लोड व क्रमबद्ध किए गए!`
-        : `✓ नितनेम गुटका साहेब के ${finalCount} सहेजे गए पाठ सफलतापूर्वक रिकवर व क्रमबद्ध किए गए!`,
+      messageHi: `✓ नितनेम गुटका साहेब के सभी ${finalCount} प्रमाणिक पाठ (बंदीछोड़ वंदना व ६७ अध्याय) सफलतापूर्वक रीसेट व रिकवर किए गए!`,
     };
   } catch {
     return {
       recovered: false,
-      itemCount: finalCount,
-      messageHi: 'नितनेम डेटा सुरक्षित है।',
+      itemCount: cleanedCanonical.length,
+      messageHi: 'नितनेम डेटा रिकवरी के दौरान तकनीकी समस्या आई।',
     };
   }
 }
@@ -3430,6 +3336,71 @@ export async function injectSlotJson(
   return { ok: unifiedRes.ok, itemCount: envelope.itemCount, offlineSaved: unifiedRes.offlineSaved };
 }
 
+export async function clearSlotInjectedItemsKeepingTombstones(
+  slotId: AdminGranthSlotId,
+  nextRawJson: string,
+  nextCount: number,
+  deletedTokens: string[] = []
+): Promise<{ ok: boolean; itemCount: number; offlineSaved: boolean }> {
+  const canonicalId = (resolveCanonicalSlotId(slotId) as AdminGranthSlotId | null) || slotId;
+  let normalizedRaw = nextCount > 0 && nextRawJson.trim() ? sanitizeRawPayloadTags(nextRawJson.trim()) : '';
+
+  if (normalizedRaw) {
+    try {
+      const parsedObj = JSON.parse(normalizedRaw);
+      const sortedObj = sortSlotPayloadAscending(parsedObj);
+      normalizedRaw = JSON.stringify(sortedObj, null, 2);
+    } catch {}
+    if (canonicalId === 'slot-1-nitnem') {
+      const mig = migrateNitnemSlotRawJson(normalizedRaw);
+      if (mig.migrated) normalizedRaw = mig.rawJson;
+    }
+  }
+
+  const res = await clearOrDeleteSlotPayloadItems(canonicalId, normalizedRaw, nextCount, deletedTokens);
+
+  if (res.itemCount === 0 || !normalizedRaw) {
+    memoryRawStore.delete(canonicalId);
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.removeItem(getStorageKey(canonicalId));
+        removeSlotFromConsolidatedLocalStorage(canonicalId);
+      } catch {}
+    }
+    await idbDeleteSlot(canonicalId);
+    if (!isPerDocOnlySlot(canonicalId)) {
+      const slotsDocRef = doc(db, 'saheb_world_public_data', 'slots');
+      syncPromiseWithTimeout(
+        setDoc(slotsDocRef, { [canonicalId]: deleteField(), updatedAt: Date.now() }, { merge: true }),
+        1800
+      ).catch(() => {});
+    }
+  } else {
+    const envelope: StoredSlotEnvelope = {
+      rawJson: normalizedRaw,
+      updatedAt: Date.now(),
+      itemCount: res.itemCount,
+    };
+    memoryRawStore.set(canonicalId, envelope);
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem(getStorageKey(canonicalId), JSON.stringify(envelope));
+        syncConsolidatedLocalStorage();
+      } catch {}
+    }
+    await idbPutSlot(canonicalId, envelope);
+    if (!isPerDocOnlySlot(canonicalId) && normalizedRaw.length <= 200_000) {
+      const slotsDocRef = doc(db, 'saheb_world_public_data', 'slots');
+      syncPromiseWithTimeout(
+        setDoc(slotsDocRef, { [canonicalId]: envelope, updatedAt: Date.now() }, { merge: true }),
+        1800
+      ).catch(() => {});
+    }
+  }
+
+  return res;
+}
+
 export async function purgeSingleInjectedSlot(slotId: AdminGranthSlotId): Promise<void> {
   const canonicalId = (resolveCanonicalSlotId(slotId) as AdminGranthSlotId | null) || slotId;
   memoryRawStore.delete(canonicalId);
@@ -3932,6 +3903,10 @@ const NITNEM_CATEGORY_SCOPES = new Set([
 ]);
 
 export function getInjectedGranthChapters(slotId: AdminGranthSlotId): GranthChapter[] | null {
+  const canonicalId = (resolveCanonicalSlotId(slotId) as AdminGranthSlotId | null) || slotId;
+  const deletedSet = new Set(getSlotDeletedIds(canonicalId));
+  if (deletedSet.has(RAW_CLEARED_TOMBSTONE)) return null;
+
   const parsed = getSlotParsedData(slotId);
   if (!parsed) return null;
 
@@ -3984,8 +3959,9 @@ export function getInjectedGranthChapters(slotId: AdminGranthSlotId): GranthChap
         rawChapters = sortItemsAscending(parsed);
       } else {
         const verses = sortItemsAscending(parsed)
+          .filter((v, i) => !v || typeof v !== 'object' ? true : !isRawItemDeleted(v as Record<string, unknown>, deletedSet, canonicalId, i))
           .map((v, i) => normalizeRawVerseToGranthVerse(v, i))
-          .filter((v): v is GranthVerse => v !== null);
+          .filter((v): v is GranthVerse => v !== null && !deletedSet.has(String(v.id)));
         if (verses.length === 0) return null;
         return [
           {
@@ -4008,9 +3984,11 @@ export function getInjectedGranthChapters(slotId: AdminGranthSlotId): GranthChap
     } else if (Array.isArray(obj.items)) {
       rawChapters = sortItemsAscending(obj.items);
     } else if (Array.isArray(obj.verses)) {
+      if (isRawItemDeleted(obj, deletedSet, canonicalId, 0)) return null;
       const verses = sortItemsAscending(obj.verses)
+        .filter((v, i) => !v || typeof v !== 'object' ? true : !isRawItemDeleted(v as Record<string, unknown>, deletedSet, canonicalId, i))
         .map((v, i) => normalizeRawVerseToGranthVerse(v, i))
-        .filter((v): v is GranthVerse => v !== null);
+        .filter((v): v is GranthVerse => v !== null && !deletedSet.has(String(v.id)));
       if (verses.length === 0) return null;
       return [
         {
@@ -4026,6 +4004,7 @@ export function getInjectedGranthChapters(slotId: AdminGranthSlotId): GranthChap
         },
       ];
     } else {
+      if (isRawItemDeleted(obj, deletedSet, canonicalId, 0)) return null;
       const singleVerse = normalizeRawVerseToGranthVerse(obj, 0);
       if (!singleVerse) {
         // Generic object fallback: render key-value pairs cleanly
@@ -4054,6 +4033,7 @@ export function getInjectedGranthChapters(slotId: AdminGranthSlotId): GranthChap
           },
         ];
       }
+      if (deletedSet.has(String(singleVerse.id))) return null;
       return [
         {
           id: String(obj.id || obj.sectionId || `${slotId}-ch-1`),
@@ -4172,7 +4152,27 @@ export function getInjectedGranthChapters(slotId: AdminGranthSlotId): GranthChap
     });
   });
 
-  const sortedChapters = sortItemsAscending(chapters);
+  const filteredChapters = chapters
+    .filter((ch, idx) =>
+      !isRawItemDeleted(
+        {
+          id: ch.id,
+          sectionId: ch.sectionId,
+          compositeKey: ch.compositeKey,
+          title: ch.title,
+        },
+        deletedSet,
+        canonicalId,
+        idx
+      )
+    )
+    .map((ch) => ({
+      ...ch,
+      verses: (ch.verses || []).filter((v) => !deletedSet.has(String(v.id))),
+    }))
+    .filter((ch) => ch.verses.length > 0 || Boolean(ch.body || ch.bodyHi || ch.moolVani || ch.content));
+
+  const sortedChapters = sortItemsAscending(filteredChapters);
   return sortedChapters.length > 0 ? sortedChapters : null;
 }
 
@@ -4571,12 +4571,13 @@ export function getInjectedSakhis(): Sakhi[] {
   for (const slotId of sakhiSlotIds) {
     const slotNum = slotId === 'slot-2-sakhi' ? 2 : 13;
     const deletedSet = new Set(getSlotDeletedIds(slotNum));
+    if (deletedSet.has(RAW_CLEARED_TOMBSTONE)) continue;
     const chapters = getInjectedGranthChapters(slotId);
     if (!chapters) continue;
-    chapters.forEach((ch) => {
-      if (ch.id && deletedSet.has(ch.id)) return;
-      ch.verses.forEach((v) => {
-        if (v.id && deletedSet.has(String(v.id))) return;
+    chapters.forEach((ch, cIdx) => {
+      if (isRawItemDeleted({ id: ch.id, sectionId: ch.sectionId, title: ch.title?.hi }, deletedSet, slotId, cIdx)) return;
+      ch.verses.forEach((v, vIdx) => {
+        if (isRawItemDeleted({ id: String(v.id), title: v.lines?.hi?.[0] || '' }, deletedSet, slotId, vIdx)) return;
         const numId = typeof v.id === 'number' ? v.id : seq++;
         const cleanLines = (arr: string[]) => arr.map((l) => stripSmartPasteTags(l)).filter(Boolean);
         sakhis.push({
@@ -4626,10 +4627,11 @@ export function getInjectedSakhis(): Sakhi[] {
  * Slot #13 admin overrides and deletion tombstones.
  */
 export function getResolvedSakhisList(baseSakhis: Sakhi[]): Sakhi[] {
-  const deletedSet = new Set([
-    ...getSlotDeletedIds(13),
-    ...getSlotDeletedIds(2),
-  ]);
+  const builtinDeletedSet = new Set(
+    [...getSlotDeletedIds(13), ...getSlotDeletedIds(2)].filter(
+      (id) => id !== RAW_CLEARED_TOMBSTONE
+    )
+  );
   const overrides = {
     ...getSlotBuiltinOverrides(2),
     ...getSlotBuiltinOverrides(13),
@@ -4674,11 +4676,24 @@ export function getResolvedSakhisList(baseSakhis: Sakhi[]): Sakhi[] {
     };
   };
 
+  const isSakhiDeleted = (s: Sakhi, idx: number): boolean => {
+    if (builtinDeletedSet.size === 0) return false;
+    const itemProbe: Record<string, unknown> = {
+      id: s.id,
+      number: s.number,
+      title: s.text?.hi?.split('\n')[0] || s.categoryTitle?.hi || '',
+    };
+    return (
+      isRawItemDeleted(itemProbe, builtinDeletedSet, 'slot-13-daily-sakhi', idx) ||
+      isRawItemDeleted(itemProbe, builtinDeletedSet, 'slot-2-sakhi', idx)
+    );
+  };
+
   const resolvedBase = baseSakhis
-    .filter((s) => s && !deletedSet.has(s.id))
+    .filter((s, idx) => Boolean(s) && !isSakhiDeleted(s, idx))
     .map(applyOv);
 
-  const injected = getInjectedSakhis().filter((s) => !deletedSet.has(s.id));
+  const injected = getInjectedSakhis().filter((s, idx) => !isSakhiDeleted(s, idx));
   const seen = new Set<string>();
   const combined: Sakhi[] = [];
   for (const s of [...injected, ...resolvedBase]) {
@@ -4947,12 +4962,14 @@ export function getInjectedSggsVerses(): SggsKabirVerse[] {
   const result: SggsKabirVerse[] = [];
   const seenIds = new Set<string>();
   const deletedSet = new Set(getSlotDeletedIds(8));
+  if (deletedSet.has(RAW_CLEARED_TOMBSTONE)) return [];
 
   const appendFromSlot = (slotId: AdminGranthSlotId, forcedChapterNum: number | null) => {
     const parsed = getSlotParsedData(slotId);
     if (!parsed) return;
     const rawEntries = sortItemsAscending(extractSggsRawEntries(parsed));
     rawEntries.forEach((raw, idx) => {
+      if (isRawItemDeleted(raw, deletedSet, 'slot-8-sggs', idx)) return;
       const normalized = normalizeRawToSggsVerse(raw, slotId, forcedChapterNum, idx);
       if (!normalized || deletedSet.has(normalized.id)) return;
       let uniqueId = normalized.id;

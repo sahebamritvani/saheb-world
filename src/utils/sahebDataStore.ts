@@ -816,17 +816,29 @@ export function collectRawItemDeletionTokens(
   idx?: number
 ): string[] {
   const tokens: string[] = [];
-  if (typeof item.id === 'string' && item.id.trim()) {
-    tokens.push(item.id.trim());
+  const hasExplicitId = typeof item.id === 'string' && item.id.trim().length > 0;
+  const hasCompositeKey = typeof item.compositeKey === 'string' && item.compositeKey.trim().length > 0;
+
+  if (hasExplicitId) {
+    tokens.push(String(item.id).trim());
   } else if (slotId && typeof idx === 'number') {
     tokens.push(`${slotId}-item-${idx + 1}`);
   }
-  if (typeof item.compositeKey === 'string' && item.compositeKey.trim()) {
-    tokens.push(item.compositeKey.trim());
+  if (hasCompositeKey) {
+    tokens.push(String(item.compositeKey).trim());
   }
+  if (typeof item.subId === 'string' && item.subId.trim()) {
+    tokens.push(item.subId.trim());
+  }
+
   const normTitle = normalizeLooseText(extractItemTitleText(item));
+  const secScope = typeof item.sectionId === 'string' ? item.sectionId.trim().toLowerCase() : '';
   if (normTitle) {
-    tokens.push(`__title__:${normTitle}`);
+    if (slotId === 'slot-1-nitnem' && secScope) {
+      tokens.push(`__title__:${secScope}:${normTitle}`);
+    } else if (!hasExplicitId && !hasCompositeKey) {
+      tokens.push(secScope ? `__title__:${secScope}:${normTitle}` : `__title__:${normTitle}`);
+    }
   }
   return Array.from(new Set(tokens));
 }
@@ -840,7 +852,12 @@ export function isRawItemDeleted(
   if (!deletedSet || deletedSet.size === 0) return false;
   if (deletedSet.has(RAW_CLEARED_TOMBSTONE)) return true;
   const tokens = collectRawItemDeletionTokens(item, slotId, idx);
-  return tokens.some((t) => deletedSet.has(t));
+  if (tokens.some((t) => deletedSet.has(t))) return true;
+  const normTitle = normalizeLooseText(extractItemTitleText(item));
+  if (normTitle && slotId !== 'slot-1-nitnem' && deletedSet.has(`__title__:${normTitle}`)) {
+    return true;
+  }
+  return false;
 }
 
 export function deduplicateSlotRawItems(
@@ -2318,8 +2335,26 @@ export function getSlotItems(slotNumber: number): SahebSlotItem[] {
   const overrides = record?.overrides || {};
   const deletedSet = new Set([...(record?.deletedIds || []), ...(record?.deletedKeys || [])]);
 
+  const builtinDeletedSet = new Set(
+    Array.from(deletedSet).filter((t) => t !== RAW_CLEARED_TOMBSTONE)
+  );
   const builtinItems = (builtinCatalogMemory.get(slotNum) || [])
-    .filter((b) => !deletedSet.has(b.id) && !(b.compositeKey && deletedSet.has(b.compositeKey)))
+    .filter((b, idx) => {
+      if (deletedSet.has(b.id) || (b.compositeKey && deletedSet.has(b.compositeKey))) {
+        return false;
+      }
+      return !isRawItemDeleted(
+        {
+          id: b.id,
+          compositeKey: b.compositeKey,
+          sectionId: b.sectionId,
+          title: b.title,
+        },
+        builtinDeletedSet,
+        slotId,
+        idx
+      );
+    })
     .map((b, idx) => {
       const ov = overrides[b.id];
       if (!ov) return b;

@@ -56,6 +56,8 @@ import { useAppTheme, FONT_STYLE_OPTIONS, getFontStyleOption, resolveLineHeightC
 import { useLanguage } from '../context/LanguageContext';
 import { speechReciter, satyanaamAudio } from '../services/audioDhun';
 import { sakhisDatabase } from '../data/sakhis';
+import { ADMIN_SLOTS_UPDATED_EVENT, getResolvedSakhisList } from '../services/adminSlotInjectorStore';
+import { SAHEB_SLOT_UPDATED_EVENT } from '../utils/sahebDataStore';
 import { formatCoupletString, ensureSatguruKabirSaheb, enrichBhavarthWithNihAkshar, matchCoupletWordToGlossary } from '../utils/textSanitizer';
 import { QuoteCardModal } from './QuoteCardModal';
 import { getEightStepSwadhyayData, mergeAiIntoEightStepData } from '../services/swadhyayEightSteps';
@@ -203,6 +205,25 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
     registerChapterNavigator,
     globalWallpaper
   } = useAppTheme();
+
+  const [resolvedSakhis, setResolvedSakhis] = useState<Sakhi[]>(() =>
+    getResolvedSakhisList(sakhisDatabase)
+  );
+
+  useEffect(() => {
+    const syncSakhis = () => {
+      setResolvedSakhis(getResolvedSakhisList(sakhisDatabase));
+    };
+    window.addEventListener('sahebworld:sakhis-updated', syncSakhis);
+    window.addEventListener(SAHEB_SLOT_UPDATED_EVENT, syncSakhis);
+    window.addEventListener(ADMIN_SLOTS_UPDATED_EVENT, syncSakhis);
+    return () => {
+      window.removeEventListener('sahebworld:sakhis-updated', syncSakhis);
+      window.removeEventListener(SAHEB_SLOT_UPDATED_EVENT, syncSakhis);
+      window.removeEventListener(ADMIN_SLOTS_UPDATED_EVENT, syncSakhis);
+    };
+  }, []);
+
   const { language: contextLang, t: contextT } = useLanguage();
   const lang = language || contextLang;
   const t = translations[lang] || contextT;
@@ -249,7 +270,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
 
   // 2 Reference Sakhis (संदर्भ साखियाँ) rotating daily for comparative deep study
   const referenceSakhis = React.useMemo(() => {
-    if (!sakhisDatabase || sakhisDatabase.length === 0) return [];
+    if (!resolvedSakhis || resolvedSakhis.length === 0) return [];
     
     // Calculate today's epoch day for daily shifting rotation
     const today = new Date();
@@ -257,7 +278,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
       (Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())) / (1000 * 60 * 60 * 24)
     );
 
-    const availableSakhis = sakhisDatabase.filter((s) => s.number !== sakhi.number);
+    const availableSakhis = resolvedSakhis.filter((s) => s.number !== sakhi.number);
     if (availableSakhis.length < 2) return availableSakhis;
 
     // Deterministic daily shifting index based on today's epoch day and current sakhi number
@@ -267,7 +288,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
     if (idx2 === idx1) idx2 = (idx1 + 1) % availableSakhis.length;
 
     return [availableSakhis[idx1], availableSakhis[idx2]];
-  }, [sakhi.number]);
+  }, [sakhi.number, resolvedSakhis]);
 
   // Global app layout states
   const [currentStep, setCurrentStep] = useState<StudyStep>(() => {
@@ -310,10 +331,10 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
 
   const handleResetToTodaySakhi = () => {
     sacredHaptics.mediumTap();
-    if (onSelectSakhi && sakhisDatabase.length > 0) {
+    if (onSelectSakhi && resolvedSakhis.length > 0) {
       const today = new Date();
       const epochDay = Math.floor(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / (1000 * 60 * 60 * 24));
-      const todaySakhi = sakhisDatabase[epochDay % sakhisDatabase.length] || sakhisDatabase[0];
+      const todaySakhi = resolvedSakhis[epochDay % resolvedSakhis.length] || resolvedSakhis[0];
       onSelectSakhi(todaySakhi);
     }
   };
@@ -614,8 +635,8 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
   // --- SADHANA READING FEATURES STATES ---
   const [isPageFlipMode, setIsPageFlipMode] = useState<boolean>(false);
   const [pageFlipIndex, setPageFlipIndex] = useState<number>(() => {
-    if (!sakhisDatabase || !sakhi) return 0;
-    const idx = sakhisDatabase.findIndex((s) => s.number === sakhi.number);
+    if (!resolvedSakhis || !sakhi) return 0;
+    const idx = resolvedSakhis.findIndex((s) => s.number === sakhi.number);
     return idx >= 0 ? idx : 0;
   });
   const [showReadingStyleSelector, setShowReadingStyleSelector] = useState<boolean>(false);
@@ -630,16 +651,16 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
   const [aiQuizOverride, setAiQuizOverride] = useState<ElevenStepQuizQuestion[] | null>(null);
 
   useEffect(() => {
-    if (!sakhisDatabase || !sakhi) return;
-    const idx = sakhisDatabase.findIndex((s) => s.number === sakhi.number);
+    if (!resolvedSakhis || !sakhi) return;
+    const idx = resolvedSakhis.findIndex((s) => s.number === sakhi.number);
     if (idx >= 0) {
       setPageFlipIndex(idx);
     }
-  }, [sakhi?.number]);
+  }, [sakhi?.number, resolvedSakhis]);
 
   // Memoized pages for 3D Pothi Flip Book Mode (full Sakhi collection so Prev/Next & Swipe turn through all Sakhis)
   const pothiPages: PothiPageData[] = React.useMemo(() => {
-    const sourceList = sakhisDatabase && sakhisDatabase.length > 0 ? sakhisDatabase : sakhi ? [sakhi] : [];
+    const sourceList = resolvedSakhis && resolvedSakhis.length > 0 ? resolvedSakhis : sakhi ? [sakhi] : [];
     return sourceList.map((item, idx) => {
       const hiLines = (item.text?.hi || '').split('\n').filter(Boolean);
       const pbLines = (item.text?.pb || '').split('\n').filter(Boolean);
@@ -663,7 +684,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
         } : undefined
       };
     });
-  }, [sakhi, language]);
+  }, [sakhi, language, resolvedSakhis]);
 
   const handleModeSelect = (modeId: string) => {
     setCurrentReadingMode(modeId);
@@ -787,18 +808,18 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
   const [localFontSize, setLocalFontSize] = useState<ReaderFontSize>(fontSize);
 
   const prevSakhi = React.useMemo(() => {
-    if (!sakhisDatabase) return null;
-    const currentIndex = sakhisDatabase.findIndex((s) => s.number === sakhi.number);
-    if (currentIndex > 0) return sakhisDatabase[currentIndex - 1];
+    if (!resolvedSakhis) return null;
+    const currentIndex = resolvedSakhis.findIndex((s) => s.number === sakhi.number);
+    if (currentIndex > 0) return resolvedSakhis[currentIndex - 1];
     return null;
-  }, [sakhi.number]);
+  }, [sakhi.number, resolvedSakhis]);
 
   const nextSakhi = React.useMemo(() => {
-    if (!sakhisDatabase) return null;
-    const currentIndex = sakhisDatabase.findIndex((s) => s.number === sakhi.number);
-    if (currentIndex >= 0 && currentIndex < sakhisDatabase.length - 1) return sakhisDatabase[currentIndex + 1];
+    if (!resolvedSakhis) return null;
+    const currentIndex = resolvedSakhis.findIndex((s) => s.number === sakhi.number);
+    if (currentIndex >= 0 && currentIndex < resolvedSakhis.length - 1) return resolvedSakhis[currentIndex + 1];
     return null;
-  }, [sakhi.number]);
+  }, [sakhi.number, resolvedSakhis]);
 
   // --- FRAMER MOTION SWIPE GESTURE NAVIGATION FOR SEQUENTIAL SAKHIS ---
   const [swipeDirection, setSwipeDirection] = useState<number>(0);
@@ -2412,7 +2433,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
   const fl = fLabels[language] || fLabels.hi;
 
   if (isPageFlipMode) {
-    const activePothiSakhi = sakhisDatabase?.[pageFlipIndex] || sakhi;
+    const activePothiSakhi = resolvedSakhis?.[pageFlipIndex] || sakhi;
     return (
       <div className="w-full h-screen z-50 bg-white dark:bg-zinc-950">
         <PothiFlipBook
@@ -2443,7 +2464,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
           onClose={() => {
             setIsPageFlipMode(false);
             setCurrentReadingMode('swadhyay');
-            const selectedAfterFlip = sakhisDatabase?.[pageFlipIndex];
+            const selectedAfterFlip = resolvedSakhis?.[pageFlipIndex];
             if (selectedAfterFlip && selectedAfterFlip.number !== sakhi.number && onSelectSakhi) {
               onSelectSakhi(selectedAfterFlip);
             }
@@ -2793,10 +2814,14 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
           <button
             type="button"
             onClick={() => {
-              const found = sakhisDatabase.find(s => s.number === lastReadSakhiNo);
+              const found = resolvedSakhis.find(s => s.number === lastReadSakhiNo);
               if (found) {
-                window.location.reload();
-                localStorage.setItem('sahebworld_last_sakhi_id', String(lastReadSakhiNo));
+                if (onSelectSakhi) {
+                  onSelectSakhi(found);
+                } else {
+                  localStorage.setItem('sahebworld_last_sakhi_id', String(lastReadSakhiNo));
+                  window.location.reload();
+                }
               }
             }}
             style={{ backgroundColor: rc.accent, color: '#FFFFFF' }}

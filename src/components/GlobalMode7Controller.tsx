@@ -14,42 +14,54 @@ interface GlobalMode7ControllerProps {
   isFullscreen?: boolean;
 }
 
+function isHeaderElementVisible(el: HTMLElement | null): el is HTMLElement {
+  if (!el) return false;
+  try {
+    const style = window.getComputedStyle(el);
+    if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') {
+      return false;
+    }
+    const r = el.getBoundingClientRect();
+    return r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
+  } catch {
+    return false;
+  }
+}
+
 function measureTopBarOffset(isFullscreen: boolean): number {
   if (typeof window === 'undefined' || typeof document === 'undefined') return 42;
 
   const zenBar = document.getElementById('nitnem-zen-topbar') || document.getElementById('swadhyay-zen-topbar');
-  if (zenBar) {
+  if (isHeaderElementVisible(zenBar)) {
     const r = zenBar.getBoundingClientRect();
-    if (r.height > 0 && r.bottom > 0 && r.top < window.innerHeight) {
-      return Math.max(8, Math.min(200, Math.round(r.bottom) + 6));
-    }
+    return Math.max(8, Math.min(200, Math.round(r.bottom) + 6));
+  }
+
+  const nitnemFullscreenBar = document.getElementById('nitnem-fullscreen-topbar');
+  if (isHeaderElementVisible(nitnemFullscreenBar)) {
+    const r = nitnemFullscreenBar.getBoundingClientRect();
+    return Math.max(8, Math.min(240, Math.round(r.bottom) + 6));
   }
 
   const masterHeader = document.getElementById('master-screen-header-stack');
-  if (masterHeader) {
+  if (isHeaderElementVisible(masterHeader)) {
     const r = masterHeader.getBoundingClientRect();
-    if (r.height > 0 && r.bottom > 0) {
-      return Math.max(isFullscreen ? 8 : 40, Math.min(220, Math.round(r.bottom) + 4));
-    }
+    return Math.max(isFullscreen ? 8 : 40, Math.min(220, Math.round(r.bottom) + 4));
   }
 
   const fullscreenBar = document.getElementById('fullscreen-top-return-bar');
-  if (fullscreenBar) {
+  if (isHeaderElementVisible(fullscreenBar)) {
     const r = fullscreenBar.getBoundingClientRect();
-    if (r.height > 0 && r.bottom > 0) {
-      return Math.max(8, Math.min(180, Math.round(r.bottom) + 4));
-    }
+    return Math.max(8, Math.min(180, Math.round(r.bottom) + 6));
   }
 
   const stickyTopBar = document.getElementById('universal-sacred-sticky-top-bar');
-  if (stickyTopBar) {
+  if (isHeaderElementVisible(stickyTopBar)) {
     const r = stickyTopBar.getBoundingClientRect();
-    if (r.height > 0 && r.bottom > 0) {
-      return Math.max(40, Math.min(160, Math.round(r.bottom) + 4));
-    }
+    return Math.max(40, Math.min(160, Math.round(r.bottom) + 4));
   }
 
-  return isFullscreen ? 12 : 40;
+  return isFullscreen ? 56 : 40;
 }
 
 export const GlobalMode7Controller: React.FC<GlobalMode7ControllerProps> = ({
@@ -130,11 +142,14 @@ export const GlobalMode7Controller: React.FC<GlobalMode7ControllerProps> = ({
 
     window.addEventListener('resize', updateOffset, { passive: true });
     window.addEventListener('scroll', updateOffset, { passive: true, capture: true });
+    window.addEventListener('sahebworld:fullscreen-change', updateOffset);
+    document.addEventListener('fullscreenchange', updateOffset);
 
     let ro: ResizeObserver | null = null;
     if (typeof ResizeObserver !== 'undefined') {
       ro = new ResizeObserver(updateOffset);
       const headerCandidates = [
+        document.getElementById('nitnem-fullscreen-topbar'),
         document.getElementById('master-screen-header-stack'),
         document.getElementById('fullscreen-top-return-bar'),
         document.getElementById('universal-sacred-sticky-top-bar'),
@@ -152,6 +167,8 @@ export const GlobalMode7Controller: React.FC<GlobalMode7ControllerProps> = ({
       window.clearTimeout(t2);
       window.removeEventListener('resize', updateOffset);
       window.removeEventListener('scroll', updateOffset, true);
+      window.removeEventListener('sahebworld:fullscreen-change', updateOffset);
+      document.removeEventListener('fullscreenchange', updateOffset);
       ro?.disconnect();
     };
   }, [isMode7Active, isFullscreen, currentView, chapterNavigatorVersion, isBreathingActive, nextChapterCountdown]);

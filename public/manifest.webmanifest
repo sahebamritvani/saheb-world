@@ -2,13 +2,15 @@
   "id": "/",
   "name": "Saheb World — Satguru Kabir Swadhyay",
   "short_name": "Saheb World",
-  "description": "सृष्टि रचना से कलियुग तक, पूर्ण परब्रह्म सतगुरु कबीर साहेब के चरणों में सादर नमन।",
+  "description": "सतगुरु कबीर साहेब के पावन ग्रंथ, नितनेम गुटका साहेब, साखी एवं ११-चरणीय स्वाध्याय का संपूर्ण ऑफ़लाइन संग्रह। Satguru Kabir Saheb Swadhyay, Nitnem Gutka Saheb & Sacred Granths.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
+  "dir": "ltr",
+  "lang": "hi",
   "background_color": "#FFFDD0",
   "theme_color": "#8B4513",
-  "orientation": "portrait",
   "categories": [
     "books",
     "education",
@@ -20,19 +22,19 @@
   },
   "icons": [
     {
-      "src": "https://res.cloudinary.com/h2q54ogt/image/upload/f_png,w_192,h_192,c_fill/v1797096804/saheb_world_logo_main.jpg",
+      "src": "https://res.cloudinary.com/h2q54ogt/image/upload/w_192,h_192,c_fill,f_png/v1797096804/saheb_world_logo_main.jpg",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://res.cloudinary.com/h2q54ogt/image/upload/f_png,w_512,h_512,c_fill/v1797096804/saheb_world_logo_main.jpg",
+      "src": "https://res.cloudinary.com/h2q54ogt/image/upload/w_512,h_512,c_fill,f_png/v1797096804/saheb_world_logo_main.jpg",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://res.cloudinary.com/h2q54ogt/image/upload/f_png,w_512,h_512,c_pad,b_rgb:fdf6e9/v1797096804/saheb_world_logo_main.jpg",
+      "src": "https://res.cloudinary.com/h2q54ogt/image/upload/w_512,h_512,c_pad,b_rgb:fdf6e9,f_png/v1797096804/saheb_world_logo_main.jpg",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -40,14 +42,14 @@
   ],
   "screenshots": [
     {
-      "src": "https://res.cloudinary.com/h2q54ogt/image/upload/f_png,w_540,h_720,c_pad,b_rgb:fdf6e9/v1797096804/saheb_world_logo_main.jpg",
+      "src": "https://res.cloudinary.com/h2q54ogt/image/upload/w_540,h_720,c_pad,b_rgb:fdf6e9,f_png/v1797096804/saheb_world_logo_main.jpg",
       "sizes": "540x720",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "Saheb World Mobile Swadhyay View"
     },
     {
-      "src": "https://res.cloudinary.com/h2q54ogt/image/upload/f_png,w_1280,h_720,c_pad,b_rgb:fdf6e9/v1797096804/saheb_world_logo_main.jpg",
+      "src": "https://res.cloudinary.com/h2q54ogt/image/upload/w_1280,h_720,c_pad,b_rgb:fdf6e9,f_png/v1797096804/saheb_world_logo_main.jpg",
       "sizes": "1280x720",
       "type": "image/png",
       "form_factor": "wide",

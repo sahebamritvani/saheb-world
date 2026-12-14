@@ -34,6 +34,7 @@ import { SAKHIS_KAAL_KO_ANG } from '../data/sakhisKaalKoAng';
 import { speechReciter, satyanaamAudio } from '../services/audioDhun';
 import { Language, SACRED_BRANDING } from '../types';
 import { sakhisDatabase } from '../data/sakhis';
+import { getResolvedSakhisList } from '../services/adminSlotInjectorStore';
 import { 
   ULATVASI_CORE_QUESTIONS,
   loadAllUlatvasiDatabase,
@@ -718,7 +719,9 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
   };
 
   // --- 5-QUESTION SAKHI GAMIFIED QUIZ STATE ---
-  const [sakhi5QList, setSakhi5QList] = useState<Sakhi5QuestionItem[]>(() => generate5SakhiQuestions(sakhisDatabase));
+  const [sakhi5QList, setSakhi5QList] = useState<Sakhi5QuestionItem[]>(() =>
+    generate5SakhiQuestions(getResolvedSakhisList(sakhisDatabase))
+  );
   const [sakhi5QIndex, setSakhi5QIndex] = useState<number>(0);
   const [sakhi5QSelectedOption, setSakhi5QSelectedOption] = useState<number | null>(null);
   const [sakhi5QAnswerChecked, setSakhi5QAnswerChecked] = useState<boolean>(false);
@@ -728,7 +731,7 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
 
   const resetSakhi5QQuiz = () => {
     sacredHaptics.lightTap();
-    const fresh = generate5SakhiQuestions(sakhisDatabase);
+    const fresh = generate5SakhiQuestions(getResolvedSakhisList(sakhisDatabase));
     setSakhi5QList(fresh);
     setSakhi5QIndex(0);
     setSakhi5QSelectedOption(null);
