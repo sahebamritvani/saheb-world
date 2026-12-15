@@ -1,0 +1,126 @@
+{
+  "granth": "नितनेम गुटका साहेब",
+  "slotNumber": 1,
+  "sections": [
+    {
+      "sectionId": "prabhat",
+      "sectionNumber": 1,
+      "title": {
+        "hi": "१. प्रभात (प्रातः) पाठ",
+        "pb": "੧. ਪ੍ਰਭਾਤ (ਪ੍ਰਾਤਹ) ਪਾਠ",
+        "en": "1. Prabhat (Morning) Path"
+      },
+      "chapters": [
+        {
+          "id": "prabhat-1-aarambh-vandana",
+          "order": 1,
+          "title": {
+            "hi": "आरंभ वंदना",
+            "pb": "ਆਰੰਭ ਵੰਦਨਾ",
+            "en": "Aarambh Vandana"
+          },
+          "lines": {
+            "hi": [
+              "आरंभ वंदना",
+              "🌹 ।। सत्यनाम ।। 🌹",
+              "सत्यनाम साहेब,",
+              "सत्यसुकृत साहेब,",
+              "आदि अदली साहेब,",
+              "अजर अचिन्त साहेब,",
+              "पुरुष मुनिन्द्र साहेब,",
+              "करुणामय साहेब,",
+              "कबीर साहेब,",
+              "सुरतियोग संतायन साहेब,",
+              "धनी धर्मदास साहेब,",
+              "वचन वंश चूरामणि नाम साहेब,",
+              "पंथ श्री हुजूर सुदर्शन नाम साहेब,",
+              "पंथ श्री हुजूर कुलपति नाम साहेब,",
+              "पंथ श्री हुजूर प्रमोध गुरु बालापीर नाम साहेब,",
+              "पंथ श्री हुजूर केवल नाम साहेब,",
+              "पंथ श्री हुजूर अमोल नाम साहेब,",
+              "पंथ श्री हुजूर सुरत सनेही नाम साहेब,",
+              "पंथ श्री हुजूर हक्क नाम साहेब,",
+              "पंथ श्री हुजूर पाक नाम साहेब,",
+              "पंथ श्री हुजूर प्रगट नाम साहेब,",
+              "पंथ श्री हुजूर धीरज नाम साहेब,",
+              "पंथ श्री हुजूर उग्रनाम साहेब,",
+              "पंथ श्री हुजूर दया नाम साहेब,",
+              "पंथ श्री हुजूर गृन्धमुनि नाम साहेब,",
+              "पंथ श्री हुजूर प्रकाशमुनि नाम साहेब,",
+              "पंथ श्री हुजूर उदितमुनि नाम साहेब,",
+              "चार गुरु वंश ब्यालीस के चरण कमलों में गुरु महिमा प्रभात (प्रातः) पाठ की पायलगी बंदगी।",
+              "।। साहेब बंदगी साहेब ।। 🙏"
+            ],
+            "pb": [
+              "ਆਰੰਭ ਵੰਦਨਾ",
+              "🌹 ।। ਸਤਯਨਾਮ ।। 🌹",
+              "ਸਤਯਨਾਮ ਸਾਹੇਬ,",
+              "ਸਤ੍ਯਸੁਕ੍ਰਿਤ ਸਾਹੇਬ,",
+              "ਆਦਿ ਅਦਲੀ ਸਾਹੇਬ,",
+              "ਅਜਰ ਅਚਿੰਤ ਸਾਹੇਬ,",
+              "ਪੁਰੁਸ਼ ਮੁਨਿੰਦ੍ਰ ਸਾਹੇਬ,",
+              "ਕਰੁਣਾਮਯ ਸਾਹੇਬ,",
+              "ਕਬੀਰ ਸਾਹੇਬ,",
+              "ਸੁਰਤਿਯੋਗ ਸੰਤਾਯਨ ਸਾਹੇਬ,",
+              "ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ,",
+              "ਵਚਨ ਵੰਸ਼ ਚੂਰਾਮਣਿ ਨਾਮ ਸਾਹੇਬ,",
+              "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਸੁਦਰਸ਼ਨ ਨਾਮ ਸਾਹੇਬ,",
+              "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਕੁਲਪਤੀ ਨਾਮ ਸਾਹੇਬ,",
+              "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਪ੍ਰਮੋਧ ਗੁਰੂ ਬਾਲਾਪੀਰ ਨਾਮ ਸਾਹੇਬ,",
+              "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਕੇਵਲ ਨਾਮ ਸਾਹੇਬ,",
+              "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਅਮੋਲ ਨਾਮ ਸਾਹੇਬ,",
+              "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਸੁਰਤਿ ਸਨੇਹੀ ਨਾਮ ਸਾਹੇਬ,",
+              "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਹੱਕ ਨਾਮ ਸਾਹੇਬ,",
+              "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਪਾਕ ਨਾਮ ਸਾਹੇਬ,",
+              "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਪ੍ਰਗਟ ਨਾਮ ਸਾਹੇਬ,",
+              "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਧੀਰਜ ਨਾਮ ਸਾਹੇਬ,",
+              "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਉਗ੍ਰਨਾਮ ਸਾਹੇਬ,",
+              "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਦਇਆ ਨਾਮ ਸਾਹੇਬ,",
+              "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਗ੍ਰਿੰਧਮੁਨਿ ਨਾਮ ਸਾਹੇਬ,",
+              "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਪ੍ਰਕਾਸ਼ਮੁਨਿ ਨਾਮ ਸਾਹੇਬ,",
+              "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਉਦਿਤਮੁਨਿ ਨਾਮ ਸਾਹੇਬ,",
+              "ਚਾਰ ਗੁਰੂ ਵੰਸ਼ ਬ੍ਯਾਲੀਸ ਕੇ ਚਰਣ ਕਮਲੋਂ ਮੇਂ ਗੁਰੂ ਮਹਿਮਾ ਪ੍ਰਭਾਤ (ਪ੍ਰਾਤਹ) ਪਾਠ ਕੀ ਪਾਯਲਗੀ ਬੰਦਗੀ।",
+              "।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏"
+            ],
+            "en": [
+              "Aarambh Vandana",
+              "🌹 || Satyanaam || 🌹",
+              "Satyanaam Saheb,",
+              "Satyasukrit Saheb,",
+              "Aadi Adli Saheb,",
+              "Ajar Achint Saheb,",
+              "Purush Munindra Saheb,",
+              "Karunamay Saheb,",
+              "Kabir Saheb,",
+              "Suratiyog Santayan Saheb,",
+              "Dhani Dharmadas Saheb,",
+              "Vachan Vansh Churamani Naam Saheb,",
+              "Panth Shri Huzoor Sudarshan Naam Saheb,",
+              "Panth Shri Huzoor Kulpati Naam Saheb,",
+              "Panth Shri Huzoor Pramodh Guru Balapir Naam Saheb,",
+              "Panth Shri Huzoor Kewal Naam Saheb,",
+              "Panth Shri Huzoor Amol Naam Saheb,",
+              "Panth Shri Huzoor Surat Sanehi Naam Saheb,",
+              "Panth Shri Huzoor Hakk Naam Saheb,",
+              "Panth Shri Huzoor Pak Naam Saheb,",
+              "Panth Shri Huzoor Pragat Naam Saheb,",
+              "Panth Shri Huzoor Dheeraj Naam Saheb,",
+              "Panth Shri Huzoor Ugranaam Naam Saheb,",
+              "Panth Shri Huzoor Daya Naam Saheb,",
+              "Panth Shri Huzoor Grindhmuni Naam Saheb,",
+              "Panth Shri Huzoor Prakashmuni Naam Saheb,",
+              "Panth Shri Huzoor Uditmuni Naam Saheb,",
+              "Chaar guru vansh byaalees ke charan kamalon mein guru mahima prabhaat (praatah) paath kee paayalagee bandagee.",
+              "|| Saheb Bandagee Saheb || 🙏"
+            ]
+          },
+          "bhavarth": {
+            "hi": "इस पावन आरंभ वंदना में साधक प्रातःकालीन स्वाध्याय का शुभारंभ करते हुए सर्वप्रथम परम तत्व 'सत्यनाम साहेब', चारों युगों के आदि पुरुष स्वरूपों—सत्यसुकृत साहेब, आदि अदली साहेब, अजर अचिन्त साहेब, पुरुष मुनिन्द्र साहेब, करुणामय साहेब व सतगुरु कबीर साहेब—तथा धनी धर्मदास साहेब और प्रथम वंशाचार्य चूरामणि नाम साहेब से लेकर वर्तमान वंश परंपरा तक के समस्त पूज्य गुरु साहेबान के चरण-कमलों में साष्टांग पायलगी बंदगी अर्पित करता है।",
+            "pb": "ਇਸ ਪਾਵਨ ਆਰੰਭ ਵੰਦਨਾ ਵਿੱਚ ਸਾਧਕ ਸਵੇਰ ਦੇ ਪਾਠ ਦੀ ਸ਼ੁਰੂਆਤ ਕਰਦੇ ਹੋਏ ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਪਰਮ ਤੱਤ 'ਸਤਯਨਾਮ ਸਾਹੇਬ', ਚਾਰੇ ਯੁੱਗਾਂ ਦੇ ਆਦਿ ਪੁਰਖ ਸਰੂਪਾਂ—ਸਤ੍ਯਸੁਕ੍ਰਿਤ ਸਾਹੇਬ, ਆਦਿ ਅਦਲੀ ਸਾਹੇਬ, ਅਜਰ ਅਚਿੰਤ ਸਾਹੇਬ, ਪੁਰੁਸ਼ ਮੁਨਿੰਦ੍ਰ ਸਾਹੇਬ, ਕਰੁਣਾਮਯ ਸਾਹੇਬ ਤੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ—ਅਤੇ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਤੇ ਵਚਨ ਵੰਸ਼ ਦੇ ਸਮੂਹ ਪੂਜਨੀਕ ਗੁਰੂ ਸਾਹਿਬਾਨ ਦੇ ਚਰਨ-ਕਮਲਾਂ ਵਿੱਚ ਨਿਮਰਤਾ ਸਹਿਤ ਪਾਯਲਗੀ ਬੰਦਗੀ ਅਰਪਣ ਕਰਦਾ ਹੈ।",
+            "en": "In this sacred opening invocation, the seeker begins morning contemplation by offering humble prostrations (Payalagi Bandagi) first to the Eternal Truth 'Satyanaam Saheb' and the primal manifestations across the ages—Satyasukrit Saheb, Aadi Adli Saheb, Ajar Achint Saheb, Purush Munindra Saheb, Karunamay Saheb, and Satguru Kabir Saheb—followed by Dhani Dharmadas Saheb and the entire sacred lineage of Vansh Bayalis Masters from Vachan Vansh Churamani Naam Saheb onward."
+          }
+        }
+      ]
+    }
+  ]
+}
