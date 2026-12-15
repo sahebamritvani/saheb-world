@@ -42,6 +42,7 @@ import {
   subscribeToSacredMedia,
   publishAdminSacredMedia,
   deleteAdminSacredMedia,
+  isObsoleteSacredMediaItem,
 } from '../services/sacredMediaService';
 import { getRawCloudinaryUrl, optimizeCloudinaryImageUrl } from '../utils/cloudinaryOptimizer';
 import { speechReciter } from '../services/audioDhun';
@@ -148,6 +149,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
 
   // Admin-Published Sacred Darshan Gallery Images
   const [galleryImages, setGalleryImages] = useState<SacredMediaItem[]>([]);
+  const [brokenGalleryIds, setBrokenGalleryIds] = useState<Record<string, boolean>>({});
   const [isUploadingGallery, setIsUploadingGallery] = useState<boolean>(false);
 
   useEffect(() => {
@@ -226,7 +228,9 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
     });
     const unsubscribeMedia = subscribeToSacredMedia((items) => {
       if (!disposed) {
-        setGalleryImages(items.filter((it) => it.mediaType === 'image'));
+        setGalleryImages(
+          items.filter((it) => it.mediaType === 'image' && !isObsoleteSacredMediaItem(it))
+        );
       }
     });
     return () => {
@@ -1813,9 +1817,11 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
             )}
           </div>
 
-          {galleryImages.length > 0 && (
+          {galleryImages.filter((it) => !brokenGalleryIds[it.id]).length > 0 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-              {galleryImages.map((imgItem) => (
+              {galleryImages
+                .filter((it) => !brokenGalleryIds[it.id])
+                .map((imgItem) => (
                 <div
                   key={imgItem.id}
                   style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
@@ -1833,6 +1839,8 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                         if (rawUrl && !imgEl.dataset.rawFallbackApplied && imgEl.src !== rawUrl) {
                           imgEl.dataset.rawFallbackApplied = '1';
                           imgEl.src = rawUrl;
+                        } else {
+                          setBrokenGalleryIds((prev) => ({ ...prev, [imgItem.id]: true }));
                         }
                       }}
                       className="w-full h-full object-contain"

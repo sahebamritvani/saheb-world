@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, ShieldCheck, KeyRound, LogOut, Database, Sliders, Cloud, CheckCircle2, RotateCcw } from 'lucide-react';
+import { X, ShieldCheck, KeyRound, LogOut, Database, Cloud, CheckCircle2, RotateCcw } from 'lucide-react';
 import { useAppTheme } from '../theme/ThemeContext';
 import { Language } from '../types';
 import {
@@ -29,7 +29,6 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
   isOpen,
   onClose,
   language,
-  onOpenSettings,
 }) => {
   const { theme, isDarkMode } = useAppTheme();
   const [isAdmin, setIsAdmin] = useState<boolean>(() => isAdminAuthenticated());
@@ -380,31 +379,6 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                 </button>
               )}
 
-              {onOpenSettings && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    onOpenSettings();
-                  }}
-                  style={{
-                    backgroundColor: theme.stepActiveBg,
-                    borderColor: theme.accentGold,
-                    color: theme.sacredMaroon,
-                  }}
-                  className="w-full min-h-[44px] py-2.5 px-4 rounded-xl border text-xs sm:text-sm font-bold font-serif transition cursor-pointer flex items-center justify-center gap-2 hover:brightness-95"
-                >
-                  <Sliders className="w-4 h-4 shrink-0" />
-                  <span>
-                    {language === 'pb'
-                      ? 'ਸੈਟਿੰਗਜ਼ ਮੀਡੀਆ ਸਟੂਡੀਓ ਖੋਲ੍ਹੋ'
-                      : language === 'en'
-                      ? 'Open Settings Media Studio'
-                      : 'सेटिंग्स मीडिया स्टूडियो खोलें'}
-                  </span>
-                </button>
-              )}
-
               <button
                 type="button"
                 onClick={() => {
@@ -412,19 +386,19 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                   window.dispatchEvent(new CustomEvent(OPEN_ADMIN_INJECTOR_EVENT));
                 }}
                 style={{
-                  backgroundColor: theme.bgSecondary,
-                  borderColor: theme.cardBorder,
-                  color: theme.textPrimary,
+                  backgroundColor: theme.stepActiveBg,
+                  borderColor: theme.accentGold,
+                  color: theme.sacredMaroon,
                 }}
                 className="w-full min-h-[44px] py-2.5 px-4 rounded-xl border text-xs sm:text-sm font-bold font-serif transition cursor-pointer flex items-center justify-center gap-2 hover:brightness-95"
               >
                 <Database className="w-4 h-4 text-amber-600 shrink-0" />
                 <span>
                   {language === 'pb'
-                    ? 'ਡੇਟਾ ਲੇਅਰ ਇੰਜੈਕਟਰ ਖੋਲ੍ਹੋ'
+                    ? 'ਪ੍ਰਸ਼ਾਸਕ ਟੂਲ (Authorized Admin Panel) ਖੋਲ੍ਹੋ'
                     : language === 'en'
-                    ? 'Open Data Layer Injector'
-                    : 'प्रशासक डेटा लेयर इंजेक्टर खोलें'}
+                    ? 'Open Admin Tools & Panel'
+                    : 'प्रशासक टूल (Authorized Admin Panel) खोलें'}
                 </span>
               </button>
 

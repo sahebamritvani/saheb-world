@@ -402,8 +402,8 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
         try {
           new Notification(title, {
             body,
-            icon: '/favicon.ico',
-            badge: '/favicon.ico',
+            icon: '/saheb_world_logo_main.jpg',
+            badge: '/saheb_world_logo_main.jpg',
           });
         } catch {}
       }
@@ -587,7 +587,7 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
 
     if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
       try {
-        new Notification(title, { body, icon: '/favicon.ico' });
+        new Notification(title, { body, icon: '/saheb_world_logo_main.jpg' });
       } catch {}
     }
 

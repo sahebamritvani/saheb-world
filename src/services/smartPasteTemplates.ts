@@ -760,7 +760,7 @@ Pure English essence...
           ? 'https://res.cloudinary.com/your-cloud/video/upload/v1/satsang.mp4'
           : mType === 'audio'
           ? 'https://res.cloudinary.com/your-cloud/video/upload/v1/bhajan.mp3'
-          : 'https://res.cloudinary.com/h2q54ogt/image/upload/v1796797455/Satguru_ji_01.jpg';
+          : 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797260108/Charoyug_01.jpg';
       const tagSample =
         slotNumber === 32
           ? 'satsang, video'

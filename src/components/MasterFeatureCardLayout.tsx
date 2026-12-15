@@ -113,6 +113,7 @@ const VIEW_SLOT_FALLBACKS: Partial<Record<AppView, number>> = {
   'dhun': 23,
   'mantra-tracker': 24,
   'meditation-timer': 25,
+  'growth-dashboard': 27,
   'swadhyay': 33,
   'quiz': 33,
   'ulatvasi-quiz': 34,
@@ -199,8 +200,32 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
       >
         {/* Row 1: Top Utility Bar (Back button + Offline Badge on Left | Lang Toggle + Font + Settings on Right) */}
         <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 border-b border-amber-500/20 pb-2 w-full min-w-0">
-          {/* Left: Back button + Offline Badge */}
-          <div className="flex items-center gap-1 sm:gap-2 min-w-0 shrink-0">
+          {/* Left: Official App Icon + Back button + Offline Badge */}
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                sacredHaptics.lightTap();
+                onBack();
+              }}
+              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border border-amber-500/60 bg-[#FFFDF8] shrink-0 shadow-2xs hover:scale-105 transition cursor-pointer"
+              title="Saheb World"
+              aria-label="Saheb World Home"
+            >
+              <img
+                src="/saheb_world_logo_main.jpg"
+                onError={(e) => {
+                  const imgEl = e.currentTarget;
+                  if (!imgEl.dataset.cdnFallback) {
+                    imgEl.dataset.cdnFallback = '1';
+                    imgEl.src = 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797096804/saheb_world_logo_main.jpg';
+                  }
+                }}
+                alt="Saheb World"
+                className="w-full h-full object-cover scale-[1.03]"
+              />
+            </button>
+
             <button
               type="button"
               id="master-back-btn"
@@ -348,9 +373,9 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
             aria-hidden="true"
           >
             <img 
-              src="/Saheb_World_icon.jpg" 
+              src="/saheb_world_logo_main.jpg" 
               alt="" 
-              className="w-72 h-72 sm:w-96 sm:h-96 md:w-[480px] md:h-[480px] rounded-full object-contain filter contrast-125" 
+              className="w-72 h-72 sm:w-96 sm:h-96 md:w-[480px] md:h-[480px] rounded-full object-cover filter contrast-125" 
             />
           </div>
 

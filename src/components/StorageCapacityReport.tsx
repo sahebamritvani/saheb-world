@@ -260,10 +260,18 @@ export const StorageCapacityReport: React.FC<StorageCapacityReportProps> = ({
 
       {/* Confirmation Double Modal */}
       {showConfirmModal && (
-        <div className="saheb-modal-backdrop z-[150] bg-black/75 backdrop-blur-xs animate-fadeIn">
+        <div 
+          onClick={() => {
+            sacredHaptics.lightTap();
+            setShowConfirmModal(false);
+            setResetCategory(null);
+          }}
+          className="saheb-modal-backdrop z-[150] bg-black/75 backdrop-blur-xs animate-fadeIn cursor-pointer"
+        >
           <div 
+            onClick={(e) => e.stopPropagation()}
             style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
-            className="saheb-modal-dialog relative border-2 shadow-2xl animate-scaleUp text-center"
+            className="saheb-modal-dialog relative border-2 shadow-2xl animate-scaleUp text-center cursor-default"
           >
             <div className="saheb-modal-body space-y-4">
               <div className="w-12 h-10 rounded-xl bg-red-500/10 text-red-600 border border-red-500/20 flex items-center justify-center mx-auto">

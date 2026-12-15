@@ -402,14 +402,33 @@ export const SpiritualGrowthDashboard: React.FC<SpiritualGrowthDashboardProps> =
       {/* Top Sub-Banner Title */}
       <div 
         style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.cardBorder }}
-        className="border py-2.5 px-4 rounded-2xl flex items-center justify-center shadow-xs select-none"
+        className="border py-2.5 px-4 rounded-2xl flex items-center justify-between shadow-xs select-none gap-2"
       >
-        <div className="flex items-center gap-2">
-          <TrendingUp className="w-5 h-5 text-amber-600" />
-          <span className="text-xs sm:text-sm font-black uppercase tracking-wider font-serif" style={{ color: theme.sacredMaroon }}>
+        <div className="flex items-center gap-2 min-w-0">
+          <TrendingUp className="w-5 h-5 text-amber-600 shrink-0" />
+          <span className="text-xs sm:text-sm font-black uppercase tracking-wider font-serif truncate" style={{ color: theme.sacredMaroon }}>
             {language === 'hi' ? 'आध्यात्मिक स्वाध्याय एवं साधना डैशबोर्ड' : language === 'pb' ? 'ਸਾਧਨਾ ਪ੍ਰਗਤੀ ਡੈਸ਼ਬੋਰਡ' : 'Spiritual Growth Dashboard'}
           </span>
         </div>
+        {onClose && (
+          <button
+            type="button"
+            onClick={() => {
+              sacredHaptics.lightTap();
+              onClose();
+            }}
+            style={{
+              backgroundColor: theme.bgSecondary,
+              borderColor: theme.cardBorder,
+              color: theme.sacredMaroon,
+            }}
+            className="px-3 py-1 rounded-xl border font-serif font-black text-xs flex items-center gap-1 cursor-pointer shadow-xs hover:opacity-90 active:scale-95 transition shrink-0"
+            title={language === 'pb' ? 'ਵਾਪਸ' : language === 'en' ? 'Back' : 'वापस जाएँ'}
+          >
+            <ArrowLeft className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+            <span>{language === 'pb' ? 'ਵਾਪਸ' : language === 'en' ? 'Back' : 'वापस जाएँ'}</span>
+          </button>
+        )}
       </div>
 
       {/* Toast Notification */}

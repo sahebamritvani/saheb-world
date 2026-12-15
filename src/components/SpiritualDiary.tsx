@@ -1,9 +1,8 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { 
   Bookmark, 
   Trash2, 
   Plus, 
-  Download, 
   Calendar, 
   Sparkles, 
   Check, 
@@ -29,7 +28,7 @@ import {
   Award,
   Sun,
   Flower2,
-  Upload,
+  Printer,
   BookOpen,
   Volume2,
   VolumeX,
@@ -596,7 +595,7 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
       id: 'gratitude-' + Date.now(),
       date: new Date().toISOString(),
       items: [item1, item2, item3],
-      tags: ['शुकराना', 'कृपा', 'आनंद']
+      tags: ['कृतज्ञता', 'कृपा', 'आनंद']
     };
 
     setGratitudeLogs([newLog, ...gratitudeLogs]);
@@ -605,8 +604,8 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
     const newDiaryFromGratitude: DiaryEntry = {
       id: 'diary-grat-' + Date.now(),
       date: new Date().toISOString(),
-      notes: `[🌸 त्रिविध शुकराना]\n1. ${item1}\n2. ${item2}\n3. ${item3}`,
-      categoryTag: language === 'hi' ? 'कृतज्ञता' : language === 'pb' ? 'ਸ਼ੁਕਰਾਨਾ' : 'Gratitude',
+      notes: `[🌸 ${language === 'pb' ? 'ਤ੍ਰਿਵਿਧ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ)' : language === 'en' ? 'Threefold Gratitude' : 'त्रिविध कृतज्ञता (आभार)'}]\n1. ${item1}\n2. ${item2}\n3. ${item3}`,
+      categoryTag: language === 'hi' ? 'कृतज्ञता (आभार)' : language === 'pb' ? 'ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ)' : 'Gratitude',
       mood: 'blissful',
       gratitude3: [item1, item2, item3],
     };
@@ -620,12 +619,12 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
     // Trigger Flower Bloom Animation & Haptics!
     sacredHaptics.petalShower();
     setBloomModalInfo({
-      title: language === 'pb' ? 'ਸ਼ੁਕਰਾਨਾ ਪ੍ਰਵਾਨ ਹੋਇਆ • ਪਾਵਨ ਅਸੀਸ' : language === 'en' ? 'Gratitude Blossom • Divine Blessing' : 'त्रिविध कृतज्ञता समर्पण • पावन आशीष',
+      title: language === 'pb' ? 'ਤ੍ਰਿਵਿਧ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ) • ਪਾਵਨ ਅਸੀਸ' : language === 'en' ? 'Threefold Gratitude • Divine Blessing' : 'त्रिविध कृतज्ञता (आभार) • पावन आशीष',
       message: language === 'pb'
-        ? 'ਤੁਹਾਡਾ ਸ਼ੁਕਰਾਨਾ ਸਤਿਗੁਰੂ ਚਰਨਾਂ ਵਿੱਚ ਸਮਰਪਿਤ ਹੋਇਆ। ਧੰਨਵਾਦੀ ਹਿਰਦੇ ਵਿੱਚ ਹਮੇਸ਼ਾ ਸੁੱਖ ਤੇ ਸ਼ਾਂਤੀ ਖਿੜਦੀ ਹੈ।'
+        ? 'ਤੁਹਾਡੀ ਤ੍ਰਿਵਿਧ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ) ਸਤਿਗੁਰੂ ਚਰਨਾਂ ਵਿੱਚ ਸਮਰਪਿਤ ਹੋਈ। ਧੰਨਵਾਦੀ ਹਿਰਦੇ ਵਿੱਚ ਹਮੇਸ਼ਾ ਸੁੱਖ ਤੇ ਸ਼ਾਂਤੀ ਖਿੜਦੀ ਹੈ।'
         : language === 'en'
         ? 'Your three offerings of gratitude have blossomed. In a thankful heart, divine peace ever abides.'
-        : 'आपका त्रिविध शुकराना सतगुरु चरणों में समर्पित हुआ। कृतज्ञ हृदय में ही परमात्मा व अमर शांति का नित्य वास होता है।'
+        : 'आपकी त्रिविध कृतज्ञता (आभार) सतगुरु चरणों में समर्पित हुई। कृतज्ञ हृदय में ही परमात्मा व अमर शांति का नित्य वास होता है।'
     });
     setShowBloomModal(true);
   };
@@ -672,7 +671,7 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
   const handleCopyGratitudeLog = async (log: GratitudeLogEntry) => {
     sacredHaptics.lightTap();
     const formatted = `।। ${SACRED_BRANDING.header[language]} ।।\n` +
-      `🌸 ${language === 'pb' ? 'ਤ੍ਰੈ-ਵਿਧ ਸ਼ੁਕਰਾਨਾ' : language === 'en' ? '3-Point Gratitude Log' : 'त्रिविध कृतज्ञता दैनिकी'}\n` +
+      `🌸 ${language === 'pb' ? 'ਤ੍ਰਿਵਿਧ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ)' : language === 'en' ? 'Threefold Gratitude Log' : 'त्रिविध कृतज्ञता (आभार)'}\n` +
       `📅 ${new Date(log.date).toLocaleDateString()}\n\n` +
       `1️⃣ सतगुरु कृपा: ${log.items[0]}\n` +
       `2️⃣ श्वास व जीवन: ${log.items[1]}\n` +
@@ -727,7 +726,7 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
   const handleShareGratitudeLog = async (log: GratitudeLogEntry) => {
     sacredHaptics.lightTap();
     const formatted = `।। ${SACRED_BRANDING.header[language]} ।।\n` +
-      `🌸 ${language === 'pb' ? 'ਤ੍ਰੈ-ਵਿਧ ਸ਼ੁਕਰਾਨਾ' : language === 'en' ? '3-Point Gratitude Log' : 'त्रिविध कृतज्ञता दैनिकी'}\n` +
+      `🌸 ${language === 'pb' ? 'ਤ੍ਰਿਵਿਧ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ)' : language === 'en' ? 'Threefold Gratitude Log' : 'त्रिविध कृतज्ञता (आभार)'}\n` +
       `📅 ${new Date(log.date).toLocaleDateString()}\n\n` +
       `1️⃣ सतगुरु कृपा: ${log.items[0]}\n` +
       `2️⃣ श्वास व जीवन: ${log.items[1]}\n` +
@@ -737,7 +736,7 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
     if (navigator.share) {
       try {
         await navigator.share({
-          title: language === 'pb' ? 'ਸ਼ੁਕਰਾਨਾ ਪ੍ਰਵਿਸ਼ਟੀ' : language === 'en' ? 'Gratitude Log' : 'कृतज्ञता प्रविष्टि',
+          title: language === 'pb' ? 'ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ) ਪ੍ਰਵਿਸ਼ਟੀ' : language === 'en' ? 'Gratitude Log' : 'कृतज्ञता (आभार) प्रविष्टि',
           text: formatted,
         });
         sacredHaptics.successVibration();
@@ -748,9 +747,9 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
     try {
       await navigator.clipboard.writeText(formatted);
       showToast(
-        language === 'pb' ? '✓ ਸ਼ੁਕਰਾਨਾ ਕਲਿੱਪਬੋਰਡ ਵਿੱਚ ਕਾਪੀ ਹੋ ਗਿਆ!' :
+        language === 'pb' ? '✓ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ) ਕਲਿੱਪਬੋਰਡ ਵਿੱਚ ਕਾਪੀ ਹੋ ਗਈ!' :
         language === 'en' ? '✓ Gratitude copied for sharing!' :
-        '✓ कृतज्ञता शेयर करने के लिए क्लिपबोर्ड पर कॉपी हो गया!',
+        '✓ कृतज्ञता (आभार) शेयर करने के लिए क्लिपबोर्ड पर कॉपी हो गई!',
         'success'
       );
     } catch {}
@@ -881,68 +880,18 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
     );
   };
 
-  const handleExportJson = () => {
+  const handlePrintDiary = () => {
     sacredHaptics.lightTap();
-    const payload = {
-      entries,
-      gratitudeLogs,
-      exportedAt: new Date().toISOString(),
-      streakDays,
-    };
-    const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(payload, null, 2));
-    const a = document.createElement('a');
-    a.href = dataStr;
-    a.download = `SahebWorld_Journal_Data_${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-
-    showToast(
-      language === 'pb' ? '✓ JSON ਡਾਟਾ ਬੈਕਅੱਪ ਡਾਊਨਲੋਡ ਹੋ ਗਿਆ!' : language === 'en' ? '✓ JSON Data Backup Exported!' : '✓ JSON डेटा बैकअप डाउनलोड हो गया!',
-      'success'
-    );
-  };
-
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
-  const handleImportJson = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      try {
-        const json = JSON.parse(event.target?.result as string);
-        if (json.entries && Array.isArray(json.entries)) {
-          setEntries(json.entries);
-          localStorage.setItem('sahebworld_diary_entries', JSON.stringify(json.entries));
-        }
-        if (json.gratitudeLogs && Array.isArray(json.gratitudeLogs)) {
-          setGratitudeLogs(json.gratitudeLogs);
-          localStorage.setItem('sahebworld_gratitude_logs', JSON.stringify(json.gratitudeLogs));
-        }
-        sacredHaptics.successVibration();
-        showToast(
-          language === 'pb' ? '✓ ਜਰਨਲ ਡਾਟਾ ਸਫਲਤਾਪੂਰਵਕ ਇੰਪੋਰਟ ਹੋ ਗਿਆ!' :
-          language === 'en' ? '✓ Journal backup successfully imported!' :
-          '✓ जर्नल बैकअप सफलतापूर्वक इम्पोर्ट हो गया!',
-          'success'
-        );
-      } catch (err) {
-        showToast(
-          language === 'pb' ? 'ਅਵੈਧ JSON ਫਾਈਲ ਫਾਰਮੈਟ' :
-          language === 'en' ? 'Invalid JSON file format' :
-          'अमान्य JSON फ़ाइल प्रारूप',
-          'info'
-        );
-      }
-    };
-    reader.readAsText(file);
-    if (fileInputRef.current) fileInputRef.current.value = '';
+    if (typeof window !== 'undefined' && typeof window.print === 'function') {
+      window.print();
+    }
   };
 
   const exactTop = SACRED_BRANDING.header[language];
   const exactBottom = SACRED_BRANDING.footer[language];
 
   return (
-    <div className="space-y-6 animate-fadeIn pb-12">
+    <div className="space-y-6 animate-fadeIn pb-28">
       {/* Main Journal & Gratitude Container */}
       <div
         id="spiritual-diary-container"
@@ -966,84 +915,67 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
               </span>
             </div>
             <h3 style={{ color: theme.sacredMaroon }} className="text-2xl sm:text-3xl font-black font-serif tracking-tight">
-              {language === 'pb' ? 'ਆਤਮਿਕ ਜਰਨਲ ਤੇ ਸ਼ੁਕਰਾਨਾ' : language === 'en' ? 'Spiritual Journal & Gratitude Log' : 'आध्यात्मिक साधना जर्नल एवं कृतज्ञता'}
+              {language === 'pb' ? 'ਆਤਮਿਕ ਜਰਨਲ ਤੇ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ)' : language === 'en' ? 'Spiritual Journal & Gratitude' : 'आध्यात्मिक साधना जर्नल एवं कृतज्ञता (आभार)'}
             </h3>
             <p className="text-xs sm:text-sm font-serif opacity-80" style={{ color: theme.textSecondary }}>
               {language === 'pb'
-                ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀਆਂ ਸਾਖੀਆਂ ਦੇ ਆਧਾਰ ਤੇ ਰੋਜ਼ਾਨਾ ਆਤਮ-ਮੰਥਨ, ੩-ਵਾਰ ਸ਼ੁਕਰਾਨਾ ਤੇ ਸੰਕਲਪ ਦਰਜ ਕਰੋ।'
+                ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀਆਂ ਸਾਖੀਆਂ ਦੇ ਆਧਾਰ ਤੇ ਰੋਜ਼ਾਨਾ ਆਤਮ-ਮੰਥਨ, ਤ੍ਰਿਵਿਧ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ) ਤੇ ਸੰਕਲਪ ਦਰਜ ਕਰੋ।'
                 : language === 'en'
-                ? 'Record daily self-contemplation, 3-point gratitude log with blooming flowers, and sadhana resolutions.'
-                : 'सतगुरु कबीर साहेब की साखियों पर आधारित नित्य आत्म-मंथन, त्रिविध कृतज्ञता दैनिकी व साधना संकल्प दर्ज करें।'}
+                ? 'Record daily self-contemplation, threefold gratitude with blooming flowers, and sadhana resolutions.'
+                : 'सतगुरु कबीर साहेब की साखियों पर आधारित नित्य आत्म-मंथन, त्रिविध कृतज्ञता (आभार) व साधना संकल्प दर्ज करें।'}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 print:hidden">
             <button
               id="export-diary-btn"
+              type="button"
               onClick={handleExportDiary}
-              title={language === 'pb' ? 'ਡਾਇਰੀ ਸਾਂਭੋ (Download Notes)' : language === 'en' ? 'Save Diary (Download Notes)' : 'डायरी सहेजें (Download Notes)'}
+              title={language === 'pb' ? 'ਡਾਇਰੀ ਸਾਂਭੋ (Save Notes)' : language === 'en' ? 'Save Notes' : 'डायरी सहेजें (Save Notes)'}
               style={{
                 backgroundColor: theme.bgSecondary,
                 borderColor: theme.cardBorder,
                 color: theme.textPrimary,
               }}
-              className="px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition hover:opacity-90 cursor-pointer shadow-2xs"
+              className="px-3.5 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition hover:opacity-90 cursor-pointer shadow-2xs"
             >
               <span>
                 {language === 'pb'
-                  ? '📥 ਡਾਇਰੀ ਸਾਂਭੋ (Download Notes)'
+                  ? '📥 ਡਾਇਰੀ ਸਾਂਭੋ (Save Notes)'
                   : language === 'en'
-                  ? '📥 Save Diary (Download Notes)'
-                  : '📥 डायरी सहेजें (Download Notes)'}
+                  ? '📥 Save Notes'
+                  : '📥 डायरी सहेजें (Save Notes)'}
               </span>
             </button>
 
             <button
-              id="export-json-btn"
-              onClick={handleExportJson}
-              title="Export as JSON Data File"
+              id="print-diary-pdf-btn"
+              type="button"
+              onClick={handlePrintDiary}
+              title={language === 'pb' ? 'ਪ੍ਰਿੰਟ / ਪੀਡੀਐਫ (Print / Save PDF)' : language === 'en' ? 'Print / Save PDF' : 'प्रिंट / पीडीएफ (Print / Save PDF)'}
               style={{
                 backgroundColor: theme.bgSecondary,
                 borderColor: theme.accentGold,
                 color: theme.sacredMaroon,
               }}
-              className="px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition hover:opacity-90 cursor-pointer shadow-2xs"
+              className="px-3.5 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition hover:opacity-90 cursor-pointer shadow-2xs"
             >
-              <FileText className="w-4 h-4 text-amber-600" />
-              <span>JSON</span>
-            </button>
-
-            <input 
-              type="file" 
-              ref={fileInputRef} 
-              accept=".json" 
-              onChange={handleImportJson} 
-              className="hidden" 
-            />
-            <button
-              id="import-json-btn"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                fileInputRef.current?.click();
-              }}
-              title="Import JSON Backup File"
-              style={{
-                backgroundColor: theme.bgSecondary,
-                borderColor: theme.accentGold,
-                color: theme.sacredMaroon,
-              }}
-              className="px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition hover:opacity-90 cursor-pointer shadow-2xs"
-            >
-              <Upload className="w-4 h-4 text-amber-600" />
-              <span>{language === 'pb' ? 'ਇੰਪੋਰਟ' : language === 'en' ? 'Import' : 'इम्पोर्ट'}</span>
+              <Printer className="w-4 h-4 text-amber-600 shrink-0" />
+              <span>
+                {language === 'pb'
+                  ? 'ਪ੍ਰਿੰਟ / ਪੀਡੀਐਫ (Print / Save PDF)'
+                  : language === 'en'
+                  ? 'Print / Save PDF'
+                  : 'प्रिंट / पीडीएफ (Print / Save PDF)'}
+              </span>
             </button>
           </div>
         </div>
 
-        {/* Section Navigation Switcher: [📝 आत्म-चिंतन] vs [🌸 त्रिविध कृतज्ञता] vs [✨ सिद्धांत विचार] */}
+        {/* Section Navigation Switcher: [📝 आत्म-चिंतन] vs [🌸 त्रिविध कृतज्ञता (आभार)] vs [✨ सिद्धांत विचार] */}
         <div 
           style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.cardBorder }}
-          className="p-1.5 rounded-2xl border flex items-center gap-1.5 max-w-xl shadow-xs flex-wrap sm:flex-nowrap backdrop-blur-md"
+          className="p-1.5 rounded-2xl border flex items-center gap-1.5 max-w-2xl shadow-xs flex-wrap sm:flex-nowrap backdrop-blur-md print:hidden"
         >
           <button
             type="button"
@@ -1074,7 +1006,7 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
             className="flex-1 py-2 px-2.5 rounded-xl text-xs font-bold font-serif flex items-center justify-center gap-1.5 transition cursor-pointer shadow-2xs relative whitespace-nowrap"
           >
             <Flower2 className="w-3.5 h-3.5 text-pink-300 animate-pulse shrink-0" />
-            <span>{language === 'pb' ? '੩-ਸ਼ੁਕਰਾਨਾ' : language === 'en' ? 'Gratitude' : 'त्रिविध शुकराना'}</span>
+            <span>{language === 'pb' ? 'ਤ੍ਰਿਵਿਧ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ)' : language === 'en' ? 'Threefold Gratitude' : 'त्रिविध कृतज्ञता (आभार)'}</span>
           </button>
 
           <button
@@ -1117,14 +1049,14 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
                   </div>
                   <div>
                     <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-lg sm:text-xl">
-                      {language === 'pb' ? 'ਅੱਜ ਦੀਆਂ ਤਿੰਨ ਸ਼ੁਕਰਾਨਾ ਦਾਤਾਂ (3 Things You Are Thankful For)' : language === 'en' ? 'Daily 3-Point Gratitude Log' : 'आज की तीन कृतज्ञता भेंटें (३ शुकराना)'}
+                      {language === 'pb' ? 'ਅੱਜ ਦੀ ਤ੍ਰਿਵਿਧ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ)' : language === 'en' ? 'Daily Threefold Gratitude' : 'आज की त्रिविध कृतज्ञता (आभार)'}
                     </h4>
                     <p className="text-xs font-serif opacity-80" style={{ color: theme.textSecondary }}>
                       {language === 'pb'
-                        ? 'ਸਤਿਗੁਰੂ, ਸਵਾਸ-ਸਿਹਤ ਤੇ ਅੱਜ ਦੇ ਮੰਗਲ ਅਨੁਭਵ ਲਈ ੩ ਸ਼ੁਕਰਾਨੇ ਲਿਖੋ ਅਤੇ ਖਿੜਦੇ ਫੁੱਲ ਦੀ ਅਸੀਸ ਪ੍ਰਾਪਤ ਕਰੋ।'
+                        ? 'ਸਤਿਗੁਰੂ ਕ੍ਰਿਪਾ, ਸਵਾਸ-ਸਿਹਤ ਤੇ ਅੱਜ ਦੇ ਮੰਗਲ ਅਨੁਭਵ ਲਈ ੩ ਆਭਾਰ ਬਿੰਦੂ ਲਿਖੋ ਅਤੇ ਖਿੜਦੇ ਫੁੱਲ ਦੀ ਅਸੀਸ ਪ੍ਰਾਪਤ ਕਰੋ।'
                         : language === 'en'
                         ? 'List 3 things you are deeply thankful for today and celebrate with an animated blooming flower.'
-                        : 'सतगुरु कृपा, श्वास व जीवन के लिए ३ कृतज्ञता बिंदु लिखें और खिलते पुष्प की पावन आशीष पाएं।'}
+                        : 'सतगुरु कृपा, श्वास व जीवन के लिए ३ कृतज्ञता (आभार) बिंदु लिखें और खिलते पुष्प की पावन आशीष पाएं।'}
                     </p>
                   </div>
                 </div>
@@ -1136,7 +1068,7 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
                     backgroundColor: theme.buttonPrimaryBg,
                     color: theme.buttonPrimaryText,
                   }}
-                  className="px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md hover:scale-105 active:scale-95 transition cursor-pointer self-start sm:self-center shrink-0"
+                  className="px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md hover:scale-105 active:scale-95 transition cursor-pointer self-start sm:self-center shrink-0 print:hidden"
                 >
                   {isAddingGratitude ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                   <span>
@@ -1147,10 +1079,10 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
                         ? 'Collapse'
                         : 'समेटें'
                       : language === 'pb'
-                      ? '੩ ਸ਼ੁਕਰਾਨੇ ਦਰਜ ਕਰੋ'
+                      ? '੩ ਆਭਾਰ ਬਿੰਦੂ ਦਰਜ ਕਰੋ'
                       : language === 'en'
                       ? 'Log 3 Gratitudes'
-                      : '३ शुकराने दर्ज करें'}
+                      : '३ कृतज्ञता बिंदु दर्ज करें'}
                   </span>
                 </button>
               </div>
@@ -1323,7 +1255,7 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
                       className="px-6 py-2.5 rounded-xl text-xs font-bold shadow-md transition hover:scale-105 active:scale-95 cursor-pointer flex items-center gap-2"
                     >
                       <Flower2 className="w-4 h-4 text-pink-300 animate-pulse" />
-                      <span>{language === 'pb' ? '🌸 ਸ਼ੁਕਰਾਨਾ ਸਮਰਪਿਤ ਕਰੋ (Flower Bloom)' : language === 'en' ? '🌸 Log 3 Gratitudes (Bloom Flower)' : '🌸 त्रिविध शुकराना समर्पित करें (पुष्प प्रफुल्लित)'}</span>
+                      <span>{language === 'pb' ? '🌸 ਤ੍ਰਿਵਿਧ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ) ਸਮਰਪਿਤ ਕਰੋ' : language === 'en' ? '🌸 Log Threefold Gratitude (Bloom Flower)' : '🌸 त्रिविध कृतज्ञता (आभार) समर्पित करें'}</span>
                     </button>
                   </div>
                 </div>
@@ -1334,7 +1266,7 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
             <div className="space-y-4">
               <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-base flex items-center gap-2">
                 <Flower2 className="w-4 h-4 text-pink-500" />
-                <span>{language === 'pb' ? 'ਸ਼ੁਕਰਾਨਾ ਇਤਿਹਾਸ' : language === 'en' ? 'Gratitude Reflections History' : 'पावन कृतज्ञता इतिहास'}</span>
+                <span>{language === 'pb' ? 'ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ) ਇਤਿਹਾਸ' : language === 'en' ? 'Gratitude Reflections History' : 'पावन कृतज्ञता (आभार) इतिहास'}</span>
                 <span className="text-xs font-mono font-bold text-amber-600">({filteredGratitudeLogs.length})</span>
               </h4>
 
@@ -1343,10 +1275,10 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
                   <Flower2 className="w-8 h-8 mx-auto opacity-40 text-pink-500" />
                   <p style={{ color: theme.textSecondary }} className="text-xs font-serif">
                     {language === 'pb'
-                      ? 'ਅਜੇ ਕੋਈ ਸ਼ੁਕਰਾਨਾ ਦਰਜ ਨਹੀਂ ਹੈ। ਉੱਪਰ ਕਲਿੱਕ ਕਰਕੇ ਅੱਜ ਦੇ ੩ ਸ਼ੁਕਰਾਨੇ ਦਰਜ ਕਰੋ।'
+                      ? 'ਅਜੇ ਕੋਈ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ) ਦਰਜ ਨਹੀਂ ਹੈ। ਉੱਪਰ ਕਲਿੱਕ ਕਰਕੇ ਅੱਜ ਦੇ ੩ ਆਭਾਰ ਬਿੰਦੂ ਦਰਜ ਕਰੋ।'
                       : language === 'en'
                       ? 'No gratitude logs yet. Click above to log your 3 daily gratitudes.'
-                      : 'अभी कोई कृतज्ञता प्रविष्टि नहीं है। ऊपर क्लिक करके आज के ३ शुकराने दर्ज करें।'}
+                      : 'अभी कोई कृतज्ञता प्रविष्टि नहीं है। ऊपर क्लिक करके आज के ३ आभार बिंदु दर्ज करें।'}
                   </p>
                 </div>
               ) : (
@@ -1364,7 +1296,7 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
                         <div className="flex items-center justify-between text-xs">
                           <span className="px-2.5 py-0.5 rounded-full font-black text-[10px] uppercase tracking-wider bg-rose-500/15 text-rose-800 dark:text-rose-300 border border-rose-500/30 flex items-center gap-1">
                             <Flower2 className="w-3 h-3 text-rose-600" />
-                            <span>{language === 'pb' ? '੩ ਸ਼ੁਕਰਾਨੇ' : language === 'en' ? '3 Gratitudes' : 'त्रिविध शुकराना'}</span>
+                            <span>{language === 'pb' ? 'ਤ੍ਰਿਵਿਧ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ)' : language === 'en' ? 'Threefold Gratitude' : 'त्रिविध कृतज्ञता (आभार)'}</span>
                           </span>
 
                           <span style={{ color: theme.textMuted }} className="font-mono text-[10px] flex items-center gap-1">
@@ -1451,11 +1383,11 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
           <div className="space-y-6 animate-fadeIn">
             {/* Action Bar */}
             <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
-              <span style={{ color: theme.sacredMaroon }} className="text-xs sm:text-sm font-black uppercase tracking-wider block font-serif">
+              <span style={{ color: theme.sacredMaroon }} className="text-xs sm:text-sm font-black tracking-normal leading-snug block font-serif">
                 {language === 'pb' ? 'ਨਿੱਜੀ ਸਵਾਧਿਆਏ ਡਾਇਰੀ ਤੇ ਸਤਿਸੰਗ ਨੋਟਸ' : language === 'en' ? 'Personal Swadhyay Diary & Notes' : 'निजी स्वाध्याय डायरी एवं आत्म-चिंतन'}
               </span>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 print:hidden">
                 <button
                   id="journal-export-notes-btn"
                   type="button"
@@ -1469,10 +1401,31 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
                 >
                   <span>
                     {language === 'pb'
-                      ? '📥 ਡਾਇਰੀ ਸਾਂਭੋ (Download Notes)'
+                      ? '📥 ਡਾਇਰੀ ਸਾਂਭੋ (Save Notes)'
                       : language === 'en'
-                      ? '📥 Save Diary (Download Notes)'
-                      : '📥 डायरी सहेजें (Download Notes)'}
+                      ? '📥 Save Notes'
+                      : '📥 डायरी सहेजें (Save Notes)'}
+                  </span>
+                </button>
+
+                <button
+                  id="journal-print-pdf-btn"
+                  type="button"
+                  onClick={handlePrintDiary}
+                  style={{
+                    backgroundColor: theme.bgSecondary,
+                    borderColor: theme.accentGold,
+                    color: theme.sacredMaroon,
+                  }}
+                  className="px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition shadow-xs hover:scale-[1.02] active:scale-95 cursor-pointer"
+                >
+                  <Printer className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                  <span>
+                    {language === 'pb'
+                      ? 'ਪ੍ਰਿੰਟ / ਪੀਡੀਐਫ (Print / Save PDF)'
+                      : language === 'en'
+                      ? 'Print / Save PDF'
+                      : 'प्रिंट / पीडीएफ (Print / Save PDF)'}
                   </span>
                 </button>
 
@@ -1963,7 +1916,7 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
                                   <div className="flex items-start gap-1.5 text-rose-700 dark:text-rose-300">
                                     <Heart className="w-3.5 h-3.5 shrink-0 mt-0.5" />
                                     <span className="text-[11px] leading-relaxed">
-                                      <strong>{language === 'pb' ? 'ਸ਼ੁਕਰਾਨਾ:' : language === 'en' ? 'Gratitude:' : 'कृतज्ञता:'}</strong> {item.gratitude}
+                                      <strong>{language === 'pb' ? 'ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ):' : language === 'en' ? 'Gratitude:' : 'कृतज्ञता (आभार):'}</strong> {item.gratitude}
                                     </span>
                                   </div>
                                 )}

@@ -880,6 +880,204 @@ ${verse}
     return res.json({ questions: shuffled });
   });
 
+  // Bulk Cloudinary Image Scanner via Gemini Vision API
+  app.post('/api/bulk-analyze-cloudinary-images', async (req, res) => {
+    const { urls } = req.body || {};
+    if (!Array.isArray(urls) || urls.length === 0) {
+      return res.status(400).json({ error: 'कृपया कम से कम एक Cloudinary छवि URL प्रदान करें।' });
+    }
+
+    const cleanUrls = urls
+      .map((u) => (typeof u === 'string' ? u.trim() : ''))
+      .filter((u) => /^https?:\/\//i.test(u))
+      .slice(0, 25);
+
+    if (cleanUrls.length === 0) {
+      return res.status(400).json({ error: 'कोई मान्य HTTPS छवि URL नहीं मिला।' });
+    }
+
+    function createFallbackMetadata(rawUrl: string, idx: number) {
+      const lower = rawUrl.toLowerCase();
+      let category = 'दिव्य दर्शन';
+      let tags = ['darshan'];
+      let titleHi = `सतगुरु कबीर साहेब पावन दिव्य दर्शन #${idx + 1}`;
+      let titlePb = `ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਿਵਯ ਦਰਸ਼ਨ #${idx + 1}`;
+      let titleEn = `Satguru Kabir Saheb Sacred Darshan #${idx + 1}`;
+      let descriptionHi = 'परम पावन सतगुरु कबीर साहेब का करुणामय एवं तेजोमय दिव्य स्वरूप झांकी।';
+      let descriptionPb = 'ਪਰਮ ਪਾਵਨ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਕਰੁਣਾਮਈ ਤੇ ਤੇਜੋਮਈ ਦਿਵਯ ਸਰੂਪ ਦਰਸ਼ਨ।';
+      let descriptionEn = 'Divine darshan and sacred presence of Bandichhor Satguru Kabir Saheb.';
+
+      if (
+        lower.includes('wallpaper') ||
+        lower.includes('bg') ||
+        lower.includes('background') ||
+        lower.includes('sakhi') ||
+        lower.includes('quote')
+      ) {
+        category = 'साखी बैकग्राउंड';
+        tags = ['wallpaper'];
+        titleHi = `पावन साखी पृष्ठभूमि एवं वॉलपेपर #${idx + 1}`;
+        titlePb = `ਪਾਵਨ ਸਾਖੀ ਪਿਛੋਕੜ ਤੇ ਵਾਲਪੇਪਰ #${idx + 1}`;
+        titleEn = `Sacred Sakhi Background Wallpaper #${idx + 1}`;
+        descriptionHi = 'सतगुरु कबीर साहेब की पावन साखी एवं सत्यनाम मनन हेतु सात्विक पृष्ठभूमि।';
+        descriptionPb = 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਪਾਵਨ ਸਾਖੀ ਤੇ ਸਤਯਨਾਮ ਧਿਆਨ ਹਿਤ ਸਾਤਵਿਕ ਪਿਛੋਕੜ।';
+        descriptionEn = 'Serene background wallpaper crafted for contemplating sacred Sakhis and Satyanaam.';
+      } else if (
+        lower.includes('teerth') ||
+        lower.includes('lahartara') ||
+        lower.includes('maghar') ||
+        lower.includes('kashi') ||
+        lower.includes('mandir') ||
+        lower.includes('gyan') ||
+        lower.includes('shrine')
+      ) {
+        category = 'मूल ज्ञान';
+        tags = ['teerth', 'gyan'];
+        titleHi = `सतगुरु कबीर साहेब पावन ज्ञान एवं तीर्थ #${idx + 1}`;
+        titlePb = `ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਗਿਆਨ ਤੇ ਤੀਰਥ #${idx + 1}`;
+        titleEn = `Satguru Kabir Saheb Sacred Wisdom & Teerth #${idx + 1}`;
+        descriptionHi = 'सतगुरु कबीर साहेब के पावन जीवन प्रसंग, ऐतिहासिक तीर्थ एवं मूल आत्म-ज्ञान का दर्शन।';
+        descriptionPb = 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਪਾਵਨ ਜੀਵਨ ਪ੍ਰਸੰਗ, ਇਤਿਹਾਸਕ ਤੀਰਥ ਤੇ ਮੂਲ ਆਤਮ-ਗਿਆਨ ਦਰਸ਼ਨ।';
+        descriptionEn = 'Sacred historical shrine and foundational spiritual wisdom of Satguru Kabir Saheb.';
+      }
+
+      return {
+        url: rawUrl,
+        titleHi,
+        titlePb,
+        titleEn,
+        descriptionHi,
+        descriptionPb,
+        descriptionEn,
+        category,
+        tags,
+      };
+    }
+
+    const aiClient = process.env.GEMINI_API_KEY
+      ? new GoogleGenAI({
+          apiKey: process.env.GEMINI_API_KEY,
+          httpOptions: {
+            headers: {
+              'User-Agent': 'aistudio-build',
+            },
+          },
+        })
+      : null;
+
+    const results = await Promise.all(
+      cleanUrls.map(async (imageUrl, idx) => {
+        if (!aiClient) {
+          return createFallbackMetadata(imageUrl, idx);
+        }
+
+        try {
+          // Fetch image buffer with 8s timeout
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 8000);
+          const response = await fetch(imageUrl, {
+            signal: controller.signal,
+            headers: { Accept: 'image/*' },
+          });
+          clearTimeout(timer);
+
+          if (!response.ok) {
+            return createFallbackMetadata(imageUrl, idx);
+          }
+
+          const arrayBuffer = await response.arrayBuffer();
+          const buffer = Buffer.from(arrayBuffer);
+          const mimeType = response.headers.get('content-type') || 'image/jpeg';
+          const base64Data = buffer.toString('base64');
+
+          const prompt = `You are a revered sacred iconography and devotional content specialist for the 'Saheb World' app, dedicated to Satguru Kabir Saheb.
+Analyze this spiritual image and generate respectful, spiritually pure metadata in exact JSON format:
+{
+  "titleHi": "Sacred title in Hindi (e.g., 'सतगुरु कबीर साहेब पावन दिव्य दर्शन', 'सतगुरु कबीर साहेब एवं शिष्य धर्मदास जी', 'पावन साखी पृष्ठभूमि', 'सतगुरु प्राकट्य स्थल लहरतारा')",
+  "titlePb": "Corresponding Title in Punjabi Gurmukhi script",
+  "titleEn": "Corresponding Title in English",
+  "descriptionHi": "1-line spiritually pure Hindi description (15 to 25 words)",
+  "descriptionPb": "1-line spiritually pure Punjabi Gurmukhi description",
+  "descriptionEn": "1-line spiritually pure English description",
+  "category": "Choose strictly one: 'दिव्य दर्शन' (if portrait/vigraha/darshan of Satguru Kabir Saheb), 'साखी बैकग्राउंड' (if spiritual wallpaper/peaceful backdrop/nature), or 'मूल ज्ञान' (if sacred shrine/historical teerth/Lahartara/Maghar/manuscript)",
+  "tags": ["darshan"] or ["wallpaper"] or ["teerth", "gyan"]
+}
+
+Strict spelling requirements:
+- Always use 'सतगुरु' (never 'सद्गुरु'), 'सत्यनाम' (never 'सतनाम'), 'साहेब' (never 'साहिब').
+- Punjabi: 'ਸਤਗੁਰੂ', 'ਸਤਯਨਾਮ', 'ਸਾਹੇਬ'.
+- English: 'Satguru', 'Satyanaam', 'Saheb'.
+- Respond strictly with valid JSON without markdown fences.`;
+
+          const genResult = await aiClient.models.generateContent({
+            model: 'gemini-2.5-flash',
+            contents: [
+              {
+                role: 'user',
+                parts: [
+                  { inlineData: { data: base64Data, mimeType } },
+                  { text: prompt },
+                ],
+              },
+            ],
+            config: {
+              responseMimeType: 'application/json',
+            },
+          });
+
+          const rawText = genResult.text?.trim() || '';
+          if (rawText) {
+            const parsed = JSON.parse(rawText);
+            const validCategories = ['दिव्य दर्शन', 'साखी बैकग्राउंड', 'मूल ज्ञान'];
+            const category = validCategories.includes(parsed.category)
+              ? parsed.category
+              : 'दिव्य दर्शन';
+
+            const cleanTitleHi = String(parsed.titleHi || '')
+              .replace(/सद्गुरु/g, 'सतगुरु')
+              .replace(/सतनाम/g, 'सत्यनाम')
+              .replace(/साहिब/g, 'साहेब')
+              .slice(0, 150) || `सतगुरु कबीर साहेब पावन दर्शन #${idx + 1}`;
+
+            const cleanDescHi = String(parsed.descriptionHi || '')
+              .replace(/सद्गुरु/g, 'सतगुरु')
+              .replace(/सतनाम/g, 'सत्यनाम')
+              .replace(/साहिब/g, 'साहेब')
+              .slice(0, 300) || 'परम पावन सतगुरु कबीर साहेब का करुणामय एवं तेजोमय दिव्य स्वरूप झांकी।';
+
+            return {
+              url: imageUrl,
+              titleHi: cleanTitleHi,
+              titlePb: String(parsed.titlePb || cleanTitleHi).slice(0, 150),
+              titleEn: String(parsed.titleEn || cleanTitleHi).slice(0, 150),
+              descriptionHi: cleanDescHi,
+              descriptionPb: String(parsed.descriptionPb || cleanDescHi).slice(0, 300),
+              descriptionEn: String(parsed.descriptionEn || cleanDescHi).slice(0, 300),
+              category,
+              tags: Array.isArray(parsed.tags) && parsed.tags.length > 0
+                ? parsed.tags.map((t: unknown) => String(t).toLowerCase().trim())
+                : category === 'साखी बैकग्राउंड'
+                ? ['wallpaper']
+                : category === 'मूल ज्ञान'
+                ? ['teerth', 'gyan']
+                : ['darshan'],
+            };
+          }
+        } catch (err) {
+          console.warn(`[Bulk Cloudinary AI Scan] Fallback for image ${idx + 1}:`, (err as Error)?.message);
+        }
+
+        return createFallbackMetadata(imageUrl, idx);
+      })
+    );
+
+    return res.json({
+      success: true,
+      count: results.length,
+      results,
+    });
+  });
+
   // Serve Android TWA Digital Asset Links JSON explicitly with application/json
   app.get('/.well-known/assetlinks.json', (_req, res) => {
     const distAssetLinks = path.resolve(process.cwd(), 'dist', '.well-known', 'assetlinks.json');

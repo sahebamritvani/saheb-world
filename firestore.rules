@@ -97,13 +97,23 @@ service cloud.firestore {
 
     function isValidSacredMedia(data) {
       return data.keys().hasAll(['mediaType', 'title', 'mediaUrl', 'createdAt', 'updatedAt', 'updatedBy']) &&
-             data.keys().hasOnly(['mediaType', 'title', 'description', 'category', 'speakerOrArtist', 'duration', 'mediaUrl', 'youtubeId', 'createdAt', 'updatedAt', 'updatedBy']) &&
+             data.keys().hasOnly([
+               'mediaType', 'title', 'titlePb', 'titleEn',
+               'description', 'descriptionPb', 'descriptionEn',
+               'category', 'tags', 'speakerOrArtist', 'duration',
+               'mediaUrl', 'youtubeId', 'createdAt', 'updatedAt', 'updatedBy'
+             ]) &&
              data.mediaType in ['audio', 'video', 'image'] &&
              data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+             (!('titlePb' in data) || (data.titlePb is string && data.titlePb.size() <= 200)) &&
+             (!('titleEn' in data) || (data.titleEn is string && data.titleEn.size() <= 200)) &&
              data.mediaUrl is string && data.mediaUrl.size() >= 5 && data.mediaUrl.size() <= 750000 &&
              data.mediaUrl.matches('^(https://|data:(image|audio|video)/)') &&
              (!('description' in data) || (data.description is string && data.description.size() <= 2000)) &&
+             (!('descriptionPb' in data) || (data.descriptionPb is string && data.descriptionPb.size() <= 2000)) &&
+             (!('descriptionEn' in data) || (data.descriptionEn is string && data.descriptionEn.size() <= 2000)) &&
              (!('category' in data) || (data.category is string && data.category.size() <= 100)) &&
+             (!('tags' in data) || (data.tags is list && data.tags.size() <= 12 && (data.tags.size() == 0 || (data.tags[0] is string && data.tags[0].size() <= 64)))) &&
              (!('speakerOrArtist' in data) || (data.speakerOrArtist is string && data.speakerOrArtist.size() <= 120)) &&
              (!('duration' in data) || (data.duration is string && data.duration.size() <= 32)) &&
              (!('youtubeId' in data) || (data.youtubeId is string && data.youtubeId.size() <= 32)) &&

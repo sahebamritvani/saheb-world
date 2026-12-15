@@ -2,7 +2,6 @@ import React, { useEffect, useState, useRef } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { Language } from '../types';
-import { getCustomDarshanImage, subscribeToCustomPortrait } from '../services/customPortraitStore';
 
 interface SplashScreenProps {
   language: Language;
@@ -17,15 +16,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
 }) => {
   const [isFadingOut, setIsFadingOut] = useState(false);
   const [activeLang, setActiveLang] = useState<Language>(language);
-  const [customImage, setCustomImage] = useState<string | null>(() => getCustomDarshanImage());
   const onFinishRef = useRef(onFinish);
-
-  useEffect(() => {
-    const unsubscribe = subscribeToCustomPortrait((img) => {
-      setCustomImage(img);
-    });
-    return () => unsubscribe();
-  }, []);
 
   useEffect(() => {
     onFinishRef.current = onFinish;
@@ -113,24 +104,23 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
           </motion.div>
 
           <div className="relative flex items-center justify-center w-[290px] h-[290px] sm:w-[350px] sm:h-[350px] my-2">
-            {/* 1. CENTRAL SYMBOLIC MEDALLION */}
+            {/* 1. CENTRAL SYMBOLIC MEDALLION — Strictly Official Saheb World Emblem */}
             <div 
               style={{ backgroundColor: '#FFFDF8', borderColor: '#D97706' }}
               className="absolute z-10 w-[190px] h-[190px] sm:w-[220px] sm:h-[220px] rounded-full border-[4px] shadow-2xl flex items-center justify-center overflow-hidden"
             >
-              {customImage ? (
-                <img 
-                  src={customImage} 
-                  alt="Custom Darshan"
-                  className="w-full h-full object-cover select-none"
-                />
-              ) : (
-                <img 
-                  src="/Saheb_World_icon.jpg" 
-                  alt="Saheb World - Satguru Kabir Saheb"
-                  className="w-full h-full object-contain bg-[#FFFDF8] select-none"
-                />
-              )}
+              <img 
+                src="/saheb_world_logo_main.jpg" 
+                onError={(e) => {
+                  const imgEl = e.currentTarget;
+                  if (!imgEl.dataset.cdnFallback) {
+                    imgEl.dataset.cdnFallback = '1';
+                    imgEl.src = 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797096804/saheb_world_logo_main.jpg';
+                  }
+                }}
+                alt="Saheb World - Satguru Kabir Saheb"
+                className="w-full h-full object-cover scale-[1.03] select-none"
+              />
             </div>
 
             {/* 2. DYNAMIC ROTATING CHAKRA OVERLAY - BALANCED CIRCUMFERENCE */}

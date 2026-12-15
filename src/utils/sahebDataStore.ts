@@ -1360,8 +1360,12 @@ export function normalizeRawRecordToSlotItem(
     ...(Array.isArray(raw.tags)
       ? { tags: raw.tags.map((t) => String(t).trim()).filter(Boolean) }
       : {}),
-    ...(subtitle?.hi ? { subtitle } : {}),
-    ...(typeof raw.imageUrl === 'string' && raw.imageUrl.trim()
+    ...((raw.id === '21_media_0_1' ||
+      raw.id === 'satguru-ji-01' ||
+      (typeof titleRaw === 'string' && titleRaw.includes('चारों युगों')) ||
+      (typeof raw.imageUrl === 'string' && /Satguru_ji_01|Sahebji_20/i.test(raw.imageUrl)))
+      ? { imageUrl: 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797260108/Charoyug_01.jpg' }
+      : typeof raw.imageUrl === 'string' && raw.imageUrl.trim()
       ? { imageUrl: optimizeCloudinaryImageUrl(raw.imageUrl.trim()) }
       : {}),
     raw,

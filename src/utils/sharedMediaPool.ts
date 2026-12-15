@@ -41,26 +41,26 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   subtitle: { hi: string; pb: string; en: string };
 }> = [
   {
-    id: 'satguru-ji-01',
-    order: 1,
+    id: 'charoyug-01',
+    order: 0,
     imageUrl: optimizeCloudinaryImageUrl(
-      'https://res.cloudinary.com/h2q54ogt/image/upload/v1796797455/Satguru_ji_01.jpg'
+      'https://res.cloudinary.com/h2q54ogt/image/upload/v1797260108/Charoyug_01.jpg'
     ),
-    tags: ['darshan', 'wallpaper', 'teerth'],
+    tags: ['darshan', 'wallpaper', 'teerth', 'charo-yug'],
     title: {
-      hi: 'सतगुरु कबीर साहेब पावन दर्शन १',
-      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੧',
-      en: 'Satguru Kabir Saheb Sacred Darshan 1',
+      hi: 'चारों युगों में सतगुरु कबीर साहेब दिव्य प्रकटन',
+      pb: 'ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਿਵਯ ਪ੍ਰਗਟਨ',
+      en: 'Divine Manifestation of Satguru Kabir Saheb Across Four Ages',
     },
     subtitle: {
-      hi: 'सत्यनाम अविनाशी सतगुरु कबीर साहेब पावन छवि',
-      pb: 'ਸਤਯਨਾਮ ਅਵਿਨਾਸ਼ੀ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਛਵੀ',
-      en: 'Sacred HD Wallpaper · Satguru Kabir Saheb',
+      hi: 'सतयुग में सत्यसुकृत, त्रेता में मुनिन्द्र, द्वापर में करुणामय और कलियुग में कबीर साहेब — चारों युगों में सत्यनाम की अखंड अमर ज्योति।',
+      pb: 'ਸਤਿਯੁਗ ਵਿੱਚ ਸਤਸੁਕ੍ਰਿਤ, ਤ੍ਰੇਤਾ ਵਿੱਚ ਮੁਨਿੰਦਰ, ਦੁਆਪਰ ਵਿੱਚ ਕਰੁਣਾਮਯ ਤੇ ਕਲਜੁਗ ਵਿੱਚ ਕਬੀਰ ਸਾਹੇਬ — ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਯਨਾਮ ਦੀ ਅਮਰ ਜੋਤੀ।',
+      en: 'Satsukrit in Sat Yuga, Munindra in Treta, Karunamaya in Dvapara, and Kabir Saheb in Kali Yuga — The Eternal Flame of Satyanaam.',
     },
   },
   {
     id: 'satguru-ji-02',
-    order: 2,
+    order: 1,
     imageUrl: optimizeCloudinaryImageUrl(
       'https://res.cloudinary.com/h2q54ogt/image/upload/v1796797457/Satguru_ji_02.jpg'
     ),
@@ -154,13 +154,27 @@ function normalizeTagsList(rawTags: unknown, extraHint = ''): string[] {
       .forEach((t) => out.add(t));
   }
   const hint = extraHint.toLowerCase();
-  if (hint.includes('wallpaper') || hint.includes('वॉलपेपर') || hint.includes('ਵਾਲਪੇਪਰ')) {
+  if (
+    hint.includes('wallpaper') ||
+    hint.includes('वॉलपेपर') ||
+    hint.includes('ਵਾਲਪੇਪਰ') ||
+    hint.includes('बैकग्राउंड') ||
+    hint.includes('ਬੈਕਗ੍ਰਾਉਂਡ') ||
+    hint.includes('background')
+  ) {
     out.add('wallpaper');
   }
-  if (hint.includes('teerth') || hint.includes('तीर्थ') || hint.includes('ਤੀਰਥ')) {
+  if (
+    hint.includes('teerth') ||
+    hint.includes('तीर्थ') ||
+    hint.includes('ਤੀਰਥ') ||
+    hint.includes('ज्ञान') ||
+    hint.includes('ਗਿਆਨ') ||
+    hint.includes('gyan')
+  ) {
     out.add('teerth');
   }
-  if (hint.includes('darshan') || hint.includes('दर्शन') || hint.includes('ਦਰਸ਼ਨ')) {
+  if (hint.includes('darshan') || hint.includes('दर्शन') || hint.includes('ਦਰਸ਼ਨ') || out.size === 0) {
     out.add('darshan');
   }
   return Array.from(out);
@@ -245,34 +259,53 @@ export function getSharedImagePool(options: {
   slot21StoreItems.forEach((it, idx) => {
     if (!it.id || deleted21.has(it.id)) return;
     if (it.mediaType && it.mediaType !== 'image') return;
-    const rawUrlCandidate =
+    const rawCandidateFromItem =
       (typeof it.imageUrl === 'string' && it.imageUrl.trim()) ||
       (typeof it.raw?.imageUrl === 'string' && it.raw.imageUrl.trim()) ||
       (it.lines.hi.join(' ').match(/(data:image\/[^\s]+|https?:\/\/[^\s]+\.(?:png|jpe?g|webp|gif))/i)?.[1] || '');
+    const isLegacySatguru1 =
+      it.id === 'satguru-ji-01' ||
+      /Satguru(?:_ji)?[_\s-]*0?1(?=[._/?#-]|$)|Satguru%20_?0?1/i.test(rawCandidateFromItem);
+    const isCharoYug =
+      isLegacySatguru1 ||
+      it.id === '21_media_0_1' ||
+      /Sahebji_20/i.test(rawCandidateFromItem) ||
+      (it.title?.hi && it.title.hi.includes('चारों युगों'));
+    const rawUrlCandidate = isCharoYug
+      ? 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797260108/Charoyug_01.jpg'
+      : rawCandidateFromItem;
     const optimizedUrl = rawUrlCandidate ? optimizeCloudinaryImageUrl(rawUrlCandidate) : undefined;
     const svgType = (it.raw?.sacredSvgType as SharedPoolImageItem['sacredSvgType']) || undefined;
     if (!optimizedUrl && !svgType) return;
 
+    const charoyugSeed = SACRED_WALLPAPER_POOL_SEED[0];
+    const effectiveId = isLegacySatguru1 ? charoyugSeed.id : it.id;
     seenSlot21Ids.add(it.id);
-    const title = enforceLocalizedSpelling({
-      hi: it.title.hi || '',
-      pb: it.title.pb || it.title.hi || '',
-      en: it.title.en || it.title.hi || '',
-    });
+    seenSlot21Ids.add(effectiveId);
+
+    const title = isLegacySatguru1
+      ? enforceLocalizedSpelling(charoyugSeed.title)
+      : enforceLocalizedSpelling({
+          hi: it.title.hi || '',
+          pb: it.title.pb || it.title.hi || '',
+          en: it.title.en || it.title.hi || '',
+        });
     const subFallback = !optimizedUrl ? it.lines.hi?.[0] || '' : '';
-    const subtitle = enforceLocalizedSpelling({
-      hi: it.subtitle?.hi || it.bhavarth?.hi || subFallback,
-      pb: it.subtitle?.pb || it.bhavarth?.pb || it.subtitle?.hi || it.bhavarth?.hi || subFallback,
-      en: it.subtitle?.en || it.bhavarth?.en || it.subtitle?.hi || it.bhavarth?.hi || subFallback,
-    });
+    const subtitle = isLegacySatguru1
+      ? enforceLocalizedSpelling(charoyugSeed.subtitle)
+      : enforceLocalizedSpelling({
+          hi: it.subtitle?.hi || it.bhavarth?.hi || subFallback,
+          pb: it.subtitle?.pb || it.bhavarth?.pb || it.subtitle?.hi || it.bhavarth?.hi || subFallback,
+          en: it.subtitle?.en || it.bhavarth?.en || it.subtitle?.hi || it.bhavarth?.hi || subFallback,
+        });
     const tags = normalizeTagsList(
       it.tags || it.raw?.tags,
       `${title.hi} ${title.en} ${subtitle.hi} ${subtitle.en}`
     );
 
     upsertPoolItem({
-      id: it.id,
-      order: Number.isFinite(it.order) && it.order > 0 ? it.order : idx + 1,
+      id: effectiveId,
+      order: isLegacySatguru1 ? 0 : Number.isFinite(it.order) && it.order > 0 ? it.order : idx + 1,
       mediaType: 'image',
       imageUrl: optimizedUrl,
       sacredSvgType: optimizedUrl ? undefined : svgType,
@@ -287,8 +320,11 @@ export function getSharedImagePool(options: {
   // Synchronous baseline for Slot #21 before async ensureSlotBuiltinsLoaded resolves
   BUILTIN_GALLERY_FRAMES.forEach((f, idx) => {
     if (deleted21.has(f.id) || seenSlot21Ids.has(f.id)) return;
+    const isCharoYug = f.id === '21_media_0_1' || (f.title?.hi && f.title.hi.includes('चारों युगों'));
     const ov = overrides21[f.id];
-    const rawUrl = (ov && typeof ov.imageUrl === 'string' && ov.imageUrl.trim()) || f.imageUrl || '';
+    const rawUrl = isCharoYug
+      ? 'https://res.cloudinary.com/h2q54ogt/image/upload/v1797260108/Charoyug_01.jpg'
+      : (ov && typeof ov.imageUrl === 'string' && ov.imageUrl.trim()) || f.imageUrl || '';
     const optimizedUrl = rawUrl ? optimizeCloudinaryImageUrl(rawUrl) : undefined;
     const title = ov ? pickLocalizedTriple(ov.title, f.title) : enforceLocalizedSpelling(f.title);
     const subtitle = ov
@@ -332,16 +368,29 @@ export function getSharedImagePool(options: {
 
   // 3. Shared Cloud Media (`mediaType === 'image'`)
   cloudMedia
-    .filter((m) => m.mediaType === 'image' && Boolean(m.mediaUrl))
-    .forEach((m, idx) => {
+    .filter(
+      (m) =>
+        m.mediaType === 'image' &&
+        Boolean(m.mediaUrl) &&
+        !/Satguru(?:_ji)?[_\s-]*0?1(?=[._/?#-]|$)|Satguru%20_?0?1/i.test(m.mediaUrl)
+    )
+    .forEach((m) => {
       const optimizedUrl = optimizeCloudinaryImageUrl(m.mediaUrl);
-      const title = enforceLocalizedSpelling({ hi: m.title, pb: m.title, en: m.title });
+      const title = enforceLocalizedSpelling({
+        hi: m.title,
+        pb: m.titlePb || m.title,
+        en: m.titleEn || m.title,
+      });
       const desc = m.description || '';
-      const subtitle = enforceLocalizedSpelling({ hi: desc, pb: desc, en: desc });
+      const subtitle = enforceLocalizedSpelling({
+        hi: desc,
+        pb: m.descriptionPb || desc,
+        en: m.descriptionEn || desc,
+      });
       const tags = normalizeTagsList(m.tags, `${m.category || ''} ${m.title} ${desc}`);
       upsertPoolItem({
         id: m.id,
-        order: 200 + idx,
+        order: 0,
         mediaType: 'image',
         imageUrl: optimizedUrl,
         tags: tags.length > 0 ? tags : ['darshan'],
@@ -357,24 +406,37 @@ export function getSharedImagePool(options: {
   const seenSlot60Ids = new Set<string>();
   slot60Items.forEach((it, idx) => {
     if (!it.id || deleted60.has(it.id)) return;
-    const rawUrlCandidate =
+    const rawFromItem =
       (typeof it.imageUrl === 'string' && it.imageUrl.trim()) ||
       (typeof it.raw?.imageUrl === 'string' && it.raw.imageUrl.trim()) ||
       '';
-    if (!rawUrlCandidate || /^data:/i.test(rawUrlCandidate) || rawUrlCandidate.startsWith('/assets/')) return;
+    if (!rawFromItem || /^data:/i.test(rawFromItem) || rawFromItem.startsWith('/assets/')) return;
+    const isLegacySatguru1 =
+      it.id === 'satguru-ji-01' ||
+      /Satguru(?:_ji)?[_\s-]*0?1(?=[._/?#-]|$)|Satguru%20_?0?1|Sahebji_20/i.test(rawFromItem);
+    const charoyugSeed = SACRED_WALLPAPER_POOL_SEED[0];
+    const effectiveId = isLegacySatguru1 ? charoyugSeed.id : it.id;
+    const rawUrlCandidate = isLegacySatguru1
+      ? 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797260108/Charoyug_01.jpg'
+      : rawFromItem;
     const optimizedUrl = optimizeCloudinaryImageUrl(rawUrlCandidate);
     seenSlot60Ids.add(it.id);
+    seenSlot60Ids.add(effectiveId);
 
-    const title = enforceLocalizedSpelling({
-      hi: it.title.hi || '',
-      pb: it.title.pb || it.title.hi || '',
-      en: it.title.en || it.title.hi || '',
-    });
-    const subtitle = enforceLocalizedSpelling({
-      hi: it.subtitle?.hi || it.bhavarth?.hi || '',
-      pb: it.subtitle?.pb || it.bhavarth?.pb || it.subtitle?.hi || '',
-      en: it.subtitle?.en || it.bhavarth?.en || it.subtitle?.hi || '',
-    });
+    const title = isLegacySatguru1
+      ? enforceLocalizedSpelling(charoyugSeed.title)
+      : enforceLocalizedSpelling({
+          hi: it.title.hi || '',
+          pb: it.title.pb || it.title.hi || '',
+          en: it.title.en || it.title.hi || '',
+        });
+    const subtitle = isLegacySatguru1
+      ? enforceLocalizedSpelling(charoyugSeed.subtitle)
+      : enforceLocalizedSpelling({
+          hi: it.subtitle?.hi || it.bhavarth?.hi || '',
+          pb: it.subtitle?.pb || it.bhavarth?.pb || it.subtitle?.hi || '',
+          en: it.subtitle?.en || it.bhavarth?.en || it.subtitle?.hi || '',
+        });
     const tags = Array.from(
       new Set([
         ...normalizeTagsList(it.tags || it.raw?.tags, `${title.hi} ${title.en} ${subtitle.hi}`),
@@ -384,8 +446,8 @@ export function getSharedImagePool(options: {
     );
 
     upsertPoolItem({
-      id: it.id,
-      order: Number.isFinite(it.order) && it.order > 0 ? it.order : idx + 1,
+      id: effectiveId,
+      order: isLegacySatguru1 ? 0 : Number.isFinite(it.order) && it.order > 0 ? it.order : idx + 1,
       mediaType: 'image',
       imageUrl: optimizedUrl,
       tags,

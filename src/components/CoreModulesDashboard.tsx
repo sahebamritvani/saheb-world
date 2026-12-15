@@ -467,8 +467,11 @@ export const CoreModulesDashboard: React.FC<CoreModulesDashboardProps> = ({
                 language={language}
                 onClose={onClose}
                 onOpenNitnem={() => {
-                  setActiveTab('granth-library');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                  window.dispatchEvent(
+                    new CustomEvent('sahebworld_open_nitnem_section', {
+                      detail: { sectionId: 'poonam-vandana' },
+                    })
+                  );
                 }}
               />
             </motion.div>

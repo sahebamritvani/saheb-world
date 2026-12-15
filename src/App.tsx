@@ -1201,8 +1201,7 @@ function MainApp() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
           onOpenNitnem={() => {
-            setCurrentView('grantha');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            handleOpenSlot1Section('poonam-vandana');
           }}
         />
       )}

@@ -89,8 +89,13 @@
       "properties": {
         "mediaType": { "type": "string", "enum": ["audio", "video", "image"] },
         "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "titlePb": { "type": "string", "maxLength": 200 },
+        "titleEn": { "type": "string", "maxLength": 200 },
         "description": { "type": "string", "maxLength": 2000 },
+        "descriptionPb": { "type": "string", "maxLength": 2000 },
+        "descriptionEn": { "type": "string", "maxLength": 2000 },
         "category": { "type": "string", "maxLength": 100 },
+        "tags": { "type": "array", "description": "Category filter tags (max 12)." },
         "speakerOrArtist": { "type": "string", "maxLength": 120 },
         "duration": { "type": "string", "maxLength": 32 },
         "mediaUrl": { "type": "string", "minLength": 5, "maxLength": 750000 },

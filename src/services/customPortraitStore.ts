@@ -73,12 +73,25 @@ function resolveDisplayUrlFromBlob(blob: Blob | null | undefined, updatedAt?: st
   return nextUrl;
 }
 
+const OBSOLETE_DARSHAN_PATTERN = /Satguru(?:_ji)?[_\s-]*0?1(?=[._/?#-]|$)|Satguru%20_?0?1|satguru[-_\s]+01/i;
+
+function isObsoleteSlot14Image(imageData?: string | null, fileName?: string | null): boolean {
+  if (imageData && OBSOLETE_DARSHAN_PATTERN.test(imageData)) return true;
+  if (fileName && OBSOLETE_DARSHAN_PATTERN.test(fileName)) return true;
+  return false;
+}
+
 function readLocalState(): DarshanPortraitState {
   if (typeof window === 'undefined') {
     return { imageData: null, objectFit: 'contain', updatedAt: null, updatedBy: null };
   }
   try {
-    const img = localStorage.getItem(LOCAL_IMAGE_KEY) || null;
+    const rawImg = localStorage.getItem(LOCAL_IMAGE_KEY) || null;
+    if (isObsoleteSlot14Image(rawImg)) {
+      localStorage.removeItem(LOCAL_IMAGE_KEY);
+      localStorage.removeItem(LOCAL_HAS_CUSTOM_FLAG_KEY);
+    }
+    const img = isObsoleteSlot14Image(rawImg) ? null : rawImg;
     const rawFit = localStorage.getItem(LOCAL_FIT_KEY);
     const objectFit: DarshanObjectFit = rawFit === 'cover' ? 'cover' : 'contain';
     const updatedAt = localStorage.getItem(LOCAL_UPDATED_AT_KEY) || null;
@@ -318,6 +331,21 @@ export async function ensureDarshanPortraitHydratedFromIdb(forceNotify = false):
 
   const runner = async (): Promise<DarshanPortraitState> => {
     const idbRecord = await readIndexedDBRecord();
+    if (
+      idbRecord &&
+      isObsoleteSlot14Image(idbRecord.imageData || idbRecord.thumbnailData, idbRecord.fileName)
+    ) {
+      hasCustomImageInIdb = false;
+      deleteIndexedDBRecord().catch(() => {});
+      writeLocalStorageThumbnailMirror(null, currentState.objectFit, null);
+      currentState = {
+        imageData: null,
+        objectFit: currentState.objectFit,
+        updatedAt: null,
+        updatedBy: null,
+      };
+      return currentState;
+    }
     if (idbRecord && (idbRecord.imageBlob || idbRecord.imageData || idbRecord.thumbnailData)) {
       hasCustomImageInIdb = true;
       const resolvedUrl =
@@ -406,6 +434,12 @@ function initCloudAndOfflineHydration() {
           updatedAt?: { toDate?: () => Date } | string;
           updatedBy?: string;
         };
+        if (data?.imageData && isObsoleteSlot14Image(data.imageData)) {
+          if (isFirebaseAdminSessionActive()) {
+            deleteDoc(docRef).catch(() => {});
+          }
+          return;
+        }
         if (data?.imageData && typeof data.imageData === 'string') {
           const parsedFit: DarshanObjectFit = data.objectFit === 'cover' ? 'cover' : 'contain';
           const updatedAtStr =

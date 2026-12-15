@@ -13,9 +13,7 @@ import {
   Check, 
   Sliders, 
   Sparkles,
-  Download,
   Info,
-  LogOut,
   ArrowLeft,
   Scroll,
   Clock,
@@ -23,18 +21,12 @@ import {
   ShieldCheck,
   Mic,
   Volume2 as SpeechVolumeIcon,
-  Upload,
   RotateCcw,
-  Music,
-  Video,
-  Image as ImageIcon,
   Trash2,
-  Link2,
   RefreshCw,
   Pin,
   Activity,
   SpellCheck,
-  Database,
   History,
   BookOpen,
   Highlighter,
@@ -43,14 +35,6 @@ import {
   Square,
   Camera,
 } from 'lucide-react';
-import { 
-  ADMIN_GRANTH_SLOTS, 
-  OPEN_ADMIN_INJECTOR_EVENT,
-  getSlotRawJson,
-  injectSlotJson,
-  ADMIN_SLOTS_UPDATED_EVENT,
-  AdminGranthSlotId 
-} from '../services/adminSlotInjectorStore';
 import { NityaVaniSettings } from './NityaVaniSettings';
 import { Language, ThemeMode, SACRED_BRANDING, ReaderCustomTheme, ReaderTarget, AppView } from '../types';
 import { translations } from '../data/translations';
@@ -69,30 +53,12 @@ import {
   ReadingHistoryItem,
 } from '../services/readingHistoryStore';
 import {
-  DarshanObjectFit,
-  DarshanPortraitState,
-  getCustomDarshanState,
-  publishAdminDarshanPortrait,
-  resetAdminDarshanPortrait,
-  subscribeToCustomPortraitState,
-  updateAdminDarshanObjectFit,
-} from '../services/customPortraitStore';
-import { isAdminAuthenticated, setAdminAuthenticated } from '../services/adminAuth';
-import {
-  subscribeToSacredMedia,
-  publishAdminSacredMedia,
-  deleteAdminSacredMedia,
-  SacredMediaItem,
-  SacredMediaType,
-} from '../services/sacredMediaService';
-import {
   subscribeToPinnedAudio,
   getTotalPinnedAudioStats,
   clearAllPinnedAudio,
   formatAudioSize,
 } from '../services/offlineAudioCache';
 import { manualCheckAndReloadUpdates } from '../utils/appUpdateManager';
-import { downloadFullSahebWorldBackup, restoreFullSahebWorldBackup } from '../services/fullBackupRestore';
 
 export type SettingsTabId = 'general' | 'accessibility' | 'reading';
 
@@ -206,19 +172,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const [vocalChantEnabled, setVocalChantEnabled] = useState<boolean>(() => satyanaamAudio.getVocalChantEnabled());
   const [speechPitch, setSpeechPitch] = useState<number>(() => speechReciter.getPitch());
   const [isVoiceTesting, setIsVoiceTesting] = useState<boolean>(false);
-  const [isAdmin, setIsAdmin] = useState<boolean>(() => isAdminAuthenticated());
-  const [portraitState, setPortraitState] = useState<DarshanPortraitState>(() => getCustomDarshanState());
-  const [isUploadingPortrait, setIsUploadingPortrait] = useState<boolean>(false);
-  const darshanInputRef = React.useRef<HTMLInputElement>(null);
-  const [adminNotice, setAdminNotice] = useState<string | null>(null);
-
-  // Unified Admin Media Studio state
-  const [studioTab, setStudioTab] = useState<SacredMediaType>('image');
-  const [studioItems, setStudioItems] = useState<SacredMediaItem[]>([]);
-  const [studioTitle, setStudioTitle] = useState<string>('');
-  const [studioUrl, setStudioUrl] = useState<string>('');
-  const [studioFile, setStudioFile] = useState<File | null>(null);
-  const [isStudioPublishing, setIsStudioPublishing] = useState<boolean>(false);
 
   // Persistent Splash-on-Launch preference (default ON)
   const [splashOnLaunch, setSplashOnLaunch] = useState<boolean>(() => {
@@ -439,54 +392,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     );
   };
 
-  const handleExportJsonBackup = async () => {
-    sacredHaptics.lightTap();
-    try {
-      const stats = await downloadFullSahebWorldBackup();
-      setSuiteToast(
-        isPb
-          ? `✓ ਪੂਰਾ ਬੈਕਅੱਪ (${stats.slotsCount} ਸਲੌਟ, ${stats.nitnemChaptersCount} ਨਿਤਨੇਮ ਅਧਿਆਇ) ਡਾਊਨਲੋਡ ਹੋ ਗਿਆ!`
-          : isEn
-          ? `✓ Backup downloaded (${stats.slotsCount} slots, ${stats.nitnemChaptersCount} Nitnem chapters)!`
-          : `✓ पूर्ण बैकअप (${stats.slotsCount} स्लॉट्स, ${stats.nitnemChaptersCount} नितनेम अध्याय) डाउनलोड हो गया!`
-      );
-      setTimeout(() => setSuiteToast(null), 3500);
-    } catch (e) {
-      console.warn('Backup export error:', e);
-    }
-  };
-
-  const handleImportJsonBackup = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = '';
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = async (event) => {
-      try {
-        const rawContent = String(event.target?.result ?? '');
-        const result = await restoreFullSahebWorldBackup(rawContent);
-        if (!result.ok) {
-          setSuiteToast(
-            (isPb ? result.errorPb : isHi ? result.errorHi : result.errorEn) ||
-              '✕ बैकअप फ़ाइल त्रुटि।'
-          );
-          setTimeout(() => setSuiteToast(null), 3500);
-          return;
-        }
-        window.dispatchEvent(new CustomEvent(ADMIN_SLOTS_UPDATED_EVENT));
-        setSuiteToast(
-          (isPb ? result.messagePb : isHi ? result.messageHi : result.messageEn) ||
-            '✓ बैकअप सफलतापूर्वक बहाल हुआ!'
-        );
-        setTimeout(() => setSuiteToast(null), 3500);
-      } catch {
-        setSuiteToast('✕ बैकअप फाइल अमान्य JSON है।');
-        setTimeout(() => setSuiteToast(null), 3500);
-      }
-    };
-    reader.readAsText(file);
-  };
-
   // Offline Pinned Audio stats & Check for Updates state
   const [pinnedStats, setPinnedStats] = useState<{ count: number; totalBytes: number }>(() =>
     getTotalPinnedAudioStats()
@@ -520,12 +425,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   };
 
   useEffect(() => {
-    const handleAuthChange = () => {
-      setIsAdmin(isAdminAuthenticated());
-    };
-    window.addEventListener('sahebworld:admin-auth-change', handleAuthChange);
-    const unsubPortrait = subscribeToCustomPortraitState((next) => setPortraitState(next));
-    const unsubMedia = subscribeToSacredMedia((items) => setStudioItems(items));
     const unsubPinned = subscribeToPinnedAudio(() => {
       setPinnedStats(getTotalPinnedAudioStats());
     });
@@ -533,125 +432,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     syncHighlights();
     window.addEventListener(HIGHLIGHTS_UPDATED_EVENT, syncHighlights);
     return () => {
-      window.removeEventListener('sahebworld:admin-auth-change', handleAuthChange);
       window.removeEventListener(HIGHLIGHTS_UPDATED_EVENT, syncHighlights);
-      unsubPortrait();
-      unsubMedia();
       unsubPinned();
     };
   }, []);
-
-  const handleAdminLogout = () => {
-    setAdminAuthenticated(false);
-    setIsAdmin(false);
-    setAdminNotice(null);
-  };
-
-  const handleAdminPortraitUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (!isAdmin) return;
-    const file = e.target.files?.[0];
-    e.target.value = '';
-    if (!file) return;
-    setIsUploadingPortrait(true);
-    try {
-      const res = await publishAdminDarshanPortrait(file, portraitState.objectFit);
-      if (res.syncedToCloud) {
-        setAdminNotice(
-          language === 'pb'
-            ? '✓ ਪਾਵਨ ਸਰੂਪ ਅਪਡੇਟ ਤੇ ਕਲਾਉਡ ਸਿੰਕ ਸਫਲ!'
-            : language === 'en'
-            ? '✓ Portrait updated & synced globally!'
-            : '✓ पावन स्वरूप अपडेट व ग्लोबल सिंक सफल!'
-        );
-      } else if (res.savedLocally) {
-        setAdminNotice(
-          language === 'pb'
-            ? '✓ ਪਾਵਨ ਸਰੂਪ IndexedDB ਵਿੱਚ ਸਥਾਈ ਤੌਰ ਤੇ ਸੇਵ ਹੋਇਆ!'
-            : language === 'en'
-            ? '✓ Portrait saved permanently in IndexedDB!'
-            : '✓ पावन स्वरूप स्थायी रूप से IndexedDB में सहेजा गया!'
-        );
-      } else {
-        setAdminNotice(
-          res.error ||
-            (language === 'pb'
-              ? '✓ ਪਾਵਨ ਸਰੂਪ ਡਿਵਾਈਸ ਤੇ ਸੁਰੱਖਿਅਤ ਸੇਵ ਹੋਇਆ!'
-              : language === 'en'
-              ? '✓ Portrait saved locally on device!'
-              : '✓ पावन स्वरूप सफलतापूर्वक सहेजा गया!')
-        );
-      }
-    } catch (err: any) {
-      setAdminNotice(
-        err?.message ||
-          (language === 'pb' ? 'ਚਿੱਤਰ ਪ੍ਰਕਿਰਿਆ ਵਿੱਚ ਗਲਤੀ' : language === 'en' ? 'Image upload error' : 'छवि संसाधन में त्रुटि')
-      );
-    } finally {
-      setIsUploadingPortrait(false);
-      setTimeout(() => setAdminNotice(null), 4500);
-    }
-  };
-
-  const handleAdminObjectFit = async (fit: DarshanObjectFit) => {
-    if (!isAdmin) return;
-    await updateAdminDarshanObjectFit(fit);
-    setAdminNotice(fit === 'contain' ? '✓ पूर्ण चित्र (Contain)' : '✓ फ़्रेम फ़िट (Cover)');
-    setTimeout(() => setAdminNotice(null), 2500);
-  };
-
-  const handleAdminResetPortrait = async () => {
-    if (!isAdmin) return;
-    await resetAdminDarshanPortrait();
-    setAdminNotice(
-      language === 'pb'
-        ? '✓ ਪਾਵਨ ਦਰਸ਼ਨ ਸਰੂਪ ਰੀਸੈੱਟ ਹੋ ਗਿਆ'
-        : language === 'en'
-        ? '✓ Portrait reset to sacred emblem'
-        : '✓ पावन दर्शन स्वरूप रीसेट हो गया'
-    );
-    setTimeout(() => setAdminNotice(null), 3000);
-  };
-
-  const handleStudioPublish = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!isAdmin) return;
-    setIsStudioPublishing(true);
-    const res = await publishAdminSacredMedia({
-      mediaType: studioTab,
-      title: studioTitle,
-      mediaUrl: studioUrl,
-      file: studioFile,
-      category: studioTab === 'video' ? 'anurag' : studioTab === 'audio' ? 'satsang' : 'darshan',
-      speakerOrArtist: 'सतगुरु कबीर साहेब आश्रम',
-    });
-    setIsStudioPublishing(false);
-    if (res.success) {
-      setStudioTitle('');
-      setStudioUrl('');
-      setStudioFile(null);
-      setAdminNotice(
-        studioTab === 'image'
-          ? '✓ पावन छवि दर्शन गैलरी में प्रकाशित हो गई!'
-          : studioTab === 'audio'
-          ? '✓ ऑडियो वाणी क्लाउड लाइब्रेरी में प्रकाशित हो गई!'
-          : '✓ सत्संग वीडियो दर्शन में प्रकाशित हो गया!'
-      );
-    } else {
-      setAdminNotice(`✗ ${res.error}`);
-    }
-    setTimeout(() => setAdminNotice(null), 4500);
-  };
-
-  const handleStudioDelete = async (mediaId: string) => {
-    if (!isAdmin) return;
-    const res = await deleteAdminSacredMedia(mediaId);
-    if (res.success) {
-      setAdminNotice('✓ सामग्री क्लाउड से हटाई गई');
-      setTimeout(() => setAdminNotice(null), 3000);
-    } else {
-      setAdminNotice(`✗ ${res.error}`);
-    }
-  };
 
   useEffect(() => {
     const handleSettingsChanged = (e: any) => {
@@ -1837,291 +1621,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               )}
             </div>
           </div>
-
-          {/* Admin Panel Section (Strictly hidden from public visitors unless unlocked via secret gesture) */}
-          {isAdmin && (
-          <div 
-            style={{ 
-              backgroundColor: theme.mode === 'mystic_dark' ? '#1E293B' : '#ECFDF5',
-              borderColor: '#10B981'
-            }}
-            className="p-4 rounded-2xl border-2 space-y-3 shadow-xs"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 style={{ color: '#059669' }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2 font-serif min-w-0">
-                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>सतगुरु साहेब एडमिन पैनल (Authorized)</span>
-              </h3>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500/30 shrink-0">
-                👑 एडमिन सक्रिय
-              </span>
-            </div>
-
-            {adminNotice && (
-              <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-xs font-bold text-center text-amber-950 dark:text-amber-200">
-                {adminNotice}
-              </div>
-            )}
-
-              <div className="space-y-3">
-                <p className="text-xs font-serif leading-relaxed" style={{ color: theme.textSecondary }}>
-                  {language === 'pb'
-                    ? 'ਤੁਸੀਂ ਅਧਿਕਾਰਤ ਐਡਮਿਨ ਵਜੋਂ ਪ੍ਰਮਾਣਿਤ ਹੋ। ਪਾਵਨ ਸਰੂਪ, ਪਵਿੱਤਰ ਆਡੀਓ ਤੇ ਸਮੱਗਰੀ ਪ੍ਰਬੰਧਨ ਸਰਗਰਮ ਹੈ।'
-                    : language === 'en'
-                    ? 'You are authenticated as Authorized Admin. Sacred image and media management are fully unlocked.'
-                    : 'आप अधिकृत एडमिन के रूप में प्रमाणित हैं। पावन स्वरूप, पवित्र ऑडियो एवं संपूर्ण सामग्री प्रबंधन आपके लिए सक्रिय है।'}
-                </p>
-
-                {/* Admin-Only Darshan Swaroop Manager */}
-                <div className="p-3 rounded-xl border border-emerald-500/30 bg-white/70 dark:bg-zinc-900/70 space-y-2.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-black font-serif text-emerald-900 dark:text-emerald-300">
-                      🖼️ पावन दर्शन स्वरूप प्रबंधन (Darshan Settings)
-                    </span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">
-                      {language === 'pb' ? '🔐 ਐਡਮਿਨ ਪਿੰਨ ਸਰਗਰਮ' : language === 'en' ? '🔐 Admin PIN Active' : '🔐 एडमिन पिन सक्रिय'}
-                    </span>
-                  </div>
-
-                  {portraitState.imageData && (
-                    <div className="flex items-center gap-3">
-                      <img
-                        src={portraitState.imageData}
-                        alt="Current Darshan Portrait"
-                        className={`w-14 h-16 rounded-lg border border-amber-500/40 bg-stone-900 ${portraitState.objectFit === 'cover' ? 'object-cover' : 'object-contain'}`}
-                      />
-                      <div className="flex-1 flex flex-wrap gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => handleAdminObjectFit('contain')}
-                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer transition ${
-                            portraitState.objectFit === 'contain'
-                              ? 'bg-emerald-600 text-white border-emerald-600'
-                              : 'border-stone-300 dark:border-zinc-700'
-                          }`}
-                        >
-                          पूर्ण चित्र (Contain)
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleAdminObjectFit('cover')}
-                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer transition ${
-                            portraitState.objectFit === 'cover'
-                              ? 'bg-emerald-600 text-white border-emerald-600'
-                              : 'border-stone-300 dark:border-zinc-700'
-                          }`}
-                        >
-                          फ़्रेम भरें (Cover)
-                        </button>
-                      </div>
-                    </div>
-                  )}
-
-                  <input
-                    ref={darshanInputRef}
-                    type="file"
-                    accept="image/jpeg,image/png,image/webp,image/*"
-                    onChange={handleAdminPortraitUpload}
-                    className="hidden"
-                  />
-
-                  <div className="flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      disabled={isUploadingPortrait}
-                      onClick={() => darshanInputRef.current?.click()}
-                      className="flex-1 min-h-[40px] py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold font-serif transition cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-60"
-                    >
-                      <Upload className="w-3.5 h-3.5" />
-                      <span>{isUploadingPortrait ? 'अपलोड...' : portraitState.imageData ? 'पावन चित्र बदलें' : 'पावन चित्र अपलोड करें'}</span>
-                    </button>
-
-                    {portraitState.imageData && (
-                      <button
-                        type="button"
-                        onClick={handleAdminResetPortrait}
-                        className="min-h-[40px] py-2 px-3 rounded-xl border border-stone-300 dark:border-zinc-700 text-xs font-bold font-serif hover:bg-black/5 transition cursor-pointer flex items-center gap-1"
-                      >
-                        <RotateCcw className="w-3.5 h-3.5" />
-                        <span>डिफ़ॉल्ट चित्र पर लौटें (Reset to Default)</span>
-                      </button>
-                    )}
-                  </div>
-                </div>
-
-                {/* Unified Admin Media Studio (Images, Audio & Video) */}
-                <div className="p-3 rounded-xl border border-emerald-500/30 bg-white/70 dark:bg-zinc-900/70 space-y-2.5">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <span className="text-xs font-black font-serif text-emerald-900 dark:text-emerald-300">
-                      📡 पावन मीडिया अपलोड स्टूडियो (Admin-Only)
-                    </span>
-                    <span className="text-[10px] font-mono opacity-75">
-                      🖼️ {studioItems.filter((i) => i.mediaType === 'image').length} • 🎵 {studioItems.filter((i) => i.mediaType === 'audio').length} • 🎬 {studioItems.filter((i) => i.mediaType === 'video').length}
-                    </span>
-                  </div>
-
-                  {/* Studio Type Tabs */}
-                  <div className="grid grid-cols-3 gap-1.5">
-                    {[
-                      { id: 'image' as SacredMediaType, label: '🖼️ छवि (Image)', icon: ImageIcon },
-                      { id: 'audio' as SacredMediaType, label: '🎵 ऑडियो', icon: Music },
-                      { id: 'video' as SacredMediaType, label: '🎬 वीडियो', icon: Video },
-                    ].map((tab) => (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        onClick={() => {
-                          setStudioTab(tab.id);
-                          setStudioFile(null);
-                          setStudioUrl('');
-                        }}
-                        className={`py-1.5 px-2 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
-                          studioTab === tab.id
-                            ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
-                            : 'border-stone-300 dark:border-zinc-700 hover:bg-black/5'
-                        }`}
-                      >
-                        {tab.label}
-                      </button>
-                    ))}
-                  </div>
-
-                  <form onSubmit={handleStudioPublish} className="space-y-2">
-                    <input
-                      type="text"
-                      required
-                      value={studioTitle}
-                      onChange={(e) => setStudioTitle(e.target.value)}
-                      placeholder={
-                        studioTab === 'image'
-                          ? 'छवि का शीर्षक (उदा. मगहर पावन धाम)'
-                          : studioTab === 'audio'
-                          ? 'ऑडियो का शीर्षक (उदा. संध्या आरती)'
-                          : 'वीडियो का शीर्षक (उदा. कबीर वाणी सत्संग)'
-                      }
-                      className="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-xs font-bold outline-none"
-                      style={{ color: theme.textPrimary }}
-                    />
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      <label className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-dashed border-emerald-600/50 text-[11px] font-bold cursor-pointer hover:bg-emerald-500/10 truncate">
-                        <Upload className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span className="truncate">
-                          {studioFile
-                            ? studioFile.name
-                            : studioTab === 'image'
-                            ? 'छवि चुनें'
-                            : studioTab === 'audio'
-                            ? 'MP3 चुनें'
-                            : 'MP4 चुनें'}
-                        </span>
-                        <input
-                          type="file"
-                          accept={
-                            studioTab === 'image'
-                              ? 'image/jpeg,image/png,image/webp,image/*'
-                              : studioTab === 'audio'
-                              ? 'audio/*,.mp3,.wav,.m4a'
-                              : 'video/mp4,video/webm,video/*'
-                          }
-                          onChange={(e) => setStudioFile(e.target.files?.[0] || null)}
-                          className="hidden"
-                        />
-                      </label>
-
-                      <div className="flex items-center gap-1.5 px-2 py-1 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-950">
-                        <Link2 className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                        <input
-                          type="text"
-                          value={studioUrl}
-                          onChange={(e) => setStudioUrl(e.target.value)}
-                          placeholder={studioTab === 'video' ? 'YouTube लिंक / URL' : 'या HTTPS लिंक...'}
-                          className="w-full text-[11px] bg-transparent outline-none"
-                          style={{ color: theme.textPrimary }}
-                        />
-                      </div>
-                    </div>
-
-                    <button
-                      type="submit"
-                      disabled={isStudioPublishing || (!studioFile && !studioUrl.trim())}
-                      className="w-full min-h-[38px] py-1.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer disabled:opacity-50"
-                    >
-                      {isStudioPublishing ? 'प्रकाशित हो रहा है...' : '☁️ वैश्विक क्लाउड में प्रकाशित करें'}
-                    </button>
-                  </form>
-
-                  {/* Compact list of published items for active tab */}
-                  {studioItems.filter((it) => it.mediaType === studioTab).length > 0 && (
-                    <div className="space-y-1 max-h-28 overflow-y-auto pt-1 border-t border-emerald-500/20">
-                      {studioItems
-                        .filter((it) => it.mediaType === studioTab)
-                        .slice(0, 6)
-                        .map((item) => (
-                          <div key={item.id} className="flex items-center justify-between gap-2 text-[11px] px-2 py-1 rounded-md bg-black/5 dark:bg-white/5">
-                            <span className="truncate font-semibold">{item.title}</span>
-                            <button
-                              type="button"
-                              onClick={() => handleStudioDelete(item.id)}
-                              className="p-1 text-red-600 hover:bg-red-500/15 rounded cursor-pointer shrink-0"
-                              title="हटाएं"
-                            >
-                              <Trash2 className="w-3 h-3" />
-                            </button>
-                          </div>
-                        ))}
-                    </div>
-                  )}
-                </div>
-
-                <button
-                  type="button"
-                  id="settings-admin-panel-injector-btn"
-                  onClick={() => {
-                    onClose();
-                    window.dispatchEvent(new CustomEvent(OPEN_ADMIN_INJECTOR_EVENT));
-                  }}
-                  className="w-full min-h-[40px] py-2 px-3 rounded-xl border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-950 dark:text-amber-200 text-xs font-bold font-serif transition cursor-pointer flex items-center justify-center gap-1.5"
-                >
-                  <Database className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
-                  <span>
-                    {language === 'pb'
-                      ? `ਪ੍ਰਸ਼ਾਸਕ ਡੇਟਾ ਲੇਅਰ ਇੰਜੈਕਟਰ (${ADMIN_GRANTH_SLOTS.length} ਕਾਰਡ ਸਲੌਟ)`
-                      : language === 'en'
-                      ? `Admin Data Layer Injector (${ADMIN_GRANTH_SLOTS.length} Card Slots)`
-                      : `प्रशासक डेटा लेयर इंजेक्टर (${ADMIN_GRANTH_SLOTS.length} कार्ड स्लॉट्स)`}
-                  </span>
-                </button>
-
-                {/* Admin Data Backup & Restore Buttons */}
-                <div className="flex items-center gap-2 pt-1">
-                  <button
-                    type="button"
-                    onClick={handleExportJsonBackup}
-                    className="flex-1 min-h-[38px] py-1.5 px-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold font-serif transition cursor-pointer flex items-center justify-center gap-1 shadow-xs"
-                    title="Export all custom Admin slots as JSON backup"
-                  >
-                    <Download className="w-3.5 h-3.5 shrink-0" />
-                    <span>📥 डेटा बैकअप डाउनलोड करें</span>
-                  </button>
-                  <label className="flex-1 min-h-[38px] py-1.5 px-2.5 rounded-xl border border-amber-600/50 bg-amber-500/10 hover:bg-amber-500/20 text-amber-900 dark:text-amber-200 text-[11px] font-bold font-serif transition cursor-pointer flex items-center justify-center gap-1 text-center truncate">
-                    <Upload className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                    <span className="truncate">📤 बैकअप वापस लोड करें</span>
-                    <input type="file" accept=".json" onChange={handleImportJsonBackup} className="hidden" />
-                  </label>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleAdminLogout}
-                  className="w-full py-2 px-3 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold font-serif transition cursor-pointer shadow-xs flex items-center justify-center gap-1.5"
-                >
-                  <LogOut className="w-3.5 h-3.5" />
-                  <span>{language === 'pb' ? 'ਐਡਮਿਨ ਲੌਗ-ਆਉਟ ਕਰੋ' : language === 'en' ? 'Admin Logout' : 'एडमिन लॉग-आउट करें'}</span>
-                </button>
-              </div>
-          </div>
-          )}
 
           {/* Section 5: Daily Nitya Vani Notification */}
           <div className="space-y-4">

@@ -1,11 +1,15 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Maximize2,
+  Minimize2,
   X,
   Download,
   Share2,
   ChevronLeft,
   ChevronRight,
+  CheckCircle2,
+  AlertTriangle,
 } from 'lucide-react';
 import { Language } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
@@ -52,21 +56,21 @@ export function normalizeCloudinaryWallpaperUrl(rawUrl: string): string {
  */
 export const SACRED_CLOUDINARY_WALLPAPERS: TeerthItem[] = [
   {
-    id: 'satguru-ji-01',
+    id: 'charoyug-01',
     title: {
-      hi: 'सतगुरु कबीर साहेब पावन दर्शन १',
-      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੧',
-      en: 'Satguru Kabir Saheb Sacred Darshan 1',
+      hi: 'चारों युगों में सतगुरु कबीर साहेब दिव्य प्रकटन',
+      pb: 'ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਿਵਯ ਪ੍ਰਗਟਨ',
+      en: 'Divine Manifestation of Satguru Kabir Saheb Across Four Ages',
     },
     subtitle: {
-      hi: 'सत्यनाम अविनाशी सतगुरु कबीर साहेब पावन छवि',
-      pb: 'ਸਤਯਨਾਮ ਅਵਿਨਾਸ਼ੀ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਛਵੀ',
-      en: 'Sacred HD Wallpaper · Satguru Kabir Saheb',
+      hi: 'सतयुग में सत्यसुकृत, त्रेता में मुनिन्द्र, द्वापर में करुणामय और कलियुग में कबीर साहेब — चारों युगों में सत्यनाम की अखंड अमर ज्योति।',
+      pb: 'ਸਤਿਯੁਗ ਵਿੱਚ ਸਤਸੁਕ੍ਰਿਤ, ਤ੍ਰੇਤਾ ਵਿੱਚ ਮੁਨਿੰਦਰ, ਦੁਆਪਰ ਵਿੱਚ ਕਰੁਣਾਮਯ ਤੇ ਕਲਜੁਗ ਵਿੱਚ ਕਬੀਰ ਸਾਹੇਬ — ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਯਨਾਮ ਦੀ ਅਮਰ ਜੋਤੀ।',
+      en: 'Satsukrit in Sat Yuga, Munindra in Treta, Karunamaya in Dvapara, and Kabir Saheb in Kali Yuga — The Eternal Flame of Satyanaam.',
     },
     imageUrl: normalizeCloudinaryWallpaperUrl(
-      'https://res.cloudinary.com/h2q54ogt/image/upload/v1796797455/Satguru_ji_01.jpg'
+      'https://res.cloudinary.com/h2q54ogt/image/upload/v1797260108/Charoyug_01.jpg'
     ),
-    order: 1,
+    order: 0,
   },
   {
     id: 'satguru-ji-02',
@@ -144,8 +148,24 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
   const { theme, isDarkMode } = useAppTheme();
   const [lightboxItem, setLightboxItem] = useState<TeerthItem | null>(null);
   const [isGoldBorderOn, setIsGoldBorderOn] = useState(false);
+  const [imageFitMode, setImageFitMode] = useState<'contain' | 'cover'>('contain');
   const [cloudMedia, setCloudMedia] = useState<SacredMediaItem[]>([]);
   const [syncTick, setSyncTick] = useState(0);
+  const [statusMsg, setStatusMsg] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
+
+  const notifyStatus = (type: 'ok' | 'err', text: string) => {
+    setStatusMsg({ type, text });
+    window.setTimeout(() => {
+      setStatusMsg((prev) => (prev?.text === text ? null : prev));
+    }, 4500);
+  };
+
+  const getAttachmentUrl = (rawUrl: string): string => {
+    if (rawUrl.includes('res.cloudinary.com') && rawUrl.includes('/upload/')) {
+      return rawUrl.replace('/upload/', '/upload/fl_attachment/');
+    }
+    return rawUrl;
+  };
 
   useEffect(() => {
     Promise.all([ensureSlotBuiltinsLoaded(21), ensureSlotBuiltinsLoaded(60)])
@@ -238,9 +258,14 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
   const handleDownloadImage = async (item: TeerthItem) => {
     sacredHaptics.mediumTap();
     const safeUrl = normalizeCloudinaryWallpaperUrl(item.imageUrl);
+    if (!safeUrl) {
+      notifyStatus('err', language === 'pb' ? 'ਲਿੰਕ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।' : language === 'en' ? 'Image link unavailable.' : 'चित्र लिंक उपलब्ध नहीं है।');
+      return;
+    }
     try {
       if (!isGoldBorderOn) {
         const resp = await fetch(safeUrl, { mode: 'cors' });
+        if (!resp.ok) throw new Error('Fetch failed');
         const blob = await resp.blob();
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -249,7 +274,15 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        notifyStatus(
+          'ok',
+          language === 'pb'
+            ? 'ਵਾਲਪੇਪਰ ਡਾਊਨਲੋਡ ਹੋ ਗਿਆ!'
+            : language === 'en'
+            ? 'Wallpaper downloaded!'
+            : 'वॉलपेपर सफलतापूर्वक डाउनलोड हो गया!'
+        );
         return;
       }
 
@@ -289,10 +322,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
       ctx.fillText('❖', canvas.width - pad * 0.62, canvas.height - pad * 0.22);
 
       canvas.toBlob((blob) => {
-        if (!blob) {
-          window.open(safeUrl, '_blank');
-          return;
-        }
+        if (!blob) return;
         const dlUrl = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = dlUrl;
@@ -300,26 +330,82 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(dlUrl), 1000);
+        setTimeout(() => URL.revokeObjectURL(dlUrl), 1500);
+        notifyStatus(
+          'ok',
+          language === 'pb'
+            ? 'ਸੁਨਹਿਰੀ ਬਾਰਡਰ ਵਾਲਪੇਪਰ ਡਾਊਨਲੋਡ ਹੋ ਗਿਆ!'
+            : language === 'en'
+            ? 'Gold-framed wallpaper downloaded!'
+            : 'सुनहरे बॉर्डर सहित वॉलपेपर डाउनलोड हो गया!'
+        );
       }, 'image/png');
     } catch {
-      window.open(safeUrl, '_blank');
+      try {
+        const a = document.createElement('a');
+        a.href = getAttachmentUrl(safeUrl);
+        a.download = `saheb-world-${item.id}.jpg`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        notifyStatus(
+          'ok',
+          language === 'pb'
+            ? 'ਵਾਲਪੇਪਰ ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ...'
+            : language === 'en'
+            ? 'Downloading wallpaper...'
+            : 'वॉलपेपर डाउनलोड हो रहा है...'
+        );
+      } catch {
+        notifyStatus(
+          'err',
+          language === 'pb'
+            ? 'ਡਾਊਨਲੋਡ ਵਿੱਚ ਅਸਮਰੱਥ।'
+            : language === 'en'
+            ? 'Unable to download wallpaper on this device.'
+            : 'इस डिवाइस पर डाउनलोड में समस्या आई।'
+        );
+      }
     }
   };
 
   const handleShareImage = async (item: TeerthItem) => {
     sacredHaptics.lightTap();
-    const txt = `${item.title[language] || item.title.hi} — ${item.subtitle[language] || item.subtitle.hi}\n।।साहेब बंदगी साहेब।। 🙏 (Saheb World)`;
+    const title = item.title[language] || item.title.hi;
+    const sub = item.subtitle[language] || item.subtitle.hi;
+    const shareUrl = normalizeCloudinaryWallpaperUrl(item.imageUrl) || window.location.href;
+    const txt = `${title} — ${sub}\n${shareUrl}\n।। साहेब बंदगी साहेब ।। 🙏 (Saheb World)`;
     if (navigator.share) {
       try {
         await navigator.share({
-          title: item.title[language] || item.title.hi,
+          title,
           text: txt,
-          url: window.location.href,
+          url: shareUrl,
         });
-      } catch {}
-    } else {
-      navigator.clipboard.writeText(txt);
+        return;
+      } catch (err) {
+        if ((err as Error)?.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(txt);
+      notifyStatus(
+        'ok',
+        language === 'pb'
+          ? 'ਵੇਰਵਾ ਅਤੇ ਲਿੰਕ ਕਲਿੱਪਬੋਰਡ ਵਿੱਚ ਕਾਪੀ ਹੋ ਗਿਆ!'
+          : language === 'en'
+          ? 'Wallpaper details & link copied!'
+          : 'शीर्षक और लिंक क्लिपबोर्ड में कॉपी हो गया!'
+      );
+    } catch {
+      notifyStatus(
+        'err',
+        language === 'pb'
+          ? 'ਕਾਪੀ ਕਰਨ ਵਿੱਚ ਅਸਮਰੱਥ।'
+          : language === 'en'
+          ? 'Unable to copy right now.'
+          : 'कॉपी करने में समस्या आई।'
+      );
     }
   };
 
@@ -341,7 +427,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
               crossOrigin="anonymous"
               referrerPolicy="no-referrer"
               onError={(e) => {
-                (e.currentTarget as HTMLImageElement).src = '/Saheb_World_icon.jpg';
+                (e.currentTarget as HTMLImageElement).src = '/saheb_world_logo_main.jpg';
               }}
               className="w-full h-full object-cover rounded-full"
             />
@@ -368,31 +454,83 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            sacredHaptics.lightTap();
-            setIsGoldBorderOn((prev) => !prev);
-          }}
-          style={{
-            backgroundColor: isGoldBorderOn ? '#D97706' : theme.bgSecondary,
-            color: isGoldBorderOn ? '#FFFFFF' : theme.textPrimary,
-            borderColor: theme.accentGold,
-          }}
-          className="px-3 py-1.5 rounded-xl border font-serif font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shadow-2xs hover:opacity-90 whitespace-nowrap shrink-0 ml-auto"
-        >
-          <span>🖼️</span>
-          <span>
-            {language === 'pb'
-              ? `ਸੁਨਹਿਰੀ ਬਾਰਡਰ: ${isGoldBorderOn ? 'ਚਾਲੂ' : 'ਬੰਦ'}`
-              : language === 'en'
-              ? `Gold Border: ${isGoldBorderOn ? 'ON' : 'OFF'}`
-              : `सुनहरा बॉर्डर: ${isGoldBorderOn ? 'चालू' : 'बंद'}`}
-          </span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2 ml-auto shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              sacredHaptics.lightTap();
+              setImageFitMode((prev) => (prev === 'contain' ? 'cover' : 'contain'));
+            }}
+            style={{
+              backgroundColor: imageFitMode === 'cover' ? '#7F1D1D' : theme.bgSecondary,
+              color: imageFitMode === 'cover' ? '#FDE68A' : theme.textPrimary,
+              borderColor: theme.accentGold,
+            }}
+            className="px-3 py-1.5 rounded-xl border font-serif font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shadow-2xs hover:opacity-90 whitespace-nowrap"
+          >
+            {imageFitMode === 'cover' ? (
+              <Minimize2 className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+            ) : (
+              <Maximize2 className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+            )}
+            <span>
+              {imageFitMode === 'cover'
+                ? language === 'pb'
+                  ? 'ਪੂਰਾ ਫ੍ਰੇਮ (Cover)'
+                  : language === 'en'
+                  ? 'Fill Frame: Cover'
+                  : 'पूरा फ्रेम भरें (Cover)'
+                : language === 'pb'
+                ? 'ਪੂਰਾ ਚਿੱਤਰ (Contain)'
+                : language === 'en'
+                ? 'Full Image: Contain'
+                : 'पूरा चित्र (Contain)'}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              sacredHaptics.lightTap();
+              setIsGoldBorderOn((prev) => !prev);
+            }}
+            style={{
+              backgroundColor: isGoldBorderOn ? '#D97706' : theme.bgSecondary,
+              color: isGoldBorderOn ? '#FFFFFF' : theme.textPrimary,
+              borderColor: theme.accentGold,
+            }}
+            className="px-3 py-1.5 rounded-xl border font-serif font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shadow-2xs hover:opacity-90 whitespace-nowrap"
+          >
+            <span>🖼️</span>
+            <span>
+              {language === 'pb'
+                ? `ਸੁਨਹਿਰੀ ਬਾਰਡਰ: ${isGoldBorderOn ? 'ਚਾਲੂ' : 'ਬੰਦ'}`
+                : language === 'en'
+                ? `Gold Border: ${isGoldBorderOn ? 'ON' : 'OFF'}`
+                : `सुनहरा बॉर्डर: ${isGoldBorderOn ? 'चालू' : 'बंद'}`}
+            </span>
+          </button>
+        </div>
       </div>
 
-      {/* Responsive 1-2 Column Gallery Grid — spacious for both Landscape & Portrait images with full object-contain */}
+      {statusMsg && (
+        <div
+          className={`p-3 rounded-xl border text-xs sm:text-sm font-bold font-serif flex items-center gap-2 ${
+            statusMsg.type === 'ok'
+              ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-900 dark:text-emerald-200'
+              : 'border-red-500/40 bg-red-500/10 text-red-900 dark:text-red-200'
+          }`}
+        >
+          {statusMsg.type === 'ok' ? (
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+          ) : (
+            <AlertTriangle className="w-4 h-4 shrink-0" />
+          )}
+          <span>{statusMsg.text}</span>
+        </div>
+      )}
+
+      {/* Responsive 1-2 Column Gallery Grid — spacious for both Landscape & Portrait images with contain/cover toggle */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {wallpapers.map((item) => (
           <div
@@ -404,7 +542,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
             }}
             className="rounded-2xl border-2 shadow-md flex flex-col justify-between group overflow-hidden"
           >
-            {/* Full-Image Container: object-contain with safe padding so names & edges never clip on horizontal or vertical photos */}
+            {/* Image Container: object-contain (default) or object-cover */}
             <div
               onClick={() => {
                 sacredHaptics.lightTap();
@@ -430,27 +568,39 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
                     <div className="absolute bottom-1 right-1.5 text-[10px] text-amber-600 dark:text-amber-400 font-serif select-none pointer-events-none">❖═╝</div>
                   </>
                 )}
-                <img
-                  src={optimizeCloudinaryImageUrl(item.imageUrl)}
-                  alt={item.title[language] || item.title.hi}
-                  loading="lazy"
-                  crossOrigin="anonymous"
-                  referrerPolicy="no-referrer"
-                  onError={(e) => {
-                    const imgEl = e.currentTarget as HTMLImageElement;
-                    const rawUrl = getRawCloudinaryUrl(item.imageUrl);
-                    if (rawUrl && !imgEl.dataset.rawFallbackApplied && imgEl.src !== rawUrl) {
-                      imgEl.dataset.rawFallbackApplied = '1';
-                      imgEl.src = rawUrl;
-                      return;
+                <div
+                  className={
+                    imageFitMode === 'cover'
+                      ? 'w-full aspect-[4/3] overflow-hidden rounded-lg'
+                      : 'w-full flex items-center justify-center'
+                  }
+                >
+                  <img
+                    src={optimizeCloudinaryImageUrl(item.imageUrl)}
+                    alt={item.title[language] || item.title.hi}
+                    loading="lazy"
+                    crossOrigin="anonymous"
+                    referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      const imgEl = e.currentTarget as HTMLImageElement;
+                      const rawUrl = getRawCloudinaryUrl(item.imageUrl);
+                      if (rawUrl && !imgEl.dataset.rawFallbackApplied && imgEl.src !== rawUrl) {
+                        imgEl.dataset.rawFallbackApplied = '1';
+                        imgEl.src = rawUrl;
+                        return;
+                      }
+                      if (!imgEl.dataset.fallbackApplied) {
+                        imgEl.dataset.fallbackApplied = '1';
+                        imgEl.src = '/saheb_world_logo_main.jpg';
+                      }
+                    }}
+                    className={
+                      imageFitMode === 'cover'
+                        ? 'w-full h-full object-cover block rounded-lg'
+                        : 'w-full h-auto max-h-[380px] sm:max-h-[430px] object-contain block mx-auto rounded-lg'
                     }
-                    if (!imgEl.dataset.fallbackApplied) {
-                      imgEl.dataset.fallbackApplied = '1';
-                      imgEl.src = '/Saheb_World_icon.jpg';
-                    }
-                  }}
-                  className="w-full h-auto max-h-[380px] sm:max-h-[430px] object-contain block mx-auto"
-                />
+                  />
+                </div>
               </div>
 
               <button
@@ -522,164 +672,205 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
         ))}
       </div>
 
-      {/* Responsive Viewport-Safe Lightbox Modal */}
-      {lightboxItem && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightboxItem.title[language] || lightboxItem.title.hi}
-          onClick={() => setLightboxItem(null)}
-          className="fixed inset-0 z-[250] flex items-center justify-center p-2.5 sm:p-5 bg-black/88 backdrop-blur-md animate-fadeIn"
-        >
+      {/* Responsive Portal Lightbox Modal (never clipped by parent transforms) */}
+      {lightboxItem &&
+        typeof document !== 'undefined' &&
+        createPortal(
           <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl max-h-[92dvh] rounded-2xl border border-amber-500/40 bg-[#140E0A]/95 text-white shadow-2xl flex flex-col overflow-hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label={lightboxItem.title[language] || lightboxItem.title.hi}
+            onClick={() => setLightboxItem(null)}
+            className="fixed inset-0 z-[9999] flex items-center justify-center p-2 sm:p-5 bg-black/90 backdrop-blur-md animate-fadeIn"
           >
-            {/* Sticky Popup Header Bar (Close button always safely inside viewport) */}
-            <div className="shrink-0 flex items-center justify-between gap-3 px-4 py-3 border-b border-amber-500/25 bg-black/45">
-              <div className="min-w-0 flex items-center gap-2.5">
-                {wallpapers.length > 1 && lightboxIndex >= 0 && (
-                  <span className="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/35 text-amber-200 font-mono text-xs tabular-nums shrink-0">
-                    {lightboxIndex + 1} / {wallpapers.length}
-                  </span>
-                )}
-                <h3 className="font-serif font-bold text-sm sm:text-base text-amber-50 truncate">
-                  {lightboxItem.title[language] || lightboxItem.title.hi}
-                </h3>
-              </div>
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-5xl max-h-[94dvh] rounded-2xl border border-amber-500/45 bg-[#140E0A] text-white shadow-2xl flex flex-col overflow-hidden"
+            >
+              {/* Sticky Popup Header Bar */}
+              <div className="shrink-0 flex items-center justify-between gap-3 px-4 py-3 border-b border-amber-500/25 bg-black/60">
+                <div className="min-w-0 flex items-center gap-2.5">
+                  {wallpapers.length > 1 && lightboxIndex >= 0 && (
+                    <span className="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/35 text-amber-200 font-mono text-xs tabular-nums shrink-0">
+                      {lightboxIndex + 1} / {wallpapers.length}
+                    </span>
+                  )}
+                  <h3 className="font-serif font-bold text-sm sm:text-base text-amber-50 truncate">
+                    {lightboxItem.title[language] || lightboxItem.title.hi}
+                  </h3>
+                </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  sacredHaptics.lightTap();
-                  setLightboxItem(null);
-                }}
-                aria-label="Close"
-                className="w-9 h-9 rounded-full bg-white/15 hover:bg-red-600/80 border border-white/20 text-white flex items-center justify-center transition cursor-pointer shrink-0"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Flexible Image Canvas Viewport — full object-contain for both Portrait & Landscape */}
-            <div className="relative flex-1 min-h-0 flex items-center justify-center p-3 sm:p-5 bg-black/40 overflow-hidden">
-              {wallpapers.length > 1 && (
-                <button
-                  type="button"
-                  onClick={() => handleNavigateLightbox(-1)}
-                  aria-label="Previous wallpaper"
-                  className="absolute left-2 sm:left-3 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/65 hover:bg-amber-600/90 border border-amber-400/40 text-white flex items-center justify-center transition cursor-pointer shadow-lg"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-              )}
-
-              <div
-                className={`relative max-w-full max-h-full flex items-center justify-center transition-all duration-300 ${
-                  isGoldBorderOn
-                    ? 'border-[3px] border-amber-400 shadow-[0_0_28px_rgba(217,119,6,0.45)] rounded-2xl p-3 sm:p-5 bg-stone-900/90 ring-2 ring-amber-300/60'
-                    : 'border-0 p-1 bg-transparent'
-                }`}
-              >
-                {isGoldBorderOn && (
-                  <>
-                    <div className="absolute top-1 left-2 text-[11px] text-amber-400 font-serif select-none pointer-events-none">╔═❖</div>
-                    <div className="absolute top-1 right-2 text-[11px] text-amber-400 font-serif select-none pointer-events-none">❖═╗</div>
-                    <div className="absolute bottom-1 left-2 text-[11px] text-amber-400 font-serif select-none pointer-events-none">╚═❖</div>
-                    <div className="absolute bottom-1 right-2 text-[11px] text-amber-400 font-serif select-none pointer-events-none">❖═╝</div>
-                  </>
-                )}
-                <img
-                  src={optimizeCloudinaryImageUrl(lightboxItem.imageUrl)}
-                  alt={lightboxItem.title[language] || lightboxItem.title.hi}
-                  crossOrigin="anonymous"
-                  referrerPolicy="no-referrer"
-                  onError={(e) => {
-                    const imgEl = e.currentTarget as HTMLImageElement;
-                    const rawUrl = getRawCloudinaryUrl(lightboxItem.imageUrl);
-                    if (rawUrl && !imgEl.dataset.rawFallbackApplied && imgEl.src !== rawUrl) {
-                      imgEl.dataset.rawFallbackApplied = '1';
-                      imgEl.src = rawUrl;
-                      return;
-                    }
-                    if (!imgEl.dataset.fallbackApplied) {
-                      imgEl.dataset.fallbackApplied = '1';
-                      imgEl.src = '/Saheb_World_icon.jpg';
-                    }
-                  }}
-                  className="max-w-full max-h-[calc(92dvh-180px)] w-auto h-auto object-contain block rounded-lg"
-                />
-              </div>
-
-              {wallpapers.length > 1 && (
-                <button
-                  type="button"
-                  onClick={() => handleNavigateLightbox(1)}
-                  aria-label="Next wallpaper"
-                  className="absolute right-2 sm:right-3 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/65 hover:bg-amber-600/90 border border-amber-400/40 text-white flex items-center justify-center transition cursor-pointer shadow-lg"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              )}
-            </div>
-
-            {/* Sticky Popup Footer Bar */}
-            <div className="shrink-0 px-4 py-3 border-t border-amber-500/25 bg-black/50 space-y-2.5">
-              <p className="text-xs sm:text-sm font-serif text-amber-200/90 text-center break-words">
-                {lightboxItem.subtitle[language] || lightboxItem.subtitle.hi}
-              </p>
-
-              <div className="flex flex-wrap items-center justify-center gap-2">
                 <button
                   type="button"
                   onClick={() => {
                     sacredHaptics.lightTap();
-                    setIsGoldBorderOn((prev) => !prev);
+                    setLightboxItem(null);
                   }}
-                  className={`px-3 py-2 rounded-xl border text-xs font-serif font-bold inline-flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap ${
-                    isGoldBorderOn
-                      ? 'bg-amber-600 border-amber-400 text-white'
-                      : 'bg-white/10 border-amber-400/35 text-amber-100 hover:bg-white/15'
-                  }`}
+                  aria-label="Close"
+                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-red-600/85 border border-white/25 text-white flex items-center justify-center transition cursor-pointer shrink-0"
                 >
-                  <span>🖼️</span>
-                  <span>
-                    {language === 'pb'
-                      ? `ਸੁਨਹਿਰੀ ਬਾਰਡਰ: ${isGoldBorderOn ? 'ਚਾਲੂ' : 'ਬੰਦ'}`
-                      : language === 'en'
-                      ? `Gold Border: ${isGoldBorderOn ? 'ON' : 'OFF'}`
-                      : `सुनहरा बॉर्डर: ${isGoldBorderOn ? 'चालू' : 'बंद'}`}
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleDownloadImage(lightboxItem)}
-                  className="px-4 py-2 rounded-xl border border-amber-500 bg-[#7F1D1D] hover:bg-[#991B1B] text-amber-100 text-xs font-serif font-bold inline-flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap"
-                >
-                  <Download className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                  <span>
-                    {language === 'pb'
-                      ? 'ਵਾਲਪੇਪਰ ਡਾਊਨਲੋਡ'
-                      : language === 'en'
-                      ? 'Download Wallpaper'
-                      : 'वॉलपेपर डाउनलोड करें'}
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleShareImage(lightboxItem)}
-                  className="px-3.5 py-2 rounded-xl border border-amber-400/35 bg-white/10 hover:bg-white/15 text-amber-100 text-xs font-serif font-bold inline-flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap"
-                >
-                  <Share2 className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                  <span>{language === 'pb' ? 'ਸਾਂਝਾ ਕਰੋ' : language === 'en' ? 'Share' : 'शेयर करें'}</span>
+                  <X className="w-5 h-5" />
                 </button>
               </div>
+
+              {/* Flexible Image Canvas Viewport — contain (default) or cover */}
+              <div className="relative flex-1 min-h-0 flex items-center justify-center p-2.5 sm:p-4 bg-black/50 overflow-hidden">
+                {wallpapers.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => handleNavigateLightbox(-1)}
+                    aria-label="Previous wallpaper"
+                    className="absolute left-2 sm:left-3 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/70 hover:bg-amber-600/90 border border-amber-400/45 text-white flex items-center justify-center transition cursor-pointer shadow-lg"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                )}
+
+                <div
+                  className={`relative flex items-center justify-center transition-all duration-300 ${
+                    imageFitMode === 'cover' ? 'w-full h-[56dvh] sm:h-[64dvh]' : 'max-w-full max-h-full'
+                  } ${
+                    isGoldBorderOn
+                      ? 'border-[3px] border-amber-400 shadow-[0_0_28px_rgba(217,119,6,0.45)] rounded-2xl p-3 sm:p-4 bg-stone-900/95 ring-2 ring-amber-300/60'
+                      : 'border-0 p-1 bg-transparent'
+                  }`}
+                >
+                  {isGoldBorderOn && (
+                    <>
+                      <div className="absolute top-1 left-2 text-[11px] text-amber-400 font-serif select-none pointer-events-none">╔═❖</div>
+                      <div className="absolute top-1 right-2 text-[11px] text-amber-400 font-serif select-none pointer-events-none">❖═╗</div>
+                      <div className="absolute bottom-1 left-2 text-[11px] text-amber-400 font-serif select-none pointer-events-none">╚═❖</div>
+                      <div className="absolute bottom-1 right-2 text-[11px] text-amber-400 font-serif select-none pointer-events-none">❖═╝</div>
+                    </>
+                  )}
+                  <img
+                    src={optimizeCloudinaryImageUrl(lightboxItem.imageUrl)}
+                    alt={lightboxItem.title[language] || lightboxItem.title.hi}
+                    crossOrigin="anonymous"
+                    referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      const imgEl = e.currentTarget as HTMLImageElement;
+                      const rawUrl = getRawCloudinaryUrl(lightboxItem.imageUrl);
+                      if (rawUrl && !imgEl.dataset.rawFallbackApplied && imgEl.src !== rawUrl) {
+                        imgEl.dataset.rawFallbackApplied = '1';
+                        imgEl.src = rawUrl;
+                        return;
+                      }
+                      if (!imgEl.dataset.fallbackApplied) {
+                        imgEl.dataset.fallbackApplied = '1';
+                        imgEl.src = '/saheb_world_logo_main.jpg';
+                      }
+                    }}
+                    className={
+                      imageFitMode === 'cover'
+                        ? 'w-full h-full object-cover block rounded-lg'
+                        : 'max-w-full max-h-[calc(94dvh-195px)] w-auto h-auto object-contain block rounded-lg mx-auto'
+                    }
+                  />
+                </div>
+
+                {wallpapers.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => handleNavigateLightbox(1)}
+                    aria-label="Next wallpaper"
+                    className="absolute right-2 sm:right-3 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/70 hover:bg-amber-600/90 border border-amber-400/45 text-white flex items-center justify-center transition cursor-pointer shadow-lg"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                )}
+              </div>
+
+              {/* Sticky Popup Footer Bar */}
+              <div className="shrink-0 px-3.5 sm:px-4 py-3 border-t border-amber-500/25 bg-black/65 space-y-2.5">
+                <p className="max-h-20 overflow-y-auto text-xs sm:text-sm font-serif text-amber-200/90 text-center break-words px-1">
+                  {lightboxItem.subtitle[language] || lightboxItem.subtitle.hi}
+                </p>
+
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sacredHaptics.lightTap();
+                      setImageFitMode((prev) => (prev === 'contain' ? 'cover' : 'contain'));
+                    }}
+                    className={`px-3 py-2 rounded-xl border text-xs font-serif font-bold inline-flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap ${
+                      imageFitMode === 'cover'
+                        ? 'bg-amber-700 border-amber-400 text-white'
+                        : 'bg-white/10 border-amber-400/35 text-amber-100 hover:bg-white/15'
+                    }`}
+                  >
+                    {imageFitMode === 'cover' ? (
+                      <Minimize2 className="w-3.5 h-3.5 text-amber-200 shrink-0" />
+                    ) : (
+                      <Maximize2 className="w-3.5 h-3.5 text-amber-200 shrink-0" />
+                    )}
+                    <span>
+                      {imageFitMode === 'cover'
+                        ? language === 'pb'
+                          ? 'ਪੂਰਾ ਫ੍ਰੇਮ (Cover)'
+                          : language === 'en'
+                          ? 'Fill Frame: Cover'
+                          : 'पूरा फ्रेम भरें (Cover)'
+                        : language === 'pb'
+                        ? 'ਪੂਰਾ ਚਿੱਤਰ (Contain)'
+                        : language === 'en'
+                        ? 'Full Image: Contain'
+                        : 'पूरा चित्र (Contain)'}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sacredHaptics.lightTap();
+                      setIsGoldBorderOn((prev) => !prev);
+                    }}
+                    className={`px-3 py-2 rounded-xl border text-xs font-serif font-bold inline-flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap ${
+                      isGoldBorderOn
+                        ? 'bg-amber-600 border-amber-400 text-white'
+                        : 'bg-white/10 border-amber-400/35 text-amber-100 hover:bg-white/15'
+                    }`}
+                  >
+                    <span>🖼️</span>
+                    <span>
+                      {language === 'pb'
+                        ? `ਸੁਨਹਿਰੀ ਬਾਰਡਰ: ${isGoldBorderOn ? 'ਚਾਲੂ' : 'ਬੰਦ'}`
+                        : language === 'en'
+                        ? `Gold Border: ${isGoldBorderOn ? 'ON' : 'OFF'}`
+                        : `सुनहरा बॉर्डर: ${isGoldBorderOn ? 'चालू' : 'बंद'}`}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleDownloadImage(lightboxItem)}
+                    className="px-4 py-2 rounded-xl border border-amber-500 bg-[#7F1D1D] hover:bg-[#991B1B] text-amber-100 text-xs font-serif font-bold inline-flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap"
+                  >
+                    <Download className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                    <span>
+                      {language === 'pb'
+                        ? 'ਵਾਲਪੇਪਰ ਡਾਊਨਲੋਡ'
+                        : language === 'en'
+                        ? 'Download Wallpaper'
+                        : 'वॉलपेपर डाउनलोड करें'}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleShareImage(lightboxItem)}
+                    className="px-3.5 py-2 rounded-xl border border-amber-400/35 bg-white/10 hover:bg-white/15 text-amber-100 text-xs font-serif font-bold inline-flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap"
+                  >
+                    <Share2 className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                    <span>{language === 'pb' ? 'ਸਾਂਝਾ ਕਰੋ' : language === 'en' ? 'Share' : 'शेयर करें'}</span>
+                  </button>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 };

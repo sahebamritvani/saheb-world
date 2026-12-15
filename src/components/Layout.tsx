@@ -1926,8 +1926,24 @@ export const Layout: React.FC<LayoutProps> = ({
             borderColor: '#D97706',
             color: isDarkMode ? '#FDE68A' : '#6B1D1D',
           }}
-          className="fixed top-0 inset-x-0 z-50 h-[36px] border-b flex items-center justify-center px-3 select-none print:hidden shadow-xs"
+          className="fixed top-0 inset-x-0 z-50 h-[36px] border-b relative flex items-center justify-center px-3 select-none print:hidden shadow-xs"
         >
+          <div className="absolute left-2.5 sm:left-4 flex items-center gap-1.5">
+            <div className="w-6 h-6 rounded-full overflow-hidden border border-amber-500/60 bg-[#FFFDF8] shrink-0 shadow-2xs">
+              <img
+                src="/saheb_world_logo_main.jpg"
+                onError={(e) => {
+                  const imgEl = e.currentTarget;
+                  if (!imgEl.dataset.cdnFallback) {
+                    imgEl.dataset.cdnFallback = '1';
+                    imgEl.src = 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797096804/saheb_world_logo_main.jpg';
+                  }
+                }}
+                alt="Saheb World"
+                className="w-full h-full object-cover scale-[1.03]"
+              />
+            </div>
+          </div>
           <span className="font-serif font-black text-xs sm:text-sm md:text-base tracking-wide whitespace-nowrap shrink-0">
             {exactTop}
           </span>
@@ -1952,7 +1968,22 @@ export const Layout: React.FC<LayoutProps> = ({
           }}
           className="sticky top-0 z-40 border-b px-2 sm:px-3 py-1.5 flex flex-wrap sm:grid sm:grid-cols-[1fr_auto_1fr] items-center justify-between gap-1.5 sm:gap-2 min-h-[48px] shadow-md select-none w-full overflow-hidden"
         >
-          <span aria-hidden="true" className="hidden sm:inline" />
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="w-7 h-7 rounded-full overflow-hidden border border-amber-500/60 bg-[#FFFDF8] shrink-0 shadow-2xs">
+              <img
+                src="/saheb_world_logo_main.jpg"
+                onError={(e) => {
+                  const imgEl = e.currentTarget;
+                  if (!imgEl.dataset.cdnFallback) {
+                    imgEl.dataset.cdnFallback = '1';
+                    imgEl.src = 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797096804/saheb_world_logo_main.jpg';
+                  }
+                }}
+                alt="Saheb World"
+                className="w-full h-full object-cover scale-[1.03]"
+              />
+            </div>
+          </div>
           <span
             style={{ color: theme.sacredMaroon }}
             className="text-xs sm:text-sm md:text-base font-black font-serif tracking-wide whitespace-nowrap text-center truncate px-1 shrink-0"
@@ -2051,14 +2082,18 @@ export const Layout: React.FC<LayoutProps> = ({
                 title="Saheb World"
                 onClick={handleHeaderBrandTap}
               >
-                <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full overflow-hidden shrink-0 shadow-2xs border border-amber-600/35 bg-[#FFFDF8]">
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden shrink-0 shadow-2xs border border-amber-600/45 bg-[#FFFDF8]">
                   <img
-                    src="/pwa-maskable-192x192.png"
+                    src="/saheb_world_logo_main.jpg"
                     onError={(e) => {
-                      e.currentTarget.src = '/Saheb_World_icon.jpg';
+                      const imgEl = e.currentTarget;
+                      if (!imgEl.dataset.cdnFallback) {
+                        imgEl.dataset.cdnFallback = '1';
+                        imgEl.src = 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797096804/saheb_world_logo_main.jpg';
+                      }
                     }}
                     alt={t.appName}
-                    className="w-full h-full object-contain"
+                    className="w-full h-full object-cover scale-[1.03]"
                   />
                 </div>
                 <span
@@ -2092,9 +2127,9 @@ export const Layout: React.FC<LayoutProps> = ({
                 aria-label={language === 'pb' ? 'ਐਪ ਇੰਸਟਾਲ ਕਰੋ' : language === 'en' ? 'Install App' : 'ऐप इंस्टॉल करें'}
               >
                 <img
-                  src="/pwa-maskable-512x512.png"
+                  src="/saheb_world_logo_main.jpg"
                   onError={(e) => {
-                    e.currentTarget.src = '/Saheb_World_icon.jpg';
+                    e.currentTarget.src = '/pwa-maskable-512x512.png';
                   }}
                   alt=""
                   aria-hidden="true"
@@ -2484,12 +2519,12 @@ export const Layout: React.FC<LayoutProps> = ({
                         style={{ borderColor: theme.accentGold }}
                       >
                         <img
-                          src="/pwa-maskable-192x192.png"
+                          src="https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797096804/saheb_world_logo_main.jpg"
                           onError={(e) => {
-                            e.currentTarget.src = '/Saheb_World_icon.jpg';
+                            e.currentTarget.src = '/saheb_world_logo_main.jpg';
                           }}
                           alt={t.appName}
-                          className="w-full h-full object-contain"
+                          className="w-full h-full object-cover scale-[1.03]"
                         />
                       </div>
                     <div className="flex flex-col">
@@ -3025,7 +3060,7 @@ export const Layout: React.FC<LayoutProps> = ({
       </AnimatePresence>
 
       {/* Main App Body - Mobile-safe padding & horizontal clip so sticky Return headers freeze cleanly */}
-      <main className="flex-1 w-full max-w-full mx-auto px-2 xs:px-3 sm:px-4 py-3 sm:py-6 pb-12 overflow-x-clip transition-all duration-300">
+      <main className="flex-1 w-full max-w-full mx-auto px-2 xs:px-3 sm:px-4 py-3 sm:py-6 pb-28 overflow-x-clip transition-all duration-300">
         {children}
       </main>
 
@@ -3180,7 +3215,7 @@ export const Layout: React.FC<LayoutProps> = ({
             borderColor: '#F59E0B',
             color: '#FFFBEB',
           }}
-          className="fixed bottom-11 sm:bottom-12 right-3 sm:right-5 z-[40] flex flex-col items-center gap-0.5 p-1 rounded-full border-2 shadow-xl select-none print:hidden"
+          className="fixed bottom-28 right-3 z-30 flex flex-col items-center gap-0.5 p-1 rounded-full border-2 shadow-xl select-none print:hidden"
         >
           <button
             type="button"
@@ -3220,7 +3255,7 @@ export const Layout: React.FC<LayoutProps> = ({
         </aside>
       )}
 
-      {/* 🪷 Floating Quick-Access 100% Offline Saheb Assistant Lotus Button */}
+      {/* Floating Quick-Access 100% Offline Saheb Assistant Official Golden Emblem Button */}
       <button
         id="floating-saheb-assistant-btn"
         type="button"
@@ -3233,7 +3268,7 @@ export const Layout: React.FC<LayoutProps> = ({
           borderColor: '#F59E0B',
           color: '#FFFBEB',
         }}
-        className="fixed bottom-11 sm:bottom-12 left-3 sm:left-5 z-[40] w-10 h-10 sm:w-11 sm:h-11 rounded-full border-2 shadow-xl flex items-center justify-center transition-transform hover:scale-105 active:scale-95 cursor-pointer print:hidden text-lg"
+        className="fixed bottom-12 left-3 sm:left-5 z-40 w-11 h-11 rounded-full overflow-hidden border-2 shadow-xl flex items-center justify-center transition-transform hover:scale-105 active:scale-95 cursor-pointer print:hidden"
         title={
           language === 'pb'
             ? 'ਸਾਹੇਬ ਸਵਾਧਿਆਏ ਸਹਾਇਕ ਖੋਲ੍ਹੋ (100% ਆਫ਼ਲਾਈਨ)'
@@ -3243,7 +3278,14 @@ export const Layout: React.FC<LayoutProps> = ({
         }
         aria-label="Saheb Assistant"
       >
-        <span>🪷</span>
+        <img
+          src="https://res.cloudinary.com/h2q54ogt/image/upload/v1797096804/saheb_world_logo_main.jpg"
+          onError={(e) => {
+            e.currentTarget.src = '/saheb_world_logo_main.jpg';
+          }}
+          alt="Saheb World"
+          className="w-full h-full object-cover scale-[1.03]"
+        />
       </button>
 
       {/* Simplified Public PWA Install App Modal */}
@@ -3324,12 +3366,12 @@ export const Layout: React.FC<LayoutProps> = ({
                   <div className="flex flex-col items-center justify-center gap-2">
                     <div className="w-20 h-20 rounded-[22px] overflow-hidden border-2 border-amber-500/60 bg-[#FAF4E6] shadow-lg flex items-center justify-center">
                       <img
-                        src="/pwa-maskable-512x512.png"
+                        src="/saheb_world_logo_main.jpg"
                         onError={(e) => {
-                          e.currentTarget.src = '/Saheb_World_icon.jpg';
+                          e.currentTarget.src = '/pwa-maskable-512x512.png';
                         }}
                         alt="Saheb World App Icon"
-                        className="w-full h-full object-contain"
+                        className="w-full h-full object-cover scale-[1.03]"
                       />
                     </div>
                     <div className="space-y-1">
@@ -3365,13 +3407,13 @@ export const Layout: React.FC<LayoutProps> = ({
                       className="w-full min-h-[48px] py-3.5 px-4 rounded-xl font-black font-serif text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg hover:brightness-105 active:scale-[0.98] transition cursor-pointer"
                     >
                       <img
-                        src="/pwa-maskable-512x512.png"
+                        src="/saheb_world_logo_main.jpg"
                         onError={(e) => {
-                          e.currentTarget.src = '/Saheb_World_icon.jpg';
+                          e.currentTarget.src = '/pwa-maskable-512x512.png';
                         }}
                         alt=""
                         aria-hidden="true"
-                        className="w-5 h-5 rounded-md object-contain shrink-0 bg-[#FAF4E6]"
+                        className="w-5 h-5 rounded-full object-cover shrink-0 bg-[#FAF4E6]"
                       />
                       <span>
                         {language === 'pb'
@@ -3637,13 +3679,13 @@ export const Layout: React.FC<LayoutProps> = ({
                 className="min-h-[44px] px-3 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-serif font-bold text-xs flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
               >
                 <img
-                  src="/pwa-maskable-512x512.png"
+                  src="/saheb_world_logo_main.jpg"
                   onError={(e) => {
-                    e.currentTarget.src = '/Saheb_World_icon.jpg';
+                    e.currentTarget.src = '/pwa-maskable-512x512.png';
                   }}
                   alt=""
                   aria-hidden="true"
-                  className="w-4 h-4 rounded-[4px] object-contain shrink-0 bg-[#FAF4E6]"
+                  className="w-4 h-4 rounded-full object-cover shrink-0 bg-[#FAF4E6]"
                 />
                 <span>{language === 'pb' ? 'ਇੰਸਟਾਲ' : language === 'en' ? 'Install' : 'इनस्टॉल'}</span>
               </button>

@@ -27,6 +27,13 @@ import {
   ArrowDown,
   Zap,
   Film,
+  Image as ImageIcon,
+  UploadCloud,
+  Check,
+  ShieldCheck,
+  LogOut,
+  Video,
+  Cloud,
 } from 'lucide-react';
 import { SakhiVideoStudio } from './SakhiVideoStudio';
 import { Language } from '../types';
@@ -108,9 +115,33 @@ import {
   updateOrDeleteAnyItem,
   pushAllSlotsToFirestore,
 } from '../utils/sahebDataStore';
-import { testFirebaseConnection } from '../lib/firebase';
+import { auth, testFirebaseConnection } from '../lib/firebase';
+import { signOut } from 'firebase/auth';
+import { signInWithGoogleSmart } from '../services/seekerProfileService';
 import { pinAudioBlobForOffline, pinAudioForOffline } from '../services/offlineAudioCache';
-import { isAdminAuthenticated } from '../services/adminAuth';
+import {
+  DarshanObjectFit,
+  DarshanPortraitState,
+  getCustomDarshanState,
+  publishAdminDarshanPortrait,
+  resetAdminDarshanPortrait,
+  subscribeToCustomPortraitState,
+  updateAdminDarshanObjectFit,
+} from '../services/customPortraitStore';
+import {
+  bulkPublishCloudinaryGalleryImages,
+  normalizeCloudinaryUrlForDedup,
+  subscribeToSacredMedia,
+  publishAdminSacredMedia,
+  deleteAdminSacredMedia,
+  SacredMediaItem,
+  SacredMediaType,
+} from '../services/sacredMediaService';
+import {
+  isAdminAuthenticated,
+  setAdminAuthenticated,
+  isFirebaseAdminVerified,
+} from '../services/adminAuth';
 import { SAKHI_SANGRAH_ANG_METADATA } from '../data/granths/masterGranthIndex';
 import { KABIR_SAGAR_BODHS } from '../data/granths/kabirSagar';
 import { BIJAK_11_SECTIONS } from '../data/granths/bijakGranth';
@@ -708,6 +739,133 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
   const [itemSearchQuery, setItemSearchQuery] = useState<string>('');
   const [visibleUnifiedCount, setVisibleUnifiedCount] = useState<number>(40);
 
+  // 1-Click Bulk Cloudinary Upload to Firebase State
+  const [bulkUrlsText, setBulkUrlsText] = useState<string>('');
+  const [isAnalyzingBulk, setIsAnalyzingBulk] = useState<boolean>(false);
+  const [bulkAnalysisProgress, setBulkAnalysisProgress] = useState<string>('');
+  const [bulkSuccessMessage, setBulkSuccessMessage] = useState<string | null>(null);
+  const [bulkErrorMessage, setBulkErrorMessage] = useState<string | null>(null);
+  const [bulkScannedItems, setBulkScannedItems] = useState<
+    Array<{ url: string; titleHi: string; descriptionHi: string; category: string; tags: string[] }>
+  >([]);
+  const [, setBulkAddedCount] = useState<number>(0);
+  const [, setBulkSkippedCount] = useState<number>(0);
+  const [isBulkCardExpanded, setIsBulkCardExpanded] = useState<boolean>(true);
+
+  const handleAutoGenerateAndSaveToFirebase = async () => {
+    setBulkErrorMessage(null);
+    setBulkSuccessMessage(null);
+
+    const rawLines = bulkUrlsText
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => l.length > 0 && /^https?:\/\//i.test(l));
+
+    if (rawLines.length === 0) {
+      setBulkErrorMessage('कृपया कम से कम एक मान्य Cloudinary छवि URL दर्ज करें।');
+      return;
+    }
+
+    // De-duplicate URLs within the input itself
+    const uniqueUrls: string[] = [];
+    const seenInInput = new Set<string>();
+    for (const url of rawLines) {
+      const key = normalizeCloudinaryUrlForDedup(url);
+      if (!seenInInput.has(key)) {
+        seenInInput.add(key);
+        uniqueUrls.push(url);
+      }
+    }
+
+    setIsAnalyzingBulk(true);
+    setBulkAnalysisProgress(`Gemini Vision AI द्वारा ${uniqueUrls.length} छवियों का विश्लेषण शुरू हो रहा है...`);
+
+    try {
+      const resp = await fetch('/api/bulk-analyze-cloudinary-images', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ urls: uniqueUrls }),
+      });
+
+      if (!resp.ok) {
+        const errJson = await resp.json().catch(() => ({}));
+        throw new Error(errJson.error || 'AI विश्लेषण में तकनीकी समस्या आई।');
+      }
+
+      const { results } = await resp.json();
+      if (!Array.isArray(results) || results.length === 0) {
+        throw new Error('छवियों का विवरण तैयार नहीं हो सका।');
+      }
+
+      setBulkAnalysisProgress('फायरस्टोर डेटाबेस में सुरक्षित सेव किया जा रहा है...');
+
+      const publishResult = await bulkPublishCloudinaryGalleryImages(results);
+
+      setBulkAddedCount(publishResult.addedCount);
+      setBulkSkippedCount(publishResult.skippedDuplicateCount);
+      setBulkScannedItems(
+        publishResult.items.map((it) => ({
+          url: it.mediaUrl,
+          titleHi: it.title,
+          descriptionHi: it.description || '',
+          category: it.category || 'दिव्य दर्शन',
+          tags: it.tags || [],
+        }))
+      );
+
+      if (publishResult.addedCount > 0) {
+        let msg = publishResult.cloudSynced
+          ? `सफलतापूर्वक Firebase में जुड़ गए! (${publishResult.addedCount} नई तस्वीरें)`
+          : `गैलरी में जुड़ गए (${publishResult.addedCount} नई तस्वीरें — स्थानीय सेव)। सभी डिवाइस पर स्थायी Firebase सिंक के लिए कृपया ऊपर Google एडमिन साइन-इन सक्रिय करें।`;
+        if (publishResult.skippedDuplicateCount > 0) {
+          msg += ` • ${publishResult.skippedDuplicateCount} पहले से मौजूद लिंक छोड़े गए (डुप्लीकेट रोके गए)`;
+        }
+        if (publishResult.cloudSynced) {
+          msg += `। सभी यूज़र्स के ऐप की गैलरी में सबसे ऊपर (Latest) तुरंत लाइव कर दी गई हैं।`;
+        }
+        setBulkSuccessMessage(msg);
+        setBulkUrlsText('');
+      } else if (publishResult.skippedDuplicateCount > 0) {
+        setBulkSuccessMessage(
+          `सभी ${publishResult.skippedDuplicateCount} लिंक पहले से गैलरी / Firebase में मौजूद हैं (डुप्लीकेट होने से सुरक्षित रोका गया)।`
+        );
+      } else {
+        setBulkErrorMessage('कोई नई छवि नहीं जोड़ी जा सकी।');
+      }
+    } catch (err: any) {
+      setBulkErrorMessage(err?.message || 'छवियां प्रोसेस करने में त्रुटि हुई।');
+    } finally {
+      setIsAnalyzingBulk(false);
+      setBulkAnalysisProgress('');
+    }
+  };
+
+  const handleLoadSampleCloudinaryUrls = () => {
+    const sampleUrls = [
+      'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797260108/Charoyug_01.jpg',
+      'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1796797457/Satguru_ji_02.jpg',
+      'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1796797451/Satguru_ji_03.jpg',
+      'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1796797501/Satguruji_04.jpg',
+      'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1796797466/Satguru_ji_05.jpg',
+    ].join('\n');
+    setBulkUrlsText(sampleUrls);
+    setBulkSuccessMessage(null);
+    setBulkErrorMessage(null);
+  };
+
+  const handlePasteFromClipboard = async () => {
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.readText) {
+        const text = await navigator.clipboard.readText();
+        if (text.trim()) {
+          setBulkUrlsText((prev) => (prev.trim() ? `${prev.trim()}\n${text.trim()}` : text.trim()));
+        }
+      }
+    } catch {
+      // Non-fatal fallback
+    }
+  };
+
   // Direct Easy Hindi Form State
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [editingId, setEditingId] = useState<string | undefined>(undefined);
@@ -867,15 +1025,172 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
     return SGGS_21_CHAPTERS.find((c) => c.number === selectedSggsChapterNum) || SGGS_21_CHAPTERS[0];
   }, [isSggsSlot, selectedSggsChapterNum]);
 
+  // Consolidated Authorized Admin Panel state (Darshan Portrait + Sacred Media Studio)
+  const [portraitState, setPortraitState] = useState<DarshanPortraitState>(() => getCustomDarshanState());
+  const [isUploadingPortrait, setIsUploadingPortrait] = useState<boolean>(false);
+  const darshanInputRef = useRef<HTMLInputElement>(null);
+  const [adminNotice, setAdminNotice] = useState<string | null>(null);
+  const [studioTab, setStudioTab] = useState<SacredMediaType>('image');
+  const [studioItems, setStudioItems] = useState<SacredMediaItem[]>([]);
+  const [studioTitle, setStudioTitle] = useState<string>('');
+  const [studioUrl, setStudioUrl] = useState<string>('');
+  const [studioFile, setStudioFile] = useState<File | null>(null);
+  const [isStudioPublishing, setIsStudioPublishing] = useState<boolean>(false);
+  const [isAuthorizedPanelExpanded, setIsAuthorizedPanelExpanded] = useState<boolean>(true);
+  const [isGoogleAdminLinking, setIsGoogleAdminLinking] = useState<boolean>(false);
+
   useEffect(() => {
     const syncAdmin = () => setIsAdmin(isAdminAuthenticated());
     window.addEventListener('sahebworld:admin-auth-change', syncAdmin);
     window.addEventListener('storage', syncAdmin);
+    const unsubPortrait = subscribeToCustomPortraitState((next) => setPortraitState(next));
+    const unsubMedia = subscribeToSacredMedia((items) => setStudioItems(items));
     return () => {
       window.removeEventListener('sahebworld:admin-auth-change', syncAdmin);
       window.removeEventListener('storage', syncAdmin);
+      unsubPortrait();
+      unsubMedia();
     };
   }, []);
+
+  const handleAdminLogout = async () => {
+    try {
+      await signOut(auth);
+    } catch {}
+    setAdminAuthenticated(false);
+    setIsAdmin(false);
+    setAdminNotice(null);
+    onClose();
+  };
+
+  const handleAdminGoogleLink = async () => {
+    if (isGoogleAdminLinking) return;
+    setIsGoogleAdminLinking(true);
+    setAdminNotice(null);
+    try {
+      const res = await signInWithGoogleSmart('admin');
+      if (res.redirected) {
+        setAdminNotice('Google व्यवस्थापक साइन-इन के लिए आगे बढ़ रहे हैं...');
+        return;
+      }
+      if (res.error) {
+        setAdminNotice(`✗ ${res.error}`);
+      } else {
+        setAdminNotice('✓ Google क्लाउड एडमिन लिंक सफल!');
+      }
+    } catch (err: unknown) {
+      setAdminNotice(`✗ ${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      setIsGoogleAdminLinking(false);
+      setTimeout(() => setAdminNotice(null), 4000);
+    }
+  };
+
+  const handleAdminPortraitUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!isAdmin) return;
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setIsUploadingPortrait(true);
+    try {
+      const res = await publishAdminDarshanPortrait(file, portraitState.objectFit);
+      if (res.syncedToCloud) {
+        setAdminNotice(
+          language === 'pb'
+            ? '✓ ਪਾਵਨ ਸਰੂਪ ਅਪਡੇਟ ਤੇ ਕਲਾਉਡ ਸਿੰਕ ਸਫਲ!'
+            : language === 'en'
+            ? '✓ Portrait updated & synced globally!'
+            : '✓ पावन स्वरूप अपडेट व ग्लोबल सिंक सफल!'
+        );
+      } else if (res.savedLocally) {
+        setAdminNotice(
+          language === 'pb'
+            ? '✓ ਪਾਵਨ ਸਰੂਪ IndexedDB ਵਿੱਚ ਸਥਾਈ ਤੌਰ ਤੇ ਸੇਵ ਹੋਇਆ!'
+            : language === 'en'
+            ? '✓ Portrait saved permanently in IndexedDB!'
+            : '✓ पावन स्वरूप स्थायी रूप से IndexedDB में सहेजा गया!'
+        );
+      } else {
+        setAdminNotice(
+          res.error ||
+            (language === 'pb'
+              ? '✓ ਪਾਵਨ ਸਰੂਪ ਡਿਵਾਈਸ ਤੇ ਸੁਰੱਖਿਅਤ ਸੇਵ ਹੋਇਆ!'
+              : language === 'en'
+              ? '✓ Portrait saved locally on device!'
+              : '✓ पावन स्वरूप सफलतापूर्वक सहेजा गया!')
+        );
+      }
+    } catch (err: any) {
+      setAdminNotice(
+        err?.message ||
+          (language === 'pb' ? 'ਚਿੱਤਰ ਪ੍ਰਕਿਰਿਆ ਵਿੱਚ ਗਲਤੀ' : language === 'en' ? 'Image upload error' : 'छवि संसाधन में त्रुटि')
+      );
+    } finally {
+      setIsUploadingPortrait(false);
+      setTimeout(() => setAdminNotice(null), 4500);
+    }
+  };
+
+  const handleAdminObjectFit = async (fit: DarshanObjectFit) => {
+    if (!isAdmin) return;
+    await updateAdminDarshanObjectFit(fit);
+    setAdminNotice(fit === 'contain' ? '✓ पूर्ण चित्र (Contain)' : '✓ फ़्रेम फ़िट (Cover)');
+    setTimeout(() => setAdminNotice(null), 2500);
+  };
+
+  const handleAdminResetPortrait = async () => {
+    if (!isAdmin) return;
+    await resetAdminDarshanPortrait();
+    setAdminNotice(
+      language === 'pb'
+        ? '✓ ਪਾਵਨ ਦਰਸ਼ਨ ਸਰੂਪ ਰੀਸੈੱਟ ਹੋ ਗਿਆ'
+        : language === 'en'
+        ? '✓ Portrait reset to default'
+        : '✓ पावन दर्शन स्वरूप रीसेट हो गया'
+    );
+    setTimeout(() => setAdminNotice(null), 3000);
+  };
+
+  const handleStudioPublish = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!isAdmin) return;
+    setIsStudioPublishing(true);
+    const res = await publishAdminSacredMedia({
+      mediaType: studioTab,
+      title: studioTitle,
+      mediaUrl: studioUrl,
+      file: studioFile,
+      category: studioTab === 'video' ? 'anurag' : studioTab === 'audio' ? 'satsang' : 'darshan',
+      speakerOrArtist: 'सतगुरु कबीर साहेब आश्रम',
+    });
+    setIsStudioPublishing(false);
+    if (res.success) {
+      setStudioTitle('');
+      setStudioUrl('');
+      setStudioFile(null);
+      setAdminNotice(
+        studioTab === 'image'
+          ? '✓ पावन छवि दर्शन गैलरी में प्रकाशित हो गई!'
+          : studioTab === 'audio'
+          ? '✓ ऑडियो वाणी क्लाउड लाइब्रेरी में प्रकाशित हो गई!'
+          : '✓ सत्संग वीडियो दर्शन में प्रकाशित हो गया!'
+      );
+    } else {
+      setAdminNotice(`✗ ${res.error}`);
+    }
+    setTimeout(() => setAdminNotice(null), 4500);
+  };
+
+  const handleStudioDelete = async (mediaId: string) => {
+    if (!isAdmin) return;
+    const res = await deleteAdminSacredMedia(mediaId);
+    if (res.success) {
+      setAdminNotice('✓ सामग्री क्लाउड से हटाई गई');
+      setTimeout(() => setAdminNotice(null), 3000);
+    } else {
+      setAdminNotice(`✗ ${res.error}`);
+    }
+  };
 
   useEffect(() => {
     if (isOpen && (!isAdmin || (import.meta.env.PROD && !isAdminAuthenticated()))) {
@@ -3432,7 +3747,11 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
               style={{ color: theme.sacredMaroon }}
               className="text-xs sm:text-sm font-black font-serif leading-tight truncate"
             >
-              प्रशासक डेटा लेयर इंजेक्टर ({totalSlots} स्लॉट्स)
+              {language === 'pb'
+                ? `ਪ੍ਰਸ਼ਾਸਕ ਟੂਲ — ਸਤਗੁਰੂ ਸਾਹੇਬ ਐਡਮਿਨ ਪੈਨਲ (${totalSlots} ਸਲੋਟ)`
+                : language === 'en'
+                ? `Admin Tools — Satguru Saheb Admin Panel (${totalSlots} Slots)`
+                : `प्रशासक टूल — सतगुरु साहेब एडमिन पैनल (Authorized) (${totalSlots} स्लॉट्स)`}
             </h2>
             <span className="hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-300">
               Live + IndexedDB
@@ -3447,7 +3766,16 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
               className="min-h-[32px] px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold font-serif transition cursor-pointer flex items-center gap-1 shadow-xs"
             >
               <Download className="w-3 h-3 shrink-0" />
-              <span>📥 Backup JSON</span>
+              <span className="hidden xs:inline">📥 Backup JSON</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleAdminLogout}
+              className="min-h-[32px] px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold font-serif transition cursor-pointer flex items-center gap-1 shadow-xs"
+              title="Admin Logout"
+            >
+              <LogOut className="w-3 h-3 shrink-0" />
+              <span className="hidden sm:inline">लॉग-आउट</span>
             </button>
             <button
               type="button"
@@ -3482,6 +3810,275 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
               <span>{actionError}</span>
             </div>
           )}
+
+          {/* Consolidated Authorized Admin Panel (Darshan Portrait + Media Studio + Auth Controls) */}
+          <div
+            id="admin-tools-authorized-panel"
+            style={{
+              backgroundColor: isDarkMode ? '#1E293B' : '#ECFDF5',
+              borderColor: '#10B981',
+            }}
+            className="p-3.5 sm:p-4 rounded-2xl border-2 space-y-3 shadow-xs"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => setIsAuthorizedPanelExpanded((v) => !v)}
+                className="flex items-center gap-2 text-left cursor-pointer min-w-0 flex-1"
+              >
+                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span style={{ color: isDarkMode ? '#6EE7B7' : '#059669' }} className="text-xs sm:text-sm font-black font-serif truncate">
+                  👑 सतगुरु साहेब एडमिन पैनल (Authorized)
+                </span>
+                {isAuthorizedPanelExpanded ? (
+                  <ChevronUp className="w-4 h-4 text-emerald-600 shrink-0" />
+                ) : (
+                  <ChevronDown className="w-4 h-4 text-emerald-600 shrink-0" />
+                )}
+              </button>
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500/30">
+                  {isFirebaseAdminVerified() ? '☁️ Cloud Active' : '🔐 PIN Active'}
+                </span>
+                {!isFirebaseAdminVerified() && (
+                  <button
+                    type="button"
+                    disabled={isGoogleAdminLinking}
+                    onClick={handleAdminGoogleLink}
+                    className="px-2 py-0.5 rounded-lg border border-amber-600/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-950 dark:text-amber-200 text-[10px] font-bold font-serif cursor-pointer flex items-center gap-1"
+                  >
+                    <Cloud className="w-3 h-3 shrink-0" />
+                    <span>{isGoogleAdminLinking ? 'लिंक...' : 'Google लिंक'}</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {adminNotice && (
+              <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-xs font-bold text-center text-amber-950 dark:text-amber-200">
+                {adminNotice}
+              </div>
+            )}
+
+            {isAuthorizedPanelExpanded && (
+              <div className="space-y-3">
+                <p className="text-xs font-serif leading-relaxed" style={{ color: theme.textSecondary }}>
+                  {language === 'pb'
+                    ? 'ਤੁਸੀਂ ਅਧਿਕਾਰਤ ਐਡਮਿਨ ਵਜੋਂ ਪ੍ਰਮਾਣਿਤ ਹੋ। ਸਲਾਟ-੧੪ ਪਾਵਨ ਦਰਸ਼ਨ ਸਰੂਪ, ਮੀਡੀਆ ਸਟੂਡੀਓ ਤੇ ਕਲਾਉਡ ਸਿੰਕ ਇੱਥੇ ਇੱਕੋ ਥਾਂ ਉਪਲਬਧ ਹਨ।'
+                    : language === 'en'
+                    ? 'You are authenticated as Authorized Admin. Slot 14 Darshan Portrait, Media Studio, and Cloud Controls are unified here.'
+                    : 'आप अधिकृत एडमिन के रूप में प्रमाणित हैं। स्लॉट-१४ पावन दर्शन स्वरूप, पवित्र मीडिया स्टूडियो एवं संपूर्ण प्रबंधन यहाँ एक ही स्थान पर सक्रिय है।'}
+                </p>
+
+                {/* Admin-Only Darshan Swaroop Manager (Slot #14 Portrait) */}
+                <div className="p-3 rounded-xl border border-emerald-500/30 bg-white/75 dark:bg-zinc-900/75 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-black font-serif text-emerald-900 dark:text-emerald-300">
+                      🖼️ पावन दर्शन स्वरूप प्रबंधन (Slot #14 Darshan Settings)
+                    </span>
+                  </div>
+
+                  {portraitState.imageData && (
+                    <div className="flex items-center gap-3">
+                      <img
+                        src={portraitState.imageData}
+                        alt="Current Darshan Portrait"
+                        className={`w-14 h-16 rounded-lg border border-amber-500/40 bg-stone-900 ${portraitState.objectFit === 'cover' ? 'object-cover' : 'object-contain'}`}
+                      />
+                      <div className="flex-1 flex flex-wrap gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => handleAdminObjectFit('contain')}
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer transition ${
+                            portraitState.objectFit === 'contain'
+                              ? 'bg-emerald-600 text-white border-emerald-600'
+                              : 'border-stone-300 dark:border-zinc-700'
+                          }`}
+                        >
+                          पूर्ण चित्र (Contain)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleAdminObjectFit('cover')}
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer transition ${
+                            portraitState.objectFit === 'cover'
+                              ? 'bg-emerald-600 text-white border-emerald-600'
+                              : 'border-stone-300 dark:border-zinc-700'
+                          }`}
+                        >
+                          फ़्रेम भरें (Cover)
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  <input
+                    ref={darshanInputRef}
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/*"
+                    onChange={handleAdminPortraitUpload}
+                    className="hidden"
+                  />
+
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      disabled={isUploadingPortrait}
+                      onClick={() => darshanInputRef.current?.click()}
+                      className="flex-1 min-h-[40px] py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold font-serif transition cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-60"
+                    >
+                      <Upload className="w-3.5 h-3.5" />
+                      <span>{isUploadingPortrait ? 'अपलोड...' : portraitState.imageData ? 'पावन चित्र बदलें' : 'पावन चित्र अपलोड करें'}</span>
+                    </button>
+
+                    {portraitState.imageData && (
+                      <button
+                        type="button"
+                        onClick={handleAdminResetPortrait}
+                        className="min-h-[40px] py-2 px-3 rounded-xl border border-stone-300 dark:border-zinc-700 text-xs font-bold font-serif hover:bg-black/5 transition cursor-pointer flex items-center gap-1"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" />
+                        <span>डिफ़ॉल्ट चित्र पर लौटें</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* Unified Admin Media Studio (Images, Audio & Video) */}
+                <div className="p-3 rounded-xl border border-emerald-500/30 bg-white/75 dark:bg-zinc-900/75 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <span className="text-xs font-black font-serif text-emerald-900 dark:text-emerald-300">
+                      📡 पावन मीडिया अपलोड स्टूडियो (Admin-Only)
+                    </span>
+                    <span className="text-[10px] font-mono opacity-75">
+                      🖼️ {studioItems.filter((i) => i.mediaType === 'image').length} • 🎵 {studioItems.filter((i) => i.mediaType === 'audio').length} • 🎬 {studioItems.filter((i) => i.mediaType === 'video').length}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {[
+                      { id: 'image' as SacredMediaType, label: '🖼️ छवि (Image)', icon: ImageIcon },
+                      { id: 'audio' as SacredMediaType, label: '🎵 ऑडियो', icon: Music },
+                      { id: 'video' as SacredMediaType, label: '🎬 वीडियो', icon: Video },
+                    ].map((tab) => (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => {
+                          setStudioTab(tab.id);
+                          setStudioFile(null);
+                          setStudioUrl('');
+                        }}
+                        className={`py-1.5 px-2 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
+                          studioTab === tab.id
+                            ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
+                            : 'border-stone-300 dark:border-zinc-700 hover:bg-black/5'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <form onSubmit={handleStudioPublish} className="space-y-2">
+                    <input
+                      type="text"
+                      required
+                      value={studioTitle}
+                      onChange={(e) => setStudioTitle(e.target.value)}
+                      placeholder={
+                        studioTab === 'image'
+                          ? 'छवि का शीर्षक (उदा. मगहर पावन धाम)'
+                          : studioTab === 'audio'
+                          ? 'ऑडियो का शीर्षक (उदा. संध्या आरती)'
+                          : 'वीडियो का शीर्षक (उदा. कबीर वाणी सत्संग)'
+                      }
+                      className="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-xs font-bold outline-none"
+                      style={{ color: theme.textPrimary }}
+                    />
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <label className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-dashed border-emerald-600/50 text-[11px] font-bold cursor-pointer hover:bg-emerald-500/10 truncate">
+                        <Upload className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span className="truncate">
+                          {studioFile
+                            ? studioFile.name
+                            : studioTab === 'image'
+                            ? 'छवि चुनें'
+                            : studioTab === 'audio'
+                            ? 'MP3 चुनें'
+                            : 'MP4 चुनें'}
+                        </span>
+                        <input
+                          type="file"
+                          accept={
+                            studioTab === 'image'
+                              ? 'image/jpeg,image/png,image/webp,image/*'
+                              : studioTab === 'audio'
+                              ? 'audio/*,.mp3,.wav,.m4a'
+                              : 'video/mp4,video/webm,video/*'
+                          }
+                          onChange={(e) => setStudioFile(e.target.files?.[0] || null)}
+                          className="hidden"
+                        />
+                      </label>
+
+                      <div className="flex items-center gap-1.5 px-2 py-1 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-950">
+                        <Link2 className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                        <input
+                          type="text"
+                          value={studioUrl}
+                          onChange={(e) => setStudioUrl(e.target.value)}
+                          placeholder={studioTab === 'video' ? 'YouTube लिंक / URL' : 'या HTTPS लिंक...'}
+                          className="w-full text-[11px] bg-transparent outline-none"
+                          style={{ color: theme.textPrimary }}
+                        />
+                      </div>
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={isStudioPublishing || (!studioFile && !studioUrl.trim())}
+                      className="w-full min-h-[38px] py-1.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer disabled:opacity-50"
+                    >
+                      {isStudioPublishing ? 'प्रकाशित हो रहा है...' : '☁️ वैश्विक क्लाउड में प्रकाशित करें'}
+                    </button>
+                  </form>
+
+                  {studioItems.filter((it) => it.mediaType === studioTab).length > 0 && (
+                    <div className="space-y-1 max-h-28 overflow-y-auto pt-1 border-t border-emerald-500/20">
+                      {studioItems
+                        .filter((it) => it.mediaType === studioTab)
+                        .slice(0, 8)
+                        .map((item) => (
+                          <div key={item.id} className="flex items-center justify-between gap-2 text-[11px] px-2 py-1 rounded-md bg-black/5 dark:bg-white/5">
+                            <span className="truncate font-semibold">{item.title}</span>
+                            <button
+                              type="button"
+                              onClick={() => handleStudioDelete(item.id)}
+                              className="p-1 text-red-600 hover:bg-red-500/15 rounded cursor-pointer shrink-0"
+                              title="हटाएं"
+                            >
+                              <Trash2 className="w-3 h-3" />
+                            </button>
+                          </div>
+                        ))}
+                    </div>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleAdminLogout}
+                  className="w-full py-2 px-3 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold font-serif transition cursor-pointer shadow-xs flex items-center justify-center gap-1.5"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>{language === 'pb' ? 'ਐਡਮਿਨ ਲੌਗ-ਆਉਟ ਕਰੋ' : language === 'en' ? 'Admin Logout' : 'एडमिन लॉग-आउट करें'}</span>
+                </button>
+              </div>
+            )}
+          </div>
 
           {/* 1-Click Full Data Backup & Restore (.JSON) Section at Top of Admin Injector */}
           <div
@@ -3673,6 +4270,226 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                 </span>
               </button>
             </div>
+          </div>
+
+          {/* 1-Click Bulk Cloudinary Upload to Firebase Card */}
+          <div
+            style={{
+              backgroundColor: isDarkMode ? 'rgba(217, 119, 6, 0.08)' : 'rgba(254, 243, 199, 0.65)',
+              borderColor: '#F59E0B',
+            }}
+            className="p-3.5 sm:p-4 rounded-2xl border-2 space-y-3.5 shadow-sm"
+          >
+            {/* Header with expand/collapse */}
+            <div className="flex items-start justify-between gap-2 flex-wrap">
+              <div className="space-y-0.5 min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h3
+                    style={{ color: '#92400E' }}
+                    className="text-xs sm:text-sm font-black font-serif flex items-center gap-1.5 dark:text-amber-300"
+                  >
+                    <UploadCloud className="w-4 h-4 text-amber-600 shrink-0" />
+                    <span>☁️ 1-Click Bulk Cloudinary Upload to Firebase</span>
+                  </h3>
+                  <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-900 dark:text-amber-200 text-[10px] font-bold font-serif flex items-center gap-1 border border-amber-500/30">
+                    <Sparkles className="w-3 h-3 text-amber-600" />
+                    AI Vision • 1-क्लिक लाइव
+                  </span>
+                </div>
+                <p className="text-[11px] font-serif opacity-85 leading-relaxed text-stone-700 dark:text-stone-300">
+                  {language === 'pb'
+                    ? '5 ਤੋਂ 20 Cloudinary ਲਿੰਕ ਪੇਸਟ ਕਰੋ। AI ਆਪਣੇ ਆਪ ਸਿਰਲੇਖ, ਵੇਰਵਾ ਤੇ ਸ਼੍ਰੇਣੀ ਤਿਆਰ ਕਰਕੇ Firebase ਵਿੱਚ ਸੇਵ ਕਰੇਗਾ।'
+                    : language === 'en'
+                    ? 'Paste 5–20 Cloudinary image links. AI auto-generates Title, Description & Category, and instantly syncs live to Firebase.'
+                    : '5 से 20 Cloudinary लिंक्स पेस्ट करें — Gemini AI अपने आप शीर्षक, 1-लाइन विवरण व श्रेणी तैयार कर Firebase में तुरंत लाइव कर देगा।'}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setIsBulkCardExpanded(!isBulkCardExpanded)}
+                className="px-2.5 py-1 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-900 dark:text-amber-200 text-xs font-bold font-serif flex items-center gap-1 transition cursor-pointer"
+              >
+                <span>{isBulkCardExpanded ? 'छुपाएँ' : 'खोलें'}</span>
+                {isBulkCardExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+              </button>
+            </div>
+
+            {isBulkCardExpanded && (
+              <div className="space-y-3 pt-1">
+                {/* Textarea Toolbar */}
+                <div className="flex items-center justify-between gap-2 flex-wrap text-[11px] font-serif">
+                  <div className="flex items-center gap-1.5 font-bold text-amber-950 dark:text-amber-200">
+                    <ImageIcon className="w-3.5 h-3.5 text-amber-600" />
+                    <span>मल्टी-लिंक इनपुट बॉक्स (Bulk Link Box):</span>
+                    {bulkUrlsText.trim() && (
+                      <span className="px-2 py-0.5 rounded-md bg-amber-600/15 text-amber-900 dark:text-amber-300 font-bold text-[10px]">
+                        {
+                          bulkUrlsText
+                            .split('\n')
+                            .map((l) => l.trim())
+                            .filter((l) => l.length > 0 && /^https?:\/\//i.test(l)).length
+                        }{' '}
+                        लिंक दर्ज
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <button
+                      type="button"
+                      onClick={handlePasteFromClipboard}
+                      className="px-2 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-900 dark:text-amber-200 font-bold flex items-center gap-1 transition cursor-pointer border border-amber-500/30 text-[10px]"
+                      title="क्लिपबोर्ड से पेस्ट करें"
+                    >
+                      <Copy className="w-3 h-3 text-amber-700 dark:text-amber-300" />
+                      <span>पेस्ट करें</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleLoadSampleCloudinaryUrls}
+                      className="px-2 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-900 dark:text-emerald-200 font-bold flex items-center gap-1 transition cursor-pointer border border-emerald-500/30 text-[10px]"
+                      title="नमूना Cloudinary लिंक्स भरें"
+                    >
+                      <Sparkles className="w-3 h-3 text-emerald-700 dark:text-emerald-300" />
+                      <span>💡 नमूना लिंक</span>
+                    </button>
+                    {bulkUrlsText.trim() && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setBulkUrlsText('');
+                          setBulkSuccessMessage(null);
+                          setBulkErrorMessage(null);
+                        }}
+                        className="px-2 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-900 dark:text-rose-200 font-bold flex items-center gap-1 transition cursor-pointer border border-rose-500/30 text-[10px]"
+                        title="टेक्स्ट साफ़ करें"
+                      >
+                        <Trash2 className="w-3 h-3 text-rose-700 dark:text-rose-300" />
+                        <span>साफ़ करें</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* Multi-link Textarea */}
+                <textarea
+                  value={bulkUrlsText}
+                  onChange={(e) => setBulkUrlsText(e.target.value)}
+                  placeholder={`https://res.cloudinary.com/your-cloud/image/upload/v1234567/darshan_01.jpg\nhttps://res.cloudinary.com/your-cloud/image/upload/v1234567/wallpaper_02.jpg\nhttps://res.cloudinary.com/your-cloud/image/upload/v1234567/gyan_teerth_03.jpg\n(यहाँ एक साथ 5 से 20 Cloudinary URLs पेस्ट करें — प्रत्येक पंक्ति में एक लिंक)`}
+                  rows={6}
+                  style={{
+                    backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF',
+                    borderColor: '#F59E0B',
+                    color: theme.textPrimary,
+                  }}
+                  className="w-full p-3 rounded-xl border-2 text-xs font-mono outline-none shadow-inner leading-relaxed focus:ring-2 focus:ring-amber-500/40"
+                />
+
+                {/* Action Button & Status Bar */}
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+                  <div className="flex items-center gap-1.5 text-[11px] font-serif text-amber-900 dark:text-amber-200">
+                    <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>डुप्लीकेट URL सुरक्षा सक्रिय (Firebase में पहले से मौजूद लिंक स्वतः छूट जाएंगे)</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleAutoGenerateAndSaveToFirebase}
+                    disabled={isAnalyzingBulk || !bulkUrlsText.trim()}
+                    className="min-h-[44px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-700 via-amber-800 to-amber-900 hover:from-amber-800 hover:to-amber-950 text-white font-serif font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md hover:scale-[1.01] active:scale-[0.98] transition cursor-pointer disabled:opacity-50 disabled:pointer-events-none shrink-0"
+                  >
+                    {isAnalyzingBulk ? (
+                      <>
+                        <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin shrink-0" />
+                        <span>{bulkAnalysisProgress || 'AI विश्लेषण एवं सेव जारी है...'}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
+                        <span>✨ Auto-Generate & Save to Firebase</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                {/* Success Banner */}
+                {bulkSuccessMessage && (
+                  <div className="p-3.5 rounded-xl bg-emerald-500/15 border-2 border-emerald-500/40 text-emerald-950 dark:text-emerald-200 text-xs font-serif font-bold flex items-start gap-2.5 shadow-xs">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                    <div className="space-y-1">
+                      <p className="font-black text-sm text-emerald-900 dark:text-emerald-100">
+                        {bulkSuccessMessage}
+                      </p>
+                      <p className="text-[11px] opacity-85">
+                        गैलरी दृश्य (Slot 21 एवं Slot 60) में अब ये तस्वीरें सबसे ऊपर (Latest) उपलब्ध हैं।
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                {/* Error Banner */}
+                {bulkErrorMessage && (
+                  <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-950 dark:text-rose-200 text-xs font-serif font-bold flex items-center gap-2 shadow-xs">
+                    <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
+                    <span>{bulkErrorMessage}</span>
+                  </div>
+                )}
+
+                {/* Scanned & Live Items Preview Cards */}
+                {bulkScannedItems.length > 0 && (
+                  <div className="space-y-2 pt-2 border-t border-amber-500/20">
+                    <div className="flex items-center justify-between text-xs font-bold font-serif text-amber-950 dark:text-amber-200">
+                      <span>हाल ही में जोड़ी गई तस्वीरें ({bulkScannedItems.length}):</span>
+                      <span className="text-[11px] font-normal text-emerald-700 dark:text-emerald-300 flex items-center gap-1">
+                        <Check className="w-3 h-3 text-emerald-600" />
+                        Firebase में लाइव
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 max-h-72 overflow-y-auto pr-1">
+                      {bulkScannedItems.map((item, idx) => (
+                        <div
+                          key={`bulk_prev_${idx}`}
+                          style={{
+                            backgroundColor: isDarkMode ? '#1E1914' : '#FFFFFF',
+                            borderColor: theme.cardBorder,
+                          }}
+                          className="p-2.5 rounded-xl border flex gap-2.5 shadow-2xs items-start"
+                        >
+                          <div className="w-14 h-14 rounded-lg overflow-hidden shrink-0 border border-amber-500/30 bg-[#FFFDF8]">
+                            <img
+                              src={item.url}
+                              alt={item.titleHi}
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                          <div className="space-y-1 min-w-0 flex-1 text-left">
+                            <span
+                              className={`inline-block px-1.5 py-0.5 rounded text-[9px] font-bold font-serif ${
+                                item.category === 'साखी बैकग्राउंड'
+                                  ? 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-300'
+                                  : item.category === 'मूल ज्ञान'
+                                  ? 'bg-sky-500/20 text-sky-800 dark:text-sky-300'
+                                  : 'bg-amber-500/20 text-amber-800 dark:text-amber-300'
+                              }`}
+                            >
+                              {item.category}
+                            </span>
+                            <h5 className="text-[11px] font-black font-serif truncate text-stone-900 dark:text-stone-100">
+                              {item.titleHi}
+                            </h5>
+                            <p className="text-[10px] font-serif text-stone-600 dark:text-stone-300 line-clamp-2 leading-tight">
+                              {item.descriptionHi}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           {cmsMode !== 'video_studio' && (

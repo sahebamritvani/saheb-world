@@ -1,7 +1,9 @@
 import {
   collection,
   doc,
+  getDoc,
   setDoc,
+  updateDoc,
   deleteDoc,
   onSnapshot,
   query,
@@ -32,7 +34,11 @@ export interface SacredMediaItem {
   id: string;
   mediaType: SacredMediaType;
   title: string;
+  titlePb?: string;
+  titleEn?: string;
   description?: string;
+  descriptionPb?: string;
+  descriptionEn?: string;
   category?: string;
   tags?: string[];
   speakerOrArtist?: string;
@@ -44,6 +50,32 @@ export interface SacredMediaItem {
   updatedBy: string;
 }
 
+export function isObsoleteMediaUrl(url?: string): boolean {
+  return Boolean(
+    url &&
+      /Satguru(?:_ji)?[_\s-]*0?1(?=[._/?#-]|$)|Satguru%20_?0?1|satguru[-_\s]+01/i.test(url)
+  );
+}
+
+export function isObsoleteSacredMediaItem(it?: Partial<SacredMediaItem> | null): boolean {
+  if (!it) return true;
+  if (it.id && /^(sm_)?satguru[-_]?(ji[-_]?)?0?1$/i.test(it.id.trim())) return true;
+  if (isObsoleteMediaUrl(it.mediaUrl)) return true;
+  const url = String(it.mediaUrl || '');
+  const isCharoyug = /Charoyug_01/i.test(url);
+  if (!isCharoyug && it.title) {
+    const t = it.title.trim();
+    if (
+      /^satguru[\s_-]*0?1$/i.test(t) ||
+      /^सतगुरु\s*कबीर\s*साहेब\s*पावन\s*दर्शन\s*१$/i.test(t) ||
+      /^Satguru\s+Kabir\s+Saheb\s+Sacred\s+Darshan\s+1$/i.test(t)
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
 const SACRED_MEDIA_COLLECTION = 'sacred_media';
 const LOCAL_CACHE_KEY = 'sahebworld_sacred_media_cache_v1';
 const MAX_DIRECT_DATA_URL_LENGTH = 700_000;
@@ -51,18 +83,120 @@ const MAX_DIRECT_DATA_URL_LENGTH = 700_000;
 type MediaListener = (items: SacredMediaItem[]) => void;
 const listeners = new Set<MediaListener>();
 
+export const CANONICAL_CLOUD_IMAGES: SacredMediaItem[] = [
+  {
+    id: 'sm_charoyug_01',
+    mediaType: 'image',
+    title: 'चारों युगों में सतगुरु कबीर साहेब दिव्य प्रकटन',
+    titlePb: 'ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਿਵਯ ਪ੍ਰਗਟਨ',
+    titleEn: 'Divine Manifestation of Satguru Kabir Saheb Across Four Ages',
+    description: 'सतयुग में सत्यसुकृत, त्रेता में मुनिन्द्र, द्वापर में करुणामय और कलियुग में कबीर साहेब — चारों युगों में सत्यनाम की अखंड अमर ज्योति।',
+    descriptionPb: 'ਸਤਿਯੁਗ ਵਿੱਚ ਸਤਸੁਕ੍ਰਿਤ, ਤ੍ਰੇਤਾ ਵਿੱਚ ਮੁਨਿੰਦਰ, ਦੁਆਪਰ ਵਿੱਚ ਕਰੁਣਾਮਯ ਤੇ ਕਲਜੁਗ ਵਿੱਚ ਕਬੀਰ ਸਾਹੇਬ — ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਯਨਾਮ ਦੀ ਅਮਰ ਜੋਤੀ।',
+    descriptionEn: 'Satsukrit in Sat Yuga, Munindra in Treta, Karunamaya in Dvapara, and Kabir Saheb in Kali Yuga — The Eternal Flame of Satyanaam.',
+    category: 'दिव्य दर्शन',
+    tags: ['darshan', 'charoyug', 'teerth', 'wallpaper'],
+    speakerOrArtist: 'सतगुरु कबीर साहेब',
+    duration: '',
+    mediaUrl: 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797260108/Charoyug_01.jpg',
+    createdAt: new Date('2026-12-15T12:00:00Z').toISOString(),
+    updatedAt: new Date('2026-12-15T12:00:00Z').toISOString(),
+    updatedBy: 'smongia76@gmail.com',
+  },
+  {
+    id: 'sm_satguru_02',
+    mediaType: 'image',
+    title: 'सतगुरु कबीर साहेब पावन दर्शन २',
+    titlePb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੨',
+    titleEn: 'Satguru Kabir Saheb Sacred Darshan 2',
+    description: 'दिव्य भक्ति एवं करुणा सागर पावन दर्शन',
+    descriptionPb: 'ਦਿਵਯ ਭਗਤੀ ਤੇ ਕਰੁਣਾ ਸਾਗਰ ਪਾਵਨ ਦਰਸ਼ਨ',
+    descriptionEn: 'Divine Grace & Serene Devotion Wallpaper',
+    category: 'दिव्य दर्शन',
+    tags: ['darshan', 'wallpaper', 'teerth'],
+    speakerOrArtist: 'सतगुरु कबीर साहेब',
+    duration: '',
+    mediaUrl: 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1796797457/Satguru_ji_02.jpg',
+    createdAt: new Date('2026-12-15T11:00:00Z').toISOString(),
+    updatedAt: new Date('2026-12-15T11:00:00Z').toISOString(),
+    updatedBy: 'smongia76@gmail.com',
+  },
+  {
+    id: 'sm_satguru_03',
+    mediaType: 'image',
+    title: 'सतगुरु कबीर साहेब पावन दर्शन ३',
+    titlePb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੩',
+    titleEn: 'Satguru Kabir Saheb Sacred Darshan 3',
+    description: 'परम पावन सतगुरु देव दिव्य स्वरूप झांकी',
+    descriptionPb: 'ਪਰਮ ਪਾਵਨ ਸਤਗੁਰੂ ਦੇਵ ਦਿਵਯ ਸਰੂਪ ਝਾਕੀ',
+    descriptionEn: 'Pawan Swaroop & Sacred Serenity Wallpaper',
+    category: 'दिव्य दर्शन',
+    tags: ['darshan', 'wallpaper', 'teerth'],
+    speakerOrArtist: 'सतगुरु कबीर साहेब',
+    duration: '',
+    mediaUrl: 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1796797451/Satguru_ji_03.jpg',
+    createdAt: new Date('2026-12-15T10:00:00Z').toISOString(),
+    updatedAt: new Date('2026-12-15T10:00:00Z').toISOString(),
+    updatedBy: 'smongia76@gmail.com',
+  },
+  {
+    id: 'sm_satguru_04',
+    mediaType: 'image',
+    title: 'सतगुरु कबीर साहेब पावन दर्शन ४',
+    titlePb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੪',
+    titleEn: 'Satguru Kabir Saheb Sacred Darshan 4',
+    description: 'अनंत ज्ञान प्रकाश व सत्यनाम ध्यान वॉलपेपर',
+    descriptionPb: 'ਅਨੰਤ ਗਿਆਨ ਪ੍ਰਕਾਸ਼ ਤੇ ਸਤਯਨਾਮ ਧਿਆਨ ਵਾਲਪੇਪਰ',
+    descriptionEn: 'Eternal Wisdom & Satyanaam Meditation Wallpaper',
+    category: 'दिव्य दर्शन',
+    tags: ['darshan', 'wallpaper', 'teerth'],
+    speakerOrArtist: 'सतगुरु कबीर साहेब',
+    duration: '',
+    mediaUrl: 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1796797501/Satguruji_04.jpg',
+    createdAt: new Date('2026-12-15T09:00:00Z').toISOString(),
+    updatedAt: new Date('2026-12-15T09:00:00Z').toISOString(),
+    updatedBy: 'smongia76@gmail.com',
+  },
+  {
+    id: 'sm_satguru_05',
+    mediaType: 'image',
+    title: 'सतगुरु कबीर साहेब पावन दर्शन ५',
+    titlePb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੫',
+    titleEn: 'Satguru Kabir Saheb Sacred Darshan 5',
+    description: 'साधना कक्ष व मोबाइल होम-स्क्रीन पावन झांकी',
+    descriptionPb: 'ਸਾਧਨਾ ਕਕਸ਼ ਤੇ ਮੋਬਾਈਲ ਹੋਮ-ਸਕ੍ਰੀਨ ਪਾਵਨ ਝਾਕੀ',
+    descriptionEn: 'HD Sacred Shrine & Home Screen Wallpaper',
+    category: 'दिव्य दर्शन',
+    tags: ['darshan', 'wallpaper', 'teerth'],
+    speakerOrArtist: 'सतगुरु कबीर साहेब',
+    duration: '',
+    mediaUrl: 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1796797466/Satguru_ji_05.jpg',
+    createdAt: new Date('2026-12-15T08:00:00Z').toISOString(),
+    updatedAt: new Date('2026-12-15T08:00:00Z').toISOString(),
+    updatedBy: 'smongia76@gmail.com',
+  },
+];
+
 let cachedItems: SacredMediaItem[] = readLocalCache();
 let cloudListenerInitialized = false;
 
 function readLocalCache(): SacredMediaItem[] {
-  if (typeof window === 'undefined') return [];
+  if (typeof window === 'undefined') return CANONICAL_CLOUD_IMAGES;
   try {
     const raw = localStorage.getItem(LOCAL_CACHE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      const cleaned = parsed.filter((it: SacredMediaItem) => !isObsoleteSacredMediaItem(it));
+      const hasCharoyug = cleaned.some(
+        (it: SacredMediaItem) => it.id === 'sm_charoyug_01' || it.mediaUrl?.includes('Charoyug_01')
+      );
+      if (!hasCharoyug) {
+        return [CANONICAL_CLOUD_IMAGES[0], ...cleaned];
+      }
+      return cleaned.length > 0 ? cleaned : CANONICAL_CLOUD_IMAGES;
+    }
+    return CANONICAL_CLOUD_IMAGES;
   } catch {
-    return [];
+    return CANONICAL_CLOUD_IMAGES;
   }
 }
 
@@ -91,16 +225,87 @@ function parseTimestamp(val: unknown): string {
   return new Date().toISOString();
 }
 
+export async function syncAllGalleryImagesToFirestore(): Promise<boolean> {
+  if (!isFirebaseAdminReady()) return false;
+  const adminEmail = auth.currentUser!.email!.slice(0, 128);
+  try {
+    // Clean up obsolete satguru-01 records if present in Firestore
+    ['sm_satguru_01', 'satguru-ji-01', 'satguru_01', 'sm_satguru_ji_01'].forEach((obsoleteId) => {
+      deleteDoc(doc(db, SACRED_MEDIA_COLLECTION, obsoleteId)).catch(() => {});
+    });
+
+    for (const img of CANONICAL_CLOUD_IMAGES) {
+      const docRef = doc(db, SACRED_MEDIA_COLLECTION, img.id);
+      const snap = await getDoc(docRef);
+      const cleanTags = (img.tags || ['darshan']).slice(0, 12);
+
+      if (!snap.exists()) {
+        await setDoc(docRef, {
+          mediaType: 'image',
+          title: img.title.slice(0, 200),
+          ...(img.titlePb ? { titlePb: img.titlePb.slice(0, 200) } : {}),
+          ...(img.titleEn ? { titleEn: img.titleEn.slice(0, 200) } : {}),
+          ...(img.description ? { description: img.description.slice(0, 2000) } : {}),
+          ...(img.descriptionPb ? { descriptionPb: img.descriptionPb.slice(0, 2000) } : {}),
+          ...(img.descriptionEn ? { descriptionEn: img.descriptionEn.slice(0, 2000) } : {}),
+          category: (img.category || 'दिव्य दर्शन').slice(0, 100),
+          tags: cleanTags,
+          ...(img.speakerOrArtist ? { speakerOrArtist: img.speakerOrArtist.slice(0, 120) } : {}),
+          mediaUrl: img.mediaUrl,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+          updatedBy: adminEmail,
+        });
+      } else {
+        const existing = snap.data() as Record<string, unknown>;
+        if (
+          existing.mediaUrl !== img.mediaUrl ||
+          existing.title !== img.title ||
+          existing.titlePb !== img.titlePb ||
+          existing.titleEn !== img.titleEn
+        ) {
+          await updateDoc(docRef, {
+            title: img.title.slice(0, 200),
+            ...(img.titlePb ? { titlePb: img.titlePb.slice(0, 200) } : {}),
+            ...(img.titleEn ? { titleEn: img.titleEn.slice(0, 200) } : {}),
+            ...(img.description ? { description: img.description.slice(0, 2000) } : {}),
+            ...(img.descriptionPb ? { descriptionPb: img.descriptionPb.slice(0, 2000) } : {}),
+            ...(img.descriptionEn ? { descriptionEn: img.descriptionEn.slice(0, 2000) } : {}),
+            category: (img.category || 'दिव्य दर्शन').slice(0, 100),
+            tags: cleanTags,
+            mediaUrl: img.mediaUrl,
+            updatedAt: serverTimestamp(),
+            updatedBy: adminEmail,
+          });
+        }
+      }
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function initCloudSubscription(): void {
   if (cloudListenerInitialized || typeof window === 'undefined') return;
   cloudListenerInitialized = true;
+
+  // Automatically sync canonical images whenever authorized Google Admin session is active
+  if (isFirebaseAdminReady()) {
+    syncAllGalleryImagesToFirestore().catch(() => {});
+  }
+  auth?.onAuthStateChanged((user) => {
+    if (user?.email && user.emailVerified && isAuthorizedAdminEmail(user.email)) {
+      syncAllGalleryImagesToFirestore().catch(() => {});
+    }
+  });
 
   try {
     const q = query(collection(db, SACRED_MEDIA_COLLECTION), orderBy('createdAt', 'desc'), limit(100));
     onSnapshot(
       q,
       (snapshot) => {
-        const items: SacredMediaItem[] = snapshot.docs.map((d) => {
+        const rawMapped: SacredMediaItem[] = snapshot.docs.map((d) => {
           const data = d.data() as Record<string, unknown>;
           const tags = Array.isArray(data.tags)
             ? data.tags.map((t) => String(t).trim().toLowerCase()).filter(Boolean)
@@ -109,7 +314,11 @@ function initCloudSubscription(): void {
             id: d.id,
             mediaType: (data.mediaType as SacredMediaType) || 'audio',
             title: String(data.title || 'पावन सामग्री'),
+            titlePb: data.titlePb ? String(data.titlePb) : undefined,
+            titleEn: data.titleEn ? String(data.titleEn) : undefined,
             description: data.description ? String(data.description) : '',
+            descriptionPb: data.descriptionPb ? String(data.descriptionPb) : undefined,
+            descriptionEn: data.descriptionEn ? String(data.descriptionEn) : undefined,
             category: data.category ? String(data.category) : '',
             ...(tags && tags.length > 0 ? { tags } : {}),
             speakerOrArtist: data.speakerOrArtist ? String(data.speakerOrArtist) : '',
@@ -121,7 +330,26 @@ function initCloudSubscription(): void {
             updatedBy: String(data.updatedBy || ''),
           };
         });
-        notifyAll(items);
+
+        if (isFirebaseAdminReady()) {
+          rawMapped.forEach((it) => {
+            if (isObsoleteSacredMediaItem(it) && /^[a-zA-Z0-9_-]{1,128}$/.test(it.id)) {
+              deleteDoc(doc(db, SACRED_MEDIA_COLLECTION, it.id)).catch(() => {});
+            }
+          });
+        }
+
+        const items = rawMapped.filter((it) => !isObsoleteSacredMediaItem(it));
+
+        // Ensure Charoyug 01 is always placed cleanly on top if not yet synced to snapshot
+        const hasCharoyug = items.some(
+          (it) => it.id === 'sm_charoyug_01' || it.mediaUrl?.includes('Charoyug_01')
+        );
+        if (!hasCharoyug) {
+          notifyAll([CANONICAL_CLOUD_IMAGES[0], ...items]);
+        } else {
+          notifyAll(items);
+        }
       },
       (error) => {
         handleFirestoreError(error, OperationType.LIST, SACRED_MEDIA_COLLECTION);
@@ -416,4 +644,171 @@ export async function deleteAdminSacredMedia(mediaId: string): Promise<{ success
     handleFirestoreError(error, OperationType.DELETE, `${SACRED_MEDIA_COLLECTION}/${mediaId}`);
     return { success: false, error: error?.message || 'हटाने में त्रुटि हुई।' };
   }
+}
+
+export interface BulkCloudinaryImageInput {
+  url: string;
+  titleHi: string;
+  titlePb?: string;
+  titleEn?: string;
+  descriptionHi: string;
+  descriptionPb?: string;
+  descriptionEn?: string;
+  category: string;
+  tags?: string[];
+}
+
+export interface BulkPublishResult {
+  success: boolean;
+  totalProvided: number;
+  addedCount: number;
+  skippedDuplicateCount: number;
+  cloudSynced: boolean;
+  items: SacredMediaItem[];
+  error?: string;
+}
+
+export function normalizeCloudinaryUrlForDedup(rawUrl: string): string {
+  try {
+    const clean = rawUrl.trim().split('?')[0].split('#')[0];
+    return clean.toLowerCase().replace(/\/upload\/(?:[a-z0-9_,-]+\/)*(v\d+\/)?/i, '/upload/');
+  } catch {
+    return rawUrl.trim().toLowerCase();
+  }
+}
+
+export async function bulkPublishCloudinaryGalleryImages(
+  entries: BulkCloudinaryImageInput[]
+): Promise<BulkPublishResult> {
+  if (!Array.isArray(entries) || entries.length === 0) {
+    return {
+      success: false,
+      totalProvided: 0,
+      addedCount: 0,
+      skippedDuplicateCount: 0,
+      cloudSynced: false,
+      items: [],
+      error: 'कृपया कम से कम एक छवि विवरण प्रदान करें।',
+    };
+  }
+
+  // Read local cache and index existing URLs for duplicate prevention
+  const existingItems = getSacredMediaCache();
+  const seenUrls = new Set<string>();
+
+  existingItems.forEach((it) => {
+    if (it.mediaUrl) {
+      seenUrls.add(normalizeCloudinaryUrlForDedup(it.mediaUrl));
+    }
+  });
+
+  const canSyncToFirestore = isFirebaseAdminReady();
+  const adminEmail = canSyncToFirestore
+    ? auth.currentUser!.email!.slice(0, 128)
+    : 'admin@sahebworld.local';
+  const newItems: SacredMediaItem[] = [];
+  let skippedDuplicates = 0;
+  let cloudSyncedCount = 0;
+
+  for (let idx = 0; idx < entries.length; idx++) {
+    const entry = entries[idx];
+    const rawUrl = (entry.url || '').trim();
+    if (!rawUrl || !/^https?:\/\//i.test(rawUrl)) continue;
+
+    const dedupKey = normalizeCloudinaryUrlForDedup(rawUrl);
+    if (seenUrls.has(dedupKey)) {
+      skippedDuplicates++;
+      continue;
+    }
+    seenUrls.add(dedupKey);
+
+    const optimizedUrl = optimizeCloudinaryImageUrl(rawUrl);
+    const mediaId = `sm_img_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 7)}`;
+    const cleanTitle = normalizeMediaCommentary(entry.titleHi || 'सतगुरु कबीर साहेब पावन दर्शन').slice(0, 200);
+    const cleanTitlePb = entry.titlePb ? normalizeMediaCommentary(entry.titlePb).slice(0, 200) : undefined;
+    const cleanTitleEn = entry.titleEn ? normalizeMediaCommentary(entry.titleEn).slice(0, 200) : undefined;
+    const cleanDesc = entry.descriptionHi ? normalizeMediaCommentary(entry.descriptionHi).slice(0, 1000) : '';
+    const cleanDescPb = entry.descriptionPb ? normalizeMediaCommentary(entry.descriptionPb).slice(0, 1000) : undefined;
+    const cleanDescEn = entry.descriptionEn ? normalizeMediaCommentary(entry.descriptionEn).slice(0, 1000) : undefined;
+    const cleanCat = (entry.category?.trim() || 'दिव्य दर्शन').slice(0, 100);
+    const cleanTags = (
+      Array.isArray(entry.tags) && entry.tags.length > 0
+        ? entry.tags.map((t) => String(t).trim().toLowerCase().slice(0, 64)).filter(Boolean)
+        : cleanCat === 'साखी बैकग्राउंड'
+        ? ['wallpaper']
+        : cleanCat === 'मूल ज्ञान'
+        ? ['teerth', 'gyan']
+        : ['darshan']
+    ).slice(0, 12);
+
+    const nowIso = new Date(Date.now() + (entries.length - idx) * 1000).toISOString();
+
+    const createdItem: SacredMediaItem = {
+      id: mediaId,
+      mediaType: 'image',
+      title: cleanTitle,
+      ...(cleanTitlePb ? { titlePb: cleanTitlePb } : {}),
+      ...(cleanTitleEn ? { titleEn: cleanTitleEn } : {}),
+      description: cleanDesc,
+      ...(cleanDescPb ? { descriptionPb: cleanDescPb } : {}),
+      ...(cleanDescEn ? { descriptionEn: cleanDescEn } : {}),
+      category: cleanCat,
+      tags: cleanTags,
+      speakerOrArtist: 'सतगुरु कबीर साहेब',
+      duration: '',
+      mediaUrl: optimizedUrl,
+      createdAt: nowIso,
+      updatedAt: nowIso,
+      updatedBy: adminEmail,
+    };
+
+    newItems.push(createdItem);
+
+    // Save directly to Firestore when verified Google Admin session is active
+    if (canSyncToFirestore) {
+      try {
+        const payload: Record<string, unknown> = {
+          mediaType: 'image',
+          title: cleanTitle,
+          mediaUrl: optimizedUrl,
+          category: cleanCat,
+          tags: cleanTags,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+          updatedBy: adminEmail,
+        };
+        if (cleanDesc) payload.description = cleanDesc;
+        if (cleanTitlePb) payload.titlePb = cleanTitlePb;
+        if (cleanTitleEn) payload.titleEn = cleanTitleEn;
+        if (cleanDescPb) payload.descriptionPb = cleanDescPb;
+        if (cleanDescEn) payload.descriptionEn = cleanDescEn;
+
+        await setDoc(doc(db, SACRED_MEDIA_COLLECTION, mediaId), payload);
+        cloudSyncedCount++;
+      } catch (fsErr) {
+        handleFirestoreError(fsErr, OperationType.CREATE, `${SACRED_MEDIA_COLLECTION}/${mediaId}`);
+      }
+    }
+  }
+
+  if (newItems.length > 0) {
+    // Notify all listeners and update local cache with new items on top
+    notifyAll([...newItems, ...cachedItems]);
+
+    // Dispatch global refresh events so all open gallery views instantly reflect new media
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('saheb:slot-updated', { detail: { slotNumber: 'all' } }));
+      window.dispatchEvent(new CustomEvent('saheb-data-updated'));
+      window.dispatchEvent(new CustomEvent('sahebworld:admin-slots-updated'));
+    }
+  }
+
+  return {
+    success: true,
+    totalProvided: entries.length,
+    addedCount: newItems.length,
+    skippedDuplicateCount: skippedDuplicates,
+    cloudSynced: canSyncToFirestore && (newItems.length === 0 || cloudSyncedCount > 0),
+    items: newItems,
+  };
 }
