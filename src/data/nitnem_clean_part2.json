@@ -2085,6 +2085,244 @@
             }
           ]
                 },
+                {
+          "id": "laghu-poono-6",
+          "order": 41,
+          "groupTitle": {
+            "hi": "अथ लघु पूनो महात्म्य",
+            "pb": "ਅਥ ਲਘੁ ਪੂਨੋ ਮਹਾਤਮ੍ਯ",
+            "en": "Ath Laghu Poono Mahatmya"
+          },
+          "title": {
+            "hi": "अथ पूनम साधन का सुमिरण",
+            "pb": "ਅਥ ਪੂਨਮ ਸਾਧਨ ਕਾ ਸੁਮਿਰਣ",
+            "en": "Ath Poonam Sadhan Ka Sumiran"
+          },
+          "stanzas": [
+            {
+              "hi": ["अविनाशी को यही अवाज, वचन प्रकाश सुधरे सब काज ।", "पुरूष सरुपी बोले बानी, सेवे सुर नर मुनि ज्ञानी ध्यानी ।"],
+              "pb": ["ਅਵਿਨਾਸ਼ੀ ਕੋ ਯਹੀ ਅਵਾਜ, ਵਚਨ ਪ੍ਰਕਾਸ਼ ਸੁਧਰੇ ਸਬ ਕਾਜ ।", "ਪੁਰੂਸ਼ ਸਰੁਪੀ ਬੋਲੇ ਬਾਨੀ, ਸੇਵੇ ਸੁਰ ਨਰ ਮੁਨਿ ਗ੍ਯਾਨੀ ਧ੍ਯਾਨੀ ।"],
+              "en": ["Avinaashee ko yahee avaaj, vachan parkaash sudhare sab kaaj |", "Purush sarupee bole baanee, seve sur nar muni gyaanee dhyaanee |"],
+              "bhavarth": {
+                "hi": "अविनाशी परमात्मा का यही दिव्य संदेश है कि सत्य वचन के प्रकाश से जीव के समस्त कार्य सिद्ध हो जाते हैं; सत्यपुरुष स्वरूप सतगुरु की इस वाणी की आराधना देवता, मनुष्य, मुनि, ज्ञानी और ध्यानी सभी करते हैं।",
+                "pb": "ਅਵਿਨਾਸ਼ੀ ਪ੍ਰਭੂ ਦਾ ਇਹੀ ਸੰਦੇਸ਼ ਹੈ ਕਿ ਸੱਚੇ ਬਚਨਾਂ ਦੇ ਪ੍ਰਕਾਸ਼ ਨਾਲ ਸਾਰੇ ਕਾਰਜ ਸਵਰ ਜਾਂਦੇ ਹਨ; ਸਤਪੁਰਖ ਸਰੂਪ ਸਤਗੁਰੂ ਦੀ ਇਸ ਬਾਣੀ ਦੀ ਸੇਵਾ ਦੇਵਤੇ, ਮਨੁੱਖ, ਮੁਨੀ ਤੇ ਗਿਆਨੀ ਸਭ ਕਰਦੇ ਹਨ।",
+                "en": "This is the timeless call of the Imperishable—the light of true words sets all deeds aright; gods, humans, sages, and contemplatives alike serve this sacred Word of Satya Purush."
+              }
+            },
+            {
+              "hi": ["सेवे ब्रह्मा शंकर जोगी, सेवे विष्णु निरंजन जोगी ।", "नौ नाथ चौरासी सिद्धावे, जोत सरुपी पूनम धावे ।"],
+              "pb": ["ਸੇਵੇ ਬ੍ਰਹ੍ਮਾ ਸ਼ੰਕਰ ਜੋਗੀ, ਸੇਵੇ ਵਿਸ਼੍ਣੁ ਨਿਰੰਜਨ ਜੋਗੀ ।", "ਨੌ ਨਾਥ ਚੌਰਾਸੀ ਸਿੱਧਾਵੇ, ਜੋਤ ਸਰੁਪੀ ਪੂਨਮ ਧਾਵੇ ।"],
+              "en": ["Seve Brahmaa Shankar jogee, seve Vishnu Niranjan jogee |", "Nau naath chauraasee siddhaave, jot sarupee poonam dhaave |"],
+              "bhavarth": {
+                "hi": "ब्रह्मा, शिव, विष्णु, नौ नाथ और चौरासी सिद्ध भी उस ज्योति-स्वरूप पूर्णमासी की आराधना में ध्यान लगाते हैं।",
+                "pb": "ਬ੍ਰਹਮਾ, ਸ਼ੰਕਰ, ਵਿਸ਼ਨੂੰ, ਨੌਂ ਨਾਥ ਅਤੇ ਚੌਰਾਸੀ ਸਿੱਧ ਵੀ ਉਸ ਜੋਤ-ਸਰੂਪ ਪੂਰਨਮਾਸ਼ੀ ਦਾ ਧਿਆਨ ਧਰਦੇ ਹਨ।",
+                "en": "Brahma, Shiva, Vishnu, the nine Naths, and eighty-four Siddhas alike contemplate the luminous essence of sacred Poonam."
+              }
+            },
+            {
+              "hi": ["पूनम ब्रत चौका गृह करे, ताका कारज सबही सरे ।", "सहजे चौका आरती करहीं, श्रद्धा सरुपी पूजा धरहीं ।"],
+              "pb": ["ਪੂਨਮ ਬ੍ਰਤ ਚੌਕਾ ਗ੍ਰਿਹ ਕਰੇ, ਤਾਕਾ ਕਾਰਜ ਸਬਹੀ ਸਰੇ ।", "ਸਹਜੇ ਚੌਕਾ ਆਰਤੀ ਕਰਹੀਂ, ਸ਼੍ਰੱਧਾ ਸਰੁਪੀ ਪੂਜਾ ਧਰਹੀਂ ।"],
+              "en": ["Poonam brat chaukaa grih kare, taakaa kaaraj sabahee sare |", "Sahaje chaukaa aaratee karaheen, shraddhaa sarupee poojaa dharaheen |"],
+              "bhavarth": {
+                "hi": "जो साधक अपने घर में पूनम व्रत और मंगल चौका करता है उसके समस्त कार्य सिद्ध होते हैं; सहज भाव से चौका-आरती करते हुए हृदय में श्रद्धा रूपी पूजा धारण करनी चाहिए।",
+                "pb": "ਜੋ ਆਪਣੇ ਘਰ ਵਿੱਚ ਪੂਨਮ ਵਰਤ ਅਤੇ ਚੌਕਾ ਕਰਦਾ ਹੈ ਉਸ ਦੇ ਸਾਰੇ ਕਾਰਜ ਸਫਲ ਹੁੰਦੇ ਹਨ; ਸਹਿਜ ਭਾਵ ਨਾਲ ਚੌਕਾ-ਆਰਤੀ ਕਰਕੇ ਸ਼ਰਧਾ ਰੂਪੀ ਪੂਜਾ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ।",
+                "en": "Whoever observes the Poonam vow and Chauka at home sees all endeavors fulfilled, performing Chauka-Aarti with natural poise and heartfelt reverence."
+              }
+            },
+            {
+              "hi": ["श्वेत वस्त्र तिलक शिर धरहीं, अमृत भोजन पारस करहीं ।", "श्रीफल पान फूल फल चढ़ावे, रूपा मोहर नरियर धरावे ।"],
+              "pb": ["ਸ਼੍ਵੇਤ ਵਸ੍ਤ੍ਰ ਤਿਲਕ ਸ਼ਿਰ ਧਰਹੀਂ, ਅਮ੍ਰਿਤ ਭੋਜਨ ਪਾਰਸ ਕਰਹੀਂ ।", "ਸ਼੍ਰੀਫਲ ਪਾਨ ਫੂਲ ਫਲ ਚੜ੍ਹਾਵੇ, ਰੂਪਾ ਮੋਹਰ ਨਰਿਯਰ ਧਰਾਵੇ ।"],
+              "en": ["Shvet vastra tilak shir dharaheen, amrit bhojan paaras karaheen |", "Shreephal paan phool phal charhaave, roopaa mohar nariyar dharaave |"],
+              "bhavarth": {
+                "hi": "स्वच्छ श्वेत वस्त्र और मस्तक पर तिलक धारण करके सात्विक अमृत-भोजन तैयार करें तथा नारियल, पान, पुष्प, फल और यथाशक्ति भेंट श्रद्धापूर्वक अर्पित करें।",
+                "pb": "ਸਾਫ਼ ਚਿੱਟੇ ਬਸਤਰ ਅਤੇ ਮੱਥੇ ਉੱਤੇ ਤਿਲਕ ਲਗਾ ਕੇ ਸਾਤਵਿਕ ਭੋਜਨ ਤਿਆਰ ਕਰੋ ਅਤੇ ਨਾਰੀਅਲ, ਪਾਨ, ਫੁੱਲ-ਫਲ ਸ਼ਰਧਾ ਨਾਲ ਅਰਪਣ ਕਰੋ।",
+                "en": "Clad in clean white attire with tilak upon the brow, prepare pure consecrated food and reverently offer coconut, betel leaves, flowers, and fruits."
+              }
+            },
+                        {
+              "hi": ["श्वेत वस्त्र थाल पर धारो, एकोतर पुरखा पूनम तारो ।", "अविचल पूनम मोये जोग तरे, नारी ना करिए भोग संकट परे ।"],
+              "pb": ["ਸ਼੍ਵੇਤ ਵਸ੍ਤ੍ਰ ਥਾਲ ਪਰ ਧਾਰੋ, ਏਕੋਤਰ ਪੁਰਖਾ ਪੂਨਮ ਤਾਰੋ ।", "ਅਵਿਚਲ ਪੂਨਮ ਮੋਯੇ ਜੋਗ ਤਰੇ, ਨਾਰੀ ਨਾ ਕਰਿਏ ਭੋਗ ਸੰਕਟ ਪਰੇ ।"],
+              "en": ["Shvet vastra thaal par dhaaro, ekotar purakhaa poonam taaro |", "Avichal poonam moye jog tare, naaree naa karie bhog sankat pare |"],
+              "bhavarth": {
+                "hi": "पूजा-थाल को स्वच्छ श्वेत वस्त्र से आच्छादित कर निष्ठा से पूनम व्रत करें जिससे इकहत्तर पीढ़ियों का उद्धार होता है; इस अटल पूनम के दिन पूर्ण ब्रह्मचर्य और संयम का पालन करें।",
+                "pb": "ਪੂਜਾ-ਥਾਲ ਉੱਤੇ ਸਾਫ਼ ਚਿੱਟਾ ਬਸਤਰ ਰੱਖ ਕੇ ਨੇਮ ਨਾਲ ਪੂਨਮ ਵਰਤ ਰੱਖੋ ਜਿਸ ਨਾਲ ਇਕੱਤਰ ਪੀੜ੍ਹੀਆਂ ਤਰ ਜਾਂਦੀਆਂ ਹਨ; ਇਸ ਦਿਨ ਪੂਰਾ ਸੰਜਮ ਅਤੇ ਬ੍ਰਹਮਚਰਜ ਰੱਖੋ।",
+                "en": "Drape the sacred platter with pure white cloth and observe Poonam steadfastly, uplifting seventy-one generations; maintain strict self-restraint and celibacy on this sacred day."
+              }
+            },
+            {
+              "hi": ["पूनम व्रत करी रहनी करनी करे, सतगुरू साहेब से ध्यान धरे ।", "करे रोटी न जारै हाथ, तुम आरोगी श्री दीनानाथ ।"],
+              "pb": ["ਪੂਨਮ ਵ੍ਰਤ ਕਰੀ ਰਹਨੀ ਕਰਨੀ ਕਰੇ, ਸਤਗੁਰੂ ਸਾਹੇਬ ਸੇ ਧ੍ਯਾਨ ਧਰੇ ।", "ਕਰੇ ਰੋਟੀ ਨ ਜਾਰੈ ਹਾਥ, ਤੁਮ ਆਰੋਗੀ ਸ਼੍ਰੀ ਦੀਨਾਨਾਥ ।"],
+              "en": ["Poonam vrat karee rahanee karanee kare, Satguru Saheb se dhyaan dhare |", "Kare rotee na jaarai haath, tum aarogee Shri Deenaanaath |"],
+              "bhavarth": {
+                "hi": "पूनम व्रत के साथ पवित्र रहनी-करनी (सदाचार) रखते हुए सतगुरु साहेब का ध्यान करें और प्रेमपूर्वक यह प्रार्थना करें कि हे दीनानाथ प्रभु, आप स्वयं इस भोजन को स्वीकार कर कृपा करें।",
+                "pb": "ਪੂਨਮ ਵਰਤ ਦੇ ਨਾਲ ਉੱਚੀ ਰਹਿਣੀ-ਕਰਨੀ ਰੱਖਦਿਆਂ ਸਤਗੁਰੂ ਸਾਹੇਬ ਦਾ ਧਿਆਨ ਧਰੋ ਅਤੇ ਪ੍ਰੇਮ ਨਾਲ ਅਰਦਾਸ ਕਰੋ ਕਿ ਹੇ ਦੀਨਾਨਾਥ ਪ੍ਰਭੂ, ਤੁਸੀਂ ਆਪ ਇਸ ਭੋਜਨ ਨੂੰ ਪ੍ਰਵਾਨ ਕਰੋ।",
+                "en": "With pure conduct alongside the Poonam vow, meditate upon Satguru Saheb and pray lovingly that the Lord of the meek accept the humble meal."
+              }
+            },
+            {
+              "hi": ["एक सूरत से पूनम करे, नागा भूखा कबहुं न मरे ।", "साधु संत शब्द धुन करे ता पुरूष की सहाय गोसांई करे ।"],
+              "pb": ["ਏਕ ਸੂਰਤ ਸੇ ਪੂਨਮ ਕਰੇ, ਨਾਗਾ ਭੂਖਾ ਕਬਹੁੰ ਨ ਮਰੇ ।", "ਸਾਧੁ ਸੰਤ ਸ਼ਬਦ ਧੁਨ ਕਰੇ ਤਾ ਪੁਰੂਸ਼ ਕੀ ਸਹਾਯ ਗੋਸਾਂਈ ਕਰੇ ।"],
+              "en": ["Ek soorat se poonam kare, naagaa bhookhaa kabahun na mare |", "Saadhu sant shabad dhun kare taa purush kee sahaay Gosaanee kare |"],
+              "bhavarth": {
+                "hi": "जो एकाग्र सुरति से पूनम व्रत करता है वह कभी निर्वस्त्र या भूखा नहीं रहता; जहाँ साधु-संत मिलकर सत्य शब्द का कीर्तन करते हैं वहाँ स्वयं समर्थ साहेब उनकी सहायता करते हैं।",
+                "pb": "ਜੋ ਇਕਾਗਰ ਸੁਰਤ ਨਾਲ ਪੂਨਮ ਵਰਤ ਕਰਦਾ ਹੈ ਉਹ ਕਦੇ ਭੁੱਖਾ-ਨੰਗਾ ਨਹੀਂ ਰਹਿੰਦਾ; ਜਿੱਥੇ ਸਾਧੂ-ਸੰਤ ਮਿਲ ਕੇ ਸ਼ਬਦ ਦੀ ਧੁਨ ਲਾਉਂਦੇ ਹਨ ਉੱਥੇ ਪ੍ਰਭੂ ਆਪ ਸਹਾਈ ਹੁੰਦੇ ਹਨ।",
+                "en": "Whoever observes Poonam with single-minded awareness never suffers want or hunger; where saints gather to chant the True Word, the Sovereign Lord Himself extends His aid."
+              }
+            },
+                        {
+              "hi": ["दुख दारिद्र ता घर से डोले, अन्न धन लक्ष्मी आय मिले ।", "जो पूनम का जाने भेव, तो आपही करता आपही देव ।"],
+              "pb": ["ਦੁਖ ਦਾਰਿਦ੍ਰ ਤਾ ਘਰ ਸੇ ਡੋਲੇ, ਅੰਨ ਧਨ ਲਕ੍ਸ਼ਮੀ ਆਯ ਮਿਲੇ ।", "ਜੋ ਪੂਨਮ ਕਾ ਜਾਨੇ ਭੇਵ, ਤੋ ਆਪਹੀ ਕਰਤਾ ਆਪਹੀ ਦੇਵ ।"],
+              "en": ["Dukh daaridra taa ghar se dole, ann dhan lakshmee aay mile |", "Jo poonam kaa jaane bhev, to aapahi kartaa aapahi dev |"],
+              "bhavarth": {
+                "hi": "उस घर से दुख और दरिद्रता दूर हो जाती है तथा अन्न, धन और समृद्धि का वास होता है; जो पूनम के वास्तविक आध्यात्मिक भेद को जान लेता है, वह स्वयं ब्रह्म-स्वरूप होकर कर्ता से एकरूप हो जाता है।",
+                "pb": "ਉਸ ਘਰ ਵਿੱਚੋਂ ਦੁੱਖ ਤੇ ਦਲਿੱਦਰ ਦੂਰ ਹੋ ਜਾਂਦਾ ਹੈ ਅਤੇ ਅੰਨ-ਧਨ ਦੀ ਬਰਕਤ ਆਉਂਦੀ ਹੈ; ਜੋ ਪੂਨਮ ਦਾ ਅਸਲ ਭੇਦ ਜਾਣ ਲੈਂਦਾ ਹੈ ਉਹ ਆਪ ਹੀ ਪਰਮ ਤੱਤ ਦਾ ਰੂਪ ਹੋ ਜਾਂਦਾ ਹੈ।",
+                "en": "Sorrow and poverty depart from that home, replaced by abundance and grace; whoever realizes the inner mystery of Poonam becomes one with the Supreme Reality."
+              }
+            },
+            {
+              "hi": ["पूनम महातम करो प्रकाश, नारी पुरूष सेवा के दास ।", "कहै कबीर सुनों धर्मदास, सत्य पुरूष की राखो आस ।"],
+              "pb": ["ਪੂਨਮ ਮਹਾਤਮ ਕਰੋ ਪ੍ਰਕਾਸ਼, ਨਾਰੀ ਪੁਰੂਸ਼ ਸੇਵਾ ਕੇ ਦਾਸ ।", "ਕਹੈ ਕਬੀਰ ਸੁਨੋਂ ਧਰਮਦਾਸ, ਸਤ੍ਯ ਪੁਰੂਸ਼ ਕੀ ਰਾਖੋ ਆਸ ।"],
+              "en": ["Poonam mahaatam karo parkaash, naaree purush sevaa ke daas |", "Kahai Kabir sunon Dharmadas, Satya Purush kee raakho aas |"],
+              "bhavarth": {
+                "hi": "सतगुरु कबीर साहेब कहते हैं कि हे धर्मदास सुनो, पूनम महात्म्य का प्रकाश करो—स्त्री और पुरुष दोनों विनम्र सेवक बनकर रहें और सदा सत्यपुरुष का ही आश्रय रखें।",
+                "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਹੇ ਧਰਮਦਾਸ ਸੁਣੋ, ਪੂਨਮ ਮਹਾਤਮ ਦਾ ਪ੍ਰਕਾਸ਼ ਕਰੋ—ਨਾਰੀ ਤੇ ਪੁਰਖ ਸੇਵਾ ਦੇ ਦਾਸ ਬਣ ਕੇ ਰਹਿਣ ਅਤੇ ਸਦਾ ਸਤਪੁਰਖ ਦੀ ਆਸ ਰੱਖਣ।",
+                "en": "Satguru Kabir says: Listen O Dharmadas, illuminate the glory of Poonam—let women and men alike live as humble servants, placing their sole hope in Satya Purush."
+              }
+            },
+            {
+              "hi": ["सत्यनाम सुमिरण करो, राखो दृढ़ विश्वास ।", "भवसागर ते जाय तरो, अमर पुरूष के पास । ॥ इति ॥"],
+              "pb": ["ਸਤ੍ਯਨਾਮ ਸੁਮਿਰਣ ਕਰੋ, ਰਾਖੋ ਦ੍ਰਿੜ੍ਹ ਵਿਸ਼੍ਵਾਸ ।", "ਭਵਸਾਗਰ ਤੇ ਜਾਯ ਤਰੋ, ਅਮਰ ਪੁਰੂਸ਼ ਕੇ ਪਾਸ । ॥ ਇਤਿ ॥"],
+              "en": ["Satyanaam sumiran karo, raakho drirh vishvaas |", "Bhavasaagar te jaay taro, amar Purush ke paas | || Iti ||"],
+              "bhavarth": {
+                "hi": "अटूट विश्वास के साथ निरंतर सत्यनाम का सुमिरन करो, जिससे इस भवसागर से पार उतरकर अमर सत्यपुरुष के धाम को प्राप्त कर सको—इति।",
+                "pb": "ਦ੍ਰਿੜ੍ਹ ਵਿਸ਼ਵਾਸ ਨਾਲ ਨਿਰੰਤਰ ਸਤਯਨਾਮ ਦਾ ਸਿਮਰਨ ਕਰੋ, ਤਾਂ ਜੋ ਇਸ ਭਵਸਾਗਰ ਤੋਂ ਪਾਰ ਤਰ ਕੇ ਅਮਰ ਸਤਪੁਰਖ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਪਹੁੰਚ ਸਕੋ—ਇਤਿ।",
+                "en": "Remember Satyanaam continually with unshakable faith, so you may cross the ocean of worldly existence and reach the Immortal Supreme—thus concludes the text."
+              }
+            }
+          ]
+                },
+        
+                {
+          "id": "laghu-poono-7",
+          "order": 42,
+          "groupTitle": {
+            "hi": "अथ लघु पूनो महात्म्य",
+            "pb": "ਅਥ ਲਘੁ ਪੂਨੋ ਮਹਾਤਮ੍ਯ",
+            "en": "Ath Laghu Poono Mahatmya"
+          },
+          "title": {
+            "hi": "अथ पूनो ब्रत महात्मय",
+            "pb": "ਅਥ ਪੂਨੋ ਬ੍ਰਤ ਮਹਾਤਮਯ",
+            "en": "Ath Poono Brat Mahatmya"
+          },
+          "stanzas": [
+            {
+              "hi": ["|| सत्यनाम || पूनो ब्रत आरती कराई, ताकर फल कछु वरणि न जाई ।", "गोकुल आठम बहु गुण गाई, कोटि शिवरात्री जागरण लाई । कोटि एकादशी के फल पाई, सो फल पूनम ब्रत भाई ।"],
+              "pb": ["|| ਸਤਯਨਾਮ || ਪੂਨੋ ਬ੍ਰਤ ਆਰਤੀ ਕਰਾਈ, ਤਾਕਰ ਫਲ ਕਛੁ ਵਰਣਿ ਨ ਜਾਈ ।", "ਗੋਕੁਲ ਆਠਮ ਬਹੁ ਗੁਣ ਗਾਈ, ਕੋਟਿ ਸ਼ਿਵਰਾਤ੍ਰੀ ਜਾਗਰਣ ਲਾਈ । ਕੋਟਿ ਇਕਾਦਸ਼ੀ ਕੇ ਫਲ ਪਾਈ, ਸੋ ਫਲ ਪੂਨਮ ਬ੍ਰਤ ਭਾਈ ।"],
+              "en": ["|| Satyanaam || Poono brat aaratee karaaee, taakar phal kachhu varani na jaaee |", "Gokul aatham bahu gun gaaee, koti Shivaraatree jaagaran laaee | Koti Ekaadashee ke phal paaee, so phal Poonam brat bhaaee |"],
+              "bhavarth": {
+                "hi": "पूनो व्रत और चौका-आरती करने के पुण्य का वर्णन नहीं किया जा सकता—जन्माष्टमी, करोड़ों शिवरात्रि जागरण और करोड़ों एकादशी व्रतों का जो फल होता है, वह एक पूनो व्रत के पालन से ही प्राप्त हो जाता है।",
+                "pb": "ਪੂਨੋ ਵਰਤ ਅਤੇ ਆਰਤੀ ਕਰਨ ਦਾ ਫਲ ਬਿਆਨ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ—ਅਸ਼ਟਮੀ, ਕਰੋੜਾਂ ਸ਼ਿਵਰਾਤਰੀ ਜਾਗਰਣ ਅਤੇ ਕਰੋੜਾਂ ਇਕਾਦਸ਼ੀ ਵਰਤਾਂ ਦਾ ਫਲ ਇੱਕ ਪੂਨਮ ਵਰਤ ਨਾਲ ਮਿਲ ਜਾਂਦਾ ਹੈ।",
+                "en": "Beyond description is the merit of observing the Poono vow and Aarti—the fruit of Janmashtami, millions of Shivaratri vigils, and countless Ekadashis is attained through a single Poonam observance."
+              }
+            },
+            {
+              "hi": ["आठम चौदस अमावस आई, जैन धर्म तप बहुत कराई ।", "सत जोजन सुमरे शिखर हे आई, पुष्कर प्रकरमा चलि फिरि लाई । रवि सोम मंगल गुरू राई, सो फल पूनो ब्रत कराई ।"],
+              "pb": ["ਆਠਮ ਚੌਦਸ ਅਮਾਵਸ ਆਈ, ਜੈਨ ਧਰ੍ਮ ਤਪ ਬਹੁਤ ਕਰਾਈ ।", "ਸਤ ਜੋਜਨ ਸੁਮਰੇ ਸ਼ਿਖਰ ਹੇ ਆਈ, ਪੁਸ਼੍ਕਰ ਪ੍ਰਕਰਮਾ ਚਲਿ ਫਿਰਿ ਲਾਈ । ਰਵਿ ਸੋਮ ਮੰਗਲ ਗੁਰੂ ਰਾਈ, ਸੋ ਫਲ ਪੂਨੋ ਬ੍ਰਤ ਕਰਾਈ ।"],
+              "en": ["Aatham chaudas amaavas aaee, Jain dharm tap bahut karaaee |", "Sat jojan sumare shikhar he aaee, Pushkar prakaramaa chali phiri laaee | Ravi Som Mangal Guru raaee, so phal Poono brat karaaee |"],
+              "bhavarth": {
+                "hi": "अष्टमी, चतुर्दशी, अमावस्या के तप, सम्मेद शिखर की पदयात्रा, पुष्कर की परिक्रमा तथा सभी वारों के व्रतों का जो पुण्य फल मिलता है, वही सब पूनो व्रत करने से प्राप्त होता है।",
+                "pb": "ਅਸ਼ਟਮੀ, ਚੌਦਸ, ਮੱਸਿਆ ਦੇ ਤਪ, ਸ਼ਿਖਰ ਯਾਤਰਾ, ਪੁਸ਼ਕਰ ਪਰਿਕਰਮਾ ਅਤੇ ਸਾਰੇ ਵਾਰਾਂ ਦੇ ਵਰਤਾਂ ਦਾ ਫਲ ਪੂਨੋ ਵਰਤ ਕਰਨ ਨਾਲ ਮਿਲ ਜਾਂਦਾ ਹੈ।",
+                "en": "The spiritual merit of traditional austerities, sacred pilgrimages, circumambulations, and weekday vows is all encompassed within the Poono observance."
+              }
+            },
+            {
+              "hi": ["हक्क चले सो मुसलमान, बे हक्क का सब त्यागे ज्ञान ।", "हक्क सो साहेब सदा हजूर, काफर से तो साहेब दूर ।"],
+              "pb": ["ਹੱਕ ਚਲੇ ਸੋ ਮੁਸਲਮਾਨ, ਬੇ ਹੱਕ ਕਾ ਸਬ ਤ੍ਯਾਗੇ ਗ੍ਯਾਨ ।", "ਹੱਕ ਸੋ ਸਾਹੇਬ ਸਦਾ ਹਜ਼ੂਰ, ਕਾਫਰ ਸੇ ਤੋ ਸਾਹੇਬ ਦੂਰ ।"],
+              "en": ["Hakk chale so Musalamaan, be hakk kaa sab tyaage gyaan |", "Hakk so Saheb sadaa hajoor, kaaphar se to Saheb door |"],
+              "bhavarth": {
+                "hi": "जो सत्य (हक्क) के मार्ग पर चलता है और असत्य का त्याग करता है, साहेब सदैव उसके निकट विराजमान रहते हैं, जबकि असत्य और पाखंड में लिप्त जीव से साहेब दूर रहते हैं।",
+                "pb": "ਜੋ ਸੱਚ (ਹੱਕ) ਦੇ ਮਾਰਗ ਉੱਤੇ ਚੱਲਦਾ ਹੈ ਅਤੇ ਅਸਤਿ ਨੂੰ ਤਿਆਗਦਾ ਹੈ, ਸਾਹੇਬ ਸਦਾ ਉਸ ਦੇ ਹਜ਼ੂਰ ਰਹਿੰਦੇ ਹਨ।",
+                "en": "Saheb is ever present with the one who walks in truth and renounces falsehood, whereas He remains distant from deceit and hypocrisy."
+              }
+            },
+            {
+              "hi": ["कलमा नमाज बांग धुन लाई, तीसो रोजा महा कष्ट ते पाई ।", "अन्न पानी खाय पिये नहिं भाई, सो फल एक पूनम व्रत कराई ।"],
+              "pb": ["ਕਲਮਾ ਨਮਾਜ ਬਾਂਗ ਧੁਨ ਲਾਈ, ਤੀਸੋ ਰੋਜਾ ਮਹਾ ਕਸ਼੍ਟ ਤੇ ਪਾਈ ।", "ਅੰਨ ਪਾਨੀ ਖਾਯ ਪਿਯੇ ਨਹਿਂ ਭਾਈ, ਸੋ ਫਲ ਏਕ ਪੂਨਮ ਵ੍ਰਤ ਕਰਾਈ ।"],
+              "en": ["Kalamaa namaaj baang dhun laaee, teeso rojaa mahaa kasht te paaee |", "Ann paanee khaay piye nahin bhaaee, so phal ek Poonam vrat karaaee |"],
+              "bhavarth": {
+                "hi": "कलमा, नमाज और अत्यंत कष्ट सहकर अन्न-जल त्यागकर तीस रोज़े रखने का जो फल मिलता है, वही पुण्य फल एक पूनम व्रत के पालन से प्राप्त होता है।",
+                "pb": "ਕਲਮਾ, ਨਮਾਜ਼ ਅਤੇ ਅੰਨ-ਪਾਣੀ ਤਿਆਗ ਕੇ ਤੀਹ ਰੋਜ਼ੇ ਰੱਖਣ ਦਾ ਜੋ ਫਲ ਹੈ, ਉਹੀ ਫਲ ਇੱਕ ਪੂਨਮ ਵਰਤ ਨਾਲ ਮਿਲ ਜਾਂਦਾ ਹੈ।",
+                "en": "The spiritual merit gained through devout prayers and the arduous thirty-day fast is fulfilled through observing a single Poonam vow."
+              }
+            },
+                        {
+              "hi": ["अड़सठ तीरथ फिर फिर आवे, अश्वमेध यज्ञ को फल पावे ।", "कोटि कन्या गो दान देवाई, सोई फल पूनम का व्रत कराई ।"],
+              "pb": ["ਅੜਸਠ ਤੀਰਥ ਫਿਰ ਫਿਰ ਆਵੇ, ਅਸ਼੍ਵਮੇਧ ਯਗ੍ਯ ਕੋ ਫਲ ਪਾਵੇ ।", "ਕੋਟਿ ਕਨ੍ਯਾ ਗੋ ਦਾਨ ਦੇਵਾਈ, ਸੋਈ ਫਲ ਪੂਨਮ ਕਾ ਵ੍ਰਤ ਕਰਾਈ ।"],
+              "en": ["Arasath teerath phir phir aave, ashvamedh yagya ko phal paave |", "Koti kanyaa go daan devaaee, soee phal Poonam kaa vrat karaaee |"],
+              "bhavarth": {
+                "hi": "अड़सठ तीर्थों की यात्रा, अश्वमेध यज्ञ तथा करोड़ों कन्यादान व गौदान करने का जो महापुण्य होता है, वही पुण्य पूनम व्रत करने से सहज प्राप्त होता है।",
+                "pb": "ਅਠਾਹਠ ਤੀਰਥਾਂ ਦੀ ਯਾਤਰਾ, ਅਸ਼ਵਮੇਧ ਯੱਗ ਅਤੇ ਕਰੋੜਾਂ ਕੰਨਿਆਦਾਨ ਤੇ ਗਊਦਾਨ ਕਰਨ ਦਾ ਫਲ ਪੂਨਮ ਵਰਤ ਨਾਲ ਮਿਲ ਜਾਂਦਾ ਹੈ।",
+                "en": "The merit of visiting sixty-eight sacred shrines, performing grand sacrifices, and bestowing countless gifts is attained through the Poonam vow."
+              }
+            },
+            {
+              "hi": ["पूनम ब्रत करो एक ध्यान, वाको देऊं सर्व फल दान ।", "कहै कबीर मैं देऊं राज, देऊं नवो निधि सारो काज ।"],
+              "pb": ["ਪੂਨਮ ਬ੍ਰਤ ਕਰੋ ਏਕ ਧ੍ਯਾਨ, ਵਾਕੋ ਦੇਊਂ ਸਰਵ ਫਲ ਦਾਨ ।", "ਕਹੈ ਕਬੀਰ ਮੈਂ ਦੇਊਂ ਰਾਜ, ਦੇਊਂ ਨਵੋ ਨਿਧਿ ਸਾਰੋ ਕਾਜ ।"],
+              "en": ["Poonam brat karo ek dhyaan, vaako deoon sarva phal daan |", "Kahai Kabir main deoon raaj, deoon navo nidhi saaro kaaj |"],
+              "bhavarth": {
+                "hi": "सतगुरु कबीर साहेब कहते हैं कि जो एकाग्र ध्यान से पूनम व्रत करता है उसे मैं समस्त फल प्रदान करता हूँ—उसे आध्यात्मिक साम्राज्य, नव निधियाँ और सभी कार्यों की सिद्धि प्राप्त होती है।",
+                "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਜੋ ਇਕਾਗਰ ਧਿਆਨ ਨਾਲ ਪੂਨਮ ਵਰਤ ਕਰਦਾ ਹੈ ਉਸ ਨੂੰ ਮੈਂ ਸਾਰੇ ਫਲ, ਨੌਂ ਨਿੱਧੀਆਂ ਅਤੇ ਕਾਰਜਾਂ ਦੀ ਸਿੱਧੀ ਬਖ਼ਸ਼ਦਾ ਹਾਂ।",
+                "en": "Satguru Kabir declares: Whoever observes Poonam with single-pointed meditation receives every blessing—spiritual sovereignty, nine treasures, and fulfillment of all endeavors."
+              }
+            },
+            {
+              "hi": ["देऊं पुत्र कलत्र भंडारा, देऊं हस्ती तुरे तो सारा ।", "देऊं रतन पदारथ चारा, देऊं मन इच्छा ते मंगल सारा ।"],
+              "pb": ["ਦੇਊਂ ਪੁਤ੍ਰ ਕਲਤ੍ਰ ਭੰਡਾਰਾ, ਦੇਊਂ ਹਸ੍ਤੀ ਤੁਰੇ ਤੋ ਸਾਰਾ ।", "ਦੇਊਂ ਰਤਨ ਪਦਾਰਥ ਚਾਰਾ, ਦੇਊਂ ਮਨ ਇੱਛਾ ਤੇ ਮੰਗਲ ਸਾਰਾ ।"],
+              "en": ["Deoon putra kalatra bhandaaraa, deoon hastee ture to saaraa |", "Deoon ratan padaarath chaaraa, deoon man ichchhaa te mangal saaraa |"],
+              "bhavarth": {
+                "hi": "सतगुरु की कृपा से उस साधक के परिवार में सुख-संपत्ति के भंडार भर जाते हैं, धर्म-अर्थ-काम-मोक्ष चारों पदार्थ सिद्ध होते हैं और उसके समस्त मंगल मनोरथ पूर्ण होते हैं।",
+                "pb": "ਸਤਗੁਰੂ ਦੀ ਮਿਹਰ ਨਾਲ ਉਸ ਦੇ ਪਰਿਵਾਰ ਵਿੱਚ ਸੁੱਖ-ਸੰਪਤੀ ਦੇ ਭੰਡਾਰ ਭਰ ਜਾਂਦੇ ਹਨ, ਚਾਰੇ ਪਦਾਰਥ ਸਿੱਧ ਹੁੰਦੇ ਹਨ ਅਤੇ ਸਾਰੀਆਂ ਸ਼ੁੱਭ ਇੱਛਾਵਾਂ ਪੂਰੀਆਂ ਹੁੰਦੀਆਂ ਹਨ।",
+                "en": "By the Master's grace, family well-being and abundance flourish, the four life-purposes are fulfilled, and every auspicious aspiration is granted."
+              }
+            },
+                        {
+              "hi": ["सुरति करिके सुमिरण करे, जन्म अनेक को पातक हरे ।", "अजान जीव की कीने घात सोई पाप होत निसपात ।"],
+              "pb": ["ਸੁਰਤਿ ਕਰਿਕੇ ਸੁਮਿਰਣ ਕਰੇ, ਜਨਮ ਅਨੇਕ ਕੋ ਪਾਤਕ ਹਰੇ ।", "ਅਜਾਨ ਜੀਵ ਕੀ ਕੀਨੇ ਘਾਤ ਸੋਈ ਪਾਪ ਹੋਤ ਨਿਸਪਾਤ ।"],
+              "en": ["Surati karike sumiran kare, janam anek ko paatak hare |", "Ajaan jeev kee keene ghaat soee paap hot nisapaat |"],
+              "bhavarth": {
+                "hi": "जो सुरति जोड़कर सत्यनाम का सुमिरन करता है उसके अनेक जन्मों के पाप नष्ट हो जाते हैं—यहाँ तक कि अनजाने में हुए जीव-हिंसा आदि के दोष भी क्षमा होकर मिट जाते हैं।",
+                "pb": "ਜੋ ਸੁਰਤ ਜੋੜ ਕੇ ਸਿਮਰਨ ਕਰਦਾ ਹੈ ਉਸ ਦੇ ਅਨੇਕ ਜਨਮਾਂ ਦੇ ਪਾਪ ਕੱਟੇ ਜਾਂਦੇ ਹਨ—ਇੱਥੋਂ ਤੱਕ ਕਿ ਅਣਜਾਣੇ ਵਿੱਚ ਹੋਏ ਦੋਸ਼ ਵੀ ਮੁਆਫ਼ ਹੋ ਜਾਂਦੇ ਹਨ।",
+                "en": "Whoever practices remembrance with focused awareness washes away the sins of countless births, cleansing even unintentional wrongs committed in ignorance."
+              }
+            },
+            {
+              "hi": ["वेद शास्त्र सबही यह कहे, पूनम समान ब्रत ना लहे ।", "कोटि बार गये काशी, कोटि वैकुंठ लै वास । कोटि संत का दर्शन करे एक पूनो के उपवास ॥"],
+              "pb": ["ਵੇਦ ਸ਼ਾਸ੍ਤ੍ਰ ਸਬਹੀ ਯਹ ਕਹੇ, ਪੂਨਮ ਸਮਾਨ ਬ੍ਰਤ ਨਾ ਲਹੇ ।", "ਕੋਟਿ ਬਾਰ ਗਯੇ ਕਾਸ਼ੀ, ਕੋਟਿ ਵੈਕੁੰਠ ਲੈ ਵਾਸ । ਕੋਟਿ ਸੰਤ ਕਾ ਦਰਸ਼ਨ ਕਰੇ ਏਕ ਪੂਨੋ ਕੇ ਉਪਵਾਸ ॥"],
+              "en": ["Ved shaastra sabahee yah kahe, Poonam samaan brat naa lahe |", "Koti baar gaye Kaashee, koti Vaikunth lai vaas | Koti sant kaa darshan kare ek Poono ke upavaas ||"],
+              "bhavarth": {
+                "hi": "सभी शास्त्रों का यही सार है कि पूनो के समान कोई दूसरा व्रत नहीं है—करोड़ों बार काशी जाने, करोड़ों बार वैकुंठ में वास करने और करोड़ों संतों के दर्शन का फल एक पूनो के उपवास से प्राप्त हो जाता है।",
+                "pb": "ਸਾਰੇ ਸ਼ਾਸਤਰਾਂ ਦਾ ਇਹੀ ਸਾਰ ਹੈ ਕਿ ਪੂਨਮ ਵਰਗਾ ਹੋਰ ਕੋਈ ਵਰਤ ਨਹੀਂ—ਕਰੋੜਾਂ ਵਾਰ ਕਾਸ਼ੀ ਜਾਣ ਅਤੇ ਕਰੋੜਾਂ ਸੰਤਾਂ ਦੇ ਦਰਸ਼ਨ ਦਾ ਫਲ ਇੱਕ ਪੂਨੋ ਵਰਤ ਨਾਲ ਮਿਲ ਜਾਂਦਾ ਹੈ।",
+                "en": "All scriptures affirm there is no observance equal to Poonam—millions of pilgrimages to Kashi and darshans of countless saints are fulfilled through a single Poono fast."
+              }
+            },
+            {
+              "hi": ["घटत चंदा सब कोई नमे, पूरा नमे न कोय ।", "पूरा चंदा सोई नमे, पूरा गुरू का होय ।। ।। साहेब बंदगी साहेब।।"],
+              "pb": ["ਘਟਤ ਚੰਦਾ ਸਬ ਕੋਈ ਨਮੇ, ਪੂਰਾ ਨਮੇ ਨ ਕੋਯ ।", "ਪੂਰਾ ਚੰਦਾ ਸੋਈ ਨਮੇ, ਪੂਰਾ ਗੁਰੂ ਕਾ ਹੋਯ ।। ।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।।"],
+              "en": ["Ghatat chandaa sab koee name, pooraa name na koy |", "Pooraa chandaa soee name, pooraa Guru kaa hoy || || Saheb Bandagee Saheb ||"],
+              "bhavarth": {
+                "hi": "दूज-चौथ के घटते-बढ़ते चंद्रमा को तो संसार में सब प्रणाम करते हैं, परंतु पूर्णमासी के पूर्ण चंद्रमा की आराधना विरले ही करते हैं—पूर्ण चंद्रमा (पूर्ण सत्य-तत्व) की उपासना वही करता है जो पूर्ण सतगुरु का शरणागत हो जाता है।",
+                "pb": "ਘਟਦੇ-ਵਧਦੇ ਚੰਦਰਮਾ ਨੂੰ ਤਾਂ ਸਭ ਨਮਸਕਾਰ ਕਰਦੇ ਹਨ, ਪਰ ਪੂਰਨਮਾਸ਼ੀ ਦੇ ਪੂਰੇ ਚੰਦਰਮਾ ਨੂੰ ਵਿਰਲਾ ਹੀ ਨਮਦਾ ਹੈ—ਪੂਰੇ ਚੰਦਰਮਾ ਦੀ ਉਪਾਸਨਾ ਉਹੀ ਕਰਦਾ ਹੈ ਜੋ ਪੂਰੇ ਸਤਗੁਰੂ ਦਾ ਹੋ ਜਾਂਦਾ ਹੈ।",
+                "en": "Everyone bows to the waxing and waning crescent moon, yet rare is the one who honors the full moon—only the soul wholly surrendered to the complete Satguru reveres the Full Moon of Truth."
+              }
+            }
+          ]
+                }
+        
+
+            
+
+            
         
         
 
