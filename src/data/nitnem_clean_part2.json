@@ -2994,7 +2994,266 @@
             }
           ]
         },
+                {
+          "id": "barahmasi-1",
+          "order": 49,
+          "groupTitle": {
+            "hi": "बारहमासी पाठ",
+            "pb": "ਬਾਰਹਮਾਸੀ ਪਾਠ",
+            "en": "Barahmasi Path"
+          },
+          "title": {
+            "hi": "बारहमासी पाठ",
+            "pb": "ਬਾਰਹਮਾਸੀ ਪਾਠ",
+            "en": "Barahmasi Path"
+          },
+          "stanzas": [
+            {
+              "hi": ["।। सत्यनाम।। बारहमासी — नाम एक साहेब का सांचा, गुरु गुरु कहना सबकी सहना, तन को जान कांचा ॥ टेक ॥", "1. असाड़ ऐसा मुश्किल तेरा जगत बीच आये, लख चौरासी भरम भरम के मानुष तन पाये, यही तेरी सुमरन की बेला, अवसर बीता जाय तुम्हारा कहा मान मेरा ||"],
+              "pb": ["।। ਸਤਯਨਾਮ।। ਬਾਰਹਮਾਸੀ — ਨਾਮ ਏਕ ਸਾਹੇਬ ਕਾ ਸਾਂਚਾ, ਗੁਰੂ ਗੁਰੂ ਕਹਨਾ ਸਬਕੀ ਸਹਨਾ, ਤਨ ਕੋ ਜਾਨ ਕਾਂਚਾ ॥ ਟੇਕ ॥", "1. ਅਸਾੜ ਐਸਾ ਮੁਸ਼੍ਕਿਲ ਤੇਰਾ ਜਗਤ ਬੀਚ ਆਯੇ, ਲਖ ਚੌਰਾਸੀ ਭਰਮ ਭਰਮ ਕੇ ਮਾਨੁਸ਼ ਤਨ ਪਾਯੇ, ਯਹੀ ਤੇਰੀ ਸੁਮਰਨ ਕੀ ਬੇਲਾ, ਅਵਸਰ ਬੀਤਾ ਜਾਯ ਤੁਮ੍ਹਾਰਾ ਕਹਾ ਮਾਨ ਮੇਰਾ ||"],
+              "en": ["|| Satyanaam || Baarahamaasee — Naam ek Saheb kaa saanchaa, Guru Guru kahanaa sabakee sahanaa, tan ko jaan kaanchaa || Tek ||", "1. Asaarh aisaa mushkil teraa jagat beech aaye, lakh chauraasee bharam bharam ke maanush tan paaye, yahee teree sumaran kee belaa, avasar beetaa jaay tumhaaraa kahaa maan meraa ||"],
+              "bhavarth": {
+                "hi": "संसार में केवल एक साहेब का सत्यनाम ही सच्चा है—इस शरीर को कच्चा घड़ा जानकर विनम्रता से सबकी सहते हुए गुरु का सुमिरन करो; आषाढ़ मास की तरह जीवन का यह अनमोल अवसर बीता जा रहा है, चौरासी लाख योनियों में भटकने के बाद मिले इस मानव तन को भक्ति में लगाओ।",
+                "pb": "ਸੰਸਾਰ ਵਿੱਚ ਕੇਵਲ ਇੱਕ ਸਾਹੇਬ ਦਾ ਸਤਯਨਾਮ ਹੀ ਸੱਚਾ ਹੈ—ਇਸ ਦੇਹੀ ਨੂੰ ਕੱਚਾ ਘੜਾ ਜਾਣ ਕੇ ਨਿਮਰਤਾ ਨਾਲ ਸਤਿਗੁਰੂ ਦਾ ਸਿਮਰਨ ਕਰੋ; ਚੌਰਾਸੀ ਲੱਖ ਜੂਨਾਂ ਪਿੱਛੋਂ ਮਿਲੇ ਇਸ ਮਨੁੱਖਾ ਜਨਮ ਦਾ ਅਵਸਰ ਅਜਾਈਂ ਨਾ ਗੁਆਓ।",
+                "en": "In this world, only the True Name of Saheb is real—knowing this body to be fragile, practice forbearance and remember the Guru; after wandering through countless births, use this rare human opportunity before time slips away."
+              }
+            },
+            {
+              "hi": ["2. सावन जिन्दगी थोड़ दिन की गुमान मत करना, क्या बालक क्या जवान एक दिन सबही को मरना, जान तन धोखे की टाटी, उड़ गये प्राण पवन नहिं तन में; मिले माटी में माटी ॥", "3. भादो जगत किये पहिचाने, जैसे रयन सपना, मातृपिता सुत बन्धु कबीला, कोई नहीं अपना, कोई नहीं किसी के काम आवै, दुनिया दौलत माल खजाना, सभी छूट जावै ॥"],
+              "pb": ["2. ਸਾਵਨ ਜਿਨ੍ਦਗੀ ਥੋੜ ਦਿਨ ਕੀ ਗੁਮਾਨ ਮਤ ਕਰਨਾ, ਕ੍ਯਾ ਬਾਲਕ ਕ੍ਯਾ ਜਵਾਨ ਏਕ ਦਿਨ ਸਬਹੀ ਕੋ ਮਰਨਾ, ਜਾਨ ਤਨ ਧੋਖੇ ਕੀ ਟਾਟੀ, ਉੜ ਗਯੇ ਪ੍ਰਾਣ ਪਵਨ ਨਹਿਂ ਤਨ ਮੇਂ; ਮਿਲੇ ਮਾਟੀ ਮੇਂ ਮਾਟੀ ॥", "3. ਭਾਦੋ ਜਗਤ ਕਿਯੇ ਪਹਿਚਾਨੇ, ਜੈਸੇ ਰਯਨ ਸਪਨਾ, ਮਾਤ੍ਰਿਪਿਤਾ ਸੁਤ ਬਨ੍ਧੁ ਕਬੀਲਾ, ਕੋਈ ਨਹੀਂ ਅਪਨਾ, ਕੋਈ ਨਹੀਂ ਕਿਸੀ ਕੇ ਕਾਮ ਆਵੈ, ਦੁਨਿਯਾ ਦੌਲਤ ਮਾਲ ਖਜਾਨਾ, ਸਭੀ ਛੂਟ ਜਾਵੈ ॥"],
+              "en": ["2. Saavan jindagee thor din kee gumaan mat karanaa, kyaa baalak kyaa javaan ek din sabahee ko maranaa, jaan tan dhokhe kee taatee, ur gaye praan pavan nahin tan mein; mile maatee mein maatee ||", "3. Bhaado jagat kiye pahichaane, jaise rayan sapanaa, maatripitaa sut bandhu kabeelaa, koee naheen apanaa, koee naheen kisee ke kaam aavai, duniyaa daulat maal khajaanaa, sabhee chhoot jaavai ||"],
+              "bhavarth": {
+                "hi": "सावन और भादों मास समझाते हैं कि यह जीवन थोड़े ही दिनों का है—बालक हो या जवान, एक दिन सभी को यह मिट्टी का शरीर छोड़ना है; रात्रि के स्वप्न के समान इस जगत में धन-दौलत और सगे-संबंधी अंत समय में यहीं छूट जाते हैं।",
+                "pb": "ਸਾਵਣ ਤੇ ਭਾਦੋਂ ਮਹੀਨੇ ਸਮਝਾਉਂਦੇ ਹਨ ਕਿ ਇਹ ਜ਼ਿੰਦਗੀ ਥੋੜ੍ਹੇ ਦਿਨਾਂ ਦੀ ਹੈ—ਇੱਕ ਦਿਨ ਸਭ ਨੇ ਇਹ ਮਿੱਟੀ ਦੀ ਦੇਹੀ ਛੱਡਣੀ ਹੈ ਅਤੇ ਰਾਤ ਦੇ ਸੁਪਨੇ ਵਾਂਗ ਇਸ ਜਗਤ ਦੀ ਦੌਲਤ ਤੇ ਸਾਕ-ਸੰਬੰਧੀ ਇੱਥੇ ਹੀ ਰਹਿ ਜਾਣੇ ਹਨ।",
+                "en": "The months of Sawan and Bhado remind us that life is brief—young or old, all must leave this earthen frame, and like a night dream, worldly wealth and relatives remain behind at the end."
+              }
+            },
+            {
+              "hi": ["4. क्वार कौल करता से करके, करार कर आये, दान पुन्य तथ तीर्थ कारन तुमको भिजवाये, उहां की याद भी रखना, यह संसार माया का फंदा, इसमें नहीं कसना ।।", "5. कार्तिक काया सदा तुम्हारी रहने की नाहीं, एकदिन ऐसा आन परे तन जरे अग्नि माहीं; जरे ज्यों सूखी सी लकड़ी, हसां छोड़ चले काया को सीधी राह पकड़ी ॥"],
+              "pb": ["4. ਕ੍ਵਾਰ ਕੌਲ ਕਰਤਾ ਸੇ ਕਰਕੇ, ਕਰਾਰ ਕਰ ਆਯੇ, ਦਾਨ ਪੁਨ੍ਯ ਤਥ ਤੀਰਥ ਕਾਰਨ ਤੁਮਕੋ ਭਿਜਵਾਯੇ, ਉਹਾਂ ਕੀ ਯਾਦ ਭੀ ਰਖਨਾ, ਯਹ ਸੰਸਾਰ ਮਾਯਾ ਕਾ ਫੰਦਾ, ਇਸਮੇਂ ਨਹੀਂ ਕਸਨਾ ।।", "5. ਕਾਰ੍ਤਿਕ ਕਾਯਾ ਸਦਾ ਤੁਮ੍ਹਾਰੀ ਰਹਨੇ ਕੀ ਨਾਹੀਂ, ਏਕਦਿਨ ਐਸਾ ਆਨ ਪਰੇ ਤਨ ਜਰੇ ਅਗ੍ਨਿ ਮਾਂਹੀਂ; ਜਰੇ ਜ੍ਯੋਂ ਸੂਖੀ ਸੀ ਲਕੜੀ, ਹਸਾਂ ਛੋੜ ਚਲੇ ਕਾਯਾ ਕੋ ਸੀਧੀ ਰਾਹ ਪਕੜੀ ॥"],
+              "en": ["4. Kvaar kaul kartaa se karake, karaar kar aaye, daan punya tath teerath kaaran tumako bhijavaaye, uhaan kee yaad bhee rakhanaa, yah sansaar maayaa kaa phandaa, isamein naheen kasanaa ||", "5. Kaartik kaayaa sadaa tumhaaree rahane kee naaheen, ekadin aisaa aan pare tan jare agni maanheen; jare jyon sookhee see lakaree, hansaan chhor chale kaayaa ko seedhee raah pakaree ||"],
+              "bhavarth": {
+                "hi": "क्वार और कार्तिक मास चेताते हैं कि तुम सृजनहार से भक्ति और शुभ कर्म करने का वचन देकर आए हो—माया के जाल में मत फँसो, क्योंकि एक दिन यह देह सूखी लकड़ी की भाँति अग्नि में भस्म हो जाएगी और हंस अकेला ही आगे बढ़ेगा।",
+                "pb": "ਅੱਸੂ ਤੇ ਕੱਤਕ ਮਹੀਨੇ ਚੇਤਾਉਂਦੇ ਹਨ ਕਿ ਤੂੰ ਕਰਤਾਰ ਨਾਲ ਭਗਤੀ ਕਰਨ ਦਾ ਇਕਰਾਰ ਕਰਕੇ ਆਇਆ ਹੈਂ—ਮਾਇਆ ਦੇ ਜਾਲ ਵਿੱਚ ਨਾ ਫਸ, ਕਿਉਂਕਿ ਇੱਕ ਦਿਨ ਇਹ ਦੇਹੀ ਸੁੱਕੀ ਲੱਕੜ ਵਾਂਗ ਸੜ ਜਾਵੇਗੀ।",
+                "en": "Kwar and Kartik remind the soul of its sacred pledge before the Creator—do not get entangled in illusion, for one day this body will burn like dry wood while the soul departs alone."
+              }
+            },
+            {
+              "hi": ["6. अगहन ऐसा आये जीवन में धीरज धरिये मन में, या जिन्दगी का कौन भरोसा विनस जात दिन में, भरोसा साहेब का राखो, होनी होय सो होय मलाइ करो झूठ मत भाखो ॥", "7. पूस मास एक आये जगत में एक चले जाता, कोई आज चले कोई काल चले कोई रहने नहिं पाता, जगत में यही तार लागी, बड़े बड़े सब पीर ओवलिया चले देह त्यागी ॥"],
+              "pb": ["6. ਅਗਹਨ ਐਸਾ ਆਯੇ ਜੀਵਨ ਮੇਂ ਧੀਰਜ ਧਰਿਯੇ ਮਨ ਮੇਂ, ਯਾ ਜਿਨ੍ਦਗੀ ਕਾ ਕੌਨ ਭਰੋਸਾ ਵਿਨਸ ਜਾਤ ਦਿਨ ਮੇਂ, ਭਰੋਸਾ ਸਾਹੇਬ ਕਾ ਰਾਖੋ, ਹੋਨੀ ਹੋਯ ਸੋ ਹੋਯ ਮਲਾਇ ਕਰੋ ਝੂਠ ਮਤ ਭਾਖੋ ॥", "7. ਪੂਸ ਮਾਸ ਏਕ ਆਯੇ ਜਗਤ ਮੇਂ ਏਕ ਚਲੇ ਜਾਤਾ, ਕੋਈ ਆਜ ਚਲੇ ਕੋਈ ਕਾਲ ਚਲੇ ਕੋਈ ਰਹਨੇ ਨਹਿਂ ਪਾਤਾ, ਜਗਤ ਮੇਂ ਯਹੀ ਤਾਰ ਲਾਗੀ, ਬੜੇ ਬੜੇ ਸਬ ਪੀਰ ਓਵਲਿਯਾ ਚਲੇ ਦੇਹ ਤ੍ਯਾਗੀ ॥"],
+              "en": ["6. Agahan aisaa aaye jeevan mein dheeraj dhariye man mein, yaa jindagee kaa kaun bharosaa vinas jaat din mein, bharosaa Saheb kaa raakho, honee hoy so hoy malaai karo jhooth mat bhaakho ||", "7. Poos maas ek aaye jagat mein ek chale jaataa, koee aaj chale koee kaal chale koee rahane nahin paataa, jagat mein yahee taar laagee, bare bare sab peer ovaliyaa chale deh tyaagee ||"],
+              "bhavarth": {
+                "hi": "अगहन और पूस मास का संदेश है कि इस क्षणभंगुर जीवन में असत्य त्यागकर केवल साहेब का भरोसा रखो—इस संसार में आवागमन का ऐसा तांता लगा है कि बड़े-बड़े पीर-औलिया भी अंततः देह त्यागकर चले गए।",
+                "pb": "ਮੱਘਰ ਤੇ ਪੋਹ ਮਹੀਨੇ ਸਮਝਾਉਂਦੇ ਹਨ ਕਿ ਝੂਠ ਤਿਆਗ ਕੇ ਕੇਵਲ ਸਾਹੇਬ ਦਾ ਭਰੋਸਾ ਰੱਖੋ—ਇਸ ਸੰਸਾਰ ਵਿੱਚ ਆਉਣ-ਜਾਣ ਦਾ ਸਿਲਸਿਲਾ ਲਗਾਤਾਰ ਚੱਲ ਰਿਹਾ ਹੈ ਅਤੇ ਵੱਡੇ-ਵੱਡੇ ਪੀਰ-ਫ਼ਕੀਰ ਵੀ ਦੇਹੀ ਤਿਆਗ ਕੇ ਚਲੇ ਗਏ।",
+                "en": "Agahan and Poos teach patience and reliance solely upon Saheb while forsaking falsehood—a continuous stream of arrival and departure governs the world, where even great sages left their mortal frames."
+              }
+            },
+                        {
+              "hi": ["8. माघ मास में बदी छोड़ के नेकी कर लीजे, छोड़ी गर्व गुमान गरीबी हृदय घर लीजे, इसी में साहेब है राजी, चलिये चाल गरीबी की तुम छोड़ो अकड़बाजी ||", "9. फागुन फीका तुम मत भारखो मीठा वचन बोलना, नेकी बदी सभी को सहिये गम खाय रहना, इसी में साहेब हैं मिलना, एही बात में मोक्ष मुक्ति है भौसागर तरना ॥"],
+              "pb": ["8. ਮਾਘ ਮਾਸ ਮੇਂ ਬਦੀ ਛੋੜ ਕੇ ਨੇਕੀ ਕਰ ਲੀਜੇ, ਛੋੜੀ ਗਰਵ ਗੁਮਾਨ ਗਰੀਬੀ ਹ੍ਰਿਦਯ ਘਰ ਲੀਜੇ, ਇਸੀ ਮੇਂ ਸਾਹੇਬ ਹੈ ਰਾਜੀ, ਚਲਿਯੇ ਚਾਲ ਗਰੀਬੀ ਕੀ ਤੁਮ ਛੋੜੋ ਅਕੜਬਾਜੀ ||", "9. ਫਾਗੁਨ ਫੀਕਾ ਤੁਮ ਮਤ ਭਾਰਖੋ ਮੀਠਾ ਵਚਨ ਬੋਲਨਾ, ਨੇਕੀ ਬਦੀ ਸਭੀ ਕੋ ਸਹਿਯੇ ਗਮ ਖਾਯ ਰਹਨਾ, ਇਸੀ ਮੇਂ ਸਾਹੇਬ ਹੈਂ ਮਿਲਨਾ, ਏਹੀ ਬਾਤ ਮੇਂ ਮੋਕ੍ਸ਼ ਮੁਕ੍ਤਿ ਹੈ ਭੌਸਾਗਰ ਤਰਨਾ ॥"],
+              "en": ["8. Maagh maas mein badee chhor ke nekee kar leeje, chhoree garv gumaan gareebee hiraday ghar leeje, isee mein Saheb hai raajee, chaliye chaal gareebee kee tum chhoro akarabajee ||", "9. Phaagun pheekaa tum mat bhaarakho meethaa vachan bolanaa, nekee badee sabhee ko sahiye gam khaay rahanaa, isee mein Saheb hain milanaa, ehee baat mein moksh mukti hai bhausaagar taranaa ||"],
+              "bhavarth": {
+                "hi": "माघ और फागुन मास सिखाते हैं कि अहंकार व अकड़ छोड़कर हृदय में नम्रता धारण करो और बुराई त्यागकर भलाई करो—मीठे वचन बोलने और सहनशीलता से रहने पर ही साहेब प्रसन्न होकर मिलते हैं और भवसागर पार होता है।",
+                "pb": "ਮਾਘ ਤੇ ਫੱਗਣ ਮਹੀਨੇ ਸਿਖਾਉਂਦੇ ਹਨ ਕਿ ਹੰਕਾਰ ਛੱਡ ਕੇ ਨਿਮਰਤਾ ਧਾਰਨ ਕਰੋ, ਮਿੱਠੇ ਬੋਲ ਬੋਲੋ ਅਤੇ ਸਹਿਣਸ਼ੀਲ ਰਹੋ—ਇਸੇ ਵਿੱਚ ਸਾਹੇਬ ਰਾਜ਼ੀ ਹੁੰਦੇ ਹਨ ਅਤੇ ਭਵਸਾਗਰ ਤੋਂ ਪਾਰ-ਉਤਾਰਾ ਹੁੰਦਾ ਹੈ।",
+                "en": "Magh and Phagun teach abandoning pride for true humility and goodness—speaking gentle words and practicing patient forbearance pleases Saheb and carries the soul across the worldly ocean."
+              }
+            },
+            {
+              "hi": ["10. चैत चेतकर मन में मूरख गाफिल क्यों सोता, क्या जाने क्या हाल तुम्हारा साहेब का गुनवाद गावो, कहाँ जन्म होता, यही बात में मुक्ति तुम्हारी अमरलोक पावो ||", "11. बैसाख खोजत खोजते है सखी री तुमको रहे ध्यांना, रहूँ तुम्हारे संग साथ में तुमसे नहीं न्यारा, भजो तुम आदि पुरुष करता, सत्यनाम सतपुरुष समझकर नर क्यों नहीं भजता ।।"],
+              "pb": ["10. ਚੈਤ ਚੇਤਕਰ ਮਨ ਮੇਂ ਮੂਰਖ ਗਾਫਿਲ ਕ੍ਯੋਂ ਸੋਤਾ, ਕ੍ਯਾ ਜਾਨੇ ਕ੍ਯਾ ਹਾਲ ਤੁਮ੍ਹਾਰਾ ਸਾਹੇਬ ਕਾ ਗੁਨਵਾਦ ਗਾਵੋ, ਕਹਾਂ ਜਨਮ ਹੋਤਾ, ਯਹੀ ਬਾਤ ਮੇਂ ਮੁਕ੍ਤਿ ਤੁਮ੍ਹਾਰੀ ਅਮਰਲੋਕ ਪਾਵੋ ||", "11. ਬੈਸਾਖ ਖੋਜਤ ਖੋਜਤੇ ਹੈ ਸਖੀ ਰੀ ਤੁਮਕੋ ਰਹੇ ਧ੍ਯਾਂਨਾ, ਰਹੂੰ ਤੁਮ੍ਹਾਰੇ ਸੰਗ ਸਾਥ ਮੇਂ ਤੁਮਸੇ ਨਹੀਂ ਨ੍ਯਾਰਾ, ਭਜੋ ਤੁਮ ਆਦਿ ਪੁਰੁਸ਼ ਕਰਤਾ, ਸਤ੍ਯਨਾਮ ਸਤਪੁਰੁਸ਼ ਸਮਝਕਰ ਨਰ ਕ੍ਯੋਂ ਨਹੀਂ ਭਜਤਾ ।।"],
+              "en": ["10. Chait chetakar man mein moorakh gaaphil kyon sotaa, kyaa jaane kyaa haal tumhaaraa Saheb kaa gunavaad gaavo, kahaan janam hotaa, yahee baat mein mukti tumhaaree amaralok paavo ||", "11. Baisaakh khojat khojate hai sakhee ree tumako rahe dhyaannaa, rahoon tumhaare sang saath mein tumase naheen nyaaraa, bhajo tum aadi Purush kartaa, Satyanaam Satapurush samajhakar nar kyon naheen bhajataa ||"],
+              "bhavarth": {
+                "hi": "चैत और बैसाख मास जगाते हैं कि अज्ञान की नींद त्यागकर साहेब के गुण गाओ—जिसे तुम बाहर खोजते हो वह आदि पुरुष परमात्मा सदा तुम्हारे साथ ही विराजमान है; उसे पहचानकर निरंतर सत्यनाम का भजन करो।",
+                "pb": "ਚੇਤ ਤੇ ਵਿਸਾਖ ਮਹੀਨੇ ਜਗਾਉਂਦੇ ਹਨ ਕਿ ਅਗਿਆਨ ਦੀ ਨੀਂਦ ਛੱਡ ਕੇ ਸਾਹੇਬ ਦੇ ਗੁਣ ਗਾਓ—ਜਿਸ ਨੂੰ ਤੁਸੀਂ ਬਾਹਰ ਲੱਭਦੇ ਹੋ ਉਹ ਆਦਿ ਪੁਰਖ ਸਦਾ ਤੁਹਾਡੇ ਅੰਗ-ਸੰਗ ਹੈ, ਉਸ ਦਾ ਸਤਯਨਾਮ ਜਪੋ।",
+                "en": "Chait and Baisakh awaken the sleeping mind to sing Saheb's glory—the Primal Creator you search for outwardly abides ever with you; recognize and remember Satyanaam."
+              }
+            },
+            {
+              "hi": ["12. जेठ जतन कर सुर्ता करो निजनाम याद आये, व्रत एकादश द्वादश महीना धर्मदास गाये, हौं तेरे चरणन का दासा, साहेब कबीर बल जाऊँ तुम्हारी पूर्ण करो आसा ॥", "बारहमासी नाम की बारम्बार पुकार, बार बार बन्दन करें, छूटे सकल विकार ॥ ।। साहेब बंदगी साहेब।।"],
+              "pb": ["12. ਜੇਠ ਜਤਨ ਕਰ ਸੁਰ੍ਤਾ ਕਰੋ ਨਿਜਨਾਮ ਯਾਦ ਆਯੇ, ਵ੍ਰਤ ਏਕਾਦਸ਼ ਦ੍ਵਾਦਸ਼ ਮਹੀਨਾ ਧਰਮਦਾਸ ਗਾਯੇ, ਹੌਂ ਤੇਰੇ ਚਰਣਨ ਕਾ ਦਾਸਾ, ਸਾਹੇਬ ਕਬੀਰ ਬਲ ਜਾਊਂ ਤੁਮ੍ਹਾਰੀ ਪੂਰਣ ਕਰੋ ਆਸਾ ॥", "ਬਾਰਹਮਾਸੀ ਨਾਮ ਕੀ ਬਾਰਮ੍ਬਾਰ ਪੁਕਾਰ, ਬਾਰ ਬਾਰ ਬਨ੍ਦਨ ਕਰੇਂ, ਛੂਟੇ ਸਕਲ ਵਿਕਾਰ ॥ ।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।।"],
+              "en": ["12. Jeth jatan kar surtaa karo nijaanaam yaad aaye, vrat ekaadash dvaadash maheenaa Dharmadas gaaye, haun tere charanan kaa daasaa, Saheb Kabir bal jaaoon tumhaaree pooran karo aasaa ||", "Baarahamaasee naam kee baarambaar pukaar, baar baar bandan karein, chhoote sakal vikaar || || Saheb Bandagee Saheb ||"],
+              "bhavarth": {
+                "hi": "जेठ मास में धनी धर्मदास साहेब विनती करते हैं कि हे सतगुरु कबीर साहेब, मैं आपके चरणों का दास हूँ, बारहों महीने मुझे निजनाम का सुमिरन बना रहे—इस बारहमासी का बारंबार पाठ और वंदना करने से हृदय के समस्त विकार नष्ट हो जाते हैं।",
+                "pb": "ਜੇਠ ਮਹੀਨੇ ਵਿੱਚ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਬੇਨਤੀ ਕਰਦੇ ਹਨ ਕਿ ਹੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ, ਬਾਰਾਂ ਮਹੀਨੇ ਨਿਜਨਾਮ ਦਾ ਸਿਮਰਨ ਬਣਿਆ ਰਹੇ—ਇਸ ਬਾਰਹਮਾਸੀ ਦੇ ਪਾਠ ਨਾਲ ਸਾਰੇ ਵਿਕਾਰ ਮਿਟ ਜਾਂਦੇ ਹਨ।",
+                "en": "In the twelfth month of Jeth, Dhani Dharmadas prays: O Saheb Kabir, may remembrance of the True Name abide through all twelve months—reciting this Barahmasi with reverence cleanses all inner impurities."
+              }
+            }
+          ]
+        },
+                {
+          "id": "tisa-yantra-1",
+          "order": 50,
+          "groupTitle": {
+            "hi": "तीसा यंत्र",
+            "pb": "ਤੀਸਾ ਯੰਤ੍ਰ",
+            "en": "Tisa Yantra"
+          },
+          "title": {
+            "hi": "तीसा यंत्र",
+            "pb": "ਤੀਸਾ ਯੰਤ੍ਰ",
+            "en": "Tisa Yantra"
+          },
+          "stanzas": [
+            {
+              "hi": ["।।सत्यनाम।। तीसा यंत्र — 1. प्रेम जगावै विरह को, विरह जगावै पीव। पीव जागावै जीव को, वही जीव वही पीव।।", "2. पूजा गुरु की कीजिये, सब पूजा जिहं मांहि। जब जल सींचे मूल तरु, शाखा पत्र उघाहि ।।"],
+              "pb": ["।।ਸਤਯਨਾਮ।। ਤੀਸਾ ਯੰਤ੍ਰ — 1. ਪ੍ਰੇਮ ਜਗਾਵੈ ਵਿਰਹ ਕੋ, ਵਿਰਹ ਜਗਾਵੈ ਪੀਵ। ਪੀਵ ਜਾਗਾਵੈ ਜੀਵ ਕੋ, ਵਹੀ ਜੀਵ ਵਹੀ ਪੀਵ।।", "2. ਪੂਜਾ ਗੁਰੂ ਕੀ ਕੀਜਿਯੇ, ਸਬ ਪੂਜਾ ਜਿਹੰ ਮਾਂਹਿ। ਜਬ ਜਲ ਸੀਂਚੇ ਮੂਲ ਤਰੁ, ਸ਼ਾਖਾ ਪਤ੍ਰ ਉਘਾਹਿ ।।"],
+              "en": ["|| Satyanaam || Teesa Yantra — 1. Prem jagaavai virah ko, virah jagaavai peev | Peev jaagaavai jeev ko, vahee jeev vahee peev ||", "2. Poojaa Guru kee keejiye, sab poojaa jihan maanhi | Jab jal seenche mool taru, shaakhaa patra ughaahi ||"],
+              "bhavarth": {
+                "hi": "सच्चा प्रेम विरह को जगाता है, विरह प्रियतम परमात्मा को प्रकट करता है और जब प्रियतम जीव को जगा देते हैं तब जीव व प्रियतम एकरूप हो जाते हैं; जैसे वृक्ष की जड़ सींचने से डालियाँ और पत्ते स्वतः हरे हो जाते हैं, वैसे ही एक सतगुरु की पूजा से सब की पूजा सिद्ध हो जाती है।",
+                "pb": "ਸੱਚਾ ਪ੍ਰੇਮ ਬਿਰਹਾ ਜਗਾਉਂਦਾ ਹੈ, ਬਿਰਹਾ ਪ੍ਰੀਤਮ ਨੂੰ ਪ੍ਰਗਟ ਕਰਦਾ ਹੈ ਅਤੇ ਜਦੋਂ ਪ੍ਰੀਤਮ ਜੀਵ ਨੂੰ ਜਗਾ ਦਿੰਦੇ ਹਨ ਤਾਂ ਦੋਵੇਂ ਇੱਕ-ਰੂਪ ਹੋ ਜਾਂਦੇ ਹਨ; ਜਿਵੇਂ ਰੁੱਖ ਦੀ ਜੜ੍ਹ ਨੂੰ ਪਾਣੀ ਦੇਣ ਨਾਲ ਟਾਹਣੀਆਂ-ਪੱਤੇ ਹਰੇ ਹੋ ਜਾਂਦੇ ਹਨ, ਤਿਵੇਂ ਇੱਕ ਸਤਗੁਰੂ ਦੀ ਪੂਜਾ ਵਿੱਚ ਸਭ ਦੀ ਪੂਜਾ ਸਮਾਈ ਹੈ।",
+                "en": "True love awakens longing, longing awakens the Beloved, and the Beloved awakens the soul into oneness; just as watering the root nourishes every branch and leaf, worshipping the Satguru fulfills all worship."
+              }
+            },
+            {
+              "hi": ["3. परखो द्वारा शब्द का, जो गुरु कहै विचार। बिना शब्द कछु ना मिलै, देखो नैन उघार ।।", "4. नाम मिलावे रूप को, जो जन खोजी होय। जब वह रूप हृदय बसे, सुधा रहे ना कोय ।।"],
+              "pb": ["3. ਪਰਖੋ ਦ੍ਵਾਰਾ ਸ਼ਬਦ ਕਾ, ਜੋ ਗੁਰੂ ਕਹੈ ਵਿਚਾਰ। ਬਿਨਾ ਸ਼ਬਦ ਕਛੁ ਨਾ ਮਿਲੈ, ਦੇਖੋ ਨੈਨ ਉਘਾਰ ।।", "4. ਨਾਮ ਮਿਲਾਵੇ ਰੂਪ ਕੋ, ਜੋ ਜਨ ਖੋਜੀ ਹੋਯ। ਜਬ ਵਹ ਰੂਪ ਹ੍ਰਿਦਯ ਬਸੇ, ਸੁਧਾ ਰਹੇ ਨਾ ਕੋਯ ।।"],
+              "en": ["3. Parakho dvaaraa shabad kaa, jo Guru kahai vichaar | Binaa shabad kachhu naa milai, dekho nain ughaar ||", "4. Naam milaave roop ko, jo jan khojee hoy | Jab vah roop hiraday base, sudhaa rahe naa koy ||"],
+              "bhavarth": {
+                "hi": "सतगुरु के बताए हुए शब्द-मार्ग का विवेक से विचार करो क्योंकि सार शब्द के बिना परम तत्व की प्राप्ति नहीं होती; सच्चे खोजी साधक को सत्यनाम ही परमात्मा के निज स्वरूप से मिलाता है और उसके हृदय में बसते ही समस्त तृष्णा मिट जाती है।",
+                "pb": "ਸਤਗੁਰੂ ਦੇ ਦੱਸੇ ਸ਼ਬਦ-ਮਾਰਗ ਨੂੰ ਵਿਚਾਰ ਨਾਲ ਪਰਖੋ ਕਿਉਂਕਿ ਸ਼ਬਦ ਤੋਂ ਬਿਨਾਂ ਕੁਝ ਪ੍ਰਾਪਤ ਨਹੀਂ ਹੁੰਦਾ; ਸੱਚੇ ਖੋਜੀ ਨੂੰ ਨਾਮ ਹੀ ਪ੍ਰਭੂ-ਸਰੂਪ ਨਾਲ ਮਿਲਾਉਂਦਾ ਹੈ।",
+                "en": "Discern the gateway of the Word taught by the Guru, for without the Word nothing is attained; for a true seeker, Naam unites with the Divine Essence, ending all worldly craving."
+              }
+            },
+            {
+              "hi": ["5. करिये नित सत्संग को, बाधा सकल मिटाय। ऐसा औसर ना मिले, दुर्लभ नर तन पाय ।।", "6. होय रहे जब दास यह, तब सुख पावै अन्त। देख रीति प्रहलाद की, निरखो सब में कन्त।।"],
+              "pb": ["5. ਕਰਿਯੇ ਨਿਤ ਸਤਸੰਗ ਕੋ, ਬਾਧਾ ਸਕਲ ਮਿਟਾਯ। ਐਸਾ ਔਸਰ ਨਾ ਮਿਲੇ, ਦੁਰਲਭ ਨਰ ਤਨ ਪਾਯ ।।", "6. ਹੋਯ ਰਹੇ ਜਬ ਦਾਸ ਯਹ, ਤਬ ਸੁਖ ਪਾਵੈ ਅਨ੍ਤ। ਦੇਖ ਰੀਤਿ ਪ੍ਰਹਲਾਦ ਕੀ, ਨਿਰਖੋ ਸਬ ਮੇਂ ਕਨ੍ਤ।।"],
+              "en": ["5. Kariye nit satsang ko, baadhaa sakal mitaay | Aisaa ausar naa mile, durlabh nar tan paay ||", "6. Hoy rahe jab daas yah, tab sukh paavai ant | Dekh reeti Prahalaad kee, nirakho sab mein kant ||"],
+              "bhavarth": {
+                "hi": "इस दुर्लभ मानव शरीर को पाकर समस्त बाधाओं को हटाते हुए नित्य सत्संग करना चाहिए क्योंकि ऐसा अवसर बार-बार नहीं मिलता; भक्त प्रह्लाद की भाँति अहंकार त्यागकर सब में परमात्मा को देखने वाला विनम्र सेवक ही परम सुख पाता है।",
+                "pb": "ਇਸ ਦੁਰਲੱਭ ਮਨੁੱਖਾ ਦੇਹੀ ਨੂੰ ਪਾ ਕੇ ਸਾਰੀਆਂ ਰੁਕਾਵਟਾਂ ਦੂਰ ਕਰਦਿਆਂ ਨਿੱਤ ਸਤਿਸੰਗ ਕਰੋ; ਭਗਤ ਪ੍ਰਹਿਲਾਦ ਵਾਂਗ ਨਿਮਰ ਸੇਵਕ ਬਣ ਕੇ ਸਭ ਵਿੱਚ ਪ੍ਰਭੂ ਨੂੰ ਦੇਖਣ ਵਾਲਾ ਹੀ ਪਰਮ ਸੁੱਖ ਪਾਉਂਦਾ ਹੈ।",
+                "en": "Having obtained this rare human birth, overcome all obstacles to attend Satsang daily; living in humble devotion like Prahlad and beholding the Beloved in all beings brings ultimate peace."
+              }
+            },
+            {
+              "hi": ["7. मीठा सबसे बोलिये, सुख उपजे चहुँ ओर। वशीकरण यह मंत्र है, तजिये वचन कठोर।।", "8. मानो सब कुछ साँच है, जो जाको व्यवहार। जन्म मरण दोऊ बना, थिर होए देखु विचार ।।"],
+              "pb": ["7. ਮੀਠਾ ਸਬਸੇ ਬੋਲਿਯੇ, ਸੁਖ ਉਪਜੇ ਚਹੁੰ ਓਰ। ਵਸ਼ੀਕਰਣ ਯਹ ਮੰਤ੍ਰ ਹੈ, ਤਜਿਯੇ ਵਚਨ ਕਠੋਰ।।", "8. ਮਾਨੋ ਸਬ ਕੁਛ ਸਾਂਚ ਹੈ, ਜੋ ਜਾਕੋ ਵ੍ਯਵਹਾਰ। ਜਨਮ ਮਰਣ ਦੋਊ ਬਨਾ, ਥਿਰ ਹੋਏ ਦੇਖੁ ਵਿਚਾਰ ।।"],
+              "en": ["7. Meethaa sabase boliye, sukh upaje chahun or | Vasheekaran yah mantra hai, tajiye vachan kathor ||", "8. Maano sab kuchh saanch hai, jo jaako vyavahaar | Janam maran dooo banaa, thir hoe dekhu vichaar ||"],
+              "bhavarth": {
+                "hi": "कठोर वचनों को त्यागकर सबसे मधुर वाणी बोलनी चाहिए जिससे चारों ओर सुख उत्पन्न होता है—यही सबका हृदय जीतने का सच्चा मंत्र है; साथ ही इस जगत के जन्म-मरण को विधि का विधान जानकर मन को स्थिर और शांत रखना चाहिए।",
+                "pb": "ਕੌੜੇ ਬੋਲ ਤਿਆਗ ਕੇ ਸਭ ਨਾਲ ਮਿੱਠਾ ਬੋਲੋ ਜਿਸ ਨਾਲ ਚੁਫੇਰੇ ਸੁੱਖ ਪੈਦਾ ਹੁੰਦਾ ਹੈ—ਇਹੀ ਸਭ ਨੂੰ ਵੱਸ ਕਰਨ ਦਾ ਸੱਚਾ ਮੰਤਰ ਹੈ; ਜਨਮ-ਮਰਨ ਦੇ ਵਿਧਾਨ ਨੂੰ ਸਮਝ ਕੇ ਮਨ ਨੂੰ ਅਡੋਲ ਰੱਖੋ।",
+                "en": "Abandon harsh speech and speak sweetly to all, spreading joy everywhere—this is the true charm that wins every heart; understanding life and death calmly, keep the mind steady."
+              }
+            },
+            {
+              "hi": ["9. झगड़ा नितहि बराइये, झगड़ा बुरी बलाय। दुख उपजे चिन्ता देये, झगडा में घर जाय ।।", "10. गम समान भोजन नहिं, जो कोई गम को खाय। अम्बरीष गम खाया, दुर्वासा बिललाय ।।"],
+              "pb": ["9. ਝਗੜਾ ਨਿਤਹਿ ਬਰਾਇਯੇ, ਝਗੜਾ ਬੁਰੀ ਬਲਾਯ। ਦੁਖ ਉਪਜੇ ਚਿਨ੍ਤਾ ਦੇਯੇ, ਝਗੜਾ ਮੇਂ ਘਰ ਜਾਯ ।।", "10. ਗਮ ਸਮਾਨ ਭੋਜਨ ਨਹਿਂ, ਜੋ ਕੋਈ ਗਮ ਕੋ ਖਾਯ। ਅਮ੍ਬਰੀਸ਼ ਗਮ ਖਾਯਾ, ਦੁਰਵਾਸਾ ਬਿਲਲਾਯ ।।"],
+              "en": ["9. Jhagaraa nitahi baraaiye, jhagaraa buree balaay | Dukh upaje chintaa deye, jhagaraa mein ghar jaay ||", "10. Gam samaan bhojan nahin, jo koee gam ko khaay | Ambareesh gam khaayaa, Durvaasaa bilalaay ||"],
+              "bhavarth": {
+                "hi": "कलह-झगड़े से सदैव दूर रहना चाहिए क्योंकि झगड़ा दुख और चिंता देकर घर-परिवार को नष्ट कर देता है; क्षमा और सहनशीलता (गम खाने) के समान कोई औषधि नहीं है—राजा अम्बरीष की सहनशीलता के आगे क्रोधी दुर्वासा भी शांत हो गए।",
+                "pb": "ਲੜਾਈ-ਝਗੜੇ ਤੋਂ ਸਦਾ ਬਚੋ ਕਿਉਂਕਿ ਇਹ ਦੁੱਖ ਤੇ ਚਿੰਤਾ ਦੇ ਕੇ ਘਰ ਬਰਬਾਦ ਕਰ ਦਿੰਦਾ ਹੈ; ਸਹਿਣਸ਼ੀਲਤਾ ਵਰਗੀ ਕੋਈ ਖੁਰਾਕ ਨਹੀਂ—ਰਾਜਾ ਅੰਬਰੀਸ਼ ਦੇ ਸਬਰ ਅੱਗੇ ਦੁਰਵਾਸਾ ਰਿਸ਼ੀ ਵੀ ਝੁਕ ਗਏ।",
+                "en": "Always avoid quarrels, for strife breeds sorrow, anxiety, and ruin; nothing nourishes the soul like patient forbearance, as King Ambarish's calm composure humbled even sage Durvasa."
+              }
+            },
+                        {
+              "hi": ["13. तामस पी शीतल भया, फिर कछु रही न प्यास। भृगु मुनि मारे लात सों, प्रभु पद गहि जिमि दास ॥", "14. अपने अपने धर्म में, सब दृढ़ होए सब काल। निज धर्म जो आपन गहे, सहजे भयो निहाला।।"],
+              "pb": ["13. ਤਾਮਸ ਪੀ ਸ਼ੀਤਲ ਭਯਾ, ਫਿਰ ਕਛੁ ਰਹੀ ਨ ਪ੍ਯਾਸ। ਭ੍ਰਿਗੁ ਮੁਨਿ ਮਾਰੇ ਲਾਤ ਸੋਂ, ਪ੍ਰਭੁ ਪਦ ਗਹਿ ਜਿਮਿ ਦਾਸ ॥", "14. ਅਪਨੇ ਅਪਨੇ ਧਰ੍ਮ ਮੇਂ, ਸਬ ਦ੍ਰਿੜ੍ਹ ਹੋਏ ਸਬ ਕਾਲ। ਨਿਜ ਧਰ੍ਮ ਜੋ ਆਪਨ ਗਹੇ, ਸਹਜੇ ਭਯੋ ਨਿਹਾਲਾ।।"],
+              "en": ["13. Taamas pee sheetal bhayaa, phir kachhu rahee na pyaas | Bhrigu muni maare laat son, Prabhu pad gahi jimi daas ||", "14. Apane apane dharm mein, sab drirh hoe sab kaal | Nij dharm jo aapan gahe, sahaje bhayo nihaalaa ||"],
+              "bhavarth": {
+                "hi": "क्रोध को पीकर शांत रहने से मन शीतल हो जाता है—जैसे भृगु ऋषि के आघात करने पर भी प्रभु ने विनम्रता से उनके चरण पकड़े; हर परिस्थिति में अपने सत्य-धर्म और सदाचार पर दृढ़ रहने वाला सहज ही निहाल हो जाता है।",
+                "pb": "ਕ੍ਰੋਧ ਨੂੰ ਪੀ ਕੇ ਸ਼ਾਂਤ ਰਹਿਣ ਨਾਲ ਮਨ ਸੀਤਲ ਹੋ ਜਾਂਦਾ ਹੈ—ਜਿਵੇਂ ਭ੍ਰਿਗੂ ਮੁਨੀ ਦੇ ਵਾਰ ਕਰਨ ਉੱਤੇ ਵੀ ਪ੍ਰਭੂ ਨੇ ਨਿਮਰਤਾ ਦਿਖਾਈ; ਹਰ ਸਮੇਂ ਆਪਣੇ ਸੱਚ-ਧਰਮ ਉੱਤੇ ਦ੍ਰਿੜ੍ਹ ਰਹਿਣ ਵਾਲਾ ਨਿਹਾਲ ਹੋ ਜਾਂਦਾ ਹੈ।",
+                "en": "Swallowing anger cools the heart into peace, just as the Lord responded with humility when struck by sage Bhrigu; remaining steadfast in one's true duty at all times brings effortless fulfillment."
+              }
+            },
+            {
+              "hi": ["15. त्याग जु ऐसा कीजिए, सब कुछ एकै बार। सब प्रभु का मेरा नहिं, निश्चय किया विचार ।।", "16. छोड़ा जब अभिमान को, सुखी भया तब जीव। भावै कोई कछु कहै, मेरे हिय निज पीव।।"],
+              "pb": ["15. ਤ੍ਯਾਗ ਜੁ ਐਸਾ ਕੀਜਿਏ, ਸਬ ਕੁਛ ਏਕੈ ਬਾਰ। ਸਬ ਪ੍ਰਭੁ ਕਾ ਮੇਰਾ ਨਹਿਂ, ਨਿਸ਼੍ਚਯ ਕਿਯਾ ਵਿਚਾਰ ।।", "16. ਛੋੜਾ ਜਬ ਅਭਿਮਾਨ ਕੋ, ਸੁਖੀ ਭਯਾ ਤਬ ਜੀਵ। ਭਾਵੈ ਕੋਈ ਕਛੁ ਕਹੈ, ਮੇਰੇ ਹਿਯ ਨਿਜ ਪੀਵ।।"],
+              "en": ["15. Tyaag ju aisaa keejiye, sab kuchh ekai baar | Sab Prabhu kaa meraa nahin, nishchay kiyaa vichaar ||", "16. Chhoraa jab abhimaan ko, sukhee bhayaa tab jeev | Bhaavai koee kachhu kahai, mere hiya nij peev ||"],
+              "bhavarth": {
+                "hi": "मन में यह निश्चय विचार कर लेना कि 'सब कुछ प्रभु का है, मेरा कुछ नहीं'—यही सबसे बड़ा त्याग है; जब जीव अहंकार छोड़ देता है तब वह परम सुखी हो जाता है और चाहे कोई कुछ भी कहे, उसके हृदय में प्रियतम बस जाते हैं।",
+                "pb": "ਮਨ ਵਿੱਚ ਇਹ ਨਿਸ਼ਚਾ ਕਰ ਲੈਣਾ ਕਿ 'ਸਭ ਕੁਝ ਪ੍ਰਭੂ ਦਾ ਹੈ, ਮੇਰਾ ਕੁਝ ਨਹੀਂ'—ਇਹੀ ਸੱਚਾ ਤਿਆਗ ਹੈ; ਹੰਕਾਰ ਛੱਡਦਿਆਂ ਹੀ ਜੀਵ ਸੁਖੀ ਹੋ ਜਾਂਦਾ ਹੈ ਅਤੇ ਹਿਰਦੇ ਵਿੱਚ ਪ੍ਰੀਤਮ ਵੱਸ ਜਾਂਦੇ ਹਨ।",
+                "en": "Realizing once and for all that 'everything belongs to the Lord, nothing is mine' is true renunciation; letting go of pride brings lasting joy, with the Beloved enshrined within regardless of what others say."
+              }
+            },
+            {
+              "hi": ["17. सुख पावै गुरु ध्यान ते, थीर भया मन मौर। निरखो आपा सबन में, केवल नन्द किशोर ।।", "18. देखो सब में राम है, एकहि रस भरपूर। जैसे उख ते सब बना, चीनी, शक्कर गुड़ ॥"],
+              "pb": ["17. ਸੁਖ ਪਾਵੈ ਗੁਰੂ ਧ੍ਯਾਨ ਤੇ, ਥੀਰ ਭਯਾ ਮਨ ਮੌਰ। ਨਿਰਖੋ ਆਪਾ ਸਬਨ ਮੇਂ, ਕੇਵਲ ਨਨ੍ਦ ਕਿਸ਼ੋਰ ।।", "18. ਦੇਖੋ ਸਬ ਮੇਂ ਰਾਮ ਹੈ, ਏਕਹਿ ਰਸ ਭਰਪੂਰ। ਜੈਸੇ ਉਖ ਤੇ ਸਬ ਬਨਾ, ਚੀਨੀ, ਸ਼ੱਕਰ ਗੁੜ ॥"],
+              "en": ["17. Sukh paavai Guru dhyaan te, theer bhayaa man maur | Nirakho aapaa saban mein, keval Nand Kishor ||", "18. Dekho sab mein Raam hai, ekahi ras bharapoor | Jaise ukh te sab banaa, cheenee, shakkar gur ||"],
+              "bhavarth": {
+                "hi": "सतगुरु के ध्यान से मन स्थिर होकर परम सुख पाता है और सब प्राणियों में अपना ही आत्म-स्वरूप दिखाई देता है—जैसे एक ही गन्ने के रस से चीनी, शक्कर और गुड़ बनते हैं, वैसे ही सब में एक ही परमात्मा का रस व्याप्त है।",
+                "pb": "ਸਤਗੁਰੂ ਦੇ ਧਿਆਨ ਨਾਲ ਮਨ ਟਿਕ ਕੇ ਸੁੱਖ ਪਾਉਂਦਾ ਹੈ ਅਤੇ ਸਭ ਵਿੱਚ ਆਪਣਾ ਹੀ ਰੂਪ ਦਿਸਦਾ ਹੈ—ਜਿਵੇਂ ਇੱਕੋ ਗੰਨੇ ਤੋਂ ਖੰਡ, ਸ਼ੱਕਰ ਤੇ ਗੁੜ ਬਣਦੇ ਹਨ, ਤਿਵੇਂ ਸਭ ਵਿੱਚ ਇੱਕੋ ਪ੍ਰਭੂ ਦਾ ਰਸ ਹੈ।",
+                "en": "Through meditation on the Guru, the mind grows steady in bliss and perceives one's own essence in all—just as sugar, jaggery, and molasses all come from the same sugarcane, one Divine Spirit pervades all."
+              }
+            },
+            {
+              "hi": ["19. भ्रर्म मिटा तब जानिये, अचरज लगे न कोय। यह लीला है राम की, निरखो आपा खोय ।।", "20. लखिये अपने रूप को, थीर भया सब अंग। कहन सुनन कछु ना रही, ज्यों का त्यों है संग।।"],
+              "pb": ["19. ਭ੍ਰਰ੍ਮ ਮਿਟਾ ਤਬ ਜਾਨਿਯੇ, ਅਚਰਜ ਲਗੇ ਨ ਕੋਯ। ਯਹ ਲੀਲਾ ਹੈ ਰਾਮ ਕੀ, ਨਿਰਖੋ ਆਪਾ ਖੋਯ ।।", "20. ਲਖਿਯੇ ਅਪਨੇ ਰੂਪ ਕੋ, ਥੀਰ ਭਯਾ ਸਬ ਅੰਗ। ਕਹਨ ਸੁਨਨ ਕਛੁ ਨਾ ਰਹੀ, ਜ੍ਯੋਂ ਕਾ ਤ੍ਯੋਂ ਹੈ ਸੰਗ।।"],
+              "en": ["19. Bhrarm mitaa tab jaaniye, acharaj lage na koy | Yah leelaa hai Raam kee, nirakho aapaa khoy ||", "20. Lakhiye apane roop ko, theer bhayaa sab ang | Kahan sunan kachhu naa rahee, jyon kaa tyon hai sang ||"],
+              "bhavarth": {
+                "hi": "जब किसी घटना पर आश्चर्य न हो और अहंकार खोकर सब कुछ परमात्मा की लीला दिखाई दे, तब समझो कि भ्रम मिट गया; अपने निज स्वरूप का साक्षात्कार होते ही मन-इंद्रियाँ शांत हो जाती हैं और कहने-सुनने का द्वैत नहीं रहता।",
+                "pb": "ਜਦੋਂ ਕਿਸੇ ਗੱਲ ਦਾ ਅਚੰਭਾ ਨਾ ਲੱਗੇ ਅਤੇ ਹਉਮੈ ਮਿਟਾ ਕੇ ਸਭ ਕੁਝ ਪ੍ਰਭੂ ਦੀ ਖੇਡ ਦਿਸੇ, ਤਦੋਂ ਸਮਝੋ ਭਰਮ ਮਿਟ ਗਿਆ; ਨਿਜ-ਸਰੂਪ ਦੀ ਪਛਾਣ ਹੁੰਦਿਆਂ ਹੀ ਸਾਰਾ ਦ੍ਵੈਤ ਮੁੱਕ ਜਾਂਦਾ ਹੈ।",
+                "en": "Know that illusion has vanished when nothing startles you and, shedding ego, you see all as Divine play; realizing one's true Self stills all faculties beyond words and speech."
+              }
+            },
+            {
+              "hi": ["21. सुनिये गुण की वारता, अवगुण लीजै नहिं। हंस छीर को गहत है, नीर त्याग सो जाहि ।।", "22. साधे इन्द्रिय प्रबल को, जिहिते उठे उपाध। मन राजा बहकावते, पाँचों बड़े असाध ॥"],
+              "pb": ["21. ਸੁਨਿਯੇ ਗੁਣ ਕੀ ਵਾਰਤਾ, ਅਵਗੁਣ ਲੀਜੈ ਨਹਿਂ। ਹੰਸ ਛੀਰ ਕੋ ਗਹਤ ਹੈ, ਨੀਰ ਤ੍ਯਾਗ ਸੋ ਜਾਹਿ ।।", "22. ਸਾਧੇ ਇਨ੍ਦ੍ਰਿਯ ਪ੍ਰਬਲ ਕੋ, ਜਿਹਿਤੇ ਉਠੇ ਉਪਾਧ। ਮਨ ਰਾਜਾ ਬਹਕਾਵਤੇ, ਪਾਂਚੋਂ ਬੜੇ ਅਸਾਧ ॥"],
+              "en": ["21. Suniye gun kee vaarataa, avagun leejai nahin | Hans chheer ko gahat hai, neer tyaag so jaahi ||", "22. Saadhe indriya prabal ko, jihite uthe upaadh | Man raajaa bahakaavate, paanchon bare asaadh ||"],
+              "bhavarth": {
+                "hi": "जैसे हंस पानी को छोड़कर केवल दूध ग्रहण करता है, वैसे ही दूसरों के अवगुण छोड़कर केवल सद्गुण ही ग्रहण करने चाहिए; मन को भटकाने वाली पाँचों प्रबल इंद्रियों को संयम से वश में रखना आवश्यक है।",
+                "pb": "ਜਿਵੇਂ ਹੰਸ ਪਾਣੀ ਛੱਡ ਕੇ ਕੇਵਲ ਦੁੱਧ ਗ੍ਰਹਿਣ ਕਰਦਾ ਹੈ, ਤਿਵੇਂ ਅਵਗੁਣ ਛੱਡ ਕੇ ਗੁਣ ਹੀ ਗ੍ਰਹਿਣ ਕਰੋ; ਮਨ ਨੂੰ ਭਟਕਾਉਣ ਵਾਲੀਆਂ ਪੰਜਾਂ ਇੰਦਰੀਆਂ ਨੂੰ ਸੰਜਮ ਨਾਲ ਵੱਸ ਰੱਖੋ।",
+                "en": "Like the swan that drinks milk and leaves water behind, embrace virtues and ignore faults; discipline the five unruly senses that otherwise mislead the mind."
+              }
+            },
+            {
+              "hi": ["23. मारो आसा साँपिनी, जिन डसिया संसार। ताकी औषधि संतोष है, यह गुरुमंत्र विचार।।", "24. भूखे को कछु दीजिये, यथा शक्ति जो होय। ता ऊपर शीतल वचन, लखौ आत्मा सोय ।।"],
+              "pb": ["23. ਮਾਰੋ ਆਸਾ ਸਾਂਪਿਨੀ, ਜਿਨ ਡਸਿਯਾ ਸੰਸਾਰ। ਤਾਕੀ ਔਸ਼ਧਿ ਸੰਤੋਸ਼ ਹੈ, ਯਹ ਗੁਰੂਮੰਤ੍ਰ ਵਿਚਾਰ।।", "24. ਭੂਖੇ ਕੋ ਕਛੁ ਦੀਜਿਯੇ, ਯਥਾ ਸ਼ਕ੍ਤਿ ਜੋ ਹੋਯ। ਤਾ ਊਪਰ ਸ਼ੀਤਲ ਵਚਨ, ਲਖੌ ਆਤਮਾ ਸੋਯ ।।"],
+              "en": ["23. Maaro aasaa saampinee, jin dasiyaa sansaar | Taakee aushadhi santosh hai, yah Gurumantra vichaar ||", "24. Bhookhe ko kachhu deejiye, yathaa shakti jo hoy | Taa oopar sheetal vachan, lakhau aatamaa soy ||"],
+              "bhavarth": {
+                "hi": "जिस तृष्णा रूपी नागिन ने पूरे संसार को डस रखा है उसकी एकमात्र औषधि 'संतोष' है—यही सतगुरु का महामंत्र है; अपनी शक्ति के अनुसार भूखे को भोजन और मधुर वचन देकर हर प्राणी में अपनी ही आत्मा के दर्शन करो।",
+                "pb": "ਜਿਸ ਤ੍ਰਿਸ਼ਨਾ ਰੂਪੀ ਸੱਪਣੀ ਨੇ ਸਾਰੇ ਸੰਸਾਰ ਨੂੰ ਡੰਗਿਆ ਹੈ ਉਸ ਦੀ ਦਵਾਈ 'ਸੰਤੋਖ' ਹੈ; ਆਪਣੀ ਸਮਰੱਥਾ ਅਨੁਸਾਰ ਭੁੱਖੇ ਨੂੰ ਅੰਨ ਅਤੇ ਮਿੱਠੇ ਬੋਲ ਦੇ ਕੇ ਸਭ ਵਿੱਚ ਆਪਣੀ ਆਤਮਾ ਦੇਖੋ।",
+                "en": "Contentment is the sole antidote to the serpent of craving that bites the world—hold this as the Guru's mantra; share food according to your means with gentle words, seeing your own Self in all."
+              }
+            },
+                        {
+              "hi": ["25. पुन्य बड़ा उपकार है, सबके ऊपर भाख। जीव दया चित्त राखिये, वेद पुराण है साख ॥", "24. हिंसा ही बढ़ पाप है, तिहि समान नहिं कोय। लेखा मांगे धर्मराय जब, तब सब नौबत होय।।"],
+              "pb": ["25. ਪੁਨ੍ਯ ਬੜਾ ਉਪਕਾਰ ਹੈ, ਸਬਕੇ ਊਪਰ ਭਾਖ। ਜੀਵ ਦਯਾ ਚਿੱਤ ਰਾਖਿਯੇ, ਵੇਦ ਪੁਰਾਣ ਹੈ ਸਾਖ ॥", "24. ਹਿੰਸਾ ਹੀ ਬਢ਼ ਪਾਪ ਹੈ, ਤਿਹਿ ਸਮਾਨ ਨਹਿਂ ਕੋਯ। ਲੇਖਾ ਮਾਂਗੇ ਧਰ੍ਮਰਾਯ ਜਬ, ਤਬ ਸਬ ਨੌਬਤ ਹੋਯ।।"],
+              "en": ["25. Punya baraa upakaar hai, sabake oopar bhaakh | Jeev dayaa chitt raakhiye, Ved Puraan hai saakh ||", "24. Hinsaa hee barh paap hai, tihi samaan nahin koy | Lekhaa maange Dharmaraay jab, tab sab naubat hoy ||"],
+              "bhavarth": {
+                "hi": "परोपकार और जीव-दया से बढ़कर संसार में कोई पुण्य नहीं है और जीव-हिंसा से बड़ा कोई पाप नहीं—अंत समय में कर्मों का लेखा होने पर जीव-दया ही रक्षा करती है।",
+                "pb": "ਪਰਉਪਕਾਰ ਅਤੇ ਜੀਵ-ਦਇਆ ਤੋਂ ਵੱਡਾ ਕੋਈ ਪੁੰਨ ਨਹੀਂ ਅਤੇ ਹਿੰਸਾ ਤੋਂ ਵੱਡਾ ਕੋਈ ਪਾਪ ਨਹੀਂ—ਅੰਤ ਵੇਲੇ ਕਰਮਾਂ ਦਾ ਲੇਖਾ ਹੋਣ ਉੱਤੇ ਦਇਆ ਹੀ ਬਚਾਉਂਦੀ ਹੈ।",
+                "en": "No merit surpasses compassion and helping others, and no sin equals violence against living beings—when deeds are accounted for, mercy alone stands by the soul."
+              }
+            },
+            {
+              "hi": ["25. खुशबोई जस (यश) की भली, फैल रही चहुँ ओर। मलयगिरि सुगंध है, प्रगट सबै जग शोर।।", "26. अपयश में दुर्गन्ध है, नीको लगै ना कोय। जैसे मल के निकट में, बैठ सकै ना कोय।।"],
+              "pb": ["25. ਖੁਸ਼ਬੋਈ ਜਸ (ਯਸ਼) ਕੀ ਭਲੀ, ਫੈਲ ਰਹੀ ਚਹੁੰ ਓਰ। ਮਲਯਗਿਰਿ ਸੁਗੰਧ ਹੈ, ਪ੍ਰਗਟ ਸਬੈ ਜਗ ਸ਼ੋਰ।।", "26. ਅਪਯਸ਼ ਮੇਂ ਦੁਰਗਨ੍ਧ ਹੈ, ਨੀਕੋ ਲਗੈ ਨਾ ਕੋਯ। ਜੈਸੇ ਮਲ ਕੇ ਨਿਕਟ ਮੇਂ, ਬੈਠ ਸਕੈ ਨਾ ਕੋਯ।।"],
+              "en": ["25. Khushaboee jas (yash) kee bhalee, phail rahee chahun or | Malayagiri sugandh hai, pragat sabai jag shor ||", "26. Apayash mein durgandh hai, neeko lagai naa koy | Jaise mal ke nikat mein, baith sakai naa koy ||"],
+              "bhavarth": {
+                "hi": "सत्कर्मों से प्राप्त सुयश की सुगंध मलयगिरि के चंदन की तरह चारों दिशाओं में फैलती है, जबकि अपयश और निंदनीय कर्मों की दुर्गंध से हर कोई दूर भागता है।",
+                "pb": "ਚੰਗੇ ਕਰਮਾਂ ਦੇ ਜਸ ਦੀ ਖੁਸ਼ਬੂ ਚੰਦਨ ਵਾਂਗ ਚੁਫੇਰੇ ਫੈਲਦੀ ਹੈ, ਜਦਕਿ ਬਦਨਾਮੀ ਦੀ ਬਦਬੂ ਤੋਂ ਹਰ ਕੋਈ ਦੂਰ ਭੱਜਦਾ ਹੈ।",
+                "en": "The fragrance of good renown spreads far and wide like sandalwood, whereas ill repute carries a stench from which everyone turns away."
+              }
+            },
+            {
+              "hi": ["27. धीर बुद्धि तब जानिये, समुझे सबकी रीत। उनके अवगुण आपमें, कबहुँ न लावै मीत।", "28. मन ठहरा तब जानिये, अनसुझ सबै सुझाय। ज्यों अंधियार भवन में, दीपक बारि देखाय ॥"],
+              "pb": ["27. ਧੀਰ ਬੁੱਧਿ ਤਬ ਜਾਨਿਯੇ, ਸਮੁਝੇ ਸਬਕੀ ਰੀਤ। ਉਨਕੇ ਅਵਗੁਣ ਆਪਮੇਂ, ਕਬਹੁੰ ਨ ਲਾਵੈ ਮੀਤ।", "28. ਮਨ ਠਹਰਾ ਤਬ ਜਾਨਿਯੇ, ਅਨਸੁਝ ਸਬੈ ਸੁਝਾਯ। ਜ੍ਯੋਂ ਅੰਧਿਯਾਰ ਭਵਨ ਮੇਂ, ਦੀਪਕ ਬਾਰਿ ਦੇਖਾਯ ॥"],
+              "en": ["27. Dheer buddhi tab jaaniye, samujhe sabakee reet | Unake avagun aapamein, kabahun na laavai meet |", "28. Man thaharaa tab jaaniye, anasujh sabai sujhaay | Jyon andhiyaar bhavan mein, deepak baari dekhaay ||"],
+              "bhavarth": {
+                "hi": "सच्ची विवेकशील बुद्धि वही है जो सबके स्वभाव को समझकर भी दूसरों के अवगुण स्वयं ग्रहण न करे; जैसे अंधेरे घर में दीपक जलाने पर सब कुछ स्पष्ट दिखने लगता है, वैसे ही मन के स्थिर होने पर सारे गूढ़ रहस्य स्वतः समझ में आ जाते हैं।",
+                "pb": "ਸਿਆਣੀ ਬੁੱਧੀ ਉਹੀ ਹੈ ਜੋ ਸਭ ਦੀ ਰੀਤ ਸਮਝ ਕੇ ਵੀ ਦੂਜਿਆਂ ਦੇ ਅਵਗੁਣ ਨਾ ਗ੍ਰਹਿਣ ਕਰੇ; ਜਿਵੇਂ ਹਨੇਰੇ ਘਰ ਵਿੱਚ ਦੀਵਾ ਜਗਾਉਣ ਨਾਲ ਸਭ ਦਿਸ ਪੈਂਦਾ ਹੈ, ਤਿਵੇਂ ਮਨ ਟਿਕਣ ਨਾਲ ਸਾਰੇ ਭੇਦ ਸੁੱਝ ਜਾਂਦੇ ਹਨ।",
+                "en": "True wisdom understands everyone's nature without absorbing their faults; just as lighting a lamp illuminates a dark room, a stilled mind perceives all deeper truths clearly."
+              }
+            },
+            {
+              "hi": ["29. होवै होनी होय सो, होनहार सो होय। रामचन्द्र वन को गये, सुख आछत दुख होय ।।", "30. जो यह तत्त्व विचार के, राखे हिय में सोय। सो प्राणी सुख को लहै, दुख न दर से कोय ।। ।।साहेब बंदगी साहेब।।"],
+              "pb": ["29. ਹੋਵੈ ਹੋਨੀ ਹੋਯ ਸੋ, ਹੋਨਹਾਰ ਸੋ ਹੋਯ। ਰਾਮਚਨ੍ਦ੍ਰ ਵਨ ਕੋ ਗਯੇ, ਸੁਖ ਆਛਤ ਦੁਖ ਹੋਯ ।।", "30. ਜੋ ਯਹ ਤੱਤ੍ਵ ਵਿਚਾਰ ਕੇ, ਰਾਖੇ ਹਿਯ ਮੇਂ ਸੋਯ। ਸੋ ਪ੍ਰਾਨੀ ਸੁਖ ਕੋ ਲਹੈ, ਦੁਖ ਨ ਦਰ ਸੇ ਕੋਯ ।। ।।ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।।"],
+              "en": ["29. Hovai honee hoy so, honahaar so hoy | Raamachandra van ko gaye, sukh aachhat dukh hoy ||", "30. Jo yah tattva vichaar ke, raakhe hiya mein soy | So praanee sukh ko lahai, dukh na dar se koy || || Saheb Bandagee Saheb ||"],
+              "bhavarth": {
+                "hi": "संसार में होनी अटल है—जैसे राजतिलक के समय श्री रामचंद्र जी को भी वनवास जाना पड़ा, इसलिए सुख-दुख में विचलित न हों; जो साधक इन तीसों तत्वों का विचार कर इन्हें हृदय में धारण करता है वह अखंड सुख पाता है और कोई दुख उसे नहीं सताता—साहेब बंदगी साहेब।",
+                "pb": "ਸੰਸਾਰ ਵਿੱਚ ਹੋਣੀ ਅਟੱਲ ਹੈ—ਜਿਵੇਂ ਰਾਜ-ਤਿਲਕ ਵੇਲੇ ਸ੍ਰੀ ਰਾਮਚੰਦਰ ਜੀ ਨੂੰ ਵੀ ਬਨਵਾਸ ਜਾਣਾ ਪਿਆ, ਇਸ ਲਈ ਸੁੱਖ-ਦੁੱਖ ਵਿੱਚ ਅਡੋਲ ਰਹੋ; ਜੋ ਇਨ੍ਹਾਂ ਤੀਹਾਂ ਤੱਤਾਂ ਨੂੰ ਹਿਰਦੇ ਵਿੱਚ ਵਸਾਉਂਦਾ ਹੈ ਉਹ ਸਦਾ ਸੁਖੀ ਰਹਿੰਦਾ ਹੈ—ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।",
+                "en": "Destiny unfolds in the world—even Shri Ramachandra had to enter exile amidst royal joy, so remain unshaken in pleasure and pain; whoever contemplates and enshrines these thirty truths attains lasting peace—Saheb Bandagi Saheb."
+              }
+            }
+          ]
+                }
         
+        
+
+
+        
+
+
+            
 
         
 
