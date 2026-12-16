@@ -1192,9 +1192,183 @@
                 "pb": "ਅਜਿਹੇ ਗਰੀਬਨਿਵਾਜ਼ ਅਤੇ ਦੀਨਾਂ ਦਾ ਉਧਾਰ ਕਰਨ ਵਾਲੇ ਸੱਚੇ ਸਤਗੁਰੂ ਯੋਗ ਸਿੱਖ ਨੂੰ ਦੇਖ ਕੇ ਉਸ ਦੇ ਆਤਮ-ਬੋਧ ਲਈ ਪੂਰਨ ਗਿਆਨ ਬਖ਼ਸ਼ਦੇ ਹਨ।",
                 "en": "Such a compassionate Protector of the meek and Savior of the humble recognizes the sincere disciple and fulfills them with complete self-realization."
               }
-            }
+            },
           ]
-                }
+                },
+                {
+          "id": "prabhat-4",
+          "order": 4,
+          "title": {
+            "hi": "प्रभात-सन्ध्या साखी",
+            "pb": "ਪ੍ਰਭਾਤ-ਸੰਧਿਆ ਸਾਖੀ",
+            "en": "Prabhat-Sandhya Sakhi"
+          },
+          "stanzas": [
+            {
+              "hi": ["नमो नमो गुरुदेवजी, सत्यस्वरुपी देव।", "आदि अन्त गुण काल के, मेटन हारे भेव।।"],
+              "pb": ["ਨਮੋ ਨਮੋ ਗੁਰੂਦੇਵਜੀ, ਸਤ੍ਯਸ੍ਵਰੂਪੀ ਦੇਵ।", "ਆਦਿ ਅੰਤ ਗੁਣ ਕਾਲ ਕੇ, ਮੇਟਨ ਹਾਰੇ ਭੇਵ।।"],
+              "en": ["Namo namo Gurudevjee, satyasvaroopee dev |", "Aadi ant gun kaal ke, metan haare bhev ||"],
+              "bhavarth": {
+                "hi": "सत्य स्वरूप दिव्य देव सतगुरुदेव जी को बारंबार नमस्कार है, जो आदि, अंत, तीनों गुणों और काल के भ्रम-भेद को मिटाने वाले हैं।",
+                "pb": "ਸੱਚ ਸਰੂਪ ਦਿਵਯ ਦੇਵ ਸਤਗੁਰੂਦੇਵ ਜੀ ਨੂੰ ਵਾਰ-ਵਾਰ ਨਮਸਕਾਰ ਹੈ, ਜੋ ਆਦਿ, ਅੰਤ, ਗੁਣਾਂ ਅਤੇ ਕਾਲ ਦੇ ਭੇਦ ਮਿਟਾਉਣ ਵਾਲੇ ਹਨ।",
+                "en": "Repeated salutations to Gurudev, the divine embodiment of Truth who dispels the mysteries and snares of beginning, end, qualities, and time."
+              }
+            },
+            {
+              "hi": ["नमो नमो तुम चरण को, सतगुरु दीन दयाल।", "तुम्हरी कृपा कटाक्ष से, कटे सकल भ्रमजाल।।"],
+              "pb": ["ਨਮੋ ਨਮੋ ਤੁਮ ਚਰਣ ਕੋ, ਸਤਗੁਰੂ ਦੀਨ ਦਯਾਲ।", "ਤੁਮ੍ਹਰੀ ਕ੍ਰਿਪਾ ਕਟਾਕ੍ਸ਼ ਸੇ, ਕਟੇ ਸਕਲ ਭ੍ਰਮਜਾਲ।।"],
+              "en": ["Namo namo tum charan ko, Satguru deen dayaal |", "Tumharee kripaa kataaksh se, kate sakal bhramajaal ||"],
+              "bhavarth": {
+                "hi": "हे दीनदयाल सतगुरु, आपके श्रीचरणों में बारंबार वंदना है; आपकी कृपा-दृष्टि मात्र से मन का संपूर्ण भ्रमजाल कट जाता है।",
+                "pb": "ਹੇ ਦੀਨਦਇਆਲ ਸਤਗੁਰੂ, ਤੁਹਾਡੇ ਚਰਨਾਂ ਵਿੱਚ ਵਾਰ-ਵਾਰ ਬੰਦਗੀ ਹੈ; ਤੁਹਾਡੀ ਮਿਹਰ ਦੀ ਨਜ਼ਰ ਨਾਲ ਸਾਰਾ ਭਰਮਜਾਲ ਕੱਟ ਜਾਂਦਾ ਹੈ।",
+                "en": "Repeated prostrations at Your feet, O merciful Satguru; by a single glance of Your grace, the entire web of illusion is severed."
+              }
+            },
+            {
+              "hi": ["प्रणामो श्री गुरुदेव को, सो है सदा दयाल।", "काम क्रोध मद लोभ को, छण में देवे टाल।।"],
+              "pb": ["ਪ੍ਰਣਾਮੋ ਸ਼੍ਰੀ ਗੁਰੂਦੇਵ ਕੋ, ਸੋ ਹੈ ਸਦਾ ਦਯਾਲ।", "ਕਾਮ ਕ੍ਰੋਧ ਮਦ ਲੋਭ ਕੋ, ਛਣ ਮੇਂ ਦੇਵੇ ਟਾਲ।।"],
+              "en": ["Pranaamo Shri Gurudev ko, so hai sadaa dayaal |", "Kaam krodh mad lobh ko, chhan mein deve taal ||"],
+              "bhavarth": {
+                "hi": "उन श्री गुरुदेव को प्रणाम है जो सदैव दयालु हैं और शरण में आए साधक के काम, क्रोध, अहंकार व लोभ को क्षण भर में दूर कर देते हैं।",
+                "pb": "ਉਨ੍ਹਾਂ ਸ਼੍ਰੀ ਗੁਰੂਦੇਵ ਨੂੰ ਪ੍ਰਣਾਮ ਹੈ ਜੋ ਸਦਾ ਦਇਆਲੂ ਹਨ ਅਤੇ ਕਾਮ, ਕ੍ਰੋਧ, ਹੰਕਾਰ ਤੇ ਲੋਭ ਨੂੰ ਪਲ ਵਿੱਚ ਦੂਰ ਕਰ ਦਿੰਦੇ ਹਨ।",
+                "en": "Salutations to Shri Gurudev, ever compassionate, who dispels lust, anger, pride, and greed in a single moment."
+              }
+            },
+            {
+              "hi": ["बानी निर्मल प्रकाश करि, बुधि निरमल करि देव।", "मैं मूर्ख अज्ञान हूँ, नहिं आवत कछु भेव।।"],
+              "pb": ["ਬਾਨੀ ਨਿਰਮਲ ਪ੍ਰਕਾਸ਼ ਕਰਿ, ਬੁਧਿ ਨਿਰਮਲ ਕਰਿ ਦੇਵ।", "ਮੈਂ ਮੂਰਖ ਅਗ੍ਯਾਨ ਹੂੰ, ਨਹਿਂ ਆਵਤ ਕਛੁ ਭੇਵ।।"],
+              "en": ["Baanee nirmal parkaash kari, budhi nirmal kari dev |", "Main moorkh agyaan hoon, nahin aavat kachhu bhev ||"],
+              "bhavarth": {
+                "hi": "हे गुरुदेव, मेरी वाणी को निर्मल प्रकाशित कीजिए और मेरी बुद्धि को शुद्ध कर दीजिए; मैं मूर्ख और अज्ञानी हूँ, मुझे इस अगम तत्व का कोई भेद नहीं आता।",
+                "pb": "ਹੇ ਗੁਰੂਦੇਵ, ਮੇਰੀ ਬਾਣੀ ਨੂੰ ਨਿਰਮਲ ਕਰੋ ਅਤੇ ਬੁੱਧੀ ਨੂੰ ਸ਼ੁੱਧ ਕਰ ਦਿਓ; ਮੈਂ ਮੂਰਖ ਤੇ ਅਗਿਆਨੀ ਹਾਂ, ਮੈਨੂੰ ਕੋਈ ਭੇਦ ਨਹੀਂ ਆਉਂਦਾ।",
+                "en": "O Gurudev, illuminate my speech with purity and cleanse my intellect; I am ignorant and unlearned, knowing nothing of this profound mystery."
+              }
+            },
+                        {
+              "hi": ["मै अधीन बन्दन करू, सुनिये श्रीगुरु राय।", "मार्ग सिरजन हार का, दीजे मोहि बताए।।"],
+              "pb": ["ਮੈ ਅਧੀਨ ਬੰਦਨ ਕਰੂ, ਸੁਨਿਯੇ ਸ਼੍ਰੀਗੁਰੂ ਰਾਯ।", "ਮਾਰਗ ਸਿਰਜਨ ਹਾਰ ਕਾ, ਦੀਜੇ ਮੋਹਿ ਬਤਾਏ।।"],
+              "en": ["Mai adheen bandan karoo, suniye Shri Guru Raay |", "Maarg sirajan haar kaa, deeje mohi bataae ||"],
+              "bhavarth": {
+                "hi": "हे स्वामी श्री गुरुदेव, मैं अत्यंत विनम्र होकर आपकी वंदना करता हूँ—कृपया मेरी विनती सुनिए और मुझे सृजनहार परमात्मा का सच्चा मार्ग बता दीजिए।",
+                "pb": "ਹੇ ਸੁਆਮੀ ਸ਼੍ਰੀ ਗੁਰੂਦੇਵ, ਮੈਂ ਨਿਮਰ ਹੋ ਕੇ ਬੰਦਗੀ ਕਰਦਾ ਹਾਂ—ਮੇਰੀ ਬੇਨਤੀ ਸੁਣੋ ਅਤੇ ਸਿਰਜਣਹਾਰ ਪ੍ਰਭੂ ਦਾ ਸੱਚਾ ਰਾਹ ਦੱਸ ਦਿਓ।",
+                "en": "Humbly I bow in supplication—hear me, O Sovereign Gurudev, and reveal to me the true path to the Creator."
+              }
+            },
+            {
+              "hi": ["भवसागर भारी भया, गहीरा अगम अथाह।", "तुम दयाल दया करो, तब पाऊँ कछु थाह।।"],
+              "pb": ["ਭਵਸਾਗਰ ਭਾਰੀ ਭਯਾ, ਗਹੀਰਾ ਅਗਮ ਅਥਾਹ।", "ਤੁਮ ਦਯਾਲ ਦਯਾ ਕਰੋ, ਤਬ ਪਾਊਂ ਕਛੁ ਥਾਹ।।"],
+              "en": ["Bhavasaagar bhaaree bhayaa, gaheeraa agam athaah |", "Tum dayaal dayaa karo, tab paaoon kachhu thaah ||"],
+              "bhavarth": {
+                "hi": "यह भवसागर अत्यंत भयानक, गहरा, अगम और अथाह है; हे दयालु सतगुरु, जब आप कृपा करेंगे तभी मुझे इस अपार सागर की कुछ थाह (किनारा) मिल पाएगी।",
+                "pb": "ਇਹ ਭਵਸਾਗਰ ਬਹੁਤ ਭਿਆਨਕ, ਡੂੰਘਾ ਅਤੇ ਅਥਾਹ ਹੈ; ਹੇ ਦਇਆਲੂ ਸਤਗੁਰੂ, ਜਦੋਂ ਤੁਸੀਂ ਕਿਰਪਾ ਕਰੋਗੇ ਤਦੋਂ ਹੀ ਮੈਨੂੰ ਕਿਨਾਰਾ ਮਿਲੇਗਾ।",
+                "en": "This ocean of worldly existence is vast, deep, and unfathomable; only when You bestow mercy, O compassionate Guru, can I find safe footing."
+              }
+            },
+            {
+              "hi": ["ठाढि हो कर जोरिके, अरज करूँ गुरुदेव।", "तुमहिं दोन दयाल हो, बाँह गहि के लेव।।"],
+              "pb": ["ਠਾਢਿ ਹੋ ਕਰ ਜੋਰਿਕੇ, ਅਰਜ ਕਰੂੰ ਗੁਰੂਦੇਵ।", "ਤੁਮਹਿਂ ਦੀਨ ਦਯਾਲ ਹੋ, ਬਾਂਹ ਗਹਿ ਕੇ ਲੇਵ।।"],
+              "en": ["Thaadhi ho kar jorike, araj karoon Gurudev |", "Tumahin deen dayaal ho, baanh gahi ke lev ||"],
+              "bhavarth": {
+                "hi": "हे गुरुदेव, मैं आपके समक्ष खड़ा होकर दोनों हाथ जोड़कर विनती करता हूँ; आप ही दीनों पर दया करने वाले हैं, कृपया मेरी बाँह पकड़कर मुझे उबार लीजिए।",
+                "pb": "ਹੇ ਗੁਰੂਦੇਵ, ਮੈਂ ਖੜ੍ਹਾ ਹੋ ਕੇ ਦੋਵੇਂ ਹੱਥ ਜੋੜ ਕੇ ਅਰਜ਼ ਕਰਦਾ ਹਾਂ; ਤੁਸੀਂ ਹੀ ਦੀਨਦਇਆਲ ਹੋ, ਕਿਰਪਾ ਕਰਕੇ ਮੇਰੀ ਬਾਂਹ ਫੜ ਲਓ।",
+                "en": "Standing before You with folded hands, I pray, O Gurudev; You alone are merciful to the meek—grasp my arm and lift me across."
+              }
+            },
+            {
+              "hi": ["नमो नमो गुरुदेव जी, प्रणाम कर अनंत।", "तौ कृपा ते पाइ हौ, भवसागर को अंत।।"],
+              "pb": ["ਨਮੋ ਨਮੋ ਗੁਰੂਦੇਵ ਜੀ, ਪ੍ਰਣਾਮ ਕਰ ਅਨੰਤ।", "ਤੌ ਕ੍ਰਿਪਾ ਤੇ ਪਾਇ ਹੌ, ਭਵਸਾਗਰ ਕੋ ਅੰਤ।।"],
+              "en": ["Namo namo Gurudev jee, pranaam kar anant |", "Tau kripaa te paai hau, bhavasaagar ko ant ||"],
+              "bhavarth": {
+                "hi": "हे गुरुदेव जी, आपको अनंत बार नमस्कार और प्रणाम है; आपकी कृपा से ही मैं इस भवसागर के आवागमन का अंत प्राप्त कर सकूँगा।",
+                "pb": "ਹੇ ਗੁਰੂਦੇਵ ਜੀ, ਤੁਹਾਨੂੰ ਅਨੰਤ ਵਾਰ ਨਮਸਕਾਰ ਅਤੇ ਪ੍ਰਣਾਮ ਹੈ; ਤੁਹਾਡੀ ਕਿਰਪਾ ਨਾਲ ਹੀ ਮੈਂ ਭਵਸਾਗਰ ਦਾ ਅੰਤ ਪਾ ਸਕਾਂਗਾ।",
+                "en": "Endless salutations and prostrations to You, O Gurudev; solely by Your grace shall I reach the end of this ocean of rebirth."
+              }
+            },
+
+                        {
+              "hi": ["तुम सत्य पुरुष परमात्मा, पूरण विश्वा बीस।", "सत्य गुरु अविचल तुहिं, कहि नवाँवे सीस।।"],
+              "pb": ["ਤੁਮ ਸਤ੍ਯ ਪੁਰੁਸ਼ ਪਰਮਾਤਮਾ, ਪੂਰਣ ਵਿਸ਼੍ਵਾ ਬੀਸ।", "ਸਤ੍ਯ ਗੁਰੂ ਅਵਿਚਲ ਤੁਹਿਂ, ਕਹਿ ਨਵਾਂਵੇ ਸੀਸ।।"],
+              "en": ["Tum Satya Purush Parmaatmaa, pooran vishvaa bees |", "Satya Guru avichal tuhin, kahi navaanve sees ||"],
+              "bhavarth": {
+                "hi": "आप ही साक्षात सत्यपुरुष परमात्मा हैं और पूर्ण रूप से सर्वत्र व्याप्त हैं; आप ही अटल अविनाशी सतगुरु हैं—ऐसा कहकर मैं आपके चरणों में शीश नवाता हूँ।",
+                "pb": "ਤੁਸੀਂ ਹੀ ਸਾਖਿਆਤ ਸਤਪੁਰਖ ਪਰਮਾਤਮਾ ਹੋ ਅਤੇ ਪੂਰਨ ਰੂਪ ਵਿੱਚ ਸਮਰੱਥ ਹੋ; ਤੁਸੀਂ ਹੀ ਅਟੱਲ ਸਤਗੁਰੂ ਹੋ—ਇਹ ਆਖ ਕੇ ਮੈਂ ਸੀਸ ਨਿਵਾਉਂਦਾ ਹਾਂ।",
+                "en": "You Yourself are the Supreme Eternal Purush, complete in every measure; You alone are the unshakable Satguru—proclaiming this, I bow my head."
+              }
+            },
+            {
+              "hi": ["बन्दौ श्री गुरुदेव जी, तुमहिं दीन दयाल।", "मैं अधीन विनती करूँ, काटो यह भवजल रीत।।"],
+              "pb": ["ਬੰਦੌ ਸ਼੍ਰੀ ਗੁਰੂਦੇਵ ਜੀ, ਤੁਮਹਿਂ ਦੀਨ ਦਯਾਲ।", "ਮੈਂ ਅਧੀਨ ਵਿਨਤੀ ਕਰੂੰ, ਕਾਟੋ ਯਹ ਭਵਜਲ ਰੀਤ।।"],
+              "en": ["Bandau Shri Gurudev jee, tumahin deen dayaal |", "Main adheen vinatee karoon, kaato yah bhavajal reet ||"],
+              "bhavarth": {
+                "hi": "हे श्री गुरुदेव जी, मैं आपकी वंदना करता हूँ क्योंकि आप ही दीनदयाल हैं; मैं अधीन होकर विनती करता हूँ कि इस भवसागर में बार-बार भटकने की रीत को काट दीजिए।",
+                "pb": "ਹੇ ਸ਼੍ਰੀ ਗੁਰੂਦੇਵ ਜੀ, ਮੈਂ ਤੁਹਾਡੀ ਬੰਦਗੀ ਕਰਦਾ ਹਾਂ ਕਿਉਂਕਿ ਤੁਸੀਂ ਹੀ ਦੀਨਦਇਆਲ ਹੋ; ਮੈਂ ਨਿਮਰ ਹੋ ਕੇ ਬੇਨਤੀ ਕਰਦਾ ਹਾਂ ਕਿ ਭਵਸਾਗਰ ਦਾ ਚੱਕਰ ਕੱਟ ਦਿਓ।",
+                "en": "I revere You, O Shri Gurudev, for You are compassionate to the humble; meekly I beseech You to sever this endless cycle of worldly existence."
+              }
+            },
+            {
+              "hi": ["बन्दौ गुरु तौ चरण को, माँगू निर्मल बुद्धि।", "काल जाल का भय बहुत, लीजे मोरी सुद्धि।।"],
+              "pb": ["ਬੰਦੌ ਗੁਰੂ ਤੌ ਚਰਣ ਕੋ, ਮਾਂਗੂ ਨਿਰਮਲ ਬੁੱਧਿ।", "ਕਾਲ ਜਾਲ ਕਾ ਭਯ ਬਹੁਤ, ਲੀਜੇ ਮੋਰੀ ਸੁੱਧਿ।।"],
+              "en": ["Bandau Guru tau charan ko, maangoo nirmal buddhi |", "Kaal jaal kaa bhay bahut, leeje moree suddhi ||"],
+              "bhavarth": {
+                "hi": "हे सतगुरु, मैं आपके चरणों की वंदना करके निर्मल बुद्धि का वरदान माँगता हूँ; मुझे काल के जाल का बहुत भय लग रहा है, कृपया मेरी सुध लीजिए।",
+                "pb": "ਹੇ ਸਤਗੁਰੂ, ਮੈਂ ਤੁਹਾਡੇ ਚਰਨਾਂ ਦੀ ਬੰਦਨਾ ਕਰਕੇ ਨਿਰਮਲ ਬੁੱਧੀ ਮੰਗਦਾ ਹਾਂ; ਮੈਨੂੰ ਕਾਲ ਦੇ ਜਾਲ ਦਾ ਬਹੁਤ ਡਰ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਮੇਰੀ ਸਾਰ ਲਓ।",
+                "en": "Bowing at Your feet, O Guru, I ask for a pure, discerning intellect; the snare of time fills me with dread—please take care of me."
+              }
+            },
+            {
+              "hi": ["काल फसायो जाल में, हरि ज्ञान अरु ध्यान।", "तौ कृपा बिन सतगुरु, कैसे पाऊँ ज्ञान।।"],
+              "pb": ["ਕਾਲ ਫਸਾਯੋ ਜਾਲ ਮੇਂ, ਹਰਿ ਗ੍ਯਾਨ ਅਰੁ ਧ੍ਯਾਨ।", "ਤੌ ਕ੍ਰਿਪਾ ਬਿਨ ਸਤਗੁਰੂ, ਕੈਸੇ ਪਾਊਂ ਗ੍ਯਾਨ।।"],
+              "en": ["Kaal phasaayo jaal mein, hari gyaan aru dhyaan |", "Tau kripaa bin Satguru, kaise paaoon gyaan ||"],
+              "bhavarth": {
+                "hi": "काल ने मुझे अपने जाल में फँसाकर मेरा ज्ञान और ध्यान हर लिया है; हे सतगुरु, आपकी कृपा के बिना मैं सच्चा आत्म-ज्ञान भला कैसे प्राप्त कर सकता हूँ?",
+                "pb": "ਕਾਲ ਨੇ ਮੈਨੂੰ ਜਾਲ ਵਿੱਚ ਫਸਾ ਕੇ ਮੇਰਾ ਗਿਆਨ ਤੇ ਧਿਆਨ ਖੋਹ ਲਿਆ ਹੈ; ਹੇ ਸਤਗੁਰੂ, ਤੁਹਾਡੀ ਕਿਰਪਾ ਤੋਂ ਬਿਨਾਂ ਮੈਂ ਸੱਚਾ ਗਿਆਨ ਕਿਵੇਂ ਪਾ ਸਕਦਾ ਹਾਂ?",
+                "en": "Time has trapped me in its net and stolen my awareness and focus; without Your grace, O Satguru, how can I ever attain true wisdom?"
+              }
+            },
+
+                        {
+              "hi": ["अब दुख बहु भव में सह्यो, भटक्यो बहु जग आस।", "तुम हिं प्रभु हरना, दीजे ज्ञान विलास।।"],
+              "pb": ["ਅਬ ਦੁਖ ਬਹੁ ਭਵ ਮੇਂ ਸਹ੍ਯੋ, ਭਟਕ੍ਯੋ ਬਹੁ ਜਗ ਆਸ।", "ਤੁਮ ਹਿੰ ਪ੍ਰਭੁ ਹਰਨਾ, ਦੀਜੇ ਗ੍ਯਾਨ ਵਿਲਾਸ।।"],
+              "en": ["Ab dukh bahu bhav mein sahyo, bhatakyo bahu jag aas |", "Tum hin prabhu haranaa, deeje gyaan vilaas ||"],
+              "bhavarth": {
+                "hi": "इस संसार की आशाओं में भटकते हुए मैंने भवसागर में बहुत दुख सह लिए हैं; हे प्रभु, अब आप ही मेरे दुख हरने वाले हैं—कृपया मुझे आत्म-ज्ञान का आनंद प्रदान कीजिए।",
+                "pb": "ਜਗਤ ਦੀਆਂ ਆਸਾਂ ਵਿੱਚ ਭਟਕਦਿਆਂ ਮੈਂ ਭਵਸਾਗਰ ਵਿੱਚ ਬਹੁਤ ਦੁੱਖ ਸਹੇ ਹਨ; ਹੇ ਪ੍ਰਭੂ, ਤੁਸੀਂ ਹੀ ਦੁੱਖ ਹਰਨ ਵਾਲੇ ਹੋ—ਮੈਨੂੰ ਗਿਆਨ ਦਾ ਆਨੰਦ ਬਖ਼ਸ਼ੋ।",
+                "en": "Wandering in worldly hopes, I have endured immense sorrow in existence; You alone are the Remover of suffering, O Lord—grant me the joy of true knowledge."
+              }
+            },
+            {
+              "hi": ["आदि गुरु अदली तुहि, तुम बिन नहिं कछु ठौर।", "बहु विधि काल सताइया, सुनो हंस सिरमोर।।"],
+              "pb": ["ਆਦਿ ਗੁਰੂ ਅਦਲੀ ਤੁਹਿ, ਤੁਮ ਬਿਨ ਨਹਿਂ ਕਛੁ ਠੌਰ।", "ਬਹੁ ਵਿਧਿ ਕਾਲ ਸਤਾਇਯਾ, ਸੁਨੋ ਹੰਸ ਸਿਰਮੋਰ।।"],
+              "en": ["Aadi Guru adalee tuhi, tum bin nahin kachhu thaur |", "Bahu vidhi kaal sataaiyaa, suno hans siramor ||"],
+              "bhavarth": {
+                "hi": "आप ही आदि न्यायकारी गुरु हैं और आपके बिना मेरा कहीं कोई ठिकाना नहीं है; हे हंस-जीवों के सिरमौर, सुनिए—काल ने मुझे अनेक प्रकार से सताया है।",
+                "pb": "ਤੁਸੀਂ ਹੀ ਆਦਿ ਨਿਆਂਕਾਰੀ ਗੁਰੂ ਹੋ ਅਤੇ ਤੁਹਾਡੇ ਬਿਨਾਂ ਮੇਰਾ ਕੋਈ ਠਿਕਾਣਾ ਨਹੀਂ ਹੈ; ਹੇ ਹੰਸਾਂ ਦੇ ਸਿਰਮੌਰ, ਸੁਣੋ—ਕਾਲ ਨੇ ਮੈਨੂੰ ਕਈ ਤਰ੍ਹਾਂ ਸਤਾਇਆ ਹੈ।",
+                "en": "You are the Primal Just Master, and without You I have no refuge anywhere; O Crown Jewel of pure souls, hear how time has tormented me in manifold ways."
+              }
+            },
+            {
+              "hi": ["आदि पुरुष अविचल तुहिं, चला चली संसार।", "अजर नाम प्रभु तुमहिं हो, अधिव्याधित गुण जार।।"],
+              "pb": ["ਆਦਿ ਪੁਰੁਸ਼ ਅਵਿਚਲ ਤੁਹਿਂ, ਚਲਾ ਚਲੀ ਸੰਸਾਰ।", "ਅਜਰ ਨਾਮ ਪ੍ਰਭੁ ਤੁਮਹਿਂ ਹੋ, ਅਧਿਵ੍ਯਾਧਿਤ ਗੁਣ ਜਾਰ।।"],
+              "en": ["Aadi Purush avichal tuhin, chalaa chalee sansaar |", "Ajar naam prabhu tumahin ho, adhivyaadhit gun jaar ||"],
+              "bhavarth": {
+                "hi": "यह संसार तो चला-चली का मेला है, केवल आप ही आदि पुरुष और अटल हैं; हे प्रभु, आपका नाम अजर-अमर है जो मानसिक और शारीरिक सभी व्याधियों व गुण-दोषों को भस्म कर देता है।",
+                "pb": "ਇਹ ਸੰਸਾਰ ਤਾਂ ਆਉਣ-ਜਾਣ ਵਾਲਾ ਹੈ, ਕੇਵਲ ਤੁਸੀਂ ਹੀ ਆਦਿ ਪੁਰਖ ਅਤੇ ਅਟੱਲ ਹੋ; ਹੇ ਪ੍ਰਭੂ, ਤੁਹਾਡਾ ਨਾਮ ਅਜਰ ਹੈ ਜੋ ਸਾਰੇ ਰੋਗਾਂ ਤੇ ਬੰਧਨਾਂ ਨੂੰ ਸਾੜ ਦਿੰਦਾ ਹੈ।",
+                "en": "This world is transient and fleeting, while You alone are the Primal, Unchanging Being; Your Name is ageless, O Lord, burning away all mental and physical afflictions."
+              }
+            },
+            {
+              "hi": ["तुम बिन कैसे होइ हो, चिन्ता रहित अचिन्त।", "अमर पदार्थ दीजिये, अमर नाम निश्चित।।"],
+              "pb": ["ਤੁਮ ਬਿਨ ਕੈਸੇ ਹੋਇ ਹੋ, ਚਿੰਤਾ ਰਹਿਤ ਅਚਿੰਤ।", "ਅਮਰ ਪਦਾਰਥ ਦੀਜਿਯੇ, ਅਮਰ ਨਾਮ ਨਿਸ਼੍ਚਿਤ।।"],
+              "en": ["Tum bin kaise hoi ho, chintaa rahit achint |", "Amar padaarath deejiye, amar naam nishchit ||"],
+              "bhavarth": {
+                "hi": "आपकी कृपा के बिना जीव भला चिंता-रहित और निश्चिंत कैसे हो सकता है? इसलिए कृपया मुझे निश्चित रूप से अविनाशी सत्यनाम रूपी अमर पदार्थ प्रदान कीजिए।",
+                "pb": "ਤੁਹਾਡੀ ਕਿਰਪਾ ਤੋਂ ਬਿਨਾਂ ਜੀਵ ਚਿੰਤਾ-ਰਹਿਤ ਅਤੇ ਨਿਸ਼ਚਿੰਤ ਕਿਵੇਂ ਹੋ ਸਕਦਾ ਹੈ? ਇਸ ਲਈ ਮੈਨੂੰ ਅਵਿਨਾਸ਼ੀ ਸਤਯਨਾਮ ਰੂਪੀ ਅਮਰ ਪਦਾਰਥ ਬਖ਼ਸ਼ੋ।",
+                "en": "Without You, how can one ever become free from anxiety and serene? Bestow upon me the imperishable treasure—the immortal Name itself."
+              }
+            },
+
+            
+            
         
         
       ]
