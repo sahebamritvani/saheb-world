@@ -763,7 +763,81 @@
 }
 }
 ]
-            }
+            },        {
+          "id": "prabhat-3-2",
+          "order": 3,
+          "groupTitle": {
+            "hi": "गुरू महिमा पाठ",
+            "pb": "ਗੁਰੂ ਮਹਿਮਾ ਪਾਠ",
+            "en": "Guru Mahima Path"
+          },
+          "title": {
+            "hi": "अथ श्री गुरू महिमा - २",
+            "pb": "ਅਥ ਸ਼੍ਰੀ ਗੁਰੂ ਮਹਿਮਾ - ੨",
+            "en": "Ath Shri Guru Mahima - 2"
+          },
+          "stanzas": [
+            {
+              "hi": ["गुरू समान दाता नहिं कोई । जीव चराचर वंदन होई ॥", "गुरू बिना भव तरै न प्राणी । सत्य वचन यह वेद बखानी ॥"],
+              "pb": ["ਗੁਰੂ ਸਮਾਨ ਦਾਤਾ ਨਹਿਂ ਕੋਈ । ਜੀਵ ਚਰਾਚਰ ਵੰਦਨ ਹੋਈ ॥", "ਗੁਰੂ ਬਿਨਾ ਭਵ ਤਰੈ ਨ ਪ੍ਰਾਣੀ । ਸਤ੍ਯ ਵਚਨ ਯਹ ਵੇਦ ਬਖਾਨੀ ॥"],
+              "en": ["Guru samaan daataa nahin koee | Jeev charaachar vandan hoee ||", "Guru binaa bhav tarai na praanee | Satya vachan yah ved bakhaanee ||"],
+              "bhavarth": {
+                "hi": "संसार में सतगुरु के समान कोई दूसरा दाता नहीं है, जिनकी वंदना समस्त जड़-चेतन जीव करते हैं; गुरु के बिना प्राणी भवसागर से पार नहीं उतर सकता—यही सत्य वचन ग्रंथों ने बखाना है।",
+                "pb": "ਸੰਸਾਰ ਵਿੱਚ ਸਤਗੁਰੂ ਦੇ ਬਰਾਬਰ ਕੋਈ ਦੂਜਾ ਦਾਤਾ ਨਹੀਂ ਹੈ, ਜਿਨ੍ਹਾਂ ਦੀ ਵੰਦਨਾ ਸਾਰੇ ਜੀਵ ਕਰਦੇ ਹਨ; ਗੁਰੂ ਤੋਂ ਬਿਨਾਂ ਪ੍ਰਾਣੀ ਭਵਸਾਗਰ ਤੋਂ ਪਾਰ ਨਹੀਂ ਤਰ ਸਕਦਾ।",
+                "en": "There is no giver equal to the Satguru, revered by all living beings; without the Guru, no soul can cross the ocean of worldly existence."
+              }
+            },
+            {
+              "hi": ["गुरू के चरन सरोज सुहाये । जाके सुमिरत पाप नसाये ॥", "गुरू की महिमा अगम अपारा । कहि न सकै कोइ वेद विचारा ॥"],
+              "pb": ["ਗੁਰੂ ਕੇ ਚਰਨ ਸਰੋਜ ਸੁਹਾਯੇ । ਜਾਕੇ ਸੁਮਿਰਤ ਪਾਪ ਨਸਾਯੇ ॥", "ਗੁਰੂ ਕੀ ਮਹਿਮਾ ਅਗਮ ਅਪਾਰਾ । ਕਹਿ ਨ ਸਕੈ ਕੋਇ ਵੇਦ ਵਿਚਾਰਾ ॥"],
+              "en": ["Guru ke charan saroj suhaaye | Jaake sumirat paap nasaaye ||", "Guru kee mahimaa agam apaaraa | Kahi na sakai koi ved vichaaraa ||"],
+              "bhavarth": {
+                "hi": "सतगुरु के चरण-कमल अत्यंत शोभायमान हैं, जिनका स्मरण करते ही समस्त पाप नष्ट हो जाते हैं; गुरु की महिमा इतनी अगम और अपार है कि कोई भी शास्त्र उसका पूर्ण वर्णन नहीं कर सकता।",
+                "pb": "ਸਤਗੁਰੂ ਦੇ ਚਰਨ-ਕਮਲ ਬਹੁਤ ਸੁੰਦਰ ਹਨ, ਜਿਨ੍ਹਾਂ ਦਾ ਸਿਮਰਨ ਕਰਦਿਆਂ ਹੀ ਸਾਰੇ ਪਾਪ ਨਾਸ਼ ਹੋ ਜਾਂਦੇ ਹਨ; ਗੁਰੂ ਦੀ ਮਹਿਮਾ ਅਗਮ ਅਤੇ ਅਪਾਰ ਹੈ।",
+                "en": "The lotus feet of the Satguru are supremely radiant, and remembering them destroys all sins; the Guru's glory is boundless beyond description."
+              }
+            },
+            {
+              "hi": ["गुरू गोविन्द दोऊ एक समाना । भेद न जानै मूढ़ अजाना ॥", "गुरू दिखावै अलख निरंजन । काटै सकल भरम दुख भंजन ॥"],
+              "pb": ["ਗੁਰੂ ਗੋਵਿੰਦ ਦੋਊ ਏਕ ਸਮਾਨਾ । ਭੇਦ ਨ ਜਾਨੈ ਮੂੜ੍ਹ ਅਜਾਨਾ ॥", "ਗੁਰੂ ਦਿਖਾਵੈ ਅਲਖ ਨਿਰੰਜਨ । ਕਾਟੈ ਸਕਲ ਭਰਮ ਦੁਖ ਭੰਜਨ ॥"],
+              "en": ["Guru Govind dooo ek samaanaa | Bhed na jaanai moorh ajaanaa ||", "Guru dikhaavai alakh niranjan | Kaatai sakal bhram dukh bhanjan ||"],
+              "bhavarth": {
+                "hi": "सतगुरु और परमात्मा दोनों एक ही तत्व हैं, केवल अज्ञानी जीव ही इनमें भेद मानता है; दुख-भंजन सतगुरु ही अलख अविनाशी का दर्शन कराते हैं और सारे भ्रम काट देते हैं।",
+                "pb": "ਸਤਗੁਰੂ ਅਤੇ ਪਰਮਾਤਮਾ ਦੋਵੇਂ ਇੱਕ ਹੀ ਹਨ, ਕੇਵਲ ਅਗਿਆਨੀ ਜੀਵ ਹੀ ਭੇਦ ਸਮਝਦਾ ਹੈ; ਦੁੱਖ-ਭੰਜਨ ਸਤਗੁਰੂ ਹੀ ਅਲੱਖ ਪ੍ਰਭੂ ਦੇ ਦਰਸ਼ਨ ਕਰਵਾਉਂਦੇ ਹਨ।",
+                "en": "The Satguru and the Supreme Lord are one essence, though the ignorant imagine a difference; the sorrow-destroying Guru reveals the Invisible Truth and severs all delusion."
+              }
+            },
+            {
+              "hi": ["गुरू बिन ज्ञान न उपजै भाई । कोटि जतन करि रहै लपटाई ॥", "गुरू का शब्द हृदय जो धारै । सोई जीव भवसागर तारै ॥"],
+              "pb": ["ਗੁਰੂ ਬਿਨ ਗ੍ਯਾਨ ਨ ਉਪਜੈ ਭਾਈ । ਕੋਟਿ ਜਤਨ ਕਰਿ ਰਹੈ ਲਪਟਾਈ ॥", "ਗੁਰੂ ਕਾ ਸ਼ਬਦ ਹਿਰਦਯ ਜੋ ਧਾਰੈ । ਸੋਈ ਜੀਵ ਭਵਸਾਗਰ ਤਾਰੈ ॥"],
+              "en": ["Guru bin gyaan na upajai bhaaee | Koti jatan kari rahai lapataaee ||", "Guru kaa shabad hiraday jo dhaarai | Soee jeev bhavasaagar taarai ||"],
+              "bhavarth": {
+                "hi": "हे भाई, करोड़ों उपाय करने पर भी गुरु के बिना हृदय में सच्चा ज्ञान उत्पन्न नहीं होता; जो जीव सतगुरु के सत्य शब्द को हृदय में धारण करता है, वही भवसागर से पार उतरता है।",
+                "pb": "ਹੇ ਭਾਈ, ਕਰੋੜਾਂ ਯਤਨ ਕਰਨ ਉੱਤੇ ਵੀ ਗੁਰੂ ਤੋਂ ਬਿਨਾਂ ਗਿਆਨ ਪੈਦਾ ਨਹੀਂ ਹੁੰਦਾ; ਜੋ ਜੀਵ ਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨੂੰ ਹਿਰਦੇ ਵਿੱਚ ਵਸਾਉਂਦਾ ਹੈ, ਉਹੀ ਭਵਸਾਗਰ ਤੋਂ ਪਾਰ ਤਰਦਾ ਹੈ।",
+                "en": "O brother, despite millions of efforts, true wisdom never awakens without the Guru; only the soul who enshrines the Guru's Word in the heart crosses the ocean of existence."
+              }
+            },
+            {
+              "hi": ["गुरू सेवा ते सब सुख होई । जन्म मरण दुख व्यापै कोई ॥", "गुरू के वचन अमोलक हीरा । परखै कोई संत कबीरा ॥"],
+              "pb": ["ਗੁਰੂ ਸੇਵਾ ਤੇ ਸਬ ਸੁਖ ਹੋਈ । ਜਨਮ ਮਰਣ ਦੁਖ ਵ੍ਯਾਪੈ ਕੋਈ ॥", "ਗੁਰੂ ਕੇ ਵਚਨ ਅਮੋਲਕ ਹੀਰਾ । ਪਰਖੈ ਕੋਈ ਸੰਤ ਕਬੀਰਾ ॥"],
+              "en": ["Guru sevaa te sab sukh hoee | Janam maran dukh vyaapai koee ||", "Guru ke vachan amolak heeraa | Parakhai koee sant Kabeeraa ||"],
+              "bhavarth": {
+                "hi": "सतगुरु की सेवा करने से समस्त आध्यात्मिक सुख प्राप्त होते हैं और जन्म-मरण का दुख कभी नहीं व्यापता; गुरु के वचन अमूल्य हीरे के समान हैं जिन्हें कोई विवेकी संत ही परख पाता है।",
+                "pb": "ਸਤਗੁਰੂ ਦੀ ਸੇਵਾ ਨਾਲ ਸਾਰੇ ਸੁੱਖ ਮਿਲਦੇ ਹਨ ਅਤੇ ਜਨਮ-ਮਰਨ ਦਾ ਦੁੱਖ ਨਹੀਂ ਵਿਆਪਦਾ; ਗੁਰੂ ਦੇ ਵਚਨ ਅਮੋਲਕ ਹੀਰੇ ਹਨ ਜਿਨ੍ਹਾਂ ਨੂੰ ਕੋਈ ਵਿਵੇਕੀ ਸੰਤ ਹੀ ਪਛਾਣਦਾ ਹੈ।",
+                "en": "Serving the Satguru brings all true bliss so the sorrow of birth and death never touches the soul; the Guru's words are priceless diamonds discerned only by a true seeker."
+              }
+            },
+            {
+              "hi": ["गुरू की आज्ञा सिर पर राखै । सत्यनाम निशदिन मुख भाखै ॥", "सोई शिष्य सतगुरू को प्यारा । ताका होवै सहज निस्तारा ॥"],
+              "pb": ["ਗੁਰੂ ਕੀ ਆਗ੍ਯਾ ਸਿਰ ਪਰ ਰਾਖੈ । ਸਤਯਨਾਮ ਨਿਸ਼ਦਿਨ ਮੁਖ ਭਾਖੈ ॥", "ਸੋਈ ਸ਼ਿਸ਼੍ਯ ਸਤਗੁਰੂ ਕੋ ਪ੍ਯਾਰਾ । ਤਾਕਾ ਹੋਵੈ ਸਹਜ ਨਿਸਤਾਰਾ ॥"],
+              "en": ["Guru kee aagyaa sir par raakhai | Satyanaam nishadin mukh bhaakhai ||", "Soee shishya Satguru ko pyaaraa | Taakaa hovai sahaj nistaaraa ||"],
+              "bhavarth": {
+                "hi": "जो शिष्य सतगुरु की आज्ञा को सदा सिर-माथे पर रखता है और रात-दिन सत्यनाम का सुमिरन करता है, वही सतगुरु का प्रिय शिष्य है और उसका सहज ही उद्धार हो जाता है।",
+                "pb": "ਜੋ ਸਿੱਖ ਸਤਗੁਰੂ ਦੀ ਆਗਿਆ ਨੂੰ ਸਿਰ-ਮੱਥੇ ਉੱਤੇ ਰੱਖਦਾ ਹੈ ਅਤੇ ਰਾਤ-ਦਿਨ ਸਤਯਨਾਮ ਜਪਦਾ ਹੈ, ਉਹੀ ਸਤਗੁਰੂ ਦਾ ਪਿਆਰਾ ਹੈ ਅਤੇ ਉਸ ਦਾ ਸਹਿਜ ਹੀ ਉਧਾਰ ਹੋ ਜਾਂਦਾ ਹੈ।",
+                "en": "The disciple who honors the Satguru's command above all and repeats Satyanaam day and night is dear to the Master and attains effortless liberation."
+              }
+            },
+
           ]
         }
 
