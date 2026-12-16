@@ -396,7 +396,545 @@
               }
             }
           ]
-        }
+        },
+                {
+          "id": "gayatri-1",
+          "order": 23,
+          "groupTitle": {
+            "hi": "गायत्री",
+            "pb": "ਗਾਇਤ੍ਰੀ",
+            "en": "Gayatri"
+          },
+          "title": {
+            "hi": "आदि गायत्री",
+            "pb": "ਆਦਿ ਗਾਇਤ੍ਰੀ",
+            "en": "Aadi Gayatri"
+          },
+          "stanzas": [
+            {
+              "hi": ["।।सत्यनाम।। आदि गायत्री सुमिरन सार, सुमिरत हंसा उतारे पार।", "कोटि अठासी घाट है, यम बेठे तहाँ रोक।।"],
+              "pb": ["।।ਸਤਯਨਾਮ।। ਆਦਿ ਗਾਇਤ੍ਰੀ ਸੁਮਿਰਨ ਸਾਰ, ਸੁਮਿਰਤ ਹੰਸਾ ਉਤਾਰੇ ਪਾਰ।", "ਕੋਟਿ ਅਠਾਸੀ ਘਾਟ ਹੈ, ਯਮ ਬੇਠੇ ਤਹਾਂ ਰੋਕ।।"],
+              "en": ["|| Satyanaam || Aadi Gaayatree sumiran saar, sumirat hansaa utaare paar |", "Koti athaasee ghaat hai, yam bethe tahaan rok ||"],
+              "bhavarth": {
+                "hi": "आदि गायत्री का सुमिरन ही जीवन का परम सार है, जिसके स्मरण से सतगुरु हंस-आत्मा को भवसागर से पार उतार देते हैं; सूक्ष्म मार्ग में अट्ठासी करोड़ दुर्गम घाट हैं जहाँ यम के दूत रास्ता रोककर बैठे रहते हैं।",
+                "pb": "ਆਦਿ ਗਾਇਤ੍ਰੀ ਦਾ ਸਿਮਰਨ ਹੀ ਜੀਵਨ ਦਾ ਸਾਰ ਹੈ, ਜਿਸ ਨਾਲ ਸਤਗੁਰੂ ਹੰਸ-ਆਤਮਾ ਨੂੰ ਪਾਰ ਲਾਉਂਦੇ ਹਨ; ਸੂਖਮ ਰਾਹ ਵਿੱਚ ਅਠਾਸੀ ਕਰੋੜ ਘਾਟ ਹਨ ਜਿੱਥੇ ਜਮਦੂਤ ਰਾਹ ਰੋਕੀ ਬੈਠੇ ਹਨ।",
+                "en": "Remembrance of Aadi Gayatri is the supreme essence that ferries pure souls across; along the subtle passage lie eighty-eight crore barriers guarded by agents of death."
+              }
+            },
+            {
+              "hi": ["आदि गायत्री सुमिर के, हंसा होय निशोक।", "घाटि नाकही आगे तब जाई, सकल दूत रहे पछताई।।"],
+              "pb": ["ਆਦਿ ਗਾਇਤ੍ਰੀ ਸੁਮਿਰ ਕੇ, ਹੰਸਾ ਹੋਯ ਨਿਸ਼ੋਕ।", "ਘਾਟਿ ਨਾਕਹੀ ਆਗੇ ਤਬ ਜਾਈ, ਸਕਲ ਦੂਤ ਰਹੇ ਪਛਤਾਈ।।"],
+              "en": ["Aadi Gaayatree sumir ke, hansaa hoy nishok |", "Ghaati naakahee aage tab jaaee, sakal doot rahe pachhataaee ||"],
+              "bhavarth": {
+                "hi": "आदि गायत्री का सुमिरन करते ही हंस-जीव समस्त भय और शोक से मुक्त हो जाता है तथा उन सभी दुर्गम घाटों को पार करके आगे बढ़ जाता है, जिससे सारे यमदूत हाथ मलते हुए पछताते रह जाते हैं।",
+                "pb": "ਆਦਿ ਗਾਇਤ੍ਰੀ ਦਾ ਸਿਮਰਨ ਕਰਦਿਆਂ ਹੀ ਹੰਸ-ਜੀਵ ਨਿਸ਼ੋਕ ਹੋ ਜਾਂਦਾ ਹੈ ਅਤੇ ਸਾਰੇ ਔਖੇ ਘਾਟ ਲੰਘ ਕੇ ਅੱਗੇ ਚਲਾ ਜਾਂਦਾ ਹੈ, ਜਿਸ ਨਾਲ ਜਮਦੂਤ ਪਛਤਾਉਂਦੇ ਰਹਿ ਜਾਂਦੇ ਹਨ।",
+                "en": "Remembering Aadi Gayatri, the soul becomes free from all sorrow, crosses every barrier effortlessly, and leaves all messengers of death powerless."
+              }
+            },
+            {
+              "hi": ["आगे मकरतार है डोरी, जहाँ यम रहे मुख मोरी।", "ओऽहं सोऽहं नाम के, आगे करे पयान।।"],
+              "pb": ["ਆਗੇ ਮਕਰਤਾਰ ਹੈ ਡੋਰੀ, ਜਹਾਂ ਯਮ ਰਹੇ ਮੁਖ ਮੋਰੀ।", "ਓਹੰ ਸੋਹੰ ਨਾਮ ਕੇ, ਆਗੇ ਕਰੇ ਪਯਾਨ।।"],
+              "en": ["Aage makarataar hai doree, jahaan yam rahe mukh moree |", "Oham Soham naam ke, aage kare payaan ||"],
+              "bhavarth": {
+                "hi": "आगे अत्यंत सूक्ष्म सुरति-डोरी का मार्ग है जहाँ यम भी अपना मुख मोड़ लेता है; वहाँ साधक 'ओऽहं सोऽहं' सत्यनाम के बल से निरंतर आगे प्रस्थान करता है।",
+                "pb": "ਅੱਗੇ ਅਤਿ ਸੂਖਮ ਸੁਰਤ-ਡੋਰੀ ਦਾ ਮਾਰਗ ਹੈ ਜਿੱਥੇ ਜਮ ਵੀ ਮੂੰਹ ਮੋੜ ਲੈਂਦਾ ਹੈ; ਉੱਥੇ ਸਾਧਕ 'ਓਹੰ ਸੋਹੰ' ਨਾਮ ਦੇ ਆਸਰੇ ਅੱਗੇ ਵਧਦਾ ਹੈ।",
+                "en": "Ahead lies the subtle thread-path where death turns away; empowered by 'Oham Soham,' the soul journeys ever onward."
+              }
+            },
+            {
+              "hi": ["अजर लोक बासा करे, जगमग दीप अस्थान।", "सुख सागर स्नान कर, होइ हंस का रूप।।"],
+              "pb": ["ਅਜਰ ਲੋਕ ਬਾਸਾ ਕਰੇ, ਜਗਮਗ ਦੀਪ ਅਸ੍ਥਾਨ।", "ਸੁਖ ਸਾਗਰ ਸ੍ਨਾਨ ਕਰ, ਹੋਇ ਹੰਸ ਕਾ ਰੂਪ।।"],
+              "en": ["Ajar lok baasaa kare, jagamag deep asthaan |", "Sukh saagar snaan kar, hoi hans kaa roop ||"],
+              "bhavarth": {
+                "hi": "वह आत्मा अजर-अमर सत्यलोक में निवास करती है जहाँ अखंड दिव्य प्रकाश जगमगा रहा है, और अनंत सुख के अमृत-सागर में स्नान करके निर्मल हंस स्वरूप बन जाती है।",
+                "pb": "ਉਹ ਆਤਮਾ ਅਜਰ-ਅਮਰ ਸਤਲੋਕ ਵਿੱਚ ਵੱਸਦੀ ਹੈ ਜਿੱਥੇ ਅਖੰਡ ਪ੍ਰਕਾਸ਼ ਜਗਮਗਾ ਰਿਹਾ ਹੈ, ਅਤੇ ਸੁੱਖ-ਸਾਗਰ ਵਿੱਚ ਇਸ਼ਨਾਨ ਕਰਕੇ ਨਿਰਮਲ ਹੰਸ ਰੂਪ ਹੋ ਜਾਂਦੀ ਹੈ।",
+                "en": "The soul abides in the ageless, luminous realm, bathing in the ocean of bliss and shining in pure swan-like radiance."
+              }
+            },
+            {
+              "hi": ["जाइ पुरुष दरशन करहि, जिस दिन परम आनंद।", "आदि गायत्री सुमर के, आवागवन नमाइ।। सत्य लोक बासा करे, कहह कबीर समुझाई।।"],
+              "pb": ["ਜਾਇ ਪੁਰੁਸ਼ ਦਰਸ਼ਨ ਕਰਹਿ, ਜਿਸ ਦਿਨ ਪਰਮ ਆਨੰਦ।", "ਆਦਿ ਗਾਇਤ੍ਰੀ ਸੁਮਰ ਕੇ, ਆਵਾਗਵਨ ਨਮਾਇ।। ਸਤ੍ਯ ਲੋਕ ਬਾਸਾ ਕਰੇ, ਕਹਹ ਕਬੀਰ ਸਮੁਝਾਈ।।"],
+              "en": ["Jaai Purush darashan karahi, jis din param aanand |", "Aadi Gaayatree sumar ke, aavaagavan namaai || Satya lok baasaa kare, kahah Kabir samujhaaee ||"],
+              "bhavarth": {
+                "hi": "सतगुरु कबीर साहेब समझाकर कहते हैं कि जिस दिन जीव सत्यपुरुष के दर्शन करता है उस दिन उसे परम आनंद मिलता है—आदि गायत्री का सुमिरन करके आवागमन मिटाओ और अमर सत्यलोक में वास प्राप्त करो।",
+                "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸਮਝਾ ਕੇ ਆਖਦੇ ਹਨ ਕਿ ਜਿਸ ਦਿਨ ਜੀਵ ਸਤਪੁਰਖ ਦੇ ਦਰਸ਼ਨ ਕਰਦਾ ਹੈ ਉਸ ਦਿਨ ਪਰਮ ਆਨੰਦ ਮਿਲਦਾ ਹੈ—ਆਦਿ ਗਾਇਤ੍ਰੀ ਦਾ ਸਿਮਰਨ ਕਰਕੇ ਜਨਮ-ਮਰਨ ਮਿਟਾਓ ਅਤੇ ਸਤਲੋਕ ਪਾਓ।",
+                "en": "Satguru Kabir explains: On the day the soul beholds Satya Purush, supreme bliss is realized—remember Aadi Gayatri, end rebirth, and dwell forever in Satlok."
+              }
+            }
+          ]
+        },
+                {
+          "id": "gayatri-2",
+          "order": 24,
+          "groupTitle": {
+            "hi": "गायत्री",
+            "pb": "ਗਾਇਤ੍ਰੀ",
+            "en": "Gayatri"
+          },
+          "title": {
+            "hi": "प्रभात गायत्री",
+            "pb": "ਪ੍ਰਭਾਤ ਗਾਇਤ੍ਰੀ",
+            "en": "Prabhat Gayatri"
+          },
+          "stanzas": [
+            {
+              "hi": ["आदि गायत्री अमर स्थान, सोऽहं तत्व ले हंसा लोक समान।", "सत गायत्री अजपा जाप , कहें कबीर अमर घर वास।।"],
+              "pb": ["ਆਦਿ ਗਾਇਤ੍ਰੀ ਅਮਰ ਸ੍ਥਾਨ, ਸੋਹੰ ਤੱਤ੍ਵ ਲੇ ਹੰਸਾ ਲੋਕ ਸਮਾਨ।", "ਸਤ ਗਾਇਤ੍ਰੀ ਅਜਪਾ ਜਾਪ , ਕਹੈਂ ਕਬੀਰ ਅਮਰ ਘਰ ਵਾਸ।।"],
+              "en": ["Aadi Gaayatree amar sthaan, Soham tattva le hansaa lok samaan |", "Sat Gaayatree ajapaa jaap, kahain Kabir amar ghar vaas ||"],
+              "bhavarth": {
+                "hi": "प्रातःकाल की आदि गायत्री का ध्यान अमर धाम से जोड़ता है, जिससे हंस-आत्मा 'सोऽहं' तत्व को धारण कर सत्यलोक के समान निर्मल हो जाती है; सतगुरु कबीर साहेब कहते हैं कि सत्य गायत्री का अजपा जाप ही अमर निजघर में वास दिलाता है।",
+                "pb": "ਸਵੇਰ ਦੀ ਆਦਿ ਗਾਇਤ੍ਰੀ ਦਾ ਧਿਆਨ ਅਮਰ ਧਾਮ ਨਾਲ ਜੋੜਦਾ ਹੈ, ਜਿਸ ਨਾਲ ਹੰਸ-ਆਤਮਾ 'ਸੋਹੰ' ਤੱਤ ਧਾਰਨ ਕਰਕੇ ਨਿਰਮਲ ਹੋ ਜਾਂਦੀ ਹੈ; ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਆਖਦੇ ਹਨ ਕਿ ਸੱਚੀ ਗਾਇਤ੍ਰੀ ਦਾ ਅਜਪਾ ਜਾਪ ਹੀ ਅਮਰ ਘਰ ਦਾ ਵਾਸਾ ਦਿੰਦਾ ਹੈ।",
+                "en": "Morning meditation on Aadi Gayatri unites the soul with the immortal realm through 'Soham'; Satguru Kabir affirms that silent Ajapa-japa of True Gayatri grants eternal abode."
+              }
+            },
+            {
+              "hi": ["सत्य है अमर सत्य है सून्य, सत्यहि में कुछ पाप न पुन्य।", "कहें कबीर सुनो धर्मदास, यह गायत्री करो प्रकाश।।"],
+              "pb": ["ਸਤ੍ਯ ਹੈ ਅਮਰ ਸਤ੍ਯ ਹੈ ਸੂਨ੍ਯ, ਸਤ੍ਯਹਿ ਮੇਂ ਕੁਛ ਪਾਪ ਨ ਪੁਨ੍ਯ।", "ਕਹੈਂ ਕਬੀਰ ਸੁਨੋ ਧਰਮਦਾਸ, ਯਹ ਗਾਇਤ੍ਰੀ ਕਰੋ ਪ੍ਰਕਾਸ਼।।"],
+              "en": ["Satya hai amar satya hai soonya, satyahi mein kuchh paap na punya |", "Kahain Kabir suno Dharmadas, yah Gaayatree karo parkaash ||"],
+              "bhavarth": {
+                "hi": "एक सत्यनाम ही अमर और अखंड शून्य-स्वरूप है, जिस परम सत्य की स्थिति में लौकिक पाप-पुण्य का द्वैत शेष नहीं रहता; सतगुरु कबीर साहेब कहते हैं कि हे धर्मदास सुनो, इस दिव्य गायत्री का प्रकाश करो।",
+                "pb": "ਇੱਕ ਸਤਯਨਾਮ ਹੀ ਅਮਰ ਅਤੇ ਅਖੰਡ ਸੁੰਨ-ਸਰੂਪ ਹੈ, ਜਿੱਥੇ ਪਾਪ-ਪੁੰਨ ਦਾ ਦ੍ਵੈਤ ਨਹੀਂ ਰਹਿੰਦਾ; ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਹੇ ਧਰਮਦਾਸ, ਇਸ ਗਾਇਤ੍ਰੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਕਰੋ।",
+                "en": "Truth alone is immortal and transcendent, beyond the duality of worldly merit and demerit; Satguru Kabir says: Listen O Dharmadas, illuminate this sacred Gayatri."
+              }
+            }
+          ]
+        },
+        {
+          "id": "gayatri-3",
+          "order": 25,
+          "groupTitle": {
+            "hi": "गायत्री",
+            "pb": "ਗਾਇਤ੍ਰੀ",
+            "en": "Gayatri"
+          },
+          "title": {
+            "hi": "मध्याह गायत्री",
+            "pb": "ਮਧਿਆਹ ਗਾਇਤ੍ਰੀ",
+            "en": "Madhyahna Gayatri"
+          },
+          "stanzas": [
+            {
+              "hi": ["अचिन्त पुरुष हिरमबर छाया, नाद बिन्दु दोइ कर्ता आया।", "यम सो जीता लोक पठाया, सुरति सनेही हंस कहाया।।"],
+              "pb": ["ਅਚਿੰਤ ਪੁਰੁਸ਼ ਹਿਰਮਬਰ ਛਾਯਾ, ਨਾਦ ਬਿੰਦੁ ਦੋਇ ਕਰ੍ਤਾ ਆਯਾ।", "ਯਮ ਸੋ ਜੀਤਾ ਲੋਕ ਪਠਾਯਾ, ਸੁਰਤਿ ਸਨੇਹੀ ਹੰਸ ਕਹਾਯਾ।।"],
+              "en": ["Achint Purush hiramabar chhaayaa, naad bindu doi kartaa aayaa |", "Yam so jeetaa lok pathaayaa, surati sanehee hans kahaayaa ||"],
+              "bhavarth": {
+                "hi": "अचिंत्य पुरुष परमात्मा की छत्रछाया में नाद और बिंदु से परे कर्ता-तत्व का बोध होता है; सतगुरु जीव को यम के बंधन से जिताकर अमर लोक भेजते हैं और वह सुरति-स्नेही सच्चा हंस कहलाता है।",
+                "pb": "ਅਚਿੰਤ ਪੁਰਖ ਪਰਮਾਤਮਾ ਦੀ ਛਤਰ-ਛਾਇਆ ਹੇਠ ਸੁਰਤ-ਸਨੇਹੀ ਜੀਵ ਜਮ ਉੱਤੇ ਜਿੱਤ ਪਾ ਕੇ ਅਮਰ ਲੋਕ ਜਾਂਦਾ ਹੈ ਅਤੇ ਸੱਚਾ ਹੰਸ ਅਖਵਾਉਂਦਾ ਹੈ।",
+                "en": "Sheltered by the Inconceivable Supreme, the devotee devoted to inner awareness triumphs over death, attains the eternal abode, and is hailed as a true swan-soul."
+              }
+            },
+            {
+              "hi": ["अचिन्त पुरुष को गायत्री, दीन्ह कबीर बताई।", "निसदिन सुमिरन जो करहि, करम भरम मिट जाई।।"],
+              "pb": ["ਅਚਿੰਤ ਪੁਰੁਸ਼ ਕੋ ਗਾਇਤ੍ਰੀ, ਦੀਨ੍ਹ ਕਬੀਰ ਬਤਾਈ।", "ਨਿਸਦਿਨ ਸੁਮਿਰਨ ਜੋ ਕਰਹਿ, ਕਰਮ ਭਰਮ ਮਿਟ ਜਾਈ।।"],
+              "en": ["Achint Purush ko Gaayatree, deenh Kabir bataaee |", "Nisadin sumiran jo karahi, karam bharam mit jaaee ||"],
+              "bhavarth": {
+                "hi": "स्वयं सतगुरु कबीर साहेब ने अचिंत्य सत्यपुरुष की इस मध्याह्न गायत्री का भेद बताया है—जो भी साधक रात-दिन इसका सुमिरन करता है, उसके समस्त कर्म-बंधन और भ्रम मिट जाते हैं।",
+                "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਅਚਿੰਤ ਸਤਪੁਰਖ ਦੀ ਇਹ ਗਾਇਤ੍ਰੀ ਦੱਸੀ ਹੈ—ਜੋ ਰਾਤ-ਦਿਨ ਇਸ ਦਾ ਸਿਮਰਨ ਕਰਦਾ ਹੈ, ਉਸ ਦੇ ਸਾਰੇ ਕਰਮ ਤੇ ਭਰਮ ਮਿਟ ਜਾਂਦੇ ਹਨ।",
+                "en": "Satguru Kabir Himself revealed this Gayatri of the Inconceivable Supreme—whoever remembers it day and night dissolves all karmic chains and delusion."
+              }
+            }
+          ]
+        },
+                {
+          "id": "gayatri-4",
+          "order": 26,
+          "groupTitle": {
+            "hi": "गायत्री",
+            "pb": "ਗਾਇਤ੍ਰੀ",
+            "en": "Gayatri"
+          },
+          "title": {
+            "hi": "सन्ध्या गायत्री",
+            "pb": "ਸੰਧਿਆ ਗਾਇਤ੍ਰੀ",
+            "en": "Sandhya Gayatri"
+          },
+          "stanzas": [
+            {
+              "hi": ["बारह योजन कोट यन्त्र, जहाँ पल में छूटे।", "यही विधि संझा जपे, भरम को आगम टूटे।।"],
+              "pb": ["ਬਾਰਹ ਯੋਜਨ ਕੋਟ ਯੰਤ੍ਰ, ਜਹਾਂ ਪਲ ਮੇਂ ਛੂਟੇ।", "ਯਹੀ ਵਿਧਿ ਸੰਝਾ ਜਪੇ, ਭਰਮ ਕੋ ਆਗਮ ਟੂਟੇ।।"],
+              "en": ["Baarah yojan kot yantra, jahaan pal mein chhoote |", "Yahee vidhi sanjhaa jape, bharam ko aagam toote ||"],
+              "bhavarth": {
+                "hi": "संध्या समय इस गायत्री विधि का जाप करने से शरीर और माया के कठिन बंधन पल भर में छूट जाते हैं तथा जन्म-मरण और भ्रम का सारा आगम टूट जाता है।",
+                "pb": "ਸ਼ਾਮ ਵੇਲੇ ਇਸ ਗਾਇਤ੍ਰੀ ਵਿਧੀ ਦਾ ਜਾਪ ਕਰਨ ਨਾਲ ਮਾਇਆ ਦੇ ਬੰਧਨ ਪਲ ਵਿੱਚ ਛੁੱਟ ਜਾਂਦੇ ਹਨ ਅਤੇ ਭਰਮ ਦਾ ਸਾਰਾ ਜਾਲ ਟੁੱਟ ਜਾਂਦਾ ਹੈ।",
+                "en": "Practicing this evening Gayatri frees the soul from worldly snares in an instant and shatters the entire cycle of illusion."
+              }
+            },
+            {
+              "hi": ["गायत्री ब्रह्मा जपे, जपे देव महेश।", "गायत्री गोविन्द पढ़े, सतगुरु के उपदेश।।"],
+              "pb": ["ਗਾਇਤ੍ਰੀ ਬ੍ਰਹ੍ਮਾ ਜਪੇ, ਜਪੇ ਦੇਵ ਮਹੇਸ਼।", "ਗਾਇਤ੍ਰੀ ਗੋਵਿੰਦ ਪੜ੍ਹੇ, ਸਤਗੁਰੂ ਕੇ ਉਪਦੇਸ਼।।"],
+              "en": ["Gaayatree Brahmaa jape, jape dev Mahesh |", "Gaayatree Govind parhe, Satguru ke upadesh ||"],
+              "bhavarth": {
+                "hi": "सतगुरु के इस पावन उपदेश रूपी गायत्री का जाप स्वयं ब्रह्मा, महादेव और गोविंद भी श्रद्धापूर्वक करते हैं।",
+                "pb": "ਸਤਗੁਰੂ ਦੇ ਇਸ ਪਵਿੱਤਰ ਉਪਦੇਸ਼ ਰੂਪੀ ਗਾਇਤ੍ਰੀ ਦਾ ਜਾਪ ਬ੍ਰਹਮਾ, ਮਹੇਸ਼ ਅਤੇ ਗੋਵਿੰਦ ਵੀ ਕਰਦੇ ਹਨ।",
+                "en": "Brahma, Mahesh, and Govind alike chant this sacred Gayatri bestowed by the Satguru."
+              }
+            },
+            {
+              "hi": ["ताको काल न खाइ, जो यह संझा चीन्हे।", "घट में रहि अलोप, काढि हम बाहर कीन्हे।।"],
+              "pb": ["ਤਾਕੋ ਕਾਲ ਨ ਖਾਇ, ਜੋ ਯਹ ਸੰਝਾ ਚੀਨ੍ਹੇ।", "ਘਟ ਮੇਂ ਰਹਿ ਅਲੋਪ, ਕਾਢਿ ਹਮ ਬਾਹਰ ਕੀਨ੍ਹੇ।।"],
+              "en": ["Taako kaal na khaai, jo yah sanjhaa cheenhe |", "Ghat mein rahi alop, kaadhi ham baahar keenhe ||"],
+              "bhavarth": {
+                "hi": "जो साधक इस संध्या-गायत्री के वास्तविक मर्म को पहचान लेता है उसे काल कभी नहीं ग्रसता; जो गुप्त तत्व घट में छिपा हुआ था, सतगुरु ने कृपा कर उसे प्रकट कर दिया है।",
+                "pb": "ਜੋ ਇਸ ਸੰਧਿਆ-ਗਾਇਤ੍ਰੀ ਦੇ ਭੇਦ ਨੂੰ ਪਛਾਣ ਲੈਂਦਾ ਹੈ ਉਸ ਨੂੰ ਕਾਲ ਨਹੀਂ ਖਾਂਦਾ; ਜੋ ਗੁਪਤ ਤੱਤ ਅੰਦਰ ਲੁਕਿਆ ਸੀ, ਸਤਗੁਰੂ ਨੇ ਪ੍ਰਗਟ ਕਰ ਦਿੱਤਾ ਹੈ।",
+                "en": "Time never devours the seeker who realizes this evening Gayatri; the hidden essence within the heart has been revealed openly by the Satguru."
+              }
+            },
+            {
+              "hi": ["इनपर लयि सिद्धौ भानी, देव पूजा गो शरीर। ब्रह्मा बाचा पुत्र दासा, च पलान उग्र हंसनि शरीर।।", "शब्द पाइ हृदय धरे, अस कथि कहें कबीर।।"],
+              "pb": ["ਇਨਪਰ ਲਯਿ ਸਿੱਧੌ ਭਾਨੀ, ਦੇਵ ਪੂਜਾ ਗੋ ਸ਼ਰੀਰ। ਬ੍ਰਹ੍ਮਾ ਬਾਚਾ ਪੁਤ੍ਰ ਦਾਸਾ, ਚ ਪਲਾਨ ਉਗ੍ਰ ਹੰਸਨਿ ਸ਼ਰੀਰ।।", "ਸ਼ਬਦ ਪਾਇ ਹ੍ਰਿਦਯ ਧਰੇ, ਅਸ ਕਥਿ ਕਹੈਂ ਕਬੀਰ।।"],
+              "en": ["Inapar layi siddhau bhaanee, dev poojaa go shareer | Brahmaa baachaa putra daasaa, cha palaan ugra hansani shareer ||", "Shabad paai hiraday dhare, as kathi kahain Kabir ||"],
+              "bhavarth": {
+                "hi": "सतगुरु कबीर साहेब कहते हैं कि बाहरी कर्मकांडों से ऊपर उठकर जो हंस-साधक इस सार शब्द को पाकर अपने हृदय में धारण कर लेता है, वही परम सिद्धि को प्राप्त होता है।",
+                "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਬਾਹਰੀ ਕਰਮਕਾਂਡਾਂ ਤੋਂ ਉੱਪਰ ਉੱਠ ਕੇ ਜੋ ਹੰਸ-ਸਾਧਕ ਸਾਰ-ਸ਼ਬਦ ਨੂੰ ਹਿਰਦੇ ਵਿੱਚ ਵਸਾ ਲੈਂਦਾ ਹੈ, ਉਹੀ ਪਰਮ ਸਿੱਧੀ ਪਾਉਂਦਾ ਹੈ।",
+                "en": "Satguru Kabir declares: Rising above outward formalism, the pure seeker who enshrines this Essence-Word within the heart attains ultimate fulfillment."
+              }
+            }
+          ]
+        },
+        {
+          "id": "gayatri-5",
+          "order": 27,
+          "groupTitle": {
+            "hi": "गायत्री",
+            "pb": "ਗਾਇਤ੍ਰੀ",
+            "en": "Gayatri"
+          },
+          "title": {
+            "hi": "महानिशा गायत्री",
+            "pb": "ਮਹਾਨਿਸ਼ਾ ਗਾਇਤ੍ਰੀ",
+            "en": "Mahanisha Gayatri"
+          },
+          "stanzas": [
+            {
+              "hi": ["कहत कबीर अजपा घट सूझे, निगम नाम मोहि जो बुझे।", "तन मन धन हि निछावर करे, सार नाम गहि भवजल तरे।।"],
+              "pb": ["ਕਹਤ ਕਬੀਰ ਅਜਪਾ ਘਟ ਸੂਝੇ, ਨਿਗਮ ਨਾਮ ਮੋਹਿ ਜੋ ਬੁਝੇ।", "ਤਨ ਮਨ ਧਨ ਹਿ ਨਿਛਾਵਰ ਕਰੇ, ਸਾਰ ਨਾਮ ਗਹਿ ਭਵਜਲ ਤਰੇ।।"],
+              "en": ["Kahat Kabir ajapaa ghat soojhe, nigam naam mohi jo bujhe |", "Tan man dhan hi nichhaavar kare, saar naam gahi bhavajal tare ||"],
+              "bhavarth": {
+                "hi": "सतगुरु कबीर साहेब कहते हैं कि महानिशा (एकांत ध्यान) में जिस साधक को घट के भीतर अजपा जाप सूझ जाता है और जो वेद-निगम से परे सार नाम को समझ लेता है, वह तन-मन-धन न्योछावर करके भवसागर से पार उतर जाता है।",
+                "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਇਕਾਂਤ ਧਿਆਨ ਵਿੱਚ ਜਿਸ ਨੂੰ ਅੰਦਰ ਅਜਪਾ ਜਾਪ ਸੁੱਝ ਜਾਂਦਾ ਹੈ ਅਤੇ ਜੋ ਸਾਰ-ਨਾਮ ਨੂੰ ਬੁੱਝ ਲੈਂਦਾ ਹੈ, ਉਹ ਤਨ-ਮਨ-ਧਨ ਵਾਰ ਕੇ ਭਵਸਾਗਰ ਤੋਂ ਪਾਰ ਤਰ ਜਾਂਦਾ ਹੈ।",
+                "en": "Satguru Kabir says: In deep nocturnal stillness, whoever perceives silent Ajapa-japa within and realizes the transcendent Name surrenders all and crosses the worldly ocean."
+              }
+            },
+            {
+              "hi": ["अष्ट सिद्धि नव निद्धि मांगे सो देवू।", "खुरासान खुर वेद‌मुख गंगा प्रवाह।।"],
+              "pb": ["ਅਸ਼੍ਟ ਸਿੱਧਿ ਨਵ ਨਿੱਧਿ ਮਾਂਗੇ ਸੋ ਦੇਵੂ।", "ਖੁਰਾਸਾਨ ਖੁਰ ਵੇਦਮੁਖ ਗੰਗਾ ਪ੍ਰਵਾਹ।।"],
+              "en": ["Asht siddhi nav niddhi maange so devoo |", "Khuraasaan khur vedamukh Gangaa pravaah ||"],
+              "bhavarth": {
+                "hi": "अष्ट सिद्धि और नव निधियों की सांसारिक कामनाएँ तो तुच्छ हैं; सच्चे साधक के अंतर में तो गगन-शिखर से ज्ञान-गंगा की निर्मल धारा प्रवाहित होने लगती है।",
+                "pb": "ਅੱਠ ਸਿੱਧੀਆਂ ਤੇ ਨੌਂ ਨਿੱਧੀਆਂ ਦੀਆਂ ਦੁਨਿਆਵੀ ਇੱਛਾਵਾਂ ਤੁੱਛ ਹਨ; ਸੱਚੇ ਸਾਧਕ ਦੇ ਅੰਦਰ ਤਾਂ ਗਗਨ-ਮੰਡਲ ਤੋਂ ਗਿਆਨ-ਗੰਗਾ ਦੀ ਧਾਰ ਵਗਣ ਲੱਗਦੀ ਹੈ।",
+                "en": "Worldly powers and treasures pale before inner awakening, where the pure stream of wisdom-nectar flows from the highest inner summit."
+              }
+            },
+            {
+              "hi": ["रिपुसिप मार गेर तराह, नवगुन ध्वजा सुरति प्रगत होइ सूझे।", "खोजो सुरति कमल के तीर, सतगुरु मिल गये सत्य कबीर।। ।। साहेब बंदगी साहेब।।"],
+              "pb": ["ਰਿਪੁਸਿਪ ਮਾਰ ਗੇਰ ਤਰਾਹ, ਨਵਗੁਨ ਧ੍ਵਜਾ ਸੁਰਤਿ ਪ੍ਰਗਟ ਹੋਇ ਸੂਝੇ।", "ਖੋਜੋ ਸੁਰਤਿ ਕਮਲ ਕੇ ਤੀਰ, ਸਤਗੁਰੂ ਮਿਲ ਗਯੇ ਸਤ੍ਯ ਕਬੀਰ।। ।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।।"],
+              "en": ["Ripusip maar ger taraah, navagun dhvajaa surati pragat hoi soojhe |", "Khojo surati kamal ke teer, Satguru mil gaye Satya Kabir || || Saheb Bandagee Saheb ||"],
+              "bhavarth": {
+                "hi": "काम-क्रोधादि आंतरिक शत्रुओं को परास्त करके जब सुरति जागृत होती है, तब हृदय-कमल के तट पर खोजने वाले साधक को साक्षात सतगुरु सत्य कबीर साहेब मिल जाते हैं—साहेब बंदगी साहेब।",
+                "pb": "ਕਾਮ-ਕ੍ਰੋਧ ਆਦਿ ਅੰਦਰਲੇ ਵੈਰੀਆਂ ਨੂੰ ਜਿੱਤ ਕੇ ਜਦੋਂ ਸੁਰਤ ਜਾਗਦੀ ਹੈ, ਤਦੋਂ ਹਿਰਦੇ-ਕਮਲ ਦੇ ਕੰਢੇ ਖੋਜਣ ਵਾਲੇ ਸਾਧਕ ਨੂੰ ਸਤਗੁਰੂ ਸਤਯ ਕਬੀਰ ਸਾਹੇਬ ਮਿਲ ਜਾਂਦੇ ਹਨ—ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।",
+                "en": "Conquering inner enemies as spiritual awareness awakens, the seeker who searches by the shore of the heart-lotus meets Satguru Satya Kabir—Saheb Bandagi Saheb."
+              }
+            }
+          ]
+        },
+                {
+          "id": "poono-1",
+          "order": 28,
+          "groupTitle": {
+            "hi": "अथ बृहत पूनो महात्म्य",
+            "pb": "ਅਥ ਬ੍ਰਿਹਤ ਪੂਨੋ ਮਹਾਤਮ੍ਯ",
+            "en": "Ath Brihat Poono Mahatmya"
+          },
+          "title": {
+            "hi": "वंदना",
+            "pb": "ਵੰਦਨਾ",
+            "en": "Vandana"
+          },
+          "stanzas": [
+            {
+              "hi": ["।। सत्यनाम ।। सत्यनाम साहेब, सत्यसुकृत साहेब,", "आदि अदली साहेब, अजर अचिन्त साहेब,"],
+              "pb": ["।। ਸਤਯਨਾਮ ।। ਸਤਯਨਾਮ ਸਾਹੇਬ, ਸਤ੍ਯਸੁਕ੍ਰਿਤ ਸਾਹੇਬ,", "ਆਦਿ ਅਦਲੀ ਸਾਹੇਬ, ਅਜਰ ਅਚਿੰਤ ਸਾਹੇਬ,"],
+              "en": ["|| Satyanaam || Satyanaam Saheb, Satyasukrit Saheb,", "Aadi Adli Saheb, Ajar Achint Saheb,"],
+              "bhavarth": {
+                "hi": "अथ बृहत पूनो महात्म्य पाठ के आरंभ में सर्वप्रथम 'सत्यनाम' का उद्घोष करते हुए परम तत्व सत्यनाम साहेब तथा सतयुग व त्रेता युग के आदि पुरुष स्वरूपों—सत्यसुकृत, आदि अदली और अजर अचिन्त साहेब—को वंदना समर्पित है।",
+                "pb": "ਅਥ ਬ੍ਰਿਹਤ ਪੂਨੋ ਮਹਾਤਮ੍ਯ ਪਾਠ ਦੇ ਆਰੰਭ ਵਿੱਚ 'ਸਤਯਨਾਮ' ਦਾ ਉਚਾਰਨ ਕਰਦੇ ਹੋਏ ਪਰਮ ਤੱਤ ਸਤਯਨਾਮ ਸਾਹੇਬ ਅਤੇ ਸਤਯੁਗ ਤੇ ਤ੍ਰੇਤਾ ਯੁੱਗ ਦੇ ਆਦਿ ਸਰੂਪਾਂ—ਸਤ੍ਯਸੁਕ੍ਰਿਤ, ਆਦਿ ਅਦਲੀ ਅਤੇ ਅਜਰ ਅਚਿੰਤ ਸਾਹੇਬ—ਨੂੰ ਬੰਦਗੀ ਹੈ।",
+                "en": "At the commencement of the Brihat Poono Mahatmya prayer, proclaiming 'Satyanaam,' humble salutations are offered to Supreme Satyanaam Saheb and the primal manifestations—Satyasukrit, Aadi Adli, and Ajar Achint Saheb."
+              }
+            },
+            {
+              "hi": ["पुरुष मुनिन्द्र साहेब, करुणामय साहेब,", "कबीर साहेब, सुरतियोग संतायन साहेब,"],
+              "pb": ["ਪੁਰੁਸ਼ ਮੁਨਿੰਦ੍ਰ ਸਾਹੇਬ, ਕਰੁਣਾਮਯ ਸਾਹੇਬ,", "ਕਬੀਰ ਸਾਹੇਬ, ਸੁਰਤਿਯੋਗ ਸੰਤਾਯਨ ਸਾਹੇਬ,"],
+              "en": ["Purush Munindra Saheb, Karunamay Saheb,", "Kabir Saheb, Suratiyog Santayan Saheb,"],
+              "bhavarth": {
+                "hi": "द्वापर और कलियुग के अवतारी स्वरूपों—पुरुष मुनिन्द्र साहेब, करुणामय साहेब, बंदीछोड़ सतगुरु कबीर साहेब तथा सुरतियोग संतायन साहेब—के चरणों में साष्टांग प्रणाम है।",
+                "pb": "ਦੁਆਪਰ ਅਤੇ ਕਲਯੁਗ ਦੇ ਸਰੂਪਾਂ—ਪੁਰੁਸ਼ ਮੁਨਿੰਦ੍ਰ ਸਾਹੇਬ, ਕਰੁਣਾਮਯ ਸਾਹੇਬ, ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਤੇ ਸੁਰਤਿਯੋਗ ਸੰਤਾਯਨ ਸਾਹੇਬ—ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਪ੍ਰਣਾਮ ਹੈ।",
+                "en": "Reverent salutations are offered to Purush Munindra Saheb, Karunamay Saheb, Satguru Kabir Saheb, and Suratiyog Santayan Saheb."
+              }
+            },
+            {
+              "hi": ["धनी धर्मदास साहेब, वचन वंश चूरामणि नाम साहेब,", "पंथ श्री हुजूर सुदर्शन नाम साहेब, पंथ श्री हुजूर कुलपति नाम साहेब,"],
+              "pb": ["ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ, ਵਚਨ ਵੰਸ਼ ਚੂਰਾਮਣਿ ਨਾਮ ਸਾਹੇਬ,", "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਸੁਦਰਸ਼ਨ ਨਾਮ ਸਾਹੇਬ, ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਕੁਲਪਤੀ ਨਾਮ ਸਾਹੇਬ,"],
+              "en": ["Dhani Dharmadas Saheb, Vachan Vansh Churamani Naam Saheb,", "Panth Shri Huzoor Sudarshan Naam Saheb, Panth Shri Huzoor Kulpati Naam Saheb,"],
+              "bhavarth": {
+                "hi": "परम अनुरागी धनी धर्मदास साहेब तथा वचन वंश परंपरा के प्रथम आचार्य चूरामणि नाम साहेब, सुदर्शन नाम साहेब और कुलपति नाम साहेब को पायलगी बंदगी अर्पित है।",
+                "pb": "ਪਰਮ ਅਨੁਰਾਗੀ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਅਤੇ ਵਚਨ ਵੰਸ਼ ਪਰੰਪਰਾ ਦੇ ਪਹਿਲੇ ਆਚਾਰਯ ਚੂਰਾਮਣਿ ਨਾਮ ਸਾਹੇਬ, ਸੁਦਰਸ਼ਨ ਨਾਮ ਸਾਹੇਬ ਅਤੇ ਕੁਲਪਤੀ ਨਾਮ ਸਾਹੇਬ ਨੂੰ ਬੰਦਗੀ ਅਰਪਣ ਹੈ।",
+                "en": "Devout homage is offered to Dhani Dharmadas Saheb and the founding Vansh Masters—Churamani Naam, Sudarshan Naam, and Kulpati Naam Saheb."
+              }
+            },
+                        {
+              "hi": ["पंथ श्री हुजूर प्रमोद गुरु बालापीर नाम साहेब, पंथ श्री हुजूर केवल नाम साहेब,", "पंथ श्री हुजूर अमोल नाम साहेब, पंथ श्री हुजूर सुरति सनेही नाम साहेब,"],
+              "pb": ["ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਪ੍ਰਮੋਦ ਗੁਰੂ ਬਾਲਾਪੀਰ ਨਾਮ ਸਾਹੇਬ, ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਕੇਵਲ ਨਾਮ ਸਾਹੇਬ,", "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਅਮੋਲ ਨਾਮ ਸਾਹੇਬ, ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਸੁਰਤਿ ਸਨੇਹੀ ਨਾਮ ਸਾਹੇਬ,"],
+              "en": ["Panth Shri Huzoor Pramod Guru Balapir Naam Saheb, Panth Shri Huzoor Kewal Naam Saheb,", "Panth Shri Huzoor Amol Naam Saheb, Panth Shri Huzoor Surat Sanehi Naam Saheb,"],
+              "bhavarth": {
+                "hi": "वचन वंश की पावन गद्दी पर विराजमान प्रमोद गुरु बालापीर नाम साहेब, केवल नाम साहेब, अमोल नाम साहेब और सुरति सनेही नाम साहेब के चरणों में कोटि-कोटि बंदगी है।",
+                "pb": "ਵਚਨ ਵੰਸ਼ ਦੀ ਪਾਵਨ ਗੱਦੀ ਉੱਤੇ ਬਿਰਾਜਮਾਨ ਪ੍ਰਮੋਦ ਗੁਰੂ ਬਾਲਾਪੀਰ ਨਾਮ ਸਾਹੇਬ, ਕੇਵਲ ਨਾਮ ਸਾਹੇਬ, ਅਮੋਲ ਨਾਮ ਸਾਹੇਬ ਅਤੇ ਸੁਰਤਿ ਸਨੇਹੀ ਨਾਮ ਸਾਹੇਬ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਬੰਦਗੀ ਹੈ।",
+                "en": "Reverent prostrations are offered to Vansh Masters Pramod Guru Balapir Naam, Kewal Naam, Amol Naam, and Surat Sanehi Naam Saheb."
+              }
+            },
+            {
+              "hi": ["पंथ श्री हुजूर हक्क नाम साहेब, पंथ श्री हुजूर पाक नाम साहेब,", "पंथ श्री हुजूर प्रगट नाम साहेब, पंथ श्री हुजूर धीरज नाम साहेब,"],
+              "pb": ["ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਹੱਕ ਨਾਮ ਸਾਹੇਬ, ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਪਾਕ ਨਾਮ ਸਾਹੇਬ,", "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਪ੍ਰਗਟ ਨਾਮ ਸਾਹੇਬ, ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਧੀਰਜ ਨਾਮ ਸਾਹੇਬ,"],
+              "en": ["Panth Shri Huzoor Hakk Naam Saheb, Panth Shri Huzoor Pak Naam Saheb,", "Panth Shri Huzoor Pragat Naam Saheb, Panth Shri Huzoor Dheeraj Naam Saheb,"],
+              "bhavarth": {
+                "hi": "सत्यमार्ग के प्रकाशक पंथ श्री हुजूर हक्क नाम साहेब, पाक नाम साहेब, प्रगट नाम साहेब और धीरज नाम साहेब के श्रीचरणों में विनम्र वंदना समर्पित है।",
+                "pb": "ਸੱਚ ਦੇ ਮਾਰਗ ਦੇ ਪ੍ਰਕਾਸ਼ਕ ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਹੱਕ ਨਾਮ ਸਾਹੇਬ, ਪਾਕ ਨਾਮ ਸਾਹੇਬ, ਪ੍ਰਗਟ ਨਾਮ ਸਾਹੇਬ ਅਤੇ ਧੀਰਜ ਨਾਮ ਸਾਹੇਬ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਬੰਦਗੀ ਹੈ।",
+                "en": "Humble homage is offered at the feet of Panth Shri Huzoor Hakk Naam, Pak Naam, Pragat Naam, and Dheeraj Naam Saheb."
+              }
+            },
+            {
+              "hi": ["पंथ श्री हुजूर उग्रनाम साहेब, पंथ श्री हुजूर दया नाम साहेब, पंथ श्री हुजूर गृन्धमुनि मुनि नाम साहेब,", "पंथ श्री हुजूर प्रकाशमुनि नाम साहेब, पंथ श्री हुजूर उदितमुनि नाम साहेब, चार गुरु वंश ब्यालीस के चरण कमलों में अथ बृहत पूनो महात्म्य पाठ की पायलगि बंदगी।"],
+              "pb": ["ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਉਗ੍ਰਨਾਮ ਸਾਹੇਬ, ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਦਇਆ ਨਾਮ ਸਾਹੇਬ, ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਗ੍ਰਿੰਧਮੁਨਿ ਮੁਨਿ ਨਾਮ ਸਾਹੇਬ,", "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਪ੍ਰਕਾਸ਼ਮੁਨਿ ਨਾਮ ਸਾਹੇਬ, ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਉਦਿਤਮੁਨਿ ਨਾਮ ਸਾਹੇਬ, ਚਾਰ ਗੁਰੂ ਵੰਸ਼ ਬ੍ਯਾਲੀਸ ਕੇ ਚਰਣ ਕਮਲੋਂ ਮੇਂ ਅਥ ਬ੍ਰਿਹਤ ਪੂਨੋ ਮਹਾਤਮ੍ਯ ਪਾਠ ਕੀ ਪਾਯਲਗਿ ਬੰਦਗੀ।"],
+              "en": ["Panth Shri Huzoor Ugranaam Saheb, Panth Shri Huzoor Daya Naam Saheb, Panth Shri Huzoor Grindhmuni Muni Naam Saheb,", "Panth Shri Huzoor Prakashmuni Naam Saheb, Panth Shri Huzoor Uditmuni Naam Saheb, Chaar guru vansh byaalees ke charan kamalon mein Ath Brihat Poono Mahatmya paath kee paayalagi bandagee |"],
+              "bhavarth": {
+                "hi": "उग्रनाम साहेब, दया नाम साहेब, गृन्धमुनि मुनि नाम साहेब, प्रकाशमुनि नाम साहेब और उदितमुनि नाम साहेब सहित चारों गुरुओं व संपूर्ण बयालीस वंश परंपरा के चरण-कमलों में अथ बृहत पूनो महात्म्य पाठ की पायलगी बंदगी अर्पित है।",
+                "pb": "ਉਗ੍ਰਨਾਮ ਸਾਹੇਬ, ਦਇਆ ਨਾਮ ਸਾਹੇਬ, ਗ੍ਰਿੰਧਮੁਨਿ ਮੁਨਿ ਨਾਮ ਸਾਹੇਬ, ਪ੍ਰਕਾਸ਼ਮੁਨਿ ਨਾਮ ਸਾਹੇਬ ਅਤੇ ਉਦਿਤਮੁਨਿ ਨਾਮ ਸਾਹੇਬ ਸਮੇਤ ਸਮੂਹ ਬਿਆਲੀ ਵੰਸ਼ ਪਰੰਪਰਾ ਦੇ ਚਰਨ-ਕਮਲਾਂ ਵਿੱਚ ਅਥ ਬ੍ਰਿਹਤ ਪੂਨੋ ਮਹਾਤਮ੍ਯ ਪਾਠ ਦੀ ਪਾਯਲਗੀ ਬੰਦਗੀ ਅਰਪਣ ਹੈ।",
+                "en": "Together with Ugranaam, Daya Naam, Grindhmuni Muni, Prakashmuni, and Uditmuni Naam Saheb, heartfelt Payalagi Bandagi of the Brihat Poono Mahatmya prayer is offered to all four Guru lineages and Vansh Bayalis."
+              }
+            }
+          ]
+                },
+                {
+          "id": "poono-2",
+          "order": 29,
+          "groupTitle": {
+            "hi": "अथ बृहत पूनो महात्म्य",
+            "pb": "ਅਥ ਬ੍ਰਿਹਤ ਪੂਨੋ ਮਹਾਤਮ੍ਯ",
+            "en": "Ath Brihat Poono Mahatmya"
+          },
+          "title": {
+            "hi": "अथ बृहत पूनो महात्म्य प्रारम्भ",
+            "pb": "ਅਥ ਬ੍ਰਿਹਤ ਪੂਨੋ ਮਹਾਤਮ੍ਯ ਪ੍ਰਾਰੰਭ",
+            "en": "Ath Brihat Poono Mahatmya (Part 1)"
+          },
+          "stanzas": [
+            {
+              "hi": ["धर्मदास बिनती इक ठानी, सतगुरु मोहि कहो बिलछानी। जबही रही अचेत सुरति मोरा, मास व्रत रहेऊं गुरु पूरा।", "अब गुरु पुर मिलेउ प्रभु मोही, सत्य व्रत अब कहो विदेही। कौन ब्रत में सुरति लगाई, सतगुरु मोहि कहो समुझाई।"],
+              "pb": ["ਧਰਮਦਾਸ ਬਿਨਤੀ ਇਕ ਠਾਨੀ, ਸਤਗੁਰੂ ਮੋਹਿ ਕਹੋ ਬਿਲਛਾਨੀ। ਜਬਹੀ ਰਹੀ ਅਚੇਤ ਸੁਰਤਿ ਮੋਰਾ, ਮਾਸ ਵ੍ਰਤ ਰਹੇਊਂ ਗੁਰੂ ਪੂਰਾ।", "ਅਬ ਗੁਰੂ ਪੁਰ ਮਿਲੇਉ ਪ੍ਰਭੁ ਮੋਹੀ, ਸਤ੍ਯ ਵ੍ਰਤ ਅਬ ਕਹੋ ਵਿਦੇਹੀ। ਕੌਨ ਬ੍ਰਤ ਮੇਂ ਸੁਰਤਿ ਲਗਾਈ, ਸਤਗੁਰੂ ਮੋਹਿ ਕਹੋ ਸਮੁਝਾਈ।"],
+              "en": ["Dharmadas binatee ik thaanee, Satguru mohi kaho bilachhaanee | Jabahee rahee achet surati moraa, maas vrat raheoon Guru pooraa |", "Ab Guru pur mileu prabhu mohee, satya vrat ab kaho videhee | Kaun brat mein surati lagaaee, Satguru mohi kaho samujhaaee |"],
+              "bhavarth": {
+                "hi": "धनी धर्मदास साहेब ने विनम्र विनती की—हे सतगुरु, जब तक मेरी सुरति अज्ञान में थी, तब तक मैं बाहरी मासिक व्रत करता रहा; अब पूर्ण सतगुरु मिल गए हैं, इसलिए कृपया वह सच्चा और विदेही व्रत समझाइए जिसमें मैं अपनी सुरति लगाऊँ।",
+                "pb": "ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਨੇ ਬੇਨਤੀ ਕੀਤੀ—ਹੇ ਸਤਗੁਰੂ, ਜਦੋਂ ਤੱਕ ਮੇਰੀ ਸੁਰਤ ਅਗਿਆਨ ਵਿੱਚ ਸੀ, ਮੈਂ ਬਾਹਰੀ ਵਰਤ ਰੱਖਦਾ ਰਿਹਾ; ਹੁਣ ਪੂਰੇ ਸਤਗੁਰੂ ਮਿਲ ਗਏ ਹਨ, ਇਸ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਸੱਚਾ ਵਿਦੇਹੀ ਵਰਤ ਸਮਝਾਓ।",
+                "en": "Dhani Dharmadas humbly prayed: O Satguru, while my awareness slept in ignorance, I observed outward monthly fasts; now having found the complete Master, reveal the true, transcendent observance to anchor my consciousness."
+              }
+            },
+            {
+              "hi": ["धर्मदास तुम बुझेहु मोही, व्रत कथा कहों मैं तोही। जो सत्य व्रत पुरुष को होई, सो समुझाय कहों मैं तोही।", "निश्चय व्रत पुरुष को आहीं, सो धर्मनि परखो हिय मांही। व्रत प्रभाव धर्मनि सुनो, तोहि कहो समुझाय। निज यह व्रत अमर पद, जो नर निश्चय ध्याय।।"],
+              "pb": ["ਧਰਮਦਾਸ ਤੁਮ ਬੁਝੇਹੁ ਮੋਹੀ, ਵ੍ਰਤ ਕਥਾ ਕਹੋਂ ਮੈਂ ਤੋਹੀ। ਜੋ ਸਤ੍ਯ ਵ੍ਰਤ ਪੁਰੁਸ਼ ਕੋ ਹੋਈ, ਸੋ ਸਮੁਝਾਯ ਕਹੋਂ ਮੈਂ ਤੋਹੀ।", "ਨਿਸ਼੍ਚਯ ਵ੍ਰਤ ਪੁਰੁਸ਼ ਕੋ ਆਹੀਂ, ਸੋ ਧਰਮਨਿ ਪਰਖੋ ਹਿਯ ਮਾਂਹੀ। ਵ੍ਰਤ ਪ੍ਰਭਾਵ ਧਰਮਨਿ ਸੁਨੋ, ਤੋਹਿ ਕਹੋ ਸਮੁਝਾਯ। ਨਿਜ ਯਹ ਵ੍ਰਤ ਅਮਰ ਪਦ, ਜੋ ਨਰ ਨਿਸ਼੍ਚਯ ਧ੍ਯਾਯ।।"],
+              "en": ["Dharmadas tum bujhehu mohee, vrat kathaa kahon main tohee | Jo satya vrat Purush ko hoee, so samujhaay kahon main tohee |", "Nishchay vrat Purush ko aaheen, so Dharamani parakho hiya maanhee | Vrat prabhaav Dharamani suno, tohi kaho samujhaay | Nij yah vrat amar pad, jo nar nishchay dhyaay ||"],
+              "bhavarth": {
+                "hi": "सतगुरु कबीर साहेब कहते हैं—हे धर्मदास, तुमने बहुत उत्तम प्रश्न पूछा है; मैं तुम्हें सत्यपुरुष के निश्चय-व्रत की महिमा समझाता हूँ जिसे हृदय में धारण कर ध्यान करने से जीव अमर पद प्राप्त करता है।",
+                "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ—ਹੇ ਧਰਮਦਾਸ, ਤੁਸੀਂ ਬੜਾ ਉੱਤਮ ਸਵਾਲ ਪੁੱਛਿਆ ਹੈ; ਮੈਂ ਤੁਹਾਨੂੰ ਸਤਪੁਰਖ ਦੇ ਨਿਸ਼ਚੇ-ਵਰਤ ਦੀ ਮਹਿਮਾ ਦੱਸਦਾ ਹਾਂ ਜਿਸ ਨਾਲ ਜੀਵ ਅਮਰ ਪਦ ਪਾਉਂਦਾ ਹੈ।",
+                "en": "Satguru Kabir Saheb replies: You have asked well, O Dharmadas; I shall explain the true observance of Satya Purush—whoever holds it steadfastly in the heart attains the immortal state."
+              }
+            },
+            {
+              "hi": ["पूनो आदि है पुरुष निवासा, सुरति नाम अमी अंक प्रकाशा। तुम जो प्रश्न कियो धर्मदासा, आदि पूनो करों प्रकाशा।", "पुरुष मोहि निश्चय व्रत दीन्हा, अंक त्रीयतय जोरि मैं लीन्हा। पूनो व्रत पुरुष को होई, सुरति हंस निःअक्षर समोई।"],
+              "pb": ["ਪੂਨੋ ਆਦਿ ਹੈ ਪੁਰੁਸ਼ ਨਿਵਾਸਾ, ਸੁਰਤਿ ਨਾਮ ਅਮੀ ਅੰਕ ਪ੍ਰਕਾਸ਼ਾ। ਤੁਮ ਜੋ ਪ੍ਰਸ਼ਨ ਕਿਯੋ ਧਰਮਦਾਸਾ, ਆਦਿ ਪੂਨੋ ਕਰੋਂ ਪ੍ਰਕਾਸ਼ਾ।", "ਪੁਰੁਸ਼ ਮੋਹਿ ਨਿਸ਼੍ਚਯ ਵ੍ਰਤ ਦੀਨ੍ਹਾ, ਅੰਕ ਤ੍ਰੀਯਤਯ ਜੋਰਿ ਮੈਂ ਲੀਨ੍ਹਾ। ਪੂਨੋ ਵ੍ਰਤ ਪੁਰੁਸ਼ ਕੋ ਹੋਈ, ਸੁਰਤਿ ਹੰਸ ਨਿਹਅਕ੍ਸ਼ਰ ਸਮੋਈ।"],
+              "en": ["Poono aadi hai Purush nivaasaa, surati naam amee ank parkaashaa | Tum jo prashna kiyo Dharmadaasaa, aadi poono karon parkaashaa |", "Purush mohi nishchay vrat deenhaa, ank treeyatay jori main leenhaa | Poono vrat Purush ko hoee, surati hans nih-akshar samoee |"],
+              "bhavarth": {
+                "hi": "आदि पूनो (पूर्णिमा) सत्यपुरुष का निज धाम है जहाँ अमृत सत्यनाम का दिव्य प्रकाश है; सत्यपुरुष ने मुझे यह निश्चय व्रत प्रदान किया जिसमें हंस की सुरति निःअक्षर तत्व में समा जाती है।",
+                "pb": "ਆਦਿ ਪੂਨੋ ਸਤਪੁਰਖ ਦਾ ਨਿਜ ਨਿਵਾਸ ਹੈ ਜਿੱਥੇ ਅੰਮ੍ਰਿਤ ਸਤਯਨਾਮ ਦਾ ਪ੍ਰਕਾਸ਼ ਹੈ; ਸਤਪੁਰਖ ਨੇ ਮੈਨੂੰ ਇਹ ਨਿਸ਼ਚੇ ਵਰਤ ਦਿੱਤਾ ਜਿਸ ਵਿੱਚ ਹੰਸ ਦੀ ਸੁਰਤ ਨਿਹ-ਅੱਖਰ ਤੱਤ ਵਿੱਚ ਸਮਾ ਜਾਂਦੀ ਹੈ।",
+                "en": "Primal Poono is the eternal abode of Satya Purush where the nectar of Naam shines; through this sacred observance the soul's awareness merges into the wordless Reality."
+              }
+            },
+                        {
+              "hi": ["सत्य व्रत मैं कहों समुझाई, जासो पाप सकल क्षय जाई। निर्गुन ब्रह्म सगुण अवतारा, जासो जीव होय निस्तारा।", "पूनो व्रत करे जो कोई, ताको आवागमन न होई। काम क्रोध मद लोभ भुलानु, निन्दा ईरषा दूर बहानूं।"],
+              "pb": ["ਸਤ੍ਯ ਵ੍ਰਤ ਮੈਂ ਕਹੋਂ ਸਮੁਝਾਈ, ਜਾਸੋ ਪਾਪ ਸਕਲ ਕ੍ਸ਼ਯ ਜਾਈ। ਨਿਰਗੁਨ ਬ੍ਰਹ੍ਮ ਸਗੁਣ ਅਵਤਾਰਾ, ਜਾਸੋ ਜੀਵ ਹੋਯ ਨਿਸਤਾਰਾ।", "ਪੂਨੋ ਵ੍ਰਤ ਕਰੇ ਜੋ ਕੋਈ, ਤਾਕੋ ਆਵਾਗਮਨ ਨ ਹੋਈ। ਕਾਮ ਕ੍ਰੋਧ ਮਦ ਲੋਭ ਭੁਲਾਨੁ, ਨਿੰਦਾ ਈਰਸ਼ਾ ਦੂਰ ਬਹਾਨੂੰ।"],
+              "en": ["Satya vrat main kahon samujhaaee, jaaso paap sakal kshay jaaee | Nirgun brahm sagun avataaraa, jaaso jeev hoy nistaaraa |", "Poono vrat kare jo koee, taako aavaagaman na hoee | Kaam krodh mad lobh bhulaanu, nindaa eerashaa door bahaanoon |"],
+              "bhavarth": {
+                "hi": "इस सत्य पूनो व्रत के पालन से जीव के समस्त पाप नष्ट हो जाते हैं और आवागमन मिट जाता है; इसका सच्चा नियम यही है कि काम, क्रोध, अहंकार, लोभ, निंदा और ईर्ष्या को जीवन से दूर बहा दिया जाए।",
+                "pb": "ਇਸ ਸੱਚੇ ਪੂਨੋ ਵਰਤ ਨਾਲ ਜੀਵ ਦੇ ਸਾਰੇ ਪਾਪ ਨਾਸ਼ ਹੋ ਜਾਂਦੇ ਹਨ ਅਤੇ ਆਵਾਗਮਨ ਮਿਟ ਜਾਂਦਾ ਹੈ; ਇਸ ਦੀ ਸੱਚੀ ਰਹਿਣੀ ਇਹ ਹੈ ਕਿ ਕਾਮ, ਕ੍ਰੋਧ, ਹੰਕਾਰ, ਲੋਭ, ਨਿੰਦਿਆ ਅਤੇ ਈਰਖਾ ਨੂੰ ਦੂਰ ਕੀਤਾ ਜਾਵੇ।",
+                "en": "Observing this true Poono dissolves all sins and ends rebirth; its true discipline is to cast away lust, anger, pride, greed, slander, and envy."
+              }
+            },
+            {
+              "hi": ["कर्म भर्म पर आस बिसारे, सतगुरु चरण कमल चित्त धारे।", "सत्य शब्द में रहे समाई, बहुरि न हंसा योनिन आई।"],
+              "pb": ["ਕਰ੍ਮ ਭਰ੍ਮ ਪਰ ਆਸ ਬਿਸਾਰੇ, ਸਤਗੁਰੂ ਚਰਣ ਕਮਲ ਚਿੱਤ ਧਾਰੇ।", "ਸਤ੍ਯ ਸ਼ਬਦ ਮੇਂ ਰਹੇ ਸਮਾਈ, ਬਹੁਰਿ ਨ ਹੰਸਾ ਯੋਨਿਨ ਆਈ।"],
+              "en": ["Karm bharm par aas bisaare, Satguru charan kamal chitt dhaare |", "Satya shabad mein rahe samaaee, bahuri na hansaa yonin aaee |"],
+              "bhavarth": {
+                "hi": "बाहरी कर्मकांड, भ्रम और सांसारिक आशाओं को भुलाकर केवल सतगुरु के चरण-कमलों में चित्त स्थिर रखने और सत्य शब्द में समाए रहने से हंस-जीव पुनः चौरासी योनियों में नहीं आता।",
+                "pb": "ਬਾਹਰੀ ਕਰਮਕਾਂਡ, ਭਰਮ ਅਤੇ ਦੁਨਿਆਵੀ ਆਸਾਂ ਵਿਸਾਰ ਕੇ ਕੇਵਲ ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਚਿੱਤ ਟਿਕਾਉਣ ਅਤੇ ਸੱਚੇ ਸ਼ਬਦ ਵਿੱਚ ਸਮਾਉਣ ਨਾਲ ਹੰਸ-ਜੀਵ ਮੁੜ ਜੂਨਾਂ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ।",
+                "en": "Forsaking ritualism, illusion, and worldly hopes while anchoring the heart at the Satguru's lotus feet and abiding in the True Word, the soul never returns to rebirth."
+              }
+            },
+                        {
+              "hi": ["धर्मदास दोनों कर जोरी, सतगुरु सुनिये बिनती मोरी। लोक व्रत मोहि कहो बुझाई, जासो काल दगा मिट जाई।", "जो कुछ भेद अहै प्रभु आगर, सो कहिये हंसन पति नागर।"],
+              "pb": ["ਧਰਮਦਾਸ ਦੋਨੋਂ ਕਰ ਜੋਰੀ, ਸਤਗੁਰੂ ਸੁਨਿਯੇ ਬਿਨਤੀ ਮੋਰੀ। ਲੋਕ ਵ੍ਰਤ ਮੋਹਿ ਕਹੋ ਬੁਝਾਈ, ਜਾਸੋ ਕਾਲ ਦਗਾ ਮਿਟ ਜਾਈ।", "ਜੋ ਕੁਛ ਭੇਦ ਅਹੈ ਪ੍ਰਭੁ ਆਗਰ, ਸੋ ਕਹਿਯੇ ਹੰਸਨ ਪਤਿ ਨਾਗਰ।"],
+              "en": ["Dharmadas donon kar joree, Satguru suniye binatee moree | Lok vrat mohi kaho bujhaaee, jaaso kaal dagaa mit jaaee |", "Jo kuchh bhed ahai prabhu aagar, so kahiye hansan pati naagar |"],
+              "bhavarth": {
+                "hi": "धनी धर्मदास साहेब पुनः दोनों हाथ जोड़कर विनती करते हैं—हे हंसों के स्वामी सतगुरु, सत्यलोक के पूनो व्रत का संपूर्ण भेद विस्तार से समझाइए जिससे काल का सारा छल-कपट मिट जाए।",
+                "pb": "ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਫਿਰ ਦੋਵੇਂ ਹੱਥ ਜੋੜ ਕੇ ਬੇਨਤੀ ਕਰਦੇ ਹਨ—ਹੇ ਹੰਸਾਂ ਦੇ ਸੁਆਮੀ ਸਤਗੁਰੂ, ਸਤਲੋਕ ਦੇ ਪੂਨੋ ਵਰਤ ਦਾ ਪੂਰਾ ਭੇਦ ਸਮਝਾਓ ਜਿਸ ਨਾਲ ਕਾਲ ਦਾ ਧੋਖਾ ਮਿਟ ਜਾਵੇ।",
+                "en": "Dhani Dharmadas folds his hands once more and prays: O Sovereign Lord of pure souls, explain the complete mystery of Satlok's Poono observance so all deception of time may be destroyed."
+              }
+            }
+          ]
+        },
+                {
+          "id": "poono-3",
+          "order": 30,
+          "groupTitle": {
+            "hi": "अथ बृहत पूनो महात्म्य",
+            "pb": "ਅਥ ਬ੍ਰਿਹਤ ਪੂਨੋ ਮਹਾਤਮ੍ਯ",
+            "en": "Ath Brihat Poono Mahatmya"
+          },
+          "title": {
+            "hi": "पूनो व्रत विधि एवं महिमा (भाग २)",
+            "pb": "ਪੂਨੋ ਵ੍ਰਤ ਵਿਧਿ ਅਤੇ ਮਹਿਮਾ (ਭਾਗ ੨)",
+            "en": "Poono Vrat Vidhi & Mahima (Part 2)"
+          },
+          "stanzas": [
+            {
+              "hi": ["कहैं कबीर धर्मनि सुनि लेऊ, पूनो व्रत निश्चय तोहि देऊ। कोटिन यज्ञ करे जो कोई, कोटि तीर्थ करि आवै सोई।", "सकल पृथ्वी फिरि आवे जोई, सो इक पूनो व्रत फल होई। सांचे दिल सो बरते सोई, धर्म अर्थ सब सुकृत होई।"],
+              "pb": ["ਕਹੈਂ ਕਬੀਰ ਧਰਮਨਿ ਸੁਨਿ ਲੇਊ, ਪੂਨੋ ਵ੍ਰਤ ਨਿਸ਼੍ਚਯ ਤੋਹਿ ਦੇਊ। ਕੋਟਿਨ ਯਗ੍ਯ ਕਰੇ ਜੋ ਕੋਈ, ਕੋਟਿ ਤੀਰਥ ਕਰਿ ਆਵੈ ਸੋਈ।", "ਸਕਲ ਪ੍ਰਿਥ੍ਵੀ ਫਿਰਿ ਆਵੇ ਜੋਈ, ਸੋ ਇਕ ਪੂਨੋ ਵ੍ਰਤ ਫਲ ਹੋਈ। ਸਾਂਚੇ ਦਿਲ ਸੋ ਬਰਤੇ ਸੋਈ, ਧਰ੍ਮ ਅਰ੍ਥ ਸਬ ਸੁਕ੍ਰਿਤ ਹੋਈ।"],
+              "en": ["Kahain Kabir Dharamani suni leoo, Poono vrat nishchay tohi deoo | Kotin yagya kare jo koee, koti teerath kari aavai soee |", "Sakal prithvee phiri aave joee, so ik Poono vrat phal hoee | Saanche dil so barate soee, dharm arth sab sukrit hoee |"],
+              "bhavarth": {
+                "hi": "सतगुरु कबीर साहेब कहते हैं कि हे धर्मदास सुनो, मैं तुम्हें पूनो व्रत का निश्चय उपदेश देता हूँ; करोड़ों यज्ञ, करोड़ों तीर्थ और संपूर्ण पृथ्वी की परिक्रमा करने का जो फल होता है, वह सच्चे हृदय से एक पूनो व्रत करने से ही प्राप्त हो जाता है।",
+                "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਹੇ ਧਰਮਦਾਸ ਸੁਣੋ, ਕਰੋੜਾਂ ਯੱਗਾਂ, ਕਰੋੜਾਂ ਤੀਰਥਾਂ ਅਤੇ ਸਾਰੀ ਧਰਤੀ ਦੀ ਪਰਿਕਰਮਾ ਦਾ ਫਲ ਸੱਚੇ ਦਿਲੋਂ ਇੱਕ ਪੂਨੋ ਵਰਤ ਰੱਖਣ ਨਾਲ ਹੀ ਮਿਲ ਜਾਂਦਾ ਹੈ।",
+                "en": "Satguru Kabir says: Listen O Dharmadas, the merit of millions of sacrifices, pilgrimages, and circumambulating the earth equals observing a single Poono vow with a sincere heart."
+              }
+            },
+            {
+              "hi": ["यह जो व्रत करे मन लाई, दुख दारिद्र सकल मिटि जाई। रात्रि जागरण करे बनाई, नृत्य गीत वाजिन्त्र बजाई।", "बहु स्तुति सो जागरण करई, अमर लोक में जा पगु धरई। जे नर करे प्रीति मन लाई, सुरति निरति हंसा घर जाई।"],
+              "pb": ["ਯਹ ਜੋ ਵ੍ਰਤ ਕਰੇ ਮਨ ਲਾਈ, ਦੁਖ ਦਾਰਿਦ੍ਰ ਸਕਲ ਮਿਟਿ ਜਾਈ। ਰਾਤ੍ਰਿ ਜਾਗਰਣ ਕਰੇ ਬਨਾਈ, ਨ੍ਰਿਤ੍ਯ ਗੀਤ ਵਾਜਿੰਤ੍ਰ ਬਜਾਈ।", "ਬਹੁ ਸ੍ਤੁਤਿ ਸੋ ਜਾਗਰਣ ਕਰਈ, ਅਮਰ ਲੋਕ ਮੇਂ ਜਾ ਪਗੁ ਧਰਈ। ਜੇ ਨਰ ਕਰੇ ਪ੍ਰੀਤਿ ਮਨ ਲਾਈ, ਸੁਰਤਿ ਨਿਰਤਿ ਹੰਸਾ ਘਰ ਜਾਈ।"],
+              "en": ["Yah jo vrat kare man laaee, dukh daaridra sakal miti jaaee | Raatri jaagaran kare banaaee, nritya geet vaajintra bajaaee |", "Bahu stuti so jaagaran karaee, amar lok mein jaa pagu dharaee | Je nar kare preeti man laaee, surati nirati hansaa ghar jaaee |"],
+              "bhavarth": {
+                "hi": "जो साधक मन लगाकर यह पूनो व्रत करता है उसके सारे दुख और दरिद्रता मिट जाते हैं; रात्रि में सत्संग, स्तुति और भजन-कीर्तन सहित जागरण करने से सुरति-निरति स्थिर होकर अमर सतलोक में पहुँचती है।",
+                "pb": "ਜੋ ਸਾਧਕ ਮਨ ਲਾ ਕੇ ਇਹ ਪੂਨੋ ਵਰਤ ਰੱਖਦਾ ਹੈ ਉਸ ਦੇ ਸਾਰੇ ਦੁੱਖ ਤੇ ਦਲਿੱਦਰ ਮਿਟ ਜਾਂਦੇ ਹਨ; ਰਾਤ ਨੂੰ ਭਜਨ-ਕੀਰਤਨ ਤੇ ਉਸਤਤਿ ਨਾਲ ਜਾਗਰਣ ਕਰਨ ਨਾਲ ਸੁਰਤ ਅਮਰ ਸਤਲੋਕ ਜਾਂਦੀ ਹੈ।",
+                "en": "Whoever observes this vow wholeheartedly is freed from all sorrow and poverty; keeping a night vigil with devotional hymns and praise unites consciousness with the eternal abode."
+              }
+            },
+            {
+              "hi": ["भोजन एक जून परमानी, पूनो दिन के पीछे जानी। स्वेत वस्त्र ले हृदय लगाई, पूनो प्रभात स्नान कराई,", "अष्ट पहर पुनि रहे अवधूता, नेम आचार से रहे पुनीता, कूर कपट भाखे नहिं भाई, सत्यनाम को सुमिरण लाई।"],
+              "pb": ["ਭੋਜਨ ਏਕ ਜੂਨ ਪਰਮਾਨੀ, ਪੂਨੋ ਦਿਨ ਕੇ ਪੀਛੇ ਜਾਨੀ। ਸ੍ਵੇਤ ਵਸ੍ਤ੍ਰ ਲੇ ਹ੍ਰਿਦਯ ਲਗਾਈ, ਪੂਨੋ ਪ੍ਰਭਾਤ ਸ੍ਨਾਨ ਕਰਾਈ,", "ਅਸ਼੍ਟ ਪਹਰ ਪੁਨਿ ਰਹੇ ਅਵਧੂਤਾ, ਨੇਮ ਆਚਾਰ ਸੇ ਰਹੇ ਪੁਨੀਤਾ, ਕੂਰ ਕਪਟ ਭਾਖੇ ਨਹਿਂ ਭਾਈ, ਸਤ੍ਯਨਾਮ ਕੋ ਸੁਮਿਰਣ ਲਾਈ।"],
+              "en": ["Bhojan ek joon paramaanee, Poono din ke peechhe jaanee | Svet vastra le hiraday lagaaee, Poono prabhaat snaan karaaee,", "Asht pahar puni rahe avadhootaa, nem aachaar se rahe puneetaa, koor kapat bhaakhe nahin bhaaee, Satyanaam ko sumiran laaee |"],
+              "bhavarth": {
+                "hi": "पूर्णिमा के दिन प्रातःकाल स्नान कर स्वच्छ श्वेत वस्त्र धारण करें, दिन भर एक समय सात्विक भोजन का नियम रखें और आठों पहर छल-कपट त्यागकर पवित्र आचरण सहित सत्यनाम का सुमिरन करें।",
+                "pb": "ਪੂਰਨਮਾਸ਼ੀ ਵਾਲੇ ਦਿਨ ਸਵੇਰੇ ਇਸ਼ਨਾਨ ਕਰਕੇ ਸਾਫ਼ ਚਿੱਟੇ ਬਸਤਰ ਪਹਿਨੋ, ਇੱਕ ਵੇਲੇ ਸਾਤਵਿਕ ਭੋਜਨ ਦਾ ਨਿਯਮ ਰੱਖੋ ਅਤੇ ਅੱਠੇ ਪਹਿਰ ਛਲ-ਕਪਟ ਤਿਆਗ ਕੇ ਸਤਯਨਾਮ ਦਾ ਸਿਮਰਨ ਕਰੋ।",
+                "en": "Bathe at dawn on Poono, wear clean white attire, observe a single pure meal, and abide all eight watches in pure conduct and Satyanaam remembrance free from deceit."
+              }
+            },
+            {
+              "hi": ["एक बार हिय कहैं कबीरू, सुमिरत नाम मिटे जम पीरू। रूप कबीर निरखे दिन राती, हृदय व्रत करे बहु भांती।", "संयम जे नर करे बनाई, पान प्रसाद ले तहां धराई। जौन मास में पूनो आवे, रकम रकम में सुगन्ध मंगावे।"],
+              "pb": ["ਏਕ ਬਾਰ ਹਿਯ ਕਹੈਂ ਕਬੀਰੂ, ਸੁਮਿਰਤ ਨਾਮ ਮਿਟੇ ਜਮ ਪੀਰੂ। ਰੂਪ ਕਬੀਰ ਨਿਰਖੇ ਦਿਨ ਰਾਤੀ, ਹ੍ਰਿਦਯ ਵ੍ਰਤ ਕਰੇ ਬਹੁ ਭਾਂਤੀ।", "ਸੰਯਮ ਜੇ ਨਰ ਕਰੇ ਬਨਾਈ, ਪਾਨ ਪ੍ਰਸਾਦ ਲੇ ਤਹਾਂ ਧਰਾਈ। ਜੌਨ ਮਾਸ ਮੇਂ ਪੂਨੋ ਆਵੇ, ਰਕਮ ਰਕਮ ਮੇਂ ਸੁਗੰਧ ਮੰਗਾਵੇ।"],
+              "en": ["Ek baar hiya kahain Kabeeroo, sumirat naam mite jam peeroo | Roop Kabir nirakhe din raatee, hiraday vrat kare bahu bhaantee |", "Sanyam je nar kare banaaee, paan prasaad le tahaan dharaaee | Jaun maas mein Poono aave, rakam rakam mein sugandh mangaave |"],
+              "bhavarth": {
+                "hi": "सतगुरु कबीर साहेब कहते हैं कि एक बार भी सच्चे हृदय से सत्यनाम का सुमिरन करने से यम की पीड़ा मिट जाती है; प्रत्येक मास की पूर्णिमा पर संयमपूर्वक सतगुरु का ध्यान करते हुए सुगंधित पुष्प, धूप व पान प्रसाद अर्पित करें।",
+                "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਆਖਦੇ ਹਨ ਕਿ ਇੱਕ ਵਾਰ ਵੀ ਸੱਚੇ ਦਿਲੋਂ ਨਾਮ ਸਿਮਰਨ ਨਾਲ ਜਮ ਦੀ ਪੀੜ ਮਿਟ ਜਾਂਦੀ ਹੈ; ਹਰ ਮਹੀਨੇ ਦੀ ਪੂਨੋ ਉੱਤੇ ਸੰਜਮ ਨਾਲ ਸੁਗੰਧਿਤ ਧੂਫ਼, ਫੁੱਲ ਤੇ ਪਾਨ ਪ੍ਰਸਾਦ ਸਜਾਓ।",
+                "en": "Satguru Kabir affirms that even once remembering Naam from the heart dispels the dread of death; each monthly Poono, observe self-restraint and prepare fragrant offerings and Paan Prasad."
+              }
+            },
+                        {
+              "hi": ["सो सुगन्ध ले पास धराई, ले मृतिका पुनि चौक दिवाई। तापर कनिक को चौक पुरावे, पल्लो सहित कलश धरवावे।", "तापर दीपक बारे भाई, गऊ घृत दीप भरे पुनि आई। पान आम के झालर तानी, मेवा अष्ट केरा परवानी।"],
+              "pb": ["ਸੋ ਸੁਗੰਧ ਲੇ ਪਾਸ ਧਰਾਈ, ਲੇ ਮ੍ਰਿਤਿਕਾ ਪੁਨਿ ਚੌਕ ਦਿਵਾਈ। ਤਾਪਰ ਕਨਿਕ ਕੋ ਚੌਕ ਪੁਰਾਵੇ, ਪੱਲੋ ਸਹਿਤ ਕਲਸ਼ ਧਰਵਾਵੇ।", "ਤਾਪਰ ਦੀਪਕ ਬਾਰੇ ਭਾਈ, ਗਊ ਘ੍ਰਿਤ ਦੀਪ ਭਰੇ ਪੁਨਿ ਆਈ। ਪਾਨ ਆਮ ਕੇ ਝਾਲਰ ਤਾਨੀ, ਮੇਵਾ ਅਸ਼੍ਟ ਕੇਰਾ ਪਰਵਾਨੀ।"],
+              "en": ["So sugandh le paas dharaaee, le mritikaa puni chauk divaaee | Taapar kanik ko chauk puraave, pallo sahit kalash dharavaave |", "Taapar deepak baare bhaaee, gaoo ghrit deep bhare puni aaee | Paan aam ke jhaalar taanee, mevaa asht keraa paravaanee |"],
+              "bhavarth": {
+                "hi": "पवित्र स्थान को शुद्ध करके आटे से चौका पुराएँ, उस पर आम के पल्लव सहित मंगल कलश स्थापित करें और गाय के घी का दीपक प्रज्वलित करें; आम के पत्तों की बंदनवार सजाकर अष्ट मेवा व केला आदि प्रसाद रखें।",
+                "pb": "ਪਵਿੱਤਰ ਥਾਂ ਨੂੰ ਸਾਫ਼ ਕਰਕੇ ਆਟੇ ਨਾਲ ਚੌਕਾ ਪੂਰਾਓ, ਉਸ ਉੱਤੇ ਅੰਬ ਦੇ ਪੱਤਿਆਂ ਸਮੇਤ ਕਲਸ਼ ਰੱਖੋ ਅਤੇ ਗਾਂ ਦੇ ਘਿਓ ਦਾ ਦੀਵਾ ਜਗਾਓ; ਅਸ਼ਟ ਮੇਵਾ ਤੇ ਕੇਲੇ ਆਦਿ ਪ੍ਰਸਾਦ ਸਜਾਓ।",
+                "en": "Purify the space and draw the sacred square with flour, place the auspicious pitcher with mango leaves and light a cow-ghee lamp, adorning the sanctuary with garlands, fruits, and dry fruits."
+              }
+            },
+            {
+              "hi": ["सब संयुक्त पुनि करे बनाई, साधु सन्त को ले बैठाई। नरियर पांच सवासौ पाना, सवा सेर नैवेद्य धराना।", "सब विधि साज धरे पुनि आई, गुरु साधू को आदर लाई। पूनों पाठ पठन पुनि लागू, श्रोता वक्ता सुनि अनुरागू।"],
+              "pb": ["ਸਬ ਸੰਯੁਕ੍ਤ ਪੁਨਿ ਕਰੇ ਬਨਾਈ, ਸਾਧੁ ਸਨ੍ਤ ਕੋ ਲੇ ਬੈਠਾਈ। ਨਰਿਯਰ ਪਾਂਚ ਸਵਾਸੌ ਪਾਨਾ, ਸਵਾ ਸੇਰ ਨੈਵੇਦ੍ਯ ਧਰਾਨਾ।", "ਸਬ ਵਿਧਿ ਸਾਜ ਧਰੇ ਪੁਨਿ ਆਈ, ਗੁਰੂ ਸਾਧੂ ਕੋ ਆਦਰ ਲਾਈ। ਪੂਨੋਂ ਪਾਠ ਪਠਨ ਪੁਨਿ ਲਾਗੂ, ਸ਼੍ਰੋਤਾ ਵਕ੍ਤਾ ਸੁਨਿ ਅਨੁਰਾਗੂ।"],
+              "en": ["Sab sanyukt puni kare banaaee, saadhu sant ko le baithaaee | Nariyar paanch savaasau paanaa, savaa ser naivedya dharaanaa |", "Sab vidhi saaj dhare puni aaee, Guru saadhoo ko aadar laaee | Poonon paath pathan puni laagoo, shrotaa vaktaa suni anuraagoo |"],
+              "bhavarth": {
+                "hi": "चौका की संपूर्ण सामग्री सजाकर साधु-संतों को आदरपूर्वक बैठाएँ, पाँच नारियल, सवा सौ पान और सवा सेर नैवेद्य अर्पित करें, तथा वक्ता और श्रोता प्रेमपूर्वक पूनो पाठ का वाचन व श्रवण करें।",
+                "pb": "ਚੌਕੇ ਦੀ ਸਾਰੀ ਸਮੱਗਰੀ ਸਜਾ ਕੇ ਸਾਧੂ-ਸੰਤਾਂ ਨੂੰ ਆਦਰ ਨਾਲ ਬਿਠਾਓ, ਪੰਜ ਨਾਰੀਅਲ, ਸਵਾ ਸੌ ਪਾਨ ਤੇ ਨੈਵੇਦ ਅਰਪਣ ਕਰੋ ਅਤੇ ਪ੍ਰੇਮ ਨਾਲ ਪੂਨੋ ਪਾਠ ਪੜ੍ਹੋ ਤੇ ਸੁਣੋ।",
+                "en": "Having arranged the sacred offerings—five coconuts, betel leaves, and consecrated sweets—seat the saints respectfully and recite and listen to the Poono scripture with devotion."
+              }
+            },
+            {
+              "hi": ["अर्थ विचारे सभा सुनावे, सब संतन को दे समझावे। जो कोई अधिकारी रहई, ताका भेद याहि विधि लहई।", "पूनो पाठ सम्पूरन होई, नरियर पांच मोरे पुनि सोई। जो नहिं कोउ अधिकारी पाई, पूजा नरियर धरे उठाई।"],
+              "pb": ["ਅਰ੍ਥ ਵਿਚਾਰੇ ਸਭਾ ਸੁਨਾਵੇ, ਸਬ ਸਨ੍ਤਨ ਕੋ ਦੇ ਸਮਝਾਵੇ। ਜੋ ਕੋਈ ਅਧਿਕਾਰੀ ਰਹਈ, ਤਾਕਾ ਭੇਦ ਯਾਹਿ ਵਿਧਿ ਲਹਈ।", "ਪੂਨੋ ਪਾਠ ਸਮ੍ਪੂਰਨ ਹੋਈ, ਨਰਿਯਰ ਪਾਂਚ ਮੋਰੇ ਪੁਨਿ ਸੋਈ। ਜੋ ਨਹਿਂ ਕੋਊ ਅਧਿਕਾਰੀ ਪਾਈ, ਪੂਜਾ ਨਰਿਯਰ ਧਰੇ ਉਠਾਈ।"],
+              "en": ["Arth vichaare sabhaa sunaave, sab santan ko de samajhaave | Jo koee adhikaaree rahaee, taakaa bhed yaahi vidhi lahaee |", "Poono paath sampooran hoee, nariyar paanch more puni soee | Jo nahin kou adhikaaree paaee, poojaa nariyar dhare uthaaee |"],
+              "bhavarth": {
+                "hi": "सत्संग सभा में पाठ के गूढ़ अर्थ का विचार कर सबको समझाएँ; पूनो पाठ संपूर्ण होने पर पात्र अधिकारी संत या दीवान साहेब को पाँच नारियल भेंट करें और यदि कोई अधिकारी उपस्थित न हो तो पूजा के नारियल आदरपूर्वक संभालकर रख लें।",
+                "pb": "ਸਤਿਸੰਗ ਸਭਾ ਵਿੱਚ ਪਾਠ ਦੇ ਅਰਥ ਵਿਚਾਰ ਕੇ ਸਭ ਨੂੰ ਸਮਝਾਓ; ਪਾਠ ਸੰਪੂਰਨ ਹੋਣ ਉੱਤੇ ਅਧਿਕਾਰੀ ਸੰਤ ਨੂੰ ਪੰਜ ਨਾਰੀਅਲ ਭੇਂਟ ਕਰੋ ਜਾਂ ਆਦਰ ਸਹਿਤ ਸੰਭਾਲ ਲਓ।",
+                "en": "Reflect upon and explain the meaning of the text to the assembly; upon completion, present the five coconuts to an authorized elder or respectfully preserve them."
+              }
+            },
+            {
+              "hi": ["तब समरथ को भोग लगाई, पान प्रसाद पुनि देइ बटाई। सवा सेर तन्दुल धरवाना, गऊ क्षीर पुनि आनि परमाना।", "दिन के भोजन नहिं कराई, रात्रि भोजन कीजै भाई। खीर खांड़ घृत भोजन करई, साहेब नाम हृदय में धरई।"],
+              "pb": ["ਤਬ ਸਮਰਥ ਕੋ ਭੋਗ ਲਗਾਈ, ਪਾਨ ਪ੍ਰਸਾਦ ਪੁਨਿ ਦੇਇ ਬਟਾਈ। ਸਵਾ ਸੇਰ ਤੰਦੁਲ ਧਰਵਾਨਾ, ਗਊ ਕ੍ਸ਼ੀਰ ਪੁਨਿ ਆਨਿ ਪਰਮਾਨਾ।", "ਦਿਨ ਕੇ ਭੋਜਨ ਨਹਿਂ ਕਰਾਈ, ਰਾਤ੍ਰਿ ਭੋਜਨ ਕੀਜੈ ਭਾਈ। ਖੀਰ ਖਾਂੜ ਘ੍ਰਿਤ ਭੋਜਨ ਕਰਈ, ਸਾਹੇਬ ਨਾਮ ਹ੍ਰਿਦਯ ਮੇਂ ਧਰਈ।"],
+              "en": ["Tab samarath ko bhog lagaaee, paan prasaad puni dei bataaee | Savaa ser tandul dharavaanaa, gaoo ksheer puni aani paramaanaa |", "Din ke bhojan nahin karaaee, raatri bhojan keejai bhaaee | Kheer khaanr ghrit bhojan karaee, Saheb naam hiraday mein dharaee |"],
+              "bhavarth": {
+                "hi": "तत्पश्चात समर्थ सतगुरु को भोग लगाकर पान प्रसाद बाँटें; सवा सेर चावल और गाय के दूध से सात्विक खीर तैयार करें—दिन में उपवास रखकर रात्रि में हृदय में सत्यनाम धारण करते हुए खीर-घृत का सात्विक भोजन ग्रहण करें।",
+                "pb": "ਇਸ ਪਿੱਛੋਂ ਸਮਰੱਥ ਸਤਗੁਰੂ ਨੂੰ ਭੋਗ ਲਾ ਕੇ ਪਾਨ ਪ੍ਰਸਾਦ ਵੰਡੋ; ਸਵਾ ਸੇਰ ਚੌਲ ਤੇ ਗਾਂ ਦੇ ਦੁੱਧ ਦੀ ਖੀਰ ਬਣਾਓ ਅਤੇ ਦਿਨ ਦਾ ਵਰਤ ਰੱਖ ਕੇ ਰਾਤ ਨੂੰ ਸਤਯਨਾਮ ਦਾ ਧਿਆਨ ਧਰਦਿਆਂ ਪ੍ਰਸਾਦ ਛਕੋ।",
+                "en": "Offer consecrated food to the Almighty and distribute Paan Prasad; preparing pure rice pudding with cow's milk, fast by day and partake at night holding Satyanaam in the heart."
+              }
+            },
+                        {
+              "hi": ["सब पकवान पुनि धरे बनाई, तब साहेब को भोग लगाई। शंख झांझ अरू बाजे तूरा, भोग लगावे सत्य कबीरा।", "अपने हाथ सो दीपक बारे, सो समरथ की आरति उतारे। चन्द्र लगन में ध्यान धरीजे, सूर्य लगन मैं भोजन कीजे।"],
+              "pb": ["ਸਬ ਪਕਵਾਨ ਪੁਨਿ ਧਰੇ ਬਨਾਈ, ਤਬ ਸਾਹੇਬ ਕੋ ਭੋਗ ਲਗਾਈ। ਸ਼ੰਖ ਝਾਂਝ ਅਰੂ ਬਾਜੇ ਤੂਰਾ, ਭੋਗ ਲਗਾਵੇ ਸਤ੍ਯ ਕਬੀਰਾ।", "ਅਪਨੇ ਹਾਥ ਸੋ ਦੀਪਕ ਬਾਰੇ, ਸੋ ਸਮਰਥ ਕੀ ਆਰਤਿ ਉਤਾਰੇ। ਚੰਦ੍ਰ ਲਗਨ ਮੇਂ ਧ੍ਯਾਨ ਧਰੀਜੇ, ਸੂਰ੍ਯ ਲਗਨ ਮੈਂ ਭੋਜਨ ਕੀਜੇ।"],
+              "en": ["Sab pakavaan puni dhare banaaee, tab Saheb ko bhog lagaaee | Shankh jhaanjh aroo baaje tooraa, bhog lagaave Satya Kabeeraa |", "Apane haath so deepak baare, so samarath kee aarati utaare | Chandra lagan mein dhyaan dhareejai, soorya lagan main bhojan keejai |"],
+              "bhavarth": {
+                "hi": "सारे सात्विक पकवान बनाकर सतगुरु को भोग अर्पित करें और अपने हाथों से दीपक प्रज्वलित कर समर्थ सतगुरु कबीर साहेब की आरती उतारें; चंद्र लग्न (रात्रि) में ध्यान करें और सूर्य लग्न में सात्विक भोजन करें।",
+                "pb": "ਸਾਰੇ ਸਾਤਵਿਕ ਪਕਵਾਨ ਬਣਾ ਕੇ ਸਾਹੇਬ ਨੂੰ ਭੋਗ ਲਗਾਓ ਅਤੇ ਆਪਣੇ ਹੱਥਾਂ ਨਾਲ ਦੀਵਾ ਜਗਾ ਕੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਆਰਤੀ ਉਤਾਰੋ; ਚੰਦ ਲਗਨ ਵਿੱਚ ਧਿਆਨ ਧਰੋ ਅਤੇ ਸੂਰਜ ਲਗਨ ਵਿੱਚ ਭੋਜਨ ਕਰੋ।",
+                "en": "Prepare pure delicacies as an offering to Saheb, light the lamp with your own hands, and perform Aarti; meditate in the lunar watch and partake of food in the solar watch."
+              }
+            },
+            {
+              "hi": ["चौदस लगन पूनो सुख दाई, परिवा लगन पूनो दुख दाई। परिवा लगन के पीछे जानी, घड़ी बत्तीस चालीस अनुमानी।", "अर्ध रात्रि लौं पूनो होई, ता दिन व्रत करो पुनि सोई। दिन आधे से चौदस होई, ऊपर पूनो मिल समोई। ता दिन व्रत करो हो भाई, मन स्थिर हो ध्यान लगाई।"],
+              "pb": ["ਚੌਦਸ ਲਗਨ ਪੂਨੋ ਸੁਖ ਦਾਈ, ਪਰਿਵਾ ਲਗਨ ਪੂਨੋ ਦੁਖ ਦਾਈ। ਪਰਿਵਾ ਲਗਨ ਕੇ ਪੀਛੇ ਜਾਨੀ, ਘੜੀ ਬੱਤੀਸ ਚਾਲੀਸ ਅਨੁਮਾਨੀ।", "ਅਰਧ ਰਾਤ੍ਰਿ ਲੌਂ ਪੂਨੋ ਹੋਈ, ਤਾ ਦਿਨ ਵ੍ਰਤ ਕਰੋ ਪੁਨਿ ਸੋਈ। ਦਿਨ ਆਧੇ ਸੇ ਚੌਦਸ ਹੋਈ, ਊਪਰ ਪੂਨੋ ਮਿਲ ਸਮੋਈ। ਤਾ ਦਿਨ ਵ੍ਰਤ ਕਰੋ ਹੋ ਭਾਈ, ਮਨ ਸ੍ਥਿਰ ਹੋ ਧ੍ਯਾਨ ਲਗਾਈ।"],
+              "en": ["Chaudas lagan Poono sukh daaee, parivaa lagan Poono dukh daaee | Parivaa lagan ke peechhe jaanee, gharee battees chaalees anumaanee |", "Ardh raatri laun Poono hoee, taa din vrat karo puni soee | Din aadhe se chaudas hoee, oopar Poono mil samoee | Taa din vrat karo ho bhaaee, man sthir ho dhyaan lagaaee |"],
+              "bhavarth": {
+                "hi": "चतुर्दशी से जुड़ी हुई पूर्णिमा परम सुखदायी होती है जबकि प्रतिपदा (परिवा) से युक्त पूर्णिमा का निषेध है; जिस दिन मध्याह्न से चतुर्दशी और रात्रि में पूर्ण चंद्रमा (पूर्णिमा) का संयोग हो, उसी दिन मन स्थिर कर पूनो व्रत व ध्यान करना चाहिए।",
+                "pb": "ਚੌਦਸ ਨਾਲ ਜੁੜੀ ਪੂਰਨਮਾਸ਼ੀ ਸੁੱਖਦਾਈ ਹੁੰਦੀ ਹੈ ਜਦਕਿ ਏਕਮ ਵਾਲੀ ਪੂਨੋ ਦਾ ਤਿਆਗ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ; ਜਿਸ ਦਿਨ ਦੁਪਹਿਰ ਤੋਂ ਚੌਦਸ ਅਤੇ ਰਾਤ ਨੂੰ ਪੂਨੋ ਦਾ ਮੇਲ ਹੋਵੇ, ਉਸੇ ਦਿਨ ਮਨ ਟਿਕਾ ਕੇ ਵਰਤ ਰੱਖੋ।",
+                "en": "Poono conjoined with Chaturdashi brings spiritual joy, whereas that touching Pratipada is avoided; observe the fast and steady meditation on the day Chaturdashi merges into full moon night."
+              }
+            },
+            {
+              "hi": ["चार पहर को जागरन कीजै, घर में बैठ के भिन्न रहीजै। चार पहर नहिं बनि आवे, अर्ध रात्रि लौ हृदय जगावे।", "पहर मांहि घड़ी ठहरावे, बिना मन्त्र जागरन न करावे। होमे अगिन काष्ठ की नाई, सकल पाप सहजे मिटि जाई।"],
+              "pb": ["ਚਾਰ ਪਹਰ ਕੋ ਜਾਗਰਨ ਕੀਜੈ, ਘਰ ਮੇਂ ਬੈਠ ਕੇ ਭਿੰਨ ਰਹੀਜੈ। ਚਾਰ ਪਹਰ ਨਹਿਂ ਬਨਿ ਆਵੇ, ਅਰਧ ਰਾਤ੍ਰਿ ਲੌ ਹ੍ਰਿਦਯ ਜਗਾਵੇ।", "ਪਹਰ ਮਾਂਹਿ ਘੜੀ ਠਹਰਾਵੇ, ਬਿਨਾ ਮੰਤ੍ਰ ਜਾਗਰਨ ਨ ਕਰਾਵੇ। ਹੋਮੇ ਅਗਿਨ ਕਾਸ਼੍ਠ ਕੀ ਨਾਈ, ਸਕਲ ਪਾਪ ਸਹਜੇ ਮਿਟਿ ਜਾਈ।"],
+              "en": ["Chaar pahar ko jaagaran keejai, ghar mein baith ke bhinna raheejai | Chaar pahar nahin bani aave, ardh raatri lau hiraday jagaave |", "Pahar maanhi gharee thaharaave, binaa mantra jaagaran na karaave | Home agin kaashth kee naaee, sakal paap sahaje miti jaaee |"],
+              "bhavarth": {
+                "hi": "रात्रि के चारों पहर सांसारिक प्रपंचों से अलग होकर जागरण करें और यदि चारों पहर संभव न हो तो कम से कम अर्धरात्रि तक हृदय को सत्यनाम में जगाए रखें; नाम-स्मरण की अग्नि में संचित पाप काष्ठ की भाँति सहज भस्म हो जाते हैं।",
+                "pb": "ਰਾਤ ਦੇ ਚਾਰੇ ਪਹਿਰ ਸੰਸਾਰਿਕ ਝਮੇਲਿਆਂ ਤੋਂ ਵੱਖ ਹੋ ਕੇ ਜਾਗਰਣ ਕਰੋ ਜਾਂ ਘੱਟੋ-ਘੱਟ ਅੱਧੀ ਰਾਤ ਤੱਕ ਹਿਰਦੇ ਨੂੰ ਨਾਮ ਵਿੱਚ ਜਗਾ ਕੇ ਰੱਖੋ; ਸਿਮਰਨ ਦੀ ਅੱਗ ਵਿੱਚ ਸਾਰੇ ਪਾਪ ਲੱਕੜ ਵਾਂਗ ਸੜ ਜਾਂਦੇ ਹਨ।",
+                "en": "Keep vigil across all four watches of the night—or at least until midnight—awakening the heart in Satyanaam; in the fire of remembrance, accumulated sins burn away effortlessly."
+              }
+            },
+            {
+              "hi": ["पूनो व्रत करे जागरन नहिं करई, ताको फल निष्फलता धरई। जागरन करे मेरो गुन गावे, अमर होय बहुरि नहि आवे।", "पूनो प्रभात भोजन कराई, सन्त साधु को आदर लाई। संत पवाय आप तब पावे, सोइ जीव सतलोक सिधावै।"],
+              "pb": ["ਪੂਨੋ ਵ੍ਰਤ ਕਰੇ ਜਾਗਰਨ ਨਹਿਂ ਕਰਈ, ਤਾਕੋ ਫਲ ਨਿਸ਼੍ਫਲਤਾ ਧਰਈ। ਜਾਗਰਨ ਕਰੇ ਮੇਰੋ ਗੁਨ ਗਾਵੇ, ਅਮਰ ਹੋਯ ਬਹੁਰਿ ਨਹਿ ਆਵੇ।", "ਪੂਨੋ ਪ੍ਰਭਾਤ ਭੋਜਨ ਕਰਾਈ, ਸਨ੍ਤ ਸਾਧੁ ਕੋ ਆਦਰ ਲਾਈ। ਸੰਤ ਪਵਾਯ ਆਪ ਤਬ ਪਾਵੇ, ਸੋਇ ਜੀਵ ਸਤਲੋਕ ਸਿਧਾਵੈ।"],
+              "en": ["Poono vrat kare jaagaran nahin karaee, taako phal nishphalataa dharaee | Jaagaran kare mero gun gaave, amar hoy bahuri nahi aave |", "Poono prabhaat bhojan karaaee, sant saadhu ko aadar laaee | Sant pavaay aap tab paave, soi jeev Satlok sidhaavai |"],
+              "bhavarth": {
+                "hi": "पूनो व्रत रखकर भी जो रात्रि में नाम-जागरण नहीं करता उसका व्रत अधूरा रहता है, और जो जागरण कर गुरु के गुण गाता है वह अमर पद पाकर पुनः भव में नहीं आता; दूसरे दिन प्रातः संतों को आदरपूर्वक भोजन कराकर स्वयं प्रसाद ग्रहण करने वाला जीव सत्यलोक जाता है।",
+                "pb": "ਪੂਨੋ ਵਰਤ ਰੱਖ ਕੇ ਵੀ ਜੋ ਰਾਤ ਨੂੰ ਜਾਗਰਣ ਨਹੀਂ ਕਰਦਾ ਉਸ ਦਾ ਵਰਤ ਅਧੂਰਾ ਰਹਿੰਦਾ ਹੈ; ਅਗਲੀ ਸਵੇਰ ਸੰਤਾਂ ਨੂੰ ਆਦਰ ਨਾਲ ਭੋਜਨ ਛਕਾ ਕੇ ਆਪ ਪ੍ਰਸਾਦ ਲੈਣ ਵਾਲਾ ਜੀਵ ਸਤਲੋਕ ਜਾਂਦਾ ਹੈ।",
+                "en": "Fasting without inner vigil remains incomplete, whereas singing the Master's glory through the night leads to immortality; feeding saints the next morning before partaking oneself carries the soul to Satlok."
+              }
+            },
+            
+
+            
+
+            
+            
+
+              
+
+        
+        
+        
 
         
 
