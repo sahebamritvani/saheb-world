@@ -91,6 +91,19 @@ import {
 const KabirSanskarsAndBaalVatikaView = lazy(() => import('./components/KabirSanskarsAndBaalVatikaView').then(m => ({ default: m.KabirSanskarsAndBaalVatikaView })));
 const ChoukaAartiMangalView = lazy(() => import('./components/ChoukaAartiMangalView').then(m => ({ default: m.ChoukaAartiMangalView })));
 const ShankaSamadhanView = lazy(() => import('./components/ShankaSamadhanView').then(m => ({ default: m.ShankaSamadhanView })));
+const SantoShabdaiBhajanBooklet = lazy(() => import('./components/SantoShabdaiBhajanBooklet').then(m => ({ default: m.SantoShabdaiBhajanBooklet })));
+const SakhiMemorizationDiary = lazy(() => import('./components/SakhiMemorizationDiary').then(m => ({ default: m.SakhiMemorizationDiary })));
+const AkhandRadioPlayer = lazy(() => import('./components/AkhandRadioPlayer').then(m => ({ default: m.AkhandRadioPlayer })));
+const PrashnaChakraGuidance = lazy(() => import('./components/PrashnaChakraGuidance').then(m => ({ default: m.PrashnaChakraGuidance })));
+const SattvicDietGuide = lazy(() => import('./components/SattvicDietGuide').then(m => ({ default: m.SattvicDietGuide })));
+const AjapaJaapPacer = lazy(() => import('./components/AjapaJaapPacer').then(m => ({ default: m.AjapaJaapPacer })));
+const SevaDashanshLedger = lazy(() => import('./components/SevaDashanshLedger').then(m => ({ default: m.SevaDashanshLedger })));
+const FamilySatsangChecklist = lazy(() => import('./components/FamilySatsangChecklist').then(m => ({ default: m.FamilySatsangChecklist })));
+const KabirPanthCalendar = lazy(() => import('./components/KabirPanthCalendar').then(m => ({ default: m.KabirPanthCalendar })));
+const VairagyaChetawaniReader = lazy(() => import('./components/VairagyaChetawaniReader').then(m => ({ default: m.VairagyaChetawaniReader })));
+const ChaukaAartiStepGuide = lazy(() => import('./components/ChaukaAartiStepGuide').then(m => ({ default: m.ChaukaAartiStepGuide })));
+const DisciplesAndSaintsLives = lazy(() => import('./components/DisciplesAndSaintsLives').then(m => ({ default: m.DisciplesAndSaintsLives })));
+const InnerPeaceRemedyView = lazy(() => import('./components/InnerPeaceRemedyView').then(m => ({ default: m.InnerPeaceRemedyView })));
 import { MasterFeatureCardLayout } from './components/MasterFeatureCardLayout';
 import { getStarterDailySakhi, loadFullSakhisModule } from './data/sakhiStarterData';
 import { ALL_DASHBOARD_CARDS } from './data/dashboardCardsCatalog';
@@ -229,6 +242,19 @@ function MainApp() {
       'baal-vatika': 'sanskar-baal-vatika',
       'slot-60-sanskar': 'sanskar-baal-vatika',
       'teerth-wallpapers': 'divya-darshan-gallery',
+      'santo-shabdai-bhajan': 'santo-shabdai-bhajan',
+      'sakhi-memorization': 'sakhi-memorization',
+      'akhand-radio': 'akhand-radio',
+      'prashna-chakra': 'prashna-chakra',
+      'sattvic-guide': 'sattvic-guide',
+      'ajapa-jaap': 'ajapa-jaap',
+      'seva-ledger': 'seva-ledger',
+      'family-satsang': 'family-satsang',
+      'kabir-calendar': 'kabir-calendar',
+      'chetavani-anthology': 'chetavani-anthology',
+      'chauka-guide': 'chauka-guide',
+      'disciples-lives': 'disciples-lives',
+      'inner-peace-vani': 'inner-peace-vani',
       'teerth-darshan': 'divya-darshan-gallery',
       'wallpapers': 'divya-darshan-gallery',
       'slot-60-teerth': 'divya-darshan-gallery',
@@ -1405,6 +1431,20 @@ function MainApp() {
           }}
         />
       )}
+
+      {currentView === 'santo-shabdai-bhajan' && <SantoShabdaiBhajanBooklet onClose={() => handleSelectView('daily')} />}
+      {currentView === 'sakhi-memorization' && <SakhiMemorizationDiary onClose={() => handleSelectView('daily')} />}
+      {currentView === 'akhand-radio' && <AkhandRadioPlayer onClose={() => handleSelectView('daily')} />}
+      {currentView === 'prashna-chakra' && <PrashnaChakraGuidance onClose={() => handleSelectView('daily')} />}
+      {currentView === 'sattvic-guide' && <SattvicDietGuide onClose={() => handleSelectView('daily')} />}
+      {currentView === 'ajapa-jaap' && <AjapaJaapPacer onClose={() => handleSelectView('daily')} />}
+      {currentView === 'seva-ledger' && <SevaDashanshLedger onClose={() => handleSelectView('daily')} />}
+      {currentView === 'family-satsang' && <FamilySatsangChecklist onClose={() => handleSelectView('daily')} />}
+      {currentView === 'kabir-calendar' && <KabirPanthCalendar onClose={() => handleSelectView('daily')} />}
+      {currentView === 'chetavani-anthology' && <VairagyaChetawaniReader onClose={() => handleSelectView('daily')} />}
+      {currentView === 'chauka-guide' && <ChaukaAartiStepGuide onClose={() => handleSelectView('daily')} />}
+      {currentView === 'disciples-lives' && <DisciplesAndSaintsLives onClose={() => handleSelectView('daily')} />}
+      {currentView === 'inner-peace-vani' && <InnerPeaceRemedyView onClose={() => handleSelectView('daily')} />}
 
       {/* View: Complete Sandhya Aarti & Prayer Sanctuary */}
       {currentView === 'aarti-sanctuary' && (

@@ -225,7 +225,20 @@ export type AppView =
   | 'chouka-aarti-mangal'
   | 'shanka-samadhan'
   | 'sanskar-baal-vatika'
-  | 'teerth-wallpapers';
+  | 'teerth-wallpapers'
+  | 'santo-shabdai-bhajan'
+  | 'sakhi-memorization'
+  | 'akhand-radio'
+  | 'prashna-chakra'
+  | 'sattvic-guide'
+  | 'ajapa-jaap'
+  | 'seva-ledger'
+  | 'family-satsang'
+  | 'kabir-calendar'
+  | 'chetavani-anthology'
+  | 'chauka-guide'
+  | 'disciples-lives'
+  | 'inner-peace-vani';
 
 export type ReaderCustomTheme = 'mool' | 'pothi' | 'black' | 'netra' | 'dark' | 'light' | 'sepia' | 'classic' | 'comfort' | 'deep_sepia' | 'midnight';
 export type ReaderFontSize = 'small' | 'normal' | 'medium' | 'large' | 'xlarge' | 'elderly' | 'xl'; // A-, A, A+, A++, A+++ (Elderly Senior Citizen 8XL)
