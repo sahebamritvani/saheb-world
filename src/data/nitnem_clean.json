@@ -5791,7 +5791,330 @@
               }
             }
           ]
-                }
+                },
+                {
+          "id": "sandhya-17-1",
+          "order": 17,
+          "groupTitle": {
+            "hi": "आरती",
+            "pb": "ਆਰਤੀ",
+            "en": "Aarti"
+          },
+          "title": {
+            "hi": "आरती - १",
+            "pb": "ਆਰਤੀ - ੧",
+            "en": "Aarti - 1"
+          },
+          "stanzas": [
+            {
+              "hi": ["जय जय सत्य कबीर, गुरु जय जय सत्य कबीर।", "अजर अमर हो साहेब, अजर अमर हो साहेब। चारों युग के पीर, गुरु जय जय सत्य कबीर।"],
+              "pb": ["ਜਯ ਜਯ ਸਤ੍ਯ ਕਬੀਰ, ਗੁਰੂ ਜਯ ਜਯ ਸਤ੍ਯ ਕਬੀਰ।", "ਅਜਰ ਅਮਰ ਹੋ ਸਾਹੇਬ, ਅਜਰ ਅਮਰ ਹੋ ਸਾਹੇਬ। ਚਾਰੋਂ ਯੁਗ ਕੇ ਪੀਰ, ਗੁਰੂ ਜਯ ਜਯ ਸਤ੍ਯ ਕਬੀਰ।"],
+              "en": ["Jay jay Satya Kabir, Guru jay jay Satya Kabir |", "Ajar amar ho Saheb, ajar amar ho Saheb | Chaaron yug ke peer, Guru jay jay Satya Kabir |"],
+              "bhavarth": {
+                "hi": "सत्य स्वरूप सतगुरु कबीर साहेब की सदा जय-जयकार हो! हे साहेब, आप अजर-अमर हैं तथा सतयुग, त्रेता, द्वापर और कलियुग—चारों युगों के समर्थ पीर (सतगुरु) हैं।",
+                "pb": "ਸਤਯ ਸਰੂਪ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਸਦਾ ਜੈ-ਜੈਕਾਰ ਹੋਵੇ! ਹੇ ਸਾਹੇਬ, ਤੁਸੀਂ ਅਜਰ-ਅਮਰ ਹੋ ਅਤੇ ਚਾਰਾਂ ਯੁੱਗਾਂ ਦੇ ਪੀਰ (ਸਤਗੁਰੂ) ਹੋ।",
+                "en": "Victory and glory to Satya Kabir, Guru Satya Kabir! O Saheb, You are ageless and immortal, the Supreme Master across all four ages."
+              }
+            },
+            {
+              "hi": ["जय जय सत्य कबीर, गुरु जय जय सत्य कबीर।", "सत्यनाम सत सुकृत, सतरत हतकामी, विगत कलेश सतधामी त्रिभुवन पति स्वामी। टेक।"],
+              "pb": ["ਜਯ ਜਯ ਸਤ੍ਯ ਕਬੀਰ, ਗੁਰੂ ਜਯ ਜਯ ਸਤ੍ਯ ਕਬੀਰ।", "ਸਤ੍ਯਨਾਮ ਸਤ ਸੁਕ੍ਰਿਤ, ਸਤਰਤ ਹਤਕਾਮੀ, ਵਿਗਤ ਕਲੇਸ਼ ਸਤਧਾਮੀ ਤ੍ਰਿਭੁਵਨ ਪਤਿ ਸ੍ਵਾਮੀ। ਟੇਕ।"],
+              "en": ["Jay jay Satya Kabir, Guru jay jay Satya Kabir |", "Satyanaam sat sukrit, satarat hatakaamee, vigat kalesh satadhaamee tribhuvan pati swaamee | Tek |"],
+              "bhavarth": {
+                "hi": "हे सत्यनाम, सत्यसुकृत, सर्वथा निष्काम और समस्त क्लेशों से परे रहने वाले प्रभु, आप सत्यलोक के अधिपति और तीनों लोकों के स्वामी हैं।",
+                "pb": "ਹੇ ਸਤਯਨਾਮ, ਸਤਯਸੁਕ੍ਰਿਤ, ਨਿਸ਼ਕਾਮ ਅਤੇ ਸਾਰੇ ਕਲੇਸ਼ਾਂ ਤੋਂ ਰਹਿਤ ਪ੍ਰਭੂ, ਤੁਸੀਂ ਸਤਲੋਕ ਦੇ ਵਾਸੀ ਅਤੇ ਤਿੰਨਾਂ ਲੋਕਾਂ ਦੇ ਮਾਲਕ ਹੋ।",
+                "en": "O Satyanaam, Satya Sukrit, desireless and untouched by sorrow, You are the Sovereign Lord of the Eternal Abode and all three worlds."
+              }
+            },
+            {
+              "hi": ["जयति जयति कब्बीरं, नाशक भवपीरं, धारयो मनुज शरीरं, शिशु वर सरतीरं। गुरु जय जय सत्य कबीर....", "कमल पत्र पर शोभित शोभाजित कैसे, नीलाचल पर राजित मुक्तिमणि जैसे। गुरु जय जय सत्य कबीर...."],
+              "pb": ["ਜਯਤਿ ਜਯਤਿ ਕੱਬੀਰੰ, ਨਾਸ਼ਕ ਭਵਪੀਰੰ, ਧਾਰਯੋ ਮਨੁਜ ਸ਼ਰੀਰੰ, ਸ਼ਿਸ਼ੁ ਵਰ ਸਰਤੀਰੰ। ਗੁਰੂ ਜਯ ਜਯ ਸਤ੍ਯ ਕਬੀਰ....", "ਕਮਲ ਪਤ੍ਰ ਪਰ ਸ਼ੋਭਿਤ ਸ਼ੋਭਾਜਿਤ ਕੈਸੇ, ਨੀਲਾਚਲ ਪਰ ਰਾਜਿਤ ਮੁਕ੍ਤਿਮਣਿ ਜੈਸੇ। ਗੁਰੂ ਜਯ ਜਯ ਸਤ੍ਯ ਕਬੀਰ...."],
+              "en": ["Jayati jayati Kabbeeram, naashak bhavapeeram, dhaaryo manuj shareeram, shishu var sarateeram | Guru jay jay Satya Kabir...", "Kamal patra par shobhit shobhaajit kaise, neelaachal par raajit muktimani jaise | Guru jay jay Satya Kabir..."],
+              "bhavarth": {
+                "hi": "भवसागर की पीड़ा का नाश करने वाले सतगुरु कबीर साहेब की जय हो, जिन्होंने लहरतारा सरोवर के तट पर दिव्य बालक रूप धारण किया; वे कमल के पत्ते पर ऐसे सुशोभित हैं मानो नील पर्वत पर दिव्य मुक्तिमणि विराजमान हो।",
+                "pb": "ਭਵ-ਪੀੜਾ ਨਾਸ਼ ਕਰਨ ਵਾਲੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਜੈ ਹੋਵੇ, ਜੋ ਲਹਿਰਤਾਰਾ ਸਰੋਵਰ ਦੇ ਕੰਢੇ ਕਮਲ ਦੇ ਪੱਤੇ ਉੱਤੇ ਇਉਂ ਸੁਸ਼ੋਭਿਤ ਹੋਏ ਜਿਵੇਂ ਨੀਲ ਪਰਬਤ ਉੱਤੇ ਮੁਕਤੀਮਣੀ ਬਿਰਾਜਮਾਨ ਹੋਵੇ।",
+                "en": "Glory to Satguru Kabir, destroyer of worldly sorrow, who appeared in wondrous infant form by the lake, radiant upon a lotus leaf like a liberating jewel upon a sapphire peak."
+              }
+            },
+            {
+              "hi": ["परम मनोहर रूपम् प्रमुदित सुख राशि, अति अभिनव अविनाशी काशी पुरवासी।", "गुरु जय जय सत्य कबीर...."],
+              "pb": ["ਪਰਮ ਮਨੋਹਰ ਰੂਪਮ੍ ਪ੍ਰਮੁਦਿਤ ਸੁਖ ਰਾਸ਼ਿ, ਅਤਿ ਅਭਿਨਵ ਅਵਿਨਾਸ਼ੀ ਕਾਸ਼ੀ ਪੁਰਵਾਸੀ।", "ਗੁਰੂ ਜਯ ਜਯ ਸਤ੍ਯ ਕਬੀਰ...."],
+              "en": ["Param manohar roopam pramudit sukh raashi, ati abhinav avinaashee Kaashee puravaasee |", "Guru jay jay Satya Kabir..."],
+              "bhavarth": {
+                "hi": "आपका स्वरूप अत्यंत मनोहर, परम आनंदमय और सुखों की राशि है; आप नित्य-नवीन, अविनाशी और काशी पुरी में विराजमान होकर जीवों को तारने वाले सतगुरु हैं।",
+                "pb": "ਆਪ ਜੀ ਦਾ ਸਰੂਪ ਅਤਿ ਮਨੋਹਰ ਅਤੇ ਸੁੱਖਾਂ ਦਾ ਖ਼ਜ਼ਾਨਾ ਹੈ; ਤੁਸੀਂ ਨਿੱਤ-ਨਵੀਨ, ਅਵਿਨਾਸ਼ੀ ਅਤੇ ਕਾਸ਼ੀ ਪੁਰੀ ਦੇ ਵਾਸੀ ਹੋ।",
+                "en": "Supremely enchanting, radiant with bliss, and an ocean of joy, You are ever-fresh, imperishable, and the sacred dweller of Kashi."
+              }
+            },
+                        {
+              "hi": ["हंस उबारन कारण, प्रगटे तनधारी, पारख रूप बिहारी अविचल अविकारी।", "गुरु जय जय सत्य कबीर..."],
+              "pb": ["ਹੰਸ ਉਬਾਰਨ ਕਾਰਣ, ਪ੍ਰਗਟੇ ਤਨਧਾਰੀ, ਪਾਰਖ ਰੂਪ ਬਿਹਾਰੀ ਅਵਿਚਲ ਅਵਿਕਾਰੀ।", "ਗੁਰੂ ਜਯ ਜਯ ਸਤ੍ਯ ਕਬੀਰ..."],
+              "en": ["Hans ubaaran kaaran, pragate tanadhaaree, paarakh roop bihaaree avichal avikaaree |", "Guru jay jay Satya Kabir..."],
+              "bhavarth": {
+                "hi": "हंस-आत्माओं का उद्धार करने के लिए आप दिव्य देह धारण कर प्रकट हुए; आप सत्य-असत्य की पारख कराने वाले, अटल और समस्त विकारों से परे विहार करने वाले हैं।",
+                "pb": "ਹੰਸ-ਆਤਮਾਵਾਂ ਦਾ ਉਧਾਰ ਕਰਨ ਲਈ ਤੁਸੀਂ ਸਰੂਪ ਧਾਰ ਕੇ ਪ੍ਰਗਟ ਹੋਏ; ਤੁਸੀਂ ਪਾਰਖ ਗਿਆਨ ਦੇਣ ਵਾਲੇ, ਅਟੱਲ ਅਤੇ ਵਿਕਾਰ-ਰਹਿਤ ਹੋ।",
+                "en": "To liberate pure seeker souls You manifested in form, imparting true discernment while remaining unshakable and beyond all change."
+              }
+            },
+            {
+              "hi": ["साहेब कबीर की आरती, अगणित अघहारी।", "धर्मदास बलिहारी, मुद मंगलकारी। गुरु जय जय सत्य कबीर..."],
+              "pb": ["ਸਾਹੇਬ ਕਬੀਰ ਕੀ ਆਰਤੀ, ਅਗਣਿਤ ਅਘਹਾਰੀ।", "ਧਰਮਦਾਸ ਬਲਿਹਾਰੀ, ਮੁਦ ਮੰਗਲਕਾਰੀ। ਗੁਰੂ ਜਯ ਜਯ ਸਤ੍ਯ ਕਬੀਰ..."],
+              "en": ["Saheb Kabir kee aaratee, aganit aghahaaree |", "Dharmadas balihaaree, mud mangalakaaree | Guru jay jay Satya Kabir..."],
+              "bhavarth": {
+                "hi": "सतगुरु कबीर साहेब की यह पावन आरती अनगिनत पापों को हरने वाली तथा आनंद और मंगल करने वाली है; धनी धर्मदास साहेब इस आरती पर बारंबार बलिहारी जाते हैं।",
+                "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਇਹ ਆਰਤੀ ਅਣਗਿਣਤ ਪਾਪਾਂ ਨੂੰ ਹਰਨ ਵਾਲੀ ਅਤੇ ਆਨੰਦ-ਮੰਗਲ ਕਰਨ ਵਾਲੀ ਹੈ; ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਇਸ ਉੱਤੋਂ ਬਲਿਹਾਰ ਜਾਂਦੇ ਹਨ।",
+                "en": "This sacred Aarti of Saheb Kabir dissolves countless sins and bestows joy and auspiciousness; Dhani Dharmadas offers himself in devotion upon it."
+              }
+            },
+            {
+              "hi": ["साहेब कबीर की आरती जो कोई गावै। भक्ति पदारथ पावै मुक्ति पदारथ पावै, भव में नही आवे। गुरु जय जय सत्य कबीर...", "जय जय सत्य कबीर, गुरु जय जय सत्य कबीर। अजर अमर हो साहेब, अजर अमर हो साहेब। चारों युग के पीर, गुरु जय जय सत्य कबीर। जय जय सत्य कबीर, गुरु जय जय सत्य कबीर।"],
+              "pb": ["ਸਾਹੇਬ ਕਬੀਰ ਕੀ ਆਰਤੀ ਜੋ ਕੋਈ ਗਾਵੈ। ਭਕ੍ਤਿ ਪਦਾਰਥ ਪਾਵੈ ਮੁਕ੍ਤਿ ਪਦਾਰਥ ਪਾਵੈ, ਭਵ ਮੇਂ ਨਹੀ ਆਵੇ। ਗੁਰੂ ਜਯ ਜਯ ਸਤ੍ਯ ਕਬੀਰ...", "ਜਯ ਜਯ ਸਤ੍ਯ ਕਬੀਰ, ਗੁਰੂ ਜਯ ਜਯ ਸਤ੍ਯ ਕਬੀਰ। ਅਜਰ ਅਮਰ ਹੋ ਸਾਹੇਬ, ਅਜਰ ਅਮਰ ਹੋ ਸਾਹੇਬ। ਚਾਰੋਂ ਯੁਗ ਕੇ ਪੀਰ, ਗੁਰੂ ਜਯ ਜਯ ਸਤ੍ਯ ਕਬੀਰ। ਜਯ ਜਯ ਸਤ੍ਯ ਕਬੀਰ, ਗੁਰੂ ਜਯ ਜਯ ਸਤ੍ਯ ਕਬੀਰ।"],
+              "en": ["Saheb Kabir kee aaratee jo koee gaavai | Bhakti padaarath paavai mukti padaarath paavai, bhav mein nahee aave | Guru jay jay Satya Kabir...", "Jay jay Satya Kabir, Guru jay jay Satya Kabir | Ajar amar ho Saheb, ajar amar ho Saheb | Chaaron yug ke peer, Guru jay jay Satya Kabir | Jay jay Satya Kabir, Guru jay jay Satya Kabir |"],
+              "bhavarth": {
+                "hi": "जो भी साधक प्रेमपूर्वक सतगुरु कबीर साहेब की इस आरती का गान करता है, वह भक्ति और मुक्ति दोनों पदार्थ प्राप्त करता है तथा फिर भवसागर में लौटकर नहीं आता।",
+                "pb": "ਜੋ ਵੀ ਸਾਧਕ ਪ੍ਰੇਮ ਨਾਲ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਇਹ ਆਰਤੀ ਗਾਉਂਦਾ ਹੈ, ਉਹ ਭਗਤੀ ਅਤੇ ਮੁਕਤੀ ਦੋਵੇਂ ਪਦਾਰਥ ਪਾਉਂਦਾ ਹੈ ਅਤੇ ਮੁੜ ਭਵਸਾਗਰ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ।",
+                "en": "Whoever sings this Aarti of Saheb Kabir with devotion attains both true devotion and liberation, never returning to the cycle of worldly rebirth."
+              }
+            }
+          ]
+        },
+                {
+          "id": "sandhya-17-2",
+          "order": 17,
+          "groupTitle": {
+            "hi": "आरती",
+            "pb": "ਆਰਤੀ",
+            "en": "Aarti"
+          },
+          "title": {
+            "hi": "आरती - २",
+            "pb": "ਆਰਤੀ - ੨",
+            "en": "Aarti - 2"
+          },
+          "stanzas": [
+            {
+              "hi": ["आरती हो साहेब आरती हो। आरती गरीब निवाज, साहेब आरती हो।", "आरती दीन दयाल, साहेब आरती हो।"],
+              "pb": ["ਆਰਤੀ ਹੋ ਸਾਹੇਬ ਆਰਤੀ ਹੋ। ਆਰਤੀ ਗਰੀਬ ਨਿਵਾਜ, ਸਾਹੇਬ ਆਰਤੀ ਹੋ।", "ਆਰਤੀ ਦੀਨ ਦਯਾਲ, ਸਾਹੇਬ ਆਰਤੀ ਹੋ।"],
+              "en": ["Aaratee ho Saheb aaratee ho | Aaratee gareeb nivaaj, Saheb aaratee ho |", "Aaratee deen dayaal, Saheb aaratee ho |"],
+              "bhavarth": {
+                "hi": "हे दीनों का उद्धार करने वाले गरीबनिवाज और दीनदयाल साहेब, आपकी पावन आरती हो—हम अत्यंत प्रेम और श्रद्धा से आपकी आरती उतारते हैं।",
+                "pb": "ਹੇ ਦੀਨਾਂ ਦੀ ਰੱਖਿਆ ਕਰਨ ਵਾਲੇ ਗਰੀਬਨਿਵਾਜ਼ ਅਤੇ ਦੀਨਦਇਆਲ ਸਾਹੇਬ, ਆਪ ਜੀ ਦੀ ਪਾਵਨ ਆਰਤੀ ਹੋਵੇ—ਅਸੀਂ ਪ੍ਰੇਮ ਨਾਲ ਤੁਹਾਡੀ ਆਰਤੀ ਉਤਾਰਦੇ ਹਾਂ।",
+                "en": "O Saheb, Protector of the meek and merciful Lord of the humble, we offer our loving Aarti unto You."
+              }
+            },
+            {
+              "hi": ["ज्ञान आधार विवेक की बाती, सुरति जोत जहं जाग। साहेब आरती हो...", "आरती करूँ सतगुरु साहेब की गुरु साहेब की, जहाँ सब सन्त समाज। साहेब आरती हो..."],
+              "pb": ["ਗ੍ਯਾਨ ਆਧਾਰ ਵਿਵੇਕ ਕੀ ਬਾਤੀ, ਸੁਰਤਿ ਜੋਤ ਜਹੰ ਜਾਗ। ਸਾਹੇਬ ਆਰਤੀ ਹੋ...", "ਆਰਤੀ ਕਰੂੰ ਸਤਗੁਰੂ ਸਾਹੇਬ ਕੀ ਗੁਰੂ ਸਾਹੇਬ ਕੀ, ਜਹਾਂ ਸਬ ਸਨ੍ਤ ਸਮਾਜ। ਸਾਹੇਬ ਆਰਤੀ ਹੋ..."],
+              "en": ["Gyaan aadhaar vivek kee baatee, surati jot jahan jaag | Saheb aaratee ho...", "Aaratee karoon Satguru Saheb kee Guru Saheb kee, jahaan sab sant samaaj | Saheb aaratee ho..."],
+              "bhavarth": {
+                "hi": "जहाँ आत्म-ज्ञान का आधार हो, विवेक की बाती हो और अंतर में सुरति की ज्योति जागृत हो रही हो, तथा जहाँ समस्त संत समाज एकत्र हो—वहाँ मैं सतगुरु साहेब की आरती करता हूँ।",
+                "pb": "ਜਿੱਥੇ ਗਿਆਨ ਦਾ ਆਧਾਰ ਹੋਵੇ, ਵਿਵੇਕ ਦੀ ਬੱਤੀ ਹੋਵੇ ਅਤੇ ਅੰਦਰ ਸੁਰਤ ਦੀ ਜੋਤ ਜਗ ਰਹੀ ਹੋਵੇ, ਅਤੇ ਜਿੱਥੇ ਸਾਰਾ ਸੰਤ ਸਮਾਜ ਜੁੜਿਆ ਹੋਵੇ—ਉੱਥੇ ਮੈਂ ਸਤਗੁਰੂ ਸਾਹੇਬ ਦੀ ਆਰਤੀ ਕਰਦਾ ਹਾਂ।",
+                "en": "Resting upon wisdom with the wick of discernment and the awakened light of awareness, amidst the assembly of saints, I perform Aarti to Satguru Saheb."
+              }
+            },
+            {
+              "hi": ["दरस परस मन बहुत आनंद भयो गुरु चरण शरण भयो, छुट्टी गयो यम को जाल। साहेब आरती हो...", "साहेब कबीर संतन की कृपा से, भयो है परम परकाश। साहेब आरती हो..."],
+              "pb": ["ਦਰਸ ਪਰਸ ਮਨ ਬਹੁਤ ਆਨੰਦ ਭਯੋ ਗੁਰੂ ਚਰਣ ਸ਼ਰਣ ਭਯੋ, ਛੁੱਟੀ ਗਯੋ ਯਮ ਕੋ ਜਾਲ। ਸਾਹੇਬ ਆਰਤੀ ਹੋ...", "ਸਾਹੇਬ ਕਬੀਰ ਸਨ੍ਤਨ ਕੀ ਕ੍ਰਿਪਾ ਸੇ, ਭਯੋ ਹੈ ਪਰਮ ਪਰਕਾਸ਼। ਸਾਹੇਬ ਆਰਤੀ ਹੋ..."],
+              "en": ["Daras paras man bahut aanand bhayo Guru charan sharan bhayo, chhuttee gayo yam ko jaal | Saheb aaratee ho...", "Saheb Kabir santan kee kripaa se, bhayo hai param parkaash | Saheb aaratee ho..."],
+              "bhavarth": {
+                "hi": "सतगुरु के दर्शन-स्पर्श और चरण-शरण में आने से मन परम आनंदित हो गया और यम का जाल छूट गया; सतगुरु कबीर साहेब और संतों की कृपा से हृदय में परम ज्ञान का प्रकाश हो गया है।",
+                "pb": "ਸਤਗੁਰੂ ਦੇ ਦਰਸ਼ਨ ਅਤੇ ਚਰਨ-ਸ਼ਰਨ ਮਿਲਣ ਨਾਲ ਮਨ ਬਹੁਤ ਆਨੰਦਿਤ ਹੋ ਗਿਆ ਅਤੇ ਜਮ ਦਾ ਜਾਲ ਕੱਟ ਗਿਆ; ਸਾਹੇਬ ਕਬੀਰ ਅਤੇ ਸੰਤਾਂ ਦੀ ਕਿਰਪਾ ਨਾਲ ਪਰਮ ਪ੍ਰਕਾਸ਼ ਹੋਇਆ ਹੈ।",
+                "en": "Beholding the Guru and taking refuge at His feet fills the heart with bliss and breaks death's snare; by the grace of Saheb Kabir and the saints, supreme light has dawned."
+              }
+            },
+                        {
+              "hi": ["सत्य कबीर की आरती जो कोई नर गावै। भक्ति पदारथ पावै मुक्ति पदारथ पावै, भव में नही आवे।।", "आरती हो साहेब आरती हो। आरती गरीब निवाज, साहेब आरती हो। आरती दीन दयाल, साहेब आरती हो।"],
+              "pb": ["ਸਤ੍ਯ ਕਬੀਰ ਕੀ ਆਰਤੀ ਜੋ ਕੋਈ ਨਰ ਗਾਵੈ। ਭਕ੍ਤਿ ਪਦਾਰਥ ਪਾਵੈ ਮੁਕ੍ਤਿ ਪਦਾਰਥ ਪਾਵੈ, ਭਵ ਮੇਂ ਨਹੀ ਆਵੇ।।", "ਆਰਤੀ ਹੋ ਸਾਹੇਬ ਆਰਤੀ ਹੋ। ਆਰਤੀ ਗਰੀਬ ਨਿਵਾਜ, ਸਾਹੇਬ ਆਰਤੀ ਹੋ। ਆਰਤੀ ਦੀਨ ਦਯਾਲ, ਸਾਹੇਬ ਆਰਤੀ ਹੋ।"],
+              "en": ["Satya Kabir kee aaratee jo koee nar gaavai | Bhakti padaarath paavai mukti padaarath paavai, bhav mein nahee aave ||", "Aaratee ho Saheb aaratee ho | Aaratee gareeb nivaaj, Saheb aaratee ho | Aaratee deen dayaal, Saheb aaratee ho |"],
+              "bhavarth": {
+                "hi": "जो भी साधक प्रेमपूर्वक सतगुरु कबीर साहेब की यह आरती गाता है, वह भक्ति और मुक्ति दोनों पदार्थ पाता है और फिर भवसागर में नहीं आता—हे दीनदयाल गरीबनिवाज साहेब, आपकी जय हो।",
+                "pb": "ਜੋ ਵੀ ਸਾਧਕ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਇਹ ਆਰਤੀ ਗਾਉਂਦਾ ਹੈ, ਉਹ ਭਗਤੀ ਅਤੇ ਮੁਕਤੀ ਦੋਵੇਂ ਪਦਾਰਥ ਪਾਉਂਦਾ ਹੈ ਅਤੇ ਮੁੜ ਭਵਸਾਗਰ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ।",
+                "en": "Whoever sings this Aarti of Satya Kabir attains both devotion and liberation, never returning to worldly rebirth—glory to You, O merciful Saheb."
+              }
+            }
+          ]
+                },
+                {
+          "id": "sandhya-17-3",
+          "order": 17,
+          "groupTitle": {
+            "hi": "आरती",
+            "pb": "ਆਰਤੀ",
+            "en": "Aarti"
+          },
+          "title": {
+            "hi": "आरती - ३",
+            "pb": "ਆਰਤੀ - ੩",
+            "en": "Aarti - 3"
+          },
+          "stanzas": [
+            {
+              "hi": ["जय जय श्री गुरुदेव, जय जय श्री गुरुदेव।। पारख रूप कृपालम्, मुदमय त्रियकालम्।", "मानस साधु मरालं नाशक भव जालम्॥ जय जय श्री गुरुदेव..."],
+              "pb": ["ਜਯ ਜਯ ਸ਼੍ਰੀ ਗੁਰੂਦੇਵ, ਜਯ ਜਯ ਸ਼੍ਰੀ ਗੁਰੂਦੇਵ।। ਪਾਰਖ ਰੂਪ ਕ੍ਰਿਪਾਲਮ੍, ਮੁਦਮਯ ਤ੍ਰਿਯਕਾਲਮ੍।", "ਮਾਨਸ ਸਾਧੁ ਮਰਾਲੰ ਨਾਸ਼ਕ ਭਵ ਜਾਲਮ੍॥ ਜਯ ਜਯ ਸ਼੍ਰੀ ਗੁਰੂਦੇਵ..."],
+              "en": ["Jay jay Shri Gurudev, jay jay Shri Gurudev || Paarakh roop kripaalam, mudamay triyakaalam |", "Maanas saadhu maraalam naashak bhav jaalam || Jay jay Shri Gurudev..."],
+              "bhavarth": {
+                "hi": "श्री गुरुदेव जी की सदा जय-जयकार हो! आप सत्य-असत्य की पारख कराने वाले, कृपालु, तीनों कालों में आनंदमय, मानसरोवर के हंस रूप संतों के आश्रय तथा भवजाल का नाश करने वाले हैं।",
+                "pb": "ਸ਼੍ਰੀ ਗੁਰੂਦੇਵ ਜੀ ਦੀ ਸਦਾ ਜੈ-ਜੈਕਾਰ ਹੋਵੇ! ਤੁਸੀਂ ਪਾਰਖ ਸਰੂਪ, ਕਿਰਪਾਲੂ, ਤਿੰਨਾਂ ਕਾਲਾਂ ਵਿੱਚ ਆਨੰਦਮਈ ਅਤੇ ਭਵ-ਜਾਲ ਨਾਸ਼ ਕਰਨ ਵਾਲੇ ਹੋ।",
+                "en": "Glory to Shri Gurudev! Embodiment of discernment and grace, ever blissful across all three ages, refuge of saintly swans and destroyer of worldly bondage."
+              }
+            },
+            {
+              "hi": ["कुन्द इन्दु वर सुन्दर सन्तन हितकारी।", "शान्ताकार शरीरं, श्वेताम्बर धारी॥ जय जय श्री गुरुदेव..."],
+              "pb": ["ਕੁੰਦ ਇੰਦੁ ਵਰ ਸੁੰਦਰ ਸਨ੍ਤਨ ਹਿਤਕਾਰੀ।", "ਸ਼ਾਂਤਾਕਾਰ ਸ਼ਰੀਰੰ, ਸ਼੍ਵੇਤਾਂਬਰ ਧਾਰੀ॥ ਜਯ ਜਯ ਸ਼੍ਰੀ ਗੁਰੂਦੇਵ..."],
+              "en": ["Kund indu var sundar santan hitakaaree |", "Shaantaakaar shareeram, shvetaambar dhaaree || Jay jay Shri Gurudev..."],
+              "bhavarth": {
+                "hi": "आप कुंद पुष्प और चंद्रमा के समान परम सुंदर, संतों के हितकारी, अत्यंत शांत स्वरूप वाले तथा निर्मल श्वेत वस्त्र धारण करने वाले सतगुरु हैं।",
+                "pb": "ਤੁਸੀਂ ਕੁੰਦ ਫੁੱਲ ਅਤੇ ਚੰਦਰਮਾ ਵਾਂਗ ਸੁੰਦਰ, ਸੰਤਾਂ ਦੇ ਹਿਤਕਾਰੀ, ਸ਼ਾਂਤ ਸਰੂਪ ਅਤੇ ਨਿਰਮਲ ਚਿੱਟੇ ਬਸਤਰ ਧਾਰਨ ਕਰਨ ਵਾਲੇ ਸਤਗੁਰੂ ਹੋ।",
+                "en": "Radiant like jasmine and the full moon, benefactor of saints, serene in form and clad in pure white robes, glory to You, O Gurudev."
+              }
+            },
+            {
+              "hi": ["श्वेत मुकुट चक्रांकित, मस्तक पर सोहे।", "सुभ्र तिलक युत भृकुटि, लखि मुनिमन मोहे॥ जय जय श्री गुरुदेव..."],
+              "pb": ["ਸ਼੍ਵੇਤ ਮੁਕੁਟ ਚਕ੍ਰਾਂਕਿਤ, ਮਸਤਕ ਪਰ ਸੋਹੇ।", "ਸੁਭ੍ਰ ਤਿਲਕ ਯੁਤ ਭ੍ਰਿਕੁਟਿ, ਲਖਿ ਮੁਨਿਮਨ ਮੋਹੇ॥ ਜਯ ਜਯ ਸ਼੍ਰੀ ਗੁਰੂਦੇਵ..."],
+              "en": ["Shvet mukut chakraankit, mastak par sohe |", "Subhra tilak yut bhrikuti, lakhi muniman mohe || Jay jay Shri Gurudev..."],
+              "bhavarth": {
+                "hi": "आपके मस्तक पर दिव्य चिह्नों से सुशोभित श्वेत मुकुट शोभा पा रहा है और भृकुटि के मध्य शुभ्र तिलक की छवि देखकर बड़े-बड़े मुनियों का मन भी मोहित हो जाता है।",
+                "pb": "ਆਪ ਜੀ ਦੇ ਮਸਤਕ ਉੱਤੇ ਚਿੱਟਾ ਮੁਕੁਟ ਸ਼ੋਭ ਰਿਹਾ ਹੈ ਅਤੇ ਮੱਥੇ ਉੱਤੇ ਪਵਿੱਤਰ ਤਿਲਕ ਦੀ ਸੁੰਦਰਤਾ ਦੇਖ ਕੇ ਮੁਨੀਆਂ ਦਾ ਮਨ ਵੀ ਮੋਹਿਆ ਜਾਂਦਾ ਹੈ।",
+                "en": "Upon Your brow shines a pure white crown, and the radiant tilak between Your brows enchants the hearts of even the greatest sages."
+              }
+            },
+            {
+              "hi": ["हीरामणि मुक्तादिक, भूषित उरुदेशम।", "पद्मासन् सिंहासन, स्थित मंगलभेषम्॥ जय जय श्री गुरुदेव..."],
+              "pb": ["ਹੀਰਾਮਣਿ ਮੁਕ੍ਤਾਦਿਕ, ਭੂਸ਼ਿਤ ਉਰੁਦੇਸ਼ਮ।", "ਪਦ੍ਮਾਸਨ ਸਿੰਘਾਸਨ, ਸ੍ਥਿਤ ਮੰਗਲਭੇਸ਼ਮ੍॥ ਜਯ ਜਯ ਸ਼੍ਰੀ ਗੁਰੂਦੇਵ..."],
+              "en": ["Heeraamani muktaadik, bhooshit urudesham |", "Padmaasan sinhaasan, sthit mangalabhesham || Jay jay Shri Gurudev..."],
+              "bhavarth": {
+                "hi": "आपके वक्षस्थल पर हीरा-मणि और मोतियों की दिव्य आभा सुशोभित है तथा आप कमल के सिंहासन पर पद्मासन में विराजमान होकर परम मंगलमय रूप धारण किए हुए हैं।",
+                "pb": "ਆਪ ਜੀ ਦੇ ਹਿਰਦੇ ਉੱਤੇ ਹੀਰੇ-ਮੋਤੀਆਂ ਦੀ ਦਿਵਯ ਆਭਾ ਸੁਸ਼ੋਭਿਤ ਹੈ ਅਤੇ ਤੁਸੀਂ ਕਮਲ-ਸਿੰਘਾਸਨ ਉੱਤੇ ਪਦਮਾਸਣ ਵਿੱਚ ਬਿਰਾਜਮਾਨ ਮੰਗਲਮਈ ਸਰੂਪ ਹੋ।",
+                "en": "Adorned with the brilliance of diamonds and pearls, seated in lotus posture upon the sacred throne, Your auspicious presence radiates peace."
+              }
+            },
+                        {
+              "hi": ["तरुण अरुण कंजांघ्रि, जन मन वशकारी।", "तम अज्ञान प्रहारी, नखद्युति अति भारी॥ जय जय श्री गुरुदेव..."],
+              "pb": ["ਤਰੁਣ ਅਰੁਣ ਕੰਜਾਂਘ੍ਰਿ, ਜਨ ਮਨ ਵਸ਼ਕਾਰੀ।", "ਤਮ ਅਗ੍ਯਾਨ ਪ੍ਰਹਾਰੀ, ਨਖਦ੍ਯੁਤਿ ਅਤਿ ਭਾਰੀ॥ ਜਯ ਜਯ ਸ਼੍ਰੀ ਗੁਰੂਦੇਵ..."],
+              "en": ["Tarun arun kanjaanghri, jan man vashakaaree |", "Tam agyaan prahaaree, nakhadyuti ati bhaaree || Jay jay Shri Gurudev..."],
+              "bhavarth": {
+                "hi": "प्रातःकालीन लाल कमल के समान आपके चरण-कमल भक्तों के मन को वश में करने वाले हैं और आपके चरण-नखों की दिव्य ज्योति अज्ञान के घोर अंधकार को नष्ट कर देती है।",
+                "pb": "ਸਵੇਰ ਦੇ ਲਾਲ ਕਮਲ ਵਰਗੇ ਆਪ ਜੀ ਦੇ ਚਰਨ-ਕਮਲ ਭਗਤਾਂ ਦੇ ਮਨ ਨੂੰ ਵੱਸ ਕਰਨ ਵਾਲੇ ਹਨ ਅਤੇ ਅਗਿਆਨ ਦੇ ਹਨੇਰੇ ਨੂੰ ਮਿਟਾਉਂਦੇ ਹਨ।",
+                "en": "Your lotus feet, radiant like the dawn lotus, captivate the hearts of devotees, while their luminous splendor dispels the deepest darkness of ignorance."
+              }
+            },
+            {
+              "hi": ["सत्य कबीर की आरती, जो कोई नर गावै।", "भक्ति पदारथ पावै, मुक्ति पदारथ पावै, भव में नही आवे॥ जय जय श्री गुरुदेव..."],
+              "pb": ["ਸਤ੍ਯ ਕਬੀਰ ਕੀ ਆਰਤੀ, ਜੋ ਕੋਈ ਨਰ ਗਾਵੈ।", "ਭਕ੍ਤਿ ਪਦਾਰਥ ਪਾਵੈ, ਮੁਕ੍ਤਿ ਪਦਾਰਥ ਪਾਵੈ, ਭਵ ਮੇਂ ਨਹੀ ਆਵੇ॥ ਜਯ ਜਯ ਸ਼੍ਰੀ ਗੁਰੂਦੇਵ..."],
+              "en": ["Satya Kabir kee aaratee, jo koee nar gaavai |", "Bhakti padaarath paavai, mukti padaarath paavai, bhav mein nahee aave || Jay jay Shri Gurudev..."],
+              "bhavarth": {
+                "hi": "जो भी साधक सतगुरु कबीर साहेब की इस पावन आरती का गान करता है, वह भक्ति और मुक्ति दोनों पदार्थ प्राप्त करता है और पुनः भवसागर में जन्म नहीं लेता।",
+                "pb": "ਜੋ ਵੀ ਸਾਧਕ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਇਹ ਆਰਤੀ ਗਾਉਂਦਾ ਹੈ, ਉਹ ਭਗਤੀ ਅਤੇ ਮੁਕਤੀ ਦੋਵੇਂ ਪਦਾਰਥ ਪਾਉਂਦਾ ਹੈ ਅਤੇ ਮੁੜ ਭਵਸਾਗਰ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ।",
+                "en": "Whoever sings this sacred Aarti of Satya Kabir attains both devotion and liberation, never returning to worldly existence."
+              }
+            },
+            {
+              "hi": ["जय जय श्री गुरुदेव, जय जय श्री गुरुदेव।। पारख रूप कृपालम्, मुदमय त्रियकालम्।", "मानस साधु मरालं नाशक भव जालम्॥ जय जय श्री गुरुदेव…"],
+              "pb": ["ਜਯ ਜਯ ਸ਼੍ਰੀ ਗੁਰੂਦੇਵ, ਜਯ ਜਯ ਸ਼੍ਰੀ ਗੁਰੂਦੇਵ।। ਪਾਰਖ ਰੂਪ ਕ੍ਰਿਪਾਲਮ੍, ਮੁਦਮਯ ਤ੍ਰਿਯਕਾਲਮ੍।", "ਮਾਨਸ ਸਾਧੁ ਮਰਾਲੰ ਨਾਸ਼ਕ ਭਵ ਜਾਲਮ੍॥ ਜਯ ਜਯ ਸ਼੍ਰੀ ਗੁਰੂਦੇਵ…"],
+              "en": ["Jay jay Shri Gurudev, jay jay Shri Gurudev || Paarakh roop kripaalam, mudamay triyakaalam |", "Maanas saadhu maraalam naashak bhav jaalam || Jay jay Shri Gurudev..."],
+              "bhavarth": {
+                "hi": "पारख रूप कृपालु, तीनों कालों में आनंदमय, हंस-संतों के आश्रय तथा भवजाल का नाश करने वाले श्री गुरुदेव जी की सदा जय-जयकार हो।",
+                "pb": "ਪਾਰਖ ਰੂਪ ਕਿਰਪਾਲੂ, ਤਿੰਨਾਂ ਕਾਲਾਂ ਵਿੱਚ ਆਨੰਦਮਈ ਅਤੇ ਭਵ-ਜਾਲ ਨਾਸ਼ ਕਰਨ ਵਾਲੇ ਸ਼੍ਰੀ ਗੁਰੂਦੇਵ ਜੀ ਦੀ ਸਦਾ ਜੈ-ਜੈਕਾਰ ਹੋਵੇ।",
+                "en": "Victory and glory evermore to Shri Gurudev, embodiment of discernment and mercy, blissful across all time and destroyer of worldly bondage."
+              }
+            }
+          ]
+        },
+                {
+          "id": "sandhya-17-4",
+          "order": 17,
+          "groupTitle": {
+            "hi": "आरती",
+            "pb": "ਆਰਤੀ",
+            "en": "Aarti"
+          },
+          "title": {
+            "hi": "आरती - ४",
+            "pb": "ਆਰਤੀ - ੪",
+            "en": "Aarti - 4"
+          },
+          "stanzas": [
+            {
+              "hi": ["आरति सत्यनाम की कीजै ।", "जीवन जनम सुफल कर लीजै ॥"],
+              "pb": ["ਆਰਤਿ ਸਤ੍ਯਨਾਮ ਕੀ ਕੀਜੈ ।", "ਜੀਵਨ ਜਨਮ ਸੁਫਲ ਕਰ ਲੀਜੈ ॥"],
+              "en": ["Aarati Satyanaam kee keejai |", "Jeevan janam suphal kar leejai ||"],
+              "bhavarth": {
+                "hi": "हे साधक, अविनाशी सत्यनाम की आरती (सुमिरन और ध्यान) करो, और इस दुर्लभ मनुष्य जीवन को सफल बना लो।",
+                "pb": "ਹੇ ਸਾਧਕ, ਅਵਿਨਾਸ਼ੀ ਸਤਯਨਾਮ ਦੀ ਆਰਤੀ (ਸਿਮਰਨ ਤੇ ਧਿਆਨ) ਕਰੋ ਅਤੇ ਆਪਣਾ ਮਨੁੱਖਾ ਜਨਮ ਸਫਲ ਬਣਾ ਲਓ।",
+                "en": "Perform the inner Aarti of eternal Satyanaam and make this precious human birth truly fruitful."
+              }
+            },
+            {
+              "hi": ["अग्र की थार अनुपम बाती ।", "ज्योति प्रकाश करे दिन राती ॥ आरति सत्यनाम की कीजै…"],
+              "pb": ["ਅਗ੍ਰ ਕੀ ਥਾਰ ਅਨੁਪਮ ਬਾਤੀ ।", "ਜ੍ਯੋਤਿ ਪ੍ਰਕਾਸ਼ ਕਰੇ ਦਿਨ ਰਾਤੀ ॥ ਆਰਤਿ ਸਤ੍ਯਨਾਮ ਕੀ ਕੀਜੈ…"],
+              "en": ["Agra kee thaar anupam baatee |", "Jyoti parkaash kare din raatee || Aarati Satyanaam kee keejai..."],
+              "bhavarth": {
+                "hi": "अंतर के गगन-थाल में सुरति की अनुपम बाती जल रही है, जिसकी दिव्य ज्योति दिन-रात अखंड प्रकाश करती रहती है।",
+                "pb": "ਅੰਦਰ ਗਗਨ-ਥਾਲ ਵਿੱਚ ਸੁਰਤ ਦੀ ਅਨੂਪਮ ਬੱਤੀ ਜਗ ਰਹੀ ਹੈ, ਜਿਸ ਦੀ ਦਿਵਯ ਜੋਤ ਦਿਨ-ਰਾਤ ਪ੍ਰਕਾਸ਼ ਕਰਦੀ ਹੈ।",
+                "en": "Within the inner firmament burns the matchless wick of awareness, radiating divine light day and night."
+              }
+            },
+            {
+              "hi": ["मुरली ध्वनि अनूपम बाजे ।", "शब्द अनहद धनु तहँ गाजे ॥ आरति सत्यनाम की कीजै…"],
+              "pb": ["ਮੁਰਲੀ ਧ੍ਵਨਿ ਅਨੂਪਮ ਬਾਜੇ ।", "ਸ਼ਬਦ ਅਨਹਦ ਧਨੁ ਤਹੰ ਗਾਜੇ ॥ ਆਰਤਿ ਸਤ੍ਯਨਾਮ ਕੀ ਕੀਜੈ…"],
+              "en": ["Muralee dhvani anoopam baaje |", "Shabad anahad dhanu tahan gaaje || Aarati Satyanaam kee keejai..."],
+              "bhavarth": {
+                "hi": "उस अंतरधाम में अलौकिक मुरली की मधुर ध्वनि बज रही है और अनहद शब्द की अखंड गर्जना हो रही है।",
+                "pb": "ਉਸ ਅੰਤਰਧਾਮ ਵਿੱਚ ਅਲੌਕਿਕ ਮੁਰਲੀ ਦੀ ਮਿੱਠੀ ਧੁਨ ਵੱਜ ਰਹੀ ਹੈ ਅਤੇ ਅਨਹਦ ਸ਼ਬਦ ਦੀ ਗੂੰਜ ਹੋ ਰਹੀ ਹੈ।",
+                "en": "In that inner sanctuary resounds the wondrous melody of the spiritual flute and the thunder of the unstruck Word."
+              }
+            },
+            {
+              "hi": ["त्रिकुटी संगम झलके हीरा ।", "चरण कमल चित राखु शरीरा ।। आरति सत्यनाम की कीजै…"],
+              "pb": ["ਤ੍ਰਿਕੁਟੀ ਸੰਗਮ ਝਲਕੇ ਹੀਰਾ ।", "ਚਰਣ ਕਮਲ ਚਿਤ ਰਾਖੁ ਸ਼ਰੀਰਾ ।। ਆਰਤਿ ਸਤ੍ਯਨਾਮ ਕੀ ਕੀਜੈ…"],
+              "en": ["Trikutee sangam jhalake heeraa |", "Charan kamal chit raakhu shareeraa || Aarati Satyanaam kee keejai..."],
+              "bhavarth": {
+                "hi": "त्रिकुटी के संगम स्थल पर ज्ञान रूपी हीरा झिलमिला रहा है—हे जीव, इस शरीर में रहते हुए सतगुरु के चरण-कमलों में अपना चित्त स्थिर रखो।",
+                "pb": "ਤ੍ਰਿਕੁਟੀ ਦੇ ਸੰਗਮ ਉੱਤੇ ਗਿਆਨ ਰੂਪੀ ਹੀਰਾ ਝਲਕ ਰਿਹਾ ਹੈ—ਸਤਗੁਰੂ ਦੇ ਚਰਨ-ਕਮਲਾਂ ਵਿੱਚ ਆਪਣਾ ਚਿੱਤ ਟਿਕਾ ਕੇ ਰੱਖੋ।",
+                "en": "At the confluence of Trikuti shines the diamond of wisdom—keep your consciousness anchored at the Satguru's lotus feet."
+              }
+            },
+                        {
+              "hi": ["सतसुकृति आरति चित दीजे ।", "तन मन धनहि निछावरि कीजै ॥ आरति सत्यनाम की कीजै…"],
+              "pb": ["ਸਤਸੁਕ੍ਰਿਤਿ ਆਰਤਿ ਚਿਤ ਦੀਜੈ ।", "ਤਨ ਮਨ ਧਨਹਿ ਨਿਛਾਵਰਿ ਕੀਜੈ ॥ ਆਰਤਿ ਸਤ੍ਯਨਾਮ ਕੀ ਕੀਜੈ…"],
+              "en": ["Satasukriti aarati chit deejai |", "Tan man dhanahi nichhaavari keejai || Aarati Satyanaam kee keejai..."],
+              "bhavarth": {
+                "hi": "सत्यसुकृत की इस दिव्य आरती में अपना चित्त लगाओ और सतगुरु के चरणों पर तन, मन व धन सब कुछ न्योछावर कर दो।",
+                "pb": "ਸਤਸੁਕ੍ਰਿਤ ਦੀ ਇਸ ਦਿਵਯ ਆਰਤੀ ਵਿੱਚ ਚਿੱਤ ਲਗਾਓ ਅਤੇ ਸਤਗੁਰੂ ਉੱਤੋਂ ਤਨ, ਮਨ ਤੇ ਧਨ ਸਭ ਨਿਛਾਵਰ ਕਰ ਦਿਓ।",
+                "en": "Fix your heart upon this sacred Aarti of Satya Sukrit and dedicate body, mind, and wealth in devotion."
+              }
+            },
+            {
+              "hi": ["सत्य कबीर की आरती, जो कोई नर गावे।", "भक्ति पदार्थ पावे, मुक्ति पदार्थ पावे, भव में नहीं आवे।।"],
+              "pb": ["ਸਤ੍ਯ ਕਬੀਰ ਕੀ ਆਰਤੀ, ਜੋ ਕੋਈ ਨਰ ਗਾਵੇ।", "ਭਕ੍ਤਿ ਪਦਾਰਥ ਪਾਵੇ, ਮੁਕ੍ਤਿ ਪਦਾਰਥ ਪਾਵੇ, ਭਵ ਮੇਂ ਨਹੀਂ ਆਵੇ।।"],
+              "en": ["Satya Kabir kee aaratee, jo koee nar gaave |", "Bhakti padaarath paave, mukti padaarath paavai, bhav mein naheen aave ||"],
+              "bhavarth": {
+                "hi": "जो भी साधक सत्य कबीर साहेब की इस आरती का गान करता है, वह भक्ति और मुक्ति दोनों पदार्थ प्राप्त करता है तथा फिर भवसागर में नहीं लौटता।",
+                "pb": "ਜੋ ਵੀ ਸਾਧਕ ਸਤਯ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਇਹ ਆਰਤੀ ਗਾਉਂਦਾ ਹੈ, ਉਹ ਭਗਤੀ ਅਤੇ ਮੁਕਤੀ ਦੋਵੇਂ ਪਦਾਰਥ ਪਾਉਂਦਾ ਹੈ ਅਤੇ ਮੁੜ ਭਵਸਾਗਰ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ।",
+                "en": "Whoever sings this Aarti of Satya Kabir attains both devotion and liberation, never returning to worldly rebirth."
+              }
+            },
+            {
+              "hi": ["आरति सत्यनाम की कीजै ।", "जीवन जनम सुफल कर लीजै ।।"],
+              "pb": ["ਆਰਤਿ ਸਤ੍ਯਨਾਮ ਕੀ ਕੀਜੈ ।", "ਜੀਵਨ ਜਨਮ ਸੁਫਲ ਕਰ ਲੀਜੈ ।।"],
+              "en": ["Aarati Satyanaam kee keejai |", "Jeevan janam suphal kar leejai ||"],
+              "bhavarth": {
+                "hi": "अतः निरंतर अविनाशी सत्यनाम की आरती और सुमिरन करके अपने इस मानव जन्म को सफल बना लीजिए।",
+                "pb": "ਇਸ ਲਈ ਨਿਰੰਤਰ ਅਵਿਨਾਸ਼ੀ ਸਤਯਨਾਮ ਦੀ ਆਰਤੀ ਕਰਕੇ ਆਪਣੇ ਇਸ ਮਨੁੱਖਾ ਜਨਮ ਨੂੰ ਸਫਲ ਬਣਾ ਲਓ।",
+                "en": "Therefore, continually perform the Aarti of Satyanaam and make this human birth completely fulfilled."
+              }
+            }
+          ]
+        }
+
+        
+
+              
+
+        
+
+            
+        
         
 
         
