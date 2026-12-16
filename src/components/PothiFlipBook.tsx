@@ -38,6 +38,22 @@ import { devanagariToGurmukhi, devanagariToRoman } from '../utils/textSanitizer'
 // Handle both ESM default and CommonJS export formats safely
 const FlipBookComponent: any = (HTMLFlipBook as any)?.default || HTMLFlipBook;
 
+export interface PothiStanzaBlock {
+  id: string | number;
+  verseType?: string;
+  originalLines: {
+    hi: string[];
+    pb?: string[];
+    en?: string[];
+  };
+  shabdarth?: Array<{ word: string; meaning: string }>;
+  bhavarth?: {
+    hi: string;
+    pb?: string;
+    en?: string;
+  };
+}
+
 export interface PothiPageData {
   id: string | number;
   angNumber: number;
@@ -51,6 +67,12 @@ export interface PothiPageData {
   };
   shabdarth?: Array<{ word: string; meaning: string }>;
   bhavarth?: {
+    hi: string;
+    pb?: string;
+    en?: string;
+  };
+  stanzas?: PothiStanzaBlock[];
+  sharedBottomBhavarth?: {
     hi: string;
     pb?: string;
     en?: string;
@@ -76,6 +98,8 @@ interface PothiFlipBookProps {
   onBoundaryNext?: () => void;
   hasPrevBoundary?: boolean;
   hasNextBoundary?: boolean;
+  showBhavarth?: boolean;
+  onToggleBhavarth?: () => void;
 }
 
 // Error boundary to gracefully catch any third-party canvas or DOM flip crashes
@@ -115,6 +139,8 @@ export const PothiAngPage = forwardRef<HTMLDivElement, {
   isCopied: boolean;
   onBookmark: (id: string | number) => void;
   isBookmarked: boolean;
+  controlledShowMeaning?: boolean;
+  onToggleControlledMeaning?: () => void;
 }>(({
   pageData,
   pageNumber,
@@ -127,9 +153,19 @@ export const PothiAngPage = forwardRef<HTMLDivElement, {
   onCopy,
   isCopied,
   onBookmark,
-  isBookmarked
+  isBookmarked,
+  controlledShowMeaning,
+  onToggleControlledMeaning
 }, ref) => {
-  const [showMeaning, setShowMeaning] = useState<boolean>(true);
+  const [localShowMeaning, setLocalShowMeaning] = useState<boolean>(true);
+  const showMeaning = controlledShowMeaning !== undefined ? controlledShowMeaning : localShowMeaning;
+  const toggleMeaning = () => {
+    if (onToggleControlledMeaning) {
+      onToggleControlledMeaning();
+    } else {
+      setLocalShowMeaning((prev) => !prev);
+    }
+  };
 
   // Styling based on theme
   const getThemeStyles = () => {
@@ -223,32 +259,53 @@ export const PothiAngPage = forwardRef<HTMLDivElement, {
 
   const fCls = getFontSizeClass();
 
-  // Extract lines for current language (with automatic Roman transliteration fallback for English)
-  const hiLines = pageData.originalLines.hi || [];
-  const rawEnLines = pageData.originalLines.en || [];
-  const hasCleanRomanEn =
-    rawEnLines.length > 0 &&
-    rawEnLines.some((l) => Boolean(l?.trim()) && !/[\u0900-\u097F\u0A00-\u0A7F]/.test(l));
-  const resolvedEnLines = hasCleanRomanEn
-    ? rawEnLines
-    : hiLines.map((l) => (/[\u0900-\u097F]/.test(l) ? devanagariToRoman(l) : l));
+  const resolveLinesForStanza = (orig: { hi: string[]; pb?: string[]; en?: string[] }) => {
+    const hiLines = orig.hi || [];
+    const rawEnLines = orig.en || [];
+    const hasCleanRomanEn =
+      rawEnLines.length > 0 &&
+      rawEnLines.some((l) => Boolean(l?.trim()) && !/[\u0900-\u097F\u0A00-\u0A7F]/.test(l));
+    const resolvedEnLines = hasCleanRomanEn
+      ? rawEnLines
+      : hiLines.map((l) => (/[\u0900-\u097F]/.test(l) ? devanagariToRoman(l) : l));
 
-  const linesToRender =
-    language === 'en'
-      ? (resolvedEnLines.length > 0 ? resolvedEnLines : hiLines)
-      : language === 'pb'
-      ? (pageData.originalLines.pb && pageData.originalLines.pb.length > 0
-          ? pageData.originalLines.pb
-          : hiLines.map((l) => devanagariToGurmukhi(l)))
-      : hiLines;
+    const primaryLines =
+      language === 'en'
+        ? (resolvedEnLines.length > 0 ? resolvedEnLines : hiLines)
+        : language === 'pb'
+        ? (orig.pb && orig.pb.length > 0
+            ? orig.pb
+            : hiLines.map((l) => devanagariToGurmukhi(l)))
+        : hiLines;
 
-  // Extract bhavarth for current language (never run character-by-character Hindi-to-Gurmukhi on explanations)
-  const bhavarthToRender = pageData.bhavarth?.[language] || pageData.bhavarth?.hi || '';
+    return { hiLines, primaryLines };
+  };
+
+  const stanzasToRender: PothiStanzaBlock[] =
+    pageData.stanzas && pageData.stanzas.length > 0
+      ? pageData.stanzas
+      : [
+          {
+            id: pageData.id,
+            verseType: pageData.verseType,
+            originalLines: pageData.originalLines,
+            shabdarth: pageData.shabdarth,
+            bhavarth: pageData.bhavarth,
+          },
+        ];
+
+  const isMultiStanzaPage = Boolean(pageData.stanzas && pageData.stanzas.length > 1);
+  const firstStanzaResolved = resolveLinesForStanza(stanzasToRender[0]?.originalLines || pageData.originalLines);
+  const sharedBottomText =
+    pageData.sharedBottomBhavarth?.[language] || pageData.sharedBottomBhavarth?.hi || '';
+  const hasAnyBhavarthOnPage =
+    Boolean(sharedBottomText) ||
+    stanzasToRender.some((s) => Boolean(s.bhavarth?.[language] || s.bhavarth?.hi));
 
   return (
     <div 
       ref={ref} 
-      className="pothi-ang-page w-full min-h-[440px] sm:min-h-[480px] aspect-[4/5] sm:aspect-[4/3] max-h-[60vh] sm:max-h-[70vh] rounded-3xl border-2 shadow-2xl relative flex flex-col items-stretch overflow-hidden"
+      className="pothi-ang-page w-full min-h-[380px] sm:min-h-[460px] max-h-[68vh] sm:max-h-[74vh] rounded-3xl border-2 shadow-2xl relative flex flex-col items-stretch overflow-hidden"
       style={{
         backgroundColor: st.bg,
         color: st.text,
@@ -257,144 +314,136 @@ export const PothiAngPage = forwardRef<HTMLDivElement, {
       }}
     >
       <div 
-        className="p-4 sm:p-6 flex-1 overflow-y-auto relative z-10 flex flex-col justify-start gap-4"
+        className="p-4 sm:p-6 flex-1 overflow-y-auto relative z-10 flex flex-col justify-start gap-3"
         style={{
-          paddingLeft: '1.5rem',
-          paddingRight: '1.5rem',
+          paddingLeft: '1.25rem',
+          paddingRight: '1.25rem',
           WebkitOverflowScrolling: 'touch',
           touchAction: 'pan-y'
         }}
       >
-        {/* UPPER PART - CLEAN BANI VIEW */}
-        <div className="my-2 sm:my-3">
-          <div className="text-center relative">
-            {/* Chapter & Type Title */}
-            <div className="mb-4 flex items-center justify-center border-b pb-1.5" style={{ borderColor: `${st.accent}20` }}>
-              <span className="text-xs sm:text-sm font-black font-serif opacity-80" style={{ color: st.accent }}>
-                {pageData.chapterTitle}
+        {/* Page Header: Chapter Title & Meaning Toggle */}
+        <div className="flex items-center justify-between gap-2 border-b pb-2" style={{ borderColor: `${st.accent}20` }}>
+          <span className="text-xs sm:text-sm font-black font-serif opacity-85 truncate" style={{ color: st.accent }}>
+            {pageData.chapterTitle || pageData.granthTitle}
+          </span>
+          {hasAnyBhavarthOnPage && (
+            <button
+              type="button"
+              onClick={toggleMeaning}
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-serif font-bold flex items-center gap-1 transition cursor-pointer shrink-0 border ${
+                showMeaning
+                  ? 'bg-[#8B2500] text-white border-[#8B2500]'
+                  : 'bg-amber-500/10 text-amber-900 dark:text-amber-200 border-amber-500/30'
+              }`}
+              title={
+                showMeaning
+                  ? (language === 'pb' ? 'ਭਾਵਾਰਥ ਛੁਪਾਓ' : language === 'en' ? 'Hide Bhavarth' : 'भावार्थ छुपाएं')
+                  : (language === 'pb' ? 'ਭਾਵਾਰਥ ਦਿਖਾਓ' : language === 'en' ? 'Show Bhavarth' : 'भावार्थ दिखाएं')
+              }
+            >
+              {showMeaning ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
+              <span>{language === 'pb' ? 'ਭਾਵਾਰਥ' : language === 'en' ? 'Meaning' : 'भावार्थ'}</span>
+            </button>
+          )}
+        </div>
+
+        {/* Sacred Opening Invocation on Ang 1 */}
+        {pageData.angNumber === 1 &&
+          !firstStanzaResolved.primaryLines[0]?.includes('सत्यनाम') &&
+          !firstStanzaResolved.primaryLines[0]?.includes('ਸਤਯਨਾਮ') && (
+            <div className="text-center pt-1">
+              <span className="inline-block px-4 py-1 rounded-full text-xs sm:text-sm font-serif font-black bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-400/50 shadow-2xs">
+                {language === 'pb' ? '🌹।। ਸਤਯਨਾਮ ।।🌹' : language === 'en' ? '🌹|| Satyanaam ||🌹' : '🌹।। सत्यनाम ।।🌹'}
               </span>
             </div>
+          )}
 
-            {/* Sacred Opening Invocation on Ang 1 */}
-            {pageData.angNumber === 1 && !linesToRender[0]?.includes('सत्यनाम') && !linesToRender[0]?.includes('ਸਤਯਨਾਮ') && (
-              <div className="mb-3 text-center">
-                <span className="inline-block px-4 py-1 rounded-full text-xs sm:text-sm font-serif font-black bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-400/50 shadow-2xs">
-                  {language === 'pb' ? '🌹।। ਸਤਯਨਾਮ ।।🌹' : language === 'en' ? '🌹|| Satyanaam ||🌹' : '🌹।। सत्यनाम ।।🌹'}
-                </span>
-              </div>
-            )}
+        {/* Unified Multi-Stanza Pothi Body (with inline Bhavarth under each stanza when ON) */}
+        <div className={isMultiStanzaPage ? 'space-y-4 py-1' : 'space-y-3 py-2 my-auto'}>
+          {stanzasToRender.map((stanza, sIdx) => {
+            const { hiLines, primaryLines } = resolveLinesForStanza(stanza.originalLines);
+            const stanzaBhav = stanza.bhavarth?.[language] || stanza.bhavarth?.hi || '';
 
-            {/* Sacred Original Bani Text */}
-            <div className="space-y-3 sm:space-y-4 py-1">
-              {linesToRender.map((line, lIdx) => (
-                <p 
-                  key={lIdx}
-                  className={`font-serif tracking-wide font-black ${fCls.bani}`}
-                  style={{ color: st.text }}
-                >
-                  {line}
-                </p>
-              ))}
-              {language === 'en' && hiLines.length > 0 && hiLines.join('\n') !== linesToRender.join('\n') && (
-                <div className="pt-2 mt-2 border-t border-amber-500/20 space-y-2 opacity-90">
-                  {hiLines.map((line, lIdx) => (
+            return (
+              <div
+                key={stanza.id || sIdx}
+                className={`text-center ${sIdx > 0 ? 'pt-3 border-t border-amber-500/15' : ''}`}
+              >
+                <div className="space-y-1.5 sm:space-y-2">
+                  {primaryLines.map((line, lIdx) => (
                     <p
-                      key={`pothi-dev-${lIdx}`}
-                      className={`font-serif tracking-wide font-bold ${fCls.meaning}`}
+                      key={lIdx}
+                      className={`font-serif tracking-wide font-black ${fCls.bani}`}
                       style={{ color: st.text }}
                     >
                       {line}
                     </p>
                   ))}
+                  {language === 'en' && hiLines.length > 0 && hiLines.join('\n') !== primaryLines.join('\n') && (
+                    <div className="pt-1.5 mt-1 border-t border-amber-500/15 space-y-1 opacity-90">
+                      {hiLines.map((line, lIdx) => (
+                        <p
+                          key={`pothi-dev-${sIdx}-${lIdx}`}
+                          className={`font-serif tracking-wide font-bold ${fCls.meaning}`}
+                          style={{ color: st.text }}
+                        >
+                          {line}
+                        </p>
+                      ))}
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-          </div>
-        </div>
 
-        {/* LOWER PART - TRILINGUAL TRANSLATED MEANING & BHAVARTH */}
-        <div className="flex-1 mt-1 flex flex-col justify-end">
-          <div className="p-3 sm:p-4 border-t" style={{ borderColor: `${st.accent}20` }}>
-            {/* Meaning Bar Title & Toggle */}
-            <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b" style={{ borderColor: `${st.accent}10` }}>
-              <div className="flex items-center gap-1 text-[11px] font-bold" style={{ color: st.accent }}>
-                <span>
-                  {language === 'hi' ? 'पावन भावार्थ एवं अर्थ' : language === 'pb' ? 'ਪਾਵਨ ਭਾਵਾਰਥ ਤੇ ਅਰਥ' : 'Spiritual Meaning & Essence'}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-1.5">
-                <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-amber-500/10 text-amber-800 dark:text-amber-200">
-                  {language === 'hi' ? 'हिंदी' : language === 'pb' ? 'ਗੁਰਮੁਖੀ' : 'English'}
-                </span>
-
-                <button
-                  onClick={() => setShowMeaning(!showMeaning)}
-                  className="p-1 rounded text-xs opacity-70 hover:opacity-100 transition cursor-pointer"
-                  title={
-                    showMeaning
-                      ? (language === 'pb' ? 'ਅਰਥ ਛੁਪਾਓ' : language === 'en' ? 'Hide meaning' : 'अर्थ छिपाएं')
-                      : (language === 'pb' ? 'ਅਰਥ ਦੇਖੋ' : language === 'en' ? 'Show meaning' : 'अर्थ देखें')
-                  }
-                >
-                  {showMeaning ? <Eye className="w-3 h-3 text-amber-600" /> : <EyeOff className="w-3 h-3 opacity-60" />}
-                </button>
-              </div>
-            </div>
-
-            {/* Word Meanings (Shabdarth) */}
-            {showMeaning && pageData.shabdarth && pageData.shabdarth.length > 0 && (
-              <div className="mb-2 pb-1.5 border-b border-dashed border-amber-500/20 text-[11px] space-y-1">
-                <span className="font-bold opacity-80" style={{ color: st.accent }}>
-                  {language === 'hi' ? 'शब्दार्थ:' : language === 'pb' ? 'ਸ਼ਬਦਾਰਥ:' : 'Word Meanings:'}
-                </span>
-                <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[11px]">
-                  {pageData.shabdarth.map((sh, sIdx) => (
-                    <span key={sIdx} className="opacity-90">
-                      <strong>{sh.word}:</strong> {sh.meaning}
+                {showMeaning && stanza.shabdarth && stanza.shabdarth.length > 0 && (
+                  <div className="mt-2 pt-1.5 border-t border-dashed border-amber-500/20 text-[11px] text-left max-w-2xl mx-auto">
+                    <span className="font-bold opacity-80" style={{ color: st.accent }}>
+                      {language === 'hi' ? 'शब्दार्थ:' : language === 'pb' ? 'ਸ਼ਬਦਾਰਥ:' : 'Word Meanings:'}{' '}
                     </span>
-                  ))}
-                </div>
-              </div>
-            )}
+                    {stanza.shabdarth.map((sh, wIdx) => (
+                      <span key={wIdx} className="opacity-90 mr-2.5">
+                        <strong>{sh.word}:</strong> {sh.meaning}
+                      </span>
+                    ))}
+                  </div>
+                )}
 
-            {/* Full Spiritual Bhavarth */}
-            {showMeaning && bhavarthToRender ? (
-              <p 
-                className={`font-serif text-justify ${fCls.meaning} leading-relaxed opacity-95`}
+                {showMeaning && stanzaBhav && (
+                  <div className="mt-2 mx-auto max-w-2xl border-l-2 border-amber-500/60 bg-amber-500/10 px-3 py-1.5 rounded-r-lg text-left">
+                    <p
+                      className={`font-serif ${fCls.meaning} leading-relaxed opacity-95`}
+                      style={{ color: st.text }}
+                    >
+                      {stanzaBhav}
+                    </p>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+
+          {showMeaning && sharedBottomText && (
+            <div className="mt-3 mx-auto max-w-2xl border-l-2 border-amber-500/60 bg-amber-500/10 px-3 py-2 rounded-r-lg text-left">
+              <p
+                className={`font-serif ${fCls.meaning} leading-relaxed opacity-95`}
                 style={{ color: st.text }}
               >
-                {bhavarthToRender}
+                {sharedBottomText}
               </p>
-            ) : !showMeaning ? (
-              <p className="text-[11px] text-center italic opacity-60 py-1">
-                {language === 'pb'
-                  ? '(ਭਾਵਾਰਥ ਛੁਪਿਆ ਹੋਇਆ ਹੈ - ਦੇਖਣ ਲਈ ਅੱਖ ਦੇ ਚਿੰਨ੍ਹ ਤੇ ਟੈਪ ਕਰੋ)'
-                  : language === 'en'
-                  ? '(Meaning hidden - tap the eye icon to view)'
-                  : '(भावार्थ छिपा हुआ है - देखने हेतु आँख के चिह्न पर टैप करें)'}
-              </p>
-            ) : null}
+            </div>
+          )}
+        </div>
 
-            {/* Sacred Closing Salutation on Last Ang */}
-            {pageData.angNumber === totalPages && (
-              <div className="mt-3 pt-2 text-center border-t border-amber-500/20">
-                <span className="inline-block px-4 py-1 rounded-full text-xs sm:text-sm font-serif font-black bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-400/50 shadow-2xs">
-                  {language === 'pb' ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।।🙏' : language === 'en' ? '|| Saheb Bandagi Saheb ||🙏' : '।। साहेब बंदगी साहेब।।🙏'}
-                </span>
-              </div>
-            )}
+        {/* Sacred Closing Salutation on Last Ang */}
+        {pageData.angNumber === totalPages && (
+          <div className="mt-2 pt-2 text-center border-t border-amber-500/20">
+            <span className="inline-block px-4 py-1 rounded-full text-xs sm:text-sm font-serif font-black bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-400/50 shadow-2xs">
+              {language === 'pb' ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏' : language === 'en' ? '|| Saheb Bandagi Saheb || 🙏' : '।। साहेब बंदगी साहेब ।। 🙏'}
+            </span>
           </div>
-        </div>
-
-        {/* Scroll Indicator */}
-        <div className="mt-4 flex items-center justify-center opacity-30 animate-bounce pointer-events-none">
-          <ChevronDown size={18} />
-        </div>
+        )}
       </div>
     </div>
-
-
   );
 });
 
@@ -415,7 +464,9 @@ export const PothiFlipBook: React.FC<PothiFlipBookProps> = ({
   onBoundaryPrev,
   onBoundaryNext,
   hasPrevBoundary = false,
-  hasNextBoundary = false
+  hasNextBoundary = false,
+  showBhavarth,
+  onToggleBhavarth
 }) => {
   const { theme } = useAppTheme();
   const bookRef = useRef<any>(null);
@@ -423,7 +474,7 @@ export const PothiFlipBook: React.FC<PothiFlipBookProps> = ({
     Math.max(0, Math.min(Math.max(0, pages.length - 1), initialPage))
   );
   const currentPageRef = useRef<number>(currentPage);
-  const [showMeaning, setShowMeaning] = useState<boolean>(true);
+  const [showMeaning, setShowMeaning] = useState<boolean>(showBhavarth ?? true);
   const [isSpeaking, setIsSpeaking] = useState<boolean>(false);
   const [speakingPageId, setSpeakingPageId] = useState<string | number | null>(null);
   const [copiedId, setCopiedId] = useState<string | number | null>(null);
@@ -432,6 +483,7 @@ export const PothiFlipBook: React.FC<PothiFlipBookProps> = ({
   const [flipSpeedSec, setFlipSpeedSec] = useState<number>(12);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
   const autoFlipTimerRef = useRef<any>(null);
   const [flipSoundEnabled, setFlipSoundEnabled] = useState<boolean>(() => {
     try {
@@ -494,12 +546,15 @@ export const PothiFlipBook: React.FC<PothiFlipBookProps> = ({
     currentPageRef.current = currentPage;
   }, [currentPage]);
 
+  const chapterKey = pages[0]?.id || '';
+
   useEffect(() => {
     const maxIdx = Math.max(0, pages.length - 1);
     const clamped = Math.max(0, Math.min(maxIdx, initialPage));
     currentPageRef.current = clamped;
     setCurrentPage(clamped);
-  }, [initialPage, pages.length]);
+    scrollAreaRef.current?.scrollTo({ top: 0, behavior: 'auto' });
+  }, [initialPage, pages.length, chapterKey]);
 
   // Handle Page Flip Event from react-pageflip
   const handleFlip = (e: any) => {
@@ -508,6 +563,7 @@ export const PothiFlipBook: React.FC<PothiFlipBookProps> = ({
       playPaperTurnSound();
       currentPageRef.current = newPageIdx;
       setCurrentPage(newPageIdx);
+      scrollAreaRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
       onPageChange?.(newPageIdx);
     }
   };
@@ -520,6 +576,7 @@ export const PothiFlipBook: React.FC<PothiFlipBookProps> = ({
       playPaperTurnSound();
       currentPageRef.current = next;
       setCurrentPage(next);
+      scrollAreaRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
       if (bookRef.current) {
         try {
           bookRef.current.pageFlip().flipNext();
@@ -528,6 +585,7 @@ export const PothiFlipBook: React.FC<PothiFlipBookProps> = ({
       onPageChange?.(next);
     } else if (hasNextBoundary && onBoundaryNext) {
       playPaperTurnSound();
+      scrollAreaRef.current?.scrollTo({ top: 0, behavior: 'auto' });
       onBoundaryNext();
     }
   };
@@ -539,6 +597,7 @@ export const PothiFlipBook: React.FC<PothiFlipBookProps> = ({
       playPaperTurnSound();
       currentPageRef.current = prev;
       setCurrentPage(prev);
+      scrollAreaRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
       if (bookRef.current) {
         try {
           bookRef.current.pageFlip().flipPrev();
@@ -547,6 +606,7 @@ export const PothiFlipBook: React.FC<PothiFlipBookProps> = ({
       onPageChange?.(prev);
     } else if (hasPrevBoundary && onBoundaryPrev) {
       playPaperTurnSound();
+      scrollAreaRef.current?.scrollTo({ top: 0, behavior: 'auto' });
       onBoundaryPrev();
     }
   };
@@ -697,6 +757,15 @@ export const PothiFlipBook: React.FC<PothiFlipBookProps> = ({
     );
   }
 
+  const activeMeaningFlag = showBhavarth !== undefined ? showBhavarth : showMeaning;
+  const handleMeaningToggle = () => {
+    if (onToggleBhavarth) {
+      onToggleBhavarth();
+    } else {
+      setShowMeaning((prev) => !prev);
+    }
+  };
+
   // Pure Clean Fallback View
   const Fallback3DView = (
     <div 
@@ -717,6 +786,8 @@ export const PothiFlipBook: React.FC<PothiFlipBookProps> = ({
         isCopied={copiedId === (pages[currentPage]?.id)}
         onBookmark={handleBookmark}
         isBookmarked={bookmarkedId === (pages[currentPage]?.id)}
+        controlledShowMeaning={activeMeaningFlag}
+        onToggleControlledMeaning={handleMeaningToggle}
       />
     </div>
   );
@@ -728,32 +799,38 @@ export const PothiFlipBook: React.FC<PothiFlipBookProps> = ({
         isFullscreen ? 'fixed inset-0 z-50 bg-white dark:bg-zinc-950 text-black dark:text-white overflow-hidden' : 'bg-white dark:bg-zinc-950'
       }`}
     >
-      {/* Minimal Top Bar: Title & Ang only */}
+      {/* Responsive 3D Pothi Top Bar: Zero mobile overlap between Title/Page and Language/Actions */}
       <div 
         style={{
           backgroundColor: themeMode === 'classic' ? '#FFFFFF' : theme.mode === 'mystic_dark' ? '#1A1109' : '#FFFFFF',
           borderBottom: `1px solid ${theme.cardBorder}`
         }}
-        className="w-full h-14 px-4 flex items-center justify-between z-30 shadow-sm relative"
+        className="w-full px-3 sm:px-4 py-2 z-30 shadow-sm relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
       >
-        <button 
-          onClick={onClose}
-          className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition active:scale-90"
-          style={{ color: theme.textSecondary }}
-        >
-          <ArrowLeft size={20} />
-        </button>
+        <div className="flex items-center justify-between gap-2 w-full sm:w-auto sm:flex-1 min-w-0">
+          <button 
+            type="button"
+            onClick={onClose}
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition active:scale-90 cursor-pointer shrink-0"
+            style={{ color: theme.textSecondary }}
+            aria-label={language === 'pb' ? 'ਵਾਪਸ' : language === 'en' ? 'Back' : 'वापस'}
+          >
+            <ArrowLeft size={20} />
+          </button>
 
-        <div className="flex flex-col items-center text-center flex-1">
-          <h2 className="text-[13px] font-bold truncate max-w-[220px]" style={{ color: theme.textPrimary }}>
-            {granthName}
-          </h2>
-          <p className="text-[10px] font-bold opacity-70" style={{ color: theme.textSecondary }}>
-            {language === 'pb' ? 'ਪੰਨਾ' : language === 'en' ? 'Ang' : 'अंग'} {currentPage + 1} / {pages.length}
-          </p>
+          <div className="flex flex-col items-center sm:items-start text-center sm:text-left flex-1 min-w-0 px-1">
+            <h2 className="text-xs sm:text-sm font-bold leading-snug line-clamp-1 w-full" style={{ color: theme.textPrimary }}>
+              {granthName}
+            </h2>
+            <p className="text-[11px] font-bold opacity-80 whitespace-nowrap tabular-nums" style={{ color: theme.textSecondary }}>
+              {language === 'pb' ? 'ਪੰਨਾ' : language === 'en' ? 'Page' : 'पन्ना'} {currentPage + 1} / {pages.length}
+            </p>
+          </div>
+
+          <div className="w-9 shrink-0 sm:hidden" aria-hidden="true" />
         </div>
 
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex items-center justify-center sm:justify-end gap-1.5 w-full sm:w-auto shrink-0 pt-1 sm:pt-0 border-t sm:border-t-0 border-amber-500/15">
           {/* Quick Language Switcher in 3D Pothi */}
           <div
             role="group"
@@ -771,7 +848,7 @@ export const PothiFlipBook: React.FC<PothiFlipBookProps> = ({
                     window.dispatchEvent(new CustomEvent('sahebworld_lang_change', { detail: lng }));
                   }
                 }}
-                className={`min-h-[30px] px-2 py-0.5 rounded-md text-[11px] font-bold transition whitespace-nowrap cursor-pointer ${
+                className={`min-h-[30px] px-2.5 py-0.5 rounded-md text-[11px] font-bold transition whitespace-nowrap cursor-pointer ${
                   language === lng
                     ? 'bg-[#8B2500] text-white shadow-xs'
                     : 'text-stone-700 dark:text-stone-300 hover:bg-black/5 dark:hover:bg-white/10'
@@ -784,41 +861,43 @@ export const PothiFlipBook: React.FC<PothiFlipBookProps> = ({
           </div>
 
           <button 
+            type="button"
             onClick={toggleFullscreen}
-            className={`min-h-[40px] px-2.5 py-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition active:scale-90 flex items-center gap-1 text-xs font-bold whitespace-nowrap ${
+            className={`min-h-[38px] px-2.5 py-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition active:scale-90 flex items-center gap-1 text-xs font-bold whitespace-nowrap cursor-pointer ${
               isFullscreen ? 'bg-[#8B2500] text-white hover:bg-amber-700' : ''
             }`}
-          style={isFullscreen ? undefined : { color: theme.textSecondary }}
-        >
-          {isFullscreen ? <Minimize2 size={18} /> : <Maximize2 size={20} />}
-          {isFullscreen && (
-            <span>
-              {language === 'pb' ? 'ਆਮ ਸਕ੍ਰੀਨ (ਵਾਪਸ ਆਓ)' : language === 'en' ? 'Return' : 'वापस आएं'}
-            </span>
-          )}
-        </button>
-        
-        <button
-          type="button"
-          onClick={() => {
-            if (onOpenSettings) {
-              onOpenSettings();
-            } else {
-              window.dispatchEvent(new CustomEvent('sahebworld_open_settings', { detail: { tab: 'reading' } }));
-            }
-          }}
-          className="min-h-[40px] min-w-[40px] flex items-center justify-center p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition active:scale-90 cursor-pointer"
-          style={{ color: theme.textSecondary }}
-          title={language === 'pb' ? 'ਏਕੀਕ੍ਰਿਤ ਪਾਠ ਤੇ ਐਪ ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'Unified Reading & App Settings' : 'एकीकृत पठन एवं ऐप सेटिंग्स'}
-          aria-label={language === 'pb' ? 'ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'Settings' : 'सेटिंग्स'}
-        >
-          <Settings size={20} />
-        </button>
+            style={isFullscreen ? undefined : { color: theme.textSecondary }}
+          >
+            {isFullscreen ? <Minimize2 size={18} /> : <Maximize2 size={19} />}
+            {isFullscreen && (
+              <span>
+                {language === 'pb' ? 'ਆਮ ਸਕ੍ਰੀਨ (ਵਾਪਸ ਆਓ)' : language === 'en' ? 'Return' : 'वापस आएं'}
+              </span>
+            )}
+          </button>
+          
+          <button
+            type="button"
+            onClick={() => {
+              if (onOpenSettings) {
+                onOpenSettings();
+              } else {
+                window.dispatchEvent(new CustomEvent('sahebworld_open_settings', { detail: { tab: 'reading' } }));
+              }
+            }}
+            className="min-h-[38px] min-w-[38px] flex items-center justify-center p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition active:scale-90 cursor-pointer"
+            style={{ color: theme.textSecondary }}
+            title={language === 'pb' ? 'ਏਕੀਕ੍ਰਿਤ ਪਾਠ ਤੇ ਐਪ ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'Unified Reading & App Settings' : 'एकीकृत पठन एवं ऐप सेटिंग्स'}
+            aria-label={language === 'pb' ? 'ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'Settings' : 'सेटिंग्स'}
+          >
+            <Settings size={19} />
+          </button>
         </div>
       </div>
 
       {/* Main Content Area: 3D Single Ang Page Flip Experience */}
       <div 
+        ref={scrollAreaRef}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         className="flex-1 w-full overflow-y-auto px-3 sm:px-6 py-4 bg-amber-50/20 dark:bg-zinc-950 flex flex-col justify-between"
@@ -840,56 +919,57 @@ export const PothiFlipBook: React.FC<PothiFlipBookProps> = ({
                 isCopied={copiedId === (pages[currentPage]?.id)}
                 onBookmark={handleBookmark}
                 isBookmarked={bookmarkedId === (pages[currentPage]?.id)}
+                controlledShowMeaning={activeMeaningFlag}
+                onToggleControlledMeaning={handleMeaningToggle}
               />
             </div>
 
-            {/* Bottom 3D Page Navigation Controller Dock */}
+            {/* Bottom 3D Page Navigation Controller Dock: Clean side-by-side buttons + compact single-line page badge */}
             <div
               onTouchStart={(e) => e.stopPropagation()}
               onTouchEnd={(e) => e.stopPropagation()}
-              className="relative z-20 flex items-center justify-between gap-3 p-3 bg-white/90 dark:bg-zinc-900/90 rounded-2xl border border-amber-500/30 shadow-lg backdrop-blur-sm select-none"
+              className="relative z-20 flex flex-col sm:flex-row items-center justify-between gap-2 p-2.5 sm:p-3 bg-white/95 dark:bg-zinc-900/95 rounded-2xl border border-amber-500/30 shadow-lg backdrop-blur-sm select-none"
             >
               {(() => {
                 const isPrevDisabled = currentPage === 0 && !(hasPrevBoundary && onBoundaryPrev);
                 const isNextDisabled = currentPage >= pages.length - 1 && !(hasNextBoundary && onBoundaryNext);
                 return (
                   <>
-                    <button
-                      type="button"
-                      onClick={flipPrev}
-                      disabled={isPrevDisabled}
-                      className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold font-serif flex items-center gap-1.5 transition whitespace-nowrap ${
-                        isPrevDisabled
-                          ? 'opacity-35 cursor-not-allowed bg-gray-100 dark:bg-zinc-800 text-gray-400'
-                          : 'cursor-pointer bg-[#8B2500] text-white shadow-md hover:bg-amber-700 active:scale-95'
-                      }`}
-                    >
-                      <ChevronLeft size={16} />
-                      <span>{language === 'pb' ? 'ਪਿਛਲਾ ਪੰਨਾ' : language === 'en' ? 'Prev Page' : 'पिछला पन्ना'}</span>
-                    </button>
-
-                    <div className="text-center font-serif">
-                      <span className="text-xs font-mono font-black text-amber-800 dark:text-amber-300 block tabular-nums">
-                        📖 {currentPage + 1} / {pages.length}
-                      </span>
-                      <span className="text-[10px] text-gray-500 dark:text-gray-400 block">
-                        {language === 'pb' ? 'ਸਵਾਈਪ ਕਰੋ / ਬਟਨ ਦਬਾਓ' : language === 'en' ? 'Swipe or Tap Buttons' : 'स्वाइप करें या बटन दबाएं'}
+                    <div className="sm:order-2 flex items-center justify-center whitespace-nowrap shrink-0">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-xs font-mono font-black text-amber-900 dark:text-amber-200 whitespace-nowrap tabular-nums">
+                        📖 {language === 'pb' ? 'ਪੰਨਾ' : language === 'en' ? 'Page' : 'पन्ना'} {currentPage + 1} / {pages.length}
                       </span>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={flipNext}
-                      disabled={isNextDisabled}
-                      className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold font-serif flex items-center gap-1.5 transition whitespace-nowrap ${
-                        isNextDisabled
-                          ? 'opacity-35 cursor-not-allowed bg-gray-100 dark:bg-zinc-800 text-gray-400'
-                          : 'cursor-pointer bg-[#8B2500] text-white shadow-md hover:bg-amber-700 active:scale-95'
-                      }`}
-                    >
-                      <span>{language === 'pb' ? 'ਅਗਲਾ ਪੰਨਾ' : language === 'en' ? 'Next Page' : 'अगला पन्ना'}</span>
-                      <ChevronRight size={16} />
-                    </button>
+                    <div className="w-full sm:w-auto sm:contents flex items-center justify-between gap-2">
+                      <button
+                        type="button"
+                        onClick={flipPrev}
+                        disabled={isPrevDisabled}
+                        className={`flex-1 sm:flex-none sm:order-1 min-h-[44px] px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold font-serif flex items-center justify-center gap-1.5 transition whitespace-nowrap ${
+                          isPrevDisabled
+                            ? 'opacity-35 cursor-not-allowed bg-gray-100 dark:bg-zinc-800 text-gray-400'
+                            : 'cursor-pointer bg-[#8B2500] text-white shadow-md hover:bg-amber-700 active:scale-95'
+                        }`}
+                      >
+                        <ChevronLeft size={16} className="shrink-0" />
+                        <span>{language === 'pb' ? 'ਪਿਛਲਾ ਪੰਨਾ' : language === 'en' ? 'Prev Page' : 'पिछला पन्ना'}</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={flipNext}
+                        disabled={isNextDisabled}
+                        className={`flex-1 sm:flex-none sm:order-3 min-h-[44px] px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold font-serif flex items-center justify-center gap-1.5 transition whitespace-nowrap ${
+                          isNextDisabled
+                            ? 'opacity-35 cursor-not-allowed bg-gray-100 dark:bg-zinc-800 text-gray-400'
+                            : 'cursor-pointer bg-[#8B2500] text-white shadow-md hover:bg-amber-700 active:scale-95'
+                        }`}
+                      >
+                        <span>{language === 'pb' ? 'ਅਗਲਾ ਪੰਨਾ' : language === 'en' ? 'Next Page' : 'अगला पन्ना'}</span>
+                        <ChevronRight size={16} className="shrink-0" />
+                      </button>
+                    </div>
                   </>
                 );
               })()}

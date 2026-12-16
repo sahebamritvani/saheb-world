@@ -72,8 +72,6 @@ import { devanagariToRoman } from '../utils/textSanitizer';
 import { SacredLoader } from './SacredLoader';
 import { 
   MASTER_NITNEM_INDEX, 
-  TRADITIONAL_GUTKA_OUTLINES,
-  NitnemOutlineChapter,
   getSmartNitnemRecommendation,
   SmartNitnemRecommendation,
   getLocalizedBookTitle, 
@@ -100,7 +98,7 @@ import { useAppTheme, FONT_STYLE_OPTIONS, resolveLineHeightClass, resolveLineHei
 import { useLanguage } from '../context/LanguageContext';
 import { speechReciter, ambientReaderAudio, DhunSoundType } from '../services/audioDhun';
 import { AmbientSoundPlayer } from './AmbientSoundPlayer';
-import { PothiFlipBook, PothiPageData } from './PothiFlipBook';
+import { PothiFlipBook, PothiPageData, PothiStanzaBlock } from './PothiFlipBook';
 import { ReadingModeSelector } from './ReadingModeSelector';
 import { useAutoScroll as _unusedUseAutoScroll, scrollActiveReaderToTop } from '../hooks/useAutoScroll';
 import { JaapMalaCounter } from './JaapMalaCounter';
@@ -408,13 +406,26 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
   const t = translations[lang] || contextT;
   const rt = READER_LOCAL_T[lang] || READER_LOCAL_T.hi;
 
-  // Selected Category filter & Selected Section / Paath (Initialized synchronously with merged Admin Injector chapters)
+  const isOpeningVandanaSection = useCallback(
+    (sec: Pick<NitnemSection, 'id' | 'chapterNumber'> | null | undefined): boolean =>
+      Boolean(sec && (sec.id === '1_vani_0_1' || sec.chapterNumber === 0)),
+    []
+  );
+
+  // Selected Category filter & Selected Section / Paath (Strictly 67 canonical chapters)
   const [nitnemSections, setNitnemSections] = useState<NitnemSection[]>(() => getAllNitnemSectionsSync());
+  const canonicalSections = useMemo(
+    () => nitnemSections.filter((s) => !isOpeningVandanaSection(s)),
+    [nitnemSections, isOpeningVandanaSection]
+  );
+
   const [isLoadingCategoryData, setIsLoadingCategoryData] = useState<boolean>(false);
   const [selectedGranthCategory, setSelectedGranthCategory] = useState<string>('all');
   const [selectedSectionId, setSelectedSectionId] = useState<string>(() => {
     if (initialSectionId) return initialSectionId;
-    const initial = getAllNitnemSectionsSync();
+    const initial = getAllNitnemSectionsSync().filter(
+      (s) => s.id !== '1_vani_0_1' && s.chapterNumber !== 0
+    );
     return initial[0]?.id || NITNEM_SECTION_STUBS[0]?.id || 'prabhat-aarambh-vandana';
   });
 
@@ -669,7 +680,6 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
         setIsLarivaarMode(false);
         setIsVisraamHighlightEnabled(false);
         stopMode7AutoScroll(false);
-        setShowBhavarthGlobal(false);
         setIsSanthiyaMode(false);
         break;
       case 'parallel':
@@ -684,6 +694,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
         break;
       case 'zen':
         setIsZenMode(true);
+        setViewMode('reading');
         setIsPageFlipMode(false);
         setIsLarivaarMode(false);
         setIsVisraamHighlightEnabled(false);
@@ -776,6 +787,24 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
   });
   const [selectedLineId, setSelectedLineId] = useState<string | null>(null);
   const [isZenMode, setIsZenMode] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent('sahebworld:zen-mode-change', {
+          detail: { active: isZenMode && viewMode === 'reading' },
+        })
+      );
+    }
+  }, [isZenMode, viewMode]);
+
+  useEffect(() => {
+    return () => {
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('sahebworld:zen-mode-change', { detail: { active: false } }));
+      }
+    };
+  }, []);
   const [isBackgroundDhunPlaying, setIsBackgroundDhunPlaying] = useState<boolean>(false);
   const [dhunSound, setDhunSound] = useState<DhunSoundType>(() => {
     try {
@@ -1160,10 +1189,10 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
   // Save last read position & sync chapter progress cleanly (0-100%, chapter-labeled)
   useEffect(() => {
     if (viewMode === 'reading' && selectedSectionId) {
-      const currentSec = nitnemSections.find(s => s.id === selectedSectionId);
+      const currentSec = canonicalSections.find((s) => s.id === selectedSectionId);
       if (currentSec) {
-        const chapIdx = Math.max(0, nitnemSections.findIndex(s => s.id === selectedSectionId));
-        const totalChaps = Math.max(1, nitnemSections.length);
+        const rawIdx = canonicalSections.findIndex((s) => s.id === selectedSectionId);
+        const totalChaps = Math.max(1, canonicalSections.length);
         const secTitle = currentSec.title[lang] || currentSec.title.hi;
         const pos = {
           sectionId: selectedSectionId,
@@ -1174,12 +1203,13 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
         setLastReadPosition(pos);
         try {
           localStorage.setItem('sahebworld_last_read_nitnem', JSON.stringify(pos));
-          const chapLabel =
-            lang === 'pb'
-              ? `ਅਧਿਆਇ ${chapIdx + 1}/${totalChaps}: ${secTitle}`
-              : lang === 'en'
-              ? `Chapter ${chapIdx + 1}/${totalChaps}: ${secTitle}`
-              : `अध्याय ${chapIdx + 1}/${totalChaps}: ${secTitle}`;
+          const chapLabel = rawIdx >= 0
+            ? (lang === 'pb'
+                ? `ਅਧਿਆਇ ${rawIdx + 1}/${totalChaps}: ${secTitle}`
+                : lang === 'en'
+                ? `Chapter ${rawIdx + 1}/${totalChaps}: ${secTitle}`
+                : `अध्याय ${rawIdx + 1}/${totalChaps}: ${secTitle}`)
+            : secTitle;
           const verseArr = currentSec.verses || [];
           const verseItem = verseArr[activeVerseIndex] || verseArr[0];
           const sampleLines = verseItem?.lines?.[lang] || verseItem?.lines?.hi || [];
@@ -1195,7 +1225,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
         } catch {}
       }
     }
-  }, [selectedSectionId, activeVerseIndex, viewMode, lang, nitnemSections, scrollProgressPercent]);
+  }, [selectedSectionId, activeVerseIndex, viewMode, lang, canonicalSections, scrollProgressPercent]);
 
   // Save bookmarks
   const toggleBookmark = (verse: NitnemVersePair) => {
@@ -1279,7 +1309,16 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
       const explicit = (e as CustomEvent).detail?.active;
       setIsZenMode((prev) => {
         const next = typeof explicit === 'boolean' ? explicit : !prev;
-        if (next) setCurrentReadingMode('zen');
+        if (next) {
+          setCurrentReadingMode('zen');
+          setViewMode('reading');
+          setIsPageFlipMode(false);
+          setIsLarivaarMode(false);
+          setIsVisraamHighlightEnabled(false);
+          setIsSanthiyaMode(false);
+        } else {
+          setCurrentReadingMode((curr) => (curr === 'zen' ? 'scroll' : curr));
+        }
         return next;
       });
     };
@@ -1344,13 +1383,13 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
     touchStartX.current = e.touches[0].clientX;
   };
 
-  // Filtered sections by Granth category
+  // Filtered sections by Granth category (strictly 67 canonical chapters)
   const filteredSections = useMemo(() => {
     if (selectedGranthCategory === 'all') {
-      return nitnemSections;
+      return canonicalSections;
     }
-    return nitnemSections.filter(s => s.majorCategoryId === selectedGranthCategory);
-  }, [selectedGranthCategory, nitnemSections]);
+    return canonicalSections.filter(s => s.majorCategoryId === selectedGranthCategory);
+  }, [selectedGranthCategory, canonicalSections]);
 
   // Filtered Granth Suchi based on verified multilingual master dataset
   const filteredGranthSuchi = useMemo(() => {
@@ -1360,12 +1399,12 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
     return MASTER_NITNEM_INDEX.granth_suchi.filter(s => s.major_category_id === selectedGranthCategory);
   }, [selectedGranthCategory]);
 
-  // Active section data with smart fuzzy & alias normalizer (never misrouting sections 2–7 into Prabhat Aarambh Vandana)
+  // Active section data with smart fuzzy & alias normalizer
   const currentSection = useMemo<NitnemSection>(() => {
-    let found = nitnemSections.find(s => s.id === selectedSectionId);
+    let found = canonicalSections.find(s => s.id === selectedSectionId) || nitnemSections.find(s => s.id === selectedSectionId);
     if (!found && selectedSectionId) {
       const normalized = selectedSectionId.toLowerCase().replace(/[-_]/g, '');
-      found = nitnemSections.find(s => {
+      found = canonicalSections.find(s => {
         const sNorm = s.id.toLowerCase().replace(/[-_]/g, '');
         return sNorm === normalized ||
           (normalized.includes('gud') && sNorm.includes('gud')) ||
@@ -1380,7 +1419,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
     if (found && (!found.verses || found.verses.length === 0)) {
       const fFull = normalizeNitnemTitleFuzzy(found.title.hi, false);
       const fCore = normalizeNitnemTitleFuzzy(found.title.hi, true);
-      const siblingWithVerses = nitnemSections.find((s) => {
+      const siblingWithVerses = canonicalSections.find((s) => {
         if (s.id === found!.id || s.majorCategoryId !== found!.majorCategoryId) return false;
         if (!s.verses || s.verses.length === 0) return false;
         const sFull = normalizeNitnemTitleFuzzy(s.title.hi, false);
@@ -1400,10 +1439,10 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
 
     const categoryFallback =
       selectedGranthCategory !== 'all'
-        ? nitnemSections.find((s) => s.majorCategoryId === selectedGranthCategory)
+        ? canonicalSections.find((s) => s.majorCategoryId === selectedGranthCategory)
         : undefined;
 
-    return categoryFallback || nitnemSections[0] || {
+    return categoryFallback || canonicalSections[0] || {
       id: selectedSectionId || 'prabhat-aarambh-vandana',
       majorCategoryId: (selectedGranthCategory !== 'all' ? selectedGranthCategory : 'prabhat-path') as NitnemSection['majorCategoryId'],
       title: {
@@ -1419,7 +1458,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
       totalVerses: 0,
       verses: [],
     };
-  }, [selectedSectionId, selectedGranthCategory, nitnemSections]);
+  }, [selectedSectionId, selectedGranthCategory, canonicalSections, nitnemSections]);
 
   const versesList = useMemo<NitnemVersePair[]>(() => {
     if (currentSection?.verses && currentSection.verses.length > 0) {
@@ -1428,9 +1467,9 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
     return [];
   }, [currentSection]);
 
-  // Category-scoped ordered Granth sub-chapter sequence
+  // Category-scoped ordered Granth sub-chapter sequence (strictly canonical 67 chapters)
   const getGranthPlaylistContext = (sectionId: string) => {
-    const sec = nitnemSections.find(s => s.id === sectionId) || currentSection;
+    const sec = canonicalSections.find(s => s.id === sectionId) || currentSection;
     if (!sec) {
       return {
         granthSections: [] as NitnemSection[],
@@ -1439,7 +1478,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
         nextSection: null as NitnemSection | null,
       };
     }
-    const granthSections = nitnemSections.filter(s => s.majorCategoryId === sec.majorCategoryId);
+    const granthSections = canonicalSections.filter(s => s.majorCategoryId === sec.majorCategoryId);
     const idx = granthSections.findIndex(s => s.id === sec.id);
     const safeIdx = idx >= 0 ? idx : 0;
     const nextSec = safeIdx < granthSections.length - 1 ? granthSections[safeIdx + 1] : null;
@@ -1453,7 +1492,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
 
   const granthContext = useMemo(() => {
     return getGranthPlaylistContext(currentSection.id);
-  }, [currentSection, nitnemSections]);
+  }, [currentSection, canonicalSections]);
 
   // Peaceful gentle flower shower only when arriving at a populated final chapter of a major Nitnem path
   useEffect(() => {
@@ -1541,6 +1580,8 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
     return versesList.find(v => v.id === pinnedVerseId) || null;
   }, [versesList, pinnedVerseId]);
 
+  const pothiPagesCountRef = useRef<number>(1);
+
   // --- FRAMER MOTION SWIPE GESTURE NAVIGATION FOR BANI VERSES & CHAPTERS ---
   const handleFramerMotionDragEnd = (_: any, info: any) => {
     const swipeThreshold = 50;
@@ -1549,13 +1590,15 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
     // Prioritize horizontal swipe over vertical scroll
     if (Math.abs(info.offset.y) > Math.abs(info.offset.x)) return;
 
+    const totalFlipPages = Math.max(1, pothiPagesCountRef.current);
+
     // Swipe Left (Go to Next Verse, Page, or Next Section)
     if ((info.offset.x < -swipeThreshold || info.velocity.x < -velocityThreshold)) {
       if (isPageFlipMode) {
-        if (pageFlipIndex >= versesList.length - 1) {
+        if (pageFlipIndex >= totalFlipPages - 1) {
           handleNextSection();
         } else {
-          setPageFlipIndex(prev => Math.min(versesList.length - 1, prev + 1));
+          setPageFlipIndex(prev => Math.min(totalFlipPages - 1, prev + 1));
         }
       } else {
         if (activeVerseIndex >= versesList.length - 1) {
@@ -1600,10 +1643,10 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [activeVerseIndex, versesList.length]);
 
-  // Current section index in overall nitnemSections
+  // Current section index in canonical 67-chapter Nitnem sequence (-1 if viewing Opening Vandana)
   const currentOverallIndex = useMemo(() => {
-    return nitnemSections.findIndex(s => s.id === currentSection.id);
-  }, [currentSection.id, nitnemSections]);
+    return canonicalSections.findIndex(s => s.id === currentSection.id);
+  }, [currentSection.id, canonicalSections]);
 
   // Handle section switch & auto-scroll to top smoothly
   useEffect(() => {
@@ -1733,15 +1776,19 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
   };
 
   const handleNextSection = () => {
-    if (currentOverallIndex < nitnemSections.length - 1) {
-      const nextSec = nitnemSections[currentOverallIndex + 1];
+    if (currentOverallIndex < 0 && canonicalSections.length > 0) {
+      handleSelectSection(canonicalSections[0].id);
+      return;
+    }
+    if (currentOverallIndex < canonicalSections.length - 1) {
+      const nextSec = canonicalSections[currentOverallIndex + 1];
       handleSelectSection(nextSec.id);
     }
   };
 
   const handlePrevSection = () => {
     if (currentOverallIndex > 0) {
-      const prevSec = nitnemSections[currentOverallIndex - 1];
+      const prevSec = canonicalSections[currentOverallIndex - 1];
       handleSelectSection(prevSec.id);
     }
   };
@@ -1762,18 +1809,18 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
   // --- REGISTER GLOBAL MODE #7 CHAPTER NAVIGATOR ---
   const nitnemNavStateRef = useRef({
     currentOverallIndex,
-    totalSections: nitnemSections.length,
+    totalSections: canonicalSections.length,
     isPageFlipMode,
-    versesLength: versesList.length,
+    versesLength: isPageFlipMode ? pothiPagesCountRef.current : versesList.length,
     isLoadingCategoryData,
     isFullBaniAudioPlaying,
     handleNextSection,
   });
   nitnemNavStateRef.current = {
     currentOverallIndex,
-    totalSections: nitnemSections.length,
+    totalSections: canonicalSections.length,
     isPageFlipMode,
-    versesLength: versesList.length,
+    versesLength: isPageFlipMode ? pothiPagesCountRef.current : versesList.length,
     isLoadingCategoryData,
     isFullBaniAudioPlaying,
     handleNextSection,
@@ -1786,7 +1833,6 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
     return registerChapterNavigator({
       preferredContainerRef: (isZenMode || isFullscreen) ? containerRef : smoothScrollRef,
       hasNextChapter: () =>
-        nitnemNavStateRef.current.currentOverallIndex >= 0 &&
         nitnemNavStateRef.current.currentOverallIndex < nitnemNavStateRef.current.totalSections - 1,
       goToNextChapter: () => nitnemNavStateRef.current.handleNextSection(),
       isPageFlipActive: () => nitnemNavStateRef.current.isPageFlipMode,
@@ -1804,21 +1850,22 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
       isContentLoading: () => nitnemNavStateRef.current.isLoadingCategoryData,
       isScrollYielded: () => nitnemNavStateRef.current.isFullBaniAudioPlaying,
     });
-  }, [viewMode, isZenMode, isFullscreen, registerChapterNavigator, selectedSectionId, versesList.length]);
+  }, [viewMode, isZenMode, isFullscreen, registerChapterNavigator, selectedSectionId, versesList.length, isPageFlipMode]);
 
   // --- KEYBOARD SHORTCUTS FOR PAGE FLIP ---
   useEffect(() => {
     if (!isPageFlipMode) return;
     const handleKeyDown = (e: KeyboardEvent) => {
+      const maxPage = Math.max(0, pothiPagesCountRef.current - 1);
       if (e.key === 'ArrowRight' || e.key === 'PageDown') {
-        setPageFlipIndex((prev) => Math.min(versesList.length - 1, prev + 1));
+        setPageFlipIndex((prev) => Math.min(maxPage, prev + 1));
       } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
         setPageFlipIndex((prev) => Math.max(0, prev - 1));
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isPageFlipMode, versesList.length]);
+  }, [isPageFlipMode, selectedSectionId, versesList.length]);
 
   // Font size resolver (Devanagari/Gurmukhi mobile-safe scale)
   const getFontSizeClass = (level: ReaderFontSize) => {
@@ -1962,10 +2009,10 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
   const handleSelectCategory = (categoryId: string) => {
     setSelectedGranthCategory(categoryId);
     
-    // Automatically select the first section of the new category
+    // Automatically select the first canonical section of the new category
     const categorySections = categoryId === 'all' 
-      ? nitnemSections 
-      : nitnemSections.filter(s => s.majorCategoryId === categoryId);
+      ? canonicalSections 
+      : canonicalSections.filter(s => s.majorCategoryId === categoryId);
     
     if (categorySections.length > 0) {
       handleSelectSection(categorySections[0].id);
@@ -2536,75 +2583,210 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
     setPageFlipIndex(0);
   }, [selectedSectionId]);
 
-  // Memoized pages for 3D Pothi Flip Book Mode with hand touch/drag page-turning in sober colors
+  // Memoized unified single/multi-stanza pages for 3D Pothi Flip Book Mode (keeps full Shabads/chapters up to 15 stanzas on 1 continuous Panna)
   const pothiPages: PothiPageData[] = useMemo(() => {
-    return versesList.map((verse, idx) => {
-      const rawEn = verse.lines.en || [];
-      const hasValidRoman =
-        rawEn.length > 0 &&
-        rawEn.some((l) => Boolean(l?.trim()) && !/[\u0900-\u097F\u0A00-\u0A7F]/.test(l));
-      const resolvedEn = hasValidRoman
-        ? rawEn
-        : (verse.lines.hi || []).map((l) => (/[\u0900-\u097F]/.test(l) ? devanagariToRoman(l) : l));
+    const granthTitle = currentSection.title[language] || currentSection.title.hi;
 
-      return {
-        id: verse.id,
-        angNumber: idx + 1,
-        granthTitle: currentSection.title[language] || currentSection.title.hi,
-        chapterTitle: getVerseTypeLabel(verse.type || 'doha', verse.id, language),
+    if (versesList.length === 0) {
+      const rawBodyObj =
+        currentSection.body && typeof currentSection.body === 'object'
+          ? (currentSection.body as { hi?: string; pb?: string; en?: string })
+          : null;
+      const hiBody = (rawBodyObj?.hi || (typeof currentSection.body === 'string' ? currentSection.body : '') || currentSection.bodyHi || currentSection.moolVani || currentSection.content || '').trim();
+      const pbBody = (rawBodyObj?.pb || hiBody).trim();
+      const enBody = (rawBodyObj?.en || '').trim();
+      const hiLines = hiBody.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const pbLines = pbBody.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const enLines = enBody
+        ? enBody.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)
+        : hiLines.map((l) => (/[\u0900-\u097F]/.test(l) ? devanagariToRoman(l) : l));
+      const legacyBhav = (currentSection as unknown as { bhavarth?: { hi?: string; pb?: string; en?: string } }).bhavarth;
+
+      return [{
+        id: `${currentSection.id}-pothi-1`,
+        angNumber: 1,
+        granthTitle,
+        chapterTitle: granthTitle,
+        originalLines: { hi: hiLines, pb: pbLines, en: enLines },
+        bhavarth: legacyBhav?.hi || legacyBhav?.pb || legacyBhav?.en
+          ? {
+              hi: legacyBhav.hi || '',
+              pb: legacyBhav.pb || legacyBhav.hi || '',
+              en: legacyBhav.en || '',
+            }
+          : undefined,
+      }];
+    }
+
+    const perVerseBhavHi = versesList.map((v) => v.bhavarth?.hi?.trim() || '');
+    const nonEmptyUniqueHi = new Set(perVerseBhavHi.filter(Boolean));
+    const hasSharedBhavarth = versesList.length > 1 && nonEmptyUniqueHi.size === 1;
+    const sharedBhavSource = hasSharedBhavarth
+      ? versesList.find((v) => Boolean(v.bhavarth?.hi?.trim()))?.bhavarth
+      : undefined;
+    const sharedBottomBhavarthObj = sharedBhavSource
+      ? {
+          hi: sharedBhavSource.hi || '',
+          pb: sharedBhavSource.pb || sharedBhavSource.hi || '',
+          en: sharedBhavSource.en || '',
+        }
+      : undefined;
+
+    const chunkSize = 7;
+    const pages: PothiPageData[] = [];
+
+    for (let start = 0; start < versesList.length; start += chunkSize) {
+      const slice = versesList.slice(start, start + chunkSize);
+      const stanzas: PothiStanzaBlock[] = slice.map((verse) => {
+        const rawEn = verse.lines.en || [];
+        const hasValidRoman =
+          rawEn.length > 0 &&
+          rawEn.some((l) => Boolean(l?.trim()) && !/[\u0900-\u097F\u0A00-\u0A7F]/.test(l));
+        const resolvedEn = hasValidRoman
+          ? rawEn
+          : (verse.lines.hi || []).map((l) => (/[\u0900-\u097F]/.test(l) ? devanagariToRoman(l) : l));
+
+        const vBhav = !hasSharedBhavarth && (verse.bhavarth || verse.englishTranslation || verse.translationEn)
+          ? {
+              hi: verse.bhavarth?.hi || '',
+              pb: verse.bhavarth?.pb || verse.bhavarth?.hi || '',
+              en: verse.englishTranslation || verse.translationEn || verse.bhavarth?.en || '',
+            }
+          : undefined;
+
+        return {
+          id: verse.id,
+          verseType: getVerseTypeLabel(verse.type || 'doha', verse.id, language),
+          originalLines: {
+            hi: verse.lines.hi || [],
+            pb: verse.lines.pb || [],
+            en: resolvedEn,
+          },
+          bhavarth: vBhav,
+        };
+      });
+
+      const isLastChunk = start + chunkSize >= versesList.length;
+      const firstStanza = stanzas[0];
+      pages.push({
+        id: `${currentSection.id}-pothi-${pages.length + 1}`,
+        angNumber: pages.length + 1,
+        granthTitle,
+        chapterTitle: granthTitle,
         originalLines: {
-          hi: verse.lines.hi,
-          pb: verse.lines.pb,
-          en: resolvedEn,
+          hi: slice.flatMap((v) => v.lines.hi || []),
+          pb: slice.flatMap((v) => v.lines.pb || []),
+          en: stanzas.flatMap((s) => s.originalLines.en || []),
         },
-        bhavarth: (verse.bhavarth || verse.englishTranslation || verse.translationEn) ? {
-          hi: verse.bhavarth?.hi || '',
-          pb: verse.bhavarth?.pb || verse.bhavarth?.hi || '',
-          en: verse.englishTranslation || verse.translationEn || verse.bhavarth?.en || verse.bhavarth?.hi || '',
-        } : undefined
-      };
-    });
+        stanzas,
+        sharedBottomBhavarth: isLastChunk ? sharedBottomBhavarthObj : undefined,
+        bhavarth: stanzas.length === 1 ? firstStanza?.bhavarth : undefined,
+      });
+    }
+
+    return pages;
   }, [versesList, currentSection, language]);
+
+  pothiPagesCountRef.current = pothiPages.length;
 
   return (
     <div
       ref={containerRef}
       id="nitnem-gutka-reader-root"
       className={`min-h-screen overflow-y-auto overscroll-y-auto touch-pan-y transition-colors duration-300 ${currentThemeStyle.wrapperBg} ${
-        isZenMode || isFullscreen
-          ? 'fixed inset-0 z-50 overflow-y-auto p-0' 
-          : viewMode === 'reading' 
-          ? 'w-full p-0 pb-48 sm:pb-52' 
+        isZenMode && viewMode === 'reading'
+          ? 'fixed inset-0 z-[160] overflow-y-auto p-0 bg-[#FDF8EE] dark:bg-[#14100C]'
+          : isFullscreen
+          ? 'fixed top-[52px] inset-x-0 bottom-0 z-40 overflow-y-auto p-0'
+          : viewMode === 'reading'
+          ? 'w-full p-0 pb-48 sm:pb-52'
           : 'rounded-3xl p-3 sm:p-6 pb-36'
       }`}
     >
-      {/* Top Return Bar for Zen Mode - Centered so it never covers the Settings icon */}
-      {isZenMode && (
-        <button
+      {/* True Distraction-Free Zen Top Control Bar (ONLY Official Emblem, Satyanaam, Bhavarth Toggle & Exit Button) */}
+      {isZenMode && viewMode === 'reading' && (
+        <div
           id="nitnem-zen-topbar"
-          type="button"
-          onClick={() => {
-            setIsZenMode(false);
-            if (typeof document !== 'undefined' && document.fullscreenElement) {
-              document.exitFullscreen().catch(() => {});
-            }
-            window.dispatchEvent(new CustomEvent('sahebworld:fullscreen-change', { detail: { isFullscreen: false } }));
+          style={{
+            backgroundColor: isDarkMode ? 'rgba(20, 16, 12, 0.96)' : 'rgba(253, 248, 238, 0.96)',
+            borderColor: 'rgba(217, 119, 6, 0.35)',
           }}
-          className="fixed top-3 left-1/2 -translate-x-1/2 z-[100] min-h-[44px] px-4 py-2 rounded-full bg-[#8B2500] hover:bg-[#701D00] text-white text-xs sm:text-sm font-bold font-serif shadow-2xl transition-all cursor-pointer flex items-center gap-1.5 active:scale-95 border border-white/40 whitespace-nowrap"
-          title={language === 'pb' ? 'ਆਮ ਸਕ੍ਰੀਨ (ਵਾਪਸ ਆਓ)' : language === 'en' ? 'Normal Screen (Return)' : 'सामान्य स्क्रीन (वापस आएं)'}
+          className="fixed top-0 inset-x-0 z-[200] px-3 sm:px-5 py-2 border-b backdrop-blur-md shadow-sm flex items-center justify-between gap-2 print:hidden"
         >
-          <Minimize2 size={16} />
-          <span>
-            {language === 'pb'
-              ? 'ਆਮ ਸਕ੍ਰੀਨ (ਵਾਪਸ ਆਓ)'
-              : language === 'en'
-              ? 'Normal Screen (Return)'
-              : 'सामान्य स्क्रीन (वापस आएं)'}
-          </span>
-        </button>
+          <div className="flex items-center gap-2 min-w-0 shrink-0">
+            <img
+              src="https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797096804/saheb_world_logo_main.jpg"
+              onError={(e) => {
+                const imgEl = e.currentTarget;
+                if (!imgEl.dataset.localFallback) {
+                  imgEl.dataset.localFallback = '1';
+                  imgEl.src = '/saheb_world_logo_main.jpg';
+                }
+              }}
+              alt="Saheb World"
+              className="w-8 h-8 rounded-full overflow-hidden object-cover scale-[1.03] border border-amber-500/60 bg-[#FFFDF8] shrink-0 shadow-2xs"
+            />
+            <span
+              style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
+              className="text-xs sm:text-sm font-serif font-black tracking-wide whitespace-nowrap"
+            >
+              {language === 'pb' ? '।। ਸਤਯਨਾਮ ।।' : language === 'en' ? '|| Satyanaam ||' : '।। सत्यनाम ।।'}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={toggleAllBhavarth}
+              className={`min-h-[36px] px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold font-serif border transition cursor-pointer flex items-center gap-1 active:scale-95 whitespace-nowrap shrink-0 ${
+                showBhavarthGlobal
+                  ? 'bg-amber-600 text-white border-amber-700'
+                  : 'bg-amber-500/10 text-amber-900 dark:text-amber-200 border-amber-500/35 hover:bg-amber-500/20'
+              }`}
+              aria-pressed={showBhavarthGlobal}
+            >
+              {showBhavarthGlobal ? <Eye size={13} /> : <EyeOff size={13} />}
+              <span>{language === 'pb' ? 'ਭਾਵਾਰਥ' : language === 'en' ? 'Meaning' : 'भावार्थ'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                sacredHaptics.lightTap();
+                setIsZenMode(false);
+                setCurrentReadingMode('scroll');
+                try {
+                  localStorage.setItem('sahebworld_zen_mode', 'false');
+                } catch {}
+                window.dispatchEvent(new CustomEvent('sahebworld:zen-mode-change', { detail: { active: false } }));
+                window.dispatchEvent(new CustomEvent('sahebworld_toggle_zen_mode', { detail: { active: false } }));
+                if (typeof document !== 'undefined' && document.fullscreenElement) {
+                  document.exitFullscreen().catch(() => {});
+                }
+              }}
+              className="min-h-[36px] px-2.5 sm:px-3.5 py-1 rounded-full bg-[#8B2500] hover:bg-[#701D00] text-white text-[11px] sm:text-xs font-bold font-serif transition cursor-pointer flex items-center gap-1 active:scale-95 whitespace-nowrap shrink-0 shadow-xs"
+              title={
+                language === 'pb'
+                  ? 'ਆਮ ਸਕ੍ਰੀਨ (ਵਾਪਸ ਆਓ)'
+                  : language === 'en'
+                  ? 'Normal Screen (Return)'
+                  : 'सामान्य स्क्रीन (वापस आएँ)'
+              }
+            >
+              <X size={13} className="shrink-0" />
+              <span>
+                {language === 'pb'
+                  ? 'ਆਮ ਸਕ੍ਰੀਨ (ਵਾਪਸ ਆਓ)'
+                  : language === 'en'
+                  ? 'Normal Screen (Return)'
+                  : 'सामान्य स्क्रीन (वापस आएँ)'}
+              </span>
+            </button>
+          </div>
+        </div>
       )}
-      {/* High-Contrast Sacred Header: Shown on Index Selection OR Fullscreen Mode (Removed duplicate maroon bar during normal reading) */}
-      {(viewMode === 'selection' || isFullscreen) && (
+      {/* High-Contrast Sacred Header: Shown on Index Selection OR Fullscreen Mode (Hidden during Zen Mode) */}
+      {(viewMode === 'selection' || (isFullscreen && !isZenMode)) && (
       <div
         id={isFullscreen ? 'nitnem-fullscreen-topbar' : undefined}
         className={`bg-gradient-to-r from-[#7C1D00]/95 via-[#8B2500]/95 to-[#9A3412]/95 backdrop-blur-md text-white px-2.5 py-2.5 sm:px-4 sm:py-2.5 flex flex-col sm:flex-row sm:flex-nowrap sm:items-center sm:justify-between gap-2 sm:gap-3 shadow-md ${isFullscreen ? 'sticky top-0 z-30' : 'relative z-20 rounded-t-2xl'} border-b border-amber-300/25 w-full overflow-hidden`}
@@ -2620,6 +2802,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                   } else {
                     stopAllAudioPlayback();
                   }
+                  setIsZenMode(false);
                   setViewMode('selection');
                   stopMode7AutoScroll(false);
                 }}
@@ -3157,68 +3340,32 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
               )}
             </div>
 
-            {/* 3. EXACT 7-SECTION TRADITIONAL GUTKA INDEX + ALL ADMIN INJECTED CHAPTERS */}
+            {/* 3. STRICT 7-SECTION INDEX FROM nitnemMasterIndex.json */}
             {!isIndexSectionCollapsed && (
               <div className="space-y-4">
                 {filteredGranthSuchi.map((section: GranthSuchiSection) => {
                   const sectionTitle = getLocalizedChapterTitle(section, language);
-                  const traditionalOutline: NitnemOutlineChapter[] =
-                    TRADITIONAL_GUTKA_OUTLINES[section.major_category_id] || [];
-                  const liveCatSections = nitnemSections.filter(
+                  const liveCatSections = canonicalSections.filter(
                     (s) => s.majorCategoryId === section.major_category_id
                   );
                   const liveById = new Map(liveCatSections.map((s) => [s.id, s]));
-                  const coveredLiveIds = new Set<string>();
 
-                  const findLiveForTitle = (secId: string, hindiTitle: string): NitnemSection | undefined => {
-                    const direct = liveById.get(secId);
+                  const findLiveForSubChapter = (sub: SubChapterIndexItem): NitnemSection | undefined => {
+                    const resolvedId = resolveNitnemSectionId(sub, section);
+                    const direct = liveById.get(resolvedId);
                     if (direct && direct.verses && direct.verses.length > 0) return direct;
-                    const fFull = normalizeNitnemTitleFuzzy(hindiTitle, false);
-                    const fCore = normalizeNitnemTitleFuzzy(hindiTitle, true);
+                    const fFull = normalizeNitnemTitleFuzzy(sub.hindi, false);
+                    const fCore = normalizeNitnemTitleFuzzy(sub.hindi, true);
                     const fuzzy = liveCatSections.find((s) => {
                       if (!s.verses || s.verses.length === 0) return false;
                       const sFull = normalizeNitnemTitleFuzzy(s.title.hi, false);
                       const sCore = normalizeNitnemTitleFuzzy(s.title.hi, true);
                       return (fFull && sFull === fFull) || (fCore && sCore === fCore);
                     });
-                    if (fuzzy) {
-                      coveredLiveIds.add(fuzzy.id);
-                      return fuzzy;
-                    }
-                    return direct;
+                    return fuzzy || direct;
                   };
 
-                  const visibleOutlineChapters = traditionalOutline.filter((chapter) => {
-                    const targetId =
-                      chapter.sectionId ||
-                      chapter.children?.[0]?.section_id ||
-                      resolveNitnemSectionId({ id: `${section.section_id}_1`, hindi: '', punjabi: '' }, section);
-                    const directOrFuzzy = findLiveForTitle(targetId, chapter.hindi);
-                    let anyPresent = Boolean(directOrFuzzy || liveById.has(targetId));
-                    if (directOrFuzzy) coveredLiveIds.add(directOrFuzzy.id);
-                    if (liveById.has(targetId)) coveredLiveIds.add(targetId);
-                    if (chapter.children && chapter.children.length > 0) {
-                      chapter.children.forEach((child) => {
-                        const childSecId = resolveNitnemSectionId(child, section);
-                        const childMatch = findLiveForTitle(childSecId, child.hindi);
-                        if (childMatch || liveById.has(childSecId)) {
-                          if (childMatch) coveredLiveIds.add(childMatch.id);
-                          coveredLiveIds.add(childSecId);
-                          anyPresent = true;
-                        }
-                      });
-                    }
-                    // Keep built-in card when category hasn't deleted it (or if liveCatSections is still empty)
-                    return liveCatSections.length === 0 || anyPresent;
-                  });
-
-                  const extraLiveSections = liveCatSections
-                    .filter((s) => !coveredLiveIds.has(s.id))
-                    .sort((a, b) => (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER));
-
-                  const totalMainCardsCount = visibleOutlineChapters.length + extraLiveSections.length;
-                  const totalPartsCount = Math.max(liveCatSections.length, section.sub_chapters.length);
-                  const hasOutlineChapters = totalMainCardsCount > 0;
+                  const totalSubChaptersCount = section.sub_chapters.length;
                   const isSecCollapsed = !!collapsedIndexSections[section.section_id];
                   const isRecommendedSec = section.major_category_id === smartRecommendation.primaryCategoryId;
                   const isPurnimaSec = smartRecommendation.isPurnimaToday && section.major_category_id === 'poonam-mahatmya';
@@ -3273,12 +3420,12 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                               )}
                             </div>
                             <span style={{ color: theme.textSecondary }} className="text-[0.6875rem] font-mono block truncate">
-                              {hasOutlineChapters && (totalMainCardsCount > 1 || (visibleOutlineChapters[0]?.children?.length ?? 0) > 0)
+                              {totalSubChaptersCount > 1
                                 ? (language === 'pb'
-                                    ? `${totalMainCardsCount} ਮੁੱਖ ਅਧਿਆਇ (${totalPartsCount} ਪਾਠ)`
+                                    ? `${totalSubChaptersCount} ਪਾਠ`
                                     : language === 'en'
-                                    ? `${totalMainCardsCount} Chapters (${totalPartsCount} Parts)`
-                                    : `${totalMainCardsCount} मुख्य अध्याय (${totalPartsCount} पाठ)`)
+                                    ? `${totalSubChaptersCount} Chapters`
+                                    : `${totalSubChaptersCount} अध्याय / पाठ`)
                                 : (language === 'pb' ? 'ਸੰਪੂਰਨ ਪਾਠ' : language === 'en' ? 'Complete Recitation' : 'सम्पूर्ण पाठ')}
                             </span>
                           </div>
@@ -3288,13 +3435,14 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                           <button
                             type="button"
                             onClick={() => {
-                              const outlineTarget =
-                                visibleOutlineChapters[0]?.sectionId ||
-                                extraLiveSections[0]?.id ||
-                                liveCatSections[0]?.id ||
-                                resolveNitnemSectionId({ id: `${section.section_id}_1`, hindi: '', punjabi: '' }, section);
-                              handleSelectSection(outlineTarget);
-                              setViewMode('reading');
+                              const firstSub = section.sub_chapters[0];
+                              const firstTarget = firstSub
+                                ? resolveNitnemSectionId(firstSub, section)
+                                : liveCatSections[0]?.id || '';
+                              if (firstTarget) {
+                                handleSelectSection(firstTarget);
+                                setViewMode('reading');
+                              }
                             }}
                             style={{
                               backgroundColor: theme.buttonPrimaryBg,
@@ -3330,45 +3478,27 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                         </div>
                       </div>
 
-                      {/* Chapters & Sub-Chapters List (Built-in + Live Merged Admin Chapters) */}
+                      {/* Strict Master Index Sub-Chapters Grid */}
                       {!isSecCollapsed && (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1">
-                          {visibleOutlineChapters.map((chapter) => {
-                            const rawTargetId =
-                              chapter.sectionId ||
-                              chapter.children?.[0]?.section_id ||
-                              resolveNitnemSectionId({ id: `${section.section_id}_1`, hindi: '', punjabi: '' }, section);
-                            const liveSection = findLiveForTitle(rawTargetId, chapter.hindi);
+                          {section.sub_chapters.map((sub: SubChapterIndexItem, subIdx: number) => {
+                            const rawTargetId = resolveNitnemSectionId(sub, section);
+                            const liveSection = findLiveForSubChapter(sub);
                             const targetSectionId = liveSection?.id || rawTargetId;
-
-                            const defaultChapterTitle =
-                              language === 'pb'
-                                ? chapter.punjabi
-                                : language === 'en'
-                                ? chapter.english
-                                : chapter.hindi;
-                            const chapterTitle =
-                              (!chapter.children || chapter.children.length === 0) && liveSection?.verses && liveSection.verses.length > 0 && liveSection.title?.[language]
-                                ? liveSection.title[language]
-                                : defaultChapterTitle;
-
+                            const chapterTitle = getLocalizedSubChapterTitle(sub, language);
                             const chapterSubtitle =
                               language === 'pb'
-                                ? chapter.subtitle_pb
+                                ? sub.subtitle_pb
                                 : language === 'en'
-                                ? chapter.subtitle_en
-                                : chapter.subtitle_hi;
-                            const badgeNumber =
-                              liveSection?.order && (!chapter.children || chapter.children.length === 0)
-                                ? String(liveSection.order)
-                                : chapter.number;
+                                ? sub.subtitle_en
+                                : sub.subtitle_hi;
                             const verseCount = liveSection?.verses?.length || 0;
                             const isMadhyahnHighlighted =
                               smartRecommendation.prahar === 'noon' && targetSectionId === 'gayatri-madhyahan';
 
                             return (
                               <div
-                                key={`${section.section_id}-${chapter.number}-${targetSectionId}`}
+                                key={`${section.section_id}-${sub.id}-${targetSectionId}`}
                                 onClick={() => {
                                   handleSelectSection(targetSectionId);
                                   setViewMode('reading');
@@ -3390,7 +3520,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                       }}
                                       className="text-[0.6875rem] font-mono font-bold px-2 py-0.5 rounded-lg border shrink-0"
                                     >
-                                      {badgeNumber}
+                                      {subIdx + 1}
                                     </span>
                                     <div className="min-w-0">
                                       <h4 style={{ color: theme.textPrimary }} className="font-serif font-bold text-xs sm:text-sm leading-snug line-clamp-2">
@@ -3401,7 +3531,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                           ({chapterSubtitle})
                                         </p>
                                       )}
-                                      {verseCount > 0 && (!chapter.children || chapter.children.length === 0) && (
+                                      {verseCount > 0 && (
                                         <p style={{ color: theme.accentGold }} className="text-[0.625rem] font-mono font-bold truncate mt-0.5">
                                           ✓ {verseCount} {rt.pad}
                                         </p>
@@ -3431,117 +3561,6 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                       className="w-9 h-9 rounded-full flex items-center justify-center hover:scale-105 transition cursor-pointer shadow-2xs"
                                       title={language === 'pb' ? 'ਸੁਣੋ' : language === 'en' ? 'Listen' : 'श्रवण'}
                                       aria-label={`Play ${chapterTitle}`}
-                                    >
-                                      <Play size={13} className="ml-0.5" />
-                                    </button>
-                                    <ChevronRight size={15} style={{ color: theme.accentGold }} className="group-hover:translate-x-0.5 transition-transform" />
-                                  </div>
-                                </div>
-
-                                {/* Nested Sub-Items (e.g., गुरु महिमा १/२/शतक सार, गौड़ी १..५, अष्टक १..३, आरती १..४, विनती १..२) */}
-                                {chapter.children && chapter.children.length > 0 && (
-                                  <div style={{ borderColor: theme.cardBorder }} className="flex flex-wrap gap-1.5 pt-2 border-t">
-                                    {chapter.children.map((child) => {
-                                      const rawChildId = resolveNitnemSectionId(child, section);
-                                      const childLive = findLiveForTitle(rawChildId, child.hindi);
-                                      const childSecId = childLive?.id || rawChildId;
-                                      if (liveCatSections.length > 0 && !childLive) return null;
-                                      const childTitle =
-                                        (childLive?.verses && childLive.verses.length > 0 && childLive.title?.[language]) ||
-                                        getLocalizedSubChapterTitle(child, language);
-                                      return (
-                                        <button
-                                          key={child.id}
-                                          type="button"
-                                          onClick={(e) => {
-                                            e.stopPropagation();
-                                            handleSelectSection(childSecId);
-                                            setViewMode('reading');
-                                          }}
-                                          style={{
-                                            backgroundColor: theme.cardBg,
-                                            color: theme.sacredMaroon,
-                                            borderColor: childLive && childLive.verses.length > 0 ? theme.accentGold : theme.cardBorder,
-                                          }}
-                                          className="min-h-[36px] px-2.5 py-1 rounded-xl border text-[0.6875rem] font-serif font-bold hover:brightness-95 transition cursor-pointer"
-                                        >
-                                          {childTitle}
-                                          {childLive && childLive.verses.length > 0 ? ` (${childLive.verses.length})` : ''}
-                                        </button>
-                                      );
-                                    })}
-                                  </div>
-                                )}
-                              </div>
-                            );
-                          })}
-
-                          {/* Additional / Admin-Injected Chapters not matched to static outline cards */}
-                          {extraLiveSections.map((extraSec, extraIdx) => {
-                            const extraTitle = extraSec.title[language] || extraSec.title.hi;
-                            const extraSub = extraSec.subtitle?.[language] || extraSec.subtitle?.hi;
-                            const badgeNum = extraSec.order ?? (visibleOutlineChapters.length + extraIdx + 1);
-                            return (
-                              <div
-                                key={`${section.section_id}-extra-${extraSec.id}`}
-                                onClick={() => {
-                                  handleSelectSection(extraSec.id);
-                                  setViewMode('reading');
-                                }}
-                                style={{
-                                  backgroundColor: theme.bgSecondary,
-                                  borderColor: theme.accentGold,
-                                  color: theme.textPrimary,
-                                }}
-                                className="rounded-2xl p-3 flex flex-col justify-between gap-2.5 transition-all group cursor-pointer border backdrop-blur-sm shadow-2xs hover:shadow-sm"
-                              >
-                                <div className="flex items-center justify-between gap-2">
-                                  <div className="flex items-center gap-2.5 min-w-0 pr-1">
-                                    <span
-                                      style={{
-                                        backgroundColor: theme.stepActiveBg,
-                                        color: theme.sacredMaroon,
-                                        borderColor: theme.accentGold,
-                                      }}
-                                      className="text-[0.6875rem] font-mono font-bold px-2 py-0.5 rounded-lg border shrink-0"
-                                    >
-                                      {badgeNum}
-                                    </span>
-                                    <div className="min-w-0">
-                                      <h4 style={{ color: theme.textPrimary }} className="font-serif font-bold text-xs sm:text-sm leading-snug line-clamp-2">
-                                        {extraTitle}
-                                      </h4>
-                                      {extraSub && extraSub !== extraTitle && (
-                                        <p style={{ color: theme.textSecondary }} className="text-[0.6875rem] font-serif opacity-80 truncate mt-0.5">
-                                          ({extraSub})
-                                        </p>
-                                      )}
-                                      {extraSec.verses.length > 0 && (
-                                        <p style={{ color: theme.accentGold }} className="text-[0.625rem] font-mono font-bold truncate mt-0.5">
-                                          ✓ {extraSec.verses.length} {rt.pad}
-                                        </p>
-                                      )}
-                                    </div>
-                                  </div>
-
-                                  <div className="flex items-center gap-1 shrink-0">
-                                    <button
-                                      type="button"
-                                      onClick={(e) => {
-                                        e.stopPropagation();
-                                        handleSelectSection(extraSec.id);
-                                        setViewMode('reading');
-                                        if (extraSec.verses && extraSec.verses.length > 0) {
-                                          setTimeout(() => handlePlayVoice(extraSec.verses[0]), 300);
-                                        }
-                                      }}
-                                      style={{
-                                        backgroundColor: theme.buttonPrimaryBg,
-                                        color: theme.buttonPrimaryText,
-                                      }}
-                                      className="w-9 h-9 rounded-full flex items-center justify-center hover:scale-105 transition cursor-pointer shadow-2xs"
-                                      title={language === 'pb' ? 'ਸੁਣੋ' : language === 'en' ? 'Listen' : 'श्रवण'}
-                                      aria-label={`Play ${extraTitle}`}
                                     >
                                       <Play size={13} className="ml-0.5" />
                                     </button>
@@ -3605,8 +3624,8 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                 ) : (
                   <div
                     onClick={() => {
-                      if (nitnemSections[0]?.id) {
-                        handleSelectSection(nitnemSections[0].id);
+                      if (canonicalSections[0]?.id) {
+                        handleSelectSection(canonicalSections[0].id);
                         setViewMode('reading');
                       }
                     }}
@@ -3632,7 +3651,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                           {language === 'pb' ? 'ਅੰਮ੍ਰਿਤਵੇਲਾ ਨਿਤਨੇਮ' : language === 'en' ? 'Daily Nitnem' : 'अमृतवेला नितनेम'}
                         </span>
                         <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-sm">
-                          {nitnemSections[0]?.title[language] || nitnemSections[0]?.title.hi || getLocalizedBookTitle(language)}
+                          {canonicalSections[0]?.title[language] || canonicalSections[0]?.title.hi || getLocalizedBookTitle(language)}
                         </h4>
                       </div>
                     </div>
@@ -3827,8 +3846,8 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
           /* ========================================================================= */
           <div className="w-full max-w-6xl mx-auto px-1 sm:px-4 relative flex flex-col">
             
-            {/* Divya Shvas Chakra overlay when active */}
-            {showBreathingGuide && (
+            {/* Divya Shvas Chakra overlay when active (Hidden in Zen Mode) */}
+            {showBreathingGuide && !isZenMode && (
               <div className="my-2 p-3 bg-amber-500/10 dark:bg-amber-500/5 rounded-3xl border-2 border-amber-400/50 flex flex-col items-center justify-center gap-2 animate-pulse shadow-sm shrink-0">
                 <h4 className="font-serif font-black text-xs text-amber-950 dark:text-amber-200">
                   🌀 {language === 'pb' ? 'ਦਿਵਯ ਸ਼ਵਾਸ ਚੱਕਰ (ਪ੍ਰਾਣਾਯਾਮ ਸਾਧਨਾ)' : language === 'en' ? 'Divine Breathing Cycle' : 'दिव्य श्वास चक्र (प्राणायाम साधना)'}
@@ -3886,9 +3905,24 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                     scrollSnapType: (isAutoPlaying || isFullBaniAudioPlaying || isPureVaniMode) ? 'none' : 'y mandatory',
                   }}
                 >
-                  <div className={`${isPureVaniMode ? 'max-w-3xl mx-auto space-y-5 pb-40 sm:pb-44 pt-4 sm:pt-6 px-3 sm:px-6' : 'space-y-6 pb-44 sm:pb-48 pt-4 sm:pt-6 px-3 sm:px-4'}`}>
+                  <div className={`${
+                    isZenMode
+                      ? 'max-w-3xl mx-auto space-y-4 pb-16 pt-16 sm:pt-20 px-3 sm:px-6'
+                      : isPureVaniMode
+                      ? 'max-w-3xl mx-auto space-y-5 pb-40 sm:pb-44 pt-4 sm:pt-6 px-3 sm:px-6'
+                      : 'space-y-6 pb-44 sm:pb-48 pt-4 sm:pt-6 px-3 sm:px-4'
+                  }`}>
                     {/* Top Sacred Section Header Card */}
-                    {isPureVaniMode ? (
+                    {isZenMode ? (
+                      <div
+                        id="nitnem-reading-top-header"
+                        className="py-2 px-3 text-center"
+                      >
+                        <h2 style={{ color: theme.sacredMaroon }} className="text-lg sm:text-2xl font-black font-serif">
+                          {currentSection.title[language] || currentSection.title.hi}
+                        </h2>
+                      </div>
+                    ) : isPureVaniMode ? (
                       <div
                         id="nitnem-reading-top-header"
                         className="py-3 px-4 border-b border-amber-500/25 text-center space-y-1"
@@ -4429,7 +4463,8 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                           id="nitnem-unified-chapter-card"
                           className={`rounded-3xl border-2 backdrop-blur-md shadow-md overflow-hidden transition-colors duration-200 ${currentThemeStyle.cardBg} ${currentThemeStyle.cardBorder}`}
                         >
-                          {/* SINGLE TOP ACTION BAR + ONE MASTER BHAVARTH TOGGLE */}
+                          {/* SINGLE TOP ACTION BAR + ONE MASTER BHAVARTH TOGGLE (Hidden in Zen Mode) */}
+                          {!isZenMode && (
                           <div className="px-3.5 sm:px-6 py-3 border-b border-amber-500/25 bg-amber-500/5 dark:bg-amber-950/30 flex flex-wrap items-center justify-between gap-2">
                             <div className="flex items-center gap-2 min-w-0">
                               <span className={`text-xs font-serif font-bold truncate ${currentThemeStyle.accentText}`}>
@@ -4552,6 +4587,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                               </button>
                             </div>
                           </div>
+                          )}
 
                           {/* UNIFIED PARCHMENT BODY */}
                           <div className="px-3.5 sm:px-8 py-5 sm:py-7 space-y-4">
@@ -4692,7 +4728,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                     })()}
 
                     {/* Section Life Message / Jeevan Sandesh Card */}
-                    {!isPureVaniMode && versesList.length > 0 && currentSection.lifeMessage && (
+                    {!isPureVaniMode && !isZenMode && versesList.length > 0 && currentSection.lifeMessage && (
                       <div
                         style={{
                           backgroundColor: theme.cardBg,
@@ -4714,7 +4750,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                     )}
 
                     {/* Seamless Flow Next Sub-Chapter Card OR Peaceful End-of-Path Flower Blessing & Daily Haziri (only when verses exist) */}
-                    {!isPureVaniMode && versesList.length > 0 && (
+                    {!isPureVaniMode && !isZenMode && versesList.length > 0 && (
                       granthContext.nextSection ? (
                         <div
                           style={{
@@ -4821,7 +4857,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                               </span>
                             </button>
 
-                            {currentOverallIndex < nitnemSections.length - 1 && (
+                            {currentOverallIndex < canonicalSections.length - 1 && (
                               <button
                                 type="button"
                                 onClick={handleNextSection}
@@ -4870,12 +4906,14 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                     themeMode={readerTheme}
                     fontSize={fontSizeLevel}
                     onFontSizeChange={(size) => handleSetLocalFontSizeLevel(size)}
+                    showBhavarth={showBhavarthGlobal}
+                    onToggleBhavarth={toggleAllBhavarth}
                     onPageChange={(idx) => {
                       setPageFlipIndex(idx);
                       setActiveVerseIndex(idx);
                     }}
                     hasPrevBoundary={currentOverallIndex > 0}
-                    hasNextBoundary={currentOverallIndex < nitnemSections.length - 1}
+                    hasNextBoundary={currentOverallIndex < canonicalSections.length - 1}
                     onBoundaryPrev={handlePrevSection}
                     onBoundaryNext={handleNextSection}
                     onSaveBookmark={(vId) => handleMarkVerseRead(vId)}
@@ -4898,8 +4936,8 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
         <div className="h-16" />
       </div>
 
-      {/* FIXED FOOTER NAVIGATION PANEL ("पिछला पाठ / अगला पाठ") - Hidden in Pure Vani Audio Mode to keep mobile sticky footprint <= 15% */}
-      {viewMode === 'reading' && !isPureVaniMode && (
+      {/* FIXED FOOTER NAVIGATION PANEL ("पिछला पाठ / अगला पाठ") - Hidden in Pure Vani Audio Mode & Zen Mode */}
+      {viewMode === 'reading' && !isPureVaniMode && !isZenMode && (
         <footer
           style={{
             backgroundColor: theme.cardBg,
@@ -4913,14 +4951,14 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
             <button
               type="button"
               onClick={handlePrevSection}
-              disabled={currentOverallIndex === 0}
-              style={currentOverallIndex !== 0 ? {
+              disabled={currentOverallIndex <= 0}
+              style={currentOverallIndex > 0 ? {
                 backgroundColor: theme.bgSecondary,
                 borderColor: theme.accentGold,
                 color: theme.sacredMaroon,
               } : undefined}
               className={`min-h-[44px] flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0 ${
-                currentOverallIndex === 0
+                currentOverallIndex <= 0
                   ? 'opacity-30 cursor-not-allowed bg-gray-100 dark:bg-zinc-800 text-gray-400'
                   : 'border hover:opacity-90 active:scale-95 shadow-xs'
               }`}
@@ -4932,7 +4970,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
             {/* Center Paath Progress / Title */}
             <div className="text-center px-1 flex-1 min-w-0">
               <span style={{ color: theme.accentGold }} className="text-[0.625rem] sm:text-[0.6875rem] font-mono font-black uppercase tracking-wider block truncate">
-                {rt?.textSwaroop || 'पाठ'} {currentOverallIndex + 1} / {nitnemSections.length}
+                {`${rt?.textSwaroop || 'पाठ'} ${Math.max(0, currentOverallIndex) + 1} / ${canonicalSections.length}`}
               </span>
               <p style={{ color: theme.textPrimary }} className="text-xs sm:text-sm font-serif font-black truncate mt-0.5">
                 {currentSection?.title?.[language] || currentSection?.title?.hi || ''}
@@ -4943,13 +4981,13 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
             <button
               type="button"
               onClick={handleNextSection}
-              disabled={currentOverallIndex === nitnemSections.length - 1}
-              style={currentOverallIndex !== nitnemSections.length - 1 ? {
+              disabled={currentOverallIndex >= canonicalSections.length - 1}
+              style={currentOverallIndex < canonicalSections.length - 1 ? {
                 backgroundColor: theme.buttonPrimaryBg,
                 color: theme.buttonPrimaryText,
               } : undefined}
               className={`min-h-[44px] flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0 ${
-                currentOverallIndex === nitnemSections.length - 1
+                currentOverallIndex >= canonicalSections.length - 1
                   ? 'opacity-30 cursor-not-allowed bg-gray-100 dark:bg-zinc-800 text-gray-400'
                   : 'hover:opacity-95 shadow-md active:scale-95'
               }`}

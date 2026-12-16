@@ -1078,6 +1078,234 @@ Strict spelling requirements:
     });
   });
 
+  // Auto Sakhi Card Generator: Multilingual Commentary (strict spelling) + Context-Aware Visual Scene
+  app.post('/api/sakhi-card/generate', async (req, res) => {
+    const rawSakhi = typeof req.body?.sakhi === 'string' ? req.body.sakhi.trim() : '';
+    if (!rawSakhi) {
+      return res.status(400).json({ error: 'Sakhi text is required.' });
+    }
+
+    const cleanSakhi = rawSakhi
+      .replace(/^(?:🌹\s*)?(?:[।॥|]{1,2}\s*)?(?:सत्यनाम|सतनाम|ਸਤਯਨਾਮ|ਸਤਨਾਮ|ਸਤਿਨਾਮ|Satyanaam|Satnaam|Satnam)\s*(?:[।॥|]{1,2})?(?:\s*🌹)?\s*/gi, '')
+      .replace(/\s*(?:[।॥|]{1,2}\s*)?(?:साहेब\s*बं?दगी(?:\s*साहेब)?|साहिब\s*बं?दगी(?:\s*साहिब)?|ਸਾਹੇਬ\s*ਬੰਦਗੀ(?:\s*ਸਾਹੇਬ)?|ਸਾਹਿਬ\s*ਬੰਦਗੀ(?:\s*ਸਾਹਿਬ)?|Saheb\s*Bandagi(?:\s*Saheb)?|Sahib\s*Bandagi(?:\s*Sahib)?)\s*(?:[।॥|]{1,2})?(?:\s*🙏)?$/gi, '')
+      .trim();
+
+    function enforceCommentarySpellingServer(text: string, lang: 'hi' | 'pb' | 'en'): string {
+      if (!text) return '';
+      const protectedTokens: string[] = [];
+      let s = String(text).replace(
+        /(?:श्री|ਸ੍ਰੀ|Sri)?\s*(?:गुरु|ਗੁਰੂ|Guru)\s*(?:ग्रंथ|ਗ੍ਰੰਥ|Granth)\s*(?:साहिब|ਸਾਹਿਬ|Sahib)(?:\s*(?:जी|ਜੀ|Ji))?/gi,
+        (match) => {
+          const tok = `__SRV_SC_${protectedTokens.length}__`;
+          protectedTokens.push(match);
+          return tok;
+        }
+      );
+      if (lang === 'hi') {
+        s = s
+          .replace(/सद्गुरु|सतगुरू/g, 'सतगुरु')
+          .replace(/सतनाम|सत्नाम|सत्य\s*नाम/g, 'सत्यनाम')
+          .replace(/साहिब|साहब/g, 'साहेब');
+      } else if (lang === 'pb') {
+        s = s
+          .replace(/ਸਤਿਗੁਰੂ|ਸਤਿਗੁਰ/g, 'ਸਤਗੁਰੂ')
+          .replace(/ਸਤਿਨਾਮ(?!ੁ)|ਸਤਨਾਮ|ਸਤ੍ਯਨਾਮ/g, 'ਸਤਯਨਾਮ')
+          .replace(/ਸਾਹਿਬ|ਸਾਹਬ/g, 'ਸਾਹੇਬ');
+      } else {
+        s = s
+          .replace(/\bSadguru\b/gi, 'Satguru')
+          .replace(/\bSatnam\b/gi, 'Satyanaam')
+          .replace(/\bSatya[\s-]*nam\b/gi, 'Satyanaam')
+          .replace(/\bSatya[\s-]+naam\b/gi, 'Satyanaam')
+          .replace(/\bSahib\b/gi, 'Saheb');
+      }
+      protectedTokens.forEach((orig, idx) => {
+        s = s.replace(`__SRV_SC_${idx}__`, orig);
+      });
+      return s.trim();
+    }
+
+    function detectSceneFallback(verse: string) {
+      const lower = verse.toLowerCase();
+      if (/कस्तूरी|कुंडल|मृग|बन|हिरन|kasturi|mrig|deer|forest|ਜੰਗਲ|ਮ੍ਰਿਗ/.test(lower)) {
+        return {
+          sceneId: 'forest_deer',
+          moodLabel: 'Misty Emerald Forest & Spotted Deer at Dawn',
+          palette: { skyTop: '#062c22', skyMid: '#0f4c3a', skyBottom: '#1c1917', glowColor: '#f59e0b', accentColor: '#fcd34d' },
+          motif: 'deer',
+        };
+      }
+      if (/कमल|नीर|तालाब|सरवर|लहरतारा|lotus|pond|kamal|ਕਮਲ/.test(lower)) {
+        return {
+          sceneId: 'lotus_dawn',
+          moodLabel: 'Sacred Lotus Sanctuary at Golden Dawn',
+          palette: { skyTop: '#2b1025', skyMid: '#6b2145', skyBottom: '#160c14', glowColor: '#fbbf24', accentColor: '#f9a8d4' },
+          motif: 'lotus',
+        };
+      }
+      if (/दीपक|ज्योति|बाती|तेल|अंधियारा|diya|lamp|deepak|light|ਦੀਵਾ|ਜੋਤ/.test(lower)) {
+        return {
+          sceneId: 'diya_sanctum',
+          moodLabel: 'Luminous Earthen Diya in Tranquil Twilight',
+          palette: { skyTop: '#1a0b07', skyMid: '#451a08', skyBottom: '#120704', glowColor: '#fb923c', accentColor: '#fde68a' },
+          motif: 'diya',
+        };
+      }
+      if (/बूँद|बूंद|समुंद|सागर|दरिया|नदिया|ocean|drop|sea|ਸਮੁੰਦ|ਬੂੰਦ/.test(lower)) {
+        return {
+          sceneId: 'ocean_drop',
+          moodLabel: 'Infinite Horizon & Golden Concentric Ripples',
+          palette: { skyTop: '#0c1930', skyMid: '#1e3a5f', skyBottom: '#081121', glowColor: '#38bdf8', accentColor: '#fde047' },
+          motif: 'ocean',
+        };
+      }
+      if (/झीनी|चदरिया|तानी|बीन|weaver|chadariya|loom|ਚਦਰਿਆ/.test(lower)) {
+        return {
+          sceneId: 'loom_kashi',
+          moodLabel: 'Golden Luminous Threads & Serene Sanctum',
+          palette: { skyTop: '#29150b', skyMid: '#5b2b13', skyBottom: '#160b06', glowColor: '#f59e0b', accentColor: '#fed7aa' },
+          motif: 'loom',
+        };
+      }
+      if (/गुरु|सतगुरु|गोविंद|चरन|साहिब|साहेब|guru|satguru|govind|ਗੁਰੂ|ਸਤਗੁਰੂ/.test(lower)) {
+        return {
+          sceneId: 'guru_radiance',
+          moodLabel: 'Radiant Golden Guru-Grace Halo & Sanctuary',
+          palette: { skyTop: '#330d07', skyMid: '#6e1d0f', skyBottom: '#1c0704', glowColor: '#fbbf24', accentColor: '#fef08a' },
+          motif: 'halo',
+        };
+      }
+      return {
+        sceneId: 'mountain_sunrise',
+        moodLabel: 'Serene Saffron Sunrise & Himalayan Stillness',
+        palette: { skyTop: '#1e1b4b', skyMid: '#7c2d12', skyBottom: '#18100d', glowColor: '#f59e0b', accentColor: '#fde68a' },
+        motif: 'sunrise',
+      };
+    }
+
+    const fallbackScene = detectSceneFallback(cleanSakhi);
+    const buildFallbackResponse = () => ({
+      title: {
+        hi: 'सतगुरु कबीर साहेब पावन साखी दर्शन',
+        pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਸਾਖੀ ਦਰਸ਼ਨ',
+        en: 'Satguru Kabir Saheb Sacred Sakhi Wisdom',
+      },
+      commentary: {
+        hi: 'सतगुरु कबीर साहेब की यह पावन वाणी जीवात्मा को बाह्य भ्रम त्यागकर अपने भीतर विराजमान सत्यनाम के परम प्रकाश का बोध कराती है।',
+        pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਇਹ ਪਾਵਨ ਬਾਣੀ ਜੀਵਾਤਮਾ ਨੂੰ ਬਾਹਰੀ ਭਰਮ ਛੱਡ ਕੇ ਆਪਣੇ ਅੰਦਰ ਵੱਸਦੇ ਸਤਯਨਾਮ ਦੇ ਪਰਮ ਪ੍ਰਕਾਸ਼ ਦਾ ਬੋਧ ਕਰਾਉਂਦੀ ਹੈ।',
+        en: 'This sacred verse of Satguru Kabir Saheb awakens the soul beyond outward illusion to realize the eternal light of Satyanaam within.',
+      },
+      visualScene: fallbackScene,
+      source: 'sacred-rules',
+    });
+
+    if (!process.env.GEMINI_API_KEY) {
+      return res.json(buildFallbackResponse());
+    }
+
+    try {
+      const ai = new GoogleGenAI({
+        apiKey: process.env.GEMINI_API_KEY,
+        httpOptions: {
+          headers: {
+            'User-Agent': 'aistudio-build',
+          },
+        },
+      });
+
+      const prompt = `You are a revered Satguru Kabir Saheb spiritual scholar and visual director for the "Saheb World" app.
+Analyze the following Mool Sakhi and produce:
+1. A short sacred title (3 to 7 words) in Hindi (hi), Punjabi Gurmukhi (pb), and English (en).
+2. A concise, deeply illuminating 1 to 2 sentence spiritual commentary / Bhavarth in Hindi (hi), Punjabi Gurmukhi (pb), and English (en).
+3. A context-aware, TEXT-FREE visual scene classification matching the Sakhi's imagery (e.g., if it mentions kasturi/deer/forest pick "forest_deer"; lotus/water pick "lotus_dawn"; lamp/diya/light pick "diya_sanctum"; ocean/drop pick "ocean_drop"; weaving/chadariya pick "loom_kashi"; Satguru/Govind pick "guru_radiance"; otherwise "mountain_sunrise"), plus atmospheric color palette hex values (rich dark/twilight/dawn tones suitable for bright cream & gold Devanagari/Gurmukhi text overlay).
+
+CRITICAL SPELLING RULES FOR TITLES AND COMMENTARY (ONLY):
+- Hindi (hi): Always use 'सतगुरु' (never 'सद्गुरु'), 'सत्यनाम' (never 'सतनाम'), 'साहेब' (never 'साहिब').
+- Punjabi (pb): Always use 'ਸਤਗੁਰੂ' (never 'ਸਤਿਗੁਰੂ'), 'ਸਤਯਨਾਮ' (never 'ਸਤਿਨਾਮ'), 'ਸਾਹੇਬ' (never 'ਸਾਹਿਬ').
+- English (en): Always use 'Satguru', 'Satyanaam', 'Saheb'.
+- Do NOT include quotes of the Sakhi or framing symbols like 🌹।। सत्यनाम ।।🌹 inside the commentary.
+
+Mool Sakhi:
+"""
+${cleanSakhi}
+"""`;
+
+      const interaction = await ai.interactions.create({
+        model: 'gemini-4-hydrogen',
+        input: prompt,
+        store: false,
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: {
+            type: 'object',
+            properties: {
+              titleHi: { type: 'string' },
+              titlePb: { type: 'string' },
+              titleEn: { type: 'string' },
+              commentaryHi: { type: 'string' },
+              commentaryPb: { type: 'string' },
+              commentaryEn: { type: 'string' },
+              sceneId: {
+                type: 'string',
+                enum: ['forest_deer', 'lotus_dawn', 'diya_sanctum', 'guru_radiance', 'ocean_drop', 'loom_kashi', 'mountain_sunrise'],
+              },
+              moodLabel: { type: 'string' },
+              skyTop: { type: 'string' },
+              skyMid: { type: 'string' },
+              skyBottom: { type: 'string' },
+              glowColor: { type: 'string' },
+              accentColor: { type: 'string' },
+            },
+            required: [
+              'titleHi', 'titlePb', 'titleEn',
+              'commentaryHi', 'commentaryPb', 'commentaryEn',
+              'sceneId', 'moodLabel', 'skyTop', 'skyMid', 'skyBottom', 'glowColor', 'accentColor',
+            ],
+          },
+        },
+      });
+
+      const rawOutput = (interaction as any)?.output_text?.trim() || '';
+      if (rawOutput) {
+        const parsed = JSON.parse(rawOutput);
+        const validScenes = ['forest_deer', 'lotus_dawn', 'diya_sanctum', 'guru_radiance', 'ocean_drop', 'loom_kashi', 'mountain_sunrise'];
+        const sceneId = validScenes.includes(parsed.sceneId) ? parsed.sceneId : fallbackScene.sceneId;
+        const hexOk = (v: unknown, def: string) => (typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v.trim()) ? v.trim() : def);
+
+        return res.json({
+          title: {
+            hi: enforceCommentarySpellingServer(parsed.titleHi || buildFallbackResponse().title.hi, 'hi').slice(0, 140),
+            pb: enforceCommentarySpellingServer(parsed.titlePb || buildFallbackResponse().title.pb, 'pb').slice(0, 140),
+            en: enforceCommentarySpellingServer(parsed.titleEn || buildFallbackResponse().title.en, 'en').slice(0, 140),
+          },
+          commentary: {
+            hi: enforceCommentarySpellingServer(parsed.commentaryHi || buildFallbackResponse().commentary.hi, 'hi').slice(0, 360),
+            pb: enforceCommentarySpellingServer(parsed.commentaryPb || buildFallbackResponse().commentary.pb, 'pb').slice(0, 360),
+            en: enforceCommentarySpellingServer(parsed.commentaryEn || buildFallbackResponse().commentary.en, 'en').slice(0, 360),
+          },
+          visualScene: {
+            sceneId,
+            moodLabel: String(parsed.moodLabel || fallbackScene.moodLabel).slice(0, 120),
+            palette: {
+              skyTop: hexOk(parsed.skyTop, fallbackScene.palette.skyTop),
+              skyMid: hexOk(parsed.skyMid, fallbackScene.palette.skyMid),
+              skyBottom: hexOk(parsed.skyBottom, fallbackScene.palette.skyBottom),
+              glowColor: hexOk(parsed.glowColor, fallbackScene.palette.glowColor),
+              accentColor: hexOk(parsed.accentColor, fallbackScene.palette.accentColor),
+            },
+            motif: fallbackScene.motif,
+          },
+          source: 'gemini-interactions',
+        });
+      }
+    } catch (err: any) {
+      console.warn('[Sakhi Card AI Fallback]:', err?.message || err);
+    }
+
+    return res.json(buildFallbackResponse());
+  });
+
   // Serve Android TWA Digital Asset Links JSON explicitly with application/json
   app.get('/.well-known/assetlinks.json', (_req, res) => {
     const distAssetLinks = path.resolve(process.cwd(), 'dist', '.well-known', 'assetlinks.json');

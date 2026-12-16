@@ -21,7 +21,9 @@ import {
   Share2,
   FileText,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 import { Language, Sakhi } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
@@ -45,6 +47,15 @@ import {
   isObsoleteSacredMediaItem,
 } from '../services/sacredMediaService';
 import { getRawCloudinaryUrl, optimizeCloudinaryImageUrl } from '../utils/cloudinaryOptimizer';
+import {
+  ADMIN_SLOTS_UPDATED_EVENT,
+  SAHEB_ADMIN_OVERRIDES_STORAGE_KEY,
+  SAHEB_DATA_UPDATED_EVENT,
+  SAHEB_LOCAL_STORAGE_KEY,
+  SAHEB_SLOT_UPDATED_EVENT,
+  SlotCloudinaryImageItem,
+  getSlotCloudinaryImages,
+} from '../utils/sahebDataStore';
 import { speechReciter } from '../services/audioDhun';
 import { sacredHaptics } from '../services/haptics';
 import {
@@ -147,10 +158,15 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
     tab: 'image' | 'text';
   } | null>(null);
 
-  // Admin-Published Sacred Darshan Gallery Images
+  // Admin-Published Sacred Darshan Gallery Images & Slot #14 Cloudinary Images
   const [galleryImages, setGalleryImages] = useState<SacredMediaItem[]>([]);
   const [brokenGalleryIds, setBrokenGalleryIds] = useState<Record<string, boolean>>({});
   const [isUploadingGallery, setIsUploadingGallery] = useState<boolean>(false);
+  const [slot14Images, setSlot14Images] = useState<SlotCloudinaryImageItem[]>(() =>
+    getSlotCloudinaryImages(14)
+  );
+  const [activeDarshanSlideIdx, setActiveDarshanSlideIdx] = useState<number>(0);
+  const [brokenSlotImageIds, setBrokenSlotImageIds] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     if (!focusSection) return;
@@ -187,6 +203,13 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
   useEffect(() => {
     let disposed = false;
 
+    const refreshSlot14Images = () => {
+      if (!disposed) {
+        setSlot14Images(getSlotCloudinaryImages(14));
+        setBrokenSlotImageIds({});
+      }
+    };
+
     const hydrateFromIdbFirst = () => {
       ensureDarshanPortraitHydratedFromIdb()
         .then((idbState) => {
@@ -195,6 +218,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
           }
         })
         .catch(() => {});
+      refreshSlot14Images();
     };
 
     // Always check IndexedDB FIRST on mount
@@ -210,20 +234,29 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
       if (
         !e.key ||
         e.key.includes('darshan') ||
-        e.key === 'saheb_slot14_has_custom_img'
+        e.key === 'saheb_slot14_has_custom_img' ||
+        e.key === SAHEB_ADMIN_OVERRIDES_STORAGE_KEY ||
+        e.key === SAHEB_LOCAL_STORAGE_KEY ||
+        e.key.startsWith('sahebworld_admin_slot_')
       ) {
         hydrateFromIdbFirst();
       }
     };
 
     window.addEventListener('sahebworld:admin-auth-change', handleAuthChange);
-    window.addEventListener('saheb-data-updated', handleSahebDataUpdated);
-    window.addEventListener('saheb-slot-updated', handleSahebDataUpdated);
+    window.addEventListener(SAHEB_DATA_UPDATED_EVENT, handleSahebDataUpdated);
+    window.addEventListener(SAHEB_SLOT_UPDATED_EVENT, handleSahebDataUpdated);
+    window.addEventListener(ADMIN_SLOTS_UPDATED_EVENT, handleSahebDataUpdated);
     window.addEventListener('storage', handleStorageChange);
 
     const unsubscribe = subscribeToCustomPortraitState((next) => {
       if (!disposed) {
         setPortraitState(next);
+        setBrokenSlotImageIds((prev) => {
+          const copy = { ...prev };
+          delete copy.__local_portrait__;
+          return copy;
+        });
       }
     });
     const unsubscribeMedia = subscribeToSacredMedia((items) => {
@@ -236,8 +269,9 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
     return () => {
       disposed = true;
       window.removeEventListener('sahebworld:admin-auth-change', handleAuthChange);
-      window.removeEventListener('saheb-data-updated', handleSahebDataUpdated);
-      window.removeEventListener('saheb-slot-updated', handleSahebDataUpdated);
+      window.removeEventListener(SAHEB_DATA_UPDATED_EVENT, handleSahebDataUpdated);
+      window.removeEventListener(SAHEB_SLOT_UPDATED_EVENT, handleSahebDataUpdated);
+      window.removeEventListener(ADMIN_SLOTS_UPDATED_EVENT, handleSahebDataUpdated);
       window.removeEventListener('storage', handleStorageChange);
       unsubscribe();
       unsubscribeMedia();
@@ -703,98 +737,233 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
             />
           )}
 
-          {/* Sanctum Sacred Card — Zero App Icon Fallback */}
-          <div
-            style={{ borderColor: theme.accentGold, backgroundColor: theme.bgSecondary }}
-            className="relative w-full max-w-md aspect-[4/5] sm:aspect-[3/4] rounded-3xl border-2 shadow-xl overflow-hidden flex flex-col items-center justify-center p-3 group backdrop-blur-md"
-          >
-            {portraitState.imageData ? (
-              <div className="relative w-full h-full rounded-2xl overflow-hidden flex items-center justify-center bg-gradient-to-b from-[#2A180B] via-[#3A2210] to-[#1F1208] shadow-inner border border-amber-500/40">
-                <img
-                  src={optimizeCloudinaryImageUrl(portraitState.imageData)}
-                  alt="Satguru Kabir Saheb Divine Swaroop"
-                  onError={(e) => {
-                    const imgEl = e.currentTarget as HTMLImageElement;
-                    const rawUrl = getRawCloudinaryUrl(portraitState.imageData);
-                    if (rawUrl && !imgEl.dataset.rawFallbackApplied && imgEl.src !== rawUrl) {
-                      imgEl.dataset.rawFallbackApplied = '1';
-                      imgEl.src = rawUrl;
-                    }
-                  }}
-                  className={`w-full h-full ${portraitState.objectFit === 'cover' ? 'object-cover' : 'object-contain'} rounded-xl select-none`}
-                />
-              </div>
-            ) : (
-              <div
-                style={{
-                  background: theme.mode === 'mystic_dark' || theme.mode === 'amrit_neel' || theme.mode === 'flow_state'
-                    ? 'radial-gradient(circle at center, rgba(217, 119, 6, 0.22) 0%, rgba(24, 16, 10, 0.96) 75%)'
-                    : 'radial-gradient(circle at center, #FFFDF5 0%, #FDF2D0 55%, #F5DFB0 100%)',
-                  borderColor: theme.accentGold,
-                }}
-                className="relative w-full h-full rounded-2xl overflow-hidden flex flex-col items-center justify-center p-6 text-center shadow-inner border border-amber-500/40"
-              >
-                {/* Sacred Golden Lotus Sanctuary Emblem (Clean SVG, never app icon) */}
-                <div className="relative w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center mb-4">
-                  <div className="absolute inset-0 rounded-full border-2 border-dashed border-amber-500/50 animate-spin-slow" />
-                  <div className="absolute inset-3 rounded-full bg-amber-400/15 blur-md" />
-                  <svg
-                    viewBox="0 0 120 120"
-                    className="w-24 h-24 sm:w-28 sm:h-28 text-amber-600 dark:text-amber-400 drop-shadow-md relative z-10"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <circle cx="60" cy="60" r="52" stroke="currentColor" strokeWidth="2" strokeDasharray="4 4" />
-                    <circle cx="60" cy="60" r="40" stroke="currentColor" strokeWidth="1.5" opacity="0.65" />
-                    <path
-                      d="M60 20 C67 34, 72 44, 60 58 C48 44, 53 34, 60 20 Z"
-                      fill="currentColor"
-                      opacity="0.85"
-                    />
-                    <path
-                      d="M60 58 C74 44, 88 46, 94 58 C82 68, 70 66, 60 58 Z"
-                      fill="currentColor"
-                      opacity="0.7"
-                    />
-                    <path
-                      d="M60 58 C46 44, 32 46, 26 58 C38 68, 50 66, 60 58 Z"
-                      fill="currentColor"
-                      opacity="0.7"
-                    />
-                    <path
-                      d="M36 74 C44 64, 52 64, 60 72 C68 64, 76 64, 84 74 C76 88, 66 94, 60 96 C54 94, 44 88, 36 74 Z"
-                      fill="currentColor"
-                      opacity="0.5"
-                    />
-                    <circle cx="60" cy="58" r="5" fill="#FFFDF7" />
-                  </svg>
+          {/* Sanctum Sacred Card — Cloudinary Slot #14 + Custom Portrait + Golden Lotus SVG Offline Fallback */}
+          {(() => {
+            const cloudinarySlides = slot14Images.map((img) => ({
+              id: img.id,
+              url: img.imageUrl,
+              objectFit: (img.objectFit === 'cover' ? 'cover' : 'contain') as DarshanObjectFit,
+              title: img.title?.[language] || img.title?.hi || '',
+              subtitle: img.subtitle?.[language] || img.subtitle?.hi || '',
+              isFromSlot14: true,
+            }));
+            const localRaw = portraitState.imageData ? getRawCloudinaryUrl(portraitState.imageData) : '';
+            const hasLocalDuplicate =
+              Boolean(localRaw) &&
+              cloudinarySlides.some((s) => getRawCloudinaryUrl(s.url) === localRaw);
+            const allSlides = [
+              ...cloudinarySlides,
+              ...(portraitState.imageData && !hasLocalDuplicate
+                ? [
+                    {
+                      id: '__local_portrait__',
+                      url: portraitState.imageData,
+                      objectFit: portraitState.objectFit,
+                      title: '',
+                      subtitle: '',
+                      isFromSlot14: false,
+                    },
+                  ]
+                : []),
+            ];
+            const visibleSlides = allSlides.filter((s) => !brokenSlotImageIds[s.id]);
+            const clampedIdx =
+              visibleSlides.length > 0
+                ? Math.min(activeDarshanSlideIdx, visibleSlides.length - 1)
+                : 0;
+            const activeSlide = visibleSlides[clampedIdx] || null;
+
+            return (
+              <div className="w-full flex flex-col items-center space-y-2.5">
+                <div
+                  style={{ borderColor: theme.accentGold, backgroundColor: theme.bgSecondary }}
+                  className="relative w-full max-w-md aspect-[4/5] sm:aspect-[3/4] rounded-3xl border-2 shadow-xl overflow-hidden flex flex-col items-center justify-center p-3 group backdrop-blur-md"
+                >
+                  {activeSlide ? (
+                    <div className="relative w-full h-full rounded-2xl overflow-hidden flex items-center justify-center bg-gradient-to-b from-[#2A180B] via-[#3A2210] to-[#1F1208] shadow-inner border border-amber-500/40">
+                      <img
+                        key={`${activeSlide.id}-${activeSlide.url}`}
+                        src={optimizeCloudinaryImageUrl(activeSlide.url)}
+                        alt={activeSlide.title || 'Satguru Kabir Saheb Divine Swaroop'}
+                        referrerPolicy="no-referrer"
+                        onError={(e) => {
+                          const imgEl = e.currentTarget as HTMLImageElement;
+                          const rawUrl = getRawCloudinaryUrl(activeSlide.url);
+                          if (rawUrl && !imgEl.dataset.rawFallbackApplied && imgEl.src !== rawUrl) {
+                            imgEl.dataset.rawFallbackApplied = '1';
+                            imgEl.src = rawUrl;
+                          } else {
+                            setBrokenSlotImageIds((prev) => ({ ...prev, [activeSlide.id]: true }));
+                          }
+                        }}
+                        className={`w-full h-full ${
+                          activeSlide.objectFit === 'cover' ? 'object-cover' : 'object-contain'
+                        } rounded-xl select-none`}
+                      />
+
+                      {visibleSlides.length > 1 && (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              sacredHaptics.lightTap();
+                              setActiveDarshanSlideIdx(
+                                (clampedIdx - 1 + visibleSlides.length) % visibleSlides.length
+                              );
+                            }}
+                            aria-label="Previous Darshan Image"
+                            className="absolute left-2 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-black/55 hover:bg-black/75 text-amber-200 border border-amber-400/50 flex items-center justify-center shadow-lg transition cursor-pointer"
+                          >
+                            <ChevronLeft className="w-5 h-5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              sacredHaptics.lightTap();
+                              setActiveDarshanSlideIdx((clampedIdx + 1) % visibleSlides.length);
+                            }}
+                            aria-label="Next Darshan Image"
+                            className="absolute right-2 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-black/55 hover:bg-black/75 text-amber-200 border border-amber-400/50 flex items-center justify-center shadow-lg transition cursor-pointer"
+                          >
+                            <ChevronRight className="w-5 h-5" />
+                          </button>
+                          <div className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/65 border border-amber-400/45 text-[11px] font-bold font-mono text-amber-100 whitespace-nowrap">
+                            {clampedIdx + 1} / {visibleSlides.length}
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  ) : (
+                    <div
+                      style={{
+                        background:
+                          theme.mode === 'mystic_dark' ||
+                          theme.mode === 'amrit_neel' ||
+                          theme.mode === 'flow_state'
+                            ? 'radial-gradient(circle at center, rgba(217, 119, 6, 0.22) 0%, rgba(24, 16, 10, 0.96) 75%)'
+                            : 'radial-gradient(circle at center, #FFFDF5 0%, #FDF2D0 55%, #F5DFB0 100%)',
+                        borderColor: theme.accentGold,
+                      }}
+                      className="relative w-full h-full rounded-2xl overflow-hidden flex flex-col items-center justify-center p-6 text-center shadow-inner border border-amber-500/40"
+                    >
+                      {/* Sacred Golden Lotus Sanctuary Emblem (Clean SVG, never app icon) */}
+                      <div className="relative w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center mb-4">
+                        <div className="absolute inset-0 rounded-full border-2 border-dashed border-amber-500/50 animate-spin-slow" />
+                        <div className="absolute inset-3 rounded-full bg-amber-400/15 blur-md" />
+                        <svg
+                          viewBox="0 0 120 120"
+                          className="w-24 h-24 sm:w-28 sm:h-28 text-amber-600 dark:text-amber-400 drop-shadow-md relative z-10"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <circle cx="60" cy="60" r="52" stroke="currentColor" strokeWidth="2" strokeDasharray="4 4" />
+                          <circle cx="60" cy="60" r="40" stroke="currentColor" strokeWidth="1.5" opacity="0.65" />
+                          <path
+                            d="M60 20 C67 34, 72 44, 60 58 C48 44, 53 34, 60 20 Z"
+                            fill="currentColor"
+                            opacity="0.85"
+                          />
+                          <path
+                            d="M60 58 C74 44, 88 46, 94 58 C82 68, 70 66, 60 58 Z"
+                            fill="currentColor"
+                            opacity="0.7"
+                          />
+                          <path
+                            d="M60 58 C46 44, 32 46, 26 58 C38 68, 50 66, 60 58 Z"
+                            fill="currentColor"
+                            opacity="0.7"
+                          />
+                          <path
+                            d="M36 74 C44 64, 52 64, 60 72 C68 64, 76 64, 84 74 C76 88, 66 94, 60 96 C54 94, 44 88, 36 74 Z"
+                            fill="currentColor"
+                            opacity="0.5"
+                          />
+                          <circle cx="60" cy="58" r="5" fill="#FFFDF7" />
+                        </svg>
+                      </div>
+
+                      <p
+                        style={{ color: theme.sacredMaroon }}
+                        className="text-lg sm:text-xl font-black font-serif tracking-wide"
+                      >
+                        {language === 'pb'
+                          ? '।। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ।।'
+                          : language === 'en'
+                          ? '|| Satguru Kabir Saheb ||'
+                          : '।। सतगुरु कबीर साहेब ।।'}
+                      </p>
+                      <p
+                        style={{ color: theme.textSecondary }}
+                        className="text-xs sm:text-sm font-serif mt-2 max-w-xs leading-relaxed opacity-85"
+                      >
+                        {language === 'pb'
+                          ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਪਾਵਨ ਧਿਆਨ ਤੇ ਦਰਸ਼ਨ ਸਥਲ।'
+                          : language === 'en'
+                          ? 'Satguru Kabir Saheb Sacred Contemplation & Darshan Sanctuary.'
+                          : 'सतगुरु कबीर साहेब पावन ध्यान एवं दर्शन स्थल।'}
+                      </p>
+                    </div>
+                  )}
+
+                  <div className="absolute inset-0 rounded-3xl ring-1 ring-amber-400/30 pointer-events-none" />
                 </div>
 
-                <p
-                  style={{ color: theme.sacredMaroon }}
-                  className="text-lg sm:text-xl font-black font-serif tracking-wide"
-                >
-                  {language === 'pb'
-                    ? '।। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ।।'
-                    : language === 'en'
-                    ? '|| Satguru Kabir Saheb ||'
-                    : '।। सतगुरु कबीर साहेब ।।'}
-                </p>
-                <p
-                  style={{ color: theme.textSecondary }}
-                  className="text-xs sm:text-sm font-serif mt-2 max-w-xs leading-relaxed opacity-85"
-                >
-                  {language === 'pb'
-                    ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਪਾਵਨ ਧਿਆਨ ਤੇ ਦਰਸ਼ਨ ਸਥਲ।'
-                    : language === 'en'
-                    ? 'Satguru Kabir Saheb Sacred Contemplation & Darshan Sanctuary.'
-                    : 'सतगुरु कबीर साहेब पावन ध्यान एवं दर्शन स्थल।'}
-                </p>
-              </div>
-            )}
+                {/* Localized Caption for Active Slot #14 Cloudinary Portrait */}
+                {activeSlide && activeSlide.isFromSlot14 && (activeSlide.title || activeSlide.subtitle) && (
+                  <div className="w-full max-w-md px-3 text-center space-y-0.5">
+                    {activeSlide.title && (
+                      <p
+                        style={{ color: theme.sacredMaroon }}
+                        className="text-sm sm:text-base font-black font-serif leading-snug"
+                      >
+                        {activeSlide.title}
+                      </p>
+                    )}
+                    {activeSlide.subtitle && (
+                      <p
+                        style={{ color: theme.textSecondary }}
+                        className="text-xs font-serif opacity-90 leading-relaxed"
+                      >
+                        {activeSlide.subtitle}
+                      </p>
+                    )}
+                  </div>
+                )}
 
-            <div className="absolute inset-0 rounded-3xl ring-1 ring-amber-400/30 pointer-events-none" />
-          </div>
+                {/* Thumbnail Switcher Strip when Multiple Slot #14 Portraits Exist */}
+                {visibleSlides.length > 1 && (
+                  <div className="w-full max-w-md flex items-center justify-center gap-2 overflow-x-auto py-1 px-2">
+                    {visibleSlides.map((slide, idx) => {
+                      const isSel = idx === clampedIdx;
+                      return (
+                        <button
+                          key={slide.id}
+                          type="button"
+                          onClick={() => {
+                            sacredHaptics.lightTap();
+                            setActiveDarshanSlideIdx(idx);
+                          }}
+                          className={`relative w-12 h-14 rounded-xl overflow-hidden border-2 shrink-0 transition cursor-pointer bg-stone-900 ${
+                            isSel
+                              ? 'border-amber-500 ring-2 ring-amber-400/50 scale-105'
+                              : 'border-amber-500/30 opacity-75 hover:opacity-100'
+                          }`}
+                          title={slide.title || `Darshan ${idx + 1}`}
+                        >
+                          <img
+                            src={optimizeCloudinaryImageUrl(slide.url)}
+                            alt={slide.title || `Darshan ${idx + 1}`}
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-contain"
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          })()}
 
           {/* Sacred Satyanaam Dohas Box directly beneath the Pawan Darshan portrait */}
           <div
@@ -1858,13 +2027,25 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                   </div>
                   <div className="p-3 space-y-1">
                     <h4 className="font-serif font-bold text-xs sm:text-sm truncate" style={{ color: theme.sacredMaroon }}>
-                      {imgItem.title}
+                      {language === 'pb'
+                        ? imgItem.titlePb || imgItem.title
+                        : language === 'en'
+                        ? imgItem.titleEn || imgItem.title
+                        : imgItem.title}
                     </h4>
-                    {imgItem.description && (
-                      <p className="text-[11px] opacity-75 line-clamp-2" style={{ color: theme.textSecondary }}>
-                        {imgItem.description}
-                      </p>
-                    )}
+                    {(() => {
+                      const desc =
+                        language === 'pb'
+                          ? imgItem.descriptionPb || imgItem.description
+                          : language === 'en'
+                          ? imgItem.descriptionEn || imgItem.description
+                          : imgItem.description;
+                      return desc ? (
+                        <p className="text-[11px] opacity-75 line-clamp-2" style={{ color: theme.textSecondary }}>
+                          {desc}
+                        </p>
+                      ) : null;
+                    })()}
                   </div>
                 </div>
               ))}

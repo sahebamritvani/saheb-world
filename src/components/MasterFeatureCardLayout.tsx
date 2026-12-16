@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   ArrowLeft, 
   Settings, 
@@ -138,6 +138,52 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
 }) => {
   const { isDarkMode, theme } = useAppTheme();
   const isOnline = useOnlineStatus();
+  const [isZenActive, setIsZenActive] = useState<boolean>(false);
+  const [isFullscreenActive, setIsFullscreenActive] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem('sahebworld_fullscreen');
+      if (saved !== null) return saved === '1';
+    } catch {}
+    return true;
+  });
+
+  useEffect(() => {
+    const handleZenState = (e: Event) => {
+      const detail = (e as CustomEvent<{ active?: boolean }>).detail;
+      if (typeof detail?.active === 'boolean') {
+        setIsZenActive(detail.active);
+      } else {
+        setIsZenActive((prev) => !prev);
+      }
+    };
+    const handleFsChange = () => {
+      setIsFullscreenActive(!!document.fullscreenElement);
+    };
+    const handleCustomFs = (e: Event) => {
+      const detail = (e as CustomEvent<{ isFullscreen?: boolean }>).detail;
+      if (typeof detail?.isFullscreen === 'boolean') {
+        setIsFullscreenActive(detail.isFullscreen);
+      } else {
+        setIsFullscreenActive((prev) => !prev);
+      }
+    };
+    window.addEventListener('sahebworld:zen-mode-change', handleZenState);
+    window.addEventListener('sahebworld_toggle_zen_mode', handleZenState);
+    document.addEventListener('fullscreenchange', handleFsChange);
+    document.addEventListener('webkitfullscreenchange', handleFsChange);
+    window.addEventListener('sahebworld:fullscreen-change', handleCustomFs);
+    return () => {
+      window.removeEventListener('sahebworld:zen-mode-change', handleZenState);
+      window.removeEventListener('sahebworld_toggle_zen_mode', handleZenState);
+      document.removeEventListener('fullscreenchange', handleFsChange);
+      document.removeEventListener('webkitfullscreenchange', handleFsChange);
+      window.removeEventListener('sahebworld:fullscreen-change', handleCustomFs);
+    };
+  }, []);
+
+  useEffect(() => {
+    setIsZenActive(false);
+  }, [currentView]);
 
   // Find metadata from catalog if not explicitly passed
   const cardInCatalog = ALL_DASHBOARD_CARDS.find((c) => {
@@ -180,10 +226,14 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
     return '';
   })();
 
+  if (isZenActive) {
+    return <>{children}</>;
+  }
+
   return (
     <div className={`w-full max-w-5xl mx-auto pb-8 transition-all duration-300 ${className}`}>
       {/* =========================================================================
-          FROZEN 2-ROW NAVIGATION & TITLE HEADER (Directly below 36px Top Bar)
+          FROZEN 2-ROW NAVIGATION & TITLE HEADER (Directly below 36px/52px Top Bar)
           - Row 1: ← वापस + 100% Offline | हिंदी | ਪੰਜਾਬੀ | EN + unified ⚙️ Settings
           - Row 2: Full, untruncated Card/Granth Title centered cleanly
           ========================================================================= */}
@@ -191,12 +241,12 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
         id="master-screen-header-stack"
         style={{
           position: 'sticky',
-          top: '36px',
+          top: isFullscreenActive ? '56px' : '36px',
           zIndex: 45,
           backgroundColor: isDarkMode ? 'rgba(28, 20, 15, 0.98)' : '#FDF8EE',
           borderColor: 'rgba(217, 119, 6, 0.3)',
         }}
-        className="sticky top-[36px] z-[45] rounded-2xl border border-b-[1px] p-2.5 sm:p-4 mb-4 sm:mb-5 shadow-md backdrop-blur-md flex flex-col gap-2 transition-all w-full max-w-full overflow-hidden"
+        className={`sticky ${isFullscreenActive ? 'top-[56px]' : 'top-[36px]'} z-[45] rounded-2xl border border-b-[1px] p-2.5 sm:p-4 mb-4 sm:mb-5 shadow-md backdrop-blur-md flex flex-col gap-2 transition-all w-full max-w-full overflow-hidden`}
       >
         {/* Row 1: Top Utility Bar (Back button + Offline Badge on Left | Lang Toggle + Font + Settings on Right) */}
         <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 border-b border-amber-500/20 pb-2 w-full min-w-0">

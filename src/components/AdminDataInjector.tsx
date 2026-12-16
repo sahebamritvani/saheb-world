@@ -34,9 +34,12 @@ import {
   LogOut,
   Video,
   Cloud,
+  Wand2,
 } from 'lucide-react';
 import { SakhiVideoStudio } from './SakhiVideoStudio';
+import { AdminSakhiCardGenerator } from './AdminSakhiCardGenerator';
 import { Language } from '../types';
+import { useLanguage } from '../context/LanguageContext';
 import { useAppTheme } from '../theme/ThemeContext';
 import {
   ADMIN_GRANTH_SLOTS,
@@ -85,6 +88,7 @@ import {
   autoCorrectSacredText,
   enforceCollectivePronouns,
   stripSmartPasteTags,
+  applySacredFraming,
   devanagariToGurmukhi,
   gurmukhiToDevanagari,
   devanagariToRoman,
@@ -114,6 +118,10 @@ import {
   sanitizeRawPayloadTags,
   updateOrDeleteAnyItem,
   pushAllSlotsToFirestore,
+  exportAllAdminOverridesJsonString,
+  getSlotCloudinaryImages,
+  saveSlotCloudinaryImages,
+  SlotCloudinaryImageItem,
 } from '../utils/sahebDataStore';
 import { auth, testFirebaseConnection } from '../lib/firebase';
 import { signOut } from 'firebase/auth';
@@ -174,7 +182,7 @@ interface AdminDataInjectorProps {
 }
 
 type StatusFilter = 'all' | 'loaded' | 'empty';
-type CmsMode = 'easy' | 'raw' | 'video_studio';
+type CmsMode = 'easy' | 'raw' | 'sakhi_card' | 'video_studio';
 
 interface EasyHindiItem {
   id?: string;
@@ -710,10 +718,12 @@ function compileSggsItemsToJson(
 export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
   isOpen,
   onClose,
-  language = 'hi',
+  language: propLanguage = 'hi',
   initialSlotId = null,
 }) => {
   const { theme, isDarkMode } = useAppTheme();
+  const { language: ctxLanguage, setLanguage: setAppLanguage } = useLanguage();
+  const language: Language = ctxLanguage || propLanguage || 'hi';
 
   const [isAdmin, setIsAdmin] = useState<boolean>(() => isAdminAuthenticated());
   const [selectedSlotId, setSelectedSlotId] = useState<AdminGranthSlotId>('slot-1-nitnem');
@@ -825,6 +835,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
         }
         setBulkSuccessMessage(msg);
         setBulkUrlsText('');
+        getBackupPreviewCounts().then(setBackupStats).catch(() => {});
       } else if (publishResult.skippedDuplicateCount > 0) {
         setBulkSuccessMessage(
           `सभी ${publishResult.skippedDuplicateCount} लिंक पहले से गैलरी / Firebase में मौजूद हैं (डुप्लीकेट होने से सुरक्षित रोका गया)।`
@@ -984,6 +995,75 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
   const [backupStats, setBackupStats] = useState<BackupStatsSummary | null>(null);
   const [isPushingCloud, setIsPushingCloud] = useState<boolean>(false);
   const [cloudSyncStatus, setCloudSyncStatus] = useState<string | null>(null);
+
+  // Cloudinary Image URL Manager state for Slot #14 / visual slots
+  const [slotCloudinaryImages, setSlotCloudinaryImages] = useState<SlotCloudinaryImageItem[]>([]);
+  const [newCloudUrl, setNewCloudUrl] = useState<string>('');
+  const [newCloudTitleHi, setNewCloudTitleHi] = useState<string>('');
+  const [newCloudTitlePb, setNewCloudTitlePb] = useState<string>('');
+  const [newCloudTitleEn, setNewCloudTitleEn] = useState<string>('');
+  const [newCloudSubtitle, setNewCloudSubtitle] = useState<string>('');
+
+  useEffect(() => {
+    try {
+      const imgs = getSlotCloudinaryImages(selectedSlotId);
+      setSlotCloudinaryImages(imgs);
+    } catch {
+      setSlotCloudinaryImages([]);
+    }
+  }, [selectedSlotId]);
+
+  const handleAddCloudImage = () => {
+    if (!newCloudUrl.trim()) return;
+    const newItem: SlotCloudinaryImageItem = {
+      id: crypto.randomUUID(),
+      mediaType: 'image',
+      imageUrl: newCloudUrl.trim(),
+      title: {
+        hi: newCloudTitleHi.trim() || 'दिव्य दर्शन पावन स्वरूप',
+        pb: newCloudTitlePb.trim() || 'ਦਿਵਯ ਦਰਸ਼ਨ ਪਾਵਨ ਸਰੂਪ',
+        en: newCloudTitleEn.trim() || 'Divine Sacred Darshan Portrait',
+      },
+      subtitle: newCloudSubtitle.trim() ? { hi: newCloudSubtitle.trim(), pb: '', en: '' } : undefined,
+      order: slotCloudinaryImages.length + 1,
+    };
+    const nextList = [...slotCloudinaryImages, newItem];
+    setSlotCloudinaryImages(nextList);
+    saveSlotCloudinaryImages(selectedSlotId, nextList);
+    setNewCloudUrl('');
+    setNewCloudTitleHi('');
+    setNewCloudTitlePb('');
+    setNewCloudTitleEn('');
+    setNewCloudSubtitle('');
+    setToastMessage('✓ Cloudinary छवि जोड़ी गई और सहेजी गई!');
+    window.setTimeout(() => setToastMessage(null), 2500);
+    refreshStatuses();
+    refreshUnifiedSlotState(selectedSlotMeta.slotNumber);
+  };
+
+  const handleRemoveCloudImage = (index: number) => {
+    const nextList = slotCloudinaryImages.filter((_, i) => i !== index);
+    setSlotCloudinaryImages(nextList);
+    saveSlotCloudinaryImages(selectedSlotId, nextList);
+    setToastMessage('✓ छवि हटाई गई!');
+    window.setTimeout(() => setToastMessage(null), 2500);
+    refreshStatuses();
+    refreshUnifiedSlotState(selectedSlotMeta.slotNumber);
+  };
+
+  const handleMoveCloudImage = (index: number, direction: 'up' | 'down') => {
+    const targetIdx = direction === 'up' ? index - 1 : index + 1;
+    if (targetIdx < 0 || targetIdx >= slotCloudinaryImages.length) return;
+    const nextList = [...slotCloudinaryImages];
+    const temp = nextList[index];
+    nextList[index] = nextList[targetIdx];
+    nextList[targetIdx] = temp;
+    nextList.forEach((it, idx) => { it.order = idx + 1; });
+    setSlotCloudinaryImages(nextList);
+    saveSlotCloudinaryImages(selectedSlotId, nextList);
+    refreshStatuses();
+    refreshUnifiedSlotState(selectedSlotMeta.slotNumber);
+  };
 
   const handlePushAllToCloud = async () => {
     if (isPushingCloud) return;
@@ -1411,6 +1491,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
     const handleUpdated = (ev: Event) => {
       refreshStatuses();
       refreshUnifiedSlotState(selectedSlotMeta.slotNumber);
+      getBackupPreviewCounts().then(setBackupStats).catch(() => {});
       const action = (ev as CustomEvent<{ action?: string }>)?.detail?.action;
       if (
         action === 'firestore-sync' ||
@@ -3758,7 +3839,34 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0 flex-wrap justify-end">
+            {/* Live HI / PA / EN Switcher directly in Admin Injector Top Bar */}
+            <div
+              className="flex items-center rounded-lg border overflow-hidden shrink-0"
+              style={{ borderColor: theme.cardBorder, backgroundColor: theme.cardBg }}
+              aria-label="Admin Language Switcher"
+            >
+              {([
+                { id: 'hi', label: 'HI' },
+                { id: 'pb', label: 'ਪੰ' },
+                { id: 'en', label: 'EN' },
+              ] as const).map((langOpt) => (
+                <button
+                  key={langOpt.id}
+                  type="button"
+                  onClick={() => setAppLanguage(langOpt.id)}
+                  className={`px-2 py-1 text-[10px] font-black font-serif transition cursor-pointer ${
+                    language === langOpt.id
+                      ? 'bg-[#8B2500] text-white'
+                      : 'hover:bg-amber-500/15'
+                  }`}
+                  style={{ color: language === langOpt.id ? '#FFFFFF' : theme.textPrimary }}
+                  title={`Switch language to ${langOpt.id.toUpperCase()}`}
+                >
+                  {langOpt.label}
+                </button>
+              ))}
+            </div>
             <button
               type="button"
               id="admin-download-backup-btn"
@@ -3775,7 +3883,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
               title="Admin Logout"
             >
               <LogOut className="w-3 h-3 shrink-0" />
-              <span className="hidden sm:inline">लॉग-आउट</span>
+              <span className="hidden sm:inline">{language === 'pb' ? 'ਲੌਗ-ਆਉਟ' : language === 'en' ? 'Logout' : 'लॉग-आउट'}</span>
             </button>
             <button
               type="button"
@@ -3784,7 +3892,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
               className="min-h-[34px] px-3 py-1.5 rounded-lg border text-xs font-bold font-serif flex items-center gap-1.5 hover:opacity-90 cursor-pointer whitespace-nowrap"
             >
               <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
-              <span>वापस जाएं</span>
+              <span>{language === 'pb' ? 'ਵਾਪਸ ਜਾਓ' : language === 'en' ? 'Back' : 'वापस जाएं'}</span>
             </button>
           </div>
         </div>
@@ -4272,6 +4380,80 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
             </div>
           </div>
 
+          {/* 📦 Copy / Export All Slot Overrides JSON (GitHub Bundle) */}
+          <div
+            style={{
+              backgroundColor: isDarkMode ? 'rgba(16, 185, 129, 0.08)' : 'rgba(236, 253, 245, 0.85)',
+              borderColor: '#10B981',
+            }}
+            className="p-3.5 sm:p-4 rounded-2xl border-2 space-y-3 shadow-sm"
+          >
+            <div className="flex items-start justify-between gap-2 flex-wrap">
+              <div className="space-y-0.5 min-w-0">
+                <h3
+                  style={{ color: '#065F46' }}
+                  className="text-xs sm:text-sm font-black font-serif flex items-center gap-1.5 dark:text-emerald-300"
+                >
+                  <FileJson className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>📦 Export / Copy All Slot Overrides (for `src/data/admin_overrides.json`)</span>
+                </h3>
+                <p className="text-[11px] font-serif opacity-85 leading-relaxed text-stone-700 dark:text-stone-300">
+                  {language === 'pb'
+                    ? 'ਸਾਰੇ ਸਲੋਟਾਂ ਦੀਆਂ ਤਬਦੀਲੀਆਂ ਨੂੰ JSON ਵਜੋਂ ਕਾਪੀ ਕਰੋ ਜਾਂ ਡਾਊਨਲੋਡ ਕਰੋ ਤਾਂ ਜੋ GitHub `src/data/admin_overrides.json` ਵਿੱਚ ਸਥਾਈ ਤੌਰ ਤੇ ਜੋੜਿਆ ਜਾ ਸਕੇ।'
+                    : language === 'en'
+                    ? 'Copy or download all slot edits & Slot 14 Cloudinary images as a single JSON payload to commit into src/data/admin_overrides.json for permanent APK bundling.'
+                    : 'सभी स्लॉट एडिट्स व स्लॉट #14 क्लाउडनेरी इमेज बदलावों को एक साथ JSON के रूप में कॉपी करें या डाउनलोड करें, ताकि सीधे `src/data/admin_overrides.json` में परमानेंट कमिट किया जा सके।'}
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  try {
+                    const jsonStr = exportAllAdminOverridesJsonString();
+                    navigator.clipboard?.writeText(jsonStr);
+                    setToastMessage('✓ सभी स्लॉट ओवरराइड्स JSON क्लिपबोर्ड पर कॉपी हो गए!');
+                    window.setTimeout(() => setToastMessage(null), 3000);
+                  } catch (err) {
+                    setToastMessage(`✗ कॉपी त्रुटि: ${err instanceof Error ? err.message : String(err)}`);
+                  }
+                }}
+                className="min-h-[40px] px-3.5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold font-serif flex items-center justify-center gap-2 shadow-xs transition cursor-pointer text-center"
+              >
+                <Copy className="w-4 h-4 shrink-0" />
+                <span>📋 Copy Overrides JSON to Clipboard</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  try {
+                    const jsonStr = exportAllAdminOverridesJsonString();
+                    const blob = new Blob([jsonStr], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'admin_overrides.json';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    setToastMessage('✓ admin_overrides.json डाउनलोड हो गया!');
+                    window.setTimeout(() => setToastMessage(null), 3000);
+                  } catch (err) {
+                    setToastMessage(`✗ डाउनलोड त्रुटि: ${err instanceof Error ? err.message : String(err)}`);
+                  }
+                }}
+                className="min-h-[40px] px-3.5 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold font-serif flex items-center justify-center gap-2 shadow-xs transition cursor-pointer text-center"
+              >
+                <Download className="w-4 h-4 shrink-0" />
+                <span>💾 Download `admin_overrides.json`</span>
+              </button>
+            </div>
+          </div>
+
           {/* 1-Click Bulk Cloudinary Upload to Firebase Card */}
           <div
             style={{
@@ -4730,6 +4912,143 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
             </div>
           ) : (
             <>
+          {selectedSlotMeta.slotNumber === 14 && (
+            <div
+              style={{
+                backgroundColor: isDarkMode ? 'rgba(16, 185, 129, 0.08)' : 'rgba(236, 253, 245, 0.85)',
+                borderColor: '#10B981',
+              }}
+              className="p-4 rounded-2xl border-2 space-y-3.5 shadow-sm"
+            >
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div className="space-y-0.5 min-w-0">
+                  <h3
+                    style={{ color: '#065F46' }}
+                    className="text-xs sm:text-sm font-black font-serif flex items-center gap-1.5 dark:text-emerald-300"
+                  >
+                    <ImageIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>🖼️ Cloudinary Image URL Manager (Slot #14 Divine Darshan)</span>
+                  </h3>
+                  <p className="text-[11px] font-serif opacity-85 leading-relaxed text-stone-700 dark:text-stone-300">
+                    {language === 'pb'
+                      ? 'Cloudinary ਚਿੱਤਰ ਲਿੰਕ ਪਾਓ ਅਤੇ ਸਿਰਲੇਖ (hi/pb/en) ਜੋੜੋ। ਇਹ ਸਲਾਟ #14 ਤੇ ਦਰਸ਼ਨ ਗੈਲરી ਵਿੱਚ ਤੁਰੰਤ ਦਿਖਾਈ ਦੇਣਗੇ।'
+                      : language === 'en'
+                      ? 'Paste Cloudinary image URLs and titles (hi/pb/en). These render instantly in Slot #14 / Darshan portrait carousel.'
+                      : 'Cloudinary इमेज URL पेस्ट करें और शीर्षक (हिंदी, पंजाबी, अंग्रेजी) सेट करें। ये स्लॉट #14 पावन दर्शन कैरोसेल व गैलरी में तुरंत लाइव होंगे।'}
+                  </p>
+                </div>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 text-[10px] font-mono font-bold">
+                  {slotCloudinaryImages.length} Images Loaded
+                </span>
+              </div>
+
+              {/* Existing images list */}
+              {slotCloudinaryImages.length > 0 && (
+                <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+                  {slotCloudinaryImages.map((img, idx) => (
+                    <div
+                      key={`${img.imageUrl}-${idx}`}
+                      className="p-2.5 rounded-xl border border-emerald-500/30 bg-white dark:bg-zinc-900 flex items-center gap-3 shadow-2xs"
+                    >
+                      <img
+                        src={img.imageUrl}
+                        alt={img.title.hi}
+                        className="w-12 h-12 rounded-lg object-contain bg-stone-900 shrink-0 border border-amber-500/30"
+                        referrerPolicy="no-referrer"
+                      />
+                      <div className="flex-1 min-w-0 space-y-0.5">
+                        <p className="text-xs font-black font-serif truncate" style={{ color: theme.textPrimary }}>
+                          {img.title.hi}
+                        </p>
+                        <p className="text-[10px] font-mono opacity-70 truncate" style={{ color: theme.textSecondary }}>
+                          {img.imageUrl}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-1 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => handleMoveCloudImage(idx, 'up')}
+                          disabled={idx === 0}
+                          className="p-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 hover:bg-black/5 text-xs disabled:opacity-30 cursor-pointer"
+                          title="ऊपर ले जाएं"
+                        >
+                          <ArrowUp className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleMoveCloudImage(idx, 'down')}
+                          disabled={idx === slotCloudinaryImages.length - 1}
+                          className="p-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 hover:bg-black/5 text-xs disabled:opacity-30 cursor-pointer"
+                          title="नीचे ले जाएं"
+                        >
+                          <ArrowDown className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveCloudImage(idx)}
+                          className="p-1.5 rounded-lg border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 cursor-pointer"
+                          title="हटाएं"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Add new Cloudinary image form */}
+              <div className="p-3 rounded-xl border border-emerald-500/40 bg-emerald-500/5 space-y-2.5">
+                <span className="text-xs font-black font-serif text-emerald-900 dark:text-emerald-300 block">
+                  ➕ नई Cloudinary छवि जोड़ें
+                </span>
+                <input
+                  type="url"
+                  value={newCloudUrl}
+                  onChange={(e) => setNewCloudUrl(e.target.value)}
+                  placeholder="https://res.cloudinary.com/h2q54ogt/image/upload/v1796797457/Satguru_ji_02.jpg"
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-xs font-mono outline-none"
+                  style={{ color: theme.textPrimary }}
+                />
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <input
+                    type="text"
+                    value={newCloudTitleHi}
+                    onChange={(e) => setNewCloudTitleHi(e.target.value)}
+                    placeholder="शीर्षक (हिंदी)"
+                    className="px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-xs font-bold outline-none"
+                    style={{ color: theme.textPrimary }}
+                  />
+                  <input
+                    type="text"
+                    value={newCloudTitlePb}
+                    onChange={(e) => setNewCloudTitlePb(e.target.value)}
+                    placeholder="शीर्षक (ਪੰਜਾਬੀ)"
+                    className="px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-xs font-bold outline-none"
+                    style={{ color: theme.textPrimary }}
+                  />
+                  <input
+                    type="text"
+                    value={newCloudTitleEn}
+                    onChange={(e) => setNewCloudTitleEn(e.target.value)}
+                    placeholder="Title (English)"
+                    className="px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-xs font-bold outline-none"
+                    style={{ color: theme.textPrimary }}
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={handleAddCloudImage}
+                  disabled={!newCloudUrl.trim()}
+                  className="w-full min-h-[38px] py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold font-serif shadow-xs transition cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-50"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>छवि सूची में जोड़ें व सहेजें</span>
+                </button>
+              </div>
+            </div>
+          )}
+
           {/* Collapsible Slot Format & Archetype Template Guide Card */}
           <div className="rounded-2xl border border-amber-500/40 bg-amber-500/5 overflow-hidden">
             <div
@@ -4950,6 +5269,27 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
 
               <button
                 type="button"
+                id="admin-mode-sakhi-card-btn"
+                onClick={() => setCmsMode('sakhi_card')}
+                style={{
+                  backgroundColor: cmsMode === 'sakhi_card' ? '#8B2500' : 'transparent',
+                  color: cmsMode === 'sakhi_card' ? '#FFFFFF' : theme.textPrimary,
+                  borderColor: cmsMode === 'sakhi_card' ? '#8B2500' : theme.cardBorder,
+                }}
+                className="min-h-[38px] px-3.5 py-1.5 rounded-xl border text-xs font-bold font-serif transition cursor-pointer flex items-center gap-1.5 shadow-xs"
+              >
+                <Wand2 className="w-3.5 h-3.5 text-amber-500" />
+                <span>
+                  {language === 'pb'
+                    ? '🪄 ਸਾਖੀ ਕਾਰਡ ਮੇਕਰ'
+                    : language === 'en'
+                    ? '🪄 Auto Sakhi Card'
+                    : '🪄 साखी कार्ड मेकर'}
+                </span>
+              </button>
+
+              <button
+                type="button"
                 id="admin-mode-video-studio-btn"
                 onClick={() => setCmsMode('video_studio')}
                 style={{
@@ -5011,7 +5351,22 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
             )}
           </div>
 
-          {cmsMode === 'video_studio' ? (
+          {cmsMode === 'sakhi_card' ? (
+            <AdminSakhiCardGenerator
+              language={language}
+              onLanguageChange={(nextLang) => setAppLanguage(nextLang)}
+              onPublished={() => {
+                getBackupPreviewCounts().then(setBackupStats).catch(() => {});
+                showSuccessToast(
+                  language === 'pb'
+                    ? '✓ ਸਾਖੀ ਕਾਰਡ ਗੈਲਰੀ ਵਿੱਚ ਲਾਈਵ ਹੋ ਗਿਆ ਹੈ!'
+                    : language === 'en'
+                    ? '✓ Sakhi Card published live to Sacred Gallery!'
+                    : '✓ साखी कार्ड ऐप गैलरी में लाइव एवं बैकअप हेतु सिंक हो गया है!'
+                );
+              }}
+            />
+          ) : cmsMode === 'video_studio' ? (
             <SakhiVideoStudio language={language} />
           ) : cmsMode === 'easy' && isSggsSlot ? (
             <div className="space-y-4">
@@ -6622,13 +6977,10 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         onClick={() => {
                           const raw = sectionLinesInput.trim();
                           if (!raw) return;
-                          const hasTop = raw.startsWith('🌹।। सत्यनाम ।।🌹');
-                          const hasBottom = raw.endsWith('।। साहेब बंदगी साहेब।।🙏');
-                          const framed = `${hasTop ? '' : '🌹।। सत्यनाम ।।🌹\n'}${raw}${hasBottom ? '' : '\n।। साहेब बंदगी साहेब।।🙏'}`;
-                          setSectionLinesInput(framed);
+                          setSectionLinesInput(applySacredFraming(raw, language).full);
                         }}
                         className="px-2 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-900 dark:text-rose-200 text-[11px] font-bold font-serif cursor-pointer"
-                        title="🌹।। सत्यनाम ।।🌹 व ।। साहेब बंदगी साहेब।।🙏 फ़्रेम जोड़ें"
+                        title="🌹।। सत्यनाम ।।🌹 व ।। साहेब बंदगी साहेब ।। 🙏 फ़्रेम जोड़ें (बिना दोहराव के)"
                       >
                         🌹 मंत्र फ़्रेम
                       </button>

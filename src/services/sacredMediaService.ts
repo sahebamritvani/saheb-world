@@ -2,6 +2,7 @@ import {
   collection,
   doc,
   getDoc,
+  getDocs,
   setDoc,
   updateDoc,
   deleteDoc,
@@ -16,16 +17,13 @@ import { db, auth, storage, handleFirestoreError, OperationType } from '../lib/f
 import { isAdminAuthenticated, isAuthorizedAdminEmail } from './adminAuth';
 import { compressDarshanImage } from './customPortraitStore';
 import { sanitizeSacredText } from '../utils/textSanitizer';
+import { purifyCommentaryText } from '../utils/sahebDataStore';
 import { optimizeCloudinaryImageUrl } from '../utils/cloudinaryOptimizer';
 import { pinAudioBlobForOffline, pinAudioForOffline } from './offlineAudioCache';
 
-function normalizeMediaCommentary(text: string): string {
-  return sanitizeSacredText(text)
-    .replace(/सद्गुरु/g, 'सतगुरु')
-    .replace(/सतगुरू/g, 'सतगुरु')
-    .replace(/सत्य\s*नाम/g, 'सत्यनाम')
-    .replace(/साहिब/g, 'साहेब')
-    .replace(/साहब/g, 'साहेब');
+function normalizeMediaCommentary(text: string, lang: 'hi' | 'pb' | 'en' = 'hi'): string {
+  const purified = purifyCommentaryText(text, lang);
+  return lang === 'hi' ? sanitizeSacredText(purified) : purified.trim();
 }
 
 export type SacredMediaType = 'audio' | 'video' | 'image';
@@ -364,6 +362,54 @@ export function getSacredMediaCache(): SacredMediaItem[] {
   return cachedItems;
 }
 
+export async function refreshLiveSacredMediaFromFirestore(): Promise<SacredMediaItem[]> {
+  try {
+    const q = query(collection(db, SACRED_MEDIA_COLLECTION), orderBy('createdAt', 'desc'), limit(250));
+    const snapshot = await getDocs(q);
+    const liveItems: SacredMediaItem[] = snapshot.docs
+      .map((d) => {
+        const data = d.data() as Record<string, unknown>;
+        const tags = Array.isArray(data.tags)
+          ? data.tags.map((t) => String(t).trim().toLowerCase()).filter(Boolean)
+          : undefined;
+        return {
+          id: d.id,
+          mediaType: (data.mediaType as SacredMediaType) || 'audio',
+          title: String(data.title || 'पावन सामग्री'),
+          titlePb: data.titlePb ? String(data.titlePb) : undefined,
+          titleEn: data.titleEn ? String(data.titleEn) : undefined,
+          description: data.description ? String(data.description) : '',
+          descriptionPb: data.descriptionPb ? String(data.descriptionPb) : undefined,
+          descriptionEn: data.descriptionEn ? String(data.descriptionEn) : undefined,
+          category: data.category ? String(data.category) : '',
+          ...(tags && tags.length > 0 ? { tags } : {}),
+          speakerOrArtist: data.speakerOrArtist ? String(data.speakerOrArtist) : '',
+          duration: data.duration ? String(data.duration) : '',
+          mediaUrl: String(data.mediaUrl || ''),
+          youtubeId: data.youtubeId ? String(data.youtubeId) : '',
+          createdAt: parseTimestamp(data.createdAt),
+          updatedAt: parseTimestamp(data.updatedAt),
+          updatedBy: String(data.updatedBy || ''),
+        };
+      })
+      .filter((it) => !isObsoleteSacredMediaItem(it));
+
+    const mergedById = new Map<string, SacredMediaItem>();
+    for (const item of [...liveItems, ...cachedItems]) {
+      if (item?.id && !isObsoleteSacredMediaItem(item) && !mergedById.has(item.id)) {
+        mergedById.set(item.id, item);
+      }
+    }
+    const merged = Array.from(mergedById.values());
+    if (merged.length > 0) {
+      notifyAll(merged);
+    }
+    return merged;
+  } catch {
+    return cachedItems;
+  }
+}
+
 export function subscribeToSacredMedia(listener: MediaListener): () => void {
   initCloudSubscription();
   listeners.add(listener);
@@ -433,7 +479,11 @@ function isFirebaseAdminReady(): boolean {
 export interface MediaPublishInput {
   mediaType: SacredMediaType;
   title: string;
+  titlePb?: string;
+  titleEn?: string;
   description?: string;
+  descriptionPb?: string;
+  descriptionEn?: string;
   category?: string;
   tags?: string[];
   speakerOrArtist?: string;
@@ -456,16 +506,20 @@ export async function publishAdminSacredMedia(input: MediaPublishInput): Promise
     };
   }
 
-  const cleanTitle = normalizeMediaCommentary(input.title.trim()).slice(0, 200);
+  const cleanTitle = normalizeMediaCommentary(input.title.trim(), 'hi').slice(0, 200);
   if (!cleanTitle) {
     return { success: false, error: 'कृपया शीर्षक (Title) अवश्य दर्ज करें।' };
   }
 
-  const cleanDescription = input.description?.trim() ? normalizeMediaCommentary(input.description.trim()).slice(0, 2000) : '';
-  const cleanArtist = input.speakerOrArtist?.trim() ? normalizeMediaCommentary(input.speakerOrArtist.trim()).slice(0, 120) : '';
+  const cleanTitlePb = input.titlePb?.trim() ? normalizeMediaCommentary(input.titlePb.trim(), 'pb').slice(0, 200) : '';
+  const cleanTitleEn = input.titleEn?.trim() ? normalizeMediaCommentary(input.titleEn.trim(), 'en').slice(0, 200) : '';
+  const cleanDescription = input.description?.trim() ? normalizeMediaCommentary(input.description.trim(), 'hi').slice(0, 2000) : '';
+  const cleanDescriptionPb = input.descriptionPb?.trim() ? normalizeMediaCommentary(input.descriptionPb.trim(), 'pb').slice(0, 2000) : '';
+  const cleanDescriptionEn = input.descriptionEn?.trim() ? normalizeMediaCommentary(input.descriptionEn.trim(), 'en').slice(0, 2000) : '';
+  const cleanArtist = input.speakerOrArtist?.trim() ? normalizeMediaCommentary(input.speakerOrArtist.trim(), 'hi').slice(0, 120) : '';
 
   let finalUrl = (input.mediaUrl || '').trim();
-  if (input.mediaType === 'image' && finalUrl) {
+  if (input.mediaType === 'image' && finalUrl && !finalUrl.startsWith('data:')) {
     finalUrl = optimizeCloudinaryImageUrl(finalUrl);
   }
   let youtubeId = '';
@@ -585,7 +639,11 @@ export async function publishAdminSacredMedia(input: MediaPublishInput): Promise
     id: mediaId,
     mediaType: input.mediaType,
     title: cleanTitle,
+    ...(cleanTitlePb ? { titlePb: cleanTitlePb } : {}),
+    ...(cleanTitleEn ? { titleEn: cleanTitleEn } : {}),
     description: cleanDescription,
+    ...(cleanDescriptionPb ? { descriptionPb: cleanDescriptionPb } : {}),
+    ...(cleanDescriptionEn ? { descriptionEn: cleanDescriptionEn } : {}),
     category: input.category?.trim() || '',
     ...(cleanTags.length > 0 ? { tags: cleanTags } : {}),
     speakerOrArtist: cleanArtist,
@@ -597,7 +655,7 @@ export async function publishAdminSacredMedia(input: MediaPublishInput): Promise
     updatedBy: adminEmail,
   };
 
-  // Update local cache immediately so Settings Media Studio & Slot #31 reflect it at once
+  // Update local cache immediately so Settings Media Studio & Gallery reflect it at once
   notifyAll([createdItem, ...cachedItems.filter((it) => it.id !== mediaId)]);
 
   if (!isLocalOfflineBlob && isFirebaseAdminReady()) {
@@ -610,7 +668,11 @@ export async function publishAdminSacredMedia(input: MediaPublishInput): Promise
       updatedBy: adminEmail.slice(0, 128),
     };
 
+    if (cleanTitlePb) payload.titlePb = cleanTitlePb;
+    if (cleanTitleEn) payload.titleEn = cleanTitleEn;
     if (cleanDescription) payload.description = cleanDescription;
+    if (cleanDescriptionPb) payload.descriptionPb = cleanDescriptionPb;
+    if (cleanDescriptionEn) payload.descriptionEn = cleanDescriptionEn;
     if (input.category?.trim()) payload.category = input.category.trim().slice(0, 100);
     if (cleanTags.length > 0) payload.tags = cleanTags.slice(0, 12);
     if (cleanArtist) payload.speakerOrArtist = cleanArtist;
@@ -622,6 +684,10 @@ export async function publishAdminSacredMedia(input: MediaPublishInput): Promise
     } catch (error: any) {
       handleFirestoreError(error, OperationType.CREATE, `${SACRED_MEDIA_COLLECTION}/${mediaId}`);
     }
+  }
+
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('saheb-data-updated', { detail: { slotId: 'sacred_media' } }));
   }
 
   return { success: true, item: createdItem };
@@ -639,6 +705,10 @@ export async function deleteAdminSacredMedia(mediaId: string): Promise<{ success
   }
   try {
     await deleteDoc(doc(db, SACRED_MEDIA_COLLECTION, mediaId));
+    notifyAll(cachedItems.filter((it) => it.id !== mediaId));
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('saheb-data-updated', { detail: { slotId: 'sacred_media' } }));
+    }
     return { success: true };
   } catch (error: any) {
     handleFirestoreError(error, OperationType.DELETE, `${SACRED_MEDIA_COLLECTION}/${mediaId}`);

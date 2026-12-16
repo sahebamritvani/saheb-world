@@ -18,6 +18,7 @@ import {
 import {
   SacredMediaItem,
   getSacredMediaCache,
+  refreshLiveSacredMediaFromFirestore,
   restoreSacredMediaCacheFromBackup,
 } from './sacredMediaService';
 import {
@@ -345,7 +346,8 @@ export async function getBackupPreviewCounts(): Promise<BackupStatsSummary> {
   const mergedGallery = deduplicateGalleryItems([...galleryItems, ...bundledGallery]);
   const darshanPortrait = getCustomDarshanState();
   const hasWallpaper = Boolean(typeof window !== 'undefined' && localStorage.getItem(WALLPAPER_PHOTO_LS_KEY));
-  const sacredMediaImgs = getSacredMediaCache().filter((m) => m.mediaType === 'image');
+  const liveMedia = await refreshLiveSacredMediaFromFirestore().catch(() => getSacredMediaCache());
+  const sacredMediaImgs = liveMedia.filter((m) => m.mediaType === 'image');
   const imagesCount =
     mergedGallery.length +
     (darshanPortrait?.imageData ? 1 : 0) +
@@ -472,7 +474,8 @@ export async function buildFullSahebWorldBackup(): Promise<{
   const divyaGallery = deduplicateGalleryItems([...localGallery, ...bundledGallery]);
   const customWallpaperPhoto =
     typeof window !== 'undefined' ? localStorage.getItem(WALLPAPER_PHOTO_LS_KEY) : null;
-  const sacredMediaImages = getSacredMediaCache().filter((item) => item.mediaType === 'image');
+  const freshSacredMedia = await refreshLiveSacredMediaFromFirestore().catch(() => getSacredMediaCache());
+  const sacredMediaImages = freshSacredMedia.filter((item) => item.mediaType === 'image');
 
   // Collect all other localStorage entries cleanly
   const localStorageSnapshot: Record<string, string> = {};

@@ -1287,3 +1287,97 @@ export function stripSmartPasteTags(rawText: string): string {
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 }
+
+export const SACRED_FRAME_TOKENS: Record<
+  'hi' | 'pb' | 'en',
+  { top: string; bottom: string }
+> = {
+  hi: {
+    top: '🌹।। सत्यनाम ।।🌹',
+    bottom: '।। साहेब बंदगी साहेब ।। 🙏',
+  },
+  pb: {
+    top: '🌹।। ਸਤਯਨਾਮ ।।🌹',
+    bottom: '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏',
+  },
+  en: {
+    top: '🌹 || Satyanaam || 🌹',
+    bottom: '|| Saheb Bandagi Saheb || 🙏',
+  },
+};
+
+function isInvocationHeaderLine(line: string): boolean {
+  const normalized = line
+    .replace(/[🌹🌺🌸✨🙏।॥|/\\\-–—•·\[\]()\s]+/g, ' ')
+    .trim()
+    .toLowerCase();
+  return (
+    normalized === 'सत्यनाम' ||
+    normalized === 'सतनाम' ||
+    normalized === 'ਸਤਯਨਾਮ' ||
+    normalized === 'ਸਤਨਾਮ' ||
+    normalized === 'ਸਤਿਨਾਮ' ||
+    normalized === 'satyanaam' ||
+    normalized === 'satnaam' ||
+    normalized === 'satnam'
+  );
+}
+
+function isClosingSalutationLine(line: string): boolean {
+  const normalized = line
+    .replace(/[🌹🌺🌸✨🙏।॥|/\\\-–—•·\[\]()\s]+/g, ' ')
+    .trim()
+    .toLowerCase();
+  return (
+    normalized === 'साहेब बंदगी' ||
+    normalized === 'साहेब बंदगी साहेब' ||
+    normalized === 'साहेब बन्दगी साहेब' ||
+    normalized === 'साहिब बंदगी साहिब' ||
+    normalized === 'ਸਾਹੇਬ ਬੰਦਗੀ' ||
+    normalized === 'ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ' ||
+    normalized === 'ਸਾਹਿਬ ਬੰਦਗੀ ਸਾਹਿਬ' ||
+    normalized === 'saheb bandagi' ||
+    normalized === 'saheb bandagi saheb' ||
+    normalized === 'saheb bandgi saheb' ||
+    normalized === 'sahib bandagi sahib'
+  );
+}
+
+/**
+ * Strips any pre-existing top/bottom invocation or closing salutation lines
+ * from a pasted Sakhi WITHOUT altering a single word of the original Mool Sakhi body.
+ */
+export function stripSacredFraming(rawText: string): string {
+  if (!rawText) return '';
+  let text = String(rawText).trim();
+
+  // Strip inline framing tokens if pasted on the same line
+  text = text
+    .replace(/^(?:🌹\s*)?(?:[।॥|]{1,2}\s*)?(?:सत्यनाम|सतनाम|ਸਤਯਨਾਮ|ਸਤਨਾਮ|ਸਤਿਨਾਮ|Satyanaam|Satnaam|Satnam)\s*(?:[।॥|]{1,2})?(?:\s*🌹)?\s*/gi, '')
+    .replace(/\s*(?:[।॥|]{1,2}\s*)?(?:साहेब\s*बं?दगी(?:\s*साहेब)?|साहिब\s*बं?दगी(?:\s*साहिब)?|ਸਾਹੇਬ\s*ਬੰਦਗੀ(?:\s*ਸਾਹੇਬ)?|ਸਾਹਿਬ\s*ਬੰਦਗੀ(?:\s*ਸਾਹਿਬ)?|Saheb\s*Bandagi(?:\s*Saheb)?|Sahib\s*Bandagi(?:\s*Sahib)?)\s*(?:[।॥|]{1,2})?(?:\s*🙏)?$/gi, '');
+
+  const lines = text.split(/\r?\n/).map((l) => l.trim());
+  while (lines.length > 0 && (!lines[0] || isInvocationHeaderLine(lines[0]))) {
+    lines.shift();
+  }
+  while (lines.length > 0 && (!lines[lines.length - 1] || isClosingSalutationLine(lines[lines.length - 1]))) {
+    lines.pop();
+  }
+
+  return lines.filter((l, idx) => l !== '' || (idx > 0 && idx < lines.length - 1)).join('\n').trim();
+}
+
+/**
+ * Ensures the Sakhi has strictly ONE sacred top header and ONE closing salutation
+ * in the active UI language without double-wrapping or modifying Mool Sakhi text.
+ */
+export function applySacredFraming(
+  rawText: string,
+  lang: 'hi' | 'pb' | 'en' = 'hi'
+): { top: string; body: string; bottom: string; full: string } {
+  const { top, bottom } = SACRED_FRAME_TOKENS[lang] || SACRED_FRAME_TOKENS.hi;
+  const body = stripSacredFraming(rawText);
+  const full = body ? `${top}\n${body}\n${bottom}` : `${top}\n${bottom}`;
+  return { top, body, bottom, full };
+}
+

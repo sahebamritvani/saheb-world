@@ -127,12 +127,34 @@ export const Layout: React.FC<LayoutProps> = ({
     return true;
   });
   const [isAdmin, setIsAdmin] = useState<boolean>(() => isAdminAuthenticated());
+  const [isExternalZenMode, setIsExternalZenMode] = useState<boolean>(false);
   const [showAdminLoginModal, setShowAdminLoginModal] = useState(false);
   const [showSeekerProfileModal, setShowSeekerProfileModal] = useState(false);
   const [showSahebAssistantModal, setShowSahebAssistantModal] = useState(false);
   const [showExitConfirmModal, setShowExitConfirmModal] = useState(false);
   const [showSessionClosedScreen, setShowSessionClosedScreen] = useState(false);
   const brandTapTimestampsRef = useRef<number[]>([]);
+
+  useEffect(() => {
+    const handleZenState = (e: Event) => {
+      const detail = (e as CustomEvent<{ active?: boolean }>).detail;
+      if (typeof detail?.active === 'boolean') {
+        setIsExternalZenMode(detail.active);
+      } else {
+        setIsExternalZenMode((prev) => !prev);
+      }
+    };
+    window.addEventListener('sahebworld:zen-mode-change', handleZenState);
+    window.addEventListener('sahebworld_toggle_zen_mode', handleZenState);
+    return () => {
+      window.removeEventListener('sahebworld:zen-mode-change', handleZenState);
+      window.removeEventListener('sahebworld_toggle_zen_mode', handleZenState);
+    };
+  }, []);
+
+  useEffect(() => {
+    setIsExternalZenMode(false);
+  }, [currentView]);
 
   // Intercept back button on Home Screen (currentView === 'daily')
   useEffect(() => {
@@ -1918,7 +1940,7 @@ export const Layout: React.FC<LayoutProps> = ({
   return (
     <StyledAppContainer theme={theme} $transparentBg={!!globalWallpaper}>
       {/* Universal Frozen Top Sticky Bar (36px height, z-50, Cream #FDF8EE, Gold bottom border) */}
-      {!isFullscreen && (
+      {!isFullscreen && !isExternalZenMode && (
         <div
           id="universal-sacred-sticky-top-bar"
           style={{
@@ -1926,7 +1948,7 @@ export const Layout: React.FC<LayoutProps> = ({
             borderColor: '#D97706',
             color: isDarkMode ? '#FDE68A' : '#6B1D1D',
           }}
-          className="fixed top-0 inset-x-0 z-50 h-[36px] border-b relative flex items-center justify-center px-3 select-none print:hidden shadow-xs"
+          className="fixed top-0 inset-x-0 z-50 h-[36px] border-b flex items-center justify-center px-3 select-none print:hidden shadow-xs"
         >
           <div className="absolute left-2.5 sm:left-4 flex items-center gap-1.5">
             <div className="w-6 h-6 rounded-full overflow-hidden border border-amber-500/60 bg-[#FFFDF8] shrink-0 shadow-2xs">
@@ -1957,19 +1979,27 @@ export const Layout: React.FC<LayoutProps> = ({
         isFullscreen={isFullscreen}
       />
 
-      <div className={!isFullscreen ? 'pt-[36px] pb-[36px] flex flex-col flex-1 w-full min-h-screen' : 'flex flex-col flex-1 w-full min-h-screen'}>
-      {/* Fullscreen Compact Top Return Bar - Always accessible on mobile & desktop */}
-      {isFullscreen && (
+      <div
+        className={
+          isExternalZenMode
+            ? 'flex flex-col flex-1 w-full min-h-screen'
+            : isFullscreen
+            ? 'pt-[54px] pb-[24px] flex flex-col flex-1 w-full min-h-screen'
+            : 'pt-[36px] pb-[36px] flex flex-col flex-1 w-full min-h-screen'
+        }
+      >
+      {/* Fullscreen Compact Top Return Bar - Solid z-[70] bar above all inner sticky headers */}
+      {isFullscreen && !isExternalZenMode && (
         <div
           id="fullscreen-top-return-bar"
           style={{
-            backgroundColor: theme.stepActiveBg,
-            borderColor: theme.accentGold,
+            backgroundColor: isDarkMode ? '#1E150F' : '#FDF8EE',
+            borderColor: '#D97706',
           }}
-          className="sticky top-0 z-40 border-b px-2 sm:px-3 py-1.5 flex flex-wrap sm:grid sm:grid-cols-[1fr_auto_1fr] items-center justify-between gap-1.5 sm:gap-2 min-h-[48px] shadow-md select-none w-full overflow-hidden"
+          className="fixed top-0 inset-x-0 z-[70] h-[52px] border-b px-2.5 sm:px-4 flex items-center justify-between gap-2 shadow-md select-none w-full overflow-hidden print:hidden"
         >
           <div className="flex items-center gap-2 shrink-0">
-            <div className="w-7 h-7 rounded-full overflow-hidden border border-amber-500/60 bg-[#FFFDF8] shrink-0 shadow-2xs">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border border-amber-500/70 bg-[#FFFDF8] shrink-0 shadow-2xs">
               <img
                 src="/saheb_world_logo_main.jpg"
                 onError={(e) => {
@@ -1984,63 +2014,65 @@ export const Layout: React.FC<LayoutProps> = ({
               />
             </div>
           </div>
+
           <span
-            style={{ color: theme.sacredMaroon }}
-            className="text-xs sm:text-sm md:text-base font-black font-serif tracking-wide whitespace-nowrap text-center truncate px-1 shrink-0"
+            style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
+            className="text-[11px] sm:text-sm md:text-base font-black font-serif tracking-wide whitespace-nowrap text-center truncate min-w-0 flex-1 px-1"
           >
             {exactTop}
           </span>
-          <div className="justify-self-end flex items-center gap-1.5">
-          <button
-            type="button"
-            onClick={handleShareApp}
-            style={{
-              borderColor: theme.accentGold,
-              backgroundColor: theme.cardBg,
-              color: theme.sacredMaroon,
-            }}
-            className="w-8 h-8 rounded-full border flex items-center justify-center shadow-2xs hover:scale-105 active:scale-95 transition cursor-pointer shrink-0"
-            title={language === 'pb' ? 'ਐਪ ਸ਼ੇਅਰ ਕਰੋ' : language === 'en' ? 'Share App' : 'ऐप शेयर करें'}
-            aria-label="Share App"
-          >
-            <Share2 className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              sacredHaptics.lightTap();
-              setShowSeekerProfileModal(true);
-            }}
-            style={{
-              borderColor: theme.accentGold,
-              backgroundColor: theme.cardBg,
-              color: theme.sacredMaroon,
-            }}
-            className="w-8 h-8 rounded-full border flex items-center justify-center shadow-2xs hover:scale-105 active:scale-95 transition cursor-pointer shrink-0"
-            title={language === 'pb' ? 'ਸਾਧਕ ਪ੍ਰੋਫ਼ਾਈਲ ਤੇ ਕਲਾਉਡ ਸਿੰਕ' : language === 'en' ? 'Seeker Profile & Cloud Sync' : 'साधक प्रोफ़ाइल व क्लाउड सिंक'}
-            aria-label="Seeker Profile"
-          >
-            <UserCheck className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
-          </button>
-          <button
-            type="button"
-            onClick={exitAppFullscreen}
-            style={{
-              backgroundColor: theme.buttonPrimaryBg,
-              color: theme.buttonPrimaryText,
-            }}
-            className="min-h-[44px] sm:min-h-[38px] px-3.5 py-1.5 rounded-xl font-bold font-serif text-xs sm:text-sm flex items-center gap-1.5 shadow-sm hover:opacity-95 active:scale-95 transition cursor-pointer whitespace-nowrap shrink-0"
-            aria-label="Exit Full Screen and Return"
-          >
-            <Minimize2 className="w-4 h-4 shrink-0" />
-            <span>
-              {language === 'pb'
-                ? 'ਆਮ ਸਕ੍ਰੀਨ (ਵਾਪਸ ਆਓ)'
-                : language === 'en'
-                ? 'Normal Screen (Return)'
-                : 'सामान्य स्क्रीन (वापस आएं)'}
-            </span>
-          </button>
+
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={handleShareApp}
+              style={{
+                borderColor: theme.accentGold,
+                backgroundColor: theme.cardBg,
+                color: theme.sacredMaroon,
+              }}
+              className="hidden sm:flex w-8 h-8 rounded-full border items-center justify-center shadow-2xs hover:scale-105 active:scale-95 transition cursor-pointer shrink-0"
+              title={language === 'pb' ? 'ਐਪ ਸ਼ੇਅਰ ਕਰੋ' : language === 'en' ? 'Share App' : 'ऐप शेयर करें'}
+              aria-label="Share App"
+            >
+              <Share2 className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                sacredHaptics.lightTap();
+                setShowSeekerProfileModal(true);
+              }}
+              style={{
+                borderColor: theme.accentGold,
+                backgroundColor: theme.cardBg,
+                color: theme.sacredMaroon,
+              }}
+              className="hidden sm:flex w-8 h-8 rounded-full border items-center justify-center shadow-2xs hover:scale-105 active:scale-95 transition cursor-pointer shrink-0"
+              title={language === 'pb' ? 'ਸਾਧਕ ਪ੍ਰੋਫ਼ਾਈਲ ਤੇ ਕਲਾਉਡ ਸਿੰਕ' : language === 'en' ? 'Seeker Profile & Cloud Sync' : 'साधक प्रोफ़ाइल व क्लाउड सिंक'}
+              aria-label="Seeker Profile"
+            >
+              <UserCheck className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
+            </button>
+            <button
+              type="button"
+              onClick={exitAppFullscreen}
+              style={{
+                backgroundColor: theme.buttonPrimaryBg,
+                color: theme.buttonPrimaryText,
+              }}
+              className="min-h-[36px] sm:min-h-[38px] px-2.5 sm:px-3.5 py-1 rounded-xl font-bold font-serif text-[11px] sm:text-xs flex items-center gap-1.5 shadow-sm hover:opacity-95 active:scale-95 transition cursor-pointer whitespace-nowrap shrink-0"
+              aria-label="Exit Full Screen and Return"
+            >
+              <Minimize2 className="w-3.5 h-3.5 shrink-0" />
+              <span>
+                {language === 'pb'
+                  ? 'ਆਮ ਸਕ੍ਰੀਨ (ਵਾਪਸ ਆਓ)'
+                  : language === 'en'
+                  ? 'Normal Screen (Return)'
+                  : 'सामान्य स्क्रीन (वापस आएँ)'}
+              </span>
+            </button>
           </div>
         </div>
       )}
@@ -3144,11 +3176,11 @@ export const Layout: React.FC<LayoutProps> = ({
         {/* Footbar Branding Details in Page Flow (No duplicate Saheb Bandagi line) */}
         <div 
           style={{ color: theme.sacredMaroon, backgroundColor: 'rgba(0,0,0,0.03)' }}
-          className="w-full text-center py-2 px-4 border-t border-black/5 dark:border-white/5"
+          className="w-full text-center py-2.5 px-4 border-t border-black/5 dark:border-white/5"
         >
-          <span className="text-[0.625rem] sm:text-[0.6875rem] font-black tracking-normal opacity-70 font-serif whitespace-pre-line leading-relaxed">
+          <p className="w-full max-w-full mx-auto px-1 text-[0.6875rem] sm:text-xs font-black tracking-normal opacity-75 font-serif whitespace-normal break-words leading-relaxed">
             {t?.footerDescription || ''}
-          </span>
+          </p>
           <div
             style={{ color: theme.textMuted }}
             className="text-[0.625rem] sm:text-xs font-serif flex items-center justify-center gap-2 pt-1.5 flex-wrap"
@@ -3206,7 +3238,7 @@ export const Layout: React.FC<LayoutProps> = ({
       )}
 
       {/* 🧭 Compact Floating Right-Side Scroll Up/Down Control (Matches Left-Side Saheb Sahayak Style) */}
-      {showScrollControls && (
+      {showScrollControls && !isExternalZenMode && (
         <aside
           id="floating-quick-scroll-pill"
           aria-label="Scroll Navigation"
@@ -3256,37 +3288,39 @@ export const Layout: React.FC<LayoutProps> = ({
       )}
 
       {/* Floating Quick-Access 100% Offline Saheb Assistant Official Golden Emblem Button */}
-      <button
-        id="floating-saheb-assistant-btn"
-        type="button"
-        onClick={() => {
-          sacredHaptics.lightTap();
-          setShowSahebAssistantModal(true);
-        }}
-        style={{
-          backgroundColor: '#7C1D00',
-          borderColor: '#F59E0B',
-          color: '#FFFBEB',
-        }}
-        className="fixed bottom-12 left-3 sm:left-5 z-40 w-11 h-11 rounded-full overflow-hidden border-2 shadow-xl flex items-center justify-center transition-transform hover:scale-105 active:scale-95 cursor-pointer print:hidden"
-        title={
-          language === 'pb'
-            ? 'ਸਾਹੇਬ ਸਵਾਧਿਆਏ ਸਹਾਇਕ ਖੋਲ੍ਹੋ (100% ਆਫ਼ਲਾਈਨ)'
-            : language === 'en'
-            ? 'Open Saheb Swadhyay Assistant (100% Offline)'
-            : 'साहेब स्वाध्याय सहायक खोलें (100% ऑफ़लाइन)'
-        }
-        aria-label="Saheb Assistant"
-      >
-        <img
-          src="https://res.cloudinary.com/h2q54ogt/image/upload/v1797096804/saheb_world_logo_main.jpg"
-          onError={(e) => {
-            e.currentTarget.src = '/saheb_world_logo_main.jpg';
+      {!isExternalZenMode && (
+        <button
+          id="floating-saheb-assistant-btn"
+          type="button"
+          onClick={() => {
+            sacredHaptics.lightTap();
+            setShowSahebAssistantModal(true);
           }}
-          alt="Saheb World"
-          className="w-full h-full object-cover scale-[1.03]"
-        />
-      </button>
+          style={{
+            backgroundColor: '#7C1D00',
+            borderColor: '#F59E0B',
+            color: '#FFFBEB',
+          }}
+          className="fixed bottom-12 left-3 sm:left-5 z-40 w-11 h-11 rounded-full overflow-hidden border-2 shadow-xl flex items-center justify-center transition-transform hover:scale-105 active:scale-95 cursor-pointer print:hidden"
+          title={
+            language === 'pb'
+              ? 'ਸਾਹੇਬ ਸਵਾਧਿਆਏ ਸਹਾਇਕ ਖੋਲ੍ਹੋ (100% ਆਫ਼ਲਾਈਨ)'
+              : language === 'en'
+              ? 'Open Saheb Swadhyay Assistant (100% Offline)'
+              : 'साहेब स्वाध्याय सहायक खोलें (100% ऑफ़लाइन)'
+          }
+          aria-label="Saheb Assistant"
+        >
+          <img
+            src="https://res.cloudinary.com/h2q54ogt/image/upload/v1797096804/saheb_world_logo_main.jpg"
+            onError={(e) => {
+              e.currentTarget.src = '/saheb_world_logo_main.jpg';
+            }}
+            alt="Saheb World"
+            className="w-full h-full object-cover scale-[1.03]"
+          />
+        </button>
+      )}
 
       {/* Simplified Public PWA Install App Modal */}
       <AnimatePresence>
@@ -3896,7 +3930,7 @@ export const Layout: React.FC<LayoutProps> = ({
       </AnimatePresence>
 
       {/* Universal Frozen Bottom Sticky Bar (36px height, z-50, Cream #FDF8EE, Gold top border) */}
-      {!isFullscreen && (
+      {!isFullscreen && !isExternalZenMode && (
         <div
           id="universal-sacred-sticky-bottom-bar"
           style={{

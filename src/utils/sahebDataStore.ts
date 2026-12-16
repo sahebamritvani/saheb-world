@@ -9,12 +9,14 @@ import {
   stripSmartPasteTags,
 } from './textSanitizer';
 import bundledSahebWorldBackup from '../data/saheb-world-backup.json';
+import bundledAdminOverrides from '../data/admin_overrides.json';
 import { BANDICHHOD_VANDANA_ID, BANDICHHOD_VANDANA_RECORD } from '../data/nitnem/bandichhodVandana';
 import { optimizeCloudinaryImageUrl } from './cloudinaryOptimizer';
 
 export const SAHEB_MASTER_DB_NAME = 'SahebWorldMasterDB';
 export const SAHEB_MASTER_DB_VERSION = 1;
 export const SAHEB_LOCAL_STORAGE_KEY = 'saheb_world_injected_data_v1';
+export const SAHEB_ADMIN_OVERRIDES_STORAGE_KEY = 'saheb_world_admin_overrides_v1';
 export const SAHEB_LEGACY_SLOT_PREFIX = 'sahebworld_admin_slot_';
 export const SAHEB_LEGACY_CONSOLIDATED_KEY = 'saheb_world_injected_data';
 export const SAHEB_LEGACY_IDB_NAME = 'sahebworld_admin_injector_db';
@@ -369,29 +371,42 @@ export function strictNumericalCompare(a: any, b: any): number {
 
 export function purifyCommentaryText(text: string, lang: 'hi' | 'pb' | 'en' = 'hi'): string {
   if (!text || typeof text !== 'string') return '';
-  let s = text;
+
+  // Protect authentic Sikh scripture titles before normalizing commentary terms
+  const protectedTokens: string[] = [];
+  let s = text.replace(
+    /(?:श्री|ਸ੍ਰੀ|Sri)?\s*(?:गुरु|ਗੁਰੂ|Guru)\s*(?:ग्रंथ|ਗ੍ਰੰਥ|Granth)\s*(?:साहिब|ਸਾਹਿਬ|Sahib)(?:\s*(?:जी|ਜੀ|Ji))?/gi,
+    (match) => {
+      const token = `__SC_TITLE_${protectedTokens.length}__`;
+      protectedTokens.push(match);
+      return token;
+    }
+  );
+
   if (lang === 'hi') {
     s = s
       .replace(/सद्गुरु/g, 'सतगुरु')
       .replace(/सतगुरू/g, 'सतगुरु')
-      .replace(/सत्य\s*नाम/g, 'सत्यनाम')
-      .replace(/साहिब/g, 'साहेब')
-      .replace(/साहब/g, 'साहेब');
+      .replace(/सतनाम|सत्नाम|सत्य\s*नाम/g, 'सत्यनाम')
+      .replace(/साहिब|साहब/g, 'साहेब');
   } else if (lang === 'pb') {
     s = s
-      .replace(/ਸਤਿਗੁਰੂ/g, 'ਸਤਗੁਰੂ')
-      .replace(/ਸਤਿਗੁਰ/g, 'ਸਤਗੁਰੂ')
-      .replace(/ਸਤਨਾਮ/g, 'ਸਤਯਨਾਮ')
-      .replace(/ਸਤ੍ਯਨਾਮ/g, 'ਸਤਯਨਾਮ')
-      .replace(/ਸਾਹਿਬ/g, 'ਸਾਹੇਬ')
-      .replace(/ਸਾਹਬ/g, 'ਸਾਹੇਬ');
+      .replace(/ਸਤਿਗੁਰੂ|ਸਤਿਗੁਰ/g, 'ਸਤਗੁਰੂ')
+      .replace(/ਸਤਿਨਾਮ(?!ੁ)|ਸਤਨਾਮ|ਸਤ੍ਯਨਾਮ/g, 'ਸਤਯਨਾਮ')
+      .replace(/ਸਾਹਿਬ|ਸਾਹਬ/g, 'ਸਾਹੇਬ');
   } else if (lang === 'en') {
     s = s
       .replace(/\bSadguru\b/gi, 'Satguru')
       .replace(/\bSatnam\b/gi, 'Satyanaam')
-      .replace(/\bSatya[\s-]*naam\b/gi, 'Satyanaam')
+      .replace(/\bSatya[\s-]*nam\b/gi, 'Satyanaam')
+      .replace(/\bSatya[\s-]+naam\b/gi, 'Satyanaam')
       .replace(/\bSahib\b/gi, 'Saheb');
   }
+
+  protectedTokens.forEach((orig, idx) => {
+    s = s.replace(`__SC_TITLE_${idx}__`, orig);
+  });
+
   return s;
 }
 
@@ -434,6 +449,23 @@ export interface SlotStorageRecord {
   updatedAt: number;
 }
 
+export interface SlotCloudinaryImageItem {
+  id: string;
+  order: number;
+  mediaType: 'image';
+  imageUrl: string;
+  objectFit?: 'contain' | 'cover';
+  title: LocalizedTextTriple;
+  subtitle?: LocalizedTextTriple;
+  tags?: string[];
+}
+
+export interface SahebAdminOverridesPayload {
+  version: 1;
+  updatedAt: number;
+  slots: Record<string, Partial<SlotStorageRecord>>;
+}
+
 export const RAW_CLEARED_TOMBSTONE = '__RAW_CLEARED__';
 
 export function isInternalDeletionTombstone(id: string): boolean {
@@ -453,6 +485,8 @@ function nextMonotonicTimestamp(existingUpdatedAt?: number): number {
 
 const slotStoreMemory = new Map<number, SlotStorageRecord>();
 const bundledBaselineSlots = new Set<number>();
+const bundledOverridesMemory = new Map<number, SlotStorageRecord>();
+const adminDeviceOverridesMemory = new Map<number, SlotStorageRecord>();
 const builtinCatalogMemory = new Map<number, SahebSlotItem[]>();
 const builtinLoadPromises = new Map<number, Promise<SahebSlotItem[]>>();
 
@@ -596,6 +630,90 @@ try {
   }
 } catch (e) {
   console.warn('Initial bundled backup memory load note:', e);
+}
+
+function parseAdminOverridesSource(raw: unknown): Map<number, SlotStorageRecord> {
+  const result = new Map<number, SlotStorageRecord>();
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return result;
+  const root = raw as Record<string, unknown>;
+  const slotsObj =
+    root.slots && typeof root.slots === 'object' && !Array.isArray(root.slots)
+      ? (root.slots as Record<string, unknown>)
+      : root;
+
+  for (const [k, val] of Object.entries(slotsObj)) {
+    if (k === 'version' || k === 'updatedAt' || !val || typeof val !== 'object' || Array.isArray(val)) {
+      continue;
+    }
+    const vObj = val as Partial<SlotStorageRecord>;
+    const slotNum = resolveSlotNumber(vObj.slotNumber ?? vObj.slotId ?? k);
+    if (!slotNum) continue;
+    const slotId = SLOT_NUMBER_TO_ID.get(slotNum) || `slot-${slotNum}`;
+    const deleted = Array.from(
+      new Set([
+        ...(Array.isArray(vObj.deletedIds) ? vObj.deletedIds.map(String) : []),
+        ...(Array.isArray(vObj.deletedKeys) ? vObj.deletedKeys.map(String) : []),
+      ])
+    );
+    const hasCleared = deleted.includes(RAW_CLEARED_TOMBSTONE);
+    let rawJsonStr = hasCleared ? '' : typeof vObj.rawJson === 'string' ? vObj.rawJson : '';
+    let itemCount = hasCleared
+      ? 0
+      : typeof vObj.itemCount === 'number'
+      ? vObj.itemCount
+      : rawJsonStr
+      ? extractRawItemsFromJson(rawJsonStr).length
+      : 0;
+    if (slotNum === 1 && rawJsonStr) {
+      const cleaned = stripDummySlot1FromRawJson(rawJsonStr);
+      rawJsonStr = cleaned.rawJson;
+      itemCount = cleaned.itemCount;
+    }
+    const overridesObj =
+      vObj.overrides && typeof vObj.overrides === 'object' && !Array.isArray(vObj.overrides)
+        ? (vObj.overrides as Record<string, Record<string, unknown>>)
+        : {};
+    if (!rawJsonStr && Object.keys(overridesObj).length === 0 && deleted.length === 0) {
+      continue;
+    }
+    result.set(slotNum, {
+      slotNumber: slotNum,
+      slotId,
+      rawJson: rawJsonStr,
+      overrides: overridesObj,
+      deletedIds: deleted,
+      deletedKeys: deleted,
+      itemCount,
+      updatedAt: typeof vObj.updatedAt === 'number' ? vObj.updatedAt : Date.now(),
+    });
+  }
+  return result;
+}
+
+function applyOverrideMapOntoMemory(overrideMap: Map<number, SlotStorageRecord>): void {
+  for (const [slotNum, overrideRec] of overrideMap.entries()) {
+    const existing = slotStoreMemory.get(slotNum);
+    if (existing) {
+      const merged = mergeSlotRecordNonDestructive(existing, overrideRec, {
+        incomingHasAuthoritativeDeletes: true,
+      });
+      slotStoreMemory.set(slotNum, merged);
+    } else {
+      slotStoreMemory.set(slotNum, overrideRec);
+    }
+    bundledBaselineSlots.delete(slotNum);
+  }
+}
+
+// Merge base overrides from `src/data/admin_overrides.json` synchronously at startup
+try {
+  const parsedBundledOverrides = parseAdminOverridesSource(bundledAdminOverrides);
+  for (const [slotNum, rec] of parsedBundledOverrides.entries()) {
+    bundledOverridesMemory.set(slotNum, rec);
+  }
+  applyOverrideMapOntoMemory(bundledOverridesMemory);
+} catch (e) {
+  console.warn('Initial bundled admin_overrides.json load note:', e);
 }
 
 export function ensureSlot1BandichhodVandana(): void {
@@ -1338,6 +1456,7 @@ export function normalizeRawRecordToSlotItem(
     order: extractOrderNumber(raw, idx),
     source,
     title,
+    ...(subtitle?.hi || subtitle?.pb || subtitle?.en ? { subtitle } : {}),
     lines,
     ...(bhavarth?.hi ? { bhavarth } : {}),
     ...(shabdarth ? { shabdarth } : {}),
@@ -1639,6 +1758,60 @@ function syncLocalStorageMirror(): void {
   } catch {}
 }
 
+function syncAdminOverridesStorage(): void {
+  if (typeof window === 'undefined') return;
+  const slots: Record<string, Partial<SlotStorageRecord>> = {};
+  let latestUpdatedAt = 0;
+
+  for (const [slotNumber, rec] of adminDeviceOverridesMemory.entries()) {
+    const slotId = SLOT_NUMBER_TO_ID.get(slotNumber) || rec.slotId || `slot-${slotNumber}`;
+    const mergedDeleted = Array.from(new Set([...(rec.deletedIds || []), ...(rec.deletedKeys || [])]));
+    const hasContent =
+      Boolean(rec.rawJson && rec.rawJson.trim()) ||
+      Object.keys(rec.overrides || {}).length > 0 ||
+      mergedDeleted.length > 0;
+    if (!hasContent) continue;
+    const upd = typeof rec.updatedAt === 'number' ? rec.updatedAt : Date.now();
+    if (upd > latestUpdatedAt) latestUpdatedAt = upd;
+    slots[slotId] = {
+      slotNumber,
+      slotId,
+      rawJson: rec.rawJson || '',
+      overrides: rec.overrides || {},
+      deletedIds: mergedDeleted,
+      deletedKeys: mergedDeleted,
+      itemCount: typeof rec.itemCount === 'number' ? rec.itemCount : 0,
+      updatedAt: upd,
+    };
+  }
+
+  const payload: SahebAdminOverridesPayload = {
+    version: 1,
+    updatedAt: latestUpdatedAt || Date.now(),
+    slots,
+  };
+
+  try {
+    localStorage.setItem(SAHEB_ADMIN_OVERRIDES_STORAGE_KEY, JSON.stringify(payload));
+  } catch {
+    // Quota protection: omit oversized rawJson > 400KB if needed while preserving overrides, image URLs & tombstones
+    try {
+      const compactSlots: Record<string, Partial<SlotStorageRecord>> = {};
+      for (const [k, rec] of Object.entries(slots)) {
+        const rawStr = typeof rec.rawJson === 'string' ? rec.rawJson : '';
+        compactSlots[k] = {
+          ...rec,
+          rawJson: rawStr.length <= 400_000 ? rawStr : '',
+        };
+      }
+      localStorage.setItem(
+        SAHEB_ADMIN_OVERRIDES_STORAGE_KEY,
+        JSON.stringify({ version: 1, updatedAt: payload.updatedAt, slots: compactSlots })
+      );
+    } catch {}
+  }
+}
+
 function hydrateSyncFromLocalStorage(): void {
   if (typeof window === 'undefined') return;
   try {
@@ -1739,6 +1912,33 @@ function hydrateSyncFromLocalStorage(): void {
 
     if (legacySggsMerged.length > 0) {
       mergeLegacySggsIntoSlot8(legacySggsMerged);
+    }
+
+    // 3. Read `saheb_world_admin_overrides_v1` & merge device overrides cleanly ON TOP OF bundled `admin_overrides.json` + backup
+    const rawAdminOverrides = localStorage.getItem(SAHEB_ADMIN_OVERRIDES_STORAGE_KEY);
+    if (rawAdminOverrides) {
+      try {
+        const parsedOverridesObj = JSON.parse(rawAdminOverrides);
+        const parsedDeviceMap = parseAdminOverridesSource(parsedOverridesObj);
+        for (const [slotNum, devRec] of parsedDeviceMap.entries()) {
+          adminDeviceOverridesMemory.set(slotNum, devRec);
+        }
+        applyOverrideMapOntoMemory(adminDeviceOverridesMemory);
+      } catch {}
+    } else if (bundledOverridesMemory.size > 0) {
+      // Re-apply bundled overrides on top of legacy backup cache if device override store hasn't been created yet
+      for (const [slotNum, bRec] of bundledOverridesMemory.entries()) {
+        const existing = slotStoreMemory.get(slotNum);
+        if (!existing || (bRec.updatedAt || 0) >= (existing.updatedAt || 0)) {
+          slotStoreMemory.set(
+            slotNum,
+            existing
+              ? mergeSlotRecordNonDestructive(existing, bRec, { incomingHasAuthoritativeDeletes: true })
+              : bRec
+          );
+          bundledBaselineSlots.delete(slotNum);
+        }
+      }
     }
 
     // Boot sanitization: purge any cached dummy placeholder entries for Slot #1 in localStorage
@@ -1878,6 +2078,7 @@ async function persistRecordEverywhere(
 ): Promise<{ ok: boolean; offlineSaved: boolean }> {
   bundledBaselineSlots.delete(record.slotNumber);
   slotStoreMemory.set(record.slotNumber, record);
+  adminDeviceOverridesMemory.set(record.slotNumber, record);
 
   if (typeof window !== 'undefined') {
     try {
@@ -1895,6 +2096,7 @@ async function persistRecordEverywhere(
       // Quota fallback: IndexedDB holds the full payload safely
     }
     syncLocalStorageMirror();
+    syncAdminOverridesStorage();
   }
 
   await idbPutMasterRecord(record);
@@ -2819,11 +3021,26 @@ export async function purgeSlotData(slotOrId: number | string): Promise<void> {
 
   bundledBaselineSlots.delete(slotNum);
   slotStoreMemory.delete(slotNum);
+  if (bundledOverridesMemory.has(slotNum)) {
+    adminDeviceOverridesMemory.set(slotNum, {
+      slotNumber: slotNum,
+      slotId,
+      rawJson: '',
+      overrides: {},
+      deletedIds: [RAW_CLEARED_TOMBSTONE],
+      deletedKeys: [RAW_CLEARED_TOMBSTONE],
+      itemCount: 0,
+      updatedAt: Date.now(),
+    });
+  } else {
+    adminDeviceOverridesMemory.delete(slotNum);
+  }
   if (typeof window !== 'undefined') {
     try {
       localStorage.removeItem(`${SAHEB_LEGACY_SLOT_PREFIX}${slotId}`);
     } catch {}
     syncLocalStorageMirror();
+    syncAdminOverridesStorage();
   }
   await idbDeleteMasterRecord(slotNum);
   await legacyIdbDelete(slotId);
@@ -2840,9 +3057,11 @@ export async function purgeSlotData(slotOrId: number | string): Promise<void> {
 export async function purgeAllSlotsData(): Promise<void> {
   bundledBaselineSlots.clear();
   slotStoreMemory.clear();
+  adminDeviceOverridesMemory.clear();
   if (typeof window !== 'undefined') {
     try {
       localStorage.removeItem(SAHEB_LOCAL_STORAGE_KEY);
+      localStorage.removeItem(SAHEB_ADMIN_OVERRIDES_STORAGE_KEY);
       localStorage.removeItem(SAHEB_LEGACY_CONSOLIDATED_KEY);
       for (const s of SAHEB_59_SLOTS) {
         localStorage.removeItem(`${SAHEB_LEGACY_SLOT_PREFIX}${s.slotId}`);
@@ -2866,11 +3085,224 @@ export function getAllSlotRecordsSnapshot(): SlotStorageRecord[] {
   });
 }
 
+export function getAllAdminOverridesPayload(): SahebAdminOverridesPayload {
+  const slots: Record<string, Partial<SlotStorageRecord>> = {};
+  let latestUpdatedAt = 0;
+
+  for (let slotNum = 1; slotNum <= 60; slotNum++) {
+    const slotId = SLOT_NUMBER_TO_ID.get(slotNum) || `slot-${slotNum}`;
+    const deviceOverride = adminDeviceOverridesMemory.get(slotNum);
+    const bundledOverride = bundledOverridesMemory.get(slotNum);
+    const memRec = slotStoreMemory.get(slotNum);
+
+    const candidate =
+      deviceOverride ||
+      bundledOverride ||
+      (memRec && !bundledBaselineSlots.has(slotNum) ? memRec : undefined);
+    if (!candidate) continue;
+
+    if (slotNum === 1 && !deviceOverride && !bundledOverride) {
+      continue;
+    }
+
+    const mergedDeleted = Array.from(
+      new Set([...(candidate.deletedIds || []), ...(candidate.deletedKeys || [])])
+    );
+    const hasRaw = Boolean(candidate.rawJson && candidate.rawJson.trim());
+    const hasOverrides = Boolean(candidate.overrides && Object.keys(candidate.overrides).length > 0);
+    const hasDeletes = mergedDeleted.length > 0;
+    if (!hasRaw && !hasOverrides && !hasDeletes) continue;
+
+    const upd = typeof candidate.updatedAt === 'number' ? candidate.updatedAt : Date.now();
+    if (upd > latestUpdatedAt) latestUpdatedAt = upd;
+
+    slots[slotId] = {
+      slotNumber: slotNum,
+      slotId,
+      rawJson: candidate.rawJson || '',
+      overrides: candidate.overrides || {},
+      deletedIds: mergedDeleted,
+      deletedKeys: mergedDeleted,
+      itemCount: typeof candidate.itemCount === 'number' ? candidate.itemCount : 0,
+      updatedAt: upd,
+    };
+  }
+
+  return {
+    version: 1,
+    updatedAt: latestUpdatedAt || Date.now(),
+    slots,
+  };
+}
+
+export function exportAllAdminOverridesJsonString(): string {
+  return JSON.stringify(getAllAdminOverridesPayload(), null, 2);
+}
+
+export function getSlotCloudinaryImages(slotOrId: number | string): SlotCloudinaryImageItem[] {
+  const slotNum = resolveSlotNumber(slotOrId);
+  const slotId = resolveCanonicalSlotId(slotOrId);
+  if (!slotNum || !slotId) return [];
+
+  const rawItems = getSlotInjectedItemsRaw(slotNum);
+  const images: SlotCloudinaryImageItem[] = [];
+  rawItems.forEach((item, idx) => {
+    const mediaType = typeof item.mediaType === 'string' ? item.mediaType.trim().toLowerCase() : '';
+    const itemType = typeof item.type === 'string' ? item.type.trim().toLowerCase() : '';
+    const rawUrl = typeof item.imageUrl === 'string' ? item.imageUrl.trim() : '';
+    const isImageItem =
+      Boolean(rawUrl) &&
+      (mediaType === 'image' || itemType === 'cloudinary_image' || (!Array.isArray(item.lines) && !Array.isArray(item.verses)));
+    if (!isImageItem) return;
+
+    const fallbackTitle =
+      slotNum === 14 ? `पावन दर्शन ${images.length + 1}` : `पावन चित्र ${images.length + 1}`;
+    const subtitleSrc = item.subtitle ?? item.bhavarth ?? item.caption;
+    const subtitle = subtitleSrc ? toExplanationTriple(subtitleSrc) : undefined;
+    const hasSubtitle = Boolean(subtitle && (subtitle.hi || subtitle.pb || subtitle.en));
+    const tags = Array.isArray(item.tags)
+      ? item.tags.map((t) => String(t).trim()).filter(Boolean)
+      : undefined;
+
+    images.push({
+      id: String(item.id || `${slotId}-img-${idx + 1}`),
+      order: extractOrderNumber(item, idx),
+      mediaType: 'image',
+      imageUrl: optimizeCloudinaryImageUrl(rawUrl),
+      objectFit: item.objectFit === 'cover' ? 'cover' : 'contain',
+      title: toLocTriple(item.title, fallbackTitle),
+      ...(hasSubtitle ? { subtitle } : {}),
+      ...(tags && tags.length > 0 ? { tags } : {}),
+    });
+  });
+
+  return images
+    .map((img, idx) => ({ img, idx }))
+    .sort((a, b) => (a.img.order !== b.img.order ? a.img.order - b.img.order : a.idx - b.idx))
+    .map((entry) => entry.img);
+}
+
+export async function saveSlotCloudinaryImages(
+  slotOrId: number | string,
+  images: SlotCloudinaryImageItem[]
+): Promise<{ ok: boolean; itemCount: number; offlineSaved: boolean }> {
+  const slotNum = resolveSlotNumber(slotOrId);
+  const slotId = resolveCanonicalSlotId(slotOrId);
+  if (!slotNum || !slotId) {
+    return { ok: false, itemCount: 0, offlineSaved: true };
+  }
+
+  const existing = slotStoreMemory.get(slotNum);
+  const deletedSet = new Set([...(existing?.deletedIds || []), ...(existing?.deletedKeys || [])]);
+  const existingRawItems =
+    existing?.rawJson && !deletedSet.has(RAW_CLEARED_TOMBSTONE)
+      ? extractRawItemsFromJson(existing.rawJson)
+      : [];
+
+  const isRawImageRecord = (item: Record<string, unknown>) => {
+    const mediaType = typeof item.mediaType === 'string' ? item.mediaType.trim().toLowerCase() : '';
+    const itemType = typeof item.type === 'string' ? item.type.trim().toLowerCase() : '';
+    const rawUrl = typeof item.imageUrl === 'string' ? item.imageUrl.trim() : '';
+    return (
+      Boolean(rawUrl) &&
+      (mediaType === 'image' || itemType === 'cloudinary_image' || (!Array.isArray(item.lines) && !Array.isArray(item.verses)))
+    );
+  };
+
+  const previousImageTokens = new Set<string>();
+  existingRawItems.forEach((raw, idx) => {
+    if (isRawImageRecord(raw)) {
+      collectRawItemDeletionTokens(raw, slotId, idx).forEach((t) => previousImageTokens.add(t));
+    }
+  });
+
+  const preservedNonImageItems = existingRawItems.filter((raw) => !isRawImageRecord(raw));
+
+  const defaultTags =
+    slotNum === 60 || slotNum === 48
+      ? ['wallpaper', 'teerth']
+      : ['darshan'];
+
+  const nextImageRecords: Record<string, unknown>[] = images
+    .filter((img) => Boolean(img.imageUrl && img.imageUrl.trim()))
+    .map((img, idx) => {
+      const id = (img.id && img.id.trim()) || `${slotId}-img-${Date.now().toString(36)}-${idx + 1}`;
+      const cleanUrl = optimizeCloudinaryImageUrl(img.imageUrl.trim());
+      const titleHi = stripSmartPasteTags(img.title?.hi || '').trim() || `पावन दर्शन ${idx + 1}`;
+      const titlePb = stripSmartPasteTags(img.title?.pb || '').trim() || devanagariToGurmukhi(titleHi);
+      const titleEn = stripSmartPasteTags(img.title?.en || '').trim() || titleHi;
+      const subHi = stripSmartPasteTags(img.subtitle?.hi || '').trim();
+      const subPb = stripSmartPasteTags(img.subtitle?.pb || '').trim();
+      const subEn = stripSmartPasteTags(img.subtitle?.en || '').trim();
+      const hasSub = Boolean(subHi || subPb || subEn);
+      const tags = img.tags && img.tags.length > 0 ? img.tags : defaultTags;
+
+      return {
+        id,
+        order: idx + 1,
+        mediaType: 'image',
+        type: 'cloudinary_image',
+        imageUrl: cleanUrl,
+        objectFit: img.objectFit === 'cover' ? 'cover' : 'contain',
+        title: { hi: titleHi, pb: titlePb, en: titleEn },
+        ...(hasSub ? { subtitle: { hi: subHi, pb: subPb, en: subEn } } : {}),
+        tags,
+        lines: {
+          hi: [subHi || titleHi],
+          pb: [subPb || titlePb],
+          en: [subEn || titleEn],
+        },
+      };
+    });
+
+  const activeImageTokenSet = new Set<string>();
+  nextImageRecords.forEach((raw, idx) => {
+    collectRawItemDeletionTokens(raw, slotId, idx).forEach((t) => activeImageTokenSet.add(t));
+  });
+
+  const removedImageTokens = Array.from(previousImageTokens).filter(
+    (tok) => !activeImageTokenSet.has(tok)
+  );
+
+  const combinedItems = [...preservedNonImageItems, ...nextImageRecords];
+  const nextDeleted = Array.from(
+    new Set([
+      ...(existing?.deletedIds || []),
+      ...(existing?.deletedKeys || []),
+      ...removedImageTokens,
+    ])
+  )
+    .filter((tok) => !activeImageTokenSet.has(tok))
+    .filter((tok) => (combinedItems.length > 0 ? tok !== RAW_CLEARED_TOMBSTONE : true));
+
+  if (combinedItems.length === 0 && !nextDeleted.includes(RAW_CLEARED_TOMBSTONE)) {
+    nextDeleted.push(RAW_CLEARED_TOMBSTONE);
+  }
+
+  const nextRecord: SlotStorageRecord = {
+    slotNumber: slotNum,
+    slotId,
+    rawJson: combinedItems.length > 0 ? JSON.stringify(combinedItems, null, 2) : '',
+    overrides: existing?.overrides || {},
+    deletedIds: nextDeleted,
+    deletedKeys: nextDeleted,
+    itemCount: combinedItems.length,
+    updatedAt: nextMonotonicTimestamp(existing?.updatedAt),
+  };
+
+  const res = await persistRecordEverywhere(nextRecord, nextImageRecords.length > 0 ? 'inject' : 'delete');
+  return { ok: res.ok, itemCount: nextRecord.itemCount, offlineSaved: res.offlineSaved };
+}
+
 export async function batchRestoreSlotRecords(records: SlotStorageRecord[]): Promise<void> {
   if (!records || records.length === 0) return;
 
   for (const record of records) {
+    bundledBaselineSlots.delete(record.slotNumber);
     slotStoreMemory.set(record.slotNumber, record);
+    if ((record.updatedAt || 0) > 1700000000000) {
+      adminDeviceOverridesMemory.set(record.slotNumber, record);
+    }
     if (typeof window !== 'undefined') {
       try {
         const legacyEnv = {
@@ -2891,6 +3323,7 @@ export async function batchRestoreSlotRecords(records: SlotStorageRecord[]): Pro
 
   if (typeof window !== 'undefined') {
     syncLocalStorageMirror();
+    syncAdminOverridesStorage();
   }
 
   // Batch write to SahebWorldMasterDB
@@ -3015,9 +3448,14 @@ export async function hydrateSahebMasterStore(): Promise<void> {
               }
               const existing = slotStoreMemory.get(incomingVal.slotNumber);
               if (existing) {
+                const existingIsNewerNonBaseline =
+                  !bundledBaselineSlots.has(incomingVal.slotNumber) &&
+                  (existing.updatedAt || 0) > (incomingVal.updatedAt || 0);
                 slotStoreMemory.set(
                   incomingVal.slotNumber,
-                  mergeSlotRecordNonDestructive(existing, incomingVal, { incomingHasAuthoritativeDeletes: true })
+                  existingIsNewerNonBaseline
+                    ? mergeSlotRecordNonDestructive(incomingVal, existing, { incomingHasAuthoritativeDeletes: true })
+                    : mergeSlotRecordNonDestructive(existing, incomingVal, { incomingHasAuthoritativeDeletes: true })
                 );
                 changed = true;
               } else if (!isLegacyPlaceholderSlotPayload(incomingVal.slotNumber, incomingVal.rawJson)) {
