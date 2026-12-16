@@ -1,0 +1,176 @@
+{
+  "granth": {
+    "hi": "सतगुरु कबीर साहेब नितनेम गुटका साहेब",
+    "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ",
+    "en": "Satguru Kabir Saheb Nitnem Gutka Saheb"
+  },
+  "slotNumber": 1,
+  "sections": [
+    {
+      "sectionNumber": 1,
+      "sectionId": "prabhat",
+      "title": { "hi": "१. प्रभात (प्रातः) पाठ", "pb": "੧. ਪ੍ਰਭਾਤ (ਪ੍ਰਾਤਹ) ਪਾਠ", "en": "1. Prabhat (Morning) Path" },
+      "chapters": [
+        { "order": 1, "id": "prabhat-1", "title": { "hi": "आरंभ वंदना", "pb": "ਆਰੰਭ ਵੰਦਨਾ", "en": "Aarambh Vandana" } },
+        { "order": 2, "id": "prabhat-2", "title": { "hi": "मंगलाचरण", "pb": "ਮੰਗਲਾਚਰਣ", "en": "Mangalacharan" } },
+        {
+          "order": 3,
+          "id": "prabhat-3-group",
+          "title": { "hi": "गुरू महिमा पाठ", "pb": "ਗੁਰੂ ਮਹਿਮਾ ਪਾਠ", "en": "Guru Mahima Path" },
+          "subChapters": [
+            { "id": "prabhat-3-1", "title": { "hi": "अथ श्री गुरू महिमा - १", "pb": "ਅਥ ਸ਼੍ਰੀ ਗੁਰੂ ਮਹਿਮਾ - ੧", "en": "Ath Shri Guru Mahima - 1" } },
+            { "id": "prabhat-3-2", "title": { "hi": "अथ श्री गुरू महिमा - २", "pb": "ਅਥ ਸ਼੍ਰੀ ਗੁਰੂ ਮਹਿਮਾ - ੨", "en": "Ath Shri Guru Mahima - 2" } },
+            { "id": "prabhat-3-3", "title": { "hi": "अथ श्री गुरू शतक सार", "pb": "ਅਥ ਸ਼੍ਰੀ ਗੁਰੂ ਸ਼ਤਕ ਸਾਰ", "en": "Ath Shri Guru Shatak Saar" } }
+          ]
+        },
+        { "order": 4, "id": "prabhat-4", "title": { "hi": "प्रभात संध्या साखी", "pb": "ਪ੍ਰਭਾਤ ਸੰਧਿਆ ਸਾਖੀ", "en": "Prabhat Sandhya Sakhi" } },
+        { "order": 5, "id": "prabhat-5", "title": { "hi": "ज्ञान गुदड़ी", "pb": "ਗਿਆਨ ਗੁਦੜੀ", "en": "Gyan Gudadi" } },
+        { "order": 6, "id": "prabhat-6", "title": { "hi": "धनाक्षरी छन्द", "pb": "ਧਨਾਕਸ਼ਰੀ ਛੰਦ", "en": "Dhanakshari Chhand" } },
+        { "order": 7, "id": "prabhat-7", "title": { "hi": "अर्जीनामा", "pb": "ਅਰਜ਼ੀਨਾਮਾ", "en": "Arjinama" } },
+        {
+          "order": 8,
+          "id": "prabhat-8-group",
+          "title": { "hi": "आरती", "pb": "ਆਰਤੀ", "en": "Aarti" },
+          "subChapters": [
+            { "id": "prabhat-8-1", "title": { "hi": "आरती - १", "pb": "ਆਰਤੀ - ੧", "en": "Aarti - 1" } },
+            { "id": "prabhat-8-2", "title": { "hi": "आरती - २", "pb": "ਆਰਤੀ - ੨", "en": "Aarti - 2" } },
+            { "id": "prabhat-8-3", "title": { "hi": "आरती - ३", "pb": "ਆਰਤੀ - ੩", "en": "Aarti - 3" } },
+            { "id": "prabhat-8-4", "title": { "hi": "आरती - ४", "pb": "ਆਰਤੀ - ੪", "en": "Aarti - 4" } }
+          ]
+        },
+        {
+          "order": 9,
+          "id": "prabhat-9-group",
+          "title": { "hi": "विनती", "pb": "ਵਿਨਤੀ", "en": "Vinati" },
+          "subChapters": [
+            { "id": "prabhat-9-1", "title": { "hi": "विनती - १", "pb": "ਵਿਨਤੀ - ੧", "en": "Vinati - 1" } },
+            { "id": "prabhat-9-2", "title": { "hi": "विनती - २", "pb": "ਵਿਨਤੀ - ੨", "en": "Vinati - 2" } }
+          ]
+        },
+        { "order": 10, "id": "prabhat-10", "title": { "hi": "प्रातः सुमिरन आरती", "pb": "ਪ੍ਰਾਤਹ ਸੁਮਿਰਨ ਆਰਤੀ", "en": "Pratah Sumiran Aarti" } },
+        { "order": 11, "id": "prabhat-11", "title": { "hi": "श्लोक ध्यानं", "pb": "ਸ਼ਲੋਕ ਧਿਆਨੰ", "en": "Shlok Dhyanam" } },
+        { "order": 12, "id": "prabhat-12", "title": { "hi": "विनती", "pb": "ਵਿਨਤੀ", "en": "Vinati" } },
+        { "order": 13, "id": "prabhat-13", "title": { "hi": "समापन वंदना", "pb": "ਸਮਾਪਨ ਵੰਦਨਾ", "en": "Samapan Vandana" } }
+      ]
+    },
+    {
+      "sectionNumber": 2,
+      "sectionId": "sandhya",
+      "title": { "hi": "२. मूल संध्या पाठ", "pb": "੨. ਮੂਲ ਸੰਧਿਆ ਪਾਠ", "en": "2. Mool Sandhya (Evening) Path" },
+      "chapters": [
+        { "order": 1, "id": "sandhya-1", "title": { "hi": "आरंभ वंदना", "pb": "ਆਰੰਭ ਵੰਦਨਾ", "en": "Aarambh Vandana" } },
+        { "order": 2, "id": "sandhya-2", "title": { "hi": "मंगलाचरण", "pb": "ਮੰਗਲਾਚਰਣ", "en": "Mangalacharan" } },
+        {
+          "order": 3,
+          "id": "sandhya-3-group",
+          "title": { "hi": "गौड़ी", "pb": "ਗੌੜੀ", "en": "Gaudi" },
+          "subChapters": [
+            { "id": "sandhya-3-1", "title": { "hi": "गौड़ी - १", "pb": "ਗੌੜੀ - ੧", "en": "Gaudi - 1" } },
+            { "id": "sandhya-3-2", "title": { "hi": "गौड़ी - २", "pb": "ਗੌੜੀ - ੨", "en": "Gaudi - 2" } },
+            { "id": "sandhya-3-3", "title": { "hi": "गौड़ी - ३", "pb": "ਗੌੜੀ - ੩", "en": "Gaudi - 3" } },
+            { "id": "sandhya-3-4", "title": { "hi": "गौड़ी - ४", "pb": "ਗੌੜੀ - ੪", "en": "Gaudi - 4" } },
+            { "id": "sandhya-3-5", "title": { "hi": "गौड़ी - ५", "pb": "ਗੌੜੀ - ੫", "en": "Gaudi - 5" } }
+          ]
+        },
+        { "order": 4, "id": "sandhya-4", "title": { "hi": "प्रभात संध्या साखी", "pb": "ਪ੍ਰਭਾਤ ਸੰਧਿਆ ਸਾਖੀ", "en": "Prabhat Sandhya Sakhi" } },
+        { "order": 5, "id": "sandhya-5", "title": { "hi": "सुमिरन संध्या साखी", "pb": "ਸੁਮਿਰਨ ਸੰਧਿਆ ਸਾਖੀ", "en": "Sumiran Sandhya Sakhi" } },
+        { "order": 6, "id": "sandhya-6", "title": { "hi": "ज्ञान स्तोत्र", "pb": "ਗਿਆਨ ਸਤੋਤਰ", "en": "Gyan Stotra" } },
+        { "order": 7, "id": "sandhya-7", "title": { "hi": "विज्ञान स्त्रोत", "pb": "ਵਿਗਿਆਨ ਸਤਰੋਤ", "en": "Vigyan Stotra" } },
+        { "order": 8, "id": "sandhya-8", "title": { "hi": "दया सागर स्तुति", "pb": "ਦਇਆ ਸਾਗਰ ਸਤੁਤੀ", "en": "Daya Sagar Stuti" } },
+        { "order": 9, "id": "sandhya-9", "title": { "hi": "अधिक महिमा", "pb": "ਅਧਿਕ ਮਹਿਮਾ", "en": "Adhik Mahima" } },
+        { "order": 10, "id": "sandhya-10", "title": { "hi": "चेतावनी साखी", "pb": "ਚੇਤਾਵਨੀ ਸਾਖੀ", "en": "Chetawani Sakhi" } },
+        { "order": 11, "id": "sandhya-11", "title": { "hi": "सत का शब्द", "pb": "ਸਤ ਕਾ ਸ਼ਬਦ", "en": "Sat Ka Shabad" } },
+        { "order": 12, "id": "sandhya-12", "title": { "hi": "ज्ञान गुदड़ी", "pb": "ਗਿਆਨ ਗੁਦੜੀ", "en": "Gyan Gudadi" } },
+        { "order": 13, "id": "sandhya-13", "title": { "hi": "अर्जीनामा", "pb": "ਅਰਜ਼ੀਨਾਮਾ", "en": "Arjinama" } },
+        {
+          "order": 14,
+          "id": "sandhya-14-group",
+          "title": { "hi": "अष्टक", "pb": "ਅਸ਼ਟਕ", "en": "Ashtak" },
+          "subChapters": [
+            { "id": "sandhya-14-1", "title": { "hi": "अष्टक - १", "pb": "ਅਸ਼ਟਕ - ੧", "en": "Ashtak - 1" } },
+            { "id": "sandhya-14-2", "title": { "hi": "अष्टक - २ त्रिभंगी छन्द", "pb": "ਅਸ਼ਟਕ - ੨ ਤ੍ਰਿਭੰਗੀ ਛੰਦ", "en": "Ashtak - 2 Tribhangi Chhand" } },
+            { "id": "sandhya-14-3", "title": { "hi": "अष्टक - ३", "pb": "ਅਸ਼ਟਕ - ੩", "en": "Ashtak - 3" } }
+          ]
+        },
+        { "order": 15, "id": "sandhya-15", "title": { "hi": "धनाक्षरी छन्द", "pb": "ਧਨਾਕਸ਼ਰੀ ਛੰਦ", "en": "Dhanakshari Chhand" } },
+        { "order": 16, "id": "sandhya-16", "title": { "hi": "अर्जीनामा", "pb": "ਅਰਜ਼ੀਨਾਮਾ", "en": "Arjinama" } },
+        {
+          "order": 17,
+          "id": "sandhya-17-group",
+          "title": { "hi": "आरती", "pb": "ਆਰਤੀ", "en": "Aarti" },
+          "subChapters": [
+            { "id": "sandhya-17-1", "title": { "hi": "आरती - १", "pb": "ਆਰਤੀ - ੧", "en": "Aarti - 1" } },
+            { "id": "sandhya-17-2", "title": { "hi": "आरती - २", "pb": "ਆਰਤੀ - ੨", "en": "Aarti - 2" } },
+            { "id": "sandhya-17-3", "title": { "hi": "आरती - ३", "pb": "ਆਰਤੀ - ੩", "en": "Aarti - 3" } },
+            { "id": "sandhya-17-4", "title": { "hi": "आरती - ४", "pb": "ਆਰਤੀ - ੪", "en": "Aarti - 4" } }
+          ]
+        },
+        {
+          "order": 18,
+          "id": "sandhya-18-group",
+          "title": { "hi": "विनती", "pb": "ਵਿਨਤੀ", "en": "Vinati" },
+          "subChapters": [
+            { "id": "sandhya-18-1", "title": { "hi": "विनती - १", "pb": "ਵਿਨਤੀ - ੧", "en": "Vinati - 1" } },
+            { "id": "sandhya-18-2", "title": { "hi": "विनती - २", "pb": "ਵਿਨਤੀ - ੨", "en": "Vinati - 2" } }
+          ]
+        },
+        { "order": 19, "id": "sandhya-19", "title": { "hi": "संध्या सुमिरन आरती", "pb": "ਸੰਧਿਆ ਸੁਮਿਰਨ ਆਰਤੀ", "en": "Sandhya Sumiran Aarti" } },
+        { "order": 20, "id": "sandhya-20", "title": { "hi": "श्लोक ध्यानं", "pb": "ਸ਼ਲੋਕ ਧਿਆਨੰ", "en": "Shlok Dhyanam" } },
+        { "order": 21, "id": "sandhya-21", "title": { "hi": "विनती", "pb": "ਵਿਨਤੀ", "en": "Vinati" } },
+        { "order": 22, "id": "sandhya-22", "title": { "hi": "समापन वंदना", "pb": "ਸਮਾਪਨ ਵੰਦਨਾ", "en": "Samapan Vandana" } }
+      ]
+    },
+        {
+      "sectionNumber": 3,
+      "sectionId": "gayatri",
+      "title": { "hi": "३. गायत्री", "pb": "੩. ਗਾਇਤਰੀ", "en": "3. Gayatri Path" },
+      "chapters": [
+        { "order": 1, "id": "gayatri-1", "title": { "hi": "आदि गायत्री", "pb": "ਆਦਿ ਗਾਇਤਰੀ", "en": "Aadi Gayatri" } },
+        { "order": 2, "id": "gayatri-2", "title": { "hi": "प्रभात गायत्री", "pb": "ਪ੍ਰਭਾਤ ਗਾਇਤਰੀ", "en": "Prabhat Gayatri" } },
+        { "order": 3, "id": "gayatri-3", "title": { "hi": "मध्याह्न गायत्री", "pb": "ਮਧਿਆਹਨ ਗਾਇਤਰੀ", "en": "Madhyahna Gayatri" } },
+        { "order": 4, "id": "gayatri-4", "title": { "hi": "संध्या गायत्री", "pb": "ਸੰਧਿਆ ਗਾਇਤਰੀ", "en": "Sandhya Gayatri" } },
+        { "order": 5, "id": "gayatri-5", "title": { "hi": "महानिशा गायत्री", "pb": "ਮਹਾਨਿਸ਼ਾ ਗਾਇਤਰੀ", "en": "Mahanisha Gayatri" } }
+      ]
+    },
+    {
+      "sectionNumber": 4,
+      "sectionId": "poono",
+      "title": { "hi": "४. पूनो महात्म्य पाठ", "pb": "੪. ਪੂਨੋ ਮਹਾਤਮਯ ਪਾਠ", "en": "4. Poono Mahatmya Path" },
+      "chapters": [
+        { "order": 1, "id": "poono-1", "title": { "hi": "वंदना", "pb": "ਵੰਦਨਾ", "en": "Vandana" } },
+        { "order": 2, "id": "poono-2", "title": { "hi": "अथ वृहत्त पूनो महात्म्य", "pb": "ਅਥ ਵ੍ਰਿਹੱਤ ਪੂਨੋ ਮਹਾਤਮਯ", "en": "Ath Vrihat Poono Mahatmya" } },
+        { "order": 3, "id": "poono-3", "title": { "hi": "कहरा", "pb": "ਕਹਰਾ", "en": "Kahra" } },
+        { "order": 4, "id": "poono-4", "title": { "hi": "मंगल", "pb": "ਮੰਗਲ", "en": "Mangal" } },
+        { "order": 5, "id": "poono-5", "title": { "hi": "अथ लघु पूनो महात्म्य", "pb": "ਅਥ ਲਘੁ ਪੂਨੋ ਮਹਾਤਮਯ", "en": "Ath Laghu Poono Mahatmya" } },
+        { "order": 6, "id": "poono-6", "title": { "hi": "अथ पूनो ब्रत महात्मय", "pb": "ਅਥ ਪੂਨੋ ਬ੍ਰਤ ਮਹਾਤਮਯ", "en": "Ath Poono Brat Mahatmya" } },
+        { "order": 7, "id": "poono-7", "title": { "hi": "अथ पूनम साधन का सुमिरण", "pb": "ਅਥ ਪੂਨਮ ਸਾਧਨ ਕਾ ਸੁਮਿਰਣ", "en": "Ath Poonam Sadhan Ka Sumiran" } },
+        { "order": 8, "id": "poono-8", "title": { "hi": "अथ बरसाइत महात्म्य", "pb": "ਅਥ ਬਰਸਾਇਤ ਮਹਾਤਮਯ", "en": "Ath Barsait Mahatmya" } }
+      ]
+    },
+    {
+      "sectionNumber": 5,
+      "sectionId": "chalisa",
+      "title": { "hi": "५. सतगुरु कबीर चालीसा पाठ", "pb": "੫. ਸਤਗੁਰੂ ਕਬੀਰ ਚਾਲੀਸਾ ਪਾਠ", "en": "5. Satguru Kabir Chalisa Path" },
+      "chapters": [
+        { "order": 1, "id": "chalisa-1", "title": { "hi": "वंदना", "pb": "ਵੰਦਨਾ", "en": "Vandana" } },
+        { "order": 2, "id": "chalisa-2", "title": { "hi": "सतगुरु कबीर चालीसा पाठ", "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਚਾਲੀਸਾ ਪਾਠ", "en": "Satguru Kabir Chalisa Path" } }
+      ]
+    },
+    {
+      "sectionNumber": 6,
+      "sectionId": "barahmasi",
+      "title": { "hi": "६. बारहमासी पाठ (जेठ से असाड़)", "pb": "੬. ਬਾਰਹਮਾਸੀ ਪਾਠ (ਜੇਠ ਸੇ ਅਸਾੜ)", "en": "6. Barahmasi Path (Jeth to Asadh)" },
+      "chapters": [
+        { "order": 1, "id": "barahmasi-1", "title": { "hi": "बारहमासी पाठ (जेठ से असाड़)", "pb": "ਬਾਰਹਮਾਸੀ ਪਾਠ (ਜੇਠ ਸੇ ਅਸਾੜ)", "en": "Barahmasi Path (Jeth to Asadh)" } }
+      ]
+    },
+    {
+      "sectionNumber": 7,
+      "sectionId": "teesa",
+      "title": { "hi": "७. तीसा यंत्र", "pb": "੭. ਤੀਸਾ ਯੰਤਰ", "en": "7. Teesa Yantra" },
+      "chapters": [
+        { "order": 1, "id": "teesa-1", "title": { "hi": "तीसा यंत्र", "pb": "ਤੀਸਾ ਯੰਤਰ", "en": "Teesa Yantra" } }
+      ]
+    }
+  ]
+}
