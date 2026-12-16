@@ -390,6 +390,107 @@
                 }
         
       ]
-    }
+    },        {
+          "id": "prabhat-2-mangalacharan",
+          "order": 2,
+          "title": {
+            "hi": "मंगलाचरण",
+            "pb": "ਮੰਗਲਾਚਰਣ",
+            "en": "Mangalacharan"
+          },
+          "stanzas": [
+            {
+              "hi": ["बन्दों पुरूष कबीर, बन्दों षोडस अंश को ।", "बन्दों परमातम धीर, बन्दों एकोत्तर वंश को ॥"],
+              "pb": ["ਬੰਦੋਂ ਪੁਰੂਸ਼ ਕਬੀਰ, ਬੰਦੋਂ ਸ਼ੋਡਸ ਅੰਸ਼ ਕੋ ।", "ਬੰਦੋਂ ਪਰਮਾਤਮ ਧੀਰ, ਬੰਦੋਂ ਏਕੋੱਤਰ ਵੰਸ਼ ਕੋ ॥"],
+              "en": ["Bandon Purush Kabir, bandon shodas ansh ko |", "Bandon Parmaatam dheer, bandon ekottar vansh ko ||"],
+              "bhavarth": {
+                "hi": "साधक सर्वप्रथम परम पुरुष सतगुरु कबीर साहेब, उनके सोलह अंशों तथा एकोत्तर वंश परंपरा के चरणों में विनम्र वंदना अर्पित करता है।",
+                "pb": "ਸਾਧਕ ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਪਰਮ ਪੁਰਖ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ, ਉਨ੍ਹਾਂ ਦੇ ਸੋਲ੍ਹਾਂ ਅੰਸ਼ਾਂ ਅਤੇ ਏਕੋੱਤਰ ਵੰਸ਼ ਪਰੰਪਰਾ ਨੂੰ ਵੰਦਨਾ ਅਰਪਣ ਕਰਦਾ ਹੈ।",
+                "en": "The seeker first bows in humble reverence to Supreme Satguru Kabir Saheb, His sixteen manifestations, and the Ekottar lineage."
+              }
+            },
+            {
+              "hi": ["बन्दों गुरू सहतेजी बाई । बन्दों सात वंश अधिकाई ।।", "बन्दों राय बंकेजी गुरू भूपा । बन्दों वंश सत्ताइस रूपा ।।"],
+              "pb": ["ਬੰਦੋਂ ਗੁਰੂ ਸਹਤੇਜੀ ਬਾਈ । ਬੰਦੋਂ ਸਾਤ ਵੰਸ਼ ਅਧਿਕਾਈ ।।", "ਬੰਦੋਂ ਰਾਯ ਬੰਕੇਜੀ ਗੁਰੂ ਭੂਪਾ । ਬੰਦੋਂ ਵੰਸ਼ ਸੱਤਾਇਸ ਰੂਪਾ ।।"],
+              "en": ["Bandon Guru Sahteji Bai | Bandon saat vansh adhikaai ||", "Bandon Ray Bankeji Guru bhoopa | Bandon vansh sattaais roopa ||"],
+              "bhavarth": {
+                "hi": "चार गुरु परंपराओं में प्रथम गुरु सहतेजी बाई व उनके सात वंशों तथा द्वितीय राय बंकेजी गुरु और उनके सत्ताईस वंश रूपों को प्रणाम है।",
+                "pb": "ਚਾਰ ਗੁਰੂ ਪਰੰਪਰਾਵਾਂ ਵਿੱਚ ਪਹਿਲੇ ਗੁਰੂ ਸਹਤੇਜੀ ਬਾਈ ਤੇ ਉਨ੍ਹਾਂ ਦੇ ਸੱਤ ਵੰਸ਼ਾਂ ਅਤੇ ਦੂਜੇ ਰਾਯ ਬੰਕੇਜੀ ਗੁਰੂ ਤੇ ਸਤਾਈ ਵੰਸ਼ ਰੂਪਾਂ ਨੂੰ ਪ੍ਰਣਾਮ ਹੈ।",
+                "en": "Salutations to Guru Sahteji Bai with seven generations and Guru Ray Bankeji with twenty-seven lineage manifestations."
+              }
+            },
+            {
+              "hi": ["बन्दों गुरू चतुर्भुज स्वामी । बन्दों सोला सुत सहिदानी ॥", "बन्दों धनी धर्मदास अधिकारे । बन्दों वंश ब्यालिस प्यारे ।।"],
+              "pb": ["ਬੰਦੋਂ ਗੁਰੂ ਚਤੁਰਭੁਜ ਸ੍ਵਾਮੀ । ਬੰਦੋਂ ਸੋਲਾ ਸੁਤ ਸਹਿਦਾਨੀ ॥", "ਬੰਦੋਂ ਧਨੀ ਧਰਮਦਾਸ ਅਧਿਕਾਰੇ । ਬੰਦੋਂ ਵੰਸ਼ ਬ੍ਯਾਲਿਸ ਪ੍ਯਾਰੇ ।।"],
+              "en": ["Bandon Guru Chaturbhuj Swaami | Bandon sola sut sahidaani ||", "Bandon Dhani Dharmadas adhikaare | Bandon vansh byaalis pyaare ||"],
+              "bhavarth": {
+                "hi": "तृतीय गुरु चतुर्भुज स्वामी व उनके सोलह सुतों तथा चतुर्थ परम अधिकारी धनी धर्मदास साहेब और उनके प्रिय बयालीस वंश गुरुओं को वंदना है।",
+                "pb": "ਤੀਜੇ ਗੁਰੂ ਚਤੁਰਭੁਜ ਸ੍ਵਾਮੀ ਤੇ ਸੋਲ੍ਹਾਂ ਸੁਤਾਂ ਅਤੇ ਚੌਥੇ ਪਰਮ ਅਧਿਕਾਰੀ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਤੇ ਬਿਆਲੀ ਵੰਸ਼ ਗੁਰੂਆਂ ਨੂੰ ਵੰਦਨਾ ਹੈ।",
+                "en": "Homage to Guru Chaturbhuj Swami with sixteen sons, and to Dhani Dharmadas Saheb along with the beloved forty-two Vansh Masters."
+              }
+            },
+            {
+              "hi": ["चार गुरू और नौतम अंशा । मुक्ति करे सब जग के हंसा ॥", "चुरामणि है पंथ के राजा । जिनके हाथ जीवन को काजा ॥"],
+              "pb": ["ਚਾਰ ਗੁਰੂ ਔਰ ਨੌਤਮ ਅੰਸ਼ਾ । ਮੁਕਤਿ ਕਰੇ ਸਬ ਜਗ ਕੇ ਹੰਸਾ ॥", "ਚੁਰਾਮਣਿ ਹੈ ਪੰਥ ਕੇ ਰਾਜਾ । ਜਿਨਕੇ ਹਾਥ ਜੀਵਨ ਕੋ ਕਾਜਾ ॥"],
+              "en": ["Chaar Guru aur nautam ansha | Mukti kare sab jag ke hansa ||", "Churaamani hai panth ke raaja | Jinke haath jeevan ko kaaja ||"],
+              "bhavarth": {
+                "hi": "ये चारों गुरु और परम अंश जगत के हंस-जीवों का उद्धार करते हैं; प्रथम वंशाचार्य चूरामणि नाम साहेब पंथ के स्वामी हैं जिनके हाथ जीवों का कल्याण है।",
+                "pb": "ਇਹ ਚਾਰੇ ਗੁਰੂ ਅਤੇ ਪਰਮ ਅੰਸ਼ ਜਗਤ ਦੇ ਹੰਸ-ਜੀਵਾਂ ਦਾ ਉਧਾਰ ਕਰਦੇ ਹਨ; ਪਹਿਲੇ ਵੰਸ਼ਾਚਾਰਯ ਚੁਰਾਮਣਿ ਨਾਮ ਸਾਹੇਬ ਪੰਥ ਦੇ ਰਾਜਾ ਹਨ।",
+                "en": "These four Masters and supreme emanations liberate seeker souls; Panth Sovereign Churamani Naam Saheb holds the welfare of all souls."
+              }
+            },
+            {
+              "hi": ["वंश बयालिस दाया कीजे । कोटिन कोटि बन्दगी लीजे ।।", "प्रणमों कोटि बार करजोरी । जाकी दाया विमल बुधि मोरी ॥"],
+              "pb": ["ਵੰਸ਼ ਬਯਾਲਿਸ ਦਾਯਾ ਕੀਜੇ । ਕੋਟਿਨ ਕੋਟਿ ਬੰਦਗੀ ਲੀਜੇ ।।", "ਪ੍ਰਣਮੋਂ ਕੋਟਿ ਬਾਰ ਕਰਜੋਰੀ । ਜਾਕੀ ਦਾਯਾ ਵਿਮਲ ਬੁਧਿ ਮੋਰੀ ॥"],
+              "en": ["Vansh bayaalis daayaa keeje | Kotin koti bandagee leeje ||", "Pranamon koti baar karajoree | Jaakee daayaa vimal budhi moree ||"],
+              "bhavarth": {
+                "hi": "हे बयालीस वंश के गुरुओं, दया कीजिए और हमारी कोटि-कोटि बंदगी स्वीकार कीजिए; मैं हाथ जोड़कर बारंबार प्रणाम करता हूँ जिनकी कृपा से मेरी बुद्धि निर्मल हुई है।",
+                "pb": "ਹੇ ਬਿਆਲੀ ਵੰਸ਼ ਦੇ ਗੁਰੂਓ, ਦਇਆ ਕਰੋ ਅਤੇ ਸਾਡੀ ਕੋਟਿ-ਕੋਟਿ ਬੰਦਗੀ ਸਵੀਕਾਰ ਕਰੋ; ਜਿਨ੍ਹਾਂ ਦੀ ਕਿਰਪਾ ਨਾਲ ਮੇਰੀ ਬੁੱਧੀ ਨਿਰਮਲ ਹੋਈ ਹੈ।",
+                "en": "O forty-two Vansh Masters, bestow grace and accept millions of salutations; I bow with folded hands to those whose mercy purifies my intellect."
+              }
+            },
+            {
+              "hi": ["बन्दो गुरू पद कंज, जरा मरन दुख नाश भौ ।", "सत्यनाम मन रंज, सतगुरू दाया जाहि पर ।।"],
+              "pb": ["ਬੰਦੋ ਗੁਰੂ ਪਦ ਕੰਜ, ਜਰਾ ਮਰਨ ਦੁਖ ਨਾਸ਼ ਭੌ ।", "ਸਤਯਨਾਮ ਮਨ ਰੰਜ, ਸਤਗੁਰੂ ਦਾਯਾ ਜਾਹਿ ਪਰ ।।"],
+              "en": ["Bando Guru pad kanj, jaraa maran dukh naash bhau |", "Satyanaam man ranj, Satguru daayaa jaahi par ||"],
+              "bhavarth": {
+                "hi": "सतगुरु के चरण-कमलों की वंदना करने से बुढ़ापा और मृत्यु का दुख नष्ट हो जाता है, तथा जिस पर सतगुरु की कृपा होती है उसका मन सत्यनाम में रम जाता है।",
+                "pb": "ਸਤਗੁਰੂ ਦੇ ਚਰਨ-ਕਮਲਾਂ ਦੀ ਵੰਦਨਾ ਕਰਨ ਨਾਲ ਬੁਢਾਪਾ ਅਤੇ ਮੌਤ ਦਾ ਦੁੱਖ ਮਿਟ ਜਾਂਦਾ ਹੈ, ਅਤੇ ਜਿਸ ਉੱਤੇ ਸਤਗੁਰੂ ਦੀ ਕਿਰਪਾ ਹੋਵੇ ਉਸ ਦਾ ਮਨ ਸਤਯਨਾਮ ਵਿੱਚ ਰਮ ਜਾਂਦਾ ਹੈ।",
+                "en": "Bowing at the Satguru's lotus feet destroys the sorrow of aging and death, and one graced by the Satguru finds constant joy in Satyanaam."
+              }
+            },
+            {
+              "hi": ["सत्यनाम है सार, बूझो संत विवेक करि ।", "उतरो भवजल पार, सतगुरू का उपदेश यह ॥"],
+              "pb": ["ਸਤਯਨਾਮ ਹੈ ਸਾਰ, ਬੂਝੋ ਸੰਤ ਵਿਵੇਕ ਕਰਿ ।", "ਉਤਰੋ ਭਵਜਲ ਪਾਰ, ਸਤਗੁਰੂ ਕਾ ਉਪਦੇਸ਼ ਯਹ ॥"],
+              "en": ["Satyanaam hai saar, boojho sant vivek kari |", "Utaro bhavajal paar, Satguru kaa upadesh yah ||"],
+              "bhavarth": {
+                "hi": "सत्यनाम ही समस्त ज्ञान का परम सार है—हे संतों, विवेक विचार करके इसे पहचानो और भवसागर से पार उतर जाओ, यही सतगुरु का मुख्य उपदेश है।",
+                "pb": "ਸਤਯਨਾਮ ਹੀ ਸਾਰੇ ਗਿਆਨ ਦਾ ਪਰਮ ਸਾਰ ਹੈ—ਹੇ ਸੰਤੋ, ਵਿਵੇਕ ਨਾਲ ਇਸ ਨੂੰ ਸਮਝੋ ਅਤੇ ਭਵਸਾਗਰ ਤੋਂ ਪਾਰ ਤਰ ਜਾਓ, ਇਹੀ ਸਤਗੁਰੂ ਦਾ ਉਪਦੇਸ਼ ਹੈ।",
+                "en": "Satyanaam is the ultimate essence—O seekers, discern it with wisdom and cross the ocean of existence; this is the Satguru's core teaching."
+              }
+            },
+            {
+              "hi": ["गुरू के चरण वंदन किये, मंगल सब विधि काज ।", "गुरू महिमा वर्णन करूँ, राखो सतगुरू लाज ॥"],
+              "pb": ["ਗੁਰੂ ਕੇ ਚਰਣ ਵੰਦਨ ਕਿਯੇ, ਮੰਗਲ ਸਬ ਵਿਧਿ ਕਾਜ ।", "ਗੁਰੂ ਮਹਿਮਾ ਵਰਣਨ ਕਰੂੰ, ਰਾਖੋ ਸਤਗੁਰੂ ਲਾਜ ॥"],
+              "en": ["Guru ke charan vandan kiye, mangal sab vidhi kaaj |", "Guru mahima varnan karoon, raakho Satguru laaj ||"],
+              "bhavarth": {
+                "hi": "सतगुरु के चरणों की वंदना करने से सभी कार्य मंगलमय हो जाते हैं; हे सतगुरु, अब मैं आपकी महिमा का वर्णन आरंभ करता हूँ, मेरी लाज रखिए।",
+                "pb": "ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਦੀ ਵੰਦਨਾ ਕਰਨ ਨਾਲ ਸਾਰੇ ਕਾਰਜ ਮੰਗਲਮਈ ਹੋ ਜਾਂਦੇ ਹਨ; ਹੇ ਸਤਗੁਰੂ, ਹੁਣ ਮੈਂ ਤੁਹਾਡੀ ਮਹਿਮਾ ਦਾ ਵਰਣਨ ਸ਼ੁਰੂ ਕਰਦਾ ਹਾਂ, ਮੇਰੀ ਲਾਜ ਰੱਖੋ।",
+                "en": "Bowing to the Satguru's feet makes every undertaking auspicious; O Satguru, as I begin describing Your glory, uphold my devotion."
+              }
+            },
+            {
+              "hi": ["हे सतगुरू संतन रमण, श्वेत कंज सुख धाम ।", "सदग्रंथन प्रारंभ करूँ, करिके तुम्हें प्रणाम ।।" ],
+              "pb": ["ਹੇ ਸਤਗੁਰੂ ਸੰਤਨ ਰਮਣ, ਸ਼੍ਵੇਤ ਕੰਜ ਸੁਖ ਧਾਮ ।", "ਸਦਗ੍ਰੰਥਨ ਪ੍ਰਾਰੰਭ ਕਰੂੰ, ਕਰਿਕੇ ਤੁਮ੍ਹੇਂ ਪ੍ਰਣਾਮ ।।" ],
+              "en": ["He Satguru santan raman, shwet kanj sukh dhaam |", "Sadgranthan praarambh karoon, karike tumhen pranaam ||"],
+              "bhavarth": {
+                "hi": "हे संतों के हृदय में रमण करने वाले तथा श्वेत कमल रूपी सुखधाम सतगुरु कबीर साहेब, आपको प्रणाम करके मैं इस पावन सदग्रंथ का प्रारंभ करता हूँ।",
+                "pb": "ਹੇ ਸੰਤਾਂ ਦੇ ਹਿਰਦੇ ਵਿੱਚ ਰਮਣ ਵਾਲੇ ਅਤੇ ਸ਼੍ਵੇਤ ਕਮਲ ਰੂਪੀ ਸੁਖਧਾਮ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ, ਤੁਹਾਨੂੰ ਪ੍ਰਣਾਮ ਕਰਕੇ ਮੈਂ ਇਸ ਪਾਵਨ ਸਦਗ੍ਰੰਥ ਦਾ ਆਰੰਭ ਕਰਦਾ ਹਾਂ।",
+                "en": "O Satguru Kabir Saheb, delight of saints and abode of pure bliss like a white lotus, bowing to You I commence this sacred scripture."
+              }
+            }
+          ]
+        }
+
   ]
 }
