@@ -5061,6 +5061,613 @@
             }
           ]
                 },
+                {
+          "id": "sandhya-13",
+          "order": 13,
+          "title": {
+            "hi": "अर्जीनामा",
+            "pb": "ਅਰਜ਼ੀਨਾਮਾ",
+            "en": "Arjinama"
+          },
+          "stanzas": [
+            {
+              "hi": ["करत हूँ पुकार, मेरे तुम ही हो आधार।", "सुनिये बेग ही गोहार, साहेब बार काहे लाये हो॥"],
+              "pb": ["ਕਰਤ ਹੂੰ ਪੁਕਾਰ, ਮੇਰੇ ਤੁਮ ਹੀ ਹੋ ਆਧਾਰ।", "ਸੁਨਿਯੇ ਬੇਗ ਹੀ ਗੋਹਾਰ, ਸਾਹੇਬ ਬਾਰ ਕਾਹੇ ਲਾਯੇ ਹੋ॥"],
+              "en": ["Karat hoon pukaar, mere tum hee ho aadhaar |", "Suniye beg hee gohaar, Saheb baar kaahe laaye ho ||"],
+              "bhavarth": {
+                "hi": "हे साहेब, मैं करुण पुकार कर रहा हूँ क्योंकि मेरे एकमात्र आधार केवल आप ही हैं; मेरी विनती शीघ्र सुनिए—आप इतनी देरी क्यों लगा रहे हैं?",
+                "pb": "ਹੇ ਸਾਹੇਬ, ਮੈਂ ਪੁਕਾਰ ਕਰ ਰਿਹਾ ਹਾਂ ਕਿਉਂਕਿ ਮੇਰੇ ਇੱਕੋ-ਇੱਕ ਆਸਰੇ ਤੁਸੀਂ ਹੀ ਹੋ; ਮੇਰੀ ਬੇਨਤੀ ਛੇਤੀ ਸੁਣੋ—ਤੁਸੀਂ ਇੰਨੀ ਦੇਰ ਕਿਉਂ ਲਾ ਰਹੇ ਹੋ?",
+                "en": "I cry out in prayer, for You alone are my sole support; hear my plea swiftly, O Saheb—why do You delay?"
+              }
+            },
+            {
+              "hi": ["बड़े बड़े संकट में, सन्तन सहाय कीन्हो।", "राखि प्राण जन की निज, पैज हूं बढ़ाये हो॥"],
+              "pb": ["ਬੜੇ ਬੜੇ ਸੰਕਟ ਮੇਂ, ਸਨ੍ਤਨ ਸਹਾਯ ਕੀਨ੍ਹੋ।", "ਰਾਖਿ ਪ੍ਰਾਣ ਜਨ ਕੀ ਨਿਜ, ਪੈਜ ਹੂੰ ਬੜ੍ਹਾਯੇ ਹੋ॥"],
+              "en": ["Bare bare sankat mein, santan sahaay keenho |", "Raakhi praan jan kee nij, paij hoon barhaaye ho ||"],
+              "bhavarth": {
+                "hi": "आपने बड़े-बड़े संकटों में अपने संतों-भक्तों की सहायता की है और अपने सेवकों के प्राणों की रक्षा करके अपनी शरणागत-वत्सल प्रतिज्ञा का मान बढ़ाया है।",
+                "pb": "ਤੁਸੀਂ ਵੱਡੇ-ਵੱਡੇ ਸੰਕਟਾਂ ਵਿੱਚ ਆਪਣੇ ਸੰਤਾਂ ਦੀ ਸਹਾਇਤਾ ਕੀਤੀ ਹੈ ਅਤੇ ਸੇਵਕਾਂ ਦੇ ਪ੍ਰਾਣ ਰੱਖ ਕੇ ਆਪਣਾ ਬਿਰਦ ਵਧਾਇਆ ਹੈ।",
+                "en": "In the gravest trials You have rescued Your saints, preserving the lives of Your devotees and upholding Your sacred vow of grace."
+              }
+            },
+            {
+              "hi": ["जन को दुःख दुखित देख, आप सन्त की कलेष मेट।", "दुःख दाहन ताप, सुख सागर देन आये हो॥"],
+              "pb": ["ਜਨ ਕੋ ਦੁੱਖ ਦੁਖਿਤ ਦੇਖ, ਆਪ ਸਨ੍ਤ ਕੀ ਕਲੇਸ਼ ਮੇਟ।", "ਦੁੱਖ ਦਾਹਨ ਤਾਪ, ਸੁਖ ਸਾਗਰ ਦੇਨ ਆਯੇ ਹੋ॥"],
+              "en": ["Jan ko dukh dukhit dekh, aap sant kee kalesh met |", "Dukh daahan taap, sukh saagar den aaye ho ||"],
+              "bhavarth": {
+                "hi": "अपने सेवकों को दुखी देखकर आप स्वयं संतों के क्लेश मिटाने, त्रिविध तापों को शांत करने और अनंत सुखों का सागर प्रदान करने के लिए जगत में पधारे हैं।",
+                "pb": "ਆਪਣੇ ਸੇਵਕਾਂ ਨੂੰ ਦੁਖੀ ਦੇਖ ਕੇ ਤੁਸੀਂ ਆਪ ਸੰਤਾਂ ਦੇ ਕਲੇਸ਼ ਮਿਟਾਉਣ, ਤਪਸ਼ ਬੁਝਾਉਣ ਅਤੇ ਸੁੱਖਾਂ ਦਾ ਸਾਗਰ ਦੇਣ ਲਈ ਆਏ ਹੋ।",
+                "en": "Seeing Your devotees in distress, You Yourself appeared to dispel their afflictions, soothe every torment, and bestow an ocean of bliss."
+              }
+            },
+            {
+              "hi": ["सेतु बन्ध बांधिवे को, रामचन्द्र विफल भये।", "लिखी सत रेखा, जल पाहन उतराये हो॥"],
+              "pb": ["ਸੇਤੁ ਬੰਧ ਬਾਂਧਿਵੇ ਕੋ, ਰਾਮਚੰਦ੍ਰ ਵਿਫਲ ਭਯੇ।", "ਲਿਖੀ ਸਤ ਰੇਖਾ, ਜਲ ਪਾਹਨ ਉਤਰਾਯੇ ਹੋ॥"],
+              "en": ["Setu bandh baandhive ko, Raamachandra viphal bhaye |", "Likhee sat rekhaa, jal paahan utaraaye ho ||"],
+              "bhavarth": {
+                "hi": "त्रेता युग में जब श्री रामचंद्र जी समुद्र पर सेतु बाँधने में कठिनाई पा रहे थे, तब आपने सत्यनाम की रेखा खींचकर जल पर पत्थर तैरा दिए थे।",
+                "pb": "ਤ੍ਰੇਤਾ ਯੁੱਗ ਵਿੱਚ ਜਦੋਂ ਸ਼੍ਰੀ ਰਾਮਚੰਦਰ ਜੀ ਸਮੁੰਦਰ ਉੱਤੇ ਪੁਲ ਬੰਨ੍ਹਣ ਵਿੱਚ ਔਖਿਆਈ ਪਾ ਰਹੇ ਸਨ, ਤਦੋਂ ਤੁਸੀਂ ਸੱਚ ਦੀ ਰੇਖਾ ਖਿੱਚ ਕੇ ਪਾਣੀ ਉੱਤੇ ਪੱਥਰ ਤਾਰ ਦਿੱਤੇ ਸਨ।",
+                "en": "In Treta Yuga, when building the ocean bridge proved arduous, You traced the line of Truth and made stones float upon the waters."
+              }
+            },
+                        {
+              "hi": ["द्वापर पगुधारे, निस्तारे नृप वधू व्याल।", "विषम विडारे, यम फाँस ते छुड़ाये हो॥"],
+              "pb": ["ਦ੍ਵਾਪਰ ਪਗੁਧਾਰੇ, ਨਿਸ੍ਤਾਰੇ ਨ੍ਰਿਪ ਵਧੂ ਵ੍ਯਾਲ।", "ਵਿਸ਼ਮ ਵਿਡਾਰੇ, ਯਮ ਫਾਂਸ ਤੇ ਛੁੜਾਯੇ ਹੋ॥"],
+              "en": ["Dvaapar pagudhaare, nistaare nrip vadhoo vyaal |", "Visham vidaare, yam phaans te chhuraaye ho ||"],
+              "bhavarth": {
+                "hi": "द्वापर युग में आपने पृथ्वी पर चरण रखकर राजा-रानियों व अनेक जीवों का निस्तार किया, भयंकर संकटों को मिटाया और यम की फाँसी से छुड़ाया।",
+                "pb": "ਦੁਆਪਰ ਯੁੱਗ ਵਿੱਚ ਤੁਸੀਂ ਧਰਤੀ ਉੱਤੇ ਪਵਿੱਤਰ ਚਰਨ ਰੱਖ ਕੇ ਅਨੇਕ ਜੀਵਾਂ ਦਾ ਉਧਾਰ ਕੀਤਾ, ਭਿਆਨਕ ਸੰਕਟ ਮਿਟਾਏ ਅਤੇ ਜਮ ਦੀ ਫਾਹੀ ਤੋਂ ਛੁਡਾਇਆ।",
+                "en": "Stepping onto the earth in Dvapara Yuga, You liberated rulers and seekers alike, dispelling dire perils and freeing souls from death's noose."
+              }
+            },
+            {
+              "hi": ["पाण्डु के कुमार विकल, यज्ञ के प्रकार बहे।", "संशय की धार हार, शीश भूमि लाये हो॥"],
+              "pb": ["ਪਾਣ੍ਡੁ ਕੇ ਕੁਮਾਰ ਵਿਕਲ, ਯਗ੍ਯ ਕੇ ਪ੍ਰਕਾਰ ਬਹੇ।", "ਸੰਸ਼ਯ ਕੀ ਧਾਰ ਹਾਰ, ਸ਼ੀਸ਼ ਭੂਮਿ ਲਾਯੇ ਹੋ॥"],
+              "en": ["Paandu ke kumaar vikal, yagya ke prakaar bahe |", "Sanshay kee dhaar haar, sheesh bhoomi laaye ho ||"],
+              "bhavarth": {
+                "hi": "जब पांडव यज्ञ की पूर्णता के लिए व्याकुल हो गए और उनका अभिमान व संशय पराजित हो गया, तब उन्होंने विनम्र होकर आपके चरणों में शीश नवाया।",
+                "pb": "ਜਦੋਂ ਪਾਂਡਵ ਯੱਗ ਦੀ ਪੂਰਨਤਾ ਲਈ ਵਿਆਕੁਲ ਹੋ ਗਏ ਅਤੇ ਉਨ੍ਹਾਂ ਦਾ ਹੰਕਾਰ ਤੇ ਸ਼ੱਕ ਟੁੱਟ ਗਿਆ, ਤਦੋਂ ਉਨ੍ਹਾਂ ਨੇ ਨਿਮਰ ਹੋ ਕੇ ਚਰਨਾਂ ਵਿੱਚ ਸੀਸ ਝੁਕਾਇਆ।",
+                "en": "When the Pandavas grew distressed over fulfilling their great sacrifice, their doubts humbled, they bowed their heads in reverence before You."
+              }
+            },
+            {
+              "hi": ["वाको यज्ञ सार्यों, विडार्यों दुःख दारूण ते।", "सकल भेष भूपन मिलि, जय जय उचराये हो॥"],
+              "pb": ["ਵਾਕੋ ਯਗ੍ਯ ਸਾਰ੍ਯੋਂ, ਵਿਡਾਰ੍ਯੋਂ ਦੁੱਖ ਦਾਰੂਣ ਤੇ।", "ਸਕਲ ਭੇਸ਼ ਭੂਪਨ ਮਿਲਿ, ਜਯ ਜਯ ਉਚਰਾਯੇ ਹੋ॥"],
+              "en": ["Vaako yagya saaryon, vidaaryon dukh daaroon te |", "Sakal bhesh bhoopan mili, jay jay ucharaaye ho ||"],
+              "bhavarth": {
+                "hi": "आपने कृपा कर उनका यज्ञ पूर्ण किया और दारुण दुख से उबारा, जिससे सभी साधु-संतों और राजाओं ने मिलकर आपकी जय-जयकार का उद्घोष किया।",
+                "pb": "ਤੁਸੀਂ ਕਿਰਪਾ ਕਰਕੇ ਉਨ੍ਹਾਂ ਦਾ ਯੱਗ ਸੰਪੂਰਨ ਕੀਤਾ ਅਤੇ ਭਾਰੀ ਦੁੱਖ ਦੂਰ ਕੀਤਾ, ਜਿਸ ਨਾਲ ਸਾਰੇ ਸੰਤਾਂ ਤੇ ਰਾਜਿਆਂ ਨੇ ਮਿਲ ਕੇ ਤੁਹਾਡੀ ਜੈ-ਜੈਕਾਰ ਕੀਤੀ।",
+                "en": "You graciously fulfilled their sacrifice and relieved their anguish, so all sages and monarchs united in proclaiming Your glory."
+              }
+            },
+            {
+              "hi": ["कलउ तन धारे, सब भेषन के काज सारे।", "प्रथमे पुरुषोत्तम, पुरी देवल थपाये हो॥"],
+              "pb": ["ਕਲਉ ਤਨ ਧਾਰੇ, ਸਬ ਭੇਸ਼੍ਨ ਕੇ ਕਾਜ ਸਾਰੇ।", "ਪ੍ਰਥਮੇ ਪੁਰੁਸ਼ੋੱਤਮ, ਪੁਰੀ ਦੇਵਲ ਥਪਾਯੇ ਹੋ॥"],
+              "en": ["Kalau tan dhaare, sab bheshan ke kaaj saare |", "Prathame Purushottam, Puree deval thapaaye ho ||"],
+              "bhavarth": {
+                "hi": "कलियुग में दिव्य देह धारण कर आपने सभी साधकों के कार्य सिद्ध किए और सर्वप्रथम जगन्नाथ पुरी में अपने पावन चरण रखकर सत्य-महिमा प्रकट की।",
+                "pb": "ਕਲਯੁਗ ਵਿੱਚ ਦਿਵਯ ਸਰੂਪ ਧਾਰ ਕੇ ਤੁਸੀਂ ਸਾਰੇ ਸਾਧਕਾਂ ਦੇ ਕਾਰਜ ਸਵਾਰੇ ਅਤੇ ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਜਗਨਨਾਥ ਪੁਰੀ ਵਿੱਚ ਸੱਚ ਦੀ ਮਹਿਮਾ ਪ੍ਰਗਟ ਕੀਤੀ।",
+                "en": "Assuming form in Kali Yuga, You fulfilled the spiritual yearning of seekers and first manifested Your sacred grace at Puri."
+              }
+            },
+                        {
+              "hi": ["सागर हटाये, भ्रम भोजन मिटाये।", "प्रगटे अनन्त रूप, चकित द्विज भाये हो॥"],
+              "pb": ["ਸਾਗਰ ਹਟਾਯੇ, ਭ੍ਰਮ ਭੋਜਨ ਮਿਟਾਯੇ।", "ਪ੍ਰਗਟੇ ਅਨੰਤ ਰੂਪ, ਚਕਿਤ ਦ੍ਵਿਜ ਭਾਯੇ ਹੋ॥"],
+              "en": ["Saagar hataaye, bhram bhojan mitaaye |", "Pragate anant roop, chakit dvij bhaaye ho ||"],
+              "bhavarth": {
+                "hi": "पुरी में आपने समुद्र की लहरों को पीछे हटाया और छुआछूत व पाखंड का भ्रम मिटाया; जब आप अनंत रूपों में प्रकट हुए तो विद्वान पंडित भी चकित रह गए।",
+                "pb": "ਪੁਰੀ ਵਿੱਚ ਤੁਸੀਂ ਸਮੁੰਦਰ ਦੀਆਂ ਲਹਿਰਾਂ ਨੂੰ ਪਿੱਛੇ ਹਟਾਇਆ ਅਤੇ ਪਾਖੰਡ ਦਾ ਭਰਮ ਮਿਟਾਇਆ; ਜਦੋਂ ਤੁਸੀਂ ਅਨੰਤ ਰੂਪਾਂ ਵਿੱਚ ਪ੍ਰਗਟ ਹੋਏ ਤਾਂ ਵਿਦਵਾਨ ਵੀ ਹੈਰਾਨ ਰਹਿ ਗਏ।",
+                "en": "At Puri You held back the surging ocean and dispelled ritualistic illusion; manifesting in countless forms, You left the scholars in awe."
+              }
+            },
+            {
+              "hi": ["बलख सिधाए, छुड़ाये बहु भेषन को।", "दृढ़ाई सुल्ताना भक्ति, मारग लखाये हो॥"],
+              "pb": ["ਬਲਖ ਸਿਧਾਯੇ, ਛੁੜਾਯੇ ਬਹੁ ਭੇਸ਼੍ਨ ਕੋ।", "ਦ੍ਰਿੜ੍ਹਾਈ ਸੁਲ੍ਤਾਨਾ ਭਕ੍ਤਿ, ਮਾਰਗ ਲਖਾਯੇ ਹੋ॥"],
+              "en": ["Balakh sidhaaye, chhuraaye bahu bheshan ko |", "Drirhaaee Sultaanaa bhakti, maarag lakhaaye ho ||"],
+              "bhavarth": {
+                "hi": "बलख शहर में पधारकर आपने बाहरी भेषों के बंधन छुड़ाए और सुलतान अब्राहिम अधम को सच्ची भक्ति में दृढ़ करके सत्यमार्ग का दर्शन कराया।",
+                "pb": "ਬਲਖ ਸ਼ਹਿਰ ਵਿੱਚ ਜਾ ਕੇ ਤੁਸੀਂ ਬਾਹਰੀ ਭੇਖਾਂ ਦੇ ਬੰਧਨ ਛੁਡਾਏ ਅਤੇ ਸੁਲਤਾਨ ਅਬਰਾਹਿਮ ਨੂੰ ਸੱਚੀ ਭਗਤੀ ਵਿੱਚ ਦ੍ਰਿੜ੍ਹ ਕਰਕੇ ਸੱਚਾ ਮਾਰਗ ਦਿਖਾਇਆ।",
+                "en": "Journeying to Balkh, You freed seekers from outward formalism, firmly establishing Sultan Ibrahim in true devotion and illuminating the path."
+              }
+            },
+            {
+              "hi": ["सिन्धु बोहित बचाए, दाह पण्डा के बुझाए।", "आए नग्र काशी, पुरवासी गुण गाये हो॥"],
+              "pb": ["ਸਿੰਧੁ ਬੋਹਿਤ ਬਚਾਯੇ, ਦਾਹ ਪਣ੍ਡਾ ਕੇ ਬੁਝਾਯੇ।", "ਆਯੇ ਨਗ੍ਰ ਕਾਸ਼ੀ, ਪੁਰਵਾਸੀ ਗੁਣ ਗਾਯੇ ਹੋ॥"],
+              "en": ["Sindhu bohit bachaaye, daah pandaa ke bujhaaye |", "Aaye nagra Kaashee, puravaasee gun gaaye ho ||"],
+              "bhavarth": {
+                "hi": "आपने समुद्र में डूबते हुए जहाजों की रक्षा की और पंडा के शरीर की जलन को शांत किया; जब आप काशी नगरी पधारे तो समस्त नगरवासियों ने आपके गुण गाए।",
+                "pb": "ਤੁਸੀਂ ਸਮੁੰਦਰ ਵਿੱਚ ਡੁੱਬਦੇ ਜਹਾਜ਼ਾਂ ਨੂੰ ਬਚਾਇਆ ਅਤੇ ਪੰਡੇ ਦੇ ਤਨ ਦੀ ਜਲਨ ਬੁਝਾਈ; ਜਦੋਂ ਤੁਸੀਂ ਕਾਸ਼ੀ ਨਗਰੀ ਆਏ ਤਾਂ ਸਾਰੇ ਨਗਰ ਵਾਸੀਆਂ ਨੇ ਤੁਹਾਡੇ ਗੁਣ ਗਾਏ।",
+                "en": "You saved sinking vessels upon the ocean and cooled the burning torment of the priest; arriving in Kashi, all residents sang Your praises."
+              }
+            },
+            {
+              "hi": ["चरचा भई भारी, काजी पण्डित पचिहारी।", "इस्म कू फेर, शाह सिकन्दर समझाए हो॥"],
+              "pb": ["ਚਰਚਾ ਭਈ ਭਾਰੀ, ਕਾਜੀ ਪੰਡਿਤ ਪਚਿਹਾਰੀ।", "ਇਸ੍ਮ ਕੂ ਫੇਰ, ਸ਼ਾਹ ਸਿਕੰਦਰ ਸਮਝਾਯੇ ਹੋ॥"],
+              "en": ["Charachaa bhaee bhaaree, kaajee pandit pachihaaree |", "Ism koo pher, Shaah Sikandar samajhaaye ho ||"],
+              "bhavarth": {
+                "hi": "काशी में भारी तत्व-चर्चा हुई जिसमें काजी और पंडित सभी निरुत्तर हो गए, तथा आपने बादशाह सिकंदर लोदी को भी सत्यनाम का वास्तविक मर्म समझाया।",
+                "pb": "ਕਾਸ਼ੀ ਵਿੱਚ ਭਾਰੀ ਵਿਚਾਰ-ਚਰਚਾ ਹੋਈ ਜਿਸ ਵਿੱਚ ਕਾਜ਼ੀ ਤੇ ਪੰਡਿਤ ਸਭ ਹਾਰ ਗਏ, ਅਤੇ ਤੁਸੀਂ ਬਾਦਸ਼ਾਹ ਸਿਕੰਦਰ ਲੋਦੀ ਨੂੰ ਵੀ ਸੱਚਾ ਉਪਦੇਸ਼ ਸਮਝਾਇਆ।",
+                "en": "In Kashi great spiritual discourse took place where scholars and jurists found no reply, and You awakened Emperor Sikandar Lodi to true understanding."
+              }
+            },
+                        {
+              "hi": ["शेख तकी बार बार, कसनी लेके रह्यो हार।", "कुदरत कमाल सुत, मृतक जिवाए हो॥"],
+              "pb": ["ਸ਼ੇਖ ਤਕੀ ਬਾਰ ਬਾਰ, ਕਸਨੀ ਲੇਕੇ ਰਹ੍ਯੋ ਹਾਰ।", "ਕੁਦਰਤ ਕਮਾਲ ਸੁਤ, ਮ੍ਰਿਤਕ ਜਿਵਾਯੇ ਹੋ॥"],
+              "en": ["Shekh Takee baar baar, kasanee leke rahyo haar |", "Kudarat Kamaal sut, mritak jivaaye ho ||"],
+              "bhavarth": {
+                "hi": "शेख तकी ने बार-बार परीक्षा ली परंतु हर बार हार मान गया, और आपकी अद्भुत कुदरत से बालक कमाल जी ने मृतक को भी जीवित कर दिखाया।",
+                "pb": "ਸ਼ੇਖ ਤਕੀ ਨੇ ਵਾਰ-ਵਾਰ ਪਰਖ ਲਈ ਪਰ ਹਰ ਵਾਰ ਹਾਰ ਗਿਆ, ਅਤੇ ਤੁਹਾਡੀ ਕੁਦਰਤ ਨਾਲ ਬਾਲਕ ਕਮਾਲ ਜੀ ਨੇ ਮ੍ਰਿਤਕ ਨੂੰ ਵੀ ਜੀਵਤ ਕਰ ਦਿੱਤਾ।",
+                "en": "Sheikh Taqi tested You repeatedly only to be humbled each time, and by Your divine power young Kamal restored life to the lifeless."
+              }
+            },
+            {
+              "hi": ["गोरखपुर मगहर बोधे, दोऊ दीन परमोधे। बांधोगढ बधेला राना, खाना सच पायो हो॥", "कौतुक दिखाय, नदी आमी बहाय तहाँ। धाये नर नारी, मन वांछित फल पाये हो॥"],
+              "pb": ["ਗੋਰਖਪੁਰ ਮਗਹਰ ਬੋਧੇ, ਦੋਊ ਦੀਨ ਪਰਮੋਧੇ। ਬਾਂਧੋਗੜ੍ਹ ਬਧੇਲਾ ਰਾਨਾ, ਖਾਨਾ ਸਚ ਪਾਯੋ ਹੋ॥", "ਕੌਤੁਕ ਦਿਖਾਯ, ਨਦੀ ਆਮੀ ਬਹਾਯ ਤਹਾਂ। ਧਾਯੇ ਨਰ ਨਾਰੀ, ਮਨ ਵਾਂਛਿਤ ਫਲ ਪਾਯੇ ਹੋ॥"],
+              "en": ["Gorakhapur Magahar bodhe, dooo deen paramodhe | Baandhogarh Badhelaa Raanaa, khaanaa sach paayo ho ||", "Kautuk dikhaay, nadee Aamee bahaay tahaan | Dhaaye nar naaree, man vaanchhit phal paaye ho ||"],
+              "bhavarth": {
+                "hi": "गोरखपुर और मगहर में आपने दोनों संप्रदायों को सत्य का बोध कराया, बाँधवगढ़ के राजा को सच्चा ज्ञान दिया और सूखी आमी नदी में निर्मल जल प्रवाहित कर नर-नारियों को मनोवांछित फल प्रदान किया।",
+                "pb": "ਗੋਰਖਪੁਰ ਤੇ ਮਗਹਰ ਵਿੱਚ ਤੁਸੀਂ ਦੋਹਾਂ ਧਿਰਾਂ ਨੂੰ ਸੱਚ ਦਾ ਉਪਦੇਸ਼ ਦਿੱਤਾ, ਬਾਂਧਵਗੜ੍ਹ ਦੇ ਰਾਜੇ ਨੂੰ ਸੱਚਾ ਗਿਆਨ ਬਖ਼ਸ਼ਿਆ ਅਤੇ ਸੁੱਕੀ ਆਮੀ ਨਦੀ ਵਿੱਚ ਨਿਰਮਲ ਜਲ ਵਗਾ ਦਿੱਤਾ।",
+                "en": "In Gorakhpur and Magahar You enlightened both communities, awakened the ruler of Bandhavgarh, and made the dry Ami river flow anew so seekers attained their heart's fulfillment."
+              }
+            },
+            {
+              "hi": ["जीवन के धनी हो, गुणी प्रभुता के लायक। जैसी जाकी आशा, ताको तैसे ही पुराये हो॥ बटक बीज बोवाए, खोजी हटाये। संशय मिटाये, जन ज्ञानी समझाये हो॥", "हैरत को अपनी ओर, कृपा करो चक्षु कोर। निरखत हों तुम्हारी ओर, काहे नहि धाये हो॥ हों सपूत और कपूत, दोउ लाज पिता जननी को। अपनो प्रन पक्ष, जानि नहीं बिलगाये हो॥"],
+              "pb": ["ਜੀਵਨ ਕੇ ਧਨੀ ਹੋ, ਗੁਣੀ ਪ੍ਰਭੁਤਾ ਕੇ ਲਾਯਕ। ਜੈਸੀ ਜਾਕੀ ਆਸ਼ਾ, ਤਾਕੋ ਤੈਸੇ ਹੀ ਪੁਰਾਯੇ ਹੋ॥ ਬਟਕ ਬੀਜ ਬੋਵਾਯੇ, ਖੋਜੀ ਹਟਾਯੇ। ਸੰਸ਼ਯ ਮਿਟਾਯੇ, ਜਨ ਗ੍ਯਾਨੀ ਸਮਝਾਯੇ ਹੋ॥", "ਹੈਰਤ ਕੋ ਅਪਨੀ ਓਰ, ਕ੍ਰਿਪਾ ਕਰੋ ਚਕ੍ਸ਼ੁ ਕੋਰ। ਨਿਰਖਤ ਹੋਂ ਤੁਮ੍ਹਾਰੀ ਓਰ, ਕਾਹੇ ਨਹਿ ਧਾਯੇ ਹੋ॥ ਹੋਂ ਸਪੂਤ ਔਰ ਕਪੂਤ, ਦੋਉ ਲਾਜ ਪਿਤਾ ਜਨਨੀ ਕੋ। ਅਪਨੋ ਪ੍ਰਨ ਪਕ੍ਸ਼, ਜਾਨਿ ਨਹੀਂ ਬਿਲਗਾਯੇ ਹੋ॥"],
+              "en": ["Jeevan ke dhanee ho, gunee prabhutaa ke laayak | Jaisee jaakee aashaa, taako taise hee puraaye ho || Batak beej bovaaye, khojee hataaye | Sanshay mitaaye, jan gyaanee samajhaaye ho ||", "Hairat ko apanee or, kripaa karo chakshu kor | Nirakhat hon tumhaaree or, kaahe nahi dhaaye ho || Hon sapoot aur kapoot, dou laaj pitaa jananee ko | Apano pran paksh, jaani naheen bilagaaye ho ||"],
+              "bhavarth": {
+                "hi": "हे जीवों के स्वामी, आप जिसकी जैसी शुद्ध आशा होती है उसे पूर्ण करते हैं—आपने वट-वृक्ष के बीज का दृष्टांत देकर खोजी साधकों के संशय मिटाए; अब अपनी कृपा-कोर मुझ पर भी डालिए, चाहे पुत्र सपूत हो या कपूत, लाज तो माता-पिता की ही होती है।",
+                "pb": "ਹੇ ਜੀਵਾਂ ਦੇ ਸੁਆਮੀ, ਤੁਸੀਂ ਹਰ ਇੱਕ ਦੀ ਸ਼ੁੱਭ ਆਸ ਪੂਰੀ ਕਰਦੇ ਹੋ ਅਤੇ ਬੋਹੜ ਦੇ ਬੀਜ ਦੀ ਮਿਸਾਲ ਨਾਲ ਖੋਜੀਆਂ ਦੇ ਸ਼ੰਕੇ ਮਿਟਾਏ; ਹੁਣ ਮੇਰੇ ਉੱਤੇ ਵੀ ਮਿਹਰ ਦੀ ਨਜ਼ਰ ਕਰੋ, ਪੁੱਤਰ ਸਪੁੱਤ ਹੋਵੇ ਜਾਂ ਕਪੁੱਤ, ਲਾਜ ਤਾਂ ਮਾਪਿਆਂ ਦੀ ਹੀ ਹੁੰਦੀ ਹੈ।",
+                "en": "Lord of all souls, You fulfill every sincere aspiration and resolved seekers' doubts through the banyan-seed parable; cast Your merciful glance upon me too, for whether a child is worthy or flawed, honor belongs to the Father."
+              }
+            },
+            {
+              "hi": ["बन्दीछोड़ नाम तेरो, बेगि बन्दिछोड़ मेरो। हौं तो अधीन तेरो चेरो, कहा अनेरो ठहराये हो॥ तब प्रकटे सतगुरु कबीर, धर्मनि चित्तधारो धीर। तन पुलकित चक्षु नीर, धाय पाय लागे हो॥", "धर्मनि दासानुदास, सत्यनाम गहो विश्वास। सत्य कबीर आये, प्रेम उमंग तन पागे हो॥ केवल नाम केवल गुरु, बालापीर कबीर। ठाढ़े हंसा बिनती करे, दर्शन देहु कबीर॥"],
+              "pb": ["ਬੰਦੀਛੋਰ ਨਾਮ ਤੇਰੋ, ਬੇਗਿ ਬੰਦਿਛੋੜ ਮੇਰੋ। ਹੌਂ ਤੋ ਅਧੀਨ ਤੇਰੋ ਚੇਰੋ, ਕਹਾ ਅਨੇਰੋ ਠਹਰਾਯੇ ਹੋ॥ ਤਬ ਪ੍ਰਕਟੇ ਸਤਗੁਰੂ ਕਬੀਰ, ਧਰਮਨਿ ਚਿੱਤਧਾਰੋ ਧੀਰ। ਤਨ ਪੁਲਕਿਤ ਚਕ੍ਸ਼ੁ ਨੀਰ, ਧਾਯ ਪਾਯ ਲਾਗੇ ਹੋ॥", "ਧਰਮਨਿ ਦਾਸਾਨੁਦਾਸ, ਸਤ੍ਯਨਾਮ ਗਹੋ ਵਿਸ਼੍ਵਾਸ। ਸਤ੍ਯ ਕਬੀਰ ਆਯੇ, ਪ੍ਰੇਮ ਉਮੰਗ ਤਨ ਪਾਗੇ ਹੋ॥ ਕੇਵਲ ਨਾਮ ਕੇਵਲ ਗੁਰੂ, ਬਾਲਾਪੀਰ ਕਬੀਰ। ਠਾਢ਼ੇ ਹੰਸਾ ਬਿਨਤੀ ਕਰੇ, ਦਰਸ਼ਨ ਦੇਹੁ ਕਬੀਰ॥"],
+              "en": ["Bandeechhor naam tero, begi bandichhor mero | Haun to adheen tero chero, kahaa anero thaharaaye ho || Tab prakate Satguru Kabir, Dharamani chittadhaaro dheer | Tan pulakit chakshu neer, dhaay paay laage ho ||", "Dharamani daasaanudaas, Satyanaam gaho vishvaas | Satya Kabir aaye, prem umang tan paage ho || Keval naam keval Guru, Baalaapeer Kabir | Thaarhe hansaa binatee kare, darshan dehu Kabir ||"],
+              "bhavarth": {
+                "hi": "जब धनी धर्मदास साहेब ने 'बंदीछोड़' नाम की करुण पुकार की, तब सतगुरु कबीर साहेब प्रत्यक्ष प्रकट हुए और सारा काल-बंधन टूट गया; धर्मदास साहेब ने सत्यनाम का दृढ़ विश्वास धारण किया—हे केवल गुरु बालापीर कबीर साहेब, खड़े हुए हंस विनती करते हैं, हमें भी दर्शन दीजिए।",
+                "pb": "ਜਦੋਂ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਨੇ 'ਬੰਦੀਛੋੜ' ਨਾਮ ਦੀ ਪੁਕਾਰ ਕੀਤੀ, ਤਦੋਂ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪ੍ਰਗਟ ਹੋਏ ਅਤੇ ਕਾਲ ਦਾ ਬੰਧਨ ਟੁੱਟ ਗਿਆ; ਹੇ ਕੇਵਲ ਗੁਰੂ ਬਾਲਾਪੀਰ ਕਬੀਰ ਸਾਹੇਬ, ਖੜ੍ਹੇ ਹੋਏ ਹੰਸ ਬੇਨਤੀ ਕਰਦੇ ਹਨ, ਸਾਨੂੰ ਵੀ ਦਰਸ਼ਨ ਦਿਓ।",
+                "en": "When Dhani Dharmadas cried out to 'Bandichhod,' Satguru Kabir manifested visibly and shattered all bondage; O sole Guru Balapir Kabir, Your seekers stand in prayer—grant us Your sacred darshan."
+              }
+            }
+          ]
+        },
+                {
+          "id": "sandhya-14-1",
+          "order": 14,
+          "groupTitle": {
+            "hi": "अष्टक",
+            "pb": "ਅਸ਼ਟਕ",
+            "en": "Ashtak"
+          },
+          "title": {
+            "hi": "अष्टक - १",
+            "pb": "ਅਸ਼ਟਕ - ੧",
+            "en": "Ashtak - 1"
+          },
+          "stanzas": [
+            {
+              "hi": ["गुरु ध्यान सार भज बार बार सब तज विकार, सत्यनाम सार सो कर यारी।", "जय जय गुरु पीरं सत्य कबीरं अमर शरीरं अधिकारी।।"],
+              "pb": ["ਗੁਰੂ ਧ੍ਯਾਨ ਸਾਰ ਭਜ ਬਾਰ ਬਾਰ ਸਬ ਤਜ ਵਿਕਾਰ, ਸਤ੍ਯਨਾਮ ਸਾਰ ਸੋ ਕਰ ਯਾਰੀ।", "ਜਯ ਜਯ ਗੁਰੂ ਪੀਰੰ ਸਤ੍ਯ ਕਬੀਰੰ ਅਮਰ ਸ਼ਰੀਰੰ ਅਧਿਕਾਰੀ।।"],
+              "en": ["Guru dhyaan saar bhaj baar baar sab taj vikaar, Satyanaam saar so kar yaaree |", "Jay jay Guru peeram Satya Kabbeeram amar shareeram adhikaaree ||"],
+              "bhavarth": {
+                "hi": "समस्त विषय-विकार त्यागकर बार-बार सतगुरु का ध्यान भजो और सार तत्व सत्यनाम से सच्ची प्रीति जोड़ो; अजर-अमर स्वरूप और सर्वसमर्थ स्वामी सतगुरु कबीर साहेब की सदा जय-जयकार हो।",
+                "pb": "ਸਾਰੇ ਵਿਕਾਰ ਤਿਆਗ ਕੇ ਵਾਰ-ਵਾਰ ਸਤਗੁਰੂ ਦਾ ਧਿਆਨ ਭਜੋ ਅਤੇ ਸਤਯਨਾਮ ਨਾਲ ਸੱਚੀ ਪ੍ਰੀਤ ਜੋੜੋ; ਅਮਰ ਸਰੂਪ ਅਤੇ ਸਮਰੱਥ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਸਦਾ ਜੈ-ਜੈਕਾਰ ਹੋਵੇ।",
+                "en": "Renouncing all impurities, meditate repeatedly upon the Satguru and unite in love with Satyanaam; victory evermore to the immortal, sovereign Master Satya Kabir."
+              }
+            },
+            {
+              "hi": ["निर्गुण निज मूलं धरी स्थूलं, काटन शूलं भव भारी।", "सुरति निज सोहं कलिमल खोहं जन मन मोहं छवि भारी।।"],
+              "pb": ["ਨਿਰਗੁਣ ਨਿਜ ਮੂਲੰ ਧਰੀ ਸ੍ਥੂਲੰ, ਕਾਟਨ ਸ਼ੂਲੰ ਭਵ ਭਾਰੀ।", "ਸੁਰਤਿ ਨਿਜ ਸੋਹੰ ਕਲਿਮਲ ਖੋਹੰ ਜਨ ਮਨ ਮੋਹੰ ਛਵਿ ਭਾਰੀ।।"],
+              "en": ["Nirgun nij moolam dharee sthoolam, kaatan shoolam bhav bhaaree |", "Surati nij Soham kalimal khoham jan man moham chhavi bhaaree ||"],
+              "bhavarth": {
+                "hi": "निराकार और आदि मूल होते हुए भी आपने जीवों के भारी भव-दुखों को काटने के लिए दिव्य देह धारण की; आपकी मनोहारी छवि और 'सोहं' सुरति कलियुग के समस्त पाप-मल को नष्ट कर भक्तों के मन को मोह लेती है।",
+                "pb": "ਨਿਰਾਕਾਰ ਅਤੇ ਆਦਿ ਮੂਲ ਹੁੰਦੇ ਹੋਏ ਵੀ ਤੁਸੀਂ ਜੀਵਾਂ ਦੇ ਭਾਰੀ ਭਵ-ਦੁੱਖ ਕੱਟਣ ਲਈ ਸਰੂਪ ਧਾਰਿਆ; ਤੁਹਾਡੀ ਸੁੰਦਰ ਛਵੀ ਅਤੇ 'ਸੋਹੰ' ਸੁਰਤ ਕਲਯੁਗ ਦੇ ਸਾਰੇ ਪਾਪ ਨਾਸ਼ ਕਰ ਦਿੰਦੀ ਹੈ।",
+                "en": "Though formless and the primal source, You assumed form to sever worldly suffering; Your enchanting presence and Soham awareness wash away all impurities of the age."
+              }
+            },
+            {
+              "hi": ["अमरपुर वासी सब सुख राशि सदा विलासी बलिहारी।", "पीरन के पीरा मति के धीरा अलख फकीरा ब्रह्मचारी।।"],
+              "pb": ["ਅਮਰਪੁਰ ਵਾਸੀ ਸਬ ਸੁਖ ਰਾਸ਼ਿ ਸਦਾ ਵਿਲਾਸੀ ਬਲਿਹਾਰੀ।", "ਪੀਰਨ ਕੇ ਪੀਰਾ ਮਤਿ ਕੇ ਧੀਰਾ ਅਲਖ ਫਕੀਰਾ ਬ੍ਰਹ੍ਮਚਾਰੀ।।"],
+              "en": ["Amarapur vaasee sab sukh raashi sadaa vilaasee balihaaree |", "Peeran ke peeraa mati ke dheeraa alakh phakeeraa brahmachaaree ||"],
+              "bhavarth": {
+                "hi": "अमर लोक के निवासी, समस्त सुखों की राशि और सदा अखंड आनंद में रमण करने वाले सतगुरु पर मैं बलिहारी जाता हूँ—आप पीरों के पीर, महाधैर्यवान, अलख फकीर और पूर्ण ब्रह्मचारी हैं।",
+                "pb": "ਅਮਰ ਲੋਕ ਦੇ ਵਾਸੀ, ਸਾਰੇ ਸੁੱਖਾਂ ਦੇ ਖ਼ਜ਼ਾਨੇ ਅਤੇ ਸਦਾ ਆਨੰਦ ਵਿੱਚ ਰਮਣ ਵਾਲੇ ਸਤਗੁਰੂ ਉੱਤੋਂ ਮੈਂ ਬਲਿਹਾਰ ਜਾਂਦਾ ਹਾਂ—ਤੁਸੀਂ ਪੀਰਾਂ ਦੇ ਪੀਰ, ਧੀਰਜਵਾਨ ਅਤੇ ਅਲੱਖ ਫ਼ਕੀਰ ਹੋ।",
+                "en": "I surrender in devotion to the dweller of the Immortal Abode, treasure-house of all bliss—Supreme Master of masters, steadfast in wisdom, ineffable and utterly pure."
+              }
+            },
+            {
+              "hi": ["हंसन हितकारी जग पगु धारी वर्ग प्रहारी उपकारी।", "काशी में आये साहेब कहाये हंस बचाये प्रणधारी।।"],
+              "pb": ["ਹੰਸਨ ਹਿਤਕਾਰੀ ਜਗ ਪਗੁ ਧਾਰੀ ਵਰਗ ਪ੍ਰਹਾਰੀ ਉਪਕਾਰੀ।", "ਕਾਸ਼ੀ ਮੇਂ ਆਯੇ ਸਾਹੇਬ ਕਹਾਯੇ ਹੰਸ ਬਚਾਯੇ ਪ੍ਰਣਧਾਰੀ।।"],
+              "en": ["Hansan hitakaaree jag pagu dhaaree varga prahaaree upakaaree |", "Kaashee mein aaye Saheb kahaaye hans bachaaye pranadhaaree ||"],
+              "bhavarth": {
+                "hi": "हंस-आत्माओं का हित करने के लिए आप जगत में पधारे और जाति-वर्ग के भेदभाव का खंडन कर परोपकार किया; काशी में प्रकट होकर आप 'साहेब' कहलाए और अपने प्रण के अनुसार जीवों की रक्षा की।",
+                "pb": "ਹੰਸ-ਆਤਮਾਵਾਂ ਦੇ ਭਲੇ ਲਈ ਤੁਸੀਂ ਜਗਤ ਵਿੱਚ ਆਏ ਅਤੇ ਜਾਤ-ਪਾਤ ਦੇ ਭੇਦ ਮਿਟਾ ਕੇ ਪਰਉਪਕਾਰ ਕੀਤਾ; ਕਾਸ਼ੀ ਵਿੱਚ ਪ੍ਰਗਟ ਹੋ ਕੇ ਤੁਸੀਂ 'ਸਾਹੇਬ' ਅਖਵਾਏ ਅਤੇ ਜੀਵਾਂ ਨੂੰ ਤਾਰਿਆ।",
+                "en": "For the welfare of seeker souls You stepped into the world, shattering caste divisions in selfless grace; manifesting in Kashi as 'Saheb,' You fulfilled Your vow to save humanity."
+              }
+            },
+                        {
+              "hi": ["रामानन्द स्वामी अन्तर्यामी है बड़ नामी संसारी।", "उनको गुरु कीन्हा मतबुद्धि लीन्हा उनहूं न चिन्हा करतारी।।"],
+              "pb": ["ਰਾਮਾਨੰਦ ਸ੍ਵਾਮੀ ਅੰਤਰ੍ਯਾਮੀ ਹੈ ਬੜ ਨਾਮੀ ਸੰਸਾਰੀ।", "ਉਨਕੋ ਗੁਰੂ ਕੀਨ੍ਹਾ ਮਤਬੁੱਧਿ ਲੀਨ੍ਹਾ ਉਨਹੂੰ ਨ ਚਿਨ੍ਹਾ ਕਰਤਾਰੀ।।"],
+              "en": ["Raamaanand Swaamee antaryaamee hai bar naamee sansaaree |", "Unako Guru keenhaa matabuddhi leenhaa unahoon na chinhaa karataaree ||"],
+              "bhavarth": {
+                "hi": "संसार की लोक-मर्यादा निभाने के लिए आपने प्रसिद्ध स्वामी रामानंद जी को गुरु बनाया और उनसे उपदेश ग्रहण किया, यद्यपि प्रारंभ में वे भी आपकी सृजनहार सत्ता को पूर्णतः नहीं पहचान सके थे।",
+                "pb": "ਲੋਕ-ਮਰਿਆਦਾ ਨਿਭਾਉਣ ਲਈ ਤੁਸੀਂ ਪ੍ਰਸਿੱਧ ਸੁਆਮੀ ਰਾਮਾਨੰਦ ਜੀ ਨੂੰ ਗੁਰੂ ਧਾਰਨ ਕੀਤਾ, ਭਾਵੇਂ ਪਹਿਲਾਂ ਉਹ ਵੀ ਤੁਹਾਡੀ ਕਰਤਾਰ ਹਸਤੀ ਨੂੰ ਪੂਰੀ ਤਰ੍ਹਾਂ ਨਹੀਂ ਪਛਾਣ ਸਕੇ ਸਨ।",
+                "en": "To honor worldly convention You accepted renowned Swami Ramananda as Guru, though at first even he did not fully recognize Your supreme divinity."
+              }
+            },
+            {
+              "hi": ["ब्राह्मण सन्यासी कीन्ही हांसी तब अविनाशी पगुधारी।", "मगहर स्थाना किया पयाना दे परवाना जन तारी।।"],
+              "pb": ["ਬ੍ਰਾਹ੍ਮਣ ਸਨ੍ਯਾਸੀ ਕੀਨ੍ਹੀ ਹਾਂਸੀ ਤਬ ਅਵਿਨਾਸ਼ੀ ਪਗੁਧਾਰੀ।", "ਮਗਹਰ ਸ੍ਥਾਨਾ ਕਿਯਾ ਪਯਾਨਾ ਦੇ ਪਰਵਾਨਾ ਜਨ ਤਾਰੀ।।"],
+              "en": ["Braahman sanyaasee keenhee haansee tab avinaashee pagudhaaree |", "Magahar sthaanaa kiyaa payaanaa de paravaanaa jan taaree ||"],
+              "bhavarth": {
+                "hi": "जब कर्मकांडी पंडितों और संन्यासियों ने यह भ्रम फैलाया कि मगहर में मरने से अधोगति होती है, तब इस अंधविश्वास को तोड़ने के लिए अविनाशी साहेब ने मगहर की ओर प्रस्थान कर भक्तों को सत्यलोक का परवाना दिया।",
+                "pb": "ਜਦੋਂ ਕਰਮਕਾਂਡੀ ਪੰਡਿਤਾਂ ਨੇ ਭਰਮ ਫੈਲਾਇਆ ਕਿ ਮਗਹਰ ਵਿੱਚ ਮਰਨ ਨਾਲ ਨਰਕ ਮਿਲਦਾ ਹੈ, ਤਦੋਂ ਇਹ ਭਰਮ ਤੋੜਨ ਲਈ ਅਵਿਨਾਸ਼ੀ ਸਾਹੇਬ ਮਗਹਰ ਗਏ ਅਤੇ ਭਗਤਾਂ ਨੂੰ ਤਾਰਿਆ।",
+                "en": "When ritualists mocked that dying in Magahar leads to ruin, the Imperishable Master journeyed there to shatter superstition and grant seekers the passport to Satlok."
+              }
+            },
+            {
+              "hi": ["तहां बलवीरा तजे शरीरा काटन पीरा भवभारी।", "वीरसिंह देव राजा सुनि बल गाजा सब दल साजा संहारी।।"],
+              "pb": ["ਤਹਾਂ ਬਲਵੀਰਾ ਤਜੇ ਸ਼ਰੀਰਾ ਕਾਟਨ ਪੀਰਾ ਭਵਭਾਰੀ।", "ਵੀਰਸਿੰਘ ਦੇਵ ਰਾਜਾ ਸੁਨਿ ਬਲ ਗਾਜਾ ਸਬ ਦਲ ਸਾਜਾ ਸੰਹਾਰੀ।।"],
+              "en": ["Tahaan balaveeraa taje shareeraa kaatan peeraa bhavabhaaree |", "Veerasinh Dev raajaa suni bal gaajaa sab dal saajaa sanhaaree ||"],
+              "bhavarth": {
+                "hi": "वहाँ मगहर में जीवों की भव-पीड़ा काटने के लिए समर्थ सतगुरु ने अपनी लीला समेटते हुए चादर ओढ़ी; यह समाचार सुनकर काशी के राजा वीरसिंह देव अपनी विशाल सेना सजाकर वहाँ आ पहुँचे।",
+                "pb": "ਉੱਥੇ ਮਗਹਰ ਵਿੱਚ ਜੀਵਾਂ ਦੀ ਭਵ-ਪੀੜ ਕੱਟਣ ਲਈ ਸਮਰੱਥ ਸਤਗੁਰੂ ਨੇ ਚਾਦਰ ਤਾਣੀ; ਇਹ ਸੁਣ ਕੇ ਰਾਜਾ ਵੀਰਸਿੰਘ ਦੇਵ ਆਪਣੀ ਸੈਨਾ ਲੈ ਕੇ ਉੱਥੇ ਪਹੁੰਚ ਗਏ।",
+                "en": "There at Magahar, to dispel worldly delusion, the mighty Master veiled His form; hearing this, King Virsingh Dev marched forth with his full army."
+              }
+            },
+            {
+              "hi": ["उत पीर पठाना अति बलवाना लाय कमाना करडारी।", "सम्मुख नियराना छूटे न बाना भये घमशाना रण भारी।।"],
+              "pb": ["ਉਤ ਪੀਰ ਪਠਾਨਾ ਅਤਿ ਬਲਵਾਨਾ ਲਾਯ ਕਮਾਨਾ ਕਰਡਾਰੀ।", "ਸਮ੍ਮੁਖ ਨਿਯਰਾਨਾ ਛੂਟੇ ਨ ਬਾਨਾ ਭਯੇ ਘਮਸ਼ਾਨਾ ਰਣ ਭਾਰੀ।।"],
+              "en": ["Ut peer pathaanaa ati balavaanaa laay kamaanaa karadaaree |", "Sammukh niyaraanaa chhoote na baanaa bhaye ghamashaanaa ran bhaaree ||"],
+              "bhavarth": {
+                "hi": "दूसरी ओर से बलवान पठान नवाब भी तीर-कमान और शस्त्र लेकर आ डटे और दोनों ओर से भयंकर युद्ध छिड़ने की स्थिति बन गई।",
+                "pb": "ਦੂਜੇ ਪਾਸਿਓਂ ਬਲਵਾਨ ਪਠਾਣ ਨਵਾਬ ਵੀ ਹਥਿਆਰ ਲੈ ਕੇ ਆ ਡਟੇ ਅਤੇ ਦੋਹਾਂ ਧਿਰਾਂ ਵਿਚਕਾਰ ਭਿਆਨਕ ਜੰਗ ਦੀ ਸਥਿਤੀ ਬਣ ਗਈ।",
+                "en": "From the other side, powerful Pathan chiefs arrived bearing bows and arms, and a fierce clash loomed between both forces."
+              }
+            },
+                        {
+              "hi": ["तबही गुरु ज्ञानी मन की जानी अद्धरी बानी उच्चारी।", "तुम खोलो परदा है नहिं मुरदा युद्ध अवस्था कर डारी।।"],
+              "pb": ["ਤਬਹੀ ਗੁਰੂ ਗ੍ਯਾਨੀ ਮਨ ਕੀ ਜਾਨੀ ਅੱਧਰੀ ਬਾਨੀ ਉੱਚਾਰੀ।", "ਤੁਮ ਖੋਲੋ ਪਰਦਾ ਹੈ ਨਹਿਂ ਮੁਰਦਾ ਯੁੱਧ ਅਵਸ੍ਥਾ ਕਰ ਡਾਰੀ।।"],
+              "en": ["Tabahee Guru gyaanee man kee jaanee addharee baanee uchchaaree |", "Tum kholo paradaa hai nahin muradaa yuddh avasthaa kar daaree ||"],
+              "bhavarth": {
+                "hi": "तभी सर्वज्ञ सतगुरु ने दोनों के मन की बात जानकर आकाशवाणी की कि तुम व्यर्थ युद्ध की तैयारी कर रहे हो—चादर का पर्दा हटाकर देखो, वहाँ कोई मृत देह नहीं है।",
+                "pb": "ਤਦੋਂ ਸਰਬੱਗ ਸਤਗੁਰੂ ਨੇ ਦੋਹਾਂ ਦੇ ਮਨ ਦੀ ਗੱਲ ਜਾਣ ਕੇ ਆਕਾਸ਼ਬਾਣੀ ਕੀਤੀ ਕਿ ਤੁਸੀਂ ਵਿਅਰਥ ਜੰਗ ਕਰ ਰਹੇ ਹੋ—ਚਾਦਰ ਦਾ ਪਰਦਾ ਚੁੱਕ ਕੇ ਦੇਖੋ, ਉੱਥੇ ਕੋਈ ਮ੍ਰਿਤਕ ਦੇਹ ਨਹੀਂ ਹੈ।",
+                "en": "Then the all-knowing Satguru spoke from above: Why prepare for futile battle? Lift the shroud and see—there is no mortal corpse beneath."
+              }
+            },
+            {
+              "hi": ["सुनिके यह बानी अचरज मानी, देखि निशानी सिर मारी।", "रोवे परवीना हम मति हीना तुमहिं न चीन्हा करतारी।।"],
+              "pb": ["ਸੁਨਿਕੇ ਯਹ ਬਾਨੀ ਅਚਰਜ ਮਾਨੀ, ਦੇਖਿ ਨਿਸ਼ਾਨੀ ਸਿਰ ਮਾਰੀ।", "ਰੋਵੇ ਪਰਵੀਨਾ ਹਮ ਮਤਿ ਹੀਨਾ ਤੁਮਹਿਂ ਨ ਚੀਨ੍ਹਾ ਕਰਤਾਰੀ।।"],
+              "en": ["Sunike yah baanee acharaj maanee, dekhi nishaanee sir maaree |", "Rove paraveenaa ham mati heenaa tumahin na cheenhaa karataaree ||"],
+              "bhavarth": {
+                "hi": "यह आकाशवाणी सुनकर सभी चकित रह गए और चादर हटाने पर सुगंधित पुष्पों की निशानी देखकर पश्चाताप से रोने लगे कि हम बुद्धिहीन आपकी कर्ता-सत्ता को नहीं पहचान सके।",
+                "pb": "ਇਹ ਆਕਾਸ਼ਬਾਣੀ ਸੁਣ ਕੇ ਸਭ ਹੈਰਾਨ ਰਹਿ ਗਏ ਅਤੇ ਚਾਦਰ ਹਟਾਉਣ ਉੱਤੇ ਸੁਗੰਧਿਤ ਫੁੱਲ ਦੇਖ ਕੇ ਪਛਤਾਵੇ ਨਾਲ ਰੋਣ ਲੱਗੇ ਕਿ ਅਸੀਂ ਤੁਹਾਡੀ ਕਰਤਾਰ ਹਸਤੀ ਨੂੰ ਨਹੀਂ ਪਛਾਣ ਸਕੇ।",
+                "en": "Hearing this voice they marveled, and seeing fragrant blossoms beneath the cloth, wept in remorse that in their limited understanding they failed to recognize the Creator."
+              }
+            },
+            {
+              "hi": ["मगहर तजि वासा किया प्रकाशा जहां धर्मदासा व्रतधारी।", "तिनको शिष्य कीन्हा सर्व सो दीन्हा दुखहरि लीन्हा भ्रमभारी।।"],
+              "pb": ["ਮਗਹਰ ਤਜਿ ਵਾਸਾ ਕਿਯਾ ਪ੍ਰਕਾਸ਼ਾ ਜਹਾਂ ਧਰਮਦਾਸਾ ਵ੍ਰਤਧਾਰੀ।", "ਤਿਨਕੋ ਸ਼ਿਸ਼੍ਯ ਕੀਨ੍ਹਾ ਸਰਵ ਸੋ ਦੀਨ੍ਹਾ ਦੁਖਹਰਿ ਲੀਨ੍ਹਾ ਭ੍ਰਮਭਾਰੀ।।"],
+              "en": ["Magahar taji vaasaa kiyaa parkaashaa jahaan Dharmadaasaa vratadhaaree |", "Tinako shishya keenhaa sarva so deenhaa dukhahari leenhaa bhramabhaaree ||"],
+              "bhavarth": {
+                "hi": "मगहर से अंतर्धान होकर सतगुरु ने धनी धर्मदास साहेब को प्रत्यक्ष दर्शन दिया, उन्हें अपना शिष्य बनाकर सर्वस्व ज्ञान प्रदान किया और उनका सारा दुख व भारी भ्रम हर लिया।",
+                "pb": "ਮਗਹਰ ਤੋਂ ਅਲੋਪ ਹੋ ਕੇ ਸਤਗੁਰੂ ਨੇ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਨੂੰ ਪ੍ਰਗਟ ਦਰਸ਼ਨ ਦਿੱਤੇ, ਉਨ੍ਹਾਂ ਨੂੰ ਸਿੱਖ ਬਣਾ ਕੇ ਪੂਰਨ ਗਿਆਨ ਬਖ਼ਸ਼ਿਆ ਅਤੇ ਸਾਰੇ ਭਰਮ ਮਿਟਾ ਦਿੱਤੇ।",
+                "en": "Departing Magahar, the Satguru revealed Himself to devoted Dharmadas, initiated him with complete wisdom, and dispelled all his sorrow and deep illusion."
+              }
+            },
+            {
+              "hi": ["सत्य पन्थ चलाये भर्म मिटाये इष्ट दृढ़ाये संसारी।", "रतना जन तेरो करत निहेरो हम तन हेरो साहेब बलिहारी।।"],
+              "pb": ["ਸਤ੍ਯ ਪਨ੍ਥ ਚਲਾਯੇ ਭਰ੍ਮ ਮਿਟਾਯੇ ਇਸ਼੍ਟ ਦ੍ਰਿੜ੍ਹਾਯੇ ਸੰਸਾਰੀ।", "ਰਤਨਾ ਜਨ ਤੇਰੋ ਕਰਤ ਨਿਹੇਰੋ ਹਮ ਤਨ ਹੇਰੋ ਸਾਹੇਬ ਬਲਿਹਾਰੀ।।"],
+              "en": ["Satya panth chalaaye bharm mitaaye isht drirhaaye sansaaree |", "Ratanaa jan tero karat nihero ham tan hero Saheb balihaaree ||"],
+              "bhavarth": {
+                "hi": "आपने जगत में सत्य पंथ चलाया, सारे भ्रम मिटाए और सच्चे इष्ट की भक्ति दृढ़ की; आपका दास रतनदास निहारता हुआ विनती करता है कि हे साहेब, हम पर भी अपनी कृपा-दृष्टि डालिए, मैं आप पर बलिहारी जाता हूँ।",
+                "pb": "ਤੁਸੀਂ ਜਗਤ ਵਿੱਚ ਸੱਚਾ ਪੰਥ ਚਲਾਇਆ, ਸਾਰੇ ਭਰਮ ਮਿਟਾਏ ਅਤੇ ਸੱਚੇ ਇਸ਼ਟ ਦੀ ਭਗਤੀ ਦ੍ਰਿੜ੍ਹ ਕੀਤੀ; ਤੁਹਾਡਾ ਸੇਵਕ ਰਤਨਦਾਸ ਬੇਨਤੀ ਕਰਦਾ ਹੈ ਕਿ ਸਾਡੇ ਵੱਲ ਵੀ ਮਿਹਰ ਦੀ ਨਜ਼ਰ ਕਰੋ।",
+                "en": "You established the Path of Truth, dispelled illusion, and anchored devotion in the Supreme; Your servant Ratanadas gazes in prayer—cast Your merciful glance upon us, O Saheb."
+              }
+            }
+          ]
+        },
+                {
+          "id": "sandhya-14-2",
+          "order": 14,
+          "groupTitle": {
+            "hi": "अष्टक",
+            "pb": "ਅਸ਼ਟਕ",
+            "en": "Ashtak"
+          },
+          "title": {
+            "hi": "अष्टक - २ (त्रिभंगी छन्द)",
+            "pb": "ਅਸ਼ਟਕ - ੨ (ਤ੍ਰਿਭੰਗੀ ਛੰਦ)",
+            "en": "Ashtak - 2 (Tribhangi Chhand)"
+          },
+          "stanzas": [
+            {
+              "hi": ["साहेब गुरुज्ञानी समरथ ध्यानी, अकल स्थानी अस्थीरम्।", "अविगत बानी मुक्ति निशानी, जग में आनी कब्बीरम्।।"],
+              "pb": ["ਸਾਹੇਬ ਗੁਰੂਗ੍ਯਾਨੀ ਸਮਰਥ ਧ੍ਯਾਨੀ, ਅਕਲ ਸ੍ਥਾਨੀ ਅਸ੍ਥੀਰਮ੍।", "ਅਵਿਗਤ ਬਾਨੀ ਮੁਕ੍ਤਿ ਨਿਸ਼ਾਨੀ, ਜਗ ਮੇਂ ਆਨੀ ਕੱਬੀਰਮ੍।।"],
+              "en": ["Saheb Gurugyaanee samarath dhyaanee, akal sthaanee astheeram |", "Avigat baanee mukti nishaanee, jag mein aanee Kabbeeram ||"],
+              "bhavarth": {
+                "hi": "सर्वसमर्थ, परम ज्ञानी और अटल-अविनाशी धाम के स्वामी सतगुरु कबीर साहेब ने जगत में पधारकर अगम तत्व की दिव्य वाणी और मुक्ति का सच्चा मार्ग प्रदान किया है।",
+                "pb": "ਸਰਬ-ਸਮਰੱਥ, ਪਰਮ ਗਿਆਨੀ ਅਤੇ ਅਟੱਲ ਧਾਮ ਦੇ ਸੁਆਮੀ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਜਗਤ ਵਿੱਚ ਆ ਕੇ ਅਗਮ ਤੱਤ ਦੀ ਬਾਣੀ ਅਤੇ ਮੁਕਤੀ ਦੀ ਨਿਸ਼ਾਨੀ ਬਖ਼ਸ਼ੀ ਹੈ।",
+                "en": "All-powerful, supreme in wisdom, and Sovereign of the unshakable realm, Satguru Kabir brought the ineffable Word and the true sign of liberation into the world."
+              }
+            },
+            {
+              "hi": ["शीश विराजित तिलक अखण्डित, मुख सतसुकृत गंभीरम्।", "ज्ञान प्रचण्डित पाखण्ड खण्डित, सुमिता मण्डित कब्बीरम्।।"],
+              "pb": ["ਸ਼ੀਸ਼ ਵਿਰਾਜਿਤ ਤਿਲਕ ਅਖਣ੍ਡਿਤ, ਮੁਖ ਸਤਸੁਕ੍ਰਿਤ ਗੰਭੀਰਮ੍।", "ਗ੍ਯਾਨ ਪ੍ਰਚਣ੍ਡਿਤ ਪਾਖਣ੍ਡ ਖਣ੍ਡਿਤ, ਸੁਮਿਤਾ ਮਣ੍ਡਿਤ ਕੱਬੀਰਮ੍।।"],
+              "en": ["Sheesh viraajit tilak akhandit, mukh satasukrit gambheeram |", "Gyaan prachandit paakhand khandit, sumitaa mandit Kabbeeram ||"],
+              "bhavarth": {
+                "hi": "जिनके मस्तक पर अखंड तिलक सुशोभित है और मुखमंडल पर सत्यसुकृत की गंभीर आभा है; जो प्रबल ज्ञान के प्रकाश से सारे पाखंड का खंडन करते हैं, उन समता-मंडित सतगुरु कबीर साहेब को प्रणाम है।",
+                "pb": "ਜਿਨ੍ਹਾਂ ਦੇ ਮੱਥੇ ਉੱਤੇ ਅਖੰਡ ਤਿਲਕ ਸੁਸ਼ੋਭਿਤ ਹੈ ਅਤੇ ਮੁੱਖ ਉੱਤੇ ਸਤਯਸੁਕ੍ਰਿਤ ਦੀ ਗੰਭੀਰ ਆਭਾ ਹੈ; ਜੋ ਪ੍ਰਚੰਡ ਗਿਆਨ ਨਾਲ ਪਾਖੰਡ ਦਾ ਖੰਡਨ ਕਰਦੇ ਹਨ, ਉਨ੍ਹਾਂ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੂੰ ਨਮਸਕਾਰ ਹੈ।",
+                "en": "With an unbroken tilak adorning His brow and profound grace upon His countenance, Satguru Kabir shatters all hypocrisy through blazing wisdom and radiates supreme equanimity."
+              }
+            },
+            {
+              "hi": ["वेष रिशाला सुमरणी माला, प्रेम उजियारा कृपा गहीरम्।", "दीन दयाला जन प्रतिपाला, सदा कृपालम् कब्बीरम्।।"],
+              "pb": ["ਵੇਸ਼ ਰਿਸ਼ਾਲਾ ਸੁਮਰਣੀ ਮਾਲਾ, ਪ੍ਰੇਮ ਉਜਿਯਾਰਾ ਕ੍ਰਿਪਾ ਗਹੀਰਮ੍।", "ਦੀਨ ਦਯਾਲਾ ਜਨ ਪ੍ਰਤਿਪਾਲਾ, ਸਦਾ ਕ੍ਰਿਪਾਲਮ੍ ਕੱਬੀਰਮ੍।।"],
+              "en": ["Vesh rishaalaa sumaranee maalaa, prem ujiyaaraa kripaa gaheeram |", "Deen dayaalaa jan pratipaalaa, sadaa kripaalam Kabbeeram ||"],
+              "bhavarth": {
+                "hi": "जिनका शांत वेश परम शोभायमान है, हाथ में सुमिरनी माला है और हृदय में प्रेम का उजाला व अथाह करुणा है; वे दीनदयाल और भक्तों के प्रतिपालक सतगुरु कबीर साहेब सदैव कृपालु हैं।",
+                "pb": "ਜਿਨ੍ਹਾਂ ਦਾ ਪਹਿਰਾਵਾ ਅਤਿ ਸੁੰਦਰ ਹੈ, ਹੱਥ ਵਿੱਚ ਸਿਮਰਨੀ ਮਾਲਾ ਹੈ ਅਤੇ ਹਿਰਦੇ ਵਿੱਚ ਪ੍ਰੇਮ ਤੇ ਡੂੰਘੀ ਕਿਰਪਾ ਹੈ; ਉਹ ਦੀਨਦਇਆਲ ਅਤੇ ਸੇਵਕਾਂ ਦੇ ਪਾਲਣਹਾਰ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸਦਾ ਕਿਰਪਾਲੂ ਹਨ।",
+                "en": "Serene in appearance with rosary in hand, radiant with love and fathomless mercy, Satguru Kabir—protector of the meek and sustainer of devotees—is forever compassionate."
+              }
+            },
+            {
+              "hi": ["संकट टारन कष्ट निवारण, शीश विडारन यम धीरम्।", "हंस उबारन जीव निस्तारन, भर्म विडारन कब्बीरम्।।"],
+              "pb": ["ਸੰਕਟ ਟਾਰਨ ਕਸ਼੍ਟ ਨਿਵਾਰਣ, ਸ਼ੀਸ਼ ਵਿਡਾਰਨ ਯਮ ਧੀਰਮ੍।", "ਹੰਸ ਉਬਾਰਨ ਜੀਵ ਨਿਸ੍ਤਾਰਨ, ਭਰ੍ਮ ਵਿਡਾਰਨ ਕੱਬੀਰਮ੍।।"],
+              "en": ["Sankat taaran kasht nivaaran, sheesh vidaaran yam dheeram |", "Hans ubaaran jeev nistaaran, bharm vidaaran Kabbeeram ||"],
+              "bhavarth": {
+                "hi": "आप भक्तों के संकट टालने वाले, कष्टों का निवारण करने वाले और यम के भय को चूर करने वाले हैं; आप हंस-आत्माओं का उद्धार करने और मन के सारे भ्रम मिटाने वाले सतगुरु कबीर साहेब हैं।",
+                "pb": "ਤੁਸੀਂ ਭਗਤਾਂ ਦੇ ਸੰਕਟ ਟਾਲਣ ਵਾਲੇ, ਦੁੱਖ ਦੂਰ ਕਰਨ ਵਾਲੇ ਅਤੇ ਜਮ ਦਾ ਭੈਅ ਤੋੜਨ ਵਾਲੇ ਹੋ; ਤੁਸੀਂ ਹੰਸਾਂ ਦਾ ਉਧਾਰ ਕਰਨ ਅਤੇ ਸਾਰੇ ਭਰਮ ਮਿਟਾਉਣ ਵਾਲੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਹੋ।",
+                "en": "Averting perils, relieving anguish, and crushing the dread of death, Satguru Kabir uplifts pure seeker souls, liberates beings, and dispels every illusion."
+              }
+            },
+                        {
+              "hi": ["सतयुग त्रेता द्वापर बीता, रमता तीता पर पीरम्।", "कलयुग कीता सब सो जीता, परम पुनीता कब्बीरम्।।"],
+              "pb": ["ਸਤਯੁਗ ਤ੍ਰੇਤਾ ਦ੍ਵਾਪਰ ਬੀਤਾ, ਰਮਤਾ ਤੀਤਾ ਪਰ ਪੀਰਮ੍।", "ਕਲਯੁਗ ਕੀਤਾ ਸਬ ਸੋ ਜੀਤਾ, ਪਰਮ ਪੁਨੀਤਾ ਕੱਬੀਰਮ੍।।"],
+              "en": ["Satayug Tretaa Dvaapar beetaa, ramataa teetaa par peeram |", "Kalayug keetaa sab so jeetaa, param puneetaa Kabbeeram ||"],
+              "bhavarth": {
+                "hi": "सतयुग, त्रेता और द्वापर के बाद कलियुग में भी जीवों की पीड़ा हरने के लिए आपने दिव्य लीला की और सर्वत्र सत्य की विजय पताका फहराई—उन परम पवित्र सतगुरु कबीर साहेब को वंदना है।",
+                "pb": "ਸਤਯੁਗ, ਤ੍ਰੇਤਾ ਅਤੇ ਦੁਆਪਰ ਤੋਂ ਬਾਅਦ ਕਲਯੁਗ ਵਿੱਚ ਵੀ ਜੀਵਾਂ ਦੀ ਪੀੜ ਹਰਨ ਲਈ ਤੁਸੀਂ ਦਿਵਯ ਲੀਲ੍ਹਾ ਕੀਤੀ ਅਤੇ ਸਭ ਉੱਤੇ ਸੱਚ ਦੀ ਜਿੱਤ ਪਾਈ—ਉਨ੍ਹਾਂ ਪਰਮ ਪਵਿੱਤਰ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੂੰ ਬੰਦਗੀ ਹੈ।",
+                "en": "Through Satya, Treta, Dvapara, and into Kali Yuga, You moved to relieve others' suffering and triumphed in truth—homage to the supremely pure Satguru Kabir."
+              }
+            },
+            {
+              "hi": ["काशी छोड़ उड़ीसा आये, आशा गाड़े सिन्धु तीरम्।", "ठाकुर पण्डो गर्व बिहण्डो, पाखण्ड खण्डो कब्बीरम्।।"],
+              "pb": ["ਕਾਸ਼ੀ ਛੋੜ ਉੜੀਸਾ ਆਯੇ, ਆਸ਼ਾ ਗਾੜੇ ਸਿੰਧੁ ਤੀਰਮ੍।", "ਠਾਕੁਰ ਪਣ੍ਡੋ ਗਰਵ ਬਿਹਣ੍ਡੋ, ਪਾਖਣ੍ਡ ਖਣ੍ਡੋ ਕੱਬੀਰਮ੍।।"],
+              "en": ["Kaashee chhor Ureesaa aaye, aashaa gaare sindhu teeram |", "Thaakur pando garva bihando, paakhand khando Kabbeeram ||"],
+              "bhavarth": {
+                "hi": "काशी से उड़ीसा (जगन्नाथ पुरी) के समुद्र तट पर पधारकर आपने पंडा-पुजारियों के अहंकार और बाहरी पाखंड का खंडन करके सत्य का आलोक फैलाया।",
+                "pb": "ਕਾਸ਼ੀ ਤੋਂ ਉੜੀਸਾ (ਜਗਨਨਾਥ ਪੁਰੀ) ਦੇ ਸਮੁੰਦਰ ਕੰਢੇ ਪਹੁੰਚ ਕੇ ਤੁਸੀਂ ਪੁਜਾਰੀਆਂ ਦੇ ਹੰਕਾਰ ਅਤੇ ਬਾਹਰੀ ਪਾਖੰਡ ਦਾ ਖੰਡਨ ਕਰਕੇ ਸੱਚ ਦਾ ਪ੍ਰਕਾਸ਼ ਫੈਲਾਇਆ।",
+                "en": "Journeying from Kashi to the shores of Odisha, You humbled ritualistic pride and shattered outward hypocrisy with the light of truth."
+              }
+            },
+            {
+              "hi": ["पुरुष विदेही अविचल देही, नाम सनेही अस्थीरम्।", "जो जन जाने भेटे ताही, दर्शन देहु गुरु कब्बीरम्।।"],
+              "pb": ["ਪੁਰੁਸ਼ ਵਿਦੇਹੀ ਅਵਿਚਲ ਦੇਹੀ, ਨਾਮ ਸਨੇਹੀ ਅਸ੍ਥੀਰਮ੍।", "ਜੋ ਜਨ ਜਾਨੇ ਭੇਟੇ ਤਾਹੀ, ਦਰਸ਼ਨ ਦੇਹੁ ਗੁਰੂ ਕੱਬੀਰਮ੍।।"],
+              "en": ["Purush videhee avichal dehee, naam sanehee astheeram |", "Jo jan jaane bhete taahee, darshan dehu Guru Kabbeeram ||"],
+              "bhavarth": {
+                "hi": "आप देहाभिमान से सर्वथा परे विदेही परम पुरुष और सत्यनाम के प्रेमी हैं; जो साधक आपके वास्तविक स्वरूप को जान लेता है उससे आपकी भेंट होती है—हे सतगुरु कबीर साहेब, हमें भी अपने दर्शन दीजिए।",
+                "pb": "ਤੁਸੀਂ ਦੇਹ-ਅਭਿਮਾਨ ਤੋਂ ਪਰੇ ਵਿਦੇਹੀ ਪਰਮ ਪੁਰਖ ਅਤੇ ਸਤਯਨਾਮ ਦੇ ਪ੍ਰੇਮੀ ਹੋ; ਜੋ ਸਾਧਕ ਤੁਹਾਨੂੰ ਪਛਾਣ ਲੈਂਦਾ ਹੈ ਉਸ ਨੂੰ ਤੁਹਾਡਾ ਮਿਲਾਪ ਹੁੰਦਾ ਹੈ—ਹੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ, ਸਾਨੂੰ ਵੀ ਦਰਸ਼ਨ ਦਿਓ।",
+                "en": "Transcending bodily attachment and loving Satyanaam, You unite with whoever truly knows You—grant us Your sacred darshan, O Guru Kabir."
+              }
+            },
+            {
+              "hi": ["कबीर अष्टक टारन कष्टक, भवजल नष्टक कर स्थिरम्।", "धर्मनि दासं नित अभ्यासं, प्राप्त तासं कब्बीरम्।।"],
+              "pb": ["ਕਬੀਰ ਅਸ਼੍ਟਕ ਟਾਰਨ ਕਸ਼੍ਟਕ, ਭਵਜਲ ਨਸ਼੍ਟਕ ਕਰ ਸ੍ਥਿਰਮ੍।", "ਧਰਮਨਿ ਦਾਸੰ ਨਿਤ ਅਭ੍ਯਾਸੰ, ਪ੍ਰਾਪ੍ਤ ਤਾਸੰ ਕੱਬੀਰਮ੍।।"],
+              "en": ["Kabir ashtak taaran kashtak, bhavajal nashtak kar sthiram |", "Dharamani daasam nit abhyaasam, praapt taasam Kabbeeram ||"],
+              "bhavarth": {
+                "hi": "सतगुरु कबीर साहेब का यह पावन अष्टक समस्त कष्टों को टालने वाला, मन को स्थिर करने वाला और भवसागर का बंधन नष्ट करने वाला है; धनी धर्मदास साहेब कहते हैं कि नित्य इसका पाठ-अभ्यास करने वाले को सतगुरु कबीर साहेब की प्राप्ति होती है।",
+                "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਇਹ ਪਾਵਨ ਅਸ਼ਟਕ ਸਾਰੇ ਦੁੱਖ ਟਾਲਣ ਵਾਲਾ, ਮਨ ਨੂੰ ਟਿਕਾਉਣ ਵਾਲਾ ਅਤੇ ਭਵਸਾਗਰ ਦਾ ਬੰਧਨ ਕੱਟਣ ਵਾਲਾ ਹੈ; ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਆਖਦੇ ਹਨ ਕਿ ਨਿੱਤ ਇਸ ਦਾ ਅਭਿਆਸ ਕਰਨ ਵਾਲੇ ਨੂੰ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਮਿਲਦੇ ਹਨ।",
+                "en": "This sacred Ashtak of Kabir averts all afflictions, steadies the mind, and dissolves worldly bondage; Dhani Dharmadas affirms that whoever recites it daily attains Satguru Kabir."
+              }
+            }
+          ]
+                },
+                {
+          "id": "sandhya-14-3",
+          "order": 14,
+          "groupTitle": {
+            "hi": "अष्टक",
+            "pb": "ਅਸ਼ਟਕ",
+            "en": "Ashtak"
+          },
+          "title": {
+            "hi": "अष्टक - ३",
+            "pb": "ਅਸ਼ਟਕ - ੩",
+            "en": "Ashtak - 3"
+          },
+          "stanzas": [
+            {
+              "hi": ["मंगल रूप अनुपम पूरण, नाम कबीर सो आप उदारा।", "मो पर दृष्टि दया करि हेरहु, हों अति बालक दास तुम्हारा।।"],
+              "pb": ["ਮੰਗਲ ਰੂਪ ਅਨੁਪਮ ਪੂਰਣ, ਨਾਮ ਕਬੀਰ ਸੋ ਆਪ ਉਦਾਰਾ।", "ਮੋ ਪਰ ਦ੍ਰਿਸ਼੍ਟਿ ਦਯਾ ਕਰਿ ਹੇਰਹੁ, ਹੋਂ ਅਤਿ ਬਾਲਕ ਦਾਸ ਤੁਮ੍ਹਾਰਾ।।"],
+              "en": ["Mangal roop anupam pooran, naam Kabir so aap udaaraa |", "Mo par drishti dayaa kari herahu, hon ati baalak daas tumhaaraa ||"],
+              "bhavarth": {
+                "hi": "हे कल्याणकारी मंगल स्वरूप, अनुपम, परिपूर्ण और परम उदार सतगुरु कबीर साहेब, मैं आपका अत्यंत अल्पबुद्धि बालक और दास हूँ—कृपया मुझ पर अपनी दया-दृष्टि डालिए।",
+                "pb": "ਹੇ ਕਲਿਆਣਕਾਰੀ ਮੰਗਲ ਸਰੂਪ, ਅਨੂਪਮ, ਪੂਰਨ ਅਤੇ ਉਦਾਰ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ, ਮੈਂ ਤੁਹਾਡਾ ਅੰਞਾਣ ਬਾਲਕ ਅਤੇ ਸੇਵਕ ਹਾਂ—ਮੇਰੇ ਉੱਤੇ ਮਿਹਰ ਦੀ ਨਜ਼ਰ ਕਰੋ।",
+                "en": "O auspicious, incomparable, complete, and infinitely generous Satguru Kabir Saheb, I am Your immature child and humble servant—cast Your merciful glance upon me."
+              }
+            },
+            {
+              "hi": ["काम अपार महाबल भारत, देखत के मम चित डारावे।", "कीजे कृपा उर अन्तर्यामी सु, संकट सो बहु जीव दुखावे।।"],
+              "pb": ["ਕਾਮ ਅਪਾਰ ਮਹਾਬਲ ਭਾਰਤ, ਦੇਖਤ ਕੇ ਮਮ ਚਿਤ ਡਾਰਾਵੇ।", "ਕੀਜੇ ਕ੍ਰਿਪਾ ਉਰ ਅੰਤਰ੍ਯਾਮੀ ਸੁ, ਸੰਕਟ ਸੋ ਬਹੁ ਜੀਵ ਦੁਖਾਵੇ।।"],
+              "en": ["Kaam apaar mahaabal bhaarat, dekhat ke mam chit daraave |", "Keeje kripaa ur antaryaamee su, sankat so bahu jeev dukhaave ||"],
+              "bhavarth": {
+                "hi": "विषय-वासना और काम-विकार का महाबल देखकर मेरा चित्त अत्यंत भयभीत हो रहा है; हे घट-घट के अंतर्यामी प्रभु, कृपा कीजिए क्योंकि इन संकटों से जीव बहुत दुखी हो रहा है।",
+                "pb": "ਵਿਸ਼ੇ-ਵਾਸਨਾਵਾਂ ਅਤੇ ਕਾਮ ਦਾ ਜ਼ੋਰ ਦੇਖ ਕੇ ਮੇਰਾ ਮਨ ਡਰ ਰਿਹਾ ਹੈ; ਹੇ ਅੰਤਰਜਾਮੀ ਪ੍ਰਭੂ, ਕਿਰਪਾ ਕਰੋ ਕਿਉਂਕਿ ਇਹ ਵਿਕਾਰ ਜੀਵ ਨੂੰ ਬਹੁਤ ਦੁਖੀ ਕਰਦੇ ਹਨ।",
+                "en": "Seeing the immense force of worldly desire, my heart trembles in dread; O Inner Knower, bestow Your grace, for these afflictions torment the soul deeply."
+              }
+            },
+            {
+              "hi": ["लोभ महा मद क्रोध उपावत, होत अधीर बहुत चित्त मेरो।", "मोह माया ममता रजनी यो तो, बारम्बार रहो नित घेरो।।"],
+              "pb": ["ਲੋਭ ਮਹਾ ਮਦ ਕ੍ਰੋਧ ਉਪਾਵਤ, ਹੋਤ ਅਧੀਰ ਬਹੁਤ ਚਿੱਤ ਮੇਰੋ।", "ਮੋਹ ਮਾਯਾ ਮਮਤਾ ਰਜਨੀ ਯੋ ਤੋ, ਬਾਰਮ੍ਬਾਰ ਰਹੋ ਨਿਤ ਘੇਰੋ।।"],
+              "en": ["Lobh mahaa mad krodh upaavat, hot adheer bahut chitt mero |", "Moh maayaa mamataa rajanee yo to, baarambaar raho nit ghero ||"],
+              "bhavarth": {
+                "hi": "लोभ, घोर अहंकार और क्रोध उत्पन्न होने से मेरा चित्त अत्यंत व्याकुल और अधीर हो जाता है; मोह, माया और ममता की अंधेरी रात्रि मुझे नित्य बार-बार घेरे रहती है।",
+                "pb": "ਲੋਭ, ਹੰਕਾਰ ਅਤੇ ਕ੍ਰੋਧ ਪੈਦਾ ਹੋਣ ਨਾਲ ਮੇਰਾ ਚਿੱਤ ਬਹੁਤ ਬੇਚੈਨ ਹੋ ਜਾਂਦਾ ਹੈ; ਮੋਹ, ਮਾਇਆ ਅਤੇ ਮਮਤਾ ਦੀ ਹਨੇਰੀ ਰਾਤ ਮੈਨੂੰ ਹਰ ਵੇਲੇ ਘੇਰੀ ਰੱਖਦੀ ਹੈ।",
+                "en": "Greed, intense pride, and anger arise and leave my heart restless; the dark night of delusion, illusion, and attachment surrounds me ceaselessly."
+              }
+            },
+            {
+              "hi": ["एक उपाय अहै बचिवे अब, होहु दयालु दया करि हेरो।", "कहा कहू कछु आप छिप्यो कहा, हो प्रभु नाथ अनाथन केरो।।"],
+              "pb": ["ਏਕ ਉਪਾਯ ਅਹੈ ਬਚਿਵੇ ਅਬ, ਹੋਹੁ ਦਯਾਲੁ ਦਯਾ ਕਰਿ ਹੇਰੋ।", "ਕਹਾ ਕਹੂ ਕਛੁ ਆਪ ਛਿਪ੍ਯੋ ਕਹਾ, ਹੋ ਪ੍ਰਭੁ ਨਾਥ ਅਨਾਥਨ ਕੇਰੋ।।"],
+              "en": ["Ek upaay ahai bachive ab, hohu dayaalu dayaa kari hero |", "Kahaa kahoo kachhu aap chhipyo kahaa, ho prabhu naath anaathan kero ||"],
+              "bhavarth": {
+                "hi": "अब इनसे बचने का केवल एक ही उपाय है कि आप दयालु होकर मेरी ओर करुणा-दृष्टि से देखें; मैं आपसे क्या कहूँ, आपसे भला क्या छिपा है—आप ही तो अनाथों के नाथ हैं।",
+                "pb": "ਹੁਣ ਇਨ੍ਹਾਂ ਤੋਂ ਬਚਣ ਦਾ ਕੇਵਲ ਇੱਕੋ ਉਪਾਅ ਹੈ ਕਿ ਤੁਸੀਂ ਦਇਆਲੂ ਹੋ ਕੇ ਮੇਰੇ ਵੱਲ ਮਿਹਰ ਦੀ ਨਜ਼ਰ ਕਰੋ; ਤੁਹਾਥੋਂ ਕੀ ਲੁਕਿਆ ਹੈ—ਤੁਸੀਂ ਹੀ ਅਨਾਥਾਂ ਦੇ ਨਾਥ ਹੋ।",
+                "en": "Only one refuge remains for deliverance now—that You look upon me with mercy; what need I explain when nothing is hidden from You, O Lord of the shelterless?"
+              }
+            },
+                        {
+              "hi": ["मो कह तात तुही पितु मातु सु, और उपाय नहीं कछु मोहीं।", "जो सुत मात पिता ढिंग आवत, तो वह मातु सो दृष्टि न जोई।।"],
+              "pb": ["ਮੋ ਕਹ ਤਾਤ ਤੁਹੀ ਪਿਤੁ ਮਾਤੁ ਸੁ, ਔਰ ਉਪਾਯ ਨਹੀਂ ਕਛੁ ਮੋਹੀਂ।", "ਜੋ ਸੁਤ ਮਾਤ ਪਿਤਾ ਢਿੰਗ ਆਵਤ, ਤੋ ਵਹ ਮਾਤੁ ਸੋ ਦ੍ਰਿਸ਼੍ਟਿ ਨ ਜੋਈ।।"],
+              "en": ["Mo kah taat tuhee pitu maatu su, aur upaay naheen kachhu moheen |", "Jo sut maat pitaa dhing aavat, to vah maatu so drishti na joee ||"],
+              "bhavarth": {
+                "hi": "मेरे लिए तो आप ही माता और आप ही पिता हैं, आपके सिवा मेरे पास अन्य कोई सहारा नहीं है; जैसे अबोध बालक माता-पिता के पास आता है और यदि माँ पहली बार ध्यान न भी दे।",
+                "pb": "ਮੇਰੇ ਲਈ ਤਾਂ ਤੁਸੀਂ ਹੀ ਮਾਤਾ ਅਤੇ ਤੁਸੀਂ ਹੀ ਪਿਤਾ ਹੋ, ਤੁਹਾਡੇ ਬਿਨਾਂ ਮੇਰਾ ਹੋਰ ਕੋਈ ਆਸਰਾ ਨਹੀਂ; ਜਿਵੇਂ ਅੰਞਾਣ ਬੱਚਾ ਮਾਪਿਆਂ ਕੋਲ ਆਉਂਦਾ ਹੈ।",
+                "en": "To me You alone are mother and father, and I have no other recourse; just as a little child approaches its parents even if unnoticed at first."
+              }
+            },
+            {
+              "hi": ["तो पुनि लोटत पोटत अंगन, लेत उठाय दया करि वोही।", "त्यों गुरुदेव कबीर कृपालु सु, हो एक आस शरणागति तोही।।"],
+              "pb": ["ਤੋ ਪੁਨਿ ਲੋਟਤ ਪੋਟਤ ਅੰਗਨ, ਲੇਤ ਉਠਾਯ ਦਯਾ ਕਰਿ ਵੋਹੀ।", "ਤ੍ਯੋਂ ਗੁਰੂਦੇਵ ਕਬੀਰ ਕ੍ਰਿਪਾਲੁ ਸੁ, ਹੋ ਏਕ ਆਸ ਸ਼ਰਣਾਗਤਿ ਤੋਹੀ।।"],
+              "en": ["To puni lotat potat angan, let uthaay dayaa kari vohee |", "Tyon Gurudev Kabir kripaalu su, ho ek aas sharanaagati tohee ||"],
+              "bhavarth": {
+                "hi": "तो वह बालक आँगन में लोटपोट होकर रोने लगता है और तब माँ दया करके उसे गोद में उठा लेती है; उसी प्रकार हे कृपालु गुरुदेव कबीर साहेब, मुझे भी केवल आपकी ही शरणागति की आस है।",
+                "pb": "ਤਾਂ ਉਹ ਬੱਚਾ ਵਿਹੜੇ ਵਿੱਚ ਲੇਟ ਕੇ ਰੋਣ ਲੱਗਦਾ ਹੈ ਅਤੇ ਤਦੋਂ ਮਾਂ ਦਇਆ ਕਰਕੇ ਉਸ ਨੂੰ ਗੋਦ ਵਿੱਚ ਚੁੱਕ ਲੈਂਦੀ ਹੈ; ਉਸੇ ਤਰ੍ਹਾਂ ਹੇ ਕਿਰਪਾਲੂ ਗੁਰੂਦੇਵ ਕਬੀਰ ਸਾਹੇਬ, ਮੈਨੂੰ ਕੇਵਲ ਤੁਹਾਡੀ ਸ਼ਰਨ ਦੀ ਆਸ ਹੈ।",
+                "en": "The child tumbles weeping in the courtyard until the mother lifts it tenderly in her arms; so too, O compassionate Gurudev Kabir, my sole hope rests in Your shelter."
+              }
+            },
+            {
+              "hi": ["दास को संकट देखि दयानिधि, हो करुणा करि आतुर धायो।", "इन्द्रमति जब टेर किया प्रभु, जाय तहां वह पीर मिटायो।।"],
+              "pb": ["ਦਾਸ ਕੋ ਸੰਕਟ ਦੇਖਿ ਦਯਾਨਿਧਿ, ਹੋ ਕਰੁਣਾ ਕਰਿ ਆਤੁਰ ਧਾਯੋ।", "ਇੰਦ੍ਰਮਤਿ ਜਬ ਟੇਰ ਕਿਯਾ ਪ੍ਰਭੁ, ਜਾਯ ਤਹਾਂ ਵਹ ਪੀਰ ਮਿਟਾਯੋ।।"],
+              "en": ["Daas ko sankat dekhi dayaanidhi, ho karunaa kari aatur dhaayo |", "Indramati jab ter kiyaa prabhu, jaay tahaan vah peer mitaayo ||"],
+              "bhavarth": {
+                "hi": "हे दया के सागर, अपने सेवक पर संकट देखकर आप करुणावश तुरंत दौड़े चले आते हैं; जब भक्तमती इंद्रावती ने आपको पुकारा तो आपने वहाँ जाकर उनकी सारी पीड़ा मिटा दी।",
+                "pb": "ਹੇ ਦਇਆ ਦੇ ਸਾਗਰ, ਆਪਣੇ ਸੇਵਕ ਉੱਤੇ ਸੰਕਟ ਦੇਖ ਕੇ ਤੁਸੀਂ ਤਰਸ ਖਾ ਕੇ ਤੁਰੰਤ ਦੌੜੇ ਆਉਂਦੇ ਹੋ; ਜਦੋਂ ਭਗਤਣੀ ਇੰਦ੍ਰਾਵਤੀ ਨੇ ਪੁਕਾਰ ਕੀਤੀ ਤਾਂ ਤੁਸੀਂ ਉੱਥੇ ਜਾ ਕੇ ਉਨ੍ਹਾਂ ਦੀ ਪੀੜ ਮਿਟਾਈ।",
+                "en": "Seeing Your devotee in peril, O Ocean of Mercy, You rush swiftly in compassion; when devoted Indramati called out, You appeared and relieved her anguish."
+              }
+            },
+            {
+              "hi": ["बांधत सेतु सहाय कियो प्रभु, रामहु केर उपाय बतायो।", "कौन सो संकट मोय गरीब को, जो तुम सो नहि जात छुड़ायो।।"],
+              "pb": ["ਬਾਂਧਤ ਸੇਤੁ ਸਹਾਯ ਕਿਯੋ ਪ੍ਰਭੁ, ਰਾਮਹੁ ਕੇਰ ਉਪਾਯ ਬਤਾਯੋ।", "ਕੌਨ ਸੋ ਸੰਕਟ ਮੋਯ ਗਰੀਬ ਕੋ, ਜੋ ਤੁਮ ਸੋ ਨਹਿ ਜਾਤ ਛੁੜਾਯੋ।।"],
+              "en": ["Baandhat setu sahaay kiyo prabhu, Raamahu ker upaay bataayo |", "Kaun so sankat moy gareeb ko, jo tum so nahi jaat chhuraayo ||"],
+              "bhavarth": {
+                "hi": "हे प्रभु, समुद्र पर सेतु बाँधते समय आपने सहायता की और श्री रामचंद्र जी को सत्य-रेखा का उपाय बताया; भला मुझ दीन-हीन का ऐसा कौन-सा संकट है जो आपसे दूर न हो सके?",
+                "pb": "ਹੇ ਪ੍ਰਭੂ, ਸਮੁੰਦਰ ਉੱਤੇ ਪੁਲ ਬੰਨ੍ਹਣ ਵੇਲੇ ਤੁਸੀਂ ਸਹਾਇਤਾ ਕੀਤੀ ਅਤੇ ਸੱਚ ਦੀ ਰੇਖਾ ਦਾ ਉਪਾਅ ਦੱਸਿਆ; ਭਲਾ मुझ ਗਰੀਬ ਦਾ ਐਸਾ ਕਿਹੜਾ ਸੰਕਟ ਹੈ ਜੋ ਤੁਹਾਥੋਂ ਦੂਰ ਨਾ ਹੋ ਸਕੇ?",
+                "en": "You aided in bridging the ocean by revealing the secret of Truth; what trial of a humble seeker like me could ever be beyond Your power to relieve?"
+              }
+            },
+                        {
+              "hi": ["जाय पुरी पुरुषोत्तम के प्रभु, देकर दण्ड समुद्र हटायो।", "विप्रन को अभिमान महा प्रभु, तोरन को बहु रूप दिखायो।।"],
+              "pb": ["ਜਾਯ ਪੁਰੀ ਪੁਰੁਸ਼ੋੱਤਮ ਕੇ ਪ੍ਰਭੁ, ਦੇਕਰ ਦਣ੍ਡ ਸਮੁਦ੍ਰ ਹਟਾਯੋ।", "ਵਿਪ੍ਰਨ ਕੋ ਅਭਿਮਾਨ ਮਹਾ ਪ੍ਰਭੁ, ਤੋਰਨ ਕੋ ਬਹੁ ਰੂਪ ਦਿਖਾਯੋ।।"],
+              "en": ["Jaay Puree Purushottam ke prabhu, dekar dand samudra hataayo |", "Vipran ko abhimaan mahaa prabhu, toran ko bahu roop dikhaayo ||"],
+              "bhavarth": {
+                "hi": "हे प्रभु, जगन्नाथ पुरी में पधारकर आपने समुद्र की उठती लहरों को दंड देकर पीछे हटाया और कर्मकांडी पंडितों के भारी अभिमान को तोड़ने के लिए अनेक रूपों में प्रकट होकर चमत्कार दिखाया।",
+                "pb": "ਹੇ ਪ੍ਰਭੂ, ਜਗਨਨਾਥ ਪੁਰੀ ਜਾ ਕੇ ਤੁਸੀਂ ਸਮੁੰਦਰ ਨੂੰ ਪਿੱਛੇ ਹਟਾਇਆ ਅਤੇ ਪੰਡਿਤਾਂ ਦਾ ਹੰਕਾਰ ਤੋੜਨ ਲਈ ਅਨੇਕ ਰੂਪਾਂ ਵਿੱਚ ਪ੍ਰਗਟ ਹੋ ਕੇ ਕੌਤਕ ਦਿਖਾਇਆ।",
+                "en": "Journeying to Puri, O Lord, You commanded the surging sea to recede and manifested in manifold forms to humble ritualistic pride."
+              }
+            },
+            {
+              "hi": ["वे भये दीन पड़े चरणों तब, सबही जाति सो एक मिलायो।", "दास जहाँ जहाँ जो कछु टेरत, ता कहाँ होहु तुम बेगि सहायो।।"],
+              "pb": ["ਵੇ ਭਯੇ ਦੀਨ ਪੜੇ ਚਰਣੋਂ ਤਬ, ਸਬਹੀ ਜਾਤਿ ਸੋ ਏਕ ਮਿਲਾਯੋ।", "ਦਾਸ ਜਹਾਂ ਜਹਾਂ ਜੋ ਕਛੁ ਟੇਰਤ, ਤਾ ਕਹਾਂ ਹੋਹੁ ਤੁਮ ਬੇਗਿ ਸਹਾਯੋ।।"],
+              "en": ["Ve bhaye deen pare charanon tab, sabahee jaati so ek milaayo |", "Daas jahaan jahaan jo kachhu terat, taa kahaan hohu tum begi sahaayo ||"],
+              "bhavarth": {
+                "hi": "तब वे सब विनम्र होकर आपके श्रीचरणों में गिर पड़े और आपने ऊँच-नीच के भेद मिटाकर सभी जातियों को एक प्रेम-सूत्र में मिला दिया; जहाँ-जहाँ आपका सेवक पुकारता है, वहाँ आप शीघ्र सहायक होते हैं।",
+                "pb": "ਤਦੋਂ ਉਹ ਨਿਮਰ ਹੋ ਕੇ ਚਰਨਾਂ ਵਿੱਚ ਡਿੱਗ ਪਏ ਅਤੇ ਤੁਸੀਂ ਸਾਰੀਆਂ ਜਾਤਾਂ ਨੂੰ ਇੱਕ ਪ੍ਰੇਮ ਵਿੱਚ ਮਿਲਾ ਦਿੱਤਾ; ਜਿੱਥੇ ਵੀ ਸੇਵਕ ਪੁਕਾਰਦਾ ਹੈ, ਤੁਸੀਂ ਛੇਤੀ ਸਹਾਈ ਹੁੰਦੇ ਹੋ।",
+                "en": "Humbled, they fell at Your feet as You united all humanity in one fellowship; wherever a devotee calls out, You swiftly appear as their savior."
+              }
+            },
+            {
+              "hi": ["मो कहं काहे बिसारत समरथ, दीन दयाल कबीर उदारा।", "आनंद रूप अचिन्त गोसांई, सो मोह माया सब सो प्रभु पारा।।"],
+              "pb": ["ਮੋ ਕਹੰ ਕਾਹੇ ਬਿਸਾਰਤ ਸਮਰਥ, ਦੀਨ ਦਯਾਲ ਕਬੀਰ ਉਦਾਰਾ।", "ਆਨੰਦ ਰੂਪ ਅਚਿੰਤ ਗੋਸਾਂਈ, ਸੋ ਮੋਹ ਮਾਯਾ ਸਬ ਸੋ ਪ੍ਰਭੁ ਪਾਰਾ।।"],
+              "en": ["Mo kahan kaahe bisaarat samarath, deen dayaal Kabir udaaraa |", "Aanand roop achint Gosaanee, so moh maayaa sab so prabhu paaraa ||"],
+              "bhavarth": {
+                "hi": "हे सर्वसमर्थ, दीनदयाल और परम उदार सतगुरु कबीर साहेब, फिर आप मुझे क्यों भुला रहे हैं? आप तो आनंद स्वरूप, अचिंत्य स्वामी तथा मोह और माया से सर्वथा परे हैं।",
+                "pb": "ਹੇ ਸਰਬ-ਸਮਰੱਥ, ਦੀਨਦਇਆਲ ਅਤੇ ਉਦਾਰ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ, ਫਿਰ ਤੁਸੀਂ ਮੈਨੂੰ ਕਿਉਂ ਵਿਸਾਰ ਰਹੇ ਹੋ? ਤੁਸੀਂ ਤਾਂ ਆਨੰਦ ਸਰੂਪ ਅਤੇ ਮੋਹ-ਮਾਇਆ ਤੋਂ ਪਰੇ ਹੋ।",
+                "en": "O all-capable, compassionate, and generous Satguru Kabir, why then forget me? You are pure bliss, beyond thought, and untouched by delusion or illusion."
+              }
+            },
+            {
+              "hi": ["साक्षी स्वरूप अनुपम शोभित, पारख रूप आकार तुम्हारा।", "हों अति दीन अधीन दुखी बहु, मेट्हु मोर अघोर अंधेरा।।"],
+              "pb": ["ਸਾਕ੍ਸ਼ੀ ਸ੍ਵਰੂਪ ਅਨੁਪਮ ਸ਼ੋਭਿਤ, ਪਾਰਖ ਰੂਪ ਆਕਾਰ ਤੁਮ੍ਹਾਰਾ।", "ਹੋਂ ਅਤਿ ਦੀਨ ਅਧੀਨ ਦੁਖੀ ਬਹੁ, ਮੇਟ੍ਹੁ ਮੋਰ ਅਘੋਰ ਅੰਧੇਰਾ।।"],
+              "en": ["Saakshee svaroop anupam shobhit, paarakh roop aakaar tumhaaraa |", "Hon ati deen adheen dukhee bahu, methu mor aghor andheraa ||"],
+              "bhavarth": {
+                "hi": "आपका स्वरूप अनुपम साक्षी और सत्य-असत्य की पारख कराने वाला है; मैं अत्यंत दीन-हीन, अधीन और दुखी हूँ—कृपया मेरे भीतर का घोर अज्ञान-अंधकार मिटा दीजिए।",
+                "pb": "ਆਪ ਜੀ ਦਾ ਸਰੂਪ ਅਨੂਪਮ ਸਾਖੀ ਅਤੇ ਪਾਰਖ ਰੂਪ ਹੈ; ਮੈਂ ਬਹੁਤ ਨਿਮਾਣਾ ਅਤੇ ਦੁਖੀ ਹਾਂ—ਕਿਰਪਾ ਕਰਕੇ ਮੇਰੇ ਅੰਦਰਲਾ ਘੋਰ ਹਨੇਰਾ ਮਿਟਾ ਦਿਓ।",
+                "en": "Your radiant form is the supreme witness and embodiment of true discernment; utterly humble and distressed, I pray—dispel my deep inner darkness."
+              }
+            },
+                        {
+              "hi": ["यह वर मांगहु देहू दया करि, अन्तर्यामी सु ज्ञान प्रकाशा।", "बोध स्वरूप सदा निर्णय गुरु, सो मम में तुम होहु उजासा।।"],
+              "pb": ["ਯਹ ਵਰ ਮਾਂਗਹੁ ਦੇਹੂ ਦਯਾ ਕਰਿ, ਅੰਤਰ੍ਯਾਮੀ ਸੁ ਗ੍ਯਾਨ ਪ੍ਰਕਾਸ਼ਾ।", "ਬੋਧ ਸ੍ਵਰੂਪ ਸਦਾ ਨਿਰਣਯ ਗੁਰੂ, ਸੋ ਮਮ ਮੇਂ ਤੁਮ ਹੋਹੁ ਉਜਾਸਾ।।"],
+              "en": ["Yah var maangahu dehoo dayaa kari, antaryaamee su gyaan parkaashaa |", "Bodh svaroop sadaa nirnay Guru, so mam mein tum hohu ujaasaa ||"],
+              "bhavarth": {
+                "hi": "हे अंतर्यामी साहेब, मैं आपसे यही वरदान माँगता हूँ कि दया करके मुझे आत्म-ज्ञान का प्रकाश दीजिए; हे बोध स्वरूप और निश्चयात्मक ज्ञान के दाता सतगुरु, मेरे हृदय में सदा प्रकाशित रहिए।",
+                "pb": "ਹੇ ਅੰਤਰਜਾਮੀ ਸਾਹੇਬ, ਮੈਂ ਇਹੀ ਵਰ ਮੰਗਦਾ ਹਾਂ ਕਿ ਦਇਆ ਕਰਕੇ ਮੈਨੂੰ ਗਿਆਨ ਦਾ ਪ੍ਰਕਾਸ਼ ਦਿਓ; ਹੇ ਬੋਧ ਸਰੂਪ ਸਤਗੁਰੂ, ਮੇਰੇ ਹਿਰਦੇ ਵਿੱਚ ਸਦਾ ਉਜਾਲਾ ਕਰੋ।",
+                "en": "This sole boon I ask of You, O Inner Knower: mercifully grant me the light of wisdom; O Guru of pure realization, shine forever within my heart."
+              }
+            },
+            {
+              "hi": ["वेद पुराण कुराण जो गावहिं पार न पावहिं होहिं उदासा।", "जा पर मौज करो तुम साहेब, सो पुनि हंस मिले तुम पासा।।"],
+              "pb": ["ਵੇਦ ਪੁਰਾਣ ਕੁਰਾਣ ਜੋ ਗਾਵਹਿਂ ਪਾਰ ਨ ਪਾਵਹਿਂ ਹੋਹਿਂ ਉਦਾਸਾ।", "ਜਾ ਪਰ ਮੌਜ ਕਰੋ ਤੁਮ ਸਾਹੇਬ, ਸੋ ਪੁਨਿ ਹੰਸ ਮਿਲੇ ਤੁਮ ਪਾਸਾ।।"],
+              "en": ["Ved Puraan Kuraan jo gaavahin paar na paavahin hohin udaasaa |", "Jaa par mauj karo tum Saheb, so puni hans mile tum paasaa ||"],
+              "bhavarth": {
+                "hi": "जो केवल वेद, पुराण और कुरान का शाब्दिक पाठ करते हैं वे पार नहीं पा सकते और अंत में उदास रहते हैं; हे साहेब, जिस जीव पर आपकी कृपा-मौज होती है वही हंस-आत्मा आपके चरणों में मिल पाती है।",
+                "pb": "ਜੋ ਕੇਵਲ ਗ੍ਰੰਥਾਂ ਦਾ ਜ਼ੁਬਾਨੀ ਪਾਠ ਕਰਦੇ ਹਨ ਉਹ ਪਾਰ ਨਹੀਂ ਪਾ ਸਕਦੇ; ਹੇ ਸਾਹੇਬ, ਜਿਸ ਉੱਤੇ ਤੁਹਾਡੀ ਮਿਹਰ-ਮੌਜ ਹੁੰਦੀ ਹੈ ਉਹੀ ਹੰਸ-ਆਤਮਾ ਤੁਹਾਨੂੰ ਮਿਲਦੀ ਹੈ।",
+                "en": "Those who merely recite scriptures without inner realization remain unfulfilled; O Saheb, only the pure soul blessed by Your sovereign grace attains union with You."
+              }
+            },
+            {
+              "hi": ["ये गुरु अष्टक पाठ करे नर, आप सुने और ध्यान धरेंगे।", "होय श्रद्धा अति प्रेमहु पावत, मारग चाल सुचाल चलेंगे।।"],
+              "pb": ["ਯੇ ਗੁਰੂ ਅਸ਼੍ਟਕ ਪਾਠ ਕਰੇ ਨਰ, ਆਪ ਸੁਨੇ ਔਰ ਧ੍ਯਾਨ ਧਰੇਂਗੇ।", "ਹੋਯ ਸ਼੍ਰੱਧਾ ਅਤਿ ਪ੍ਰੇਮਹੁ ਪਾਵਤ, ਮਾਰਗ ਚਾਲ ਸੁਚਾਲ ਚਲੇਂਗੇ।।"],
+              "en": ["Ye Guru Ashtak paath kare nar, aap sune aur dhyaan dharenge |", "Hoy shraddhaa ati premahu paavat, maarag chaal suchaal chalenge ||"],
+              "bhavarth": {
+                "hi": "जो भी साधक इस गुरु-अष्टक का पाठ करता है, एकाग्र होकर सुनता है और ध्यान धारण करता है—उसके हृदय में गहरी श्रद्धा और प्रेम जागृत होता है तथा वह सत्यमार्ग के सदाचार पर चलता है।",
+                "pb": "ਜੋ ਵੀ ਮਨੁੱਖ ਇਸ ਗੁਰੂ-ਅਸ਼ਟਕ ਦਾ ਪਾਠ ਕਰਦਾ ਹੈ, ਸੁਣਦਾ ਹੈ ਅਤੇ ਧਿਆਨ ਧਰਦਾ ਹੈ—ਉਸ ਦੇ ਅੰਦਰ ਸ਼ਰਧਾ ਤੇ ਪ੍ਰੇਮ ਜਾਗਦਾ ਹੈ ਅਤੇ ਉਹ ਸੱਚ ਦੇ ਮਾਰਗ ਉੱਤੇ ਚੱਲਦਾ ਹੈ।",
+                "en": "Whoever recites, listens to, and meditates upon this Guru Ashtak awakens deep faith and devotion, walking steadfastly along the noble path of truth."
+              }
+            },
+            {
+              "hi": ["ते नर पावहिं मुक्ति पदारथ, पाखण्ड रूप विकार तजेंगे।", "होहि सुखी लहि आनन्द को पद, सो भव सागर पार लगेंगे।।"],
+              "pb": ["ਤੇ ਨਰ ਪਾਵਹਿਂ ਮੁਕ੍ਤਿ ਪਦਾਰਥ, ਪਾਖਣ੍ਡ ਰੂਪ ਵਿਕਾਰ ਤਜੇਂਗੇ।", "ਹੋਹਿ ਸੁਖੀ ਲਹਿ ਆਨੰਦ ਕੋ ਪਦ, ਸੋ ਭਵ ਸਾਗਰ ਪਾਰ ਲਗੇਂਗੇ।।"],
+              "en": ["Te nar paavahin mukti padaarath, paakhand roop vikaar tajenge |", "Hohi sukhee lahi aanand ko pad, so bhav saagar paar lagenge ||"],
+              "bhavarth": {
+                "hi": "वे साधक पाखंड और विषय-विकारों का त्याग करके परम मुक्ति-पदार्थ प्राप्त करते हैं तथा अखंड आनंद के पद को पाकर इस भवसागर से पार उतर जाते हैं।",
+                "pb": "ਉਹ ਸਾਧਕ ਪਾਖੰਡ ਅਤੇ ਵਿਕਾਰ ਤਿਆਗ ਕੇ ਮੁਕਤੀ ਪਦਾਰਥ ਪਾਉਂਦੇ ਹਨ ਅਤੇ ਅਖੰਡ ਆਨੰਦ ਪ੍ਰਾਪਤ ਕਰਕੇ ਭਵਸਾਗਰ ਤੋਂ ਪਾਰ ਲੱਗ ਜਾਂਦੇ ਹਨ।",
+                "en": "Forsaking hypocrisy and inner impurities, such seekers attain the treasure of liberation and, realizing eternal bliss, cross safely beyond the ocean of existence."
+              }
+            }
+          ]
+        }
+
+        
+
+
+            
+
+
+            
+
+
+            
+        
+
+            
+
+        
+
+            
+
+            
+
+        
+
+            
+
+            
+
+            
         
 
             
