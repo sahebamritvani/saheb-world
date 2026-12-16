@@ -2656,6 +2656,359 @@
             }
           ]
                 },
+                {
+          "id": "chalisa-1",
+          "order": 46,
+          "groupTitle": {
+            "hi": "सतगुरु कबीर साहेब चालीसा",
+            "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਚਾਲੀਸਾ",
+            "en": "Satguru Kabir Saheb Chalisa"
+          },
+          "title": {
+            "hi": "वंदना",
+            "pb": "ਵੰਦਨਾ",
+            "en": "Vandana"
+          },
+          "stanzas": [
+            {
+              "hi": ["।।सत्यनाम।। सत्यनाम साहेब, सत्यसुकृत साहेब,", "आदि अदली साहेब, अजर अचिन्त साहेब,"],
+              "pb": ["।।ਸਤਯਨਾਮ।। ਸਤਯਨਾਮ ਸਾਹੇਬ, ਸਤ੍ਯਸੁਕ੍ਰਿਤ ਸਾਹੇਬ,", "ਆਦਿ ਅਦਲੀ ਸਾਹੇਬ, ਅਜਰ ਅਚਿੰਤ ਸਾਹੇਬ,"],
+              "en": ["|| Satyanaam || Satyanaam Saheb, Satyasukrit Saheb,", "Aadi Adli Saheb, Ajar Achint Saheb,"],
+              "bhavarth": {
+                "hi": "सतगुरु कबीर साहेब चालीसा के आरंभ में 'सत्यनाम' का उद्घोष करते हुए परम तत्व सत्यनाम साहेब तथा सतयुग व त्रेता युग के आदि स्वरूपों—सत्यसुकृत, आदि अदली और अजर अचिन्त साहेब—को वंदना समर्पित है।",
+                "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਚਾਲੀਸਾ ਦੇ ਆਰੰਭ ਵਿੱਚ 'ਸਤਯਨਾਮ' ਦਾ ਉਚਾਰਨ ਕਰਦੇ ਹੋਏ ਪਰਮ ਤੱਤ ਸਤਯਨਾਮ ਸਾਹੇਬ ਅਤੇ ਸਤਯੁਗ ਤੇ ਤ੍ਰੇਤਾ ਯੁੱਗ ਦੇ ਆਦਿ ਸਰੂਪਾਂ—ਸਤ੍ਯਸੁਕ੍ਰਿਤ, ਆਦਿ ਅਦਲੀ ਅਤੇ ਅਜਰ ਅਚਿੰਤ ਸਾਹੇਬ—ਨੂੰ ਬੰਦਗੀ ਹੈ।",
+                "en": "At the commencement of Satguru Kabir Saheb Chalisa, proclaiming 'Satyanaam,' humble salutations are offered to Supreme Satyanaam Saheb and the primal manifestations—Satyasukrit, Aadi Adli, and Ajar Achint Saheb."
+              }
+            },
+            {
+              "hi": ["पुरुष मुनिन्द्र साहेब, करुणामय साहेब,", "कबीर साहेब, सुरतियोग संतायन साहेब,"],
+              "pb": ["ਪੁਰੁਸ਼ ਮੁਨਿੰਦ੍ਰ ਸਾਹੇਬ, ਕਰੁਣਾਮਯ ਸਾਹੇਬ,", "ਕਬੀਰ ਸਾਹੇਬ, ਸੁਰਤਿਯੋਗ ਸੰਤਾਯਨ ਸਾਹੇਬ,"],
+              "en": ["Purush Munindra Saheb, Karunamay Saheb,", "Kabir Saheb, Suratiyog Santayan Saheb,"],
+              "bhavarth": {
+                "hi": "द्वापर और कलियुग के अवतारी स्वरूपों—पुरुष मुनिन्द्र साहेब, करुणामय साहेब, बंदीछोड़ सतगुरु कबीर साहेब तथा सुरतियोग संतायन साहेब—के चरणों में साष्टांग प्रणाम है।",
+                "pb": "ਦੁਆਪਰ ਅਤੇ ਕਲਯੁਗ ਦੇ ਸਰੂਪਾਂ—ਪੁਰੁਸ਼ ਮੁਨਿੰਦ੍ਰ ਸਾਹੇਬ, ਕਰੁਣਾਮਯ ਸਾਹੇਬ, ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਤੇ ਸੁਰਤਿਯੋਗ ਸੰਤਾਯਨ ਸਾਹੇਬ—ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਪ੍ਰਣਾਮ ਹੈ।",
+                "en": "Reverent salutations are offered to Purush Munindra Saheb, Karunamay Saheb, Satguru Kabir Saheb, and Suratiyog Santayan Saheb."
+              }
+            },
+            {
+              "hi": ["धनी धर्मदास साहेब, वचन वंश चूरामणि नाम साहेब,", "पंथ श्री हुजूर सुदर्शन नाम साहेब, पंथ श्री हुजूर कुलपति नाम साहेब,"],
+              "pb": ["ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ, ਵਚਨ ਵੰਸ਼ ਚੂਰਾਮਣਿ ਨਾਮ ਸਾਹੇਬ,", "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਸੁਦਰਸ਼ਨ ਨਾਮ ਸਾਹੇਬ, ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਕੁਲਪਤੀ ਨਾਮ ਸਾਹੇਬ,"],
+              "en": ["Dhani Dharmadas Saheb, Vachan Vansh Churamani Naam Saheb,", "Panth Shri Huzoor Sudarshan Naam Saheb, Panth Shri Huzoor Kulpati Naam Saheb,"],
+              "bhavarth": {
+                "hi": "परम अनुरागी धनी धर्मदास साहेब तथा वचन वंश परंपरा के प्रथम आचार्य चूरामणि नाम साहेब, सुदर्शन नाम साहेब और कुलपति नाम साहेब को पायलगी बंदगी अर्पित है।",
+                "pb": "ਪਰਮ ਅਨੁਰਾਗੀ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਅਤੇ ਵਚਨ ਵੰਸ਼ ਪਰੰਪਰਾ ਦੇ ਪਹਿਲੇ ਆਚਾਰਯ ਚੂਰਾਮਣਿ ਨਾਮ ਸਾਹੇਬ, ਸੁਦਰਸ਼ਨ ਨਾਮ ਸਾਹੇਬ ਅਤੇ ਕੁਲਪਤੀ ਨਾਮ ਸਾਹੇਬ ਨੂੰ ਬੰਦਗੀ ਅਰਪਣ ਹੈ।",
+                "en": "Devout homage is offered to Dhani Dharmadas Saheb and the founding Vansh Masters—Churamani Naam, Sudarshan Naam, and Kulpati Naam Saheb."
+              }
+            },
+                        {
+              "hi": ["पंथ श्री हुजूर प्रमोध गुरु बालापीर नाम साहेब, पंथ श्री हुजूर केवल नाम साहेब,", "पंथ श्री हुजूर अमोल नाम साहेब, पंथ श्री हुजूर सुरत सनेही नाम साहेब,"],
+              "pb": ["ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਪ੍ਰਮੋਧ ਗੁਰੂ ਬਾਲਾਪੀਰ ਨਾਮ ਸਾਹੇਬ, ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਕੇਵਲ ਨਾਮ ਸਾਹੇਬ,", "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਅਮੋਲ ਨਾਮ ਸਾਹੇਬ, ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਸੁਰਤ ਸਨੇਹੀ ਨਾਮ ਸਾਹੇਬ,"],
+              "en": ["Panth Shri Huzoor Pramodh Guru Balapir Naam Saheb, Panth Shri Huzoor Kewal Naam Saheb,", "Panth Shri Huzoor Amol Naam Saheb, Panth Shri Huzoor Surat Sanehi Naam Saheb,"],
+              "bhavarth": {
+                "hi": "वचन वंश की पावन गद्दी पर विराजमान प्रमोध गुरु बालापीर नाम साहेब, केवल नाम साहेब, अमोल नाम साहेब और सुरत सनेही नाम साहेब के चरणों में कोटि-कोटि बंदगी है।",
+                "pb": "ਵਚਨ ਵੰਸ਼ ਦੀ ਪਾਵਨ ਗੱਦੀ ਉੱਤੇ ਬਿਰਾਜਮਾਨ ਪ੍ਰਮੋਧ ਗੁਰੂ ਬਾਲਾਪੀਰ ਨਾਮ ਸਾਹੇਬ, ਕੇਵਲ ਨਾਮ ਸਾਹੇਬ, ਅਮੋਲ ਨਾਮ ਸਾਹੇਬ ਅਤੇ ਸੁਰਤ ਸਨੇਹੀ ਨਾਮ ਸਾਹੇਬ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਬੰਦਗੀ ਹੈ।",
+                "en": "Reverent prostrations are offered to Vansh Masters Pramodh Guru Balapir Naam, Kewal Naam, Amol Naam, and Surat Sanehi Naam Saheb."
+              }
+            },
+            {
+              "hi": ["पंथ श्री हुजूर हक्क नाम साहेब, पंथ श्री हुजूर पाक नाम साहेब,", "पंथ श्री हुजूर प्रगट नाम साहेब, पंथ श्री हुजूर धीरज नाम साहेब,"],
+              "pb": ["ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਹੱਕ ਨਾਮ ਸਾਹੇਬ, ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਪਾਕ ਨਾਮ ਸਾਹੇਬ,", "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਪ੍ਰਗਟ ਨਾਮ ਸਾਹੇਬ, ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਧੀਰਜ ਨਾਮ ਸਾਹੇਬ,"],
+              "en": ["Panth Shri Huzoor Hakk Naam Saheb, Panth Shri Huzoor Pak Naam Saheb,", "Panth Shri Huzoor Pragat Naam Saheb, Panth Shri Huzoor Dheeraj Naam Saheb,"],
+              "bhavarth": {
+                "hi": "सत्यमार्ग के प्रकाशक पंथ श्री हुजूर हक्क नाम साहेब, पाक नाम साहेब, प्रगट नाम साहेब और धीरज नाम साहेब के श्रीचरणों में विनम्र वंदना समर्पित है।",
+                "pb": "ਸੱਚ ਦੇ ਮਾਰਗ ਦੇ ਪ੍ਰਕਾਸ਼ਕ ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਹੱਕ ਨਾਮ ਸਾਹੇਬ, ਪਾਕ ਨਾਮ ਸਾਹੇਬ, ਪ੍ਰਗਟ ਨਾਮ ਸਾਹੇਬ ਅਤੇ ਧੀਰਜ ਨਾਮ ਸਾਹੇਬ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਬੰਦਗੀ ਹੈ।",
+                "en": "Humble homage is offered at the feet of Panth Shri Huzoor Hakk Naam, Pak Naam, Pragat Naam, and Dheeraj Naam Saheb."
+              }
+            },
+            {
+              "hi": ["पंथ श्री हुजूर उग्रनाम साहेब, पंथ श्री हुजूर दया नाम साहेब, पंथ श्री हुजूर गृन्धमुनि मुनि नाम साहेब,", "पंथ श्री हुजूर प्रकाशमुनि नाम साहेब, पंथ श्री हुजूर उदितमुनि नाम साहेब, चार गुरु वंश ब्यालीस के चरण कमलों में सतगुरु कबीर साहेब चालीसा पाठ की पायलगि बंदगी। ।।साहेब बंदगी साहेब।।"],
+              "pb": ["ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਉਗ੍ਰਨਾਮ ਸਾਹੇਬ, ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਦਇਆ ਨਾਮ ਸਾਹੇਬ, ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਗ੍ਰਿੰਧਮੁਨਿ ਮੁਨਿ ਨਾਮ ਸਾਹੇਬ,", "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਪ੍ਰਕਾਸ਼ਮੁਨਿ ਨਾਮ ਸਾਹੇਬ, ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਉਦਿਤਮੁਨਿ ਨਾਮ ਸਾਹੇਬ, ਚਾਰ ਗੁਰੂ ਵੰਸ਼ ਬ੍ਯਾਲੀਸ ਕੇ ਚਰਣ ਕਮਲੋਂ ਮੇਂ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਚਾਲੀਸਾ ਪਾਠ ਕੀ ਪਾਯਲਗਿ ਬੰਦਗੀ। ।।ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।।"],
+              "en": ["Panth Shri Huzoor Ugranaam Saheb, Panth Shri Huzoor Daya Naam Saheb, Panth Shri Huzoor Grindhmuni Muni Naam Saheb,", "Panth Shri Huzoor Prakashmuni Naam Saheb, Panth Shri Huzoor Uditmuni Naam Saheb, Chaar guru vansh byaalees ke charan kamalon mein Satguru Kabir Saheb Chalisa paath kee paayalagi bandagee | || Saheb Bandagee Saheb ||"],
+              "bhavarth": {
+                "hi": "उग्रनाम साहेब, दया नाम साहेब, गृन्धमुनि मुनि नाम साहेब, प्रकाशमुनि नाम साहेब और उदितमुनि नाम साहेब सहित चारों गुरुओं व संपूर्ण बयालीस वंश परंपरा के चरण-कमलों में सतगुरु कबीर साहेब चालीसा पाठ की पायलगी बंदगी अर्पित है—साहेब बंदगी साहेब।",
+                "pb": "ਉਗ੍ਰਨਾਮ ਸਾਹੇਬ, ਦਇਆ ਨਾਮ ਸਾਹੇਬ, ਗ੍ਰਿੰਧਮੁਨਿ ਮੁਨਿ ਨਾਮ ਸਾਹੇਬ, ਪ੍ਰਕਾਸ਼ਮੁਨਿ ਨਾਮ ਸਾਹੇਬ ਅਤੇ ਉਦਿਤਮੁਨਿ ਨਾਮ ਸਾਹੇਬ ਸਮੇਤ ਸਮੂਹ ਬਿਆਲੀ ਵੰਸ਼ ਪਰੰਪਰਾ ਦੇ ਚਰਨ-ਕਮਲਾਂ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਚਾਲੀਸਾ ਪਾਠ ਦੀ ਪਾਯਲਗੀ ਬੰਦਗੀ ਅਰਪਣ ਹੈ—ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।",
+                "en": "Together with Ugranaam, Daya Naam, Grindhmuni Muni, Prakashmuni, and Uditmuni Naam Saheb, heartfelt Payalagi Bandagi of Satguru Kabir Saheb Chalisa is offered to all four Guru lineages and Vansh Bayalis—Saheb Bandagi Saheb."
+              }
+            }
+          ]
+                },
+                {
+          "id": "chalisa-2",
+          "order": 47,
+          "groupTitle": {
+            "hi": "सतगुरु कबीर साहेब चालीसा",
+            "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਚਾਲੀਸਾ",
+            "en": "Satguru Kabir Saheb Chalisa"
+          },
+          "title": {
+            "hi": "श्री कबीर चालीसा (मंगलाचरण एवं चौपाई १–२०)",
+            "pb": "ਸ਼੍ਰੀ ਕਬੀਰ ਚਾਲੀਸਾ (ਮੰਗਲਾਚਰਣ ਅਤੇ ਚੌਪਾਈ ੧–੨੦)",
+            "en": "Shri Kabir Chalisa (Part 1: Verses 1–20)"
+          },
+          "stanzas": [
+            {
+              "hi": ["।। सत्यनाम।। सतगुरु कबीर साहेब चालीसा प्रारंभ: मंगलाचरण : सद्‌गुरु पद बन्दन करू, बंदौ गुरु धर्मदास। उग्र आचार्य को बन्दन, सत्य दया विश्वास।।", "गुरु के चरण बन्दन किये, मंगल सब विधि काज। गुरु चालीसा वर्णहु, राखो सद्‌गुरु लाजा ।। सद्‌गुरु भ्यो नमः, श्री कबीर धर्मदासाय नमः, अथ श्री कबीर चालीसा।"],
+              "pb": ["।। ਸਤਯਨਾਮ।। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਚਾਲੀਸਾ ਪ੍ਰਾਰੰਭ: ਮੰਗਲਾਚਰਣ : ਸਦਗੁਰੂ ਪਦ ਬੰਦਨ ਕਰੂ, ਬੰਦੌ ਗੁਰੂ ਧਰਮਦਾਸ। ਉਗ੍ਰ ਆਚਾਰਯ ਕੋ ਬੰਦਨ, ਸਤ੍ਯ ਦਯਾ ਵਿਸ਼੍ਵਾਸ।।", "ਗੁਰੂ ਕੇ ਚਰਣ ਬੰਦਨ ਕਿਯੇ, ਮੰਗਲ ਸਬ ਵਿਧਿ ਕਾਜ। ਗੁਰੂ ਚਾਲੀਸਾ ਵਰਣਹੁ, ਰਾਖੋ ਸਦਗੁਰੂ ਲਾਜਾ ।। ਸਦਗੁਰੂ ਭ੍ਯੋ ਨਮਃ, ਸ਼੍ਰੀ ਕਬੀਰ ਧਰਮਦਾਸਾਯ ਨਮਃ, ਅਥ ਸ਼੍ਰੀ ਕਬੀਰ ਚਾਲੀਸਾ।"],
+              "en": ["|| Satyanaam || Satguru Kabir Saheb Chalisa Praarambh: Mangalaacharan: Sadguru pad bandan karoo, bandau Guru Dharmadas | Ugra Aachaarya ko bandan, satya dayaa vishvaas ||", "Guru ke charan bandan kiye, mangal sab vidhi kaaj | Guru Chaaleesaa varnahu, raakho Sadguru laajaa || Sadguru bhyo namah, Shri Kabir Dharmadaasaay namah, Ath Shri Kabir Chaaleesaa |"],
+              "bhavarth": {
+                "hi": "मैं सतगुरु कबीर साहेब, धनी धर्मदास साहेब और उग्रनाम साहेब के श्रीचरणों में सत्य, दया व विश्वास सहित वंदना करता हूँ, जिससे सब कार्य मंगलमय हों—हे सतगुरु, इस गुरु चालीसा के वर्णन की लाज रखिए।",
+                "pb": "ਮੈਂ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ, ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਅਤੇ ਉਗ੍ਰਨਾਮ ਸਾਹੇਬ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਸੱਚ, ਦਇਆ ਤੇ ਵਿਸ਼ਵਾਸ ਸਹਿਤ ਬੰਦਗੀ ਕਰਦਾ ਹਾਂ—ਹੇ ਸਤਗੁਰੂ, ਇਸ ਚਾਲੀਸਾ ਦੀ ਲਾਜ ਰੱਖਿਓ।",
+                "en": "I bow with truth, compassion, and faith at the feet of Satguru Kabir, Guru Dharmadas, and Ugra Acharya so all endeavors become auspicious—O Satguru, uphold the grace of this Chalisa."
+              }
+            },
+            {
+              "hi": ["दोहा — प्रेम सहित जो पढेगा, निस दिन प्रेम लगाए। सत्य कबीर की कृपा से, सहज मक्ति हो जाएगा ।।", "सत्य कबीर का नाम, जग में विख्यात है। जानत सकल जहान, सतगुरु कबीर को ।।"],
+              "pb": ["ਦੋਹਾ — ਪ੍ਰੇਮ ਸਹਿਤ ਜੋ ਪਢ਼ੇਗਾ, ਨਿਸ ਦਿਨ ਪ੍ਰੇਮ ਲਗਾਏ। ਸਤ੍ਯ ਕਬੀਰ ਕੀ ਕ੍ਰਿਪਾ ਸੇ, ਸਹਜ ਮਕ੍ਤਿ ਹੋ ਜਾਏਗਾ ।।", "ਸਤ੍ਯ ਕਬੀਰ ਕਾ ਨਾਮ, ਜਗ ਮੇਂ ਵਿਖ੍ਯਾਤ ਹੈ। ਜਾਨਤ ਸਕਲ ਜਹਾਨ, ਸਤਗੁਰੂ ਕਬੀਰ ਕੋ ।।"],
+              "en": ["Dohaa — Prem sahit jo parhegaa, nis din prem lagaaee | Satya Kabir kee kripaa se, sahaj mukti ho jaaegaa ||", "Satya Kabir kaa naam, jag mein vikhyaat hai | Jaanat sakal jahaan, Satguru Kabir ko ||"],
+              "bhavarth": {
+                "hi": "जो भी साधक दिन-रात सच्चे प्रेम से इस चालीसा का पाठ करेगा, सतगुरु कबीर साहेब की कृपा से उसे सहज ही मुक्ति प्राप्त होगी—समस्त जगत में सत्य कबीर का पावन नाम विख्यात है।",
+                "pb": "ਜੋ ਵੀ ਸਾਧਕ ਦਿਨ-ਰਾਤ ਸੱਚੇ ਪ੍ਰੇਮ ਨਾਲ ਇਸ ਚਾਲੀਸਾ ਦਾ ਪਾਠ ਕਰੇਗਾ, ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਕਿਰਪਾ ਨਾਲ ਉਸ ਨੂੰ ਸਹਿਜ ਹੀ ਮੁਕਤੀ ਮਿਲੇਗੀ—ਸਾਰਾ ਜਹਾਨ ਸਤਗੁਰੂ ਕਬੀਰ ਨੂੰ ਜਾਣਦਾ ਹੈ।",
+                "en": "Whoever recites this Chalisa day and night with heartfelt love attains effortless liberation by Satya Kabir's grace—renowned across the entire world is Satguru Kabir's sacred Name."
+              }
+            },
+            {
+              "hi": ["नमो आद ब्रह्माय शब्दे सरुपं, नमो जीव जावद्वमयं विश्वरुपं । गहुशरण प्रानी जो सुख सिंधु चहुरे, कबीर कबीर कबीर कहु रे ॥ 1।।", "का रुप करताय निरताय देखो, वा रूप बिस्तार नहिं आन पेखो । रा रुपरमताहि सबमांहि रहुरे, कबीर कबीर कबीर कहु रे ।। 2।।"],
+              "pb": ["ਨਮੋ ਆਦ ਬ੍ਰਹ੍ਮਾਯ ਸ਼ਬ੍ਦੇ ਸਰੁਪੰ, ਨਮੋ ਜੀਵ ਜਾਵਦ੍ਵਮਯੰ ਵਿਸ਼੍ਵਰੁਪੰ । ਗਹੁਸ਼ਰਣ ਪ੍ਰਾਨੀ ਜੋ ਸੁਖ ਸਿੰਧੁ ਚਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ॥ 1।।", "ਕਾ ਰੁਪ ਕਰਤਾਯ ਨਿਰਤਾਯ ਦੇਖੋ, ਵਾ ਰੂਪ ਬਿਸ੍ਤਾਰ ਨਹਿਂ ਆਨ ਪੇਖੋ । ਰਾ ਰੁਪਰਮਤਾਹਿ ਸਬਮਾਂਹਿ ਰਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ।। 2।।"],
+              "en": ["Namo aad Brahmaay shabde sarupam, namo jeev jaavadvamayam vishvarupam | Gahusharan praanee jo sukh sindhu chahure, Kabir Kabir Kabir kahu re || 1 ||", "Kaa rup karataay nirataay dekho, vaa roop bistaar nahin aan pekho | Raa ruparamataahi sabamaanhi rahure, Kabir Kabir Kabir kahu re || 2 ||"],
+              "bhavarth": {
+                "hi": "आदि शब्द स्वरूप परब्रह्म और सर्वव्यापक कर्ता पुरुष को नमस्कार है—हे प्राणी, यदि तू अनंत सुख-सागर चाहता है तो सबमें रमने वाले अविनाशी सतगुरु की शरण लेकर 'कबीर-कबीर' का सुमिरन कर।",
+                "pb": "ਆਦਿ ਸ਼ਬਦ ਸਰੂਪ ਪਰਬ੍ਰਹਮ ਅਤੇ ਸਰਬ-ਵਿਆਪਕ ਕਰਤਾ ਪੁਰਖ ਨੂੰ ਨਮਸਕਾਰ ਹੈ—ਹੇ ਪ੍ਰਾਣੀ, ਜੇ ਤੂੰ ਸੁੱਖਾਂ ਦਾ ਸਾਗਰ ਚਾਹੁੰਦਾ ਹੈਂ ਤਾਂ 'ਕਬੀਰ-ਕਬੀਰ' ਦਾ ਸਿਮਰਨ ਕਰ।",
+                "en": "Salutations to the primal Word-embodied Supreme pervading all creation—O seeker, if you yearn for the ocean of bliss, take refuge in the all-pervading Master and chant 'Kabir, Kabir, Kabir.'"
+              }
+            },
+            {
+              "hi": ["का कृष्णरुपं सरुपं अरुपं, वा विष्णुधारी सबे देव भूपं । रा रूद्ररमताहि दमताहि गहुरे, कबीर कबीर कबीर कहु रे ॥ 3।।", "का कुलकुला जो नहीं आन कोई, वा बेलबेली अकेली न दोई । रा रारमेटो समेटो न बहुरे, कबीर कबीर कबीर कहु रे ।। 4।।"],
+              "pb": ["ਕਾ ਕ੍ਰਿਸ਼੍ਣਰੁਪੰ ਸਰੁਪੰ ਅਰੁਪੰ, ਵਾ ਵਿਸ਼੍ਣੁਧਾਰੀ ਸਬੇ ਦੇਵ ਭੂਪੰ । ਰਾ ਰੂਦ੍ਰਰਮਤਾਹਿ ਦਮਤਾਹਿ ਗਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ कबीर कहु रे ॥ 3।।", "ਕਾ ਕੁਲਕੁਲਾ ਜੋ ਨਹੀਂ ਆਨ ਕੋਈ, ਵਾ ਬੇਲਬੇਲੀ ਅਕੇਲੀ ਨ ਦੋਈ । ਰਾ ਰਾਰਮੇਟੋ ਸਮੇਟੋ ਨ ਬਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕहु ਰੇ ।। 4।।"],
+              "en": ["Kaa Krishnarupam sarupam arupam, vaa Vishnudhaaree sabe dev bhoopam | Raa Roodraramataahi damataahi gahure, Kabir Kabir Kabir kahu re || 3 ||", "Kaa kulakulaa jo naheen aan koee, vaa belabelee akelee na doee | Raa raarameto sameto na bahure, Kabir Kabir Kabir kahu re || 4 ||"],
+              "bhavarth": {
+                "hi": "सगुण और निर्गुण से परे, समस्त देवों के अधिपति और अद्वितीय एकमात्र सत्य-तत्व की शरण ग्रहण करके मन के द्वंद्व व झगड़ों को मिटाओ तथा निरंतर 'कबीर-कबीर' जपो।",
+                "pb": "ਸਗੁਣ ਤੇ ਨਿਰਗੁਣ ਤੋਂ ਪਰੇ, ਸਾਰੇ ਦੇਵਤਿਆਂ ਦੇ ਸੁਆਮੀ ਅਤੇ ਇੱਕੋ-ਇੱਕ ਅਦੁੱਤੀ ਸੱਚ-ਤੱਤ ਦੀ ਸ਼ਰਨ ਲੈ ਕੇ ਮਨ ਦੇ ਦ੍ਵੈਤ ਮਿਟਾਓ ਅਤੇ 'ਕਬੀਰ-ਕਬੀਰ' ਜਪੋ।",
+                "en": "Beyond form and formlessness, Sovereign of all powers and the one non-dual Reality—embrace His refuge, dissolve inner conflict, and chant 'Kabir, Kabir, Kabir.'"
+              }
+            },
+                        {
+              "hi": ["का काहि कैवल्य करताहि आपे, बा बीज बिस्तार हरे त्रयतापे । रा रोमरोमाहि नरताहि गहुरे, कबीर कबीर कबीर कहु रे ॥5।।", "का काल मरदं सो हरदम जपो रे, बा बीज जेठरान तप ना तपोरे । रा राह निरबाह गुरूबांह गहुरे, कबीर कबीर कबीर कहु रे ।।6।।"],
+              "pb": ["ਕਾ ਕਾਹਿ ਕੈਵਲ੍ਯ ਕਰਤਾਹਿ ਆਪੇ, ਬਾ ਬੀਜ ਬਿਸ੍ਤਾਰ ਹਰੇ ਤ੍ਰਯਤਾਪੇ । ਰਾ ਰੋਮਰੋਮਾਹਿ ਨਰਤਾਹਿ ਗਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ॥5।।", "ਕਾ ਕਾਲ ਮਰਦੰ ਸੋ ਹਰਦਮ ਜਪੋ ਰੇ, ਬਾ ਬੀਜ ਜੇਠਰਾਨ ਤਪ ਨਾ ਤਪੋਰੇ । ਰਾ ਰਾਹ ਨਿਰਬਾਹ ਗੁਰੂਬਾਂਹ ਗਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ।।6।।"],
+              "en": ["Kaa kaahi kaivalya karataahi aape, baa beej bistaar hare trayataape | Raa romaromaahi narataahi gahure, Kabir Kabir Kabir kahu re || 5 ||", "Kaa kaal maradam so haradam japo re, baa beej jetharaan tap naa tapore | Raa raah nirabaah Gurubaanh gahure, Kabir Kabir Kabir kahu re || 6 ||"],
+              "bhavarth": {
+                "hi": "त्रिविध तापों को हरने वाले, रोम-रोम में रमने वाले तथा काल का मर्दन करने वाले सतगुरु की कृपा-बाँह पकड़ो—कठोर बाहरी हठ-तप छोड़कर हर साँस में 'कबीर-कबीर' जपो।",
+                "pb": "ਤਿੰਨਾਂ ਤਾਪਾਂ ਨੂੰ ਹਰਨ ਵਾਲੇ, ਰੋਮ-ਰੋਮ ਵਿੱਚ ਵੱਸਦੇ ਅਤੇ ਕਾਲ ਨੂੰ ਜਿੱਤਣ ਵਾਲੇ ਸਤਗੁਰੂ ਦੀ ਬਾਂਹ ਫੜੋ—ਕਠੋਰ ਹਠ-ਤਪ ਛੱਡ ਕੇ ਹਰ ਸੁਆਸ 'ਕਬੀਰ-ਕਬੀਰ' ਜਪੋ।",
+                "en": "Clasp the guiding arm of the Satguru who removes threefold suffering, pervades every pore, and conquers time—forsake harsh austerities and chant 'Kabir, Kabir, Kabir' with every breath."
+              }
+            },
+            {
+              "hi": ["का काहि डरपेजु अरपे सिरुको, बा बोल बोलै सो गहुरे गुरू को । रा राह एही सो दे हीन बहुरे, कबीर कबीर कबीर कहु रे ॥ 7।।", "का कोउ तेरी सो महिमा पढ़े है, बा कईयरुपे सरुपेगढ़े है। रा सर्ब रमताहि सबमाहि अहुरे, कबीर कबीर कबीर कहु रे ।।8।।"],
+              "pb": ["ਕਾ ਕਾਹਿ ਡਰਪੇਜੁ ਅਰਪੇ ਸਿਰੁਕੋ, ਬਾ ਬੋਲ ਬੋਲੈ ਸੋ ਗਹੁਰੇ ਗੁਰੂ ਕੋ । ਰਾ ਰਾਹ ਏਹੀ ਸੋ ਦੇ ਹੀਨ ਬਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ॥ 7।।", "ਕਾ ਕੋਊ ਤੇਰੀ ਸੋ ਮਹਿਮਾ ਪੜ੍ਹੇ ਹੈ, ਬਾ ਕਈਯਰੁਪੇ ਸਰੁਪੇਗੜ੍ਹੇ ਹੈ। ਰਾ ਸਰ੍ਬ ਰਮਤਾਹਿ ਸਬਮਾਹਿ ਅਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ।।8।।"],
+              "en": ["Kaa kaahi darapeju arape siruko, baa bol bolai so gahure Guru ko | Raa raah ehee so de heen bahure, Kabir Kabir Kabir kahu re || 7 ||", "Kaa kou teree so mahimaa parhe hai, baa kaeeeyarupe sarupegarhe hai | Raa sarba ramataahi sabamaahi ahure, Kabir Kabir Kabir kahu re || 8 ||"],
+              "bhavarth": {
+                "hi": "जिसने अपना अहंकार रूपी शीश सतगुरु को अर्पित कर गुरु-वचन धारण कर लिया उसे किसी का भय नहीं रहता; अनंत रूपों में रमण करने वाले सर्वव्यापी साहेब की महिमा गाते हुए 'कबीर-कबीर' जपो।",
+                "pb": "ਜਿਸ ਨੇ ਆਪਣਾ ਹੰਕਾਰ ਰੂਪੀ ਸੀਸ ਸਤਗੁਰੂ ਨੂੰ ਅਰਪਣ ਕਰਕੇ ਗੁਰੂ-ਬਚਨ ਫੜ ਲਿਆ ਉਸ ਨੂੰ ਕੋਈ ਡਰ ਨਹੀਂ ਰਹਿੰਦਾ; ਸਰਬ-ਵਿਆਪਕ ਸਾਹੇਬ ਦੀ ਮਹਿਮਾ ਗਾਉਂਦਿਆਂ 'ਕਬੀਰ-ਕਬੀਰ' ਜਪੋ।",
+                "en": "One who surrenders the ego-head to the Satguru and holds fast to His Word knows no fear; praising the all-pervading Master of manifold forms, chant 'Kabir, Kabir, Kabir.'"
+              }
+            },
+            {
+              "hi": ["जिहिपायईक्षाय सतलोक कीन्हा, उपजाय कंजाय तहां बासलींहा । बहुभांत सुखधाम तहांरास रहुरे, कबीर कबीर कबीर कहु रे ।।9।।", "तहां एक अडाय तेजस्य भयेऊ, करि लोक न्यारा सु त्रैलोक दयेऊ । तिहि आय जगजीव जमदाह दहुरे, कबीर कबीर कबीर कहु रे ।।10।।"],
+              "pb": ["ਜਿਹਿਪਾਯਈਕ੍ਸ਼ਾਯ ਸਤਲੋਕ ਕੀਨ੍ਹਾ, ਉਪਜਾਯ ਕੰਜਾਯ ਤਹਾਂ ਬਾਸਲੀਂਹਾ । ਬਹੁਭਾਂਤ ਸੁਖਧਾਮ ਤਹਾਂਰਾਸ ਰਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ।।9।।", "ਤਹਾਂ ਏਕ ਅਡਾਯ ਤੇਜਸ੍ਯ ਭਯੇਊ, ਕਰਿ ਲੋਕ ਨ੍ਯਾਰਾ ਸੁ ਤ੍ਰੈਲੋਕ ਦਯੇਊ । ਤਿਹਿ ਆਯ ਜਗਜੀਵ ਜਮਦਾਹ ਦਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ।।10।।"],
+              "en": ["Jihipaayeekshaay Satlok keenhaa, upajaay kanjaay tahaan baasaleenhaa | Bahubhaant sukhadhaam tahaanraas rahure, Kabir Kabir Kabir kahu re || 9 ||", "Tahaan ek adaay tejasya bhayeoo, kari lok nyaaraa su trailok dayeoo | Tihi aay jagajeev jamadaah dahure, Kabir Kabir Kabir kahu re || 10 ||"],
+              "bhavarth": {
+                "hi": "परम पुरुष ने अपनी इच्छा से सुखधाम अमर सतलोक की रचना की जहाँ अनंत आनंद है, परंतु नीचे के तीन लोकों में आकर जीव काल-जाल और कष्टों की अग्नि में जलने लगे—इसलिए उद्धार हेतु 'कबीर-कबीर' जपो।",
+                "pb": "ਪਰਮ ਪੁਰਖ ਨੇ ਆਪਣੀ ਇੱਛਾ ਨਾਲ ਸੁੱਖਧਾਮ ਸਤਲੋਕ ਰਚਿਆ, ਪਰ ਹੇਠਲੇ ਤਿੰਨਾਂ ਲੋਕਾਂ ਵਿੱਚ ਆ ਕੇ ਜੀਵ ਕਾਲ ਦੇ ਦੁੱਖਾਂ ਵਿੱਚ ਸੜਨ ਲੱਗੇ—ਉਧਾਰ ਲਈ 'ਕਬੀਰ-ਕਬੀਰ' ਜਪੋ।",
+                "en": "By Divine Will, Satya Purush created the blissful realm of Satlok, yet descending into the three lower worlds souls suffered under time's affliction—for liberation, chant 'Kabir, Kabir, Kabir.'"
+              }
+            },
+            {
+              "hi": ["जीवत्रास जमफांस करूना उचारे, हे पुर्ष हे पुर्ष बानी पुकारे । सुनी श्रवण झनकार सरकार बहुरे, कबीर कबीर कबीर कहु रे ।।11।।", "नर रूपधर श्रूप गुरू रुप धाये, जिवडांड बांधे सुरभी छुडाये । तिमजक्त जमजीव गजग्राह गहुरे, कबीर कबीर कबीर कहु रे ।।12।।"],
+              "pb": ["ਜੀਵਤ੍ਰਾਸ ਜਮਫਾਂਸ ਕਰੂਨਾ ਉਚਾਰੇ, ਹੇ ਪੁਰਸ਼ ਹੇ ਪੁਰਸ਼ ਬਾਨੀ ਪੁਕਾਰੇ । ਸੁਨੀ ਸ਼੍ਰਵਣ ਝਨਕਾਰ ਸਰਕਾਰ ਬਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ।।11।।", "ਨਰ ਰੂਪਧਰ ਸ਼੍ਰੂਪ ਗੁਰੂ ਰੁਪ ਧਾਯੇ, ਜਿਵਡਾਂਡ ਬਾਂਧੇ ਸੁਰਭੀ ਛੁਡਾਯੇ । ਤਿਮਜਕ੍ਤ ਜਮਜੀਵ ਗਜਗ੍ਰਾਹ ਗਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ।।12।।"],
+              "en": ["Jeevatraas jamaphaans karoonaa uchaare, he Pursh he Pursh baanee pukaare | Sunee shravan jhanakaar sarakaar bahure, Kabir Kabir Kabir kahu re || 11 ||", "Nar roopadhar shroop Guru rup dhaaye, jivadaand baandhe surabhee chhudaaye | Timajakt jamajeev gajagraah gahure, Kabir Kabir Kabir kahu re || 12 ||"],
+              "bhavarth": {
+                "hi": "यम-पाश से त्रस्त जीवों की करुण पुकार सुनकर सत्यपुरुष ने दिव्य गुरु रूप धारण किया और जैसे गज को ग्राह से छुड़ाया जाता है वैसे ही जीवों को काल से छुड़ाने पधारे—अतः 'कबीर-कबीर' जपो।",
+                "pb": "ਜਮ-ਫਾਹੀ ਤੋਂ ਦੁਖੀ ਜੀਵਾਂ ਦੀ ਕਰੁਣਾਮਈ ਪੁਕਾਰ ਸੁਣ ਕੇ ਸਤਪੁਰਖ ਨੇ ਗੁਰੂ ਰੂਪ ਧਾਰ ਕੇ ਜੀਵਾਂ ਨੂੰ ਕਾਲ ਤੋਂ ਛੁਡਾਉਣ ਲਈ ਅਵਤਾਰ ਲਿਆ—ਇਸ ਲਈ 'ਕਬੀਰ-ਕਬੀਰ' ਜਪੋ।",
+                "en": "Hearing the distressed cry of souls trapped by death, Satya Purush assumed the sacred Guru form to rescue humanity like freeing the elephant from the crocodile's grip—chant 'Kabir, Kabir, Kabir.'"
+              }
+            },
+                        {
+              "hi": ["दै सत्य शब्दे बिदारी बिथा है, जुग जुगन जीव की को बरने कथा है। कलयुग जीवकाज दुखआप सहुरे, कबीर कबीर कबीर कहु रे ।।13।।", "है ब्रह्म आपे सु लीला करी है, नौ तत्व पांचो न देही धरी है । सुख दुःख न्यारे है कहुबे में अहुरे, कबीर कबीर कबीर कहु रे ।।14।।"],
+              "pb": ["ਦੈ ਸਤ੍ਯ ਸ਼ਬ੍ਦੇ ਬਿਦਾਰੀ ਬਿਥਾ ਹੈ, ਜੁਗ ਜੁਗਨ ਜੀਵ ਕੀ ਕੋ ਬਰਨੇ ਕਥਾ ਹੈ। ਕਲਯੁਗ ਜੀਵਕਾਜ ਦੁਖਆਪ ਸਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ।।13।।", "ਹੈ ਬ੍ਰਹ੍ਮ ਆਪੇ ਸੁ ਲੀਲਾ ਕਰੀ ਹੈ, ਨੌ ਤੱਤ੍ਵ ਪਾਂਚੋ ਨ ਦੇਹੀ ਧਰੀ ਹੈ । ਸੁਖ ਦੁੱਖ ਨ੍ਯਾਰੇ ਹੈ ਕਹੁਬੇ ਮੇਂ ਅਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ।।14।।"],
+              "en": ["Dai satya shabde bidaaree bithaa hai, jug jugan jeev kee ko barane kathaa hai | Kalayug jeevakaaj dukhaaap sahure, Kabir Kabir Kabir kahu re || 13 ||", "Hai Brahm aape su leelaa karee hai, nau tattva paancho na dehee dharee hai | Sukh dukh nyaare hai kahube mein ahure, Kabir Kabir Kabir kahu re || 14 ||"],
+              "bhavarth": {
+                "hi": "युगों-युगों से सत्य शब्द देकर जीवों की व्यथा मिटाने वाले परब्रह्म साहेब ने पंचतत्व रहित दिव्य देह धारण कर कलियुग में जीवों के उद्धार हेतु स्वयं कष्ट सहे—अतः 'कबीर-कबीर' जपो।",
+                "pb": "ਯੁੱਗਾਂ ਤੋਂ ਸੱਚਾ ਸ਼ਬਦ ਦੇ ਕੇ ਜੀਵਾਂ ਦੀ ਪੀੜ ਮਿਟਾਉਣ ਵਾਲੇ ਪਰਬ੍ਰਹਮ ਸਾਹੇਬ ਨੇ ਪੰਜ ਤੱਤਾਂ ਤੋਂ ਪਰੇ ਦਿਵਯ ਸਰੂਪ ਧਾਰ ਕੇ ਕਲਯੁਗ ਵਿੱਚ ਜੀਵਾਂ ਦੇ ਭਲੇ ਲਈ ਕਸ਼ਟ ਸਹੇ—'ਕਬੀਰ-ਕਬੀਰ' ਜਪੋ।",
+                "en": "Bestowing the True Word across ages to relieve suffering, the Supreme Reality transcending the five elements endured worldly trials in Kali Yuga for the sake of souls—chant 'Kabir, Kabir, Kabir.'"
+              }
+            },
+            {
+              "hi": ["साहू सिकंदर सुअंदर में लेखा, कैसा फकीराय चहिये तो देखा । करबांध पगबांध बोरे सु दहुरे, कबीर कबीर कबीर कहु रे ।।15।।", "टूटे हैं जंजीर बैठे हैं तीरा, बोला सो साहू ये सांचा फकीरा । फिर बोल बोले कि गज मस्त अहुरे, कबीर कबीर कबीर कहु रे ॥16।।"],
+              "pb": ["ਸਾਹੂ ਸਿਕੰਦਰ ਸੁਅੰਦਰ ਮੇਂ ਲੇਖਾ, ਕੈਸਾ ਫਕੀਰਾਯ ਚਹਿਯੇ ਤੋ ਦੇਖਾ । ਕਰਬਾਂਧ ਪਗਬਾਂਧ ਬੋਰੇ ਸੁ ਦਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ।।15।।", "ਟੂਟੇ ਹੈਂ ਜੰਜੀਰ ਬੈਠੇ ਹੈਂ ਤੀਰਾ, ਬੋਲਾ ਸੋ ਸਾਹੂ ਯੇ ਸਾਂਚਾ ਫਕੀਰਾ । ਫਿਰ ਬੋਲ ਬੋਲੇ ਕਿ ਗਜ ਮਸ੍ਤ ਅਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ॥16।।"],
+              "en": ["Saahoo Sikandar suandar mein lekhaa, kaisaa phakeeraay chahiye to dekhaa | Karabaandh pagabaandh bore su dahure, Kabir Kabir Kabir kahu re || 15 ||", "Toote hain janjeer baithe hain teeraa, bolaa so Saahoo ye saanchaa phakeeraa | Phir bol bole ki gaj mast ahure, Kabir Kabir Kabir kahu re || 16 ||"],
+              "bhavarth": {
+                "hi": "बादशाह सिकंदर लोदी ने परीक्षा लेने के लिए हाथ-पैर जंजीरों से बाँधकर आपको गहरे जल में डुबोया, किंतु जंजीरें टूट गईं और आप तट पर विराजमान मिले—तब बादशाह ने आपको सच्चा फकीर माना; अतः 'कबीर-कबीर' जपो।",
+                "pb": "ਬਾਦਸ਼ਾਹ ਸਿਕੰਦਰ ਲੋਦੀ ਨੇ ਪਰਖ ਲੈਣ ਲਈ ਹੱਥ-ਪੈਰ ਜ਼ੰਜੀਰਾਂ ਨਾਲ ਬੰਨ੍ਹ ਕੇ ਡੂੰਘੇ ਜਲ ਵਿੱਚ ਡੁਬੋਇਆ, ਪਰ ਜ਼ੰਜੀਰਾਂ ਟੁੱਟ ਗਈਆਂ ਅਤੇ ਆਪ ਕੰਢੇ ਉੱਤੇ ਬਿਰਾਜਮਾਨ ਮਿਲੇ—'ਕਬੀਰ-ਕਬੀਰ' ਜਪੋ।",
+                "en": "When Emperor Sikandar Lodi bound You in chains and cast You into deep waters, the shackles shattered and You sat serenely upon the shore, proving Yourself a true saint—chant 'Kabir, Kabir, Kabir.'"
+              }
+            },
+            {
+              "hi": ["मातंगमाते न जाते ढिगे हैं, लखिरुप सिंघे सु चिक्कार भगे हैं। दे साह ईजमत्य स्वामी सु बहुरे, कबीर कबीर कबीर कहु रे ।।17।।", "देखो सबे काम करता खिजूका, भर तोप गोला सु रोपा बिजूका । जिमदेह गजतूल गोली न लुहरे, कबीर कबीर कबीर कहु रे ।।18।।"],
+              "pb": ["ਮਾਤੰਗਮਾਤੇ ਨ ਜਾਤੇ ਢਿਗੇ ਹੈਂ, ਲਖਿਰੁਪ ਸਿੰਘੇ ਸੁ ਚਿੱਕਾਰ ਭਗੇ ਹੈਂ। ਦੇ ਸਾਹ ਈਜਮਤ੍ਯ ਸ੍ਵਾਮੀ ਸੁ ਬਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ।।17।।", "ਦੇਖੋ ਸਬੇ ਕਾਮ ਕਰਤਾ ਖਿਜੂਕਾ, ਭਰ ਤੋਪ ਗੋਲਾ ਸੁ ਰੋਪਾ ਬਿਜੂਕਾ । ਜਿਮਦੇਹ ਗਜਤੂਲ ਗੋਲੀ ਨ ਲੁਹਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ।।18।।"],
+              "en": ["Maatangamaate na jaate dhige hain, lakhirup singhe su chikkaar bhage hain | De Saah eejamatya swaamee su bahure, Kabir Kabir Kabir kahu re || 17 ||", "Dekho sabe kaam karataa khijookaa, bhar top golaa su ropaa bijookaa | Jimadeh gajatool golee na luhare, Kabir Kabir Kabir kahu re || 18 ||"],
+              "bhavarth": {
+                "hi": "मदमस्त हाथी भी आपके दिव्य सिंह-स्वरूप को देखकर चिंघाड़ते हुए भाग खड़े हुए और तोप के गोलों ने भी फूलों की भाँति स्पर्श भी नहीं किया—ऐसे सर्वसमर्थ स्वामी का 'कबीर-कबीर' नाम जपो।",
+                "pb": "ਮਦਮਸਤ ਹਾਥੀ ਵੀ ਆਪ ਜੀ ਦੇ ਤੇਜ ਨੂੰ ਦੇਖ ਕੇ ਭੱਜ ਗਏ ਅਤੇ ਤੋਪ ਦੇ ਗੋਲਿਆਂ ਨੇ ਵੀ ਕੋਈ ਅਸਰ ਨਾ ਕੀਤਾ—ਐਸੇ ਸਮਰੱਥ ਸੁਆਮੀ ਦਾ 'ਕਬੀਰ-ਕਬੀਰ' ਨਾਮ ਜਪੋ।",
+                "en": "Frenzied elephants fled in awe before Your radiant majesty and cannonballs left You completely unharmed—chant the Name of this all-powerful Lord, 'Kabir, Kabir, Kabir.'"
+              }
+            },
+            {
+              "hi": ["हे दीनबंधु दया देख अंदर, गतजौन जैसी सुनाचत्य बंदर । तिम आप साहू सिकंदर जो चहुरे, कबीर कबीर कबीर कहु रे ।।19।।", "फिर साह बोला ये गोलानडरपे, तेगे अनेगे चलाय है गरपे । जलधार जिमसार मझि आय बहुरे, कबीर कबीर कबीर कहु रे ॥20।।"],
+              "pb": ["ਹੇ ਦੀਨਬੰਧੁ ਦਯਾ ਦੇਖ ਅੰਦਰ, ਗਤਜੌਨ ਜੈਸੀ ਸੁਨਾਚਤ੍ਯ ਬੰਦਰ । ਤਿਮ ਆਪ ਸਾਹੂ ਸਿਕੰਦਰ ਜੋ ਚਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕहु रे ।।19।।", "ਫਿਰ ਸਾਹ ਬੋਲਾ ਯੇ ਗੋਲਾਨਡਰਪੇ, ਤੇਗੇ ਅਨੇਗੇ ਚਲਾਯ ਹੈ ਗਰਪੇ । ਜਲਧਾਰ ਜਿਮਸਾਰ ਮਝਿ ਆਯ ਬਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ॥20।।"],
+              "en": ["He deenabandhu dayaa dekh andar, gatajaun jaisee sunaachatya bandar | Tim aap Saahoo Sikandar jo chahure, Kabir Kabir Kabir kahu re || 19 ||", "Phir Saah bolaa ye golaanadarape, tege anege chalaay hai garape | Jaladhaar jimasaar majhi aay bahure, Kabir Kabir Kabir kahu re || 20 ||"],
+              "bhavarth": {
+                "hi": "हे दीनबंधु, आपकी अद्भुत लीला देखकर सिकंदर लोदी नतमस्तक हुआ; अनेकों तलवारों के वार भी जल की धार की भाँति आपके शरीर पर कोई प्रभाव न डाल सके—ऐसे अजेय सतगुरु का 'कबीर-कबीर' नाम जपो।",
+                "pb": "ਹੇ ਦੀਨਬੰਧੂ, ਆਪ ਜੀ ਦੀ ਕੁਦਰਤ ਦੇਖ ਕੇ ਸਿਕੰਦਰ ਲੋਦੀ ਨਤਮਸਤਕ ਹੋਇਆ; ਅਨੇਕਾਂ ਤਲਵਾਰਾਂ ਦੇ ਵਾਰ ਵੀ ਪਾਣੀ ਦੀ ਧਾਰ ਵਾਂਗ ਬੇਅਸਰ ਰਹੇ—'ਕਬੀਰ-ਕਬੀਰ' ਜਪੋ।",
+                "en": "O Friend of the humble, witnessing Your grace, Sikandar Lodi was humbled; even countless sword-strokes passed harmlessly like flowing water—chant 'Kabir, Kabir, Kabir.'"
+              }
+            }
+          ]
+        },
+                {
+          "id": "chalisa-3",
+          "order": 48,
+          "groupTitle": {
+            "hi": "सतगुरु कबीर साहेब चालीसा",
+            "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਚਾਲੀਸਾ",
+            "en": "Satguru Kabir Saheb Chalisa"
+          },
+          "title": {
+            "hi": "श्री कबीर चालीसा (चौपाई २१–४० एवं समापन दोहे)",
+            "pb": "ਸ਼੍ਰੀ ਕਬੀਰ ਚਾਲੀਸਾ (ਚੌਪਾਈ ੨੧–੪੦ ਅਤੇ ਸਮਾਪਨ ਦੋਹੇ)",
+            "en": "Shri Kabir Chalisa (Part 2: Verses 21–40)"
+          },
+          "stanzas": [
+            {
+              "hi": ["कहां लो कहों और केतो कहानी, तजस्वामी ऐसो भूलानो रे प्रानी। निष्काम निष्क्रोध निरलोभ बहुरे, कबीर कबीर कबीर कहु रे ।। 21।।", "हारा है साहू सो दैनेग पीरा, नाहीं फकीरा योहै आप पीरा । जाना सो नरनाह सरनाह गहुरे, कबीर कबीर कबीर कहु रे ॥22।।"],
+              "pb": ["ਕਹਾਂ ਲੋ ਕਹੋਂ ਔਰ ਕੇਤੋ ਕਹਾਨੀ, ਤਜਸ੍ਵਾਮੀ ਐਸੋ ਭੂਲਾਨੋ ਰੇ ਪ੍ਰਾਨੀ। ਨਿਸ਼੍ਕਾਮ ਨਿਸ਼੍ਕ੍ਰੋਧ ਨਿਰਲੋਭ ਬਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ।। 21।।", "ਹਾਰਾ ਹੈ ਸਾਹੂ ਸੋ ਦੈਨੇਗ ਪੀਰਾ, ਨਾਹੀਂ ਫਕੀਰਾ ਯੋਹੈ ਆਪ ਪੀਰਾ । ਜਾਨਾ ਸੋ ਨਰਨਾਹ ਸਰਨਾਹ ਗਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ॥22।।"],
+              "en": ["Kahaan lo kahon aur keto kahaanee, tajaswaamee aiso bhoolaano re praanee | Nishkaam nishkrodh niralobh bahure, Kabir Kabir Kabir kahu re || 21 ||", "Haaraa hai Saahoo so daineg peeraa, naaheen phakeeraa yohai aap peeraa | Jaanaa so naranaah saranaah gahure, Kabir Kabir Kabir kahu re || 22 ||"],
+              "bhavarth": {
+                "hi": "ऐसे निष्काम, क्रोधरहित और निर्लोभ स्वामी की महिमा कहाँ तक कही जाए! बादशाह सिकंदर लोदी भी आपकी दिव्य शक्ति के आगे हार मानकर समझ गया कि आप सामान्य फकीर नहीं बल्कि पीरों के पीर साक्षात परमात्मा हैं—अतः 'कबीर-कबीर' जपो।",
+                "pb": "ਐਸੇ ਨਿਸ਼ਕਾਮ, ਕ੍ਰੋਧ-ਰਹਿਤ ਅਤੇ ਨਿਰਲੋਭ ਸੁਆਮੀ ਦੀ ਵਡਿਆਈ ਕਿੱਥੋਂ ਤੱਕ ਕਹੀ ਜਾਵੇ! ਬਾਦਸ਼ਾਹ ਸਿਕੰਦਰ ਲੋਦੀ ਵੀ ਹਾਰ ਮੰਨ ਕੇ ਜਾਣ ਗਿਆ ਕਿ ਆਪ ਜੀ ਪੀਰਾਂ ਦੇ ਪੀਰ ਹੋ—'ਕਬੀਰ-ਕਬੀਰ' ਜਪੋ।",
+                "en": "How far can the glory of such a desireless, anger-free, and selfless Master be told! Even Emperor Sikandar Lodi bowed in awe, recognizing You as the Supreme Master of masters—chant 'Kabir, Kabir, Kabir.'"
+              }
+            },
+            {
+              "hi": ["खूने खनेगे सो साहू ने कीन्हा, जानाजी अपने सुचित में न दीन्हा । जिमतात सुत करे औगुण न गहुरे, कबीर कबीर कबीर कहु रे ॥23।।", "डारेसुसिरपेच ऐचेजु मूंछे, कालेत कालेत बातें सो पुछे। है स्वामी सबकेर सब मांहिं बहुरे, कबीर कबीर कबीर कहु रे ॥24।।"],
+              "pb": ["ਖੂਨੇ ਖਨੇਗੇ ਸੋ ਸਾਹੂ ਨੇ ਕੀਨ੍ਹਾ, ਜਾਨਾਜੀ ਅਪਨੇ ਸੁਚਿਤ ਮੇਂ ਨ ਦੀਨ੍ਹਾ । ਜਿਮਤਾਤ ਸੁਤ ਕਰੇ ਔਗੁਣ ਨ ਗਹੁਰੇ, ਕਬੀਰ ਕबीर ਕਬੀਰ ਕਹੁ ਰੇ ॥23।।", "ਡਾਰੇਸੁਸਿਰਪੇਚ ਐਚੇਜੁ ਮੂੰਛੇ, ਕਾਲੇਤ ਕਾਲੇਤ ਬਾਤੇਂ ਸੋ ਪੁਛੇ। ਹੈ ਸ੍ਵਾਮੀ ਸਬਕੇਰ ਸਬ ਮਾਂਹਿਂ ਬਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕहु ਰੇ ॥24।।"],
+              "en": ["Khoone khanege so Saahoo ne keenhaa, jaanaajee apane suchit mein na deenhaa | Jimataat sut kare augun na gahure, Kabir Kabir Kabir kahu re || 23 ||", "Daaresusirapech aicheju moonchhe, kaalet kaalet baaten so puchhe | Hai swaamee sabaker sab maanhim bahure, Kabir Kabir Kabir kahu re || 24 ||"],
+              "bhavarth": {
+                "hi": "जैसे पिता अपने अबोध बालक के अवगुणों को मन में नहीं रखता, वैसे ही बादशाह द्वारा किए गए कठोर अत्याचारों को भी दयालु सतगुरु ने क्षमा कर दिया—आप सबके स्वामी हैं और सबमें विराजमान हैं; अतः 'कबीर-कबीर' जपो।",
+                "pb": "ਜਿਵੇਂ ਪਿਤਾ ਆਪਣੇ ਬੱਚੇ ਦੇ ਅਵਗੁਣ ਚਿੱਤ ਵਿੱਚ ਨਹੀਂ ਰੱਖਦਾ, ਤਿਵੇਂ ਦਇਆਲੂ ਸਤਗੁਰੂ ਨੇ ਬਾਦਸ਼ਾਹ ਦੇ ਅਪਰਾਧ ਵੀ ਖਿਮਾ ਕਰ ਦਿੱਤੇ—ਆਪ ਜੀ ਸਭ ਦੇ ਮਾਲਕ ਹੋ; 'ਕਬੀਰ-ਕਬੀਰ' ਜਪੋ।",
+                "en": "Just as a father overlooks a child's faults, the merciful Satguru forgave even the ruler's offenses—You are the Lord of all, dwelling within all; chant 'Kabir, Kabir, Kabir.'"
+              }
+            },
+            {
+              "hi": ["फिर एक औरे सुनोरे गुनोरे, तजस्वामी ऐसो न सीसे धुनो रे । कही है पुरी आप काशी में रहुरे, कबीर कबीर कबीर कहु रे ।।25।।", "गोपाल पंडा सो अटका पसायो, फूटो है पटकासु चटका बुझायो । काहु न ताको सु यो भेद लहुरे, कबीर कबीर कबीर कहु रे ॥26।।"],
+              "pb": ["ਫਿਰ ਏਕ ਔਰੇ ਸੁਨੋਰੇ ਗੁਨੋਰੇ, ਤਜਸ੍ਵਾਮੀ ਐਸੋ ਨ ਸੀਸੇ ਧੁਨੋ ਰੇ । ਕਹੀ ਹੈ ਪੁਰੀ ਆਪ ਕਾਸ਼ੀ ਮੇਂ ਰਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ।।25।।", "ਗੋਪਾਲ ਪੰਡਾ ਸੋ ਅਟਕਾ ਪਸਾਯੋ, ਫੂਟੋ ਹੈ ਪਟਕਾਸੁ ਚਟਕਾ ਬੁਝਾਯੋ । ਕਾਹੁ ਨ ਤਾਕੋ ਸੁ ਯੋ ਭੇਦ ਲਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ॥26।।"],
+              "en": ["Phir ek aure sunore gunore, tajaswaamee aiso na seese dhuno re | Kahee hai puree aap Kaashee mein rahure, Kabir Kabir Kabir kahu re || 25 ||", "Gopaal pandaa so atkaa pasaayo, phooto hai patakaasu chatakaa bujhaayo | Kaahu na taako su yo bhed lahure, Kabir Kabir Kabir kahu re || 26 ||"],
+              "bhavarth": {
+                "hi": "काशी और जगन्नाथ पुरी में आपकी दिव्य लीलाओं का भेद अज्ञानी पंडा-पुजारी नहीं समझ सके—ऐसे अद्भुत स्वामी को छोड़कर बाद में सिर धुनकर पछताना न पड़े, इसलिए अभी से 'कबीर-कबीर' जपो।",
+                "pb": "ਕਾਸ਼ੀ ਅਤੇ ਜਗਨਨਾਥ ਪੁਰੀ ਵਿੱਚ ਆਪ ਜੀ ਦੀਆਂ ਲੀਲ੍ਹਾਵਾਂ ਦਾ ਭੇਦ ਅਗਿਆਨੀ ਪੁਜਾਰੀ ਨਹੀਂ ਸਮਝ ਸਕੇ—ਐਸੇ ਸੁਆਮੀ ਨੂੰ ਵਿਸਾਰ ਕੇ ਪਛਤਾਉਣ ਦੀ ਬਜਾਏ ਹੁਣੇ 'ਕਬੀਰ-ਕਬੀਰ' ਜਪੋ।",
+                "en": "In Kashi and Jagannath Puri, ritualists failed to fathom Your wondrous play—do not neglect such a Master only to regret later; chant 'Kabir, Kabir, Kabir' now."
+              }
+            },
+            {
+              "hi": ["बांधे दोई दीन तहां कीन्ह ऐसा, समुझाय दरसाय जिह जौन जैसा । तज देह दोहु ओर हथियार गहुरे, कबीर कबीर कबीर कहु रे ।।27।।", "दोहू ओर क्रोधासु जोधा बड़े हैं, अपनेजु अपनेसु प्रन पे अड़े हैं। तब तास निजरान यह वान गहुरे, कबीर कबीर कबीर कहु रे ॥28।।"],
+              "pb": ["ਬਾਂਧੇ ਦੋਈ ਦੀਨ ਤਹਾਂ ਕੀਨ੍ਹ ਐਸਾ, ਸਮੁਝਾਯ ਦਰਸਾਯ ਜਿਹ ਜੌਨ ਜੈਸਾ । ਤਜ ਦੇਹ ਦੋਹੁ ਓਰ ਹਥਿਯਾਰ ਗਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ।।27।।", "ਦੋਹੂ ਓਰ ਕ੍ਰੋਧਾਸੁ ਜੋਧਾ ਬੜੇ ਹੈਂ, ਅਪਨੇਜੁ ਅਪਨੇਸੁ ਪ੍ਰਨ ਪੇ ਅੜੇ ਹੈਂ। ਤਬ ਤਾਸ ਨਿਜਰਾਨ ਯਹ ਵਾਨ ਗਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕबीर ਕਹੁ ਰੇ ॥28।।"],
+              "en": ["Baandhe doee deen tahaan keenh aisaa, samujhaay darasaay jih jaun jaisaa | Taj deh dohu or hathiyaar gahure, Kabir Kabir Kabir kahu re || 27 ||", "Dohoo or krodhaasu jodhaa bare hain, apaneju apanesu pran pe are hain | Tab taas nijaraan yah vaan gahure, Kabir Kabir Kabir kahu re || 28 ||"],
+              "bhavarth": {
+                "hi": "मगहर में जब दोनों पक्षों के योद्धा क्रोधित होकर हथियार उठाए अपनी-अपनी हठ पर अड़े हुए थे, तब आपने अपनी दिव्य आकाशवाणी से सबका अज्ञान दूर किया—अतः 'कबीर-कबीर' जपो।",
+                "pb": "ਮਗਹਰ ਵਿੱਚ ਜਦੋਂ ਦੋਹਾਂ ਧਿਰਾਂ ਦੇ ਯੋਧੇ ਹਥਿਆਰ ਚੁੱਕੀ ਆਪਣੀ-ਆਪਣੀ ਜ਼ਿੱਦ ਉੱਤੇ ਅੜੇ ਸਨ, ਤਦੋਂ ਆਪ ਜੀ ਨੇ ਆਕਾਸ਼ਬਾਣੀ ਨਾਲ ਸਭ ਦਾ ਭਰਮ ਤੋੜਿਆ—'ਕਬੀਰ-ਕਬੀਰ' ਜਪੋ।",
+                "en": "At Magahar, when warriors on both sides stood armed and stubborn in wrath, Your celestial voice dispelled all delusion—chant 'Kabir, Kabir, Kabir.'"
+              }
+            },
+                        {
+              "hi": ["देखो उघारी उहां है वो नाहीं, केहि काज लरते सु मरते बृथाही । तब आय दोऊदीन देखा न अहूरे, कबीर कबीर कबीर कहु रे ॥ 29।।", "अस्थूल धरफूल अघ्रन भारी, हे ब्रह्म हे पीर रटना पुकारी । सुनी दीन बानी सुतिहिदर्श बहूरे, कबीर कबीर कबीर कहु रे ॥30।।"],
+              "pb": ["ਦੇਖੋ ਉਘਾਰੀ ਉਹਾਂ ਹੈ ਵੋ ਨਾਹੀਂ, ਕੇਹਿ ਕਾਜ ਲਰਤੇ ਸੁ ਮਰਤੇ ਬ੍ਰਿਥਾਹੀ । ਤਬ ਆਯ ਦੋਊਦੀਨ ਦੇਖਾ ਨ ਅਹੂਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ॥ 29।।", "ਅਸ੍ਥੂਲ ਧਰਫੂਲ ਅਘ੍ਰਨ ਭਾਰੀ, ਹੇ ਬ੍ਰਹ੍ਮ ਹੇ ਪੀਰ ਰਟਨਾ ਪੁਕਾਰੀ । ਸੁਨੀ ਦੀਨ ਬਾਨੀ ਸੁਤਿਹਿਦਰਸ਼ ਬਹੂਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ॥30।।"],
+              "en": ["Dekho ughaaree uhaan hai vo naaheen, kehi kaaj larate su marate brithaahee | Tab aay dooodeen dekhaa na ahoore, Kabir Kabir Kabir kahu re || 29 ||", "Asthool dharaphool aghran bhaaree, he Brahm he Peer ratanaa pukaaree | Sunee deen baanee sutihidarash bahoore, Kabir Kabir Kabir kahu re || 30 ||"],
+              "bhavarth": {
+                "hi": "जब दोनों पक्षों ने चादर हटाकर देखा तो वहाँ स्थूल देह के स्थान पर सुगंधित पुष्प मिले और सभी 'हे ब्रह्म, हे पीर' कहकर पुकारने लगे, तब आपने पुनः प्रकट होकर दर्शन दिए—अतः 'कबीर-कबीर' जपो।",
+                "pb": "ਜਦੋਂ ਦੋਹਾਂ ਧਿਰਾਂ ਨੇ ਚਾਦਰ ਹਟਾ ਕੇ ਦੇਖਿਆ ਤਾਂ ਉੱਥੇ ਸੁਗੰਧਿਤ ਫੁੱਲ ਮਿਲੇ ਅਤੇ ਸਭ ਨੇ ਪੁਕਾਰ ਕੀਤੀ, ਤਦੋਂ ਆਪ ਜੀ ਨੇ ਫਿਰ ਦਰਸ਼ਨ ਦਿੱਤੇ—'ਕਬੀਰ-ਕਬੀਰ' ਜਪੋ।",
+                "en": "When both sides lifted the shroud, fragrant blossoms lay in place of any mortal body, and upon their humbled prayer You appeared anew—chant 'Kabir, Kabir, Kabir.'"
+              }
+            },
+            {
+              "hi": ["पुनएक औरे सुनोरे सुनाऊं, लख स्वामि ऐसो सु दिन रैन गाऊँ । तत्वाय जीवाय प्रन ऐसो गहुरे, कबीर कबीर कबीर कहु रे ॥31।।", "सूखो खतो एक लकरा पुरानो, हरिआय जिहिचर्ण चरनोद जानो । गाड़ी है सो आय अंगनामे बहुरे, कबीर कबीर कबीर कहु रे ॥32।।"],
+              "pb": ["ਪੁਨਏਕ ਔਰੇ ਸੁਨੋਰੇ ਸੁਨਾਊਂ, ਲਖ ਸ੍ਵਾਮਿ ਐਸੋ ਸੁ ਦਿਨ ਰੈਨ ਗਾਊਂ । ਤੱਤ੍ਵਾਯ ਜੀਵਾਯ ਪ੍ਰਨ ਐਸੋ ਗਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕहु रे ॥31।।", "ਸੂਖੋ ਖਤੋ ਏਕ ਲਕਰਾ ਪੁਰਾਨੋ, ਹਰਿਆਯ ਜਿਹਿਚਰਣ ਚਰਨੋਦ ਜਾਨੋ । ਗਾੜੀ ਹੈ ਸੋ ਆਯ ਅੰਗਨਾਮੇ ਬਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ॥32।।"],
+              "en": ["Pun-ek aure sunore sunaaoon, lakh swaami aiso su din rain gaaoon | Tattvaay jeevaay pran aiso gahure, Kabir Kabir Kabir kahu re || 31 ||", "Sookho khato ek lakaraa puraano, hariyaay jihicharn charanod jaano | Gaaree hai so aay anganaame bahure, Kabir Kabir Kabir kahu re || 32 ||"],
+              "bhavarth": {
+                "hi": "एक और अद्भुत लीला सुनो—भक्त जीवा-तत्त्वा ने आँगन में एक सूखी पुरानी दातून गाड़कर यह प्रण लिया कि जिसके चरणामृत से यह सूखी लकड़ी हरी हो जाएगी वही हमारे पूर्ण गुरु होंगे; अतः 'कबीर-कबीर' जपो।",
+                "pb": "ਇੱਕ ਹੋਰ ਕੌਤਕ ਸੁਣੋ—ਭਗਤ ਜੀਵਾ-ਤੱਤਵਾ ਨੇ ਵਿਹੜੇ ਵਿੱਚ ਇੱਕ ਸੁੱਕੀ ਲੱਕੜ ਗੱਡ ਕੇ ਪ੍ਰਣ ਲਿਆ ਕਿ ਜਿਨ੍ਹਾਂ ਦੇ ਚਰਨਾਮ੍ਰਿਤ ਨਾਲ ਇਹ ਹਰੀ ਹੋਵੇਗੀ ਉਹੀ ਸਾਡੇ ਪੂਰੇ ਗੁਰੂ ਹੋਣਗੇ—'ਕਬੀਰ-ਕਬੀਰ' ਜਪੋ।",
+                "en": "Hear another marvel: devotees Jiva and Tatva planted a dry twig in their courtyard, vowing that whoever's charanamrit makes it sprout green is their true Master—chant 'Kabir, Kabir, Kabir.'"
+              }
+            },
+            {
+              "hi": ["जुरिआय बहुभेष दृग देखलीजे, पानी सोछानी और गुरु जानकीजे । साधू सो है सूर प्रणपूर गहुरे, कबीर कबीर कबीर कहु रे ॥ 33।।", "न्यारे सु न्यारे ले चरना पखारे, जिहभांत जिहरीत करप्रीत ढारे। हरियान नाही सो उरदाह दहुरे, कबीर कबीर कबीर कहु रे ॥ 34।।"],
+              "pb": ["ਜੁਰਿਆਯ ਬਹੁਭੇਸ਼ ਦ੍ਰਿਗ ਦੇਖਲੀਜੇ, ਪਾਨੀ ਸੋਛਾਨੀ ਔਰ ਗੁਰੂ ਜਾਨਕੀਜੇ । ਸਾਧੂ ਸੋ ਹੈ ਸੂਰ ਪ੍ਰਣਪੂਰ ਗਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ॥ 33।।", "ਨ੍ਯਾਰੇ ਸੁ ਨ੍ਯਾਰੇ ਲੇ ਚਰਨਾ ਪਖਾਰੇ, ਜਿਹਭਾਂਤ ਜਿਹਰੀਤ ਕਰਪ੍ਰੀਤ ਢਾਰੇ। ਹਰਿਯਾਨ ਨਾਹੀ ਸੋ ਉਰਦਾਹ ਦਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ॥ 34।।"],
+              "en": ["Juriyaay bahubhesh drig dekhaleeje, paanee sochhaanee aur Guru jaanakeeje | Saadhoo so hai soor pranapoor gahure, Kabir Kabir Kabir kahu re || 33 ||", "Nyaare su nyaare le charanaa pakhaare, jihabhaant jihareet karapreet dhaare | Hariyaan naahee so uradaah dahure, Kabir Kabir Kabir kahu re || 34 ||"],
+              "bhavarth": {
+                "hi": "अनेक भेषधारी साधु आए और दोनों भाइयों ने सबके चरण पखारकर जल डाला, पर वह सूखी लकड़ी हरी नहीं हुई जिससे उनके हृदय में विरह-वेदना बढ़ गई—अतः 'कबीर-कबीर' जपो।",
+                "pb": "ਅਨੇਕ ਭੇਖਧਾਰੀ ਆਏ ਅਤੇ ਦੋਹਾਂ ਭਰਾਵਾਂ ਨੇ ਸਭ ਦੇ ਚਰਨ ਧੋ ਕੇ ਜਲ ਪਾਇਆ, ਪਰ ਉਹ ਸੁੱਕੀ ਲੱਕੜ ਹਰੀ ਨਾ ਹੋਈ—'ਕਬੀਰ-ਕਬੀਰ' ਜਪੋ।",
+                "en": "Many ascetics arrived and the brothers washed their feet in reverence, yet the dry twig remained barren, deepening their heart's longing—chant 'Kabir, Kabir, Kabir.'"
+              }
+            },
+            {
+              "hi": ["तब जान जनप्रीत प्रनपूर आये, उरदाह लागी सो छिनमें बुझाये । लै चर्ण चरनोद मनमोद बहुरे, कबीर कबीर कबीर कहु रे ।।35।।", "ढारो है कर प्रीत परतीत आई, हरियान निरजीय सरजीव भाई । दोउबंधु निरढुंद सरनासु गहुरे, कबीर कबीर कबीर कहु रे ।।36।।"],
+              "pb": ["ਤਬ ਜਾਨ ਜਨਪ੍ਰੀਤ ਪ੍ਰਣਪੂਰ ਆਯੇ, ਉਰਦਾਹ ਲਾਗੀ ਸੋ ਛਿਨਮੇਂ ਬੁਝਾਯੇ । ਲੈ ਚਰਣ ਚਰਨੋਦ ਮਨਮੋਦ ਬਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ।।35।।", "ਢਾਰੋ ਹੈ ਕਰ ਪ੍ਰੀਤ ਪਰਤੀਤ ਆਈ, ਹਰਿਯਾਨ ਨਿਰਜੀਯ ਸਰਜੀਵ ਭਾਈ । ਦੋਉਬੰਧੁ ਨਿਰਢੁੰਦ ਸਰਨਾਸੁ ਗਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ कबीर ਕਹੁ ਰੇ ।।36।।"],
+              "en": ["Tab jaan janapreet pranapoor aaye, uradaah laagee so chhinamein bujhaaye | Lai charn charanod manamod bahure, Kabir Kabir Kabir kahu re || 35 ||", "Dhaaro hai kar preet parateet aaee, hariyaan nirajeey sarajeev bhaaee | Doubandhu niradhund saranaasu gahure, Kabir Kabir Kabir kahu re || 36 ||"],
+              "bhavarth": {
+                "hi": "तब भक्तों की सच्ची प्रीति जानकर आप पधारे—आपका चरणामृत डालते ही क्षण भर में वह निर्जीव सूखी लकड़ी हरी-भरी हो गई और दोनों भाई निहाल होकर आपकी शरण में आ गए; अतः 'कबीर-कबीर' जपो।",
+                "pb": "ਤਦੋਂ ਭਗਤਾਂ ਦੀ ਸੱਚੀ ਪ੍ਰੀਤ ਜਾਣ ਕੇ ਆਪ ਜੀ ਪਧਾਰੇ—ਆਪ ਜੀ ਦਾ ਚਰਨਾਮ੍ਰਿਤ ਪੈਂਦਿਆਂ ਹੀ ਸੁੱਕੀ ਲੱਕੜ ਹਰੀ ਹੋ ਗਈ ਅਤੇ ਦੋਵੇਂ ਭਰਾ ਸ਼ਰਨ ਵਿੱਚ ਆ ਗਏ—'ਕਬੀਰ-ਕਬੀਰ' ਜਪੋ।",
+                "en": "Recognizing their pure love, You appeared—the moment Your charanamrit touched the dry wood it burst into living green, and both brothers took refuge at Your feet—chant 'Kabir, Kabir, Kabir.'"
+              }
+            },
+                        {
+              "hi": ["सो टूटनाआय जी जक्त केरे, जरभक्त अंकुरासो जमराज पेरे । सो आप गुरुरुप निजश्रूप बहुरे, कबीर कबीर कबीर कहु रे ।। 37।।", "चरना दंई मृत्यु सम्रथ्य केरो, करुनाक्षय की कोर फिर आप हेरो । हरियान सोपान नरताहि गहुरे, कबीर कबीर कबीर कहु रे ।। 38।।"],
+              "pb": ["ਸੋ ਟੂਟਨਾਆਯ ਜੀ ਜਕ੍ਤ ਕੇਰੇ, ਜਰਭਕ੍ਤ ਅੰਕੁਰਾਸੋ ਜਮਰਾਜ ਪੇਰੇ । ਸੋ ਆਪ ਗੁਰੁਰੁਪ ਨਿਜਸ਼੍ਰੂਪ ਬਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ।। 37।।", "ਚਰਨਾ ਦੰਈ ਮ੍ਰਿਤ੍ਯੁ ਸਮ੍ਰਥ੍ਯ ਕੇਰੋ, ਕਰੁਨਾਕ੍ਸ਼ਯ ਕੀ ਕੋਰ ਫਿਰ ਆਪ ਹੇਰੋ । ਹਰਿਯਾਨ ਸੋਪਾਨ ਨਰਤਾਹਿ ਗਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ।। 38।।"],
+              "en": ["So tootanaa-aay jee jakt kere, jarabhakt ankuraaso jamaraaj pere | So aap Gururup nijashroop bahure, Kabir Kabir Kabir kahu re || 37 ||", "Charanaa danee mrityu samrathya kero, karunaakshay kee kor phir aap hero | Hariyaan sopaan narataahi gahure, Kabir Kabir Kabir kahu re || 38 ||"],
+              "bhavarth": {
+                "hi": "भक्त के हृदय में भक्ति का अंकुर प्रस्फुटित होते ही यमराज का बंधन टूट जाता है—हे समर्थ सतगुरु, अपनी करुणामयी कृपा-दृष्टि से हमें भी जीवन-दान दीजिए; अतः 'कबीर-कबीर' जपो।",
+                "pb": "ਭਗਤ ਦੇ ਹਿਰਦੇ ਵਿੱਚ ਭਗਤੀ ਦਾ ਅੰਕੁਰ ਫੁੱਟਦਿਆਂ ਹੀ ਜਮਰਾਜ ਦਾ ਬੰਧਨ ਟੁੱਟ ਜਾਂਦਾ ਹੈ—ਹੇ ਸਮਰੱਥ ਸਤਗੁਰੂ, ਸਾਨੂੰ ਵੀ ਮਿਹਰ ਦੀ ਨਜ਼ਰ ਨਾਲ ਨਿਹਾਰੋ—'ਕਬੀਰ-ਕਬੀਰ' ਜਪੋ।",
+                "en": "As the seed of devotion sprouts within the heart, death's bondage shatters—O Almighty Satguru, cast Your merciful glance upon us too; chant 'Kabir, Kabir, Kabir.'"
+              }
+            },
+            {
+              "hi": ["नरधायपदकंज मनमंज कीजे, यह चैन वह चैन सुखबास लीजे । दोऊओर कर पक्ष सो सुक्ष गहुरे, कबीर कबीर कबीर कहु रे ॥ 39।।", "कहि ताहि सुखलाल सुखलाल बरने, मिट जात जग तात जन्मादमरने । यह जान मनमान सरनासु गहुरे, कबीर कबीर कबीर कहु रे ।।40।।"],
+              "pb": ["ਨਰਧਾਯਪਦਕੰਜ ਮਨਮੰਜ ਕੀਜੇ, ਯਹ ਚੈਨ ਵਹ ਚੈਨ ਸੁਖਬਾਸ ਲੀਜੇ । ਦੋਊਓਰ ਕਰ ਪਕ੍ਸ਼ ਸੋ ਸੁਕ੍ਸ਼ ਗਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕਹੁ ਰੇ ॥ 39।।", "ਕਹਿ ਤਾਹਿ ਸੁਖਲਾਲ ਸੁਖਲਾਲ ਬਰਨੇ, ਮਿਟ ਜਾਤ ਜਗ ਤਾਤ ਜਨ੍ਮਾਦਮਰਨੇ । ਯਹ ਜਾਨ ਮਨਮਾਨ ਸਰਨਾਸੁ ਗਹੁਰੇ, ਕਬੀਰ ਕਬੀਰ ਕਬੀਰ ਕहु ਰੇ ।।40।।"],
+              "en": ["Naradhaayapadakanj manamanj keeje, yah chain vah chain sukhabhaas leeje | Doooor kar paksh so suksh gahure, Kabir Kabir Kabir kahu re || 39 ||", "Kahi taahi Sukhalaal Sukhalaal barane, mit jaat jag taat janmaadamarane | Yah jaan manamaan saranaasu gahure, Kabir Kabir Kabir kahu re || 40 ||"],
+              "bhavarth": {
+                "hi": "हे मनुष्य, सतगुरु के चरण-कमलों का ध्यान कर इस लोक और परलोक दोनों का अखंड सुख प्राप्त करो; सुखलाल दास वर्णन करते हैं कि सतगुरु की शरण लेने से जगत का जन्म-मरण मिट जाता है—अतः 'कबीर-कबीर' जपो।",
+                "pb": "ਹੇ ਮਨੁੱਖ, ਸਤਗੁਰੂ ਦੇ ਚਰਨ-ਕਮਲਾਂ ਦਾ ਧਿਆਨ ਧਰ ਕੇ ਲੋਕ-ਪਰਲੋਕ ਦਾ ਸੁੱਖ ਪਾਓ; ਸੁਖਲਾਲ ਦਾਸ ਆਖਦੇ ਹਨ ਕਿ ਸਤਗੁਰੂ ਦੀ ਸ਼ਰਨ ਲੈਣ ਨਾਲ ਜਨਮ-ਮਰਨ ਮਿਟ ਜਾਂਦਾ ਹੈ—'ਕਬੀਰ-ਕਬੀਰ' ਜਪੋ।",
+                "en": "Meditate upon the Satguru's lotus feet to attain peace here and hereafter; Sukhlal affirms that taking refuge in the Master erases birth and death—chant 'Kabir, Kabir, Kabir.'"
+              }
+            },
+            {
+              "hi": ["चालिस छंद प्रबंधये, बांच डरपे काल । साधन प्रेम बढ़ावही, जमदूतन को साल ।।", "कबीर चालीसा नित पढ़े, प्रेम सहित जो दास। वह नर मुक्ति पावही, छूटे यम को त्रासा।। शान्ति शान्ति शान्ति । बोलिए सतगुरु सत्य कबीर साहेब की जय। ।।साहेब बंदगी साहेब।।"],
+              "pb": ["ਚਾਲਿਸ ਛੰਦ ਪ੍ਰਬੰਧਯੇ, ਬਾਂਚ ਡਰਪੇ ਕਾਲ । ਸਾਧਨ ਪ੍ਰੇਮ ਬੜ੍ਹਾਵਹੀ, ਜਮਦੂਤਨ ਕੋ ਸਾਲ ।।", "ਕਬੀਰ ਚਾਲੀਸਾ ਨਿਤ ਪੜ੍ਹੇ, ਪ੍ਰੇਮ ਸਹਿਤ ਜੋ ਦਾਸ। ਵਹ ਨਰ ਮੁਕ੍ਤਿ ਪਾਵਹੀ, ਛੂਟੇ ਯਮ ਕੋ ਤ੍ਰਾਸਾ।। ਸ਼ਾਂਤਿ ਸ਼ਾਂਤਿ ਸ਼ਾਂਤਿ । ਬੋਲਿਏ ਸਤਗੁਰੂ ਸਤ੍ਯ ਕਬੀਰ ਸਾਹੇਬ ਕੀ ਜਯ। ।।ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।।"],
+              "en": ["Chaalis chhand prabandhaye, baanch darape kaal | Saadhan prem barhaavahee, jamadootan ko saal ||", "Kabir Chaaleesaa nit parhe, prem sahit jo daas | Vah nar mukti paavahee, chhoote yam ko traasaa || Shaanti Shaanti Shaanti | Boliye Satguru Satya Kabir Saheb kee jay | || Saheb Bandagee Saheb ||"],
+              "bhavarth": {
+                "hi": "इस पावन चालीस छंदों के प्रबंध का पाठ करने से साधक का प्रेम बढ़ता है, काल का भय दूर होता है और यम की यातना से छूटकर जीव परम मुक्ति प्राप्त करता है—बोलिए सतगुरु सत्य कबीर साहेब की जय, साहेब बंदगी साहेब।",
+                "pb": "ਇਸ ਪਾਵਨ ਚਾਲੀ ਛੰਦਾਂ ਦੇ ਪਾਠ ਨਾਲ ਸਾਧਕ ਦਾ ਪ੍ਰੇਮ ਵਧਦਾ ਹੈ, ਕਾਲ ਦਾ ਡਰ ਦੂਰ ਹੁੰਦਾ ਹੈ ਅਤੇ ਜੀਵ ਪਰਮ ਮੁਕਤੀ ਪਾਉਂਦਾ ਹੈ—ਬੋਲੀਏ ਸਤਗੁਰੂ ਸਤਯ ਕਬੀਰ ਸਾਹੇਬ ਕੀ ਜੈ, ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।",
+                "en": "Reciting these forty sacred verses deepens devotion, banishes the fear of time, and grants supreme liberation from death's torment—glory to Satguru Satya Kabir Saheb, Saheb Bandagi Saheb."
+              }
+            }
+          ]
+        },
+        
+
+        
+
+            
+
+            
+
+        
+
+            
+
+            
+        
+        
         
         
         
