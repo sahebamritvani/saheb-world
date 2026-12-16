@@ -2317,7 +2317,350 @@
               }
             }
           ]
-                }
+                },
+                {
+          "id": "barsait-1",
+          "order": 43,
+          "groupTitle": {
+            "hi": "अथ बरसाइत महात्मय",
+            "pb": "ਅਥ ਬਰਸਾਇਤ ਮਹਾਤਮਯ",
+            "en": "Ath Barsait Mahatmya"
+          },
+          "title": {
+            "hi": "अथ बरसाइत महात्मय प्रारम्भ (भाग १)",
+            "pb": "ਅਥ ਬਰਸਾਇਤ ਮਹਾਤਮਯ ਪ੍ਰਾਰੰਭ (ਭਾਗ ੧)",
+            "en": "Ath Barsait Mahatmya (Part 1)"
+          },
+          "stanzas": [
+            {
+              "hi": ["।। सत्यनाम ।। धर्मदास चित अति हर्षाई, प्रभु लीला तुम बरनि न जाई। अमित कला जीवन सुखदाता, भव बूड़त गहि राखेउ ताता।", "हे प्रभु अर्ज करों इक तुमसो, कृपा दृष्टि के बरनौं हमसो। सरगुन रामकृष्ण अवतारा, ताको माने सब संसारा। जन्म तिथि तिहुंपुर अधिकारी, ऋषि गंधर्व माने नर नारी।"],
+              "pb": ["।। ਸਤਯਨਾਮ ।। ਧਰਮਦਾਸ ਚਿਤ ਅਤਿ ਹਰਸ਼ਾਈ, ਪ੍ਰਭੁ ਲੀਲਾ ਤੁਮ ਬਰਨਿ ਨ ਜਾਈ। ਅਮਿਤ ਕਲਾ ਜੀਵਨ ਸੁਖਦਾਤਾ, ਭਵ ਬੂੜਤ ਗਹਿ ਰਾਖੇਉ ਤਾਤਾ।", "ਹੇ ਪ੍ਰਭੁ ਅਰਜ ਕਰੋਂ ਇਕ ਤੁਮਸੋ, ਕ੍ਰਿਪਾ ਦ੍ਰਿਸ਼੍ਟਿ ਕੇ ਬਰਨੌਂ ਹਮਸੋ। ਸਰਗੁਨ ਰਾਮਕ੍ਰਿਸ਼੍ਣ ਅਵਤਾਰਾ, ਤਾਕੋ ਮਾਨੇ ਸਬ ਸੰਸਾਰਾ। ਜਨਮ ਤਿਥਿ ਤਿਹੁੰਪੁਰ ਅਧਿਕਾਰੀ, ਰਿਸ਼ਿ ਗੰਧਰਵ ਮਾਨੇ ਨਰ ਨਾਰੀ।"],
+              "en": ["|| Satyanaam || Dharmadas chit ati harshaaee, prabhu leelaa tum barani na jaaee | Amit kalaa jeevan sukhadaataa, bhav boorat gahi raakheu taataa |", "He prabhu araj karon ik tumaso, kripaa drishti ke baranaun hamaso | Saragun Raamakrishna avataaraa, taako maane sab sansaaraa | Janam tithi tihunpur adhikaaree, rishi gandharv maane nar naaree |"],
+              "bhavarth": {
+                "hi": "धनी धर्मदास साहेब अत्यंत प्रसन्न चित्त से विनती करते हैं—हे प्रभु, आपकी दिव्य लीला अवर्णनीय है; संसार के लोग सगुण अवतारों की जन्म-तिथि और व्रत बड़े उत्साह से मनाते हैं।",
+                "pb": "ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਪ੍ਰਸੰਨ ਚਿੱਤ ਨਾਲ ਬੇਨਤੀ ਕਰਦੇ ਹਨ—ਹੇ ਪ੍ਰਭੂ, ਤੁਹਾਡੀ ਲੀਲ੍ਹਾ ਅਕੱਥ ਹੈ; ਸੰਸਾਰ ਦੇ ਲੋਕ ਸਗੁਣ ਅਵਤਾਰਾਂ ਦੀ ਜਨਮ-ਤਿਥੀ ਅਤੇ ਵਰਤ ਬੜੇ ਉਤਸ਼ਾਹ ਨਾਲ ਮਨਾਉਂਦੇ ਹਨ।",
+                "en": "With an overjoyed heart, Dhani Dharmadas prays: O Lord, Your divine play is beyond description; the world celebrates the birth anniversaries and observances of incarnations with great devotion."
+              }
+            },
+            {
+              "hi": ["कर्म देह को बड़ो महातम, व्रत करे और साधे आतम। निरगुन आप प्रगट तन धारा, निहकामी शरीर विस्तारा।", "सो तिथि प्रगट सुनू संक्षेपा, ताहि महातम कहिए लेपा। पूनों आदि उपासन कहेऊ, जन्म तिथि काहे गोय रहेऊ। कृपा सिंधु दीन्हा मोहि भारा, ताते पूछो यह व्यवहारा। बरसाइत फल कहिए सांई, मैं पूछो प्रभु दास की नांई। अस कहीं परेउ चरण अधीना, प्रभु उठाय निजकर गहि लीना।"],
+              "pb": ["ਕਰ੍ਮ ਦੇਹ ਕੋ ਬੜੋ ਮਹਾਤਮ, ਵ੍ਰਤ ਕਰੇ ਔਰ ਸਾਧੇ ਆਤਮ। ਨਿਰਗੁਨ ਆਪ ਪ੍ਰਗਟ ਤਨ ਧਾਰਾ, ਨਿਹਕਾਮੀ ਸ਼ਰੀਰ ਵਿਸ੍ਤਾਰਾ।", "ਸੋ ਤਿਥਿ ਪ੍ਰਗਟ ਸੁਨੂ ਸੰਕ੍ਸ਼ੇਪਾ, ਤਾਹਿ ਮਹਾਤਮ ਕਹਿਏ ਲੇਪਾ। ਪੂਨੋਂ ਆਦਿ ਉਪਾਸਨ ਕਹੇਊ, ਜਨਮ ਤਿਥਿ ਕਾਹੇ ਗੋਯ ਰਹੇਊ। ਕ੍ਰਿਪਾ ਸਿੰਧੁ ਦੀਨ੍ਹਾ ਮੋਹਿ ਭਾਰਾ, ਤਾਤੇ ਪੂਛੋ ਯਹ ਵ੍ਯਵਹਾਰਾ। ਬਰਸਾਇਤ ਫਲ ਕਹਿਏ ਸਾਂਈ, ਮੈਂ ਪੂਛੋ ਪ੍ਰਭੁ ਦਾਸ ਕੀ ਨਾਂਈ। ਅਸ ਕਹੀਂ ਪਰੇਉ ਚਰਣ ਅਧੀਨਾ, ਪ੍ਰਭੁ ਉਠਾਯ ਨਿਜਕਰ ਗਹਿ ਲੀਨਾ।"],
+              "en": ["Karm deh ko baro mahaatam, vrat kare aur saadhe aatam | Niragun aap pragat tan dhaaraa, nihakaamee shareer vistaaraa |", "So tithi pragat sunoo sankshepaa, taahi mahaatam kahiye lepaa | Poonon aadi upaasan kaheoo, janam tithi kaahe goy raheoo | Kripaa sindhu deenhaa mohi bhaaraa, taate poochho yah vyavahaaraa | Barasaait phal kahiye saanee, main poochho prabhu daas kee naanee | As kaheen pareu charan adheenaa, prabhu uthaay nijakar gahi leenaa |"],
+              "bhavarth": {
+                "hi": "आप निर्गुण परम तत्व होते हुए भी जीवों के कल्याण हेतु निष्काम देह धारण कर प्रकट हुए—आपने पूनो उपासना तो बताई पर अपनी प्राकट्य तिथि 'बरसाइत' का महात्म्य क्यों गुप्त रखा? यह कहकर धर्मदास साहेब चरणों में गिर पड़े और सतगुरु ने उन्हें प्रेम से उठा लिया।",
+                "pb": "ਤੁਸੀਂ ਨਿਰਗੁਣ ਪਰਮ ਤੱਤ ਹੁੰਦੇ ਹੋਏ ਵੀ ਜੀਵਾਂ ਦੇ ਭਲੇ ਲਈ ਨਿਸ਼ਕਾਮ ਸਰੂਪ ਧਾਰ ਕੇ ਪ੍ਰਗਟ ਹੋਏ—ਤੁਸੀਂ ਪੂਨੋ ਉਪਾਸਨਾ ਤਾਂ ਦੱਸੀ ਪਰ ਆਪਣੀ ਪ੍ਰਗਟ-ਤਿਥੀ 'ਬਰਸਾਇਤ' ਦੀ ਮਹਿਮਾ ਕਿਉਂ ਗੁਪਤ ਰੱਖੀ?",
+                "en": "Being the transcendent Reality, You manifested in selfless form for the upliftment of souls—having revealed Poono, why did You keep the glory of Your appearance day 'Barsait' hidden? So saying, Dharmadas fell at the Master's feet and was tenderly lifted up."
+              }
+            },
+            {
+              "hi": ["सतगुरू वचन — धर्मदास तुम संत सुजाना, भल पूछ्यो तुम यह निज ज्ञाना। जो बूझो सो सब कहों तुमहीं, तुम तो प्रान प्रिय हो हमहीं।", "निज मुख आप स्तुति ना करहूं, तुम पूछो तो गोय न धरहूं। अब भाखों प्रगट तिथि लेखा, धर्मदास चित करो परेखा।"],
+              "pb": ["ਸਤਗੁਰੂ ਵਚਨ — ਧਰਮਦਾਸ ਤੁਮ ਸੰਤ ਸੁਜਾਨਾ, ਭਲ ਪੂਛ੍ਯੋ ਤੁਮ ਯਹ ਨਿਜ ਗ੍ਯਾਨਾ। ਜੋ ਬੂਝੋ ਸੋ ਸਬ ਕਹੋਂ ਤੁਮਹੀਂ, ਤੁਮ ਤੋ ਪ੍ਰਾਨ ਪ੍ਰਿਯ ਹੋ ਹਮਹੀਂ।", "ਨਿਜ ਮੁਖ ਆਪ ਸ੍ਤੁਤਿ ਨਾ ਕਰਹੂੰ, ਤੁਮ ਪੂਛੋ ਤੋ ਗੋਯ ਨ ਧਰਹੂੰ। ਅਬ ਭਾਖੋਂ ਪ੍ਰਗਟ ਤਿਥਿ ਲੇਖਾ, ਧਰਮਦਾਸ ਚਿਤ ਕਰੋ ਪਰੇਖਾ।"],
+              "en": ["Satguru Vachan — Dharmadas tum sant sujaanaa, bhal poochhyo tum yah nij gyaanaa | Jo boojho so sab kahon tumaheen, tum to praan priya ho hamaheen |", "Nij mukh aap stuti naa karahoon, tum poochho to goy na dharahoon | Ab bhaakhon pragat tithi lekhaa, Dharmadas chit karo parekhaa |"],
+              "bhavarth": {
+                "hi": "सतगुरु कबीर साहेब कहते हैं—हे धर्मदास, तुम परम विवेकी संत हो और मुझे प्राणों से भी प्रिय हो; मैं अपने मुख से अपनी महिमा नहीं गाता था, पर अब तुम्हारे पूछने पर अपनी प्राकट्य तिथि का पूरा रहस्य स्पष्ट करता हूँ।",
+                "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ—ਹੇ ਧਰਮਦਾਸ, ਤੁਸੀਂ ਸਿਆਣੇ ਸੰਤ ਹੋ ਅਤੇ ਮੈਨੂੰ ਪ੍ਰਾਣਾਂ ਤੋਂ ਪਿਆਰੇ ਹੋ; ਮੈਂ ਆਪਣੇ ਮੂੰਹੋਂ ਆਪਣੀ ਵਡਿਆਈ ਨਹੀਂ ਕਰਦਾ, ਪਰ ਹੁਣ ਤੁਹਾਡੇ ਪੁੱਛਣ ਉੱਤੇ ਪ੍ਰਗਟ-ਤਿਥੀ ਦਾ ਭੇਦ ਦੱਸਦਾ ਹਾਂ।",
+                "en": "Satguru Kabir replies: O Dharmadas, you are a wise saint dearer to Me than life itself; I do not praise Myself unasked, yet at your inquiry I now unfold the full account of My manifestation day."
+              }
+            },
+            {
+              "hi": ["पूर्व कहेऊं तोहि यह व्यवहारा, त्रेता मुनीन्द्र सुकृत अवतारा। बरसाइत तिथि मम अति पावन, कर्म भ्रम भव रोग नशावन।", "पूनो बारह मास मों आवे, व्रत करे हंसा घर जावे। वर्ष दिन में बरसाइत होई, ता दिन व्रत करे सब कोई। ज्ञान विज्ञान कठिन धर्मदासा, सब जीवन की कर्म उपासा। ज्ञान विज्ञान जाने नहिं, दिया कर्म छिटकाय। कहैं कबीर सो आतमा, सहजहि नरके जाय।।"],
+              "pb": ["ਪੂਰਵ ਕਹੇਊਂ ਤੋਹਿ ਯਹ ਵ੍ਯਵਹਾਰਾ, ਤ੍ਰੇਤਾ ਮੁਨੀੰਦ੍ਰ ਸੁਕ੍ਰਿਤ ਅਵਤਾਰਾ। ਬਰਸਾਇਤ ਤਿਥਿ ਮਮ ਅਤਿ ਪਾਵਨ, ਕਰ੍ਮ ਭ੍ਰਮ ਭਵ ਰੋਗ ਨਸ਼ਾਵਨ।", "ਪੂਨੋ ਬਾਰਹ ਮਾਸ ਮੋਂ ਆਵੇ, ਵ੍ਰਤ ਕਰੇ ਹੰਸਾ ਘਰ ਜਾਵੇ। ਵਰਸ਼ ਦਿਨ ਮੇਂ ਬਰਸਾਇਤ ਹੋਈ, ਤਾ ਦਿਨ ਵ੍ਰਤ ਕਰੇ ਸਬ ਕੋਈ। ਗ੍ਯਾਨ ਵਿਗ੍ਯਾਨ ਕਠਿਨ ਧਰਮਦਾਸਾ, ਸਬ ਜੀਵਨ ਕੀ ਕਰ੍ਮ ਉਪਾਸਾ। ਗ੍ਯਾਨ ਵਿਗ੍ਯਾਨ ਜਾਨੇ ਨਹਿਂ, ਦਿਯਾ ਕਰ੍ਮ ਛਿਟਕਾਯ। ਕਹੈਂ ਕਬੀਰ ਸੋ ਆਤਮਾ, ਸਹਜਹਿ ਨਰਕੇ ਜਾਯ।।"],
+              "en": ["Poorva kaheoon tohi yah vyavahaaraa, Tretaa Muneendra Sukrit avataaraa | Barasaait tithi mam ati paavan, karm bhram bhav rog nashaavan |", "Poono baarah maas mon aave, vrat kare hansaa ghar jaave | Varsh din mein Barasaait hoee, taa din vrat kare sab koee | Gyaan vigyaan kathin Dharmadaasaa, sab jeevan kee karm upaasaa | Gyaan vigyaan jaane nahin, diyaa karm chhitakaay | Kahain Kabir so aatamaa, sahajahi narake jaay ||"],
+              "bhavarth": {
+                "hi": "बरसाइत की पावन तिथि कर्म, भ्रम और भव-रोगों का नाश करने वाली है—जैसे बारह महीनों में पूनो आती है वैसे ही वर्ष में एक बार बरसाइत आती है; बिना आत्म-ज्ञान जाने जो शुभ कर्म और मर्यादा भी छोड़ देता है उसका पतन हो जाता है।",
+                "pb": "ਬਰਸਾਇਤ ਦੀ ਪਾਵਨ ਤਿਥੀ ਕਰਮ, ਭਰਮ ਤੇ ਭਵ-ਰੋਗ ਨਾਸ਼ ਕਰਨ ਵਾਲੀ ਹੈ—ਜਿਵੇਂ ਬਾਰਾਂ ਮਹੀਨਿਆਂ ਵਿੱਚ ਪੂਨੋ ਆਉਂਦੀ ਹੈ ਤਿਵੇਂ ਸਾਲ ਵਿੱਚ ਇੱਕ ਵਾਰ ਬਰਸਾਇਤ ਆਉਂਦੀ ਹੈ; ਆਤਮ-ਗਿਆਨ ਤੋਂ ਬਿਨਾਂ ਸ਼ੁੱਭ ਕਰਮ ਵੀ ਤਿਆਗਣ ਵਾਲੇ ਦਾ ਪਤਨ ਹੁੰਦਾ ਹੈ।",
+                "en": "The sacred day of Barsait destroys karmic delusion and worldly suffering—just as Poono comes monthly, Barsait comes once each year; abandoning noble discipline without true wisdom leads the soul astray."
+              }
+            },
+                        {
+              "hi": ["सुनो धर्मदास ताकर व्यवहारा, जो कोई साधु होय उबारा। शब्द सरूपी हमरी देही, नाहिन पांच पचीस सनेही।", "सो प्रगटेउ भक्तन के काजा, ताल मांही हम आनि विराजा। सम्वत ग्यारह सौ बीस प्रमाना, जेठ मध्यं बरसाइत जाना।"],
+              "pb": ["ਸੁਨੋ ਧਰਮਦਾਸ ਤਾਕਰ ਵ੍ਯਵਹਾਰਾ, ਜੋ ਕੋਈ ਸਾਧੁ ਹੋਯ ਉਬਾਰਾ। ਸ਼ਬਦ ਸਰੂਪੀ ਹਮਰੀ ਦੇਹੀ, ਨਾਹਿਨ ਪਾਂਚ ਪਚੀਸ ਸਨੇਹੀ।", "ਸੋ ਪ੍ਰਗਟੇਉ ਭਕ੍ਤਨ ਕੇ ਕਾਜਾ, ਤਾਲ ਮਾਂਹਿ ਹਮ ਆਨਿ ਵਿਰਾਜਾ। ਸਮ੍ਵਤ ਗ੍ਯਾਰਹ ਸੌ ਬੀਸ ਪ੍ਰਮਾਨਾ, ਜੇਠ ਮਧ੍ਯੰ ਬਰਸਾਇਤ ਜਾਨਾ।"],
+              "en": ["Suno Dharmadas taakar vyavahaaraa, jo koee saadhu hoy ubaaraa | Shabad sarupee hamaree dehee, naahin paanch pachees sanehee |", "So pragateu bhaktan ke kaajaa, taal maanhi ham aani viraajaa | Samvat gyaarah sau bees pramaanaa, Jeth madhyam Barasaait jaanaa |"],
+              "bhavarth": {
+                "hi": "हमारा स्वरूप पांच तत्व व पच्चीस प्रकृतियों से रहित शुद्ध शब्द-स्वरूप है; भक्तों के उद्धार हेतु ज्येष्ठ मास की बरसाइत तिथि को काशी के लहरतारा सरोवर में कमल-दल पर हमने बाल-स्वरूप धारण कर दर्शन दिए।",
+                "pb": "ਸਾਡਾ ਸਰੂਪ ਪੰਜ ਤੱਤਾਂ ਤੋਂ ਪਰੇ ਸ਼ੁੱਧ ਸ਼ਬਦ-ਸਰੂਪ ਹੈ; ਭਗਤਾਂ ਦੇ ਉਧਾਰ ਲਈ ਜੇਠ ਮਹੀਨੇ ਦੀ ਬਰਸਾਇਤ ਤਿਥੀ ਨੂੰ ਲਹਿਰਤਾਰਾ ਸਰੋਵਰ ਵਿੱਚ ਕਮਲ ਉੱਤੇ ਅਸੀਂ ਬਾਲ-ਸਰੂਪ ਧਾਰ ਕੇ ਬਿਰਾਜੇ।",
+                "en": "My form is pure Word beyond the five elements; for the upliftment of devotees, on Barsait in the month of Jyeshtha, I manifested in infant form upon the waters of Lahartara."
+              }
+            },
+            {
+              "hi": ["बालक को तन तब धर लीन्हा, गण गन्धर्व देखि मोहि चीन्हा। कहहीं परस्पर बारम्बारा, साहेब लीन्ह मनुज अवतारा।", "चहुंदिशि दमके दामिनी भारी, श्वेत भ्रमर तहवां गुंजारी। साहेब आप विराजे तहवां, जल सय्या पुरइन पर जहवां।"],
+              "pb": ["ਬਾਲਕ ਕੋ ਤਨ ਤਬ ਧਰ ਲੀਨ੍ਹਾ, ਗਣ ਗੰਧਰਵ ਦੇਖਿ ਮੋਹਿ ਚੀਨ੍ਹਾ। ਕਹਹੀਂ ਪਰਸ੍ਪਰ ਬਾਰਮ੍ਬਾਰਾ, ਸਾਹੇਬ ਲੀਨ੍ਹ ਮਨੁਜ ਅਵਤਾਰਾ।", "ਚਹੁੰਦਿਸ਼ਿ ਦਮਕੇ ਦਾਮਿਨੀ ਭਾਰੀ, ਸ਼੍ਵੇਤ ਭ੍ਰਮਰ ਤਹਵਾਂ ਗੁੰਜਾਰੀ। ਸਾਹੇਬ ਆਪ ਵਿਰਾਜੇ ਤਹਵਾਂ, ਜਲ ਸੱਯਾ ਪੁਰਇਨ ਪਰ ਜਹਵਾਂ।"],
+              "en": ["Baalak ko tan tab dhar leenhaa, gan gandharv dekhi mohi cheenhaa | Kahaheen paraspar baarambaaraa, Saheb leenh manuj avataaraa |", "Chahundishi damake daaminee bhaaree, shvet bhramar tahavaan gunjaaree | Saheb aap viraaje tahavaan, jal sayyaa purain par jahavaan |"],
+              "bhavarth": {
+                "hi": "उस दिव्य बाल-स्वरूप को देखकर गण और गंधर्व पहचान गए और हर्षित होकर कहने लगे कि साहेब ने जगत के उद्धार हेतु अवतार लिया है—चारों दिशाओं में दिव्य प्रकाश चमक रहा था और श्वेत भ्रमर गुंजार कर रहे थे।",
+                "pb": "ਉਸ ਦਿਵਯ ਬਾਲ-ਸਰੂਪ ਨੂੰ ਦੇਖ ਕੇ ਗਣ ਤੇ ਗੰਧਰਵ ਪਛਾਣ ਗਏ—ਚਾਰੋਂ ਦਿਸ਼ਾਵਾਂ ਵਿੱਚ ਦਿਵਯ ਪ੍ਰਕਾਸ਼ ਚਮਕ ਰਿਹਾ ਸੀ ਅਤੇ ਕਮਲ ਦੇ ਪੱਤੇ ਉੱਤੇ ਸਾਹੇਬ ਬਿਰਾਜਮਾਨ ਸਨ।",
+                "en": "Celestial beings recognized that radiant infant form and rejoiced that Saheb had manifested; divine light flashed in every direction as white bees hummed over the lotus leaf."
+              }
+            },
+            {
+              "hi": ["चन्दन साहु की नारी, प्रथमें ले गई मोहि। साहु त्रास नारी दई, हँसे लोक सब तोहि।।", "तब सो वहां पँवारेउ, जल महँ दीन्ह खसाय। देह धरि हम धर्मनि, भक्त हेतु दुख पाय।। तेहि पीछे जोलहा मोहि पावा, धर्मदास तोहि वरनि सुनावा।"],
+              "pb": ["ਚੰਦਨ ਸਾਹੁ ਕੀ ਨਾਰੀ, ਪ੍ਰਥਮੇਂ ਲੇ ਗਈ ਮੋਹਿ। ਸਾਹੁ ਤ੍ਰਾਸ ਨਾਰੀ ਦਈ, ਹੰਸੇ ਲੋਕ ਸਬ ਤੋਹਿ।।", "ਤਬ ਸੋ ਵਹਾਂ ਪੌਂਵਾਰੇਉ, ਜਲ ਮਹੰ ਦੀਨ੍ਹ ਖਸਾਯ। ਦੇਹ ਧਰਿ ਹਮ ਧਰਮਨਿ, ਭਕ੍ਤ ਹੇਤੁ ਦੁਖ ਪਾਯ।। ਤੇਹਿ ਪੀਛੇ ਜੋਲਹਾ ਮੋਹਿ ਪਾਵਾ, ਧਰਮਦਾਸ ਤੋਹਿ ਵਰਨਿ ਸੁਨਾਵਾ।"],
+              "en": ["Chandan Saahu kee naaree, prathamein le gaee mohi | Saahu traas naaree daee, hanse lok sab tohi ||", "Tab so vahaan panvaareu, jal mahan deenh khasaay | Deh dhari ham Dharamani, bhakt hetu dukh paay || Tehi peechhe jolahaa mohi paavaa, Dharmadas tohi varani sunaavaa |"],
+              "bhavarth": {
+                "hi": "सर्वप्रथम चंदन साहु की पत्नी हमें घर ले गई, किंतु लोक-लाज और पति के भय से उसने पुनः जल में छोड़ दिया—भक्तों के हित हेतु हमने यह लीला की और उसके पश्चात जुलाहा दंपति (नीरू-नीमा) ने हमें प्राप्त किया।",
+                "pb": "ਪਹਿਲਾਂ ਚੰਦਨ ਸਾਹੂ ਦੀ ਪਤਨੀ ਸਾਨੂੰ ਲੈ ਗਈ, ਪਰ ਲੋਕ-ਲਾਜ ਦੇ ਡਰੋਂ ਮੁੜ ਜਲ ਵਿੱਚ ਛੱਡ ਆਈ—ਇਸ ਪਿੱਛੋਂ ਜੁਲਾਹਾ ਦੰਪਤੀ (ਨੀਰੂ-ਨੀਮਾ) ਨੇ ਸਾਨੂੰ ਪਾਇਆ।",
+                "en": "First Chandan Sahu's wife carried Me home, yet fearing social censure returned Me to the water—for the sake of devotees I enacted this play until the weaver couple found Me."
+              }
+            },
+            {
+              "hi": ["बरसाइत तिथि माने संसारा, तादिन करहि आनन्द अपारा। धर्मदास जो तुम्हरी इच्छा, तुमहू करो सन्त महोच्छा।", "चौका आदि यज्ञ पुनि कीजे, मंगल वस्तु सकल पुनि लीजे। साधु संत मिलि मंगल गावो, घण्टा शंख वाजिन्त्र बजाओ।"],
+              "pb": ["ਬਰਸਾਇਤ ਤਿਥਿ ਮਾਨੇ ਸੰਸਾਰਾ, ਤਾਦਿਨ ਕਰਹਿ ਆਨੰਦ ਅਪਾਰਾ। ਧਰਮਦਾਸ ਜੋ ਤੁਮ੍ਹਰੀ ਇੱਛਾ, ਤੁਮਹੂ ਕਰੋ ਸਨ੍ਤ ਮਹੋੱਛਾ।", "ਚੌਕਾ ਆਦਿ ਯਗ੍ਯ ਪੁਨਿ ਕੀਜੇ, ਮੰਗਲ ਵਸ੍ਤੁ ਸਕਲ ਪੁਨਿ ਲੀਜੇ। ਸਾਧੁ ਸੰਤ ਮਿਲਿ ਮੰਗਲ ਗਾਵੋ, ਘਣ੍ਟਾ ਸ਼ੰਖ ਵਾਜਿੰਤ੍ਰ ਬਜਾਓ।"],
+              "en": ["Barasaait tithi maane sansaaraa, taadin karahi aanand apaaraa | Dharmadas jo tumharee ichchhaa, tumahoo karo sant mahochchhaa |", "Chaukaa aadi yagya puni keeje, mangal vastu sakal puni leeje | Saadhu sant mili mangal gaavo, ghantaa shankh vaajintra bajaao |"],
+              "bhavarth": {
+                "hi": "हे धर्मदास, बरसाइत के पावन दिन तुम भी संतों के साथ महोत्सव मनाओ—मंगल वस्तुएँ सजाकर चौका-यज्ञ करो और साधु-संतों के संग मिलकर मंगल गान व कीर्तन करो।",
+                "pb": "ਹੇ ਧਰਮਦਾਸ, ਬਰਸਾਇਤ ਵਾਲੇ ਦਿਨ ਤੁਸੀਂ ਵੀ ਸੰਤਾਂ ਨਾਲ ਮਿਲ ਕੇ ਮਹੋਤਸਵ ਮਨਾਓ—ਚੌਕਾ ਸਜਾਓ ਅਤੇ ਸਾਧੂ-ਸੰਤਾਂ ਨਾਲ ਮਿਲ ਕੇ ਮੰਗਲ ਗਾਓ।",
+                "en": "O Dharmadas, celebrate this sacred Barsait festival with saints—arrange auspicious offerings for Chauka and sing sacred hymns together in fellowship."
+              }
+            },
+                        {
+              "hi": ["दोय पहर ब्रत पुनि करिए, मम हित लाग प्रेम अनुसरिए। संवत भर के दोष नसाई, प्रति संवत् यह कीजे भाई।", "सकल पाप तब दूर पराई, काया कष्ट सकल मिटि जाई। जब सतसुकृत होय समाई, सकल पाप सहजे मिटि जाई।"],
+              "pb": ["ਦੋਯ ਪਹਰ ਬ੍ਰਤ ਪੁਨਿ ਕਰਿਏ, ਮਮ ਹਿਤ ਲਾਗ ਪ੍ਰੇਮ ਅਨੁਸਰੀਏ। ਸਮ੍ਵਤ ਭਰ ਕੇ ਦੋਸ਼ ਨਸਾਈ, ਪ੍ਰਤਿ ਸਮ੍ਵਤ ਯਹ ਕੀਜੇ ਭਾਈ।", "ਸਕਲ ਪਾਪ ਤਬ ਦੂਰ ਪਰਾਈ, ਕਾਯਾ ਕਸ਼੍ਟ ਸਕਲ ਮਿਟਿ ਜਾਈ। ਜਬ ਸਤਸੁਕ੍ਰਿਤ ਹੋਯ ਸਮਾਈ, ਸਕਲ ਪਾਪ ਸਹਜੇ ਮਿਟਿ ਜਾਈ।"],
+              "en": ["Doy pahar brat puni karie, mam hit laag prem anusarie | Samvat bhar ke dosh nasaaee, prati samvat yah keeje bhaaee |", "Sakal paap tab door paraaee, kaayaa kasht sakal miti jaaee | Jab satasukrit hoy samaaee, sakal paap sahaje miti jaaee |"],
+              "bhavarth": {
+                "hi": "प्रतिवर्ष बरसाइत के दिन प्रेमपूर्वक दो पहर उपवास और भजन करने से वर्ष भर के दोष व शारीरिक-मानसिक कष्ट दूर होते हैं तथा हृदय में सत्यसुकृत का वास होने से समस्त पाप सहज ही मिट जाते हैं।",
+                "pb": "ਹਰ ਸਾਲ ਬਰਸਾਇਤ ਵਾਲੇ ਦਿਨ ਪ੍ਰੇਮ ਨਾਲ ਵਰਤ ਅਤੇ ਸਿਮਰਨ ਕਰਨ ਨਾਲ ਸਾਲ ਭਰ ਦੇ ਦੋਸ਼ ਤੇ ਕਸ਼ਟ ਦੂਰ ਹੋ ਜਾਂਦੇ ਹਨ ਅਤੇ ਸਾਰੇ ਪਾਪ ਸਹਿਜ ਹੀ ਮਿਟ ਜਾਂਦੇ ਹਨ।",
+                "en": "Observing a loving fast and remembrance each year on Barsait dissolves the year's faults and bodily afflictions, washing away all sins as Satya Sukrit abides within."
+              }
+            },
+            {
+              "hi": ["यज्ञ पुरूष हम है धर्मदासू, हमरो तिथि यह करो प्रकाशू। यद्यपि होय त्रिगुण सो न्यारा, तदपि न छोड़ो यह व्यवहारा।", "धर्मनि तुमसो कहो विचारा, सकल धर्म पर यह ब्रत सारा। श्रुति पुराण यह तिथि को गावे, बट पूजे यहि बात मनावे।"],
+              "pb": ["ਯਗ੍ਯ ਪੁਰੂਸ਼ ਹਮ ਹੈ ਧਰਮਦਾਸੂ, ਹਮਰੋ ਤਿਥਿ ਯਹ ਕਰੋ ਪ੍ਰਕਾਸ਼ੂ। ਯਦ੍ਯਪਿ ਹੋਯ ਤ੍ਰਿਗੁਣ ਸੋ ਨ੍ਯਾਰਾ, ਤਦਪਿ ਨ ਛੋੜੋ ਯਹ ਵ੍ਯਵਹਾਰਾ।", "ਧਰਮਨਿ ਤੁਮਸੋ ਕਹੋ ਵਿਚਾਰਾ, ਸਕਲ ਧਰ੍ਮ ਪਰ ਯਹ ਬ੍ਰਤ ਸਾਰਾ। ਸ਼੍ਰੁਤਿ ਪੁਰਾਣ ਯਹ ਤਿਥਿ ਕੋ ਗਾਵੇ, ਬਟ ਪੂਜੇ ਯਹਿ ਬਾਤ ਮਨਾਵੇ।"],
+              "en": ["Yagya purush ham hai Dharmadaasoo, hamaro tithi yah karo parkaashoo | Yadyapi hoy trigun so nyaaraa, tadapi na chhoro yah vyavahaaraa |", "Dharamani tumaso kaho vichaaraa, sakal dharm par yah brat saaraa | Shruti puraan yah tithi ko gaave, bat pooje yahi baat manaave |"],
+              "bhavarth": {
+                "hi": "हे धर्मदास, यद्यपि हम त्रिगुण माया से सर्वथा न्यारे हैं, फिर भी लोक-कल्याण हेतु इस पावन तिथि का प्रकाश करो; संसारी लोग तो इस दिन बाहरी वट-वृक्ष की पूजा करते हैं, पर तुम जागृत सत्य-तत्व की उपासना करो।",
+                "pb": "ਹੇ ਧਰਮਦਾਸ, ਭਾਵੇਂ ਅਸੀਂ ਤਿੰਨਾਂ ਗੁਣਾਂ ਤੋਂ ਨਿਆਰੇ ਹਾਂ, ਫਿਰ ਵੀ ਸੰਗਤ ਦੇ ਭਲੇ ਲਈ ਇਸ ਤਿਥੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਕਰੋ; ਲੋਕ ਇਸ ਦਿਨ ਬਾਹਰੀ ਬੋਹੜ ਦੀ ਪੂਜਾ ਕਰਦੇ ਹਨ, ਪਰ ਤੁਸੀਂ ਜਾਗ੍ਰਿਤ ਸੱਚ ਦੀ ਉਪਾਸਨਾ ਕਰੋ।",
+                "en": "O Dharmadas, though beyond the three cosmic qualities, illuminate this sacred occasion for the upliftment of seekers; while the world worships an outward banyan tree on this day, honor the awakened Truth."
+              }
+            },
+            {
+              "hi": ["वृक्ष मांहि बहु प्रेम जनावे, जागृत पीव को भेद न पावे। तुम धर्मनि जाग्रत फल लेहू, जाग्रत होय जाग्रत कह देहू।", "बट पूजे सकलो त्रिय जाई, करे मनोरथ मन चित लाई। ये ही विधि सो करे संसारा, भेद न जाने मूढ़ गंवारा।"],
+              "pb": ["ਵ੍ਰਿਕ੍ਸ਼ ਮਾਂਹਿ ਬਹੁ ਪ੍ਰੇਮ ਜਨਾਵੇ, ਜਾਗ੍ਰਿਤ ਪੀਵ ਕੋ ਭੇਦ ਨ ਪਾਵੇ। ਤੁਮ ਧਰਮਨਿ ਜਾਗ੍ਰਿਤ ਫਲ ਲੇਹੂ, ਜਾਗ੍ਰਿਤ ਹੋਯ ਜਾਗ੍ਰਿਤ ਕਹ ਦੇਹੂ।", "ਬਟ ਪੂਜੇ ਸਕਲੋ ਤ੍ਰਿਯ ਜਾਈ, ਕਰੇ ਮਨੋਰਥ ਮਨ ਚਿਤ ਲਾਈ। ਯੇ ਹੀ ਵਿਧਿ ਸੋ ਕਰੇ ਸੰਸਾਰਾ, ਭੇਦ ਨ ਜਾਨੇ ਮੂੜ੍ਹ ਗੰਵਾਰਾ।"],
+              "en": ["Vriksh maanhi bahu prem janaave, jaagrit peev ko bhed na paave | Tum Dharamani jaagrat phal lehoo, jaagrat hoy jaagrat kah dehoo |", "Bat pooje sakalo triya jaaee, kare manorath man chit laaee | Ye hee vidhi so kare sansaaraa, bhed na jaane moorh ganvaaraa |"],
+              "bhavarth": {
+                "hi": "जड़ वृक्ष की पूजा करने से जीव को घट के भीतर विराजमान जागृत प्रियतम का भेद नहीं मिलता; हे धर्मदास, तुम स्वयं आत्म-जागृत होकर जीवों को भी जागृत सत्य-भक्ति का संदेश दो।",
+                "pb": "ਜੜ੍ਹ ਰੁੱਖ ਦੀ ਪੂਜਾ ਕਰਨ ਨਾਲ ਅੰਦਰ ਵੱਸਦੇ ਜਾਗ੍ਰਿਤ ਪ੍ਰੀਤਮ ਦਾ ਭੇਦ ਨਹੀਂ ਮਿਲਦਾ; ਹੇ ਧਰਮਦਾਸ, ਤੁਸੀਂ ਆਪ ਜਾਗ੍ਰਿਤ ਹੋ ਕੇ ਜੀਵਾਂ ਨੂੰ ਵੀ ਸੱਚੀ ਭਗਤੀ ਦਾ ਉਪਦੇਸ਼ ਦਿਓ।",
+                "en": "Outward tree worship fails to reveal the awakened Beloved within; O Dharmadas, be spiritually awakened yourself and share that living truth with all."
+              }
+            },
+            {
+              "hi": ["धर्मदास जो पूछेव मोसो, सो सब कथा कह्यौ मैं तोसो। महापुरूष यह बचन उचारा, ज्ञानी कलियुग प्रगट संसारा। नीमा नीरू दरशन पाई, सो तिथि महातम कहो समुझाई।", "बरसाइत सम तिथि नहि आना, पार ब्रह्म अवतार अमाना। सो ज्ञानी धर्मनि कहं देहू, सकल हंस आपन कर लेहू। सो धर्मनि हम हृदये राखा, बिन पूछे नहिं तुमसे भाखा। जो कोई प्रेम सहित ब्रत ठाने, मम हित लाग बरसाइत माने।"],
+              "pb": ["ਧਰਮਦਾਸ ਜੋ ਪੂਛੇਵ ਮੋਸੋ, ਸੋ ਸਬ ਕਥਾ ਕਹ੍ਯੌ ਮੈਂ ਤੋਸੋ। ਮਹਾਪੁਰੂਸ਼ ਯਹ ਬਚਨ ਉਚਾਰਾ, ਗ੍ਯਾਨੀ ਕਲਿਯੁਗ ਪ੍ਰਗਟ ਸੰਸਾਰਾ। ਨੀਮਾ ਨੀਰੂ ਦਰਸ਼ਨ ਪਾਈ, ਸੋ ਤਿਥਿ ਮਹਾਤਮ ਕਹੋ ਸਮੁਝਾਈ।", "ਬਰਸਾਇਤ ਸਮ ਤਿਥਿ ਨਹਿ ਆਨਾ, ਪਾਰ ਬ੍ਰਹ੍ਮ ਅਵਤਾਰ ਅਮਾਨਾ। ਸੋ ਗ੍ਯਾਨੀ ਧਰਮਨਿ ਕਹੰ ਦੇਹੂ, ਸਕਲ ਹੰਸ ਆਪਨ ਕਰ ਲੇਹੂ। ਸੋ ਧਰਮਨਿ ਹਮ ਹ੍ਰਿਦਯੇ ਰਾਖਾ, ਬਿਨ ਪੂਛੇ ਨਹਿਂ ਤੁਮਸੇ ਭਾਖਾ। ਜੋ ਕੋਈ ਪ੍ਰੇਮ ਸਹਿਤ ਬ੍ਰਤ ਠਾਨੇ, ਮਮ ਹਿਤ ਲਾਗ ਬਰਸਾਇਤ ਮਾਨੇ।"],
+              "en": ["Dharmadas jo poochhev moso, so sab kathaa kahyau main toso | Mahaapurush yah bachan uchaaraa, gyaanee Kaliyug pragat sansaaraa | Neemaa Neeroo darashan paaee, so tithi mahaatam kaho samujhaaee |", "Barasaait sam tithi nahi aanaa, paar brahm avataar amaanaa | So gyaanee Dharamani kahan dehoo, sakal hans aapan kar lehoo | So Dharamani ham hiradaye raakhaa, bin poochhe nahin tumase bhaakhaa | Jo koee prem sahit brat thaane, mam hit laag Barasaait maane |"],
+              "bhavarth": {
+                "hi": "बरसाइत के समान कोई दूसरी तिथि नहीं है क्योंकि इस दिन परब्रह्म रूप सतगुरु प्रकट हुए और नीरू-नीमा ने दिव्य दर्शन पाए; जो भी साधक प्रेमपूर्वक इस दिन व्रत और भजन करता है, सतगुरु उसे अपना बना लेते हैं।",
+                "pb": "ਬਰਸਾਇਤ ਵਰਗੀ ਹੋਰ ਕੋਈ ਤਿਥੀ ਨਹੀਂ ਕਿਉਂਕਿ ਇਸ ਦਿਨ ਪਰਬ੍ਰਹਮ ਸਤਗੁਰੂ ਪ੍ਰਗਟ ਹੋਏ ਅਤੇ ਨੀਰੂ-ਨੀਮਾ ਨੇ ਦਰਸ਼ਨ ਪਾਏ; ਜੋ ਪ੍ਰੇਮ ਨਾਲ ਇਸ ਦਿਨ ਵਰਤ ਤੇ ਭਗਤੀ ਕਰਦਾ ਹੈ, ਸਤਗੁਰੂ ਉਸ ਨੂੰ ਆਪਣਾ ਬਣਾ ਲੈਂਦੇ ਹਨ।",
+                "en": "No day rivals Barsait, when the Supreme manifested and Niru-Nima beheld His darshan; whoever observes this day with heartfelt love is embraced as the Satguru's very own."
+              }
+            }
+          ]
+        },
+                {
+          "id": "barsait-2",
+          "order": 44,
+          "groupTitle": {
+            "hi": "अथ बरसाइत महात्मय",
+            "pb": "ਅਥ ਬਰਸਾਇਤ ਮਹਾਤਮਯ",
+            "en": "Ath Barsait Mahatmya"
+          },
+          "title": {
+            "hi": "बरसाइत महोत्सव विधि एवं महिमा (भाग २)",
+            "pb": "ਬਰਸਾਇਤ ਮਹੋਤਸਵ ਵਿਧਿ ਅਤੇ ਮਹਿਮਾ (ਭਾਗ ੨)",
+            "en": "Barsait Celebration & Glory (Part 2)"
+          },
+          "stanzas": [
+            {
+              "hi": ["धर्मदास बचन — हे प्रभु! आशीष दीजे मोही, बरसाइत हित बन्दों तोही। करो महोत्सव बहुत प्रकारा, कबीर नाम पर सरबस वारा।", "जो विधि हो सो तैसेहि भाखों, जाते जीव अमर घर राखों। मैं तो पुरूष आपको जानों, मन बच कर्म तुमहि पहिचानों।"],
+              "pb": ["ਧਰਮਦਾਸ ਬਚਨ — ਹੇ ਪ੍ਰਭੁ! ਆਸ਼ੀਸ਼ ਦੀਜੇ ਮੋਹੀ, ਬਰਸਾਇਤ ਹਿਤ ਬੰਦੋਂ ਤੋਹੀ। ਕਰੋ ਮਹੋਤਸਵ ਬਹੁਤ ਪ੍ਰਕਾਰਾ, ਕਬੀਰ ਨਾਮ ਪਰ ਸਰਬਸ ਵਾਰਾ।", "ਜੋ ਵਿਧਿ ਹੋ ਸੋ ਤੈਸੇਹਿ ਭਾਖੋਂ, ਜਾਤੇ ਜੀਵ ਅਮਰ ਘਰ ਰਾਖੋਂ। ਮੈਂ ਤੋ ਪੁਰੂਸ਼ ਆਪਕੋ ਜਾਨੋਂ, ਮਨ ਬਚ ਕਰ੍ਮ ਤੁਮਹਿ ਪਹਿਚਾਨੋਂ।"],
+              "en": ["Dharmadas Bachan — He Prabhu! Aasheesh deeje mohee, Barasaait hit bandon tohee | Karo mahotsav bahut prakaaraa, Kabir naam par sarabas vaaraa |", "Jo vidhi ho so taisehi bhaakhon, jaate jeev amar ghar raakhon | Main to Purush aapako jaanon, man bach karm tumahi pahichaanon |"],
+              "bhavarth": {
+                "hi": "धनी धर्मदास साहेब विनती करते हैं—हे प्रभु, मैं आपको ही मन, वचन और कर्म से परम पुरुष पहचानता हूँ और आपके नाम पर सर्वस्व न्योछावर करता हूँ; कृपया बरसाइत महोत्सव की संपूर्ण विधि समझाइए जिससे जीव अमर सतलोक प्राप्त कर सकें।",
+                "pb": "ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਬੇਨਤੀ ਕਰਦੇ ਹਨ—ਹੇ ਪ੍ਰਭੂ, ਮੈਂ ਤੁਹਾਨੂੰ ਹੀ ਮਨ, ਵਚਨ ਅਤੇ ਕਰਮ ਨਾਲ ਪਰਮ ਪੁਰਖ ਪਛਾਣਦਾ ਹਾਂ; ਕਿਰਪਾ ਕਰਕੇ ਬਰਸਾਇਤ ਮਹੋਤਸਵ ਦੀ ਪੂਰੀ ਵਿਧੀ ਸਮਝਾਓ ਜਿਸ ਨਾਲ ਜੀਵ ਅਮਰ ਸਤਲੋਕ ਪਾ ਸਕਣ।",
+                "en": "Dhani Dharmadas prays: O Lord, I recognize You in thought, word, and deed as the Supreme Being and surrender all to Your Name; reveal the complete observance of Barsait so souls may attain the Immortal Abode."
+              }
+            },
+            {
+              "hi": ["सतगुरू बचन — कहैं कबीर सुनहु धर्मदासू, करो महोत्सव संत नेवासू। सकल उपासन को मत सारा, निर्गुण ब्रह्म प्रगट तन धारा।", "अड़सठ तीर्थ पृथ्वी पैकर्मा, जन्म अटमी आदि ब्रत धर्मा। और कर्म जेते व्यवहारा, रामकृष्णादि दसों अवतारा।"],
+              "pb": ["ਸਤਗੁਰੂ ਬਚਨ — ਕਹੈਂ ਕਬੀਰ ਸੁਨਹੁ ਧਰਮਦਾਸੂ, ਕਰੋ ਮਹੋਤਸਵ ਸੰਤ ਨੇਵਾਸੂ। ਸਕਲ ਉਪਾਸਨ ਕੋ ਮਤ ਸਾਰਾ, ਨਿਰਗੁਣ ਬ੍ਰਹ੍ਮ ਪ੍ਰਗਟ ਤਨ ਧਾਰਾ।", "ਅੜਸਠ ਤੀਰਥ ਪ੍ਰਿਥ੍ਵੀ ਪੈਕਰਮਾ, ਜਨਮ ਅਟਮੀ ਆਦਿ ਬ੍ਰਤ ਧਰਮਾ। ਔਰ ਕਰ੍ਮ ਜੇਤੇ ਵ੍ਯਵਹਾਰਾ, ਰਾਮਕ੍ਰਿਸ਼੍ਣਾਦਿ ਦਸੋਂ ਅਵਤਾਰਾ।"],
+              "en": ["Satguru Bachan — Kahain Kabir sunahu Dharmadaasoo, karo mahotsav sant nevaasoo | Sakal upaasan ko mat saaraa, nirgun brahm pragat tan dhaaraa |", "Arasath teerath prithvee paikarmaa, janam atamee aadi brat dharmaa | Aur karm jete vyavahaaraa, Raamakrishnaadi dason avataaraa |"],
+              "bhavarth": {
+                "hi": "सतगुरु कबीर साहेब कहते हैं—हे धर्मदास, संतों को बुलाकर आनंदपूर्वक महोत्सव मनाओ; यही समस्त उपासनाओं का सार है क्योंकि निर्गुण ब्रह्म ने जीवों के उद्धार हेतु स्वयं प्रकट शरीर धारण किया है।",
+                "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ—ਹੇ ਧਰਮਦਾਸ, ਸੰਤਾਂ ਨੂੰ ਬੁਲਾ ਕੇ ਮਹੋਤਸਵ ਮਨਾਓ; ਇਹੀ ਸਾਰੀਆਂ ਉਪਾਸਨਾਵਾਂ ਦਾ ਸਾਰ ਹੈ ਕਿਉਂਕਿ ਨਿਰਗੁਣ ਬ੍ਰਹਮ ਨੇ ਜੀਵਾਂ ਦੇ ਉਧਾਰ ਲਈ ਪ੍ਰਗਟ ਸਰੂਪ ਧਾਰਿਆ ਹੈ।",
+                "en": "Satguru Kabir replies: O Dharmadas, gather the saints and celebrate joyfully; this is the essence of all worship, for the transcendent Supreme assumed manifest form to uplift souls."
+              }
+            },
+            {
+              "hi": ["वेद पुराण जहाँ तहाँ गावे, दस अवतार की भक्ति दृढ़ावे। कर्म काण्ड अनेक प्रकारा, ऋषि मुनि नाग किन्नर व्यवहारा।", "हम सब छांड़ एक व्रत कीन्हा, सो धर्मनि तुम निजकर चीन्हा। सकल पदारथ जो फल पावे, सोई फल इक बरसाइत आवे।"],
+              "pb": ["ਵੇਦ ਪੁਰਾਣ ਜਹਾਂ ਤਹਾਂ ਗਾਵੇ, ਦਸ ਅਵਤਾਰ ਕੀ ਭਕ੍ਤਿ ਦ੍ਰਿੜ੍ਹਾਵੇ। ਕਰ੍ਮ ਕਾਣ੍ਡ ਅਨੇਕ ਪ੍ਰਕਾਰਾ, ਰਿਸ਼ਿ ਮੁਨਿ ਨਾਗ ਕਿੰਨਰ ਵ੍ਯਵਹਾਰਾ।", "ਹਮ ਸਬ ਛਾਂੜ ਏਕ ਵ੍ਰਤ ਕੀਨ੍ਹਾ, ਸੋ ਧਰਮਨਿ ਤੁਮ ਨਿਜਕਰ ਚੀਨ੍ਹਾ। ਸਕਲ ਪਦਾਰਥ ਜੋ ਫਲ ਪਾਵੇ, ਸੋਈ ਫਲ ਇਕ ਬਰਸਾਇਤ ਆਵੇ।"],
+              "en": ["Ved Puraan jahaan tahaan gaave, das avataar kee bhakti drirhaave | Karm kaand anek prakaaraa, rishi muni naag kinnar vyavahaaraa |", "Ham sab chhaanr ek vrat keenhaa, so Dharamani tum nijakar cheenhaa | Sakal padaarath jo phal paave, soee phal ik Barasaait aave |"],
+              "bhavarth": {
+                "hi": "संसार के अनेक बाहरी कर्मकांडों और सगुण व्रतों से ऊपर उठकर हमने एक ही सत्य-व्रत स्थापित किया है—समस्त तीर्थों, व्रतों और चारों पदार्थों का जो फल है, वह अकेले बरसाइत के पालन से प्राप्त हो जाता है।",
+                "pb": "ਦੁਨਿਆਵੀ ਕਰਮਕਾਂਡਾਂ ਅਤੇ ਬਾਹਰੀ ਵਰਤਾਂ ਤੋਂ ਉੱਪਰ ਉੱਠ ਕੇ ਅਸੀਂ ਇੱਕੋ ਸੱਚਾ ਵਰਤ ਚਲਾਇਆ ਹੈ—ਸਾਰੇ ਤੀਰਥਾਂ ਤੇ ਵਰਤਾਂ ਦਾ ਫਲ ਇੱਕ ਬਰਸਾਇਤ ਮਨਾਉਣ ਨਾਲ ਹੀ ਮਿਲ ਜਾਂਦਾ ਹੈ।",
+                "en": "Rising above outward rituals and desire-bound fasts, We established one pure observance—all spiritual treasures and merits of pilgrimages and vows are attained through Barsait alone."
+              }
+            },
+            {
+              "hi": ["तुम्हरी तृषा देख धर्मदासू, परम उपासन तुमसो भासू। जो कोई कबीर नाम व्रतधारी, तिनसो आहि वंश अधिकारी।", "जिनको सब जीवन को भारा, सो नहिं चूके यह व्रत सारा। धर्मनि कहों सत्य गोहराई, आपन बंश ही कहों चिताई।"],
+              "pb": ["ਤੁਮ੍ਹਰੀ ਤ੍ਰਿਸ਼ਾ ਦੇਖ ਧਰਮਦਾਸੂ, ਪਰਮ ਉਪਾਸਨ ਤੁਮਸੋ ਭਾਸੂ। ਜੋ ਕੋਈ ਕਬੀਰ ਨਾਮ ਵ੍ਰਤਧਾਰੀ, ਤਿਨਸੋ ਆਹਿ ਵੰਸ਼ ਅਧਿਕਾਰੀ।", "ਜਿਨਕੋ ਸਬ ਜੀਵਨ ਕੋ ਭਾਰਾ, ਸੋ ਨਹਿਂ ਚੂਕੇ ਯਹ ਵ੍ਰਤ ਸਾਰਾ। ਧਰਮਨਿ ਕਹੋਂ ਸਤ੍ਯ ਗੋਹਰਾਈ, ਆਪਨ ਬੰਸ਼ ਹੀ ਕਹੋਂ ਚਿਤਾਈ।"],
+              "en": ["Tumharee trishaa dekh Dharmadaasoo, param upaasan tumaso bhaasoo | Jo koee Kabir naam vratadhaaree, tinaso aahi vansh adhikaaree |", "Jinako sab jeevan ko bhaaraa, so nahin chooke yah vrat saaraa | Dharamani kahon satya goharaaee, aapan bansh hee kahon chitaaee |"],
+              "bhavarth": {
+                "hi": "हे धर्मदास, तुम्हारी सच्ची जिज्ञासा देखकर मैंने यह परम उपासना प्रकट की है—जो भी सत्यनाम का व्रतधारी है और जिस पर जीवों के उद्धार का दायित्व है, वह इस पावन बरसाइत व्रत को कभी न छोड़े।",
+                "pb": "ਹੇ ਧਰਮਦਾਸ, ਤੁਹਾਡੀ ਸੱਚੀ ਲਗਨ ਦੇਖ ਕੇ ਮੈਂ ਇਹ ਪਰਮ ਉਪਾਸਨਾ ਦੱਸੀ ਹੈ—ਹਰ ਸਤਯਨਾਮ ਦਾ ਅਨੁਯਾਈ ਇਸ ਪਾਵਨ ਬਰਸਾਇਤ ਵਰਤ ਨੂੰ ਕਦੇ ਨਾ ਖੁੰਝਾਵੇ।",
+                "en": "Seeing your sincere yearning, O Dharmadas, I have revealed this supreme observance—every devotee of Satyanaam, especially those entrusted with guiding souls, must never miss this sacred Barsait."
+              }
+            },
+                        {
+              "hi": ["प्रगट जन्म तिथि आदि अनूपा, सकल ब्रत को है वह भूपा। बहुत प्रीति सो कीजे याही, अति आनन्द होय मन मांही।", "जब बरसाईत आवे भाई, प्रथमे लो सब शुद्ध कराई। जाकी श्रद्धा जौन विधि होई, सो तस करे न संशय कोई।"],
+              "pb": ["ਪ੍ਰਗਟ ਜਨਮ ਤਿਥਿ ਆਦਿ ਅਨੂਪਾ, ਸਕਲ ਬ੍ਰਤ ਕੋ ਹੈ ਵਹ ਭੂਪਾ। ਬਹੁਤ ਪ੍ਰੀਤਿ ਸੋ ਕੀਜੇ ਯਾਹੀ, ਅਤਿ ਆਨੰਦ ਹੋਯ ਮਨ ਮਾਂਹੀ।", "ਜਬ ਬਰਸਾਈਤ ਆਵੇ ਭਾਈ, ਪ੍ਰਥਮੇ ਲੋ ਸਬ ਸ਼ੁੱਧ ਕਰਾਈ। ਜਾਕੀ ਸ਼੍ਰੱਧਾ ਜੌਨ ਵਿਧਿ ਹੋਈ, ਸੋ ਤਸ ਕਰੇ ਨ ਸੰਸ਼ਯ ਕੋਈ।"],
+              "en": ["Pragat janam tithi aadi anoopaa, sakal brat ko hai vah bhoopaa | Bahut preeti so keeje yaahee, ati aanand hoy man maanhee |", "Jab Barasaaet aave bhaaee, prathame lo sab shuddh karaaee | Jaakee shraddhaa jaun vidhi hoee, so tas kare na sanshay koee |"],
+              "bhavarth": {
+                "hi": "यह अनुपम प्राकट्य तिथि सभी व्रतों की शिरोमणि है—जब बरसाइत आए तो सर्वप्रथम घर-मन्दिर को स्वच्छ करके अपनी श्रद्धा और सामर्थ्य के अनुसार निःशंक होकर प्रेमपूर्वक महोत्सव करें।",
+                "pb": "ਇਹ ਅਨੂਪਮ ਪ੍ਰਗਟ-ਤਿਥੀ ਸਾਰੇ ਵਰਤਾਂ ਦੀ ਸ਼੍ਰੋਮਣੀ ਹੈ—ਜਦੋਂ ਬਰਸਾਇਤ ਆਵੇ ਤਾਂ ਪਹਿਲਾਂ ਘਰ-ਸਥਾਨ ਸ਼ੁੱਧ ਕਰਕੇ ਆਪਣੀ ਸ਼ਰਧਾ ਅਤੇ ਸਮਰੱਥਾ ਅਨੁਸਾਰ ਨਿਸ਼ੰਕ ਹੋ ਕੇ ਪ੍ਰੇਮ ਨਾਲ ਮਨਾਓ।",
+                "en": "This matchless manifestation day is sovereign among all observances—when Barsait arrives, first purify your space and celebrate joyfully without doubt according to your devotion and means."
+              }
+            },
+            {
+              "hi": ["जो मम भक्त होय अधिकारा, कोटि पाप होवे जरि छारा। ज्यों रवि उगे तिमिर नसाता, त्यों मम भक्ति अघजात निपाता।", "पातक जितने लागे अंगा, सुनतहि सकल होय ते भंगा। इच्छा हृदय निश्चय होय सोई, कोटिन अश्वमेध का फल होई।"],
+              "pb": ["ਜੋ ਮਮ ਭਕ੍ਤ ਹੋਯ ਅਧਿਕਾਰਾ, ਕੋਟਿ ਪਾਪ ਹੋਵੇ ਜਰਿ ਛਾਰਾ। ਜ੍ਯੋਂ ਰਵਿ ਉਗੇ ਤਿਮਿਰ ਨਸਾਤਾ, ਤ੍ਯੋਂ ਮਮ ਭਕ੍ਤਿ ਅਘਜਾਤ ਨਿਪਾਤਾ।", "ਪਾਤਕ ਜਿਤਨੇ ਲਾਗੇ ਅੰਗਾ, ਸੁਨਤਹਿ ਸਕਲ ਹੋਯ ਤੇ ਭੰਗਾ। ਇੱਛਾ ਹ੍ਰਿਦਯ ਨਿਸ਼੍ਚਯ ਹੋਯ ਸੋਈ, ਕੋਟਿਨ ਅਸ਼੍ਵਮੇਧ ਕਾ ਫਲ ਹੋਈ।"],
+              "en": ["Jo mam bhakt hoy adhikaaraa, koti paap hove jari chhaaraa | Jyon ravi uge timir nasaataa, tyon mam bhakti aghajaat nipaataa |", "Paatak jitane laage angaa, sunatahi sakal hoy te bhangaa | Ichchhaa hiraday nishchay hoy soee, kotin ashvamedh kaa phal hoee |"],
+              "bhavarth": {
+                "hi": "जैसे सूर्य के उदय होते ही घना अंधकार नष्ट हो जाता है, वैसे ही सच्ची भक्ति और इस महिमा के श्रवण मात्र से जीव के करोड़ों पाप भस्म हो जाते हैं तथा करोड़ों अश्वमेध यज्ञों का फल मिलता है।",
+                "pb": "ਜਿਵੇਂ ਸੂਰਜ ਚੜ੍ਹਦਿਆਂ ਹੀ ਹਨੇਰਾ ਮਿਟ ਜਾਂਦਾ ਹੈ, ਤਿਵੇਂ ਸੱਚੀ ਭਗਤੀ ਅਤੇ ਇਸ ਮਹਿਮਾ ਨੂੰ ਸੁਣਨ ਨਾਲ ਹੀ ਕਰੋੜਾਂ ਪਾਪ ਭਸਮ ਹੋ ਜਾਂਦੇ ਹਨ।",
+                "en": "Just as sunrise banishes deep darkness, true devotion and hearing this sacred glory reduce millions of sins to ashes and confer the merit of countless sacrifices."
+              }
+            },
+            {
+              "hi": ["नेम प्रीति सो ता दिन रहिये, खान पान संयम सो गहिये। पत्नी युक्त कर्म जो करिए, मनहिं विकार सकल परिहरिए।", "अन्तःकरण विकार न जौलौ, मम हित लाग करहि ब्रत तौलौ। तन मन धन अर्पण करे, सन्तन मन उत्साह। जो चाहे सोई करे, प्रभु के हाथ निबाह।।"],
+              "pb": ["ਨੇਮ ਪ੍ਰੀਤਿ ਸੋ ਤਾ ਦਿਨ ਰਹੀਯੇ, ਖਾਨ ਪਾਨ ਸੰਯਮ ਸੋ ਗਹੀਯੇ। ਪਤ੍ਨੀ ਯੁਕ੍ਤ ਕਰ੍ਮ ਜੋ ਕਰਿਏ, ਮਨਹਿਂ ਵਿਕਾਰ ਸਕਲ ਪਰਿਹਰਿਏ।", "ਅੰਤਰਕਰਣ ਵਿਕਾਰ ਨ ਜੌਲੌ, ਮਮ ਹਿਤ ਲਾਗ ਕਰਹਿ ਬ੍ਰਤ ਤੌਲੌ। ਤਨ ਮਨ ਧਨ ਅਰ੍ਪਣ ਕਰੇ, ਸਨ੍ਤਨ ਮਨ ਉਤਸਾਹ। ਜੋ ਚਾਹੇ ਸੋਈ ਕਰੇ, ਪ੍ਰਭੁ ਕੇ ਹਾਥ ਨਿਬਾਹ।।"],
+              "en": ["Nem preeti so taa din rahiye, khaan paan sanyam so gahiye | Patnee yukt karm jo karie, manahin vikaar sakal pariharie |", "Antahakaran vikaar na jaulau, mam hit laag karahi brat taulau | Tan man dhan arpan kare, santan man utsaah | Jo chaahe soee kare, prabhu ke haath nibaah ||"],
+              "bhavarth": {
+                "hi": "उस दिन पवित्र नियम, प्रेम और खान-पान के संयम से रहें; गृहस्थ धर्म निभाते हुए भी अंतःकरण के समस्त विकार त्यागकर तन, मन और धन से संतों की सेवा में उत्साह रखें तथा निबाह सतगुरु पर छोड़ दें।",
+                "pb": "ਉਸ ਦਿਨ ਪਵਿੱਤਰ ਨੇਮ, ਪ੍ਰੇਮ ਅਤੇ ਖਾਣ-ਪੀਣ ਦੇ ਸੰਜਮ ਨਾਲ ਰਹੋ; ਅੰਦਰਲੇ ਸਾਰੇ ਵਿਕਾਰ ਤਿਆਗ ਕੇ ਤਨ, ਮਨ ਤੇ ਧਨ ਨਾਲ ਸੰਤਾਂ ਦੀ ਸੇਵਾ ਕਰੋ।",
+                "en": "Abide that day in loving discipline and dietary restraint; cleansing the heart of all impurities, serve the saints joyfully with body, mind, and wealth, entrusting the outcome to the Lord."
+              }
+            },
+            {
+              "hi": ["गहो बांह जीव तुम्हरे, साहेब तुम मोहि मांह। जो चाहो सोई करे, सतगुरू के हाथ निबाह।।", "प्रभु की नाव भक्ति है, जो चाहे सो तरि जाय। मन बच कर्म हृदया धरे, सतगुरू होहि सहाय।।"],
+              "pb": ["ਗਹੋ ਬਾਂਹ ਜੀਵ ਤੁਮ੍ਹਰੇ, ਸਾਹੇਬ ਤੁਮ ਮੋਹਿ ਮਾਂਹ। ਜੋ ਚਾਹੋ ਸੋਈ ਕਰੇ, ਸਤਗੁਰੂ ਕੇ ਹਾਥ ਨਿਬਾਹ।।", "ਪ੍ਰਭੁ ਕੀ ਨਾਵ ਭਕ੍ਤਿ ਹੈ, ਜੋ ਚਾਹੇ ਸੋ ਤਰਿ ਜਾਯ। ਮਨ ਬਚ ਕਰ੍ਮ ਹ੍ਰਿਦਯਾ ਧਰੇ, ਸਤਗੁਰੂ ਹੋਹਿ ਸਹਾਯ।।"],
+              "en": ["Gaho baanh jeev tumhare, Saheb tum mohi maanh | Jo chaaho soee kare, Satguru ke haath nibaah ||", "Prabhu kee naav bhakti hai, jo chaahe so tari jaay | Man bach karm hiradayaa dhare, Satguru hohi sahaay ||"],
+              "bhavarth": {
+                "hi": "हे साहेब, हम आपके ही जीव हैं और आप हमारे घट में विराजमान हैं—हमारी बाँह पकड़कर पार लगाइए; सतगुरु की भक्ति ही वह पावन नाव है जिस पर मन, वचन और कर्म से सवार होने वाला हर जीव भवसागर तर जाता है।",
+                "pb": "ਹੇ ਸਾਹੇਬ, ਅਸੀਂ ਤੁਹਾਡੇ ਹੀ ਜੀਵ ਹਾਂ ਅਤੇ ਤੁਸੀਂ ਸਾਡੇ ਅੰਦਰ ਵੱਸਦੇ ਹੋ—ਸਾਡੀ ਬਾਂਹ ਫੜ ਕੇ ਪਾਰ ਲਾਓ; ਸਤਗੁਰੂ ਦੀ ਭਗਤੀ ਹੀ ਉਹ ਬੇੜੀ ਹੈ ਜਿਸ ਰਾਹੀਂ ਹਰ ਜੀਵ ਭਵਸਾਗਰ ਤਰ ਜਾਂਦਾ ਹੈ।",
+                "en": "O Saheb, we are Your own souls and You dwell within us—clasp our arm and carry us across; devotion to the Satguru is the vessel by which anyone who anchors thought, word, and deed crosses the worldly ocean."
+              }
+            },
+                        {
+              "hi": ["सत सुकृत की भक्ति विलासा, सतगुरू सहाय होहिं धर्मदासा। लख चौरासी योनिन गनि लेही, सबसो दुर्लभ नर तन देही।", "तेही महं चेतन नर होई, विषयन संग बहे मत कोई। संवत् महं अनेक कर्म करई, पितृ आदि बहुत भर्म परई।"],
+              "pb": ["ਸਤ ਸੁਕ੍ਰਿਤ ਕੀ ਭਕ੍ਤਿ ਵਿਲਾਸਾ, ਸਤਗੁਰੂ ਸਹਾਯ ਹੋਹਿਂ ਧਰਮਦਾਸਾ। ਲਖ ਚੌਰਾਸੀ ਯੋਨਿਨ ਗਨਿ ਲੇਹੀ, ਸਬਸੋ ਦੁਰਲਭ ਨਰ ਤਨ ਦੇਹੀ।", "ਤੇਹੀ ਮਹੰ ਚੇਤਨ ਨਰ ਹੋਈ, ਵਿਸ਼ਯਨ ਸੰਗ ਬਹੇ ਮਤ ਕੋਈ। ਸਮ੍ਵਤ ਮਹੰ ਅਨੇਕ ਕਰ੍ਮ ਕਰਈ, ਪਿਤ੍ਰ ਆਦਿ ਬਹੁਤ ਭਰ੍ਮ ਪਰਈ।"],
+              "en": ["Sat sukrit kee bhakti vilaasaa, Satguru sahaay hohin Dharmadaasaa | Lakh chauraasee yonin gani lehee, sabaso durlabh nar tan dehee |", "Tehee mahan chetan nar hoee, vishayan sang bahe mat koee | Samvat mahan anek karm karaee, pitri aadi bahut bharm paraee |"],
+              "bhavarth": {
+                "hi": "चौरासी लाख योनियों में यह मानव शरीर अत्यंत दुर्लभ है, अतः विषय-विकारों में बहने या वर्ष भर बाहरी कर्मकांड-भ्रमों में उलझने के बजाय सतसुकृत की सच्ची भक्ति में जागृत रहना चाहिए।",
+                "pb": "ਚੌਰਾਸੀ ਲੱਖ ਜੂਨਾਂ ਵਿੱਚੋਂ ਇਹ ਮਨੁੱਖਾ ਦੇਹੀ ਬਹੁਤ ਦੁਰਲੱਭ ਹੈ, ਇਸ ਲਈ ਵਿਸ਼ੇ-ਵਿਕਾਰਾਂ ਤੇ ਬਾਹਰੀ ਭਰਮਾਂ ਵਿੱਚ ਭਟਕਣ ਦੀ ਬਜਾਏ ਸੱਚੀ ਭਗਤੀ ਵਿੱਚ ਜਾਗ੍ਰਿਤ ਰਹੋ।",
+                "en": "Among eighty-four lakh species this human body is supremely rare; rather than drifting in sensory indulgences or outward ritual illusions, awaken in pure devotion."
+              }
+            },
+            {
+              "hi": ["धर्मनि सूक्ष्म तुमसो कहेऊं, जाते सकल हंस निरबहेऊं। सकल विधि यह धन ते होई, नहि तो भाव सम नहिं कोई।", "पै शुभ कर्म करे नहिं कोई, कर्म वश सब गए बिगोई। कुटुम्ब आदि सब नेवत जीवावे, यहि विधि सकल जीव डहकावे।"],
+              "pb": ["ਧਰਮਨਿ ਸੂਕ੍ਸ਼ਮ ਤੁਮਸੋ ਕਹੇਊਂ, ਜਾਤੇ ਸਕਲ ਹੰਸ ਨਿਰਬਹੇਊਂ। ਸਕਲ ਵਿਧਿ ਯਹ ਧਨ ਤੇ ਹੋਈ, ਨਹਿ ਤੋ ਭਾਵ ਸਮ ਨਹਿਂ ਕੋਈ।", "ਪੈ ਸ਼ੁਭ ਕਰ੍ਮ ਕਰੇ ਨਹਿਂ ਕੋਈ, ਕਰ੍ਮ ਵਸ਼ ਸਬ ਗਏ ਬਿਗੋਈ। ਕੁਟੁੰਬ ਆਦਿ ਸਬ ਨੇਵਤ ਜੀਵਾਵੇ, ਯਹਿ ਵਿਧਿ ਸਕਲ ਜੀਵ ਡਹਕਾਵੇ।"],
+              "en": ["Dharamani sookshma tumaso kaheoon, jaate sakal hans nirabahoon | Sakal vidhi yah dhan te hoee, nahi to bhaav sam nahin koee |", "Pai shubh karm kare nahin koee, karm vash sab gaye bigoee | Kutumb aadi sab nevat jeevaave, yahi vidhi sakal jeev dahakaave |"],
+              "bhavarth": {
+                "hi": "हे धर्मदास, मैंने यह सूक्ष्म मर्म इसलिए कहा है ताकि सब हंस सहज निबाह कर सकें—यदि सामर्थ्य हो तो धन-सामग्री से महोत्सव करें, अन्यथा सच्चे प्रेम-भाव के समान कुछ भी नहीं है; संसारी लोग तो दिखावे के भोजों में ही समय गँवा देते हैं।",
+                "pb": "ਹੇ ਧਰਮਦਾਸ, ਮੈਂ ਇਹ ਸੂਖਮ ਭੇਦ ਇਸ ਲਈ ਦੱਸਿਆ ਹੈ ਤਾਂ ਜੋ ਸਾਰੇ ਹੰਸ ਸਹਿਜ ਨਿਭਾਅ ਕਰ ਸਕਣ—ਜੇ ਸਮਰੱਥਾ ਹੋਵੇ ਤਾਂ ਸਮੱਗਰੀ ਨਾਲ ਸੇਵਾ ਕਰੋ, ਨਹੀਂ ਤਾਂ ਸੱਚੇ ਪ੍ਰੇਮ-ਭਾਵ ਵਰਗਾ ਹੋਰ ਕੁਝ ਨਹੀਂ।",
+                "en": "O Dharmadas, I share this subtle wisdom so every seeker may practice effortlessly—celebrate with offerings if able, otherwise nothing equals sincere heartfelt devotion, unlike worldly ostentation."
+              }
+            },
+            {
+              "hi": ["मम हित लाग जो यह विधि करहीं, बरसाइत हृदया चित धरहीं। धर्मनि तुमसो कहों प्रमाना, सत्यबचन यह निश्चय माना।", "जिनको मम बचन की आशा, सो जन निश्चय गहे विश्वासा। तुम हित धर्मनि कहो बुझाई, सकल धर्म का सार बताई।"],
+              "pb": ["ਮਮ ਹਿਤ ਲਾਗ ਜੋ ਯਹ ਵਿਧਿ ਕਰਹੀਂ, ਬਰਸਾਇਤ ਹ੍ਰਿਦਯਾ ਚਿਤ ਧਰਹੀਂ। ਧਰਮਨਿ ਤੁਮਸੋ ਕਹੋਂ ਪ੍ਰਮਾਨਾ, ਸਤ੍ਯਬਚਨ ਯਹ ਨਿਸ਼੍ਚਯ ਮਾਨਾ।", "ਜਿਨਕੋ ਮਮ ਬਚਨ ਕੀ ਆਸ਼ਾ, ਸੋ ਜਨ ਨਿਸ਼੍ਚਯ ਗਹੇ ਵਿਸ਼੍ਵਾਸਾ। ਤੁਮ ਹਿਤ ਧਰਮਨਿ ਕਹੋ ਬੁਝਾਈ, ਸਕਲ ਧਰ੍ਮ ਕਾ ਸਾਰ ਬਤਾਈ।"],
+              "en": ["Mam hit laag jo yah vidhi karaheen, Barasaait hiradayaa chit dharaheen | Dharamani tumaso kahon pramaanaa, satyabachan yah nishchay maanaa |", "Jinako mam bachan kee aashaa, so jan nishchay gahe vishvaasaa | Tum hit Dharamani kaho bujhaaee, sakal dharm kaa saar bataaee |"],
+              "bhavarth": {
+                "hi": "जो मेरे प्रेम में मग्न होकर हृदय से बरसाइत व्रत का पालन करते हैं—हे धर्मदास, यह मेरा निश्चय प्रमाण है कि जिन्हें मेरे वचन पर विश्वास है वे इसी मार्ग से समस्त धर्मों का सार प्राप्त कर लेते हैं।",
+                "pb": "ਜੋ ਮੇਰੇ ਪ੍ਰੇਮ ਵਿੱਚ ਰੰਗੇ ਹਿਰਦੇ ਨਾਲ ਬਰਸਾਇਤ ਵਰਤ ਰੱਖਦੇ ਹਨ—ਹੇ ਧਰਮਦਾਸ, ਜਿਨ੍ਹਾਂ ਨੂੰ ਮੇਰੇ ਬਚਨਾਂ ਉੱਤੇ ਭਰੋਸਾ ਹੈ ਉਹ ਸਾਰੇ ਧਰਮਾਂ ਦਾ ਸਾਰ ਪਾ ਲੈਂਦੇ ਹਨ।",
+                "en": "Whoever holds Barsait in the heart out of pure love—O Dharmadas, this is My solemn assurance: those who trust My Word attain the very essence of all spiritual truth."
+              }
+            }
+          ]
+                },
+                {
+          "id": "barsait-3",
+          "order": 45,
+          "groupTitle": {
+            "hi": "अथ बरसाइत महात्मय",
+            "pb": "ਅਥ ਬਰਸਾਇਤ ਮਹਾਤਮਯ",
+            "en": "Ath Barsait Mahatmya"
+          },
+          "title": {
+            "hi": "छंद, सोरठा एवं ग्रन्थ समाप्ति (भाग ३)",
+            "pb": "ਛੰਦ, ਸੋਰਠਾ ਅਤੇ ਗ੍ਰੰਥ ਸਮਾਪਤੀ (ਭਾਗ ੩)",
+            "en": "Chhand, Soratha & Conclusion (Part 3)"
+          },
+          "stanzas": [
+            {
+              "hi": ["छंद — सतपुरूष को कहे वाको सत सुकृत जानि हो। राजा चोर और तेज पावक करि सके नहिं हानि हो।", "सत्य हीन मलीन दिन दिन दुखित यह संसार हो। नर पातकी तन भोग सो गहि नर्क बार ही बार हो।।१।।"],
+              "pb": ["ਛੰਦ — ਸਤਪੁਰੂਸ਼ ਕੋ ਕਹੇ ਵਾਕੋ ਸਤ ਸੁਕ੍ਰਿਤ ਜਾਨਿ ਹੋ। ਰਾਜਾ ਚੋਰ ਔਰ ਤੇਜ ਪਾਵਕ ਕਰਿ ਸਕੇ ਨਹਿਂ ਹਾਨਿ ਹੋ।", "ਸਤ੍ਯ ਹੀਨ ਮਲੀਨ ਦਿਨ ਦਿਨ ਦੁਖਿਤ ਯਹ ਸੰਸਾਰ ਹੋ। ਨਰ ਪਾਤਕੀ ਤਨ ਭੋਗ ਸੋ ਗਹਿ ਨਰ੍ਕ ਬਾਰ ਹੀ ਬਾਰ ਹੋ।।੧।।"],
+              "en": ["Chhand — Satapurush ko kahe vaako sat sukrit jaani ho | Raajaa chor aur tej paavak kari sake nahin haani ho |", "Satya heen maleen din din dukhit yah sansaar ho | Nar paatakee tan bhog so gahi nark baar hee baar ho || 1 ||"],
+              "bhavarth": {
+                "hi": "जो साधक सत्यपुरुष के वचनों को मानता है और सत्यसुकृत की भक्ति धारण करता है, उसकी राजा, चोर या प्रचंड अग्नि भी कोई हानि नहीं कर सकते; जबकि सत्य से विमुख संसार विषय-भोगों में फँसकर बार-बार दुख और अधोगति भोगता है।",
+                "pb": "ਜੋ ਸਾਧਕ ਸਤਪੁਰਖ ਦੇ ਬਚਨਾਂ ਨੂੰ ਮੰਨਦਾ ਹੈ ਅਤੇ ਸੱਚੀ ਭਗਤੀ ਧਾਰਨ ਕਰਦਾ ਹੈ, ਉਸ ਦਾ ਰਾਜਾ, ਚੋਰ ਜਾਂ ਅੱਗ ਵੀ ਕੋਈ ਨੁਕਸਾਨ ਨਹੀਂ ਕਰ ਸਕਦੇ; ਪਰ ਸੱਚ ਤੋਂ ਵਿਮੁਖ ਸੰਸਾਰ ਵਿਸ਼ੇ-ਭੋਗਾਂ ਵਿੱਚ ਫਸ ਕੇ ਦੁਖੀ ਰਹਿੰਦਾ ਹੈ।",
+                "en": "No ruler, thief, or blazing fire can harm the seeker who abides in Satya Purush and pure devotion; whereas the world bereft of truth suffers repeatedly through sensory indulgence."
+              }
+            },
+            {
+              "hi": ["कबहु के कुछ पुण्य पूर्व के ताते बड़ाई पावही। वह करत है अपकर्म दिन दिन मीन मदिरा खावही।", "कछु गनत कर्म अकर्म नाहीं अपने मन मति अन्ध हो। तिन्ह तनिक सुख कोटि मानत पचत पामर धन्द हो।।२।।"],
+              "pb": ["ਕਬਹੁ ਕੇ ਕੁਛ ਪੁਣ੍ਯ ਪੂਰਵ ਕੇ ਤਾਤੇ ਬੜਾਈ ਪਾਵਹੀ। ਵਹ ਕਰਤ ਹੈ ਅਪਕਰ੍ਮ ਦਿਨ ਦਿਨ ਮੀਨ ਮਦਿਰਾ ਖਾਵਹੀ।", "ਕਛੁ ਗਨਤ ਕਰ੍ਮ ਅਕਰ੍ਮ ਨਾਹੀਂ ਅਪਨੇ ਮਨ ਮਤਿ ਅੰਧ ਹੋ। ਤਿਨ੍ਹ ਤਨਿਕ ਸੁਖ ਕੋਟਿ ਮਾਨਤ ਪਚਤ ਪਾਮਰ ਧੰਦ ਹੋ।।੨।।"],
+              "en": ["Kabahu ke kuchh punya poorva ke taate baraaee paavahee | Vah karat hai apakarm din din meen madiraa khaavahee |", "Kachhu ganat karm akarm naaheen apane man mati andh ho | Tinh tanik sukh koti maanat pachat paamar dhand ho || 2 ||"],
+              "bhavarth": {
+                "hi": "पूर्व जन्म के किसी पुण्य से यदि अज्ञानी जीव को धन-बड़ाई मिल भी जाए, तो वह मति-अंधा होकर मांस-मदिरा आदि कुकर्मों में लग जाता है और क्षणिक सांसारिक सुख को ही सर्वस्व मानकर नष्ट हो जाता है।",
+                "pb": "ਪਿਛਲੇ ਪੁੰਨਾਂ ਸਦਕਾ ਜੇ ਅਗਿਆਨੀ ਜੀਵ ਨੂੰ ਵਡਿਆਈ ਮਿਲ ਵੀ ਜਾਵੇ, ਤਾਂ ਉਹ ਅੰਨ੍ਹੀ ਮੱਤ ਕਾਰਨ ਮਾਸ-ਸ਼ਰਾਬ ਆਦਿ ਕੁਕਰਮਾਂ ਵਿੱਚ ਪੈ ਕੇ ਥੋੜ੍ਹੇ ਜਿਹੇ ਦੁਨਿਆਵੀ ਸੁੱਖ ਪਿੱਛੇ ਆਪਣਾ ਜੀਵਨ ਗੁਆ ਲੈਂਦਾ ਹੈ।",
+                "en": "Even if past merit grants worldly status to the unwise, blinded by folly they fall into intoxicants and wrong deeds, squandering their lives for fleeting pleasures."
+              }
+            },
+            {
+              "hi": ["रहत फूले विषय भूले चित्त ले चाव हो। चपल चातुर काम आतुर रसिक आप कहाव हो।", "कहत जानत सुनत शठ सो निलज ऐसे आप हो। पुनि पुनि होत विमुख हम सो प्रबल घेरे पाप हो।।३।।"],
+              "pb": ["ਰਹਤ ਫੂਲੇ ਵਿਸ਼ਯ ਭੂਲੇ ਚਿੱਤ ਲੇ ਚਾਵ ਹੋ। ਚਪਲ ਚਾਤੁਰ ਕਾਮ ਆਤੁਰ ਰਸਿਕ ਆਪ ਕਹਾਵ ਹੋ।", "ਕਹਤ ਜਾਨਤ ਸੁਨਤ ਸ਼ਠ ਸੋ ਨਿਲਜ ਐਸੇ ਆਪ ਹੋ। ਪੁਨਿ ਪੁਨਿ ਹੋਤ ਵਿਮੁਖ ਹਮ ਸੋ ਪ੍ਰਬਲ ਘੇਰੇ ਪਾਪ ਹੋ।।੩।।"],
+              "en": ["Rahat phoole vishay bhoole chitt le chaav ho | Chapal chaatur kaam aatur rasik aap kahaav ho |", "Kahat jaanat sunat shath so nilaj aise aap ho | Puni puni hot vimukh ham so prabal ghere paap ho || 3 ||"],
+              "bhavarth": {
+                "hi": "विषय-वासनाओं में भूलकर अज्ञानी जीव अपने को चतुर और रसिक मानकर फूला फिरता है तथा सत्य-ज्ञान सुनकर भी बार-बार सतगुरु से विमुख होकर पापों के बंधन में घिर जाता है।",
+                "pb": "ਵਿਸ਼ੇ-ਵਾਸਨਾਵਾਂ ਵਿੱਚ ਭੁੱਲ ਕੇ ਅਗਿਆਨੀ ਜੀਵ ਆਪਣੇ ਆਪ ਨੂੰ ਚਤੁਰ ਸਮਝਦਾ ਹੈ ਅਤੇ ਸੱਚੀ ਬਾਣੀ ਸੁਣ ਕੇ ਵੀ ਵਾਰ-ਵਾਰ ਸਤਗੁਰੂ ਤੋਂ ਵਿਮੁਖ ਹੋ ਕੇ ਪਾਪਾਂ ਵਿੱਚ ਘਿਰ ਜਾਂਦਾ ਹੈ।",
+                "en": "Intoxicated by worldly desires and proud of cleverness, the heedless person ignores truth, turning away from the Satguru again and again into heavy karmic bondage."
+              }
+            },
+                        {
+              "hi": ["यह होत उतपत प्रबल पुनि पुनि रैन दिन ज्यों होय हो। जागन हार सो माल राखे सोय डारे खोय हो।", "एक हंस होय लोक पहुंचे, एक भये मरि-मरि प्रेत हो। पुनि जम के धक्का अनेक खाहीं, तबहुं नहिं चित चेत हो।।४।।"],
+              "pb": ["ਯਹ ਹੋਤ ਉਤਪਤ ਪ੍ਰਬਲ ਪੁਨਿ ਪੁਨਿ ਰੈਨ ਦਿਨ ਜ੍ਯੋਂ ਹੋਯ ਹੋ। ਜਾਗਨ ਹਾਰ ਸੋ ਮਾਲ ਰਾਖੇ ਸੋਯ ਡਾਰੇ ਖੋਯ ਹੋ।", "ਏਕ ਹੰਸ ਹੋਯ ਲੋਕ ਪਹੁੰਚੇ, ਏਕ ਭਯੇ ਮਰਿ-ਮਰਿ ਪ੍ਰੇਤ ਹੋ। ਪੁਨਿ ਜਮ ਕੇ ਧੱਕਾ ਅਨੇਕ ਖਾਹੀਂ, ਤਬਹੁੰ ਨਹਿਂ ਚਿਤ ਚੇਤ ਹੋ।।੪।।"],
+              "en": ["Yah hot utapat prabal puni puni rain din jyon hoy ho | Jaagan haar so maal raakhe soy daare khoy ho |", "Ek hans hoy lok pahunche, ek bhaye mari-mari pret ho | Puni jam ke dhakkaa anek khaaheen, tabahun nahin chit chet ho || 4 ||"],
+              "bhavarth": {
+                "hi": "जैसे रात के बाद दिन आता है वैसे ही जागने वाला साधक अपनी भक्ति-पूंजी बचाकर हंस रूप में सत्यलोक पहुँचता है, जबकि अज्ञान की नींद में सोने वाला जीव अपनी पूँजी गँवाकर बार-बार भटकता है।",
+                "pb": "ਜਿਵੇਂ ਰਾਤ ਪਿੱਛੋਂ ਦਿਨ ਚੜ੍ਹਦਾ ਹੈ ਤਿਵੇਂ ਜਾਗਣ ਵਾਲਾ ਸਾਧਕ ਆਪਣੀ ਭਗਤੀ-ਪੂੰਜੀ ਸੰਭਾਲ ਕੇ ਹੰਸ ਰੂਪ ਵਿੱਚ ਸਤਲੋਕ ਪਹੁੰਚਦਾ ਹੈ, ਜਦਕਿ ਸੁੱਤਾ ਜੀਵ ਸਭ ਕੁਝ ਗੁਆ ਬੈਠਦਾ ਹੈ।",
+                "en": "Just as day follows night, the awakened seeker guards spiritual wealth and ascends to Satlok, whereas one sleeping in ignorance loses everything and wanders endlessly."
+              }
+            },
+            {
+              "hi": ["करत मन मति कर्म सबही कहि थके वेद पुरान हो। कलिकाल होई है अमित छकि छकि मदन सूरान हो।", "जप यज्ञ नाना व्रत तपस्या नहिं दान की शक्ति हो। अवलम्ब केवल नाम धर्मनि! करहु निज मम भक्ति हो।।५।।"],
+              "pb": ["ਕਰਤ ਮਨ ਮਤਿ ਕਰ੍ਮ ਸਬਹੀ ਕਹਿ ਥਕੇ ਵੇਦ ਪੁਰਾਨ ਹੋ। ਕਲਿਕਾਲ ਹੋਈ ਹੈ ਅਮਿਤ ਛਕਿ ਛਕਿ ਮਦਨ ਸੂਰਾਨ ਹੋ।", "ਜਪ ਯਗ੍ਯ ਨਾਨਾ ਵ੍ਰਤ ਤਪਸ੍ਯਾ ਨਹਿਂ ਦਾਨ ਕੀ ਸ਼ਕ੍ਤਿ ਹੋ। ਅਵਲਮ੍ਬ ਕੇਵਲ ਨਾਮ ਧਰਮਨਿ! ਕਰਹੁ ਨਿਜ ਮਮ ਭਕ੍ਤਿ ਹੋ।।੫।।"],
+              "en": ["Karat man mati karm sabahee kahi thake Ved Puraan ho | Kalikaal hoee hai amit chhaki chhaki madan sooraan ho |", "Jap yagya naanaa vrat tapasyaa nahin daan kee shakti ho | Avalamb keval naam Dharamani! karahu nij mam bhakti ho || 5 ||"],
+              "bhavarth": {
+                "hi": "कलियुग में कठिन जप, यज्ञ, तपस्या या बड़े दानों की सामर्थ्य जीव में शेष नहीं रहती—इसलिए हे धर्मदास, केवल एक सत्यनाम का अवलंब लेकर सच्ची भक्ति में लीन हो जाओ।",
+                "pb": "ਕਲਯੁਗ ਵਿੱਚ ਔਖੇ ਜਪ, ਯੱਗ, ਤਪੱਸਿਆ ਜਾਂ ਵੱਡੇ ਦਾਨਾਂ ਦੀ ਸ਼ਕਤੀ ਨਹੀਂ ਰਹਿੰਦੀ—ਇਸ ਲਈ ਹੇ ਧਰਮਦਾਸ, ਕੇਵਲ ਸਤਯਨਾਮ ਦਾ ਆਸਰਾ ਲੈ ਕੇ ਸੱਚੀ ਭਗਤੀ ਕਰੋ।",
+                "en": "In Kali Yuga, arduous austerities, sacrifices, and grand rituals are beyond human capacity—therefore, O Dharmadas, rely solely upon Satyanaam in pure devotion."
+              }
+            },
+            {
+              "hi": ["सोरठा — तुम पूछेव धर्मदास, लीला मम उत्पत्ति की। राधे जो कोय दास, तेहि निकट कबीर हो।।", "बरसाइत जब होय, ता दिन यहि विधि करे। पुत्र कलत्र बहु सोय, तेहि समेत माने मोहीहो।। ।।इति श्री ग्रन्थ बरसाइत महात्मय सत्य कबीर धर्मदास संवादो मुक्ति उपदेश जन्मतिथि वर्णन समाप्त।। सत्य कबीराय नमः। ।।साहेब बंदगी साहेब।।"],
+              "pb": ["ਸੋਰਠਾ — ਤੁਮ ਪੂਛੇਵ ਧਰਮਦਾਸ, ਲੀਲਾ ਮਮ ਉਤਪੱਤਿ ਕੀ। ਰਾਧੇ ਜੋ ਕੋਯ ਦਾਸ, ਤੇਹਿ ਨਿਕਟ ਕਬੀਰ ਹੋ।।", "ਬਰਸਾਇਤ ਜਬ ਹੋਯ, ਤਾ ਦਿਨ ਯਹਿ ਵਿਧਿ ਕਰੇ। ਪੁਤ੍ਰ ਕਲਤ੍ਰ ਬਹੁ ਸੋਯ, ਤੇਹਿ ਸਮੇਤ ਮਾਨੇ ਮੋਹੀਹੋ।। ।।ਇਤਿ ਸ਼੍ਰੀ ਗ੍ਰੰਥ ਬਰਸਾਇਤ ਮਹਾਤਮਯ ਸਤ੍ਯ ਕਬੀਰ ਧਰਮਦਾਸ ਸੰਵਾਦੋ ਮੁਕ੍ਤਿ ਉਪਦੇਸ਼ ਜਨਮਤਿਥਿ ਵਰਣਨ ਸਮਾਪਤ।। ਸਤ੍ਯ ਕਬੀਰਾਯ ਨਮਃ। ।।ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।।"],
+              "en": ["Sorathaa — Tum poochhev Dharmadas, leelaa mam utpatti kee | Raadhe jo koy daas, tehi nikat Kabir ho ||", "Barasaait jab hoy, taa din yahi vidhi kare | Putra kalatra bahu soy, tehi samet maane moheeho || || Iti Shri Granth Barasaait Mahaatmya Satya Kabir Dharmadas Samvaado Mukti Upadesh Janmatithi Varnan Samaapt || Satya Kabeeraay Namah | || Saheb Bandagee Saheb ||"],
+              "bhavarth": {
+                "hi": "सतगुरु कबीर साहेब कहते हैं कि हे धर्मदास, तुमने मेरे प्राकट्य की लीला पूछी है—जो भी सेवक प्रेमपूर्वक आराधना करता है और बरसाइत के पावन दिन अपने परिवार व संतान सहित विधिपूर्वक उत्सव-भजन मनाता है, सतगुरु सदैव उसके निकट विराजमान रहते हैं—इति श्री ग्रन्थ बरसाइत महात्म्य समाप्त।",
+                "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਹੇ ਧਰਮਦਾਸ, ਜੋ ਵੀ ਸੇਵਕ ਪ੍ਰੇਮ ਨਾਲ ਅਰਾਧਨਾ ਕਰਦਾ ਹੈ ਅਤੇ ਬਰਸਾਇਤ ਵਾਲੇ ਦਿਨ ਆਪਣੇ ਪਰਿਵਾਰ ਸਮੇਤ ਵਿਧੀਪੂਰਵਕ ਉਤਸਵ ਤੇ ਭਜਨ ਕਰਦਾ ਹੈ, ਸਤਗੁਰੂ ਸਦਾ ਉਸ ਦੇ ਅੰਗ-ਸੰਗ ਰਹਿੰਦੇ ਹਨ—ਇਤਿ ਸ਼੍ਰੀ ਗ੍ਰੰਥ ਬਰਸਾਇਤ ਮਹਾਤਮਯ ਸਮਾਪਤ।",
+                "en": "Satguru Kabir concludes: O Dharmadas, whoever worships with love and observes Barsait faithfully along with their entire family ever enjoys the close presence of Kabir—here concludes Shri Granth Barsait Mahatmya."
+              }
+            }
+          ]
+                },
+        
+        
+        
+
+        
         
 
             
