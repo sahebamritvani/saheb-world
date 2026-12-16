@@ -4799,7 +4799,276 @@
               }
             }
           ]
-        }
+        },
+                {
+          "id": "sandhya-12",
+          "order": 12,
+          "title": {
+            "hi": "ज्ञान गुदड़ी",
+            "pb": "ਗਿਆਨ ਗੁਦੜੀ",
+            "en": "Gyan Gudadi"
+          },
+          "stanzas": [
+            {
+              "hi": ["धर्मदास बिनवे कर जोरी, साहेब सुनिए विनती मोरी।", "काया गुदड़ी का कहो संदेशा, जाते जीव का मिटे अंदेशा।"],
+              "pb": ["ਧਰਮਦਾਸ ਬਿਨਵੇ ਕਰ ਜੋਰੀ, ਸਾਹੇਬ ਸੁਨਿਏ ਵਿਨਤੀ ਮੋਰੀ।", "ਕਾਯਾ ਗੁਦੜੀ ਕਾ ਕਹੋ ਸੰਦੇਸ਼ਾ, ਜਾਤੇ ਜੀਵ ਕਾ ਮਿਟੇ ਅੰਦੇਸ਼ਾ।"],
+              "en": ["Dharmadas binave kar joree, Saheb suniye vinatee moree |", "Kaayaa gudadee kaa kaho sandeshaa, jaate jeev kaa mite andeshaa |"],
+              "bhavarth": {
+                "hi": "धनी धर्मदास साहेब दोनों हाथ जोड़कर विनती करते हैं कि हे साहेब, मेरी प्रार्थना सुनिए और इस शरीर रूपी गुदड़ी का रहस्य बताइए जिससे जीव के मन का सारा संदेह मिट जाए।",
+                "pb": "ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਦੋਵੇਂ ਹੱਥ ਜੋੜ ਕੇ ਬੇਨਤੀ ਕਰਦੇ ਹਨ ਕਿ ਹੇ ਸਾਹੇਬ, ਇਸ ਸਰੀਰ ਰੂਪੀ ਗੁਦੜੀ ਦਾ ਭੇਦ ਸਮਝਾਓ ਜਿਸ ਨਾਲ ਜੀਵ ਦਾ ਸਾਰਾ ਸ਼ੱਕ ਮਿਟ ਜਾਵੇ।",
+                "en": "Dhani Dharmadas folds his hands and prays: O Saheb, hear my plea and reveal the secret of this body-cloak (Gudadi) so all doubts of the soul may vanish."
+              }
+            },
+            {
+              "hi": ["धर्मदास सुनियो चितलाई, काया भेद कहो समुझाई।।", "अलख पुरुष जब किया विचारा, लख चौरासी धागा डारा।"],
+              "pb": ["ਧਰਮਦਾਸ ਸੁਨਿਯੋ ਚਿਤਲਾਈ, ਕਾਯਾ ਭੇਦ ਕਹੋ ਸਮੁਝਾਈ।।", "ਅਲਖ ਪੁਰੁਸ਼ ਜਬ ਕਿਯਾ ਵਿਚਾਰਾ, ਲਖ ਚੌਰਾਸੀ ਧਾਗਾ ਡਾਰਾ।"],
+              "en": ["Dharmadas suniyo chitalaaee, kaayaa bhed kaho samujhaaee ||", "Alakh Purush jab kiyaa vichaaraa, lakh chauraasee dhaagaa daaraa |"],
+              "bhavarth": {
+                "hi": "सतगुरु कबीर साहेब कहते हैं कि हे धर्मदास, एकाग्र चित्त होकर सुनो—मैं काया का भेद समझाता हूँ; जब अलख पुरुष ने सृष्टि का विचार किया तो चौरासी लाख योनियों रूपी धागे डाले।",
+                "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਹੇ ਧਰਮਦਾਸ, ਚਿੱਤ ਲਾ ਕੇ ਸੁਣੋ—ਜਦੋਂ ਅਲੱਖ ਪੁਰਖ ਨੇ ਰਚਨਾ ਦਾ ਵਿਚਾਰ ਕੀਤਾ ਤਾਂ ਚੌਰਾਸੀ ਲੱਖ ਜੂਨਾਂ ਰੂਪੀ ਧਾਗੇ ਪਾਏ।",
+                "en": "Satguru Kabir Saheb replies: Listen attentively, O Dharmadas, as I explain the body's secret—when the Invisible Supreme willed creation, He wove the threads of eighty-four lakh species."
+              }
+            },
+            {
+              "hi": ["पांच तत्व की गुदड़ी बीनी, तीन गुनन से ठाढ़ी कीनी।।", "तामे जीव ब्रह्म अरु माया, समरथ ऐसा खेल बनाया।"],
+              "pb": ["ਪਾਂਚ ਤੱਤ੍ਵ ਕੀ ਗੁਦੜੀ ਬੀਨੀ, ਤੀਨ ਗੁਨਨ ਸੇ ਠਾੜ੍ਹੀ ਕੀਨੀ।।", "ਤਾਮੇ ਜੀਵ ਬ੍ਰਹ੍ਮ ਅਰੁ ਮਾਯਾ, ਸਮਰਥ ਐਸਾ ਖੇਲ ਬਨਾਯਾ।"],
+              "en": ["Paanch tattva kee gudadee beenee, teen gunan se thaarhee keenee ||", "Taame jeev brahm aru maayaa, samarath aisaa khel banaayaa |"],
+              "bhavarth": {
+                "hi": "पृथ्वी, जल, अग्नि, वायु और आकाश—इन पाँच तत्वों से यह शरीर रूपी गुदड़ी बुनी गई और सत, रज, तम तीन गुणों से इसे खड़ा किया; इसमें जीव, ब्रह्म और माया रखकर समर्थ प्रभु ने यह अद्भुत खेल रचा।",
+                "pb": "ਪੰਜ ਤੱਤਾਂ ਨਾਲ ਇਹ ਸਰੀਰ ਰੂਪੀ ਗੁਦੜੀ ਬੁਣੀ ਗਈ ਅਤੇ ਤਿੰਨਾਂ ਗੁਣਾਂ ਨਾਲ ਖੜ੍ਹੀ ਕੀਤੀ ਗਈ; ਇਸ ਵਿੱਚ ਜੀਵ, ਬ੍ਰਹਮ ਅਤੇ ਮਾਇਆ ਰੱਖ ਕੇ ਸਮਰੱਥ ਪ੍ਰਭੂ ਨੇ ਇਹ ਖੇਡ ਰਚੀ।",
+                "en": "Woven from the five elements and structured by the three qualities, this body-cloak holds soul, spirit, and illusion in the wondrous play of the Almighty."
+              }
+            },
+            {
+              "hi": ["जीवन पाँच पचीसों लागे, काम क्रोध मोह मद पागे।।", "काया गुदड़ी का विस्तारा, देखो सन्तो अगम सिंगारा।"],
+              "pb": ["ਜੀਵਨ ਪਾਂਚ ਪਚੀਸੋਂ ਲਾਗੇ, ਕਾਮ ਕ੍ਰੋਧ ਮੋਹ ਮਦ ਪਾਗੇ।।", "ਕਾਯਾ ਗੁਦੜੀ ਕਾ ਵਿਸ੍ਤਾਰਾ, ਦੇਖੋ ਸਨ੍ਤੋ ਅਗਮ ਸਿੰਗਾਰਾ।"],
+              "en": ["Jeevan paanch pacheeson laage, kaam krodh moh mad paage ||", "Kaayaa gudadee kaa vistaaraa, dekho santo agam singaaraa |"],
+              "bhavarth": {
+                "hi": "जीव के साथ पाँच ज्ञानेंद्रियाँ और पच्चीस प्रकृतियाँ लगी हुई हैं और वह काम, क्रोध, मोह व अहंकार में लिपटा रहता है; हे संतों, इस काया रूपी गुदड़ी के अगम विस्तार और श्रृंगार को ध्यान से देखो।",
+                "pb": "ਜੀਵ ਨਾਲ ਪੰਜ ਗਿਆਨ-ਇੰਦਰੀਆਂ ਤੇ ਪੱਚੀ ਪ੍ਰਕਿਰਤੀਆਂ ਲੱਗੀਆਂ ਹਨ ਅਤੇ ਉਹ ਕਾਮ, ਕ੍ਰੋਧ, ਮੋਹ ਤੇ ਹੰਕਾਰ ਵਿੱਚ ਫਸਿਆ ਰਹਿੰਦਾ ਹੈ; ਹੇ ਸੰਤੋ, ਇਸ ਕਾਇਆ-ਗੁਦੜੀ ਦੇ ਵਿਸਥਾਰ ਨੂੰ ਦੇਖੋ।",
+                "en": "Attached to the five senses and twenty-five tendencies, the soul gets steeped in lust, anger, attachment, and pride; behold, O saints, the intricate design of this body-cloak."
+              }
+            },
+                        {
+              "hi": ["चांद सूरज दो पेबन्द लागे, गुरु प्रताप से सोवत जागे।।", "शब्द की सुई सुरति का डोरा, ज्ञान की टोभन सिरजन जोरा।"],
+              "pb": ["ਚਾਂਦ ਸੂਰਜ ਦੋ ਪੇਬੰਦ ਲਾਗੇ, ਗੁਰੂ ਪ੍ਰਤਾਪ ਸੇ ਸੋਵਤ ਜਾਗੇ।।", "ਸ਼ਬਦ ਕੀ ਸੂਈ ਸੁਰਤਿ ਕਾ ਡੋਰਾ, ਗ੍ਯਾਨ ਕੀ ਟੋਭਨ ਸਿਰਜਨ ਜੋਰਾ।"],
+              "en": ["Chaand sooraj do peband laage, Guru prataap se sovat jaage ||", "Shabad kee sooee surati kaa doraa, gyaan kee tobhan sirajan joraa |"],
+              "bhavarth": {
+                "hi": "इस गुदड़ी में चंद्र (इड़ा) और सूर्य (पिंगला) नाड़ियों के दो पैबंद लगे हैं और गुरु के प्रताप से सोया हुआ जीव जागता है; सत्य शब्द की सुई और सुरति के धागे से ज्ञान के टाँके लगाकर सृजनहार ने इसे जोड़ा है।",
+                "pb": "ਇਸ ਗੁਦੜੀ ਵਿੱਚ ਚੰਦ ਅਤੇ ਸੂਰਜ ਨਾੜੀਆਂ ਦੇ ਦੋ ਪੈਬੰਦ ਲੱਗੇ ਹਨ ਅਤੇ ਗੁਰੂ ਦੇ ਪ੍ਰਤਾਪ ਨਾਲ ਸੁੱਤਾ ਜੀਵ ਜਾਗਦਾ ਹੈ; ਸ਼ਬਦ ਦੀ ਸੂਈ ਤੇ ਸੁਰਤ ਦੇ ਧਾਗੇ ਨਾਲ ਗਿਆਨ ਦੇ ਟਾਂਕੇ ਲਾਏ ਹਨ।",
+                "en": "Patched with lunar and solar currents, the sleeping soul awakens by the Guru's grace; sewn with the needle of the Word and thread of awareness, wisdom stitches it whole."
+              }
+            },
+            {
+              "hi": ["अब गुदड़ी की कर हुसियारी, दाग न लागे देख बिचारी।।", "सुमति का साबुन सिरजन धोई, कुमति मैल डारो खोई।"],
+              "pb": ["ਅਬ ਗੁਦੜੀ ਕੀ ਕਰ ਹੁਸਿਯਾਰੀ, ਦਾਗ ਨ ਲਾਗੇ ਦੇਖ ਬਿਚਾਰੀ।।", "ਸੁਮਤਿ ਕਾ ਸਾਬੁਨ ਸਿਰਜਨ ਧੋਈ, ਕੁਮਤਿ ਮੈਲ ਡਾਰੋ ਖੋਈ।"],
+              "en": ["Ab gudadee kee kar husiyaaree, daag na laage dekh bichaaree ||", "Sumati kaa saabun sirajan dhoee, kumati mail daaro khoee |"],
+              "bhavarth": {
+                "hi": "अब इस काया रूपी गुदड़ी की सावधानी से रक्षा करो और विचारपूर्वक देखो कि इस पर विषय-विकारों का दाग न लगे; सद्बुद्धि के साबुन से इसे धोकर कुबुद्धि का सारा मैल निकाल दो।",
+                "pb": "ਹੁਣ ਇਸ ਕਾਇਆ-ਗੁਦੜੀ ਦੀ ਪੂਰੀ ਸਾਵਧਾਨੀ ਰੱਖੋ ਕਿ ਇਸ ਉੱਤੇ ਵਿਕਾਰਾਂ ਦਾ ਦਾਗ਼ ਨਾ ਲੱਗੇ; ਸਦਬੁੱਧੀ ਦੇ ਸਾਬਣ ਨਾਲ ਧੋ ਕੇ ਕੁਬੁੱਧੀ ਦੀ ਸਾਰੀ ਮੈਲ ਧੋ ਸੁੱਟੋ।",
+                "en": "Now guard this body-cloak vigilantly so no stain of vice blemishes it; wash it clean with the soap of pure wisdom and cast away all dirt of folly."
+              }
+            },
+            {
+              "hi": ["जिन गुदड़ी का किया विचारा, सो जन भेटे सिरजन हारा।।", "धीरज धुनी ध्यान कर आसन, सत्त की कोपीन सहज सिंहासन।"],
+              "pb": ["ਜਿਨ ਗੁਦੜੀ ਕਾ ਕਿਯਾ ਵਿਚਾਰਾ, ਸੋ ਜਨ ਭੇਟੇ ਸਿਰਜਨ ਹਾਰਾ।।", "ਧੀਰਜ ਧੁਨੀ ਧ੍ਯਾਨ ਕਰ ਆਸਨ, ਸੱਤ ਕੀ ਕੋਪੀਨ ਸਹਜ ਸਿੰਘਾਸਨ।"],
+              "en": ["Jin gudadee kaa kiyaa vichaaraa, so jan bhete sirajan haaraa ||", "Dheeraj dhunee dhyaan kar aasan, satt kee kopeen sahaj sinhaasan |"],
+              "bhavarth": {
+                "hi": "जिस साधक ने इस काया-गुदड़ी के वास्तविक भेद पर विचार कर लिया, वही सृजनहार परमात्मा से भेंट करता है; धैर्य की धूनी, ध्यान का आसन, सत्य का संयम और सहज अवस्था ही उसका सिंहासन है।",
+                "pb": "ਜਿਸ ਸਾਧਕ ਨੇ ਇਸ ਕਾਇਆ-ਗੁਦੜੀ ਦੇ ਭੇਦ ਉੱਤੇ ਵਿਚਾਰ ਕਰ ਲਿਆ, ਉਹੀ ਸਿਰਜਣਹਾਰ ਪ੍ਰਭੂ ਨੂੰ ਮਿਲਦਾ ਹੈ; ਧੀਰਜ ਦੀ ਧੂਣੀ, ਧਿਆਨ ਦਾ ਆਸਣ ਤੇ ਸੱਚ ਹੀ ਉਸ ਦਾ ਸਿੰਘਾਸਨ ਹੈ।",
+                "en": "Whoever contemplates the true mystery of this body-cloak meets the Creator; patience is the sacred fire, meditation the seat, truth the restraint, and natural poise the throne."
+              }
+            },
+            {
+              "hi": ["युक्ति कमण्डल कर गहि लीन्हा, प्रेम पांवरी मुर्शिद चीन्हा।।", "सेली शील विवेक की माला, दया की टोपी तन धर्मशाला।"],
+              "pb": ["ਯੁਕ੍ਤਿ ਕਮਣ੍ਡਲ ਕਰ ਗਹਿ ਲੀਨ੍ਹਾ, ਪ੍ਰੇਮ ਪਾਂਵਰੀ ਮੁਰਸ਼ਿਦ ਚੀਨ੍ਹਾ।।", "ਸੇਲੀ ਸ਼ੀਲ ਵਿਵੇਕ ਕੀ ਮਾਲਾ, ਦਯਾ ਕੀ ਟੋਪੀ ਤਨ ਧਰ੍ਮਸ਼ਾਲਾ।"],
+              "en": ["Yukti kamandal kar gahi leenhaa, prem paanvaree murshid cheenhaa ||", "Selee sheel vivek kee maalaa, dayaa kee topee tan dharmashaalaa |"],
+              "bhavarth": {
+                "hi": "साधक ने आध्यात्मिक युक्ति रूपी कमंडल हाथ में लिया है और प्रेम की खड़ाऊँ पहनकर अपने सतगुरु को पहचाना है; शील की सेली, विवेक की माला, दया की टोपी पहनकर इस शरीर को धर्मशाला बना लिया है।",
+                "pb": "ਸਾਧਕ ਨੇ ਅਧਿਆਤਮਿਕ ਜੁਗਤੀ ਦਾ ਕਮੰਡਲ ਹੱਥ ਵਿੱਚ ਲਿਆ ਹੈ ਅਤੇ ਪ੍ਰੇਮ ਦੀਆਂ ਖੜਾਵਾਂ ਪਹਿਨ ਕੇ ਮੁਰਸ਼ਿਦ ਨੂੰ ਪਛਾਣਿਆ ਹੈ; ਸ਼ੀਲ, ਵਿਵੇਕ ਦੀ ਮਾਲਾ ਤੇ ਦਇਆ ਦੀ ਟੋਪੀ ਨਾਲ ਸਰੀਰ ਨੂੰ ਧਰਮਸ਼ਾਲਾ ਬਣਾਇਆ ਹੈ।",
+                "en": "Holding spiritual discipline as the water-vessel and wearing sandals of love, the seeker recognizes the Master; adorned with virtue, wisdom's rosary, and mercy's cap, the body becomes a sanctuary."
+              }
+            },
+                        {
+              "hi": ["मेहर मतंगा मत बैसाखी, मृग छाला मन ही को राखी।।", "निश्चय धोती पवन जनेऊ, अजपा जपे सो जाने भेऊ।"],
+              "pb": ["ਮੇਹਰ ਮਤੰਗਾ ਮਤ ਬੈਸਾਖੀ, ਮ੍ਰਿਗ ਛਾਲਾ ਮਨ ਹੀ ਕੋ ਰਾਖੀ।।", "ਨਿਸ਼੍ਚਯ ਧੋਤੀ ਪਵਨ ਜਨੇਊ, ਅਜਪਾ ਜਪੇ ਸੋ ਜਾਨੇ ਭੇਊ।"],
+              "en": ["Mehar matangaa mat baisaakhee, mrig chhaalaa man hee ko raakhee ||", "Nishchay dhotee pavan janeoo, ajapaa jape so jaane bheoo |"],
+              "bhavarth": {
+                "hi": "दया और करुणा ही जिसका सहारा है तथा जिसने अपने वश में किए हुए मन को ही मृगछाला का आसन बनाया है; दृढ़ निश्चय की धोती और प्राण-पवन का जनेऊ धारण कर जो अजपा-जप करता है, वही इस रहस्य को जानता है।",
+                "pb": "ਦਇਆ ਤੇ ਮਿਹਰ ਹੀ ਜਿਸ ਦਾ ਆਸਰਾ ਹੈ ਅਤੇ ਵੱਸ ਕੀਤੇ ਮਨ ਨੂੰ ਹੀ ਆਸਣ ਬਣਾਇਆ ਹੈ; ਦ੍ਰਿੜ੍ਹ ਨਿਸ਼ਚੇ ਦੀ ਧੋਤੀ ਤੇ ਸੁਆਸਾਂ ਦਾ ਜਨੇਊ ਪਹਿਨ ਕੇ ਜੋ ਅਜਪਾ-ਜਪ ਕਰਦਾ ਹੈ, ਉਹੀ ਭੇਦ ਜਾਣਦਾ ਹੈ।",
+                "en": "Supported by compassion and seated upon a subdued mind, clad in firm resolve and the sacred thread of breath, the seeker who practices silent Ajapa-japa knows the inner secret."
+              }
+            },
+            {
+              "hi": ["रहे निरन्तर सतगुरु दाया, साधु संगति कर सब कुछ पाया।।", "लौ को लकुटि हृदया झोरी, क्षमा खराऊं पहिर बहोरी।"],
+              "pb": ["ਰਹੇ ਨਿਰੰਤਰ ਸਤਗੁਰੂ ਦਾਯਾ, ਸਾਧੁ ਸੰਗਤਿ ਕਰ ਸਬ ਕੁਛ ਪਾਯਾ।।", "ਲੌ ਕੋ ਲਕੁਟਿ ਹ੍ਰਿਦਯਾ ਝੋਰੀ, ਕ੍ਸ਼ਮਾ ਖਰਾਊਂ ਪਹਿਰ ਬਹੋਰੀ।"],
+              "en": ["Rahe nirantar Satguru daayaa, saadhu sangati kar sab kuchh paayaa ||", "Lau ko lakuti hridaya jhoree, kshamaa kharaaoon pahir bahoree |"],
+              "bhavarth": {
+                "hi": "जिस पर निरंतर सतगुरु की दया बनी रहती है और जो संतों की संगति करता है, उसने सब कुछ प्राप्त कर लिया है; उसने प्रभु-लगन की लाठी, शुद्ध हृदय की झोली और क्षमा की खड़ाऊँ धारण कर ली है।",
+                "pb": "ਜਿਸ ਉੱਤੇ ਨਿਰੰਤਰ ਸਤਗੁਰੂ ਦੀ ਦਇਆ ਰਹਿੰਦੀ ਹੈ ਅਤੇ ਜੋ ਸਾਧੂ-ਸੰਗਤ ਕਰਦਾ ਹੈ, ਉਸ ਨੇ ਸਭ ਕੁਝ ਪਾ ਲਿਆ ਹੈ; ਉਸ ਨੇ ਪ੍ਰਭੂ-ਲਗਨ ਦੀ ਲਾਠੀ, ਹਿਰਦੇ ਦੀ ਝੋਲੀ ਤੇ ਖਿਮਾ ਦੀਆਂ ਖੜਾਵਾਂ ਪਹਿਨੀਆਂ ਹਨ।",
+                "en": "Blessed continually by the Satguru's grace and saintly company, the seeker attains all; holding the staff of devotion, the pouch of a pure heart, and sandals of forgiveness."
+              }
+            },
+            {
+              "hi": ["मुक्ति मेखला सुकृति सुमरणी, प्रेम पियाला पीवे मौनी।।", "उदास कुबरी कलह निवारी, ममता कुत्ती को ललकारी।"],
+              "pb": ["ਮੁਕ੍ਤਿ ਮੇਖਲਾ ਸੁਕ੍ਰਿਤਿ ਸੁਮਰਣੀ, ਪ੍ਰੇਮ ਪਿਯਾਲਾ ਪੀਵੇ ਮੌਨੀ।।", "ਉਦਾਸ ਕੁਬਰੀ ਕਲਹ ਨਿਵਾਰੀ, ਮਮਤਾ ਕੁੱਤੀ ਕੋ ਲਲਕਾਰੀ।"],
+              "en": ["Mukti mekhalaa sukriti sumaranee, prem piyaalaa peeve maunee ||", "Udaas kubaree kalah nivaaree, mamataa kuttee ko lalakaaree |"],
+              "bhavarth": {
+                "hi": "उसने मुक्ति की मेखला (कमरबंद) और शुभ कर्मों की सुमिरनी धारण की है तथा मौन होकर प्रेम का अमृत प्याला पीता है; उसने संसार से वैराग्य की टेक लेकर कलह को मिटा दिया है और मोह-ममता को दूर भगा दिया है।",
+                "pb": "ਉਸ ਨੇ ਮੁਕਤੀ ਦੀ ਮੇਖਲਾ ਤੇ ਸ਼ੁਭ ਕਰਮਾਂ ਦੀ ਸਿਮਰਨੀ ਧਾਰਨ ਕੀਤੀ ਹੈ ਅਤੇ ਮੌਨ ਹੋ ਕੇ ਪ੍ਰੇਮ ਦਾ ਪਿਆਲਾ ਪੀਂਦਾ ਹੈ; ਉਸ ਨੇ ਵੈਰਾਗ ਦੀ ਟੇਕ ਨਾਲ ਕਲੇਸ਼ ਮਿਟਾ ਦਿੱਤਾ ਅਤੇ ਮੋਹ-ਮਮਤਾ ਨੂੰ ਦੂਰ ਭਜਾਇਆ ਹੈ।",
+                "en": "Girdled with liberation and counting beads of noble deeds, the silent sage drinks the cup of divine love; leaning on detachment, strife is ended and worldly attachment driven away."
+              }
+            },
+            {
+              "hi": ["युक्ति जंजीर बांध जब लीना, अगम अगोचर खिरकी चीन्हा।।", "बैराग त्याग विज्ञान-निधाना, तत्व तिलक दीन्हा निरवाना।"],
+              "pb": ["ਯੁਕ੍ਤਿ ਜੰਜੀਰ ਬਾਂਧ ਜਬ ਲੀਨਾ, ਅਗਮ ਅਗੋਚਰ ਖਿਰਕੀ ਚੀਨ੍ਹਾ।।", "ਬੈਰਾਗ ਤ੍ਯਾਗ ਵਿਗ੍ਯਾਨ-ਨਿਧਾਨਾ, ਤੱਤ੍ਵ ਤਿਲਕ ਦੀਨ੍ਹਾ ਨਿਰਵਾਨਾ।"],
+              "en": ["Yukti janjeer baandh jab leenaa, agam agochar khirakee cheenhaa ||", "Bairaag tyaag vigyaan-nidhaanaa, tattva tilak deenhaa niravaanaa |"],
+              "bhavarth": {
+                "hi": "जब साधक ने युक्ति रूपी जंजीर से चंचल मन को बाँध लिया, तब उसे अगम-अगोचर ब्रह्मरंध्र की खिड़की दिखाई दे गई; वैराग्य, त्याग और आत्म-विज्ञान का खजाना पाकर उसने मस्तक पर निर्वाण तत्व का तिलक लगा लिया।",
+                "pb": "ਜਦੋਂ ਸਾਧਕ ਨੇ ਜੁਗਤੀ ਦੀ ਜ਼ੰਜੀਰ ਨਾਲ ਚੰਚਲ ਮਨ ਨੂੰ ਬੰਨ੍ਹ ਲਿਆ, ਤਦੋਂ ਅਗਮ-ਅਗੋਚਰ ਦਸਮ ਦੁਆਰ ਦੀ ਖਿੜਕੀ ਪਛਾਣ ਲਈ; ਵੈਰਾਗ, ਤਿਆਗ ਅਤੇ ਗਿਆਨ ਦਾ ਖ਼ਜ਼ਾਨਾ ਪਾ ਕੇ ਨਿਰਵਾਣ ਤੱਤ ਦਾ ਤਿਲਕ ਲਾਇਆ।",
+                "en": "When the restless mind is bound with the chain of spiritual technique, the inner window to the Imperceptible opens; enriched with detachment, renunciation, and wisdom, the soul wears the mark of Nirvana."
+              }
+            },
+                        {
+              "hi": ["गुरूगम चकमक मनसा तूला, ब्रह्म अग्नि प्रकट कर मूला।।", "संशय शोक सकल भ्रम जारा, पांच पचीसो प्रगट कर मारा।"],
+              "pb": ["ਗੁਰੂਗਮ ਚਕਮਕ ਮਨਸਾ ਤੂਲਾ, ਬ੍ਰਹ੍ਮ ਅਗਨਿ ਪ੍ਰਕਟ ਕਰ ਮੂਲਾ।।", "ਸੰਸ਼ਯ ਸ਼ੋਕ ਸਕਲ ਭ੍ਰਮ ਜਾਰਾ, ਪਾਂਚ ਪਚੀਸੋ ਪ੍ਰਗਟ ਕਰ ਮਾਰਾ।"],
+              "en": ["Gurugam chakamak manasaa toolaa, brahm agni prakat kar moolaa ||", "Sanshay shok sakal bhram jaaraa, paanch pacheeso pragat kar maaraa |"],
+              "bhavarth": {
+                "hi": "गुरु-ज्ञान रूपी चकमक पत्थर और मन रूपी रुई के संयोग से साधक अपने भीतर ब्रह्म-अग्नि प्रकट करता है, जिससे सारे संशय, शोक व भ्रम जल जाते हैं और पाँच तत्व व पच्चीस प्रकृतियों के विकार नष्ट हो जाते हैं।",
+                "pb": "ਗੁਰੂ-ਗਿਆਨ ਰੂਪੀ ਚਕਮਕ ਅਤੇ ਮਨ ਰੂਪੀ ਰੂੰ ਨਾਲ ਅੰਦਰ ਬ੍ਰਹਮ-ਅਗਨੀ ਪ੍ਰਗਟ ਹੁੰਦੀ ਹੈ, ਜਿਸ ਨਾਲ ਸਾਰੇ ਸ਼ੰਕੇ ਤੇ ਭਰਮ ਸੜ ਜਾਂਦੇ ਹਨ ਅਤੇ ਵਿਕਾਰ ਮਾਰੇ ਜਾਂਦੇ ਹਨ।",
+                "en": "Striking the flint of Guru-wisdom against the cotton of the mind kindles the divine fire within, burning away all doubt, sorrow, and illusion while conquering the senses."
+              }
+            },
+            {
+              "hi": ["दिल का दर्पण दुविधा खोई, सो बैरागी पक्का होई।।", "शून्य महल में फेरी देई, अमृत रस की भीक्षा लेई।"],
+              "pb": ["ਦਿਲ ਕਾ ਦਰਪਣ ਦੁਵਿਧਾ ਖੋਈ, ਸੋ ਬੈਰਾਗੀ ਪੱਕਾ ਹੋਈ।।", "ਸ਼ੂਨ੍ਯ ਮਹਲ ਮੇਂ ਫੇਰੀ ਦੇਈ, ਅਮ੍ਰਿਤ ਰਸ ਕੀ ਭੀਕ੍ਸ਼ਾ ਲੇਈ।"],
+              "en": ["Dil kaa darpan duvidhaa khoee, so bairaagee pakkaa hoee ||", "Shoonya mahal mein pheree deee, amrit ras kee bheekshaa leee |"],
+              "bhavarth": {
+                "hi": "जिसने अपने हृदय रूपी दर्पण से सारी दुविधा मिटा दी है वही सच्चा वैरागी बनता है; वह अंतर में शून्य महल (गगन मंडल) की परिक्रमा करता है और नाम-अमृत की भिक्षा प्राप्त करता है।",
+                "pb": "ਜਿਸ ਨੇ ਹਿਰਦੇ ਦੇ ਸ਼ੀਸ਼ੇ ਵਿੱਚੋਂ ਸਾਰੀ ਦੁਬਿਧਾ ਮਿਟਾ ਦਿੱਤੀ ਹੈ ਉਹੀ ਪੱਕਾ ਵੈਰਾਗੀ ਹੈ; ਉਹ ਅੰਦਰ ਸੁੰਨ-ਮਹੱਲ ਵਿੱਚ ਫੇਰੀ ਪਾ ਕੇ ਅੰਮ੍ਰਿਤ ਰਸ ਦੀ ਭਿੱਖਿਆ ਲੈਂਦਾ ਹੈ।",
+                "en": "One who clears all duality from the mirror of the heart becomes a true renunciate; entering the inner sky-palace of stillness, the soul receives the nectar of immortality."
+              }
+            },
+            {
+              "hi": ["दुःख सुख मेला जग का भाऊ, त्रिवेणी के घाट नहाऊ।।", "तन मन शोध भया जब ज्ञाना, तब लखि पावे पद निर्वाना।"],
+              "pb": ["ਦੁੱਖ ਸੁਖ ਮੇਲਾ ਜਗ ਕਾ ਭਾਊ, ਤ੍ਰਿਵੇਣੀ ਕੇ ਘਾਟ ਨਹਾਊ।।", "ਤਨ ਮਨ ਸ਼ੋਧ ਭਯਾ ਜਬ ਗ੍ਯਾਨਾ, ਤਬ ਲਖਿ ਪਾਵੇ ਪਦ ਨਿਰਵਾਨਾ।"],
+              "en": ["Dukh sukh melaa jag kaa bhaaoo, trivenee ke ghaat nahaaoo ||", "Tan man shodh bhayaa jab gyaanaa, tab lakhi paave pad niravaanaa |"],
+              "bhavarth": {
+                "hi": "संसार में तो दुख और सुख का मेला लगा रहता है—साधक इनसे ऊपर उठकर इड़ा, पिंगला और सुषुम्ना रूपी त्रिवेणी के संगम घाट पर स्नान करता है; जब ज्ञान द्वारा तन-मन शुद्ध हो जाते हैं, तब वह निर्वाण पद पा लेता है।",
+                "pb": "ਸੰਸਾਰ ਵਿੱਚ ਦੁੱਖ-ਸੁੱਖ ਦਾ ਮੇਲਾ ਲੱਗਾ ਰਹਿੰਦਾ ਹੈ—ਸਾਧਕ ਤ੍ਰਿਬੇਣੀ ਦੇ ਘਾਟ ਉੱਤੇ ਇਸ਼ਨਾਨ ਕਰਦਾ ਹੈ; ਜਦੋਂ ਗਿਆਨ ਨਾਲ ਤਨ-ਮਨ ਸ਼ੁੱਧ ਹੋ ਜਾਂਦੇ ਹਨ ਤਦੋਂ ਨਿਰਵਾਣ ਪਦ ਮਿਲਦਾ ਹੈ।",
+                "en": "Transcending the world's passing fair of joy and sorrow, the seeker bathes at the inner confluence of Triveni; when body and mind are purified by wisdom, Nirvana is realized."
+              }
+            },
+            {
+              "hi": ["अष्ट कमल दल चक्र सूझे, योगी आप आप में बूझे।।", "इंगला पिंगला के घर जाई, सुषमन नारी रहे ठहराई।"],
+              "pb": ["ਅਸ਼੍ਟ ਕਮਲ ਦਲ ਚਕ੍ਰ ਸੂਝੇ, ਯੋਗੀ ਆਪ ਆਪ ਮੇਂ ਬੂਝੇ।।", "ਇੰਗਲਾ ਪਿੰਗਲਾ ਕੇ ਘਰ ਜਾਈ, ਸੁਸ਼ਮਨ ਨਾਰੀ ਰਹੇ ਠਹਰਾਈ।"],
+              "en": ["Asht kamal dal chakra soojhe, yogee aap aap mein boojhe ||", "Ingalaa pingalaa ke ghar jaaee, sushaman naaree rahe thaharaaee |"],
+              "bhavarth": {
+                "hi": "योगी को अंतर में अष्टदल कमल चक्र स्पष्ट दिखाई देता है और वह अपने भीतर ही परमात्म-तत्व को पहचान लेता है; इड़ा और पिंगला का संतुलन साधकर उसकी सुरति सुषुम्ना नाड़ी में स्थिर हो जाती है।",
+                "pb": "ਯੋਗੀ ਨੂੰ ਅੰਦਰ ਅੱਠ-ਦਲ ਕਮਲ ਚੱਕਰ ਸੁੱਝਦਾ ਹੈ ਅਤੇ ਉਹ ਆਪਣੇ ਅੰਦਰ ਹੀ ਪ੍ਰਭੂ ਨੂੰ ਪਛਾਣ ਲੈਂਦਾ ਹੈ; ਇੜਾ-ਪਿੰਗਲਾ ਤੋਂ ਲੰਘ ਕੇ ਸੁਰਤ ਸੁਖਮਨਾ ਨਾੜੀ ਵਿੱਚ ਟਿਕ ਜਾਂਦੀ ਹੈ।",
+                "en": "Perceiving the eight-petaled lotus within, the yogi realizes the Divine within the Self; balancing Ida and Pingala, awareness rests steadily in Sushumna."
+              }
+            },
+                        {
+              "hi": ["ओऽहं सोऽहं तत्व विचारा, बंकनाल में किया संभारा।।", "मन को मार गगन चढ़ि जाई, मान सरोवर पैठ नहाई।"],
+              "pb": ["ਓਹੰ ਸੋਹੰ ਤੱਤ੍ਵ ਵਿਚਾਰਾ, ਬੰਕਨਾਲ ਮੇਂ ਕਿਯਾ ਸੰਭਾਰਾ।।", "ਮਨ ਕੋ ਮਾਰ ਗਗਨ ਚੜ੍ਹਿ ਜਾਈ, ਮਾਨ ਸਰੋਵਰ ਪੈਠ ਨਹਾਈ।"],
+              "en": ["Oham Soham tattva vichaaraa, bankanaal mein kiyaa sambhaaraa ||", "Man ko maar gagan charhi jaaee, maan sarovar paith nahaaee |"],
+              "bhavarth": {
+                "hi": "साधक 'सोऽहं' तत्व का विचार करते हुए बंकनाल (सुषुम्ना मार्ग) से ऊपर चढ़ता है; चंचल मन को वश में करके वह गगन मंडल में पहुँचता है और अमृत रूपी मानसरोवर में प्रवेश कर स्नान करता है।",
+                "pb": "ਸਾਧਕ 'ਸੋਹੰ' ਤੱਤ ਦਾ ਵਿਚਾਰ ਕਰਦਾ ਹੋਇਆ ਬੰਕਨਾਲ ਰਾਹੀਂ ਉੱਪਰ ਚੜ੍ਹਦਾ ਹੈ; ਮਨ ਨੂੰ ਵੱਸ ਕਰਕੇ ਗਗਨ ਮੰਡਲ ਵਿੱਚ ਪਹੁੰਚਦਾ ਹੈ ਅਤੇ ਮਾਨਸਰੋਵਰ ਵਿੱਚ ਇਸ਼ਨਾਨ ਕਰਦਾ ਹੈ।",
+                "en": "Contemplating the essence of Soham and ascending through the subtle inner passage, the seeker subdues the mind, rises to the inner firmament, and bathes in Mansarovar."
+              }
+            },
+            {
+              "hi": ["अनहद नाद नाम की पूजा, ब्रह्म बैराग देव नहीं दूजा।।", "छूटि गये कसमल कर्म जू लेखा, यह नैनन साहेब को देखा।"],
+              "pb": ["ਅਨਹਦ ਨਾਦ ਨਾਮ ਕੀ ਪੂਜਾ, ਬ੍ਰਹ੍ਮ ਬੈਰਾਗ ਦੇਵ ਨਹੀਂ ਦੂਜਾ।।", "ਛੂਟਿ ਗਯੇ ਕਸਮਲ ਕਰ੍ਮ ਜੂ ਲੇਖਾ, ਯਹ ਨੈਨਨ ਸਾਹੇਬ ਕੋ ਦੇਖਾ।"],
+              "en": ["Anahad naad naam kee poojaa, brahm bairaag dev naheen doojaa ||", "Chhooti gaye kasamal karm joo lekhaa, yah nainan Saheb ko dekhaa |"],
+              "bhavarth": {
+                "hi": "अंतर में गूँजता अनहद नाद और सत्यनाम का सुमिरन ही सच्ची पूजा है, तथा पूर्ण वैराग्य और आत्म-ज्ञान के सिवा दूसरा कोई देव नहीं है; सारे पाप-कर्मों का लेखा छूट गया और इन दिव्य नेत्रों से साहेब के दर्शन हो गए।",
+                "pb": "ਅੰਦਰ ਗੂੰਜਦਾ ਅਨਹਦ ਨਾਦ ਅਤੇ ਨਾਮ ਦਾ ਸਿਮਰਨ ਹੀ ਸੱਚੀ ਪੂਜਾ ਹੈ; ਸਾਰੇ ਪਾਪ-ਕਰਮਾਂ ਦਾ ਲੇਖਾ ਮੁੱਕ ਗਿਆ ਅਤੇ ਇਨ੍ਹਾਂ ਨੇਤਰਾਂ ਨਾਲ ਸਾਹੇਬ ਦੇ ਦਰਸ਼ਨ ਹੋ ਗਏ।",
+                "en": "The unstruck melody and remembrance of Naam constitute true worship, with detachment and Supreme Truth as the sole deity; all karmic accounts are erased as these eyes behold Saheb."
+              }
+            },
+            {
+              "hi": ["अहंकार अभिमान बिडारा, घट का चौका कर उजियारा।।", "चित कर चंदन मनसा फूला, हितकर संपुट करि ले मूला।"],
+              "pb": ["ਅਹੰਕਾਰ ਅਭਿਮਾਨ ਬਿਡਾਰਾ, ਘਟ ਕਾ ਚੌਕਾ ਕਰ ਉਜਿਯਾਰਾ।।", "ਚਿਤ ਕਰ ਚੰਦਨ ਮਨਸਾ ਫੂਲਾ, ਹਿਤਕਰ ਸੰਪੁਟ ਕਰਿ ਲੇ ਮੂਲਾ।"],
+              "en": ["Ahankaar abhimaan bidaaraa, ghat kaa chaukaa kar ujiyaaraa ||", "Chit kar chandan manasaa phoolaa, hitakar samput kari le moolaa |"],
+              "bhavarth": {
+                "hi": "साधक ने भीतर से अहंकार और अभिमान को भगाकर अपने हृदय रूपी चौके को ज्ञान से उज्ज्वल कर लिया है; उसने चित्त को चंदन, शुद्ध संकल्प को पुष्प और प्रेम को पूजा-पात्र बनाकर मूल तत्व की आराधना की है।",
+                "pb": "ਸਾਧਕ ਨੇ ਹੰਕਾਰ ਦੂਰ ਕਰਕੇ ਹਿਰਦੇ ਦੇ ਚੌਕੇ ਨੂੰ ਗਿਆਨ ਨਾਲ ਰੌਸ਼ਨ ਕਰ ਲਿਆ ਹੈ; ਚਿੱਤ ਨੂੰ ਚੰਦਨ, ਸ਼ੁੱਭ ਭਾਵਨਾ ਨੂੰ ਫੁੱਲ ਅਤੇ ਪ੍ਰੇਮ ਨੂੰ ਪਾਤਰ ਬਣਾ ਕੇ ਆਰਾਧਨਾ ਕੀਤੀ ਹੈ।",
+                "en": "Banishing ego and pride, the seeker illuminates the inner sanctuary of the heart; offering consciousness as sandalwood, pure thoughts as flowers, and love as the sacred vessel."
+              }
+            },
+            {
+              "hi": ["श्रद्धा चॅवर प्रीति कर धूपा, नौतम नाम साहेब को रूपा।।", "गुदड़ी पहने आप अलेखा, जिन यह प्रकट चलायो भेखा।"],
+              "pb": ["ਸ਼੍ਰੱਧਾ ਚੰਵਰ ਪ੍ਰੀਤਿ ਕਰ ਧੂਪਾ, ਨੌਤਮ ਨਾਮ ਸਾਹੇਬ ਕੋ ਰੂਪਾ।।", "ਗੁਦੜੀ ਪਹਨੇ ਆਪ ਅਲੇਖਾ, ਜਿਨ ਯਹ ਪ੍ਰਕਟ ਚਲਾਯੋ ਭੇਖਾ।"],
+              "en": ["Shraddhaa chanvar preeti kar dhoopaa, nautam naam Saheb ko roopaa ||", "Gudadee pahane aap alekhaa, jin yah prakat chalaayo bhekhaa |"],
+              "bhavarth": {
+                "hi": "उसने श्रद्धा का चँवर और प्रेम की धूप अर्पित की है, जहाँ नित्य-नवीन सत्यनाम ही साहेब का साक्षात स्वरूप है; स्वयं अलेख परमात्मा ने यह काया-गुदड़ी धारण कर यह पावन ज्ञान-मार्ग चलाया है।",
+                "pb": "ਉਸ ਨੇ ਸ਼ਰਧਾ ਦਾ ਚੌਰ ਅਤੇ ਪ੍ਰੇਮ ਦੀ ਧੂਫ਼ ਅਰਪਣ ਕੀਤੀ ਹੈ, ਜਿੱਥੇ ਸਤਯਨਾਮ ਹੀ ਸਾਹੇਬ ਦਾ ਸਰੂਪ ਹੈ; ਆਪ ਅਲੇਖ ਪ੍ਰਭੂ ਨੇ ਇਹ ਕਾਇਆ-ਗੁਦੜੀ ਧਾਰਨ ਕਰਕੇ ਇਹ ਮਾਰਗ ਚਲਾਇਆ ਹੈ।",
+                "en": "Offering the whisk of faith and incense of love, where ever-fresh Satyanaam is Saheb's true form; the Ineffable Lord Himself wore this body-cloak to reveal this path."
+              }
+            },
+                        {
+              "hi": ["साहेब कबीर बकस जब दीन्हा, सुर नर मुनि सब गुदड़ी लीन्हा।।", "ज्ञान गुदड़ी पढ़े प्रभाता, जन्म जन्म के पातक जाता।"],
+              "pb": ["ਸਾਹੇਬ ਕਬੀਰ ਬਕਸ ਜਬ ਦੀਨ੍ਹਾ, ਸੁਰ ਨਰ ਮੁਨਿ ਸਬ ਗੁਦੜੀ ਲੀਨ੍ਹਾ।।", "ਗ੍ਯਾਨ ਗੁਦੜੀ ਪੜ੍ਹੇ ਪ੍ਰਭਾਤਾ, ਜਨਮ ਜਨਮ ਕੇ ਪਾਤਕ ਜਾਤਾ।"],
+              "en": ["Saheb Kabir bakas jab deenhaa, sur nar muni sab gudadee leenhaa ||", "Gyaan gudadee parhe prabhaataa, janam janam ke paatak jaataa |"],
+              "bhavarth": {
+                "hi": "जब सतगुरु कबीर साहेब ने कृपा कर यह ज्ञान प्रदान किया तो देवता, मनुष्य और मुनि सभी ने इस ज्ञान-गुदड़ी को धारण किया; जो प्रातःकाल इस ज्ञान गुदड़ी का पाठ करता है, उसके जन्म-जन्मांतर के पाप मिट जाते हैं।",
+                "pb": "ਜਦੋਂ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਇਹ ਬਖ਼ਸ਼ਿਸ਼ ਕੀਤੀ ਤਾਂ ਦੇਵਤੇ, ਮਨੁੱਖ ਤੇ ਮੁਨੀ ਸਭ ਨੇ ਇਹ ਗਿਆਨ-ਗੁਦੜੀ ਧਾਰਨ ਕੀਤੀ; ਜੋ ਸਵੇਰੇ ਇਸ ਦਾ ਪਾਠ ਕਰਦਾ ਹੈ ਉਸ ਦੇ ਜਨਮ-ਜਨਮ ਦੇ ਪਾਪ ਮਿਟ ਜਾਂਦੇ ਹਨ।",
+                "en": "When Satguru Kabir Saheb bestowed this gift, gods, humans, and sages embraced this cloak of wisdom; reciting Gyan Gudadi at dawn erases the sins of countless births."
+              }
+            },
+            {
+              "hi": ["ज्ञान गुदड़ी पढ़े मध्याना, सो लखि पावे पद निर्बाना।।", "संझा सुमिरन जे नर करहीं, जरा मरण भवसागर तरहीं।"],
+              "pb": ["ਗ੍ਯਾਨ ਗੁਦੜੀ ਪੜ੍ਹੇ ਮਧ੍ਯਾਨਾ, ਸੋ ਲਖਿ ਪਾਵੇ ਪਦ ਨਿਰਬਾਨਾ।।", "ਸੰਝਾ ਸੁਮਿਰਨ ਜੇ ਨਰ ਕਰਹੀਂ, ਜਰਾ ਮਰਣ ਭਵਸਾਗਰ ਤਰਹੀਂ।"],
+              "en": ["Gyaan gudadee parhe madhyaanaa, so lakhi paave pad nirabaanaa ||", "Sanjhaa sumiran je nar karaheen, jaraa maran bhavasaagar taraheen |"],
+              "bhavarth": {
+                "hi": "जो साधक मध्याह्न (दोपहर) के समय ज्ञान गुदड़ी का पाठ करता है वह निर्वाण पद को प्राप्त करता है, और जो संध्या समय इसका स्मरण करते हैं वे बुढ़ापा, मृत्यु और भवसागर से पार उतर जाते हैं।",
+                "pb": "ਜੋ ਸਾਧਕ ਦੁਪਹਿਰ ਵੇਲੇ ਗਿਆਨ ਗੁਦੜੀ ਪੜ੍ਹਦਾ ਹੈ ਉਹ ਨਿਰਵਾਣ ਪਦ ਪਾਉਂਦਾ ਹੈ, ਅਤੇ ਜੋ ਸ਼ਾਮ ਨੂੰ ਇਸ ਦਾ ਸਿਮਰਨ ਕਰਦੇ ਹਨ ਉਹ ਜਨਮ-ਮਰਨ ਦੇ ਭਵਸਾਗਰ ਤੋਂ ਪਾਰ ਤਰ ਜਾਂਦੇ ਹਨ।",
+                "en": "Reciting Gyan Gudadi at midday leads to the realization of Nirvana, and those who contemplate it at dusk cross over aging, death, and the ocean of existence."
+              }
+            },
+            {
+              "hi": ["कहैं कबीर सुनो धर्मदास, ज्ञान गुदड़ी करौ प्रकाशा।।", "माला टोपी सुमरनी, सतगुरु दिया बख्शीस। पल-पल गुरु को बन्दगी, चरण नवाऊँ शीस॥"],
+              "pb": ["ਕਹੈਂ ਕਬੀਰ ਸੁਨੋ ਧਰਮਦਾਸ, ਗ੍ਯਾਨ ਗੁਦੜੀ ਕਰੌ ਪ੍ਰਕਾਸ਼ਾ।।", "ਮਾਲਾ ਟੋਪੀ ਸੁਮਰਨੀ, ਸਤਗੁਰੂ ਦਿਯਾ ਬਖ਼ਸ਼ੀਸ। ਪਲ-ਪਲ ਗੁਰੂ ਕੋ ਬੰਦਗੀ, ਚਰਣ ਨਵਾਊਂ ਸ਼ੀਸ਼॥"],
+              "en": ["Kahain Kabir suno Dharmadas, gyaan gudadee karau parkaashaa ||", "Maalaa topee sumaranee, Satguru diyaa bakhsees | Pal-pal Guru ko bandagee, charan navaaoon sheesh ||"],
+              "bhavarth": {
+                "hi": "सतगुरु कबीर साहेब कहते हैं कि हे धर्मदास सुनो, इस ज्ञान गुदड़ी को जगत में प्रकाशित करो; सतगुरु ने कृपा कर हमें ज्ञान रूपी माला, टोपी और सुमिरनी बख्शी है—इसलिए पल-पल गुरु के चरणों में शीश नवाकर बंदगी करता हूँ।",
+                "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਆਖਦੇ ਹਨ ਕਿ ਹੇ ਧਰਮਦਾਸ ਸੁਣੋ, ਇਸ ਗਿਆਨ ਗੁਦੜੀ ਨੂੰ ਪ੍ਰਗਟ ਕਰੋ; ਸਤਗੁਰੂ ਨੇ ਸਾਨੂੰ ਗਿਆਨ ਦੀ ਮਾਲਾ, ਟੋਪੀ ਤੇ ਸਿਮਰਨੀ ਬਖ਼ਸ਼ੀ ਹੈ—ਇਸ ਲਈ ਪਲ-ਪਲ ਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਸੀਸ ਨਿਵਾਉਂਦਾ ਹਾਂ।",
+                "en": "Satguru Kabir Saheb says: Listen O Dharmadas, illuminate this Gyan Gudadi; the Satguru has graced us with the rosary, cap, and beads of wisdom—hence moment by moment I bow my head at the Guru's feet."
+              }
+            },
+            {
+              "hi": ["भव भंजन दुख परिहरण, अम्मर करन शरीर। आदि युगादि आप हो, चारों युग कबीर॥", "बन्दीछोर कहाइया, बलख शहर मंझार। छूटे बन्धन भेष का, धन धन कहे संसार॥"],
+              "pb": ["ਭਵ ਭੰਜਨ ਦੁਖ ਪਰਿਹਰਣ, ਅਮ੍ਮਰ ਕਰਨ ਸ਼ਰੀਰ। ਆਦਿ ਯੁਗਾਦਿ ਆਪ ਹੋ, ਚਾਰੋਂ ਯੁਗ ਕਬੀਰ॥", "ਬੰਦੀਛੋਰ ਕਹਾਇਯਾ, ਬਲਖ ਸ਼ਹਰ ਮੰਝਾਰ। ਛੂਟੇ ਬੰਧਨ ਭੇਸ਼ ਕਾ, ਧਨ ਧਨ ਕਹੇ ਸੰਸਾਰ॥"],
+              "en": ["Bhav bhanjan dukh pariharan, ammar karan shareer | Aadi yugaadi aap ho, chaaron yug Kabir ||", "Bandeechhor kahaaiyaa, Balakh shahar manjhaar | Chhoote bandhan bhesh kaa, dhan dhan kahe sansaar ||"],
+              "bhavarth": {
+                "hi": "आप भव-बंधन तोड़ने वाले, दुख हरने वाले और आत्मा को अमर पद देने वाले आदि-युगादि तथा चारों युगों के स्वामी कबीर साहेब हैं; बलख शहर में आपने 'बंदीछोड़' नाम धारण कर बाहरी भेष के बंधन छुड़ाए जिससे सारा संसार आपकी जय-जयकार करता है।",
+                "pb": "ਤੁਸੀਂ ਭਵ-ਬੰਧਨ ਤੋੜਨ ਵਾਲੇ ਅਤੇ ਚਾਰੇ ਯੁੱਗਾਂ ਦੇ ਸੁਆਮੀ ਆਦਿ-ਜੁਗਾਦਿ ਕਬੀਰ ਸਾਹੇਬ ਹੋ; ਬਲਖ ਸ਼ਹਿਰ ਵਿੱਚ ਤੁਸੀਂ 'ਬੰਦੀਛੋੜ' ਅਖਵਾਏ ਅਤੇ ਬਾਹਰੀ ਭੇਖਾਂ ਦੇ ਬੰਧਨ ਤੋੜੇ।",
+                "en": "Destroyer of worldly bondage and remover of sorrow, You are the eternal Kabir across all four ages; renowned as 'Bandichhod' in Balkh, You freed souls from outward formalism so the entire world acclaims Your glory."
+              }
+            },
+            {
+              "hi": ["मैं कबीर बिचलूं नहीं, शब्द मोर समरथ।", "ताको लोक पठाइहौं, जो चढ़े शब्द के रथ॥"],
+              "pb": ["ਮੈਂ ਕਬੀਰ ਬਿਚਲੂੰ ਨਹੀਂ, ਸ਼ਬਦ ਮੋਰ ਸਮਰਥ।", "ਤਾਕੋ ਲੋਕ ਪਠਾਇਹੌਂ, ਜੋ ਚੜ੍ਹੇ ਸ਼ਬਦ ਕੇ ਰਥ॥"],
+              "en": ["Main Kabir bichaloon naheen, shabad mor samarath |", "Taako lok pathaaihaun, jo charhe shabad ke rath ||"],
+              "bhavarth": {
+                "hi": "सतगुरु कबीर साहेब प्रतिज्ञा करते हैं कि मैं अपने वचन से कभी विचलित नहीं होता और मेरा सत्य शब्द सर्वसमर्थ है; जो भी जीव सत्य शब्द रूपी रथ पर सवार होगा, मैं उसे निश्चित ही अमर सतलोक पहुँचाऊँगा।",
+                "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਬਚਨ ਕਰਦੇ ਹਨ ਕਿ ਮੈਂ ਕਦੇ ਨਹੀਂ ਡੋਲਦਾ ਅਤੇ ਮੇਰਾ ਸ਼ਬਦ ਸਰਬ-ਸਮਰੱਥ ਹੈ; ਜੋ ਵੀ ਸ਼ਬਦ ਦੇ ਰਥ ਉੱਤੇ ਚੜ੍ਹੇਗਾ, ਮੈਂ ਉਸ ਨੂੰ ਜ਼ਰੂਰ ਸਤਲੋਕ ਪਹੁੰਚਾਵਾਂਗਾ।",
+                "en": "Satguru Kabir Saheb vows: I never waver from My promise and My Word is all-powerful; whoever ascends the chariot of the True Word, I shall surely ferry to eternal Satlok."
+              }
+            }
+          ]
+                },
+        
+
+            
+            
+
+            
+
+            
 
         
 
