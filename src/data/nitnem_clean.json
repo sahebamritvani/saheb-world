@@ -1,1 +1,89 @@
+{
+  "granth": "नितनेम गुटका साहेब",
+  "slotNumber": 1,
+  "sections": [
+    {
+      "sectionId": "prabhat",
+      "sectionNumber": 1,
+      "title": {
+        "hi": "१. प्रभात (प्रातः) पाठ",
+        "pb": "੧. ਪ੍ਰਭਾਤ (ਪ੍ਰਾਤਹ) ਪਾਠ",
+        "en": "1. Prabhat (Morning) Path"
+      },
+      "chapters": [
+        {
+          "id": "prabhat-1",
+          "order": 1,
+          "title": {
+            "hi": "आरंभ वंदना",
+            "pb": "ਆਰੰਭ ਵੰਦਨਾ",
+            "en": "Aarambh Vandana"
+          },
+          "stanzas": [
+            {
+              "hi": ["सत्यनाम साहेब, सत्यसुकृत साहेब,", "आदि अदली साहेब, अजर अचिन्त साहेब,"],
+              "pb": ["ਸਤਯਨਾਮ ਸਾਹੇਬ, ਸਤ੍ਯਸੁਕ੍ਰਿਤ ਸਾਹੇਬ,", "ਆਦਿ ਅਦਲੀ ਸਾਹੇਬ, ਅਜਰ ਅਚਿੰਤ ਸਾਹੇਬ,"],
+              "en": ["Satyanaam Saheb, Satyasukrit Saheb,", "Aadi Adli Saheb, Ajar Achint Saheb,"],
+              "bhavarth": {
+                "hi": "प्रातः पाठ के आरंभ में सर्वप्रथम परम तत्व सत्यनाम साहेब तथा सतयुग व त्रेता युग के आदि पुरुष स्वरूपों—सत्यसुकृत, आदि अदली और अजर अचिन्त साहेब—को वंदना समर्पित है।",
+                "pb": "ਪ੍ਰਭਾਤ ਪਾਠ ਦੇ ਆਰੰਭ ਵਿੱਚ ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਪਰਮ ਤੱਤ ਸਤਯਨਾਮ ਸਾਹੇਬ ਅਤੇ ਸਤਯੁਗ ਤੇ ਤ੍ਰੇਤਾ ਯੁੱਗ ਦੇ ਆਦਿ ਪੁਰਖ ਸਰੂਪਾਂ ਨੂੰ ਬੰਦਗੀ ਅਰਪਣ ਹੈ।",
+                "en": "At the start of morning prayer, humble prostration is offered first to Supreme Satyanaam Saheb and the primal manifestations across the early ages."
+              }
+            },
+            {
+              "hi": ["पुरुष मुनिन्द्र साहेब, करुणामय साहेब,", "कबीर साहेब, सुरतियोग संतायन साहेब,"],
+              "pb": ["ਪੁਰੁਸ਼ ਮੁਨਿੰਦ੍ਰ ਸਾਹੇਬ, ਕਰੁਣਾਮਯ ਸਾਹੇਬ,", "ਕਬੀਰ ਸਾਹੇਬ, ਸੁਰਤਿਯੋਗ ਸੰਤਾਯਨ ਸਾਹੇਬ,"],
+              "en": ["Purush Munindra Saheb, Karunamay Saheb,", "Kabir Saheb, Suratiyog Santayan Saheb,"],
+              "bhavarth": {
+                "hi": "द्वापर और कलियुग के अवतारी स्वरूपों—पुरुष मुनिन्द्र साहेब, करुणामय साहेब, बंदीछोड़ सतगुरु कबीर साहेब तथा सुरतियोग संतायन साहेब—के चरणों में साष्टांग प्रणाम है।",
+                "pb": "ਦੁਆਪਰ ਅਤੇ ਕਲਯੁਗ ਦੇ ਸਰੂਪਾਂ—ਪੁਰੁਸ਼ ਮੁਨਿੰਦ੍ਰ ਸਾਹੇਬ, ਕਰੁਣਾਮਯ ਸਾਹੇਬ, ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਤੇ ਸੁਰਤਿਯੋਗ ਸੰਤਾਯਨ ਸਾਹੇਬ—ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਪ੍ਰਣਾਮ ਹੈ।",
+                "en": "Salutations are offered to Purush Munindra Saheb, Karunamay Saheb, Satguru Kabir Saheb, and Suratiyog Santayan Saheb."
+              }
+            },
+            {
+              "hi": ["धनी धर्मदास साहेब, वचन वंश चूरामणि नाम साहेब,", "पंथ श्री हुजूर सुदर्शन नाम साहेब, पंथ श्री हुजूर कुलपति नाम साहेब,"],
+              "pb": ["ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ, ਵਚਨ ਵੰਸ਼ ਚੂਰਾਮਣਿ ਨਾਮ ਸਾਹੇਬ,", "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਸੁਦਰਸ਼ਨ ਨਾਮ ਸਾਹੇਬ, ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਕੁਲਪਤੀ ਨਾਮ ਸਾਹੇਬ,"],
+              "en": ["Dhani Dharmadas Saheb, Vachan Vansh Churamani Naam Saheb,", "Panth Shri Huzoor Sudarshan Naam Saheb, Panth Shri Huzoor Kulpati Naam Saheb,"],
+              "bhavarth": {
+                "hi": "परम अनुरागी धनी धर्मदास साहेब तथा वचन वंश परंपरा के प्रथम आचार्य चूरामणि नाम साहेब, सुदर्शन नाम साहेब और कुलपति नाम साहेब को पायलगी बंदगी अर्पित है।",
+                "pb": "ਪਰਮ ਅਨੁਰਾਗੀ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਅਤੇ ਵਚਨ ਵੰਸ਼ ਪਰੰਪਰਾ ਦੇ ਪਹਿਲੇ ਆਚਾਰਯ ਚੂਰਾਮਣਿ ਨਾਮ ਸਾਹੇਬ, ਸੁਦਰਸ਼ਨ ਨਾਮ ਸਾਹੇਬ ਅਤੇ ਕੁਲਪਤੀ ਨਾਮ ਸਾਹੇਬ ਨੂੰ ਬੰਦਗੀ ਅਰਪਣ ਹੈ।",
+                "en": "Devout salutations are offered to Dhani Dharmadas Saheb and the founding Vansh Masters—Churamani Naam, Sudarshan Naam, and Kulpati Naam Saheb."
+              }
+            },
+            {
+              "hi": ["पंथ श्री हुजूर प्रमोध गुरु बालापीर नाम साहेब, पंथ श्री हुजूर केवल नाम साहेब,", "पंथ श्री हुजूर अमोल नाम साहेब, पंथ श्री हुजूर सुरत सनेही नाम साहेब,"],
+              "pb": ["ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਪ੍ਰਮੋਧ ਗੁਰੂ ਬਾਲਾਪੀਰ ਨਾਮ ਸਾਹੇਬ, ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਕੇਵਲ ਨਾਮ ਸਾਹੇਬ,", "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਅਮੋਲ ਨਾਮ ਸਾਹੇਬ, ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਸੁਰਤਿ ਸਨੇਹੀ ਨਾਮ ਸਾਹੇਬ,"],
+              "en": ["Panth Shri Huzoor Pramodh Guru Balapir Naam Saheb, Panth Shri Huzoor Kewal Naam Saheb,", "Panth Shri Huzoor Amol Naam Saheb, Panth Shri Huzoor Surat Sanehi Naam Saheb,"],
+              "bhavarth": {
+                "hi": "वचन वंश की पावन गद्दी पर विराजमान प्रमोध गुरु बालापीर नाम साहेब, केवल नाम साहेब, अमोल नाम साहेब और सुरत सनेही नाम साहेब के चरणों में कोटि-कोटि बंदगी है।",
+                "pb": "ਵਚਨ ਵੰਸ਼ ਦੀ ਪਾਵਨ ਗੱਦੀ ਉੱਤੇ ਬਿਰਾਜਮਾਨ ਪ੍ਰਮੋਧ ਗੁਰੂ ਬਾਲਾਪੀਰ ਨਾਮ ਸਾਹੇਬ, ਕੇਵਲ ਨਾਮ ਸਾਹੇਬ, ਅਮੋਲ ਨਾਮ ਸਾਹੇਬ ਅਤੇ ਸੁਰਤਿ ਸਨੇਹੀ ਨਾਮ ਸਾਹੇਬ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਬੰਦਗੀ ਹੈ।",
+                "en": "Reverent prostrations are offered to Vansh Masters Pramodh Guru Balapir Naam, Kewal Naam, Amol Naam, and Surat Sanehi Naam Saheb."
+              }
+            },
+            {
+              "hi": ["पंथ श्री हुजूर हक्क नाम साहेब, पंथ श्री हुजूर पाक नाम साहेब,", "पंथ श्री हुजूर प्रगट नाम साहेब, पंथ श्री हुजूर धीरज नाम साहेब,"],
+              "pb": ["ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਹੱਕ ਨਾਮ ਸਾਹੇਬ, ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਪਾਕ ਨਾਮ ਸਾਹੇਬ,", "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਪ੍ਰਗਟ ਨਾਮ ਸਾਹੇਬ, ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਧੀਰਜ ਨਾਮ ਸਾਹੇਬ,"],
+              "en": ["Panth Shri Huzoor Hakk Naam Saheb, Panth Shri Huzoor Pak Naam Saheb,", "Panth Shri Huzoor Pragat Naam Saheb, Panth Shri Huzoor Dheeraj Naam Saheb,"],
+              "bhavarth": {
+                "hi": "सत्यमार्ग के प्रकाशक पंथ श्री हुजूर हक्क नाम साहेब, पाक नाम साहेब, प्रगट नाम साहेब और धीरज नाम साहेब के श्रीचरणों में विनम्र वंदना समर्पित है।",
+                "pb": "ਸੱਚ ਦੇ ਮਾਰਗ ਦੇ ਪ੍ਰਕਾਸ਼ਕ ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਹੱਕ ਨਾਮ ਸਾਹੇਬ, ਪਾਕ ਨਾਮ ਸਾਹੇਬ, ਪ੍ਰਗਟ ਨਾਮ ਸਾਹੇਬ ਅਤੇ ਧੀਰਜ ਨਾਮ ਸਾਹੇਬ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਬੰਦਗੀ ਹੈ।",
+                "en": "Humble homage is offered at the feet of Panth Shri Huzoor Hakk Naam, Pak Naam, Pragat Naam, and Dheeraj Naam Saheb."
+              }
+            },
+            {
+              "hi": ["पंथ श्री हुजूर उग्रनाम साहेब, पंथ श्री हुजूर दया नाम साहेब, पंथ श्री हुजूर गृन्धमुनि नाम साहेब,", "पंथ श्री हुजूर प्रकाशमुनि नाम साहेब, पंथ श्री हुजूर उदितमुनि नाम साहेब, चार गुरु वंश ब्यालीस के चरण कमलों में गुरु महिमा प्रभात (प्रातः) पाठ की पायलगी बंदगी।"],
+              "pb": ["ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਉਗ੍ਰਨਾਮ ਸਾਹੇਬ, ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਦਇਆ ਨਾਮ ਸਾਹੇਬ, ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਗ੍ਰਿੰਧਮੁਨਿ ਨਾਮ ਸਾਹੇਬ,", "ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਪ੍ਰਕਾਸ਼ਮੁਨਿ ਨਾਮ ਸਾਹੇਬ, ਪੰਥ ਸ਼੍ਰੀ ਹੁਜ਼ੂਰ ਉਦਿਤਮੁਨਿ ਨਾਮ ਸਾਹੇਬ, ਚਾਰ ਗੁਰੂ ਵੰਸ਼ ਬ੍ਯਾਲੀਸ ਕੇ ਚਰਣ ਕਮਲੋਂ ਮੇਂ ਗੁਰੂ ਮਹਿਮਾ ਪ੍ਰਭਾਤ (ਪ੍ਰਾਤਹ) ਪਾਠ ਕੀ ਪਾਯਲਗੀ ਬੰਦਗੀ।"],
+              "en": ["Panth Shri Huzoor Ugranaam Saheb, Panth Shri Huzoor Daya Naam Saheb, Panth Shri Huzoor Grindhmuni Naam Saheb,", "Panth Shri Huzoor Prakashmuni Naam Saheb, Panth Shri Huzoor Uditmuni Naam Saheb, Chaar guru vansh byaalees ke charan kamalon mein guru mahima prabhaat (praatah) paath kee paayalagee bandagee."],
+              "bhavarth": {
+                "hi": "उग्रनाम साहेब, दया नाम साहेब, गृन्धमुनि नाम साहेब, प्रकाशमुनि नाम साहेब और उदितमुनि नाम साहेब सहित चारों गुरुओं व संपूर्ण बयालीस वंश परंपरा के चरण-कमलों में प्रातः पाठ की पायलगी बंदगी है।",
+                "pb": "ਉਗ੍ਰਨਾਮ ਸਾਹੇਬ, ਦਇਆ ਨਾਮ ਸਾਹੇਬ, ਗ੍ਰਿੰਧਮੁਨਿ ਨਾਮ ਸਾਹੇਬ, ਪ੍ਰਕਾਸ਼ਮੁਨਿ ਨਾਮ ਸਾਹੇਬ ਅਤੇ ਉਦਿਤਮੁਨਿ ਨਾਮ ਸਾਹੇਬ ਸਮੇਤ ਸਮੂਹ ਬਿਆਲੀ ਵੰਸ਼ ਪਰੰਪਰਾ ਦੇ ਚਰਨ-ਕਮਲਾਂ ਵਿੱਚ ਪ੍ਰਭਾਤ ਪਾਠ ਦੀ ਪਾਯਲਗੀ ਬੰਦਗੀ ਹੈ।",
+                "en": "Together with Ugranaam, Daya Naam, Grindhmuni, Prakashmuni, and Uditmuni Naam Saheb, heartfelt Payalagi Bandagi is offered to all four Guru lineages and the entire Vansh Bayalis tradition."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
 
