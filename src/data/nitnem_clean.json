@@ -5639,7 +5639,160 @@
               }
             }
           ]
-        }
+        },
+                {
+          "id": "sandhya-15",
+          "order": 15,
+          "title": {
+            "hi": "धनाक्षरी छन्द",
+            "pb": "ਧਨਾਕਸ਼ਰੀ ਛੰਦ",
+            "en": "Dhanakshari Chhand"
+          },
+          "stanzas": [
+            {
+              "hi": ["अजर अखण्ड रूप परम प्रकाशी देखो, सूर्य से उजासी देखो अति ही सुहायो है।", "ब्रह्म जगभ्रम मेटि झांई संधी काल नाशी, संशय सब चूरि करि धूरि सी उड़ायो है।।"],
+              "pb": ["ਅਜਰ ਅਖਣ੍ਡ ਰੂਪ ਪਰਮ ਪ੍ਰਕਾਸ਼ੀ ਦੇਖੋ, ਸੂਰ੍ਯ ਸੇ ਉਜਾਸੀ ਦੇਖੋ ਅਤਿ ਹੀ ਸੁਹਾਯੋ ਹੈ।", "ਬ੍ਰਹ੍ਮ ਜਗਭ੍ਰਮ ਮੇਟਿ ਝਾਂਈ ਸੰਧੀ ਕਾਲ ਨਾਸ਼ੀ, ਸੰਸ਼ਯ ਸਬ ਚੂਰਿ ਕਰਿ ਧੂਰਿ ਸੀ ਉਡਾਯੋ ਹੈ।।"],
+              "en": ["Ajar akhand roop param parkaashee dekho, soorya se ujaasee dekho ati hee suhaayo hai |", "Brahm jagabhram meti jhaanee sandhee kaal naashee, sanshay sab choori kari dhoori see uraayo hai ||"],
+              "bhavarth": {
+                "hi": "उस अजर, अखंड और परम प्रकाशमान सतगुरु-तत्व को देखो, जो करोड़ों सूर्यों के समान उज्ज्वल और अत्यंत शोभायमान है; जिसने जगत के भ्रम, माया की छाया और काल-संधि को मिटाकर मन के सारे संशयों को चूर-चूर कर धूल की तरह उड़ा दिया है।",
+                "pb": "ਉਸ ਅਜਰ, ਅਖੰਡ ਅਤੇ ਪਰਮ ਪ੍ਰਕਾਸ਼ਮਾਨ ਸਤਗੁਰੂ-ਤੱਤ ਨੂੰ ਦੇਖੋ, ਜੋ ਸੂਰਜ ਵਾਂਗ ਉਜਲਾ ਅਤੇ ਅਤਿ ਸੁੰਦਰ ਹੈ; ਜਿਸ ਨੇ ਜਗਤ ਦੇ ਭਰਮ ਅਤੇ ਕਾਲ-ਸੰਧੀ ਨੂੰ ਮਿਟਾ ਕੇ ਸਾਰੇ ਸ਼ੰਕਿਆਂ ਨੂੰ ਧੂੜ ਵਾਂਗ ਉਡਾ ਦਿੱਤਾ ਹੈ।",
+                "en": "Behold that ageless, indivisible, supremely radiant reality shining brighter than the sun; dispelling cosmic illusion and the snares of time, it shatters every doubt like dust in the wind."
+              }
+            },
+            {
+              "hi": ["वेदहु प्रमाण और बानीन के मत जेते, औरहु सिद्धांत सो तो सर्व को दिखायो है।", "सर्वहु को जाने सो तो सर्वहु से न्यारो रहे, सोई गुरु रूप निज पारख लखायो है।।"],
+              "pb": ["ਵੇਦਹੁ ਪ੍ਰਮਾਣ ਔਰ ਬਾਨੀਨ ਕੇ ਮਤ ਜੇਤੇ, ਔਰਹੁ ਸਿੱਧਾਂਤ ਸੋ ਤੋ ਸਰਵ ਕੋ ਦਿਖਾਯੋ ਹੈ।", "ਸਰਵਹੁ ਕੋ ਜਾਨੇ ਸੋ ਤੋ ਸਰਵਹੁ ਸੇ ਨ੍ਯਾਰੋ ਰਹੇ, ਸੋਈ ਗੁਰੂ ਰੂਪ ਨਿਜ ਪਾਰਖ ਲਖਾਯੋ ਹੈ।।"],
+              "en": ["Vedahu pramaan aur baaneen ke mat jete, aurahu siddhaant so to sarva ko dikhaayo hai |", "Sarvahu ko jaane so to sarvahu se nyaaro rahe, soee Guru roop nij paarakh lakhaayo hai ||"],
+              "bhavarth": {
+                "hi": "वेदों के प्रमाण, संतों की वाणियों के मत तथा अन्य सभी सिद्धांतों का वास्तविक मर्म सतगुरु ने सबको स्पष्ट दिखा दिया है; जो सब कुछ जानते हुए भी सबसे न्यारा और निर्लेप रहता है, वही गुरु रूप होकर निज आत्म-पारख का दर्शन कराता है।",
+                "pb": "ਵੇਦਾਂ ਦੇ ਪ੍ਰਮਾਣ, ਸੰਤਾਂ ਦੀਆਂ ਬਾਣੀਆਂ ਅਤੇ ਹੋਰ ਸਾਰੇ ਸਿਧਾਂਤਾਂ ਦਾ ਸੱਚਾ ਅਰਥ ਸਤਗੁਰੂ ਨੇ ਸਭ ਨੂੰ ਦਿਖਾ ਦਿੱਤਾ ਹੈ; ਜੋ ਸਭ ਕੁਝ ਜਾਣਦਾ ਹੋਇਆ ਵੀ ਸਭ ਤੋਂ ਨਿਆਰਾ ਰਹਿੰਦਾ ਹੈ, ਉਹੀ ਗੁਰੂ ਰੂਪ ਹੋ ਕੇ ਆਤਮ-ਪਾਰਖ ਬਖ਼ਸ਼ਦਾ ਹੈ।",
+                "en": "The essence of sacred scriptures, saintly utterances, and all spiritual teachings has been illuminated for all; He who knows everything yet remains completely distinct manifests as the Guru to reveal true self-discernment."
+              }
+            },
+            {
+              "hi": ["वारों तन मन धन सबही, पद परखावन हार।", "जुग अनन्त जो पचि मरे, बिन गुरु नहिं निस्तार॥"],
+              "pb": ["ਵਾਰੋਂ ਤਨ ਮਨ ਧਨ ਸਬਹੀ, ਪਦ ਪਰਖਾਵਨ ਹਾਰ।", "ਜੁਗ ਅਨੰਤ ਜੋ ਪਚਿ ਮਰੇ, ਬਿਨ ਗੁਰੂ ਨਹਿਂ ਨਿਸਤਾਰ॥"],
+              "en": ["Vaaron tan man dhan sabahee, pad parakhaavan haar |", "Jug anant jo pachi mare, bin Guru nahin nistaar ||"],
+              "bhavarth": {
+                "hi": "मैं अपने निज स्वरूप और परम पद की पारख कराने वाले सतगुरु पर अपना तन, मन और धन सब कुछ न्योछावर करता हूँ; चाहे अनंत युगों तक कोई कितना भी परिश्रम क्यों न कर ले, पूर्ण सतगुरु के बिना उद्धार नहीं हो सकता।",
+                "pb": "ਮੈਂ ਨਿਜ ਪਦ ਦੀ ਪਾਰਖ ਕਰਵਾਉਣ ਵਾਲੇ ਸਤਗੁਰੂ ਉੱਤੋਂ ਆਪਣਾ ਤਨ, ਮਨ ਅਤੇ ਧਨ ਸਭ ਕੁਝ ਵਾਰਦਾ ਹਾਂ; ਭਾਵੇਂ ਅਨੰਤ ਯੁੱਗਾਂ ਤੱਕ ਕੋਈ ਮਿਹਨਤ ਕਰਦਾ ਰਹੇ, ਗੁਰੂ ਤੋਂ ਬਿਨਾਂ ਨਿਸਤਾਰਾ ਨਹੀਂ ਹੁੰਦਾ।",
+                "en": "I surrender body, mind, and wealth unto the Master who awakens discernment of the Supreme State; even if one strives through endless ages, there is no liberation without the Guru."
+              }
+            },
+            {
+              "hi": ["बन्दनिये गुरु परख को, बार बार कर जोर।", "दया करन संशय हरण, सन्त रूप प्रभु तोर॥"],
+              "pb": ["ਬੰਦਨਿਯੇ ਗੁਰੂ ਪਰਖ ਕੋ, ਬਾਰ ਬਾਰ ਕਰ ਜੋਰ।", "ਦਯਾ ਕਰਨ ਸੰਸ਼ਯ ਹਰਣ, ਸਨ੍ਤ ਰੂਪ ਪ੍ਰਭੁ ਤੋਰ॥"],
+              "en": ["Bandaniye Guru parakh ko, baar baar kar jor |", "Dayaa karan sanshay haran, sant roop prabhu tor ||"],
+              "bhavarth": {
+                "hi": "सत्य-असत्य की पारख देने वाले सतगुरु को मैं दोनों हाथ जोड़कर बारंबार वंदना करता हूँ; हे प्रभु, आपका यह संत स्वरूप जीवों पर दया करने वाला और उनके समस्त संशयों को हरने वाला है।",
+                "pb": "ਸੱਚ ਦੀ ਪਾਰਖ ਬਖ਼ਸ਼ਣ ਵਾਲੇ ਸਤਗੁਰੂ ਨੂੰ ਮੈਂ ਦੋਵੇਂ ਹੱਥ ਜੋੜ ਕੇ ਵਾਰ-ਵਾਰ ਬੰਦਗੀ ਕਰਦਾ ਹਾਂ; ਹੇ ਪ੍ਰਭੂ, ਤੁਹਾਡਾ ਇਹ ਸੰਤ ਸਰੂਪ ਦਇਆ ਕਰਨ ਵਾਲਾ ਅਤੇ ਸਾਰੇ ਸ਼ੰਕੇ ਦੂਰ ਕਰਨ ਵਾਲਾ ਹੈ।",
+                "en": "With folded hands I bow again and again to the discerning Satguru; O Lord, Your saintly manifestation bestows mercy and removes every doubt."
+              }
+            },
+                        {
+              "hi": ["जीवन यौवन राजपद, अविचल रहे न कोय।", "जो दिन जाय सत्संग में, जीवन का फल सोय॥"],
+              "pb": ["ਜੀਵਨ ਯੌਵਨ ਰਾਜਪਦ, ਅਵਿਚਲ ਰਹੇ ਨ ਕੋਯ।", "ਜੋ ਦਿਨ ਜਾਯ ਸਤਸੰਗ ਮੇਂ, ਜੀਵਨ ਕਾ ਫਲ ਸੋਯ॥"],
+              "en": ["Jeevan yauvan raajapad, avichal rahe na koy |", "Jo din jaay satsang mein, jeevan kaa phal soy ||"],
+              "bhavarth": {
+                "hi": "यह जीवन, जवानी और राज-पाट—इनमें से कोई भी सदा स्थिर रहने वाला नहीं है; मनुष्य जीवन का सच्चा और सार्थक फल केवल वही दिन है जो संतों के सत्संग और नाम-स्मरण में व्यतीत होता है।",
+                "pb": "ਇਹ ਜੀਵਨ, ਜਵਾਨੀ ਅਤੇ ਰਾਜ-ਭਾਗ—ਕੋਈ ਵੀ ਸਦਾ ਸਥਿਰ ਨਹੀਂ ਰਹਿੰਦਾ; ਮਨੁੱਖਾ ਜੀਵਨ ਦਾ ਅਸਲ ਫਲ ਕੇਵਲ ਉਹੀ ਦਿਨ ਹੈ ਜੋ ਸਤਿਸੰਗ ਵਿੱਚ ਬੀਤਦਾ ਹੈ।",
+                "en": "Life, youth, and royal power—none of these remain permanent; the only true fruit of human life is the day spent in sacred Satsang."
+              }
+            },
+            {
+              "hi": ["अरब खरब माया रहे, उदय अस्त लग राज।", "भक्ति महात्तम न तूले, ए सब कौने काज॥"],
+              "pb": ["ਅਰਬ ਖਰਬ ਮਾਯਾ ਰਹੇ, ਉਦਯ ਅਸਤ ਲਗ ਰਾਜ।", "ਭਕ੍ਤਿ ਮਹਾੱਤਮ ਨ ਤੂਲੇ, ਏ ਸਬ ਕੌਨੇ ਕਾਜ॥"],
+              "en": ["Arab kharab maayaa rahe, uday ast lag raaj |", "Bhakti mahaattam na toole, e sab kaune kaaj ||"],
+              "bhavarth": {
+                "hi": "चाहे किसी के पास अरबों-खरबों की संपत्ति हो और सूर्योदय से सूर्यास्त तक की सारी पृथ्वी का राज्य हो, परंतु सतगुरु की भक्ति के महात्म्य के सामने ये सब तुच्छ हैं—अंत समय में ये किस काम आएँगे?",
+                "pb": "ਭਾਵੇਂ ਕਿਸੇ ਕੋਲ ਅਰਬਾਂ-ਖਰਬਾਂ ਦੀ ਮਾਇਆ ਹੋਵੇ ਅਤੇ ਸਾਰੀ ਧਰਤੀ ਦਾ ਰਾਜ ਹੋਵੇ, ਪਰ ਭਗਤੀ ਦੀ ਵਡਿਆਈ ਦੇ ਸਾਹਮਣੇ ਇਹ ਸਭ ਕਿਸੇ ਕੰਮ ਦੇ ਨਹੀਂ ਹਨ।",
+                "en": "Even if one possesses untold billions and dominion from sunrise to sunset, none of it equals the glory of true devotion—of what avail are these in the end?"
+              }
+            },
+            {
+              "hi": ["तरुवर सरोवर संत जन, चौथा बरसे मेह।", "परमारथ के कारने, चारों धारी देह॥"],
+              "pb": ["ਤਰੁਵਰ ਸਰੋਵਰ ਸੰਤ ਜਨ, ਚੌਥਾ ਬਰਸੇ ਮੇਹ।", "ਪਰਮਾਰਥ ਕੇ ਕਾਰਨੇ, ਚਾਰੋਂ ਧਾਰੀ ਦੇਹ॥"],
+              "en": ["Taruvar sarovar sant jan, chauthaa barase meh |", "Paramaarath ke kaarane, chaaron dhaaree deh ||"],
+              "bhavarth": {
+                "hi": "वृक्ष, सरोवर, संत-महापुरुष और चौथे बरसने वाले बादल—इन चारों ने अपने स्वार्थ के लिए नहीं, बल्कि केवल दूसरों की भलाई और परमार्थ के लिए ही शरीर धारण किया है।",
+                "pb": "ਰੁੱਖ, ਸਰੋਵਰ, ਸੰਤ-ਮਹਾਂਪੁਰਖ ਅਤੇ ਚੌਥੇ ਬਰਸਣ ਵਾਲੇ ਬੱਦਲ—ਇਨ੍ਹਾਂ ਚਾਰਾਂ ਨੇ ਕੇਵਲ ਪਰਉਪਕਾਰ ਅਤੇ ਦੂਜਿਆਂ ਦੀ ਭਲਾਈ ਲਈ ਹੀ ਦੇਹ ਧਾਰੀ ਹੈ।",
+                "en": "Trees, lakes, saintly souls, and fourthly the rain-bearing clouds—all four assume form solely for the welfare and upliftment of others."
+              }
+            },
+            {
+              "hi": ["हरि सेवा युग चार है, गुरु सेवा पल एक।", "ताके पटतर ना तुले, सन्तन किया विवेक॥"],
+              "pb": ["ਹਰਿ ਸੇਵਾ ਯੁਗ ਚਾਰ ਹੈ, ਗੁਰੂ ਸੇਵਾ ਪਲ ਏਕ।", "ਤਾਕੇ ਪਟਤਰ ਨਾ ਤੁਲੇ, ਸਨ੍ਤਨ ਕਿਯਾ ਵਿਵੇਕ॥"],
+              "en": ["Hari sevaa yug chaar hai, Guru sevaa pal ek |", "Taake patatar naa tule, santan kiyaa vivek ||"],
+              "bhavarth": {
+                "hi": "संतों ने विवेक विचार करके यह निर्णय किया है कि चारों युगों तक की गई अन्य देव-सेवा भी सच्चे सतगुरु की एक पल की निष्काम सेवा की बराबरी नहीं कर सकती।",
+                "pb": "ਸੰਤਾਂ ਨੇ ਵਿਵੇਕ ਨਾਲ ਇਹ ਵਿਚਾਰ ਕੀਤਾ ਹੈ ਕਿ ਚਾਰਾਂ ਯੁੱਗਾਂ ਦੀ ਹੋਰ ਸੇਵਾ ਵੀ ਸਤਗੁਰੂ ਦੀ ਇੱਕ ਪਲ ਦੀ ਸੇਵਾ ਦੇ ਬਰਾਬਰ ਨਹੀਂ ਤੁਲ ਸਕਦੀ।",
+                "en": "Saints have discerned with supreme wisdom that even four ages of ritual service cannot equal a single moment of selfless devotion to the Satguru."
+              }
+            }
+          ]
+        },
+                {
+          "id": "sandhya-16",
+          "order": 16,
+          "title": {
+            "hi": "अर्जीनामा",
+            "pb": "ਅਰਜ਼ੀਨਾਮਾ",
+            "en": "Arjinama"
+          },
+          "stanzas": [
+            {
+              "hi": ["दरस देहू गुरु परम सनेही, तुम बिन दुःख पावे मोरी देही।।", "अन्न अहार नींद नहिं आवे, बार बार मोही विरह सतावे।"],
+              "pb": ["ਦਰਸ ਦੇਹੂ ਗੁਰੂ ਪਰਮ ਸਨੇਹੀ, ਤੁਮ ਬਿਨ ਦੁੱਖ ਪਾਵੇ ਮੋਰੀ ਦੇਹੀ।।", "ਅੰਨ ਅਹਾਰ ਨੀਂਦ ਨਹਿਂ ਆਵੇ, ਬਾਰ ਬਾਰ ਮੋਹੀ ਵਿਰਹ ਸਤਾਵੇ।"],
+              "en": ["Daras dehoo Guru param sanehee, tum bin dukh paave moree dehee ||", "Ann ahaar neend nahin aave, baar baar mohee virah sataave |"],
+              "bhavarth": {
+                "hi": "हे परम स्नेही सतगुरु, मुझे अपने पावन दर्शन दीजिए क्योंकि आपके बिना मेरी देह अत्यंत दुख पा रही है; न तो अन्न-जल अच्छा लगता है और न ही नींद आती है—बार-बार आपका विरह मुझे सताता है।",
+                "pb": "ਹੇ ਪਰਮ ਸਨੇਹੀ ਸਤਗੁਰੂ, ਮੈਨੂੰ ਆਪਣੇ ਦਰਸ਼ਨ ਦਿਓ ਕਿਉਂਕਿ ਤੁਹਾਡੇ ਬਿਨਾਂ ਮੇਰਾ ਤਨ ਬਹੁਤ ਦੁੱਖ ਪਾ ਰਿਹਾ ਹੈ; ਨਾ ਅੰਨ-ਜਲ ਚੰਗਾ ਲੱਗਦਾ ਹੈ ਅਤੇ ਨਾ ਨੀਂਦ ਆਉਂਦੀ ਹੈ।",
+                "en": "Grant me Your sacred vision, O supremely loving Satguru, for without You my being suffers deeply; neither food nor sleep brings comfort as the pang of separation torments me continually."
+              }
+            },
+            {
+              "hi": ["घर आंगन मोही कछु न सोहाई, दृढ़ भयो यह विरह न जाई।।", "नैनन नीर बहै जलधारा, निश दिन पंथ निहारू तुम्हारा।"],
+              "pb": ["ਘਰ ਆਂਗਨ ਮੋਹੀ ਕਛੁ ਨ ਸੋਹਾਈ, ਦ੍ਰਿੜ੍ਹ ਭਯੋ ਯਹ ਵਿਰਹ ਨ ਜਾਈ।।", "ਨੈਨਨ ਨੀਰ ਬਹੈ ਜਲਧਾਰਾ, ਨਿਸ਼ ਦਿਨ ਪੰਥ ਨਿਹਾਰੂ ਤੁਮ੍ਹਾਰਾ।"],
+              "en": ["Ghar aangan mohee kachhu na sohaaee, drirh bhayo yah virah na jaaee ||", "Nainan neer bahai jaladhaaraa, nish din panth nihaaroo tumhaaraa |"],
+              "bhavarth": {
+                "hi": "अब मुझे घर-आँगन कुछ भी सुहाता नहीं है और हृदय में यह विरह-वेदना इतनी गहरी हो गई है कि जाती ही नहीं; नेत्रों से अश्रुओं की जलधारा बह रही है और मैं रात-दिन आपकी ही बाट निहारता रहता हूँ।",
+                "pb": "ਹੁਣ ਮੈਨੂੰ ਘਰ-ਆੰਗਣ ਕੁਝ ਵੀ ਚੰਗਾ ਨਹੀਂ ਲੱਗਦਾ ਅਤੇ ਹਿਰਦੇ ਵਿੱਚ ਇਹ ਬਿਰਹਾ ਪੱਕਾ ਹੋ ਗਿਆ ਹੈ; ਅੱਖਾਂ ਵਿੱਚੋਂ ਹੰਝੂਆਂ ਦੀ ਧਾਰ ਵਗ ਰਹੀ ਹੈ ਅਤੇ ਮੈਂ ਰਾਤ-ਦਿਨ ਤੁਹਾਡਾ ਰਾਹ ਤੱਕਦਾ ਹਾਂ।",
+                "en": "Home and courtyard no longer bring any joy, and this longing has grown too deep to fade; tears flow like streams from my eyes as I watch Your path day and night."
+              }
+            },
+            {
+              "hi": ["जैसे निजधन जात हेराई, तैसे ही तुम बिन कछु न सोहाई।।", "जैसे मणि बिन फणी विकरारा, तैसे ही तुम बिन हाल हमारा।"],
+              "pb": ["ਜੈਸੇ ਨਿਜਧਨ ਜਾਤ ਹੇਰਾਈ, ਤੈਸੇ ਹੀ ਤੁਮ ਬਿਨ ਕਛੁ ਨ ਸੋਹਾਈ।।", "ਜੈਸੇ ਮਣਿ ਬਿਨ ਫਣੀ ਵਿਕਰਾਰਾ, ਤੈਸੇ ਹੀ ਤੁਮ ਬਿਨ ਹਾਲ ਹਮਾਰਾ।"],
+              "en": ["Jaise nijadhan jaat heraaee, taise hee tum bin kachhu na sohaaee ||", "Jaise mani bin phanee vikaraaraa, taise hee tum bin haal hamaaraa |"],
+              "bhavarth": {
+                "hi": "जैसे किसी का अपना अनमोल खजाना खो जाने पर उसे कुछ भी अच्छा नहीं लगता, वैसे ही आपके बिना मुझे कुछ नहीं सुहाता; जैसे मणि के बिना सर्प व्याकुल रहता है, वैसी ही व्याकुल दशा आपके बिना हमारी है।",
+                "pb": "ਜਿਵੇਂ ਕਿਸੇ ਦਾ ਆਪਣਾ ਖ਼ਜ਼ਾਨਾ ਗੁਆਚ ਜਾਣ ਉੱਤੇ ਕੁਝ ਚੰਗਾ ਨਹੀਂ ਲੱਗਦਾ, ਤਿਵੇਂ ਹੀ ਤੁਹਾਡੇ ਬਿਨਾਂ ਕੁਝ ਨਹੀਂ ਸੁਹਾਉਂਦਾ; ਜਿਵੇਂ ਮਣੀ ਤੋਂ ਬਿਨਾਂ ਸੱਪ ਵਿਆਕੁਲ ਹੁੰਦਾ ਹੈ, ਉਹੀ ਹਾਲ ਸਾਡਾ ਹੈ।",
+                "en": "Just as nothing pleases one who has lost their greatest treasure, nothing consoles me without You; like a serpent restless without its jewel, such is my state without You."
+              }
+            },
+            {
+              "hi": ["हो करता तुम अपरम्पारा, केहि कारण गुरु मोहि बिसारा।।", "जैसे मीन मरे बिनु नीरा, तैसे ही तुम बिन दुखित शरीरा।"],
+              "pb": ["ਹੋ ਕਰਤਾ ਤੁਮ ਅਪਰਮ੍ਪਾਰਾ, ਕੇਹਿ ਕਾਰਣ ਗੁਰੂ ਮੋਹਿ ਬਿਸਾਰਾ।।", "ਜੈਸੇ ਮੀਨ ਮਰੇ ਬਿਨੁ ਨੀਰਾ, ਤੈਸੇ ਹੀ ਤੁਮ ਬਿਨ ਦੁਖਿਤ ਸ਼ਰੀਰਾ।"],
+              "en": ["Ho kartaa tum aparamapaaraa, kehi kaaran Guru mohi bisaaraa ||", "Jaise meen mare binu neeraa, taise hee tum bin dukhit shareeraa |"],
+              "bhavarth": {
+                "hi": "हे सतगुरु, आप अपरंपार कर्ता पुरुष हैं—भला किस कारण से आपने मुझे भुला दिया है? जैसे जल के बिना मछली तड़पकर प्राण त्याग देती है, वैसे ही आपके प्रेम-जल के बिना मेरा शरीर दुखी है।",
+                "pb": "ਹੇ ਸਤਗੁਰੂ, ਤੁਸੀਂ ਅਪਰੰਪਾਰ ਕਰਤਾ ਪੁਰਖ ਹੋ—ਕਿਸ ਕਾਰਨ ਤੁਸੀਂ ਮੈਨੂੰ ਵਿਸਾਰ ਦਿੱਤਾ ਹੈ? ਜਿਵੇਂ ਪਾਣੀ ਤੋਂ ਬਿਨਾਂ ਮੱਛੀ ਤੜਫਦੀ ਹੈ, ਤਿਵੇਂ ਹੀ ਤੁਹਾਡੇ ਬਿਨਾਂ ਮੇਰਾ ਤਨ ਦੁਖੀ ਹੈ।",
+                "en": "You are the boundless Creator, O Guru—for what reason have You forgotten me? Just as a fish perishes without water, so does my being languish without You."
+              }
+            },
+            {
+              "hi": ["साहेब कबीर मोरी पीर मिटाओ, बिन दरपन दीदार दिखाओ।।", "दरस देहू गुरु परम सनेही, तुम बिन दुःख पावे मोरी देही॥"],
+              "pb": ["ਸਾਹੇਬ ਕਬੀਰ ਮੋਰੀ ਪੀਰ ਮਿਟਾਓ, ਬਿਨ ਦਰਪਨ ਦੀਦਾਰ ਦਿਖਾਓ।।", "ਦਰਸ ਦੇਹੂ ਗੁਰੂ ਪਰਮ ਸਨੇਹੀ, ਤੁਮ ਬਿਨ ਦੁੱਖ ਪਾਵੇ ਮੋਰੀ ਦੇਹੀ॥"],
+              "en": ["Saheb Kabir moree peer mitaao, bin darapan deedaar dikhaao ||", "Daras dehoo Guru param sanehee, tum bin dukh paave moree dehee ||"],
+              "bhavarth": {
+                "hi": "हे सतगुरु कबीर साहेब, मेरी इस विरह-पीड़ा को मिटाइए और बिना किसी बाहरी दर्पण के भीतर ही अपना दिव्य दीदार कराइए; हे परम स्नेही गुरु, दर्शन दीजिए क्योंकि आपके बिना मेरी देह दुख पा रही है।",
+                "pb": "ਹੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ, ਮੇਰੀ ਪੀੜ ਮਿਟਾਓ ਅਤੇ ਬਿਨਾਂ ਸ਼ੀਸ਼ੇ ਦੇ ਅੰਦਰ ਹੀ ਆਪਣਾ ਦੀਦਾਰ ਕਰਵਾਓ; ਹੇ ਪਰਮ ਸਨੇਹੀ ਗੁਰੂ, ਦਰਸ਼ਨ ਦਿਓ ਕਿਉਂਕਿ ਤੁਹਾਡੇ ਬਿਨਾਂ ਮੇਰਾ ਤਨ ਦੁਖੀ ਹੈ।",
+                "en": "O Satguru Kabir Saheb, soothe my pain and reveal Your divine vision within without an outward mirror; grant darshan, O loving Guru, for without You my being suffers."
+              }
+            }
+          ]
+                }
+        
 
         
 
