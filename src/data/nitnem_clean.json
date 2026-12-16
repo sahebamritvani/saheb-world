@@ -488,6 +488,281 @@
                 "pb": "ਹੇ ਸੰਤਾਂ ਦੇ ਹਿਰਦੇ ਵਿੱਚ ਰਮਣ ਵਾਲੇ ਅਤੇ ਸ਼੍ਵੇਤ ਕਮਲ ਰੂਪੀ ਸੁਖਧਾਮ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ, ਤੁਹਾਨੂੰ ਪ੍ਰਣਾਮ ਕਰਕੇ ਮੈਂ ਇਸ ਪਾਵਨ ਸਦਗ੍ਰੰਥ ਦਾ ਆਰੰਭ ਕਰਦਾ ਹਾਂ।",
                 "en": "O Satguru Kabir Saheb, delight of saints and abode of pure bliss like a white lotus, bowing to You I commence this sacred scripture."
               }
+            },        {
+          "id": "prabhat-3-1",
+          "order": 3,
+          "groupTitle": {
+            "hi": "गुरू महिमा पाठ",
+            "pb": "ਗੁਰੂ ਮਹਿਮਾ ਪਾਠ",
+            "en": "Guru Mahima Path"
+          },
+          "title": {
+            "hi": "अथ श्री गुरू महिमा - १",
+            "pb": "ਅਥ ਸ਼੍ਰੀ ਗੁਰੂ ਮਹਿਮਾ - ੧",
+            "en": "Ath Shri Guru Mahima - 1"
+          },
+          "stanzas": [
+            {
+              "hi": ["गुरू की शरना लीजै भाई। जाते जीव नरक नहिं जाई ।।", "गुरू मुख होय परम पद पावै । चौरासी में बहुरि न आवै ॥"],
+              "pb": ["ਗੁਰੂ ਕੀ ਸ਼ਰਨਾ ਲੀਜੈ ਭਾਈ। ਜਾਤੇ ਜੀਵ ਨਰਕ ਨਹਿਂ ਜਾਈ ।।", "ਗੁਰੂ ਮੁਖ ਹੋਯ ਪਰਮ ਪਦ ਪਾਵੈ । ਚੌਰਾਸੀ ਮੇਂ ਬਹੁਰਿ ਨ ਆਵੈ ॥"],
+              "en": ["Guru kee sharanaa leejai bhaaee | Jaate jeev narak nahin jaaee ||", "Guru mukh hoy param pad paavai | Chauraasee mein bahuri na aavai ||"],
+              "bhavarth": {
+                "hi": "हे भाई, सतगुरु की शरण ग्रहण करो जिससे जीव नरक में नहीं जाता; गुरुमुख होकर परम पद प्राप्त होता है और फिर चौरासी लाख योनियों में नहीं आना पड़ता।",
+                "pb": "ਹੇ ਭਾਈ, ਸਤਗੁਰੂ ਦੀ ਸ਼ਰਨ ਲਓ ਜਿਸ ਨਾਲ ਜੀਵ ਨਰਕ ਵਿੱਚ ਨਹੀਂ ਜਾਂਦਾ; ਗੁਰੂਮੁਖ ਹੋ ਕੇ ਪਰਮ ਪਦ ਮਿਲਦਾ ਹੈ ਅਤੇ ਫਿਰ ਚੌਰਾਸੀ ਵਿੱਚ ਨਹੀਂ ਆਉਣਾ ਪੈਂਦਾ।",
+                "en": "O brother, take refuge in the Satguru so the soul avoids misery; becoming Guru-oriented bestows the supreme state and frees one from rebirth."
+              }
+            },
+            {
+              "hi": ["गुरू पद सेवे बिरला कोई । जापर कृपा साहेब की होई ॥", "गुरू बिन मुक्ति न पावै भाई । नरक ऊर्ध्व मुख बासा पाई ॥"],
+              "pb": ["ਗੁਰੂ ਪਦ ਸੇਵੇ ਬਿਰਲਾ ਕੋਈ । ਜਾਪਰ ਕ੍ਰਿਪਾ ਸਾਹੇਬ ਕੀ ਹੋਈ ॥", "ਗੁਰੂ ਬਿਨ ਮੁਕਤਿ ਨ ਪਾਵੈ ਭਾਈ । ਨਰਕ ਊਰਧ੍ਵ ਮੁਖ ਬਾਸਾ ਪਾਈ ॥"],
+              "en": ["Guru pad seve biralaa koee | Jaapar kripaa Saheb kee hoee ||", "Guru bin mukti na paavai bhaaee | Narak oordhva mukh baasaa paaee ||"],
+              "bhavarth": {
+                "hi": "जिस पर साहेब की कृपा होती है, वही कोई विरला जीव गुरु-चरणों की सेवा करता है; हे भाई, गुरु के बिना मुक्ति नहीं मिलती और जीव अधोमुख नरक में वास पाता है।",
+                "pb": "ਜਿਸ ਉੱਤੇ ਸਾਹੇਬ ਦੀ ਕਿਰਪਾ ਹੁੰਦੀ ਹੈ, ਉਹੀ ਕੋਈ ਵਿਰਲਾ ਗੁਰੂ ਦੇ ਚਰਨਾਂ ਦੀ ਸੇਵਾ ਕਰਦਾ ਹੈ; ਹੇ ਭਾਈ, ਗੁਰੂ ਤੋਂ ਬਿਨਾਂ ਮੁਕਤੀ ਨਹੀਂ ਮਿਲਦੀ।",
+                "en": "Only a rare soul blessed by Saheb serves the Guru's feet; without the Guru, liberation is unattainable and the soul suffers deep anguish."
+              }
+            },
+            {
+              "hi": ["गुरू की कृपा कटै यम फांसी। बिलम न होय मिले अविनासी ॥", "गुरू बिन काहू न पाया ज्ञाना। ज्यों थोथा भुस छांड़ किसाना ॥"],
+              "pb": ["ਗੁਰੂ ਕੀ ਕ੍ਰਿਪਾ ਕਟੈ ਯਮ ਫਾਂਸੀ। ਬਿਲਮ ਨ ਹੋਯ ਮਿਲੇ ਅਵਿਨਾਸੀ ॥", "ਗੁਰੂ ਬਿਨ ਕਾਹੂ ਨ ਪਾਯਾ ਗ੍ਯਾਨਾ। ਜ੍ਯੋਂ ਥੋਥਾ ਭੁਸ ਛਾਂੜ ਕਿਸਾਨਾ ॥"],
+              "en": ["Guru kee kripaa katai yam phaansee | Bilam na hoy mile avinaasee ||", "Guru bin kaahoo na paayaa gyaanaa | Jyon thothaa bhus chhaanr kisaanaa ||"],
+              "bhavarth": {
+                "hi": "गुरु की कृपा से यम की फाँसी कट जाती है और बिना विलंब के अविनाशी परमात्मा मिल जाते हैं; गुरु के बिना किसी को ज्ञान नहीं मिला, जैसे किसान बिना दाने का भूसा छोड़ देता है।",
+                "pb": "ਗੁਰੂ ਦੀ ਕਿਰਪਾ ਨਾਲ ਜਮ ਦੀ ਫਾਹੀ ਕੱਟ ਜਾਂਦੀ ਹੈ ਅਤੇ ਬਿਨਾਂ ਦੇਰੀ ਅਵਿਨਾਸ਼ੀ ਪ੍ਰਭੂ ਮਿਲਦੇ ਹਨ; ਗੁਰੂ ਤੋਂ ਬਿਨਾਂ ਕਿਸੇ ਨੂੰ ਗਿਆਨ ਨਹੀਂ ਮਿਲਿਆ।",
+                "en": "By the Guru's grace, death's noose is severed and the Imperishable is realized instantly; without the Guru, knowledge is empty chaff."
+              }
+            },
+            {
+              "hi": ["गुरु महिमा शुकदेव जु पाई । चढ़ि विमान बैकुण्ठै जाई ॥", "गुरू बिन पढ़े जो वेद पुराना । ताको नहिं मिले भगवाना ॥"],
+              "pb": ["ਗੁਰੂ ਮਹਿਮਾ ਸ਼ੁਕਦੇਵ ਜੁ ਪਾਈ । ਚੜ੍ਹਿ ਵਿਮਾਨ ਬੈਕੁਣ੍ਠੈ ਜਾਈ ॥", "ਗੁਰੂ ਬਿਨ ਪੜ੍ਹੇ ਜੋ ਵੇਦ ਪੁਰਾਨਾ । ਤਾਕੋ ਨਹਿਂ ਮਿਲੇ ਭਗਵਾਨਾ ॥"],
+              "en": ["Guru mahimaa Shukdev ju paaee | Charhi vimaan baikunthai jaaee ||", "Guru bin parhe jo ved puraanaa | Taako nahin mile bhagavaanaa ||"],
+              "bhavarth": {
+                "hi": "शुकदेव जी ने जब गुरु की महिमा को जाना तभी वे दिव्य विमान पर चढ़कर परमधाम गए; गुरु के बिना चाहे कोई वेद-पुराण पढ़ ले, उसे भगवान की प्राप्ति नहीं होती।",
+                "pb": "ਸ਼ੁਕਦੇਵ ਜੀ ਨੇ ਜਦੋਂ ਗੁਰੂ ਦੀ ਮਹਿਮਾ ਪਛਾਣੀ ਤਦੋਂ ਹੀ ਪਰਮਧਾਮ ਗਏ; ਗੁਰੂ ਤੋਂ ਬਿਨਾਂ ਭਾਵੇਂ ਕੋਈ ਵੇਦ-ਪੁਰਾਣ ਪੜ੍ਹ ਲਵੇ, ਪ੍ਰਭੂ ਨਹੀਂ ਮਿਲਦੇ।",
+                "en": "When Shukdev realized the Guru's glory, he ascended to the supreme abode; without a Guru, even studying Vedas and Puranas cannot reveal God."
+              }
+            },
+            {
+              "hi": ["गुरू की सेव जो करे सुभागा। माया मोह सकल भ्रम त्यागा ॥", "गुरू की नाव चढ़े जो प्राणी । खेइ उतारे सतगुरू ज्ञानी ॥"],
+              "pb": ["ਗੁਰੂ ਕੀ ਸੇਵ ਜੋ ਕਰੇ ਸੁਭਾਗਾ। ਮਾਯਾ ਮੋਹ ਸਕਲ ਭ੍ਰਮ ਤ੍ਯਾਗਾ ॥", "ਗੁਰੂ ਕੀ ਨਾਵ ਚੜ੍ਹੇ ਜੋ ਪ੍ਰਾਣੀ । ਖੇਇ ਉਤਾਰੇ ਸਤਗੁਰੂ ਗ੍ਯਾਨੀ ॥"],
+              "en": ["Guru kee sev jo kare subhaagaa | Maayaa moh sakal bhram tyaagaa ||", "Guru kee naav charhe jo praanee | Khei utaare Satguru gyaanee ||"],
+              "bhavarth": {
+                "hi": "जो सौभाग्यशाली जीव गुरु की सेवा करता है, वह माया, मोह और समस्त भ्रमों को त्याग देता है; जो प्राणी गुरु की नाव पर चढ़ता है, ज्ञानी सतगुरु उसे खेकर पार उतार देते हैं।",
+                "pb": "ਜੋ ਭਾਗਾਂ ਵਾਲਾ ਜੀਵ ਗੁਰੂ ਦੀ ਸੇਵਾ ਕਰਦਾ ਹੈ, ਉਹ ਮਾਇਆ, ਮੋਹ ਅਤੇ ਸਾਰੇ ਭਰਮ ਤਿਆਗ ਦਿੰਦਾ ਹੈ; ਗਿਆਨੀ ਸਤਗੁਰੂ ਉਸ ਨੂੰ ਭਵਸਾਗਰ ਤੋਂ ਪਾਰ ਉਤਾਰਦੇ ਹਨ।",
+                "en": "The fortunate soul who serves the Guru renounces illusion, attachment, and doubt; boarding the Guru's boat, the wise Satguru ferries one across."
+              }
+            },
+            {
+              "hi": ["तीरथ ब्रत देव और पूजा। गुरू बिन दाता और न दूजा ॥", "नवो नाथ चौरासी सिद्धा। गुरू के चरन सेव गोविन्दा ।।"],
+              "pb": ["ਤੀਰਥ ਬ੍ਰਤ ਦੇਵ ਔਰ ਪੂਜਾ। ਗੁਰੂ ਬਿਨ ਦਾਤਾ ਔਰ ਨ ਦੂਜਾ ॥", "ਨਵੋ ਨਾਥ ਚੌਰਾਸੀ ਸਿੱਧਾ। ਗੁਰੂ ਕੇ ਚਰਨ ਸੇਵ ਗੋਵਿੰਦਾ ।।"],
+              "en": ["Teerath brat dev aur poojaa | Guru bin daataa aur na doojaa ||", "Navo naath chauraasee siddhaa | Guru ke charan sev govindaa ||"],
+              "bhavarth": {
+                "hi": "तीर्थ, व्रत और देव-पूजा करने पर भी गुरु के बिना मुक्ति का कोई दूसरा दाता नहीं है; नौ नाथ, चौरासी सिद्ध और स्वयं गोविन्द ने भी गुरु के चरणों की सेवा की है।",
+                "pb": "ਤੀਰਥ, ਵਰਤ ਅਤੇ ਦੇਵ-ਪੂਜਾ ਕਰਨ ਉੱਤੇ ਵੀ ਗੁਰੂ ਤੋਂ ਬਿਨਾਂ ਕੋਈ ਦੂਜਾ ਦਾਤਾ ਨਹੀਂ ਹੈ; ਨੌ ਨਾਥ, ਚੌਰਾਸੀ ਸਿੱਧ ਅਤੇ ਗੋਵਿੰਦ ਨੇ ਵੀ ਗੁਰੂ ਦੇ ਚਰਨਾਂ ਦੀ ਸੇਵਾ ਕੀਤੀ ਹੈ।",
+                "en": "Beyond pilgrimages, fasts, and rituals, there is no bestower of liberation other than the Guru; even the Nine Naths, Eighty-Four Siddhas, and Govinda served the Guru's feet."
+              }
+            },
+            {
+              "hi": ["गुरू बिन प्रेत जन्म सो पावै । वर्ष सहस्त्र गर्भ मांहि रहावै ॥", "गुरू बिन दान पुण्य जो करहीं। मिथ्या होय कबहूं नहि फलहीं ।।"],
+              "pb": ["ਗੁਰੂ ਬਿਨ ਪ੍ਰੇਤ ਜਨਮ ਸੋ ਪਾਵੈ । ਵਰਸ਼ ਸਹਸਤ੍ਰ ਗਰਭ ਮਾਂਹਿ ਰਹਾਵੈ ॥", "ਗੁਰੂ ਬਿਨ ਦਾਨ ਪੁਣ੍ਯ ਜੋ ਕਰਹੀਂ। ਮਿਥ੍ਯਾ ਹੋਯ ਕਬਹੂੰ ਨਹਿ ਫਲਹੀਂ ।।"],
+              "en": ["Guru bin pret janam so paavai | Varsh sahastra garbh maanhin rahaavai ||", "Guru bin daan punya jo karaheen | Mithyaa hoy kabahoon nahi phalaheen ||"],
+              "bhavarth": {
+                "hi": "गुरु के बिना जीव भटकती प्रेत योनि पाता है और हजारों वर्षों तक गर्भ के कष्ट भोगता है; गुरु के बिना जो दान-पुण्य किए जाते हैं वे मिथ्या होकर कभी फलित नहीं होते।",
+                "pb": "ਗੁਰੂ ਤੋਂ ਬਿਨਾਂ ਜੀਵ ਪ੍ਰੇਤ ਜੂਨ ਪਾਉਂਦਾ ਹੈ ਅਤੇ ਹਜ਼ਾਰਾਂ ਸਾਲ ਗਰਭ ਦੇ ਕਸ਼ਟ ਭੋਗਦਾ ਹੈ; ਗੁਰੂ ਤੋਂ ਬਿਨਾਂ ਕੀਤੇ ਦਾਨ-ਪੁੰਨ ਕਦੇ ਸਫਲ ਨਹੀਂ ਹੁੰਦੇ।",
+                "en": "Without a Guru, the soul wanders in restless states and endures long cycles of rebirth; charity and merit performed without a Guru bear no true fruit."
+              }
+            },
+            {
+              "hi": ["गुरू बिन भ्रम ना भागे भाई । कोटि उपाय करै चतुराई ।।", "गुरू बिन होम यज्ञ जो साधे । औरो मन दस पातक बांधे ॥"],
+              "pb": ["ਗੁਰੂ ਬਿਨ ਭ੍ਰਮ ਨਾ ਭਾਗੇ ਭਾਈ । ਕੋਟਿ ਉਪਾਯ ਕਰੈ ਚਤੁਰਾਈ ।।", "ਗੁਰੂ ਬਿਨ ਹੋਮ ਯਗ੍ਯ ਜੋ ਸਾਧੇ । ਔਰੋ ਮਨ ਦਸ ਪਾਤਕ ਬਾਂਧੇ ॥"],
+              "en": ["Guru bin bhram naa bhaage bhaaee | Koti upaay karai chaturaaee ||", "Guru bin hom yagya jo saadhe | Auro man das paatak baandhe ||"],
+              "bhavarth": {
+                "hi": "हे भाई, करोड़ों उपाय और चतुराई करने पर भी गुरु के बिना मन का भ्रम दूर नहीं होता; गुरु के बिना जो होम-यज्ञ करता है, उसका मन अहंकार में पड़कर और पाप ही बाँधता है।",
+                "pb": "ਹੇ ਭਾਈ, ਕਰੋੜਾਂ ਉਪਾਅ ਅਤੇ ਚਤੁਰਾਈ ਕਰਨ ਉੱਤੇ ਵੀ ਗੁਰੂ ਤੋਂ ਬਿਨਾਂ ਭਰਮ ਨਹੀਂ ਮਿਟਦਾ; ਗੁਰੂ ਤੋਂ ਬਿਨਾਂ ਹਵਨ-ਯੱਗ ਕਰਨ ਨਾਲ ਮਨ ਹੋਰ ਪਾਪ ਹੀ ਬੰਨ੍ਹਦਾ ਹੈ।",
+                "en": "O brother, even millions of clever efforts cannot dispel illusion without a Guru; performing rituals without a Guru only binds the mind further in ego."
+              }
+            },
+                        {
+              "hi": ["सतगुरू मिले तो अगम बतावै । यम की आँच ताहि नहिं आवै ॥", "गुरू के मिले कटे दुख पापा । जन्म जन्म के मिटे संतापा ॥"],
+              "pb": ["ਸਤਗੁਰੂ ਮਿਲੇ ਤੋ ਅਗਮ ਬਤਾਵੈ । ਯਮ ਕੀ ਆਂਚ ਤਾਹਿ ਨਹਿਂ ਆਵੈ ॥", "ਗੁਰੂ ਕੇ ਮਿਲੇ ਕਟੇ ਦੁਖ ਪਾਪਾ । ਜਨਮ ਜਨਮ ਕੇ ਮਿਟੇ ਸੰਤਾਪਾ ॥"],
+              "en": ["Satguru mile to agam bataavai | Yam kee aanch taahi nahin aavai ||", "Guru ke mile kate dukh paapaa | Janam janam ke mite santaapaa ||"],
+              "bhavarth": {
+                "hi": "जब पूर्ण सतगुरु मिलते हैं तो वे अगम-अगोचर तत्व का भेद बताते हैं जिससे जीव को यम की आँच नहीं लगती; गुरु के मिलने से जन्म-जन्मांतर के दुख, पाप और संताप मिट जाते हैं।",
+                "pb": "ਜਦੋਂ ਪੂਰਨ ਸਤਗੁਰੂ ਮਿਲਦੇ ਹਨ ਤਾਂ ਅਗਮ ਤੱਤ ਦਾ ਭੇਦ ਦੱਸਦੇ ਹਨ ਜਿਸ ਨਾਲ ਜਮ ਦਾ ਡਰ ਨਹੀਂ ਰਹਿੰਦਾ; ਗੁਰੂ ਦੇ ਮਿਲਣ ਨਾਲ ਜਨਮ-ਜਨਮ ਦੇ ਦੁੱਖ-ਪਾਪ ਮਿਟ ਜਾਂਦੇ ਹਨ।",
+                "en": "When the true Satguru is met, He reveals the inaccessible truth and shields the soul from death; meeting the Guru erases sins and afflictions of countless births."
+              }
+            },
+            {
+              "hi": ["गुरु के चरण सदा चित दीजै । जीवन जन्म सुफल कर लीजै ॥", "गुरू के चरन सदा चित जाना। क्यों भूले तुम चतुर सुजाना ॥"],
+              "pb": ["ਗੁਰੂ ਕੇ ਚਰਣ ਸਦਾ ਚਿਤ ਦੀਜੈ । ਜੀਵਨ ਜਨਮ ਸੁਫਲ ਕਰ ਲੀਜੈ ॥", "ਗੁਰੂ ਕੇ ਚਰਨ ਸਦਾ ਚਿਤ ਜਾਨਾ। ਕ੍ਯੋਂ ਭੂਲੇ ਤੁਮ ਚਤੁਰ ਸੁਜਾਨਾ ॥"],
+              "en": ["Guru ke charan sadaa chit deejai | Jeevan janam suphal kar leejai ||", "Guru ke charan sadaa chit jaanaa | Kyon bhoole tum chatur sujaanaa ||"],
+              "bhavarth": {
+                "hi": "सदैव सतगुरु के चरणों में अपना चित्त लगाए रखो और अपने मनुष्य जीवन को सफल बना लो; हे चतुर और समझदार प्राणी, तुम गुरु के चरणों को पहचानकर भी क्यों भूल रहे हो?",
+                "pb": "ਸਦਾ ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਚਿੱਤ ਲਗਾਓ ਅਤੇ ਆਪਣਾ ਜੀਵਨ ਸਫਲ ਬਣਾਓ; ਹੇ ਚਤੁਰ ਤੇ ਸਿਆਣੇ ਪ੍ਰਾਣੀ, ਤੁਸੀਂ ਗੁਰੂ ਦੇ ਚਰਨਾਂ ਨੂੰ ਕਿਉਂ ਭੁੱਲ ਰਹੇ ਹੋ?",
+                "en": "Keep your consciousness ever anchored at the Guru's feet and make this human birth fruitful; O wise and discerning soul, why do you forget the Guru's feet?"
+              }
+            },
+            {
+              "hi": ["गुरू भक्ता मम आतम सोई । वाके हिरदे रहों समोई ॥", "गुरू मुख ज्ञान ले चेतो भाई । मानुष जन्म बहुरि नहिं आई ॥"],
+              "pb": ["ਗੁਰੂ ਭਕ੍ਤਾ ਮਮ ਆਤਮ ਸੋਈ । ਵਾਕੇ ਹਿਰਦੇ ਰਹੋਂ ਸਮੋਈ ॥", "ਗੁਰੂ ਮੁਖ ਗ੍ਯਾਨ ਲੇ ਚੇਤੋ ਭਾਈ । ਮਾਨੁਸ਼ ਜਨਮ ਬਹੁਰਿ ਨਹਿਂ ਆਈ ॥"],
+              "en": ["Guru bhaktaa mam aatam soee | Vaake hirade rahon samoee ||", "Guru mukh gyaan le cheto bhaaee | Maanush janam bahuri nahin aaee ||"],
+              "bhavarth": {
+                "hi": "जो गुरु का अनन्य भक्त है वही मेरा अपना स्वरूप है और मैं सदैव उसके हृदय में समाया रहता हूँ; हे भाई, गुरुमुख से ज्ञान लेकर सचेत हो जाओ क्योंकि यह मनुष्य जन्म बार-बार नहीं मिलता।",
+                "pb": "ਜੋ ਗੁਰੂ ਦਾ ਸੱਚਾ ਭਗਤ ਹੈ ਉਹੀ ਮੇਰਾ ਆਪਣਾ ਸਰੂਪ ਹੈ ਅਤੇ ਮੈਂ ਉਸ ਦੇ ਹਿਰਦੇ ਵਿੱਚ ਵੱਸਦਾ ਹਾਂ; ਹੇ ਭਾਈ, ਗੁਰੂ ਤੋਂ ਗਿਆਨ ਲੈ ਕੇ ਜਾਗੋ ਕਿਉਂਕਿ ਮਨੁੱਖਾ ਜਨਮ ਵਾਰ-ਵਾਰ ਨਹੀਂ ਮਿਲਦਾ।",
+                "en": "The true devotee of the Guru is My very own self, and I abide forever within their heart; O brother, awaken through the Guru's wisdom, for human birth does not come again easily."
+              }
+            },
+            {
+              "hi": ["सुख सम्पत्ति आपन नहिं प्राणी। समुझ देखि तुम निश्चय जानी।।", "चौबीस रूप हरि आपहि धरिया । गुरू सेवा हरि आपहि करिया ॥"],
+              "pb": ["ਸੁਖ ਸਮ੍ਪੱਤਿ ਆਪਨ ਨਹਿਂ ਪ੍ਰਾਣੀ। ਸਮੁਝ ਦੇਖਿ ਤੁਮ ਨਿਸ਼੍ਚਯ ਜਾਨੀ।।", "ਚੌਬੀਸ ਰੂਪ ਹਰਿ ਆਪਹਿ ਧਰਿਯਾ । ਗੁਰੂ ਸੇਵਾ ਹਰਿ ਆਪਹਿ ਕਰਿਯਾ ॥"],
+              "en": ["Sukh sampatti aapan nahin praanee | Samujh dekhi tum nishchay jaanee ||", "Chaubees roop hari aapahi dhariyaa | Guru sevaa hari aapahi kariyaa ||"],
+              "bhavarth": {
+                "hi": "हे प्राणी, यह संसार का सुख और संपत्ति अपनी नहीं है—इसे भलीभाँति समझकर निश्चय कर लो; स्वयं परमात्मा ने भी चौबीस अवतार धारण कर गुरु-सेवा का आदर्श प्रस्तुत किया है।",
+                "pb": "ਹੇ ਪ੍ਰਾਣੀ, ਸੰਸਾਰ ਦੀ ਸੁੱਖ-ਸੰਪਤੀ ਆਪਣੀ ਨਹੀਂ ਹੈ—ਇਹ ਚੰਗੀ ਤਰ੍ਹਾਂ ਸਮਝ ਲਓ; ਪ੍ਰਭੂ ਨੇ ਵੀ ਚੌਬੀਸ ਰੂਪ ਧਾਰ ਕੇ ਆਪ ਗੁਰੂ-ਸੇਵਾ ਕੀਤੀ ਹੈ।",
+                "en": "O mortal, worldly comforts and wealth are not truly yours—realize this with certainty; even the Divine assumed twenty-four incarnations and exemplified service to the Guru."
+              }
+            },
+            {
+              "hi": ["गुरू की निन्दा सुने जो काना। ताको निश्चय नरक निदाना ॥", "दसवां अंश गुरू को दीजै। जीवन जन्म सुफल करि लीजै ॥"],
+              "pb": ["ਗੁਰੂ ਕੀ ਨਿੰਦਾ ਸੁਨੇ ਜੋ ਕਾਨਾ। ਤਾਕੋ ਨਿਸ਼੍ਚਯ ਨਰਕ ਨਿਦਾਨਾ ॥", "ਦਸਵਾਂ ਅੰਸ਼ ਗੁਰੂ ਕੋ ਦੀਜੈ। ਜੀਵਨ ਜਨਮ ਸੁਫਲ ਕਰਿ ਲੀਜੈ ॥"],
+              "en": ["Guru kee nindaa sune jo kaanaa | Taako nishchay narak nidaanaa ||", "Dasavaan ansh Guru ko deejai | Jeevan janam suphal kari leejai ||"],
+              "bhavarth": {
+                "hi": "जो अपने कानों से गुरु की निंदा सुनता है, उसे निश्चय ही नरक का दुख भोगना पड़ता है; अपनी नेक कमाई का दसवाँ अंश गुरु-सेवा में अर्पित कर अपना जीवन सफल बना लेना चाहिए।",
+                "pb": "ਜੋ ਆਪਣੇ ਕੰਨਾਂ ਨਾਲ ਗੁਰੂ ਦੀ ਨਿੰਦਿਆ ਸੁਣਦਾ ਹੈ, ਉਸ ਨੂੰ ਨਿਸ਼ਚੇ ਹੀ ਨਰਕ ਦਾ ਦੁੱਖ ਮਿਲਦਾ ਹੈ; ਆਪਣੀ ਕਮਾਈ ਦਾ ਦਸਵਾਂ ਹਿੱਸਾ ਗੁਰੂ-ਸੇਵਾ ਵਿੱਚ ਲਾ ਕੇ ਜੀਵਨ ਸਫਲ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ।",
+                "en": "Whoever listens to slander against the Guru is destined for deep suffering; dedicate a tenth of your honest earnings in service to the Guru and make your life fruitful."
+              }
+            },
+            {
+              "hi": ["गुरू मुख प्राणी काहे न हूजै । हिरदय नाम सदा रस पीजै ॥", "गुरू सीढ़ी चढ़ि ऊपर जाई । सुख सागर में रहे समाई ॥"],
+              "pb": ["ਗੁਰੂ ਮੁਖ ਪ੍ਰਾਣੀ ਕਾਹੇ ਨ ਹੂਜੈ । ਹਿਰਦਯ ਨਾਮ ਸਦਾ ਰਸ ਪੀਜੈ ॥", "ਗੁਰੂ ਸੀੜ੍ਹੀ ਚੜ੍ਹਿ ਊਪਰ ਜਾਈ । ਸੁਖ ਸਾਗਰ ਮੇਂ ਰਹੇ ਸਮਾਈ ॥"],
+              "en": ["Guru mukh praanee kaahe na hoojai | Hiraday naam sadaa ras peejai ||", "Guru seerhee charhi oopar jaaee | Sukh saagar mein rahe samaaee ||"],
+              "bhavarth": {
+                "hi": "हे प्राणी, तुम गुरुमुख होकर अपने हृदय में निरंतर सत्यनाम का अमृत रस क्यों नहीं पीते? गुरु रूपी सीढ़ी पर चढ़कर जीवात्मा ऊपर परमधाम में पहुँचती है और सुख-सागर में समा जाती है।",
+                "pb": "ਹੇ ਪ੍ਰਾਣੀ, ਤੁਸੀਂ ਗੁਰੂਮੁਖ ਹੋ ਕੇ ਹਿਰਦੇ ਵਿੱਚ ਸਦਾ ਨਾਮ-ਰਸ ਕਿਉਂ ਨਹੀਂ ਪੀਂਦੇ? ਗੁਰੂ ਰੂਪੀ ਪੌੜੀ ਚੜ੍ਹ ਕੇ ਜੀਵ ਉੱਪਰ ਸੁੱਖ-ਸਾਗਰ ਵਿੱਚ ਸਮਾ ਜਾਂਦਾ ਹੈ।",
+                "en": "O soul, why not become Guru-oriented and drink the nectar of Naam within your heart? Ascending the ladder of the Guru, the soul rises and merges into the ocean of bliss."
+              }
+            },
+            {
+              "hi": ["अपने मुख जो निन्दा करई । शूकर श्वान जन्म सो धरई ॥", "निगुरा करै मुक्ति की आशा । कैसे पावे मुक्ति निवासा ।।"],
+              "pb": ["ਅਪਨੇ ਮੁਖ ਜੋ ਨਿੰਦਾ ਕਰਈ । ਸ਼ੂਕਰ ਸ਼੍ਵਾਨ ਜਨਮ ਸੋ ਧਰਈ ॥", "ਨਿਗੁਰਾ ਕਰੈ ਮੁਕਤਿ ਕੀ ਆਸ਼ਾ । ਕੈਸੇ ਪਾਵੇ ਮੁਕਤਿ ਨਿਵਾਸਾ ।।"],
+              "en": ["Apne mukh jo nindaa karaee | Shookar shwaan janam so dharaee ||", "Niguraa karai mukti kee aashaa | Kaise paave mukti nivaasaa ||"],
+              "bhavarth": {
+                "hi": "जो अपने मुख से गुरु या संतों की निंदा करता है, वह शूकर और श्वान जैसी नीच योनियाँ धारण करता है; जो बिना गुरु (निगुरा) रहकर मुक्ति की आशा करता है, वह भला मुक्तिधाम कैसे पा सकता है?",
+                "pb": "ਜੋ ਆਪਣੇ ਮੁੱਖੋਂ ਗੁਰੂ ਦੀ ਨਿੰਦਿਆ ਕਰਦਾ ਹੈ, ਉਹ ਸੂਅਰ ਤੇ ਕੁੱਤੇ ਦੀਆਂ ਜੂਨਾਂ ਪਾਉਂਦਾ ਹੈ; ਜੋ ਨਿਗੁਰਾ ਰਹਿ ਕੇ ਮੁਕਤੀ ਦੀ ਆਸ ਰੱਖਦਾ ਹੈ, ਉਹ ਮੁਕਤੀਧਾਮ ਕਿਵੇਂ ਪਾ ਸਕਦਾ ਹੈ?",
+                "en": "Whoever speaks slander against the Guru falls into degraded rebirths; how can one who remains without a Guru ever hope to attain the abode of liberation?"
+              }
+            },
+            {
+              "hi": ["औरो सुकृत देह जो पावै । सतगुरू बिना मुक्ति नहीं पावै ॥", "गौरी शंकर और गणेशा । सबहिन लीना गुरू उपदेशा ।।"],
+              "pb": ["ਔਰੋ ਸੁਕ੍ਰਿਤ ਦੇਹ ਜੋ ਪਾਵੈ । ਸਤਗੁਰੂ ਬਿਨਾ ਮੁਕਤਿ ਨਹੀਂ ਪਾਵੈ ॥", "ਗੌਰੀ ਸ਼ੰਕਰ ਔਰ ਗਣੇਸ਼ਾ । ਸਬਹਿਨ ਲੀਨਾ ਗੁਰੂ ਉਪਦੇਸ਼ਾ ।।"],
+              "en": ["Auro sukrit deh jo paavai | Satguru binaa mukti naheen paavai ||", "Gauree Shankar aur Ganesha | Sabahin leenaa Guru upadeshaa ||"],
+              "bhavarth": {
+                "hi": "अन्य शुभ कर्मों से चाहे श्रेष्ठ देह मिल जाए, परंतु सतगुरु के बिना मुक्ति कदापि नहीं मिलती; माता पार्वती, भगवान शंकर और गणेश जी—सभी ने गुरु से ही उपदेश लिया है।",
+                "pb": "ਹੋਰ ਸ਼ੁਭ ਕਰਮਾਂ ਨਾਲ ਭਾਵੇਂ ਚੰਗੀ ਦੇਹ ਮਿਲ ਜਾਵੇ, ਪਰ ਸਤਗੁਰੂ ਤੋਂ ਬਿਨਾਂ ਮੁਕਤੀ ਨਹੀਂ ਮਿਲਦੀ; ਗੌਰੀ, ਸ਼ੰਕਰ ਅਤੇ ਗਣੇਸ਼ ਜੀ—ਸਭ ਨੇ ਗੁਰੂ ਤੋਂ ਹੀ ਉਪਦੇਸ਼ ਲਿਆ ਹੈ।",
+                "en": "Even if virtuous deeds grant a noble birth, liberation is impossible without the Satguru; even Gauri, Shankar, and Ganesha received spiritual instruction from a Guru."
+              }
+            },
+                        {
+              "hi": ["शिव विरचि गुरू सेवा कीन्हा । नारद दीक्षा ध्रुव को दीन्हा ॥", "सतगुरू मिले परम सुखदाई । जन्म जन्म का दुःख नसाई ॥"],
+              "pb": ["ਸ਼ਿਵ ਵਿਰਚਿ ਗੁਰੂ ਸੇਵਾ ਕੀਨ੍ਹਾ । ਨਾਰਦ ਦੀਕ੍ਸ਼ਾ ਧ੍ਰੁਵ ਕੋ ਦੀਨ੍ਹਾ ॥", "ਸਤਗੁਰੂ ਮਿਲੇ ਪਰਮ ਸੁਖਦਾਈ । ਜਨਮ ਜਨਮ ਕਾ ਦੁੱਖ ਨਸਾਈ ॥"],
+              "en": ["Shiv virachi Guru sevaa keenhaa | Naarad deekshaa Dhruv ko deenhaa ||", "Satguru mile param sukhadaaee | Janam janam kaa dukh nasaaee ||"],
+              "bhavarth": {
+                "hi": "शिव और ब्रह्मा ने भी गुरु-सेवा की तथा नारद जी ने ध्रुव को गुरु-दीक्षा प्रदान की; परम सुखदायी सतगुरु के मिलने पर जन्म-जन्मांतर के सारे दुख नष्ट हो जाते हैं।",
+                "pb": "ਸ਼ਿਵ ਅਤੇ ਬ੍ਰਹਮਾ ਨੇ ਵੀ ਗੁਰੂ-ਸੇਵਾ ਕੀਤੀ ਅਤੇ ਨਾਰਦ ਜੀ ਨੇ ਧ੍ਰੁਵ ਨੂੰ ਗੁਰੂ-ਦੀਖਿਆ ਦਿੱਤੀ; ਪਰਮ ਸੁੱਖਦਾਈ ਸਤਗੁਰੂ ਦੇ ਮਿਲਣ ਨਾਲ ਜਨਮ-ਜਨਮ ਦੇ ਦੁੱਖ ਨਾਸ਼ ਹੋ ਜਾਂਦੇ ਹਨ।",
+                "en": "Shiva and Brahma too practiced Guru-service, and Narada initiated Dhruv; meeting the supremely blissful Satguru destroys the sorrows of countless births."
+              }
+            },
+            {
+              "hi": ["जब गुरू किया अटल अविनासी। सुर नर मुनि सब सेव करासी ॥", "भवजल नदिया अगम अपारा । गुरू बिन कैसे उतरै पारा ॥"],
+              "pb": ["ਜਬ ਗੁਰੂ ਕਿਯਾ ਅਟਲ ਅਵਿਨਾਸੀ। ਸੁਰ ਨਰ ਮੁਨਿ ਸਬ ਸੇਵ ਕਰਾਸੀ ॥", "ਭਵਜਲ ਨਦਿਯਾ ਅਗਮ ਅਪਾਰਾ । ਗੁਰੂ ਬਿਨ ਕੈਸੇ ਉਤਰੈ ਪਾਰਾ ॥"],
+              "en": ["Jab Guru kiyaa atal avinaasee | Sur nar muni sab sev karaasee ||", "Bhavajal nadiyaa agam apaaraa | Guru bin kaise utarai paaraa ||"],
+              "bhavarth": {
+                "hi": "जब जीव अटल अविनाशी सतगुरु की शरण ग्रहण कर लेता है तो देवता, मनुष्य और मुनि भी उसका सम्मान करते हैं; यह भवसागर रूपी नदी अत्यंत अगम और अपार है, गुरु के बिना इससे पार कैसे उतरा जा सकता है?",
+                "pb": "ਜਦੋਂ ਜੀਵ ਅਟੱਲ ਅਵਿਨਾਸ਼ੀ ਸਤਗੁਰੂ ਨੂੰ ਧਾਰਨ ਕਰ ਲੈਂਦਾ ਹੈ ਤਾਂ ਦੇਵਤੇ, ਮਨੁੱਖ ਤੇ ਮੁਨੀ ਵੀ ਸੇਵਾ ਕਰਦੇ ਹਨ; ਇਹ ਭਵਸਾਗਰ ਨਦੀ ਅਗਮ ਤੇ ਅਪਾਰ ਹੈ, ਗੁਰੂ ਤੋਂ ਬਿਨਾਂ ਪਾਰ ਕਿਵੇਂ ਉਤਰਿਆ ਜਾਵੇ?",
+                "en": "When one embraces the eternal, imperishable Satguru, gods, humans, and sages alike honor them; this ocean of existence is vast and impassable—how can one cross without the Guru?"
+              }
+            },
+            {
+              "hi": ["गुरू बिन कैसे आतम जानै । सुख सागर कैसे पहिचानै ।।", "भक्ति पदारथ कैसे पावै । गुरू बिन कौन जो राह बतावै ॥"],
+              "pb": ["ਗੁਰੂ ਬਿਨ ਕੈਸੇ ਆਤਮ ਜਾਨੈ । ਸੁਖ ਸਾਗਰ ਕੈਸੇ ਪਹਿਚਾਨੈ ।।", "ਭਕ੍ਤਿ ਪਦਾਰਥ ਕੈਸੇ ਪਾਵੈ । ਗੁਰੂ ਬਿਨ ਕੌਨ ਜੋ ਰਾਹ ਬਤਾਵੈ ॥"],
+              "en": ["Guru bin kaise aatam jaanai | Sukh saagar kaise pahichaanai ||", "Bhakti padaarath kaise paavai | Guru bin kaun jo raah bataavai ||"],
+              "bhavarth": {
+                "hi": "गुरु के बिना जीव अपने आत्म-स्वरूप को कैसे जाने और परम सुख के सागर परमात्मा को कैसे पहचाने? अमूल्य भक्ति पदार्थ कैसे प्राप्त हो, क्योंकि गुरु के बिना सच्चा मार्ग बताने वाला कौन है?",
+                "pb": "ਗੁਰੂ ਤੋਂ ਬਿਨਾਂ ਜੀਵ ਆਪਣੇ ਆਤਮ-ਸਰੂਪ ਨੂੰ ਕਿਵੇਂ ਜਾਣੇ ਅਤੇ ਸੁੱਖ-ਸਾਗਰ ਪ੍ਰਭੂ ਨੂੰ ਕਿਵੇਂ ਪਛਾਣੇ? ਭਗਤੀ ਪਦਾਰਥ ਕਿਵੇਂ ਮਿਲੇ, ਕਿਉਂਕਿ ਗੁਰੂ ਤੋਂ ਬਿਨਾਂ ਸੱਚਾ ਰਾਹ ਦੱਸਣ ਵਾਲਾ ਕੌਣ ਹੈ?",
+                "en": "Without the Guru, how can one know the true Self or recognize the Ocean of Bliss? How can one attain devotion when none other than the Guru reveals the true path?"
+              }
+            },
+            {
+              "hi": ["गुरू मुख नामदेव रैदासा । गुरु महिमा उन्हूं परकाशा ।।", "तैंतीस कोटि देव त्रिपुरारी । गुरू बिन भूले सकल अचारी ॥"],
+              "pb": ["ਗੁਰੂ ਮੁਖ ਨਾਮਦੇਵ ਰੈਦਾਸਾ । ਗੁਰੂ ਮਹਿਮਾ ਉਨ੍ਹੂੰ ਪਰਕਾਸ਼ਾ ।।", "ਤੈਂਤੀਸ ਕੋਟਿ ਦੇਵ ਤ੍ਰਿਪੁਰਾਰੀ । ਗੁਰੂ ਬਿਨ ਭੂਲੇ ਸਕਲ ਅਚਾਰੀ ॥"],
+              "en": ["Guru mukh Naamdev Raidaasaa | Guru mahimaa unhoon parkaashaa ||", "Taintees koti dev tripuraaree | Guru bin bhoole sakal achaaree ||"],
+              "bhavarth": {
+                "hi": "संत नामदेव और संत रैदास जी भी गुरुमुख होकर ही परम पद को प्राप्त हुए और उन्होंने गुरु की महिमा को प्रकाशित किया; तैंतीस करोड़ देवता, त्रिपुरारी और समस्त आचारवान भी गुरु के बिना भटके रहते हैं।",
+                "pb": "ਸੰਤ ਨਾਮਦੇਵ ਅਤੇ ਸੰਤ ਰੈਦਾਸ ਜੀ ਵੀ ਗੁਰੂਮੁਖ ਹੋ ਕੇ ਹੀ ਪਰਮ ਪਦ ਨੂੰ ਪਹੁੰਚੇ ਅਤੇ ਗੁਰੂ ਦੀ ਮਹਿਮਾ ਪ੍ਰਗਟ ਕੀਤੀ; ਤੈਂਤੀ ਕਰੋੜ ਦੇਵਤੇ ਤੇ ਸਾਰੇ ਆਚਾਰੀ ਵੀ ਗੁਰੂ ਤੋਂ ਬਿਨਾਂ ਭੁੱਲੇ ਰਹਿੰਦੇ ਹਨ।",
+                "en": "Saints Naamdev and Raidas became Guru-oriented and illuminated the Guru's glory; without the Guru, even thirty-three crore deities and learned ritualists remain astray."
+              }
+            },
+            {
+              "hi": ["गुरू बिन भरमें लख चौरासी । जन्म अनेक नरक के वासी ॥", "गुरू बिनु पशु जन्म सो पावै । फिर फिर गर्भवास महं आवै ॥"],
+              "pb": ["ਗੁਰੂ ਬਿਨ ਭਰਮੇਂ ਲਖ ਚੌਰਾਸੀ । ਜਨਮ ਅਨੇਕ ਨਰਕ ਕੇ ਵਾਸੀ ॥", "ਗੁਰੂ ਬਿਨੁ ਪਸ਼ੁ ਜਨਮ ਸੋ ਪਾਵੈ । ਫਿਰ ਫਿਰ ਗਰਭਵਾਸ ਮਹੰ ਆਵੈ ॥"],
+              "en": ["Guru bin bharmen lakh chauraasee | Janam anek narak ke vaasee ||", "Guru binu pashu janam so paavai | Phir phir garbhavaas mahan aavai ||"],
+              "bhavarth": {
+                "hi": "गुरु के बिना जीव चौरासी लाख योनियों में भटकता है और अनेक जन्मों तक नरक-तुल्य कष्ट भोगता है; गुरु के बिना पशु योनि पाकर बार-बार गर्भवास के दुख में आता है।",
+                "pb": "ਗੁਰੂ ਤੋਂ ਬਿਨਾਂ ਜੀਵ ਚੌਰਾਸੀ ਲੱਖ ਜੂਨਾਂ ਵਿੱਚ ਭਟਕਦਾ ਹੈ ਅਤੇ ਅਨੇਕ ਜਨਮਾਂ ਤੱਕ ਨਰਕ ਦੇ ਦੁੱਖ ਭੋਗਦਾ ਹੈ; ਗੁਰੂ ਤੋਂ ਬਿਨਾਂ ਪਸ਼ੂ ਜੂਨ ਪਾ ਕੇ ਮੁੜ-ਮੁੜ ਗਰਭਵਾਸ ਵਿੱਚ ਆਉਂਦਾ ਹੈ।",
+                "en": "Without the Guru, the soul wanders through eighty-four lakh species and endures repeated misery; bereft of a Guru, it takes animal births and enters the womb again and again."
+              }
+            },
+            {
+              "hi": ["गुरू विमुख सोई दुख पावै । जन्म जन्म सोई डहकावै ।।", "गुरू सेवे सो चतुर सुजाना। गुरू पट तर कोई और न आना ॥"],
+              "pb": ["ਗੁਰੂ ਵਿਮੁਖ ਸੋਈ ਦੁਖ ਪਾਵੈ । ਜਨਮ ਜਨਮ ਸੋਈ ਡਹਕਾਵੈ ।।", "ਗੁਰੂ ਸੇਵੇ ਸੋ ਚਤੁਰ ਸੁਜਾਨਾ। ਗੁਰੂ ਪਟ ਤਰ ਕੋਈ ਔਰ ਨ ਆਨਾ ॥"],
+              "en": ["Guru vimukh soee dukh paavai | Janam janam soee dahakaavai ||", "Guru seve so chatur sujaanaa | Guru pat tar koee aur na aanaa ||"],
+              "bhavarth": {
+                "hi": "जो गुरु से विमुख रहता है वही दुख पाता है और जन्म-जन्म में ठगा जाता है; जो गुरु की सेवा करता है वही वास्तव में चतुर और ज्ञानी है, क्योंकि गुरु के समान दूसरा कोई नहीं है।",
+                "pb": "ਜੋ ਗੁਰੂ ਤੋਂ ਵਿਮੁਖ ਰਹਿੰਦਾ ਹੈ ਉਹੀ ਦੁੱਖ ਪਾਉਂਦਾ ਹੈ ਅਤੇ ਜਨਮ-ਜਨਮ ਵਿੱਚ ਭਟਕਦਾ ਹੈ; ਜੋ ਗੁਰੂ ਦੀ ਸੇਵਾ ਕਰਦਾ ਹੈ ਉਹੀ ਅਸਲ ਸਿਆਣਾ ਹੈ, ਕਿਉਂਕਿ ਗੁਰੂ ਦੇ ਬਰਾਬਰ ਹੋਰ ਕੋਈ ਨਹੀਂ।",
+                "en": "One who turns away from the Guru suffers and is deluded birth after birth; truly wise is the one who serves the Guru, for none can compare to the Guru."
+              }
+            },
+            {
+              "hi": ["गुरू की सेवा मुक्ति निज पावै । बहुरि न हंसा भवजल आवै ॥", "भवजल छूटन यहि उपाई। गुरू की सेवा करो सब भाई ॥"],
+              "pb": ["ਗੁਰੂ ਕੀ ਸੇਵਾ ਮੁਕਤਿ ਨਿਜ ਪਾਵੈ । ਬਹੁਰਿ ਨ ਹੰਸਾ ਭਵਜਲ ਆਵੈ ॥", "ਭਵਜਲ ਛੂਟਨ ਯਹਿ ਉਪਾਈ। ਗੁਰੂ ਕੀ ਸੇਵਾ ਕਰੋ ਸਬ ਭਾਈ ॥"],
+              "en": ["Guru kee sevaa mukti nij paavai | Bahuri na hansaa bhavajal aavai ||", "Bhavajal chhootan yahi upaaee | Guru kee sevaa karo sab bhaaee ||"],
+              "bhavarth": {
+                "hi": "गुरु की सेवा करने से जीव अपने निज स्वरूप की मुक्ति प्राप्त करता है और फिर हंस-आत्मा इस भवसागर में लौटकर नहीं आती; भवसागर से छूटने का यही एकमात्र उपाय है—हे सब भाइयों, गुरु की सेवा करो।",
+                "pb": "ਗੁਰੂ ਦੀ ਸੇਵਾ ਨਾਲ ਜੀਵ ਆਪਣੀ ਨਿਜ ਮੁਕਤੀ ਪ੍ਰਾਪਤ ਕਰਦਾ ਹੈ ਅਤੇ ਹੰਸ-ਆਤਮਾ ਮੁੜ ਭਵਸਾਗਰ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦੀ; ਭਵਸਾਗਰ ਤੋਂ ਛੁੱਟਣ ਦਾ ਇਹੀ ਉਪਾਅ ਹੈ—ਹੇ ਸਭ ਭਾਈਓ, ਗੁਰੂ ਦੀ ਸੇਵਾ ਕਰੋ।",
+                "en": "Through service to the Guru, the soul attains true liberation and never returns to the ocean of worldly birth; this is the sole means of release—O brothers, serve the Guru."
+              }
+            },
+            {
+              "hi": ["साखी: सतगुरू दीनदयाल है, देई मुक्ति का धाम ।", "मनसा वाचा कर्मणा, सुमिरो सतगुरू नाम ।।"],
+              "pb": ["ਸਾਖੀ: ਸਤਗੁਰੂ ਦੀਨਦਯਾਲ ਹੈ, ਦੇਈ ਮੁਕਤਿ ਕਾ ਧਾਮ ।", "ਮਨਸਾ ਵਾਚਾ ਕਰ੍ਮਣਾ, ਸੁਮਿਰੋ ਸਤਗੁਰੂ ਨਾਮ ।।"],
+              "en": ["Sakhi: Satguru deenadayaal hai, deee mukti kaa dhaam |", "Manasaa vaachaa karmanaa, sumiro Satguru naam ||"],
+              "bhavarth": {
+                "hi": "सतगुरु दीनों पर दया करने वाले हैं और जीव को मुक्ति का परम धाम प्रदान करते हैं; इसलिए मन, वचन और कर्म से निरंतर सतगुरु के सत्यनाम का सुमिरन करो।",
+                "pb": "ਸਤਗੁਰੂ ਦੀਨਾਂ ਉੱਤੇ ਦਇਆ ਕਰਨ ਵਾਲੇ ਹਨ ਅਤੇ ਜੀਵ ਨੂੰ ਮੁਕਤੀ ਦਾ ਧਾਮ ਬਖ਼ਸ਼ਦੇ ਹਨ; ਇਸ ਲਈ ਮਨ, ਵਚਨ ਅਤੇ ਕਰਮ ਨਾਲ ਸਦਾ ਸਤਗੁਰੂ ਦੇ ਸਤਯਨਾਮ ਦਾ ਸਿਮਰਨ ਕਰੋ।",
+                "en": "The Satguru is infinitely compassionate and bestows the abode of liberation; therefore, remember the Satguru's true Name in thought, word, and deed."
+              }
+            },
+            {
+              "hi": ["सत्य शब्द के पटतरे, देवे को कुछ नांहि ।", "कहा ले गुरू संतोषिये, हौंस रही मन मांहि ।।"],
+              "pb": ["ਸਤ੍ਯ ਸ਼ਬਦ ਕੇ ਪਟਤਰੇ, ਦੇਵੇ ਕੋ ਕੁਛ ਨਾਂਹਿ ।", "ਕਹਾ ਲੇ ਗੁਰੂ ਸੰਤੋਸ਼ਿਯੇ, ਹੌਂਸ ਰਹੀ ਮਨ ਮਾਂਹਿ ।।"],
+              "en": ["Satya shabad ke patatare, deve ko kuchh naanhi |", "Kahaa le Guru santoshiye, hauns rahee man maanhi ||"],
+              "bhavarth": {
+                "hi": "सतगुरु द्वारा दिए गए सत्य शब्द के समतुल्य भेंट देने योग्य संसार में कुछ भी नहीं है; क्या अर्पित करके गुरु को संतुष्ट किया जाए—यह अभिलाषा सदैव मन में बनी रहती है।",
+                "pb": "ਸਤਗੁਰੂ ਵੱਲੋਂ ਬਖ਼ਸ਼ੇ ਸੱਚੇ ਸ਼ਬਦ ਦੇ ਬਰਾਬਰ ਭੇਟ ਕਰਨ ਯੋਗ ਸੰਸਾਰ ਵਿੱਚ ਕੁਝ ਵੀ ਨਹੀਂ ਹੈ; ਕੀ ਅਰਪਣ ਕਰਕੇ ਗੁਰੂ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰੀਏ, ਇਹ ਤਾਂਘ ਸਦਾ ਮਨ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ।",
+                "en": "In exchange for the True Word bestowed by the Satguru, there is nothing in the world worthy to offer; with what gift can one ever repay the Guru—this longing remains ever in the heart."
+              }
+            },
+            {
+              "hi": ["अति ऊंचा गहिरा घना, बुद्धिवन्त बहुधीर ।", "सो धोखा बिचले नहीं, सतगुरू मिले कबीर ।।"],
+              "pb": ["ਅਤਿ ਊਂਚਾ ਗਹਿਰਾ ਘਨਾ, ਬੁੱਧਿਵੰਤ ਬਹੁਧੀਰ ।", "ਸੋ ਧੋਖਾ ਬਿਚਲੇ ਨਹੀਂ, ਸਤਗੁਰੂ ਮਿਲੇ ਕਬੀਰ ।।"],
+              "en": ["Ati oonchaa gahiraa ghanaa, buddhivant bahudheer |", "So dhokhaa bichale naheen, Satguru mile Kabir ||"],
+              "bhavarth": {
+                "hi": "जिन्हें अत्यंत उच्च, गंभीर, परम बुद्धिमान और महाधैर्यवान सतगुरु कबीर साहेब प्राप्त हो जाते हैं, वे साधक किसी भी मायावी धोखे या भ्रम से कभी विचलित नहीं होते।",
+"pb": "ਜਿਨ੍ਹਾਂ ਨੂੰ ਅਤਿ ਉੱਚੇ, ਗੰਭੀਰ, ਪਰਮ ਬੁੱਧੀਮਾਨ ਅਤੇ ਮਹਾਂ-ਧੀਰਜਵਾਨ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਮਿਲ ਜਾਂਦੇ ਹਨ, ਉਹ ਸਾਧਕ ਕਿਸੇ ਵੀ ਭਰਮ ਜਾਂ ਧੋਖੇ ਨਾਲ ਕਦੇ ਨਹੀਂ ਡੋਲਦੇ।",
+"en": "Those who attain the supremely exalted, profound, all-wise, and steadfast Satguru Kabir Saheb are never shaken or misled by any worldly illusion."
+}
+}
+]
             }
           ]
         }
