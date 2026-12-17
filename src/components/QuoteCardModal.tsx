@@ -23,6 +23,7 @@ import {
   GeneratedCardResult 
 } from '../services/quoteCardGenerator';
 import { satyanaamAudio } from '../services/audioDhun';
+import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
 import { formatCoupletString, formatCoupletIntoTwoLines, ensureSatguruKabirSaheb } from '../utils/textSanitizer';
 import { SACRED_SHARE_TEMPLATE } from '../services/shareTemplate';
 
@@ -582,13 +583,8 @@ export const QuoteCardModal: React.FC<QuoteCardModalProps> = ({
                   }}
                 >
                   {/* Header preview */}
-                  <div className="space-y-0.5">
-                    <span
-                      style={{ color: currentTheme.secondary }}
-                      className="text-xs sm:text-sm font-bold tracking-widest font-serif block"
-                    >
-                      {SACRED_BRANDING.header[cardLanguage]}
-                    </span>
+                  <div className="space-y-0.5 flex flex-col items-center">
+                    <SatyanaamBanner language={cardLanguage} size="sm" color={currentTheme.secondary} />
                     <span
                       style={{ color: currentTheme.accent }}
                       className="text-[11px] font-bold font-serif block opacity-90"
@@ -662,9 +658,9 @@ export const QuoteCardModal: React.FC<QuoteCardModalProps> = ({
                     <p style={{ color: currentTheme.accent }} className="font-sans font-bold">
                       {SACRED_SHARE_TEMPLATE.footer[cardLanguage].split('\n')[0]}
                     </p>
-                    <p style={{ color: currentTheme.secondary }} className="font-bold">
-                      {SACRED_SHARE_TEMPLATE.footer[cardLanguage].split('\n')[1]}
-                    </p>
+                    <div className="flex justify-center pt-0.5">
+                      <SahebBandagiFooter language={cardLanguage} size="sm" color={currentTheme.secondary} />
+                    </div>
                   </div>
                 </div>
               )}

@@ -1,6 +1,7 @@
 import { Sakhi, Language } from '../types';
 import { buildThemeOneLineBlessing } from './swadhyayElevenSteps';
 import { formatCoupletIntoTwoLines } from '../utils/textSanitizer';
+import { drawSatyanaamBannerOnCanvas, drawSahebBandagiFooterOnCanvas } from '../utils/sacredCanvasEmblems';
 
 export type CertificateAspectRatio = '9:16' | '16:9';
 
@@ -1006,9 +1007,12 @@ export async function generateCertificateCanvas(
     ctx.textBaseline = 'top';
 
     // Top Center Sacred Invocation BEFORE emblem
-    ctx.fillStyle = '#B45309';
-    ctx.font = `bold 29px ${serifFont}`;
-    ctx.fillText(CERTIFICATE_TEXTS.satyanaam[language], width / 2, 62);
+    drawSatyanaamBannerOnCanvas(ctx, width / 2, 70, {
+      language,
+      color: '#B45309',
+      fontSize: 27,
+      showFiligree: true,
+    });
 
     const medallionRadius = 42;
     drawSwaroopMedallion(ctx, width / 2, 146, medallionRadius, swaroopImg, serifFont, language);
@@ -1172,17 +1176,12 @@ export async function generateCertificateCanvas(
     ctx.font = `600 24px ${sansFont}`;
     ctx.fillText(dateLabel, 120, footerCenterY, maxSideW16);
 
-    const closingText16 = CERTIFICATE_TEXTS.closingSalutation[language];
-    let closingSize16 = 26;
-    ctx.font = `bold ${closingSize16}px ${serifFont}`;
-    while (ctx.measureText(closingText16).width > maxSideW16 && closingSize16 > 16) {
-      closingSize16 -= 1;
-      ctx.font = `bold ${closingSize16}px ${serifFont}`;
-    }
-    ctx.textAlign = 'right';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#6B1D1D';
-    ctx.fillText(closingText16, width - 120, footerCenterY, maxSideW16);
+    drawSahebBandagiFooterOnCanvas(ctx, width - 120 - maxSideW16 / 2, footerCenterY, {
+      language,
+      color: '#6B1D1D',
+      fontSize: 22,
+      showLotusHands: true,
+    });
   } else {
     // =========================================================================
     // 9:16 PORTRAIT ROYAL LAYOUT (1080 x 1920) — VERTICALLY BALANCED, NO OVERLAP
@@ -1191,9 +1190,12 @@ export async function generateCertificateCanvas(
     ctx.textBaseline = 'top';
 
     // Top Center Sacred Invocation BEFORE emblem
-    ctx.fillStyle = '#B45309';
-    ctx.font = `bold 36px ${serifFont}`;
-    ctx.fillText(CERTIFICATE_TEXTS.satyanaam[language], width / 2, 78);
+    drawSatyanaamBannerOnCanvas(ctx, width / 2, 84, {
+      language,
+      color: '#B45309',
+      fontSize: 32,
+      showFiligree: true,
+    });
 
     const medallionRadius = 68;
     drawSwaroopMedallion(ctx, width / 2, 198, medallionRadius, swaroopImg, serifFont, language);
@@ -1425,18 +1427,13 @@ export async function generateCertificateCanvas(
       ctx.fillText(dateParts.slice(1).join(' '), 92, footerRowY + 13, maxSideColW);
     }
 
-    // Right Closing Salutation — Auto-fit font size so it NEVER overlaps the center stamp
-    const closingText9 = CERTIFICATE_TEXTS.closingSalutation[language];
-    let closingSize9 = 21;
-    ctx.font = `bold ${closingSize9}px ${serifFont}`;
-    while (ctx.measureText(closingText9).width > maxSideColW && closingSize9 > 15) {
-      closingSize9 -= 1;
-      ctx.font = `bold ${closingSize9}px ${serifFont}`;
-    }
-    ctx.textAlign = 'right';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#6B1D1D';
-    ctx.fillText(closingText9, width - 92, footerRowY, maxSideColW);
+    // Right Closing Salutation with Royal Lotus Hands
+    drawSahebBandagiFooterOnCanvas(ctx, width - 92 - maxSideColW / 2, footerRowY, {
+      language,
+      color: '#6B1D1D',
+      fontSize: 19,
+      showLotusHands: true,
+    });
   }
 
   const dataUrl = canvas.toDataURL('image/png');

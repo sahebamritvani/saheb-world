@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { Language, SACRED_BRANDING } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
+import { BandagiLotusHandsIcon, SatyanaamBanner } from './SacredIcons';
 import { SHLOKA_DHYANAM_TEXT, Slot14FocusSection } from '../data/satyanaamDohas';
 import {
   BANDICHHOD_VANDANA_ID,
@@ -238,13 +239,13 @@ export const SacredMaryadaModal: React.FC<SacredMaryadaModalProps> = ({
             className="px-4 py-3.5 sm:px-5 sm:py-4 border-b flex items-start justify-between gap-3 shrink-0"
           >
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-600 to-amber-500 text-white flex items-center justify-center text-2xl shadow-md shrink-0">
-                🙏
+              <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-600 to-amber-500 text-white flex items-center justify-center shadow-md shrink-0">
+                <BandagiLotusHandsIcon size={26} />
               </div>
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-800 dark:text-amber-400 block">
-                  {SACRED_BRANDING.header[language]}
-                </span>
+                <div className="pb-0.5">
+                  <SatyanaamBanner language={language} size="sm" />
+                </div>
                 <h3
                   style={{ color: theme.sacredMaroon }}
                   className="text-base sm:text-lg font-black font-serif tracking-wide"

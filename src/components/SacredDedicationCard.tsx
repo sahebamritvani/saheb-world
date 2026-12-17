@@ -3,6 +3,7 @@ import { Palette } from 'lucide-react';
 import { Language } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
 import { sacredHaptics } from '../services/haptics';
+import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
 
 interface SacredDedicationCardProps {
   language: Language;
@@ -25,7 +26,7 @@ const DEDICATION_COPY: Record<
   }
 > = {
   hi: {
-    topSalutation: '🌹 ।। सत्यनाम ।। 🌹',
+    topSalutation: '॥ सत्यनाम ॥',
     sectionTitle: 'पावन समर्पण एवं वसुधैव कुटुम्बकम्',
     sakhiLine1: 'ना हम किया ना कर सके, ना करने योग सरीर।',
     sakhiLine2: 'जो कुछ किया साहेब किया, कहत कबीर कबीर॥',
@@ -34,11 +35,11 @@ const DEDICATION_COPY: Record<
     familyHeading: 'वसुधैव कुटुम्बकम् — समूचा विश्व एक परिवार है',
     familyMessage:
       "यह पावन डिजिटल प्रयास किसी एक व्यक्ति की नहीं, अपितु सतगुरु कबीर साहेब की असीम दया, परिवारजनों के स्नेह, संतों के आशीर्वाद और समस्त मानव परिवार ('वसुधैव कुटुम्बकम्') के साझा प्रेम का फल है। हमारा एकमात्र संकल्प है कि सतगुरु की निर्मल वाणी बिना किसी भेदभाव के प्रत्येक हृदय तक निःशुल्क और सहज रूप में पहुँचे।",
-    closingSalutation: '।। साहेब बंदगी साहेब ।। 🙏',
+    closingSalutation: '।। साहेब बंदगी साहेब ।।',
     cardMakerCta: 'इस पावन साखी का कार्ड / वॉलपेपर बनाएं',
   },
   pb: {
-    topSalutation: '🌹 ।। ਸਤਯਨਾਮ ।। 🌹',
+    topSalutation: '॥ ਸਤਯਨਾਮ ॥',
     sectionTitle: 'ਪਾਵਨ ਸਮਰਪਣ ਤੇ ਵਸੁਧੈਵ ਕੁਟੁੰਬਕਮ',
     sakhiLine1: 'ਨਾ ਹਮ ਕੀਆ ਨਾ ਕਰ ਸਕੇ, ਨਾ ਕਰਨੇ ਯੋਗ ਸਰੀਰ।',
     sakhiLine2: 'ਜੋ ਕੁਛ ਕੀਆ ਸਾਹੇਬ ਕੀਆ, ਕਹਤ ਕਬੀਰ ਕਬੀਰ॥',
@@ -47,11 +48,11 @@ const DEDICATION_COPY: Record<
     familyHeading: 'ਵਸੁਧੈਵ ਕੁਟੁੰਬਕਮ — ਸਮੁੱਚਾ ਸੰਸਾਰ ਇੱਕ ਪਰਿਵਾਰ ਹੈ',
     familyMessage:
       "ਇਹ ਪਾਵਨ ਡਿਜੀਟਲ ਉਪਰਾਲਾ ਕਿਸੇ ਇੱਕ ਵਿਅਕਤੀ ਦੀ ਨਹੀਂ, ਸਗੋਂ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਅਸੀਮ ਦਇਆ, ਪਰਿਵਾਰਕ ਸਨੇਹ, ਸੰਤਾਂ ਦੇ ਆਸ਼ੀਰਵਾਦ ਅਤੇ ਸਮੁੱਚੇ ਮਨੁੱਖੀ ਪਰਿਵਾਰ ('ਵਸੁਧੈਵ ਕੁਟੁੰਬਕਮ') ਦੇ ਸਾਂਝੇ ਪ੍ਰੇਮ ਦਾ ਫ਼ਲ ਹੈ। ਸਾਡਾ ਇੱਕੋ-ਇੱਕ ਸੰਕਲਪ ਹੈ ਕਿ ਸਤਿਗੁਰੂ ਦੀ ਨਿਰਮਲ ਬਾਣੀ ਬਿਨਾਂ ਕਿਸੇ ਭੇਦਭਾਵ ਦੇ ਹਰ ਹਿਰਦੇ ਤੱਕ ਨਿਸ਼ੁਲਕ ਅਤੇ ਸਹਿਜ ਰੂਪ ਵਿੱਚ ਪਹੁੰਚੇ।",
-    closingSalutation: '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏',
+    closingSalutation: '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।',
     cardMakerCta: 'ਇਸ ਪਾਵਨ ਸਾਖੀ ਦਾ ਕਾਰਡ / ਵਾਲਪੇਪਰ ਬਣਾਓ',
   },
   en: {
-    topSalutation: '🌹 || Satyanam || 🌹',
+    topSalutation: '|| Satyanaam ||',
     sectionTitle: 'Sacred Dedication & Vasudhaiva Kutumbakam',
     sakhiLine1: 'Naa ham kiyaa naa kar sake, naa karne yog sareer |',
     sakhiLine2: 'Jo kuchh kiyaa Saheb kiyaa, kahat Kabir Kabir ||',
@@ -60,7 +61,7 @@ const DEDICATION_COPY: Record<
     familyHeading: 'Vasudhaiva Kutumbakam — The Whole World Is One Family',
     familyMessage:
       "This humble digital endeavor is not the work of a single individual, but the fruit of Satguru Kabir Saheb's boundless mercy, the affection of family, the blessings of saints, and the shared love of the entire human family ('Vasudhaiva Kutumbakam'). Our sole resolve is that the pure, luminous wisdom of Satguru reaches every heart freely, serenely, and without any discrimination.",
-    closingSalutation: '|| Saheb Bandagi Saheb || 🙏',
+    closingSalutation: '|| Saheb Bandagi Saheb ||',
     cardMakerCta: 'Create Greeting Card / Wallpaper of This Sakhi',
   },
 };
@@ -129,13 +130,8 @@ export const SacredDedicationCard: React.FC<SacredDedicationCardProps> = ({
         />
 
         {/* Top Sacred Invocation & Section Title */}
-        <div className="space-y-1.5">
-          <p
-            style={{ color: maroonText }}
-            className="text-sm sm:text-base font-serif font-black tracking-wide"
-          >
-            {copy.topSalutation}
-          </p>
+        <div className="space-y-1.5 flex flex-col items-center">
+          <SatyanaamBanner language={language} size="md" color={maroonText} />
           <h3
             style={{ color: goldAccent }}
             className={`font-serif font-bold tracking-normal text-balance ${
@@ -197,14 +193,9 @@ export const SacredDedicationCard: React.FC<SacredDedicationCardProps> = ({
         {/* Closing Salutation & Optional Card Maker Action */}
         <div
           style={{ borderColor: innerBorder }}
-          className="pt-3 border-t max-w-xl mx-auto flex flex-col items-center gap-3"
+          className="pt-3 border-t max-w-xl mx-auto flex flex-col items-center gap-3 w-full"
         >
-          <p
-            style={{ color: maroonText }}
-            className="text-sm sm:text-base font-serif font-black tracking-wide"
-          >
-            {copy.closingSalutation}
-          </p>
+          <SahebBandagiFooter language={language} size="md" color={maroonText} />
 
           {!isModal && onOpenCardMaker && (
             <button

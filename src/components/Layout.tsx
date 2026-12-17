@@ -65,7 +65,8 @@ import {
   Database,
   UserCheck,
   Package,
-  LogOut
+  LogOut,
+  Pause
 } from 'lucide-react';
 import { OPEN_ADMIN_INJECTOR_EVENT } from '../services/adminSlotInjectorStore';
 import { isAdminAuthenticated } from '../services/adminAuth';
@@ -81,6 +82,10 @@ import { SeekerProfileModal } from './SeekerProfileModal';
 import { ShareAppModal } from './ShareAppModal';
 import { SahebAssistantModal } from './SahebAssistantModal';
 import { GlobalMode7Controller } from './GlobalMode7Controller';
+import { satyanaamAudio, DHUN_STATE_EVENT } from '../services/audioDhun';
+import { satyanaamDhwaniEngine, DHWANI_STATE_EVENT } from '../services/satyanaamDhwaniEngine';
+import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
+import { resolveActiveScrollContainer } from '../hooks/useAutoScroll';
 
 import { sacredHaptics } from '../services/haptics';
 import { 
@@ -119,7 +124,16 @@ export const Layout: React.FC<LayoutProps> = ({
   onToggleDhun,
   children,
 }) => {
-  const { theme, isDarkMode, isSahajMode, setIsSahajMode, globalWallpaper } = useAppTheme();
+  const {
+    theme,
+    isDarkMode,
+    isSahajMode,
+    setIsSahajMode,
+    globalWallpaper,
+    zenModeActive,
+    autoScrollSpeed,
+    autoScrollActive,
+  } = useAppTheme();
   const t = translations[language] || translations.hi;
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(() => {
@@ -137,6 +151,97 @@ export const Layout: React.FC<LayoutProps> = ({
   const [showExitConfirmModal, setShowExitConfirmModal] = useState(false);
   const [showSessionClosedScreen, setShowSessionClosedScreen] = useState(false);
   const brandTapTimestampsRef = useRef<number[]>([]);
+
+  // Compute unified Zen Mode across internal and external triggers
+  const effectiveZenMode =
+    isExternalZenMode ||
+    (Boolean(zenModeActive) && (currentView === 'swadhyay' || currentView === 'nitnem-gutka'));
+
+  // Track active background Dhun / Dhwani state for Persistent Mini-Player
+  const [anyAudioPlaying, setAnyAudioPlaying] = useState<boolean>(
+    () => satyanaamAudio.getIsAnyPlaying() || satyanaamDhwaniEngine.getIsPlaying()
+  );
+  const [activeAudioTitle, setActiveAudioTitle] = useState<string>(() =>
+    satyanaamAudio.getCustomTrackTitle()
+  );
+
+  useEffect(() => {
+    const syncAudioState = () => {
+      setAnyAudioPlaying(satyanaamAudio.getIsAnyPlaying() || satyanaamDhwaniEngine.getIsPlaying());
+      setActiveAudioTitle(satyanaamAudio.getCustomTrackTitle());
+    };
+    window.addEventListener(DHUN_STATE_EVENT, syncAudioState);
+    window.addEventListener(DHWANI_STATE_EVENT, syncAudioState);
+    return () => {
+      window.removeEventListener(DHUN_STATE_EVENT, syncAudioState);
+      window.removeEventListener(DHWANI_STATE_EVENT, syncAudioState);
+    };
+  }, []);
+
+  // Continuous Smooth Auto-Glide & Touch Gestures
+  const [continuousScrollDir, setContinuousScrollDir] = useState<'up' | 'down' | null>(null);
+  const continuousRafRef = useRef<number | null>(null);
+  const longPressTimerRef = useRef<number | null>(null);
+  const isLongPressingRef = useRef<boolean>(false);
+
+  const stopContinuousScroll = () => {
+    if (continuousRafRef.current !== null) {
+      cancelAnimationFrame(continuousRafRef.current);
+      continuousRafRef.current = null;
+    }
+    setContinuousScrollDir(null);
+  };
+
+  useEffect(() => {
+    if (autoScrollActive) {
+      stopContinuousScroll();
+    }
+  }, [autoScrollActive]);
+
+  useEffect(() => {
+    const cancelScroll = () => {
+      if (continuousScrollDir !== null) {
+        stopContinuousScroll();
+      }
+    };
+    window.addEventListener('wheel', cancelScroll, { passive: true });
+    window.addEventListener('touchstart', cancelScroll, { passive: true });
+    window.addEventListener('keydown', cancelScroll, { passive: true });
+    return () => {
+      window.removeEventListener('wheel', cancelScroll);
+      window.removeEventListener('touchstart', cancelScroll);
+      window.removeEventListener('keydown', cancelScroll);
+      stopContinuousScroll();
+    };
+  }, [continuousScrollDir]);
+
+  const startContinuousGlide = (direction: 'up' | 'down') => {
+    sacredHaptics.lightTap();
+    if (continuousScrollDir === direction) {
+      stopContinuousScroll();
+      return;
+    }
+    stopContinuousScroll();
+    setContinuousScrollDir(direction);
+
+    const speedMultiplier = Math.max(0.6, Math.min(6.0, autoScrollSpeed || 1.0));
+    const baseSpeed = direction === 'down' ? 3.4 : -3.4;
+    const delta = baseSpeed * speedMultiplier;
+
+    const loop = () => {
+      const target = resolveActiveScrollContainer();
+      if (target) {
+        if (target === window) {
+          window.scrollBy(0, delta);
+          if (document.documentElement) document.documentElement.scrollTop += delta;
+        } else {
+          (target as HTMLElement).scrollTop += delta;
+        }
+      }
+      continuousRafRef.current = requestAnimationFrame(loop);
+    };
+    continuousRafRef.current = requestAnimationFrame(loop);
+  };
 
   useEffect(() => {
     const handleZenState = (e: Event) => {
@@ -1968,9 +2073,13 @@ export const Layout: React.FC<LayoutProps> = ({
               />
             </div>
           </div>
-          <span className="font-serif font-black text-xs sm:text-sm md:text-base tracking-wide whitespace-nowrap shrink-0">
-            {exactTop}
-          </span>
+          <div className="flex items-center justify-center min-w-0">
+            <SatyanaamBanner
+              language={language}
+              size="xs"
+              color={isDarkMode ? '#FDE68A' : '#6B1D1D'}
+            />
+          </div>
         </div>
       )}
 
@@ -1983,7 +2092,7 @@ export const Layout: React.FC<LayoutProps> = ({
 
       <div
         className={
-          isExternalZenMode
+          effectiveZenMode
             ? 'flex flex-col flex-1 w-full min-h-screen'
             : isFullscreen
             ? 'pt-[54px] pb-[24px] flex flex-col flex-1 w-full min-h-screen'
@@ -1991,7 +2100,7 @@ export const Layout: React.FC<LayoutProps> = ({
         }
       >
       {/* Fullscreen Compact Top Return Bar - Solid z-[70] bar above all inner sticky headers */}
-      {isFullscreen && !isExternalZenMode && (
+      {isFullscreen && !effectiveZenMode && (
         <div
           id="fullscreen-top-return-bar"
           style={{
@@ -2017,12 +2126,13 @@ export const Layout: React.FC<LayoutProps> = ({
             </div>
           </div>
 
-          <span
-            style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
-            className="text-[11px] sm:text-sm md:text-base font-black font-serif tracking-wide whitespace-nowrap text-center truncate min-w-0 flex-1 px-1"
-          >
-            {exactTop}
-          </span>
+          <div className="flex items-center justify-center min-w-0 flex-1 px-1 overflow-hidden">
+            <SatyanaamBanner
+              language={language}
+              size="xs"
+              color={isDarkMode ? '#FDE68A' : '#6B1D1D'}
+            />
+          </div>
 
           <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
             <button
@@ -2531,13 +2641,8 @@ export const Layout: React.FC<LayoutProps> = ({
               {/* Sidebar Header with Saheb World Branding */}
               <div className="p-4 border-b flex flex-col gap-2" style={{ borderColor: theme.cardBorder, backgroundColor: theme.stepActiveBg }}>
                 {/* Top Center Satyanaam in Sidebar */}
-                <div className="text-center w-full">
-                  <span 
-                    style={{ color: theme.sacredMaroon }}
-                    className="text-xs sm:text-sm font-black font-serif tracking-wide block drop-shadow-xs whitespace-nowrap truncate"
-                  >
-                    {exactTop}
-                  </span>
+                <div className="text-center w-full flex justify-center py-0.5">
+                  <SatyanaamBanner language={language} size="sm" color={theme.sacredMaroon} />
                 </div>
 
                 <div className="flex items-center justify-between">
@@ -3037,11 +3142,8 @@ export const Layout: React.FC<LayoutProps> = ({
                 }} 
                 className="p-4 border-t text-center space-y-2 shrink-0"
               >
-                <div 
-                  style={{ color: theme.sacredMaroon }}
-                  className="text-[0.6875rem] font-serif font-bold tracking-wider opacity-85"
-                >
-                  {exactBottom}
+                <div className="flex justify-center py-0.5">
+                  <SahebBandagiFooter language={language} size="sm" color={theme.sacredMaroon} />
                 </div>
                 <div className="flex flex-wrap items-center justify-center gap-3">
                   <button
@@ -3126,8 +3228,8 @@ export const Layout: React.FC<LayoutProps> = ({
 
 
 
-      {/* Natural Bottom Sacred Footer - Hidden in Full-Screen Reading Mode & Nitnem Gutka View */}
-      {!isFullscreen && currentView !== 'nitnem-gutka' && (
+      {/* Natural Bottom Sacred Footer - Hidden in Full-Screen Reading Mode (except Home) & Nitnem Gutka View */}
+      {(!isFullscreen || currentView === 'daily') && !effectiveZenMode && currentView !== 'nitnem-gutka' && (
         <footer
           id="sacred-foot-bar"
           style={{
@@ -3239,8 +3341,8 @@ export const Layout: React.FC<LayoutProps> = ({
       </footer>
       )}
 
-      {/* 🧭 Compact Floating Right-Side Scroll Up/Down Control (Matches Left-Side Saheb Sahayak Style) */}
-      {showScrollControls && !isExternalZenMode && (
+      {/* 🧭 Touch-Optimized Floating Right-Side Auto-Glide & Scroll Navigation (≥44px Hitboxes, Non-overlapping) */}
+      {showScrollControls && !effectiveZenMode && (
         <aside
           id="floating-quick-scroll-pill"
           aria-label="Scroll Navigation"
@@ -3249,48 +3351,190 @@ export const Layout: React.FC<LayoutProps> = ({
             borderColor: '#F59E0B',
             color: '#FFFBEB',
           }}
-          className="fixed bottom-28 right-3 z-30 flex flex-col items-center gap-0.5 p-1 rounded-full border-2 shadow-xl select-none print:hidden"
+          className="fixed bottom-24 right-3 sm:right-4 z-[45] flex flex-col items-center gap-1 p-1 rounded-full border-2 shadow-2xl select-none print:hidden touch-manipulation"
         >
+          {/* Scroll Up Button - Tap for Glide / Long-press / Double-tap for Top */}
           <button
             type="button"
-            onClick={scrollSegmentUp}
+            onPointerDown={() => {
+              isLongPressingRef.current = false;
+              longPressTimerRef.current = window.setTimeout(() => {
+                isLongPressingRef.current = true;
+                startContinuousGlide('up');
+              }, 350);
+            }}
+            onPointerUp={() => {
+              if (longPressTimerRef.current) clearTimeout(longPressTimerRef.current);
+              if (isLongPressingRef.current) {
+                stopContinuousScroll();
+                isLongPressingRef.current = false;
+              }
+            }}
+            onPointerCancel={() => {
+              if (longPressTimerRef.current) clearTimeout(longPressTimerRef.current);
+              if (isLongPressingRef.current) {
+                stopContinuousScroll();
+                isLongPressingRef.current = false;
+              }
+            }}
+            onClick={() => {
+              if (isLongPressingRef.current) return;
+              if (continuousScrollDir === 'up') {
+                stopContinuousScroll();
+              } else {
+                startContinuousGlide('up');
+              }
+            }}
             onDoubleClick={scrollToTop}
-            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center hover:bg-amber-400/25 active:scale-90 transition-all cursor-pointer text-[#FFFBEB] shrink-0"
+            className={`w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center transition-all cursor-pointer text-[#FFFBEB] shrink-0 active:scale-95 ${
+              continuousScrollDir === 'up'
+                ? 'bg-amber-400 text-stone-950 font-bold ring-2 ring-amber-300 animate-pulse'
+                : 'hover:bg-amber-400/25'
+            }`}
             title={
               language === 'pb'
-                ? 'ਉੱਪਰ ਸਕ੍ਰੌਲ ਕਰੋ (ਡਬਲ ਕਲਿੱਕ: ਸਭ ਤੋਂ ਉੱਪਰ)'
+                ? 'ਉੱਪਰ ਸਕ੍ਰੌਲ (ਟੈਪ: ਨਿਰੰਤਰ ਗਤੀ, ਡਬਲ ਕਲਿੱਕ: ਸਿਖਰ)'
                 : language === 'en'
-                ? 'Scroll Up (Double-click: Top)'
-                : 'ऊपर स्क्रॉल करें (डबल क्लिक: सबसे ऊपर)'
+                ? 'Scroll Up (Tap: Smooth Glide, Double Tap: Top)'
+                : 'ऊपर स्क्रॉल करें (टैप: निरंतर गति, डबल क्लिक: सबसे ऊपर)'
             }
             aria-label="Scroll Up"
           >
-            <ChevronUp size={16} strokeWidth={2.5} className="shrink-0" />
+            <ChevronUp size={20} strokeWidth={2.8} className="shrink-0" />
           </button>
 
-          <div className="w-4 h-[1px] bg-amber-400/50 pointer-events-none" />
+          {/* Active Glide Center Pause Button */}
+          {continuousScrollDir !== null && (
+            <button
+              type="button"
+              onClick={stopContinuousScroll}
+              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center bg-amber-400 text-stone-950 font-bold shadow-lg animate-pulse hover:bg-amber-300 active:scale-90 transition-all cursor-pointer shrink-0"
+              title={
+                language === 'pb'
+                  ? 'ਗਤੀ ਰੋਕੋ'
+                  : language === 'en'
+                  ? 'Pause Glide'
+                  : 'गति रोकें'
+              }
+              aria-label="Pause Auto-Scroll"
+            >
+              <Pause size={18} strokeWidth={3} className="fill-stone-950 text-stone-950" />
+            </button>
+          )}
 
+          <div className="w-5 h-[1px] bg-amber-400/50 pointer-events-none" />
+
+          {/* Scroll Down Button - Tap for Glide / Long-press / Double-tap for Bottom */}
           <button
             type="button"
-            onClick={scrollSegmentDown}
+            onPointerDown={() => {
+              isLongPressingRef.current = false;
+              longPressTimerRef.current = window.setTimeout(() => {
+                isLongPressingRef.current = true;
+                startContinuousGlide('down');
+              }, 350);
+            }}
+            onPointerUp={() => {
+              if (longPressTimerRef.current) clearTimeout(longPressTimerRef.current);
+              if (isLongPressingRef.current) {
+                stopContinuousScroll();
+                isLongPressingRef.current = false;
+              }
+            }}
+            onPointerCancel={() => {
+              if (longPressTimerRef.current) clearTimeout(longPressTimerRef.current);
+              if (isLongPressingRef.current) {
+                stopContinuousScroll();
+                isLongPressingRef.current = false;
+              }
+            }}
+            onClick={() => {
+              if (isLongPressingRef.current) return;
+              if (continuousScrollDir === 'down') {
+                stopContinuousScroll();
+              } else {
+                startContinuousGlide('down');
+              }
+            }}
             onDoubleClick={scrollToBottom}
-            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center hover:bg-amber-400/25 active:scale-90 transition-all cursor-pointer text-[#FFFBEB] shrink-0"
+            className={`w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center transition-all cursor-pointer text-[#FFFBEB] shrink-0 active:scale-95 ${
+              continuousScrollDir === 'down'
+                ? 'bg-amber-400 text-stone-950 font-bold ring-2 ring-amber-300 animate-pulse'
+                : 'hover:bg-amber-400/25'
+            }`}
             title={
               language === 'pb'
-                ? 'ਹੇਠਾਂ ਸਕ੍ਰੌਲ ਕਰੋ (ਡਬਲ ਕਲਿੱਕ: ਸਭ ਤੋਂ ਹੇਠਾਂ)'
+                ? 'ਹੇਠਾਂ ਸਕ੍ਰੌਲ (ਟੈਪ: ਨਿਰੰਤਰ ਗਤੀ, ਡਬਲ ਕਲਿੱਕ: ਥੱਲੇ)'
                 : language === 'en'
-                ? 'Scroll Down (Double-click: Bottom)'
-                : 'नीचे स्क्रॉल करें (डबल क्लिक: सबसे नीचे)'
+                ? 'Scroll Down (Tap: Smooth Glide, Double Tap: Bottom)'
+                : 'नीचे स्क्रॉल करें (टैप: निरंतर गति, डबल क्लिक: सबसे नीचे)'
             }
             aria-label="Scroll Down"
           >
-            <ChevronDown size={16} strokeWidth={2.5} className="shrink-0" />
+            <ChevronDown size={20} strokeWidth={2.8} className="shrink-0" />
           </button>
         </aside>
       )}
 
+      {/* 🎵 Persistent Background Mini-Player for Peaceful Navigation */}
+      <AnimatePresence>
+        {(anyAudioPlaying || isDhunPlaying) && currentView !== 'dhun' && !effectiveZenMode && (
+          <motion.div
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 20, opacity: 0 }}
+            className="fixed bottom-11 inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-[46] max-w-md w-[calc(100%-1.5rem)] sm:w-auto sm:min-w-[340px] px-3.5 py-2 rounded-2xl border border-amber-500/60 bg-stone-900/95 text-amber-100 shadow-2xl backdrop-blur-md flex items-center justify-between gap-3 select-none"
+          >
+            <div 
+              onClick={() => handleNavClick('dhun')}
+              className="flex items-center gap-2.5 min-w-0 cursor-pointer group flex-1"
+            >
+              <div className="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-400/50 flex items-center justify-center shrink-0">
+                <Volume2 className="w-4 h-4 text-amber-400 animate-pulse" />
+              </div>
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping shrink-0" />
+                  <p className="text-xs font-serif font-black text-amber-200 truncate">
+                    {satyanaamDhwaniEngine.getIsPlaying()
+                      ? (language === 'pb' ? 'ਸਤਯਨਾਮ ਧੁਨੀ ਤੇ ਧਿਆਨ' : language === 'en' ? 'Satyanaam Dhwani & Meditation' : 'सत्यनाम ध्वनि एवं ध्यान')
+                      : (activeAudioTitle || t.dhunTitle)}
+                  </p>
+                </div>
+                <p className="text-[10px] text-amber-300/70 font-sans truncate">
+                  {language === 'pb' ? 'ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਚੱਲ ਰਿਹਾ ਹੈ • ਟੈਪ ਕਰੋ' : language === 'en' ? 'Playing in background • Tap to open' : 'पृष्ठभूमि में पावन गुंजन • देखने हेतु टैप करें'}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  sacredHaptics.lightTap();
+                  if (satyanaamDhwaniEngine.getIsPlaying()) {
+                    satyanaamDhwaniEngine.stop();
+                  }
+                  if (satyanaamAudio.getIsAnyPlaying()) {
+                    satyanaamAudio.pauseCustomTrack();
+                  }
+                  if (isDhunPlaying) {
+                    onToggleDhun();
+                  }
+                }}
+                className="w-8 h-8 rounded-full bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 flex items-center justify-center cursor-pointer transition border border-amber-500/30"
+                title={language === 'pb' ? 'ਰੋਕੋ' : language === 'en' ? 'Pause' : 'विश्राम दें'}
+                aria-label="Pause audio"
+              >
+                <Pause className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Floating Quick-Access 100% Offline Saheb Assistant Official Golden Emblem Button */}
-      {!isExternalZenMode && (
+      {!effectiveZenMode && (
         <button
           id="floating-saheb-assistant-btn"
           type="button"
@@ -3303,7 +3547,9 @@ export const Layout: React.FC<LayoutProps> = ({
             borderColor: '#F59E0B',
             color: '#FFFBEB',
           }}
-          className="fixed bottom-12 left-3 sm:left-5 z-40 w-11 h-11 rounded-full overflow-hidden border-2 shadow-xl flex items-center justify-center transition-transform hover:scale-105 active:scale-95 cursor-pointer print:hidden"
+          className={`fixed left-3 sm:left-5 z-[45] w-11 h-11 rounded-full overflow-hidden border-2 shadow-xl flex items-center justify-center transition-transform hover:scale-105 active:scale-95 cursor-pointer print:hidden ${
+            currentView === 'nitnem-gutka' ? 'bottom-20' : 'bottom-12'
+          }`}
           title={
             language === 'pb'
               ? 'ਸਾਹੇਬ ਸਵਾਧਿਆਏ ਸਹਾਇਕ ਖੋਲ੍ਹੋ (100% ਆਫ਼ਲਾਈਨ)'
@@ -3764,9 +4010,9 @@ export const Layout: React.FC<LayoutProps> = ({
               </div>
 
               <div className="space-y-2">
-                <span className="text-xs font-bold font-serif text-amber-600 dark:text-amber-400 block tracking-wider">
-                  {language === 'pb' ? '🌹।। ਸਤਯਨਾਮ।।🌹' : language === 'en' ? '🌹।।satyanaam।।🌹' : '🌹।।सत्यनाम।।🌹'}
-                </span>
+                <div className="flex justify-center pb-1">
+                  <SatyanaamBanner language={language} size="sm" color={isDarkMode ? '#FDE68A' : '#B45309'} />
+                </div>
                 <h3
                   style={{ color: theme.sacredMaroon }}
                   className="text-base sm:text-lg font-serif font-black leading-snug"
@@ -3856,9 +4102,9 @@ export const Layout: React.FC<LayoutProps> = ({
             </div>
 
             <div className="space-y-3 max-w-md mx-auto">
-              <span className="text-sm font-bold font-serif text-amber-600 dark:text-amber-400 block tracking-widest">
-                {language === 'pb' ? '🌹।। ਸਤਯਨਾਮ।।🌹' : language === 'en' ? '🌹।।satyanaam।।🌹' : '🌹।।सत्यनाम।।🌹'}
-              </span>
+              <div className="flex justify-center pb-1">
+                <SatyanaamBanner language={language} size="md" color={isDarkMode ? '#FDE68A' : '#B45309'} />
+              </div>
               <h1 className="text-2xl sm:text-3xl font-serif font-black tracking-wide">
                 {language === 'pb' ? 'ਸਾਧਨਾ ਵਿਸ਼ਰਾਮ' : language === 'en' ? 'Session Closed' : 'साधना विश्राम'}
               </h1>
@@ -3869,8 +4115,8 @@ export const Layout: React.FC<LayoutProps> = ({
                   ? 'Your Swadhyay progress is safely saved. You may now press your phone\'s Home button.'
                   : 'आपका स्वाध्याय सुरक्षित है। अब आप फ़ोन का Home बटन दबा सकते हैं।'}
               </p>
-              <div className="pt-2 text-sm font-serif italic text-amber-700 dark:text-amber-300 font-semibold">
-                {language === 'pb' ? '।।ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏' : language === 'en' ? '|| Saheb Bandagi Saheb || 🙏' : '।।साहेब बंदगी साहेब।। 🙏'}
+              <div className="pt-2 flex justify-center">
+                <SahebBandagiFooter language={language} size="md" color={isDarkMode ? '#FDE68A' : '#92400E'} />
               </div>
             </div>
 
@@ -3932,7 +4178,7 @@ export const Layout: React.FC<LayoutProps> = ({
       </AnimatePresence>
 
       {/* Universal Frozen Bottom Sticky Bar (36px height, z-50, Cream #FDF8EE, Gold top border) */}
-      {!isFullscreen && !isExternalZenMode && (
+      {!isFullscreen && !effectiveZenMode && currentView !== 'nitnem-gutka' && (
         <div
           id="universal-sacred-sticky-bottom-bar"
           style={{
@@ -3942,9 +4188,7 @@ export const Layout: React.FC<LayoutProps> = ({
           }}
           className="fixed bottom-0 inset-x-0 z-50 h-[36px] border-t flex items-center justify-center px-3 select-none print:hidden shadow-xs"
         >
-          <span className="font-serif font-black text-sm sm:text-base tracking-wide whitespace-nowrap">
-            {exactBottom}
-          </span>
+          <SahebBandagiFooter language={language} size="sm" color={isDarkMode ? '#FDE68A' : '#6B1D1D'} />
         </div>
       )}
     </StyledAppContainer>

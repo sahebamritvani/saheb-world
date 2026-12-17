@@ -10,6 +10,8 @@ import { cleanTextForSpeech } from '../utils/textSanitizer';
 
 export { cleanTextForSpeech };
 
+export const DHUN_STATE_EVENT = 'sahebworld:dhun-state-changed';
+
 export interface DhunSoundMix {
   swarmandal: number; // 0 to 100
   veena: number;      // 0 to 100
@@ -143,6 +145,22 @@ class SatyanaamAudioEngine {
 
   public getIsPlaying(): boolean {
     return this.isPlaying;
+  }
+
+  public getIsAnyPlaying(): boolean {
+    return this.isPlaying;
+  }
+
+  public stopAllPlayback() {
+    this.stopDhun();
+  }
+
+  public pauseCustomTrack() {
+    this.stopDhun();
+  }
+
+  public getCustomTrackTitle(): string {
+    return '';
   }
 
   public play() {

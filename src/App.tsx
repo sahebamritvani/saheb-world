@@ -1656,6 +1656,13 @@ function MainApp() {
             setCurrentView('nature-wallpaper');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
+          onOpenSwadhyay={(verse) => {
+            const { convertHukamnamaToSakhi } = require('./services/dailyHukamnamaService');
+            const sakhi = convertHukamnamaToSakhi(verse);
+            setActiveSakhi(sakhi);
+            setCurrentView('swadhyay');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
         />
       )}
 

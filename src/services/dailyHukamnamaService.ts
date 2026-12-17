@@ -6,7 +6,7 @@
  */
 
 import { SggsKabirVerse, FALLBACK_HUKAMNAMA_VERSE } from '../data/sggsKabirMetadata';
-import { Language } from '../types';
+import { Language, Sakhi } from '../types';
 
 const HUKAMNAMA_CACHE_KEY_PREFIX = 'sahebworld_daily_hukamnama_v2_';
 
@@ -221,5 +221,54 @@ export function getDailyLifeDiscipline(verse: SggsKabirVerse, lang: Language): D
         : isEn
         ? 'Today I abstain from malice and rest in gratitude and self-surrender.'
         : 'आज किसी की निंदा न करने और प्रत्येक क्षण में प्रभु का आभार मानने का संकल्प लें।'),
+  };
+}
+
+export function convertHukamnamaToSakhi(verse: SggsKabirVerse): Sakhi {
+  return {
+    id: `hukamnama-${verse.ang}-${verse.id || 'sggs'}`,
+    number: Number(verse.ang) || 1100,
+    grantha: 'sggs' as any,
+    category: 'sggs-kabir-hukamnama' as any,
+    categoryTitle: {
+      hi: `श्री गुरु ग्रंथ साहेब अंग ${verse.ang}`,
+      pb: `ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਅੰਗ ${verse.ang}`,
+      en: `Sri Guru Granth Sahib Ang ${verse.ang}`,
+    },
+    text: {
+      hi: verse.moolDevanagari?.join('\n') || '',
+      pb: verse.moolGurmukhi?.join('\n') || '',
+      en: verse.moolRoman?.join('\n') || verse.moolDevanagari?.join('\n') || '',
+    },
+    bhavarth: {
+      hi: verse.bhavarth?.hi || '',
+      pb: verse.bhavarth?.pb || verse.bhavarth?.hi || '',
+      en: verse.bhavarth?.en || verse.bhavarth?.hi || '',
+    },
+    contextNote: {
+      hi: `यह पावन हुकमनामा श्री गुरु ग्रंथ साहेब के अंग ${verse.ang} (राग ${verse.raag || 'सलोक'}) से लिया गया है।`,
+      pb: `ਇਹ ਪਾਵਨ ਹੁਕਮਨਾਮਾ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਦੇ ਅੰਗ ${verse.ang} (ਰਾਗ ${verse.raag || 'ਸਲੋਕ'}) ਤੋਂ ਲਿਆ ਗਿਆ ਹੈ।`,
+      en: `This sacred Hukamnama is taken from Ang ${verse.ang} (Raag ${verse.raag || 'Salok'}) of Sri Guru Granth Sahib Ji.`,
+    },
+    practicalApplication: {
+      hi: verse.acharana?.hi || 'इस पावन वाणी के मर्म को अपने दैनिक जीवन और वाणी में उतारें।',
+      pb: verse.acharana?.pb || 'ਇਸ ਪਾਵਨ ਬਾਣੀ ਦੇ ਮਰਮ ਨੂੰ ਆਪਣੇ ਰੋਜ਼ਾਨਾ ਜੀਵਨ ਅਤੇ ਬੋਲੀ ਵਿੱਚ ਢਾਲੋ।',
+      en: verse.acharana?.en || 'Embody the deep essence of this sacred verse in your daily speech and actions.',
+    },
+    contemplation: {
+      hi: verse.chintan?.hi || 'हम आज इस हुकमनामे के उपदेश को अपने आचरण में कैसे सिद्ध करेंगे?',
+      pb: verse.chintan?.pb || 'ਅਸੀਂ ਅੱਜ ਇਸ ਹੁਕਮਨਾਮੇ ਦੇ ਉਪਦੇਸ਼ ਨੂੰ ਆਪਣੇ ਆਚਰਣ ਵਿੱਚ ਕਿਵੇਂ ਸਿੱਧ ਕਰਾਂਗੇ?',
+      en: 'How will we actively manifest the teaching of this Hukamnama in our conduct today?',
+    },
+    samarpanPrayer: {
+      hi: verse.samarpan?.hi || 'हे सतगुरु! हमारी सुरति को सत्यनाम में स्थिर रखें।',
+      pb: verse.samarpan?.pb || 'ਹੇ ਸਤਗੁਰੂ! ਸਾਡੀ ਸੁਰਤ ਨੂੰ ਸਤਯਨਾਮ ਵਿੱਚ ਸਥਿਰ ਰੱਖੋ।',
+      en: 'O Satguru! Keep our consciousness anchored in Satyanaam.',
+    },
+    wordMeanings: {
+      hi: (verse.shabdarth || []).map(s => ({ word: s.word, meaning: s.meaning?.hi || '' })),
+      pb: (verse.shabdarth || []).map(s => ({ word: s.word, meaning: s.meaning?.pb || s.meaning?.hi || '' })),
+      en: (verse.shabdarth || []).map(s => ({ word: s.word, meaning: s.meaning?.en || s.meaning?.hi || '' })),
+    },
   };
 }

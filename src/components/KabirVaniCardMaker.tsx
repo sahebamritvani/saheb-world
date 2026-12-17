@@ -16,6 +16,8 @@ import { sacredHaptics } from '../services/haptics';
 
 import { formatCoupletString, formatCoupletIntoTwoLines } from '../utils/textSanitizer';
 import { SACRED_SHARE_TEMPLATE, buildStandardShareText } from '../services/shareTemplate';
+import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
+import { drawSatyanaamBannerOnCanvas, drawSahebBandagiFooterOnCanvas } from '../utils/sacredCanvasEmblems';
 
 interface KabirVaniCardMakerProps {
   language: Language;
@@ -775,11 +777,13 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
       ctx.fill();
     }
 
-    // Header text: Satyanaam
-    ctx.textAlign = 'center';
-    ctx.fillStyle = currentAccentColor;
-    ctx.font = 'bold 36px Georgia, "Noto Sans Devanagari", "Noto Sans Gurmukhi", serif';
-    ctx.fillText(SACRED_SHARE_TEMPLATE.header[language] || SACRED_BRANDING.header[language], size / 2, 165);
+    // Header text: Satyanaam with Royal 3D Golden Filigree & Rose
+    drawSatyanaamBannerOnCanvas(ctx, size / 2, 165, {
+      language,
+      color: currentAccentColor,
+      fontSize: 34,
+      showFiligree: true,
+    });
 
     // Lotus divider
     ctx.font = '44px serif';
@@ -830,15 +834,13 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
       ctx.fillText(courtesyLine, size / 2, size - 188);
     }
 
-    // Clean Unified Closing Salutation (No duplicate branding!)
-    const closingSalutation = SACRED_SHARE_TEMPLATE.footer[language].split('\n')[1] || '।। साहेब बंदगी साहेब ।। 🙏';
-    ctx.fillStyle = currentMutedColor;
-    ctx.font = 'bold 30px Georgia, "Noto Sans Devanagari", "Noto Sans Gurmukhi", serif';
-    ctx.fillText(
-      closingSalutation,
-      size / 2,
-      size - 122
-    );
+    // Clean Unified Closing Salutation with Royal Lotus Hands
+    drawSahebBandagiFooterOnCanvas(ctx, size / 2, size - 122, {
+      language,
+      color: currentMutedColor,
+      fontSize: 28,
+      showLotusHands: true,
+    });
 
     const dataUrl = canvas.toDataURL('image/png');
     const blob = await new Promise<Blob>((resolve, reject) => {
@@ -1352,13 +1354,12 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                 }}
               />
 
-              <div className="relative z-10 space-y-1.5 pt-2">
-                <p
-                  style={{ color: prefs.bgMode === 'photo' ? activePhoto.accentColor : activeTheme.accentColor }}
-                  className="text-sm sm:text-base font-serif font-black tracking-wide whitespace-nowrap"
-                >
-                  {SACRED_SHARE_TEMPLATE.header[language] || SACRED_BRANDING.header[language]}
-                </p>
+              <div className="relative z-10 space-y-1.5 pt-2 flex flex-col items-center">
+                <SatyanaamBanner
+                  language={language}
+                  size="sm"
+                  color={prefs.bgMode === 'photo' ? activePhoto.accentColor : activeTheme.accentColor}
+                />
                 <div className="text-2xl select-none" aria-hidden="true">
                   🪷
                 </div>
@@ -1408,12 +1409,13 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                 >
                   {courtesyLine}
                 </p>
-                <p
-                  style={{ color: prefs.bgMode === 'photo' ? '#FDE68A' : activeTheme.mutedColor }}
-                  className="text-[11px] font-serif font-bold opacity-90"
-                >
-                  {SACRED_SHARE_TEMPLATE.footer[language].split('\n')[1]}
-                </p>
+                <div className="flex justify-center pt-0.5">
+                  <SahebBandagiFooter
+                    language={language}
+                    size="sm"
+                    color={prefs.bgMode === 'photo' ? '#FDE68A' : activeTheme.mutedColor}
+                  />
+                </div>
               </div>
             </div>
           </div>

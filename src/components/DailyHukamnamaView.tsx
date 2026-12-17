@@ -37,17 +37,19 @@ interface DailyHukamnamaViewProps {
   onLanguageChange: (lang: Language) => void;
   onBack: () => void;
   onOpenWallpaperEngine?: (hukamnamaVerse: SggsKabirVerse) => void;
+  onOpenSwadhyay?: (hukamnamaVerse: SggsKabirVerse) => void;
 }
 
 export const DailyHukamnamaView: React.FC<DailyHukamnamaViewProps> = ({
   language,
   onLanguageChange,
   onBack,
-  onOpenWallpaperEngine
+  onOpenWallpaperEngine,
+  onOpenSwadhyay
 }) => {
   const { theme, isDarkMode } = useAppTheme();
-  const [currentDate, setCurrentDate] = useState<Date>(() => new Date(2026, 11, 1));
-  const [verse, setVerse] = useState<SggsKabirVerse>(() => getDailyHukamnama(new Date(2026, 11, 1)));
+  const [currentDate, setCurrentDate] = useState<Date>(() => new Date());
+  const [verse, setVerse] = useState<SggsKabirVerse>(() => getDailyHukamnama(new Date()));
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const [copiedScript, setCopiedScript] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'vani' | 'shabdarth' | 'bhavarth' | 'anushasan'>('vani');
@@ -340,6 +342,27 @@ export const DailyHukamnamaView: React.FC<DailyHukamnamaViewProps> = ({
               ? '✓ Daily Sacred Decree'
               : '✓ नित्य पावन फरमान'}
           </span>
+
+          {onOpenSwadhyay && (
+            <button
+              type="button"
+              onClick={() => {
+                sacredHaptics.lightTap();
+                onOpenSwadhyay(verse);
+              }}
+              style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
+              className="min-h-[36px] px-3.5 py-1 rounded-xl text-[11px] font-bold hover:opacity-90 transition cursor-pointer flex items-center gap-1.5 shadow-sm"
+            >
+              <Compass className="w-3.5 h-3.5 text-amber-300" />
+              <span>
+                {isPb
+                  ? '੧੧-ਚਰਣੀ ਸਵਾਧਿਆਇ'
+                  : isEn
+                  ? '11-Step Swadhyay'
+                  : '११-चरणीय स्वाध्याय'}
+              </span>
+            </button>
+          )}
 
           {onOpenWallpaperEngine && (
             <button

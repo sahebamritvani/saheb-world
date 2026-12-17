@@ -14,9 +14,9 @@ import { formatCoupletIntoTwoLines, formatCoupletString } from '../utils/textSan
  */
 export const SACRED_SHARE_TEMPLATE = {
   header: {
-    hi: '🌹 ।। सत्यनाम ।। 🌹',
-    pb: '🌹 ।। ਸਤਯਨਾਮ ।। 🌹',
-    en: '🌹 || Satyanaam || 🌹',
+    hi: '॥ सत्यनाम ॥',
+    pb: '॥ ਸਤਯਨਾਮ ॥',
+    en: '|| Satyanaam ||',
   },
   attribution: {
     hi: '— सतगुरु कबीर साहेब',
@@ -24,9 +24,9 @@ export const SACRED_SHARE_TEMPLATE = {
     en: '— Satguru Kabir Saheb',
   },
   footer: {
-    hi: '🌹 ।। सत्यनाम ।। 🌹 — Saheb World (सतगुरु कबीर स्वाध्याय)\n।। साहेब बंदगी साहेब ।। 🙏',
-    pb: '🌹 ।। ਸਤਯਨਾਮ ।। 🌹 — Saheb World (ਸਤਗੁਰੂ ਕਬੀਰ ਸਵਾਧਿਆਇ)\n।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏',
-    en: '🌹 || Satyanaam || 🌹 — Saheb World (Satguru Kabir Swadhyay)\n|| Saheb Bandagi Saheb || 🙏',
+    hi: '॥ सत्यनाम ॥ — Saheb World (सतगुरु कबीर स्वाध्याय)\n।। साहेब बंदगी साहेब ।।',
+    pb: '॥ ਸਤਯਨਾਮ ॥ — Saheb World (ਸਤਗੁਰੂ ਕਬੀਰ ਸਵਾਧਿਆਇ)\n।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।',
+    en: '|| Satyanaam || — Saheb World (Satguru Kabir Swadhyay)\n|| Saheb Bandagi Saheb ||',
   },
 } as const;
 
@@ -69,11 +69,11 @@ export function buildStandardShareText(options: StandardShareOptions): string {
       .replace(/\s*\(Saheb World\)$/i, '')
       .trim();
     if (language === 'pb') {
-      footerText = `ਸੌਜਨਯ: ${cleaned}\n🌹 ।। ਸਤਯਨਾਮ ।। 🌹 — Saheb World (ਸਤਗੁਰੂ ਕਬੀਰ ਸਵਾਧਿਆਇ)\n।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏`;
+      footerText = `ਸੌਜਨਯ: ${cleaned}\n॥ ਸਤਯਨਾਮ ॥ — Saheb World (ਸਤਗੁਰੂ ਕਬੀਰ ਸਵਾਧਿਆਇ)\n।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।`;
     } else if (language === 'en') {
-      footerText = `Courtesy: ${cleaned}\n🌹 || Satyanaam || 🌹 — Saheb World (Satguru Kabir Swadhyay)\n|| Saheb Bandagi Saheb || 🙏`;
+      footerText = `Courtesy: ${cleaned}\n|| Satyanaam || — Saheb World (Satguru Kabir Swadhyay)\n|| Saheb Bandagi Saheb ||`;
     } else {
-      footerText = `सौजन्य: ${cleaned}\n🌹 ।। सत्यनाम ।। 🌹 — Saheb World (सतगुरु कबीर स्वाध्याय)\n।। साहेब बंदगी साहेब ।। 🙏`;
+      footerText = `सौजन्य: ${cleaned}\n॥ सत्यनाम ॥ — Saheb World (सतगुरु कबीर स्वाध्याय)\n।। साहेब बंदगी साहेब ।।`;
     }
   } else {
     footerText = SACRED_SHARE_TEMPLATE.footer[language] || SACRED_SHARE_TEMPLATE.footer.hi;

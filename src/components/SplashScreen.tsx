@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { Language } from '../types';
+import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
 
 interface SplashScreenProps {
   language: Language;
@@ -50,13 +51,6 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
     }, 100);
   };
 
-  // Top Header text according to active language state
-  const topHeaderDisplay = activeLang === 'pb'
-    ? '🌹 ।।ਸਤਯਨਾਮ।। 🌹'
-    : activeLang === 'en'
-    ? '🌹 ||Satyanaam|| 🌹'
-    : '🌹 ।। सत्यनाम ।। 🌹';
-
   // Bottom Title according to active language state
   const titleText = activeLang === 'pb'
     ? 'ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ'
@@ -69,12 +63,6 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
     : activeLang === 'en'
     ? 'Sacred Spiritual Wisdom & Swadhyay'
     : 'पावन आत्म-ज्ञान एवं स्वाध्याय';
-
-  const footerText = activeLang === 'pb'
-    ? '।।ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।। 🙏'
-    : activeLang === 'en'
-    ? '|| Saheb Bandagi Saheb || 🙏'
-    : '।। साहेब बंदगी साहेब ।। 🙏';
 
   // Ring text repetition string for 360-degree spinning overlay
   const ringTextString = activeLang === 'pb'
@@ -96,11 +84,9 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="w-full flex items-center justify-center px-2"
+            className="w-full flex items-center justify-center px-2 py-1"
           >
-            <span className="text-xl xs:text-2xl sm:text-3xl font-serif font-black text-amber-800 tracking-wide sm:tracking-[0.12em] drop-shadow-sm text-center whitespace-nowrap">
-              {topHeaderDisplay}
-            </span>
+            <SatyanaamBanner language={activeLang} size="lg" color="#8C2818" />
           </motion.div>
 
           <div className="relative flex items-center justify-center w-[290px] h-[290px] sm:w-[350px] sm:h-[350px] my-2">
@@ -188,8 +174,8 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
               <div className="bg-gradient-to-r from-[#EA580C] via-[#F59E0B] to-[#FBBF24] h-full rounded-full animate-[progress_0.65s_linear_forwards]" />
             </div>
 
-            <div className="text-xs sm:text-sm font-serif font-bold text-[#8C2818] tracking-wide">
-              {footerText}
+            <div className="w-full flex justify-center py-1">
+              <SahebBandagiFooter language={activeLang} size="md" color="#8C2818" />
             </div>
 
             {/* Subtle Golden-bordered Core Principle Card — Strictly Two-Line Doha */}

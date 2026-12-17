@@ -1,6 +1,7 @@
 import { Sakhi, Language, SACRED_BRANDING } from '../types';
 import { formatCoupletIntoTwoLines, formatCoupletString } from '../utils/textSanitizer';
 import { SACRED_SHARE_TEMPLATE } from './shareTemplate';
+import { drawSatyanaamBannerOnCanvas, drawSahebBandagiFooterOnCanvas } from '../utils/sacredCanvasEmblems';
 
 export interface GeneratedCardResult {
   blob: Blob;
@@ -494,12 +495,14 @@ export async function generateQuoteCardCanvas(options: {
   ctx.lineWidth = 2.5;
   ctx.strokeRect(48, 48, width - 96, height - 96);
 
-  // 5. Header: "🌹 ।। सत्यनाम ।। 🌹"
+  // 5. Header: Satyanaam with Royal 3D Golden Filigree & Rose
   const headerY = ratio === '9:16' ? 120 : 100;
-  ctx.fillStyle = themeItem.accent || '#D97706';
-  ctx.font = 'bold 36px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
-  ctx.textAlign = 'center';
-  ctx.fillText(SACRED_SHARE_TEMPLATE.header[language] || SACRED_BRANDING.header[language], width / 2, headerY);
+  drawSatyanaamBannerOnCanvas(ctx, width / 2, headerY, {
+    language,
+    color: themeItem.accent || '#D97706',
+    fontSize: ratio === '9:16' ? 36 : 32,
+    showFiligree: true,
+  });
 
   ctx.font = 'bold 24px "Noto Sans Devanagari", "Noto Sans Gurmukhi", sans-serif';
   ctx.fillStyle = imageRendered ? '#FEF3C7' : themeItem.text;
@@ -655,16 +658,12 @@ export async function generateQuoteCardCanvas(options: {
     ctx.fillText(footerL1, width / 2, height - (ratio === '9:16' ? 115 : 95));
   }
 
-  const footerL2 =
-    language === 'pb'
-      ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏'
-      : language === 'en'
-      ? '|| Saheb Bandagi Saheb || 🙏'
-      : '।। साहेब बंदगी साहेब ।। 🙏';
-
-  ctx.font = 'bold 28px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
-  ctx.fillStyle = imageRendered ? '#FFFFFF' : themeItem.text;
-  ctx.fillText(footerL2, width / 2, height - (ratio === '9:16' ? 64 : 52));
+  drawSahebBandagiFooterOnCanvas(ctx, width / 2, height - (ratio === '9:16' ? 64 : 52), {
+    language,
+    color: imageRendered ? '#FFFFFF' : themeItem.text,
+    fontSize: ratio === '9:16' ? 28 : 24,
+    showLotusHands: true,
+  });
 
   return new Promise<GeneratedCardResult>((resolve, reject) => {
     canvas.toBlob((blob) => {

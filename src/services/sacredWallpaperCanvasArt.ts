@@ -313,6 +313,27 @@ export function drawMagharDhamArt(
   ctx.closePath();
   ctx.fill();
 
+  // White Satyanaam Flag atop dome pinnacle (पावन श्वेत सत्यनाम ध्वज)
+  ctx.save();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.strokeStyle = '#D97706';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(domeCenterX, domeY - domeRadius - 48);
+  ctx.lineTo(domeCenterX + 35, domeY - domeRadius - 62);
+  ctx.lineTo(domeCenterX, domeY - domeRadius - 76);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Red/Gold sacred symbol on white flag
+  ctx.fillStyle = '#991B1B';
+  ctx.font = 'bold 12px serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('॥', domeCenterX + 16, domeY - domeRadius - 62);
+  ctx.restore();
+
   // Dome facade base with arched pavilion
   const facadeW = 240;
   const facadeH = 65;

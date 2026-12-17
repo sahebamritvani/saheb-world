@@ -17,6 +17,7 @@ import {
 import { Language, Sakhi } from '../types';
 import confetti from 'canvas-confetti';
 import { sacredHaptics } from '../services/haptics';
+import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
 import { auth } from '../lib/firebase';
 import { buildThemeOneLineBlessing } from '../services/swadhyayElevenSteps';
 import {
@@ -470,10 +471,10 @@ export const SwadhyayCertificateModal: React.FC<SwadhyayCertificateModalProps> =
                 <CertificateCornerFlourishes compact={isLandscape} />
 
                 {/* Top Center Invocation + Emblem & Header */}
-                <div className="text-center w-full space-y-1 pt-0.5 relative z-10">
-                  <p className="text-amber-800 font-serif font-black tracking-wide text-xs sm:text-sm pb-0.5">
-                    {CERTIFICATE_TEXTS.satyanaam[certLang]}
-                  </p>
+                <div className="text-center w-full space-y-1 pt-0.5 relative z-10 flex flex-col items-center">
+                  <div className="pb-0.5">
+                    <SatyanaamBanner language={certLang} size="sm" color="#8C2818" />
+                  </div>
                   <div className="flex justify-center mb-0.5">
                     {!swaroopImgError ? (
                       <div
@@ -611,10 +612,8 @@ export const SwadhyayCertificateModal: React.FC<SwadhyayCertificateModalProps> =
                     <SacredGoldenSeal language={certLang} />
                   </div>
 
-                  <div className="text-right min-w-0">
-                    <span className="font-bold font-serif text-[#6B1D1D] text-[8.5px] sm:text-[10.5px] leading-tight block break-words">
-                      {CERTIFICATE_TEXTS.closingSalutation[certLang]}
-                    </span>
+                  <div className="text-right min-w-0 flex justify-end">
+                    <SahebBandagiFooter language={certLang} size="sm" color="#6B1D1D" />
                   </div>
                 </div>
               </div>

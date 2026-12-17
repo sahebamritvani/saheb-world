@@ -34,6 +34,7 @@ import {
 } from '../services/adminSlotInjectorStore';
 import { cleanTextForSpeech, sanitizeSacredText } from '../utils/textSanitizer';
 import { speechReciter } from '../services/audioDhun';
+import { drawSatyanaamBannerOnCanvas, drawSahebBandagiFooterOnCanvas } from '../utils/sacredCanvasEmblems';
 
 interface SakhiVideoStudioProps {
   language: Language;
@@ -631,9 +632,12 @@ export const SakhiVideoStudio: React.FC<SakhiVideoStudioProps> = ({ language }) 
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
-      ctx.fillStyle = headerColor;
-      ctx.font = aspectRatio === '9:16' ? `bold 50px ${SACRED_CANVAS_FONT}` : `bold 44px ${SACRED_CANVAS_FONT}`;
-      ctx.fillText('🌹 ।। सत्यनाम ।। 🌹', width / 2, aspectRatio === '9:16' ? height * 0.115 : height * 0.13);
+      drawSatyanaamBannerOnCanvas(ctx, width / 2, aspectRatio === '9:16' ? height * 0.115 : height * 0.13, {
+        language,
+        color: headerColor,
+        fontSize: aspectRatio === '9:16' ? 44 : 38,
+        showFiligree: true,
+      });
 
       // 5. Central Dark Translucent Backdrop + Auto-Wrapped Text (Single or Smooth 2-Slide Layout)
       const boxMaxW = aspectRatio === '9:16' ? width * 0.86 : width * 0.82;
@@ -788,8 +792,12 @@ export const SakhiVideoStudio: React.FC<SakhiVideoStudioProps> = ({ language }) 
       ctx.fillStyle = headerColor;
       ctx.font = aspectRatio === '9:16' ? `bold 34px ${SACRED_CANVAS_FONT}` : `bold 30px ${SACRED_CANVAS_FONT}`;
       ctx.fillText('Saheb World — सतगुरु कबीर स्वाध्याय', width / 2, height * 0.89);
-      ctx.font = aspectRatio === '9:16' ? `bold 28px ${SACRED_CANVAS_FONT}` : `bold 26px ${SACRED_CANVAS_FONT}`;
-      ctx.fillText('।। साहेब बंदगी साहेब ।। 🙏', width / 2, height * 0.935);
+      drawSahebBandagiFooterOnCanvas(ctx, width / 2, height * 0.935, {
+        language,
+        color: headerColor,
+        fontSize: aspectRatio === '9:16' ? 28 : 24,
+        showLotusHands: true,
+      });
 
       ctx.restore();
 
