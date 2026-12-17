@@ -354,6 +354,7 @@ export function getCertificateFooterBrand(language: Language): string {
 }
 
 const SWAROOP_IMAGE_PATHS = [
+  '/images/saheb_world_logo_main.jpg',
   '/Saheb_World_icon.jpg',
   '/icon.png',
 ];
@@ -401,9 +402,9 @@ function loadImageSafe(src: string): Promise<HTMLImageElement | null> {
 }
 
 export const CERTIFICATE_SEAL_URLS: Record<Language, string> = {
-  pb: 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1796998329/seal_01.jpg',
-  hi: 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1796997759/seal_02.jpg',
-  en: 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1796998338/seal_03.jpg',
+  pb: '/images/seal_01.jpg',
+  hi: '/images/seal_02.jpg',
+  en: '/images/seal_03.jpg',
 };
 
 const sealImageCache = new Map<Language, HTMLImageElement>();
@@ -640,7 +641,7 @@ export function drawGoldenCornerFlourishes(
 }
 
 /**
- * Draws the official language-specific Cloudinary seal inside a circular clipped badge,
+ * Draws the official language-specific local golden seal inside a circular clipped badge,
  * falling back to the vector golden emblem only if the seal image failed to load.
  */
 export function drawSacredGoldenSeal(

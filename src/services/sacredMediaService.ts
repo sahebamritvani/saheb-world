@@ -18,7 +18,7 @@ import { isAdminAuthenticated, isAuthorizedAdminEmail } from './adminAuth';
 import { compressDarshanImage } from './customPortraitStore';
 import { sanitizeSacredText } from '../utils/textSanitizer';
 import { purifyCommentaryText } from '../utils/sahebDataStore';
-import { optimizeCloudinaryImageUrl } from '../utils/cloudinaryOptimizer';
+import { mapCloudinaryToLocalAsset, saveOfflineMediaFile } from './offlineMediaStore';
 import { pinAudioBlobForOffline, pinAudioForOffline } from './offlineAudioCache';
 
 function normalizeMediaCommentary(text: string, lang: 'hi' | 'pb' | 'en' = 'hi'): string {
@@ -95,7 +95,7 @@ export const CANONICAL_CLOUD_IMAGES: SacredMediaItem[] = [
     tags: ['darshan', 'charoyug', 'teerth', 'wallpaper'],
     speakerOrArtist: 'सतगुरु कबीर साहेब',
     duration: '',
-    mediaUrl: 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797260108/Charoyug_01.jpg',
+    mediaUrl: '/images/Charoyug_01.jpg',
     createdAt: new Date('2026-12-15T12:00:00Z').toISOString(),
     updatedAt: new Date('2026-12-15T12:00:00Z').toISOString(),
     updatedBy: 'smongia76@gmail.com',
@@ -113,7 +113,7 @@ export const CANONICAL_CLOUD_IMAGES: SacredMediaItem[] = [
     tags: ['darshan', 'wallpaper', 'teerth'],
     speakerOrArtist: 'सतगुरु कबीर साहेब',
     duration: '',
-    mediaUrl: 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1796797457/Satguru_ji_02.jpg',
+    mediaUrl: '/images/Satguru_ji_02.jpg',
     createdAt: new Date('2026-12-15T11:00:00Z').toISOString(),
     updatedAt: new Date('2026-12-15T11:00:00Z').toISOString(),
     updatedBy: 'smongia76@gmail.com',
@@ -131,7 +131,7 @@ export const CANONICAL_CLOUD_IMAGES: SacredMediaItem[] = [
     tags: ['darshan', 'wallpaper', 'teerth'],
     speakerOrArtist: 'सतगुरु कबीर साहेब',
     duration: '',
-    mediaUrl: 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1796797451/Satguru_ji_03.jpg',
+    mediaUrl: '/images/Satguru_ji_03.jpg',
     createdAt: new Date('2026-12-15T10:00:00Z').toISOString(),
     updatedAt: new Date('2026-12-15T10:00:00Z').toISOString(),
     updatedBy: 'smongia76@gmail.com',
@@ -149,7 +149,7 @@ export const CANONICAL_CLOUD_IMAGES: SacredMediaItem[] = [
     tags: ['darshan', 'wallpaper', 'teerth'],
     speakerOrArtist: 'सतगुरु कबीर साहेब',
     duration: '',
-    mediaUrl: 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1796797501/Satguruji_04.jpg',
+    mediaUrl: '/images/Satguruji_04.jpg',
     createdAt: new Date('2026-12-15T09:00:00Z').toISOString(),
     updatedAt: new Date('2026-12-15T09:00:00Z').toISOString(),
     updatedBy: 'smongia76@gmail.com',
@@ -167,7 +167,7 @@ export const CANONICAL_CLOUD_IMAGES: SacredMediaItem[] = [
     tags: ['darshan', 'wallpaper', 'teerth'],
     speakerOrArtist: 'सतगुरु कबीर साहेब',
     duration: '',
-    mediaUrl: 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1796797466/Satguru_ji_05.jpg',
+    mediaUrl: '/images/Satguru_ji_05.jpg',
     createdAt: new Date('2026-12-15T08:00:00Z').toISOString(),
     updatedAt: new Date('2026-12-15T08:00:00Z').toISOString(),
     updatedBy: 'smongia76@gmail.com',
@@ -520,7 +520,7 @@ export async function publishAdminSacredMedia(input: MediaPublishInput): Promise
 
   let finalUrl = (input.mediaUrl || '').trim();
   if (input.mediaType === 'image' && finalUrl && !finalUrl.startsWith('data:')) {
-    finalUrl = optimizeCloudinaryImageUrl(finalUrl);
+    finalUrl = mapCloudinaryToLocalAsset(finalUrl);
   }
   let youtubeId = '';
   const mediaId = `sm_${input.mediaType}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
@@ -536,70 +536,38 @@ export async function publishAdminSacredMedia(input: MediaPublishInput): Promise
   if (input.file) {
     const file = input.file;
     try {
-      if (input.mediaType === 'image') {
-        finalUrl = await compressDarshanImage(file);
-      } else {
-        // Upload audio/video to Firebase Storage first; cache local Blob offline as fallback or companion
-        const safeFileName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-        const storagePath = `sacred_media/${input.mediaType}/${Date.now()}_${safeFileName}`;
-        try {
-          if (!isFirebaseAdminReady()) {
-            throw new Error('Offline / PIN Admin mode');
-          }
-          const storageRef = ref(storage, storagePath);
-          const snap = await uploadBytes(storageRef, file, { contentType: file.type || undefined });
-          finalUrl = await getDownloadURL(snap.ref);
-        } catch (storageErr) {
-          if (file.size <= 450_000) {
-            const dataUrl = await readFileAsDataUrl(file);
-            if (dataUrl.length <= MAX_DIRECT_DATA_URL_LENGTH && /^data:(audio|video|image)\//.test(dataUrl)) {
-              finalUrl = dataUrl;
-            } else if (input.mediaType === 'audio') {
-              await pinAudioBlobForOffline(
-                {
-                  id: mediaId,
-                  title: cleanTitle,
-                  artist: cleanArtist || 'सतगुरु कबीर साहेब आश्रम',
-                  category: input.category || 'satsang',
-                  duration: input.duration || '05:00',
-                },
-                file
-              );
-              finalUrl = `offline-blob://${mediaId}`;
-            } else {
-              throw storageErr;
-            }
-          } else if (input.mediaType === 'audio') {
-            await pinAudioBlobForOffline(
-              {
-                id: mediaId,
-                title: cleanTitle,
-                artist: cleanArtist || 'सतगुरु कबीर साहेब आश्रम',
-                category: input.category || 'satsang',
-                duration: input.duration || '05:00',
-              },
-              file
-            );
-            finalUrl = `offline-blob://${mediaId}`;
-          } else {
-            return {
-              success: false,
-              error:
-                'बड़ी वीडियो फ़ाइल के लिए कृपया YouTube लिंक या HTTPS वीडियो URL दर्ज करें (या Firebase Storage सक्षम करें)।',
-            };
-          }
-        }
+      const savedOffline = await saveOfflineMediaFile(file, input.mediaType);
+      finalUrl = savedOffline.mediaUrl;
+      if (input.mediaType === 'audio') {
+        await pinAudioBlobForOffline(
+          {
+            id: mediaId,
+            title: cleanTitle,
+            artist: cleanArtist || 'सतगुरु कबीर साहेब आश्रम',
+            category: input.category || 'satsang',
+            duration: input.duration || '05:00',
+            mediaUrl: finalUrl,
+          },
+          file
+        ).catch(() => {});
       }
     } catch (err: any) {
       return { success: false, error: err?.message || 'फ़ाइल प्रोसेस करने में त्रुटि हुई।' };
     }
   }
 
-  const isLocalOfflineBlob = finalUrl.startsWith('offline-blob://');
-  if (!finalUrl || (!isLocalOfflineBlob && !/^(https:\/\/|data:(image|audio|video)\/)/.test(finalUrl)) || finalUrl.length > 750_000) {
+  const isLocalOfflineBlob =
+    finalUrl.startsWith('offline-blob://') ||
+    finalUrl.startsWith('offline-media://') ||
+    finalUrl.startsWith('/');
+  if (
+    !finalUrl ||
+    (!isLocalOfflineBlob && !/^(https:\/\/|data:(image|audio|video)\/)/.test(finalUrl)) ||
+    finalUrl.length > 750_000
+  ) {
     return {
       success: false,
-      error: 'कृपया मान्य फ़ाइल या HTTPS / YouTube लिंक प्रदान करें।',
+      error: 'कृपया फ़ोन/डिवाइस से फ़ाइल चुनें या मान्य स्थानीय/ऑफ़लाइन लिंक प्रदान करें।',
     };
   }
 
@@ -716,7 +684,7 @@ export async function deleteAdminSacredMedia(mediaId: string): Promise<{ success
   }
 }
 
-export interface BulkCloudinaryImageInput {
+export interface BulkGalleryImageInput {
   url: string;
   titleHi: string;
   titlePb?: string;
@@ -738,17 +706,17 @@ export interface BulkPublishResult {
   error?: string;
 }
 
-export function normalizeCloudinaryUrlForDedup(rawUrl: string): string {
+export function normalizeMediaUrlForDedup(rawUrl: string): string {
   try {
-    const clean = rawUrl.trim().split('?')[0].split('#')[0];
-    return clean.toLowerCase().replace(/\/upload\/(?:[a-z0-9_,-]+\/)*(v\d+\/)?/i, '/upload/');
+    const mapped = mapCloudinaryToLocalAsset(rawUrl);
+    return mapped.trim().split('?')[0].split('#')[0].toLowerCase();
   } catch {
     return rawUrl.trim().toLowerCase();
   }
 }
 
-export async function bulkPublishCloudinaryGalleryImages(
-  entries: BulkCloudinaryImageInput[]
+export async function bulkPublishOfflineGalleryImages(
+  entries: BulkGalleryImageInput[]
 ): Promise<BulkPublishResult> {
   if (!Array.isArray(entries) || entries.length === 0) {
     return {
@@ -768,7 +736,7 @@ export async function bulkPublishCloudinaryGalleryImages(
 
   existingItems.forEach((it) => {
     if (it.mediaUrl) {
-      seenUrls.add(normalizeCloudinaryUrlForDedup(it.mediaUrl));
+      seenUrls.add(normalizeMediaUrlForDedup(it.mediaUrl));
     }
   });
 
@@ -783,16 +751,20 @@ export async function bulkPublishCloudinaryGalleryImages(
   for (let idx = 0; idx < entries.length; idx++) {
     const entry = entries[idx];
     const rawUrl = (entry.url || '').trim();
-    if (!rawUrl || !/^https?:\/\//i.test(rawUrl)) continue;
+    if (!rawUrl) continue;
 
-    const dedupKey = normalizeCloudinaryUrlForDedup(rawUrl);
+    const mappedUrl = mapCloudinaryToLocalAsset(rawUrl);
+    if (!mappedUrl) continue;
+
+    const dedupKey = normalizeMediaUrlForDedup(mappedUrl);
     if (seenUrls.has(dedupKey)) {
       skippedDuplicates++;
       continue;
     }
     seenUrls.add(dedupKey);
 
-    const optimizedUrl = optimizeCloudinaryImageUrl(rawUrl);
+    const optimizedUrl = mappedUrl;
+    const isOfflineMediaOnly = mappedUrl.startsWith('offline-media://') || mappedUrl.startsWith('offline-blob://');
     const mediaId = `sm_img_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 7)}`;
     const cleanTitle = normalizeMediaCommentary(entry.titleHi || 'सतगुरु कबीर साहेब पावन दर्शन').slice(0, 200);
     const cleanTitlePb = entry.titlePb ? normalizeMediaCommentary(entry.titlePb).slice(0, 200) : undefined;
@@ -834,8 +806,8 @@ export async function bulkPublishCloudinaryGalleryImages(
 
     newItems.push(createdItem);
 
-    // Save directly to Firestore when verified Google Admin session is active
-    if (canSyncToFirestore) {
+    // Save directly to Firestore when verified Google Admin session is active and asset is non-device-local
+    if (canSyncToFirestore && !isOfflineMediaOnly) {
       try {
         const payload: Record<string, unknown> = {
           mediaType: 'image',

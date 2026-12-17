@@ -1,4 +1,4 @@
-const CACHE_NAME = 'saheb-world-v1.5.0';
+const CACHE_NAME = 'saheb-world-v1.6.0';
 const MEDIA_CACHE_NAME = 'saheb-world-media-v1';
 const MEDIA_MAX_ENTRIES = 300;
 const PRESERVED_CACHES = new Set([
@@ -13,6 +13,17 @@ const PRECACHE_URLS = [
   '/index.html',
   '/manifest.webmanifest',
   '/saheb_world_logo_main.jpg',
+  '/images/saheb_world_logo_main.jpg',
+  '/images/seal_01.jpg',
+  '/images/seal_02.jpg',
+  '/images/seal_03.jpg',
+  '/images/Charoyug_01.jpg',
+  '/images/Satguru_ji_02.jpg',
+  '/images/Satguru_ji_03.jpg',
+  '/images/Satguruji_04.jpg',
+  '/images/Satguru_ji_05.jpg',
+  '/images/Sahebji_20.jpg',
+  '/images/Ulta_variksh.jpg',
   '/Saheb_World_icon.jpg',
   '/icon-192.png',
   '/icon-512.png',
@@ -76,8 +87,6 @@ async function putWithCap(cacheName, request, response, maxEntries) {
 
 function isMediaUrl(url) {
   return (
-    url.hostname === 'res.cloudinary.com' ||
-    url.hostname.endsWith('.cloudinary.com') ||
     url.hostname.endsWith('.imgur.com') ||
     url.hostname.endsWith('.githubusercontent.com')
   );
@@ -115,7 +124,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-First strategy for Cloudinary and remote media images
+  // Cache-First strategy for static remote mirror assets
   if (isMediaUrl(reqUrl)) {
     event.respondWith(
       caches.open(MEDIA_CACHE_NAME).then(async (cache) => {

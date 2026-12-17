@@ -22,7 +22,7 @@ import {
 } from '../services/customPortraitStore';
 import { sacredHaptics } from '../services/haptics';
 import { SATYANAAM_SACRED_DOHAS, Slot14FocusSection } from '../data/satyanaamDohas';
-import { getRawCloudinaryUrl, optimizeCloudinaryImageUrl } from '../utils/cloudinaryOptimizer';
+import { OfflineMediaImage } from './OfflineMediaImage';
 
 interface RosePetalShowerProps {
   isOpen: boolean;
@@ -379,17 +379,10 @@ export const RosePetalShower: React.FC<RosePetalShowerProps> = ({
                 className="relative w-full h-full rounded-full border-3 overflow-hidden shadow-xl ring-2 ring-amber-400/30 flex items-center justify-center bg-gradient-to-b from-amber-50 to-amber-100 dark:from-zinc-900 dark:to-zinc-950"
               >
                 {portraitState.imageData ? (
-                  <img
-                    src={optimizeCloudinaryImageUrl(portraitState.imageData)}
+                  <OfflineMediaImage
+                    src={portraitState.imageData}
+                    fallbackSrc="/images/Satguru_ji_02.jpg"
                     alt="Satguru Kabir Saheb"
-                    onError={(e) => {
-                      const imgEl = e.currentTarget as HTMLImageElement;
-                      const rawUrl = getRawCloudinaryUrl(portraitState.imageData);
-                      if (rawUrl && !imgEl.dataset.rawFallbackApplied && imgEl.src !== rawUrl) {
-                        imgEl.dataset.rawFallbackApplied = '1';
-                        imgEl.src = rawUrl;
-                      }
-                    }}
                     className={`w-full h-full ${portraitState.objectFit === 'cover' ? 'object-cover' : 'object-contain'} select-none`}
                   />
                 ) : (

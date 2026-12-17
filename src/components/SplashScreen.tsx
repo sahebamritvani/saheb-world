@@ -110,12 +110,12 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
               className="absolute z-10 w-[190px] h-[190px] sm:w-[220px] sm:h-[220px] rounded-full border-[4px] shadow-2xl flex items-center justify-center overflow-hidden"
             >
               <img 
-                src="/saheb_world_logo_main.jpg" 
+                src="/images/saheb_world_logo_main.jpg" 
                 onError={(e) => {
                   const imgEl = e.currentTarget;
-                  if (!imgEl.dataset.cdnFallback) {
-                    imgEl.dataset.cdnFallback = '1';
-                    imgEl.src = 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797096804/saheb_world_logo_main.jpg';
+                  if (!imgEl.dataset.localFallback) {
+                    imgEl.dataset.localFallback = '1';
+                    imgEl.src = '/saheb_world_logo_main.jpg';
                   }
                 }}
                 alt="Saheb World - Satguru Kabir Saheb"

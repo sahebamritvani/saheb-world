@@ -57,6 +57,7 @@ import { BANDICHHOD_VANDANA_RECORD } from '../data/nitnem/bandichhodVandana';
 import { MASTER_NITNEM_INDEX } from '../data/nitnemMasterIndex';
 import { db } from '../lib/firebase';
 import { doc, getDoc, setDoc, onSnapshot, deleteField, collection, deleteDoc, query, limit } from 'firebase/firestore';
+import { mapCloudinaryToLocalAsset } from './offlineMediaStore';
 
 export const ADMIN_SLOTS_UPDATED_EVENT = 'sahebworld:admin-slots-updated';
 export const SAHEB_DATA_UPDATED_EVENT = 'saheb-data-updated';
@@ -1503,9 +1504,9 @@ const RAW_ADMIN_GRANTH_SLOTS: AdminGranthSlotDefinition[] = [
     targetSlug: 'satsang-video',
     targetViews: ['satsang-video'],
     description: {
-      hi: 'केवल Cloudinary .mp4 (MEDIA_TYPE: video) पावन सत्संग वीडियो प्रविष्टियाँ',
-      pb: 'ਕੇਵਲ Cloudinary .mp4 (MEDIA_TYPE: video) ਪਾਵਨ ਸਤਿਸੰਗ ਵੀਡੀਓ ਇੰਦਰਾਜ',
-      en: 'Cloudinary .mp4 (MEDIA_TYPE: video) Satsang video entries only',
+      hi: 'ऑफ़लाइन फ़ाइल व MP4 (MEDIA_TYPE: video) पावन सत्संग वीडियो प्रविष्टियाँ',
+      pb: 'ਆਫ਼ਲਾਈਨ ਫ਼ਾਈਲ ਤੇ MP4 (MEDIA_TYPE: video) ਪਾਵਨ ਸਤਿਸੰਗ ਵੀਡੀਓ ਇੰਦਰਾਜ',
+      en: 'Offline & MP4 (MEDIA_TYPE: video) Satsang video entries',
     },
   },
   {
@@ -3282,26 +3283,18 @@ export async function injectSlotJson(
   try {
     let parsedObj = JSON.parse(normalizedRaw);
     if (canonicalId === 'slot-21-damakheda-index' && Array.isArray(parsedObj)) {
-      const sanitizeCloudinaryEntry = (entry: any) => {
+      const sanitizeOfflineMediaEntry = (entry: any) => {
         if (!entry || typeof entry !== 'object') return entry;
         const rawUrl = String(entry.imageUrl || entry.image || '').trim();
-        if (
-          rawUrl &&
-          /^https:\/\/res\.cloudinary\.com\//i.test(rawUrl) &&
-          /\/upload\//i.test(rawUrl) &&
-          !/\/upload\/[^/]*(?:f_auto|q_auto)/i.test(rawUrl)
-        ) {
-          const idx = rawUrl.toLowerCase().indexOf('/upload/');
-          const prefix = rawUrl.slice(0, idx);
-          const rest = rawUrl.slice(idx + '/upload/'.length);
+        if (rawUrl && /cloudinary\.com/i.test(rawUrl)) {
           return {
             ...entry,
-            imageUrl: `${prefix}/upload/f_auto,q_auto/${rest}`,
+            imageUrl: mapCloudinaryToLocalAsset(rawUrl),
           };
         }
         return entry;
       };
-      parsedObj = parsedObj.map(sanitizeCloudinaryEntry).filter(Boolean);
+      parsedObj = parsedObj.map(sanitizeOfflineMediaEntry).filter(Boolean);
     }
     const sortedObj = sortSlotPayloadAscending(parsedObj);
     normalizedRaw = JSON.stringify(sortedObj, null, 2);

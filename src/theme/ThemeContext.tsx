@@ -71,7 +71,7 @@ export function resolveLineHeightClass(lh?: LineHeightOption | string | null): s
       return 'leading-[1.85]';
   }
 }
-// Curated Sacred Gradient Backgrounds (ready for future Cloudinary wallpapers)
+// Curated Sacred Gradient Backgrounds (ready for offline local wallpapers)
 const whiteLotusArchesGradient = 'linear-gradient(135deg, #06283D 0%, #1363DF 50%, #DFF6FF 100%)';
 const magharDhamGradient = 'linear-gradient(135deg, #2D1405 0%, #92400E 55%, #FDE68A 100%)';
 const kabirChauraKashiGradient = 'linear-gradient(135deg, #1E0D05 0%, #7C2D12 55%, #F59E0B 100%)';

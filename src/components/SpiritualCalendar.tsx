@@ -41,8 +41,7 @@ import {
   stripSmartPasteTags,
 } from '../utils/textSanitizer';
 
-const OFFICIAL_LOGO_URL =
-  'https://res.cloudinary.com/h2q54ogt/image/upload/v1797096804/saheb_world_logo_main.jpg';
+const OFFICIAL_LOGO_URL = '/images/saheb_world_logo_main.jpg';
 
 const SADHNA_CHECKIN_STORAGE_KEY = 'sahebworld_jantri_sadhna_checkins_v1';
 

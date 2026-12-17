@@ -186,7 +186,11 @@ function extractSlot31AudioTracks(): AudioTrack[] {
         ? [stripSmartPasteTags(item.description).trim()]
         : [];
       const detectedUrlInLines = linesArr.find(
-        (l) => l.startsWith('https://') || l.startsWith('http://') || l.startsWith('offline-blob://')
+        (l) =>
+          l.startsWith('https://') ||
+          l.startsWith('http://') ||
+          l.startsWith('offline-blob://') ||
+          l.startsWith('offline-media://')
       );
 
       const mediaUrlRaw = String(
@@ -693,9 +697,9 @@ export const AudioLibrary: React.FC<AudioLibraryProps> = ({ language, onClose })
     setIsPublishing(false);
     if (res.success) {
       setAdminStatusMsg(
-        res.item?.mediaUrl.startsWith('offline-blob://')
+        res.item?.mediaUrl.startsWith('offline-blob://') || res.item?.mediaUrl.startsWith('offline-media://')
           ? '✓ पावन ऑडियो सुरक्षित रूप से ऑफ़लाइन स्टोरेज व लाइब्रेरी में सेव हो गया!'
-          : '✓ पावन ऑडियो सफलतापूर्वक क्लाउड व ऑफ़लाइन कैश में प्रकाशित हो गया!'
+          : '✓ पावन ऑडियो सफलतापूर्वक ऑफ़लाइन लाइब्रेरी में प्रकाशित हो गया!'
       );
       setUploadTitle('');
       setUploadDescription('');

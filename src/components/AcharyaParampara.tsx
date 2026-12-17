@@ -32,11 +32,8 @@ import {
   purifyCommentaryText,
   strictNumericalCompare,
 } from '../utils/sahebDataStore';
-import { optimizeCloudinaryImageUrl } from '../utils/cloudinaryOptimizer';
-
-const FOUR_YUGA_BANNER_RAW_URL =
-  'https://res.cloudinary.com/h2q54ogt/image/upload/v1797093289/Sahebji_20.jpg';
-const FOUR_YUGA_BANNER_OPTIMIZED_URL = optimizeCloudinaryImageUrl(FOUR_YUGA_BANNER_RAW_URL);
+const FOUR_YUGA_BANNER_URL = '/images/Sahebji_20.jpg';
+const FOUR_YUGA_BANNER_FALLBACK_URL = '/images/Charoyug_01.jpg';
 
 interface AcharyaParamparaProps {
   language: Language;
@@ -67,7 +64,7 @@ export const AcharyaParampara: React.FC<AcharyaParamparaProps> = ({
 
   const [slotVanshItems, setSlotVanshItems] = useState<SahebSlotItem[]>(() => getSlotItems(40));
   const [slot40Ready, setSlot40Ready] = useState<boolean>(false);
-  const [bannerImgSrc, setBannerImgSrc] = useState<string>(FOUR_YUGA_BANNER_OPTIMIZED_URL);
+  const [bannerImgSrc, setBannerImgSrc] = useState<string>(FOUR_YUGA_BANNER_URL);
 
   useEffect(() => {
     try {
@@ -258,8 +255,8 @@ export const AcharyaParampara: React.FC<AcharyaParamparaProps> = ({
             loading="lazy"
             decoding="async"
             onError={() => {
-              if (bannerImgSrc !== FOUR_YUGA_BANNER_RAW_URL) {
-                setBannerImgSrc(FOUR_YUGA_BANNER_RAW_URL);
+              if (bannerImgSrc !== FOUR_YUGA_BANNER_FALLBACK_URL) {
+                setBannerImgSrc(FOUR_YUGA_BANNER_FALLBACK_URL);
               }
             }}
             className="w-full h-auto max-h-[440px] object-contain rounded-xl shadow-xs"

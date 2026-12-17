@@ -1,13 +1,45 @@
-import { NitnemSection, NitnemVersePair } from '../types';
-import { MASTER_NITNEM_INDEX } from './nitnemMasterIndex';
-import nitnemCleanData from './nitnem_clean.json';
-import { getInjectedNitnemSections, getNitnemCompositeKey, getScopeFromCategoryId } from '../services/adminSlotInjectorStore';
-import { RAW_CLEARED_TOMBSTONE, getSlotBuiltinOverrides, getSlotDeletedIds, isRawItemDeleted } from '../utils/sahebDataStore';
+import { Language, NitnemSection, NitnemVersePair } from '../types';
+import nitnemMasterIndexJson from './nitnem_master_index.json';
+import nitnemCleanPart1 from './nitnem_clean.json';
+import nitnemCleanPart2 from './nitnem_clean_part2.json';
+import { jantriEvents2026 } from './jantri';
+import { RAW_CLEARED_TOMBSTONE, getSlotBuiltinOverrides, getSlotDeletedIds } from '../utils/sahebDataStore';
 import { stripSmartPasteTags } from '../utils/textSanitizer';
 import { devanagariToGurmukhi } from '../services/transliteration';
 
-export interface MajorGranthCategory {
+export interface CanonicalMasterSubChapter {
   id: string;
+  title: { hi: string; pb: string; en: string };
+}
+
+export interface CanonicalMasterChapter {
+  order: number;
+  id: string;
+  title: { hi: string; pb: string; en: string };
+  subChapters?: CanonicalMasterSubChapter[];
+}
+
+export interface CanonicalMasterSection {
+  sectionNumber: number;
+  sectionId: string;
+  title: { hi: string; pb: string; en: string };
+  chapters: CanonicalMasterChapter[];
+}
+
+export interface CanonicalMasterIndex {
+  granth: { hi: string; pb: string; en: string };
+  slotNumber: number;
+  sections: CanonicalMasterSection[];
+}
+
+export const NITNEM_MASTER_INDEX_DATA: CanonicalMasterIndex =
+  nitnemMasterIndexJson as CanonicalMasterIndex;
+
+export type NitnemMajorCategoryId = NonNullable<NitnemSection['majorCategoryId']>;
+
+export interface MajorGranthCategory {
+  id: NitnemMajorCategoryId;
+  sectionId: string;
   title: {
     hi: string;
     pb: string;
@@ -16,485 +48,394 @@ export interface MajorGranthCategory {
   iconName: string;
 }
 
-export const MAJOR_GRANTH_CATEGORIES: MajorGranthCategory[] = [
-  {
-    id: 'prabhat-path',
-    title: {
-      hi: '१. प्रभात (प्रातः) पाठ',
-      pb: '੧. ਪ੍ਰਭਾਤ (ਪ੍ਰਾਤਹ) ਪਾਠ',
-      en: '1. Prabhat (Morning) Path',
-    },
-    iconName: 'Sun',
-  },
-  {
-    id: 'sandhya-path',
-    title: {
-      hi: '२. मूल संध्या पाठ',
-      pb: '੨. ਮੂਲ ਸੰਧਿਆ ਪਾਠ',
-      en: '2. Mool Sandhya (Evening) Path',
-    },
-    iconName: 'Moon',
-  },
-  {
-    id: 'gayatri',
-    title: {
-      hi: '३. गायत्री',
-      pb: '੩. ਗਾਇਤਰੀ',
-      en: '3. Gayatri',
-    },
-    iconName: 'Sparkles',
-  },
-  {
-    id: 'poonam-mahatmya',
-    title: {
-      hi: '४. पूनो महात्म्य पाठ',
-      pb: '੪. ਪੂਨੋ ਮਹਾਤਮਯ ਪਾਠ',
-      en: '4. Poonam Mahatmya Path',
-    },
-    iconName: 'Moon',
-  },
-  {
-    id: 'chalisa',
-    title: {
-      hi: '५. सतगुरु कबीर चालीसा पाठ',
-      pb: '੫. ਸਤਿਗੁਰੂ ਕਬੀਰ ਚਾਲੀਸਾ ਪਾਠ',
-      en: '5. Satguru Kabir Chalisa Path',
-    },
-    iconName: 'Scroll',
-  },
-  {
-    id: 'barahmasi',
-    title: {
-      hi: '६. बारहमासी पाठ',
-      pb: '੬. ਬਾਰਹਮਾਸੀ ਪਾਠ',
-      en: '6. Barahmasi Path',
-    },
-    iconName: 'Calendar',
-  },
-  {
-    id: 'teesa-yantra',
-    title: {
-      hi: '७. तीसा यंत्र',
-      pb: '੭. ਤੀਸਾ ਯੰਤਰ',
-      en: '7. Teesa Yantra',
-    },
-    iconName: 'Shield',
-  },
-];
+const SECTION_ID_TO_MAJOR_CATEGORY: Record<string, { id: NitnemMajorCategoryId; iconName: string }> = {
+  prabhat: { id: 'prabhat-path', iconName: 'Sun' },
+  sandhya: { id: 'sandhya-path', iconName: 'Moon' },
+  gayatri: { id: 'gayatri', iconName: 'Sparkles' },
+  poono: { id: 'poonam-mahatmya', iconName: 'Moon' },
+  chalisa: { id: 'chalisa', iconName: 'Scroll' },
+  barahmasi: { id: 'barahmasi', iconName: 'Calendar' },
+  teesa: { id: 'teesa-yantra', iconName: 'Shield' },
+};
 
-const MAJOR_CAT_MAP = new Map(MAJOR_GRANTH_CATEGORIES.map((c) => [c.id, c]));
+export const MAJOR_GRANTH_CATEGORIES: MajorGranthCategory[] =
+  NITNEM_MASTER_INDEX_DATA.sections.map((sec) => {
+    const meta = SECTION_ID_TO_MAJOR_CATEGORY[sec.sectionId] || {
+      id: 'prabhat-path' as NitnemMajorCategoryId,
+      iconName: 'BookOpen',
+    };
+    return {
+      id: meta.id,
+      sectionId: sec.sectionId,
+      title: {
+        hi: sec.title.hi,
+        pb: sec.title.pb || sec.title.hi,
+        en: sec.title.en || sec.title.hi,
+      },
+      iconName: meta.iconName,
+    };
+  });
 
-import { PRABHAT_PATH_SECTIONS } from './nitnem/prabhatPath';
-import { SANDHYA_PATH_SECTIONS } from './nitnem/sandhyaPath';
-import { GAYATRI_PATH_SECTIONS } from './nitnem/gayatriPath';
-import { POONAM_MAHATMYA_SECTIONS } from './nitnem/poonamMahatmya';
-import { CHALISA_BARAHMASI_TEESA_SECTIONS } from './nitnem/chalisaBarahmasiTeesa';
+const MAJOR_CAT_MAP = new Map<string, MajorGranthCategory>(
+  MAJOR_GRANTH_CATEGORIES.map((c) => [c.id, c])
+);
 
-export const AUTHENTIC_NITNEM_SECTIONS: NitnemSection[] = [
-  ...PRABHAT_PATH_SECTIONS,
-  ...SANDHYA_PATH_SECTIONS,
-  ...GAYATRI_PATH_SECTIONS,
-  ...POONAM_MAHATMYA_SECTIONS,
-  ...CHALISA_BARAHMASI_TEESA_SECTIONS,
-];
-
-const AUTHENTIC_SECTION_MAP = new Map(AUTHENTIC_NITNEM_SECTIONS.map((sec) => [sec.id, sec]));
-
-interface CleanNitnemStanzaInput {
+interface CleanStanzaInput {
   id?: string;
   type?: NitnemVersePair['type'];
+  hi?: string[];
+  pb?: string[];
+  en?: string[];
   lines?: { hi?: string[]; pb?: string[]; en?: string[] };
   bhavarth?: { hi?: string; pb?: string; en?: string };
 }
 
-interface CleanNitnemChapterInput {
+interface CleanChapterInput {
   id: string;
   order?: number;
+  groupTitle?: { hi?: string; pb?: string; en?: string };
   title?: { hi?: string; pb?: string; en?: string };
-  lines?: { hi?: string[]; pb?: string[]; en?: string[] };
-  stanzas?: CleanNitnemStanzaInput[];
+  stanzas?: CleanStanzaInput[];
   bhavarth?: { hi?: string; pb?: string; en?: string };
 }
 
-interface CleanNitnemSectionInput {
+interface CleanSectionInput {
   sectionId: string;
   sectionNumber?: number;
   title?: { hi?: string; pb?: string; en?: string };
-  chapters?: CleanNitnemChapterInput[];
+  chapters?: CleanChapterInput[];
 }
 
-type NitnemMajorCatId = NonNullable<NitnemSection['majorCategoryId']>;
+interface CleanJsonDocument {
+  sections?: CleanSectionInput[];
+}
 
-const CLEAN_SECTION_ID_TO_CATEGORY: Record<string, NitnemMajorCatId> = {
-  prabhat: 'prabhat-path',
-  sandhya: 'sandhya-path',
-  gayatri: 'gayatri',
-  poonam: 'poonam-mahatmya',
-  chalisa: 'chalisa',
-  barahmasi: 'barahmasi',
-  teesa: 'teesa-yantra',
+/**
+ * Multi-part chapters in nitnem_clean_part2.json mapped cleanly to the canonical chapter IDs
+ * defined in src/data/nitnem_master_index.json.
+ */
+const MULTI_PART_CLEAN_ID_MAP: Record<string, string[]> = {
+  'poono-2': ['poono-2', 'poono-3', 'poono-4', 'poono-5', 'poono-6'],
+  'poono-3': ['poono-7'],
+  'poono-4': ['poono-8'],
+  'poono-5': ['laghu-poono-1', 'laghu-poono-2', 'laghu-poono-3', 'laghu-poono-4', 'laghu-poono-5'],
+  'poono-6': ['laghu-poono-7'],
+  'poono-7': ['laghu-poono-6'],
+  'poono-8': ['barsait-1', 'barsait-2', 'barsait-3'],
+  'chalisa-2': ['chalisa-2', 'chalisa-3'],
+  'teesa-1': ['tisa-yantra-1'],
 };
 
-const CLEAN_CHAPTER_ID_ALIASES: Record<string, string> = {
-  'prabhat-1-aarambh-vandana': 'prabhat-aarambh-vandana',
-  'prabhat-2-mangalacharan': 'prabhat-mangalacharan',
-  'prabhat-3-guru-mahima-1': 'prabhat-guru-mahima-1',
+/**
+ * Legacy ID aliases preserved only so external deep-links (e.g. Purnima calendar link)
+ * resolve directly to the canonical IDs in nitnem_master_index.json.
+ */
+export const LEGACY_NITNEM_ID_ALIASES: Record<string, string> = {
+  'prabhat-aarambh-vandana': 'prabhat-1',
+  'prabhat_1': 'prabhat-1',
+  'prabhat-mangalacharan': 'prabhat-2',
+  'prabhat_2': 'prabhat-2',
+  'prabhat-guru-mahima-1': 'prabhat-3-1',
+  'prabhat_3a': 'prabhat-3-1',
+  'prabhat-guru-mahima-2': 'prabhat-3-2',
+  'prabhat_3b': 'prabhat-3-2',
+  'prabhat-guru-shatak-saar': 'prabhat-3-3',
+  'prabhat_3c': 'prabhat-3-3',
+  'prabhat-sandhya-sakhi': 'prabhat-4',
+  'prabhat-gyan-gudadi': 'prabhat-5',
+  'prabhat-gyan-gudri': 'prabhat-5',
+  'prabhat-dhanakshari': 'prabhat-6',
+  'prabhat-arjinama': 'prabhat-7',
+  'prabhat-aarti-1': 'prabhat-8-1',
+  'prabhat-aarti-2': 'prabhat-8-2',
+  'prabhat-aarti-3': 'prabhat-8-3',
+  'prabhat-aarti-4': 'prabhat-8-4',
+  'prabhat-vinati-1': 'prabhat-9-1',
+  'prabhat-vinati-2': 'prabhat-9-2',
+  'prabhat-pratah-sumiran-aarti': 'prabhat-10',
+  'prabhat-shlok-dhyanam': 'prabhat-11',
+  'prabhat-vinati': 'prabhat-12',
+  'prabhat-samapan-vandana': 'prabhat-13',
+  'sandhya-aarambh-vandana': 'sandhya-1',
+  'sandhya_1': 'sandhya-1',
+  'sandhya-mangalacharan': 'sandhya-2',
+  'sandhya-gauri-1': 'sandhya-3-1',
+  'sandhya-gauri-2': 'sandhya-3-2',
+  'sandhya-gauri-3': 'sandhya-3-3',
+  'sandhya-gauri-4': 'sandhya-3-4',
+  'sandhya-gauri-5': 'sandhya-3-5',
+  'sandhya-prabhat-sandhya-sakhi': 'sandhya-4',
+  'sandhya-sumiran-sandhya-sakhi': 'sandhya-5',
+  'sandhya-gyan-stotra': 'sandhya-6',
+  'sandhya-vigyan-stotra': 'sandhya-7',
+  'sandhya-dayasagar-stuti': 'sandhya-8',
+  'sandhya-adhik-mahima': 'sandhya-9',
+  'sandhya-chetavani-sakhi': 'sandhya-10',
+  'sandhya-sat-ka-shabad': 'sandhya-11',
+  'sandhya-gyan-gudadi': 'sandhya-12',
+  'sandhya-arjinama': 'sandhya-13',
+  'sandhya-ashtak-1': 'sandhya-14-1',
+  'sandhya-ashtak-2': 'sandhya-14-2',
+  'sandhya-ashtak-3': 'sandhya-14-3',
+  'sandhya-dhanakshari': 'sandhya-15',
+  'sandhya-arjinama-2': 'sandhya-16',
+  'sandhya-aarti-1': 'sandhya-17-1',
+  'sandhya-aarti-2': 'sandhya-17-2',
+  'sandhya-aarti-3': 'sandhya-17-3',
+  'sandhya-aarti-4': 'sandhya-17-4',
+  'sandhya-vinati-1': 'sandhya-18-1',
+  'sandhya-vinati-2': 'sandhya-18-2',
+  'sandhya-sandhya-sumiran-aarti': 'sandhya-19',
+  'sandhya-shlok-dhyanam': 'sandhya-20',
+  'sandhya-vinati': 'sandhya-21',
+  'sandhya-samapan-vandana': 'sandhya-22',
+  'gayatri-aadi': 'gayatri-1',
+  'gayatri_1': 'gayatri-1',
+  'gayatri-prabhat': 'gayatri-2',
+  'gayatri-madhyahan': 'gayatri-3',
+  'gayatri-sandhya': 'gayatri-4',
+  'gayatri-madhyan-2': 'gayatri-5',
+  'poonam-vandana': 'poono-1',
+  'poonam_1': 'poono-1',
+  'poonam-vrihat-mahatmya': 'poono-2',
+  'poonam-kahra': 'poono-3',
+  'poonam-mangal': 'poono-4',
+  'poonam-laghu-mahatmya': 'poono-5',
+  'poonam-brat-mahatmya': 'poono-6',
+  'poonam-sadhan-sumiran': 'poono-7',
+  'poonam-barsait-mahatmya': 'poono-8',
+  'chalisa-vandana': 'chalisa-1',
+  'chalisa-path': 'chalisa-2',
+  'barahmasi-path': 'barahmasi-1',
+  'teesa-yantra-path': 'teesa-1',
+  'tisa-yantra-1': 'teesa-1',
 };
 
-function resolveCanonicalCleanChapterId(rawId: string): string {
-  if (CLEAN_CHAPTER_ID_ALIASES[rawId]) {
-    return CLEAN_CHAPTER_ID_ALIASES[rawId];
+export function resolveCanonicalNitnemSectionId(rawId: string): string {
+  if (!rawId) return 'prabhat-1';
+  if (LEGACY_NITNEM_ID_ALIASES[rawId]) {
+    return LEGACY_NITNEM_ID_ALIASES[rawId];
   }
-  return rawId.replace(/^([a-z]+)-\d+-/, '$1-');
+  const lower = rawId.toLowerCase();
+  if (LEGACY_NITNEM_ID_ALIASES[lower]) {
+    return LEGACY_NITNEM_ID_ALIASES[lower];
+  }
+  return rawId;
 }
 
-function isChhandMarkerLine(line: string): NitnemVersePair['type'] | null {
-  const t = line.trim();
-  if (!t) return null;
-  if (/^[-:\[\s]*सोरठा(\s*\([०-९0-9]+\))?[-:\]\s]*$/i.test(t) || /^[-:\[\s]*Sortha(\s*\([0-9]+\))?[-:\]\s]*$/i.test(t)) {
-    return 'sortha';
-  }
-  if (/^[-:\[\s]*चौपाई(\s*\([०-९0-9]+\))?[-:\]\s]*$/i.test(t) || /^[-:\[\s]*Chaupai(\s*\([0-9]+\))?[-:\]\s]*$/i.test(t)) {
-    return 'chaupai';
-  }
-  if (/^[-:\[\s]*साखी(\s*\([०-९0-9]+\))?[-:\]\s]*$/i.test(t) || /^[-:\[\s]*Sakhi(\s*\([0-9]+\))?[-:\]\s]*$/i.test(t)) {
-    return 'sakhi';
-  }
-  if (/^[-:\[\s]*दोहा(\s*\([०-९0-9]+\))?[-:\]\s]*$/i.test(t) || /^[-:\[\s]*Doha(\s*\([0-9]+\))?[-:\]\s]*$/i.test(t)) {
-    return 'doha';
-  }
-  if (/^[-:\[\s]*(पद|गायत्री|आरती|विनती|अष्टक|मंगल)(\s*\([०-९0-9]+\))?[-:\]\s]*$/i.test(t)) {
-    return 'pada';
-  }
-  return null;
-}
-
-function isBareWrapperInvocation(line: string): boolean {
-  const t = line.trim();
-  return (
-    /^[🌹\s।|॥]*(सत्यनाम|ਸਤਯਨਾਮ|satyana?am)[🌹\s।|॥]*$/i.test(t) ||
-    /^[🙏\s।|॥]*(साहेब\s*बंदगी\s*साहेब|ਸਾਹੇਬ\s*ਬੰਦਗੀ\s*ਸਾਹੇਬ|saheb\s*banda?gee?\s*saheb)[🙏\s।|॥]*$/i.test(t)
-  );
-}
-
-function splitSingleLineDoubleCouplet(line: string): string[] {
-  const trimmed = line.trim();
-  // Detect a complete 2-half Sortha/Sakhi packed onto a single line (comma in half 1 + mid danda + comma + ending danda)
-  const match = trimmed.match(/^(.+?,\s*[^।|]+[।|])\s+(.+?,\s*.+?(?:॥|।।|\|\|))\s*$/);
-  if (match) {
-    return [match[1].trim(), match[2].trim()];
-  }
-  return [trimmed];
-}
-
-function buildVersesFromCleanChapter(
-  chapter: CleanNitnemChapterInput,
-  canonicalId: string
-): NitnemVersePair[] {
-  const fallbackAuthVerses = AUTHENTIC_SECTION_MAP.get(canonicalId)?.verses || [];
-  const fallbackBhavarth = chapter.bhavarth
-    ? {
-        hi: chapter.bhavarth.hi || '',
-        pb: chapter.bhavarth.pb || chapter.bhavarth.hi || '',
-        en: chapter.bhavarth.en || '',
+const CLEAN_CHAPTER_BY_ID: Map<string, CleanChapterInput> = (() => {
+  const map = new Map<string, CleanChapterInput>();
+  const docs = [nitnemCleanPart1 as CleanJsonDocument, nitnemCleanPart2 as CleanJsonDocument];
+  for (const doc of docs) {
+    for (const sec of doc.sections || []) {
+      for (const ch of sec.chapters || []) {
+        if (ch?.id && !map.has(ch.id)) {
+          map.set(ch.id, ch);
+        }
       }
-    : undefined;
-
-  if (Array.isArray(chapter.stanzas) && chapter.stanzas.length > 0) {
-    return chapter.stanzas.map((st, idx) => {
-      const stHi = st.lines?.hi || [];
-      const stPb = st.lines?.pb || [];
-      const stEn = st.lines?.en || [];
-      const bh = st.bhavarth || fallbackBhavarth;
-      return {
-        id: st.id || `${canonicalId}-clean-${idx + 1}`,
-        type: st.type || 'chaupai',
-        lines: { hi: stHi, pb: stPb, en: stEn },
-        ...(bh
-          ? {
-              bhavarth: {
-                hi: bh.hi || '',
-                pb: bh.pb || bh.hi || '',
-                en: bh.en || '',
-              },
-              englishTranslation: bh.en || '',
-            }
-          : {}),
-      };
-    });
-  }
-
-  const rawHi = chapter.lines?.hi || [];
-  const rawPb = chapter.lines?.pb || [];
-  const rawEn = chapter.lines?.en || [];
-  const maxLen = Math.max(rawHi.length, rawPb.length, rawEn.length);
-  if (maxLen === 0) return [];
-
-  const cleanRows: Array<{ hi: string; pb: string; en: string }> = [];
-  for (let i = 0; i < maxLen; i++) {
-    const h = (rawHi[i] ?? '').trim();
-    const p = (rawPb[i] ?? h).trim();
-    const e = (rawEn[i] ?? h).trim();
-    if (!h && !p && !e) continue;
-
-    // Skip redundant title line at index 0
-    if (
-      i === 0 &&
-      chapter.title?.hi &&
-      (h === chapter.title.hi.trim() || h.replace(/\s+/g, '') === chapter.title.hi.replace(/\s+/g, ''))
-    ) {
-      continue;
-    }
-
-    // Skip bare opening/closing wrappers so NitnemGutkaReader doesn't duplicate them
-    if (isBareWrapperInvocation(h)) {
-      continue;
-    }
-
-    cleanRows.push({ hi: h, pb: p, en: e });
-  }
-
-  if (cleanRows.length === 0) return [];
-
-  // Invocation-style chapters without chhand markers (e.g. Aarambh Vandana) stay as one unified continuous block
-  const hasAnyChhandOrDoubleDanda = cleanRows.some(
-    (r) => Boolean(isChhandMarkerLine(r.hi)) || /(?:॥|।।|\|\|)\s*$/.test(r.hi)
-  );
-  if (!hasAnyChhandOrDoubleDanda) {
-    return [
-      {
-        id: `${canonicalId}-clean-1`,
-        type: 'vandana',
-        lines: {
-          hi: cleanRows.map((r) => r.hi),
-          pb: cleanRows.map((r) => r.pb),
-          en: cleanRows.map((r) => r.en),
-        },
-        ...(fallbackBhavarth
-          ? {
-              bhavarth: fallbackBhavarth,
-              englishTranslation: fallbackBhavarth.en,
-            }
-          : {}),
-      },
-    ];
-  }
-
-  // Group couplet chapters cleanly into 2-line stanzas while preserving inline chhand headers
-  const stanzas: NitnemVersePair[] = [];
-  let activeType: NitnemVersePair['type'] = 'chaupai';
-  let pendingHeader: { hi: string; pb: string; en: string } | null = null;
-  let buffer: Array<{ hi: string; pb: string; en: string }> = [];
-
-  const flushBuffer = () => {
-    if (buffer.length === 0) return;
-    const verseIdx = stanzas.length;
-    const hiLines: string[] = [];
-    const pbLines: string[] = [];
-    const enLines: string[] = [];
-
-    if (pendingHeader) {
-      hiLines.push(pendingHeader.hi);
-      pbLines.push(pendingHeader.pb);
-      enLines.push(pendingHeader.en);
-      pendingHeader = null;
-    }
-
-    buffer.forEach((row) => {
-      hiLines.push(...splitSingleLineDoubleCouplet(row.hi));
-      pbLines.push(...splitSingleLineDoubleCouplet(row.pb));
-      enLines.push(...splitSingleLineDoubleCouplet(row.en));
-    });
-
-    const matchedAuth = fallbackAuthVerses[verseIdx];
-    const perStanzaBhav = matchedAuth?.bhavarth || fallbackBhavarth;
-
-    stanzas.push({
-      id: matchedAuth?.id || `${canonicalId}-clean-${verseIdx + 1}`,
-      type: matchedAuth?.type || activeType,
-      lines: {
-        hi: hiLines,
-        pb: pbLines,
-        en: enLines,
-      },
-      ...(perStanzaBhav
-        ? {
-            bhavarth: {
-              hi: perStanzaBhav.hi || '',
-              pb: perStanzaBhav.pb || perStanzaBhav.hi || '',
-              en: perStanzaBhav.en || '',
-            },
-            englishTranslation: perStanzaBhav.en || '',
-          }
-        : {}),
-    });
-
-    buffer = [];
-  };
-
-  for (let i = 0; i < cleanRows.length; i++) {
-    const row = cleanRows[i];
-    const chhandType = isChhandMarkerLine(row.hi);
-    if (chhandType) {
-      flushBuffer();
-      activeType = chhandType;
-      pendingHeader = row;
-      continue;
-    }
-
-    const splitParts = splitSingleLineDoubleCouplet(row.hi);
-    if (splitParts.length === 2) {
-      flushBuffer();
-      buffer.push(row);
-      flushBuffer();
-      continue;
-    }
-
-    buffer.push(row);
-    const endsDouble = /(?:॥|।।|\|\|)\s*$/.test(row.hi);
-    const nextRow = cleanRows[i + 1];
-    const nextIsMarker = nextRow ? Boolean(isChhandMarkerLine(nextRow.hi)) : true;
-
-    // 2 lines per couplet stanza (both in Sakhi/Sortha where line 1 ends with single । and line 2 with ॥,
-    // and in Chaupai where each line ends with ॥ and two lines form 1 full stanza)
-    if (buffer.length >= 2 || (endsDouble && nextIsMarker)) {
-      flushBuffer();
-    }
-  }
-  flushBuffer();
-
-  return stanzas;
-}
-
-const CLEAN_NITNEM_CHAPTER_MAP: Map<string, NitnemSection> = (() => {
-  const map = new Map<string, NitnemSection>();
-  const rawJson = nitnemCleanData as { sections?: CleanNitnemSectionInput[] };
-  for (const sec of rawJson.sections || []) {
-    const majorCategoryId: NitnemMajorCatId =
-      CLEAN_SECTION_ID_TO_CATEGORY[sec.sectionId] ||
-      (MAJOR_CAT_MAP.has(sec.sectionId) ? (sec.sectionId as NitnemMajorCatId) : 'prabhat-path');
-    const catMeta = MAJOR_CAT_MAP.get(majorCategoryId);
-    const majorCategoryTitle = catMeta?.title || {
-      hi: sec.title?.hi || '',
-      pb: sec.title?.pb || sec.title?.hi || '',
-      en: sec.title?.en || sec.title?.hi || '',
-    };
-
-    for (const ch of sec.chapters || []) {
-      const canonicalId = resolveCanonicalCleanChapterId(ch.id);
-      const verses = buildVersesFromCleanChapter(ch, canonicalId);
-      const existingAuth = AUTHENTIC_SECTION_MAP.get(canonicalId);
-      const chTitle = {
-        hi: ch.title?.hi || existingAuth?.title.hi || '',
-        pb: ch.title?.pb || existingAuth?.title.pb || ch.title?.hi || '',
-        en: ch.title?.en || existingAuth?.title.en || ch.title?.hi || '',
-      };
-
-      map.set(canonicalId, {
-        id: canonicalId,
-        majorCategoryId,
-        majorCategoryTitle,
-        subGroup: majorCategoryTitle.hi,
-        order: ch.order,
-        title: chTitle,
-        subtitle: existingAuth?.subtitle || {
-          hi: 'पावन नितनेम पाठ',
-          pb: 'ਪਾਵਨ ਨਿਤਨੇਮ ਪਾਠ',
-          en: 'Sacred Nitnem Recitation',
-        },
-        iconName: catMeta?.iconName || existingAuth?.iconName || 'BookOpen',
-        estimatedMinutes: Math.max(3, Math.ceil(verses.length * 0.45)),
-        totalVerses: verses.length,
-        verses,
-        ...(existingAuth?.lifeMessage ? { lifeMessage: existingAuth.lifeMessage } : {}),
-      });
     }
   }
   return map;
 })();
 
-const MASTER_INDEX_TITLE_BY_SECTION_ID = new Map<string, { hi: string; pb: string; en: string }>();
-MASTER_NITNEM_INDEX.granth_suchi.forEach((granth) => {
-  granth.sub_chapters.forEach((sub) => {
-    const secId = sub.section_id || sub.id;
-    MASTER_INDEX_TITLE_BY_SECTION_ID.set(secId, {
-      hi: sub.hindi,
-      pb: sub.punjabi,
-      en: sub.english || sub.hindi,
-    });
+function inferVerseType(chapterId: string, linesHi: string[]): NitnemVersePair['type'] {
+  const joined = linesHi.join(' ');
+  if (chapterId.endsWith('-1') && (chapterId.startsWith('prabhat-') || chapterId.startsWith('sandhya-') || chapterId.startsWith('poono-') || chapterId.startsWith('chalisa-'))) {
+    return 'vandana';
+  }
+  if (chapterId.endsWith('-2') && (chapterId.startsWith('prabhat-') || chapterId.startsWith('sandhya-'))) {
+    return 'mangal';
+  }
+  if (chapterId.includes('-8-') || chapterId.includes('-17-') || chapterId.endsWith('-10') || chapterId.endsWith('-19')) {
+    return 'aarti';
+  }
+  if (joined.includes('साखी')) return 'sakhi';
+  if (joined.includes('सोरठा')) return 'sortha';
+  if (joined.includes('दोहा')) return 'doha';
+  if (chapterId.startsWith('prabhat-4') || chapterId.startsWith('sandhya-4') || chapterId.startsWith('sandhya-5') || chapterId.startsWith('sandhya-10')) {
+    return 'sakhi';
+  }
+  return 'chaupai';
+}
+
+function buildVersesForCanonicalChapter(canonicalId: string): NitnemVersePair[] {
+  const sourceIds = MULTI_PART_CLEAN_ID_MAP[canonicalId] || [canonicalId];
+  const stanzas: CleanStanzaInput[] = [];
+
+  for (const srcId of sourceIds) {
+    const ch = CLEAN_CHAPTER_BY_ID.get(srcId);
+    if (ch?.stanzas && Array.isArray(ch.stanzas)) {
+      stanzas.push(...ch.stanzas);
+    }
+  }
+
+  return stanzas.map((st, idx) => {
+    const hiLines = (st.hi && st.hi.length > 0 ? st.hi : st.lines?.hi || []).map((l) => String(l));
+    const pbLines = (st.pb && st.pb.length > 0 ? st.pb : st.lines?.pb || []).map((l) => String(l));
+    const enLines = (st.en && st.en.length > 0 ? st.en : st.lines?.en || []).map((l) => String(l));
+    const bh = st.bhavarth;
+
+    return {
+      id: st.id || `${canonicalId}-stanza-${idx + 1}`,
+      type: st.type || inferVerseType(canonicalId, hiLines),
+      lines: {
+        hi: hiLines,
+        pb: pbLines.length > 0 ? pbLines : hiLines.map((l) => devanagariToGurmukhi(l)),
+        en: enLines,
+      },
+      ...(bh && (bh.hi || bh.pb || bh.en)
+        ? {
+            bhavarth: {
+              hi: bh.hi || '',
+              pb: bh.pb || bh.hi || '',
+              en: bh.en || '',
+            },
+            ...(bh.en ? { englishTranslation: bh.en } : {}),
+          }
+        : {}),
+    };
   });
-});
+}
 
 /**
- * Complete 67-chapter Nitnem Gutka Saheb sections initialized cleanly from nitnemMasterIndex.json & nitnem_clean.json.
+ * Complete Nitnem Gutka Saheb sections initialized exclusively from
+ * src/data/nitnem_master_index.json + src/data/nitnem_clean.json (+ part2).
  */
 export const NITNEM_SECTION_STUBS: NitnemSection[] = (() => {
-  let flatIdx = 0;
-  return MASTER_NITNEM_INDEX.granth_suchi.flatMap((granth) => {
-    const catMeta = MAJOR_CAT_MAP.get(granth.major_category_id);
-    const majorCategoryTitle = catMeta?.title || {
-      hi: granth.hindi_title,
-      pb: granth.punjabi_title,
-      en: granth.english_title || granth.hindi_title,
+  const list: NitnemSection[] = [];
+  let globalChapterCounter = 0;
+
+  for (const sec of NITNEM_MASTER_INDEX_DATA.sections) {
+    const catMeta = SECTION_ID_TO_MAJOR_CATEGORY[sec.sectionId] || {
+      id: 'prabhat-path' as NitnemMajorCategoryId,
+      iconName: 'BookOpen',
+    };
+    const majorCatObj = MAJOR_CAT_MAP.get(catMeta.id);
+    const majorCategoryTitle = majorCatObj?.title || {
+      hi: sec.title.hi,
+      pb: sec.title.pb || sec.title.hi,
+      en: sec.title.en || sec.title.hi,
     };
 
-    return granth.sub_chapters.map((sub) => {
-      const secId = sub.section_id || sub.id;
-      const cleanSec = CLEAN_NITNEM_CHAPTER_MAP.get(secId);
-      const indexTitle = {
-        hi: sub.hindi,
-        pb: sub.punjabi,
-        en: sub.english || sub.hindi,
-      };
+    for (const ch of sec.chapters) {
+      const leaves: Array<{
+        id: string;
+        title: { hi: string; pb: string; en: string };
+        groupTitle?: { hi: string; pb: string; en: string };
+      }> = ch.subChapters && ch.subChapters.length > 0
+        ? ch.subChapters.map((sub) => ({
+            id: sub.id,
+            title: sub.title,
+            groupTitle: ch.title,
+          }))
+        : [{ id: ch.id, title: ch.title }];
 
-      if (cleanSec) {
-        flatIdx++;
-        return {
-          ...cleanSec,
-          majorCategoryId: granth.major_category_id,
-          majorCategoryTitle,
-          subGroup: granth.hindi_title,
+      for (const leaf of leaves) {
+        globalChapterCounter += 1;
+        const verses = buildVersesForCanonicalChapter(leaf.id);
+        const cleanChapter = CLEAN_CHAPTER_BY_ID.get(
+          (MULTI_PART_CLEAN_ID_MAP[leaf.id] || [leaf.id])[0]
+        );
+        const chTitle = {
+          hi: leaf.title.hi || cleanChapter?.title?.hi || '',
+          pb: leaf.title.pb || cleanChapter?.title?.pb || leaf.title.hi,
+          en: leaf.title.en || cleanChapter?.title?.en || leaf.title.hi,
         };
-      }
 
-      let authSec =
-        AUTHENTIC_SECTION_MAP.get(secId) ||
-        AUTHENTIC_NITNEM_SECTIONS.find((s) => s.id === sub.id || s.id === sub.section_id);
-      if (!authSec && AUTHENTIC_NITNEM_SECTIONS[flatIdx]) {
-        authSec = AUTHENTIC_NITNEM_SECTIONS[flatIdx];
-      }
-      flatIdx++;
-
-      if (authSec && authSec.verses && authSec.verses.length > 0) {
-        return {
-          ...authSec,
-          id: secId,
-          title: indexTitle,
-          majorCategoryId: granth.major_category_id,
+        list.push({
+          id: leaf.id,
+          majorCategoryId: catMeta.id,
           majorCategoryTitle,
-          subGroup: granth.hindi_title,
-        };
+          subGroup: leaf.groupTitle ? leaf.groupTitle.hi : majorCategoryTitle.hi,
+          order: ch.order,
+          chapterNumber: globalChapterCounter,
+          title: chTitle,
+          subtitle: leaf.groupTitle
+            ? {
+                hi: leaf.groupTitle.hi,
+                pb: leaf.groupTitle.pb || leaf.groupTitle.hi,
+                en: leaf.groupTitle.en || leaf.groupTitle.hi,
+              }
+            : {
+                hi: majorCategoryTitle.hi,
+                pb: majorCategoryTitle.pb,
+                en: majorCategoryTitle.en,
+              },
+          iconName: catMeta.iconName,
+          estimatedMinutes: Math.max(2, Math.ceil(verses.length * 0.45)),
+          totalVerses: verses.length,
+          verses,
+        });
       }
+    }
+  }
 
-      return {
-        id: secId,
-        majorCategoryId: granth.major_category_id,
-        majorCategoryTitle,
-        subGroup: granth.hindi_title,
-        title: indexTitle,
-        subtitle: {
-          hi: sub.subtitle_hi || 'पावन नितनेम पाठ',
-          pb: sub.subtitle_pb || 'ਪਾਵਨ ਨਿਤਨੇਮ ਪਾਠ',
-          en: sub.subtitle_en || 'Sacred Nitnem Recitation',
-        },
-        iconName: catMeta?.iconName || 'BookOpen',
-        estimatedMinutes: 5,
-        totalVerses: 0,
-        verses: [],
-      };
-    });
-  });
+  return list;
 })();
+
+export const AUTHENTIC_NITNEM_SECTIONS: NitnemSection[] = NITNEM_SECTION_STUBS;
+
+function applyAdminOverrideToSection(
+  sec: NitnemSection,
+  overrides: Record<string, Record<string, unknown>>
+): NitnemSection {
+  const ov = overrides[sec.id];
+  if (!ov) return sec;
+
+  const rawTitle = ov.title as Record<string, string> | string | undefined;
+  const titleHi = stripSmartPasteTags(
+    typeof rawTitle === 'string' ? rawTitle : rawTitle?.hi || sec.title.hi
+  );
+  const titlePb = stripSmartPasteTags(
+    typeof rawTitle === 'object' && rawTitle?.pb ? rawTitle.pb : sec.title.pb || devanagariToGurmukhi(titleHi)
+  );
+  const titleEn = stripSmartPasteTags(
+    typeof rawTitle === 'object' && rawTitle?.en ? rawTitle.en : sec.title.en
+  );
+
+  const rawLines = ov.lines as Record<string, string[]> | string[] | undefined;
+  const linesHi = (
+    Array.isArray(rawLines) ? rawLines : Array.isArray(rawLines?.hi) ? rawLines.hi : []
+  )
+    .map((l) => stripSmartPasteTags(String(l)))
+    .filter(Boolean);
+
+  const bhObj = ov.bhavarth as Record<string, string> | string | undefined;
+  const bhHi = stripSmartPasteTags(typeof bhObj === 'string' ? bhObj : bhObj?.hi || '');
+  const bhEn = stripSmartPasteTags(
+    typeof ov.englishTranslation === 'string'
+      ? ov.englishTranslation
+      : typeof bhObj === 'object' && bhObj?.en
+      ? bhObj.en
+      : ''
+  );
+
+  return {
+    ...sec,
+    title: { hi: titleHi, pb: titlePb, en: titleEn },
+    ...(linesHi.length > 0
+      ? {
+          totalVerses: 1,
+          verses: [
+            {
+              id: `${sec.id}-override-v1`,
+              type: 'sakhi' as const,
+              lines: {
+                hi: linesHi,
+                pb: linesHi.map((l) => devanagariToGurmukhi(l)),
+                en: linesHi,
+              },
+              bhavarth: {
+                hi: bhHi || sec.subtitle?.hi || sec.title.hi,
+                pb: devanagariToGurmukhi(bhHi || sec.subtitle?.hi || sec.title.hi),
+                en: bhEn || bhHi || sec.subtitle?.en || sec.title.en,
+              },
+            },
+          ],
+        }
+      : {}),
+  };
+}
 
 function resolveNitnemSections(): NitnemSection[] {
   const deletedSet = new Set(
@@ -502,115 +443,9 @@ function resolveNitnemSections(): NitnemSection[] {
   );
   const overrides = getSlotBuiltinOverrides(1);
 
-  const isSecDeleted = (sec: NitnemSection, idx: number): boolean => {
-    if (deletedSet.size === 0) return false;
-    const scope = getScopeFromCategoryId(sec.majorCategoryId);
-    return isRawItemDeleted(
-      {
-        id: sec.id,
-        sectionId: scope,
-        compositeKey: getNitnemCompositeKey(scope, sec.title.hi),
-        title: sec.title,
-      },
-      deletedSet,
-      'slot-1-nitnem',
-      idx
-    );
-  };
-
-  const applyOverrideToSection = (sec: NitnemSection): NitnemSection => {
-    const ov = overrides[sec.id] as Record<string, unknown> | undefined;
-    if (!ov) return sec;
-    const rawTitle = ov.title as Record<string, string> | string | undefined;
-    const titleHi = stripSmartPasteTags(
-      typeof rawTitle === 'string' ? rawTitle : rawTitle?.hi || sec.title.hi
-    );
-    const titlePb = stripSmartPasteTags(
-      typeof rawTitle === 'object' && rawTitle?.pb ? rawTitle.pb : devanagariToGurmukhi(titleHi)
-    );
-    const titleEn = stripSmartPasteTags(
-      typeof rawTitle === 'object' && rawTitle?.en ? rawTitle.en : sec.title.en
-    );
-
-    const rawLines = ov.lines as Record<string, string[]> | string[] | undefined;
-    const linesHi = (
-      Array.isArray(rawLines) ? rawLines : Array.isArray(rawLines?.hi) ? rawLines.hi : []
-    )
-      .map((l) => stripSmartPasteTags(String(l)))
-      .filter(Boolean);
-
-    const bhObj = ov.bhavarth as Record<string, string> | string | undefined;
-    const bhHi = stripSmartPasteTags(typeof bhObj === 'string' ? bhObj : bhObj?.hi || '');
-    const bhEn = stripSmartPasteTags(
-      typeof ov.englishTranslation === 'string'
-        ? ov.englishTranslation
-        : typeof bhObj === 'object' && bhObj?.en
-        ? bhObj.en
-        : ''
-    );
-
-    return {
-      ...sec,
-      title: { hi: titleHi, pb: titlePb, en: titleEn },
-      ...(linesHi.length > 0
-        ? {
-            totalVerses: 1,
-            verses: [
-              {
-                id: `${sec.id}-override-v1`,
-                type: 'sakhi' as const,
-                lines: {
-                  hi: linesHi,
-                  pb: linesHi.map((l) => devanagariToGurmukhi(l)),
-                  en: linesHi,
-                },
-                bhavarth: {
-                  hi: bhHi || sec.subtitle?.hi || sec.title.hi,
-                  pb: devanagariToGurmukhi(bhHi || sec.subtitle?.hi || sec.title.hi),
-                  en: bhEn || bhHi || sec.subtitle?.en || sec.title.en,
-                },
-              },
-            ],
-          }
-        : {}),
-    };
-  };
-
-  const patchedStubs = NITNEM_SECTION_STUBS
-    .filter((sec, idx) => !isSecDeleted(sec, idx))
-    .map(applyOverrideToSection);
-
-  // Merge injected Slot #1 data, then strip legacy chapter 0 (1_vani_0_1 / मंगल आरंभ वंदना)
-  // and guarantee clean data from nitnem_clean.json + canonical titles from nitnemMasterIndex.json.
-  const injected = getInjectedNitnemSections(patchedStubs).filter(
-    (sec, idx) =>
-      sec.id !== '1_vani_0_1' &&
-      sec.chapterNumber !== 0 &&
-      !isSecDeleted(sec, idx)
-  );
-
-  return injected.map((sec) => {
-    if (overrides[sec.id]) return sec;
-    const cleanSec = CLEAN_NITNEM_CHAPTER_MAP.get(sec.id);
-    if (cleanSec) {
-      return {
-        ...sec,
-        title: cleanSec.title,
-        subtitle: cleanSec.subtitle,
-        verses: cleanSec.verses,
-        totalVerses: cleanSec.verses.length,
-        estimatedMinutes: cleanSec.estimatedMinutes,
-      };
-    }
-    const masterTitle = MASTER_INDEX_TITLE_BY_SECTION_ID.get(sec.id);
-    if (masterTitle) {
-      return {
-        ...sec,
-        title: masterTitle,
-      };
-    }
-    return sec;
-  });
+  return NITNEM_SECTION_STUBS
+    .filter((sec) => !deletedSet.has(sec.id))
+    .map((sec) => applyAdminOverrideToSection(sec, overrides));
 }
 
 export async function loadNitnemCategorySections(categoryId: string): Promise<NitnemSection[]> {
@@ -636,8 +471,137 @@ export async function loadNitnemSectionById(id: string): Promise<NitnemSection |
 export function getNitnemSectionById(id: string): NitnemSection | undefined {
   const resolved = resolveNitnemSections();
   if (!id) return resolved[0];
-  const exact = resolved.find((s) => s.id === id);
+  const canonicalTarget = resolveCanonicalNitnemSectionId(id);
+  const exact = resolved.find((s) => s.id === canonicalTarget || s.id === id);
   if (exact) return exact;
-  const normalized = id.toLowerCase().replace(/[-_]/g, '');
+  const normalized = canonicalTarget.toLowerCase().replace(/[-_]/g, '');
   return resolved.find((s) => s.id.toLowerCase().replace(/[-_]/g, '') === normalized);
+}
+
+export interface SmartNitnemRecommendation {
+  prahar: 'morning' | 'noon' | 'evening';
+  primaryCategoryId: NitnemMajorCategoryId;
+  primarySectionId: string;
+  title: Record<Language, string>;
+  subtitle: Record<Language, string>;
+  badge: Record<Language, string>;
+  isPurnimaToday: boolean;
+  purnimaTitle?: Record<Language, string>;
+}
+
+export function isDatePurnima(date: Date = new Date()): { isPurnima: boolean; label?: Record<Language, string> } {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  const localIso = `${year}-${month}-${day}`;
+
+  const matchedJantri = jantriEvents2026.find(
+    (e) =>
+      e.date === localIso &&
+      (e.type === 'purnima' ||
+        e.title.hi.includes('पूर्णिमा') ||
+        e.title.en.toLowerCase().includes('purnima'))
+  );
+
+  if (matchedJantri) {
+    return { isPurnima: true, label: matchedJantri.title };
+  }
+
+  const synodicMonth = 29.53058867;
+  const refEpochMs = Date.UTC(2000, 0, 6, 18, 14, 0);
+  const noonUtcMs = Date.UTC(year, date.getMonth(), date.getDate(), 12, 0, 0);
+  const daysSinceRef = (noonUtcMs - refEpochMs) / 86400000;
+  const lunarAge = ((daysSinceRef % synodicMonth) + synodicMonth) % synodicMonth;
+  if (Math.abs(lunarAge - synodicMonth / 2) <= 0.65 && year !== 2026) {
+    return {
+      isPurnima: true,
+      label: {
+        hi: 'पावन पूर्णिमा (पूनो पर्व)',
+        pb: 'ਪਾਵਨ ਪੂਰਨਮਾਸ਼ੀ (ਪੂਨੋ ਪੁਰਬ)',
+        en: 'Sacred Full Moon (Purnima)',
+      },
+    };
+  }
+
+  return { isPurnima: false };
+}
+
+export function getSmartNitnemRecommendation(now: Date = new Date()): SmartNitnemRecommendation {
+  const hour = now.getHours();
+  const minute = now.getMinutes();
+  const timeInMinutes = hour * 60 + minute;
+  const purnimaInfo = isDatePurnima(now);
+
+  if (timeInMinutes >= 240 && timeInMinutes < 690) {
+    return {
+      prahar: 'morning',
+      primaryCategoryId: 'prabhat-path',
+      primarySectionId: 'prabhat-1',
+      badge: {
+        hi: 'प्रभात बेला • निर्धारित पाठ',
+        pb: 'ਪ੍ਰਭਾਤ ਵੇਲਾ • ਨਿਰਧਾਰਤ ਪਾਠ',
+        en: 'Morning Hour • Recommended',
+      },
+      title: {
+        hi: '१. प्रभात (प्रातः) पाठ',
+        pb: '੧. ਪ੍ਰਭਾਤ (ਪ੍ਰਾਤਹ) ਪਾਠ',
+        en: '1. Prabhat (Morning) Path',
+      },
+      subtitle: {
+        hi: 'ब्रह्ममुहूर्त व प्रातःकाल के लिए आरंभ वंदना से समापन वंदना तक नित्य प्रभात पाठ।',
+        pb: 'ਸਵੇਰ ਵੇਲੇ ਲਈ ਆਰੰਭ ਵੰਦਨਾ ਤੋਂ ਸਮਾਪਨ ਵੰਦਨਾ ਤੱਕ ਨਿੱਤ ਪ੍ਰਭਾਤ ਪਾਠ।',
+        en: 'Begin your auspicious morning with Prabhat Path from Aarambh Vandana to Samapan Vandana.',
+      },
+      isPurnimaToday: purnimaInfo.isPurnima,
+      purnimaTitle: purnimaInfo.label,
+    };
+  }
+
+  if (timeInMinutes >= 690 && timeInMinutes < 960) {
+    return {
+      prahar: 'noon',
+      primaryCategoryId: 'gayatri',
+      primarySectionId: 'gayatri-3',
+      badge: {
+        hi: 'मध्याह्न बेला • निर्धारित पाठ',
+        pb: 'ਦੁਪਹਿਰ ਵੇਲਾ • ਨਿਰਧਾਰਤ ਪਾਠ',
+        en: 'Midday Hour • Recommended',
+      },
+      title: {
+        hi: 'मध्याह्न गायत्री (३. गायत्री)',
+        pb: 'ਮਧਿਆਹਨ ਗਾਇਤਰੀ (੩. ਗਾਇਤਰੀ)',
+        en: 'Madhyahn Gayatri (3. Gayatri)',
+      },
+      subtitle: {
+        hi: 'दोपहर के पावन स्मरण हेतु अचिन्त पुरुष की मध्याह्न गायत्री का पाठ करें।',
+        pb: 'ਦੁਪਹਿਰ ਦੇ ਪਵਿੱਤਰ ਸਿਮਰਨ ਲਈ ਮਧਿਆਹਨ ਗਾਇਤਰੀ ਦਾ ਪਾਠ ਕਰੋ।',
+        en: 'Recite Madhyahn Gayatri for serene midday contemplation and remembrance.',
+      },
+      isPurnimaToday: purnimaInfo.isPurnima,
+      purnimaTitle: purnimaInfo.label,
+    };
+  }
+
+  return {
+    prahar: 'evening',
+    primaryCategoryId: 'sandhya-path',
+    primarySectionId: 'sandhya-1',
+    badge: {
+      hi: 'संध्या बेला • निर्धारित पाठ',
+      pb: 'ਸੰਧਿਆ ਵੇਲਾ • ਨਿਰਧਾਰਤ ਪਾਠ',
+      en: 'Evening Hour • Recommended',
+    },
+    title: {
+      hi: '२. मूल संध्या पाठ',
+      pb: '੨. ਮੂਲ ਸੰਧਿਆ ਪਾਠ',
+      en: '2. Mool Sandhya (Evening) Path',
+    },
+    subtitle: {
+      hi: 'सायंकालीन शांति व सतगुरु चरण ध्यान हेतु आरंभ वंदना से मूल संध्या पाठ प्रारंभ करें।',
+      pb: 'ਸ਼ਾਮ ਵੇਲੇ ਦੀ ਸ਼ਾਂਤੀ ਤੇ ਸਤਿਗੁਰੂ ਧਿਆਨ ਲਈ ਮੂਲ ਸੰਧਿਆ ਪਾਠ ਆਰੰਭ ਕਰੋ।',
+      en: 'Observe evening twilight devotion with the complete Mool Sandhya Path.',
+    },
+    isPurnimaToday: purnimaInfo.isPurnima,
+    purnimaTitle: purnimaInfo.label,
+  };
 }

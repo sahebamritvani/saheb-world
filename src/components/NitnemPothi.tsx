@@ -28,13 +28,13 @@ import { speechReciter } from '../services/audioDhun';
 import {
   MAJOR_GRANTH_CATEGORIES,
   loadNitnemCategorySections,
+  getSmartNitnemRecommendation,
 } from '../data/nitnemData';
 import {
   ADMIN_SLOTS_UPDATED_EVENT,
   SAHEB_DATA_UPDATED_EVENT,
 } from '../services/adminSlotInjectorStore';
 import { SAHEB_SLOT_UPDATED_EVENT } from '../utils/sahebDataStore';
-import { getSmartNitnemRecommendation } from '../data/nitnemMasterIndex';
 import { triggerSacredFlowerShower } from '../services/flowerShower';
 import {
   getHaziriState,

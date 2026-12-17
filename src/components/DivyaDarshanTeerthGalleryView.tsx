@@ -14,7 +14,8 @@ import {
 import { Language } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
 import { sacredHaptics } from '../services/haptics';
-import { getRawCloudinaryUrl, optimizeCloudinaryImageUrl } from '../utils/cloudinaryOptimizer';
+import { OfflineMediaImage } from './OfflineMediaImage';
+import { mapCloudinaryToLocalAsset, resolveOfflineMediaUrl } from '../services/offlineMediaStore';
 import { subscribeToSacredMedia, SacredMediaItem } from '../services/sacredMediaService';
 import { ADMIN_SLOTS_UPDATED_EVENT, SAHEB_DATA_UPDATED_EVENT } from '../services/adminSlotInjectorStore';
 import {
@@ -40,21 +41,19 @@ export interface TeerthItem {
 }
 
 /**
- * Normalizes any Cloudinary URL so `/upload/` always contains `f_auto,q_auto/` immediately after it.
- * Rejects Base64 (`data:image/...`) and local `/assets/` paths so Slot 60 strictly uses internet URLs.
+ * Normalizes wallpaper URLs to offline local `/images/...`, `offline-media://`, or valid paths.
  */
-export function normalizeCloudinaryWallpaperUrl(rawUrl: string): string {
+export function normalizeOfflineWallpaperUrl(rawUrl: string): string {
   const trimmed = String(rawUrl || '').trim();
   if (!trimmed) return '';
   if (/^data:/i.test(trimmed) || trimmed.startsWith('/assets/')) return '';
-  if (!/^https?:\/\//i.test(trimmed)) return '';
-  return optimizeCloudinaryImageUrl(trimmed);
+  return mapCloudinaryToLocalAsset(trimmed);
 }
 
 /**
- * Permanent app-wide Cloudinary wallpaper list visible identically to every user.
+ * Permanent app-wide 100% offline local wallpaper list visible identically to every user.
  */
-export const SACRED_CLOUDINARY_WALLPAPERS: TeerthItem[] = [
+export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
   {
     id: 'charoyug-01',
     title: {
@@ -67,9 +66,7 @@ export const SACRED_CLOUDINARY_WALLPAPERS: TeerthItem[] = [
       pb: 'ਸਤਿਯੁਗ ਵਿੱਚ ਸਤਸੁਕ੍ਰਿਤ, ਤ੍ਰੇਤਾ ਵਿੱਚ ਮੁਨਿੰਦਰ, ਦੁਆਪਰ ਵਿੱਚ ਕਰੁਣਾਮਯ ਤੇ ਕਲਜੁਗ ਵਿੱਚ ਕਬੀਰ ਸਾਹੇਬ — ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਯਨਾਮ ਦੀ ਅਮਰ ਜੋਤੀ।',
       en: 'Satsukrit in Sat Yuga, Munindra in Treta, Karunamaya in Dvapara, and Kabir Saheb in Kali Yuga — The Eternal Flame of Satyanaam.',
     },
-    imageUrl: normalizeCloudinaryWallpaperUrl(
-      'https://res.cloudinary.com/h2q54ogt/image/upload/v1797260108/Charoyug_01.jpg'
-    ),
+    imageUrl: '/images/Charoyug_01.jpg',
     order: 0,
   },
   {
@@ -84,9 +81,7 @@ export const SACRED_CLOUDINARY_WALLPAPERS: TeerthItem[] = [
       pb: 'ਦਿਵਯ ਭਗਤੀ ਤੇ ਕਰੁਣਾ ਸਾਗਰ ਪਾਵਨ ਦਰਸ਼ਨ',
       en: 'Divine Grace & Serene Devotion Wallpaper',
     },
-    imageUrl: normalizeCloudinaryWallpaperUrl(
-      'https://res.cloudinary.com/h2q54ogt/image/upload/v1796797457/Satguru_ji_02.jpg'
-    ),
+    imageUrl: '/images/Satguru_ji_02.jpg',
     order: 2,
   },
   {
@@ -101,9 +96,7 @@ export const SACRED_CLOUDINARY_WALLPAPERS: TeerthItem[] = [
       pb: 'ਪਰਮ ਪਾਵਨ ਸਤਗੁਰੂ ਦੇਵ ਦਿਵਯ ਸਰੂਪ ਝਾਕੀ',
       en: 'Pawan Swaroop & Sacred Serenity Wallpaper',
     },
-    imageUrl: normalizeCloudinaryWallpaperUrl(
-      'https://res.cloudinary.com/h2q54ogt/image/upload/v1796797451/Satguru_ji_03.jpg'
-    ),
+    imageUrl: '/images/Satguru_ji_03.jpg',
     order: 3,
   },
   {
@@ -118,9 +111,7 @@ export const SACRED_CLOUDINARY_WALLPAPERS: TeerthItem[] = [
       pb: 'ਅਨੰਤ ਗਿਆਨ ਪ੍ਰਕਾਸ਼ ਤੇ ਸਤਯਨਾਮ ਧਿਆਨ ਵਾਲਪੇਪਰ',
       en: 'Eternal Wisdom & Satyanaam Meditation Wallpaper',
     },
-    imageUrl: normalizeCloudinaryWallpaperUrl(
-      'https://res.cloudinary.com/h2q54ogt/image/upload/v1796797501/Satguruji_04.jpg'
-    ),
+    imageUrl: '/images/Satguruji_04.jpg',
     order: 4,
   },
   {
@@ -135,9 +126,7 @@ export const SACRED_CLOUDINARY_WALLPAPERS: TeerthItem[] = [
       pb: 'ਸਾਧਨਾ ਕਕਸ਼ ਤੇ ਮੋਬਾਈਲ ਹੋਮ-ਸਕ੍ਰੀਨ ਪਾਵਨ ਝਾਕੀ',
       en: 'HD Sacred Shrine & Home Screen Wallpaper',
     },
-    imageUrl: normalizeCloudinaryWallpaperUrl(
-      'https://res.cloudinary.com/h2q54ogt/image/upload/v1796797466/Satguru_ji_05.jpg'
-    ),
+    imageUrl: '/images/Satguru_ji_05.jpg',
     order: 5,
   },
 ];
@@ -160,11 +149,9 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
     }, 4500);
   };
 
-  const getAttachmentUrl = (rawUrl: string): string => {
-    if (rawUrl.includes('res.cloudinary.com') && rawUrl.includes('/upload/')) {
-      return rawUrl.replace('/upload/', '/upload/fl_attachment/');
-    }
-    return rawUrl;
+  const getAttachmentUrl = async (rawUrl: string): Promise<string> => {
+    const resolved = await resolveOfflineMediaUrl(rawUrl);
+    return resolved || mapCloudinaryToLocalAsset(rawUrl);
   };
 
   useEffect(() => {
@@ -257,7 +244,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
 
   const handleDownloadImage = async (item: TeerthItem) => {
     sacredHaptics.mediumTap();
-    const safeUrl = normalizeCloudinaryWallpaperUrl(item.imageUrl);
+    const safeUrl = (await resolveOfflineMediaUrl(item.imageUrl)) || normalizeOfflineWallpaperUrl(item.imageUrl);
     if (!safeUrl) {
       notifyStatus('err', language === 'pb' ? 'ਲਿੰਕ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।' : language === 'en' ? 'Image link unavailable.' : 'चित्र लिंक उपलब्ध नहीं है।');
       return;
@@ -343,7 +330,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
     } catch {
       try {
         const a = document.createElement('a');
-        a.href = getAttachmentUrl(safeUrl);
+        a.href = await getAttachmentUrl(safeUrl);
         a.download = `saheb-world-${item.id}.jpg`;
         document.body.appendChild(a);
         a.click();
@@ -373,7 +360,8 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
     sacredHaptics.lightTap();
     const title = item.title[language] || item.title.hi;
     const sub = item.subtitle[language] || item.subtitle.hi;
-    const shareUrl = normalizeCloudinaryWallpaperUrl(item.imageUrl) || window.location.href;
+    const resolvedShareUrl = await resolveOfflineMediaUrl(item.imageUrl);
+    const shareUrl = resolvedShareUrl && /^https?:\/\//i.test(resolvedShareUrl) ? resolvedShareUrl : window.location.href;
     const txt = `${title} — ${sub}\n${shareUrl}\n।। साहेब बंदगी साहेब ।। 🙏 (Saheb World)`;
     if (navigator.share) {
       try {
@@ -421,14 +409,10 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
       >
         <div className="flex items-center gap-3 min-w-0">
           <div className="w-10 h-10 rounded-full p-0.5 border border-amber-500/60 overflow-hidden bg-amber-500/15 shrink-0">
-            <img
-              src={wallpapers[0]?.imageUrl || SACRED_CLOUDINARY_WALLPAPERS[0]?.imageUrl}
+            <OfflineMediaImage
+              src={wallpapers[0]?.imageUrl || SACRED_OFFLINE_WALLPAPERS[0]?.imageUrl}
+              fallbackSrc="/images/saheb_world_logo_main.jpg"
               alt="Satguru Kabir Saheb Swaroop"
-              crossOrigin="anonymous"
-              referrerPolicy="no-referrer"
-              onError={(e) => {
-                (e.currentTarget as HTMLImageElement).src = '/saheb_world_logo_main.jpg';
-              }}
               className="w-full h-full object-cover rounded-full"
             />
           </div>
@@ -575,25 +559,11 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
                       : 'w-full flex items-center justify-center'
                   }
                 >
-                  <img
-                    src={optimizeCloudinaryImageUrl(item.imageUrl)}
+                  <OfflineMediaImage
+                    src={item.imageUrl}
+                    fallbackSrc="/images/saheb_world_logo_main.jpg"
                     alt={item.title[language] || item.title.hi}
                     loading="lazy"
-                    crossOrigin="anonymous"
-                    referrerPolicy="no-referrer"
-                    onError={(e) => {
-                      const imgEl = e.currentTarget as HTMLImageElement;
-                      const rawUrl = getRawCloudinaryUrl(item.imageUrl);
-                      if (rawUrl && !imgEl.dataset.rawFallbackApplied && imgEl.src !== rawUrl) {
-                        imgEl.dataset.rawFallbackApplied = '1';
-                        imgEl.src = rawUrl;
-                        return;
-                      }
-                      if (!imgEl.dataset.fallbackApplied) {
-                        imgEl.dataset.fallbackApplied = '1';
-                        imgEl.src = '/saheb_world_logo_main.jpg';
-                      }
-                    }}
                     className={
                       imageFitMode === 'cover'
                         ? 'w-full h-full object-cover block rounded-lg'
@@ -743,24 +713,10 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
                       <div className="absolute bottom-1 right-2 text-[11px] text-amber-400 font-serif select-none pointer-events-none">❖═╝</div>
                     </>
                   )}
-                  <img
-                    src={optimizeCloudinaryImageUrl(lightboxItem.imageUrl)}
+                  <OfflineMediaImage
+                    src={lightboxItem.imageUrl}
+                    fallbackSrc="/images/saheb_world_logo_main.jpg"
                     alt={lightboxItem.title[language] || lightboxItem.title.hi}
-                    crossOrigin="anonymous"
-                    referrerPolicy="no-referrer"
-                    onError={(e) => {
-                      const imgEl = e.currentTarget as HTMLImageElement;
-                      const rawUrl = getRawCloudinaryUrl(lightboxItem.imageUrl);
-                      if (rawUrl && !imgEl.dataset.rawFallbackApplied && imgEl.src !== rawUrl) {
-                        imgEl.dataset.rawFallbackApplied = '1';
-                        imgEl.src = rawUrl;
-                        return;
-                      }
-                      if (!imgEl.dataset.fallbackApplied) {
-                        imgEl.dataset.fallbackApplied = '1';
-                        imgEl.src = '/saheb_world_logo_main.jpg';
-                      }
-                    }}
                     className={
                       imageFitMode === 'cover'
                         ? 'w-full h-full object-cover block rounded-lg'

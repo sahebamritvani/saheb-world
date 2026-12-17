@@ -18,7 +18,8 @@ import {
 import { Language } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
 import { sacredHaptics } from '../services/haptics';
-import { getRawCloudinaryUrl, optimizeCloudinaryImageUrl } from '../utils/cloudinaryOptimizer';
+import { OfflineMediaImage } from './OfflineMediaImage';
+import { mapCloudinaryToLocalAsset, resolveOfflineMediaUrl } from '../services/offlineMediaStore';
 import { SacredMediaItem, subscribeToSacredMedia } from '../services/sacredMediaService';
 import { ADMIN_SLOTS_UPDATED_EVENT, SAHEB_DATA_UPDATED_EVENT } from '../services/adminSlotInjectorStore';
 import {
@@ -218,11 +219,9 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
     }, 4500);
   };
 
-  const getAttachmentUrl = (rawUrl: string): string => {
-    if (rawUrl.includes('res.cloudinary.com') && rawUrl.includes('/upload/')) {
-      return rawUrl.replace('/upload/', '/upload/fl_attachment/');
-    }
-    return rawUrl;
+  const getAttachmentUrl = async (rawUrl: string): Promise<string> => {
+    const resolved = await resolveOfflineMediaUrl(rawUrl);
+    return resolved || mapCloudinaryToLocalAsset(rawUrl);
   };
 
   useEffect(() => {
@@ -407,7 +406,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
       );
       return;
     }
-    const cleanUrl = optimizeCloudinaryImageUrl(raw);
+    const cleanUrl = mapCloudinaryToLocalAsset(raw);
     const entry: LocalGalleryEntryInput = {
       id: `local-url-${Date.now()}`,
       title: titleInput.trim() || 'सतगुरु कबीर साहेब पावन दर्शन',
@@ -512,7 +511,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
       return;
     }
 
-    const safeUrl = optimizeCloudinaryImageUrl(item.imageUrl);
+    const safeUrl = (await resolveOfflineMediaUrl(item.imageUrl)) || mapCloudinaryToLocalAsset(item.imageUrl);
     try {
       if (!isGoldBorderOn) {
         if (/^data:/i.test(safeUrl)) {
@@ -611,7 +610,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
     } catch {
       try {
         const a = document.createElement('a');
-        a.href = getAttachmentUrl(safeUrl);
+        a.href = await getAttachmentUrl(safeUrl);
         a.download = `saheb-world-${item.id}.jpg`;
         document.body.appendChild(a);
         a.click();
@@ -641,8 +640,9 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
     sacredHaptics.lightTap();
     const title = item.title[language] || item.title.hi;
     const sub = item.subtitle[language] || item.subtitle.hi;
-    const shareUrl = item.imageUrl && /^https?:\/\//i.test(item.imageUrl)
-      ? optimizeCloudinaryImageUrl(item.imageUrl)
+    const resolvedShareUrl = await resolveOfflineMediaUrl(item.imageUrl);
+    const shareUrl = resolvedShareUrl && /^https?:\/\//i.test(resolvedShareUrl)
+      ? resolvedShareUrl
       : window.location.href;
     const txt = `${title}${sub ? ` — ${sub}` : ''}\n${shareUrl}\n।। साहेब बंदगी साहेब ।। 🙏 (Saheb World)`;
     if (navigator.share) {
@@ -868,7 +868,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
               type="url"
               value={urlInput}
               onChange={(e) => setUrlInput(e.target.value)}
-              placeholder="https://res.cloudinary.com/.../image.jpg"
+              placeholder="/images/Satguru_ji_02.jpg"
               style={{
                 backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF',
                 borderColor: theme.cardBorder,
@@ -1021,25 +1021,11 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
                         : 'w-full flex items-center justify-center'
                     }
                   >
-                    <img
-                      src={optimizeCloudinaryImageUrl(item.imageUrl)}
+                    <OfflineMediaImage
+                      src={item.imageUrl}
+                      fallbackSrc="/images/saheb_world_logo_main.jpg"
                       alt={item.title[language] || item.title.hi}
                       loading="lazy"
-                      crossOrigin="anonymous"
-                      referrerPolicy="no-referrer"
-                      onError={(e) => {
-                        const imgEl = e.currentTarget as HTMLImageElement;
-                        const rawUrl = getRawCloudinaryUrl(item.imageUrl || '');
-                        if (rawUrl && !imgEl.dataset.rawFallbackApplied && imgEl.src !== rawUrl) {
-                          imgEl.dataset.rawFallbackApplied = '1';
-                          imgEl.src = rawUrl;
-                          return;
-                        }
-                        if (!imgEl.dataset.fallbackApplied) {
-                          imgEl.dataset.fallbackApplied = '1';
-                          imgEl.src = '/saheb_world_logo_main.jpg';
-                        }
-                      }}
                       className={
                         imageFitMode === 'cover'
                           ? 'w-full h-full object-cover block rounded-lg'
@@ -1221,24 +1207,10 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
                   }`}
                 >
                   {lightboxItem.imageUrl ? (
-                    <img
-                      src={optimizeCloudinaryImageUrl(lightboxItem.imageUrl)}
+                    <OfflineMediaImage
+                      src={lightboxItem.imageUrl}
+                      fallbackSrc="/images/saheb_world_logo_main.jpg"
                       alt={lightboxItem.title[language] || lightboxItem.title.hi}
-                      crossOrigin="anonymous"
-                      referrerPolicy="no-referrer"
-                      onError={(e) => {
-                        const imgEl = e.currentTarget as HTMLImageElement;
-                        const rawUrl = getRawCloudinaryUrl(lightboxItem.imageUrl || '');
-                        if (rawUrl && !imgEl.dataset.rawFallbackApplied && imgEl.src !== rawUrl) {
-                          imgEl.dataset.rawFallbackApplied = '1';
-                          imgEl.src = rawUrl;
-                          return;
-                        }
-                        if (!imgEl.dataset.fallbackApplied) {
-                          imgEl.dataset.fallbackApplied = '1';
-                          imgEl.src = '/saheb_world_logo_main.jpg';
-                        }
-                      }}
                       className={
                         imageFitMode === 'cover'
                           ? 'w-full h-full object-cover block rounded-lg'

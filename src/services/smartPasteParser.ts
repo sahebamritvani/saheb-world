@@ -32,8 +32,7 @@ import {
   purifyUlatbansiCommentary,
   purifyUlatbansiSacredSpelling,
 } from './ulatbansiSlot6Store';
-import { optimizeCloudinaryImageUrl } from '../utils/cloudinaryOptimizer';
-import { isCloudinaryMp4VideoUrl } from '../utils/sharedMediaPool';
+import { mapCloudinaryToLocalAsset, isValidVideoMediaUrl } from './offlineMediaStore';
 import { getNoPasteSourceNote } from './smartPasteTemplates';
 
 export interface SmartPasteBlockResult {
@@ -1474,13 +1473,13 @@ function buildMediaItem(
     fields.MEDIA_URL || fields.IMAGE_URL || fields.VIDEO_URL || fields.AUDIO_URL || fields.URL || ''
   ).trim();
 
-  if (slotNumber === 32 && (!isCloudinaryMp4VideoUrl(rawMediaUrl) || mediaType !== 'video')) {
+  if (slotNumber === 32 && (!isValidVideoMediaUrl(rawMediaUrl) || mediaType !== 'video')) {
     return null;
   }
 
   const finalMediaUrl =
     mediaType === 'image' && rawMediaUrl
-      ? optimizeCloudinaryImageUrl(rawMediaUrl)
+      ? mapCloudinaryToLocalAsset(rawMediaUrl)
       : rawMediaUrl;
 
   const titleObj = buildTitleValue(fields, `मीडिया #${orderNum}`);
@@ -1863,7 +1862,7 @@ export async function executeSmartMultiSlotPaste(
         ? existingItems.filter(
             (it) =>
               !JSON.stringify(it).includes('पावन सत्संग वीडियो संग्रह — विशेष साधना सूत्र') &&
-              isCloudinaryMp4VideoUrl(String(it.mediaUrl || it.videoUrl || it.url || ''))
+              isValidVideoMediaUrl(String(it.mediaUrl || it.videoUrl || it.url || ''))
           )
         : existingItems;
 

@@ -38,7 +38,8 @@ import {
   getSlotItems,
   purifyCommentaryText,
 } from '../utils/sahebDataStore';
-import { isCloudinaryMp4VideoUrl } from '../utils/sharedMediaPool';
+import { isValidVideoMediaUrl } from '../utils/sharedMediaPool';
+import { useOfflineMediaUrl } from '../services/offlineMediaStore';
 import {
   autoCorrectSacredText,
   sanitizePunjabiSacredText,
@@ -61,6 +62,31 @@ export interface SatsangVideo {
   description: Record<Language, string>;
   source?: 'studio' | 'slot32';
 }
+
+const OfflineVideoPlayer: React.FC<{
+  src: string;
+  className?: string;
+  onClick?: (e: React.MouseEvent<HTMLVideoElement>) => void;
+}> = ({ src, className, onClick }) => {
+  const resolvedSrc = useOfflineMediaUrl(src, '');
+  if (!resolvedSrc) {
+    return (
+      <div className="w-full h-full flex items-center justify-center bg-black text-amber-200/80 text-xs font-serif">
+        लोड हो रहा है...
+      </div>
+    );
+  }
+  return (
+    <video
+      src={resolvedSrc}
+      controls
+      preload="metadata"
+      playsInline
+      onClick={onClick}
+      className={className}
+    />
+  );
+};
 
 function mapCategoryToken(raw?: unknown): SatsangVideo['category'] {
   const s = String(raw || '').toLowerCase();
@@ -135,7 +161,7 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
     window.addEventListener('storage', handleStorage);
     const unsubMedia = subscribeToSacredMedia((items) => {
       setCloudItems(
-        items.filter((it) => it.mediaType === 'video' && isCloudinaryMp4VideoUrl(it.mediaUrl))
+        items.filter((it) => it.mediaType === 'video' && isValidVideoMediaUrl(it.mediaUrl))
       );
     });
     return () => {
@@ -148,7 +174,7 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
     };
   }, []);
 
-  // Parse Slot #32 strictly for MEDIA_TYPE: video with Cloudinary .mp4 URLs only
+  // Parse Slot #32 strictly for MEDIA_TYPE: video with offline/local/MP4 URLs
   const slot32Items: SatsangVideo[] = useMemo(() => {
     void slotTick;
     const results: SatsangVideo[] = [];
@@ -169,7 +195,7 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
       const mediaTypeStr = String(mediaTypeRaw || 'video').trim().toLowerCase();
       if (mediaTypeStr && mediaTypeStr !== 'video') return;
       const rawUrl = String(rawUrlCandidate || '').trim();
-      if (!isCloudinaryMp4VideoUrl(rawUrl)) return;
+      if (!isValidVideoMediaUrl(rawUrl)) return;
       if (seenUrls.has(rawUrl)) return;
       seenUrls.add(rawUrl);
 
@@ -247,7 +273,7 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
     return results;
   }, [slotTick]);
 
-  // Combine Settings -> Media Studio & Slot #32 Cloudinary .mp4 videos (strictly deduplicated by mediaUrl)
+  // Combine Settings -> Media Studio & Slot #32 offline/MP4 videos (strictly deduplicated by mediaUrl)
   const videosList: SatsangVideo[] = useMemo(() => {
     const merged: SatsangVideo[] = [];
     const seenUrls = new Set<string>();
@@ -260,7 +286,7 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
     });
 
     cloudItems.forEach((it) => {
-      if (!isCloudinaryMp4VideoUrl(it.mediaUrl)) return;
+      if (!isValidVideoMediaUrl(it.mediaUrl)) return;
       if (seenUrls.has(it.mediaUrl)) return;
       seenUrls.add(it.mediaUrl);
       merged.push({
@@ -338,8 +364,8 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
   const handleAdminPublishVideo = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!isAdmin) return;
-    if (!videoFile && !isCloudinaryMp4VideoUrl(videoUrlOrYt)) {
-      setAdminStatusMsg('✗ कृपया केवल मान्य Cloudinary .mp4 वीडियो लिंक (https://res.cloudinary.com/.../*.mp4) दर्ज करें।');
+    if (!videoFile && !isValidVideoMediaUrl(videoUrlOrYt)) {
+      setAdminStatusMsg('✗ कृपया मान्य MP4/WebM वीडियो फ़ाइल चुनें या ऑफ़लाइन वीडियो लिंक दर्ज करें।');
       return;
     }
     setIsPublishing(true);
@@ -418,7 +444,7 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
               ? 'सतगुरु कबीर साहेब के प्रामाणिक सत्संग MP4 वीडियो संग्रह (अनुराग सागर, बीजक, अमृतवाणी एवं सूरत-शब्द योग)'
               : isPb
               ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਪਾਵਨ ਸਤਿਸੰਗ MP4 ਵੀਡੀਓ ਸੰਗ੍ਰਹਿ (ਅਨੁਰਾਗ ਸਾਗਰ, ਬੀਜਕ, ਅੰਮ੍ਰਿਤਬਾਣੀ ਤੇ ਸੁਰਤ-ਸ਼ਬਦ ਯੋਗ)'
-              : 'Authentic Cloudinary MP4 Satsang video discourses on Satguru Kabir Saheb’s teachings'}
+              : 'Authentic Offline MP4 Satsang video discourses on Satguru Kabir Saheb’s teachings'}
           </p>
         </div>
 
@@ -520,7 +546,7 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
                 type="text"
                 value={videoUrlOrYt}
                 onChange={(e) => setVideoUrlOrYt(e.target.value)}
-                placeholder="Cloudinary HTTPS MP4 URL (https://res.cloudinary.com/.../*.mp4)"
+                placeholder="ऑफ़लाइन / स्थानीय MP4 वीडियो पथ (जैसे /videos/satsang.mp4)"
                 className="w-full px-3 py-2 rounded-xl border text-xs outline-none"
                 style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder, color: theme.textPrimary }}
               />
@@ -631,11 +657,8 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
 
             <div className="saheb-modal-body !p-0">
               <div className="relative aspect-video w-full bg-black">
-                <video
+                <OfflineVideoPlayer
                   src={activeVideo.mediaUrl}
-                  controls
-                  preload="metadata"
-                  playsInline
                   className="w-full h-full object-contain bg-black"
                 />
               </div>
@@ -733,10 +756,10 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
                 ? 'ਹਾਲੇ ਕੋਈ ਸਤਿਸੰਗ ਬੁੱਕਮਾਰਕ ਨਹੀਂ ਕੀਤਾ ਗਿਆ ਹੈ।'
                 : 'No Satsang discourses have been bookmarked yet.'
               : isHi
-              ? '🪷 अभी कोई Cloudinary .mp4 सत्संग वीडियो लोड नहीं है। एडमिन पैनल (Slot #32 या Media Studio) से MEDIA_TYPE: video के साथ Cloudinary .mp4 लिंक जुड़ते ही वे यहाँ उपलब्ध होंगे।'
+              ? '🪷 अभी कोई सत्संग वीडियो लोड नहीं है। एडमिन पैनल (Slot #32 या Media Studio) से डिवाइस वीडियो फ़ाइल अपलोड करते ही वे यहाँ ऑफ़लाइन उपलब्ध होंगे।'
               : isPb
-              ? '🪷 ਹਾਲੇ ਕੋਈ Cloudinary .mp4 ਸਤਿਸੰਗ ਵੀਡੀਓ ਲੋਡ ਨਹੀਂ ਹੈ। ਐਡਮਿਨ ਪੈਨਲ (Slot #32 ਜਾਂ Media Studio) ਤੋਂ MEDIA_TYPE: video ਨਾਲ Cloudinary .mp4 ਲਿੰਕ ਜੁੜਦਿਆਂ ਹੀ ਉਹ ਇੱਥੇ ਉਪਲਬਧ ਹੋਣਗੇ।'
-              : '🪷 No Cloudinary .mp4 Satsang videos are loaded yet. Add MEDIA_TYPE: video Cloudinary .mp4 entries via Slot #32 or Media Studio to play them here.'}
+              ? '🪷 ਹਾਲੇ ਕੋਈ ਸਤਿਸੰਗ ਵੀਡੀਓ ਲੋਡ ਨਹੀਂ ਹੈ। ਐਡਮਿਨ ਪੈਨਲ (Slot #32 ਜਾਂ Media Studio) ਤੋਂ ਵੀਡੀਓ ਫ਼ਾਈਲ ਅਪਲੋਡ ਕਰਦਿਆਂ ਹੀ ਉਹ ਇੱਥੇ ਉਪਲਬਧ ਹੋਣਗੇ।'
+              : '🪷 No Satsang videos are loaded yet. Upload MP4/WebM video files via Admin Panel (Slot #32 or Media Studio) to play them offline here.'}
           </p>
         </div>
       ) : (
@@ -751,13 +774,10 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
                 style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
               >
                 <div className="space-y-2.5">
-                  {/* Clean HTML5 <video controls preload="metadata"> for Cloudinary .mp4 items */}
+                  {/* Clean HTML5 <video controls preload="metadata"> resolving offline-media:// blobs */}
                   <div className="aspect-video w-full rounded-2xl bg-black relative overflow-hidden shadow-inner">
-                    <video
+                    <OfflineVideoPlayer
                       src={video.mediaUrl}
-                      controls
-                      preload="metadata"
-                      playsInline
                       onClick={(e) => e.stopPropagation()}
                       className="w-full h-full object-contain bg-black"
                     />

@@ -64,7 +64,7 @@ export const SwadhyayCertificateModal: React.FC<SwadhyayCertificateModalProps> =
   const [isDownloading, setIsDownloading] = useState(false);
   const [isSharing, setIsSharing] = useState(false);
   const [isPrinting, setIsPrinting] = useState(false);
-  const [logoSrc, setLogoSrc] = useState<string>('/Saheb_World_icon.jpg');
+  const [logoSrc, setLogoSrc] = useState<string>('/images/saheb_world_logo_main.jpg');
   const [swaroopImgError, setSwaroopImgError] = useState(false);
   const [userName, setUserName] = useState<string>(() => {
     if (typeof window !== 'undefined') {

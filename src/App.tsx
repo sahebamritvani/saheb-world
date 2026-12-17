@@ -30,7 +30,10 @@ import {
 import {
   SAHEB_SLOT_UPDATED_EVENT,
   SAHEB_LOCAL_STORAGE_KEY,
+  emitSlotUpdatedEvents,
+  refreshSahebStoreFromLocalStorage,
 } from './utils/sahebDataStore';
+import { runOneTimeCloudinaryMigrationCleanup } from './services/offlineMediaStore';
 import { isAdminAuthenticated } from './services/adminAuth';
 import { processPendingGoogleRedirectResult } from './services/seekerProfileService';
 import { loadCustomGranthScripture } from './services/customGranthLoader';
@@ -130,6 +133,14 @@ function MainApp() {
         version: '1.2.0' 
       } 
     });
+    runOneTimeCloudinaryMigrationCleanup()
+      .then((cleaned) => {
+        if (cleaned) {
+          refreshSahebStoreFromLocalStorage();
+          emitSlotUpdatedEvents('all', 'hydrate');
+        }
+      })
+      .catch(() => {});
     prewarmSahebWorldMediaCache().catch(() => {});
   }, []);
 

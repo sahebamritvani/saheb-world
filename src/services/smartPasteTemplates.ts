@@ -752,15 +752,15 @@ Pure English essence...
     tagsSummaryHi:
       '[SLOT] • [ORDER] • [MEDIA_TYPE: image|audio|video] • [TITLE_HI/PA/EN] • [MEDIA_URL] • [CAPTION_HI/PA/EN] • [TAGS]',
     hintHi:
-      'मीडिया प्रविष्टि पेस्ट करें (#21 के लिए `image` + Cloudinary URL स्वतः `f_auto,q_auto` अनुकूलित व तीर्थ वॉलपेपर हेतु `teerth` टैग; #31 के लिए `audio`; #32 के लिए केवल Cloudinary `.mp4` `video`)।',
+      'मीडिया प्रविष्टि पेस्ट करें (#21 के लिए `image` + `/images/...` या `offline-media://...` व तीर्थ वॉलपेपर हेतु `teerth` टैग; #31 के लिए `audio`; #32 के लिए MP4 / `offline-media://` `video`)।',
     getPlaceholder: (slotNumber) => {
       const mType = slotNumber === 31 ? 'audio' : slotNumber === 32 ? 'video' : 'image';
       const urlSample =
         mType === 'video'
-          ? 'https://res.cloudinary.com/your-cloud/video/upload/v1/satsang.mp4'
+          ? 'offline-media://video_sample_mp4'
           : mType === 'audio'
-          ? 'https://res.cloudinary.com/your-cloud/video/upload/v1/bhajan.mp3'
-          : 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797260108/Charoyug_01.jpg';
+          ? 'offline-media://audio_sample_mp3'
+          : '/images/Charoyug_01.jpg';
       const tagSample =
         slotNumber === 32
           ? 'satsang, video'

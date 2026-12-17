@@ -2620,8 +2620,10 @@
               }
             }
           ]
-                },
-            {
+        }
+      ]
+    },
+    {
       "sectionId": "sandhya",
       "sectionNumber": 2,
       "title": {

@@ -7,16 +7,24 @@ export async function prewarmSahebWorldMediaCache(): Promise<void> {
   try {
     const cache = await caches.open('saheb-world-media-v1');
     const imageUrls = [
-      'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1796998329/seal_01.jpg',
-      'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1796997759/seal_02.jpg',
-      'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1796998338/seal_03.jpg',
+      '/images/saheb_world_logo_main.jpg',
+      '/images/seal_01.jpg',
+      '/images/seal_02.jpg',
+      '/images/seal_03.jpg',
+      '/images/Charoyug_01.jpg',
+      '/images/Satguru_ji_02.jpg',
+      '/images/Satguru_ji_03.jpg',
+      '/images/Satguruji_04.jpg',
+      '/images/Satguru_ji_05.jpg',
+      '/images/Sahebji_20.jpg',
+      '/images/Ulta_variksh.jpg',
     ];
     for (const url of imageUrls) {
       try {
         const match = await cache.match(url);
         if (!match) {
-          const res = await fetch(url, { mode: 'no-cors', credentials: 'omit' });
-          if (res) {
+          const res = await fetch(url);
+          if (res && res.ok) {
             await cache.put(url, res);
           }
         }

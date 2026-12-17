@@ -48,9 +48,9 @@ export default defineConfig(({ command }) => {
         manifest: false,
         includeAssets: [],
         workbox: {
-          globPatterns: ['**/*.{js,css,ico,png,jpg,jpeg,svg,webp,json,woff,woff2,webmanifest}'],
-          globIgnores: ['**/.aistudio/**', '**/assets/aistudio/**', '**/standalone-codesandbox.html', '**/index.html', '**/version.json'],
-          maximumFileSizeToCacheInBytes: 35 * 1024 * 1024,
+          globPatterns: ['**/*.{js,css,html,ico,png,jpg,jpeg,svg,webp,woff2}'],
+          globIgnores: ['**/.aistudio/**', '**/assets/aistudio/**', '**/standalone-codesandbox.html', '**/version.json'],
+          maximumFileSizeToCacheInBytes: 15 * 1024 * 1024,
           cleanupOutdatedCaches: true,
           clientsClaim: true,
           skipWaiting: true,
@@ -105,20 +105,6 @@ export default defineConfig(({ command }) => {
                 expiration: {
                   maxEntries: 30,
                   maxAgeSeconds: 60 * 60 * 24 * 365,
-                },
-                cacheableResponse: {
-                  statuses: [0, 200],
-                },
-              },
-            },
-            {
-              urlPattern: /^https:\/\/(res\.cloudinary\.com|.*\.(?:cloudinary\.com|imgur\.com|githubusercontent\.com))\/.*/i,
-              handler: 'CacheFirst',
-              options: {
-                cacheName: 'saheb-world-media-v1',
-                expiration: {
-                  maxEntries: 300,
-                  maxAgeSeconds: 60 * 60 * 24 * 90,
                 },
                 cacheableResponse: {
                   statuses: [0, 200],

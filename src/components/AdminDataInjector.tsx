@@ -119,9 +119,9 @@ import {
   updateOrDeleteAnyItem,
   pushAllSlotsToFirestore,
   exportAllAdminOverridesJsonString,
-  getSlotCloudinaryImages,
-  saveSlotCloudinaryImages,
-  SlotCloudinaryImageItem,
+  getSlotMediaImages,
+  saveSlotMediaImages,
+  SlotMediaImageItem,
 } from '../utils/sahebDataStore';
 import { auth, testFirebaseConnection } from '../lib/firebase';
 import { signOut } from 'firebase/auth';
@@ -137,14 +137,20 @@ import {
   updateAdminDarshanObjectFit,
 } from '../services/customPortraitStore';
 import {
-  bulkPublishCloudinaryGalleryImages,
-  normalizeCloudinaryUrlForDedup,
+  bulkPublishOfflineGalleryImages,
   subscribeToSacredMedia,
   publishAdminSacredMedia,
   deleteAdminSacredMedia,
   SacredMediaItem,
   SacredMediaType,
 } from '../services/sacredMediaService';
+import {
+  BUNDLED_LOCAL_IMAGES,
+  formatOfflineMediaSize,
+  mapCloudinaryToLocalAsset,
+  saveOfflineMediaFile,
+} from '../services/offlineMediaStore';
+import { OfflineMediaImage } from './OfflineMediaImage';
 import {
   isAdminAuthenticated,
   setAdminAuthenticated,
@@ -749,8 +755,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
   const [itemSearchQuery, setItemSearchQuery] = useState<string>('');
   const [visibleUnifiedCount, setVisibleUnifiedCount] = useState<number>(40);
 
-  // 1-Click Bulk Cloudinary Upload to Firebase State
-  const [bulkUrlsText, setBulkUrlsText] = useState<string>('');
+  // Offline Multi-Image Device Upload & Gallery Publisher State
   const [isAnalyzingBulk, setIsAnalyzingBulk] = useState<boolean>(false);
   const [bulkAnalysisProgress, setBulkAnalysisProgress] = useState<string>('');
   const [bulkSuccessMessage, setBulkSuccessMessage] = useState<string | null>(null);
@@ -758,61 +763,36 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
   const [bulkScannedItems, setBulkScannedItems] = useState<
     Array<{ url: string; titleHi: string; descriptionHi: string; category: string; tags: string[] }>
   >([]);
-  const [, setBulkAddedCount] = useState<number>(0);
-  const [, setBulkSkippedCount] = useState<number>(0);
   const [isBulkCardExpanded, setIsBulkCardExpanded] = useState<boolean>(true);
+  const [selectedBulkBundledUrls, setSelectedBulkBundledUrls] = useState<string[]>([]);
 
-  const handleAutoGenerateAndSaveToFirebase = async () => {
+  const handleOfflineMultiFilesUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    e.target.value = '';
+    if (files.length === 0) return;
+
     setBulkErrorMessage(null);
     setBulkSuccessMessage(null);
-
-    const rawLines = bulkUrlsText
-      .split('\n')
-      .map((l) => l.trim())
-      .filter((l) => l.length > 0 && /^https?:\/\//i.test(l));
-
-    if (rawLines.length === 0) {
-      setBulkErrorMessage('कृपया कम से कम एक मान्य Cloudinary छवि URL दर्ज करें।');
-      return;
-    }
-
-    // De-duplicate URLs within the input itself
-    const uniqueUrls: string[] = [];
-    const seenInInput = new Set<string>();
-    for (const url of rawLines) {
-      const key = normalizeCloudinaryUrlForDedup(url);
-      if (!seenInInput.has(key)) {
-        seenInInput.add(key);
-        uniqueUrls.push(url);
-      }
-    }
-
     setIsAnalyzingBulk(true);
-    setBulkAnalysisProgress(`Gemini Vision AI द्वारा ${uniqueUrls.length} छवियों का विश्लेषण शुरू हो रहा है...`);
+    setBulkAnalysisProgress(`${files.length} छवियों को ऑफ़लाइन स्टोरेज (IndexedDB) में सहेजा जा रहा है...`);
 
     try {
-      const resp = await fetch('/api/bulk-analyze-cloudinary-images', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ urls: uniqueUrls }),
-      });
-
-      if (!resp.ok) {
-        const errJson = await resp.json().catch(() => ({}));
-        throw new Error(errJson.error || 'AI विश्लेषण में तकनीकी समस्या आई।');
+      const preparedEntries = [];
+      for (let i = 0; i < files.length; i++) {
+        const f = files[i];
+        setBulkAnalysisProgress(`छवि ${i + 1} / ${files.length} संपीड़ित एवं सुरक्षित हो रही है...`);
+        const saved = await saveOfflineMediaFile(f, 'image');
+        const cleanName = f.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ').trim();
+        preparedEntries.push({
+          url: saved.mediaUrl,
+          titleHi: cleanName || `सतगुरु कबीर साहेब पावन दर्शन ${i + 1}`,
+          descriptionHi: `फ़ोन/डिवाइस से ऑफ़लाइन सुरक्षित की गई पावन छवि (${formatOfflineMediaSize(saved.sizeBytes)})`,
+          category: 'दिव्य दर्शन',
+          tags: ['darshan', 'teerth', 'wallpaper'],
+        });
       }
 
-      const { results } = await resp.json();
-      if (!Array.isArray(results) || results.length === 0) {
-        throw new Error('छवियों का विवरण तैयार नहीं हो सका।');
-      }
-
-      setBulkAnalysisProgress('फायरस्टोर डेटाबेस में सुरक्षित सेव किया जा रहा है...');
-
-      const publishResult = await bulkPublishCloudinaryGalleryImages(results);
-
-      setBulkAddedCount(publishResult.addedCount);
-      setBulkSkippedCount(publishResult.skippedDuplicateCount);
+      const publishResult = await bulkPublishOfflineGalleryImages(preparedEntries);
       setBulkScannedItems(
         publishResult.items.map((it) => ({
           url: it.mediaUrl,
@@ -824,56 +804,60 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
       );
 
       if (publishResult.addedCount > 0) {
-        let msg = publishResult.cloudSynced
-          ? `सफलतापूर्वक Firebase में जुड़ गए! (${publishResult.addedCount} नई तस्वीरें)`
-          : `गैलरी में जुड़ गए (${publishResult.addedCount} नई तस्वीरें — स्थानीय सेव)। सभी डिवाइस पर स्थायी Firebase सिंक के लिए कृपया ऊपर Google एडमिन साइन-इन सक्रिय करें।`;
-        if (publishResult.skippedDuplicateCount > 0) {
-          msg += ` • ${publishResult.skippedDuplicateCount} पहले से मौजूद लिंक छोड़े गए (डुप्लीकेट रोके गए)`;
-        }
-        if (publishResult.cloudSynced) {
-          msg += `। सभी यूज़र्स के ऐप की गैलरी में सबसे ऊपर (Latest) तुरंत लाइव कर दी गई हैं।`;
-        }
-        setBulkSuccessMessage(msg);
-        setBulkUrlsText('');
-        getBackupPreviewCounts().then(setBackupStats).catch(() => {});
-      } else if (publishResult.skippedDuplicateCount > 0) {
         setBulkSuccessMessage(
-          `सभी ${publishResult.skippedDuplicateCount} लिंक पहले से गैलरी / Firebase में मौजूद हैं (डुप्लीकेट होने से सुरक्षित रोका गया)।`
+          `✓ ${publishResult.addedCount} छवियाँ ऑफ़लाइन IndexedDB (sahebworld_offline_media_db) में सुरक्षित होकर दर्शन गैलरी में लाइव हो गईं!`
         );
+        getBackupPreviewCounts().then(setBackupStats).catch(() => {});
       } else {
         setBulkErrorMessage('कोई नई छवि नहीं जोड़ी जा सकी।');
       }
     } catch (err: any) {
-      setBulkErrorMessage(err?.message || 'छवियां प्रोसेस करने में त्रुटि हुई।');
+      setBulkErrorMessage(err?.message || 'छवियां ऑफ़लाइन सहेजने में त्रुटि हुई।');
     } finally {
       setIsAnalyzingBulk(false);
       setBulkAnalysisProgress('');
     }
   };
 
-  const handleLoadSampleCloudinaryUrls = () => {
-    const sampleUrls = [
-      'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797260108/Charoyug_01.jpg',
-      'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1796797457/Satguru_ji_02.jpg',
-      'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1796797451/Satguru_ji_03.jpg',
-      'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1796797501/Satguruji_04.jpg',
-      'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1796797466/Satguru_ji_05.jpg',
-    ].join('\n');
-    setBulkUrlsText(sampleUrls);
-    setBulkSuccessMessage(null);
+  const handlePublishSelectedBundledImages = async () => {
+    if (selectedBulkBundledUrls.length === 0) return;
     setBulkErrorMessage(null);
-  };
-
-  const handlePasteFromClipboard = async () => {
+    setBulkSuccessMessage(null);
+    setIsAnalyzingBulk(true);
     try {
-      if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.readText) {
-        const text = await navigator.clipboard.readText();
-        if (text.trim()) {
-          setBulkUrlsText((prev) => (prev.trim() ? `${prev.trim()}\n${text.trim()}` : text.trim()));
-        }
+      const entries = selectedBulkBundledUrls.map((url) => {
+        const meta = BUNDLED_LOCAL_IMAGES.find((b) => b.url === url);
+        return {
+          url,
+          titleHi: meta?.title.hi || 'सतगुरु कबीर साहेब पावन दर्शन',
+          titlePb: meta?.title.pb || '',
+          titleEn: meta?.title.en || '',
+          descriptionHi: meta?.category || 'बंडल की गई ऑफ़लाइन पावन छवि',
+          category: 'दिव्य दर्शन',
+          tags: ['darshan', 'teerth', 'wallpaper'],
+        };
+      });
+      const publishResult = await bulkPublishOfflineGalleryImages(entries);
+      setBulkScannedItems(
+        publishResult.items.map((it) => ({
+          url: it.mediaUrl,
+          titleHi: it.title,
+          descriptionHi: it.description || '',
+          category: it.category || 'दिव्य दर्शन',
+          tags: it.tags || [],
+        }))
+      );
+      if (publishResult.addedCount > 0) {
+        setBulkSuccessMessage(`✓ ${publishResult.addedCount} बंडल्ड लोकल छवियाँ गैलरी में जोड़ी गईं!`);
+        setSelectedBulkBundledUrls([]);
+        getBackupPreviewCounts().then(setBackupStats).catch(() => {});
+      } else if (publishResult.skippedDuplicateCount > 0) {
+        setBulkSuccessMessage(`सभी ${publishResult.skippedDuplicateCount} छवियाँ पहले से गैलरी में मौजूद हैं।`);
       }
-    } catch {
-      // Non-fatal fallback
+    } catch (err: any) {
+      setBulkErrorMessage(err?.message || 'लोकल छवि जोड़ने में त्रुटि हुई।');
+    } finally {
+      setIsAnalyzingBulk(false);
     }
   };
 
@@ -996,71 +980,141 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
   const [isPushingCloud, setIsPushingCloud] = useState<boolean>(false);
   const [cloudSyncStatus, setCloudSyncStatus] = useState<string | null>(null);
 
-  // Cloudinary Image URL Manager state for Slot #14 / visual slots
-  const [slotCloudinaryImages, setSlotCloudinaryImages] = useState<SlotCloudinaryImageItem[]>([]);
-  const [newCloudUrl, setNewCloudUrl] = useState<string>('');
-  const [newCloudTitleHi, setNewCloudTitleHi] = useState<string>('');
-  const [newCloudTitlePb, setNewCloudTitlePb] = useState<string>('');
-  const [newCloudTitleEn, setNewCloudTitleEn] = useState<string>('');
-  const [newCloudSubtitle, setNewCloudSubtitle] = useState<string>('');
+  // Offline Media & Local Asset Manager state for Slot #14 / visual slots
+  const [slotMediaImages, setSlotMediaImages] = useState<SlotMediaImageItem[]>([]);
+  const [newMediaUrl, setNewMediaUrl] = useState<string>('');
+  const [newMediaTitleHi, setNewMediaTitleHi] = useState<string>('');
+  const [newMediaTitlePb, setNewMediaTitlePb] = useState<string>('');
+  const [newMediaTitleEn, setNewMediaTitleEn] = useState<string>('');
+  const [newMediaSubtitle, setNewMediaSubtitle] = useState<string>('');
+  const [editingMediaIndex, setEditingMediaIndex] = useState<number | null>(null);
+  const [isUploadingMediaFile, setIsUploadingMediaFile] = useState<boolean>(false);
+  const [showBundledPicker, setShowBundledPicker] = useState<boolean>(false);
+  const [showOfflineMediaPanelForSlot, setShowOfflineMediaPanelForSlot] = useState<boolean>(false);
 
   useEffect(() => {
     try {
-      const imgs = getSlotCloudinaryImages(selectedSlotId);
-      setSlotCloudinaryImages(imgs);
+      const imgs = getSlotMediaImages(selectedSlotId);
+      setSlotMediaImages(imgs);
     } catch {
-      setSlotCloudinaryImages([]);
+      setSlotMediaImages([]);
     }
+    setEditingMediaIndex(null);
+    setNewMediaUrl('');
+    setNewMediaTitleHi('');
+    setNewMediaTitlePb('');
+    setNewMediaTitleEn('');
+    setNewMediaSubtitle('');
+    setShowOfflineMediaPanelForSlot(false);
   }, [selectedSlotId]);
 
-  const handleAddCloudImage = () => {
-    if (!newCloudUrl.trim()) return;
-    const newItem: SlotCloudinaryImageItem = {
-      id: crypto.randomUUID(),
-      mediaType: 'image',
-      imageUrl: newCloudUrl.trim(),
-      title: {
-        hi: newCloudTitleHi.trim() || 'दिव्य दर्शन पावन स्वरूप',
-        pb: newCloudTitlePb.trim() || 'ਦਿਵਯ ਦਰਸ਼ਨ ਪਾਵਨ ਸਰੂਪ',
-        en: newCloudTitleEn.trim() || 'Divine Sacred Darshan Portrait',
-      },
-      subtitle: newCloudSubtitle.trim() ? { hi: newCloudSubtitle.trim(), pb: '', en: '' } : undefined,
-      order: slotCloudinaryImages.length + 1,
-    };
-    const nextList = [...slotCloudinaryImages, newItem];
-    setSlotCloudinaryImages(nextList);
-    saveSlotCloudinaryImages(selectedSlotId, nextList);
-    setNewCloudUrl('');
-    setNewCloudTitleHi('');
-    setNewCloudTitlePb('');
-    setNewCloudTitleEn('');
-    setNewCloudSubtitle('');
-    setToastMessage('✓ Cloudinary छवि जोड़ी गई और सहेजी गई!');
+  const handleUploadOfflineMediaToManager = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setIsUploadingMediaFile(true);
+    setActionError(null);
+    try {
+      const saved = await saveOfflineMediaFile(file);
+      setNewMediaUrl(saved.mediaUrl);
+      if (!newMediaTitleHi.trim()) {
+        const cleanBase = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ').trim();
+        if (cleanBase) {
+          setNewMediaTitleHi(sanitizeSacredText(cleanBase));
+          if (!newMediaTitlePb.trim()) setNewMediaTitlePb(devanagariToGurmukhi(sanitizeSacredText(cleanBase)));
+          if (!newMediaTitleEn.trim()) setNewMediaTitleEn(cleanBase);
+        }
+      }
+      setToastMessage(
+        `✓ फ़ाइल "${file.name}" (${formatOfflineMediaSize(saved.sizeBytes)}) ऑफ़लाइन IndexedDB में सेव हुई — अब सूची में जोड़ें!`
+      );
+      window.setTimeout(() => setToastMessage(null), 3500);
+    } catch (err: any) {
+      setActionError(err?.message || 'फ़ाइल ऑफ़लाइन सेव करने में त्रुटि हुई।');
+    } finally {
+      setIsUploadingMediaFile(false);
+    }
+  };
+
+  const handleSaveMediaImage = () => {
+    const cleanUrl = mapCloudinaryToLocalAsset(newMediaUrl.trim());
+    if (!cleanUrl) return;
+    const titleHi = newMediaTitleHi.trim() || 'दिव्य दर्शन पावन स्वरूप';
+    const titlePb = newMediaTitlePb.trim() || devanagariToGurmukhi(titleHi);
+    const titleEn = newMediaTitleEn.trim() || 'Divine Sacred Darshan Portrait';
+    const subTrimmed = newMediaSubtitle.trim();
+
+    let nextList: SlotMediaImageItem[];
+    if (editingMediaIndex !== null && slotMediaImages[editingMediaIndex]) {
+      nextList = slotMediaImages.map((it, idx) =>
+        idx === editingMediaIndex
+          ? {
+              ...it,
+              imageUrl: cleanUrl,
+              title: { hi: titleHi, pb: titlePb, en: titleEn },
+              ...(subTrimmed ? { subtitle: { hi: subTrimmed, pb: devanagariToGurmukhi(subTrimmed), en: subTrimmed } } : {}),
+            }
+          : it
+      );
+    } else {
+      const newItem: SlotMediaImageItem = {
+        id: crypto.randomUUID(),
+        mediaType: 'image',
+        imageUrl: cleanUrl,
+        title: { hi: titleHi, pb: titlePb, en: titleEn },
+        ...(subTrimmed ? { subtitle: { hi: subTrimmed, pb: devanagariToGurmukhi(subTrimmed), en: subTrimmed } } : {}),
+        order: slotMediaImages.length + 1,
+      };
+      nextList = [...slotMediaImages, newItem];
+    }
+
+    setSlotMediaImages(nextList);
+    saveSlotMediaImages(selectedSlotId, nextList);
+    setEditingMediaIndex(null);
+    setNewMediaUrl('');
+    setNewMediaTitleHi('');
+    setNewMediaTitlePb('');
+    setNewMediaTitleEn('');
+    setNewMediaSubtitle('');
+    setToastMessage('✓ ऑफ़लाइन मीडिया छवि सहेजी गई!');
     window.setTimeout(() => setToastMessage(null), 2500);
     refreshStatuses();
     refreshUnifiedSlotState(selectedSlotMeta.slotNumber);
   };
 
-  const handleRemoveCloudImage = (index: number) => {
-    const nextList = slotCloudinaryImages.filter((_, i) => i !== index);
-    setSlotCloudinaryImages(nextList);
-    saveSlotCloudinaryImages(selectedSlotId, nextList);
+  const handleEditMediaImage = (index: number) => {
+    const target = slotMediaImages[index];
+    if (!target) return;
+    setEditingMediaIndex(index);
+    setNewMediaUrl(target.imageUrl);
+    setNewMediaTitleHi(target.title.hi || '');
+    setNewMediaTitlePb(target.title.pb || '');
+    setNewMediaTitleEn(target.title.en || '');
+    setNewMediaSubtitle(target.subtitle?.hi || '');
+  };
+
+  const handleRemoveMediaImage = (index: number) => {
+    const nextList = slotMediaImages.filter((_, i) => i !== index);
+    nextList.forEach((it, idx) => { it.order = idx + 1; });
+    if (editingMediaIndex === index) setEditingMediaIndex(null);
+    setSlotMediaImages(nextList);
+    saveSlotMediaImages(selectedSlotId, nextList);
     setToastMessage('✓ छवि हटाई गई!');
     window.setTimeout(() => setToastMessage(null), 2500);
     refreshStatuses();
     refreshUnifiedSlotState(selectedSlotMeta.slotNumber);
   };
 
-  const handleMoveCloudImage = (index: number, direction: 'up' | 'down') => {
+  const handleMoveMediaImage = (index: number, direction: 'up' | 'down') => {
     const targetIdx = direction === 'up' ? index - 1 : index + 1;
-    if (targetIdx < 0 || targetIdx >= slotCloudinaryImages.length) return;
-    const nextList = [...slotCloudinaryImages];
+    if (targetIdx < 0 || targetIdx >= slotMediaImages.length) return;
+    const nextList = [...slotMediaImages];
     const temp = nextList[index];
     nextList[index] = nextList[targetIdx];
     nextList[targetIdx] = temp;
     nextList.forEach((it, idx) => { it.order = idx + 1; });
-    setSlotCloudinaryImages(nextList);
-    saveSlotCloudinaryImages(selectedSlotId, nextList);
+    setSlotMediaImages(nextList);
+    saveSlotMediaImages(selectedSlotId, nextList);
     refreshStatuses();
     refreshUnifiedSlotState(selectedSlotMeta.slotNumber);
   };
@@ -1965,29 +2019,32 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
     setIsPinningSlotAudio(true);
     setActionError(null);
     try {
-      const audioId = editingId || `slot31_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-      setEditingId(audioId);
+      const savedMedia = await saveOfflineMediaFile(file);
+      const mediaId = editingId || savedMedia.id;
+      setEditingId(mediaId);
       if (!sectionTitleInput.trim()) {
         const baseName = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ').trim();
         if (baseName) setSectionTitleInput(sanitizeSacredText(baseName));
       }
-      const res = await pinAudioBlobForOffline(
-        {
-          id: audioId,
-          title: sanitizeSacredText(sectionTitleInput.trim() || file.name),
-          artist: sanitizeSacredText(sectionAudioArtistInput.trim() || 'पूज्य पंथ श्री हुजूर आचार्य श्री'),
-          category: sectionAudioCategoryInput,
-          duration: sectionAudioDurationInput.trim() || '05:00',
-          mediaUrl: `offline-blob://${audioId}`,
-        },
-        file
-      );
-      if (res.success) {
-        setSectionAudioUrlInput(`offline-blob://${audioId}`);
-        showSuccessToast(`✓ ऑडियो "${file.name}" ऑफ़लाइन स्टोरेज में लोड हो गया!`);
-      } else {
-        setActionError('ऑडियो फ़ाइल सहेजने में समस्या हुई। कृपया HTTPS लिंक का उपयोग करें।');
+      if (savedMedia.kind === 'audio') {
+        await pinAudioBlobForOffline(
+          {
+            id: mediaId,
+            title: sanitizeSacredText(sectionTitleInput.trim() || file.name),
+            artist: sanitizeSacredText(sectionAudioArtistInput.trim() || 'पूज्य पंथ श्री हुजूर आचार्य श्री'),
+            category: sectionAudioCategoryInput,
+            duration: sectionAudioDurationInput.trim() || '05:00',
+            mediaUrl: savedMedia.mediaUrl,
+          },
+          file
+        ).catch(() => {});
       }
+      setSectionAudioUrlInput(savedMedia.mediaUrl);
+      showSuccessToast(
+        `✓ फ़ाइल "${file.name}" (${formatOfflineMediaSize(savedMedia.sizeBytes)}) ऑफ़लाइन स्टोरेज (sahebworld_offline_media_db) में सेव हो गई!`
+      );
+    } catch (err: any) {
+      setActionError(err?.message || 'फ़ाइल ऑफ़लाइन सेव करने में समस्या हुई।');
     } finally {
       setIsPinningSlotAudio(false);
     }
@@ -2644,6 +2701,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
       ? enforceCollectivePronouns(sanitizeEnglishSacredText(stripSmartPasteTags(sectionEnglishInput)), 'en').trim()
       : '';
     const isAudioSlot = selectedSlotId === 'slot-31-audio-library';
+    const isVideoSlot = selectedSlotId === 'slot-32-satsang-video';
     const trimmedAudioUrl = sectionAudioUrlInput.trim();
 
     if (!trimmedTitle) {
@@ -2664,7 +2722,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
         lines = [sanitizeSacredText(ksPrasangInput).trim()];
       }
     }
-    if (isAudioSlot && lines.length === 0 && (trimmedAudioUrl || bhavarth)) {
+    if ((isAudioSlot || isVideoSlot) && lines.length === 0 && (trimmedAudioUrl || bhavarth)) {
       lines = [bhavarth || trimmedTitle];
     }
     if (lines.length === 0) {
@@ -2688,12 +2746,13 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
       }).catch(() => {});
     }
 
-    const audioExtra = isAudioSlot
+    const audioExtra = isAudioSlot || isVideoSlot
       ? {
+          mediaType: isVideoSlot ? 'video' : 'audio',
           ...(trimmedAudioUrl ? { mediaUrl: trimmedAudioUrl } : {}),
           artist: sanitizeSacredText(sectionAudioArtistInput.trim() || 'पूज्य पंथ श्री हुजूर आचार्य श्री'),
-          duration: sectionAudioDurationInput.trim() || '05:00',
-          category: sectionAudioCategoryInput,
+          duration: sectionAudioDurationInput.trim() || (isVideoSlot ? 'MP4 सत्संग' : '05:00'),
+          category: isVideoSlot ? 'amritvani' : sectionAudioCategoryInput,
         }
       : undefined;
 
@@ -3586,7 +3645,8 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
       if (
         sectionTitleInput.trim() &&
         (sectionLinesInput.trim() ||
-          (selectedSlotId === 'slot-31-audio-library' && sectionAudioUrlInput.trim()) ||
+          ((selectedSlotId === 'slot-31-audio-library' || selectedSlotId === 'slot-32-satsang-video') &&
+            sectionAudioUrlInput.trim()) ||
           (isKabirSagarSlot && ksDialoguesInput.some((d) => d.textHi.trim() || d.embeddedVerseHi.trim())))
       ) {
         await handleAddOrUpdateSection();
@@ -4401,8 +4461,8 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                   {language === 'pb'
                     ? 'ਸਾਰੇ ਸਲੋਟਾਂ ਦੀਆਂ ਤਬਦੀਲੀਆਂ ਨੂੰ JSON ਵਜੋਂ ਕਾਪੀ ਕਰੋ ਜਾਂ ਡਾਊਨਲੋਡ ਕਰੋ ਤਾਂ ਜੋ GitHub `src/data/admin_overrides.json` ਵਿੱਚ ਸਥਾਈ ਤੌਰ ਤੇ ਜੋੜਿਆ ਜਾ ਸਕੇ।'
                     : language === 'en'
-                    ? 'Copy or download all slot edits & Slot 14 Cloudinary images as a single JSON payload to commit into src/data/admin_overrides.json for permanent APK bundling.'
-                    : 'सभी स्लॉट एडिट्स व स्लॉट #14 क्लाउडनेरी इमेज बदलावों को एक साथ JSON के रूप में कॉपी करें या डाउनलोड करें, ताकि सीधे `src/data/admin_overrides.json` में परमानेंट कमिट किया जा सके।'}
+                    ? 'Copy or download all slot edits & Slot 14 offline images as a single JSON payload to commit into src/data/admin_overrides.json for permanent APK bundling.'
+                    : 'सभी स्लॉट एडिट्स व स्लॉट #14 ऑफ़लाइन इमेज बदलावों को एक साथ JSON के रूप में कॉपी करें या डाउनलोड करें, ताकि सीधे `src/data/admin_overrides.json` में परमानेंट कमिट किया जा सके।'}
                 </p>
               </div>
             </div>
@@ -4454,36 +4514,34 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
             </div>
           </div>
 
-          {/* 1-Click Bulk Cloudinary Upload to Firebase Card */}
+          {/* Offline Multi-Image Device Uploader & Local Gallery Card */}
           <div
             style={{
-              backgroundColor: isDarkMode ? 'rgba(217, 119, 6, 0.08)' : 'rgba(254, 243, 199, 0.65)',
-              borderColor: '#F59E0B',
+              backgroundColor: isDarkMode ? 'rgba(217, 119, 6, 0.08)' : 'rgba(255, 251, 235, 0.95)',
+              borderColor: '#D97706',
             }}
             className="p-3.5 sm:p-4 rounded-2xl border-2 space-y-3.5 shadow-sm"
           >
-            {/* Header with expand/collapse */}
             <div className="flex items-start justify-between gap-2 flex-wrap">
-              <div className="space-y-0.5 min-w-0">
+              <div className="space-y-1 min-w-0 flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
                   <h3
                     style={{ color: '#92400E' }}
                     className="text-xs sm:text-sm font-black font-serif flex items-center gap-1.5 dark:text-amber-300"
                   >
                     <UploadCloud className="w-4 h-4 text-amber-600 shrink-0" />
-                    <span>☁️ 1-Click Bulk Cloudinary Upload to Firebase</span>
+                    <span>📁 ऑफ़लाइन मल्टी-इमेज अपलोडर (Offline IndexedDB & Local Gallery)</span>
                   </h3>
-                  <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-900 dark:text-amber-200 text-[10px] font-bold font-serif flex items-center gap-1 border border-amber-500/30">
-                    <Sparkles className="w-3 h-3 text-amber-600" />
-                    AI Vision • 1-क्लिक लाइव
+                  <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 text-[10px] font-bold font-serif border border-emerald-500/30">
+                    100% ऑफ़लाइन • APK & Web तैयार
                   </span>
                 </div>
                 <p className="text-[11px] font-serif opacity-85 leading-relaxed text-stone-700 dark:text-stone-300">
                   {language === 'pb'
-                    ? '5 ਤੋਂ 20 Cloudinary ਲਿੰਕ ਪੇਸਟ ਕਰੋ। AI ਆਪਣੇ ਆਪ ਸਿਰਲੇਖ, ਵੇਰਵਾ ਤੇ ਸ਼੍ਰੇਣੀ ਤਿਆਰ ਕਰਕੇ Firebase ਵਿੱਚ ਸੇਵ ਕਰੇਗਾ।'
+                    ? 'ਫ਼ੋਨ ਜਾਂ ਡਿਵਾਈਸ ਤੋਂ ਚਿੱਤਰ ਚੁਣੋ। ਚਿੱਤਰ WebP/JPEG ਵਿੱਚ ਸੰਕੁਚਿਤ ਹੋ ਕੇ IndexedDB ਵਿੱਚ 100% ਆਫ਼ਲਾਈਨ ਸੇਵ ਹੋਣਗੇ।'
                     : language === 'en'
-                    ? 'Paste 5–20 Cloudinary image links. AI auto-generates Title, Description & Category, and instantly syncs live to Firebase.'
-                    : '5 से 20 Cloudinary लिंक्स पेस्ट करें — Gemini AI अपने आप शीर्षक, 1-लाइन विवरण व श्रेणी तैयार कर Firebase में तुरंत लाइव कर देगा।'}
+                    ? 'Select images from your device or pick bundled /images/ assets. Uploaded images auto-compress (max 1600px WebP/JPEG) and save to offline IndexedDB.'
+                    : 'फ़ोन या कंप्यूटर से एक साथ कई छवियाँ चुनें — प्रत्येक छवि स्वतः WebP/JPEG (अधिकतम 1600px) में संपीड़ित होकर IndexedDB में 100% ऑफ़लाइन सुरक्षित होगी।'}
                 </p>
               </div>
 
@@ -4499,103 +4557,74 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
 
             {isBulkCardExpanded && (
               <div className="space-y-3 pt-1">
-                {/* Textarea Toolbar */}
-                <div className="flex items-center justify-between gap-2 flex-wrap text-[11px] font-serif">
-                  <div className="flex items-center gap-1.5 font-bold text-amber-950 dark:text-amber-200">
-                    <ImageIcon className="w-3.5 h-3.5 text-amber-600" />
-                    <span>मल्टी-लिंक इनपुट बॉक्स (Bulk Link Box):</span>
-                    {bulkUrlsText.trim() && (
-                      <span className="px-2 py-0.5 rounded-md bg-amber-600/15 text-amber-900 dark:text-amber-300 font-bold text-[10px]">
-                        {
-                          bulkUrlsText
-                            .split('\n')
-                            .map((l) => l.trim())
-                            .filter((l) => l.length > 0 && /^https?:\/\//i.test(l)).length
-                        }{' '}
-                        लिंक दर्ज
-                      </span>
-                    )}
-                  </div>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <label className="min-h-[44px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-700 via-amber-800 to-amber-900 hover:from-amber-800 hover:to-amber-950 text-white font-serif font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition cursor-pointer">
+                    <Upload className="w-4 h-4 shrink-0" />
+                    <span>
+                      {isAnalyzingBulk
+                        ? bulkAnalysisProgress || 'सहेजा जा रहा है...'
+                        : '📁 फ़ोन/डिवाइस से फ़ाइल चुनें (Upload Offline Images)'}
+                    </span>
+                    <input
+                      type="file"
+                      multiple
+                      accept="image/*"
+                      disabled={isAnalyzingBulk}
+                      onChange={handleOfflineMultiFilesUpload}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
 
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <button
-                      type="button"
-                      onClick={handlePasteFromClipboard}
-                      className="px-2 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-900 dark:text-amber-200 font-bold flex items-center gap-1 transition cursor-pointer border border-amber-500/30 text-[10px]"
-                      title="क्लिपबोर्ड से पेस्ट करें"
-                    >
-                      <Copy className="w-3 h-3 text-amber-700 dark:text-amber-300" />
-                      <span>पेस्ट करें</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleLoadSampleCloudinaryUrls}
-                      className="px-2 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-900 dark:text-emerald-200 font-bold flex items-center gap-1 transition cursor-pointer border border-emerald-500/30 text-[10px]"
-                      title="नमूना Cloudinary लिंक्स भरें"
-                    >
-                      <Sparkles className="w-3 h-3 text-emerald-700 dark:text-emerald-300" />
-                      <span>💡 नमूना लिंक</span>
-                    </button>
-                    {bulkUrlsText.trim() && (
+                {/* Bundled /images/ Visual Selector */}
+                <div className="space-y-2 pt-1">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <span className="text-[11px] font-bold font-serif text-amber-950 dark:text-amber-200">
+                      ऐप में पहले से बंडल की गई `/images/` छवियाँ चुनें:
+                    </span>
+                    {selectedBulkBundledUrls.length > 0 && (
                       <button
                         type="button"
-                        onClick={() => {
-                          setBulkUrlsText('');
-                          setBulkSuccessMessage(null);
-                          setBulkErrorMessage(null);
-                        }}
-                        className="px-2 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-900 dark:text-rose-200 font-bold flex items-center gap-1 transition cursor-pointer border border-rose-500/30 text-[10px]"
-                        title="टेक्स्ट साफ़ करें"
+                        onClick={handlePublishSelectedBundledImages}
+                        disabled={isAnalyzingBulk}
+                        className="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold font-serif cursor-pointer"
                       >
-                        <Trash2 className="w-3 h-3 text-rose-700 dark:text-rose-300" />
-                        <span>साफ़ करें</span>
+                        ✓ चुनी हुई ({selectedBulkBundledUrls.length}) गैलरी में जोड़ें
                       </button>
                     )}
                   </div>
-                </div>
-
-                {/* Multi-link Textarea */}
-                <textarea
-                  value={bulkUrlsText}
-                  onChange={(e) => setBulkUrlsText(e.target.value)}
-                  placeholder={`https://res.cloudinary.com/your-cloud/image/upload/v1234567/darshan_01.jpg\nhttps://res.cloudinary.com/your-cloud/image/upload/v1234567/wallpaper_02.jpg\nhttps://res.cloudinary.com/your-cloud/image/upload/v1234567/gyan_teerth_03.jpg\n(यहाँ एक साथ 5 से 20 Cloudinary URLs पेस्ट करें — प्रत्येक पंक्ति में एक लिंक)`}
-                  rows={6}
-                  style={{
-                    backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF',
-                    borderColor: '#F59E0B',
-                    color: theme.textPrimary,
-                  }}
-                  className="w-full p-3 rounded-xl border-2 text-xs font-mono outline-none shadow-inner leading-relaxed focus:ring-2 focus:ring-amber-500/40"
-                />
-
-                {/* Action Button & Status Bar */}
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-                  <div className="flex items-center gap-1.5 text-[11px] font-serif text-amber-900 dark:text-amber-200">
-                    <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span>डुप्लीकेट URL सुरक्षा सक्रिय (Firebase में पहले से मौजूद लिंक स्वतः छूट जाएंगे)</span>
+                  <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                    {BUNDLED_LOCAL_IMAGES.slice(0, 6).map((b) => {
+                      const active = selectedBulkBundledUrls.includes(b.url);
+                      return (
+                        <button
+                          key={b.id}
+                          type="button"
+                          onClick={() =>
+                            setSelectedBulkBundledUrls((prev) =>
+                              prev.includes(b.url) ? prev.filter((u) => u !== b.url) : [...prev, b.url]
+                            )
+                          }
+                          className={`p-1.5 rounded-xl border text-left transition cursor-pointer ${
+                            active
+                              ? 'border-emerald-600 bg-emerald-500/15 ring-2 ring-emerald-500/40'
+                              : 'border-amber-500/30 bg-white/80 dark:bg-zinc-900 hover:border-amber-500'
+                          }`}
+                        >
+                          <img
+                            src={b.url}
+                            alt={b.title.hi}
+                            className="w-full h-12 object-cover rounded-lg mb-1 bg-stone-900"
+                          />
+                          <p className="text-[10px] font-serif font-bold truncate" style={{ color: theme.textPrimary }}>
+                            {b.title.hi}
+                          </p>
+                        </button>
+                      );
+                    })}
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={handleAutoGenerateAndSaveToFirebase}
-                    disabled={isAnalyzingBulk || !bulkUrlsText.trim()}
-                    className="min-h-[44px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-700 via-amber-800 to-amber-900 hover:from-amber-800 hover:to-amber-950 text-white font-serif font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md hover:scale-[1.01] active:scale-[0.98] transition cursor-pointer disabled:opacity-50 disabled:pointer-events-none shrink-0"
-                  >
-                    {isAnalyzingBulk ? (
-                      <>
-                        <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin shrink-0" />
-                        <span>{bulkAnalysisProgress || 'AI विश्लेषण एवं सेव जारी है...'}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
-                        <span>✨ Auto-Generate & Save to Firebase</span>
-                      </>
-                    )}
-                  </button>
                 </div>
 
-                {/* Success Banner */}
                 {bulkSuccessMessage && (
                   <div className="p-3.5 rounded-xl bg-emerald-500/15 border-2 border-emerald-500/40 text-emerald-950 dark:text-emerald-200 text-xs font-serif font-bold flex items-start gap-2.5 shadow-xs">
                     <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
@@ -4604,13 +4633,12 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         {bulkSuccessMessage}
                       </p>
                       <p className="text-[11px] opacity-85">
-                        गैलरी दृश्य (Slot 21 एवं Slot 60) में अब ये तस्वीरें सबसे ऊपर (Latest) उपलब्ध हैं।
+                        दर्शन गैलरी में बिना इंटरनेट के भी तुरंत उपलब्ध हैं।
                       </p>
                     </div>
                   </div>
                 )}
 
-                {/* Error Banner */}
                 {bulkErrorMessage && (
                   <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-950 dark:text-rose-200 text-xs font-serif font-bold flex items-center gap-2 shadow-xs">
                     <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
@@ -4618,14 +4646,13 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                   </div>
                 )}
 
-                {/* Scanned & Live Items Preview Cards */}
                 {bulkScannedItems.length > 0 && (
                   <div className="space-y-2 pt-2 border-t border-amber-500/20">
                     <div className="flex items-center justify-between text-xs font-bold font-serif text-amber-950 dark:text-amber-200">
                       <span>हाल ही में जोड़ी गई तस्वीरें ({bulkScannedItems.length}):</span>
                       <span className="text-[11px] font-normal text-emerald-700 dark:text-emerald-300 flex items-center gap-1">
                         <Check className="w-3 h-3 text-emerald-600" />
-                        Firebase में लाइव
+                        ऑफ़लाइन सुरक्षित
                       </span>
                     </div>
 
@@ -4640,22 +4667,14 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           className="p-2.5 rounded-xl border flex gap-2.5 shadow-2xs items-start"
                         >
                           <div className="w-14 h-14 rounded-lg overflow-hidden shrink-0 border border-amber-500/30 bg-[#FFFDF8]">
-                            <img
+                            <OfflineMediaImage
                               src={item.url}
                               alt={item.titleHi}
                               className="w-full h-full object-cover"
                             />
                           </div>
                           <div className="space-y-1 min-w-0 flex-1 text-left">
-                            <span
-                              className={`inline-block px-1.5 py-0.5 rounded text-[9px] font-bold font-serif ${
-                                item.category === 'साखी बैकग्राउंड'
-                                  ? 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-300'
-                                  : item.category === 'मूल ज्ञान'
-                                  ? 'bg-sky-500/20 text-sky-800 dark:text-sky-300'
-                                  : 'bg-amber-500/20 text-amber-800 dark:text-amber-300'
-                              }`}
-                            >
+                            <span className="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold font-serif bg-amber-500/20 text-amber-800 dark:text-amber-300">
                               {item.category}
                             </span>
                             <h5 className="text-[11px] font-black font-serif truncate text-stone-900 dark:text-stone-100">
@@ -4912,7 +4931,9 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
             </div>
           ) : (
             <>
-          {selectedSlotMeta.slotNumber === 14 && (
+          {(selectedSlotMeta.slotNumber === 14 ||
+            [21, 40, 48, 60].includes(selectedSlotMeta.slotNumber) ||
+            showOfflineMediaPanelForSlot) ? (
             <div
               style={{
                 backgroundColor: isDarkMode ? 'rgba(16, 185, 129, 0.08)' : 'rgba(236, 253, 245, 0.85)',
@@ -4927,34 +4948,35 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     className="text-xs sm:text-sm font-black font-serif flex items-center gap-1.5 dark:text-emerald-300"
                   >
                     <ImageIcon className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>🖼️ Cloudinary Image URL Manager (Slot #14 Divine Darshan)</span>
+                    <span>
+                      🖼️ ऑफ़लाइन इमेज एवं मीडिया प्रबंधक (Slot #{selectedSlotMeta.slotNumber})
+                    </span>
                   </h3>
                   <p className="text-[11px] font-serif opacity-85 leading-relaxed text-stone-700 dark:text-stone-300">
                     {language === 'pb'
-                      ? 'Cloudinary ਚਿੱਤਰ ਲਿੰਕ ਪਾਓ ਅਤੇ ਸਿਰਲੇਖ (hi/pb/en) ਜੋੜੋ। ਇਹ ਸਲਾਟ #14 ਤੇ ਦਰਸ਼ਨ ਗੈਲરી ਵਿੱਚ ਤੁਰੰਤ ਦਿਖਾਈ ਦੇਣਗੇ।'
+                      ? 'ਫ਼ੋਨ ਤੋਂ ਸਿੱਧੀ ਫ਼ਾਈਲ ਚੁਣੋ (WebP/JPEG IndexedDB ਵਿੱਚ ਸੇਵ) ਜਾਂ ਬੰਡਲ /images/ ਚਿੱਤਰ ਚੁਣੋ ਤੇ ਸਿਰਲੇਖ (hi/pb/en) ਲਿਖੋ।'
                       : language === 'en'
-                      ? 'Paste Cloudinary image URLs and titles (hi/pb/en). These render instantly in Slot #14 / Darshan portrait carousel.'
-                      : 'Cloudinary इमेज URL पेस्ट करें और शीर्षक (हिंदी, पंजाबी, अंग्रेजी) सेट करें। ये स्लॉट #14 पावन दर्शन कैरोसेल व गैलरी में तुरंत लाइव होंगे।'}
+                      ? 'Upload offline files directly from your device (saved cleanly to IndexedDB) or select any bundled /images/ asset with captions (hi/pb/en).'
+                      : 'फ़ोन/डिवाइस से सीधे फ़ाइल चुनें (WebP/JPEG IndexedDB में 100% ऑफ़लाइन सुरक्षित) या बंडल्ड `/images/` फ़ोल्डर से छवि चुनें व शीर्षक (hi/pb/en) सेट करें।'}
                   </p>
                 </div>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 text-[10px] font-mono font-bold">
-                  {slotCloudinaryImages.length} Images Loaded
+                <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 text-[10px] font-mono font-bold">
+                  {slotMediaImages.length} Offline Images
                 </span>
               </div>
 
               {/* Existing images list */}
-              {slotCloudinaryImages.length > 0 && (
+              {slotMediaImages.length > 0 && (
                 <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
-                  {slotCloudinaryImages.map((img, idx) => (
+                  {slotMediaImages.map((img, idx) => (
                     <div
-                      key={`${img.imageUrl}-${idx}`}
+                      key={`${img.id}-${idx}`}
                       className="p-2.5 rounded-xl border border-emerald-500/30 bg-white dark:bg-zinc-900 flex items-center gap-3 shadow-2xs"
                     >
-                      <img
+                      <OfflineMediaImage
                         src={img.imageUrl}
                         alt={img.title.hi}
-                        className="w-12 h-12 rounded-lg object-contain bg-stone-900 shrink-0 border border-amber-500/30"
-                        referrerPolicy="no-referrer"
+                        className="w-14 h-14 rounded-lg object-contain bg-stone-900 shrink-0 border border-amber-500/30"
                       />
                       <div className="flex-1 min-w-0 space-y-0.5">
                         <p className="text-xs font-black font-serif truncate" style={{ color: theme.textPrimary }}>
@@ -4967,7 +4989,15 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       <div className="flex items-center gap-1 shrink-0">
                         <button
                           type="button"
-                          onClick={() => handleMoveCloudImage(idx, 'up')}
+                          onClick={() => handleEditMediaImage(idx)}
+                          className="p-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-800 dark:text-amber-300 cursor-pointer"
+                          title="संपादित करें / बदलें"
+                        >
+                          <Edit2 className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleMoveMediaImage(idx, 'up')}
                           disabled={idx === 0}
                           className="p-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 hover:bg-black/5 text-xs disabled:opacity-30 cursor-pointer"
                           title="ऊपर ले जाएं"
@@ -4976,8 +5006,8 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         </button>
                         <button
                           type="button"
-                          onClick={() => handleMoveCloudImage(idx, 'down')}
-                          disabled={idx === slotCloudinaryImages.length - 1}
+                          onClick={() => handleMoveMediaImage(idx, 'down')}
+                          disabled={idx === slotMediaImages.length - 1}
                           className="p-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 hover:bg-black/5 text-xs disabled:opacity-30 cursor-pointer"
                           title="नीचे ले जाएं"
                         >
@@ -4985,7 +5015,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         </button>
                         <button
                           type="button"
-                          onClick={() => handleRemoveCloudImage(idx)}
+                          onClick={() => handleRemoveMediaImage(idx)}
                           className="p-1.5 rounded-lg border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 cursor-pointer"
                           title="हटाएं"
                         >
@@ -4997,55 +5027,177 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                 </div>
               )}
 
-              {/* Add new Cloudinary image form */}
+              {/* Add / Replace offline media form */}
               <div className="p-3 rounded-xl border border-emerald-500/40 bg-emerald-500/5 space-y-2.5">
-                <span className="text-xs font-black font-serif text-emerald-900 dark:text-emerald-300 block">
-                  ➕ नई Cloudinary छवि जोड़ें
-                </span>
-                <input
-                  type="url"
-                  value={newCloudUrl}
-                  onChange={(e) => setNewCloudUrl(e.target.value)}
-                  placeholder="https://res.cloudinary.com/h2q54ogt/image/upload/v1796797457/Satguru_ji_02.jpg"
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-xs font-mono outline-none"
-                  style={{ color: theme.textPrimary }}
-                />
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className="text-xs font-black font-serif text-emerald-900 dark:text-emerald-300">
+                    {editingMediaIndex !== null
+                      ? `✏️ छवि #${editingMediaIndex + 1} संपादित करें / बदलें`
+                      : '➕ नई ऑफ़लाइन छवि जोड़ें'}
+                  </span>
+                  {editingMediaIndex !== null && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingMediaIndex(null);
+                        setNewMediaUrl('');
+                        setNewMediaTitleHi('');
+                        setNewMediaTitlePb('');
+                        setNewMediaTitleEn('');
+                        setNewMediaSubtitle('');
+                      }}
+                      className="text-[11px] font-bold text-stone-600 dark:text-stone-300 underline cursor-pointer"
+                    >
+                      संपादन रद्द करें
+                    </button>
+                  )}
+                </div>
+
+                {/* Direct Offline Device Upload Button + Bundled Dropdown Toggle */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <label className="min-h-[44px] px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold font-serif flex items-center justify-center gap-2 cursor-pointer shadow-xs transition text-center">
+                    <Upload className="w-4 h-4 shrink-0" />
+                    <span>
+                      {isUploadingMediaFile
+                        ? 'सहेजा जा रहा है...'
+                        : '📁 फ़ोन/डिवाइस से फ़ाइल चुनें (Upload Offline File)'}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/*,audio/*,video/*"
+                      disabled={isUploadingMediaFile}
+                      onChange={handleUploadOfflineMediaToManager}
+                      className="hidden"
+                    />
+                  </label>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowBundledPicker((p) => !p)}
+                    className="min-h-[44px] px-3 py-2 rounded-xl border-2 border-emerald-600/50 bg-white dark:bg-zinc-900 hover:bg-emerald-500/10 text-emerald-900 dark:text-emerald-200 text-xs font-bold font-serif flex items-center justify-center gap-2 cursor-pointer transition"
+                  >
+                    <ImageIcon className="w-4 h-4 shrink-0" />
+                    <span>
+                      🖼️ बंडल्ड `/images/` चुनें ({BUNDLED_LOCAL_IMAGES.length})
+                    </span>
+                    {showBundledPicker ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                  </button>
+                </div>
+
+                {showBundledPicker && (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-2.5 rounded-xl border border-emerald-500/35 bg-white/90 dark:bg-zinc-950 max-h-56 overflow-y-auto">
+                    {BUNDLED_LOCAL_IMAGES.map((item) => {
+                      const isPicked = newMediaUrl === item.url;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => {
+                            setNewMediaUrl(item.url);
+                            if (!newMediaTitleHi.trim()) setNewMediaTitleHi(item.title.hi);
+                            if (!newMediaTitlePb.trim()) setNewMediaTitlePb(item.title.pb);
+                            if (!newMediaTitleEn.trim()) setNewMediaTitleEn(item.title.en);
+                            setShowBundledPicker(false);
+                          }}
+                          className={`p-1.5 rounded-lg border text-left transition cursor-pointer ${
+                            isPicked
+                              ? 'border-emerald-600 bg-emerald-500/15 ring-2 ring-emerald-500/40'
+                              : 'border-stone-200 dark:border-zinc-800 hover:border-emerald-500'
+                          }`}
+                        >
+                          <img
+                            src={item.url}
+                            alt={item.title.hi}
+                            className="w-full h-14 object-contain rounded bg-stone-900 mb-1"
+                          />
+                          <p className="text-[10px] font-bold font-serif truncate" style={{ color: theme.textPrimary }}>
+                            {item.title.hi}
+                          </p>
+                          <p className="text-[9px] font-mono opacity-60 truncate">{item.url}</p>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {/* Instant live thumbnail preview + path field */}
+                <div className="flex items-center gap-2.5">
+                  {newMediaUrl.trim() && (
+                    <div className="w-14 h-14 rounded-lg overflow-hidden shrink-0 border border-emerald-500/40 bg-stone-900">
+                      <OfflineMediaImage
+                        src={newMediaUrl.trim()}
+                        alt={newMediaTitleHi || 'Preview'}
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                  )}
+                  <input
+                    type="text"
+                    value={newMediaUrl}
+                    onChange={(e) => setNewMediaUrl(e.target.value)}
+                    placeholder="/images/Satguru_ji_02.jpg या offline-media://..."
+                    className="flex-1 min-h-[40px] px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-xs font-mono outline-none"
+                    style={{ color: theme.textPrimary }}
+                  />
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <input
                     type="text"
-                    value={newCloudTitleHi}
-                    onChange={(e) => setNewCloudTitleHi(e.target.value)}
+                    value={newMediaTitleHi}
+                    onChange={(e) => setNewMediaTitleHi(e.target.value)}
                     placeholder="शीर्षक (हिंदी)"
                     className="px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-xs font-bold outline-none"
                     style={{ color: theme.textPrimary }}
                   />
                   <input
                     type="text"
-                    value={newCloudTitlePb}
-                    onChange={(e) => setNewCloudTitlePb(e.target.value)}
+                    value={newMediaTitlePb}
+                    onChange={(e) => setNewMediaTitlePb(e.target.value)}
                     placeholder="शीर्षक (ਪੰਜਾਬੀ)"
                     className="px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-xs font-bold outline-none"
                     style={{ color: theme.textPrimary }}
                   />
                   <input
                     type="text"
-                    value={newCloudTitleEn}
-                    onChange={(e) => setNewCloudTitleEn(e.target.value)}
+                    value={newMediaTitleEn}
+                    onChange={(e) => setNewMediaTitleEn(e.target.value)}
                     placeholder="Title (English)"
                     className="px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-xs font-bold outline-none"
                     style={{ color: theme.textPrimary }}
                   />
                 </div>
+
+                <input
+                  type="text"
+                  value={newMediaSubtitle}
+                  onChange={(e) => setNewMediaSubtitle(e.target.value)}
+                  placeholder="संक्षिप्त विवरण / कैप्शन (वैकल्पिक)"
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-xs font-serif outline-none"
+                  style={{ color: theme.textPrimary }}
+                />
+
                 <button
                   type="button"
-                  onClick={handleAddCloudImage}
-                  disabled={!newCloudUrl.trim()}
-                  className="w-full min-h-[38px] py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold font-serif shadow-xs transition cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-50"
+                  onClick={handleSaveMediaImage}
+                  disabled={!newMediaUrl.trim()}
+                  className="w-full min-h-[42px] py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold font-serif shadow-xs transition cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-50"
                 >
-                  <Plus className="w-4 h-4" />
-                  <span>छवि सूची में जोड़ें व सहेजें</span>
+                  {editingMediaIndex !== null ? <Save className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                  <span>{editingMediaIndex !== null ? 'बदलाव सहेजें' : 'छवि सूची में जोड़ें व सहेजें'}</span>
                 </button>
               </div>
+            </div>
+          ) : (
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => setShowOfflineMediaPanelForSlot(true)}
+                className="px-3 py-1.5 rounded-xl border border-emerald-600/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-900 dark:text-emerald-200 text-xs font-bold font-serif flex items-center gap-1.5 cursor-pointer"
+              >
+                <ImageIcon className="w-3.5 h-3.5" />
+                <span>📁 स्लॉट #{selectedSlotMeta.slotNumber} के लिए ऑफ़लाइन इमेज/मीडिया प्रबंधक खोलें</span>
+              </button>
             </div>
           )}
 
@@ -7141,11 +7293,19 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                   />
                 </div>
 
-                {selectedSlotId === 'slot-31-audio-library' && (
+                {(selectedSlotId === 'slot-31-audio-library' || selectedSlotId === 'slot-32-satsang-video') && (
                   <div className="p-3 rounded-xl border border-emerald-500/35 bg-emerald-500/5 space-y-2.5">
                     <div className="flex items-center gap-1.5 text-xs font-bold font-serif text-emerald-800 dark:text-emerald-300">
-                      <Music className="w-3.5 h-3.5 shrink-0" />
-                      <span>स्लॉट #31 ऑडियो ट्रैक जोड़ें (.mp3 / .wav फ़ाइल या HTTPS लिंक)</span>
+                      {selectedSlotId === 'slot-32-satsang-video' ? (
+                        <Video className="w-3.5 h-3.5 shrink-0" />
+                      ) : (
+                        <Music className="w-3.5 h-3.5 shrink-0" />
+                      )}
+                      <span>
+                        {selectedSlotId === 'slot-32-satsang-video'
+                          ? 'स्लॉट #32 पावन सत्संग वीडियो जोड़ें (.mp4 / .webm फ़ोन से अपलोड)'
+                          : 'स्लॉट #31 ऑडियो भजन जोड़ें (.mp3 / .wav फ़ोन से अपलोड)'}
+                      </span>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       <input
@@ -7188,14 +7348,16 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       />
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 items-center">
-                      <label className="flex items-center gap-2 px-3 py-2 rounded-lg border border-dashed border-emerald-600/50 hover:bg-emerald-500/10 cursor-pointer text-xs font-bold font-serif">
-                        <Upload className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-300 shrink-0" />
+                      <label className="min-h-[44px] flex items-center justify-center gap-2 px-3 py-2 rounded-xl border-2 border-dashed border-emerald-600/60 bg-emerald-700 hover:bg-emerald-800 text-white cursor-pointer text-xs font-bold font-serif shadow-xs transition">
+                        <Upload className="w-4 h-4 shrink-0" />
                         <span className="truncate">
-                          {isPinningSlotAudio ? 'लोड हो रहा है...' : 'ऑडियो फ़ाइल चुनें (.mp3 / .wav)'}
+                          {isPinningSlotAudio
+                            ? 'ऑफ़लाइन सहेजा जा रहा है...'
+                            : '📁 फ़ोन/डिवाइस से फ़ाइल चुनें (Upload Offline File)'}
                         </span>
                         <input
                           type="file"
-                          accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg"
+                          accept="image/*,audio/*,video/*"
                           className="hidden"
                           onChange={handleSlotAudioFileSelected}
                         />
@@ -7206,13 +7368,13 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           type="text"
                           value={sectionAudioUrlInput}
                           onChange={(e) => setSectionAudioUrlInput(e.target.value)}
-                          placeholder="HTTPS ऑडियो लिंक या offline-blob://..."
+                          placeholder="offline-media://... या स्थानीय पथ"
                           style={{
                             backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF',
                             borderColor: theme.cardBorder,
                             color: theme.textPrimary,
                           }}
-                          className="w-full px-2.5 py-2 rounded-lg border text-xs font-mono outline-none"
+                          className="w-full min-h-[44px] px-2.5 py-2 rounded-lg border text-xs font-mono outline-none"
                         />
                       </div>
                     </div>

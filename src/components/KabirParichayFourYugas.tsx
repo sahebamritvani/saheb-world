@@ -577,6 +577,23 @@ export const KabirParichayFourYugas: React.FC<KabirParichayFourYugasProps> = ({
               </p>
             </div>
 
+            {/* Four Yugas Offline Sacred Banner */}
+            <div className="mt-4 w-full rounded-2xl border-2 border-amber-500/35 overflow-hidden bg-gradient-to-b from-amber-50/60 to-amber-100/40 dark:from-stone-900/80 dark:to-stone-950 p-2 sm:p-3 shadow-xs flex flex-col items-center">
+              <img
+                src="/images/Charoyug_01.jpg"
+                alt={
+                  language === 'pb'
+                    ? 'ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਿਵਯ ਪ੍ਰਗਟਨ'
+                    : language === 'en'
+                    ? 'Divine Manifestation of Satguru Kabir Saheb Across Four Ages'
+                    : 'चारों युगों में सतगुरु कबीर साहेब दिव्य प्रकटन'
+                }
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto max-h-[380px] object-contain rounded-xl shadow-xs"
+              />
+            </div>
+
             {/* Pragat Leela Mahima (Invocation Verses) */}
             <div 
               style={{ backgroundColor: theme.bgSecondary, borderColor: theme.accentGold }}

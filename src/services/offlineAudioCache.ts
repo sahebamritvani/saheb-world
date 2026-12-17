@@ -183,6 +183,17 @@ export async function pinAudioForOffline(
       mimeType = audioBlob.type || 'audio/mpeg';
       sizeBytes = audioBlob.size;
       onProgress?.(85);
+    } else if (input.mediaUrl.startsWith('offline-media://')) {
+      const { getOfflineMediaRecord } = await import('./offlineMediaStore');
+      const id = input.mediaUrl.slice('offline-media://'.length).trim();
+      const rec = await getOfflineMediaRecord(id);
+      if (!rec?.blob) {
+        return { success: false, error: 'ऑफ़लाइन ऑडियो फ़ाइल उपलब्ध नहीं है।' };
+      }
+      audioBlob = rec.blob;
+      mimeType = rec.mimeType || rec.blob.type || 'audio/mpeg';
+      sizeBytes = rec.blob.size;
+      onProgress?.(85);
     } else {
       try {
         const res = await fetch(input.mediaUrl, { mode: 'cors' });
@@ -346,6 +357,12 @@ export async function clearAllPinnedAudio(): Promise<void> {
 export async function getOfflinePlayableUrl(id: string, fallbackUrl?: string): Promise<string | undefined> {
   const cachedObjUrl = objectUrlCache.get(id);
   if (cachedObjUrl) return cachedObjUrl;
+
+  if (fallbackUrl?.startsWith('offline-media://')) {
+    const { resolveOfflineMediaUrl } = await import('./offlineMediaStore');
+    const resolved = await resolveOfflineMediaUrl(fallbackUrl);
+    if (resolved) return resolved;
+  }
 
   if (
     memoryMetaCache[id]?.storageMode === 'idb-blob' ||

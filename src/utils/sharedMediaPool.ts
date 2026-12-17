@@ -1,6 +1,6 @@
 import { SacredMediaItem } from '../services/sacredMediaService';
 import { BUILTIN_GALLERY_FRAMES } from '../data/specialSlotBuiltins';
-import { getRawCloudinaryUrl, optimizeCloudinaryImageUrl } from './cloudinaryOptimizer';
+import { mapCloudinaryToLocalAsset, isValidVideoMediaUrl } from '../services/offlineMediaStore';
 import {
   getSlotBuiltinOverrides,
   getSlotDeletedIds,
@@ -43,9 +43,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'charoyug-01',
     order: 0,
-    imageUrl: optimizeCloudinaryImageUrl(
-      'https://res.cloudinary.com/h2q54ogt/image/upload/v1797260108/Charoyug_01.jpg'
-    ),
+    imageUrl: '/images/Charoyug_01.jpg',
     tags: ['darshan', 'wallpaper', 'teerth', 'charo-yug'],
     title: {
       hi: 'चारों युगों में सतगुरु कबीर साहेब दिव्य प्रकटन',
@@ -61,9 +59,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'satguru-ji-02',
     order: 1,
-    imageUrl: optimizeCloudinaryImageUrl(
-      'https://res.cloudinary.com/h2q54ogt/image/upload/v1796797457/Satguru_ji_02.jpg'
-    ),
+    imageUrl: '/images/Satguru_ji_02.jpg',
     tags: ['darshan', 'wallpaper', 'teerth'],
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन २',
@@ -79,9 +75,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'satguru-ji-03',
     order: 3,
-    imageUrl: optimizeCloudinaryImageUrl(
-      'https://res.cloudinary.com/h2q54ogt/image/upload/v1796797451/Satguru_ji_03.jpg'
-    ),
+    imageUrl: '/images/Satguru_ji_03.jpg',
     tags: ['darshan', 'wallpaper', 'teerth'],
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन ३',
@@ -97,9 +91,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'satguru-ji-04',
     order: 4,
-    imageUrl: optimizeCloudinaryImageUrl(
-      'https://res.cloudinary.com/h2q54ogt/image/upload/v1796797501/Satguruji_04.jpg'
-    ),
+    imageUrl: '/images/Satguruji_04.jpg',
     tags: ['darshan', 'wallpaper', 'teerth'],
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन ४',
@@ -115,9 +107,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'satguru-ji-05',
     order: 5,
-    imageUrl: optimizeCloudinaryImageUrl(
-      'https://res.cloudinary.com/h2q54ogt/image/upload/v1796797466/Satguru_ji_05.jpg'
-    ),
+    imageUrl: '/images/Satguru_ji_05.jpg',
     tags: ['darshan', 'wallpaper', 'teerth'],
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन ५',
@@ -132,12 +122,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   },
 ];
 
-export function isCloudinaryMp4VideoUrl(url: string | undefined | null): boolean {
-  if (!url || typeof url !== 'string') return false;
-  const trimmed = url.trim();
-  if (!/^https:\/\/res\.cloudinary\.com\//i.test(trimmed)) return false;
-  return /\.mp4(?:$|[?#])/i.test(trimmed);
-}
+export { isValidVideoMediaUrl };
 
 function normalizeTagsList(rawTags: unknown, extraHint = ''): string[] {
   const out = new Set<string>();
@@ -232,7 +217,7 @@ export function getSharedImagePool(options: {
   const mergedByKey = new Map<string, SharedPoolImageItem>();
 
   const upsertPoolItem = (candidate: SharedPoolImageItem) => {
-    const rawUrlKey = candidate.imageUrl ? getRawCloudinaryUrl(candidate.imageUrl) : '';
+    const rawUrlKey = candidate.imageUrl ? mapCloudinaryToLocalAsset(candidate.imageUrl).toLowerCase() : '';
     const dedupeKey = rawUrlKey || `id::${candidate.id}`;
     const existing = mergedByKey.get(dedupeKey);
     if (!existing) {
@@ -262,7 +247,7 @@ export function getSharedImagePool(options: {
     const rawCandidateFromItem =
       (typeof it.imageUrl === 'string' && it.imageUrl.trim()) ||
       (typeof it.raw?.imageUrl === 'string' && it.raw.imageUrl.trim()) ||
-      (it.lines.hi.join(' ').match(/(data:image\/[^\s]+|https?:\/\/[^\s]+\.(?:png|jpe?g|webp|gif))/i)?.[1] || '');
+      (it.lines.hi.join(' ').match(/(offline-media:\/\/[^\s]+|data:image\/[^\s]+|https?:\/\/[^\s]+\.(?:png|jpe?g|webp|gif))/i)?.[1] || '');
     const isLegacySatguru1 =
       it.id === 'satguru-ji-01' ||
       /Satguru(?:_ji)?[_\s-]*0?1(?=[._/?#-]|$)|Satguru%20_?0?1/i.test(rawCandidateFromItem);
@@ -272,9 +257,9 @@ export function getSharedImagePool(options: {
       /Sahebji_20/i.test(rawCandidateFromItem) ||
       (it.title?.hi && it.title.hi.includes('चारों युगों'));
     const rawUrlCandidate = isCharoYug
-      ? 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797260108/Charoyug_01.jpg'
+      ? '/images/Charoyug_01.jpg'
       : rawCandidateFromItem;
-    const optimizedUrl = rawUrlCandidate ? optimizeCloudinaryImageUrl(rawUrlCandidate) : undefined;
+    const optimizedUrl = rawUrlCandidate ? mapCloudinaryToLocalAsset(rawUrlCandidate) : undefined;
     const svgType = (it.raw?.sacredSvgType as SharedPoolImageItem['sacredSvgType']) || undefined;
     if (!optimizedUrl && !svgType) return;
 
@@ -323,9 +308,9 @@ export function getSharedImagePool(options: {
     const isCharoYug = f.id === '21_media_0_1' || (f.title?.hi && f.title.hi.includes('चारों युगों'));
     const ov = overrides21[f.id];
     const rawUrl = isCharoYug
-      ? 'https://res.cloudinary.com/h2q54ogt/image/upload/v1797260108/Charoyug_01.jpg'
+      ? '/images/Charoyug_01.jpg'
       : (ov && typeof ov.imageUrl === 'string' && ov.imageUrl.trim()) || f.imageUrl || '';
-    const optimizedUrl = rawUrl ? optimizeCloudinaryImageUrl(rawUrl) : undefined;
+    const optimizedUrl = rawUrl ? mapCloudinaryToLocalAsset(rawUrl) : undefined;
     const title = ov ? pickLocalizedTriple(ov.title, f.title) : enforceLocalizedSpelling(f.title);
     const subtitle = ov
       ? pickLocalizedTriple(ov.subtitle || ov.bhavarth, f.subtitle)
@@ -348,7 +333,7 @@ export function getSharedImagePool(options: {
   // 2. Local user device uploads (Slot #21)
   localItems.forEach((loc, idx) => {
     if (!loc.id || !loc.imageUrl) return;
-    const optimizedUrl = optimizeCloudinaryImageUrl(loc.imageUrl);
+    const optimizedUrl = mapCloudinaryToLocalAsset(loc.imageUrl);
     const title = enforceLocalizedSpelling({ hi: loc.title, pb: loc.title, en: loc.title });
     const sub = loc.subtitle || '';
     const subtitle = enforceLocalizedSpelling({ hi: sub, pb: sub, en: sub });
@@ -375,7 +360,7 @@ export function getSharedImagePool(options: {
         !/Satguru(?:_ji)?[_\s-]*0?1(?=[._/?#-]|$)|Satguru%20_?0?1/i.test(m.mediaUrl)
     )
     .forEach((m) => {
-      const optimizedUrl = optimizeCloudinaryImageUrl(m.mediaUrl);
+      const optimizedUrl = mapCloudinaryToLocalAsset(m.mediaUrl);
       const title = enforceLocalizedSpelling({
         hi: m.title,
         pb: m.titlePb || m.title,
@@ -417,9 +402,9 @@ export function getSharedImagePool(options: {
     const charoyugSeed = SACRED_WALLPAPER_POOL_SEED[0];
     const effectiveId = isLegacySatguru1 ? charoyugSeed.id : it.id;
     const rawUrlCandidate = isLegacySatguru1
-      ? 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797260108/Charoyug_01.jpg'
+      ? '/images/Charoyug_01.jpg'
       : rawFromItem;
-    const optimizedUrl = optimizeCloudinaryImageUrl(rawUrlCandidate);
+    const optimizedUrl = mapCloudinaryToLocalAsset(rawUrlCandidate);
     seenSlot60Ids.add(it.id);
     seenSlot60Ids.add(effectiveId);
 
@@ -464,7 +449,7 @@ export function getSharedImagePool(options: {
       id: seed.id,
       order: seed.order,
       mediaType: 'image',
-      imageUrl: optimizeCloudinaryImageUrl(seed.imageUrl),
+      imageUrl: mapCloudinaryToLocalAsset(seed.imageUrl),
       tags: seed.tags,
       title: enforceLocalizedSpelling(seed.title),
       subtitle: enforceLocalizedSpelling(seed.subtitle),

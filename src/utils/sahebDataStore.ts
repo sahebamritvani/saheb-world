@@ -11,7 +11,10 @@ import {
 import bundledSahebWorldBackup from '../data/saheb-world-backup.json';
 import bundledAdminOverrides from '../data/admin_overrides.json';
 import { BANDICHHOD_VANDANA_ID, BANDICHHOD_VANDANA_RECORD } from '../data/nitnem/bandichhodVandana';
-import { optimizeCloudinaryImageUrl } from './cloudinaryOptimizer';
+import {
+  mapCloudinaryToLocalAsset,
+  sanitizeSerializedCloudinaryStrings,
+} from '../services/offlineMediaStore';
 
 export const SAHEB_MASTER_DB_NAME = 'SahebWorldMasterDB';
 export const SAHEB_MASTER_DB_VERSION = 1;
@@ -449,7 +452,7 @@ export interface SlotStorageRecord {
   updatedAt: number;
 }
 
-export interface SlotCloudinaryImageItem {
+export interface SlotMediaImageItem {
   id: string;
   order: number;
   mediaType: 'image';
@@ -1483,9 +1486,9 @@ export function normalizeRawRecordToSlotItem(
       raw.id === 'satguru-ji-01' ||
       (typeof titleRaw === 'string' && titleRaw.includes('चारों युगों')) ||
       (typeof raw.imageUrl === 'string' && /Satguru_ji_01|Sahebji_20/i.test(raw.imageUrl)))
-      ? { imageUrl: 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797260108/Charoyug_01.jpg' }
+      ? { imageUrl: '/images/Charoyug_01.jpg' }
       : typeof raw.imageUrl === 'string' && raw.imageUrl.trim()
-      ? { imageUrl: optimizeCloudinaryImageUrl(raw.imageUrl.trim()) }
+      ? { imageUrl: mapCloudinaryToLocalAsset(raw.imageUrl.trim()) }
       : {}),
     raw,
   };
@@ -1498,7 +1501,8 @@ export function normalizeRawRecordToSlotItem(
 export function extractRawItemsFromJson(rawJson: string): Record<string, unknown>[] {
   if (!rawJson || !rawJson.trim()) return [];
   try {
-    let parsed: unknown = JSON.parse(rawJson);
+    const scrubbedJson = sanitizeSerializedCloudinaryStrings(rawJson);
+    let parsed: unknown = JSON.parse(scrubbedJson);
     if (typeof parsed === 'string') {
       parsed = JSON.parse(parsed);
     }
@@ -3139,20 +3143,23 @@ export function exportAllAdminOverridesJsonString(): string {
   return JSON.stringify(getAllAdminOverridesPayload(), null, 2);
 }
 
-export function getSlotCloudinaryImages(slotOrId: number | string): SlotCloudinaryImageItem[] {
+export function getSlotMediaImages(slotOrId: number | string): SlotMediaImageItem[] {
   const slotNum = resolveSlotNumber(slotOrId);
   const slotId = resolveCanonicalSlotId(slotOrId);
   if (!slotNum || !slotId) return [];
 
   const rawItems = getSlotInjectedItemsRaw(slotNum);
-  const images: SlotCloudinaryImageItem[] = [];
+  const images: SlotMediaImageItem[] = [];
   rawItems.forEach((item, idx) => {
     const mediaType = typeof item.mediaType === 'string' ? item.mediaType.trim().toLowerCase() : '';
     const itemType = typeof item.type === 'string' ? item.type.trim().toLowerCase() : '';
     const rawUrl = typeof item.imageUrl === 'string' ? item.imageUrl.trim() : '';
     const isImageItem =
       Boolean(rawUrl) &&
-      (mediaType === 'image' || itemType === 'cloudinary_image' || (!Array.isArray(item.lines) && !Array.isArray(item.verses)));
+      (mediaType === 'image' ||
+        itemType === 'local_image' ||
+        itemType === 'cloudinary_image' ||
+        (!Array.isArray(item.lines) && !Array.isArray(item.verses)));
     if (!isImageItem) return;
 
     const fallbackTitle =
@@ -3164,11 +3171,14 @@ export function getSlotCloudinaryImages(slotOrId: number | string): SlotCloudina
       ? item.tags.map((t) => String(t).trim()).filter(Boolean)
       : undefined;
 
+    const normalizedUrl = mapCloudinaryToLocalAsset(rawUrl);
+    if (!normalizedUrl) return;
+
     images.push({
       id: String(item.id || `${slotId}-img-${idx + 1}`),
       order: extractOrderNumber(item, idx),
       mediaType: 'image',
-      imageUrl: optimizeCloudinaryImageUrl(rawUrl),
+      imageUrl: normalizedUrl,
       objectFit: item.objectFit === 'cover' ? 'cover' : 'contain',
       title: toLocTriple(item.title, fallbackTitle),
       ...(hasSubtitle ? { subtitle } : {}),
@@ -3182,9 +3192,9 @@ export function getSlotCloudinaryImages(slotOrId: number | string): SlotCloudina
     .map((entry) => entry.img);
 }
 
-export async function saveSlotCloudinaryImages(
+export async function saveSlotMediaImages(
   slotOrId: number | string,
-  images: SlotCloudinaryImageItem[]
+  images: SlotMediaImageItem[]
 ): Promise<{ ok: boolean; itemCount: number; offlineSaved: boolean }> {
   const slotNum = resolveSlotNumber(slotOrId);
   const slotId = resolveCanonicalSlotId(slotOrId);
@@ -3205,7 +3215,10 @@ export async function saveSlotCloudinaryImages(
     const rawUrl = typeof item.imageUrl === 'string' ? item.imageUrl.trim() : '';
     return (
       Boolean(rawUrl) &&
-      (mediaType === 'image' || itemType === 'cloudinary_image' || (!Array.isArray(item.lines) && !Array.isArray(item.verses)))
+      (mediaType === 'image' ||
+        itemType === 'local_image' ||
+        itemType === 'cloudinary_image' ||
+        (!Array.isArray(item.lines) && !Array.isArray(item.verses)))
     );
   };
 
@@ -3227,7 +3240,7 @@ export async function saveSlotCloudinaryImages(
     .filter((img) => Boolean(img.imageUrl && img.imageUrl.trim()))
     .map((img, idx) => {
       const id = (img.id && img.id.trim()) || `${slotId}-img-${Date.now().toString(36)}-${idx + 1}`;
-      const cleanUrl = optimizeCloudinaryImageUrl(img.imageUrl.trim());
+      const cleanUrl = mapCloudinaryToLocalAsset(img.imageUrl.trim());
       const titleHi = stripSmartPasteTags(img.title?.hi || '').trim() || `पावन दर्शन ${idx + 1}`;
       const titlePb = stripSmartPasteTags(img.title?.pb || '').trim() || devanagariToGurmukhi(titleHi);
       const titleEn = stripSmartPasteTags(img.title?.en || '').trim() || titleHi;
@@ -3241,7 +3254,7 @@ export async function saveSlotCloudinaryImages(
         id,
         order: idx + 1,
         mediaType: 'image',
-        type: 'cloudinary_image',
+        type: 'local_image',
         imageUrl: cleanUrl,
         objectFit: img.objectFit === 'cover' ? 'cover' : 'contain',
         title: { hi: titleHi, pb: titlePb, en: titleEn },

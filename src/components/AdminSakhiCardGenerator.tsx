@@ -26,7 +26,8 @@ import {
   SacredMediaItem,
   subscribeToSacredMedia,
 } from '../services/sacredMediaService';
-import { optimizeCloudinaryImageUrl } from '../utils/cloudinaryOptimizer';
+import { OfflineMediaImage } from './OfflineMediaImage';
+import { resolveOfflineMediaUrl } from '../services/offlineMediaStore';
 
 interface AdminSakhiCardGeneratorProps {
   language: Language;
@@ -178,19 +179,24 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
     }
 
     let cancelled = false;
-    const img = new Image();
-    if (!targetUrl.startsWith('data:')) {
-      img.crossOrigin = 'anonymous';
-    }
-    img.onload = () => {
-      if (!cancelled) setLoadedBgImg(img);
-    };
-    img.onerror = () => {
-      if (!cancelled) setLoadedBgImg(null);
-    };
-    img.src = targetUrl.startsWith('https://res.cloudinary.com')
-      ? optimizeCloudinaryImageUrl(targetUrl)
-      : targetUrl;
+    (async () => {
+      const resolvedUrl = await resolveOfflineMediaUrl(targetUrl);
+      if (cancelled || !resolvedUrl) {
+        if (!cancelled) setLoadedBgImg(null);
+        return;
+      }
+      const img = new Image();
+      if (!resolvedUrl.startsWith('data:') && !resolvedUrl.startsWith('blob:')) {
+        img.crossOrigin = 'anonymous';
+      }
+      img.onload = () => {
+        if (!cancelled) setLoadedBgImg(img);
+      };
+      img.onerror = () => {
+        if (!cancelled) setLoadedBgImg(null);
+      };
+      img.src = resolvedUrl;
+    })();
 
     return () => {
       cancelled = true;
@@ -752,8 +758,9 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
                     }`}
                     title={g.title}
                   >
-                    <img
-                      src={optimizeCloudinaryImageUrl(g.mediaUrl)}
+                    <OfflineMediaImage
+                      src={g.mediaUrl}
+                      fallbackSrc="/images/Charoyug_01.jpg"
                       alt={g.title}
                       className="w-full h-full object-cover"
                     />

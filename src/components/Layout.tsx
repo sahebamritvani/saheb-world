@@ -1955,12 +1955,12 @@ export const Layout: React.FC<LayoutProps> = ({
           <div className="absolute left-2.5 sm:left-4 flex items-center gap-1.5">
             <div className="w-6 h-6 rounded-full overflow-hidden border border-amber-500/60 bg-[#FFFDF8] shrink-0 shadow-2xs">
               <img
-                src="/saheb_world_logo_main.jpg"
+                src="/images/saheb_world_logo_main.jpg"
                 onError={(e) => {
                   const imgEl = e.currentTarget;
-                  if (!imgEl.dataset.cdnFallback) {
-                    imgEl.dataset.cdnFallback = '1';
-                    imgEl.src = 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797096804/saheb_world_logo_main.jpg';
+                  if (!imgEl.dataset.localFallback) {
+                    imgEl.dataset.localFallback = '1';
+                    imgEl.src = '/saheb_world_logo_main.jpg';
                   }
                 }}
                 alt="Saheb World"
@@ -2003,12 +2003,12 @@ export const Layout: React.FC<LayoutProps> = ({
           <div className="flex items-center gap-2 shrink-0">
             <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border border-amber-500/70 bg-[#FFFDF8] shrink-0 shadow-2xs">
               <img
-                src="/saheb_world_logo_main.jpg"
+                src="/images/saheb_world_logo_main.jpg"
                 onError={(e) => {
                   const imgEl = e.currentTarget;
-                  if (!imgEl.dataset.cdnFallback) {
-                    imgEl.dataset.cdnFallback = '1';
-                    imgEl.src = 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797096804/saheb_world_logo_main.jpg';
+                  if (!imgEl.dataset.localFallback) {
+                    imgEl.dataset.localFallback = '1';
+                    imgEl.src = '/saheb_world_logo_main.jpg';
                   }
                 }}
                 alt="Saheb World"
@@ -2118,12 +2118,12 @@ export const Layout: React.FC<LayoutProps> = ({
               >
                 <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden shrink-0 shadow-2xs border border-amber-600/45 bg-[#FFFDF8]">
                   <img
-                    src="/saheb_world_logo_main.jpg"
+                    src="/images/saheb_world_logo_main.jpg"
                     onError={(e) => {
                       const imgEl = e.currentTarget;
-                      if (!imgEl.dataset.cdnFallback) {
-                        imgEl.dataset.cdnFallback = '1';
-                        imgEl.src = 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797096804/saheb_world_logo_main.jpg';
+                      if (!imgEl.dataset.localFallback) {
+                        imgEl.dataset.localFallback = '1';
+                        imgEl.src = '/saheb_world_logo_main.jpg';
                       }
                     }}
                     alt={t.appName}
@@ -2161,7 +2161,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 aria-label={language === 'pb' ? 'ਐਪ ਇੰਸਟਾਲ ਕਰੋ' : language === 'en' ? 'Install App' : 'ऐप इंस्टॉल करें'}
               >
                 <img
-                  src="/saheb_world_logo_main.jpg"
+                  src="/images/saheb_world_logo_main.jpg"
                   onError={(e) => {
                     e.currentTarget.src = '/pwa-maskable-512x512.png';
                   }}
@@ -2553,7 +2553,7 @@ export const Layout: React.FC<LayoutProps> = ({
                         style={{ borderColor: theme.accentGold }}
                       >
                         <img
-                          src="https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797096804/saheb_world_logo_main.jpg"
+                          src="/images/saheb_world_logo_main.jpg"
                           onError={(e) => {
                             e.currentTarget.src = '/saheb_world_logo_main.jpg';
                           }}
@@ -3314,7 +3314,7 @@ export const Layout: React.FC<LayoutProps> = ({
           aria-label="Saheb Assistant"
         >
           <img
-            src="https://res.cloudinary.com/h2q54ogt/image/upload/v1797096804/saheb_world_logo_main.jpg"
+            src="/images/saheb_world_logo_main.jpg"
             onError={(e) => {
               e.currentTarget.src = '/saheb_world_logo_main.jpg';
             }}
@@ -3402,7 +3402,7 @@ export const Layout: React.FC<LayoutProps> = ({
                   <div className="flex flex-col items-center justify-center gap-2">
                     <div className="w-20 h-20 rounded-[22px] overflow-hidden border-2 border-amber-500/60 bg-[#FAF4E6] shadow-lg flex items-center justify-center">
                       <img
-                        src="/saheb_world_logo_main.jpg"
+                        src="/images/saheb_world_logo_main.jpg"
                         onError={(e) => {
                           e.currentTarget.src = '/pwa-maskable-512x512.png';
                         }}
@@ -3443,7 +3443,7 @@ export const Layout: React.FC<LayoutProps> = ({
                       className="w-full min-h-[48px] py-3.5 px-4 rounded-xl font-black font-serif text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg hover:brightness-105 active:scale-[0.98] transition cursor-pointer"
                     >
                       <img
-                        src="/saheb_world_logo_main.jpg"
+                        src="/images/saheb_world_logo_main.jpg"
                         onError={(e) => {
                           e.currentTarget.src = '/pwa-maskable-512x512.png';
                         }}
@@ -3715,7 +3715,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 className="min-h-[44px] px-3 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-serif font-bold text-xs flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
               >
                 <img
-                  src="/saheb_world_logo_main.jpg"
+                  src="/images/saheb_world_logo_main.jpg"
                   onError={(e) => {
                     e.currentTarget.src = '/pwa-maskable-512x512.png';
                   }}

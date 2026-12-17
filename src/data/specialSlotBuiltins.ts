@@ -306,7 +306,7 @@ export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
     id: '21_media_0_1',
     order: 1,
     mediaType: 'image',
-    imageUrl: 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797260108/Charoyug_01.jpg',
+    imageUrl: '/images/Charoyug_01.jpg',
     tags: ['charo-yug', 'darshan', 'acharya-parampara'],
     title: {
       hi: 'चारों युगों में सतगुरु कबीर साहेब दिव्य प्रकटन',

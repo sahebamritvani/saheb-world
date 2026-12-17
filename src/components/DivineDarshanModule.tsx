@@ -46,15 +46,16 @@ import {
   deleteAdminSacredMedia,
   isObsoleteSacredMediaItem,
 } from '../services/sacredMediaService';
-import { getRawCloudinaryUrl, optimizeCloudinaryImageUrl } from '../utils/cloudinaryOptimizer';
+import { OfflineMediaImage } from './OfflineMediaImage';
+import { mapCloudinaryToLocalAsset } from '../services/offlineMediaStore';
 import {
   ADMIN_SLOTS_UPDATED_EVENT,
   SAHEB_ADMIN_OVERRIDES_STORAGE_KEY,
   SAHEB_DATA_UPDATED_EVENT,
   SAHEB_LOCAL_STORAGE_KEY,
   SAHEB_SLOT_UPDATED_EVENT,
-  SlotCloudinaryImageItem,
-  getSlotCloudinaryImages,
+  SlotMediaImageItem,
+  getSlotMediaImages,
 } from '../utils/sahebDataStore';
 import { speechReciter } from '../services/audioDhun';
 import { sacredHaptics } from '../services/haptics';
@@ -158,12 +159,12 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
     tab: 'image' | 'text';
   } | null>(null);
 
-  // Admin-Published Sacred Darshan Gallery Images & Slot #14 Cloudinary Images
+  // Admin-Published Sacred Darshan Gallery Images & Slot #14 Offline Media Images
   const [galleryImages, setGalleryImages] = useState<SacredMediaItem[]>([]);
   const [brokenGalleryIds, setBrokenGalleryIds] = useState<Record<string, boolean>>({});
   const [isUploadingGallery, setIsUploadingGallery] = useState<boolean>(false);
-  const [slot14Images, setSlot14Images] = useState<SlotCloudinaryImageItem[]>(() =>
-    getSlotCloudinaryImages(14)
+  const [slot14Images, setSlot14Images] = useState<SlotMediaImageItem[]>(() =>
+    getSlotMediaImages(14)
   );
   const [activeDarshanSlideIdx, setActiveDarshanSlideIdx] = useState<number>(0);
   const [brokenSlotImageIds, setBrokenSlotImageIds] = useState<Record<string, boolean>>({});
@@ -205,7 +206,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
 
     const refreshSlot14Images = () => {
       if (!disposed) {
-        setSlot14Images(getSlotCloudinaryImages(14));
+        setSlot14Images(getSlotMediaImages(14));
         setBrokenSlotImageIds({});
       }
     };
@@ -737,9 +738,9 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
             />
           )}
 
-          {/* Sanctum Sacred Card — Cloudinary Slot #14 + Custom Portrait + Golden Lotus SVG Offline Fallback */}
+          {/* Sanctum Sacred Card — Offline Slot #14 Media + Custom Portrait + Golden Lotus SVG Fallback */}
           {(() => {
-            const cloudinarySlides = slot14Images.map((img) => ({
+            const slot14Slides = slot14Images.map((img) => ({
               id: img.id,
               url: img.imageUrl,
               objectFit: (img.objectFit === 'cover' ? 'cover' : 'contain') as DarshanObjectFit,
@@ -747,12 +748,12 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
               subtitle: img.subtitle?.[language] || img.subtitle?.hi || '',
               isFromSlot14: true,
             }));
-            const localRaw = portraitState.imageData ? getRawCloudinaryUrl(portraitState.imageData) : '';
+            const localRaw = portraitState.imageData ? mapCloudinaryToLocalAsset(portraitState.imageData) : '';
             const hasLocalDuplicate =
               Boolean(localRaw) &&
-              cloudinarySlides.some((s) => getRawCloudinaryUrl(s.url) === localRaw);
+              slot14Slides.some((s) => mapCloudinaryToLocalAsset(s.url) === localRaw);
             const allSlides = [
-              ...cloudinarySlides,
+              ...slot14Slides,
               ...(portraitState.imageData && !hasLocalDuplicate
                 ? [
                     {
@@ -781,20 +782,13 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                 >
                   {activeSlide ? (
                     <div className="relative w-full h-full rounded-2xl overflow-hidden flex items-center justify-center bg-gradient-to-b from-[#2A180B] via-[#3A2210] to-[#1F1208] shadow-inner border border-amber-500/40">
-                      <img
+                      <OfflineMediaImage
                         key={`${activeSlide.id}-${activeSlide.url}`}
-                        src={optimizeCloudinaryImageUrl(activeSlide.url)}
+                        src={activeSlide.url}
+                        fallbackSrc="/images/Satguru_ji_02.jpg"
                         alt={activeSlide.title || 'Satguru Kabir Saheb Divine Swaroop'}
-                        referrerPolicy="no-referrer"
-                        onError={(e) => {
-                          const imgEl = e.currentTarget as HTMLImageElement;
-                          const rawUrl = getRawCloudinaryUrl(activeSlide.url);
-                          if (rawUrl && !imgEl.dataset.rawFallbackApplied && imgEl.src !== rawUrl) {
-                            imgEl.dataset.rawFallbackApplied = '1';
-                            imgEl.src = rawUrl;
-                          } else {
-                            setBrokenSlotImageIds((prev) => ({ ...prev, [activeSlide.id]: true }));
-                          }
+                        onError={() => {
+                          setBrokenSlotImageIds((prev) => ({ ...prev, [activeSlide.id]: true }));
                         }}
                         className={`w-full h-full ${
                           activeSlide.objectFit === 'cover' ? 'object-cover' : 'object-contain'
@@ -908,7 +902,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                   <div className="absolute inset-0 rounded-3xl ring-1 ring-amber-400/30 pointer-events-none" />
                 </div>
 
-                {/* Localized Caption for Active Slot #14 Cloudinary Portrait */}
+                {/* Localized Caption for Active Slot #14 Portrait */}
                 {activeSlide && activeSlide.isFromSlot14 && (activeSlide.title || activeSlide.subtitle) && (
                   <div className="w-full max-w-md px-3 text-center space-y-0.5">
                     {activeSlide.title && (
@@ -950,10 +944,10 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                           }`}
                           title={slide.title || `Darshan ${idx + 1}`}
                         >
-                          <img
-                            src={optimizeCloudinaryImageUrl(slide.url)}
+                          <OfflineMediaImage
+                            src={slide.url}
+                            fallbackSrc="/images/Satguru_ji_02.jpg"
                             alt={slide.title || `Darshan ${idx + 1}`}
-                            referrerPolicy="no-referrer"
                             className="w-full h-full object-contain"
                           />
                         </button>
@@ -1997,20 +1991,14 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                   className="rounded-2xl border overflow-hidden shadow-xs flex flex-col"
                 >
                   <div className="aspect-[4/3] bg-stone-900 overflow-hidden relative flex items-center justify-center">
-                    <img
-                      src={optimizeCloudinaryImageUrl(imgItem.mediaUrl)}
+                    <OfflineMediaImage
+                      src={imgItem.mediaUrl}
+                      fallbackSrc="/images/Satguru_ji_02.jpg"
                       alt={imgItem.title}
                       loading="lazy"
                       decoding="async"
-                      onError={(e) => {
-                        const imgEl = e.currentTarget as HTMLImageElement;
-                        const rawUrl = getRawCloudinaryUrl(imgItem.mediaUrl);
-                        if (rawUrl && !imgEl.dataset.rawFallbackApplied && imgEl.src !== rawUrl) {
-                          imgEl.dataset.rawFallbackApplied = '1';
-                          imgEl.src = rawUrl;
-                        } else {
-                          setBrokenGalleryIds((prev) => ({ ...prev, [imgItem.id]: true }));
-                        }
+                      onError={() => {
+                        setBrokenGalleryIds((prev) => ({ ...prev, [imgItem.id]: true }));
                       }}
                       className="w-full h-full object-contain"
                     />

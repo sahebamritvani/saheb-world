@@ -263,12 +263,12 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
               aria-label="Saheb World Home"
             >
               <img
-                src="/saheb_world_logo_main.jpg"
+                src="/images/saheb_world_logo_main.jpg"
                 onError={(e) => {
                   const imgEl = e.currentTarget;
-                  if (!imgEl.dataset.cdnFallback) {
-                    imgEl.dataset.cdnFallback = '1';
-                    imgEl.src = 'https://res.cloudinary.com/h2q54ogt/image/upload/f_auto,q_auto/v1797096804/saheb_world_logo_main.jpg';
+                  if (!imgEl.dataset.localFallback) {
+                    imgEl.dataset.localFallback = '1';
+                    imgEl.src = '/saheb_world_logo_main.jpg';
                   }
                 }}
                 alt="Saheb World"
@@ -298,7 +298,7 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
               </span>
             </button>
 
-            {/* 100% Offline Badge (omitted on online Cloudinary wallpaper screen) */}
+            {/* 100% Offline Badge (omitted on gallery screen) */}
             {currentView !== 'teerth-wallpapers' && (
               <span 
                 className="inline-flex items-center gap-1 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[9.5px] sm:text-xs font-serif font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 shadow-2xs shrink-0"
@@ -423,7 +423,7 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
             aria-hidden="true"
           >
             <img 
-              src="/saheb_world_logo_main.jpg" 
+              src="/images/saheb_world_logo_main.jpg" 
               alt="" 
               className="w-72 h-72 sm:w-96 sm:h-96 md:w-[480px] md:h-[480px] rounded-full object-cover filter contrast-125" 
             />
