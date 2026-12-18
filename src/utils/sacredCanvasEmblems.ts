@@ -94,7 +94,7 @@ roseOuter.addColorStop(1, '#881337');
 ctx.fillStyle = roseOuter;
 ctx.strokeStyle = '#FECDD3';
 ctx.lineWidth = 0.45;
-const petals: [number, number, number][] = [
+const petals = [
 [-4.2, -3.2, 6.8],
 [4.6, -2.6, 6.4],
 [-1.2, 4.2, 6.5],
@@ -360,4 +360,4 @@ iconCenterX = startX + textW + gap + iconSize / 2;
 ctx.fillText(cleanText, textDrawX, y, textW);
 ctx.restore();
 drawBandagiLotusHandsOnCanvas(ctx, iconCenterX, y, scale);
-             }
+ }
