@@ -546,16 +546,17 @@ export async function generateQuoteCardCanvas(options: {
     ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
     ctx.shadowBlur = 10;
   }
+    ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
   const verseLineHeight = verseFontSize * 1.5;
   let currentY = ratio === '9:16' ? height * 0.31 : height * 0.32;
 
   rawLines.forEach((line) => {
-    ctx.fillText(line.trim(), width / 2, currentY);
+    ctx.fillText(line.trim(), width / 2, currentY, maxVerseWidth);
     currentY += verseLineHeight;
   });
-  if (imageRendered) {
-    ctx.shadowBlur = 0;
-  }
+  
+ }
 
   // 7. Attribution Line right below Doha: "— सतगुरु कबीर साहेब" with crisp high contrast and no heavy blurry shadow
   const attributionText = SACRED_SHARE_TEMPLATE.attribution[language];
