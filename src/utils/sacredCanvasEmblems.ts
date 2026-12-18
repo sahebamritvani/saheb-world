@@ -94,12 +94,12 @@ roseOuter.addColorStop(1, '#881337');
 ctx.fillStyle = roseOuter;
 ctx.strokeStyle = '#FECDD3';
 ctx.lineWidth = 0.45;
-  const petals = [
-    [-4.2, -3.2, 6.8],
-    [4.6, -2.6, 6.4],
-    [-1.2, 4.2, 6.5],
-    [4.0, 3.5, 5.8],
-  ];
+const petals = [
+[-4.2, -3.2, 6.8],
+[4.6, -2.6, 6.4],
+[-1.2, 4.2, 6.5],
+ [4.0, 3.5, 5.8],
+];
 petals.forEach(([px, py, pr]) => {
 ctx.beginPath();
 ctx.arc(px, py, pr, 0, Math.PI * 2);
@@ -124,24 +124,8 @@ export function drawSatyanaamBannerOnCanvas(
 ctx: CanvasRenderingContext2D,
 centerX: number,
 y: number,
-rawTextOrOpts?: string | {
-language?: Language;
-color?: string;
-fontSize?: number;
-showFiligree?: boolean;
-font?: string;
-fillStyle?: string | CanvasGradient;
-iconScale?: number;
-maxWidth?: number;
-shadow?: boolean;
-},
-maybeOptions?: {
-font?: string;
-fillStyle?: string | CanvasGradient;
-iconScale?: number;
-maxWidth?: number;
-shadow?: boolean;
-}
+rawTextOrOpts?: any,
+maybeOptions?: any
 ): void {
 let cleanText = '॥ सत्यनाम ॥';
 let options: any = {};
@@ -149,12 +133,14 @@ if (typeof rawTextOrOpts === 'string') {
 cleanText = stripSacredEmojis(rawTextOrOpts) || '॥ सत्यनाम ॥';
 options = maybeOptions || {};
 } else if (rawTextOrOpts && typeof rawTextOrOpts === 'object') {
-const opts = rawTextOrOpts as any;
+const opts = rawTextOrOpts;
 const lang = opts.language || 'hi';
 cleanText = getCleanSatyanaamText(lang);
 options = {
 fillStyle: opts.color,
-font: opts.fontSize ? bold ${opts.fontSize}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif : undefined,
+font: opts.fontSize
+? 'bold ' + opts.fontSize + 'px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif'
+: undefined,
 ...opts,
 };
 } else {
@@ -288,26 +274,8 @@ export function drawSahebBandagiFooterOnCanvas(
 ctx: CanvasRenderingContext2D,
 anchorX: number,
 y: number,
-rawTextOrOpts?: string | {
-language?: Language;
-color?: string;
-fontSize?: number;
-showLotusHands?: boolean;
-font?: string;
-fillStyle?: string | CanvasGradient;
-align?: 'center' | 'right';
-iconScale?: number;
-maxWidth?: number;
-shadow?: boolean;
-},
-maybeOptions?: {
-font?: string;
-fillStyle?: string | CanvasGradient;
-align?: 'center' | 'right';
-iconScale?: number;
-maxWidth?: number;
-shadow?: boolean;
-}
+rawTextOrOpts?: any,
+maybeOptions?: any
 ): void {
 let cleanText = '।। साहेब बंदगी साहेब ।।';
 let options: any = {};
@@ -315,12 +283,14 @@ if (typeof rawTextOrOpts === 'string') {
 cleanText = stripSacredEmojis(rawTextOrOpts) || '।। साहेब बंदगी साहेब ।।';
 options = maybeOptions || {};
 } else if (rawTextOrOpts && typeof rawTextOrOpts === 'object') {
-const opts = rawTextOrOpts as any;
+const opts = rawTextOrOpts;
 const lang = opts.language || 'hi';
 cleanText = getCleanSahebBandagiText(lang);
 options = {
 fillStyle: opts.color,
-font: opts.fontSize ? bold ${opts.fontSize}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif : undefined,
+font: opts.fontSize
+? 'bold ' + opts.fontSize + 'px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif'
+: undefined,
 ...opts,
 };
 } else {
@@ -360,4 +330,4 @@ iconCenterX = startX + textW + gap + iconSize / 2;
 ctx.fillText(cleanText, textDrawX, y, textW);
 ctx.restore();
 drawBandagiLotusHandsOnCanvas(ctx, iconCenterX, y, scale);
-  }
+}
