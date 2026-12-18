@@ -1,0 +1,9 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.saheb_world.twa",
+        "sha256_cert_fingerprints": ["02:3E:7C:31:3B:A3:92:53:F7:A8:0A:BF:79:B4:45:F7:34:D1:53:0A:9C:57:2E:D8:5F:8A:42:61:8D:68:1F:CD"]
+      }
+    }]
+
