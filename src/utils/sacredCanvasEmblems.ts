@@ -94,12 +94,12 @@ roseOuter.addColorStop(1, '#881337');
 ctx.fillStyle = roseOuter;
 ctx.strokeStyle = '#FECDD3';
 ctx.lineWidth = 0.45;
-const petals = [
-[-4.2, -3.2, 6.8],
-[4.6, -2.6, 6.4],
-[-1.2, 4.2, 6.5],
- [4.2, 3.6, 5.8],
-];
+  const petals = [
+    [-4.2, -3.2, 6.8],
+    [4.6, -2.6, 6.4],
+    [-1.2, 4.2, 6.5],
+    [4.0, 3.5, 5.8],
+  ];
 petals.forEach(([px, py, pr]) => {
 ctx.beginPath();
 ctx.arc(px, py, pr, 0, Math.PI * 2);
