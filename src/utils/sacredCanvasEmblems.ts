@@ -360,4 +360,4 @@ iconCenterX = startX + textW + gap + iconSize / 2;
 ctx.fillText(cleanText, textDrawX, y, textW);
 ctx.restore();
 drawBandagiLotusHandsOnCanvas(ctx, iconCenterX, y, scale);
- }
+  }
