@@ -9,7 +9,6 @@ export const UprightRoseFiligreeSvg: React.FC<{ flip?: boolean; className?: stri
   <svg
     viewBox="0 0 64 48"
     fill="none"
-    xmlns="http://w3.org"
     className={'w-11 h-8 sm:w-14 sm:h-10 shrink-0 pointer-events-none select-none ' + (flip ? '-scale-x-100 ' : '') + className}
     aria-hidden="true"
   >
@@ -52,11 +51,12 @@ export const UprightRoseFiligreeSvg: React.FC<{ flip?: boolean; className?: stri
   </svg>
 );
 
+export const GoldenRoseFiligreeIcon = UprightRoseFiligreeSvg;
+
 export const BandagiLotusHandsIcon: React.FC<{ className?: string }> = ({ className = '' }) => (
   <svg
     viewBox="0 0 48 48"
     fill="none"
-    xmlns="http://w3.org"
     className={'w-9 h-9 sm:w-11 sm:h-11 shrink-0 pointer-events-none select-none ' + className}
     aria-hidden="true"
   >
