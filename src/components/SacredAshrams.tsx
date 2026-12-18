@@ -17,6 +17,7 @@ import { Language, SACRED_BRANDING } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
 import { ASHRAMS_DATA } from '../data/ashrams';
 import { sacredHaptics } from '../services/haptics';
+import { GoldenRoseFiligreeIcon } from './SacredIcons';
 
 interface SacredAshramsProps {
   language: Language;
@@ -291,7 +292,9 @@ export const SacredAshrams: React.FC<SacredAshramsProps> = ({
               style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
               className="rounded-2xl border-2 p-6 text-center shadow-md space-y-2 mt-8"
             >
-              <div className="text-xl opacity-80">🌹</div>
+              <div className="flex justify-center pb-1">
+                <GoldenRoseFiligreeIcon size={26} />
+              </div>
               <p style={{ color: theme.sacredMaroon }} className="text-base sm:text-lg font-serif font-black dark:text-amber-300">
                 {t.closing}
               </p>

@@ -407,7 +407,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
     const sub = item.subtitle[language] || item.subtitle.hi;
     const resolvedShareUrl = await resolveOfflineMediaUrl(item.imageUrl);
     const shareUrl = resolvedShareUrl && /^https?:\/\//i.test(resolvedShareUrl) ? resolvedShareUrl : window.location.href;
-    const txt = `${title} — ${sub}\n${shareUrl}\n।। साहेब बंदगी साहेब ।। 🙏 (Saheb World)`;
+    const txt = `${title} — ${sub}\n${shareUrl}\n।। साहेब बंदगी साहेब ।। (Saheb World)`;
     if (navigator.share) {
       try {
         await navigator.share({

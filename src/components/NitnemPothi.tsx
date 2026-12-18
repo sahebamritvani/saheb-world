@@ -804,10 +804,10 @@ export const NitnemPothi: React.FC<{
 
   const completionBlessingText =
     currentLang === 'pb'
-      ? 'ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ! ਅੱਜ ਤੁਸੀਂ ਜੀਵਨ ਦੇ ਇੱਕ ਨਵੇਂ ਸੱਚ ਦਾ ਸਵਾਧਿਆਏ ਪੂਰਾ ਕੀਤਾ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ 🙏'
+      ? 'ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ! ਅੱਜ ਤੁਸੀਂ ਜੀਵਨ ਦੇ ਇੱਕ ਨਵੇਂ ਸੱਚ ਦਾ ਸਵਾਧਿਆਏ ਪੂਰਾ ਕੀਤਾ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ'
       : currentLang === 'en'
-      ? 'Saheb Bandagi Saheb! Today you completed the self-study of a new truth of life. Saheb Bandagi Saheb 🙏'
-      : 'साहेब बंदगी साहेब! आज आपने जीवन के एक नए सत्य का स्वाध्याय पूरा किया। साहेब बंदगी साहेब 🙏';
+      ? 'Saheb Bandagi Saheb! Today you completed the self-study of a new truth of life. Saheb Bandagi Saheb'
+      : 'साहेब बंदगी साहेब! आज आपने जीवन के एक नए सत्य का स्वाध्याय पूरा किया। साहेब बंदगी साहेब';
 
   const hasEmptySlotOnly = activeAngs.length === 0;
 

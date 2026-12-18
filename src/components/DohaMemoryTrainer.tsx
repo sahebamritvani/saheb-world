@@ -218,7 +218,7 @@ export const DohaMemoryTrainer: React.FC<DohaMemoryTrainerProps> = ({
       setIsCompleted(true);
       sacredHaptics.celebration();
       onOpenBlessing(
-        language === 'pb' ? 'ਦੋਹਾ ਮੈਮੋਰੀ ਟ੍ਰੇਨਰ ਸੰਪੰਨ!' : language === 'en' ? 'Doha Memory Trainer Completed!' : 'दोहा स्मृति प्रशिक्षण संपन्न 🌹',
+        language === 'pb' ? 'ਦੋਹਾ ਮੈਮੋਰੀ ਟ੍ਰੇਨਰ ਸੰਪੰਨ!' : language === 'en' ? 'Doha Memory Trainer Completed!' : 'दोहा स्मृति प्रशिक्षण संपन्न!',
         language === 'pb' 
           ? `ਆਪ ਜੀ ਨੇ ਸਫਲਤਾਪੂਰਵਕ ${trainerVerses.length} ਵਿੱਚੋਂ ${score + (selectedOptionId === currentTrainer.correctOptionId ? 1 : 0)} ਸਹੀ ਦੋਹੇ ਯਾਦ ਰੱਖੇ ਹਨ।`
           : language === 'en'
@@ -403,10 +403,10 @@ export const DohaMemoryTrainer: React.FC<DohaMemoryTrainerProps> = ({
                           ? 'Next Couplet ➔'
                           : 'अगला दोहा ➔'
                         : language === 'pb'
-                        ? 'ਅਭਿਆਸ ਪੂਰਾ ਕਰੋ 🌹'
+                        ? 'ਅਭਿਆਸ ਪੂਰਾ ਕਰੋ'
                         : language === 'en'
-                        ? 'Complete Practice 🌹'
-                        : 'प्रशिक्षण पूर्ण करें 🌹'}
+                        ? 'Complete Practice'
+                        : 'प्रशिक्षण पूर्ण करें'}
                     </span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
@@ -432,10 +432,10 @@ export const DohaMemoryTrainer: React.FC<DohaMemoryTrainerProps> = ({
               <h3 className="font-serif font-black text-xl sm:text-2xl text-amber-900 dark:text-amber-100">
                 {score === trainerVerses.length
                   ? language === 'pb'
-                    ? '🌹 ਪੂਰਨ ਸਿਮਰਤੀ ਸਿੱਧੀ (Perfect Recall)'
+                    ? 'ਪੂਰਨ ਸਿਮਰਤੀ ਸਿੱਧੀ (Perfect Recall)'
                     : language === 'en'
-                    ? '🌹 Perfect Sacred Recall'
-                    : '🌹 पूर्ण स्मृति सिद्धि (Perfect Recall)'
+                    ? 'Perfect Sacred Recall'
+                    : 'पूर्ण स्मृति सिद्धि (Perfect Recall)'
                   : language === 'pb'
                   ? '✨ ਪਾਵਨ ਅਭਿਆਸ ਸੰਪੰਨ'
                   : language === 'en'

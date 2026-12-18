@@ -19,6 +19,7 @@ import { Language, SACRED_BRANDING } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
 import { sacredHaptics } from '../services/haptics';
 import { getNitnemSectionById } from '../data/nitnemData';
+import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
 
 interface AartiSanctuaryProps {
   language: Language;
@@ -1140,21 +1141,14 @@ export const AartiSanctuary: React.FC<AartiSanctuaryProps> = ({
 
             {/* Single Clean Concluding Salutation */}
             <div className="text-center pt-4 border-t border-amber-300/40">
-              <p
-                style={{ color: theme.sacredMaroon }}
-                className="text-sm sm:text-base font-black font-serif tracking-wider"
-              >
-                {language === 'pb' ? '🙏 ।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏' : language === 'en' ? '🙏 || Saheb Bandagi Saheb || 🙏' : '🙏 ।। साहेब बंदगी साहेब ।। 🙏'}
-              </p>
+              <SahebBandagiFooter language={language} size="md" color={theme.sacredMaroon} />
             </div>
           </div>
         ) : (
           /* Rendered Continuous Aarti */
           <div className="space-y-6 text-center">
             <div className="text-center py-2 border-b border-amber-300/35">
-              <p className="text-base sm:text-lg font-black font-serif tracking-wide text-amber-950 dark:text-amber-200 whitespace-nowrap">
-                {SACRED_BRANDING.header[language] || SACRED_BRANDING.header.hi}
-              </p>
+              <SatyanaamBanner language={language} size="md" color={theme.sacredMaroon} />
             </div>
 
             <div className={`font-serif whitespace-pre-line leading-loose tracking-wide text-stone-900 dark:text-stone-100 font-medium ${
@@ -1164,12 +1158,7 @@ export const AartiSanctuary: React.FC<AartiSanctuaryProps> = ({
             </div>
 
             <div className="pt-4 border-t border-amber-300/40">
-              <p
-                style={{ color: theme.sacredMaroon }}
-                className="text-sm sm:text-base font-black font-serif tracking-wider"
-              >
-                {language === 'pb' ? '🙏 ।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏' : language === 'en' ? '🙏 || Saheb Bandagi Saheb || 🙏' : '🙏 ।। साहेब बंदगी साहेब ।। 🙏'}
-              </p>
+              <SahebBandagiFooter language={language} size="md" color={theme.sacredMaroon} />
             </div>
           </div>
         )}

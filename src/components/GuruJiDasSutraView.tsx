@@ -320,7 +320,7 @@ export const GuruJiDasSutraView: React.FC<GuruJiDasSutraViewProps> = ({
             '',
           ].join('\n');
         }),
-        '।। साहेब बंदगी साहेब ।। 🙏',
+        '।। साहेब बंदगी साहेब ।।',
       ].join('\n');
     } else {
       content = [

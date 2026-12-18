@@ -34,6 +34,7 @@ import { Language, ReaderCustomTheme, ReaderFontSize } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
 import { speechReciter } from '../services/audioDhun';
 import { devanagariToGurmukhi, devanagariToRoman } from '../utils/textSanitizer';
+import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
 
 // Handle both ESM default and CommonJS export formats safely
 const FlipBookComponent: any = (HTMLFlipBook as any)?.default || HTMLFlipBook;
@@ -353,9 +354,7 @@ export const PothiAngPage = forwardRef<HTMLDivElement, {
           !firstStanzaResolved.primaryLines[0]?.includes('सत्यनाम') &&
           !firstStanzaResolved.primaryLines[0]?.includes('ਸਤਯਨਾਮ') && (
             <div className="text-center pt-1">
-              <span className="inline-block px-4 py-1 rounded-full text-xs sm:text-sm font-serif font-black bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-400/50 shadow-2xs">
-                {language === 'pb' ? '🌹।। ਸਤਯਨਾਮ ।।🌹' : language === 'en' ? '🌹|| Satyanaam ||🌹' : '🌹।। सत्यनाम ।।🌹'}
-              </span>
+              <SatyanaamBanner language={language} size="xs" color="#92400E" />
             </div>
           )}
 
@@ -437,9 +436,7 @@ export const PothiAngPage = forwardRef<HTMLDivElement, {
         {/* Sacred Closing Salutation on Last Ang */}
         {pageData.angNumber === totalPages && (
           <div className="mt-2 pt-2 text-center border-t border-amber-500/20">
-            <span className="inline-block px-4 py-1 rounded-full text-xs sm:text-sm font-serif font-black bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-400/50 shadow-2xs">
-              {language === 'pb' ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏' : language === 'en' ? '|| Saheb Bandagi Saheb || 🙏' : '।। साहेब बंदगी साहेब ।। 🙏'}
-            </span>
+            <SahebBandagiFooter language={language} size="xs" color="#92400E" />
           </div>
         )}
       </div>

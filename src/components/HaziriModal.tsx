@@ -45,11 +45,11 @@ export const HaziriModal: React.FC<HaziriModalProps> = ({
   const handleShare = () => {
     sacredHaptics.lightTap();
     const shareText = (language === 'pb'
-      ? `🙏 ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ! ਅੱਜ ਦੀ ਸਾਧਨਾ ਹਾਜ਼ਰੀ ਦਰਜ ਹੋ ਗਈ ਹੈ।\n🔥 ਅਖੰਡ ਸਟ੍ਰੀਕ: ${haziriState.currentStreak} ਦਿਨ\n📅 ਤਾਰੀਖ: ${todayFormatted}\nਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਕੀ ਜੈ!`
+      ? `ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ! ਅੱਜ ਦੀ ਸਾਧਨਾ ਹਾਜ਼ਰੀ ਦਰਜ ਹੋ ਗਈ ਹੈ।\n🔥 ਅਖੰਡ ਸਟ੍ਰੀਕ: ${haziriState.currentStreak} ਦਿਨ\n📅 ਤਾਰੀਖ: ${todayFormatted}\nਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਕੀ ਜੈ!`
       : language === 'en'
-      ? `🙏 Saheb Bandagi Saheb! Today's Sadhana Check-in completed.\n🔥 Streak: ${haziriState.currentStreak} Days\n📅 Date: ${todayFormatted}\nGlory to Satguru Kabir Saheb!`
-      : `🙏 साहेब बंदगी साहेब! आज की पावन साधना हाजिरी सफलतापूर्वक दर्ज हो गई है।\n🔥 अखंड स्ट्रीक: ${haziriState.currentStreak} दिन\n📅 दिनांक: ${todayFormatted}\nजय बन्दीछोड़ सतगुरु कबीर साहेब!`) +
-      `\n\n🌹 ।। सत्यनाम ।। 🌹 — Saheb World (सतगुरु कबीर स्वाध्याय)\n।। साहेब बंदगी साहेब ।। 🙏`;
+      ? `Saheb Bandagi Saheb! Today's Sadhana Check-in completed.\n🔥 Streak: ${haziriState.currentStreak} Days\n📅 Date: ${todayFormatted}\nGlory to Satguru Kabir Saheb!`
+      : `साहेब बंदगी साहेब! आज की पावन साधना हाजिरी सफलतापूर्वक दर्ज हो गई है।\n🔥 अखंड स्ट्रीक: ${haziriState.currentStreak} दिन\n📅 दिनांक: ${todayFormatted}\nजय बन्दीछोड़ सतगुरु कबीर साहेब!`) +
+      `\n\n॥ सत्यनाम ॥ — Saheb World (सतगुरु कबीर स्वाध्याय)\n।। साहेब बंदगी साहेब ।।`;
 
     if (typeof navigator !== 'undefined' && navigator.share) {
       navigator.share({

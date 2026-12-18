@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { Language } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
+import { SatyanaamBanner } from './SacredIcons';
 import { PANTHIC_QA_LIST } from './ChoukaAartiVidhiModal';
 import {
   AssistantSearchResults,
@@ -315,9 +316,9 @@ export const ShankaSamadhanView: React.FC<ShankaSamadhanViewProps> = ({ language
         }}
         className="rounded-3xl border-2 p-5 sm:p-7 shadow-lg text-center space-y-3"
       >
-        <p style={{ color: theme.sacredMaroon }} className="text-xs sm:text-sm font-black font-serif">
-          {language === 'pb' ? '🌹 ।। ਸਤਯਨਾਮ ।। 🌹' : language === 'en' ? '🌹 || Satyanaam || 🌹' : '🌹 ।। सत्यनाम ।। 🌹'}
-        </p>
+        <div className="flex justify-center pb-1">
+          <SatyanaamBanner language={language} size="sm" color={theme.sacredMaroon} />
+        </div>
         <h2 style={{ color: theme.sacredMaroon }} className="text-xl sm:text-3xl font-black font-serif leading-tight">
           {language === 'pb'
             ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਅਧਿਆਤਮਿਕ ਸ਼ੰਕਾ-ਸਮਾਧਾਨ ਤੇ ਸਤਗੁਰੂ ਬਚਨ'

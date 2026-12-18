@@ -57,6 +57,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sakhi, Language, SACRED_BRANDING, AppView, SggsKabirVerse } from '../types';
+import { GoldenRoseFiligreeIcon, BandagiLotusHandsIcon, SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
 import { formatCoupletString, formatCoupletIntoTwoLines } from '../utils/textSanitizer';
 import { SACRED_SHARE_TEMPLATE, buildStandardShareText } from '../services/shareTemplate';
 import { translations, formatSakhiShareText } from '../data/translations';
@@ -1127,9 +1128,9 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 backgroundColor: theme.buttonPrimaryBg,
                 color: theme.buttonPrimaryText,
               }}
-              className="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0"
+              className="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0 overflow-hidden"
             >
-              <span className="text-xl" aria-hidden="true">🌹</span>
+              <GoldenRoseFiligreeIcon size={24} />
             </div>
             <div className="min-w-0 flex-1">
               <span

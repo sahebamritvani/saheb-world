@@ -13,6 +13,7 @@ import {
 import { Language } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
 import { AUTHENTIC_AARTI_DEFAULTS, AartiSection } from './AartiSanctuary';
+import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
 import { CHOUKA_SECTIONS } from './ChoukaAartiVidhiModal';
 import { getNitnemSectionById } from '../data/nitnemData';
 import { ambientReaderAudio, speechReciter } from '../services/audioDhun';
@@ -43,36 +44,36 @@ const ARDAS_TEXT: Record<Language, { title: string; subtitle: string; stanzas: s
     title: 'पावन बंदगी अरदास एवं चौका समर्पण प्रार्थना',
     subtitle: 'सत्यनाम स्मरण व चौका-आरती उपरांत संपूर्ण विश्व कल्याण हेतु विनम्र अरदास',
     stanzas: [
-      '🌹 ।। सत्यनाम ।। 🌹',
+      '॥ सत्यनाम ॥',
       'हे बंदीछोड़ सतगुरु कबीर साहेब! हे धनी धर्मदास साहेब जी! हे वंश बयालीस के समस्त पावन आचार्यों!',
       'हमारी अज्ञानता, त्रुटि और प्रमाद को क्षमा कर हमें अपने श्रीचरणों की अटल भक्ति एवं सत्यनाम का दृढ़ भरोसा प्रदान करें।',
       'संसार के समस्त जीवों में दया, सत्य, अहिंसा, शील, क्षमा और संतोष का वास हो। सभी व्यसन-विकारों से मुक्त होकर सात्विक मार्ग पर अग्रसर हों।',
       'चौका-आरती व मंगल पाठ की यह पावन साधना सर्व जीवों के कल्याण, शांति एवं अमरलोक पथ की प्रेरक बने।',
-      '।। साहेब बंदगी साहेब ।। 🙏',
+      '।। साहेब बंदगी साहेब ।।',
     ],
   },
   pb: {
     title: 'ਪਾਵਨ ਬੰਦਗੀ ਅਰਦਾਸ ਅਤੇ ਚੌਕਾ ਸਮਰਪਣ ਪ੍ਰਾਰਥਨਾ',
     subtitle: 'ਸਤਯਨਾਮ ਸਿਮਰਨ ਤੇ ਚੌਕਾ-ਆਰਤੀ ਉਪਰੰਤ ਸਰਬੱਤ ਦੇ ਭਲੇ ਲਈ ਨਿਮਰ ਅਰਦਾਸ',
     stanzas: [
-      '🌹 ।। ਸਤਯਨਾਮ ।। 🌹',
+      '॥ ਸਤਯਨਾਮ ॥',
       'ਹੇ ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਹੇ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਜੀ! ਹੇ ਵੰਸ਼ ਬਿਆਲੀਸ ਦੇ ਸਮੂਹ ਪਾਵਨ ਆਚਾਰਯ!',
       'ਸਾਡੀਆਂ ਭੁੱਲਾਂ-ਚੁੱਕਾਂ ਬਖਸ਼ ਕੇ ਸਾਨੂੰ ਆਪਣੇ ਪਾਵਨ ਚਰਨਾਂ ਦੀ ਅਟੱਲ ਭਗਤੀ ਅਤੇ ਸਤਯਨਾਮ ਦਾ ਦ੍ਰਿੜ੍ਹ ਆਸਰਾ ਪ੍ਰਦਾਨ ਕਰੋ।',
       'ਸੰਸਾਰ ਦੇ ਸਾਰੇ ਜੀਵਾਂ ਵਿੱਚ ਦਇਆ, ਸੱਚ, ਅਹਿੰਸਾ, ਸ਼ੀਲ, ਖਿਮਾ ਤੇ ਸੰਤੋਖ ਦਾ ਵਾਸ ਹੋਵੇ ਅਤੇ ਸਭ ਨਸ਼ਿਆਂ ਤੋਂ ਮੁਕਤ ਹੋ ਕੇ ਸਾਤਵਿਕ ਜੀਵਨ ਜਿਊਣ।',
       'ਚੌਕਾ-ਆਰਤੀ ਅਤੇ ਮੰਗਲ ਪਾਠ ਦੀ ਇਹ ਪਾਵਨ ਸਾਧਨਾ ਸਰਬੱਤ ਦੇ ਕਲਿਆਣ ਤੇ ਅਮਰਲੋਕ ਮਾਰਗ ਦੀ ਪ੍ਰੇਰਕ ਬਣੇ।',
-      '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏',
+      '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।',
     ],
   },
   en: {
     title: 'Sacred Bandagi Ardas & Chouka Surrender Prayer',
     subtitle: 'Humble prayer for universal peace and Satyanaam grace after Chouka Aarti & Mangal Path',
     stanzas: [
-      '🌹 || Satyanaam || 🌹',
+      '॥ Satyanaam ॥',
       'O Bandichhor Satguru Kabir Saheb! O Dhani Dharmadas Saheb Ji! O Sacred Acharyas of Vansh Bayalis!',
       'Forgive our shortcomings and bless us with steadfast devotion at Your lotus feet and unwavering faith in Satyanaam.',
       'May compassion, truth, non-violence, humility, forgiveness, and contentment dwell in all beings, freeing everyone from addictions and sorrow.',
       'May this sacred Chouka Aarti and Mangal Path bring peace, harmony, and spiritual awakening to all.',
-      '|| Saheb Bandagi Saheb || 🙏',
+      '।। Saheb Bandagi Saheb ।।',
     ],
   },
 };
@@ -243,9 +244,9 @@ export const ChoukaAartiMangalView: React.FC<ChoukaAartiMangalViewProps> = ({ la
         }}
         className="rounded-3xl border-2 p-5 sm:p-7 shadow-lg text-center space-y-3"
       >
-        <p style={{ color: theme.sacredMaroon }} className="text-xs sm:text-sm font-black font-serif">
-          {language === 'pb' ? '🌹 ।। ਸਤਯਨਾਮ ।। 🌹' : language === 'en' ? '🌹 || Satyanaam || 🌹' : '🌹 ।। सत्यनाम ।। 🌹'}
-        </p>
+        <div className="flex justify-center pb-1">
+          <SatyanaamBanner language={language} size="sm" color={theme.sacredMaroon} />
+        </div>
         <h2 style={{ color: theme.sacredMaroon }} className="text-xl sm:text-3xl font-black font-serif">
           {language === 'pb'
             ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਪਾਵਨ ਚੌਕਾ ਆਰਤੀ ਤੇ ਮੰਗਲ ਪਾਠ'

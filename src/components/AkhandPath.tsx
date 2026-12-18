@@ -21,6 +21,7 @@ import {
   ChevronDown
 } from 'lucide-react';
 import { Sakhi, Language, SACRED_BRANDING } from '../types';
+import { GoldenRoseFiligreeIcon } from './SacredIcons';
 import { motion, AnimatePresence, PanInfo } from 'motion/react';
 import { translations, getLocalizedGranthaName } from '../data/translations';
 import { useAppTheme } from '../theme/ThemeContext';
@@ -1344,8 +1345,9 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
                   </span>
                   <p style={{ color: rc.text }} className="mb-2">{ensureSatguruKabirSaheb(sakhi.bhavarth[language])}</p>
                   <div className="mt-1.5 pt-1.5 border-t border-dashed flex items-center justify-between text-[11px] font-serif opacity-85" style={{ borderColor: rc.border }}>
-                    <span style={{ color: rc.accent }} className="font-bold">
-                      {language === 'pb' ? '🌹 ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ' : language === 'en' ? '🌹 Satguru Kabir Saheb' : '🌹 सतगुरु कबीर साहेब'}
+                    <span style={{ color: rc.accent }} className="font-bold flex items-center gap-1.5">
+                      <GoldenRoseFiligreeIcon size={16} />
+                      <span>{language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ' : language === 'en' ? 'Satguru Kabir Saheb' : 'सतगुरु कबीर साहेब'}</span>
                     </span>
                     <span className="text-[10px] font-mono italic">Satyanaam Vani</span>
                   </div>

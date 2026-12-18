@@ -35,6 +35,8 @@ import { useAppTheme } from '../theme/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { sacredHaptics } from '../services/haptics';
 import { drawProceduralWallpaper, drawReadabilityVignette } from '../services/sacredWallpaperCanvasArt';
+import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
+import { drawSatyanaamBannerOnCanvas, drawSahebBandagiFooterOnCanvas } from '../utils/sacredCanvasEmblems';
 
 interface NatureWallpaperEngineProps {
   language: Language;
@@ -987,11 +989,14 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
         drawOrnament(width - 36, height - 36);
       }
 
-      // 4. HEADER BRANDING (TOP)
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold 36px "Noto Serif Devanagari", "Gurmukhi MN", Georgia, serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(SACRED_BRANDING.header[activeLang], width / 2, height * 0.08);
+      // 4. HEADER BRANDING (TOP) - 3D Sculpted Golden Filigree & Blooming Rose Emblem
+      drawSatyanaamBannerOnCanvas(ctx, width / 2, height * 0.08, {
+        language: activeLang,
+        color: '#FFFFFF',
+        fontSize: 34,
+        shadow: true,
+        iconScale: 0.95,
+      });
 
       ctx.font = 'bold 26px "Noto Serif Devanagari", "Gurmukhi MN", Georgia, serif';
       ctx.fillStyle = accentColor;
@@ -1236,17 +1241,14 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
         ctx.fillText(footerL1, width / 2, height - 110);
       }
 
-      const footerL2 =
-        activeLang === 'pb'
-          ? '।। ਸਾਹੇਬ ਬੰਦगी ਸਾਹੇਬ ।। 🙏'
-          : activeLang === 'en'
-          ? '|| Saheb Bandagi Saheb || 🙏'
-          : '।। साहेब बंदगी साहेब ।। 🙏';
-
-      ctx.textAlign = 'center';
-      ctx.font = 'bold 26px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillText(footerL2, width / 2, height - 60);
+      drawSahebBandagiFooterOnCanvas(ctx, width / 2, height - 60, {
+        language: activeLang,
+        color: '#FFFFFF',
+        fontSize: 26,
+        shadow: true,
+        iconScale: 0.82,
+        align: 'center',
+      });
     }
 
     // Save canvas as Blob URL for immediate preview

@@ -15,6 +15,8 @@ import { Language } from '../types';
 import { satyanaamAudio } from '../services/audioDhun';
 import { sacredHaptics } from '../services/haptics';
 import { triggerBlobDownload } from '../services/quoteCardGenerator';
+import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
+import { drawSatyanaamBannerOnCanvas, drawSahebBandagiFooterOnCanvas } from '../utils/sacredCanvasEmblems';
 
 interface ShareAppModalProps {
   isOpen: boolean;
@@ -22,7 +24,7 @@ interface ShareAppModalProps {
   language: Language;
 }
 
-const BRAND_SACRED_TAG = '🌹 ।। सत्यनाम ।। 🌹 — Saheb World (सतगुरु कबीर स्वाध्याय)';
+const BRAND_SACRED_TAG = '॥ सत्यनाम ॥ — Saheb World (सतगुरु कबीर स्वाध्याय)';
 
 export const ShareAppModal: React.FC<ShareAppModalProps> = ({
   isOpen,
@@ -57,10 +59,10 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({
         : 'सत्संग समूह एवं साधक परिवार के साथ साझा करें',
     headerGreeting:
       language === 'pb'
-        ? '🌹 ।। ਸਤਯਨਾਮ ।। 🌹'
+        ? '॥ ਸਤਯਨਾਮ ॥'
         : language === 'en'
-        ? '🌹 || Satyanaam || 🌹'
-        : '🌹 ।। सत्यनाम ।। 🌹',
+        ? '॥ Satyanaam ॥'
+        : '॥ सत्यनाम ॥',
     appTitle:
       language === 'pb'
         ? 'ਸਾਹੇਬ ਵਰਲਡ (Saheb World)'
@@ -81,10 +83,10 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({
         : 'किसी भी मोबाइल कैमरे से तुरंत स्कैन करें',
     bandagiFooter:
       language === 'pb'
-        ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏'
+        ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।'
         : language === 'en'
-        ? '|| Saheb Bandagi Saheb || 🙏'
-        : '।। साहेब बंदगी साहेब ।। 🙏',
+        ? '।। Saheb Bandagi Saheb ।।'
+        : '।। साहेब बंदगी साहेब ।।',
     downloadCardBtn:
       language === 'pb'
         ? '📥 QR ਕਾਰਡ ਡਾਊਨਲੋਡ ਕਰੋ'
@@ -126,10 +128,10 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({
   // Pre-formatted share invite text - 100% clean sacred text without raw URLs
   const shareMessageText =
     language === 'pb'
-      ? `${t.headerGreeting}\n\n*${t.appTitle}*\n${t.appSubtitle}\n\nਪਾਵਨ ਕਬੀਰ ਬਾਣੀ, ਦੈਨਿਕ ਹੁਕਮਨਾਮਾ, ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ ਅਤੇ ਕਬੀਰ ਬੀਜਕ ਦਾ ਸੰਪੂਰਣ ਆਧਿਆਤਮਿਕ ਮੰਚ।\n\n🌹 ।। ਸਤਯਨਾਮ ।। 🌹 — Saheb World (ਸਤਗੁਰੂ ਕਬੀਰ ਸਵਾਧਿਆਇ)\n${t.bandagiFooter}`
+      ? `${t.headerGreeting}\n\n*${t.appTitle}*\n${t.appSubtitle}\n\nਪਾਵਨ ਕਬੀਰ ਬਾਣੀ, ਦੈਨਿਕ ਹੁਕਮਨਾਮਾ, ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ ਅਤੇ ਕਬੀਰ ਬੀਜਕ ਦਾ ਸੰਪੂਰਣ ਆਧਿਆਤਮਿਕ ਮੰਚ।\n\n॥ ਸਤਯਨਾਮ ॥ — Saheb World (ਸਤਗੁਰੂ ਕਬੀਰ ਸਵਾਧਿਆਇ)\n${t.bandagiFooter}`
       : language === 'en'
-      ? `${t.headerGreeting}\n\n*${t.appTitle}*\n${t.appSubtitle}\n\nSacred Kabir Vani, Daily Hukamnama, Nitnem Gutka Saheb, and Kabir Bijak sanctuary.\n\n🌹 || Satyanaam || 🌹 — Saheb World (Satguru Kabir Swadhyay)\n${t.bandagiFooter}`
-      : `${t.headerGreeting}\n\n*${t.appTitle}*\n${t.appSubtitle}\n\nपावन कबीर वाणी, दैनिक हुकमनामा, नितनेम गुटका साहेब एवं कबीर बीजक का सम्पूर्ण आध्यात्मिक मंच।\n\n🌹 ।। सत्यनाम ।। 🌹 — Saheb World (सतगुरु कबीर स्वाध्याय)\n${t.bandagiFooter}`;
+      ? `${t.headerGreeting}\n\n*${t.appTitle}*\n${t.appSubtitle}\n\nSacred Kabir Vani, Daily Hukamnama, Nitnem Gutka Saheb, and Kabir Bijak sanctuary.\n\n॥ Satyanaam ॥ — Saheb World (Satguru Kabir Swadhyay)\n${t.bandagiFooter}`
+      : `${t.headerGreeting}\n\n*${t.appTitle}*\n${t.appSubtitle}\n\nपावन कबीर वाणी, दैनिक हुकमनामा, नितनेम गुटका साहेब एवं कबीर बीजक का सम्पूर्ण आध्यात्मिक मंच।\n\n॥ सत्यनाम ॥ — Saheb World (सतगुरु कबीर स्वाध्याय)\n${t.bandagiFooter}`;
 
   // Copy Message Handler
   const handleCopyLink = async () => {
@@ -246,11 +248,13 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({
       drawCornerDot(40, height - 40);
       drawCornerDot(width - 40, height - 40);
 
-      // 3. Top Header: "🌹 ।। सत्यनाम ।। 🌹"
-      ctx.textAlign = 'center';
-      ctx.fillStyle = sacredMaroon;
-      ctx.font = 'bold 44px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
-      ctx.fillText(t.headerGreeting, width / 2, 130);
+      // 3. Top Header: 3D Golden Filigree & Blooming Rose Emblem
+      drawSatyanaamBannerOnCanvas(ctx, width / 2, 126, {
+        language,
+        color: sacredMaroon,
+        fontSize: 38,
+        iconScale: 1.05,
+      });
 
       // Divider Line
       ctx.strokeStyle = accentGold;
@@ -365,9 +369,13 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({
       ctx.fillText(footerL1, width / 2, 1260);
 
       // Footer Line 2: Sacred Bandagi
-      ctx.fillStyle = sacredMaroon;
-      ctx.font = 'bold 36px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
-      ctx.fillText(t.bandagiFooter, width / 2, 1330);
+      drawSahebBandagiFooterOnCanvas(ctx, width / 2, 1330, {
+        language,
+        color: sacredMaroon,
+        fontSize: 34,
+        iconScale: 0.95,
+        align: 'center',
+      });
 
       // Convert to blob and download
       cardCanvas.toBlob((blob) => {
@@ -443,8 +451,8 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({
             {/* Ornate Inner Border Line */}
             <div className="border border-amber-600/30 rounded-xl p-3 bg-white/70 dark:bg-black/25">
               {/* Header Greeting */}
-              <div className="text-amber-800 dark:text-amber-300 font-serif font-bold text-xs tracking-wider">
-                {t.headerGreeting}
+              <div className="flex justify-center pb-1">
+                <SatyanaamBanner language={language} size="xs" color="#B45309" />
               </div>
 
               {/* Official 3D Trilingual Emblem Badge */}
@@ -495,8 +503,8 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({
               </div>
 
               {/* Bottom Bandagi */}
-              <div className="mt-2 text-xs font-serif font-bold text-[#8B2500] dark:text-amber-200">
-                {t.bandagiFooter}
+              <div className="mt-2 flex justify-center">
+                <SahebBandagiFooter language={language} size="xs" color="#8B2500" />
               </div>
             </div>
           </div>
