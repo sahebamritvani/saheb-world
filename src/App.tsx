@@ -37,6 +37,7 @@ import { runOneTimeCloudinaryMigrationCleanup } from './services/offlineMediaSto
 import { isAdminAuthenticated } from './services/adminAuth';
 import { processPendingGoogleRedirectResult } from './services/seekerProfileService';
 import { loadCustomGranthScripture } from './services/customGranthLoader';
+import { convertHukamnamaToSakhi } from './services/dailyHukamnamaService';
 
 const SwadhyayReader = lazy(() => import('./components/SwadhyayReader').then(m => ({ default: m.SwadhyayReader })));
 const AkhandPath = lazy(() => import('./components/AkhandPath').then(m => ({ default: m.AkhandPath })));
@@ -1657,7 +1658,6 @@ function MainApp() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
           onOpenSwadhyay={(verse) => {
-            const { convertHukamnamaToSakhi } = require('./services/dailyHukamnamaService');
             const sakhi = convertHukamnamaToSakhi(verse);
             setActiveSakhi(sakhi);
             setCurrentView('swadhyay');
