@@ -48,17 +48,33 @@ if (typeof window !== 'undefined') {
   });
 }
 
-// Clear stale Workbox dev caches safely while registering /sw.js so PWABuilder and offline detection stay active
-if (typeof window !== 'undefined' && !import.meta.env.PROD && 'serviceWorker' in navigator) {
+// In dev preview, never register /sw.js (avoids 25+ parallel precache fetches triggering preview proxy rate limits).
+// Also unregister any stale previously-installed Service Workers and clear shell caches so Vite HMR/ESM stays clean.
+if (typeof window !== 'undefined' && !import.meta.env.PROD) {
   try {
     clearStaleStaticCaches({ includeScriptureCache: false }).catch(() => {});
-    navigator.serviceWorker
-      .register('/sw.js', { scope: '/' })
-      .then((reg) => {
-        setActiveSwRegistration(reg);
-        warmAppShellOfflineFallback().catch(() => {});
-      })
-      .catch(() => {});
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker
+        .getRegistrations()
+        .then((regs) => {
+          regs.forEach((reg) => {
+            reg.unregister().catch(() => {});
+          });
+        })
+        .catch(() => {});
+    }
+    if ('caches' in window) {
+      caches
+        .keys()
+        .then((keys) => {
+          keys
+            .filter((k) => k.startsWith('saheb-world-'))
+            .forEach((k) => {
+              caches.delete(k).catch(() => {});
+            });
+        })
+        .catch(() => {});
+    }
   } catch {}
 }
 

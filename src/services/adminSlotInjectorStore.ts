@@ -59,12 +59,20 @@ import { db } from '../lib/firebase';
 import { doc, getDoc, setDoc, onSnapshot, deleteField, collection, deleteDoc, query, limit } from 'firebase/firestore';
 import { mapCloudinaryToLocalAsset } from './offlineMediaStore';
 
-export const ADMIN_SLOTS_UPDATED_EVENT = 'sahebworld:admin-slots-updated';
-export const SAHEB_DATA_UPDATED_EVENT = 'saheb-data-updated';
-export const CONSOLIDATED_INJECTED_STORAGE_KEY = SAHEB_LOCAL_STORAGE_KEY;
-export const OPEN_ADMIN_INJECTOR_EVENT = 'sahebworld:open-admin-injector';
+import {
+  ADMIN_SLOTS_UPDATED_EVENT,
+  CONSOLIDATED_INJECTED_STORAGE_KEY,
+  OPEN_ADMIN_INJECTOR_EVENT,
+  SAHEB_DATA_UPDATED_EVENT,
+  purifyCommentaryText,
+} from '../utils/sahebEvents';
 
 export {
+  ADMIN_SLOTS_UPDATED_EVENT,
+  CONSOLIDATED_INJECTED_STORAGE_KEY,
+  OPEN_ADMIN_INJECTOR_EVENT,
+  SAHEB_DATA_UPDATED_EVENT,
+  purifyCommentaryText,
   PINNED_CORE_CONFIG,
   SLOT_CATEGORY_SLOTS,
   SLOT_REGISTRY,
@@ -96,10 +104,6 @@ export function numericalSortScore(a: any, b: any): number {
   };
 
   return getOrd(a) - getOrd(b);
-}
-
-export function purifyCommentaryText(text: string, lang: 'hi' | 'pb' | 'en' = 'hi'): string {
-  return masterPurifyCommentaryText(text, lang);
 }
 
 export type NitnemSectionScopeId =

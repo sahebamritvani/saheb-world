@@ -1,6 +1,6 @@
 import { Language } from '../types';
 import { applySacredFraming } from './textSanitizer';
-import { purifyCommentaryText } from './sahebDataStore';
+import { purifyCommentaryText } from './sahebEvents';
 
 export type SakhiVisualSceneId =
   | 'forest_deer'

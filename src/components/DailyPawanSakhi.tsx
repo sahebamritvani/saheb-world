@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { Suspense, lazy, useState, useMemo, useEffect } from 'react';
 import { 
   Sparkles, 
   BookOpen, 
@@ -64,12 +64,11 @@ import { useAppTheme, SAHAJ_CORE_VIEWS, resolveLineHeightNumeric, resolveLineHei
 import { useLanguage } from '../context/LanguageContext';
 import { speechReciter, satyanaamAudio } from '../services/audioDhun';
 import { STARTER_SAKHIS, loadFullSakhisModule } from '../data/sakhiStarterData';
-import { QuoteCardModal } from './QuoteCardModal';
-import { HaziriModal } from './HaziriModal';
-import { DailySadhanaQuizModal } from './DailySadhanaQuizModal';
+const QuoteCardModal = lazy(() => import('./QuoteCardModal').then((m) => ({ default: m.QuoteCardModal })));
+const HaziriModal = lazy(() => import('./HaziriModal').then((m) => ({ default: m.HaziriModal })));
+const DailySadhanaQuizModal = lazy(() => import('./DailySadhanaQuizModal').then((m) => ({ default: m.DailySadhanaQuizModal })));
 import { getDailyAffirmation } from '../data/dailyAffirmations';
 import { analytics } from '../services/analytics';
-import { ChetawaniSaarang } from './ChetawaniSaarang';
 import { DailyHukamnamaCard } from './DailyHukamnamaCard';
 import { SacredDedicationCard } from './SacredDedicationCard';
 import { sacredHaptics } from '../services/haptics';
@@ -84,14 +83,12 @@ import {
 } from '../data/dashboardCardsCatalog';
 import {
   ADMIN_SLOTS_UPDATED_EVENT,
-  SAHEB_DATA_UPDATED_EVENT,
   CONSOLIDATED_INJECTED_STORAGE_KEY,
-  AdminGranthSlotId,
-  SlotStatusInfo,
-  getAllSlotStatuses,
-  getResolvedSakhisList,
-} from '../services/adminSlotInjectorStore';
-import { SAHEB_SLOT_UPDATED_EVENT, SAHEB_LOCAL_STORAGE_KEY } from '../utils/sahebDataStore';
+  SAHEB_DATA_UPDATED_EVENT,
+  SAHEB_LOCAL_STORAGE_KEY,
+  SAHEB_SLOT_UPDATED_EVENT,
+} from '../utils/sahebEvents';
+import type { AdminGranthSlotId, SlotStatusInfo } from '../services/adminSlotInjectorStore';
 
 interface DailyPawanSakhiProps {
   sakhi: Sakhi;
@@ -223,16 +220,33 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
     } catch {}
   };
 
+  const [slotStoreMod, setSlotStoreMod] = useState<typeof import('../services/adminSlotInjectorStore') | null>(null);
+
   useEffect(() => {
     let active = true;
-    loadFullSakhisModule()
-      .then((mod) => {
-        if (active && mod.sakhisDatabase?.length) {
-          setBaseSakhisList(mod.sakhisDatabase);
-        }
-      })
-      .catch(() => {});
-    const onSlotsUpdate = () => setSakhiStoreRev((v) => v + 1);
+    const deferTimer = window.setTimeout(() => {
+      loadFullSakhisModule()
+        .then((mod) => {
+          if (active && mod.sakhisDatabase?.length) {
+            setBaseSakhisList(mod.sakhisDatabase);
+          }
+        })
+        .catch(() => {});
+      import('../services/adminSlotInjectorStore')
+        .then((mod) => {
+          if (active) setSlotStoreMod(mod);
+        })
+        .catch(() => {});
+    }, 3500);
+
+    const onSlotsUpdate = () => {
+      setSakhiStoreRev((v) => v + 1);
+      import('../services/adminSlotInjectorStore')
+        .then((mod) => {
+          if (active) setSlotStoreMod(mod);
+        })
+        .catch(() => {});
+    };
     const onStorageSync = (e: StorageEvent) => {
       if (
         !e.key ||
@@ -249,6 +263,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
     window.addEventListener('storage', onStorageSync);
     return () => {
       active = false;
+      window.clearTimeout(deferTimer);
       speechReciter.stop();
       window.removeEventListener(SAHEB_SLOT_UPDATED_EVENT, onSlotsUpdate);
       window.removeEventListener(ADMIN_SLOTS_UPDATED_EVENT, onSlotsUpdate);
@@ -258,8 +273,8 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
   }, []);
 
   const sakhisList = useMemo(
-    () => getResolvedSakhisList(baseSakhisList),
-    [baseSakhisList, sakhiStoreRev]
+    () => (slotStoreMod ? slotStoreMod.getResolvedSakhisList(baseSakhisList) : baseSakhisList),
+    [baseSakhisList, sakhiStoreRev, slotStoreMod]
   );
 
   // Telemetry: Log Sakhi Read
@@ -617,33 +632,12 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
   // All 60 Dashboard Cards Directory State
   const [dashboardCardSearch, setDashboardCardSearch] = useState<string>('');
   const [dashboardCategoryFilter, setDashboardCategoryFilter] = useState<'all' | DashboardCategoryNumber>('all');
-  const [adminSlotStatuses, setAdminSlotStatuses] = useState<Record<AdminGranthSlotId, SlotStatusInfo>>(() =>
-    getAllSlotStatuses()
-  );
+  const [adminSlotStatuses, setAdminSlotStatuses] = useState<Partial<Record<AdminGranthSlotId, SlotStatusInfo>>>({});
 
   useEffect(() => {
-    const syncStatuses = () => setAdminSlotStatuses(getAllSlotStatuses());
-    const handleStorage = (e: StorageEvent) => {
-      if (
-        !e.key ||
-        e.key === CONSOLIDATED_INJECTED_STORAGE_KEY ||
-        e.key === SAHEB_LOCAL_STORAGE_KEY ||
-        e.key.startsWith('sahebworld_admin_slot_')
-      ) {
-        syncStatuses();
-      }
-    };
-    window.addEventListener(SAHEB_SLOT_UPDATED_EVENT, syncStatuses);
-    window.addEventListener(ADMIN_SLOTS_UPDATED_EVENT, syncStatuses);
-    window.addEventListener(SAHEB_DATA_UPDATED_EVENT, syncStatuses);
-    window.addEventListener('storage', handleStorage);
-    return () => {
-      window.removeEventListener(SAHEB_SLOT_UPDATED_EVENT, syncStatuses);
-      window.removeEventListener(ADMIN_SLOTS_UPDATED_EVENT, syncStatuses);
-      window.removeEventListener(SAHEB_DATA_UPDATED_EVENT, syncStatuses);
-      window.removeEventListener('storage', handleStorage);
-    };
-  }, []);
+    if (!slotStoreMod) return;
+    setAdminSlotStatuses(slotStoreMod.getAllSlotStatuses());
+  }, [slotStoreMod, sakhiStoreRev]);
 
   const filteredDashboardCards = useMemo(() => {
     const q = dashboardCardSearch.trim().toLowerCase();
@@ -2381,7 +2375,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                                       <span className={`truncate ${card.accentClass}`}>
                                         {card.kicker[language] || card.kicker.hi}
                                       </span>
-                                      {isLoaded && (
+                                      {isLoaded && slotStatus && (
                                         <>
                                           <span aria-hidden="true" className="opacity-40">·</span>
                                           <span className="text-emerald-700 dark:text-emerald-300 tabular-nums shrink-0">
@@ -2769,33 +2763,45 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
       )}
 
       {/* Sacred Quote Image Card Designer & Downloader Modal */}
-      <QuoteCardModal
-        isOpen={showCardModal}
-        onClose={() => setShowCardModal(false)}
-        sakhi={sakhi}
-        initialLanguage={language}
-      />
+      {showCardModal && (
+        <Suspense fallback={null}>
+          <QuoteCardModal
+            isOpen={true}
+            onClose={() => setShowCardModal(false)}
+            sakhi={sakhi}
+            initialLanguage={language}
+          />
+        </Suspense>
+      )}
 
       {/* Daily Sadhana Haziri Modal */}
-      <HaziriModal
-        isOpen={showHaziriModal}
-        onClose={() => setShowHaziriModal(false)}
-        language={language}
-        haziriState={haziriState}
-        onTriggerFlowerShower={onOpenBlessing}
-      />
+      {showHaziriModal && (
+        <Suspense fallback={null}>
+          <HaziriModal
+            isOpen={true}
+            onClose={() => setShowHaziriModal(false)}
+            language={language}
+            haziriState={haziriState}
+            onTriggerFlowerShower={onOpenBlessing}
+          />
+        </Suspense>
+      )}
 
       {/* Daily Sadhana 5-Question Quiz Modal */}
-      <DailySadhanaQuizModal
-        isOpen={showDailyQuizModal}
-        onClose={() => setShowDailyQuizModal(false)}
-        sakhi={sakhi}
-        language={language}
-        onOpenBlessing={() => {
-          if (onOpenBlessing) onOpenBlessing();
-        }}
-        onSaveToDiary={onSaveToDiary}
-      />
+      {showDailyQuizModal && (
+        <Suspense fallback={null}>
+          <DailySadhanaQuizModal
+            isOpen={true}
+            onClose={() => setShowDailyQuizModal(false)}
+            sakhi={sakhi}
+            language={language}
+            onOpenBlessing={() => {
+              if (onOpenBlessing) onOpenBlessing();
+            }}
+            onSaveToDiary={onSaveToDiary}
+          />
+        </Suspense>
+      )}
     </div>
   );
 };

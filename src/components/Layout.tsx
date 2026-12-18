@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useRef } from 'react';
 import { 
   Sun, 
   BookOpen, 
@@ -68,19 +68,20 @@ import {
   LogOut,
   Pause
 } from 'lucide-react';
-import { OPEN_ADMIN_INJECTOR_EVENT } from '../services/adminSlotInjectorStore';
+import { OPEN_ADMIN_INJECTOR_EVENT } from '../utils/sahebEvents';
 import { isAdminAuthenticated } from '../services/adminAuth';
 import { motion, AnimatePresence } from 'motion/react';
 import { QRCodeSVG } from 'qrcode.react';
 import { Language, AppView, SACRED_BRANDING, Sakhi } from '../types';
 import { translations } from '../data/translations';
 import { SAHAJ_CORE_VIEWS } from '../theme/ThemeContext';
-import { AboutDisclaimerModal, AboutDisclaimerSection } from './AboutDisclaimerModal';
-import { LanguageDiagnostics } from './LanguageDiagnostics';
-import { AdminLoginModal } from './AdminLoginModal';
-import { SeekerProfileModal } from './SeekerProfileModal';
-import { ShareAppModal } from './ShareAppModal';
-import { SahebAssistantModal } from './SahebAssistantModal';
+import type { AboutDisclaimerSection } from './AboutDisclaimerModal';
+const AboutDisclaimerModal = lazy(() => import('./AboutDisclaimerModal').then((m) => ({ default: m.AboutDisclaimerModal })));
+const LanguageDiagnostics = lazy(() => import('./LanguageDiagnostics').then((m) => ({ default: m.LanguageDiagnostics })));
+const AdminLoginModal = lazy(() => import('./AdminLoginModal').then((m) => ({ default: m.AdminLoginModal })));
+const SeekerProfileModal = lazy(() => import('./SeekerProfileModal').then((m) => ({ default: m.SeekerProfileModal })));
+const ShareAppModal = lazy(() => import('./ShareAppModal').then((m) => ({ default: m.ShareAppModal })));
+const SahebAssistantModal = lazy(() => import('./SahebAssistantModal').then((m) => ({ default: m.SahebAssistantModal })));
 import { GlobalMode7Controller } from './GlobalMode7Controller';
 import { satyanaamAudio, DHUN_STATE_EVENT } from '../services/audioDhun';
 import { satyanaamDhwaniEngine, DHWANI_STATE_EVENT } from '../services/satyanaamDhwaniEngine';
@@ -3802,29 +3803,41 @@ export const Layout: React.FC<LayoutProps> = ({
       )}
 
       {/* Separate About Us or Disclaimer Modal */}
-      <AboutDisclaimerModal
-        isOpen={aboutModalSection !== null}
-        onClose={() => setAboutModalSection(null)}
-        language={language}
-        onSelectLanguage={onSelectLanguage}
-        section={aboutModalSection || 'about'}
-      />
+      {aboutModalSection !== null && (
+        <Suspense fallback={null}>
+          <AboutDisclaimerModal
+            isOpen={true}
+            onClose={() => setAboutModalSection(null)}
+            language={language}
+            onSelectLanguage={onSelectLanguage}
+            section={aboutModalSection || 'about'}
+          />
+        </Suspense>
+      )}
 
       {/* Share App & Paavan QR Code Modal */}
-      <ShareAppModal
-        isOpen={showShareAppModal}
-        onClose={() => setShowShareAppModal(false)}
-        language={language}
-      />
+      {showShareAppModal && (
+        <Suspense fallback={null}>
+          <ShareAppModal
+            isOpen={true}
+            onClose={() => setShowShareAppModal(false)}
+            language={language}
+          />
+        </Suspense>
+      )}
 
       {/* 100% Offline Saheb Swadhyay Assistant Modal */}
-      <SahebAssistantModal
-        isOpen={showSahebAssistantModal}
-        onClose={() => setShowSahebAssistantModal(false)}
-        language={language}
-        onOpenSakhiSwadhyay={onOpenSakhiSwadhyay}
-        onNavigateView={handleNavClick}
-      />
+      {showSahebAssistantModal && (
+        <Suspense fallback={null}>
+          <SahebAssistantModal
+            isOpen={true}
+            onClose={() => setShowSahebAssistantModal(false)}
+            language={language}
+            onOpenSakhiSwadhyay={onOpenSakhiSwadhyay}
+            onNavigateView={handleNavClick}
+          />
+        </Suspense>
+      )}
 
       {/* RATE SAHEB WORLD MODAL */}
       <AnimatePresence>
@@ -3897,10 +3910,14 @@ export const Layout: React.FC<LayoutProps> = ({
       </AnimatePresence>
 
       {/* Language Diagnostics & Audit Modal */}
-      <LanguageDiagnostics
-        isOpen={showLanguageDiagnostics}
-        onClose={() => setShowLanguageDiagnostics(false)}
-      />
+      {showLanguageDiagnostics && (
+        <Suspense fallback={null}>
+          <LanguageDiagnostics
+            isOpen={true}
+            onClose={() => setShowLanguageDiagnostics(false)}
+          />
+        </Suspense>
+      )}
 
       {/* 🎙️ Voice Command Response Toast */}
       {voiceToast && (
@@ -4148,18 +4165,26 @@ export const Layout: React.FC<LayoutProps> = ({
         )}
       </AnimatePresence>
 
-      <AdminLoginModal
-        isOpen={showAdminLoginModal}
-        onClose={() => setShowAdminLoginModal(false)}
-        language={language}
-        onOpenSettings={onOpenSettings}
-      />
+      {showAdminLoginModal && (
+        <Suspense fallback={null}>
+          <AdminLoginModal
+            isOpen={true}
+            onClose={() => setShowAdminLoginModal(false)}
+            language={language}
+            onOpenSettings={onOpenSettings}
+          />
+        </Suspense>
+      )}
 
-      <SeekerProfileModal
-        isOpen={showSeekerProfileModal}
-        onClose={() => setShowSeekerProfileModal(false)}
-        language={language}
-      />
+      {showSeekerProfileModal && (
+        <Suspense fallback={null}>
+          <SeekerProfileModal
+            isOpen={true}
+            onClose={() => setShowSeekerProfileModal(false)}
+            language={language}
+          />
+        </Suspense>
+      )}
       </div>
 
       {/* Global Install Feedback Toast Overlay */}

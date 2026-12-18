@@ -21,13 +21,10 @@ import {
   getBandichhodVandanaPreviewStanzas,
 } from '../data/bandichhodVandana';
 import {
-  getSlotRawJsonString,
-  SAHEB_SLOT_UPDATED_EVENT,
-} from '../utils/sahebDataStore';
-import {
   ADMIN_SLOTS_UPDATED_EVENT,
   SAHEB_DATA_UPDATED_EVENT,
-} from '../services/adminSlotInjectorStore';
+  SAHEB_SLOT_UPDATED_EVENT,
+} from '../utils/sahebEvents';
 
 interface SacredMaryadaModalProps {
   isOpen: boolean;
@@ -49,6 +46,7 @@ export const SacredMaryadaModal: React.FC<SacredMaryadaModalProps> = ({
   const [isTilakExpanded, setIsTilakExpanded] = useState(false);
   const [isVandanaExpanded, setIsVandanaExpanded] = useState(false);
   const [slot1Revision, setSlot1Revision] = useState(0);
+  const [slot1RawJson, setSlot1RawJson] = useState<string | null>(null);
   const modalRef = React.useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -57,11 +55,26 @@ export const SacredMaryadaModal: React.FC<SacredMaryadaModalProps> = ({
       setIsVandanaExpanded(false);
       return;
     }
-    const refresh = () => setSlot1Revision((v) => v + 1);
+    let active = true;
+    const syncSlot1 = () => {
+      import('../utils/sahebDataStore')
+        .then((mod) => {
+          if (active) {
+            setSlot1RawJson(mod.getSlotRawJsonString(1) || null);
+          }
+        })
+        .catch(() => {});
+    };
+    syncSlot1();
+    const refresh = () => {
+      setSlot1Revision((v) => v + 1);
+      syncSlot1();
+    };
     window.addEventListener(SAHEB_SLOT_UPDATED_EVENT, refresh);
     window.addEventListener(ADMIN_SLOTS_UPDATED_EVENT, refresh);
     window.addEventListener(SAHEB_DATA_UPDATED_EVENT, refresh);
     return () => {
+      active = false;
       window.removeEventListener(SAHEB_SLOT_UPDATED_EVENT, refresh);
       window.removeEventListener(ADMIN_SLOTS_UPDATED_EVENT, refresh);
       window.removeEventListener(SAHEB_DATA_UPDATED_EVENT, refresh);
@@ -70,10 +83,10 @@ export const SacredMaryadaModal: React.FC<SacredMaryadaModalProps> = ({
 
   const vandanaData = React.useMemo(() => {
     return getBandichhodVandanaPreviewStanzas(
-      getSlotRawJsonString(1),
+      slot1RawJson ?? undefined,
       isVandanaExpanded ? Infinity : 2
     );
-  }, [isVandanaExpanded, slot1Revision, isOpen]);
+  }, [isVandanaExpanded, slot1Revision, slot1RawJson, isOpen]);
 
   React.useEffect(() => {
     if (!isOpen) return;

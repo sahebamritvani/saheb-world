@@ -40,11 +40,19 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) =>
-        Promise.allSettled(
-          PRECACHE_URLS.map((url) => cache.add(url).catch(() => {}))
-        )
-      )
+      .then(async (cache) => {
+        // Fetch precache entries in small batches to avoid bursting proxy/CDN rate limits
+        for (let i = 0; i < PRECACHE_URLS.length; i += 3) {
+          const batch = PRECACHE_URLS.slice(i, i + 3);
+          await Promise.allSettled(
+            batch.map((url) =>
+              fetch(url, { credentials: 'same-origin' })
+                .then((res) => (res && res.status === 200 ? cache.put(url, res) : undefined))
+                .catch(() => {})
+            )
+          );
+        }
+      })
       .then(() => self.skipWaiting())
   );
 });
@@ -98,6 +106,7 @@ function isViteDevAsset(url) {
     (url.pathname.startsWith('/@') ||
       url.pathname.startsWith('/src/') ||
       url.pathname.startsWith('/node_modules/') ||
+      url.pathname.startsWith('/__aistudio') ||
       url.searchParams.has('t') ||
       url.searchParams.has('import'))
   );
@@ -149,7 +158,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(event.request)
         .then((networkResponse) => {
-          if (networkResponse && networkResponse.ok) {
+          if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
             putWithCap(CACHE_NAME, event.request, networkResponse.clone());
           }
           return networkResponse;

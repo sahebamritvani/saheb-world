@@ -18,8 +18,8 @@ import {
 import { Language } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
 import { sacredHaptics } from '../services/haptics';
+import { ADMIN_SLOTS_UPDATED_EVENT } from '../utils/sahebEvents';
 import {
-  ADMIN_SLOTS_UPDATED_EVENT,
   getInjectedGranthChapters,
   hydrateAdminSlotsFromIndexedDB,
 } from '../services/adminSlotInjectorStore';

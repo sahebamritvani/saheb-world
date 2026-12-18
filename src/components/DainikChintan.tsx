@@ -34,10 +34,13 @@ import { UnifiedDohaCard } from './UnifiedDohaCard';
 import {
   ADMIN_SLOTS_UPDATED_EVENT,
   SAHEB_DATA_UPDATED_EVENT,
+  SAHEB_LOCAL_STORAGE_KEY,
+  SAHEB_SLOT_UPDATED_EVENT,
+} from '../utils/sahebEvents';
+import {
   getInjectedGranthChapters,
   hydrateAdminSlotsFromIndexedDB,
 } from '../services/adminSlotInjectorStore';
-import { SAHEB_SLOT_UPDATED_EVENT, SAHEB_LOCAL_STORAGE_KEY } from '../utils/sahebDataStore';
 import { stripSmartPasteTags } from '../utils/textSanitizer';
 
 interface DainikChintanProps {

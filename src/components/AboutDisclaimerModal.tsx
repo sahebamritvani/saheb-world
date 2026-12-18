@@ -5,12 +5,8 @@ import { Language, SACRED_BRANDING } from '../types';
 import { UserGuideView } from './UserGuideView';
 import { SacredDedicationCard } from './SacredDedicationCard';
 import { sacredHaptics } from '../services/haptics';
-import {
-  ADMIN_SLOTS_UPDATED_EVENT,
-  AdminGranthSlotId,
-  getInjectedGranthChapters,
-  getSlotStatus,
-} from '../services/adminSlotInjectorStore';
+import { ADMIN_SLOTS_UPDATED_EVENT } from '../utils/sahebEvents';
+import type { AdminGranthSlotId } from '../services/adminSlotInjectorStore';
 
 export type AboutDisclaimerSection = 'about' | 'disclaimer' | 'privacy' | 'guide';
 
@@ -217,11 +213,29 @@ export const AboutDisclaimerModal: React.FC<AboutDisclaimerModalProps> = ({
     return () => window.removeEventListener(ADMIN_SLOTS_UPDATED_EVENT, onUpdated);
   }, []);
 
+  const [slotStoreMod, setSlotStoreMod] = useState<typeof import('../services/adminSlotInjectorStore') | null>(null);
+
+  useEffect(() => {
+    if (!isOpen || slotStoreMod) return;
+    let active = true;
+    import('../services/adminSlotInjectorStore')
+      .then((mod) => {
+        if (active) setSlotStoreMod(mod);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [isOpen, slotStoreMod]);
+
   if (!isOpen) return null;
 
   const activeSlotId = SECTION_SLOT_MAP[currentTab];
-  const activeSlotLoaded = slotRefreshTick >= 0 && getSlotStatus(activeSlotId).loaded;
-  const activeSlotChapters = activeSlotLoaded ? getInjectedGranthChapters(activeSlotId) : null;
+  const activeSlotLoaded = Boolean(
+    slotStoreMod && slotRefreshTick >= 0 && slotStoreMod.getSlotStatus(activeSlotId).loaded
+  );
+  const activeSlotChapters =
+    activeSlotLoaded && slotStoreMod ? slotStoreMod.getInjectedGranthChapters(activeSlotId) : null;
 
   const exactTop = SACRED_BRANDING.header[language];
   const exactBottom = SACRED_BRANDING.footer[language];

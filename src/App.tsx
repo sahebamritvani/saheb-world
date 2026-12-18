@@ -10,34 +10,27 @@ import { LanguageProvider, useLanguage, getScriptDirection } from './context/Lan
 import { Layout } from './components/Layout';
 import { DailyPawanSakhi } from './components/DailyPawanSakhi';
 import { SacredLoader } from './components/SacredLoader';
-import { NityaVaniSettings } from './components/NityaVaniSettings';
-import { RosePetalShower } from './components/RosePetalShower';
-import { SettingsModal, SettingsTabId } from './components/SettingsModal';
+const RosePetalShower = lazy(() => import('./components/RosePetalShower').then((m) => ({ default: m.RosePetalShower })));
+const SettingsModal = lazy(() => import('./components/SettingsModal').then((m) => ({ default: m.SettingsModal })));
+import type { SettingsTabId } from './components/SettingsModal';
 import { SplashScreen } from './components/SplashScreen';
 import { NetworkStatusIndicator } from './components/NetworkStatusIndicator';
 import { SacredMaryadaModal } from './components/SacredMaryadaModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { AdminDataInjector } from './components/AdminDataInjector';
+const AdminDataInjector = lazy(() => import('./components/AdminDataInjector').then((m) => ({ default: m.AdminDataInjector })));
 import {
   ADMIN_SLOTS_UPDATED_EVENT,
-  SAHEB_DATA_UPDATED_EVENT,
   CONSOLIDATED_INJECTED_STORAGE_KEY,
-  AdminGranthSlotId,
+  GALLERY_FILTER_EVENT,
+  GALLERY_FILTER_STORAGE_KEY,
   OPEN_ADMIN_INJECTOR_EVENT,
-  getResolvedSakhisList,
-  hydrateAdminSlotsFromIndexedDB,
-} from './services/adminSlotInjectorStore';
-import {
-  SAHEB_SLOT_UPDATED_EVENT,
+  SAHEB_DATA_UPDATED_EVENT,
   SAHEB_LOCAL_STORAGE_KEY,
-  emitSlotUpdatedEvents,
-  refreshSahebStoreFromLocalStorage,
-} from './utils/sahebDataStore';
-import { runOneTimeCloudinaryMigrationCleanup } from './services/offlineMediaStore';
+  SAHEB_SLOT_UPDATED_EVENT,
+} from './utils/sahebEvents';
+import type { AdminGranthSlotId } from './services/adminSlotInjectorStore';
 import { isAdminAuthenticated } from './services/adminAuth';
 import { processPendingGoogleRedirectResult } from './services/seekerProfileService';
-import { loadCustomGranthScripture } from './services/customGranthLoader';
-import { convertHukamnamaToSakhi } from './services/dailyHukamnamaService';
 
 const SwadhyayReader = lazy(() => import('./components/SwadhyayReader').then(m => ({ default: m.SwadhyayReader })));
 const AkhandPath = lazy(() => import('./components/AkhandPath').then(m => ({ default: m.AkhandPath })));
@@ -52,7 +45,7 @@ const AatmaBhushanModule = lazy(() => import('./components/AatmaBhushanModule').
 const KabirParichayFourYugas = lazy(() => import('./components/KabirParichayFourYugas').then(m => ({ default: m.KabirParichayFourYugas })));
 const DeepSearch = lazy(() => import('./components/DeepSearch').then(m => ({ default: m.DeepSearch })));
 const MeditationTimer = lazy(() => import('./components/MeditationTimer').then(m => ({ default: m.MeditationTimer })));
-import { CommunityBoard } from './components/CommunityBoard';
+const CommunityBoard = lazy(() => import('./components/CommunityBoard').then(m => ({ default: m.CommunityBoard })));
 const AppHealthDiagnostic = lazy(() => import('./components/AppHealthDiagnostic').then(m => ({ default: m.AppHealthDiagnostic })));
 const SatyanaamDhunPlayer = lazy(() => import('./components/SatyanaamDhunPlayer').then(m => ({ default: m.SatyanaamDhunPlayer })));
 const SatyaNaamMahaMargdarshika = lazy(() => import('./components/SatyaNaamMahaMargdarshika').then(m => ({ default: m.SatyaNaamMahaMargdarshika })));
@@ -60,7 +53,7 @@ const SacredAshrams = lazy(() => import('./components/SacredAshrams').then(m => 
 const AutoCorrectTool = lazy(() => import('./components/AutoCorrectTool').then(m => ({ default: m.AutoCorrectTool })));
 const UlatvasiQuiz = lazy(() => import('./components/UlatvasiQuiz').then(m => ({ default: m.UlatvasiQuiz })));
 const UlatvasiLibrary = lazy(() => import('./components/UlatvasiLibrary').then(m => ({ default: m.UlatvasiLibrary })));
-import { DainikChintan } from './components/DainikChintan';
+const DainikChintan = lazy(() => import('./components/DainikChintan').then(m => ({ default: m.DainikChintan })));
 const GuruJiDasSutraView = lazy(() => import('./components/GuruJiDasSutraView').then(m => ({ default: m.GuruJiDasSutraView })));
 const DiscourseEngine = lazy(() => import('./components/DiscourseEngine').then(m => ({ default: m.DiscourseEngine })));
 const DivineGuidance = lazy(() => import('./components/DivineGuidance').then(m => ({ default: m.DivineGuidance })));
@@ -88,10 +81,6 @@ const RehatnamaView = lazy(() => import('./components/RehatnamaView').then(m => 
 const SatyanaamPanaceaView = lazy(() => import('./components/SatyanaamPanaceaView').then(m => ({ default: m.SatyanaamPanaceaView })));
 const AmritvaniSangrahView = lazy(() => import('./components/AmritvaniSangrahView').then(m => ({ default: m.AmritvaniSangrahView })));
 const DivyaDarshanGalleryView = lazy(() => import('./components/DivyaDarshanGalleryView').then(m => ({ default: m.DivyaDarshanGalleryView })));
-import {
-  GALLERY_FILTER_EVENT,
-  GALLERY_FILTER_STORAGE_KEY,
-} from './components/DivyaDarshanGalleryView';
 const KabirSanskarsAndBaalVatikaView = lazy(() => import('./components/KabirSanskarsAndBaalVatikaView').then(m => ({ default: m.KabirSanskarsAndBaalVatikaView })));
 const ChoukaAartiMangalView = lazy(() => import('./components/ChoukaAartiMangalView').then(m => ({ default: m.ChoukaAartiMangalView })));
 const ShankaSamadhanView = lazy(() => import('./components/ShankaSamadhanView').then(m => ({ default: m.ShankaSamadhanView })));
@@ -125,24 +114,31 @@ function MainApp() {
   const { isSahajMode, setIsSahajMode, stopMode7AutoScroll } = useAppTheme();
   const { language, setLanguage } = useLanguage();
 
-  // Initial app telemetry & media cache pre-warming
+  // Initial app telemetry & deferred media cache pre-warming
   useEffect(() => {
-    analytics.logEvent({ 
-      name: 'app_open', 
-      params: { 
-        platform: typeof window !== 'undefined' ? (window.navigator as any).userAgentData?.platform || 'Web' : 'Web', 
-        version: '1.2.0' 
-      } 
+    analytics.logEvent({
+      name: 'app_open',
+      params: {
+        platform: typeof window !== 'undefined' ? (window.navigator as any).userAgentData?.platform || 'Web' : 'Web',
+        version: '1.2.0',
+      },
     });
-    runOneTimeCloudinaryMigrationCleanup()
-      .then((cleaned) => {
-        if (cleaned) {
-          refreshSahebStoreFromLocalStorage();
-          emitSlotUpdatedEvents('all', 'hydrate');
-        }
-      })
-      .catch(() => {});
-    prewarmSahebWorldMediaCache().catch(() => {});
+    const timer = window.setTimeout(() => {
+      import('./services/offlineMediaStore')
+        .then(({ runOneTimeCloudinaryMigrationCleanup }) => runOneTimeCloudinaryMigrationCleanup())
+        .then(async (cleaned) => {
+          if (cleaned) {
+            const { refreshSahebStoreFromLocalStorage, emitSlotUpdatedEvents } = await import('./utils/sahebDataStore');
+            refreshSahebStoreFromLocalStorage();
+            emitSlotUpdatedEvents('all', 'hydrate');
+          }
+        })
+        .catch(() => {});
+      if (import.meta.env.PROD) {
+        prewarmSahebWorldMediaCache().catch(() => {});
+      }
+    }, 4500);
+    return () => window.clearTimeout(timer);
   }, []);
 
   // Silent automatic version check & reload listener for new Vercel deployments
@@ -454,19 +450,28 @@ function MainApp() {
   
   // Selected date for daily sakhi (defaults to today, automatically advances at midnight)
   const [dailyDate, setDailyDate] = useState<Date>(() => new Date());
+  const [slotStoreMod, setSlotStoreMod] = useState<typeof import('./services/adminSlotInjectorStore') | null>(null);
 
-  // Lazily hydrate full Sakhis database after initial mount
+  // Defer hydrating full 1009-sakhi & admin slot vaults until after initial frame settles
   useEffect(() => {
     let active = true;
-    loadFullSakhisModule()
-      .then((mod) => {
-        if (!active) return;
-        setFullSakhisMod(mod);
-        setActiveSakhi((prev) => (prev.id === 'sakhi-1' ? mod.getDailyPawanSakhi(dailyDate) : prev));
-      })
-      .catch(() => {});
+    const timer = window.setTimeout(() => {
+      loadFullSakhisModule()
+        .then((mod) => {
+          if (!active) return;
+          setFullSakhisMod(mod);
+          setActiveSakhi((prev) => (prev.id === 'sakhi-1' ? mod.getDailyPawanSakhi(dailyDate) : prev));
+        })
+        .catch(() => {});
+      import('./services/adminSlotInjectorStore')
+        .then((mod) => {
+          if (active) setSlotStoreMod(mod);
+        })
+        .catch(() => {});
+    }, 3000);
     return () => {
       active = false;
+      window.clearTimeout(timer);
     };
   }, []);
 
@@ -475,27 +480,36 @@ function MainApp() {
   // Deterministically computed Daily Pawan Sakhi for dailyDate (rotates daily at 12:00 AM), resolved with Slot #13/#2 edits
   const dailySakhi = useMemo(() => {
     const rawDaily = fullSakhisMod ? fullSakhisMod.getDailyPawanSakhi(dailyDate) : getStarterDailySakhi();
-    if (fullSakhisMod?.sakhisDatabase) {
-      const resolvedAll = getResolvedSakhisList(fullSakhisMod.sakhisDatabase);
-      return resolvedAll.find((s) => s.id === rawDaily.id) || resolvedAll[0] || rawDaily;
+    if (slotStoreMod) {
+      if (fullSakhisMod?.sakhisDatabase) {
+        const resolvedAll = slotStoreMod.getResolvedSakhisList(fullSakhisMod.sakhisDatabase);
+        return resolvedAll.find((s) => s.id === rawDaily.id) || resolvedAll[0] || rawDaily;
+      }
+      return slotStoreMod.getResolvedSakhisList([rawDaily])[0] || rawDaily;
     }
-    return getResolvedSakhisList([rawDaily])[0] || rawDaily;
-  }, [dailyDate, fullSakhisMod, sakhiUpdateVersion]);
+    return rawDaily;
+  }, [dailyDate, fullSakhisMod, slotStoreMod, sakhiUpdateVersion]);
   const [customDailySakhi, setCustomDailySakhi] = useState<Sakhi | null>(null);
   const currentDailySakhi = useMemo(() => {
     if (!customDailySakhi) return dailySakhi;
-    return getResolvedSakhisList([customDailySakhi])[0] || dailySakhi;
-  }, [customDailySakhi, dailySakhi, sakhiUpdateVersion]);
+    if (slotStoreMod) {
+      return slotStoreMod.getResolvedSakhisList([customDailySakhi])[0] || dailySakhi;
+    }
+    return customDailySakhi;
+  }, [customDailySakhi, dailySakhi, slotStoreMod, sakhiUpdateVersion]);
 
   // Active sakhi for dedicated Swadhyay or Quiz
   const [activeSakhi, setActiveSakhi] = useState<Sakhi>(() => getStarterDailySakhi());
   const resolvedActiveSakhi = useMemo(() => {
-    if (fullSakhisMod?.sakhisDatabase) {
-      const resolvedAll = getResolvedSakhisList(fullSakhisMod.sakhisDatabase);
-      return resolvedAll.find((s) => s.id === activeSakhi.id) || resolvedAll[0] || activeSakhi;
+    if (slotStoreMod) {
+      if (fullSakhisMod?.sakhisDatabase) {
+        const resolvedAll = slotStoreMod.getResolvedSakhisList(fullSakhisMod.sakhisDatabase);
+        return resolvedAll.find((s) => s.id === activeSakhi.id) || resolvedAll[0] || activeSakhi;
+      }
+      return slotStoreMod.getResolvedSakhisList([activeSakhi])[0] || activeSakhi;
     }
-    return getResolvedSakhisList([activeSakhi])[0] || activeSakhi;
-  }, [activeSakhi, fullSakhisMod, sakhiUpdateVersion]);
+    return activeSakhi;
+  }, [activeSakhi, fullSakhisMod, slotStoreMod, sakhiUpdateVersion]);
 
   // Automatically sync activeSakhi & clear daily custom override when calendar date rolls past midnight
   useEffect(() => {
@@ -564,9 +578,16 @@ function MainApp() {
 
   // Re-render when bulk replacements or admin slot updates are applied
   useEffect(() => {
-    hydrateAdminSlotsFromIndexedDB()
-      .then(() => loadCustomGranthScripture())
-      .catch(() => {});
+    const hydrateTimer = window.setTimeout(() => {
+      import('./services/adminSlotInjectorStore')
+        .then(async (storeMod) => {
+          setSlotStoreMod(storeMod);
+          await storeMod.hydrateAdminSlotsFromIndexedDB();
+          const { loadCustomGranthScripture } = await import('./services/customGranthLoader');
+          await loadCustomGranthScripture();
+        })
+        .catch(() => {});
+    }, 3500);
     const handleSakhisUpdated = () => {
       setSakhiUpdateVersion((prev) => prev + 1);
     };
@@ -636,6 +657,7 @@ function MainApp() {
     window.addEventListener('sahebworld_open_santo_shabdai_shabd', handleOpenSantoShabdaiAsGranth);
     window.addEventListener('keydown', handleShortcut);
     return () => {
+      window.clearTimeout(hydrateTimer);
       window.removeEventListener('sahebworld:sakhis-updated', handleSakhisUpdated);
       window.removeEventListener(SAHEB_SLOT_UPDATED_EVENT, handleSakhisUpdated);
       window.removeEventListener(ADMIN_SLOTS_UPDATED_EVENT, handleSakhisUpdated);
@@ -878,8 +900,11 @@ function MainApp() {
   };
 
   const handleSelectSakhiByNumber = async (num: number) => {
-    const mod = fullSakhisMod || (await loadFullSakhisModule());
-    const resolvedList = getResolvedSakhisList(mod.sakhisDatabase);
+    const [mod, store] = await Promise.all([
+      fullSakhisMod ? Promise.resolve(fullSakhisMod) : loadFullSakhisModule(),
+      slotStoreMod ? Promise.resolve(slotStoreMod) : import('./services/adminSlotInjectorStore'),
+    ]);
+    const resolvedList = store.getResolvedSakhisList(mod.sakhisDatabase);
     const found =
       resolvedList.find((s) => s.number === num) ||
       (num >= 1 && num <= resolvedList.length ? resolvedList[num - 1] : undefined);
@@ -958,8 +983,11 @@ function MainApp() {
             setActiveSakhi(s);
           }}
           onRefreshSakhi={async () => {
-            const mod = fullSakhisMod || (await loadFullSakhisModule());
-            const list = getResolvedSakhisList(mod.sakhisDatabase);
+            const [mod, store] = await Promise.all([
+              fullSakhisMod ? Promise.resolve(fullSakhisMod) : loadFullSakhisModule(),
+              slotStoreMod ? Promise.resolve(slotStoreMod) : import('./services/adminSlotInjectorStore'),
+            ]);
+            const list = store.getResolvedSakhisList(mod.sakhisDatabase);
             const rand = list[Math.floor(Math.random() * list.length)] || list[0];
             if (rand) {
               setCustomDailySakhi(rand);
@@ -1142,7 +1170,11 @@ function MainApp() {
       {currentView === 'akhand-path' && (
         <AkhandPath
           key={`akhand-path-${sakhiUpdateVersion}-${fullSakhisMod ? 'full' : 'init'}`}
-          sakhis={getResolvedSakhisList(fullSakhisMod?.sakhisDatabase || [currentDailySakhi])}
+          sakhis={
+            slotStoreMod
+              ? slotStoreMod.getResolvedSakhisList(fullSakhisMod?.sakhisDatabase || [currentDailySakhi])
+              : fullSakhisMod?.sakhisDatabase || [currentDailySakhi]
+          }
           language={language}
           onSelectSakhi={(sakhi) => handleStartSwadhyay(sakhi)}
           onOpenBlessing={() =>
@@ -1657,7 +1689,8 @@ function MainApp() {
             setCurrentView('nature-wallpaper');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          onOpenSwadhyay={(verse) => {
+          onOpenSwadhyay={async (verse) => {
+            const { convertHukamnamaToSakhi } = await import('./services/dailyHukamnamaService');
             const sakhi = convertHukamnamaToSakhi(verse);
             setActiveSakhi(sakhi);
             setCurrentView('swadhyay');
@@ -1846,8 +1879,11 @@ function MainApp() {
             setActiveSakhi(s);
           }}
           onRefreshSakhi={async () => {
-            const mod = fullSakhisMod || (await loadFullSakhisModule());
-            const list = getResolvedSakhisList(mod.sakhisDatabase);
+            const [mod, store] = await Promise.all([
+              fullSakhisMod ? Promise.resolve(fullSakhisMod) : loadFullSakhisModule(),
+              slotStoreMod ? Promise.resolve(slotStoreMod) : import('./services/adminSlotInjectorStore'),
+            ]);
+            const list = store.getResolvedSakhisList(mod.sakhisDatabase);
             const rand = list[Math.floor(Math.random() * list.length)] || list[0];
             if (rand) {
               setCustomDailySakhi(rand);
@@ -1879,53 +1915,65 @@ function MainApp() {
       </AnimatePresence>
 
       {/* Global Rose Petal Shower & Divine Blessing Modal */}
-      <ErrorBoundary compact language={language} onGoHome={() => setIsBlessingOpen(false)}>
-        <RosePetalShower
-          isOpen={isBlessingOpen}
-          onClose={() => {
-            stopTransientSacredAudio();
-            setIsBlessingOpen(false);
-          }}
-          language={language}
-          title={blessingInfo.title}
-          message={blessingInfo.message}
-          onOpenSlot14={(section) => handleOpenSlot14Section(section)}
-        />
-      </ErrorBoundary>
+      {isBlessingOpen && (
+        <ErrorBoundary compact language={language} onGoHome={() => setIsBlessingOpen(false)}>
+          <Suspense fallback={null}>
+            <RosePetalShower
+              isOpen={true}
+              onClose={() => {
+                stopTransientSacredAudio();
+                setIsBlessingOpen(false);
+              }}
+              language={language}
+              title={blessingInfo.title}
+              message={blessingInfo.message}
+              onOpenSlot14={(section) => handleOpenSlot14Section(section)}
+            />
+          </Suspense>
+        </ErrorBoundary>
+      )}
 
       {/* Unified Global Settings Modal (General, Accessibility & Vani, Reading Suite & History) */}
-      <ErrorBoundary compact language={language} onGoHome={() => setIsSettingsOpen(false)}>
-        <SettingsModal
-          isOpen={isSettingsOpen}
-          onClose={() => {
-            stopTransientSacredAudio();
-            setIsSettingsOpen(false);
-          }}
-          language={language}
-          onSelectLanguage={setLanguage}
-          isDhunPlaying={isDhunPlaying}
-          onToggleDhun={handleToggleDhun}
-          initialTab={settingsInitialTab}
-          onNavigateView={handleSelectView}
-          onPreviewSplash={() => {
-            setShowSplash(true);
-            setIsSettingsOpen(false);
-          }}
-        />
-      </ErrorBoundary>
+      {isSettingsOpen && (
+        <ErrorBoundary compact language={language} onGoHome={() => setIsSettingsOpen(false)}>
+          <Suspense fallback={null}>
+            <SettingsModal
+              isOpen={true}
+              onClose={() => {
+                stopTransientSacredAudio();
+                setIsSettingsOpen(false);
+              }}
+              language={language}
+              onSelectLanguage={setLanguage}
+              isDhunPlaying={isDhunPlaying}
+              onToggleDhun={handleToggleDhun}
+              initialTab={settingsInitialTab}
+              onNavigateView={handleSelectView}
+              onPreviewSplash={() => {
+                setShowSplash(true);
+                setIsSettingsOpen(false);
+              }}
+            />
+          </Suspense>
+        </ErrorBoundary>
+      )}
 
       {/* Admin All-Card Slot Data Injector Modal */}
-      <ErrorBoundary compact language={language} onGoHome={() => setIsAdminInjectorOpen(false)}>
-        <AdminDataInjector
-          isOpen={isAdminInjectorOpen}
-          initialSlotId={adminInjectorInitialSlotId}
-          onClose={() => {
-            setIsAdminInjectorOpen(false);
-            setAdminInjectorInitialSlotId(null);
-          }}
-          language={language}
-        />
-      </ErrorBoundary>
+      {isAdminInjectorOpen && (
+        <ErrorBoundary compact language={language} onGoHome={() => setIsAdminInjectorOpen(false)}>
+          <Suspense fallback={null}>
+            <AdminDataInjector
+              isOpen={true}
+              initialSlotId={adminInjectorInitialSlotId}
+              onClose={() => {
+                setIsAdminInjectorOpen(false);
+                setAdminInjectorInitialSlotId(null);
+              }}
+              language={language}
+            />
+          </Suspense>
+        </ErrorBoundary>
+      )}
 
       {/* Three-Language Rotating Chakra Splash Screen */}
       <AnimatePresence>

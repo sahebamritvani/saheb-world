@@ -21,12 +21,15 @@ import { sacredHaptics } from '../services/haptics';
 import { OfflineMediaImage } from './OfflineMediaImage';
 import { mapCloudinaryToLocalAsset, resolveOfflineMediaUrl } from '../services/offlineMediaStore';
 import { SacredMediaItem, subscribeToSacredMedia } from '../services/sacredMediaService';
-import { ADMIN_SLOTS_UPDATED_EVENT, SAHEB_DATA_UPDATED_EVENT } from '../services/adminSlotInjectorStore';
 import {
+  ADMIN_SLOTS_UPDATED_EVENT,
+  GALLERY_FILTER_EVENT,
+  GALLERY_FILTER_STORAGE_KEY,
+  SAHEB_DATA_UPDATED_EVENT,
   SAHEB_LOCAL_STORAGE_KEY,
   SAHEB_SLOT_UPDATED_EVENT,
-  ensureSlotBuiltinsLoaded,
-} from '../utils/sahebDataStore';
+} from '../utils/sahebEvents';
+import { ensureSlotBuiltinsLoaded } from '../utils/sahebDataStore';
 import {
   LocalGalleryEntryInput,
   SharedPoolImageItem,
@@ -38,8 +41,7 @@ interface DivyaDarshanGalleryViewProps {
   onClose?: () => void;
 }
 
-export const GALLERY_FILTER_STORAGE_KEY = 'sahebworld_gallery_filter';
-export const GALLERY_FILTER_EVENT = 'sahebworld-gallery-filter';
+export { GALLERY_FILTER_STORAGE_KEY, GALLERY_FILTER_EVENT };
 
 const GALLERY_IDB_NAME = 'sahebworld_divya_gallery_db';
 const GALLERY_IDB_VERSION = 1;

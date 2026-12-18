@@ -16,17 +16,29 @@ import {
   sanitizeSerializedCloudinaryStrings,
 } from '../services/offlineMediaStore';
 
+import {
+  ADMIN_SLOTS_UPDATED_EVENT,
+  SAHEB_DATA_UPDATED_EVENT,
+  SAHEB_LOCAL_STORAGE_KEY,
+  SAHEB_SLOT_UPDATED_EVENT,
+  purifyCommentaryText,
+} from './sahebEvents';
+
+export {
+  ADMIN_SLOTS_UPDATED_EVENT,
+  SAHEB_DATA_UPDATED_EVENT,
+  SAHEB_LOCAL_STORAGE_KEY,
+  SAHEB_SLOT_UPDATED_EVENT,
+  purifyCommentaryText,
+};
+
 export const SAHEB_MASTER_DB_NAME = 'SahebWorldMasterDB';
 export const SAHEB_MASTER_DB_VERSION = 1;
-export const SAHEB_LOCAL_STORAGE_KEY = 'saheb_world_injected_data_v1';
 export const SAHEB_ADMIN_OVERRIDES_STORAGE_KEY = 'saheb_world_admin_overrides_v1';
 export const SAHEB_LEGACY_SLOT_PREFIX = 'sahebworld_admin_slot_';
 export const SAHEB_LEGACY_CONSOLIDATED_KEY = 'saheb_world_injected_data';
 export const SAHEB_LEGACY_IDB_NAME = 'sahebworld_admin_injector_db';
 export const SAHEB_LEGACY_IDB_STORE = 'slots';
-export const SAHEB_SLOT_UPDATED_EVENT = 'saheb-slot-updated';
-export const SAHEB_DATA_UPDATED_EVENT = 'saheb-data-updated';
-export const ADMIN_SLOTS_UPDATED_EVENT = 'sahebworld:admin-slots-updated';
 
 export interface CanonicalSlotRef {
   slotNumber: number;
@@ -372,46 +384,7 @@ export function strictNumericalCompare(a: any, b: any): number {
   return 0;
 }
 
-export function purifyCommentaryText(text: string, lang: 'hi' | 'pb' | 'en' = 'hi'): string {
-  if (!text || typeof text !== 'string') return '';
 
-  // Protect authentic Sikh scripture titles before normalizing commentary terms
-  const protectedTokens: string[] = [];
-  let s = text.replace(
-    /(?:श्री|ਸ੍ਰੀ|Sri)?\s*(?:गुरु|ਗੁਰੂ|Guru)\s*(?:ग्रंथ|ਗ੍ਰੰਥ|Granth)\s*(?:साहिब|ਸਾਹਿਬ|Sahib)(?:\s*(?:जी|ਜੀ|Ji))?/gi,
-    (match) => {
-      const token = `__SC_TITLE_${protectedTokens.length}__`;
-      protectedTokens.push(match);
-      return token;
-    }
-  );
-
-  if (lang === 'hi') {
-    s = s
-      .replace(/सद्गुरु/g, 'सतगुरु')
-      .replace(/सतगुरू/g, 'सतगुरु')
-      .replace(/सतनाम|सत्नाम|सत्य\s*नाम/g, 'सत्यनाम')
-      .replace(/साहिब|साहब/g, 'साहेब');
-  } else if (lang === 'pb') {
-    s = s
-      .replace(/ਸਤਿਗੁਰੂ|ਸਤਿਗੁਰ/g, 'ਸਤਗੁਰੂ')
-      .replace(/ਸਤਿਨਾਮ(?!ੁ)|ਸਤਨਾਮ|ਸਤ੍ਯਨਾਮ/g, 'ਸਤਯਨਾਮ')
-      .replace(/ਸਾਹਿਬ|ਸਾਹਬ/g, 'ਸਾਹੇਬ');
-  } else if (lang === 'en') {
-    s = s
-      .replace(/\bSadguru\b/gi, 'Satguru')
-      .replace(/\bSatnam\b/gi, 'Satyanaam')
-      .replace(/\bSatya[\s-]*nam\b/gi, 'Satyanaam')
-      .replace(/\bSatya[\s-]+naam\b/gi, 'Satyanaam')
-      .replace(/\bSahib\b/gi, 'Saheb');
-  }
-
-  protectedTokens.forEach((orig, idx) => {
-    s = s.replace(`__SC_TITLE_${idx}__`, orig);
-  });
-
-  return s;
-}
 
 export function getSlotDeletedKeys(slotOrId: number | string): string[] {
   const rec = getSlotRecord(slotOrId);
