@@ -1,0 +1,596 @@
+{
+  "version": 1,
+  "updatedAt": 1797375159220,
+  "slots": {
+    "slot-2-sakhi": {
+      "slotNumber": 2,
+      "slotId": "slot-2-sakhi",
+      "rawJson": "[\n  {\n    \"id\": \"sakhi-ang1-custom-1\",\n    \"sectionId\": \"ang-1\",\n    \"type\": \"sakhi\",\n    \"title\": \"१. गुरुदेव को अंग • पावन साखी\",\n    \"lines\": [\n      \"🌹।। सत्यनाम ।।🌹\",\n      \"सतगुरु की महिमा अनंत, अनंत किया उपगार ।\",\n      \"लोचन अनंत उघाड़िया, अनंत दिखावणहार ॥\",\n      \"।। साहेब बंदगी साहेब।।🙏\"\n    ],\n    \"shabdarth\": [\n      {\n        \"word\": \"सतगुरु\",\n        \"meaning\": {\n          \"hi\": \"सत्य का बोध कराने वाले समर्थ सतगुरु साहेब\",\n          \"pb\": \"ਸੱਚ ਦਾ ਬੋਧ ਕਰਾਉਣ ਵਾਲੇ ਸਮਰੱਥ ਸਤਗੁਰੂ ਸਾਹੇਬ\",\n          \"en\": \"The True Spiritual Master revealing Eternal Truth\"\n        }\n      },\n      {\n        \"word\": \"उपगार\",\n        \"meaning\": {\n          \"hi\": \"निःस्वार्थ आध्यात्मिक उपकार और करुणा\",\n          \"pb\": \"ਨਿਸਵਾਰਥ ਰੂਹਾਨੀ ਉਪਕਾਰ ਅਤੇ ਕਿਰਪਾ\",\n          \"en\": \"Boundless selfless grace and spiritual upliftment\"\n        }\n      }\n    ],\n    \"bhavarth\": {\n      \"hi\": \"सतगुरु साहेब की महिमा अपार है, उन्होंने हम पर अनंत उपकार किए हैं। उन्होंने हमारे भीतर के ज्ञान-नेत्र खोल दिए, जिससे हमें अविनाशी सत्यनाम का दर्शन प्राप्त हुआ।\",\n      \"pb\": \"\",\n      \"en\": \"Infinite is the glory of Satguru Saheb, and boundless is His grace. He opened our inner eye of wisdom and revealed the eternal Satyanaam.\"\n    },\n    \"contemplation\": \"क्या हम प्रतिदिन कृतज्ञता के साथ सतगुरु साहेब के ज्ञान और विवेक को अपने जीवन में उतार रहे हैं?\",\n    \"practicalApplication\": \"आज हम अहंकार छोड़कर विनम्रता से सबका सम्मान करें और शांत चित्त से सत्यनाम का सुमिरन करें।\",\n    \"samarpanPrayer\": \"हे सतगुरु कबीर साहेब! हमारे अंतःकरण के ज्ञान-चक्षु सदा जागृत रखें और हमें अपने पावन सत्यनाम की शरण में रखें।\",\n    \"englishTranslation\": \"Infinite is the glory of Satguru Saheb, and boundless is His grace. He opened our inner eye of wisdom and revealed the eternal Satyanaam.\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159211
+    },
+    "slot-3-bijak": {
+      "slotNumber": 3,
+      "slotId": "slot-3-bijak",
+      "rawJson": "[\n  {\n    \"id\": \"bijak-custom-ramaini-1\",\n    \"sectionId\": \"bijak-sec-1\",\n    \"type\": \"ramaini\",\n    \"title\": \"१. रमैनी (८४ पद्य) • बीजक पावन वाणी\",\n    \"lines\": [\n      \"🌹।। सत्यनाम ।।🌹\",\n      \"अंतर ज्योति शब्द प्रकासा, दुरमति दूरि भया भ्रम नासा ।\",\n      \"कहैं कबीर सुनो भाई साधो, सतगुरु चरण गहौ आराधो ॥\",\n      \"।। साहेब बंदगी साहेब।।🙏\"\n    ],\n    \"shabdarth\": [\n      {\n        \"word\": \"अंतर ज्योति\",\n        \"meaning\": {\n          \"hi\": \"हृदय के भीतर प्रकाशित आत्म-ज्ञान का दिव्य प्रकाश\",\n          \"pb\": \"ਹਿਰਦੇ ਅੰਦਰ ਪ੍ਰਕਾਸ਼ਿਤ ਆਤਮ-ਗਿਆਨ ਦੀ ਦਿਵਯ ਜੋਤਿ\",\n          \"en\": \"The divine inner light of spiritual awakening\"\n        }\n      },\n      {\n        \"word\": \"सत्यनाम\",\n        \"meaning\": {\n          \"hi\": \"आदि-अनादि अविनाशी परमात्मा का सारनाम\",\n          \"pb\": \"ਆਦਿ-ਅਨਾਦਿ ਅਵਿਨਾਸ਼ੀ ਪਰਮਾਤਮਾ ਦਾ ਸਾਰਨਾਮ\",\n          \"en\": \"The imperishable Primordial True Name\"\n        }\n      }\n    ],\n    \"bhavarth\": {\n      \"hi\": \"सतगुरु कबीर साहेब हमें समझाते हैं कि जब हृदय में सत्यनाम का दिव्य शब्द प्रकाशित होता है, तब अज्ञान और भ्रम मिट जाते हैं। हमें निष्कपट भाव से सतगुरु साहेब के चरणों की शरण ग्रहण करनी चाहिए।\",\n      \"pb\": \"\",\n      \"en\": \"When the inner light of the True Word shines, delusion vanishes. Satguru Kabir Saheb counsels us to hold firmly to the shelter of the True Master and abide in Satyanaam.\"\n    },\n    \"contemplation\": \"क्या हम बाहरी आडंबरों को छोड़कर अपने अंतर्मन में सत्यनाम के प्रकाश का अनुभव कर रहे हैं?\",\n    \"practicalApplication\": \"आज हम शांत मन से कुछ समय आत्म-चिंतन करें और प्रत्येक व्यवहार में सत्य व विनम्रता का पालन करें।\",\n    \"samarpanPrayer\": \"हे सतगुरु कबीर साहेब! हमारे अंतःकरण से समस्त भ्रम दूर कर हमें अपने सत्यनाम में सदा अटल रखें।\",\n    \"englishTranslation\": \"When the inner light of the True Word shines, delusion vanishes. Satguru Kabir Saheb counsels us to hold firmly to the shelter of the True Master and abide in Satyanaam.\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159212
+    },
+    "slot-4-granthavali": {
+      "slotNumber": 4,
+      "slotId": "slot-4-granthavali",
+      "rawJson": "[\n  {\n    \"title\": \"अध्याय १\",\n    \"lines\": [\n      \"सत्यनाम सुमिरन करो, तजो सकल भ्रम जाल ।\",\n      \"सतगुरु कबीर साहेब चरण गहि, छूटे जम जंजाल ॥\"\n    ],\n    \"context\": \"सतगुरु की कृपा और सत्यनाम के सुमिरन से समस्त भ्रम व भव-बंधन समाप्त हो जाते हैं।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [
+        "granthavali-ch-12",
+        "granthavali-ch-11",
+        "granthavali-ch-10",
+        "granthavali-ch-9",
+        "granthavali-ch-8",
+        "granthavali-ch-7",
+        "granthavali-ch-6",
+        "granthavali-ch-5",
+        "granthavali-ch-4",
+        "granthavali-ch-3",
+        "granthavali-ch-2",
+        "granthavali-ch-1"
+      ],
+      "deletedKeys": [
+        "granthavali-ch-12",
+        "granthavali-ch-11",
+        "granthavali-ch-10",
+        "granthavali-ch-9",
+        "granthavali-ch-8",
+        "granthavali-ch-7",
+        "granthavali-ch-6",
+        "granthavali-ch-5",
+        "granthavali-ch-4",
+        "granthavali-ch-3",
+        "granthavali-ch-2",
+        "granthavali-ch-1"
+      ],
+      "itemCount": 1,
+      "updatedAt": 1797375159212
+    },
+    "slot-5-kabir-sagar": {
+      "slotNumber": 5,
+      "slotId": "slot-5-kabir-sagar",
+      "rawJson": "[\n  {\n    \"id\": \"ks-custom-gyan-1\",\n    \"sectionId\": \"ks-bodh-1\",\n    \"type\": \"katha\",\n    \"title\": \"१. ज्ञान सागर • सृष्टि एवं हंस परिचय संवाद\",\n    \"prasangPrishthabhumi\": \"काशी में एक जिज्ञासु साधक सतगुरु कबीर साहेब के चरणों में बैठकर आत्मा के मूल स्वरूप और शांति के मार्ग के विषय में विनम्र प्रश्न पूछते हैं।\",\n    \"dialogues\": [\n      {\n        \"role\": \"seeker\",\n        \"speaker\": {\n          \"hi\": \"धनी धर्मदास साहेब (जिज्ञासा)\",\n          \"pb\": \"ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ (ਜਿਗਿਆਸਾ)\",\n          \"en\": \"Dhani Dharmadas Saheb (Seeker)\"\n        },\n        \"text\": {\n          \"hi\": \"हे दयालु सतगुरु साहेब! यह जीव अनेक लोकों व कर्मों के बंधन में भटकता रहता है। हमें अपने निजस्वरूप और परम शांति के आधार का बोध कराइए।\",\n          \"pb\": \"ਹੇ ਦਿਆਲੂ ਸਤਗੁਰੂ ਸਾਹੇਬ! ਇਹ ਜੀਵ ਅਨੇਕ ਬੰਧਨਾਂ ਵਿੱਚ ਭਟਕਦਾ ਹੈ। ਸਾਨੂੰ ਆਪਣੇ ਨਿਜ-ਸਰੂਪ ਦਾ ਬੋਧ ਕਰਾਓ।\",\n          \"en\": \"O Compassionate Satguru Saheb! The soul wanders amidst worldly bonds. Kindly reveal our true origin and the pillar of supreme peace.\"\n        }\n      },\n      {\n        \"role\": \"satguru\",\n        \"speaker\": {\n          \"hi\": \"सतगुरु कबीर साहेब (सतगुरु वाणी)\",\n          \"pb\": \"ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ (ਸਤਗੁਰੂ ਬਾਣੀ)\",\n          \"en\": \"Satguru Kabir Saheb (Satguru Vani)\"\n        },\n        \"text\": {\n          \"hi\": \"हे धर्मदास! यह जीव स्वयं अविनाशी सत्यपुरुष का अंश है। जब हम बाहरी भटकाव छोड़कर एक सत्यनाम का सुमिरन करते हैं, तो हमारा हृदय अमरलोक की शांति से जुड़ जाता है।\",\n          \"pb\": \"ਹੇ ਧਰਮਦਾਸ! ਇਹ ਜੀਵ ਅਵਿਨਾਸ਼ੀ ਸਤਯਪੁਰੁਸ਼ ਦਾ ਅੰਸ਼ ਹੈ। ਜਦੋਂ ਅਸੀਂ ਇੱਕ ਸਤਯਨਾਮ ਦਾ ਸਿਮਰਨ ਕਰਦੇ ਹਾਂ, ਤਾਂ ਹਿਰਦੇ ਵਿੱਚ ਸੱਚੀ ਸ਼ਾਂਤੀ ਪ੍ਰਗਟ ਹੁੰਦੀ ਹੈ।\",\n          \"en\": \"O Dharmadas! The soul is an eternal ray of Satyapurush. When we turn inward and meditate on the One Satyanaam, our heart awakens to lasting peace.\"\n        },\n        \"embeddedVerse\": {\n          \"hi\": [\n            \"🌹।। सत्यनाम ।।🌹\",\n            \"पाणी ही तै हिम भया, हिम ह्वै गया बिलाय ।\",\n            \"जो कुछ था सोई भया, अब कछु कहा न जाय ॥\",\n            \"।। साहेब बंदगी साहेब।।🙏\"\n          ],\n          \"pb\": [\n            \"🌹।। ਸਤਯਨਾਮ ।।🌹\",\n            \"ਪਾਣੀ ਹੀ ਤੈ ਹਿਮ ਭਇਆ, ਹਿਮ ਹ੍ਵੈ ਗਇਆ ਬਿਲਾਇ ।\",\n            \"ਜੋ ਕੁਛ ਥਾ ਸੋਈ ਭਇਆ, ਅਬ ਕਛੁ ਕਹਾ ਨ ਜਾਇ ॥\",\n            \"।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।।🙏\"\n          ],\n          \"en\": [\n            \"Water turns into ice, and ice melts back into water;\",\n            \"What originally was, remains forever—beyond all words to express.\"\n          ]\n        }\n      }\n    ],\n    \"saralBhavarth\": \"जैसे बर्फ वास्तव में पानी ही है और पिघलकर पुनः पानी बन जाती है, वैसे ही हमारी आत्मा सत्यपुरुष का ही शुद्ध स्वरूप है। एक सत्यनाम के स्मरण से हमारा सारा भेद मिट जाता है।\",\n    \"deepInsight\": \"व्यावहारिक दृष्टांत: जैसे समुद्र की एक बूँद समुद्र से अलग दिखते हुए भी जल ही है, उसी प्रकार जब हम अपने अहंकार को विसर्जित कर प्रेम और दया अपनाते हैं, तब हमें सर्वत्र एक ही सत्य का दर्शन होता है।\",\n    \"dailyDiscipline\": {\n      \"title\": \"हमारा आज का संकल्प\",\n      \"actionStep\": \"आज हम किसी से भी कठोर वचन नहीं बोलेंगे और प्रातः-सायं १५ मिनट शांत बैठकर सत्यनाम का सुमिरन करेंगे।\"\n    },\n    \"englishTranslation\": \"Just as ice melts back into water, the individual soul realizes its eternal unity with Satyapurush through loving remembrance of Satyanaam.\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1,\n    \"bhavarth\": {\n      \"hi\": \"\",\n      \"pb\": \"\",\n      \"en\": \"Just as ice melts back into water, the individual soul realizes its eternal unity with Satyapurush through loving remembrance of Satyanaam.\"\n    }\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159213
+    },
+    "slot-6-ulatbaasi": {
+      "slotNumber": 6,
+      "slotId": "slot-6-ulatbaasi",
+      "rawJson": "[\n  {\n    \"id\": \"ub-251\",\n    \"number\": 251,\n    \"realm\": \"kautuhal\",\n    \"title\": {\n      \"hi\": \"251. उलटे कुएँ में अनहद बाजा\",\n      \"pb\": \"251. ਉਲਟੇ ਖੂਹ ਵਿੱਚ ਅਨਹਦ ਵਾਜਾ\",\n      \"en\": \"251. Unstruck Melody in the Inverted Well\"\n    },\n    \"verse\": {\n      \"hi\": \"गगन मंडल में ऊँधा कुआँ, तहाँ अमृत का बासा।\\nसगुरा होइ सो भरि भरि पीवै, निगुरा जाय पियासा॥\",\n      \"pb\": \"ਗਗਨ ਮੰਡਲ ਮੇਂ ਊਂਧਾ ਕੂਆ, ਤਹਾਂ ਅੰਮ੍ਰਿਤ ਕਾ ਬਾਸਾ।\\nਸਗੁਰਾ ਹੋਇ ਸੋ ਭਰਿ ਭਰਿ ਪੀਵੈ, ਨਿਗੁਰਾ ਜਾਯ ਪਿਆਸਾ॥\",\n      \"en\": \"Gagan mandal mein oondha kuaan, tahaan amrit ka baasa |\\nSagura hoi so bhari bhari peevai, nigura jaay piyaasa ||\"\n    },\n    \"outwardImagery\": {\n      \"hi\": \"आकाश में उल्टा कुआँ लटका होना और उसमें पानी भरा होना बाहरी जगत में असंभव प्रतीत होता है।\",\n      \"pb\": \"ਅਕਾਸ਼ ਵਿੱਚ ਉਲਟਾ ਖੂਹ ਲਟਕਿਆ ਹੋਣਾ ਬਾਹਰੀ ਦੁਨੀਆ ਵਿੱਚ ਅਸੰਭਵ ਜਾਪਦਾ ਹੈ।\",\n      \"en\": \"An inverted well suspended in the sky brimming with water appears impossible outwardly.\"\n    },\n    \"inwardEssence\": {\n      \"hi\": \"मनुष्य के मस्तक के ऊपर सहस्रदल कमल ही गगन मंडल का उल्टा कुआँ है। जब हम मन और इंद्रियों को अंतर्मुखी करते हैं, तो हमें एक सत्यनाम के अमृत का अनुभव होता है।\",\n      \"pb\": \"ਮਨੁੱਖ ਦੇ ਮਸਤਕ ਉੱਤੇ ਸਹਸ੍ਰਦਲ ਕਮਲ ਹੀ ਗਗਨ ਮੰਡਲ ਦਾ ਉਲਟਾ ਖੂਹ ਹੈ। ਜਦੋਂ ਅਸੀਂ ਅੰਤਰਮੁਖੀ ਹੁੰਦੇ ਹਾਂ, ਸਾਨੂੰ ਇੱਕ ਸਤਯਨਾਮ ਦਾ ਅੰਮ੍ਰਿਤ ਪ੍ਰਾਪਤ ਹੁੰਦਾ ਹੈ।\",\n      \"en\": \"The crown center is the inverted sky-well; when we turn awareness inward, we drink the nectar of the One Satyanaam.\"\n    },\n    \"practicalSadhana\": {\n      \"hi\": \"हम प्रतिदिन प्रभात व संध्या में शांत बैठकर अपनी सुरति को भृकुटि से ऊपर एकाग्र करें और श्वास-श्वास में सत्यनाम का सुमिरन करें।\",\n      \"pb\": \"ਅਸੀਂ ਰੋਜ਼ਾਨਾ ਸ਼ਾਂਤ ਬੈਠ ਕੇ ਆਪਣੀ ਸੁਰਤ ਨੂੰ ਭ੍ਰਿਕੁਟੀ ਤੋਂ ਉੱਪਰ ਇਕਾਗਰ ਕਰੀਏ ਅਤੇ ਸਤਯਨਾਮ ਦਾ ਸਿਮਰਨ ਕਰੀਏ।\",\n      \"en\": \"Let us sit quietly daily, focus awareness at the inner crown, and abide in steady remembrance of Satyanaam.\"\n    },\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 251\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159213
+    },
+    "slot-7-shabdawali": {
+      "slotNumber": 7,
+      "slotId": "slot-7-shabdawali",
+      "rawJson": "[\n  {\n    \"title\": \"अध्याय १\",\n    \"lines\": [\n      \"सत्यनाम सुमिरन करो, तजो सकल भ्रम जाल ।\",\n      \"सतगुरु कबीर साहेब चरण गहि, छूटे जम जंजाल ॥\"\n    ],\n    \"context\": \"सतगुरु की कृपा और सत्यनाम के सुमिरन से समस्त भ्रम व भव-बंधन समाप्त हो जाते हैं।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159213
+    },
+    "slot-8-sggs": {
+      "slotNumber": 8,
+      "slotId": "slot-8-sggs",
+      "rawJson": "[\n  {\n    \"id\": \"slot-8-sggs-ch1-sh2\",\n    \"chapterNum\": 1,\n    \"ang\": 92,\n    \"title\": {\n      \"hi\": \"१. सिरी राग — पावन शबद २ (अंग ९२)\",\n      \"pb\": \"੧. ਸਿਰੀਰਾਗੁ — ਪਾਵਨ ਸ਼ਬਦ ੨ (ਅੰਗ ੯੨)\",\n      \"en\": \"1. Sri Raag — Sacred Shabad 2 (Ang 92)\"\n    },\n    \"moolGurmukhi\": [\n      \"ਸਿਰੀਰਾਗੁ ਕਬੀਰ ਜੀਉ ਕਾ॥\",\n      \"ਅਬ ਕਿਆ ਕਥੀਐ ਗਿਆਨੁ ਬੀਚਾਰਾ॥\",\n      \"ਨਿਜ ਨਿਰਖਤ ਗਤ ਬਿਉਹਾਰਾ॥੧॥ ਰਹਾਉ॥\",\n      \"ਘਸਿ ਕੁੰਕਮ ਚੰਦਨੁ ਗਾਰਿਆ॥\",\n      \"ਬਿਨੁ ਨੈਨਹੁ ਜਗਤੁ ਨਿਹਾਰਿਆ॥੧॥\",\n      \"ਪੂਤਿ ਪਿਤਾ ਇਕੁ ਜਾਇਆ॥\",\n      \"ਬਿਨੁ ਠਾਹਰ ਨਗਰੁ ਬਸਾਇਆ॥੨॥\",\n      \"ਜਾਚਕ ਜਨ ਦਾਤਾ ਪਾਇਆ॥\",\n      \"ਸੋ ਦੀਆ ਜੋ ਨਹੀ ਖਾਇਆ॥੩॥\",\n      \"ਛੋਡਿਆ ਜਾਇ ਨ ਮੁਕਿਆ॥\",\n      \"ਸੋਊ ਪ੍ਰੇਮ ਰਸਿ ਚੁਕਿਆ॥੪॥\",\n      \"ਅਬ ਕਹੁ ਰਾਮ ਭਰੋਸਾ ਤੋਰਾ॥\",\n      \"ਤਬ ਕਾਹੂ ਕਾ ਕਵਨੁ ਨਿਹੋਰਾ॥੫॥\",\n      \"ਕਹਤ ਕਬੀਰ ਸੁਨਹੁ ਰੇ ਸੰਤਹੁ॥\",\n      \"ਅਬ ਮੋਹਿ ਸਰਬ ਕੁਸਲ ਕਰਿ ਮਾਨਿਆ॥੬॥੨॥\"\n    ],\n    \"moolDevanagari\": [\n      \"सिरीरागु कबीर जीउ का॥\",\n      \"अब किआ कथीऐ गिआनु बीचारा॥\",\n      \"निज निरखत गत बिउहारा॥१॥ रहाउ॥\",\n      \"घसि कुंकम चंदनु गारिआ॥\",\n      \"बिनु नैनहु जगतु निहारिआ॥१॥\",\n      \"पूति पिता इकु जाइआ॥\",\n      \"बिनु ठाहर नगरु बसाइआ॥२॥\",\n      \"जाचक जन दाता पाइआ॥\",\n      \"सो दीआ जो नही खाइआ॥३॥\",\n      \"छोडिआ जाइ न मुकिआ॥\",\n      \"सोऊ प्रेम रसि चुकिआ॥४॥\",\n      \"अब कहु राम भरोसा तोरा॥\",\n      \"तब काहू का कवनु निहोरा॥५॥\",\n      \"कहत कबीर सुनहु रे संतहु॥\",\n      \"अब मोहि सरब कुसल करि मानिआ॥६॥२॥\"\n    ],\n    \"moolRoman\": [\n      \"Sireeraag Kabeer Jeeo Kaa ||\",\n      \"Ab kiaa katheeai giaan beechaaraa ||\",\n      \"Nij nirakhat gat biouhaaraa ||1|| Rahaao ||\",\n      \"Ghas kunkam chandan gaariaa ||\",\n      \"Bin nainahu jagat nihaariaa ||1||\",\n      \"Poot pitaa eik jaaeiaa ||\",\n      \"Bin thaahar nagar basaaeiaa ||2||\",\n      \"Jaachak jan daataa paaeiaa ||\",\n      \"So deeaa jo nehee khaaeiaa ||3||\",\n      \"Shhoddiaa jaae na mukiaa ||\",\n      \"Soaoo praem ras chukiaa ||4||\",\n      \"Ab kahu raam bharosaa toraa ||\",\n      \"Tab kaahoo kaa kavan nihoraa ||5||\",\n      \"Kehat Kabeer sunahu rae santahu ||\",\n      \"Ab mohi sarab kusal kar maaniaa ||6||2||\"\n    ],\n    \"shabdarth\": [\n      {\n        \"word\": \"कथीऐ = वर्णन किया जाए; निज निरखत = अपने शुद्ध आत्म\",\n        \"meaning\": {\n          \"hi\": \"स्वरूप को देखने पर; गत बिउहारा = कोरा वाद-विवाद शांत हो गया; कुंकम चंदनु = केसर और चंदन (स्वभाव की शीतलता व विवेक); बिनु नैनहु = चर्म-चक्षुओं से परे विवेक-दृष्टि से; पूति = जाग्रत सुरति; पिता = एक पूर्ण परमात्मा साहेब का अनुभव; बिनु ठाहर = बिना किसी स्थूल सहारे की आत्मिक अवस्था; जाचक जन = विनम्र जिज्ञासु; दाता = सर्वसमर्थ साहेब; निहोरा = किसी अन्य की मोहताजी; सरब कुसल = सर्वत्र मंगल और शांति।\",\n          \"pb\": \"\",\n          \"en\": \"\"\n        }\n      }\n    ],\n    \"bhavarth\": {\n      \"hi\": \"सतगुरु कबीर साहेब हमें पोथी-ज्ञान और अनुभव-ज्ञान का फ़र्क़ दिखाते हैं। जब तक हमारी दृष्टि बाहर भटकती है, हम शब्दों के महल खड़े करते हैं—किसकी व्याख्या तेज़, किसका तर्क भारी। पर जिस घड़ी हम अपने शुद्ध स्वरूप को देख लेते हैं ('निज निरखत'), उस घड़ी कोरी बहस अपने-आप थम जाती है। प्यास बुझने पर हम पानी पर भाषण नहीं देते। केसर और चंदन घिसना हमारी आदतों की रगड़ है: क्रोध, ईर्ष्या और दिखावा घिसते-घिसते हमारी वाणी में शीतलता आती है। तब हम बाहरी चमक से नहीं, नीयत और करुणा से परखना सीखते हैं। उलटबासी 'पूति पिता इकु जाइआ' हमारी पुरानी सोच हिलाती है—जब हमारी जाग्रत सुरति ('पुत्र') माया से मुड़ती है, तब हमारे भीतर एक पूर्ण साहेब ('पिता') का जीवंत बोध जन्म लेता है। ऐसा निज-धाम किसी ईंट-पत्थर पर नहीं टिकता। विनम्र होने पर हमें दाता साहेब से सत्यनाम मिलता है—ऐसा दान जो खाकर चुकता नहीं, बल्कि जीने से बढ़ता है। जब हमारा भरोसा एक साहेब पर टिक जाता है, तब किसी की जी-हुज़ूरी नहीं बचती। जीवन-कथा (लोक-प्रसंग): काशी की परंपरा में आता है कि एक नामी शास्त्री पोथियाँ लादकर सतगुरु कबीर साहेब से शास्त्रार्थ करने आए और देर तक परिभाषाएँ गिनाते रहे। साहेब करघे पर ताना बुनते हुए बोले—धागा टूट जाए तो बोलने से नहीं जुड़ता, गाँठ लगानी पड़ती है; हमारा भीतरी धागा भी बहस से नहीं, सत्यनाम से जुड़ता है। शास्त्री के पास उत्तर थे, पर शांति नहीं थी। यही हमारे लिए कुंजी है: तर्क की जीत नहीं, अंतर्मन का ठहराव ही हमारी 'सरब कुसल' है।\",\n      \"pb\": \"ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸਾਨੂੰ ਪੋਥੀ-ਗਿਆਨ ਅਤੇ ਅਨੁਭਵ-ਗਿਆਨ ਦਾ ਫ਼ਰਕ ਸਮਝਾਉਂਦੇ ਹਨ। ਜਦੋਂ ਤੱਕ ਸਾਡੀ ਨਜ਼ਰ ਬਾਹਰ ਭਟਕਦੀ ਹੈ, ਅਸੀਂ ਸ਼ਬਦਾਂ ਦੀ ਬਹਿਸ ਵਿੱਚ ਉਲਝੇ ਰਹਿੰਦੇ ਹਾਂ। ਪਰ ਜਦੋਂ ਅਸੀਂ ਆਪਣੇ ਸ਼ੁੱਧ ਸਰੂਪ ਨੂੰ ਦੇਖ ਲੈਂਦੇ ਹਾਂ, ਤਦ ਕੋਰੀ ਚਰਚਾ ਮੁੱਕ ਜਾਂਦੀ ਹੈ। ਕੇਸਰ ਅਤੇ ਚੰਦਨ ਘਸਾਉਣਾ ਸਾਡੇ ਸੁਭਾਅ ਦੀ ਰਗੜ ਹੈ—ਕ੍ਰੋਧ ਅਤੇ ਦਿਖਾਵਾ ਘਸਣ ਨਾਲ ਸਾਡੇ ਅੰਦਰ ਸੀਤਲਤਾ ਆਉਂਦੀ ਹੈ। ਤਦ ਅਸੀਂ ਬਾਹਰੀ ਅੱਖਾਂ ਦੇ ਧੋਖੇ ਤੋਂ ਪਰੇ ਵਿਵੇਕ ਨਾਲ ਦੇਖਦੇ ਹਾਂ। ਜਦੋਂ ਸਾਡੀ ਜਾਗੀ ਹੋਈ ਸੁਰਤ ਮਾਇਆ ਵੱਲੋਂ ਮੁੜਦੀ ਹੈ, ਤਦ ਸਾਡੇ ਅੰਦਰ ਪੂਰਨ ਸਾਹੇਬ ਦੀ ਪਛਾਣ ਪ੍ਰਗਟ ਹੁੰਦੀ ਹੈ। ਨਿਮਰ ਹੋਣ 'ਤੇ ਸਾਨੂੰ ਦਾਤਾ ਸਾਹੇਬ ਤੋਂ ਸਤਯਨਾਮ ਮਿਲਦਾ ਹੈ, ਜੋ ਦੁਨਿਆਵੀ ਭੋਗਾਂ ਵਾਂਗ ਮੁੱਕਦਾ ਨਹੀਂ। ਜਦੋਂ ਸਾਡਾ ਭਰੋਸਾ ਇੱਕ ਸਾਹੇਬ 'ਤੇ ਟਿਕ ਜਾਂਦਾ ਹੈ, ਤਦ ਕਿਸੇ ਹੋਰ ਦੀ ਮੁਥਾਜੀ ਨਹੀਂ ਰਹਿੰਦੀ ਅਤੇ ਸਾਡੇ ਅੰਦਰ ਅਡੋਲ ਸ਼ਾਂਤੀ ਵੱਸ ਜਾਂਦੀ ਹੈ।\",\n      \"en\": \"Satguru Kabeer Saheb shows us the gap between bookish debate and lived realization. While our attention wanders outward, we build towers of argument; once we behold our true nature, empty debate falls quiet. Grinding saffron and sandalwood stands for refining our habits until anger and display cool down, letting us see beyond surface appearances. When our awakened consciousness turns from illusion, living recognition of the Supreme Saheb takes birth within—an inner city resting on no stone. Approaching humbly, we receive Satyanaam from Saheb, a gift never used up like worldly indulgence. When our trust rests in Saheb alone, dependence on others fades and steady peace settles in us.\"\n    },\n    \"chintan\": {\n      \"hi\": \"कोरी बहस से नहीं, बल्कि सतगुरु की कृपा से अंतर्मुखी होकर सत्यनाम जीने से ही हमारे भीतर अटल शांति ठहरती है।\",\n      \"pb\": \"ਕੋਰੀ ਬਹਿਸ ਨਾਲ ਨਹੀਂ, ਸਗੋਂ ਸਤਗੁਰੂ ਦੀ ਕਿਰਪਾ ਨਾਲ ਅੰਤਰਮੁਖੀ ਹੋ ਕੇ ਸਤਯਨਾਮ ਜੀਉਣ ਨਾਲ ਹੀ ਸਾਡੇ ਅੰਦਰ ਅਡੋਲ ਸ਼ਾਂਤੀ ਟਿਕਦੀ ਹੈ।\",\n      \"en\": \"Steady peace settles within us not through empty debate, but by turning inward and living Satyanaam through the Satguru's grace.\"\n    },\n    \"acharana\": {\n      \"hi\": \"आज हम सही साबित होने की ज़िद छोड़कर शांत मन से सत्यनाम का सुमिरन करें।\",\n      \"pb\": \"ਅੱਜ ਅਸੀਂ ਆਪਣੇ ਆਪ ਨੂੰ ਸਹੀ ਸਾਬਤ ਕਰਨ ਦੀ ਜ਼ਿੱਦ ਛੱਡ ਕੇ ਸ਼ਾਂਤ ਮਨ ਨਾਲ ਸਤਯਨਾਮ ਦਾ ਸਿਮਰਨ ਕਰੀਏ।\",\n      \"en\": \"Today, let us drop the urge to prove ourselves right and remember Satyanaam with a quiet mind.\"\n    },\n    \"samarpan\": {\n      \"hi\": \"तर्क की जीत से ऊपर उठकर 'निज निरखत' और अटल भरोसे का बोध देने हेतु यह द्वितीय पद हम सतगुरु कबीर साहेब के चरणों में समर्पित करते हैं।\",\n      \"pb\": \"ਤਰਕ ਦੀ ਜਿੱਤ ਤੋਂ ਉੱਪਰ ਉੱਠ ਕੇ 'ਨਿਜ ਨਿਰਖਤ' ਅਤੇ ਅਟੱਲ ਭਰੋਸੇ ਦੀ ਸਮਝ ਦੇਣ ਲਈ ਅਸੀਂ ਇਹ ਦੂਜਾ ਸ਼ਬਦ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਸਮਰਪਿਤ ਕਰਦੇ ਹਾਂ।\",\n      \"en\": \"Rising above winning arguments, we dedicate this second Shabad to Satguru Kabeer Saheb for awakening inner seeing and steady trust.\"\n    },\n    \"sggsReference\": \"Sri Guru Granth Sahib Ji • Ang 92\",\n    \"order\": 2,\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 2,\n    \"orderNumber\": 2\n  },\n  {\n    \"id\": \"slot-sggs-1-1796134130767\",\n    \"chapterNum\": 1,\n    \"ang\": 91,\n    \"title\": {\n      \"hi\": \"१. सिरी राग — पावन शबद १ (अंग ९१–९२)\",\n      \"pb\": \"१. ਸिਰी ਰਾਗ — ਪਾਵਨ ਸ਼ਬਦ १ (ਅਂਗ ९१–९२)\",\n      \"en\": \"Siri Raag\"\n    },\n    \"moolGurmukhi\": [\n      \"🌹।। सत्यनाम ।।🌹\",\n      \"ਸਿਰੀਰਾਗੁ ਕਬੀਰ ਜੀਉ ਕਾ ॥ ਏਕੁ ਸੁਆਨੁ ਕੈ ਘਰਿ ਗਾਵਣਾ\",\n      \"ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥\",\n      \"ਜਨਨੀ ਜਾਨਤ ਸੁਤੁ ਬਡਾ ਹੋਤੁ ਹੈ ਇਤਨਾ ਕੁ ਨ ਜਾਨੈ ਜਿ ਦਿਨ ਦਿਨ ਅਵਧ ਘਟਤੁ ਹੈ ॥\",\n      \"ਮੋਰ ਮੋਰ ਕਰਿ ਅਧਿਕ ਲਾਡੁ ਧਰਿ ਪੇਖਤ ਹੀ ਜਮਰਾਉ ਹਸੈ ॥੧॥\",\n      \"ਐਸਾ ਤੈਂ ਜਗੁ ਭਰਮਿ ਲਾਇਆ ॥\",\n      \"ਕੈਸੇ ਬੂਝੈ ਜਬ ਮੋਹਿਆ ਹੈ ਮਾਇਆ ॥੧॥ ਰਹਾਉ ॥\",\n      \"ਕਹਤ ਕਬੀਰ ਛੋਡਿ ਬਿਖਿਆ ਰਸ ਇਤ ਸੰਗਤਿ ਨਿਹਚਉ ਮਰਣਾ ॥\",\n      \"ਰਮਈਆ ਜਪਹੁ ਪ੍ਰਾਣੀ ਅਨਤ ਜੀਵਣ ਬਾਣੀ ਇਨ ਬਿਧਿ ਭਵ ਸਾਗਰੁ ਤਰਣਾ ॥੨॥੩॥\",\n      \"।। साहेब बंदगी साहेब।।🙏\"\n    ],\n    \"moolDevanagari\": [\n      \"🌹।। सत्यनाम ।।🌹\",\n      \"सिरीरागु कबीर जीउ का ॥ एकु सुआनु कै घरि गावणा\",\n      \"ੴ सतिगुर प्रसादि ॥\",\n      \"जननी जानत सुतु बडा होतु है इतना कु न जानै जि दिन दिन अवध घटतु है ॥\",\n      \"मोर मोर करि अधिक लाडु धरि पेखत ही जमराउ हसै ॥१॥\",\n      \"ऐसा तैं जगु भरमि लाइआ ॥\",\n      \"कैसे बूझै जब मोहिआ है माइआ ॥१॥ रहाउ ॥\",\n      \"कहत कबीर छोडि बिखिआ रस इत संगति निहचउ मरणा ॥\",\n      \"रमईआ जपहु प्राणी अनत जीवण बाणी इन बिधि भव सागरु तरणा ॥२॥३॥\",\n      \"।। साहेब बंदगी साहेब।।🙏\"\n    ],\n    \"moolRoman\": [\n      \"🌹।। सत्यनाम ।।🌹\",\n      \"Sireeraag Kabeer Jeeo Kaa ॥ Ek Suaan Kai Ghar Gaavanaa\",\n      \"Ik-Oankaar Satigur Prasaad ॥\",\n      \"Jananee Jaanat Sut Badaa Hot Hai Itanaa Ku Na Jaanai Ji Din Din Avadh Ghatat Hai ॥\",\n      \"Mor Mor Kar Adhik Laad Dhar Pekhat Hee Jamaraau Hasai ॥1॥\",\n      \"Aisaa Tain Jag Bharam Laaiaa ॥\",\n      \"Kaisai Boojhai Jab Mohiaa Hai Maaiaa ॥1॥ Rahaau ॥\",\n      \"Kahat Kabeer Chhodd Bikhiaa Ras It Sangat Nihachau Maranaa ॥\",\n      \"Ramaeeaa Japahu Praanee Anat Jeevan Baanee In Bidh Bhav Saagar Taranaa ॥2॥3॥\",\n      \"।। साहेब बंदगी साहेब।।🙏\"\n    ],\n    \"shabdarth\": [\n      {\n        \"word\": \"• जननी\",\n        \"meaning\": {\n          \"hi\": \"माता।\",\n          \"pb\": \"ਮਾਤਾ।\",\n          \"en\": \"माता।\"\n        }\n      },\n      {\n        \"word\": \"• सुतु\",\n        \"meaning\": {\n          \"hi\": \"पुत्र।\",\n          \"pb\": \"ਪੁਤਰ।\",\n          \"en\": \"पुत्र।\"\n        }\n      },\n      {\n        \"word\": \"• अवध\",\n        \"meaning\": {\n          \"hi\": \"आयु, जीवन की अवधि।\",\n          \"pb\": \"ਆਯੁ, ਜीਵਨ ਕी ਅਵਧि।\",\n          \"en\": \"आयु, जीवन की अवधि।\"\n        }\n      },\n      {\n        \"word\": \"• जमराउ\",\n        \"meaning\": {\n          \"hi\": \"यमराज (काल/मृत्यु का प्रतीक)।\",\n          \"pb\": \"ਯਮਰਾਜ (ਕਾਲ/ਮृਤਯੁ ਕਾ ਪਰਤीਕ)।\",\n          \"en\": \"यमराज (काल/मृत्यु का प्रतीक)।\"\n        }\n      },\n      {\n        \"word\": \"• भरमि लाइआ\",\n        \"meaning\": {\n          \"hi\": \"भ्रम में डाल दिया है।\",\n          \"pb\": \"ਭਰਮ ਮੇਂ ਡਾਲ ਦिਯਾ ਹੈ।\",\n          \"en\": \"भ्रम में डाल दिया है।\"\n        }\n      },\n      {\n        \"word\": \"• बिखिआ रस\",\n        \"meaning\": {\n          \"hi\": \"सांसारिक विषय-विकारों का मोह।\",\n          \"pb\": \"ਸਾਂਸਾਰिਕ ਵिਸ਼ਯ-ਵिਕਾਰੋਂ ਕਾ ਮੋਹ।\",\n          \"en\": \"सांसारिक विषय-विकारों का मोह।\"\n        }\n      },\n      {\n        \"word\": \"• निहचउ\",\n        \"meaning\": {\n          \"hi\": \"निश्चित रूप से।\",\n          \"pb\": \"ਨिਸ਼ਚिਤ ਰੂਪ ਸੇ।\",\n          \"en\": \"निश्चित रूप से।\"\n        }\n      },\n      {\n        \"word\": \"• रमईआ\",\n        \"meaning\": {\n          \"hi\": \"सर्वव्यापी परमपिता परमात्मा, साहेब।\",\n          \"pb\": \"ਸਰਵਵਯਾਪी ਪਰਮਪिਤਾ ਪਰਮਾਤਮਾ, ਸਾਹੇਬ।\",\n          \"en\": \"सर्वव्यापी परमपिता परमात्मा, साहेब।\"\n        }\n      },\n      {\n        \"word\": \"• अनत जीवण बाणी\",\n        \"meaning\": {\n          \"hi\": \"अमर जीवन प्रदान करने वाली पावन वाणी (सत्यनाम का सुमिरन)।\",\n          \"pb\": \"ਅਮਰ ਜीਵਨ ਪਰਦਾਨ ਕਰਨੇ ਵਾਲी ਪਾਵਨ ਵਾਣी (ਸਤਯਨਾਮ ਕਾ ਸੁਮिਰਨ)।\",\n          \"en\": \"अमर जीवन प्रदान करने वाली पावन वाणी (सत्यनाम का सुमिरन)।\"\n        }\n      }\n    ],\n    \"bhavarth\": {\n      \"hi\": \"इस पावन शबद में सतगुरु कबीर साहेब हमें जीवन की क्षणभंगुरता और माया के भ्रम से सचेत कर रहे हैं। माता यह सोचकर प्रसन्न होती है कि उसका पुत्र बड़ा हो रहा है, परंतु वह इस सत्य को विस्मृत कर देती है कि प्रत्येक बीतते दिन के साथ जीवन की आयु घटती जा रही है। हम 'मेरा-मेरा' कहकर संसार से अत्यधिक मोह जोड़ लेते हैं, जिसे देखकर काल (यमराज) हँसता है। यह संपूर्ण संसार माया के भ्रम में उलझा हुआ है, और जब तक जीव माया के मोह में डूबा रहता है, तब तक वह परम सत्य को कैसे समझ सकता है? अंत में सतगुरु कबीर साहेब हमें समझाते हैं कि हमें विषय-विकारों के रस का त्याग करना चाहिए, क्योंकि इस नश्वर देह और सांसारिक संगति के साथ एक दिन निश्चित रूप से मृत्यु आनी है। अतः हमें अमर जीवन देने वाली पावन वाणी और सत्यनाम का सुमिरन करना चाहिए, क्योंकि इसी विधि से हम इस भवसागर से पार उतर सकते हैं।\",\n      \"pb\": \"ਇਸ ਪਾਵਨ ਸ਼ਬਦ ਮੇਂ ਸਤਗੁਰੁ ਕਬीਰ ਸਾਹੇਬ ਹਮੇਂ ਜीਵਨ ਕी ਕਸ਼ਣਭਂਗੁਰਤਾ ਔਰ ਮਾਯਾ ਕੇ ਭਰਮ ਸੇ ਸਚੇਤ ਕਰ ਰਹੇ ਹੈਂ। ਮਾਤਾ ਯਹ ਸੋਚਕਰ ਪਰਸਨਨ ਹੋਤी ਹੈ ਕि ਉਸਕਾ ਪੁਤਰ ਬੜਾ ਹੋ ਰਹਾ ਹੈ, ਪਰਂਤੁ ਵਹ ਇਸ ਸਤਯ ਕੋ ਵिਸਮृਤ ਕਰ ਦੇਤी ਹੈ ਕि ਪਰਤਯੇਕ ਬीਤਤੇ ਦिਨ ਕੇ ਸਾਥ ਜीਵਨ ਕी ਆਯੁ ਘਟਤी ਜਾ ਰਹी ਹੈ। ਹਮ 'ਮੇਰਾ-ਮੇਰਾ' ਕਹਕਰ ਸਂਸਾਰ ਸੇ ਅਤਯਧिਕ ਮੋਹ ਜੋੜ ਲੇਤੇ ਹੈਂ, ਜिਸੇ ਦੇਖਕਰ ਕਾਲ (ਯਮਰਾਜ) ਹਁਸਤਾ ਹੈ। ਯਹ ਸਂਪੂਰਣ ਸਂਸਾਰ ਮਾਯਾ ਕੇ ਭਰਮ ਮੇਂ ਉਲਝਾ ਹੁਆ ਹੈ, ਔਰ ਜਬ ਤਕ ਜीਵ ਮਾਯਾ ਕੇ ਮੋਹ ਮੇਂ ਡੂਬਾ ਰਹਤਾ ਹੈ, ਤਬ ਤਕ ਵਹ ਪਰਮ ਸਤਯ ਕੋ ਕੈਸੇ ਸਮਝ ਸਕਤਾ ਹੈ? ਅਂਤ ਮੇਂ ਸਤਗੁਰੁ ਕਬीਰ ਸਾਹੇਬ ਹਮੇਂ ਸਮਝਾਤੇ ਹੈਂ ਕि ਹਮੇਂ ਵिਸ਼ਯ-ਵिਕਾਰੋਂ ਕੇ ਰਸ ਕਾ ਤਯਾਗ ਕਰਨਾ ਚਾਹिਏ, ਕਯੋਂਕि ਇਸ ਨਸ਼ਵਰ ਦੇਹ ਔਰ ਸਾਂਸਾਰिਕ ਸਂਗਤि ਕੇ ਸਾਥ ਏਕ ਦिਨ ਨिਸ਼ਚिਤ ਰੂਪ ਸੇ ਮृਤਯੁ ਆਨी ਹੈ। ਅਤः ਹਮੇਂ ਅਮਰ ਜीਵਨ ਦੇਨੇ ਵਾਲी ਪਾਵਨ ਵਾਣी ਔਰ ਸਤਯਨਾਮ ਕਾ ਸੁਮिਰਨ ਕਰਨਾ ਚਾਹिਏ, ਕਯੋਂਕि ਇਸी ਵिਧि ਸੇ ਹਮ ਇਸ ਭਵਸਾਗਰ ਸੇ ਪਾਰ ਉਤਰ ਸਕਤੇ ਹੈਂ।\",\n      \"en\": \"\"\n    },\n    \"chintan\": {\n      \"hi\": \"आज हम इस सत्य पर चिंतन करें कि हमारी आयु का प्रत्येक क्षण अमूल्य है। अक्सर हम बाहरी उपलब्धियों, उम्र बढ़ने या सांसारिक संग्रह को ही अपनी उन्नति मान बैठते हैं, जबकि वास्तविकता में हमारी श्वासों की पूंजी प्रतिदिन कम हो रही है। जब हम 'मेरा-मेरा' के मोह में फँसते हैं, तो हम अपने मूल उद्देश्य से भटक जाते हैं। क्या आज हम अपना समय केवल नश्वर वस्तुओं को संजोने में लगा रहे हैं, या उस अविनाशी सत्यनाम की कमाई भी कर रहे हैं जो हमारे साथ सदा रहने वाला है?\",\n      \"pb\": \"ਆਜ ਹਮ ਇਸ ਸਤਯ ਪਰ ਚिਂਤਨ ਕਰੇਂ ਕि ਹਮਾਰी ਆਯੁ ਕਾ ਪਰਤਯੇਕ ਕਸ਼ਣ ਅਮੂਲਯ ਹੈ। ਅਕਸਰ ਹਮ ਬਾਹਰी ਉਪਲਬਧिਯੋਂ, ਉਮਰ ਬੜ੍ਹਨੇ ਯਾ ਸਾਂਸਾਰिਕ ਸਂਗਰਹ ਕੋ ਹी ਅਪਨी ਉਨਨਤि ਮਾਨ ਬੈਠਤੇ ਹੈਂ, ਜਬਕि ਵਾਸਤਵिਕਤਾ ਮੇਂ ਹਮਾਰी ਸ਼ਵਾਸੋਂ ਕी ਪੂਂਜी ਪਰਤिਦिਨ ਕਮ ਹੋ ਰਹी ਹੈ। ਜਬ ਹਮ 'ਮੇਰਾ-ਮੇਰਾ' ਕੇ ਮੋਹ ਮੇਂ ਫਁਸਤੇ ਹੈਂ, ਤੋ ਹਮ ਅਪਨੇ ਮੂਲ ਉਦਦੇਸ਼ਯ ਸੇ ਭਟਕ ਜਾਤੇ ਹੈਂ। ਕਯਾ ਆਜ ਹਮ ਅਪਨਾ ਸਮਯ ਕੇਵਲ ਨਸ਼ਵਰ ਵਸਤੁਓਂ ਕੋ ਸਂਜੋਨੇ ਮੇਂ ਲਗਾ ਰਹੇ ਹੈਂ, ਯਾ ਉਸ ਅਵिਨਾਸ਼ी ਸਤਯਨਾਮ ਕी ਕਮਾਈ ਭी ਕਰ ਰਹੇ ਹੈਂ ਜੋ ਹਮਾਰੇ ਸਾਥ ਸਦਾ ਰਹਨੇ ਵਾਲਾ ਹੈ?\",\n      \"en\": \"\"\n    },\n    \"acharana\": {\n      \"hi\": \"• आज हम अपने दैनिक कार्यों के बीच कुछ क्षण निकालकर अपनी श्वासों के प्रति सजग रहें और सतगुरु के पावन सत्यनाम का सुमिरन करें। • परिवार और सांसारिक कर्तव्यों का निर्वाह प्रेमपूर्वक करें, किंतु मन के भीतर 'मेरा-मेरा' के अहंकार और आसक्ति को हावी न होने दें। • इंद्रियों के क्षणिक सुखों (बिखिआ रस) के पीछे भागने के बजाय सादगी, संतोष और पावन वाणी के श्रवण को अपने जीवन का हिस्सा बनाएं।\",\n      \"pb\": \"• ਆਜ ਹਮ ਅਪਨੇ ਦੈਨिਕ ਕਾਰਯੋਂ ਕੇ ਬीਚ ਕੁਛ ਕਸ਼ਣ ਨिਕਾਲਕਰ ਅਪਨी ਸ਼ਵਾਸੋਂ ਕੇ ਪਰਤि ਸਜਗ ਰਹੇਂ ਔਰ ਸਤਗੁਰੁ ਕੇ ਪਾਵਨ ਸਤਯਨਾਮ ਕਾ ਸੁਮिਰਨ ਕਰੇਂ। • ਪਰिਵਾਰ ਔਰ ਸਾਂਸਾਰिਕ ਕਰਤਵਯੋਂ ਕਾ ਨिਰਵਾਹ ਪਰੇਮਪੂਰਵਕ ਕਰੇਂ, ਕिਂਤੁ ਮਨ ਕੇ ਭीਤਰ 'ਮੇਰਾ-ਮੇਰਾ' ਕੇ ਅਹਂਕਾਰ ਔਰ ਆਸਕਤि ਕੋ ਹਾਵी ਨ ਹੋਨੇ ਦੇਂ। • ਇਂਦਰिਯੋਂ ਕੇ ਕਸ਼ਣिਕ ਸੁਖੋਂ (ਬिਖिਆ ਰਸ) ਕੇ ਪीਛੇ ਭਾਗਨੇ ਕੇ ਬਜਾਯ ਸਾਦਗी, ਸਂਤੋਸ਼ ਔਰ ਪਾਵਨ ਵਾਣी ਕੇ ਸ਼ਰਵਣ ਕੋ ਅਪਨੇ ਜीਵਨ ਕਾ ਹिਸਸਾ ਬਨਾਏਂ।\",\n      \"en\": \"\"\n    },\n    \"samarpan\": {\n      \"hi\": \"हे दीनदयाल सतगुरु, हे सर्वव्यापी साहेब! हम अज्ञानतावश माया के इस गहरे भ्रम में उलझे हुए हैं और नश्वर संसार को ही सत्य मान बैठे हैं। कृपा कर हमें ऐसी विवेक-बुद्धि प्रदान करें कि हम अपनी घटती हुई आयु के महत्व को समझ सकें। हमारे हृदयों से 'मेरा-मेरा' का मोह और विकारों की आसक्ति दूर करें। हमें अपनी पावन वाणी और सत्यनाम के सुमिरन का ऐसा दृढ़ आधार दें कि हम इस भवसागर को सहज ही पार कर आपके चरणों में स्थान पा सकें। ।। साहेब बंदगी साहेब।।🙏\",\n      \"pb\": \"ਹੇ ਦीਨਦਯਾਲ ਸਤਗੁਰੁ, ਹੇ ਸਰਵਵਯਾਪी ਸਾਹੇਬ! ਹਮ ਅਜਞਾਨਤਾਵਸ਼ ਮਾਯਾ ਕੇ ਇਸ ਗਹਰੇ ਭਰਮ ਮੇਂ ਉਲਝੇ ਹੁਏ ਹੈਂ ਔਰ ਨਸ਼ਵਰ ਸਂਸਾਰ ਕੋ ਹी ਸਤਯ ਮਾਨ ਬੈਠੇ ਹੈਂ। ਕृਪਾ ਕਰ ਹਮੇਂ ਐਸी ਵिਵੇਕ-ਬੁਦਧि ਪਰਦਾਨ ਕਰੇਂ ਕि ਹਮ ਅਪਨी ਘਟਤी ਹੁਈ ਆਯੁ ਕੇ ਮਹਤਵ ਕੋ ਸਮਝ ਸਕੇਂ। ਹਮਾਰੇ ਹृਦਯੋਂ ਸੇ 'ਮੇਰਾ-ਮੇਰਾ' ਕਾ ਮੋਹ ਔਰ ਵिਕਾਰੋਂ ਕी ਆਸਕਤि ਦੂਰ ਕਰੇਂ। ਹਮੇਂ ਅਪਨी ਪਾਵਨ ਵਾਣी ਔਰ ਸਤਯਨਾਮ ਕੇ ਸੁਮिਰਨ ਕਾ ਐਸਾ ਦृੜ੍ਹ ਆਧਾਰ ਦੇਂ ਕि ਹਮ ਇਸ ਭਵਸਾਗਰ ਕੋ ਸਹਜ ਹी ਪਾਰ ਕਰ ਆਪਕੇ ਚਰਣੋਂ ਮੇਂ ਸਥਾਨ ਪਾ ਸਕੇਂ। ।। ਸਾਹੇਬ ਬਂਦਗी ਸਾਹੇਬ।।🙏\",\n      \"en\": \"\"\n    },\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1796134130767\n  },\n  {\n    \"id\": \"slot-8-sggs-ch2-sh2\",\n    \"chapterNum\": 2,\n    \"ang\": 323,\n    \"title\": {\n      \"hi\": \"राग गौड़ी — शबद २ (माधउ जल की पिआस न जाइ)\",\n      \"pb\": \"ਰਾਗੁ ਗਉੜੀ — ਸ਼ਬਦ ੨ (ਮਾਧਉ ਜਲ ਕੀ ਪਿਆਸ ਨ ਜਾਇ)\",\n      \"en\": \"Raag Gauree — Shabad 2 (Maadhau Jal Kee Piaas Na Jaai)\"\n    },\n    \"moolGurmukhi\": [\n      \"ਗਉੜੀ ਕਬੀਰ ਜੀ ॥\",\n      \"ਮਾਧਉ ਜਲ ਕੀ ਪਿਆਸ ਨ ਜਾਇ ॥\",\n      \"ਜਲ ਮਹਿ ਅਗਨਿ ਉਠੀ ਅਧਿਕਾਇ ॥੧॥ ਰਹਾਉ ॥\",\n      \"ਤੂੰ ਜਲਨਿਧਿ ਹਉ ਜਲ ਕਾ ਮੀਨੁ ॥\",\n      \"ਜਲ ਮਹਿ ਰਹਉ ਜਲਹਿ ਬਿਨੁ ਖੀਨੁ ॥੧॥\",\n      \"ਤੂੰ ਪਿੰਜਰੁ ਹਉ ਸੂਅਟਾ ਤੋਰ ॥\",\n      \"ਜਮੁ ਮੰਜਾਰੁ ਕਹਾ ਕਰੈ ਮੋਰ ॥੨॥\",\n      \"ਤੂੰ ਤਰਵਰੁ ਹਉ ਪੰਖੀ ਆਹਿ ॥\",\n      \"ਮੰਦਭਾਗੀ ਤੇਰੋ ਦਰਸਨੁ ਨਾਹਿ ॥੩॥\",\n      \"ਤੂੰ ਸਤਿਗੁਰੁ ਹਉ ਨਉਤਨੁ ਚੇਲਾ ॥\",\n      \"ਕਹਿ ਕਬੀਰ ਮਿਲੁ ਅੰਤ ਕੀ ਬੇਲਾ ॥੪॥੨॥\"\n    ],\n    \"moolDevanagari\": [\n      \"गउड़ी कबीर जी ॥\",\n      \"माधउ जल की पिआस न जाइ ॥\",\n      \"जल महि अगनि उठी अधिकाइ ॥१॥ रहाउ ॥\",\n      \"तूं जलनिधि हउ जल का मीनु ॥\",\n      \"जल महि रहउ जलहि बिनु खीनु ॥१॥\",\n      \"तूं पिंजरु हउ सूअटा तोर ॥\",\n      \"जमु मंजारु कहा करै मोर ॥२॥\",\n      \"तूं तरवरु हउ पंखी आहि ॥\",\n      \"मंदभागी तेरो दरसनु नाहि ॥३॥\",\n      \"तूं सतिगुरु हउ नउतनु चेला ॥\",\n      \"कहि कबीर मिलु अंत की बेला ॥੪॥੨॥\"\n    ],\n    \"moolRoman\": [\n      \"Gauree Kabir Jee ||\",\n      \"Maadhau jal kee piaas na jaai ||\",\n      \"Jal mahi agani uthee adhikaai ||1|| Rahaau ||\",\n      \"Toon jalanidhi hau jal kaa meenu ||\",\n      \"Jal mahi rahau jalahi binu kheenu ||1||\",\n      \"Toon pinjaru hau sooataa tor ||\",\n      \"Jamu manjaaru kahaa karai mor ||2||\",\n      \"Toon taravaru hau pankhee aahi ||\",\n      \"Mandabhaagee tero darasanu naahi ||3||\",\n      \"Toon satiguru hau nautanu chelaa ||\",\n      \"Kahi Kabir milu ant kee belaa ||4||2||\"\n    ],\n    \"shabdarth\": [\n      {\n        \"word\": \"माधउ\",\n        \"meaning\": {\n          \"hi\": \"हे माया के स्वामी परमात्मा (माधव)\",\n          \"pb\": \"ਹੇ ਮਾਇਆ ਦੇ ਪਤੀ ਪਰਮਾਤਮਾ (ਮਾਧਵ)\",\n          \"en\": \"O Sovereign Lord of Maya (Maadhav)\"\n        }\n      },\n      {\n        \"word\": \"अधिकाइ\",\n        \"meaning\": {\n          \"hi\": \"अत्यंत तीव्र / बहुत अधिक\",\n          \"pb\": \"ਬਹੁਤ ਜ਼ਿਆਦਾ / ਪ੍ਰਚੰਡ\",\n          \"en\": \"Intensely / exceedingly\"\n        }\n      },\n      {\n        \"word\": \"जलनिधि\",\n        \"meaning\": {\n          \"hi\": \"अथाह जल का सागर\",\n          \"pb\": \"ਅਥਾਹ ਜਲ ਦਾ ਸਾਗਰ\",\n          \"en\": \"Vast ocean of water\"\n        }\n      },\n      {\n        \"word\": \"मीनु\",\n        \"meaning\": {\n          \"hi\": \"मछली\",\n          \"pb\": \"ਮੱਛੀ\",\n          \"en\": \"Fish\"\n        }\n      },\n      {\n        \"word\": \"खीनु\",\n        \"meaning\": {\n          \"hi\": \"क्षीण / प्राणहीन (मृत्यु को प्राप्त)\",\n          \"pb\": \"ਕਮਜ਼ੋਰ / ਪ੍ਰਾਣਹੀਣ (ਮਰ ਜਾਂਦਾ ਹਾਂ)\",\n          \"en\": \"Weakened / lifeless without it\"\n        }\n      },\n      {\n        \"word\": \"सूअटा\",\n        \"meaning\": {\n          \"hi\": \"तोता (जीवात्मा)\",\n          \"pb\": \"ਤੋਤਾ (ਜੀਵਾਤਮਾ)\",\n          \"en\": \"Parrot (the individual soul)\"\n        }\n      },\n      {\n        \"word\": \"मंजारु\",\n        \"meaning\": {\n          \"hi\": \"बिल्ली (काल / यमदूत)\",\n          \"pb\": \"ਬਿੱਲਾ (ਕਾਲ / ਜਮਦੂਤ)\",\n          \"en\": \"Cat (death / messenger of Kaal)\"\n        }\n      },\n      {\n        \"word\": \"तरवरु\",\n        \"meaning\": {\n          \"hi\": \"विशाल वृक्ष\",\n          \"pb\": \"ਵਿਸ਼ਾਲ ਰੁੱਖ\",\n          \"en\": \"Great sheltering tree\"\n        }\n      },\n      {\n        \"word\": \"नਉਤਨੁ\",\n        \"meaning\": {\n          \"hi\": \"नया / नव-दीक्षित शिष्य\",\n          \"pb\": \"ਨਵਾਂ / ਨਵ-ਦੀਖਿਅਤ ਸਿੱਖ\",\n          \"en\": \"New / newly initiated disciple\"\n        }\n      },\n      {\n        \"word\": \"बेला\",\n        \"meaning\": {\n          \"hi\": \"समय / अवसर\",\n          \"pb\": \"ਵੇਲਾ / ਸਮਾਂ\",\n          \"en\": \"Time / moment\"\n        }\n      }\n    ],\n    \"bhavarth\": {\n      \"hi\": \"राग गौड़ी के इस दूसरे शबद में सतगुरु कबीर साहेब परमात्मा के प्रति अपनी अनन्य प्रेम-पिपासा व्यक्त करते हुए फरमाते हैं कि हे स्वामी! तेरे सत्यनाम रूपी अमृत जल की प्यास हमारे मन से कभी समाप्त नहीं होती; बल्कि जैसे-जैसे हम तेरा नाम-जल पीते हैं, वैसे-वैसे तुझसे मिलने की विरह-अग्नि और भी अधिक प्रज्वलित होती जाती है। हे प्रभु, तू अथाह जल का सागर है और हम उस जल की एक छोटी-सी मछली हैं—हमारा जीवन केवल तेरे नाम-जल में रहकर ही संभव है; इस जल से अलग होते ही हम पल भर में प्राणहीन हो जाते हैं। तू हमारा सुरक्षित पिंजरा है और हम तेरा पालतू तोते हैं; जब हम तेरे सत्यनाम की शरण रूपी पिंजरे में सुरक्षित बैठा हैं, तो काल रूपी बिल्ली हमारा क्या बिगाड़ सकती है? तू एक विशाल छायादार वृक्ष है और हम तेरी डाल पर बैठा पक्षी हैं; पर हमारा दुर्भाग्य यह है कि अज्ञान के परदे के कारण हमें तेरा प्रत्यक्ष दर्शन नहीं हो पा रहे हैं। अंत में सतगुरु कबीर साहेब विनती करते हैं कि हे साहेब, तू हमारा पूर्ण सतगुरु है और हम तेरा एक नया शिष्य हैं—हमें अपनी कृपा से ऐसा ज्ञान दे कि इस जीवन के अंतिम क्षण में भी हम तुझसे सदा के लिए एकमेक हो जाएं।\",\n      \"pb\": \"ਰਾਗੁ ਗਉੜੀ ਦੇ ਇਸ ਦੂਜੇ ਸ਼ਬਦ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਰਮਾਤਮਾ ਪ੍ਰਤੀ ਆਪਣੀ ਅਨਿੰਨ ਪ੍ਰੇਮ-ਪਿਆਸ ਪ੍ਰਗਟ ਕਰਦੇ ਹੋਏ ਫਰਮਾਉਂਦੇ ਹਨ ਕਿ ਹੇ ਪ੍ਰਭੂ! ਤੇਰੇ ਸਤਯਨਾਮ ਰੂਪੀ ਅੰਮ੍ਰਿਤ ਜਲ ਦੀ ਪਿਆਸ ਸਾਡੇ ਮਨ ਤੋਂ ਕਦੇ ਮੁੱਕਦੀ ਨਹੀਂ; ਸਗੋਂ ਜਿਉਂ-ਜਿਉਂ ਅਸੀਂ ਤੇਰਾ ਨਾਮ-ਜਲ ਪੀਂਦੇ ਹਾਂ, ਤਿਉਂ-ਤਿਉਂ ਤੇਰੇ ਮਿਲਾਪ ਦੀ ਤਾਂਘ ਰੂਪੀ ਅੱਗ ਹੋਰ ਵੀ ਪ੍ਰਚੰਡ ਹੁੰਦੀ ਜਾਂਦੀ ਹੈ। ਹੇ ਮਾਲਕ, ਤੂੰ ਅਥਾਹ ਜਲ ਦਾ ਸਾਗਰ ਹੈਂ ਅਤੇ ਅਸੀਂ ਉਸ ਜਲ ਦੀ ਇੱਕ ਮੱਛੀ ਹਾਂ—ਅਸੀਂ ਤੇਰੇ ਨਾਮ-ਜਲ ਵਿੱਚ ਹੀ ਜਿਉਂਦਾ ਰਹਿੰਦੇ ਹਾਂ ਅਤੇ ਇਸ ਜਲ ਤੋਂ ਵਿਛੜਦਿਆਂ ਹੀ ਪ੍ਰਾਣਹੀਣ ਹੋ ਜਾਂਦੇ ਹਾਂ। ਤੂੰ ਸਾਡਾ ਸੁਰੱਖਿਅਤ ਪਿੰਜਰਾ ਹੈਂ ਅਤੇ ਅਸੀਂ ਤੇਰਾ ਤੋਤਾ ਹਾਂ; ਜਦੋਂ ਅਸੀਂ ਤੇਰੇ ਸਤਯਨਾਮ ਦੀ ਸ਼ਰਨ ਰੂਪੀ ਪਿੰਜਰੇ ਵਿੱਚ ਬੈਠਾ ਹਾਂ, ਤਾਂ ਕਾਲ ਰੂਪੀ ਬਿੱਲਾ ਸਾਡਾ ਕੀ ਵਿਗਾੜ ਸਕਦਾ ਹੈ? ਤੂੰ ਇੱਕ ਵਿਸ਼ਾਲ ਛਾਂਦਾਰ ਰੁੱਖ ਹੈਂ ਅਤੇ ਅਸੀਂ ਤੇਰੀ ਟਾਹਣੀ 'ਤੇ ਬੈਠਾ ਪੰਛੀ ਹਾਂ; ਪਰ ਸਾਡੀ ਬਦਕਿਸਮਤੀ ਇਹ ਹੈ ਕਿ ਅਗਿਆਨ ਦੇ ਪਰਦੇ ਕਾਰਨ ਸਾਨੂੰ ਤੇਰਾ ਪ੍ਰਤੱਖ ਦਰਸ਼ਨ ਨਹੀਂ ਹੋ ਰਿਹਾ। ਅੰਤ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਬੇਨਤੀ ਕਰਦੇ ਹਨ ਕਿ ਹੇ ਸਾਹੇਬ, ਤੂੰ ਸਾਡਾ ਪੂਰਨ ਸਤਗੁਰੂ ਹੈਂ ਅਤੇ ਅਸੀਂ ਤੇਰਾ ਇੱਕ ਨਵਾਂ ਸਿੱਖ ਹਾਂ—ਸਾਨੂੰ ਐਸੀ ਕਿਰਪਾ ਬਖ਼ਸ਼ ਕਿ ਇਸ ਜੀਵਨ ਦੇ ਅੰਤਲੇ ਵੇਲੇ ਵੀ ਅਸੀਂ ਤੇਰੇ ਚਰਨਾਂ ਵਿੱਚ ਸਦਾ ਲਈ ਅਭੇਦ ਹੋ ਜਾਵਾਂ।\",\n      \"en\": \"In this second Shabad of Raag Gauree, Satguru Kabir Saheb expresses an insatiable spiritual longing for the Supreme, declaring that his thirst for the nectar-water of Satyanaam never subsides; rather, the more he drinks of this sacred water, the more intensely the fire of devotion burns within him. Addressing the Divine, Saheb says: You are the boundless ocean and We are a fish of your waters—we live only within your remembrance, and apart from it we instantly perish. You are the protective cage and We are your parrot; sheltered within the fortress of your Satyanaam, how can the prowling cat of death ever harm us? You are a vast sheltering tree and We are a bird perched upon your branches, yet by our own spiritual blindness we still yearn for your direct vision. In closing, Saheb prays with complete humility: You are the Supreme Satguru and We are your newly awakened disciple—grant us your grace so that even at the final hour of life, we remain united with you.\"\n    },\n    \"chintan\": {\n      \"hi\": \"क्या संसार की क्षणिक वस्तुओं की प्यास के बजाय हमारे भीतर सतगुरु के सत्यनाम और आत्म-दर्शन की सच्ची तड़प जागृत हुई है?\",\n      \"pb\": \"ਕੀ ਸੰਸਾਰ ਦੀਆਂ ਨਾਸ਼ਵਾਨ ਵਸਤੂਆਂ ਦੀ ਪਿਆਸ ਦੀ ਬਜਾਏ ਸਾਡੇ ਅੰਦਰ ਸਤਗੁਰੂ ਦੇ ਸਤਯਨਾਮ ਅਤੇ ਆਤਮ-ਦਰਸ਼ਨ ਦੀ ਸੱਚੀ ਤਾਂਘ ਜਾਗੀ ਹੈ?\",\n      \"en\": \"Instead of thirsting after fleeting worldly possessions, has a genuine yearning for Satyanaam and inner awakening kindled within us?\"\n    },\n    \"acharana\": {\n      \"hi\": \"आज दिन भर स्वयं को सतगुरु के सत्यनाम रूपी पिंजरे में सुरक्षित मानकर हर प्रकार के भय और चिंता से मुक्त रहें तथा शांत मन से नाम-सुमिरन करें।\",\n      \"pb\": \"ਅੱਜ ਸਾਰਾ ਦਿਨ ਆਪਣੇ ਆਪ ਨੂੰ ਸਤਗੁਰੂ ਦੇ ਸਤਯਨਾਮ ਰੂਪੀ ਪਿੰਜਰੇ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਮੰਨ ਕੇ ਹਰ ਤਰ੍ਹਾਂ ਦੇ ਡਰ ਅਤੇ ਚਿੰਤਾ ਤੋਂ ਮੁਕਤ ਰਹੋ ਅਤੇ ਸ਼ਾਂਤ ਮਨ ਨਾਲ ਨਾਮ-ਸਿਮਰਨ ਕਰੋ।\",\n      \"en\": \"Throughout today, rest fearless and free from anxiety by anchoring your mind inside the protective shelter of Satyanaam through calm remembrance.\"\n    },\n    \"samarpan\": {\n      \"hi\": \"हे बंदीछोड़ सतगुरु कबीर साहेब, जैसे मछली जल के बिना नहीं रह सकती, वैसे ही हमारी सुरति भी एक पल के लिए आपके सत्यनाम से अलग न हो।\",\n      \"pb\": \"ਹੇ ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ, ਜਿਵੇਂ ਮੱਛੀ ਪਾਣੀ ਤੋਂ ਬਿਨਾਂ ਨਹੀਂ ਰਹਿ ਸਕਦੀ, ਤਿਵੇਂ ਸਾਡੀ ਸੁਰਤਿ ਵੀ ਇੱਕ ਪਲ ਲਈ ਤੁਹਾਡੇ ਸਤਯਨਾਮ ਤੋਂ ਵੱਖ ਨਾ ਹੋਵੇ।\",\n      \"en\": \"O Bandichhod Satguru Kabir Saheb, just as a fish cannot live apart from water, may our consciousness never separate from your Satyanaam even for a single moment.\"\n    },\n    \"sggsReference\": \"Sri Guru Granth Sahib Ji • Ang 323\",\n    \"order\": 2,\n    \"orderNumber\": 2,\n    \"chapterNumber\": 2,\n    \"shabadNumber\": 2\n  },\n  {\n    \"id\": \"slot-8-sggs-ch2-sh4\",\n    \"chapterNum\": 2,\n    \"ang\": 324,\n    \"title\": {\n      \"hi\": \"राग गौड़ी गुआरेरी — शबद ४ (नगन फिरत जौ पाईऐ जोगु)\",\n      \"pb\": \"ਰਾਗੁ ਗਉੜੀ ਗੁਆਰੇਰੀ — ਸ਼ਬਦ ੪ (ਨਗਨ ਫਿਰਤ ਜਉ ਪਾਈਐ ਜੋਗੁ)\",\n      \"en\": \"Raag Gauree Gwaarayree — Shabad 4 (Nagan Firat Jau Paaeeai Jogu)\"\n    },\n    \"moolGurmukhi\": [\n      \"ਗਉੜੀ ਕਬੀਰ ਜੀ ॥\",\n      \"ਨਗਨ ਫਿਰਤ ਜਉ ਪਾਈਐ ਜੋਗੁ ॥\",\n      \"ਬਨ ਕਾ ਮਿਰਗੁ ਮੁਕਤਿ ਸਭੁ ਹੋਗੁ ॥੧॥\",\n      \"ਕਿਆ ਨਾਗੇ ਕਿਆ ਬਾਧੇ ਚਾਮ ॥\",\n      \"ਜਬ ਨਹੀ ਚੀਨਸਿ ਆਤਮ ਰਾਮ ॥੧॥ ਰਹਾਉ ॥\",\n      \"ਮੂਡ ਮੁੰਡਾਏ ਜਉ ਸਿਧਿ ਪਾਈ ॥\",\n      \"ਮੁਕਤੀ ਭੇਡ ਨ ਗਈਆ ਕਾਈ ॥੨॥\",\n      \"ਬਿੰਦੁ ਰਾਖਿ ਜਉ ਤਰੀਐ ਭਾਈ ॥\",\n      \"ਖੁਸਰੈ ਕਿਉ ਨ ਪਰਮ ਗਤਿ ਪਾਈ ॥੩॥\",\n      \"ਕਹੁ ਕਬੀਰ ਸੁਨਹੁ ਨਰ ਭਾਈ ॥\",\n      \"ਰਾਮ ਨਾਮ ਬਿਨੁ ਕਿਨਿ ਗਤਿ ਪਾਈ ॥੪॥੪॥\"\n    ],\n    \"moolDevanagari\": [\n      \"गउड़ी कबीर जी ॥\",\n      \"नगन फिरत जौ पाईऐ जोगु ॥\",\n      \"बन का मिरगु मुकति सभु होगु ॥१॥\",\n      \"किआ नागे किआ बाधे चाम ॥\",\n      \"जब नही चीनसि आतम राम ॥१॥ रहाउ ॥\",\n      \"मूड मुंडाए जौ सिधि पाई ॥\",\n      \"मुकती भेड न गईआ काई ॥२॥\",\n      \"बिंदु राखि जौ तरीऐ भाई ॥\",\n      \"खुसरै किउ न परम गति पाई ॥੩॥\",\n      \"कहु कबीर सुनहु नर भाई ॥\",\n      \"राम नाम बिनु किनि गति पाई ॥੪॥੪॥\"\n    ],\n    \"moolRoman\": [\n      \"Gauree Kabir Jee ||\",\n      \"Nagan firat jau paaeeai jogu ||\",\n      \"Ban kaa miragu mukati sabhu hogu ||1||\",\n      \"Kiaa naage kiaa baadhe chaam ||\",\n      \"Jab nahi cheenasi aatam raam ||1|| Rahaau ||\",\n      \"Mood mundaaye jau sidhi paaee ||\",\n      \"Mukatee bhed na gaeeaa kaaee ||2||\",\n      \"Bindu raakhi jau tareeai bhaaee ||\",\n      \"Khusarai kiu na param gati paaee ||3||\",\n      \"Kahu Kabir sunahu nar bhaaee ||\",\n      \"Raam naam binu kini gati paaee ||4||4||\"\n    ],\n    \"shabdarth\": [\n      {\n        \"word\": \"नगन फिरत\",\n        \"meaning\": {\n          \"hi\": \"निर्वस्त्र (नंगे) घूमने से [4.2.2]\",\n          \"pb\": \"ਨੰਗੇ ਘੁੰਮਣ ਨਾਲ\",\n          \"en\": \"Wandering about naked\"\n        }\n      },\n      {\n        \"word\": \"मिरगु\",\n        \"meaning\": {\n          \"hi\": \"हिरण / वन्य पशु [4.2.2]\",\n          \"pb\": \"ਹਿਰਨ / ਜੰਗਲੀ ਪਸ਼ੂ\",\n          \"en\": \"Deer / wild forest animal\"\n        }\n      },\n      {\n        \"word\": \"बाधे चाम\",\n        \"meaning\": {\n          \"hi\": \"शरीर पर मृगछाला या चमड़ा लपेटने से [4.2.2]\",\n          \"pb\": \"ਸਰੀਰ ਉੱਤੇ ਮ੍ਰਿਗਛਾਲਾ ਜਾਂ ਚੰਮ ਲਪੇਟਣ ਨਾਲ\",\n          \"en\": \"Wrapping animal skins around the body\"\n        }\n      },\n      {\n        \"word\": \"नही चीनसि\",\n        \"meaning\": {\n          \"hi\": \"नहीं पहचानता [4.2.2]\",\n          \"pb\": \"ਨਹੀਂ ਪਛਾਣਦਾ\",\n          \"en\": \"Does not recognize or realize\"\n        }\n      },\n      {\n        \"word\": \"आतम राम\",\n        \"meaning\": {\n          \"hi\": \"घट-घट में व्याप्त परमात्मा [4.2.2]\",\n          \"pb\": \"ਘਟ-ਘਟ ਵਿੱਚ ਵੱਸਦਾ ਪਰਮਾਤਮਾ\",\n          \"en\": \"The All-Pervading Supreme Self within\"\n        }\n      },\n      {\n        \"word\": \"मूड मुंडाए\",\n        \"meaning\": {\n          \"hi\": \"सिर मुंडवाने से [4.2.2]\",\n          \"pb\": \"ਸਿਰ ਮੁਨਾਉਣ ਨਾਲ\",\n          \"en\": \"Shaving the head bare\"\n        }\n      },\n      {\n        \"word\": \"सिधि\",\n        \"meaning\": {\n          \"hi\": \"आध्यात्मिक सिद्धि / सफलता [4.2.2]\",\n          \"pb\": \"ਅਧਿਆਤਮਿਕ ਸਿੱਧੀ / ਸਫਲਤਾ\",\n          \"en\": \"Spiritual attainment / perfection\"\n        }\n      },\n      {\n        \"word\": \"बिंदु राखि\",\n        \"meaning\": {\n          \"hi\": \"केवल शारीरिक ब्रह्मचर्य के अभिमान से [4.2.2]\",\n          \"pb\": \"ਕੇਵਲ ਸਰੀਰਕ ਬ੍ਰਹਮਚਰਜ ਦੇ ਅਭਿਮਾਨ ਨਾਲ\",\n          \"en\": \"Mere physical celibacy without inner devotion\"\n        }\n      },\n      {\n        \"word\": \"परम गति\",\n        \"meaning\": {\n          \"hi\": \"सर्वोच्च आध्यात्मिक अवस्था / मुक्ति [4.2.2]\",\n          \"pb\": \"ਸਭ ਤੋਂ ਉੱਚੀ ਅਵਸਥਾ / ਮੁਕਤੀ\",\n          \"en\": \"The supreme spiritual state / liberation\"\n        }\n      },\n      {\n        \"word\": \"किनि\",\n        \"meaning\": {\n          \"hi\": \"किसने (अर्थात किसी ने भी नहीं) [4.2.2]\",\n          \"pb\": \"ਕਿਸ ਨੇ (ਭਾਵ ਕਿਸੇ ਨੇ ਵੀ ਨਹੀਂ)\",\n          \"en\": \"Who (meaning no one at all)\"\n        }\n      }\n    ],\n    \"bhavarth\": {\n      \"hi\": \"राग गौड़ी गुआरेरी के इस चौथे शबद में सतगुरु कबीर साहेब बाहरी वेष-भूषा और शारीरिक हठ-साधनाओं का खंडन करते हुए सत्य का मार्ग स्पष्ट करते हैं [4.2.2]। साहेब फरमाते हैं कि यदि केवल निर्वस्त्र (नंगे) घूमने से परमात्मा का मिलन होता, तो जंगल के सभी हिरण और पशु सबसे पहले मुक्त हो जाते [4.2.2]। जब तक मनुष्य अपने भीतर विराजमान आत्म-राम को नहीं पहचानता, तब तक नंगे रहने या शरीर पर मृगछाला लपेटने से क्या लाभ हो सकता है [4.2.2]? यदि केवल सिर मुंडवा लेने से आध्यात्मिक सिद्धि मिल जाती, तो ऊन के लिए बार-बार मुंडी जाने वाली कोई भी भेड़ आज तक मुक्त क्यों नहीं हुई [4.2.2]? इसी प्रकार, यदि केवल शारीरिक ब्रह्मचर्य के बल पर भवसागर से पार उतरा जा सकता, तो जन्म से ही इस प्रवृत्ति से रहित किन्नर को परम गति क्यों नहीं मिल गई [4.2.2]? अंत में सतगुरु कबीर साहेब संपूर्ण मानवता को संदेश देते हैं कि हे भाइयों, ध्यान से सुनो—बाहरी आडंबरों से नहीं, बल्कि परमात्मा के सत्यनाम के सुमिरन के बिना आज तक किसी ने भी सच्ची गति या मुक्ति प्राप्त नहीं की है [4.2.2]।\",\n      \"pb\": \"ਰਾਗੁ ਗਉੜੀ ਗੁਆਰੇਰੀ ਦੇ ਇਸ ਚੌਥੇ ਸ਼ਬਦ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਬਾਹਰੀ ਭੇਖਾਂ ਅਤੇ ਸਰੀਰਕ ਹਠ-ਸਾਧਨਾਵਾਂ ਦਾ ਖੰਡਨ ਕਰਦੇ ਹੋਏ ਸੱਚ ਦਾ ਮਾਰਗ ਸਪੱਸ਼ਟ ਕਰਦੇ ਹਨ। ਸਾਹੇਬ ਫਰਮਾਉਂਦੇ ਹਨ ਕਿ ਜੇਕਰ ਕੇਵਲ ਨੰਗੇ ਘੁੰਮਣ ਨਾਲ ਪਰਮਾਤਮਾ ਦਾ ਮਿਲਾਪ ਹੁੰਦਾ, ਤਾਂ ਜੰਗਲ ਦੇ ਸਾਰੇ ਹਿਰਨ ਅਤੇ ਪਸ਼ੂ ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਮੁਕਤ ਹੋ ਜਾਂਦੇ। ਜਦੋਂ ਤੱਕ ਮਨੁੱਖ ਆਪਣੇ ਅੰਦਰ ਵੱਸਦੇ ਆਤਮ-ਰਾਮ ਨੂੰ ਨਹੀਂ ਪਛਾਣਦਾ, ਤਦੋਂ ਤੱਕ ਨੰਗੇ ਰਹਿਣ ਜਾਂ ਸਰੀਰ ਉੱਤੇ ਮ੍ਰਿਗਛਾਲਾ ਲਪੇਟਣ ਨਾਲ ਕੀ ਲਾਭ ਹੋ ਸਕਦਾ ਹੈ? ਜੇਕਰ ਕੇਵਲ ਸਿਰ ਮੁਨਾਉਣ ਨਾਲ ਅਧਿਆਤਮਿਕ ਸਿੱਧੀ ਮਿਲ ਜਾਂਦੀ, ਤਾਂ ਉੱਨ ਲਈ ਵਾਰ-ਵਾਰ ਮੁੰਨੀ ਜਾਣ ਵਾਲੀ ਕੋਈ ਵੀ ਭੇਡ ਅੱਜ ਤੱਕ ਮੁਕਤ ਕਿਉਂ ਨਹੀਂ ਹੋਈ? ਇਸੇ ਤਰ੍ਹਾਂ, ਜੇਕਰ ਕੇਵਲ ਸਰੀਰਕ ਬ੍ਰਹਮਚਰਜ ਦੇ ਬਲ ਉੱਤੇ ਭਵਸਾਗਰ ਤੋਂ ਪਾਰ ਉਤਰਿਆ ਜਾ ਸਕਦਾ, ਤਾਂ ਜਨਮ ਤੋਂ ਹੀ ਇਸ ਬਿਰਤੀ ਤੋਂ ਰਹਿਤ ਖੁਸਰੇ ਨੂੰ ਪਰਮ ਗਤਿ ਕਿਉਂ ਨਹੀਂ ਮਿਲ ਗਈ? ਅੰਤ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸਾਰੀ ਮਨੁੱਖਤਾ ਨੂੰ ਉਪਦੇਸ਼ ਦਿੰਦੇ ਹਨ ਕਿ ਹੇ ਭਾਈਓ, ਧਿਆਨ ਨਾਲ ਸੁਣੋ—ਬਾਹਰੀ ਦਿਖਾਵਿਆਂ ਨਾਲ ਨਹੀਂ, ਸਗੋਂ ਪਰਮਾਤਮਾ ਦੇ ਸਤਯਨਾਮ ਦੇ ਸਿਮਰਨ ਤੋਂ ਬਿਨਾਂ ਅੱਜ ਤੱਕ ਕਿਸੇ ਨੇ ਵੀ ਸੱਚੀ ਗਤਿ ਜਾਂ ਮੁਕਤੀ ਪ੍ਰਾਪਤ ਨਹੀਂ ਕੀਤੀ ਹੈ।\",\n      \"en\": \"In this fourth Shabad of Raag Gauree Gwaarayree, Satguru Kabir Saheb dismantles reliance on outward ascetic appearances and physical austerities, pointing directly to inner realization. Saheb asks: If union with the Divine were attained merely by wandering naked, every deer and animal in the forest would already be liberated. Until one recognizes the Supreme Self within, what difference does going bare or wearing animal skins make? If shaving the head conferred spiritual perfection, why has no sheep—shorn repeatedly—ever attained liberation? Likewise, if mere physical celibacy carried one across the ocean of existence, why would a eunuch not automatically attain the supreme state? In closing, Saheb declares clearly to all humanity: Listen, O seekers—without sincere remembrance of Satyanaam, no one has ever attained true liberation.\"\n    },\n    \"chintan\": {\n      \"hi\": \"क्या हम बाहरी पहनावे, तिलक, जटा-मुंडन या कर्मकांडों को ही सच्ची साधना मान बैठे हैं, या अपने भीतर विराजमान आत्म-राम को पहचानने का प्रयास कर रहे हैं?\",\n      \"pb\": \"ਕੀ ਅਸੀਂ ਬਾਹਰੀ ਪਹਿਰਾਵੇ, ਤਿਲਕ, ਜਟਾ-ਮੁੰਡਨ ਜਾਂ ਕਰਮਕਾਂਡਾਂ ਨੂੰ ਹੀ ਸੱਚੀ ਸਾਧਨਾ ਮੰਨ ਬੈਠੇ ਹਾਂ, ਜਾਂ ਆਪਣੇ ਅੰਦਰ ਵੱਸਦੇ ਆਤਮ-ਰਾਮ ਨੂੰ ਪਛਾਣਨ ਦਾ ਯਤਨ ਕਰ ਰਹੇ ਹਾਂ?\",\n      \"en\": \"Have we mistaken outward appearances, ritual marks, or austerities for true spirituality, or are we striving to recognize the Supreme Self within?\"\n    },\n    \"acharana\": {\n      \"hi\": \"आज बाहरी दिखावे और किसी के बाह्य वेष के आधार पर उसे आंकने की प्रवृत्ति त्यागकर, शांत मन से अंतर्मुखी होकर सत्यनाम का सुमिरन करें।\",\n      \"pb\": \"ਅੱਜ ਬਾਹਰੀ ਦਿਖਾਵੇ ਅਤੇ ਕਿਸੇ ਦੇ ਬਾਹਰੀ ਭੇਖ ਦੇ ਆਧਾਰ 'ਤੇ ਉਸ ਨੂੰ ਪਰਖਣ ਦੀ ਬਿਰਤੀ ਤਿਆਗ ਕੇ, ਸ਼ਾਂਤ ਮਨ ਨਾਲ ਅੰਤਰਮੁਖੀ ਹੋ ਕੇ ਸਤਯਨਾਮ ਦਾ ਸਿਮਰਨ ਕਰੋ।\",\n      \"en\": \"Today, let go of outward display and judging others by external appearances; turn inward quietly and practice remembrance of Satyanaam.\"\n    },\n    \"samarpan\": {\n      \"hi\": \"हे बंदीछोड़ सतगुरु कबीर साहेब, हमें बाहरी आडंबरों के भ्रम से निकालकर अपने भीतर विराजमान आत्म-राम के सत्यनाम में लीन कीजिए।\",\n      \"pb\": \"ਹੇ ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ, ਸਾਨੂੰ ਬਾਹਰੀ ਆਡੰਬਰਾਂ ਦੇ ਭਰਮ ਵਿੱਚੋਂ ਕੱਢ ਕੇ ਆਪਣੇ ਅੰਦਰ ਵੱਸਦੇ ਆਤਮ-ਰਾਮ ਦੇ ਸਤਯਨਾਮ ਵਿੱਚ ਲੀਨ ਕਰੋ।\",\n      \"en\": \"O Bandichhod Satguru Kabir Saheb, lift us out of the illusion of outward rituals and absorb our awareness into the Satyanaam of the Self within.\"\n    },\n    \"sggsReference\": \"Sri Guru Granth Sahib Ji • Ang 324\",\n    \"order\": 4,\n    \"orderNumber\": 4,\n    \"chapterNumber\": 2,\n    \"shabadNumber\": 4\n  }\n]",
+      "overrides": {},
+      "deletedIds": [
+        "__title__:सिरी राग • पावन शब्द १"
+      ],
+      "deletedKeys": [
+        "__title__:सिरी राग • पावन शब्द १"
+      ],
+      "itemCount": 4,
+      "updatedAt": 1797375159215
+    },
+    "slot-9-kar-nainon": {
+      "slotNumber": 9,
+      "slotId": "slot-9-kar-nainon",
+      "rawJson": "[\n  {\n    \"title\": \"अध्याय १\",\n    \"lines\": [\n      \"सत्यनाम सुमिरन करो, तजो सकल भ्रम जाल ।\",\n      \"सतगुरु कबीर साहेब चरण गहि, छूटे जम जंजाल ॥\"\n    ],\n    \"context\": \"सतगुरु की कृपा और सत्यनाम के सुमिरन से समस्त भ्रम व भव-बंधन समाप्त हो जाते हैं।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159216
+    },
+    "slot-10-santo-shabdai": {
+      "slotNumber": 10,
+      "slotId": "slot-10-santo-shabdai",
+      "rawJson": "[\n  {\n    \"title\": \"अध्याय १\",\n    \"lines\": [\n      \"सत्यनाम सुमिरन करो, तजो सकल भ्रम जाल ।\",\n      \"सतगुरु कबीर साहेब चरण गहि, छूटे जम जंजाल ॥\"\n    ],\n    \"context\": \"सतगुरु की कृपा और सत्यनाम के सुमिरन से समस्त भ्रम व भव-बंधन समाप्त हो जाते हैं।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159216
+    },
+    "slot-11-satyanaam-sutra": {
+      "slotNumber": 11,
+      "slotId": "slot-11-satyanaam-sutra",
+      "rawJson": "[\n  {\n    \"title\": \"अध्याय १\",\n    \"lines\": [\n      \"सत्यनाम सुमिरन करो, तजो सकल भ्रम जाल ।\",\n      \"सतगुरु कबीर साहेब चरण गहि, छूटे जम जंजाल ॥\"\n    ],\n    \"context\": \"सतगुरु की कृपा और सत्यनाम के सुमिरन से समस्त भ्रम व भव-बंधन समाप्त हो जाते हैं।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159216
+    },
+    "slot-12-master-granth": {
+      "slotNumber": 12,
+      "slotId": "slot-12-master-granth",
+      "rawJson": "[\n  {\n    \"title\": \"अध्याय १\",\n    \"lines\": [\n      \"सत्यनाम सुमिरन करो, तजो सकल भ्रम जाल ।\",\n      \"सतगुरु कबीर साहेब चरण गहि, छूटे जम जंजाल ॥\"\n    ],\n    \"context\": \"सतगुरु की कृपा और सत्यनाम के सुमिरन से समस्त भ्रम व भव-बंधन समाप्त हो जाते हैं।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159216
+    },
+    "slot-13-daily-sakhi": {
+      "slotNumber": 13,
+      "slotId": "slot-13-daily-sakhi",
+      "rawJson": "[\n  {\n    \"title\": \"अध्याय १\",\n    \"lines\": [\n      \"सत्यनाम सुमिरन करो, तजो सकल भ्रम जाल ।\",\n      \"सतगुरु कबीर साहेब चरण गहि, छूटे जम जंजाल ॥\"\n    ],\n    \"context\": \"सतगुरु की कृपा और सत्यनाम के सुमिरन से समस्त भ्रम व भव-बंधन समाप्त हो जाते हैं।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159216
+    },
+    "slot-14-divine-darshan": {
+      "slotNumber": 14,
+      "slotId": "slot-14-divine-darshan",
+      "rawJson": "[\n  {\n    \"title\": \"अध्याय १\",\n    \"lines\": [\n      \"सत्यनाम सुमिरन करो, तजो सकल भ्रम जाल ।\",\n      \"सतगुरु कबीर साहेब चरण गहि, छूटे जम जंजाल ॥\"\n    ],\n    \"context\": \"सतगुरु की कृपा और सत्यनाम के सुमिरन से समस्त भ्रम व भव-बंधन समाप्त हो जाते हैं।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159216
+    },
+    "slot-15-akhand-path": {
+      "slotNumber": 15,
+      "slotId": "slot-15-akhand-path",
+      "rawJson": "[\n  {\n    \"title\": \"अध्याय १\",\n    \"lines\": [\n      \"सत्यनाम सुमिरन करो, तजो सकल भ्रम जाल ।\",\n      \"सतगुरु कबीर साहेब चरण गहि, छूटे जम जंजाल ॥\"\n    ],\n    \"context\": \"सतगुरु की कृपा और सत्यनाम के सुमिरन से समस्त भ्रम व भव-बंधन समाप्त हो जाते हैं।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159216
+    },
+    "slot-16-aarti-sanctuary": {
+      "slotNumber": 16,
+      "slotId": "slot-16-aarti-sanctuary",
+      "rawJson": "[\n  {\n    \"title\": \"अध्याय १\",\n    \"lines\": [\n      \"सत्यनाम सुमिरन करो, तजो सकल भ्रम जाल ।\",\n      \"सतगुरु कबीर साहेब चरण गहि, छूटे जम जंजाल ॥\"\n    ],\n    \"context\": \"सतगुरु की कृपा और सत्यनाम के सुमिरन से समस्त भ्रम व भव-बंधन समाप्त हो जाते हैं।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159216
+    },
+    "slot-17-aatma-bhushan": {
+      "slotNumber": 17,
+      "slotId": "slot-17-aatma-bhushan",
+      "rawJson": "[\n  {\n    \"title\": \"अध्याय १\",\n    \"lines\": [\n      \"सत्यनाम सुमिरन करो, तजो सकल भ्रम जाल ।\",\n      \"सतगुरु कबीर साहेब चरण गहि, छूटे जम जंजाल ॥\"\n    ],\n    \"context\": \"सतगुरु की कृपा और सत्यनाम के सुमिरन से समस्त भ्रम व भव-बंधन समाप्त हो जाते हैं।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159216
+    },
+    "slot-18-hukamnama": {
+      "slotNumber": 18,
+      "slotId": "slot-18-hukamnama",
+      "rawJson": "[\n  {\n    \"title\": \"अध्याय १\",\n    \"lines\": [\n      \"सत्यनाम सुमिरन करो, तजो सकल भ्रम जाल ।\",\n      \"सतगुरु कबीर साहेब चरण गहि, छूटे जम जंजाल ॥\"\n    ],\n    \"context\": \"सतगुरु की कृपा और सत्यनाम के सुमिरन से समस्त भ्रम व भव-बंधन समाप्त हो जाते हैं।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159217
+    },
+    "slot-19-das-sutra": {
+      "slotNumber": 19,
+      "slotId": "slot-19-das-sutra",
+      "rawJson": "[\n  {\n    \"title\": \"अध्याय १\",\n    \"lines\": [\n      \"सत्यनाम सुमिरन करो, तजो सकल भ्रम जाल ।\",\n      \"सतगुरु कबीर साहेब चरण गहि, छूटे जम जंजाल ॥\"\n    ],\n    \"context\": \"सतगुरु की कृपा और सत्यनाम के सुमिरन से समस्त भ्रम व भव-बंधन समाप्त हो जाते हैं।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159217
+    },
+    "slot-20-dainik-chintan": {
+      "slotNumber": 20,
+      "slotId": "slot-20-dainik-chintan",
+      "rawJson": "[\n  {\n    \"title\": \"अध्याय १\",\n    \"lines\": [\n      \"सत्यनाम सुमिरन करो, तजो सकल भ्रम जाल ।\",\n      \"सतगुरु कबीर साहेब चरण गहि, छूटे जम जंजाल ॥\"\n    ],\n    \"context\": \"सतगुरु की कृपा और सत्यनाम के सुमिरन से समस्त भ्रम व भव-बंधन समाप्त हो जाते हैं।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159217
+    },
+    "slot-21-damakheda-index": {
+      "slotNumber": 21,
+      "slotId": "slot-21-damakheda-index",
+      "rawJson": "[\n  {\n    \"id\": \"21_media_0_1\",\n    \"order\": 1,\n    \"mediaType\": \"image\",\n    \"imageUrl\": \"/images/Sahebji_20.jpg\",\n    \"title\": {\n      \"hi\": \"चारों युगों के दिव्य स्वरूप — सतगुरु कबीर साहेब\",\n      \"pb\": \"ਚਾਰੋਂ ਯੁਗਾਂ ਦੇ ਦਿਵ੍ਯ ਸਰੂਪ — ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ\",\n      \"en\": \"Sacred Forms Across the Four Yugas — Satguru Kabeer Saheb\"\n    },\n    \"subtitle\": {\n      \"hi\": \"सतयुग (सत्यसुकृत साहेब), त्रेता युग (मुनिन्द्र नाम साहेब), द्वापर युग (करुणामय नाम साहेब) एवं कलियुग (सतगुरु कबीर साहेब) के पावन स्वरूप।\",\n      \"pb\": \"ਸਤਯੁਗ (ਸਤਯਸੁਕ੍ਰਿਤ ਸਾਹੇਬ), ਤ੍ਰੇਤਾ ਯੁਗ (ਮੁਨਿੰਦਰ ਨਾਮ ਸਾਹੇਬ), ਦ੍ਵਾਪਰ ਯੁਗ (ਕਰੁਣਾਮਯ ਨਾਮ ਸਾਹੇਬ) ਅਤੇ ਕਲਯੁਗ (ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ) ਦੇ ਪਾਵਨ ਸਰੂਪ।\",\n      \"en\": \"Sacred manifestations across Satyuga (Satyasukrit Saheb), Tretayuga (Munindra Naam Saheb), Dwaparayuga (Karunamay Naam Saheb), and Kaliyuga (Satguru Kabeer Saheb).\"\n    },\n    \"tags\": [\n      \"charo-yug\",\n      \"darshan\",\n      \"acharya-parampara\"\n    ],\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [
+        "builtin-jyoti",
+        "builtin-lotus",
+        "builtin-satyalok",
+        "builtin-chouka"
+      ],
+      "deletedKeys": [
+        "builtin-jyoti",
+        "builtin-lotus",
+        "builtin-satyalok",
+        "builtin-chouka"
+      ],
+      "itemCount": 1,
+      "updatedAt": 1797375159217
+    },
+    "slot-22-bhajan-repository": {
+      "slotNumber": 22,
+      "slotId": "slot-22-bhajan-repository",
+      "rawJson": "[\n  {\n    \"title\": \"अध्याय १\",\n    \"lines\": [\n      \"सत्यनाम सुमिरन करो, तजो सकल भ्रम जाल ।\",\n      \"सतगुरु कबीर साहेब चरण गहि, छूटे जम जंजाल ॥\"\n    ],\n    \"context\": \"सतगुरु की कृपा और सत्यनाम के सुमिरन से समस्त भ्रम व भव-बंधन समाप्त हो जाते हैं।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159217
+    },
+    "slot-23-dhun": {
+      "slotNumber": 23,
+      "slotId": "slot-23-dhun",
+      "rawJson": "[\n  {\n    \"title\": \"सतगुरु कबीर आध्यात्मिक शंका-समाधान एवं सतगुरु वचन — विशेष साधना सूत्र\",\n    \"lines\": [\n      \"श्वास-श्वास में सत्यनाम का अविरल सुमिरन करें।\",\n      \"मन को शांत कर सतगुरु कबीर साहेब के चरणों में ध्यान लगाएं।\"\n    ],\n    \"context\": \"दैनिक साधना, सिमरन एवं आत्मिक स्थिरता हेतु पावन निर्देश।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159217
+    },
+    "slot-24-mantra-tracker": {
+      "slotNumber": 24,
+      "slotId": "slot-24-mantra-tracker",
+      "rawJson": "[\n  {\n    \"title\": \"नाम-सिमरन आवर्तन (जप माला काउंटर) — विशेष साधना सूत्र\",\n    \"lines\": [\n      \"श्वास-श्वास में सत्यनाम का अविरल सुमिरन करें।\",\n      \"मन को शांत कर सतगुरु कबीर साहेब के चरणों में ध्यान लगाएं।\"\n    ],\n    \"context\": \"दैनिक साधना, सिमरन एवं आत्मिक स्थिरता हेतु पावन निर्देश।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159217
+    },
+    "slot-25-meditation-timer": {
+      "slotNumber": 25,
+      "slotId": "slot-25-meditation-timer",
+      "rawJson": "[\n  {\n    \"title\": \"सुमिरन टाइमर एवं आत्म-ध्यान — विशेष साधना सूत्र\",\n    \"lines\": [\n      \"श्वास-श्वास में सत्यनाम का अविरल सुमिरन करें।\",\n      \"मन को शांत कर सतगुरु कबीर साहेब के चरणों में ध्यान लगाएं।\"\n    ],\n    \"context\": \"दैनिक साधना, सिमरन एवं आत्मिक स्थिरता हेतु पावन निर्देश।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159217
+    },
+    "slot-26-spiritual-discipline": {
+      "slotNumber": 26,
+      "slotId": "slot-26-spiritual-discipline",
+      "rawJson": "[\n  {\n    \"title\": \"पंचामृत नेम एवं साधना ट्रैकर — विशेष साधना सूत्र\",\n    \"lines\": [\n      \"श्वास-श्वास में सत्यनाम का अविरल सुमिरन करें।\",\n      \"मन को शांत कर सतगुरु कबीर साहेब के चरणों में ध्यान लगाएं।\"\n    ],\n    \"context\": \"दैनिक साधना, सिमरन एवं आत्मिक स्थिरता हेतु पावन निर्देश।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159217
+    },
+    "slot-27-growth-dashboard": {
+      "slotNumber": 27,
+      "slotId": "slot-27-growth-dashboard",
+      "rawJson": "[\n  {\n    \"title\": \"आध्यात्मिक स्वाध्याय एवं साधना डैशबोर्ड — विशेष साधना सूत्र\",\n    \"lines\": [\n      \"श्वास-श्वास में सत्यनाम का अविरल सुमिरन करें।\",\n      \"मन को शांत कर सतगुरु कबीर साहेब के चरणों में ध्यान लगाएं।\"\n    ],\n    \"context\": \"दैनिक साधना, सिमरन एवं आत्मिक स्थिरता हेतु पावन निर्देश।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159217
+    },
+    "slot-28-sadhana-goals": {
+      "slotNumber": 28,
+      "slotId": "slot-28-sadhana-goals",
+      "rawJson": "[\n  {\n    \"title\": \"दैनिक साधना लक्ष्य एवं संकल्प — विशेष साधना सूत्र\",\n    \"lines\": [\n      \"श्वास-श्वास में सत्यनाम का अविरल सुमिरन करें।\",\n      \"मन को शांत कर सतगुरु कबीर साहेब के चरणों में ध्यान लगाएं।\"\n    ],\n    \"context\": \"दैनिक साधना, सिमरन एवं आत्मिक स्थिरता हेतु पावन निर्देश।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159217
+    },
+    "slot-29-divine-guidance": {
+      "slotNumber": 29,
+      "slotId": "slot-29-divine-guidance",
+      "rawJson": "[\n  {\n    \"title\": \"सतगुरु दिव्य आदेश एवं मार्गदर्शन — विशेष साधना सूत्र\",\n    \"lines\": [\n      \"श्वास-श्वास में सत्यनाम का अविरल सुमिरन करें।\",\n      \"मन को शांत कर सतगुरु कबीर साहेब के चरणों में ध्यान लगाएं।\"\n    ],\n    \"context\": \"दैनिक साधना, सिमरन एवं आत्मिक स्थिरता हेतु पावन निर्देश।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159218
+    },
+    "slot-30-community-board": {
+      "slotNumber": 30,
+      "slotId": "slot-30-community-board",
+      "rawJson": "[\n  {\n    \"title\": \"साधना मंच (सत्संग संवाद) — विशेष साधना सूत्र\",\n    \"lines\": [\n      \"श्वास-श्वास में सत्यनाम का अविरल सुमिरन करें।\",\n      \"मन को शांत कर सतगुरु कबीर साहेब के चरणों में ध्यान लगाएं।\"\n    ],\n    \"context\": \"दैनिक साधना, सिमरन एवं आत्मिक स्थिरता हेतु पावन निर्देश।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159218
+    },
+    "slot-31-audio-library": {
+      "slotNumber": 31,
+      "slotId": "slot-31-audio-library",
+      "rawJson": "[\n  {\n    \"title\": \"अमर वाणी ऑडियो लाइब्रेरी — विशेष साधना सूत्र\",\n    \"lines\": [\n      \"श्वास-श्वास में सत्यनाम का अविरल सुमिरन करें।\",\n      \"मन को शांत कर सतगुरु कबीर साहेब के चरणों में ध्यान लगाएं।\"\n    ],\n    \"context\": \"दैनिक साधना, सिमरन एवं आत्मिक स्थिरता हेतु पावन निर्देश।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159218
+    },
+    "slot-33-swadhyay": {
+      "slotNumber": 33,
+      "slotId": "slot-33-swadhyay",
+      "rawJson": "[\n  {\n    \"title\": \"सतगुरु साखी स्वाध्याय एवं प्रश्नोत्तरी पद्धति — पावन प्रविष्टि\",\n    \"lines\": [\n      \"सतगुरु कबीर साहेब ने सत्यनाम के सारशब्द द्वारा जीव का मार्गदर्शन किया।\",\n      \"सच्चे विवेक व अभ्यास से जीवन में परम शांति प्राप्त होती है।\"\n    ],\n    \"context\": \"आध्यात्मिक बोध, इतिहास एवं स्वाध्याय चिंतन हेतु प्रमाणिक विवरण।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159218
+    },
+    "slot-34-ulatvasi-quiz": {
+      "slotNumber": 34,
+      "slotId": "slot-34-ulatvasi-quiz",
+      "rawJson": "[\n  {\n    \"title\": \"उलटबांसी 3D पहेली प्रश्नोत्तरी — पावन प्रविष्टि\",\n    \"lines\": [\n      \"सतगुरु कबीर साहेब ने सत्यनाम के सारशब्द द्वारा जीव का मार्गदर्शन किया।\",\n      \"सच्चे विवेक व अभ्यास से जीवन में परम शांति प्राप्त होती है।\"\n    ],\n    \"context\": \"आध्यात्मिक बोध, इतिहास एवं स्वाध्याय चिंतन हेतु प्रमाणिक विवरण।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 3\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159218
+    },
+    "slot-35-doha-memory": {
+      "slotNumber": 35,
+      "slotId": "slot-35-doha-memory",
+      "rawJson": "[\n  {\n    \"title\": \"दोहा स्मृति ट्रेनर (चेतावनी वाणी) — पावन प्रविष्टि\",\n    \"lines\": [\n      \"सतगुरु कबीर साहेब ने सत्यनाम के सारशब्द द्वारा जीव का मार्गदर्शन किया।\",\n      \"सच्चे विवेक व अभ्यास से जीवन में परम शांति प्राप्त होती है।\"\n    ],\n    \"context\": \"आध्यात्मिक बोध, इतिहास एवं स्वाध्याय चिंतन हेतु प्रमाणिक विवरण।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159218
+    },
+    "slot-36-chetavani-saarang": {
+      "slotNumber": 36,
+      "slotId": "slot-36-chetavani-saarang",
+      "rawJson": "[\n  {\n    \"title\": \"चेतावनी सारंग दोहे — पावन प्रविष्टि\",\n    \"lines\": [\n      \"सतगुरु कबीर साहेब ने सत्यनाम के सारशब्द द्वारा जीव का मार्गदर्शन किया।\",\n      \"सच्चे विवेक व अभ्यास से जीवन में परम शांति प्राप्त होती है।\"\n    ],\n    \"context\": \"आध्यात्मिक बोध, इतिहास एवं स्वाध्याय चिंतन हेतु प्रमाणिक विवरण।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159218
+    },
+    "slot-37-shabd-kosha": {
+      "slotNumber": 37,
+      "slotId": "slot-37-shabd-kosha",
+      "rawJson": "[\n  {\n    \"title\": \"सतगुरु कबीर शब्द-अमृत कोश (शब्दावली) — पावन प्रविष्टि\",\n    \"lines\": [\n      \"सतगुरु कबीर साहेब ने सत्यनाम के सारशब्द द्वारा जीव का मार्गदर्शन किया।\",\n      \"सच्चे विवेक व अभ्यास से जीवन में परम शांति प्राप्त होती है।\"\n    ],\n    \"context\": \"आध्यात्मिक बोध, इतिहास एवं स्वाध्याय चिंतन हेतु प्रमाणिक विवरण।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159218
+    },
+    "slot-38-life-journey": {
+      "slotNumber": 38,
+      "slotId": "slot-38-life-journey",
+      "rawJson": "[\n  {\n    \"title\": \"सतगुरु कबीर साहेब परिचय एवं चारों युग लीलाएं — पावन प्रविष्टि\",\n    \"lines\": [\n      \"सतगुरु कबीर साहेब ने सत्यनाम के सारशब्द द्वारा जीव का मार्गदर्शन किया।\",\n      \"सच्चे विवेक व अभ्यास से जीवन में परम शांति प्राप्त होती है।\"\n    ],\n    \"context\": \"आध्यात्मिक बोध, इतिहास एवं स्वाध्याय चिंतन हेतु प्रमाणिक विवरण।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159218
+    },
+    "slot-39-sacred-leelas": {
+      "slotNumber": 39,
+      "slotId": "slot-39-sacred-leelas",
+      "rawJson": "[\n  {\n    \"title\": \"सतगुरु अमर लीलाएं व कथाएं — पावन प्रविष्टि\",\n    \"lines\": [\n      \"सतगुरु कबीर साहेब ने सत्यनाम के सारशब्द द्वारा जीव का मार्गदर्शन किया।\",\n      \"सच्चे विवेक व अभ्यास से जीवन में परम शांति प्राप्त होती है।\"\n    ],\n    \"context\": \"आध्यात्मिक बोध, इतिहास एवं स्वाध्याय चिंतन हेतु प्रमाणिक विवरण।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159218
+    },
+    "slot-41-discourse-engine": {
+      "slotNumber": 41,
+      "slotId": "slot-41-discourse-engine",
+      "rawJson": "[\n  {\n    \"title\": \"५-चरणीय पावन प्रवचन इंजन — पावन प्रविष्टि\",\n    \"lines\": [\n      \"सतगुरु कबीर साहेब ने सत्यनाम के सारशब्द द्वारा जीव का मार्गदर्शन किया।\",\n      \"सच्चे विवेक व अभ्यास से जीवन में परम शांति प्राप्त होती है।\"\n    ],\n    \"context\": \"आध्यात्मिक बोध, इतिहास एवं स्वाध्याय चिंतन हेतु प्रमाणिक विवरण।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 5\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159218
+    },
+    "slot-42-prashnottari": {
+      "slotNumber": 42,
+      "slotId": "slot-42-prashnottari",
+      "rawJson": "[\n  {\n    \"title\": \"पंथिक प्रश्नोत्तरी (चौका-आरती विधि) — पावन प्रविष्टि\",\n    \"lines\": [\n      \"सतगुरु कबीर साहेब ने सत्यनाम के सारशब्द द्वारा जीव का मार्गदर्शन किया।\",\n      \"सच्चे विवेक व अभ्यास से जीवन में परम शांति प्राप्त होती है।\"\n    ],\n    \"context\": \"आध्यात्मिक बोध, इतिहास एवं स्वाध्याय चिंतन हेतु प्रमाणिक विवरण।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159218
+    },
+    "slot-43-jantri": {
+      "slotNumber": 43,
+      "slotId": "slot-43-jantri",
+      "rawJson": "[\n  {\n    \"title\": \"साहेब जंत्री (आध्यात्मिक कैलेंडर) — अद्यतन जानकारी\",\n    \"lines\": [\n      \"सत्यनाम महामंत्र के स्मरण से समस्त लोकों व तीर्थों का पुण्य प्राप्त होता है।\",\n      \"अतिरिक्त निर्देश एवं अद्यतन सूचना प्रविष्टि।\"\n    ],\n    \"context\": \"अतिरिक्त विवरण, मार्गदर्शिका एवं नीतियों हेतु प्रमाणिक सूचना।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159218
+    },
+    "slot-44-sacred-ashrams": {
+      "slotNumber": 44,
+      "slotId": "slot-44-sacred-ashrams",
+      "rawJson": "[\n  {\n    \"title\": \"सतगुरु पावन आश्रम व तीर्थ स्थान — अद्यतन जानकारी\",\n    \"lines\": [\n      \"सत्यनाम महामंत्र के स्मरण से समस्त लोकों व तीर्थों का पुण्य प्राप्त होता है।\",\n      \"अतिरिक्त निर्देश एवं अद्यतन सूचना प्रविष्टि।\"\n    ],\n    \"context\": \"अतिरिक्त विवरण, मार्गदर्शिका एवं नीतियों हेतु प्रमाणिक सूचना।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159218
+    },
+    "slot-45-universe-map": {
+      "slotNumber": 45,
+      "slotId": "slot-45-universe-map",
+      "rawJson": "[\n  {\n    \"title\": \"ब्रह्मांड दर्शन (सृष्टि व लोक रचना) — अद्यतन जानकारी\",\n    \"lines\": [\n      \"सत्यनाम महामंत्र के स्मरण से समस्त लोकों व तीर्थों का पुण्य प्राप्त होता है।\",\n      \"अतिरिक्त निर्देश एवं अद्यतन सूचना प्रविष्टि।\"\n    ],\n    \"context\": \"अतिरिक्त विवरण, मार्गदर्शिका एवं नीतियों हेतु प्रमाणिक सूचना।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159218
+    },
+    "slot-46-deep-search": {
+      "slotNumber": 46,
+      "slotId": "slot-46-deep-search",
+      "rawJson": "[\n  {\n    \"title\": \"गहन वाणी एवं शब्द खोज — अद्यतन जानकारी\",\n    \"lines\": [\n      \"सत्यनाम महामंत्र के स्मरण से समस्त लोकों व तीर्थों का पुण्य प्राप्त होता है।\",\n      \"अतिरिक्त निर्देश एवं अद्यतन सूचना प्रविष्टि।\"\n    ],\n    \"context\": \"अतिरिक्त विवरण, मार्गदर्शिका एवं नीतियों हेतु प्रमाणिक सूचना।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159219
+    },
+    "slot-47-diary": {
+      "slotNumber": 47,
+      "slotId": "slot-47-diary",
+      "rawJson": "[\n  {\n    \"title\": \"आत्म-चिंतन निजी डायरी — अद्यतन जानकारी\",\n    \"lines\": [\n      \"सत्यनाम महामंत्र के स्मरण से समस्त लोकों व तीर्थों का पुण्य प्राप्त होता है।\",\n      \"अतिरिक्त निर्देश एवं अद्यतन सूचना प्रविष्टि।\"\n    ],\n    \"context\": \"अतिरिक्त विवरण, मार्गदर्शिका एवं नीतियों हेतु प्रमाणिक सूचना।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159219
+    },
+    "slot-49-auto-correct": {
+      "slotNumber": 49,
+      "slotId": "slot-49-auto-correct",
+      "rawJson": "[\n  {\n    \"title\": \"पावन वाणी ऑटो-करेक्ट उपकरण — अद्यतन जानकारी\",\n    \"lines\": [\n      \"सत्यनाम महामंत्र के स्मरण से समस्त लोकों व तीर्थों का पुण्य प्राप्त होता है।\",\n      \"अतिरिक्त निर्देश एवं अद्यतन सूचना प्रविष्टि।\"\n    ],\n    \"context\": \"अतिरिक्त विवरण, मार्गदर्शिका एवं नीतियों हेतु प्रमाणिक सूचना।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159219
+    },
+    "slot-50-health-diagnostic": {
+      "slotNumber": 50,
+      "slotId": "slot-50-health-diagnostic",
+      "rawJson": "[\n  {\n    \"title\": \"ऐप सेहत व ऑफ़लाइन निदान — अद्यतन जानकारी\",\n    \"lines\": [\n      \"सत्यनाम महामंत्र के स्मरण से समस्त लोकों व तीर्थों का पुण्य प्राप्त होता है।\",\n      \"अतिरिक्त निर्देश एवं अद्यतन सूचना प्रविष्टि।\"\n    ],\n    \"context\": \"अतिरिक्त विवरण, मार्गदर्शिका एवं नीतियों हेतु प्रमाणिक सूचना।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159219
+    },
+    "slot-51-user-guide": {
+      "slotNumber": 51,
+      "slotId": "slot-51-user-guide",
+      "rawJson": "[\n  {\n    \"title\": \"उपयोगकर्ता मार्गदर्शिका — अद्यतन जानकारी\",\n    \"lines\": [\n      \"सत्यनाम महामंत्र के स्मरण से समस्त लोकों व तीर्थों का पुण्य प्राप्त होता है।\",\n      \"अतिरिक्त निर्देश एवं अद्यतन सूचना प्रविष्टि।\"\n    ],\n    \"context\": \"अतिरिक्त विवरण, मार्गदर्शिका एवं नीतियों हेतु प्रमाणिक सूचना।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159219
+    },
+    "slot-52-about-us": {
+      "slotNumber": 52,
+      "slotId": "slot-52-about-us",
+      "rawJson": "[\n  {\n    \"title\": \"हमारे बारे में — अद्यतन जानकारी\",\n    \"lines\": [\n      \"सत्यनाम महामंत्र के स्मरण से समस्त लोकों व तीर्थों का पुण्य प्राप्त होता है।\",\n      \"अतिरिक्त निर्देश एवं अद्यतन सूचना प्रविष्टि।\"\n    ],\n    \"context\": \"अतिरिक्त विवरण, मार्गदर्शिका एवं नीतियों हेतु प्रमाणिक सूचना।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159219
+    },
+    "slot-53-disclaimer": {
+      "slotNumber": 53,
+      "slotId": "slot-53-disclaimer",
+      "rawJson": "[\n  {\n    \"title\": \"अस्वीकरण — अद्यतन जानकारी\",\n    \"lines\": [\n      \"सत्यनाम महामंत्र के स्मरण से समस्त लोकों व तीर्थों का पुण्य प्राप्त होता है।\",\n      \"अतिरिक्त निर्देश एवं अद्यतन सूचना प्रविष्टि।\"\n    ],\n    \"context\": \"अतिरिक्त विवरण, मार्गदर्शिका एवं नीतियों हेतु प्रमाणिक सूचना।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159219
+    },
+    "slot-54-privacy-policy": {
+      "slotNumber": 54,
+      "slotId": "slot-54-privacy-policy",
+      "rawJson": "[\n  {\n    \"title\": \"गोपनीयता नीति — अद्यतन जानकारी\",\n    \"lines\": [\n      \"सत्यनाम महामंत्र के स्मरण से समस्त लोकों व तीर्थों का पुण्य प्राप्त होता है।\",\n      \"अतिरिक्त निर्देश एवं अद्यतन सूचना प्रविष्टि।\"\n    ],\n    \"context\": \"अतिरिक्त विवरण, मार्गदर्शिका एवं नीतियों हेतु प्रमाणिक सूचना।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159219
+    },
+    "slot-55-vani-card-maker": {
+      "slotNumber": 55,
+      "slotId": "slot-55-vani-card-maker",
+      "rawJson": "[\n  {\n    \"title\": \"सतगुरु कबीर वाणी कार्ड मेकर — अद्यतन जानकारी\",\n    \"lines\": [\n      \"सत्यनाम महामंत्र के स्मरण से समस्त लोकों व तीर्थों का पुण्य प्राप्त होता है।\",\n      \"अतिरिक्त निर्देश एवं अद्यतन सूचना प्रविष्टि।\"\n    ],\n    \"context\": \"अतिरिक्त विवरण, मार्गदर्शिका एवं नीतियों हेतु प्रमाणिक सूचना।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159219
+    },
+    "slot-56-satvik-sankalp": {
+      "slotNumber": 56,
+      "slotId": "slot-56-satvik-sankalp",
+      "rawJson": "[\n  {\n    \"title\": \"नशामुक्ति एवं सात्विक संकल्प ट्रैकर — विशेष साधना सूत्र\",\n    \"lines\": [\n      \"श्वास-श्वास में सत्यनाम का अविरल सुमिरन करें।\",\n      \"मन को शांत कर सतगुरु कबीर साहेब के चरणों में ध्यान लगाएं।\"\n    ],\n    \"context\": \"दैनिक साधना, सिमरन एवं आत्मिक स्थिरता हेतु पावन निर्देश।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159219
+    },
+    "slot-57-kabir-gyan-quiz": {
+      "slotNumber": 57,
+      "slotId": "slot-57-kabir-gyan-quiz",
+      "rawJson": "[\n  {\n    \"title\": \"सतगुरु कबीर ज्ञान प्रश्नोत्तरी (प्रमाण-पत्र) — पावन प्रविष्टि\",\n    \"lines\": [\n      \"सतगुरु कबीर साहेब ने सत्यनाम के सारशब्द द्वारा जीव का मार्गदर्शन किया।\",\n      \"सच्चे विवेक व अभ्यास से जीवन में परम शांति प्राप्त होती है।\"\n    ],\n    \"context\": \"आध्यात्मिक बोध, इतिहास एवं स्वाध्याय चिंतन हेतु प्रमाणिक विवरण।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159219
+    },
+    "slot-59-satyanaam-panacea": {
+      "slotNumber": 59,
+      "slotId": "slot-59-satyanaam-panacea",
+      "rawJson": "[\n  {\n    \"title\": \"सत्यनाम महा-औषधि — पावन प्रविष्टि\",\n    \"lines\": [\n      \"सतगुरु कबीर साहेब ने सत्यनाम के सारशब्द द्वारा जीव का मार्गदर्शन किया।\",\n      \"सच्चे विवेक व अभ्यास से जीवन में परम शांति प्राप्त होती है।\"\n    ],\n    \"context\": \"आध्यात्मिक बोध, इतिहास एवं स्वाध्याय चिंतन हेतु प्रमाणिक विवरण।\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 1,
+      "updatedAt": 1797375159219
+    },
+    "slot-60-teerth-darshan": {
+      "slotNumber": 60,
+      "slotId": "slot-60-teerth-darshan",
+      "rawJson": "[\n  {\n    \"id\": \"satguru-ji-01\",\n    \"chapterNumber\": 1,\n    \"shabadNumber\": 1,\n    \"mediaType\": \"image\",\n    \"tags\": [\n      \"darshan\",\n      \"wallpaper\",\n      \"teerth\"\n    ],\n    \"title\": {\n      \"hi\": \"सतगुरु कबीर साहेब पावन दर्शन १\",\n      \"pb\": \"ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੧\",\n      \"en\": \"Satguru Kabir Saheb Sacred Darshan 1\"\n    },\n    \"subtitle\": {\n      \"hi\": \"सत्यनाम अविनाशी सतगुरु कबीर साहेब पावन छवि\",\n      \"pb\": \"ਸਤਯਨਾਮ ਅਵਿਨਾਸ਼ੀ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਛਵੀ\",\n      \"en\": \"Sacred HD Wallpaper • Satguru Kabir Saheb\"\n    },\n    \"imageUrl\": \"/images/Charoyug_01.jpg\"\n  },\n  {\n    \"id\": \"satguru-ji-02\",\n    \"chapterNumber\": 2,\n    \"shabadNumber\": 2,\n    \"mediaType\": \"image\",\n    \"tags\": [\n      \"darshan\",\n      \"wallpaper\",\n      \"teerth\"\n    ],\n    \"title\": {\n      \"hi\": \"सतगुरु कबीर साहेब पावन दर्शन २\",\n      \"pb\": \"ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੨\",\n      \"en\": \"Satguru Kabir Saheb Sacred Darshan 2\"\n    },\n    \"subtitle\": {\n      \"hi\": \"दिव्य भक्ति एवं करुणा सागर पावन दर्शन\",\n      \"pb\": \"ਦਿਵਯ ਭਗਤੀ ਤੇ ਕਰੁਣਾ ਸਾਗਰ ਪਾਵਨ ਦਰਸ਼ਨ\",\n      \"en\": \"Divine Grace & Serene Devotion Wallpaper\"\n    },\n    \"imageUrl\": \"/images/Satguru_ji_02.jpg\"\n  },\n  {\n    \"id\": \"satguru-ji-03\",\n    \"chapterNumber\": 3,\n    \"shabadNumber\": 3,\n    \"mediaType\": \"image\",\n    \"tags\": [\n      \"darshan\",\n      \"wallpaper\",\n      \"teerth\"\n    ],\n    \"title\": {\n      \"hi\": \"सतगुरु कबीर साहेब पावन दर्शन ३\",\n      \"pb\": \"ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੩\",\n      \"en\": \"Satguru Kabir Saheb Sacred Darshan 3\"\n    },\n    \"subtitle\": {\n      \"hi\": \"परम पावन सतगुरु देव दिव्य स्वरूप झांकी\",\n      \"pb\": \"ਪਰਮ ਪਾਵਨ ਸਤਗੁਰੂ ਦੇਵ ਦਿਵਯ ਸਰੂਪ ਝਾਕੀ\",\n      \"en\": \"Pawan Swaroop & Sacred Serenity Wallpaper\"\n    },\n    \"imageUrl\": \"/images/Satguru_ji_03.jpg\"\n  },\n  {\n    \"id\": \"satguru-ji-04\",\n    \"chapterNumber\": 4,\n    \"shabadNumber\": 4,\n    \"mediaType\": \"image\",\n    \"tags\": [\n      \"darshan\",\n      \"wallpaper\",\n      \"teerth\"\n    ],\n    \"title\": {\n      \"hi\": \"सतगुरु कबीर साहेब पावन दर्शन ४\",\n      \"pb\": \"ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੪\",\n      \"en\": \"Satguru Kabir Saheb Sacred Darshan 4\"\n    },\n    \"subtitle\": {\n      \"hi\": \"अनंत ज्ञान प्रकाश व सत्यनाम ध्यान वॉलपेपर\",\n      \"pb\": \"ਅਨੰਤ ਗਿਆਨ ਪ੍ਰਕਾਸ਼ ਤੇ ਸਤਯਨਾਮ ਧਿਆਨ ਵਾਲਪੇਪਰ\",\n      \"en\": \"Eternal Wisdom & Satyanaam Meditation Wallpaper\"\n    },\n    \"imageUrl\": \"/images/Satguruji_04.jpg\"\n  },\n  {\n    \"id\": \"satguru-ji-05\",\n    \"chapterNumber\": 5,\n    \"shabadNumber\": 5,\n    \"mediaType\": \"image\",\n    \"tags\": [\n      \"darshan\",\n      \"wallpaper\",\n      \"teerth\"\n    ],\n    \"title\": {\n      \"hi\": \"सतगुरु कबीर साहेब पावन दर्शन ५\",\n      \"pb\": \"ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੫\",\n      \"en\": \"Satguru Kabir Saheb Sacred Darshan 5\"\n    },\n    \"subtitle\": {\n      \"hi\": \"साधना कक्ष व मोबाइल होम-स्क्रीन पावन झांकी\",\n      \"pb\": \"ਸਾਧਨਾ ਕਕਸ਼ ਤੇ ਮੋਬਾਈਲ ਹੋਮ-ਸਕ੍ਰੀਨ ਪਾਵਨ ਝਾਕੀ\",\n      \"en\": \"HD Sacred Shrine & Home Screen Wallpaper\"\n    },\n    \"imageUrl\": \"/images/Satguru_ji_05.jpg\"\n  }\n]",
+      "overrides": {},
+      "deletedIds": [],
+      "deletedKeys": [],
+      "itemCount": 5,
+      "updatedAt": 1797375159220
+    }
+  }
+}
