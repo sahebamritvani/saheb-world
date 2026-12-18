@@ -19,7 +19,7 @@ import { SHLOKA_DHYANAM_TEXT, Slot14FocusSection } from '../data/satyanaamDohas'
 import {
   BANDICHHOD_VANDANA_ID,
   getBandichhodVandanaPreviewStanzas,
-} from '../data/nitnem/bandichhodVandana';
+} from '../data/bandichhodVandana';
 import {
   getSlotRawJsonString,
   SAHEB_SLOT_UPDATED_EVENT,

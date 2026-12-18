@@ -373,7 +373,7 @@ export const ULATVASI_BATCH_201_TO_210: UlatvasiQuestion[] = [
     title: { hi: '208. चूहे ने लोहे की तराजू को निगला', pb: '208. ਚੂਹੇ ਨੇ ਲੋਹੇ ਦੀ ਤਰਾਜ਼ੂ ਲੰਘਾਈ', en: '208. Mouse Swallowed the Iron Scale' },
     verse: {
       hi: '"मूस ने लोहे की कँडी निगली, हस्ती खड़ा हैरान। कहै कबीर सुनो भाई संतो, यह अद्भुत सतगुरु ग्यान॥"',
-      pb: '"ਮੂਸ ਨੇ ਲੋਹੇ ਕੀ ਕੰਡੀ ਨਿਗਲੀ, ਹਸਤੀ ਖੜਾ ਹੈਰਾਨ। ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਅਦਭੁਤ ਸਤਿਗੁਰੂ ਗ੍ਯਾਨ॥"',
+      pb: '"ਮੂਸ ਨੇ ਲੋਹੇ ਕੀ ਕੰਡੀ ਨਿਗਲੀ, ਹਸਤੀ ਖੜਾ ਹੈਰਾਨ। ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਅਦਭੁਤ ਸਤਗੁਰੂ ਗ੍ਯਾਨ॥"',
       en: '"Mouse swallowed the iron scale/rod whole, elephant stood astonished. Says Kabir listen saints, this is wondrous wisdom of True Master."'
     },
     literalParadox: {

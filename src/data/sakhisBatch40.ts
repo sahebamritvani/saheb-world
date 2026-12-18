@@ -40,7 +40,7 @@ export const SAKHIS_BATCH_40: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे पाखंडी गुरुओं से बचाएं और सत्य मार्ग दिखाएं।',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਪਾਖੰਡੀ ਗੁਰੂਆਂ ਤੋਂ ਬਚਾਓ।',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਪਾਖੰਡੀ ਗੁਰੂਆਂ ਤੋਂ ਬਚਾਓ।',
       en: 'O Satguru! Guard me against false gurus and guide me on the true path.',
     },
     quiz: [
@@ -104,7 +104,7 @@ export const SAKHIS_BATCH_40: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे सच्चा शिष्य बनने का विवेक प्रदान करें।',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸੱਚਾ ਚੇਲਾ ਬਣਨ ਦੀ ਸ਼ਕਤੀ ਦਿਓ।',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸੱਚਾ ਚੇਲਾ ਬਣਨ ਦੀ ਸ਼ਕਤੀ ਦਿਓ।',
       en: 'O Satguru! Bless me to be a sincere and humble seeker.',
     },
     quiz: [
@@ -148,7 +148,7 @@ export const SAKHIS_BATCH_40: Sakhi[] = [
     transliteration: 'Kahta hoon kahi jaat hoon, deta hoon hela. Guru ki karni Guru jaane, chela ki chela.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब दृढतापूर्वक चेतावनी देते हुए कहते हैं कि मैं बार-बार पुकारकर कहता हूं और अपना ठोस निर्णय सुना रहा हूं कि गुरु अपनी करनी को भोगेंगे एवं शिष्य अपनी करनी को। कोई भी एक-दूसरे की करनी के फल प्राप्त करने का अधिकारी नहीं।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਚੇਤਾਵਨੀ ਦਿੰਦੇ ਹਨ ਕਿ ਗੁਰੂ ਆਪਣੀ ਕਰਨੀ ਦਾ ਫਲ ਭੋਗਣਗੇ ਅਤੇ ਚੇਲਾ ਆਪਣੀ ਕਰਨੀ ਦਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਚੇਤਾਵਨੀ ਦਿੰਦੇ ਹਨ ਕਿ ਗੁਰੂ ਆਪਣੀ ਕਰਨੀ ਦਾ ਫਲ ਭੋਗਣਗੇ ਅਤੇ ਚੇਲਾ ਆਪਣੀ ਕਰਨੀ ਦਾ।',
       en: 'Kabir warns firmly: Guru reaps the consequences of his own actions, and the disciple reaps his own. No one can inherit another’s karmic fate.',
     },
     wordMeanings: {
@@ -206,13 +206,13 @@ export const SAKHIS_BATCH_40: Sakhi[] = [
     },
     text: {
       hi: 'गुरु किया है देह का, सतगुरु चीन्हा नांहि।\nभवसागर के जाल में, फिर फिर गोता खांहि।।',
-      pb: 'ਗੁਰੂ ਕੀਆ ਹੈ ਦੇਹ ਕਾ, ਸਤਿਗੁਰੂ ਚੀਨ੍ਹਾ ਨਾਂਹਿ।\nਭਵਸਾਗਰ ਕੇ ਜਾਲ ਮੇਂ, ਫਿਰ ਫਿਰ ਗੋਤਾ ਖਾਂਹਿ।।',
+      pb: 'ਗੁਰੂ ਕੀਆ ਹੈ ਦੇਹ ਕਾ, ਸਤਗੁਰੂ ਚੀਨ੍ਹਾ ਨਾਂਹਿ।\nਭਵਸਾਗਰ ਕੇ ਜਾਲ ਮੇਂ, ਫਿਰ ਫਿਰ ਗੋਤਾ ਖਾਂਹਿ।।',
       en: 'Guru kiya hai deh ka, Satguru cheenha naanhi |\nBhavsagar ke jaal mein, phir phir gota khaanhi ||',
     },
     transliteration: 'Guru kiya hai deh ka, Satguru cheenha naanhi. Bhavsagar ke jaal mein, phir phir gota khaanhi.',
     bhavarth: {
       hi: 'जो किसी देह को गुरु समझते है या जिन्होंने केवल वर्ण-जाति, रंग-रूप, विद्या-वेश आदि देखकर ही गुरु बनाया है, तो उन्होंने सतगुरु को जाना-समझा ही नहीं। ऐसे लोग भव-सागर के जाल में फंसकर बार-बार डूबते-उतराते रहते हैं।',
-      pb: 'ਜਿਹੜੇ ਕੇਵਲ ਦੇਹ ਜਾਂ ਬਾਹਰੀ ਰੂਪ ਨੂੰ ਗੁਰੂ ਮੰਨਦੇ ਹਨ, ਉਹ ਸਤਿਗੁਰੂ ਦੇ ਤੱਤ ਗਿਆਨ ਨੂੰ ਨਹੀਂ ਪਛਾਣਦੇ ਅਤੇ ਸੰਸਾਰ ਵਿੱਚ ਭਟਕਦੇ ਰਹਿੰਦੇ ਹਨ।',
+      pb: 'ਜਿਹੜੇ ਕੇਵਲ ਦੇਹ ਜਾਂ ਬਾਹਰੀ ਰੂਪ ਨੂੰ ਗੁਰੂ ਮੰਨਦੇ ਹਨ, ਉਹ ਸਤਗੁਰੂ ਦੇ ਤੱਤ ਗਿਆਨ ਨੂੰ ਨਹੀਂ ਪਛਾਣਦੇ ਅਤੇ ਸੰਸਾਰ ਵਿੱਚ ਭਟਕਦੇ ਰਹਿੰਦੇ ਹਨ।',
       en: 'Those who take the physical body or outward appearance as the Guru fail to realize the Satguru within, sinking repeatedly in the ocean of Maya.',
     },
     wordMeanings: {
@@ -227,12 +227,12 @@ export const SAKHIS_BATCH_40: Sakhi[] = [
     },
     practicalApplication: {
       hi: 'शरीर-भाव से ऊपर उठकर सतगुरु के तत्वज्ञान व शब्द-विवेक को पहचानें।',
-      pb: 'ਸਤਿਗੁਰੂ ਦੇ ਗਿਆਨ ਨੂੰ ਪਛਾਣੋ।',
+      pb: 'ਸਤਗੁਰੂ ਦੇ ਗਿਆਨ ਨੂੰ ਪਛਾਣੋ।',
       en: 'Rise above physical attachments to honor the Satguru’s eternal Word.',
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे शरीर-अध्यास से मुक्त कर आत्म-दृष्टि प्रदान करें।',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਆਤਮ-ਦ੍ਰਿਸ਼ਟੀ ਬਖਸ਼ੋ।',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਆਤਮ-ਦ੍ਰਿਸ਼ਟੀ ਬਖਸ਼ੋ।',
       en: 'O Master! Free me from bodily delusions and bestow spiritual vision.',
     },
     quiz: [
@@ -296,7 +296,7 @@ export const SAKHIS_BATCH_40: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे मन के विकारों को धोकर मुझे ज्ञान के योग्य बनाएं।',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਮਨ ਦੇ ਵਿਕਾਰ ਦੂਰ ਕਰੋ।',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਮਨ ਦੇ ਵਿਕਾਰ ਦੂਰ ਕਰੋ।',
       en: 'O Master! Wash away my mental impurities and make me receptive.',
     },
     quiz: [

@@ -978,7 +978,7 @@ export const SAKHI_SANGRAH_ANG_2_VERSES: GranthVerse[] = [
         { word: 'मनहिं दिया', meaning: 'ਮਨ ਸਮਰਪਣ ਕਰਨਾ' },
         { word: 'निज सब', meaning: 'ਸਰਵਸ੍ਵ' },
         { word: 'मन के संग शरीर', meaning: 'ਤਨ-ਮਨ ਸਮਰਪਣ' },
-        { word: 'कथि कहहिं', meaning: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ' }
+        { word: 'कथि कहहिं', meaning: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ' }
       ],
       en: [
         { word: 'Manahi Diya', meaning: 'Surrendering the mind' },

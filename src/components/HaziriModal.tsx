@@ -143,7 +143,7 @@ export const HaziriModal: React.FC<HaziriModalProps> = ({
             <p className="text-[11px] sm:text-xs text-amber-200/80 font-serif leading-snug">
               {effectiveTodayMarked
                 ? (language === 'pb'
-                  ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਤੁਹਾਡਾ ਨਿੱਤ ਨਿਯਮ ਸਵੀਕਾਰ ਹੋਇਆ।'
+                  ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਤੁਹਾਡਾ ਨਿੱਤ ਨਿਯਮ ਸਵੀਕਾਰ ਹੋਇਆ।'
                   : language === 'en'
                   ? 'Your daily spiritual contemplation has been recorded in the presence of Satguru Kabir Saheb.'
                   : 'सतगुरु कबीर साहेब के पावन चरणों में आपका नित्य स्वाध्याय व सिमरन नियम स्वीकार हुआ।')
@@ -188,7 +188,7 @@ export const HaziriModal: React.FC<HaziriModalProps> = ({
           <div className="p-2.5 rounded-2xl bg-gradient-to-r from-amber-900/40 via-amber-800/30 to-amber-900/40 border border-amber-400/30 text-amber-100 font-serif italic text-[11px] sm:text-xs leading-snug">
             "नित प्रति नेम धर्म जो राखै। सोई साधू अमृत रस चाखै॥"
             <div className="text-[10px] text-amber-300 font-normal not-italic mt-0.5">
-              — {language === 'pb' ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਗਰ' : language === 'en' ? 'Satguru Kabir Sagar' : 'सतगुरु कबीर सागर'}
+              — {language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਗਰ' : language === 'en' ? 'Satguru Kabir Sagar' : 'सतगुरु कबीर सागर'}
             </div>
           </div>
 

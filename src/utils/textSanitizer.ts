@@ -128,7 +128,7 @@ export function formatCoupletString(rawText: string, lang?: 'hi' | 'pb' | 'en'):
 }
 
 /**
- * Ensures "सतगुरु कबीर साहेब" / "ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ" / "Satguru Kabir Saheb" across all bhavarths
+ * Ensures "सतगुरु कबीर साहेब" / "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ" / "Satguru Kabir Saheb" across all bhavarths
  */
 export function ensureSatguruKabirSaheb(text: string): string {
   if (!text) return '';
@@ -147,7 +147,7 @@ export function ensureSatguruKabirSaheb(text: string): string {
     .replace(/(सतगुरु\s+){2,}/g, 'सतगुरु ')
     .replace(/(सतगुरु कबीर साहेब|कबीर साहेब|सतगुरु साहेब)\s*(?:कहते हैं|कथन करते हैं)/g, '$1 फरमाते हैं');
 
-  // Punjabi: Ensure "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ" / "ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ" & "ਫ਼ਰਮਾਉਂਦੇ ਹਨ"
+  // Punjabi: Ensure "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ" & "ਫ਼ਰਮਾਉਂਦੇ ਹਨ"
   res = res
     .replace(/ਸਦਗੁਰੂ\s+ਕਬੀਰ\s+ਸਾਹੇਬ/g, 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ')
     .replace(/ਸਦਗੁਰੂ/g, 'ਸਤਗੁਰੂ')
@@ -638,7 +638,7 @@ export function translateHindiMeaningToPunjabi(hiMeaning: string): string {
     [/पावन/g, 'ਪਵਿੱਤਰ'],
     [/परमात्मा/g, 'ਪਰਮਾਤਮਾ'],
     [/ईश्वर/g, 'ਪ੍ਰਭੂ'],
-    [/सतगुरु/g, 'ਸਤਿਗੁਰੂ'],
+    [/सतगुरु/g, 'ਸਤਗੁਰੂ'],
     [/भक्ति/g, 'ਭਗਤੀ'],
     [/साधना/g, 'ਸਾਧਨਾ'],
     [/सत्संग/g, 'ਸਤਿਸੰਗ'],
@@ -1093,7 +1093,7 @@ export function enrichBhavarthWithNihAkshar(text: string, lang: 'hi' | 'pb' | 'e
   let enriched = ensureSatguruKabirSaheb(text || '');
   if (!enriched.trim()) {
     if (lang === 'pb') {
-      return 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਇਸ ਪਾਵਨ ਬਾਣੀ ਰਾਹੀਂ ਫਰਮਾਉਂਦੇ ਹਨ ਕਿ ਨਿਹਿ-ਅਕਸ਼ਰ (ਅਵਿਨਾਸ਼ੀ) ਸਤਯਨਾਮ ਦੇ ਅਜਪਾ ਸਿਮਰਨ ਅਤੇ ਸੁਰਤ-ਸ਼ਬਦ ਅਭਿਆਸ ਨਾਲ ਹੀ ਜੀਵ ਕਾਲ-ਮਾਇਆ ਦੇ ਬੰਧਨਾਂ ਤੋਂ ਮੁਕਤ ਹੋ ਕੇ ਸਤਲੋਕ ਨੂੰ ਪ੍ਰਾਪਤ ਹੁੰਦਾ ਹੈ।';
+      return 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਇਸ ਪਾਵਨ ਬਾਣੀ ਰਾਹੀਂ ਫਰਮਾਉਂਦੇ ਹਨ ਕਿ ਨਿਹਿ-ਅਕਸ਼ਰ (ਅਵਿਨਾਸ਼ੀ) ਸਤਯਨਾਮ ਦੇ ਅਜਪਾ ਸਿਮਰਨ ਅਤੇ ਸੁਰਤ-ਸ਼ਬਦ ਅਭਿਆਸ ਨਾਲ ਹੀ ਜੀਵ ਕਾਲ-ਮਾਇਆ ਦੇ ਬੰਧਨਾਂ ਤੋਂ ਮੁਕਤ ਹੋ ਕੇ ਸਤਲੋਕ ਨੂੰ ਪ੍ਰਾਪਤ ਹੁੰਦਾ ਹੈ।';
     } else if (lang === 'en') {
       return 'Through this sacred verse, Satguru Kabir Saheb emphasizes that by meditating upon the Nih-Akshar (Supreme Eternal) Satyanaam through Surat-Shabad Yoga, the soul transcends time and illusion to attain Satlok.';
     } else {

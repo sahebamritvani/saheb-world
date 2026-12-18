@@ -124,12 +124,12 @@ const SACRED_GLOSSARY_OVERRIDE: Record<string, Record<Language, { word: string; 
     en: { word: 'Surati-Nirati', meaning: 'Surati (spiritual consciousness) & Nirati (perfect absorption into the Eternal Sound). The highest state of Satyanaam meditation.' }
   },
   'ਅਨਹਦ': {
-    pb: { word: 'ਅਨਹਦ ਨਾਦ', meaning: 'ਅਨਾਹਤ ਨਾਦ, ਜੋ ਬਿਨਾਂ ਕਿਸੇ ਚੋਟ ਜਾਂ ਭੌਤਿਕ ਸਾਧਨ ਦੇ ਅੰਦਰੂਨੀ ਆਕਾਸ਼ ਵਿੱਚ ਸਦਾ ਗੂੰਜਦਾ ਰਹਿੰਦਾ ਹੈ। ਇਹ ਪਰਮ ਸਤਿਗੁਰੂ ਦਾ ਅੰਮ੍ਰਿਤ ਨਾਦ ਹੈ।' },
+    pb: { word: 'ਅਨਹਦ ਨਾਦ', meaning: 'ਅਨਾਹਤ ਨਾਦ, ਜੋ ਬਿਨਾਂ ਕਿਸੇ ਚੋਟ ਜਾਂ ਭੌਤਿਕ ਸਾਧਨ ਦੇ ਅੰਦਰੂਨੀ ਆਕਾਸ਼ ਵਿੱਚ ਸਦਾ ਗੂੰਜਦਾ ਰਹਿੰਦਾ ਹੈ। ਇਹ ਪਰਮ ਸਤਗੁਰੂ ਦਾ ਅੰਮ੍ਰਿਤ ਨਾਦ ਹੈ।' },
     hi: { word: 'अनहद नाद', meaning: 'अनाहत नाद, जो बिना किसी आघात या भौतिक साधन के भीतर स्वतः गुंजायमान रहता है। यह सतगुरु का पावन अमृत नाद है।' },
     en: { word: 'Anhad Naad', meaning: 'Anhad (Unstruck Melody) — the eternal spiritual vibration echoing within the soul, free from physical friction.' }
   },
   'अनहद': {
-    pb: { word: 'ਅਨਹਦ ਨਾਦ', meaning: 'ਅਨਾਹਤ ਨਾਦ, ਜੋ ਬਿਨਾਂ ਕਿਸੇ ਚੋਟ ਜਾਂ ਭੌਤਿਕ ਸਾਧਨ ਦੇ ਅੰਦਰੂਨੀ ਆਕาਸ਼ ਵਿੱਚ ਸਦਾ ਗੂੰਜਦਾ ਰਹਿੰਦਾ ਹੈ। ਇਹ ਪਰਮ ਸਤਿਗੁਰੂ ਦਾ ਅੰਮ੍ਰਿਤ ਨਾਦ ਹੈ।' },
+    pb: { word: 'ਅਨਹਦ ਨਾਦ', meaning: 'ਅਨਾਹਤ ਨਾਦ, ਜੋ ਬਿਨਾਂ ਕਿਸੇ ਚੋਟ ਜਾਂ ਭੌਤਿਕ ਸਾਧਨ ਦੇ ਅੰਦਰੂਨੀ ਆਕਾਸ਼ ਵਿੱਚ ਸਦਾ ਗੂੰਜਦਾ ਰਹਿੰਦਾ ਹੈ। ਇਹ ਪਰਮ ਸਤਗੁਰੂ ਦਾ ਅੰਮ੍ਰਿਤ ਨਾਦ ਹੈ।' },
     hi: { word: 'अनहद नाद', meaning: 'अनाहत नाद, जो बिना किसी आघात या भौतिक साधन के भीतर स्वतः गुंजायमान रहता है। यह सतगुरु का पावन अमृत नाद है।' },
     en: { word: 'Anhad Naad', meaning: 'Anhad (Unstruck Melody) — the eternal spiritual vibration echoing within the soul, free from physical friction.' }
   },
@@ -1637,7 +1637,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
     onOpenBlessing(
       language === 'pb' ? 'ਰੋਜ਼ਾਨਾ ਪਾਠ ਟੀਚਾ ਪੂਰਨ!' : language === 'hi' ? 'दैनिक पाठ लक्ष्य पूर्ण!' : 'Daily Reading Goal Completed!',
       language === 'pb' 
-        ? `ਆਪ ਜੀ ਨੇ ਅੱਜ ਦਾ ${dailyGoal} ਮਿੰਟ ਦਾ ਸਵੈ-ਅਧਿਐਨ ਲਕਸ਼ ਸਫ਼ਲਤਾਪੂਰਵਕ ਪੂਰਾ ਕਰ ਲਿਆ ਹੈ। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਕਿਰਪਾ ਆਪ ਜੀ ਉੱਤੇ ਸਦਾ ਬਣੀ ਰਹੇ!`
+        ? `ਆਪ ਜੀ ਨੇ ਅੱਜ ਦਾ ${dailyGoal} ਮਿੰਟ ਦਾ ਸਵੈ-ਅਧਿਐਨ ਲਕਸ਼ ਸਫ਼ਲਤਾਪੂਰਵਕ ਪੂਰਾ ਕਰ ਲਿਆ ਹੈ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਕਿਰਪਾ ਆਪ ਜੀ ਉੱਤੇ ਸਦਾ ਬਣੀ ਰਹੇ!`
         : language === 'hi'
         ? `आपने आज का ${dailyGoal} मिनट का स्वाध्याय लक्ष्य सफलतापूर्वक पूर्ण कर लिया है। सतगुरु कबीर साहेब की पावन छत्रछाया आप पर सदा बनी रहे!`
         : `You have successfully completed your daily ${dailyGoal}-minute Swadhyay goal. May Satguru Kabir Saheb's grace guide you always!`
@@ -4253,7 +4253,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                       } catch {}
                       setShowCertificateModal(true);
                       onOpenBlessing(
-                        language === 'pb' ? 'ਸਤਿਗੁਰੂ ਅਸੀਸ ਤੇ ਸਮਰਪਣ' : language === 'en' ? 'Satguru Blessing & Dedication' : 'सतगुरु आशीर्वाद एवं समर्पण',
+                        language === 'pb' ? 'ਸਤਗੁਰੂ ਅਸੀਸ ਤੇ ਸਮਰਪਣ' : language === 'en' ? 'Satguru Blessing & Dedication' : 'सतगुरु आशीर्वाद एवं समर्पण',
                         elevenStepData.step11_blessingCertificate.guruVachan
                       );
                     }}
@@ -4274,7 +4274,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                         });
                       } catch {}
                       onOpenBlessing(
-                        language === 'pb' ? 'ਸਤਿਗੁਰੂ ਅਸੀਸ ਤੇ ਸਮਰਪਣ' : language === 'en' ? 'Satguru Blessing & Dedication' : 'सतगुरु आशीर्वाद एवं समर्पण',
+                        language === 'pb' ? 'ਸਤਗੁਰੂ ਅਸੀਸ ਤੇ ਸਮਰਪਣ' : language === 'en' ? 'Satguru Blessing & Dedication' : 'सतगुरु आशीर्वाद एवं समर्पण',
                         elevenStepData.step11_blessingCertificate.samarpanSankalp
                       );
                     }}

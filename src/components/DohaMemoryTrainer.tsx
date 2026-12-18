@@ -54,7 +54,7 @@ export const DohaMemoryTrainer: React.FC<DohaMemoryTrainerProps> = ({
         },
         missingLine: {
           hi: 'बिन सतगुरु के ज्ञान तें, यम लेइहै खोलि खोलि मोल ॥',
-          pb: 'ਬਿਨ ਸਤਿਗੁਰੂ ਕੇ ਗਿਆਨ ਤੇਂ, ਯਮ ਲੇਇਹੈ ਖੋਲਿ ਖੋਲਿ ਮੋਲ ॥',
+          pb: 'ਬਿਨ ਸਤਗੁਰੂ ਕੇ ਗਿਆਨ ਤੇਂ, ਯਮ ਲੇਇਹੈ ਖੋਲਿ ਖੋਲਿ ਮੋਲ ॥',
           en: 'Without Satguru true knowledge, Yam takes soul apart piece by piece.'
         },
         options: [
@@ -62,7 +62,7 @@ export const DohaMemoryTrainer: React.FC<DohaMemoryTrainerProps> = ({
             id: 1,
             text: {
               hi: 'बिन सतगुरु के ज्ञान तें, यम लेइहै खोलि खोलि मोल ॥',
-              pb: 'ਬਿਨ ਸਤਿਗੁਰੂ ਕੇ ਗਿਆਨ ਤੇਂ, ਯਮ ਲੇਇਹੈ ਖੋਲਿ ਖੋਲਿ ਮੋਲ ॥',
+              pb: 'ਬਿਨ ਸਤਗੁਰੂ ਕੇ ਗਿਆਨ ਤੇਂ, ਯਮ ਲੇਇਹੈ ਖੋਲਿ ਖੋਲਿ ਮੋਲ ॥',
               en: 'Without Satguru true knowledge, Yam takes soul apart piece by piece.'
             }
           },
@@ -86,7 +86,7 @@ export const DohaMemoryTrainer: React.FC<DohaMemoryTrainerProps> = ({
         correctOptionId: 1,
         spiritualContext: {
           hi: 'सतगुरु कबीर साहेब चेतावनी देते हैं कि बाहरी महल-अटारी और दिखावा चाहे कितना भी सुंदर हो, बिना सतगुरु के नाम-ज्ञान के जीव को भवसागर में काल की मार सहनी पड़ती है।',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਚੇਤਾਵਨੀ ਦਿੰਦੇ ਹਨ ਕਿ ਬਾਹਰੀ ਮਹਿਲ ਭਾਵੇਂ ਕਿੰਨੇ ਵੀ ਸੁੰਦਰ ਹੋਣ, ਸਤਿਗੁਰੂ ਬਿਨਾਂ ਮੁਕਤੀ ਸੰਭਵ ਨਹੀਂ।',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਚੇਤਾਵਨੀ ਦਿੰਦੇ ਹਨ ਕਿ ਬਾਹਰੀ ਮਹਿਲ ਭਾਵੇਂ ਕਿੰਨੇ ਵੀ ਸੁੰਦਰ ਹੋਣ, ਸਤਗੁਰੂ ਬਿਨਾਂ ਮੁਕਤੀ ਸੰਭਵ ਨਹੀਂ।',
           en: 'Satguru Kabir cautions that exterior worldly splendor is futile without the inner awakening of Satguru’s true Nam.'
         }
       },
@@ -116,7 +116,7 @@ export const DohaMemoryTrainer: React.FC<DohaMemoryTrainerProps> = ({
             id: 2,
             text: {
               hi: 'प्रथम वंदों सतगुरु चरना, जेहि प्रसादे भवजल तरना।',
-              pb: 'ਪ੍ਰਥਮ ਵੰਦੋਂ ਸਤਿਗੁਰੂ ਚਰਨਾ, ਜੇਹਿ ਪ੍ਰਸਾਦੇ ਭਵਜਲ ਤਰਨਾ।',
+              pb: 'ਪ੍ਰਥਮ ਵੰਦੋਂ ਸਤਗੁਰੂ ਚਰਨਾ, ਜੇਹਿ ਪ੍ਰਸਾਦੇ ਭਵਜਲ ਤਰਨਾ।',
               en: 'First I bow at Satguru lotus feet.'
             }
           },
@@ -132,7 +132,7 @@ export const DohaMemoryTrainer: React.FC<DohaMemoryTrainerProps> = ({
         correctOptionId: 1,
         spiritualContext: {
           hi: 'संसार रूपी दीपक पर मोह-माया के कारण जीव पतंगे की तरह जल मरते हैं। केवल सतगुरु के पावन ज्ञान से ही कोई विरला साधक बच पाता है।',
-          pb: 'ਸੰਸਾਰੀ ਮੋਹ-ਮਾਇਆ ਵਿੱਚ ਫਸ ਕੇ ਜੀਵ ਨਸ਼ਟ ਹੋ ਜਾਂਦੇ ਹਨ। ਕੇਵਲ ਸਤਿਗੁਰੂ ਦੇ ਗਿਆਨ ਨਾਲ ਹੀ ਬਚਾਅ ਸੰਭਵ ਹੈ।',
+          pb: 'ਸੰਸਾਰੀ ਮੋਹ-ਮਾਇਆ ਵਿੱਚ ਫਸ ਕੇ ਜੀਵ ਨਸ਼ਟ ਹੋ ਜਾਂਦੇ ਹਨ। ਕੇਵਲ ਸਤਗੁਰੂ ਦੇ ਗਿਆਨ ਨਾਲ ਹੀ ਬਚਾਅ ਸੰਭਵ ਹੈ।',
           en: 'Entangled in worldly attachments, souls burn in illusion. Only through Satguru’s wisdom is deliverance attained.'
         }
       },
@@ -444,7 +444,7 @@ export const DohaMemoryTrainer: React.FC<DohaMemoryTrainerProps> = ({
               </h3>
               <p className="text-xs sm:text-sm font-serif opacity-80">
                 {language === 'pb'
-                  ? `ਤੁਸੀਂ ${trainerVerses.length} ਵਿੱਚੋਂ ${score} ਦੋਹੇ ਆਪਣੀ ਯਾਦਦਾਸ਼ਤ ਨਾਲ ਪੂਰੇ ਕੀਤੇ। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਾਣੀ ਤੁਹਾਡੇ ਹਿਰਦੇ ਵਿੱਚ ਸਦਾ ਅਮਰ ਰਹੇ।`
+                  ? `ਤੁਸੀਂ ${trainerVerses.length} ਵਿੱਚੋਂ ${score} ਦੋਹੇ ਆਪਣੀ ਯਾਦਦਾਸ਼ਤ ਨਾਲ ਪੂਰੇ ਕੀਤੇ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਾਣੀ ਤੁਹਾਡੇ ਹਿਰਦੇ ਵਿੱਚ ਸਦਾ ਅਮਰ ਰਹੇ।`
                   : language === 'en'
                   ? `You recalled ${score} out of ${trainerVerses.length} sacred couplets from memory. May Satguru Kabir Saheb's eternal Vani shine within your heart.`
                   : `आपने ${trainerVerses.length} में से ${score} दोहे अपनी स्मृति से पूर्ण किए। सतगुरु कबीर साहेब की वाणी आपके हृदय में सदा अमर रहे।`}

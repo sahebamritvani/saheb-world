@@ -52,7 +52,7 @@ export const SAKHIS_NINDA_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरुदेव! मुझे निंदा व प्रशंसा से ऊपर उठकर निष्कपट व शांत मन से रहने की शक्ति प्रदान करें। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਨਿੰਦਾ-ਉਸਤਤ ਤੋਂ ਉੱਪਰ ਉੱਠ ਕੇ ਸ਼ਾਂਤ ਰਹਿਣ ਦੀ ਸ਼ਕਤੀ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਨਿੰਦਾ-ਉਸਤਤ ਤੋਂ ਉੱਪਰ ਉੱਠ ਕੇ ਸ਼ਾਂਤ ਰਹਿਣ ਦੀ ਸ਼ਕਤੀ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Divine Master! Grant me the strength to rise above both praise and blame, keeping my heart forever peaceful.'
     },
     quiz: []
@@ -217,7 +217,7 @@ export const SAKHIS_NINDA_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु साहेब! मुझे वह अनमोल दृष्टि प्रदान करें कि मेरी जिह्वा से कभी किसी की निंदा न हो। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੀ ਜ਼ੁਬਾਨ ਨੂੰ ਨਿੰਦਾ ਦੇ ਪਾਪ ਤੋਂ ਬਚਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੇਰੀ ਜ਼ੁਬਾਨ ਨੂੰ ਨਿੰਦਾ ਦੇ ਪਾਪ ਤੋਂ ਬਚਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Bless my tongue with purity so that it never utters a single word of slander.'
     },
     quiz: []
@@ -382,7 +382,7 @@ export const SAKHIS_NINDA_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरुदेव! मुझे संतों के प्रति अगाध श्रद्धा व आदर भाव प्रदान करें। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸਾਧੂਆਂ ਪ੍ਰਤੀ ਸ਼ਰਧਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸਾਧੂਆਂ ਪ੍ਰਤੀ ਸ਼ਰਧਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Divine Guide! Anchor my heart in profound respect and love for those who walk the path of Truth.'
     },
     quiz: []
@@ -541,7 +541,7 @@ export const SAKHIS_NINDA_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरुदेव! मुझे इस लंबी साधना यात्रा में गिरने से बचाइए और सदा दीन व सावधान रखिए। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸਾਧਨਾ ਦੇ ਮਾਰਗ ਤੇ ਸੰਭਾਲ ਕੇ ਰੱਖੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸਾਧਨਾ ਦੇ ਮਾਰਗ ਤੇ ਸੰਭਾਲ ਕੇ ਰੱਖੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Steady my feet on this long climb, and protect me from the delusion of self-righteousness.'
     },
     quiz: []
@@ -564,7 +564,7 @@ export const SAKHIS_NINDA_KO_ANG: Sakhi[] = [
     transliteration: 'Nindak mera jani maro, jeevo aadi jugaadi. Kabir satguru paaiye, nindak ke parasaadi.',
     bhavarth: {
       hi: 'हे मेरे निंदक! तुम मत मरो, बल्कि युग-युग तक जीयो। हे मनुष्यों! तुम निंदक व्यवहार से होने वाली कृपा से ही यथार्थ सतगुरु को पा सकते हो।',
-      pb: 'ਹੇ ਮੇਰੇ ਨਿੰਦਕ! ਤੂੰ ਕਦੇ ਨਾ ਮਰ, ਸਗੋਂ ਜੁੱਗਾਂ-ਜੁੱਗਾਂ ਤੱਕ ਜਿਊਂਦਾ ਰਹਿ। ਤੇਰੀ ਨਿੰਦਾ ਕਾਰਨ ਹੀ ਮੇਰਾ ਹੰਕਾਰ ਟੁੱਟਦਾ ਹੈ ਅਤੇ ਮੈਨੂੰ ਸਤਿਗੁਰੂ ਮਿਲਦੇ ਹਨ।',
+      pb: 'ਹੇ ਮੇਰੇ ਨਿੰਦਕ! ਤੂੰ ਕਦੇ ਨਾ ਮਰ, ਸਗੋਂ ਜੁੱਗਾਂ-ਜੁੱਗਾਂ ਤੱਕ ਜਿਊਂਦਾ ਰਹਿ। ਤੇਰੀ ਨਿੰਦਾ ਕਾਰਨ ਹੀ ਮੇਰਾ ਹੰਕਾਰ ਟੁੱਟਦਾ ਹੈ ਅਤੇ ਮੈਨੂੰ ਸਤਗੁਰੂ ਮਿਲਦੇ ਹਨ।',
       en: 'May my slanderer never die; let them live from age to age! For it is through the ego-shattering grace of their criticism that one is driven to find the True Master.',
     },
     wordMeanings: {
@@ -619,7 +619,7 @@ export const SAKHIS_NINDA_KO_ANG: Sakhi[] = [
     transliteration: 'Kabir nindak mari gaya, ab kya kahiye jaay. Aisa koi na mila, beeda ley uthaay.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि जो मेरा निंदक था, वह मर गया, क्या कहा जाए? ऐसा कोई नहीं मिलता कि वह फिर से मेरी निंदा करने का बीड़ा उठा ले।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਮੇਰੀ ਨਿੰਦਾ ਕਰਨ ਵਾਲਾ ਚਲਾ ਗਿਆ ਹੈ, ਹੁਣ ਉਸਦੀ ਥਾਂ ਕੋਈ ਅਜਿਹਾ ਨਹੀਂ ਮਿਲ ਰਿਹਾ ਜੋ ਮੇਰੀ ਨਿੰਦਾ ਕਰਨ ਦਾ ਬੀੜਾ ਚੁੱਕੇ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਮੇਰੀ ਨਿੰਦਾ ਕਰਨ ਵਾਲਾ ਚਲਾ ਗਿਆ ਹੈ, ਹੁਣ ਉਸਦੀ ਥਾਂ ਕੋਈ ਅਜਿਹਾ ਨਹੀਂ ਮਿਲ ਰਿਹਾ ਜੋ ਮੇਰੀ ਨਿੰਦਾ ਕਰਨ ਦਾ ਬੀੜਾ ਚੁੱਕੇ।',
       en: 'Satguru Kabir Saheb proclaims: My slanderer has passed away, and what is there to say now? I find no one else willing to take up the heavy task of guarding and criticizing my conduct.',
     },
     wordMeanings: {
@@ -859,7 +859,7 @@ export const SAKHIS_NINDA_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरुदेव! मुझे वह समदृष्टि दें जिससे मैं संपूर्ण सृष्टि में केवल आपका ही पावन स्वरूप देखूँ। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸਭ ਵਿੱਚ ਰੱਬ ਵੇਖਣ ਵਾਲੀ ਨਜ਼ਰ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸਭ ਵਿੱਚ ਰੱਬ ਵੇਖਣ ਵਾਲੀ ਨਜ਼ਰ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O True Master! Bless me with the vision of oneness, seeing Your divine presence in all.'
     },
     quiz: []
@@ -989,7 +989,7 @@ export const SAKHIS_NINDA_KO_ANG: Sakhi[] = [
     transliteration: 'Nindak niyare raakhiye, aangan kutee chhavaay. Bin paanee saabun bina, niramal kare subhaay.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि निंदक को अपने आंगन में मकान बनवाकर सदैव पास में रखे, क्योंकि वह बिना साबुन-पानी के ही आपका स्वभाव निर्मल करता रहेगा।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਨਿੰਦਕ ਨੂੰ ਹਮੇਸ਼ਾ ਆਪਣੇ ਨੇੜੇ ਰੱਖੋ, ਕਿਉਂਕਿ ਉਹ ਬਿਨਾਂ ਪਾਣੀ ਤੇ ਸਾਬਣ ਦੇ ਹੀ ਤੁਹਾਡੇ ਸੁਭਾਅ ਨੂੰ ਸਾਫ਼ ਕਰਦਾ ਰਹਿੰਦਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਨਿੰਦਕ ਨੂੰ ਹਮੇਸ਼ਾ ਆਪਣੇ ਨੇੜੇ ਰੱਖੋ, ਕਿਉਂਕਿ ਉਹ ਬਿਨਾਂ ਪਾਣੀ ਤੇ ਸਾਬਣ ਦੇ ਹੀ ਤੁਹਾਡੇ ਸੁਭਾਅ ਨੂੰ ਸਾਫ਼ ਕਰਦਾ ਰਹਿੰਦਾ ਹੈ।',
       en: 'Keep your critic close to you, even building a cottage for them in your courtyard! For they wash away your inner blemishes and purify your character without water or soap.',
     },
     wordMeanings: {
@@ -1021,7 +1021,7 @@ export const SAKHIS_NINDA_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरुदेव! मुझे इतनी नम्रता व सहनशीलता प्रदान करें कि मैं सदा निंदक को अपना शुभचिंतक मान सकूँ। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸਹਿਣਸ਼ੀਲਤਾ ਦੀ ਦਾਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸਹਿਣਸ਼ੀਲਤਾ ਦੀ ਦਾਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Grant me the profound patience to welcome my critics as guardians of my spiritual growth.'
     },
     quiz: []

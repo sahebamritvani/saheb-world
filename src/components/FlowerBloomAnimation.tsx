@@ -42,13 +42,13 @@ export const FlowerBloomAnimation: React.FC<FlowerBloomAnimationProps> = ({
   if (!isOpen) return null;
 
   const defaultTitle = language === 'pb' 
-    ? 'ਸਤਿਗੁਰੂ ਪਾਵਨ ਅਸੀਸ' 
+    ? 'ਸਤਗੁਰੂ ਪਾਵਨ ਅਸੀਸ' 
     : language === 'en' 
     ? 'Satguru Divine Blessing' 
     : 'सतगुरु कबीर साहेब पावन आशीष';
 
   const defaultMessage = language === 'pb'
-    ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਕਿਰਪਾ ਨਾਲ ਆਪ ਜੀ ਦੀ ਸਾਧਨਾ ਸਫਲ ਹੋਵੇ। ਸਤਯਨਾਮ।'
+    ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਕਿਰਪਾ ਨਾਲ ਆਪ ਜੀ ਦੀ ਸਾਧਨਾ ਸਫਲ ਹੋਵੇ। ਸਤਯਨਾਮ।'
     : language === 'en'
     ? 'May your devotion blossom by the grace of Satguru Kabir Saheb. Satyanaam.'
     : 'सतगुरु कबीर साहेब की असीम कृपा से आपकी साधना व स्वाध्याय सदा फलदायी रहे। सत्यनाम।';

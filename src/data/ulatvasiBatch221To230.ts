@@ -165,7 +165,7 @@ export const ULATVASI_BATCH_221_TO_230: UlatvasiQuestion[] = [
     title: { hi: '224. मछली चढ़ी आकाश पर', pb: '224. ਮੱਛੀ ਆਕਾਸ਼ ਚੜ੍ਹ ਗਈ', en: '224. Fish Soaring into the Sky' },
     verse: {
       hi: '"जल की मछली अकासे चढ़ी, गगन मंडल महँ बास। कहै कबीर सुनो भाई संतो, यह सतगुरु का पास॥"',
-      pb: '"ਜਲ ਕੀ ਮੱਛਲੀ ਅਕਾਸੇ ਚੜ੍ਹੀ, ਗਗਨ ਮੰਡਲ ਮਹੰ ਬਾਸ। ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਯਹ ਸਤਿਗੁਰੂ ਕਾ ਪਾਸ॥"',
+      pb: '"ਜਲ ਕੀ ਮੱਛਲੀ ਅਕਾਸੇ ਚੜ੍ਹੀ, ਗਗਨ ਮੰਡਲ ਮਹੰ ਬਾਸ। ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਯਹ ਸਤਗੁਰੂ ਕਾ ਪਾਸ॥"',
       en: '"The water fish climbed into the sky, taking abode in the celestial realm. Says Kabir, listen O saints, this is the proximity of the True Guru."'
     },
     literalParadox: {
@@ -425,7 +425,7 @@ export const ULATVASI_BATCH_221_TO_230: UlatvasiQuestion[] = [
     title: { hi: '229. सूखी झाड़ी में फल-फूल', pb: '229. ਸੁੱਕੀ ਝਾੜੀ ਵਿੱਚ ਫੁੱਲ-ਫਲ', en: '229. Dry Bush Blooming Out of Season' },
     verse: {
       hi: '"सूखी झाड़ी फूलिए, बिनु ऋतु फले रसाल। कहै कबीर सोई समझे, जो सतगुरु का बाल॥"',
-      pb: '"ਸੂਖੀ ਝਾੜੀ ਫੂਲਿਏ, ਬਿਨੁ ਰਿਤੁ ਫਲੇ ਰਸਾਲ। ਕਹੈ ਕਬੀਰ ਸੋਈ ਸਮਝੇ, ਜੋ ਸਤਿਗੁਰੂ ਕਾ ਬਾਲ॥"',
+      pb: '"ਸੂਖੀ ਝਾੜੀ ਫੂਲਿਏ, ਬਿਨੁ ਰਿਤੁ ਫਲੇ ਰਸਾਲ। ਕਹੈ ਕਬੀਰ ਸੋਈ ਸਮਝੇ, ਜੋ ਸਤਗੁਰੂ ਕਾ ਬਾਲ॥"',
       en: '"A dry thorn bush blossomed, bearing sweet juicy fruit out of season. Says Kabir, he alone comprehends who is a child of the True Guru."'
     },
     literalParadox: {

@@ -51,7 +51,7 @@ export const SAKHIS_DAYA_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरुदेव! मुझे लोभी स्वभाव से दूर रखकर उदारता और जीव-मात्र की सेवा करने का सामर्थ्य दें। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਕੰਜੂਸੀ ਤੇ ਸਵਾਰਥ ਤੋਂ ਦੂਰ ਕਰਕੇ ਦੂਜਿਆਂ ਦੀ ਸੇਵਾ ਕਰਨ ਦਾ ਬਲ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਕੰਜੂਸੀ ਤੇ ਸਵਾਰਥ ਤੋਂ ਦੂਰ ਕਰਕੇ ਦੂਜਿਆਂ ਦੀ ਸੇਵਾ ਕਰਨ ਦਾ ਬਲ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Keep me away from greed and selfishness, and bless me with the strength to serve all beings. Saheb Bandagi Saheb!',
     },
     quiz: []
@@ -74,7 +74,7 @@ export const SAKHIS_DAYA_KO_ANG: Sakhi[] = [
     transliteration: 'Kabeer soee peer hai, jo jaane par peer. Jo par peer na jaanai, so kaaphir bepeer.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि वही पीर महान है, जो दूसरों की पीड़ा को अपनी पीड़ा के समान समझता हो, परंतु जो दूसरों की पीड़ा को अपने अनुभव से नहीं जानता, वह बेपीर यानी काफिर है, अर्थात दयाहीन और निष्ठुर है।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਉਹੀ ਅਸਲ ਵਿੱਚ ਪੀਰ (ਸੱਚਾ ਮਾਰਗਦਰਸ਼ਕ) ਹੈ, ਜੋ ਦੂਜਿਆਂ ਦੇ ਦੁੱਖ-ਦਰਦ ਨੂੰ ਆਪਣਾ ਸਮਝਦਾ ਹੈ। ਪਰ ਜੋ ਦੂਜਿਆਂ ਦੇ ਦੁੱਖ ਨੂੰ ਨਹੀਂ ਜਾਣਦਾ, ਉਹ ਬੇਪੀਰ ਅਤੇ ਦਇਆ-ਹੀਣ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਉਹੀ ਅਸਲ ਵਿੱਚ ਪੀਰ (ਸੱਚਾ ਮਾਰਗਦਰਸ਼ਕ) ਹੈ, ਜੋ ਦੂਜਿਆਂ ਦੇ ਦੁੱਖ-ਦਰਦ ਨੂੰ ਆਪਣਾ ਸਮਝਦਾ ਹੈ। ਪਰ ਜੋ ਦੂਜਿਆਂ ਦੇ ਦੁੱਖ ਨੂੰ ਨਹੀਂ ਜਾਣਦਾ, ਉਹ ਬੇਪੀਰ ਅਤੇ ਦਇਆ-ਹੀਣ ਹੈ।',
       en: 'Satguru Kabir Saheb proclaims that only he is a true saint or spiritual guide who understands and feels the pain of others as his own. He who cannot feel another’s suffering is compassionless and spiritually blind.',
     },
     wordMeanings: {
@@ -245,7 +245,7 @@ export const SAKHIS_DAYA_KO_ANG: Sakhi[] = [
       pb: [
         { word: 'ਬੇਹਦ (Behad)', meaning: 'ਬਹੁਤ ਜ਼ਿਆਦਾ / ਹੱਦ ਤੋਂ ਬਾਹਰ' },
         { word: 'ਨਰਕਹਿ (Narakahi)', meaning: 'ਨਰਕ ਰੂਪੀ ਦੁੱਖਾਂ ਵਿੱਚ' },
-        { word: 'ਸਾਖੀ ਸ਼ਬਦ (Saakhee Shabd)', meaning: 'ਗੁਰੂ ਸਾਹਿਬ ਦੇ ਬਚਨ ਤੇ ਸ਼ਬਦ' }
+        { word: 'ਸਾਖੀ ਸ਼ਬਦ (Saakhee Shabd)', meaning: 'ਗੁਰੂ ਸਾਹੇਬ ਦੇ ਬਚਨ ਤੇ ਸ਼ਬਦ' }
       ],
       en: [
         { word: 'Behad', meaning: 'Limitless / Boundless' },
@@ -320,7 +320,7 @@ export const SAKHIS_DAYA_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरुदेव! मुझे केवल बाहरी आचरण का दंभ न देकर, अपने पावन शब्दों का गहरा विचार और प्रेम बख्शें। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਬਾਹਰੀ ਅਡੰਬਰਾਂ ਤੋਂ ਬਚਾ ਕੇ ਆਪਣੇ ਨਾਮ ਦਾ ਡੂੰਘਾ ਵਿਚਾਰ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਬਾਹਰੀ ਅਡੰਬਰਾਂ ਤੋਂ ਬਚਾ ਕੇ ਆਪਣੇ ਨਾਮ ਦਾ ਡੂੰਘਾ ਵਿਚਾਰ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Bless me with deep reflection of your words and love, rather than the pride of outward righteousness. Saheb Bandagi Saheb!',
     },
     quiz: []
@@ -398,7 +398,7 @@ export const SAKHIS_DAYA_KO_ANG: Sakhi[] = [
     transliteration: 'Bhaavai jao baadaree, bhaavai jaavahu gaya. Kahain kabeer suno bhai saadho, sab te badee daya.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि हे साधु-सज्जनो! चाहे तीर्थस्थान बद्रीनाथ के आश्रम जाओ, चाहे गया के धाम अथवा जहां भी अच्छा लगे, वहां जाओ, इस संसार में सबसे बड़ा सुख प्रदान करने वाला केवल दया-भाव ही है। दयाहीन व्यक्ति किसी भी तीर्थस्थान पर जाए, पुण्य की प्राप्ति नहीं कर पाएगा।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਹੇ ਸੰਤ ਜਨੋ! ਚਾਹੇ ਬਦਰੀਨਾਥ ਚਲੇ ਜਾਓ, ਚਾਹੇ ਗਯਾ ਜੀ ਜਾਂ ਕਿਸੇ ਹੋਰ ਤੀਰਥ \'ਤੇ, ਪਰ ਸਭ ਤੋਂ ਵੱਡਾ ਧਰਮ ਦਇਆ ਹੀ ਹੈ। ਦਇਆ ਤੋਂ ਬਿਨਾਂ ਕੋਈ ਵੀ ਪੁੰਨ ਹਾਸਲ ਨਹੀਂ ਹੁੰਦਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਹੇ ਸੰਤ ਜਨੋ! ਚਾਹੇ ਬਦਰੀਨਾਥ ਚਲੇ ਜਾਓ, ਚਾਹੇ ਗਯਾ ਜੀ ਜਾਂ ਕਿਸੇ ਹੋਰ ਤੀਰਥ \'ਤੇ, ਪਰ ਸਭ ਤੋਂ ਵੱਡਾ ਧਰਮ ਦਇਆ ਹੀ ਹੈ। ਦਇਆ ਤੋਂ ਬਿਨਾਂ ਕੋਈ ਵੀ ਪੁੰਨ ਹਾਸਲ ਨਹੀਂ ਹੁੰਦਾ।',
       en: 'Satguru Kabir Saheb proclaims, O seekers! Whether you go on a pilgrimage to Badrinath or visit Gaya, remember that compassion is supreme. Without a kind heart, visiting holy shrines yields no spiritual merit.',
     },
     wordMeanings: {
@@ -537,7 +537,7 @@ export const SAKHIS_DAYA_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरुदेव! मेरी भक्ति को दया और विनम्रता के जल से सींचें, जिससे मेरे ध्यान में शुद्ध ज्ञान का प्रकाश जागृत हो सके। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੀ ਭਗਤੀ ਵਿੱਚ ਦਇਆ ਦਾ ਸੰਚਾਰ ਕਰੋ ਤਾਂ ਜੋ ਮੈਨੂੰ ਆਤਮ-ਗਿਆਨ ਮਿਲ ਸਕੇ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੇਰੀ ਭਗਤੀ ਵਿੱਚ ਦਇਆ ਦਾ ਸੰਚਾਰ ਕਰੋ ਤਾਂ ਜੋ ਮੈਨੂੰ ਆਤਮ-ਗਿਆਨ ਮਿਲ ਸਕੇ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Nourish my devotion with compassion and humility, so that focused meditation may awaken the light of pure wisdom within. Saheb Bandagi Saheb!',
     },
     quiz: []

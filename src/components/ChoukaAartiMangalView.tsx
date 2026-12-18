@@ -14,7 +14,7 @@ import { Language } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
 import { AUTHENTIC_AARTI_DEFAULTS, AartiSection } from './AartiSanctuary';
 import { CHOUKA_SECTIONS } from './ChoukaAartiVidhiModal';
-import { POONAM_KAHRA_VERSES, POONAM_MANGAL_VERSES } from '../data/nitnem/poonamKahraMangalVerses';
+import { getNitnemSectionById } from '../data/nitnemData';
 import { ambientReaderAudio, speechReciter } from '../services/audioDhun';
 import { sacredHaptics } from '../services/haptics';
 import {
@@ -56,7 +56,7 @@ const ARDAS_TEXT: Record<Language, { title: string; subtitle: string; stanzas: s
     subtitle: 'ਸਤਯਨਾਮ ਸਿਮਰਨ ਤੇ ਚੌਕਾ-ਆਰਤੀ ਉਪਰੰਤ ਸਰਬੱਤ ਦੇ ਭਲੇ ਲਈ ਨਿਮਰ ਅਰਦਾਸ',
     stanzas: [
       '🌹 ।। ਸਤਯਨਾਮ ।। 🌹',
-      'ਹੇ ਬੰਦੀਛੋੜ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਹੇ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਜੀ! ਹੇ ਵੰਸ਼ ਬਿਆਲੀਸ ਦੇ ਸਮੂਹ ਪਾਵਨ ਆਚਾਰਯ!',
+      'ਹੇ ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਹੇ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਜੀ! ਹੇ ਵੰਸ਼ ਬਿਆਲੀਸ ਦੇ ਸਮੂਹ ਪਾਵਨ ਆਚਾਰਯ!',
       'ਸਾਡੀਆਂ ਭੁੱਲਾਂ-ਚੁੱਕਾਂ ਬਖਸ਼ ਕੇ ਸਾਨੂੰ ਆਪਣੇ ਪਾਵਨ ਚਰਨਾਂ ਦੀ ਅਟੱਲ ਭਗਤੀ ਅਤੇ ਸਤਯਨਾਮ ਦਾ ਦ੍ਰਿੜ੍ਹ ਆਸਰਾ ਪ੍ਰਦਾਨ ਕਰੋ।',
       'ਸੰਸਾਰ ਦੇ ਸਾਰੇ ਜੀਵਾਂ ਵਿੱਚ ਦਇਆ, ਸੱਚ, ਅਹਿੰਸਾ, ਸ਼ੀਲ, ਖਿਮਾ ਤੇ ਸੰਤੋਖ ਦਾ ਵਾਸ ਹੋਵੇ ਅਤੇ ਸਭ ਨਸ਼ਿਆਂ ਤੋਂ ਮੁਕਤ ਹੋ ਕੇ ਸਾਤਵਿਕ ਜੀਵਨ ਜਿਊਣ।',
       'ਚੌਕਾ-ਆਰਤੀ ਅਤੇ ਮੰਗਲ ਪਾਠ ਦੀ ਇਹ ਪਾਵਨ ਸਾਧਨਾ ਸਰਬੱਤ ਦੇ ਕਲਿਆਣ ਤੇ ਅਮਰਲੋਕ ਮਾਰਗ ਦੀ ਪ੍ਰੇਰਕ ਬਣੇ।',
@@ -120,7 +120,9 @@ export const ChoukaAartiMangalView: React.FC<ChoukaAartiMangalViewProps> = ({ la
   const slot22Overrides = useMemo(() => getSlotBuiltinOverrides(22), [syncVersion]);
 
   const mangalVerses = useMemo(() => {
-    return [...POONAM_MANGAL_VERSES, ...POONAM_KAHRA_VERSES]
+    const mangalSecVerses = getNitnemSectionById('poono-4')?.verses || [];
+    const kahraSecVerses = getNitnemSectionById('poono-3')?.verses || [];
+    return [...mangalSecVerses, ...kahraSecVerses]
       .filter((v) => !slot22DeletedSet.has(String(v.id)))
       .map((v) => {
         const ov = slot22Overrides[String(v.id)];
@@ -196,7 +198,7 @@ export const ChoukaAartiMangalView: React.FC<ChoukaAartiMangalViewProps> = ({ la
       language,
       source:
         language === 'pb'
-          ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਪਾਵਨ ਚੌਕਾ ਆਰਤੀ ਤੇ ਮੰਗਲ ਪਾਠ'
+          ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਪਾਵਨ ਚੌਕਾ ਆਰਤੀ ਤੇ ਮੰਗਲ ਪਾਠ'
           : language === 'en'
           ? 'Satguru Kabir Pawan Chouka Aarti & Mangal Path'
           : 'सतगुरु कबीर पावन चौका आरती एवं मंगल पाठ',
@@ -246,7 +248,7 @@ export const ChoukaAartiMangalView: React.FC<ChoukaAartiMangalViewProps> = ({ la
         </p>
         <h2 style={{ color: theme.sacredMaroon }} className="text-xl sm:text-3xl font-black font-serif">
           {language === 'pb'
-            ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਪਾਵਨ ਚੌਕਾ ਆਰਤੀ ਤੇ ਮੰਗਲ ਪਾਠ'
+            ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਪਾਵਨ ਚੌਕਾ ਆਰਤੀ ਤੇ ਮੰਗਲ ਪਾਠ'
             : language === 'en'
             ? 'Satguru Kabir Pawan Chouka Aarti & Mangal Path'
             : 'सतगुरु कबीर पावन चौका आरती एवं मंगल पाठ'}

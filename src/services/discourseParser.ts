@@ -58,10 +58,10 @@ export interface Discourse5StepData {
 
 // Sant Bhasha Vocabulary Dictionary
 const SANT_BHASHA_DICT: Record<string, { hi: string; pb: string; en: string }> = {
-  'कबीर': { hi: 'सतगुरु कबीर साहेब (परम चेतना)', pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ', en: 'Satguru Kabir Saheb (Supreme Consciousness)' },
+  'कबीर': { hi: 'सतगुरु कबीर साहेब (परम चेतना)', pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ', en: 'Satguru Kabir Saheb (Supreme Consciousness)' },
   'साहेब': { hi: 'परमेश्वर, सर्वोपरि स्वामी', pb: 'ਪਰਮੇਸ਼ਵਰ, ਮਾਲਕ', en: 'The Supreme Master' },
   'साहिब': { hi: 'परमेश्वर, सर्वोपरि स्वामी', pb: 'ਪਰਮੇਸ਼ਵਰ, ਮਾਲਕ', en: 'The Supreme Master' },
-  'सत्यनाम': { hi: 'सतगुरु का अमर एवं अनादि निज नाम', pb: 'ਸਤਿਗੁਰੂ ਦਾ ਅਮਰ ਨਿਜ ਨਾਮ', en: 'The Eternal Uncreated True Name' },
+  'सत्यनाम': { hi: 'सतगुरु का अमर एवं अनादि निज नाम', pb: 'ਸਤਗੁਰੂ ਦਾ ਅਮਰ ਨਿਜ ਨਾਮ', en: 'The Eternal Uncreated True Name' },
   'सतनाम': { hi: 'अविनाशी सत्यनाम शबद', pb: 'ਅਵਿਨਾਸ਼ੀ ਸਤਯਨਾਮ', en: 'The Imperishable True Vibration' },
   'सबद': { hi: 'अनाहत शबद ब्रह्म, गुरु उपदेश', pb: 'ਅਨਾਹਤ ਸ਼ਬਦ, ਗੁਰੂ ਉਪਦੇਸ਼', en: 'Unstruck Divine Sound Vibration' },
   'शब्द': { hi: 'अंतरिक्ष में गूंजता परम शबद', pb: 'ਅੰਦਰੂਨੀ ਸ਼ਬਦ ਧੁਨ', en: 'Inner Sacred Sound' },
@@ -75,13 +75,13 @@ const SANT_BHASHA_DICT: Record<string, { hi: string; pb: string; en: string }> =
   'घट': { hi: 'मानव शरीर, अंतःकरण', pb: 'ਮਾਨਵ ਸਰੀਰ, ਅੰਦਰੂਨ', en: 'The Inner Vessel / Body Temple' },
   'कवल': { hi: 'हृदय कमल, अंतः चक्र', pb: 'ਹਿਰਦਾ ਕਮਲ', en: 'The Lotus Center of Consciousness' },
   'कमल': { hi: 'चेतना का पावन केंद्र', pb: 'ਚੇਤਨਾ ਦਾ ਕੇਂਦਰ', en: 'Lotus Center' },
-  'गुरु': { hi: 'अज्ञान तिमिर का नाश करने वाले सतगुरु', pb: 'ਸਤਿਗੁਰੂ, ਗਿਆਨ ਦਾ ਦਾਤਾ', en: 'Satguru, Dispeller of Darkness' },
+  'गुरु': { hi: 'अज्ञान तिमिर का नाश करने वाले सतगुरु', pb: 'ਸਤਗੁਰੂ, ਗਿਆਨ ਦਾ ਦਾਤਾ', en: 'Satguru, Dispeller of Darkness' },
   'ज्ञान': { hi: 'आत्म-बोध, सत्य का प्रकाश', pb: 'ਆਤਮ-ਗਿਆਨ', en: 'Self-Realization & Truth' },
   'काल': { hi: 'समय, मृत्यु एवं भ्रम का जाल', pb: 'ਸਮਾਂ ਤੇ ਮੌਤ ਦਾ ਜਾਲ', en: 'Time, Illusion & Mortality' },
   'माया': { hi: 'त्रिगुणात्मक संसार का आकर्षण', pb: 'ਸੰਸਾਰੀ ਭਰਮ', en: 'Cosmic Illusion' },
   'बिसार्या': { hi: 'भूल गया, विस्मृत किया', pb: 'ਭੁੱਲ ਗਿਆ', en: 'Forgotten' },
   'अमर': { hi: 'मृत्यु से परे अविनाशी पद', pb: 'ਮੌਤ ਤੋਂ ਪਰੇ', en: 'Immortal Eternal Realm' },
-  'सतलोक': { hi: 'सतगुरु साहेब का पावन निज धाम', pb: 'ਸਤਿਗੁਰੂ ਦਾ ਨਿਜ ਧਾਮ', en: 'The Imperishable Supreme Abode' },
+  'सतलोक': { hi: 'सतगुरु साहेब का पावन निज धाम', pb: 'ਸਤਗੁਰੂ ਦਾ ਨਿਜ ਧਾਮ', en: 'The Imperishable Supreme Abode' },
   'पारस': { hi: 'लोहे को स्वर्ण बनाने वाला सतगुरु रूपी मणिरत्न', pb: 'ਪਾਰਸ ਮਣੀ', en: 'Philosopher’s Stone (Satguru Grace)' },
   'सोहं': { hi: 'वह परमात्मा ही मैं हूँ का बोध', pb: 'ਸੋਹੰ ਭਾਵ', en: 'I Am That Supreme Reality' },
   'अलख': { hi: 'जो चर्म चक्षुओं से न दिखे, अगम्य', pb: 'ਅਲਖ, ਅਦ੍ਰਿਸ਼ਟ', en: 'Unseen Supreme Light' },
@@ -197,7 +197,7 @@ export function parseSakhiInto5StepDiscourse(
       step5: '५. दैनिक चिंतन (Dainik Chintan)',
     },
     pb: {
-      engineTitle: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਤਯਨਾਮ ਪਥ-ਪ੍ਰਦਰਸ਼ਕ',
+      engineTitle: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਤਯਨਾਮ ਪਥ-ਪ੍ਰਦਰਸ਼ਕ',
       step1: '੧. ਵਿਸ਼ਾ ਸੰਦਰਭ (Context)',
       step2: '੨. ਮੂਲ ਬਾਣੀ (Original Text)',
       step3: '੩. ਸ਼ਬਦਾਰਥ (Vocabulary)',
@@ -226,13 +226,13 @@ export function parseSakhiInto5StepDiscourse(
     title: titles.step1,
     relevanceText:
       lang === 'pb'
-        ? `ਇਹ ਪਾਵਨ ਸਾਖੀ '${categoryName}' ਅਧੀਨ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦੀ ਅਮ੍ਰਿਤ ਬਾਣੀ ਦਾ ਅੰਗ ਹੈ। ਇਹ ਜੀਵ ਨੂੰ ਮਾਇਆ ਦੇ ਜਾਲ ਤੋਂ ਮੁਕਤ ਕਰਕੇ ਅਨਾਹਤ ਸਤਯਨਾਮ ਧੁਨ ਨਾਲ ਜੋੜਦੀ ਹੈ।`
+        ? `ਇਹ ਪਾਵਨ ਸਾਖੀ '${categoryName}' ਅਧੀਨ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦੀ ਅਮ੍ਰਿਤ ਬਾਣੀ ਦਾ ਅੰਗ ਹੈ। ਇਹ ਜੀਵ ਨੂੰ ਮਾਇਆ ਦੇ ਜਾਲ ਤੋਂ ਮੁਕਤ ਕਰਕੇ ਅਨਾਹਤ ਸਤਯਨਾਮ ਧੁਨ ਨਾਲ ਜੋੜਦੀ ਹੈ।`
         : lang === 'en'
         ? `This sacred verse under '${categoryName}' serves as an eternal divine beacon on the path of Satyanaam, elevating the soul above material illusions into pure uncreated sound.`
         : `यह पावन दोहा '${categoryName}' के अंतर्गत सतगुरु कबीर साहेब की अमृतवाणी का सार है। यह साधक को संसार के भ्रम से निकालकर अनहद सत्यनाम की शाश्वत ध्वनि से जोड़ने का पावन आधार प्रस्तुत करता है।`,
     spiritualSignificance:
       lang === 'pb'
-        ? 'ਸਤਿਗੁਰੂ ਸਾਹੇਬ ਜੀ ਦੀ ਬਾਣੀ ਆਤਮ-ਗਿਆਨ ਦੀ ਜੋਤ ਜਗਾ ਕੇ ਸੁਰਤ ਨੂੰ ਦਸ਼ਮ ਦੁਆਰ ਵਿੱਚ ਸਥਿਰ ਕਰਦੀ ਹੈ।'
+        ? 'ਸਤਗੁਰੂ ਸਾਹੇਬ ਜੀ ਦੀ ਬਾਣੀ ਆਤਮ-ਗਿਆਨ ਦੀ ਜੋਤ ਜਗਾ ਕੇ ਸੁਰਤ ਨੂੰ ਦਸ਼ਮ ਦੁਆਰ ਵਿੱਚ ਸਥਿਰ ਕਰਦੀ ਹੈ।'
         : lang === 'en'
         ? 'The Satguru’s word awakens inner spiritual illumination, anchoring the soul’s awareness in the Tenth Door.'
         : 'सतगुरु साहेब की वाणी अंतःकरण की मलीनता को धोकर सुरति को दसम द्वार की अनाहत शबद ध्वनि में लीन करती है।',
@@ -272,7 +272,7 @@ export function parseSakhiInto5StepDiscourse(
           : '🔔 अनहद शबद स्पंदन: मन के संकल्प-विकल्पों को शांत कर घट के भीतर निरंतर गूंज रही अनहद नाद ध्वनि का श्रवण करें।',
       shabadVibration:
         lang === 'pb'
-          ? '🕊️ ਨਿਰਗੁਣ ਸ਼ਬਦ: ਚੇਤਨਾ ਨੂੰ ਸਤਿਗੁਰੂ ਦੇ ਅਮਰ ਸ਼ਬਦ ਵਿੱਚ ਅਭੇਦ ਕਰੋ।'
+          ? '🕊️ ਨਿਰਗੁਣ ਸ਼ਬਦ: ਚੇਤਨਾ ਨੂੰ ਸਤਗੁਰੂ ਦੇ ਅਮਰ ਸ਼ਬਦ ਵਿੱਚ ਅਭੇਦ ਕਰੋ।'
           : lang === 'en'
           ? '🕊️ Uncreated Vibration: Allow your individual consciousness to dissolve into the imperishable Shabad.'
           : '🕊️ अकर्ता भाव स्थिति: अहंकार का विसर्जन कर स्वयं को केवल दृष्टा भाव में स्थित रखें और चेतना को अमर शबद में लीन करें।',

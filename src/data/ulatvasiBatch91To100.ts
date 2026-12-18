@@ -23,7 +23,7 @@ export const ULATVASI_BATCH_91_TO_100: UlatvasiQuestion[] = [
       en: 'Washerman = Satguru; Water/Soap = Satyanaam remembrance cleansing mental vices.'
     },
     symbols: [
-      { symbol: 'घाट बिना धोबी (Washerman without Ghat)', meaning: { hi: 'बाहरी कर्मकांडों से मुक्त सतगुरु', pb: 'ਕਰਮਕਾਂਡਾਂ ਤੋਂ ਮੁਕਤ ਸਤਿਗੁਰੂ', en: 'Satguru free from external rituals' } },
+      { symbol: 'घाट बिना धोबी (Washerman without Ghat)', meaning: { hi: 'बाहरी कर्मकांडों से मुक्त सतगुरु', pb: 'ਕਰਮਕਾਂਡਾਂ ਤੋਂ ਮੁਕਤ ਸਤਗੁਰੂ', en: 'Satguru free from external rituals' } },
       { symbol: 'मैल नसावे (Cleansing Dirt)', meaning: { hi: 'नाम-सिमरन व गुरु-ज्ञान द्वारा मन के विकारों का नाश', pb: 'ਨਾਮ ਨਾਲ ਮਨ ਦੇ ਪਾਪ ਧੋਣਾ', en: 'Purifying mental vices through Naam remembrance' } }
     ],
     question: {
@@ -41,7 +41,7 @@ export const ULATVASI_BATCH_91_TO_100: UlatvasiQuestion[] = [
       headline: { hi: 'सतगुरु द्वारा नाम-सिमरन से मन की शुद्धि', pb: 'ਨਾਮ ਨਾਲ ਮਨ ਦੀ ਪਰਮ ਸ਼ੁੱਧੀ', en: 'Inner Purification through Satguru\'s Naam' },
       deepMeaning: {
         hi: 'यहाँ धोबी सतगुरु हैं। वे किसी बाहरी नदी या साबुन का उपयोग नहीं करते, बल्कि अपने ज्ञान-उपदेश व सत्यनाम सिमरन से साधक के अंतःकरण पर जन्म-जन्मांतर से जमे विकारों को धोकर निर्मल कर देते हैं।',
-        pb: 'ਸਤਿਗੁਰੂ ਨਾਮ ਸਿਮਰਨ ਨਾਲ ਜਨਮਾਂ-ਜਨਮਾਂ ਦੇ ਪਾਪ ਮਿਟਾ ਦਿੰਦੇ ਹਨ।',
+        pb: 'ਸਤਗੁਰੂ ਨਾਮ ਸਿਮਰਨ ਨਾਲ ਜਨਮਾਂ-ਜਨਮਾਂ ਦੇ ਪਾਪ ਮਿਟਾ ਦਿੰਦੇ ਹਨ।',
         en: 'Satguru cleanses accumulated mental impurities of births using the spiritual soap of Naam remembrance.'
       },
       kabirPhilosophy: {

@@ -77,7 +77,7 @@ export const ULATVASI_BATCH_31_TO_45: UlatvasiQuestion[] = [
     symbols: [
       { symbol: 'हरिण (Deer)', meaning: { hi: 'जाग्रत आत्मा / भक्ति', pb: 'ਜਾਗਦੀ ਆਤਮਾ', en: 'Awakened Soul / Devotion' } },
       { symbol: 'सिंह (Lion)', meaning: { hi: 'अहंकार / क्रोध', pb: 'ਹੰਕਾਰ / ਕ੍ਰੋਧ', en: 'Ego / Anger' } },
-      { symbol: 'बधिक (Hunter)', meaning: { hi: 'सतगुरु / शरण', pb: 'ਸਤਿਗੁਰੂ', en: 'Satguru / Refuge' } }
+      { symbol: 'बधिक (Hunter)', meaning: { hi: 'सतगुरु / शरण', pb: 'ਸਤਗੁਰੂ', en: 'Satguru / Refuge' } }
     ],
     question: {
       hi: 'यहाँ "सिंह का बधिक के पास जाना" किसका प्रतीक है?',

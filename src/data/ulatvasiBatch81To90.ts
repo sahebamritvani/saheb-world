@@ -249,7 +249,7 @@ export const ULATVASI_BATCH_81_TO_90: UlatvasiQuestion[] = [
       headline: { hi: 'हृदय में शब्द-नाम का स्वतः अंकुरण', pb: 'ਹਿਰਦੇ ਵਿੱਚ ਨਾਮ ਦਾ ਪ੍ਰਗਟ ਹੋਣਾ', en: 'Spontaneous Sprouting of Divine Naam in the Heart' },
       deepMeaning: {
         hi: 'यह बीज परमात्मा का "शब्द" या "नाम-तत्व" है। इसे उगाने हेतु बाहरी मिट्टी या कर्मकाण्ड की जरूरत नहीं। जब सतगुरु साधक के निष्पाप हृदय में नाम का बीज बोते हैं, तो वह स्वतः अंकुरित होकर मोक्ष फल देता है।',
-        pb: 'ਸਤਿਗੁਰੂ ਜਦੋਂ ਨਾਮ ਬੀਜ ਹਿਰਦੇ ਵਿੱਚ ਬੀਜਦੇ ਹਨ, ਤਾਂ ਉਹ ਆਪਣੇ ਆਪ ਪ੍ਰਗਟ ਹੋ ਕੇ ਮੁਕਤੀ ਦਾ ਫਲ ਦਿੰਦਾ ਹੈ।',
+        pb: 'ਸਤਗੁਰੂ ਜਦੋਂ ਨਾਮ ਬੀਜ ਹਿਰਦੇ ਵਿੱਚ ਬੀਜਦੇ ਹਨ, ਤਾਂ ਉਹ ਆਪਣੇ ਆਪ ਪ੍ਰਗਟ ਹੋ ਕੇ ਮੁਕਤੀ ਦਾ ਫਲ ਦਿੰਦਾ ਹੈ।',
         en: 'Satguru plants the divine Naam seed in the pure heart, where it spontaneously sprouts without material rituals, yielding liberation.'
       },
       kabirPhilosophy: {
@@ -477,7 +477,7 @@ export const ULATVASI_BATCH_81_TO_90: UlatvasiQuestion[] = [
     title: { hi: '90. चूहे ने लोहे की जंजीर तोड़ी', pb: '90. ਚੂਹੇ ਨੇ ਲੋਹੇ ਦੀ ਸੰਗਲੀ ਤੋੜੀ', en: '90. Mouse Breaking Massive Iron Chain' },
     verse: {
       hi: '"मूस ने लोहे की सांकल तोड़ी, हस्ती खड़ा हैरान। कहै कबीर सुनो भाई संतो, यह सतगुरु का ग्यान॥"',
-      pb: '"ਮੂਸ ਨੇ ਲੋਹੇ ਕੀ ਸਾਂਕਲ ਤੋੜੀ, ਹਸਤੀ ਖੜ੍ਹਾ ਹੈਰਾਨ। ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਸਤਿਗੁਰੂ ਕਾ ਗਿਆਨ॥"',
+      pb: '"ਮੂਸ ਨੇ ਲੋਹੇ ਕੀ ਸਾਂਕਲ ਤੋੜੀ, ਹਸਤੀ ਖੜ੍ਹਾ ਹੈਰਾਨ। ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਸਤਗੁਰੂ ਕਾ ਗਿਆਨ॥"',
       en: '"Mouse broke open the heavy iron chain, the colossal elephant stands astonished. Says Kabir listen saints, this is Satguru\'s wisdom."'
     },
     literalParadox: {
@@ -492,7 +492,7 @@ export const ULATVASI_BATCH_81_TO_90: UlatvasiQuestion[] = [
     },
     symbols: [
       { symbol: 'लोहे की सांकल (Iron Chain)', meaning: { hi: 'जन्म-जन्मांतर के कड़े कर्म बंधन व प्रारब्ध', pb: 'ਜਨਮਾਂ-ਜਨਮਾਂ ਦੇ ਕਰਮ ਬੰਧਨ', en: 'Rigid karmic chains of many births' } },
-      { symbol: 'मूस तोड़ी सांकल (Mouse Snapping Chain)', meaning: { hi: 'सतगुरु के सूक्ष्म सत्यनाम द्वारा कर्म-बंधनों का पल भर में कटना', pb: 'ਸਤਿਗੁਰੂ ਦੇ ਨਾਮ ਨਾਲ ਕਰਮਾਂ ਦਾ ਕੱਟਣਾ', en: 'Satguru\'s subtle Naam snapping karmic chains instantly' } }
+      { symbol: 'मूस तोड़ी सांकल (Mouse Snapping Chain)', meaning: { hi: 'सतगुरु के सूक्ष्म सत्यनाम द्वारा कर्म-बंधनों का पल भर में कटना', pb: 'ਸਤਗੁਰੂ ਦੇ ਨਾਮ ਨਾਲ ਕਰਮਾਂ ਦਾ ਕੱਟਣਾ', en: 'Satguru\'s subtle Naam snapping karmic chains instantly' } }
     ],
     question: {
       hi: '"चूहे द्वारा लोहे की सांकल तोड़ने" का आध्यात्मिक भेद क्या है?',
@@ -514,7 +514,7 @@ export const ULATVASI_BATCH_81_TO_90: UlatvasiQuestion[] = [
       },
       kabirPhilosophy: {
         hi: 'सतगुरु का सत्यनाम ही कर्म-पाश काटने का अमोघ अस्त्र है।',
-        pb: 'ਸਤਿਗੁਰੂ ਦਾ ਨਾਮ ਹੀ ਕਰਮ ਕੱਟਣ ਦਾ ਰਾਹ ਹੈ।',
+        pb: 'ਸਤਗੁਰੂ ਦਾ ਨਾਮ ਹੀ ਕਰਮ ਕੱਟਣ ਦਾ ਰਾਹ ਹੈ।',
         en: 'Satguru\'s Naam is the supreme sword severing karmic ties.'
       },
       parakhiInsight: { hi: 'सत्यनाम साहेब।', pb: 'ਸਤਯਨਾਮ ਸਾਹੇਬ।', en: 'Satyanaam Saheb.' }

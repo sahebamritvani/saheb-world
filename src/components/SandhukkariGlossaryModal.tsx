@@ -51,7 +51,7 @@ export const SandhukkariGlossaryModal: React.FC<SandhukkariGlossaryModalProps> =
       case 'maya':
         return { label: language === 'pb' ? 'ਕਾਲ ਤੇ ਮਾਇਆ' : language === 'en' ? 'Kaal & Maya' : 'काल एवं माया प्रपंच', color: 'bg-rose-500/15 text-rose-800 border-rose-500/30' };
       case 'divine':
-        return { label: language === 'pb' ? 'ਪਰਮ ਸਤਿਗੁਰੂ ਅਵਤਾਰ' : language === 'en' ? 'Satguru Manifestation' : 'परम सतगुरु अवतार', color: 'bg-purple-500/15 text-purple-800 border-purple-500/30' };
+        return { label: language === 'pb' ? 'ਪਰਮ ਸਤਗੁਰੂ ਅਵਤਾਰ' : language === 'en' ? 'Satguru Manifestation' : 'परम सतगुरु अवतार', color: 'bg-purple-500/15 text-purple-800 border-purple-500/30' };
       default:
         return { label: language === 'pb' ? 'ਗੂੜ੍ਹ ਸ਼ਬਦਾਰਥ' : language === 'en' ? 'Spiritual Term' : 'गूढ़ शब्दार्थ', color: 'bg-amber-500/15 text-amber-800 border-amber-500/30' };
     }
@@ -210,7 +210,7 @@ export const SandhukkariGlossaryModal: React.FC<SandhukkariGlossaryModalProps> =
             className="p-3.5 border-t text-center shrink-0 flex items-center justify-between px-5"
           >
             <span className="text-[11px] opacity-70 italic font-serif">
-              {language === 'pb' ? '।। ਸਤਯਨਾਮ ਸ਼੍ਰੀ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ।।' : language === 'en' ? '।। Satyanaam Sri Satguru Kabir Saheb ।।' : '।। सत्यनाम श्री कबीर साहेब ।।'}
+              {language === 'pb' ? '।। ਸਤਯਨਾਮ ਸ਼੍ਰੀ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ।।' : language === 'en' ? '।। Satyanaam Sri Satguru Kabir Saheb ।।' : '।। सत्यनाम श्री कबीर साहेब ।।'}
             </span>
             <button
               type="button"

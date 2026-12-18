@@ -20,7 +20,7 @@ export const SAKHIS_PARMAARTH_KO_ANG: Sakhi[] = [
     transliteration: 'Aap swaarathi medini, bhakti swaarathi daas. Kabeer jan parmaarthi, daari tan kee aas.',
     bhavarth: {
       hi: 'जिस प्रकार पृथ्वी स्वार्थवश स्वतः सबको अपनी ओर आकर्षित कर खींच लेती है, उसी प्रकार भक्ति के वेश में दास-भक्त सबको अपनी ओर झुकाने का प्रयास करते हैं। सतगुरु कबीर साहेब फरमाते हैं कि परमार्थी पुरुष अपने तन की भी आशा, दूसरों का कल्याण करने के कारण त्याग देते हैं।',
-      pb: devanagariToGurmukhi('ਜਿਵੇਂ ਧਰਤੀ ਸਭ ਨੂੰ ਆਪਣੇ ਵੱਲ ਖਿੱਚਦੀ ਹੈ, ਤਿਵੇਂ ਹੀ ਭਗਤੀ ਦੇ ਭੇਖ ਵਿੱਚ ਵੀ ਕਈ ਸਵਾਰਥ ਸਾਧਦੇ ਹਨ। ਪਰ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸੱਚਾ ਪਰਮਾਰਥੀ ਜਨ ਦੂਜਿਆਂ ਦੇ ਕਲਿਆਣ ਲਈ ਆਪਣੀ ਦੇਹ ਦੀ ਆਸ ਵੀ ਤਿਆਗ ਦਿੰਦਾ ਹੈ।'),
+      pb: devanagariToGurmukhi('ਜਿਵੇਂ ਧਰਤੀ ਸਭ ਨੂੰ ਆਪਣੇ ਵੱਲ ਖਿੱਚਦੀ ਹੈ, ਤਿਵੇਂ ਹੀ ਭਗਤੀ ਦੇ ਭੇਖ ਵਿੱਚ ਵੀ ਕਈ ਸਵਾਰਥ ਸਾਧਦੇ ਹਨ। ਪਰ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸੱਚਾ ਪਰਮਾਰਥੀ ਜਨ ਦੂਜਿਆਂ ਦੇ ਕਲਿਆਣ ਲਈ ਆਪਣੀ ਦੇਹ ਦੀ ਆਸ ਵੀ ਤਿਆਗ ਦਿੰਦਾ ਹੈ।'),
       en: 'Just as the earth naturally pulls everything toward itself, many seekers pursue devotion with hidden self-interest. Kabir proclaims that the genuine altruistic sage renounces even attachment to their own physical body for the spiritual liberation of others.'
     },
     wordMeanings: {
@@ -55,7 +55,7 @@ export const SAKHIS_PARMAARTH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे परमार्थ का पावन हृदय प्रदान कीजिए ताकि मैं अपने देह-अहंकार को भूलकर परोपकार में लग सकूं। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸੱਚੇ ਪਰਉਪਕਾਰ ਦੀ ਦਾਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸੱਚੇ ਪਰਉਪਕਾਰ ਦੀ ਦਾਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Grant me a heart of pure altruism that rejoices in selfless service without bodily attachment.'
     },
     quiz: []
@@ -78,7 +78,7 @@ export const SAKHIS_PARMAARTH_KO_ANG: Sakhi[] = [
     transliteration: 'Preet reet sab arth kee, parmaarath kee naahin. Kahain kabeer parmaarthee, birla koyi kali maahin.',
     bhavarth: {
       hi: 'इस जगत में जितनी भी प्रीत की रीत हैं, सब धन से, स्वार्थ से जुड़ी हुई हैं। परमार्थ से उनका कोई संबंध नहीं है। सतगुरु कबीर साहेब फरमाते हैं कि आज के इस कलि-काल (भौतिक युग) में विरला ही कोई परमार्थी पुरुष होगा, जो स्वार्थ और माया-मोह के बंधन में न फंसा हुआ हो।',
-      pb: devanagariToGurmukhi('ਜਗਤ ਵਿੱਚ ਸਾਰਾ ਪਿਆਰ-ਪ੍ਰੇਮ ਧਨ ਅਤੇ ਮਤਲਬ ਦਾ ਹੈ, ਪਰਮਾਰਥ ਦਾ ਨਹੀਂ। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਇਸ ਕਲਜੁਗ ਵਿੱਚ ਕੋਈ ਵਿਰਲਾ ਹੀ ਨਿਰਸਵਾਰਥ ਪਰਉਪਕਾਰੀ ਮਨੁੱਖ ਹੈ।'),
+      pb: devanagariToGurmukhi('ਜਗਤ ਵਿੱਚ ਸਾਰਾ ਪਿਆਰ-ਪ੍ਰੇਮ ਧਨ ਅਤੇ ਮਤਲਬ ਦਾ ਹੈ, ਪਰਮਾਰਥ ਦਾ ਨਹੀਂ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਇਸ ਕਲਜੁਗ ਵਿੱਚ ਕੋਈ ਵਿਰਲਾ ਹੀ ਨਿਰਸਵਾਰਥ ਪਰਉਪਕਾਰੀ ਮਨੁੱਖ ਹੈ।'),
       en: 'All worldly conventions of love and friendship are anchored in material gain (arth) and selfishness, not in selfless truth. Kabir observes that in this iron age (Kali Yuga), exceedingly rare is the truly altruistic soul who remains untainted by worldly self-interest.'
     },
     wordMeanings: {
@@ -113,7 +113,7 @@ export const SAKHIS_PARMAARTH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! कलिकाल के इस स्वार्थ-प्रवाह से मुझे बचाकर अपने निस्वार्थ प्रेम में रंग दीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਕਲਜੁਗੀ ਸਵਾਰਥ ਤੋਂ ਬਚਾ ਕੇ ਸੱਚਾ ਪਰਮਾਰਥ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਕਲਜੁਗੀ ਸਵਾਰਥ ਤੋਂ ਬਚਾ ਕੇ ਸੱਚਾ ਪਰਮਾਰਥ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Shield me from the selfish tide of this age and imbue my soul with unconditional grace.'
     },
     quiz: []
@@ -171,7 +171,7 @@ export const SAKHIS_PARMAARTH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे परमार्थ रूपी पक्के रत्न की परख दीजिए ताकि मैं सेमल रूपी स्वार्थ के धोखे से बच सकूं। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸੱਚੇ ਰਤਨ ਦੀ ਪਛਾਣ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸੱਚੇ ਰਤਨ ਦੀ ਪਛਾਣ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Bestow upon me spiritual discernment so I cling to the diamond of Parmaarth and bypass worldly illusions.'
     },
     quiz: []
@@ -194,7 +194,7 @@ export const SAKHIS_PARMAARTH_KO_ANG: Sakhi[] = [
     transliteration: 'Sukh ke sangee swaarathi, dukh mein rahte door. Kahain kabeer parmaarthee, dukh sukh sada hazoor.',
     bhavarth: {
       hi: 'संसार के सभी स्वार्थी लोग केवल सुख में ही साथ रहते हैं और दुःख के समय साथ छोड़ जाते हैं। सतगुरु कबीर साहेब फरमाते हैं कि परमार्थी पुरुष ही केवल सच्चे सहयोगी तथा सद्भाव वाले हैं, जो सुख-दुःख दोनों में सदैव साथ रहते हैं।',
-      pb: devanagariToGurmukhi('ਸਵਾਰਥੀ ਲੋਕ ਸਿਰਫ਼ ਸੁੱਖ ਵੇਲੇ ਸਾਥੀ ਬਣਦੇ ਹਨ ਅਤੇ ਦੁੱਖ ਵੇਲੇ ਦੂਰ ਨੱਠ ਜਾਂਦੇ ਹਨ। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸੱਚੇ ਪਰਉਪਕਾਰੀ ਸੰਤ ਸੁੱਖ ਅਤੇ ਦੁੱਖ ਦੋਵਾਂ ਵਿੱਚ ਸਦਾ ਨਾਲ ਖਲੋਂਦੇ ਹਨ।'),
+      pb: devanagariToGurmukhi('ਸਵਾਰਥੀ ਲੋਕ ਸਿਰਫ਼ ਸੁੱਖ ਵੇਲੇ ਸਾਥੀ ਬਣਦੇ ਹਨ ਅਤੇ ਦੁੱਖ ਵੇਲੇ ਦੂਰ ਨੱਠ ਜਾਂਦੇ ਹਨ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸੱਚੇ ਪਰਉਪਕਾਰੀ ਸੰਤ ਸੁੱਖ ਅਤੇ ਦੁੱਖ ਦੋਵਾਂ ਵਿੱਚ ਸਦਾ ਨਾਲ ਖਲੋਂਦੇ ਹਨ।'),
       en: 'Opportunistic people stand by you only during sunny days of pleasure and prosperity, fleeing when hardship arrives. Kabir reveals that the altruistic saints alone are true companions, remaining present and supportive through both joy and sorrow alike.'
     },
     wordMeanings: {
@@ -223,7 +223,7 @@ export const SAKHIS_PARMAARTH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! आप ही मेरे सुख-दुःख के नित्य सच्चे साथी हैं, मुझे भी दूसरों के प्रति निष्काम सहयोगी बना दीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਤੁਸੀਂ ਮੇਰੇ ਸਦਾ ਦੇ ਸਾਥੀ ਹੋ, ਮੈਨੂੰ ਵੀ ਸੇਵਾਦਾਰ ਬਣਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਤੁਸੀਂ ਮੇਰੇ ਸਦਾ ਦੇ ਸਾਥੀ ਹੋ, ਮੈਨੂੰ ਵੀ ਸੇਵਾਦਾਰ ਬਣਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! You are my eternal guardian through all seasons; make me a steadfast servant to all.'
     },
     quiz: []
@@ -279,7 +279,7 @@ export const SAKHIS_PARMAARTH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे सच्चे शूरवीर की भांति अहैतुकी और निष्काम परमार्थ करने का आत्म-बल दीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਨਿਰਸਵਾਰਥ ਸੇਵਾ ਦਾ ਆਤਮਿਕ ਬਲ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਨਿਰਸਵਾਰਥ ਸੇਵਾ ਦਾ ਆਤਮਿਕ ਬਲ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Bestow upon me the spiritual fortitude of a true warrior to serve without conditions.'
     },
     quiz: []
@@ -337,7 +337,7 @@ export const SAKHIS_PARMAARTH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सुख सागर सतगुरु! मुझे परमार्थ के शीतल पीपल की छांव में रखकर मेरे जीवन को भी परोपकारी बना दीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸੁੱਖਾਂ ਦੇ ਸਾਗਰ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਪਰਮਾਰਥੀ ਜੀਵਨ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸੁੱਖਾਂ ਦੇ ਸਾਗਰ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਪਰਮਾਰਥੀ ਜੀਵਨ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru, Ocean of Joy! Shelter me under the sacred shade of Your truth and make my life a blessing to all.'
     },
     quiz: []
@@ -392,7 +392,7 @@ export const SAKHIS_PARMAARTH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे व्यक्तिगत वासनाओं से मुक्त कर केवल परमार्थ और सत्य-प्रचार के लिए समर्पित सेवक बना दीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਆਪਣੇ ਸੱਚੇ ਪਰਮਾਰਥ ਦਾ ਸੇਵਕ ਬਣਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਆਪਣੇ ਸੱਚੇ ਪਰਮਾਰਥ ਦਾ ਸੇਵਕ ਬਣਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Free me from personal craving and make me an undaunted servant of Your divine mission.'
     },
     quiz: []
@@ -415,7 +415,7 @@ export const SAKHIS_PARMAARTH_KO_ANG: Sakhi[] = [
     transliteration: 'Dhan rahai na joban rahai, rahai na gaanv na thaanv. Kabeer jag mein jas rahai, karide kisee ka kaam.',
     bhavarth: {
       hi: 'अंत काल में हमारे पास न तो धन रहेगा और न ही यह यौवन और न ही अपना ये गांव रहेगा और न अपने रहने का स्थान, अर्थात हमारे पास कुछ भी नहीं होगा। सतगुरु कबीर साहेब फरमाते हैं कि इस जगत में केवल शुभ-कर्म रूपी यश रहेगा, अतः सदैव परमार्थ के सत्कर्मों में रत रहना चाहिए।',
-      pb: devanagariToGurmukhi('ਅੰਤ ਵੇਲੇ ਨਾ ਧਨ ਰਹਿਣਾ ਹੈ, ਨਾ ਜਵਾਨੀ, ਨਾ ਇਹ ਪਿੰਡ ਅਤੇ ਨਾ ਕੋਈ ਟਿਕਾਣਾ। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸੰਸਾਰ ਵਿੱਚ ਸਿਰਫ਼ ਪਰਉਪਕਾਰ ਦਾ ਨੇਕ ਜੱਸ (ਕੀਰਤੀ) ਹੀ ਰਹਿੰਦਾ ਹੈ, ਇਸ ਲਈ ਕਿਸੇ ਲੋੜਵੰਦ ਦਾ ਕੰਮ ਸੰਵਾਰ ਦਿਓ।'),
+      pb: devanagariToGurmukhi('ਅੰਤ ਵੇਲੇ ਨਾ ਧਨ ਰਹਿਣਾ ਹੈ, ਨਾ ਜਵਾਨੀ, ਨਾ ਇਹ ਪਿੰਡ ਅਤੇ ਨਾ ਕੋਈ ਟਿਕਾਣਾ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸੰਸਾਰ ਵਿੱਚ ਸਿਰਫ਼ ਪਰਉਪਕਾਰ ਦਾ ਨੇਕ ਜੱਸ (ਕੀਰਤੀ) ਹੀ ਰਹਿੰਦਾ ਹੈ, ਇਸ ਲਈ ਕਿਸੇ ਲੋੜਵੰਦ ਦਾ ਕੰਮ ਸੰਵਾਰ ਦਿਓ।'),
       en: 'At the end of life, neither wealth nor youth will remain, nor your native village, nor your earthly dwelling. Kabir proclaims: only the noble fragrance of good deeds and selfless service (Jas) endures in this world—therefore do good and serve someone in need.'
     },
     wordMeanings: {
@@ -450,7 +450,7 @@ export const SAKHIS_PARMAARTH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरी देह और धन छूटने से पहले मुझे निरंतर परमार्थ और सेवा में रत रहने का आशीर्वाद दीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸਦਾ ਪਰਉਪਕਾਰ ਵਿੱਚ ਲੱਗੇ ਰਹਿਣ ਦੀ ਕਿਰਪਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸਦਾ ਪਰਉਪਕਾਰ ਵਿੱਚ ਲੱਗੇ ਰਹਿਣ ਦੀ ਕਿਰਪਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Before my earthly vessel perishes, anchor me in continuous selfless service and truth.'
     },
     quiz: []

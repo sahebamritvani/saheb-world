@@ -36,13 +36,13 @@ export const BUILTIN_AMRITVANI_ENTRIES: AmritvaniBuiltinEntry[] = [
       ],
     },
     shabdarth: [
-      { word: 'गुरु / सतगुरु', meaning: { hi: 'सत्य का बोध कराने वाले समर्थ सतगुरु', pb: 'ਸੱਚ ਦਾ ਬੋਧ ਕਰਾਉਣ ਵਾਲੇ ਸਮਰੱਥ ਸਤਿਗੁਰੂ', en: 'The Enlightened Master revealing Truth' } },
+      { word: 'गुरु / सतगुरु', meaning: { hi: 'सत्य का बोध कराने वाले समर्थ सतगुरु', pb: 'ਸੱਚ ਦਾ ਬੋਧ ਕਰਾਉਣ ਵਾਲੇ ਸਮਰੱਥ ਸਤਗੁਰੂ', en: 'The Enlightened Master revealing Truth' } },
       { word: 'बलिहारी', meaning: { hi: 'समर्पण व अनंत कृतज्ञता', pb: 'ਸਮਰਪਣ ਤੇ ਬੇਅੰਤ ਸ਼ੁਕਰਾਨਾ', en: 'Heartfelt gratitude and surrender' } },
       { word: 'गोविन्द', meaning: { hi: 'परमात्मा / सत्यनाम का दिव्य अनुभव', pb: 'ਪਰਮਾਤਮਾ / ਸਤਯਨਾਮ ਦਾ ਦਿਵਯ ਅਨੁਭਵ', en: 'The Supreme Lord / Satyanaam' } },
     ],
     bhavarth: {
       hi: 'जब सतगुरु और परमात्मा दोनों समक्ष हों, तो सर्वप्रथम सतगुरु के चरणों में वंदना करनी चाहिए, क्योंकि सतगुरु की कृपा और ज्ञान-चक्षु से ही जीव को परमात्मा व सत्यनाम का साक्षात्कार होता है।',
-      pb: 'ਜਦੋਂ ਸਤਿਗੁਰੂ ਅਤੇ ਪਰਮਾਤਮਾ ਦੋਵੇਂ ਸਾਹਮਣੇ ਹੋਣ, ਤਾਂ ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਸਤਿਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਬੰਦਨਾ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ, ਕਿਉਂਕਿ ਸਤਿਗੁਰੂ ਦੀ ਕਿਰਪਾ ਨਾਲ ਹੀ ਪਰਮਾਤਮਾ ਤੇ ਸਤਯਨਾਮ ਦੀ ਪਛਾਣ ਹੁੰਦੀ ਹੈ।',
+      pb: 'ਜਦੋਂ ਸਤਗੁਰੂ ਅਤੇ ਪਰਮਾਤਮਾ ਦੋਵੇਂ ਸਾਹਮਣੇ ਹੋਣ, ਤਾਂ ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਬੰਦਨਾ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ, ਕਿਉਂਕਿ ਸਤਗੁਰੂ ਦੀ ਕਿਰਪਾ ਨਾਲ ਹੀ ਪਰਮਾਤਮਾ ਤੇ ਸਤਯਨਾਮ ਦੀ ਪਛਾਣ ਹੁੰਦੀ ਹੈ।',
       en: 'When both the Satguru and the Supreme stand before the seeker, one bows first to the Satguru, for it is through the Satguru’s grace and guidance that the Divine and Satyanaam are revealed.',
     },
     chintan: {
@@ -52,12 +52,12 @@ export const BUILTIN_AMRITVANI_ENTRIES: AmritvaniBuiltinEntry[] = [
     },
     acharana: {
       hi: 'आज हम प्रातःकाल उठकर सतगुरु वंदना करें और अहंकार त्यागकर हर कार्य सेवा व विनम्रता से करें।',
-      pb: 'ਅੱਜ ਅਸੀਂ ਸਵੇਰੇ ਉੱਠ ਕੇ ਸਤਿਗੁਰੂ ਬੰਦਨਾ ਕਰੀਏ ਅਤੇ ਹੰਕਾਰ ਛੱਡ ਕੇ ਹਰ ਕੰਮ ਨਿਮਰਤਾ ਤੇ ਸੇਵਾ ਨਾਲ ਕਰੀਏ।',
+      pb: 'ਅੱਜ ਅਸੀਂ ਸਵੇਰੇ ਉੱਠ ਕੇ ਸਤਗੁਰੂ ਬੰਦਨਾ ਕਰੀਏ ਅਤੇ ਹੰਕਾਰ ਛੱਡ ਕੇ ਹਰ ਕੰਮ ਨਿਮਰਤਾ ਤੇ ਸੇਵਾ ਨਾਲ ਕਰੀਏ।',
       en: 'Begin today with respectful remembrance of the Satguru, letting go of pride in every interaction.',
     },
     samarpan: {
       hi: 'हे सतगुरु कबीर साहेब! हमारे हृदय में सदा आपकी पावन कृपा और सत्यनाम का प्रकाश बना रहे।',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਸਾਡੇ ਹਿਰਦੇ ਵਿੱਚ ਸਦਾ ਤੁਹਾਡੀ ਪਾਵਨ ਕਿਰਪਾ ਅਤੇ ਸਤਯਨਾਮ ਦਾ ਪ੍ਰਕਾਸ਼ ਬਣਿਆ ਰਹੇ।',
+      pb: 'ਹੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਸਾਡੇ ਹਿਰਦੇ ਵਿੱਚ ਸਦਾ ਤੁਹਾਡੀ ਪਾਵਨ ਕਿਰਪਾ ਅਤੇ ਸਤਯਨਾਮ ਦਾ ਪ੍ਰਕਾਸ਼ ਬਣਿਆ ਰਹੇ।',
       en: 'O Satguru Kabir Saheb! May Your gracious wisdom and the light of Satyanaam ever shine in our hearts.',
     },
   },
@@ -151,7 +151,7 @@ export const BUILTIN_AMRITVANI_ENTRIES: AmritvaniBuiltinEntry[] = [
     },
     samarpan: {
       hi: 'हे घट-घट वासी सतगुरु कबीर साहेब! हमें अंतर्मुखी दृष्टि और सत्यनाम की जागृति प्रदान करें।',
-      pb: 'ਹੇ ਘਟ-ਘਟ ਵਾਸੀ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਸਾਨੂੰ ਅੰਤਰਮੁਖੀ ਦ੍ਰਿਸ਼ਟੀ ਅਤੇ ਸਤਯਨਾਮ ਦੀ ਜਾਗ੍ਰਿਤੀ ਬਖਸ਼ੋ।',
+      pb: 'ਹੇ ਘਟ-ਘਟ ਵਾਸੀ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਸਾਨੂੰ ਅੰਤਰਮੁਖੀ ਦ੍ਰਿਸ਼ਟੀ ਅਤੇ ਸਤਯਨਾਮ ਦੀ ਜਾਗ੍ਰਿਤੀ ਬਖਸ਼ੋ।',
       en: 'O Indwelling Satguru Kabir Saheb! Grant us inner vision and living awakening in Satyanaam.',
     },
   },
@@ -198,7 +198,7 @@ export const BUILTIN_AMRITVANI_ENTRIES: AmritvaniBuiltinEntry[] = [
     },
     samarpan: {
       hi: 'हे करुणानिधान सतगुरु साहेब! सुख हो या दुःख, हमारी सुरति सदा आपके चरणों में लगी रहे।',
-      pb: 'ਹੇ ਕਰੁਣਾਨਿਧਾਨ ਸਤਿਗੁਰੂ ਸਾਹੇਬ! ਸੁੱਖ ਹੋਵੇ ਜਾਂ ਦੁੱਖ, ਸਾਡੀ ਸੁਰਤਿ ਸਦਾ ਤੁਹਾਡੇ ਚਰਨਾਂ ਨਾਲ ਜੁੜੀ ਰਹੇ।',
+      pb: 'ਹੇ ਕਰੁਣਾਨਿਧਾਨ ਸਤਗੁਰੂ ਸਾਹੇਬ! ਸੁੱਖ ਹੋਵੇ ਜਾਂ ਦੁੱਖ, ਸਾਡੀ ਸੁਰਤਿ ਸਦਾ ਤੁਹਾਡੇ ਚਰਨਾਂ ਨਾਲ ਜੁੜੀ ਰਹੇ।',
       en: 'O Compassionate Satguru Saheb! In joy and trial alike, keep our awareness anchored at Your feet.',
     },
   },
@@ -230,7 +230,7 @@ export const BUILTIN_AMRITVANI_ENTRIES: AmritvaniBuiltinEntry[] = [
     ],
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब संतोष और सेवा की आदर्श प्रार्थना सिखाते हैं — हे प्रभु! हमें परिश्रम से इतना सात्विक निर्वाह दें कि परिवार का पोषण हो सके, हमारा मन तृष्णा से मुक्त रहे और द्वार पर आया कोई भी संत या अतिथि भूखा न लौटे।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸੰਤੋਖ ਤੇ ਸੇਵਾ ਦੀ ਆਦਰਸ਼ ਅਰਦਾਸ ਸਿਖਾਉਂਦੇ ਹਨ ਕਿ ਹੇ ਪ੍ਰਭੂ, ਸਾਨੂੰ ਇੰਨੀ ਕੁ ਸੁਖ-ਰੋਜ਼ੀ ਬਖਸ਼ੋ ਕਿ ਪਰਿਵਾਰ ਦਾ ਗੁਜ਼ਾਰਾ ਹੋਵੇ ਤੇ ਦਰ ਤੇ ਆਇਆ ਕੋਈ ਸੰਤ-ਲੋੜਵੰਦ ਭੁੱਖਾ ਨਾ ਜਾਵੇ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸੰਤੋਖ ਤੇ ਸੇਵਾ ਦੀ ਆਦਰਸ਼ ਅਰਦਾਸ ਸਿਖਾਉਂਦੇ ਹਨ ਕਿ ਹੇ ਪ੍ਰਭੂ, ਸਾਨੂੰ ਇੰਨੀ ਕੁ ਸੁਖ-ਰੋਜ਼ੀ ਬਖਸ਼ੋ ਕਿ ਪਰਿਵਾਰ ਦਾ ਗੁਜ਼ਾਰਾ ਹੋਵੇ ਤੇ ਦਰ ਤੇ ਆਇਆ ਕੋਈ ਸੰਤ-ਲੋੜਵੰਦ ਭੁੱਖਾ ਨਾ ਜਾਵੇ।',
       en: 'Satguru Kabir Saheb teaches the ideal prayer of contentment and generosity: grant honest sustenance enough for family, so neither we nor any saint or guest at our door goes hungry.',
     },
     chintan: {
@@ -269,7 +269,7 @@ export const ARDAS_TEXT: Record<Language, { title: string; subtitle: string; sta
     subtitle: 'ਸਤਯਨਾਮ ਸਿਮਰਨ ਤੇ ਚੌਕਾ-ਆਰਤੀ ਉਪਰੰਤ ਸਰਬੱਤ ਦੇ ਭਲੇ ਲਈ ਨਿਮਰ ਅਰਦਾਸ',
     stanzas: [
       '🌹 ।। ਸਤਯਨਾਮ ।। 🌹',
-      'ਹੇ ਬੰਦੀਛੋੜ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਹੇ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਜੀ! ਹੇ ਵੰਸ਼ ਬਿਆਲੀਸ ਦੇ ਸਮੂਹ ਪਾਵਨ ਆਚਾਰਯ!',
+      'ਹੇ ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਹੇ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਜੀ! ਹੇ ਵੰਸ਼ ਬਿਆਲੀਸ ਦੇ ਸਮੂਹ ਪਾਵਨ ਆਚਾਰਯ!',
       'ਸਾਡੀਆਂ ਭੁੱਲਾਂ-ਚੁੱਕਾਂ ਬਖਸ਼ ਕੇ ਸਾਨੂੰ ਆਪਣੇ ਪਾਵਨ ਚਰਨਾਂ ਦੀ ਅਟੱਲ ਭਗਤੀ ਅਤੇ ਸਤਯਨਾਮ ਦਾ ਦ੍ਰਿੜ੍ਹ ਆਸਰਾ ਪ੍ਰਦਾਨ ਕਰੋ।',
       'ਸੰਸਾਰ ਦੇ ਸਾਰੇ ਜੀਵਾਂ ਵਿੱਚ ਦਇਆ, ਸੱਚ, ਅਹਿੰਸਾ, ਸ਼ੀਲ, ਖਿਮਾ ਤੇ ਸੰਤੋਖ ਦਾ ਵਾਸ ਹੋਵੇ ਅਤੇ ਸਭ ਨਸ਼ਿਆਂ ਤੋਂ ਮੁਕਤ ਹੋ ਕੇ ਸਾਤਵਿਕ ਜੀਵਨ ਜਿਊਣ।',
       'ਚੌਕਾ-ਆਰਤੀ ਅਤੇ ਮੰਗਲ ਪਾਠ ਦੀ ਇਹ ਪਾਵਨ ਸਾਧਨਾ ਸਰਬੱਤ ਦੇ ਕਲਿਆਣ ਤੇ ਅਮਰਲੋਕ ਮਾਰਗ ਦੀ ਪ੍ਰੇਰਕ ਬਣੇ।',
@@ -307,21 +307,208 @@ export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
     order: 1,
     mediaType: 'image',
     imageUrl: '/images/Charoyug_01.jpg',
-    tags: ['charo-yug', 'darshan', 'acharya-parampara'],
+    tags: ['charo-yug', 'darshan', 'teerth', 'wallpaper', 'acharya-parampara'],
     title: {
       hi: 'चारों युगों में सतगुरु कबीर साहेब दिव्य प्रकटन',
       pb: 'ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਿਵਯ ਪ੍ਰਗਟਨ',
-      en: 'Divine Manifestation of Satguru Kabir Saheb Across Four Ages',
+      en: 'Divine Manifestation of Satguru Kabir Saheb Across Four Yugas',
     },
     subtitle: {
-      hi: 'सतयुग में सत्यसुकृत, त्रेता में मुनिन्द्र, द्वापर में करुणामय और कलियुग में कबीर साहेब — चारों युगों में सत्यनाम की अखंड अमर ज्योति।',
-      pb: 'ਸਤਿਯੁਗ ਵਿੱਚ ਸਤਸੁਕ੍ਰਿਤ, ਤ੍ਰੇਤਾ ਵਿੱਚ ਮੁਨਿੰਦਰ, ਦੁਆਪਰ ਵਿੱਚ ਕਰੁਣਾਮਯ ਤੇ ਕਲਜੁਗ ਵਿੱਚ ਕਬੀਰ ਸਾਹੇਬ — ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਯਨਾਮ ਦੀ ਅਮਰ ਜੋਤੀ।',
-      en: 'Satsukrit in Sat Yuga, Munindra in Treta, Karunamaya in Dvapara, and Kabir Saheb in Kali Yuga — The Eternal Flame of Satyanaam.',
+      hi: 'सतयुग में सत्यसुकृत, त्रेता में मुनिन्द्र, द्वापर में करुणामय और कलियुग में सतगुरु कबीर साहेब — चारों युगों में सत्यनाम की अखंड अमर ज्योति।',
+      pb: 'ਸਤਯੁਗ ਵਿੱਚ ਸਤਯਸੁਕ੍ਰਿਤ, ਤ੍ਰੇਤਾ ਵਿੱਚ ਮੁਨਿੰਦਰ, ਦੁਆਪਰ ਵਿੱਚ ਕਰੁਣਾਮਯ ਤੇ ਕਲਯੁਗ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ — ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਯਨਾਮ ਦੀ ਅਖੰਡ ਅਮਰ ਜੋਤੀ।',
+      en: 'Satyasukrit in Satyuga, Munindra in Tretayuga, Karunamaya in Dwaparayuga, and Satguru Kabir Saheb in Kaliyuga — the eternal unbroken flame of Satyanaam across all four ages.',
+    },
+  },
+  {
+    id: 'charo_yug_sahebji_01',
+    order: 2,
+    mediaType: 'image',
+    imageUrl: '/images/charo_yug_sahebji_01.jpg',
+    tags: ['charo-yug', 'darshan', 'teerth', 'wallpaper'],
+    title: {
+      hi: 'चारों युगों में साहेब जी के पावन दर्शन',
+      pb: 'ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਾਹੇਬ ਜੀ ਦੇ ਪਾਵਨ ਦਰਸ਼ਨ',
+      en: 'Sacred Darshan of Saheb Ji Across All Four Yugas',
+    },
+    subtitle: {
+      hi: 'सतयुग, त्रेता, द्वापर और कलियुग — चारों युगों में व्याप्त सतगुरु कबीर साहेब जी की अखंड महिमा, सत्यनाम उपदेश और शाश्वत मार्गदर्शन का दिव्य चित्रण।',
+      pb: 'ਸਤਯੁਗ, ਤ੍ਰੇਤਾ, ਦੁਆਪਰ ਅਤੇ ਕਲਯੁਗ — ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਵਿਆਪਕ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦੀ ਅਖੰਡ ਮਹਿਮਾ, ਸਤਯਨਾਮ ਉਪਦੇਸ਼ ਅਤੇ ਅਟੱਲ ਮਾਰਗਦਰਸ਼ਨ ਦਾ ਪਾਵਨ ਚਿੱਤਰਣ।',
+      en: 'A divine portrayal of Satguru Kabir Saheb Ji’s eternal glory, Satyanaam grace, and timeless spiritual guidance spanning across Satyuga, Tretayuga, Dwaparayuga, and Kaliyuga.',
+    },
+  },
+  {
+    id: 'satguru-ji-02',
+    order: 3,
+    mediaType: 'image',
+    imageUrl: '/images/Satguru_ji_02.jpg',
+    tags: ['darshan', 'wallpaper', 'teerth'],
+    title: {
+      hi: 'सतगुरु कबीर साहेब पावन दर्शन २ — करुणा एवं भक्ति स्वरूप',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੨ — ਕਰੁਣਾ ਤੇ ਭਗਤੀ ਸਰੂਪ',
+      en: 'Satguru Kabir Saheb Sacred Darshan 2 — Grace & Devotion',
+    },
+    subtitle: {
+      hi: 'दया, क्षमा, शील और सत्यनाम सुमिरन की प्रेरणा देते हुए सतगुरु कबीर साहेब जी का शांत, करुणामय एवं पावन स्वरूप।',
+      pb: 'ਦਇਆ, ਖਿਮਾ, ਸ਼ੀਲ ਅਤੇ ਸਤਯਨਾਮ ਸਿਮਰਨ ਦੀ ਪ੍ਰੇਰਨਾ ਦਿੰਦੇ ਹੋਏ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦਾ ਸ਼ਾਂਤ, ਕਰੁਣਾਮਯ ਅਤੇ ਪਾਵਨ ਸਰੂਪ।',
+      en: 'A serene and compassionate portrayal of Satguru Kabir Saheb inspiring mercy, forgiveness, humility, and steady Satyanaam remembrance.',
+    },
+  },
+  {
+    id: 'satguru-ji-03',
+    order: 4,
+    mediaType: 'image',
+    imageUrl: '/images/Satguru_ji_03.jpg',
+    tags: ['darshan', 'wallpaper', 'teerth'],
+    title: {
+      hi: 'सतगुरु कबीर साहेब पावन दर्शन ३ — परम पावन स्वरूप झांकी',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੩ — ਪਰਮ ਪਾਵਨ ਸਰੂਪ ਝਾਕੀ',
+      en: 'Satguru Kabir Saheb Sacred Darshan 3 — Pawan Swaroop',
+    },
+    subtitle: {
+      hi: 'अमरलोक के दाता बंदीछोड़ सतगुरु कबीर साहेब जी का तेजस्वी एवं कल्याणकारी स्वरूप, जो साधक के अंतर्मन में शांति और निर्भयता का संचार करता है।',
+      pb: 'ਅਮਰਲੋਕ ਦੇ ਦਾਤਾ ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦਾ ਤੇਜੱਸਵੀ ਅਤੇ ਕਲਿਆਣਕਾਰੀ ਸਰੂਪ, ਜੋ ਸਾਧਕ ਦੇ ਹਿਰਦੇ ਵਿੱਚ ਸ਼ਾਂਤੀ ਤੇ ਨਿਰਭੈਤਾ ਭਰਦਾ ਹੈ।',
+      en: 'A radiant darshan of Bandichhod Satguru Kabir Saheb, Bestower of Amarlok, awakening inner stillness and fearless devotion within the seeker.',
+    },
+  },
+  {
+    id: 'satguru-ji-04',
+    order: 5,
+    mediaType: 'image',
+    imageUrl: '/images/Satguruji_04.jpg',
+    tags: ['darshan', 'wallpaper', 'teerth'],
+    title: {
+      hi: 'सतगुरु कबीर साहेब पावन दर्शन ४ — अनंत ज्ञान एवं ध्यान स्वरूप',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੪ — ਅਨੰਤ ਗਿਆਨ ਤੇ ਧਿਆਨ ਸਰੂਪ',
+      en: 'Satguru Kabir Saheb Sacred Darshan 4 — Eternal Wisdom & Meditation',
+    },
+    subtitle: {
+      hi: 'सत्यनाम सारशब्द के प्रकाश और अंतर्मुखी सुरति-ध्यान की साधना को समर्पित सतगुरु कबीर साहेब जी का दिव्य दर्शन वॉलपेपर।',
+      pb: 'ਸਤਯਨਾਮ ਸਾਰਸ਼ਬਦ ਦੇ ਪ੍ਰਕਾਸ਼ ਅਤੇ ਅੰਤਰਮੁਖੀ ਸੁਰਤਿ-ਧਿਆਨ ਦੀ ਸਾਧਨਾ ਨੂੰ ਸਮਰਪਿਤ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦਾ ਦਿਵਯ ਦਰਸ਼ਨ ਵਾਲਪੇਪਰ।',
+      en: 'A luminous meditation wallpaper of Satguru Kabir Saheb dedicated to inner Surat-Shabd awareness and the radiant truth of Satyanaam.',
+    },
+  },
+  {
+    id: 'satguru-ji-05',
+    order: 6,
+    mediaType: 'image',
+    imageUrl: '/images/Satguru_ji_05.jpg',
+    tags: ['darshan', 'wallpaper', 'teerth'],
+    title: {
+      hi: 'सतगुरु कबीर साहेब पावन दर्शन ५ — पावन साधना कक्ष झांकी',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੫ — ਪਾਵਨ ਸਾਧਨਾ ਕਕਸ਼ ਝਾਕੀ',
+      en: 'Satguru Kabir Saheb Sacred Darshan 5 — Sacred Shrine Darshan',
+    },
+    subtitle: {
+      hi: 'प्रातः-संध्या नितनेम, चौका आरती और शांत सत्यनाम ध्यान कक्ष के लिए सतगुरु कबीर साहेब जी की पावन भक्तिमयी झांकी।',
+      pb: 'ਪ੍ਰਭਾਤ-ਸੰਧਿਆ ਨਿਤਨੇਮ, ਚੌਕਾ ਆਰਤੀ ਅਤੇ ਸ਼ਾਂਤ ਸਤਯਨਾਮ ਧਿਆਨ ਕਕਸ਼ ਲਈ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦੀ ਪਾਵਨ ਭਗਤੀਮਈ ਝਾਕੀ।',
+      en: 'A devotional sanctuary wallpaper of Satguru Kabir Saheb ideal for daily Nitnem, Chouka Aarti, and peaceful Satyanaam contemplation.',
+    },
+  },
+  {
+    id: 'sahebji-20',
+    order: 7,
+    mediaType: 'image',
+    imageUrl: '/images/Sahebji_20.jpg',
+    tags: ['darshan', 'acharya-parampara', 'teerth', 'wallpaper'],
+    title: {
+      hi: 'सतगुरु कबीर साहेब एवं पावन आचार्य परंपरा दर्शन',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਤੇ ਪਾਵਨ ਆਚਾਰਯ ਪਰੰਪਰਾ ਦਰਸ਼ਨ',
+      en: 'Satguru Kabir Saheb & Sacred Acharya Parampara Darshan',
+    },
+    subtitle: {
+      hi: 'सतगुरु कबीर साहेब, धनी धर्मदास साहेब एवं पावन वंश बयालीस आचार्य परंपरा की दिव्य आध्यात्मिक झांकी जो सत्यनाम मार्ग का मार्गदर्शन करती है।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ, ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਅਤੇ ਪਾਵਨ ਵੰਸ਼ ਬਿਆਲੀਸ ਆਚਾਰਯ ਪਰੰਪਰਾ ਦੀ ਦਿਵਯ ਝਾਕੀ ਜੋ ਸਤਯਨਾਮ ਮਾਰਗ ਦਾ ਮਾਰਗਦਰਸ਼ਨ ਕਰਦੀ ਹੈ।',
+      en: 'A reverent spiritual portrayal honoring Satguru Kabir Saheb, Dhani Dharmadas Saheb, and the sacred Acharya lineage illuminating the path of Satyanaam.',
+    },
+  },
+  {
+    id: 'ulta-variksh',
+    order: 8,
+    mediaType: 'image',
+    imageUrl: '/images/Ulta_variksh.jpg',
+    tags: ['darshan', 'teerth', 'wallpaper', 'siddhant'],
+    title: {
+      hi: 'उल्टा वृक्ष — सतगुरु कबीर साहेब मूल सिद्धांत चित्रण',
+      pb: 'ਉਲਟਾ ਰੁੱਖ — ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਮੂਲ ਸਿਧਾਂਤ ਚਿੱਤਰਣ',
+      en: 'Ulta Variksh (Inverted Tree) — Fundamental Spiritual Diagram',
+    },
+    subtitle: {
+      hi: 'अमरलोक के सत्यनाम रूपी परम मूल से उत्पन्न सृष्टि और सुरति-पंथ के गहन अध्यात्म को दर्शाने वाला पारंपरिक उल्टा वृक्ष तत्व-ज्ञान चित्र।',
+      pb: 'ਅਮਰਲੋਕ ਦੇ ਸਤਯਨਾਮ ਰੂਪੀ ਪਰਮ ਮੂਲ ਤੋਂ ਉਤਪੰਨ ਸ੍ਰਿਸ਼ਟੀ ਅਤੇ ਸੁਰਤਿ-ਮਾਰਗ ਦੇ ਗਹਿਰੇ ਅਧਿਆਤਮ ਨੂੰ ਦਰਸਾਉਂਦਾ ਪਰੰਪਰਾਗਤ ਉਲਟਾ ਰੁੱਖ ਤੱਤ-ਗਿਆਨ ਚਿੱਤਰ।',
+      en: 'The traditional Kabir Panth metaphysical illustration of the Inverted Tree, depicting creation rooted above in Amarlok and the ascent of consciousness through Satyanaam.',
+    },
+  },
+  {
+    id: 'saheb-world-logo-main',
+    order: 9,
+    mediaType: 'image',
+    imageUrl: '/images/saheb_world_logo_main.jpg',
+    tags: ['darshan', 'emblem'],
+    title: {
+      hi: 'साहेब वर्ल्ड — मुख्य पावन प्रतीक चिन्ह',
+      pb: 'ਸਾਹੇਬ ਵਰਲਡ — ਮੁੱਖ ਪਾਵਨ ਪ੍ਰਤੀਕ ਚਿੰਨ੍ਹ',
+      en: 'Saheb World — Official Sacred Emblem',
+    },
+    subtitle: {
+      hi: 'सत्यनाम, सतगुरु कबीर साहेब एवं अमरलोक की पावन स्मृति को समर्पित साहेब वर्ल्ड का आधिकारिक दिव्य प्रतीक चिन्ह।',
+      pb: 'ਸਤਯਨਾਮ, ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਤੇ ਅਮਰਲੋਕ ਦੀ ਪਾਵਨ ਯਾਦ ਨੂੰ ਸਮਰਪਿਤ ਸਾਹੇਬ ਵਰਲਡ ਦਾ ਅਧਿਕਾਰਤ ਦਿਵਯ ਪ੍ਰਤੀਕ ਚਿੰਨ੍ਹ।',
+      en: 'The official sacred emblem of Saheb World dedicated to Satyanaam, Satguru Kabir Saheb, and the eternal teachings of Amarlok.',
+    },
+  },
+  {
+    id: 'seal-01',
+    order: 10,
+    mediaType: 'image',
+    imageUrl: '/images/seal_01.jpg',
+    tags: ['darshan', 'emblem', 'seal'],
+    title: {
+      hi: 'साहेब वर्ल्ड पावन राजमुद्रा (पंजाबी संस्करण)',
+      pb: 'ਸਾਹੇਬ ਵਰਲਡ ਪਾਵਨ ਰਾਜਮੁਦਰਾ (ਪੰਜਾਬੀ ਸੰਸਕਰਣ)',
+      en: 'Saheb World Sacred Seal (Punjabi Edition)',
+    },
+    subtitle: {
+      hi: 'पंजाबी (गुरुमुखी) साधना प्रमाणपत्रों और पावन समर्पण पत्रों पर अंकित होने वाली सत्यनाम एवं साहेब बंदगी की आधिकारिक राजमुद्रा।',
+      pb: 'ਪੰਜਾਬੀ (ਗੁਰਮੁਖੀ) ਸਾਧਨਾ ਸਰਟੀਫਿਕੇਟਾਂ ਅਤੇ ਪਾਵਨ ਸਮਰਪਣ ਪੱਤਰਾਂ ਉੱਤੇ ਅੰਕਿਤ ਹੋਣ ਵਾਲੀ ਸਤਯਨਾਮ ਤੇ ਸਾਹੇਬ ਬੰਦਗੀ ਦੀ ਅਧਿਕਾਰਤ ਰਾਜਮੁਦਰਾ।',
+      en: 'The official Gurmukhi ceremonial seal of Satyanaam and Saheb Bandagi imprinted upon Punjabi Swadhyay certificates and dedication cards.',
+    },
+  },
+  {
+    id: 'seal-02',
+    order: 11,
+    mediaType: 'image',
+    imageUrl: '/images/seal_02.jpg',
+    tags: ['darshan', 'emblem', 'seal'],
+    title: {
+      hi: 'साहेब वर्ल्ड पावन राजमुद्रा (हिन्दी संस्करण)',
+      pb: 'ਸਾਹੇਬ ਵਰਲਡ ਪਾਵਨ ਰਾਜਮੁਦਰਾ (ਹਿੰਦੀ ਸੰਸਕਰਣ)',
+      en: 'Saheb World Sacred Seal (Hindi Edition)',
+    },
+    subtitle: {
+      hi: 'हिन्दी स्वाध्याय प्रमाणपत्रों, साखी कार्ड्स और पावन आध्यात्मिक सम्मान पत्रों की प्रामाणिक सतगुरु कबीर साहेब राजमुद्रा।',
+      pb: 'ਹਿੰਦੀ ਸਵਾਧਿਆਏ ਸਰਟੀਫਿਕੇਟਾਂ, ਸਾਖੀ ਕਾਰਡਾਂ ਅਤੇ ਪਾਵਨ ਅਧਿਆਤਮਕ ਸਨਮਾਨ ਪੱਤਰਾਂ ਦੀ ਪ੍ਰਮਾਣਿਕ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਰਾਜਮੁਦਰਾ।',
+      en: 'The authentic Devanagari ceremonial seal of Satguru Kabir Saheb gracing Hindi Swadhyay certificates and sacred scripture keepsakes.',
+    },
+  },
+  {
+    id: 'seal-03',
+    order: 12,
+    mediaType: 'image',
+    imageUrl: '/images/seal_03.jpg',
+    tags: ['darshan', 'emblem', 'seal'],
+    title: {
+      hi: 'साहेब वर्ल्ड पावन राजमुद्रा (अंग्रेज़ी संस्करण)',
+      pb: 'ਸਾਹੇਬ ਵਰਲਡ ਪਾਵਨ ਰਾਜਮੁਦਰਾ (ਅੰਗਰੇਜ਼ੀ ਸੰਸਕਰਣ)',
+      en: 'Saheb World Sacred Seal (English Edition)',
+    },
+    subtitle: {
+      hi: 'अंग्रेज़ी स्वाध्याय प्रमाणपत्रों और वैश्विक साधक समुदाय के पावन दस्तावेजों के लिए सत्यनाम व साहेब बंदगी की आधिकारिक राजमुद्रा।',
+      pb: 'ਅੰਗਰੇਜ਼ੀ ਸਵਾਧਿਆਏ ਸਰਟੀਫਿਕੇਟਾਂ ਅਤੇ ਵਿਸ਼ਵ-ਵਿਆਪੀ ਸਾਧਕ ਭਾਈਚਾਰੇ ਦੇ ਪਾਵਨ ਦਸਤਾਵੇਜ਼ਾਂ ਲਈ ਸਤਯਨਾਮ ਤੇ ਸਾਹੇਬ ਬੰਦਗੀ ਦੀ ਅਧਿਕਾਰਤ ਰਾਜਮੁਦਰਾ।',
+      en: 'The official English ceremonial seal of Satyanaam and Saheb Bandagi used across global Swadhyay certificates and devotional publications.',
     },
   },
   {
     id: 'builtin-lotus',
-    order: 2,
+    order: 13,
     title: {
       pb: 'ਲਹਿਰਤਾਰਾ ਨੀਲ ਕਮਲ ਪ੍ਰਕਾਸ਼',
       en: 'Lahartara Sacred Lotus Manifestation',
@@ -336,7 +523,7 @@ export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
   },
   {
     id: 'builtin-jyoti',
-    order: 3,
+    order: 14,
     title: {
       pb: 'ਅਖੰਡ ਸਤਯਨਾਮ ਜੋਤਿ ਦਰਸ਼ਨ',
       en: 'Akhand Satyanaam Jyoti Darshan',
@@ -351,7 +538,7 @@ export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
   },
   {
     id: 'builtin-satyalok',
-    order: 4,
+    order: 15,
     title: {
       pb: 'ਅਮਰਲੋਕ ਤੇ ਸਤਿਲੋਕ ਧਿਆਨ ਮੰਡਲ',
       en: 'Satyalok & Amarlok Meditation Crest',
@@ -366,7 +553,7 @@ export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
   },
   {
     id: 'builtin-chouka',
-    order: 5,
+    order: 16,
     title: {
       pb: 'ਸਾਹੇਬ ਬੰਦਗੀ ਪਾਵਨ ਚੌਕਾ ਦਰਸ਼ਨ',
       en: 'Saheb Bandagi Sacred Sanctum',
@@ -402,12 +589,12 @@ export const CORE_SPIRITUAL_QA: ShankaBuiltinQaItem[] = [
     },
     answer: {
       hi: 'सत्यनाम वह अविनाशी, निराकार सारशब्द है जो सृष्टि के निर्माण से पूर्व भी था और सदैव रहेगा। सतगुरु कबीर साहेब के अनुसार समस्त वेदों, शास्त्रों, तीर्थों और तपस्याओं का परम सार एक सत्यनाम का अंतर-सुमिरन ही है।',
-      pb: 'ਸਤਯਨਾਮ ਉਹ ਅਵਿਨਾਸ਼ੀ ਸਾਰਸ਼ਬਦ ਹੈ ਜੋ ਸ੍ਰਿਸ਼ਟੀ ਤੋਂ ਪਹਿਲਾਂ ਵੀ ਸੀ ਤੇ ਸਦਾ ਰਹੇਗਾ। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਸਾਰੀ ਸਾਧਨਾ ਦਾ ਮੂਲ ਸਾਰ ਇੱਕ ਸਤਯਨਾਮ ਦਾ ਅੰਦਰੂਨੀ ਸਿਮਰਨ ਹੀ ਹੈ।',
+      pb: 'ਸਤਯਨਾਮ ਉਹ ਅਵਿਨਾਸ਼ੀ ਸਾਰਸ਼ਬਦ ਹੈ ਜੋ ਸ੍ਰਿਸ਼ਟੀ ਤੋਂ ਪਹਿਲਾਂ ਵੀ ਸੀ ਤੇ ਸਦਾ ਰਹੇਗਾ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਸਾਰੀ ਸਾਧਨਾ ਦਾ ਮੂਲ ਸਾਰ ਇੱਕ ਸਤਯਨਾਮ ਦਾ ਅੰਦਰੂਨੀ ਸਿਮਰਨ ਹੀ ਹੈ।',
       en: 'Satyanaam is the imperishable primal essence beyond form and time. According to Satguru Kabir Saheb, continuous inner remembrance of Satyanaam is the highest essence of all spiritual disciplines.',
     },
     vachan: {
       hi: 'सब तीरथ बरत औ दाना, सतगुरु शब्द बिना नहीं पाना । एक सत्यनाम जपो रे भाई, जा से अमरापुर घर जाई ॥',
-      pb: 'ਸਬ ਤੀਰਥ ਬਰਤ ਔ ਦਾਨਾ, ਸਤਿਗੁਰੂ ਸ਼ਬਦ ਬਿਨਾ ਨਹੀਂ ਪਾਨਾ । ਏਕ ਸਤਯਨਾਮ ਜਪੋ ਰੇ ਭਾਈ, ਜਾ ਸੇ ਅਮਰਾਪੁਰ ਘਰ ਜਾਈ ॥',
+      pb: 'ਸਬ ਤੀਰਥ ਬਰਤ ਔ ਦਾਨਾ, ਸਤਗੁਰੂ ਸ਼ਬਦ ਬਿਨਾ ਨਹੀਂ ਪਾਨਾ । ਏਕ ਸਤਯਨਾਮ ਜਪੋ ਰੇ ਭਾਈ, ਜਾ ਸੇ ਅਮਰਾਪੁਰ ਘਰ ਜਾਈ ॥',
       en: 'All pilgrimages and austerities remain incomplete without the Satguru’s Word; chant the One Satyanaam to attain the immortal abode.',
     },
   },
@@ -417,12 +604,12 @@ export const CORE_SPIRITUAL_QA: ShankaBuiltinQaItem[] = [
     category: 'tattva',
     question: {
       hi: 'सच्चे सतगुरु की पहचान क्या है और जीव के जीवन में गुरु कृपा का क्या महत्व है?',
-      pb: 'ਸੱਚੇ ਸਤਿਗੁਰੂ ਦੀ ਪਛਾਣ ਕੀ ਹੈ ਅਤੇ ਜੀਵਨ ਵਿੱਚ ਗੁਰੂ ਕਿਰਪਾ ਦਾ ਕੀ ਮਹੱਤਵ ਹੈ?',
+      pb: 'ਸੱਚੇ ਸਤਗੁਰੂ ਦੀ ਪਛਾਣ ਕੀ ਹੈ ਅਤੇ ਜੀਵਨ ਵਿੱਚ ਗੁਰੂ ਕਿਰਪਾ ਦਾ ਕੀ ਮਹੱਤਵ ਹੈ?',
       en: 'How do we recognize a true Satguru and why is the Satguru’s grace essential?',
     },
     answer: {
       hi: 'सच्चे सतगुरु वे हैं जो पर-निंदा, लोभ और पाखंड से मुक्त रहकर शिष्य को बाहर भटकाने के बजाय उसके ही घट (अंतर्मन) में सत्यनाम का भेद और दया-क्षमा-शील का सद्आचरण सिखाते हैं।',
-      pb: 'ਸੱਚੇ ਸਤਿਗੁਰੂ ਉਹ ਹਨ ਜੋ ਲੋਭ ਅਤੇ ਪਾਖੰਡ ਤੋਂ ਰਹਿਤ ਹੋ ਕੇ ਸ਼ਿਸ਼ ਨੂੰ ਬਾਹਰ ਭਟਕਾਉਣ ਦੀ ਬਜਾਏ ਉਸਦੇ ਆਪਣੇ ਹਿਰਦੇ ਵਿੱਚ ਸਤਯਨਾਮ ਦਾ ਭੇਦ ਤੇ ਦਇਆ-ਖਿਮਾ ਸਿਖਾਉਂਦੇ ਹਨ।',
+      pb: 'ਸੱਚੇ ਸਤਗੁਰੂ ਉਹ ਹਨ ਜੋ ਲੋਭ ਅਤੇ ਪਾਖੰਡ ਤੋਂ ਰਹਿਤ ਹੋ ਕੇ ਸ਼ਿਸ਼ ਨੂੰ ਬਾਹਰ ਭਟਕਾਉਣ ਦੀ ਬਜਾਏ ਉਸਦੇ ਆਪਣੇ ਹਿਰਦੇ ਵਿੱਚ ਸਤਯਨਾਮ ਦਾ ਭੇਦ ਤੇ ਦਇਆ-ਖਿਮਾ ਸਿਖਾਉਂਦੇ ਹਨ।',
       en: 'A true Satguru is free from greed and ostentation, guiding seekers inward to awaken Satyanaam and embody compassion, forgiveness, and humility.',
     },
     vachan: {

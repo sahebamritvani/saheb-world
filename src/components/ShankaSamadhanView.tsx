@@ -57,12 +57,12 @@ const CORE_SPIRITUAL_QA: QaItem[] = [
     },
     answer: {
       hi: 'सत्यनाम वह अविनाशी, निराकार सारशब्द है जो सृष्टि के निर्माण से पूर्व भी था और सदैव रहेगा। सतगुरु कबीर साहेब के अनुसार समस्त वेदों, शास्त्रों, तीर्थों और तपस्याओं का परम सार एक सत्यनाम का अंतर-सुमिरन ही है।',
-      pb: 'ਸਤਯਨਾਮ ਉਹ ਅਵਿਨਾਸ਼ੀ ਸਾਰਸ਼ਬਦ ਹੈ ਜੋ ਸ੍ਰਿਸ਼ਟੀ ਤੋਂ ਪਹਿਲਾਂ ਵੀ ਸੀ ਤੇ ਸਦਾ ਰਹੇਗਾ। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਸਾਰੀ ਸਾਧਨਾ ਦਾ ਮੂਲ ਸਾਰ ਇੱਕ ਸਤਯਨਾਮ ਦਾ ਅੰਦਰੂਨੀ ਸਿਮਰਨ ਹੀ ਹੈ।',
+      pb: 'ਸਤਯਨਾਮ ਉਹ ਅਵਿਨਾਸ਼ੀ ਸਾਰਸ਼ਬਦ ਹੈ ਜੋ ਸ੍ਰਿਸ਼ਟੀ ਤੋਂ ਪਹਿਲਾਂ ਵੀ ਸੀ ਤੇ ਸਦਾ ਰਹੇਗਾ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਸਾਰੀ ਸਾਧਨਾ ਦਾ ਮੂਲ ਸਾਰ ਇੱਕ ਸਤਯਨਾਮ ਦਾ ਅੰਦਰੂਨੀ ਸਿਮਰਨ ਹੀ ਹੈ।',
       en: 'Satyanaam is the imperishable primal essence beyond form and time. According to Satguru Kabir Saheb, continuous inner remembrance of Satyanaam is the highest essence of all spiritual disciplines.',
     },
     vachan: {
       hi: 'सब तीरथ बरत औ दाना, सतगुरु शब्द बिना नहीं पाना । एक सत्यनाम जपो रे भाई, जा से अमरापुर घर जाई ॥',
-      pb: 'ਸਬ ਤੀਰਥ ਬਰਤ ਔ ਦਾਨਾ, ਸਤਿਗੁਰੂ ਸ਼ਬਦ ਬਿਨਾ ਨਹੀਂ ਪਾਨਾ । ਏਕ ਸਤਯਨਾਮ ਜਪੋ ਰੇ ਭਾਈ, ਜਾ ਸੇ ਅਮਰਾਪੁਰ ਘਰ ਜਾਈ ॥',
+      pb: 'ਸਬ ਤੀਰਥ ਬਰਤ ਔ ਦਾਨਾ, ਸਤਗੁਰੂ ਸ਼ਬਦ ਬਿਨਾ ਨਹੀਂ ਪਾਨਾ । ਏਕ ਸਤਯਨਾਮ ਜਪੋ ਰੇ ਭਾਈ, ਜਾ ਸੇ ਅਮਰਾਪੁਰ ਘਰ ਜਾਈ ॥',
       en: 'All pilgrimages and austerities remain incomplete without the Satguru’s Word; chant the One Satyanaam to attain the immortal abode.',
     },
   },
@@ -71,12 +71,12 @@ const CORE_SPIRITUAL_QA: QaItem[] = [
     category: 'tattva',
     question: {
       hi: 'सच्चे सतगुरु की पहचान क्या है और जीव के जीवन में गुरु कृपा का क्या महत्व है?',
-      pb: 'ਸੱਚੇ ਸਤਿਗੁਰੂ ਦੀ ਪਛਾਣ ਕੀ ਹੈ ਅਤੇ ਜੀਵਨ ਵਿੱਚ ਗੁਰੂ ਕਿਰਪਾ ਦਾ ਕੀ ਮਹੱਤਵ ਹੈ?',
+      pb: 'ਸੱਚੇ ਸਤਗੁਰੂ ਦੀ ਪਛਾਣ ਕੀ ਹੈ ਅਤੇ ਜੀਵਨ ਵਿੱਚ ਗੁਰੂ ਕਿਰਪਾ ਦਾ ਕੀ ਮਹੱਤਵ ਹੈ?',
       en: 'How do we recognize a true Satguru and why is the Satguru’s grace essential?',
     },
     answer: {
       hi: 'सच्चे सतगुरु वे हैं जो पर-निंदा, लोभ और पाखंड से मुक्त रहकर शिष्य को बाहर भटकाने के बजाय उसके ही घट (अंतर्मन) में सत्यनाम का भेद और दया-क्षमा-शील का सद्आचरण सिखाते हैं।',
-      pb: 'ਸੱਚੇ ਸਤਿਗੁਰੂ ਉਹ ਹਨ ਜੋ ਲੋਭ ਅਤੇ ਪਾਖੰਡ ਤੋਂ ਰਹਿਤ ਹੋ ਕੇ ਸ਼ਿਸ਼ ਨੂੰ ਬਾਹਰ ਭਟਕਾਉਣ ਦੀ ਬਜਾਏ ਉਸਦੇ ਆਪਣੇ ਹਿਰਦੇ ਵਿੱਚ ਸਤਯਨਾਮ ਦਾ ਭੇਦ ਤੇ ਦਇਆ-ਖਿਮਾ ਸਿਖਾਉਂਦੇ ਹਨ।',
+      pb: 'ਸੱਚੇ ਸਤਗੁਰੂ ਉਹ ਹਨ ਜੋ ਲੋਭ ਅਤੇ ਪਾਖੰਡ ਤੋਂ ਰਹਿਤ ਹੋ ਕੇ ਸ਼ਿਸ਼ ਨੂੰ ਬਾਹਰ ਭਟਕਾਉਣ ਦੀ ਬਜਾਏ ਉਸਦੇ ਆਪਣੇ ਹਿਰਦੇ ਵਿੱਚ ਸਤਯਨਾਮ ਦਾ ਭੇਦ ਤੇ ਦਇਆ-ਖਿਮਾ ਸਿਖਾਉਂਦੇ ਹਨ।',
       en: 'A true Satguru is free from greed and ostentation, guiding seekers inward to awaken Satyanaam and embody compassion, forgiveness, and humility.',
     },
     vachan: {
@@ -320,7 +320,7 @@ export const ShankaSamadhanView: React.FC<ShankaSamadhanViewProps> = ({ language
         </p>
         <h2 style={{ color: theme.sacredMaroon }} className="text-xl sm:text-3xl font-black font-serif leading-tight">
           {language === 'pb'
-            ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਅਧਿਆਤਮਿਕ ਸ਼ੰਕਾ-ਸਮਾਧਾਨ ਤੇ ਸਤਿਗੁਰੂ ਬਚਨ'
+            ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਅਧਿਆਤਮਿਕ ਸ਼ੰਕਾ-ਸਮਾਧਾਨ ਤੇ ਸਤਗੁਰੂ ਬਚਨ'
             : language === 'en'
             ? 'Satguru Kabir Spiritual Q&A & Satguru Vachan'
             : 'सतगुरु कबीर आध्यात्मिक शंका-समाधान एवं सतगुरु वचन'}
@@ -381,7 +381,7 @@ export const ShankaSamadhanView: React.FC<ShankaSamadhanViewProps> = ({ language
         {(
           [
             { id: 'all', label: { hi: 'सभी प्रश्न', pb: 'ਸਾਰੇ ਪ੍ਰਸ਼ਨ', en: 'All Questions' } },
-            { id: 'tattva', label: { hi: 'तत्त्वज्ञान व सतगुरु', pb: 'ਤੱਤ-ਗਿਆਨ ਤੇ ਸਤਿਗੁਰੂ', en: 'Essence & Satguru' } },
+            { id: 'tattva', label: { hi: 'तत्त्वज्ञान व सतगुरु', pb: 'ਤੱਤ-ਗਿਆਨ ਤੇ ਸਤਗੁਰੂ', en: 'Essence & Satguru' } },
             { id: 'sadhana', label: { hi: 'मन व साधना', pb: 'ਮਨ ਤੇ ਸਾਧਨਾ', en: 'Mind & Sadhana' } },
             { id: 'maryada', label: { hi: 'अहिंसा व मर्यादा', pb: 'ਅਹਿੰਸਾ ਤੇ ਮਰਿਆਦਾ', en: 'Ethics & Purity' } },
             { id: 'chouka', label: { hi: 'चौका-आरती विधि', pb: 'ਚੌਕਾ-ਆਰਤੀ ਵਿਧੀ', en: 'Chouka Vidhi' } },
@@ -420,7 +420,7 @@ export const ShankaSamadhanView: React.FC<ShankaSamadhanViewProps> = ({ language
             <Sparkles className="w-4 h-4 text-amber-600" />
             <span>
               {language === 'pb'
-                ? 'ਸਤਿਗੁਰੂ ਵਾਣੀ ਅਨੁਸਾਰ ਸਮਾਧਾਨ:'
+                ? 'ਸਤਗੁਰੂ ਵਾਣੀ ਅਨੁਸਾਰ ਸਮਾਧਾਨ:'
                 : language === 'en'
                 ? 'Guidance from Satguru Vani:'
                 : 'सतगुरु वाणी अनुसार समाधान:'}
@@ -498,7 +498,7 @@ export const ShankaSamadhanView: React.FC<ShankaSamadhanViewProps> = ({ language
                       className="p-3.5 rounded-xl border text-center space-y-1"
                     >
                       <span className="text-[10px] font-bold font-serif uppercase tracking-wider text-amber-700 dark:text-amber-300 block">
-                        {language === 'pb' ? '✦ ਸਤਿਗੁਰੂ ਬਚਨ ✦' : language === 'en' ? '✦ Satguru Vachan ✦' : '✦ सतगुरु वचन ✦'}
+                        {language === 'pb' ? '✦ ਸਤਗੁਰੂ ਬਚਨ ✦' : language === 'en' ? '✦ Satguru Vachan ✦' : '✦ सतगुरु वचन ✦'}
                       </span>
                       <p style={{ color: theme.sacredMaroon }} className="text-sm sm:text-base font-bold font-serif whitespace-pre-line">
                         {vText}

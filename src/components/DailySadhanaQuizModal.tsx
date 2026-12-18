@@ -399,7 +399,7 @@ export const DailySadhanaQuizModal: React.FC<DailySadhanaQuizModalProps> = ({
                 </h3>
                 <p style={{ color: isDarkMode ? '#FDE68A' : theme.textSecondary }} className="text-xs sm:text-sm font-serif">
                   {language === 'pb'
-                    ? `ਤੁਸੀਂ ${quizQuestions.length} ਵਿੱਚੋਂ ${score} ਪ੍ਰਸ਼ਨਾਂ ਦੇ ਉੱਤਰ ਸਫਲਤਾਪੂਰਵਕ ਦਿੱਤੇ। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਕਿਰਪਾ ਸਦਾ ਬਣੀ ਰਹੇ।`
+                    ? `ਤੁਸੀਂ ${quizQuestions.length} ਵਿੱਚੋਂ ${score} ਪ੍ਰਸ਼ਨਾਂ ਦੇ ਉੱਤਰ ਸਫਲਤਾਪੂਰਵਕ ਦਿੱਤੇ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਕਿਰਪਾ ਸਦਾ ਬਣੀ ਰਹੇ।`
                     : language === 'en'
                     ? `You scored ${score} out of ${quizQuestions.length}. May the divine wisdom of Satguru Kabir Saheb shine in your life.`
                     : `आपने ${quizQuestions.length} में से ${score} प्रश्नों का सटीक उत्तर दिया। सतगुरु कबीर साहेब की पावन कृपा सदैव बनी रहे।`}

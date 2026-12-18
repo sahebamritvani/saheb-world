@@ -299,7 +299,7 @@ export const StorageCapacityReport: React.FC<StorageCapacityReportProps> = ({
                     isHi
                       ? 'क्या आप सचमुच पूरे साहेबवर्ल्ड ऐप के डेटा और स्थानीय फ़ाइलों को मिटाना चाहते हैं? आपकी प्रगति और डायरी दोनों स्थायी रूप से डिलीट हो जाएंगे।'
                       : isPb
-                      ? 'ਕੀ ਤੁਸੀਂ ਸੱਚਮੁੱਚ ਸਾਹੇਬਵਰਲਡ ਐਪ ਦਾ ਸਾਰਾ ਸਥਾਨਕ ਡੇਟਾ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ? ਤੁਹਾਡੀ ਪ੍ਰਗਤੀ ਤੇ ਡਾਇਰੀ ਦੋਵੇਂ ਹਮੇਸ਼ਾ ਲਈ ਮਿਟ ਜਾਣਗੀਆਂ।'
+                      ? 'ਕੀ ਤੁਸੀਂ ਸੱਚਮੁੱਚ ਸਾਹੇਬ ਵਰਲਡ ਐਪ ਦਾ ਸਾਰਾ ਸਥਾਨਕ ਡੇਟਾ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ? ਤੁਹਾਡੀ ਪ੍ਰਗਤੀ ਤੇ ਡਾਇਰੀ ਦੋਵੇਂ ਹਮੇਸ਼ਾ ਲਈ ਮਿਟ ਜਾਣਗੀਆਂ।'
                       : 'This will perform a full factory reset of SahebWorld, clearing all progress, custom themes, goals, and spiritual diary logs. Are you absolutely certain?'
                   )}
                 </p>

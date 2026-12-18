@@ -283,7 +283,7 @@ export const ULATVASI_BATCH_46_TO_60: UlatvasiQuestion[] = [
       en: 'Washerman = Satguru; Dirt = Sins of mind; Cleaning agent = Naam Simran.'
     },
     symbols: [
-      { symbol: 'धोबिया (Washerman)', meaning: { hi: 'सतगुरु / जाग्रत विवेक', pb: 'ਸਤਿਗੁਰੂ / ਜਾਗਰੂਕ ਬੁੱਧੀ', en: 'Satguru / Awakened Discernment' } },
+      { symbol: 'धोबिया (Washerman)', meaning: { hi: 'सतगुरु / जाग्रत विवेक', pb: 'ਸਤਗੁਰੂ / ਜਾਗਰੂਕ ਬੁੱਧੀ', en: 'Satguru / Awakened Discernment' } },
       { symbol: 'बिना पानी मैल नसावै (Cleansing Dirt)', meaning: { hi: 'नाम-सिमरन द्वारा मन शुद्धि', pb: 'ਨਾਮ ਸਿਮਰਨ ਨਾਲ ਮਨ ਦੀ ਸ਼ੁੱਧੀ', en: 'Purification of Mind via Naam Simran' } }
     ],
     question: {
@@ -301,7 +301,7 @@ export const ULATVASI_BATCH_46_TO_60: UlatvasiQuestion[] = [
       headline: { hi: 'नाम-सिमरन से मन की परम शुद्धि', pb: 'ਨਾਮ ਨਾਲ ਮਨ ਦੀ ਸ਼ੁੱਧੀ', en: 'Inner Purification through Naam Remembrance' },
       deepMeaning: {
         hi: 'सतगुरु ज्ञान का ऐसा धोबी है जो किसी बाहरी पानी या साबुन के बिना केवल सत्यनाम के सिमरन से जीव के मन पर जन्म-जन्मांतर से जमे विकारों व पापों के मैल को नष्ट कर देता है।',
-        pb: 'ਸਤਿਗੁਰੂ ਨਾਮ ਸਿਮਰਨ ਨਾਲ ਜਨਮਾਂ-ਜਨਮਾਂ ਦੇ ਪਾਪ ਮਿਟਾ ਦਿੰਦਾ ਹੈ।',
+        pb: 'ਸਤਗੁਰੂ ਨਾਮ ਸਿਮਰਨ ਨਾਲ ਜਨਮਾਂ-ਜਨਮਾਂ ਦੇ ਪਾਪ ਮਿਟਾ ਦਿੰਦਾ ਹੈ।',
         en: 'Satguru cleanses accumulated mental impurities of births without external tools, solely through Naam Simran.'
       },
       kabirPhilosophy: {
@@ -633,7 +633,7 @@ export const ULATVASI_BATCH_46_TO_60: UlatvasiQuestion[] = [
     title: { hi: '48. सुई की नोक पर पहाड़', pb: '48. ਸੂਈ ਦੀ ਨੋਕ ਤੇ ਹਾਥੀ', en: '48. Mountain on Needle\'s Tip' },
     verse: {
       hi: '"सुई की नोक पर हस्ती समाना, राई में पर्वत ओट। कहै कबीर सुनो हो संतो, यह सतगुरु की चोट॥"',
-      pb: '"ਸੂਈ ਕੀ ਨੋਕ ਪਰ ਹਸਤੀ ਸਮਾਨਾ, ਰਾਈ ਵਿੱਚ ਪਰਵਤ ਓਟ। ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਹੋ ਸੰਤੋ, ਇਹ ਸਤਿਗੁਰੂ ਕੀ ਚੋਟ॥"',
+      pb: '"ਸੂਈ ਕੀ ਨੋਕ ਪਰ ਹਸਤੀ ਸਮਾਨਾ, ਰਾਈ ਵਿੱਚ ਪਰਵਤ ਓਟ। ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਹੋ ਸੰਤੋ, ਇਹ ਸਤਗੁਰੂ ਕੀ ਚੋਟ॥"',
       en: '"An elephant fits on a needle\'s tip, a mountain hides behind a mustard seed. Says Kabir listen saints, this is Satguru\'s blow."'
     },
     literalParadox: {
@@ -665,7 +665,7 @@ export const ULATVASI_BATCH_46_TO_60: UlatvasiQuestion[] = [
       headline: { hi: 'सतगुरु ज्ञान से अहंकार समेटना', pb: 'ਗੁਰੂ ਗਿਆਨ ਨਾਲ ਹੰਕਾਰ ਦਾ ਨਾਸ਼', en: 'Subduing Ego through Satguru\'s Wisdom' },
       deepMeaning: {
         hi: 'जब सतगुरु के ज्ञान का बाण लगता है, तो मन इतना सूक्ष्म व एकाग्र हो जाता है कि पहाड़ जैसे कर्मों के बोझ और हाथी जैसे विशाल अहंकार को पल भर में समेटकर शून्य कर देता है।',
-        pb: 'ਸਤਿਗੁਰੂ ਦੇ ਗਿਆਨ ਨਾਲ ਮਨ ਸੂਖਮ ਹੁੰਦਾ ਹੈ ਅਤੇ ਹੰਕਾਰ ਮਿਟ ਜਾਂਦਾ ਹੈ।',
+        pb: 'ਸਤਗੁਰੂ ਦੇ ਗਿਆਨ ਨਾਲ ਮਨ ਸੂਖਮ ਹੁੰਦਾ ਹੈ ਅਤੇ ਹੰਕਾਰ ਮਿਟ ਜਾਂਦਾ ਹੈ।',
         en: 'Satguru\'s wisdom strikes the heart, making consciousness so subtle that mountain-like karmic burdens vanish into Shunyata.'
       },
       kabirPhilosophy: {

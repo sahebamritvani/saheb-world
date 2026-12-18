@@ -84,7 +84,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -173,7 +173,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -262,7 +262,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -351,7 +351,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -440,7 +440,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -467,7 +467,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
     },
     "literalParadox": {
       "hi": "सतगुरु कबीर साहेब बाहरी मूर्तिपूजा पर करारी चोट कर रहे हैं।",
-      "pb": "ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਬਾਹਰੀ ਮੂਰ੍ਤਿਪੂਜਾ ਪਰ ਕਰਾਰੀ ਚੋਟ ਕਰ ਰਹੇ ਹੈਂ ।",
+      "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਬਾਹਰੀ ਮੂਰ੍ਤਿਪੂਜਾ ਪਰ ਕਰਾਰੀ ਚੋਟ ਕਰ ਰਹੇ ਹੈਂ ।",
       "en": "Spiritual Insight: kbeer saaheb baahree moortipoojaa pr kraaree chot kr rhe hain "
     },
     "clueHint": {
@@ -519,7 +519,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "deepMeaning": {
         "hi": "सतगुरु कबीर साहेब बाहरी मूर्तिपूजा पर करारी चोट कर रहे हैं। परमात्मा किसी निर्जीव पत्थर में नहीं, बल्कि हर जीवित मनुष्य के भीतर वास करता है। कर्म ऐसा होना चाहिए जिससे संसार का भला हो, न कि सिर्फ दिखावे का पाखंड।",
-        "pb": "ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਬਾਹਰੀ ਮੂਰ੍ਤਿਪੂਜਾ ਪਰ ਕਰਾਰੀ ਚੋਟ ਕਰ ਰਹੇ ਹੈਂ । ਪਰਮਾਤ੍ਮਾ ਕਿਸੀ ਨਿਰ੍ਜੀਵ ਪਤ੍ਥਰ ਮੇਂ ਨਹੀਂ, ਬਲ੍ਕਿ ਹਰ ਜੀਵਿਤ ਮਨੁਸ਼੍ਯ ਕੇ ਭੀਤਰ ਵਾਸ ਕਰਤਾ ਹੈ । ਕਰ੍ਮ ਐਸਾ ਹੋਨਾ ਚਾਹਿਏ ਜਿਸਸੇ ਸਂਸਾਰ ਕਾ ਭਲਾ ਹੋ, ਨ ਕਿ ਸਿਰ੍ਫ ਦਿਖਾਵੇ ਕਾ ਪਾਖਂਡ ।",
+        "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਬਾਹਰੀ ਮੂਰ੍ਤਿਪੂਜਾ ਪਰ ਕਰਾਰੀ ਚੋਟ ਕਰ ਰਹੇ ਹੈਂ । ਪਰਮਾਤ੍ਮਾ ਕਿਸੀ ਨਿਰ੍ਜੀਵ ਪਤ੍ਥਰ ਮੇਂ ਨਹੀਂ, ਬਲ੍ਕਿ ਹਰ ਜੀਵਿਤ ਮਨੁਸ਼੍ਯ ਕੇ ਭੀਤਰ ਵਾਸ ਕਰਤਾ ਹੈ । ਕਰ੍ਮ ਐਸਾ ਹੋਨਾ ਚਾਹਿਏ ਜਿਸਸੇ ਸਂਸਾਰ ਕਾ ਭਲਾ ਹੋ, ਨ ਕਿ ਸਿਰ੍ਫ ਦਿਖਾਵੇ ਕਾ ਪਾਖਂਡ ।",
         "en": "Spiritual Insight: kbeer saaheb baahree moortipoojaa pr kraaree chot kr rhe hain | prmaatmaa kisee nirjeev ptthr men nheen, blki hr jeevit mnushy ke bheetr vaas krtaa hai | krm aisaa honaa chaahie jisse snsaar kaa bhlaa ho, n ki sirph dikhaave kaa paakhnd |"
       },
       "kabirPhilosophy": {
@@ -529,7 +529,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -618,7 +618,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -707,7 +707,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -796,7 +796,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -885,7 +885,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -974,7 +974,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -1063,7 +1063,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -1152,7 +1152,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -1241,7 +1241,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -1320,7 +1320,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "deepMeaning": {
         "hi": "यहाँ 'पाप' का अर्थ है 'पा-प' यानी 'पाना' + 'पद' (परम पद)। जो साधक उस परम पद को प्राप्त कर लेता है, उसे ही हरि मिलते हैं। सतगुरु कबीर साहेब संसारी पाप की नहीं, बल्कि परम पद को पाने की बात कर रहे हैं।",
-        "pb": "ਯਹਾਁ 'ਪਾਪ' ਕਾ ਅਰ੍ਥ ਹੈ 'ਪਾ-ਪ' ਯਾਨੀ 'ਪਾਨਾ' + 'ਪਦ' (ਪਰਮ ਪਦ) । ਜੋ ਸਾਧਕ ਉਸ ਪਰਮ ਪਦ ਕੋ ਪ੍ਰਾਪ੍ਤ ਕਰ ਲੇਤਾ ਹੈ, ਉਸੇ ਹੀ ਹਰਿ ਮਿਲਤੇ ਹੈਂ । ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸਂਸਾਰੀ ਪਾਪ ਕੀ ਨਹੀਂ, ਬਲ੍ਕਿ ਪਰਮ ਪਦ ਕੋ ਪਾਨੇ ਕੀ ਬਾਤ ਕਰ ਰਹੇ ਹੈਂ ।",
+        "pb": "ਯਹਾਁ 'ਪਾਪ' ਕਾ ਅਰ੍ਥ ਹੈ 'ਪਾ-ਪ' ਯਾਨੀ 'ਪਾਨਾ' + 'ਪਦ' (ਪਰਮ ਪਦ) । ਜੋ ਸਾਧਕ ਉਸ ਪਰਮ ਪਦ ਕੋ ਪ੍ਰਾਪ੍ਤ ਕਰ ਲੇਤਾ ਹੈ, ਉਸੇ ਹੀ ਹਰਿ ਮਿਲਤੇ ਹੈਂ । ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸਂਸਾਰੀ ਪਾਪ ਕੀ ਨਹੀਂ, ਬਲ੍ਕਿ ਪਰਮ ਪਦ ਕੋ ਪਾਨੇ ਕੀ ਬਾਤ ਕਰ ਰਹੇ ਹੈਂ ।",
         "en": "Spiritual Insight: yhaan 'paap' kaa arth hai 'paa-p' yaanee 'paanaa' + 'pd' (prm pd) | jo saadhk us prm pd ko praapt kr letaa hai, use hee hri milte hain | kbeer saaheb snsaaree paap kee nheen, blki prm pd ko paane kee baat kr rhe hain |"
       },
       "kabirPhilosophy": {
@@ -1330,7 +1330,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -1419,7 +1419,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -1508,7 +1508,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -1597,7 +1597,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -1686,7 +1686,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -1775,7 +1775,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -1864,7 +1864,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -1953,7 +1953,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -2042,7 +2042,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -2131,7 +2131,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -2220,7 +2220,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -2309,7 +2309,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },
@@ -2398,7 +2398,7 @@ export const ULATVASI_BATCH_4_TO_30: UlatvasiQuestion[] = [
       },
       "parakhiInsight": {
         "hi": "सतगुरु के शब्द को पारखकर ही इस गूढ़ उलटबांसी का वास्तविक योग घटित होता है।",
-        "pb": "ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
+        "pb": "ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਨਾਲ ਹੀ ਇਸ ਦਾ ਸੱਚਾ ਭੇਦ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।",
         "en": "Through the Satguru’s discerning Word, this mystic reversal awakens in consciousness."
       }
     },

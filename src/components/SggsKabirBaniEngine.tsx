@@ -489,10 +489,10 @@ export const SggsKabirBaniEngine: React.FC<SggsKabirBaniEngineProps> = ({ onBack
             </h1>
             <p className="text-xs sm:text-sm text-amber-100/90 font-serif max-w-3xl mt-1.5 leading-relaxed">
               {language === 'pb'
-                ? 'ਪੰਚਮ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਵੱਲੋਂ ਸ੍ਰੀ ਆਦਿ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਵਿੱਚ ਸੁਭਾਇਮਾਨ ੨੨੭ ਸ਼ਬਦ (੧੭ ਰਾਗ), ੨੪੩ ਸਲੋਕ, ਬਾਵਨ ਅੱਖਰੀ ਤੇ ਥਿਤੀ ਬਾਣੀ ਦਾ ਸਰਬੋਤਮ ਸੰਕਲਨ।'
+                ? 'ਪੰਚਮ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਵੱਲੋਂ ਸ੍ਰੀ ਆਦਿ ਗ੍ਰੰਥ ਸਾਹੇਬ ਜੀ ਵਿੱਚ ਸੁਭਾਇਮਾਨ ੨੨੭ ਸ਼ਬਦ (੧੭ ਰਾਗ), ੨੪੩ ਸਲੋਕ, ਬਾਵਨ ਅੱਖਰੀ ਤੇ ਥਿਤੀ ਬਾਣੀ ਦਾ ਸਰਬੋਤਮ ਸੰਕਲਨ।'
                 : language === 'en'
-                ? 'Authentic collection of 227 Shabads (17 Raags), 243 Saloks, Bavan Akhree & Thiti enshrined by Fifth Master Sri Guru Arjan Dev Ji in Sri Adi Granth Sahib Ji.'
-                : 'पंचम पातशाह श्री गुरु अर्जन देव जी द्वारा श्री आदि ग्रंथ साहिब में प्रतिष्ठित २२७ शब्द (१७ राग), २४३ सलोक, बावन अखरी एवं पावन पदों का प्रामाणिक दिव्य ज्ञान-इंजन।'}
+                ? 'Authentic collection of 227 Shabads (17 Raags), 243 Saloks, Bavan Akhree & Thiti enshrined by Fifth Master Sri Guru Arjan Dev Ji in Sri Adi Granth Saheb Ji.'
+                : 'पंचम पातशाह श्री गुरु अर्जन देव जी द्वारा श्री आदि ग्रंथ साहेब में प्रतिष्ठित २२७ शब्द (१७ राग), २४३ सलोक, बावन अखरी एवं पावन पदों का प्रामाणिक दिव्य ज्ञान-इंजन।'}
             </p>
           </div>
 
@@ -921,7 +921,7 @@ export const SggsKabirBaniEngine: React.FC<SggsKabirBaniEngineProps> = ({ onBack
                 <Music className="w-5 h-5 text-amber-600" />
                 <h3 className="font-serif font-black text-base sm:text-lg" style={{ color: theme.sacredMaroon }}>
                   {language === 'pb'
-                    ? 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦੇ ੨੧ ਰਾਗ ਤੇ ਅਧਿਆਇ ਵਿੱਚ ਸਤਿਗੁਰੂ ਕਬੀਰ ਬਾਣੀ'
+                    ? 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦੇ ੨੧ ਰਾਗ ਤੇ ਅਧਿਆਇ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਬਾਣੀ'
                     : language === 'en'
                     ? 'Kabir Bani Across All 21 Ragas & Chapters in Sri Guru Granth Sahib Ji'
                     : 'श्री गुरु ग्रंथ साहिब जी के २१ रागों एवं अध्यायों में कबीर वाणी'}
@@ -981,7 +981,7 @@ export const SggsKabirBaniEngine: React.FC<SggsKabirBaniEngineProps> = ({ onBack
               <div>
                 <h3 className="font-serif font-black text-lg sm:text-2xl" style={{ color: theme.sacredMaroon }}>
                   {language === 'pb'
-                    ? 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਵਿੱਚ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਾਣੀ'
+                    ? 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਾਣੀ'
                     : language === 'en'
                     ? 'Sacred Bani of Satguru Kabir Saheb in Sri Guru Granth Sahib Ji'
                     : 'श्री गुरु ग्रंथ साहिब जी में सतगुरु कबीर साहेब की पावन वाणी'}
@@ -1115,7 +1115,7 @@ export const SggsKabirBaniEngine: React.FC<SggsKabirBaniEngineProps> = ({ onBack
 
                   <p>
                     {language === 'pb'
-                      ? 'ਇਸੇ ਕਰਕੇ, ਸ੍ਰੀ ਆਦਿ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਵਿੱਚ ਸ਼ਾਮਲ ਕੀਤੇ ਗਏ ਸਾਰੇ ੧੫ ਭਗਤਾਂ ਵਿੱਚੋਂ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਾਣੀ ਨੂੰ ਸਭ ਤੋਂ ਉੱਚਾ, ਆਦਰਯੋਗ ਅਤੇ ਵਿਸ਼ਿਸ਼ਟ ਸਥਾਨ ਦਿੱਤਾ ਗਿਆ। ਇਹ ਸੰਗਮ ਦਰਸਾਉਂਦਾ ਹੈ ਕਿ ਸੱਚੀ ਅਧਿਆਤਮਿਕਤਾ ਕਿਸੇ ਖ਼ਾਸ ਵਰਗ ਜਾਂ ਫ਼ਿਰਕੇ ਤੱਕ ਸੀਮਿਤ ਨਹੀਂ ਹੈ, ਬਲਕਿ ਇਹ ਸਰਬ-ਸਾਂਝੀ ਹੈ।'
+                      ? 'ਇਸੇ ਕਰਕੇ, ਸ੍ਰੀ ਆਦਿ ਗ੍ਰੰਥ ਸਾਹੇਬ ਜੀ ਵਿੱਚ ਸ਼ਾਮਲ ਕੀਤੇ ਗਏ ਸਾਰੇ ੧੫ ਭਗਤਾਂ ਵਿੱਚੋਂ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਾਣੀ ਨੂੰ ਸਭ ਤੋਂ ਉੱਚਾ, ਆਦਰਯੋਗ ਅਤੇ ਵਿਸ਼ਿਸ਼ਟ ਸਥਾਨ ਦਿੱਤਾ ਗਿਆ। ਇਹ ਸੰਗਮ ਦਰਸਾਉਂਦਾ ਹੈ ਕਿ ਸੱਚੀ ਅਧਿਆਤਮਿਕਤਾ ਕਿਸੇ ਖ਼ਾਸ ਵਰਗ ਜਾਂ ਫ਼ਿਰਕੇ ਤੱਕ ਸੀਮਿਤ ਨਹੀਂ ਹੈ, ਬਲਕਿ ਇਹ ਸਰਬ-ਸਾਂਝੀ ਹੈ।'
                       : language === 'en'
                       ? 'For this reason, among all 15 Bhagats enshrined in Sri Guru Granth Sahib Ji, Satguru Kabir Saheb’s Bani occupies the most expansive and revered place—testifying that Universal Truth transcends geography, creed, and social boundaries.'
                       : 'इसीलिए, सभी १५ भक्तों में से सतगुरु कबीर साहेब की वाणी को गुरु ग्रंथ साहिब जी में सबसे ऊंचा और विशिष्ट स्थान दिया गया। यह दिव्य समागम इस बात का प्रत्यक्ष प्रमाण है कि सत्य केवल एक है और वह किसी भौगोलिक सीमा या जाति के बंधन में नहीं बंधा है।'}

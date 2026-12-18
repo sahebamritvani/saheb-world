@@ -56,7 +56,7 @@ export const QUICK_ASSISTANT_TOPICS: QuickAssistantTopic[] = [
     },
     guidance: {
       hi: 'सतगुरु कबीर साहेब के अनुसार समस्त वेदों, तीर्थों और साधनाओं का परम सार "सत्यनाम" का अविरल आंतरिक सुमिरन है। श्वास-श्वास में सत्यनाम का स्मरण जीव को भवसागर से पार कर अमरलोक का अधिकारी बनाता है।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਸਾਰੀ ਸਾਧਨਾ ਦਾ ਮੂਲ ਸਾਰ "ਸਤਯਨਾਮ" ਦਾ ਅੰਦਰੂਨੀ ਸਿਮਰਨ ਹੈ। ਹਰ ਸੁਆਸ ਨਾਲ ਸਤਯਨਾਮ ਦਾ ਸਿਮਰਨ ਜੀਵ ਨੂੰ ਭਵਸਾਗਰ ਤੋਂ ਪਾਰ ਕਰਦਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਸਾਰੀ ਸਾਧਨਾ ਦਾ ਮੂਲ ਸਾਰ "ਸਤਯਨਾਮ" ਦਾ ਅੰਦਰੂਨੀ ਸਿਮਰਨ ਹੈ। ਹਰ ਸੁਆਸ ਨਾਲ ਸਤਯਨਾਮ ਦਾ ਸਿਮਰਨ ਜੀਵ ਨੂੰ ਭਵਸਾਗਰ ਤੋਂ ਪਾਰ ਕਰਦਾ ਹੈ।',
       en: 'According to Satguru Kabir Saheb, the supreme essence of all spiritual practice is continuous inner remembrance (Sumiran) of Satyanaam, carrying the soul beyond fear and illusion.',
     },
   },
@@ -82,17 +82,17 @@ export const QUICK_ASSISTANT_TOPICS: QuickAssistantTopic[] = [
     id: 'satguru-sharan',
     label: {
       hi: 'सतगुरु शरण',
-      pb: 'ਸਤਿਗੁਰੂ ਸ਼ਰਨ',
+      pb: 'ਸਤਗੁਰੂ ਸ਼ਰਨ',
       en: 'Satguru Sharan',
     },
     query: {
       hi: 'सतगुरु शरण गुरु महिमा कृपा चरण',
-      pb: 'ਸਤਿਗੁਰੂ ਸ਼ਰਨ ਗੁਰੂ ਮਹਿਮਾ ਕਿਰਪਾ ਚਰਨ',
+      pb: 'ਸਤਗੁਰੂ ਸ਼ਰਨ ਗੁਰੂ ਮਹਿਮਾ ਕਿਰਪਾ ਚਰਨ',
       en: 'Satguru guru grace refuge surrender',
     },
     guidance: {
       hi: 'बिना सतगुरु की कृपा और ज्ञान-दीपक के सत्य का मार्ग नहीं मिलता। सतगुरु ही संशय का अंधकार मिटाकर जीव को सत्यनाम और परमपद का बोध कराते हैं।',
-      pb: 'ਸਤਿਗੁਰੂ ਦੀ ਕਿਰਪਾ ਅਤੇ ਗਿਆਨ ਤੋਂ ਬਿਨਾਂ ਸੱਚ ਦਾ ਮਾਰਗ ਨਹੀਂ ਮਿਲਦਾ। ਸਤਿਗੁਰੂ ਹੀ ਭਰਮ ਦਾ ਹਨੇਰਾ ਮਿਟਾ ਕੇ ਸਤਯਨਾਮ ਦੀ ਸੋਝੀ ਬਖਸ਼ਦੇ ਹਨ।',
+      pb: 'ਸਤਗੁਰੂ ਦੀ ਕਿਰਪਾ ਅਤੇ ਗਿਆਨ ਤੋਂ ਬਿਨਾਂ ਸੱਚ ਦਾ ਮਾਰਗ ਨਹੀਂ ਮਿਲਦਾ। ਸਤਗੁਰੂ ਹੀ ਭਰਮ ਦਾ ਹਨੇਰਾ ਮਿਟਾ ਕੇ ਸਤਯਨਾਮ ਦੀ ਸੋਝੀ ਬਖਸ਼ਦੇ ਹਨ।',
       en: 'Without the grace and guiding light of the Satguru, truth remains hidden. The Satguru dispels doubt and reveals the living path of Satyanaam.',
     },
   },
@@ -110,7 +110,7 @@ export const QUICK_ASSISTANT_TOPICS: QuickAssistantTopic[] = [
     },
     guidance: {
       hi: 'जब तक भीतर "मैं-पन" और अहंकार है, तब तक प्रभु और सतगुरु का प्रेम प्रकट नहीं होता। विनम्रता, सेवा और "हम" की हंस-वृत्ति अपनाकर अहंकार का सहज त्याग करें।',
-      pb: 'ਜਦੋਂ ਤੱਕ ਅੰਦਰ ਹਉਮੈ ਅਤੇ ਹੰਕਾਰ ਹੈ, ਤਦ ਤੱਕ ਸਤਿਗੁਰੂ ਦਾ ਪ੍ਰੇਮ ਪ੍ਰਗਟ ਨਹੀਂ ਹੁੰਦਾ। ਨਿਮਰਤਾ ਅਤੇ ਸੇਵਾ ਨਾਲ ਹੰਕਾਰ ਦਾ ਤਿਆਗ ਕਰੋ।',
+      pb: 'ਜਦੋਂ ਤੱਕ ਅੰਦਰ ਹਉਮੈ ਅਤੇ ਹੰਕਾਰ ਹੈ, ਤਦ ਤੱਕ ਸਤਗੁਰੂ ਦਾ ਪ੍ਰੇਮ ਪ੍ਰਗਟ ਨਹੀਂ ਹੁੰਦਾ। ਨਿਮਰਤਾ ਅਤੇ ਸੇਵਾ ਨਾਲ ਹੰਕਾਰ ਦਾ ਤਿਆਗ ਕਰੋ।',
       en: 'As long as "I-ness" and pride occupy the heart, divine grace has no room. Practicing humility, service, and gentle awareness dissolves the ego.',
     },
   },
@@ -317,26 +317,12 @@ export async function preloadOfflineScriptureVault(): Promise<IndexedVault> {
       fullSakhiMod,
       sggsMod,
       injectedNitnem,
-      prabhatMod,
-      sandhyaMod,
-      gayatriMod,
-      poonamMod,
-      chalisaMod,
-      barahmasiMod,
-      teesaMod,
       choukaMod,
       koshaMod,
     ] = await Promise.all([
       loadFullSakhisModule().catch(() => ({ sakhisDatabase: STARTER_SAKHIS })),
       import('../data/sggsKabirBaniData').catch(() => ({ SGGS_KABIR_VERSES_COLLECTION: [] as SggsKabirVerse[] })),
       loadAllNitnemSections().catch(() => [] as NitnemSection[]),
-      import('../data/nitnem/prabhatPath').catch(() => ({ PRABHAT_PATH_SECTIONS: [] as NitnemSection[] })),
-      import('../data/nitnem/sandhyaPath').catch(() => ({ SANDHYA_PATH_SECTIONS: [] as NitnemSection[] })),
-      import('../data/nitnem/gayatriPath').catch(() => ({ GAYATRI_PATH_SECTIONS: [] as NitnemSection[] })),
-      import('../data/nitnem/poonamMahatmya').catch(() => ({ POONAM_MAHATMYA_SECTIONS: [] as NitnemSection[] })),
-      import('../data/nitnem/kabirChalisaVerses').catch(() => ({ KABIR_CHALISA_VERSES: [] as NitnemVersePair[] })),
-      import('../data/nitnem/barahmasiVerses').catch(() => ({ BARAHMASI_VERSES: [] as NitnemVersePair[] })),
-      import('../data/nitnem/teesaYantraVerses').catch(() => ({ TEESA_YANTRA_VERSES: [] as NitnemVersePair[] })),
       import('../components/ChoukaAartiVidhiModal').catch(() => ({ CHOUKA_SECTIONS: null, PANTHIC_QA_LIST: [] })),
       import('../components/ShabdKosha').catch(() => ({ GLOSSARY_DB: [] as KoshaEntry[] })),
     ]);
@@ -361,57 +347,9 @@ export async function preloadOfflineScriptureVault(): Promise<IndexedVault> {
     });
     const sggs = Array.from(sggsMap.values());
 
-    // 3. Nitnem Gutka Saheb (combine injected + static sections + chalisa/barahmasi/teesa)
-    const syntheticPathSections: NitnemSection[] = [];
-    if ((chalisaMod.KABIR_CHALISA_VERSES || []).length > 0) {
-      syntheticPathSections.push({
-        id: 'kabir-chalisa-path',
-        majorCategoryId: 'chalisa',
-        title: {
-          hi: '५. सतगुरु कबीर चालीसा पाठ',
-          pb: '੫. ਸਤਿਗੁਰੂ ਕਬੀਰ ਚਾਲੀਸਾ ਪਾਠ',
-          en: '5. Satguru Kabir Chalisa Path',
-        },
-        totalVerses: chalisaMod.KABIR_CHALISA_VERSES.length,
-        verses: chalisaMod.KABIR_CHALISA_VERSES,
-      });
-    }
-    if ((barahmasiMod.BARAHMASI_VERSES || []).length > 0) {
-      syntheticPathSections.push({
-        id: 'barahmasi-path',
-        majorCategoryId: 'barahmasi',
-        title: {
-          hi: '६. बारहमासी पाठ',
-          pb: '੬. ਬਾਰਹਮਾਸੀ ਪਾਠ',
-          en: '6. Barahmasi Path',
-        },
-        totalVerses: barahmasiMod.BARAHMASI_VERSES.length,
-        verses: barahmasiMod.BARAHMASI_VERSES,
-      });
-    }
-    if ((teesaMod.TEESA_YANTRA_VERSES || []).length > 0) {
-      syntheticPathSections.push({
-        id: 'teesa-yantra-path',
-        majorCategoryId: 'teesa-yantra',
-        title: {
-          hi: '७. तीसा यंत्र पाठ',
-          pb: '੭. ਤੀਸਾ ਯੰਤਰ ਪਾਠ',
-          en: '7. Teesa Yantra Path',
-        },
-        totalVerses: teesaMod.TEESA_YANTRA_VERSES.length,
-        verses: teesaMod.TEESA_YANTRA_VERSES,
-      });
-    }
-
+    // 3. Nitnem Gutka Saheb (exclusively from canonical nitnemData.ts -> nitnem_clean.json + nitnem_clean_part2.json)
     const nitnemMap = new Map<string, NitnemSection>();
-    [
-      ...(prabhatMod.PRABHAT_PATH_SECTIONS || []),
-      ...(sandhyaMod.SANDHYA_PATH_SECTIONS || []),
-      ...(gayatriMod.GAYATRI_PATH_SECTIONS || []),
-      ...(poonamMod.POONAM_MAHATMYA_SECTIONS || []),
-      ...syntheticPathSections,
-      ...(injectedNitnem || []),
-    ].forEach((sec) => {
+    (injectedNitnem || []).forEach((sec) => {
       if (sec && sec.verses && sec.verses.length > 0) {
         nitnemMap.set(sec.id, sec);
       }
@@ -531,7 +469,7 @@ function resolveGuidanceSummary(
 
   if (total === 0) {
     if (language === 'pb') {
-      return 'ਇਸ ਸ਼ਬਦ ਲਈ ਸਿੱਧਾ ਮੇਲ ਨਹੀਂ ਮਿਲਿਆ। ਉੱਪਰ ਦਿੱਤੇ ਵਿਸ਼ਿਆਂ ਵਿੱਚੋਂ ਚੁਣੋ ਜਾਂ ਸਤਯਨਾਮ, ਮਨ, ਕ੍ਰੋਧ, ਸਤਿਗੁਰੂ, ਹੰਕਾਰ, ਚੌਕਾ-ਆਰਤੀ ਆਦਿ ਲਿਖ ਕੇ ਖੋਜੋ।';
+      return 'ਇਸ ਸ਼ਬਦ ਲਈ ਸਿੱਧਾ ਮੇਲ ਨਹੀਂ ਮਿਲਿਆ। ਉੱਪਰ ਦਿੱਤੇ ਵਿਸ਼ਿਆਂ ਵਿੱਚੋਂ ਚੁਣੋ ਜਾਂ ਸਤਯਨਾਮ, ਮਨ, ਕ੍ਰੋਧ, ਸਤਗੁਰੂ, ਹੰਕਾਰ, ਚੌਕਾ-ਆਰਤੀ ਆਦਿ ਲਿਖ ਕੇ ਖੋਜੋ।';
     }
     if (language === 'en') {
       return 'No exact match found for that phrase. Try one of the quick topic chips above or search terms like Satyanaam, mind, anger, Satguru, ego, or Chouka Aarti.';

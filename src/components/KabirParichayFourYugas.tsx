@@ -89,7 +89,7 @@ const FOUR_YUGAS_DATA: YugaData[] = [
     },
     manifestationName: {
       hi: 'भक्त शिरोमणि सतगुरु कबीर साहेब',
-      pb: 'ਭਗਤ ਸ਼ਿਰੋਮਣੀ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ',
+      pb: 'ਭਗਤ ਸ਼ਿਰੋਮਣੀ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ',
       en: 'Bhagat Shiromani Satguru Kabir Saheb',
     },
     yearsSpan: {
@@ -101,7 +101,7 @@ const FOUR_YUGAS_DATA: YugaData[] = [
     accentBadge: 'bg-blue-500/20 text-blue-800 border-blue-500/40',
     appearanceSummary: {
       hi: 'सतगुरु कबीर साहेब भारत के प्रसिद्ध संतों एवं भक्तों में से एक हुए हैं। आपका प्राकट्य संवत १४५५ को बनारस में हुआ। नीरू-नीमा जुलाहे द्वारा पालन हुआ। रामानंद जी से गुरु-लीला हुई। आपकी वाणी कबीर बीजक और श्री गुरु ग्रंथ साहिब में संकलित है।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਭਾਰਤ ਦੇ ਪ੍ਰਸਿੱਧ ਸੰਤਾਂ ਤੇ ਭਗਤਾਂ ਵਿਚੋਂ ਇਕ ਹੋਏ ਹਨ। ਆਪ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਸੰਮਤ ੧੪੫੫ ਨੂੰ ਬਨਾਰਸ ਵਿਚ ਹੋਇਆ। ਨੀਰੂ-ਨੀਮਾ ਜੁਲਾਹੇ ਨੇ ਆਪ ਜੀ ਨੂੰ ਪਾਲਿਆ। ਸਵਾਮੀ ਰਾਮਾਨੰਦ ਜੀ ਨਾਲ ਗੁਰੂ-ਲੀਲ੍ਹਾ ਹੋਈ। ਆਪ ਜੀ ਦੀ ਬਾਣੀ ਕਬੀਰ ਬੀਜਕ ਤੇ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਵਿਚ ਦਰਜ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਭਾਰਤ ਦੇ ਪ੍ਰਸਿੱਧ ਸੰਤਾਂ ਤੇ ਭਗਤਾਂ ਵਿਚੋਂ ਇਕ ਹੋਏ ਹਨ। ਆਪ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਸੰਮਤ ੧੪੫੫ ਨੂੰ ਬਨਾਰਸ ਵਿਚ ਹੋਇਆ। ਨੀਰੂ-ਨੀਮਾ ਜੁਲਾਹੇ ਨੇ ਆਪ ਜੀ ਨੂੰ ਪਾਲਿਆ। ਸਵਾਮੀ ਰਾਮਾਨੰਦ ਜੀ ਨਾਲ ਗੁਰੂ-ਲੀਲ੍ਹਾ ਹੋਈ। ਆਪ ਜੀ ਦੀ ਬਾਣੀ ਕਬੀਰ ਬੀਜਕ ਤੇ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਵਿਚ ਦਰਜ ਹੈ।',
       en: 'Satguru Kabir Saheb is one of India\'s most revered spiritual masters. Manifesting in 1398 CE in Banaras, he was raised by Neeru and Neema. His divine words are preserved in Kabir Bijak and Sri Guru Granth Sahib.',
     },
     fullBiography: {
@@ -115,13 +115,13 @@ const FOUR_YUGAS_DATA: YugaData[] = [
         'सतगुरु कबीर साहेब की बहुत सारी वाणी शब्दों और श्लोकों में श्री गुरु ग्रंथ साहिब में दर्ज है, जिनकी कुल गिनती ५३४ है। ये श्लोक श्री गुरु ग्रंथ साहिब जी के पन्ना १३६४ से आरंभ होते हैं।'
       ],
       pb: [
-        'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਭਾਰਤ ਦੇ ਪ੍ਰਸਿੱਧ ਸੰਤਾਂ ਤੇ ਭਗਤਾਂ ਵਿਚੋਂ ਇਕ ਹੋਏ ਹਨ। ਆਪ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਜੇਠ ਸੁਦੀ ੧੫ ਸੰਮਤ ੧੪੫੫ ਨੂੰ ਬਨਾਰਸ ਵਿਚ ਹੋਇਆ। ਲਹਰਤਾਰਾ ਤਲਾਬ ਪਾਸੋਂ ਇਕ ਨੀਰੂ ਜੁਲਾਹੇ ਨੇ ਨਵ-ਜੰਮੇ ਬਾਲਕ ਨੂੰ ਚੁੱਕ ਕੇ ਆਪਣੇ ਘਰ ਲੈ ਆਂਦਾ। ਨੀਰੂ ਦੀ ਇਸਤ੍ਰੀ (ਨੀਮਾ) ਨੇ ਇਸ ਨੂੰ ਆਪਣੇ ਪੁੱਤਰ ਸਮਾਨ ਹੀ ਦੇਖ ਭਾਲ ਕਰ ਕੇ ਪਾਲਿਆ।',
+        'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਭਾਰਤ ਦੇ ਪ੍ਰਸਿੱਧ ਸੰਤਾਂ ਤੇ ਭਗਤਾਂ ਵਿਚੋਂ ਇਕ ਹੋਏ ਹਨ। ਆਪ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਜੇਠ ਸੁਦੀ ੧੫ ਸੰਮਤ ੧੪੫੫ ਨੂੰ ਬਨਾਰਸ ਵਿਚ ਹੋਇਆ। ਲਹਰਤਾਰਾ ਤਲਾਬ ਪਾਸੋਂ ਇਕ ਨੀਰੂ ਜੁਲਾਹੇ ਨੇ ਨਵ-ਜੰਮੇ ਬਾਲਕ ਨੂੰ ਚੁੱਕ ਕੇ ਆਪਣੇ ਘਰ ਲੈ ਆਂਦਾ। ਨੀਰੂ ਦੀ ਇਸਤ੍ਰੀ (ਨੀਮਾ) ਨੇ ਇਸ ਨੂੰ ਆਪਣੇ ਪੁੱਤਰ ਸਮਾਨ ਹੀ ਦੇਖ ਭਾਲ ਕਰ ਕੇ ਪਾਲਿਆ।',
         'ਉਪਰੰਤ ਸਮੇਂ ਅਨੁਸਾਰ ਆਪ ਜੀ ਦਾ ਕਬੀਰ ਨਾਮ ਰਖਿਆ ਗਿਆ। ਜਦ ਜਵਾਨ ਹੋਏ ਤਾਂ ਇਹਨਾਂ ਦਾ ਵਿਆਹ ਲੋਈ ਨਾਮ ਦੀ ਇਸਤ੍ਰੀ ਨਾਲ ਹੋਇਆ। ਜਿਸ ਤੋਂ ਇਹਨਾਂ ਦੇ ਘਰ ਇਕ ਪੁੱਤਰ ਹੋਇਆ, ਜਿਸ ਦਾ ਨਾਮ ਕਮਾਲ ਰਖਿਆ ਗਿਆ।',
-        'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਉਸ ਸਮੇਂ ਦੇ ਬਨਾਰਸ ਵਿਚ ਪ੍ਰਸਿੱਧ ਭਗਤ ਰਾਮਾਨੰਦ ਜੀ ਨਾਲ ਗੁਰੂ-ਦੀਖਿਆ ਦੀ ਲੀਲ੍ਹਾ ਰਚੀ। ਉਸ ਸਮੇਂ ਕਾਂਸ਼ੀ ਵਿਦਵਾਨਾਂ ਦਾ ਕੇਂਦਰ ਹੋਣ ਕਰਕੇ ਆਪ ਜੀ ਨੇ ਸਾਰੇ ਮਤ ਮਤਾਂਤਰਾਂ ਦੇ ਪਾਖੰਡ ਦਾ ਖੰਡਨ ਕਰ ਕੇ ਸਤਯਨਾਮ ਦਾ ਸੱਚਾ ਗਿਆਨ ਮਾਰਗ ਦਰਸਾਇਆ।',
-        'ਬਾਦਸ਼ਾਹ ਸਿਕੰਦਰ ਲੋਧੀ ਜਦ ਸੰਮਤ ੧੫੪੭ ਵਿਚ ਬਨਾਰਸ ਆਇਆ ਤਾਂ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੂੰ ਈਰਖਾਵਾਦੀਆਂ ਨੇ ਬਹੁਤ ਕਸ਼ਟ ਪਹੁੰਚਾਇਆ। ਜਿਸ ਦਾ ਕੁਝ ਵਰਣਨ ਆਪ ਜੀ ਨੇ ਆਪਣੇ ਇਸ ਸ਼ਬਦ ਦੁਆਰਾ ਕੀਤਾ ਹੈ- ਭੁਜਾ ਬਾਂਧਿ ਭਿਲਾ ਕਰਿ ਡਾਰਿਓ॥ (ਰਾਗ ਗੋਂਡ ਕਬੀਰ ਜੀ)',
-        'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਆਪਣੇ ਅੰਤਲੇ ਦਿਨ ਮਗਹਰ ਜ਼ਿਲਾ ਗੋਰਖ ਪੁਰ ਜਾ ਬਤੀਤ ਕੀਤੇ। ਉਥੇ ਹੀ ਆਪ ਜੀ ਦਾ ਨਿਰਵਾਣ ਸੰਮਤ ੧੫੭੫ ਵਿਚ ਹੋਇਆ।',
-        'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਾਣੀ ਦਾ ਸੰਗ੍ਰਹਿ ਇਹਨਾਂ ਦੇ ਚੇਲਿਆਂ ਨੇ ਕੀਤਾ, ਇਸ ਸੰਗ੍ਰਹਿ ਪੋਥੀ ਦਾ ਨਾਮ \'ਕਬੀਰ ਬੀਜਕ\' ਹੈ, ਜੋ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਨੇ ਸੰਮਤ ੧੫੨੧ ਵਿਚ ਲਿਖਿਆ ਸੀ ਅਤੇ ਰਿਆਸਤ ਰੀਵਾ ਵਿਚ ਰਖਿਆ ਹੋਇਆ ਹੈ।',
-        'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਹੁਤ ਸਾਰੀ ਬਾਣੀ ਸ਼ਬਦਾਂ ਤੇ ਸਲੋਕਾਂ ਵਿਚ ਉਚਾਰਨ ਕੀਤੀ ਹੋਈ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਵਿਚ ਦਰਜ ਹੈ, ਜਿਨ੍ਹਾਂ ਦੀ ਕੁਲ ਗਿਣਤੀ ੫੩੪ ਹੈ। ਇਹ ਸਲੋਕ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦੇ ਪੰਨਾ ੧੩੬੪ ਤੋਂ ਆਰੰਭ ਹੁੰਦੇ ਹਨ।'
+        'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਉਸ ਸਮੇਂ ਦੇ ਬਨਾਰਸ ਵਿਚ ਪ੍ਰਸਿੱਧ ਭਗਤ ਰਾਮਾਨੰਦ ਜੀ ਨਾਲ ਗੁਰੂ-ਦੀਖਿਆ ਦੀ ਲੀਲ੍ਹਾ ਰਚੀ। ਉਸ ਸਮੇਂ ਕਾਂਸ਼ੀ ਵਿਦਵਾਨਾਂ ਦਾ ਕੇਂਦਰ ਹੋਣ ਕਰਕੇ ਆਪ ਜੀ ਨੇ ਸਾਰੇ ਮਤ ਮਤਾਂਤਰਾਂ ਦੇ ਪਾਖੰਡ ਦਾ ਖੰਡਨ ਕਰ ਕੇ ਸਤਯਨਾਮ ਦਾ ਸੱਚਾ ਗਿਆਨ ਮਾਰਗ ਦਰਸਾਇਆ।',
+        'ਬਾਦਸ਼ਾਹ ਸਿਕੰਦਰ ਲੋਧੀ ਜਦ ਸੰਮਤ ੧੫੪੭ ਵਿਚ ਬਨਾਰਸ ਆਇਆ ਤਾਂ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੂੰ ਈਰਖਾਵਾਦੀਆਂ ਨੇ ਬਹੁਤ ਕਸ਼ਟ ਪਹੁੰਚਾਇਆ। ਜਿਸ ਦਾ ਕੁਝ ਵਰਣਨ ਆਪ ਜੀ ਨੇ ਆਪਣੇ ਇਸ ਸ਼ਬਦ ਦੁਆਰਾ ਕੀਤਾ ਹੈ- ਭੁਜਾ ਬਾਂਧਿ ਭਿਲਾ ਕਰਿ ਡਾਰਿਓ॥ (ਰਾਗ ਗੋਂਡ ਕਬੀਰ ਜੀ)',
+        'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਆਪਣੇ ਅੰਤਲੇ ਦਿਨ ਮਗਹਰ ਜ਼ਿਲਾ ਗੋਰਖ ਪੁਰ ਜਾ ਬਤੀਤ ਕੀਤੇ। ਉਥੇ ਹੀ ਆਪ ਜੀ ਦਾ ਨਿਰਵਾਣ ਸੰਮਤ ੧੫੭੫ ਵਿਚ ਹੋਇਆ।',
+        'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਾਣੀ ਦਾ ਸੰਗ੍ਰਹਿ ਇਹਨਾਂ ਦੇ ਚੇਲਿਆਂ ਨੇ ਕੀਤਾ, ਇਸ ਸੰਗ੍ਰਹਿ ਪੋਥੀ ਦਾ ਨਾਮ \'ਕਬੀਰ ਬੀਜਕ\' ਹੈ, ਜੋ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਨੇ ਸੰਮਤ ੧੫੨੧ ਵਿਚ ਲਿਖਿਆ ਸੀ ਅਤੇ ਰਿਆਸਤ ਰੀਵਾ ਵਿਚ ਰਖਿਆ ਹੋਇਆ ਹੈ।',
+        'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਹੁਤ ਸਾਰੀ ਬਾਣੀ ਸ਼ਬਦਾਂ ਤੇ ਸਲੋਕਾਂ ਵਿਚ ਉਚਾਰਨ ਕੀਤੀ ਹੋਈ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਵਿਚ ਦਰਜ ਹੈ, ਜਿਨ੍ਹਾਂ ਦੀ ਕੁਲ ਗਿਣਤੀ ੫੩੪ ਹੈ। ਇਹ ਸਲੋਕ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦੇ ਪੰਨਾ ੧੩੬੪ ਤੋਂ ਆਰੰਭ ਹੁੰਦੇ ਹਨ।'
       ],
       en: [
         'Satguru Kabir Saheb is one of the most renowned spiritual masters of India. He manifested on Jyeshtha Sudi 15, Samvat 1455 in Banaras near the Lahartara pond. A weaver named Neeru picked up the newborn and brought him home, where Neeru\'s wife (Neema) raised him with loving care.',
@@ -135,10 +135,10 @@ const FOUR_YUGAS_DATA: YugaData[] = [
     },
     keyEpisodes: [],
     scripturalEvidence: {
-      verse: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਭਾਰਤ ਦੇ ਪ੍ਰਸਿੱਧ ਸੰਤਾਂ ਤੇ ਭਗਤਾਂ ਵਿਚੋਂ ਇਕ ਹੋਏ ਹਨ।',
+      verse: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਭਾਰਤ ਦੇ ਪ੍ਰਸਿੱਧ ਸੰਤਾਂ ਤੇ ਭਗਤਾਂ ਵਿਚੋਂ ਇਕ ਹੋਏ ਹਨ।',
       meaning: {
         hi: 'सतगुरु कबीर साहेब भारत के प्रसिद्ध संतों एवं भक्तों में से एक हुए हैं।',
-        pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਭਾਰਤ ਦੇ ਪ੍ਰਸਿੱਧ ਸੰਤਾਂ ਤੇ ਭਗਤਾਂ ਵਿਚੋਂ ਇਕ ਹੋਏ ਹਨ।',
+        pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਭਾਰਤ ਦੇ ਪ੍ਰਸਿੱਧ ਸੰਤਾਂ ਤੇ ਭਗਤਾਂ ਵਿਚੋਂ ਇਕ ਹੋਏ ਹਨ।',
         en: 'Satguru Kabir Saheb is one of the most revered spiritual masters of India.',
       },
       source: 'ਜੀਵਨ ਪਰਿਚੈ (ਸਟੀਕ)',
@@ -170,7 +170,7 @@ const FOUR_YUGAS_DATA: YugaData[] = [
     accentBadge: 'bg-amber-500/20 text-amber-800 border-amber-500/40',
     appearanceSummary: {
       hi: 'सत्ययुग में आदि अनादि परम पुरुष पूर्ण ब्रह्म सतगुरु कबीर साहेब "सत सुकृत" नाम से अमरलोक से अवतरित हुए। इस युग में तप, सत्य और पवित्रता का सर्वोच्च प्रभाव था। सतगुरु ने जीवों को काल निरंजन के कर्म-जाल से मुक्त करने हेतु सत्यनाम का प्रथम गुप्त रहस्य उद्घाटित किया।',
-      pb: 'ਸਤਿਯੁਗ ਵਿੱਚ ਪੂਰਨ ਬ੍ਰਹਮ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਮਰਲੋਕ ਤੋਂ "ਸਤ ਸੁਕ੍ਰਿਤ" ਨਾਮ ਨਾਲ ਪ੍ਰਗਟ ਹੋਏ। ਉਨ੍ਹਾਂ ਨੇ ਜੀਵਾਂ ਨੂੰ ਕਾਲ ਦੇ ਕਰਮ-ਜਾਲ ਤੋਂ ਛੁਡਾਉਣ ਲਈ ਸਤਯਨਾਮ ਦਾ ਅਮਰ ਭੇਦ ਪ੍ਰਦਾਨ ਕੀਤਾ।',
+      pb: 'ਸਤਿਯੁਗ ਵਿੱਚ ਪੂਰਨ ਬ੍ਰਹਮ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਮਰਲੋਕ ਤੋਂ "ਸਤ ਸੁਕ੍ਰਿਤ" ਨਾਮ ਨਾਲ ਪ੍ਰਗਟ ਹੋਏ। ਉਨ੍ਹਾਂ ਨੇ ਜੀਵਾਂ ਨੂੰ ਕਾਲ ਦੇ ਕਰਮ-ਜਾਲ ਤੋਂ ਛੁਡਾਉਣ ਲਈ ਸਤਯਨਾਮ ਦਾ ਅਮਰ ਭੇਦ ਪ੍ਰਦਾਨ ਕੀਤਾ।',
       en: 'In Satya Yuga, Supreme Sat Purush manifested from Amar Lok under the holy name "Sat Sukrit". He revealed the pristine science of Satyanaam to free trapped souls from the cycle of Kaal Niranjan.',
     },
     keyEpisodes: [
@@ -213,7 +213,7 @@ const FOUR_YUGAS_DATA: YugaData[] = [
       verse: 'सत्ययुग में सत सुकृत कहलावा, मंधाता को अमर पद पावा।',
       meaning: {
         hi: 'सत्ययुग में सतगुरु कबीर साहेब "सत सुकृत" कहलाए और उन्होंने राजा मंधाता को अविनाशी पद प्रदान किया।',
-        pb: 'ਸਤਿਯੁਗ ਵਿੱਚ ਸਤਿਗੁਰੂ ਸਤ ਸੁਕ੍ਰਿਤ ਅਖਵਾਏ ਅਤੇ ਮੰਧਾਤਾ ਨੂੰ ਅਮਰ ਪਦਵੀ ਬਖ਼ਸ਼ੀ।',
+        pb: 'ਸਤਿਯੁਗ ਵਿੱਚ ਸਤਗੁਰੂ ਸਤ ਸੁਕ੍ਰਿਤ ਅਖਵਾਏ ਅਤੇ ਮੰਧਾਤਾ ਨੂੰ ਅਮਰ ਪਦਵੀ ਬਖ਼ਸ਼ੀ।',
         en: 'In Satya Yuga, Satguru was known as Sat Sukrit and elevated King Mandhata to the deathless plane.',
       },
       source: 'कबीर सागर (सत्य कबीर कथा)',
@@ -245,7 +245,7 @@ const FOUR_YUGAS_DATA: YugaData[] = [
     accentBadge: 'bg-orange-500/20 text-orange-800 border-orange-500/40',
     appearanceSummary: {
       hi: 'त्रेतायुग में सतगुरु कबीर साहेब "मुनीन्द्र" नाम से ऋषि रूप में प्रकट हुए। इस युग में यज्ञ, मर्यादा और अनुष्ठानों की प्रधानता थी। मुनीन्द्र जी ने बाह्य कर्मकांडों के स्थान पर भीतरी अनहद शब्द और दया-धर्म की महत्ता प्रतिपादित की।',
-      pb: 'ਤ੍ਰੇਤਾ ਯੁਗ ਵਿੱਚ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ "ਮੁਨੀਂਦਰ" ਨਾਮ ਨਾਲ ਪ੍ਰਗਟ ਹੋਏ। ਉਨ੍ਹਾਂ ਨੇ ਬਾਹਰੀ ਕਰਮਕਾਂਡਾਂ ਤੋਂ ਪਰੇ ਅੰਦਰੂਨੀ ਸ਼ਬਦ ਅਤੇ ਜੀਵ-ਦਇਆ ਦਾ ਮਾਰਗ ਦੱਸਿਆ।',
+      pb: 'ਤ੍ਰੇਤਾ ਯੁਗ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ "ਮੁਨੀਂਦਰ" ਨਾਮ ਨਾਲ ਪ੍ਰਗਟ ਹੋਏ। ਉਨ੍ਹਾਂ ਨੇ ਬਾਹਰੀ ਕਰਮਕਾਂਡਾਂ ਤੋਂ ਪਰੇ ਅੰਦਰੂਨੀ ਸ਼ਬਦ ਅਤੇ ਜੀਵ-ਦਇਆ ਦਾ ਮਾਰਗ ਦੱਸਿਆ।',
       en: 'In Treta Yuga, Satguru appeared as the revered ascetic "Munindra". Amidst widespread rituals and sacrificial rites, Munindra taught the primacy of the inner Anhad Naad and unconditional compassion.',
     },
     keyEpisodes: [
@@ -274,7 +274,7 @@ const FOUR_YUGAS_DATA: YugaData[] = [
         },
         detail: {
           hi: 'रावण के अहंकार के बीच मुनीन्द्र जी ने लंका में महारानी मंदोदरी को सतगुरु का यथार्थ भेद दिया और विभीषण को सत्य-अहिंसा पर अडिग रहने का संकल्प कराया।',
-          pb: 'ਮੁਨੀਂਦਰ ਜੀ ਨੇ ਲੰਕਾ ਵਿੱਚ ਮੰਦੋਦਰੀ ਅਤੇ ਵਿਭੀਸ਼ਣ ਨੂੰ ਸਤਿਗੁਰੂ ਦੀ ਮਹਿਮਾ ਅਤੇ ਧਰਮ ਦਾ ਸੱਚਾ ਮਾਰਗ ਸਮਝਾਇਆ।',
+          pb: 'ਮੁਨੀਂਦਰ ਜੀ ਨੇ ਲੰਕਾ ਵਿੱਚ ਮੰਦੋਦਰੀ ਅਤੇ ਵਿਭੀਸ਼ਣ ਨੂੰ ਸਤਗੁਰੂ ਦੀ ਮਹਿਮਾ ਅਤੇ ਧਰਮ ਦਾ ਸੱਚਾ ਮਾਰਗ ਸਮਝਾਇਆ।',
           en: 'Amidst Ravana\'s pride, Munindra secretly enlightened Mandodari and strengthened Vibhishana\'s devotion to eternal truth and righteousness.',
         },
         significance: {
@@ -288,7 +288,7 @@ const FOUR_YUGAS_DATA: YugaData[] = [
       verse: 'त्रेता में मुनीन्द्र कहाई, नल-नील को सिद्धि कराई।',
       meaning: {
         hi: 'त्रेतायुग में सतगुरु कबीर साहेब "मुनीन्द्र" कहलाए और उन्होंने नल-नील को समुद्र पर पत्थर तैराने की सिद्धि प्रदान की।',
-        pb: 'ਤ੍ਰੇਤਾ ਵਿੱਚ ਸਤਿਗੁਰੂ ਮੁਨੀਂਦਰ ਬਣੇ ਅਤੇ ਨਲ-ਨੀਲ ਨੂੰ ਸਿੱਧੀ ਬਖ਼ਸ਼ੀ।',
+        pb: 'ਤ੍ਰੇਤਾ ਵਿੱਚ ਸਤਗੁਰੂ ਮੁਨੀਂਦਰ ਬਣੇ ਅਤੇ ਨਲ-ਨੀਲ ਨੂੰ ਸਿੱਧੀ ਬਖ਼ਸ਼ੀ।',
         en: 'In Treta Yuga, Kabir was known as Munindra, empowering Nal and Neel to conquer the ocean.',
       },
       source: 'कबीर सागर (अनुराग सागर)',
@@ -320,7 +320,7 @@ const FOUR_YUGAS_DATA: YugaData[] = [
     accentBadge: 'bg-rose-500/20 text-rose-800 border-rose-500/40',
     appearanceSummary: {
       hi: 'द्वापरयुग में सतगुरु कबीर साहेब "करुणामय" नाम से अवतरित हुए। इस युग में जब महाभारत युद्ध के पश्चात पांडवों ने पाप-प्रायश्चित हेतु राजसूय यज्ञ किया, तब करुणामय जी "सुपच सुदर्शन" के दीन-हीन रूप में पधारे और उन्होंने अहंकार का खंडन कर यज्ञ को पूर्ण सिद्ध किया।',
-      pb: 'ਦਵਾਪਰ ਯੁਗ ਵਿੱਚ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ "ਕਰੁਣਾਮਯ" ਨਾਮ ਨਾਲ ਪ੍ਰਗਟ ਹੋਏ ਅਤੇ ਪਾਂਡਵਾਂ ਦੇ ਯੱਗ ਵਿੱਚ ਸੁਪਚ ਸੁਦਰਸ਼ਨ ਦੇ ਰੂਪ ਵਿੱਚ ਪਹੁੰਚ ਕੇ ਸੱਚੀ ਭਗਤੀ ਦਾ ਡੰਕਾ ਵਜਾਇਆ।',
+      pb: 'ਦਵਾਪਰ ਯੁਗ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ "ਕਰੁਣਾਮਯ" ਨਾਮ ਨਾਲ ਪ੍ਰਗਟ ਹੋਏ ਅਤੇ ਪਾਂਡਵਾਂ ਦੇ ਯੱਗ ਵਿੱਚ ਸੁਪਚ ਸੁਦਰਸ਼ਨ ਦੇ ਰੂਪ ਵਿੱਚ ਪਹੁੰਚ ਕੇ ਸੱਚੀ ਭਗਤੀ ਦਾ ਡੰਕਾ ਵਜਾਇਆ।',
       en: 'In Dvapara Yuga, Satguru appeared as "Karunamaya". During the Pandavas\' Rajasuya Yajna after the great war, he assumed the humble form of Supach Sudarshan to dissolve ritual pride and accept true devotion.',
     },
     keyEpisodes: [
@@ -363,7 +363,7 @@ const FOUR_YUGAS_DATA: YugaData[] = [
       verse: 'द्वापर में करुणामय नामा, सुपच सुदर्शन कियो संकामा।',
       meaning: {
         hi: 'द्वापरयुग में सतगुरु "करुणामय" कहलाए और सुपच सुदर्शन रूप में पांडवों के यज्ञ को सफल किया।',
-        pb: 'ਦਵਾਪਰ ਵਿੱਚ ਸਤਿਗੁਰੂ ਦਾ ਨਾਮ ਕਰੁਣਾਮਯ ਸੀ ਅਤੇ ਸੁਪਚ ਬਣ ਕੇ ਯੱਗ ਪੂਰਾ ਕੀਤਾ।',
+        pb: 'ਦਵਾਪਰ ਵਿੱਚ ਸਤਗੁਰੂ ਦਾ ਨਾਮ ਕਰੁਣਾਮਯ ਸੀ ਅਤੇ ਸੁਪਚ ਬਣ ਕੇ ਯੱਗ ਪੂਰਾ ਕੀਤਾ।',
         en: 'In Dvapara, Satguru was named Karunamaya, sanctifying the royal sacrifice as Supach Sudarshan.',
       },
       source: 'कबीर सागर (अमर मूल)',
@@ -383,7 +383,7 @@ const FOUR_YUGAS_DATA: YugaData[] = [
     },
     manifestationName: {
       hi: 'सतगुरु कबीर साहेब',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ',
       en: 'Satguru Kabir Saheb',
     },
     yearsSpan: {
@@ -412,7 +412,7 @@ const FOUR_YUGAS_DATA: YugaData[] = [
         },
         significance: {
           hi: 'सतगुरु कबीर साहेब का जन्म किसी गर्भ से नहीं, अपितु प्रत्यक्ष सत्यलोक से अवतरण था।',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਗਰਭ ਜੂਨ ਤੋਂ ਰਹਿਤ, ਸਿੱਧੇ ਅਮਰਲੋਕ ਤੋਂ ਆਏ।',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਗਰਭ ਜੂਨ ਤੋਂ ਰਹਿਤ, ਸਿੱਧੇ ਅਮਰਲੋਕ ਤੋਂ ਆਏ।',
           en: 'Demonstrates that Satguru Kabir Saheb was beyond womb-birth, descending directly from the absolute.',
         },
       },
@@ -441,7 +441,7 @@ const FOUR_YUGAS_DATA: YugaData[] = [
         },
         detail: {
           hi: 'सुल्तान सिकंदर लोदी ने सतगुरु कबीर साहेब पर जंजीरों में बांधकर गंगा में डुबोने, उन्मत्त हाथी के आगे फेंकने और दहकती आग में झोंकने के ५२ घोर कष्ट दिए, परंतु सतगुरु हर बार सकुशल प्रकट हुए। अंत में सुल्तान नतमस्तक हुआ।',
-          pb: 'ਸਿਕੰਦਰ ਲੋਦੀ ਨੇ ਗੰਗਾ ਵਿੱਚ ਡੋਬਿਆ, ਮਸਤ ਹਾਥੀ ਸਾਹਮਣੇ ਸੁੱਟਿਆ, ਪਰ ਸਤਿਗੁਰੂ ਦਾ ਵਾਲ ਵੀ ਵਿੰਗਾ ਨਾ ਹੋਇਆ ਤੇ ਬਾਦਸ਼ਾਹ ਚਰਨੀਂ ਪਿਆ।',
+          pb: 'ਸਿਕੰਦਰ ਲੋਦੀ ਨੇ ਗੰਗਾ ਵਿੱਚ ਡੋਬਿਆ, ਮਸਤ ਹਾਥੀ ਸਾਹਮਣੇ ਸੁੱਟਿਆ, ਪਰ ਸਤਗੁਰੂ ਦਾ ਵਾਲ ਵੀ ਵਿੰਗਾ ਨਾ ਹੋਇਆ ਤੇ ਬਾਦਸ਼ਾਹ ਚਰਨੀਂ ਪਿਆ।',
           en: 'Sultan Sikandar Lodi subjected Kabir to 52 severe trials—chains in the Ganges, a maddened elephant, and blazing fires—yet Kabir emerged unharmed every time, ultimately humbling the emperor.',
         },
         significance: {
@@ -553,14 +553,14 @@ export const KabirParichayFourYugas: React.FC<KabirParichayFourYugasProps> = ({
               className="text-2xl sm:text-4xl font-black font-serif tracking-tight"
             >
               {language === 'pb' 
-                ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਰਿਚੈ: ਚਾਰੇ ਯੁਗਾਂ ਦੀਆਂ ਪਾਵਨ ਲੀਲ੍ਹਾਵਾਂ' 
+                ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਰਿਚੈ: ਚਾਰੇ ਯੁਗਾਂ ਦੀਆਂ ਪਾਵਨ ਲੀਲ੍ਹਾਵਾਂ' 
                 : language === 'en' 
                 ? 'Satguru Kabir Saheb: The Four Cosmic Yugas of Grace' 
                 : 'सतगुरु कबीर साहेब परिचय: चारों युगों की पावन लीलाएँ'}
             </h1>
             <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-serif leading-relaxed">
               {language === 'pb'
-                ? 'ਸਤਿਯੁਗ (ਸਤ ਸੁਕ੍ਰਿਤ), ਤ੍ਰੇਤਾ (ਮੁਨੀਂਦਰ ਜੀ), ਦਵਾਪਰ (ਕਰੁਣਾਮਯ ਜੀ) ਅਤੇ ਕਲਿਯੁਗ (ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ) ਦੇ ਅਮਰ ਅਵਤਾਰਾਂ ਦਾ ਪ੍ਰਮਾਣਿਕ ਦਰਸ਼ਨ।'
+                ? 'ਸਤਿਯੁਗ (ਸਤ ਸੁਕ੍ਰਿਤ), ਤ੍ਰੇਤਾ (ਮੁਨੀਂਦਰ ਜੀ), ਦਵਾਪਰ (ਕਰੁਣਾਮਯ ਜੀ) ਅਤੇ ਕਲਿਯੁਗ (ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ) ਦੇ ਅਮਰ ਅਵਤਾਰਾਂ ਦਾ ਪ੍ਰਮਾਣਿਕ ਦਰਸ਼ਨ।'
                 : language === 'en'
                 ? 'The timeless journey of the Supreme Sat Purush descending in Satya, Treta, Dvapara, and Kali Yuga to liberate souls.'
                 : 'सत्ययुग (सत सुकृत), त्रेतायुग (मुनीन्द्र जी), द्वापरयुग (करुणामय जी) और कलियुग (सतगुरु कबीर साहेब) के अमर स्वरूपों का प्रामाणिक दर्शन।'}
@@ -573,7 +573,7 @@ export const KabirParichayFourYugas: React.FC<KabirParichayFourYugasProps> = ({
                 अलख हमारा इष्ट, गगन हमारा ग्राम ।।
               </p>
               <p className="text-[10px] mt-1 font-bold text-amber-800 uppercase tracking-tighter">
-                — {language === 'pb' ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ' : language === 'en' ? 'Satguru Kabir Saheb' : 'सतगुरु कबीर साहेब'}
+                — {language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ' : language === 'en' ? 'Satguru Kabir Saheb' : 'सतगुरु कबीर साहेब'}
               </p>
             </div>
 
@@ -607,17 +607,17 @@ export const KabirParichayFourYugas: React.FC<KabirParichayFourYugasProps> = ({
                 className="text-sm sm:text-base font-black font-serif mb-4 flex items-center gap-2 border-b pb-2"
               >
                 <Sparkles className="w-5 h-5 text-amber-600" />
-                {language === 'pb' ? '।। ਪ੍ਰਗਟ ਲੀਲ੍ਹਾ ਮਹਿਮਾ ਤੇ ਸਤਿਗੁਰੂ ਵੰਦਨਾ ।।' : language === 'en' ? '।। Glory of Manifestation & Adoration ।।' : '।। प्रकट लीला महिमा एवं सतगुरु वन्दना ।।'}
+                {language === 'pb' ? '।। ਪ੍ਰਗਟ ਲੀਲ੍ਹਾ ਮਹਿਮਾ ਤੇ ਸਤਗੁਰੂ ਵੰਦਨਾ ।।' : language === 'en' ? '।। Glory of Manifestation & Adoration ।।' : '।। प्रकट लीला महिमा एवं सतगुरु वन्दना ।।'}
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
                 <div className="space-y-4">
                   <p className="text-sm sm:text-base font-serif font-black leading-relaxed" style={{ color: theme.textPrimary }}>
-                    {language === 'pb' ? 'ਗਗਨ ਮੰਡਲ ਸੇ ਉਤਰੇ, ਸਤਿਗੁਰੂ ਸਤਯ ਕਬੀਰ।' : language === 'en' ? 'Gagan mandal se utare, Satguru Satya Kabir.' : 'गगन मंडल से उतरे, सतगुरु सत्य कबीर।'}<br />
+                    {language === 'pb' ? 'ਗਗਨ ਮੰਡਲ ਸੇ ਉਤਰੇ, ਸਤਗੁਰੂ ਸਤਯ ਕਬੀਰ।' : language === 'en' ? 'Gagan mandal se utare, Satguru Satya Kabir.' : 'गगन मंडल से उतरे, सतगुरु सत्य कबीर।'}<br />
                     {language === 'pb' ? 'ਜਲਜ ਮਾਂਹੀ ਪੌਢਨ ਕੀਏ, ਦੋਊ ਦਿਨਨ ਕੇ ਪੀਰ।।' : language === 'en' ? 'Jalaj manhi paudhan kiye, dou dinan ke peer..' : 'जलज मांही पौढन किये, दोउ दिनन के पीर।।'}
                   </p>
                   <p className="text-sm sm:text-base font-serif font-black leading-relaxed" style={{ color: theme.textPrimary }}>
                     {language === 'pb' ? 'ਕੈਸੇ ਚਮਕੇ ਦਾਮਿਨੀ, ਗਗਨ ਬੀਚ ਲਹਰਾਏ।' : language === 'en' ? 'Kaise chamke damini, gagan beech lahraye.' : 'कैसे चमके दामिनी, गगन बीच लहराए।'}<br />
-                    {language === 'pb' ? 'ਐਸੇ ਹੀ ਸਤਿਗੁਰੂ ਨਜਰ, ਮੇਰੇ ਮਨ ਮੇਂ ਸਮਾਏ।।' : language === 'en' ? 'Aise hi Satguru nazar, mere man mein samaye..' : 'ऐसे ही सतगुरु नजर, मेरे मन में समाए।।'}
+                    {language === 'pb' ? 'ਐਸੇ ਹੀ ਸਤਗੁਰੂ ਨਜਰ, ਮੇਰੇ ਮਨ ਮੇਂ ਸਮਾਏ।।' : language === 'en' ? 'Aise hi Satguru nazar, mere man mein samaye..' : 'ऐसे ही सतगुरु नजर, मेरे मन में समाए।।'}
                   </p>
                   <p className="text-sm sm:text-base font-serif font-black leading-relaxed" style={{ color: theme.textPrimary }}>
                     {language === 'pb' ? 'ਨੀਮਾ ਜਲ ਪੀਨੇ ਗਈ, ਵਹਾਂ ਮਿਲੇ ਕਬੀਰ।' : language === 'en' ? 'Neema jal peene gayi, wahan mile Kabir.' : 'नीमा जल पीने गई, वहां मिले कबीर।'}<br />

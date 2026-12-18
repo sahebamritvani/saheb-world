@@ -64,7 +64,7 @@ const BHAJANS_DATA: BhajanItem[] = [
       {
         hi: 'विषय विकार सब दूर भगाए, नाम-अमृत उर छाई।',
         pb: 'विषय विकार सब दूर भगाए, नाम-अमृत उर छाई।',
-        en: 'All worldly illusions vanished, the nectar of Satnaam filled the heart.',
+        en: 'All worldly illusions vanished, the nectar of Satyanaam filled the heart.',
       },
     ],
     bhavarth: {

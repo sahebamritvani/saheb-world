@@ -20,7 +20,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     transliteration: 'Had jalai jyun lakadi, kes jalai jyun ghas. Sab tan jalta dekhi kari, bhaya Kabir udas.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब संसार की क्षणभंगुरता को बताते हुए कहते हैं कि अंत समय में यह शरीर सूखी लकड़ी की भांति जलता है और सिर के सुंदर केश घास-फूस की तरह भस्म हो जाते हैं। देह के इस अंतिम परिणाम को देखकर कबीर का मन इस नश्वर संसार के प्रति वैराग्य और गहरी उदासी से भर उठता है।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਅੰਤ ਵੇਲੇ ਹੱਡੀਆਂ ਲੱਕੜ ਵਾਂਗ ਅਤੇ ਕੇਸ ਘਾਹ ਵਾਂਗ ਸੜ ਜਾਂਦੇ ਹਨ। ਇਸ ਨਾਸ਼ਵਾਨ ਸਰੀਰ ਦਾ ਅੰਤ ਵੇਖ ਕੇ ਮਨ ਵੈਰਾਗ ਨਾਲ ਭਰ ਜਾਂਦਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਅੰਤ ਵੇਲੇ ਹੱਡੀਆਂ ਲੱਕੜ ਵਾਂਗ ਅਤੇ ਕੇਸ ਘਾਹ ਵਾਂਗ ਸੜ ਜਾਂਦੇ ਹਨ। ਇਸ ਨਾਸ਼ਵਾਨ ਸਰੀਰ ਦਾ ਅੰਤ ਵੇਖ ਕੇ ਮਨ ਵੈਰਾਗ ਨਾਲ ਭਰ ਜਾਂਦਾ ਹੈ।',
       en: 'Satguru Kabir Saheb reflects: At life’s close, these bones burn like dry firewood and the hair burns away like dry grass. Beholding this inevitable fate of the physical form, Kabir’s heart fills with profound spiritual dispassion.',
     },
     wordMeanings: {
@@ -56,7 +56,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु कबीर साहेब! मुझे देहाध्यास से मुक्त कर आत्म-ज्ञान और सत्यनाम की अमर शरण प्रदान कीजिए। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ ਜੀ! ਮੈਨੂੰ ਦੇਹ ਦੇ ਮੋਹ ਤੋਂ ਮੁਕਤ ਕਰਕੇ ਸੱਚੇ ਨਾਮ ਦੀ ਸ਼ਰਨ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ ਜੀ! ਮੈਨੂੰ ਦੇਹ ਦੇ ਮੋਹ ਤੋਂ ਮੁਕਤ ਕਰਕੇ ਸੱਚੇ ਨਾਮ ਦੀ ਸ਼ਰਨ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru Kabir Saheb! Liberate me from bodily attachment and grant me the eternal sanctuary of Satyanaam. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -69,7 +69,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
         id: 'q-b2-1-1',
         question: {
           hi: 'सतगुरु कबीर साहेब के अनुसार अंत समय में हड्डियां किसकी तरह जलती हैं?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਅੰਤ ਵੇਲੇ ਹੱਡੀਆਂ ਕਿਸ ਵਾਂਗ ਸੜਦੀਆਂ ਹਨ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਅੰਤ ਵੇਲੇ ਹੱਡੀਆਂ ਕਿਸ ਵਾਂਗ ਸੜਦੀਆਂ ਹਨ?',
           en: 'According to Satguru Kabir Saheb, what do the bones burn like at the end of life?',
         },
         options: {
@@ -142,7 +142,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे परिवर्तनशील संसार में रहते हुए अचल और नित्य सत्यनाम में स्थित रहने की कृपा प्रदान करें। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸਦਾ ਅਟੱਲ ਸਤਯਨਾਮ ਨਾਲ ਜੋੜ ਕੇ ਰੱਖੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸਦਾ ਅਟੱਲ ਸਤਯਨਾਮ ਨਾਲ ਜੋੜ ਕੇ ਰੱਖੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Anchor my consciousness in the immutable Truth amidst the ever-shifting currents of creation. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -192,7 +192,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     transliteration: 'Jhoothe sukh ko sukh kahe, manat hai man mod. Khalak chabaina kaal ka, kuch munh mein kuch god.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब अज्ञानी मानव को सचेत करते हैं कि तू सांसारिक नश्वर और झूठे भोगों को सुख समझकर मन ही मन फूला नहीं समाता। वास्तविकता यह है कि यह सम्पूर्ण संसार (खलक) काल का चबैना (नाश्ता) है—कुछ जीव तो काल के मुख में जा चुके हैं और बाकी उसकी गोद में खाने के लिए तैयार रखे हैं।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਚੇਤਾਵਨੀ ਦਿੰਦੇ ਹਨ ਕਿ ਇਨਸਾਨ ਝੂਠੇ ਦੁਨਿਆਵੀ ਸੁੱਖਾਂ ਵਿੱਚ ਖੁਸ਼ ਹੋ ਰਿਹਾ ਹੈ, ਜਦਕਿ ਸਾਰਾ ਸੰਸਾਰ ਕਾਲ ਦਾ ਭੋਜਨ ਹੈ—ਕੁਝ ਮੂੰਹ ਵਿੱਚ ਜਾ ਚੁੱਕੇ ਹਨ ਤੇ ਕੁਝ ਵਾਰੀ ਦੀ ਉਡੀਕ ਵਿੱਚ ਹਨ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਚੇਤਾਵਨੀ ਦਿੰਦੇ ਹਨ ਕਿ ਇਨਸਾਨ ਝੂਠੇ ਦੁਨਿਆਵੀ ਸੁੱਖਾਂ ਵਿੱਚ ਖੁਸ਼ ਹੋ ਰਿਹਾ ਹੈ, ਜਦਕਿ ਸਾਰਾ ਸੰਸਾਰ ਕਾਲ ਦਾ ਭੋਜਨ ਹੈ—ਕੁਝ ਮੂੰਹ ਵਿੱਚ ਜਾ ਚੁੱਕੇ ਹਨ ਤੇ ਕੁਝ ਵਾਰੀ ਦੀ ਉਡੀਕ ਵਿੱਚ ਹਨ।',
       en: 'Satguru Kabir Saheb awakens humanity: You rejoice in false, fleeting pleasures, delighting in temporary joys. In truth, the entire universe is but a morsel for Time (Kaal)—some already in its jaws, and the rest gathered in its lap waiting to be devoured.',
     },
     wordMeanings: {
@@ -227,7 +227,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे दयालु सतगुरु! मुझे काल के इस मायाजाल से निकालकर अमर लोक की सत्य राह दिखाइए। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਕਾਲ ਦੇ ਚੱਕਰ ਤੋਂ ਬਚਾ ਕੇ ਸੱਚੇ ਨਾਮ ਦਾ ਆਸਰਾ ਦਿਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਕਾਲ ਦੇ ਚੱਕਰ ਤੋਂ ਬਚਾ ਕੇ ਸੱਚੇ ਨਾਮ ਦਾ ਆਸਰਾ ਦਿਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Merciful Satguru! Rescue me from the trap of worldly illusion and guide me to the Eternal Abode. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -266,7 +266,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     category: 'satguru-mahima',
     categoryTitle: {
       hi: 'सतगुरु महिमा अंग',
-      pb: 'ਸਤਿਗੁਰੂ ਮਹਿਮਾ ਅੰਗ',
+      pb: 'ਸਤਗੁਰੂ ਮਹਿਮਾ ਅੰਗ',
       en: 'Grace of the True Master (Satguru Mahima)',
     },
     text: {
@@ -277,7 +277,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     transliteration: 'Aisa koi na mile, hamko de updes. Bhou sagar mein doobta, kar gahi kadhai kes.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब संसार के भटके हुए जीवों के प्रति गहरी करुणा व्यक्त करते हुए कहते हैं कि इन्हें कोई ऐसा समर्थ और दयालु सतगुरु न मिला, जो सच्चा ज्ञानोपदेश देकर इस भयानक भवसागर में डूबते हुए प्राणी को अपने हाथों से केश पकड़कर बाहर निकाल लेता। केवल पूर्ण सतगुरु ही जीव का उद्धार कर सकते हैं।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੁਖੀ ਜੀਵਾਂ ਲਈ ਫੁਰਮਾਉਂਦੇ ਹਨ ਕਿ ਇਹਨਾਂ ਨੂੰ ਕੋਈ ਅਜਿਹਾ ਪੂਰਾ ਸਤਿਗੁਰੂ ਨਾ ਮਿਲਿਆ ਜੋ ਸੱਚਾ ਉਪਦੇਸ਼ ਦੇ ਕੇ ਭਵਸਾਗਰ ਵਿੱਚ ਡੁੱਬਦਿਆਂ ਨੂੰ ਬਾਹੋਂ ਫੜ ਕੇ ਪਾਰ ਲੰਘਾ ਲੈਂਦਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੁਖੀ ਜੀਵਾਂ ਲਈ ਫੁਰਮਾਉਂਦੇ ਹਨ ਕਿ ਇਹਨਾਂ ਨੂੰ ਕੋਈ ਅਜਿਹਾ ਪੂਰਾ ਸਤਗੁਰੂ ਨਾ ਮਿਲਿਆ ਜੋ ਸੱਚਾ ਉਪਦੇਸ਼ ਦੇ ਕੇ ਭਵਸਾਗਰ ਵਿੱਚ ਡੁੱਬਦਿਆਂ ਨੂੰ ਬਾਹੋਂ ਫੜ ਕੇ ਪਾਰ ਲੰਘਾ ਲੈਂਦਾ।',
       en: 'Satguru Kabir Saheb laments with deep compassion: Alas, these souls found no true guide who could impart saving wisdom and, seizing the drowning soul by the hair with compassionate hands, pull them out from this perilous ocean of worldly existence.',
     },
     wordMeanings: {
@@ -300,17 +300,17 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     },
     contemplation: {
       hi: 'क्या मैंने अपने जीवन की बागडोर सतगुरु के वचनों और सत्य मार्ग को समर्पित की है?',
-      pb: 'ਕੀ ਮੈਂ ਆਪਣੇ ਜੀਵਨ ਨੂੰ ਸਤਿਗੁਰੂ ਦੇ ਹੁਕਮ ਅਤੇ ਸੱਚੇ ਮਾਰਗ ਤੇ ਤੋਰਿਆ ਹੈ?',
+      pb: 'ਕੀ ਮੈਂ ਆਪਣੇ ਜੀਵਨ ਨੂੰ ਸਤਗੁਰੂ ਦੇ ਹੁਕਮ ਅਤੇ ਸੱਚੇ ਮਾਰਗ ਤੇ ਤੋਰਿਆ ਹੈ?',
       en: 'Have I surrendered my life to the saving wisdom of the True Master to cross this worldly ocean?',
     },
     practicalApplication: {
       hi: 'आज सतगुरु की वाणी का श्रद्धापूर्वक श्रवण करें और उनके वचनों को अपने आचरण में उतारें।',
-      pb: 'ਅੱਜ ਸਤਿਗੁਰੂ ਦੀ ਬਾਣੀ ਨੂੰ ਧਿਆਨ ਨਾਲ ਸੁਣੋ ਅਤੇ ਜੀਵਨ ਵਿੱਚ ਅਪਣਾਓ।',
+      pb: 'ਅੱਜ ਸਤਗੁਰੂ ਦੀ ਬਾਣੀ ਨੂੰ ਧਿਆਨ ਨਾਲ ਸੁਣੋ ਅਤੇ ਜੀਵਨ ਵਿੱਚ ਅਪਣਾਓ।',
       en: 'Listen to the Guru’s wisdom with reverent focus today and align your actions with truth.',
     },
     samarpanPrayer: {
       hi: 'हे भवतारण सतगुरु कबीर साहेब! इस संसार सागर में डूबते हुए मेरा हाथ पकड़कर मुझे पार उतारिए। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ ਜੀ! ਇਸ ਸੰਸਾਰ ਸਾਗਰ ਵਿੱਚੋਂ ਮੇਰਾ ਹੱਥ ਫੜ ਕੇ ਮੈਨੂੰ ਪਾਰ ਲੰਘਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ ਜੀ! ਇਸ ਸੰਸਾਰ ਸਾਗਰ ਵਿੱਚੋਂ ਮੇਰਾ ਹੱਥ ਫੜ ਕੇ ਮੈਨੂੰ ਪਾਰ ਲੰਘਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Redeemer Satguru! Hold fast my hand in this vast ocean and guide me safely to the shore of Truth. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -328,13 +328,13 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
         },
         options: {
           hi: ['अहंकारी राजा', 'समर्थ सतगुरु और उनका सत्य उपदेश', 'धन-दौलत', 'सांसारिक मित्र'],
-          pb: ['ਹੰਕਾਰੀ ਰਾਜਾ', 'ਸਮਰੱਥ ਸਤਿਗੁਰੂ ਤੇ ਉਹਨਾਂ ਦਾ ਉਪਦੇਸ਼', 'ਧਨ-ਦੌਲਤ', 'ਦੁਨਿਆਵੀ ਦੋਸਤ'],
+          pb: ['ਹੰਕਾਰੀ ਰਾਜਾ', 'ਸਮਰੱਥ ਸਤਗੁਰੂ ਤੇ ਉਹਨਾਂ ਦਾ ਉਪਦੇਸ਼', 'ਧਨ-ਦੌਲਤ', 'ਦੁਨਿਆਵੀ ਦੋਸਤ'],
           en: ['An arrogant king', 'The competent Satguru and his true wisdom', 'Wealth and possessions', 'Worldly acquaintances'],
         },
         correctIndex: 1,
         explanation: {
           hi: 'संसार रूपी भवसागर से केवल समर्थ सतगुरु का ज्ञान और उनकी कृपा ही जीव को उबार सकती है।',
-          pb: 'ਸਤਿਗੁਰੂ ਦੀ ਕਿਰਪਾ ਅਤੇ ਸੱਚਾ ਗਿਆਨ ਹੀ ਭਵਸਾਗਰ ਤੋਂ ਪਾਰ ਲੰਘਾਉਂਦਾ ਹੈ।',
+          pb: 'ਸਤਗੁਰੂ ਦੀ ਕਿਰਪਾ ਅਤੇ ਸੱਚਾ ਗਿਆਨ ਹੀ ਭਵਸਾਗਰ ਤੋਂ ਪਾਰ ਲੰਘਾਉਂਦਾ ਹੈ।',
           en: 'Only the grace and saving guidance of the True Master can ferry the soul across.',
         },
       },
@@ -396,7 +396,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे चंदन जैसी अडिग शीतलता और क्षमा का स्वभाव प्रदान कीजिए ताकि मैं सदा भलाई में स्थित रहूँ। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਚੰਦਨ ਵਰਗੀ ਸ਼ਾਂਤੀ ਅਤੇ ਖਿਮਾ ਦਾ ਗੁਣ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਚੰਦਨ ਵਰਗੀ ਸ਼ਾਂਤੀ ਅਤੇ ਖਿਮਾ ਦਾ ਗੁਣ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Impart unto me the steadfast serenity of sandalwood so I may remain anchored in kindness always. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -446,7 +446,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     transliteration: 'Kabir tan panchi bhaya, jahan man tahan udi jaayi. Jo jaisi sangati karai, so taisa hi phal paayi.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि यह मानव शरीर एक पक्षी के समान है, चंचल मन जिस दिशा में भी उड़ता है, शरीर भी उसी के पीछे-पीछे खिंचा चला जाता है। मनुष्य जैसी संगति (सत्संग अथवा कुसंग) करता है, उसे वैसा ही फल प्राप्त होता है। इसलिए मन को सत्संगति में लगाना चाहिए।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸਰੀਰ ਪੰਛੀ ਵਰਗਾ ਹੈ, ਜਿੱਥੇ ਮਨ ਜਾਂਦਾ ਹੈ ਸਰੀਰ ਉੱਥੇ ਹੀ ਉੱਡ ਜਾਂਦਾ ਹੈ। ਇਨਸਾਨ ਜਿਹੋ ਜਿਹੀ ਸੰਗਤ ਕਰਦਾ ਹੈ, ਓਹੋ ਜਿਹਾ ਹੀ ਫਲ ਪਾਉਂਦਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸਰੀਰ ਪੰਛੀ ਵਰਗਾ ਹੈ, ਜਿੱਥੇ ਮਨ ਜਾਂਦਾ ਹੈ ਸਰੀਰ ਉੱਥੇ ਹੀ ਉੱਡ ਜਾਂਦਾ ਹੈ। ਇਨਸਾਨ ਜਿਹੋ ਜਿਹੀ ਸੰਗਤ ਕਰਦਾ ਹੈ, ਓਹੋ ਜਿਹਾ ਹੀ ਫਲ ਪਾਉਂਦਾ ਹੈ।',
       en: 'Satguru Kabir Saheb reveals: The physical body has become like a bird—wherever the restless mind flies, the body follows behind. As is a person’s association (elevating or degrading), so is the harvest of consequences they reap.',
     },
     wordMeanings: {
@@ -479,7 +479,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे मन रूपी पंछी को अपने पावन वचनों के सरोवर पर विश्राम प्रदान कीजिए। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਮਨ ਨੂੰ ਸਤਿਸੰਗ ਦੀ ਪਵਿੱਤਰ ਸੰਗਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਮਨ ਨੂੰ ਸਤਿਸੰਗ ਦੀ ਪਵਿੱਤਰ ਸੰਗਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Settle the fluttering bird of my mind upon the serene waters of Your holy Satsang. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -492,7 +492,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
         id: 'q-b2-6-1',
         question: {
           hi: 'सतगुरु कबीर साहेब के अनुसार मनुष्य को कैसा फल मिलता है?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਇਨਸਾਨ ਨੂੰ ਕਿਹੋ ਜਿਹਾ ਫਲ ਮਿਲਦਾ ਹੈ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਇਨਸਾਨ ਨੂੰ ਕਿਹੋ ਜਿਹਾ ਫਲ ਮਿਲਦਾ ਹੈ?',
           en: 'According to Satguru Kabir Saheb, what kind of fruit does a person receive?',
         },
         options: {
@@ -529,7 +529,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     transliteration: 'Tan ko jogi sab karein, man ko birla koyi. Sab siddhi sahje paaiye, je man jogi hoyi.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि शरीर पर भगवे वस्त्र पहनना, भस्म रमाना या जटा बढ़ा लेना अत्यंत सरल है, यह तो कोई भी कर लेता है। परंतु मन की वासनाओं को जीतकर मन को सच्चा वैरागी और योगी बनाना किसी विरले साधक का ही काम है। यदि मन वास्तव में योगी (परमात्मा से जुड़ा) हो जाए, तो संसार की समस्त सिद्धियां और शांति सहज ही प्राप्त हो जाती है।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸਰੀਰ ਤੇ ਭਗਵੇਂ ਕੱਪੜੇ ਪਾਉਣਾ ਆਸਾਨ ਹੈ ਪਰ ਮਨ ਨੂੰ ਵੈਰਾਗੀ ਬਣਾਉਣਾ ਕਿਸੇ ਵਿਰਲੇ ਦਾ ਕੰਮ ਹੈ। ਜੇਕਰ ਮਨ ਪ੍ਰਮਾਤਮਾ ਨਾਲ ਜੁੜ ਜਾਵੇ ਤਾਂ ਸਾਰੀਆਂ ਪ੍ਰਾਪਤੀਆਂ ਸਹਿਜੇ ਹੀ ਮਿਲ ਜਾਂਦੀਆਂ ਹਨ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸਰੀਰ ਤੇ ਭਗਵੇਂ ਕੱਪੜੇ ਪਾਉਣਾ ਆਸਾਨ ਹੈ ਪਰ ਮਨ ਨੂੰ ਵੈਰਾਗੀ ਬਣਾਉਣਾ ਕਿਸੇ ਵਿਰਲੇ ਦਾ ਕੰਮ ਹੈ। ਜੇਕਰ ਮਨ ਪ੍ਰਮਾਤਮਾ ਨਾਲ ਜੁੜ ਜਾਵੇ ਤਾਂ ਸਾਰੀਆਂ ਪ੍ਰਾਪਤੀਆਂ ਸਹਿਜੇ ਹੀ ਮਿਲ ਜਾਂਦੀਆਂ ਹਨ।',
       en: 'Satguru Kabir Saheb explains: Anyone can dress the outer body in ascetic robes, but rare is the soul who transforms the mind into a true yogi. If the mind itself becomes united with the Divine, all spiritual attainments and peace unfold effortlessly.',
     },
     wordMeanings: {
@@ -563,7 +563,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु कबीर साहेब! मेरे चंचल मन को अपने सत्यनाम में रंगकर सच्चा योगी बना दीजिए। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ ਜੀ! ਮੇਰੇ ਮਨ ਨੂੰ ਸੱਚਾ ਵੈਰਾਗ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ ਜੀ! ਮੇਰੇ ਮਨ ਨੂੰ ਸੱਚਾ ਵੈਰਾਗ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru Kabir Saheb! Imbue my wandering mind with the sacred hue of Satyanaam and make it a true yogi. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -576,7 +576,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
         id: 'q-b2-7-1',
         question: {
           hi: 'सतगुरु कबीर साहेब के अनुसार समस्त सिद्धियां सहज ही कब प्राप्त हो जाती हैं?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਸਾਰੀਆਂ ਸਿੱਧੀਆਂ ਕਦੋਂ ਸਹਿਜੇ ਹੀ ਮਿਲਦੀਆਂ ਹਨ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਸਾਰੀਆਂ ਸਿੱਧੀਆਂ ਕਦੋਂ ਸਹਿਜੇ ਹੀ ਮਿਲਦੀਆਂ ਹਨ?',
           en: 'According to Satguru Kabir Saheb, when are all spiritual attainments effortlessly realized?',
         },
         options: {
@@ -613,7 +613,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     transliteration: 'Kabir so dhan sanche, jo aage ko hoy. Sees chadhaye potali, le jaat na dekhyo koy.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब उपदेश देते हैं कि हे मानव! उस सच्चे धन (सत्यनाम, पुण्य, भक्ति) का संचय करो, जो परलोक में और आगे की आध्यात्मिक यात्रा में काम आए। आज तक इस संसार से किसी भी राजा या धनी को सिर पर धन की पोटली बांधकर साथ ले जाते हुए नहीं देखा गया। सांसारिक धन यहीं छूट जाता है।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਉਹ ਨਾਮ-ਧਨ ਇਕੱਠਾ ਕਰੋ ਜੋ ਅੱਗੇ ਪਰਲੋਕ ਵਿੱਚ ਕੰਮ ਆਵੇ। ਅੱਜ ਤੱਕ ਕਿਸੇ ਨੂੰ ਵੀ ਸਿਰ ਤੇ ਧਨ ਦੀ ਗਠੜੀ ਬੰਨ੍ਹ ਕੇ ਨਾਲ ਲਿਜਾਂਦੇ ਨਹੀਂ ਵੇਖਿਆ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਉਹ ਨਾਮ-ਧਨ ਇਕੱਠਾ ਕਰੋ ਜੋ ਅੱਗੇ ਪਰਲੋਕ ਵਿੱਚ ਕੰਮ ਆਵੇ। ਅੱਜ ਤੱਕ ਕਿਸੇ ਨੂੰ ਵੀ ਸਿਰ ਤੇ ਧਨ ਦੀ ਗਠੜੀ ਬੰਨ੍ਹ ਕੇ ਨਾਲ ਲਿਜਾਂਦੇ ਨਹੀਂ ਵੇਖਿਆ।',
       en: 'Satguru Kabir Saheb teaches: Accumulate that eternal wealth (the Divine Name and virtuous deeds) which will accompany you into the hereafter. Never has anyone been seen carrying a bundle of worldly wealth upon their head past the gates of death.',
     },
     wordMeanings: {
@@ -646,7 +646,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे संसार का सबसे अनमोल खजाना—आपका सत्यनाम और सत्संग प्रदान कीजिए। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ ਜੀ! ਮੈਨੂੰ ਸੱਚੇ ਨਾਮ ਦਾ ਅਮੋਲਕ ਖਜ਼ਾਨਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ ਜੀ! ਮੈਨੂੰ ਸੱਚੇ ਨਾਮ ਦਾ ਅਮੋਲਕ ਖਜ਼ਾਨਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Bless me with the priceless treasure of Your Divine Name that never perishes. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -659,7 +659,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
         id: 'q-b2-8-1',
         question: {
           hi: 'सतगुरु कबीर साहेब के अनुसार कौन सा धन परलोक में साथ जाता है?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਕਿਹੜਾ ਧਨ ਅੱਗੇ ਨਾਲ ਜਾਂਦਾ ਹੈ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਕਿਹੜਾ ਧਨ ਅੱਗੇ ਨਾਲ ਜਾਂਦਾ ਹੈ?',
           en: 'According to Satguru Kabir Saheb, which wealth accompanies the soul into the hereafter?',
         },
         options: {
@@ -696,7 +696,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     transliteration: 'Maya muyi na man mua, mari mari gaya sareer. Aasa trisna na muyi, yon kahi gaye Kabir.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि जन्म-जन्मांतरों के चक्र में यह नश्वर शरीर न जाने कितनी बार मरकर समाप्त हो गया, परंतु सांसारिक माया और चंचल मन की वासनाएं कभी नहीं मरीं। मनुष्य की आशाएं और तृष्णाएं (इच्छाएं) कभी शांत नहीं हुईं। जब तक सतगुरु का ज्ञान नहीं मिलता, तृष्णा का यह रोग समाप्त नहीं होता।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸਰੀਰ ਵਾਰ-ਵਾਰ ਮਰਦਾ ਰਿਹਾ ਪਰ ਮਾਇਆ ਅਤੇ ਮਨ ਦੀਆਂ ਵਾਸਨਾਵਾਂ ਕਦੇ ਨਾ ਮਰੀਆਂ। ਮਨੁੱਖ ਦੀਆਂ ਉਮੀਦਾਂ ਤੇ ਤ੍ਰਿਸ਼ਨਾ ਕਦੇ ਖਤਮ ਨਹੀਂ ਹੋਈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸਰੀਰ ਵਾਰ-ਵਾਰ ਮਰਦਾ ਰਿਹਾ ਪਰ ਮਾਇਆ ਅਤੇ ਮਨ ਦੀਆਂ ਵਾਸਨਾਵਾਂ ਕਦੇ ਨਾ ਮਰੀਆਂ। ਮਨੁੱਖ ਦੀਆਂ ਉਮੀਦਾਂ ਤੇ ਤ੍ਰਿਸ਼ਨਾ ਕਦੇ ਖਤਮ ਨਹੀਂ ਹੋਈ।',
       en: 'Satguru Kabir Saheb observes: Across countless lifetimes, the physical body died over and over again, yet neither the illusion of Maya nor the cravings of the mind ever perished. Hopes and unquenchable thirsts remained alive.',
     },
     wordMeanings: {
@@ -729,7 +729,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरी जलती हुई तृष्णा को अपने ज्ञान रूपी शीतल अमृत से शांत कीजिए। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੀ ਤ੍ਰਿਸ਼ਨਾ ਦੀ ਅੱਗ ਨੂੰ ਆਪਣੇ ਨਾਮ ਰੂਪੀ ਅੰਮ੍ਰਿਤ ਨਾਲ ਬੁਝਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੇਰੀ ਤ੍ਰਿਸ਼ਨਾ ਦੀ ਅੱਗ ਨੂੰ ਆਪਣੇ ਨਾਮ ਰੂਪੀ ਅੰਮ੍ਰਿਤ ਨਾਲ ਬੁਝਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Quench the burning thirst of desire within my heart with the soothing nectar of Your wisdom. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -742,7 +742,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
         id: 'q-b2-9-1',
         question: {
           hi: 'सतगुरु कबीर साहेब के अनुसार शरीर के बार-बार मरने पर भी क्या नहीं मरता?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਸਰੀਰ ਦੇ ਮਰਨ ਤੇ ਵੀ ਕੀ ਨਹੀਂ ਮਰਦਾ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਸਰੀਰ ਦੇ ਮਰਨ ਤੇ ਵੀ ਕੀ ਨਹੀਂ ਮਰਦਾ?',
           en: 'According to Satguru Kabir Saheb, what fails to perish even when the physical body dies repeatedly?',
         },
         options: {
@@ -779,7 +779,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     transliteration: 'Man hin manorath chandi de, tera kiya na hoyi. Pani mein ghiv nikse, to rookha khaye na koyi.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब मनुष्य को अहंकार छोड़ने की सीख देते हुए कहते हैं कि हे मन! अपने व्यर्थ के अहंकारयुक्त संकल्प और योजनाएं छोड़ दे, तेरे अकेले के चाहने से कुछ नहीं होता, सब परमात्मा के विधान से होता है। यदि पानी को मथने से घी निकल सकता, तो संसार में कोई भी रूखी रोटी क्यों खाता? असंभव को संभव करने का झूठा अभिमान मत कर।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਹੇ ਮਨ! ਆਪਣਾ ਹੰਕਾਰ ਛੱਡ ਦੇ, ਤੇਰੇ ਕੀਤਿਆਂ ਕੁਝ ਨਹੀਂ ਹੁੰਦਾ, ਪ੍ਰਭੂ ਦੀ ਰਜ਼ਾ ਵਿੱਚ ਹੀ ਸਭ ਹੁੰਦਾ ਹੈ। ਜੇ ਪਾਣੀ ਚੋਂ ਘਿਓ ਨਿਕਲ ਆਉਂਦਾ ਤਾਂ ਕੋਈ ਰੁੱਖੀ ਰੋਟੀ ਨਾ ਖਾਂਦਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਹੇ ਮਨ! ਆਪਣਾ ਹੰਕਾਰ ਛੱਡ ਦੇ, ਤੇਰੇ ਕੀਤਿਆਂ ਕੁਝ ਨਹੀਂ ਹੁੰਦਾ, ਪ੍ਰਭੂ ਦੀ ਰਜ਼ਾ ਵਿੱਚ ਹੀ ਸਭ ਹੁੰਦਾ ਹੈ। ਜੇ ਪਾਣੀ ਚੋਂ ਘਿਓ ਨਿਕਲ ਆਉਂਦਾ ਤਾਂ ਕੋਈ ਰੁੱਖੀ ਰੋਟੀ ਨਾ ਖਾਂਦਾ।',
       en: 'Satguru Kabir Saheb instructs: O mind, surrender your egoistic scheming; nothing happens by your personal will alone, but by Divine Law. If churning plain water could produce butter, no one in the world would ever eat dry bread. Renounce vanity and submit to the Divine Will.',
     },
     wordMeanings: {
@@ -812,7 +812,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे कर्तापन के अहंकार को मिटाकर मुझे आपकी पावन रज़ा और हुक्म में राजी रहने की शक्ति दें। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ ਜੀ! ਮੈਨੂੰ ਆਪਣੀ ਰਜ਼ਾ ਵਿੱਚ ਰਾਜ਼ੀ ਰਹਿਣ ਦਾ ਬਲ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ ਜੀ! ਮੈਨੂੰ ਆਪਣੀ ਰਜ਼ਾ ਵਿੱਚ ਰਾਜ਼ੀ ਰਹਿਣ ਦਾ ਬਲ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Dissolve my sense of doership and grant me the grace to abide blissfully in Your divine will. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -862,7 +862,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     transliteration: 'Dukh mein sumiran sab kare, sukh mein karai na koy. Jo sukh mein sumiran kare, dukh kahe ko hoy.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि जब जीवन में दुःख, विपत्ति या संकट आता है तो सभी लोग भगवान को याद करते हैं, परंतु सुख और संपन्नता के दिनों में कोई भी ईश्वर का स्मरण नहीं करता। यदि मनुष्य सुख और अनुकूलता के समय में भी परमात्मा का निरंतर सुमिरन करता रहे, तो उसके जीवन में दुःख का कारण ही क्यों उत्पन्न हो?',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਦੁੱਖ ਵੇਲੇ ਸਭ ਪ੍ਰਮਾਤਮਾ ਨੂੰ ਯਾਦ ਕਰਦੇ ਹਨ ਪਰ ਸੁੱਖ ਵਿੱਚ ਕੋਈ ਨਹੀਂ ਕਰਦਾ। ਜੇ ਸੁੱਖ ਵੇਲੇ ਵੀ ਪ੍ਰਭੂ ਨੂੰ ਯਾਦ ਰੱਖਿਆ ਜਾਵੇ ਤਾਂ ਦੁੱਖ ਕਦੇ ਨੇੜੇ ਨਹੀਂ ਆਉਂਦਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਦੁੱਖ ਵੇਲੇ ਸਭ ਪ੍ਰਮਾਤਮਾ ਨੂੰ ਯਾਦ ਕਰਦੇ ਹਨ ਪਰ ਸੁੱਖ ਵਿੱਚ ਕੋਈ ਨਹੀਂ ਕਰਦਾ। ਜੇ ਸੁੱਖ ਵੇਲੇ ਵੀ ਪ੍ਰਭੂ ਨੂੰ ਯਾਦ ਰੱਖਿਆ ਜਾਵੇ ਤਾਂ ਦੁੱਖ ਕਦੇ ਨੇੜੇ ਨਹੀਂ ਆਉਂਦਾ।',
       en: 'Satguru Kabir Saheb proclaims: In times of sorrow everyone remembers the Divine, but none contemplates God in moments of pleasure. If one maintains continuous remembrance of God during joy and prosperity, how could sorrow ever arise?',
     },
     wordMeanings: {
@@ -892,7 +892,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे सुख और दुःख दोनों में समान भाव से आपका अनवरत सुमिरन करने का वरदान दीजिए। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸੁੱਖ-ਦੁੱਖ ਦੋਵਾਂ ਵਿੱਚ ਸਦਾ ਨਾਮ ਜਪਣ ਦੀ ਦਾਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸੁੱਖ-ਦੁੱਖ ਦੋਵਾਂ ਵਿੱਚ ਸਦਾ ਨਾਮ ਜਪਣ ਦੀ ਦਾਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Bless me with steadfast devotion so I may remember Your holy Name equally in joy and sorrow. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -905,7 +905,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
         id: 'q-b2-11-1',
         question: {
           hi: 'सतगुरु कबीर साहेब के अनुसार दुःख से बचने का अचूक साधन क्या है?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਦੁੱਖ ਤੋਂ ਬਚਣ ਦਾ ਸਭ ਤੋਂ ਵੱਡਾ ਸਾਧਨ ਕੀ ਹੈ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਦੁੱਖ ਤੋਂ ਬਚਣ ਦਾ ਸਭ ਤੋਂ ਵੱਡਾ ਸਾਧਨ ਕੀ ਹੈ?',
           en: 'According to Satguru Kabir Saheb, what is the sure safeguard against sorrow?',
         },
         options: {
@@ -942,7 +942,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     transliteration: 'Sai itna deejiye, ja mein kutum samay. Main bhi bhukha na rahoon, sadhu na bhukha jaay.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब परमात्मा से निष्कपट प्रार्थना करते हुए कहते हैं कि हे प्रभु! मुझे केवल इतना ही धन व साधन प्रदान कीजिए, जिससे मेरे परिवार का निर्वाह सहजता से हो सके। मैं भी कभी भूखा न रहूँ और मेरे द्वार पर आया हुआ कोई साधु, संत या अतिथि भी भूखा न लौटे। यह सात्विक संतोष और सेवा की सर्वोच्च प्रार्थना है।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪ੍ਰਭੂ ਅੱਗੇ ਬੇਨਤੀ ਕਰਦੇ ਹਨ ਕਿ ਮੈਨੂੰ ਬਸ ਓਨਾ ਹੀ ਦਿਓ ਜਿਸ ਨਾਲ ਪਰਿਵਾਰ ਦਾ ਗੁਜ਼ਾਰਾ ਹੋ ਸਕੇ, ਮੈਂ ਵੀ ਭੁੱਖਾ ਨਾ ਰਹਾਂ ਅਤੇ ਬੂਹੇ ਤੇ ਆਇਆ ਕੋਈ ਸਾਧੂ-ਸੰਤ ਵੀ ਭੁੱਖਾ ਨਾ ਜਾਵੇ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪ੍ਰਭੂ ਅੱਗੇ ਬੇਨਤੀ ਕਰਦੇ ਹਨ ਕਿ ਮੈਨੂੰ ਬਸ ਓਨਾ ਹੀ ਦਿਓ ਜਿਸ ਨਾਲ ਪਰਿਵਾਰ ਦਾ ਗੁਜ਼ਾਰਾ ਹੋ ਸਕੇ, ਮੈਂ ਵੀ ਭੁੱਖਾ ਨਾ ਰਹਾਂ ਅਤੇ ਬੂਹੇ ਤੇ ਆਇਆ ਕੋਈ ਸਾਧੂ-ਸੰਤ ਵੀ ਭੁੱਖਾ ਨਾ ਜਾਵੇ।',
       en: 'Satguru Kabir Saheb prays with pure contentment: O Lord! Grant me just enough to sustain my family with simplicity—so that I never go hungry, nor does any wandering sage or needy guest ever leave my doorstep unfed.',
     },
     wordMeanings: {
@@ -988,7 +988,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
         id: 'q-b2-12-1',
         question: {
           hi: 'सतगुरु कबीर साहेब परमात्मा से कितनी संपदा मांगते हैं?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪ੍ਰਭੂ ਕੋਲੋਂ ਕਿੰਨੀ ਦੌਲਤ ਮੰਗਦੇ ਹਨ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪ੍ਰਭੂ ਕੋਲੋਂ ਕਿੰਨੀ ਦੌਲਤ ਮੰਗਦੇ ਹਨ?',
           en: 'How much worldly wealth does Satguru Kabir Saheb request from the Lord?',
         },
         options: {
@@ -1025,7 +1025,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     transliteration: 'Kaal kare so aaj kar, aaj kare so ab. Pal mein pralay hoyegi, bahuri karega kab.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब समय की अनमोलता समझाते हुए कहते हैं कि जो कार्य कल पर टाल रखा है उसे आज ही पूरा करो, और जो आज करना है उसे इसी क्षण प्रारंभ कर दो। जीवन का कोई भरोसा नहीं, अगले ही पल में प्रलय (मृत्यु) आ सकती है, फिर शुभ कर्म और साधना कब कर सकोगे?',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਜੋ ਕੰਮ ਕੱਲ੍ਹ ਕਰਨਾ ਹੈ ਉਹ ਅੱਜ ਕਰੋ ਅਤੇ ਜੋ ਅੱਜ ਕਰਨਾ ਹੈ ਉਹ ਹੁਣੇ ਹੀ ਕਰੋ। ਇੱਕ ਪਲ ਵਿੱਚ ਮੌਤ ਆ ਸਕਦੀ ਹੈ, ਫਿਰ ਕਦੋਂ ਕਰੋਂਗੇ?',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਜੋ ਕੰਮ ਕੱਲ੍ਹ ਕਰਨਾ ਹੈ ਉਹ ਅੱਜ ਕਰੋ ਅਤੇ ਜੋ ਅੱਜ ਕਰਨਾ ਹੈ ਉਹ ਹੁਣੇ ਹੀ ਕਰੋ। ਇੱਕ ਪਲ ਵਿੱਚ ਮੌਤ ਆ ਸਕਦੀ ਹੈ, ਫਿਰ ਕਦੋਂ ਕਰੋਂਗੇ?',
       en: 'Satguru Kabir Saheb emphasizes the supreme value of time: What you have postponed for tomorrow, accomplish today; what is set for today, do this very instant. In the blink of an eye, dissolution (death) can arrive—when then will you fulfill your sacred purpose?',
     },
     wordMeanings: {
@@ -1060,7 +1060,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे आलस्य और प्रमाद से मुक्त कर हर पल को सत्य साधना में लगाने की प्रेरणा दीजिए। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ ਜੀ! ਮੇਰਾ ਆਲਸ ਦੂਰ ਕਰਕੇ ਮੈਨੂੰ ਹਰ ਪਲ ਨਾਮ ਜਪਣ ਦਾ ਉੱਦਮ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ ਜੀ! ਮੇਰਾ ਆਲਸ ਦੂਰ ਕਰਕੇ ਮੈਨੂੰ ਹਰ ਪਲ ਨਾਮ ਜਪਣ ਦਾ ਉੱਦਮ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Free me from sluggish procrastination and inspire me to utilize every heartbeat in Truth. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -1073,7 +1073,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
         id: 'q-b2-13-1',
         question: {
           hi: 'सतगुरु कबीर साहेब कल के काम को कब करने का निर्देश देते हैं?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਕੱਲ੍ਹ ਦੇ ਕੰਮ ਨੂੰ ਕਦੋਂ ਕਰਨ ਦਾ ਹੁਕਮ ਦਿੰਦੇ ਹਨ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਕੱਲ੍ਹ ਦੇ ਕੰਮ ਨੂੰ ਕਦੋਂ ਕਰਨ ਦਾ ਹੁਕਮ ਦਿੰਦੇ ਹਨ?',
           en: 'When does Satguru Kabir Saheb instruct us to complete tomorrow’s task?',
         },
         options: {
@@ -1110,7 +1110,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     transliteration: 'Loot sake to loot le, Ram naam ki loot. Pache phir pachtaoge, pran jahi jab chhoot.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब पुकार कर कहते हैं कि इस अमूल्य मानव जीवन में सतगुरु के दरबार से सत्यनाम का खजाना दोनों हाथों से लुटाया जा रहा है, जितना संचय कर सकते हो कर लो। जब देह से प्राण निकल जाएंगे, तब हाथ मलते हुए पछताने के अलावा कुछ शेष नहीं रहेगा।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪੁਕਾਰਦੇ ਹਨ ਕਿ ਨਾਮ ਦਾ ਅਮੋਲਕ ਖਜ਼ਾਨਾ ਖੁੱਲ੍ਹਾ ਵੰਡਿਆ ਜਾ ਰਿਹਾ ਹੈ, ਜਿੰਨਾ ਜਪ ਸਕਦੇ ਹੋ ਜਪ ਲਵੋ। ਜਦੋਂ ਪ੍ਰਾਣ ਨਿਕਲ ਗਏ ਤਾਂ ਪਛਤਾਵੇ ਤੋਂ ਸਿਵਾ ਕੁਝ ਹੱਥ ਨਹੀਂ ਆਵੇਗਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪੁਕਾਰਦੇ ਹਨ ਕਿ ਨਾਮ ਦਾ ਅਮੋਲਕ ਖਜ਼ਾਨਾ ਖੁੱਲ੍ਹਾ ਵੰਡਿਆ ਜਾ ਰਿਹਾ ਹੈ, ਜਿੰਨਾ ਜਪ ਸਕਦੇ ਹੋ ਜਪ ਲਵੋ। ਜਦੋਂ ਪ੍ਰਾਣ ਨਿਕਲ ਗਏ ਤਾਂ ਪਛਤਾਵੇ ਤੋਂ ਸਿਵਾ ਕੁਝ ਹੱਥ ਨਹੀਂ ਆਵੇਗਾ।',
       en: 'Satguru Kabir Saheb calls out urgently: Plunder the boundless, free treasure of the Divine Name while this breath lasts! Once the life force departs from the physical vessel, nothing will remain but bitter regret.',
     },
     wordMeanings: {
@@ -1142,7 +1142,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे नाम-सुमिरन की ऐसी लगन दीजिए कि मेरा एक भी श्वास आपके ध्यान के बिना व्यर्थ न जाए। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ ਜੀ! ਮੇਰੇ ਹਰ ਸਾਹ ਨੂੰ ਆਪਣੇ ਨਾਮ ਨਾਲ ਜੋੜ ਲਵੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ ਜੀ! ਮੇਰੇ ਹਰ ਸਾਹ ਨੂੰ ਆਪਣੇ ਨਾਮ ਨਾਲ ਜੋੜ ਲਵੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Impart such fervent longing for Your Name that not a single breath slips away in vain. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -1186,13 +1186,13 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     },
     text: {
       hi: 'माँगन मरण समान है, मति माँगो कोई भीख ।\nमाँगन ते मारना भला, यह सतगुरु की सीख ॥',
-      pb: 'ਮਾਂਗਨ ਮਰਣ ਸਮਾਨ ਹੈ, ਮਤਿ ਮਾਂਗੋ ਕੋਈ ਭੀਖ ।\nਮਾਂਗਨ ਤੇ ਮਾਰਨਾ ਭਲਾ, ਯਹ ਸਤਿਗੁਰੂ ਕੀ ਸੀਖ ॥',
+      pb: 'ਮਾਂਗਨ ਮਰਣ ਸਮਾਨ ਹੈ, ਮਤਿ ਮਾਂਗੋ ਕੋਈ ਭੀਖ ।\nਮਾਂਗਨ ਤੇ ਮਾਰਨਾ ਭਲਾ, ਯਹ ਸਤਗੁਰੂ ਕੀ ਸੀਖ ॥',
       en: 'Maangan maran samaan hai, mati maango koyi bheekh |\nMaangan te maarna bhala, yeh Satguru ki seekh ||',
     },
     transliteration: 'Mangan maran saman hai, mati mango koi bheekh. Mangan te marna bhala, yeh Satguru ki seekh.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब स्वाभिमान और सत्य की कमाई पर बल देते हुए कहते हैं कि किसी के आगे हाथ फैलाना या भीख मांगना आत्मिक मृत्यु के समान है। किसी के सामने कभी याचना मत करो। सतगुरु की यह पावन सीख है कि परावलंबी होकर मांगने से तो स्वाभिमानपूर्वक मृत्यु का वरण कर लेना बेहतर है। केवल सतगुरु परमात्मा से ही प्रार्थना करो और ईमानदारी का पुरुषार्थ करो।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਕਿਸੇ ਅੱਗੇ ਹੱਥ ਅੱਡਣਾ ਮੌਤ ਦੇ ਬਰਾਬਰ ਹੈ। ਸਤਿਗੁਰੂ ਦੀ ਸਿੱਖਿਆ ਹੈ ਕਿ ਮੰਗਣ ਨਾਲੋਂ ਮਰਨਾ ਬਿਹਤਰ ਹੈ, ਇਸ ਲਈ ਸੱਚੀ ਮਿਹਨਤ ਅਤੇ ਸਵੈਮਾਣ ਨਾਲ ਜੀਵੋ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਕਿਸੇ ਅੱਗੇ ਹੱਥ ਅੱਡਣਾ ਮੌਤ ਦੇ ਬਰਾਬਰ ਹੈ। ਸਤਗੁਰੂ ਦੀ ਸਿੱਖਿਆ ਹੈ ਕਿ ਮੰਗਣ ਨਾਲੋਂ ਮਰਨਾ ਬਿਹਤਰ ਹੈ, ਇਸ ਲਈ ਸੱਚੀ ਮਿਹਨਤ ਅਤੇ ਸਵੈਮਾਣ ਨਾਲ ਜੀਵੋ।',
       en: 'Satguru Kabir Saheb teaches personal dignity and honest labor: Begging and relying on others is equivalent to spiritual death. Never stoop to beg. It is the wisdom of the Satguru that maintaining dignity through honest labor is far superior to living as a supplicant.',
     },
     wordMeanings: {
@@ -1224,7 +1224,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे सत्य की कमाई, संतोष और स्वाभिमानी जीवन जीने का बल प्रदान कीजिए। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ ਜੀ! ਮੈਨੂੰ ਹੱਕ-ਸੱਚ ਦੀ ਕਮਾਈ ਕਰਨ ਅਤੇ ਸਵੈਮਾਣ ਨਾਲ ਜਿਊਣ ਦੀ ਦਾਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ ਜੀ! ਮੈਨੂੰ ਹੱਕ-ਸੱਚ ਦੀ ਕਮਾਈ ਕਰਨ ਅਤੇ ਸਵੈਮਾਣ ਨਾਲ ਜਿਊਣ ਦੀ ਦਾਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Bless me with the dignity of honest labor and unwavering faith in Your divine provision. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -1237,7 +1237,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
         id: 'q-b2-15-1',
         question: {
           hi: 'सतगुरु कबीर साहेब ने भीख मांगने को किसके समान बताया है?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਮੰਗਣ ਨੂੰ ਕਿਸਦੇ ਬਰਾਬਰ ਦੱਸਿਆ ਹੈ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਮੰਗਣ ਨੂੰ ਕਿਸਦੇ ਬਰਾਬਰ ਦੱਸਿਆ ਹੈ?',
           en: 'According to Satguru Kabir Saheb, what is begging equivalent to?',
         },
         options: {
@@ -1274,7 +1274,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     transliteration: 'Aache din pache gaye, Hari se kiya na het. Ab pachtaye hot kya, chidiya chug gayi khet.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब सचेत करते हैं कि जब स्वस्थ शरीर, युवावस्था और अनुकूल समय था (अच्छे दिन थे), तब तो परमात्मा से सच्चा प्रेम और भक्ति नहीं की। अब जब जीवन समाप्त होने को है, तो पछताने से क्या लाभ? जैसे खेत की रखवाली न करने पर चिड़ियां सारा अनाज चुग जाती हैं, वैसे ही असावधानी में अमूल्य आयु बीत जाती है।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਜਦੋਂ ਚੰਗਾ ਸਮਾਂ ਸੀ ਉਦੋਂ ਪ੍ਰਭੂ ਨਾਲ ਪ੍ਰੇਮ ਨਾ ਕੀਤਾ। ਹੁਣ ਪਛਤਾਉਣ ਦਾ ਕੀ ਫਾਇਦਾ ਜਦੋਂ ਚਿੜੀਆਂ ਨੇ ਸਾਰਾ ਖੇਤ ਹੀ ਚੁਗ ਲਿਆ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਜਦੋਂ ਚੰਗਾ ਸਮਾਂ ਸੀ ਉਦੋਂ ਪ੍ਰਭੂ ਨਾਲ ਪ੍ਰੇਮ ਨਾ ਕੀਤਾ। ਹੁਣ ਪਛਤਾਉਣ ਦਾ ਕੀ ਫਾਇਦਾ ਜਦੋਂ ਚਿੜੀਆਂ ਨੇ ਸਾਰਾ ਖੇਤ ਹੀ ਚੁਗ ਲਿਆ।',
       en: 'Satguru Kabir Saheb warns: The golden days of health and youth slipped away without forging a loving bond with the Divine. What is the use of lamenting now, when the birds have already eaten the entire field? Wake up before life is lost.',
     },
     wordMeanings: {
@@ -1307,7 +1307,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे दयानिधि सतगुरु! मुझे समय की अनमोलता का बोध कराकर अपने पावन प्रेम में लीन कर लीजिए। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਆਪਣੇ ਸੱਚੇ ਪ੍ਰੇਮ ਨਾਲ ਜੋੜ ਕੇ ਸਮੇਂ ਦੀ ਕਦਰ ਕਰਨ ਦੀ ਬੁੱਧੀ ਦਿਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਆਪਣੇ ਸੱਚੇ ਪ੍ਰੇਮ ਨਾਲ ਜੋੜ ਕੇ ਸਮੇਂ ਦੀ ਕਦਰ ਕਰਨ ਦੀ ਬੁੱਧੀ ਦਿਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Merciful Satguru! Awaken me to the value of each moment and immerse me in Your boundless love. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -1357,7 +1357,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     transliteration: 'Aapa taje Hari bhaje, nakh sikh taje vikar. Sab jeevan se nirbhair rahe, sadhu mata hai saar.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब साधु और सच्चे भक्त का वास्तविक लक्षण बताते हैं: जो अपने अहंकार (आपा) को त्याग देता है, नख से शिखा तक (सम्पूर्ण रूप से) सभी विकारों व बुराइयों को छोड़ देता है, परमात्मा का भजन करता है और संसार के समस्त जीवों के प्रति वैर-विरोध से रहित (निर्वैर) रहता है—वही साधु मत का मूल सार है।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਜੋ ਹਉਮੈ ਛੱਡ ਕੇ ਪ੍ਰਭੂ ਨੂੰ ਜਪਦਾ ਹੈ, ਸਾਰੇ ਵਿਕਾਰਾਂ ਦਾ ਤਿਆਗ ਕਰਦਾ ਹੈ ਅਤੇ ਸਾਰੇ ਜੀਵਾਂ ਨਾਲ ਬਿਨਾਂ ਵੈਰ ਦੇ ਰਹਿੰਦਾ ਹੈ, ਓਹੀ ਸੱਚੇ ਸਾਧੂ ਦਾ ਅਸਲ ਮਾਰਗ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਜੋ ਹਉਮੈ ਛੱਡ ਕੇ ਪ੍ਰਭੂ ਨੂੰ ਜਪਦਾ ਹੈ, ਸਾਰੇ ਵਿਕਾਰਾਂ ਦਾ ਤਿਆਗ ਕਰਦਾ ਹੈ ਅਤੇ ਸਾਰੇ ਜੀਵਾਂ ਨਾਲ ਬਿਨਾਂ ਵੈਰ ਦੇ ਰਹਿੰਦਾ ਹੈ, ਓਹੀ ਸੱਚੇ ਸਾਧੂ ਦਾ ਅਸਲ ਮਾਰਗ ਹੈ।',
       en: 'Satguru Kabir Saheb reveals the essence of true saintliness: One who sheds personal ego, renounces all vices from head to toe, worships the Divine, and abides in absolute freedom from enmity (nirvair) toward all living beings—this is the supreme essence of the Saintly Path.',
     },
     wordMeanings: {
@@ -1392,7 +1392,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे निर्वैर हृदय और विकार-रहित पावन जीवन जीने की सामर्थ्य प्रदान कीजिए। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ ਜੀ! ਮੈਨੂੰ ਨਿਰਵੈਰ ਅਤੇ ਸ਼ੁੱਧ ਜੀਵਨ ਜਿਊਣ ਦੀ ਦਾਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ ਜੀ! ਮੈਨੂੰ ਨਿਰਵੈਰ ਅਤੇ ਸ਼ੁੱਧ ਜੀਵਨ ਜਿਊਣ ਦੀ ਦਾਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Purify my being from head to toe and establish me in malice-free universal love. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -1442,7 +1442,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     transliteration: 'Aawat gaari ek hai, ultan hoy anek. Kah Kabir nahin ultiye, wahi ek ki ek.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब विवाद और क्रोध को शांत करने का अद्भुत सूत्र देते हुए कहते हैं कि जब कोई अपशब्द या गाली देता है, तो वह केवल एक होती है। परंतु यदि हम पलटकर जवाब में अपशब्द कहें, तो वे बढ़कर अनेक हो जाती हैं और विवाद भड़क उठता है। सतगुरु कबीर साहेब फरमाते हैं कि उस गाली को कभी मत पलटो; मौन और क्षमा धारण करने से वह एक की एक ही रहकर स्वतः समाप्त हो जाएगी।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਜਦੋਂ ਕੋਈ ਮੰਦਾ ਬੋਲ ਬੋਲਦਾ ਹੈ ਤਾਂ ਉਹ ਇੱਕ ਹੁੰਦਾ ਹੈ। ਪਰ ਜੇ ਅਸੀਂ ਅੱਗੋਂ ਬੋਲੀਏ ਤਾਂ ਝਗੜਾ ਵਧ ਕੇ ਅਨੇਕ ਹੋ ਜਾਂਦਾ ਹੈ। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਕਦੇ ਬਦਲੇ ਵਿੱਚ ਮੰਦਾ ਨਾ ਬੋਲੋ, ਉਹ ਓਥੇ ਹੀ ਖਤਮ ਹੋ ਜਾਵੇਗਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਜਦੋਂ ਕੋਈ ਮੰਦਾ ਬੋਲ ਬੋਲਦਾ ਹੈ ਤਾਂ ਉਹ ਇੱਕ ਹੁੰਦਾ ਹੈ। ਪਰ ਜੇ ਅਸੀਂ ਅੱਗੋਂ ਬੋਲੀਏ ਤਾਂ ਝਗੜਾ ਵਧ ਕੇ ਅਨੇਕ ਹੋ ਜਾਂਦਾ ਹੈ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਕਦੇ ਬਦਲੇ ਵਿੱਚ ਮੰਦਾ ਨਾ ਬੋਲੋ, ਉਹ ਓਥੇ ਹੀ ਖਤਮ ਹੋ ਜਾਵੇਗਾ।',
       en: 'Satguru Kabir Saheb provides a master key for peace: An insult hurled at you arrives as a single arrow. But if you retaliate with insults in return, it multiplies into countless conflicts. Satguru Kabir Saheb proclaims: Do not retaliate; through noble restraint, the insult remains just one and dissolves on its own.',
     },
     wordMeanings: {
@@ -1475,7 +1475,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे असीम धैर्य और क्षमाशीलता का गुण दीजिए ताकि मैं कभी कटुता का उत्तर कटुता से न दूँ। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ ਜੀ! ਮੈਨੂੰ ਖਿਮਾ ਅਤੇ ਧੀਰਜ ਦੀ ਦਾਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ ਜੀ! ਮੈਨੂੰ ਖਿਮਾ ਅਤੇ ਧੀਰਜ ਦੀ ਦਾਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Grant me profound patience so I may never return bitterness with bitterness. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -1488,7 +1488,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
         id: 'q-b2-18-1',
         question: {
           hi: 'सतगुरु कबीर साहेब के अनुसार गाली का जवाब न देने पर क्या होता है?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਮੰਦੇ ਬੋਲ ਦਾ ਜਵਾਬ ਨਾ ਦੇਣ ਤੇ ਕੀ ਹੁੰਦਾ ਹੈ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਮੰਦੇ ਬੋਲ ਦਾ ਜਵਾਬ ਨਾ ਦੇਣ ਤੇ ਕੀ ਹੁੰਦਾ ਹੈ?',
           en: 'According to Satguru Kabir Saheb, what happens when an insult is met without retaliation?',
         },
         options: {
@@ -1525,7 +1525,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     transliteration: 'Aisi vani boliye, man ka aapa khoy. Auran ko sheetal kare, aapahu sheetal hoy.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब मधुर और विनम्र वाणी का उपदेश देते हुए कहते हैं कि अपने मन के अहंकार (‘मैं’-भाव) को त्यागकर ऐसी मीठी व प्रेमपूर्ण वाणी बोलनी चाहिए, जिससे सुनने वाले का हृदय भी शांति व शीतलता से भर जाए और बोलने वाले का अपना अंतःकरण भी आनंद व शीतलता का अनुभव करे।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਹਉਮੈ ਛੱਡ ਕੇ ਅਜਿਹੇ ਮਿੱਠੇ ਬੋਲ ਬੋਲਣੇ ਚਾਹੀਦੇ ਹਨ ਜੋ ਸੁਣਨ ਵਾਲਿਆਂ ਨੂੰ ਵੀ ਠੰਢਕ ਦੇਣ ਅਤੇ ਬੋਲਣ ਵਾਲੇ ਦੇ ਆਪਣੇ ਹਿਰਦੇ ਨੂੰ ਵੀ ਸ਼ਾਂਤੀ ਬਖਸ਼ਣ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਹਉਮੈ ਛੱਡ ਕੇ ਅਜਿਹੇ ਮਿੱਠੇ ਬੋਲ ਬੋਲਣੇ ਚਾਹੀਦੇ ਹਨ ਜੋ ਸੁਣਨ ਵਾਲਿਆਂ ਨੂੰ ਵੀ ਠੰਢਕ ਦੇਣ ਅਤੇ ਬੋਲਣ ਵਾਲੇ ਦੇ ਆਪਣੇ ਹਿਰਦੇ ਨੂੰ ਵੀ ਸ਼ਾਂਤੀ ਬਖਸ਼ਣ।',
       en: 'Satguru Kabir Saheb counsels: Relinquish the pride of personal ego and speak words of such gentleness and warmth that they cool the burning hearts of listeners while showering your own soul in profound peace.',
     },
     wordMeanings: {
@@ -1560,7 +1560,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु कबीर साहेब! मेरी वाणी से सदा अमृतमय, शीतल और प्रेमयुक्त वचन ही प्रवाहित हों। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ ਜੀ! ਮੇਰੀ ਰਸਨਾ ਤੇ ਸਦਾ ਮਿੱਠੇ ਅਤੇ ਨਿਮਰ ਬੋਲ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ ਜੀ! ਮੇਰੀ ਰਸਨਾ ਤੇ ਸਦਾ ਮਿੱਠੇ ਅਤੇ ਨਿਮਰ ਬੋਲ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru Kabir Saheb! Let only words of nectar, peace, and loving humility flow from my tongue. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -1573,7 +1573,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
         id: 'q-b2-19-1',
         question: {
           hi: 'सतगुरु कबीर साहेब के अनुसार मधुर वाणी बोलने से क्या प्रभाव पड़ता है?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਮਿੱਠੇ ਬੋਲ ਬੋਲਣ ਦਾ ਕੀ ਅਸਰ ਹੁੰਦਾ ਹੈ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਮਿੱਠੇ ਬੋਲ ਬੋਲਣ ਦਾ ਕੀ ਅਸਰ ਹੁੰਦਾ ਹੈ?',
           en: 'According to Satguru Kabir Saheb, what is the effect of speaking ego-free, sweet words?',
         },
         options: {
@@ -1610,7 +1610,7 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
     transliteration: 'Bahar kya dikhlaye, antar japiye Ram. Kaha kaaj sansaar se, tujhe dhani se kaam.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब बाह्य आडंबरों को व्यर्थ बताते हुए कहते हैं कि बाहर संसार को भक्ति का दिखावा करने से क्या लाभ? अपने हृदय के भीतर अंतर्मुखी होकर प्रभु के सत्यनाम का जप करो। तुम्हें इस नश्वर संसार की व्यर्थ प्रशंसा से क्या लेना-देना? तुम्हारा वास्तविक प्रयोजन तो केवल उस परम धनी (सृष्टिकर्ता सतगुरु/परमात्मा) से है।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਦੁਨੀਆ ਨੂੰ ਬਾਹਰੀ ਦਿਖਾਵਾ ਕਰਨ ਦੀ ਕੀ ਲੋੜ ਹੈ? ਹਿਰਦੇ ਦੇ ਅੰਦਰ ਪ੍ਰਭੂ ਦਾ ਸਿਮਰਨ ਕਰੋ। ਦੁਨੀਆ ਤੋਂ ਕੀ ਲੈਣਾ, ਤੁਹਾਡਾ ਕੰਮ ਤਾਂ ਅਸਲ ਮਾਲਕ ਪ੍ਰਮਾਤਮਾ ਨਾਲ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਦੁਨੀਆ ਨੂੰ ਬਾਹਰੀ ਦਿਖਾਵਾ ਕਰਨ ਦੀ ਕੀ ਲੋੜ ਹੈ? ਹਿਰਦੇ ਦੇ ਅੰਦਰ ਪ੍ਰਭੂ ਦਾ ਸਿਮਰਨ ਕਰੋ। ਦੁਨੀਆ ਤੋਂ ਕੀ ਲੈਣਾ, ਤੁਹਾਡਾ ਕੰਮ ਤਾਂ ਅਸਲ ਮਾਲਕ ਪ੍ਰਮਾਤਮਾ ਨਾਲ ਹੈ।',
       en: 'Satguru Kabir Saheb cuts through outward hypocrisy: Why display your devotion to the world outside? Chant the sacred Name within the stillness of your own heart. What concern have you with the passing praise of the world when your true purpose is only with the Supreme Master of all creation?',
     },
     wordMeanings: {
@@ -1657,12 +1657,12 @@ export const SAKHIS_BATCH_2: Sakhi[] = [
         id: 'q-b2-20-1',
         question: {
           hi: 'सतगुरु कबीर साहेब के अनुसार साधक का वास्तविक सरोकार किससे होना चाहिए?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਸਾਧਕ ਦਾ ਅਸਲ ਮਕਸਦ ਕਿਸ ਨਾਲ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਸਾਧਕ ਦਾ ਅਸਲ ਮਕਸਦ ਕਿਸ ਨਾਲ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ?',
           en: 'According to Satguru Kabir Saheb, who is the seeker’s true and sole concern?',
         },
         options: {
           hi: ['संसार की प्रशंसा से', 'परम धनी (परमात्मा/सतगुरु) से', 'धन-संपत्ति से', 'दिखावे से'],
-          pb: ['ਦੁਨੀਆ ਦੀ ਵਡਿਆਈ ਨਾਲ', 'ਸੱਚੇ ਮਾਲਕ (ਪ੍ਰਮਾਤਮਾ/ਸਤਿਗੁਰੂ) ਨਾਲ', 'ਦੌਲਤ ਨਾਲ', 'ਦਿਖਾਵੇ ਨਾਲ'],
+          pb: ['ਦੁਨੀਆ ਦੀ ਵਡਿਆਈ ਨਾਲ', 'ਸੱਚੇ ਮਾਲਕ (ਪ੍ਰਮਾਤਮਾ/ਸਤਗੁਰੂ) ਨਾਲ', 'ਦੌਲਤ ਨਾਲ', 'ਦਿਖਾਵੇ ਨਾਲ'],
           en: ['Worldly accolades', 'The Supreme Master (Dhani / Satguru)', 'Material riches', 'Religious exhibitionism'],
         },
         correctIndex: 1,

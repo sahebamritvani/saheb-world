@@ -136,7 +136,7 @@ export const SGGS_GRANTH_PARICHAY_CARDS: SggsGranthIntroCard[] = [
     },
     body: {
       hi: 'श्री गुरु ग्रंथ साहिब जी के १,४३० पावन अंगों में १५ भगतों में से सर्वाधिक वाणी सतगुरु कबीर साहेब जी की विराजमान है। हम सभी साधकों के लिए यह परम पावन संग्रह एक जीवंत आध्यात्मिक प्रकाश स्तंभ है।',
-      pb: 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦੇ ੧,੪੩੦ ਪਾਵਨ ਅੰਗਾਂ ਵਿੱਚ ੧੫ ਭਗਤਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਵੱਧ ਬਾਣੀ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦੀ ਸੁਸ਼ੋਭਿਤ ਹੈ। ਸਾਡੇ ਸਾਰਿਆਂ ਲਈ ਇਹ ਅਧਿਆਤਮਕ ਚਾਨਣ-ਮੁਨਾਰਾ ਹੈ।',
+      pb: 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦੇ ੧,੪੩੦ ਪਾਵਨ ਅੰਗਾਂ ਵਿੱਚ ੧੫ ਭਗਤਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਵੱਧ ਬਾਣੀ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦੀ ਸੁਸ਼ੋਭਿਤ ਹੈ। ਸਾਡੇ ਸਾਰਿਆਂ ਲਈ ਇਹ ਅਧਿਆਤਮਕ ਚਾਨਣ-ਮੁਨਾਰਾ ਹੈ।',
       en: 'Across the 1,430 sacred Angs of Sri Guru Granth Sahib Ji, among all 15 Bhagats, the largest and most expansive collection belongs to Satguru Kabir Saheb — serving as a living spiritual beacon for all of us.',
     },
   },
@@ -172,7 +172,7 @@ export const SGGS_GRANTH_PARICHAY_CARDS: SggsGranthIntroCard[] = [
     },
     body: {
       hi: 'सतगुरु कबीर साहेब हमें एक निराकार, अविनाशी सत्यनाम के सुमिरन का उपदेश देते हैं। बाहरी आडंबर, जाति-पाति के भेद और पाखंड को छोड़कर हमें अपने अंतःकरण में प्रेम, विनम्रता और सहज समाधि को जागृत करना है।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਸਾਨੂੰ ਇੱਕ ਨਿਰਾਕਾਰ, ਅਵਿਨਾਸ਼ੀ ਸਤਯਨਾਮ ਦੇ ਸਿਮਰਨ ਦਾ ਉਪਦੇਸ਼ ਦਿੰਦੇ ਹਨ। ਬਾਹਰੀ ਦਿਖਾਵੇ ਤੇ ਭੇਦਭਾਵ ਤਿਆਗ ਕੇ ਅਸੀਂ ਆਪਣੇ ਹਿਰਦੇ ਵਿੱਚ ਸਹਿਜ ਸਮਾਧੀ ਤੇ ਪ੍ਰੇਮ ਵਸਾਉਣਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਸਾਨੂੰ ਇੱਕ ਨਿਰਾਕਾਰ, ਅਵਿਨਾਸ਼ੀ ਸਤਯਨਾਮ ਦੇ ਸਿਮਰਨ ਦਾ ਉਪਦੇਸ਼ ਦਿੰਦੇ ਹਨ। ਬਾਹਰੀ ਦਿਖਾਵੇ ਤੇ ਭੇਦਭਾਵ ਤਿਆਗ ਕੇ ਅਸੀਂ ਆਪਣੇ ਹਿਰਦੇ ਵਿੱਚ ਸਹਿਜ ਸਮਾਧੀ ਤੇ ਪ੍ਰੇਮ ਵਸਾਉਣਾ ਹੈ।',
       en: 'Satguru Kabir Saheb guides us to anchor our consciousness in the One Formless, Imperishable Satyanaam — rising beyond caste, dogma, and ritualism into humility, compassion, and Sahaj Samadhi.',
     },
   },
@@ -383,7 +383,7 @@ export const SGGS_21_CHAPTERS: SggsChapterMeta[] = [
     title: { hi: 'राग बिलावलु', pb: 'ਰਾਗ ਬਿਲਾਵਲੁ', en: 'Raag Bilawal' },
     shortDesc: {
       hi: 'निर्भय अवस्था, सतगुरु कृपा और हृदय के असीम आनंद के १२ शबद।',
-      pb: 'ਨਿਰਭੈ ਅਵਸਥਾ, ਸਤਿਗੁਰੂ ਕ੍ਰਿਪਾ ਅਤੇ ਹਿਰਦੇ ਦੇ ਅਸੀਮ ਆਨੰਦ ਦੇ ੧੨ ਸ਼ਬਦ।',
+      pb: 'ਨਿਰਭੈ ਅਵਸਥਾ, ਸਤਗੁਰੂ ਕ੍ਰਿਪਾ ਅਤੇ ਹਿਰਦੇ ਦੇ ਅਸੀਮ ਆਨੰਦ ਦੇ ੧੨ ਸ਼ਬਦ।',
       en: '12 joyous hymns of fearlessness and realization under Satguru’s grace.',
     },
     defaultCategory: 'shabad',
@@ -399,7 +399,7 @@ export const SGGS_21_CHAPTERS: SggsChapterMeta[] = [
     title: { hi: 'राग गोंड', pb: 'ਰਾਗ ਗੋਂਡ', en: 'Raag Gond' },
     shortDesc: {
       hi: 'कठिन परीक्षाओं में अटल विश्वास और सतगुरु की प्रत्यक्ष रक्षा के प्रसंग।',
-      pb: 'ਕਠਿਨ ਪਰਖਾਂ ਵਿੱਚ ਅਟੱਲ ਭਰੋਸੇ ਅਤੇ ਸਤਿਗੁਰੂ ਦੀ ਰੱਖਿਆ ਦੇ ਪਾਵਨ ਪ੍ਰਸੰਗ।',
+      pb: 'ਕਠਿਨ ਪਰਖਾਂ ਵਿੱਚ ਅਟੱਲ ਭਰੋਸੇ ਅਤੇ ਸਤਗੁਰੂ ਦੀ ਰੱਖਿਆ ਦੇ ਪਾਵਨ ਪ੍ਰਸੰਗ।',
       en: 'Steadfast faith amidst worldly trials and divine protection.',
     },
     defaultCategory: 'shabad',
@@ -639,7 +639,7 @@ export const FALLBACK_HUKAMNAMA_VERSE: SggsKabirVerse = {
     },
   ],
   bhavarth: {
-    pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ—ਮੇਰੀ ਅਸਲ ਮਾਲਾ ਮੇਰੀ ਜੀਭ ਉੱਤੇ ਵਸਦਾ ਪ੍ਰਭੂ ਦਾ ਨਾਮ ਹੈ। ਆਦਿ ਜੁਗਾਦਿ ਤੋਂ ਸਾਰੇ ਭਗਤਾਂ ਨੂੰ ਇਸੇ ਸਤਯਨਾਮ ਤੋਂ ਪਰਮ ਸੁੱਖ ਤੇ ਵਿਸ਼ਰਾਮ ਮਿਲਦਾ ਹੈ।',
+    pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ—ਮੇਰੀ ਅਸਲ ਮਾਲਾ ਮੇਰੀ ਜੀਭ ਉੱਤੇ ਵਸਦਾ ਪ੍ਰਭੂ ਦਾ ਨਾਮ ਹੈ। ਆਦਿ ਜੁਗਾਦਿ ਤੋਂ ਸਾਰੇ ਭਗਤਾਂ ਨੂੰ ਇਸੇ ਸਤਯਨਾਮ ਤੋਂ ਪਰਮ ਸੁੱਖ ਤੇ ਵਿਸ਼ਰਾਮ ਮਿਲਦਾ ਹੈ।',
     hi: 'सतगुरु कबीर साहेब फरमाते हैं कि मेरी सच्ची सुमिरनी मेरी जिह्वा पर निरंतर प्रभु नाम का जप है। आदि-अनादि से समस्त भक्तों को इसी सत्यनाम से परम सुख और शांति प्राप्त होती है।',
     en: 'Satguru Kabir Saheb proclaims: My true rosary is the Name of the Lord dwelling upon my tongue. From the beginning of time, all devotees find eternal peace and rest therein.',
   },
@@ -654,7 +654,7 @@ export const FALLBACK_HUKAMNAMA_VERSE: SggsKabirVerse = {
     en: 'Let us speak only truthful, gentle, and uplifting words today.',
   },
   samarpan: {
-    pb: 'ਹੇ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਸਾਡੀ ਰਸਨਾ ਉੱਤੇ ਸਦਾ ਆਪਣਾ ਸਤਯਨਾਮ ਵਸਾਓ।',
+    pb: 'ਹੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਸਾਡੀ ਰਸਨਾ ਉੱਤੇ ਸਦਾ ਆਪਣਾ ਸਤਯਨਾਮ ਵਸਾਓ।',
     hi: 'हे सतगुरु कबीर साहेब! हमारी रसना पर आपका पावन सत्यनाम सदा विराजमान रहे।',
     en: 'O Satguru Kabir Saheb! May Your sacred Satyanaam always dwell upon our tongue.',
   },

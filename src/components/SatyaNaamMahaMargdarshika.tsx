@@ -206,7 +206,7 @@ export const SatyaNaamMahaMargdarshika: React.FC<SatyaNaamMahaMargdarshikaProps>
             </div>
             <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 font-serif">
               {language === 'pb'
-                ? 'ਸਤਗੁਰੂ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਅਨੁਰਾਗ ਸਾਗਰ ਵਿੱਚ ਧਰਮਦਾਸ ਜੀ ਨੂੰ ਸਮਝਾਇਆ ਹੈ ਕਿ ਕਾਲ ਦੇ ਜਾਲ ਤੋਂ ਨਿਕਲਣ ਲਈ ਜੀਵ ਨੂੰ ਨਾਮ ਦੀਆਂ ਤਿੰਨ ਅਵਸਥਾਵਾਂ (ਪ੍ਰਥਮ ਨਾਮ, ਸਤਯਨਾਮ ਅਤੇ ਸਾਰਨਾਮ) ਵਿੱਚੋਂ ਗੁਜ਼ਰਨਾ ਪੈਂਦਾ ਹੈ:'
+                ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਅਨੁਰਾਗ ਸਾਗਰ ਵਿੱਚ ਧਰਮਦਾਸ ਜੀ ਨੂੰ ਸਮਝਾਇਆ ਹੈ ਕਿ ਕਾਲ ਦੇ ਜਾਲ ਤੋਂ ਨਿਕਲਣ ਲਈ ਜੀਵ ਨੂੰ ਨਾਮ ਦੀਆਂ ਤਿੰਨ ਅਵਸਥਾਵਾਂ (ਪ੍ਰਥਮ ਨਾਮ, ਸਤਯਨਾਮ ਅਤੇ ਸਾਰਨਾਮ) ਵਿੱਚੋਂ ਗੁਜ਼ਰਨਾ ਪੈਂਦਾ ਹੈ:'
                 : language === 'en'
                 ? 'In Anurag Sagar, Satguru Kabir Saheb elucidated to Dharmadas Ji that the soul passes through distinct stages of Naam to cross beyond the 21 universes of Kal:'
                 : 'सतगुरु कबीर साहेब ने अपने ग्रंथ \'अनुराग सागर\' में धर्मदास जी को समझाया है कि काल के जाल से निकलने के लिए जीव को नाम की तीन अवस्थाओं (प्रथम नाम, सत्यनाम, और सारनाम) से गुजरना पड़ता है:'}
@@ -262,7 +262,7 @@ export const SatyaNaamMahaMargdarshika: React.FC<SatyaNaamMahaMargdarshikaProps>
             }}
             meaning={{
               hi: 'सारशब्द परम गुप्त है; जिस जीव को सतगुरु द्वारा इसकी पहचान हो जाती है, वह जन्म-मरण के संकट से सदा के लिए मुक्त हो जाता है।',
-              pb: 'ਸਾਰਸ਼ਬਦ ਪਰਮ ਗੁਪਤ ਹੈ; ਜਿਸ ਜੀਵ ਨੂੰ ਸਤਿਗੁਰੂ ਰਾਹੀਂ ਇਸਦੀ ਪਛਾਣ ਹੋ ਜਾਂਦੀ ਹੈ, ਉਹ ਸਦਾ ਲਈ ਕਾਲ ਦੇ ਸੰਕਟ ਤੋਂ ਮੁਕਤ ਹੋ ਜਾਂਦਾ ਹੈ।',
+              pb: 'ਸਾਰਸ਼ਬਦ ਪਰਮ ਗੁਪਤ ਹੈ; ਜਿਸ ਜੀਵ ਨੂੰ ਸਤਗੁਰੂ ਰਾਹੀਂ ਇਸਦੀ ਪਛਾਣ ਹੋ ਜਾਂਦੀ ਹੈ, ਉਹ ਸਦਾ ਲਈ ਕਾਲ ਦੇ ਸੰਕਟ ਤੋਂ ਮੁਕਤ ਹੋ ਜਾਂਦਾ ਹੈ।',
               en: 'Saar Shabd is supremely esoteric; the soul awakened to it by the Satguru is forever liberated from the cycle of birth and death.',
             }}
             language={language}

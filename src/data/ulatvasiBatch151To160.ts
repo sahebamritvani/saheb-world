@@ -113,7 +113,7 @@ export const ULATVASI_BATCH_151_TO_160: UlatvasiQuestion[] = [
     title: { hi: '153. अंधे ने हीरे की परख की', pb: '153. ਅੰਧੇ ਨੇ ਹੀਰੇ ਦੀ ਪਰਖ ਕੀਤੀ', en: '153. Blind Man Evaluated the Diamond' },
     verse: {
       hi: '"अंधे ने एक हीरा परखा, जौहरी भया हैरान। कहै कबीर सुनो भाई संतो, यह सतगुरु का ग्यान॥"',
-      pb: '"ਅੰਧੇ ਨੇ ਏਕ ਹੀਰਾ ਪਰਖਾ, ਜੌਹਰੀ ਭਯਾ ਹੈਰਾਨ। ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਸਤਿਗੁਰੂ ਕਾ ਗ੍ਯਾਨ॥"',
+      pb: '"ਅੰਧੇ ਨੇ ਏਕ ਹੀਰਾ ਪਰਖਾ, ਜੌਹਰੀ ਭਯਾ ਹੈਰਾਨ। ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਸਤਗੁਰੂ ਕਾ ਗ੍ਯਾਨ॥"',
       en: '"Blind man evaluated a diamond, leaving jeweller astonished. Says Kabir listen saints, this is the wisdom of True Master."'
     },
     literalParadox: {

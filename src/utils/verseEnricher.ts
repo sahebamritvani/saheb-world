@@ -74,7 +74,7 @@ export function enrichVerseWith5Steps(verse: GranthVerse, angTitleHi: string = '
     ? verse.samarpanPrayer
     : {
         hi: `हे परम पूज्य सतगुरु देव! आपकी असीम दया से हमें सत्य का ज्ञान प्राप्त हो। आपके पावन चरणों में हमारा अनंत वंदन है।`,
-        pb: `ਹੇ ਪਰਮ ਪੂਜਯ ਸਤਿਗੁਰੂ ਦੇਵ! ਤੁਹਾਡੀ ਅਸੀਮ ਦਇਆ ਨਾਲ ਸਾਨੂੰ ਸੱਚ ਦਾ ਗਿਆਨ ਪ੍ਰਾਪਤ ਹੋਵੇ। ਤੁਹਾਡੇ ਪਾਵਨ ਚਰਨਾਂ ਵਿੱਚ ਸਾਡਾ ਅਨੰਤ ਵੰਦਨ ਹੈ।`,
+        pb: `ਹੇ ਪਰਮ ਪੂਜਯ ਸਤਗੁਰੂ ਦੇਵ! ਤੁਹਾਡੀ ਅਸੀਮ ਦਇਆ ਨਾਲ ਸਾਨੂੰ ਸੱਚ ਦਾ ਗਿਆਨ ਪ੍ਰਾਪਤ ਹੋਵੇ। ਤੁਹਾਡੇ ਪਾਵਨ ਚਰਨਾਂ ਵਿੱਚ ਸਾਡਾ ਅਨੰਤ ਵੰਦਨ ਹੈ।`,
         en: `O Satguru! By Your infinite grace, may pure spiritual wisdom awaken within us. Our humble salutations at Your lotus feet.`
       };
 

@@ -125,7 +125,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਕਿ ਮੇਰੀ (ਸਿਮਰਨੀ) ਮਾਲਾ ਏਹੀ ਹੈ ਕਿ ਮੇਰੀ ਜ਼ਬਾਨ ਤੇ ਹਰ ਸਮੇਂ ਰਾਮ ਦਾ ਨਾਮ ਰਹਿੰਦਾ ਹੈ। ਇਸ ਤੋਂ ਪਹਿਲਾਂ ਵੀ ਜੁਗਾਂ ਦੇ ਆਦਿ ਤੋਂ ਜੋ ਸਾਰੇ ਭਗਤ ਹੋਏ ਹਨ, ਉਨ੍ਹਾਂ ਨੇ ਵੀ ਇਸ ਰਾਮ ਨਾਮ ਦੀ ਮਾਲਾ ਦੁਆਰਾ ਹੀ ਆਤਮ ਸੁਖ ਪ੍ਰਾਪਤ ਕੀਤਾ ਹੈ॥ ੧॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਕਿ ਮੇਰੀ (ਸਿਮਰਨੀ) ਮਾਲਾ ਏਹੀ ਹੈ ਕਿ ਮੇਰੀ ਜ਼ਬਾਨ ਤੇ ਹਰ ਸਮੇਂ ਰਾਮ ਦਾ ਨਾਮ ਰਹਿੰਦਾ ਹੈ। ਇਸ ਤੋਂ ਪਹਿਲਾਂ ਵੀ ਜੁਗਾਂ ਦੇ ਆਦਿ ਤੋਂ ਜੋ ਸਾਰੇ ਭਗਤ ਹੋਏ ਹਨ, ਉਨ੍ਹਾਂ ਨੇ ਵੀ ਇਸ ਰਾਮ ਨਾਮ ਦੀ ਮਾਲਾ ਦੁਆਰਾ ਹੀ ਆਤਮ ਸੁਖ ਪ੍ਰਾਪਤ ਕੀਤਾ ਹੈ॥ ੧॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- कि मेरी (सिमरनी) माला यही है कि मेरी जीभ पर हर समय प्रभु का पावन नाम रहता है। इससे पहले भी युगों के आदि से जो समस्त भक्त हुए हैं, उन्होंने भी इसी नाम-स्मरण की माला द्वारा ही आत्म-सुख प्राप्त किया है॥ १॥',
       en: 'Satguru Kabir Saheb proclaims: My rosary is that the Divine Name constantly abides upon my tongue. From the primordial dawn of the ages, all holy devotees have attained supreme spiritual tranquility and divine peace solely through this inner contemplation of the Divine Name. ||1||',
     },
@@ -140,7 +140,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Maintain continuous remembrance of Satyanaam in heart and speech amidst all daily tasks.',
     },
     samarpan: {
-      pb: 'ਸਤਿਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਆਪਣੀ ਰਸਨਾ ਅਤੇ ਚੇਤਨਾ ਸਮਰਪਿਤ ਕਰਕੇ ਸ਼ਾਂਤੀ ਦਾ ਅਨੁਭਵ ਕਰੋ।',
+      pb: 'ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਆਪਣੀ ਰਸਨਾ ਅਤੇ ਚੇਤਨਾ ਸਮਰਪਿਤ ਕਰਕੇ ਸ਼ਾਂਤੀ ਦਾ ਅਨੁਭਵ ਕਰੋ।',
       hi: 'सतगुरु के चरणों में अपनी रसना और चेतना समर्पित कर विश्राम का अनुभव करें।',
       en: 'Surrender tongue and awareness at the feet of Satguru to experience eternal peace.',
     },
@@ -198,7 +198,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੇਰੀ ਇਸ ਜੁਲਾਹੇ ਦੀ ਜ਼ਾਤ ਨੂੰ ਨੀਵੀਂ ਸਮਝ ਕੇ ਹਰ ਕੋਈ ਹੱਸਦਾ ਹੈ, ਪਰ ਮੈਂ ਇਸ ਆਪਣੀ ਨੀਵੀਂ ਜ਼ਾਤ ਤੋਂ ਕੁਰਬਾਨ ਜਾਂਦਾ ਹਾਂ। ਜਿਸ ਨੇ ਪ੍ਰਮਾਤਮਾ ਦਾ ਨਾਮ ਜਪਿਆ ਹੈ॥੨॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੇਰੀ ਇਸ ਜੁਲਾਹੇ ਦੀ ਜ਼ਾਤ ਨੂੰ ਨੀਵੀਂ ਸਮਝ ਕੇ ਹਰ ਕੋਈ ਹੱਸਦਾ ਹੈ, ਪਰ ਮੈਂ ਇਸ ਆਪਣੀ ਨੀਵੀਂ ਜ਼ਾਤ ਤੋਂ ਕੁਰਬਾਨ ਜਾਂਦਾ ਹਾਂ। ਜਿਸ ਨੇ ਪ੍ਰਮਾਤਮਾ ਦਾ ਨਾਮ ਜਪਿਆ ਹੈ॥੨॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- मेरी इस जुलाहे की जाति को नीची समझकर हर कोई उपहास करता है, किंतु मैं अपनी इस जाति पर बलिहारी (कुर्बान) जाता हूँ, जिसने सृजनहार परमात्मा का नाम जपा है॥ २॥',
       en: 'Satguru Kabir Saheb proclaims: Everyone laughs at my weaver caste, considering it humble and low. Yet I am a sacrifice to this very birth, because through it I have meditated upon the Divine Creator of all. ||2||',
     },
@@ -271,7 +271,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ ! ਡਾਵਾਂ ਡੋਲ ਹੋ ਕੇ ਆਪਣੇ ਮਨ ਨੂੰ ਕਿਉਂ ਡੁਲਾਉਂਦਾ ਹੈ। ਸਾਰੇ ਸੁਖਾਂ ਦਾ ਸੁਆਮੀ ਜੋ ਵਾਹਿਗੁਰੂ ਹੈ, ਉਸਦੇ ਨਾਮ ਅੰਮ੍ਰਿਤ ਰਸ ਨੂੰ ਪੀਣਾ ਕਰ, ਉਸ ਦਾ ਸਿਮਰਨ ਕਰ॥ ੩ ॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ ! ਡਾਵਾਂ ਡੋਲ ਹੋ ਕੇ ਆਪਣੇ ਮਨ ਨੂੰ ਕਿਉਂ ਡੁਲਾਉਂਦਾ ਹੈ। ਸਾਰੇ ਸੁਖਾਂ ਦਾ ਸੁਆਮੀ ਜੋ ਵਾਹਿਗੁਰੂ ਹੈ, ਉਸਦੇ ਨਾਮ ਅੰਮ੍ਰਿਤ ਰਸ ਨੂੰ ਪੀਣਾ ਕਰ, ਉਸ ਦਾ ਸਿਮਰਨ ਕਰ॥ ੩ ॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- हे कबीर! डांवाडोल होकर अपने मन को क्यों विचलित करता है? समस्त सुखों के अधिपति जो परमात्मा हैं, उनके पावन नाम का अमृत रस पान कर, उन्हीं का सिमरन कर॥ ३॥',
       en: 'Satguru Kabir Saheb proclaims: O Kabir! Why do you falter, and why do you let your soul waver? The Divine Lord is the master of all joys; drink the elixir of the Divine Name. ||3||',
     },
@@ -281,7 +281,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Worldly joys and sorrows are transient; do not let the mind vacillate, but anchor firmly in Satyanaam.',
     },
     acharana: {
-      pb: 'ਕਠਿਨ ਪ੍ਰੀਖਿਆਵਾਂ ਵਿੱਚ ਵੀ ਧੀਰਜ ਰੱਖ ਕੇ ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਦਾ ਆਸਰਾ ਲਓ।',
+      pb: 'ਕਠਿਨ ਪ੍ਰੀਖਿਆਵਾਂ ਵਿੱਚ ਵੀ ਧੀਰਜ ਰੱਖ ਕੇ ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਦਾ ਆਸਰਾ ਲਓ।',
       hi: 'विपरीत परिस्थितियों में भी धैर्य रखकर गुरु के पावन शब्द का आश्रय लें।',
       en: 'Maintain unwavering equanimity and trust the Master through all trials.',
     },
@@ -344,7 +344,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ ! ਸੋਨੇ ਦੇ ਕੁੰਡਲ (ਕੰਨ ਦੇ ਵਾਲੇ) ਜਿਨ੍ਹਾਂ ਉੱਪਰ ਲਾਲ ਜੜੇ ਹੋਏ ਹਨ, ਉਹ ਮੈਨੂੰ ਇਉਂ ਦਿਸਦੇ ਹਨ। ਜਿਵੇਂ ਸੜੇ ਹੋਏ ਕਾਨੇ, ਜੋ ਬਾਹਰੋਂ ਲਿਸ਼ਕਦੇ ਹਨ, ਪਰ ਅੰਦਰੋਂ ਸੜੇ ਹੋਏ ਸੁਆਹ ਹੁੰਦੇ ਹਨ। ਏਹੀ ਹਾਲ ਉਨ੍ਹਾਂ ਦਾ ਹੈ ਜਿਨ੍ਹਾਂ ਦੇ ਮਨ ਵਿਚ ਪ੍ਰਮਾਤਮਾ ਦਾ ਨਾਮ ਨਹੀਂ ॥ ੪॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ ! ਸੋਨੇ ਦੇ ਕੁੰਡਲ (ਕੰਨ ਦੇ ਵਾਲੇ) ਜਿਨ੍ਹਾਂ ਉੱਪਰ ਲਾਲ ਜੜੇ ਹੋਏ ਹਨ, ਉਹ ਮੈਨੂੰ ਇਉਂ ਦਿਸਦੇ ਹਨ। ਜਿਵੇਂ ਸੜੇ ਹੋਏ ਕਾਨੇ, ਜੋ ਬਾਹਰੋਂ ਲਿਸ਼ਕਦੇ ਹਨ, ਪਰ ਅੰਦਰੋਂ ਸੜੇ ਹੋਏ ਸੁਆਹ ਹੁੰਦੇ ਹਨ। ਏਹੀ ਹਾਲ ਉਨ੍ਹਾਂ ਦਾ ਹੈ ਜਿਨ੍ਹਾਂ ਦੇ ਮਨ ਵਿਚ ਪ੍ਰਮਾਤਮਾ ਦਾ ਨਾਮ ਨਹੀਂ ॥ ੪॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- हे कबीर! सोने के कुंडल (कर्णफूल) जिन पर लाल जड़े हुए हों, वे मुझे ऐसे दिखते हैं जैसे जले हुए काने जो बाहर से चमकते हैं पर भीतर से जलकर राख होते हैं। यही दशा उन मनुष्यों की है जिनके मन में प्रभु का नाम नहीं है॥ ४॥',
       en: 'Satguru Kabir Saheb proclaims: O Kabir! Gold earrings studded with jewels appear like burnt reeds if the Divine Name does not dwell within the heart. Outward splendor cannot illuminate an inner soul devoid of the Truth. ||4||',
     },
@@ -409,7 +409,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ, ਅਜਿਹਾ ਕੋਈ (ਇਕ ਅੱਧ) ਵਿਰਲਾ ਹੀ ਹੁੰਦਾ ਹੈ, ਜਿਹੜਾ ਜਿਊਂਦਾ ਹੀ ਮੁਰਦੇ ਸਮਾਨ ਹੋਵੇ, ਉਹ ਦੁਖਾਂ ਸੁਖਾਂ ਵਿਚ ਅਡੋਲ ਰਹਿੰਦਾ ਹੈ। ਐਸਾ ਪੁਰਸ਼ ਨਿਰਭੈ ਹੋ ਕੇ ਪ੍ਰਮਾਤਮਾ ਦੇ ਗੁਣ ਗਾਉਂਦਾ ਹੈ ਅਤੇ ਜਿਧਰ ਵੇਖਦਾ ਹੈ ਉਧਰ ਹੀ ਉਸ ਨੂੰ (ਸੋਇ) ਪ੍ਰਮਾਤਮਾ ਹੀ ਨਜ਼ਰ ਆਉਂਦਾ ਹੈ॥ ੫॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ, ਅਜਿਹਾ ਕੋਈ (ਇਕ ਅੱਧ) ਵਿਰਲਾ ਹੀ ਹੁੰਦਾ ਹੈ, ਜਿਹੜਾ ਜਿਊਂਦਾ ਹੀ ਮੁਰਦੇ ਸਮਾਨ ਹੋਵੇ, ਉਹ ਦੁਖਾਂ ਸੁਖਾਂ ਵਿਚ ਅਡੋਲ ਰਹਿੰਦਾ ਹੈ। ਐਸਾ ਪੁਰਸ਼ ਨਿਰਭੈ ਹੋ ਕੇ ਪ੍ਰਮਾਤਮਾ ਦੇ ਗੁਣ ਗਾਉਂਦਾ ਹੈ ਅਤੇ ਜਿਧਰ ਵੇਖਦਾ ਹੈ ਉਧਰ ਹੀ ਉਸ ਨੂੰ (ਸੋਇ) ਪ੍ਰਮਾਤਮਾ ਹੀ ਨਜ਼ਰ ਆਉਂਦਾ ਹੈ॥ ੫॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं, ऐसा कोई विरला ही होता है, जो जीवित रहते हुए ही अहंकार से मुक्त होकर मृतवत हो जाए, वह सुख-दुःख में अडोल रहता है। ऐसा पुरुष निर्भय होकर परमात्मा के गुण गाता है और जिधर देखता है उधर वही परमात्मा दृष्टिगोचर होता है॥ ५॥',
       en: 'Satguru Kabir Saheb proclaims: Rare is that extraordinary seeker who dies to ego while still alive, rising above worldly pain and pleasure. Fearlessly singing the praises of the Divine, wherever such a soul looks, they behold only the Eternal One. ||5||',
     },
@@ -424,7 +424,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Cultivate fearlessness and stay poised across both praise and blame.',
     },
     samarpan: {
-      pb: 'ਸਤਿਗੁਰੂ ਦੇ ਸੱਚੇ ਗਿਆਨ ਅੱਗੇ ਆਪਣਾ ਅਹੰਕਾਰ ਭੇਟ ਕਰਕੇ ਸਰਬ-ਵਿਆਪੀ ਪ੍ਰਭੂ ਨੂੰ ਮਹਿਸੂਸ ਕਰੋ।',
+      pb: 'ਸਤਗੁਰੂ ਦੇ ਸੱਚੇ ਗਿਆਨ ਅੱਗੇ ਆਪਣਾ ਅਹੰਕਾਰ ਭੇਟ ਕਰਕੇ ਸਰਬ-ਵਿਆਪੀ ਪ੍ਰਭੂ ਨੂੰ ਮਹਿਸੂਸ ਕਰੋ।',
       hi: 'सतगुरु के सम्मुख अपना अहंकार समर्पित कर सर्वव्यापी परमात्मा का साक्षात्कार करें।',
       en: 'Surrender all ego to realize the omnipresent Supreme Reality.',
     },
@@ -482,7 +482,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਸ ਦਿਨ ਮੈਂ ਮੇਰੀ ਮਰ ਗਈ ਉਸ ਤੋਂ ਪਿੱਛੋਂ ਅਨੰਦ ਹੋ ਗਿਆ। ਮੈਨੂੰ ਆਪਣਾ ਮਾਲਕ ਮਿਲ ਗਿਆ ਅਤੇ ਮੇਰੇ ਸੰਗੀ (ਗਿਆਨ ਇੰਦਰੇ) ਪ੍ਰਮਾਤਮਾ ਦੇ ਭਜਨ ਸਿਮਰਨ ਵਿਚ ਲੱਗ ਗਏ॥ ੬॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਸ ਦਿਨ ਮੈਂ ਮੇਰੀ ਮਰ ਗਈ ਉਸ ਤੋਂ ਪਿੱਛੋਂ ਅਨੰਦ ਹੋ ਗਿਆ। ਮੈਨੂੰ ਆਪਣਾ ਮਾਲਕ ਮਿਲ ਗਿਆ ਅਤੇ ਮੇਰੇ ਸੰਗੀ (ਗਿਆਨ ਇੰਦਰੇ) ਪ੍ਰਮਾਤਮਾ ਦੇ ਭਜਨ ਸਿਮਰਨ ਵਿਚ ਲੱਗ ਗਏ॥ ੬॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- जिस दिन मेरा "मैं-भाव" (अहंकार) समाप्त हो गया, उसके पश्चात् मेरे भीतर अखंड आनंद प्रकट हो गया। मुझे मेरा परमात्मा मिल गया और मेरी समस्त ज्ञानेंद्रियां प्रभु भजन में लीन हो गईं॥ ६॥',
       en: 'Satguru Kabir Saheb proclaims: The day my ego died, supreme bliss pervaded within. I found my Master, and all my sensory companions became absorbed in Divine meditation. ||6||',
     },
@@ -497,7 +497,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Strive to dissolve mental pride through unbroken daily contemplation.',
     },
     samarpan: {
-      pb: 'ਸਤਿਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਆਪਣੀ ਮੈਂ-ਮੇਰੀ ਦਾ ਸਮਰਪਣ ਕਰੋ।',
+      pb: 'ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਆਪਣੀ ਮੈਂ-ਮੇਰੀ ਦਾ ਸਮਰਪਣ ਕਰੋ।',
       hi: 'सतगुरु के चरणों में अपना अहंकार समर्पित कर अमर सुख प्राप्त करें।',
       en: 'Surrender all sense of "I" and "mine" at the feet of the True Master.',
     },
@@ -547,7 +547,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੈਂ ਸਭ ਤੋਂ ਬੁਰਾ ਹਾਂ, ਮੈਨੂੰ ਛੱਡ ਕੇ ਹੋਰ ਸਭ ਚੰਗੇ ਹਨ। ਜਿਸ ਨੇ ਅਜਿਹਾ ਕਰਕੇ ਸਮਝ ਲਿਆ ਹੈ, ਉਹੀ ਮੇਰਾ ਮਿੱਤਰ ਹੈ॥੭॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੈਂ ਸਭ ਤੋਂ ਬੁਰਾ ਹਾਂ, ਮੈਨੂੰ ਛੱਡ ਕੇ ਹੋਰ ਸਭ ਚੰਗੇ ਹਨ। ਜਿਸ ਨੇ ਅਜਿਹਾ ਕਰਕੇ ਸਮਝ ਲਿਆ ਹੈ, ਉਹੀ ਮੇਰਾ ਮਿੱਤਰ ਹੈ॥੭॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- मैं संसार में सबसे बुरा हूँ, मुझे छोड़कर अन्य सभी जन अच्छे हैं। जिसने इस परम विनम्रता के मर्म को समझ लिया है, वही मेरा सच्चा मित्र है॥ ७॥',
       en: 'Satguru Kabir Saheb proclaims: I am the worst of all; everyone else is noble and good. Whoever understands this profound humility is my true friend and spiritual companion. ||7||',
     },
@@ -562,7 +562,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Abandon fault-finding and embrace the virtues of every soul.',
     },
     samarpan: {
-      pb: 'ਨਿਰ-ਅਹੰਕਾਰ ਹੋ ਕੇ ਪਰਮ ਨਿਮਰਤਾ ਨਾਲ ਸਤਿਗੁਰੂ ਦੇ ਸਨਮੁਖ ਰਹੋ।',
+      pb: 'ਨਿਰ-ਅਹੰਕਾਰ ਹੋ ਕੇ ਪਰਮ ਨਿਮਰਤਾ ਨਾਲ ਸਤਗੁਰੂ ਦੇ ਸਨਮੁਖ ਰਹੋ।',
       hi: 'निरहंकार होकर सतगुरु के पावन चरणों में नतमस्तक रहें।',
       en: 'Abide in boundless humility at the lotus feet of the True Master.',
     },
@@ -612,7 +612,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੇਰੇ ਪਾਸ ਮਾਇਆ ਕਈ ਪ੍ਰਕਾਰ ਦੇ ਭੇਸ ਕਰਕੇ ਆਈ। ਸਾਨੂੰ ਉਸ (ਖੇਖਣਹਾਰੀ) ਤੋਂ ਮੇਰੇ ਗੁਰੂ ਨੇ ਰੱਖ ਲਿਆ, ਤੇ ਉਹ ਨਮਸ਼ਕਾਰ ਕਰਕੇ ਚਲੀ ਗਈ॥੮॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੇਰੇ ਪਾਸ ਮਾਇਆ ਕਈ ਪ੍ਰਕਾਰ ਦੇ ਭੇਸ ਕਰਕੇ ਆਈ। ਸਾਨੂੰ ਉਸ (ਖੇਖਣਹਾਰੀ) ਤੋਂ ਮੇਰੇ ਗੁਰੂ ਨੇ ਰੱਖ ਲਿਆ, ਤੇ ਉਹ ਨਮਸ਼ਕਾਰ ਕਰਕੇ ਚਲੀ ਗਈ॥੮॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- मेरे पास माया अनेक प्रकार के छल-कपट व रूप धारण करके आई। किंतु मुझे मेरे पूर्ण गुरु ने उसकी मोहिनी से बचा लिया, और वह माया स्वयं नतमस्तक होकर चली गई॥ ८॥',
       en: 'Satguru Kabir Saheb proclaims: Maya came to me in countless alluring disguises. But my Guru protected and preserved me, so that Maya herself bowed in reverence and departed. ||8||',
     },
@@ -669,7 +669,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਉਹ ਵਸਤੂ (ਹਉਮੈ) ਨੂੰ ਮਾਰਨਾ ਚਾਹੀਦਾ ਹੈ, ਜਿਸ ਦੇ ਮਰਨ ਕਰਕੇ ਆਪਣੇ ਮਨ ਨੂੰ ਸੁਖ ਪ੍ਰਾਪਤ ਹੋਏ। ਫਿਰ ਸਭ ਕੋਈ ਚੰਗਾ ਚੰਗਾ ਕਰਕੇ ਆਖੇ ਅਤੇ ਇਸ ਦੇ ਮਰਨ ਨੂੰ ਬੁਰਾ ਕੋਈ ਨਾ ਆਖੇ ॥ ੯॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਉਹ ਵਸਤੂ (ਹਉਮੈ) ਨੂੰ ਮਾਰਨਾ ਚਾਹੀਦਾ ਹੈ, ਜਿਸ ਦੇ ਮਰਨ ਕਰਕੇ ਆਪਣੇ ਮਨ ਨੂੰ ਸੁਖ ਪ੍ਰਾਪਤ ਹੋਏ। ਫਿਰ ਸਭ ਕੋਈ ਚੰਗਾ ਚੰਗਾ ਕਰਕੇ ਆਖੇ ਅਤੇ ਇਸ ਦੇ ਮਰਨ ਨੂੰ ਬੁਰਾ ਕੋਈ ਨਾ ਆਖੇ ॥ ੯॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- उस वस्तु (अहंकार) को मारना चाहिए, जिसके मरने से अपने मन को वास्तविक सुख प्राप्त होता है। फिर सभी उसे उत्तम कहते हैं और उसके मरने को कोई बुरा नहीं मानता॥ ९॥',
       en: 'Satguru Kabir Saheb proclaims: Slay that ego whose death brings absolute peace. Everyone praises its annihilation, and no one regrets its demise. ||9||',
     },
@@ -684,7 +684,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Sever inner arrogance and lust with the sword of spiritual wisdom.',
     },
     samarpan: {
-      pb: 'ਸਤਿਗੁਰੂ ਦੇ ਸੱਚੇ ਉਪਦੇਸ਼ ਅੱਗੇ ਆਪਣੇ ਮਨ ਦੀਆਂ ਚਲਾਕੀਆਂ ਸਮਰਪਿਤ ਕਰੋ।',
+      pb: 'ਸਤਗੁਰੂ ਦੇ ਸੱਚੇ ਉਪਦੇਸ਼ ਅੱਗੇ ਆਪਣੇ ਮਨ ਦੀਆਂ ਚਲਾਕੀਆਂ ਸਮਰਪਿਤ ਕਰੋ।',
       hi: 'सतगुरु के सम्मुख अपनी मानसिक चालाकियों का त्याग करें।',
       en: 'Surrender all mental cunning at the altar of Satguru\'s wisdom.',
     },
@@ -734,7 +734,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਦ ਰਾਤਾਂ ਹਨ੍ਹੇਰੀਆਂ ਹੋਣ ਤਾਂ (ਕਾਰੇ ਜੰਤ) ਚੋਰ ਲੋਕ ਚੋਰੀ ਲਈ (ਉਭੇ) ਉੱਠ ਖੜੇ ਹੁੰਦੇ ਹਨ, ਅਤੇ ਹੱਥਾਂ ਵਿਚ ਫਾਹੀਆਂ ਲੈ ਕੇ ਉਠ ਦੌੜਦੇ ਹਨ, ਐਸੇ ਬੰਦਿਆਂ ਨੂੰ ਇਉਂ ਜਾਣੋ ਕਿ ਉਹ ਰੱਬ ਦੇ ਮਾਰੇ (ਤ੍ਰਿਸਕਾਰੇ) ਹੋਏ ਹਨ॥੧੦॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਦ ਰਾਤਾਂ ਹਨ੍ਹੇਰੀਆਂ ਹੋਣ ਤਾਂ (ਕਾਰੇ ਜੰਤ) ਚੋਰ ਲੋਕ ਚੋਰੀ ਲਈ (ਉਭੇ) ਉੱਠ ਖੜੇ ਹੁੰਦੇ ਹਨ, ਅਤੇ ਹੱਥਾਂ ਵਿਚ ਫਾਹੀਆਂ ਲੈ ਕੇ ਉਠ ਦੌੜਦੇ ਹਨ, ਐਸੇ ਬੰਦਿਆਂ ਨੂੰ ਇਉਂ ਜਾਣੋ ਕਿ ਉਹ ਰੱਬ ਦੇ ਮਾਰੇ (ਤ੍ਰਿਸਕਾਰੇ) ਹੋਏ ਹਨ॥੧੦॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- जब रातें घोर अंधियारी होती हैं तब दुष्ट व चोर लोग चोरी व कुकर्म के लिए उठ खड़े होते हैं और हाथों में फांसियां लेकर दौड़ते हैं; ऐसे लोगों को जानो कि वे प्रभु द्वारा ही आत्मिक रूप से विनष्ट व तिरस्कृत हैं॥ १०॥',
       en: 'Satguru Kabir Saheb proclaims: When nights turn pitch dark, wicked souls rise with nooses to rob and plunder. Know them to be spiritually ruined and forsaken by Divine grace. ||10||',
     },
@@ -744,12 +744,12 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Those who run after theft and vices in the dark of ignorance destroy their own eternal spiritual treasure.',
     },
     acharana: {
-      pb: 'ਕਿਸੇ ਦਾ ਹੱਕ ਨਾ ਮਾਰੋ; ਇਮਾਨਦਾਰੀ ਅਤੇ ਸਤਿਗੁਰੂ ਦੇ ਪ੍ਰਕਾਸ਼ ਵਿੱਚ ਜੀਵਨ ਬਤੀਤ ਕਰੋ।',
+      pb: 'ਕਿਸੇ ਦਾ ਹੱਕ ਨਾ ਮਾਰੋ; ਇਮਾਨਦਾਰੀ ਅਤੇ ਸਤਗੁਰੂ ਦੇ ਪ੍ਰਕਾਸ਼ ਵਿੱਚ ਜੀਵਨ ਬਤੀਤ ਕਰੋ।',
       hi: 'किसी का अहित न करें; ईमानदारी और गुरु के प्रकाश में जीवन व्यतीत करें।',
       en: 'Do not harm or rob anyone; live honestly in the radiant light of truth.',
     },
     samarpan: {
-      pb: 'ਮਨ ਦੇ ਹਨ੍ਹੇਰੇ ਨੂੰ ਦੂਰ ਕਰਨ ਲਈ ਸਤਿਗੁਰੂ ਦੇ ਚਾਨਣ ਦੀ ਸ਼ਰਨ ਲਓ।',
+      pb: 'ਮਨ ਦੇ ਹਨ੍ਹੇਰੇ ਨੂੰ ਦੂਰ ਕਰਨ ਲਈ ਸਤਗੁਰੂ ਦੇ ਚਾਨਣ ਦੀ ਸ਼ਰਨ ਲਓ।',
       hi: 'मन के अंधकार को दूर करने हेतु सतगुरु के दिव्य प्रकाश की शरण लें।',
       en: 'Seek the Divine Light of the Master to banish all inner darkness.',
     },
@@ -799,12 +799,12 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਚੰਦਨ ਦਾ ਬਿੱਛ ਚੰਗਾ ਹੈ, ਜਿਹੜਾ ਛਿਛਰਿਆਂ ਨਾਲ ਵਲ੍ਹੇਟਿਆ ਹੋਇਆ ਹੁੰਦਾ ਹੈ। ਉਹ ਵੀ ਸੁਗੰਧੀ ਨਾਲ ਚੰਦਨ ਰੂਪ ਹੀ ਹੋ ਜਾਂਦਾ ਹੈ, ਜਿਹੜਾ ਚੰਦਨ ਦੇ ਪਾਸ ਵੱਸਦਾ ਹੈ॥੧੧॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਚੰਦਨ ਦਾ ਬਿੱਛ ਚੰਗਾ ਹੈ, ਜਿਹੜਾ ਛਿਛਰਿਆਂ ਨਾਲ ਵਲ੍ਹੇਟਿਆ ਹੋਇਆ ਹੁੰਦਾ ਹੈ। ਉਹ ਵੀ ਸੁਗੰਧੀ ਨਾਲ ਚੰਦਨ ਰੂਪ ਹੀ ਹੋ ਜਾਂਦਾ ਹੈ, ਜਿਹੜਾ ਚੰਦਨ ਦੇ ਪਾਸ ਵੱਸਦਾ ਹੈ॥੧੧॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- चंदन का वृक्ष धन्य है, यद्यपि वह गंधहीन ढाक और पलाश के साधारण वृक्षों से घिरा रहता है, फिर भी जो वृक्ष चंदन के पास बसते हैं वे भी उसकी सुगंध से चंदन-रूपी सुवासित हो जाते हैं॥ ११॥',
       en: 'Satguru Kabir Saheb proclaims: Blessed is the sandalwood tree surrounded by ordinary palash trees; for even those ordinary trees that abide near the sandalwood absorb its fragrance and become sandalwood themselves. ||11||',
     },
     chintan: {
-      pb: 'ਸੰਤਾਂ-ਸਤਿਗੁਰੂ ਦੀ ਸੰਗਤ ਦੀ ਅਜਿਹੀ ਮਹਿਮਾ ਹੈ ਕਿ ਨੀਚ ਤੇ ਸਾਧਾਰਨ ਜੀਵ ਵੀ ਸੰਗਤ ਦੇ ਪ੍ਰਭਾਵ ਨਾਲ ਪਰਮ ਪਵਿੱਤਰ ਤੇ ਗਿਆਨਵਾਨ ਹੋ ਜਾਂਦੇ ਹਨ।',
+      pb: 'ਸੰਤਾਂ-ਸਤਗੁਰੂ ਦੀ ਸੰਗਤ ਦੀ ਅਜਿਹੀ ਮਹਿਮਾ ਹੈ ਕਿ ਨੀਚ ਤੇ ਸਾਧਾਰਨ ਜੀਵ ਵੀ ਸੰਗਤ ਦੇ ਪ੍ਰਭਾਵ ਨਾਲ ਪਰਮ ਪਵਿੱਤਰ ਤੇ ਗਿਆਨਵਾਨ ਹੋ ਜਾਂਦੇ ਹਨ।',
       hi: 'सत्संग और सतगुरु का संग ऐसा पारस-रूपी है जो साधारण अज्ञानी जीवों को भी अपनी दिव्य सुगंध से सुवासित कर संत बना देता है।',
       en: 'Such is the power of holy company (Satsang) that ordinary souls dwelling near the Satguru become fragrant with divine wisdom.',
     },
@@ -814,7 +814,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Shun toxic company and constantly immerse in the uplifting presence of true saints.',
     },
     samarpan: {
-      pb: 'ਚੰਦਨ ਰੂਪ ਸਤਿਗੁਰੂ ਦੇ ਚਰਨਾਂ ਦੇ ਪਾਸ ਆਪਣਾ ਜੀਵਨ ਅਰਪਣ ਕਰੋ।',
+      pb: 'ਚੰਦਨ ਰੂਪ ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਦੇ ਪਾਸ ਆਪਣਾ ਜੀਵਨ ਅਰਪਣ ਕਰੋ।',
       hi: 'चंदन-स्वरूपी सतगुरु के चरणों में अपना जीवन समर्पित करें।',
       en: 'Surrender your life near the sandalwood presence of the True Master.',
     },
@@ -856,7 +856,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਵਾਂਸ ਆਪਣੀ ਵਡਿਆਈ (ਲੰਮਾ ਉੱਚਾ ਹੋਣ) ਵਿਚ ਹੀ (ਡੁੱਬ) ਰਹਿ ਗਿਆ ਹੈ, ਜਿਸ ਕਰਕੇ ਭਾਵੇਂ ਉਹ ਵੀ ਚੰਦਨ ਦੇ ਪਾਸ ਹੀ ਵੱਸਦਾ ਹੈ, ਪਰ ਉਸ ਵਿਚ ਸੁਗੰਧ ਨਹੀਂ ਹੁੰਦੀ। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਵਾਂਸ ਵਿਚ ਹਉਮੈਂ ਦਾ ਅਤੇ ਢਾਕ ਪਲਾਸ ਵਿਚ ਨਿੰਮ੍ਰਤਾ ਦਾ ਸੰਕੇਤ ਦੇਂਦੇ ਹਨ॥ ੧੨ ॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਵਾਂਸ ਆਪਣੀ ਵਡਿਆਈ (ਲੰਮਾ ਉੱਚਾ ਹੋਣ) ਵਿਚ ਹੀ (ਡੁੱਬ) ਰਹਿ ਗਿਆ ਹੈ, ਜਿਸ ਕਰਕੇ ਭਾਵੇਂ ਉਹ ਵੀ ਚੰਦਨ ਦੇ ਪਾਸ ਹੀ ਵੱਸਦਾ ਹੈ, ਪਰ ਉਸ ਵਿਚ ਸੁਗੰਧ ਨਹੀਂ ਹੁੰਦੀ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਵਾਂਸ ਵਿਚ ਹਉਮੈਂ ਦਾ ਅਤੇ ਢਾਕ ਪਲਾਸ ਵਿਚ ਨਿੰਮ੍ਰਤਾ ਦਾ ਸੰਕੇਤ ਦੇਂਦੇ ਹਨ॥ ੧੨ ॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- बांस अपने बड़प्पन (ऊंचे कद) के अहंकार में डूब गया, इस प्रकार कोई मत डूबो। वह चंदन के बिल्कुल निकट बसने पर भी अपनी अकड़ के कारण कभी सुवासित नहीं हो पाता। बांस अहंकार का और पलाश नम्रता का प्रतीक है॥ १२॥',
       en: 'Satguru Kabir Saheb proclaims: The bamboo drowned in its own lofty pride; let no one drown like that! Though it dwells right next to the sandalwood, its hollow rigidity prevents it from absorbing any fragrance. ||12||',
     },
@@ -921,7 +921,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਦੁਨੀਆਂ ਨੇ ਮਾਇਆ ਦੇ ਰਸਾਂ ਕਸਾਂ ਨਾਲ ਲੱਗ ਕੇ ਆਪਣਾ ਧਰਮ ਵੀ ਗਵਾ ਲਿਆ। ਪ੍ਰੰਤੂ ਦੁਨੀਆਂ ਫੇਰ ਵੀ ਨਾਲ ਨਾ ਚਲੀ। ਗਾਫਲ (ਭੁੱਲੜ) ਨੇ ਆਪਣੇ ਹੱਥੀਂ ਹੀ ਪੈਰਾਂ ਤੇ ਕੁਹਾੜਾ ਮਾਰ ਲਿਆ। ਪਰਮਾਤਮਾ ਦੇ ਸਿਮਰਨ ਨੂੰ ਛੱਡ ਕੇ ਸੰਸਾਰ ਦੇ ਧੰਧਿਆਂ ਵਿਚ ਜਨਮ ਬਤੀਤ ਕਰ ਦਿਤਾ॥ ੧੩ ॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਦੁਨੀਆਂ ਨੇ ਮਾਇਆ ਦੇ ਰਸਾਂ ਕਸਾਂ ਨਾਲ ਲੱਗ ਕੇ ਆਪਣਾ ਧਰਮ ਵੀ ਗਵਾ ਲਿਆ। ਪ੍ਰੰਤੂ ਦੁਨੀਆਂ ਫੇਰ ਵੀ ਨਾਲ ਨਾ ਚਲੀ। ਗਾਫਲ (ਭੁੱਲੜ) ਨੇ ਆਪਣੇ ਹੱਥੀਂ ਹੀ ਪੈਰਾਂ ਤੇ ਕੁਹਾੜਾ ਮਾਰ ਲਿਆ। ਪਰਮਾਤਮਾ ਦੇ ਸਿਮਰਨ ਨੂੰ ਛੱਡ ਕੇ ਸੰਸਾਰ ਦੇ ਧੰਧਿਆਂ ਵਿਚ ਜਨਮ ਬਤੀਤ ਕਰ ਦਿਤਾ॥ ੧੩ ॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- संसार के क्षणभंगुर सुखों के पीछे लगकर मनुष्य ने अपनी आध्यात्मिक पूंजी (धर्म) भी खो दी, किंतु अंत समय में यह दुनिया साथ नहीं चली। इस बेपरवाह अज्ञानी ने अपने ही हाथों अपने पैरों पर कुल्हाड़ी मार ली॥ १३॥',
       en: 'Satguru Kabir Saheb proclaims: For the sake of worldly pleasures, mortals forfeit their spiritual faith, yet this world accompanies no one after death. The heedless fool strikes an axe against their own feet with their own hands. ||13||',
     },
@@ -936,7 +936,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Keep spiritual devotion foremost while carrying out honest worldly duties.',
     },
     samarpan: {
-      pb: 'ਸੰਸਾਰਕ ਮੋਹ ਨੂੰ ਤਿਆਗ ਕੇ ਸਤਿਗੁਰੂ ਦੇ ਸੱਚੇ ਨਾਮ ਵਿੱਚ ਲੀਨ ਰਹੋ।',
+      pb: 'ਸੰਸਾਰਕ ਮੋਹ ਨੂੰ ਤਿਆਗ ਕੇ ਸਤਗੁਰੂ ਦੇ ਸੱਚੇ ਨਾਮ ਵਿੱਚ ਲੀਨ ਰਹੋ।',
       hi: 'सांसारिक आसक्ति त्यागकर सतगुरु के पावन नाम का संबल लें।',
       en: 'Anchor your heart in the Eternal Name, relinquishing worldly illusions.',
     },
@@ -994,7 +994,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿੱਥੇ ਜਿੱਥੇ ਮੈਂ ਫਿਰਿਆ ਹਾਂ ਉੱਥੇ ਉੱਥੇ ਹੀ ਥਾਂ ਥਾਂ ਤੇ ਤਮਾਸ਼ੇ ਹੀ ਵੇਖੇ ਹਨ ਪਰ ਇਕ ਰਾਮ ਦੇ ਪ੍ਰੇਮੀ ਤੋਂ ਬਿਨਾਂ ਮੇਰੇ ਭਾਣੇ ਉਹ ਥਾਂ ਸਭ ਉਜਾੜ ਹਨ। ਜਿਥੇ ਰਾਮ ਦਾ ਭਗਤੀ ਭਾਵ ਨਾਲ ਪ੍ਰੇਮੀ ਨਹੀਂ ਹੈ॥ ੧੪॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿੱਥੇ ਜਿੱਥੇ ਮੈਂ ਫਿਰਿਆ ਹਾਂ ਉੱਥੇ ਉੱਥੇ ਹੀ ਥਾਂ ਥਾਂ ਤੇ ਤਮਾਸ਼ੇ ਹੀ ਵੇਖੇ ਹਨ ਪਰ ਇਕ ਰਾਮ ਦੇ ਪ੍ਰੇਮੀ ਤੋਂ ਬਿਨਾਂ ਮੇਰੇ ਭਾਣੇ ਉਹ ਥਾਂ ਸਭ ਉਜਾੜ ਹਨ। ਜਿਥੇ ਰਾਮ ਦਾ ਭਗਤੀ ਭਾਵ ਨਾਲ ਪ੍ਰੇਮੀ ਨਹੀਂ ਹੈ॥ ੧੪॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- जहां-जहां मैं गया, वहां-वहां मैंने केवल सांसारिक कौतुक और तमाशे ही देखे; किंतु एक प्रभु-प्रेमी के बिना मेरे दृष्टिकोण से वे सब स्थान उजाड़ और वीरान हैं जहां प्रभु का पावन नाम नहीं॥ १४॥',
       en: 'Satguru Kabir Saheb proclaims: Wherever I wandered, I saw only worldly spectacles and fleeting illusions; yet without the beloved Lord and holy devotees, all those bustling places are mere desolate wilderness to me. ||14||',
     },
@@ -1009,7 +1009,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Turn attention away from hollow worldly amusements and anchor in Divine love.',
     },
     samarpan: {
-      pb: 'ਸਭ ਤੋਂ ਵੱਡੇ ਸਨੇਹੀ ਸਤਿਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਆਪਣੇ ਹਿਰਦੇ ਨੂੰ ਅਰਪਨ ਕਰੋ।',
+      pb: 'ਸਭ ਤੋਂ ਵੱਡੇ ਸਨੇਹੀ ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਆਪਣੇ ਹਿਰਦੇ ਨੂੰ ਅਰਪਨ ਕਰੋ।',
       hi: 'परम स्नेही सतगुरु के चरणों में अपना हृदय समर्पित करें।',
       en: 'Surrender your heart to the ultimate Beloved, the True Master.',
     },
@@ -1067,7 +1067,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਸੰਤਾਂ ਦੀ ਝੁੱਗੀ ਚੰਗੀ ਹੈ ਤੇ ਬੁਰੇ ਪੁਰਸ਼ ਦਾ ਪਿੰਡ ਵੀ ਭੱਠੀ ਸਮਾਨ ਹੈ। ਫਿਰ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਉਸ ਰਾਜ ਮਹੱਲ ਨੂੰ ਅੱਗ ਲੱਗ ਜਾਵੇ ਜਿਸ ਵਿਚ ਪ੍ਰਮਾਤਮਾ ਦਾ ਨਾਮ ਨਹੀਂ ਲਿਆ ਜਾਂਦਾ ॥ ੧੫॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਸੰਤਾਂ ਦੀ ਝੁੱਗੀ ਚੰਗੀ ਹੈ ਤੇ ਬੁਰੇ ਪੁਰਸ਼ ਦਾ ਪਿੰਡ ਵੀ ਭੱਠੀ ਸਮਾਨ ਹੈ। ਫਿਰ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਉਸ ਰਾਜ ਮਹੱਲ ਨੂੰ ਅੱਗ ਲੱਗ ਜਾਵੇ ਜਿਸ ਵਿਚ ਪ੍ਰਮਾਤਮਾ ਦਾ ਨਾਮ ਨਹੀਂ ਲਿਆ ਜਾਂਦਾ ॥ ੧੫॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- संतों की साधारण झोंपड़ी उत्तम है, जबकि दुष्टों का पूरा गांव जलती भट्ठी के समान त्याज्य है। आग लग जाए उन भव्य महलों को, जिनमें प्रभु का पावन नाम नहीं जपा जाता॥ १५॥',
       en: 'Satguru Kabir Saheb proclaims: Blessed is the humble hut of the saints; the town of the wicked is like a blazing furnace. May those grand palaces burn to ashes where the Divine Name is never uttered! ||15||',
     },
@@ -1140,7 +1140,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ, ਸੰਤ (ਭਲੇ ਪੁਰਸ਼) ਦੇ ਮਰਨ ਤੇ ਕਿਉਂ ਰੋਈਏ, ਜਿਹੜਾ ਆਪਣੇ ਘਰ ਜਾਂਦਾ ਹੈ। ਹਾਂ ! ਉਸ ਬੁਰੇ ਪੁਰਸ਼ ਵਿਚਾਰੇ ਨੂੰ ਰੋਵਣਾ ਕਰੋ ਜਿਹੜਾ ਹੱਟੀ ਹੱਟੀ ਵਿਕਦਾ (ਬੇਕਦਰਾ ਹੋਇਆ) ਜੂਨਾਂ ਵਿਚ ਭਟਕਦਾ ਫਿਰਦਾ ਹੈ॥ ੧੬॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ, ਸੰਤ (ਭਲੇ ਪੁਰਸ਼) ਦੇ ਮਰਨ ਤੇ ਕਿਉਂ ਰੋਈਏ, ਜਿਹੜਾ ਆਪਣੇ ਘਰ ਜਾਂਦਾ ਹੈ। ਹਾਂ ! ਉਸ ਬੁਰੇ ਪੁਰਸ਼ ਵਿਚਾਰੇ ਨੂੰ ਰੋਵਣਾ ਕਰੋ ਜਿਹੜਾ ਹੱਟੀ ਹੱਟੀ ਵਿਕਦਾ (ਬੇਕਦਰਾ ਹੋਇਆ) ਜੂਨਾਂ ਵਿਚ ਭਟਕਦਾ ਫਿਰਦਾ ਹੈ॥ ੧੬॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- संतों के भौतिक शरीर छोड़ने पर क्यों शोक करें, जो अपने सच्चे आत्मिक घर (सत्यलोक) लौट जाते हैं। रोना तो उस अभागे साकत (प्रभु-विमुख) पर चाहिए जो चौरासी लाख योनियों के हाट-बाज़ार में भटकता हुआ बार-बार जन्मता-मरता है॥ १६॥',
       en: 'Satguru Kabir Saheb proclaims: Why mourn the departure of a saint who merely returns to their true eternal home? Weep instead for the wretched materialist, who is traded and reborn ceaselessly in the marketplace of reincarnation. ||16||',
     },
@@ -1150,12 +1150,12 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Saints return home to the Supreme Realm, while souls devoid of devotion wander endlessly through rebirths.',
     },
     acharana: {
-      pb: 'ਚੌਰਾਸੀ ਦੇ ਗੇੜ ਤੋਂ ਮੁਕਤੀ ਲਈ ਸਤਿਗੁਰੂ ਦੇ ਸੱਚੇ ਨਾਮ ਦੀ ਕਮਾਈ ਕਰੋ।',
+      pb: 'ਚੌਰਾਸੀ ਦੇ ਗੇੜ ਤੋਂ ਮੁਕਤੀ ਲਈ ਸਤਗੁਰੂ ਦੇ ਸੱਚੇ ਨਾਮ ਦੀ ਕਮਾਈ ਕਰੋ।',
       hi: 'जन्म-मरण के बंधन से मुक्ति हेतु सत्यनाम की सच्ची कमाई करें।',
       en: 'Cultivate the wealth of Satyanaam to cross beyond the cycle of births and deaths.',
     },
     samarpan: {
-      pb: 'ਆਪਣੇ ਅਸਲ ਘਰ ਸਤਲੋਕ ਦੀ ਪ੍ਰਾਪਤੀ ਲਈ ਸਤਿਗੁਰੂ ਨੂੰ ਸਮਰਪਿਤ ਹੋਵੋ।',
+      pb: 'ਆਪਣੇ ਅਸਲ ਘਰ ਸਤਲੋਕ ਦੀ ਪ੍ਰਾਪਤੀ ਲਈ ਸਤਗੁਰੂ ਨੂੰ ਸਮਰਪਿਤ ਹੋਵੋ।',
       hi: 'अपने शाश्वत घर सत्यलोक की प्राप्ति हेतु सतगुरु की शरण लें।',
       en: 'Surrender to the Satguru to return to your primal eternal home.',
     },
@@ -1213,7 +1213,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਖੋਟਾ ਪੁਰਸ਼ ਐਸਾ ਹੈ ਜਿਸ ਤਰ੍ਹਾਂ ਕਿ ਥੋਮ ਦੀ ਖਾਣ (ਭੰਡਾਰ) ਜਿਸ ਨੂੰ ਭਾਵੇਂ ਨੁੱਕਰ ਵਿਚ ਬੈਠ ਕੇ ਖਾਵੀਏ, ਅੰਤ ਨੂੰ ਉਸਦੀ ਬੂ ਪਰਗਟ ਹੋ ਕੇ ਹੀ ਰਹਿੰਦੀ ਹੈ॥੧੭॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਖੋਟਾ ਪੁਰਸ਼ ਐਸਾ ਹੈ ਜਿਸ ਤਰ੍ਹਾਂ ਕਿ ਥੋਮ ਦੀ ਖਾਣ (ਭੰਡਾਰ) ਜਿਸ ਨੂੰ ਭਾਵੇਂ ਨੁੱਕਰ ਵਿਚ ਬੈਠ ਕੇ ਖਾਵੀਏ, ਅੰਤ ਨੂੰ ਉਸਦੀ ਬੂ ਪਰਗਟ ਹੋ ਕੇ ਹੀ ਰਹਿੰਦੀ ਹੈ॥੧੭॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- प्रभु-विमुख कपटी मनुष्य लहसुन के ढेर के समान है, जिसे चाहे किसी भी एकांत कोने में बैठकर खाया जाए, अंततः उसकी दुर्गंध प्रकट होकर ही रहती है॥ १७॥',
       en: 'Satguru Kabir Saheb proclaims: The hypocritical faithless person is like a mine of garlic; even if eaten in a secluded corner, its pungent odor inevitably exposes itself in the end. ||17||',
     },
@@ -1228,7 +1228,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Cast away hypocrisy and cultivate transparent, genuine purity.',
     },
     samarpan: {
-      pb: 'ਸਤਿਗੁਰੂ ਦੇ ਸੱਚੇ ਗਿਆਨ ਨਾਲ ਆਪਣੇ ਮਨ ਦੀ ਦੁਰਗੰਧ ਨੂੰ ਦੂਰ ਕਰੋ।',
+      pb: 'ਸਤਗੁਰੂ ਦੇ ਸੱਚੇ ਗਿਆਨ ਨਾਲ ਆਪਣੇ ਮਨ ਦੀ ਦੁਰਗੰਧ ਨੂੰ ਦੂਰ ਕਰੋ।',
       hi: 'सतगुरु के पावन ज्ञान से अपने अंतःकरण को निर्मल बनाएं।',
       en: 'Purify the soul through the fragrant wisdom of the True Master.',
     },
@@ -1286,12 +1286,12 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮਾਇਆ ਮੱਟੀ ਹੈ, (ਦੁੱਧ ਰਿੜਕਣ ਵਾਲੀ) ਅਤੇ ਹਵਾ ਉਸ ਨੂੰ ਰਿੜਕਣ ਵਾਲੀ ਹੈ। ਉਸਦਾ ਮੱਖਣ (ਸ਼ੁਭ ਗੁਣ) ਸੰਤਾਂ ਨੇ ਖਾਧਾ ਹੈ ਅਤੇ ਸੰਸਾਰ ਉਸਦੀ ਲੱਸੀ ਮੰਦ-ਵਾਸ਼ਨਾਵਾਂ ਰੂਪ ਪੀਂਦਾ ਹੈ ॥੧੮॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮਾਇਆ ਮੱਟੀ ਹੈ, (ਦੁੱਧ ਰਿੜਕਣ ਵਾਲੀ) ਅਤੇ ਹਵਾ ਉਸ ਨੂੰ ਰਿੜਕਣ ਵਾਲੀ ਹੈ। ਉਸਦਾ ਮੱਖਣ (ਸ਼ੁਭ ਗੁਣ) ਸੰਤਾਂ ਨੇ ਖਾਧਾ ਹੈ ਅਤੇ ਸੰਸਾਰ ਉਸਦੀ ਲੱਸੀ ਮੰਦ-ਵਾਸ਼ਨਾਵਾਂ ਰੂਪ ਪੀਂਦਾ ਹੈ ॥੧੮॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- यह माया मथने की मटकी है और प्राण-पवन उसे मथने वाला है। संतों ने साधना द्वारा उसका सारभूत मक्खन (सत्यनाम) ग्रहण किया है, जबकि अज्ञानी संसार केवल सारहीन छाछ (विषय-वासना) पीता रहता है॥ १८॥',
       en: 'Satguru Kabir Saheb proclaims: Maya is the churning pot, and the vital breath is the churn. The saints have extracted and savored the pure butter of the Divine Name, while the worldly crowd drinks only the leftover buttermilk. ||18||',
     },
     chintan: {
-      pb: 'ਸੰਸਾਰ ਦੇ ਵਿਸ਼ੇ-ਵਿਕਾਰ ਫੋਕਟ ਲੱਸੀ ਸਮਾਨ ਹਨ। ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਦਾ ਮੰਥਨ ਕਰਕੇ ਸਤਯਨਾਮ ਰੂਪੀ ਅੰਮ੍ਰਿਤ ਮੱਖਣ ਪ੍ਰਾਪਤ ਕਰੋ।',
+      pb: 'ਸੰਸਾਰ ਦੇ ਵਿਸ਼ੇ-ਵਿਕਾਰ ਫੋਕਟ ਲੱਸੀ ਸਮਾਨ ਹਨ। ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਦਾ ਮੰਥਨ ਕਰਕੇ ਸਤਯਨਾਮ ਰੂਪੀ ਅੰਮ੍ਰਿਤ ਮੱਖਣ ਪ੍ਰਾਪਤ ਕਰੋ।',
       hi: 'सांसारिक भोग सारहीन छाछ के समान हैं। साधना और सत्संग के मंथन से सत्यनाम रूपी अमृत मक्खन प्राप्त करना ही जीवन का लक्ष्य है।',
       en: 'Worldly pleasures are like worthless buttermilk; through spiritual contemplation, extract the immortal butter of Truth.',
     },
@@ -1301,7 +1301,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Choose the supreme essence of the Divine Name over fleeting sensory pursuits.',
     },
     samarpan: {
-      pb: 'ਸਤਿਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਆਪਣੇ ਹਰ ਸੁਆਸ ਦਾ ਮੰਥਨ ਕਰਕੇ ਸਤਯਨਾਮ ਨੂੰ ਸਮਰਪਿਤ ਹੋਵੋ।',
+      pb: 'ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਆਪਣੇ ਹਰ ਸੁਆਸ ਦਾ ਮੰਥਨ ਕਰਕੇ ਸਤਯਨਾਮ ਨੂੰ ਸਮਰਪਿਤ ਹੋਵੋ।',
       hi: 'सतगुरु के चरणों में अपने श्वासों को सत्यनाम के मंथन में लगाएं।',
       en: 'Offer every breath to churn the sacred nectar of Satyanaam.',
     },
@@ -1351,7 +1351,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮਾਇਆ (ਦੁਨੀਆਂ) ਇਕ ਮੱਟੀ ਹੈ ਅਤੇ ਪੌਣ ਸੁਆਸ ਰੂਪ ਬਰਫ ਵਾਂਗੂੰ ਠੰਢੀ ਵਗ ਰਹੀ ਹੈ। ਜਿਸ ਨੇ ਰਿੜਕਿਆ, (ਸੁਆਸ ਸੁਆਸ ਨਾਮ ਜਪਿਆ) ਉਸ ਨੇ ਨਾਮ ਰੂਪ (ਮੱਖਣ ਖਾਧਾ) ਅਤੇ ਹੋਰ ਸਾਰੇ ਰਿੜਕਣ ਵਾਲੇ ਰਿੜਕਦੇ ਹੀ ਰਹਿ ਗਏ॥ ੧੯॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮਾਇਆ (ਦੁਨੀਆਂ) ਇਕ ਮੱਟੀ ਹੈ ਅਤੇ ਪੌਣ ਸੁਆਸ ਰੂਪ ਬਰਫ ਵਾਂਗੂੰ ਠੰਢੀ ਵਗ ਰਹੀ ਹੈ। ਜਿਸ ਨੇ ਰਿੜਕਿਆ, (ਸੁਆਸ ਸੁਆਸ ਨਾਮ ਜਪਿਆ) ਉਸ ਨੇ ਨਾਮ ਰੂਪ (ਮੱਖਣ ਖਾਧਾ) ਅਤੇ ਹੋਰ ਸਾਰੇ ਰਿੜਕਣ ਵਾਲੇ ਰਿੜਕਦੇ ਹੀ ਰਹਿ ਗਏ॥ ੧੯॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- यह शरीर-रूपी माया मटकी है और श्वास-पवन बर्फ के समान शीतल बह रही है। जिसने श्वास-श्वास में नाम का मंथन किया, उसने नाम-रूपी मक्खन का रसपान किया; शेष लोग केवल व्यर्थ मंथन में ही उलझे रह गए॥ १९॥',
       en: 'Satguru Kabir Saheb proclaims: In this pot of existence, the breath flows like a cool current. Whoever churned it with the Divine Name savored the butter of liberation, while others merely toiled in vain. ||19||',
     },
@@ -1366,7 +1366,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Practice Satyanaam with every incoming and outgoing breath.',
     },
     samarpan: {
-      pb: 'ਆਪਣੇ ਪ੍ਰਾਣਾਂ ਦੀ ਧਾਰਾ ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਵਿੱਚ ਅਰਪਿਤ ਕਰੋ।',
+      pb: 'ਆਪਣੇ ਪ੍ਰਾਣਾਂ ਦੀ ਧਾਰਾ ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਵਿੱਚ ਅਰਪਿਤ ਕਰੋ।',
       hi: 'अपने प्राणों की धारा को सतगुरु के पावन शब्द में समर्पित करें।',
       en: 'Surrender the flow of your life-breath into the True Word.',
     },
@@ -1424,12 +1424,12 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਕਥਨ ਹੈ- ਕਿ ਮਾਇਆ ਠੱਗਣੀ ਠੱਗ ਠੱਗ (ਲੁਟ) ਕੇ ਵਿਕਾਰਾਂ ਰੂਪ ਹੱਟੀਆਂ ਲਾਉਂਦੀ ਹੈ, ਤਰ੍ਹਾਂ ਤਰ੍ਹਾਂ ਦੇ ਰੂਪਾਂ ਵਿਚ ਪੁਰਸ਼ ਨੂੰ ਭਟਕਾਉਂਦੀ ਹੈ, ਪਰ ਇਕ ਕਬੀਰ ਨਹੀਂ ਠੱਗਿਆ ਜਾਂਦਾ ਜਿਸ ਨੇ ਬਾਰਾਂ ਟੋਟੇ ਕਰ ਦਿੱਤੀ ਹੈ, ਭਾਵ ਨਸ਼ਟ ਕਰ ਦਿੱਤੀ ਹੈ ਤੇ ਇਸਦਾ ਕੋਈ ਰੂਪ ਵੀ ਸਵੀਕਾਰ ਨਹੀਂ ਕੀਤਾ ॥੨੦॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਕਥਨ ਹੈ- ਕਿ ਮਾਇਆ ਠੱਗਣੀ ਠੱਗ ਠੱਗ (ਲੁਟ) ਕੇ ਵਿਕਾਰਾਂ ਰੂਪ ਹੱਟੀਆਂ ਲਾਉਂਦੀ ਹੈ, ਤਰ੍ਹਾਂ ਤਰ੍ਹਾਂ ਦੇ ਰੂਪਾਂ ਵਿਚ ਪੁਰਸ਼ ਨੂੰ ਭਟਕਾਉਂਦੀ ਹੈ, ਪਰ ਇਕ ਕਬੀਰ ਨਹੀਂ ਠੱਗਿਆ ਜਾਂਦਾ ਜਿਸ ਨੇ ਬਾਰਾਂ ਟੋਟੇ ਕਰ ਦਿੱਤੀ ਹੈ, ਭਾਵ ਨਸ਼ਟ ਕਰ ਦਿੱਤੀ ਹੈ ਤੇ ਇਸਦਾ ਕੋਈ ਰੂਪ ਵੀ ਸਵੀਕਾਰ ਨਹੀਂ ਕੀਤਾ ॥੨੦॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- यह माया बड़ी चालाक चोरनी है जो जीवों को लूट-लूट कर विकारों की दुकानें लगाती है और अनेक रूपों में भटकाती है। किंतु अकेला कबीर इस माया से नहीं ठगा गया, जिसने ज्ञान के बल पर इस माया के बारह टुकड़े कर इसे पूर्णतः पराजित कर दिया॥ २०॥',
       en: 'Satguru Kabir Saheb proclaims: Maya is a cunning thief who plunders mortals and sets up shops of worldly desires. But Kabir was not robbed, for he smashed Maya into twelve pieces and conquered it through Divine Wisdom! ||20||',
     },
     chintan: {
-      pb: 'ਮਾਇਆ ਸਾਰੇ ਸੰਸਾਰ ਨੂੰ ਭਰਮਾਉਂਦੀ ਹੈ। ਪਰ ਜਿਸ ਨੂੰ ਪੂਰਨ ਸਤਿਗੁਰੂ ਦਾ ਸਾਰ ਸ਼ਬਦ ਪ੍ਰਾਪਤ ਹੋ ਜਾਵੇ, ਮਾਇਆ ਉਸ ਦਾ ਕੁਝ ਨਹੀਂ ਵਿਗਾੜ ਸਕਦੀ।',
+      pb: 'ਮਾਇਆ ਸਾਰੇ ਸੰਸਾਰ ਨੂੰ ਭਰਮਾਉਂਦੀ ਹੈ। ਪਰ ਜਿਸ ਨੂੰ ਪੂਰਨ ਸਤਗੁਰੂ ਦਾ ਸਾਰ ਸ਼ਬਦ ਪ੍ਰਾਪਤ ਹੋ ਜਾਵੇ, ਮਾਇਆ ਉਸ ਦਾ ਕੁਝ ਨਹੀਂ ਵਿਗਾੜ ਸਕਦੀ।',
       hi: 'माया समस्त जगत को छलती है। किंतु जिसे पूर्ण सतगुरु का सार शब्द प्राप्त हो जाए, माया उसके सामने नतमस्तक हो जाती है।',
       en: 'Maya deceives the entire cosmos, yet it powerless before the soul armed with the Master\'s Truth.',
     },
@@ -1439,7 +1439,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Stay vigilant against deceptive illusions and vanquish worldly desires with wisdom.',
     },
     samarpan: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਸ਼ਰਨ ਲੈ ਕੇ ਮਾਇਆ ਦੇ ਬੰਧਨਾਂ ਤੋਂ ਮੁਕਤ ਹੋਵੋ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਸ਼ਰਨ ਲੈ ਕੇ ਮਾਇਆ ਦੇ ਬੰਧਨਾਂ ਤੋਂ ਮੁਕਤ ਹੋਵੋ।',
       hi: 'सतगुरु कबीर साहेब के चरणों की शरण लेकर माया के बंधनों से मुक्त हों।',
       en: 'Take refuge in Satguru Kabir Saheb to transcend all bonds of Maya.',
     },
@@ -1497,7 +1497,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੀਵ ਰੂਪ ਜੋਗੀ ਦੀ ਦੇਹ ਰੂਪ ਗੋਦੜੀ ਸੜ ਕੇ ਕੋਲਾ ਹੋ ਗਈ ਅਤੇ ਭਿੱਖਿਆ ਮੰਗਣ ਵਾਲਾ ਖਪਰਾ ਟੁੱਟ ਫੁੱਟ ਗਿਆ। ਜੀਵ ਰੂਪ ਜੋਗੀ ਵਿਚਾਰਾ ਵੀ ਖੇਡ ਸਮਾਪਤ ਕਰ ਗਿਆ ਤੇ ਪਿਛੇ ਉਸ ਦੀ ਆਸਣ-ਮੜੀ ਉਤੇ ਸੁਆਹ ਹੀ ਰਹਿ ਗਈ॥੪੮॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੀਵ ਰੂਪ ਜੋਗੀ ਦੀ ਦੇਹ ਰੂਪ ਗੋਦੜੀ ਸੜ ਕੇ ਕੋਲਾ ਹੋ ਗਈ ਅਤੇ ਭਿੱਖਿਆ ਮੰਗਣ ਵਾਲਾ ਖਪਰਾ ਟੁੱਟ ਫੁੱਟ ਗਿਆ। ਜੀਵ ਰੂਪ ਜੋਗੀ ਵਿਚਾਰਾ ਵੀ ਖੇਡ ਸਮਾਪਤ ਕਰ ਗਿਆ ਤੇ ਪਿਛੇ ਉਸ ਦੀ ਆਸਣ-ਮੜੀ ਉਤੇ ਸੁਆਹ ਹੀ ਰਹਿ ਗਈ॥੪੮॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- जीव-रूपी जोगी की देह-रूपी गुदड़ी जलकर कोयला हो गई और भिक्षा का पात्र फूट गया। वह बेचारा जोगी भी संसार की खेल खेल कर चला गया और पीछे उसके आसन पर केवल राख ही शेष रह गई॥ ४८॥',
       en: 'Satguru Kabir Saheb proclaims: The soul-yogis patchwork cloak of flesh burns to coal, and the alms bowl shatters. The poor yogi finishes the worldly game, leaving behind only ashes on the seat. ||48||',
     },
@@ -1570,7 +1570,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਥੋੜੇ ਪਾਣੀ ਵਿਚ ਰਹਿਣ ਵਾਲੀ ਮੱਛੀ ਨੂੰ ਮਛੇਰਾ ਆਣ ਕੇ ਜਾਲ ਪਾ ਲੈਂਦਾ ਹੈ। ਹੇ ਜੀਵ! ਇਨ੍ਹਾਂ ਛੋਟੀਆਂ ਛਪੜੀਆਂ (ਦੇਵਤਿਆਂ ਆਦਿ ਦੇ ਆਸਰਿਆਂ) ਵਿਚ ਤੂੰ ਕਾਲ ਤੋਂ ਬਚ ਨਹੀਂ ਸਕਦੀ, ਇਸ ਲਈ ਤੂੰ ਅਥਾਹ ਸਮੁੰਦਰ (ਪਰਮਾਤਮਾ) ਦੀ ਭਾਲ ਕਰ ਤੇ ਉਸਦਾ ਆਸਰਾ ਲੈ॥ ੪੯॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਥੋੜੇ ਪਾਣੀ ਵਿਚ ਰਹਿਣ ਵਾਲੀ ਮੱਛੀ ਨੂੰ ਮਛੇਰਾ ਆਣ ਕੇ ਜਾਲ ਪਾ ਲੈਂਦਾ ਹੈ। ਹੇ ਜੀਵ! ਇਨ੍ਹਾਂ ਛੋਟੀਆਂ ਛਪੜੀਆਂ (ਦੇਵਤਿਆਂ ਆਦਿ ਦੇ ਆਸਰਿਆਂ) ਵਿਚ ਤੂੰ ਕਾਲ ਤੋਂ ਬਚ ਨਹੀਂ ਸਕਦੀ, ਇਸ ਲਈ ਤੂੰ ਅਥਾਹ ਸਮੁੰਦਰ (ਪਰਮਾਤਮਾ) ਦੀ ਭਾਲ ਕਰ ਤੇ ਉਸਦਾ ਆਸਰਾ ਲੈ॥ ੪੯॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- थोड़े पानी में रहने वाली मछली पर मछुआरा जाल डाल देता है। हे जीव! इन छोटे तालाबों के आश्रय से तू काल के जाल से नहीं बच सकती, इसलिए तू अथाह समुद्र (परमात्मा) का आश्रय ग्रहण कर॥ ४९॥',
       en: 'Satguru Kabir Saheb proclaims: The fisherman casts his net for the fish in shallow waters. O soul, you cannot escape Death in these shallow puddles; seek instead the shelter of the infinite Ocean. ||49||',
     },
@@ -1585,7 +1585,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Renounce petty desires and devote yourself to the Supreme Divine.',
     },
     samarpan: {
-      pb: 'ਸਮੁੰਦਰ ਰੂਪ ਸਤਿਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਪੂਰਨ ਤੌਰ \'ਤੇ ਸਮਰਪਿਤ ਹੋ ਜਾਓ।',
+      pb: 'ਸਮੁੰਦਰ ਰੂਪ ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਪੂਰਨ ਤੌਰ \'ਤੇ ਸਮਰਪਿਤ ਹੋ ਜਾਓ।',
       hi: 'समुद्र-रूपी सतगुरु के चरणों में पूर्ण रूप से समर्पित हो जाएं।',
       en: 'Surrender completely to the Lotus Feet of the True Master.',
     },
@@ -1635,7 +1635,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਸਮੁੰਦਰ ਰੂਪ ਵਾਹਿਗੁਰੂ ਨੂੰ ਕਦੀ ਨਾ ਛੱਡੀਏ ਭਾਵੇਂ ਉਸਦੀ ਭਗਤੀ ਦਾ ਮਾਰਗ ਕਿੰਨਾ ਵੀ ਔਖਾ (ਖਾਰਾ) ਹੋਵੇ। ਨਿੱਕੇ ਨਿੱਕੇ ਛਪੜਾਂ ਤੋਂ ਪਾਣੀ (ਸੰਸਾਰਕ ਸੁਖ) ਲੱਭਣ ਵਾਲੇ ਨੂੰ ਕੋਈ ਵੀ ਸਮਝਦਾਰ ਚੰਗਾ ਨਹੀਂ ਕਹਿੰਦਾ ॥੫੦॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਸਮੁੰਦਰ ਰੂਪ ਵਾਹਿਗੁਰੂ ਨੂੰ ਕਦੀ ਨਾ ਛੱਡੀਏ ਭਾਵੇਂ ਉਸਦੀ ਭਗਤੀ ਦਾ ਮਾਰਗ ਕਿੰਨਾ ਵੀ ਔਖਾ (ਖਾਰਾ) ਹੋਵੇ। ਨਿੱਕੇ ਨਿੱਕੇ ਛਪੜਾਂ ਤੋਂ ਪਾਣੀ (ਸੰਸਾਰਕ ਸੁਖ) ਲੱਭਣ ਵਾਲੇ ਨੂੰ ਕੋਈ ਵੀ ਸਮਝਦਾਰ ਚੰਗਾ ਨਹੀਂ ਕਹਿੰਦਾ ॥੫੦॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- हे कबीर! समुद्र-रूपी परमात्मा को कभी न छोड़िए चाहे उसकी भक्ति का मार्ग कितना भी कठिन (खारा) हो। छोटे-छोटे ताल-पोखरों से पानी ढूंढने वाले को कोई भी बुद्धिमान अच्छा नहीं कहता॥ ५०॥',
       en: 'Satguru Kabir Saheb proclaims: O Kabir, never abandon the infinite Ocean, though its water be saline (and the discipline rigorous). One who wanders from pond to pond seeking relief is praised by none. ||50||',
     },
@@ -1700,7 +1700,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਨ੍ਹਾਂ ਦਾ ਕੋਈ ਗੁਰੂ ਨਹੀਂ, ਉਹ ਸੰਸਾਰ ਸਮੁੰਦਰ ਵਿੱਚ ਰੁੜ੍ਹ ਜਾਂਦੇ ਹਨ, ਉਨ੍ਹਾਂ ਨੂੰ ਪਾਰ ਲੰਘਾਉਣ ਵਾਲਾ ਕੋਈ ਮਲਾਹ ਨਹੀਂ ਹੁੰਦਾ। ਜਿਨ੍ਹਾਂ ਨੇ ਦੀਨਤਾ ਤੇ ਨਿਮ੍ਰਤਾ ਨੂੰ ਆਪਣਾ ਗਹਿਣਾ ਬਣਾ ਲਿਆ ਹੈ, ਉਹ ਪ੍ਰਭੂ ਦੇ ਭਾਣੇ ਨੂੰ ਮਿੱਠਾ ਕਰਕੇ ਮੰਨਦੇ ਹਨ ॥੫੧॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਨ੍ਹਾਂ ਦਾ ਕੋਈ ਗੁਰੂ ਨਹੀਂ, ਉਹ ਸੰਸਾਰ ਸਮੁੰਦਰ ਵਿੱਚ ਰੁੜ੍ਹ ਜਾਂਦੇ ਹਨ, ਉਨ੍ਹਾਂ ਨੂੰ ਪਾਰ ਲੰਘਾਉਣ ਵਾਲਾ ਕੋਈ ਮਲਾਹ ਨਹੀਂ ਹੁੰਦਾ। ਜਿਨ੍ਹਾਂ ਨੇ ਦੀਨਤਾ ਤੇ ਨਿਮ੍ਰਤਾ ਨੂੰ ਆਪਣਾ ਗਹਿਣਾ ਬਣਾ ਲਿਆ ਹੈ, ਉਹ ਪ੍ਰਭੂ ਦੇ ਭਾਣੇ ਨੂੰ ਮਿੱਠਾ ਕਰਕੇ ਮੰਨਦੇ ਹਨ ॥੫੧॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- जिनका कोई गुरु नहीं, वे संसार-सागर में बह जाते हैं, उन्हें पार लगाने वाला कोई मल्लाह नहीं होता। जिन्होंने दीनता और नम्रता को अपना लिया है, वे परमात्मा के प्रत्येक भाणे (रजा) को मीठा मानकर स्वीकार करते हैं॥ ५१॥',
       en: 'Satguru Kabir Saheb proclaims: The unguided drift and drown in the ocean of samsara without a savior. Those who embrace humility and surrender accept whatever the Lord ordains with sweet gratitude. ||51||',
     },
@@ -1715,7 +1715,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Forsake ego, embracing humility and selfless service as your guide.',
     },
     samarpan: {
-      pb: 'ਪੂਰਨ ਸਤਿਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਜੀਵਨ ਦੀ ਨਾਵ ਸੌਂਪ ਦਿਓ।',
+      pb: 'ਪੂਰਨ ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਜੀਵਨ ਦੀ ਨਾਵ ਸੌਂਪ ਦਿਓ।',
       hi: 'पूर्ण सतगुरु के चरणों में अपने जीवन की नौका सौंप दें।',
       en: 'Entrust the boat of your life to the Lotus Feet of the True Master.',
     },
@@ -1773,7 +1773,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਭਗਤ (ਸੰਤ) ਦੀ ਕੁੱਤੀ ਵੀ ਚੰਗੀ ਹੈ ਅਤੇ ਰੱਬ ਤੋਂ ਬੇਮੁਖ ਦੀ ਮਾਂ ਵੀ ਬੁਰੀ ਹੈ, ਕਿਉਂਕਿ ਭਗਤ ਦੀ ਕੁੱਤੀ ਅੱਠੇ ਪਹਿਰ ਹਰੀ ਦਾ ਜੱਸ ਸੁਣਦੀ ਰਹਿੰਦੀ ਹੈ ਤੇ ਬੇਮੁਖ ਦੀ ਮਾਂ ਪਾਪ ਕਮਾਉਣ ਅਤੇ ਸੰਸਾਰਕ ਵਿਕਾਰਾਂ ਵਿੱਚ ਹੀ ਲੱਗੀ ਰਹਿੰਦੀ ਹੈ॥ ੫੨॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਭਗਤ (ਸੰਤ) ਦੀ ਕੁੱਤੀ ਵੀ ਚੰਗੀ ਹੈ ਅਤੇ ਰੱਬ ਤੋਂ ਬੇਮੁਖ ਦੀ ਮਾਂ ਵੀ ਬੁਰੀ ਹੈ, ਕਿਉਂਕਿ ਭਗਤ ਦੀ ਕੁੱਤੀ ਅੱਠੇ ਪਹਿਰ ਹਰੀ ਦਾ ਜੱਸ ਸੁਣਦੀ ਰਹਿੰਦੀ ਹੈ ਤੇ ਬੇਮੁਖ ਦੀ ਮਾਂ ਪਾਪ ਕਮਾਉਣ ਅਤੇ ਸੰਸਾਰਕ ਵਿਕਾਰਾਂ ਵਿੱਚ ਹੀ ਲੱਗੀ ਰਹਿੰਦੀ ਹੈ॥ ੫੨॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- भक्त (संत) की कुतिया भी अच्छी है और परमात्मा से विमुख संसारी की माता भी बुरी है, क्योंकि भक्त की कुतिया निरंतर प्रभु का यश सुनती है और संसारी की माता पाप कर्मों को ही खरीदने (संचित करने) जाती है॥ ५२॥',
       en: 'Satguru Kabir Saheb proclaims: Better is the dog of a saint than the mother of a godless materialist. The saint\'s dog constantly hears the praises of the Lord, while the materialist mother continually accumulates sins. ||52||',
     },
@@ -1788,7 +1788,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Constantly cherish the company of saints and God-devoted souls.',
     },
     samarpan: {
-      pb: 'ਸਤਿਗੁਰੂ ਦੇ ਸੇਵਕ ਬਣ ਕੇ ਹਰਿ-ਜਸ ਨੂੰ ਆਪਣੇ ਜੀਵਨ ਦਾ ਆਧਾਰ ਬਣਾਓ।',
+      pb: 'ਸਤਗੁਰੂ ਦੇ ਸੇਵਕ ਬਣ ਕੇ ਹਰਿ-ਜਸ ਨੂੰ ਆਪਣੇ ਜੀਵਨ ਦਾ ਆਧਾਰ ਬਣਾਓ।',
       hi: 'सतगुरु के सेवक बनकर हर-यश को अपने जीवन का आधार बनाएं।',
       en: 'Become a servant of the Master, making divine praise the core of your life.',
     },
@@ -1846,12 +1846,12 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਇਹ ਜੀਵ ਰੂਪੀ ਹਰਨ ਕਮਜ਼ੋਰ ਹੈ ਅਤੇ ਸੰਸਾਰ ਰੂਪੀ ਤਾਲ, ਵਿਸ਼ਿਆਂ ਰੂਪੀ ਪਦਾਰਥਾਂ ਦੇ ਪਾਣੀ ਨਾਲ ਹਰਿਆਵਲਾ ਲਹਿ ਲਹਿ ਕਰ ਰਿਹਾ ਹੈ। ਇਸ ਹਰਨ ਰੂਪੀ ਇੱਕਲੇ ਜੀਵ ਨੂੰ ਫੜਨ ਵਾਲੇ ਲੱਖਾਂ ਹੀ (ਸ਼ਿਕਾਰੀ) ਵਿਕਾਰ ਹਨ, ਫਿਰ ਇਹ ਵਿਚਾਰਾ ਜੀਵ ਕਾਲ ਤੋਂ ਕਿਵੇਂ ਬਚ ਸਕਦਾ ਹੈ? ॥੫੩॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਇਹ ਜੀਵ ਰੂਪੀ ਹਰਨ ਕਮਜ਼ੋਰ ਹੈ ਅਤੇ ਸੰਸਾਰ ਰੂਪੀ ਤਾਲ, ਵਿਸ਼ਿਆਂ ਰੂਪੀ ਪਦਾਰਥਾਂ ਦੇ ਪਾਣੀ ਨਾਲ ਹਰਿਆਵਲਾ ਲਹਿ ਲਹਿ ਕਰ ਰਿਹਾ ਹੈ। ਇਸ ਹਰਨ ਰੂਪੀ ਇੱਕਲੇ ਜੀਵ ਨੂੰ ਫੜਨ ਵਾਲੇ ਲੱਖਾਂ ਹੀ (ਸ਼ਿਕਾਰੀ) ਵਿਕਾਰ ਹਨ, ਫਿਰ ਇਹ ਵਿਚਾਰਾ ਜੀਵ ਕਾਲ ਤੋਂ ਕਿਵੇਂ ਬਚ ਸਕਦਾ ਹੈ? ॥੫੩॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- यह जीव-रूपी हिरण कमजोर है और विषय-विकारों के जल से संसार-रूपी तालाब हरा-भरा हो रहा है। इस अकेले जीव को शिकार बनाने वाले लाखों शिकारी (विकार) घात लगाए बैठे हैं, ऐसे में यह जीव काल से कब तक बच सकता है?॥ ५३॥',
       en: 'Satguru Kabir Saheb proclaims: The soul is a fragile deer, and the lake of Maya is lush with sensory temptations. With millions of hunters lying in wait, how can this single soul escape Death? ||53||',
     },
     chintan: {
-      pb: 'ਸੰਸਾਰੀ ਭੋਗਾਂ ਅਤੇ ਵਿਸ਼ਿਆਂ ਦੇ ਜਾਲ ਵਿੱਚ ਫਸਿਆ ਮਨ ਕਮਜ਼ੋਰ ਹੋ ਜਾਂਦਾ ਹੈ। ਬਿਨਾਂ ਸਤਿਗੁਰੂ ਦੀ ਸੁਰੱਖਿਆ ਦੇ ਇਸ ਤੋਂ ਬਚਣਾ ਅਸੰਭਵ ਹੈ।',
+      pb: 'ਸੰਸਾਰੀ ਭੋਗਾਂ ਅਤੇ ਵਿਸ਼ਿਆਂ ਦੇ ਜਾਲ ਵਿੱਚ ਫਸਿਆ ਮਨ ਕਮਜ਼ੋਰ ਹੋ ਜਾਂਦਾ ਹੈ। ਬਿਨਾਂ ਸਤਗੁਰੂ ਦੀ ਸੁਰੱਖਿਆ ਦੇ ਇਸ ਤੋਂ ਬਚਣਾ ਅਸੰਭਵ ਹੈ।',
       hi: 'सांसारिक भोगों के जाल में फंसा मन कमजोर हो जाता है। बिना सतगुरु की कृपा के इससे बचना असंभव है।',
       en: 'Ensnared in sensory indulgences, the mind grows frail. Without the Master\'s shield, escape is impossible.',
     },
@@ -1861,7 +1861,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Keep your senses restrained and wear the armor of divine remembrance.',
     },
     samarpan: {
-      pb: 'ਆਪਣੇ ਆਪ ਨੂੰ ਸਤਿਗੁਰੂ ਦੇ ਸੁਰੱਖਿਅਤ ਹੱਥਾਂ ਵਿੱਚ ਸੌਂਪ ਦਿਓ।',
+      pb: 'ਆਪਣੇ ਆਪ ਨੂੰ ਸਤਗੁਰੂ ਦੇ ਸੁਰੱਖਿਅਤ ਹੱਥਾਂ ਵਿੱਚ ਸੌਂਪ ਦਿਓ।',
       hi: 'स्वयं को सतगुरु के सुरक्षित चरणों में समर्पित कर दें।',
       en: 'Surrender yourself into the secure hands of the True Master.',
     },
@@ -1904,14 +1904,14 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       {
         word: 'ਰਮੇ ਕਬੀਰ / रमे कबीर',
         meaning: {
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪ੍ਰਭੂ ਦਾ ਨਾਮ ਜਪਦੇ ਹਨ',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪ੍ਰਭੂ ਦਾ ਨਾਮ ਜਪਦੇ ਹਨ',
           hi: 'कबीर प्रभु का नाम स्मरण करते हैं',
           en: 'Kabir chants the Name of the Lord',
         },
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਜੇ ਤੂੰ ਗੰਗਾ ਦੇ ਕਿਨਾਰੇ ਆਪਣਾ ਘਰ (ਨਿਵਾਸ) ਬਣਾ ਲਵੇਂ ਅਤੇ ਗੰਗਾ ਦਾ ਪਵਿੱਤਰ ਜਲ ਸਦਾ ਪੀਂਦਾ ਰਹੇਂ, ਤਾਂ ਵੀ ਪ੍ਰਭੂ ਦੀ ਭਗਤੀ ਤੋਂ ਬਿਨਾਂ ਮੁਕਤੀ ਨਹੀਂ ਹੋ ਸਕਦੀ। ਇਸ ਤਰ੍ਹਾਂ ਨਿਸ਼ਚਾ ਕਰਕੇ ਕਬੀਰ ਪ੍ਰਮਾਤਮਾ ਦਾ ਨਾਮ ਜਪਦਾ ਹੈ॥ ੫੪॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਜੇ ਤੂੰ ਗੰਗਾ ਦੇ ਕਿਨਾਰੇ ਆਪਣਾ ਘਰ (ਨਿਵਾਸ) ਬਣਾ ਲਵੇਂ ਅਤੇ ਗੰਗਾ ਦਾ ਪਵਿੱਤਰ ਜਲ ਸਦਾ ਪੀਂਦਾ ਰਹੇਂ, ਤਾਂ ਵੀ ਪ੍ਰਭੂ ਦੀ ਭਗਤੀ ਤੋਂ ਬਿਨਾਂ ਮੁਕਤੀ ਨਹੀਂ ਹੋ ਸਕਦੀ। ਇਸ ਤਰ੍ਹਾਂ ਨਿਸ਼ਚਾ ਕਰਕੇ ਕਬੀਰ ਪ੍ਰਮਾਤਮਾ ਦਾ ਨਾਮ ਜਪਦਾ ਹੈ॥ ੫੪॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- हे कबीर! यदि तू गंगा के तट पर घर बना ले और सदा उसका पवित्र जल ही पिए, फिर भी भगवान की भक्ति के बिना मुक्ति नहीं मिल सकती। ऐसा दृढ़ निश्चय कर कबीर प्रभु का स्मरण करता है॥ ५४॥',
       en: 'Satguru Kabir Saheb proclaims: O Kabir, even if you build your home on the banks of the Ganges and drink its pure waters forever, liberation is impossible without devotion to the Lord. Thus affirming, Kabir chants the Divine Name. ||54||',
     },
@@ -1926,7 +1926,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Transcending outer rituals, turn inward and practice divine remembrance.',
     },
     samarpan: {
-      pb: 'ਤੀਰਥਾਂ ਦੇ ਭਰਮ ਨੂੰ ਤਿਆਗ ਕੇ ਸਤਿਗੁਰੂ ਦੇ ਚਰਨਾਂ ਨੂੰ ਆਪਣਾ ਤੀਰਥ ਬਣਾਓ।',
+      pb: 'ਤੀਰਥਾਂ ਦੇ ਭਰਮ ਨੂੰ ਤਿਆਗ ਕੇ ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਨੂੰ ਆਪਣਾ ਤੀਰਥ ਬਣਾਓ।',
       hi: 'तीर्थों के भ्रम को त्यागकर सतगुरु के चरणों को ही अपना तीर्थ मानें।',
       en: 'Forsaking illusions of holy spots, make the Lotus Feet of the Master your true shrine.',
     },
@@ -1976,7 +1976,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਦੋਂ ਭਗਤੀ ਦੁਆਰਾ ਮੇਰਾ ਮਨ ਗੰਗਾ ਦੇ ਸਾਫ਼ ਪਾਣੀ ਵਾਂਗ ਬਿਲਕੁਲ ਪਵਿੱਤਰ ਹੋ ਗਿਆ, ਤਾਂ ਪ੍ਰਮਾਤਮਾ ਮੇਰੇ ਪਿੱਛੇ-ਪਿੱਛੇ ਇਹ ਕਹਿੰਦਾ ਫਿਰਦਾ ਹੈ ਕਿ \'ਕਬੀਰ! ਕਬੀਰ!\' (ਭਾਵ ਪ੍ਰਭੂ ਆਪਣੇ ਭਗਤ ਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹੈ) ॥੫੫॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਦੋਂ ਭਗਤੀ ਦੁਆਰਾ ਮੇਰਾ ਮਨ ਗੰਗਾ ਦੇ ਸਾਫ਼ ਪਾਣੀ ਵਾਂਗ ਬਿਲਕੁਲ ਪਵਿੱਤਰ ਹੋ ਗਿਆ, ਤਾਂ ਪ੍ਰਮਾਤਮਾ ਮੇਰੇ ਪਿੱਛੇ-ਪਿੱਛੇ ਇਹ ਕਹਿੰਦਾ ਫਿਰਦਾ ਹੈ ਕਿ \'ਕਬੀਰ! ਕਬੀਰ!\' (ਭਾਵ ਪ੍ਰਭੂ ਆਪਣੇ ਭਗਤ ਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹੈ) ॥੫੫॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- जब भक्ति के प्रभाव से मेरा मन गंगा के जल की भांति पूरी तरह पवित्र हो गया, तब स्वयं परमात्मा मेरे पीछे-पीछे \'कबीर! कबीर!\' पुकारते हुए प्रेमवश फिरते हैं॥ ५५॥',
       en: 'Satguru Kabir Saheb proclaims: When my mind became pure and immaculate like the waters of the Ganges through devotion, the Lord Himself follows behind me, calling out, "Kabir! Kabir!" (in loving grace). ||55||',
     },
@@ -2049,7 +2049,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਹਲਦੀ ਪੀਲੇ ਰੰਗ ਦੀ ਅਤੇ ਚੂਨਾ ਚਿੱਟੇ ਰੰਗ ਦਾ ਹੁੰਦਾ ਹੈ। ਪਰਮਾਤਮਾ ਦਾ ਪ੍ਰੇਮੀ ਭਗਤ ਤਦ ਹੀ ਬਣ ਸਕਦਾ ਹੈ ਜੇ ਉਹ ਉੱਚੀ ਨੀਵੀਂ ਜ਼ਾਤ-ਪਾਤ ਦੇ ਦੋਵੇਂ ਵਿਤਕਰੇ ਛੱਡ ਦੇਵੇ। ਜਿਸ ਤਰ੍ਹਾਂ ਹਲਦੀ ਅਤੇ ਚੂਨਾ ਮਿਲ ਕੇ ਆਪਣਾ ਪੀਲਾ ਤੇ ਚਿੱਟਾ ਰੰਗ ਤਿਆਗ ਕੇ ਲਾਲ ਰੰਗ ਹੋ ਜਾਂਦੇ ਹਨ, ਇਵੇਂ ਹੀ ਭਗਤ ਸਭ ਭੇਦ ਮਿਟਾ ਦਿੰਦਾ ਹੈ॥ ੫੬॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਹਲਦੀ ਪੀਲੇ ਰੰਗ ਦੀ ਅਤੇ ਚੂਨਾ ਚਿੱਟੇ ਰੰਗ ਦਾ ਹੁੰਦਾ ਹੈ। ਪਰਮਾਤਮਾ ਦਾ ਪ੍ਰੇਮੀ ਭਗਤ ਤਦ ਹੀ ਬਣ ਸਕਦਾ ਹੈ ਜੇ ਉਹ ਉੱਚੀ ਨੀਵੀਂ ਜ਼ਾਤ-ਪਾਤ ਦੇ ਦੋਵੇਂ ਵਿਤਕਰੇ ਛੱਡ ਦੇਵੇ। ਜਿਸ ਤਰ੍ਹਾਂ ਹਲਦੀ ਅਤੇ ਚੂਨਾ ਮਿਲ ਕੇ ਆਪਣਾ ਪੀਲਾ ਤੇ ਚਿੱਟਾ ਰੰਗ ਤਿਆਗ ਕੇ ਲਾਲ ਰੰਗ ਹੋ ਜਾਂਦੇ ਹਨ, ਇਵੇਂ ਹੀ ਭਗਤ ਸਭ ਭੇਦ ਮਿਟਾ ਦਿੰਦਾ ਹੈ॥ ੫੬॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- हल्दी पीले रंग की और चूना सफेद रंग का होता है। परमेश्वर का प्रेमी तभी मिलता है जब वह ऊंच-नीच और जाति-पाति के दोनों भेद त्याग दे। जिस प्रकार हल्दी और चूना मिलने पर अपना पीला व सफेद रंग छोड़कर एक नया लाल रंग बना लेते हैं, वैसे ही सच्चा भक्त सभी भेदभाव मिटा देता है॥ ५६॥',
       en: 'Satguru Kabir Saheb proclaims: Turmeric is yellow and lime is white. The devotee meets the Beloved Lord only by discarding all distinctions of high and low caste. Just as turmeric and lime blend together, losing their separate yellow and white colors to form a brilliant red, true devotees dissolve all divisions. ||56||',
     },
@@ -2122,7 +2122,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਜਿਵੇਂ ਹਲਦੀ ਆਪਣਾ ਪੀਲਾ ਰੰਗ ਅਤੇ ਚੂਨਾ ਆਪਣਾ ਚਿੱਟਾ ਰੰਗ ਛੱਡ ਦਿੰਦੇ ਹਨ ਅਤੇ ਉਨ੍ਹਾਂ ਦਾ ਵੱਖਰਾ ਚਿੰਨ੍ਹ ਨਹੀਂ ਰਹਿੰਦਾ, ਮੈਂ ਅਜਿਹੀ ਪ੍ਰੀਤ ਤੋਂ ਕੁਰਬਾਨ ਜਾਂਦਾ ਹਾਂ ਜਿਸ ਨਾਲ ਉੱਚੀ-ਨੀਵੀਂ ਜਾਤ, ਵਰਨ ਅਤੇ ਕੁਲ ਦਾ ਹੰਕਾਰ ਸਦਾ ਲਈ ਮਿਟ ਜਾਂਦਾ ਹੈ॥ ੫੭॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਜਿਵੇਂ ਹਲਦੀ ਆਪਣਾ ਪੀਲਾ ਰੰਗ ਅਤੇ ਚੂਨਾ ਆਪਣਾ ਚਿੱਟਾ ਰੰਗ ਛੱਡ ਦਿੰਦੇ ਹਨ ਅਤੇ ਉਨ੍ਹਾਂ ਦਾ ਵੱਖਰਾ ਚਿੰਨ੍ਹ ਨਹੀਂ ਰਹਿੰਦਾ, ਮੈਂ ਅਜਿਹੀ ਪ੍ਰੀਤ ਤੋਂ ਕੁਰਬਾਨ ਜਾਂਦਾ ਹਾਂ ਜਿਸ ਨਾਲ ਉੱਚੀ-ਨੀਵੀਂ ਜਾਤ, ਵਰਨ ਅਤੇ ਕੁਲ ਦਾ ਹੰਕਾਰ ਸਦਾ ਲਈ ਮਿਟ ਜਾਂਦਾ ਹੈ॥ ੫੭॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- हे कबीर! जैसे हल्दी अपना पीलापन और चूना अपनी सफेदी त्याग देता है और उनका पृथक चिह्न शेष नहीं रहता, मैं ऐसी दिव्य प्रीति से बलिहारी जाता हूँ जिससे जाति, वर्ण और कुल का सारा अभिमान सदा के लिए समाप्त हो जाता है॥ ५७॥',
       en: 'Satguru Kabir Saheb proclaims: O Kabir, just as turmeric discards its yellow and lime discards its white, leaving no separate trace, I am a sacrifice to that divine love which utterly eradicates all pride of caste, color, and lineage. ||57||',
     },
@@ -2195,7 +2195,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੁਕਤੀ ਦਾ ਦੁਆਰਾ ਬਹੁਤ ਭੀੜਾ ਹੈ, ਰਾਈ ਦੇ ਦਾਣੇ ਦੇ ਦਸਵੇਂ ਹਿੱਸੇ ਜਿੰਨਾ ਬਾਰੀਕ ਹੈ, ਪਰ ਮਨ ਹੰਕਾਰ ਕਰਕੇ ਮਸਤ ਹਾਥੀ ਵਾਂਗ ਵਿਸ਼ਾਲ ਹੋ ਰਿਹਾ ਹੈ। ਫਿਰ ਇਹ ਹਾਥੀ ਵਰਗਾ ਮਨ ਐਸੇ ਭੀੜੇ ਰਸਤੇ ਵਿੱਚੋਂ ਕਿਵੇਂ ਨਿਕਲ ਸਕਦਾ ਹੈ? ॥੫੮॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੁਕਤੀ ਦਾ ਦੁਆਰਾ ਬਹੁਤ ਭੀੜਾ ਹੈ, ਰਾਈ ਦੇ ਦਾਣੇ ਦੇ ਦਸਵੇਂ ਹਿੱਸੇ ਜਿੰਨਾ ਬਾਰੀਕ ਹੈ, ਪਰ ਮਨ ਹੰਕਾਰ ਕਰਕੇ ਮਸਤ ਹਾਥੀ ਵਾਂਗ ਵਿਸ਼ਾਲ ਹੋ ਰਿਹਾ ਹੈ। ਫਿਰ ਇਹ ਹਾਥੀ ਵਰਗਾ ਮਨ ਐਸੇ ਭੀੜੇ ਰਸਤੇ ਵਿੱਚੋਂ ਕਿਵੇਂ ਨਿਕਲ ਸਕਦਾ ਹੈ? ॥੫੮॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- मुक्ति का द्वार अत्यंत संकरा है, राई के दाने के दसवें हिस्से जितना बारीक है, किंतु यह मन अहंकार के कारण मस्त हाथी के समान विशाल हो रहा है। भला यह हाथी-सा मन इतने तंग मार्ग से कैसे निकल सकता है?॥ ५८॥',
       en: 'Satguru Kabir Saheb proclaims: The gateway of liberation is extremely narrow, like one-tenth of a mustard seed, but the mind is swollen with ego like an intoxicated elephant. How can it ever pass through such a narrow opening? ||58||',
     },
@@ -2205,12 +2205,12 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'A mind bloated with ego cannot pass through the gate of liberation. Until ego melts into humility, salvation remains out of reach.',
     },
     acharana: {
-      pb: 'ਸਤਿਗੁਰੂ ਦੀ ਕਿਰਪਾ ਨਾਲ ਆਪਣੇ ਅੰਦਰੋਂ ਹੰਕਾਰ ਦਾ ਮਹਾਵਤ ਬਣ ਕੇ ਮਨ ਨੂੰ ਕਾਬੂ ਕਰੋ।',
+      pb: 'ਸਤਗੁਰੂ ਦੀ ਕਿਰਪਾ ਨਾਲ ਆਪਣੇ ਅੰਦਰੋਂ ਹੰਕਾਰ ਦਾ ਮਹਾਵਤ ਬਣ ਕੇ ਮਨ ਨੂੰ ਕਾਬੂ ਕਰੋ।',
       hi: 'सतगुरु की कृपा से अहंकार का त्याग कर मन रूपी हाथी को वश में करें।',
       en: 'Through the Master\'s grace, tame the elephant of the mind by discarding ego.',
     },
     samarpan: {
-      pb: 'ਆਪਣੇ ਆਪ ਨੂੰ ਨਿਮ੍ਰ ਬਣਾ ਕੇ ਸਤਿਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਣ ਕਰੋ।',
+      pb: 'ਆਪਣੇ ਆਪ ਨੂੰ ਨਿਮ੍ਰ ਬਣਾ ਕੇ ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਣ ਕਰੋ।',
       hi: 'स्वयं को पूर्णतः विनम्र बनाकर सतगुरु के चरणों में अर्पित हो जाएं।',
       en: 'Melt into absolute humility at the Lotus Feet of the True Master.',
     },
@@ -2225,7 +2225,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
     category: 'salok',
     ang: 1365,
     title: {
-      pb: 'ਸਲੋਕ ੫੯: ਐਸਾ ਸਤਿਗੁਰੁ ਜੇ ਮਿਲੈ (ਸਤਿਗੁਰੂ ਕਿਰਪਾ ਤੇ ਮੁਕਤੀ)',
+      pb: 'ਸਲੋਕ ੫੯: ਐਸਾ ਸਤਿਗੁਰੁ ਜੇ ਮਿਲੈ (ਸਤਗੁਰੂ ਕਿਰਪਾ ਤੇ ਮੁਕਤੀ)',
       hi: 'सलोक ५९: ऐसा सतगुरु जे मिलै (सतगुरु कृपा व मुक्ति)',
       en: 'Salok 59: When the True Master Bestows Grace, the Gate Opens Wide',
     },
@@ -2276,22 +2276,22 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੇ ਕੋਈ ਅਜਿਹਾ ਪੂਰਨ ਸਤਿਗੁਰੂ ਮਿਲ ਜਾਏ ਜੋ ਪ੍ਰਸੰਨ ਹੋ ਕੇ ਆਪਣੀ ਬਖਸ਼ਿਸ਼ ਕਰ ਦੇਵੇ, ਤਾਂ (ਸੋਝੀ ਹੋਣ ਨਾਲ) ਮੁਕਤੀ ਦਾ ਭੀੜਾ ਦੁਆਰਾ ਵੀ ਖੁੱਲ੍ਹਾ ਹੋ ਜਾਂਦਾ ਹੈ ਅਤੇ ਜੀਵ ਸਹਜੇ ਹੀ ਉਸ ਵਿੱਚੋਂ ਆਉਣਾ-ਜਾਣਾ (ਮੁਕਤੀ ਪ੍ਰਾਪਤ ਕਰਨਾ) ਕਰ ਲੈਂਦਾ ਹੈ॥ ੫੯॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੇ ਕੋਈ ਅਜਿਹਾ ਪੂਰਨ ਸਤਗੁਰੂ ਮਿਲ ਜਾਏ ਜੋ ਪ੍ਰਸੰਨ ਹੋ ਕੇ ਆਪਣੀ ਬਖਸ਼ਿਸ਼ ਕਰ ਦੇਵੇ, ਤਾਂ (ਸੋਝੀ ਹੋਣ ਨਾਲ) ਮੁਕਤੀ ਦਾ ਭੀੜਾ ਦੁਆਰਾ ਵੀ ਖੁੱਲ੍ਹਾ ਹੋ ਜਾਂਦਾ ਹੈ ਅਤੇ ਜੀਵ ਸਹਜੇ ਹੀ ਉਸ ਵਿੱਚੋਂ ਆਉਣਾ-ਜਾਣਾ (ਮੁਕਤੀ ਪ੍ਰਾਪਤ ਕਰਨਾ) ਕਰ ਲੈਂਦਾ ਹੈ॥ ੫੯॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- यदि कोई ऐसा पूर्ण सतगुरु मिल जाए जो प्रसन्न होकर अपनी कृपा की बख्शिश कर दे, तो मुक्ति का संकरा द्वार भी खुला हो जाता है और जीव सहज ही उसमें से आ-जा (मोक्ष प्राप्त कर) सकता है॥ ५९॥',
       en: 'Satguru Kabir Saheb proclaims: If one meets such a True Master who is graciously pleased to bestow His blessing, the narrow gate of liberation opens wide, and the soul effortlessly passes through in divine poise. ||59||',
     },
     chintan: {
-      pb: 'ਪੂਰਨ ਸਤਿਗੁਰੂ ਦੀ ਕਿਰਪਾ ਨਾਲ ਮਨ ਦਾ ਹੰਕਾਰ ਮਿਟ ਜਾਂਦਾ ਹੈ ਅਤੇ ਮੁਕਤੀ ਦਾ ਮਾਰਗ ਬਹੁਤ ਸੌਖਾ ਹੋ ਜਾਂਦਾ ਹੈ।',
+      pb: 'ਪੂਰਨ ਸਤਗੁਰੂ ਦੀ ਕਿਰਪਾ ਨਾਲ ਮਨ ਦਾ ਹੰਕਾਰ ਮਿਟ ਜਾਂਦਾ ਹੈ ਅਤੇ ਮੁਕਤੀ ਦਾ ਮਾਰਗ ਬਹੁਤ ਸੌਖਾ ਹੋ ਜਾਂਦਾ ਹੈ।',
       hi: 'पूर्ण सतगुरु की कृपा से मन का अहंकार मिट जाता है और मोक्ष का मार्ग अत्यंत सहज हो जाता है।',
       en: 'Through the grace of the True Master, ego dissolves and the path of liberation becomes effortlessly accessible.',
     },
     acharana: {
-      pb: 'ਪੂਰਨ ਸਤਿਗੁਰੂ ਦੀ ਸ਼ਰਨ ਗ੍ਰਹਿਣ ਕਰਕੇ ਅਡੋਲਤਾ ਅਤੇ ਨਿਮ੍ਰਤਾ ਦਾ ਜੀਵਨ ਜੀਓ।',
+      pb: 'ਪੂਰਨ ਸਤਗੁਰੂ ਦੀ ਸ਼ਰਨ ਗ੍ਰਹਿਣ ਕਰਕੇ ਅਡੋਲਤਾ ਅਤੇ ਨਿਮ੍ਰਤਾ ਦਾ ਜੀਵਨ ਜੀਓ।',
       hi: 'पूर्ण सतगुरु की शरण ग्रहण कर सहजता और विनम्रता का जीवन जिएं।',
       en: 'Embracing the Master\'s refuge, lead a life of poise and humility.',
     },
     samarpan: {
-      pb: 'ਸਤਿਗੁਰੂ ਦੀ ਕਿਰਪਾ ਨੂੰ ਹੀ ਆਪਣੀ ਮੁਕਤੀ ਦਾ ਆਧਾਰ ਸਮਝੋ।',
+      pb: 'ਸਤਗੁਰੂ ਦੀ ਕਿਰਪਾ ਨੂੰ ਹੀ ਆਪਣੀ ਮੁਕਤੀ ਦਾ ਆਧਾਰ ਸਮਝੋ।',
       hi: 'सतगुरु की कृपा को ही अपनी मुक्ति का एकमात्र आधार मानें।',
       en: 'Regard the Master\'s grace as the sole anchor of your liberation.',
     },
@@ -2341,7 +2341,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਨਾ ਮੇਰੀ ਕੋਈ ਕੁੱਲੀ ਹੈ, ਨਾ ਛੱਪਰ ਹੈ, ਨਾ ਮੇਰਾ ਕੋਈ ਘਰ ਹੈ ਅਤੇ ਨਾ ਹੀ ਕੋਈ ਰਹਿਣ ਨੂੰ ਪਿੰਡ ਹੈ। ਮੈਂ ਤਾਂ ਆਪਣੇ ਆਪ ਨੂੰ ਇੰਨਾ ਮਿਟਾ ਚੁੱਕਾ ਹਾਂ ਕਿ ਜੇ ਕਿਤੇ ਪ੍ਰਮਾਤਮਾ ਪੁੱਛ ਲਵੇ ਕਿ \'ਤੂੰ ਕੌਣ ਹੈਂ?\' ਤਾਂ ਮੇਰੀ ਕੋਈ ਜ਼ਾਤ ਅਤੇ ਨਾਮ ਵੀ ਨਹੀਂ ਬਚਿਆ ਕਿ ਮੈਂ ਕੀ ਦੱਸਾਂ? ॥੬੦॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਨਾ ਮੇਰੀ ਕੋਈ ਕੁੱਲੀ ਹੈ, ਨਾ ਛੱਪਰ ਹੈ, ਨਾ ਮੇਰਾ ਕੋਈ ਘਰ ਹੈ ਅਤੇ ਨਾ ਹੀ ਕੋਈ ਰਹਿਣ ਨੂੰ ਪਿੰਡ ਹੈ। ਮੈਂ ਤਾਂ ਆਪਣੇ ਆਪ ਨੂੰ ਇੰਨਾ ਮਿਟਾ ਚੁੱਕਾ ਹਾਂ ਕਿ ਜੇ ਕਿਤੇ ਪ੍ਰਮਾਤਮਾ ਪੁੱਛ ਲਵੇ ਕਿ \'ਤੂੰ ਕੌਣ ਹੈਂ?\' ਤਾਂ ਮੇਰੀ ਕੋਈ ਜ਼ਾਤ ਅਤੇ ਨਾਮ ਵੀ ਨਹੀਂ ਬਚਿਆ ਕਿ ਮੈਂ ਕੀ ਦੱਸਾਂ? ॥੬੦॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- न मेरी कोई कुटिया है, न छप्पर है, न मेरा कोई घर है और न ही रहने का कोई गांव है। मैं इस हद तक मिट चुका हूँ कि यदि कहीं भगवान पूछ लें कि \'तू कौन है?\' तो मेरे पास बताने के लिए अपनी कोई जाति और नाम भी शेष नहीं है॥ ६०॥',
       en: 'Satguru Kabir Saheb proclaims: I have no hut, no thatched roof, no home, and no village. I have so completely annihilated my ego that if the Lord asks, "Who are you?", I have neither caste nor name left to declare. ||60||',
     },
@@ -2406,7 +2406,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੈਨੂੰ ਤਾਂ (ਆਪਾ ਮਿਟਾ ਕੇ) ਮਰਨ ਦਾ ਚਾਅ ਹੈ, ਜੇ ਮਰਾਂ (ਅਹੰਕਾਰ ਤੋਂ ਮਰਾਂ) ਤਾਂ ਪ੍ਰਭੂ ਦੇ ਦੁਆਰ ਉੱਤੇ ਮਰਾਂ; ਕਿਤੇ ਪ੍ਰਭੂ ਇਹ ਨਾ ਪੁੱਛ ਲਵੇ ਕਿ \'ਇਹ ਕੌਣ ਹੈ ਜਿਹੜਾ ਸਾਡੇ ਬੂਹੇ ਉੱਤੇ (ਨਿਮ੍ਰ ਹੋ ਕੇ) ਪਿਆ ਹੈ?\' (ਭਾਵ ਪ੍ਰਭੂ ਆਪਣੇ ਦੁਆਰ ’ਤੇ ਡਿੱਗੇ ਪ੍ਰੇਮੀ ਨੂੰ ਅਪਣਾ ਲਵੇ)॥ ੬੧॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੈਨੂੰ ਤਾਂ (ਆਪਾ ਮਿਟਾ ਕੇ) ਮਰਨ ਦਾ ਚਾਅ ਹੈ, ਜੇ ਮਰਾਂ (ਅਹੰਕਾਰ ਤੋਂ ਮਰਾਂ) ਤਾਂ ਪ੍ਰਭੂ ਦੇ ਦੁਆਰ ਉੱਤੇ ਮਰਾਂ; ਕਿਤੇ ਪ੍ਰਭੂ ਇਹ ਨਾ ਪੁੱਛ ਲਵੇ ਕਿ \'ਇਹ ਕੌਣ ਹੈ ਜਿਹੜਾ ਸਾਡੇ ਬੂਹੇ ਉੱਤੇ (ਨਿਮ੍ਰ ਹੋ ਕੇ) ਪਿਆ ਹੈ?\' (ਭਾਵ ਪ੍ਰਭੂ ਆਪਣੇ ਦੁਆਰ ’ਤੇ ਡਿੱਗੇ ਪ੍ਰੇਮੀ ਨੂੰ ਅਪਣਾ ਲਵੇ)॥ ੬੧॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- मुझे तो (अहम मिटाकर) मिटने का ही चाव है, यदि मरूं तो परमात्मा के द्वार पर ही मरूं; कहीं ऐसा न हो कि भगवान पूछ बैठें कि \'यह कौन है जो हमारे द्वार पर (दीन भाव से) पड़ा है?\' (अर्थात प्रभु अपने द्वार पर गिरे हुए प्रेमी को गले लगा लें)॥ ६१॥',
       en: 'Satguru Kabir Saheb proclaims: I have an ardent longing to die (to my ego); if I die, I wish to die at the Lord\'s doorstep. Lest the Lord should ask, "Who is this lying prostrate at our door?" (and embrace me in His boundless grace). ||61||',
     },
@@ -2416,7 +2416,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'The supreme triumph of life is to slay the ego and lie prostrate in utter humility at the Lord\'s doorstep.',
     },
     acharana: {
-      pb: 'ਆਪਣੇ ਆਪ ਨੂੰ ਹੰਕਾਰ ਤੋਂ ਮਾਰ ਕੇ ਸਤਿਗੁਰੂ ਦੇ ਦਰ \'ਤੇ ਸੇਵਕ ਬਣ ਕੇ ਰਹੋ।',
+      pb: 'ਆਪਣੇ ਆਪ ਨੂੰ ਹੰਕਾਰ ਤੋਂ ਮਾਰ ਕੇ ਸਤਗੁਰੂ ਦੇ ਦਰ \'ਤੇ ਸੇਵਕ ਬਣ ਕੇ ਰਹੋ।',
       hi: 'अहंकार का त्याग कर सतगुरु के दरबार में समर्पित सेवक बनकर रहें।',
       en: 'Dying to ego, live as a devoted servant at the Master\'s threshold.',
     },
@@ -2471,7 +2471,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਨਾ ਮੈਂ ਪਹਿਲਾਂ ਕੁਝ ਕੀਤਾ ਹੈ, ਨਾ ਅੱਗੇ ਕੁਝ ਕਰ ਸਕਾਂਗਾ ਅਤੇ ਨਾ ਹੀ ਮੇਰਾ ਇਹ ਸਰੀਰ ਕੁਝ ਕਰਨ ਦੇ ਸਮਰੱਥ ਹੈ। ਮੈਂ ਕੀ ਜਾਣਾਂ, ਜੋ ਕੁਝ ਵੀ ਹੋਇਆ ਹੈ ਪ੍ਰਭੂ ਨੇ ਹੀ ਕੀਤਾ ਹੈ, ਜਿਸਦੀ ਬਖਸ਼ਿਸ਼ ਨਾਲ ਕਬੀਰ (ਸੰਸਾਰ ਵਿੱਚ ਪ੍ਰਭੂ ਦੀ ਮਹਿਮਾ ਕਰਕੇ) ਪ੍ਰਸਿੱਧ ਹੋ ਗਿਆ ਹੈ॥ ੬੨॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਨਾ ਮੈਂ ਪਹਿਲਾਂ ਕੁਝ ਕੀਤਾ ਹੈ, ਨਾ ਅੱਗੇ ਕੁਝ ਕਰ ਸਕਾਂਗਾ ਅਤੇ ਨਾ ਹੀ ਮੇਰਾ ਇਹ ਸਰੀਰ ਕੁਝ ਕਰਨ ਦੇ ਸਮਰੱਥ ਹੈ। ਮੈਂ ਕੀ ਜਾਣਾਂ, ਜੋ ਕੁਝ ਵੀ ਹੋਇਆ ਹੈ ਪ੍ਰਭੂ ਨੇ ਹੀ ਕੀਤਾ ਹੈ, ਜਿਸਦੀ ਬਖਸ਼ਿਸ਼ ਨਾਲ ਕਬੀਰ (ਸੰਸਾਰ ਵਿੱਚ ਪ੍ਰਭੂ ਦੀ ਮਹਿਮਾ ਕਰਕੇ) ਪ੍ਰਸਿੱਧ ਹੋ ਗਿਆ ਹੈ॥ ੬੨॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- न मैंने पहले कुछ किया है, न आगे कुछ कर सकूंगा और न ही मेरा यह शरीर कुछ कर सकता है। मैं क्या जानूं, जो कुछ भी हुआ है परमात्मा ने ही किया है, जिसकी कृपा से कबीर जग में प्रख्यात हो गया है॥ ६२॥',
       en: 'Satguru Kabir Saheb proclaims: I have done nothing in the past, nor can I do anything in the future, nor can this body achieve anything of itself. What do I know? Everything is done by the Lord, through whose grace Kabir is renowned. ||62||',
     },
@@ -2544,7 +2544,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੋ ਮਨੁੱਖ ਸੁਪਨੇ ਵਿੱਚ ਵੀ ਅਭੜਵਾਹੇ ਆਪਣੇ ਮੂੰਹੋਂ ਪ੍ਰਭੂ ਦਾ ਰਾਮ ਨਾਮ ਉਚਾਰਦਾ ਹੈ, ਮੈਂ ਚਾਹੁੰਦਾ ਹਾਂ ਕਿ ਉਸਦੇ ਪੈਰ ਦੀ ਜੁੱਤੀ ਮੇਰੇ ਸਰੀਰ ਦੀ ਖੱਲ (ਚੰਮ) ਦੀ ਬਣੀ ਹੋਵੇ॥ ੬੩॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੋ ਮਨੁੱਖ ਸੁਪਨੇ ਵਿੱਚ ਵੀ ਅਭੜਵਾਹੇ ਆਪਣੇ ਮੂੰਹੋਂ ਪ੍ਰਭੂ ਦਾ ਰਾਮ ਨਾਮ ਉਚਾਰਦਾ ਹੈ, ਮੈਂ ਚਾਹੁੰਦਾ ਹਾਂ ਕਿ ਉਸਦੇ ਪੈਰ ਦੀ ਜੁੱਤੀ ਮੇਰੇ ਸਰੀਰ ਦੀ ਖੱਲ (ਚੰਮ) ਦੀ ਬਣੀ ਹੋਵੇ॥ ੬੩॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- जो मनुष्य स्वप्न में भी अचेत अवस्था में अपने मुख से भगवान का नाम जपता है, मेरी अभिलाषा है कि उसके पैरों की जूती मेरे शरीर के चर्म की बनी हो॥ ६३॥',
       en: 'Satguru Kabir Saheb proclaims: One who chants the Name of the Lord even subconsciously in a dream—may the shoes on their feet be fashioned from the skin of my body. ||63||',
     },
@@ -2617,7 +2617,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਅਸੀਂ ਮਿੱਟੀ ਦੇ ਪੁਤਲੇ ਹਾਂ ਅਤੇ ਨਾਂ \'ਮਨੁੱਖ\' ਰੱਖਿਆ ਹੋਇਆ ਹੈ। ਅਸੀਂ ਇਸ ਸੰਸਾਰ ਵਿੱਚ ਚਾਰ ਦਿਨ ਦੇ ਪ੍ਰਾਹੁਣੇ ਹਾਂ, ਫਿਰ ਵੀ ਵੱਡੇ-ਵੱਡੇ ਥਾਂ ਘੇਰੀ ਬੈਠੇ ਹਾਂ (ਹੰਕਾਰ ਤੇ ਮੋਹ ਵਿੱਚ ਮਾਲਕੀ ਜਤਾਉਂਦੇ ਹਾਂ)॥ ੬੪॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਅਸੀਂ ਮਿੱਟੀ ਦੇ ਪੁਤਲੇ ਹਾਂ ਅਤੇ ਨਾਂ \'ਮਨੁੱਖ\' ਰੱਖਿਆ ਹੋਇਆ ਹੈ। ਅਸੀਂ ਇਸ ਸੰਸਾਰ ਵਿੱਚ ਚਾਰ ਦਿਨ ਦੇ ਪ੍ਰਾਹੁਣੇ ਹਾਂ, ਫਿਰ ਵੀ ਵੱਡੇ-ਵੱਡੇ ਥਾਂ ਘੇਰੀ ਬੈਠੇ ਹਾਂ (ਹੰਕਾਰ ਤੇ ਮੋਹ ਵਿੱਚ ਮਾਲਕੀ ਜਤਾਉਂਦੇ ਹਾਂ)॥ ੬੪॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- हम मिट्टी के पुतले हैं और नाम \'मनुष्य\' रख लिया है। इस संसार में हम केवल चार दिन के मेहमान हैं, फिर भी बड़े-बड़े स्थान (अधिकार व संपत्ति) घेरे पड़े हैं॥ ६४॥',
       en: 'Satguru Kabir Saheb proclaims: We are mere puppets of clay, bearing the name of human beings. We are temporary guests here for just a few days, yet we arrogantly hoard vast possessions and territory. ||64||',
     },
@@ -2690,7 +2690,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੈਂ ਆਪਣੇ ਆਪ ਨੂੰ ਮਹਿੰਦੀ ਵਾਂਗ ਪੀਹ ਪੀਹ ਕੇ (ਸਾਧਨਾ ਅਤੇ ਤਪੱਸਿਆ ਵਿੱਚ) ਘਾਲਣਾ ਘਾਲੀ ਹੈ, ਪਰ ਫਿਰ ਵੀ ਹੇ ਪ੍ਰਭੂ! ਤੂੰ ਮੇਰੀ ਸਾਰ ਨਹੀਂ ਲਈ ਅਤੇ ਨਾ ਹੀ ਮੇਰੀ ਪੀਸੀ ਹੋਈ ਮਹਿੰਦੀ ਨੂੰ ਕਦੀ ਆਪਣੇ ਚਰਨਾਂ ਨਾਲ ਲਾਇਆ॥ ੬੫॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੈਂ ਆਪਣੇ ਆਪ ਨੂੰ ਮਹਿੰਦੀ ਵਾਂਗ ਪੀਹ ਪੀਹ ਕੇ (ਸਾਧਨਾ ਅਤੇ ਤਪੱਸਿਆ ਵਿੱਚ) ਘਾਲਣਾ ਘਾਲੀ ਹੈ, ਪਰ ਫਿਰ ਵੀ ਹੇ ਪ੍ਰਭੂ! ਤੂੰ ਮੇਰੀ ਸਾਰ ਨਹੀਂ ਲਈ ਅਤੇ ਨਾ ਹੀ ਮੇਰੀ ਪੀਸੀ ਹੋਈ ਮਹਿੰਦੀ ਨੂੰ ਕਦੀ ਆਪਣੇ ਚਰਨਾਂ ਨਾਲ ਲਾਇਆ॥ ੬੫॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- मैंने अपने आपको मेहंदी की भांति पीस-पीस कर (साधना व तपस्या में) खपा दिया है, किंतु फिर भी हे प्रभु! तूने मेरी सुध नहीं ली और न ही मेरी पिसी हुई मेहंदी को कभी अपने चरणों में लगाया (मुझे अपने चरणों की शरण नहीं बख्शी)॥ ६५॥',
       en: 'Satguru Kabir Saheb proclaims: I have ground myself down like henna leaves through rigorous devotion, yet O Lord, Thou hast not inquired after me, nor applied this crushed henna to Thy Lotus Feet. ||65||',
     },
@@ -2755,7 +2755,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਸ ਪ੍ਰਭੂ ਦੇ ਦੁਆਰੇ ਉੱਤੇ ਆਉਣ-ਜਾਣ ਵਾਲੇ ਕਿਸੇ ਵੀ ਪ੍ਰੇਮੀ ਨੂੰ ਕੋਈ ਰੋਕ-ਟੋਕ ਨਹੀਂ ਕਰਦਾ, ਸਗੋਂ ਸਭ ਦਾ ਖੁੱਲ੍ਹਾ ਸੁਆਗਤ ਹੁੰਦਾ ਹੈ,ੇ ਅਜਿਹੇ ਦਾਤਾਰ ਦੇ ਦਰ ਨੂੰ ਕੋਈ ਕਿਵੇਂ ਛੱਡ ਸਕਦਾ ਹੈ? ਅਰਥਾਤ ਕਦੀ ਨਹੀਂ ਛੱਡਣਾ ਚਾਹੀਦਾ॥ ੬੬॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਸ ਪ੍ਰਭੂ ਦੇ ਦੁਆਰੇ ਉੱਤੇ ਆਉਣ-ਜਾਣ ਵਾਲੇ ਕਿਸੇ ਵੀ ਪ੍ਰੇਮੀ ਨੂੰ ਕੋਈ ਰੋਕ-ਟੋਕ ਨਹੀਂ ਕਰਦਾ, ਸਗੋਂ ਸਭ ਦਾ ਖੁੱਲ੍ਹਾ ਸੁਆਗਤ ਹੁੰਦਾ ਹੈ,ੇ ਅਜਿਹੇ ਦਾਤਾਰ ਦੇ ਦਰ ਨੂੰ ਕੋਈ ਕਿਵੇਂ ਛੱਡ ਸਕਦਾ ਹੈ? ਅਰਥਾਤ ਕਦੀ ਨਹੀਂ ਛੱਡਣਾ ਚਾਹੀਦਾ॥ ੬੬॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- जिस परमात्मा के द्वार पर आने-जाने वाले किसी भी प्रेमी को कोई रोक-टोक नहीं करता, बल्कि सबका स्वागत होता है, ऐसे महान दाता के द्वार को कोई कैसे छोड़ सकता है? अर्थात उसे कभी नहीं छोड़ना चाहिए॥ ६६॥',
       en: 'Satguru Kabir Saheb proclaims: At whose heavenly doorway none are ever barred or turned away, how could anyone ever forsake such a gracious portal? Indeed, it should never be left. ||66||',
     },
@@ -2828,7 +2828,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੈਂ ਸੰਸਾਰ ਸਮੁੰਦਰ ਵਿੱਚ ਡੁੱਬ ਰਿਹਾ ਸੀ, ਪਰ ਸ਼ੁਭ ਗੁਣਾਂ ਅਤੇ ਪ੍ਰਭੂ-ਭਗਤੀ ਦੀ ਲਹਿਰ ਦੇ ਝਲਕਾਰੇ ਨਾਲ ਬਚ ਗਿਆ। ਜਦ ਮੈਂ ਵੇਖਿਆ ਕਿ ਇਹ ਸਰੀਰ-ਰूपी ਬੇੜਾ ਗਲਿਆ-ਸੜਿਆ (ਨਾਸ਼ਵਾਨ) ਹੈ, ਤਾਂ ਮੈਂ ਇਸ ਵਿੱਚੋਂ ਝੱਟਪਟ (ਮੋਹ ਛੱਡ ਕੇ) ਉਤਰ ਪਿਆ॥ ੬੭॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੈਂ ਸੰਸਾਰ ਸਮੁੰਦਰ ਵਿੱਚ ਡੁੱਬ ਰਿਹਾ ਸੀ, ਪਰ ਸ਼ੁਭ ਗੁਣਾਂ ਅਤੇ ਪ੍ਰਭੂ-ਭਗਤੀ ਦੀ ਲਹਿਰ ਦੇ ਝਲਕਾਰੇ ਨਾਲ ਬਚ ਗਿਆ। ਜਦ ਮੈਂ ਵੇਖਿਆ ਕਿ ਇਹ ਸਰੀਰ-ਰूपी ਬੇੜਾ ਗਲਿਆ-ਸੜਿਆ (ਨਾਸ਼ਵਾਨ) ਹੈ, ਤਾਂ ਮੈਂ ਇਸ ਵਿੱਚੋਂ ਝੱਟਪਟ (ਮੋਹ ਛੱਡ ਕੇ) ਉਤਰ ਪਿਆ॥ ੬੭॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- मैं संसार-सागर में डूब रहा था, किंतु शुभ गुणों व प्रभु-भक्ति की लहर के झटके से बच गया। जब मैंने देखा कि यह शरीर-रूपी नौका जीर्ण-शीर्ण (नश्वर) है, तो मैं उससे तुरंत (मोह त्यागकर) उतर पड़ा॥ ६७॥',
       en: 'Satguru Kabir Saheb proclaims: I was drowning in the ocean of samsara, but was swiftly rescued by a wave of divine virtues. When I realized that this body-boat was dilapidated and decaying, I instantly stepped out of it (renouncing bodily attachment). ||67||',
     },
@@ -2893,7 +2893,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪਾਪੀ ਪੁਰਸ਼ ਨੂੰ ਪ੍ਰਭੂ ਦੀ ਭਗਤੀ ਚੰਗੀ ਨਹੀਂ ਲੱਗਦੀ ਅਤੇ ਨਾ ਹੀ ਹਰੀ ਦੀ ਪੂਜਾ ਉਸ ਨੂੰ ਸੁਖਾਂਦੀ ਹੈ। ਜਿਵੇਂ ਮੱਖੀ ਸੁਗੰਧ ਵਾਲੇ ਚੰਦਨ ਨੂੰ ਤਿਆਗ ਦਿੰਦੀ ਹੈ ਅਤੇ ਜਿੱਥੇ ਗੰਦਗੀ (ਦੁਰਗੰਧ) ਹੋਵੇ, ਉੱਥੇ ਹੀ ਜਾਂਦੀ ਹੈ॥ ੬੮॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪਾਪੀ ਪੁਰਸ਼ ਨੂੰ ਪ੍ਰਭੂ ਦੀ ਭਗਤੀ ਚੰਗੀ ਨਹੀਂ ਲੱਗਦੀ ਅਤੇ ਨਾ ਹੀ ਹਰੀ ਦੀ ਪੂਜਾ ਉਸ ਨੂੰ ਸੁਖਾਂਦੀ ਹੈ। ਜਿਵੇਂ ਮੱਖੀ ਸੁਗੰਧ ਵਾਲੇ ਚੰਦਨ ਨੂੰ ਤਿਆਗ ਦਿੰਦੀ ਹੈ ਅਤੇ ਜਿੱਥੇ ਗੰਦਗੀ (ਦੁਰਗੰਧ) ਹੋਵੇ, ਉੱਥੇ ਹੀ ਜਾਂਦੀ ਹੈ॥ ੬੮॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- पापी पुरुष को भगवान की भक्ति अच्छी नहीं लगती और न ही ईश्वर की पूजा उसे सुहाती है। जैसे मक्खी सुगंधित चंदन को छोड़ देती है और जहां गंदगी (दुर्गंध) हो, वहीं जाती है॥ ६८॥',
       en: 'Satguru Kabir Saheb proclaims: The sinner finds no joy in devotion or worship of the Lord. Just as a fly shuns fragrant sandalwood and settles only upon filth, so does the vicious mind cling to vice. ||68||',
     },
@@ -2958,7 +2958,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਵੈਦ ਮਰ ਗਿਆ, ਰੋਗੀ ਵੀ ਮਰ ਗਿਆ ਅਤੇ ਸਾਰਾ ਸੰਸਾਰ ਵੀ (ਵਿਕਾਰਾਂ ਅਤੇ ਮੋਹ ਦੀ ਮੌਤੇ) ਮਰ ਗਿਆ, ਪਰ ਇੱਕ ਕਬੀਰ ਨਾ ਮਰਿਆ ਜਿਸ ਨੂੰ ਕੋਈ ਰੋਣ ਵਾਲਾ ਨਹੀਂ ਹੈ (ਭਾਵ ਜਿਸਦਾ ਕੋਈ ਸੰਸਾਰੀ ਮੋਹ ਨਹੀਂ, ਉਹ ਪ੍ਰਭੂ ਦੀ ਕਿਰਪਾ ਨਾਲ ਅਮਰ ਹੋ ਗਿਆ ਹੈ)॥ ੬੯॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਵੈਦ ਮਰ ਗਿਆ, ਰੋਗੀ ਵੀ ਮਰ ਗਿਆ ਅਤੇ ਸਾਰਾ ਸੰਸਾਰ ਵੀ (ਵਿਕਾਰਾਂ ਅਤੇ ਮੋਹ ਦੀ ਮੌਤੇ) ਮਰ ਗਿਆ, ਪਰ ਇੱਕ ਕਬੀਰ ਨਾ ਮਰਿਆ ਜਿਸ ਨੂੰ ਕੋਈ ਰੋਣ ਵਾਲਾ ਨਹੀਂ ਹੈ (ਭਾਵ ਜਿਸਦਾ ਕੋਈ ਸੰਸਾਰੀ ਮੋਹ ਨਹੀਂ, ਉਹ ਪ੍ਰਭੂ ਦੀ ਕਿਰਪਾ ਨਾਲ ਅਮਰ ਹੋ ਗਿਆ ਹੈ)॥ ੬੯॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- वैद्य मर गया, रोगी भी मर गया और सारा संसार भी (मोह व विकारों के कारण) मर गया, किंतु एक कबीर नहीं मरा जिसका कोई रोने वाला नहीं है (अर्थात जो संसार के मोह-माया के बंधनों से मुक्त होकर अमर हो चुका है)॥ ६९॥',
       en: 'Satguru Kabir Saheb proclaims: The physician dies, the patient dies, and the entire world dies (consumed by the death of worldly attachment). Only Kabir does not die, for he has no worldly mourners attached to him (having transcended all mortality through God-realization). ||69||',
     },
@@ -3023,7 +3023,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਜੇ ਤੂੰ ਪਰਮਾਤਮਾ ਦਾ ਸਿਮਰਨ ਨਹੀਂ ਕੀਤਾ, ਤਾਂ ਤੇਰੇ ਜੀਵਨ ਨੂੰ (ਕਾਲ ਰੂਪੀ) ਵੱਡੀ ਖੋਰ ਲੱਗ ਚੁੱਕੀ ਹੈ। ਇਹ ਸਰੀਰ-ਰੂਪੀ ਲੱਕੜ ਦੀ ਹਾਂਡੀ ਚੁੱਲ੍ਹੇ ਉੱਤੇ ਇੱਕ ਵਾਰ ਹੀ ਚੜ੍ਹਦੀ ਹੈ, ਭਾਵ ਮਨੁੱਖਾ ਜਨਮ ਬਾਰ-ਬਾਰ ਨਹੀਂ ਮਿਲਦਾ॥ ੭੦॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਜੇ ਤੂੰ ਪਰਮਾਤਮਾ ਦਾ ਸਿਮਰਨ ਨਹੀਂ ਕੀਤਾ, ਤਾਂ ਤੇਰੇ ਜੀਵਨ ਨੂੰ (ਕਾਲ ਰੂਪੀ) ਵੱਡੀ ਖੋਰ ਲੱਗ ਚੁੱਕੀ ਹੈ। ਇਹ ਸਰੀਰ-ਰੂਪੀ ਲੱਕੜ ਦੀ ਹਾਂਡੀ ਚੁੱਲ੍ਹੇ ਉੱਤੇ ਇੱਕ ਵਾਰ ਹੀ ਚੜ੍ਹਦੀ ਹੈ, ਭਾਵ ਮਨੁੱਖਾ ਜਨਮ ਬਾਰ-ਬਾਰ ਨਹੀਂ ਮਿਲਦਾ॥ ੭੦॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- हे कबीर! यदि तूने परमात्मा का स्मरण नहीं किया, तो तेरे जीवन को (काल-रूपी) बड़ा घुन लग चुका है। यह शरीर-रूपी लकड़ी की हांडी चूल्हे पर एक बार ही चढ़ती है, अर्थात यह मनुष्य जन्म बार-बार नहीं मिलता॥ ७०॥',
       en: 'Satguru Kabir Saheb proclaims: O Kabir, if you have not meditated on the Lord, a deep rot has consumed your life. The wooden pot of the human body is placed on the fire only once (this priceless human birth does not return). ||70||',
     },
@@ -3088,7 +3088,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਹੁਣ ਤਾਂ ਐਸੀ ਬਾਤ ਹੋ ਗਈ ਹੈ ਕਿ ਮੈਂ ਆਪਣੇ ਮਨ ਨੂੰ ਭਾਉਂਦੀ (ਪ੍ਰਭੂ ਪ੍ਰੇਮ ਵਾਲੀ) ਗաղ ਕਰ ਲਈ ਹੈ। ਹੁਣ ਮੌਤ ਤੋਂ ਕੀ ਡਰਨਾ, ਜਦੋਂ ਮੈਂ ਪ੍ਰਭੂ-ਪ੍ਰੇਮ ਵਿੱਚ ਆਪਾ ਅਰਪਣ ਕਰਨ ਦਾ ਪ੍ਰਣ (ਸਿਧਉਰਾ) ਹੱਥ ਵਿੱਚ ਲੈ ਲਿਆ ਹੈ॥ ੭੧॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਹੁਣ ਤਾਂ ਐਸੀ ਬਾਤ ਹੋ ਗਈ ਹੈ ਕਿ ਮੈਂ ਆਪਣੇ ਮਨ ਨੂੰ ਭਾਉਂਦੀ (ਪ੍ਰਭੂ ਪ੍ਰੇਮ ਵਾਲੀ) ਗաղ ਕਰ ਲਈ ਹੈ। ਹੁਣ ਮੌਤ ਤੋਂ ਕੀ ਡਰਨਾ, ਜਦੋਂ ਮੈਂ ਪ੍ਰਭੂ-ਪ੍ਰੇਮ ਵਿੱਚ ਆਪਾ ਅਰਪਣ ਕਰਨ ਦਾ ਪ੍ਰਣ (ਸਿਧਉਰਾ) ਹੱਥ ਵਿੱਚ ਲੈ ਲਿਆ ਹੈ॥ ੭੧॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- अब तो ऐसी स्थिति बन गई है कि मैंने अपने मन-भावन प्रभु-प्रेम का मार्ग चुन लिया है। अब मृत्यु से क्या डरना, जब मैंने प्रेम और समर्पण का नारियल (प्रण) अपने हाथ में ले लिया है॥ ७१॥',
       en: 'Satguru Kabir Saheb proclaims: Now such a state has blossomed that my heart has found its supreme desire in the Lord. Why fear death when I have taken the pledge of absolute dedication in my hand? ||71||',
     },
@@ -3153,7 +3153,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਵੇਂ ਮਿੱਠਾ ਰਸ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਗੰਢਾਂ ਵਾਲਾ ਗੰਨਾ ਚੂਪੀਦਾ ਹੈ, ਇਸੇ ਤਰ੍ਹਾਂ ਆਤਮਿਕ ਗੁਣ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਭਾਵੇਂ ਕਿੰਨੀ ਵੀ ਮਿਹਨਤ (ਕਸ਼ਟ) ਕਰਨੀ ਪਵੇ, ਪਿੱਛੇ ਨਹੀਂ ਹਟਣਾ ਚਾਹੀਦਾ; ਕਿਉਂਕਿ ਔਗੁਣਾਂ ਨਾਲ ਭਰੇ ਮਨੁੱਖ ਨੂੰ ਸੰਸਾਰ ਵਿੱਚ ਕੋਈ ਵੀ ਚੰਗਾ ਨਹੀਂ ਆਖਦਾ॥ ੭੨॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਵੇਂ ਮਿੱਠਾ ਰਸ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਗੰਢਾਂ ਵਾਲਾ ਗੰਨਾ ਚੂਪੀਦਾ ਹੈ, ਇਸੇ ਤਰ੍ਹਾਂ ਆਤਮਿਕ ਗੁਣ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਭਾਵੇਂ ਕਿੰਨੀ ਵੀ ਮਿਹਨਤ (ਕਸ਼ਟ) ਕਰਨੀ ਪਵੇ, ਪਿੱਛੇ ਨਹੀਂ ਹਟਣਾ ਚਾਹੀਦਾ; ਕਿਉਂਕਿ ਔਗੁਣਾਂ ਨਾਲ ਭਰੇ ਮਨੁੱਖ ਨੂੰ ਸੰਸਾਰ ਵਿੱਚ ਕੋਈ ਵੀ ਚੰਗਾ ਨਹੀਂ ਆਖਦਾ॥ ੭੨॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- जैसे मधुर रस प्राप्त करने के लिए गन्ने को चूसा जाता है, उसी प्रकार आत्मिक गुण प्राप्त करने के लिए चाहे कितनी भी कठिन साधना क्यों न करनी पड़े, अवश्य करनी चाहिए; क्योंकि अवगुणों से भरे मनुष्य को संसार में कोई भी अच्छा नहीं कहता॥ ७२॥',
       en: 'Satguru Kabir Saheb proclaims: Just as sugarcane is sucked to extract its sweet juice, so must one strive with utmost diligence to attain spiritual virtues. For no one in the world praises a person filled with vices. ||72||',
     },
@@ -3168,7 +3168,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Shedding vices, weave divine virtues into your daily conduct.',
     },
     samarpan: {
-      pb: 'ਗੁਣਾਂ ਦੀ ਖਾਣ ਸਤਿਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਜੀਵਨ ਅਰਪਣ ਕਰੋ।',
+      pb: 'ਗੁਣਾਂ ਦੀ ਖਾਣ ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਜੀਵਨ ਅਰਪਣ ਕਰੋ।',
       hi: 'सद्गुणों के भंडार सतगुरु के चरणों में अपना जीवन समर्पित करें।',
       en: 'Surrender your life at the feet of the Master, the Fountain of all Virtues.',
     },
@@ -3218,7 +3218,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਇਹ ਦੇਹ ਰੂਪੀ ਗਾਗਰ ਜੋ ਸੁਆਸਾਂ ਦੇ ਪਾਣੀ ਨਾਲ ਭਰੀ ਹੋਈ ਹੈ, ਪਤਾ ਨਹੀਂ ਕੱਲ੍ਹ ਜਾਂ ਅੱਜ ਹੀ ਟੁੱਟ ਜਾਣੀ ਹੈ (ਸਰੀਰ ਨਾਸ਼ਵਾਨ ਹੈ)। ਜਿਹੜੇ ਮਨੁੱਖ ਆਪਣੇ ਗੁਰੂ ਨੂੰ ਯਾਦ ਨਹੀਂ ਕਰਦੇ, ਉਹ ਜੀਵਨ ਦੇ ਅਧਵਾਟੇ ਹੀ ਵਿਕਾਰਾਂ ਹੱਥੋਂ ਲੁੱਟੇ ਜਾਂਦੇ ਹਨ॥ ੭੩॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਇਹ ਦੇਹ ਰੂਪੀ ਗਾਗਰ ਜੋ ਸੁਆਸਾਂ ਦੇ ਪਾਣੀ ਨਾਲ ਭਰੀ ਹੋਈ ਹੈ, ਪਤਾ ਨਹੀਂ ਕੱਲ੍ਹ ਜਾਂ ਅੱਜ ਹੀ ਟੁੱਟ ਜਾਣੀ ਹੈ (ਸਰੀਰ ਨਾਸ਼ਵਾਨ ਹੈ)। ਜਿਹੜੇ ਮਨੁੱਖ ਆਪਣੇ ਗੁਰੂ ਨੂੰ ਯਾਦ ਨਹੀਂ ਕਰਦੇ, ਉਹ ਜੀਵਨ ਦੇ ਅਧਵਾਟੇ ਹੀ ਵਿਕਾਰਾਂ ਹੱਥੋਂ ਲੁੱਟੇ ਜਾਂਦੇ ਹਨ॥ ੭੩॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- यह शरीर-रूपी गागर जो श्वासों के जल से भरी है, आज या कल फूट जाएगी (नश्वर है)। जो मनुष्य अपने गुरु का स्मरण नहीं करते, वे जीवन के अधबीच में ही विकारों द्वारा ठग लिए जाते हैं (जीवन व्यर्थ गंवा देते हैं)॥ ७३॥',
       en: 'Satguru Kabir Saheb proclaims: This water-pot of the body filled with breath will break today or tomorrow. Those who do not remember their Guru are robbed midway by worldly vices. ||73||',
     },
@@ -3233,7 +3233,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'With every breath, remember the Master to crown your journey with grace.',
     },
     samarpan: {
-      pb: 'ਆਪਣੇ ਆਪ ਨੂੰ ਪੂਰਨ ਸਤਿਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਸਮਰਪਿਤ ਕਰ ਦਿਓ।',
+      pb: 'ਆਪਣੇ ਆਪ ਨੂੰ ਪੂਰਨ ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਸਮਰਪਿਤ ਕਰ ਦਿਓ।',
       hi: 'स्वयं को पूर्णतः सतगुरु के चरणों में समर्पित कर दें।',
       en: 'Surrender yourself completely to the shelter of the True Master.',
     },
@@ -3291,7 +3291,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੈਂ ਪ੍ਰਮਾਤਮਾ ਦੇ ਦਰ ਦਾ ਵਫ਼ਾਦਾਰ ਕੁੱਤਾ ਹਾਂ, ਮੇਰਾ ਨਾਮ \'ਮੋਤੀ\' ਹੈ। ਮੇਰੇ ਗਲ ਵਿੱਚ ਮਾਲਕ (ਪ੍ਰਭੂ) ਨੇ ਹੁਕਮ ਦੀ ਰੱਸੀ ਪਾਈ ਹੋਈ ਹੈ, ਮਾਲਕ ਜਿਧਰ ਵੀ ਖਿੱਚਦਾ ਹੈ, ਮੈਂ ਉੱਧਰ ਹੀ ਜਾਂਦਾ ਹਾਂ॥ ੭੪॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੈਂ ਪ੍ਰਮਾਤਮਾ ਦੇ ਦਰ ਦਾ ਵਫ਼ਾਦਾਰ ਕੁੱਤਾ ਹਾਂ, ਮੇਰਾ ਨਾਮ \'ਮੋਤੀ\' ਹੈ। ਮੇਰੇ ਗਲ ਵਿੱਚ ਮਾਲਕ (ਪ੍ਰਭੂ) ਨੇ ਹੁਕਮ ਦੀ ਰੱਸੀ ਪਾਈ ਹੋਈ ਹੈ, ਮਾਲਕ ਜਿਧਰ ਵੀ ਖਿੱਚਦਾ ਹੈ, ਮੈਂ ਉੱਧਰ ਹੀ ਜਾਂਦਾ ਹਾਂ॥ ੭੪॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- मैं परमात्मा के द्वार का वफादार कुत्ता हूँ, मेरा नाम \'मोती\' है। मेरे गले में मालिक (प्रभु) ने आज्ञा की डोरी (रस्सी) डाली हुई है, मालिक जिधर भी खींचता है, मैं उधर ही जाता हूँ॥ ७४॥',
       en: 'Satguru Kabir Saheb proclaims: I am the faithful dog of the Lord\'s threshold, and my name is "Moti" (Pearl). Around my neck is the leash of His divine will; wherever He pulls me, thither I go. ||74||',
     },
@@ -3356,7 +3356,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਲੱਕੜੀ (ਤुलसी) ਦੀ ਮਾਲਾ ਹੱਥ ਵਿੱਚ ਫੜ ਕੇ ਸੰਸਾਰ ਨੂੰ ਕੀ ਦਿਖਾਉਂਦਾ ਹੈਂ? ਜੇ ਤੂੰ ਆਪਣੇ ਹਿਰਦੇ ਵਿੱਚ ਪ੍ਰਭੂ ਨੂੰ ਯਾਦ ਨਹੀਂ ਕਰਦਾ, ਤਾਂ ਇਸ ਮਾਲਾ ਨਾਲ ਕੀ ਲਾਭ ਹੋਵੇਗਾ? (ਬਾਹਰੀ ਦਿਖਾਵੇ ਦਾ ਕੋਈ ਮੁੱਲ ਨਹੀਂ)॥ ੭੫॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਲੱਕੜੀ (ਤुलसी) ਦੀ ਮਾਲਾ ਹੱਥ ਵਿੱਚ ਫੜ ਕੇ ਸੰਸਾਰ ਨੂੰ ਕੀ ਦਿਖਾਉਂਦਾ ਹੈਂ? ਜੇ ਤੂੰ ਆਪਣੇ ਹਿਰਦੇ ਵਿੱਚ ਪ੍ਰਭੂ ਨੂੰ ਯਾਦ ਨਹੀਂ ਕਰਦਾ, ਤਾਂ ਇਸ ਮਾਲਾ ਨਾਲ ਕੀ ਲਾਭ ਹੋਵੇਗਾ? (ਬਾਹਰੀ ਦਿਖਾਵੇ ਦਾ ਕੋਈ ਮੁੱਲ ਨਹੀਂ)॥ ੭੫॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- लकड़ी की माला हाथ में लेकर संसार को क्या दिखा रहा है? यदि तू अपने हृदय में भगवान का स्मरण नहीं करता, तो इस माला से क्या लाभ होगा? (बाहरी पाखंड व्यर्थ है)॥ ७५॥',
       en: 'Satguru Kabir Saheb proclaims: Why display a wooden rosary to the world? If you do not remember the Lord within your heart, of what use is this rosary? (External pretense is worthless). ||75||',
     },
@@ -3429,7 +3429,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪ੍ਰਭੂ-ਵਿਛੋੜੇ ਦਾ ਸੱਪ ਮਨ ਵਿੱਚ ਵੱਸ ਜਾਂਦਾ ਹੈ, ਜਿਸ ਉੱਤੇ ਕੋਈ ਮੰਤਰ ਅਸਰ ਨਹੀਂ ਕਰਦਾ। ਰਾਮ ਦੇ ਵਿਜੋਗ ਦਾ ਮਾਰਿਆ ਪ੍ਰੇਮੀ ਜੀਉਂਦਾ ਨਹੀਂ ਰਹਿ ਸਕਦਾ, ਜੇ ਜਿਉਂਦਾ ਰਹੇ ਤਾਂ ਉਹ ਪ੍ਰਭੂ ਦੇ ਪ੍ਰੇਮ ਵਿੱਚ ਪਾਗਲ (ਦੀਵਾਨਾ) ਹੋ ਜਾਂਦਾ ਹੈ॥ ੭੬॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪ੍ਰਭੂ-ਵਿਛੋੜੇ ਦਾ ਸੱਪ ਮਨ ਵਿੱਚ ਵੱਸ ਜਾਂਦਾ ਹੈ, ਜਿਸ ਉੱਤੇ ਕੋਈ ਮੰਤਰ ਅਸਰ ਨਹੀਂ ਕਰਦਾ। ਰਾਮ ਦੇ ਵਿਜੋਗ ਦਾ ਮਾਰਿਆ ਪ੍ਰੇਮੀ ਜੀਉਂਦਾ ਨਹੀਂ ਰਹਿ ਸਕਦਾ, ਜੇ ਜਿਉਂਦਾ ਰਹੇ ਤਾਂ ਉਹ ਪ੍ਰਭੂ ਦੇ ਪ੍ਰੇਮ ਵਿੱਚ ਪਾਗਲ (ਦੀਵਾਨਾ) ਹੋ ਜਾਂਦਾ ਹੈ॥ ੭੬॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- प्रभु-वियोग रूपी सर्प मन में बस जाता है, जिस पर कोई मंत्र असर नहीं करता। भगवान के वियोग का मारा प्रेमी जीवित नहीं रह सकता, और यदि वह जीवित रहे भी तो वह प्रभु के प्रेम में दीवाना (पागल) हो जाता है॥ ७६॥',
       en: 'Satguru Kabir Saheb proclaims: The serpent of longing for the Lord dwells in the mind, yielding to no earthly spell or antidote. The lover separated from the Lord cannot survive; if he survives, he is utterly intoxicated and maddened with divine love. ||76||',
     },
@@ -3502,22 +3502,22 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਪਾਰਸ ਅਤੇ ਚੰਦਨ ਵਿੱਚ ਅਜਿਹਾ ਪ੍ਰਭਾਵੀ ਗੁਣ ਹੈ; ਉਨ੍ਹਾਂ ਦੇ ਮਿਲਣ ਨਾਲ (ਨਿਰਗੰਧ) ਲੋਹਾ (ਸੋਨਾ ਬਣ ਕੇ) ਅਤੇ (ਬਿਨਾਂ ਸੁਗੰਧ ਵਾਲੀ) ਲੱਕੜ (ਸੁਗੰਧ ਵਾਲੀ ਬਣ ਕੇ) ਉੱਤਮ ਹੋ ਜਾਂਦੀ ਹੈ। ਇਵੇਂ ਹੀ ਪੂਰਨ ਗੁਰੂ ਅਤੇ ਸੰਤਾਂ ਦੀ ਸੰਗਤ ਮਨੁੱਖ ਨੂੰ ਪਵਿੱਤਰ ਕਰ ਦਿੰਦੀ ਹੈ॥ ੭੭॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਪਾਰਸ ਅਤੇ ਚੰਦਨ ਵਿੱਚ ਅਜਿਹਾ ਪ੍ਰਭਾਵੀ ਗੁਣ ਹੈ; ਉਨ੍ਹਾਂ ਦੇ ਮਿਲਣ ਨਾਲ (ਨਿਰਗੰਧ) ਲੋਹਾ (ਸੋਨਾ ਬਣ ਕੇ) ਅਤੇ (ਬਿਨਾਂ ਸੁਗੰਧ ਵਾਲੀ) ਲੱਕੜ (ਸੁਗੰਧ ਵਾਲੀ ਬਣ ਕੇ) ਉੱਤਮ ਹੋ ਜਾਂਦੀ ਹੈ। ਇਵੇਂ ਹੀ ਪੂਰਨ ਗੁਰੂ ਅਤੇ ਸੰਤਾਂ ਦੀ ਸੰਗਤ ਮਨੁੱਖ ਨੂੰ ਪਵਿੱਤਰ ਕਰ ਦਿੰਦੀ ਹੈ॥ ੭੭॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- हे कबीर! पारस और चंदन में विलक्षण गुण है; उनके स्पर्श से गंधहीन लोहा (सोना बनकर) और साधारण लकड़ी (सुगंधित बनकर) श्रेष्ठ हो जाती है। इसी प्रकार पूर्ण सतगुरु और संतों की संगति साधारण जीव को उत्तम बना देती है॥ ७७॥',
       en: 'Satguru Kabir Saheb proclaims: O Kabir, the touchstone and sandalwood possess wondrous transforming power; by their contact, odorless iron becomes gold and odorless wood becomes fragrant. In the same way, the company of saints transforms ordinary mortals into divine beings. ||77||',
     },
     chintan: {
-      pb: 'ਸੰਤਾਂ ਅਤੇ ਸਤਿਗੁਰੂ ਦੀ ਸੰਗਤ ਪਾਰਸ ਅਤੇ ਚੰਦਨ ਵਰਗੀ ਹੈ, ਜੋ ਅਗਿਆਨੀ ਜੀਵ ਨੂੰ ਗਿਆਨਵਾਨ ਅਤੇ ਪਵਿੱਤਰ ਬਣਾ ਦਿੰਦੀ ਹੈ।',
+      pb: 'ਸੰਤਾਂ ਅਤੇ ਸਤਗੁਰੂ ਦੀ ਸੰਗਤ ਪਾਰਸ ਅਤੇ ਚੰਦਨ ਵਰਗੀ ਹੈ, ਜੋ ਅਗਿਆਨੀ ਜੀਵ ਨੂੰ ਗਿਆਨਵਾਨ ਅਤੇ ਪਵਿੱਤਰ ਬਣਾ ਦਿੰਦੀ ਹੈ।',
       hi: 'संतों और सतगुरु की संगति पारस और चंदन के समान है, जो अज्ञानी जीव को ज्ञानी और पवित्र बना देती है।',
       en: 'The company of saints and the Satguru is like the touchstone and sandalwood, elevating ordinary souls to divine perfection.',
     },
     acharana: {
-      pb: 'ਕੁਸੰਗਤ ਤਿਆਗ ਕੇ ਸਦਾ ਸਤਿਗੁਰੂ ਅਤੇ ਸੰਤਾਂ ਦੀ ਸੰਗਤ ਵਿੱਚ ਰਹੋ।',
+      pb: 'ਕੁਸੰਗਤ ਤਿਆਗ ਕੇ ਸਦਾ ਸਤਗੁਰੂ ਅਤੇ ਸੰਤਾਂ ਦੀ ਸੰਗਤ ਵਿੱਚ ਰਹੋ।',
       hi: 'कुसंगति का त्याग कर सदैव सतगुरु और संतों की संगति में निवास करें।',
       en: 'Forsaking toxic company, dwell eternally in the purifying presence of saints.',
     },
     samarpan: {
-      pb: 'ਪੂਰਨ ਸਤਿਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਸਮਰਪਿਤ ਹੋ ਕੇ ਆਪਣਾ ਜੀਵਨ ਸੋਨਾ ਬਣਾ ਲਓ।',
+      pb: 'ਪੂਰਨ ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਸਮਰਪਿਤ ਹੋ ਕੇ ਆਪਣਾ ਜੀਵਨ ਸੋਨਾ ਬਣਾ ਲਓ।',
       hi: 'पूर्ण सतगुरु के चरणों में समर्पित होकर अपने जीवन को स्वर्णिम बनाएं।',
       en: 'Surrender at the Lotus Feet of the Master to transform your life into pure gold.',
     },
@@ -3567,12 +3567,12 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਕਾਲ (ਜਮ) ਦਾ ਸੋਟਾ ਬਹੁਤ ਭਿਆਨਕ ਹੈ, ਉਹ ਸਹਾਰਿਆ ਨਹੀਂ ਜਾਂਦਾ। ਪਰ ਜਦੋਂ ਦਾ ਮੈਨੂੰ ਪ੍ਰਭੂ ਦਾ ਸੰਤ (ਸਾਧੂ) ਮਿਲਿਆ ਹੈ, ਉਸ ਨੇ ਮੈਨੂੰ ਆਪਣੇ ਪੱਲੇ ਨਾਲ ਲਾ ਲਿਆ ਹੈ (ਪ੍ਰਭੂ ਦੀ ਸ਼ਰਨ ਬਖਸ਼ੀ ਹੈ), ਜਿਸ ਨਾਲ ਮੈਂ ਕਾਲ ਦੇ ਡਰ ਤੋਂ ਬਚ ਗਿਆ ਹਾਂ॥ ੭੮॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਕਾਲ (ਜਮ) ਦਾ ਸੋਟਾ ਬਹੁਤ ਭਿਆਨਕ ਹੈ, ਉਹ ਸਹਾਰਿਆ ਨਹੀਂ ਜਾਂਦਾ। ਪਰ ਜਦੋਂ ਦਾ ਮੈਨੂੰ ਪ੍ਰਭੂ ਦਾ ਸੰਤ (ਸਾਧੂ) ਮਿਲਿਆ ਹੈ, ਉਸ ਨੇ ਮੈਨੂੰ ਆਪਣੇ ਪੱਲੇ ਨਾਲ ਲਾ ਲਿਆ ਹੈ (ਪ੍ਰਭੂ ਦੀ ਸ਼ਰਨ ਬਖਸ਼ੀ ਹੈ), ਜਿਸ ਨਾਲ ਮੈਂ ਕਾਲ ਦੇ ਡਰ ਤੋਂ ਬਚ ਗਿਆ ਹਾਂ॥ ੭੮॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- काल (यम) का डंडा बहुत बुरा है, वह सहा नहीं जाता। परंतु जब से मुझे संत (साधु) मिला है, उसने मुझे अपने आंचल से लगा लिया है (प्रभु की शरण दी है), जिससे मैं काल के भय से मुक्त हो गया हूँ॥ ७८॥',
       en: 'Satguru Kabir Saheb proclaims: The heavy staff of Death is cruel and unbearable. But since I met a holy Saint, he has taken me under the protective hem of his garment, saving me from all fear of mortality. ||78||',
     },
     chintan: {
-      pb: 'ਸਤਿਗੁਰੂ ਅਤੇ ਸੰਤਾਂ ਦੀ ਸ਼ਰਨ ਹੀ ਜੀਵ ਨੂੰ ਮੌਤ ਅਤੇ ਕਾਲ ਦੇ ਡਰ ਤੋਂ ਮੁਕਤ ਕਰਦੀ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਅਤੇ ਸੰਤਾਂ ਦੀ ਸ਼ਰਨ ਹੀ ਜੀਵ ਨੂੰ ਮੌਤ ਅਤੇ ਕਾਲ ਦੇ ਡਰ ਤੋਂ ਮੁਕਤ ਕਰਦੀ ਹੈ।',
       hi: 'सतगुरु और संतों की शरण ही जीव को मृत्यु और काल के भय से मुक्त करती है।',
       en: 'The refuge of the Satguru and saints alone liberates the soul from all dread of death.',
     },
@@ -3632,7 +3632,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਵੈਦ (ਅਭਿਮਾਨੀ ਮਨੁੱਖ) ਆਖਦਾ ਹੈ ਕਿ ਮੈਂ ਬੜਾ ਸਿਆਣਾ ਹਾਂ ਅਤੇ ਸਭ ਰੋਗਾਂ ਦਾ ਇਲਾਜ ਮੇਰੇ ਵੱਸ ਵਿੱਚ ਹੈ, ਪਰ ਅਸਲ ਵਿੱਚ ਇਹ ਜੀਵਨ-ਰੂਪ ਵਸਤੂ ਤਾਂ ਗੋਪਾਲ (ਪ੍ਰਭੂ) ਦੀ ਦਿੱਤੀ ਹੋਈ ਹੈ, ਜਦੋਂ ਉਹ ਚਾਹੇ ਇਸ ਨੂੰ ਖੋਹ ਲੈਂਦਾ ਹੈ॥ ੭੯॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਵੈਦ (ਅਭਿਮਾਨੀ ਮਨੁੱਖ) ਆਖਦਾ ਹੈ ਕਿ ਮੈਂ ਬੜਾ ਸਿਆਣਾ ਹਾਂ ਅਤੇ ਸਭ ਰੋਗਾਂ ਦਾ ਇਲਾਜ ਮੇਰੇ ਵੱਸ ਵਿੱਚ ਹੈ, ਪਰ ਅਸਲ ਵਿੱਚ ਇਹ ਜੀਵਨ-ਰੂਪ ਵਸਤੂ ਤਾਂ ਗੋਪਾਲ (ਪ੍ਰਭੂ) ਦੀ ਦਿੱਤੀ ਹੋਈ ਹੈ, ਜਦੋਂ ਉਹ ਚਾਹੇ ਇਸ ਨੂੰ ਖੋਹ ਲੈਂਦਾ ਹੈ॥ ੭੯॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- वैद्य (अहमकारी मनुष्य) कहता है कि मैं बहुत ज्ञानी हूँ और हर रोग का इलाज मेरे वश में है, किंतु वास्तव में यह जीवन-रूपी वस्तु तो गोपाल (परमात्मा) की दी हुई है, जब वह चाहे इसे वापस छीन लेता है॥ ७९॥',
       en: 'Satguru Kabir Saheb proclaims: The arrogant physician boasts that he is wise and that cures lie in his hands. But in truth, this life belongs to the Lord Gopal; whenever He pleases, He snatches it away. ||79||',
     },
@@ -3705,7 +3705,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਆਪਣੇ ਜੀਵਨ ਦਾ ਨਗਾਰਾ (ਮਾਣ-ਸ਼ਾਨ) ਕੁਝ ਦਿਨਾਂ (ਚਾਰ ਦਿਨ) ਲਈ ਵਜਾ ਲੈ। ਜਿਵੇਂ ਨਦੀ ਵਿੱਚ ਬੇੜੀ ਦੇ ਮੁਸਾਫਰਾਂ ਦਾ ਮੇਲ ਹੁੰਦਾ ਹੈ ਅਤੇ ਪਾਰ ਉੱਤਰ ਕੇ ਉਹ ਮੁੜ ਨਹੀਂ ਮਿਲਦੇ, ਇਵੇਂ ਇਹ ਮਨੁੱਖਾ ਜਨਮ ਮੁੜ ਪ੍ਰਾਪਤ ਨਹੀਂ ਹੋਣਾ॥ ੮੦॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਆਪਣੇ ਜੀਵਨ ਦਾ ਨਗਾਰਾ (ਮਾਣ-ਸ਼ਾਨ) ਕੁਝ ਦਿਨਾਂ (ਚਾਰ ਦਿਨ) ਲਈ ਵਜਾ ਲੈ। ਜਿਵੇਂ ਨਦੀ ਵਿੱਚ ਬੇੜੀ ਦੇ ਮੁਸਾਫਰਾਂ ਦਾ ਮੇਲ ਹੁੰਦਾ ਹੈ ਅਤੇ ਪਾਰ ਉੱਤਰ ਕੇ ਉਹ ਮੁੜ ਨਹੀਂ ਮਿਲਦੇ, ਇਵੇਂ ਇਹ ਮਨੁੱਖਾ ਜਨਮ ਮੁੜ ਪ੍ਰਾਪਤ ਨਹੀਂ ਹੋਣਾ॥ ੮੦॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- हे कबीर! अपने जीवन का नगाड़ा (शान-शौकत) कुछ दिनों के लिए बजा ले। जैसे नदी में नाव के यात्रियों का मेल होता है और पार उतरकर वे फिर कभी नहीं मिलते, वैसे ही यह मनुष्य जन्म दोबारा प्राप्त नहीं होगा॥ ८०॥',
       en: 'Satguru Kabir Saheb proclaims: O Kabir, beat the drum of your worldly fanfare for a few brief days. Just as travelers meet on a boat crossing a river and never meet again after disembarking, so this human birth will not return. ||80||',
     },
@@ -3786,7 +3786,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੇ ਮੈਂ ਸੱਤਾਂ ਸਮੁੰਦਰਾਂ ਦੇ ਪਾਣੀ ਦੀ ਸਿਆਹੀ ਬਣਾ ਲਵਾਂ, ਸਾਰੀ ਬਨਾਸਪਤੀ (ਜੰਗਲਾਂ) ਦੀਆਂ ਕਲਮਾਂ ਕਰ ਲਵਾਂ ਅਤੇ ਸਾਰੀ ਪ੍ਰਿਥਵੀ ਨੂੰ ਕਾਗਜ਼ ਬਣਾ ਲਵਾਂ, ਤਾਂ ਵੀ ਹਰੀ ਦਾ ਅੰਤਿਮ ਜੱਸ (ਮਹਿਮਾ) ਲਿਖਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ॥ ੮੧॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੇ ਮੈਂ ਸੱਤਾਂ ਸਮੁੰਦਰਾਂ ਦੇ ਪਾਣੀ ਦੀ ਸਿਆਹੀ ਬਣਾ ਲਵਾਂ, ਸਾਰੀ ਬਨਾਸਪਤੀ (ਜੰਗਲਾਂ) ਦੀਆਂ ਕਲਮਾਂ ਕਰ ਲਵਾਂ ਅਤੇ ਸਾਰੀ ਪ੍ਰਿਥਵੀ ਨੂੰ ਕਾਗਜ਼ ਬਣਾ ਲਵਾਂ, ਤਾਂ ਵੀ ਹਰੀ ਦਾ ਅੰਤਿਮ ਜੱਸ (ਮਹਿਮਾ) ਲਿਖਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ॥ ੮੧॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- यदि मैं सातों समुद्रों के जल की स्याही बना लूँ, समस्त वनों (वृक्षों) की कलमें बना लूँ और संपूर्ण पृथ्वी को कागज बना लूँ, तब भी हरि का अंतहीन यश (महिमा) लिखा नहीं जा सकता॥ ८१॥',
       en: 'Satguru Kabir Saheb proclaims: If I were to turn all seven oceans into ink, fashion every tree in the forest into a quill, and use the entire earth as paper, still the infinite Glory of the Lord could never be fully written. ||81||',
     },
@@ -3859,7 +3859,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੁਲਾਹੇ ਦੀ ਨੀਵੀਂ ਜਾਤ ਕੀ ਕਰ ਸਕਦੀ ਹੈ (ਕੋਈ ਨੁਕਸਾਨ ਨਹੀਂ ਕਰ ਸਕਦੀ), ਜਦੋਂ ਕਿ ਮੇਰੇ ਹਿਰਦੇ ਵਿੱਚ ਪ੍ਰਭੂ ਗੋਪਾਲ ਵੱਸਦਾ ਹੈ। ਹੇ ਭਾਈ! ਪ੍ਰਭੂ ਰਮਈਆ ਨੂੰ ਗਲ ਨਾਲ ਲਾਓ (ਪ੍ਰੇਮ ਕਰੋ), ਜਿਸ ਨਾਲ ਸਾਰੇ ਜੰਜਾਲ ਕੱਟੇ ਜਾਂਦੇ ਹਨ॥ ੮੨॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੁਲਾਹੇ ਦੀ ਨੀਵੀਂ ਜਾਤ ਕੀ ਕਰ ਸਕਦੀ ਹੈ (ਕੋਈ ਨੁਕਸਾਨ ਨਹੀਂ ਕਰ ਸਕਦੀ), ਜਦੋਂ ਕਿ ਮੇਰੇ ਹਿਰਦੇ ਵਿੱਚ ਪ੍ਰਭੂ ਗੋਪਾਲ ਵੱਸਦਾ ਹੈ। ਹੇ ਭਾਈ! ਪ੍ਰਭੂ ਰਮਈਆ ਨੂੰ ਗਲ ਨਾਲ ਲਾਓ (ਪ੍ਰੇਮ ਕਰੋ), ਜਿਸ ਨਾਲ ਸਾਰੇ ਜੰਜਾਲ ਕੱਟੇ ਜਾਂਦੇ ਹਨ॥ ੮੨॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- जुलाहे की नीची जाति क्या बिगाड़ सकती है, जब मेरे हृदय में भगवान गोपाल का वास है। हे भाई! उस सर्वव्यापक प्रभु को गले लगाओ (प्रेम करो), जिससे सारे सांसारिक जंजाल समाप्त हो जाते हैं॥ ८२॥',
       en: 'Satguru Kabir Saheb proclaims: What can the weaver caste matter when God Gopal dwells within my heart? O brother, embrace the Lord closely in love, and all worldly bonds and traps are instantly dissolved. ||82||',
     },
@@ -3924,7 +3924,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਕੋਈ ਅਜਿਹਾ ਵਿਰਲਾ ਹੀ ਹੈ ਜਿਹੜਾ (ਦੇਹ ਦੇ ਮੋਹ ਰੂਪੀ) ਮੰਦਰ ਨੂੰ ਸਾੜ ਦੇਵੇ (ਮੋਹ ਤਿਆਗ ਦੇਵੇ) ਅਤੇ ਪੰਜਾਂ ਵਿਕਾਰ-ਰੂਪੀ ਲੜਕਿਆਂ ਨੂੰ ਮਾਰ ਕੇ ਪ੍ਰਮਾਤਮਾ ਨਾਲ ਲਿਵ ਜੋੜ ਲਵੇ॥ ੮੩॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਕੋਈ ਅਜਿਹਾ ਵਿਰਲਾ ਹੀ ਹੈ ਜਿਹੜਾ (ਦੇਹ ਦੇ ਮੋਹ ਰੂਪੀ) ਮੰਦਰ ਨੂੰ ਸਾੜ ਦੇਵੇ (ਮੋਹ ਤਿਆਗ ਦੇਵੇ) ਅਤੇ ਪੰਜਾਂ ਵਿਕਾਰ-ਰੂਪੀ ਲੜਕਿਆਂ ਨੂੰ ਮਾਰ ਕੇ ਪ੍ਰਮਾਤਮਾ ਨਾਲ ਲਿਵ ਜੋੜ ਲਵੇ॥ ੮੩॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- कोई ऐसा विरला ही है जो (देह के मोह-रूपी) मंदिर को जला दे (मोह त्याग दे) और पांचों विकार-रूपी लड़कों को मारकर भगवान से अपनी लिव (सुरति) जोड़ ले॥ ८३॥',
       en: 'Satguru Kabir Saheb proclaims: Rarely is there one who burns down the body-temple of attachment, slays the five unruly sons (vices), and fixes his consciousness in loving communion with the Lord. ||83||',
     },
@@ -3989,7 +3989,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਕੋਈ ਅਜਿਹਾ ਵਿਰਲਾ ਹੀ ਹੈ ਜਿਹੜਾ ਇਸ ਸਰੀਰ ਦੇ ਮੋਹ ਨੂੰ (ਭਾਵ ਅਹੰਕਾਰ ਨੂੰ) ਸਾੜ ਦੇਵੇ। ਇਹ ਅੰ੍ਹੇ ਅਗਿਆਨੀ ਲੋਕ ਇਸ ਸੱਚ ਨੂੰ ਨਹੀਂ ਸਮਝਦੇ, ਭਾਵੇਂ ਕਬੀਰ ਉੱਚੀ ਆਵਾਜ਼ ਵਿੱਚ ਹੋਕਾ ਦੇ ਕੇ ਸਮਝਾ ਰਿਹਾ ਹੈ॥ ੮੪॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਕੋਈ ਅਜਿਹਾ ਵਿਰਲਾ ਹੀ ਹੈ ਜਿਹੜਾ ਇਸ ਸਰੀਰ ਦੇ ਮੋਹ ਨੂੰ (ਭਾਵ ਅਹੰਕਾਰ ਨੂੰ) ਸਾੜ ਦੇਵੇ। ਇਹ ਅੰ੍ਹੇ ਅਗਿਆਨੀ ਲੋਕ ਇਸ ਸੱਚ ਨੂੰ ਨਹੀਂ ਸਮਝਦੇ, ਭਾਵੇਂ ਕਬੀਰ ਉੱਚੀ ਆਵਾਜ਼ ਵਿੱਚ ਹੋਕਾ ਦੇ ਕੇ ਸਮਝਾ ਰਿਹਾ ਹੈ॥ ੮੪॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- कोई ऐसा विरला ही है जो इस शरीर के मोह को जला दे। यह अंधे संसारी लोग इस सत्य को नहीं जानते, यद्यपि कबीर उच्च स्वर में पुकार-पुकार कर यह बात कह रहा है॥ ८४॥',
       en: 'Satguru Kabir Saheb proclaims: Rarely is there one who incinerates attachment to this mortal frame. The blinded worldly people understand it not, though Kabir cries out aloud in proclamation. ||84||',
     },
@@ -4004,7 +4004,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Forsaking bodily illusion, awaken to spiritual consciousness.',
     },
     samarpan: {
-      pb: 'ਆਤਮਿਕ ਪ੍ਰਕਾਸ਼ ਦੀ ਪ੍ਰਾਪਤੀ ਲਈ ਸਤਿਗੁਰੂ ਦੇ ਬਚਨਾਂ ਨੂੰ ਧਾਰਨ ਕਰੋ।',
+      pb: 'ਆਤਮਿਕ ਪ੍ਰਕਾਸ਼ ਦੀ ਪ੍ਰਾਪਤੀ ਲਈ ਸਤਗੁਰੂ ਦੇ ਬਚਨਾਂ ਨੂੰ ਧਾਰਨ ਕਰੋ।',
       hi: 'आत्मिक प्रकाश की प्राप्ति हेतु सतगुरु के वचनों को अपने हृदय में बसाएं।',
       en: 'Embrace the Master\'s words to attain inner illumination.',
     },
@@ -4062,7 +4062,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਵੇਂ ਸਤੀ ਹੋਣ ਵਾਲੀ ਇਸਤਰੀ ਚਿਖਾ ਉੱਤੇ ਚੜ੍ਹ ਕੇ ਆਖਦੀ ਹੈ-ਹੇ ਮਸਾਣਾਂ ਦੇ ਬੀਰ! ਸੁਣ, ਸਾਰਾ ਸੰਸਾਰ ਤੁਰ ਗਿਆ ਹੈ, ਆਖਿਰਕਾਰ ਮੈਂ ਤੇ ਤੁਸੀਂ ਸਾਰਿਆਂ ਨੇ ਇੱਥੇ ਹੀ (ਮਸਾਣਾਂ ਵਿੱਚ) ਆਉਣਾ ਹੈ॥ ੮੫॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਵੇਂ ਸਤੀ ਹੋਣ ਵਾਲੀ ਇਸਤਰੀ ਚਿਖਾ ਉੱਤੇ ਚੜ੍ਹ ਕੇ ਆਖਦੀ ਹੈ-ਹੇ ਮਸਾਣਾਂ ਦੇ ਬੀਰ! ਸੁਣ, ਸਾਰਾ ਸੰਸਾਰ ਤੁਰ ਗਿਆ ਹੈ, ਆਖਿਰਕਾਰ ਮੈਂ ਤੇ ਤੁਸੀਂ ਸਾਰਿਆਂ ਨੇ ਇੱਥੇ ਹੀ (ਮਸਾਣਾਂ ਵਿੱਚ) ਆਉਣਾ ਹੈ॥ ੮੫॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- जैसे सती होने वाली स्त्री चिता पर चढ़कर पुकारती है- हे श्मशान के वीर! सुन, सारा संसार यहाँ से चला गया है, अंततः हम और तुम सबको यहीं (श्मशान में) आना है॥ ८५॥',
       en: 'Satguru Kabir Saheb proclaims: Just as the Sati mounting the funeral pyre proclaims: O spirit of the cremation ground, listen! The entire world has departed, and ultimately you and I must both end up here. ||85||',
     },
@@ -4127,7 +4127,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਇਹ ਮਨ ਪੰਛੀ ਸਮਾਨ ਹੈ ਜੋ ਸੰਕਲਪਾਂ-ਵਿਕਲਪਾਂ ਦੀਆਂ ਉਡਾਰੀਆਂ ਲਾ ਕੇ ਦਸਾਂ ਦਿਸ਼ਾਵਾਂ ਵਿੱਚ ਭਟਕਦਾ ਰਹਿੰਦਾ ਹੈ। ਇਸ ਮਨ ਨੂੰ ਜਿਹੋ ਜਿਹੋ ਸੰਗਤ ਮਿਲਦੀ ਹੈ, ਇਹ ਉਸੇ ਸੰਗਤ ਦੇ ਪ੍ਰਭਾਵ ਅਨੁਸਾਰ ਚੰਗਾ ਜਾਂ ਮਾੜਾ ਫਲ ਪ੍ਰਾਪਤ ਕਰਦਾ ਹੈ॥ ੮੬॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਇਹ ਮਨ ਪੰਛੀ ਸਮਾਨ ਹੈ ਜੋ ਸੰਕਲਪਾਂ-ਵਿਕਲਪਾਂ ਦੀਆਂ ਉਡਾਰੀਆਂ ਲਾ ਕੇ ਦਸਾਂ ਦਿਸ਼ਾਵਾਂ ਵਿੱਚ ਭਟਕਦਾ ਰਹਿੰਦਾ ਹੈ। ਇਸ ਮਨ ਨੂੰ ਜਿਹੋ ਜਿਹੋ ਸੰਗਤ ਮਿਲਦੀ ਹੈ, ਇਹ ਉਸੇ ਸੰਗਤ ਦੇ ਪ੍ਰਭਾਵ ਅਨੁਸਾਰ ਚੰਗਾ ਜਾਂ ਮਾੜਾ ਫਲ ਪ੍ਰਾਪਤ ਕਰਦਾ ਹੈ॥ ੮੬॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- हे कबीर! यह मन पक्षी के समान है जो संकल्प-विकल्पों की उड़ान भरकर दसों दिशाओं में भटकता रहता है। इस मन रूपी पक्षी को जैसी संगति मिलती है, यह वैसा ही अच्छा या बुरा फल प्राप्त करता है॥ ८६॥',
       en: 'Satguru Kabir Saheb proclaims: O Kabir, this mind is like a bird that flies in all ten directions on wings of desires. Whatever company it keeps, it reaps the corresponding fruit of its associations. ||86||',
     },
@@ -4192,7 +4192,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਸ ਪ੍ਰਭੂ ਨੂੰ ਮੈਂ ਬਾਹਰ ਥਾਵੀਂ ਲੱਭਦਾ ਸੀ, ਉਹੀ ਅਸਲ ਠਾਉਂ (ਆਪਣਾ ਆਪ) ਮੈਨੂੰ ਪ੍ਰਾਪਤ ਹੋ ਗਿਆ ਹੈ। ਜਿਸ ਨੂੰ ਪਹਿਲਾਂ ਤੂੰ ਆਪਣੇ ਨਾਲੋਂ ਵੱਖਰਾ (ਹੋਰ) ਸਮਝਦਾ ਸੀ, ਹੁਣ ਗਿਆਨ ਹੋਣ ’ਤੇ ਤੂੰ ਆਪ ਹੀ ਉਹ (ਪ੍ਰਭੂ-ਰੂਪ) ਹੋ ਗਿਆ ਹੈਂ॥ ੮੭॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਸ ਪ੍ਰਭੂ ਨੂੰ ਮੈਂ ਬਾਹਰ ਥਾਵੀਂ ਲੱਭਦਾ ਸੀ, ਉਹੀ ਅਸਲ ਠਾਉਂ (ਆਪਣਾ ਆਪ) ਮੈਨੂੰ ਪ੍ਰਾਪਤ ਹੋ ਗਿਆ ਹੈ। ਜਿਸ ਨੂੰ ਪਹਿਲਾਂ ਤੂੰ ਆਪਣੇ ਨਾਲੋਂ ਵੱਖਰਾ (ਹੋਰ) ਸਮਝਦਾ ਸੀ, ਹੁਣ ਗਿਆਨ ਹੋਣ ’ਤੇ ਤੂੰ ਆਪ ਹੀ ਉਹ (ਪ੍ਰਭੂ-ਰੂਪ) ਹੋ ਗਿਆ ਹੈਂ॥ ੮੭॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- जिस परमात्मा को मैं बाहर खोज रहा था, वही परम धाम मुझे भीतर मिल गया है। जिसे पहले तू अपने से भिन्न (दूसरा) कहता था, अब ज्ञान होने पर तू स्वयं वही (प्रभु-रूप) हो गया है॥ ८७॥',
       en: 'Satguru Kabir Saheb proclaims: Whom I was searching for outside, that very Abode I have found within. He whom you once considered separate and other than yourself—upon realization, you have become He. ||87||',
     },
@@ -4265,7 +4265,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਕੁਸੰਗਤ ਦੀ ਮਾਰ ਬਹੁਤ ਭੈੜੀ ਹੁੰਦੀ ਹੈ। ਜਿਵੇਂ ਕੋਮਲ ਕੇਲੇ ਦੇ ਰੁੱਖ ਦੇ ਕੋਲ ਕੰਡਿਆਂ ਵਾਲੀ ਬੇਰੀ ਹੋਵੇ, ਹਵਾ ਨਾਲ ਬੇਰੀ ਹਿੱਲਦੀ ਹੈ ਅਤੇ ਉਸਦੇ ਕੰਡਿਆਂ ਨਾਲ ਨਾਲ ਵਾਲਾ ਕੋਮਲ ਕੇਲਾ ਚੀਰਿਆ ਜਾਂਦਾ ਹੈ; ਇਸੇ ਤਰ੍ਹਾਂ ਵਿਕਾਰੀ (ਸਾਕਤ) ਦੀ ਸੰਗਤ ਤੋਂ ਬਚੋ, ਉਸ ਵੱਲ ਨਾ ਦੇਖੋ॥ ੮੮॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਕੁਸੰਗਤ ਦੀ ਮਾਰ ਬਹੁਤ ਭੈੜੀ ਹੁੰਦੀ ਹੈ। ਜਿਵੇਂ ਕੋਮਲ ਕੇਲੇ ਦੇ ਰੁੱਖ ਦੇ ਕੋਲ ਕੰਡਿਆਂ ਵਾਲੀ ਬੇਰੀ ਹੋਵੇ, ਹਵਾ ਨਾਲ ਬੇਰੀ ਹਿੱਲਦੀ ਹੈ ਅਤੇ ਉਸਦੇ ਕੰਡਿਆਂ ਨਾਲ ਨਾਲ ਵਾਲਾ ਕੋਮਲ ਕੇਲਾ ਚੀਰਿਆ ਜਾਂਦਾ ਹੈ; ਇਸੇ ਤਰ੍ਹਾਂ ਵਿਕਾਰੀ (ਸਾਕਤ) ਦੀ ਸੰਗਤ ਤੋਂ ਬਚੋ, ਉਸ ਵੱਲ ਨਾ ਦੇਖੋ॥ ੮੮॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- कुसंगति की मार बहुत घातक होती है। जैसे कोमल केले के पेड़ के पास कांटेदार बेर की झाड़ी हो, हवा चलने पर बेर हिलती है और उसके कांटों से पास का कोमल केला छिल व चीर दिया जाता है; इसी प्रकार ससाकत (विकारी) की संगति से बचो, उसकी ओर भूलकर भी मत ताको॥ ८८॥',
       en: 'Satguru Kabir Saheb proclaims: The blow of bad company is fatal. Just as a thorny bush standing near a tender banana tree is tossed by the wind, and its thorns tear the soft banana tree, so should you avoid the company of godless materialists. ||88||',
     },
@@ -4330,7 +4330,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਦੂਜਿਆਂ ਦੀ ਨਿੰਦਿਆ ਦਾ ਪਰਾਇਆ ਭਾਰ ਮਨੁੱਖ ਆਪਣੇ ਸਿਰ ’ਤੇ ਚੜ੍ਹਾਉਂਦਾ ਜਾਂਦਾ ਹੈ ਅਤੇ ਇਸੇ ਤਰ੍ਹਾਂ ਸੰਸਾਰ ਦਾ ਪੈਂਡਾ ਤੈਅ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹੈ। ਤੂੰ ਆਪਣੇ ਮਾੜੇ ਕਰਮਾਂ ਦੇ ਭਾਰ ਤੋਂ ਨਹੀਂ ਡਰਦਾ, ਜਦੋਂ ਕਿ ਅੱਗੇ ਆਤਮਿਕ ਮਾਰਗ ਦਾ ਬਹੁਤ ਔਖਾ ਘਾਟ ਹੈ॥ ੮੯॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਦੂਜਿਆਂ ਦੀ ਨਿੰਦਿਆ ਦਾ ਪਰਾਇਆ ਭਾਰ ਮਨੁੱਖ ਆਪਣੇ ਸਿਰ ’ਤੇ ਚੜ੍ਹਾਉਂਦਾ ਜਾਂਦਾ ਹੈ ਅਤੇ ਇਸੇ ਤਰ੍ਹਾਂ ਸੰਸਾਰ ਦਾ ਪੈਂਡਾ ਤੈਅ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹੈ। ਤੂੰ ਆਪਣੇ ਮਾੜੇ ਕਰਮਾਂ ਦੇ ਭਾਰ ਤੋਂ ਨਹੀਂ ਡਰਦਾ, ਜਦੋਂ ਕਿ ਅੱਗੇ ਆਤਮਿਕ ਮਾਰਗ ਦਾ ਬਹੁਤ ਔਖਾ ਘਾਟ ਹੈ॥ ੮੯॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- मनुष्य दूसरों की निंदा का पराया भार अपने सिर पर चढ़ाता जाता है और इसी प्रकार जीवन की यात्रा तय करना चाहता है। तू अपने ही दुष्कर्मों के भार से नहीं डर रहा, जबकि आगे आध्यात्मिक मार्ग की अत्यंत कठिन और विकट घाटी है॥ ८९॥',
       en: 'Satguru Kabir Saheb proclaims: Man loads the heavy burden of others\' calumny and sins onto his own head, yet wishes to journey on. You fear not the weight of your own misdeeds, even though a steep and treacherous pass lies ahead. ||89||',
     },
@@ -4395,7 +4395,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੰਗਲ ਦੀ ਅੱਗ ਨਾਲ ਸੜੀ ਹੋਈ ਲੱਕੜ ਖੜ੍ਹੀ ਪੁਕਾਰ ਕਰਦੀ ਹੈ ਕਿ ਹੇ ਪ੍ਰਭੂ! ਮੈਂ ਕਿਤੇ ਫਿਰ ਤੋਂ ਲੁਹਾਰ ਦੇ ਵੱਸ ਨਾ ਪੈ ਜਾਵਾਂ, ਜਿਹੜਾ ਮੈਨੂੰ ਪਹਿਲਾਂ ਹੀ ਸੜੀ ਹੋਈ ਨੂੰ ਦੁਬਾਰਾ ਭੱਠੀ ਵਿੱਚ ਪਾ ਕੇ ਕੋਇਲੇ ਕਰਕੇ ਸਾੜ ਦੇਵੇ॥ ੯੦॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੰਗਲ ਦੀ ਅੱਗ ਨਾਲ ਸੜੀ ਹੋਈ ਲੱਕੜ ਖੜ੍ਹੀ ਪੁਕਾਰ ਕਰਦੀ ਹੈ ਕਿ ਹੇ ਪ੍ਰਭੂ! ਮੈਂ ਕਿਤੇ ਫਿਰ ਤੋਂ ਲੁਹਾਰ ਦੇ ਵੱਸ ਨਾ ਪੈ ਜਾਵਾਂ, ਜਿਹੜਾ ਮੈਨੂੰ ਪਹਿਲਾਂ ਹੀ ਸੜੀ ਹੋਈ ਨੂੰ ਦੁਬਾਰਾ ਭੱਠੀ ਵਿੱਚ ਪਾ ਕੇ ਕੋਇਲੇ ਕਰਕੇ ਸਾੜ ਦੇਵੇ॥ ੯੦॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- जंगल की आग से जली हुई लकड़ी खड़ी पुकार करती है कि हे प्रभु! मैं कहीं फिर से लोहार (काल) के वश में न पड़ जाऊँ, जो मुझे पहले से जली हुई को दोबारा भट्टी में डालकर कोयला करके जला दे॥ ९०॥',
       en: 'Satguru Kabir Saheb proclaims: The log burnt in the forest fire cries out, pleading not to fall into the blacksmith\'s hands again, lest he thrust already burnt wood into the furnace to burn it to coal once more. ||90||',
     },
@@ -4468,7 +4468,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਮਨ ਦੇ ਇੱਕ ਅਹੰਕਾਰ ਦੇ ਮਰਨ ਨਾਲ ਦੋ (ਮਾਨ ਅਤੇ ਅਪਮਾਨ) ਮਰ ਜਾਂਦੇ ਹਨ। ਇਨ੍ਹਾਂ ਦੋਹਾਂ ਦੇ ਮਰਨ ਨਾਲ ਚਾਰ (ਕਾਮ, ਕ੍ਰੋਧ, ਲੋਭ, ਮੋਹ) ਮਰ ਜਾਂਦੇ ਹਨ। ਇਨ੍ਹਾਂ ਚਾਰਾਂ ਤੇ ਦੋਵਾਂ ਦੇ ਮਰਨ ਨਾਲ ਕੁੱਲ ਛੇ ਵਿਕਾਰ (ਚਾਰ ਮਰਦ ਤੇ ਦੋ ਨਾਰੀ - ਆਸ਼ਾ, ਤ੍ਰਿਸ਼ਨਾ) ਨਸ਼ਟ ਹੋ ਜਾਂਦੇ ਹਨ॥ ੯੧॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਮਨ ਦੇ ਇੱਕ ਅਹੰਕਾਰ ਦੇ ਮਰਨ ਨਾਲ ਦੋ (ਮਾਨ ਅਤੇ ਅਪਮਾਨ) ਮਰ ਜਾਂਦੇ ਹਨ। ਇਨ੍ਹਾਂ ਦੋਹਾਂ ਦੇ ਮਰਨ ਨਾਲ ਚਾਰ (ਕਾਮ, ਕ੍ਰੋਧ, ਲੋਭ, ਮੋਹ) ਮਰ ਜਾਂਦੇ ਹਨ। ਇਨ੍ਹਾਂ ਚਾਰਾਂ ਤੇ ਦੋਵਾਂ ਦੇ ਮਰਨ ਨਾਲ ਕੁੱਲ ਛੇ ਵਿਕਾਰ (ਚਾਰ ਮਰਦ ਤੇ ਦੋ ਨਾਰੀ - ਆਸ਼ਾ, ਤ੍ਰਿਸ਼ਨਾ) ਨਸ਼ਟ ਹੋ ਜਾਂਦੇ ਹਨ॥ ੯੧॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- हे कबीर! मन के एक अहंकार के मरने से दो (मान और अपमान) मर जाते हैं। इन दोनों के मरने से चार (काम, क्रोध, लोभ, मोह) मर जाते हैं। इस प्रकार कुल छह विकार (चार पुरुष और दो नारियां - आशा, तृष्णा) समाप्त हो जाते हैं॥ ९१॥',
       en: 'Satguru Kabir Saheb proclaims: O Kabir, when the single ego dies, two (honor and dishonor) die with it. When those two die, four (lust, anger, greed, attachment) die. Thus the entire six inner enemies (four male vices and two female desires of hope and thirst) are utterly destroyed. ||91||',
     },
@@ -4478,7 +4478,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Conquering the root ego automatically vanquishes lust, anger, greed, attachment, hope, and thirst.',
     },
     acharana: {
-      pb: 'ਸਤਿਗੁਰੂ ਦੇ ਗਿਆਨ ਨਾਲ ਆਪਣੇ ਮੂਲ ਅਹੰਕਾਰ ਨੂੰ ਮਿਟਾਓ।',
+      pb: 'ਸਤਗੁਰੂ ਦੇ ਗਿਆਨ ਨਾਲ ਆਪਣੇ ਮੂਲ ਅਹੰਕਾਰ ਨੂੰ ਮਿਟਾਓ।',
       hi: 'सतगुरु के ज्ञान से अपने मूल अहंकार को समाप्त करें।',
       en: 'Uproot the root ego through the Master\'s divine wisdom.',
     },
@@ -4533,7 +4533,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਸੰਸਾਰ ਨੂੰ ਚੰਗੀ ਤਰ੍ਹਾਂ ਵੇਖ-ਵੇਖ ਕੇ ਢੂੰਡਿਆ ਹੈ, ਪਰ ਕਿਤੇ ਵੀ ਮਨ ਨੂੰ ਸ਼ਾਂਤੀ ਦਾ ਅਸਲ ਟਿਕਾਣਾ ਨਹੀਂ ਮਿਲਿਆ। ਜਿਨ੍ਹਾਂ ਨੇ ਹਰੀ ਦਾ ਨਾਮ ਨਹੀਂ ਚੇਤਿਆ, ਉਹ ਹੋਰ ਕਿੱਥੇ-ਕਿੱਥੇ ਭਟਕਦੇ ਫਿਰਦੇ ਹਨ? (ਅਸਲ ਸ਼ਾਂਤੀ ਕੇਵਲ ਨਾਮ ਵਿੱਚ ਹੈ)॥ ੯੨॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਸੰਸਾਰ ਨੂੰ ਚੰਗੀ ਤਰ੍ਹਾਂ ਵੇਖ-ਵੇਖ ਕੇ ਢੂੰਡਿਆ ਹੈ, ਪਰ ਕਿਤੇ ਵੀ ਮਨ ਨੂੰ ਸ਼ਾਂਤੀ ਦਾ ਅਸਲ ਟਿਕਾਣਾ ਨਹੀਂ ਮਿਲਿਆ। ਜਿਨ੍ਹਾਂ ਨੇ ਹਰੀ ਦਾ ਨਾਮ ਨਹੀਂ ਚੇਤਿਆ, ਉਹ ਹੋਰ ਕਿੱਥੇ-ਕਿੱਥੇ ਭਟਕਦੇ ਫਿਰਦੇ ਹਨ? (ਅਸਲ ਸ਼ਾਂਤੀ ਕੇਵਲ ਨਾਮ ਵਿੱਚ ਹੈ)॥ ੯੨॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- संसार को भली-भांति देख-देख कर ढूंढ लिया है, किंतु कहीं भी मन को शांति का वास्तविक ठिकाना नहीं मिला। जिन लोगों ने भगवान का नाम स्मरण नहीं किया, वे व्यर्थ ही अन्यत्र कहां-कहां भटक रहे हैं?॥ ९२॥',
       en: 'Satguru Kabir Saheb proclaims: I have searched the entire world thoroughly, but found no true sanctuary of peace anywhere. Those who do not remember the Divine Name—where else are they pointlessly wandering? ||92||',
     },
@@ -4606,7 +4606,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਸਾਧੂ (ਪੂਰਨ ਸੰਤ) ਦੀ ਸੰਗਤ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ, ਜੋ ਅੰਤ ਨੂੰ (ਜੀਵ ਦਾ) ਸਾਥ ਨਿਭਾਉਂਦੀ ਹੈ ਅਤੇ ਪਾਰ ਲੰਘਾਉਂਦੀ ਹੈ। ਪ੍ਰੰਤੂ ਪ੍ਰਭੂ ਤੋਂ ਟੁੱਟੇ ਹੋਏ ਸਾਕਤ ਦੀ ਸੰਗਤ ਕਦੀ ਨਾ ਕਰੋ, ਜਿਸ ਤੋਂ ਆਤਮਕ ਨਾਸ਼ ਹੁੰਦਾ ਹੈ॥ ੯੩॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਸਾਧੂ (ਪੂਰਨ ਸੰਤ) ਦੀ ਸੰਗਤ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ, ਜੋ ਅੰਤ ਨੂੰ (ਜੀਵ ਦਾ) ਸਾਥ ਨਿਭਾਉਂਦੀ ਹੈ ਅਤੇ ਪਾਰ ਲੰਘਾਉਂਦੀ ਹੈ। ਪ੍ਰੰਤੂ ਪ੍ਰਭੂ ਤੋਂ ਟੁੱਟੇ ਹੋਏ ਸਾਕਤ ਦੀ ਸੰਗਤ ਕਦੀ ਨਾ ਕਰੋ, ਜਿਸ ਤੋਂ ਆਤਮਕ ਨਾਸ਼ ਹੁੰਦਾ ਹੈ॥ ੯੩॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- साधु (पूर्ण संत) की संगति करनी चाहिए, जो अंत में (जीव का) साथ निभाती है और पार लगाती है। परंतु परमात्मा से विमुख साकत (विकारी) की संगति कभी न करें, जिससे आत्मिक विनाश होता है॥ ९३॥',
       en: 'Satguru Kabir Saheb proclaims: Keep company with the holy Saints, for they alone sustain and carry you safely across to liberation at the end. Never keep company with the godless materialist, which leads only to spiritual destruction. ||93||',
     },
@@ -4679,7 +4679,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਨ੍ਹਾਂ ਮਨੁੱਖਾਂ ਨੇ ਜਗਤ ਵਿੱਚ ਸੱਚੀ ਸੂਝ ਪ੍ਰਾਪਤ ਕਰਕੇ ਪ੍ਰਭੂ ਨੂੰ ਚੇਤਿਆ ਹੈ, ਉਹ ਜਗਤ ਵਿੱਚ ਨਿਰਲੇਪ ਰਹਿੰਦੇ ਹੋਏ ਵੀ ਪ੍ਰਭੂ ਵਿੱਚ ਸਮਾਏ ਰਹਿੰਦੇ ਹਨ। ਪਰ ਜਿਨ੍ਹਾਂ ਨੇ ਹਰੀ ਦਾ ਨਾਮ ਨਹੀਂ ਚੇਤਿਆ, ਉਹ ਇਸ ਸੰਸਾਰ ਵਿੱਚ ਵਿਅਰਥ ਹੀ ਜੰਮ ਕੇ ਆਏ ਹਨ॥ ੯੪॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਨ੍ਹਾਂ ਮਨੁੱਖਾਂ ਨੇ ਜਗਤ ਵਿੱਚ ਸੱਚੀ ਸੂਝ ਪ੍ਰਾਪਤ ਕਰਕੇ ਪ੍ਰਭੂ ਨੂੰ ਚੇਤਿਆ ਹੈ, ਉਹ ਜਗਤ ਵਿੱਚ ਨਿਰਲੇਪ ਰਹਿੰਦੇ ਹੋਏ ਵੀ ਪ੍ਰਭੂ ਵਿੱਚ ਸਮਾਏ ਰਹਿੰਦੇ ਹਨ। ਪਰ ਜਿਨ੍ਹਾਂ ਨੇ ਹਰੀ ਦਾ ਨਾਮ ਨਹੀਂ ਚੇਤਿਆ, ਉਹ ਇਸ ਸੰਸਾਰ ਵਿੱਚ ਵਿਅਰਥ ਹੀ ਜੰਮ ਕੇ ਆਏ ਹਨ॥ ੯੪॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- जिन मनुष्यों ने जगत में सच्ची सूझ-बूझ पाकर परमात्मा का स्मरण किया है, वे संसार में रहते हुए भी उससे निर्लेप रहकर प्रभु में लीन रहते हैं। किंतु जिन्होंने भगवान का नाम स्मरण नहीं किया, उनका संसार में जन्म लेना व्यर्थ और निष्फल गया है॥ ९४॥',
       en: 'Satguru Kabir Saheb proclaims: Those who remember the Lord in this world with true discernment remain detached and absorbed in Him while living in the world. But those who do not remember the Divine Name are born in vain. ||94||',
     },
@@ -4752,7 +4752,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਕੇਵਲ ਪ੍ਰਮਾਤਮਾ ਦੀ ਹੀ ਆਸ (ਭਰੋਸਾ) ਰੱਖਣੀ ਚਾਹੀਦੀ ਹੈ, ਬਾਕੀ ਸਾਰੀਆਂ ਦੁਨਿਆਵੀ ਆਸਾਂ ਨਿਰਾਸਤਾ ਵੱਲ ਲੈ ਜਾਂਦੀਆਂ ਹਨ। ਜਿਹੜੇ ਮਨੁੱਖ ਪ੍ਰਭੂ ਦੇ ਨਾਮ ਤੋਂ ਬੇਮੁਖ ਰਹਿੰਦੇ ਹਨ, ਉਹ ਮਾਨੋ ਆਤਮਿਕ ਨਰਕਾਂ ਵਿੱਚ ਪੈਂਦੇ ਹਨ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਕੇਵਲ ਪ੍ਰਮਾਤਮਾ ਦੀ ਹੀ ਆਸ (ਭਰੋਸਾ) ਰੱਖਣੀ ਚਾਹੀਦੀ ਹੈ, ਬਾਕੀ ਸਾਰੀਆਂ ਦੁਨਿਆਵੀ ਆਸਾਂ ਨਿਰਾਸਤਾ ਵੱਲ ਲੈ ਜਾਂਦੀਆਂ ਹਨ। ਜਿਹੜੇ ਮਨੁੱਖ ਪ੍ਰਭੂ ਦੇ ਨਾਮ ਤੋਂ ਬੇਮੁਖ ਰਹਿੰਦੇ ਹਨ, ਉਹ ਮਾਨੋ ਆਤਮਿਕ ਨਰਕਾਂ ਵਿੱਚ ਪੈਂਦੇ ਹਨ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- केवल परमात्मा की ही आशा (भरोसा) रखनी चाहिए, बाकी अन्य सभी कामनाएं निराशा देने वाली हैं। जो मनुष्य भगवान के नाम से विमुख रहते हैं, वे मानो आत्मिक नरकों में गिरते हैं।',
       en: 'Satguru Kabir Saheb proclaims: Hope and reliance should be placed in the Lord alone; all other expectations lead to despair. Those who remain indifferent to the Divine Name fall into spiritual suffering and hell.',
     },
@@ -4825,7 +4825,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਅਸੀਂ ਦੁਨਿਆਵੀ ਚੇਲੇ, ਸਾਕ-ਸੰਬੰਧੀ ਅਤੇ ਮਿੱਤਰ ਤਾਂ ਬਹੁਤ ਬਣਾ ਲਏ, ਪਰ ਪ੍ਰਭੂ ਨੂੰ ਆਪਣਾ ਮਿੱਤਰ ਨਾ ਬਣਾਇਆ। ਜਦ ਅਸੀਂ ਪ੍ਰਭੂ ਨੂੰ ਮਿਲਣ ਲਈ ਤੁਰੇ ਤਾਂ ਰਾਹ ਵਿੱਚ ਹੀ ਮਨ ਮਾਇਕ ਪਦਾਰਥਾਂ ਵਿੱਚ ਅਟਕ ਗਿਆ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਅਸੀਂ ਦੁਨਿਆਵੀ ਚੇਲੇ, ਸਾਕ-ਸੰਬੰਧੀ ਅਤੇ ਮਿੱਤਰ ਤਾਂ ਬਹੁਤ ਬਣਾ ਲਏ, ਪਰ ਪ੍ਰਭੂ ਨੂੰ ਆਪਣਾ ਮਿੱਤਰ ਨਾ ਬਣਾਇਆ। ਜਦ ਅਸੀਂ ਪ੍ਰਭੂ ਨੂੰ ਮਿਲਣ ਲਈ ਤੁਰੇ ਤਾਂ ਰਾਹ ਵਿੱਚ ਹੀ ਮਨ ਮਾਇਕ ਪਦਾਰਥਾਂ ਵਿੱਚ ਅਟਕ ਗਿਆ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-हमने दुनियावी चेले, सगे-संबंधी और मित्र तो बहुत बना लिए, परंतु भगवान को अपना मित्र नहीं बनाया। जब हम प्रभु से मिलने के लिए चले थे, तब मार्ग में ही हमारा मन सांसारिक मोह में उलझ कर रह गया।',
       en: 'Satguru Kabir Saheb proclaims: We made numerous worldly friends, disciples, and relatives, but never made the Divine our Friend. Setting out to meet the Lord, our mind got trapped midway in worldly distractions.',
     },
@@ -4898,7 +4898,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮਨੁੱਖ ਦਾ ਵਿਚਾਰਾ ਯਤਨ ਕੀ ਕਰ ਸਕਦਾ ਹੈ ਜੇਕਰ ਪ੍ਰਮਾਤਮਾ ਆਪ ਸਹਾਇਤਾ ਨਾ ਕਰੇ? ਅਸੀਂ ਰੁੱਖ ਦੀ ਜਿਸ ਜਿਸ ਟਾਹਣੀ ਉੱਤੇ (ਚੜ੍ਹਨ ਲਈ) ਪੈਰ ਰੱਖਦੇ ਹਾਂ, ਉਹੀ ਟਾਹਣੀ ਟੁੱਟ ਜਾਂਦੀ ਹੈ (ਭਾਵ ਬਿਨਾਂ ਪ੍ਰਭੂ ਕਿਰਪਾ ਦੇ ਸਾਰੇ ਕਰਮ ਅਧੂਰੇ ਰਹਿ ਜਾਂਦੇ ਹਨ)।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮਨੁੱਖ ਦਾ ਵਿਚਾਰਾ ਯਤਨ ਕੀ ਕਰ ਸਕਦਾ ਹੈ ਜੇਕਰ ਪ੍ਰਮਾਤਮਾ ਆਪ ਸਹਾਇਤਾ ਨਾ ਕਰੇ? ਅਸੀਂ ਰੁੱਖ ਦੀ ਜਿਸ ਜਿਸ ਟਾਹਣੀ ਉੱਤੇ (ਚੜ੍ਹਨ ਲਈ) ਪੈਰ ਰੱਖਦੇ ਹਾਂ, ਉਹੀ ਟਾਹਣੀ ਟੁੱਟ ਜਾਂਦੀ ਹੈ (ਭਾਵ ਬਿਨਾਂ ਪ੍ਰਭੂ ਕਿਰਪਾ ਦੇ ਸਾਰੇ ਕਰਮ ਅਧੂਰੇ ਰਹਿ ਜਾਂਦੇ ਹਨ)।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-मनुष्य का बेचारा प्रयास क्या कर सकता है यदि परमात्मा स्वयं सहायता न करे? हम पेड़ की जिस-जिस टहनी पर पैर रखते हैं, वही टहनी टूट जाती है (अर्थात बिना प्रभु कृपा के सभी साधन विफल हो जाते हैं)।',
       en: 'Satguru Kabir Saheb proclaims: What can helpless human effort accomplish if the Lord does not extend His grace? Whichever branch we step on breaks and snaps (without divine aid, all human strivings fail).',
     },
@@ -4979,7 +4979,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਜਿਹੜੇ ਮਨੁੱਖ ਹੋਰਨਾਂ ਨੂੰ ਤਾਂ ਉਪਦੇਸ਼ ਦਿੰਦੇ ਹਨ ਪਰ ਆਪ ਉਸ ’ਤੇ ਅਮਲ ਨਹੀਂ ਕਰਦੇ, ਉਨ੍ਹਾਂ ਦੇ ਮੂੰਹ ਵਿੱਚ ਰੇਤ ਪੈਂਦੀ ਹੈ (ਉਹ ਨਿੰਦਣਯੋਗ ਹੁੰਦੇ ਹਨ)। ਉਹ ਪਰਾਈ ਪੂੰਜੀ ਸੰਭਾਲਦਿਆਂ-ਸੰਭਾਲਦਿਆਂ ਆਪਣੇ ਘਰ ਦਾ ਖੇਤ (ਆਪਣਾ ਜੀਵਨ) ਗੁਆ ਬੈਠਦੇ ਹਨ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਜਿਹੜੇ ਮਨੁੱਖ ਹੋਰਨਾਂ ਨੂੰ ਤਾਂ ਉਪਦੇਸ਼ ਦਿੰਦੇ ਹਨ ਪਰ ਆਪ ਉਸ ’ਤੇ ਅਮਲ ਨਹੀਂ ਕਰਦੇ, ਉਨ੍ਹਾਂ ਦੇ ਮੂੰਹ ਵਿੱਚ ਰੇਤ ਪੈਂਦੀ ਹੈ (ਉਹ ਨਿੰਦਣਯੋਗ ਹੁੰਦੇ ਹਨ)। ਉਹ ਪਰਾਈ ਪੂੰਜੀ ਸੰਭਾਲਦਿਆਂ-ਸੰਭਾਲਦਿਆਂ ਆਪਣੇ ਘਰ ਦਾ ਖੇਤ (ਆਪਣਾ ਜੀਵਨ) ਗੁਆ ਬੈਠਦੇ ਹਨ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- हे कबीर! जो मनुष्य दूसरों को तो उपदेश देते हैं किंतु स्वयं आचरण नहीं करते, उनके मुख में रेत पड़ती है (वे अपमानित होते हैं)। वे दूसरों की पूंजी संभालते-संभाल्ते अपने घर का खेत (अपना जीवन) बर्बाद कर लेते हैं।',
       en: 'Satguru Kabir Saheb proclaims: O Kabir! Those who preach to others but do not practice it themselves suffer disgrace. Preserving borrowed knowledge, they ruin their own field of the heart (neglecting spiritual practice).',
     },
@@ -5052,7 +5052,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਭਾਵੇਂ ਮੈਨੂੰ ਰੁੱਖੀ-ਸੁੱਕੀ (ਭੂਸੀ) ਖਾਣੀ ਪਵੇ, ਮੈਂ ਸੰਤਾਂ ਦੀ ਸੰਗਤ ਵਿੱਚ ਹੀ ਰਹਾਂਗਾ। ਜੋ ਹੋਣਾ ਹੈ ਉਹ ਹੋਵੇਗਾ, ਪਰ ਮੈਂ ਕਦਾਚਿਤ ਵੀ ਪ੍ਰਭੂ ਤੋਂ ਵਿਮੁਖ ਸਾਕਤ ਦੀ ਸੰਗਤ ਵਿੱਚ ਨਹੀਂ ਜਾਵਾਂਗਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਭਾਵੇਂ ਮੈਨੂੰ ਰੁੱਖੀ-ਸੁੱਕੀ (ਭੂਸੀ) ਖਾਣੀ ਪਵੇ, ਮੈਂ ਸੰਤਾਂ ਦੀ ਸੰਗਤ ਵਿੱਚ ਹੀ ਰਹਾਂਗਾ। ਜੋ ਹੋਣਾ ਹੈ ਉਹ ਹੋਵੇਗਾ, ਪਰ ਮੈਂ ਕਦਾਚਿਤ ਵੀ ਪ੍ਰਭੂ ਤੋਂ ਵਿਮੁਖ ਸਾਕਤ ਦੀ ਸੰਗਤ ਵਿੱਚ ਨਹੀਂ ਜਾਵਾਂਗਾ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-चाहे मुझे रूखी-सूखी (अनाज का छिलका या सूखी रोटी) खानी पड़े, मैं संतों की संगति में ही रहूंगा। जो होना है वह होगा, किंतु मैं कदापि परमात्मा से विमुख साकत की संगति में नहीं जाऊंगा।',
       en: 'Satguru Kabir Saheb proclaims: Even if I must eat dry husk, I will dwell in the holy company of saints. Whatever is destined will happen, but I will never keep company with the godless.',
     },
@@ -5125,7 +5125,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਸੰਤਾਂ ਦੀ ਸੰਗਤ ਕਰਨ ਨਾਲ ਪ੍ਰਮਾਤਮਾ ਨਾਲ ਪ੍ਰੇਮ ਦਿਨੋ-ਦਿਨ ਦੂਣਾ ਹੁੰਦਾ ਹੈ। ਪਰ ਪ੍ਰਭੂ ਤੋਂ ਵਿਮੁਖ ਮਨੁੱਖ ਕਾਲੇ ਕੰਬਲ ਵਾਂਗ ਹੁੰਦਾ ਹੈ, ਜਿਸ ਨੂੰ ਕਿੰਨਾ ਵੀ ਧੋ ਲਈਏ ਉਹ ਕਦੇ ਚਿੱਟਾ (ਨਿਰਮਲ) ਨਹੀਂ ਹੁੰਦਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਸੰਤਾਂ ਦੀ ਸੰਗਤ ਕਰਨ ਨਾਲ ਪ੍ਰਮਾਤਮਾ ਨਾਲ ਪ੍ਰੇਮ ਦਿਨੋ-ਦਿਨ ਦੂਣਾ ਹੁੰਦਾ ਹੈ। ਪਰ ਪ੍ਰਭੂ ਤੋਂ ਵਿਮੁਖ ਮਨੁੱਖ ਕਾਲੇ ਕੰਬਲ ਵਾਂਗ ਹੁੰਦਾ ਹੈ, ਜਿਸ ਨੂੰ ਕਿੰਨਾ ਵੀ ਧੋ ਲਈਏ ਉਹ ਕਦੇ ਚਿੱਟਾ (ਨਿਰਮਲ) ਨਹੀਂ ਹੁੰਦਾ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-संतों की संगति करने से परमात्मा से प्रेम दिन-प्रतिदिन दोगुना होता है। किंतु परमात्मा से विमुख मनुष्य काले कंबल के समान होता है, जिसे कितना भी धोएं वह कभी सफेद (निर्मल) नहीं होता।',
       en: 'Satguru Kabir Saheb proclaims: In the company of saints, love for the Divine doubles day by day. But the godless person is like a black blanket which, no matter how much it is washed, never becomes white.',
     },
@@ -5140,7 +5140,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Polish and cleanse your heart through regular satsang.',
     },
     samarpan: {
-      pb: 'ਸਤਿਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਜੁੜ ਕੇ ਆਪਣੇ ਅੰਦਰੋਂ ਮੈਲ ਧੋਵੋ।',
+      pb: 'ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਜੁੜ ਕੇ ਆਪਣੇ ਅੰਦਰੋਂ ਮੈਲ ਧੋਵੋ।',
       hi: 'सतगुरु के चरणों में जुड़कर अपने अंदर से मैल धोएं।',
       en: 'Connecting with Satguru, wash away all inner impurities.',
     },
@@ -5198,7 +5198,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੇਕਰ ਤੂੰ ਆਪਣਾ ਮਨ ਨਹੀਂ ਮੁੰਨਿਆ (ਵਿਕਾਰਾਂ ਤੋਂ ਖ਼ਾਲੀ ਨਹੀਂ ਕੀਤਾ) ਤਾਂ ਸਿਰ ਦੇ ਵਾਲ ਕਿਉਂ ਮੁਨਾਏ ਹਨ? ਜੋ ਕੁਝ ਵੀ ਚੰਗਾ ਜਾਂ ਮੰਦਾ ਕਰਦਾ ਹੈ ਉਹ ਮਨ ਹੀ ਕਰਦਾ ਹੈ, ਸਿਰ ਮੁਨਾਉਣਾ ਤਾਂ ਵਿਅਰਥ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੇਕਰ ਤੂੰ ਆਪਣਾ ਮਨ ਨਹੀਂ ਮੁੰਨਿਆ (ਵਿਕਾਰਾਂ ਤੋਂ ਖ਼ਾਲੀ ਨਹੀਂ ਕੀਤਾ) ਤਾਂ ਸਿਰ ਦੇ ਵਾਲ ਕਿਉਂ ਮੁਨਾਏ ਹਨ? ਜੋ ਕੁਝ ਵੀ ਚੰਗਾ ਜਾਂ ਮੰਦਾ ਕਰਦਾ ਹੈ ਉਹ ਮਨ ਹੀ ਕਰਦਾ ਹੈ, ਸਿਰ ਮੁਨਾਉਣਾ ਤਾਂ ਵਿਅਰਥ ਹੈ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-यदि तूने अपना मन नहीं मुंडा (विकारों से मुक्त नहीं किया) तो सिर के बाल क्यों मुंडाए हैं? जो कुछ भी अच्छा या बुरा करता है वह मन ही करता है, सिर मुंडाना तो व्यर्थ है।',
       en: 'Satguru Kabir Saheb proclaims: If you have not shaved your mind of vices, why shave the hair of your head? Whatever is done—good or bad—is done by the mind; shaving the head is utterly useless.',
     },
@@ -5271,7 +5271,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪ੍ਰਮਾਤਮਾ ਦਾ ਨਾਮ ਕਦੇ ਨਾ ਛੱਡੀਏ, ਭਾਵੇਂ ਸਰੀਰ ਅਤੇ ਧਨ ਸਭ ਕੁਝ ਨਸ਼ਟ ਹੋ ਜਾਵੇ ਤਾਂ ਵੀ ਭਾਵੇਂ ਹੋ ਜਾਵੇ। ਸਾਡਾ ਚਿੱਤ ਪ੍ਰਭੂ ਦੇ ਚਰਨ ਕਮਲਾਂ ਵਿੱਚ ਵਿੰਨ੍ਹਿਆ ਗਿਆ ਹੈ ਅਤੇ ਅਸੀਂ ਰਾਮ ਦੇ ਨਾਮ ਵਿੱਚ ਹੀ ਸਮਾਏ ਹੋਏ ਹਾਂ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪ੍ਰਮਾਤਮਾ ਦਾ ਨਾਮ ਕਦੇ ਨਾ ਛੱਡੀਏ, ਭਾਵੇਂ ਸਰੀਰ ਅਤੇ ਧਨ ਸਭ ਕੁਝ ਨਸ਼ਟ ਹੋ ਜਾਵੇ ਤਾਂ ਵੀ ਭਾਵੇਂ ਹੋ ਜਾਵੇ। ਸਾਡਾ ਚਿੱਤ ਪ੍ਰਭੂ ਦੇ ਚਰਨ ਕਮਲਾਂ ਵਿੱਚ ਵਿੰਨ੍ਹਿਆ ਗਿਆ ਹੈ ਅਤੇ ਅਸੀਂ ਰਾਮ ਦੇ ਨਾਮ ਵਿੱਚ ਹੀ ਸਮਾਏ ਹੋਏ ਹਾਂ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-परमात्मा का नाम कभी न छोड़ें, भले ही शरीर और धन सब कुछ नष्ट हो जाए। हमारा चित्त प्रभु के चरण कमलों में विंध गया है और हम राम के नाम में ही लीन हैं।',
       en: 'Satguru Kabir Saheb proclaims: Never forsake the Lord, even if body and wealth perish. Our consciousness is pierced and bound to His lotus feet, and we remain absorbed in the Divine Name.',
     },
@@ -5344,7 +5344,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਅਸੀਂ ਸਰੀਰ ਦਾ ਜਿਹੜਾ ਵਾਜਾ (ਸੰਕਲਪਾਂ-ਵਿਕਲਪਾਂ ਦਾ) ਵਜਾਉਂਦੇ ਸੀ, ਉਸ ਦੀਆਂ ਸਾਰੀਆਂ ਮੋਹ ਰੂਪੀ ਤਾਰਾਂ ਟੁੱਟ ਗਈਆਂ ਹਨ। ਹੁਣ ਵਿਚਾਰਾ ਵਾਜਾ ਕੀ ਕਰ ਸਕਦਾ ਹੈ ਜਦ ਇਸ ਨੂੰ ਵਜਾਉਣ ਵਾਲਾ (ਜੀਵ) ਹੀ ਚਲਾ ਗਿਆ ਹੈ?',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਅਸੀਂ ਸਰੀਰ ਦਾ ਜਿਹੜਾ ਵਾਜਾ (ਸੰਕਲਪਾਂ-ਵਿਕਲਪਾਂ ਦਾ) ਵਜਾਉਂਦੇ ਸੀ, ਉਸ ਦੀਆਂ ਸਾਰੀਆਂ ਮੋਹ ਰੂਪੀ ਤਾਰਾਂ ਟੁੱਟ ਗਈਆਂ ਹਨ। ਹੁਣ ਵਿਚਾਰਾ ਵਾਜਾ ਕੀ ਕਰ ਸਕਦਾ ਹੈ ਜਦ ਇਸ ਨੂੰ ਵਜਾਉਣ ਵਾਲਾ (ਜੀਵ) ਹੀ ਚਲਾ ਗਿਆ ਹੈ?',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-हमने शरीर का जो बाजा (संकल्प-विकल्पों का) बजाया था, उसकी मोह रूपी सभी तारें टूट चुकी हैं। अब बेचारा बाजा क्या करे जब इसे बजाने वाला (प्राण) ही चला गया है?',
       en: 'Satguru Kabir Saheb proclaims: The strings of attachment on the musical instrument of our body have snapped. What can the helpless instrument do now that the Player has departed?',
     },
@@ -5417,7 +5417,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਉਸ ਗੁਰੂ ਦਾ ਸਿਰ ਮੁੰਨ ਦੇਣਾ ਚਾਹੀਦਾ ਹੈ (ਉਸ ਦਾ ਤ੍ਰਿਸਕਾਰ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ) ਜਿਸ ਪਾਸੋਂ ਮਨ ਦਾ ਭਰਮ ਨਵਿਰਤ ਨਹੀਂ ਹੁੰਦਾ। ਐਸੇ ਗੁਰੂ ਆਪ ਤਾਂ ਚਾਰੇ ਵੇਦਾਂ ਦੇ ਕਰਮਕਾਂਡ ਵਿੱਚ ਡੁੱਬੇ ਹੀ ਹਨ, ਨਾਲੇ ਆਪਣੇ ਚੇਲਿਆਂ ਨੂੰ ਵੀ ਰੋੜ੍ਹ ਕੇ ਲੈ ਜਾਂਦੇ ਹਨ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਉਸ ਗੁਰੂ ਦਾ ਸਿਰ ਮੁੰਨ ਦੇਣਾ ਚਾਹੀਦਾ ਹੈ (ਉਸ ਦਾ ਤ੍ਰਿਸਕਾਰ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ) ਜਿਸ ਪਾਸੋਂ ਮਨ ਦਾ ਭਰਮ ਨਵਿਰਤ ਨਹੀਂ ਹੁੰਦਾ। ਐਸੇ ਗੁਰੂ ਆਪ ਤਾਂ ਚਾਰੇ ਵੇਦਾਂ ਦੇ ਕਰਮਕਾਂਡ ਵਿੱਚ ਡੁੱਬੇ ਹੀ ਹਨ, ਨਾਲੇ ਆਪਣੇ ਚੇਲਿਆਂ ਨੂੰ ਵੀ ਰੋੜ੍ਹ ਕੇ ਲੈ ਜਾਂਦੇ ਹਨ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-ऐसे गुरु का सिर मुंड देना चाहिए (उसका तिरस्कार करना चाहिए) जिससे मन का भ्रम दूर नहीं होता। ऐसे गुरु स्वयं तो चारों वेदों के कर्मकांड में डूबे ही हैं, साथ ही अपने चेलों को भी डुबो देते हैं।',
       en: 'Satguru Kabir Saheb proclaims: Condemn that guru whose teachings do not dispel mental doubt. Such gurus themselves drown in ritualistic dogmas, and sweep their disciples away with them into spiritual ruin.',
     },
@@ -5427,12 +5427,12 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'A true Guru dispels inner darkness and bestows divine wisdom. Shun ritualistic hypocrisy.',
     },
     acharana: {
-      pb: 'ਸਤਿਗੁਰੂ ਦੇ ਸੱਚੇ ਸ਼ਬਦ ਨੂੰ ਪਛਾਣੋ ਅਤੇ ਪਾਖੰਡੀ ਅਡੰਬਰਾਂ ਤੋਂ ਮੁਕਤ ਹੋਵੋ।',
+      pb: 'ਸਤਗੁਰੂ ਦੇ ਸੱਚੇ ਸ਼ਬਦ ਨੂੰ ਪਛਾਣੋ ਅਤੇ ਪਾਖੰਡੀ ਅਡੰਬਰਾਂ ਤੋਂ ਮੁਕਤ ਹੋਵੋ।',
       hi: 'सतगुरु के सच्चे शब्द को पहचानें और पाखंडी आडंबरों से मुक्त हों।',
       en: 'Recognize the authentic Word of the Satguru and free yourself from empty rituals.',
     },
     samarpan: {
-      pb: 'ਪੂਰਨ ਸਤਿਗੁਰੂ ਦੀ ਸ਼ਰਨ ਵਿੱਚ ਜਾ ਕੇ ਆਪਣਾ ਜੀਵਨ ਸਫल ਕਰੋ।',
+      pb: 'ਪੂਰਨ ਸਤਗੁਰੂ ਦੀ ਸ਼ਰਨ ਵਿੱਚ ਜਾ ਕੇ ਆਪਣਾ ਜੀਵਨ ਸਫल ਕਰੋ।',
       hi: 'पूर्ण सतगुरु की शरण में जाकर अपना जीवन सफल बनाएं।',
       en: 'Seek refuge in the complete Satguru to crown your life with success.',
     },
@@ -5490,7 +5490,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮਨੁੱਖ ਨੇ ਜਿਤਨੇ ਵੀ ਪਾਪ ਕੀਤੇ ਸਨ ਅਤੇ ਆਪਣੇ ਹਿਰਦੇ ਵਿੱਚ ਲੁਕਾ ਕੇ ਰੱਖੇ ਸਨ, ਉਹ ਸਾਰੇ ਆਖਿਰਕਾਰ ਪ੍ਰਗਟ ਹੋ ਜਾਂਦੇ ਹਨ, ਜਦ ਧਰਮਰਾਜ (ਕਰਮਾਂ ਦਾ ਨਿਆਂ) ਪੁੱਛਦਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮਨੁੱਖ ਨੇ ਜਿਤਨੇ ਵੀ ਪਾਪ ਕੀਤੇ ਸਨ ਅਤੇ ਆਪਣੇ ਹਿਰਦੇ ਵਿੱਚ ਲੁਕਾ ਕੇ ਰੱਖੇ ਸਨ, ਉਹ ਸਾਰੇ ਆਖਿਰਕਾਰ ਪ੍ਰਗਟ ਹੋ ਜਾਂਦੇ ਹਨ, ਜਦ ਧਰਮਰਾਜ (ਕਰਮਾਂ ਦਾ ਨਿਆਂ) ਪੁੱਛਦਾ ਹੈ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-मनुष्य ने जितने भी पाप किए थे और अपने हृदय में छिपाकर रखे थे, वे सब अंततः प्रकट हो जाते हैं, जब धर्मराज (कर्मों का न्याय) पूछताछ करता है।',
       en: 'Satguru Kabir Saheb proclaims: All sins that a person commits and tries to hide secretly within the heart are ultimately exposed when the divine Arbiter of karma calls for the accounting.',
     },
@@ -5563,7 +5563,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮਨੁੱਖ ਨੇ ਪ੍ਰਭੂ ਦਾ ਸਿਮਰਨ ਛੱਡ ਕੇ ਬਹੁਤ ਪਰਿਵਾਰ ਪਾਲਿਆ। ਪਰਿਵਾਰ ਦੇ ਧੰਧੇ ਕਰਦਿਆਂ-ਕਰਦਿਆਂ ਹੀ ਉਮਰ ਬੀਤ ਗਈ, ਅੰਤ ਨੂੰ ਨਾ ਕੋਈ ਭਾਈ ਰਿਹਾ ਤੇ ਨਾ ਕੋਈ ਸਾਕ-ਸੰਬੰਧੀ ਨਾਲ ਗਿਆ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮਨੁੱਖ ਨੇ ਪ੍ਰਭੂ ਦਾ ਸਿਮਰਨ ਛੱਡ ਕੇ ਬਹੁਤ ਪਰਿਵਾਰ ਪਾਲਿਆ। ਪਰਿਵਾਰ ਦੇ ਧੰਧੇ ਕਰਦਿਆਂ-ਕਰਦਿਆਂ ਹੀ ਉਮਰ ਬੀਤ ਗਈ, ਅੰਤ ਨੂੰ ਨਾ ਕੋਈ ਭਾਈ ਰਿਹਾ ਤੇ ਨਾ ਕੋਈ ਸਾਕ-ਸੰਬੰਧੀ ਨਾਲ ਗਿਆ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-मनुष्य ने भगवान का स्मरण छोड़कर बहुत परिवार पाला। परिवार के धंधे करते-करते ही आयु बीत गई, अंत में न कोई भाई रहा और न कोई सगा-संबंधी साथ गया।',
       en: 'Satguru Kabir Saheb proclaims: Forsaking divine remembrance, a person nurtures a large family. Spending life busy in worldly chores, in the end neither brother nor relative goes along with the soul.',
     },
@@ -5636,7 +5636,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਜਿਹੜੀ ਇਸਤ੍ਰੀ ਹਰੀ ਦਾ ਸਿਮਰਨ ਛੱਡ ਕੇ ਰਾਤ ਨੂੰ ਮਸਾਣਾਂ ਵਿੱਚ ਜਾ ਕੇ (ਭੂਤਾਂ-ਪ੍ਰੇਤਾਂ ਦੀ) ਪੂਜਾ ਕਰਦੀ ਹੈ, ਉਹ ਅਗਲੇ ਜਨਮ ਵਿੱਚ ਸੱਪਣੀ ਬਣਦੀ ਹੈ ਅਤੇ ਆਪਣੇ ਹੀ ਬੱਚਿਆਂ ਨੂੰ ਖਾਂਦੀ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਜਿਹੜੀ ਇਸਤ੍ਰੀ ਹਰੀ ਦਾ ਸਿਮਰਨ ਛੱਡ ਕੇ ਰਾਤ ਨੂੰ ਮਸਾਣਾਂ ਵਿੱਚ ਜਾ ਕੇ (ਭੂਤਾਂ-ਪ੍ਰੇਤਾਂ ਦੀ) ਪੂਜਾ ਕਰਦੀ ਹੈ, ਉਹ ਅਗਲੇ ਜਨਮ ਵਿੱਚ ਸੱਪਣੀ ਬਣਦੀ ਹੈ ਅਤੇ ਆਪਣੇ ਹੀ ਬੱਚਿਆਂ ਨੂੰ ਖਾਂਦੀ ਹੈ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- हे कबीर! जो स्त्री भगवान का स्मरण छोड़कर रात को श्मशान में जाकर (तांत्रिक अनुष्ठान) करती है, वह अगले जन्म में सर्पिणी बनती है और अपने ही बच्चों को खाती है।',
       en: 'Satguru Kabir Saheb proclaims: O Kabir! A woman who abandons divine remembrance to perform night vigils in cremation grounds (superstitious rituals) is reborn as a venomous serpent that consumes its own offspring.',
     },
@@ -5709,7 +5709,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਜਿਹੜੀ ਇਸਤ੍ਰੀ ਪ੍ਰਮਾਤਮਾ ਦਾ ਸਿਮਰਨ ਛੱਡ ਕੇ (ਦੇਵੀ ਆਦਿ ਦੇ) ਕਰਮਕਾਂਡੀ ਵਰਤ ਰੱਖਦੀ ਹੈ, ਉਹ ਅਗਲੇ ਜਨਮ ਵਿੱਚ ਖੋਤੀ ਬਣਦੀ ਹੈ ਅਤੇ ਆਪਣੀ ਪਿੱਠ ਉੱਤੇ ਭਾਰੁ ਚੁੱਕਦੀ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਜਿਹੜੀ ਇਸਤ੍ਰੀ ਪ੍ਰਮਾਤਮਾ ਦਾ ਸਿਮਰਨ ਛੱਡ ਕੇ (ਦੇਵੀ ਆਦਿ ਦੇ) ਕਰਮਕਾਂਡੀ ਵਰਤ ਰੱਖਦੀ ਹੈ, ਉਹ ਅਗਲੇ ਜਨਮ ਵਿੱਚ ਖੋਤੀ ਬਣਦੀ ਹੈ ਅਤੇ ਆਪਣੀ ਪਿੱਠ ਉੱਤੇ ਭਾਰੁ ਚੁੱਕਦੀ ਹੈ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- हे कबीर! जो स्त्री भगवान का स्मरण छोड़कर (देवी आदि के) कर्मकांडी व्रत रखती है, वह अगले जन्म में गधी बनती है और अपनी पीठ पर भारी बोझ उठाती है।',
       en: 'Satguru Kabir Saheb proclaims: O Kabir! A woman who abandons divine remembrance to keep ritualistic fasts is reborn as a donkey, bearing heavy loads upon her back.',
     },
@@ -5782,7 +5782,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੇ ਤੇਰੇ ਪਾਸ ਬਹੁਤ ਚਤੁਰਾਈ ਹੈ, ਤਾਂ ਹੇ ਭਾਈ! ਹਰੀ ਨੂੰ ਆਪਣੇ ਹਿਰਦੇ ਵਿੱਚ ਜਪ। ਪ੍ਰਭੂ ਦਾ ਸਿਮਰਨ ਕਰਨਾ ਸੂਲੀ ਉੱਤੇ ਖੇਡਣ (ਤਲਵਾਰ ਦੀ ਧਾਰ ’ਤੇ ਚੱਲਣ) ਦੇ ਬਰਾਬਰ ਹੈ; ਜੇ ਇਸ ਤੋਂ ਡਿੱਗ ਪਵੇਂ (ਨਾਮ ਭੁੱਲ ਜਾਏ) ਤਾਂ ਹੋਰ ਕੋਈ ਠਾਹਰ (ਆਸਰਾ) ਨਹੀਂ ਮਿਲਦੀ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੇ ਤੇਰੇ ਪਾਸ ਬਹੁਤ ਚਤੁਰਾਈ ਹੈ, ਤਾਂ ਹੇ ਭਾਈ! ਹਰੀ ਨੂੰ ਆਪਣੇ ਹਿਰਦੇ ਵਿੱਚ ਜਪ। ਪ੍ਰਭੂ ਦਾ ਸਿਮਰਨ ਕਰਨਾ ਸੂਲੀ ਉੱਤੇ ਖੇਡਣ (ਤਲਵਾਰ ਦੀ ਧਾਰ ’ਤੇ ਚੱਲਣ) ਦੇ ਬਰਾਬਰ ਹੈ; ਜੇ ਇਸ ਤੋਂ ਡਿੱਗ ਪਵੇਂ (ਨਾਮ ਭੁੱਲ ਜਾਏ) ਤਾਂ ਹੋਰ ਕੋਈ ਠਾਹਰ (ਆਸਰਾ) ਨਹੀਂ ਮਿਲਦੀ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-यदि तेरे पास बहुत चतुराई है, तो हे भाई! भगवान का स्मरण अपने हृदय में कर। प्रभु का सिमरन करना सूली पर खेलने (तलवार की धार पर चलने) के समान है; यदि इससे गिर पड़े (नाम भूल जाए) तो कोई अन्य ठिकाना (आश्रय) नहीं मिलता।',
       en: 'Satguru Kabir Saheb proclaims: If you possess true wisdom, chant the Lord\'s Name within your heart. Practicing divine devotion is like walking on the razor\'s edge; if you fall (forget the Lord), there is no other refuge.',
     },
@@ -5855,7 +5855,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਉਹੀ ਮੂੰਹ ਧੰਨ ਹੈ (ਭਾਗਾਂ ਵਾਲਾ ਹੈ) ਜਿਸ ਮੂੰਹ ਨਾਲ ਪ੍ਰਭੂ ਦਾ ਨਾਮ ਉਚਾਰਿਆ ਜਾਂਦਾ ਹੈ। ਸਰੀਰ ਵਿਚਾਰੇ ਦੀ ਤਾਂ ਕੀ ਗੱਲ ਹੈ, ਜਿਸ ਨਗਰ ਵਿੱਚ ਰਾਮ ਦਾ ਨਾਮ ਲਿਆ ਜਾਂਦਾ ਹੈ, ਉਹ ਸਾਰਾ ਨਗਰ ਹੀ ਪਵਿੱਤਰ ਹੋ ਜਾਂਦਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਉਹੀ ਮੂੰਹ ਧੰਨ ਹੈ (ਭਾਗਾਂ ਵਾਲਾ ਹੈ) ਜਿਸ ਮੂੰਹ ਨਾਲ ਪ੍ਰਭੂ ਦਾ ਨਾਮ ਉਚਾਰਿਆ ਜਾਂਦਾ ਹੈ। ਸਰੀਰ ਵਿਚਾਰੇ ਦੀ ਤਾਂ ਕੀ ਗੱਲ ਹੈ, ਜਿਸ ਨਗਰ ਵਿੱਚ ਰਾਮ ਦਾ ਨਾਮ ਲਿਆ ਜਾਂਦਾ ਹੈ, ਉਹ ਸਾਰਾ ਨਗਰ ਹੀ ਪਵਿੱਤਰ ਹੋ ਜਾਂਦਾ ਹੈ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-वही मुख धन्य (सौभाग्यशाली) है जिस मुख से भगवान का नाम उच्चारित किया जाता है। शरीर बेचारे की क्या बात है, जिस नगर में राम का नाम लिया जाता है, वह संपूर्ण नगर ही पवित्र हो जाता है।',
       en: 'Satguru Kabir Saheb proclaims: Blessed is that mouth which utters the Divine Name. What to speak of the frail body alone—the entire town where the Lord\'s Name is chanted becomes sanctified.',
     },
@@ -5928,7 +5928,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਉਹੀ ਕੁਲ ਚੰਗੀ (ਸ੍ਰੇਸ਼ਠ) ਹੈ ਜਿਸ ਕੁਲ ਵਿੱਚ ਪ੍ਰਮਾਤਮਾ ਦਾ ਭਗਤ ਪੈਦਾ ਹੁੰਦਾ ਹੈ। ਜਿਸ ਕੁਲ ਵਿੱਚ ਪ੍ਰਭੂ ਦਾ ਭਗਤ ਪੈਦਾ ਨਹੀਂ ਹੁੰਦਾ, ਉਹ ਕੁਲ ਜੰਗਲੀ ਢੱਕ ਅਤੇ ਪਲਾਸ ਦੇ ਬੂਟਿਆਂ ਵਾਂਗ ਨਿਸਫਲ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਉਹੀ ਕੁਲ ਚੰਗੀ (ਸ੍ਰੇਸ਼ਠ) ਹੈ ਜਿਸ ਕੁਲ ਵਿੱਚ ਪ੍ਰਮਾਤਮਾ ਦਾ ਭਗਤ ਪੈਦਾ ਹੁੰਦਾ ਹੈ। ਜਿਸ ਕੁਲ ਵਿੱਚ ਪ੍ਰਭੂ ਦਾ ਭਗਤ ਪੈਦਾ ਨਹੀਂ ਹੁੰਦਾ, ਉਹ ਕੁਲ ਜੰਗਲੀ ਢੱਕ ਅਤੇ ਪਲਾਸ ਦੇ ਬੂਟਿਆਂ ਵਾਂਗ ਨਿਸਫਲ ਹੈ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-वही कुल अच्छा (श्रेष्ठ) है जिस कुल में भगवान का भक्त पैदा होता है। जिस कुल में प्रभु का भक्त पैदा नहीं होता, वह कुल जंगली ढाक और पलास के पौधों के समान निष्फल है।',
       en: 'Satguru Kabir Saheb proclaims: That family is truly noble in which a devotee of God is born. A family that produces no devotee is as barren and fruitless as the wild Dhak and Palash trees.',
     },
@@ -6001,7 +6001,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਘੋੜੇ, ਹਾਥੀ ਅਤੇ ਅਨੇਕਾਂ ਸਵਾਰੀਆਂ ਹੋਣ ਅਤੇ ਲੱਖਾਂ ਝੰਡੇ (ਰਾਜ-ਭਾਗ ਦੀ ਸ਼ਾਨ) ਝੂਲਦੇ ਹੋਣ, ਇਸ (ਦੁਨਿਆਵੀ ਰਾਜ-ਸੁਖ) ਨਾਲੋਂ ਭੀਖ ਮੰਗ ਕੇ ਗੁਜ਼ਾਰਾ ਕਰਨਾ ਵੀ ਚੰਗਾ ਹੈ ਜੇਕਰ ਦਿਨ ਪ੍ਰਮਾਤਮਾ ਦਾ ਸਿਮਰਨ ਕਰਦਿਆਂ ਬੀਤਣ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਘੋੜੇ, ਹਾਥੀ ਅਤੇ ਅਨੇਕਾਂ ਸਵਾਰੀਆਂ ਹੋਣ ਅਤੇ ਲੱਖਾਂ ਝੰਡੇ (ਰਾਜ-ਭਾਗ ਦੀ ਸ਼ਾਨ) ਝੂਲਦੇ ਹੋਣ, ਇਸ (ਦੁਨਿਆਵੀ ਰਾਜ-ਸੁਖ) ਨਾਲੋਂ ਭੀਖ ਮੰਗ ਕੇ ਗੁਜ਼ਾਰਾ ਕਰਨਾ ਵੀ ਚੰਗਾ ਹੈ ਜੇਕਰ ਦਿਨ ਪ੍ਰਮਾਤਮਾ ਦਾ ਸਿਮਰਨ ਕਰਦਿਆਂ ਬੀਤਣ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-घोड़े, हाथी और अनेक सवारियां हों तथा लाखों झंडे (राज-पाट का वैभव) फहराते हों, इस (दुनियावी राज-सुख) की अपेक्षा भीख मांगकर गुजर-बसर करना भी श्रेष्ठ है यदि दिन परमात्मा का स्मरण करते हुए बीतें।',
       en: 'Satguru Kabir Saheb proclaims: Even possessing horses, elephants, imperial carriages, and millions of flags of sovereignty—such royal power is far inferior to begging if those days are spent in divine remembrance.',
     },
@@ -6074,7 +6074,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੈਂ ਢੋਲਕੀ ਮੋਢੇ ਉੱਤੇ ਚੁੱਕ ਕੇ (ਢੰਡੋਰਾ ਪਿੱਟ ਕੇ) ਸਾਰਾ ਜਗਤ ਫਿਰ ਆਇਆ ਹਾਂ ਅਤੇ ਸਭ ਕੁਝ ਚੰਗੀ ਤਰ੍ਹਾਂ ਠੋਕ-ਵਜਾ ਕੇ ਵੇਖ ਲਿਆ ਹੈ; ਸੰਸਾਰ ਵਿੱਚ ਅਸਲ ਵਿੱਚ ਕੋਈ ਕਿਸੇ ਦਾ ਨਹੀਂ ਹੈ (ਸਭ ਮੋਹ ਦੇ ਨਾਤੇ ਹਨ)।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੈਂ ਢੋਲਕੀ ਮੋਢੇ ਉੱਤੇ ਚੁੱਕ ਕੇ (ਢੰਡੋਰਾ ਪਿੱਟ ਕੇ) ਸਾਰਾ ਜਗਤ ਫਿਰ ਆਇਆ ਹਾਂ ਅਤੇ ਸਭ ਕੁਝ ਚੰਗੀ ਤਰ੍ਹਾਂ ਠੋਕ-ਵਜਾ ਕੇ ਵੇਖ ਲਿਆ ਹੈ; ਸੰਸਾਰ ਵਿੱਚ ਅਸਲ ਵਿੱਚ ਕੋਈ ਕਿਸੇ ਦਾ ਨਹੀਂ ਹੈ (ਸਭ ਮੋਹ ਦੇ ਨਾਤੇ ਹਨ)।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-मैं ढोलक कंधे पर उठाकर (ढिंढोरा पीटकर) संपूर्ण जगत घूम आया हूँ और सब कुछ भली-भांति ठोक-बजा कर देख लिया है; संसार में वास्तव में कोई किसी का नहीं है (सब मोह के नाते हैं)।',
       en: 'Satguru Kabir Saheb proclaims: I have wandered across the entire world carrying a drum on my shoulder, thoroughly testing and examining everything; in truth, no one belongs to anyone else in worldly attachments.',
     },
@@ -6244,12 +6244,12 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'The true heroic battle is fought within against the inner demons of lust, anger, greed, attachment, and pride.',
     },
     acharana: {
-      pb: 'ਮੁਸੀਬਤਾਂ ਤੇ ਪਰਤਾਵਿਆਂ ਵਿੱਚ ਵੀ ਸਤਿਗੁਰੂ ਦੇ ਸੱਚੇ ਮਾਰਗ ‘ਤੇ ਅਡੋਲ ਰਹੋ।',
+      pb: 'ਮੁਸੀਬਤਾਂ ਤੇ ਪਰਤਾਵਿਆਂ ਵਿੱਚ ਵੀ ਸਤਗੁਰੂ ਦੇ ਸੱਚੇ ਮਾਰਗ ‘ਤੇ ਅਡੋਲ ਰਹੋ।',
       hi: 'मुसीबतों और प्रलोभनों के सम्मुख भी सत्य के मार्ग पर अडिग रहें।',
       en: 'Stand unwavering on the path of truth through all hardships.',
     },
     samarpan: {
-      pb: 'ਸਤਿਗੁਰੂ ਦੇ ਹੁਕਮ ਵਿੱਚ ਆਪਣੇ ਮਨ ਦੇ ਸਾਰੇ ਵਿਕਾਰਾਂ ਨੂੰ ਭੇਟ ਕਰਕੇ ਸੱਚੇ ਸੂਰਮੇ ਬਣੋ।',
+      pb: 'ਸਤਗੁਰੂ ਦੇ ਹੁਕਮ ਵਿੱਚ ਆਪਣੇ ਮਨ ਦੇ ਸਾਰੇ ਵਿਕਾਰਾਂ ਨੂੰ ਭੇਟ ਕਰਕੇ ਸੱਚੇ ਸੂਰਮੇ ਬਣੋ।',
       hi: 'सतगुरु के पावन चरणों में अपने समस्त विकारों को समर्पित कर शूरवीर बनें।',
       en: 'Surrender all inner weaknesses at the feet of Satguru to emerge victorious.',
     },
@@ -6307,7 +6307,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਜੀਵਨ ਰੂਪੀ ਰਸਤੇ ਵਿੱਚ ਨਾਮ-ਰੂਪੀ ਮੋਤੀ (ਸ਼ੁਭ ਗੁਣ) ਖਿੰਡਰੇ ਪਏ ਹਨ, ਪਰ ਕੋਈ ਅਗਿਆਨੀ (ਅੰਨ੍ਹਾ) ਜੀਵ ਉੱਧਰ ਆ ਨਿਕਲਿਆ। ਪ੍ਰਮਾਤਮਾ ਦੀ ਕਿਰਪਾ-ਜੋਤ ਤੋਂ ਬਿਨਾਂ ਉਹ ਮਨੁੱਖ ਸਾਰੇ ਸ਼ੁਭ ਗੁਣਾਂ ਨੂੰ ਲੰਘ ਕੇ ਅੱਗੇ ਨਿਕਲ ਜਾਂਦਾ ਹੈ ਪਰ ਉਨ੍ਹਾਂ ਨੂੰ ਗ੍ਰਹਿਣ ਨਹੀਂ ਕਰਦਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਜੀਵਨ ਰੂਪੀ ਰਸਤੇ ਵਿੱਚ ਨਾਮ-ਰੂਪੀ ਮੋਤੀ (ਸ਼ੁਭ ਗੁਣ) ਖਿੰਡਰੇ ਪਏ ਹਨ, ਪਰ ਕੋਈ ਅਗਿਆਨੀ (ਅੰਨ੍ਹਾ) ਜੀਵ ਉੱਧਰ ਆ ਨਿਕਲਿਆ। ਪ੍ਰਮਾਤਮਾ ਦੀ ਕਿਰਪਾ-ਜੋਤ ਤੋਂ ਬਿਨਾਂ ਉਹ ਮਨੁੱਖ ਸਾਰੇ ਸ਼ੁਭ ਗੁਣਾਂ ਨੂੰ ਲੰਘ ਕੇ ਅੱਗੇ ਨਿਕਲ ਜਾਂਦਾ ਹੈ ਪਰ ਉਨ੍ਹਾਂ ਨੂੰ ਗ੍ਰਹਿਣ ਨਹੀਂ ਕਰਦਾ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- हे कबीर! जीवन रूपी मार्ग पर नाम रूपी मोती (शुभ गुण) बिखरे पड़े हैं, किंतु कोई अज्ञानी (अंधा) जीव उधर आ निकला। परमात्मा की कृपा-ज्योति के बिना वह मनुष्य समस्तशुभ गुणों की उपेक्षा करके आगे निकल जाता है किंतु उन्हें ग्रहण नहीं करता।',
       en: 'Satguru Kabir Saheb proclaims: O Kabir! Pearls of divine wisdom are scattered along the path of life, but an ignorant, blind soul passes by them. Without the radiant light of divine grace, the person walks right past all virtues without gathering them.',
     },
@@ -6365,7 +6365,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       {
         word: 'ਕਮਾਲੁ / कमालु',
         meaning: {
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਪੁੱਤਰ (ਕਮਾਲ)',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਪੁੱਤਰ (ਕਮਾਲ)',
           hi: 'सतगुरु कबीर साहेब का पुत्र (कमाल)',
           en: 'Kamal, Kabir\'s son',
         },
@@ -6380,7 +6380,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਕਬੀਰ ਦਾ (ਆਤਮਿਕ) ਬੰਸ ਡੁੱਬ ਗਿਆ ਹੈ ਕਿਉਂਕਿ ਘਰ ਵਿੱਚ ਕਮਾਲ (ਪੁੱਤਰ) ਪੈਦਾ ਹੋਇਆ ਹੈ, ਜਿਸ ਨੇ ਪ੍ਰਮਾਤਮਾ ਦਾ ਸਿਮਰਨ ਛੱਡ ਕੇ (ਸੰਸਾਰਕ ਮੋਹ ਅਤੇ) ਮਾਇਆ ਦਾ ਮਾਲ ਘਰ ਵਿੱਚ ਲਿਆ ਕੇ ਜੋੜ ਲਿਆ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਕਬੀਰ ਦਾ (ਆਤਮਿਕ) ਬੰਸ ਡੁੱਬ ਗਿਆ ਹੈ ਕਿਉਂਕਿ ਘਰ ਵਿੱਚ ਕਮਾਲ (ਪੁੱਤਰ) ਪੈਦਾ ਹੋਇਆ ਹੈ, ਜਿਸ ਨੇ ਪ੍ਰਮਾਤਮਾ ਦਾ ਸਿਮਰਨ ਛੱਡ ਕੇ (ਸੰਸਾਰਕ ਮੋਹ ਅਤੇ) ਮਾਇਆ ਦਾ ਮਾਲ ਘਰ ਵਿੱਚ ਲਿਆ ਕੇ ਜੋੜ ਲਿਆ ਹੈ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-कबीर का (आध्यात्मिक) वंश डूब गया है क्योंकि घर में कमाल (पुत्र) पैदा हुआ है, जिसने भगवान का स्मरण छोड़कर (सांसारिक मोह और) माया का धन घर में लाकर एकत्र कर लिया है।',
       en: 'Satguru Kabir Saheb proclaims: My spiritual lineage is sinking because son Kamal has been born, who, forsaking divine remembrance, has brought home worldly wealth and materialistic attachment.',
     },
@@ -6453,7 +6453,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੇਕਰ ਸੰਤਾਂ ਨੂੰ ਮਿਲਣ ਜਾਣਾ ਹੋਵੇ ਤਾਂ ਨਾਲ ਕਿਸੇ ਦੁਨਿਆਵੀ ਸਾਥੀ ਨੂੰ ਨਾ ਲਿਜਾਓ (ਇਕੱਲੇ, ਨਿਰਮਲ ਮਨ ਨਾਲ ਜਾਓ)। ਘਰੋਂ ਪੈਰ ਪੁੱਟ ਕੇ ਕਦੇ ਪਿੱਛੇ ਪੈਰ ਨਾ ਰੱਖੋ (ਵਾਪਸ ਨਾ ਮੁੜੋ), ਅੱਗੇ ਭਾਵੇਂ ਜੋ ਕੁਝ ਵੀ ਹੋਵੇ, ਸਹਾਰੋ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੇਕਰ ਸੰਤਾਂ ਨੂੰ ਮਿਲਣ ਜਾਣਾ ਹੋਵੇ ਤਾਂ ਨਾਲ ਕਿਸੇ ਦੁਨਿਆਵੀ ਸਾਥੀ ਨੂੰ ਨਾ ਲਿਜਾਓ (ਇਕੱਲੇ, ਨਿਰਮਲ ਮਨ ਨਾਲ ਜਾਓ)। ਘਰੋਂ ਪੈਰ ਪੁੱਟ ਕੇ ਕਦੇ ਪਿੱਛੇ ਪੈਰ ਨਾ ਰੱਖੋ (ਵਾਪਸ ਨਾ ਮੁੜੋ), ਅੱਗੇ ਭਾਵੇਂ ਜੋ ਕੁਝ ਵੀ ਹੋਵੇ, ਸਹਾਰੋ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-यदि संतों से मिलने जाना हो तो साथ किसी दुनियावी साथी को न ले जाएं (अकेले, निर्मल मन से जाएं)। घर से कदम बढ़ाकर कभी पीछे पैर न रखें (वापस न लौटें), आगे चाहे जो कुछ भी हो, उसका सामना करें।',
       en: 'Satguru Kabir Saheb proclaims: When going to visit holy saints, take no worldly companion along. Step forward with resolute devotion and never turn back, come what may.',
     },
@@ -6463,7 +6463,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Absolute determination and single-minded focus are essential in seeking spiritual truth.',
     },
     acharana: {
-      pb: 'ਸਤਿਗੁਰੂ ਦੇ ਮਾਰਗ ਉੱਤੇ ਬਿਨਾਂ ਕਿਸੇ ਸੰਕੋਚ ਜਾਂ ਦੁਚਿਤੀ ਦੇ ਅੱਗੇ ਵਧੋ।',
+      pb: 'ਸਤਗੁਰੂ ਦੇ ਮਾਰਗ ਉੱਤੇ ਬਿਨਾਂ ਕਿਸੇ ਸੰਕੋਚ ਜਾਂ ਦੁਚਿਤੀ ਦੇ ਅੱਗੇ ਵਧੋ।',
       hi: 'सतगुरु के मार्ग पर बिना किसी संकोच या दुविधा के आगे बढ़ें।',
       en: 'Walk fearlessly and without hesitation on the path of truth.',
     },
@@ -6526,7 +6526,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਮਾਇਆ-ਮੋਹ ਦੀ ਜਿਸ ਰੱਸੀ ਨਾਲ ਸਾਰਾ ਜਗਤ ਬੱਧਾ ਹੋਇਆ ਹੈ, ਤੂੰ ਆਪਣੇ ਆਪ ਨੂੰ ਉਸ ਨਾਲ ਨਾ ਬੰਨ੍ਹੀਂ। ਨਹੀਂ ਤਾਂ ਇਹ ਸੋਨੇ ਵਰਗਾ ਕੀਮਤੀ ਸਰੀਰ ਲੂਣ ਅਤੇ ਆਟੇ ਵਾਂਗ (ਪਾਣੀ ਵਿੱਚ ਘੁਲ ਕੇ) ਬਿਨਾਂ ਮੁੱਲ ਹੀ ਨਸ਼ਟ ਹੋ ਜਾਵੇਗਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਮਾਇਆ-ਮੋਹ ਦੀ ਜਿਸ ਰੱਸੀ ਨਾਲ ਸਾਰਾ ਜਗਤ ਬੱਧਾ ਹੋਇਆ ਹੈ, ਤੂੰ ਆਪਣੇ ਆਪ ਨੂੰ ਉਸ ਨਾਲ ਨਾ ਬੰਨ੍ਹੀਂ। ਨਹੀਂ ਤਾਂ ਇਹ ਸੋਨੇ ਵਰਗਾ ਕੀਮਤੀ ਸਰੀਰ ਲੂਣ ਅਤੇ ਆਟੇ ਵਾਂਗ (ਪਾਣੀ ਵਿੱਚ ਘੁਲ ਕੇ) ਬਿਨਾਂ ਮੁੱਲ ਹੀ ਨਸ਼ਟ ਹੋ ਜਾਵੇਗਾ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- हे कबीर! माया-मोह की जिस रस्सी से सारा जगत बंधा हुआ है, तू अपने आपको उससे न बांधना। अन्यथा यह सोने के समान मूल्यवान शरीर नमक और आटे की भांति (पानी में घुलकर) व्यर्थ ही नष्ट हो जाएगा।',
       en: 'Satguru Kabir Saheb proclaims: O Kabir! Do not bind yourself with the same rope of worldly illusion that ties down the whole world. Otherwise, this precious gold-like body will dissolve and be wasted away like salt or flour in water.',
     },
@@ -6599,7 +6599,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਦ ਹੰਸ (ਜੀਵਾਤਮਾ) ਸਰੀਰ ਛੱਡ ਕੇ ਉੱਡ ਜਾਂਦਾ ਹੈ ਅਤੇ ਸਰੀਰ ਨੂੰ ਮਿੱਟੀ ਵਿੱਚ ਦਬਾ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ (ਜਾਂ ਸਾੜ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ), ਤਾਂ ਵੀ ਮਨੁੱਖ ਇਸ਼ਾਰਿਆਂ ਨਾਲ ਸੰਬੰਧੀਆਂ ਨੂੰ ਘਰ ਦੀ ਸੰਭਾਲ ਸਮਝਾਉਂਦਾ ਹੈ। ਅੰਤ ਵੇਲੇ ਵੀ ਮਨੁੱਖ ਅੱਖਾਂ ਦੀ ਕੰਗਾਲਤਾ (ਲਾਲਚ) ਨਹੀਂ ਛੱਡਦਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਦ ਹੰਸ (ਜੀਵਾਤਮਾ) ਸਰੀਰ ਛੱਡ ਕੇ ਉੱਡ ਜਾਂਦਾ ਹੈ ਅਤੇ ਸਰੀਰ ਨੂੰ ਮਿੱਟੀ ਵਿੱਚ ਦਬਾ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ (ਜਾਂ ਸਾੜ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ), ਤਾਂ ਵੀ ਮਨੁੱਖ ਇਸ਼ਾਰਿਆਂ ਨਾਲ ਸੰਬੰਧੀਆਂ ਨੂੰ ਘਰ ਦੀ ਸੰਭਾਲ ਸਮਝਾਉਂਦਾ ਹੈ। ਅੰਤ ਵੇਲੇ ਵੀ ਮਨੁੱਖ ਅੱਖਾਂ ਦੀ ਕੰਗਾਲਤਾ (ਲਾਲਚ) ਨਹੀਂ ਛੱਡਦਾ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-जब हंस (जीवात्मा) शरीर छोड़कर उड़ जाता है और शरीर को मिट्टी में दबा दिया जाता है (या दाह-संस्कार कर दिया जाता है), तब भी मनुष्य संकेतों से संबंधियों को घर की संभाल समझाता है। अंत समय में भी मनुष्य आंखों की कंगालता (मोह-लोभ) नहीं छोड़ता।',
       en: 'Satguru Kabir Saheb proclaims: When the soul-swan departs and the body is buried or cremated, even then the dying person signals instructions to relatives about worldly affairs. Even at the final moment, the eyes do not let go of greed and attachment.',
     },
@@ -6672,7 +6672,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਬੇਨਤੀ ਕਰਦੇ ਹਨ-ਹੇ ਪ੍ਰਭੂ! ਮੈਂ ਆਪਣੀਆਂ ਅੱਖਾਂ ਨਾਲ ਤੈਨੂੰ ਹੀ ਵੇਖਦਾ ਰਹਾਂ, ਕੰਨਾਂ ਨਾਲ ਤੇਰਾ ਨਾਮ ਸੁਣਦਾ ਰਹਾਂ, ਬੈਠ ਕੇ ਜ਼ਬਾਨ ਨਾਲ ਤੇਰਾ ਨਾਮ ਉਚਾਰਦਾ ਰਹਾਂ ਅਤੇ ਤੇਰੇ ਚਰਨ ਕਮਲਾਂ ਨੂੰ ਆਪਣੇ ਹਿਰਦੇ ਵਿੱਚ ਵਸਾਈ ਰੱਖਾਂ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਬੇਨਤੀ ਕਰਦੇ ਹਨ-ਹੇ ਪ੍ਰਭੂ! ਮੈਂ ਆਪਣੀਆਂ ਅੱਖਾਂ ਨਾਲ ਤੈਨੂੰ ਹੀ ਵੇਖਦਾ ਰਹਾਂ, ਕੰਨਾਂ ਨਾਲ ਤੇਰਾ ਨਾਮ ਸੁਣਦਾ ਰਹਾਂ, ਬੈਠ ਕੇ ਜ਼ਬਾਨ ਨਾਲ ਤੇਰਾ ਨਾਮ ਉਚਾਰਦਾ ਰਹਾਂ ਅਤੇ ਤੇਰੇ ਚਰਨ ਕਮਲਾਂ ਨੂੰ ਆਪਣੇ ਹਿਰਦੇ ਵਿੱਚ ਵਸਾਈ ਰੱਖਾਂ।',
       hi: 'सतगुरु कबीर साहेब प्रार्थना करते हैं-हे प्रभु! मैं अपनी आंखों से आपको ही देखता रहूं, कानों से आपका नाम सुनता रहूं, बैठकर जुबान से आपका नाम उच्चारित करता रहूं और आपके चरण कमलों को अपने हृदय में बसाए रखूं।',
       en: 'Satguru Kabir Saheb prays: O Lord, may my eyes ever behold You, my ears hear Your Name, my tongue utter Your praise, and my heart enshrine Your lotus feet as its permanent abode.',
     },
@@ -6730,7 +6730,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       {
         word: 'ਸਤਿਗੁਰ ਕੇ ਪਰਸਾਦਿ / सतिगुर के परसादि',
         meaning: {
-          pb: 'ਸਤਿਗੁਰੂ ਦੀ ਕਿਰਪਾ ਨਾਲ',
+          pb: 'ਸਤਗੁਰੂ ਦੀ ਕਿਰਪਾ ਨਾਲ',
           hi: 'सतगुरु की कृपा से',
           en: 'By the grace of the Satguru',
         },
@@ -6745,7 +6745,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਸਤਿਗੁਰੂ ਦੀ ਕਿਰਪਾ ਨਾਲ ਮੈਂ ਸੁਰਗ ਅਤੇ ਨਰਕ (ਦੇ ਚੱਕਰਾਂ) ਤੋਂ ਬਚ ਗਿਆ ਹਾਂ। ਮੈਂ ਮੁੱਢ ਤੋਂ ਲੈ ਕੇ ਅੰਤ ਤੱਕ (ਸਦਾ ਹੀ) ਪ੍ਰਭੂ ਦੇ ਚਰਨ ਕਮਲਾਂ ਦੀ ਮੌਜ (ਅਨੰਦ) ਵਿੱਚ ਮਸਤ ਰਹਿੰਦਾ ਹਾਂ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਸਤਗੁਰੂ ਦੀ ਕਿਰਪਾ ਨਾਲ ਮੈਂ ਸੁਰਗ ਅਤੇ ਨਰਕ (ਦੇ ਚੱਕਰਾਂ) ਤੋਂ ਬਚ ਗਿਆ ਹਾਂ। ਮੈਂ ਮੁੱਢ ਤੋਂ ਲੈ ਕੇ ਅੰਤ ਤੱਕ (ਸਦਾ ਹੀ) ਪ੍ਰਭੂ ਦੇ ਚਰਨ ਕਮਲਾਂ ਦੀ ਮੌਜ (ਅਨੰਦ) ਵਿੱਚ ਮਸਤ ਰਹਿੰਦਾ ਹਾਂ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-सतगुरु की कृपा से मैं स्वर्ग और नरक (के चक्रों) से बच गया हूँ। मैं आदि से अंत तक (सदैव) प्रभु के चरण कमलों की मौज (आनंद) में मग्न रहता हूँ।',
       en: 'Satguru Kabir Saheb proclaims: By the grace of the Satguru, I have transcended the illusions of heaven and hell. From beginning to end, I abide eternally in the blissful ecstasy of the Lord\'s lotus feet.',
     },
@@ -6755,7 +6755,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Divine love and remembrance grant ultimate liberation, far beyond mere heaven and hell.',
     },
     acharana: {
-      pb: 'ਸਤਿਗੁਰੂ ਦੀ ਸ਼ਰਨ ਵਿੱਚ ਆ ਕੇ ਪ੍ਰਭੂ ਭਗਤੀ ਦਾ ਅਨੰਦ ਮਾਣੋ।',
+      pb: 'ਸਤਗੁਰੂ ਦੀ ਸ਼ਰਨ ਵਿੱਚ ਆ ਕੇ ਪ੍ਰਭੂ ਭਗਤੀ ਦਾ ਅਨੰਦ ਮਾਣੋ।',
       hi: 'सतगुरु की शरण में आकर प्रभु भक्ति का आनंद लें।',
       en: 'Abiding in Satguru\'s sanctuary, savor the pure joy of divine devotion.',
     },
@@ -6818,7 +6818,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪ੍ਰਮਾਤਮਾ ਦੇ ਚਰਨ ਕਮਲਾਂ ਦੀ ਮੌਜ (ਅਨੰਦ) ਦਾ ਅੰਦਾਜ਼ਾ ਕਿਵੇਂ ਲਗਾਇਆ ਜਾ ਸਕਦਾ ਹੈ? ਇਸ ਨੂੰ ਬਚਨਾਂ ਨਾਲ ਕਹਿ ਕੇ ਬਿਆਨ ਕਰਨਾ ਸੋਭਦਾ ਨਹੀਂ (ਇਹ ਅਕਥਨੀਯ ਹੈ), ਇਹ ਤਾਂ ਖ਼ੁਦ ਅਨੁਭਵ ਕਰਨ ਨਾਲ ਹੀ ਪ੍ਰਮਾਣਿਕ ਹੁੰਦਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪ੍ਰਮਾਤਮਾ ਦੇ ਚਰਨ ਕਮਲਾਂ ਦੀ ਮੌਜ (ਅਨੰਦ) ਦਾ ਅੰਦਾਜ਼ਾ ਕਿਵੇਂ ਲਗਾਇਆ ਜਾ ਸਕਦਾ ਹੈ? ਇਸ ਨੂੰ ਬਚਨਾਂ ਨਾਲ ਕਹਿ ਕੇ ਬਿਆਨ ਕਰਨਾ ਸੋਭਦਾ ਨਹੀਂ (ਇਹ ਅਕਥਨੀਯ ਹੈ), ਇਹ ਤਾਂ ਖ਼ੁਦ ਅਨੁਭਵ ਕਰਨ ਨਾਲ ਹੀ ਪ੍ਰਮਾਣਿਕ ਹੁੰਦਾ ਹੈ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-प्रभु के चरण कमलों की मौज (आनंद) का अनुमान कैसे लगाया जा सकता है? इसे शब्दों में व्यक्त करना संभव नहीं (यह अकथनीय है), यह तो स्वयं अनुभव करने से ही प्रामाणिक होता है।',
       en: 'Satguru Kabir Saheb proclaims: How can the supreme bliss of divine lotus feet be estimated or described? It transcends words; experiencing it firsthand within the soul is the only true proof.',
     },
@@ -6891,7 +6891,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਇਸ (ਚਰਨ ਕਮਲਾਂ ਦੀ ਮੌਜ) ਨੂੰ ਵੇਖ ਕੇ ਮੈਂ ਕਿਸ ਨੂੰ ਜਾ ਕੇ ਦੱਸਾਂ? ਦੱਸਣ ਨਾਲ ਕੋਈ ਵਿਸ਼ਵਾਸ (ਪਤੀਆਰਾ) ਨਹੀਂ ਕਰਦਾ। ਇਸ ਲਈ ਪਰਮਾਤਮਾ ਜੈਸਾ ਹੈ, ਵੈਸਾ ਹੀ ਅਕਥ ਹੈ; ਮੈਂ ਤਾਂ ਪ੍ਰਸੰਨ ਹੋ ਕੇ ਸਦਾ ਉਸ ਦੇ ਗੁਣ ਹੀ ਗਾਉਂਦਾ ਰਹਿੰਦਾ ਹਾਂ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਇਸ (ਚਰਨ ਕਮਲਾਂ ਦੀ ਮੌਜ) ਨੂੰ ਵੇਖ ਕੇ ਮੈਂ ਕਿਸ ਨੂੰ ਜਾ ਕੇ ਦੱਸਾਂ? ਦੱਸਣ ਨਾਲ ਕੋਈ ਵਿਸ਼ਵਾਸ (ਪਤੀਆਰਾ) ਨਹੀਂ ਕਰਦਾ। ਇਸ ਲਈ ਪਰਮਾਤਮਾ ਜੈਸਾ ਹੈ, ਵੈਸਾ ਹੀ ਅਕਥ ਹੈ; ਮੈਂ ਤਾਂ ਪ੍ਰਸੰਨ ਹੋ ਕੇ ਸਦਾ ਉਸ ਦੇ ਗੁਣ ਹੀ ਗਾਉਂਦਾ ਰਹਿੰਦਾ ਹਾਂ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-इस (आनंद) को देखकर मैं किसको जाकर बताऊं? बताने से कोई विश्वास नहीं करता। इसलिए परमात्मा जैसा है, वैसा ही अकथ है; मैं तो प्रसन्न होकर सदा उसके गुण ही गाता रहता हूँ।',
       en: 'Satguru Kabir Saheb proclaims: Having witnessed this supreme bliss, to whom can I describe it? No one would believe it. Therefore, God is just as He is—ineffable. I simply remain joyful, singing His endless praises.',
     },
@@ -6964,7 +6964,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਵੇਂ ਕੂੰਜ (ਪੰਛੀ) ਚੋਗਾ ਵੀ ਚੁਗਦੀ ਹੈ ਅਤੇ ਨਾਲੇ ਆਪਣੇ ਬੱਚਿਆਂ ਨੂੰ ਯਾਦ ਰੱਖਦੀ ਹੈ, ਅਤੇ ਚੁਗਦਿਆਂ-ਚੁਗਦਿਆਂ ਫਿਰ ਬੱਚਿਆਂ ਦੀ ਯਾਦ ਵਿੱਚ ਤੜਫ਼ਦੀ ਹੈ; ਇਸੇ ਤਰ੍ਹਾਂ ਮਨੁੱਖ ਦਾ ਮਨ ਵੀ ਦੁਨਿਆਵੀ ਕਾਰ-ਵਿਹਾਰ ਕਰਦਿਆਂ ਮਾਇਆ ਦੀ ਮਮਤਾ ਵਿੱਚ ਜੁੜਿਆ ਰਹਿੰਦਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਵੇਂ ਕੂੰਜ (ਪੰਛੀ) ਚੋਗਾ ਵੀ ਚੁਗਦੀ ਹੈ ਅਤੇ ਨਾਲੇ ਆਪਣੇ ਬੱਚਿਆਂ ਨੂੰ ਯਾਦ ਰੱਖਦੀ ਹੈ, ਅਤੇ ਚੁਗਦਿਆਂ-ਚੁਗਦਿਆਂ ਫਿਰ ਬੱਚਿਆਂ ਦੀ ਯਾਦ ਵਿੱਚ ਤੜਫ਼ਦੀ ਹੈ; ਇਸੇ ਤਰ੍ਹਾਂ ਮਨੁੱਖ ਦਾ ਮਨ ਵੀ ਦੁਨਿਆਵੀ ਕਾਰ-ਵਿਹਾਰ ਕਰਦਿਆਂ ਮਾਇਆ ਦੀ ਮਮਤਾ ਵਿੱਚ ਜੁੜਿਆ ਰਹਿੰਦਾ ਹੈ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-जैसे कुंज (पक्षी) दाना भी चुगती है और साथ ही अपने बच्चों को याद रखती है, और चुगते-चुगते फिर बच्चों की याद में तड़पती है; इसी प्रकार मनुष्य का मन भी दुनियावी कार्य-व्यवहार करते हुए माया की ममता में जुड़ा रहता है।',
       en: 'Satguru Kabir Saheb proclaims: Just as the crane forages for food while constantly remembering and worrying about her young chicks, in the same way, the worldly mind remains deeply entangled in possessive attachment and greed.',
     },
@@ -7037,7 +7037,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਆਕਾਸ਼ ਵਿੱਚ ਘਣੇ ਬੱਦਲ ਛਾਏ ਹੋਏ ਹਨ ਅਤੇ ਮੀਂਹ ਵਰ੍ਹਨ ਨਾਲ ਸਾਰੇ ਸਰੋਵਰ ਤੇ ਤਲਾਅ ਭਰ ਗਏ ਹਨ, ਪਰ ਪਪੀਹਾ (ਆਪਣੀ ਖ਼ਾਸ ਬੂੰਦ ਲਈ) ਫਿਰ ਵੀ ਤਰਸਦਾ ਰਹਿੰਦਾ ਹੈ। (ਇਸੇ ਤਰ੍ਹਾਂ) ਜਿਹੜੇ ਮਨੁੱਖ ਸਰਬ-ਵਿਆਪਕ ਪ੍ਰਮਾਤਮਾ ਨੂੰ ਛੱਡ ਕੇ ਮਾਇਆ ਪਿੱਛੇ ਤਰਸਦੇ ਫਿਰਦੇ ਹਨ, ਉਨ੍ਹਾਂ ਦਾ ਕੀ ਹਾਲ ਹੋਵੇਗਾ?',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਆਕਾਸ਼ ਵਿੱਚ ਘਣੇ ਬੱਦਲ ਛਾਏ ਹੋਏ ਹਨ ਅਤੇ ਮੀਂਹ ਵਰ੍ਹਨ ਨਾਲ ਸਾਰੇ ਸਰੋਵਰ ਤੇ ਤਲਾਅ ਭਰ ਗਏ ਹਨ, ਪਰ ਪਪੀਹਾ (ਆਪਣੀ ਖ਼ਾਸ ਬੂੰਦ ਲਈ) ਫਿਰ ਵੀ ਤਰਸਦਾ ਰਹਿੰਦਾ ਹੈ। (ਇਸੇ ਤਰ੍ਹਾਂ) ਜਿਹੜੇ ਮਨੁੱਖ ਸਰਬ-ਵਿਆਪਕ ਪ੍ਰਮਾਤਮਾ ਨੂੰ ਛੱਡ ਕੇ ਮਾਇਆ ਪਿੱਛੇ ਤਰਸਦੇ ਫਿਰਦੇ ਹਨ, ਉਨ੍ਹਾਂ ਦਾ ਕੀ ਹਾਲ ਹੋਵੇਗਾ?',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-आकाश में घने बादल छाए हुए हैं और वर्षा होने से सभी सरोवर और तालाब भर गए हैं, किंतु पपीहा (अपनी विशेष बूंद के लिए) फिर भी तरसता रहता है। (इसी प्रकार) जो मनुष्य सर्वव्यापक परमात्मा को छोड़कर माया के पीछे तरसते फिरते हैं, उनका क्या हाल होगा?',
       en: 'Satguru Kabir Saheb proclaims: Dark clouds fill the sky and rain fills all lakes and ponds to the brim, yet the plover still pines away parched (for its single drop). Similarly, what will become of those who turn away from the all-pervading God and endlessly chase after worldly illusions?',
     },
@@ -7110,7 +7110,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਵੇਂ ਚਕਵੀ (ਪੰਛੀ) ਰਾਤ ਨੂੰ (ਆਪਣੇ ਸਾਥੀ ਨਾਲੋਂ) ਵਿਛੜਦੀ ਹੈ ਪਰ ਸਵੇਰਸਾਰ ਆ ਕੇ ਮਿਲ ਜਾਂਦੀ ਹੈ; ਪਰ ਜਿਹੜੇ ਮਨੁੱਖ ਅਗਿਆਨਤਾ ਕਾਰਨ ਪਰਮਾਤਮਾ ਨਾਲੋਂ ਵਿਛੜੇ ਹਨ, ਉਹ ਨਾ ਦਿਨ ਨੂੰ ਮਿਲਦੇ ਹਨ ਅਤੇ ਨਾ ਰਾਤ ਨੂੰ (ਕਦੇ ਵੀ ਪ੍ਰਭੂ ਸਿਮਰਨ ਵਿੱਚ ਨਹੀਂ ਜੁੜਦੇ)।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਵੇਂ ਚਕਵੀ (ਪੰਛੀ) ਰਾਤ ਨੂੰ (ਆਪਣੇ ਸਾਥੀ ਨਾਲੋਂ) ਵਿਛੜਦੀ ਹੈ ਪਰ ਸਵੇਰਸਾਰ ਆ ਕੇ ਮਿਲ ਜਾਂਦੀ ਹੈ; ਪਰ ਜਿਹੜੇ ਮਨੁੱਖ ਅਗਿਆਨਤਾ ਕਾਰਨ ਪਰਮਾਤਮਾ ਨਾਲੋਂ ਵਿਛੜੇ ਹਨ, ਉਹ ਨਾ ਦਿਨ ਨੂੰ ਮਿਲਦੇ ਹਨ ਅਤੇ ਨਾ ਰਾਤ ਨੂੰ (ਕਦੇ ਵੀ ਪ੍ਰਭੂ ਸਿਮਰਨ ਵਿੱਚ ਨਹੀਂ ਜੁੜਦੇ)।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-जैसे चकवी (पक्षी) रात को (अपने साथी से) बिछड़ती है किंतु प्रातःकाल आकर मिल जाती है; किंतु जो मनुष्य अज्ञानतावश परमात्मा से बिछड़े हैं, वे न दिन को मिलते हैं और न रात को (कभी भी प्रभु सिमरन से नहीं जुड़ते)।',
       en: 'Satguru Kabir Saheb proclaims: Just as the chakvi bird separates from its mate at night but reunites at dawn, those souls estranged from God due to ignorance remain separated day and night, never uniting in divine remembrance.',
     },
@@ -7183,7 +7183,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਹੇ ਸੰਖ! ਸਮੁੰਦਰ ਤੋਂ ਵਿਛੜ ਕੇ ਤੂੰ ਸਮੁੰਦਰ ਦੇ ਅੰਦਰ ਹੀ ਰਹੁ (ਕਿਉਂ ਬਾਹਰ ਆਉਂਦਾ ਹੈਂ?) ਨਹੀਂ ਤਾਂ ਮੰਦਰ-ਮੰਦਰ ਵਿੱਚ ਸੂਰਜ ਚੜ੍ਹਦਿਆਂ ਹੀ ਲੋਕਾਂ ਦੇ ਹੱਥਾਂ ਵਿੱਚ ਪੈ ਕੇ ਤੂੰ ਧਾਹਾਂ ਮਾਰ ਕੇ ਰੋਵੇਂਗਾ (ਵਿਛੋੜੇ ਦਾ ਦੁੱਖ ਭੋਗੇਂਗਾ)।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਹੇ ਸੰਖ! ਸਮੁੰਦਰ ਤੋਂ ਵਿਛੜ ਕੇ ਤੂੰ ਸਮੁੰਦਰ ਦੇ ਅੰਦਰ ਹੀ ਰਹੁ (ਕਿਉਂ ਬਾਹਰ ਆਉਂਦਾ ਹੈਂ?) ਨਹੀਂ ਤਾਂ ਮੰਦਰ-ਮੰਦਰ ਵਿੱਚ ਸੂਰਜ ਚੜ੍ਹਦਿਆਂ ਹੀ ਲੋਕਾਂ ਦੇ ਹੱਥਾਂ ਵਿੱਚ ਪੈ ਕੇ ਤੂੰ ਧਾਹਾਂ ਮਾਰ ਕੇ ਰੋਵੇਂਗਾ (ਵਿਛੋੜੇ ਦਾ ਦੁੱਖ ਭੋਗੇਂਗਾ)।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-हे शंख! समुद्र से बिछड़कर तू समुद्र के भीतर ही रह (क्यों बाहर आता है?) अन्यथा मंदिर-मंदिर में सूर्योदय होते ही लोगों के हाथों में पड़कर तू विलाप करेगा और धाड़ें मारकर रोएगा।',
       en: 'Satguru Kabir Saheb proclaims: O conch shell, separated from the ocean, remain deep within the waters! Otherwise, carried away into temples at sunrise, you will be blown and will wail bitterly in separation.',
     },
@@ -7256,7 +7256,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਮਾਇਆ ਦੇ ਮੋਹ ਵਿੱਚ ਸੁੱਤਾ ਹੋਇਆ ਤੂੰ ਕੀ ਕਰ ਰਿਹਾ ਹੈਂ? ਸੁਚੇਤ ਹੋ ਕੇ ਜਾਗ ਅਤੇ (ਪ੍ਰਭੂ ਤੋਂ ਵਿਛੋੜੇ ਦੇ) ਡਰ ਤੇ ਦੁੱਖ ਕਾਰਨ ਪਸਚਾਤਾਪ ਕਰ। ਜਿਸ ਮਨੁੱਖ ਦਾ ਅੰਤ ਨਿਵਾਸ ਮਿੱਟੀ (ਕਬਰ) ਵਿੱਚ ਹੋਣਾ ਹੈ, ਉਹ ਨਿਸ਼ਚਿੰਤ ਹੋ ਕੇ ਕਿਵੇਂ ਸੌਂ ਸਕਦਾ ਹੈ?',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਮਾਇਆ ਦੇ ਮੋਹ ਵਿੱਚ ਸੁੱਤਾ ਹੋਇਆ ਤੂੰ ਕੀ ਕਰ ਰਿਹਾ ਹੈਂ? ਸੁਚੇਤ ਹੋ ਕੇ ਜਾਗ ਅਤੇ (ਪ੍ਰਭੂ ਤੋਂ ਵਿਛੋੜੇ ਦੇ) ਡਰ ਤੇ ਦੁੱਖ ਕਾਰਨ ਪਸਚਾਤਾਪ ਕਰ। ਜਿਸ ਮਨੁੱਖ ਦਾ ਅੰਤ ਨਿਵਾਸ ਮਿੱਟੀ (ਕਬਰ) ਵਿੱਚ ਹੋਣਾ ਹੈ, ਉਹ ਨਿਸ਼ਚਿੰਤ ਹੋ ਕੇ ਕਿਵੇਂ ਸੌਂ ਸਕਦਾ ਹੈ?',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- हे कबीर! माया के मोह में सोया हुआ तू क्या कर रहा है? सचेत होकर जाग और (प्रभु से वियोग के) भय व दुःख के कारण पश्चाताप कर। जिस मनुष्य का अंततः निवास मिट्टी (कब्र) में होना है, वह निश्चिंत होकर कैसे सो सकता है?',
       en: 'Satguru Kabir Saheb proclaims: O Kabir! Why do you sleep away in worldly illusion? Wake up, repent, and weep in contemplation of spiritual transience. How can one whose ultimate dwelling is the dust sleep in careless slumber?',
     },
@@ -7329,7 +7329,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਮਾਇਆ ਦੀ ਨੀਂਦ ਵਿੱਚ ਸੁੱਤਾ ਹੋਇਆ ਤੂੰ ਕੀ ਕਰ ਰਿਹਾ ਹੈਂ? ਉੱਠ ਕੇ ਮੁਰਾਰਿ (ਪਰਮਾਤਮਾ) ਨੂੰ ਕਿਉਂ ਨਹੀਂ ਜਪਦਾ? ਇੱਕ ਦਿਨ ਤੈਨੂੰ ਲੰਮੇ ਗੋਡੇ ਪਸਾਰ ਕੇ (ਮੌਤ ਦੀ ਚਦਰ ਤਾਣ ਕੇ) ਸਦਾ ਲਈ ਸੌਂ ਜਾਣਾ ਪਵੇਗਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਮਾਇਆ ਦੀ ਨੀਂਦ ਵਿੱਚ ਸੁੱਤਾ ਹੋਇਆ ਤੂੰ ਕੀ ਕਰ ਰਿਹਾ ਹੈਂ? ਉੱਠ ਕੇ ਮੁਰਾਰਿ (ਪਰਮਾਤਮਾ) ਨੂੰ ਕਿਉਂ ਨਹੀਂ ਜਪਦਾ? ਇੱਕ ਦਿਨ ਤੈਨੂੰ ਲੰਮੇ ਗੋਡੇ ਪਸਾਰ ਕੇ (ਮੌਤ ਦੀ ਚਦਰ ਤਾਣ ਕੇ) ਸਦਾ ਲਈ ਸੌਂ ਜਾਣਾ ਪਵੇਗਾ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- हे कबीर! माया की नींद में सोया हुआ तू क्या कर रहा है? उठकर मुरारि (परमात्मा) का स्मरण क्यों नहीं करता? एक दिन तुझे पैर पसार कर (मृत्यु की चादर ओढ़कर) सदा के लिए सोना पड़ेगा।',
       en: 'Satguru Kabir Saheb proclaims: O Kabir! Why do you sleep in the slumber of illusion? Why not wake up and chant the Lord\'s Name? One day you will have to lie down with your limbs stretched out in death.',
     },
@@ -7402,7 +7402,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਸੁੱਤਾ ਹੋਇਆ ਕੀ ਕਰ ਰਿਹਾ ਹੈਂ? ਸਮਾਂ ਵਿਅਰਥ ਨਾ ਗਵਾ, ਸੁਚੇਤ ਹੋ ਕੇ ਬੈਠ ਅਤੇ ਜਾਗਰੂਕ ਹੋ ਜਾ। ਜਿਸ ਪ੍ਰਭੂ ਨਾਲੋਂ ਤੂੰ (ਅਗਿਆਨਤਾ ਕਰਕੇ) ਵਿਛੜਿਆ ਹੋਇਆ ਹੈਂ, ਮੁੜ ਕੇ ਉਸੇ ਦੇ ਚਰਨਾਂ ਨਾਲ ਜੁੜ ਜਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਸੁੱਤਾ ਹੋਇਆ ਕੀ ਕਰ ਰਿਹਾ ਹੈਂ? ਸਮਾਂ ਵਿਅਰਥ ਨਾ ਗਵਾ, ਸੁਚੇਤ ਹੋ ਕੇ ਬੈਠ ਅਤੇ ਜਾਗਰੂਕ ਹੋ ਜਾ। ਜਿਸ ਪ੍ਰਭੂ ਨਾਲੋਂ ਤੂੰ (ਅਗਿਆਨਤਾ ਕਰਕੇ) ਵਿਛੜਿਆ ਹੋਇਆ ਹੈਂ, ਮੁੜ ਕੇ ਉਸੇ ਦੇ ਚਰਨਾਂ ਨਾਲ ਜੁੜ ਜਾ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- हे कबीर! सोया हुआ क्या कर रहा है? समय व्यर्थ न गंवा, सचेत होकर बैठ और जागरूक हो जा। जिस प्रभु से तू (अज्ञानतावश) बिछड़ा हुआ है, पुनः उसी के चरणों से जुड़ जा।',
       en: 'Satguru Kabir Saheb proclaims: O Kabir! Why do you sleep away your time? Sit up alertly and awaken. Reconnect and merge once more with the Divine Source from which you have been estranged.',
     },
@@ -7475,7 +7475,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਸੰਤਾਂ (ਪੂਰਨ ਗੁਰਮੁਖਾਂ) ਦਾ ਰਸਤਾ ਨਹੀਂ ਛੱਡਣਾ ਚਾਹੀਦਾ, ਸਦਾ ਉਨ੍ਹਾਂ ਦੇ ਮਾਰਗ ਉੱਤੇ ਚੱਲਣਾ ਚਾਹੀਦਾ ਹੈ। ਉਨ੍ਹਾਂ ਦੇ ਦਰਸ਼ਨ ਕਰਦਿਆਂ ਸਾਰ ਹੀ ਮਨ ਪਵਿੱਤਰ ਹੋ ਜਾਂਦਾ ਹੈ ਅਤੇ ਮਿਲ ਕੇ ਪ੍ਰਭੂ ਦਾ ਨਾਮ ਜਪੀਦਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਸੰਤਾਂ (ਪੂਰਨ ਗੁਰਮੁਖਾਂ) ਦਾ ਰਸਤਾ ਨਹੀਂ ਛੱਡਣਾ ਚਾਹੀਦਾ, ਸਦਾ ਉਨ੍ਹਾਂ ਦੇ ਮਾਰਗ ਉੱਤੇ ਚੱਲਣਾ ਚਾਹੀਦਾ ਹੈ। ਉਨ੍ਹਾਂ ਦੇ ਦਰਸ਼ਨ ਕਰਦਿਆਂ ਸਾਰ ਹੀ ਮਨ ਪਵਿੱਤਰ ਹੋ ਜਾਂਦਾ ਹੈ ਅਤੇ ਮਿਲ ਕੇ ਪ੍ਰਭੂ ਦਾ ਨਾਮ ਜਪੀਦਾ ਹੈ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-संतों (पूर्ण गुरमुखों) का मार्ग नहीं छोड़ना चाहिए, सदैव उनके पद-चिह्नों पर चलना चाहिए। उनके दर्शन मात्र से ही मन पवित्र हो जाता है और मिलकर भगवान का नाम जपते हैं।',
       en: 'Satguru Kabir Saheb proclaims: Never abandon the path of the holy saints; ever walk in their footsteps. Merely by beholding them, the mind is purified, and together we chant the Divine Name.',
     },
@@ -7485,7 +7485,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'The company and darshan of holy saints cleanse the soul of all impurities.',
     },
     acharana: {
-      pb: 'ਸਤਿਗੁਰੂ ਅਤੇ ਸੰਤ ਜਨਾਂ ਦੇ ਦਰਸ਼ਨ ਅਤੇ ਸਤਿਸੰਗ ਨੂੰ ਆਪਣੇ ਜੀਵਨ ਦਾ ਅੰਗ ਬਣਾਓ।',
+      pb: 'ਸਤਗੁਰੂ ਅਤੇ ਸੰਤ ਜਨਾਂ ਦੇ ਦਰਸ਼ਨ ਅਤੇ ਸਤਿਸੰਗ ਨੂੰ ਆਪਣੇ ਜੀਵਨ ਦਾ ਅੰਗ ਬਣਾਓ।',
       hi: 'सतगुरु और संत जनों के दर्शन और सत्संग को अपने जीवन का अंग बनाएं।',
       en: 'Make the fellowship of holy beings an integral part of your daily life.',
     },
@@ -7548,7 +7548,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪ੍ਰਭੂ ਤੋਂ ਵਿਮੁਖ ਮਨੁੱਖ (ਸਾਕਤ) ਦੀ ਕਦਾਚਿਤ ਸੰਗਤ ਨਾ ਕਰੋ, ਸਗੋਂ ਉਸ ਤੋਂ ਦੂਰ ਹੀ ਭੱਜ ਜਾਓ। ਜਿਵੇਂ ਕਾਲ਼ਖ ਨਾਲ ਭਰੇ ਭਾਂਡੇ ਨੂੰ ਛੂਹਣ ਨਾਲ ਕੁਝ ਨਾ ਕੁਝ ਕਾਲਾ ਦਾਗ ਲੱਗ ਹੀ ਜਾਂਦਾ ਹੈ, ਤਿਵੇਂ ਕੁਸੰਗ ਦਾ ਪ੍ਰਭਾਵ ਪੈ ਹੀ ਜਾਂਦਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪ੍ਰਭੂ ਤੋਂ ਵਿਮੁਖ ਮਨੁੱਖ (ਸਾਕਤ) ਦੀ ਕਦਾਚਿਤ ਸੰਗਤ ਨਾ ਕਰੋ, ਸਗੋਂ ਉਸ ਤੋਂ ਦੂਰ ਹੀ ਭੱਜ ਜਾਓ। ਜਿਵੇਂ ਕਾਲ਼ਖ ਨਾਲ ਭਰੇ ਭਾਂਡੇ ਨੂੰ ਛੂਹਣ ਨਾਲ ਕੁਝ ਨਾ ਕੁਝ ਕਾਲਾ ਦਾਗ ਲੱਗ ਹੀ ਜਾਂਦਾ ਹੈ, ਤਿਵੇਂ ਕੁਸੰਗ ਦਾ ਪ੍ਰਭਾਵ ਪੈ ਹੀ ਜਾਂਦਾ ਹੈ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-परमात्मा से विमुख मनुष्य (साकत) की कदापि संगति न करें, अपितु उससे दूर ही भाग जाएं। जैसे कालिख से भरे बर्तन को छूने से थोड़ा-बहुत काला दाग लग ही जाता है, वैसे ही कुसंग का प्रभाव पड़ ही जाता है।',
       en: 'Satguru Kabir Saheb proclaims: Never keep company with the godless materialist; flee far away from such bad company. Just as touching a soot-covered pot leaves a black stain on you, vicious company inevitably leaves its spiritual stain.',
     },
@@ -7621,7 +7621,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਹੇ ਭਾਈ! ਤूं ਜਵਾਨੀ ਵੇਲੇ ਰਾਮ ਨੂੰ ਚੇਤਿਆ ਨਹੀਂ, ਤੇ ਬੁਢੇਪਾ ਆਣ ਕੇ ਪਹੁੰਚ ਗਿਆ ਹੈ। ਸਰੀਰ ਰੂਪੀ ਮੰਦਰ ਦੇ ਬੂਹੇ ਨੂੰ (ਬੁਢੇਪੇ ਦੀ) ਅੱਗ ਲੱਗ ਚੁੱਕੀ ਹੈ; ਹੁਣ ਘਰ ਵਿੱਚੋਂ ਕੀ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ? (ਭਾਵ ਬੁਢੇਪੇ ਵਿੱਚ ਸਿਮਰਨ ਕਰਨਾ ਔਖਾ ਹੋ ਜਾਂਦਾ ਹੈ)।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਹੇ ਭਾਈ! ਤूं ਜਵਾਨੀ ਵੇਲੇ ਰਾਮ ਨੂੰ ਚੇਤਿਆ ਨਹੀਂ, ਤੇ ਬੁਢੇਪਾ ਆਣ ਕੇ ਪਹੁੰਚ ਗਿਆ ਹੈ। ਸਰੀਰ ਰੂਪੀ ਮੰਦਰ ਦੇ ਬੂਹੇ ਨੂੰ (ਬੁਢੇਪੇ ਦੀ) ਅੱਗ ਲੱਗ ਚੁੱਕੀ ਹੈ; ਹੁਣ ਘਰ ਵਿੱਚੋਂ ਕੀ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ? (ਭਾਵ ਬੁਢੇਪੇ ਵਿੱਚ ਸਿਮਰਨ ਕਰਨਾ ਔਖਾ ਹੋ ਜਾਂਦਾ ਹੈ)।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-हे भाई! तूने जवानी के समय भगवान का स्मरण नहीं किया, और बुढ़ापा आ पहुंचा है। शरीर रूपी घर के द्वार को (बुढ़ापे की) आग लग चुकी है; अब घर में से क्या निकाला जा सकता है? (अर्थात बुढ़ापे में भजन-सिमरन कठिन हो जाता है)।',
       en: 'Satguru Kabir Saheb proclaims: O mortal, you did not remember God in youth, and now old age has arrived. Fire has broken out at the doorway of the body-temple (death is imminent); what can be salvaged from the burning house now?',
     },
@@ -7694,7 +7694,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਉਹੀ ਕਾਰਨ ਹੁੰਦਾ ਹੈ, ਜਿਹੜਾ ਪ੍ਰਮਾਤਮਾ ਆਪ ਕਰੇ। ਉਸ ਪ੍ਰਮਾਤਮਾ ਤੋਂ ਬਿਨਾਂ ਹੋਰ ਦੂਸਰਾ ਕੋਈ ਨਹੀਂ, ਉਹੀ ਇਕ ਸਿਰਜਨਹਾਰ ਕਾਰਨ (ਸਬੱਬ) ਬਨਾਉਣ ਵਾਲਾ ਹੈ॥ ੧੩੩॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਉਹੀ ਕਾਰਨ ਹੁੰਦਾ ਹੈ, ਜਿਹੜਾ ਪ੍ਰਮਾਤਮਾ ਆਪ ਕਰੇ। ਉਸ ਪ੍ਰਮਾਤਮਾ ਤੋਂ ਬਿਨਾਂ ਹੋਰ ਦੂਸਰਾ ਕੋਈ ਨਹੀਂ, ਉਹੀ ਇਕ ਸਿਰਜਨਹਾਰ ਕਾਰਨ (ਸਬੱਬ) ਬਨਾਉਣ ਵਾਲਾ ਹੈ॥ ੧੩੩॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-वही कारण घटित होता है, जो करतार स्वयं करता है। उस परमात्मा के बिना कोई दूसरा नहीं है, वही एकमात्र सृजनहार सर्व-कारण रचयिता है॥ १३३॥',
       en: 'Satguru Kabir Saheb proclaims: Whatever happens is caused by the Creator alone. There is no other besides Him; the One Creator alone is the ultimate cause of all causes.',
     },
@@ -7767,7 +7767,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਅੰਬ ਦੇ ਬ੍ਰਿਛ ਨੂੰ ਫੁੱਲ ਫਲ ਲੱਗਣ ਲੱਗਦੇ ਹਨ ਅਤੇ ਫਿਰ ਉਹ ਪੱਕਣ ਲੱਗ ਪੈਂਦੇ ਹਨ। ਪੱਕ ਕੇ ਉਹੀ ਮਾਲਕ ਨੂੰ ਪਹੁੰਚਦੇ ਹਨ, ਜਿਨ੍ਹਾਂ ਨੂੰ ਇਸ ਸਮੇਂ ਵਿਚ ਕੋਈ ਦਾਗ ਨਹੀਂ ਲੱਗਦਾ। ਜੈਸਾ ਕਿ ਤੋਤੇ ਅਤੇ ਗਾਲੜਾਂ ਆਦਿ ਦੇ ਟੁਕਣ ਨਾਲ ਅਤੇ ਹਨ੍ਹੇਰੀ ਆਦਿ ਨਾਲ ਹੇਠਾਂ ਡਿੱਗ ਕੇ ਅੰਬ ਦਾਗੀ ਹੋ ਜਾਂਦੇ ਹਨ, ਇਨ੍ਹਾਂ ਦਾਗੀ ਅੰਬਾਂ ਨੂੰ ਬਾਗ ਦਾ ਮਾਲੀ ਛਾਂਟ ਕੇ ਉਥੇ ਹੀ ਛੱਡ ਜਾਂਦਾ ਹੈ ਤੇ ਸਾਫ ਸੁਥਰਿਆਂ ਨੂੰ ਮਾਲਕ ਪਾਸ ਪਹੁੰਚਾ ਦੇਂਦਾ ਹੈ। ਇਸ ਤਰ੍ਹਾਂ ਹੀ ਜਦ ਮਨੁੱਖ ਦੇ ਮੰਦੇ ਕਰਮ ਉਸ ਨੂੰ ਦਾਗੀ ਕਰ ਦੇਂਦੇ ਹਨ, ਤਾਂ ਉਹ ਪ੍ਰਮਾਤਮਾ ਦੀ ਦਰਗਾਹ ਵਿਚ ਜਾਣ ਦੀ ਥਾਂ ਭਟਕਦਾ ਰਹਿੰਦਾ ਹੈ॥ ੧੩੪॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਅੰਬ ਦੇ ਬ੍ਰਿਛ ਨੂੰ ਫੁੱਲ ਫਲ ਲੱਗਣ ਲੱਗਦੇ ਹਨ ਅਤੇ ਫਿਰ ਉਹ ਪੱਕਣ ਲੱਗ ਪੈਂਦੇ ਹਨ। ਪੱਕ ਕੇ ਉਹੀ ਮਾਲਕ ਨੂੰ ਪਹੁੰਚਦੇ ਹਨ, ਜਿਨ੍ਹਾਂ ਨੂੰ ਇਸ ਸਮੇਂ ਵਿਚ ਕੋਈ ਦਾਗ ਨਹੀਂ ਲੱਗਦਾ। ਜੈਸਾ ਕਿ ਤੋਤੇ ਅਤੇ ਗਾਲੜਾਂ ਆਦਿ ਦੇ ਟੁਕਣ ਨਾਲ ਅਤੇ ਹਨ੍ਹੇਰੀ ਆਦਿ ਨਾਲ ਹੇਠਾਂ ਡਿੱਗ ਕੇ ਅੰਬ ਦਾਗੀ ਹੋ ਜਾਂਦੇ ਹਨ, ਇਨ੍ਹਾਂ ਦਾਗੀ ਅੰਬਾਂ ਨੂੰ ਬਾਗ ਦਾ ਮਾਲੀ ਛਾਂਟ ਕੇ ਉਥੇ ਹੀ ਛੱਡ ਜਾਂਦਾ ਹੈ ਤੇ ਸਾਫ ਸੁਥਰਿਆਂ ਨੂੰ ਮਾਲਕ ਪਾਸ ਪਹੁੰਚਾ ਦੇਂਦਾ ਹੈ। ਇਸ ਤਰ੍ਹਾਂ ਹੀ ਜਦ ਮਨੁੱਖ ਦੇ ਮੰਦੇ ਕਰਮ ਉਸ ਨੂੰ ਦਾਗੀ ਕਰ ਦੇਂਦੇ ਹਨ, ਤਾਂ ਉਹ ਪ੍ਰਮਾਤਮਾ ਦੀ ਦਰਗਾਹ ਵਿਚ ਜਾਣ ਦੀ ਥਾਂ ਭਟਕਦਾ ਰਹਿੰਦਾ ਹੈ॥ ੧੩੪॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-आम के वृक्ष पर फल लगते हैं और पकने लगते हैं। मालिक तक वही पहुंचते हैं जो बीच में किसी विकार या दाग के शिकार नहीं होते। जैसे दागदार आमों को माली छोड़ देता है और साफ़ फलों को मालिक को सौंपता है, वैसे ही कुकर्मों से दागी जीव परमात्मा की दरगाह में स्थान नहीं पाते।',
       en: 'Satguru Kabir Saheb proclaims: Mango trees bear fruit, which ripen in due season. Only those fruits reach the Master that remain untainted along the way. Likewise, souls untainted by sin reach the Divine Lord, while stained souls fall away.',
     },
@@ -7840,7 +7840,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ, ਮੁੱਲ ਲੈ ਕੇ (ਪੱਥਰ ਦੀ ਮੂਰਤੀ) ਠਾਕੁਰ ਨੂੰ ਪੂਜਦੇ ਹਨ ਅਤੇ ਮਨ ਦੇ ਹੱਠ ਕਰਕੇ ਤੀਰਥ ਕਰਨ ਜਾਂਦੇ ਹਨ। ਇਕ ਦੂਜੇ ਨੂੰ ਵੇਖ ਕੇ ਸਾਂਗ ਬਣਾ ਕੇ ਇਹ ਭੁਲੇ ਹੋਏ ਲੋਕ ਭਟਕਦੇ ਹਨ॥ ੧੩੫॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ, ਮੁੱਲ ਲੈ ਕੇ (ਪੱਥਰ ਦੀ ਮੂਰਤੀ) ਠਾਕੁਰ ਨੂੰ ਪੂਜਦੇ ਹਨ ਅਤੇ ਮਨ ਦੇ ਹੱਠ ਕਰਕੇ ਤੀਰਥ ਕਰਨ ਜਾਂਦੇ ਹਨ। ਇਕ ਦੂਜੇ ਨੂੰ ਵੇਖ ਕੇ ਸਾਂਗ ਬਣਾ ਕੇ ਇਹ ਭੁਲੇ ਹੋਏ ਲੋਕ ਭਟਕਦੇ ਹਨ॥ ੧੩੫॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-लोग बाजार से खरीदकर पत्थर की मूर्ति पूजते हैं और हठपूर्वक तीर्थयात्रा करते हैं। दूसरों की देखा-देखी ढोंग रचकर ये भटके हुए लोग जीवन व्यर्थ गंवाते हैं॥ १३५॥',
       en: 'Satguru Kabir Saheb proclaims: People buy stone idols to worship and go on pilgrimages out of stubborn pride. Blindly imitating others in empty rituals, these misguided souls wander in confusion.',
     },
@@ -7913,7 +7913,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪੱਥਰ ਨੂੰ ਪ੍ਰਮੇਸ਼ਰ ਮੰਨਕੇ ਸਾਰਾ ਸੰਸਾਰ ਉਸ ਦੀ ਪੂਜਾ ਕਰਦਾ ਹੈ ਪਰ ਜਿਹੜਾ ਇਸ ਭਰਵਾਸੇ ਵਿਚ ਰਹੇਗਾ ਕਿ ਪੱਥਰ ਪੂਜਣ ਨਾਲ ਉਸ ਦੀ ਗਤੀ ਹੋ ਜਾਵੇਗੀ ਉਸ ਨੂੰ ਡੂੰਘੇ ਪਾਣੀ ਵਿਚ ਡੁਬਿਆ ਸਮਝੋ ॥ ੧੩੬ ॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪੱਥਰ ਨੂੰ ਪ੍ਰਮੇਸ਼ਰ ਮੰਨਕੇ ਸਾਰਾ ਸੰਸਾਰ ਉਸ ਦੀ ਪੂਜਾ ਕਰਦਾ ਹੈ ਪਰ ਜਿਹੜਾ ਇਸ ਭਰਵਾਸੇ ਵਿਚ ਰਹੇਗਾ ਕਿ ਪੱਥਰ ਪੂਜਣ ਨਾਲ ਉਸ ਦੀ ਗਤੀ ਹੋ ਜਾਵੇਗੀ ਉਸ ਨੂੰ ਡੂੰਘੇ ਪਾਣੀ ਵਿਚ ਡੁਬਿਆ ਸਮਝੋ ॥ ੧੩੬ ॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-संसार पत्थर को परमेश्वर मानकर पूजता है। जो इस भ्रम में रहता है कि पत्थर पूजने से कल्याण होगा, वह अज्ञान के गहरे काले जल में डूब जाता है॥ १३६॥',
       en: 'Satguru Kabir Saheb proclaims: The whole world worships stone as God. Those who rely on this false hope drown in the deep black current of ignorance and spiritual loss.',
     },
@@ -7986,7 +7986,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਕਾਗਜ਼ (ਧਰਮ ਸ਼ਾਸਤਰਾਂ) ਦੀ ਓਬਰੀ (ਕੈਦਖਾਨੇ ਦੀ ਇੱਕ ਕੋਠੜੀ) ਹੈ। ਸਿਆਹੀ ਦੇ ਅੱਖਰ ਜੋ ਹਨ, ਇਹ ਤਖਤੇ ਲੱਗੇ ਹੋਏ ਹਨ। ਉਸ ਕਾਗਜ਼ਾਂ ਦੀ ਕੋਠੜੀ ਅਤੇ ਪੱਥਰ ਦੀਆਂ ਮੂਰਤੀਆਂ ਨੇ ਪ੍ਰਿਥਵੀ ਦੇ ਜੀਵਾਂ ਨੂੰ ਡੋਬ ਦਿੱਤਾ ਹੈ ਅਤੇ ਪੰਡਤਾਂ ਨੇ ਰਸਤਾ ਪਾੜ ਕੇ ਲੋਕਾਂ ਨੂੰ ਰਸਤੇ ਵਿੱਚ ਹੀ ਲੁੱਟ ਲਿਆ ਹੈ, ਅਰਥਾਤ ਸ਼ਾਸਤਰਾਂ ਦੇ ਲਿਖੇ ਕਰਮ ਕਾਂਡਾਂ ਵਿੱਚ ਲਾ ਕੇ ਦੱਛਣਾ ਲੈ ਕੇ ਅੱਗੇ ਪਹੁੰਚਣ ਹੀ ਨਹੀਂ ਦੇਂਦੇ॥ ੧੩੭॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਕਾਗਜ਼ (ਧਰਮ ਸ਼ਾਸਤਰਾਂ) ਦੀ ਓਬਰੀ (ਕੈਦਖਾਨੇ ਦੀ ਇੱਕ ਕੋਠੜੀ) ਹੈ। ਸਿਆਹੀ ਦੇ ਅੱਖਰ ਜੋ ਹਨ, ਇਹ ਤਖਤੇ ਲੱਗੇ ਹੋਏ ਹਨ। ਉਸ ਕਾਗਜ਼ਾਂ ਦੀ ਕੋਠੜੀ ਅਤੇ ਪੱਥਰ ਦੀਆਂ ਮੂਰਤੀਆਂ ਨੇ ਪ੍ਰਿਥਵੀ ਦੇ ਜੀਵਾਂ ਨੂੰ ਡੋਬ ਦਿੱਤਾ ਹੈ ਅਤੇ ਪੰਡਤਾਂ ਨੇ ਰਸਤਾ ਪਾੜ ਕੇ ਲੋਕਾਂ ਨੂੰ ਰਸਤੇ ਵਿੱਚ ਹੀ ਲੁੱਟ ਲਿਆ ਹੈ, ਅਰਥਾਤ ਸ਼ਾਸਤਰਾਂ ਦੇ ਲਿਖੇ ਕਰਮ ਕਾਂਡਾਂ ਵਿੱਚ ਲਾ ਕੇ ਦੱਛਣਾ ਲੈ ਕੇ ਅੱਗੇ ਪਹੁੰਚਣ ਹੀ ਨਹੀਂ ਦੇਂਦੇ॥ ੧੩੭॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-शास्त्र कागज की कोठरी के समान हैं और स्याही के अक्षर उसके किवाड़ हैं। पत्थर की मूर्तियों ने संसार को डुबो दिया है और धर्मगुरुओं ने करमकाण्ड में उलझाकर सीधे मार्ग को लूट लिया है॥ १३७॥',
       en: 'Satguru Kabir Saheb proclaims: Books are like a cell of paper, and ink letters are its wooden doors. Stone idols have drowned the world, and religious pundits plunder seekers along the way with outer rituals.',
     },
@@ -7996,7 +7996,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Mere bookish knowledge cannot liberate the soul; realization of the Divine Name comes through inner experience.',
     },
     acharana: {
-      pb: 'ਕਰਮ ਕਾਂਡੀ ਲੁੱਟ ਤੋਂ ਬਚ ਕੇ ਸਤਿਗੁਰੂ ਦੇ ਸੱਚੇ ਸ਼ਬਦ ਨਾਲ ਜੁੜੋ।',
+      pb: 'ਕਰਮ ਕਾਂਡੀ ਲੁੱਟ ਤੋਂ ਬਚ ਕੇ ਸਤਗੁਰੂ ਦੇ ਸੱਚੇ ਸ਼ਬਦ ਨਾਲ ਜੁੜੋ।',
       hi: 'कर्मकांडी शोषण से बचकर सतगुरु के सच्चे शब्द से जुड़ें।',
       en: 'Escape ritualistic exploitation and attach yourself to the Satguru’s true Word.',
     },
@@ -8059,7 +8059,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰਾ ! ਜੋ ਭਲਕੇ ਕਰਨਾ ਹੈ ਉਹ ਅੱਜ ਹੀ ਕਰ ਅਤੇ ਜੋ ਅੱਜ ਕਰਨਾ ਹੈ ਉਹ ਤਤ ਛਿਨ ਹੀ ਕਰ। ਫਿਰ ਪਿਛੋਂ ਕੁਝ ਨਹੀਂ ਹੋ ਸਕਦਾ ਜਦੋਂ ਸਿਰ ਉਤੇ ਮੌਤ ਆ ਜਾਂਦੀ ਹੈ॥੧੩੮॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰਾ ! ਜੋ ਭਲਕੇ ਕਰਨਾ ਹੈ ਉਹ ਅੱਜ ਹੀ ਕਰ ਅਤੇ ਜੋ ਅੱਜ ਕਰਨਾ ਹੈ ਉਹ ਤਤ ਛਿਨ ਹੀ ਕਰ। ਫਿਰ ਪਿਛੋਂ ਕੁਝ ਨਹੀਂ ਹੋ ਸਕਦਾ ਜਦੋਂ ਸਿਰ ਉਤੇ ਮੌਤ ਆ ਜਾਂਦੀ ਹੈ॥੧੩੮॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-जो कल करना है उसे आज ही कर ले, और जो आज करना है उसे तुरंत इसी क्षण कर ले। जब सिर पर काल आ पहुंचेगा, तब पीछे कुछ भी नहीं हो सकेगा॥ १३८॥',
       en: 'Satguru Kabir Saheb proclaims: Do today what you planned to do tomorrow, and do right now what you planned for today. When death suddenly arrives at your head, nothing can be done afterward.',
     },
@@ -8132,7 +8132,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਇੱਕ ਐਸਾ ਪੁਰਸ਼ ਵੇਖਿਆ ਹੈ ਜਿਸ ਤਰ੍ਹਾਂ ਦੀ ਧੋਤੀ ਹੋਈ ਲਾਖ ਹੁੰਦੀ ਹੈ, ਜੋ ਬਾਹਰੋਂ ਬੜੀ ਚਮਕਦੀ ਹੈ ਤੇ ਵਿਚੋਂ ਕਾਲੀ ਹੁੰਦੀ ਹੈ। ਐਸਾ ਪੁਰਸ਼ ਵੇਖਣ ਨੂੰ ਭਾਵੇਂ ਬਹੁਤ ਹੀ ਚਤੁਰ ਚਾਲਾਕ ਜਾਪਦਾ ਹੈ ਪਰ ਉਹ ਅੰਦਰੋਂ ਬੁਧੀ-ਹੀਨ ਤੇ ਅਪਵਿਤ੍ਰ ਹੁੰਦਾ ਹੈ, ਜੋ ਪ੍ਰਭੂ ਭਗਤੀ ਅਤੇ ਸਿਮਰਨ ਨਹੀਂ ਕਰਦਾ॥ ੧੩੯॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਇੱਕ ਐਸਾ ਪੁਰਸ਼ ਵੇਖਿਆ ਹੈ ਜਿਸ ਤਰ੍ਹਾਂ ਦੀ ਧੋਤੀ ਹੋਈ ਲਾਖ ਹੁੰਦੀ ਹੈ, ਜੋ ਬਾਹਰੋਂ ਬੜੀ ਚਮਕਦੀ ਹੈ ਤੇ ਵਿਚੋਂ ਕਾਲੀ ਹੁੰਦੀ ਹੈ। ਐਸਾ ਪੁਰਸ਼ ਵੇਖਣ ਨੂੰ ਭਾਵੇਂ ਬਹੁਤ ਹੀ ਚਤੁਰ ਚਾਲਾਕ ਜਾਪਦਾ ਹੈ ਪਰ ਉਹ ਅੰਦਰੋਂ ਬੁਧੀ-ਹੀਨ ਤੇ ਅਪਵਿਤ੍ਰ ਹੁੰਦਾ ਹੈ, ਜੋ ਪ੍ਰਭੂ ਭਗਤੀ ਅਤੇ ਸਿਮਰਨ ਨਹੀਂ ਕਰਦਾ॥ ੧੩੯॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-मैंने एक ऐसा जीव देखा जो धुली हुई लाख की भांति है, जो बाहर से चमकती है पर भीतर से काली होती है। वह देखने में चतुर और गुणवान लगता है, परंतु भीतर से मतिहीन और अपवित्र होता है॥ १३९॥',
       en: 'Satguru Kabir Saheb proclaims: I have seen a creature like washed shellac—shiny on the outside, but pitch black within. He appears clever and full of talents, but inside he is foolish and unholy without devotion.',
     },
@@ -8205,7 +8205,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੇਰੀ ਬੁੱਧੀ ਦੀ ਜਮਰਾਜ ਭੀ ਨਿਰਾਦਰੀ ਨਹੀਂ ਕਰ ਸਕਦਾ। ਮੈਂ ਉਸ ਪਾਲਣਾ ਕਰਨ ਵਾਲੇ ਪ੍ਰਭੂ ਨੂੰ ਸਿਮਰਿਆ ਹੈ ਜਿਸ ਨੇ ਜਮ ਨੂੰ ਪੈਦਾ ਕੀਤਾ ਹੈ॥ ੧੪੦॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੇਰੀ ਬੁੱਧੀ ਦੀ ਜਮਰਾਜ ਭੀ ਨਿਰਾਦਰੀ ਨਹੀਂ ਕਰ ਸਕਦਾ। ਮੈਂ ਉਸ ਪਾਲਣਾ ਕਰਨ ਵਾਲੇ ਪ੍ਰਭੂ ਨੂੰ ਸਿਮਰਿਆ ਹੈ ਜਿਸ ਨੇ ਜਮ ਨੂੰ ਪੈਦਾ ਕੀਤਾ ਹੈ॥ ੧੪੦॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-यमराज भी मेरी बुद्धि का तिरस्कार नहीं कर सकता, क्योंकि मैंने उस प्रतिपालक परमेश्वर का नाम जपा है जिसने इस यमदूत को भी उत्पन्न किया है॥ १४०॥',
       en: 'Satguru Kabir Saheb proclaims: Even the Messenger of Death cannot disrespect my understanding, for I contemplate that Nourishing Lord who created the Messenger of Death Himself.',
     },
@@ -8278,7 +8278,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪ੍ਰਮਾਤਮਾ ਕਸਤੂਰੀ ਰੂਪ ਹੈ ਅਤੇ ਉਸ ਦੇ ਸਾਰੇ ਭਗਤ ਭੌਰਿਆਂ ਸਮਾਨ ਹਨ। ਜਿਵੇਂ ਜਿਵੇਂ ਦਾਸ, ਪ੍ਰਭੂ ਦੀ ਭਗਤੀ ਕਰਦੇ ਹਨ, ਤਿਉ, ਤਿਉਂ ਉਹਨਾਂ ਦੇ ਮਨ ਵਿਚ ਪ੍ਰਭੂ ਦਾ ਨਿਵਾਸ ਹੁੰਦਾ ਜਾਂਦਾ ਹੈ॥ ੧੪੧॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪ੍ਰਮਾਤਮਾ ਕਸਤੂਰੀ ਰੂਪ ਹੈ ਅਤੇ ਉਸ ਦੇ ਸਾਰੇ ਭਗਤ ਭੌਰਿਆਂ ਸਮਾਨ ਹਨ। ਜਿਵੇਂ ਜਿਵੇਂ ਦਾਸ, ਪ੍ਰਭੂ ਦੀ ਭਗਤੀ ਕਰਦੇ ਹਨ, ਤਿਉ, ਤਿਉਂ ਉਹਨਾਂ ਦੇ ਮਨ ਵਿਚ ਪ੍ਰਭੂ ਦਾ ਨਿਵਾਸ ਹੁੰਦਾ ਜਾਂਦਾ ਹੈ॥ ੧੪੧॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-भगवान कस्तूरी के समान सुगंधित हैं और सभी भक्त भौंरों की भांति हैं। जैसे-जैसे कबीर भक्ति में लीन होता है, वैसे-वैसे हृदय में राम का प्रकाश और निवास बढ़ता जाता है॥ १४१॥',
       en: 'Satguru Kabir Saheb proclaims: God is like divine musk, and all His devotees are like honeybees drawn to Him. As Kabir engages in pure devotion, the presence of the Lord dwells ever deeper within his heart.',
     },
@@ -8351,7 +8351,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪੁਰਸ਼ ਆਪਣੇ ਪੁੱਤਰ ਇਸਤਰੀ ਆਦਿ ਕੁਟੰਬੀਆਂ ਦੇ ਘਮਸਾਣ ਵਿਚ ਪਿਆ ਰਹਿੰਦਾ ਹੈ ਅਤੇ ਪ੍ਰਮਾਤਮਾ ਦੇ ਭਜਨ ਸਿਮਰਨ ਦੀ ਯਾਦ ਲਾਂਭੇ (ਇਕ ਪਾਸੇ ਹੀ) ਰਹਿ ਜਾਂਦੀ ਹੈ। ਇਸ ਰੌਲੇ ਰੱਪੇ ਵਿਚ ਹੀ ਧਰਮਰਾਜ ਦੇ ਦੂਤ ਆ ਪਹੁੰਚਦੇ ਹਨ॥੧੪੨॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪੁਰਸ਼ ਆਪਣੇ ਪੁੱਤਰ ਇਸਤਰੀ ਆਦਿ ਕੁਟੰਬੀਆਂ ਦੇ ਘਮਸਾਣ ਵਿਚ ਪਿਆ ਰਹਿੰਦਾ ਹੈ ਅਤੇ ਪ੍ਰਮਾਤਮਾ ਦੇ ਭਜਨ ਸਿਮਰਨ ਦੀ ਯਾਦ ਲਾਂਭੇ (ਇਕ ਪਾਸੇ ਹੀ) ਰਹਿ ਜਾਂਦੀ ਹੈ। ਇਸ ਰੌਲੇ ਰੱਪੇ ਵਿਚ ਹੀ ਧਰਮਰਾਜ ਦੇ ਦੂਤ ਆ ਪਹੁੰਚਦੇ ਹਨ॥੧੪੨॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-मनुष्य परिवार के मोह-जाल में उलझा रहता है और भगवान का स्मरण एक ओर छूट जाता है। इसी आपाधापी के बीच धर्मराज के दूत आ धमकते हैं और जीवन समाप्त हो जाता है॥ १४२॥',
       en: 'Satguru Kabir Saheb proclaims: Entangled in the emotional turbulence of family ties, remembrance of the Lord is set aside. Right in the midst of this worldly turmoil, the messengers of Death arrive.',
     },
@@ -8424,7 +8424,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ ! ਵਾਹਿਗੁਰੂ ਵੱਲੋਂ ਬੇਮੁਖ (ਸਾਕਤ) ਪੁਰਸ਼ ਨਾਲੋਂ ਸੂਰ ਚੰਗਾ ਹੈ ਜਿਹੜਾ ਵਿਸ਼ਟਾ ਗੰਦਗੀ ਖਾ ਕੇ ਪਿੰਡ ਨੂੰ ਸਾਫ਼ ਰੱਖਦਾ ਹੈ। ਪਰ ਬੇਮੁਖ ਪੁਰਸ਼ ਜਦੋਂ ਮਰ ਜਾਂਦਾ ਹੈ ਤਾਂ ਕੋਈ ਵੀ ਉਸ ਦਾ ਨਾਮ ਨਹੀਂ ਲੈਂਦਾ, ਕਿਉਂਕਿ ਉਸ ਨੇ ਕੋਈ ਚੰਗਿਆਈ ਨਹੀਂ ਕੀਤੀ ਹੁੰਦੀ, ਸਗੋਂ ਦੁੱਖ ਦੇ ਕੇ ਗੰਦ ਹੀ ਖਿਲਾਰਿਆ ਹੁੰਦਾ ਹੈ॥ ੧੪੩॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ ! ਵਾਹਿਗੁਰੂ ਵੱਲੋਂ ਬੇਮੁਖ (ਸਾਕਤ) ਪੁਰਸ਼ ਨਾਲੋਂ ਸੂਰ ਚੰਗਾ ਹੈ ਜਿਹੜਾ ਵਿਸ਼ਟਾ ਗੰਦਗੀ ਖਾ ਕੇ ਪਿੰਡ ਨੂੰ ਸਾਫ਼ ਰੱਖਦਾ ਹੈ। ਪਰ ਬੇਮੁਖ ਪੁਰਸ਼ ਜਦੋਂ ਮਰ ਜਾਂਦਾ ਹੈ ਤਾਂ ਕੋਈ ਵੀ ਉਸ ਦਾ ਨਾਮ ਨਹੀਂ ਲੈਂਦਾ, ਕਿਉਂਕਿ ਉਸ ਨੇ ਕੋਈ ਚੰਗਿਆਈ ਨਹੀਂ ਕੀਤੀ ਹੁੰਦੀ, ਸਗੋਂ ਦੁੱਖ ਦੇ ਕੇ ਗੰਦ ਹੀ ਖਿਲਾਰਿਆ ਹੁੰਦਾ ਹੈ॥ ੧੪੩॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-भगवान से विमुख मनुष्य से सूअर भला है जो गंदगी खाकर गांव को स्वच्छ रखता है। परंतु वह विमुख साकत जब मर जाता है, तो कोई उसका नाम भी नहीं लेता क्योंकि उसने कोई भलाई नहीं की॥ १४३॥',
       en: 'Satguru Kabir Saheb proclaims: A pig is better than a godless materialist, for at least it cleanses the village by eating garbage. But when that wretched materialist dies, no one remembers his name because he left no goodness behind.',
     },
@@ -8497,7 +8497,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਕੌਡੀ ਕੌਡੀ ਇਕੱਠੀ ਕਰਕੇ ਲੱਖਾਂ ਤੇ ਕਰੋੜਾਂ ਜੋੜ ਲਏ। ਪਰ ਅੰਤ ਸਮੇਂ ਇਸ ਸੰਸਾਰ ਤੋਂ ਅੱਗੇ ਚੱਲਣ ਲੱਗੇ ਕੁਝ ਵੀ ਨਾ ਮਿਲਿਆ, ਏਥੋਂ ਤੱਕ ਕਿ ਲੱਕ ਨਾਲ ਬੱਧੀ ਹੋਈ ਉਸ ਦੀ ਲੰਗੋਟੀ ਵੀ ਤੋੜ (ਉਤਾਰ) ਲਈ॥ ੧੪੪॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਕੌਡੀ ਕੌਡੀ ਇਕੱਠੀ ਕਰਕੇ ਲੱਖਾਂ ਤੇ ਕਰੋੜਾਂ ਜੋੜ ਲਏ। ਪਰ ਅੰਤ ਸਮੇਂ ਇਸ ਸੰਸਾਰ ਤੋਂ ਅੱਗੇ ਚੱਲਣ ਲੱਗੇ ਕੁਝ ਵੀ ਨਾ ਮਿਲਿਆ, ਏਥੋਂ ਤੱਕ ਕਿ ਲੱਕ ਨਾਲ ਬੱਧੀ ਹੋਈ ਉਸ ਦੀ ਲੰਗੋਟੀ ਵੀ ਤੋੜ (ਉਤਾਰ) ਲਈ॥ ੧੪੪॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-कौड़ी-कौड़ी जोड़कर लाखों-करोड़ों का धन एकत्रित कर लिया। परंतु मृत्यु के समय साथ कुछ भी नहीं गया, यहाँ तक कि कमर पर बंधी लंगोटी भी छीन ली गई॥ १४४॥',
       en: 'Satguru Kabir Saheb proclaims: Penny by penny, one hoards millions and billions. But at the time of departure, nothing goes with him—even the loincloth tied around his waist is stripped away.',
     },
@@ -8578,7 +8578,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਵਿਸ਼ਨੂੰ ਦਾ ਭਗਤ ਹੋ ਗਿਆ ਤਾਂ ਕੀ ਹੋਇਆ, ਗਲ ਵਿਚ ਚਾਰ ਮਾਲਾ ਇਕੱਠੀਆਂ ਕਰਕੇ ਪਾ ਲਈਆਂ? ਬਾਹਰੋਂ ਤਾਂ ਉਹ ਬਾਰਾਂ ਵੰਨੀ ਦਾ ਸ਼ੁਧ ਸੋਨਾ ਜਾਪਦਾ ਹੈ, ਪਰ ਮਨ ਅੰਦਰ ਮੈਲ (ਲਾਖ/ਖੋਟ) ਭਰੀ ਹੋਈ ਹੁੰਦੀ ਹੈ, ਜੋ ਬੁਰੇ ਕਰਤੱਵਾਂ ਦਾ ਸੰਕੇਤ ਹੁੰਦੀ ਹੈ॥ ੧੪੫॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਵਿਸ਼ਨੂੰ ਦਾ ਭਗਤ ਹੋ ਗਿਆ ਤਾਂ ਕੀ ਹੋਇਆ, ਗਲ ਵਿਚ ਚਾਰ ਮਾਲਾ ਇਕੱਠੀਆਂ ਕਰਕੇ ਪਾ ਲਈਆਂ? ਬਾਹਰੋਂ ਤਾਂ ਉਹ ਬਾਰਾਂ ਵੰਨੀ ਦਾ ਸ਼ੁਧ ਸੋਨਾ ਜਾਪਦਾ ਹੈ, ਪਰ ਮਨ ਅੰਦਰ ਮੈਲ (ਲਾਖ/ਖੋਟ) ਭਰੀ ਹੋਈ ਹੁੰਦੀ ਹੈ, ਜੋ ਬੁਰੇ ਕਰਤੱਵਾਂ ਦਾ ਸੰਕੇਤ ਹੁੰਦੀ ਹੈ॥ ੧੪੫॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-यदि कोई वैष्णव बन गया और गले में चार-चार मालाएं पहन लीं तो क्या हुआ? बाहर से तो वह शुद्ध कुंदन जैसा चमकता है, परंतु भीतर कबाड़ और विकार भरा होता है॥ १४५॥',
       en: 'Satguru Kabir Saheb proclaims: What if one becomes a devout Vaishnavite and wears four rosaries around his neck? Externally he appears like pure gold, but internally he remains full of trash and spiritual impurity.',
     },
@@ -8651,7 +8651,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਤੂੰ ਰਸਤੇ ਦਾ ਰੋੜਾ ਹੋ ਰਹੋ, ਆਪਣੇ ਮਨ ਦਾ ਹੰਕਾਰ ਛਡ ਦੇਹ, ਕਿਉਂਕਿ ਜੇ ਕੋਈ ਅਜਿਹਾ ਦਾਸ ਹੋਵੇ, ਤਾਂ ਉਸ ਨੂੰ ਹੀ ਪ੍ਰਮਾਤਮਾ ਮਿਲਦਾ ਹੈ॥ ੧੪੬॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਤੂੰ ਰਸਤੇ ਦਾ ਰੋੜਾ ਹੋ ਰਹੋ, ਆਪਣੇ ਮਨ ਦਾ ਹੰਕਾਰ ਛਡ ਦੇਹ, ਕਿਉਂਕਿ ਜੇ ਕੋਈ ਅਜਿਹਾ ਦਾਸ ਹੋਵੇ, ਤਾਂ ਉਸ ਨੂੰ ਹੀ ਪ੍ਰਮਾਤਮਾ ਮਿਲਦਾ ਹੈ॥ ੧੪੬॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- हे कबीर! तुम रास्ते का कंकड़ (रोड़ा) बन जाओ और अपने मन का अभिमान त्याग दो। जो कोई ऐसा विनम्र दास बनता है, उसी को भगवान मिलते हैं॥ १४६॥',
       en: 'Satguru Kabir Saheb proclaims: Become a pebble on the path, discarding all pride of the mind. Only such a humble servant meets the Supreme Lord.',
     },
@@ -8716,7 +8716,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ, ਜੇ ਰਸਤੇ ਦਾ ਰੋੜਾ ਹੋ ਗਿਆ ਤਾਂ ਕੀ ਹੋਇਆ, ਉਹ ਰਾਹੀ ਦੇ ਪੈਰਾਂ ਨੂੰ ਚੁਭੇਗਾ ਤੇ ਦੁਖ ਦੇਵੇਗਾ, ਪ੍ਰਮਾਤਮਾ ਦਾ ਦਾਸ ਅਜਿਹਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ, ਜਿਸ ਤਰ੍ਹਾਂ ਪ੍ਰਿਥਵੀ ਉਤੇ ਮਿਟੀ ਹੁੰਦੀ ਹੈ॥ ੧੪੭॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ, ਜੇ ਰਸਤੇ ਦਾ ਰੋੜਾ ਹੋ ਗਿਆ ਤਾਂ ਕੀ ਹੋਇਆ, ਉਹ ਰਾਹੀ ਦੇ ਪੈਰਾਂ ਨੂੰ ਚੁਭੇਗਾ ਤੇ ਦੁਖ ਦੇਵੇਗਾ, ਪ੍ਰਮਾਤਮਾ ਦਾ ਦਾਸ ਅਜਿਹਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ, ਜਿਸ ਤਰ੍ਹਾਂ ਪ੍ਰਿਥਵੀ ਉਤੇ ਮਿਟੀ ਹੁੰਦੀ ਹੈ॥ ੧੪੭॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-यदि रास्ते का कंकड़ भी बन गए तो क्या हुआ? वह तो राहगीर के पैरों में चुभकर कष्ट देगा। परमात्मा का भक्त तो धरती की धूल की भांति अत्यंत नम्र होना चाहिए॥ १४७॥',
       en: 'Satguru Kabir Saheb proclaims: What good is becoming a pebble if it still pricks and hurts the traveler\'s feet? Your devotee should be like the dust of the earth.',
     },
@@ -8781,7 +8781,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮਿੱਟੀ ਵੀ ਹੋ ਗਈ ਤਾਂ ਕੀ ਹੋਇਆ, ਜੋ ਉੱਡ ਉੱਡ ਕੇ ਸਰੀਰ ਦੇ ਅੰਗਾਂ ਨੂੰ ਲੱਗ ਕੇ ਮੈਲਾ ਕਰ ਦੇਂਦੀ ਹੈ। ਇਸ ਕਰਕੇ ਹਰੀ ਦਾ ਦਾਸ ਭਗਤ ਐਸਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਜਿਸ ਤਰ੍ਹਾਂ ਪਾਣੀ ਹੈ ਜੋ ਸਾਰੇ ਅੰਗਾਂ ਨਾਲ ਮੇਲ ਰੱਖਦਾ ਹੈ॥ ੧੪੮॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮਿੱਟੀ ਵੀ ਹੋ ਗਈ ਤਾਂ ਕੀ ਹੋਇਆ, ਜੋ ਉੱਡ ਉੱਡ ਕੇ ਸਰੀਰ ਦੇ ਅੰਗਾਂ ਨੂੰ ਲੱਗ ਕੇ ਮੈਲਾ ਕਰ ਦੇਂਦੀ ਹੈ। ਇਸ ਕਰਕੇ ਹਰੀ ਦਾ ਦਾਸ ਭਗਤ ਐਸਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਜਿਸ ਤਰ੍ਹਾਂ ਪਾਣੀ ਹੈ ਜੋ ਸਾਰੇ ਅੰਗਾਂ ਨਾਲ ਮੇਲ ਰੱਖਦਾ ਹੈ॥ ੧੪੮॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-धूल भी बन गए तो क्या हुआ, जो उड़-उड़कर राहगीर के अंगों पर लगकर मैला कर देती है। हरि का सेवक तो जल की भांति होना चाहिए जो सभी के अंगों को शीतल व स्वच्छ रखे॥ १४८॥',
       en: 'Satguru Kabir Saheb proclaims: What good is becoming dust, if it flies up and soils the body of travelers? The servant of the Lord should be like water, pure and embracing all.',
     },
@@ -8846,7 +8846,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪਾਣੀ ਵਰਗਾ ਵੀ ਹੋ ਗਿਆ ਤਾਂ ਕੀ ਹੋਇਆ। ਪਾਣੀ ਠੰਢਾ ਤੇ ਤੱਤਾ ਹੋ ਜਾਂਦਾ ਹੈ। ਪ੍ਰਮਾਤਮਾ ਦਾ ਭਗਤ ਐਸਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਕਿ ਹਰੀ ਵਰਗਾ (ਉਸ ਦਾ ਰੂਪ) ਹੀ ਹੋ ਜਾਵੇ॥ ੧੪੯॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪਾਣੀ ਵਰਗਾ ਵੀ ਹੋ ਗਿਆ ਤਾਂ ਕੀ ਹੋਇਆ। ਪਾਣੀ ਠੰਢਾ ਤੇ ਤੱਤਾ ਹੋ ਜਾਂਦਾ ਹੈ। ਪ੍ਰਮਾਤਮਾ ਦਾ ਭਗਤ ਐਸਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਕਿ ਹਰੀ ਵਰਗਾ (ਉਸ ਦਾ ਰੂਪ) ਹੀ ਹੋ ਜਾਵੇ॥ ੧੪੯॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-जल की भांति भी बन गए तो क्या हुआ? जल ठंडा और गरम (परिवर्तनशील) हो जाता है। हरि का जन तो स्वयं हरि रूप ही निष्काम व निर्विकार होना चाहिए॥ १४९॥',
       en: 'Satguru Kabir Saheb proclaims: What good is becoming like water, if it changes temperature from cold to hot? The humble servant of the Lord should be like the Divine Lord Himself.',
     },
@@ -8919,7 +8919,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਉੱਚੇ ਮਹਿਲ ਮਾੜੀਆਂ, ਸੋਨਾ ਅਥਵਾ ਧਨ ਸੰਪਦਾ ਅਤੇ ਸੁੰਦਰ ਇਸਤਰੀ ਹੋਵੇ ਅਤੇ ਘਰ ਦੀ ਚੋਟੀ ਉਤੇ ਝੰਡਾ ਝੂਲਦਾ ਹੋਵੇ (ਪਰ ਜੇ ਇੱਥੇ ਪ੍ਰਭੂ ਗੁਣ ਨਾ ਗਾਏ ਜਾਣ) ਤਾਂ ਇਸ ਨਾਲੋਂ ਭਿਖਿਆ ਦੀ ਮੰਗੀ ਰੋਟੀ ਚੰਗੀ ਹੈ, ਜਿਸ ਨੂੰ ਖਾ ਕੇ ਪੁਰਸ਼ ਸੰਤਾਂ ਦੀ ਸੰਗਤ ਵਿਚ ਬੈਠ ਕੇ ਪ੍ਰਭੂ ਦੇ ਗੁਣ ਗਾਉਂਦਾ ਹੈ॥ ੧੫੦॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਉੱਚੇ ਮਹਿਲ ਮਾੜੀਆਂ, ਸੋਨਾ ਅਥਵਾ ਧਨ ਸੰਪਦਾ ਅਤੇ ਸੁੰਦਰ ਇਸਤਰੀ ਹੋਵੇ ਅਤੇ ਘਰ ਦੀ ਚੋਟੀ ਉਤੇ ਝੰਡਾ ਝੂਲਦਾ ਹੋਵੇ (ਪਰ ਜੇ ਇੱਥੇ ਪ੍ਰਭੂ ਗੁਣ ਨਾ ਗਾਏ ਜਾਣ) ਤਾਂ ਇਸ ਨਾਲੋਂ ਭਿਖਿਆ ਦੀ ਮੰਗੀ ਰੋਟੀ ਚੰਗੀ ਹੈ, ਜਿਸ ਨੂੰ ਖਾ ਕੇ ਪੁਰਸ਼ ਸੰਤਾਂ ਦੀ ਸੰਗਤ ਵਿਚ ਬੈਠ ਕੇ ਪ੍ਰਭੂ ਦੇ ਗੁਣ ਗਾਉਂਦਾ ਹੈ॥ ੧੫੦॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-ऊंचे महल, स्वर्ण, सुंदर स्त्री और भवन के शिखर पर फहराती ध्वजा का क्या लाभ, यदि प्रभु का नाम न हो? उससे तो संत-संगत में बैठकर मांगी हुई सूखी रोटी (मधूकरी) भली है, जिससे प्रभु का यश गाया जा सके॥ १५०॥',
       en: 'Satguru Kabir Saheb proclaims: High mansions, gold, beautiful companions, and flags flying atop palaces are useless without devotion. Far better is dry begged bread eaten in holy company singing the praises of God.',
     },
@@ -8992,7 +8992,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਸ਼ਹਿਰ ਨਾਲੋਂ ਉਜਾੜ ਚੰਗੀ ਹੈ ਜਿਥੇ ਪ੍ਰਮਾਤਮਾ ਦੇ ਭਗਤ ਉਸ ਦੇ ਗੁਣ ਗਾਉਂਦੇ ਹਨ। ਪ੍ਰਮਾਤਮਾ ਦੇ ਪ੍ਰੇਮ ਤੋਂ ਬਿਨਾਂ ਜਿਹੜਾ ਅਸਥਾਨ ਹੈ, ਉਹ ਮੇਰੇ ਵਿਚਾਰ ਵਿੱਚ ਜਮਾਂ ਦੀ ਪੁਰੀ ਨਰਕ ਸਮਾਨ ਹੈ॥ ੧੫੧॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ! ਸ਼ਹਿਰ ਨਾਲੋਂ ਉਜਾੜ ਚੰਗੀ ਹੈ ਜਿਥੇ ਪ੍ਰਮਾਤਮਾ ਦੇ ਭਗਤ ਉਸ ਦੇ ਗੁਣ ਗਾਉਂਦੇ ਹਨ। ਪ੍ਰਮਾਤਮਾ ਦੇ ਪ੍ਰੇਮ ਤੋਂ ਬਿਨਾਂ ਜਿਹੜਾ ਅਸਥਾਨ ਹੈ, ਉਹ ਮੇਰੇ ਵਿਚਾਰ ਵਿੱਚ ਜਮਾਂ ਦੀ ਪੁਰੀ ਨਰਕ ਸਮਾਨ ਹੈ॥ ੧੫੧॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-भरे-पूरे शहर से तो वह उजड़ा जंगल भला जहाँ भगवान के भक्त प्रभु यश गाते हैं। राम के प्रेम से रहित स्थान मेरे विचार में यमपुरी (नर्क) के समान है॥ १५१॥',
       en: 'Satguru Kabir Saheb proclaims: Better than a grand city is a wilderness where Lord\'s lovers sing His praise. Any place devoid of Divine love is like the Abode of Death to me.',
     },
@@ -9065,7 +9065,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਗੰਗਾ ਜਮਨਾ ਦੇ ਅੰਦਰ (ਇੜਾ ਪਿੰਗਲਾ ਸੁਖਮਨਾ ਦੀ ਸੰਧੀ) ਜਿੱਥੇ ਮਨ ਦੀ ਅਡੋਲ ਅਵਸਥਾ ਰਹਿੰਦੀ ਹੈ ਅਤੇ ਮਾਇਆ ਦੇ ਫੁਰਨੇ ਨਹੀਂ ਉੱਠਦੇ, ਉਸ (ਸਹਜ ਸੁੰਨ) ਘਾਟ ਉੱਤੇ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਨਿਵਾਸ ਕੀਤਾ ਹੈ, ਜਿਸ ਰਸਤੇ ਨੂੰ ਮੁਨੀ ਜਨ ਲੱਭਦੇ ਫਿਰਦੇ ਹਨ॥ ੧੫੨॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਗੰਗਾ ਜਮਨਾ ਦੇ ਅੰਦਰ (ਇੜਾ ਪਿੰਗਲਾ ਸੁਖਮਨਾ ਦੀ ਸੰਧੀ) ਜਿੱਥੇ ਮਨ ਦੀ ਅਡੋਲ ਅਵਸਥਾ ਰਹਿੰਦੀ ਹੈ ਅਤੇ ਮਾਇਆ ਦੇ ਫੁਰਨੇ ਨਹੀਂ ਉੱਠਦੇ, ਉਸ (ਸਹਜ ਸੁੰਨ) ਘਾਟ ਉੱਤੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਨਿਵਾਸ ਕੀਤਾ ਹੈ, ਜਿਸ ਰਸਤੇ ਨੂੰ ਮੁਨੀ ਜਨ ਲੱਭਦੇ ਫਿਰਦੇ ਹਨ॥ ੧੫੨॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-गंगा और यमुना के मध्य (इड़ा-पिंगला के परे सुषुम्ना-सहज शून्य तट पर) जहाँ शांत निर्विकल्प अवस्था है, वहाँ कबीर ने अपना आश्रम बनाया है, जिसे ऋषि-मुनि खोजते रहते हैं॥ १५२॥',
       en: 'Satguru Kabir Saheb proclaims: Between Ganges and Yamuna, at the ghat of Sahaj Sunn (state of deep meditative equilibrium), Kabir has built his hut—the path that silent sages search for.',
     },
@@ -9138,7 +9138,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੈਸੀ ਕੋਮਲਤਾ ਤੇ ਨਵੀਨਤਾ ਨਵੇਂ ਉੱਗੇ ਬੂਟੇ ਵਿਚ ਹੁੰਦੀ ਹੈ, ਜੇ ਐਸੀ ਹੀ ਅੰਤ ਤੱਕ ਬਣੀ ਰਹੇ ਤਾਂ ਫਿਰ ਇੱਕ ਹੀਰਾ ਕੀ ਵਿਚਾਰਾ ਹੈ, ਉਸ ਨੂੰ ਕਰੋੜਾਂ ਰਤਨ ਵੀ ਨਹੀਂ ਪੁੱਜ ਸਕਦੇ, ਭਾਵ ਉਸ ਦੀ ਬਰਾਬਰੀ ਨਹੀਂ ਕਰ ਸਕਦੇ॥ ੧੫੩॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੈਸੀ ਕੋਮਲਤਾ ਤੇ ਨਵੀਨਤਾ ਨਵੇਂ ਉੱਗੇ ਬੂਟੇ ਵਿਚ ਹੁੰਦੀ ਹੈ, ਜੇ ਐਸੀ ਹੀ ਅੰਤ ਤੱਕ ਬਣੀ ਰਹੇ ਤਾਂ ਫਿਰ ਇੱਕ ਹੀਰਾ ਕੀ ਵਿਚਾਰਾ ਹੈ, ਉਸ ਨੂੰ ਕਰੋੜਾਂ ਰਤਨ ਵੀ ਨਹੀਂ ਪੁੱਜ ਸਕਦੇ, ਭਾਵ ਉਸ ਦੀ ਬਰਾਬਰੀ ਨਹੀਂ ਕਰ ਸਕਦੇ॥ ੧੫੩॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-प्रारंभिक अवस्था में वृक्ष के अंकुर जैसी जो शुद्धता व भक्ति का भाव उपजता है, यदि अंत तक वैसा ही बना रहे, तो हीरा क्या चीज़ है, करोड़ों रत्न भी उसकी बराबरी नहीं कर सकते॥ १५३॥',
       en: 'Satguru Kabir Saheb proclaims: If the initial innocence and devotion that sprouts at the beginning endures to the very end, then diamonds are nothing—even millions of jewels cannot match such purity.',
     },
@@ -9211,7 +9211,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੈਂ ਇੱਕ ਅਸਚਰਜ ਗੱਲ ਵੇਖੀ ਹੈ ਕਿ ਹੀਰਾ ਹੱਟੀ ਹੱਟੀ ਵਿਕ ਰਿਹਾ ਹੈ ਪਰ ਉਸ ਦੇ ਪਾਰਖੂ ਜੌਹਰੀ ਤੋਂ ਬਿਨਾਂ ਉਹ ਇੱਕ ਕੌਡੀ ਦੇ ਭਾਅ ਜਾ ਰਿਹਾ ਹੈ। ਇਹ ਮਨੁੱਖਾ ਜਨਮ ਇੱਕ ਹੀਰੇ ਦੇ ਸਮਾਨ ਅਮੋਲਕ ਹੈ। ਜਿਹੜੇ ਇਸ ਨੂੰ ਪ੍ਰਭੂ ਭਗਤੀ ਵਿੱਚ ਨਹੀਂ ਲਾਉਂਦੇ, ਉਹ ਮਾਇਆ ਦੇ ਵਿਹਾਰਾਂ ਵਿੱਚ ਇਸ ਨੂੰ ਅਜਾਈਂ ਗਵਾ ਲੈਂਦੇ ਹਨ॥ ੧੫੪॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੈਂ ਇੱਕ ਅਸਚਰਜ ਗੱਲ ਵੇਖੀ ਹੈ ਕਿ ਹੀਰਾ ਹੱਟੀ ਹੱਟੀ ਵਿਕ ਰਿਹਾ ਹੈ ਪਰ ਉਸ ਦੇ ਪਾਰਖੂ ਜੌਹਰੀ ਤੋਂ ਬਿਨਾਂ ਉਹ ਇੱਕ ਕੌਡੀ ਦੇ ਭਾਅ ਜਾ ਰਿਹਾ ਹੈ। ਇਹ ਮਨੁੱਖਾ ਜਨਮ ਇੱਕ ਹੀਰੇ ਦੇ ਸਮਾਨ ਅਮੋਲਕ ਹੈ। ਜਿਹੜੇ ਇਸ ਨੂੰ ਪ੍ਰਭੂ ਭਗਤੀ ਵਿੱਚ ਨਹੀਂ ਲਾਉਂਦੇ, ਉਹ ਮਾਇਆ ਦੇ ਵਿਹਾਰਾਂ ਵਿੱਚ ਇਸ ਨੂੰ ਅਜਾਈਂ ਗਵਾ ਲੈਂਦੇ ਹਨ॥ ੧੫੪॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-मैंने एक आश्चर्य देखा कि अनमोल हीरा बाजार में बिक रहा है, परंतु पारखी जौहरी के बिना वह कौड़ी के मोल जा रहा है। यह मनुष्य जन्म भी अनमोल हीरा है, जिसे अज्ञानी कौड़ी के मोल व्यर्थ गंवा देते हैं॥ १५४॥',
       en: 'Satguru Kabir Saheb proclaims: I saw a strange sight—a priceless diamond was being sold in the market, but lacking a knowledgeable jeweler, it was exchanged for a mere shell. So is human life squandered without devotion.',
     },
@@ -9226,7 +9226,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Do not waste this priceless life for petty material gain; earn the wealth of the Word.',
     },
     samarpan: {
-      pb: 'ਆਪਣੇ ਅਮੋਲਕ ਸਵਾਸਾਂ ਦੇ ਹੀਰੇ ਨੂੰ ਸਤਿਗੁਰੂ ਜੌਹਰੀ ਅੱਗੇ ਅਰਪਣ ਕਰੋ।',
+      pb: 'ਆਪਣੇ ਅਮੋਲਕ ਸਵਾਸਾਂ ਦੇ ਹੀਰੇ ਨੂੰ ਸਤਗੁਰੂ ਜੌਹਰੀ ਅੱਗੇ ਅਰਪਣ ਕਰੋ।',
       hi: 'अपने अनमोल श्वासों के हीरे को सतगुरु जौहरी के चरणों में समर्पित करें।',
       en: 'Surrender the diamond of your breaths at the feet of the Guru Appraiser.',
     },
@@ -9284,7 +9284,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿੱਥੇ ਜਿਸ ਮਨੁੱਖ ਦੇ ਅੰਦਰ ਪ੍ਰਭੂ ਦੀ ਬਖਸ਼ਿਸ਼ ਦਾ ਗਿਆਨ ਹੋਵੇ ਉੱਥੇ ਧਰਮ ਹੁੰਦਾ ਹੈ, ਅਤੇ ਜਿੱਥੇ ਝੂਠ ਹੈ ਉੱਥੇ ਪਾਪ ਹੁੰਦਾ ਹੈ। ਫਿਰ ਜਿੱਥੇ ਲੋਭ ਲਾਲਚ ਹੋਵੇ ਉੱਥੇ ਅਧਿਆਤਮਿਕ ਮੌਤ (ਕਾਲ) ਹੁੰਦੀ ਹੈ ਅਤੇ ਜਿਸ ਹਿਰਦੇ ਵਿੱਚ ਖਿਮਾ ਤੇ ਦਇਆ ਹੋਵੇ ਉੱਥੇ ਪ੍ਰਮਾਤਮਾ ਆਪ ਵੱਸਦਾ ਹੈ॥ ੧੫੫॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿੱਥੇ ਜਿਸ ਮਨੁੱਖ ਦੇ ਅੰਦਰ ਪ੍ਰਭੂ ਦੀ ਬਖਸ਼ਿਸ਼ ਦਾ ਗਿਆਨ ਹੋਵੇ ਉੱਥੇ ਧਰਮ ਹੁੰਦਾ ਹੈ, ਅਤੇ ਜਿੱਥੇ ਝੂਠ ਹੈ ਉੱਥੇ ਪਾਪ ਹੁੰਦਾ ਹੈ। ਫਿਰ ਜਿੱਥੇ ਲੋਭ ਲਾਲਚ ਹੋਵੇ ਉੱਥੇ ਅਧਿਆਤਮਿਕ ਮੌਤ (ਕਾਲ) ਹੁੰਦੀ ਹੈ ਅਤੇ ਜਿਸ ਹਿਰਦੇ ਵਿੱਚ ਖਿਮਾ ਤੇ ਦਇਆ ਹੋਵੇ ਉੱਥੇ ਪ੍ਰਮਾਤਮਾ ਆਪ ਵੱਸਦਾ ਹੈ॥ ੧੫੫॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-जहाँ आत्म-ज्ञान है वहाँ धर्म है, जहाँ झूठ है वहाँ पाप है। जहाँ लोभ है वहाँ मृत्यु (काल) है और जहाँ क्षमा व दया है वहाँ स्वयं परमात्मा का निवास है॥ १५५॥',
       en: 'Satguru Kabir Saheb proclaims: Where there is divine knowledge, there is righteousness; where there is falsehood, there is sin. Where there is greed, there is spiritual death; where there is forgiveness, God Himself abides.',
     },
@@ -9349,7 +9349,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ ! ਮਾਇਆ ਤਿਆਗ ਦਿੱਤੀ ਤਾਂ ਕੀ ਹੋਇਆ, ਜੇਕਰ ਮਨ ਦਾ ਹੰਕਾਰ ਨਹੀਂ ਤਿਆਗਿਆ ਜਾਂਦਾ। ਕਿਉਂਕਿ ਵੱਡੇ ਮੁਨੀ ਤੇ ਰਿਸ਼ੀ ਇਸ ਹੰਕਾਰ ਵਿਚ ਹੀ ਨਸ਼ਟ ਹੋ ਜਾਂਦੇ ਹਨ ਅਤੇ ਇਹ ਹੰਕਾਰ ਹੀ ਸਭ ਪ੍ਰਾਣੀ ਮਾਤਰ ਨੂੰ ਖਾ ਜਾਂਦਾ ਹੈ॥ ੧੫੬॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ ! ਮਾਇਆ ਤਿਆਗ ਦਿੱਤੀ ਤਾਂ ਕੀ ਹੋਇਆ, ਜੇਕਰ ਮਨ ਦਾ ਹੰਕਾਰ ਨਹੀਂ ਤਿਆਗਿਆ ਜਾਂਦਾ। ਕਿਉਂਕਿ ਵੱਡੇ ਮੁਨੀ ਤੇ ਰਿਸ਼ੀ ਇਸ ਹੰਕਾਰ ਵਿਚ ਹੀ ਨਸ਼ਟ ਹੋ ਜਾਂਦੇ ਹਨ ਅਤੇ ਇਹ ਹੰਕਾਰ ਹੀ ਸਭ ਪ੍ਰਾਣੀ ਮਾਤਰ ਨੂੰ ਖਾ ਜਾਂਦਾ ਹੈ॥ ੧੫੬॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-यदि माया छोड़ भी दी तो क्या हुआ, यदि मन का अहंकार नहीं छूटा? बड़े-बड़े मुनि और ऋषि इस अहंकार के कारण नष्ट हो गए; अहंकार सभी जीवों को खा जाता है॥ १५६॥',
       en: 'Satguru Kabir Saheb proclaims: What if one renounces wealth, if pride of the mind is not abandoned? Pride has destroyed even silent sages and great hermits; pride consumes everyone.',
     },
@@ -9422,12 +9422,12 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੈਨੂੰ ਸੱਚਾ ਪੂਰਾ ਸਤਿਗੁਰੂ ਮਿਲਿਆ, ਉਸ ਨੇ ਮੈਨੂੰ ਇੱਕ ਰਾਮ ਉਪਦੇਸ਼ ਰੂਪੀ ਬਾਣ ਮਾਰਿਆ, ਜਿਸ ਦੇ ਲੱਗਣ ਸਾਰ ਹੀ ਮੈਂ ਧਰਤੀ ਨਾਲ ਮਿਲ ਗਿਆ (ਮੇਰੇ ਮਨ ਵਿੱਚ ਨਿਮਰਤਾ ਆ ਗਈ) ਅਤੇ ਮੇਰਾ ਹਿਰਦਾ ਗੁਰੂ ਪ੍ਰੇਮ ਨਾਲ ਵਿੰਨ੍ਹਿਆ ਗਿਆ॥ ੧੫੭॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੈਨੂੰ ਸੱਚਾ ਪੂਰਾ ਸਤਗੁਰੂ ਮਿਲਿਆ, ਉਸ ਨੇ ਮੈਨੂੰ ਇੱਕ ਰਾਮ ਉਪਦੇਸ਼ ਰੂਪੀ ਬਾਣ ਮਾਰਿਆ, ਜਿਸ ਦੇ ਲੱਗਣ ਸਾਰ ਹੀ ਮੈਂ ਧਰਤੀ ਨਾਲ ਮਿਲ ਗਿਆ (ਮੇਰੇ ਮਨ ਵਿੱਚ ਨਿਮਰਤਾ ਆ ਗਈ) ਅਤੇ ਮੇਰਾ ਹਿਰਦਾ ਗੁਰੂ ਪ੍ਰੇਮ ਨਾਲ ਵਿੰਨ੍ਹਿਆ ਗਿਆ॥ ੧੫੭॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-मुझे सच्चे सतगुरु मिले, जिन्होंने उपदेश रूपी एक ऐसा बाण चलाया कि लगते ही मैं धरती पर आ गिरा (अहंकार मिट गया और नम्रता आ गई) और मेरा हृदय प्रभु-प्रेम में बिंध गया॥ १५७॥',
       en: 'Satguru Kabir Saheb proclaims: I met the True Guru who struck me with a single arrow of the Word; the moment it struck, I fell humble to the ground, my heart pierced with Divine love.',
     },
     chintan: {
-      pb: 'ਸਤਿਗੁਰੂ ਦਾ ਉਪਦੇਸ਼ ਅਹੰਕਾਰ ਨੂੰ ਮੇਟ ਕੇ ਹਿਰਦੇ ਵਿੱਚ ਪ੍ਰਭੂ ਪ੍ਰੇਮ ਦਾ ਪ੍ਰਕਾਸ਼ ਕਰਦਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਦਾ ਉਪਦੇਸ਼ ਅਹੰਕਾਰ ਨੂੰ ਮੇਟ ਕੇ ਹਿਰਦੇ ਵਿੱਚ ਪ੍ਰਭੂ ਪ੍ਰੇਮ ਦਾ ਪ੍ਰਕਾਸ਼ ਕਰਦਾ ਹੈ।',
       hi: 'सतगुरु का उपदेश अहंकार को मिटाकर हृदय में प्रभु प्रेम का प्रकाश करता है।',
       en: 'The True Guru’s instruction shatters ego and kindles Divine love in the heart.',
     },
@@ -9437,7 +9437,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Surrender mind and body unconditionally before the arrow of the Guru’s Word.',
     },
     samarpan: {
-      pb: 'ਆਪਣਾ ਵਿੰਨ੍ਹਿਆ ਹੋਇਆ ਹਿਰਦਾ ਸਤਿਗੁਰੂ ਦੇ ਪਾਵਨ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਣ ਕਰੋ।',
+      pb: 'ਆਪਣਾ ਵਿੰਨ੍ਹਿਆ ਹੋਇਆ ਹਿਰਦਾ ਸਤਗੁਰੂ ਦੇ ਪਾਵਨ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਣ ਕਰੋ।',
       hi: 'अपना प्रेम-बिंधा हृदय सतगुरु के पावन चरणों में अर्पित करें।',
       en: 'Offer your love-pierced heart entirely at the sacred feet of the True Guru.',
     },
@@ -9487,7 +9487,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਸੱਚਾ ਸਤਿਗੁਰੂ ਕੀ ਕਰ ਸਕਦਾ ਹੈ, ਜੇਕਰ ਚੇਲਿਆਂ (ਸਿੱਖਾਂ) ਵਿੱਚ ਹੀ ਊਣਤਾਈ ਹੋਵੇ। ਅਹੰਕਾਰ ਵਿੱਚ ਅੰਨ੍ਹੇ ਹੋਏ ਮਨੁੱਖ ਨੂੰ ਇੱਕ ਗੱਲ ਵੀ ਸਿੱਖਿਆ ਦੀ ਨਹੀਂ ਲੱਗਦੀ, ਜਿਵੇਂ ਵਾਂਸ ਵਿੱਚ ਫੂਕ ਮਾਰੀਏ ਤਾਂ ਉਹ ਆਰ-ਪਾਰ ਲੰਘ ਜਾਂਦੀ ਹੈ ਕਿਉਂਕਿ ਵਾਂਸ ਅੰਦਰੋਂ ਪੋਲਾ ਤੇ ਗੁਣਹੀਨ ਹੁੰਦਾ ਹੈ॥ ੧੫੮॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਸੱਚਾ ਸਤਗੁਰੂ ਕੀ ਕਰ ਸਕਦਾ ਹੈ, ਜੇਕਰ ਚੇਲਿਆਂ (ਸਿੱਖਾਂ) ਵਿੱਚ ਹੀ ਊਣਤਾਈ ਹੋਵੇ। ਅਹੰਕਾਰ ਵਿੱਚ ਅੰਨ੍ਹੇ ਹੋਏ ਮਨੁੱਖ ਨੂੰ ਇੱਕ ਗੱਲ ਵੀ ਸਿੱਖਿਆ ਦੀ ਨਹੀਂ ਲੱਗਦੀ, ਜਿਵੇਂ ਵਾਂਸ ਵਿੱਚ ਫੂਕ ਮਾਰੀਏ ਤਾਂ ਉਹ ਆਰ-ਪਾਰ ਲੰਘ ਜਾਂਦੀ ਹੈ ਕਿਉਂਕਿ ਵਾਂਸ ਅੰਦਰੋਂ ਪੋਲਾ ਤੇ ਗੁਣਹੀਨ ਹੁੰਦਾ ਹੈ॥ ੧੫੮॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-सच्चा सतगुरु क्या करे यदि शिष्यों में ही खोट हो? अहंकार में अंधे जीव को उपदेश की एक बात भी असर नहीं करती, जैसे बांस में फूँक मारने पर हवा आर-पार निकल जाती है॥ १५८॥',
       en: 'Satguru Kabir Saheb proclaims: What can the True Guru do if the disciple is flawed? To one blinded by pride, not a single lesson hits home, just as blowing wind through hollow bamboo passes straight through.',
     },
@@ -9560,7 +9560,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਘੋੜੇ ਹਾਥੀ, ਆਦਿ ਸਵਾਰੀ ਬੇਅੰਤ ਸਾਧਨਾ ਵਾਲੇ ਛੱਤ੍ਰਧਾਰੀ ਰਾਜੇ ਦੀ ਇਸਤ੍ਰੀ ਉਸ ਇਸਤ੍ਰੀ ਦੀ ਬਰਾਬਰੀ ਨਹੀਂ ਕਰ ਸਕਦੀ, ਜਿਹੜੀ ਪ੍ਰਭੂ ਭਗਤਾਂ ਦਾ ਪਾਣੀ ਭਰਨ ਵਾਲੀ ਹੈ॥ ੧੫੯॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਘੋੜੇ ਹਾਥੀ, ਆਦਿ ਸਵਾਰੀ ਬੇਅੰਤ ਸਾਧਨਾ ਵਾਲੇ ਛੱਤ੍ਰਧਾਰੀ ਰਾਜੇ ਦੀ ਇਸਤ੍ਰੀ ਉਸ ਇਸਤ੍ਰੀ ਦੀ ਬਰਾਬਰੀ ਨਹੀਂ ਕਰ ਸਕਦੀ, ਜਿਹੜੀ ਪ੍ਰਭੂ ਭਗਤਾਂ ਦਾ ਪਾਣੀ ਭਰਨ ਵਾਲੀ ਹੈ॥ ੧੫੯॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-हाथी, घोड़े और विशाल वैभव वाले राजा की रानी भी उस विनम्र दासी की बराबरी नहीं कर सकती, जो प्रभु-भक्तों के घर पानी भरती है॥ १५९॥',
       en: 'Satguru Kabir Saheb proclaims: The queen of a king with vast armies, horses, and elephants cannot equal the humble water-carrier woman who serves the devotees of God.',
     },
@@ -9633,7 +9633,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ ! ਛਤਰਪਤੀ ਰਾਜੇ ਦੀ ਰਾਣੀ ਨੂੰ ਕਿਉਂ ਨਿੰਦਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਸੰਤ ਮਹਾਤਮਾ ਦੀ ਦਾਸੀ ਨੂੰ ਕਿਉਂ ਵਡਿਆਈ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ? ਇਸ ਦਾ ਕਾਰਨ ਇਹ ਹੈ ਕਿ ਰਾਜੇ ਦੀ ਰਾਣੀ ਆਪਣੀ ਕਾਮ ਪੂਰਤੀ ਵਾਸਤੇ ਆਪਣੇ ਸਿਰ ਦੀ (ਮਾਂਗ) ਚੀਰਨੀ ਨੂੰ ਸੰਧੂਰ ਆਦਿਕ ਲਾ ਕੇ ਸਵਾਰਦੀ ਰਹਿੰਦੀ ਹੈ ਅਤੇ ਸੰਤਾਂ ਦੀ ਦਾਸੀ ਸੰਤਾਂ ਦੀ ਸੰਗਤ ਵਿਚ ਹਰੀ ਨਾਮ ਦਾ ਸਿਮਰਨ ਕਰਦੀ ਹੈ॥ ੧੬੦॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ ! ਛਤਰਪਤੀ ਰਾਜੇ ਦੀ ਰਾਣੀ ਨੂੰ ਕਿਉਂ ਨਿੰਦਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਸੰਤ ਮਹਾਤਮਾ ਦੀ ਦਾਸੀ ਨੂੰ ਕਿਉਂ ਵਡਿਆਈ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ? ਇਸ ਦਾ ਕਾਰਨ ਇਹ ਹੈ ਕਿ ਰਾਜੇ ਦੀ ਰਾਣੀ ਆਪਣੀ ਕਾਮ ਪੂਰਤੀ ਵਾਸਤੇ ਆਪਣੇ ਸਿਰ ਦੀ (ਮਾਂਗ) ਚੀਰਨੀ ਨੂੰ ਸੰਧੂਰ ਆਦਿਕ ਲਾ ਕੇ ਸਵਾਰਦੀ ਰਹਿੰਦੀ ਹੈ ਅਤੇ ਸੰਤਾਂ ਦੀ ਦਾਸੀ ਸੰਤਾਂ ਦੀ ਸੰਗਤ ਵਿਚ ਹਰੀ ਨਾਮ ਦਾ ਸਿਮਰਨ ਕਰਦੀ ਹੈ॥ ੧੬੦॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-राजा की रानी की निंदा और संत की दासी का सम्मान क्यों होता है? क्योंकि राजा की रानी वासना के लिए श्रृंगार करती है, जबकि संत की दासी प्रभु के नाम का स्मरण करती है॥ १६०॥',
       en: 'Satguru Kabir Saheb proclaims: Why is the king’s queen criticized and the Lord’s servant woman honored? The queen adorns herself for sensual pleasure, while the humble servant woman meditates on the Divine Name.',
     },
@@ -9706,12 +9706,12 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਥੰਮੀ ਰੂਪ ਗੁਰੂ ਦਾ ਸ਼ਬਦ ਮਿਲਿਆ, ਤਾਂ ਮਨ ਦੀ ਸਥਿਰਤਾ ਹੋ ਗਈ ਅਤੇ ਸਤਿਗੁਰੂ ਜੀ ਨੇ ਧੀਰਜ, ਨਿਸਚਾ ਦ੍ਰਿੜ ਕਰ ਦਿਤਾ। ਫਿਰ ਇਸ ਮਨ ਦੀ ਸਥਿਰਤਾ ਵਿਚ ਸਤਿਸੰਗਤ ਦੇ ਸਰੋਵਰ ਕੋਲੋਂ ਹਰੀ ਨਾਮ ਦਾ ਅਮੋਲਕ ਹੀਰਾ ਖਰੀਦ ਲਿਆ ਹੈ॥ ੧੬੧॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਥੰਮੀ ਰੂਪ ਗੁਰੂ ਦਾ ਸ਼ਬਦ ਮਿਲਿਆ, ਤਾਂ ਮਨ ਦੀ ਸਥਿਰਤਾ ਹੋ ਗਈ ਅਤੇ ਸਤਗੁਰੂ ਜੀ ਨੇ ਧੀਰਜ, ਨਿਸਚਾ ਦ੍ਰਿੜ ਕਰ ਦਿਤਾ। ਫਿਰ ਇਸ ਮਨ ਦੀ ਸਥਿਰਤਾ ਵਿਚ ਸਤਿਸੰਗਤ ਦੇ ਸਰੋਵਰ ਕੋਲੋਂ ਹਰੀ ਨਾਮ ਦਾ ਅਮੋਲਕ ਹੀਰਾ ਖਰੀਦ ਲਿਆ ਹੈ॥ ੧੬੧॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-सतगुरु के शब्द रूपी खंभे का सहारा मिला तो मन स्थिर हो गया और धीरज बंध गया। कबीर ने इस स्थिरता में मानसरोवर (सत्संग) के तट पर प्रभु नाम का अनमोल हीरा प्राप्त कर लिया है॥ १६१॥',
       en: 'Satguru Kabir Saheb proclaims: Receiving the pillar of the Satguru\'s Word, my mind attained stability and steadfast peace. By the shore of the Mansarovar of holy satsang, Kabir has purchased the priceless diamond of God\'s Name.',
     },
     chintan: {
-      pb: 'ਸਤਿਗੁਰੂ ਦਾ ਸ਼ਬਦ ਹੀ ਚੰਚਲ ਮਨ ਨੂੰ ਸਥਿਰਤਾ ਅਤੇ ਧੀਰਜ ਬਖ਼ਸ਼ਣ ਵਾਲਾ ਅਸਲ ਆਧਾਰ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਦਾ ਸ਼ਬਦ ਹੀ ਚੰਚਲ ਮਨ ਨੂੰ ਸਥਿਰਤਾ ਅਤੇ ਧੀਰਜ ਬਖ਼ਸ਼ਣ ਵਾਲਾ ਅਸਲ ਆਧਾਰ ਹੈ।',
       hi: 'सतगुरु का शब्द ही चंचल मन को स्थिरता और धीरज प्रदान करने वाला सच्चा सहारा है।',
       en: 'The Satguru’s Word alone is the pillar that anchors the wavering mind into peace.',
     },
@@ -9721,7 +9721,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Dwell by the Mansarovar of holy company and trade in the diamond of the Divine Name.',
     },
     samarpan: {
-      pb: 'ਆਪਣੀ ਚਿੱਤ ਬ੍ਰਿਤੀ ਨੂੰ ਸਤਿਗੁਰੂ ਸ਼ਬਦ ਦੇ ਥੰਮ੍ਹ ਨਾਲ ਬਾਨ੍ਹ ਕੇ ਪ੍ਰਭੂ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਣ ਕਰੋ।',
+      pb: 'ਆਪਣੀ ਚਿੱਤ ਬ੍ਰਿਤੀ ਨੂੰ ਸਤਗੁਰੂ ਸ਼ਬਦ ਦੇ ਥੰਮ੍ਹ ਨਾਲ ਬਾਨ੍ਹ ਕੇ ਪ੍ਰਭੂ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਣ ਕਰੋ।',
       hi: 'अपनी चित्तवृत्ति को सतगुरु शब्द के खंभे से बांधकर प्रभु चरणों में समर्पित करें।',
       en: 'Anchor your mind to the pillar of the Guru’s Word and offer yourself to God.',
     },
@@ -9779,7 +9779,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪ੍ਰਮਾਤਮਾ ਦਾ ਨਾਮ ਹੀਰਾ ਹੈ, ਪ੍ਰਭੂ ਭਗਤ ਉਸ ਦੇ ਨਾਮ ਹੀਰੇ ਦੇ ਖਰੀਦਾਰ ਹਨ, ਜਿਸ ਨੂੰ ਲੈ ਕੇ ਆਪਣੀ ਹਟੀਆ (ਹਿਰਦਿਆਂ) ਨੂੰ ਸਜਾਉਂਦੇ ਹਨ। ਜਦ ਇਸ ਦੀ ਪਰਖ ਕਰਨ ਵਾਲੇ ਮਿਲਦੇ ਹਨ, ਤਦੋਂ ਹੀ ਇਨ੍ਹਾਂ ਹੀਰਿਆਂ ਦੀ ਪਰਖ ਹੁੰਦੀ ਹੈ ਅਰਥਾਤ ਸਤਿਸੰਗਤ ਵਿਚ ਗਿਆਨ ਦੀ ਚਰਚਾ ਹੁੰਦੀ ਹੈ॥ ੧੬੨॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪ੍ਰਮਾਤਮਾ ਦਾ ਨਾਮ ਹੀਰਾ ਹੈ, ਪ੍ਰਭੂ ਭਗਤ ਉਸ ਦੇ ਨਾਮ ਹੀਰੇ ਦੇ ਖਰੀਦਾਰ ਹਨ, ਜਿਸ ਨੂੰ ਲੈ ਕੇ ਆਪਣੀ ਹਟੀਆ (ਹਿਰਦਿਆਂ) ਨੂੰ ਸਜਾਉਂਦੇ ਹਨ। ਜਦ ਇਸ ਦੀ ਪਰਖ ਕਰਨ ਵਾਲੇ ਮਿਲਦੇ ਹਨ, ਤਦੋਂ ਹੀ ਇਨ੍ਹਾਂ ਹੀਰਿਆਂ ਦੀ ਪਰਖ ਹੁੰਦੀ ਹੈ ਅਰਥਾਤ ਸਤਿਸੰਗਤ ਵਿਚ ਗਿਆਨ ਦੀ ਚਰਚਾ ਹੁੰਦੀ ਹੈ॥ ੧੬੨॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-परमात्मा का नाम हीरा है और प्रभु-भक्त उस हीरे के जौहरी हैं, जो अपने हृदय रूपी हाट में उसे सजाते हैं। जब कोई विवेकशील पारखी मिलता है, तब इस हरि-नाम रूपी हीरे का अनमोल विनिमय होता है॥ १६२॥',
       en: 'Satguru Kabir Saheb proclaims: The Lord’s Name is the priceless diamond, and His devotees are the jewelers who set up shop in their hearts. When wise evaluators meet, the trading of these divine diamonds takes place in holy congregation.',
     },
@@ -9852,7 +9852,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ ! ਜਿਸ ਤਰ੍ਹਾਂ ਕਿਸੇ ਕੰਮ ਪੈਣ ਤੇ ਪ੍ਰਮਾਤਮਾ ਨੂੰ ਯਾਦ ਕਰੀਦਾ ਹੈ, ਇਸ ਤਰਾਂ ਹੀ ਉਸ ਨੂੰ ਸਦਾ ਯਾਦ ਕਰੋ। ਤਦ ਤੁਸੀਂ ਅਮਰਾ ਪੁਰ (ਸੱਚਖੰਡ) ਵਿਚ ਨਿਵਾਸ ਕਰ ਲਵੋਗੇ ਅਤੇ ਤੁਹਾਡਾ ਗਿਆ ਹੋਇਆ ਸ਼ੁਭ ਗੁਣਾਂ ਦਾ ਧਨ ਪਦਾਰਥ, ਪ੍ਰਮਾਤਮਾ ਮੋੜ ਦੇਵੇਗਾ॥ ੧੬੩॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ ! ਜਿਸ ਤਰ੍ਹਾਂ ਕਿਸੇ ਕੰਮ ਪੈਣ ਤੇ ਪ੍ਰਮਾਤਮਾ ਨੂੰ ਯਾਦ ਕਰੀਦਾ ਹੈ, ਇਸ ਤਰਾਂ ਹੀ ਉਸ ਨੂੰ ਸਦਾ ਯਾਦ ਕਰੋ। ਤਦ ਤੁਸੀਂ ਅਮਰਾ ਪੁਰ (ਸੱਚਖੰਡ) ਵਿਚ ਨਿਵਾਸ ਕਰ ਲਵੋਗੇ ਅਤੇ ਤੁਹਾਡਾ ਗਿਆ ਹੋਇਆ ਸ਼ੁਭ ਗੁਣਾਂ ਦਾ ਧਨ ਪਦਾਰਥ, ਪ੍ਰਮਾਤਮਾ ਮੋੜ ਦੇਵੇਗਾ॥ ੧੬੩॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-जैसे विपत्ति पड़ने पर ईश्वर का स्मरण करते हैं, वैसा नित्य स्मरण करें। तब आप अमरपुर (सचखंड) में निवास पाएंगे और ईश्वर आपका खोया हुआ आत्म-धन पुनः लौटा देगा॥ १६३॥',
       en: 'Satguru Kabir Saheb proclaims: As you remember God in times of trouble, remember Him like that constantly every day! Then you shall abide in the Realm of Immortality, and God will restore all your lost spiritual virtues.',
     },
@@ -9925,7 +9925,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਸੇਵਾ ਕਰਨ ਵਾਸਤੇ ਦੋ ਹੀ ਚੰਗੇ ਹਨ, ਇਕ ਸੰਤ ਅਤੇ ਦੂਜਾ ਪ੍ਰਮਾਤਮਾ, ਕਿਉਂਕਿ ਪ੍ਰਮਾਤਮਾ ਮੁਕਤੀ ਦੇਣ ਵਾਲਾ ਹੈ ਤੇ ਸੰਤ ਉਸ ਮੁਕਤੀ ਦਾਤੇ ਦਾ ਨਾਮ ਜਪਾਉਂਦਾ ਹੈ॥ ੧੬੪॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਸੇਵਾ ਕਰਨ ਵਾਸਤੇ ਦੋ ਹੀ ਚੰਗੇ ਹਨ, ਇਕ ਸੰਤ ਅਤੇ ਦੂਜਾ ਪ੍ਰਮਾਤਮਾ, ਕਿਉਂਕਿ ਪ੍ਰਮਾਤਮਾ ਮੁਕਤੀ ਦੇਣ ਵਾਲਾ ਹੈ ਤੇ ਸੰਤ ਉਸ ਮੁਕਤੀ ਦਾਤੇ ਦਾ ਨਾਮ ਜਪਾਉਂਦਾ ਹੈ॥ ੧੬੪॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-सेवा के लिए दो ही श्रेष्ठ हैं: एक संत और दूसरा राम। राम मुक्ति प्रदान करने वाले दाता हैं और संत उस प्रभु-नाम का जाप करवाते हैं॥ १६४॥',
       en: 'Satguru Kabir Saheb proclaims: For devotion and service, only two are worthy—the Saint and the Lord. The Lord is the Bestower of liberation, and the Saint inspires us to chant His Holy Name.',
     },
@@ -9990,7 +9990,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਸ (ਕਰਮ ਕਾਂਡਾਂ ਦੇ) ਰਸਤੇ ਉਤੇ ਪੰਡਿਤ ਲੋਕ ਲੰਘ ਗਏ ਹਨ, ਉਨ੍ਹਾਂ ਦੇ ਪਿਛੇ ਵਹੀਰਾਂ ਤੁਰ ਪਈਆਂ ਹਨ। ਪ੍ਰਮਾਤਮਾ ਦੇ ਰਸਤੇ ਦੀ ਇਕ ਬੜੀ ਔਖੀ ਘਾਟੀ ਹੈ, ਜਿਸ ਉੱਤੇ ਕਬੀਰ ਚੜ੍ਹ ਰਿਹਾ ਹੈ॥ ੧੬੫॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਸ (ਕਰਮ ਕਾਂਡਾਂ ਦੇ) ਰਸਤੇ ਉਤੇ ਪੰਡਿਤ ਲੋਕ ਲੰਘ ਗਏ ਹਨ, ਉਨ੍ਹਾਂ ਦੇ ਪਿਛੇ ਵਹੀਰਾਂ ਤੁਰ ਪਈਆਂ ਹਨ। ਪ੍ਰਮਾਤਮਾ ਦੇ ਰਸਤੇ ਦੀ ਇਕ ਬੜੀ ਔਖੀ ਘਾਟੀ ਹੈ, ਜਿਸ ਉੱਤੇ ਕਬੀਰ ਚੜ੍ਹ ਰਿਹਾ ਹੈ॥ ੧੬੫॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-जिस कर्मकांडी मार्ग पर पंडित गए, उनके पीछे अंधी भीड़ चल पड़ी। परंतु राम-भक्ति का मार्ग एक अत्यंत कठिन घाटी जैसा है, जिस पर कबीर दृढ़तापूर्वक चढ़ रहा है॥ १६५॥',
       en: 'Satguru Kabir Saheb proclaims: The crowds blindly follow the karmic ritual path trodden by worldly scholars. But the path to the Lord is a steep, difficult pass, and Kabir is climbing that tough mountain of pure devotion.',
     },
@@ -10063,7 +10063,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ, ਇਹ ਪੁਰਸ਼ ਦੁਨੀਆਂ ਦੇ ਫਿਕਰਾਂ (ਰਹੁ ਰੀਤਾਂ) ਵਿਚ ਹੀ ਮਰ ਜਾਂਦਾ ਹੈ ਅਤੇ ਆਪਣੀ ਕੁਲ ਦੀ ਰੀਤੀ ਨੂੰ ਅਪਣਾਉਂਦਾ ਹੈ ਕਿ ਲੋਕ ਕੀ ਆਖਣਗੇ? ਪਰ ਜਦ ਤੈਨੂੰ ਸ਼ਮਸ਼ਾਨ ਭੂਮੀ ਵਿਚ ਲਿਜਾ ਕੇ ਫੂਕ ਦੇਣਗੇ, ਉਦੋਂ ਕਿਸ ਦੀ ਕੁਲ ਨੂੰ ਸ਼ਰਮਸਾਰੀ ਹੋਵੇਗੀ?॥ ੧੬੬॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ, ਇਹ ਪੁਰਸ਼ ਦੁਨੀਆਂ ਦੇ ਫਿਕਰਾਂ (ਰਹੁ ਰੀਤਾਂ) ਵਿਚ ਹੀ ਮਰ ਜਾਂਦਾ ਹੈ ਅਤੇ ਆਪਣੀ ਕੁਲ ਦੀ ਰੀਤੀ ਨੂੰ ਅਪਣਾਉਂਦਾ ਹੈ ਕਿ ਲੋਕ ਕੀ ਆਖਣਗੇ? ਪਰ ਜਦ ਤੈਨੂੰ ਸ਼ਮਸ਼ਾਨ ਭੂਮੀ ਵਿਚ ਲਿਜਾ ਕੇ ਫੂਕ ਦੇਣਗੇ, ਉਦੋਂ ਕਿਸ ਦੀ ਕੁਲ ਨੂੰ ਸ਼ਰਮਸਾਰੀ ਹੋਵੇਗੀ?॥ ੧੬੬॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-मनुष्य कुल-मर्यादा और लोक-लाज के चक्कर में पड़कर जीवन गंवा देता है। परंतु जब लोग शव को श्मशान में रख देंगे, तब किस कुल की प्रतिष्ठा बचेगी?॥ १६६॥',
       en: 'Satguru Kabir Saheb proclaims: Man dies wasting his life in worldly anxieties and keeping up social family traditions. But when they carry his body and place it in the cremation ground, whose family pride will matter then?',
     },
@@ -10136,7 +10136,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੰਦਭਾਗੀ ਪੁਰਸ਼ ਬਹੁਤ ਲੋਕਾਂ ਦੀ ਲੋਕ ਲਾਜ ਵਿਚ ਹੀ ਡੁੱਬ ਜਾਏਂਗਾ। ਵੀਚਾਰ ਕਰ ਜੋ ਅਜ ਗੁਆਂਢੀ ਦੇ ਘਰ ਹੋਇਆ ਹੈ, ਉਸ ਨੂੰ ਤੂੰ ਆਪਣੇ ਉੱਤੇ ਵੀ ਵਾਪਰਿਆ ਜਾਣ। ਮੌਤ ਸਭ ਨੂੰ ਵਾਪਰਦੀ ਹੈ॥ ੧੬੭॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੰਦਭਾਗੀ ਪੁਰਸ਼ ਬਹੁਤ ਲੋਕਾਂ ਦੀ ਲੋਕ ਲਾਜ ਵਿਚ ਹੀ ਡੁੱਬ ਜਾਏਂਗਾ। ਵੀਚਾਰ ਕਰ ਜੋ ਅਜ ਗੁਆਂਢੀ ਦੇ ਘਰ ਹੋਇਆ ਹੈ, ਉਸ ਨੂੰ ਤੂੰ ਆਪਣੇ ਉੱਤੇ ਵੀ ਵਾਪਰਿਆ ਜਾਣ। ਮੌਤ ਸਭ ਨੂੰ ਵਾਪਰਦੀ ਹੈ॥ ੧੬੭॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-हे अभागे जीव! तू लोगों की देखा-देखी और लोक-लाज में डूब जाएगा। जो आज पड़ोसी के घर मृत्यु घटी है, उसे अपने साथ भी अवश्य होने वाला जान॥ १६७॥',
       en: 'Satguru Kabir Saheb proclaims: O unfortunate soul, you will drown in the sea of worldly opinion! Recognize that what happened at your neighbor’s house today (death) will surely happen to you tomorrow.',
     },
@@ -10209,7 +10209,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੰਗ ਕੇ ਭਿਛਿਆ ਦੀ ਲਈ ਹੋਈ ਰੋਟੀ ਚੰਗੀ ਹੈ, ਜਿਸ ਵਿਚ ਕਈ ਪ੍ਰਕਾਰ ਦਾ ਅਨਾਜ ਹੁੰਦਾ ਹੈ। ਫਿਰ ਰੋਟੀ ਮੰਗ ਕੇ ਖਾਣ ਵਾਲੇ ਦਾ ਕਿਸੇ ਚੀਜ਼ ਨਾਲ ਦਾਅਵਾ ਨਹੀਂ ਹੁੰਦਾ। ਉਸ ਵਾਸਤੇ ਬੜਾ ਵੱਡਾ ਦੇਸ਼ ਅਤੇ ਵੱਡਾ ਹਰੀ ਰਾਜ ਮੰਗਣ ਵਾਸਤੇ ਹੁੰਦਾ ਹੈ॥ ੧੬੮॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੰਗ ਕੇ ਭਿਛਿਆ ਦੀ ਲਈ ਹੋਈ ਰੋਟੀ ਚੰਗੀ ਹੈ, ਜਿਸ ਵਿਚ ਕਈ ਪ੍ਰਕਾਰ ਦਾ ਅਨਾਜ ਹੁੰਦਾ ਹੈ। ਫਿਰ ਰੋਟੀ ਮੰਗ ਕੇ ਖਾਣ ਵਾਲੇ ਦਾ ਕਿਸੇ ਚੀਜ਼ ਨਾਲ ਦਾਅਵਾ ਨਹੀਂ ਹੁੰਦਾ। ਉਸ ਵਾਸਤੇ ਬੜਾ ਵੱਡਾ ਦੇਸ਼ ਅਤੇ ਵੱਡਾ ਹਰੀ ਰਾਜ ਮੰਗਣ ਵਾਸਤੇ ਹੁੰਦਾ ਹੈ॥ ੧੬੮॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-माधुकरी भिक्षा मांगकर खाना ही भला है, जिसमें विविध प्रकार का अन्न होता है। ऐसी भिक्षा लेने वाले का किसी संपत्ति पर दावा नहीं होता; उसके लिए प्रभु का विशाल साम्राज्य ही उसका घर है॥ १६८॥',
       en: 'Satguru Kabir Saheb proclaims: Blessed is the simple alms-bread gathered freely, composed of varied grains. One who lives simply without claiming property has no attachment; for him, the entire world is God’s vast domain.',
     },
@@ -10282,7 +10282,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮਲਕੀਅਤ ਦਾ ਦਾਅਵਾ ਕਰਨਾ ਤਥਾ ਮਲਕੀਅਤ ਬਨਾਉਣ ਨਾਲ ਅੰਦਰ ਈਰਖਾ ਦੀ ਅੱਗ ਅਥਵਾ ਹਉਮੈ ਨਾਲ ਸੜਨ ਪੈਦਾ ਹੁੰਦੀ ਹੈ। ਪਰੰਤੂ ਜਿਹੜਾ ਪੁਰਸ਼ ਕੋਈ ਮਲਕੀਅਤ ਨਹੀਂ ਬਣਾਉਂਦਾ ਉਸ ਨੂੰ ਕੋਈ ਚਿੰਤਾ ਨਹੀਂ ਹੁੰਦੀ ਤੇ ਉਹ ਇੰਦਰ ਰਾਜੇ ਨੂੰ ਵੀ ਕੰਗਾਲ ਹੀ ਸਮਝਦਾ ਹੈ॥ ੧੬੯॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮਲਕੀਅਤ ਦਾ ਦਾਅਵਾ ਕਰਨਾ ਤਥਾ ਮਲਕੀਅਤ ਬਨਾਉਣ ਨਾਲ ਅੰਦਰ ਈਰਖਾ ਦੀ ਅੱਗ ਅਥਵਾ ਹਉਮੈ ਨਾਲ ਸੜਨ ਪੈਦਾ ਹੁੰਦੀ ਹੈ। ਪਰੰਤੂ ਜਿਹੜਾ ਪੁਰਸ਼ ਕੋਈ ਮਲਕੀਅਤ ਨਹੀਂ ਬਣਾਉਂਦਾ ਉਸ ਨੂੰ ਕੋਈ ਚਿੰਤਾ ਨਹੀਂ ਹੁੰਦੀ ਤੇ ਉਹ ਇੰਦਰ ਰਾਜੇ ਨੂੰ ਵੀ ਕੰਗਾਲ ਹੀ ਸਮਝਦਾ ਹੈ॥ ੧੬੯॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-संपत्ति के दावे से चिंताओं और ईर्ष्या की जलन होती है, परंतु दावा-रहित पुरुष निर्भय रहता है। जो जन दावा-रहित है, वह इंद्र जैसे राजा को भी अपने आगे दरिद्र समझता है॥ १६९॥',
       en: 'Satguru Kabir Saheb proclaims: Claiming ownership causes burning envy and worry, but one without claims remains carefree. A person free from ownership regards even King Indra as poor.',
     },
@@ -10355,7 +10355,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਕਿਨਾਰਿਆਂ ਤੱਕ ਮੂੰਹ ਤੱਕ ਨਕਾ ਨਕ ਸਰੋਵਰ ਭਰਿਆ ਹੋਇਆ ਹੈ, ਪਰ ਉਸਦੇ ਪਾਣੀ ਨੂੰ (ਅਭਾਗਾ) ਕੋਈ ਪੀ ਨਹੀਂ ਸਕਦਾ। ਹੇ ਕਬੀਰ ! ਵੱਡੇ ਭਾਗਾਂ ਕਰਕੇ ਤੂੰ ਇਸ ਪਾਣੀ ਨੂੰ ਪਾ ਲਿਆ ਹੈ ਤੇ ਹੁਣ ਤੂੰ ਬੁੱਕ ਭਰ ਭਰ ਕੇ ਪੀ, ਇਹ ਵਾਹਿਗੁਰੂ ਨਾਮ ਦਾ ਸਰੋਵਰ ਜਲ ਹੈ॥ ੧੭੦॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਕਿਨਾਰਿਆਂ ਤੱਕ ਮੂੰਹ ਤੱਕ ਨਕਾ ਨਕ ਸਰੋਵਰ ਭਰਿਆ ਹੋਇਆ ਹੈ, ਪਰ ਉਸਦੇ ਪਾਣੀ ਨੂੰ (ਅਭਾਗਾ) ਕੋਈ ਪੀ ਨਹੀਂ ਸਕਦਾ। ਹੇ ਕਬੀਰ ! ਵੱਡੇ ਭਾਗਾਂ ਕਰਕੇ ਤੂੰ ਇਸ ਪਾਣੀ ਨੂੰ ਪਾ ਲਿਆ ਹੈ ਤੇ ਹੁਣ ਤੂੰ ਬੁੱਕ ਭਰ ਭਰ ਕੇ ਪੀ, ਇਹ ਵਾਹਿਗੁਰੂ ਨਾਮ ਦਾ ਸਰੋਵਰ ਜਲ ਹੈ॥ ੧੭੦॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-हरि-नाम का सरोवर लबालब भरा हुआ है, परंतु अभागे जीव उसका जल नहीं पी पाते। हे कबीर! बड़े भाग्य से तुझे यह अमूर्त नाम-जल मिला है, अब तू भर-भरकर इसे पियो॥ १७०॥',
       en: 'Satguru Kabir Saheb proclaims: The ocean of God’s Name is brimming over its banks, yet the unfortunate cannot drink it. By great good fortune, O Kabir, you have found it—drink deeply of this Divine Nectar!',
     },
@@ -10428,7 +10428,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ, ਜਿਸ ਤਰ੍ਹਾਂ ਪਰਭਾਤ ਸਮੇਂ ਅਕਾਸ਼ ਦੇ ਤਾਰੇ ਖਿਸਕਦੇ ਜਾਂਦੇ ਹਨ, ਤਿਵੇਂ ਹੀ ਬੁਢਾਪੇ ਕਾਰਨ ਇਹ ਸਰੀਰ ਢਲਦਾ ਪਿਛੇ ਹਟਦਾ ਜਾਂਦਾ ਹੈ, ਪਰ ਇਹ ਦੋ ਰਾਮ ਨਾਮ ਦੇ ਅੱਖਰ (ਰ ਅਤੇ ਮ) ਨਹੀਂ ਮਿਟਦੇ, ਜਿਸ ਕਰਕੇ ਉਨ੍ਹਾਂ ਨੂੰ ਹੀ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਹਿਰਦੇ ਵਿਚ ਫੜ ਰਖਿਆ ਹੈ॥ ੧੭੧॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ, ਜਿਸ ਤਰ੍ਹਾਂ ਪਰਭਾਤ ਸਮੇਂ ਅਕਾਸ਼ ਦੇ ਤਾਰੇ ਖਿਸਕਦੇ ਜਾਂਦੇ ਹਨ, ਤਿਵੇਂ ਹੀ ਬੁਢਾਪੇ ਕਾਰਨ ਇਹ ਸਰੀਰ ਢਲਦਾ ਪਿਛੇ ਹਟਦਾ ਜਾਂਦਾ ਹੈ, ਪਰ ਇਹ ਦੋ ਰਾਮ ਨਾਮ ਦੇ ਅੱਖਰ (ਰ ਅਤੇ ਮ) ਨਹੀਂ ਮਿਟਦੇ, ਜਿਸ ਕਰਕੇ ਉਨ੍ਹਾਂ ਨੂੰ ਹੀ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਹਿਰਦੇ ਵਿਚ ਫੜ ਰਖਿਆ ਹੈ॥ ੧੭੧॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-जैसे प्रभात काल में आकाश के तारे एक-एक कर गायब हो जाते हैं, वैसे ही यह शरीर ढल जाता है। परंतु राम नाम के दो अक्षर कभी नष्ट नहीं होते, कबीर ने उसी अविनाशी नाम को थाम रखा है॥ १७१॥',
       en: 'Satguru Kabir Saheb proclaims: As the stars fade away at dawn, so does this human body wither away. But the two letters of RAM (God’s Name) never perish, and Kabir holds fast to that Eternal Name.',
     },
@@ -10501,7 +10501,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਇਹ ਜਗਤ ਰੂਪੀ ਕੋਠੀ ਲੱਕੜ ਦੀ ਹੈ, ਇਸ ਦੇ ਦਸਾਂ ਦਿਸ਼ਾਂ ਵਿਚ ਹੀ ਮੋਹ ਮਾਇਆ ਦੀ ਅੱਗ ਲੱਗੀ ਹੋਈ ਹੈ। ਇਸ ਅੱਗ ਵਿਚ ਆਪਣੇ ਆਪ ਨੂੰ ਸਿਆਣੇ ਸਮਝਣ ਵਾਲੇ ਪੰਡਿਤ ਸੜ ਮਰਦੇ ਹਨ ਅਤੇ ਇਸ ਮੋਹ ਮਾਇਆ ਤੋਂ ਨਿਰਲੇਪ ਰਹਿਣ ਵਾਲੇ (ਜਿਨ੍ਹਾਂ ਨੂੰ ਲੋਕ ਮੂਰਖ ਸਮਝਦੇ ਹਨ) ਉਹ ਭੱਜ ਕੇ ਬਚ ਨਿਕਲਦੇ ਹਨ॥ ੧੭੨॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਇਹ ਜਗਤ ਰੂਪੀ ਕੋਠੀ ਲੱਕੜ ਦੀ ਹੈ, ਇਸ ਦੇ ਦਸਾਂ ਦਿਸ਼ਾਂ ਵਿਚ ਹੀ ਮੋਹ ਮਾਇਆ ਦੀ ਅੱਗ ਲੱਗੀ ਹੋਈ ਹੈ। ਇਸ ਅੱਗ ਵਿਚ ਆਪਣੇ ਆਪ ਨੂੰ ਸਿਆਣੇ ਸਮਝਣ ਵਾਲੇ ਪੰਡਿਤ ਸੜ ਮਰਦੇ ਹਨ ਅਤੇ ਇਸ ਮੋਹ ਮਾਇਆ ਤੋਂ ਨਿਰਲੇਪ ਰਹਿਣ ਵਾਲੇ (ਜਿਨ੍ਹਾਂ ਨੂੰ ਲੋਕ ਮੂਰਖ ਸਮਝਦੇ ਹਨ) ਉਹ ਭੱਜ ਕੇ ਬਚ ਨਿਕਲਦੇ ਹਨ॥ ੧੭੨॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-यह संसार लकड़ी का कोठा है, जिसमें दसों दिशाओं से तृष्णा की आग लगी है। अपने को चतुर मानने वाले पंडित विद्वान इसमें जल मरे, परंतु निष्काम-सरल भक्त (जिन्हें दुनिया मूर्ख कहती है) भागकर बच निकले॥ १७२॥',
       en: 'Satguru Kabir Saheb proclaims: This world is a house of wood, set ablaze on all ten sides by the fire of desires. The self-wise scholars burn to death in it, while the innocent, detached souls (whom the world calls fools) escape in safety.',
     },
@@ -10574,7 +10574,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ ! ਭਰਮ ਨੂੰ ਦੂਰ ਕਰਕੇ, ਕਰਮ ਕਾਂਡਾਂ ਵਾਲੇ ਕਾਗਜ਼ਾਂ (ਗ੍ਰੰਥਾਂ) ਨੂੰ ਛਡ ਦੇਹ। ਤੂੰ ਕੇਵਲ ਬਵੰਜਾ ਅੱਖਰਾਂ ਦਾ ਸਾਰ ਵੀਚਾਰ ਕੇ ਕਿ ਇਨ੍ਹਾਂ ਵਿੱਚ ਕੀ ਉਪਦੇਸ਼ ਹੈ, ਪ੍ਰਮਾਤਮਾ ਦੇ ਚਰਨਾਂ ਵਿਚ ਆਪਣੇ ਮਨ ਨੂੰ ਜੋੜ॥ ੧੭੩॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ ! ਭਰਮ ਨੂੰ ਦੂਰ ਕਰਕੇ, ਕਰਮ ਕਾਂਡਾਂ ਵਾਲੇ ਕਾਗਜ਼ਾਂ (ਗ੍ਰੰਥਾਂ) ਨੂੰ ਛਡ ਦੇਹ। ਤੂੰ ਕੇਵਲ ਬਵੰਜਾ ਅੱਖਰਾਂ ਦਾ ਸਾਰ ਵੀਚਾਰ ਕੇ ਕਿ ਇਨ੍ਹਾਂ ਵਿੱਚ ਕੀ ਉਪਦੇਸ਼ ਹੈ, ਪ੍ਰਮਾਤਮਾ ਦੇ ਚਰਨਾਂ ਵਿਚ ਆਪਣੇ ਮਨ ਨੂੰ ਜੋੜ॥ ੧੭੩॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-संशय को दूर करो और कर्मकांडी शास्त्रों का पचड़ा छोड़ दो। बावन अक्षरों का सार विचारकर केवल हरि-चरणों में अपना चित्त लगाओ॥ १७३॥',
       en: 'Satguru Kabir Saheb proclaims: Cast away all doubts and put aside academic debate over paper texts. Contemplate the true essence of all letters and fix your consciousness at the lotus feet of the Lord.',
     },
@@ -10647,7 +10647,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮਹਾਂ ਪੁਰਸ਼ ਸੰਤ ਆਪਣੇ ਸੰਤਪੁਣੇ (ਸ਼ੁਭ ਸੁਭਾਅ) ਨੂੰ ਨਹੀਂ ਛੱਡਦਾ, ਭਾਵੇਂ ਉਸਨੂੰ ਕ੍ਰੋੜਾਂ ਹੀ ਅਸੰਤ ਪੁਰਸ਼ ਮਿਲ ਜਾਣ। ਜਿਵੇਂ ਚੰਦਨ ਦਾ ਬਿੱਛ ਸੱਪਾਂ ਨਾਲ ਲਪੇਟਿਆ ਹੋਇਆ ਵੀ ਆਪਣੀ ਸੀਤਲਤਾ (ਠੰਢਕ) ਨਹੀਂ ਤਿਆਗਦਾ॥ ੧੭੪॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮਹਾਂ ਪੁਰਸ਼ ਸੰਤ ਆਪਣੇ ਸੰਤਪੁਣੇ (ਸ਼ੁਭ ਸੁਭਾਅ) ਨੂੰ ਨਹੀਂ ਛੱਡਦਾ, ਭਾਵੇਂ ਉਸਨੂੰ ਕ੍ਰੋੜਾਂ ਹੀ ਅਸੰਤ ਪੁਰਸ਼ ਮਿਲ ਜਾਣ। ਜਿਵੇਂ ਚੰਦਨ ਦਾ ਬਿੱਛ ਸੱਪਾਂ ਨਾਲ ਲਪੇਟਿਆ ਹੋਇਆ ਵੀ ਆਪਣੀ ਸੀਤਲਤਾ (ਠੰਢਕ) ਨਹੀਂ ਤਿਆਗਦਾ॥ ੧੭੪॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-संत पुरुष कभी अपनी संतता और शांत स्वभाव नहीं त्यागते, चाहे उन्हें करोड़ों दुष्ट पुरुष मिल जाएं। जैसे चंदन का वृक्ष विषैले सांपों से घिरा रहकर भी अपनी शीतलता नहीं छोड़ता॥ १७४॥',
       en: 'Satguru Kabir Saheb proclaims: A true Saint never abandons his peaceful saintly nature, even if he encounters millions of wicked people. Just as the sandalwood tree remains cool even when encircled by poisonous snakes.',
     },
@@ -10662,7 +10662,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Maintain saintly patience and calmness regardless of surrounding adversity or malice.',
     },
     samarpan: {
-      pb: 'ਆਪਣੇ ਹਿਰਦੇ ਦੀ ਸੀਤਲਤਾ ਨੂੰ ਸਤਿਗੁਰੂ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਣ ਕਰਕੇ ਅਡੋਲ ਹੋਵੋ।',
+      pb: 'ਆਪਣੇ ਹਿਰਦੇ ਦੀ ਸੀਤਲਤਾ ਨੂੰ ਸਤਗੁਰੂ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਣ ਕਰਕੇ ਅਡੋਲ ਹੋਵੋ।',
       hi: 'अपने हृदय की शीतलता सतगुरु चरणों में अर्पित कर अचल हों।',
       en: 'Surrender your heart to the Satguru to remain forever cool and unshakable.',
     },
@@ -10728,7 +10728,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮਨ ਸ਼ਾਂਤ ਹੋ ਗਿਆ ਹੈ, ਕਿਉਂਕਿ ਬ੍ਰਹਮ ਗਿਆਨ ਨੂੰ ਪਾ ਲਿਆ ਹੈ। ਹੁਣ ਜਿਹੜੀ ਮਾਇਆ ਦੀ ਅਗਨੀ ਨੇ ਸੰਸਾਰ ਦੇ ਜੀਵਾਂ ਨੂੰ ਆਪਣੀ ਲਪੇਟ ਵਿਚ ਲੈ ਕੇ ਸਾੜ ਦਿਤਾ ਹੈ, ਉਹ ਅਗਨੀ ਦਾਸ ਲਈ ਪਾਣੀ ਸਮਾਨ ਠੰਡੀ ਠਾਰ ਹੋ ਗਈ ਹੈ॥ ੧੭੫॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮਨ ਸ਼ਾਂਤ ਹੋ ਗਿਆ ਹੈ, ਕਿਉਂਕਿ ਬ੍ਰਹਮ ਗਿਆਨ ਨੂੰ ਪਾ ਲਿਆ ਹੈ। ਹੁਣ ਜਿਹੜੀ ਮਾਇਆ ਦੀ ਅਗਨੀ ਨੇ ਸੰਸਾਰ ਦੇ ਜੀਵਾਂ ਨੂੰ ਆਪਣੀ ਲਪੇਟ ਵਿਚ ਲੈ ਕੇ ਸਾੜ ਦਿਤਾ ਹੈ, ਉਹ ਅਗਨੀ ਦਾਸ ਲਈ ਪਾਣੀ ਸਮਾਨ ਠੰਡੀ ਠਾਰ ਹੋ ਗਈ ਹੈ॥ ੧੭੫॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-ब्रह्मज्ञान प्राप्त होते ही मन शीतल हो गया। जिस तृष्णा-रूपी ज्वाला ने पूरे संसार को जला रखा है, वह ईश्वर के दास के लिए शीतल जल के समान शांत हो गई है॥ १७५॥',
       en: 'Satguru Kabir Saheb proclaims: Receiving Divine Wisdom, my mind has become profoundly tranquil. The raging fire of worldly desire that consumes the world has become as cool as soothing water for God’s servant.',
     },
@@ -10801,7 +10801,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਇਹ ਸ੍ਰਿਸ਼ਟੀ ਰਚਨਹਾਰ ਪ੍ਰਮਾਤਮਾ ਦੀ ਖੇਲ ਹੈ, ਇਸ ਖੇਲ ਨੂੰ (ਆਮ ਜੀਵ) ਕੋਈ ਨਹੀਂ ਜਾਣਦਾ। ਜਾਂ ਪ੍ਰਮਾਤਮਾ ਆਪ ਹੀ ਇਸ ਨੂੰ ਜਾਣਦਾ ਹੈ ਤੇ ਜਾਂ ਉਸਦੇ ਦਰਬਾਰ ਵਿਚ ਰਹਿਣ ਵਾਲਾ ਪ੍ਰੇਮ ਮਸਤ ਦਾਸ ਹੀ ਉਸ ਦੀ ਇਸ ਖੇਡ ਨੂੰ ਜਾਣ ਸਕਦਾ ਹੈ॥ ੧੭੬॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਇਹ ਸ੍ਰਿਸ਼ਟੀ ਰਚਨਹਾਰ ਪ੍ਰਮਾਤਮਾ ਦੀ ਖੇਲ ਹੈ, ਇਸ ਖੇਲ ਨੂੰ (ਆਮ ਜੀਵ) ਕੋਈ ਨਹੀਂ ਜਾਣਦਾ। ਜਾਂ ਪ੍ਰਮਾਤਮਾ ਆਪ ਹੀ ਇਸ ਨੂੰ ਜਾਣਦਾ ਹੈ ਤੇ ਜਾਂ ਉਸਦੇ ਦਰਬਾਰ ਵਿਚ ਰਹਿਣ ਵਾਲਾ ਪ੍ਰੇਮ ਮਸਤ ਦਾਸ ਹੀ ਉਸ ਦੀ ਇਸ ਖੇਡ ਨੂੰ ਜਾਣ ਸਕਦਾ ਹੈ॥ ੧੭੬॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-यह पूरी सृष्टि सिरजनहार की एक लीला-खेल है, जिसे साधारण कोई नहीं जान सकता। या तो स्वयं स्वामी प्रभु इसे जानता है, या फिर उसके प्रेम में मग्न हुआ अनन्य दास ही इसे समझ पाता है॥ १७६॥',
       en: 'Satguru Kabir Saheb proclaims: This entire cosmos is the play of the Creator, and no ordinary person understands it. Either the Master Himself knows His play, or the devotee who is deeply intoxicated with His divine love understands it.',
     },
@@ -10882,7 +10882,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਇਹ ਚੰਗੀ ਗੱਲ ਹੋਈ ਕਿ ਪ੍ਰਮਾਤਮਾ ਦਾ ਡਰ ਮਨ ਵਿਚ ਪੈ ਗਿਆ ਜਿਸ ਨਾਲ ਸੰਸਾਰ ਦੀ ਦਿਸ਼ਾ ਸਭ ਭੁਲ ਗਈ ਹੈ। ਜਿਸ ਤਰ੍ਹਾਂ ਗੜਾ ਗਰਮੀ ਨਾਲ ਢਲ ਕੇ ਪਾਣੀ ਰੂਪ ਹੋ ਜਾਂਦਾ ਹੈ ਅਤੇ ਪਹਾੜ ਦੀ ਆੜ/ਕੂਲ ਵਿਚ ਜਾ ਮਿਲਦਾ ਹੈ, ਇਸ ਤਰ੍ਹਾਂ ਹੀ ਪ੍ਰਮਾਤਮਾ ਦੇ ਭੈ ਕਰਕੇ ਆਪਾ ਭਾਵ ਮਿਟ ਕੇ ਪ੍ਰਮਾਤਮਾ ਨਾਮ ਦੀ ਕੂਲ ਵਿਚ ਮਿਲ ਜਾਂਦਾ ਹੈ॥ ੧੭੭॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਇਹ ਚੰਗੀ ਗੱਲ ਹੋਈ ਕਿ ਪ੍ਰਮਾਤਮਾ ਦਾ ਡਰ ਮਨ ਵਿਚ ਪੈ ਗਿਆ ਜਿਸ ਨਾਲ ਸੰਸਾਰ ਦੀ ਦਿਸ਼ਾ ਸਭ ਭੁਲ ਗਈ ਹੈ। ਜਿਸ ਤਰ੍ਹਾਂ ਗੜਾ ਗਰਮੀ ਨਾਲ ਢਲ ਕੇ ਪਾਣੀ ਰੂਪ ਹੋ ਜਾਂਦਾ ਹੈ ਅਤੇ ਪਹਾੜ ਦੀ ਆੜ/ਕੂਲ ਵਿਚ ਜਾ ਮਿਲਦਾ ਹੈ, ਇਸ ਤਰ੍ਹਾਂ ਹੀ ਪ੍ਰਮਾਤਮਾ ਦੇ ਭੈ ਕਰਕੇ ਆਪਾ ਭਾਵ ਮਿਟ ਕੇ ਪ੍ਰਮਾਤਮਾ ਨਾਮ ਦੀ ਕੂਲ ਵਿਚ ਮਿਲ ਜਾਂਦਾ ਹੈ॥ ੧੭੭॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-यह बहुत भला हुआ कि मन में ईश्वर का भय उत्पन्न हो गया, जिससे संसार की दिशाएं और वासनाएं विस्मृत हो गईं। जैसे ओला पिघलकर पानी बन जाता है और नदी की धारा में मिल जाता है, वैसे ही अहंकार पिघलकर आत्मा हरि-नाम की धारा में लीन हो गई॥ १७७॥',
       en: 'Satguru Kabir Saheb proclaims: It is a blessed thing that reverent fear of God entered my mind, making me forget all worldly pursuits! Just as a hailstone melts into water and flows into the river stream, my ego dissolved and merged into the Stream of Divine Name.',
     },
@@ -10963,7 +10963,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪ੍ਰਮਾਤਮਾ ਨੇ ਪੰਜ ਤੱਤਾਂ ਦੀ ਮਿੱਟੀ ਦਾ ਮੇਲ ਕਰਕੇ ਇਹ ਸਰੀਰ ਦੀ ਨੱਗਰੀ ਬਣਾਈ ਹੈ। ਇਹ ਸਰੀਰ ਚਾਰ ਦਿਨ ਦਾ ਤਮਾਸ਼ਾ ਹੈ, ਖੇਡ ਹੈ, ਫਿਰ ਅੰਤ ਨੂੰ ਇਹ ਮਿੱਟੀ ਦੀ ਮਿੱਟੀ ਹੀ ਹੋ ਜਾਣਾ ਹੈ॥ ੧੭੮॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪ੍ਰਮਾਤਮਾ ਨੇ ਪੰਜ ਤੱਤਾਂ ਦੀ ਮਿੱਟੀ ਦਾ ਮੇਲ ਕਰਕੇ ਇਹ ਸਰੀਰ ਦੀ ਨੱਗਰੀ ਬਣਾਈ ਹੈ। ਇਹ ਸਰੀਰ ਚਾਰ ਦਿਨ ਦਾ ਤਮਾਸ਼ਾ ਹੈ, ਖੇਡ ਹੈ, ਫਿਰ ਅੰਤ ਨੂੰ ਇਹ ਮਿੱਟੀ ਦੀ ਮਿੱਟੀ ਹੀ ਹੋ ਜਾਣਾ ਹੈ॥ ੧੭੮॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-ईश्वर ने पांच तत्वों की धूल को एकत्र करके यह शरीर रूपी नगरी बनाई है। यह तो चार दिनों का खेल-तमाशा है; अंत में यह मिट्टी पुनः मिट्टी में मिल जानी है॥ १७८॥',
       en: 'Satguru Kabir Saheb proclaims: Collecting the dust of five elements, God constructed this human body. It is a fleeting spectacle of four days, and ultimately, dust returns to dust.',
     },
@@ -11028,7 +11028,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਸੂਰਜ ਚੰਦ ਦੇ ਚੜਨ ਵਾਂਗੂੰ ਇਹ ਦੇਹਾਂ ਉਪਜਦੀਆਂ ਹਨ ਅਤੇ ਦਿਨ ਰਾਤ ਦਾ ਸਮਾਂ ਬਤੀਤ ਕਰਕੇ ਛਿੱਪ ਜਾਂਦੀਆਂ ਹਨ। ਜੇਕਰ ਗੁਰੂ ਪ੍ਰਮਾਤਮਾ ਦਾ ਮਿਲਾਪ ਨਾ ਹੋਵੇ ਤਾਂ ਇਹ ਸਰੀਰ ਮੁੜ ਕੇ ਫਿਰ ਮਿੱਟੀ ਹੀ ਹੋ ਜਾਂਦੇ ਹਨ॥ ੧੭੯॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਸੂਰਜ ਚੰਦ ਦੇ ਚੜਨ ਵਾਂਗੂੰ ਇਹ ਦੇਹਾਂ ਉਪਜਦੀਆਂ ਹਨ ਅਤੇ ਦਿਨ ਰਾਤ ਦਾ ਸਮਾਂ ਬਤੀਤ ਕਰਕੇ ਛਿੱਪ ਜਾਂਦੀਆਂ ਹਨ। ਜੇਕਰ ਗੁਰੂ ਪ੍ਰਮਾਤਮਾ ਦਾ ਮਿਲਾਪ ਨਾ ਹੋਵੇ ਤਾਂ ਇਹ ਸਰੀਰ ਮੁੜ ਕੇ ਫਿਰ ਮਿੱਟੀ ਹੀ ਹੋ ਜਾਂਦੇ ਹਨ॥ ੧੭੯॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-सूरज और चंद्रमा के उदित होने की भांति ये सभी देहें उत्पन्न होती और समय बिताकर अस्त हो जाती हैं। यदि गुरु और गोविंद का मिलाप न हो, तो यह शरीर पुनः मिट्टी में बदल कर व्यर्थ हो जाता है॥ १७९॥',
       en: 'Satguru Kabir Saheb proclaims: Like the rising and setting of the sun and moon, all bodies appear and pass away with time. Without meeting the Guru and the Divine Lord, all human bodies turn back into dust uselessly.',
     },
@@ -11093,7 +11093,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਥੇ (ਹਿਰਦੇ ਵਿਚ) ਪ੍ਰਮਾਤਮਾ ਦਾ ਗਿਆਨ-ਅਨੁਭਵ ਹੋਵੇ ਉਥੇ ਕੋਈ ਭੈ/ਡਰ ਨਹੀਂ ਹੁੰਦਾ। ਪ੍ਰੰਤੂ ਜਿਥੇ ਡਰ ਹੋਵੇ ਉਥੇ ਪ੍ਰਮਾਤਮਾ ਪ੍ਰਗਟ ਨਹੀਂ ਹੈ। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਇਹ ਗੱਲ ਮੈਂ ਵੀਚਾਰ ਕੇ ਆਖੀ ਹੈ, ਹੇ ਸੰਤ ਜਨੋਂ! ਤੁਸੀਂ ਇਸ ਨੂੰ ਮਨ ਲਾ ਕੇ ਸੁਣੋ॥ ੧੮੦॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਥੇ (ਹਿਰਦੇ ਵਿਚ) ਪ੍ਰਮਾਤਮਾ ਦਾ ਗਿਆਨ-ਅਨੁਭਵ ਹੋਵੇ ਉਥੇ ਕੋਈ ਭੈ/ਡਰ ਨਹੀਂ ਹੁੰਦਾ। ਪ੍ਰੰਤੂ ਜਿਥੇ ਡਰ ਹੋਵੇ ਉਥੇ ਪ੍ਰਮਾਤਮਾ ਪ੍ਰਗਟ ਨਹੀਂ ਹੈ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਇਹ ਗੱਲ ਮੈਂ ਵੀਚਾਰ ਕੇ ਆਖੀ ਹੈ, ਹੇ ਸੰਤ ਜਨੋਂ! ਤੁਸੀਂ ਇਸ ਨੂੰ ਮਨ ਲਾ ਕੇ ਸੁਣੋ॥ ੧੮੦॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-जहां ईश्वर का प्रत्यक्ष आत्म-अनुभव है, वहां कोई भय नहीं रहता। परंतु जहां भय है, वहां हरि का ज्ञान नहीं। सतगुरु कबीर साहेब फरमाते हैं-हे संतों! मैंने विचार करके यह कहा है, इसे मन में धारण करो॥ १८०॥',
       en: 'Satguru Kabir Saheb proclaims: Where there is Direct Divine Realization, there is no fear. But where fear resides, God’s presence is not experienced. Satguru Kabir Saheb proclaims after deep contemplation: O Saints, listen and reflect upon this in your heart!',
     },
@@ -11239,7 +11239,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਦ ਕਿਸੇ ਨੂੰ ਬਾਹਰੀ ਮਾਰ ਪਵੇ ਤਾਂ ਉਹ ਬਹੁਤ ਵਾਵੇਲਾ ਕਰਦਾ ਹੈ, ਪਰ ਮੈਨੂੰ ਹਿਰਦੇ ਨੂੰ ਵਿੰਨ੍ਹ ਜਾਣ ਵਾਲੀ ਗੁਝੀ ਚੋਟ ਗੁਰ-ਸ਼ਬਦ ਦੀ ਲੱਗੀ ਹੈ, ਜਿਸ ਨਾਲ ਮੈਂ ਥਾਂ ਤੇ ਹੀ ਅਡੋਲ ਰਹਿ ਗਿਆ ਹਾਂ। ਪੁਕਾਰਣ ਜਾਂ ਹਿੱਲਣ ਜੋਗਾ ਨਹੀਂ ਰਿਹਾ॥ ੧੮੨॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਦ ਕਿਸੇ ਨੂੰ ਬਾਹਰੀ ਮਾਰ ਪਵੇ ਤਾਂ ਉਹ ਬਹੁਤ ਵਾਵੇਲਾ ਕਰਦਾ ਹੈ, ਪਰ ਮੈਨੂੰ ਹਿਰਦੇ ਨੂੰ ਵਿੰਨ੍ਹ ਜਾਣ ਵਾਲੀ ਗੁਝੀ ਚੋਟ ਗੁਰ-ਸ਼ਬਦ ਦੀ ਲੱਗੀ ਹੈ, ਜਿਸ ਨਾਲ ਮੈਂ ਥਾਂ ਤੇ ਹੀ ਅਡੋਲ ਰਹਿ ਗਿਆ ਹਾਂ। ਪੁਕਾਰਣ ਜਾਂ ਹਿੱਲਣ ਜੋਗਾ ਨਹੀਂ ਰਿਹਾ॥ ੧੮੨॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-शारीरिक चोट लगने पर मनुष्य बहुत चिल्लाता है। परंतु मुझे गुरु-शब्द की ऐसी गभीर मर्म-चोट लगी है कि कबीर वहीं स्तब्ध और शांत होकर रह गया है; अब पुकारने की गुंजाइश नहीं रही॥ १८२॥',
       en: 'Satguru Kabir Saheb proclaims: Struck physically, a man cries out in loud pain. But I have been pierced by the profound, secret strike of the Guru’s Word in my heart, leaving me silent and spellbound in total stillness.',
     },
@@ -11254,7 +11254,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Receive the arrow of the Guru’s instruction deep within your heart with utter devotion.',
     },
     samarpan: {
-      pb: 'ਗੁਰੂ ਸ਼ਬਦ ਦੀ ਚੋਟ ਨਾਲ ਵਿੰਨ੍ਹਿਆ ਹਿਰਦਾ ਸਤਿਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਣ ਕਰ ਦਿਓ।',
+      pb: 'ਗੁਰੂ ਸ਼ਬਦ ਦੀ ਚੋਟ ਨਾਲ ਵਿੰਨ੍ਹਿਆ ਹਿਰਦਾ ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਣ ਕਰ ਦਿਓ।',
       hi: 'गुरु-शब्द से बिंधा अपना हृदय सतगुरु के पावन चरणों में समर्पित करें।',
       en: 'Offer your word-pierced heart completely at the lotus feet of the True Guru.',
     },
@@ -11312,7 +11312,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਬਰਛੇ ਦੀ ਸੱਟ ਸਹਾਰਨੀ ਸੌਖੀ ਹੈ, ਜਿਸ ਦੇ ਵੱਜਣ ਨਾਲ ਘੱਟੋ ਘਟ ਸਾਹ ਤਾਂ ਆ ਜਾਂਦੇ ਹਨ, ਪਰ ਜਿਹੜਾ ਗੁਰੂ-ਸ਼ਬਦ ਦੀ ਸੱਟ ਨੂੰ ਸਹਾਰ ਲਵੇ (ਮਨ ਮਾਰ ਲਵੇ), ਉਹ ਮੇਰਾ ਗੁਰੂ ਹੈ ਤੇ ਮੈਂ ਉਸ ਦਾ ਦਾਸ ਹਾਂ॥ ੧੮੩॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਬਰਛੇ ਦੀ ਸੱਟ ਸਹਾਰਨੀ ਸੌਖੀ ਹੈ, ਜਿਸ ਦੇ ਵੱਜਣ ਨਾਲ ਘੱਟੋ ਘਟ ਸਾਹ ਤਾਂ ਆ ਜਾਂਦੇ ਹਨ, ਪਰ ਜਿਹੜਾ ਗੁਰੂ-ਸ਼ਬਦ ਦੀ ਸੱਟ ਨੂੰ ਸਹਾਰ ਲਵੇ (ਮਨ ਮਾਰ ਲਵੇ), ਉਹ ਮੇਰਾ ਗੁਰੂ ਹੈ ਤੇ ਮੈਂ ਉਸ ਦਾ ਦਾਸ ਹਾਂ॥ ੧੮੩॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-भाले की चोट सहना तो आसान है, क्योंकि उसमें सांस तो चलती रहती है। परंतु जो साधक गुरु-शब्द की मर्माहत चोट को सह लेता है (अहंकार मिटा देता है), वही मेरा गुरु है और मैं उसका दास हूं॥ १८३॥',
       en: 'Satguru Kabir Saheb proclaims: The blow of a spear is easy to endure, for one can still breathe through it. But whoever can withstand the piercing strike of the Guru’s Word (killing his ego), he is my Guru, and I am his servant.',
     },
@@ -11385,7 +11385,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਹੇ ਮੁਲਾਂ ! ਤੂੰ ਉੱਚੇ ਮੁਨਾਰੇ ਬਾਂਗ ਦੇਣ ਵਾਸਤੇ ਕਿਉਂ ਚੜ੍ਹਦਾ ਹੈਂ? ਮਾਲਕ ਬਾਂਗ ਸੁਣਨ ਵਾਲਾ ਬੋਲਾ ਨਹੀਂ ਹੈ। ਜਿਸ ਵਾਸਤੇ ਤੂੰ ਬਾਂਗ ਦੇਂਦਾ ਹੈਂ, ਉਸ ਪ੍ਰਭੂ ਨੂੰ ਤੂੰ ਆਪਣੇ ਅੰਦਰ ਹਿਰਦੇ ਵਿਚ ਹੀ ਵੇਖ ਤੇ ਪਛਾਣ॥ ੧੮੪॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਹੇ ਮੁਲਾਂ ! ਤੂੰ ਉੱਚੇ ਮੁਨਾਰੇ ਬਾਂਗ ਦੇਣ ਵਾਸਤੇ ਕਿਉਂ ਚੜ੍ਹਦਾ ਹੈਂ? ਮਾਲਕ ਬਾਂਗ ਸੁਣਨ ਵਾਲਾ ਬੋਲਾ ਨਹੀਂ ਹੈ। ਜਿਸ ਵਾਸਤੇ ਤੂੰ ਬਾਂਗ ਦੇਂਦਾ ਹੈਂ, ਉਸ ਪ੍ਰਭੂ ਨੂੰ ਤੂੰ ਆਪਣੇ ਅੰਦਰ ਹਿਰਦੇ ਵਿਚ ਹੀ ਵੇਖ ਤੇ ਪਛਾਣ॥ ੧੮੪॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-हे मुल्ला! तू अज़ान देने के लिए ऊंची मीनार पर क्यों चढ़ता है? परमात्मा बहरा नहीं है। जिस रब को तू बाहर पुकार रहा है, उसे अपने हृदय के भीतर ही देख और पहचान॥ १८४॥',
       en: 'Satguru Kabir Saheb proclaims: O Mullah, why do you climb the high minaret to shout your call? The Lord Master is not deaf! The One for whom you call out loud—behold Him residing right within your own heart.',
     },
@@ -11458,7 +11458,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਹੇ ਸ਼ੇਖ ! ਜੇਕਰ ਹਿਰਦੇ ਅੰਦਰ ਸਬਰ ਸੰਤੋਖ ਨਹੀਂ ਹੈ ਤਾਂ ਹੱਜ ਕਾਬੇ ਕਿਸ ਵਾਸਤੇ ਜਾਣਾ ਹੈ? ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਜਿਸ ਦਾ ਹਿਰਦਾ ਪਵਿੱਤਰ ਤੇ ਸ਼ਾਂਤ ਨਹੀਂ, ਉਸ ਨੂੰ ਰੱਬ ਕਿਥੇ ਮਿਲ ਸਕਦਾ ਹੈ? ਅਰਥਾਤ ਹਿਰਦੇ ਦੀ ਸ਼ੁੱਧੀ ਤੋਂ ਬਿਨਾਂ ਰੱਬ ਨਹੀਂ ਮਿਲਦਾ॥ ੧੮੫॥',
+      pb: 'ਹੇ ਸ਼ੇਖ ! ਜੇਕਰ ਹਿਰਦੇ ਅੰਦਰ ਸਬਰ ਸੰਤੋਖ ਨਹੀਂ ਹੈ ਤਾਂ ਹੱਜ ਕਾਬੇ ਕਿਸ ਵਾਸਤੇ ਜਾਣਾ ਹੈ? ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਜਿਸ ਦਾ ਹਿਰਦਾ ਪਵਿੱਤਰ ਤੇ ਸ਼ਾਂਤ ਨਹੀਂ, ਉਸ ਨੂੰ ਰੱਬ ਕਿਥੇ ਮਿਲ ਸਕਦਾ ਹੈ? ਅਰਥਾਤ ਹਿਰਦੇ ਦੀ ਸ਼ੁੱਧੀ ਤੋਂ ਬਿਨਾਂ ਰੱਬ ਨਹੀਂ ਮਿਲਦਾ॥ ੧੮੫॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-हे शेख! यदि हृदय में संतोष और सबूरी नहीं है, तो काबा का हज करने से क्या लाभ? जिसका दिल शुद्ध और कपट-रहित नहीं है, उसे ईश्वर की प्राप्ति कहां हो सकती है?॥ १८५॥',
       en: 'Satguru Kabir Saheb proclaims: O Sheikh, if you are devoid of inner contentment and patience, what is the use of going on pilgrimage to Mecca? For one whose heart is not pure and whole, where can God be found?',
     },
@@ -11531,7 +11531,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ ! ਤੂੰ ਰੱਬ ਦੀ ਬੰਦਗੀ ਕਰ, ਜਿਸ ਦੇ ਸਿਮਰਨ ਕਰਕੇ ਦੁਖ ਦੂਰ ਹੋ ਜਾਂਦਾ ਹੈ ਅਤੇ ਹਿਰਦੇ ਅੰਦਰ ਹੀ ਪ੍ਰਮਾਤਮਾ ਪ੍ਰਗਟ ਹੋ ਜਾਂਦਾ ਹੈ, ਜਿਸ ਨਾਲ ਤ੍ਰਿਸ਼ਨਾ ਦੀ ਅੱਗ ਦਾ ਭਾਂਬੜ ਉਸ ਦਾ ਨਾਮ ਲੈਣ ਕਰਕੇ ਬੁਝ ਜਾਂਦਾ ਹੈ॥ ੧੮੬॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ ! ਤੂੰ ਰੱਬ ਦੀ ਬੰਦਗੀ ਕਰ, ਜਿਸ ਦੇ ਸਿਮਰਨ ਕਰਕੇ ਦੁਖ ਦੂਰ ਹੋ ਜਾਂਦਾ ਹੈ ਅਤੇ ਹਿਰਦੇ ਅੰਦਰ ਹੀ ਪ੍ਰਮਾਤਮਾ ਪ੍ਰਗਟ ਹੋ ਜਾਂਦਾ ਹੈ, ਜਿਸ ਨਾਲ ਤ੍ਰਿਸ਼ਨਾ ਦੀ ਅੱਗ ਦਾ ਭਾਂਬੜ ਉਸ ਦਾ ਨਾਮ ਲੈਣ ਕਰਕੇ ਬੁਝ ਜਾਂਦਾ ਹੈ॥ ੧੮੬॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-उस अल्लाह (ईश्वर) की भक्ति करो, जिसके स्मरण से सब दुःख दूर हो जाते हैं। हृदय के भीतर ही प्रभु प्रकट हो जाता है और उसके नाम से वासना की जलती आग बुझ जाती है॥ १८६॥',
       en: 'Satguru Kabir Saheb proclaims: Worship and devote yourself to the Divine Lord, remembering Whom all sorrows depart! The Master manifests right within your heart, and through His Holy Name, the burning fire of desire is quenched.',
     },
@@ -11612,7 +11612,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜ਼ੋਰ-ਜ਼ਬਰਦਸਤੀ ਨਾਲ ਕਿਸੇ ਜੀਵ ਉੱਤੇ ਜ਼ੁਲਮ ਕਰਕੇ ਉਸ ਨੂੰ (ਹਲਾਲ) ਧਰਮ-ਅਨੁਕੂਲ ਜਾਇਜ਼ ਕਹਿੰਦਾ ਹੈਂ, ਪਰ ਜਦੋਂ ਪ੍ਰਭੂ ਦੀ ਦਰਗਾਹ ਵਿੱਚੋਂ ਇਸ ਦਾ ਹਿਸਾਬ ਮੰਗਿਆ ਜਾਵੇਗਾ, ਤਾਂ ਫਿਰ ਤੇਰਾ ਕੀ ਹਾਲ ਹੋਵੇਗਾ? ਜ਼ੁਲਮ ਦਾ ਲੇਖਾ ਦੇਣਾ ਹੀ ਪਵੇਗਾ॥ ੧੮੭॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜ਼ੋਰ-ਜ਼ਬਰਦਸਤੀ ਨਾਲ ਕਿਸੇ ਜੀਵ ਉੱਤੇ ਜ਼ੁਲਮ ਕਰਕੇ ਉਸ ਨੂੰ (ਹਲਾਲ) ਧਰਮ-ਅਨੁਕੂਲ ਜਾਇਜ਼ ਕਹਿੰਦਾ ਹੈਂ, ਪਰ ਜਦੋਂ ਪ੍ਰਭੂ ਦੀ ਦਰਗਾਹ ਵਿੱਚੋਂ ਇਸ ਦਾ ਹਿਸਾਬ ਮੰਗਿਆ ਜਾਵੇਗਾ, ਤਾਂ ਫਿਰ ਤੇਰਾ ਕੀ ਹਾਲ ਹੋਵੇਗਾ? ਜ਼ੁਲਮ ਦਾ ਲੇਖਾ ਦੇਣਾ ਹੀ ਪਵੇਗਾ॥ ੧੮੭॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-जीवों पर ज़बरदस्ती और अत्याचार करके तू उसे धर्मानुकूल (हलाल) कहता है! परंतु जब ईश्वर के दरबार में कर्मों का हिसाब मांगा जाएगा, तब तेरी क्या दुर्दशा होगी?॥ १८७॥',
       en: 'Satguru Kabir Saheb proclaims: Committing violence and cruelty against living beings, you call it lawful! When the Divine Court demands the account of your deeds, what terrible plight will befall you then?',
     },
@@ -11693,7 +11693,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਖਿਚੜੀ (ਦਾਲ ਤੇ ਚੌਲ) ਦਾ ਭੋਜਨ ਬਹੁਤ ਚੰਗਾ ਹੈ, ਜਿਸ ਵਿਚ ਅੰਮ੍ਰਿਤ ਵਰਗਾ ਸੁਆਦਲਾ ਲੂਣ ਹੁੰਦਾ ਹੈ। ਮਾਸ ਨਾਲ ਰੋਟੀ ਖਾਣ ਵਾਸਤੇ ਦੂਸਰੇ ਜੀਵਾਂ ਨੂੰ ਮਾਰਨਾ ਅਤੇ ਫਿਰ ਇਸ ਦੀ ਸਜ਼ਾ ਵਜੋਂ ਆਪਣਾ ਗਲਾ ਕੌਣ ਕਟਵਾਏ? ਮਾਸ ਖਾ ਕੇ ਗੁਨਾਹਗਾਰ ਬਣਨਾ ਮੰਨਜ਼ੂਰ ਨਹੀਂ॥ ੧੮੮॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਖਿਚੜੀ (ਦਾਲ ਤੇ ਚੌਲ) ਦਾ ਭੋਜਨ ਬਹੁਤ ਚੰਗਾ ਹੈ, ਜਿਸ ਵਿਚ ਅੰਮ੍ਰਿਤ ਵਰਗਾ ਸੁਆਦਲਾ ਲੂਣ ਹੁੰਦਾ ਹੈ। ਮਾਸ ਨਾਲ ਰੋਟੀ ਖਾਣ ਵਾਸਤੇ ਦੂਸਰੇ ਜੀਵਾਂ ਨੂੰ ਮਾਰਨਾ ਅਤੇ ਫਿਰ ਇਸ ਦੀ ਸਜ਼ਾ ਵਜੋਂ ਆਪਣਾ ਗਲਾ ਕੌਣ ਕਟਵਾਏ? ਮਾਸ ਖਾ ਕੇ ਗੁਨਾਹਗਾਰ ਬਣਨਾ ਮੰਨਜ਼ੂਰ ਨਹੀਂ॥ ੧੮੮॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-दाल-चावल की सात्विक खिचड़ी का भोजन बहुत उत्तम है, जिसमें स्वादिष्ट नमक मिला हो। मांस खाने के स्वाद के लिए किसी जीव की हत्या करना और परिणाम स्वरूप अपना गला कटवाना कौन बुद्धिमानी समझेगा?॥ १८८॥',
       en: 'Satguru Kabir Saheb proclaims: Eating simple khichdi with delicious salt is most wholesome! For the temporary relish of meat, who would kill a creature and suffer having his own throat cut in spiritual retribution?',
     },
@@ -11774,7 +11774,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਗੁਰੂ ਦਾ ਉਪਦੇਸ਼ ਤਦ ਹੀ ਹਿਰਦੇ ਨੂੰ ਲੱਗਾ ਜਾਣਨਾ ਚਾਹੀਦਾ ਹੈ, ਜਦੋਂ ਮੋਹ ਅਤੇ ਸਰੀਰ ਦੇ ਦੁਖ ਕਲੇਸ਼ ਮਿਟ ਜਾਣ। ਜਦੋਂ ਖੁਸ਼ੀ ਤੇ ਗਮੀ ਮਨ ਨੂੰ ਨਾ ਸਾੜ ਸਕਣ, ਤਦ ਪ੍ਰਮਾਤਮਾ ਉਸ ਹਿਰਦੇ ਵਿਚ ਆਪ ਹੀ ਆਪ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ॥ ੧੮੯॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਗੁਰੂ ਦਾ ਉਪਦੇਸ਼ ਤਦ ਹੀ ਹਿਰਦੇ ਨੂੰ ਲੱਗਾ ਜਾਣਨਾ ਚਾਹੀਦਾ ਹੈ, ਜਦੋਂ ਮੋਹ ਅਤੇ ਸਰੀਰ ਦੇ ਦੁਖ ਕਲੇਸ਼ ਮਿਟ ਜਾਣ। ਜਦੋਂ ਖੁਸ਼ੀ ਤੇ ਗਮੀ ਮਨ ਨੂੰ ਨਾ ਸਾੜ ਸਕਣ, ਤਦ ਪ੍ਰਮਾਤਮਾ ਉਸ ਹਿਰਦੇ ਵਿਚ ਆਪ ਹੀ ਆਪ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ॥ ੧੮੯॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-गुरु का उपदेश फलित हुआ तब जानना चाहिए, जब मोह और देह के ताप मिट जाएं। जब हर्ष और शोक मन को न जला सकें, तब समझना चाहिए कि हरि उस हृदय में स्वयं विराजमान हैं॥ १८९॥',
       en: 'Satguru Kabir Saheb proclaims: Know that the Guru’s teaching has taken true root when worldly attachment and bodily afflictions dissolve. When neither pleasure nor sorrow can burn your mind, then the Lord Himself abides within you!',
     },
@@ -11839,7 +11839,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਰਾਮ ਕਹਿਣ ਵਿਚ ਫਰਕ (ਅੰਤਰਾ) ਹੈ ਉਸ ਵਿਚ ਇਕ ਸਮਝਣ ਯੋਗ ਗੱਲ ਹੈ। ਉਹੀ ਰਾਮ (ਜੋ ਸਰਬ ਵਿਆਪਕ ਨਿਰੰਕਾਰ ਹੈ) ਉਸ ਨੂੰ ਸਾਰੇ ਕਹਿੰਦੇ ਹਨ, ਤੇ ਉਹੀ ਰਾਮ ਜੋ (ਦਸਰਥ ਦਾ ਪੁੱਤਰ) ਹੈ, ਰਾਵਣ ਨਾਲ ਜੁੱਧ ਕਰਕੇ ਕੌਤਕ ਕਰਨ ਵਾਲਾ ਹੈ॥ ੧੯੦॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਰਾਮ ਕਹਿਣ ਵਿਚ ਫਰਕ (ਅੰਤਰਾ) ਹੈ ਉਸ ਵਿਚ ਇਕ ਸਮਝਣ ਯੋਗ ਗੱਲ ਹੈ। ਉਹੀ ਰਾਮ (ਜੋ ਸਰਬ ਵਿਆਪਕ ਨਿਰੰਕਾਰ ਹੈ) ਉਸ ਨੂੰ ਸਾਰੇ ਕਹਿੰਦੇ ਹਨ, ਤੇ ਉਹੀ ਰਾਮ ਜੋ (ਦਸਰਥ ਦਾ ਪੁੱਤਰ) ਹੈ, ਰਾਵਣ ਨਾਲ ਜੁੱਧ ਕਰਕੇ ਕੌਤਕ ਕਰਨ ਵਾਲਾ ਹੈ॥ ੧੯੦॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-राम कहने में एक गहरा भेद और विचारणीय अंतर है। एक राम वह निरंकार प्रभु है जिसे सब भजते हैं, और एक राम वह लीलाधारी अवतारी राम है॥ १९०॥',
       en: 'Satguru Kabir Saheb proclaims: There is a vital distinction in uttering the Name of RAM. One RAM is the Omnipresent Supreme Being, while the other is the historical Avatar performing earthly plays.',
     },
@@ -11912,7 +11912,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ ! ਤੂੰ ਰਾਮ ਹੀ ਰਾਮ ਕਹੁ, ਸਦਾ ਹੀ ਰਾਮ ਦਾ ਸਿਮਰਨ ਕਰ, ਪਰ ਰਾਮ ਕਹਿਣ ਵਿਚ ਇਕ ਵੀਚਾਰ ਹੈ; ਇਕ ਰਾਮ (ਸਰਬ ਵਿਆਪਕ) ਉਹ ਹੈ ਜਿਹੜਾ ਅਨੇਕਾਂ ਜੀਵਾਂ ਵਿਚ ਸਮਾ ਰਿਹਾ ਹੈ। ਇਕ ਰਾਮ (ਦਸਰਥ ਦਾ ਪੁੱਤਰ) ਉਹ ਹੈ ਜਿਹੜਾ ਇੱਕ ਸਰੀਰ ਵਿਚ ਹੀ ਸਮਾਇਆ ਸੀ॥ ੧੯੧॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ ! ਤੂੰ ਰਾਮ ਹੀ ਰਾਮ ਕਹੁ, ਸਦਾ ਹੀ ਰਾਮ ਦਾ ਸਿਮਰਨ ਕਰ, ਪਰ ਰਾਮ ਕਹਿਣ ਵਿਚ ਇਕ ਵੀਚਾਰ ਹੈ; ਇਕ ਰਾਮ (ਸਰਬ ਵਿਆਪਕ) ਉਹ ਹੈ ਜਿਹੜਾ ਅਨੇਕਾਂ ਜੀਵਾਂ ਵਿਚ ਸਮਾ ਰਿਹਾ ਹੈ। ਇਕ ਰਾਮ (ਦਸਰਥ ਦਾ ਪੁੱਤਰ) ਉਹ ਹੈ ਜਿਹੜਾ ਇੱਕ ਸਰੀਰ ਵਿਚ ਹੀ ਸਮਾਇਆ ਸੀ॥ ੧੯੧॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-राम ही राम कहो, परंतु उच्चारण में विवेक रखो। एक राम वह है जो अनेकों जीवों में व्याप्त है, और एक राम वह है जो केवल एक देह में समाया था॥ १९१॥',
       en: 'Satguru Kabir Saheb proclaims: Utter the Name of RAM, but chant with spiritual wisdom. One RAM pervades all creation, while the other was confined to a single physical form.',
     },
@@ -11985,7 +11985,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ, ਜਿਸ ਘਰ ਵਿਚ ਸੰਤਾਂ ਦੀ ਸੇਵਾ ਨਹੀਂ ਹੁੰਦੀ ਅਤੇ ਪ੍ਰਮਾਤਮਾ ਦੀ ਭਗਤੀ ਨਹੀਂ ਕੀਤੀ ਜਾਂਦੀ, ਉਹ ਘਰ ਮਸਾਣਾਂ ਵਰਗੇ ਹਨ, ਉਨਾਂ ਘਰਾਂ ਵਿਚ ਭੂਤਨੇ ਵੱਸਦੇ ਹਨ॥ ੧੯੨॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ, ਜਿਸ ਘਰ ਵਿਚ ਸੰਤਾਂ ਦੀ ਸੇਵਾ ਨਹੀਂ ਹੁੰਦੀ ਅਤੇ ਪ੍ਰਮਾਤਮਾ ਦੀ ਭਗਤੀ ਨਹੀਂ ਕੀਤੀ ਜਾਂਦੀ, ਉਹ ਘਰ ਮਸਾਣਾਂ ਵਰਗੇ ਹਨ, ਉਨਾਂ ਘਰਾਂ ਵਿਚ ਭੂਤਨੇ ਵੱਸਦੇ ਹਨ॥ ੧੯੨॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-जिस घर में संतों की सेवा और ईश्वर की भक्ति नहीं होती, वे घर श्मशान के समान हैं और उनमें भूत-प्रेत निवास करते हैं॥ १९२॥',
       en: 'Satguru Kabir Saheb proclaims: The house where Saints are not served and God is not worshiped is like a desolate graveyard inhabited by ghosts.',
     },
@@ -12059,14 +12059,14 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       {
         word: 'ਸਤਿਗੁਰ ਬਾਨ / सतिगुर बान',
         meaning: {
-          pb: 'ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ-ਉਪਦੇਸ਼ ਦਾ ਬਾਣ',
+          pb: 'ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ-ਉਪਦੇਸ਼ ਦਾ ਬਾਣ',
           hi: 'सतगुरु के शब्द-उपदेश का बाण',
           en: 'The arrow of the True Guru’s Word',
         },
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਸ ਨੂੰ ਸਤਿਗੁਰੂ ਜੀ ਨੇ ਆਪਣੇ ਸ਼ਬਦ ਦਾ ਬਾਣ ਮਾਰਿਆ, ਉਹ ਬੁਰੇ ਬੋਲਾਂ ਤੋਂ ਗੂੰਗਾ, ਪ੍ਰੇਮ ਵਿੱਚ ਬਾਵਰਾ, ਨਿੰਦਿਆ ਸੁਣਨ ਤੋਂ ਬੋਲਾ ਅਤੇ ਮਾੜੇ ਕਰਮਾਂ ਵੱਲ ਜਾਣ ਤੋਂ ਪਿੰਗਲਾ ਹੋ ਜਾਂਦਾ ਹੈ॥ ੧੯੩॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਸ ਨੂੰ ਸਤਗੁਰੂ ਜੀ ਨੇ ਆਪਣੇ ਸ਼ਬਦ ਦਾ ਬਾਣ ਮਾਰਿਆ, ਉਹ ਬੁਰੇ ਬੋਲਾਂ ਤੋਂ ਗੂੰਗਾ, ਪ੍ਰੇਮ ਵਿੱਚ ਬਾਵਰਾ, ਨਿੰਦਿਆ ਸੁਣਨ ਤੋਂ ਬੋਲਾ ਅਤੇ ਮਾੜੇ ਕਰਮਾਂ ਵੱਲ ਜਾਣ ਤੋਂ ਪਿੰਗਲਾ ਹੋ ਜਾਂਦਾ ਹੈ॥ ੧੯੩॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-जिसे सतगुरु ने शब्द का बाण मारा है, वह निंदा के लिए मूक, बुराई सुनने में बहरा, और पाप-मार्ग पर चलने में पंगु हो जाता है॥ १९३॥',
       en: 'Satguru Kabir Saheb proclaims: Struck by the arrow of the True Guru’s Word, a person becomes mute to harsh speech, deaf to slander, and lame to walk on evil paths.',
     },
@@ -12081,7 +12081,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Restrain your tongue, ears, and feet from unrighteousness; live by the Guru’s wisdom.',
     },
     samarpan: {
-      pb: 'ਆਪਣਾ ਤਨ, ਮਨ ਤੇ ਸਾਰੀਆਂ ਇੰਦਰੀਆਂ ਸਤਿਗੁਰੂ ਦੇ ਬਾਣ ਅੱਗੇ ਸਮਰਪਿਤ ਕਰੋ।',
+      pb: 'ਆਪਣਾ ਤਨ, ਮਨ ਤੇ ਸਾਰੀਆਂ ਇੰਦਰੀਆਂ ਸਤਗੁਰੂ ਦੇ ਬਾਣ ਅੱਗੇ ਸਮਰਪਿਤ ਕਰੋ।',
       hi: 'अपना तन, मन और संपूर्ण इंद्रियां सतगुरु के बाण के सम्मुख समर्पित करें।',
       en: 'Surrender all your sensory faculties unconditionally to the transformational Word of the Guru.',
     },
@@ -12116,7 +12116,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       {
         word: 'ਸਤਿਗੁਰ ਸੂਰਮੇ / सतिगुर सूरमे',
         meaning: {
-          pb: 'ਸੂਰਵੀਰ ਸਤਿਗੁਰੂ ਜੀ',
+          pb: 'ਸੂਰਵੀਰ ਸਤਗੁਰੂ ਜੀ',
           hi: 'सूरवीर सतगुरु देव',
           en: 'The Heroic True Guru',
         },
@@ -12139,7 +12139,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪੂਰੇ ਸੂਰਮੇ ਸਤਿਗੁਰੂ ਨੇ ਜਿਸ ਨੂੰ ਆਪਣੇ ਉਪਦੇਸ਼ ਦਾ ਇੱਕ ਬਾਣ ਮਾਰਿਆ, ਉਸ ਦੇ ਲੱਗਦਿਆਂ ਹੀ ਉਹ ਅਹੰਕਾਰ ਛੱਡ ਕੇ ਧਰਤੀ ਤੇ ਡਿੱਗ ਪਿਆ ਅਤੇ ਉਸ ਦੇ ਹਿਰਦੇ ਵਿਚ ਪ੍ਰੇਮ ਦਾ ਛੇਕ ਪੈ ਗਿਆ॥ ੧੯੪॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪੂਰੇ ਸੂਰਮੇ ਸਤਗੁਰੂ ਨੇ ਜਿਸ ਨੂੰ ਆਪਣੇ ਉਪਦੇਸ਼ ਦਾ ਇੱਕ ਬਾਣ ਮਾਰਿਆ, ਉਸ ਦੇ ਲੱਗਦਿਆਂ ਹੀ ਉਹ ਅਹੰਕਾਰ ਛੱਡ ਕੇ ਧਰਤੀ ਤੇ ਡਿੱਗ ਪਿਆ ਅਤੇ ਉਸ ਦੇ ਹਿਰਦੇ ਵਿਚ ਪ੍ਰੇਮ ਦਾ ਛੇਕ ਪੈ ਗਿਆ॥ ੧੯੪॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-सूरवीर सतगुरु ने उपदेश का जो एक बाण चलाया, उसके लगते ही साधक का अहंकार मिट गया और उसका हृदय प्रभु-प्रेम से बिंध गया॥ १९४॥',
       en: 'Satguru Kabir Saheb proclaims: The Heroic True Guru struck with a single arrow of instruction; the moment it struck, pride fell humble to the ground and the heart was pierced with Divine Love.',
     },
@@ -12154,7 +12154,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Bow humbly before the Guru’s Word and relinquish all self-centered pride.',
     },
     samarpan: {
-      pb: 'ਆਪਣਾ ਵਿੰਨ੍ਹਿਆ ਹਿਰਦਾ ਸੂਰਮੇ ਸਤਿਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਣ ਕਰ ਦਿਓ।',
+      pb: 'ਆਪਣਾ ਵਿੰਨ੍ਹਿਆ ਹਿਰਦਾ ਸੂਰਮੇ ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਣ ਕਰ ਦਿਓ।',
       hi: 'अपना प्रेम-बिंधा हृदय सूरवीर सतगुरु के चरणों में अर्पित करें।',
       en: 'Offer your love-pierced heart at the feet of the Heroic True Guru.',
     },
@@ -12212,7 +12212,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਅਕਾਸ਼ ਤੋਂ ਨਿਰਮਲ ਬੂੰਦ ਡਿੱਗ ਕੇ ਗੰਦੀ ਧਰਤੀ ਵਿੱਚ ਪੈ ਕੇ ਬੇਕਾਰ ਹੋ ਗਈ। ਸੰਗਤ ਤੋਂ ਬਿਨਾਂ ਮਨੁੱਖੀ ਆਤਮਾ ਕੁਸੰਗਤ ਦੀ ਭੱਠੀ ਵਿੱਚ ਪੈ ਕੇ ਸੜ ਕੇ ਸੁਆਹ ਹੋ ਜਾਂਦੀ ਹੈ ਤੇ ਜਨਮ ਬਿਰਥਾ ਜਾਂਦਾ ਹੈ॥ ੧੯੫॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਅਕਾਸ਼ ਤੋਂ ਨਿਰਮਲ ਬੂੰਦ ਡਿੱਗ ਕੇ ਗੰਦੀ ਧਰਤੀ ਵਿੱਚ ਪੈ ਕੇ ਬੇਕਾਰ ਹੋ ਗਈ। ਸੰਗਤ ਤੋਂ ਬਿਨਾਂ ਮਨੁੱਖੀ ਆਤਮਾ ਕੁਸੰਗਤ ਦੀ ਭੱਠੀ ਵਿੱਚ ਪੈ ਕੇ ਸੜ ਕੇ ਸੁਆਹ ਹੋ ਜਾਂਦੀ ਹੈ ਤੇ ਜਨਮ ਬਿਰਥਾ ਜਾਂਦਾ ਹੈ॥ ੧੯੫॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-जैसे आकाश की निर्मल बूंद दूषित भूमि पर गिरकर नष्ट हो जाती है, वैसे ही सत्संगत के बिना जीव-आत्मा कुसंगति की भट्टी में जलकर राख हो जाती है॥ १९५॥',
       en: 'Satguru Kabir Saheb proclaims: Like a pure raindrop falling from the sky onto contaminated soil, a human soul without holy company falls into the furnace of bad association and turns to ashes.',
     },
@@ -12277,7 +12277,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਅਕਾਸ਼ ਤੋਂ ਡਿੱਗੀ ਸਾਫ਼ ਬੂੰਦ ਜਦੋਂ ਧਰਤੀ ਵਿੱਚ ਮਿਲ ਜਾਵੇ, ਤਾਂ ਅਨੇਕਾਂ ਸਿਆਣੇ ਵੀ ਉਸ ਨੂੰ ਵੱਖ ਨਹੀਂ ਕਰ ਸਕਦੇ। ਇਵੇਂ ਹੀ ਜਦੋਂ ਗੁਰੂ ਉਪਦੇਸ਼ ਸ਼ੁੱਧ ਹਿਰਦੇ ਵਿੱਚ ਸਮਾ ਜਾਵੇ, ਤਾਂ ਕੋਈ ਵੀ ਵਿਕਾਰ ਉਸ ਨੂੰ ਪ੍ਰਭੂ ਤੋਂ ਵੱਖ ਨਹੀਂ ਕਰ ਸਕਦਾ॥ ੧੯੬॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਅਕਾਸ਼ ਤੋਂ ਡਿੱਗੀ ਸਾਫ਼ ਬੂੰਦ ਜਦੋਂ ਧਰਤੀ ਵਿੱਚ ਮਿਲ ਜਾਵੇ, ਤਾਂ ਅਨੇਕਾਂ ਸਿਆਣੇ ਵੀ ਉਸ ਨੂੰ ਵੱਖ ਨਹੀਂ ਕਰ ਸਕਦੇ। ਇਵੇਂ ਹੀ ਜਦੋਂ ਗੁਰੂ ਉਪਦੇਸ਼ ਸ਼ੁੱਧ ਹਿਰਦੇ ਵਿੱਚ ਸਮਾ ਜਾਵੇ, ਤਾਂ ਕੋਈ ਵੀ ਵਿਕਾਰ ਉਸ ਨੂੰ ਪ੍ਰਭੂ ਤੋਂ ਵੱਖ ਨਹੀਂ ਕਰ ਸਕਦਾ॥ ੧੯੬॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-जब आकाश की निर्मल बूंद शुद्ध धरती में मिल जाती है, तो कोई उसे अलग नहीं कर सकता। वैसे ही जब गुरु-उपदेश पवित्र हृदय में रम जाता है, तो कोई विकार उसे प्रभु से अलग नहीं कर सकता॥ १९६॥',
       en: 'Satguru Kabir Saheb proclaims: When a pure raindrop merges into the soil, even clever experts cannot separate it. Likewise, when the Guru’s wisdom absorbs into a clean heart, no worldly illusion can ever separate that soul from God.',
     },
@@ -12342,7 +12342,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਇੱਕ ਵਾਰ ਮੈਂ ਕਾਬੇ ਦਾ ਹੱਜ ਕਰਨ ਜਾ ਰਿਹਾ ਸੀ, ਅੱਗੇ ਰਾਹ ਵਿੱਚ ਹੀ ਖੁਦਾ ਮਿਲ ਪਿਆ। ਪ੍ਰਭੂ ਮੇਰੇ ਨਾਲ ਪ੍ਰੇਮ ਵਿੱਚ ਲੜ ਪਿਆ ਕਿ ਤੈਨੂੰ ਕਿਸ ਨੇ ਕਿਹਾ ਹੈ ਕਿ ਮੈਂ ਕੇਵਲ ਕਾਬੇ ਵਿੱਚ ਹਾਂ, ਜਦਕਿ ਮੈਂ ਸਾਰੀ ਧਰਤੀ ਵਿੱਚ ਸਰਬ-ਵਿਆਪਕ ਹਾਂ!॥ ੧੯੭॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਇੱਕ ਵਾਰ ਮੈਂ ਕਾਬੇ ਦਾ ਹੱਜ ਕਰਨ ਜਾ ਰਿਹਾ ਸੀ, ਅੱਗੇ ਰਾਹ ਵਿੱਚ ਹੀ ਖੁਦਾ ਮਿਲ ਪਿਆ। ਪ੍ਰਭੂ ਮੇਰੇ ਨਾਲ ਪ੍ਰੇਮ ਵਿੱਚ ਲੜ ਪਿਆ ਕਿ ਤੈਨੂੰ ਕਿਸ ਨੇ ਕਿਹਾ ਹੈ ਕਿ ਮੈਂ ਕੇਵਲ ਕਾਬੇ ਵਿੱਚ ਹਾਂ, ਜਦਕਿ ਮੈਂ ਸਾਰੀ ਧਰਤੀ ਵਿੱਚ ਸਰਬ-ਵਿਆਪਕ ਹਾਂ!॥ ੧੯੭॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-मैं काबा का हज करने जा रहा था, मार्ग में ही ईश्वर मिल गए। प्रभु ने मुझसे कहा कि तुझे किसने कहा कि मैं केवल काबा में हूं? मैं तो सर्वत्र व्याप्त हूं!॥ १९७॥',
       en: 'Satguru Kabir Saheb proclaims: I was going on pilgrimage to Mecca, but I met God along the way! The Lord lovingly challenged me: "Who told you I am confined to a building, when I pervade the entire universe?"',
     },
@@ -12415,7 +12415,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੈਂ ਕਈ ਵਾਰ ਕਾਬੇ ਹੱਜ ਕਰਨ ਗਿਆ ਹਾਂ, ਪਰ ਹੇ ਮਾਲਕ! ਮੇਰੇ ਵਿੱਚ ਕੀ ਗੁਨਾਹ ਹੈ ਕਿ ਤੂੰ ਬਾਹਰੀ ਯਾਤਰਾਵਾਂ ਨਾਲ ਮੂੰਹੋਂ ਨਹੀਂ ਬੋਲਦਾ? ਭਾਵ ਬਾਹਰੀ ਤੀਰਥ ਯਾਤਰਾ ਨਾਲ ਪ੍ਰਭੂ ਪ੍ਰਾਪਤੀ ਨਹੀਂ ਹੁੰਦੀ॥ ੧੯੮॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੈਂ ਕਈ ਵਾਰ ਕਾਬੇ ਹੱਜ ਕਰਨ ਗਿਆ ਹਾਂ, ਪਰ ਹੇ ਮਾਲਕ! ਮੇਰੇ ਵਿੱਚ ਕੀ ਗੁਨਾਹ ਹੈ ਕਿ ਤੂੰ ਬਾਹਰੀ ਯਾਤਰਾਵਾਂ ਨਾਲ ਮੂੰਹੋਂ ਨਹੀਂ ਬੋਲਦਾ? ਭਾਵ ਬਾਹਰੀ ਤੀਰਥ ਯਾਤਰਾ ਨਾਲ ਪ੍ਰਭੂ ਪ੍ਰਾਪਤੀ ਨਹੀਂ ਹੁੰਦੀ॥ ੧੯੮॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-मैं कई बार काबा हज करने गया, पर हे प्रभु! मुझमें क्या खोट है कि तू बाहरी यात्राओं से प्रसन्न होकर बात नहीं करता? अर्थात् केवल बाहरी तीर्थों से ईश्वर नहीं मिलते॥ १९८॥',
       en: 'Satguru Kabir Saheb proclaims: I went on pilgrimage to Mecca time and again, yet O Lord, why do You not speak to me through physical visits? External pilgrimages alone cannot reveal the Divine.',
     },
@@ -12480,7 +12480,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੋ ਲੋਕ ਜੀਵਾਂ ਨੂੰ ਜ਼ੋਰ-ਜ਼ਬਰਦਸਤੀ ਨਾਲ ਮਾਰਦੇ ਹਨ ਅਤੇ ਉਸ ਨੂੰ ਹਲਾਲ (ਜਾਇਜ਼) ਕਹਿੰਦੇ ਹਨ, ਪਰ ਜਦੋਂ ਪਰਮਾਤਮਾ ਉਨ੍ਹਾਂ ਦਾ ਲੇਖਾ ਕੱਢੇਗਾ, ਉਦੋਂ ਉਨ੍ਹਾਂ ਦਾ ਕੀ ਹਾਲ ਹੋਵੇਗਾ?॥ ੧੯੯॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੋ ਲੋਕ ਜੀਵਾਂ ਨੂੰ ਜ਼ੋਰ-ਜ਼ਬਰਦਸਤੀ ਨਾਲ ਮਾਰਦੇ ਹਨ ਅਤੇ ਉਸ ਨੂੰ ਹਲਾਲ (ਜਾਇਜ਼) ਕਹਿੰਦੇ ਹਨ, ਪਰ ਜਦੋਂ ਪਰਮਾਤਮਾ ਉਨ੍ਹਾਂ ਦਾ ਲੇਖਾ ਕੱਢੇਗਾ, ਉਦੋਂ ਉਨ੍ਹਾਂ ਦਾ ਕੀ ਹਾਲ ਹੋਵੇਗਾ?॥ ੧੯੯॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-जो लोग जीवों को बलपूर्वक मारते हैं और उसे धर्मानुकूल (हलाल) कहते हैं, जब परमात्मा उनके कर्मों का लेखा निकालेगा, तब उनका क्या हाल होगा?॥ १९९॥',
       en: 'Satguru Kabir Saheb proclaims: Those who forcefully slaughter living beings and call it lawful—what terrible fate awaits them when the Almighty opens their record of deeds?',
     },
@@ -12545,7 +12545,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ ! ਜੋ ਧੱਕਾ ਕਰਨਾ ਹੈ ਉਹ ਜ਼ੁਲਮ-ਪਾਪ ਹੈ, ਇਸ ਦਾ ਜਵਾਬ ਪਰਮਾਤਮਾ ਮੰਗੇਗਾ। ਜਦ ਦਰਗਾਹ ਵਿਚ ਹਿਸਾਬ ਨਿਕਲੇਗਾ ਤਾਂ ਜ਼ੁਲਮ ਕਰਨ ਵਾਲਾ ਪੁਰਸ਼ ਮੂੰਹੋਂ-ਮੂੰਹ ਮਾਰ ਖਾਏਗਾ॥ ੨੦੦॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ ! ਜੋ ਧੱਕਾ ਕਰਨਾ ਹੈ ਉਹ ਜ਼ੁਲਮ-ਪਾਪ ਹੈ, ਇਸ ਦਾ ਜਵਾਬ ਪਰਮਾਤਮਾ ਮੰਗੇਗਾ। ਜਦ ਦਰਗਾਹ ਵਿਚ ਹਿਸਾਬ ਨਿਕਲੇਗਾ ਤਾਂ ਜ਼ੁਲਮ ਕਰਨ ਵਾਲਾ ਪੁਰਸ਼ ਮੂੰਹੋਂ-ਮੂੰਹ ਮਾਰ ਖਾਏਗਾ॥ ੨੦੦॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-दूसरों पर ज़बरदस्ती करना घोर अत्याचार है, जिसका हिसाब ईश्वर स्वयं मांगेगा। जब परमात्मा के दरबार में कर्मों का लेखा निकलेगा, तब अत्याचारी मुंह पर मार खाएगा॥ २००॥',
       en: 'Satguru Kabir Saheb proclaims: Oppression and coercion are terrible sins for which God Himself demands an answer. When the account is settled in the Divine Court, the oppressor suffers striking blows upon his face.',
     },
@@ -12610,7 +12610,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੇਕਰ ਮਨੁੱਖ ਦਾ ਹਿਰਦਾ ਪਵਿੱਤਰ ਹੋਵੇ, ਤਾਂ ਉਸ ਨੂੰ ਲੇਖਾ ਦੇਣਾ ਸੁਖਾਲਾ ਹੁੰਦਾ ਹੈ ਅਤੇ ਉਸ ਸੱਚੇ ਦਰਬਾਰ ਵਿਚ ਉਸ ਦਾ ਕੋਈ ਪੱਲਾ ਨਹੀਂ ਫੜਦਾ (ਉਸ ਨੂੰ ਕੋਈ ਰੋਕ-ਟੋਕ ਨਹੀਂ ਹੁੰਦੀ)॥ ੨੦੧॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੇਕਰ ਮਨੁੱਖ ਦਾ ਹਿਰਦਾ ਪਵਿੱਤਰ ਹੋਵੇ, ਤਾਂ ਉਸ ਨੂੰ ਲੇਖਾ ਦੇਣਾ ਸੁਖਾਲਾ ਹੁੰਦਾ ਹੈ ਅਤੇ ਉਸ ਸੱਚੇ ਦਰਬਾਰ ਵਿਚ ਉਸ ਦਾ ਕੋਈ ਪੱਲਾ ਨਹੀਂ ਫੜਦਾ (ਉਸ ਨੂੰ ਕੋਈ ਰੋਕ-ਟੋਕ ਨਹੀਂ ਹੁੰਦੀ)॥ ੨੦੧॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-यदि मनुष्य का हृदय निष्कपट और पवित्र है, तो ईश्वर को कर्मों का लेखा देना अत्यंत सरल है। उस सच्चे दरबार में कोई उसका आंचल नहीं पकड़ सकता॥ २०१॥',
       en: 'Satguru Kabir Saheb proclaims: Settling accounts is smooth and easy when the heart is pure! In that True Court of Judgment, no one detains or questions such a righteous soul.',
     },
@@ -12683,7 +12683,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਧਰਤੀ ਅਤੇ ਅਕਾਸ਼ (ਸਾਰੀ ਸ੍ਰਿਸ਼ਟੀ) ਵਿਚ ਹੇ ਦਵੈਤ/ਮਾਇਆ! ਤੂੰ ਬੜੀ ਬਲਵਾਨ ਹੈਂ। ਛੇ ਧਾਰਮਿਕ ਭੇਖਾਂ ਵਾਲੇ ਅਤੇ ਚੌਰਾਸੀ ਸਿੱਧ ਵੀ ਇਸ ਸੰਸੈ ਵਿਚ ਪਏ ਹੋਏ ਹਨ ਕਿ ਤੈਥੋਂ ਕਿਸ ਤਰ੍ਹਾਂ ਬਚਿਆ ਜਾਵੇ॥ ੨੦੨॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਧਰਤੀ ਅਤੇ ਅਕਾਸ਼ (ਸਾਰੀ ਸ੍ਰਿਸ਼ਟੀ) ਵਿਚ ਹੇ ਦਵੈਤ/ਮਾਇਆ! ਤੂੰ ਬੜੀ ਬਲਵਾਨ ਹੈਂ। ਛੇ ਧਾਰਮਿਕ ਭੇਖਾਂ ਵਾਲੇ ਅਤੇ ਚੌਰਾਸੀ ਸਿੱਧ ਵੀ ਇਸ ਸੰਸੈ ਵਿਚ ਪਏ ਹੋਏ ਹਨ ਕਿ ਤੈਥੋਂ ਕਿਸ ਤਰ੍ਹਾਂ ਬਚਿਆ ਜਾਵੇ॥ ੨੦੨॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-धरती और आकाश के बीच हे द्वैत (माया)! तू अत्यंत बलवती है। छह दर्शनों के विद्वान और चौरासी सिद्ध भी इस संशय में पड़े हैं कि तुझसे कैसे बचा जाए॥ २०२॥',
       en: 'Satguru Kabir Saheb proclaims: O Duality (Illusion), between earth and sky, you reign exceedingly powerful! Scholars of the six philosophical schools and the 84 accomplished Siddhas all fall into doubt before you.',
     },
@@ -12756,7 +12756,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਹੇ ਪ੍ਰਭੂ ! ਮੇਰੇ ਵਿਚ ਮੇਰਾ (ਤਨ, ਮਨ ਅਥਵਾ ਧਨ) ਕੁਝ ਨਹੀਂ ਹੈ, ਜੋ ਕੁਝ ਵੀ ਹੈ ਉਹ ਸਭ ਤੇਰਾ ਹੀ ਦਿੱਤਾ ਹੋਇਆ ਹੈ। ਤੇਰੀ ਦਿੱਤੀ ਵਸਤੂ ਤੈਨੂੰ ਹੀ ਸੌਂਪਣ ਲੱਗਿਆਂ ਮੇਰਾ ਕੀ ਲੱਗਦਾ ਹੈ? (ਕੁਝ ਵੀ ਨਹੀਂ!)॥ ੨੦੩॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਹੇ ਪ੍ਰਭੂ ! ਮੇਰੇ ਵਿਚ ਮੇਰਾ (ਤਨ, ਮਨ ਅਥਵਾ ਧਨ) ਕੁਝ ਨਹੀਂ ਹੈ, ਜੋ ਕੁਝ ਵੀ ਹੈ ਉਹ ਸਭ ਤੇਰਾ ਹੀ ਦਿੱਤਾ ਹੋਇਆ ਹੈ। ਤੇਰੀ ਦਿੱਤੀ ਵਸਤੂ ਤੈਨੂੰ ਹੀ ਸੌਂਪਣ ਲੱਗਿਆਂ ਮੇਰਾ ਕੀ ਲੱਗਦਾ ਹੈ? (ਕੁਝ ਵੀ ਨਹੀਂ!)॥ ੨੦੩॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-हे प्रभु! मुझमें मेरा अपना कुछ भी नहीं है, जो कुछ भी है वह सब आपका ही है। आपका दिया हुआ आपको ही सौंपते हुए मेरा क्या जाता है?॥ २०३॥',
       en: 'Satguru Kabir Saheb proclaims: O Lord, nothing in me belongs to me; whatever exists is entirely Yours. Surrendering Yours back to You, what does it cost me?',
     },
@@ -12829,7 +12829,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ, ਹੇ ਪ੍ਰਮਾਤਮਾ! ਮੈਂ ਤੂੰ ਤੂੰ (ਤੇਰਾ ਸਿਮਰਨ) ਕਰਦਾ ਤੇਰਾ ਰੂਪ ਹੀ ਹੋ ਗਿਆ ਹਾਂ, ਹੁਣ ਮੇਰੇ ਵਿਚ ਮੇਰਾ ਆਪਾ (ਮੈਂ) ਨਹੀਂ ਰਿਹਾ। ਜਦ ਮੇਰਾ ਆਪਣੇ-ਪਰਾਏ ਵਾਲਾ ਦੈਤ ਭਾਵ ਮਿਟ ਗਿਆ, ਤਾਂ ਫਿਰ ਜਿਥੇ ਵੀ ਵੇਖਦਾ ਹਾਂ, ਉਥੇ ਤੂੰ ਹੀ ਤੂੰ ਹੈਂ॥ ੨੦੪॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ, ਹੇ ਪ੍ਰਮਾਤਮਾ! ਮੈਂ ਤੂੰ ਤੂੰ (ਤੇਰਾ ਸਿਮਰਨ) ਕਰਦਾ ਤੇਰਾ ਰੂਪ ਹੀ ਹੋ ਗਿਆ ਹਾਂ, ਹੁਣ ਮੇਰੇ ਵਿਚ ਮੇਰਾ ਆਪਾ (ਮੈਂ) ਨਹੀਂ ਰਿਹਾ। ਜਦ ਮੇਰਾ ਆਪਣੇ-ਪਰਾਏ ਵਾਲਾ ਦੈਤ ਭਾਵ ਮਿਟ ਗਿਆ, ਤਾਂ ਫਿਰ ਜਿਥੇ ਵੀ ਵੇਖਦਾ ਹਾਂ, ਉਥੇ ਤੂੰ ਹੀ ਤੂੰ ਹੈਂ॥ ੨੦੪॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-हे ईश्वर! आपका निरंतर "तू-तू" स्मरण करते हुए मैं आपका ही रूप हो गया हूं, अब मेरे भीतर "मैं" का अस्तित्व नहीं रहा। जब अपना और पराया का भेद मिट गया, तो जहां देखता हूं वहां तू ही तू दिखाई देता है॥ २०४॥',
       en: 'Satguru Kabir Saheb proclaims: O Lord, repeating "You, You", I have merged into You, and no "I" remains within me! When the distinction between self and other dissolved, wherever I look, I see only You.',
     },
@@ -12902,7 +12902,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਬੁਰੇ ਕੰਮਾਂ ਨੂੰ ਕਰਨ ਵਾਸਤੇ ਸੋਚਦੇ ਰਹਿੰਦੇ ਹਨ ਅਤੇ ਝੂਠੇ ਪਦਾਰਥਾਂ ਦੀ ਪ੍ਰਾਪਤੀ ਦਾ ਹੰਕਾਰ ਕਰਦੇ ਹਨ। ਇਸ ਤਰ੍ਹਾਂ ਕੋਈ ਮਨੋਰਥ ਵੀ ਪੂਰਾ ਨਾ ਹੋਇਆ, ਨਾ ਪ੍ਰਮਾਤਮਾ ਮਿਲਿਆ ਨਾ ਝੂਠੇ ਪਦਾਰਥ, ਅਤੇ ਅੰਤ ਨਿਰਾਸ਼ ਹੋ ਕੇ ਸੰਸਾਰ ਤੋਂ ਤੁਰ ਪਏ॥ ੨੦੫॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਬੁਰੇ ਕੰਮਾਂ ਨੂੰ ਕਰਨ ਵਾਸਤੇ ਸੋਚਦੇ ਰਹਿੰਦੇ ਹਨ ਅਤੇ ਝੂਠੇ ਪਦਾਰਥਾਂ ਦੀ ਪ੍ਰਾਪਤੀ ਦਾ ਹੰਕਾਰ ਕਰਦੇ ਹਨ। ਇਸ ਤਰ੍ਹਾਂ ਕੋਈ ਮਨੋਰਥ ਵੀ ਪੂਰਾ ਨਾ ਹੋਇਆ, ਨਾ ਪ੍ਰਮਾਤਮਾ ਮਿਲਿਆ ਨਾ ਝੂਠੇ ਪਦਾਰਥ, ਅਤੇ ਅੰਤ ਨਿਰਾਸ਼ ਹੋ ਕੇ ਸੰਸਾਰ ਤੋਂ ਤੁਰ ਪਏ॥ ੨੦੫॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-मनुष्य जीवन भर विकारों की योजनाएं बनाता है और झूठी संपत्ति पर गर्व करता है। परंतु कोई मनोरथ पूरा नहीं होता और अंत में निराश होकर हाथ मलते हुए चला जाता है॥ २०५॥',
       en: 'Satguru Kabir Saheb proclaims: Man spends his life planning evil deeds and boasting of false possessions. Not a single true goal is achieved, and at last he departs from this world empty-handed and disappointed.',
     },
@@ -12967,7 +12967,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ ! ਜਿਹੜਾ ਪੁਰਸ਼ ਹਰੀ ਦਾ ਸਿਮਰਨ ਕਰਦਾ ਹੈ, ਉਹੀ ਸੰਸਾਰ ਵਿਚ ਸੁਖੀ ਹੈ। ਜਿਸ ਨੂੰ ਪ੍ਰਮਾਤਮਾ ਸਿਰਜਨਹਾਰ ਆਪ ਰੱਖਦਾ ਹੈ, ਉਹ ਏਧਰ ਓਧਰ ਕਿਤੇ ਨਹੀਂ ਭਟਕਦਾ, ਉਹ ਆਪਣੇ ਨਿਸਚੇ ਉੱਤੇ ਦ੍ਰਿੜ੍ਹ ਰਹਿੰਦਾ ਹੈ॥ ੨੦੬॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ ! ਜਿਹੜਾ ਪੁਰਸ਼ ਹਰੀ ਦਾ ਸਿਮਰਨ ਕਰਦਾ ਹੈ, ਉਹੀ ਸੰਸਾਰ ਵਿਚ ਸੁਖੀ ਹੈ। ਜਿਸ ਨੂੰ ਪ੍ਰਮਾਤਮਾ ਸਿਰਜਨਹਾਰ ਆਪ ਰੱਖਦਾ ਹੈ, ਉਹ ਏਧਰ ਓਧਰ ਕਿਤੇ ਨਹੀਂ ਭਟਕਦਾ, ਉਹ ਆਪਣੇ ਨਿਸਚੇ ਉੱਤੇ ਦ੍ਰਿੜ੍ਹ ਰਹਿੰਦਾ ਹੈ॥ ੨੦੬॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-जो मनुष्य हरि का स्मरण करता है, वही इस संसार में सच्चा सुखी है। जिसे सृजनहार प्रभु स्वयं रक्षा प्रदान करते हैं, वह कभी किसी दिशा में नहीं भटकता॥ २०६॥',
       en: 'Satguru Kabir Saheb proclaims: Whoever meditates on the Lord is truly happy in this world! Protected by the Creator, he never wavers or wanders anywhere.',
     },
@@ -13032,7 +13032,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ ! ਬੁਰਿਆਈਆਂ ਦੀ ਘਾਣੀ ਵਿੱਚ ਪੀੜੇ ਜਾ ਰਹਿਆਂ ਨੂੰ ਸਾਨੂੰ ਸਤਿਗੁਰੂ ਜੀ ਨੇ ਕੱਢ ਕੇ ਛੁਡਾ ਲਿਆ ਹੈ। ਪਿਛਲੇ ਜਨਮਾਂ ਦੀ ਸ਼ਰਧਾ-ਪ੍ਰੀਤ, ਜੋ ਹਿਰਦੇ ਵਿਚ ਸੀ, ਉਹ ਹੁਣ ਪ੍ਰਗਟ ਆ ਹੋਈ ਹੈ॥ ੨੦੭॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ- ਹੇ ਕਬੀਰ ! ਬੁਰਿਆਈਆਂ ਦੀ ਘਾਣੀ ਵਿੱਚ ਪੀੜੇ ਜਾ ਰਹਿਆਂ ਨੂੰ ਸਾਨੂੰ ਸਤਗੁਰੂ ਜੀ ਨੇ ਕੱਢ ਕੇ ਛੁਡਾ ਲਿਆ ਹੈ। ਪਿਛਲੇ ਜਨਮਾਂ ਦੀ ਸ਼ਰਧਾ-ਪ੍ਰੀਤ, ਜੋ ਹਿਰਦੇ ਵਿਚ ਸੀ, ਉਹ ਹੁਣ ਪ੍ਰਗਟ ਆ ਹੋਈ ਹੈ॥ ੨੦੭॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-विकारों के कोल्हू में पिसे जा रहे हमको सतगुरु ने कृपा करके बचा लिया। पूर्व जन्मों की भक्ति-श्रद्धा जो हृदय में सोई थी, वह अब प्रकट हो गई है॥ २०७॥',
       en: 'Satguru Kabir Saheb proclaims: As I was being crushed in the oil-press of vices, the True Guru saved me! The devotional destiny and faith accumulated from past lives has now manifested.',
     },
@@ -13042,12 +13042,12 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'By the Guru’s grace, the soul is rescued from the crush of sins, awakening latent spiritual fortune.',
     },
     acharana: {
-      pb: 'ਸਤਿਗੁਰੂ ਦੇ ਉਪਕਾਰ ਨੂੰ ਯਾਦ ਰੱਖ ਕੇ ਸਦਾ ਗੁਰਮਤਿ ਮਾਰਗ ਤੇ ਦ੍ਰਿੜ੍ਹ ਹੋਵੋ।',
+      pb: 'ਸਤਗੁਰੂ ਦੇ ਉਪਕਾਰ ਨੂੰ ਯਾਦ ਰੱਖ ਕੇ ਸਦਾ ਗੁਰਮਤਿ ਮਾਰਗ ਤੇ ਦ੍ਰਿੜ੍ਹ ਹੋਵੋ।',
       hi: 'सतगुरु के उपकार को स्मरण कर सदा गुरु-मार्ग पर दृढ़ रहें।',
       en: 'Remember the Guru’s infinite grace and remain steadfastly devoted to the Path.',
     },
     samarpan: {
-      pb: 'ਆਪਣਾ ਆਪ ਸਤਿਗੁਰੂ ਦੀ ਚਰਨ ਸਰਨ ਵਿੱਚ ਸਮਰਪਿਤ ਕਰ ਦਿਓ।',
+      pb: 'ਆਪਣਾ ਆਪ ਸਤਗੁਰੂ ਦੀ ਚਰਨ ਸਰਨ ਵਿੱਚ ਸਮਰਪਿਤ ਕਰ ਦਿਓ।',
       hi: 'अपना आप सतगुरु की चरण-शरण में समर्पित करें।',
       en: 'Offer yourself completely in surrender at the lotus feet of the True Guru.',
     },
@@ -13105,7 +13105,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਟਾਲ-ਮਟੋਲ ਕਰਦਿਆਂ ਉਮਰ ਦਾ ਸਮਾਂ ਬੀਤ ਗਿਆ ਅਤੇ ਵਿਕਾਰਾਂ ਦੇ ਪਾਪਾਂ ਦਾ ਲੇਖਾ-ਬਿਆਜ ਵਧਦਾ ਚਲਾ ਗਿਆ। ਨਾ ਹਰੀ ਦਾ ਸਿਮਰਨ ਕੀਤਾ, ਨਾ ਪਾਪਾਂ ਦਾ ਖਾਤਾ ਮਿਟਿਆ, ਅਤੇ ਅੰਤ ਮੌਤ ਆ ਪਹੁੰਚੀ!॥ ੨੦੮॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਟਾਲ-ਮਟੋਲ ਕਰਦਿਆਂ ਉਮਰ ਦਾ ਸਮਾਂ ਬੀਤ ਗਿਆ ਅਤੇ ਵਿਕਾਰਾਂ ਦੇ ਪਾਪਾਂ ਦਾ ਲੇਖਾ-ਬਿਆਜ ਵਧਦਾ ਚਲਾ ਗਿਆ। ਨਾ ਹਰੀ ਦਾ ਸਿਮਰਨ ਕੀਤਾ, ਨਾ ਪਾਪਾਂ ਦਾ ਖਾਤਾ ਮਿਟਿਆ, ਅਤੇ ਅੰਤ ਮੌਤ ਆ ਪਹੁੰਚੀ!॥ ੨੦੮॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-टालमटोल करते हुए जीवन बीत गया और पापों का ऋण/ब्याज बढ़ता चला गया। न तो हरि का भजन किया, न पापों का खाता कटा, और अंत में काल आ पहुंचा!॥ २०८॥',
       en: 'Satguru Kabir Saheb proclaims: Procrastinating day by day, life slipped away while the compounding interest of sins kept growing. Neither was God worshiped, nor was the karmic debt cleared, and Death arrived at the door!',
     },
@@ -13189,12 +13189,12 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਫਰਮਾਉਂਦੇ ਹਨ-ਇਹ ਮਨ ਭੌਂਕਣ ਵਾਲੇ ਕੁੱਤੇ ਸਮਾਨ ਹੈ, ਜਿਹੜਾ ਝੂਠੇ ਵਿਕਾਰਾਂ (ਮੁਰਦਾਰ ਪਦਾਰਥਾਂ) ਪਿੱਛੇ ਦੌੜਦਾ ਫਿਰਦਾ ਹੈ। ਪਰ ਪ੍ਰਭੂ ਦੀ ਮਿਹਰ ਨਾਲ ਜਦੋਂ ਸਤਿਗੁਰੂ ਜੀ ਮਿਲੇ, ਤਾਂ ਉਨ੍ਹਾਂ ਨੇ ਹਉਮੈ ਅਤੇ ਝੂਠੀਆਂ ਵਾਸਨਾਵਾਂ ਤੋਂ ਛੁਡਾ ਲਿਆ॥ ੨੦੯॥',
+      pb: 'ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਫਰਮਾਉਂਦੇ ਹਨ-ਇਹ ਮਨ ਭੌਂਕਣ ਵਾਲੇ ਕੁੱਤੇ ਸਮਾਨ ਹੈ, ਜਿਹੜਾ ਝੂਠੇ ਵਿਕਾਰਾਂ (ਮੁਰਦਾਰ ਪਦਾਰਥਾਂ) ਪਿੱਛੇ ਦੌੜਦਾ ਫਿਰਦਾ ਹੈ। ਪਰ ਪ੍ਰਭੂ ਦੀ ਮਿਹਰ ਨਾਲ ਜਦੋਂ ਸਤਗੁਰੂ ਜੀ ਮਿਲੇ, ਤਾਂ ਉਨ੍ਹਾਂ ਨੇ ਹਉਮੈ ਅਤੇ ਝੂਠੀਆਂ ਵਾਸਨਾਵਾਂ ਤੋਂ ਛੁਡਾ ਲਿਆ॥ ੨੦੯॥',
       hi: 'गुरु अर्जन देव जी फरमाते हैं-यह मन भौंकने वाले कुत्ते के समान है, जो झूठे विकारों (मुर्दार पदार्थों) के पीछे दौड़ता रहता है। परंतु प्रभु कृपा से जब सतगुरु मिले, तो उन्होंने अहंकार और वासनाओं से मुक्त करा दिया॥ २०९॥',
       en: 'Guru Arjan Dev Ji teaches: This mind is like a barking dog, running after false worldly corpses. But through divine grace, when the True Guru was found, He liberated me from ego and futile pursuits.',
     },
     chintan: {
-      pb: 'ਮਨ ਦੀ ਭਟਕਣਾ ਤੋਂ ਮੁਕਤੀ ਕੇਵਲ ਸਤਿਗੁਰੂ ਦੇ ਉਪਦੇਸ਼ ਅਤੇ ਪ੍ਰਭੂ ਮਿਹਰ ਨਾਲ ਹੀ ਸੰਭਵ ਹੈ।',
+      pb: 'ਮਨ ਦੀ ਭਟਕਣਾ ਤੋਂ ਮੁਕਤੀ ਕੇਵਲ ਸਤਗੁਰੂ ਦੇ ਉਪਦੇਸ਼ ਅਤੇ ਪ੍ਰਭੂ ਮਿਹਰ ਨਾਲ ਹੀ ਸੰਭਵ ਹੈ।',
       hi: 'मन की भटकन से मुक्ति केवल सतगुरु के उपदेश और प्रभु कृपा से ही संभव है।',
       en: 'Freedom from the mind’s restless wandering is achieved solely through the True Guru’s wisdom and divine grace.',
     },
@@ -13204,7 +13204,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Stop chasing worldly illusions and anchor your heart in the Guru’s Word.',
     },
     samarpan: {
-      pb: 'ਆਪਣੀ ਹਉਮੈ ਸਤਿਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਸਮਰਪਿਤ ਕਰਕੇ ਨਿਰਅਹੰਕਾਰੀ ਹੋਵੋ।',
+      pb: 'ਆਪਣੀ ਹਉਮੈ ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਸਮਰਪਿਤ ਕਰਕੇ ਨਿਰਅਹੰਕਾਰੀ ਹੋਵੋ।',
       hi: 'अपना अहंकार सतगुरु के चरणों में समर्पित कर निष्काम बनें।',
       en: 'Surrender your ego at the True Guru’s feet and become free from vanity.',
     },
@@ -13587,7 +13587,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਹਵਾਲੇ ਨਾਲ ਫਰਮਾਉਂਦੇ ਹਨ-ਹੇ ਕਬੀਰ! ਸੰਸਾਰ ਵਿੱਚ ਸਾਡਾ ਕੋਈ ਸਥਾਈ ਸਾਥੀ ਨਹੀਂ ਅਤੇ ਨਾ ਅਸੀਂ ਕਿਸੇ ਦੇ ਹਾਂ। ਜਿਸ ਪਰਮਾਤਮਾ ਨੇ ਇਹ ਸ੍ਰਿਸ਼ਟੀ ਰਚੀ ਹੈ, ਅਸੀਂ ਉਸੇ ਦੀ ਯਾਦ ਵਿੱਚ ਲੀਨ ਰਹਿੰਦੇ ਹਾਂ॥ ੨੧੪॥',
+      pb: 'ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਹਵਾਲੇ ਨਾਲ ਫਰਮਾਉਂਦੇ ਹਨ-ਹੇ ਕਬੀਰ! ਸੰਸਾਰ ਵਿੱਚ ਸਾਡਾ ਕੋਈ ਸਥਾਈ ਸਾਥੀ ਨਹੀਂ ਅਤੇ ਨਾ ਅਸੀਂ ਕਿਸੇ ਦੇ ਹਾਂ। ਜਿਸ ਪਰਮਾਤਮਾ ਨੇ ਇਹ ਸ੍ਰਿਸ਼ਟੀ ਰਚੀ ਹੈ, ਅਸੀਂ ਉਸੇ ਦੀ ਯਾਦ ਵਿੱਚ ਲੀਨ ਰਹਿੰਦੇ ਹਾਂ॥ ੨੧੪॥',
       hi: 'गुरु अर्जन देव जी सतगुरु कबीर साहेब के संदर्भ में फरमाते हैं-हे कबीर! संसार में हमारा कोई नहीं है और न हम किसी के हैं। जिस प्रभु ने यह रचना रची है, हम उसी की भक्ति में लीन रहते हैं॥ २१४॥',
       en: 'Guru Arjan Dev Ji teaches through Satguru Kabir Saheb: O Kabir, no one in this world belongs to us, nor do we belong to anyone. We remain forever absorbed in the Creator who fashioned this universe.',
     },
@@ -13668,7 +13668,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਵੇਂ ਆਟਾ ਚਿੱਕੜ ਵਿੱਚ ਡਿੱਗ ਪਵੇ ਤਾਂ ਬੇਅਰਥ ਚਲਾ ਜਾਂਦਾ ਹੈ, ਤਿਵੇਂ ਉਮਰ ਦੇ ਸੁਆਸ ਧੰਧਿਆਂ ਵਿੱਚ ਵਿਅਰਥ ਚਲੇ ਜਾਂਦੇ ਹਨ। ਪਰ ਜੀਵਨ ਚੱਕੀ ਪੀਂਹਦਿਆਂ ਜੋ ਸੁਆਸ ਹਰੀ-ਸਿਮਰਨ ਵਿੱਚ ਲਗਾਏ, ਉਹੀ ਅੰਤ ਸਮੇਂ ਨਾਲ ਨਿਭਦੇ ਹਨ॥ ੨੧੫॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜਿਵੇਂ ਆਟਾ ਚਿੱਕੜ ਵਿੱਚ ਡਿੱਗ ਪਵੇ ਤਾਂ ਬੇਅਰਥ ਚਲਾ ਜਾਂਦਾ ਹੈ, ਤਿਵੇਂ ਉਮਰ ਦੇ ਸੁਆਸ ਧੰਧਿਆਂ ਵਿੱਚ ਵਿਅਰਥ ਚਲੇ ਜਾਂਦੇ ਹਨ। ਪਰ ਜੀਵਨ ਚੱਕੀ ਪੀਂਹਦਿਆਂ ਜੋ ਸੁਆਸ ਹਰੀ-ਸਿਮਰਨ ਵਿੱਚ ਲਗਾਏ, ਉਹੀ ਅੰਤ ਸਮੇਂ ਨਾਲ ਨਿਭਦੇ ਹਨ॥ ੨੧੫॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-जैसे आटा कीचड़ में गिर जाए तो व्यर्थ हो जाता है, वैसे ही श्वास सांसारिक प्रपंचों में नष्ट हो जाते हैं। परंतु जीवन-चक्की चलाते हुए जो श्वास प्रभु-सुमिरन में लगाए, वही अंत में साथ निभाते हैं॥ २१५॥',
       en: 'Satguru Kabir Saheb proclaims: Like flour dropped into the mud, life’s breaths wasted in worldly mire are lost forever. Only the breaths spent in divine remembrance while grinding the mill of life shall abide with you in the end.',
     },
@@ -13749,7 +13749,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮਨ ਸਭ ਜਾਣਦਾ ਹੋਇਆ ਵੀ ਜਾਣ-ਬੁੱਝ ਕੇ ਪਾਪ-ਵਿਕਾਰ ਕਰਦਾ ਹੈ। ਅਜਿਹੇ ਮਨੁੱਖ ਦੇ ਹੱਥ ਵਿੱਚ ਦੀਵਾ (ਗਿਆਨ) ਹੋਣ ਦਾ ਕੀ ਲਾਭ, ਜੋ ਦੀਵਾ ਹੁੰਦਿਆਂ ਵੀ ਖੂਹ ਵਿੱਚ ਡਿੱਗ ਪਵੇ? ਅਰਥਾਤ ਜਾਣਕਾਰੀ ਦੇ ਹੁੰਦਿਆਂ ਬੁਰਾਈ ਕਰਨਾ ਹੋਰ ਵੀ ਗੰਭੀਰ ਭੁੱਲ ਹੈ॥ ੨੧੬॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮਨ ਸਭ ਜਾਣਦਾ ਹੋਇਆ ਵੀ ਜਾਣ-ਬੁੱਝ ਕੇ ਪਾਪ-ਵਿਕਾਰ ਕਰਦਾ ਹੈ। ਅਜਿਹੇ ਮਨੁੱਖ ਦੇ ਹੱਥ ਵਿੱਚ ਦੀਵਾ (ਗਿਆਨ) ਹੋਣ ਦਾ ਕੀ ਲਾਭ, ਜੋ ਦੀਵਾ ਹੁੰਦਿਆਂ ਵੀ ਖੂਹ ਵਿੱਚ ਡਿੱਗ ਪਵੇ? ਅਰਥਾਤ ਜਾਣਕਾਰੀ ਦੇ ਹੁੰਦਿਆਂ ਬੁਰਾਈ ਕਰਨਾ ਹੋਰ ਵੀ ਗੰਭੀਰ ਭੁੱਲ ਹੈ॥ ੨੧੬॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-मन सब जानते हुए भी जान-बूझकर पाप-विकार करता है। ऐसे मनुष्य के हाथ में दीपक (ज्ञान) होने का क्या लाभ, जो दीपक होते हुए भी कुएं में गिर पड़े? अर्थात ज्ञान होते हुए भी बुराई करना और भी गंभीर अपराध है॥ २१६॥',
       en: 'Satguru Kabir Saheb proclaims: The mind knows full well right from wrong, yet deliberately commits sin. What good is holding a lamp in hand if one still falls into a deep well? Knowing the truth yet choosing vice brings no wisdom.',
     },
@@ -13830,7 +13830,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੇਰੀ ਪ੍ਰੀਤ ਸਰਬ-ਗਿਆਨੀ ਪ੍ਰਭੂ ਨਾਲ ਲੱਗੀ ਹੋਈ ਹੈ, ਪਰ ਅਣਜਾਣ ਲੋਕ ਮੈਨੂੰ ਰੋਕਦੇ ਹਨ। ਭਲਾ ਉਸ ਪ੍ਰਭੂ ਨਾਲੋਂ ਪ੍ਰੀਤ ਤੋੜਨੀ ਕਿਸ ਤਰ੍ਹਾਂ ਸੰਭਵ ਹੈ, ਜਿਸ ਨੇ ਇਹ ਜਿੰਦ ਅਤੇ ਪ੍ਰਾਣ ਬਖ਼ਸ਼ੇ ਹਨ?॥ ੨੧੭॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੇਰੀ ਪ੍ਰੀਤ ਸਰਬ-ਗਿਆਨੀ ਪ੍ਰਭੂ ਨਾਲ ਲੱਗੀ ਹੋਈ ਹੈ, ਪਰ ਅਣਜਾਣ ਲੋਕ ਮੈਨੂੰ ਰੋਕਦੇ ਹਨ। ਭਲਾ ਉਸ ਪ੍ਰਭੂ ਨਾਲੋਂ ਪ੍ਰੀਤ ਤੋੜਨੀ ਕਿਸ ਤਰ੍ਹਾਂ ਸੰਭਵ ਹੈ, ਜਿਸ ਨੇ ਇਹ ਜਿੰਦ ਅਤੇ ਪ੍ਰਾਣ ਬਖ਼ਸ਼ੇ ਹਨ?॥ ੨੧੭॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-मेरी प्रीति सर्वज्ञ प्रभु से लगी हुई है, परंतु अज्ञानी लोग मुझे रोकते हैं। भला उस प्रभु से प्रीति तोड़ना कैसे संभव है, जिसने यह जीवन और प्राण दिए हैं?॥ २१७॥',
       en: 'Satguru Kabir Saheb proclaims: My love is pledged to the All-Knowing Lord, yet ignorant people try to dissuade me. How could I ever break my bond with Him who gave me my very soul and breath of life?',
     },
@@ -13911,7 +13911,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮਹਿਲਾਂ ਮਾੜੀਆਂ ਨਾਲ ਪ੍ਰੇਮ ਕਰਕੇ ਉਨ੍ਹਾਂ ਨੂੰ ਸਵਾਰ ਸਵਾਰ ਕੇ ਕਿਉਂ ਖੱਪ ਰਹੇ ਹੋ? ਅੰਤ ਤਾਂ ਤੇਰੇ ਸਰੀਰ ਦੇ ਕਾਰਜ ਲਈ ਸਾਢੇ ਤਿੰਨ ਹੱਥ (ਜਾਂ ਬਹੁਤ ਬਹੁਤ ਪੌਣੇ ਚਾਰ ਹੱਥ) ਥਾਂ ਹੀ ਕੰਮ ਆਉਣੀ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮਹਿਲਾਂ ਮਾੜੀਆਂ ਨਾਲ ਪ੍ਰੇਮ ਕਰਕੇ ਉਨ੍ਹਾਂ ਨੂੰ ਸਵਾਰ ਸਵਾਰ ਕੇ ਕਿਉਂ ਖੱਪ ਰਹੇ ਹੋ? ਅੰਤ ਤਾਂ ਤੇਰੇ ਸਰੀਰ ਦੇ ਕਾਰਜ ਲਈ ਸਾਢੇ ਤਿੰਨ ਹੱਥ (ਜਾਂ ਬਹੁਤ ਬਹੁਤ ਪੌਣੇ ਚਾਰ ਹੱਥ) ਥਾਂ ਹੀ ਕੰਮ ਆਉਣੀ ਹੈ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-महलों और मकानों से अत्यधिक मोह करके उन्हें संवारने में अपनी जीवन-लीला क्यों व्यर्थ कर रहे हो? अंत में इस नश्वर देह के लिए केवल साढ़े तीन या अधिकतम पौने चार हाथ भूमि ही काम आएगी।',
       en: 'Satguru Kabir Saheb proclaims: Why waste your life in attachment to building and decorating grand houses? Ultimately, your physical body only requires three and a half cubits (or at most three and three-quarters cubits) of land for its final resting place.',
     },
@@ -13976,7 +13976,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੇਰੇ ਸੋਚਣ-ਚਿਤਵਣ ਨਾਲ ਕੁਝ ਨਹੀਂ ਹੁੰਦਾ, ਕਿਉਂਕਿ ਪਰਮਾਤਮਾ ਉਹ ਨਹੀਂ ਕਰਦਾ ਜੋ ਮੈਂ ਸੋਚਦਾ ਹਾਂ। ਪ੍ਰਭੂ ਆਪਣੀ ਮਰਜ਼ੀ ਅਨੁਸਾਰ ਉਹ ਕਾਰਜ ਕਰਦਾ ਹੈ ਜੋ ਮੇਰੇ ਚਿੱਤ-ਚੇਤੇ ਵਿੱਚ ਵੀ ਨਹੀਂ ਹੁੰਦਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮੇਰੇ ਸੋਚਣ-ਚਿਤਵਣ ਨਾਲ ਕੁਝ ਨਹੀਂ ਹੁੰਦਾ, ਕਿਉਂਕਿ ਪਰਮਾਤਮਾ ਉਹ ਨਹੀਂ ਕਰਦਾ ਜੋ ਮੈਂ ਸੋਚਦਾ ਹਾਂ। ਪ੍ਰਭੂ ਆਪਣੀ ਮਰਜ਼ੀ ਅਨੁਸਾਰ ਉਹ ਕਾਰਜ ਕਰਦਾ ਹੈ ਜੋ ਮੇਰੇ ਚਿੱਤ-ਚੇਤੇ ਵਿੱਚ ਵੀ ਨਹੀਂ ਹੁੰਦਾ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-मनुष्य के अपने सोचने-विचारने से कुछ नहीं होता। परमात्मा वह नहीं करता जो हम चाहते हैं, बल्कि वह अपनी इच्छा से वह सब घटित कर देता है जो हमारे चित्त की कल्पना में भी नहीं होता।',
       en: 'Satguru Kabir Saheb proclaims: My own planning accomplishes nothing, for the Lord does not act according to human expectations. The Divine executes His own supreme will, doing things that have never even crossed my mind.',
     },
@@ -14177,7 +14177,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਇਹ ਸਰੀਰ ਕੱਚੀ ਮਿੱਟੀ ਦੀ ਮਟਕੀ ਦੀ ਤਰ੍ਹਾਂ ਹੈ, ਜੋ ਬੇਹੱਦ ਨਾਜ਼ੁਕ ਹੈ। ਜੇਕਰ ਇਸ ਮਨੁੱਖਾ ਜਨਮ ਨੂੰ ਸਫਲ ਕਰਨਾ ਹੈ (ਸਾਬਤ ਰੱਖਣਾ ਹੈ), ਤਾਂ ਰਾਮ ਦਾ ਭਜਨ ਕਰ, ਨਹੀਂ ਤਾਂ ਇਹ ਨਿਰਸੰਦੇਹ ਨਾਸ ਹੋ ਜਾਵੇਗਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਇਹ ਸਰੀਰ ਕੱਚੀ ਮਿੱਟੀ ਦੀ ਮਟਕੀ ਦੀ ਤਰ੍ਹਾਂ ਹੈ, ਜੋ ਬੇਹੱਦ ਨਾਜ਼ੁਕ ਹੈ। ਜੇਕਰ ਇਸ ਮਨੁੱਖਾ ਜਨਮ ਨੂੰ ਸਫਲ ਕਰਨਾ ਹੈ (ਸਾਬਤ ਰੱਖਣਾ ਹੈ), ਤਾਂ ਰਾਮ ਦਾ ਭਜਨ ਕਰ, ਨਹੀਂ ਤਾਂ ਇਹ ਨਿਰਸੰਦੇਹ ਨਾਸ ਹੋ ਜਾਵੇਗਾ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-यह मानव शरीर मिट्टी की एक कच्ची कुल्हड़ (मटकी) की तरह है, जो अत्यंत क्षणभंगुर है। यदि तुम इस जीवन को सफल व अमर (साबुत) रखना चाहते हो, तो राम का सुमिरन करो, अन्यथा यह नष्ट हो जाएगा।',
       en: 'Satguru Kabir Saheb proclaims: This body is like a fragile container of unbaked clay, highly perishable. If you wish to preserve its true essence and make it successful, contemplate the Lord; otherwise, it will collapse and break.',
     },
@@ -14242,7 +14242,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਸਾਨੂੰ ਹਮੇਸ਼ਾ ਸੁਆਸ-ਸੁਆਸ ਕੇਸ਼ਵ (ਪ੍ਰਮਾਤਮਾ) ਦਾ ਨਾਮ ਜਪਦੇ ਰਹਿਣਾ ਚਾਹੀਦਾ ਹੈ ਅਤੇ ਕਦੇ ਵੀ ਬੇ-ਖ਼ਬਰ ਹੋ ਕੇ (ਮੋਹ-ਮਾਇਆ ਦੀ ਨੀਂਦ ਵਿੱਚ) ਨਹੀਂ ਸੌਣਾ ਚਾਹੀਦਾ। ਦਿਨ-ਰਾਤ ਨਿਰੰਤਰ ਪੁਕਾਰਨ ਨਾਲ, ਪਰਮੇਸ਼ੁਰ ਕਦੇ ਨਾ ਕਦੇ ਸਾਡੀ ਬੇਨਤੀ ਜ਼ਰੂਰ ਸੁਣ ਲਵੇਗਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਸਾਨੂੰ ਹਮੇਸ਼ਾ ਸੁਆਸ-ਸੁਆਸ ਕੇਸ਼ਵ (ਪ੍ਰਮਾਤਮਾ) ਦਾ ਨਾਮ ਜਪਦੇ ਰਹਿਣਾ ਚਾਹੀਦਾ ਹੈ ਅਤੇ ਕਦੇ ਵੀ ਬੇ-ਖ਼ਬਰ ਹੋ ਕੇ (ਮੋਹ-ਮਾਇਆ ਦੀ ਨੀਂਦ ਵਿੱਚ) ਨਹੀਂ ਸੌਣਾ ਚਾਹੀਦਾ। ਦਿਨ-ਰਾਤ ਨਿਰੰਤਰ ਪੁਕਾਰਨ ਨਾਲ, ਪਰਮੇਸ਼ੁਰ ਕਦੇ ਨਾ ਕਦੇ ਸਾਡੀ ਬੇਨਤੀ ਜ਼ਰੂਰ ਸੁਣ ਲਵੇਗਾ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-निरंतर कूटते रहें, अज्ञानता की नींद में न सोएं। दिन-रात निरंतर पुकारने से कभी न कभी दयालु परमात्मा आपकी करुण पुकार अवश्य ही सुन लेंगे।',
       en: 'Satguru Kabir Saheb proclaims: Continually call upon the Lord (Keshav); do not slumber in deep spiritual ignorance and heedlessness. By crying out to Him day and night, the compassionate Lord will eventually hear your prayer.',
     },
@@ -14323,7 +14323,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਇਹ ਸਰੀਰ ਕਾਮ-ਵਾਸਨਾਵਾਂ ਨਾਲ ਭਰਿਆ ਇੱਕ ਸੰਘਣਾ ਕੇਲਿਆਂ ਦਾ ਜੰਗਲ ਹੈ, ਜਿਸ ਵਿੱਚ ਮਨ ਇੱਕ ਮਸਤ ਹਾਥੀ ਬਣਿਆ ਹੋਇਆ ਹੈ। ਗੁਰੂ ਦਾ ਗਿਆਨ ਰੂਪੀ ਅੰਕੁਸ਼ ਇੱਕ ਅਨਮੋਲ ਰਤਨ ਹੈ ਅਤੇ ਇਸ ਅੰਕੁਸ਼ ਰਾਹੀਂ ਮਨ ਨੂੰ ਕਾਬੂ ਕਰਨ ਵਾਲਾ ਕੋਈ ਵਿਰਲਾ ਹੀ ਸੰਤ ਹੁੰਦਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਇਹ ਸਰੀਰ ਕਾਮ-ਵਾਸਨਾਵਾਂ ਨਾਲ ਭਰਿਆ ਇੱਕ ਸੰਘਣਾ ਕੇਲਿਆਂ ਦਾ ਜੰਗਲ ਹੈ, ਜਿਸ ਵਿੱਚ ਮਨ ਇੱਕ ਮਸਤ ਹਾਥੀ ਬਣਿਆ ਹੋਇਆ ਹੈ। ਗੁਰੂ ਦਾ ਗਿਆਨ ਰੂਪੀ ਅੰਕੁਸ਼ ਇੱਕ ਅਨਮੋਲ ਰਤਨ ਹੈ ਅਤੇ ਇਸ ਅੰਕੁਸ਼ ਰਾਹੀਂ ਮਨ ਨੂੰ ਕਾਬੂ ਕਰਨ ਵਾਲਾ ਕੋਈ ਵਿਰਲਾ ਹੀ ਸੰਤ ਹੁੰਦਾ ਹੈ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-यह मानव शरीर वासनाओं का घना कजली वन है, और इसमें मन एक उन्मत्त, मस्त हाथी के समान भटक रहा है। गुरुदेव का दिव्य ज्ञान रूपी अंकुश ही वह रत्न है जो इस मदमस्त मन को नियंत्रित कर सकता है, और इस अंकुश को चलाने वाला महावत कोई विरला संत ही होता है।',
       en: 'Satguru Kabir Saheb proclaims: This body is like a dense jungle of impulses, and the mind is like an untamed, intoxicated elephant roaming within it. The jewel of divine wisdom is the goad (ankush) to restrain it, and rare is the saintly driver who knows how to apply it.',
     },
@@ -14388,7 +14388,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪਰਮਾਤਮਾ ਦਾ ਨਾਮ ਇੱਕ ਬੇਸ਼ਕੀਮਤੀ ਰਤਨ ਹੈ, ਆਪਣੇ ਮੁੱਖ ਨੂੰ ਇਸ ਰਤਨ ਦੀ ਗੁੱਥੀ (ਥੈਲੀ) ਬਣਾ ਕੇ ਰੱਖੋ। ਇਸ ਗਿਆਨ ਦੀ ਥੈਲੀ ਨੂੰ ਕੇਵਲ ਉਸ ਪਾਰਖੂ (ਗਿਆਨੀ ਜਗਿਆਸੂ) ਸਾਹਮਣੇ ਹੀ ਖੋਲ੍ਹੋ ਜੋ ਇਸ ਦੀ ਕਦਰ ਕਰਦਾ ਹੋਵੇ; ਕੋਈ ਸੱਚਾ ਗਾਹਕ ਮਿਲੇਗਾ ਜੋ ਆਪਣਾ ਤਨ-ਮਨ ਵਾਰ ਕੇ ਇਸ ਨੂੰ ਮਹਿੰਗੇ ਮੁੱਲ ਖਰੀਦ ਲਵੇਗਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪਰਮਾਤਮਾ ਦਾ ਨਾਮ ਇੱਕ ਬੇਸ਼ਕੀਮਤੀ ਰਤਨ ਹੈ, ਆਪਣੇ ਮੁੱਖ ਨੂੰ ਇਸ ਰਤਨ ਦੀ ਗੁੱਥੀ (ਥੈਲੀ) ਬਣਾ ਕੇ ਰੱਖੋ। ਇਸ ਗਿਆਨ ਦੀ ਥੈਲੀ ਨੂੰ ਕੇਵਲ ਉਸ ਪਾਰਖੂ (ਗਿਆਨੀ ਜਗਿਆਸੂ) ਸਾਹਮਣੇ ਹੀ ਖੋਲ੍ਹੋ ਜੋ ਇਸ ਦੀ ਕਦਰ ਕਰਦਾ ਹੋਵੇ; ਕੋਈ ਸੱਚਾ ਗਾਹਕ ਮਿਲੇਗਾ ਜੋ ਆਪਣਾ ਤਨ-ਮਨ ਵਾਰ ਕੇ ਇਸ ਨੂੰ ਮਹਿੰਗੇ ਮੁੱਲ ਖਰੀਦ ਲਵੇਗਾ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-राम का नाम एक बहुमूल्य रत्न है, अपने मुख को इस रत्न को सहेजने वाली कोथली (थैली) बना लें। इस थैली को केवल किसी सच्चे पारखी (ज्ञानी) के समक्ष ही खोलें; कोई ऐसा खोजी ग्राहक अवश्य मिलेगा, जो अपना सर्वस्व अर्पण कर इसे अत्यधिक मूल्य पर सहर्ष ग्रहण कर लेगा।',
       en: 'Satguru Kabir Saheb proclaims: The Lord\'s Name is an invaluable jewel; make your mouth the secure pouch to keep it. Open this spiritual pouch only before a true evaluator of truth; eventually, a devoted buyer will arrive and purchase it at a premium price.',
     },
@@ -14453,7 +14453,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮਨੁੱਖ ਨੇ ਸਾਰੀ ਉਮਰ ਰਾਮ ਦੇ ਨਾਮ ਦੀ ਮਹਿਮਾ ਨੂੰ ਨਹੀਂ ਸਮਝਿਆ ਅਤੇ ਕੇਵਲ ਆਪਣੇ ਵੱਡੇ ਪਰਿਵਾਰ ਦੀ ਪਾਲਣਾ ਕਰਨ ਵਿੱਚ ਹੀ ਲੱਗਾ ਰਿਹਾ। ਉਹ ਸੰਸਾਰ ਦੇ ਧੰਦਿਆਂ ਵਿੱਚ ਹੀ ਖਪ ਕੇ ਮਰ ਗਿਆ, ਪਰ ਉਸਦੇ ਮੁੱਖ ਤੋਂ ਕਦੇ ਵੀ ਰਾਮ ਨਾਮ ਦੀ ਪੁਕਾਰ ਨਹੀਂ ਨਿਕਲੀ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਮਨੁੱਖ ਨੇ ਸਾਰੀ ਉਮਰ ਰਾਮ ਦੇ ਨਾਮ ਦੀ ਮਹਿਮਾ ਨੂੰ ਨਹੀਂ ਸਮਝਿਆ ਅਤੇ ਕੇਵਲ ਆਪਣੇ ਵੱਡੇ ਪਰਿਵਾਰ ਦੀ ਪਾਲਣਾ ਕਰਨ ਵਿੱਚ ਹੀ ਲੱਗਾ ਰਿਹਾ। ਉਹ ਸੰਸਾਰ ਦੇ ਧੰਦਿਆਂ ਵਿੱਚ ਹੀ ਖਪ ਕੇ ਮਰ ਗਿਆ, ਪਰ ਉਸਦੇ ਮੁੱਖ ਤੋਂ ਕਦੇ ਵੀ ਰਾਮ ਨਾਮ ਦੀ ਪੁਕਾਰ ਨਹੀਂ ਨਿਕਲੀ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-मनुष्य ने जीवन भर राम-नाम के सच्चे महत्व को नहीं जाना, केवल अपने बड़े परिवार (कुनबे) को पालने में ही व्यस्त रहा। वह संसार के प्रपंचों और धंधों में ही समाप्त हो गया, पर उसके कंठ से कभी प्रभु-स्मरण की पुकार नहीं गूंजी।',
       en: 'Satguru Kabir Saheb proclaims: The mortal never recognized the true value of the Lord\'s Name, and remained occupied only in feeding his large family. He died entangled in mundane chores, and his mouth never uttered the call of devotion.',
     },
@@ -14518,7 +14518,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਅੱਖਾਂ ਝਮਕਣ ਦੇ ਸਮੇਂ ਵਿੱਚ ਹੀ ਮਨੁੱਖ ਦਾ ਕੀਮਤੀ ਜੀਵਨ ਪਲ-ਪਲ ਕਰਕੇ ਬੀਤਦਾ ਜਾ ਰਿਹਾ ਹੈ। ਪਰ ਫਿਰ ਵੀ ਉਸਦਾ ਮਨ ਸੰਸਾਰ ਦੇ ਜੰਜਾਲਾਂ ਨੂੰ ਨਹੀਂ ਤਿਆਗਦਾ, ਅਤੇ ਅੰਤ ਨੂੰ ਮੌਤ ਦੇ ਜਮਦੂਤਾਂ ਨੇ ਆ ਕੇ ਉਸਦੇ ਦਰਵਾਜ਼ੇ ਤੇ ਕੂਚ ਦਾ ਨਗਾਰਾ ਵਜਾ ਦਿੱਤਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਅੱਖਾਂ ਝਮਕਣ ਦੇ ਸਮੇਂ ਵਿੱਚ ਹੀ ਮਨੁੱਖ ਦਾ ਕੀਮਤੀ ਜੀਵਨ ਪਲ-ਪਲ ਕਰਕੇ ਬੀਤਦਾ ਜਾ ਰਿਹਾ ਹੈ। ਪਰ ਫਿਰ ਵੀ ਉਸਦਾ ਮਨ ਸੰਸਾਰ ਦੇ ਜੰਜਾਲਾਂ ਨੂੰ ਨਹੀਂ ਤਿਆਗਦਾ, ਅਤੇ ਅੰਤ ਨੂੰ ਮੌਤ ਦੇ ਜਮਦੂਤਾਂ ਨੇ ਆ ਕੇ ਉਸਦੇ ਦਰਵਾਜ਼ੇ ਤੇ ਕੂਚ ਦਾ ਨਗਾਰਾ ਵਜਾ ਦਿੱਤਾ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-आँखों के पलक झपकने की अल्प अवधि की तरह मानव जीवन का अमूल्य समय पल-पल बीतता जा रहा है। पर विडंबना यह है कि मन फिर भी सांसारिक प्रपंचों को नहीं छोड़ता, और अंततः यमराज ने आकर मृत्यु का डंका (नगाड़ा) बजा ही दिया।',
       en: 'Satguru Kabir Saheb proclaims: In the mere blinking of an eye, the precious moments of life slip away, yet the mind refuses to abandon worldly entanglements. At last, the Messenger of Death arrives and beats his drum, signaling departure.',
     },
@@ -14583,7 +14583,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪਰਮਾਤਮਾ ਨਾਮ-ਸਰੂਪ ਇੱਕ ਵਿਸ਼ਾਲ ਰੁੱਖ ਹੈ ਅਤੇ ਸੰਸਾਰ ਤੋਂ ਉਦਾਸੀ (ਵੈਰਾਗ) ਉਸਦਾ ਮਿੱਠਾ ਫਲ ਹੈ। ਸਾਧੂ ਜਨ ਉਸ ਰੁੱਖ ਦੀ ਸ਼ੀਤਲ ਛਾਂ ਦੀ ਤਰ੍ਹਾਂ ਹਨ, ਜਿਨ੍ਹਾਂ ਨੇ ਸੰਸਾਰ ਦੇ ਵਿਅਰਥ ਝਗੜੇ ਅਤੇ ਵਾਦ-ਵਿਵਾਦ ਤਿਆਗ ਦਿੱਤੇ ਹਨ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪਰਮਾਤਮਾ ਨਾਮ-ਸਰੂਪ ਇੱਕ ਵਿਸ਼ਾਲ ਰੁੱਖ ਹੈ ਅਤੇ ਸੰਸਾਰ ਤੋਂ ਉਦਾਸੀ (ਵੈਰਾਗ) ਉਸਦਾ ਮਿੱਠਾ ਫਲ ਹੈ। ਸਾਧੂ ਜਨ ਉਸ ਰੁੱਖ ਦੀ ਸ਼ੀਤਲ ਛਾਂ ਦੀ ਤਰ੍ਹਾਂ ਹਨ, ਜਿਨ੍ਹਾਂ ਨੇ ਸੰਸਾਰ ਦੇ ਵਿਅਰਥ ਝਗੜੇ ਅਤੇ ਵਾਦ-ਵਿਵਾਦ ਤਿਆਗ ਦਿੱਤੇ ਹਨ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-परमात्मा एक विशाल कल्पवृक्ष के समान है और सांसारिक आसक्तियों से मुक्ति (वैराग्य) उसका दिव्य फल है। ऐसे शीतल वृक्ष की सुखद छाया संत पुरुष हैं, जिन्होंने संसार के व्यर्थ वाद-विवाद, वैर-विरोध और प्रपंचों को पूर्णतः त्याग दिया है।',
       en: 'Satguru Kabir Saheb proclaims: The Lord is like a grand, wish-fulfilling tree, and detached devotion (Vairagya) is its sweet fruit. Holy saints are like the cool shade of this tree, having completely abandoned useless disputes and conflicts.',
     },
@@ -14648,7 +14648,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੀਵਨ ਵਿੱਚ ਨਾਮ-ਸਿਮਰਨ ਰੂਪੀ ਅਜਿਹਾ ਬੀਜ ਬੀਜੋ, ਜੋ ਬਾਰਾਂ ਮਹੀਨੇ (ਹਰ ਸਮੇਂ) ਫਲਦਾ ਰਹੇ। ਇਸ ਭਗਤੀ ਦੇ ਰੁੱਖ ਦੀ ਛਾਂ ਅਤਿ ਸ਼ੀਤਲ ਹੋਵੇਗੀ, ਫਲ ਬੇਹੱਦ ਸੰਘਣਾ ਹੋਵੇਗਾ, ਅਤੇ ਜੀਵ-ਆਤਮਾ ਰੂਪੀ ਪੰਛੀ ਇਸ ਉੱਤੇ ਬੈਠ ਕੇ ਪਰਮ ਆਨੰਦਮਈ ਕਲੋਲ (ਕੇਲ) ਕਰਨਗੇ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੀਵਨ ਵਿੱਚ ਨਾਮ-ਸਿਮਰਨ ਰੂਪੀ ਅਜਿਹਾ ਬੀਜ ਬੀਜੋ, ਜੋ ਬਾਰਾਂ ਮਹੀਨੇ (ਹਰ ਸਮੇਂ) ਫਲਦਾ ਰਹੇ। ਇਸ ਭਗਤੀ ਦੇ ਰੁੱਖ ਦੀ ਛਾਂ ਅਤਿ ਸ਼ੀਤਲ ਹੋਵੇਗੀ, ਫਲ ਬੇਹੱਦ ਸੰਘਣਾ ਹੋਵੇਗਾ, ਅਤੇ ਜੀਵ-ਆਤਮਾ ਰੂਪੀ ਪੰਛੀ ਇਸ ਉੱਤੇ ਬੈਠ ਕੇ ਪਰਮ ਆਨੰਦਮਈ ਕਲੋਲ (ਕੇਲ) ਕਰਨਗੇ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-मानव जीवन में राम-सुमिरन का ऐसा दिव्य बीज बोएं, जो बारहों महीने (सदा) भक्ति रस से फलित होता रहे। जिसकी शरण रूपी छाया अत्यंत शीतल होगी, जिसका आध्यात्मिक फल सघन होगा और जीव-आत्मा रूपी पक्षी इस पर बैठकर सदा परमानंद की क्रीड़ा करेंगे।',
       en: 'Satguru Kabir Saheb proclaims: Sow such a seed of devotion which remains eternally fruitful all twelve months. It offers deep, comforting shade and dense, spiritual fruit, where the birds of souls play in absolute joy and bliss.',
     },
@@ -14713,7 +14713,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਦਾਤਾ ਰੂਪ ਇਕ ਬਿੱਛ ਹੈ, ਜਿਸ ਨੂੰ ਦਇਆ ਦੇ ਫਲ ਲੱਗਦੇ ਹਨ, ਐਸੇ ਦਇਆਵਾਨ ਉਪਕਾਰ ਕਰਨ ਵਾਲੇ ਪੁਰਸ਼ ਸਦਾ (ਜੀਵੰਤ) ਜੀਉਂਦੇ ਹਨ। ਪੰਛੀ, ਸਾਧੂ ਜਨ, ਹੋਰ ਹੋਰ ਦੇਸਾਂ ਨੂੰ ਚਲੇ ਜਾਂਦੇ ਹਨ ਅਤੇ ਉਸ ਬਿੱਛ ਨੂੰ ਅਸੀਸਾਂ ਦੇ ਜਾਂਦੇ ਹਨ ਕਿ ਹੇ ਸੁਖਦਾਈ ਬਿੱਛ! ਸਦਾ ਹੀ ਫਲਦਾ ਫੁਲਦਾ ਰਹੇ॥ ੨੩੦॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਦਾਤਾ ਰੂਪ ਇਕ ਬਿੱਛ ਹੈ, ਜਿਸ ਨੂੰ ਦਇਆ ਦੇ ਫਲ ਲੱਗਦੇ ਹਨ, ਐਸੇ ਦਇਆਵਾਨ ਉਪਕਾਰ ਕਰਨ ਵਾਲੇ ਪੁਰਸ਼ ਸਦਾ (ਜੀਵੰਤ) ਜੀਉਂਦੇ ਹਨ। ਪੰਛੀ, ਸਾਧੂ ਜਨ, ਹੋਰ ਹੋਰ ਦੇਸਾਂ ਨੂੰ ਚਲੇ ਜਾਂਦੇ ਹਨ ਅਤੇ ਉਸ ਬਿੱਛ ਨੂੰ ਅਸੀਸਾਂ ਦੇ ਜਾਂਦੇ ਹਨ ਕਿ ਹੇ ਸੁਖਦਾਈ ਬਿੱਛ! ਸਦਾ ਹੀ ਫਲਦਾ ਫੁਲਦਾ ਰਹੇ॥ ੨੩੦॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-दाता रूप एक वृक्ष है, जिसे दया के फल लगते हैं, ऐसे दयावान परोपकारी पुरुष सदा जीवित रहते हैं। पक्षी (साधु जन) अन्य देशों को चले जाते हैं और उस वृक्ष को अशीष देते हैं कि हे सुखदाई वृक्ष! तू सदा फलदार बना रहे॥ २३०॥',
       en: 'Satguru Kabir Saheb proclaims: The generous giver is like a wish-fulfilling tree that bears the sweet fruit of compassion; such altruistic souls live forever. The birds (holy seekers) migrate to various directions feeding on its fruits, blessing the tree to remain eternally fruitful.',
     },
@@ -14778,7 +14778,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਸਾਧ ਸੰਗਤ ਦੀ ਉਸ ਮਨੁੱਖ ਨੂੰ ਪ੍ਰਾਪਤੀ ਹੁੰਦੀ ਹੈ, ਜਿਸ ਦੇ (ਲਿਲਾਟ) ਮੱਥੇ ਤੇ ਲੇਖ ਲਿਖਿਆ ਹੋਵੇ ਚੰਗੇ ਭਾਗ ਹੋਣ। ਸਾਧ ਦੀ ਸੰਗਤ ਤੋਂ ਮੁਕਤੀ ਪਦ ਪਾਈਦਾ ਹੈ, ਫਿਰ (ਅਵਘਟ ਘਾਟ) ਔਖੀਆਂ ਘਾਟੀਆਂ ਸੰਸਾਰ ਦੇ ਝੰਜਟ ਉਸ ਨੂੰ (ਚੰਗੇ ਰਸਤੇ ਚਲਣ ਵਿਚ) ਰੋਕ ਨਹੀਂ ਪਾਉਂਦੇ॥ ੨੩੧॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਸਾਧ ਸੰਗਤ ਦੀ ਉਸ ਮਨੁੱਖ ਨੂੰ ਪ੍ਰਾਪਤੀ ਹੁੰਦੀ ਹੈ, ਜਿਸ ਦੇ (ਲਿਲਾਟ) ਮੱਥੇ ਤੇ ਲੇਖ ਲਿਖਿਆ ਹੋਵੇ ਚੰਗੇ ਭਾਗ ਹੋਣ। ਸਾਧ ਦੀ ਸੰਗਤ ਤੋਂ ਮੁਕਤੀ ਪਦ ਪਾਈਦਾ ਹੈ, ਫਿਰ (ਅਵਘਟ ਘਾਟ) ਔਖੀਆਂ ਘਾਟੀਆਂ ਸੰਸਾਰ ਦੇ ਝੰਜਟ ਉਸ ਨੂੰ (ਚੰਗੇ ਰਸਤੇ ਚਲਣ ਵਿਚ) ਰੋਕ ਨਹੀਂ ਪਾਉਂਦੇ॥ ੨੩੧॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-साधु संगत उसी मनुष्य को प्राप्त होती है, जिसके मस्तक पर उत्तम भाग्य का लेख लिखा हो। संतों की संगति से मुक्ति रूपी पदार्थ प्राप्त होता है और संसार की कठिन मार्ग रूपी बाधाएँ उसे रोक नहीं पाती हैं॥ २३१॥',
       en: 'Satguru Kabir Saheb proclaims: The association of holy saints is obtained only through fortunate destiny written on one\'s forehead. From the saints, the gift of liberation is attained, and no difficult obstacles of life can hinder one\'s spiritual journey.',
     },
@@ -14843,7 +14843,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਇਕ ਘੜੀ ਅੱਧੀ ਘੜੀ ਅਤੇ ਅੱਧੀ ਤੋਂ ਵੀ ਅੱਧੀ। ਜਿਤਨਾ ਸਮਾਂ ਵੀ ਪ੍ਰਭੂ ਦੇ ਭਗਤਾਂ ਨਾਲ ਗਿਆਨ ਚਰਚਾ ਤਥਾ ਸੰਗਤ ਕੀਤੀ ਜਾਵੇ, ਉਹੀ ਲਾਭ ਹੈ॥ ੨੩੨॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਇਕ ਘੜੀ ਅੱਧੀ ਘੜੀ ਅਤੇ ਅੱਧੀ ਤੋਂ ਵੀ ਅੱਧੀ। ਜਿਤਨਾ ਸਮਾਂ ਵੀ ਪ੍ਰਭੂ ਦੇ ਭਗਤਾਂ ਨਾਲ ਗਿਆਨ ਚਰਚਾ ਤਥਾ ਸੰਗਤ ਕੀਤੀ ਜਾਵੇ, ਉਹੀ ਲਾਭ ਹੈ॥ ੨੩੨॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-एक घड़ी, आधी घड़ी, या आधी से भी आधा समय। जितना समय भी ईश्वर के भक्तों के साथ सत्संग और आध्यात्मिक चर्चा में व्यतीत हो, वही सच्चा लाभ है॥ २३२॥',
       en: 'Satguru Kabir Saheb proclaims: Whether for a single hour, half an hour, or even half of that; any time spent in holy discourse and spiritual dialogue with the devotees of the Lord is a pure, eternal benefit.',
     },
@@ -14908,7 +14908,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਭੰਗ (ਸੁਖਾ) ਪੀਣਾ, ਮੱਛੀ ਮਾਸ ਖਾਣਾ (ਸੁਰਾ) ਸ਼ਰਾਬ ਪੀਣਾ, ਪਾਨ ਖਾਣਾ, ਜਿਹੜਾ ਜਿਹੜਾ ਪੁਰਸ਼ ਵੀ ਕਰਦਾ ਹੈ, ਉਸ ਦੇ ਤੀਰਥ ਇਸ਼ਨਾਨ, ਵਰਤ ਰੱਖਣ ਅਤੇ ਹੋਰ ਚੰਗੇ ਨਿਯਮ ਕੀਤੇ ਹੋਏ (ਤੇ) ਉਹ ਸਾਰੇ ਹੀ (ਰਸਾਤਲਿ) ਗਰਕ ਨਿਸਫਲ ਜਾਂਦੇ ਹਨ। ਇਨ੍ਹਾਂ ਬੁਰੀਆਂ ਚੀਜ਼ਾਂ ਦੇ ਵਰਤਨ ਵਾਲੇ ਦੇ ਕੀਤੇ ਹੋਏ ਕਰਮ, ਧਰਮ ਸਾਰੇ ਹੀ ਬੇਅਰਥ ਜਾਂਦੇ ਹਨ॥ ੨੩੩ ॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਭੰਗ (ਸੁਖਾ) ਪੀਣਾ, ਮੱਛੀ ਮਾਸ ਖਾਣਾ (ਸੁਰਾ) ਸ਼ਰਾਬ ਪੀਣਾ, ਪਾਨ ਖਾਣਾ, ਜਿਹੜਾ ਜਿਹੜਾ ਪੁਰਸ਼ ਵੀ ਕਰਦਾ ਹੈ, ਉਸ ਦੇ ਤੀਰਥ ਇਸ਼ਨਾਨ, ਵਰਤ ਰੱਖਣ ਅਤੇ ਹੋਰ ਚੰਗੇ ਨਿਯਮ ਕੀਤੇ ਹੋਏ (ਤੇ) ਉਹ ਸਾਰੇ ਹੀ (ਰਸਾਤਲਿ) ਗਰਕ ਨਿਸਫਲ ਜਾਂਦੇ ਹਨ। ਇਨ੍ਹਾਂ ਬੁਰੀਆਂ ਚੀਜ਼ਾਂ ਦੇ ਵਰਤਨ ਵਾਲੇ ਦੇ ਕੀਤੇ ਹੋਏ ਕਰਮ, ਧਰਮ ਸਾਰੇ ਹੀ ਬੇਅਰਥ ਜਾਂਦੇ ਹਨ॥ ੨੩੩ ॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-भांग का नशा करना, मछली (मांसाहार) खाना, शराब पीना और तंबाकू/पान आदि का सेवन जो भी प्राणी करते हैं, उनके द्वारा किए गए तीर्थ, व्रत और नियम आदि सब नष्ट हो जाते हैं और वे रसातल (गर्त) में चले जाते हैं॥ २३३॥',
       en: 'Satguru Kabir Saheb proclaims: Whosoever consumes intoxicants, eats meat, drinks liquor or indulges in harmful habits — all their ritual baths, fasts and disciplined practices are completely wasted and ruined in the abyss of spiritual failure.',
     },
@@ -14973,7 +14973,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਆਪਣੇ ਸੱਜਣ ਨੂੰ ਹਿਰਦੇ ਵਿਚ ਲੈ ਕੇ (ਸੰਸਾਰ ਵਲੋਂ) ਅੱਖਾਂ ਨੀਂਵੀਆਂ ਕਰ ਰਖੀਆਂ ਹਨ, ਫਿਰ ਉਸ ਪਿਆਰੇ ਸੱਜਣ (ਪ੍ਰਭੂ) ਨਾਲ ਮੈਂ ਸਾਰੇ (ਰਸ) ਅਨੰਦ ਮਾਣਦੀ ਹਾਂ ਅਤੇ ਹੋਰ ਕਿਸੇ ਨੂੰ ਇਸ ਦਾ ਭੇਤ ਨਹੀਂ ਦਸਦੀ॥ ੨੪॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਆਪਣੇ ਸੱਜਣ ਨੂੰ ਹਿਰਦੇ ਵਿਚ ਲੈ ਕੇ (ਸੰਸਾਰ ਵਲੋਂ) ਅੱਖਾਂ ਨੀਂਵੀਆਂ ਕਰ ਰਖੀਆਂ ਹਨ, ਫਿਰ ਉਸ ਪਿਆਰੇ ਸੱਜਣ (ਪ੍ਰਭੂ) ਨਾਲ ਮੈਂ ਸਾਰੇ (ਰਸ) ਅਨੰਦ ਮਾਣਦੀ ਹਾਂ ਅਤੇ ਹੋਰ ਕਿਸੇ ਨੂੰ ਇਸ ਦਾ ਭੇਤ ਨਹੀਂ ਦਸਦੀ॥ ੨੪॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-मैं अपने प्रिय सखा प्रभु को अपने हृदय में बसाकर संसारी प्रलोभनों से अपनी आँखों को नीचा रखती हूँ। मैं अपने प्रिय प्रभु के साथ सभी प्रकार के आत्मिक सुखों का आनंद लेती हूँ पर इसका भेद किसी अन्य को नहीं बताती॥ २४४॥',
       en: 'Satguru Kabir Saheb proclaims: Having enshrined my Beloved Friend within my heart, I keep my eyes lowered to the world. I enjoy all the sweet nectar of spiritual union with Him, keeping this divine secret entirely to myself.',
     },
@@ -15038,7 +15038,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਹੇ ਪਤੀ ਪ੍ਰਮਾਤਮਾ! ਅੱਠ ਪਹਿਰ ਤੇ ਚੌਹਠ ਘੜੀਆਂ ਮੇਰਾ ਮਨ ਤੈਨੂੰ ਹੀ ਵੇਖਦਾ (ਦਰਸ਼ਨ ਕਰਦਾ) ਰਹੇ, ਮੈਂ ਅੱਖਾਂ ਨੀਵੀਆਂ ਕਿਉਂ ਕਰਾਂ, ਜਦੋਂ ਮੈਂ ਸਭ ਸਰੀਰਾਂ ਵਿਚ ਤੈਨੂੰ ਪਤੀ ਪ੍ਰਮਾਤਮਾ ਨੂੰ ਹੀ ਵੇਖਦਾ ਹਾਂ॥ ੨੩੫॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਹੇ ਪਤੀ ਪ੍ਰਮਾਤਮਾ! ਅੱਠ ਪਹਿਰ ਤੇ ਚੌਹਠ ਘੜੀਆਂ ਮੇਰਾ ਮਨ ਤੈਨੂੰ ਹੀ ਵੇਖਦਾ (ਦਰਸ਼ਨ ਕਰਦਾ) ਰਹੇ, ਮੈਂ ਅੱਖਾਂ ਨੀਵੀਆਂ ਕਿਉਂ ਕਰਾਂ, ਜਦੋਂ ਮੈਂ ਸਭ ਸਰੀਰਾਂ ਵਿਚ ਤੈਨੂੰ ਪਤੀ ਪ੍ਰਮਾਤਮਾ ਨੂੰ ਹੀ ਵੇਖਦਾ ਹਾਂ॥ ੨੩੫॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं-हे प्रियतम परमात्मा! आठ पहर और चौंसठ घड़ियाँ (अर्थात संपूर्ण दिन-रात) मेरी जीवात्मा तुझे ही निहारती रहे। अब मैं अपनी आँखों को क्यों झुकाऊँ, क्योंकि मुझे तो प्रत्येक घट (शरीर) में मेरा प्रियतम प्रभु ही दिखाई दे रहा है॥ २३५॥',
       en: 'Satguru Kabir Saheb proclaims: O my beloved Lord, my soul gazes upon You all eight watches and sixty-four hours of the day. Why should I lower my eyes to anything else when I see my Beloved residing in every single heart?',
     },
@@ -15167,7 +15167,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਬ੍ਰਾਹਮਣ ਜਗਤ ਦੇ ਜੀਵਾਂ ਦਾ ਗੁਰੂ ਹੈ ਪਰ ਭਗਤਾਂ ਦਾ ਗੁਰੂ ਨਹੀਂ, ਕਿਉਂਕਿ ਇਹ ਆਪ ਚਾਰ ਵੇਦਾਂ ਦੇ ਕਰਮ ਕਾਂਡ ਦੀ ਉਲਝਣ ਵਿਚ ਖੱਪ ਖੱਪ ਕੇ ਮਰ ਜਾਂਦਾ ਹੈ। (ਇਸ ਨੇ ਹੋਰ ਲੋਕਾਂ ਦਾ ਭਲਾ ਕੀ ਕਰਨਾ ਹੈ)॥ ੨੩੭॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਬ੍ਰਾਹਮਣ ਜਗਤ ਦੇ ਜੀਵਾਂ ਦਾ ਗੁਰੂ ਹੈ ਪਰ ਭਗਤਾਂ ਦਾ ਗੁਰੂ ਨਹੀਂ, ਕਿਉਂਕਿ ਇਹ ਆਪ ਚਾਰ ਵੇਦਾਂ ਦੇ ਕਰਮ ਕਾਂਡ ਦੀ ਉਲਝਣ ਵਿਚ ਖੱਪ ਖੱਪ ਕੇ ਮਰ ਜਾਂਦਾ ਹੈ। (ਇਸ ਨੇ ਹੋਰ ਲੋਕਾਂ ਦਾ ਭਲਾ ਕੀ ਕਰਨਾ ਹੈ)॥ ੨੩੭॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- ब्राह्मण जगत के साधारण मनुष्यों का गुरु तो हो सकता है, परंतु वह प्रभु के अनन्य भक्तों का गुरु नहीं हो सकता। क्योंकि वह तो स्वयं चारों वेदों के कर्मकांडों की उलझनों में ही उलझकर खप मरता है (अर्थात वह वास्तविक ब्रह्म-ज्ञान से वंचित रह जाता है)॥ २३७॥',
       en: 'Satguru Kabir Saheb proclaims: The Brahmin may be a teacher to the worldly people, but he is not a teacher to the true devotees of God. He has wasted his life becoming entangled in the complex rituals of the four Vedas, failing to find the simple path of Divine Love.',
     },
@@ -15231,7 +15231,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪ੍ਰਮਾਤਮਾ ਦਾ ਨਾਮ ਰੂਪ ਖੰਡ ਹੈ ਜੋ ਰੇਤ ਵਿਚ ਖਿੰਡਰੀ ਹੋਈ ਹੈ ਅਤੇ ਇਹ ਹਾਥੀ ਪਾਸੋਂ ਚੁਣੀ ਨਹੀਂ ਜਾਂਦੀ। ਗੁਰੂ ਜੀ ਨੇ ਚੰਗੀ ਗੱਲ ਸਮਝਾ ਦਿਤੀ ਹੈ ਕਿ ਪੁਰਸ਼ ਇਸ ਖੰਡ ਨੂੰ ਕੀੜੀ ਬਣ ਕੇ ਖਾ ਸਕਦਾ ਹੈ॥ ੨੩੮॥ ਭਾਵ-ਇਹ ਹਾਥੀ ਹਉਮੈ ਦਾ ਪ੍ਰਤੀਕ ਹੈ ਅਤੇ ਕੀੜੀ ਨਿੰਮ੍ਰਤਾ ਦਾ ਸੂਚਕ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਪ੍ਰਮਾਤਮਾ ਦਾ ਨਾਮ ਰੂਪ ਖੰਡ ਹੈ ਜੋ ਰੇਤ ਵਿਚ ਖਿੰਡਰੀ ਹੋਈ ਹੈ ਅਤੇ ਇਹ ਹਾਥੀ ਪਾਸੋਂ ਚੁਣੀ ਨਹੀਂ ਜਾਂਦੀ। ਗੁਰੂ ਜੀ ਨੇ ਚੰਗੀ ਗੱਲ ਸਮਝਾ ਦਿਤੀ ਹੈ ਕਿ ਪੁਰਸ਼ ਇਸ ਖੰਡ ਨੂੰ ਕੀੜੀ ਬਣ ਕੇ ਖਾ ਸਕਦਾ ਹੈ॥ ੨੩੮॥ ਭਾਵ-ਇਹ ਹਾਥੀ ਹਉਮੈ ਦਾ ਪ੍ਰਤੀਕ ਹੈ ਅਤੇ ਕੀੜੀ ਨਿੰਮ੍ਰਤਾ ਦਾ ਸੂਚਕ ਹੈ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- परमात्मा का नाम चीनी (खांड) के समान है जो संसार रूपी रेत में बिखरी हुई है। इसे अहंकार रूपी हाथी अपनी सूंड़ से नहीं चुन सकता। सतगुरु कबीर साहेब फरमाते हैं कि मेरे गुरु ने मुझे बहुत अच्छी बात समझाई है कि मनुष्य केवल नम्रता रूपी चींटी बनकर ही इस नाम-अमृत को प्राप्त कर सकता है॥ २३८॥',
       en: 'Satguru Kabir Saheb proclaims: The Lord is like sugar scattered in the sand. The elephant of pride cannot pick it up. Satguru Kabir Saheb proclaims, my Guru has given me this beautiful understanding: become an ant of humility, and then you can gather and taste this Divine Sweetness.',
     },
@@ -15295,7 +15295,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੋ ਤੈਨੂੰ ਪਿਆਰੇ ਪ੍ਰਭੂ ਦੇ ਮਿਲਣ ਦੀ ਸ਼ਰਧਾ ਹੈ ਤਾਂ ਆਪਣਾ ਸਿਰ ਕੱਟ ਕੇ (ਗੋਇ) ਗੇਂਦ ਬਣਾ ਲੈ ਅਤੇ ਇਸ ਗੇਂਦ ਨਾਲ ਖੇਡਦਾ ਖੇਡਦਾ (ਹਾਲ ਕਰਿ) ਮਸਤੀ ਵਿਚ ਰੰਗਿਆ ਜਾਹ, ਫਿਰ ਜੋ ਕੁਝ ਹੋਵੇ ਸੋ ਹੋਵੇ (ਤੂੰ ਦੁਨੀਆਂ ਵਲੋਂ ਬੇਪ੍ਰਵਾਹ ਹੋ ਕੇ ਭਗਤੀ ਕਰ)॥ ੨੩੯॥ ਭਾਵ-ਸਿਰ ਕੱਟਣ ਦਾ ਮਤਲਬ ਹਉਮੈ ਦਾ ਤਿਆਗ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੋ ਤੈਨੂੰ ਪਿਆਰੇ ਪ੍ਰਭੂ ਦੇ ਮਿਲਣ ਦੀ ਸ਼ਰਧਾ ਹੈ ਤਾਂ ਆਪਣਾ ਸਿਰ ਕੱਟ ਕੇ (ਗੋਇ) ਗੇਂਦ ਬਣਾ ਲੈ ਅਤੇ ਇਸ ਗੇਂਦ ਨਾਲ ਖੇਡਦਾ ਖੇਡਦਾ (ਹਾਲ ਕਰਿ) ਮਸਤੀ ਵਿਚ ਰੰਗਿਆ ਜਾਹ, ਫਿਰ ਜੋ ਕੁਝ ਹੋਵੇ ਸੋ ਹੋਵੇ (ਤੂੰ ਦੁਨੀਆਂ ਵਲੋਂ ਬੇਪ੍ਰਵਾਹ ਹੋ ਕੇ ਭਗਤੀ ਕਰ)॥ ੨੩੯॥ ਭਾਵ-ਸਿਰ ਕੱਟਣ ਦਾ ਮਤਲਬ ਹਉਮੈ ਦਾ ਤਿਆਗ ਹੈ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- यदि तुझे उस प्रियतम परमात्मा के प्रेम की प्यास है, तो अपने अहंकार रूपी सिर को काटकर गेंद बना ले। फिर इस प्रेम के खेल को खेलते-खेलते मग्न हो जा (हाल कर), फिर जो कुछ भी परिणाम हो, उसकी चिंता मत कर॥ २३९॥',
       en: 'Satguru Kabir Saheb proclaims: If you long for the path of Divine Love, then sever your head (ego) and turn it into a ball. Play this game of love with total abandon; whatever happens next, let it be.',
     },
@@ -15367,7 +15367,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੇ ਤੈਨੂੰ ਆਪਣੇ ਪਿਆਰੇ ਨੂੰ ਮਿਲਣ ਦੀ ਸ਼ਰਧਾ ਹੈ ਤਾਂ (ਪਾਕੇ) ਪੱਕੇ ਗੁਰੂ ਨਾਲ ਖੇਡ, ਕਿਉਂਕਿ ਕੱਚੇ ਗੁਰੂ ਤੋਂ ਨਾ ਲੋਕ ਦਾ ਸੁਖ ਅਤੇ ਨਾ ਪ੍ਰਲੋਕ ਦਾ ਸੁਖ ਪ੍ਰਾਪਤ ਹੁੰਦਾ ਹੈ, ਜਿਸ ਤਰ੍ਹਾਂ ਕੱਚੀ ਸਰੋਂ ਨੂੰ ਪੀੜਨ ਕਰਕੇ ਉਸ ਤੋਂ ਨਾ ਤੇਲ ਪ੍ਰਾਪਤ ਹੁੰਦਾ ਹੈ ਨਾ ਹੀ ਖਲ ਪ੍ਰਾਪਤ ਹੁੰਦੀ ਹੈ॥ ੨੪੦॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੇ ਤੈਨੂੰ ਆਪਣੇ ਪਿਆਰੇ ਨੂੰ ਮਿਲਣ ਦੀ ਸ਼ਰਧਾ ਹੈ ਤਾਂ (ਪਾਕੇ) ਪੱਕੇ ਗੁਰੂ ਨਾਲ ਖੇਡ, ਕਿਉਂਕਿ ਕੱਚੇ ਗੁਰੂ ਤੋਂ ਨਾ ਲੋਕ ਦਾ ਸੁਖ ਅਤੇ ਨਾ ਪ੍ਰਲੋਕ ਦਾ ਸੁਖ ਪ੍ਰਾਪਤ ਹੁੰਦਾ ਹੈ, ਜਿਸ ਤਰ੍ਹਾਂ ਕੱਚੀ ਸਰੋਂ ਨੂੰ ਪੀੜਨ ਕਰਕੇ ਉਸ ਤੋਂ ਨਾ ਤੇਲ ਪ੍ਰਾਪਤ ਹੁੰਦਾ ਹੈ ਨਾ ਹੀ ਖਲ ਪ੍ਰਾਪਤ ਹੁੰਦੀ ਹੈ॥ ੨੪੦॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- यदि तुझे अपने प्रियतम प्रभु से मिलने की श्रद्धा और चाह है तो पक्के (पूर्ण) गुरु के साथ प्रेम का खेल खेल। क्योंकि कच्चे गुरु से न लोक का सुख मिलता है और न परलोक का, जिस प्रकार कच्ची सरसों को पेरने से न तेल निकलता है और न ही खली बनती है॥ २४०॥',
       en: 'Satguru Kabir Saheb proclaims: If you long for the love of the Divine Beloved, then play with a perfected Guru. Seeking a false or immature teacher yields neither the bliss of this world nor the next — just as crushing unripe mustard seeds yields neither oil nor oil-cake.',
     },
@@ -15377,7 +15377,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Taking refuge in an enlightened and authentic True Master is the foundation of spiritual realization.',
     },
     acharana: {
-      pb: 'ਪੂਰਨ ਸਤਿਗੁਰੂ ਦੇ ਉਪਦੇਸ਼ਾਂ ਤੇ ਚੱਲੋ ਅਤੇ ਕੱਚੇ ਪਖੰਡਾਂ ਤੋਂ ਬਚੋ।',
+      pb: 'ਪੂਰਨ ਸਤਗੁਰੂ ਦੇ ਉਪਦੇਸ਼ਾਂ ਤੇ ਚੱਲੋ ਅਤੇ ਕੱਚੇ ਪਖੰਡਾਂ ਤੋਂ ਬਚੋ।',
       hi: 'पूर्ण सतगुरु के उपदेशों पर चलें और पाखंड से दूर रहें।',
       en: 'Follow the teachings of the True Master and beware of superficial illusions.',
     },
@@ -15431,7 +15431,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਇਸ ਸਲੋਕ ਵਿਚ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਭਗਤ ਨਾਮਦੇਵ ਜੀ ਦਾ ਵੀਚਾਰ ਪ੍ਰਗਟ ਕੀਤਾ ਹੈ- ਨਾਮਦੇਵ ਜੀ ਕਹਿੰਦੇ ਹਨ-ਜੋ ਲੋਕ (ਅੰਧ ਗਤਿ) ਅੰਨ੍ਹਿਆਂ ਵਾਂਗੂੰ ਡੋਲਦੇ ਭਟਕਦੇ ਫਿਰਦੇ ਹਨ ਅਤੇ ਸੰਤਾਂ ਨੂੰ ਨਹੀਂ ਪਛਾਣਦੇ ਸੰਤਾਂ ਦੀ ਸ਼ਰਨ ਗ੍ਰਹਿਣ ਨਹੀਂ ਕਰਦੇ। ਉਹ (ਭਗਤਹੁ) ਭਗਤਾਂ ਦੀ ਸੰਗਤ ਤੋਂ ਬਿਨਾਂ ਭਗਵਾਨ ਨੂੰ ਕਿਸ ਤਰ੍ਹਾਂ ਪਾ ਸਕਦੇ ਹਨ ? ਅਰਥਾਤ ਪ੍ਰਮਾਤਮਾ ਦੀ ਪ੍ਰਾਪਤੀ ਵਾਸਤੇ ਉਸ ਦੇ ਸੰਤਾਂ ਭਗਤਾਂ ਦੀ ਸੰਗਤ ਕਰਨੀ ਬਹੁਤ ਜ਼ਰੂਰੀ ਹੈ॥੨੪੧॥',
+      pb: 'ਇਸ ਸਲੋਕ ਵਿਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਭਗਤ ਨਾਮਦੇਵ ਜੀ ਦਾ ਵੀਚਾਰ ਪ੍ਰਗਟ ਕੀਤਾ ਹੈ- ਨਾਮਦੇਵ ਜੀ ਕਹਿੰਦੇ ਹਨ-ਜੋ ਲੋਕ (ਅੰਧ ਗਤਿ) ਅੰਨ੍ਹਿਆਂ ਵਾਂਗੂੰ ਡੋਲਦੇ ਭਟਕਦੇ ਫਿਰਦੇ ਹਨ ਅਤੇ ਸੰਤਾਂ ਨੂੰ ਨਹੀਂ ਪਛਾਣਦੇ ਸੰਤਾਂ ਦੀ ਸ਼ਰਨ ਗ੍ਰਹਿਣ ਨਹੀਂ ਕਰਦੇ। ਉਹ (ਭਗਤਹੁ) ਭਗਤਾਂ ਦੀ ਸੰਗਤ ਤੋਂ ਬਿਨਾਂ ਭਗਵਾਨ ਨੂੰ ਕਿਸ ਤਰ੍ਹਾਂ ਪਾ ਸਕਦੇ ਹਨ ? ਅਰਥਾਤ ਪ੍ਰਮਾਤਮਾ ਦੀ ਪ੍ਰਾਪਤੀ ਵਾਸਤੇ ਉਸ ਦੇ ਸੰਤਾਂ ਭਗਤਾਂ ਦੀ ਸੰਗਤ ਕਰਨੀ ਬਹੁਤ ਜ਼ਰੂਰੀ ਹੈ॥੨੪੧॥',
       hi: 'इस श्लोक में सतगुरु कबीर साहेब ने भगत नामदेव जी के विचार को प्रकट किया है- नामदेव जी कहते हैं- जो लोग अंधों की भाँति भटकते फिरते हैं और सच्चे संतों को नहीं पहचानते, वे भक्तों की संगति के बिना भगवान को कैसे पा सकते हैं? अर्थात परमात्मा की प्राप्ति के लिए संतों-भक्तों का सान्निध्य अनिवार्य है॥ २४१॥',
       en: 'In this Salok, Bhagat Namdev Ji\'s insight is recorded alongside Satguru Kabir Saheb: Those who wander blindly without recognizing the saints can never find the Lord. How can God ever be attained without the association of His beloved devotees?',
     },
@@ -15495,7 +15495,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਭਗਤ ਰਵਿਦਾਸ ਜੀ ਨੇ ਸੱਚ ਕਿਹਾ ਕਿ ਪ੍ਰਮਾਤਮਾ ਦੇ ਨਾਮ ਰੂਪ ਹੀਰੇ ਨੂੰ ਛੱਡ ਕੇ ਜੋ ਲੋਕ ਦੂਸਰੇ ਦੀ ਆਸ ਰੱਖ ਕੇ ਆਤਮਿਕ ਸੁਖ ਚਾਹੁੰਦੇ ਹਨ, ਉਹ ਅਵੱਸ਼ ਹੀ ਨਰਕਾਂ ਨੂੰ ਜਾਣਗੇ॥ ੨੪੨॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਭਗਤ ਰਵਿਦਾਸ ਜੀ ਨੇ ਸੱਚ ਕਿਹਾ ਕਿ ਪ੍ਰਮਾਤਮਾ ਦੇ ਨਾਮ ਰੂਪ ਹੀਰੇ ਨੂੰ ਛੱਡ ਕੇ ਜੋ ਲੋਕ ਦੂਸਰੇ ਦੀ ਆਸ ਰੱਖ ਕੇ ਆਤਮਿਕ ਸੁਖ ਚਾਹੁੰਦੇ ਹਨ, ਉਹ ਅਵੱਸ਼ ਹੀ ਨਰਕਾਂ ਨੂੰ ਜਾਣਗੇ॥ ੨੪੨॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- भगत रविदास जी ने सत्य कहा है कि परमात्मा के नाम रूपी अमूल्य हीरे को त्यागकर जो लोग अन्य सांसारिक प्रपंचों की आशा रखते हैं, वे नरक में ही पड़ते हैं॥ २४२॥',
       en: 'Bhagat Ravidas Ji speaks the absolute truth: Those who forsake the precious diamond of the Lord\'s Name and place their hopes in other worldly things shall surely fall into hell.',
     },
@@ -15567,7 +15567,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       },
     ],
     bhavarth: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੇ ਤੂੰ (ਗ੍ਰਿਹ) ਘਰ ਗ੍ਰਹਿਸਤ ਕਰਨਾ ਹੈ ਤਾਂ ਧਰਮ ਕਰ, ਪਰ ਜੇ ਧਰਮ ਨਹੀਂ ਕਰ ਸਕਦਾ ਤਾਂ (ਬੈਰਾਗੁ) ਤਿਆਗ ਧਾਰਨ ਕਰ ਲੈ (ਭਾਵ ਤਿਆਗੀ ਹੋ ਜਾਹ) ਪਰ ਜੇਕਰ ਕੋਈ ਤਿਆਗੀ ਹੋ ਕੇ ਫਿਰ ਗ੍ਰਹਿਸਤ ਦੇ ਧੰਧੇ ਹੀ ਕਰਦਾ ਹੈ ਤਾਂ ਉਸ ਦੇ ਬੜੇ ਖੋਟੇ ਭਾਗ ਹਨ॥ ੨੪੩॥ ਸਮਾਪਤ॥',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ-ਜੇ ਤੂੰ (ਗ੍ਰਿਹ) ਘਰ ਗ੍ਰਹਿਸਤ ਕਰਨਾ ਹੈ ਤਾਂ ਧਰਮ ਕਰ, ਪਰ ਜੇ ਧਰਮ ਨਹੀਂ ਕਰ ਸਕਦਾ ਤਾਂ (ਬੈਰਾਗੁ) ਤਿਆਗ ਧਾਰਨ ਕਰ ਲੈ (ਭਾਵ ਤਿਆਗੀ ਹੋ ਜਾਹ) ਪਰ ਜੇਕਰ ਕੋਈ ਤਿਆਗੀ ਹੋ ਕੇ ਫਿਰ ਗ੍ਰਹਿਸਤ ਦੇ ਧੰਧੇ ਹੀ ਕਰਦਾ ਹੈ ਤਾਂ ਉਸ ਦੇ ਬੜੇ ਖੋਟੇ ਭਾਗ ਹਨ॥ ੨੪੩॥ ਸਮਾਪਤ॥',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं- यदि गृहस्थ जीवन जीना है तो धर्म और मर्यादा के साथ जीओ, नहीं तो पूर्ण वैराग्य धारण करो। परंतु यदि कोई वैरागी बनकर भी संसार के मोह-बंधनों में बंधता है, तो उससे बड़ा अभागा और कोई नहीं है॥ २४३॥ समाप्त॥',
       en: 'Satguru Kabir Saheb concludes: If you choose the household life, then practice righteousness and virtue; otherwise, adopt true renunciation. But if a renouncer entangles himself again in worldly attachments, great indeed is his misfortune. (Concluded).',
     },
@@ -15582,7 +15582,7 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Avoid hypocrisy; live virtuously in the world or practice pure detached renunciation.',
     },
     samarpan: {
-      pb: 'ਆਪਣੇ ਸਮੁੱਚੇ ਜੀਵਨ ਦੇ ਧਰਮ ਨੂੰ ਸਤਿਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿਚ ਅਰਪਣ ਕਰੋ।',
+      pb: 'ਆਪਣੇ ਸਮੁੱਚੇ ਜੀਵਨ ਦੇ ਧਰਮ ਨੂੰ ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿਚ ਅਰਪਣ ਕਰੋ।',
       hi: 'अपने संपूर्ण जीवन के आचरण को सतगुरु के चरणों में समर्पित करें।',
       en: 'Surrender your entire conduct and moral duty at the feet of the Satguru.',
     },

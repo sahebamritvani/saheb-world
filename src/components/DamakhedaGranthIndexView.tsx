@@ -87,7 +87,7 @@ export const DamakhedaGranthIndexView: React.FC<DamakhedaGranthIndexViewProps> =
           <p className="text-xs sm:text-sm font-serif opacity-90 max-w-xl">
             {isMorningTime
               ? (language === 'pb' ? 'ਪ੍ਰਭਾਤ ਪਾਠ ਨਾਲ ਆਪਣੇ ਦਿਨ ਦਾ ਪਾਵਨ ਆਰੰਭ ਕਰੋ।' : language === 'en' ? 'Begin your sacred day with the Prabhat (Morning) Nitnem Recitation.' : 'प्रभात पाठ (मंगलाचरण, आरती, विनती और साखी) से अपने दिन का पावन आरंभ करें।')
-              : (language === 'pb' ? 'ਮੂਲ ਸੰਧਿਆ ਪਾਠ ਨਾਲ ਸੰਧਿਆ ਵੇਲੇ ਸਤਿਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਧਿਆਨ ਲਗਾਓ।' : language === 'en' ? 'Meditate at the lotus feet of Satguru during evening twilight with Mool Sandhya Path.' : 'मूल संध्या पाठ के माध्यम से संध्या बेला में सतगुरु के चरणों में ध्यान लगाएं।')}
+              : (language === 'pb' ? 'ਮੂਲ ਸੰਧਿਆ ਪਾਠ ਨਾਲ ਸੰਧਿਆ ਵੇਲੇ ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਧਿਆਨ ਲਗਾਓ।' : language === 'en' ? 'Meditate at the lotus feet of Satguru during evening twilight with Mool Sandhya Path.' : 'मूल संध्या पाठ के माध्यम से संध्या बेला में सतगुरु के चरणों में ध्यान लगाएं।')}
           </p>
 
           <div className="pt-2 flex items-center gap-3 flex-wrap">

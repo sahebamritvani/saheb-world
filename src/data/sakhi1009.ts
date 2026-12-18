@@ -52,7 +52,7 @@ export const sakhi1009: Sakhi = {
   },
   samarpanPrayer: {
     hi: "हे पूर्ण परब्रह्म सतगुरु कबीर साहेब! मेरे हृदय के पुराने विकार रूपी सूखे पत्तों को हर लें और आत्म-ज्ञान की नई कोपलें खिलाएं।",
-    pb: "ਹੇ ਪੂਰਨ ਪਰਬ੍ਰਹਮ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਮੇਰੇ ਹਿਰਦੇ ਦੇ ਪੁਰਾਣੇ ਵਿਕਾਰ ਰੂਪੀ ਸੁੱਕੇ ਪੱਤੇ ਦੂਰ ਕਰੋ ਅਤੇ ਆਤਮ-ਗਿਆਨ ਦੀ ਨਵੀਂ ਕੰਪਲ ਖਿੜਾਓ।",
+    pb: "ਹੇ ਪੂਰਨ ਪਰਬ੍ਰਹਮ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਮੇਰੇ ਹਿਰਦੇ ਦੇ ਪੁਰਾਣੇ ਵਿਕਾਰ ਰੂਪੀ ਸੁੱਕੇ ਪੱਤੇ ਦੂਰ ਕਰੋ ਅਤੇ ਆਤਮ-ਗਿਆਨ ਦੀ ਨਵੀਂ ਕੰਪਲ ਖਿੜਾਓ।",
     en: "O Supreme Satguru Kabir Saheb! Shed the dry withered leaves of ego from my heart and bloom fresh sprouts of self-realization."
   },
   quiz: [

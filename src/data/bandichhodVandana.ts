@@ -1,5 +1,10 @@
-import { devanagariToGurmukhi } from '../../services/transliteration';
-import { devanagariToRoman, sanitizeEnglishSacredText, sanitizePunjabiSacredText, stripSmartPasteTags } from '../../utils/textSanitizer';
+import { devanagariToGurmukhi } from '../services/transliteration';
+import {
+  devanagariToRoman,
+  sanitizeEnglishSacredText,
+  sanitizePunjabiSacredText,
+  stripSmartPasteTags,
+} from '../utils/textSanitizer';
 
 export const BANDICHHOD_VANDANA_ID = '1_vani_0_1';
 
@@ -119,7 +124,7 @@ export const BANDICHHOD_VANDANA_STANZAS: VandanaStanza[] = [
     },
     bhavarth: {
       hi: 'हमें सत्यनाम के अखंड सुमिरन की युक्ति देकर हमारे अंतःकरण (घट) में आध्यात्मिक आनंद का अमृत रस बरसाइए। आपकी कृपा हम पर प्रतिदिन बनी रहे और हमारे हृदय में अटल धैर्य व स्थिरता का वास हो।',
-      pb: 'ਸਾਨੂੰ ਸਤਯਨਾਮ ਦੇ ਸਿਮਰਨ ਦੀ ਦਾਤ ਦੇ ਕੇ ਸਾਡੇ ਹਿਰਦੇ ਵਿੱਚ ਅੰਮ੍ਰਿਤ ਰਸ ਵਰਸਾਓ। ਤੁਹਾਡੀ ਦਇਆ ਸਾਡੇ \'ਤੇ ਨਿੱਤ ਬਣੀ ਰਹੇ ਅਤੇ ਸਾਡੇ ਹਿਰਦੇ ਵਿੱਚ ਧੀਰਜ ਟਿਕਿਆ ਰਹੇ।',
+      pb: "ਸਾਨੂੰ ਸਤਯਨਾਮ ਦੇ ਸਿਮਰਨ ਦੀ ਦਾਤ ਦੇ ਕੇ ਸਾਡੇ ਹਿਰਦੇ ਵਿੱਚ ਅੰਮ੍ਰਿਤ ਰਸ ਵਰਸਾਓ। ਤੁਹਾਡੀ ਦਇਆ ਸਾਡੇ 'ਤੇ ਨਿੱਤ ਬਣੀ ਰਹੇ ਅਤੇ ਸਾਡੇ ਹਿਰਦੇ ਵਿੱਚ ਧੀਰਜ ਟਿਕਿਆ ਰਹੇ।",
       en: 'Granting us the remembrance of Satyanaam, pour quiet nectar into our hearts. Let your grace stay steady every day, anchoring patience and stillness within us.',
     },
   },
@@ -166,7 +171,7 @@ export const BANDICHHOD_VANDANA_STANZAS: VandanaStanza[] = [
     bhavarth: {
       hi: '(स्थायी टेक — समापन संकल्प): हम पुनः अपना शीश और अहंकार सतगुरु के चरणों में समर्पित करते हुए यही विनती करते हैं कि हे बंदीछोड़ सतगुरु, आपकी कृपा से हमारी यह वंदना और जीवन-यात्रा भवसागर से पार हो।',
       pb: '(ਸਥਾਈ ਟੇਕ — ਸਮਾਪਨ ਸੰਕਲਪ): ਅਸੀਂ ਮੁੜ ਆਪਣਾ ਸੀਸ ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਸਮਰਪਿਤ ਕਰਦੇ ਹੋਏ ਇਹੀ ਬੇਨਤੀ ਕਰਦੇ ਹਾਂ ਕਿ ਹੇ ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ, ਤੁਹਾਡੀ ਕਿਰਪਾ ਨਾਲ ਸਾਡੀ ਇਹ ਵੰਦਨਾ ਅਤੇ ਜੀਵਨ-ਯਾਤਰਾ ਭਵਸਾਗਰ ਤੋਂ ਪਾਰ ਹੋਵੇ।',
-      en: '(Refrain — Closing Surrender): Bowing our heads once more at the Satguru\'s feet, we close with this prayer: O Bandichhod Satguru, by your grace may our devotion and life\'s journey cross this ocean of existence.',
+      en: "(Refrain — Closing Surrender): Bowing our heads once more at the Satguru's feet, we close with this prayer: O Bandichhod Satguru, by your grace may our devotion and life's journey cross this ocean of existence.",
     },
   },
 ];
@@ -269,13 +274,13 @@ export function getBandichhodVandanaPreviewStanzas(
     const arr: Record<string, unknown>[] = Array.isArray(parsed)
       ? parsed
       : parsed && typeof parsed === 'object'
-      ? (Array.isArray((parsed as Record<string, unknown>).chapters)
-          ? ((parsed as Record<string, unknown>).chapters as Record<string, unknown>[])
-          : Array.isArray((parsed as Record<string, unknown>).sections)
-          ? ((parsed as Record<string, unknown>).sections as Record<string, unknown>[])
-          : Array.isArray((parsed as Record<string, unknown>).items)
-          ? ((parsed as Record<string, unknown>).items as Record<string, unknown>[])
-          : [parsed as Record<string, unknown>])
+      ? Array.isArray((parsed as Record<string, unknown>).chapters)
+        ? ((parsed as Record<string, unknown>).chapters as Record<string, unknown>[])
+        : Array.isArray((parsed as Record<string, unknown>).sections)
+        ? ((parsed as Record<string, unknown>).sections as Record<string, unknown>[])
+        : Array.isArray((parsed as Record<string, unknown>).items)
+        ? ((parsed as Record<string, unknown>).items as Record<string, unknown>[])
+        : [parsed as Record<string, unknown>]
       : [];
 
     const found = arr.find((item) => {
@@ -335,14 +340,16 @@ export function getBandichhodVandanaPreviewStanzas(
 
       if (hiLines.length === 0) hiLines = fb.lines.hi;
       if (pbLines.length === 0) {
-        pbLines = fb.lines.hi.join('\n') === hiLines.join('\n')
-          ? fb.lines.pb
-          : hiLines.map((l) => devanagariToGurmukhi(l));
+        pbLines =
+          fb.lines.hi.join('\n') === hiLines.join('\n')
+            ? fb.lines.pb
+            : hiLines.map((l) => devanagariToGurmukhi(l));
       }
       if (enLines.length === 0) {
-        enLines = fb.lines.hi.join('\n') === hiLines.join('\n')
-          ? fb.lines.en
-          : hiLines.map((l) => (/[\u0900-\u097F]/.test(l) ? devanagariToRoman(l) : l));
+        enLines =
+          fb.lines.hi.join('\n') === hiLines.join('\n')
+            ? fb.lines.en
+            : hiLines.map((l) => (/[\u0900-\u097F]/.test(l) ? devanagariToRoman(l) : l));
       }
 
       const bhRaw = vo.bhavarth;

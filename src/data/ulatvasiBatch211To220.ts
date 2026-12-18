@@ -165,7 +165,7 @@ export const ULATVASI_BATCH_211_TO_220: UlatvasiQuestion[] = [
     title: { hi: '214. बछड़े ने उलटकर सांड को जनमा', pb: '214. ਵੱਛੇ ਨੇ ਪਿਓ ਨੂੰ ਜਨਮ ਦਿੱਤਾ', en: '214. Calf Gave Birth to the Bull' },
     verse: {
       hi: '"बछरू उलटि के पिता को जनमा, गइया खड़ी हैरान। कहै कबीर सुनो भाई संतो, यह अद्भुत सतगुरु ग्यान॥"',
-      pb: '"ਬਛਰੂ ਉਲਟਿ ਕੇ ਪਿਤਾ ਕੋ ਜਨਮਾ, ਗਇਆ ਖੜੀ ਹੈਰਾਨ। ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਅਦਭੁਤ ਸਤਿਗੁਰੂ ਗਿਆਨ॥"',
+      pb: '"ਬਛਰੂ ਉਲਟਿ ਕੇ ਪਿਤਾ ਕੋ ਜਨਮਾ, ਗਇਆ ਖੜੀ ਹੈਰਾਨ। ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਅਦਭੁਤ ਸਤਗੁਰੂ ਗਿਆਨ॥"',
       en: '"Calf in reverse gave birth to its father bull, cow stands astonished. Says Kabir listen saints, this is wondrous Guru wisdom."'
     },
     literalParadox: {

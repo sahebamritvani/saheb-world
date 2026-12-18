@@ -521,7 +521,7 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
       : (activeCatObj?.title || selectedCategory);
 
     let text = `${exactTop}\n`;
-    text += `${language === 'hi' ? 'सतगुरु कबीर साहेब अखंड पाठ' : language === 'pb' ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਖੰਡ ਪਾਠ' : 'Satguru Kabir Saheb Akhand Path'} - ${catName}\n`;
+    text += `${language === 'hi' ? 'सतगुरु कबीर साहेब अखंड पाठ' : language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਖੰਡ ਪਾਠ' : 'Satguru Kabir Saheb Akhand Path'} - ${catName}\n`;
     text += `========================================================\n\n`;
 
     sList.forEach((s) => {
@@ -540,7 +540,7 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
 
     text += `========================================================\n`;
     text += `${exactBottom}\n`;
-    text += `${language === 'hi' ? 'साहेब वर्ल्ड - सतगुरु कबीर साहेब स्वाध्याय ऐप' : language === 'pb' ? 'ਸਾਹੇਬ ਵਰਲਡ - ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸਵਾਧਿਆਇ ਐਪ' : 'Saheb World - Satguru Kabir Saheb Swadhyay'}\n`;
+    text += `${language === 'hi' ? 'साहेब वर्ल्ड - सतगुरु कबीर साहेब स्वाध्याय ऐप' : language === 'pb' ? 'ਸਾਹੇਬ ਵਰਲਡ - ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸਵਾਧਿਆਇ ਐਪ' : 'Saheb World - Satguru Kabir Saheb Swadhyay'}\n`;
 
     return text;
   };
@@ -1345,7 +1345,7 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
                   <p style={{ color: rc.text }} className="mb-2">{ensureSatguruKabirSaheb(sakhi.bhavarth[language])}</p>
                   <div className="mt-1.5 pt-1.5 border-t border-dashed flex items-center justify-between text-[11px] font-serif opacity-85" style={{ borderColor: rc.border }}>
                     <span style={{ color: rc.accent }} className="font-bold">
-                      {language === 'pb' ? '🌹 ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ' : language === 'en' ? '🌹 Satguru Kabir Saheb' : '🌹 सतगुरु कबीर साहेब'}
+                      {language === 'pb' ? '🌹 ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ' : language === 'en' ? '🌹 Satguru Kabir Saheb' : '🌹 सतगुरु कबीर साहेब'}
                     </span>
                     <span className="text-[10px] font-mono italic">Satyanaam Vani</span>
                   </div>

@@ -167,7 +167,7 @@ export const ENRICHED_16_BHUSHAN: BhushanExtended[] = AATMA_16_BHUSHAN.map((b, i
     },
     nishkaam: {
       hi: 'शीलवान साधक कर्मों के फल की लालसा त्यागकर पूर्णतः निष्काम भाव से सतगुरु सेवा में रत रहता है।',
-      pb: 'ਸ਼ੀਲਵਾਨ ਸਾਧਕ ਫਲਾਂ ਦੀ ਲਾਲਸਾ ਤਿਆਗ ਕੇ ਪੂਰੀ ਤਰ੍ਹਾਂ ਨਿਸ਼ਕਾਮ ਹੋ ਕੇ ਸਤਿਗੁਰੂ ਸੇਵਾ ਵਿੱਚ ਲੱਗਦਾ ਹੈ।',
+      pb: 'ਸ਼ੀਲਵਾਨ ਸਾਧਕ ਫਲਾਂ ਦੀ ਲਾਲਸਾ ਤਿਆਗ ਕੇ ਪੂਰੀ ਤਰ੍ਹਾਂ ਨਿਸ਼ਕਾਮ ਹੋ ਕੇ ਸਤਗੁਰੂ ਸੇਵਾ ਵਿੱਚ ਲੱਗਦਾ ਹੈ।',
       en: 'A noble soul acts without selfish desires, offering every deed as selfless dedication.'
     },
     tyag: {
@@ -197,7 +197,7 @@ export const ENRICHED_16_BHUSHAN: BhushanExtended[] = AATMA_16_BHUSHAN.map((b, i
     },
     gyaan: {
       hi: 'मैत्री भाव से संकीर्णता मिटती है और सतगुरु का सत्य ज्ञान व सारशब्द का भेद हृदय में उतरता है।',
-      pb: 'ਮੈਤਰੀ ਭਾਵ ਨਾਲ ਤੰਗਦਿਲੀ ਮਿਟਦੀ ਹੈ ਅਤੇ ਸਤਿਗੁਰੂ ਦਾ ਸੱਚਾ ਗਿਆਨ ਤੇ ਸਾਰਸ਼ਬਦ ਹਿਰਦੇ ਵਿੱਚ ਉਤਰਦਾ ਹੈ।',
+      pb: 'ਮੈਤਰੀ ਭਾਵ ਨਾਲ ਤੰਗਦਿਲੀ ਮਿਟਦੀ ਹੈ ਅਤੇ ਸਤਗੁਰੂ ਦਾ ਸੱਚਾ ਗਿਆਨ ਤੇ ਸਾਰਸ਼ਬਦ ਹਿਰਦੇ ਵਿੱਚ ਉਤਰਦਾ ਹੈ।',
       en: 'Universal fellowship clears dogma, allowing true esoteric knowledge and Saar Shabd to shine.'
     },
     vivek: {
@@ -255,7 +255,7 @@ export const ENRICHED_16_BHUSHAN: BhushanExtended[] = AATMA_16_BHUSHAN.map((b, i
     },
     tyag: {
       hi: 'अपने \'मैं\' और \'अहंकार\' का त्याग करें; हर सफलता का श्रेय सतगुरु को अर्पित करें।',
-      pb: 'ਆਪਣੀ \'ਮੈਂ\' ਅਤੇ ਹਉਮੈ ਨੂੰ ਤਿਆਗੋ; ਹਰ ਕਾਮਯਾਬੀ ਦਾ ਸਿਹਰਾ ਸਤਿਗੁਰੂ ਨੂੰ ਅਰਪਣ ਕਰੋ।',
+      pb: 'ਆਪਣੀ \'ਮੈਂ\' ਅਤੇ ਹਉਮੈ ਨੂੰ ਤਿਆਗੋ; ਹਰ ਕਾਮਯਾਬੀ ਦਾ ਸਿਹਰਾ ਸਤਗੁਰੂ ਨੂੰ ਅਰਪਣ ਕਰੋ।',
       en: 'Surrender the egoistic "I"; dedicate every achievement to the grace of Satguru.'
     },
     vairagya: {
@@ -280,7 +280,7 @@ export const ENRICHED_16_BHUSHAN: BhushanExtended[] = AATMA_16_BHUSHAN.map((b, i
     },
     gyaan: {
       hi: 'मैत्री भाव से संकीर्णता मिटती है और सतगुरु का सत्य ज्ञान व सारशब्द का भेद हृदय में उतरता है।',
-      pb: 'ਮੈਤਰੀ ਭਾਵ ਨਾਲ ਤੰਗਦਿਲੀ ਮਿਟਦੀ ਹੈ ਅਤੇ ਸਤਿਗੁਰੂ ਦਾ ਸੱਚਾ ਗਿਆਨ ਤੇ ਸਾਰਸ਼ਬਦ ਹਿਰਦੇ ਵਿੱਚ ਉਤਰਦਾ ਹੈ।',
+      pb: 'ਮੈਤਰੀ ਭਾਵ ਨਾਲ ਤੰਗਦਿਲੀ ਮਿਟਦੀ ਹੈ ਅਤੇ ਸਤਗੁਰੂ ਦਾ ਸੱਚਾ ਗਿਆਨ ਤੇ ਸਾਰਸ਼ਬਦ ਹਿਰਦੇ ਵਿੱਚ ਉਤਰਦਾ ਹੈ।',
       en: 'Universal fellowship clears dogma, allowing true esoteric knowledge and Saar Shabd to shine.'
     },
     vivek: {
@@ -1220,7 +1220,7 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
             <div className="space-y-1.5 pt-1">
               <div className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5" style={{ color: theme.sacredMaroon }}>
                 <Flame className="w-3.5 h-3.5 text-orange-500" />
-                <span>{language === 'pb' ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀਵਨ ਲੀਲਾ ਪ੍ਰਸੰਗ' : language === 'en' ? 'Satguru Kabir Saheb Historical Leela Narrative' : 'सतगुरु कबीर साहेब जीवन लीला प्रसंग'}</span>
+                <span>{language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀਵਨ ਲੀਲਾ ਪ੍ਰਸੰਗ' : language === 'en' ? 'Satguru Kabir Saheb Historical Leela Narrative' : 'सतगुरु कबीर साहेब जीवन लीला प्रसंग'}</span>
               </div>
               <p className="text-xs sm:text-sm leading-relaxed text-justify opacity-90" style={{ color: theme.textSecondary }}>
                 {t(currentBhushan.katha)}
@@ -1321,7 +1321,7 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                'आत्मा का सत्यलोक आरोहण पथ (16 साधना सोपान)'}
             </h2>
             <p className="text-xs sm:text-sm" style={{ color: theme.textSecondary }}>
-              {language === 'pb' ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੁਆਰਾ ਦਰਸਾਏ ਗਏ ੧੬ ਅਧਿਆਤਮਕ ਕਦਮਾਂ ਦੀ ਲੜੀਵਾਰ ਯਾਤਰਾ' : 
+              {language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੁਆਰਾ ਦਰਸਾਏ ਗਏ ੧੬ ਅਧਿਆਤਮਕ ਕਦਮਾਂ ਦੀ ਲੜੀਵਾਰ ਯਾਤਰਾ' : 
                language === 'en' ? 'Sequential spiritual journey through the 16 divine stages taught by Satguru Kabir Saheb' : 
                'सतगुरु कबीर साहेब द्वारा दर्शाये गए 16 आध्यात्मिक सोपानों की क्रमबद्ध मार्गदर्शिका'}
             </p>

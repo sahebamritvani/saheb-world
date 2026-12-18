@@ -51,12 +51,12 @@ export const SGGS_CROSS_REF_VAULT: CuratedCrossRefEntry[] = [
     },
     bhavarth: {
       hi: 'पूर्ण सतगुरु कबीर साहेब के सत्य शब्द रूपी बाण के हृदय में लगते ही साधक का देह-अभिमान और अज्ञान गिरकर नष्ट हो जाता है तथा अंतःकरण में परमात्म-चेतना जाग उठती है।',
-      pb: 'ਪੂਰਨ ਸਤਿਗੁਰੂ ਦੇ ਸੱਚੇ ਸ਼ਬਦ ਰੂਪੀ ਬਾਣ ਦੇ ਲੱਗਦਿਆਂ ਹੀ ਸਾਧਕ ਦਾ ਹਉਮੈ ਅਤੇ ਅਗਿਆਨ ਡਿੱਗ ਕੇ ਨਸ਼ਟ ਹੋ ਜਾਂਦਾ ਹੈ ਅਤੇ ਹਿਰਦੇ ਵਿੱਚ ਆਤਮ-ਗਿਆਨ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।',
+      pb: 'ਪੂਰਨ ਸਤਗੁਰੂ ਦੇ ਸੱਚੇ ਸ਼ਬਦ ਰੂਪੀ ਬਾਣ ਦੇ ਲੱਗਦਿਆਂ ਹੀ ਸਾਧਕ ਦਾ ਹਉਮੈ ਅਤੇ ਅਗਿਆਨ ਡਿੱਗ ਕੇ ਨਸ਼ਟ ਹੋ ਜਾਂਦਾ ਹੈ ਅਤੇ ਹਿਰਦੇ ਵਿੱਚ ਆਤਮ-ਗਿਆਨ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।',
       en: 'When the True Guru’s single arrow of living Truth strikes the heart, ego and ignorance collapse immediately, awakening inner spiritual illumination.'
     },
     themeEssence: {
       hi: 'सतगुरु के समर्थ शब्द की भेदक शक्ति और अहंकार के नाश',
-      pb: 'ਸਤਿਗੁਰੂ ਦੇ ਸਮਰੱਥ ਸ਼ਬਦ ਦੀ ਸ਼ਕਤੀ ਅਤੇ ਹਉਮੈ ਦੇ ਨਾਸ਼',
+      pb: 'ਸਤਗੁਰੂ ਦੇ ਸਮਰੱਥ ਸ਼ਬਦ ਦੀ ਸ਼ਕਤੀ ਅਤੇ ਹਉਮੈ ਦੇ ਨਾਸ਼',
       en: 'the piercing transformative power of the Satguru’s living Word'
     }
   },
@@ -78,7 +78,7 @@ export const SGGS_CROSS_REF_VAULT: CuratedCrossRefEntry[] = [
     },
     bhavarth: {
       hi: 'सच्चे सतगुरु के मार्गदर्शन में जब साधक भीतर खोज करता है, तब जिसे वह बाहर कहीं और मानता था वही परमात्म-तत्त्व अपने ही घट में एकाकार होकर प्रकट हो जाता है।',
-      pb: 'ਸੱਚੇ ਸਤਿਗੁਰੂ ਦੇ ਮਾਰਗਦਰਸ਼ਨ ਵਿੱਚ ਜਦੋਂ ਸਾਧਕ ਅੰਦਰ ਖੋਜ ਕਰਦਾ ਹੈ, ਤਾਂ ਜਿਸ ਨੂੰ ਉਹ ਬਾਹਰ ਸਮਝਦਾ ਸੀ ਉਹੀ ਪਰਮਾਤਮ-ਤੱਤ ਆਪਣੇ ਹੀ ਅੰਦਰ ਅਭੇਦ ਹੋ ਕੇ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।',
+      pb: 'ਸੱਚੇ ਸਤਗੁਰੂ ਦੇ ਮਾਰਗਦਰਸ਼ਨ ਵਿੱਚ ਜਦੋਂ ਸਾਧਕ ਅੰਦਰ ਖੋਜ ਕਰਦਾ ਹੈ, ਤਾਂ ਜਿਸ ਨੂੰ ਉਹ ਬਾਹਰ ਸਮਝਦਾ ਸੀ ਉਹੀ ਪਰਮਾਤਮ-ਤੱਤ ਆਪਣੇ ਹੀ ਅੰਦਰ ਅਭੇਦ ਹੋ ਕੇ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।',
       en: 'Through authentic Guru guidance, the seeker discovers that the Supreme Reality once sought outside abides within one’s own purified being.'
     },
     themeEssence: {
@@ -104,7 +104,7 @@ export const SGGS_CROSS_REF_VAULT: CuratedCrossRefEntry[] = [
     },
     bhavarth: {
       hi: 'पूर्ण सतगुरु के वचन और आचरण को अपनाए बिना मनुष्य भ्रम के अंधकार से पार नहीं जा सकता; गुरु-कृपा ही संशय को काटने का एकमात्र उपाय है।',
-      pb: 'ਪੂਰਨ ਸਤਿਗੁਰੂ ਦੇ ਬਚਨ ਅਤੇ ਕਰਨੀ ਤੋਂ ਬਿਨਾਂ ਜੀਵ ਭਰਮ ਦੇ ਹਨੇਰੇ ਤੋਂ ਪਾਰ ਨਹੀਂ ਲੰਘ ਸਕਦਾ; ਗੁਰੂ-ਕਿਰਪਾ ਹੀ ਸ਼ੰਕਾ ਕੱਟਣ ਦਾ ਇੱਕੋ-ਇੱਕ ਸਾਧਨ ਹੈ।',
+      pb: 'ਪੂਰਨ ਸਤਗੁਰੂ ਦੇ ਬਚਨ ਅਤੇ ਕਰਨੀ ਤੋਂ ਬਿਨਾਂ ਜੀਵ ਭਰਮ ਦੇ ਹਨੇਰੇ ਤੋਂ ਪਾਰ ਨਹੀਂ ਲੰਘ ਸਕਦਾ; ਗੁਰੂ-ਕਿਰਪਾ ਹੀ ਸ਼ੰਕਾ ਕੱਟਣ ਦਾ ਇੱਕੋ-ਇੱਕ ਸਾਧਨ ਹੈ।',
       en: 'Without embodying the Satguru’s living discipline, the mind remains trapped in delusion; Guru’s grace alone severs doubt.'
     },
     themeEssence: {
@@ -638,7 +638,7 @@ export const SGGS_CROSS_REF_VAULT: CuratedCrossRefEntry[] = [
     },
     bhavarth: {
       hi: 'सतगुरु और संतों का पावन दरबार सभी प्राणियों के लिए समान रूप से खुला है; वहाँ किसी जाति, धन या कुल का भेदभाव नहीं होता, केवल निश्छल भाव ही स्वीकार होता है।',
-      pb: 'ਸਤਿਗੁਰੂ ਅਤੇ ਸੰਤਾਂ ਦਾ ਦਰਬਾਰ ਸਭ ਜੀਵਾਂ ਲਈ ਇੱਕੋ ਜਿਹਾ ਖੁੱਲ੍ਹਾ ਹੈ; ਉੱਥੇ ਕਿਸੇ ਜਾਤ-ਪਾਤ ਜਾਂ ਧਨ ਦਾ ਭੇਦ ਨਹੀਂ, ਕੇਵਲ ਸੱਚੀ ਭਾਵਨਾ ਪ੍ਰਵਾਨ ਹੁੰਦੀ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਅਤੇ ਸੰਤਾਂ ਦਾ ਦਰਬਾਰ ਸਭ ਜੀਵਾਂ ਲਈ ਇੱਕੋ ਜਿਹਾ ਖੁੱਲ੍ਹਾ ਹੈ; ਉੱਥੇ ਕਿਸੇ ਜਾਤ-ਪਾਤ ਜਾਂ ਧਨ ਦਾ ਭੇਦ ਨਹੀਂ, ਕੇਵਲ ਸੱਚੀ ਭਾਵਨਾ ਪ੍ਰਵਾਨ ਹੁੰਦੀ ਹੈ।',
       en: 'The sanctuary of true Saints welcomes every sincere seeker without discrimination of status or birth.'
     },
     themeEssence: {
@@ -718,7 +718,7 @@ export const SGGS_CROSS_REF_VAULT: CuratedCrossRefEntry[] = [
     },
     bhavarth: {
       hi: 'तन, मन, बुद्धि और समस्त गुण सतगुरु साहेब की ही देन हैं; ‘मैं’ और ‘मेरा’ का स्वामित्व छोड़कर सब कुछ उन्हें अर्पित कर देना ही पूर्ण समर्पण और शांति का मार्ग है।',
-      pb: 'ਤਨ, ਮਨ, ਬੁੱਧੀ ਅਤੇ ਸਾਰੇ ਗੁਣ ਸਤਿਗੁਰੂ ਸਾਹੇਬ ਦੀ ਹੀ ਦਾਤ ਹਨ; ‘ਮੈਂ’ ਤੇ ‘ਮੇਰਾ’ ਛੱਡ ਕੇ ਸਭ ਕੁਝ ਉਨ੍ਹਾਂ ਨੂੰ ਸੌਂਪ ਦੇਣਾ ਹੀ ਪੂਰਨ ਸਮਰਪਣ ਹੈ।',
+      pb: 'ਤਨ, ਮਨ, ਬੁੱਧੀ ਅਤੇ ਸਾਰੇ ਗੁਣ ਸਤਗੁਰੂ ਸਾਹੇਬ ਦੀ ਹੀ ਦਾਤ ਹਨ; ‘ਮੈਂ’ ਤੇ ‘ਮੇਰਾ’ ਛੱਡ ਕੇ ਸਭ ਕੁਝ ਉਨ੍ਹਾਂ ਨੂੰ ਸੌਂਪ ਦੇਣਾ ਹੀ ਪੂਰਨ ਸਮਰਪਣ ਹੈ।',
       en: 'Everything—body, mind, and gifts—belongs to the Satguru; surrendering false ownership brings immediate inner liberation.'
     },
     themeEssence: {
@@ -1017,12 +1017,12 @@ export const BIJAK_CROSS_REF_VAULT: CuratedCrossRefEntry[] = [
     },
     bhavarth: {
       hi: 'परमात्मा तक पहुँचने की युक्ति और दृष्टि प्रदान करने वाले पूर्ण सतगुरु की महिमा सर्वोपरि है; बिना सच्चे गुरु के प्रभु-पहचान संभव नहीं।',
-      pb: 'ਪਰਮਾਤਮਾ ਤੱਕ ਪਹੁੰਚਣ ਦੀ ਜੁਗਤ ਅਤੇ ਦ੍ਰਿਸ਼ਟੀ ਬਖਸ਼ਣ ਵਾਲੇ ਪੂਰਨ ਸਤਿਗੁਰੂ ਦੀ ਮਹਿਮਾ ਸਭ ਤੋਂ ਉੱਚੀ ਹੈ; ਸੱਚੇ ਗੁਰੂ ਤੋਂ ਬਿਨਾਂ ਪ੍ਰਭੂ ਦੀ ਪਛਾਣ ਅਸੰਭਵ ਹੈ।',
+      pb: 'ਪਰਮਾਤਮਾ ਤੱਕ ਪਹੁੰਚਣ ਦੀ ਜੁਗਤ ਅਤੇ ਦ੍ਰਿਸ਼ਟੀ ਬਖਸ਼ਣ ਵਾਲੇ ਪੂਰਨ ਸਤਗੁਰੂ ਦੀ ਮਹਿਮਾ ਸਭ ਤੋਂ ਉੱਚੀ ਹੈ; ਸੱਚੇ ਗੁਰੂ ਤੋਂ ਬਿਨਾਂ ਪ੍ਰਭੂ ਦੀ ਪਛਾਣ ਅਸੰਭਵ ਹੈ।',
       en: 'The Satguru’s grace holds supreme honor because it is the living Guru who opens spiritual vision toward the Infinite.'
     },
     themeEssence: {
       hi: 'सतगुरु की सर्वोपरि महिमा और मोक्ष-पथ के प्रदाता रूप',
-      pb: 'ਸਤਿਗੁਰੂ ਦੀ ਸਭ ਤੋਂ ਉੱਤਮ ਮਹਿਮਾ ਅਤੇ ਮੁਕਤੀ-ਮਾਰਗ ਦੇ ਦਾਤੇ ਰੂਪ',
+      pb: 'ਸਤਗੁਰੂ ਦੀ ਸਭ ਤੋਂ ਉੱਤਮ ਮਹਿਮਾ ਅਤੇ ਮੁਕਤੀ-ਮਾਰਗ ਦੇ ਦਾਤੇ ਰੂਪ',
       en: 'the supreme gratitude owed to the Satguru who reveals Truth'
     }
   },
@@ -1069,12 +1069,12 @@ export const BIJAK_CROSS_REF_VAULT: CuratedCrossRefEntry[] = [
     },
     bhavarth: {
       hi: 'सतगुरु शिष्य के मन की खोट निकालने के लिए अनुशासन की चोट तो लगाते हैं, किंतु भीतर से अपनी करुणा का हाथ भी सदा संभाले रखते हैं ताकि साधक टूटने की बजाय निखर उठे।',
-      pb: 'ਸਤਿਗੁਰੂ ਸਿੱਖ ਦੇ ਮਨ ਦੇ ਔਗੁਣ ਕੱਢਣ ਲਈ ਅਨੁਸ਼ਾਸਨ ਦੀ ਚੋਟ ਤਾਂ ਲਾਉਂਦੇ ਹਨ, ਪਰ ਅੰਦਰੋਂ ਆਪਣੀ ਕਿਰਪਾ ਦਾ ਹੱਥ ਸਦਾ ਸੰਭਾਲੀ ਰੱਖਦੇ ਹਨ।',
+      pb: 'ਸਤਗੁਰੂ ਸਿੱਖ ਦੇ ਮਨ ਦੇ ਔਗੁਣ ਕੱਢਣ ਲਈ ਅਨੁਸ਼ਾਸਨ ਦੀ ਚੋਟ ਤਾਂ ਲਾਉਂਦੇ ਹਨ, ਪਰ ਅੰਦਰੋਂ ਆਪਣੀ ਕਿਰਪਾ ਦਾ ਹੱਥ ਸਦਾ ਸੰਭਾਲੀ ਰੱਖਦੇ ਹਨ।',
       en: 'Like a wise potter, the Satguru corrects outward flaws firmly while supporting the seeker’s spirit tenderly from within.'
     },
     themeEssence: {
       hi: 'सतगुरु की करुणामयी अनुशासन-लीला और शिष्य के निर्माण',
-      pb: 'ਸਤਿਗੁਰੂ ਦੀ ਦਇਆਲੂ ਅਨੁਸ਼ਾਸਨ-ਲੀਲਾ ਅਤੇ ਸਿੱਖ ਦੇ ਨਿਰਮਾਣ',
+      pb: 'ਸਤਗੁਰੂ ਦੀ ਦਇਆਲੂ ਅਨੁਸ਼ਾਸਨ-ਲੀਲਾ ਅਤੇ ਸਿੱਖ ਦੇ ਨਿਰਮਾਣ',
       en: 'the Satguru’s tender inner support alongside firm character refinement'
     }
   },
@@ -1311,7 +1311,7 @@ export const BIJAK_CROSS_REF_VAULT: CuratedCrossRefEntry[] = [
     },
     bhavarth: {
       hi: 'माया मीठे प्रलोभनों और मोह-ममता के बंधन से बुद्धिमानों को भी भ्रमित कर देती है; केवल सतगुरु की कृपा और विवेकशील साधक ही इसके छल को पहचानकर मुक्त रहता है।',
-      pb: 'ਮਾਇਆ ਮਿੱਠੇ ਲਾਲਚਾਂ ਅਤੇ ਮੋਹ ਦੇ ਬੰਧਨਾਂ ਨਾਲ ਸਿਆਣਿਆਂ ਨੂੰ ਵੀ ਭਰਮਾ ਲੈਂਦੀ ਹੈ; ਕੇਵਲ ਸਤਿਗੁਰੂ-ਕਿਰਪਾ ਵਾਲਾ ਵਿਵੇਕੀ ਸਾਧਕ ਹੀ ਇਸ ਤੋਂ ਬਚਦਾ ਹੈ।',
+      pb: 'ਮਾਇਆ ਮਿੱਠੇ ਲਾਲਚਾਂ ਅਤੇ ਮੋਹ ਦੇ ਬੰਧਨਾਂ ਨਾਲ ਸਿਆਣਿਆਂ ਨੂੰ ਵੀ ਭਰਮਾ ਲੈਂਦੀ ਹੈ; ਕੇਵਲ ਸਤਗੁਰੂ-ਕਿਰਪਾ ਵਾਲਾ ਵਿਵੇਕੀ ਸਾਧਕ ਹੀ ਇਸ ਤੋਂ ਬਚਦਾ ਹੈ।',
       en: 'Maya wears tempting disguises of comfort and pride; only alert spiritual discernment sees through her snare.'
     },
     themeEssence: {
@@ -1930,7 +1930,7 @@ export const GRANTHAVALI_CROSS_REF_VAULT: CuratedCrossRefEntry[] = [
     },
     bhavarth: {
       hi: 'संसार में अनेक प्रकार के शब्द और ग्रंथ हैं, किंतु साधक को अपने चित्त को केवल सतगुरु प्रदत्त अविनाशी सार-शब्द में लीन करना चाहिए; क्योंकि जहाँ सार-शब्द का वास होता है, वहाँ काल और माया का प्रभाव समाप्त हो जाता है।',
-      pb: 'ਸੰਸਾਰ ਵਿੱਚ ਅਨੇਕਾਂ ਸ਼ਬਦ ਤੇ ਪੁਸਤਕਾਂ ਹਨ, ਪਰ ਸਾਧਕ ਨੂੰ ਆਪਣਾ ਚਿੱਤ ਕੇਵਲ ਸਤਿਗੁਰੂ ਦੇ ਸੱਚੇ ਸਾਰ-ਸ਼ਬਦ ਵਿੱਚ ਟਿਕਾਉਣਾ ਚਾਹੀਦਾ ਹੈ; ਜਿੱਥੇ ਸਾਰ-ਸ਼ਬਦ ਦਾ ਵਾਸ ਹੈ, ਉੱਥੇ ਕਾਲ ਤੇ ਮਾਇਆ ਦਾ ਕੋਈ ਜ਼ੋਰ ਨਹੀਂ ਚੱਲਦਾ।',
+      pb: 'ਸੰਸਾਰ ਵਿੱਚ ਅਨੇਕਾਂ ਸ਼ਬਦ ਤੇ ਪੁਸਤਕਾਂ ਹਨ, ਪਰ ਸਾਧਕ ਨੂੰ ਆਪਣਾ ਚਿੱਤ ਕੇਵਲ ਸਤਗੁਰੂ ਦੇ ਸੱਚੇ ਸਾਰ-ਸ਼ਬਦ ਵਿੱਚ ਟਿਕਾਉਣਾ ਚਾਹੀਦਾ ਹੈ; ਜਿੱਥੇ ਸਾਰ-ਸ਼ਬਦ ਦਾ ਵਾਸ ਹੈ, ਉੱਥੇ ਕਾਲ ਤੇ ਮਾਇਆ ਦਾ ਕੋਈ ਜ਼ੋਰ ਨਹੀਂ ਚੱਲਦਾ।',
       en: 'Amid myriad external words and doctrines, anchor awareness exclusively in the Satguru’s living Saar-Shabd; where the Essential Word reigns, the destructive power of Kaal and illusion cannot touch the soul.'
     },
     themeEssence: {
@@ -2031,17 +2031,17 @@ export const GRANTHAVALI_CROSS_REF_VAULT: CuratedCrossRefEntry[] = [
     keywords: ['गुरु', 'सतगुरु', 'बीन', 'शब्द', 'बाण', 'दीया', 'चाँदना', 'अँधेरा', 'guru', 'light', 'darkness'],
     verse: {
       hi: 'सतगुरु की महिमा अनंत, अनंत किया उपगार।\nलोचन अनंत उघाड़िया, अनंत दिखावणहार॥',
-      pb: 'ਸਤਿਗੁਰੂ ਕੀ ਮਹਿਮਾ ਅਨੰਤ, ਅਨੰਤ ਕੀਆ ਉਪਗਾਰ।\nਲੋਚਨ ਅਨੰਤ ਉਘਾੜਿਆ, ਅਨੰਤ ਦਿਖਾਵਣਹਾਰ॥',
+      pb: 'ਸਤਗੁਰੂ ਕੀ ਮਹਿਮਾ ਅਨੰਤ, ਅਨੰਤ ਕੀਆ ਉਪਗਾਰ।\nਲੋਚਨ ਅਨੰਤ ਉਘਾੜਿਆ, ਅਨੰਤ ਦਿਖਾਵਣਹਾਰ॥',
       en: 'Infinite is the glory of the True Guru, infinite His selfless compassion;\nHe opens the infinite inner eye of wisdom and reveals the Limitless Truth.'
     },
     bhavarth: {
       hi: 'पूर्ण सतगुरु की कृपा की कोई सीमा नहीं है; वे शिष्य की बंद अंतर्दृष्टि खोलकर उसे घट के भीतर अनंत परमात्म-तत्त्व का प्रत्यक्ष दर्शन करा देते हैं।',
-      pb: 'ਪੂਰਨ ਸਤਿਗੁਰੂ ਦੀ ਕਿਰਪਾ ਬੇਅੰਤ ਹੈ; ਉਹ ਸਾਧਕ ਦੀ ਅੰਦਰੂਨੀ ਦ੍ਰਿਸ਼ਟੀ ਖੋਲ੍ਹ ਕੇ ਅਨੰਤ ਸੱਚ ਦੇ ਦਰਸ਼ਨ ਕਰਵਾ ਦਿੰਦੇ ਹਨ।',
+      pb: 'ਪੂਰਨ ਸਤਗੁਰੂ ਦੀ ਕਿਰਪਾ ਬੇਅੰਤ ਹੈ; ਉਹ ਸਾਧਕ ਦੀ ਅੰਦਰੂਨੀ ਦ੍ਰਿਸ਼ਟੀ ਖੋਲ੍ਹ ਕੇ ਅਨੰਤ ਸੱਚ ਦੇ ਦਰਸ਼ਨ ਕਰਵਾ ਦਿੰਦੇ ਹਨ।',
       en: 'The True Guru awakens boundless inner vision, unveiling eternal Reality directly inside the seeker.'
     },
     themeEssence: {
       hi: 'सतगुरु के अनंत उपकार और दिव्य ज्ञान-चक्षु खुलने',
-      pb: 'ਸਤਿਗੁਰੂ ਦੇ ਅਨੰਤ ਉਪਕਾਰ ਅਤੇ ਗਿਆਨ-ਨੇਤਰ ਖੁੱਲ੍ਹਣ',
+      pb: 'ਸਤਗੁਰੂ ਦੇ ਅਨੰਤ ਉਪਕਾਰ ਅਤੇ ਗਿਆਨ-ਨੇਤਰ ਖੁੱਲ੍ਹਣ',
       en: 'the Satguru opening infinite spiritual sight within'
     }
   },
@@ -2057,7 +2057,7 @@ export const GRANTHAVALI_CROSS_REF_VAULT: CuratedCrossRefEntry[] = [
     keywords: ['सुमिरन', 'नाम', 'भक्ति', 'सूरति', 'तार', 'अजपा', 'स्वास', 'बंसी', 'simran', 'naam', 'remembrance'],
     verse: {
       hi: 'सुमिरन मारग सहज का, सतगुरु दिया बताय।\nस्वांस-स्वांस जो सुमिरता, एक दिन मिलसी आय॥',
-      pb: 'ਸਿਮਰਨ ਮਾਰਗ ਸਹਿਜ ਕਾ, ਸਤਿਗੁਰੂ ਦੀਆ ਬਤਾਇ।\nਸੁਆਸ-ਸੁਆਸ ਜੋ ਸਿਮਰਤਾ, ਇਕ ਦਿਨ ਮਿਲਸੀ ਆਇ॥',
+      pb: 'ਸਿਮਰਨ ਮਾਰਗ ਸਹਿਜ ਕਾ, ਸਤਗੁਰੂ ਦੀਆ ਬਤਾਇ।\nਸੁਆਸ-ਸੁਆਸ ਜੋ ਸਿਮਰਤਾ, ਇਕ ਦਿਨ ਮਿਲਸੀ ਆਇ॥',
       en: 'The Satguru has revealed the natural, effortless path of Naam remembrance;\nWhoever remembers with every breath inevitably meets the Beloved Truth.'
     },
     bhavarth: {
@@ -2276,7 +2276,7 @@ export const KABIR_SAGAR_CROSS_REF_VAULT: CuratedCrossRefEntry[] = [
     },
     bhavarth: {
       hi: 'कबीर सागर में सतगुरु स्पष्ट करते हैं कि अमृत समान प्रियतम (सतपुरुष) भी जीव के घट में विराजमान हैं और अहंकार व क्रोध रूपी काल-शत्रु भी भीतर ही घात लगाए बैठा है; संयमित शीतल वाणी से ही भीतर शांति सधती है।',
-      pb: 'ਕਬੀਰ ਸਾਗਰ ਵਿੱਚ ਸਤਿਗੁਰੂ ਸਪੱਸ਼ਟ ਕਰਦੇ ਹਨ ਕਿ ਅੰਮ੍ਰਿਤ ਰੂਪ ਪ੍ਰੀਤਮ ਵੀ ਘਟ ਦੇ ਅੰਦਰ ਹਨ ਅਤੇ ਹੰਕਾਰ ਤੇ ਕ੍ਰੋਧ ਰੂਪੀ ਦੁਸ਼ਮਣ ਵੀ ਅੰਦਰ ਹੀ ਬੈਠਾ ਹੈ; ਸੰਜਮ ਭਰੀ ਸ਼ੀਤਲ ਬਾਣੀ ਨਾਲ ਹੀ ਅੰਦਰ ਸ਼ਾਂਤੀ ਵਸਦੀ ਹੈ।',
+      pb: 'ਕਬੀਰ ਸਾਗਰ ਵਿੱਚ ਸਤਗੁਰੂ ਸਪੱਸ਼ਟ ਕਰਦੇ ਹਨ ਕਿ ਅੰਮ੍ਰਿਤ ਰੂਪ ਪ੍ਰੀਤਮ ਵੀ ਘਟ ਦੇ ਅੰਦਰ ਹਨ ਅਤੇ ਹੰਕਾਰ ਤੇ ਕ੍ਰੋਧ ਰੂਪੀ ਦੁਸ਼ਮਣ ਵੀ ਅੰਦਰ ਹੀ ਬੈਠਾ ਹੈ; ਸੰਜਮ ਭਰੀ ਸ਼ੀਤਲ ਬਾਣੀ ਨਾਲ ਹੀ ਅੰਦਰ ਸ਼ਾਂਤੀ ਵਸਦੀ ਹੈ।',
       en: 'Kabir Sagar illuminates the inner battlefield: both the Beloved Satpurush and ego’s deluding pull live inside the same human vessel, governed by humble, disciplined speech.'
     },
     themeEssence: {
@@ -2297,17 +2297,17 @@ export const KABIR_SAGAR_CROSS_REF_VAULT: CuratedCrossRefEntry[] = [
     keywords: ['गुरु', 'सतगुरु', 'धर्मदास', 'हंस', 'परवाना', 'सारशब्द', 'भ्रम', 'guru', 'satguru', 'grace'],
     verse: {
       hi: 'सतगुरु सम कोइ नहिं हितकारी, काटैं भ्रम भव-फंद अपारी।\nसोहं पार गहै जो बांही, हंस उबारि अमरपुर जांही॥',
-      pb: 'ਸਤਿਗੁਰੂ ਸਮ ਕੋਇ ਨਹਿਂ ਹਿਤਕਾਰੀ, ਕਾਟੈਂ ਭ੍ਰਮ ਭਵ-ਫੰਦ ਅਪਾਰੀ।\nਸੋਹੰ ਪਾਰ ਗਹੈ ਜੋ ਬਾਂਹੀ, ਹੰਸ ਉਬਾਰਿ ਅਮਰਪੁਰ ਜਾਂਹੀ॥',
+      pb: 'ਸਤਗੁਰੂ ਸਮ ਕੋਇ ਨਹਿਂ ਹਿਤਕਾਰੀ, ਕਾਟੈਂ ਭ੍ਰਮ ਭਵ-ਫੰਦ ਅਪਾਰੀ।\nਸੋਹੰ ਪਾਰ ਗਹੈ ਜੋ ਬਾਂਹੀ, ਹੰਸ ਉਬਾਰਿ ਅਮਰਪੁਰ ਜਾਂਹੀ॥',
       en: 'None in creation is a greater well-wisher than the True Guru, who severs countless snares of illusion;\nHolding the soul gently by the arm beyond all realms, He carries the awakened Hans to Amarlok.'
     },
     bhavarth: {
       hi: 'धनी धर्मदास जी से संवाद में सतगुरु कबीर साहेब बताते हैं कि जीव के अनंत जन्मों का भ्रम केवल पूर्ण सतगुरु के सार-शब्द और कृपा से ही कटता है।',
-      pb: 'ਧਨੀ ਧਰਮਦਾਸ ਜੀ ਨਾਲ ਸੰਵਾਦ ਵਿੱਚ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਜੀਵ ਦੇ ਭਰਮ ਕੇਵਲ ਪੂਰਨ ਸਤਿਗੁਰੂ ਦੇ ਸਾਰ-ਸ਼ਬਦ ਨਾਲ ਹੀ ਕੱਟੇ ਜਾਂਦੇ ਹਨ।',
+      pb: 'ਧਨੀ ਧਰਮਦਾਸ ਜੀ ਨਾਲ ਸੰਵਾਦ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਜੀਵ ਦੇ ਭਰਮ ਕੇਵਲ ਪੂਰਨ ਸਤਗੁਰੂ ਦੇ ਸਾਰ-ਸ਼ਬਦ ਨਾਲ ਹੀ ਕੱਟੇ ਜਾਂਦੇ ਹਨ।',
       en: 'Only the Satguru’s living Sar-Shabd severs age-old delusion and escorts the soul homeward.'
     },
     themeEssence: {
       hi: 'धर्मदास संवाद में पूर्ण सतगुरु के जीवोद्धारक स्वरूप',
-      pb: 'ਧਰਮਦਾਸ ਸੰਵਾਦ ਵਿੱਚ ਪੂਰਨ ਸਤਿਗੁਰੂ ਦੇ ਉਧਾਰਕ ਸਰੂਪ',
+      pb: 'ਧਰਮਦਾਸ ਸੰਵਾਦ ਵਿੱਚ ਪੂਰਨ ਸਤਗੁਰੂ ਦੇ ਉਧਾਰਕ ਸਰੂਪ',
       en: 'the Satguru’s compassionate grace severing delusion for the soul'
     }
   },
@@ -2485,7 +2485,7 @@ export const KABIR_SAGAR_CROSS_REF_VAULT: CuratedCrossRefEntry[] = [
     },
     bhavarth: {
       hi: 'हर प्राणी के प्रति दया, अहिंसा और समभाव रखना ही सतगुरु कबीर साहेब को सर्वाधिक प्रिय आचरण है; बिना करुणा के कोई भी साधना पूर्ण नहीं होती।',
-      pb: 'ਹਰ ਜੀਵ ਪ੍ਰਤੀ ਦਇਆ, ਅਹਿੰਸਾ ਅਤੇ ਸਮਭਾਵ ਰੱਖਣਾ ਹੀ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੂੰ ਸਭ ਤੋਂ ਪਿਆਰਾ ਆਚਰਨ ਹੈ।',
+      pb: 'ਹਰ ਜੀਵ ਪ੍ਰਤੀ ਦਇਆ, ਅਹਿੰਸਾ ਅਤੇ ਸਮਭਾਵ ਰੱਖਣਾ ਹੀ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੂੰ ਸਭ ਤੋਂ ਪਿਆਰਾ ਆਚਰਨ ਹੈ।',
       en: 'Active compassion and non-violence toward all beings form the heartbeat of authentic Kabir Panth practice.'
     },
     themeEssence: {

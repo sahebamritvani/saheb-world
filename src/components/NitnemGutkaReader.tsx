@@ -205,7 +205,7 @@ const READER_LOCAL_T: Record<Language, {
   },
   pb: {
     headerTitle: 'ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ',
-    headerSubtitle: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿੱਤ ਪਾਠ, ਅਸਤੁਤੀ, ਆਰਤੀ ਅਤੇ ਗ੍ਰੰਥ ਸੰਗ੍ਰਹਿ',
+    headerSubtitle: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿੱਤ ਪਾਠ, ਅਸਤੁਤੀ, ਆਰਤੀ ਅਤੇ ਗ੍ਰੰਥ ਸੰਗ੍ਰਹਿ',
     continuousPath: 'ਨਿਰੰਤਰ ਪਾਠ (Scroll)',
     pageFlip: '📖 3D ਪੋਥੀ ਪਾਠ (3D Pothi)',
     autoScroll: 'ਸਵੈ-ਚਾਲਿਤ ਸਕ੍ਰੌਲ',
@@ -2815,7 +2815,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
               {viewMode === 'selection' && (
                 <p className="hidden md:block text-[0.6875rem] opacity-90 font-serif mt-0.5 truncate">
                   {language === 'pb' 
-                    ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿੱਤ ਪਾਠ, ਅਸਤੁਤੀ, ਆਰਤੀ ਅਤੇ ਗ੍ਰੰਥ ਸੰਗ੍ਰਹਿ' 
+                    ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿੱਤ ਪਾਠ, ਅਸਤੁਤੀ, ਆਰਤੀ ਅਤੇ ਗ੍ਰੰਥ ਸੰਗ੍ਰਹਿ' 
                     : language === 'en' 
                     ? 'Satguru Kabir Saheb Daily Prayers, Praises, Aarti & Sacred Texts' 
                     : 'सतगुरु कबीर साहेब नित्य पाठ, अस्तुति, आरती एवं ग्रन्थ संग्रह'}
@@ -3029,7 +3029,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                       {language === 'pb' ? 'ਗ੍ਰੰਥ ਪਰਿਚਯ ਅਤੇ ਨਿੱਤ ਪਾਠ ਮਹੱਤਵ' : language === 'en' ? 'Scripture Overview & Daily Path Importance' : 'ग्रंथ परिचय एवं नित्य पाठ महत्व'}
                     </h3>
                     <p style={{ color: theme.textSecondary }} className="text-xs font-serif">
-                      {language === 'pb' ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ ਦਾ ਰੂਹਾਨੀ ਸਰੂਪ' : language === 'en' ? 'Spiritual essence of Nitnem Gutka Saheb' : 'सतगुरु कबीर साहेब नितनेम गुटका साहेब का पावन परिचय'}
+                      {language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ ਦਾ ਰੂਹਾਨੀ ਸਰੂਪ' : language === 'en' ? 'Spiritual essence of Nitnem Gutka Saheb' : 'सतगुरु कबीर साहेब नितनेम गुटका साहेब का पावन परिचय'}
                     </p>
                   </div>
                 </div>
@@ -3064,7 +3064,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                     </strong>
                     <p className="opacity-95">
                       {language === 'pb'
-                        ? "'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ' ਸਾਧਕਾਂ ਦੇ ਰੋਜ਼ਾਨਾ ਰੂਹਾਨੀ ਅਨੁਸ਼ਾਸਨ (ਨਿੱਤ ਨੇਮ) ਅਤੇ ਵਿਸ਼ੇਸ਼ ਤਿਉਹਾਰਾਂ ਦੇ ਸਵਾਧਿਆਏ ਲਈ ਸੰਕਲਪਿਤ ਇੱਕ ਬੇਹੱਦ ਪਵਿੱਤਰ ਅਤੇ ਪ੍ਰਮਾਣਿਕ ਪਾਠ-ਸੰਗ੍ਰਹਿ ਹੈ।"
+                        ? "'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ' ਸਾਧਕਾਂ ਦੇ ਰੋਜ਼ਾਨਾ ਰੂਹਾਨੀ ਅਨੁਸ਼ਾਸਨ (ਨਿੱਤ ਨੇਮ) ਅਤੇ ਵਿਸ਼ੇਸ਼ ਤਿਉਹਾਰਾਂ ਦੇ ਸਵਾਧਿਆਏ ਲਈ ਸੰਕਲਪਿਤ ਇੱਕ ਬੇਹੱਦ ਪਵਿੱਤਰ ਅਤੇ ਪ੍ਰਮਾਣਿਕ ਪਾਠ-ਸੰਗ੍ਰਹਿ ਹੈ।"
                         : language === 'en'
                         ? "'Satguru Kabir Saheb Nitnem Gutka Saheb' is a sacred, authentic scripture anthology compiled for practitioners' daily spiritual discipline (Nitya Niyam) and auspicious scriptural study."
                         : "'सतगुरु कबीर साहेब नितनेम गुटका साहेब' साधकों के दैनिक आध्यात्मिक अनुशासन (नित्य नियम) और विशेष पर्वों के स्वाध्याय के लिए संकलित एक अत्यंत पावन और प्रमाणिक पाठ-संग्रह है।"}
@@ -3090,7 +3090,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                     </strong>
                     <p className="opacity-95">
                       {language === 'pb'
-                        ? "ਇਸ ਵਿੱਚ ਪ੍ਰਭਾਤ ਅਤੇ ਸੰਧਿਆ ਦੇ ਨਿੱਤ ਪਾਠਾਂ ਦੇ ਨਾਲ-ਨਾਲ ਪੰਜੇ ਗਾਇਤਰੀਆਂ, ਪੂਨੋ ਮਹਾਤਮਯ, ਸਤਿਗੁਰੂ ਕਬੀਰ ਚਾਲੀਸਾ, ਬਾਰਹਮਾਸੀ ਅਤੇ ਤੀਸਾ ਯੰਤਰ ਇੱਕੋ ਪ੍ਰਮਾਣਿਕ ਕ੍ਰਮ ਵਿੱਚ ਵਿਵਸਥਿਤ ਹਨ।"
+                        ? "ਇਸ ਵਿੱਚ ਪ੍ਰਭਾਤ ਅਤੇ ਸੰਧਿਆ ਦੇ ਨਿੱਤ ਪਾਠਾਂ ਦੇ ਨਾਲ-ਨਾਲ ਪੰਜੇ ਗਾਇਤਰੀਆਂ, ਪੂਨੋ ਮਹਾਤਮਯ, ਸਤਗੁਰੂ ਕਬੀਰ ਚਾਲੀਸਾ, ਬਾਰਹਮਾਸੀ ਅਤੇ ਤੀਸਾ ਯੰਤਰ ਇੱਕੋ ਪ੍ਰਮਾਣਿਕ ਕ੍ਰਮ ਵਿੱਚ ਵਿਵਸਥਿਤ ਹਨ।"
                         : language === 'en'
                         ? "It features morning and evening daily paths alongside all five Gayatris, Poono Mahatmya, Satguru Kabir Chalisa, Baramasi, and Teesa Yantra in one authentic sequential order."
                         : "इसमें प्रातः और संध्या के नित्य पाठों के साथ-साथ पाँचों गायत्री, पूनो महात्म्य, सतगुरु कबीर चालीसा, बारहमासी और तीसा यंत्र एक ही प्रमाणिक क्रम में व्यवस्थित हैं।"}
@@ -3248,7 +3248,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                       {language === 'pb' ? 'ਪਾਵਨ ਨਿਤਨੇਮ ਅਨੁਕ੍ਰਮਣਿਕਾ ਤੇ ਸੂਚੀ' : language === 'en' ? 'Sacred Nitnem Index & Chapters' : 'पावन नितनेम अनुक्रमणिका व सूची'}
                     </h2>
                     <p className="text-xs text-amber-100 font-serif">
-                      {language === 'pb' ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ (੭ ਭਾਗ)' : language === 'en' ? 'Satguru Kabir Saheb Nitnem Gutka Saheb (7 Sacred Sections)' : 'सतगुरु कबीर साहेब नितनेम गुटका साहेब (७ पावन खंड)'}
+                      {language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ (੭ ਭਾਗ)' : language === 'en' ? 'Satguru Kabir Saheb Nitnem Gutka Saheb (7 Sacred Sections)' : 'सतगुरु कबीर साहेब नितनेम गुटका साहेब (७ पावन खंड)'}
                     </p>
                   </div>
                 </div>
@@ -5351,7 +5351,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                     {language === 'pb' ? 'ਸਾਧੁੱਕੜੀ ਸ਼ਬਦਕੋਸ਼ (ਖਿਚੜੀ ਭਾਸ਼ਾ)' : language === 'en' ? 'Sandhukkari Spiritual Glossary' : 'साधुक्कड़ी शब्दकोश (संत / खिचड़ी भाषा)'}
                   </h3>
                   <p className="text-[0.6875rem] text-amber-800 dark:text-amber-400 font-serif truncate">
-                    {language === 'pb' ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਾਣੀ ਦੇ ਗੂੜ੍ਹ ਸ਼ਬਦਾਰਥ ਤੇ ਆਤਮਿਕ ਰਹੱਸ' : language === 'en' ? 'Deep meanings, etymology & spiritual essence of Satguru Kabir Saheb Bani' : 'सतगुरु कबीर साहेब की वाणी के गूढ़ शब्दार्थ, व्युत्पत्ति एवं आत्मिक रहस्य'}
+                    {language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਾਣੀ ਦੇ ਗੂੜ੍ਹ ਸ਼ਬਦਾਰਥ ਤੇ ਆਤਮਿਕ ਰਹੱਸ' : language === 'en' ? 'Deep meanings, etymology & spiritual essence of Satguru Kabir Saheb Bani' : 'सतगुरु कबीर साहेब की वाणी के गूढ़ शब्दार्थ, व्युत्पत्ति एवं आत्मिक रहस्य'}
                   </p>
                 </div>
               </div>

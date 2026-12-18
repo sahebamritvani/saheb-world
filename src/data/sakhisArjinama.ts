@@ -18,7 +18,7 @@ export const SAKHIS_ARJINAMA: Sakhi[] = [
     },
     bhavarth: {
       hi: 'हे अत्यंत स्नेही सतगुरु! मुझे अपने दर्शन दीजिये, आपके बिना मेरा यह शरीर अत्यंत दुःख पा रहा है। मुझे न अन्न-भोजन सुहाता है और न ही नींद आती है; आपके वियोग की पीड़ा मुझे बार-बार सता रही है।',
-      pb: 'ਹੇ ਪਰਮ ਪਿਆਰੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਆਪਣੇ ਦਰਸ਼ਨ ਬਖਸ਼ੋ, ਆਪ ਜੀ ਤੋਂ ਬਿਨਾਂ ਮੇਰਾ ਇਹ ਸਰੀਰ ਬਹੁਤ ਦੁਖੀ ਹੈ। ਮੈਨੂੰ ਨਾ ਭੋਜਨ ਚੰਗਾ ਲੱਗਦਾ ਹੈ ਅਤੇ ਨਾ ਹੀ ਨੀਂਦ ਆਉਂਦੀ ਹੈ; ਆਪ ਜੀ ਦਾ ਵਿਛੋੜਾ ਮੈਨੂੰ ਵਾਰ-ਵਾਰ ਤੜਫਾ ਰਿਹਾ ਹੈ।',
+      pb: 'ਹੇ ਪਰਮ ਪਿਆਰੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਆਪਣੇ ਦਰਸ਼ਨ ਬਖਸ਼ੋ, ਆਪ ਜੀ ਤੋਂ ਬਿਨਾਂ ਮੇਰਾ ਇਹ ਸਰੀਰ ਬਹੁਤ ਦੁਖੀ ਹੈ। ਮੈਨੂੰ ਨਾ ਭੋਜਨ ਚੰਗਾ ਲੱਗਦਾ ਹੈ ਅਤੇ ਨਾ ਹੀ ਨੀਂਦ ਆਉਂਦੀ ਹੈ; ਆਪ ਜੀ ਦਾ ਵਿਛੋੜਾ ਮੈਨੂੰ ਵਾਰ-ਵਾਰ ਤੜਫਾ ਰਿਹਾ ਹੈ।',
       en: 'O most beloved Satguru! Please grant me your vision, for without you, this body of mine suffers greatly. I have lost my appetite and my sleep; the intense pain of separation from you torments me repeatedly.',
     },
     wordMeanings: {
@@ -40,7 +40,7 @@ export const SAKHIS_ARJINAMA: Sakhi[] = [
     },
     contemplation: {
       hi: 'क्या मेरे भीतर अपने सतगुरु या परमात्मा से मिलने की ऐसी ही तीव्र तड़प है?',
-      pb: 'ਕੀ ਮੇਰੇ ਅੰਦਰ ਆਪਣੇ ਸਤਿਗੁਰੂ ਨੂੰ ਮਿਲਣ ਦੀ ਅਜਿਹੀ ਹੀ ਤੜਫ ਹੈ?',
+      pb: 'ਕੀ ਮੇਰੇ ਅੰਦਰ ਆਪਣੇ ਸਤਗੁਰੂ ਨੂੰ ਮਿਲਣ ਦੀ ਅਜਿਹੀ ਹੀ ਤੜਫ ਹੈ?',
       en: 'Do I possess such an intense longing to meet my Satguru or the Divine?',
     },
     practicalApplication: {

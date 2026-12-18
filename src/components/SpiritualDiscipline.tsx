@@ -170,7 +170,7 @@ const DISCIPLINE_ITEMS: DisciplineItem[] = [
       en: '5. Guru Seva & Satsang'
     },
     subtitle: {
-      pb: 'ਸਤਿਗੁਰੂ ਬਚਨਾਂ ਦਾ ਅਭਿਆਸ, ਨਿਮਰਤਾ ਤੇ ਸਾਧੂ-ਸੰਗਤ ਨਾਲ ਜੁੜਨਾ।',
+      pb: 'ਸਤਗੁਰੂ ਬਚਨਾਂ ਦਾ ਅਭਿਆਸ, ਨਿਮਰਤਾ ਤੇ ਸਾਧੂ-ਸੰਗਤ ਨਾਲ ਜੁੜਨਾ।',
       hi: 'सतगुरु वचनों का अभ्यास, विनम्रता एवं साधु-संगति।',
       en: 'Practicing the Satguru’s teachings, humility, and uplifting holy company.'
     },
@@ -279,7 +279,7 @@ export const SpiritualDiscipline: React.FC<SpiritualDisciplineProps> = ({
         sacredHaptics.successVibration();
         onOpenBlessing(
           language === 'pb' ? 'ਪੂਰਨ ਨੇਮ ਪਾਲਣ ਦੀ ਵਧਾਈ!' : language === 'en' ? 'Congratulations on Complete Discipline!' : 'पूर्ण नेम पालन की बधाई!',
-          language === 'pb' ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਕਿਰਪਾ ਨਾਲ ਅੱਜ ਆਪ ਜੀ ਦੇ ਸਾਰੇ ਨੇਮ ਪੂਰੇ ਹੋਏ।' : language === 'en' ? 'By the grace of Satguru Kabir Saheb, all your spiritual vows are fulfilled today.' : 'सतगुरु कबीर साहेब की कृपा से आज आपके सभी नियम संपन्न हुए।'
+          language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਕਿਰਪਾ ਨਾਲ ਅੱਜ ਆਪ ਜੀ ਦੇ ਸਾਰੇ ਨੇਮ ਪੂਰੇ ਹੋਏ।' : language === 'en' ? 'By the grace of Satguru Kabir Saheb, all your spiritual vows are fulfilled today.' : 'सतगुरु कबीर साहेब की कृपा से आज आपके सभी नियम संपन्न हुए।'
         );
       }
     }
@@ -507,14 +507,14 @@ export const SpiritualDiscipline: React.FC<SpiritualDisciplineProps> = ({
         }}
       >
         <span className="text-xs font-bold text-amber-800 dark:text-amber-300 uppercase tracking-widest block font-serif">
-          {language === 'hi' ? '।। सतगुरु कबीर साहेब पावन संकल्प ।।' : language === 'pb' ? '।। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਸੰਕਲਪ ।।' : '।। Satguru Kabir Saheb Sacred Vow ।।'}
+          {language === 'hi' ? '।। सतगुरु कबीर साहेब पावन संकल्प ।।' : language === 'pb' ? '।। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਸੰਕਲਪ ।।' : '।। Satguru Kabir Saheb Sacred Vow ।।'}
         </span>
         <p 
           style={{ color: isDarkMode ? '#FDE68A' : '#5C1616' }}
           className="text-base sm:text-lg font-bold font-serif leading-relaxed max-w-xl mx-auto"
         >
           {language === 'pb'
-            ? 'ਹੇ ਸਤਿਗੁਰੂ! ਸਾਡੀ ਰਸਨਾ \'ਤੇ ਸਦਾ ਸਤਿ ਹੋਵੇ, ਹਿਰਦੇ ਵਿੱਚ ਦਇਆ ਹੋਵੇ, ਹੱਥਾਂ ਨਾਲ ਨਿਰਸੁਆਰਥ ਸੇਵਾ ਹੋਵੇ, ਅਤੇ ਮਨ ਵਿੱਚ ਸਦਾ ਆਪ ਜੀ ਦੇ ਸਤਯਨਾਮ ਦਾ ਵਾਸ ਹੋਵੇ।'
+            ? 'ਹੇ ਸਤਗੁਰੂ! ਸਾਡੀ ਰਸਨਾ \'ਤੇ ਸਦਾ ਸਤਿ ਹੋਵੇ, ਹਿਰਦੇ ਵਿੱਚ ਦਇਆ ਹੋਵੇ, ਹੱਥਾਂ ਨਾਲ ਨਿਰਸੁਆਰਥ ਸੇਵਾ ਹੋਵੇ, ਅਤੇ ਮਨ ਵਿੱਚ ਸਦਾ ਆਪ ਜੀ ਦੇ ਸਤਯਨਾਮ ਦਾ ਵਾਸ ਹੋਵੇ।'
             : language === 'en'
             ? 'O Satguru! May truth dwell on our tongue, compassion in our heart, selfless service in our hands, and Thy holy Satyanaam in our mind.'
             : 'हे सतगुरु! हमारी रसना पर सदा सत्य का वास हो, हृदय में जीव दया हो, हाथों से निष्काम सेवा हो और मन में आपके सत्यनाम का अखंड सुमिरन हो।'}
@@ -523,7 +523,7 @@ export const SpiritualDiscipline: React.FC<SpiritualDisciplineProps> = ({
         {sankalpConfirmed && (
           <div className="p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm font-serif font-bold animate-fadeIn">
             {language === 'pb'
-              ? '🌹 ਪਾਵਨ ਸੰਕਲਪ ਸਤਿਗੁਰੂ ਚਰਨਾਂ ਵਿੱਚ ਸਮਰਪਿਤ ਹੋਇਆ — ।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏'
+              ? '🌹 ਪਾਵਨ ਸੰਕਲਪ ਸਤਗੁਰੂ ਚਰਨਾਂ ਵਿੱਚ ਸਮਰਪਿਤ ਹੋਇਆ — ।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏'
               : language === 'en'
               ? '🌹 Sacred Panchamrit Vow consecrated at Satguru’s lotus feet — ।। Saheb Bandagi Saheb ।। 🙏'
               : '🌹 पावन संकल्प सतगुरु चरणों में समर्पित हुआ — ।। साहेब बंदगी साहेब ।। 🙏'}
@@ -544,7 +544,7 @@ export const SpiritualDiscipline: React.FC<SpiritualDisciplineProps> = ({
               if (onOpenBlessing) {
                 onOpenBlessing(
                   language === 'pb' ? 'ਸੰਕਲਪ ਸਮਰਪਣ ਪ੍ਰਵਾਨ' : language === 'en' ? 'Sacred Vow Consecrated' : 'संकल्प समर्पण स्वीकार',
-                  language === 'pb' ? 'ਸਤਿਗੁਰੂ ਦੀ ਕਿਰਪਾ ਨਾਲ ਆਪ ਜੀ ਦੀ ਸਾਧਨਾ ਸਦਾ ਫਲਦਾਇਕ ਹੋਵੇ।' : language === 'en' ? 'By Satguru\'s grace, may your spiritual discipline bring everlasting peace.' : 'सतगुरु की कृपा से आपकी साधना सदा कल्याणकारी हो।'
+                  language === 'pb' ? 'ਸਤਗੁਰੂ ਦੀ ਕਿਰਪਾ ਨਾਲ ਆਪ ਜੀ ਦੀ ਸਾਧਨਾ ਸਦਾ ਫਲਦਾਇਕ ਹੋਵੇ।' : language === 'en' ? 'By Satguru\'s grace, may your spiritual discipline bring everlasting peace.' : 'सतगुरु की कृपा से आपकी साधना सदा कल्याणकारी हो।'
                 );
               }
             }}

@@ -3,10 +3,10 @@ import { Language } from '../types';
 export type Slot14FocusSection = 'shloka-dhyanam' | 'satyanaam-dohas';
 
 export const SHLOKA_DHYANAM_TEXT: Record<Language, string> = {
-  hi: `ध्यायतं सद्‌गुरु श्वेतरूप मंगलम् श्वेताम्बरं शोभितम् ।
+  hi: `ध्यायतं सतगुरुु श्वेतरूप मंगलम् श्वेताम्बरं शोभितम् ।
 कर्णेल कुण्डलं श्वेत शुभ्र मुकुटं हिरामणि मण्डितम् ।।
 नाना माल मुक्तादि शोभित गला प‌द्मासने सुस्थितम् ।
-दयाब्धि धीर सुप्रसन्न वदनं सद्‌गुरु तन्नमामि ।।
+दयाब्धि धीर सुप्रसन्न वदनं सतगुरुु तन्नमामि ।।
 द्वै पदम् द्वै भुजम् प्रसन्न वदनं द्वै नेत्रम् दयालम् ।
 सेलीकंठ भाल ऊर्ध्व तिलकम् श्वेताम्बरी मेखला ॥
 चक्रांकित शिर टोप रत्न लसितम् तेजोमयी विग्रहम् ।
@@ -23,10 +23,10 @@ export const SHLOKA_DHYANAM_TEXT: Record<Language, string> = {
 ਬੰਦੋਂ ਸਤਗੁਰੂ ਯੋਗ ਦੰਡ ਸਹਿਤੰ ਕਬੀਰ ਕਰੁਣਾਮਯਮ ॥
 ਧਿਆਨ ਮੂਲਮ ਗੁਰੂ ਮੂਰਤਿ, ਪੂਜਾ ਮੂਲਮ ਗੁਰੂ ਪਦਮ ।
 ਮੰਤ੍ਰ ਮੂਲਮ ਗੁਰੂ ਵਾਕਯੰ, ਮੋਕਸ਼ ਮੂਲਮ ਗੁਰੂ ਕ੍ਰਿਪਾ ॥`,
-  en: `Dhyayatam Sadguru Shwetaroop Mangalam Shwetambaram Shobhitam |
+  en: `Dhyayatam Satguru Shwetaroop Mangalam Shwetambaram Shobhitam |
 Karnel Kundalam Shwet Shubhra Mukutam Hiramani Manditam ||
 Naana Maal Muktaadi Shobhit Galaa Padmaasane Susthitam |
-Dayaabdhi Dheer Suprasanna Vadanam Sadguru Tannamaami ||
+Dayaabdhi Dheer Suprasanna Vadanam Satguru Tannamaami ||
 Dwai Padam Dwai Bhujam Prasanna Vadanam Dwai Netram Dayalam |
 Selikanth Bhaal Oordhva Tilakam Shwetambari Mekhalaa ||
 Chakraankit Shir Top Ratna Lasitam Tejomayi Vigraham |

@@ -20,7 +20,7 @@ export const SAKHIS_MAD_KO_ANG: Sakhi[] = [
     transliteration: 'Deep koo jhola pawan hai, nar ko jhola naari. Gyaanee jhola garav hai, kahain kabeer pukaari.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि दीपक को बुझाने वाली तेज पवन है और पुरुष को वासना के रंग में डुबोकर पतन की ओर अग्रसर करने वाली स्त्री है। पुरुष और स्त्री दोनों विषयगामी होने से एक-दूसरे को पतित करते हैं। ज्ञानी मनुष्य का सब ओर से विनाश करने वाला यह अहंकार ही है।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਦੀਵੇ ਨੂੰ ਬੁਝਾਉਣ ਵਾਲਾ ਤੇਜ਼ ਝੱਖੜ ਪਵਨ ਹੈ, ਪਰ ਗਿਆਨੀ ਪੁਰਸ਼ ਦਾ ਸਭ ਤੋਂ ਵੱਡਾ ਵਿਨਾਸ਼ ਕਰਨ ਵਾਲਾ ਉਸ ਦਾ ਆਪਣਾ ਹੰਕਾਰ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਦੀਵੇ ਨੂੰ ਬੁਝਾਉਣ ਵਾਲਾ ਤੇਜ਼ ਝੱਖੜ ਪਵਨ ਹੈ, ਪਰ ਗਿਆਨੀ ਪੁਰਸ਼ ਦਾ ਸਭ ਤੋਂ ਵੱਡਾ ਵਿਨਾਸ਼ ਕਰਨ ਵਾਲਾ ਉਸ ਦਾ ਆਪਣਾ ਹੰਕਾਰ ਹੈ।',
       en: 'A gust of wind extinguishes a lamp; sensual indulgence leads mortals to downfall. Kabir proclaims that for a learned scholar or spiritual seeker, it is pride and arrogance that causes utter destruction.',
     },
     wordMeanings: {
@@ -49,7 +49,7 @@ export const SAKHIS_MAD_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे ज्ञानाभिमान से बचाकर निरहंकारी भक्ति भाव प्रदान करें। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਹੰਕਾਰ ਤੋਂ ਬਚਾ ਕੇ ਨਿਮਰਤਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਹੰਕਾਰ ਤੋਂ ਬਚਾ ਕੇ ਨਿਮਰਤਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Deliver me from spiritual arrogance and anchor me in childlike humility.'
     },
     quiz: []
@@ -98,7 +98,7 @@ export const SAKHIS_MAD_KO_ANG: Sakhi[] = [
     },
     practicalApplication: {
       hi: 'अहंकार के बोझ को सतगुरु के चरणों में अर्पित कर जीवन में सरलता और नम्रता लाएं।',
-      pb: 'ਅਹੰਕਾਰ ਦਾ ਭਾਰ ਸਤਿਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਿਤ ਕਰ ਦਿਓ।',
+      pb: 'ਅਹੰਕਾਰ ਦਾ ਭਾਰ ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਿਤ ਕਰ ਦਿਓ।',
       en: 'Lay down the burden of pride at the Satguru\'s feet and embrace simplicity.'
     },
     samarpanPrayer: {
@@ -157,7 +157,7 @@ export const SAKHIS_MAD_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे मान-बड़ाई की चाह से मुक्त कर दासानुदास की निर्मल भावना दें।',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਦਾਸਾਂ ਦਾ ਦਾਸ ਬਣਾਓ।',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਦਾਸਾਂ ਦਾ ਦਾਸ ਬਣਾਓ।',
       en: 'O Satguru! Free me from cravings for honor and make me a humble servant of Your servants.'
     },
     quiz: []
@@ -180,7 +180,7 @@ export const SAKHIS_MAD_KO_ANG: Sakhi[] = [
     transliteration: 'Mad abhimaan na keejiye, kahain kabeer samujhay. Ja sir ahan ju sancharai, pade chauraasee jay.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि इस मद-अहंकार को अपने पास न ठहरने दो। इसका भली-भांति त्याग कर दो। जिसके सिर (मस्तिष्क) में इस अहंकार का प्रवेश हो जाता है, वह अपनी सुध-बुध खोकर इस संसार रुपी चौरासी के चक्कर में जा पड़ता है।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸਮਝਾਉਂਦੇ ਹਨ ਕਿ ਹੰਕਾਰ ਨਾ ਕਰੋ। ਜਿਸ ਦੇ ਸਿਰ ਵਿੱਚ ਹੰਕਾਰ ਸਮਾ ਜਾਂਦਾ ਹੈ, ਉਹ ਆਪਣੀ ਸੋਝੀ ਗੁਆ ਕੇ ਚੌਰਾਸੀ ਲੱਖ ਜੂਨਾਂ ਦੇ ਗੇੜ ਵਿੱਚ ਪੈ ਜਾਂਦਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸਮਝਾਉਂਦੇ ਹਨ ਕਿ ਹੰਕਾਰ ਨਾ ਕਰੋ। ਜਿਸ ਦੇ ਸਿਰ ਵਿੱਚ ਹੰਕਾਰ ਸਮਾ ਜਾਂਦਾ ਹੈ, ਉਹ ਆਪਣੀ ਸੋਝੀ ਗੁਆ ਕੇ ਚੌਰਾਸੀ ਲੱਖ ਜੂਨਾਂ ਦੇ ਗੇੜ ਵਿੱਚ ਪੈ ਜਾਂਦਾ ਹੈ।',
       en: 'Kabir counselingly teaches: Do not entertain pride or conceit. Whoever allows arrogance to possess his mind loses all self-awareness and falls into the endless wheel of 8.4 million reincarnations.'
     },
     wordMeanings: {
@@ -209,7 +209,7 @@ export const SAKHIS_MAD_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरुदेव! मुझे चौरासी के चक्र से बचाकर अपने पावन सत्यनाम में अभय पद दें।',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਜੂਨਾਂ ਦੇ ਚੱਕਰ ਤੋਂ ਬਚਾਓ।',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਜੂਨਾਂ ਦੇ ਚੱਕਰ ਤੋਂ ਬਚਾਓ।',
       en: 'O Satguru! Deliver me from the cycle of transmigration and anchor me in Your eternal Word.'
     },
     quiz: []
@@ -232,7 +232,7 @@ export const SAKHIS_MAD_KO_ANG: Sakhi[] = [
     transliteration: 'Kabeer garav na keejiye, rank na hanseeye koy. Ajhoon naav samudr mein, na jaanon kya hoy.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि अपने तन, धन, बल एवं जाति-कुल का किसी भी प्रकार से अंहकार न करो और जो लोग दुःखी-दीन, हीन-जन हैं, उनकी हंसी न उड़ाओ। अभी तो तुम्हारी जीवन-नौका संसार के समुद्र के बीच में पड़ी हुई है, न जाने कब क्या हो जाए। न जाने कब कौन-सा संकट या तूफान आ जाए। और यह पार लगे या न लगे।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਕਦੇ ਵੀ ਆਪਣੇ ਧਨ, ਬਲ ਜਾਂ ਕੁੱਲ ਦਾ ਹੰਕਾਰ ਨਾ ਕਰੋ ਅਤੇ ਨਾ ਹੀ ਕਿਸੇ ਗਰੀਬ ਦਾ ਮਜ਼ਾਕ ਉਡਾਓ। ਅਜੇ ਤੁਹਾਡੀ ਜੀਵਨ-ਬੇੜੀ ਸੰਸਾਰ ਦੇ ਸਮੁੰਦਰ ਵਿੱਚ ਹੈ, ਪਤਾ ਨਹੀਂ ਕਦੋਂ ਕੇਹੜਾ ਤੂਫ਼ਾਨ ਆ ਜਾਵੇ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਕਦੇ ਵੀ ਆਪਣੇ ਧਨ, ਬਲ ਜਾਂ ਕੁੱਲ ਦਾ ਹੰਕਾਰ ਨਾ ਕਰੋ ਅਤੇ ਨਾ ਹੀ ਕਿਸੇ ਗਰੀਬ ਦਾ ਮਜ਼ਾਕ ਉਡਾਓ। ਅਜੇ ਤੁਹਾਡੀ ਜੀਵਨ-ਬੇੜੀ ਸੰਸਾਰ ਦੇ ਸਮੁੰਦਰ ਵਿੱਚ ਹੈ, ਪਤਾ ਨਹੀਂ ਕਦੋਂ ਕੇਹੜਾ ਤੂਫ਼ਾਨ ਆ ਜਾਵੇ।',
       en: 'Kabir warns: Never boast of your wealth, body, status, or lineage, nor laugh at the poor and helpless. Your life-boat is still navigating the stormy sea of existence—who knows what unexpected storm may strike next?'
     },
     wordMeanings: {
@@ -286,7 +286,7 @@ export const SAKHIS_MAD_KO_ANG: Sakhi[] = [
     transliteration: 'Jahaan aapa tahaan aapda, jahaan sansai tahaan sog. Kahain kabeer kaise mitai, chaaron deeragh rog.',
     bhavarth: {
       hi: 'जहां पर \'मैं\' का अहंकार होता है, वहां नाना प्रकार की विपत्तियां आती है। और जहां संशय (अज्ञान) होता है वहां महान शोक उत्पन्न होते हैं। सतगुरु कबीर साहेब फरमाते हैं कि सोचो और विचार करो। ये चारों कष्टदायी रोग \'मैं\', विपत्ति, अज्ञान और शोक कैसे मिटेंगे? इनसे कैसे छुटकारा होगा।',
-      pb: 'ਜਿੱਥੇ ਹੰਕਾਰ (ਮੈਂ) ਹੈ, ਉੱਥੇ ਮੁਸੀਬਤਾਂ ਹਨ; ਜਿੱਥੇ ਭਰਮ-ਸੰਦੇਹ ਹੈ, ਉੱਥੇ ਸੋਗ ਹੈ। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਇਨ੍ਹਾਂ ਚਾਰਾਂ ਵੱਡੇ ਰੋਗਾਂ (ਹੰਕਾਰ, ਆਪਦਾ, ਸੰਦੇਹ ਤੇ ਸੋਗ) ਦਾ ਨਾਸ ਕੇਵਲ ਸਤਯਨਾਮ ਸਿਮਰਨ ਨਾਲ ਹੀ ਹੋ ਸਕਦਾ ਹੈ।',
+      pb: 'ਜਿੱਥੇ ਹੰਕਾਰ (ਮੈਂ) ਹੈ, ਉੱਥੇ ਮੁਸੀਬਤਾਂ ਹਨ; ਜਿੱਥੇ ਭਰਮ-ਸੰਦੇਹ ਹੈ, ਉੱਥੇ ਸੋਗ ਹੈ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਇਨ੍ਹਾਂ ਚਾਰਾਂ ਵੱਡੇ ਰੋਗਾਂ (ਹੰਕਾਰ, ਆਪਦਾ, ਸੰਦੇਹ ਤੇ ਸੋਗ) ਦਾ ਨਾਸ ਕੇਵਲ ਸਤਯਨਾਮ ਸਿਮਰਨ ਨਾਲ ਹੀ ਹੋ ਸਕਦਾ ਹੈ।',
       en: 'Where self-centered ego exists, adversity strikes; where doubt lingers, grief follows. Kabir poses the profound question: How can these four deep-rooted chronic diseases—Ego, Adversity, Doubt, and Sorrow—be cured except through Satguru\'s wisdom?'
     },
     wordMeanings: {
@@ -318,7 +318,7 @@ export const SAKHIS_MAD_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे वैद्यनाथ सतगुरु! मेरे अहंकार, संशय व शोक रूपी दीर्घ रोगों का निवारण कर मुझे अमर पद दें।',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਹੰਕਾਰ ਤੇ ਭਰਮ ਦੇ ਰੋਗ ਦੂਰ ਕਰੋ।',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਹੰਕਾਰ ਤੇ ਭਰਮ ਦੇ ਰੋਗ ਦੂਰ ਕਰੋ।',
       en: 'O Divine Physician Satguru! Cure my chronic diseases of ego and doubt, and bless me with eternal peace.'
     },
     quiz: []
@@ -373,7 +373,7 @@ export const SAKHIS_MAD_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे अंतर्यामी साहेब! मेरे अहंकार को मिटाकर मुझे लाखों में एक सच्चा निरहंकारी अनन्य भक्त बनाएं। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਹੰਕਾਰ ਨੂੰ ਮਿਟਾ ਕੇ ਮੈਨੂੰ ਸੱਚਾ ਭਗਤ ਬਣਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਹੰਕਾਰ ਨੂੰ ਮਿਟਾ ਕੇ ਮੈਨੂੰ ਸੱਚਾ ਭਗਤ ਬਣਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Supreme Lord! Dissolve my ego and make me one of Your rare, genuinely humble devotees.'
     },
     quiz: []

@@ -328,7 +328,7 @@ export function purifyAndAnalyzeVani(
   workingText = formatVaniPunctuation(workingText, language);
 
   const fallbackMeaning = language === 'pb'
-    ? 'ਇਸ ਪਾਵਨ ਬਾਣੀ ਵਿੱਚ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਆਤਮਿਕ ਗਿਆਨ, ਸਤਯਨਾਮ ਦੇ ਸਿਮਰਨ ਅਤੇ ਮਨ ਦੀ ਸ਼ੁੱਧਤਾ ਦਾ ਅਮਰ ਸੰਦੇਸ਼ ਬਖਸ਼ਦੇ ਹਨ।'
+    ? 'ਇਸ ਪਾਵਨ ਬਾਣੀ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਆਤਮਿਕ ਗਿਆਨ, ਸਤਯਨਾਮ ਦੇ ਸਿਮਰਨ ਅਤੇ ਮਨ ਦੀ ਸ਼ੁੱਧਤਾ ਦਾ ਅਮਰ ਸੰਦੇਸ਼ ਬਖਸ਼ਦੇ ਹਨ।'
     : language === 'en'
     ? 'In this sacred verse, Satguru Kabir Saheb reveals the path of spiritual awareness, devotion, and inner awakening.'
     : 'इस पावन वाणी में कबीर साहेब अंतर्मन की शुद्धि, सतगुरु के ज्ञान और सत्यनाम के सुमिरन का पावन संदेश देते हैं।';

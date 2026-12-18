@@ -80,7 +80,7 @@ const DAILY_PROMPTS = [
   },
   {
     hi: 'सतगुरु एवं प्रकृति के प्रति आज मेरी क्या हार्दिक कृतज्ञता है?',
-    pb: 'ਸਤਿਗੁਰੂ ਅਤੇ ਕੁਦਰਤ ਪ੍ਰਤੀ ਅੱਜ ਮੇਰੀ ਕੀ ਸ਼ੁਕਰਗੁਜ਼ਾਰੀ ਹੈ?',
+    pb: 'ਸਤਗੁਰੂ ਅਤੇ ਕੁਦਰਤ ਪ੍ਰਤੀ ਅੱਜ ਮੇਰੀ ਕੀ ਸ਼ੁਕਰਗੁਜ਼ਾਰੀ ਹੈ?',
     en: 'What deep gratitude do I hold for Satguru and life today?'
   },
   {
@@ -92,7 +92,7 @@ const DAILY_PROMPTS = [
 
 const GRATITUDE_SUGGESTIONS = [
   {
-    field1: { hi: 'सतगुरु कृपा व सत्यनाम का पावन सान्निध्य', pb: 'ਸਤਿਗੁਰੂ ਕ੍ਰਿਪਾ ਅਤੇ ਸਤਯਨਾਮ ਦਾ ਪਾਵਨ ਸਹਾਰਾ', en: 'Satguru’s divine grace and holy wisdom' },
+    field1: { hi: 'सतगुरु कृपा व सत्यनाम का पावन सान्निध्य', pb: 'ਸਤਗੁਰੂ ਕ੍ਰਿਪਾ ਅਤੇ ਸਤਯਨਾਮ ਦਾ ਪਾਵਨ ਸਹਾਰਾ', en: 'Satguru’s divine grace and holy wisdom' },
     field2: { hi: 'श्वासों की अनमोल पूँजी व उत्तम स्वास्थ्य', pb: 'ਸਵਾਸਾਂ ਦੀ ਅਨਮੋਲ ਪੂੰਜੀ ਤੇ ਚੰਗੀ ਸਿਹਤ', en: 'The priceless gift of breath, health, and vitality' },
     field3: { hi: 'शांतिमय सत्संग, परिवार व प्रकृति का सौंदर्य', pb: 'ਸ਼ਾਂਤਮਈ ਸਤਿਸੰਗ, ਪਰਿਵਾਰ ਤੇ ਕੁਦਰਤ ਦੀ ਸੁੰਦਰਤਾ', en: 'Peaceful satsang, family love, and nature’s harmony' }
   },
@@ -189,7 +189,7 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
         id: 'gratitude-seed-1',
         date: new Date().toISOString(),
         items: [
-          language === 'pb' ? 'ਸਤਿਗੁਰੂ ਕ੍ਰਿਪਾ ਅਤੇ ਸਤਯਨਾਮ ਦਾ ਪਾਵਨ ਸਹਾਰਾ' : language === 'en' ? 'Satguru’s divine guidance and sacred wisdom' : 'सतगुरु कृपा व सत्यनाम का पावन सान्निध्य',
+          language === 'pb' ? 'ਸਤਗੁਰੂ ਕ੍ਰਿਪਾ ਅਤੇ ਸਤਯਨਾਮ ਦਾ ਪਾਵਨ ਸਹਾਰਾ' : language === 'en' ? 'Satguru’s divine guidance and sacred wisdom' : 'सतगुरु कृपा व सत्यनाम का पावन सान्निध्य',
           language === 'pb' ? 'ਸਵਾਸਾਂ ਦੀ ਅਨਮੋਲ ਪੂੰਜੀ ਤੇ ਚੰਗੀ ਸਿਹਤ' : language === 'en' ? 'Priceless breath, life energy, and good health' : 'श्वासों की अनमोल पूँजी व उत्तम स्वास्थ्य',
           language === 'pb' ? 'ਸ਼ਾਂਤਮਈ ਸਤਿਸੰਗ, ਪਰਿਵਾਰ ਤੇ ਕੁਦਰਤ ਦੀ ਸੁੰਦਰਤਾ' : language === 'en' ? 'Peaceful satsang, family love, and today’s blessings' : 'शांतिमय सत्संग, परिवार व आज का मंगल अनुभव'
         ],
@@ -621,7 +621,7 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
     setBloomModalInfo({
       title: language === 'pb' ? 'ਤ੍ਰਿਵਿਧ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ) • ਪਾਵਨ ਅਸੀਸ' : language === 'en' ? 'Threefold Gratitude • Divine Blessing' : 'त्रिविध कृतज्ञता (आभार) • पावन आशीष',
       message: language === 'pb'
-        ? 'ਤੁਹਾਡੀ ਤ੍ਰਿਵਿਧ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ) ਸਤਿਗੁਰੂ ਚਰਨਾਂ ਵਿੱਚ ਸਮਰਪਿਤ ਹੋਈ। ਧੰਨਵਾਦੀ ਹਿਰਦੇ ਵਿੱਚ ਹਮੇਸ਼ਾ ਸੁੱਖ ਤੇ ਸ਼ਾਂਤੀ ਖਿੜਦੀ ਹੈ।'
+        ? 'ਤੁਹਾਡੀ ਤ੍ਰਿਵਿਧ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ) ਸਤਗੁਰੂ ਚਰਨਾਂ ਵਿੱਚ ਸਮਰਪਿਤ ਹੋਈ। ਧੰਨਵਾਦੀ ਹਿਰਦੇ ਵਿੱਚ ਹਮੇਸ਼ਾ ਸੁੱਖ ਤੇ ਸ਼ਾਂਤੀ ਖਿੜਦੀ ਹੈ।'
         : language === 'en'
         ? 'Your three offerings of gratitude have blossomed. In a thankful heart, divine peace ever abides.'
         : 'आपकी त्रिविध कृतज्ञता (आभार) सतगुरु चरणों में समर्पित हुई। कृतज्ञ हृदय में ही परमात्मा व अमर शांति का नित्य वास होता है।'
@@ -919,7 +919,7 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
             </h3>
             <p className="text-xs sm:text-sm font-serif opacity-80" style={{ color: theme.textSecondary }}>
               {language === 'pb'
-                ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀਆਂ ਸਾਖੀਆਂ ਦੇ ਆਧਾਰ ਤੇ ਰੋਜ਼ਾਨਾ ਆਤਮ-ਮੰਥਨ, ਤ੍ਰਿਵਿਧ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ) ਤੇ ਸੰਕਲਪ ਦਰਜ ਕਰੋ।'
+                ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀਆਂ ਸਾਖੀਆਂ ਦੇ ਆਧਾਰ ਤੇ ਰੋਜ਼ਾਨਾ ਆਤਮ-ਮੰਥਨ, ਤ੍ਰਿਵਿਧ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ) ਤੇ ਸੰਕਲਪ ਦਰਜ ਕਰੋ।'
                 : language === 'en'
                 ? 'Record daily self-contemplation, threefold gratitude with blooming flowers, and sadhana resolutions.'
                 : 'सतगुरु कबीर साहेब की साखियों पर आधारित नित्य आत्म-मंथन, त्रिविध कृतज्ञता (आभार) व साधना संकल्प दर्ज करें।'}
@@ -1053,7 +1053,7 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
                     </h4>
                     <p className="text-xs font-serif opacity-80" style={{ color: theme.textSecondary }}>
                       {language === 'pb'
-                        ? 'ਸਤਿਗੁਰੂ ਕ੍ਰਿਪਾ, ਸਵਾਸ-ਸਿਹਤ ਤੇ ਅੱਜ ਦੇ ਮੰਗਲ ਅਨੁਭਵ ਲਈ ੩ ਆਭਾਰ ਬਿੰਦੂ ਲਿਖੋ ਅਤੇ ਖਿੜਦੇ ਫੁੱਲ ਦੀ ਅਸੀਸ ਪ੍ਰਾਪਤ ਕਰੋ।'
+                        ? 'ਸਤਗੁਰੂ ਕ੍ਰਿਪਾ, ਸਵਾਸ-ਸਿਹਤ ਤੇ ਅੱਜ ਦੇ ਮੰਗਲ ਅਨੁਭਵ ਲਈ ੩ ਆਭਾਰ ਬਿੰਦੂ ਲਿਖੋ ਅਤੇ ਖਿੜਦੇ ਫੁੱਲ ਦੀ ਅਸੀਸ ਪ੍ਰਾਪਤ ਕਰੋ।'
                         : language === 'en'
                         ? 'List 3 things you are deeply thankful for today and celebrate with an animated blooming flower.'
                         : 'सतगुरु कृपा, श्वास व जीवन के लिए ३ कृतज्ञता (आभार) बिंदु लिखें और खिलते पुष्प की पावन आशीष पाएं।'}
@@ -1119,7 +1119,7 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
                     <div className="flex items-center justify-between">
                       <label style={{ color: theme.textSecondary }} className="text-xs font-bold font-serif flex items-center gap-1.5">
                         <span className="w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[10px] font-black">1</span>
-                        <span>{language === 'pb' ? '੧. ਸਤਿਗੁਰੂ ਕ੍ਰਿਪਾ ਤੇ ਆਤਮ-ਗਿਆਨ:' : language === 'en' ? '1. Satguru Grace & Wisdom:' : '१. सतगुरु कृपा व आध्यात्मिक ज्ञान:'}</span>
+                        <span>{language === 'pb' ? '੧. ਸਤਗੁਰੂ ਕ੍ਰਿਪਾ ਤੇ ਆਤਮ-ਗਿਆਨ:' : language === 'en' ? '1. Satguru Grace & Wisdom:' : '१. सतगुरु कृपा व आध्यात्मिक ज्ञान:'}</span>
                       </label>
                       <button
                         type="button"

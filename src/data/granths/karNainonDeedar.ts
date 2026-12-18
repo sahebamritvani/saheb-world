@@ -279,7 +279,7 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     },
     bhavarth: {
       hi: 'यह छः कमलों (चक्रों) का भेद स्थूल शरीर (पिण्ड) के भीतर की रचना है। सत्संग करके सतगुरु के वचनों को शीश पर धारण करो और सतगुरु द्वारा प्रदत्त पावन सत्यनाम का सुमिरन करो।',
-      pb: 'ਇਹ ਛੇ ਚੱਕਰਾਂ ਦੀ ਰਚਨਾ ਸਰੀਰ (ਪਿੰਡ) ਦੇ ਅੰਦਰ ਹੈ। ਸਤਿਗੁਰੂ ਦੇ ਸਤਸੰਗ ਨਾਲ ਸਤਯਨਾਮ ਦਾ ਜਾਪ ਕਰੋ।',
+      pb: 'ਇਹ ਛੇ ਚੱਕਰਾਂ ਦੀ ਰਚਨਾ ਸਰੀਰ (ਪਿੰਡ) ਦੇ ਅੰਦਰ ਹੈ। ਸਤਗੁਰੂ ਦੇ ਸਤਸੰਗ ਨਾਲ ਸਤਯਨਾਮ ਦਾ ਜਾਪ ਕਰੋ।',
       en: 'These six chakras belong to the physical body (Pind). By Satsang and Satguru’s grace, cling to the holy Satyanaam.'
     },
     spiritualEssence: {
@@ -559,7 +559,7 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     },
     bhavarth: {
       hi: 'आगे महाशून्य (घोर अंधकारमय घाटी) है, जिसे बिना सतगुरु की कृपा मार्गदर्शक के पार नहीं किया जा सकता। यहाँ अज्ञान रूपी बाघ, सिंह व सर्पों का भय है, पर सतगुरु के साथ सहज अचिंत का विस्तार है।',
-      pb: 'ਮਹਾਸੁੰਨ ਦੀ ਘਾਟੀ ਬਿਨਾਂ ਸਤਿਗੁਰੂ ਦੇ ਪਾਰ ਨਹੀਂ ਹੁੰਦੀ। ਇੱਥੇ ਅਚਿੰਤ ਦਾ ਪਸਾਰਾ ਹੈ।',
+      pb: 'ਮਹਾਸੁੰਨ ਦੀ ਘਾਟੀ ਬਿਨਾਂ ਸਤਗੁਰੂ ਦੇ ਪਾਰ ਨਹੀਂ ਹੁੰਦੀ। ਇੱਥੇ ਅਚਿੰਤ ਦਾ ਪਸਾਰਾ ਹੈ।',
       en: 'Great Abyss of Mahasunn cannot be traversed without Satguru, leading into the serene expanse of Sahaj Achint.'
     },
     spiritualEssence: {
@@ -643,7 +643,7 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     },
     bhavarth: {
       hi: 'दो पर्वतों के बीच भंवर गुफा का पावन स्थान है। यहाँ संत पुकारते हैं, हंस आत्माएँ अपार आनंद-क्रीड़ा करती हैं और सतगुरुओं का दरबार सुशोभित है।',
-      pb: 'ਦੋ ਪਹਾੜਾਂ ਦੇ ਵਿਚਕਾਰ ਭੰਵਰ ਗੁਫਾ ਹੈ ਜਿੱਥੇ ਸਤਿਗੁਰੂ ਦਾ ਦਰਬਾਰ ਤੇ ਹੰਸ ਆਤਮਾਵਾਂ ਦਾ ਅਨੰਦ ਹੈ।',
+      pb: 'ਦੋ ਪਹਾੜਾਂ ਦੇ ਵਿਚਕਾਰ ਭੰਵਰ ਗੁਫਾ ਹੈ ਜਿੱਥੇ ਸਤਗੁਰੂ ਦਾ ਦਰਬਾਰ ਤੇ ਹੰਸ ਆਤਮਾਵਾਂ ਦਾ ਅਨੰਦ ਹੈ।',
       en: 'Between two peaks lies Bhanwar Gupha, where divine souls revel in supreme bliss at the Master’s court.'
     },
     spiritualEssence: {
@@ -923,7 +923,7 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     },
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फ़रमाते हैं कि हमारी चाल "विहंगम चाल" (पक्षियों जैसी सीधे आकाश मार्ग की सीधी उड़ान) है! सतगुरु ने अपनी दया से पार होने की ताली (कुंजी) दे दी है। जब अंतर के किवाड़ खुलते हैं और शब्द की झंकार उठती है, तब जीव पिण्ड और अण्ड के पार अपने वास्तविक निज-देश (सत्त लोक/अनामी पद) पहुँच जाता है।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸਾਡੀ ਚਾਲ ਵਿਹੰਗਮ ਚਾਲ (ਸਿੱਧੀ ਉਡਾਰੀ) ਹੈ। ਪਿੰਡ ਤੇ ਅੰਡ ਤੋਂ ਪਾਰ ਹੀ ਸਾਡਾ ਅਸਲੀ ਨਿਜ ਘਰ (ਸੱਤ ਲੋਕ) ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸਾਡੀ ਚਾਲ ਵਿਹੰਗਮ ਚਾਲ (ਸਿੱਧੀ ਉਡਾਰੀ) ਹੈ। ਪਿੰਡ ਤੇ ਅੰਡ ਤੋਂ ਪਾਰ ਹੀ ਸਾਡਾ ਅਸਲੀ ਨਿਜ ਘਰ (ਸੱਤ ਲੋਕ) ਹੈ।',
       en: 'Satguru Kabir Saheb proclaims: Our path is Bihangam Chaal (direct bird-like soaring flight)! Satguru unlocked the inner gates — beyond Pind and And lies our Eternal Homeland Satt Lok!'
     },
     spiritualEssence: {
@@ -982,7 +982,7 @@ export const KAR_NAINON_DEEDAR_GRANTH: MasterGranth = {
   estimatedHours: { hi: '१ घण्टा स्वाध्याय', pb: '੧ ਘੰਟਾ ਅਧਿਐਨ', en: '1 Hour Study' },
   description: {
     hi: 'सतगुरु कबीर साहेब की पावन वाणी "कर नैनों दीदार महल में प्यारा है" जिसमें मूलाधार से अनामी धाम तक १९ आध्यात्मिक कमलों व मण्डलों का प्रत्यक्ष भेद वर्णित है।',
-    pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਪਾਵਨ ਬਾਣੀ "ਕਰ ਨੈਨੋਂ ਦੀਦਾਰ ਮਹਲ ਮੇਂ ਪਿਆਰਾ ਹੈ" ਜਿਸ ਵਿੱਚ ਮੂਲਾਧਾਰ ਤੋਂ ਅਨਾਮੀ ਧਾਮ ਤੱਕ ੧੯ ਅਧਿਆਤਮਕ ਮੰਡਲਾਂ ਦਾ ਭੇਦ ਦਰਸਾਇਆ ਗਿਆ ਹੈ।',
+    pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਪਾਵਨ ਬਾਣੀ "ਕਰ ਨੈਨੋਂ ਦੀਦਾਰ ਮਹਲ ਮੇਂ ਪਿਆਰਾ ਹੈ" ਜਿਸ ਵਿੱਚ ਮੂਲਾਧਾਰ ਤੋਂ ਅਨਾਮੀ ਧਾਮ ਤੱਕ ੧੯ ਅਧਿਆਤਮਕ ਮੰਡਲਾਂ ਦਾ ਭੇਦ ਦਰਸਾਇਆ ਗਿਆ ਹੈ।',
     en: 'Satguru Kabir Saheb’s sacred composition illuminating the inner journey through 19 chakras and spiritual realms up to Anami Dham.',
   },
   chapters: [
@@ -1002,7 +1002,7 @@ export const KAR_NAINON_DEEDAR_GRANTH: MasterGranth = {
       },
       description: {
         hi: 'सतगुरु कबीर साहेब द्वारा वर्णित काया-भेद, नाड़ी-शोधन, दशम द्वार एवं विहंगम चाल का प्रामाणिक ५-चरणीय विवेचन सहित पाठ।',
-        pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਵੱਲੋਂ ਵਰਣਿਤ ਕਾਇਆ-ਭੇਦ, ਦਸਮ ਦੁਆਰ ਤੇ ਵਿਹੰਗਮ ਚਾਲ ਦਾ ੫-ਪੜਾਵੀ ਵਿਵੇਚਨ ਸਹਿਤ ਪਾਠ।',
+        pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਵੱਲੋਂ ਵਰਣਿਤ ਕਾਇਆ-ਭੇਦ, ਦਸਮ ਦੁਆਰ ਤੇ ਵਿਹੰਗਮ ਚਾਲ ਦਾ ੫-ਪੜਾਵੀ ਵਿਵੇਚਨ ਸਹਿਤ ਪਾਠ।',
         en: 'Authentic text with full 5-step commentary detailing inner cosmology and Bihangam Chaal.',
       },
       verses: KAR_NAINON_DEEDAR_VERSES.map((v) => enrichVerseWith5Steps(v, 'कर नैनों दीदार')),

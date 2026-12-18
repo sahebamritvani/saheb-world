@@ -55,7 +55,7 @@ export function purifyAndAnalyzeVaniOffline(
 
   const meaning =
     language === 'pb'
-      ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਪਾਵਨ ਬਾਣੀ ਦਾ ਸਤਯਨਾਮ ਅਤੇ ਆਤਮ-ਬੋਧ ਅਨੁਸਾਰ ਸ਼ੁੱਧ ਔਫਲਾਈਨ ਰੂਪ।'
+      ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਪਾਵਨ ਬਾਣੀ ਦਾ ਸਤਯਨਾਮ ਅਤੇ ਆਤਮ-ਬੋਧ ਅਨੁਸਾਰ ਸ਼ੁੱਧ ਔਫਲਾਈਨ ਰੂਪ।'
       : language === 'en'
       ? 'Purified Sant Mat orthographic rendering harmonized with Satguru Kabir Saheb’s Satyanaam & inner awareness teachings (processed offline).'
       : 'सतगुरु कबीर साहेब की पावन वाणी का सत्यनाम एवं आंतरिक आत्म-बोध अनुसार शुद्ध ऑफ़लाइन स्वरूप।';

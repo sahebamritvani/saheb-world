@@ -20,7 +20,7 @@ export const SAKHIS_LOBH_KO_ANG: Sakhi[] = [
     transliteration: 'Bahut jatan kari keejiye, sab phal jay nasay. Kabir sanchai soom dhan, ant chor le jay.',
     bhavarth: {
       hi: 'बहुत यत्न-उद्योग से संचित किए गए धन का सब फल अंत में नष्ट ही हो जाता है। सतगुरु कबीर साहेब फरमाते हैं कि कंजूस व्यक्ति लोभ करके जीवन-भर धन जोड़ता रहता है और अंत में उस धन को चोर-लुटेरे ले जाते हैं।',
-      pb: 'ਬਹੁਤ ਜਤਨ ਕਰ ਕੇ ਇਕੱਠੇ ਕੀਤੇ ਧਨ ਦਾ ਸਾਰਾ ਫਲ ਅੰਤ ਵਿੱਚ ਨਸ਼ਟ ਹੋ ਜਾਂਦਾ ਹੈ। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਕੰਜੂਸ ਮਨੁੱਖ ਲੋਭ ਕਰ ਕੇ ਉਮਰ ਭਰ ਧਨ ਜੋੜਦਾ ਰਹਿੰਦਾ ਹੈ ਅਤੇ ਅੰਤ ਵਿੱਚ ਉਸ ਧਨ ਨੂੰ ਚੋਰ-ਡਾਕੂ ਲੈ ਜਾਂਦੇ ਹਨ।',
+      pb: 'ਬਹੁਤ ਜਤਨ ਕਰ ਕੇ ਇਕੱਠੇ ਕੀਤੇ ਧਨ ਦਾ ਸਾਰਾ ਫਲ ਅੰਤ ਵਿੱਚ ਨਸ਼ਟ ਹੋ ਜਾਂਦਾ ਹੈ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਕੰਜੂਸ ਮਨੁੱਖ ਲੋਭ ਕਰ ਕੇ ਉਮਰ ਭਰ ਧਨ ਜੋੜਦਾ ਰਹਿੰਦਾ ਹੈ ਅਤੇ ਅੰਤ ਵਿੱਚ ਉਸ ਧਨ ਨੂੰ ਚੋਰ-ਡਾਕੂ ਲੈ ਜਾਂਦੇ ਹਨ।',
       en: 'All the fruit of wealth gathered through painstaking effort is ultimately lost. Satguru Kabir Saheb proclaims the miser hoards riches out of greed all his life, only for thieves and plunderers to carry it away in the end.',
     },
     wordMeanings: {
@@ -52,7 +52,7 @@ export const SAKHIS_LOBH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरुदेव! मुझे लोभ और तृष्णा से बचाकर संतोष और निष्काम भक्ति का वरदान दें। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਲੋਭ ਤੋਂ ਬਚਾ ਕੇ ਸੰਤੋਖ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਲੋਭ ਤੋਂ ਬਚਾ ਕੇ ਸੰਤੋਖ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Save me from greed and discontent, and bless me with contentment and selfless devotion.'
     },
     quiz: []
@@ -129,7 +129,7 @@ export const SAKHIS_LOBH_KO_ANG: Sakhi[] = [
     transliteration: 'Jab man laaga lobh son, gaya vishai mein bhoy. Kahain kabeer vichaar ke, kehi prakaar dhan hoy.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब विचारकर समझाते हुए कहते हैं कि जब मनुष्य का मन धन के लोभ में आसक्त हो जाता है, तो वह विषयों के चक्कर में फंसकर स्वयं को विस्मृत कर दिन-रात बस यही सोचता रहता है कि किस प्रकार धन का संग्रह हो।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਵੀਚਾਰ ਕੇ ਸਮਝਾਉਂਦੇ ਹਨ ਕਿ ਜਦੋਂ ਮਨੁੱਖ ਦਾ ਮਨ ਲੋਭ ਵਿੱਚ ਫਸ ਜਾਂਦਾ ਹੈ, ਤਾਂ ਉਹ ਵਿਕਾਰਾਂ ਵਿੱਚ ਡੁੱਬ ਕੇ ਦਿਨ-ਰਾਤ ਬਸ ਇਹੋ ਸੋਚਦਾ ਰਹਿੰਦਾ ਹੈ ਕਿ ਕਿਸ ਤਰ੍ਹਾਂ ਧਨ ਇਕੱਠਾ ਕੀਤਾ ਜਾਵੇ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਵੀਚਾਰ ਕੇ ਸਮਝਾਉਂਦੇ ਹਨ ਕਿ ਜਦੋਂ ਮਨੁੱਖ ਦਾ ਮਨ ਲੋਭ ਵਿੱਚ ਫਸ ਜਾਂਦਾ ਹੈ, ਤਾਂ ਉਹ ਵਿਕਾਰਾਂ ਵਿੱਚ ਡੁੱਬ ਕੇ ਦਿਨ-ਰਾਤ ਬਸ ਇਹੋ ਸੋਚਦਾ ਰਹਿੰਦਾ ਹੈ ਕਿ ਕਿਸ ਤਰ੍ਹਾਂ ਧਨ ਇਕੱਠਾ ਕੀਤਾ ਜਾਵੇ।',
       en: 'Kabir reflects and explains that when a person\'s mind becomes addicted to greed, it sinks into worldly attachments, forgetting self-realization and endlessly obsessing over how to acquire more riches.'
     },
     wordMeanings: {
@@ -158,7 +158,7 @@ export const SAKHIS_LOBH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरा मन भौतिक प्रपंचों से हटकर आपके अमर नाम-धन में लीन हो।',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਮਨ ਨੂੰ ਆਪਣੇ ਨਾਮ ਨਾਲ ਜੋੜੋ।',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਮਨ ਨੂੰ ਆਪਣੇ ਨਾਮ ਨਾਲ ਜੋੜੋ।',
       en: 'O Satguru! Detach my mind from worldly greed and anchor it in Your eternal wealth of Holy Name.'
     },
     quiz: []
@@ -264,7 +264,7 @@ export const SAKHIS_LOBH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे परम सतगुरु! मुझे लोभ की सूक्ष्म लार से बचाकर निर्मल ज्ञान का प्रकाश दें। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਪਰਮ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਲੋਭ ਤੋਂ ਬਚਾ ਕੇ ਸੱਚਾ ਗਿਆਨ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਪਰਮ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਲੋਭ ਤੋਂ ਬਚਾ ਕੇ ਸੱਚਾ ਗਿਆਨ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Supreme Satguru! Protect me from the subtle coils of greed and grant me the pure light of Wisdom.'
     },
     quiz: []

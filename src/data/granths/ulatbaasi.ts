@@ -5,17 +5,17 @@ export const ULATBAASI_GRANTH: MasterGranth = {
   "slug": "ulatbaasi",
   "title": {
     "hi": "सतगुरु कबीर उलटबांसी ग्रन्थ",
-    "pb": "ਸਤਿਗੁਰੂ ਕਬੀਰ ਉਲਟਬਾਂਸੀ ਗ੍ਰੰਥ",
+    "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਉਲਟਬਾਂਸੀ ਗ੍ਰੰਥ",
     "en": "Satguru Kabir Ulatbaasi Granth"
   },
   "shortTitle": {
     "hi": "सतगुरु कबीर उलटबांसी",
-    "pb": "ਸਤਿਗੁਰੂ ਕਬੀਰ ਉਲਟਬਾਂਸੀ",
+    "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਉਲਟਬਾਂਸੀ",
     "en": "Satguru Kabir Ulatbaasi"
   },
   "subtitle": {
     "hi": "सतगुरु कबीर साहेब की अलौकिक उलटबांसियां विस्तृत यौगिक व आध्यात्मिक अर्थ सहित। गूढ़ दार्शनिक विरोधाभास, आध्यात्मिक पहेलियाँ एवं आंतरिक योग का प्रामाणिक रहस्य उद्घाटन।",
-    "pb": "ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀਆਂ ਅਲੌਕਿਕ ਉਲਟਬਾਂਸੀਆਂ ਵਿਸਤ੍ਰਿਤ ਯੌਗਿਕ ਅਤੇ ਅਧਿਆਤਮਕ ਅਰਥ ਸਹਿਤ।",
+    "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀਆਂ ਅਲੌਕਿਕ ਉਲਟਬਾਂਸੀਆਂ ਵਿਸਤ੍ਰਿਤ ਯੌਗਿਕ ਅਤੇ ਅਧਿਆਤਮਕ ਅਰਥ ਸਹਿਤ।",
     "en": "Satguru Kabir Saheb's mystical inversions with detailed yogic & spiritual interpretations."
   },
   "category": "rahasya",
@@ -30,7 +30,7 @@ export const ULATBAASI_GRANTH: MasterGranth = {
   },
   "description": {
     "hi": "।।सत्यनाम।।\nसतगुरु कबीर साहेब की अलौकिक उलटबांसियां विस्तृत यौगिक व आध्यात्मिक अर्थ सहित। गूढ़ दार्शनिक विरोधाभास, आध्यात्मिक पहेलियाँ एवं आंतरिक योग का संपूर्ण २५० पदों (५ अध्याय) का प्रामाणिक रहस्य उद्घाटन।",
-    "pb": "॥ ਸਤਯਨਾਮ ॥\nਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀਆਂ ਅਲੌਕਿਕ ਉਲਟਬਾਂਸੀਆਂ ਵਿਸਤ੍ਰਿਤ ਯੌਗਿਕ ਵ ਅਧਿਆਤਮਕ ਅਰਥ ਸਹਿਤ। ਗੂੜ੍ਹ ਅਧਿਆਤਮਕ ਬੁਝਾਰਤਾਂ ਅਤੇ ਯੋਗ ਰਹੱਸ (੨੫੦ ਪਦ, ੫ ਅਧਿਆਇ)।",
+    "pb": "॥ ਸਤਯਨਾਮ ॥\nਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀਆਂ ਅਲੌਕਿਕ ਉਲਟਬਾਂਸੀਆਂ ਵਿਸਤ੍ਰਿਤ ਯੌਗਿਕ ਵ ਅਧਿਆਤਮਕ ਅਰਥ ਸਹਿਤ। ਗੂੜ੍ਹ ਅਧਿਆਤਮਕ ਬੁਝਾਰਤਾਂ ਅਤੇ ਯੋਗ ਰਹੱਸ (੨੫੦ ਪਦ, ੫ ਅਧਿਆਇ)।",
     "en": "|| Satyanaam ||\nSatguru Kabir Saheb’s mystical inversions with detailed yogic & spiritual interpretations. Complete 250 esoteric paradoxes across 5 chapters."
   },
   "chapters": [
@@ -276,7 +276,7 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           },
           "bhavarth": {
             "hi": "सतगुरु कबीर साहेब बाहरी मूर्तिपूजा पर करारी चोट कर रहे हैं। परमात्मा किसी निर्जीव पत्थर में नहीं, बल्कि हर जीवित मनुष्य के भीतर वास करता है। कर्म ऐसा होना चाहिए जिससे संसार का भला हो, न कि सिर्फ दिखावे का पाखंड।",
-            "pb": "ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਬਾਹਰੀ ਮੂਰ੍ਤਿਪੂਜਾ ਪਰ ਕਰਾਰੀ ਚोਟ ਕਰ ਰਹੇ ਹैਂ । ਪਰਮਾਤ੍ਮਾ ਕਿਸੀ ਨਿਰ੍ਜੀਵ ਪਤ੍ਥਰ ਮੇਂ ਨਹੀਂ, ਬਲ੍ਕਿ ਹਰ ਜੀਵਿਤ ਮਨੁਸ਼੍ਯ ਕੇ ਭੀਤਰ ਵਾਸ ਕਰਤਾ ਹै । ਕਰ੍ਮ ਐਸਾ ਹोਨਾ ਚਾਹਿਏ ਜਿਸਸੇ ਸਂਸਾਰ ਕਾ ਭਲਾ ਹो, ਨ ਕਿ ਸਿਰ੍ਫ ਦਿਖਾਵੇ ਕਾ ਪਾਖਂਡ ।",
+            "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਬਾਹਰੀ ਮੂਰ੍ਤਿਪੂਜਾ ਪਰ ਕਰਾਰੀ ਚोਟ ਕਰ ਰਹੇ ਹैਂ । ਪਰਮਾਤ੍ਮਾ ਕਿਸੀ ਨਿਰ੍ਜੀਵ ਪਤ੍ਥਰ ਮੇਂ ਨਹੀਂ, ਬਲ੍ਕਿ ਹਰ ਜੀਵਿਤ ਮਨੁਸ਼੍ਯ ਕੇ ਭੀਤਰ ਵਾਸ ਕਰਤਾ ਹै । ਕਰ੍ਮ ਐਸਾ ਹोਨਾ ਚਾਹਿਏ ਜਿਸਸੇ ਸਂਸਾਰ ਕਾ ਭਲਾ ਹो, ਨ ਕਿ ਸਿਰ੍ਫ ਦਿਖਾਵੇ ਕਾ ਪਾਖਂਡ ।",
             "en": "Spiritual Insight: kbeer saaheb baahree moortipoojaa pr kraaree chot kr rhe hain | prmaatmaa kisee nirjeev ptthr men nheen, blki hr jeevit mnushy ke bheetr vaas krtaa hai | krm aisaa honaa chaahie jisse snsaar kaa bhlaa ho, n ki sirph dikhaave kaa paakhnd |"
           }
         },
@@ -489,7 +489,7 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           },
           "bhavarth": {
             "hi": "यहाँ 'पाप' का अर्थ है 'पा-प' यानी 'पाना' + 'पद' (परम पद)। जो साधक उस परम पद को प्राप्त कर लेता है, उसे ही हरि मिलते हैं। सतगुरु कबीर साहेब संसारी पाप की नहीं, बल्कि परम पद को पाने की बात कर रहे हैं।",
-            "pb": "ਯਹਾਁ 'ਪਾਪ' ਕਾ ਅਰ੍ਥ ਹै 'ਪਾ-ਪ' ਯਾਨੀ 'ਪਾਨਾ' + 'ਪਦ' (ਪਰਮ ਪਦ) । ਜो ਸਾਧਕ ਉਸ ਪਰਮ ਪਦ ਕो ਪ੍ਰਾਪ੍ਤ ਕਰ ਲੇਤਾ ਹै, ਉਸੇ ਹੀ ਹਰਿ ਮਿਲਤੇ ਹैਂ । ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸਂਸਾਰੀ ਪਾਪ ਕੀ ਨਹੀਂ, ਬਲ੍ਕਿ ਪਰਮ ਪਦ ਕो ਪਾਨੇ ਕੀ ਬਾਤ ਕਰ ਰਹੇ ਹैਂ ।",
+            "pb": "ਯਹਾਁ 'ਪਾਪ' ਕਾ ਅਰ੍ਥ ਹै 'ਪਾ-ਪ' ਯਾਨੀ 'ਪਾਨਾ' + 'ਪਦ' (ਪਰਮ ਪਦ) । ਜो ਸਾਧਕ ਉਸ ਪਰਮ ਪਦ ਕो ਪ੍ਰਾਪ੍ਤ ਕਰ ਲੇਤਾ ਹै, ਉਸੇ ਹੀ ਹਰਿ ਮਿਲਤੇ ਹैਂ । ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸਂਸਾਰੀ ਪਾਪ ਕੀ ਨਹੀਂ, ਬਲ੍ਕਿ ਪਰਮ ਪਦ ਕो ਪਾਨੇ ਕੀ ਬਾਤ ਕਰ ਰਹੇ ਹैਂ ।",
             "en": "Spiritual Insight: yhaan 'paap' kaa arth hai 'paa-p' yaanee 'paanaa' + 'pd' (prm pd) | jo saadhk us prm pd ko praapt kr letaa hai, use hee hri milte hain | kbeer saaheb snsaaree paap kee nheen, blki prm pd ko paane kee baat kr rhe hain |"
           }
         },
@@ -799,7 +799,7 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           },
           "bhavarth": {
             "hi": "सतगुरु कबीर साहेब समझाते हैं कि जिसे हम ब्रह्मांड कहते हैं, वह सब इस मानव शरीर के भीतर ही मौजूद है। अनंत चेतना का जल और ध्यान के दिव्य प्रकाश इसी शरीर में छिपे हैं।",
-            "pb": "ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸਮਝਾਉਂਦੇ ਹਨ ਕਿ ਜੋ ਬ੍ਰਹਮੰਡ ਵਿੱਚ ਹੈ ਉਹ ਸਭ ਸਰੀਰ ਵਿੱਚ ਹੀ ਮੌਜੂਦ ਹੈ।",
+            "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸਮਝਾਉਂਦੇ ਹਨ ਕਿ ਜੋ ਬ੍ਰਹਮੰਡ ਵਿੱਚ ਹੈ ਉਹ ਸਭ ਸਰੀਰ ਵਿੱਚ ਹੀ ਮੌਜੂਦ ਹੈ।",
             "en": "Satguru Kabir Saheb explains that whatever exists in the universe is present right within the human body."
           }
         },
@@ -1019,7 +1019,7 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           },
           "bhavarth": {
             "hi": "सतगुरु ज्ञान का ऐसा धोबी है जो किसी बाहरी पानी या साबुन के बिना केवल सत्यनाम के सिमरन से जीव के मन पर जन्म-जन्मांतर से जमे विकारों व पापों के मैल को नष्ट कर देता है।",
-            "pb": "ਸਤਿਗੁਰੂ ਨਾਮ ਸਿਮਰਨ ਨਾਲ ਜਨਮਾਂ-ਜਨਮਾਂ ਦੇ ਪਾਪ ਮਿਟਾ ਦਿੰਦਾ ਹੈ।",
+            "pb": "ਸਤਗੁਰੂ ਨਾਮ ਸਿਮਰਨ ਨਾਲ ਜਨਮਾਂ-ਜਨਮਾਂ ਦੇ ਪਾਪ ਮਿਟਾ ਦਿੰਦਾ ਹੈ।",
             "en": "Satguru cleanses accumulated mental impurities of births without external tools, solely through Naam Simran."
           }
         },
@@ -1161,11 +1161,11 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           "lines": {
             "hi": [
               "सुई की नोक पर हस्ती समाना, राई में पर्वत ओट।",
-              "कहै कबीर सुनो हो संतो, यह सद्गुरु की चोट॥"
+              "कहै कबीर सुनो हो संतो, यह सतगुरुु की चोट॥"
             ],
             "pb": [
               "ਸੂਈ ਕੀ ਨੋਕ ਪਰ ਹਸਤੀ ਸਮਾਨਾ, ਰਾਈ ਵਿੱਚ ਪਰਵਤ ਓਟ।",
-              "ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਹੋ ਸੰਤੋ, ਇਹ ਸਦਗੁਰੂ ਕੀ ਚੋਟ॥"
+              "ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਹੋ ਸੰਤੋ, ਇਹ ਸਤਗੁਰੂ ਕੀ ਚੋਟ॥"
             ],
             "en": [
               "An elephant fits on a needle's tip, a mountain hides behind a mustard seed. Says Kabir listen saints, this is Satguru's blow."
@@ -1173,7 +1173,7 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           },
           "bhavarth": {
             "hi": "जब सतगुरु के ज्ञान का बाण लगता है, तो मन इतना सूक्ष्म व एकाग्र हो जाता है कि पहाड़ जैसे कर्मों के बोझ और हाथी जैसे विशाल अहंकार को पल भर में समेटकर शून्य कर देता है।",
-            "pb": "ਸਤਿਗੁਰੂ ਦੇ ਗਿਆਨ ਨਾਲ ਮਨ ਸੂਖਮ ਹੁੰਦਾ ਹੈ ਅਤੇ ਹੰਕਾਰ ਮਿਟ ਜਾਂਦਾ ਹੈ।",
+            "pb": "ਸਤਗੁਰੂ ਦੇ ਗਿਆਨ ਨਾਲ ਮਨ ਸੂਖਮ ਹੁੰਦਾ ਹੈ ਅਤੇ ਹੰਕਾਰ ਮਿਟ ਜਾਂਦਾ ਹੈ।",
             "en": "Satguru's wisdom strikes the heart, making consciousness so subtle that mountain-like karmic burdens vanish into Shunyata."
           }
         },
@@ -1622,7 +1622,7 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           "lines": {
             "hi": [
               "उहाँ न चंदा न सूर उगा है, फिर भी होत उजियारा।",
-              "कहै कबीर सोई घर मेरा, जहाँ साहिब का दरबारा॥"
+              "कहै कबीर सोई घर मेरा, जहाँ साहेब का दरबारा॥"
             ],
             "pb": [
               "ਉਹਾਂ ਨ ਚੰਦਾ ਨ ਸੂਰ ਉਗਾ ਹੈ, ਫਿਰ ਭੀ ਹੋਤ ਉਜਿਆਰਾ।",
@@ -2008,7 +2008,7 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           },
           "bhavarth": {
             "hi": "यह बीज परमात्मा का \"शब्द\" या \"नाम-तत्व\" है। इसे उगाने हेतु बाहरी मिट्टी या कर्मकाण्ड की जरूरत नहीं। जब सतगुरु साधक के निष्पाप हृदय में नाम का बीज बोते हैं, तो वह स्वतः अंकुरित होकर मोक्ष फल देता है।",
-            "pb": "ਸਤਿਗੁਰੂ ਜਦੋਂ ਨਾਮ ਬੀਜ ਹਿਰਦੇ ਵਿੱਚ ਬੀਜਦੇ ਹਨ, ਤਾਂ ਉਹ ਆਪਣੇ ਆਪ ਪ੍ਰਗਟ ਹੋ ਕੇ ਮੁਕਤੀ ਦਾ ਫਲ ਦਿੰਦਾ ਹੈ।",
+            "pb": "ਸਤਗੁਰੂ ਜਦੋਂ ਨਾਮ ਬੀਜ ਹਿਰਦੇ ਵਿੱਚ ਬੀਜਦੇ ਹਨ, ਤਾਂ ਉਹ ਆਪਣੇ ਆਪ ਪ੍ਰਗਟ ਹੋ ਕੇ ਮੁਕਤੀ ਦਾ ਫਲ ਦਿੰਦਾ ਹੈ।",
             "en": "Satguru plants the divine Naam seed in the pure heart, where it spontaneously sprouts without material rituals, yielding liberation."
           }
         },
@@ -2106,11 +2106,11 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           "lines": {
             "hi": [
               "मूस ने लोहे की सांकल तोड़ी, हस्ती खड़ा हैरान।",
-              "कहै कबीर सुनो भाई संतो, यह सद्गुरु का ग्यान॥"
+              "कहै कबीर सुनो भाई संतो, यह सतगुरुु का ग्यान॥"
             ],
             "pb": [
               "ਮੂਸ ਨੇ ਲੋਹੇ ਕੀ ਸਾਂਕਲ ਤੋੜੀ, ਹਸਤੀ ਖੜ੍ਹਾ ਹੈਰਾਨ।",
-              "ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਸਦਗੁਰੂ ਕਾ ਗਿਆਨ॥"
+              "ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਸਤਗੁਰੂ ਕਾ ਗਿਆਨ॥"
             ],
             "en": [
               "Mouse broke open the heavy iron chain, the colossal elephant stands astonished. Says Kabir listen saints, this is Satguru's wisdom."
@@ -2140,7 +2140,7 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           },
           "bhavarth": {
             "hi": "यहाँ धोबी सतगुरु हैं। वे किसी बाहरी नदी या साबुन का उपयोग नहीं करते, बल्कि अपने ज्ञान-उपदेश व सत्यनाम सिमरन से साधक के अंतःकरण पर जन्म-जन्मांतर से जमे विकारों को धोकर निर्मल कर देते हैं।",
-            "pb": "ਸਤਿਗੁਰੂ ਨਾਮ ਸਿਮਰਨ ਨਾਲ ਜਨਮਾਂ-ਜਨਮਾਂ ਦੇ ਪਾਪ ਮਿਟਾ ਦਿੰਦੇ ਹਨ।",
+            "pb": "ਸਤਗੁਰੂ ਨਾਮ ਸਿਮਰਨ ਨਾਲ ਜਨਮਾਂ-ਜਨਮਾਂ ਦੇ ਪਾਪ ਮਿਟਾ ਦਿੰਦੇ ਹਨ।",
             "en": "Satguru cleanses accumulated mental impurities of births using the spiritual soap of Naam remembrance."
           }
         },
@@ -2282,7 +2282,7 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           "lines": {
             "hi": [
               "सुई की नोक पर नाचै संसारा, राई में ब्रह्मांड समाया।",
-              "कहै कबीर सुनो भाई संतो, यह साहिब की माया॥"
+              "कहै कबीर सुनो भाई संतो, यह साहेब की माया॥"
             ],
             "pb": [
               "ਸੂਈ ਕੀ ਨੋਕ ਪਰ ਨਾਚੈ ਸੰਸਾਰਾ, ਰਾਈ ਵਿੱਚ ਬ੍ਰਹਮੰਡ ਸਮਾਯਾ।",
@@ -2567,7 +2567,7 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           "lines": {
             "hi": [
               "बिनु पग पर्वत चढ़ि गया, बिना पंख अकास।",
-              "कहै कबीर सुनो भाई संतो, सोई साहिब का दास॥"
+              "कहै कबीर सुनो भाई संतो, सोई साहेब का दास॥"
             ],
             "pb": [
               "ਬਿਨੁ ਪਗ ਪਰਵਤ ਚੜ੍ਹਿ ਗਯਾ, ਬਿਨਾ ਪੰਖ ਅਕਾਸ।",
@@ -2655,7 +2655,7 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           "lines": {
             "hi": [
               "बछरू की एक हूक सुनि, सिंह भागि गयो दूर।",
-              "कहै कबीर सुनो भाई संतो, साहिब मिला हजूर॥"
+              "कहै कबीर सुनो भाई संतो, साहेब मिला हजूर॥"
             ],
             "pb": [
               "ਬਛਰੂ ਕੀ ਇਕ ਹੂਕ ਸੁਨਿ, ਸਿੰਘ ਭਾਗਿ ਗਯੋ ਦੂਰ।",
@@ -2963,11 +2963,11 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           "lines": {
             "hi": [
               "चींटी के मुख में हस्ती समाना, राई में पर्वत ओट।",
-              "कहै कबीर सुनो भाई संतो, यह सद्गुरु की चोट॥"
+              "कहै कबीर सुनो भाई संतो, यह सतगुरुु की चोट॥"
             ],
             "pb": [
               "ਚੀਂਟੀ ਕੇ ਮੁਖ ਵਿੱਚ ਹਸਤੀ ਸਮਾਨਾ, ਰਾਈ ਵਿੱਚ ਪਰਵਤ ਓਟ।",
-              "ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਸਦਗੁਰੂ ਕੀ ਚੋਟ॥"
+              "ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਸਤਗੁਰੂ ਕੀ ਚੋਟ॥"
             ],
             "en": [
               "Inside the ant's mouth a giant elephant fits, mountain hides behind a mustard seed. Says Kabir listen saints, this is Satguru's wisdom blow."
@@ -3007,7 +3007,7 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           "lines": {
             "hi": [
               "सागर घट के भीतर डूबा, बुझ गई जनम की प्यास।",
-              "कहै कबीर सुनो भाई संतो, सोई साहिब का दास॥"
+              "कहै कबीर सुनो भाई संतो, सोई साहेब का दास॥"
             ],
             "pb": [
               "ਸਾਗਰ ਘਟ ਕੇ ਭੀਤਰ ਡੂਬਾ, ਬੁਝ ਗਈ ਜਨਮ ਕੀ ਪਿਆਸ।",
@@ -3205,11 +3205,11 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           "lines": {
             "hi": [
               "मूस ने लोहे की सांकल तोड़ी, हस्ती खड़ा हैरान।",
-              "कहै कबीर सुनो भाई संतो, यह सद्गुरु का ग्यान॥"
+              "कहै कबीर सुनो भाई संतो, यह सतगुरुु का ग्यान॥"
             ],
             "pb": [
               "ਮੂਸ ਨੇ ਲੋਹੇ ਕੀ ਸਾਂਕਲ ਤੋੜੀ, ਹਸਤੀ ਖੜਾ ਹੈਰਾਨ।",
-              "ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਸਦਗੁਰੂ ਕਾ ਗ੍ਯਾਨ॥"
+              "ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਸਤਗੁਰੂ ਕਾ ਗ੍ਯਾਨ॥"
             ],
             "en": [
               "Mouse broke the iron chain, elephant stood bewildered. Says Kabir listen saints, this is the wisdom of True Master."
@@ -3239,7 +3239,7 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           },
           "bhavarth": {
             "hi": "यहाँ धोबी सतगुरु हैं और घाट संसारी कर्मकांड। सतगुरु किसी बाहरी नदी या साबुन का उपयोग नहीं करते, बल्कि अपने ज्ञान-उपदेश और सत्यनाम के सिमरन से साधक के अंतःकरण पर जमे विकारों को पूरी तरह धोकर निर्मल कर देते हैं।",
-            "pb": "ਸਤਿਗੁਰੂ ਆਪਣੇ ਗਿਆਨ ਅਤੇ ਨਾਮ-ਸਿਮਰਨ ਨਾਲ ਮਨੁੱਖ ਦੇ ਮਨ ਦੇ ਵਿਕਾਰ ਧੋ ਦਿੰਦੇ ਹਨ।",
+            "pb": "ਸਤਗੁਰੂ ਆਪਣੇ ਗਿਆਨ ਅਤੇ ਨਾਮ-ਸਿਮਰਨ ਨਾਲ ਮਨੁੱਖ ਦੇ ਮਨ ਦੇ ਵਿਕਾਰ ਧੋ ਦਿੰਦੇ ਹਨ।",
             "en": "The washerman is Satguru; outer ghats are religious rituals. Without physical water or soap, Satguru cleanses age-old mental filth via the Holy Word."
           }
         },
@@ -3381,7 +3381,7 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           "lines": {
             "hi": [
               "सुई की नोक पर नाचै संसारा, राई में ब्रह्मांड समाया।",
-              "कहै कबीर सुनो भाई संतो, यह साहिब की माया॥"
+              "कहै कबीर सुनो भाई संतो, यह साहेब की माया॥"
             ],
             "pb": [
               "ਸੂਈ ਕੀ ਨੋਕ ਪਰ ਨਾਚੈ ਸੰਸਾਰਾ, ਰਾਈ ਮੇਂ ਬ੍ਰਹ੍ਮਾਂਡ ਸਮਾਯਾ।",
@@ -3534,11 +3534,11 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           "lines": {
             "hi": [
               "अंधे ने एक हीरा परखा, जौहरी भया हैरान।",
-              "कहै कबीर सुनो भाई संतो, यह सद्गुरु का ग्यान॥"
+              "कहै कबीर सुनो भाई संतो, यह सतगुरुु का ग्यान॥"
             ],
             "pb": [
               "ਅੰਧੇ ਨੇ ਏਕ ਹੀਰਾ ਪਰਖਾ, ਜੌਹਰੀ ਭਯਾ ਹੈਰਾਨ।",
-              "ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਸਦਗੁਰੂ ਕਾ ਗ੍ਯਾਨ॥"
+              "ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਸਤਗੁਰੂ ਕਾ ਗ੍ਯਾਨ॥"
             ],
             "en": [
               "Blind man evaluated a diamond, leaving jeweller astonished. Says Kabir listen saints, this is the wisdom of True Master."
@@ -3798,7 +3798,7 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           "lines": {
             "hi": [
               "बिनु पग पर्वत चढ़ि गया, बिना पंख अकास।",
-              "कहै कबीर सुनो भाई संतो, सोई साहिब का दास॥"
+              "कहै कबीर सुनो भाई संतो, सोई साहेब का दास॥"
             ],
             "pb": [
               "ਬਿਨੁ ਪਗ ਪਰਵਤ ਚੜ੍ਹਿ ਗਯਾ, ਬਿਨਾ ਪੰਖ ਅਕਾਸ।",
@@ -3886,7 +3886,7 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           "lines": {
             "hi": [
               "मुर्गे की एक बांग सुनि, काल भागि गयो दूर।",
-              "कहै कबीर सुनो हो संतो, साहिब मिला हजूर॥"
+              "कहै कबीर सुनो हो संतो, साहेब मिला हजूर॥"
             ],
             "pb": [
               "ਮੁਰਗੇ ਕੀ ਏਕ ਬਾਂਗ ਸੁਨਿ, ਕਾਲ ਭਾਗਿ ਗਯੋ ਦੂਰ।",
@@ -4018,11 +4018,11 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           "lines": {
             "hi": [
               "मूस ने लोहे की जंजीर चबाई, हस्ती खड़ा हैरान।",
-              "कहै कबीर सुनो भाई संतो, यह सद्गुरु का ग्यान॥"
+              "कहै कबीर सुनो भाई संतो, यह सतगुरुु का ग्यान॥"
             ],
             "pb": [
               "ਮੂਸ ਨੇ ਲੋਹੇ ਕੀ ਜੰਜੀਰ ਚਬਾਈ, ਹਸਤੀ ਖੜਾ ਹੈਰਾਨ।",
-              "ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਸਦਗੁਰੂ ਕਾ ਗ੍ਯਾਨ॥"
+              "ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਸਤਗੁਰੂ ਕਾ ਗ੍ਯਾਨ॥"
             ],
             "en": [
               "Mouse chewed through the iron chain, elephant stood bewildered. Says Kabir listen saints, this is the wisdom of True Master."
@@ -4118,7 +4118,7 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           },
           "bhavarth": {
             "hi": "सूखा तरुवर यहाँ सतगुरु या विरक्त संत का शरीर है जो बाहर से संसार के भोगों के लिए बिल्कुल सूखा (उदासीन) दिखता है। लेकिन उनके मुख से ज्ञान-अमृत बरसता है। विडंबना यह है कि अज्ञानी जीवों का हृदय (धरती) इतना कठोर होता है कि वह ज्ञान-वर्षा के बाद भी सूखा रहता है।",
-            "pb": "ਸਤਿਗੁਰੂ ਆਪਣੇ ਗਿਆਨ ਨਾਲ ਅੰਮ੍ਰਿਤ ਵਰ੍ਹਾਉਂਦੇ ਹਨ, ਪਰ ਸੰਸਾਰੀ ਮਨੁੱਖ ਦਾ ਹਿਰਦਾ ਸੁੱਕਾ ਹੀ ਰਹਿੰਦਾ ਹੈ।",
+            "pb": "ਸਤਗੁਰੂ ਆਪਣੇ ਗਿਆਨ ਨਾਲ ਅੰਮ੍ਰਿਤ ਵਰ੍ਹਾਉਂਦੇ ਹਨ, ਪਰ ਸੰਸਾਰੀ ਮਨੁੱਖ ਦਾ ਹਿਰਦਾ ਸੁੱਕਾ ਹੀ ਰਹਿੰਦਾ ਹੈ।",
             "en": "The dry tree is the detached Satguru. From Him flows torrents of Divine Wisdom, yet hardened unreceptive worldly hearts remain dery and unbent."
           }
         },
@@ -4304,7 +4304,7 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           "lines": {
             "hi": [
               "सुई की नोक पर नाचै संसारा, राई में ब्रह्मांड समाया।",
-              "कहै कबीर सुनो भाई संतो, यह साहिब की माया॥"
+              "कहै कबीर सुनो भाई संतो, यह साहेब की माया॥"
             ],
             "pb": [
               "ਸੂਈ ਕੀ ਨੋਕ ਪਰ ਨਾਚੈ ਸੰਸਾਰਾ, ਰਾਈ ਮੇਂ ਬ੍ਰਹ੍ਮਾਂਡ ਸਮਾਯਾ।",
@@ -4677,7 +4677,7 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           "lines": {
             "hi": [
               "घोर अंधेरी रैनि में, ऊग्या कोटि भानु प्रकास।",
-              "कहै कबीर सोई घर मेरा, जहाँ साहिब का निवास॥"
+              "कहै कबीर सोई घर मेरा, जहाँ साहेब का निवास॥"
             ],
             "pb": [
               "ਘੋਰ ਅੰਧੇਰੀ ਰੈਨਿ ਮੇਂ, ਊਗ੍ਯਾ ਕੋਟਿ ਭਾਨੁ ਪ੍ਰਕਾਸ।",
@@ -4765,11 +4765,11 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           "lines": {
             "hi": [
               "मूस ने लोहे की कँडी निगली, हस्ती खड़ा हैरान।",
-              "कहै कबीर सुनो भाई संतो, यह अद्भुत सद्गुरु ग्यान॥"
+              "कहै कबीर सुनो भाई संतो, यह अद्भुत सतगुरुु ग्यान॥"
             ],
             "pb": [
               "ਮੂਸ ਨੇ ਲੋਹੇ ਕੀ ਕੰਡੀ ਨਿਗਲੀ, ਹਸਤੀ ਖੜਾ ਹੈਰਾਨ।",
-              "ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਅਦਭੁਤ ਸਦਗੁਰੂ ਗ੍ਯਾਨ॥"
+              "ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਅਦਭੁਤ ਸਤਗੁਰੂ ਗ੍ਯਾਨ॥"
             ],
             "en": [
               "Mouse swallowed the iron scale/rod whole, elephant stood astonished. Says Kabir listen saints, this is wondrous wisdom of True Master."
@@ -4897,11 +4897,11 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           "lines": {
             "hi": [
               "बछरू उलटि के पिता को जनमा, गइया खड़ी हैरान।",
-              "कहै कबीर सुनो भाई संतो, यह अद्भुत सद्गुरु ग्यान॥"
+              "कहै कबीर सुनो भाई संतो, यह अद्भुत सतगुरुु ग्यान॥"
             ],
             "pb": [
               "ਬਛਰੂ ਉਲਟਿ ਕੇ ਪਿਤਾ ਕੋ ਜਨਮਾ, ਗਇਆ ਖੜੀ ਹੈਰਾਨ।",
-              "ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਅਦਭੁਤ ਸਦਗੁਰੂ ਗਿਆਨ॥"
+              "ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਅਦਭੁਤ ਸਤਗੁਰੂ ਗਿਆਨ॥"
             ],
             "en": [
               "Calf in reverse gave birth to its father bull, cow stands astonished. Says Kabir listen saints, this is wondrous Guru wisdom."
@@ -5117,11 +5117,11 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           "lines": {
             "hi": [
               "जल की मछली अकासे चढ़ी, गगन मंडल महँ बास।",
-              "कहै कबीर सुनो भाई संतो, यह सद्गुरु का पास॥"
+              "कहै कबीर सुनो भाई संतो, यह सतगुरुु का पास॥"
             ],
             "pb": [
               "ਜਲ ਕੀ ਮੱਛਲੀ ਅਕਾਸੇ ਚੜ੍ਹੀ, ਗਗਨ ਮੰਡਲ ਮਹੰ ਬਾਸ।",
-              "ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਯਹ ਸਦਗੁਰੂ ਕਾ ਪਾਸ॥"
+              "ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਯਹ ਸਤਗੁਰੂ ਕਾ ਪਾਸ॥"
             ],
             "en": [
               "The water fish climbed into the sky, taking abode in the celestial realm. Says Kabir, listen O saints, this is the proximity of the True Guru."
@@ -5227,11 +5227,11 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           "lines": {
             "hi": [
               "सूखी झाड़ी फूलिए, बिनु ऋतु फले रसाल।",
-              "कहै कबीर सोई समझे, जो सद्गुरु का बाल॥"
+              "कहै कबीर सोई समझे, जो सतगुरुु का बाल॥"
             ],
             "pb": [
               "ਸੂਖੀ ਝਾੜੀ ਫੂਲਿਏ, ਬਿਨੁ ਰਿਤੁ ਫਲੇ ਰਸਾਲ।",
-              "ਕਹੈ ਕਬੀਰ ਸੋਈ ਸਮਝੇ, ਜੋ ਸਦਗੁਰੂ ਕਾ ਬਾਲ॥"
+              "ਕਹੈ ਕਬੀਰ ਸੋਈ ਸਮਝੇ, ਜੋ ਸਤਗੁਰੂ ਕਾ ਬਾਲ॥"
             ],
             "en": [
               "A dry thorn bush blossomed, bearing sweet juicy fruit out of season. Says Kabir, he alone comprehends who is a child of the True Guru."
@@ -5679,7 +5679,7 @@ export const ULATBAASI_GRANTH: MasterGranth = {
           },
           "bhavarth": {
             "hi": "सतगुरु कबीर साहेब यहाँ इंद्रियों से परे आत्मा के मूल स्वरूप का वर्णन कर रहे हैं। ईश्वर की साधना में जब साधक का मन अंतर्मुखी होता है, तो उसे आत्मानंद का रस चखने के लिए भौतिक जीभ की और भगवान की भीतरी आवाज़ सुनने के लिए बाहरी कानों की जरूरत नहीं पड़ती। आत्मा स्वयं ही उस परम आनंद का अनुभव कर लेती है।",
-            "pb": "ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸੱਚੀ ਸਾਧਨਾ ਇੰਦਰੀਆਂ ਦੇ ਸੁਆਦਾਂ ਤੋਂ ਉੱਪਰ ਉੱਠਣ ਵਿੱਚ ਹੈ। ਜਦੋਂ ਸੁਰਤ ਅੰਤਰਮੁਖੀ ਹੁੰਦੀ ਹੈ, ਤਾਂ ਆਤਮਾ ਬਿਨਾਂ ਜੀਭ ਦੇ ਪਰਮ ਰਸ (ਨਾਮ-ਅੰਮ੍ਰਿਤ) ਚੱਖਦੀ ਹੈ ਅਤੇ ਬਿਨਾਂ ਕੰਨਾਂ ਦੇ ਉਹ ਅਨਹਦ ਨਾਦ ਦਾ ਇਲਾਹੀ ਸੰਗੀਤ ਸੁਣਦੀ ਹੈ।",
+            "pb": "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸੱਚੀ ਸਾਧਨਾ ਇੰਦਰੀਆਂ ਦੇ ਸੁਆਦਾਂ ਤੋਂ ਉੱਪਰ ਉੱਠਣ ਵਿੱਚ ਹੈ। ਜਦੋਂ ਸੁਰਤ ਅੰਤਰਮੁਖੀ ਹੁੰਦੀ ਹੈ, ਤਾਂ ਆਤਮਾ ਬਿਨਾਂ ਜੀਭ ਦੇ ਪਰਮ ਰਸ (ਨਾਮ-ਅੰਮ੍ਰਿਤ) ਚੱਖਦੀ ਹੈ ਅਤੇ ਬਿਨਾਂ ਕੰਨਾਂ ਦੇ ਉਹ ਅਨਹਦ ਨਾਦ ਦਾ ਇਲਾਹੀ ਸੰਗੀਤ ਸੁਣਦੀ ਹੈ।",
             "en": "Kabir outlines the boundless nature of the Spirit transcending physical organs. In deep contemplation, as focus withdraws inward, the soul requires no physical tongue to taste the nectar of supreme bliss, nor physical ears to hear the voice of the Divine. The Spirit directly experiences its own uncaused joy and listens to the eternal vibration of the cosmos."
           }
         },

@@ -55,7 +55,7 @@ export const SAKHIS_BHRAM_VIDHVANS_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु कबीर साहेब! मुझे बाहरी भ्रमों और अंधविश्वासों से मुक्त कर अपने भीतर की चैतन्य ज्योति का दर्शन कराएँ। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ ਕਬੀਰ! ਮੈਨੂੰ ਬਾਹਰੀ ਭਰਮਾਂ ਤੋਂ ਮੁਕਤ ਕਰੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ ਕਬੀਰ! ਮੈਨੂੰ ਬਾਹਰੀ ਭਰਮਾਂ ਤੋਂ ਮੁਕਤ ਕਰੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru Kabir! Relieve me of all superficial doubts and grant me the vision of the inner spiritual flame. Saheb Bandgi Saheb!'
     },
     quiz: []
@@ -78,7 +78,7 @@ export const SAKHIS_BHRAM_VIDHVANS_KO_ANG: Sakhi[] = [
     transliteration: 'Kabir paahan pooji ke, hon chahat bhav paar. Bheeji paani bhedai nadee, boode jin sir bhaar.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि पत्थर पूजकर जो संसार-सागर से पार होना चाहते हैं, ऐसे लोग संसार-नदी में प्रविष्ट होते ही अज्ञान-रूपी पानी व विषय वासनाओं से भीगकर, सिर पर रखे कर्मों व मन की कल्पना की गठरी के भारी होते-होते डूब मरते हैं।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਪੱਥਰ ਪੂਜ ਕੇ ਜੋ ਸੰਸਾਰ ਸਾਗਰ ਤੋਂ ਪਾਰ ਹੋਣਾ ਚਾਹੁੰਦੇ ਹਨ, ਉਹ ਜੀਵ ਸੰਸਾਰ ਰੂਪੀ ਨਦੀ ਵਿੱਚ ਵੜਦਿਆਂ ਹੀ ਅਗਿਆਨਤਾ ਤੇ ਵਿਸ਼ੇ-ਵਾਸਨਾਵਾਂ ਦੇ ਭਾਰ ਨਾਲ ਡੁੱਬ ਜਾਂਦੇ ਹਨ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਪੱਥਰ ਪੂਜ ਕੇ ਜੋ ਸੰਸਾਰ ਸਾਗਰ ਤੋਂ ਪਾਰ ਹੋਣਾ ਚਾਹੁੰਦੇ ਹਨ, ਉਹ ਜੀਵ ਸੰਸਾਰ ਰੂਪੀ ਨਦੀ ਵਿੱਚ ਵੜਦਿਆਂ ਹੀ ਅਗਿਆਨਤਾ ਤੇ ਵਿਸ਼ੇ-ਵਾਸਨਾਵਾਂ ਦੇ ਭਾਰ ਨਾਲ ਡੁੱਬ ਜਾਂਦੇ ਹਨ।',
       en: 'Kabir reveals: Those who seek to cross the ocean of life by worshipping stone idols will sink. Drenched in the water of spiritual ignorance and carrying the heavy load of worldly desires and mental concepts on their heads, they go down in the midstream.',
     },
     wordMeanings: {
@@ -168,7 +168,7 @@ export const SAKHIS_BHRAM_VIDHVANS_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे प्राणदाता सतगुरु! मुझे चंचल वासनाओं के जाल से छुड़ाकर अपनी अविचल शरण प्रदान करें। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਆਪਣੇ ਚਰਨਾਂ ਦੀ ਸੱਚੀ ਆਜ਼ਾਦੀ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਆਪਣੇ ਚਰਨਾਂ ਦੀ ਸੱਚੀ ਆਜ਼ਾਦੀ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Divine Master! Rescue me from the slavery of my own desires; anchor me in Your quiet freedom. Saheb Bandgi Saheb!'
     },
     quiz: []
@@ -223,7 +223,7 @@ export const SAKHIS_BHRAM_VIDHVANS_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे यथार्थ ज्ञान प्रदाता सतगुरुदेव! मुझे कोरे बाह्य कर्मकांडों से छुड़ाकर सत्य रहस्य से अवगत कराएँ। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸੱਚੇ ਆਤਮਿਕ ਗਿਆਨ ਦਾ ਭੇਦ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸੱਚੇ ਆਤਮਿਕ ਗਿਆਨ ਦਾ ਭੇਦ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Supreme Teacher! Release me from mechanical rituals and open my inner eye to Your absolute truth. Saheb Bandgi Saheb!'
     },
     quiz: []
@@ -278,7 +278,7 @@ export const SAKHIS_BHRAM_VIDHVANS_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे दयासिंधु सतगुरुदेव! मुझे अज्ञान के इस लोह-पिंजरे से मुक्त कर अपने अमर लोक की ओर उड़ान भरने की सामर्थ्य दें। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸੰਸਾਰ ਦੇ ਬੰਧਨਾਂ ਤੋਂ ਮੁਕਤ ਕਰਕੇ ਉੱਡਣਾ ਸਿਖਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸੰਸਾਰ ਦੇ ਬੰਧਨਾਂ ਤੋਂ ਮੁਕਤ ਕਰਕੇ ਉੱਡਣਾ ਸਿਖਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Divine Master! Open the heavy doors of my illusion-cage; let my soul soar into the realm of absolute freedom. Saheb Bandgi Saheb!'
     },
     quiz: []
@@ -333,7 +333,7 @@ export const SAKHIS_BHRAM_VIDHVANS_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे विवेक के सागर सतगुरु! मेरे भीतर के अज्ञान रूपी शेर को शांत कर मुझे सत्य की गहराइयों का बोध कराएँ। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਆਪਣੇ ਅਸਲ ਆਪੇ ਦੀ ਪਛਾਣ ਕਰਵਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਆਪਣੇ ਅਸਲ ਆਪੇ ਦੀ ਪਛਾਣ ਕਰਵਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Master of wisdom! Silence the raging lion of my ego; let me see reality clearly without distortions. Saheb Bandgi Saheb!'
     },
     quiz: []
@@ -388,7 +388,7 @@ export const SAKHIS_BHRAM_VIDHVANS_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे हृदय निवासी सतगुरुदेव! मुझे मेरे अंतर के मंदिर का मार्ग दिखाएँ ताकि मैं सदा आपकी आंतरिक सन्निधि में रहूँ। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਹਿਰਦੇ ਦੇ ਮੰਦਰ ਦੇ ਦਰਸ਼ਨ ਕਰਵਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਹਿਰਦੇ ਦੇ ਮੰਦਰ ਦੇ ਦਰਸ਼ਨ ਕਰਵਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Lord of my heart! Reveal to me the golden pathway to my inner shrine, so I may rest forever in Your light. Saheb Bandgi Saheb!'
     },
     quiz: []
@@ -469,7 +469,7 @@ export const SAKHIS_BHRAM_VIDHVANS_KO_ANG: Sakhi[] = [
     transliteration: 'Kabir saaligaraam ka, mohin bharosa naahin. Kaal kahar kee chot mein, binasi jaay chhin maahin.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि पत्थर के शालिग्राम से कल्याण-प्राप्ति का बिल्कुल भी भरोसा नहीं है, क्योंकि वह तो काल की कठिन चोट से क्षण भर में नष्ट-भ्रष्ट हो जाएगा।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਪੱਥਰ ਦੇ ਸਾਲੀਗ੍ਰਾਮ \'ਤੇ ਮੈਨੂੰ ਕੋਈ ਭਰੋਸਾ ਨਹੀਂ, ਕਿਉਂਕਿ ਕਾਲ ਦੀ ਇੱਕ ਸੱਟ ਨਾਲ ਉਹ ਪਲ ਭਰ ਵਿੱਚ ਟੁੱਟ ਕੇ ਨਸ਼ਟ ਹੋ ਜਾਵੇਗਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਪੱਥਰ ਦੇ ਸਾਲੀਗ੍ਰਾਮ \'ਤੇ ਮੈਨੂੰ ਕੋਈ ਭਰੋਸਾ ਨਹੀਂ, ਕਿਉਂਕਿ ਕਾਲ ਦੀ ਇੱਕ ਸੱਟ ਨਾਲ ਉਹ ਪਲ ਭਰ ਵਿੱਚ ਟੁੱਟ ਕੇ ਨਸ਼ਟ ਹੋ ਜਾਵੇਗਾ।',
       en: 'Satguru Kabir Saheb proclaims: I place no reliance on the stone Shali-gram for my salvation. If struck by the relentless hammer of Time, it will shatter into pieces in a single fraction of a second.',
     },
     wordMeanings: {
@@ -501,7 +501,7 @@ export const SAKHIS_BHRAM_VIDHVANS_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे काल-जयी सतगुरुदेव! मुझे उस अविनाशी और शाश्वत शब्द-ज्ञान का दान दें जिसे काल भी कभी नष्ट नहीं कर सकता। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਅਮਰ ਨਾਮ ਦੀ ਦਾਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਅਮਰ ਨਾਮ ਦੀ ਦਾਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O timeless Master! Grant me the immortal sound-current that remains untouched by death and destruction. Saheb Bandgi Saheb!'
     },
     quiz: []
@@ -614,7 +614,7 @@ export const SAKHIS_BHRAM_VIDHVANS_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे लोक कल्याणकारी सतगुरु साहेब! मुझे दिखावे की निरर्थक पूजा से मुक्त कर जीवों की निष्काम सेवा का वरदान दें। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਦਿਖਾਵੇ ਦੀ ਪੂਜਾ ਤੋਂ ਬਚਾ ਕੇ ਸੇਵਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਦਿਖਾਵੇ ਦੀ ਪੂਜਾ ਤੋਂ ਬਚਾ ਕੇ ਸੇਵਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Benevolent Master! Save me from hollow displays of worship; inspire me to serve Your creation with a pure heart. Saheb Bandgi Saheb!'
     },
     quiz: []
@@ -669,7 +669,7 @@ export const SAKHIS_BHRAM_VIDHVANS_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे ज्ञान-चक्षु प्रदाता सतगुरु! मेरे अज्ञान के अन्धकार को मिटाकर मुझे वास्तविक भक्ति का मर्म समझाएँ। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੀਆਂ ਅਗਿਆਨਤਾ ਦੀਆਂ ਅੱਖਾਂ ਖੋਲ੍ਹੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੇਰੀਆਂ ਅਗਿਆਨਤਾ ਦੀਆਂ ਅੱਖਾਂ ਖੋਲ੍ਹੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Dispeller of spiritual blindness! Open my inner eyes to appreciate genuine, conscious devotion. Saheb Bandgi Saheb!'
     },
     quiz: []
@@ -724,7 +724,7 @@ export const SAKHIS_BHRAM_VIDHVANS_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे पावनकारी सतगुरुदेव! मेरे मन के सभी भ्रमों को धोकर मुझे अपने आत्मानुभव की पावन दृष्टि प्रदान करें। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਮਨ ਦੇ ਭਰਮ ਧੋ ਦਿਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਮਨ ਦੇ ਭਰਮ ਧੋ ਦਿਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Purifying Master! Wash away the persistent illusions of my mind and gift me with pristine self-awareness. Saheb Bandgi Saheb!'
     },
     quiz: []
@@ -779,7 +779,7 @@ export const SAKHIS_BHRAM_VIDHVANS_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सर्वव्यापी सतगुरु साहेब! मुझे प्रत्येक जीव में आपके चैतन्य स्वरूप का दर्शन करने और निष्काम सेवा करने की बुद्धि दें। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸਭ ਜੀਵਾਂ ਵਿੱਚ ਤੇਰਾ ਰੂਪ ਵੇਖਣ ਦੀ ਦ੍ਰਿਸ਼ਟੀ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸਭ ਜੀਵਾਂ ਵਿੱਚ ਤੇਰਾ ਰੂਪ ਵੇਖਣ ਦੀ ਦ੍ਰਿਸ਼ਟੀ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O All-Pervading Master! Grant me the eyes to see Your living presence in every creature and serve them selflessly. Saheb Bandgi Saheb!'
     },
     quiz: []
@@ -834,7 +834,7 @@ export const SAKHIS_BHRAM_VIDHVANS_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे विवेक-दाता सतगुरु साहेब! मेरे अज्ञान के चश्मे को हटाकर मुझे जाल और मुक्ति के मार्ग का स्पष्ट अंतर समझाएँ। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਮੁਕਤੀ ਦਾ ਰਸਤਾ ਦਿਖਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਮੁਕਤੀ ਦਾ ਰਸਤਾ ਦਿਖਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Wise Guide! Dissolve the veil of my mental blindness; show me the clear distinction between bondage and freedom. Saheb Bandgi Saheb!'
     },
     quiz: []
@@ -889,7 +889,7 @@ export const SAKHIS_BHRAM_VIDHVANS_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे वास्तविक शब्द प्रदाता सतगुरु! मुझे कोरे किताबी ज्ञान के जाल से मुक्त कर प्रत्यक्ष अनुभव का रस प्रदान करें। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਕਿਤਾਬੀ ਗਿਆਨ ਦੇ ਹੰਕਾਰ ਤੋਂ ਬਚਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਕਿਤਾਬੀ ਗਿਆਨ ਦੇ ਹੰਕਾਰ ਤੋਂ ਬਚਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Living Master! Rescue me from the trap of dry book-learning; bathe my soul in the direct nectar of experience. Saheb Bandgi Saheb!'
     },
     quiz: []
@@ -1005,7 +1005,7 @@ export const SAKHIS_BHRAM_VIDHVANS_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे शाश्वत फल दाता सतगुरु साहेब! मुझे इस संसार के खोखले सेमल-फलों से बचाकर अपनी पावन नाम-भक्ति का अमर फल प्रदान करें। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸੱਚੇ ਆਤਮਿਕ ਸੁੱਖ ਦੀ ਦਾਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸੱਚੇ ਆਤਮਿਕ ਸੁੱਖ ਦੀ ਦਾਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Master of real nectar! Rescue me from the empty attractions of showy rituals; fill my heart with Your sweet, holy Word. Saheb Bandgi Saheb!'
     },
     quiz: []
@@ -1063,7 +1063,7 @@ export const SAKHIS_BHRAM_VIDHVANS_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सच्चिदानंद सतगुरु साहेब! मुझे बाहरी वेश-भूषा के आडंबरों से मुक्त कर अपने चरणों की सच्ची भक्ति और आंतरिक ज्ञान प्रदान करें। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਅਸਲ ਆਤਮਿਕ ਗਿਆਨ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਅਸਲ ਆਤਮਿਕ ਗਿਆਨ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Supreme Lord! Free me from superficial displays of renunciation; bless me with genuine inner realization and love. Saheb Bandgi Saheb!'
     },
     quiz: []

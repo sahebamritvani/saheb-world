@@ -109,7 +109,7 @@ export const BhajanRepository: React.FC<BhajanRepositoryProps> = ({ language, on
             </h2>
             <p className="text-xs sm:text-sm font-serif opacity-90 mt-1 max-w-xl">
               {language === 'pb'
-                ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਪਵਿੱਤਰ ਭਜਨ, ਚੌਕਾ ਆਰਤੀ ਅਤੇ ਸਿਮਰਨ ਧੁਨਾਂ ਜੋ ਆਤਮਾ ਨੂੰ ਨਿਹਾਲ ਕਰਦੀਆਂ ਹਨ।'
+                ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਪਵਿੱਤਰ ਭਜਨ, ਚੌਕਾ ਆਰਤੀ ਅਤੇ ਸਿਮਰਨ ਧੁਨਾਂ ਜੋ ਆਤਮਾ ਨੂੰ ਨਿਹਾਲ ਕਰਦੀਆਂ ਹਨ।'
                 : language === 'en'
                 ? 'Sacred traditional bhajans, Chauka Aarti chants, and devotional meditation waves of Satguru Kabir Saheb.'
                 : 'सतगुरु कबीर साहेब के पावन पारंपरिक भजन, चौका आरती और सिमरन धुनें जो आत्मा को विभोर करती हैं।'}

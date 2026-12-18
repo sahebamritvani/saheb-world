@@ -127,7 +127,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
     },
     esotericMeaning: {
       hi: 'सत्यपुरुष का शाश्वत अमर नाद, जो ब्रह्मांड और अंतराकाश में निरंतर गूंज रहा है और जीवात्मा को अमरलोक का मार्ग दिखाता है।',
-      pb: 'ਪਰਮ ਸਤਿਗੁਰੂ ਦਾ ਅੰਮ੍ਰਿਤ ਨਾਦ ਜੋ ਅੰਦਰੂਨੀ ਆਕਾਸ਼ ਵਿੱਚ ਸਦਾ ਗੂੰਜਦਾ ਹੈ।',
+      pb: 'ਪਰਮ ਸਤਗੁਰੂ ਦਾ ਅੰਮ੍ਰਿਤ ਨਾਦ ਜੋ ਅੰਦਰੂਨੀ ਆਕਾਸ਼ ਵਿੱਚ ਸਦਾ ਗੂੰਜਦਾ ਹੈ।',
       en: 'The celestial unstruck divine vibration echoing throughout creation, guiding souls to Amarlok.',
     },
     keyVerseSnippet: {
@@ -277,7 +277,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
     },
     esotericMeaning: {
       hi: 'सतगुरु के चरण और उनका सत्य ज्ञान पारस से भी श्रेष्ठ हैं, क्योंकि पारस लोहे को केवल सोना बनाता है, परंतु सतगुरु शिष्य को अपने ही समान पारस बना देते हैं।',
-      pb: 'ਸਤਿਗੁਰੂ ਪਾਰਸ ਤੋਂ ਵੀ ਉੱਚੇ ਹਨ ਕਿਉਂਕਿ ਉਹ ਸਿੱਖ ਨੂੰ ਆਪਣੇ ਵਰਗਾ ਹੀ ਬਣਾ ਦਿੰਦੇ ਹਨ।',
+      pb: 'ਸਤਗੁਰੂ ਪਾਰਸ ਤੋਂ ਵੀ ਉੱਚੇ ਹਨ ਕਿਉਂਕਿ ਉਹ ਸਿੱਖ ਨੂੰ ਆਪਣੇ ਵਰਗਾ ਹੀ ਬਣਾ ਦਿੰਦੇ ਹਨ।',
       en: 'The Satguru whose holy touch transforms ordinary seekers into awakened masters.',
     },
     keyVerseSnippet: {
@@ -352,7 +352,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
     },
     esotericMeaning: {
       hi: 'काल निरंजन के तीनों लोकों और ब्रह्मलोक के आगे का वह अंधकारमय मार्ग, जिसे केवल पूर्ण सतगुरु के सत्यनाम का प्रकाश ही पार करा सकता है।',
-      pb: 'ਉਹ ਗੰਭੀਰ ਰਸਤਾ ਜਿਸਨੂੰ ਸਿਰਫ਼ ਸਤਿਗੁਰੂ ਦੇ ਸਤਯਨਾਮ ਨਾਲ ਪਾਰ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।',
+      pb: 'ਉਹ ਗੰਭੀਰ ਰਸਤਾ ਜਿਸਨੂੰ ਸਿਰਫ਼ ਸਤਗੁਰੂ ਦੇ ਸਤਯਨਾਮ ਨਾਲ ਪਾਰ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।',
       en: 'The deep zone crossing which requires the living light of the Satguru\'s true Naam.',
     },
     keyVerseSnippet: {
@@ -527,7 +527,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
     },
     esotericMeaning: {
       hi: 'सत्ययुग में आदि पुरुष सतगुरु कबीर साहेब का प्रथम अवतार "सत सुकृत जी", जिन्होंने महाराज मंधाता को सत्यनाम का अमर ज्ञान दिया।',
-      pb: 'ਸਤਿਯੁਗ ਵਿੱਚ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦਾ ਪਾਵਨ ਰੂਪ।',
+      pb: 'ਸਤਿਯੁਗ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦਾ ਪਾਵਨ ਰੂਪ।',
       en: 'The Satya Yuga manifestation of Satguru Kabir Saheb as "Sat Sukrit", initiating King Mandhata.',
     },
     keyVerseSnippet: {
@@ -542,7 +542,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
     category: 'divine',
     rootEtymology: {
       hi: 'मुनियों में श्रेष्ठ अथवा त्रेतायुग का कबीर साहेब का अवतार रूप।',
-      pb: 'ਤ੍ਰੇਤਾ ਯੁਗ ਦਾ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦਾ ਸਰੂਪ।',
+      pb: 'ਤ੍ਰੇਤਾ ਯੁਗ ਦਾ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦਾ ਸਰੂਪ।',
       en: 'The chief of sages; Treta Yuga manifestation of Kabir Saheb.',
     },
     literalMeaning: {
@@ -552,7 +552,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
     },
     esotericMeaning: {
       hi: 'त्रेतायुग में कबीर साहेब "मुनीन्द्र" नाम से प्रकट हुए और नल-नील को समुद्र पर पत्थर तैराने का अमर नाम रहस्य प्रदान किया।',
-      pb: 'ਤ੍ਰੇਤਾ ਵਿੱਚ ਨਲ-ਨੀਲ ਨੂੰ ਪੱਥਰ ਤੈਰਾਉਣ ਦਾ ਸਤਯਨਾਮ ਭੇਦ ਦੇਣ ਵਾਲੇ ਸਤਿਗੁਰੂ।',
+      pb: 'ਤ੍ਰੇਤਾ ਵਿੱਚ ਨਲ-ਨੀਲ ਨੂੰ ਪੱਥਰ ਤੈਰਾਉਣ ਦਾ ਸਤਯਨਾਮ ਭੇਦ ਦੇਣ ਵਾਲੇ ਸਤਗੁਰੂ।',
       en: 'The Treta Yuga manifestation who imparted the sacred floating stone formula to Nal and Neel for the ocean bridge.',
     },
     keyVerseSnippet: {
@@ -567,7 +567,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
     category: 'divine',
     rootEtymology: {
       hi: 'करुणा से परिपूर्ण अथवा द्वापरयुग का कबीर साहेब का अवतार रूप।',
-      pb: 'ਦਵਾਪਰ ਯੁਗ ਵਿੱਚ ਸਤਿਗੁਰੂ ਦਾ ਰੂਪ।',
+      pb: 'ਦਵਾਪਰ ਯੁਗ ਵਿੱਚ ਸਤਗੁਰੂ ਦਾ ਰੂਪ।',
       en: 'Embodiment of compassionate grace in Dvapara Yuga.',
     },
     literalMeaning: {
@@ -581,7 +581,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
       en: 'Dvapara Yuga form who blew the divine conch shell at the Pandavas\' Rajasuya Yajna as Supach Sudarshan.',
     },
     keyVerseSnippet: {
-      text: 'करुणामय प्रभु द्वापर आए, मेटन भव दुख पीर।\nकहै कबीर सोई साहिब हमारे, समरथ गुरु गंभीर॥',
+      text: 'करुणामय प्रभु द्वापर आए, मेटन भव दुख पीर।\nकहै कबीर सोई साहेब हमारे, समरथ गुरु गंभीर॥',
       source: 'ਕਬੀਰ ਸਾਗਰ',
     },
   },

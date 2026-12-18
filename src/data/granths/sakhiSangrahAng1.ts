@@ -130,7 +130,7 @@ export const SAKHI_SANGRAH_ANG_1_VERSES: GranthVerse[] = [
     },
     contemplation: {
       hi: 'क्या मैं अपने सभी शुभ कर्मों का श्रेय विनम्रता से सतगुरु साहेब की कृपा को समर्पित करता हूँ?',
-      pb: 'ਕੀ ਮੈਂ ਆਪਣੇ ਸਾਰੇ ਸ਼ੁਭ ਕਰਮਾਂ ਦਾ ਸਿਹਰਾ ਨਿਮਰਤਾ ਨਾਲ ਸਤਿਗੁਰੂ ਸਾਹੇਬ ਦੀ ਕਿਰਪਾ ਨੂੰ ਸਮਰਪਿਤ ਕਰਦਾ ਹਾਂ?',
+      pb: 'ਕੀ ਮੈਂ ਆਪਣੇ ਸਾਰੇ ਸ਼ੁਭ ਕਰਮਾਂ ਦਾ ਸਿਹਰਾ ਨਿਮਰਤਾ ਨਾਲ ਸਤਗੁਰੂ ਸਾਹੇਬ ਦੀ ਕਿਰਪਾ ਨੂੰ ਸਮਰਪਿਤ ਕਰਦਾ ਹਾਂ?',
       en: 'Do I humbly dedicate the credit of every virtuous deed to the grace of Satguru Saheb?'
     },
     practicalApplication: {
@@ -140,7 +140,7 @@ export const SAKHI_SANGRAH_ANG_1_VERSES: GranthVerse[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु कबीर साहेब! जो कुछ भी शुभ संपन्न हुआ है, वह केवल आपकी कृपा का प्रसाद है। ।। साहेब बंदगी साहेब ।।',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਜੋ ਕੁਝ ਵੀ ਸ਼ੁਭ ਸੰਪੰਨ ਹੋਇਆ ਹੈ, ਉਹ ਕੇਵਲ ਆਪ ਜੀ ਦੀ ਕਿਰਪਾ ਦਾ ਪ੍ਰਸਾਦ ਹੈ। ।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।',
+      pb: 'ਹੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਜੋ ਕੁਝ ਵੀ ਸ਼ੁਭ ਸੰਪੰਨ ਹੋਇਆ ਹੈ, ਉਹ ਕੇਵਲ ਆਪ ਜੀ ਦੀ ਕਿਰਪਾ ਦਾ ਪ੍ਰਸਾਦ ਹੈ। ।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।',
       en: 'O Satguru Kabir Saheb! Everything auspicious is purely the blessing of Your grace. || Saheb Bandagi Saheb ||'
     },
     spiritualEssence: {

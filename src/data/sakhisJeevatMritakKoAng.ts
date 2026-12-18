@@ -49,7 +49,7 @@ export const SAKHIS_JEEVAT_MRITAK_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे जीते-जी अहंकार मिटाने की कला सिखाएं। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਜਿਊਂਦੇ ਜੀਅ ਹਉਮੈ ਮਿਟਾਉਣ ਦੀ ਕਲਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਜਿਊਂਦੇ ਜੀਅ ਹਉਮੈ ਮਿਟਾਉਣ ਦੀ ਕਲਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Teach me the art of dissolving the ego while alive.'
     },
     quiz: []
@@ -101,7 +101,7 @@ export const SAKHIS_JEEVAT_MRITAK_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे निरंतर मन की चंचलता से सावधान रखें। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸਦਾ ਮਨ ਦੀਆਂ ਚਾਲਾਂ ਤੋਂ ਸੁਚੇਤ ਰੱਖੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸਦਾ ਮਨ ਦੀਆਂ ਚਾਲਾਂ ਤੋਂ ਸੁਚੇਤ ਰੱਖੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Keep me ever alert to the deceptive tricks of the mind.'
     },
     quiz: []
@@ -153,7 +153,7 @@ export const SAKHIS_JEEVAT_MRITAK_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे देहाध्यास से मुक्त कर आत्म-बोध प्रदान करें। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਦੇਹ ਅਭਿਮਾਨ ਤੋਂ ਮੁਕਤ ਕਰਕੇ ਆਤਮ ਗਿਆਨ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਦੇਹ ਅਭਿਮਾਨ ਤੋਂ ਮੁਕਤ ਕਰਕੇ ਆਤਮ ਗਿਆਨ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Free me from bodily attachment and grant soul awareness.'
     },
     quiz: []
@@ -176,7 +176,7 @@ export const SAKHIS_JEEVAT_MRITAK_KO_ANG: Sakhi[] = [
     transliteration: 'Jeevat mirtak hoy rahai, tajai khalak ki aas. Rachhak samrath Satguru, mati dukh paavai daas.',
     bhavarth: {
       hi: 'संसार की आशा त्यागकर, जीते-जी मर जाए (सब अहंकार को त्याग दें)। हे शिष्य! संसार की कामनाओं में पड़कर तू क्यों दुःखी होता है? समर्थ सतगुरु ही तेरे रक्षक हैं।',
-      pb: devanagariToGurmukhi('ਸੰਸਾਰ ਦੀ ਆਸਾ ਤਿਆਗ ਕੇ ਜਿਊਂਦੇ ਜੀਅ ਮਰ ਜਾਓ। ਹੇ ਸੇਵਕ! ਸੰਸਾਰਕ ਦੁੱਖਾਂ ਵਿੱਚ ਨਾ ਪਓ, ਸਮਰੱਥ ਸਤਿਗੁਰੂ ਹੀ ਤੇਰੇ ਰੱਖਿਅਕ ਹਨ।'),
+      pb: devanagariToGurmukhi('ਸੰਸਾਰ ਦੀ ਆਸਾ ਤਿਆਗ ਕੇ ਜਿਊਂਦੇ ਜੀਅ ਮਰ ਜਾਓ। ਹੇ ਸੇਵਕ! ਸੰਸਾਰਕ ਦੁੱਖਾਂ ਵਿੱਚ ਨਾ ਪਓ, ਸਮਰੱਥ ਸਤਗੁਰੂ ਹੀ ਤੇਰੇ ਰੱਖਿਅਕ ਹਨ।'),
       en: 'Live dead to the world, renouncing expectations from worldly people. O disciple, do not suffer in earthly desires; the omnipotent Satguru is your supreme protector.'
     },
     wordMeanings: {
@@ -186,7 +186,7 @@ export const SAKHIS_JEEVAT_MRITAK_KO_ANG: Sakhi[] = [
       ],
       pb: [
         { word: 'ਖਲਕ ਕੀ ਆਸ (Khalak ki aas)', meaning: 'ਸੰਸਾਰ ਤੋਂ ਆਸਾ' },
-        { word: 'ਰੱਛਕ ਸਮਰਥ (Rachhak samrath)', meaning: 'ਸਭ ਕੁਝ ਕਰਨ ਯੋਗ ਸਤਿਗੁਰੂ' }
+        { word: 'ਰੱਛਕ ਸਮਰਥ (Rachhak samrath)', meaning: 'ਸਭ ਕੁਝ ਕਰਨ ਯੋਗ ਸਤਗੁਰੂ' }
       ],
       en: [
         { word: 'Khalak ki aas', meaning: 'Hopes pinned on worldly beings' },
@@ -195,17 +195,17 @@ export const SAKHIS_JEEVAT_MRITAK_KO_ANG: Sakhi[] = [
     },
     contemplation: {
       hi: 'क्या मेरी आशा संसार पर टिकी है या सतगुरु की शरण पर?',
-      pb: devanagariToGurmukhi('ਕੀ ਮੇਰੀ ਆਸ ਸੰਸਾਰ ਉੱਤੇ ਹੈ ਜਾਂ ਸਤਿਗੁਰੂ ਦੀ ਸ਼ਰਨ ਤੇ?'),
+      pb: devanagariToGurmukhi('ਕੀ ਮੇਰੀ ਆਸ ਸੰਸਾਰ ਉੱਤੇ ਹੈ ਜਾਂ ਸਤਗੁਰੂ ਦੀ ਸ਼ਰਨ ਤੇ?'),
       en: 'Are my hopes anchored in temporal mortals or the all-capable Satguru?'
     },
     practicalApplication: {
       hi: 'संसार से अपेक्षाएं समाप्त कर संपूर्ण समर्पण सतगुरु के चरणों में करें।',
-      pb: devanagariToGurmukhi('ਸੰਸਾਰਕ ਆਸ ਛੱਡ ਕੇ ਪੂਰਨ ਸਮਰਪਣ ਸਤਿਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਕਰੋ।'),
+      pb: devanagariToGurmukhi('ਸੰਸਾਰਕ ਆਸ ਛੱਡ ਕੇ ਪੂਰਨ ਸਮਰਪਣ ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਕਰੋ।'),
       en: 'Release worldly expectations and surrender wholly to the Satguru.'
     },
     samarpanPrayer: {
       hi: 'हे समर्थ सतगुरु! आप ही मेरे सच्चे रक्षक हैं। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਮਰੱਥ ਸਤਿਗੁਰੂ! ਤੁਸੀਂ ਹੀ ਮੇਰੇ ਸੱਚੇ ਰੱਖਿਅਕ ਹੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਮਰੱਥ ਸਤਗੁਰੂ! ਤੁਸੀਂ ਹੀ ਮੇਰੇ ਸੱਚੇ ਰੱਖਿਅਕ ਹੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O all-powerful Satguru! You alone are my eternal protector.'
     },
     quiz: []
@@ -257,7 +257,7 @@ export const SAKHIS_JEEVAT_MRITAK_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरी इंद्रियों और मन को अपने पावन शब्द में जोड़ लें। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੀਆਂ ਇੰਦਰੀਆਂ ਤੇ ਮਨ ਨੂੰ ਆਪਣੇ ਚਰਨਾਂ ਵਿੱਚ ਜੋੜ ਲਵੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੀਆਂ ਇੰਦਰੀਆਂ ਤੇ ਮਨ ਨੂੰ ਆਪਣੇ ਚਰਨਾਂ ਵਿੱਚ ਜੋੜ ਲਵੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Unite my mind and senses in Your eternal Word.'
     },
     quiz: []
@@ -310,7 +310,7 @@ export const SAKHIS_JEEVAT_MRITAK_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे चौरासी के चक्र से निकालकर निज धाम में स्थान दें। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਚੌਰਾਸੀ ਤੋਂ ਬਚਾ ਕੇ ਨਿਜ ਧਾਮ ਦੀ ਓਟ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਚੌਰਾਸੀ ਤੋਂ ਬਚਾ ਕੇ ਨਿਜ ਧਾਮ ਦੀ ਓਟ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Deliver me from the cycle of rebirths to Your eternal home.'
     },
     quiz: []
@@ -362,7 +362,7 @@ export const SAKHIS_JEEVAT_MRITAK_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे भीतर की अहंता को ज्ञान के प्रकाश से भस्म कर दें। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੀ ਹਉਮੈ ਨੂੰ ਗਿਆਨ ਦੇ ਪ੍ਰਕਾਸ਼ ਨਾਲ ਭਸਮ ਕਰ ਦਿਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੀ ਹਉਮੈ ਨੂੰ ਗਿਆਨ ਦੇ ਪ੍ਰਕਾਸ਼ ਨਾਲ ਭਸਮ ਕਰ ਦਿਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Burn away my inner ego with the radiant light of wisdom.'
     },
     quiz: []
@@ -404,7 +404,7 @@ export const SAKHIS_JEEVAT_MRITAK_KO_ANG: Sakhi[] = [
     },
     contemplation: {
       hi: 'क्या मैं सतगुरु के साथ चलने के लिए अपनी मैं-मेरी को त्यागने को तैयार हूं?',
-      pb: devanagariToGurmukhi('ਕੀ ਮੈਂ ਸਤਿਗੁਰੂ ਦੇ ਮਾਰਗ ਤੇ ਚੱਲਣ ਲਈ ਮੈਂ-ਮੇਰੀ ਛੱਡਣ ਲਈ ਤਿਆਰ ਹਾਂ?'),
+      pb: devanagariToGurmukhi('ਕੀ ਮੈਂ ਸਤਗੁਰੂ ਦੇ ਮਾਰਗ ਤੇ ਚੱਲਣ ਲਈ ਮੈਂ-ਮੇਰੀ ਛੱਡਣ ਲਈ ਤਿਆਰ ਹਾਂ?'),
       en: 'Am I ready to relinquish all self-centred identity to walk with the Master?'
     },
     practicalApplication: {
@@ -414,7 +414,7 @@ export const SAKHIS_JEEVAT_MRITAK_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे आपके सत्य मार्ग पर चलने की सामर्थ्य दें। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਆਪਣੇ ਸੱਚੇ ਮਾਰਗ ਤੇ ਚੱਲਣ ਦਾ ਬਲ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਆਪਣੇ ਸੱਚੇ ਮਾਰਗ ਤੇ ਚੱਲਣ ਦਾ ਬਲ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Grant me the courage to walk Your fearless path of truth.'
     },
     quiz: []
@@ -461,12 +461,12 @@ export const SAKHIS_JEEVAT_MRITAK_KO_ANG: Sakhi[] = [
     },
     practicalApplication: {
       hi: 'मन को दबाएं नहीं, बल्कि सतगुरु के ज्ञान और नाम सिमरन से रूपांतरित करें।',
-      pb: devanagariToGurmukhi('ਮਨ ਨੂੰ ਦਬਾਓ ਨਾ, ਸਗੋਂ ਸਤਿਗੁਰੂ ਦੇ ਨਾਮ ਨਾਲ ਸ਼ਾਂਤ ਕਰੋ।'),
+      pb: devanagariToGurmukhi('ਮਨ ਨੂੰ ਦਬਾਓ ਨਾ, ਸਗੋਂ ਸਤਗੁਰੂ ਦੇ ਨਾਮ ਨਾਲ ਸ਼ਾਂਤ ਕਰੋ।'),
       en: 'Do not merely suppress the mind; sublimate it through the Word.'
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! इस चंचल मन को अपने चरणों में स्थिर कर दें। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਇਸ ਚੰਚਲ ਮਨ ਨੂੰ ਆਪਣੇ ਚਰਨਾਂ ਵਿੱਚ ਟਿਕਾ ਦਿਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਇਸ ਚੰਚਲ ਮਨ ਨੂੰ ਆਪਣੇ ਚਰਨਾਂ ਵਿੱਚ ਟਿਕਾ ਦਿਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Anchor this restless mind eternally in Your grace.'
     },
     quiz: []
@@ -510,7 +510,7 @@ export const SAKHIS_JEEVAT_MRITAK_KO_ANG: Sakhi[] = [
     },
     contemplation: {
       hi: 'क्या मेरा आचरण सतगुरु के वचनों और शब्द के विचार के अनुसार है?',
-      pb: devanagariToGurmukhi('ਕੀ ਮੇਰਾ ਜੀਵਨ ਸਤਿਗੁਰੂ ਦੇ ਸ਼ਬਦ ਅਨੁਸਾਰ ਚੱਲ ਰਿਹਾ ਹੈ?'),
+      pb: devanagariToGurmukhi('ਕੀ ਮੇਰਾ ਜੀਵਨ ਸਤਗੁਰੂ ਦੇ ਸ਼ਬਦ ਅਨੁਸਾਰ ਚੱਲ ਰਿਹਾ ਹੈ?'),
       en: 'Is my daily living aligned with the contemplative wisdom of the Word?'
     },
     practicalApplication: {
@@ -520,7 +520,7 @@ export const SAKHIS_JEEVAT_MRITAK_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे काम-क्रोध से मुक्त कर शब्द में लीन रखें। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਕਾਮ-ਕ੍ਰੋਧ ਤੋਂ ਮੁਕਤ ਕਰਕੇ ਸ਼ਬਦ ਵਿੱਚ ਲੀਨ ਰੱਖੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਕਾਮ-ਕ੍ਰੋਧ ਤੋਂ ਮੁਕਤ ਕਰਕੇ ਸ਼ਬਦ ਵਿੱਚ ਲੀਨ ਰੱਖੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Deliver me from passions and keep me absorbed in the Word.'
     },
     quiz: []
@@ -574,7 +574,7 @@ export const SAKHIS_JEEVAT_MRITAK_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे निष्काम साधक बनकर विकारों को जीतने की शक्ति दें। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਵਿਕਾਰਾਂ ਨੂੰ ਜਿੱਤਣ ਦਾ ਅਟੁੱਟ ਬਲ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਵਿਕਾਰਾਂ ਨੂੰ ਜਿੱਤਣ ਦਾ ਅਟੁੱਟ ਬਲ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Grant me the spiritual strength to conquer all inner vices.'
     },
     quiz: []
@@ -621,12 +621,12 @@ export const SAKHIS_JEEVAT_MRITAK_KO_ANG: Sakhi[] = [
     },
     practicalApplication: {
       hi: 'हर परिस्थिति में सतगुरु के ज्ञान और नाम स्मरण का सहारा लें।',
-      pb: devanagariToGurmukhi('ਹਰ ਹਾਲਤ ਵਿੱਚ ਸਤਿਗੁਰੂ ਦੇ ਨਾਮ ਦੀ ਓਟ ਲਓ।'),
+      pb: devanagariToGurmukhi('ਹਰ ਹਾਲਤ ਵਿੱਚ ਸਤਗੁਰੂ ਦੇ ਨਾਮ ਦੀ ਓਟ ਲਓ।'),
       en: 'Rely solely on the Satguru’s guidance and continuous remembrance of Naam.'
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे मन के भ्रमजाल से सदा सुरक्षित रखें। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਮਨ ਦੇ ਭਰਮਜਾਲ ਤੋਂ ਸਦਾ ਬਚਾਈ ਰੱਖੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਮਨ ਦੇ ਭਰਮਜਾਲ ਤੋਂ ਸਦਾ ਬਚਾਈ ਰੱਖੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Shield me forever from the illusory snare of the mind.'
     },
     quiz: []

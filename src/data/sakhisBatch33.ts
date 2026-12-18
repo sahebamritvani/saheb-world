@@ -20,7 +20,7 @@ export const SAKHIS_BATCH_33: Sakhi[] = [
     transliteration: 'Guru kijai jani ke, pani pijai chhani. Bina bichare guru kare, parai chaurasi khani.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब शिष्य को सचेत करते हुए कहते हैं कि जिस प्रकार गंदगी को दूर करने के लिए, छानकर शुद्ध पानी पीना चाहिए। उसी प्रकार अच्छी तरह जान-समझकर, कथनी-करनी की जांच-परख करके ही गुरु बनाना चाहिए। बिना सोचे-विचार जो गुरु बना लेता है, वह फिर संसार-रूपी चौरासी (आवागमन) में जा पड़ता है, अर्थात बिना विचारे बनाया गुरु यदि स्वयं ही अज्ञानी, छली-प्रपंची हो, तो वह उस शिष्य को ज्ञानोपदेश देकर उसका उद्धार कैसे कर सकता है ?',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਚੇਲੇ ਨੂੰ ਸੁਚੇਤ ਕਰਦੇ ਹੋਏ ਕਹਿੰਦੇ ਹਨ ਕਿ ਜਿਸ ਤਰ੍ਹਾਂ ਗੰਦਗੀ ਨੂੰ ਦੂਰ ਕਰਨ ਲਈ ਪਾਣੀ ਨੂੰ ਛਾਣ ਕੇ ਪੀਣਾ ਚਾਹੀਦਾ ਹੈ, ਉਸੇ ਤਰ੍ਹਾਂ ਚੰਗੀ ਤਰ੍ਹਾਂ ਪਰਖ ਕੇ ਹੀ ਗੁਰੂ ਬਣਾਉਣਾ ਚਾਹੀਦਾ ਹੈ। ਬਿਨਾਂ ਸੋਚੇ-ਸਮਝੇ ਗੁਰੂ ਬਣਾਉਣ ਵਾਲਾ ਜਨਮ-ਮਰਨ ਦੇ ਗੇੜ ਵਿੱਚ ਫਸ ਜਾਂਦਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਚੇਲੇ ਨੂੰ ਸੁਚੇਤ ਕਰਦੇ ਹੋਏ ਕਹਿੰਦੇ ਹਨ ਕਿ ਜਿਸ ਤਰ੍ਹਾਂ ਗੰਦਗੀ ਨੂੰ ਦੂਰ ਕਰਨ ਲਈ ਪਾਣੀ ਨੂੰ ਛਾਣ ਕੇ ਪੀਣਾ ਚਾਹੀਦਾ ਹੈ, ਉਸੇ ਤਰ੍ਹਾਂ ਚੰਗੀ ਤਰ੍ਹਾਂ ਪਰਖ ਕੇ ਹੀ ਗੁਰੂ ਬਣਾਉਣਾ ਚਾਹੀਦਾ ਹੈ। ਬਿਨਾਂ ਸੋਚੇ-ਸਮਝੇ ਗੁਰੂ ਬਣਾਉਣ ਵਾਲਾ ਜਨਮ-ਮਰਨ ਦੇ ਗੇੜ ਵਿੱਚ ਫਸ ਜਾਂਦਾ ਹੈ।',
       en: 'Satguru Kabir Saheb advises that just as one should filter water before drinking to remove impurities, one must carefully examine and understand a Master’s character and wisdom before accepting them. One who accepts a Guru without reflection may fall back into the cycle of 8.4 million births (reincarnation). If the Master is ignorant or deceitful, how can they liberate the disciple?',
     },
     wordMeanings: {
@@ -56,7 +56,7 @@ export const SAKHIS_BATCH_33: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे विवेक-दाता सतगुरु! मुझे वह दिव्य दृष्टि प्रदान करें जिससे मैं सत्य की पहचान कर सकूँ और किसी छली-प्रपंची के जाल में न फँसूँ। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ ਜੀ! ਮੈਨੂੰ ਸੱਚੀ ਸੋਝੀ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ ਜੀ! ਮੈਨੂੰ ਸੱਚੀ ਸੋਝੀ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Bestower of Discernment, Satguru! Grant me the divine vision to recognize Truth and protect me from falling into the traps of deceitful pretenders. Saheb Bandagi Saheb!',
     },
     quiz: [
@@ -528,7 +528,7 @@ export const SAKHIS_BATCH_33: Sakhi[] = [
         id: 'q-b33-400',
         question: {
           hi: 'सतगुरु कबीर साहेब किस प्रकार के गुरु की खोज में हैं?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਕਿਸ ਤਰ੍ਹਾਂ ਦੇ ਗੁਰੂ ਦੀ ਭਾਲ ਵਿੱਚ ਹਨ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਕਿਸ ਤਰ੍ਹਾਂ ਦੇ ਗੁਰੂ ਦੀ ਭਾਲ ਵਿੱਚ ਹਨ?',
           en: 'What kind of Guru is Satguru Kabir Saheb searching for?',
         },
         options: {
@@ -565,7 +565,7 @@ export const SAKHIS_BATCH_33: Sakhi[] = [
     transliteration: 'Shishya poojai guru aapna, guru pooje sab saadh. Kahain kabir guru sheesh ko, mat hai agam agadh.',
     bhavarth: {
       hi: 'शिष्य अपने गुरु की श्रद्धापूर्वक वंदना करता है और गुरु स्नेह सहित सभी साधुओं की वंदना करते हैं। सतगुरु कबीर साहेब कहते है कि गुरु-शिष्य का संबंध इतना गहन और गंभीर है कि सर्व-साधारण की समझ में नहीं आ सकता। दोनों ही अपने अपने कर्तव्य पर आरुढ़ हैं।',
-      pb: 'ਚੇਲਾ ਆਪਣੇ ਗੁਰੂ ਦੀ ਪੂਜਾ ਕਰਦਾ ਹੈ ਤੇ ਗੁਰੂ ਸਾਰੇ ਸਾਧੂਆਂ ਦਾ ਸਤਿਕਾਰ ਕਰਦਾ ਹੈ। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਗੁਰੂ ਤੇ ਚੇਲੇ ਦਾ ਰਿਸ਼ਤਾ ਬਹੁਤ ਡੂੰਘਾ ਹੈ ਜੋ ਹਰ ਕਿਸੇ ਦੀ ਸਮਝ ਵਿੱਚ ਨਹੀਂ ਆ ਸਕਦਾ।',
+      pb: 'ਚੇਲਾ ਆਪਣੇ ਗੁਰੂ ਦੀ ਪੂਜਾ ਕਰਦਾ ਹੈ ਤੇ ਗੁਰੂ ਸਾਰੇ ਸਾਧੂਆਂ ਦਾ ਸਤਿਕਾਰ ਕਰਦਾ ਹੈ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਗੁਰੂ ਤੇ ਚੇਲੇ ਦਾ ਰਿਸ਼ਤਾ ਬਹੁਤ ਡੂੰਘਾ ਹੈ ਜੋ ਹਰ ਕਿਸੇ ਦੀ ਸਮਝ ਵਿੱਚ ਨਹੀਂ ਆ ਸਕਦਾ।',
       en: 'The disciple worships their Guru with devotion, and the Guru, in turn, honors all holy beings with love. Satguru Kabir Saheb proclaims that the relationship between a Master and a disciple is so profound and mysterious that it is beyond common understanding. Both are steadfast in their respective duties.',
     },
     wordMeanings: {
@@ -839,7 +839,7 @@ export const SAKHIS_BATCH_33: Sakhi[] = [
         id: 'q-b33-404',
         question: {
           hi: 'सतगुरु भी किसके लिए कुछ नहीं कर पाते?',
-          pb: 'ਸਤਿਗੁਰੂ ਵੀ ਕਿਸਦੇ ਲਈ ਕੁਝ ਨਹੀਂ ਕਰ ਸਕਦੇ?',
+          pb: 'ਸਤਗੁਰੂ ਵੀ ਕਿਸਦੇ ਲਈ ਕੁਝ ਨਹੀਂ ਕਰ ਸਕਦੇ?',
           en: 'For whom can even a Satguru do nothing?',
         },
         options: {
@@ -919,7 +919,7 @@ export const SAKHIS_BATCH_33: Sakhi[] = [
         id: 'q-b33-405',
         question: {
           hi: 'सतगुरु की ताड़ना (डांट) का क्या उद्देश्य होता है?',
-          pb: 'ਸਤਿਗੁਰੂ ਦੀ ਤਾੜਨਾ ਦਾ ਕੀ ਮਕਸਦ ਹੁੰਦਾ ਹੈ?',
+          pb: 'ਸਤਗੁਰੂ ਦੀ ਤਾੜਨਾ ਦਾ ਕੀ ਮਕਸਦ ਹੁੰਦਾ ਹੈ?',
           en: 'What is the purpose of the Satguru’s discipline (rebuke)?',
         },
         options: {

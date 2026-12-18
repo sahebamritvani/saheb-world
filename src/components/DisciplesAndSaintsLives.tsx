@@ -33,7 +33,7 @@ const DISCIPLES_DATA: DiscipleItem[] = [
     role: { hi: 'सुपुत्र एवं सुपुत्री', pb: 'ਸਪੁਤ੍ਰ ਤੇ ਸਪੁਤ੍ਰੀ', en: 'Son & Daughter' },
     episode: {
       hi: 'सतगुरु कबीर साहेब के सुपुत्र कमाल और सुपुत्री कमाली जी ने आजीवन ब्रह्मचर्य और सत्यनाम की निष्काम सेवा का व्रत निभाया।',
-      en: 'Satguru Kabir Saheb’s son Kamal and daughter Kamali lived lives of celibacy and unwavering devotion to Satnaam.',
+      en: 'Satguru Kabir Saheb’s son Kamal and daughter Kamali lived lives of celibacy and unwavering devotion to Satyanaam.',
       pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਸਪੁਤ੍ਰ ਕਮਾਲ ਅਤੇ ਸਪੁਤ੍ਰੀ ਕਮਾਲੀ ਜੀ ਨੇ ਆਜੀਵਨ ਬ੍ਰਹਮਚਰਜ ਦਾ ਪਾਲਣ ਕੀਤਾ।'
     },
     teaching: {

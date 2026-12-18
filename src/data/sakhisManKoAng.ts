@@ -20,7 +20,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     transliteration: 'Kabeer yeh man masakhra, kahoon to maanai ros. Ja maarag saahib milai, tahaan na chaalai kos.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि यह मन तो बहुत ही चुलबुला और मदमस्त है। यदि इसे कुछ समझाने का प्रयत्न करें तो यह बुरा मानता है तथा खिन्न हो उठता है। जिस भक्ति-साधना के मार्ग से अंतर्यामी परमात्मा का साक्षात्कार हो सकता है, उस ओर चलने को यह तैयार ही नहीं होता। मन को जितना जिस ओर से रोकने का प्रयास किया जाता है, यह दुःखी होकर उतना ही उसी ओर जाता है।',
-      pb: devanagariToGurmukhi('ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਇਹ ਮਨ ਬੜਾ ਮਸਖ਼ਰਾ ਤੇ ਚੰਚਲ ਹੈ। ਜੇ ਇਸਨੂੰ ਸਮਝਾਈਏ ਤਾਂ ਗੁੱਸਾ ਕਰਦਾ ਹੈ। ਜਿਸ ਰਾਹ \'ਤੇ ਪ੍ਰਭੂ ਮਿਲਦੇ ਹਨ, ਓਧਰ ਇੱਕ ਕਦਮ ਵੀ ਨਹੀਂ ਤੁਰਦਾ।'),
+      pb: devanagariToGurmukhi('ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਇਹ ਮਨ ਬੜਾ ਮਸਖ਼ਰਾ ਤੇ ਚੰਚਲ ਹੈ। ਜੇ ਇਸਨੂੰ ਸਮਝਾਈਏ ਤਾਂ ਗੁੱਸਾ ਕਰਦਾ ਹੈ। ਜਿਸ ਰਾਹ \'ਤੇ ਪ੍ਰਭੂ ਮਿਲਦੇ ਹਨ, ਓਧਰ ਇੱਕ ਕਦਮ ਵੀ ਨਹੀਂ ਤੁਰਦਾ।'),
       en: 'Kabir observes that this mind is a willful jester: admonish it, and it sulks with irritation. Towards the path where the Supreme Lord is realized, it refuses to walk even a single step, ever rebelling against restraint.'
     },
     wordMeanings: {
@@ -50,7 +50,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे चंचल मसखरे मन को अपने ज्ञान के अंकुश से वश में कर सन्मार्ग पर चलाइए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਚੰਚਲ ਮਨ ਨੂੰ ਆਪਣੇ ਚਰਨਾਂ ਨਾਲ ਜੋੜੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਚੰਚਲ ਮਨ ਨੂੰ ਆਪਣੇ ਚਰਨਾਂ ਨਾਲ ਜੋੜੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Restrain my wayward mind with Your wisdom and steer it toward truth.'
     },
     quiz: []
@@ -92,7 +92,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     contemplation: {
       hi: 'क्या मेरा मन सतगुरु के तत्व-ज्ञान के घड़े में स्थिर है, या सांसारिक चंचलता में बह रहा है?',
-      pb: devanagariToGurmukhi('ਕੀ ਮੇਰਾ ਮਨ ਸਤਿਗੁਰੂ ਦੇ ਗਿਆਨ ਵਿੱਚ ਟਿਕਿਆ ਹੈ?'),
+      pb: devanagariToGurmukhi('ਕੀ ਮੇਰਾ ਮਨ ਸਤਗੁਰੂ ਦੇ ਗਿਆਨ ਵਿੱਚ ਟਿਕਿਆ ਹੈ?'),
       en: 'Is my mind contained within the vessel of spiritual wisdom, or spilling into restlessness?'
     },
     practicalApplication: {
@@ -102,7 +102,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! अपने दिव्य ज्ञान के घड़े में मेरे चंचल मन को स्थिर कर दीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਮਨ ਨੂੰ ਆਪਣੇ ਗਿਆਨ ਨਾਲ ਸ਼ਾਂਤ ਕਰੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਮਨ ਨੂੰ ਆਪਣੇ ਗਿਆਨ ਨਾਲ ਸ਼ਾਂਤ ਕਰੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Anchor my fluctuating mind within the steady pitcher of Your divine wisdom.'
     },
     quiz: []
@@ -154,7 +154,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे तन और मन दोनों को अपने पावन अनुशासन में स्थिर करने की शक्ति दीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਤਨ-ਮਨ ਨੂੰ ਵੱਸ ਵਿੱਚ ਰੱਖਣ ਦਾ ਬਲ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਤਨ-ਮਨ ਨੂੰ ਵੱਸ ਵਿੱਚ ਰੱਖਣ ਦਾ ਬਲ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Empower me to harmonize body and mind under Your divine guidance.'
     },
     quiz: []
@@ -211,7 +211,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरी देह रूपी मंदिर में अपने नाम का दीप प्रज्वलित कर मेरे मन की ध्वजा को स्थिर कर दीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਹਿਰਦੇ-ਮੰਦਿਰ ਵਿੱਚ ਆਪਣਾ ਪ੍ਰਕਾਸ਼ ਕਰਕੇ ਮਨ ਨੂੰ ਟਿਕਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਹਿਰਦੇ-ਮੰਦਿਰ ਵਿੱਚ ਆਪਣਾ ਪ੍ਰਕਾਸ਼ ਕਰਕੇ ਮਨ ਨੂੰ ਟਿਕਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Illumine the temple of my soul and stabilize the flag of my mind in Your peace.'
     },
     quiz: []
@@ -263,7 +263,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे मन के समस्त संशयों और दरारों को मिटाकर मुझे अखंड विश्वास प्रदान कीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਮਨ ਵਿੱਚੋਂ ਸ਼ੰਕੇ ਕੱਢ ਕੇ ਅਟੁੱਟ ਭਰੋਸਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਮਨ ਵਿੱਚੋਂ ਸ਼ੰਕੇ ਕੱਢ ਕੇ ਅਟੁੱਟ ਭਰੋਸਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Dissolve all fissures of skepticism within me and grant me wholehearted faith.'
     },
     quiz: []
@@ -286,7 +286,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     transliteration: 'Pahile yeh man kaag thaa, kartaa jeevan ghaat. Ab to man hansa bhaya, motee chuni-chuni khaat.',
     bhavarth: {
       hi: 'पहले अज्ञानता की दशा में यह मन कौए की भांति था। इसका खान-पान, बोल-चाल तथा रंग-ढंग आदि सब अशुभ था। यह हिंसक था, इसलिए जीवों पर घात करता था, परंतु अब सत्संगति तथा सतगुरु के ज्ञानोपदेश से यह हंस समान हो गया है, अतः सहज-सरल तथा विवेकी भाव से दुर्गुणों को छोड़कर सद्गुण-ज्ञान रूपी मोतियों को ही चुन-चुनकर खाता है।',
-      pb: devanagariToGurmukhi('ਪਹਿਲਾਂ ਇਹ ਮਨ ਕਾਂ ਵਾਂਗ ਗੰਦਗੀ ਖਾਂਦਾ ਅਤੇ ਦੂਜਿਆਂ ਨੂੰ ਦੁੱਖ ਦਿੰਦਾ ਸੀ। ਪਰ ਸਤਿਗੁਰੂ ਦੀ ਸੰਗਤ ਨਾਲ ਇਹ ਹੰਸ ਬਣ ਗਿਆ ਹੈ, ਜੋ ਸਿਰਫ਼ ਗਿਆਨ ਦੇ ਮੋਤੀ ਹੀ ਚੁਗਦਾ ਹੈ।'),
+      pb: devanagariToGurmukhi('ਪਹਿਲਾਂ ਇਹ ਮਨ ਕਾਂ ਵਾਂਗ ਗੰਦਗੀ ਖਾਂਦਾ ਅਤੇ ਦੂਜਿਆਂ ਨੂੰ ਦੁੱਖ ਦਿੰਦਾ ਸੀ। ਪਰ ਸਤਗੁਰੂ ਦੀ ਸੰਗਤ ਨਾਲ ਇਹ ਹੰਸ ਬਣ ਗਿਆ ਹੈ, ਜੋ ਸਿਰਫ਼ ਗਿਆਨ ਦੇ ਮੋਤੀ ਹੀ ਚੁਗਦਾ ਹੈ।'),
       en: 'Formerly in ignorance, this mind was like a crow—feeding on filth and causing injury. But by the grace of the Satguru’s holy company, it has transformed into a swan (Hansa), feeding purely on the selected pearls of divine wisdom.'
     },
     wordMeanings: {
@@ -318,7 +318,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे कौवे जैसे मलिन मन को अपनी कृपा से परम हंस बना दीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੀ ਸੁਰਤਿ ਨੂੰ ਹੰਸ ਬਣਾ ਕੇ ਆਪਣੇ ਨਾਮ ਦੇ ਮੋਤੀ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੀ ਸੁਰਤਿ ਨੂੰ ਹੰਸ ਬਣਾ ਕੇ ਆਪਣੇ ਨਾਮ ਦੇ ਮੋਤੀ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Metamorphose my impure tendencies into the pristine discrimination of a Param Hans.'
     },
     quiz: []
@@ -341,7 +341,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     transliteration: 'Kabeer man parbat bhaya, ab main paaya jaan. Taanki laagee prem kee, niksee kanchan khaan.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि अब मैं अच्छी प्रकार जान व समझ गया हूं कि यह मन मोम की भांति मुलायम नहीं है। यह तो विशाल और सुदृढ़ पर्वत की भांति है। यदि इसमें सद्भाव-प्रेम की टांकी (छेनी) लगाई जाए तो इसके अंदर से सद्गुणों का स्वर्णिम भंडार निकल सकता है। प्रेम-भक्ति से मन आत्म-परायण हो जाता है।',
-      pb: devanagariToGurmukhi('ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਇਹ ਮਨ ਪਹਾੜ ਵਰਗਾ ਪੱਕਾ ਹੈ। ਪਰ ਜਦੋਂ ਇਸ ਉੱਤੇ ਪ੍ਰੇਮ-ਭਗਤੀ ਦੀ ਛੈਣੀ ਲੱਗੀ ਤਾਂ ਇਸ ਵਿੱਚੋਂ ਸੋਨੇ ਦੀ ਖਾਣ (ਆਤਮ-ਗਿਆਨ) ਨਿਕਲ ਆਈ।'),
+      pb: devanagariToGurmukhi('ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਇਹ ਮਨ ਪਹਾੜ ਵਰਗਾ ਪੱਕਾ ਹੈ। ਪਰ ਜਦੋਂ ਇਸ ਉੱਤੇ ਪ੍ਰੇਮ-ਭਗਤੀ ਦੀ ਛੈਣੀ ਲੱਗੀ ਤਾਂ ਇਸ ਵਿੱਚੋਂ ਸੋਨੇ ਦੀ ਖਾਣ (ਆਤਮ-ਗਿਆਨ) ਨਿਕਲ ਆਈ।'),
       en: 'Satguru Kabir Saheb proclaims: I have realized that the mind is like a rugged granite mountain. When struck with the chisel of divine love, it opens up to reveal an inexhaustible mine of pure spiritual gold.'
     },
     wordMeanings: {
@@ -373,7 +373,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! अपने अनन्य प्रेम की छेनी से मेरे मन के पाषाण को तराशकर भीतर से आत्म-ज्ञान का स्वर्ण प्रकट कर दीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਆਪਣੇ ਪ੍ਰੇਮ ਨਾਲ ਮੇਰੇ ਮਨ ਨੂੰ ਸੋਨਾ ਬਣਾ ਦਿਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਆਪਣੇ ਪ੍ਰੇਮ ਨਾਲ ਮੇਰੇ ਮਨ ਨੂੰ ਸੋਨਾ ਬਣਾ ਦਿਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Strike my rugged mind with Your chisel of love to unveil the golden truth within.'
     },
     quiz: []
@@ -428,7 +428,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे उन्मत्त हाथी जैसे मन को अपने ज्ञान-अंकुश से साधकर अपनी सेवा में लगा लीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਮਸਤ ਮਨ ਨੂੰ ਆਪਣੇ ਗਿਆਨ ਨਾਲ ਸੇਧ ਦਿਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਮਸਤ ਮਨ ਨੂੰ ਆਪਣੇ ਗਿਆਨ ਨਾਲ ਸੇਧ ਦਿਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Subdue the intoxicated elephant of my mind with the goad of Your sacred Word.'
     },
     quiz: []
@@ -480,7 +480,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे भटकते हुए मन रूपी मृग को अपनी ज्ञान-डोरी से बांधकर अपने पावन चरणों में बांध लीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੀ ਭਟਕਦੀ ਸੁਰਤਿ ਨੂੰ ਆਪਣੇ ਨਾਮ ਨਾਲ ਬੰਨ੍ਹ ਲਵੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੀ ਭਟਕਦੀ ਸੁਰਤਿ ਨੂੰ ਆਪਣੇ ਨਾਮ ਨਾਲ ਬੰਨ੍ਹ ਲਵੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Bind the wandering deer of my awareness and tie it fast to Your lotus feet.'
     },
     quiz: []
@@ -532,7 +532,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे इस चोर मन को पकड़कर अपने चरणों का अनन्य प्रेमी बना दीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਮਨ ਨੂੰ ਆਪਣਾ ਸੱਚਾ ਪ੍ਰੇਮੀ ਬਣਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਮਨ ਨੂੰ ਆਪਣਾ ਸੱਚਾ ਪ੍ਰੇਮੀ ਬਣਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Apprehend my stealthy mind and turn it into a dedicated lover of Your Name.'
     },
     quiz: []
@@ -585,7 +585,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे इस ठग मन के जाल से निकालकर अपने अभय चरणों में आश्रय दीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਮਨ ਦੀ ਕੁਸੰਗਤ ਤੋਂ ਬਚਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਮਨ ਦੀ ਕੁਸੰਗਤ ਤੋਂ ਬਚਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Rescue me from the trap of the wayward mind and grant me shelter at Your lotus feet.'
     },
     quiz: []
@@ -640,7 +640,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे वह आत्म-विवेक प्रदान कीजिए जिससे मैं अपने मन को सांसारिकता से मोड़कर आपके चरणों में जोड़ सकूं। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੀ ਸੁਰਤਿ ਨੂੰ ਮਾਇਆ ਤੋਂ ਮੋੜ ਕੇ ਆਪਣੇ ਚਰਨਾਂ ਨਾਲ ਜੋੜੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੀ ਸੁਰਤਿ ਨੂੰ ਮਾਇਆ ਤੋਂ ਮੋੜ ਕੇ ਆਪਣੇ ਚਰਨਾਂ ਨਾਲ ਜੋੜੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Grant me the spiritual strength to reverse the outgoing mind toward Your lotus feet.'
     },
     quiz: []
@@ -693,7 +693,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे मन को ऐसी दिव्यता दीजिए कि यह वासनाओं को जीतकर ब्रह्म-स्वरूप में लीन हो जाए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਮਨ ਨੂੰ ਸੱਚਾ ਗਿਆਨ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਮਨ ਨੂੰ ਸੱਚਾ ਗਿਆਨ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Purify my mind until it reflects the uncontaminated radiance of the Divine.'
     },
     quiz: []
@@ -747,7 +747,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे मन को अपने असीम पावन धाम में सदा के लिए स्थिर कर काल के भय से मुक्त कर दीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਕਾਲ ਦੇ ਡਰ ਤੋਂ ਮੁਕਤ ਕਰਕੇ ਆਪਣੇ ਚਰਨਾਂ ਵਿੱਚ ਥਾਂ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਕਾਲ ਦੇ ਡਰ ਤੋਂ ਮੁਕਤ ਕਰਕੇ ਆਪਣੇ ਚਰਨਾਂ ਵਿੱਚ ਥਾਂ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Establish my mind in Your boundless sanctuary and dissolve all fear of death.'
     },
     quiz: []
@@ -803,7 +803,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे मन की चंचल तरंगों को शांत कर मुझे सहज समाधि का अमूल्य हीरा प्रदान कीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਮਨ ਦੀ ਭਟਕਣ ਮਿਟਾ ਕੇ ਸਹਿਜ ਗਿਆਨ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਮਨ ਦੀ ਭਟਕਣ ਮਿਟਾ ਕੇ ਸਹਿਜ ਗਿਆਨ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Calm the tumultuous waves of my mind and reveal the radiant diamond of pure Self-knowledge.'
     },
     quiz: []
@@ -856,7 +856,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे इस बिना पंखों के उड़ने वाले मन-पक्षी को अपने पावन शब्द के पिंजरे में सुरक्षित कर लीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੀ ਚੰਚਲ ਸੁਰਤਿ ਨੂੰ ਆਪਣੇ ਨਾਮ ਨਾਲ ਜੋੜੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੀ ਚੰਚਲ ਸੁਰਤਿ ਨੂੰ ਆਪਣੇ ਨਾਮ ਨਾਲ ਜੋੜੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Shelter this wingless bird of my mind in the sacred sanctuary of Your holy Word.'
     },
     quiz: []
@@ -879,7 +879,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     transliteration: 'Kabeer bairi sabal hai, ek jeev ripu paanch. Apne-apne swaad ko, bahut nachaavai naach.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि शत्रु बहुत ही शक्तिमान है। इस एक जीव के पीछे पांच शत्रु (पांच ज्ञानेंद्रियां—नाक, कान, आंख, जिह्वा एवं त्वचा) लगे हुए हैं। ये सब विभिन्न प्रकार का स्वाद पाने के लिए जीव को बहुत नाच नचवाते हैं, अर्थात बहुत दुःखी करते हैं।',
-      pb: devanagariToGurmukhi('ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਵੈਰੀ ਬੜਾ ਤਾਕਤਵਰ ਹੈ। ਇਕੱਲੇ ਜੀਵ ਦੇ ਪਿੱਛੇ ਪੰਜ ਵੈਰੀ (ਪੰਜ ਇੰਦਰੀਆਂ) ਲੱਗੇ ਹੋਏ ਹਨ, ਜੋ ਆਪੋ-ਆਪਣੇ ਸੁਆਦ ਲਈ ਜੀਵ ਨੂੰ ਬਹੁਤ ਨਚਾਉਂਦੇ (ਦੁਖੀ ਕਰਦੇ) ਹਨ।'),
+      pb: devanagariToGurmukhi('ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਵੈਰੀ ਬੜਾ ਤਾਕਤਵਰ ਹੈ। ਇਕੱਲੇ ਜੀਵ ਦੇ ਪਿੱਛੇ ਪੰਜ ਵੈਰੀ (ਪੰਜ ਇੰਦਰੀਆਂ) ਲੱਗੇ ਹੋਏ ਹਨ, ਜੋ ਆਪੋ-ਆਪਣੇ ਸੁਆਦ ਲਈ ਜੀਵ ਨੂੰ ਬਹੁਤ ਨਚਾਉਂਦੇ (ਦੁਖੀ ਕਰਦੇ) ਹਨ।'),
       en: 'Kabir warns that the enemy is exceedingly formidable: against this solitary soul stand five relentless adversaries (the five senses). Demanding their individual gratifications, they make the helpless soul dance in anguish.'
     },
     wordMeanings: {
@@ -910,7 +910,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! इन पांच बलवान शत्रुओं के प्रहार से मेरी रक्षा कीजिए और मेरी सुरति को स्थिर कीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਪੰਜਾਂ ਵਿਕਾਰਾਂ ਤੋਂ ਬਚਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਪੰਜਾਂ ਵਿਕਾਰਾਂ ਤੋਂ ਬਚਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Shield me from the onslaught of the five sensory foes through Your grace.'
     },
     quiz: []
@@ -933,7 +933,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     transliteration: 'Kabeer lahari samudra ki, keto aavai jaanhi. Balihari wa daas ki, ulati samaavai maanhi.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि समुद्र की असंख्य चंचल लहरों के समान मनोवृत्तियां होती हैं, जो लहरों की भांति आती-जाती रहती हैं, जिन्हें रोकना व पकड़ना बहुत ही कठिन है, लेकिन सतगुरु का प्यारा दास-भक्त धन्य है, जो इन्हें उलटकर निज स्वरूप में लीन कर लेता है।',
-      pb: devanagariToGurmukhi('ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸਮੁੰਦਰ ਦੀਆਂ ਲਹਿਰਾਂ ਵਾਂਗ ਮਨ ਦੀਆਂ ਅਣਗਿਣਤ ਬਿਰਤੀਆਂ ਆਉਂਦੀਆਂ-ਜਾਂਦੀਆਂ ਰਹਿੰਦੀਆਂ ਹਨ। ਪਰ ਧੰਨ ਹੈ ਉਹ ਗੁਰਮੁਖ ਸੇਵਕ ਜੋ ਇਹਨਾਂ ਨੂੰ ਅੰਦਰ ਵੱਲ ਉਲਟਾ ਕੇ ਆਤਮ-ਸਰੂਪ ਵਿੱਚ ਸਮਾ ਲੈਂਦਾ ਹੈ।'),
+      pb: devanagariToGurmukhi('ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸਮੁੰਦਰ ਦੀਆਂ ਲਹਿਰਾਂ ਵਾਂਗ ਮਨ ਦੀਆਂ ਅਣਗਿਣਤ ਬਿਰਤੀਆਂ ਆਉਂਦੀਆਂ-ਜਾਂਦੀਆਂ ਰਹਿੰਦੀਆਂ ਹਨ। ਪਰ ਧੰਨ ਹੈ ਉਹ ਗੁਰਮੁਖ ਸੇਵਕ ਜੋ ਇਹਨਾਂ ਨੂੰ ਅੰਦਰ ਵੱਲ ਉਲਟਾ ਕੇ ਆਤਮ-ਸਰੂਪ ਵਿੱਚ ਸਮਾ ਲੈਂਦਾ ਹੈ।'),
       en: 'Kabir observes that thoughts surge and recede like countless waves upon the sea. Blessed is that devoted servant who reverses the tide of thoughts inward, dissolving all fluctuations into the silent depths of the Self.'
     },
     wordMeanings: {
@@ -963,7 +963,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे अंतर्मुखी वृत्ति की वह युक्ति प्रदान कीजिए जिससे मैं चित्त की तरंगों को आपके स्वरूप में लीन कर सकूं। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੀਆਂ ਬਿਰਤੀਆਂ ਨੂੰ ਆਪਣੇ ਨਾਮ ਵਿੱਚ ਲੀਨ ਕਰੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੀਆਂ ਬਿਰਤੀਆਂ ਨੂੰ ਆਪਣੇ ਨਾਮ ਵਿੱਚ ਲੀਨ ਕਰੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Bestow upon me the mystical art of turning consciousness inward to rest in Your light.'
     },
     quiz: []
@@ -986,7 +986,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     transliteration: 'Baat banayi jag thagyo, man parmodha naanhi. Kahain Kabeer man le gaya, lakh chaurasi maanhi.',
     bhavarth: {
       hi: 'मृदुल और मनोहारी बातें बनाकर जग को ठगते रहे, परंतु अपने मन को ज्ञानोपदेश से शांत नहीं किया। सतगुरु कबीर साहेब फरमाते हैं कि ऐसे अज्ञानी जनों का अशांत मन उन्हें संसार की चौरासी लाख योनियों में भटका गया।',
-      pb: devanagariToGurmukhi('ਮਿੱਠੀਆਂ ਗੱਲਾਂ ਬਣਾ ਕੇ ਦੁਨੀਆ ਨੂੰ ਤਾਂ ਠੱਗ ਲਿਆ, ਪਰ ਆਪਣੇ ਮਨ ਨੂੰ ਗਿਆਨ ਨਾਲ ਨਹੀਂ ਸਮਝਾਇਆ। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਇਹੋ ਕਾਬੂ ਨਾ ਆਇਆ ਮਨ ਜੀਵ ਨੂੰ ਚੌਰਾਸੀ ਲੱਖ ਜੂਨਾਂ ਵਿੱਚ ਧੱਕ ਲੈ ਗਿਆ।'),
+      pb: devanagariToGurmukhi('ਮਿੱਠੀਆਂ ਗੱਲਾਂ ਬਣਾ ਕੇ ਦੁਨੀਆ ਨੂੰ ਤਾਂ ਠੱਗ ਲਿਆ, ਪਰ ਆਪਣੇ ਮਨ ਨੂੰ ਗਿਆਨ ਨਾਲ ਨਹੀਂ ਸਮਝਾਇਆ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਇਹੋ ਕਾਬੂ ਨਾ ਆਇਆ ਮਨ ਜੀਵ ਨੂੰ ਚੌਰਾਸੀ ਲੱਖ ਜੂਨਾਂ ਵਿੱਚ ਧੱਕ ਲੈ ਗਿਆ।'),
       en: 'Crafting sweet, deceptive words, hypocrites delude the world while leaving their own minds utterly untamed. Satguru Kabir Saheb proclaims that this unpurified mind drags the soul right into the wheel of eighty-four lakh species of rebirth.'
     },
     wordMeanings: {
@@ -1016,7 +1016,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे कपट और वाक्-विलास से बचाकर अंतःकरण की सच्ची निष्कपटता प्रदान कीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਦਿਖਾਵੇ ਤੋਂ ਬਚਾ ਕੇ ਸੱਚਾ ਹਿਰਦਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਦਿਖਾਵੇ ਤੋਂ ਬਚਾ ਕੇ ਸੱਚਾ ਹਿਰਦਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Cleanse me of pretense and grant me genuine purity of heart.'
     },
     quiz: []
@@ -1039,7 +1039,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     transliteration: 'Kabeer yeh gat atpati, chatpat lakhi na jaay. Jo man ki khatpat mitai, adhar bhaye thaharaay.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि ज्ञान की यह स्थिति बहुत ही अनोखी है, जो कहने में भी कठिन है तथा जिसे शीघ्र-अति-शीघ्र देखा भी नहीं जा सकता। यदि मन का संदेह दूर होकर यह एकाग्र हो जाए, तो सत्य स्वरूपी अविनाशी परमात्मा का मार्ग मिल जाता है।',
-      pb: devanagariToGurmukhi('ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਆਤਮ-ਗਿਆਨ ਦੀ ਇਹ ਦਸ਼ਾ ਬੜੀ ਅਨੋਖੀ ਹੈ, ਜੋ ਜਲਦਬਾਜ਼ੀ ਵਿੱਚ ਸਮਝ ਨਹੀਂ ਆਉਂਦੀ। ਜੇਕਰ ਮਨ ਦੇ ਸੰਸੇ-ਖਟਪਟ ਮਿਟ ਜਾਣ ਤਾਂ ਸੁਰਤਿ ਸਹਿਜੇ ਹੀ ਨਿਰਾਧਾਰ ਬ੍ਰਹਮ ਵਿੱਚ ਟਿਕ ਜਾਂਦੀ ਹੈ।'),
+      pb: devanagariToGurmukhi('ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਆਤਮ-ਗਿਆਨ ਦੀ ਇਹ ਦਸ਼ਾ ਬੜੀ ਅਨੋਖੀ ਹੈ, ਜੋ ਜਲਦਬਾਜ਼ੀ ਵਿੱਚ ਸਮਝ ਨਹੀਂ ਆਉਂਦੀ। ਜੇਕਰ ਮਨ ਦੇ ਸੰਸੇ-ਖਟਪਟ ਮਿਟ ਜਾਣ ਤਾਂ ਸੁਰਤਿ ਸਹਿਜੇ ਹੀ ਨਿਰਾਧਾਰ ਬ੍ਰਹਮ ਵਿੱਚ ਟਿਕ ਜਾਂਦੀ ਹੈ।'),
       en: 'Satguru Kabir Saheb proclaims that this mystical state of Self-realization is profound and subtle, not perceived through hasty impatience. When the restless clamor and doubt of the mind subside, consciousness is established in the unconditioned Divine.'
     },
     wordMeanings: {
@@ -1072,7 +1072,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे चित्त के समस्त संशयों व खटपट को मिटाकर मुझे अधर पद में स्थिरता प्रदान कीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਸੰਸੇ ਮਿਟਾ ਕੇ ਮੈਨੂੰ ਸੱਚੇ ਨਾਮ ਵਿੱਚ ਟਿਕਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਸੰਸੇ ਮਿਟਾ ਕੇ ਮੈਨੂੰ ਸੱਚੇ ਨਾਮ ਵਿੱਚ ਟਿਕਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Eradicate the conflicts of my mind and anchor my consciousness in transcendent peace.'
     },
     quiz: []
@@ -1125,7 +1125,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे बावरे मन को जगाकर काल के भय से सावधान कीजिए और नाम की लगन लगाइए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਸੁੱਤੇ ਮਨ ਨੂੰ ਜਗਾ ਕੇ ਆਪਣੇ ਨਾਮ ਵਿੱਚ ਲਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਸੁੱਤੇ ਮਨ ਨੂੰ ਜਗਾ ਕੇ ਆਪਣੇ ਨਾਮ ਵਿੱਚ ਲਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Awaken my delirious mind to the reality of time and anchor me in eternal Truth.'
     },
     quiz: []
@@ -1178,7 +1178,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे मन-पक्षी को माया के आकर्षण से बचाकर अपने पावन चरणों के गगन में स्थिर रखिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੀ ਸੁਰਤਿ ਨੂੰ ਮਾਇਆ ਦੇ ਜਾਲ ਤੋਂ ਬਚਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੀ ਸੁਰਤਿ ਨੂੰ ਮਾਇਆ ਦੇ ਜਾਲ ਤੋਂ ਬਚਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Guard the bird of my attention so it never plummets into the snares of illusion.'
     },
     quiz: []
@@ -1231,7 +1231,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे धार्मिक अहंकार को नष्ट कर मुझे अपने पावन नाम की सच्ची निष्कामता प्रदान कीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਹੰਕਾਰ ਨੂੰ ਮਿਟਾ ਕੇ ਨਿਮਰਤਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਹੰਕਾਰ ਨੂੰ ਮਿਟਾ ਕੇ ਨਿਮਰਤਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Shatter my religious pride and bestow upon me the purity of true humility.'
     },
     quiz: []
@@ -1254,7 +1254,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     transliteration: 'Man daata man laalchi, man raja man rank. Jo yeh man Guru so milai, to Guru mile nisank.',
     bhavarth: {
       hi: 'यह मन दया भाव के कारण दानी तथा कंजूस भाव के कारण लालची, निर्भीकता और पुरुषार्थ के कारण राजा और भयभीत तथा हीन भाव से गरीब बन जाता है। यदि यह मन गुरु से मिलने का शुभ संकल्प ले, तो निःसंदेह इसे सतगुरु का दर्शन व मिलन प्राप्त हो जाता है।',
-      pb: devanagariToGurmukhi('ਇਹ ਮਨ ਹੀ ਦਾਨੀ ਹੈ, ਇਹੋ ਲਾਲਚੀ; ਇਹੋ ਰਾਜਾ ਹੈ ਅਤੇ ਇਹੋ ਕੰਗਾਲ। ਜੇਕਰ ਇਹ ਮਨ ਪੂਰੀ ਸ਼ਰਧਾ ਨਾਲ ਗੁਰੂ ਨਾਲ ਜੁੜ ਜਾਵੇ, ਤਾਂ ਬਿਨਾਂ ਸ਼ੱਕ ਪੂਰੇ ਸਤਿਗੁਰੂ ਦੀ ਪ੍ਰਾਪਤੀ ਹੋ ਜਾਂਦੀ ਹੈ।'),
+      pb: devanagariToGurmukhi('ਇਹ ਮਨ ਹੀ ਦਾਨੀ ਹੈ, ਇਹੋ ਲਾਲਚੀ; ਇਹੋ ਰਾਜਾ ਹੈ ਅਤੇ ਇਹੋ ਕੰਗਾਲ। ਜੇਕਰ ਇਹ ਮਨ ਪੂਰੀ ਸ਼ਰਧਾ ਨਾਲ ਗੁਰੂ ਨਾਲ ਜੁੜ ਜਾਵੇ, ਤਾਂ ਬਿਨਾਂ ਸ਼ੱਕ ਪੂਰੇ ਸਤਗੁਰੂ ਦੀ ਪ੍ਰਾਪਤੀ ਹੋ ਜਾਂਦੀ ਹੈ।'),
       en: 'The mind shifts states instantly: generous or miserly, king or beggar, fearless or terrified. If this very mind sincerely resolves to surrender unto the Satguru, it doubtlessly attains divine union with the Master.'
     },
     wordMeanings: {
@@ -1286,7 +1286,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे चंचल मन को अपनी शरण में लेकर मुझे अपने निसंदेह दर्शन का पावन वरदान दीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਮਨ ਨੂੰ ਆਪਣੀ ਚਰਨ ਛੋਹ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਮਨ ਨੂੰ ਆਪਣੀ ਚਰਨ ਛੋਹ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Anchor my fluctuating mind in the certainty of Your divine communion.'
     },
     quiz: []
@@ -1342,7 +1342,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे मन को कटुता और द्वेष के विष से बचाकर प्रेम और भक्ति के अमृत से परिपूर्ण कीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਹਿਰਦੇ ਵਿੱਚ ਪ੍ਰੇਮ ਦਾ ਅੰਮ੍ਰਿਤ ਭਰੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਹਿਰਦੇ ਵਿੱਚ ਪ੍ਰੇਮ ਦਾ ਅੰਮ੍ਰਿਤ ਭਰੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Cleanse my heart of poisonous malice and fill it with the nectar of divine love.'
     },
     quiz: []
@@ -1396,7 +1396,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे इन पांचों विषयों की भयंकर अग्नि से बचाकर अपने पावन नाम की शीतल छाया प्रदान कीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਵਿਕਾਰਾਂ ਦੀ ਅੱਗ ਤੋਂ ਬਚਾ ਕੇ ਸ਼ਾਂਤੀ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਵਿਕਾਰਾਂ ਦੀ ਅੱਗ ਤੋਂ ਬਚਾ ਕੇ ਸ਼ਾਂਤੀ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Rescue me from the raging fire of the senses and shelter me under the cool canopy of Your grace.'
     },
     quiz: []
@@ -1419,7 +1419,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     transliteration: 'Man ke maare ban gaye, ban taji basti maanhi. Kahain Kabeer kya kijiye, yeh man thaharai naahin.',
     bhavarth: {
       hi: 'मन से हारकर, परेशान होकर हम वन में गए, परंतु वहां भी यही स्थिति रही, अतः जंगल त्यागकर फिर अपने गांव-बस्ती में आ गए। सतगुरु कबीर साहेब फरमाते हैं कि हम क्या करें? यह मन बहुत ही प्रबल है, यह कहीं भी स्थिर नहीं रह पाता।',
-      pb: devanagariToGurmukhi('ਮਨ ਤੋਂ ਦੁਖੀ ਹੋ ਕੇ ਜੰਗਲ ਚਲੇ ਗਏ, ਪਰ ਓਥੇ ਵੀ ਮਨ ਨਾ ਟਿਕਿਆ ਤਾਂ ਮੁੜ ਬਸਤੀ ਵਿੱਚ ਆ ਗਏ। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਕੀ ਕਰੀਏ, ਇਹ ਮਨ ਬਾਹਰੀ ਥਾਵਾਂ ਬਦਲਣ ਨਾਲ ਸ਼ਾਂਤ ਨਹੀਂ ਹੁੰਦਾ।'),
+      pb: devanagariToGurmukhi('ਮਨ ਤੋਂ ਦੁਖੀ ਹੋ ਕੇ ਜੰਗਲ ਚਲੇ ਗਏ, ਪਰ ਓਥੇ ਵੀ ਮਨ ਨਾ ਟਿਕਿਆ ਤਾਂ ਮੁੜ ਬਸਤੀ ਵਿੱਚ ਆ ਗਏ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਕੀ ਕਰੀਏ, ਇਹ ਮਨ ਬਾਹਰੀ ਥਾਵਾਂ ਬਦਲਣ ਨਾਲ ਸ਼ਾਂਤ ਨਹੀਂ ਹੁੰਦਾ।'),
       en: 'Harassed by the mind, seekers flee into the wilderness, yet finding no peace there, they return to the town. Kabir remarks: What can mere external renunciation do when the untamed mind refuses to be still anywhere?'
     },
     wordMeanings: {
@@ -1449,7 +1449,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे बाहरी भटकाव से निकालकर अपने अंतःकरण में अचल स्थिरता प्रदान कीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਭਟਕਦੇ ਮਨ ਨੂੰ ਅੰਦਰੂਨੀ ਟਿਕਾਓ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਭਟਕਦੇ ਮਨ ਨੂੰ ਅੰਦਰੂਨੀ ਟਿਕਾਓ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Free me from outward fleeing and grant me unwavering stillness within.'
     },
     quiz: []
@@ -1472,7 +1472,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     transliteration: 'Nihchint hoy ke Guru bhajai, man mein rakhai saanch. In paanchon ko basi karai, taahi na aavai aanch.',
     bhavarth: {
       hi: 'संसार के विषयों से निश्चिंत होकर गुरु की सेवा-भक्ति करनी चाहिए तथा दुर्भावनाओं को त्यागकर मन में परम सत्य को धारण करना चाहिए। पांचों प्रबल ज्ञानेन्द्रियों को अपने अधीन कर लेने से कभी भी किसी संताप की आंच नहीं लगती।',
-      pb: devanagariToGurmukhi('ਸੰਸਾਰਕ ਚਿੰਤਾਵਾਂ ਤੋਂ ਮੁਕਤ ਹੋ ਕੇ ਸਤਿਗੁਰੂ ਦਾ ਸਿਮਰਨ ਕਰੋ ਅਤੇ ਮਨ ਵਿੱਚ ਸੱਚ ਧਾਰਨ ਕਰੋ। ਜੋ ਪੰਜਾਂ ਇੰਦਰੀਆਂ ਨੂੰ ਕਾਬੂ ਕਰ ਲੈਂਦਾ ਹੈ, ਉਸਨੂੰ ਦੁੱਖਾਂ ਦੀ ਤਪਸ਼ ਕਦੇ ਨਹੀਂ ਛੂੰਹਦੀ।'),
+      pb: devanagariToGurmukhi('ਸੰਸਾਰਕ ਚਿੰਤਾਵਾਂ ਤੋਂ ਮੁਕਤ ਹੋ ਕੇ ਸਤਗੁਰੂ ਦਾ ਸਿਮਰਨ ਕਰੋ ਅਤੇ ਮਨ ਵਿੱਚ ਸੱਚ ਧਾਰਨ ਕਰੋ। ਜੋ ਪੰਜਾਂ ਇੰਦਰੀਆਂ ਨੂੰ ਕਾਬੂ ਕਰ ਲੈਂਦਾ ਹੈ, ਉਸਨੂੰ ਦੁੱਖਾਂ ਦੀ ਤਪਸ਼ ਕਦੇ ਨਹੀਂ ਛੂੰਹਦੀ।'),
       en: 'Devote yourself wholeheartedly to the Satguru, free from worldly anxieties, establishing pristine Truth within the heart. Whoever masters the five senses remains completely untouched by the scorching fires of suffering.'
     },
     wordMeanings: {
@@ -1504,7 +1504,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे चिंता-मुक्त हृदय और सत्य की शक्ति दीजिए ताकि मैं पांचों इंद्रियों को जीतकर आपके पावन आनंद में रह सकूं। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਨਿਹਚਿੰਤ ਭਗਤੀ ਅਤੇ ਸੱਚ ਦੀ ਦਾਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਨਿਹਚਿੰਤ ਭਗਤੀ ਅਤੇ ਸੱਚ ਦੀ ਦਾਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Bless me with carefree devotion and the shield of Truth against all tribulations.'
     },
     quiz: []
@@ -1559,7 +1559,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे मनमुरीदी की अज्ञानता से बचाकर अपने चरणों का सच्चा गुरुमुरीद बनाइए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਆਪਣਾ ਸੱਚਾ ਗੁਰਮੁਖ ਸੇਵਕ ਬਣਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਆਪਣਾ ਸੱਚਾ ਗੁਰਮੁਖ ਸੇਵਕ ਬਣਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Transform me from a slave of the mind into a steadfast devotee of Your Word.'
     },
     quiz: []
@@ -1612,7 +1612,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे अपने मन को वश में करने का बल और विवेक दीजिए ताकि मेरा जीवन स्वतः सत्य का दर्पण बने। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਆਪਣੇ ਮਨ ਨੂੰ ਸਾਧਣ ਦੀ ਸਮਰੱਥਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਆਪਣੇ ਮਨ ਨੂੰ ਸਾਧਣ ਦੀ ਸਮਰੱਥਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Empower me to conquer my own mind and embody Your teachings in silent action.'
     },
     quiz: []
@@ -1668,7 +1668,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे चित्त की चिंता मिटाकर और इंद्रियों के पसारे को समेटकर मुझे सहज ब्रह्म-साक्षात्कार प्रदान कीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੀਆਂ ਚਿੰਤਾਵਾਂ ਮਿਟਾ ਕੇ ਸਹਿਜ ਆਨੰਦ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੀਆਂ ਚਿੰਤਾਵਾਂ ਮਿਟਾ ਕੇ ਸਹਿਜ ਆਨੰਦ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Dissolve my anxieties and gather my scattered senses into Your serene presence.'
     },
     quiz: []
@@ -1691,7 +1691,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     transliteration: 'Koti karamkar palak mein, ya man vishaya swaad. Satguru shabd na maanheen, janam ganvaay baad.',
     bhavarth: {
       hi: 'यह अज्ञानी मन, विषयों के स्वाद में पड़कर पल-भर में ही करोड़ों दुष्कर्म कर डालता है। यह सतगुरु के ज्ञान-उपदेश को भी स्वीकार नहीं करता और व्यर्थ में ही सारा जीवन गंवा देता है, अर्थात संसार के झंझटों में पड़कर जीवन का सारा समय निकल जाता है।',
-      pb: devanagariToGurmukhi('ਵਿਸ਼ਿਆਂ ਦੇ ਸੁਆਦ ਵਿੱਚ ਪੈ ਕੇ ਇਹ ਮਨ ਪਲ ਵਿੱਚ ਹੀ ਕਰੋੜਾਂ ਮਾੜੇ ਕਰਮ ਕਰ ਬੈਠਦਾ ਹੈ। ਸਤਿਗੁਰੂ ਦੇ ਉਪਦੇਸ਼ ਨੂੰ ਮੰਨਦਾ ਨਹੀਂ ਅਤੇ ਅਨਮੋਲ ਮਨੁੱਖਾ ਜਨਮ ਵਿਅਰਥ ਗਵਾ ਲੈਂਦਾ ਹੈ।'),
+      pb: devanagariToGurmukhi('ਵਿਸ਼ਿਆਂ ਦੇ ਸੁਆਦ ਵਿੱਚ ਪੈ ਕੇ ਇਹ ਮਨ ਪਲ ਵਿੱਚ ਹੀ ਕਰੋੜਾਂ ਮਾੜੇ ਕਰਮ ਕਰ ਬੈਠਦਾ ਹੈ। ਸਤਗੁਰੂ ਦੇ ਉਪਦੇਸ਼ ਨੂੰ ਮੰਨਦਾ ਨਹੀਂ ਅਤੇ ਅਨਮੋਲ ਮਨੁੱਖਾ ਜਨਮ ਵਿਅਰਥ ਗਵਾ ਲੈਂਦਾ ਹੈ।'),
       en: 'Chasing the momentary taste of sensory pleasures, the reckless mind accumulates millions of karmic bondages in an instant. Refusing to heed the Satguru’s word, it squanders the priceless human birth in vain.'
     },
     wordMeanings: {
@@ -1722,7 +1722,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे मन को विषयों के स्वाद से हटाकर अपने पावन शब्द के रस में लीन कर दीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਆਪਣੇ ਸ਼ਬਦ ਦਾ ਰਸ ਬਖਸ਼ੋ ਤਾਂ ਜੋ ਜਨਮ ਸਫਲ ਹੋਵੇ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਆਪਣੇ ਸ਼ਬਦ ਦਾ ਰਸ ਬਖਸ਼ੋ ਤਾਂ ਜੋ ਜਨਮ ਸਫਲ ਹੋਵੇ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Save me from squandering this birth; grant me the sublime taste of Your holy Word.'
     },
     quiz: []
@@ -1745,7 +1745,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     transliteration: 'Kagad keri nawari, paani keri Gang. Kahain Kabeer kaise tirai, paanch kusangi sang.',
     bhavarth: {
       hi: 'नाशवान तन-मन रूपी यह कागज की नाव, संसार के विषयों के जल-प्रवाह में पड़ी हुई है। सतगुरु कबीर साहेब फरमाते हैं कि भला यह कैसे पार लग सकती है, जब इसके ऊपर पांच कुसंगी (पांच विकार) इसे डुबोने के लिए बैठे हुए हैं।',
-      pb: devanagariToGurmukhi('ਕਾਗਜ਼ ਦੀ ਕੱਚੀ ਬੇੜੀ ਹੈ ਅਤੇ ਭਿਆਨਕ ਪਾਣੀ ਦਾ ਵਹਾਅ ਹੈ। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਇਹ ਕਿਵੇਂ ਪਾਰ ਲੰਘੇਗੀ ਜਦੋਂ ਇਸ ਵਿੱਚ ਪੰਜ ਕੁਸੰਗੀ ਵਿਕਾਰ ਬੈਠੇ ਹੋਏ ਹਨ?'),
+      pb: devanagariToGurmukhi('ਕਾਗਜ਼ ਦੀ ਕੱਚੀ ਬੇੜੀ ਹੈ ਅਤੇ ਭਿਆਨਕ ਪਾਣੀ ਦਾ ਵਹਾਅ ਹੈ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਇਹ ਕਿਵੇਂ ਪਾਰ ਲੰਘੇਗੀ ਜਦੋਂ ਇਸ ਵਿੱਚ ਪੰਜ ਕੁਸੰਗੀ ਵਿਕਾਰ ਬੈਠੇ ਹੋਏ ਹਨ?'),
       en: 'This fragile mortal frame is a paper boat floating upon the torrential river of worldly desires. Kabir asks: How can it ever reach the other shore when five destructive companions (the five senses/vices) are aboard weighing it down into the deep?'
     },
     wordMeanings: {
@@ -1770,12 +1770,12 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     practicalApplication: {
       hi: 'सतगुरु के सत्यनाम रूपी सुदृढ़ जहाज का आश्रय लें; तभी यह जीव भवसागर को पार कर सकता है।',
-      pb: devanagariToGurmukhi('ਸਤਿਗੁਰੂ ਦੇ ਨਾਮ ਦਾ ਜਹਾਜ਼ ਫੜ ਕੇ ਪਾਰ ਲੰਘੋ।'),
+      pb: devanagariToGurmukhi('ਸਤਗੁਰੂ ਦੇ ਨਾਮ ਦਾ ਜਹਾਜ਼ ਫੜ ਕੇ ਪਾਰ ਲੰਘੋ।'),
       en: 'Board the indestructible ship of the Satguru’s holy Name to cross the worldly ocean.'
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरी इस कागजी नाव को इन पांच कुसंगियों से बचाकर अपने ज्ञान के जहाज पर चढ़ा लीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਭਵਸਾਗਰ ਤੋਂ ਪਾਰ ਲੰਘਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਭਵਸਾਗਰ ਤੋਂ ਪਾਰ ਲੰਘਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Rescue my fragile paper boat from sinking and ferry me across the ocean of delusion.'
     },
     quiz: []
@@ -1828,7 +1828,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे इन पांचों इंद्रियों के बंधनों से मुक्त कर भवसागर के पार किनारे लगा दीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਪੰਜਾਂ ਬੰਧਨਾਂ ਤੋਂ ਛੁਡਾ ਕੇ ਮੁਕਤੀ ਦਾ ਕੰਢਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਪੰਜਾਂ ਬੰਧਨਾਂ ਤੋਂ ਛੁਡਾ ਕੇ ਮੁਕਤੀ ਦਾ ਕੰਢਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Unshackle me from the five senses and guide me safely to the shore of eternal freedom.'
     },
     quiz: []
@@ -1861,7 +1861,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
         { word: 'ज्ञान बाज (Gyaan baaj)', meaning: 'सतगुरु का तीक्ष्ण और शक्तिशाली ब्रह्म-ज्ञान रूपी बाज' }
       ],
       pb: [
-        { word: 'ਗਿਆਨ ਬਾਜ', meaning: 'ਸਤਿਗੁਰੂ ਦਾ ਗਿਆਨ ਰੂਪੀ ਬਾਜ਼' },
+        { word: 'ਗਿਆਨ ਬਾਜ', meaning: 'ਸਤਗੁਰੂ ਦਾ ਗਿਆਨ ਰੂਪੀ ਬਾਜ਼' },
         { word: 'ਝਪਟ', meaning: 'ਪੰਜੇ ਵਿੱਚ ਫੜਨਾ' }
       ],
       en: [
@@ -1881,7 +1881,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! अपने ज्ञान रूपी बाज से मेरे चंचल मन-पक्षी को पकड़कर वासनाओं से मुक्त कर दीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਆਪਣੇ ਗਿਆਨ ਦੇ ਬਾਜ਼ ਨਾਲ ਮੇਰੇ ਮਨ ਨੂੰ ਸਾਧੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਆਪਣੇ ਗਿਆਨ ਦੇ ਬਾਜ਼ ਨਾਲ ਮੇਰੇ ਮਨ ਨੂੰ ਸਾਧੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Let the hawk of Your supreme wisdom capture my wayward mind and turn it toward Truth.'
     },
     quiz: []
@@ -1936,7 +1936,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे शील, सत्य और श्रद्धा का पावन आभूषण प्रदान कीजिए ताकि मेरी इंद्रियां सन्मार्ग पर चलें। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸੱਚ, ਸ਼ੀਲ ਅਤੇ ਸ਼ਰਧਾ ਦਾ ਦਾਨ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸੱਚ, ਸ਼ੀਲ ਅਤੇ ਸ਼ਰਧਾ ਦਾ ਦਾਨ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Bestow upon me the divine virtues of purity, truth, and faith to subdue all sensory impulses.'
     },
     quiz: []
@@ -1990,7 +1990,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरी समस्त बाहरी दौड़ों को शांत कर मुझे अपने हृदय-मंदिर में आपका पावन दर्शन कराइए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੀ ਭਟਕਣ ਮਿਟਾ ਕੇ ਅੰਦਰੂਨੀ ਦਰਸ਼ਨ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੀ ਭਟਕਣ ਮਿਟਾ ਕੇ ਅੰਦਰੂਨੀ ਦਰਸ਼ਨ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Quiet all outward restless running and reveal Your radiant presence within my heart.'
     },
     quiz: []
@@ -2043,7 +2043,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे गाफिल मन को जगाकर मुझे भक्ति का सच्चा मार्ग दिखाइए ताकि मेरा यह फेरा सफल हो। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਅਵੇਸਲੇ ਮਨ ਨੂੰ ਜਗਾ ਕੇ ਜਨਮ ਸਫਲ ਕਰੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਅਵੇਸਲੇ ਮਨ ਨੂੰ ਜਗਾ ਕੇ ਜਨਮ ਸਫਲ ਕਰੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Awaken my heedless soul and ensure that this precious human journey yields eternal liberation.'
     },
     quiz: []
@@ -2066,7 +2066,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     transliteration: 'Man ke haare haar hai, man ke jeete jeet. Kahain Kabeer Guru paaiye, man hi ke parteet.',
     bhavarth: {
       hi: 'जहां पर मन उदास होकर अपनी हार स्वीकार कर लेता है, वहां उसकी हार ही होती है और जहां पर मन साहस और उत्साह से भरकर जीत की ओर अग्रसर होता है, वहां जीत ही प्राप्त होती है। सतगुरु कबीर साहेब फरमाते हैं कि यदि मन में सच्ची श्रद्धा और सुदृढ़ विश्वास हो तो निश्चित ही समर्थ सतगुरु का दर्शन-मिलन होता है।',
-      pb: devanagariToGurmukhi('ਮਨ ਦੇ ਹਾਰਨ ਨਾਲ ਹੀ ਹਾਰ ਹੁੰਦੀ ਹੈ ਅਤੇ ਮਨ ਦੇ ਜਿੱਤਣ ਨਾਲ ਹੀ ਸੱਚੀ ਜਿੱਤ ਹੁੰਦੀ ਹੈ। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਮਨ ਵਿੱਚ ਸੱਚੀ ਸ਼ਰਧਾ ਤੇ ਦ੍ਰਿੜ੍ਹ ਭਰੋਸਾ ਹੋਵੇ ਤਾਂ ਪੂਰੇ ਸਤਿਗੁਰੂ ਦੀ ਪ੍ਰਾਪਤੀ ਹੋ ਜਾਂਦੀ ਹੈ।'),
+      pb: devanagariToGurmukhi('ਮਨ ਦੇ ਹਾਰਨ ਨਾਲ ਹੀ ਹਾਰ ਹੁੰਦੀ ਹੈ ਅਤੇ ਮਨ ਦੇ ਜਿੱਤਣ ਨਾਲ ਹੀ ਸੱਚੀ ਜਿੱਤ ਹੁੰਦੀ ਹੈ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਮਨ ਵਿੱਚ ਸੱਚੀ ਸ਼ਰਧਾ ਤੇ ਦ੍ਰਿੜ੍ਹ ਭਰੋਸਾ ਹੋਵੇ ਤਾਂ ਪੂਰੇ ਸਤਗੁਰੂ ਦੀ ਪ੍ਰਾਪਤੀ ਹੋ ਜਾਂਦੀ ਹੈ।'),
       en: 'Defeat lies only in yielding to the dejection of the mind, and victory is won when the mind is conquered through divine resolve. Kabir proclaims: When the mind is anchored in unwavering faith (Parteet), one attains direct union with the Supreme Satguru.'
     },
     wordMeanings: {
@@ -2097,7 +2097,7 @@ export const SAKHIS_MAN_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे अटूट श्रद्धा और विश्वास की वह शक्ति दीजिए जिससे मैं अपने मन को जीतकर आपके पावन चरणों में अमर पद प्राप्त कर सकूं। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਅਟੁੱਟ ਪ੍ਰਤੀਤ ਅਤੇ ਮਨ ਜਿੱਤਣ ਦਾ ਬਲ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਅਟੁੱਟ ਪ੍ਰਤੀਤ ਅਤੇ ਮਨ ਜਿੱਤਣ ਦਾ ਬਲ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Grant me the unyielding faith to conquer my mind and attain eternal refuge at Your holy feet.'
     },
     quiz: []

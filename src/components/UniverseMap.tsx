@@ -78,7 +78,7 @@ export const SACRED_UNIVERSE_STAGES: UniverseAscentStage[] = [
     },
     unlockedWith: {
       hi: 'परम पद में सहज विलीनीकरण एवं सतगुरु की चरम कृपा।',
-      pb: 'ਪਰਮ ਪਦ ਵਿੱਚ ਸਹਿਜ ਸਮਾਧੀ ਤੇ ਸਤਿਗੁਰੂ ਦੀ ਪੂਰਨ ਦਇਆ।',
+      pb: 'ਪਰਮ ਪਦ ਵਿੱਚ ਸਹਿਜ ਸਮਾਧੀ ਤੇ ਸਤਗੁਰੂ ਦੀ ਪੂਰਨ ਦਇਆ।',
       en: 'Spontaneous dissolution into the Nameless Absolute through Supreme Grace.',
     },
     granthTeaching: {
@@ -103,12 +103,12 @@ export const SACRED_UNIVERSE_STAGES: UniverseAscentStage[] = [
     },
     nature: {
       hi: 'अगम पुरुष का पावन धाम जहाँ केवल सतगुरु के सार शब्द की डोर द्वारा ही गमन संभव है। यहाँ की महिमा बुद्धि की कल्पना से भी परे है।',
-      pb: 'ਅਗਮ ਪੁਰਸ਼ ਦਾ ਸਥਾਨ ਜਿੱਥੇ ਕੇਵਲ ਸਤਿਗੁਰੂ ਦੇ ਸਾਰ ਸ਼ਬਦ ਦੀ ਡੋਰ ਨਾਲ ਹੀ ਪਹੁੰਚਿਆ ਜਾ ਸਕਦਾ ਹੈ।',
+      pb: 'ਅਗਮ ਪੁਰਸ਼ ਦਾ ਸਥਾਨ ਜਿੱਥੇ ਕੇਵਲ ਸਤਗੁਰੂ ਦੇ ਸਾਰ ਸ਼ਬਦ ਦੀ ਡੋਰ ਨਾਲ ਹੀ ਪਹੁੰਚਿਆ ਜਾ ਸਕਦਾ ਹੈ।',
       en: 'The sacred abode of Agam Purush, traversed exclusively through the Satguru\'s Sar Shabad.',
     },
     kabirSagarVerse: {
       hi: 'अगम देश की अजब कहानी, जो जाने सोई पहचाने। सतगुरु कबीर साहेब अगम लखाया, आवागमन का कष्ट मिटाया॥',
-      pb: 'ਅਗਮ ਦੇਸ਼ ਕੀ ਅਜਬ ਕਹਾਨੀ, ਜੋ ਜਾਨੇ ਸੋਈ ਪਹਿਚਾਨੇ। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਗਮ ਲਖਾਯਾ, ਆਵਾਗਮਨ ਕਾ ਕਸ਼ਟ ਮਿਟਾਯਾ॥',
+      pb: 'ਅਗਮ ਦੇਸ਼ ਕੀ ਅਜਬ ਕਹਾਨੀ, ਜੋ ਜਾਨੇ ਸੋਈ ਪਹਿਚਾਨੇ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਗਮ ਲਖਾਯਾ, ਆਵਾਗਮਨ ਕਾ ਕਸ਼ਟ ਮਿਟਾਯਾ॥',
       en: 'Wondrous is the realm of Agam; Satguru Kabir Saheb reveals this mystery and removes all suffering.',
     },
     soulExperience: {
@@ -173,7 +173,7 @@ export const SACRED_UNIVERSE_STAGES: UniverseAscentStage[] = [
     realmType: 'satyaloka',
     title: {
       hi: 'सत्यलोक / अमरलोक (सचखंड — सतपुरुष सतगुरु कबीर साहेब धाम)',
-      pb: 'ਸਤਯਲੋਕ / ਅਮਰਲੋਕ (ਸੱਚਖੰਡ — ਸਤਿਪੁਰੁਸ਼ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਧਾਮ)',
+      pb: 'ਸਤਯਲੋਕ / ਅਮਰਲੋਕ (ਸੱਚਖੰਡ — ਸਤਿਪੁਰੁਸ਼ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਧਾਮ)',
       en: 'Satyalok / Amarlok (Sachkhand — Satguru Kabir Saheb)',
     },
     region: {
@@ -183,12 +183,12 @@ export const SACRED_UNIVERSE_STAGES: UniverseAscentStage[] = [
     },
     nature: {
       hi: 'जहाँ न जन्म है, न मृत्यु, न काल, न माया, न कर्म। चारों ओर अमृत के मानसरोवर, कल्पवृक्ष और प्रेम का साम्राज्य है। सतपुरुष सतगुरु कबीर साहेब साक्षात विराजमान हैं।',
-      pb: 'ਜਿੱਥੇ ਨਾ ਮੌਤ ਹੈ, ਨਾ ਮਾਇਆ, ਨਾ ਕਾਲ। ਸਤਿਪੁਰੁਸ਼ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਆਪ ਬਿਰਾਜਮਾਨ ਹਨ।',
+      pb: 'ਜਿੱਥੇ ਨਾ ਮੌਤ ਹੈ, ਨਾ ਮਾਇਆ, ਨਾ ਕਾਲ। ਸਤਿਪੁਰੁਸ਼ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਆਪ ਬਿਰਾਜਮਾਨ ਹਨ।',
       en: 'Free from birth, death, decay, and karma. Filled with wishing trees and lakes of nectar.',
     },
     kabirSagarVerse: {
       hi: 'कोटिन रवि जाके तेज प्रकाशा, हंसा करहिं अमृत का पासा। सत्य सतगुरु कबीर साहेब सुखदाई, अमर लोक में ज्योत जगाई॥',
-      pb: 'ਕੋਟਿਨ ਰਵਿ ਜਾਕੇ ਤੇਜ ਪ੍ਰਕਾਸ਼ਾ, ਹੰਸਾ ਕਰਹਿਂ ਅੰਮ੍ਰਿਤ ਕਾ ਪਾਸਾ। ਸਤਿ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸੁਖਦਾਈ, ਅਮਰ ਲੋਕ ਮੇਂ ਜਯੋਤ ਜਗਾਈ॥',
+      pb: 'ਕੋਟਿਨ ਰਵਿ ਜਾਕੇ ਤੇਜ ਪ੍ਰਕਾਸ਼ਾ, ਹੰਸਾ ਕਰਹਿਂ ਅੰਮ੍ਰਿਤ ਕਾ ਪਾਸਾ। ਸਤਿ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸੁਖਦਾਈ, ਅਮਰ ਲੋਕ ਮੇਂ ਜਯੋਤ ਜਗਾਈ॥',
       en: 'Millions of suns are surpassed by its radiance; the Hansas dwell in nectar.',
     },
     soulExperience: {
@@ -258,12 +258,12 @@ export const SACRED_UNIVERSE_STAGES: UniverseAscentStage[] = [
     },
     region: {
       hi: 'सोलह शंख योजन का अगाध महाशून्य जिसे केवल सतगुरु का सत्यनाम पार कराता है',
-      pb: '੧੬ ਸ਼ੰਖ ਯੋਜਨ ਦਾ ਗੰਭੀਰ ਖਲਾਅ ਜੋ ਕੇਵਲ ਸਤਿਗੁਰੂ ਦੇ ਸਤਯਨਾਮ ਨਾਲ ਪਾਰ ਹੁੰਦਾ ਹੈ',
+      pb: '੧੬ ਸ਼ੰਖ ਯੋਜਨ ਦਾ ਗੰਭੀਰ ਖਲਾਅ ਜੋ ਕੇਵਲ ਸਤਗੁਰੂ ਦੇ ਸਤਯਨਾਮ ਨਾਲ ਪਾਰ ਹੁੰਦਾ ਹੈ',
       en: '16 Shankh Yojanas Void Crossed via Satyanaam',
     },
     nature: {
       hi: 'यहाँ न सूर्य है, न चंद्रमा। चारों ओर अगाध नीरवता और शून्य है। सतगुरु का पावन सत्यनाम ही साधक का हाथ पकड़कर इस महाशून्य को पार कराता है।',
-      pb: 'ਇੱਥੇ ਨਾ ਸੂਰਜ ਹੈ ਨਾ ਚੰਦ। ਕੇਵਲ ਸਤਿਗੁਰੂ ਦਾ ਸਤਯਨਾਮ ਹੀ ਇਸ ਮਹਾ-ਸ਼ੁੰਨ ਤੋਂ ਪਾਰ ਲੰਘਾਉਂਦਾ ਹੈ।',
+      pb: 'ਇੱਥੇ ਨਾ ਸੂਰਜ ਹੈ ਨਾ ਚੰਦ। ਕੇਵਲ ਸਤਗੁਰੂ ਦਾ ਸਤਯਨਾਮ ਹੀ ਇਸ ਮਹਾ-ਸ਼ੁੰਨ ਤੋਂ ਪਾਰ ਲੰਘਾਉਂਦਾ ਹੈ।',
       en: 'Where neither sun nor moon shines; crossed solely by holding the Satguru\'s Satyanaam.',
     },
     kabirSagarVerse: {
@@ -273,17 +273,17 @@ export const SACRED_UNIVERSE_STAGES: UniverseAscentStage[] = [
     },
     soulExperience: {
       hi: 'सतगुरु हंस का हाथ पकड़कर इस महाशून्य को पलक झपकते ही पार करा देते हैं।',
-      pb: 'ਸਤਿਗੁਰੂ ਹੰਸ ਦੀ ਬਾਂਹ ਫੜ ਕੇ ਇਸ ਘਾਟੀ ਨੂੰ ਪਾਰ ਕਰਵਾਉਂਦੇ ਹਨ।',
+      pb: 'ਸਤਗੁਰੂ ਹੰਸ ਦੀ ਬਾਂਹ ਫੜ ਕੇ ਇਸ ਘਾਟੀ ਨੂੰ ਪਾਰ ਕਰਵਾਉਂਦੇ ਹਨ।',
       en: 'The living Satguru holds the soul\'s hand, carrying it across the vast void in an instant.',
     },
     unlockedWith: {
       hi: 'सतगुरु के प्रति अनन्य प्रेम व सत्यनाम सुमिरन।',
-      pb: 'ਸਤਿਗੁਰੂ ਪ੍ਰਤੀ ਪੂਰਨ ਸਮਰਪਣ ਤੇ ਸਤਯਨਾਮ ਸਿਮਰਨ।',
+      pb: 'ਸਤਗੁਰੂ ਪ੍ਰਤੀ ਪੂਰਨ ਸਮਰਪਣ ਤੇ ਸਤਯਨਾਮ ਸਿਮਰਨ।',
       en: 'Total surrender and Satyanaam contemplation through the Satguru.',
     },
     granthTeaching: {
       hi: 'कबीर सागर (हंस प्रबोध): बिना पूर्ण सतगुरु और सत्यनाम के महासुन्न को पार करना असंभव है।',
-      pb: 'ਕਬੀਰ ਸਾਗਰ: ਪੂਰਨ ਸਤਿਗੁਰੂ ਤੇ ਸਤਯਨਾਮ ਤੋਂ ਬਿਨਾਂ ਮਹਾਸੁੰਨ ਪਾਰ ਕਰਨਾ ਅਸੰਭਵ ਹੈ।',
+      pb: 'ਕਬੀਰ ਸਾਗਰ: ਪੂਰਨ ਸਤਗੁਰੂ ਤੇ ਸਤਯਨਾਮ ਤੋਂ ਬਿਨਾਂ ਮਹਾਸੁੰਨ ਪਾਰ ਕਰਨਾ ਅਸੰਭਵ ਹੈ।',
       en: 'Kabir Sagar: Without the Complete Satguru and Satyanaam, crossing Mahasunna is impossible.',
     },
   },

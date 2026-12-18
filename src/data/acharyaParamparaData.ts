@@ -205,7 +205,7 @@ export const VANSH_AUTHENTIC_SAKHIS: VanshSakhiItem[] = [
       ],
       pb: [
         'ਸਤਯਨਾਮ ਕੇ ਪਰਸ ਤੇ, ਮਿਟੇ ਸਕਲ ਭ੍ਰਮ ਸੂਲ ।',
-        'ਬਿਆਲੀਸ ਵੰਸ਼ ਪ੍ਰਕਾਸ਼ਿਆ, ਸਤਿਗੁਰੂ ਚਰਨ ਕੇ ਮੂਲ ॥',
+        'ਬਿਆਲੀਸ ਵੰਸ਼ ਪ੍ਰਕਾਸ਼ਿਆ, ਸਤਗੁਰੂ ਚਰਨ ਕੇ ਮੂਲ ॥',
       ],
       en: [
         'Satyanaam ke paras te, mite sakal bhram sool.',
@@ -214,7 +214,7 @@ export const VANSH_AUTHENTIC_SAKHIS: VanshSakhiItem[] = [
     },
     bhavarth: {
       hi: 'सत्यनाम के स्पर्श से समस्त संशय और दुख नष्ट हो जाते हैं; सतगुरु चरणों के आश्रय से वंश बयालीस की यह ज्ञान-ज्योति निरंतर प्रकाशित रहती है।',
-      pb: 'ਸਤਯਨਾਮ ਦੇ ਸਪਰਸ਼ ਨਾਲ ਸਾਰੇ ਭਰਮ ਅਤੇ ਦੁੱਖ ਮਿਟ ਜਾਂਦੇ ਹਨ; ਸਤਿਗੁਰੂ ਚਰਨਾਂ ਦੇ ਆਸਰੇ ਵੰਸ਼ ਬਿਆਲੀ ਦੀ ਇਹ ਗਿਆਨ-ਜੋਤ ਸਦਾ ਪ੍ਰਕਾਸ਼ਮਾਨ ਰਹਿੰਦੀ ਹੈ।',
+      pb: 'ਸਤਯਨਾਮ ਦੇ ਸਪਰਸ਼ ਨਾਲ ਸਾਰੇ ਭਰਮ ਅਤੇ ਦੁੱਖ ਮਿਟ ਜਾਂਦੇ ਹਨ; ਸਤਗੁਰੂ ਚਰਨਾਂ ਦੇ ਆਸਰੇ ਵੰਸ਼ ਬਿਆਲੀ ਦੀ ਇਹ ਗਿਆਨ-ਜੋਤ ਸਦਾ ਪ੍ਰਕਾਸ਼ਮਾਨ ਰਹਿੰਦੀ ਹੈ।',
       en: 'Through the touch of Satyanaam, every doubt and sorrow dissolves; anchored at the feet of Satguru, the Vansh Bayalis flame shines eternally.',
     },
   },

@@ -56,7 +56,7 @@ export const UserGuideView: React.FC<UserGuideViewProps> = ({
     },
     pb: {
       title: 'ਸਾਹੇਬ ਵਰਲਡ ਉਪਭੋਗਤਾ ਮਾਰਗਦਰਸ਼ਿਕਾ (User Guide)',
-      subtitle: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਪਵਿੱਤਰ ਬਾਣੀ, ਸਵਾਧਿਆਏ ਅਤੇ ਨਿੱਤਨੇਮ ਪਾਠ ਦੀ ਸੰਪੂਰਨ ਵਰਤੋਂ ਵਿਧੀ',
+      subtitle: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਪਵਿੱਤਰ ਬਾਣੀ, ਸਵਾਧਿਆਏ ਅਤੇ ਨਿੱਤਨੇਮ ਪਾਠ ਦੀ ਸੰਪੂਰਨ ਵਰਤੋਂ ਵਿਧੀ',
       searchPlaceholder: 'ਮਾਰਗਦਰਸ਼ਿਕਾ ਵਿੱਚ ਖੋਜੋ (ਜਿਵੇਂ ੧੧ ਚਰਣ, ਨਿੱਤਨੇਮ, ਪ੍ਰਮਾਣ-ਪੱਤਰ)...',
       allTopics: 'ਸਾਰੇ ਪ੍ਰਮੁੱਖ ਵਿਸ਼ੇ',
       tipsTitle: 'ਸਾਧਕ ਲਈ ਵਿਸ਼ੇਸ਼ ਸੁਝਾਅ (Spiritual Tips)',
@@ -92,7 +92,7 @@ export const UserGuideView: React.FC<UserGuideViewProps> = ({
       },
       summary: {
         hi: 'सतगुरु की साखी का केवल पाठ ही नहीं, बल्कि उसके गूढ़ रहस्यों का क्रमिक अध्ययन व आत्मसात करना।',
-        pb: 'ਸਤਿਗੁਰੂ ਦੀ ਸਾਖੀ ਦਾ ਸਿਰਫ ਪਾਠ ਹੀ ਨਹੀਂ, ਸਗੋਂ ਉਸ ਦੇ ਗੂੜ੍ਹ ਰਹੱਸਾਂ ਦਾ ਕ੍ਰਮਵਾਰ ਅਧਿਐਨ ਤੇ ਅਨੁਭਵ ਕਰਨਾ।',
+        pb: 'ਸਤਗੁਰੂ ਦੀ ਸਾਖੀ ਦਾ ਸਿਰਫ ਪਾਠ ਹੀ ਨਹੀਂ, ਸਗੋਂ ਉਸ ਦੇ ਗੂੜ੍ਹ ਰਹੱਸਾਂ ਦਾ ਕ੍ਰਮਵਾਰ ਅਧਿਐਨ ਤੇ ਅਨੁਭਵ ਕਰਨਾ।',
         en: 'Not just reading, but step-by-step realization of mystical esoteric wisdom.'
       },
       content: {
@@ -157,7 +157,7 @@ export const UserGuideView: React.FC<UserGuideViewProps> = ({
           {
             stepNum: 'ਚਰਣ ੧',
             heading: 'ਮੂਲ ਪਵਿੱਤਰ ਬਾਣੀ (Mool Vani & Audio Recitation)',
-            desc: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਮੂਲ ਸਾਖੀ ਦਾ ਦਰਸ਼ਨ ਕਰੋ। ਆਡੀਓ ਪਾਠ ਬਟਨ ਦਬਾ ਕੇ ਸ਼ੁੱਧ ਉਚਾਰਨ ਸੁਣੋ। ਹਿੰਦੀ, ਪੰਜਾਬੀ (ਗੁਰਮੁਖੀ) ਅਤੇ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਅਨੁਵਾਦ ਵੇਖੋ।'
+            desc: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਮੂਲ ਸਾਖੀ ਦਾ ਦਰਸ਼ਨ ਕਰੋ। ਆਡੀਓ ਪਾਠ ਬਟਨ ਦਬਾ ਕੇ ਸ਼ੁੱਧ ਉਚਾਰਨ ਸੁਣੋ। ਹਿੰਦੀ, ਪੰਜਾਬੀ (ਗੁਰਮੁਖੀ) ਅਤੇ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਅਨੁਵਾਦ ਵੇਖੋ।'
           },
           {
             stepNum: 'ਚਰਣ ੨',
@@ -280,7 +280,7 @@ export const UserGuideView: React.FC<UserGuideViewProps> = ({
       },
       summary: {
         hi: 'सतगुरु कबीर साहेब के प्रातः, सांध्य व दैनिक नित्य पाठ, आरती एवं प्रार्थनाओं का संपूर्ण संग्रह।',
-        pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਅੰਮ੍ਰਿਤ ਵੇਲੇ, ਸੰਧਿਆ ਅਤੇ ਨਿੱਤ ਪਾਠ, ਆਰਤੀ ਤੇ ਬੇਨਤੀਆਂ ਦਾ ਸੰਗ੍ਰਹਿ।',
+        pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਅੰਮ੍ਰਿਤ ਵੇਲੇ, ਸੰਧਿਆ ਅਤੇ ਨਿੱਤ ਪਾਠ, ਆਰਤੀ ਤੇ ਬੇਨਤੀਆਂ ਦਾ ਸੰਗ੍ਰਹਿ।',
         en: 'Comprehensive daily prayer collection with sync audio, Pure Vani mode & Full Screen.'
       },
       content: {

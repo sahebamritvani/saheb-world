@@ -425,7 +425,7 @@ export const ULATVASI_BATCH_131_TO_140: UlatvasiQuestion[] = [
     title: { hi: '139. चूहे ने लोहे की जंजीर तोड़ी', pb: '139. ਚੂਹੇ ਨੇ ਲੋਹੇ ਦੀ ਜ਼ੰਜੀਰ ਤੋੜੀ', en: '139. Mouse Broke the Iron Chain' },
     verse: {
       hi: '"मूस ने लोहे की सांकल तोड़ी, हस्ती खड़ा हैरान। कहै कबीर सुनो भाई संतो, यह सतगुरु का ग्यान॥"',
-      pb: '"ਮੂਸ ਨੇ ਲੋਹੇ ਕੀ ਸਾਂਕਲ ਤੋੜੀ, ਹਸਤੀ ਖੜਾ ਹੈਰਾਨ। ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਸਤਿਗੁਰੂ ਕਾ ਗ੍ਯਾਨ॥"',
+      pb: '"ਮੂਸ ਨੇ ਲੋਹੇ ਕੀ ਸਾਂਕਲ ਤੋੜੀ, ਹਸਤੀ ਖੜਾ ਹੈਰਾਨ। ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਸਤਗੁਰੂ ਕਾ ਗ੍ਯਾਨ॥"',
       en: '"Mouse broke the iron chain, elephant stood bewildered. Says Kabir listen saints, this is the wisdom of True Master."'
     },
     literalParadox: {
@@ -487,11 +487,11 @@ export const ULATVASI_BATCH_131_TO_140: UlatvasiQuestion[] = [
     },
     clueHint: {
       hi: 'धोबी = सतगुरु; घाट = बाहरी कर्मकांड; साबुन बिन = नाम-स्मरण व ज्ञान उपदेश; मैल = मन के विकार।',
-      pb: 'ਧੋਬੀ ਸਤਿਗੁਰੂ ਹੈ, ਸਾਬਣ ਨਾਮ-ਸਿਮਰਨ ਹੈ।',
+      pb: 'ਧੋਬੀ ਸਤਗੁਰੂ ਹੈ, ਸਾਬਣ ਨਾਮ-ਸਿਮਰਨ ਹੈ।',
       en: 'Washerman = True Master (Satguru); Soapless = Naam Simran & Divine Knowledge; Filth = Mental Vices.'
     },
     symbols: [
-      { symbol: 'घाट बिना का धोबी (Washerman Without Ghat)', meaning: { hi: 'सतगुरु जो बाहरी तीर्थ-घाटों के बिना अंतःकरण की शुद्धि करते हैं', pb: 'ਸਤਿਗੁਰੂ ਜੋ ਅੰਦਰੂਨੀ ਸਫਾਈ ਕਰਦੇ ਹਨ', en: 'Satguru purifying the inner heart without outer rituals' } },
+      { symbol: 'घाट बिना का धोबी (Washerman Without Ghat)', meaning: { hi: 'सतगुरु जो बाहरी तीर्थ-घाटों के बिना अंतःकरण की शुद्धि करते हैं', pb: 'ਸਤਗੁਰੂ ਜੋ ਅੰਦਰੂਨੀ ਸਫਾਈ ਕਰਦੇ ਹਨ', en: 'Satguru purifying the inner heart without outer rituals' } },
       { symbol: 'साबुन बिन धोवे (Washing Without Soap)', meaning: { hi: 'ज्ञानोपदेश और सत्यनाम सिमरन से जन्मों के पाप-विकार धोना', pb: 'ਨਾਮ-ਸਿਮਰਨ ਨਾਲ ਪਾਪ ਧੋਣਾ', en: 'Cleansing age-old karmic filth through spiritual contemplation' } }
     ],
     question: {
@@ -501,15 +501,15 @@ export const ULATVASI_BATCH_131_TO_140: UlatvasiQuestion[] = [
     },
     options: {
       hi: ['सतगुरु द्वारा ज्ञान और नाम-सिमरन से साधक के मन के पाप-विकार धोना', 'लॉन्ड्री सर्विस', 'नदी का घाट', 'साबुन बेचना'],
-      pb: ['ਸਤਿਗੁਰੂ ਦੁਆਰਾ ਨਾਮ ਨਾਲ ਮਨ ਦੀ ਸਫਾਈ', 'ਲੌਂਡਰੀ', 'ਨਦੀ', 'ਸਾਬਣ'],
+      pb: ['ਸਤਗੁਰੂ ਦੁਆਰਾ ਨਾਮ ਨਾਲ ਮਨ ਦੀ ਸਫਾਈ', 'ਲੌਂਡਰੀ', 'ਨਦੀ', 'ਸਾਬਣ'],
       en: ['Satguru purifying seeker\'s mind and soul via Divine Word and Knowledge', 'Laundry service', 'River bank', 'Selling soap']
     },
     correctIndex: 0,
     mysticalUnveiling: {
-      headline: { hi: 'सतगुरु द्वारा अंतःकरण का प्रक्षालन', pb: 'ਸਤਿਗੁਰੂ ਦੁਆਰਾ ਮਨ ਦੀ ਪਵਿੱਤਰਤਾ', en: 'Inner Purification of Heart by Satguru' },
+      headline: { hi: 'सतगुरु द्वारा अंतःकरण का प्रक्षालन', pb: 'ਸਤਗੁਰੂ ਦੁਆਰਾ ਮਨ ਦੀ ਪਵਿੱਤਰਤਾ', en: 'Inner Purification of Heart by Satguru' },
       deepMeaning: {
         hi: 'यहाँ धोबी सतगुरु हैं और घाट संसारी कर्मकांड। सतगुरु किसी बाहरी नदी या साबुन का उपयोग नहीं करते, बल्कि अपने ज्ञान-उपदेश और सत्यनाम के सिमरन से साधक के अंतःकरण पर जमे विकारों को पूरी तरह धोकर निर्मल कर देते हैं।',
-        pb: 'ਸਤਿਗੁਰੂ ਆਪਣੇ ਗਿਆਨ ਅਤੇ ਨਾਮ-ਸਿਮਰਨ ਨਾਲ ਮਨੁੱਖ ਦੇ ਮਨ ਦੇ ਵਿਕਾਰ ਧੋ ਦਿੰਦੇ ਹਨ।',
+        pb: 'ਸਤਗੁਰੂ ਆਪਣੇ ਗਿਆਨ ਅਤੇ ਨਾਮ-ਸਿਮਰਨ ਨਾਲ ਮਨੁੱਖ ਦੇ ਮਨ ਦੇ ਵਿਕਾਰ ਧੋ ਦਿੰਦੇ ਹਨ।',
         en: 'The washerman is Satguru; outer ghats are religious rituals. Without physical water or soap, Satguru cleanses age-old mental filth via the Holy Word.'
       },
       kabirPhilosophy: {

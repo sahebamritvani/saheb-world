@@ -50,7 +50,7 @@ export const SAKHIS_DEENTA_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरुदेव! मुझे अभिमान रूपी विष से मुक्त कर सरलता और विनम्र स्वभाव का अनमोल उपहार प्रदान करें। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਅੰਦਰੋਂ ਹੰਕਾਰ ਰੂਪੀ ਜ਼ਹਿਰ ਕੱਢ ਕੇ ਮੈਨੂੰ ਸਾਦਗੀ ਤੇ ਹਲੀਮੀ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਅੰਦਰੋਂ ਹੰਕਾਰ ਰੂਪੀ ਜ਼ਹਿਰ ਕੱਢ ਕੇ ਮੈਨੂੰ ਸਾਦਗੀ ਤੇ ਹਲੀਮੀ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Deliver me from the poison of arrogance and bless me with the priceless gift of a humble heart. Saheb Bandagi Saheb!',
     },
     quiz: []
@@ -215,7 +215,7 @@ export const SAKHIS_DEENTA_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरुदेव! मुझे दूसरों की आलोचना के विष से बचाकर आत्म-निरीक्षण और अपार विनम्रता की दृष्टि दें। साहेब बंदगी साहेब!',
-      pb: 'ਹေ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਦੂਜਿਆਂ ਦੀ ਨਿੰਦਾ ਤੋਂ ਬਚਾ ਕੇ ਆਪਾ ਸੁਧਾਰਨ ਦੀ ਸੋਝੀ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹေ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਦੂਜਿਆਂ ਦੀ ਨਿੰਦਾ ਤੋਂ ਬਚਾ ਕੇ ਆਪਾ ਸੁਧਾਰਨ ਦੀ ਸੋਝੀ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Save me from the poison of slandering others, and bless me with the sight of self-correction and sweet humility. Saheb Bandagi Saheb!',
     },
     quiz: []
@@ -238,7 +238,7 @@ export const SAKHIS_DEENTA_KO_ANG: Sakhi[] = [
     transliteration: 'Kabeer navai so aapako, par ko navai na koy. Ghaali taraajoo toliye, navai so bhaaree hoy.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि जो झुककर विनम्रता धारण करता है, वह दूसरों के लिए नहीं, वरन् अपने लिए ही शुभ और महान कर्म करता है, जिस प्रकार तराजू में कोई वस्तु रखकर तौलने से, वह जिस ओर झुक जाएगी, वही भाग भारी कहलाएगा, अर्थात वही प्रशंसनीय होगा',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਜੋ ਕੋਈ ਝੁਕ ਕੇ ਨਿਮਰਤਾ ਧਾਰਨ ਕਰਦਾ ਹੈ, ਉਹ ਆਪਣੇ ਸੁਧਾਰ ਲਈ ਹੀ ਅਜਿਹਾ ਕਰਦਾ ਹੈ। ਜਿਵੇਂ ਤਰਾਜ਼ੂ ਵਿੱਚ ਜੋ ਪਾਸਾ ਝੁਕਦਾ ਹੈ, ਉਹੀ ਭਾਰੀ ਤੇ ਮੁੱਲਵਾਨ ਹੁੰਦਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਜੋ ਕੋਈ ਝੁਕ ਕੇ ਨਿਮਰਤਾ ਧਾਰਨ ਕਰਦਾ ਹੈ, ਉਹ ਆਪਣੇ ਸੁਧਾਰ ਲਈ ਹੀ ਅਜਿਹਾ ਕਰਦਾ ਹੈ। ਜਿਵੇਂ ਤਰਾਜ਼ੂ ਵਿੱਚ ਜੋ ਪਾਸਾ ਝੁਕਦਾ ਹੈ, ਉਹੀ ਭਾਰੀ ਤੇ ਮੁੱਲਵਾਨ ਹੁੰਦਾ ਹੈ।',
       en: 'Satguru Kabir Saheb proclaims: He who bows and embraces humility performs a noble act for his own elevation, not for others. Just as in a balance scale, the side that bows down with weight is recognized as precious and heavier, so is the humble person esteemed.',
     },
     wordMeanings: {
@@ -435,7 +435,7 @@ export const SAKHIS_DEENTA_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरुदेव! मेरे पास समर्पित करने के लिए कुछ भी नहीं है। मैं अपने अहंकार को आपके चरणों में अर्पित कर दीनता की भेंट चढ़ाता हूँ। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਂ ਆਪਣਾ ਹੰਕਾਰ ਤੁਹਾਡੇ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਣ ਕਰਕੇ ਨਿਮਰ ਹੋਣ ਦੀ ਯਾਚਨਾ ਕਰਦਾ ਹਾਂ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਂ ਆਪਣਾ ਹੰਕਾਰ ਤੁਹਾਡੇ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਣ ਕਰਕੇ ਨਿਮਰ ਹੋਣ ਦੀ ਯਾਚਨਾ ਕਰਦਾ ਹਾਂ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! I have no material wealth to offer. I lay down my pride at your feet and present the humble gift of my ego-less self. Saheb Bandagi Saheb!',
     },
     quiz: []
@@ -622,7 +622,7 @@ export const SAKHIS_DEENTA_KO_ANG: Sakhi[] = [
     transliteration: 'Deen gareebee bandagee, sabason aadar bhaav. Kahain kabeer soee bada, jaamein bada subhaav.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि बड़ा वही है, जिसका स्वभाव अच्छा होता है। बडा स्वभाव उसी का होता है जिसमें विनम्रता, विनय, निराभिमान, सेवा भाव तथा सबके प्रति प्रेम-आदर आदि सदगुण होते हैं। जाति-वर्ण-कुल, धन-दौलत आदि से कोई बड़ा नहीं होता।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਵੱਡਾ ਉਹੀ ਹੈ ਜਿਸ ਦਾ ਸੁਭਾਅ ਚੰਗਾ ਹੁੰਦਾ ਹੈ। ਚੰਗਾ ਸੁਭਾਅ ਨਿਮਰਤਾ, ਸੇਵਾ ਭਾਵਨਾ ਅਤੇ ਸਾਰਿਆਂ ਲਈ ਸਤਿਕਾਰ ਰੱਖਣ ਨਾਲ ਹੀ ਬਣਦਾ ਹੈ। ਦੌਲਤ ਜਾਂ ਜਾਤੀ ਨਾਲ ਕੋਈ ਵੱਡਾ ਨਹੀਂ ਹੁੰਦਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਵੱਡਾ ਉਹੀ ਹੈ ਜਿਸ ਦਾ ਸੁਭਾਅ ਚੰਗਾ ਹੁੰਦਾ ਹੈ। ਚੰਗਾ ਸੁਭਾਅ ਨਿਮਰਤਾ, ਸੇਵਾ ਭਾਵਨਾ ਅਤੇ ਸਾਰਿਆਂ ਲਈ ਸਤਿਕਾਰ ਰੱਖਣ ਨਾਲ ਹੀ ਬਣਦਾ ਹੈ। ਦੌਲਤ ਜਾਂ ਜਾਤੀ ਨਾਲ ਕੋਈ ਵੱਡਾ ਨਹੀਂ ਹੁੰਦਾ।',
       en: 'Satguru Kabir Saheb proclaims: True greatness belongs to him who possesses an elevated and noble character. True nobility shines through humility, sweet words, lack of pride, and unconditional respect for all. No one becomes great by birth, class, or riches.',
     },
     wordMeanings: {
@@ -706,7 +706,7 @@ export const SAKHIS_DEENTA_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे प्रियतम सतगुरुदेव! मेरे आपा (अहंकार) को पूरी तरह मिटा दें जिससे मैं आपके अनंत प्रेम रस में समा जाऊँ। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਪਿਆਰੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਅੰਦਰੋਂ ਹੰਕਾਰ ਮਾਰ ਕੇ ਮੈਨੂੰ ਆਪਣੇ ਪ੍ਰੇਮ ਰੰਗ ਵਿੱਚ ਰੰਗ ਦਿਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਪਿਆਰੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਅੰਦਰੋਂ ਹੰਕਾਰ ਮਾਰ ਕੇ ਮੈਨੂੰ ਆਪਣੇ ਪ੍ਰੇਮ ਰੰਗ ਵਿੱਚ ਰੰਗ ਦਿਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O beloved Satguru! Dissolve my ego completely so that I may merge into the infinite sweetness of your divine Love. Saheb Bandagi Saheb!',
     },
     quiz: []

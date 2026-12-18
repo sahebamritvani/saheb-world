@@ -53,8 +53,8 @@ import {
   setSlotInjectedPayload,
   stripDummySlot1Items,
 } from '../utils/sahebDataStore';
-import { BANDICHHOD_VANDANA_RECORD } from '../data/nitnem/bandichhodVandana';
-import { MASTER_NITNEM_INDEX } from '../data/nitnemMasterIndex';
+import { BANDICHHOD_VANDANA_RECORD } from '../data/bandichhodVandana';
+import { LEGACY_NITNEM_ID_ALIASES, NITNEM_SECTION_STUBS } from '../data/nitnemData';
 import { db } from '../lib/firebase';
 import { doc, getDoc, setDoc, onSnapshot, deleteField, collection, deleteDoc, query, limit } from 'firebase/firestore';
 import { mapCloudinaryToLocalAsset } from './offlineMediaStore';
@@ -159,33 +159,40 @@ export interface CanonicalNitnemChapter {
 }
 
 export const NITNEM_CANONICAL_CHAPTERS: CanonicalNitnemChapter[] = (() => {
-  const list: CanonicalNitnemChapter[] = [];
-  let globalIdx = 0;
-  for (const sec of MASTER_NITNEM_INDEX.granth_suchi) {
-    const scope = getScopeFromCategoryId(sec.major_category_id);
-    sec.sub_chapters.forEach((sub, subIdx) => {
-      globalIdx += 1;
-      list.push({
-        globalOrder: globalIdx,
-        sectionOrder: subIdx + 1,
-        scope,
-        categoryId: sec.major_category_id,
-        categoryTitleHi: sec.hindi_title,
-        subId: sub.id,
-        sectionId: sub.section_id || sub.id,
-        titleHi: sub.hindi,
-        titlePb: sub.punjabi,
-        titleEn: sub.english || sub.hindi,
-      });
-    });
-  }
-  return list;
+  const sectionOrderCounts = new Map<NitnemSectionScopeId, number>();
+  return NITNEM_SECTION_STUBS.map((sec, idx) => {
+    const scope = getScopeFromCategoryId(sec.majorCategoryId);
+    const nextSecOrder = (sectionOrderCounts.get(scope) || 0) + 1;
+    sectionOrderCounts.set(scope, nextSecOrder);
+    const categoryTitleHi =
+      typeof sec.majorCategoryTitle === 'string'
+        ? sec.majorCategoryTitle
+        : sec.majorCategoryTitle?.hi || getCategoryMetaForScope(scope).title.hi;
+    return {
+      globalOrder: idx + 1,
+      sectionOrder: nextSecOrder,
+      scope,
+      categoryId: sec.majorCategoryId || getCategoryMetaForScope(scope).categoryId,
+      categoryTitleHi,
+      subId: sec.id,
+      sectionId: sec.id,
+      titleHi: sec.title.hi,
+      titlePb: sec.title.pb || sec.title.hi,
+      titleEn: sec.title.en || sec.title.hi,
+    };
+  });
 })();
 
 const CANONICAL_BY_SUB_OR_SEC_ID = new Map<string, CanonicalNitnemChapter>();
 for (const ch of NITNEM_CANONICAL_CHAPTERS) {
   CANONICAL_BY_SUB_OR_SEC_ID.set(ch.sectionId.toLowerCase(), ch);
   CANONICAL_BY_SUB_OR_SEC_ID.set(ch.subId.toLowerCase(), ch);
+}
+for (const [legacyId, canonicalId] of Object.entries(LEGACY_NITNEM_ID_ALIASES)) {
+  const matched = CANONICAL_BY_SUB_OR_SEC_ID.get(canonicalId.toLowerCase());
+  if (matched) {
+    CANONICAL_BY_SUB_OR_SEC_ID.set(legacyId.toLowerCase(), matched);
+  }
 }
 
 export function getNitnemCompositeKey(scope: NitnemSectionScopeId, chapterTitle: string): string {
@@ -2584,17 +2591,7 @@ export async function recoverNitnemSlotData(): Promise<{
     ? stripDummySlot1Items(extractRawItemsFromJson(preExistingRaw))
     : [];
 
-  // 1. Extract canonical chapters from bundled backup (Slot #1)
-  let bundledItems: Record<string, unknown>[] = [];
-  try {
-    const backup = getBundledBackupData() as { slots?: Record<string, { rawJson?: string }> };
-    const bSlot = backup?.slots?.['1'] || backup?.slots?.[slotId];
-    if (bSlot?.rawJson) {
-      bundledItems = stripDummySlot1Items(extractRawItemsFromJson(bSlot.rawJson));
-    }
-  } catch {}
-
-  // 2. Load unfiltered canonical Nitnem stubs directly (bypassing deletedIds)
+  // 1. Load unfiltered canonical Nitnem stubs directly from nitnemData.ts (bypassing deletedIds)
   let stubItems: Record<string, unknown>[] = [];
   try {
     const nitnemMod = await import('../data/nitnemData');
@@ -2617,12 +2614,16 @@ export async function recoverNitnemSlotData(): Promise<{
     }
   } catch {}
 
-  // Build canonical clean list: stubs + bundled backup (prefer bundled rich records) + Vandana
-  let canonicalBase = deduplicateSlotRawItems(1, stubItems, bundledItems, true);
-  canonicalBase = deduplicateSlotRawItems(1, canonicalBase, [BANDICHHOD_VANDANA_RECORD], true);
+  // Build canonical clean list strictly from nitnem_master_index + nitnem_clean (+ part2) & Bandichhod Vandana
+  const canonicalBase = deduplicateSlotRawItems(1, stubItems, [BANDICHHOD_VANDANA_RECORD], true);
 
-  // Preserve only truly custom extra non-dummy chapters without letting broken/edited records override canonical chapters
-  const canonicalCombined = deduplicateSlotRawItems(1, canonicalBase, preExistingNonDummy, false);
+  // Preserve only truly custom extra non-legacy, non-dummy chapters
+  const legacyPrefixRe = /^(?:prabhat|sandhya|gayatri|poonam|poono|laghu-poono|barsait|chalisa|barahmasi|teesa|tisa)[-_]/i;
+  const customOnly = preExistingNonDummy.filter((item) => {
+    const id = String(item?.id || '').trim();
+    return Boolean(id) && !legacyPrefixRe.test(id);
+  });
+  const canonicalCombined = deduplicateSlotRawItems(1, canonicalBase, customOnly, false);
   const cleanedCanonical = stripDummySlot1Items(canonicalCombined);
 
   if (cleanedCanonical.length === 0) {
@@ -4236,12 +4237,11 @@ function inferNitnemCategory(ch: GranthChapter, fallbackIndex: number): { id: Ni
 
 function buildNitnemSubIdToSectionIdMap(): Map<string, string> {
   const map = new Map<string, string>();
-  for (const sec of MASTER_NITNEM_INDEX.granth_suchi) {
-    for (const sub of sec.sub_chapters) {
-      if (sub.id && sub.section_id) {
-        map.set(sub.id, sub.section_id);
-      }
-    }
+  for (const sec of NITNEM_SECTION_STUBS) {
+    map.set(sec.id, sec.id);
+  }
+  for (const [legacyId, canonicalId] of Object.entries(LEGACY_NITNEM_ID_ALIASES)) {
+    map.set(legacyId, canonicalId);
   }
   return map;
 }

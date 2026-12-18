@@ -85,7 +85,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
     transliteration: 'Guru Govinda do-u khade, kake lagu paye. Balihari Guru aapne, Govind diyo bataye.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि जब साधक के समक्ष गुरु और ईश्वर (गोविंद) दोनों साक्षात प्रकट खड़े हों, तो मन में संशय उठता है कि पहले किसके चरण स्पर्श करें? तब विवेक जागता है कि हम अपने सतगुरु पर बलिहारी जाते हैं, क्योंकि यदि सतगुरु कृपा न करते, तो हमें ईश्वर की पहचान और उनका बोध कभी प्राप्त न होता। अतः गुरु का स्थान सर्वोपरि है।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਜੇਕਰ ਸਾਧਕ ਦੇ ਸਨਮੁੱਖ ਗੁਰੂ ਅਤੇ ਪ੍ਰਮਾਤਮਾ (ਗੋਵਿੰਦ) ਦੋਵੇਂ ਖੜ੍ਹੇ ਹੋਣ, ਤਾਂ ਪਹਿਲਾਂ ਕਿਸ ਦੇ ਚਰਨ ਛੂਹੀਏ? ਅੰਤ ਵਿੱਚ ਅਸੀਂ ਆਪਣੇ ਸਤਿਗੁਰੂ ਅੱਗੇ ਸਿਰ ਝੁਕਾਉਂਦੇ ਹਾਂ, ਕਿਉਂਕਿ ਸਤਿਗੁਰੂ ਜੀ ਦੀ ਬਖਸ਼ਿਸ਼ ਸਦਕਾ ਹੀ ਸਾਨੂੰ ਪ੍ਰਮਾਤਮਾ ਦਾ ਗਿਆਨ ਅਤੇ ਦਰਸ਼ਨ ਨਸੀਬ ਹੁੰਦਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਜੇਕਰ ਸਾਧਕ ਦੇ ਸਨਮੁੱਖ ਗੁਰੂ ਅਤੇ ਪ੍ਰਮਾਤਮਾ (ਗੋਵਿੰਦ) ਦੋਵੇਂ ਖੜ੍ਹੇ ਹੋਣ, ਤਾਂ ਪਹਿਲਾਂ ਕਿਸ ਦੇ ਚਰਨ ਛੂਹੀਏ? ਅੰਤ ਵਿੱਚ ਅਸੀਂ ਆਪਣੇ ਸਤਗੁਰੂ ਅੱਗੇ ਸਿਰ ਝੁਕਾਉਂਦੇ ਹਾਂ, ਕਿਉਂਕਿ ਸਤਗੁਰੂ ਜੀ ਦੀ ਬਖਸ਼ਿਸ਼ ਸਦਕਾ ਹੀ ਸਾਨੂੰ ਪ੍ਰਮਾਤਮਾ ਦਾ ਗਿਆਨ ਅਤੇ ਦਰਸ਼ਨ ਨਸੀਬ ਹੁੰਦਾ ਹੈ।',
       en: 'Satguru Kabir Saheb reveals: If both the Satguru and the Supreme Lord stand before a seeker, at whose feet should we bow first? We surrender wholeheartedly unto our Satguru, for without the grace and light of the Guru, we would never recognize the Divine.',
     },
     wordMeanings: {
@@ -119,7 +119,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
     },
     contemplation: {
       hi: 'क्या हमारे जीवन में सतगुरु के ज्ञान और विवेक को सांसारिक इच्छाओं व अहंकार से ऊपर सर्वोच्च स्थान प्राप्त है?',
-      pb: 'ਕੀ ਸਾਡੇ ਜੀਵਨ ਵਿੱਚ ਸਤਿਗੁਰੂ ਜੀ ਦੇ ਗਿਆਨ ਤੇ ਸਿੱਖਿਆਵਾਂ ਨੂੰ ਹੰਕਾਰ ਨਾਲੋਂ ਉੱਚਾ ਦਰਜਾ ਹਾਸਿਲ ਹੈ?',
+      pb: 'ਕੀ ਸਾਡੇ ਜੀਵਨ ਵਿੱਚ ਸਤਗੁਰੂ ਜੀ ਦੇ ਗਿਆਨ ਤੇ ਸਿੱਖਿਆਵਾਂ ਨੂੰ ਹੰਕਾਰ ਨਾਲੋਂ ਉੱਚਾ ਦਰਜਾ ਹਾਸਿਲ ਹੈ?',
       en: 'In our daily journey, do we truly honor divine guidance and wisdom above our own ego and personal attachments?',
     },
     practicalApplication: {
@@ -129,12 +129,12 @@ const INITIAL_SAKHIS: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु कबीर साहेब! आपके पावन वचनों से ही हमें सत्यनाम का मर्म मिला है। हमारे भीतर का अज्ञान और अहंकार शांत हो, और हमारा हृदय सदा आपके चरणों में समर्पित रहे। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਆਪ ਜੀ ਦੀ ਮਿਹਰ ਨਾਲ ਹੀ ਸਾਨੂੰ ਸਤਯਨਾਮ ਦਾ ਰਸ ਮਿਲਿਆ ਹੈ। ਸਾਡੇ ਅੰਦਰਲਾ ਹੰਕਾਰ ਮਿਟੇ ਤੇ ਸਾਡਾ ਚਿੱਤ ਸਦਾ ਆਪ ਜੀ ਦੇ ਚਰਨਾਂ ਨਾਲ ਜੁੜਿਆ ਰਹੇ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਆਪ ਜੀ ਦੀ ਮਿਹਰ ਨਾਲ ਹੀ ਸਾਨੂੰ ਸਤਯਨਾਮ ਦਾ ਰਸ ਮਿਲਿਆ ਹੈ। ਸਾਡੇ ਅੰਦਰਲਾ ਹੰਕਾਰ ਮਿਟੇ ਤੇ ਸਾਡਾ ਚਿੱਤ ਸਦਾ ਆਪ ਜੀ ਦੇ ਚਰਨਾਂ ਨਾਲ ਜੁੜਿਆ ਰਹੇ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru Kabir Saheb! Through your divine grace alone, the nectar of Satyanaam is revealed to us. Dissolve our inner ego, and grant us steady shelter in pure awareness. Saheb Bandagi Saheb!',
     },
     contextNote: {
       hi: 'यह साखी सतगुरु कबीर साहेब की गुरु-महिमा का मूल आधार है, जो साधन और साध्य के बीच गुरु की अनिवार्यता सिद्ध करती है।',
-      pb: 'ਇਹ ਸਾਖੀ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਗੁਰੂ-ਮਹਿਮਾ ਦਾ ਕੇਂਦਰੀ ਧੁਰਾ ਹੈ ਜੋ ਸਤਿਗੁਰੂ ਦੀ ਸਰਵਉੱਚਤਾ ਦਰਸਾਉਂਦੀ ਹੈ।',
+      pb: 'ਇਹ ਸਾਖੀ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਗੁਰੂ-ਮਹਿਮਾ ਦਾ ਕੇਂਦਰੀ ਧੁਰਾ ਹੈ ਜੋ ਸਤਗੁਰੂ ਦੀ ਸਰਵਉੱਚਤਾ ਦਰਸਾਉਂਦੀ ਹੈ।',
       en: 'This foundational sakhi highlights why the enlightened Master is honored before all else: because without the lens of the Satguru, Truth remains unseen.',
     },
     quiz: [
@@ -142,18 +142,18 @@ const INITIAL_SAKHIS: Sakhi[] = [
         id: 'q1-1',
         question: {
           hi: 'सतगुरु कबीर साहेब के अनुसार गुरु और गोविंद दोनों के समक्ष होने पर पहले किसके चरण छूने चाहिए?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਗੁਰੂ ਅਤੇ ਗੋਵਿੰਦ ਦੋਵਾਂ ਦੇ ਸਨਮੁੱਖ ਹੋਣ ਤੇ ਪਹਿਲਾਂ ਕਿਸ ਦੇ ਚਰਨ ਛੋਹਣੇ ਚਾਹੀਦੇ ਹਨ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਗੁਰੂ ਅਤੇ ਗੋਵਿੰਦ ਦੋਵਾਂ ਦੇ ਸਨਮੁੱਖ ਹੋਣ ਤੇ ਪਹਿਲਾਂ ਕਿਸ ਦੇ ਚਰਨ ਛੋਹਣੇ ਚਾਹੀਦੇ ਹਨ?',
           en: 'According to Satguru Kabir Saheb, when both Guru and Govind stand before you, whose feet should you touch first?',
         },
         options: {
           hi: ['गोविंद (ईश्वर) के', 'सतगुरु के', 'दोनों के एक साथ बिना सोचे', 'किसी के भी नहीं'],
-          pb: ['ਗੋਵਿੰਦ (ਪ੍ਰਮਾਤਮਾ) ਦੇ', 'ਸਤਿਗੁਰੂ ਦੇ', 'ਦੋਵਾਂ ਦੇ ਇਕੱਠੇ ਬਿਨਾਂ ਸੋਚੇ', 'ਕਿਸੇ ਦੇ ਵੀ ਨਹੀਂ'],
+          pb: ['ਗੋਵਿੰਦ (ਪ੍ਰਮਾਤਮਾ) ਦੇ', 'ਸਤਗੁਰੂ ਦੇ', 'ਦੋਵਾਂ ਦੇ ਇਕੱਠੇ ਬਿਨਾਂ ਸੋਚੇ', 'ਕਿਸੇ ਦੇ ਵੀ ਨਹੀਂ'],
           en: ['Govind (God)', 'Satguru (The Master)', 'Neither one', 'Whoever is closer'],
         },
         correctIndex: 1,
         explanation: {
           hi: 'सतगुरु के चरण पहले पूज्य हैं, क्योंकि गुरु की कृपा के बिना गोविंद की प्राप्ति और पहचान संभव नहीं थी।',
-          pb: 'ਸਤਿਗੁਰੂ ਦੇ ਚਰਨ ਪਹਿਲਾਂ ਪੂਜਣਯੋਗ ਹਨ ਕਿਉਂਕਿ ਗੁਰੂ ਦੀ ਕਿਰਪਾ ਤੋਂ ਬਿਨਾਂ ਪ੍ਰਮਾਤਮਾ ਦੀ ਪ੍ਰਾਪਤੀ ਅਸੰਭਵ ਸੀ।',
+          pb: 'ਸਤਗੁਰੂ ਦੇ ਚਰਨ ਪਹਿਲਾਂ ਪੂਜਣਯੋਗ ਹਨ ਕਿਉਂਕਿ ਗੁਰੂ ਦੀ ਕਿਰਪਾ ਤੋਂ ਬਿਨਾਂ ਪ੍ਰਮਾਤਮਾ ਦੀ ਪ੍ਰਾਪਤੀ ਅਸੰਭਵ ਸੀ।',
           en: 'The Satguru is revered first because without the Guru’s grace, the vision and realization of Govind would be impossible.',
         },
       },
@@ -180,18 +180,18 @@ const INITIAL_SAKHIS: Sakhi[] = [
         id: 'q1-3',
         question: {
           hi: 'सतगुरु कबीर साहेब ने ईश्वर की पहचान कराने का श्रेय किसे दिया है?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਪ੍ਰਮਾਤਮਾ ਦੀ ਪਛਾਣ ਕਰਾਉਣ ਦਾ ਸਿਹਰਾ ਕਿਸ ਨੂੰ ਦਿੱਤਾ ਹੈ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਪ੍ਰਮਾਤਮਾ ਦੀ ਪਛਾਣ ਕਰਾਉਣ ਦਾ ਸਿਹਰਾ ਕਿਸ ਨੂੰ ਦਿੱਤਾ ਹੈ?',
           en: 'To whom does Satguru Kabir Saheb attribute the revelation and recognition of God?',
         },
         options: {
           hi: ['केवल शास्त्रों के पठन को', 'अपने सतगुरु की कृपा को', 'अपनी शारीरिक शक्ति को', 'सांसारिक मित्रों को'],
-          pb: ['ਕੇਵਲ ਧਾਰਮਿਕ ਪੁਸਤਕਾਂ ਨੂੰ', 'ਆਪਣੇ ਸਤਿਗੁਰੂ ਜੀ ਦੀ ਕਿਰਪਾ ਨੂੰ', 'ਆਪਣੀ ਸਰੀਰਕ ਤਾਕਤ ਨੂੰ', 'ਸੰਸਾਰਕ ਮਿੱਤਰਾਂ ਨੂੰ'],
+          pb: ['ਕੇਵਲ ਧਾਰਮਿਕ ਪੁਸਤਕਾਂ ਨੂੰ', 'ਆਪਣੇ ਸਤਗੁਰੂ ਜੀ ਦੀ ਕਿਰਪਾ ਨੂੰ', 'ਆਪਣੀ ਸਰੀਰਕ ਤਾਕਤ ਨੂੰ', 'ਸੰਸਾਰਕ ਮਿੱਤਰਾਂ ਨੂੰ'],
           en: ['Mere bookish knowledge', 'The grace and guidance of Satguru', 'Personal bodily strength', 'Social companions'],
         },
         correctIndex: 1,
         explanation: {
           hi: 'कहा गया है: "गोविंद दियो बताय" — गुरु ने ही गोविंद का भेद और मार्ग बताया है।',
-          pb: '"ਗੋਵਿੰਦ ਦੀਓ ਬਤਾਯ" — ਸਤਿਗੁਰੂ ਜੀ ਨੇ ਹੀ ਸੱਚੇ ਮਾਲਕ ਦਾ ਭੇਤ ਖੋਲ੍ਹ ਕੇ ਸਮਝਾਇਆ ਹੈ।',
+          pb: '"ਗੋਵਿੰਦ ਦੀਓ ਬਤਾਯ" — ਸਤਗੁਰੂ ਜੀ ਨੇ ਹੀ ਸੱਚੇ ਮਾਲਕ ਦਾ ਭੇਤ ਖੋਲ੍ਹ ਕੇ ਸਮਝਾਇਆ ਹੈ।',
           en: '"Govind diyo bataay" confirms that it is the Guru who unveils the true secret and presence of the Supreme.',
         },
       },
@@ -210,7 +210,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
         correctIndex: 0,
         explanation: {
           hi: 'सच्चा साधक जानता है कि गुरु ही वह सेतु है जो जीव को ब्रह्म से मिलाता है।',
-          pb: 'ਸੱਚਾ ਸਾਧਕ ਜਾਣਦਾ ਹੈ ਕਿ ਸਤਿਗੁਰੂ ਹੀ ਉਹ ਪੁਲ ਹੈ ਜੋ ਜੀਵ ਨੂੰ ਪ੍ਰਮਾਤਮਾ ਨਾਲ ਜੋੜਦਾ ਹੈ।',
+          pb: 'ਸੱਚਾ ਸਾਧਕ ਜਾਣਦਾ ਹੈ ਕਿ ਸਤਗੁਰੂ ਹੀ ਉਹ ਪੁਲ ਹੈ ਜੋ ਜੀਵ ਨੂੰ ਪ੍ਰਮਾਤਮਾ ਨਾਲ ਜੋੜਦਾ ਹੈ।',
           en: 'The true seeker recognizes that the Satguru is the living bridge connecting the individual soul to the Supreme Truth.',
         },
       },
@@ -218,7 +218,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
         id: 'q1-5',
         question: {
           hi: 'सतगुरु कबीर साहेब की इस साखी का संबंध किस ग्रंथ अंग से है?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਇਸ ਸਾਖੀ ਦਾ ਸੰਬੰਧ ਕਿਸ ਅੰਗ ਨਾਲ ਹੈ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਇਸ ਸਾਖੀ ਦਾ ਸੰਬੰਧ ਕਿਸ ਅੰਗ ਨਾਲ ਹੈ?',
           en: 'Which section (Ang) of Satguru Kabir Saheb’s Sakhi Sangrah does this couplet belong to?',
         },
         options: {
@@ -255,7 +255,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
       'Naa ham kiyaa naa kar sake, naa karne yog sareer. Jo kuchh kiyaa Saheb kiyaa, kahat Kabir Kabir.',
     bhavarth: {
       hi: 'हे साहेब! न तो हमने कुछ किया है और न ही यह शरीर स्वयं कुछ करने योग्य है; जो कुछ भी शुभ कार्य संपन्न हुआ है, वह केवल आपकी ही असीम कृपा से हुआ है। सच्चा साधक सदा कर्तापन के अहंकार से मुक्त होकर प्रत्येक सत्कर्म का श्रेय अपने सतगुरु कबीर साहेब के चरणों में समर्पित करता है।',
-      pb: 'ਹੇ ਸਾਹੇਬ! ਨਾ ਤਾਂ ਅਸੀਂ ਕੁਝ ਕੀਤਾ ਹੈ ਅਤੇ ਨਾ ਹੀ ਇਹ ਸਰੀਰ ਖੁਦ ਕੁਝ ਕਰਨ ਦੇ ਯੋਗ ਹੈ; ਜੋ ਕੁਝ ਵੀ ਸ਼ੁਭ ਕਾਰਜ ਸੰਪੰਨ ਹੋਇਆ ਹੈ, ਉਹ ਕੇਵਲ ਆਪ ਜੀ ਦੀ ਹੀ ਅਸੀਮ ਕਿਰਪਾ ਨਾਲ ਹੋਇਆ ਹੈ। ਸੱਚਾ ਸਾਧਕ ਕਰਤਾਪਨ ਦੇ ਹੰਕਾਰ ਤੋਂ ਮੁਕਤ ਰਹਿ ਕੇ ਹਰ ਸਤਕਰਮ ਦਾ ਸਿਹਰਾ ਸਤਿਗੁਰੂ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਿਤ ਕਰਦਾ ਹੈ।',
+      pb: 'ਹੇ ਸਾਹੇਬ! ਨਾ ਤਾਂ ਅਸੀਂ ਕੁਝ ਕੀਤਾ ਹੈ ਅਤੇ ਨਾ ਹੀ ਇਹ ਸਰੀਰ ਖੁਦ ਕੁਝ ਕਰਨ ਦੇ ਯੋਗ ਹੈ; ਜੋ ਕੁਝ ਵੀ ਸ਼ੁਭ ਕਾਰਜ ਸੰਪੰਨ ਹੋਇਆ ਹੈ, ਉਹ ਕੇਵਲ ਆਪ ਜੀ ਦੀ ਹੀ ਅਸੀਮ ਕਿਰਪਾ ਨਾਲ ਹੋਇਆ ਹੈ। ਸੱਚਾ ਸਾਧਕ ਕਰਤਾਪਨ ਦੇ ਹੰਕਾਰ ਤੋਂ ਮੁਕਤ ਰਹਿ ਕੇ ਹਰ ਸਤਕਰਮ ਦਾ ਸਿਹਰਾ ਸਤਗੁਰੂ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਿਤ ਕਰਦਾ ਹੈ।',
       en: 'O Saheb! Neither have we accomplished anything, nor is this mortal body capable on its own; whatever auspicious work has come to fruition is solely through Your boundless grace. True surrender frees the seeker from egoistic doership.',
     },
     wordMeanings: {
@@ -278,17 +278,17 @@ const INITIAL_SAKHIS: Sakhi[] = [
     },
     contemplation: {
       hi: 'क्या हम अपने जीवन की सफलताओं और सेवाओं का श्रेय स्वयं लेने के बजाय विनम्रता से सतगुरु की कृपा को समर्पित करते हैं?',
-      pb: 'ਕੀ ਅਸੀਂ ਆਪਣੇ ਜੀਵਨ ਦੇ ਚੰਗੇ ਕਾਰਜਾਂ ਦਾ ਸਿਹਰਾ ਖੁਦ ਲੈਣ ਦੀ ਬਜਾਏ ਨਿਮਰਤਾ ਨਾਲ ਸਤਿਗੁਰੂ ਦੀ ਕਿਰਪਾ ਨੂੰ ਸਮਰਪਿਤ ਕਰਦੇ ਹਾਂ?',
+      pb: 'ਕੀ ਅਸੀਂ ਆਪਣੇ ਜੀਵਨ ਦੇ ਚੰਗੇ ਕਾਰਜਾਂ ਦਾ ਸਿਹਰਾ ਖੁਦ ਲੈਣ ਦੀ ਬਜਾਏ ਨਿਮਰਤਾ ਨਾਲ ਸਤਗੁਰੂ ਦੀ ਕਿਰਪਾ ਨੂੰ ਸਮਰਪਿਤ ਕਰਦੇ ਹਾਂ?',
       en: 'Do we humbly attribute every virtuous accomplishment in life to Satguru’s grace rather than personal pride?',
     },
     practicalApplication: {
       hi: 'आज किसी भी सेवा या शुभ कार्य के पूर्ण होने पर हृदय से कहें — "यह सब सतगुरु कबीर साहेब की दया से संपन्न हुआ है।"',
-      pb: 'ਅੱਜ ਕਿਸੇ ਵੀ ਸ਼ੁਭ ਸੇਵਾ ਦੇ ਪੂਰੇ ਹੋਣ ਤੇ ਸੱਚੇ ਦਿਲੋਂ ਸ਼ੁਕਰਾਨਾ ਕਰੋ ਕਿ ਇਹ ਸਭ ਸਤਿਗੁਰੂ ਜੀ ਦੀ ਦਇਆ ਨਾਲ ਹੀ ਹੋਇਆ ਹੈ।',
+      pb: 'ਅੱਜ ਕਿਸੇ ਵੀ ਸ਼ੁਭ ਸੇਵਾ ਦੇ ਪੂਰੇ ਹੋਣ ਤੇ ਸੱਚੇ ਦਿਲੋਂ ਸ਼ੁਕਰਾਨਾ ਕਰੋ ਕਿ ਇਹ ਸਭ ਸਤਗੁਰੂ ਜੀ ਦੀ ਦਇਆ ਨਾਲ ਹੀ ਹੋਇਆ ਹੈ।',
       en: 'Whenever a good deed or service is fulfilled today, silently offer all credit unto Satguru Saheb with deep gratitude.',
     },
     samarpanPrayer: {
       hi: 'हे परम दयालु सतगुरु कबीर साहेब! मुझ में से कर्तापन का अभिमान सदा दूर रहे और सारा जीवन वसुधैव कुटुम्बकम् की सेवा में समर्पित रहे। ।। साहेब बंदगी साहेब ।।',
-      pb: 'ਹੇ ਪਰਮ ਦਿਆਲੂ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਮੇਰੇ ਅੰਦਰੋਂ ਹਉਮੈ ਸਦਾ ਦੂਰ ਰਹੇ ਅਤੇ ਸਾਰਾ ਜੀਵਨ ਸੇਵਾ ਤੇ ਸਮਰਪਣ ਵਿੱਚ ਬੀਤੇ। ।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।',
+      pb: 'ਹੇ ਪਰਮ ਦਿਆਲੂ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਮੇਰੇ ਅੰਦਰੋਂ ਹਉਮੈ ਸਦਾ ਦੂਰ ਰਹੇ ਅਤੇ ਸਾਰਾ ਜੀਵਨ ਸੇਵਾ ਤੇ ਸਮਰਪਣ ਵਿੱਚ ਬੀਤੇ। ।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।',
       en: 'O Merciful Satguru Kabir Saheb! Keep egoistic pride away from my heart and dedicate my life to selfless service of all beings. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -301,12 +301,12 @@ const INITIAL_SAKHIS: Sakhi[] = [
         id: 'q-samarpan-1',
         question: {
           hi: '"ना हम किया ना कर सके" साखी में सतगुरु कबीर साहेब समस्त शुभ कार्यों का कर्ता किसे बताते हैं?',
-          pb: '"ਨਾ ਹਮ ਕੀਆ ਨਾ ਕਰ ਸਕੇ" ਸਾਖੀ ਵਿੱਚ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸਾਰੇ ਸ਼ੁਭ ਕਾਰਜਾਂ ਦਾ ਕਰਤਾ ਕਿਸ ਨੂੰ ਦੱਸਦੇ ਹਨ?',
+          pb: '"ਨਾ ਹਮ ਕੀਆ ਨਾ ਕਰ ਸਕੇ" ਸਾਖੀ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸਾਰੇ ਸ਼ੁਭ ਕਾਰਜਾਂ ਦਾ ਕਰਤਾ ਕਿਸ ਨੂੰ ਦੱਸਦੇ ਹਨ?',
           en: 'In "Naa ham kiyaa naa kar sake", to whom does Satguru Kabir Saheb credit every virtuous deed?',
         },
         options: {
           hi: ['केवल अपने शरीर को', 'सतगुरु साहेब की कृपा को', 'सांसारिक अहंकार को', 'धन-संपत्ति को'],
-          pb: ['ਕੇਵਲ ਆਪਣੇ ਸਰੀਰ ਨੂੰ', 'ਸਤਿਗੁਰੂ ਸਾਹੇਬ ਦੀ ਕਿਰਪਾ ਨੂੰ', 'ਹੰਕਾਰ ਨੂੰ', 'ਧਨ-ਦੌਲਤ ਨੂੰ'],
+          pb: ['ਕੇਵਲ ਆਪਣੇ ਸਰੀਰ ਨੂੰ', 'ਸਤਗੁਰੂ ਸਾਹੇਬ ਦੀ ਕਿਰਪਾ ਨੂੰ', 'ਹੰਕਾਰ ਨੂੰ', 'ਧਨ-ਦੌਲਤ ਨੂੰ'],
           en: ['Bodily strength alone', 'The Grace of Saheb (Satguru)', 'Worldly ego', 'Material wealth'],
         },
         correctIndex: 1,
@@ -375,12 +375,12 @@ const INITIAL_SAKHIS: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'सतगुरु साहेब! हमें अहंकारयुक्त शब्दों का पाण्डित्य नहीं चाहिए। हमारे हृदय में अपने पावन प्रेम और सत्यनाम की निर्मल ज्योति प्रज्वलित कर दीजिए। साहेब बंदगी साहेब!',
-      pb: 'ਸਤਿਗੁਰੂ ਜੀ! ਸਾਨੂੰ ਹਉਮੈ ਵਾਲੀ ਵਿਦਵਤਾ ਨਹੀਂ ਚਾਹੀਦੀ, ਸਾਡੇ ਹਿਰਦੇ ਵਿੱਚ ਆਪਣਾ ਨਿਰਮਲ ਪ੍ਰੇਮ ਭਰ ਦਿਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਸਤਗੁਰੂ ਜੀ! ਸਾਨੂੰ ਹਉਮੈ ਵਾਲੀ ਵਿਦਵਤਾ ਨਹੀਂ ਚਾਹੀਦੀ, ਸਾਡੇ ਹਿਰਦੇ ਵਿੱਚ ਆਪਣਾ ਨਿਰਮਲ ਪ੍ਰੇਮ ਭਰ ਦਿਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'Satguru Saheb! Spare us from intellectual arrogance. Ignite within our hearts the pure, radiant flame of divine love and Satyanaam. Saheb Bandagi Saheb!',
     },
     contextNote: {
       hi: 'सतगुरु कबीर साहेब ने विद्वता के आडंबर पर चोट करते हुए प्रेम-भक्ति को अध्यात्म का प्राण माना है।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਵਿਖਾਵੇ ਵਾਲੀ ਵਿਦਵਤਾ ਦੀ ਥਾਂ ਹਿਰਦੇ ਦੇ ਪਵਿੱਤਰ ਪ੍ਰੇਮ ਨੂੰ ਸਭ ਤੋਂ ਉੱਤਮ ਮੰਨਿਆ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਵਿਖਾਵੇ ਵਾਲੀ ਵਿਦਵਤਾ ਦੀ ਥਾਂ ਹਿਰਦੇ ਦੇ ਪਵਿੱਤਰ ਪ੍ਰੇਮ ਨੂੰ ਸਭ ਤੋਂ ਉੱਤਮ ਮੰਨਿਆ ਹੈ।',
       en: 'Satguru Kabir Saheb cuts through empty scholarship, declaring that without the awakening of real love, knowledge remains dead weight.',
     },
     quiz: [
@@ -388,7 +388,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
         id: 'q2-1',
         question: {
           hi: 'सतगुरु कबीर साहेब के अनुसार सच्चा पंडित या ज्ञानी कौन बनता है?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਸੱਚਾ ਪੰਡਿਤ ਜਾਂ ਗਿਆਨੀ ਕੌਣ ਬਣਦਾ ਹੈ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਸੱਚਾ ਪੰਡਿਤ ਜਾਂ ਗਿਆਨੀ ਕੌਣ ਬਣਦਾ ਹੈ?',
           en: 'According to Satguru Kabir Saheb, who truly becomes an enlightened sage (Pandit)?',
         },
         options: {
@@ -407,7 +407,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
         id: 'q2-2',
         question: {
           hi: 'साखी में "पोथी पढ़ि पढ़ि जग मुआ" से सतगुरु कबीर साहेब का क्या तात्पर्य है?',
-          pb: 'ਸਾਖੀ ਵਿੱਚ "ਪੋਥੀ ਪੜ੍ਹ ਪੜ੍ਹ ਜਗ ਮੁਆ" ਤੋਂ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਕੀ ਭਾਵ ਹੈ?',
+          pb: 'ਸਾਖੀ ਵਿੱਚ "ਪੋਥੀ ਪੜ੍ਹ ਪੜ੍ਹ ਜਗ ਮੁਆ" ਤੋਂ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਕੀ ਭਾਵ ਹੈ?',
           en: 'What does Satguru Kabir Saheb mean by "Pothi padhi padhi jag mua"?',
         },
         options: {
@@ -445,7 +445,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
         id: 'q2-4',
         question: {
           hi: 'सच्चे ज्ञान की कसौटी सतगुरु कबीर साहेब के अनुसार क्या है?',
-          pb: 'ਸੱਚੇ ਗਿਆਨ ਦੀ ਪਰਖ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਕੀ ਹੈ?',
+          pb: 'ਸੱਚੇ ਗਿਆਨ ਦੀ ਪਰਖ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਕੀ ਹੈ?',
           en: 'What is the true litmus test of genuine wisdom according to Satguru Kabir Saheb?',
         },
         options: {
@@ -500,7 +500,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
     transliteration: 'Mati kahe kumhar se, tu kya ronde mohi. Ek din aisa aayega, main rondungi tohi.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब अत्यंत गूढ़ चेतावनी देते हुए कहते हैं कि मिट्टी बर्तन बनाने वाले कुम्हार से कहती है: आज तू अपने पैरों से मुझे रौंद-रौंद कर घमंड कर रहा है, किंतु यह संसार नश्वर है। एक दिन काल का ऐसा चक्र आएगा जब तेरी यह नश्वर देह मिट्टी में मिल जाएगी और मैं तुझे अपने भीतर समाहित कर रौंदूँगी। अतः इस नश्वर शरीर का अहंकार त्याग कर सत्यनाम का स्मरण कर।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਬੜੀ ਗੰਭੀਰ ਚੇਤਾਵਨੀ ਦਿੰਦੇ ਹਨ ਕਿ ਮਿੱਟੀ ਘੁਮਿਆਰ ਨੂੰ ਆਖਦੀ ਹੈ: ਅੱਜ ਤੂੰ ਮੈਨੂੰ ਆਪਣੇ ਪੈਰਾਂ ਹੇਠ ਲਿਤਾੜ ਰਿਹਾ ਹੈਂ, ਪਰ ਯਾਦ ਰੱਖ ਇਕ ਦਿਨ ਅਜਿਹਾ ਆਵੇਗਾ ਜਦੋਂ ਤੇਰਾ ਸਰੀਰ ਮਿੱਟੀ ਵਿੱਚ ਮਿਲ ਜਾਵੇਗਾ ਅਤੇ ਮੈਂ ਤੈਨੂੰ ਆਪਣੇ ਵਿੱਚ ਸਮਾ ਲਵਾਂਗੀ। ਇਸ ਲਈ ਹੰਕਾਰ ਤਿਆਗ ਕੇ ਸਤਯਨਾਮ ਦਾ ਸਿਮਰਨ ਕਰ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਬੜੀ ਗੰਭੀਰ ਚੇਤਾਵਨੀ ਦਿੰਦੇ ਹਨ ਕਿ ਮਿੱਟੀ ਘੁਮਿਆਰ ਨੂੰ ਆਖਦੀ ਹੈ: ਅੱਜ ਤੂੰ ਮੈਨੂੰ ਆਪਣੇ ਪੈਰਾਂ ਹੇਠ ਲਿਤਾੜ ਰਿਹਾ ਹੈਂ, ਪਰ ਯਾਦ ਰੱਖ ਇਕ ਦਿਨ ਅਜਿਹਾ ਆਵੇਗਾ ਜਦੋਂ ਤੇਰਾ ਸਰੀਰ ਮਿੱਟੀ ਵਿੱਚ ਮਿਲ ਜਾਵੇਗਾ ਅਤੇ ਮੈਂ ਤੈਨੂੰ ਆਪਣੇ ਵਿੱਚ ਸਮਾ ਲਵਾਂਗੀ। ਇਸ ਲਈ ਹੰਕਾਰ ਤਿਆਗ ਕੇ ਸਤਯਨਾਮ ਦਾ ਸਿਮਰਨ ਕਰ।',
       en: 'The clay speaks to the potter: Today, in your pride, you trample upon me to mold your vessels. But heed this truth—a day shall surely arrive when your mortal body will return to the earth, and I shall absorb you back into dust. Awaken from mortal pride and seek the eternal.',
     },
     wordMeanings: {
@@ -538,7 +538,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे अविनाशी सतगुरु कबीर साहेब! इस नश्वर काया के मोह और अहंकार से हमारी रक्षा कीजिए। हमें सत्यनाम रूपी अविनाशी धन प्रदान कीजिए जो कभी नष्ट न हो। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਅਬਿਨਾਸੀ ਸਤਿਗੁਰੂ ਜੀ! ਸਾਨੂੰ ਇਸ ਨਾਸ਼ਵਾਨ ਸਰੀਰ ਦੇ ਝੂਠੇ ਮੋਹ ਤੋਂ ਬਚਾਓ ਅਤੇ ਸਤਯਨਾਮ ਦਾ ਅਮਰ ਧਨ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਅਬਿਨਾਸੀ ਸਤਗੁਰੂ ਜੀ! ਸਾਨੂੰ ਇਸ ਨਾਸ਼ਵਾਨ ਸਰੀਰ ਦੇ ਝੂਠੇ ਮੋਹ ਤੋਂ ਬਚਾਓ ਅਤੇ ਸਤਯਨਾਮ ਦਾ ਅਮਰ ਧਨ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Immortal Satguru Kabir Saheb! Protect our consciousness from the trance of physical vanity. Bless us with the imperishable treasure of Satyanaam. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -608,7 +608,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
         id: 'q3-4',
         question: {
           hi: 'सतगुरु कबीर साहेब की साखियों में "चेतावनी अंग" का क्या उद्देश्य होता है?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀਆਂ ਸਾਖੀਆਂ ਵਿੱਚ "ਚੇਤਾਵਨੀ ਅੰਗ" ਦਾ ਕੀ ਮਕਸਦ ਹੈ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀਆਂ ਸਾਖੀਆਂ ਵਿੱਚ "ਚੇਤਾਵਨੀ ਅੰਗ" ਦਾ ਕੀ ਮਕਸਦ ਹੈ?',
           en: 'What is the primary spiritual purpose of "Chetavani Ang" in Satguru Kabir Saheb’s verses?',
         },
         options: {
@@ -663,7 +663,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
     transliteration: 'Mala pheyrat jug bhaya, phira na man ka pher. Kar ka manka dari de, man ka manka pher.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब बाह्य दिखावे का खंडन करते हुए कहते हैं कि हाथ में माला फेरते हुए युग बीत गए, परंतु मन की चंचलता और विकारों का चक्कर नहीं छूटा। इसलिए हे मानव! हाथ (कर) के मनके (मोतियों की माला) को छोड़ और अपने "मन के मनके" को फेर, अर्थात अपने अंतर्मन को सत्यनाम में एकाग्र कर, अंतरात्मा का शुद्धिकरण कर।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਹੱਥ ਵਿੱਚ ਮਾਲਾ ਫੇਰਦਿਆਂ ਯੁਗ ਬੀਤ ਗਏ ਪਰ ਮਨ ਦੀ ਭਟਕਣਾ ਦੂਰ ਨਾ ਹੋਈ। ਇਸ ਲਈ ਹੱਥ ਦੇ ਮਣਕੇ ਛੱਡ ਕੇ ਆਪਣੇ ਅੰਦਰਲੇ ਮਨ ਦੇ ਮਣਕੇ ਨੂੰ ਪ੍ਰਭੂ ਵੱਲ ਮੋੜ ਅਤੇ ਸਤਯਨਾਮ ਦਾ ਅੰਦਰੂਨੀ ਸਿਮਰਨ ਕਰ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਹੱਥ ਵਿੱਚ ਮਾਲਾ ਫੇਰਦਿਆਂ ਯੁਗ ਬੀਤ ਗਏ ਪਰ ਮਨ ਦੀ ਭਟਕਣਾ ਦੂਰ ਨਾ ਹੋਈ। ਇਸ ਲਈ ਹੱਥ ਦੇ ਮਣਕੇ ਛੱਡ ਕੇ ਆਪਣੇ ਅੰਦਰਲੇ ਮਨ ਦੇ ਮਣਕੇ ਨੂੰ ਪ੍ਰਭੂ ਵੱਲ ਮੋੜ ਅਤੇ ਸਤਯਨਾਮ ਦਾ ਅੰਦਰੂਨੀ ਸਿਮਰਨ ਕਰ।',
       en: 'Ages have passed counting the beads of the hand, yet the wanderings of the restless mind remain untamed. Set aside the external beads held by the hand, and turn the true bead of the mind—repose your conscious awareness inwardly within the holy vibration of Satyanaam.',
     },
     wordMeanings: {
@@ -701,7 +701,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे परम दयालु सतगुरु! हमारे चंचल मन को अपने पावन सत्यनाम में स्थिर कर दीजिए। हमें बाह्य आडंबर से मुक्त कर अंतरंग भक्ति का वरदान दीजिए। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਦਿਆਲੂ ਸਤਿਗੁਰੂ ਜੀ! ਸਾਡੇ ਚੰਚਲ ਮਨ ਨੂੰ ਆਪਣੇ ਸਤਯਨਾਮ ਵਿੱਚ ਟਿਕਾ ਦਿਓ ਅਤੇ ਅੰਦਰੂਨੀ ਭਗਤੀ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਦਿਆਲੂ ਸਤਗੁਰੂ ਜੀ! ਸਾਡੇ ਚੰਚਲ ਮਨ ਨੂੰ ਆਪਣੇ ਸਤਯਨਾਮ ਵਿੱਚ ਟਿਕਾ ਦਿਓ ਅਤੇ ਅੰਦਰੂਨੀ ਭਗਤੀ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Merciful Satguru! Steady our flickering attention within the serenity of Satyanaam. Free us from outward pretension and grant us inward devotion. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -714,7 +714,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
         id: 'q4-1',
         question: {
           hi: 'इस साखी में सतगुरु कबीर साहेब ने किसे छोड़ने का परामर्श दिया है?',
-          pb: 'ਇਸ ਸਾਖੀ ਵਿੱਚ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਕਿਸ ਚੀਜ਼ ਨੂੰ ਛੱਡਣ ਦੀ ਸਲਾਹ ਦਿੱਤੀ ਹੈ?',
+          pb: 'ਇਸ ਸਾਖੀ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਕਿਸ ਚੀਜ਼ ਨੂੰ ਛੱਡਣ ਦੀ ਸਲਾਹ ਦਿੱਤੀ ਹੈ?',
           en: 'What does Satguru Kabir Saheb advise setting aside in this couplet?',
         },
         options: {
@@ -771,7 +771,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
         id: 'q4-4',
         question: {
           hi: 'सतगुरु कबीर साहेब के मत में सच्ची साधना का केंद्र क्या है?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਸੱਚੀ ਭਗਤੀ ਦਾ ਕੇਂਦਰ ਕੀ ਹੈ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਸੱਚੀ ਭਗਤੀ ਦਾ ਕੇਂਦਰ ਕੀ ਹੈ?',
           en: 'What is the epicenter of authentic spiritual practice according to Satguru Kabir Saheb?',
         },
         options: {
@@ -782,7 +782,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
         correctIndex: 0,
         explanation: {
           hi: 'सतगुरु कबीर साहेब बाह्य वेशभूषा की जगह मन की निर्मलता और सत्य आचरण को प्राथमिकता देते हैं।',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਮਨ ਦੀ ਪਵਿੱਤਰਤਾ ਨੂੰ ਸਭ ਤੋਂ ਜ਼ਰੂਰੀ ਮੰਨਦੇ ਹਨ।',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਮਨ ਦੀ ਪਵਿੱਤਰਤਾ ਨੂੰ ਸਭ ਤੋਂ ਜ਼ਰੂਰੀ ਮੰਨਦੇ ਹਨ।',
           en: 'Satguru Kabir Saheb champions the purity of mind and truthful living over mere ascetic costumes.',
         },
       },
@@ -801,7 +801,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
         correctIndex: 0,
         explanation: {
           hi: 'सत्यनाम ही सतगुरु कबीर साहेब का मूल मंत्र और शाश्वत सार है।',
-          pb: 'ਸਤਯਨਾਮ ਹੀ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਮੂਲ ਉਪਦੇਸ਼ ਹੈ।',
+          pb: 'ਸਤਯਨਾਮ ਹੀ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਮੂਲ ਉਪਦੇਸ਼ ਹੈ।',
           en: 'Satyanaam is the supreme, primordial vibration and core teaching of Satguru Kabir Saheb.',
         },
       },
@@ -861,7 +861,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सत्यस्वरुप सतगुरु कबीर साहेब! हमारे मन, वचन और कर्म में सत्य का वास हो। असत्य और प्रपंच से हमारी रक्षा कीजिए और अपने पावन सत्यनाम में हमारा वास बनाए रखिए। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਸਾਡੇ ਮਨ ਵਿੱਚ ਸਦਾ ਸੱਚ ਦਾ ਵਾਸ ਹੋਵੇ ਅਤੇ ਸਾਨੂੰ ਝੂਠ ਤੋਂ ਬਚਾ ਕੇ ਆਪਣੇ ਸਤਯਨਾਮ ਨਾਲ ਜੋੜੀ ਰੱਖੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਸਾਡੇ ਮਨ ਵਿੱਚ ਸਦਾ ਸੱਚ ਦਾ ਵਾਸ ਹੋਵੇ ਅਤੇ ਸਾਨੂੰ ਝੂਠ ਤੋਂ ਬਚਾ ਕੇ ਆਪਣੇ ਸਤਯਨਾਮ ਨਾਲ ਜੋੜੀ ਰੱਖੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Truth-Embodied Satguru Kabir Saheb! May our thoughts, speech, and deeds dwell forever in Truth. Guard us against all falsehood, and anchor us in Satyanaam. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -874,7 +874,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
         id: 'q5-1',
         question: {
           hi: 'सतगुरु कबीर साहेब के अनुसार सबसे बड़ी तपस्या कौन सी है?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਸਭ ਤੋਂ ਵੱਡੀ ਤਪੱਸਿਆ ਕਿਹੜੀ ਹੈ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਸਭ ਤੋਂ ਵੱਡੀ ਤਪੱਸਿਆ ਕਿਹੜੀ ਹੈ?',
           en: 'According to Satguru Kabir Saheb, what is the greatest form of spiritual discipline (tap)?',
         },
         options: {
@@ -912,7 +912,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
         id: 'q5-3',
         question: {
           hi: 'सतगुरु कबीर साहेब ने सबसे बड़ा पाप किसे माना है?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਸਭ ਤੋਂ ਵੱਡਾ ਪਾਪ ਕਿਸ ਨੂੰ ਮੰਨਿਆ ਹੈ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਸਭ ਤੋਂ ਵੱਡਾ ਪਾਪ ਕਿਸ ਨੂੰ ਮੰਨਿਆ ਹੈ?',
           en: 'What is regarded as the gravest spiritual failing according to Satguru Kabir Saheb?',
         },
         options: {
@@ -931,7 +931,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
         id: 'q5-4',
         question: {
           hi: 'यह साखी सतगुरु कबीर साहेब के किस प्रमुख ग्रंथ से उद्धृत है?',
-          pb: 'ਇਹ ਸਾਖੀ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਕਿਸ ਪ੍ਰਮੁੱਖ ਗ੍ਰੰਥ ਵਿੱਚੋਂ ਹੈ?',
+          pb: 'ਇਹ ਸਾਖੀ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਕਿਸ ਪ੍ਰਮੁੱਖ ਗ੍ਰੰਥ ਵਿੱਚੋਂ ਹੈ?',
           en: 'From which major scripture of Satguru Kabir Saheb is this couplet sourced?',
         },
         options: {
@@ -985,7 +985,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
     transliteration: 'Jina Gura jaisa janya, tina kun taisa labha. Osa pyasa na bhajasi, jaba lagi dhasai na abha.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि जिस शिष्य ने अपने गुरु को जैसा समझा (या जाना), उसे वैसा ही लाभ मिलता है। जैसे केवल ओस की बूंदें चाटने से प्यास नहीं बुझती, उसके लिए तो वर्षा की झड़ी (आभ/बादल का बरसना) में ही जाना पड़ता है। ठीक उसी तरह, ऊपरी या दिखावे की भक्ति से ईश्वर नहीं मिलते, गुरु के ज्ञान में पूरी तरह डूबना पड़ता है।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਜਿਸ ਜਗਿਆਸੂ ਨੇ ਆਪਣੇ ਸਤਿਗੁਰੂ ਜੀ ਨੂੰ ਜਿਸ ਭਾਵਨਾ ਨਾਲ ਸਮਝਿਆ ਤੇ ਜਾਣਿਆ, ਉਸਨੂੰ ਓਨਾ ਹੀ ਰੂਹਾਨੀ ਲਾਭ ਪ੍ਰਾਪਤ ਹੁੰਦਾ ਹੈ। ਜਿਵੇਂ ਮਾਤਰ ਤ੍ਰੇਲ (ਓਸ) ਦੀਆਂ ਬੂੰਦਾਂ ਚੱਟਣ ਨਾਲ ਪਿਆਸ ਨਹੀਂ ਬੁਝਦੀ, ਜਦ ਤੱਕ ਕਿ ਬੱਦਲਾਂ ਦੀ ਵਰਖਾ (ਆਭ) ਵਿੱਚ ਪੂਰੀ ਤਰ੍ਹਾਂ ਡੁੱਬਿਆ ਨਾ ਜਾਵੇ। ਠੀਕ ਉਸੇ ਤਰ੍ਹਾਂ, ਉੱਪਰਲੇ ਦਿਖਾਵੇ ਦੀ ਭਗਤੀ ਨਾਲ ਮੁਕਤੀ ਨਹੀਂ ਮਿਲਦੀ, ਸਤਿਗੁਰੂ ਦੇ ਗਿਆਨ ਵਿੱਚ ਪੂਰੀ ਤਰ੍ਹਾਂ ਲੀਨ ਹੋਣਾ ਪੈਂਦਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਜਿਸ ਜਗਿਆਸੂ ਨੇ ਆਪਣੇ ਸਤਗੁਰੂ ਜੀ ਨੂੰ ਜਿਸ ਭਾਵਨਾ ਨਾਲ ਸਮਝਿਆ ਤੇ ਜਾਣਿਆ, ਉਸਨੂੰ ਓਨਾ ਹੀ ਰੂਹਾਨੀ ਲਾਭ ਪ੍ਰਾਪਤ ਹੁੰਦਾ ਹੈ। ਜਿਵੇਂ ਮਾਤਰ ਤ੍ਰੇਲ (ਓਸ) ਦੀਆਂ ਬੂੰਦਾਂ ਚੱਟਣ ਨਾਲ ਪਿਆਸ ਨਹੀਂ ਬੁਝਦੀ, ਜਦ ਤੱਕ ਕਿ ਬੱਦਲਾਂ ਦੀ ਵਰਖਾ (ਆਭ) ਵਿੱਚ ਪੂਰੀ ਤਰ੍ਹਾਂ ਡੁੱਬਿਆ ਨਾ ਜਾਵੇ। ਠੀਕ ਉਸੇ ਤਰ੍ਹਾਂ, ਉੱਪਰਲੇ ਦਿਖਾਵੇ ਦੀ ਭਗਤੀ ਨਾਲ ਮੁਕਤੀ ਨਹੀਂ ਮਿਲਦੀ, ਸਤਗੁਰੂ ਦੇ ਗਿਆਨ ਵਿੱਚ ਪੂਰੀ ਤਰ੍ਹਾਂ ਲੀਨ ਹੋਣਾ ਪੈਂਦਾ ਹੈ।',
       en: 'Satguru Kabir Saheb reveals that as a seeker realizes and surrenders to the Master, so is the spiritual harvest they reap. Just as licking mere drops of dew cannot quench a burning thirst until one plunges into the deluge of the rainclouds, superficial devotion cannot liberate the soul until one is fully immersed in the ocean of the Satguru’s wisdom.',
     },
     wordMeanings: {
@@ -999,7 +999,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
         { word: 'आभ (Aabh)', meaning: 'बादल, ज्ञान की मूसलाधार वर्षा' },
       ],
       pb: [
-        { word: 'ਗੁਰ (Gur)', meaning: 'ਸਤਿਗੁਰੂ ਜੀ' },
+        { word: 'ਗੁਰ (Gur)', meaning: 'ਸਤਗੁਰੂ ਜੀ' },
         { word: 'ਜਾਣਿਆ (Jaanya)', meaning: 'ਪਛਾਣਿਆ, ਦਿਲੋਂ ਸਮਝਿਆ' },
         { word: 'ਤਿਨ ਕੂੰ (Tin Koon)', meaning: 'ਉਸ ਜਗਿਆਸੂ ਨੂੰ' },
         { word: 'ਓਸ (Oas)', meaning: 'ਤ੍ਰੇਲ ਦੀਆਂ ਬੂੰਦਾਂ' },
@@ -1029,7 +1029,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! हमारी अल्प मति और दिखावे की प्यास को दूर करके हमें अपने कृपा-जल की वर्षा में पूर्णतः सराबोर कर दीजिए। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ ਜੀ! ਸਾਨੂੰ ਆਪਣੇ ਗਿਆਨ ਦੀ ਪਾਵਨ ਵਰਖਾ ਵਿੱਚ ਪੂਰਨ ਤੌਰ ਤੇ ਭਿਓਂ ਦਿਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ ਜੀ! ਸਾਨੂੰ ਆਪਣੇ ਗਿਆਨ ਦੀ ਪਾਵਨ ਵਰਖਾ ਵਿੱਚ ਪੂਰਨ ਤੌਰ ਤੇ ਭਿਓਂ ਦਿਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Quench the deep thirst of our wandering souls by drowning us in the celestial rain of Your divine awareness. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -1042,7 +1042,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
         id: 'q6-1',
         question: {
           hi: 'सतगुरु कबीर साहेब के अनुसार शिष्य को गुरु से कैसा लाभ प्राप्त होता है?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਚੇਲੇ ਨੂੰ ਗੁਰੂ ਤੋਂ ਕਿਸ ਤਰ੍ਹਾਂ ਦਾ ਲਾਭ ਮਿਲਦਾ ਹੈ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਚੇਲੇ ਨੂੰ ਗੁਰੂ ਤੋਂ ਕਿਸ ਤਰ੍ਹਾਂ ਦਾ ਲਾਭ ਮਿਲਦਾ ਹੈ?',
           en: 'According to Satguru Kabir Saheb, what kind of spiritual fruit does a disciple receive from the Guru?',
         },
         options: {
@@ -1096,7 +1096,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
     transliteration: 'Akshara Purusha eka peda hai, Niranjana vaki dara. Tino Deva shakha hain, pata rupa sansara.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब सृष्टि के रहस्य को समझाते हुए कहते हैं कि अक्षर पुरुष (ब्रह्म) एक वृक्ष के समान है, और ज्योति निरंजन (काल) उसकी शाखा है। ब्रह्मा, विष्णु और महेश उस शाखा की उप-शाखाएं हैं, और सारा संसार पत्तों के समान है जो अस्थायी है।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸ੍ਰਿਸ਼ਟੀ ਦੇ ਭੇਤ ਨੂੰ ਸਮਝਾਉਂਦੇ ਹੋਏ ਫੁਰਮਾਉਂਦੇ ਹਨ ਕਿ ਅਕਸ਼ਰ ਪੁਰਸ਼ ਇੱਕ ਰੁੱਖ ਵਰਗਾ ਹੈ ਅਤੇ ਨਿਰੰਜਨ ਉਸਦੀ ਟਾਹਣੀ ਹੈ। ਬ੍ਰਹਮਾ, ਵਿਸ਼ਨੂੰ ਤੇ ਮਹੇਸ਼ ਉਸ ਟਾਹਣੀ ਦੀਆਂ ਸ਼ਾਖਾਵਾਂ ਹਨ ਅਤੇ ਸਾਰਾ ਸੰਸਾਰ ਪੱਤਿਆਂ ਵਾਂਗ ਹੈ ਜੋ ਸਥਾਈ ਨਹੀਂ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸ੍ਰਿਸ਼ਟੀ ਦੇ ਭੇਤ ਨੂੰ ਸਮਝਾਉਂਦੇ ਹੋਏ ਫੁਰਮਾਉਂਦੇ ਹਨ ਕਿ ਅਕਸ਼ਰ ਪੁਰਸ਼ ਇੱਕ ਰੁੱਖ ਵਰਗਾ ਹੈ ਅਤੇ ਨਿਰੰਜਨ ਉਸਦੀ ਟਾਹਣੀ ਹੈ। ਬ੍ਰਹਮਾ, ਵਿਸ਼ਨੂੰ ਤੇ ਮਹੇਸ਼ ਉਸ ਟਾਹਣੀ ਦੀਆਂ ਸ਼ਾਖਾਵਾਂ ਹਨ ਅਤੇ ਸਾਰਾ ਸੰਸਾਰ ਪੱਤਿਆਂ ਵਾਂਗ ਹੈ ਜੋ ਸਥਾਈ ਨਹੀਂ ਹੈ।',
       en: 'Satguru Kabir Saheb explains the hierarchy of creation: the Eternal Spirit (Akshar Purush) is like the trunk of a tree, Niranjan is its branch, the three deities (Brahma, Vishnu, Mahesh) are sub-branches, and the entire physical universe is like temporary leaves.',
     },
     wordMeanings: {
@@ -1179,7 +1179,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
     transliteration: 'Maya maha thagini ham jani. Tirguna phansa liye kara doley, boley madhuri bani.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब चेतावनी देते हुए कहते हैं कि माया सबसे बड़ी ठगिनी है। वह अपने हाथ में तीन गुणों (सत, रज, तम) की फांसी लेकर घूमती है और बहुत ही मीठी वाणी बोलती है ताकि जीव को अपने मोहपाश में बांध सके।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਚੇਤਾਵਨੀ ਦਿੰਦੇ ਹੋਏ ਫੁਰਮਾਉਂਦੇ ਹਨ ਕਿ ਮਾਇਆ ਸਭ ਤੋਂ ਵੱਡੀ ਠਗਣੀ ਹੈ। ਉਹ ਆਪਣੇ ਹੱਥ ਵਿੱਚ ਤਿੰਨਾਂ ਗੁਣਾਂ ਦੀ ਫਾਹੀ ਲੈ ਕੇ ਘੁੰਮਦੀ ਹੈ ਅਤੇ ਬਹੁਤ ਮਿੱਠੀ ਬੋਲੀ ਬੋਲਦੀ ਹੈ ਤਾਂ ਜੋ ਜੀਵਾਂ ਨੂੰ ਆਪਣੇ ਮੋਹ-ਜਾਲ ਵਿੱਚ ਫਸਾ ਸਕੇ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਚੇਤਾਵਨੀ ਦਿੰਦੇ ਹੋਏ ਫੁਰਮਾਉਂਦੇ ਹਨ ਕਿ ਮਾਇਆ ਸਭ ਤੋਂ ਵੱਡੀ ਠਗਣੀ ਹੈ। ਉਹ ਆਪਣੇ ਹੱਥ ਵਿੱਚ ਤਿੰਨਾਂ ਗੁਣਾਂ ਦੀ ਫਾਹੀ ਲੈ ਕੇ ਘੁੰਮਦੀ ਹੈ ਅਤੇ ਬਹੁਤ ਮਿੱਠੀ ਬੋਲੀ ਬੋਲਦੀ ਹੈ ਤਾਂ ਜੋ ਜੀਵਾਂ ਨੂੰ ਆਪਣੇ ਮੋਹ-ਜਾਲ ਵਿੱਚ ਫਸਾ ਸਕੇ।',
       en: 'Satguru Kabir Saheb warns that Illusion (Maya) is a master deceiver. She holds the snare of the three gunas (qualities of nature) and speaks sweetly to trap the soul in the cycle of worldliness.',
     },
     wordMeanings: {
@@ -1219,7 +1219,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
     },
     contextNote: {
       hi: 'यह प्रसिद्ध पद बीजक के "शब्द" भाग से लिया गया है, जिसमें सतगुरु कबीर साहेब ने माया के प्रलोभनकारी स्वरूप का वर्णन किया है।',
-      pb: 'ਇਹ ਪ੍ਰਸਿੱਧ ਸ਼ਬਦ ਬੀਜਕ ਵਿੱਚੋਂ ਲਿਆ ਗਿਆ ਹੈ ਜਿਸ ਵਿੱਚ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਮਾਇਆ ਦੇ ਮੋਹਣੇ ਰੂਪ ਦਾ ਵਰਣਨ ਕੀਤਾ ਹੈ।',
+      pb: 'ਇਹ ਪ੍ਰਸਿੱਧ ਸ਼ਬਦ ਬੀਜਕ ਵਿੱਚੋਂ ਲਿਆ ਗਿਆ ਹੈ ਜਿਸ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਮਾਇਆ ਦੇ ਮੋਹਣੇ ਰੂਪ ਦਾ ਵਰਣਨ ਕੀਤਾ ਹੈ।',
       en: 'This famous verse from the Bijak describes the alluring and deceptive nature of the material world.',
     },
     quiz: [
@@ -1384,7 +1384,7 @@ export function evaluateSpiritualRank(score: number) {
       },
       description: {
         hi: 'आपने साखी के गूढ़ रहस्यों और सत्यनाम के मर्म को पूर्ण निष्ठा व विवेक से समझा है। सतगुरु का पावन आशीष आप पर सदा बना रहे।',
-        pb: 'ਤੁਸੀਂ ਸਾਖੀ ਦੇ ਡੂੰਘੇ ਭੇਤਾਂ ਅਤੇ ਸਤਯਨਾਮ ਦੇ ਮਰਮ ਨੂੰ ਪੂਰੀ ਸ਼ਰਧਾ ਨਾਲ ਸਮਝਿਆ ਹੈ। ਸਤਿਗੁਰੂ ਜੀ ਦੀ ਮਿਹਰ ਸਦਾ ਬਣੀ ਰਹੇ।',
+        pb: 'ਤੁਸੀਂ ਸਾਖੀ ਦੇ ਡੂੰਘੇ ਭੇਤਾਂ ਅਤੇ ਸਤਯਨਾਮ ਦੇ ਮਰਮ ਨੂੰ ਪੂਰੀ ਸ਼ਰਧਾ ਨਾਲ ਸਮਝਿਆ ਹੈ। ਸਤਗੁਰੂ ਜੀ ਦੀ ਮਿਹਰ ਸਦਾ ਬਣੀ ਰਹੇ।',
         en: 'You have discerned the profound mystical wisdom of the Sakhi with pristine clarity and devotion. May the Master’s blessings be forever with you.',
       },
       badge: '👑',

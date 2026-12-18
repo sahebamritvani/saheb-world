@@ -68,12 +68,12 @@ export const DAINIK_CHINTAN_LIST: ChintanSeed[] = [
     },
     coreTeaching: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि सच्ची समाधि शरीर को कष्ट देने या आँख-कान बंद करने में नहीं, बल्कि संसार में रहते हुए हर कर्म को सतगुरु की सेवा और हर पल को साक्षात पूजा बना लेने में है।',
-      pb: 'ਸਤਿਗੁਰੂ  ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸੱਚੀ ਸਮਾਧੀ ਸਰੀਰ ਨੂੰ ਕਸ਼ਟ ਦੇਣ ਵਿਚ ਨਹੀਂ, ਸਗੋਂ ਹਰ ਕੰਮ ਨੂੰ ਸਤਿਗੁਰੂ ਦੀ ਸੇਵਾ ਅਤੇ ਹਰ ਪਲ ਨੂੰ ਪੂਜਾ ਬਣਾ ਲੈਣ ਵਿਚ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ  ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸੱਚੀ ਸਮਾਧੀ ਸਰੀਰ ਨੂੰ ਕਸ਼ਟ ਦੇਣ ਵਿਚ ਨਹੀਂ, ਸਗੋਂ ਹਰ ਕੰਮ ਨੂੰ ਸਤਗੁਰੂ ਦੀ ਸੇਵਾ ਅਤੇ ਹਰ ਪਲ ਨੂੰ ਪੂਜਾ ਬਣਾ ਲੈਣ ਵਿਚ ਹੈ।',
       en: 'Satguru Kabir Saheb reveals that true Samadhi is not in punishing the physical body or fleeing the world, but in transforming every action into divine service and living continuously in God-consciousness.'
     },
     contemplationEssence: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि जब सुरति अखंड शब्द (सत्यनाम) से जुड़ जाती है, तो चलना परिक्रमा, बोलना नाम-जप, सोना दंडवत और खाना-पीना साक्षात पूजा बन जाता है। द्वैत का भाव मिट जाता है और साधक खुले नेत्रों से हर घट में प्रियतम साहेब का दीदार करते हुए सुख-दुःख से परे परमपद (उन्मनी अवस्था) में सदा के लिए लीन हो जाता है।',
-      pb: 'ਜਦੋਂ ਸੁਰਤ ਸ਼ਬਦ ਨਾਲ ਜੁੜ ਜਾਂਦੀ ਹੈ, ਤੁਰਨਾ ਪਰਿਕਰਮਾ, ਬੋਲਣਾ ਸਿਮਰਨ ਅਤੇ ਖਾਣਾ ਪੀਣਾ ਪੂਜਾ ਬਣ ਜਾਂਦਾ ਹੈ। ਖੁੱਲ੍ਹੀਆਂ ਅੱਖਾਂ ਨਾਲ ਹਰ ਥਾਂ ਸਤਿਗੁਰੂ ਦਾ ਦੀਦਾਰ ਹੁੰਦਾ ਹੈ।',
+      pb: 'ਜਦੋਂ ਸੁਰਤ ਸ਼ਬਦ ਨਾਲ ਜੁੜ ਜਾਂਦੀ ਹੈ, ਤੁਰਨਾ ਪਰਿਕਰਮਾ, ਬੋਲਣਾ ਸਿਮਰਨ ਅਤੇ ਖਾਣਾ ਪੀਣਾ ਪੂਜਾ ਬਣ ਜਾਂਦਾ ਹੈ। ਖੁੱਲ੍ਹੀਆਂ ਅੱਖਾਂ ਨਾਲ ਹਰ ਥਾਂ ਸਤਗੁਰੂ ਦਾ ਦੀਦਾਰ ਹੁੰਦਾ ਹੈ।',
       en: 'Satguru Kabir Saheb teaches that when inner consciousness unites with the eternal Shabd (Word), walking becomes pilgrimage, speech becomes hymn, sleep becomes surrender, and eating becomes holy communion. Duality vanishes, and with open eyes one beholds the Beloved in all, resting forever in the Supreme Unmani State.'
     },
     inquiryQuestions: {
@@ -83,7 +83,7 @@ export const DAINIK_CHINTAN_LIST: ChintanSeed[] = [
         'आज के कर्मों में मैंने कितनी शांति, प्रेम और आनंद का अनुभव किया?'
       ],
       pb: [
-        'ਕੀ ਮੈਂ ਆਪਣੇ ਕੰਮਾਂ ਨੂੰ ਬੋਝ ਸਮਝਦਾ ਹਾਂ ਜਾਂ ਸਤਿਗੁਰੂ ਸਾਹੇਬ ਦੀ ਸੇਵਾ?',
+        'ਕੀ ਮੈਂ ਆਪਣੇ ਕੰਮਾਂ ਨੂੰ ਬੋਝ ਸਮਝਦਾ ਹਾਂ ਜਾਂ ਸਤਗੁਰੂ ਸਾਹੇਬ ਦੀ ਸੇਵਾ?',
         'ਕੀ ਮੇਰੀ ਸਾਧਨਾ ਸਿਰਫ ਪੂਜਾ ਰੂਮ ਤੱਕ ਹੈ ਜਾਂ ਹਰ ਪਲ ਵਿਚ ਹੈ?',
         'ਅੱਜ ਦੇ ਕੰਮਾਂ ਵਿਚ ਕਿੰਨੀ ਸ਼ਾਂਤੀ ਮਿਲੀ?'
       ],
@@ -95,7 +95,7 @@ export const DAINIK_CHINTAN_LIST: ChintanSeed[] = [
     },
     sadhanaSankalp: {
       hi: 'आज मैं भोजन पकाने, काम करने और परिवार के साथ रहने को भी सतगुरु कबीर साहेब की प्रत्यक्ष पूजा मानकर करूँगा।',
-      pb: 'ਅੱਜ ਮੈਂ ਹਰ ਕੰਮ ਨੂੰ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਪੂਜਾ ਮੰਨ ਕੇ ਕਰਾਂਗਾ।',
+      pb: 'ਅੱਜ ਮੈਂ ਹਰ ਕੰਮ ਨੂੰ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਪੂਜਾ ਮੰਨ ਕੇ ਕਰਾਂਗਾ।',
       en: 'Today, whether preparing food, working, or being with loved ones, I will perform every act as an offering to Satguru Kabir Saheb.'
     },
     meditationGuide: {
@@ -120,17 +120,17 @@ export const DAINIK_CHINTAN_LIST: ChintanSeed[] = [
     },
     verse: {
       hi: '🌹।।सत्यनाम।।🌹\n\n१. जीवन से भागो नहीं, जीवन में जागो।\n२. ईश्वर को मानो नहीं, ईश्वर को जानो।\n३. भक्ति को करो नहीं, स्वयं (खुद) को पहचानो।\n४. अपने को बाहर नहीं, अपने को भीतर खोजो।\n५. ईश्वर से नहीं, अपने कर्मों से डरो।\n६. अंधकार से डरो नहीं, अंधकार से लड़ो।\n७. चित्त में चिंता नहीं, चित्त में चिंतन करो।\n८. मन से हारो नहीं, मन में नमन व मनन करो।\n९. भरोसा दूसरों पर नहीं, भरोसा स्वयं पर करो।\n१०. स्वयं को गुरुर में नहीं, स्वयं को सरूर में रखो।\n\n।। साहेब बंदगी साहेब।।🙏',
-      pb: '🌹।।ਸਤਯਨਾਮ।।🌹\n\n੧. ਜੀਵਨ ਤੋਂ ਭੱਜੋ ਨਹੀਂ, ਜੀਵਨ ਵਿੱਚ ਜਾਗੋ।\n੨. ਰੱਬ ਨੂੰ ਕੇਵਲ ਮੰਨੋ ਨਹੀਂ, ਰੱਬ ਨੂੰ ਜਾਣੋ ਤੇ ਅਨੁਭਵ ਕਰੋ।\n੩. ਭਗਤੀ ਨੂੰ ਸਿਰਫ਼ ਕਰੋ ਨਹੀਂ, ਆਪਣੇ ਆਪ (ਖ਼ੁਦ) ਨੂੰ ਪਛਾਣੋ।\n੪. ਆਪਣੇ ਆਪ ਨੂੰ ਬਾਹਰ ਨਹੀਂ, ਅੰਦਰ ਖੋਜੋ।\n੫. ਰੱਬ ਤੋਂ ਨਹੀਂ, ਆਪਣੇ ਕਰਮਾਂ ਤੋਂ ਡਰੋ।\n੬. ਹਨੇਰੇ ਤੋਂ ਡਰੋ ਨਹੀਂ, ਹਨੇਰੇ ਨਾਲ ਲੜੋ।\n੭. ਮਨ ਵਿੱਚ ਚਿੰਤਾ ਨਹੀਂ, ਚਿੱਤ ਵਿੱਚ ਚਿੰਤਨ ਕਰੋ।\n੮. ਮਨ ਤੋਂ ਹਾਰੋ ਨਹੀਂ, ਮਨ ਵਿੱਚ ਨਮਨ ਤੇ ਮੰਨਨ ਕਰੋ।\n੯. ਭਰੋਸਾ ਦੂਜਿਆਂ ਤੇ ਨਹੀਂ, ਭਰੋਸਾ ਆਪਣੇ ਆਪ ਤੇ ਕਰੋ।\n੧੦. ਆਪਣੇ ਆਪ ਨੂੰ ਗੁਰੂਰ (ਹੰਕਾਰ) ਵਿੱਚ ਨਹੀਂ, ਸਤਿਗੁਰੂ ਦੇ ਸਰੂਰ ਵਿੱਚ ਰੱਖੋ।\n\n।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।🙏',
+      pb: '🌹।।ਸਤਯਨਾਮ।।🌹\n\n੧. ਜੀਵਨ ਤੋਂ ਭੱਜੋ ਨਹੀਂ, ਜੀਵਨ ਵਿੱਚ ਜਾਗੋ।\n੨. ਰੱਬ ਨੂੰ ਕੇਵਲ ਮੰਨੋ ਨਹੀਂ, ਰੱਬ ਨੂੰ ਜਾਣੋ ਤੇ ਅਨੁਭਵ ਕਰੋ।\n੩. ਭਗਤੀ ਨੂੰ ਸਿਰਫ਼ ਕਰੋ ਨਹੀਂ, ਆਪਣੇ ਆਪ (ਖ਼ੁਦ) ਨੂੰ ਪਛਾਣੋ।\n੪. ਆਪਣੇ ਆਪ ਨੂੰ ਬਾਹਰ ਨਹੀਂ, ਅੰਦਰ ਖੋਜੋ।\n੫. ਰੱਬ ਤੋਂ ਨਹੀਂ, ਆਪਣੇ ਕਰਮਾਂ ਤੋਂ ਡਰੋ।\n੬. ਹਨੇਰੇ ਤੋਂ ਡਰੋ ਨਹੀਂ, ਹਨੇਰੇ ਨਾਲ ਲੜੋ।\n੭. ਮਨ ਵਿੱਚ ਚਿੰਤਾ ਨਹੀਂ, ਚਿੱਤ ਵਿੱਚ ਚਿੰਤਨ ਕਰੋ।\n੮. ਮਨ ਤੋਂ ਹਾਰੋ ਨਹੀਂ, ਮਨ ਵਿੱਚ ਨਮਨ ਤੇ ਮੰਨਨ ਕਰੋ।\n੯. ਭਰੋਸਾ ਦੂਜਿਆਂ ਤੇ ਨਹੀਂ, ਭਰੋਸਾ ਆਪਣੇ ਆਪ ਤੇ ਕਰੋ।\n੧੦. ਆਪਣੇ ਆਪ ਨੂੰ ਗੁਰੂਰ (ਹੰਕਾਰ) ਵਿੱਚ ਨਹੀਂ, ਸਤਗੁਰੂ ਦੇ ਸਰੂਰ ਵਿੱਚ ਰੱਖੋ।\n\n।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।🙏',
       en: '🌹||Satyanaam||🌹\n\n1. Do not flee from life, awaken within life.\n2. Do not blindly believe God, know and experience God.\n3. Do not reduce devotion to ritual, realize your true Inner Self.\n4. Do not search for Truth outside, seek within your heart.\n5. Do not fear God, fear bad karma and wrong deeds.\n6. Do not fear darkness, ignite wisdom and fight it.\n7. Keep no anxiety in mind, engage in divine contemplation.\n8. Do not surrender to mental weakness: bow in humility and reflect deeply.\n9. Do not depend on others, cultivate self-reliance.\n10. Dwell not in ego (gurur), rest in divine intoxication & humility (saroor).\n\n|| Saheb Bandagi Saheb ||🙏'
     },
     coreTeaching: {
       hi: 'सतगुरु कबीर साहेब के यह १० सत्य वचन जीवन-रूपांतरण के सर्वोच्च सूत्र हैं। यह अंधविश्वास से विवेक, कर्मकाण्ड से आत्मज्ञान, और चिंताओं से सहज सरूर की ओर ले जाने वाली अमर साधना-यात्रा हैं।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਇਹ ੧੦ ਸਤਯ ਵਚਨ ਆਤਮ-ਜਾਗ੍ਰਿਤੀ ਦੇ ਮਹਾਨ ਸੂਤਰ ਹਨ ਜੋ ਮਨੁੱਖ ਨੂੰ ਭਟਕਣਾ ਤੋਂ ਬਚਾ ਕੇ ਆਤਮ-ਗਿਆਨ ਵੱਲ ਲੈ ਜਾਂਦੇ ਹਨ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਇਹ ੧੦ ਸਤਯ ਵਚਨ ਆਤਮ-ਜਾਗ੍ਰਿਤੀ ਦੇ ਮਹਾਨ ਸੂਤਰ ਹਨ ਜੋ ਮਨੁੱਖ ਨੂੰ ਭਟਕਣਾ ਤੋਂ ਬਚਾ ਕੇ ਆਤਮ-ਗਿਆਨ ਵੱਲ ਲੈ ਜਾਂਦੇ ਹਨ।',
       en: 'These 10 Divine Truth Sutras derived from Satguru Kabir Saheb’s core wisdom serve as a powerful blueprint for self-realization, transforming anxiety into contemplation and ego into spiritual bliss.'
     },
     contemplationEssence: {
       hi: 'इन १० सूत्रों का क्रमबद्ध विश्लेषण दर्शाता है: १-२ पंक्तियाँ (जागृति व सत्य-बोध), ३-५ पंक्तियाँ (आत्मज्ञान व निष्काम कर्म की जिम्मेदारी), ६-८ पंक्तियाँ (साहस, चिंतन, नमन व मनन), ९-१० पंक्तियाँ (आत्मविश्वास व सहज गुरु-सरूर)। जब मन हारने लगे तो अहंकार छोड़कर नमन और मनन करें, यही जीवन-सुधार का सच्चा रहस्य है।',
-      pb: 'ਇਹ ੧੦ ਸੂਤਰ ਮਨੁੱਖ ਨੂੰ ਹਰ ਹਾਲਾਤ ਵਿਚ ਸ਼ਾਂਤ, ਨਿਡਰ ਅਤੇ ਸਤਿਗੁਰੂ ਦੀ ਰਹਿਮਤ ਵਿਚ ਲੀਨ ਰਹਿਣ ਦੀ ਪ੍ਰੇਰਨਾ ਦਿੰਦੇ ਹਨ।',
+      pb: 'ਇਹ ੧੦ ਸੂਤਰ ਮਨੁੱਖ ਨੂੰ ਹਰ ਹਾਲਾਤ ਵਿਚ ਸ਼ਾਂਤ, ਨਿਡਰ ਅਤੇ ਸਤਗੁਰੂ ਦੀ ਰਹਿਮਤ ਵਿਚ ਲੀਨ ਰਹਿਣ ਦੀ ਪ੍ਰੇਰਨਾ ਦਿੰਦੇ ਹਨ।',
       en: 'Sequential spiritual progression: Sutras 1-2 guide awakening and direct experience; 3-5 establish self-inquiry and karma responsibility; 6-8 instill courage, contemplation, and humility; 9-10 cultivate self-reliance and divine intoxication.'
     },
     inquiryQuestions: {
@@ -142,7 +142,7 @@ export const DAINIK_CHINTAN_LIST: ChintanSeed[] = [
       pb: [
         'ਕੀ ਮੈਂ ਹਾਲਾਤਾਂ ਤੋਂ ਭੱਜ ਰਿਹਾ ਹਾਂ ਜਾਂ ਜਾਗ ਕੇ ਸਾਹੇਬ ਦਾ ਭਾਣਾ ਮੰਨ ਰਿਹਾ ਹਾਂ?',
         'ਜਦੋਂ ਮਨ ਡੋਲਦਾ ਹੈ, ਕੀ ਮੈਂ ਨਮਨ ਤੇ ਮੰਨਨ ਕਰਦਾ ਹਾਂ?',
-        'ਕੀ ਮੈਂ ਹਉਮੈ (ਗੁਰੁਰ) ਵਿਚ ਹਾਂ ਜਾਂ ਸਤਿਗੁਰੂ ਦੇ ਅਮ੍ਰਿਤ ਸਰੂਰ ਵਿਚ?'
+        'ਕੀ ਮੈਂ ਹਉਮੈ (ਗੁਰੁਰ) ਵਿਚ ਹਾਂ ਜਾਂ ਸਤਗੁਰੂ ਦੇ ਅਮ੍ਰਿਤ ਸਰੂਰ ਵਿਚ?'
       ],
       en: [
         'Am I fleeing life’s challenges or awakening to divine purpose within them?',
@@ -152,7 +152,7 @@ export const DAINIK_CHINTAN_LIST: ChintanSeed[] = [
     },
     sadhanaSankalp: {
       hi: 'आज मैं हर परिस्थिति में चिंता त्यागकर चिंतन करूँगा, दूसरों पर निर्भरता छोड़ स्वयं पर भरोसा रखूँगा, और गुरुर मिटाकर साहेब के सरूर में रहूँगा।',
-      pb: 'ਅੱਜ ਮੈਂ ਚਿੰਤਾ ਛੱਡ ਕੇ ਚਿੰਤਨ ਕਰਾਂਗਾ ਅਤੇ ਹਉਮੈ ਮਿਟਾ ਕੇ ਸਤਿਗੁਰੂ ਦੇ ਰੰਗ ਵਿਚ ਰਹਾਂਗਾ।',
+      pb: 'ਅੱਜ ਮੈਂ ਚਿੰਤਾ ਛੱਡ ਕੇ ਚਿੰਤਨ ਕਰਾਂਗਾ ਅਤੇ ਹਉਮੈ ਮਿਟਾ ਕੇ ਸਤਗੁਰੂ ਦੇ ਰੰਗ ਵਿਚ ਰਹਾਂਗਾ।',
       en: 'Today I will replace anxiety with contemplation, cultivate unshakable self-trust, and dissolve ego in divine joy.'
     },
     meditationGuide: {
@@ -313,7 +313,7 @@ export const DAINIK_CHINTAN_LIST: ChintanSeed[] = [
       pb: [
         'ਕੀ ਮੇਰਾ ਗਿਆਨ ਮੈਨੂੰ ਨਿਮਰ ਬਣਾ ਰਿਹਾ ਹੈ ਜਾਂ ਹਉਮੈ ਪੈਦਾ ਕਰ ਰਿਹਾ ਹੈ?',
         'ਅੱਜ ਮੈਂ ਦੂਜਿਆਂ ਨਾਲ ਗੱਲ ਕਰਦੇ ਸਮੇਂ ਕਿੰਨਾ ਪ੍ਰੇਮ ਮਹਿਸੂਸ ਕੀਤਾ?',
-        'ਸਤਿਗੁਰੂ ਪ੍ਰਤੀ ਮੇਰਾ ਸਮਰਪਣ ਕਿੰਨਾ ਸੱਚਾ ਹੈ?'
+        'ਸਤਗੁਰੂ ਪ੍ਰਤੀ ਮੇਰਾ ਸਮਰਪਣ ਕਿੰਨਾ ਸੱਚਾ ਹੈ?'
       ],
       en: [
         'Is my spiritual knowledge making me genuinely humble, or fueling pride?',
@@ -358,7 +358,7 @@ export const DAINIK_CHINTAN_LIST: ChintanSeed[] = [
     },
     contemplationEssence: {
       hi: 'हाथ माला फेर रहा हो और मन दुकान, घर या चिंताओं में भटक रहा हो तो वह केवल पाखंड है। जब श्वास-श्वास में नाम का तार जुड़ जाए और हर सांस में साहेब की उपस्थिति का स्मरण हो, वही "मन का मनका" फेरना है।',
-      pb: 'ਜਦੋਂ ਹਰ ਸੁਆਸ ਵਿਚ ਸਤਿਗੁਰੂ ਦਾ ਸਿਮਰਨ ਹੋਵੇ, ਉਹੀ ਮਨ ਦਾ ਅਸਲੀ ਮਣਕਾ ਫੇਰਨਾ ਹੈ।',
+      pb: 'ਜਦੋਂ ਹਰ ਸੁਆਸ ਵਿਚ ਸਤਗੁਰੂ ਦਾ ਸਿਮਰਨ ਹੋਵੇ, ਉਹੀ ਮਨ ਦਾ ਅਸਲੀ ਮਣਕਾ ਫੇਰਨਾ ਹੈ।',
       en: 'When the hands turn rosary beads while thoughts wander in worldly trades, it is self-deception. Constant remembrance on every in-breath and out-breath is the true inner rosary.'
     },
     inquiryQuestions: {
@@ -410,7 +410,7 @@ export const DAINIK_CHINTAN_LIST: ChintanSeed[] = [
     },
     coreTeaching: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि अपने अंतराकाश में अनहद नाद और सत्यनाम की अखंड धुन को सुनें। यह दिव्य नाद मन को समस्त सांसारिक वासनाओं से मुक्त कर अमरलोक से जोड़ देता है।',
-      pb: 'ਸਤਿਗੁਰੂ  ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਅੰਦਰਲੇ ਆਕਾਸ਼ ਵਿਚ ਅਨਹਦ ਨਾਦ ਸੁਣੋ। ਇਹ ਪਾਵਨ ਧੁਨ ਮਨ ਨੂੰ ਵਿਕਾਰਾਂ ਤੋਂ ਮੁਕਤ ਕਰਦੀ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ  ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਅੰਦਰਲੇ ਆਕਾਸ਼ ਵਿਚ ਅਨਹਦ ਨਾਦ ਸੁਣੋ। ਇਹ ਪਾਵਨ ਧੁਨ ਮਨ ਨੂੰ ਵਿਕਾਰਾਂ ਤੋਂ ਮੁਕਤ ਕਰਦੀ ਹੈ।',
       en: 'Satguru Kabir Saheb teaches us to listen to the ceaseless unstruck resonance (Anahat Naad) within the inner firmament, which frees the soul from worldly bondage.'
     },
     contemplationEssence: {

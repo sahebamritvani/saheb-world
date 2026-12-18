@@ -20,7 +20,7 @@ export const SAKHIS_MOH_KO_ANG: Sakhi[] = [
     transliteration: 'Asht siddhi nav niddhi laun, sabhee moh ki khaan. Tyaag moh ki vaasana, kahain Kabeer sujaan.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि संसार में जितनी अष्ट सिद्धियां तथा नौ निधियां हैं, वे सभी इस मोह का भंडार हैं। यह मोह बहुत जटिल है। इसका पूर्णतः त्याग करो, अर्थात भीतर तक गई इसकी सूक्ष्म वासना को भी नष्ट कर दो।',
-      pb: devanagariToGurmukhi('ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸੰਸਾਰ ਵਿੱਚ ਅੱਠ ਸਿੱਧੀਆਂ ਅਤੇ ਨੌਂ ਨਿਧੀਆਂ ਸਭ ਮੋਹ ਦੀ ਖਾਣ ਹਨ। ਇਹ ਮੋਹ ਬਹੁਤ ਗੁੰਝਲਦਾਰ ਹੈ। ਇਸ ਦੀ ਸੂਖਮ ਵਾਸਨਾ ਦਾ ਵੀ ਅੰਦਰੋਂ ਮੁਕੰਮਲ ਤਿਆਗ ਕਰ ਦੇਵੋ।'),
+      pb: devanagariToGurmukhi('ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸੰਸਾਰ ਵਿੱਚ ਅੱਠ ਸਿੱਧੀਆਂ ਅਤੇ ਨੌਂ ਨਿਧੀਆਂ ਸਭ ਮੋਹ ਦੀ ਖਾਣ ਹਨ। ਇਹ ਮੋਹ ਬਹੁਤ ਗੁੰਝਲਦਾਰ ਹੈ। ਇਸ ਦੀ ਸੂਖਮ ਵਾਸਨਾ ਦਾ ਵੀ ਅੰਦਰੋਂ ਮੁਕੰਮਲ ਤਿਆਗ ਕਰ ਦੇਵੋ।'),
       en: 'Satguru Kabir Saheb proclaims that all eight supernatural powers (Ashta Siddhis) and nine cosmic treasures (Nava Nidhis) are mines of deep delusion and attachment (Moh). Uproot even the subtle latent desire (Vasana) for them to attain supreme liberation.'
     },
     wordMeanings: {
@@ -54,7 +54,7 @@ export const SAKHIS_MOH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे अष्ट सिद्धि और नौ निधियों के मोह-जाल से बचाकर अपने निष्काम प्रेम का वरदान दीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਮੋਹ ਦੀ ਖਾਣ ਤੋਂ ਛੁਡਾ ਕੇ ਸੱਚੀ ਭਗਤੀ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਮੋਹ ਦੀ ਖਾਣ ਤੋਂ ਛੁਡਾ ਕੇ ਸੱਚੀ ਭਗਤੀ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Deliver me from the snare of worldly and occult attachments, and bless me with pure, unconditioned love for Truth.'
     },
     quiz: []
@@ -108,7 +108,7 @@ export const SAKHIS_MOH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! इस जग-मोह की मृग-तृष्णा से मुझे बचाकर अपने शांत अमृत-सागर में शरण दीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਮੋਹ-ਸਾਗਰ ਵਿੱਚ ਡੁੱਬਣ ਤੋਂ ਬਚਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਮੋਹ-ਸਾਗਰ ਵਿੱਚ ਡੁੱਬਣ ਤੋਂ ਬਚਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Rescue me from the blinding mirage of delusion and shelter my soul in Your tranquil grace.'
     },
     quiz: []
@@ -160,7 +160,7 @@ export const SAKHIS_MOH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे झूठे "अपनेपन" के भ्रम से निकालकर केवल आपके सत्य-चरणों का अनन्य दास बना लीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਮੋਹ ਦੇ ਭਰਮ ਤੋਂ ਮੁਕਤ ਕਰਕੇ ਆਪਣੀ ਸ਼ਰਨ ਵਿੱਚ ਰੱਖੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਮੋਹ ਦੇ ਭਰਮ ਤੋਂ ਮੁਕਤ ਕਰਕੇ ਆਪਣੀ ਸ਼ਰਨ ਵਿੱਚ ਰੱਖੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Liberate me from the delusion of false ownership and make me a devoted servant of Your divine Lotus Feet.'
     },
     quiz: []
@@ -217,7 +217,7 @@ export const SAKHIS_MOH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे पारखी सतगुरु! अपनी तत्त्व-दृष्टि देकर मुझे इस मोह-फंदे से सदा के लिए मुक्त कर दीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਪਾਰਖੀ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਮੋਹ ਦੀ ਫਾਹੀ ਤੋਂ ਮੁਕਤ ਕਰੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਪਾਰਖੀ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਮੋਹ ਦੀ ਫਾਹੀ ਤੋਂ ਮੁਕਤ ਕਰੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O discerning Satguru! Bestow upon me Your piercing insight to sever the bonds of worldly attachment forever.'
     },
     quiz: []
@@ -271,7 +271,7 @@ export const SAKHIS_MOH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! इस जीवन-नाव के एकमात्र सच्चे खेवनहार आप हैं। मुझे संसार के झूठे मोह से बचाकर भव-पार कीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਇਸ ਭਵ-ਸਾਗਰ ਤੋਂ ਪਾਰ ਲੰਘਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਇਸ ਭਵ-ਸਾਗਰ ਤੋਂ ਪਾਰ ਲੰਘਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! You are the true Helmsman of my life. Save me from deceptive attachments and ferry me across the ocean of delusion.'
     },
     quiz: []
@@ -315,7 +315,7 @@ export const SAKHIS_MOH_KO_ANG: Sakhi[] = [
     },
     contemplation: {
       hi: 'जब ऋषि-मुनि तक मोह के शिकार हो गए, तो क्या मैं सतर्क होकर सतगुरु के ज्ञान की रक्षा में हूँ?',
-      pb: devanagariToGurmukhi('ਕੀ ਮੈਂ ਮੋਹ ਦੇ ਛਲਾਵੇ ਤੋਂ ਬਚਣ ਲਈ ਸਤਿਗੁਰੂ ਦੇ ਗਿਆਨ ਵਿੱਚ ਜਾਗ ਰਿਹਾ ਹਾਂ?'),
+      pb: devanagariToGurmukhi('ਕੀ ਮੈਂ ਮੋਹ ਦੇ ਛਲਾਵੇ ਤੋਂ ਬਚਣ ਲਈ ਸਤਗੁਰੂ ਦੇ ਗਿਆਨ ਵਿੱਚ ਜਾਗ ਰਿਹਾ ਹਾਂ?'),
       en: 'When even great sages fall prey to subtle delusion, am I vigilantly abiding under the Satguru’s spiritual protection?'
     },
     practicalApplication: {
@@ -325,7 +325,7 @@ export const SAKHIS_MOH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! जब तीनों लोकों को मोह-मृग ने छल लिया है, तो मुझे अपने नाम-कवच में सुरक्षित रखिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਮੋਹ-ਮ੍ਰਿਗ ਦੇ ਛਲ ਤੋਂ ਬਚਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਮੋਹ-ਮ੍ਰਿਗ ਦੇ ਛਲ ਤੋਂ ਬਚਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! When all realms are deceived by the illusory deer of delusion, enfold my consciousness within the shield of Your Holy Name.'
     },
     quiz: []
@@ -382,7 +382,7 @@ export const SAKHIS_MOH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे घट से मोह का घोर अंधकार मिटाकर निर्मोह आत्म-ज्ञान का सूर्य प्रकाशित कीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਹਿਰਦੇ ਦਾ ਹਨੇਰਾ ਦੂਰ ਕਰਕੇ ਗਿਆਨ ਦਾ ਚਾਨਣ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਹਿਰਦੇ ਦਾ ਹਨੇਰਾ ਦੂਰ ਕਰਕੇ ਗਿਆਨ ਦਾ ਚਾਨਣ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Dispel the dense darkness of delusion from my heart and illuminate my soul with the radiant sun of detachment.'
     },
     quiz: []
@@ -442,7 +442,7 @@ export const SAKHIS_MOH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे सच्ची बंदगी, परम दीनता और साधु-संग का पावन प्रेम प्रदान कर इस जीवन-खेत को सफल कीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਬੰਦਗੀ, ਨਿਮਰਤਾ ਅਤੇ ਸਤਿਸੰਗ ਦਾ ਦਾਨ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਬੰਦਗੀ, ਨਿਮਰਤਾ ਅਤੇ ਸਤਿਸੰਗ ਦਾ ਦਾਨ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Bestow upon me true devotion, deep humility, and profound love for the company of the holy.'
     },
     quiz: []
@@ -465,7 +465,7 @@ export const SAKHIS_MOH_KO_ANG: Sakhi[] = [
     transliteration: 'Moh nadi vikraal hai, koi na utre paar. Satguru kevat saath le, hans hoy jam naar.',
     bhavarth: {
       hi: 'मोह की यह नदी बहुत भयंकर है, इससे पार उतरना बहुत ही कठिन है। कोई भी इससे पार नहीं उतर पाता। केवल सतगुरु रूपी केवट को साथ लेकर, कोई हंस रूपी सेवक भक्त ही इससे पार उतर पाता है, अर्थात सतगुरु के ज्ञानोपदेश की नौका में बैठकर ही इससे पार उतरना संभव है।',
-      pb: devanagariToGurmukhi('ਮੋਹ ਦੀ ਨਦੀ ਬੜੀ ਭਿਆਨਕ ਹੈ, ਇਸ ਤੋਂ ਕੋਈ ਪਾਰ ਨਹੀਂ ਲੰਘ ਸਕਦਾ। ਸਿਰਫ਼ ਸਤਿਗੁਰੂ ਰੂਪੀ ਮਲਾਹ ਦਾ ਸਾਥ ਲੈ ਕੇ ਹੀ ਹੰਸ ਰੂਪੀ ਗੁਰਮੁਖ ਜਮਦੂਤਾਂ ਦੇ ਜਾਲ ਤੋਂ ਬਚ ਕੇ ਪਾਰ ਲੰਘਦਾ ਹੈ।'),
+      pb: devanagariToGurmukhi('ਮੋਹ ਦੀ ਨਦੀ ਬੜੀ ਭਿਆਨਕ ਹੈ, ਇਸ ਤੋਂ ਕੋਈ ਪਾਰ ਨਹੀਂ ਲੰਘ ਸਕਦਾ। ਸਿਰਫ਼ ਸਤਗੁਰੂ ਰੂਪੀ ਮਲਾਹ ਦਾ ਸਾਥ ਲੈ ਕੇ ਹੀ ਹੰਸ ਰੂਪੀ ਗੁਰਮੁਖ ਜਮਦੂਤਾਂ ਦੇ ਜਾਲ ਤੋਂ ਬਚ ਕੇ ਪਾਰ ਲੰਘਦਾ ਹੈ।'),
       en: 'The river of Moh is terrifying and violent; none can cross it through worldly efforts. Only a pure swan-like soul (Hans), taking the Satguru as their divine boatman (Kevat), crosses safely beyond the clutches of death.'
     },
     wordMeanings: {
@@ -489,7 +489,7 @@ export const SAKHIS_MOH_KO_ANG: Sakhi[] = [
     },
     contemplation: {
       hi: 'क्या मैंने भवसागर की विकराल मोह-नदी से पार होने के लिए सतगुरु को अपना खेवनहार बना लिया है?',
-      pb: devanagariToGurmukhi('ਕੀ ਮੈਂ ਮੋਹ ਦੀ ਨਦੀ ਪਾਰ ਕਰਨ ਲਈ ਸਤਿਗੁਰੂ ਨੂੰ ਆਪਣਾ ਮਲਾਹ ਬਣਾਇਆ ਹੈ?'),
+      pb: devanagariToGurmukhi('ਕੀ ਮੈਂ ਮੋਹ ਦੀ ਨਦੀ ਪਾਰ ਕਰਨ ਲਈ ਸਤਗੁਰੂ ਨੂੰ ਆਪਣਾ ਮਲਾਹ ਬਣਾਇਆ ਹੈ?'),
       en: 'Have I accepted the Satguru as my boatman to cross the terrifying river of attachment?'
     },
     practicalApplication: {
@@ -499,7 +499,7 @@ export const SAKHIS_MOH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु केवट! इस विकराल मोह-नदी के भंवर में मेरा हाथ पकड़ लीजिए और अपनी ज्ञान-नौका से मुझे पार उतारिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ ਮਲਾਹ! ਮੈਨੂੰ ਮੋਹ ਦੀ ਨਦੀ ਤੋਂ ਪਾਰ ਲੰਘਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ ਮਲਾਹ! ਮੈਨੂੰ ਮੋਹ ਦੀ ਨਦੀ ਤੋਂ ਪਾਰ ਲੰਘਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O divine Helmsman Satguru! Hold my hand in the perilous whirlpools of Moh and steer my soul safely to the shores of liberation.'
     },
     quiz: []
@@ -556,7 +556,7 @@ export const SAKHIS_MOH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरी सुरति को ऐसी मछली बना दीजिए जो मोह के प्रवाह को चीरकर आपके निज-धाम में प्रविष्ट हो सके। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੀ ਸੁਰਤ ਨੂੰ ਆਪਣੇ ਚਰਨਾਂ ਨਾਲ ਜੋੜੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੀ ਸੁਰਤ ਨੂੰ ਆਪਣੇ ਚਰਨਾਂ ਨਾਲ ਜੋੜੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Transform my awareness into a divine fish that swims upstream against all illusion to merge in Your eternal Abode.'
     },
     quiz: []
@@ -613,7 +613,7 @@ export const SAKHIS_MOH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरी साधना और जीवन की खेती को मोह-मृग से बचाकर अनंत शांति का फल प्रदान कीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੀ ਰੂਹਾਨੀ ਖੇਤੀ ਦੀ ਰੱਖਿਆ ਕਰੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੀ ਰੂਹਾਨੀ ਖੇਤੀ ਦੀ ਰੱਖਿਆ ਕਰੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Guard the harvest of my spiritual life against the destructive deer of delusion and grant me everlasting peace.'
     },
     quiz: []
@@ -667,7 +667,7 @@ export const SAKHIS_MOH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! भरत मुनि जैसा मोह भी मुझे न बांध सके, ऐसी निर्मोह विवेक-दृष्टि और अपनी चरण-शरण प्रदान कीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਨਿਰਮੋਹ ਵਿਵੇਕ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਨਿਰਮੋਹ ਵਿਵੇਕ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Grant me the unshakeable wisdom of detachment so that no worldly tie can impede my journey to Your Lotus Feet.'
     },
     quiz: []

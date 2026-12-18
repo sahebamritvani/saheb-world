@@ -6,7 +6,7 @@ import { formatCoupletIntoTwoLines, formatCoupletString } from '../utils/textSan
  * Strictly enforces:
  * - Top Header: "🌹 ।। सत्यनाम ।। 🌹" (HI), "🌹 ।। ਸਤਯਨਾਮ ।। 🌹" (PB), "🌹 || Satyanaam || 🌹" (EN)
  * - Center Doha: 2 distinct lines, bold maroon text, ending with proper double vertical bar (॥)
- * - Attribution Line right below Doha: "— सद्गुरु कबीर साहेब" (HI), "— ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ" (PB), "— Satguru Kabir Saheb" (EN)
+ * - Attribution Line right below Doha: "— सतगुरु कबीर साहेब" (HI), "— ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ" (PB), "— Satguru Kabir Saheb" (EN)
  * - Clean Unified Footer (no duplicate branding):
  *   HI: "सौजन्यः साहेब वर्ल्ड साधक परिवार (Saheb World)\n।। साहेब बंदगी साहेब ।। 🙏"
  *   PB: "ਸੌਜੰਨਿਆ: ਸਾਹੇਬ ਵਰਲਡ ਸਾਧਕ ਪਰਿਵਾਰ (Saheb World)\n।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏"
@@ -136,7 +136,7 @@ export function buildStandardShareText(options: StandardShareOptions): string {
  * - Dual gold and maroon borders (#D97706 / #6B1D1D) with corner ornaments
  * - Top Header: "🌹 ।। सत्यनाम ।। 🌹"
  * - Center Doha: Bold maroon (#6B1D1D), 2 distinct lines ending with double vertical bar (॥)
- * - Attribution Line: "— सद्गुरु कबीर साहेब"
+ * - Attribution Line: "— सतगुरु कबीर साहेब"
  * - Clean Unified Footer: "सौजन्यः साहेब वर्ल्ड साधक परिवार (Saheb World)\n।। साहेब बंदगी साहेब ।। 🙏"
  * - Zero duplicate branding!
  */
@@ -310,7 +310,7 @@ export async function renderStandardDohaCanvas(
     dohaStartY += lineHeight;
   }
 
-  // 6. Attribution Line right below Doha: "— सद्गुरु कबीर साहेब"
+  // 6. Attribution Line right below Doha: "— सतगुरु कबीर साहेब"
   const attributionText = SACRED_SHARE_TEMPLATE.attribution[language];
   ctx.fillStyle = '#B45309'; // Warm golden-amber
   ctx.font = `bold 28px ${serifFont}`;

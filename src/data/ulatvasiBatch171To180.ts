@@ -217,7 +217,7 @@ export const ULATVASI_BATCH_171_TO_180: UlatvasiQuestion[] = [
     title: { hi: '175. चूहे ने लोहे की जंजीर चबाई', pb: '175. ਚੂਹੇ ਨੇ ਲੋਹੇ ਦੀ ਜ਼ੰਜੀਰ ਚਬਾਈ', en: '175. Mouse Chewed the Iron Chain' },
     verse: {
       hi: '"मूस ने लोहे की जंजीर चबाई, हस्ती खड़ा हैरान। कहै कबीर सुनो भाई संतो, यह सतगुरु का ग्यान॥"',
-      pb: '"ਮੂਸ ਨੇ ਲੋਹੇ ਕੀ ਜੰਜੀਰ ਚਬਾਈ, ਹਸਤੀ ਖੜਾ ਹੈਰਾਨ। ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਸਤਿਗੁਰੂ ਕਾ ਗ੍ਯਾਨ॥"',
+      pb: '"ਮੂਸ ਨੇ ਲੋਹੇ ਕੀ ਜੰਜੀਰ ਚਬਾਈ, ਹਸਤੀ ਖੜਾ ਹੈਰਾਨ। ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਸਤਗੁਰੂ ਕਾ ਗ੍ਯਾਨ॥"',
       en: '"Mouse chewed through the iron chain, elephant stood bewildered. Says Kabir listen saints, this is the wisdom of True Master."'
     },
     literalParadox: {
@@ -435,11 +435,11 @@ export const ULATVASI_BATCH_171_TO_180: UlatvasiQuestion[] = [
     },
     clueHint: {
       hi: 'सूखा तरुवर = विरक्त संत का शरीर/उपदेश; अमृत बरसे = ज्ञान-वाणी; धरती = कठोर संसारी मन जो ज्ञान से नहीं भीगता।',
-      pb: 'ਸੁੱਕਾ ਰੁੱਖ ਸਤਿਗੁਰੂ ਹੈ, ਅੰਮ੍ਰਿਤ ਗਿਆਨ ਹੈ, ਧਰਤੀ ਮੋਹੀ ਹਿਰਦਾ ਹੈ।',
+      pb: 'ਸੁੱਕਾ ਰੁੱਖ ਸਤਗੁਰੂ ਹੈ, ਅੰਮ੍ਰਿਤ ਗਿਆਨ ਹੈ, ਧਰਤੀ ਮੋਹੀ ਹਿਰਦਾ ਹੈ।',
       en: 'Dry Tree = Detached Satguru / Master; Ambrosia Shower = Divine Wisdom; Dry Earth = Unreceptive worldly heart.'
     },
     symbols: [
-      { symbol: 'सूखे तरुवर से अमृत (Nectar from Dry Tree)', meaning: { hi: 'संसार से विरक्त (सूखे) सतगुरु के मुख से बहने वाली ज्ञान-अमृत वर्षा', pb: 'ਸਤਿਗੁਰੂ ਤੋਂ ਗਿਆਨ-ਅੰਮ੍ਰਿਤ ਦੀ ਵਰਖਾ', en: 'Shower of divine wisdom pouring from the worldly-detached Master' } },
+      { symbol: 'सूखे तरुवर से अमृत (Nectar from Dry Tree)', meaning: { hi: 'संसार से विरक्त (सूखे) सतगुरु के मुख से बहने वाली ज्ञान-अमृत वर्षा', pb: 'ਸਤਗੁਰੂ ਤੋਂ ਗਿਆਨ-ਅੰਮ੍ਰਿਤ ਦੀ ਵਰਖਾ', en: 'Shower of divine wisdom pouring from the worldly-detached Master' } },
       { symbol: 'धरती भींजै नहिं (Earth Remaining Unsoaked)', meaning: { hi: 'अज्ञानी और कठोर संसारी जीवों के हृदय का ज्ञान-वर्षा के बाद भी सूखा रहना', pb: 'ਅਗਿਆਨੀ ਹਿਰਦੇ ਦਾ ਸੁੱਕਾ ਰਹਿਣਾ', en: 'Hardened worldly mind remaining completely dry despite divine grace' } }
     ],
     question: {
@@ -457,7 +457,7 @@ export const ULATVASI_BATCH_171_TO_180: UlatvasiQuestion[] = [
       headline: { hi: 'गुरु की ज्ञान वर्षा एवं संसारी चित्त', pb: 'ਗੁਰੂ ਦੀ ਗਿਆਨ-ਵਰਖਾ ਅਤੇ ਮਨ', en: 'Divine Wisdom Rain and Hardened Worldly Heart' },
       deepMeaning: {
         hi: 'सूखा तरुवर यहाँ सतगुरु या विरक्त संत का शरीर है जो बाहर से संसार के भोगों के लिए बिल्कुल सूखा (उदासीन) दिखता है। लेकिन उनके मुख से ज्ञान-अमृत बरसता है। विडंबना यह है कि अज्ञानी जीवों का हृदय (धरती) इतना कठोर होता है कि वह ज्ञान-वर्षा के बाद भी सूखा रहता है।',
-        pb: 'ਸਤਿਗੁਰੂ ਆਪਣੇ ਗਿਆਨ ਨਾਲ ਅੰਮ੍ਰਿਤ ਵਰ੍ਹਾਉਂਦੇ ਹਨ, ਪਰ ਸੰਸਾਰੀ ਮਨੁੱਖ ਦਾ ਹਿਰਦਾ ਸੁੱਕਾ ਹੀ ਰਹਿੰਦਾ ਹੈ।',
+        pb: 'ਸਤਗੁਰੂ ਆਪਣੇ ਗਿਆਨ ਨਾਲ ਅੰਮ੍ਰਿਤ ਵਰ੍ਹਾਉਂਦੇ ਹਨ, ਪਰ ਸੰਸਾਰੀ ਮਨੁੱਖ ਦਾ ਹਿਰਦਾ ਸੁੱਕਾ ਹੀ ਰਹਿੰਦਾ ਹੈ।',
         en: 'The dry tree is the detached Satguru. From Him flows torrents of Divine Wisdom, yet hardened unreceptive worldly hearts remain dery and unbent.'
       },
       kabirPhilosophy: {

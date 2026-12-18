@@ -373,7 +373,7 @@ export const ULATVASI_BATCH_121_TO_130: UlatvasiQuestion[] = [
     title: { hi: '128. चींटी ने हाथी को निगल लिया', pb: '128. ਕੀੜੀ ਨੇ ਹਾਥੀ ਨੂੰ ਨਿਗਲਿਆ', en: '128. Ant Swallowing the Elephant' },
     verse: {
       hi: '"चींटी के मुख में हस्ती समाना, राई में पर्वत ओट। कहै कबीर सुनो भाई संतो, यह सतगुरु की चोट॥"',
-      pb: '"ਚੀਂਟੀ ਕੇ ਮੁਖ ਵਿੱਚ ਹਸਤੀ ਸਮਾਨਾ, ਰਾਈ ਵਿੱਚ ਪਰਵਤ ਓਟ। ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਸਤਿਗੁਰੂ ਕੀ ਚੋਟ॥"',
+      pb: '"ਚੀਂਟੀ ਕੇ ਮੁਖ ਵਿੱਚ ਹਸਤੀ ਸਮਾਨਾ, ਰਾਈ ਵਿੱਚ ਪਰਵਤ ਓਟ। ਕਹੈ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸੰਤੋ, ਇਹ ਸਤਗੁਰੂ ਕੀ ਚੋਟ॥"',
       en: '"Inside the ant\'s mouth a giant elephant fits, mountain hides behind a mustard seed. Says Kabir listen saints, this is Satguru\'s wisdom blow."'
     },
     literalParadox: {

@@ -51,7 +51,7 @@ export const SAKHIS_KAAM_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे काम, क्रोध और लोभ के बंधनों से मुक्त कर एक सच्चा आध्यात्मिक सूरमा बनाइए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਕਾਮ-ਕ੍ਰੋਧ ਤੋਂ ਮੁਕਤ ਕਰਕੇ ਸੱਚਾ ਸੂਰਮਾ ਬਣਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਕਾਮ-ਕ੍ਰੋਧ ਤੋਂ ਮੁਕਤ ਕਰਕੇ ਸੱਚਾ ਸੂਰਮਾ ਬਣਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Deliver me from lust, anger, and greed, and fortify my soul with the valor of a true spiritual warrior.'
     },
     quiz: []
@@ -105,7 +105,7 @@ export const SAKHIS_KAAM_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे दीपक के समान जलने से बचाकर संत-हीरे का अखंड और सहज प्रकाश प्रदान कीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਹੀਰੇ ਵਰਗਾ ਸਹਿਜ ਗਿਆਨ-ਪ੍ਰਕਾਸ਼ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਹੀਰੇ ਵਰਗਾ ਸਹਿਜ ਗਿਆਨ-ਪ੍ਰਕਾਸ਼ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Save me from exhausting my vital essence and bless me with the eternal luminescence of the diamond-souled Saints.'
     },
     quiz: []
@@ -159,7 +159,7 @@ export const SAKHIS_KAAM_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे घट से काम, क्रोध, मद और लोभ की खान को समूल नष्ट कर मुझे सच्चे आत्म-ज्ञान का अधिकारी बनाइए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਹਿਰਦੇ ਵਿੱਚੋਂ ਵਿਕਾਰਾਂ ਦੀ ਖਾਣ ਮਿਟਾ ਕੇ ਨਿਰਮਲ ਬਣਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਹਿਰਦੇ ਵਿੱਚੋਂ ਵਿਕਾਰਾਂ ਦੀ ਖਾਣ ਮਿਟਾ ਕੇ ਨਿਰਮਲ ਬਣਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Uproot the mine of lust, anger, pride, and greed from my heart and establish the throne of purity.'
     },
     quiz: []
@@ -213,7 +213,7 @@ export const SAKHIS_KAAM_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे संयम और ब्रह्मचर्य की शक्ति प्रदान कीजिए ताकि मैं आत्म-पतन से बचकर सत्य-पथ पर स्थिर रहूँ। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸੰਜਮ ਅਤੇ ਆਤਮਿਕ ਬਲ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸੰਜਮ ਅਤੇ ਆਤਮਿਕ ਬਲ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Bestow upon me pristine self-mastery to preserve my sacred vital energy for highest awakening.'
     },
     quiz: []
@@ -267,7 +267,7 @@ export const SAKHIS_KAAM_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे काम-अंधता से बचाकर आत्म-मर्यादा और पवित्र विवेक का कवच प्रदान कीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਕਾਮ-ਅੰਨ੍ਹੇਪਣ ਤੋਂ ਬਚਾ ਕੇ ਪਵਿੱਤਰ ਵਿਵੇਕ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਕਾਮ-ਅੰਨ੍ਹੇਪਣ ਤੋਂ ਬਚਾ ਕੇ ਪਵਿੱਤਰ ਵਿਵੇਕ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Shield me from the blinding stupor of lust and bestow upon me pure discernment and divine dignity.'
     },
     quiz: []
@@ -321,7 +321,7 @@ export const SAKHIS_KAAM_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे भेष के अहंकार से बचाकर काम-मुक्त पवित्र जीवन जीने की कृपा प्रदान कीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਕਾਮ ਤੋਂ ਮੁਕਤ ਕਰਕੇ ਪਵਿੱਤਰ ਜੀਵਨ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਕਾਮ ਤੋਂ ਮੁਕਤ ਕਰਕੇ ਪਵਿੱਤਰ ਜੀਵਨ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Deliver me from the vanity of outward appearances and sanctify my heart with true inner purity.'
     },
     quiz: []
@@ -375,7 +375,7 @@ export const SAKHIS_KAAM_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे निरंतर काम-विकारों में जलने से बचाकर अपने शांत व पावन नाम का अमृत रस दीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਕਾਮ-ਵਾਸਨਾ ਤੋਂ ਛੁਡਾ ਕੇ ਨਾਮ ਦਾ ਅੰਮ੍ਰਿਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਕਾਮ-ਵਾਸਨਾ ਤੋਂ ਛੁਡਾ ਕੇ ਨਾਮ ਦਾ ਅੰਮ੍ਰਿਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Rescue me from the ceaseless fire of carnal obsession and quench my soul with the nectar of Your Holy Name.'
     },
     quiz: []
@@ -430,7 +430,7 @@ export const SAKHIS_KAAM_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरी कुबुद्धि को नष्ट कर मुझे अपने पावन ज्ञान-अमृत का रसिया बनाइए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੀ ਖੋਟੀ ਮੱਤ ਦੂਰ ਕਰਕੇ ਅੰਮ੍ਰਿਤ ਨਾਮ ਦੀ ਪ੍ਰੀਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੀ ਖੋਟੀ ਮੱਤ ਦੂਰ ਕਰਕੇ ਅੰਮ੍ਰਿਤ ਨਾਮ ਦੀ ਪ੍ਰੀਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Eradicate my crooked intellect and instill in my heart a pure thirst for the nectar of Truth.'
     },
     quiz: []
@@ -453,7 +453,7 @@ export const SAKHIS_KAAM_KO_ANG: Sakhi[] = [
     transliteration: 'Kaam kahar aswaar hai, sabko maarai dhaay. Koi ek harijan oobra, jaake naam sahaay.',
     bhavarth: {
       hi: 'यह काम-वासना रूपी प्रबल राक्षस सबके सिर पर सवार है और सबको दौड़-दौड़कर, भरमाकर मार रहा है। इससे तो सतगुरु का कोई प्रिय-भक्त ही बच पाता है, जिसे सतगुरु के नाम-ज्ञान का सहारा प्राप्त हो, अर्थात जिसने श्रद्धा-भाव से भक्ति-साधना की हो।',
-      pb: devanagariToGurmukhi('ਕਾਮ ਦਾ ਕਹਿਰ ਸਭ ਉੱਤੇ ਸਵਾਰ ਹੈ ਅਤੇ ਇਹ ਸਭ ਨੂੰ ਦੌੜ-ਦੌੜ ਕੇ ਮਾਰ ਰਿਹਾ ਹੈ। ਇਸ ਤੋਂ ਸਿਰਫ਼ ਉਹੀ ਸੱਚਾ ਭਗਤ ਬਚਦਾ ਹੈ ਜਿਸਦਾ ਸਹਾਰਾ ਸਤਿਗੁਰੂ ਦਾ ਨਾਮ ਹੈ।'),
+      pb: devanagariToGurmukhi('ਕਾਮ ਦਾ ਕਹਿਰ ਸਭ ਉੱਤੇ ਸਵਾਰ ਹੈ ਅਤੇ ਇਹ ਸਭ ਨੂੰ ਦੌੜ-ਦੌੜ ਕੇ ਮਾਰ ਰਿਹਾ ਹੈ। ਇਸ ਤੋਂ ਸਿਰਫ਼ ਉਹੀ ਸੱਚਾ ਭਗਤ ਬਚਦਾ ਹੈ ਜਿਸਦਾ ਸਹਾਰਾ ਸਤਗੁਰੂ ਦਾ ਨਾਮ ਹੈ।'),
       en: 'Lust rides furiously like a wrathful horseman, hunting down and destroying mortals everywhere. Only a rare devotee of the Divine escapes its wrath—one who is anchored in the impenetrable fortress of the Satguru’s Holy Name.'
     },
     wordMeanings: {
@@ -487,7 +487,7 @@ export const SAKHIS_KAAM_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! काम के इस कहर से मेरी रक्षा कीजिए और अपने पावन नाम को मेरा एकमात्र सहायक बनाइए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਕਾਮ ਦੇ ਕਹਿਰ ਤੋਂ ਬਚਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਕਾਮ ਦੇ ਕਹਿਰ ਤੋਂ ਬਚਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Protect me from the fury of lust and let Your Holy Name be my eternal sanctuary.'
     },
     quiz: []
@@ -510,7 +510,7 @@ export const SAKHIS_KAAM_KO_ANG: Sakhi[] = [
     transliteration: 'Bhag bhogai bhag oopjai, bhagte bachai na koy. Kahain Kabeer bhagte bachai, bhakt kahaavai soy.',
     bhavarth: {
       hi: 'जिस प्रकार काम-वासना को भोगा जाता है, उसी प्रकार फिर काम-वासना द्वारा जन्म धारण करना पड़ता है। इस विषय-भोग के जन्म-मरण से कोई बच नहीं पाता। सतगुरु कबीर साहेब फरमाते हैं कि जो विषय-वासना से बचता है, वही श्रेष्ठ परम भक्त कहलाता है।',
-      pb: devanagariToGurmukhi('ਜਿਵੇਂ ਕਾਮ-ਵਾਸਨਾ ਭੋਗੀ ਜਾਂਦੀ ਹੈ, ਉਸੇ ਤਰ੍ਹਾਂ ਫਿਰ ਜਨਮ-ਮਰਨ ਦੇ ਚੱਕਰ ਵਿੱਚ ਪੈਣਾ ਪੈਂਦਾ ਹੈ। ਇਸ ਤੋਂ ਕੋਈ ਬਚ ਨਹੀਂ ਸਕਦਾ। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਜੋ ਇਸ ਵਾਸਨਾ ਤੋਂ ਬਚ ਜਾਵੇ, ਉਹੀ ਅਸਲੀ ਭਗਤ ਹੈ।'),
+      pb: devanagariToGurmukhi('ਜਿਵੇਂ ਕਾਮ-ਵਾਸਨਾ ਭੋਗੀ ਜਾਂਦੀ ਹੈ, ਉਸੇ ਤਰ੍ਹਾਂ ਫਿਰ ਜਨਮ-ਮਰਨ ਦੇ ਚੱਕਰ ਵਿੱਚ ਪੈਣਾ ਪੈਂਦਾ ਹੈ। ਇਸ ਤੋਂ ਕੋਈ ਬਚ ਨਹੀਂ ਸਕਦਾ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਜੋ ਇਸ ਵਾਸਨਾ ਤੋਂ ਬਚ ਜਾਵੇ, ਉਹੀ ਅਸਲੀ ਭਗਤ ਹੈ।'),
       en: 'Indulging in carnal desires perpetuates the endless wheel of rebirth through the womb. None can escape the cycle of transmigration through sensory indulgence. Satguru Kabir Saheb proclaims that only one who transcends carnal passion is truly worthy of being called a true devotee (Bhakt).'
     },
     wordMeanings: {
@@ -542,7 +542,7 @@ export const SAKHIS_KAAM_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे काम-वासना के जन्म-मरण चक्र से छुड़ाकर अपने शाश्वत निज-धाम में स्थान दीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਜਨਮ-ਮਰਨ ਦੇ ਗੇੜ ਤੋਂ ਮੁਕਤ ਕਰੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਜਨਮ-ਮਰਨ ਦੇ ਗੇੜ ਤੋਂ ਮੁਕਤ ਕਰੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Deliver me from the cycle of rebirth born of lust and grant me an eternal dwelling in Your Divine Abode.'
     },
     quiz: []
@@ -565,7 +565,7 @@ export const SAKHIS_KAAM_KO_ANG: Sakhi[] = [
     transliteration: 'Jahan kaam tahan naam nahin, tahan naam nahin kaam. Donon kabahu na milai, ravi rajni ik thaam.',
     bhavarth: {
       hi: 'जहां काम का वास है अथवा काम की कल्पना है, वहां सतगुरु का नाम-ज्ञान नहीं हो सकता और जहां सतगुरु-स्वामी का नाम-ज्ञान नहीं, वहीं पर काम का वास है। जिस प्रकार सूर्य और रात्रि एक स्थान पर नहीं रह सकते, उसी प्रकार ये दोनों भी एक साथ नहीं रह सकते।',
-      pb: devanagariToGurmukhi('ਜਿੱਥੇ ਕਾਮ-ਵਾਸਨਾ ਹੈ ਉੱਥੇ ਸਤਿਗੁਰੂ ਦਾ ਨਾਮ ਨਹੀਂ ਹੋ ਸਕਦਾ ਅਤੇ ਜਿੱਥੇ ਨਾਮ ਹੈ ਉੱਥੇ ਕਾਮ ਨਹੀਂ ਰਹਿ ਸਕਦਾ। ਜਿਵੇਂ ਸੂਰਜ ਅਤੇ ਰਾਤ ਕਦੇ ਇੱਕ ਥਾਂ ਇਕੱਠੇ ਨਹੀਂ ਹੋ ਸਕਦੇ, ਇਵੇਂ ਇਹ ਦੋਵੇਂ ਇਕੱਠੇ ਨਹੀਂ ਰਹਿ ਸਕਦੇ।'),
+      pb: devanagariToGurmukhi('ਜਿੱਥੇ ਕਾਮ-ਵਾਸਨਾ ਹੈ ਉੱਥੇ ਸਤਗੁਰੂ ਦਾ ਨਾਮ ਨਹੀਂ ਹੋ ਸਕਦਾ ਅਤੇ ਜਿੱਥੇ ਨਾਮ ਹੈ ਉੱਥੇ ਕਾਮ ਨਹੀਂ ਰਹਿ ਸਕਦਾ। ਜਿਵੇਂ ਸੂਰਜ ਅਤੇ ਰਾਤ ਕਦੇ ਇੱਕ ਥਾਂ ਇਕੱਠੇ ਨਹੀਂ ਹੋ ਸਕਦੇ, ਇਵੇਂ ਇਹ ਦੋਵੇਂ ਇਕੱਠੇ ਨਹੀਂ ਰਹਿ ਸਕਦੇ।'),
       en: 'Where lust resides, the divine Holy Name cannot dwell; and where the Holy Name shines, lust ceases to exist. Just as the blazing sun and pitch-black night can never coexist in the same place, so too can passion and sacred devotion never share the same heart.'
     },
     wordMeanings: {
@@ -596,7 +596,7 @@ export const SAKHIS_KAAM_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे हृदय में नाम का ऐसा सूर्य प्रकाशित कीजिए जिससे काम की रात्रि सदा के लिए मिट जाए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਅੰਦਰ ਨਾਮ ਦਾ ਸੂਰਜ ਜਗਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਅੰਦਰ ਨਾਮ ਦਾ ਸੂਰਜ ਜਗਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Ignite the blazing sun of Your Holy Name in my heart to dispel the night of lust forever.'
     },
     quiz: []
@@ -641,7 +641,7 @@ export const SAKHIS_KAAM_KO_ANG: Sakhi[] = [
     },
     contemplation: {
       hi: 'जब बड़े-बड़े मुनि भी काम-बाण से व्याकुल हो गए, तो क्या मैं सतगुरु के ध्यान का कवच पहनकर सुरक्षित हूँ?',
-      pb: devanagariToGurmukhi('ਕੀ ਮੇਰੇ ਕੋਲ ਕਾਮ ਦੇ ਤੀਰ ਤੋਂ ਬਚਣ ਲਈ ਸਤਿਗੁਰੂ ਦੇ ਧਿਆਨ ਦੀ ਢਾਲ ਹੈ?'),
+      pb: devanagariToGurmukhi('ਕੀ ਮੇਰੇ ਕੋਲ ਕਾਮ ਦੇ ਤੀਰ ਤੋਂ ਬਚਣ ਲਈ ਸਤਗੁਰੂ ਦੇ ਧਿਆਨ ਦੀ ਢਾਲ ਹੈ?'),
       en: 'When even celebrated sages were struck down by lust’s arrow, am I securely shielded by the armor of the Satguru’s grace?'
     },
     practicalApplication: {
@@ -651,7 +651,7 @@ export const SAKHIS_KAAM_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! काम-बाण के प्रहार से मेरे हृदय की रक्षा कीजिए और मुझे अपने चरणों में अभय दान दीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਕਾਮ-ਬਾਣ ਤੋਂ ਬਚਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਕਾਮ-ਬਾਣ ਤੋਂ ਬਚਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Shield my vulnerable heart from the venomous arrows of lust and shelter me at Your divine feet.'
     },
     quiz: []
@@ -705,7 +705,7 @@ export const SAKHIS_KAAM_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे इंद्रिय-वासनाओं के नरक से निकालकर अपने पावन चरणों का सच्चा संकोच और मर्यादा प्रदान कीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਇੰਦਰੀਆਂ ਦੀ ਗ਼ੁਲਾਮੀ ਤੋਂ ਛੁਡਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਇੰਦਰੀਆਂ ਦੀ ਗ਼ੁਲਾਮੀ ਤੋਂ ਛੁਡਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Deliver me from the hell of sensory slavery and anchor my soul in divine virtue.'
     },
     quiz: []
@@ -759,7 +759,7 @@ export const SAKHIS_KAAM_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे विषय-वासना की अग्नि में पतंगा बनने से बचाकर अपने शीतल प्रेम-सरोवर में स्नान कराइए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਵਾਸਨਾ ਦੀ ਅੱਗ ਤੋਂ ਬਚਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਵਾਸਨਾ ਦੀ ਅੱਗ ਤੋਂ ਬਚਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Save me from burning as a moth in the fire of passion, and immerse my soul in the cool waters of Your divine love.'
     },
     quiz: []
@@ -814,7 +814,7 @@ export const SAKHIS_KAAM_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे इंद्रियों के तुच्छ स्वाद से बचाकर अपनी पावन भक्ति का अनमोल हीरा प्रदान कीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਭਗਤੀ ਦਾ ਸੱਚਾ ਹੀਰਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਭਗਤੀ ਦਾ ਸੱਚਾ ਹੀਰਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Rescue me from the petty pleasures of the senses and endow my soul with the priceless gem of true devotion.'
     },
     quiz: []
@@ -837,7 +837,7 @@ export const SAKHIS_KAAM_KO_ANG: Sakhi[] = [
     transliteration: 'Kaami ka guru kaamini, lobhi ka guru daam. Kabeer ka guru sant hai, santan ka guru Raam.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि काम-वासना में डूबा व्यक्ति कुमार्गी होता है। उसके ऊपर प्रतिक्षण विषयासक्ति छाई रहती है, अतः उसका सब कुछ उसकी भोग्या कामिनी ही होती है। लोभी व्यक्ति प्रतिक्षण धन में ही ध्यान लगाए रहता है, अतः उसका स्वामी धन-संपत्ति (माया) ही है। सामान्य जनों को सदुपदेश यानी ज्ञान प्रदान करने वाले संत ही उनके गुरु हैं तथा भक्ति-ज्ञान से पूर्ण संतों का सतगुरु अंतर्यामी अविनाशी परमात्मा है, जिसमें वे सदा स्थिर रहते हैं।',
-      pb: devanagariToGurmukhi('ਕਾਮੀ ਦਾ ਗੁਰੂ ਕਾਮਣੀ (ਇਸਤਰੀ/ਭੋਗ) ਹੈ, ਲੋਭੀ ਦਾ ਗੁਰੂ ਧਨ-ਦੌਲਤ ਹੈ। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸਾਡਾ ਗੁਰੂ ਪੂਰਾ ਸੰਤ ਹੈ ਅਤੇ ਸੰਤਾਂ ਦਾ ਗੁਰੂ ਅਕਾਲ ਪੁਰਖ ਪ੍ਰਮਾਤਮਾ ਹੈ।'),
+      pb: devanagariToGurmukhi('ਕਾਮੀ ਦਾ ਗੁਰੂ ਕਾਮਣੀ (ਇਸਤਰੀ/ਭੋਗ) ਹੈ, ਲੋਭੀ ਦਾ ਗੁਰੂ ਧਨ-ਦੌਲਤ ਹੈ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸਾਡਾ ਗੁਰੂ ਪੂਰਾ ਸੰਤ ਹੈ ਅਤੇ ਸੰਤਾਂ ਦਾ ਗੁਰੂ ਅਕਾਲ ਪੁਰਖ ਪ੍ਰਮਾਤਮਾ ਹੈ।'),
       en: 'For the lustful, their guiding master is carnal infatuation; for the greedy, their deity is money. But Kabir proclaims: my master is the enlightened Saint, and the supreme Master of the Saints is the eternal, omnipresent Lord (Raam).'
     },
     wordMeanings: {
@@ -861,7 +861,7 @@ export const SAKHIS_KAAM_KO_ANG: Sakhi[] = [
     },
     contemplation: {
       hi: 'मेरा वास्तविक गुरु कौन है—काम, धन या फिर सत्य-सतगुरु?',
-      pb: devanagariToGurmukhi('ਮੇਰਾ ਅਸਲੀ ਗੁਰੂ ਕੌਣ ਹੈ—ਕਾਮ, ਧਨ ਜਾਂ ਪੂਰਾ ਸਤਿਗੁਰੂ?'),
+      pb: devanagariToGurmukhi('ਮੇਰਾ ਅਸਲੀ ਗੁਰੂ ਕੌਣ ਹੈ—ਕਾਮ, ਧਨ ਜਾਂ ਪੂਰਾ ਸਤਗੁਰੂ?'),
       en: 'Who truly governs my mind—carnal passion, wealth, or the enlightened True Master?'
     },
     practicalApplication: {
@@ -871,7 +871,7 @@ export const SAKHIS_KAAM_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे काम और दाम के बंधन से छुड़ाकर संतों और राम के पावन चरणों में सदा के लिए समर्पित कर लीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਆਪਣੇ ਅਤੇ ਪ੍ਰਮਾਤਮਾ ਦੇ ਚਰਨਾਂ ਨਾਲ ਜੋੜੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਆਪਣੇ ਅਤੇ ਪ੍ਰਮਾਤਮਾ ਦੇ ਚਰਨਾਂ ਨਾਲ ਜੋੜੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Free me from the clutches of lust and money, and unite my heart with the holy Saints and the Divine.'
     },
     quiz: []
@@ -923,7 +923,7 @@ export const SAKHIS_KAAM_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे काम, क्रोध और लोभ के बंधनों से छुड़ाकर सच्चा शूरवीर-भक्त बना लीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸੱਚਾ ਸੂਰਮਾ ਭਗਤ ਬਣਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸੱਚਾ ਸੂਰਮਾ ਭਗਤ ਬਣਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Deliver me from the bonds of passion and greed, and crown my soul with the fearless victory of true devotion.'
     },
     quiz: []

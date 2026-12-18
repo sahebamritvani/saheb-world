@@ -40,7 +40,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे पाखंडी गुरुओं से बचाएं और सत्य मार्ग दिखाएं।',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਪਾਖੰਡੀ ਗੁਰੂਆਂ ਤੋਂ ਬਚਾਓ।',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਪਾਖੰਡੀ ਗੁਰੂਆਂ ਤੋਂ ਬਚਾਓ।',
       en: 'O Satguru! Guard me against false gurus and guide me on the true path.',
     },
     quiz: [
@@ -104,7 +104,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे मर्यादा में रहने और अपनी शिक्षाओं को अपनाने की शक्ति दें।',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਮਰਯਾਦਾ ਵਿੱਚ ਰਹਿਣ ਦੀ ਸ਼ਕਤੀ ਦਿਓ।',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਮਰਯਾਦਾ ਵਿੱਚ ਰਹਿਣ ਦੀ ਸ਼ਕਤੀ ਦਿਓ।',
       en: 'O Satguru! Grant me the strength to respect boundaries and learn with humility.',
     },
     quiz: [
@@ -148,7 +148,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
     transliteration: 'Kehta hoon kahi jaat hoon, deta hoon hela. Guru ki karni Guru jaane, chela ki chela.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि गुरु अपनी करनी भुगतेगा और चेला अपनी। कोई एक-दूसरे के कर्मफल का भागीदार नहीं बन सकता।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਗੁਰੂ ਆਪਣੀ ਕਰਨੀ ਭੋਗੇਗਾ ਅਤੇ ਚੇਲਾ ਆਪਣੀ। ਕੋਈ ਦੂਜੇ ਦੇ ਕਰਮ ਦਾ ਫਲ ਨਹੀਂ ਲੈ ਸਕਦਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਗੁਰੂ ਆਪਣੀ ਕਰਨੀ ਭੋਗੇਗਾ ਅਤੇ ਚੇਲਾ ਆਪਣੀ। ਕੋਈ ਦੂਜੇ ਦੇ ਕਰਮ ਦਾ ਫਲ ਨਹੀਂ ਲੈ ਸਕਦਾ।',
       en: 'Satguru Kabir Saheb proclaims that both Guru and disciple will reap the fruits of their own actions. No one else is responsible for your karma.',
     },
     wordMeanings: {
@@ -232,7 +232,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे बाहरी दिखावे से दूर कर अपनी दिव्य ज्ञान धारा से जोड़ें।',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਬਾਹਰੀ ਦਿਖਾਵੇ ਤੋਂ ਬਚਾ ਕੇ ਸੱਚੇ ਗਿਆਨ ਨਾਲ ਜੋੜੋ।',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਬਾਹਰੀ ਦਿਖਾਵੇ ਤੋਂ ਬਚਾ ਕੇ ਸੱਚੇ ਗਿਆਨ ਨਾਲ ਜੋੜੋ।',
       en: 'O Satguru! Save me from outward illusions and unite me with Your true wisdom.',
     },
     quiz: [
@@ -296,7 +296,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे अंतःकरण को निर्मल करें ताकि आपका ज्ञान मेरे भीतर ठहर सके।',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਮਨ ਨੂੰ ਸਾਫ਼ ਕਰੋ ਤਾਂ ਜੋ ਆਪ ਜੀ ਦਾ ਗਿਆਨ ਮੇਰੇ ਅੰਦਰ ਟਿਕ ਸਕੇ।',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਮਨ ਨੂੰ ਸਾਫ਼ ਕਰੋ ਤਾਂ ਜੋ ਆਪ ਜੀ ਦਾ ਗਿਆਨ ਮੇਰੇ ਅੰਦਰ ਟਿਕ ਸਕੇ।',
       en: 'O Satguru! Cleanse my inner self so that Your divine wisdom can illuminate my heart.',
     },
     quiz: [
@@ -304,7 +304,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
         id: 'q-b39-509',
         question: {
           hi: 'सतगुरु कबीर साहेब ने मैली चादर (मैली गजी) किसे कहा है?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਮੈਲੀ ਚਾਦਰ ਕਿਸਨੂੰ ਕਿਹਾ ਹੈ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਮੈਲੀ ਚਾਦਰ ਕਿਸਨੂੰ ਕਿਹਾ ਹੈ?',
           en: 'What does Satguru Kabir Saheb compare to a dirty cloth (Maili Gaji)?',
         },
         options: {
@@ -360,7 +360,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे अमृतमय सतगुरु! मेरे विष-रूपी अहंकार का नाश करें और मुझे अपनी ज्ञान सुधा प्रदान करें।',
-      pb: 'ਹੇ ਅੰਮ੍ਰਿਤਮਈ ਸਤਿਗੁਰੂ! ਮੇਰਾ ਹੰਕਾਰ ਮਿਟਾ ਕੇ ਮੈਨੂੰ ਗਿਆਨ ਦਾ ਅੰਮ੍ਰਿਤ ਬਖਸ਼ੋ।',
+      pb: 'ਹੇ ਅੰਮ੍ਰਿਤਮਈ ਸਤਗੁਰੂ! ਮੇਰਾ ਹੰਕਾਰ ਮਿਟਾ ਕੇ ਮੈਨੂੰ ਗਿਆਨ ਦਾ ਅੰਮ੍ਰਿਤ ਬਖਸ਼ੋ।',
       en: 'O Ambrosial Satguru! Dissolve the poison of my ego and fill my heart with Your divine nectar.',
     },
     quiz: [
@@ -368,7 +368,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
         id: 'q-b39-510',
         question: {
           hi: 'सतगुरु कबीर साहेब के अनुसार गुरु की प्राप्ति के लिए क्या देना भी सस्ता सौदा है?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਗੁਰੂ ਨੂੰ ਪਾਉਣ ਲਈ ਕੀ ਦੇਣਾ ਵੀ ਸਸਤਾ ਸੌਦਾ ਹੈ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਗੁਰੂ ਨੂੰ ਪਾਉਣ ਲਈ ਕੀ ਦੇਣਾ ਵੀ ਸਸਤਾ ਸੌਦਾ ਹੈ?',
           en: 'According to Satguru Kabir Saheb, what is a cheap offering to make for attaining a true Guru?',
         },
         options: {
@@ -424,7 +424,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे ज्ञान-स्वरूप सतगुरु! मेरे मन के अज्ञान रूपी अंधकार को सदा के लिए मिटा दें।',
-      pb: 'ਹੇ ਗਿਆਨ ਦੇ ਦਾਤਾ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਮਨ ਦਾ ਹਨੇਰਾ ਦੂਰ ਕਰੋ।',
+      pb: 'ਹੇ ਗਿਆਨ ਦੇ ਦਾਤਾ ਸਤਗੁਰੂ! ਮੇਰੇ ਮਨ ਦਾ ਹਨੇਰਾ ਦੂਰ ਕਰੋ।',
       en: 'O Illuminating Satguru! Dispel the darkness of ignorance from my mind forever.',
     },
     quiz: [
@@ -487,8 +487,8 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
       en: 'Avoid the company of deceitful and corrupt masters immediately.',
     },
     samarpanPrayer: {
-      hi: 'हे सतगुरु! मुझे भ्रमित होने से बचाएं और अपने सत्य नाम की नौका में बैठाकर पार करें।',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਗੁੰਮਰਾਹ ਹੋਣ ਤੋਂ ਬਚਾਓ ਅਤੇ ਆਪਣੀ ਨਾਮ ਦੀ ਬੇੜੀ ਵਿੱਚ ਬਿਠਾ ਕੇ ਪਾਰ ਲੰਘਾਓ।',
+      hi: 'हे सतगुरु! मुझे भ्रमित होने से बचाएं और अपने सत्यनाम की नौका में बैठाकर पार करें।',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਗੁੰਮਰਾਹ ਹੋਣ ਤੋਂ ਬਚਾਓ ਅਤੇ ਆਪਣੀ ਨਾਮ ਦੀ ਬੇੜੀ ਵਿੱਚ ਬਿਠਾ ਕੇ ਪਾਰ ਲੰਘਾਓ।',
       en: 'O Satguru! Save me from worldly delusion and ferry me across in Your boat of Truth.',
     },
     quiz: [
@@ -552,7 +552,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मुझे अपनी भूलों को सुधारने और आपके बताए मार्ग पर चलने की शक्ति दें।',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਆਪ ਜੀ ਦੇ ਦੱਸੇ ਰਸਤੇ ਤੇ ਚੱਲਣ ਦੀ ਬੁੱਧੀ ਬਖਸ਼ੋ।',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਆਪ ਜੀ ਦੇ ਦੱਸੇ ਰਸਤੇ ਤੇ ਚੱਲਣ ਦੀ ਬੁੱਧੀ ਬਖਸ਼ੋ।',
       en: 'O Satguru! Grant me the strength to correct my mistakes and walk on Your path.',
     },
     quiz: [
@@ -596,7 +596,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
     transliteration: 'Bhedi leeya saath kari, deenha vastu lakhaay. Koti janam ka panth tha, pal mein pahuncha jaay.',
     bhavarth: {
       hi: 'जब अनुभवी भेदी (सतगुरु) का साथ मिल जाता है, तो वे सत्य वस्तु (परमात्मा) का साक्षात्कार करा देते हैं। जिससे करोड़ों जन्मों का कठिन रास्ता पल-भर में तय हो जाता है।',
-      pb: 'ਜਦੋਂ ਭੇਤੀ (ਗਿਆਨੀ ਸਤਿਗੁਰੂ) ਦਾ ਸਾਥ ਮਿਲ ਜਾਂਦਾ ਹੈ, ਤਾਂ ਉਹ ਸੱਚੀ ਵਸਤੂ (ਆਤਮਾ) ਦਿਖਾ ਦਿੰਦੇ ਹਨ। ਕਰੋੜਾਂ ਜਨਮਾਂ ਦਾ ਰਸਤਾ ਪਲ ਵਿੱਚ ਤੈਅ ਹੋ ਜਾਂਦਾ ਹੈ।',
+      pb: 'ਜਦੋਂ ਭੇਤੀ (ਗਿਆਨੀ ਸਤਗੁਰੂ) ਦਾ ਸਾਥ ਮਿਲ ਜਾਂਦਾ ਹੈ, ਤਾਂ ਉਹ ਸੱਚੀ ਵਸਤੂ (ਆਤਮਾ) ਦਿਖਾ ਦਿੰਦੇ ਹਨ। ਕਰੋੜਾਂ ਜਨਮਾਂ ਦਾ ਰਸਤਾ ਪਲ ਵਿੱਚ ਤੈਅ ਹੋ ਜਾਂਦਾ ਹੈ।',
       en: 'When one takes along the Knower of Secrets (the Satguru), the Master reveals the true divine Treasure. The journey of millions of births is accomplished in a single moment.',
     },
     wordMeanings: {
@@ -606,17 +606,17 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
     },
     contemplation: {
       hi: 'क्या मैं आत्म-साक्षात्कार के लिए अनुभवी सतगुरु की युक्ति को समझ पाया हूँ?',
-      pb: 'ਕੀ ਮੈਂ ਆਤਮ-ਗਿਆਨ ਲਈ ਸਤਿਗੁਰੂ ਦੀ ਜੁਗਤੀ ਨੂੰ ਸਮਝਿਆ ਹੈ?',
+      pb: 'ਕੀ ਮੈਂ ਆਤਮ-ਗਿਆਨ ਲਈ ਸਤਗੁਰੂ ਦੀ ਜੁਗਤੀ ਨੂੰ ਸਮਝਿਆ ਹੈ?',
       en: 'Have I truly understood the divine method of self-realization shared by the Master?',
     },
     practicalApplication: {
       hi: 'सतगुरु महाराज के वचनों को अपनाकर आत्म-साक्षात्कार का मार्ग सुगम बनाएं।',
-      pb: 'ਸਤਿਗੁਰੂ ਦੇ ਬਚਨਾਂ ਨੂੰ ਅਪਣਾ ਕੇ ਆਪਣਾ ਜੀਵਨ ਸਫਲ ਕਰੋ।',
+      pb: 'ਸਤਗੁਰੂ ਦੇ ਬਚਨਾਂ ਨੂੰ ਅਪਣਾ ਕੇ ਆਪਣਾ ਜੀਵਨ ਸਫਲ ਕਰੋ।',
       en: 'Follow the practical spiritual guidelines of the Satguru to attain peace.',
     },
     samarpanPrayer: {
       hi: 'हे भेदी सतगुरु! मुझे अपनी शरण में लेकर उस दिव्य अमर लोक का मार्ग दिखाएं।',
-      pb: 'ਹੇ ਭੇਤੀ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਆਪਣੀ ਸ਼ਰਨ ਵਿੱਚ ਲੈ ਕੇ ਸੱਚਾ ਮਾਰਗ ਦਿਖਾਓ।',
+      pb: 'ਹੇ ਭੇਤੀ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਆਪਣੀ ਸ਼ਰਨ ਵਿੱਚ ਲੈ ਕੇ ਸੱਚਾ ਮਾਰਗ ਦਿਖਾਓ।',
       en: 'O Revealer of Secrets! Take me under Your wing and show me the path of eternal light.',
     },
     quiz: [
@@ -680,7 +680,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे निर्लोभी सतगुरु! मेरे मन के सभी लालच और स्वार्थों को मिटाकर मुझे निष्काम भक्ति प्रदान करें।',
-      pb: 'ਹੇ ਲੋਭ ਰਹਿਤ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਮਨ ਦਾ ਲਾਲਚ ਦੂਰ ਕਰਕੇ ਮੈਨੂੰ ਨਿਸ਼ਕਾਮ ਭਗਤੀ ਬਖਸ਼ੋ।',
+      pb: 'ਹੇ ਲੋਭ ਰਹਿਤ ਸਤਗੁਰੂ! ਮੇਰੇ ਮਨ ਦਾ ਲਾਲਚ ਦੂਰ ਕਰਕੇ ਮੈਨੂੰ ਨਿਸ਼ਕਾਮ ਭਗਤੀ ਬਖਸ਼ੋ।',
       en: 'O Greedless Satguru! Clear all selfish motives from my heart and grant me pure devotion.',
     },
     quiz: [
@@ -688,7 +688,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
         id: 'q-b39-515',
         question: {
           hi: 'लोभी गुरु और लालची शिष्य की तुलना सतगुरु कबीर साहेब ने किससे की है?',
-          pb: 'ਲੋਭੀ ਗੁਰੂ ਅਤੇ ਲਾਲਚੀ ਚੇਲੇ ਦੀ ਤੁਲਨਾ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਕਿਸ ਨਾਲ ਕੀਤੀ ਹੈ?',
+          pb: 'ਲੋਭੀ ਗੁਰੂ ਅਤੇ ਲਾਲਚੀ ਚੇਲੇ ਦੀ ਤੁਲਨਾ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਕਿਸ ਨਾਲ ਕੀਤੀ ਹੈ?',
           en: 'With what does Satguru Kabir Saheb compare a greedy master and a desire-filled disciple?',
         },
         options: {
@@ -739,7 +739,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
     },
     practicalApplication: {
       hi: 'सतगुरु के प्रति नित्य कृतज्ञता व्यक्त करें और नाम सिमरन में मन लगाएं।',
-      pb: 'ਸਤਿਗੁਰੂ ਦਾ ਨਿਤ ਸ਼ੁਕਰਾਨਾ ਕਰੋ ਅਤੇ ਨਾਮ ਸਿਮਰਨ ਵਿੱਚ ਚਿੱਤ ਲਗਾਓ।',
+      pb: 'ਸਤਗੁਰੂ ਦਾ ਨਿਤ ਸ਼ੁਕਰਾਨਾ ਕਰੋ ਅਤੇ ਨਾਮ ਸਿਮਰਨ ਵਿੱਚ ਚਿੱਤ ਲਗਾਓ।',
       en: 'Express daily gratitude to the Master and focus on meditation.',
     },
     samarpanPrayer: {
@@ -808,7 +808,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे परम विवेकी सतगुरु! मुझे भ्रम के इस अंधकूप से बचाएं और शाश्वत प्रकाश में रखें।',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਭਰਮ ਦੇ ਖੂਹ ਤੋਂ ਬਚਾਓ।',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਭਰਮ ਦੇ ਖੂਹ ਤੋਂ ਬਚਾਓ।',
       en: 'O Discriminating Satguru! Guard me against the well of delusion and guide me toward absolute truth.',
     },
     quiz: [
@@ -872,7 +872,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे चेतन स्वरूप सतगुरु! मुझे विवेक बुद्धि प्रदान करें ताकि मैं सत्य और असत्य का भेद जान सकूं।',
-      pb: 'ਹੇ ਗਿਆਨਵਾਨ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸੱਚ ਅਤੇ ਝੂਠ ਦਾ ਭੇਦ ਸਮਝਣ ਦੀ ਬੁੱਧੀ ਬਖਸ਼ੋ।',
+      pb: 'ਹੇ ਗਿਆਨਵਾਨ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸੱਚ ਅਤੇ ਝੂਠ ਦਾ ਭੇਦ ਸਮਝਣ ਦੀ ਬੁੱਧੀ ਬਖਸ਼ੋ।',
       en: 'O Conscious Master! Bestow discrimination upon me so I can distinguish truth from untruth.',
     },
     quiz: [
@@ -936,7 +936,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सच्चे सतगुरु! मुझे अपनी पावन शरण दें और उस सार-शब्द के भेद से अवगत कराएं।',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸੱਚੇ ਸ਼ਬਦ ਦਾ ਗਿਆਨ ਬਖਸ਼ੋ।',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸੱਚੇ ਸ਼ਬਦ ਦਾ ਗਿਆਨ ਬਖਸ਼ੋ।',
       en: 'O True Satguru! Keep me in Your shelter and illuminate my soul with the eternal Word.',
     },
     quiz: [
@@ -944,7 +944,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
         id: 'q-b39-519',
         question: {
           hi: 'सतगुरु कबीर साहेब के अनुसार किस गुरु की नित्य वंदना करनी चाहिए?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਕਿਸ ਗੁਰੂ ਦੀ ਨਿਤ ਵੰਦਨਾ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਕਿਸ ਗੁਰੂ ਦੀ ਨਿਤ ਵੰਦਨਾ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ?',
           en: 'According to Satguru Kabir Saheb, which Master should be praised daily?',
         },
         options: {
@@ -1000,7 +1000,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे परम प्रकाशक सतगुरु! मुझे असत्य का त्याग करने और सत्य को सहर्ष स्वीकार करने का साहस दें।',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸੱਚੇ ਮਾਰਗ ਤੇ ਚੱਲਣ ਦਾ ਹੌਸਲਾ ਬਖਸ਼ੋ।',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸੱਚੇ ਮਾਰਗ ਤੇ ਚੱਲਣ ਦਾ ਹੌਸਲਾ ਬਖਸ਼ੋ।',
       en: 'O Enlightening Master! Grant me the courage to abandon untruth and embrace Yours faithfully.',
     },
     quiz: [
@@ -1064,7 +1064,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे परम शांत सतगुरु! मेरे हृदय की सभी भ्रांतियों और संदेहों को अपने पावन ज्ञान से शांत करें।',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਮਨ ਦੀਆਂ ਸ਼ੰਕਾਵਾਂ ਦੂਰ ਕਰੋ।',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਮਨ ਦੀਆਂ ਸ਼ੰਕਾਵਾਂ ਦੂਰ ਕਰੋ।',
       en: 'O Serene Master! Dissolve all doubts and confusions in my heart with Your pure wisdom.',
     },
     quiz: [
@@ -1128,7 +1128,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे परम निश्चल सतगुरु! मेरे इस अशांत मन को अपने चरणों की पावन शीतलता में स्थिर कर दें।',
-      pb: 'ਹੇ ਸੱਚੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਚੰਚਲ ਮਨ ਨੂੰ ਆਪਣੇ ਚਰਨਾਂ ਵਿੱਚ ਸਥਿਰ ਕਰੋ।',
+      pb: 'ਹੇ ਸੱਚੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਚੰਚਲ ਮਨ ਨੂੰ ਆਪਣੇ ਚਰਨਾਂ ਵਿੱਚ ਸਥਿਰ ਕਰੋ।',
       en: 'O Steady and Serene Satguru! Still my restless mind in the sacred coolness of Your feet.',
     },
     quiz: [
@@ -1192,7 +1192,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे अंतर्यामी सतगुरु! मुझे काल के फंदे और अज्ञानता से बचाकर अपने दिव्य प्रकाश में रखें।',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਅਗਿਆਨਤਾ ਤੋਂ ਬਚਾਓ।',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਅਗਿਆਨਤਾ ਤੋਂ ਬਚਾਓ।',
       en: 'O Omniscient Satguru! Save me from the trap of ignorance and keep me in Your divine light.',
     },
     quiz: [
@@ -1256,7 +1256,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे पूर्ण सतगुरु! मुझे अधूरी सीख से बचाएं और अपने यथार्थ ब्रह्म-ज्ञान की पूर्णता प्रदान करें।',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਅਧੂਰੇ ਗਿਆਨ ਤੋਂ ਬਚਾ ਕੇ ਸੱਚੀ ਸੋਝੀ ਬਖਸ਼ੋ।',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਅਧੂਰੇ ਗਿਆਨ ਤੋਂ ਬਚਾ ਕੇ ਸੱਚੀ ਸੋਝੀ ਬਖਸ਼ੋ।',
       en: 'O Perfect Satguru! Shield me from incomplete dogmas and bless me with absolute self-knowledge.',
     },
     quiz: [
@@ -1264,7 +1264,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
         id: 'q-b39-524',
         question: {
           hi: 'पूरा सतगुरु न मिलने पर लोग क्या करने लगते हैं?',
-          pb: 'ਪੂਰਾ ਸਤਿਗੁਰੂ ਨਾ ਮਿਲਣ ਤੇ ਲੋਕ ਕੀ ਕਰਨ ਲੱਗਦੇ ਹਨ?',
+          pb: 'ਪੂਰਾ ਸਤਗੁਰੂ ਨਾ ਮਿਲਣ ਤੇ ਲੋਕ ਕੀ ਕਰਨ ਲੱਗਦੇ ਹਨ?',
           en: 'What do people do when they fail to find a perfect Satguru?',
         },
         options: {
@@ -1294,13 +1294,13 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
     },
     text: {
       hi: 'सतगुरु ऐसा कीजिए, लोभ मोह भ्रम नाहिं । \nदरिया सो न्यारा रहे, दीसे दरिया माहिं ।।',
-      pb: 'ਸਤਿਗੁਰੂ ਐਸਾ ਕੀਜੀਏ, ਲੋਭ ਮੋਹ ਭ੍ਰਮ ਨਾਹਿਂ ।\nਦਰਿਯਾ ਸੋ ਨ੍ਯਾਰਾ ਰਹੇ, ਦੀਸੇ ਦਰਿਯਾ ਮਾਹਿ ॥',
+      pb: 'ਸਤਗੁਰੂ ਐਸਾ ਕੀਜੀਏ, ਲੋਭ ਮੋਹ ਭ੍ਰਮ ਨਾਹਿਂ ।\nਦਰਿਯਾ ਸੋ ਨ੍ਯਾਰਾ ਰਹੇ, ਦੀਸੇ ਦਰਿਯਾ ਮਾਹਿ ॥',
       en: 'Satguru aisa keejiye, lobh moh bhram naahin |\nDariya so nyaara rahe, deese dariya maahin ||',
     },
     transliteration: 'Satguru aisa keejiye, lobh moh bhram naahin. Dariya so nyaara rahe, deese dariya maahin.',
     bhavarth: {
       hi: 'सतगुरु ऐसा होना चाहिए जिसके भीतर लोभ, मोह और भ्रम न हो। वह इस संसार-रूपी सागर में रहते हुए भी उसकी बुराइयों और वासनाओं से अलिप्त रहता है।',
-      pb: 'ਸਤਿਗੁਰੂ ਅਜਿਹਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਜਿਸ ਵਿੱਚ ਲੋਭ, ਮੋਹ ਤੇ ਭਰਮ ਨਾ ਹੋਵੇ। ਉਹ ਸੰਸਾਰ ਵਿੱਚ ਰਹਿੰਦਾ ਹੋਇਆ ਵੀ ਇਸਦੀਆਂ ਬੁਰਾਈਆਂ ਤੋਂ ਅਲੱਗ ਰਹਿੰਦਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਅਜਿਹਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਜਿਸ ਵਿੱਚ ਲੋਭ, ਮੋਹ ਤੇ ਭਰਮ ਨਾ ਹੋਵੇ। ਉਹ ਸੰਸਾਰ ਵਿੱਚ ਰਹਿੰਦਾ ਹੋਇਆ ਵੀ ਇਸਦੀਆਂ ਬੁਰਾਈਆਂ ਤੋਂ ਅਲੱਗ ਰਹਿੰਦਾ ਹੈ।',
       en: 'Make such a Satguru who is completely free from greed, attachment, and doubt. Though appearing in this world, he remains entirely untouched by its impurities.',
     },
     wordMeanings: {
@@ -1320,7 +1320,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे मायातीत सतगुरु! मुझे इस संसार में रहते हुए भी इसके विकारों से निर्लेप रहने की शक्ति दें।',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸੰਸਾਰ ਦੇ ਵਿਕਾਰਾਂ ਤੋਂ ਨਿਰਲੇਪ ਰਹਿਣ ਦੀ ਸ਼ਕਤੀ ਬਖਸ਼ੋ।',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸੰਸਾਰ ਦੇ ਵਿਕਾਰਾਂ ਤੋਂ ਨਿਰਲੇਪ ਰਹਿਣ ਦੀ ਸ਼ਕਤੀ ਬਖਸ਼ੋ।',
       en: 'O Detached Satguru! Grant me the power to remain untouched by worldly impurities.',
     },
     quiz: [
@@ -1364,7 +1364,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
     transliteration: 'Bandhe ko bandha mila, shootai kaun upaay. Kar seva nirbandh ki, pal mein let chhudaay.',
     bhavarth: {
       hi: 'जो स्वयं पहले से ही माया-मोह के बंधनों में बंधा हुआ है, उससे दूसरा बंधा हुआ जीव कैसे छूट सकता है? अतः उस निरबंध (मुक्त) सतगुरु की सेवा करो, जो पल-भर में ही अपनी युक्ति से छुड़ा दें।',
-      pb: 'ਜੋ ਖੁਦ ਮਾਇਆ ਦੇ ਬੰਧਨਾਂ ਵਿੱਚ ਬੱਝਾ ਹੋਇਆ ਹੈ, ਉਹ ਦੂਜੇ ਬੱਝੇ ਹੋਏ ਨੂੰ ਕਿਵੇਂ ਮੁਕਤ ਕਰ ਸਕਦਾ ਹੈ? ਉਸ ਮੁਕਤ (ਨਿਰਬੰਧ) ਸਤਿਗੁਰੂ ਦੀ ਸੇਵਾ ਕਰੋ ਜੋ ਪਲ ਵਿੱਚ ਛੁਡਾ ਦੇਣ।',
+      pb: 'ਜੋ ਖੁਦ ਮਾਇਆ ਦੇ ਬੰਧਨਾਂ ਵਿੱਚ ਬੱਝਾ ਹੋਇਆ ਹੈ, ਉਹ ਦੂਜੇ ਬੱਝੇ ਹੋਏ ਨੂੰ ਕਿਵੇਂ ਮੁਕਤ ਕਰ ਸਕਦਾ ਹੈ? ਉਸ ਮੁਕਤ (ਨਿਰਬੰਧ) ਸਤਗੁਰੂ ਦੀ ਸੇਵਾ ਕਰੋ ਜੋ ਪਲ ਵਿੱਚ ਛੁਡਾ ਦੇਣ।',
       en: 'If a bound soul meets another bound soul, by what means can they be freed? Serve the Untethered One (the liberated Master), who can liberate you instantly through his wisdom.',
     },
     wordMeanings: {
@@ -1384,7 +1384,7 @@ export const SAKHIS_BATCH_39: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे निरबंध परम मुक्त सतगुरु! मुझे मेरे सांसारिक और जन्म-मरण के बंधनों से पल-भर में मुक्त कर दें।',
-      pb: 'ਹੇ ਬੰਧਨ ਮੁਕਤ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਵੀ ਮਾਇਆ ਦੇ ਬੰਧਨਾਂ ਤੋਂ ਮੁਕਤ ਕਰੋ।',
+      pb: 'ਹੇ ਬੰਧਨ ਮੁਕਤ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਵੀ ਮਾਇਆ ਦੇ ਬੰਧਨਾਂ ਤੋਂ ਮੁਕਤ ਕਰੋ।',
       en: 'O Liberated Master! Free me from the chains of worldliness and rebirth instantly.',
     },
     quiz: [

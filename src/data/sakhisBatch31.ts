@@ -20,7 +20,7 @@ export const SAKHIS_BATCH_31: Sakhi[] = [
     transliteration: 'Sau barsa bhakti kare, ek din pooje aan. Sau apraadhi aatama, pade chauraasi khaan.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब पतिव्रता जैसी एकनिष्ठ और अनन्य भक्ति की अनिवार्यता पर कठोर सत्य बताते हैं: यदि कोई मनुष्य सौ वर्षों (सौं बरसां) तक निष्ठापूर्वक एकमात्र पूर्ण परमात्मा और सतगुरु की भक्ति करे, किंतु यदि केवल एक दिन भी वह भ्रमित होकर किसी अन्य नश्वर देवी-देवता, पाखंडी या आन-मत की पूजा (आन-पूजा) करने लग जाए—तो वह आत्मा संपूर्ण भक्ति का फल गँवाकर परमात्मा के दरबार में सौ गुना अपराधी बन जाती है और पुनः जन्म-मरण के चौरासी लाख योनियों (चौरासी खान) के घोर कष्ट में गिर पड़ती है। भक्ति सदा एकनिष्ठ होनी चाहिए।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ: ਜੇ ਕੋਈ ਸੌ ਸਾਲ ਇੱਕ ਪ੍ਰਭੂ ਦੀ ਭਗਤੀ ਕਰੇ ਪਰ ਇੱਕ ਦਿਨ ਵੀ ਕਿਸੇ ਹੋਰ ਦੇਵੀ-ਦੇਵਤੇ ਜਾਂ ਮਾਇਆ ਅੱਗੇ ਮੱਥਾ ਟੇਕ ਦੇਵੇ, ਤਾਂ ਉਹ ਆਤਮਾ ਅਪਰਾਧੀ ਬਣ ਕੇ ਆਪਣੀ ਸਾਰੀ ਕਮਾਈ ਗੁਆ ਬਹਿੰਦੀ ਹੈ ਅਤੇ ਫਿਰ ਚੌਰਾਸੀ ਲੱਖ ਜੂਨਾਂ ਦੇ ਚੱਕਰ ਵਿੱਚ ਪੈ ਜਾਂਦੀ ਹੈ। ਭਗਤੀ ਸਦਾ ਇੱਕ ਪ੍ਰਭੂ ਦੀ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ: ਜੇ ਕੋਈ ਸੌ ਸਾਲ ਇੱਕ ਪ੍ਰਭੂ ਦੀ ਭਗਤੀ ਕਰੇ ਪਰ ਇੱਕ ਦਿਨ ਵੀ ਕਿਸੇ ਹੋਰ ਦੇਵੀ-ਦੇਵਤੇ ਜਾਂ ਮਾਇਆ ਅੱਗੇ ਮੱਥਾ ਟੇਕ ਦੇਵੇ, ਤਾਂ ਉਹ ਆਤਮਾ ਅਪਰਾਧੀ ਬਣ ਕੇ ਆਪਣੀ ਸਾਰੀ ਕਮਾਈ ਗੁਆ ਬਹਿੰਦੀ ਹੈ ਅਤੇ ਫਿਰ ਚੌਰਾਸੀ ਲੱਖ ਜੂਨਾਂ ਦੇ ਚੱਕਰ ਵਿੱਚ ਪੈ ਜਾਂਦੀ ਹੈ। ਭਗਤੀ ਸਦਾ ਇੱਕ ਪ੍ਰਭੂ ਦੀ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।',
       en: 'Satguru Kabir Saheb delivers a sobering warning on the absolute requirement of single-minded, undivided spiritual devotion (Ananya Bhakti): Even if a seeker practices rigorous devotion to the One True Lord and Satguru for a hundred years (Saun Barsaan), yet falters on a single day to worship alien demi-gods, superstitions, or temporal forces (Poojai Aan)—that wavering soul forfeits the merit of a century of practice, stands guilty of spiritual betrayal in the Divine Court, and plunges back into the grueling cycle of eighty-four lakh species of rebirth (Chauraasee Khaan)! Devotion must be uncompromisingly loyal.',
     },
     wordMeanings: {
@@ -50,12 +50,12 @@ export const SAKHIS_BATCH_31: Sakhi[] = [
     },
     practicalApplication: {
       hi: 'अनेक मत-मतांतरों और अंधविश्वासों से बचें; केवल एक सतगुरु और सत्यनाम पर अटल और अटूट विश्वास रखें।',
-      pb: 'ਇੱਕ ਸਤਿਗੁਰੂ ਦੇ ਲੜ ਲੱਗ ਕੇ ਅਡੋਲ ਰਹੋ।',
+      pb: 'ਇੱਕ ਸਤਗੁਰੂ ਦੇ ਲੜ ਲੱਗ ਕੇ ਅਡੋਲ ਰਹੋ।',
       en: 'Cast aside all superstitions and fragmented loyalties today; anchor your entire faith in the One True Divine.',
     },
     samarpanPrayer: {
       hi: 'हे एकमात्र आधार सतगुरु! मेरे मन को ऐसी अनन्य और पतिव्रता जैसी एकनिष्ठ भक्ति दीजिए कि मेरा ध्यान आपके अतिरिक्त कभी अन्यत्र न भटके। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ ਜੀ! ਮੈਨੂੰ ਇੱਕ ਆਪ ਜੀ ਦੇ ਚਰਨਾਂ ਨਾਲ ਜੁੜੇ ਰਹਿਣ ਦੀ ਅਟੁੱਟ ਭਗਤੀ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ ਜੀ! ਮੈਨੂੰ ਇੱਕ ਆਪ ਜੀ ਦੇ ਚਰਨਾਂ ਨਾਲ ਜੁੜੇ ਰਹਿਣ ਦੀ ਅਟੁੱਟ ਭਗਤੀ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Sole Refuge, Satguru! Bestow upon my soul the unshakeable fidelity of single-pointed devotion, that I may never wander from Your feet. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -105,7 +105,7 @@ export const SAKHIS_BATCH_31: Sakhi[] = [
     transliteration: 'Seetalta tab jaaniye, samita rahe samaai. Pakh chhaade nirpakh rahe, sabad na dekhya jaai.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब सच्ची आंतरिक शांति और शीतलता की यथार्थ कसौटी बताते हैं: साधक के हृदय में वास्तविक आत्म-शांति (शीतलता) तभी प्रमाणित समझनी चाहिए, जब उसके जीवन में समता (सुख-दुःख, लाभ-हानि, मान-अपमान में समभाव) पूर्णतः समा जाए। वह पक्षपात, वाद-विवाद और संप्रदायवाद (पष) को सर्वथा त्यागकर पूर्ण निष्पक्ष (निरपख) हो जाए, और शब्दों के बाहरी आडंबर व दिखावे में न उलझकर केवल अंतःकरण के सत्य-शब्द में लीन रहे।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ: ਅਸਲ ਸ਼ਾਂਤੀ (ਸ਼ੀਤਲਤਾ) ਉਦੋਂ ਸਮਝੋ ਜਦੋਂ ਮਨ ਵਿੱਚ ਸਮਦ੍ਰਿਸ਼ਟੀ (ਸਮਤਾ) ਵੱਸ ਜਾਵੇ। ਮਨੁੱਖ ਧੜੇਬੰਦੀ ਤੇ ਪੱਖਪਾਤ ਛੱਡ ਕੇ ਨਿਰਪੱਖ ਹੋ ਜਾਵੇ ਅਤੇ ਬਾਹਰੀ ਬਹਿਸ-ਮੁਬਾਹਸੇ ਤੋਂ ਪਰੇ ਹੋ ਕੇ ਸੱਚੇ ਸ਼ਬਦ ਵਿੱਚ ਲੀਨ ਹੋਵੇ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ: ਅਸਲ ਸ਼ਾਂਤੀ (ਸ਼ੀਤਲਤਾ) ਉਦੋਂ ਸਮਝੋ ਜਦੋਂ ਮਨ ਵਿੱਚ ਸਮਦ੍ਰਿਸ਼ਟੀ (ਸਮਤਾ) ਵੱਸ ਜਾਵੇ। ਮਨੁੱਖ ਧੜੇਬੰਦੀ ਤੇ ਪੱਖਪਾਤ ਛੱਡ ਕੇ ਨਿਰਪੱਖ ਹੋ ਜਾਵੇ ਅਤੇ ਬਾਹਰੀ ਬਹਿਸ-ਮੁਬਾਹਸੇ ਤੋਂ ਪਰੇ ਹੋ ਕੇ ਸੱਚੇ ਸ਼ਬਦ ਵਿੱਚ ਲੀਨ ਹੋਵੇ।',
       en: 'Satguru Kabir Saheb defines the authentic hallmark of spiritual peace and equanimity: True inner coolness and tranquility (Seetalata) should only be acknowledged when unbroken equanimity (Samita) permeates the seeker’s soul—remaining undisturbed in joy and sorrow, praise and blame. He who casts aside all sectarian partisanship and bias (Pakh Chhaandai), standing thoroughly impartial and centered in the unmanifest Truth beyond verbal disputes, alone possesses true peace.',
     },
     wordMeanings: {
@@ -140,7 +140,7 @@ export const SAKHIS_BATCH_31: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे समता-स्वरूप शांत सतगुरु! मेरे मन से समस्त राग-द्वेष व पक्षपात मिटाकर मुझे सच्ची समता और आंतरिक शीतलता का वरदान दीजिए। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ ਜੀ! ਮੇਰੇ ਅੰਦਰ ਸਮਤਾ ਤੇ ਨਿਰਪੱਖ ਸ਼ਾਂਤੀ ਦੀ ਦਾਤ ਬਖਸ਼ੋ ਜੀ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ ਜੀ! ਮੇਰੇ ਅੰਦਰ ਸਮਤਾ ਤੇ ਨਿਰਪੱਖ ਸ਼ਾਂਤੀ ਦੀ ਦਾਤ ਬਖਸ਼ੋ ਜੀ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Embodiment of Equanimity, Satguru! Eradicate all prejudice and reactivity from my soul, anchoring me in pristine tranquility. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -190,7 +190,7 @@ export const SAKHIS_BATCH_31: Sakhi[] = [
     transliteration: 'Sevak seva me rahe, sevak kahiye soy. Kahai Kabir seva bina, sevak kabhi na hoy.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब सच्चे सेवक और शिष्य का अनिवार्य धर्म निरूपित करते हैं: जो अपने मन, वचन और कर्म से निरंतर सतगुरु, संतों और समाज की निस्वार्थ सेवा (सेवा में रहै) में लीन रहता है, वास्तव में उसी को सच्चा सेवक कहना चाहिए। कबीर स्पष्ट घोषणा करते हैं कि सेवा, विनम्रता और समर्पण के बिना केवल मुख से नाम जपने या स्वयं को शिष्य कहने से कोई कभी सच्चा सेवक नहीं बन सकता। सेवा ही भक्ति का प्राण है।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ: ਜੋ ਮਨ, ਬਚਨ ਤੇ ਕਰਮ ਨਾਲ ਨਿਰੰਤਰ ਨਿਸ਼ਕਾਮ ਸੇਵਾ ਵਿੱਚ ਲੱਗਾ ਰਹਿੰਦਾ ਹੈ, ਅਸਲ ਵਿੱਚ ਉਹੀ ਸੱਚਾ ਸੇਵਕ ਅਖਵਾਉਣ ਦਾ ਹੱਕਦਾਰ ਹੈ। ਬਿਨਾਂ ਸੇਵਾ ਤੇ ਨਿਮਰਤਾ ਦੇ ਕੋਈ ਕਦੇ ਸੱਚਾ ਸੇਵਕ ਨਹੀਂ ਬਣ ਸਕਦਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ: ਜੋ ਮਨ, ਬਚਨ ਤੇ ਕਰਮ ਨਾਲ ਨਿਰੰਤਰ ਨਿਸ਼ਕਾਮ ਸੇਵਾ ਵਿੱਚ ਲੱਗਾ ਰਹਿੰਦਾ ਹੈ, ਅਸਲ ਵਿੱਚ ਉਹੀ ਸੱਚਾ ਸੇਵਕ ਅਖਵਾਉਣ ਦਾ ਹੱਕਦਾਰ ਹੈ। ਬਿਨਾਂ ਸੇਵਾ ਤੇ ਨਿਮਰਤਾ ਦੇ ਕੋਈ ਕਦੇ ਸੱਚਾ ਸੇਵਕ ਨਹੀਂ ਬਣ ਸਕਦਾ।',
       en: 'Satguru Kabir Saheb defines the sacred essence of discipleship and selfless service: He alone truly deserves the holy title of a Servant/Disciple (Sevak) who abides unceasingly in humble, dedicated, and selfless service (Seva Mein Rahai). Kabir emphatically declares: Devoid of selfless service, humility, and active dedication, no one can ever be a genuine servant of the Master, regardless of intellectual claims or verbal titles.',
     },
     wordMeanings: {
@@ -222,7 +222,7 @@ export const SAKHIS_BATCH_31: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सेवा-प्रिय सतगुरु! मेरे अहंकार को मिटाकर मुझे अपने चरणों का ऐसा सच्चा सेवक बनाइए जो निरंतर आपकी सेवा में मग्न रहे। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ ਜੀ! ਮੈਨੂੰ ਆਪਣੇ ਚਰਨਾਂ ਦਾ ਸੱਚਾ ਨਿਸ਼ਕਾਮ ਸੇਵਕ ਬਣਾ ਲਵੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ ਜੀ! ਮੈਨੂੰ ਆਪਣੇ ਚਰਨਾਂ ਦਾ ਸੱਚਾ ਨਿਸ਼ਕਾਮ ਸੇਵਕ ਬਣਾ ਲਵੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Beloved Satguru! Subdue my ego and mold me into a true servant whose life is dedicated to selfless service. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -272,7 +272,7 @@ export const SAKHIS_BATCH_31: Sakhi[] = [
     transliteration: 'Shabd barabar dhan nahi, jo koi jaane bol. Heera to daamo mile, shabd mol na tol.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब वाणी के विवेक और सतगुरु के अनमोल शब्द की अतुलनीय महिमा प्रकट करते हैं: संसार में सत्य-शब्द और विवेकपूर्ण वाणी के समान कोई भी बड़ा धन और संपदा नहीं है, यदि कोई मनुष्य शब्दों की शक्ति और बोलने की सही कला (जाने बोल) को समझता हो। बहुमूल्य हीरा भी संसार में धन-दौलत और कीमत (दामो) देकर खरीदा जा सकता है, किंतु सतगुरु का ज्ञान-शब्द और प्रेमपूर्ण सत्य-वाणी इतनी अमूल्य है कि उसका न कोई सांसारिक मूल्य (मोल) आँका जा सकता है और न ही उसे किसी तराजू पर तौला (तोल) जा सकता है।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ: ਜੇਕਰ ਕੋਈ ਬੋਲਣ ਦਾ ਵਿਵੇਕ ਜਾਣਦਾ ਹੋਵੇ ਤਾਂ ਸੱਚੇ ਸ਼ਬਦ ਵਰਗੀ ਕੋਈ ਦੌਲਤ ਨਹੀਂ। ਹੀਰਾ ਤਾਂ ਪੈਸਿਆਂ ਨਾਲ ਖਰੀਦਿਆ ਜਾ ਸਕਦਾ ਹੈ, ਪਰ ਗੁਰੂ ਦਾ ਸ਼ਬਦ ਅਤੇ ਸੱਚੀ ਬਾਣੀ ਐਸੀ ਅਮੋਲਕ ਹੈ ਜਿਸਦਾ ਕੋਈ ਮੁੱਲ ਜਾਂ ਤੋਲ ਨਹੀਂ ਹੋ ਸਕਦਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ: ਜੇਕਰ ਕੋਈ ਬੋਲਣ ਦਾ ਵਿਵੇਕ ਜਾਣਦਾ ਹੋਵੇ ਤਾਂ ਸੱਚੇ ਸ਼ਬਦ ਵਰਗੀ ਕੋਈ ਦੌਲਤ ਨਹੀਂ। ਹੀਰਾ ਤਾਂ ਪੈਸਿਆਂ ਨਾਲ ਖਰੀਦਿਆ ਜਾ ਸਕਦਾ ਹੈ, ਪਰ ਗੁਰੂ ਦਾ ਸ਼ਬਦ ਅਤੇ ਸੱਚੀ ਬਾਣੀ ਐਸੀ ਅਮੋਲਕ ਹੈ ਜਿਸਦਾ ਕੋਈ ਮੁੱਲ ਜਾਂ ਤੋਲ ਨਹੀਂ ਹੋ ਸਕਦਾ।',
       en: 'Satguru Kabir Saheb reveals the peerless, priceless value of the Divine Word and disciplined speech: There is no wealth in all creation comparable to the treasure of the Holy Word (Shabd Baraabar Dhan Naheen), provided one understands how to wield speech with conscious wisdom and reverence (Jo Koee Jaane Bol). Even the most precious diamond (Heera) can be purchased with money at a market price; but the Master’s sacred Word and truthful, loving speech are utterly beyond price and measure (Mol Na Tol)—infinite, priceless, and beyond all commerce!',
     },
     wordMeanings: {
@@ -307,7 +307,7 @@ export const SAKHIS_BATCH_31: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे शब्द-दाता सतगुरु! मुझे अपनी वाणी को सत्य और प्रेम से अलंकृत करने का विवेक और अपने अमोल शब्द-धन को हृदय में धारण करने की कृपा दीजिए। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ ਜੀ! ਮੈਨੂੰ ਆਪਣੇ ਅਮੋਲਕ ਸ਼ਬਦ-ਧਨ ਨਾਲ ਜੋੜ ਕੇ ਮਿੱਠੀ ਬਾਣੀ ਬੋਲਣ ਦੀ ਦਾਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ ਜੀ! ਮੈਨੂੰ ਆਪਣੇ ਅਮੋਲਕ ਸ਼ਬਦ-ਧਨ ਨਾਲ ਜੋੜ ਕੇ ਮਿੱਠੀ ਬਾਣੀ ਬੋਲਣ ਦੀ ਦਾਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Master of the Holy Word, Satguru! Bless my tongue with sweetness and truth, and fill my heart with the priceless wealth of Your divine Word. Saheb Bandagi Saheb!',
     },
     contextNote: {
@@ -325,7 +325,7 @@ export const SAKHIS_BATCH_31: Sakhi[] = [
         },
         options: {
           hi: ['सतगुरु का सत्य-शब्द और विवेकपूर्ण वाणी (शब्द मोल न तोल)', 'सोने का आभूषण', 'चांदी का सिक्का', 'महल का सिंहासन'],
-          pb: ['ਸਤਿਗੁਰੂ ਦਾ ਸ਼ਬਦ ਅਤੇ ਸੱਚੀ ਬਾਣੀ', 'ਸੋਨਾ', 'ਚਾਂਦੀ', 'ਮਹਿਲ'],
+          pb: ['ਸਤਗੁਰੂ ਦਾ ਸ਼ਬਦ ਅਤੇ ਸੱਚੀ ਬਾਣੀ', 'ਸੋਨਾ', 'ਚਾਂਦੀ', 'ਮਹਿਲ'],
           en: ['The Master’s Divine Word and wise speech (Shabd mol na tol)', 'Gold ornaments', 'Silver coins', 'Palace thrones'],
         },
         correctIndex: 0,

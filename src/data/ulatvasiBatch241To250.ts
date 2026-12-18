@@ -127,7 +127,7 @@ export const ULATVASI_BATCH_241_TO_250: UlatvasiQuestion[] = [
       en: 'Dry tree = Ascetic Guru/saint; Nectar shower = Words of spiritual wisdom; Earth = Rigid, worldly hearts.'
     },
     symbols: [
-      { symbol: 'सूखा तरुवर (Dry Tree)', meaning: { hi: 'बाहर से शुष्क व उदासीन दिखने वाले, संसार से विरक्त सतगुरु या संत महापुरुष', pb: 'ਸੰਸਾਰ ਤੋਂ ਵਿਰਕਤ ਸਤਿਗੁਰੂ', en: 'The worldly detached Saint or Guru, appearing dry and empty of material desires' } },
+      { symbol: 'सूखा तरुवर (Dry Tree)', meaning: { hi: 'बाहर से शुष्क व उदासीन दिखने वाले, संसार से विरक्त सतगुरु या संत महापुरुष', pb: 'ਸੰਸਾਰ ਤੋਂ ਵਿਰਕਤ ਸਤਗੁਰੂ', en: 'The worldly detached Saint or Guru, appearing dry and empty of material desires' } },
       { symbol: 'धरती भींजै नहिं (Dry Ground)', meaning: { hi: 'ज्ञान वर्षा होने पर भी अज्ञानी जीवों के कठोर व मायाग्रस्त हृदय का अप्रभावित रहना', pb: 'ਜੀਵਾਂ ਦੇ ਹਿਰਦੇ ਵਿਚ ਗਿਆਨ ਨਾ ਵੱਸਣਾ', en: 'The rigid hearts of ignorant souls remaining unsoftened despite receiving divine instruction' } }
     ],
     question: {
@@ -457,7 +457,7 @@ export const ULATVASI_BATCH_241_TO_250: UlatvasiQuestion[] = [
       headline: { hi: 'अतीन्द्रिय आत्मानंद एवं अनहद श्रवण', pb: 'ਇੰਦਰੀਆਂ ਤੋਂ ਪਰੇ ਆਤਮ-ਰਸ', en: 'Transcendental Ecstasy Beyond Sensory Organs' },
       deepMeaning: {
         hi: 'सतगुरु कबीर साहेब यहाँ इंद्रियों से परे आत्मा के मूल स्वरूप का वर्णन कर रहे हैं। ईश्वर की साधना में जब साधक का मन अंतर्मुखी होता है, तो उसे आत्मानंद का रस चखने के लिए भौतिक जीभ की और भगवान की भीतरी आवाज़ सुनने के लिए बाहरी कानों की जरूरत नहीं पड़ती। आत्मा स्वयं ही उस परम आनंद का अनुभव कर लेती है।',
-        pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸੱਚੀ ਸਾਧਨਾ ਇੰਦਰੀਆਂ ਦੇ ਸੁਆਦਾਂ ਤੋਂ ਉੱਪਰ ਉੱਠਣ ਵਿੱਚ ਹੈ। ਜਦੋਂ ਸੁਰਤ ਅੰਤਰਮੁਖੀ ਹੁੰਦੀ ਹੈ, ਤਾਂ ਆਤਮਾ ਬਿਨਾਂ ਜੀਭ ਦੇ ਪਰਮ ਰਸ (ਨਾਮ-ਅੰਮ੍ਰਿਤ) ਚੱਖਦੀ ਹੈ ਅਤੇ ਬਿਨਾਂ ਕੰਨਾਂ ਦੇ ਉਹ ਅਨਹਦ ਨਾਦ ਦਾ ਇਲਾਹੀ ਸੰਗੀਤ ਸੁਣਦੀ ਹੈ।',
+        pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸੱਚੀ ਸਾਧਨਾ ਇੰਦਰੀਆਂ ਦੇ ਸੁਆਦਾਂ ਤੋਂ ਉੱਪਰ ਉੱਠਣ ਵਿੱਚ ਹੈ। ਜਦੋਂ ਸੁਰਤ ਅੰਤਰਮੁਖੀ ਹੁੰਦੀ ਹੈ, ਤਾਂ ਆਤਮਾ ਬਿਨਾਂ ਜੀਭ ਦੇ ਪਰਮ ਰਸ (ਨਾਮ-ਅੰਮ੍ਰਿਤ) ਚੱਖਦੀ ਹੈ ਅਤੇ ਬਿਨਾਂ ਕੰਨਾਂ ਦੇ ਉਹ ਅਨਹਦ ਨਾਦ ਦਾ ਇਲਾਹੀ ਸੰਗੀਤ ਸੁਣਦੀ ਹੈ।',
         en: 'Kabir outlines the boundless nature of the Spirit transcending physical organs. In deep contemplation, as focus withdraws inward, the soul requires no physical tongue to taste the nectar of supreme bliss, nor physical ears to hear the voice of the Divine. The Spirit directly experiences its own uncaused joy and listens to the eternal vibration of the cosmos.'
       },
       kabirPhilosophy: {

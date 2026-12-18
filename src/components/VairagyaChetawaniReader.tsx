@@ -24,8 +24,8 @@ const VAIRAGYA_DATA: VairagyaItem[] = [
       en: 'Human birth is rare, won’t get again. Like leaf from tree, branch never gets it back.',
     },
     bhavarth: {
-      hi: 'यह मानव शरीर अत्यंत दुर्लभ है। इसे व्यर्थ न गंवाएं, सतनाम सुमिरन कर अपना कल्याण करें।',
-      en: 'This human life is immensely precious. Do not waste it in illusion; realize Satnaam.',
+      hi: 'यह मानव शरीर अत्यंत दुर्लभ है। इसे व्यर्थ न गंवाएं, सत्यनाम सुमिरन कर अपना कल्याण करें।',
+      en: 'This human life is immensely precious. Do not waste it in illusion; realize Satyanaam.',
       pb: 'ਇਹ ਮਾਨੁਸ਼ ਜਨਮ ਅਤਿ ਦੁਰਲੱਭ ਹੈ। ਇਸ ਨੂੰ ਵਿਅਰਥ ਨਾ ਗਵਾਓ।'
     }
   },

@@ -18,12 +18,7 @@ import {
 import { Language, SACRED_BRANDING } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
 import { sacredHaptics } from '../services/haptics';
-import {
-  PRABHAT_AARTI_1_SECTION,
-  PRABHAT_AARTI_2_SECTION,
-  PRABHAT_AARTI_3_SECTION,
-  PRABHAT_AARTI_4_SECTION
-} from '../data/nitnem/prabhatAartis';
+import { getNitnemSectionById } from '../data/nitnemData';
 
 interface AartiSanctuaryProps {
   language: Language;
@@ -170,7 +165,7 @@ Jai Jai Satya Kabir, Guru Jai Jai Satya Kabir.`
 ਗਿਆਨ ਆਧਾਰ ਬਿਬੇਕ ਕੀ ਬਾਤੀ, ਸੁਰਤਿ ਜੋਤਿ ਜਹਾਂ ਜਾਗ।
 ਸਾਹੇਬ ਆਰਤੀ ਹੋ...
 
-ਆਰਤੀ ਕਰੂੰ ਸਤਿਗੁਰੂ ਸਾਹੇਬ ਕੀ ਗੁਰੂ ਸਾਹੇਬ ਕੀ, ਜਹਾਂ ਸਬ ਸੰਤ ਸਮਾਜ।
+ਆਰਤੀ ਕਰੂੰ ਸਤਗੁਰੂ ਸਾਹੇਬ ਕੀ ਗੁਰੂ ਸਾਹੇਬ ਕੀ, ਜਹਾਂ ਸਬ ਸੰਤ ਸਮਾਜ।
 ਸਾਹੇਬ ਆਰਤੀ ਹੋ...
 
 ਦਰਸ ਪਰਸ ਮਨ ਬਹੁਤ ਆਨੰਦ ਭਯੋ ਗੁਰੂ ਚਰਣ ਸ਼ਰਣ ਭਯੋ, ਛੁੱਟੀ ਗਯੋ ਯਮ ਕੋ ਜਾਲ।
@@ -398,13 +393,13 @@ Jeevan Janam Sufal Kar Leejai.`
 टुक नींद से अंखियां खोल जरा, अपने प्रभु के गुण गाए ले।
 सतगुरु के चरणन शीश नवा, जनम पदारथ पाए ले॥`,
     pb: `ਪ੍ਰਭਾਤ ਮੰਗਲ ਗਾਨ
-ਸਤਿਗੁਰੂ ਕਬੀਰਾਯ ਨਮਃ
+ਸਤਗੁਰੂ ਕਬੀਰਾਯ ਨਮਃ
 
 ਉਠ ਜਾਗ ਮੁਸਾਫ਼ਿਰ ਭੋਰ ਭਈ, ਅਬ ਰੈਨ ਕਹਾਂ ਜੋ ਸੋਵਤ ਹੈ।
 ਜੋ ਸੋਵਤ ਹੈ ਸੋ ਖੋਵਤ ਹੈ, ਜੋ ਜਾਗਤ ਹੈ ਸੋ ਪਾਵਤ ਹੈ॥
 
 ਟੁਕ ਨੀਂਦ ਸੇ ਅੱਖੀਆਂ ਖੋਲ੍ਹ ਜ਼ਰਾ, ਅਪਣੇ ਪ੍ਰਭੂ ਕੇ ਗੁਣ ਗਾਏ ਲੇ।
-ਸਤਿਗੁਰੂ ਕੇ ਚਰਨਨ ਸੀਸ ਨਿਵਾ, ਜਨਮ ਪਦਾਰਥ ਪਾਏ ਲੇ॥`,
+ਸਤਗੁਰੂ ਕੇ ਚਰਨਨ ਸੀਸ ਨਿਵਾ, ਜਨਮ ਪਦਾਰਥ ਪਾਏ ਲੇ॥`,
     en: `Morning Mangal Gaan
 Satguru Kabiraya Namah
 
@@ -424,9 +419,9 @@ Bow at the lotus feet of Satguru Kabir and fulfill the highest purpose of this h
 तन मन धन सब अर्पण कीन्हो, चरण शरण चित लायो।
 साहेब कबीर दया के सागर, जीवन सफल करायो॥`,
     pb: `ਭੋਗ ਆਰਤੀ ਤੇ ਬੰਦਗੀ ਪਾਠ
-ਸਤਿਗੁਰੂ ਕਬੀਰਾਯ ਨਮਃ
+ਸਤਗੁਰੂ ਕਬੀਰਾਯ ਨਮਃ
 
-ਆਰਤੀ ਸਤਿਗੁਰੂ ਕੀਜੈ, ਭੋਗ ਲਗਾਈਏ ਪਾਵਨ।
+ਆਰਤੀ ਸਤਗੁਰੂ ਕੀਜੈ, ਭੋਗ ਲਗਾਈਏ ਪਾਵਨ।
 ਸ਼ੀਤਲ ਨਿਰਮਲ ਭੋਗ ਬਨਾਯੋ, ਪ੍ਰੇਮ ਸੁਧਾ ਰਸ ਸਾਵਨ॥
 
 ਤਨ ਮਨ ਧਨ ਸਬ ਅਰਪਣ ਕੀਨ੍ਹੋ, ਚਰਣ ਸ਼ਰਣ ਚਿਤ ਲਾਯੋ।
@@ -443,10 +438,10 @@ He bestows divine compassion and crowns this earthly life with fulfillment.`
 };
 
 export const AARTI_BHAVARTH_MAP: Record<AartiSection, Array<{ lines: { hi: string[]; pb?: string[]; en?: string[] }; bhavarth: { hi: string; pb?: string; en?: string } }>> = {
-  aarti1: PRABHAT_AARTI_1_SECTION.verses.map(v => ({ lines: v.lines, bhavarth: v.bhavarth || { hi: '' } })),
-  aarti2: PRABHAT_AARTI_2_SECTION.verses.map(v => ({ lines: v.lines, bhavarth: v.bhavarth || { hi: '' } })),
-  aarti3: PRABHAT_AARTI_3_SECTION.verses.map(v => ({ lines: v.lines, bhavarth: v.bhavarth || { hi: '' } })),
-  aarti4: PRABHAT_AARTI_4_SECTION.verses.map(v => ({ lines: v.lines, bhavarth: v.bhavarth || { hi: '' } })),
+  aarti1: (getNitnemSectionById('prabhat-8-1')?.verses || []).map(v => ({ lines: v.lines, bhavarth: v.bhavarth || { hi: '' } })),
+  aarti2: (getNitnemSectionById('prabhat-8-2')?.verses || []).map(v => ({ lines: v.lines, bhavarth: v.bhavarth || { hi: '' } })),
+  aarti3: (getNitnemSectionById('prabhat-8-3')?.verses || []).map(v => ({ lines: v.lines, bhavarth: v.bhavarth || { hi: '' } })),
+  aarti4: (getNitnemSectionById('prabhat-8-4')?.verses || []).map(v => ({ lines: v.lines, bhavarth: v.bhavarth || { hi: '' } })),
   prabhat: [
     {
       lines: {
@@ -477,7 +472,7 @@ export const AARTI_BHAVARTH_MAP: Record<AartiSection, Array<{ lines: { hi: strin
         ],
         pb: [
           "ਟੁਕ ਨੀਂਦ ਸੇ ਅੱਖੀਆਂ ਖੋਲ੍ਹ ਜ਼ਰਾ, ਅਪਣੇ ਪ੍ਰਭੂ ਕੇ ਗੁਣ ਗਾਏ ਲੇ।",
-          "ਸਤਿਗੁਰੂ ਕੇ ਚਰਨਨ ਸੀਸ ਨਿਵਾ, ਜਨਮ ਪਦਾਰਥ ਪਾਏ ਲੇ॥"
+          "ਸਤਗੁਰੂ ਕੇ ਚਰਨਨ ਸੀਸ ਨਿਵਾ, ਜਨਮ ਪਦਾਰਥ ਪਾਏ ਲੇ॥"
         ],
         en: [
           "Open your eyes from the sleep of delusion, sing the glory of the Supreme Lord.",
@@ -486,7 +481,7 @@ export const AARTI_BHAVARTH_MAP: Record<AartiSection, Array<{ lines: { hi: strin
       },
       bhavarth: {
         hi: "अज्ञान और आलस्य के वशीभूत होकर व्यर्थ समय न गंवाओ; अपनी आँखें खोलो और परमपिता साहेब के पावन गुण गाओ। सतगुरु के पावन चरणों में शीश नवाकर इस अमूल्य मानव जीवन को सफल व सार्थक बनाओ।",
-        pb: "ਅੱਖਾਂ ਖੋਲ੍ਹ ਕੇ ਪ੍ਰਭੂ ਦੇ ਗੁਣ ਗਾਓ ਅਤੇ ਸਤਿਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਸੀਸ ਨਿਵਾ ਕੇ ਮਨੁੱਖਾ ਜਨਮ ਸਫਲ ਬਣਾਓ।",
+        pb: "ਅੱਖਾਂ ਖੋਲ੍ਹ ਕੇ ਪ੍ਰਭੂ ਦੇ ਗੁਣ ਗਾਓ ਅਤੇ ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਸੀਸ ਨਿਵਾ ਕੇ ਮਨੁੱਖਾ ਜਨਮ ਸਫਲ ਬਣਾਓ।",
         en: "Do not waste precious moments in illusion. Open your eyes, sing the praises of the Lord, and bow at the Satguru's lotus feet to fulfill the sacred destiny of this human life."
       }
     }
@@ -499,7 +494,7 @@ export const AARTI_BHAVARTH_MAP: Record<AartiSection, Array<{ lines: { hi: strin
           "शीतल निर्मल भोग बनायो, प्रेम सुधा रस सावन॥"
         ],
         pb: [
-          "ਆਰਤੀ ਸਤਿਗੁਰੂ ਕੀਜੈ, ਭੋਗ ਲਗਾਈਏ ਪਾਵਨ।",
+          "ਆਰਤੀ ਸਤਗੁਰੂ ਕੀਜੈ, ਭੋਗ ਲਗਾਈਏ ਪਾਵਨ।",
           "ਸ਼ੀਤਲ ਨਿਰਮਲ ਭੋਗ ਬਨਾਯੋ, ਪ੍ਰੇਮ ਸੁਧਾ ਰਸ ਸਾਵਨ॥"
         ],
         en: [
@@ -509,7 +504,7 @@ export const AARTI_BHAVARTH_MAP: Record<AartiSection, Array<{ lines: { hi: strin
       },
       bhavarth: {
         hi: "सतगुरु के पावन चरणों में पूर्ण निष्ठा से आरती कर पवित्र भोग समर्पित करें। यह भोग शुद्ध भाव, निर्मल चित्त और प्रेम रूपी अमृत-रस से परिपूर्ण होकर तैयार किया गया है।",
-        pb: "ਸਤਿਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਪਵਿੱਤਰ ਭੋਗ ਅਰਪਣ ਕਰੋ, ਜੋ ਪ੍ਰੇਮ-ਅੰਮ੍ਰਿਤ ਨਾਲ ਤਿਆਰ ਕੀਤਾ ਗਿਆ ਹੈ।",
+        pb: "ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਪਵਿੱਤਰ ਭੋਗ ਅਰਪਣ ਕਰੋ, ਜੋ ਪ੍ਰੇਮ-ਅੰਮ੍ਰਿਤ ਨਾਲ ਤਿਆਰ ਕੀਤਾ ਗਿਆ ਹੈ।",
         en: "Perform the sacred Aarti of the Satguru and offer this pure consecrated Bhog, prepared with spotless devotion and the nectar of divine love."
       }
     },
@@ -530,7 +525,7 @@ export const AARTI_BHAVARTH_MAP: Record<AartiSection, Array<{ lines: { hi: strin
       },
       bhavarth: {
         hi: "अपना तन, मन और धन सब कुछ गुरु चरणों में समर्पित कर चित्त को उनकी शरण में लगा दिया है। दया के अगाध सागर साहेब कबीर कृपा कर इस जीवन को चौरासी के बंधन से मुक्त कर सफल बना देते हैं।",
-        pb: "ਤਨ-ਮਨ-ਧਨ ਅਰਪਣ ਕਰਕੇ ਗੁਰੂ-ਸ਼ਰਨ ਲਈ ਹੈ। ਦਇਆ ਦੇ ਸਾਗਰ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਜੀਵਨ ਸਫਲ ਕਰ ਦਿੱਤਾ ਹੈ।",
+        pb: "ਤਨ-ਮਨ-ਧਨ ਅਰਪਣ ਕਰਕੇ ਗੁਰੂ-ਸ਼ਰਨ ਲਈ ਹੈ। ਦਇਆ ਦੇ ਸਾਗਰ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਜੀਵਨ ਸਫਲ ਕਰ ਦਿੱਤਾ ਹੈ।",
         en: "Surrendering body, mind, and wealth at the Master's feet, the mind finds eternal refuge. Satguru Kabir Saheb, the infinite ocean of mercy, frees the soul from rebirth and blesses life with ultimate liberation."
       }
     }
@@ -730,7 +725,7 @@ export const AartiSanctuary: React.FC<AartiSanctuaryProps> = ({
       if (onOpenBlessing) {
         onOpenBlessing(
           language === 'pb' ? 'ਪਵਿੱਤਰ ਆਰਤੀ ਗਾਨ ਆਰੰਭ' : language === 'en' ? 'Sacred Aarti Recitation Started' : 'पावन आरती गान एवं ध्यान संगीत आरंभ',
-          language === 'pb' ? 'ਸਤਿਗੁਰੂ ਜੀ ਦੇ ਧਿਆਨ ਵਿੱਚ ਆਰਤੀ ਗਾਨ ਅਤੇ ਪਾਵਨ ਧੁਨ ਦਾ ਆਨੰਦ ਲਓ।' : language === 'en' ? 'Enjoy sacred Aarti hymns and holy dhun in contemplation of Satguru Kabir Saheb.' : 'सतगुरु के पावन ध्यान में आरती गान, वाणी पाठ एवं सुरम्य धुन का श्रवण करें।'
+          language === 'pb' ? 'ਸਤਗੁਰੂ ਜੀ ਦੇ ਧਿਆਨ ਵਿੱਚ ਆਰਤੀ ਗਾਨ ਅਤੇ ਪਾਵਨ ਧੁਨ ਦਾ ਆਨੰਦ ਲਓ।' : language === 'en' ? 'Enjoy sacred Aarti hymns and holy dhun in contemplation of Satguru Kabir Saheb.' : 'सतगुरु के पावन ध्यान में आरती गान, वाणी पाठ एवं सुरम्य धुन का श्रवण करें।'
         );
       }
     } catch {
@@ -852,7 +847,7 @@ export const AartiSanctuary: React.FC<AartiSanctuaryProps> = ({
             </h1>
             <p className="text-xs sm:text-sm text-stone-700 dark:text-stone-300 max-w-xl font-medium">
               {language === 'pb'
-                ? 'ਸਤਿਗੁਰੂ ਦੇ ਸਨਮੁਖ ਅਲੌਕਿਕ ਪਾਵਨ ਜੋਤਿ ਪ੍ਰਜਵਲਿਤ ਕਰਕੇ ਨਿਤਨੇਮ ਆਰਤੀਆਂ ਤੇ ਪ੍ਰਭਾਤ ਮੰਗਲ ਗਾਨ ਦਾ ਪਾਠ ਤੇ ਸ਼੍ਰਵਣ ਕਰੋ।'
+                ? 'ਸਤਗੁਰੂ ਦੇ ਸਨਮੁਖ ਅਲੌਕਿਕ ਪਾਵਨ ਜੋਤਿ ਪ੍ਰਜਵਲਿਤ ਕਰਕੇ ਨਿਤਨੇਮ ਆਰਤੀਆਂ ਤੇ ਪ੍ਰਭਾਤ ਮੰਗਲ ਗਾਨ ਦਾ ਪਾਠ ਤੇ ਸ਼੍ਰਵਣ ਕਰੋ।'
                 : language === 'en'
                 ? 'Light the divine flame and immerse in the 4 daily sacred Aartis, morning hymns, and devotional recitation.'
                 : 'सतगुरु के सम्मुख पावन अलौकिक अखंड ज्योति प्रज्वलित कर नित्य चारों पावन आरतियों एवं प्रभात मंगल गान का पाठ व श्रवण करें।'}
@@ -1011,7 +1006,7 @@ export const AartiSanctuary: React.FC<AartiSanctuaryProps> = ({
               {sectionTitles[activeSection][language]}
             </h2>
             <p className="text-sm sm:text-base font-black font-serif text-amber-900 dark:text-amber-300">
-              {language === 'hi' ? 'सतगुरु कबीराय नमः' : language === 'pb' ? 'ਸਤਿਗੁਰੂ ਕਬੀਰਾਯ ਨਮਃ' : 'Satguru Kabiraya Namah'}
+              {language === 'hi' ? 'सतगुरु कबीराय नमः' : language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰਾਯ ਨਮਃ' : 'Satguru Kabiraya Namah'}
             </p>
           </div>
 
@@ -1187,7 +1182,7 @@ export const AartiSanctuary: React.FC<AartiSanctuaryProps> = ({
                 sacredHaptics.successVibration();
                 onOpenBlessing(
                   language === 'pb' ? 'ਆਰਤੀ ਅਰਚਨਾ ਸੰਪੰਨ' : language === 'en' ? 'Aarti Complete' : 'आरती अर्चना संपन्न',
-                  language === 'pb' ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਆਪ ਜੀ ਦੀ ਆਰਤੀ ਪ੍ਰਵਾਨ ਹੋਵੇ।' : language === 'en' ? 'May your holy Aarti prayer be accepted at the lotus feet of Satguru Kabir Saheb.' : 'सतगुरु कबीर साहेब के चरणों में आपकी यह पावन आरती वंदना स्वीकार हो।'
+                  language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਆਪ ਜੀ ਦੀ ਆਰਤੀ ਪ੍ਰਵਾਨ ਹੋਵੇ।' : language === 'en' ? 'May your holy Aarti prayer be accepted at the lotus feet of Satguru Kabir Saheb.' : 'सतगुरु कबीर साहेब के चरणों में आपकी यह पावन आरती वंदना स्वीकार हो।'
                 );
               }}
               style={{ backgroundColor: theme.stepActiveBg, color: theme.sacredMaroon }}

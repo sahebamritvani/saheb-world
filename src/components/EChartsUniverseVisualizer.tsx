@@ -238,9 +238,9 @@ export const EChartsUniverseVisualizer: React.FC<EChartsUniverseVisualizerProps>
     const anamiMatched = matchesSearch(anamiTitle, anamiDesc, anamiRealm, anamiKeywords);
 
     // 2. SATYALOK (AMARLOK / SACHKHAND)
-    const satlokTitle = isPb ? 'ਸਤਯਲੋਕ (ਅਮਰਲੋਕ / ਸੱਚਖੰਡ — ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਧਾਮ)' : isEn ? 'Satyalok (Amarlok / Sachkhand - Satguru Kabir Saheb)' : 'सत्यलोक (अमरलोक / सचखंड — सतगुरु कबीर साहेब धाम)';
+    const satlokTitle = isPb ? 'ਸਤਯਲੋਕ (ਅਮਰਲੋਕ / ਸੱਚਖੰਡ — ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਧਾਮ)' : isEn ? 'Satyalok (Amarlok / Sachkhand - Satguru Kabir Saheb)' : 'सत्यलोक (अमरलोक / सचखंड — सतगुरु कबीर साहेब धाम)';
     const satlokDesc = isPb
-      ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਨਿੱਜ ਧਾਮ ਜਿੱਥੇ ਇੱਕ-ਇੱਕ ਹੰਸ ਦਾ ਤੇਜ ਕ੍ਰੋੜਾਂ ਸੂਰਜਾਂ ਤੋਂ ਵੀ ਅਧਿਕ ਹੁੰਦਾ ਹੈ। ਅੰਮ੍ਰਿਤ ਦੇ ਮਾਨਸਰੋਵਰ ਅਤੇ ਅਮਰ ਕਲਪਵ੍ਰਿਕਸ਼ ਹਨ।'
+      ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਨਿੱਜ ਧਾਮ ਜਿੱਥੇ ਇੱਕ-ਇੱਕ ਹੰਸ ਦਾ ਤੇਜ ਕ੍ਰੋੜਾਂ ਸੂਰਜਾਂ ਤੋਂ ਵੀ ਅਧਿਕ ਹੁੰਦਾ ਹੈ। ਅੰਮ੍ਰਿਤ ਦੇ ਮਾਨਸਰੋਵਰ ਅਤੇ ਅਮਰ ਕਲਪਵ੍ਰਿਕਸ਼ ਹਨ।'
       : isEn
       ? 'The eternal heart of Amarlok where Satguru Kabir Saheb resides. Every soul shines brighter than millions of suns.'
       : 'सतगुरु कबीर साहेब का निज शाश्वत धाम जहाँ एक-एक हंस का तेज करोड़ों सूर्यों से अधिक देदीप्यमान होता है। यहाँ अमृत के मानसरोवर व कल्पवृक्ष हैं।';
@@ -262,7 +262,7 @@ export const EChartsUniverseVisualizer: React.FC<EChartsUniverseVisualizerProps>
     // 4. AGAM LOK
     const agamTitle = isPb ? 'ਅਗਮ ਲੋਕ (ਅਗਮ ਪੁਰਸ਼ ਧਾਮ)' : isEn ? 'Agam Lok (Inaccessible Realm)' : 'अगम लोक (अगम पुरुष धाम)';
     const agamDesc = isPb
-      ? 'ਅਗਮ ਪੁਰਸ਼ ਦਾ ਸਥਾਨ ਜਿੱਥੇ ਕੇਵਲ ਪੂਰਨ ਸਤਿਗੁਰੂ ਦੇ ਸਾਰ ਸ਼ਬਦ ਦੀ ਡੋਰ ਨਾਲ ਹੀ ਪਹੁੰਚਿਆ ਜਾ ਸਕਦਾ ਹੈ।'
+      ? 'ਅਗਮ ਪੁਰਸ਼ ਦਾ ਸਥਾਨ ਜਿੱਥੇ ਕੇਵਲ ਪੂਰਨ ਸਤਗੁਰੂ ਦੇ ਸਾਰ ਸ਼ਬਦ ਦੀ ਡੋਰ ਨਾਲ ਹੀ ਪਹੁੰਚਿਆ ਜਾ ਸਕਦਾ ਹੈ।'
       : isEn
       ? 'The domain reached exclusively via the unbroken cord of the Satguru\'s Sar Shabad.'
       : 'अगम पुरुष का पावन धाम जहाँ केवल सतगुरु के सार शब्द की डोर द्वारा ही गमन संभव है।';
@@ -361,7 +361,7 @@ export const EChartsUniverseVisualizer: React.FC<EChartsUniverseVisualizerProps>
                 : 'कबीर सागर: कोटिन रवि जाके तेज प्रकाशा, हंसा करहिं अमृत का पासा। सत्य कबीर साहेब सुखदाई, अमर लोक में ज्योत जगाई॥',
               stateOfSoul: isPb ? 'ਹੰਸ ਰੂਪ ਵਿਚ ਅਮਰ ਤੇ ਅਬਿਨਾਸ਼ੀ' : isEn ? 'Immortal Hansa in pure bliss' : 'हंस रूप में अमर व अविनाशी',
               verse: isPb
-                ? 'ਅਮਰ ਲੋਕ ਸੋਈ ਹੰਸਾ ਜਾਈ, ਜਾਕੋ ਸਤਿਗੁਰੂ ਦੇਹਿ ਲਖਾਈ॥'
+                ? 'ਅਮਰ ਲੋਕ ਸੋਈ ਹੰਸਾ ਜਾਈ, ਜਾਕੋ ਸਤਗੁਰੂ ਦੇਹਿ ਲਖਾਈ॥'
                 : isEn
                 ? 'To the Immortal World only that pure soul arrives, to whom the True Satguru reveals the path.'
                 : 'अमर लोक सोई हंसा जाई, जाको सतगुरु देहि लखाई॥',
@@ -450,7 +450,7 @@ export const EChartsUniverseVisualizer: React.FC<EChartsUniverseVisualizerProps>
                     : 'कबीर सागर (अनुराग सागर): सत्यलोक में काल का कोई प्रवेश नहीं; यहाँ हंस सदैव अमर रहते हैं।',
                   stateOfSoul: isPb ? 'ਹੰਸ ਰੂਪ ਵਿਚ ਅਮਰ ਤੇ ਅਬਿਨਾਸ਼ੀ' : isEn ? 'Immortal Hansa in pure bliss' : 'हंस रूप में अमर व अविनाशी',
                   verse: isPb
-                    ? 'ਅਮਰ ਲੋਕ ਸੋਈ ਹੰਸਾ ਜਾਈ,\nਜਾਕੋ ਸਤਿਗੁਰੂ ਦੇਹਿ ਲਖਾਈ॥'
+                    ? 'ਅਮਰ ਲੋਕ ਸੋਈ ਹੰਸਾ ਜਾਈ,\nਜਾਕੋ ਸਤਗੁਰੂ ਦੇਹਿ ਲਖਾਈ॥'
                     : isEn
                     ? 'To the Immortal World only that pure soul arrives,\nTo whom the True Satguru reveals the path.'
                     : 'अमर लोक सोई हंसा जाई,\nजाको सतगुरु देहि लखाई॥',
@@ -520,7 +520,7 @@ export const EChartsUniverseVisualizer: React.FC<EChartsUniverseVisualizerProps>
                   realm: isPb ? '੧੬ ਸ਼ੰਖ ਯੋਜਨ ਘਾਟੀ' : isEn ? '16 Shankh Yojanas' : '१६ शंख योजन घाटी',
                   category: isPb ? 'ਸੂਖਮ ਮੰਡਲ' : isEn ? 'Subtle Sphere' : 'सूक्ष्म मंडल',
                   desc: isPb
-                    ? '੧੬ ਸ਼ੰਖ ਯੋਜਨ ਦਾ ਗੰਭੀਰ ਖਲਾਅ ਜਿੱਥੇ ਸਿਰਫ਼ ਸਤਿਗੁਰੂ ਦੇ ਸਤਯਨਾਮ ਦਾ ਪ੍ਰਕਾਸ਼ ਹੀ ਪਾਰ ਲੰਘਾਉਂਦਾ ਹੈ।'
+                    ? '੧੬ ਸ਼ੰਖ ਯੋਜਨ ਦਾ ਗੰਭੀਰ ਖਲਾਅ ਜਿੱਥੇ ਸਿਰਫ਼ ਸਤਗੁਰੂ ਦੇ ਸਤਯਨਾਮ ਦਾ ਪ੍ਰਕਾਸ਼ ਹੀ ਪਾਰ ਲੰਘਾਉਂਦਾ ਹੈ।'
                     : isEn
                     ? 'The 16 Shankh Yojanas void where only the light of the Satguru\'s Satyanaam guides the soul.'
                     : '१६ शंख योजन का अगाध महा-शून्य जहाँ केवल सतगुरु के सत्यनाम का प्रकाश ही पार ले जाता है।',

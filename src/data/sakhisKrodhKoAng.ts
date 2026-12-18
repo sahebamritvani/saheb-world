@@ -52,7 +52,7 @@ export const SAKHIS_KRODH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरुदेव! मुझे क्रोध तथा अहंकार से मुक्त कर शांत व क्षमाशील हृदय प्रदान करें। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਕ੍ਰੋਧ ਤੇ ਅਹੰਕਾਰ ਤੋਂ ਮੁਕਤ ਕਰ ਕੇ ਖਿਮਾਸ਼ੀਲ ਹਿਰਦਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਕ੍ਰੋਧ ਤੇ ਅਹੰਕਾਰ ਤੋਂ ਮੁਕਤ ਕਰ ਕੇ ਖਿਮਾਸ਼ੀਲ ਹਿਰਦਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Deliver me from anger and pride, and bless me with a forgiving and peaceful heart.'
     },
     quiz: []
@@ -162,7 +162,7 @@ export const SAKHIS_KRODH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! क्रोध की इस आग में जल रहे संसार में मुझे संतों का शीतल संबल प्रदान करें।',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸੰਤਾਂ ਦਾ ਸੀਤਲ ਆਸਰਾ ਬਖਸ਼ੋ।',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸੰਤਾਂ ਦਾ ਸੀਤਲ ਆਸਰਾ ਬਖਸ਼ੋ।',
       en: 'O Satguru! Shield me from the world\'s anger and anchor me in the serene refuge of true saints.'
     },
     quiz: []
@@ -216,7 +216,7 @@ export const SAKHIS_KRODH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरुदेव! मुझे इस संसार रूपी काठ की जलती कोठरी से निकालकर सत्यनाम का पावन तट प्रदान करें।',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਇਸ ਸੰਸਾਰ ਦੀ ਅੱਗ ਤੋਂ ਬਚਾ ਕੇ ਆਪਣੇ ਚਰਨਾਂ ਵਿੱਚ ਥਾਂ ਦਿਓ।',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਇਸ ਸੰਸਾਰ ਦੀ ਅੱਗ ਤੋਂ ਬਚਾ ਕੇ ਆਪਣੇ ਚਰਨਾਂ ਵਿੱਚ ਥਾਂ ਦਿਓ।',
       en: 'O Satguru! Lift me out of the burning chamber of illusion and seat me safely at Your lotus feet.'
     },
     quiz: []
@@ -324,7 +324,7 @@ export const SAKHIS_KRODH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे परम सतगुरु! मुझे साधु-संतों की शीतल संगत का निरंतर वरदान दें। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਪਰਮ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸਾਧੂ-ਸੰਗਤ ਦਾ ਸੀਤਲ ਆਸਰਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਪਰਮ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸਾਧੂ-ਸੰਗਤ ਦਾ ਸੀਤਲ ਆਸਰਾ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Supreme Satguru! Eternally bless me with the tranquil refuge of saintly fellowship.'
     },
     quiz: []

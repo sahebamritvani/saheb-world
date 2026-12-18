@@ -304,7 +304,7 @@ export const SantoShabdaiShabdModal: React.FC<SantoShabdaiShabdModalProps> = ({
                 </div>
                 <p className="text-xs opacity-90 font-serif leading-relaxed">
                   {language === 'pb'
-                    ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਇਸ ਸ਼ਬਦ ਵਿੱਚ ਇਹ ਪ੍ਰਤੱਖ ਪ੍ਰਮਾਣਿਤ ਕੀਤਾ ਹੈ ਕਿ ਕਾਲ ਨਿਰੰਜਨ ਨੇ ੫ ਸ਼ਬਦਾਂ ਅਤੇ ੫ ਯੋਗ-ਮੁਦ੍ਰਾਵਾਂ ਦਾ ਜਾਲ ਫੈਲਾ ਕੇ ਗਿਆਨੀਆਂ ਤੇ ਸਿੱਧਾਂ ਨੂੰ ਵੀ ਬੰਨ੍ਹ ਰੱਖਿਆ ਹੈ। ਕੇਵਲ ਸਤਿਗੁਰੂ ਤੋਂ ਪ੍ਰਾਪਤ ਨਿਃਅੱਖਰ ਸਤਯਨਾਮ ਹੀ ਇਸ ਜਾਲ ਤੋਂ ਪਾਰ ਲੈ ਜਾਂਦਾ ਹੈ।'
+                    ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਇਸ ਸ਼ਬਦ ਵਿੱਚ ਇਹ ਪ੍ਰਤੱਖ ਪ੍ਰਮਾਣਿਤ ਕੀਤਾ ਹੈ ਕਿ ਕਾਲ ਨਿਰੰਜਨ ਨੇ ੫ ਸ਼ਬਦਾਂ ਅਤੇ ੫ ਯੋਗ-ਮੁਦ੍ਰਾਵਾਂ ਦਾ ਜਾਲ ਫੈਲਾ ਕੇ ਗਿਆਨੀਆਂ ਤੇ ਸਿੱਧਾਂ ਨੂੰ ਵੀ ਬੰਨ੍ਹ ਰੱਖਿਆ ਹੈ। ਕੇਵਲ ਸਤਗੁਰੂ ਤੋਂ ਪ੍ਰਾਪਤ ਨਿਃਅੱਖਰ ਸਤਯਨਾਮ ਹੀ ਇਸ ਜਾਲ ਤੋਂ ਪਾਰ ਲੈ ਜਾਂਦਾ ਹੈ।'
                     : language === 'en'
                     ? 'Satguru Kabir Saheb has directly revealed in this Shabad that Kaal Niranjan has trapped seekers and yogis in the snare of 5 sounds and 5 yogic mudras. Only the Nih-Akshar Satyanaam received from Satguru takes the soul beyond this illusion.'
                     : 'सतगुरु कबीर साहेब ने इस शब्द में यह प्रत्यक्ष प्रमाणित किया है कि काल निरंजन ने ५ शब्दों और ५ योग-मुद्राओं का जाल फैलाकर ज्ञानियों व सिद्धों को भी बांध रखा है। केवल सतगुरु से प्राप्त निःअक्षर सत्यनाम ही इस जाल से पार ले जाता है।'}

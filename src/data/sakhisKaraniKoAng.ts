@@ -72,7 +72,7 @@ export const SAKHIS_KARANI_KO_ANG: Sakhi[] = [
     transliteration: 'Kabir karanee aapanee, kabahun na nishphal jaay. Saat samudr aada padai, milai agaaoo aay.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि अपनी की हुई करनी का फल कभी भी निष्फल नहीं हो सकता। चाहे उसके रोक (आड़) में सात समुद्र ही क्यों न आ जाएं, परंतु उसका फल समय आने पर अवश्य ही प्राप्त होता है।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਆਪਣੀ ਕੀਤੀ ਹੋਈ ਕਰਨੀ ਦਾ ਫਲ ਕਦੇ ਵਿਅਰਥ ਨਹੀਂ ਜਾਂਦਾ। ਭਾਵੇਂ ਰੁਕਾਵਟ ਵਜੋਂ ਸੱਤ ਸਮੁੰਦਰ ਵੀ ਸਾਹਮਣੇ ਆ ਜਾਣ, ਪਰ ਕੀਤੇ ਦਾ ਫਲ ਸਮਾਂ ਆਉਣ ਤੇ ਅੱਗੇ ਆ ਕੇ ਜ਼ਰੂਰ ਮਿਲਦਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਆਪਣੀ ਕੀਤੀ ਹੋਈ ਕਰਨੀ ਦਾ ਫਲ ਕਦੇ ਵਿਅਰਥ ਨਹੀਂ ਜਾਂਦਾ। ਭਾਵੇਂ ਰੁਕਾਵਟ ਵਜੋਂ ਸੱਤ ਸਮੁੰਦਰ ਵੀ ਸਾਹਮਣੇ ਆ ਜਾਣ, ਪਰ ਕੀਤੇ ਦਾ ਫਲ ਸਮਾਂ ਆਉਣ ਤੇ ਅੱਗੇ ਆ ਕੇ ਜ਼ਰੂਰ ਮਿਲਦਾ ਹੈ।',
       en: 'Satguru Kabir Saheb proclaims that the fruit of one\'s own actions is never lost or wasted. Even if seven oceans stand as barriers in between, the results of your actions will inevitably come forward to meet you when the time is ripe.',
     },
     wordMeanings: {
@@ -266,7 +266,7 @@ export const SAKHIS_KARANI_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरुदेव! मुझे इस भयंकर दोगलेपन से बचाकर परम प्रामाणिकता प्रदान करें। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਕਥਨੀ-ਕਰਨੀ ਦੇ ਭੇਦ ਤੋਂ ਬਚਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਕਥਨੀ-ਕਰਨੀ ਦੇ ਭੇਦ ਤੋਂ ਬਚਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Deliver me from the disease of hypocrisy, and bless my life with absolute authenticity.'
     },
     quiz: []
@@ -373,7 +373,7 @@ export const SAKHIS_KARANI_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरुदेव! मुझे व्यर्थ के वाद-विवाद व बकवास से बचाकर अंतर्मुखी साधना प्रदान करें। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਅੰਤਰਮੁਖੀ ਬਣਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਅੰਤਰਮੁਖੀ ਬਣਾਓ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Rescue me from shallow and noisy chatter; lead my soul into the quiet of inner meditation.'
     },
     quiz: []
@@ -396,7 +396,7 @@ export const SAKHIS_KARANI_KO_ANG: Sakhi[] = [
     transliteration: 'Jaisee karanee jaasu kee, taisee bhugate soy. Bin satguru kee bhakti ke, janam janam dukh hoy.',
     bhavarth: {
       hi: 'जिसकी जैसी करनी होती है, उसको वैसा ही फल भुगतना पड़ता. है। सतगुरु की सेवा-भक्ति के बिना तो जन्म-जन्मांतर तक दुःख भोगना पड़ता है, अतः गुरु-भक्ति करके पवित्र करनी का ज्ञान प्राप्त करना चाहिए।',
-      pb: 'ਜਿਸ ਵਰਗੇ ਕਿਸੇ ਦੇ ਕਰਮ ਹੁੰਦੇ ਹਨ, ਉਸਨੂੰ ਉਹੋ ਜਿਹਾ ਹੀ ਫਲ ਭੋਗਣਾ ਪੈਂਦਾ ਹੈ। ਸਤਿਗੁਰੂ ਦੀ ਭਗਤੀ ਤੋਂ ਬਿਨਾਂ ਜਨਮ-ਜਨਮ ਤੱਕ ਦੁੱਖ ਭੋਗਣਾ ਪੈਂਦਾ ਹੈ।',
+      pb: 'ਜਿਸ ਵਰਗੇ ਕਿਸੇ ਦੇ ਕਰਮ ਹੁੰਦੇ ਹਨ, ਉਸਨੂੰ ਉਹੋ ਜਿਹਾ ਹੀ ਫਲ ਭੋਗਣਾ ਪੈਂਦਾ ਹੈ। ਸਤਗੁਰੂ ਦੀ ਭਗਤੀ ਤੋਂ ਬਿਨਾਂ ਜਨਮ-ਜਨਮ ਤੱਕ ਦੁੱਖ ਭੋਗਣਾ ਪੈਂਦਾ ਹੈ।',
       en: 'As one sows, so shall they reap. Without the saving devotion and refuge of the Satguru, one continues to suffer from birth to birth; hence, seek holy shelter.',
     },
     wordMeanings: {
@@ -538,7 +538,7 @@ export const SAKHIS_KARANI_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु साहेब! मुझे अपनी शरण में लेकर प्रत्येक कदम पर मेरा मार्गदर्शन करें। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਹਰ ਕਦਮ ਤੇ ਮੇਰਾ ਮਾਰਗਦਰਸ਼ਨ ਕਰੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਹਰ ਕਦਮ ਤੇ ਮੇਰਾ ਮਾਰਗਦਰਸ਼ਨ ਕਰੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Take my life under Your absolute care, and steady my feet at every single step.'
     },
     quiz: []
@@ -813,7 +813,7 @@ export const SAKHIS_KARANI_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरुदेव! मुझे अटूट धैर्य व अविचल निष्ठा का वरदान प्रदान करें। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਅਟੁੱਟ ਧੀਰਜ ਦੀ ਦਾਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਅਟੁੱਟ ਧੀਰਜ ਦੀ ਦਾਤ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru! Endow my soul with quiet, unshakeable patience and absolute consistency.'
     },
     quiz: []
@@ -868,7 +868,7 @@ export const SAKHIS_KARANI_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे परम कृपालु सतगुरु साहेब! मुझे वह आचरण व करनी दीजिए जिससे मेरा यह जीवन और परलोक दोनों सुधर जाएँ। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਪਰਮ ਕ੍ਰਿਪਾਲੂ ਸਤਿਗੁਰੂ! ਮੇਰਾ ਲੋਕ-ਪਰਲੋਕ ਸਫ਼ਲ ਕਰੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਪਰਮ ਕ੍ਰਿਪਾਲੂ ਸਤਗੁਰੂ! ਮੇਰਾ ਲੋਕ-ਪਰਲੋਕ ਸਫ਼ਲ ਕਰੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Graceful Master! Bestow upon me such noble character that my presence here is a blessing, and my departure peaceful.'
     },
     quiz: []

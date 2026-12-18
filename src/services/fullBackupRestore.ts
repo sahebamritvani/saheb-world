@@ -745,7 +745,7 @@ function migrateLocalizedKeyNamesOnly(val: unknown): unknown {
 }
 
 /**
- * Migrates legacy item keys & normalizes commentary spelling (`साहिब` -> `साहेब`)
+ * Migrates legacy item keys & normalizes commentary spelling (`साहेब` -> `साहेब`)
  * strictly in commentary fields, never altering verbatim Mool Vani or media URLs.
  */
 function normalizeLegacyItemDuringRestore(item: Record<string, unknown>): Record<string, unknown> {

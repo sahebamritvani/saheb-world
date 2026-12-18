@@ -94,7 +94,7 @@ function buildInjectedChintanSeeds(): ChintanSeed[] {
       const essenceEn = stripSmartPasteTags(v.contemplation?.en || v.deepInsight?.en || coreEn);
 
       const sankalpHi = stripSmartPasteTags(v.practicalApplication?.hi || v.samarpanPrayer?.hi || 'हम आज सतगुरु कबीर साहेब के सत्यनाम सुमिरन और सात्विक हंस-वृत्ति का पालन करेंगे।');
-      const sankalpPb = stripSmartPasteTags(v.practicalApplication?.pb || v.samarpanPrayer?.pb || 'ਅਸੀਂ ਅੱਜ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਸਤਯਨਾਮ ਸਿਮਰਨ ਅਤੇ ਸਾਤਵਿਕ ਹੰਸ-ਵ੍ਰਿੱਤੀ ਦਾ ਪਾਲਣ ਕਰਾਂਗੇ।');
+      const sankalpPb = stripSmartPasteTags(v.practicalApplication?.pb || v.samarpanPrayer?.pb || 'ਅਸੀਂ ਅੱਜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਸਤਯਨਾਮ ਸਿਮਰਨ ਅਤੇ ਸਾਤਵਿਕ ਹੰਸ-ਵ੍ਰਿੱਤੀ ਦਾ ਪਾਲਣ ਕਰਾਂਗੇ।');
       const sankalpEn = stripSmartPasteTags(v.practicalApplication?.en || v.samarpanPrayer?.en || 'Today we resolve to practice Satyanaam remembrance and pure conduct inspired by Satguru Kabir Saheb.');
 
       seeds.push({
@@ -292,7 +292,7 @@ export const DainikChintan: React.FC<DainikChintanProps> = ({
               onOpenBlessing(
                 language === 'hi' ? 'शांत चिंतन पूर्ण' : language === 'pb' ? 'ਸ਼ਾਂਤ ਚਿੰਤਨ ਸੰਪੂਰਨ' : 'Contemplation Complete',
                 language === 'pb'
-                  ? 'ਤੁਸੀਂ ਅੱਜ ਦਾ ਸ਼ਾਂਤ ਚਿੰਤਨ ਅਤੇ ਧਿਆਨ ਪੂਰਾ ਕਰ ਲਿਆ ਹੈ। ਸਤਿਗੁਰੂ ਕ੍ਰਿਪਾ!'
+                  ? 'ਤੁਸੀਂ ਅੱਜ ਦਾ ਸ਼ਾਂਤ ਚਿੰਤਨ ਅਤੇ ਧਿਆਨ ਪੂਰਾ ਕਰ ਲਿਆ ਹੈ। ਸਤਗੁਰੂ ਕ੍ਰਿਪਾ!'
                   : language === 'en'
                   ? 'You have completed today’s silent contemplation. Satyanaam Saheb!'
                   : 'आपने आज का शांत चिंतन व ध्यान पूर्ण किया। सत्यनाम साहेब!'
@@ -405,7 +405,7 @@ export const DainikChintan: React.FC<DainikChintanProps> = ({
     const bottom = SACRED_BRANDING.footer[language];
     const dateLabel = language === 'hi' ? 'दिनांक' : language === 'pb' ? 'ਮਿਤੀ' : 'Date';
     const titleLabel = language === 'hi' ? 'चिंतन विषय' : language === 'pb' ? 'ਚਿੰਤਨ ਵਿਸ਼ਾ' : 'Topic';
-    const verseLabel = language === 'hi' ? 'सतगुरु कबीर साहेब की अमर वाणी' : language === 'pb' ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਅਮਰ ਬਾਣੀ' : 'Satguru Kabir Saheb Vani';
+    const verseLabel = language === 'hi' ? 'सतगुरु कबीर साहेब की अमर वाणी' : language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਅਮਰ ਬਾਣੀ' : 'Satguru Kabir Saheb Vani';
     const notesLabel = language === 'hi' ? 'साधक के अंतर्मन के भाव' : language === 'pb' ? 'ਅੰਦਰੂਨੀ ਵਿਚਾਰ' : 'Inner Reflections';
     const answersLabel = language === 'hi' ? 'आत्म-मंथन उत्तर' : language === 'pb' ? 'ਆਤਮ-ਮੰਥਨ ਉੱਤਰ' : 'Inquiry Answers';
     const sankalpLabel = language === 'hi' ? 'साधना संकल्प' : language === 'pb' ? 'ਸਾਧਨਾ ਸੰਕਲਪ' : 'Spiritual Resolve';
@@ -456,7 +456,7 @@ export const DainikChintan: React.FC<DainikChintanProps> = ({
 📌 *${selectedChintan.title[language]}*
 [${selectedChintan.categoryTitle[language]}]
 
-📜 *${language === 'hi' ? 'सतगुरु कबीर साहेब की अमर वाणी:' : language === 'pb' ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਅਮਰ ਬਾਣੀ:' : 'Satguru Kabir Saheb Eternal Wisdom:'}*
+📜 *${language === 'hi' ? 'सतगुरु कबीर साहेब की अमर वाणी:' : language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਅਮਰ ਬਾਣੀ:' : 'Satguru Kabir Saheb Eternal Wisdom:'}*
 ${selectedChintan.verse[language]}
 
 💡 *${language === 'pb' ? 'ਚਿੰਤਨ ਮਰਮ:' : language === 'en' ? 'Contemplation Essence:' : 'चिंतन मर्म:'}*
@@ -490,7 +490,7 @@ ${bottom}`;
   // Trilingual labels
   const tr = {
     title: language === 'hi' ? 'दैनिक आत्म-चिंतन' : language === 'pb' ? 'ਦੈਨਿਕ ਆਤਮ-ਚਿੰਤਨ' : 'Daily Contemplation',
-    subtitle: language === 'hi' ? 'सतगुरु कबीर साहेब के वचनों पर गहरा अंतर्मुखी विचार व ध्यान' : language === 'pb' ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਬਚਨਾਂ ਤੇ ਗੂੜ੍ਹਾ ਅੰਦਰੂਨੀ ਚਿੰਤਨ ਤੇ ਧਿਆਨ' : 'Deep Inner Reflection & Meditation on Satguru Kabir’s Wisdom',
+    subtitle: language === 'hi' ? 'सतगुरु कबीर साहेब के वचनों पर गहरा अंतर्मुखी विचार व ध्यान' : language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਬਚਨਾਂ ਤੇ ਗੂੜ੍ਹਾ ਅੰਦਰੂਨੀ ਚਿੰਤਨ ਤੇ ਧਿਆਨ' : 'Deep Inner Reflection & Meditation on Satguru Kabir’s Wisdom',
     tabToday: language === 'hi' ? 'आज का चिंतन' : language === 'pb' ? 'ਅੱਜ ਦਾ ਚਿੰਤਨ' : 'Today’s Contemplation',
     tabTimer: language === 'hi' ? 'शांत ध्यान टाइमर' : language === 'pb' ? 'ਸ਼ਾਂਤ ਧਿਆਨ ਟਾਈਮਰ' : 'Silent Meditation Timer',
     tabJournal: language === 'hi' ? 'मेरी चिंतन डायरी' : language === 'pb' ? 'ਮੇਰੀ ਚਿੰਤਨ ਡਾਇਰੀ' : 'Contemplation Journal',
@@ -1186,7 +1186,7 @@ ${bottom}`;
             </h3>
             <p className="text-xs sm:text-sm font-serif" style={{ color: theme.textSecondary }}>
               {language === 'pb' 
-                ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਾਣੀ ਦੇ ਵੱਖ-ਵੱਖ ਅੰਗਾਂ ਤੇ ਆਧਾਰਿਤ ਗੂੜ੍ਹ ਆਤਮ-ਮੰਥਨ ਸੂਤਰ' 
+                ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਾਣੀ ਦੇ ਵੱਖ-ਵੱਖ ਅੰਗਾਂ ਤੇ ਆਧਾਰਿਤ ਗੂੜ੍ਹ ਆਤਮ-ਮੰਥਨ ਸੂਤਰ' 
                 : language === 'en' 
                 ? 'Deep contemplative verses grounded in the eternal wisdom of Satguru Kabir Saheb' 
                 : 'सतगुरु कबीर साहेब की अमर वाणी के विभिन्न अध्यायों पर आधारित गहन आत्म-मंथन सूत्र'}

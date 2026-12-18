@@ -42,6 +42,7 @@ export interface BundledLocalImageMeta {
   id: string;
   url: string;
   title: { hi: string; pb: string; en: string };
+  description: { hi: string; pb: string; en: string };
   category: string;
 }
 
@@ -54,7 +55,27 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
     title: {
       hi: 'चारों युगों में सतगुरु कबीर साहेब दिव्य प्रकटन',
       pb: 'ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਿਵਯ ਪ੍ਰਗਟਨ',
-      en: 'Divine Manifestation Across Four Yugas',
+      en: 'Divine Manifestation of Satguru Kabir Saheb Across Four Yugas',
+    },
+    description: {
+      hi: 'सतयुग में सत्यसुकृत, त्रेता में मुनिन्द्र, द्वापर में करुणामय और कलियुग में सतगुरु कबीर साहेब — चारों युगों में सत्यनाम की अखंड अमर ज्योति।',
+      pb: 'ਸਤਯੁਗ ਵਿੱਚ ਸਤਯਸੁਕ੍ਰਿਤ, ਤ੍ਰੇਤਾ ਵਿੱਚ ਮੁਨਿੰਦਰ, ਦੁਆਪਰ ਵਿੱਚ ਕਰੁਣਾਮਯ ਤੇ ਕਲਯੁਗ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ — ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਯਨਾਮ ਦੀ ਅਖੰਡ ਅਮਰ ਜੋਤੀ।',
+      en: 'Satyasukrit in Satyuga, Munindra in Tretayuga, Karunamaya in Dwaparayuga, and Satguru Kabir Saheb in Kaliyuga — the eternal unbroken flame of Satyanaam across all four ages.',
+    },
+    category: 'चारों युग / मुख्य दर्शन',
+  },
+  {
+    id: 'charo_yug_sahebji_01',
+    url: '/images/charo_yug_sahebji_01.jpg',
+    title: {
+      hi: 'चारों युगों में साहेब जी के पावन दर्शन',
+      pb: 'ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਾਹੇਬ ਜੀ ਦੇ ਪਾਵਨ ਦਰਸ਼ਨ',
+      en: 'Sacred Darshan of Saheb Ji Across All Four Yugas',
+    },
+    description: {
+      hi: 'सतयुग, त्रेता, द्वापर और कलियुग — चारों युगों में व्याप्त सतगुरु कबीर साहेब जी की अखंड महिमा, सत्यनाम उपदेश और शाश्वत मार्गदर्शन का दिव्य चित्रण।',
+      pb: 'ਸਤਯੁਗ, ਤ੍ਰੇਤਾ, ਦੁਆਪਰ ਅਤੇ ਕਲਯੁਗ — ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਵਿਆਪਕ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦੀ ਅਖੰਡ ਮਹਿਮਾ, ਸਤਯਨਾਮ ਉਪਦੇਸ਼ ਅਤੇ ਅਟੱਲ ਮਾਰਗਦਰਸ਼ਨ ਦਾ ਪਾਵਨ ਚਿੱਤਰਣ।',
+      en: 'A divine portrayal of Satguru Kabir Saheb Ji’s eternal glory, Satyanaam grace, and timeless spiritual guidance spanning across Satyuga, Tretayuga, Dwaparayuga, and Kaliyuga.',
     },
     category: 'चारों युग / मुख्य दर्शन',
   },
@@ -62,9 +83,14 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
     id: 'local-satguru-02',
     url: '/images/Satguru_ji_02.jpg',
     title: {
-      hi: 'सतगुरु कबीर साहेब पावन दर्शन २',
-      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੨',
-      en: 'Satguru Kabir Saheb Sacred Darshan 2',
+      hi: 'सतगुरु कबीर साहेब पावन दर्शन २ — करुणा एवं भक्ति स्वरूप',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੨ — ਕਰੁਣਾ ਤੇ ਭਗਤੀ ਸਰੂਪ',
+      en: 'Satguru Kabir Saheb Sacred Darshan 2 — Grace & Devotion',
+    },
+    description: {
+      hi: 'दया, क्षमा, शील और सत्यनाम सुमिरन की प्रेरणा देते हुए सतगुरु कबीर साहेब जी का शांत, करुणामय एवं पावन स्वरूप।',
+      pb: 'ਦਇਆ, ਖਿਮਾ, ਸ਼ੀਲ ਅਤੇ ਸਤਯਨਾਮ ਸਿਮਰਨ ਦੀ ਪ੍ਰੇਰਨਾ ਦਿੰਦੇ ਹੋਏ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦਾ ਸ਼ਾਂਤ, ਕਰੁਣਾਮਯ ਅਤੇ ਪਾਵਨ ਸਰੂਪ।',
+      en: 'A serene and compassionate portrayal of Satguru Kabir Saheb inspiring mercy, forgiveness, humility, and steady Satyanaam remembrance.',
     },
     category: 'दिव्य दर्शन',
   },
@@ -72,9 +98,14 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
     id: 'local-satguru-03',
     url: '/images/Satguru_ji_03.jpg',
     title: {
-      hi: 'सतगुरु कबीर साहेब पावन दर्शन ३',
-      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੩',
-      en: 'Satguru Kabir Saheb Sacred Darshan 3',
+      hi: 'सतगुरु कबीर साहेब पावन दर्शन ३ — परम पावन स्वरूप झांकी',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੩ — ਪਰਮ ਪਾਵਨ ਸਰੂਪ ਝਾਕੀ',
+      en: 'Satguru Kabir Saheb Sacred Darshan 3 — Pawan Swaroop',
+    },
+    description: {
+      hi: 'अमरलोक के दाता बंदीछोड़ सतगुरु कबीर साहेब जी का तेजस्वी एवं कल्याणकारी स्वरूप, जो साधक के अंतर्मन में शांति और निर्भयता का संचार करता है।',
+      pb: 'ਅਮਰਲੋਕ ਦੇ ਦਾਤਾ ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦਾ ਤੇਜੱਸਵੀ ਅਤੇ ਕਲਿਆਣਕਾਰੀ ਸਰੂਪ, ਜੋ ਸਾਧਕ ਦੇ ਹਿਰਦੇ ਵਿੱਚ ਸ਼ਾਂਤੀ ਤੇ ਨਿਰਭੈਤਾ ਭਰਦਾ ਹੈ।',
+      en: 'A radiant darshan of Bandichhod Satguru Kabir Saheb, Bestower of Amarlok, awakening inner stillness and fearless devotion within the seeker.',
     },
     category: 'दिव्य दर्शन',
   },
@@ -82,9 +113,14 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
     id: 'local-satguru-04',
     url: '/images/Satguruji_04.jpg',
     title: {
-      hi: 'सतगुरु कबीर साहेब पावन दर्शन ४',
-      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੪',
-      en: 'Satguru Kabir Saheb Sacred Darshan 4',
+      hi: 'सतगुरु कबीर साहेब पावन दर्शन ४ — अनंत ज्ञान एवं ध्यान स्वरूप',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੪ — ਅਨੰਤ ਗਿਆਨ ਤੇ ਧਿਆਨ ਸਰੂਪ',
+      en: 'Satguru Kabir Saheb Sacred Darshan 4 — Eternal Wisdom & Meditation',
+    },
+    description: {
+      hi: 'सत्यनाम सारशब्द के प्रकाश और अंतर्मुखी सुरति-ध्यान की साधना को समर्पित सतगुरु कबीर साहेब जी का दिव्य दर्शन वॉलपेपर।',
+      pb: 'ਸਤਯਨਾਮ ਸਾਰਸ਼ਬਦ ਦੇ ਪ੍ਰਕਾਸ਼ ਅਤੇ ਅੰਤਰਮੁਖੀ ਸੁਰਤਿ-ਧਿਆਨ ਦੀ ਸਾਧਨਾ ਨੂੰ ਸਮਰਪਿਤ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦਾ ਦਿਵਯ ਦਰਸ਼ਨ ਵਾਲਪੇਪਰ।',
+      en: 'A luminous meditation wallpaper of Satguru Kabir Saheb dedicated to inner Surat-Shabd awareness and the radiant truth of Satyanaam.',
     },
     category: 'दिव्य दर्शन',
   },
@@ -92,9 +128,14 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
     id: 'local-satguru-05',
     url: '/images/Satguru_ji_05.jpg',
     title: {
-      hi: 'सतगुरु कबीर साहेब पावन दर्शन ५',
-      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੫',
-      en: 'Satguru Kabir Saheb Sacred Darshan 5',
+      hi: 'सतगुरु कबीर साहेब पावन दर्शन ५ — पावन साधना कक्ष झांकी',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੫ — ਪਾਵਨ ਸਾਧਨਾ ਕਕਸ਼ ਝਾਕੀ',
+      en: 'Satguru Kabir Saheb Sacred Darshan 5 — Sacred Shrine Darshan',
+    },
+    description: {
+      hi: 'प्रातः-संध्या नितनेम, चौका आरती और शांत सत्यनाम ध्यान कक्ष के लिए सतगुरु कबीर साहेब जी की पावन भक्तिमयी झांकी।',
+      pb: 'ਪ੍ਰਭਾਤ-ਸੰਧਿਆ ਨਿਤਨੇਮ, ਚੌਕਾ ਆਰਤੀ ਅਤੇ ਸ਼ਾਂਤ ਸਤਯਨਾਮ ਧਿਆਨ ਕਕਸ਼ ਲਈ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦੀ ਪਾਵਨ ਭਗਤੀਮਈ ਝਾਕੀ।',
+      en: 'A devotional sanctuary wallpaper of Satguru Kabir Saheb ideal for daily Nitnem, Chouka Aarti, and peaceful Satyanaam contemplation.',
     },
     category: 'दिव्य दर्शन',
   },
@@ -102,9 +143,14 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
     id: 'local-sahebji-20',
     url: '/images/Sahebji_20.jpg',
     title: {
-      hi: 'संत परंपरा एवं आचार्य पावन स्वरूप',
-      pb: 'ਸੰਤ ਪਰੰਪਰਾ ਤੇ ਆਚਾਰੀਆ ਪਾਵਨ ਸਰੂਪ',
-      en: 'Acharya Parampara Sacred Portrait',
+      hi: 'सतगुरु कबीर साहेब एवं पावन आचार्य परंपरा दर्शन',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਤੇ ਪਾਵਨ ਆਚਾਰਯ ਪਰੰਪਰਾ ਦਰਸ਼ਨ',
+      en: 'Satguru Kabir Saheb & Sacred Acharya Parampara Darshan',
+    },
+    description: {
+      hi: 'सतगुरु कबीर साहेब, धनी धर्मदास साहेब एवं पावन वंश बयालीस आचार्य परंपरा की दिव्य आध्यात्मिक झांकी जो सत्यनाम मार्ग का मार्गदर्शन करती है।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ, ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਅਤੇ ਪਾਵਨ ਵੰਸ਼ ਬਿਆਲੀਸ ਆਚਾਰਯ ਪਰੰਪਰਾ ਦੀ ਦਿਵਯ ਝਾਕੀ ਜੋ ਸਤਯਨਾਮ ਮਾਰਗ ਦਾ ਮਾਰਗਦਰਸ਼ਨ ਕਰਦੀ ਹੈ।',
+      en: 'A reverent spiritual portrayal honoring Satguru Kabir Saheb, Dhani Dharmadas Saheb, and the sacred Acharya lineage illuminating the path of Satyanaam.',
     },
     category: 'आचार्य परंपरा',
   },
@@ -112,9 +158,14 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
     id: 'local-ulta-variksh',
     url: '/images/Ulta_variksh.jpg',
     title: {
-      hi: 'उल्टा वृक्ष (मूल सिद्धांत चित्रण)',
-      pb: 'ਉਲਟਾ ਰੁੱਖ (ਮੂਲ ਸਿਧਾਂਤ ਚਿੱਤਰ)',
-      en: 'Inverted Tree (Mool Siddhant Diagram)',
+      hi: 'उल्टा वृक्ष — सतगुरु कबीर साहेब मूल सिद्धांत चित्रण',
+      pb: 'ਉਲਟਾ ਰੁੱਖ — ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਮੂਲ ਸਿਧਾਂਤ ਚਿੱਤਰਣ',
+      en: 'Ulta Variksh (Inverted Tree) — Fundamental Spiritual Diagram',
+    },
+    description: {
+      hi: 'अमरलोक के सत्यनाम रूपी परम मूल से उत्पन्न सृष्टि और सुरति-पंथ के गहन अध्यात्म को दर्शाने वाला पारंपरिक उल्टा वृक्ष तत्व-ज्ञान चित्र।',
+      pb: 'ਅਮਰਲੋਕ ਦੇ ਸਤਯਨਾਮ ਰੂਪੀ ਪਰਮ ਮੂਲ ਤੋਂ ਉਤਪੰਨ ਸ੍ਰਿਸ਼ਟੀ ਅਤੇ ਸੁਰਤਿ-ਮਾਰਗ ਦੇ ਗਹਿਰੇ ਅਧਿਆਤਮ ਨੂੰ ਦਰਸਾਉਂਦਾ ਪਰੰਪਰਾਗਤ ਉਲਟਾ ਰੁੱਖ ਤੱਤ-ਗਿਆਨ ਚਿੱਤਰ।',
+      en: 'The traditional Kabir Panth metaphysical illustration of the Inverted Tree, depicting creation rooted above in Amarlok and the ascent of consciousness through Satyanaam.',
     },
     category: 'मूल सिद्धांत',
   },
@@ -122,9 +173,14 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
     id: 'local-logo-main',
     url: '/images/saheb_world_logo_main.jpg',
     title: {
-      hi: 'साहेब वर्ल्ड मुख्य पावन प्रतीक चिन्ह',
-      pb: 'ਸਾਹੇਬ ਵਰਲਡ ਮੁੱਖ ਪਾਵਨ ਪ੍ਰਤੀਕ',
-      en: 'Saheb World Official Emblem',
+      hi: 'साहेब वर्ल्ड — मुख्य पावन प्रतीक चिन्ह',
+      pb: 'ਸਾਹੇਬ ਵਰਲਡ — ਮੁੱਖ ਪਾਵਨ ਪ੍ਰਤੀਕ ਚਿੰਨ੍ਹ',
+      en: 'Saheb World — Official Sacred Emblem',
+    },
+    description: {
+      hi: 'सत्यनाम, सतगुरु कबीर साहेब एवं अमरलोक की पावन स्मृति को समर्पित साहेब वर्ल्ड का आधिकारिक दिव्य प्रतीक चिन्ह।',
+      pb: 'ਸਤਯਨਾਮ, ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਤੇ ਅਮਰਲੋਕ ਦੀ ਪਾਵਨ ਯਾਦ ਨੂੰ ਸਮਰਪਿਤ ਸਾਹੇਬ ਵਰਲਡ ਦਾ ਅਧਿਕਾਰਤ ਦਿਵਯ ਪ੍ਰਤੀਕ ਚਿੰਨ੍ਹ।',
+      en: 'The official sacred emblem of Saheb World dedicated to Satyanaam, Satguru Kabir Saheb, and the eternal teachings of Amarlok.',
     },
     category: 'प्रतीक चिन्ह',
   },
@@ -132,9 +188,14 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
     id: 'local-seal-pb',
     url: '/images/seal_01.jpg',
     title: {
-      hi: 'पावन राजमुद्रा (पंजाबी)',
-      pb: 'ਪਾਵਨ ਰਾਜਮੁਦਰਾ (ਪੰਜਾਬੀ)',
-      en: 'Sacred Seal (Punjabi)',
+      hi: 'साहेब वर्ल्ड पावन राजमुद्रा (पंजाबी संस्करण)',
+      pb: 'ਸਾਹੇਬ ਵਰਲਡ ਪਾਵਨ ਰਾਜਮੁਦਰਾ (ਪੰਜਾਬੀ ਸੰਸਕਰਣ)',
+      en: 'Saheb World Sacred Seal (Punjabi Edition)',
+    },
+    description: {
+      hi: 'पंजाबी (गुरुमुखी) साधना प्रमाणपत्रों और पावन समर्पण पत्रों पर अंकित होने वाली सत्यनाम एवं साहेब बंदगी की आधिकारिक राजमुद्रा।',
+      pb: 'ਪੰਜਾਬੀ (ਗੁਰਮੁਖੀ) ਸਾਧਨਾ ਸਰਟੀਫਿਕੇਟਾਂ ਅਤੇ ਪਾਵਨ ਸਮਰਪਣ ਪੱਤਰਾਂ ਉੱਤੇ ਅੰਕਿਤ ਹੋਣ ਵਾਲੀ ਸਤਯਨਾਮ ਤੇ ਸਾਹੇਬ ਬੰਦਗੀ ਦੀ ਅਧਿਕਾਰਤ ਰਾਜਮੁਦਰਾ।',
+      en: 'The official Gurmukhi ceremonial seal of Satyanaam and Saheb Bandagi imprinted upon Punjabi Swadhyay certificates and dedication cards.',
     },
     category: 'प्रमाणपत्र मुहर',
   },
@@ -142,9 +203,14 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
     id: 'local-seal-hi',
     url: '/images/seal_02.jpg',
     title: {
-      hi: 'पावन राजमुद्रा (हिन्दी)',
-      pb: 'ਪਾਵਨ ਰਾਜਮੁਦਰਾ (ਹਿੰਦੀ)',
-      en: 'Sacred Seal (Hindi)',
+      hi: 'साहेब वर्ल्ड पावन राजमुद्रा (हिन्दी संस्करण)',
+      pb: 'ਸਾਹੇਬ ਵਰਲਡ ਪਾਵਨ ਰਾਜਮੁਦਰਾ (ਹਿੰਦੀ ਸੰਸਕਰਣ)',
+      en: 'Saheb World Sacred Seal (Hindi Edition)',
+    },
+    description: {
+      hi: 'हिन्दी स्वाध्याय प्रमाणपत्रों, साखी कार्ड्स और पावन आध्यात्मिक सम्मान पत्रों की प्रामाणिक सतगुरु कबीर साहेब राजमुद्रा।',
+      pb: 'ਹਿੰਦੀ ਸਵਾਧਿਆਏ ਸਰਟੀਫਿਕੇਟਾਂ, ਸਾਖੀ ਕਾਰਡਾਂ ਅਤੇ ਪਾਵਨ ਅਧਿਆਤਮਕ ਸਨਮਾਨ ਪੱਤਰਾਂ ਦੀ ਪ੍ਰਮਾਣਿਕ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਰਾਜਮੁਦਰਾ।',
+      en: 'The authentic Devanagari ceremonial seal of Satguru Kabir Saheb gracing Hindi Swadhyay certificates and sacred scripture keepsakes.',
     },
     category: 'प्रमाणपत्र मुहर',
   },
@@ -152,9 +218,14 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
     id: 'local-seal-en',
     url: '/images/seal_03.jpg',
     title: {
-      hi: 'पावन राजमुद्रा (अंग्रेज़ी)',
-      pb: 'ਪਾਵਨ ਰਾਜਮੁਦਰਾ (ਅੰਗਰੇਜ਼ੀ)',
-      en: 'Sacred Seal (English)',
+      hi: 'साहेब वर्ल्ड पावन राजमुद्रा (अंग्रेज़ी संस्करण)',
+      pb: 'ਸਾਹੇਬ ਵਰਲਡ ਪਾਵਨ ਰਾਜਮੁਦਰਾ (ਅੰਗਰੇਜ਼ੀ ਸੰਸਕਰਣ)',
+      en: 'Saheb World Sacred Seal (English Edition)',
+    },
+    description: {
+      hi: 'अंग्रेज़ी स्वाध्याय प्रमाणपत्रों और वैश्विक साधक समुदाय के पावन दस्तावेजों के लिए सत्यनाम व साहेब बंदगी की आधिकारिक राजमुद्रा।',
+      pb: 'ਅੰਗਰੇਜ਼ੀ ਸਵਾਧਿਆਏ ਸਰਟੀਫਿਕੇਟਾਂ ਅਤੇ ਵਿਸ਼ਵ-ਵਿਆਪੀ ਸਾਧਕ ਭਾਈਚਾਰੇ ਦੇ ਪਾਵਨ ਦਸਤਾਵੇਜ਼ਾਂ ਲਈ ਸਤਯਨਾਮ ਤੇ ਸਾਹੇਬ ਬੰਦਗੀ ਦੀ ਅਧਿਕਾਰਤ ਰਾਜਮੁਦਰਾ।',
+      en: 'The official English ceremonial seal of Satyanaam and Saheb Bandagi used across global Swadhyay certificates and devotional publications.',
     },
     category: 'प्रमाणपत्र मुहर',
   },
@@ -387,6 +458,9 @@ export function mapCloudinaryToLocalAsset(
   if (/Satguru(?:_ji)?[_\s-]*0?1(?=[._/?#-]|$)/i.test(trimmed)) {
     return '/images/Charoyug_01.jpg';
   }
+  if (/Satguru_ji_04/i.test(trimmed)) {
+    return '/images/Satguruji_04.jpg';
+  }
 
   if (!/cloudinary\.com/i.test(trimmed)) {
     return trimmed;
@@ -397,6 +471,7 @@ export function mapCloudinaryToLocalAsset(
   if (lower.includes('seal_01')) return '/images/seal_01.jpg';
   if (lower.includes('seal_02')) return '/images/seal_02.jpg';
   if (lower.includes('seal_03')) return '/images/seal_03.jpg';
+  if (lower.includes('charo_yug_sahebji_01')) return '/images/charo_yug_sahebji_01.jpg';
   if (lower.includes('charoyug_01')) return '/images/Charoyug_01.jpg';
   if (lower.includes('satguru_ji_02')) return '/images/Satguru_ji_02.jpg';
   if (lower.includes('satguru_ji_03')) return '/images/Satguru_ji_03.jpg';

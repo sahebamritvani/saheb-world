@@ -203,7 +203,7 @@ export const DAS_SUTRAS_METADATA = {
   },
   subtitle: {
     hi: 'सतगुरु कबीर साहेब की अमर चेतना से उपजे १० आत्म-जागृति सूत्र — भावार्थ एवं जीवन संदेश',
-    pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਅਮਰ ਚੇਤਨਾ ਤੋਂ ਪ੍ਰਗਟ ਹੋਏ ੧੦ ਆਤਮ-ਜਾਗ੍ਰਿਤੀ ਸੂਤਰ — ਭਾਵਾਰਥ ਅਤੇ ਜੀਵਨ ਸੰਦੇਸ਼',
+    pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਅਮਰ ਚੇਤਨਾ ਤੋਂ ਪ੍ਰਗਟ ਹੋਏ ੧੦ ਆਤਮ-ਜਾਗ੍ਰਿਤੀ ਸੂਤਰ — ਭਾਵਾਰਥ ਅਤੇ ਜੀਵਨ ਸੰਦੇਸ਼',
     en: '10 divine awakening sutras from Satguru Kabir Saheb — Meaning and Life Message',
   },
   bhavarthLabel: {

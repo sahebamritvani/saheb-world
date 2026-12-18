@@ -52,7 +52,7 @@ export const SAKHIS_SWAARATH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे हृदय से स्वार्थ की भावना को मिटाकर निष्काम प्रेम और सेवा का पावन गुण प्रदान कीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਮਨ ਵਿੱਚੋਂ ਸਵਾਰਥ ਕੱਢ ਕੇ ਨਿਰਸਵਾਰਥ ਪ੍ਰੇਮ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਮਨ ਵਿੱਚੋਂ ਸਵਾਰਥ ਕੱਢ ਕੇ ਨਿਰਸਵਾਰਥ ਪ੍ਰੇਮ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Purge all selfishness from my heart and bless me with the jewel of unconditioned love.'
     },
     quiz: []
@@ -105,12 +105,12 @@ export const SAKHIS_SWAARATH_KO_ANG: Sakhi[] = [
     },
     practicalApplication: {
       hi: 'संसार की झूठी प्रशंसा और चापलूसी से दूर रहें; केवल सत्य और निष्कामता के मार्ग पर दृढ़ रहें।',
-      pb: devanagariToGurmukhi('ਝੂਠੀ ਖ਼ੁਸ਼ਾਮਦ ਤੋਂ ਬਚੋ ਅਤੇ ਸਤਿਗੁਰੂ ਦੇ ਸੱਚੇ ਗਿਆਨ ਵਿੱਚ ਦ੍ਰਿੜ੍ਹ ਰਹੋ।'),
+      pb: devanagariToGurmukhi('ਝੂਠੀ ਖ਼ੁਸ਼ਾਮਦ ਤੋਂ ਬਚੋ ਅਤੇ ਸਤਗੁਰੂ ਦੇ ਸੱਚੇ ਗਿਆਨ ਵਿੱਚ ਦ੍ਰਿੜ੍ਹ ਰਹੋ।'),
       en: 'Shun artificial social flattery; remain unperturbed and steadfast in divine truth.'
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! संसार के दिखावटी मान-अपमान से परे मुझे अपनी निष्काम भक्ति का वरदान दीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਲੋਕ-ਦਿਖਾਵੇ ਤੋਂ ਬਚਾ ਕੇ ਆਪਣੀ ਸੱਚੀ ਭਗਤੀ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਲੋਕ-ਦਿਖਾਵੇ ਤੋਂ ਬਚਾ ਕੇ ਆਪਣੀ ਸੱਚੀ ਭਗਤੀ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Deliver me from the snare of worldly applause and establish me in pure devotion.'
     },
     quiz: []
@@ -164,7 +164,7 @@ export const SAKHIS_SWAARATH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे दीनानाथ सतगुरु! मेरा इस संसार में आपके सिवा कोई दूसरा आधार नहीं है, मुझे अपने चरणों में संभाले रखिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਦੀਨਾਨਾਥ ਸਤਿਗੁਰੂ! ਮੇਰਾ ਤੁਹਾਡੇ ਬਿਨਾਂ ਕੋਈ ਆਸਰਾ ਨਹੀਂ, ਮੈਨੂੰ ਆਪਣੇ ਚਰਨਾਂ ਵਿੱਚ ਥਾਂ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਦੀਨਾਨਾਥ ਸਤਗੁਰੂ! ਮੇਰਾ ਤੁਹਾਡੇ ਬਿਨਾਂ ਕੋਈ ਆਸਰਾ ਨਹੀਂ, ਮੈਨੂੰ ਆਪਣੇ ਚਰਨਾਂ ਵਿੱਚ ਥਾਂ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru, Protector of the Meek! You alone are my sole refuge; keep me anchored at Your feet.'
     },
     quiz: []
@@ -219,7 +219,7 @@ export const SAKHIS_SWAARATH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु! मेरे मन की समस्त दुविधाओं को मिटाकर मुझे अपनी एकनिष्ठ भक्ति और प्रेम प्रदान कीजिए। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੀ ਦੁਚਿੱਤੀ ਮਿਟਾ ਕੇ ਮੈਨੂੰ ਆਪਣੇ ਨਾਮ ਵਿੱਚ ਲੀਨ ਕਰੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਸਤਗੁਰੂ! ਮੇਰੀ ਦੁਚਿੱਤੀ ਮਿਟਾ ਕੇ ਮੈਨੂੰ ਆਪਣੇ ਨਾਮ ਵਿੱਚ ਲੀਨ ਕਰੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Satguru! Dissolve all duality and hesitation in my mind, and bestow undivided devotion.'
     },
     quiz: []
@@ -276,7 +276,7 @@ export const SAKHIS_SWAARATH_KO_ANG: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे करतार सतगुरु! मुझे निष्काम भक्ति का वरदान दीजिए ताकि मेरी कोई कामना न रहे, केवल आपकी प्रसन्नता ही मेरा लक्ष्य हो। साहेब बंदगी साहेब!',
-      pb: devanagariToGurmukhi('ਹੇ ਕਰਤਾਰ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਨਿਸ਼ਕਾਮ ਭਗਤੀ ਬਖਸ਼ੋ ਤਾਂ ਜੋ ਮੈਂ ਸਦਾ ਤੁਹਾਡੀ ਰਜ਼ਾ ਵਿੱਚ ਰਹਾਂ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
+      pb: devanagariToGurmukhi('ਹੇ ਕਰਤਾਰ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਨਿਸ਼ਕਾਮ ਭਗਤੀ ਬਖਸ਼ੋ ਤਾਂ ਜੋ ਮੈਂ ਸਦਾ ਤੁਹਾਡੀ ਰਜ਼ਾ ਵਿੱਚ ਰਹਾਂ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!'),
       en: 'O Creator Satguru! Grant me the boon of desireless devotion, so Your divine joy is my only purpose.'
     },
     quiz: []

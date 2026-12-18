@@ -19,7 +19,7 @@ export const STARTER_SAKHIS: Sakhi[] = [
     transliteration: 'Guru Govinda do-u khade, kake lagu paye. Balihari Guru aapne, Govind diyo bataye.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि जब हमारे समक्ष गुरु और ईश्वर (गोविंद) दोनों साक्षात प्रकट खड़े हों, तो हमारे मन में संशय हुआ कि पहले किसके चरण स्पर्श करें? तब विवेक जागा कि हम अपने सतगुरु पर बलिहारी हैं, क्योंकि यदि सतगुरु कृपा न करते, तो हमें ईश्वर की पहचान और उनका बोध कभी प्राप्त न होता। अतः गुरु का स्थान सर्वोपरि है।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਜੇਕਰ ਸਾਡੇ ਸਨਮੁੱਖ ਗੁਰੂ ਅਤੇ ਪ੍ਰਮਾਤਮਾ (ਗੋਵਿੰਦ) ਦੋਵੇਂ ਖੜ੍ਹੇ ਹੋਣ, ਤਾਂ ਅਸੀਂ ਪਹਿਲਾਂ ਕਿਸ ਦੇ ਚਰਨ ਛੋਹੀਏ? ਅੰਤ ਵਿੱਚ ਅਸੀਂ ਆਪਣੇ ਸਤਿਗੁਰੂ ਅੱਗੇ ਸਿਰ ਝੁਕਾਉਂਦੇ ਹਾਂ, ਕਿਉਂਕਿ ਸਤਿਗੁਰੂ ਜੀ ਦੀ ਬਖਸ਼ਿਸ਼ ਸਦਕਾ ਹੀ ਸਾਨੂੰ ਪ੍ਰਮਾਤਮਾ ਦਾ ਗਿਆਨ ਅਤੇ ਦਰਸ਼ਨ ਨਸੀਬ ਹੋਇਆ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਜੇਕਰ ਸਾਡੇ ਸਨਮੁੱਖ ਗੁਰੂ ਅਤੇ ਪ੍ਰਮਾਤਮਾ (ਗੋਵਿੰਦ) ਦੋਵੇਂ ਖੜ੍ਹੇ ਹੋਣ, ਤਾਂ ਅਸੀਂ ਪਹਿਲਾਂ ਕਿਸ ਦੇ ਚਰਨ ਛੋਹੀਏ? ਅੰਤ ਵਿੱਚ ਅਸੀਂ ਆਪਣੇ ਸਤਗੁਰੂ ਅੱਗੇ ਸਿਰ ਝੁਕਾਉਂਦੇ ਹਾਂ, ਕਿਉਂਕਿ ਸਤਗੁਰੂ ਜੀ ਦੀ ਬਖਸ਼ਿਸ਼ ਸਦਕਾ ਹੀ ਸਾਨੂੰ ਪ੍ਰਮਾਤਮਾ ਦਾ ਗਿਆਨ ਅਤੇ ਦਰਸ਼ਨ ਨਸੀਬ ਹੋਇਆ ਹੈ।',
       en: 'Satguru Kabir Saheb reveals: If both the Satguru and the Supreme Lord stand before us, at whose feet should we bow first? We surrender wholeheartedly unto our Satguru, for without the grace and light of the Guru, we would never have recognized the Divine.',
     },
     wordMeanings: {
@@ -63,12 +63,12 @@ export const STARTER_SAKHIS: Sakhi[] = [
     },
     samarpanPrayer: {
       hi: 'हे सतगुरु कबीर साहेब! आपके पावन वचनों से ही हमें सत्यनाम का मर्म मिला है। हमारे भीतर का अज्ञान और अहंकार शांत हो, और हमारा हृदय सदा आपके चरणों में समर्पित रहे। साहेब बंदगी साहेब!',
-      pb: 'ਹੇ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਆਪ ਜੀ ਦੀ ਮਿਹਰ ਨਾਲ ਹੀ ਸਾਨੂੰ ਸਤਯਨਾਮ ਦਾ ਰਸ ਮਿਲਿਆ ਹੈ। ਸਾਡੇ ਅੰਦਰਲਾ ਹੰਕਾਰ ਮਿਟੇ ਤੇ ਸਾਡਾ ਚਿੱਤ ਸਦਾ ਆਪ ਜੀ ਦੇ ਚਰਨਾਂ ਨਾਲ ਜੁੜਿਆ ਰਹੇ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      pb: 'ਹੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਆਪ ਜੀ ਦੀ ਮਿਹਰ ਨਾਲ ਹੀ ਸਾਨੂੰ ਸਤਯਨਾਮ ਦਾ ਰਸ ਮਿਲਿਆ ਹੈ। ਸਾਡੇ ਅੰਦਰਲਾ ਹੰਕਾਰ ਮਿਟੇ ਤੇ ਸਾਡਾ ਚਿੱਤ ਸਦਾ ਆਪ ਜੀ ਦੇ ਚਰਨਾਂ ਨਾਲ ਜੁੜਿਆ ਰਹੇ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
       en: 'O Satguru Kabir Saheb! Through your divine grace alone, the nectar of Satyanaam is revealed to us. Dissolve our inner ego, and grant us steady shelter in pure awareness. Saheb Bandagi Saheb!',
     },
     contextNote: {
       hi: 'यह साखी सतगुरु कबीर साहेब की गुरु-महिमा का मूल आधार है, जो साधन और साध्य के बीच गुरु की अनिवार्यता सिद्ध करती है।',
-      pb: 'ਇਹ ਸਾਖੀ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਗੁਰੂ-ਮਹਿਮਾ ਦਾ ਕੇਂਦਰੀ ਧੁਰਾ ਹੈ ਜੋ ਸਤਿਗੁਰੂ ਦੀ ਸਰਵਉੱਚਤਾ ਦਰਸਾਉਂਦੀ ਹੈ।',
+      pb: 'ਇਹ ਸਾਖੀ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਗੁਰੂ-ਮਹਿਮਾ ਦਾ ਕੇਂਦਰੀ ਧੁਰਾ ਹੈ ਜੋ ਸਤਗੁਰੂ ਦੀ ਸਰਵਉੱਚਤਾ ਦਰਸਾਉਂਦੀ ਹੈ।',
       en: 'This foundational sakhi highlights why the enlightened Master is honored before all else: because without the lens of the Satguru, Truth remains unseen.',
     },
     quiz: [
@@ -76,18 +76,18 @@ export const STARTER_SAKHIS: Sakhi[] = [
         id: 'q1-1',
         question: {
           hi: 'सतगुरु कबीर साहेब के अनुसार गुरु और गोविंद दोनों के समक्ष होने पर पहले किसके चरण छूने चाहिए?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਗੁਰੂ ਅਤੇ ਗੋਵਿੰਦ ਦੋਵਾਂ ਦੇ ਸਨਮੁੱਖ ਹੋਣ ਤੇ ਪਹਿਲਾਂ ਕਿਸ ਦੇ ਚਰਨ ਛੋਹਣੇ ਚਾਹੀਦੇ ਹਨ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਗੁਰੂ ਅਤੇ ਗੋਵਿੰਦ ਦੋਵਾਂ ਦੇ ਸਨਮੁੱਖ ਹੋਣ ਤੇ ਪਹਿਲਾਂ ਕਿਸ ਦੇ ਚਰਨ ਛੋਹਣੇ ਚਾਹੀਦੇ ਹਨ?',
           en: 'According to Satguru Kabir Saheb, when both Guru and Govind stand before you, whose feet should you touch first?',
         },
         options: {
           hi: ['गोविंद (ईश्वर) के', 'सतगुरु के', 'दोनों के एक साथ बिना सोचे', 'किसी के भी नहीं'],
-          pb: ['ਗੋਵਿੰਦ (ਪ੍ਰਮਾਤਮਾ) ਦੇ', 'ਸਤਿਗੁਰੂ ਦੇ', 'ਦੋਵਾਂ ਦੇ ਇਕੱਠੇ ਬਿਨਾਂ ਸੋਚੇ', 'ਕਿਸੇ ਦੇ ਵੀ ਨਹੀਂ'],
+          pb: ['ਗੋਵਿੰਦ (ਪ੍ਰਮਾਤਮਾ) ਦੇ', 'ਸਤਗੁਰੂ ਦੇ', 'ਦੋਵਾਂ ਦੇ ਇਕੱਠੇ ਬਿਨਾਂ ਸੋਚੇ', 'ਕਿਸੇ ਦੇ ਵੀ ਨਹੀਂ'],
           en: ['Govind (God)', 'Satguru (The Master)', 'Neither one', 'Whoever is closer'],
         },
         correctIndex: 1,
         explanation: {
           hi: 'सतगुरु के चरण पहले पूज्य हैं, क्योंकि गुरु की कृपा के बिना गोविंद की प्राप्ति और पहचान संभव नहीं थी।',
-          pb: 'ਸਤਿਗੁਰੂ ਦੇ ਚਰਨ ਪਹਿਲਾਂ ਪੂਜਣਯੋਗ ਹਨ ਕਿਉਂਕਿ ਗੁਰੂ ਦੀ ਕਿਰਪਾ ਤੋਂ ਬਿਨਾਂ ਪ੍ਰਮਾਤਮਾ ਦੀ ਪ੍ਰਾਪਤੀ ਅਸੰਭਵ ਸੀ।',
+          pb: 'ਸਤਗੁਰੂ ਦੇ ਚਰਨ ਪਹਿਲਾਂ ਪੂਜਣਯੋਗ ਹਨ ਕਿਉਂਕਿ ਗੁਰੂ ਦੀ ਕਿਰਪਾ ਤੋਂ ਬਿਨਾਂ ਪ੍ਰਮਾਤਮਾ ਦੀ ਪ੍ਰਾਪਤੀ ਅਸੰਭਵ ਸੀ।',
           en: 'The Satguru is revered first because without the Guru’s grace, the vision and realization of Govind would be impossible.',
         },
       },
@@ -114,18 +114,18 @@ export const STARTER_SAKHIS: Sakhi[] = [
         id: 'q1-3',
         question: {
           hi: 'सतगुरु कबीर साहेब ने ईश्वर की पहचान कराने का श्रेय किसे दिया है?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਪ੍ਰਮਾਤਮਾ ਦੀ ਪਛਾਣ ਕਰਾਉਣ ਦਾ ਸਿਹਰਾ ਕਿਸ ਨੂੰ ਦਿੱਤਾ ਹੈ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਪ੍ਰਮਾਤਮਾ ਦੀ ਪਛਾਣ ਕਰਾਉਣ ਦਾ ਸਿਹਰਾ ਕਿਸ ਨੂੰ ਦਿੱਤਾ ਹੈ?',
           en: 'To whom does Satguru Kabir Saheb attribute the revelation and recognition of God?',
         },
         options: {
           hi: ['केवल शास्त्रों के पठन को', 'अपने सतगुरु की कृपा को', 'अपनी शारीरिक शक्ति को', 'सांसारिक मित्रों को'],
-          pb: ['ਕੇਵਲ ਧਾਰਮਿਕ ਪੁਸਤਕਾਂ ਨੂੰ', 'ਆਪਣੇ ਸਤਿਗੁਰੂ ਜੀ ਦੀ ਕਿਰਪਾ ਨੂੰ', 'ਆਪਣੀ ਸਰੀਰਕ ਤਾਕਤ ਨੂੰ', 'ਸੰਸਾਰਕ ਮਿੱਤਰਾਂ ਨੂੰ'],
+          pb: ['ਕੇਵਲ ਧਾਰਮਿਕ ਪੁਸਤਕਾਂ ਨੂੰ', 'ਆਪਣੇ ਸਤਗੁਰੂ ਜੀ ਦੀ ਕਿਰਪਾ ਨੂੰ', 'ਆਪਣੀ ਸਰੀਰਕ ਤਾਕਤ ਨੂੰ', 'ਸੰਸਾਰਕ ਮਿੱਤਰਾਂ ਨੂੰ'],
           en: ['Mere bookish knowledge', 'The grace and guidance of Satguru', 'Personal bodily strength', 'Social companions'],
         },
         correctIndex: 1,
         explanation: {
           hi: 'कहा गया है: "गोविंद दियो बताय" — गुरु ने ही गोविंद का भेद और मार्ग बताया है।',
-          pb: '"ਗੋਵਿੰਦ ਦੀਓ ਬਤਾਯ" — ਸਤਿਗੁਰੂ ਜੀ ਨੇ ਹੀ ਸੱਚੇ ਮਾਲਕ ਦਾ ਭੇਤ ਖੋਲ੍ਹ ਕੇ ਸਮਝਾਇਆ ਹੈ।',
+          pb: '"ਗੋਵਿੰਦ ਦੀਓ ਬਤਾਯ" — ਸਤਗੁਰੂ ਜੀ ਨੇ ਹੀ ਸੱਚੇ ਮਾਲਕ ਦਾ ਭੇਤ ਖੋਲ੍ਹ ਕੇ ਸਮਝਾਇਆ ਹੈ।',
           en: '"Govind diyo bataay" confirms that it is the Guru who unveils the true secret and presence of the Supreme.',
         },
       },
@@ -144,7 +144,7 @@ export const STARTER_SAKHIS: Sakhi[] = [
         correctIndex: 0,
         explanation: {
           hi: 'सच्चा साधक जानता है कि गुरु ही वह सेतु है जो जीव को ब्रह्म से मिलाता है।',
-          pb: 'ਸੱਚਾ ਸਾਧਕ ਜਾਣਦਾ ਹੈ ਕਿ ਸਤਿਗੁਰੂ ਹੀ ਉਹ ਪੁਲ ਹੈ ਜੋ ਜੀਵ ਨੂੰ ਪ੍ਰਮਾਤਮਾ ਨਾਲ ਜੋੜਦਾ ਹੈ।',
+          pb: 'ਸੱਚਾ ਸਾਧਕ ਜਾਣਦਾ ਹੈ ਕਿ ਸਤਗੁਰੂ ਹੀ ਉਹ ਪੁਲ ਹੈ ਜੋ ਜੀਵ ਨੂੰ ਪ੍ਰਮਾਤਮਾ ਨਾਲ ਜੋੜਦਾ ਹੈ।',
           en: 'The true seeker recognizes that the Satguru is the living bridge connecting the individual soul to the Supreme Truth.',
         },
       },
@@ -152,7 +152,7 @@ export const STARTER_SAKHIS: Sakhi[] = [
         id: 'q1-5',
         question: {
           hi: 'सतगुरु कबीर साहेब की इस साखी का संबंध किस ग्रंथ अंग से है?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਇਸ ਸਾਖੀ ਦਾ ਸੰਬੰਧ ਕਿਸ ਅੰਗ ਨਾਲ ਹੈ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਇਸ ਸਾਖੀ ਦਾ ਸੰਬੰਧ ਕਿਸ ਅੰਗ ਨਾਲ ਹੈ?',
           en: 'Which section (Ang) of Satguru Kabir Saheb’s Sakhi Sangrah does this couplet belong to?',
         },
         options: {

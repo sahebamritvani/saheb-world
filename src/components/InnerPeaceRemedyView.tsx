@@ -38,7 +38,7 @@ const REMEDIES_DATA: RemedyItem[] = [
     },
     remedy: {
       hi: 'काल और भय से मुक्ति केवल सत्यनाम के आश्रय से संभव है। निर्भीक हो जाएं।',
-      en: 'Liberation from fear is found under Satnaam shelter. Be fearless.',
+      en: 'Liberation from fear is found under Satyanaam shelter. Be fearless.',
       pb: 'ਭੈ ਤੋਂ ਮੁਕਤੀ ਸਤਯਨਾਮ ਦੇ ਆਸ਼ਰੇ ਨਾਲ ਸੰਭਵ ਹੈ।'
     }
   },

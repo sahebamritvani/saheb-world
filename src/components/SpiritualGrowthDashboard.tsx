@@ -293,7 +293,7 @@ export const SpiritualGrowthDashboard: React.FC<SpiritualGrowthDashboardProps> =
 
   // 10 Steps Metadata
   const tenStepsMeta = [
-    { step: 1, title: language === 'hi' ? 'पावन मंगलाचरण' : language === 'pb' ? 'ਪਾਵਨ ਮੰਗਲਾਚਰਣ' : 'Invocations', icon: '🙏', desc: language === 'pb' ? 'ਸਤਿਗੁਰੂ ਵੰਦਨਾ ਤੇ ਮੰਗਲਾਚਰਣ ਧਿਆਨ' : language === 'en' ? 'Satguru invocation & opening reverence' : 'सतगुरु वंदना व मंगलाचरण ध्यान' },
+    { step: 1, title: language === 'hi' ? 'पावन मंगलाचरण' : language === 'pb' ? 'ਪਾਵਨ ਮੰਗਲਾਚਰਣ' : 'Invocations', icon: '🙏', desc: language === 'pb' ? 'ਸਤਗੁਰੂ ਵੰਦਨਾ ਤੇ ਮੰਗਲਾਚਰਣ ਧਿਆਨ' : language === 'en' ? 'Satguru invocation & opening reverence' : 'सतगुरु वंदना व मंगलाचरण ध्यान' },
     { step: 2, title: language === 'hi' ? 'मूल साखी पाठ' : language === 'pb' ? 'ਮੂਲ ਸਾਖੀ ਪਾਠ' : 'Couplet Recitation', icon: '📜', desc: language === 'pb' ? 'ਪ੍ਰਮਾਣਿਕ ਬਾਣੀ ਦਾ ਸਸਵਰ ਪਾਠ' : language === 'en' ? 'Authentic recitation of original couplet' : 'प्रामाणिक वाणी का सस्वर पाठ' },
     { step: 3, title: language === 'hi' ? 'पद-छेद व शब्दार्थ' : language === 'pb' ? 'ਪਦ-ਛੇਦ ਤੇ ਸ਼ਬਦਾਰਥ' : 'Glossary Breakdown', icon: '🔍', desc: language === 'pb' ? 'ਔਖੇ ਸ਼ਬਦਾਂ ਦਾ ਸੰਧੀ-ਵਿਛੇਦ ਤੇ ਅਰਥ' : language === 'en' ? 'Word-by-word Sandhukkari glossary' : 'कठिन शब्दों का संधिविच्छेद व अर्थ' },
     { step: 4, title: language === 'hi' ? 'विस्तृत भावार्थ' : language === 'pb' ? 'ਵਿਸਤ੍ਰਿਤ ਭਾਵਾਰਥ' : 'Spiritual Meaning', icon: '💡', desc: language === 'pb' ? 'ਡੂੰਘੀ ਦਾਰਸ਼ਨਿਕ ਤੇ ਆਤਮਿਕ ਵਿਆਖਿਆ' : language === 'en' ? 'Deep philosophical & spiritual meaning' : 'गूढ़ दार्शनिक एवं आध्यात्मिक व्याख्या' },
@@ -302,7 +302,7 @@ export const SpiritualGrowthDashboard: React.FC<SpiritualGrowthDashboardProps> =
     { step: 7, title: language === 'hi' ? 'सुरति-शब्द योग साधना' : language === 'pb' ? 'ਸੁਰਤਿ-ਸ਼ਬਦ ਯੋਗ ਸਾਧਨਾ' : 'Surat-Shabad Meditation', icon: '🧘', desc: language === 'pb' ? 'ਅੰਦਰੂਨੀ ਅਨਹਦ ਧਿਆਨ ਸਾਧਨਾ' : language === 'en' ? 'Inner Anhad Surat-Shabad meditation' : 'आंतरिक अनहद ध्यान साधना' },
     { step: 8, title: language === 'hi' ? 'व्यवहारिक जीवन आचरण' : language === 'pb' ? 'ਵਿਵਹਾਰਕ ਆਚਰਣ' : 'Practical Conduct', icon: '🌿', desc: language === 'pb' ? 'ਰੋਜ਼ਾਨਾ ਜੀਵਨ ਵਿੱਚ ਕਬੀਰ ਉਪਦੇਸ਼' : language === 'en' ? 'Practical daily conduct & application' : 'दैनिक जीवन में कबीर उपदेश' },
     { step: 9, title: language === 'hi' ? 'आत्म-निरीक्षण प्रश्नोत्तरी' : language === 'pb' ? 'ਆਤਮ-ਨਿਰੀਖਣ' : 'Self-Introspection', icon: '🧭', desc: language === 'pb' ? 'ਵਿਵੇਕ ਪਰਖ ਤੇ ਆਤਮ-ਸਮੀਖਿਆ' : language === 'en' ? 'Self-introspection & knowledge quiz' : 'विवेक परीक्षण व आत्म-समीक्षा' },
-    { step: 10, title: language === 'hi' ? 'सतगुरु आशीर्वाद व संकल्प' : language === 'pb' ? 'ਸਤਿਗੁਰੂ ਆਸ਼ੀਰਵਾਦ' : 'Blessings & Pledge', icon: '🌸', desc: language === 'pb' ? 'ਪਾਵਨ ਸੰਕਲਪ ਅਤੇ ਗੁਰੂ-ਕ੍ਰਿਪਾ' : language === 'en' ? 'Sacred resolve & Satguru blessings' : 'पावन संकल्प ग्रहण व गुरु-कृपा' },
+    { step: 10, title: language === 'hi' ? 'सतगुरु आशीर्वाद व संकल्प' : language === 'pb' ? 'ਸਤਗੁਰੂ ਆਸ਼ੀਰਵਾਦ' : 'Blessings & Pledge', icon: '🌸', desc: language === 'pb' ? 'ਪਾਵਨ ਸੰਕਲਪ ਅਤੇ ਗੁਰੂ-ਕ੍ਰਿਪਾ' : language === 'en' ? 'Sacred resolve & Satguru blessings' : 'पावन संकल्प ग्रहण व गुरु-कृपा' },
   ];
 
   // --- DAILY SADHANA JOURNAL STATE ---
@@ -570,7 +570,7 @@ export const SpiritualGrowthDashboard: React.FC<SpiritualGrowthDashboardProps> =
                   {language === 'hi' ? 'पावन १०-चरणीय स्वाध्याय प्रगति' : language === 'pb' ? 'ਪਾਵਨ ੧੦-ਪੜਾਅ ਸਵਾਧਿਆਏ ਪ੍ਰਗਤੀ' : '10-Step Swadhyay Growth'}
                 </h3>
                 <p className="text-xs opacity-70 font-serif" style={{ color: theme.textSecondary }}>
-                  {language === 'hi' ? 'सतगुरु कबीर साहेब की वाणी के १० पावन सोपानों का गहन पठन एवं आत्मसात' : language === 'pb' ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਾਣੀ ਦੇ ੧੦ ਪਾਵਨ ਪੜਾਵਾਂ ਦਾ ਡੂੰਘਾ ਅਧਿਐਨ' : 'Deep contemplation across 10 sacred steps'}
+                  {language === 'hi' ? 'सतगुरु कबीर साहेब की वाणी के १० पावन सोपानों का गहन पठन एवं आत्मसात' : language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਾਣੀ ਦੇ ੧੦ ਪਾਵਨ ਪੜਾਵਾਂ ਦਾ ਡੂੰਘਾ ਅਧਿਐਨ' : 'Deep contemplation across 10 sacred steps'}
                 </p>
               </div>
 
@@ -816,7 +816,7 @@ export const SpiritualGrowthDashboard: React.FC<SpiritualGrowthDashboardProps> =
               💡 {language === 'hi'
                 ? 'आज सतगुरु कबीर साहेब की किस साखी अथवा स्वाध्याय पद ने आपके हृदय को स्पर्श किया? अपने संकल्प दर्ज करें।'
                 : language === 'pb'
-                ? 'ਅੱਜ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਕਿਸ ਸਾਖੀ ਜਾਂ ਸਵਾਧਿਆਏ ਨੇ ਤੁਹਾਡੇ ਹਿਰਦੇ ਨੂੰ ਛੂਹਿਆ? ਆਪਣੇ ਸੰਕਲਪ ਦਰਜ ਕਰੋ।'
+                ? 'ਅੱਜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਕਿਸ ਸਾਖੀ ਜਾਂ ਸਵਾਧਿਆਏ ਨੇ ਤੁਹਾਡੇ ਹਿਰਦੇ ਨੂੰ ਛੂਹਿਆ? ਆਪਣੇ ਸੰਕਲਪ ਦਰਜ ਕਰੋ।'
                 : 'What spiritual lesson touched your heart during today\'s Swadhyay?'}
             </p>
 
@@ -1020,7 +1020,7 @@ export const SpiritualGrowthDashboard: React.FC<SpiritualGrowthDashboardProps> =
               className="p-5 rounded-3xl border flex flex-col justify-center text-xs italic shadow-2xs"
             >
               <p style={{ color: theme.sacredMaroon }} className="font-bold mb-1">
-                💬 {language === 'hi' ? 'संत कबीर कर्मा उपदेश' : language === 'pb' ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਕਰਮ ਉਪਦੇਸ਼' : 'Guru Teachings on Karma'}
+                💬 {language === 'hi' ? 'संत कबीर कर्मा उपदेश' : language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਕਰਮ ਉਪਦੇਸ਼' : 'Guru Teachings on Karma'}
               </p>
               <p className="opacity-80 leading-snug">
                 {language === 'hi' 
@@ -1158,7 +1158,7 @@ export const SpiritualGrowthDashboard: React.FC<SpiritualGrowthDashboardProps> =
                   </h5>
                   <p className="text-[11px] opacity-70 px-4 max-w-sm font-serif">
                     {netKarmaScore >= 12 
-                      ? (language === 'hi' ? 'आपका मन सतगुरु कबीर साहेब के ज्ञान प्रकाश से पूर्ण प्रकाशित है। वासनाएं पराजित हुई हैं।' : language === 'pb' ? 'ਤੁਹਾਡਾ ਮਨ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਗਿਆਨ ਪ੍ਰਕਾਸ਼ ਨਾਲ ਰੌਸ਼ਨ ਹੈ।' : 'Your mind is lit by Satguru Kabir Saheb\'s divine guidance. Desires are conquered.') 
+                      ? (language === 'hi' ? 'आपका मन सतगुरु कबीर साहेब के ज्ञान प्रकाश से पूर्ण प्रकाशित है। वासनाएं पराजित हुई हैं।' : language === 'pb' ? 'ਤੁਹਾਡਾ ਮਨ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਗਿਆਨ ਪ੍ਰਕਾਸ਼ ਨਾਲ ਰੌਸ਼ਨ ਹੈ।' : 'Your mind is lit by Satguru Kabir Saheb\'s divine guidance. Desires are conquered.') 
                       : netKarmaScore >= 0 
                       ? (language === 'hi' ? 'संतुलित मार्ग। सत्संग मनन व सुमिरन द्वारा चित्त को और निर्मल करें।' : language === 'pb' ? 'ਸੰਤੁਲਿਤ ਮਾਰਗ। ਸਤਿਸੰਗ ਤੇ ਸਿਮਰਨ ਨਾਲ ਮਨ ਨੂੰ ਹੋਰ ਨਿਰਮਲ ਕਰੋ।' : 'A balanced path. Contemplation and chants will purify the consciousness further.') 
                       : (language === 'hi' ? 'क्रोध, मोह अथवा अहंकार विकार उग्र हैं। कबीर उपदेश श्रवण कर चित्त शांत करें।' : language === 'pb' ? 'ਕ੍ਰੋਧ, ਮੋਹ ਜਾਂ ਹੰਕਾਰ ਵਧੇ ਹੋਏ ਹਨ। ਬਾਣੀ ਸਿਮਰਨ ਨਾਲ ਮਨ ਸ਼ਾਂਤ ਕਰੋ।' : 'Vices are slightly elevated. Contemplate on couplets to soothe the mind.')}
@@ -1459,7 +1459,7 @@ export const SpiritualGrowthDashboard: React.FC<SpiritualGrowthDashboardProps> =
               {
                 title: language === 'pb' ? 'ਮੰਗਲਾਚਰਣ ਸਾਧਕ' : language === 'en' ? 'Invocation Seeker' : 'मंगलाचरण साधक',
                 level: 'Level 1',
-                desc: language === 'pb' ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਪਹਿਲੀ ਸਾਖੀ ਤੇ ਮੰਗਲਾਚਰਣ ਪਾਠ' : language === 'en' ? 'First couplet study and sacred invocation' : 'सतगुरु कबीर साहेब की प्रथम साखी व मंगलाचरण पाठ',
+                desc: language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਪਹਿਲੀ ਸਾਖੀ ਤੇ ਮੰਗਲਾਚਰਣ ਪਾਠ' : language === 'en' ? 'First couplet study and sacred invocation' : 'सतगुरु कबीर साहेब की प्रथम साखी व मंगलाचरण पाठ',
                 unlocked: stats.maxUnlockedStep >= 1,
                 icon: '🙏',
               },
@@ -1627,7 +1627,7 @@ export const SpiritualGrowthDashboard: React.FC<SpiritualGrowthDashboardProps> =
             className="p-4 rounded-2xl border text-center text-xs italic"
           >
             <p style={{ color: theme.sacredMaroon }} className="font-bold">
-              🙏 {language === 'hi' ? 'सतगुरु चरण कमलेभ्यो नमः — कोटि-कोटि धन्यवाद' : language === 'pb' ? 'ਸਤਿਗੁਰੂ ਚਰਨ ਕਮਲਾਂ ਵਿੱਚ ਨਮਸਕਾਰ — ਕੋਟਿ-ਕੋਟਿ ਧੰਨਵਾਦ' : 'Saheb Bandagi Saheb — Heartfelt Gratitude to the Seekers!'}
+              🙏 {language === 'hi' ? 'सतगुरु चरण कमलेभ्यो नमः — कोटि-कोटि धन्यवाद' : language === 'pb' ? 'ਸਤਗੁਰੂ ਚਰਨ ਕਮਲਾਂ ਵਿੱਚ ਨਮਸਕਾਰ — ਕੋਟਿ-ਕੋਟਿ ਧੰਨਵਾਦ' : 'Saheb Bandagi Saheb — Heartfelt Gratitude to the Seekers!'}
             </p>
           </div>
         </div>

@@ -1864,7 +1864,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
             </h1>
             <p className="text-xs sm:text-sm text-stone-700 dark:text-stone-300 max-w-2xl font-medium font-serif">
               {language === 'pb'
-                ? '੬ ਮੁੱਖ ਪ੍ਰਮਾਣਿਕ ਧਰਮ ਗ੍ਰੰਥ, ਸੰਧਿਆ ਆਰਤੀ, ਨਿਤਨੇਮ, ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਰਿਚਯ ਤੇ ਚਾਰੇ ਜੁੱਗ ਲੀਲਾਵਾਂ ਸਮੇਤ ਸਮੁੱਚਾ ਅਧਿਆਤਮਿਕ ਸੰਗ੍ਰਹਿ।'
+                ? '੬ ਮੁੱਖ ਪ੍ਰਮਾਣਿਕ ਧਰਮ ਗ੍ਰੰਥ, ਸੰਧਿਆ ਆਰਤੀ, ਨਿਤਨੇਮ, ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਰਿਚਯ ਤੇ ਚਾਰੇ ਜੁੱਗ ਲੀਲਾਵਾਂ ਸਮੇਤ ਸਮੁੱਚਾ ਅਧਿਆਤਮਿਕ ਸੰਗ੍ਰਹਿ।'
                 : language === 'en'
                 ? '6 Authentic Holy Scriptures, Sandhya Aarti, Nitnem, Satguru Kabir Saheb Biography & Four Yugas Leelas, and all sacred features.'
                 : '६ मुख्य प्रामाणिक धर्मग्रन्थ, संध्या आरती, नितनेम, सतगुरु कबीर साहेब परिचय एवं चारों युग लीलाएं सहित सम्पूर्ण आध्यात्मिक साधना संग्रह।'}
@@ -2097,7 +2097,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 </h3>
                 <p className="text-xs font-serif opacity-80">
                   {language === 'pb'
-                    ? 'ਸੰਧਿਆ ਆਰਤੀ, ਪ੍ਰਭਾਤ ਮੰਗਲ ਗਾਨ, ਸਤਿਗੁਰੂ ਦਿਵਯ ਆਦੇਸ਼ ਮਾਰਗਦਰਸ਼ਨ, ਪੰਚਾਮ੍ਰਿਤ ਨੇਮ ਤੇ ਸਾਧਨਾ ਟਰੈਕਰ ਸਮੇਤ ਸਮੁੱਚੇ ਪਵਿੱਤਰ ਸਾਧਨ।'
+                    ? 'ਸੰਧਿਆ ਆਰਤੀ, ਪ੍ਰਭਾਤ ਮੰਗਲ ਗਾਨ, ਸਤਗੁਰੂ ਦਿਵਯ ਆਦੇਸ਼ ਮਾਰਗਦਰਸ਼ਨ, ਪੰਚਾਮ੍ਰਿਤ ਨੇਮ ਤੇ ਸਾਧਨਾ ਟਰੈਕਰ ਸਮੇਤ ਸਮੁੱਚੇ ਪਵਿੱਤਰ ਸਾਧਨ।'
                     : language === 'en'
                     ? 'Direct access to Sandhya Aarti & Prabhat Gaan, Satguru Divine Guidance, Panchamrit Vows & Sadhana Tracker, and all core features.'
                     : 'संध्या आरती एवं प्रभात गान, सतगुरु दिव्य आदेश (मार्गदर्शन), पंचामृत नेम एवं साधना ट्रैकर सहित समस्त पावन आध्यात्मिक साधन।'}
@@ -2239,7 +2239,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                       style={{ color: theme.sacredMaroon }}
                       className="text-base sm:text-lg font-black font-serif tracking-wide group-hover:text-purple-700 transition"
                     >
-                      {language === 'pb' ? 'ਸਤਿਗੁਰੂ ਦਿਵਯ ਆਦੇਸ਼ (ਮਾਰਗਦਰਸ਼ਨ)' : language === 'en' ? 'Satguru Divine Guidance (Aadesh)' : 'सतगुरु दिव्य आदेश (मार्गदर्शन)'}
+                      {language === 'pb' ? 'ਸਤਗੁਰੂ ਦਿਵਯ ਆਦੇਸ਼ (ਮਾਰਗਦਰਸ਼ਨ)' : language === 'en' ? 'Satguru Divine Guidance (Aadesh)' : 'सतगुरु दिव्य आदेश (मार्गदर्शन)'}
                     </h4>
                     <p className="text-[0.6875rem] sm:text-xs opacity-80 mt-1 line-clamp-2 font-serif leading-relaxed">
                       {language === 'pb'
@@ -2339,7 +2339,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                       style={{ color: theme.sacredMaroon }}
                       className="text-base sm:text-lg font-black font-serif tracking-wide group-hover:text-pink-700 transition"
                     >
-                      {language === 'pb' ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸ਼ਬਦ-ਅੰਮ੍ਰਿਤ ਕੋਸ਼ (ਸ਼ਬਦਾਵਲੀ)' : language === 'en' ? 'Satguru Kabir Shabd-Amrit Kosha' : 'सतगुरु कबीर शब्द-अमृत कोश (शब्दावली)'}
+                      {language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸ਼ਬਦ-ਅੰਮ੍ਰਿਤ ਕੋਸ਼ (ਸ਼ਬਦਾਵਲੀ)' : language === 'en' ? 'Satguru Kabir Shabd-Amrit Kosha' : 'सतगुरु कबीर शब्द-अमृत कोश (शब्दावली)'}
                     </h4>
                     <p className="text-[0.6875rem] sm:text-xs opacity-80 mt-1 line-clamp-2 font-serif leading-relaxed">
                       {language === 'pb'
@@ -2389,7 +2389,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                       style={{ color: theme.sacredMaroon }}
                       className="text-base sm:text-lg font-black font-serif tracking-wide group-hover:text-amber-800 transition"
                     >
-                      {language === 'pb' ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਰਿਚਯ ਤੇ ਚਾਰੇ ਜੁੱਗ ਲੀਲਾਵਾਂ' : language === 'en' ? 'Satguru Kabir Saheb Biography & 4 Yugas Leelas' : 'सतगुरु कबीर साहेब परिचय एवं चारों युग लीलाएं'}
+                      {language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਰਿਚਯ ਤੇ ਚਾਰੇ ਜੁੱਗ ਲੀਲਾਵਾਂ' : language === 'en' ? 'Satguru Kabir Saheb Biography & 4 Yugas Leelas' : 'सतगुरु कबीर साहेब परिचय एवं चारों युग लीलाएं'}
                     </h4>
                     <p className="text-[0.6875rem] sm:text-xs opacity-80 mt-1 line-clamp-2 font-serif leading-relaxed">
                       {language === 'pb'
@@ -2807,7 +2807,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                     </h4>
                     <p className="text-xs sm:text-sm leading-relaxed font-serif opacity-90">
                       {language === 'pb'
-                        ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਸਾਖੀ ਸੰਗ੍ਰਹਿ ੬੦ ਪਾਵਨ ਅੰਗਾਂ ਵਿੱਚ ਵੰਡਿਆ ਹੋਇਆ ਸਭ ਤੋਂ ਵੱਡਾ ਤੇ ਪ੍ਰਮਾਣਿਕ ਆਤਮਿਕ ਗ੍ਰੰਥ ਹੈ। ਇਸ ਵਿੱਚ ਅਸੀਂ ਗੁਰੂ ਭਗਤੀ, ਸਤਯ, ਸੰਤੋਖ, ਵਿਵੇਕ ਅਤੇ ਕਾਲ-ਮਾਇਆ ਤੋਂ ਮੁਕਤੀ ਦੇ ਅਨਮੋਲ ਪ੍ਰਵਚਨ ਪੜ੍ਹਦੇ ਤੇ ਵਿਚਾਰਦੇ ਹਾਂ।'
+                        ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਸਾਖੀ ਸੰਗ੍ਰਹਿ ੬੦ ਪਾਵਨ ਅੰਗਾਂ ਵਿੱਚ ਵੰਡਿਆ ਹੋਇਆ ਸਭ ਤੋਂ ਵੱਡਾ ਤੇ ਪ੍ਰਮਾਣਿਕ ਆਤਮਿਕ ਗ੍ਰੰਥ ਹੈ। ਇਸ ਵਿੱਚ ਅਸੀਂ ਗੁਰੂ ਭਗਤੀ, ਸਤਯ, ਸੰਤੋਖ, ਵਿਵੇਕ ਅਤੇ ਕਾਲ-ਮਾਇਆ ਤੋਂ ਮੁਕਤੀ ਦੇ ਅਨਮੋਲ ਪ੍ਰਵਚਨ ਪੜ੍ਹਦੇ ਤੇ ਵਿਚਾਰਦੇ ਹਾਂ।'
                         : language === 'en'
                         ? 'Satguru Kabir Sakhi Sangrah is the most authoritative spiritual anthology spanning 60 sacred Angas. Through these divine couplets, we explore the eternal principles of Guru Bhakti, Truth, Contentment, Discrimination, and liberation from Illusion.'
                         : 'सतगुरु कबीर साहेब का साखी संग्रह ६० पावन अंगों में विभाजित सबसे बड़ा व प्रामाणिक आध्यात्मिक ग्रंथ है। इन पावन पदों व दोहों के माध्यम से हम गुरु भक्ति, सत्य, संतोष, विवेक और काल-माया से मुक्ति के गूढ़ रहस्यों का अध्ययन करते हैं।'}
@@ -2951,7 +2951,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                       </h4>
                       <p className="text-xs leading-relaxed font-serif opacity-90">
                         {language === 'pb'
-                          ? 'ਬਾਹਰੀ ਪਾਖੰਡਾਂ, ਕਰਮਕਾਂਡਾਂ ਅਤੇ ਭਰਮਾਂ ਤੋਂ ਉੱਪਰ ਉੱਠ ਕੇ ਇੱਕ ਸਤਯਨਾਮ, ਸਤਿਗੁਰੂ ਭਗਤੀ ਅਤੇ ਨਿਰਮਲ ਆਚਰਨ ਦਾ ਪਾਵਨ ਉਪਦੇਸ਼।'
+                          ? 'ਬਾਹਰੀ ਪਾਖੰਡਾਂ, ਕਰਮਕਾਂਡਾਂ ਅਤੇ ਭਰਮਾਂ ਤੋਂ ਉੱਪਰ ਉੱਠ ਕੇ ਇੱਕ ਸਤਯਨਾਮ, ਸਤਗੁਰੂ ਭਗਤੀ ਅਤੇ ਨਿਰਮਲ ਆਚਰਨ ਦਾ ਪਾਵਨ ਉਪਦੇਸ਼।'
                           : language === 'en'
                           ? 'Rises above outward dogma and sectarian division to establish One Satyanaam, unwavering devotion to the Satguru, and compassionate living.'
                           : 'यह ग्रंथ हमें बाह्य आडंबर, भेदभाव और अज्ञान से मुक्त होकर एक सत्यनाम, सतगुरु की शरणागति एवं निष्कपट आत्म-चिंतन का मार्ग दिखाता है।'}
@@ -3839,7 +3839,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
               <span>🌹</span>
               <span className="text-[0.6875rem] whitespace-nowrap">
                 {selectedGranthSlug === 'sakhi-sangrah'
-                  ? (language === 'pb' ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਖੀ ਸੰਗ੍ਰਹਿ' : language === 'en' ? 'Kabir Sakhi Sangrah' : 'सतगुरु कबीर साखी संग्रह')
+                  ? (language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਖੀ ਸੰਗ੍ਰਹਿ' : language === 'en' ? 'Kabir Sakhi Sangrah' : 'सतगुरु कबीर साखी संग्रह')
                   : (language === 'pb' ? 'ਨਿਤਨੇਮ ਗੁਟਕਾ' : language === 'en' ? 'Nitnem Gutka' : 'नितनेम गुटका साहेब')}
               </span>
             </button>
@@ -4170,7 +4170,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                     {language === 'pb' ? 'ਉੱਨਤ ਪਠਨ ਸਾਧਨ' : language === 'en' ? 'Advanced Reading Suite' : 'उन्नत पठन साधन'}
                   </h3>
                   <p className="text-[0.6875rem] opacity-75 font-serif truncate">
-                    {language === 'pb' ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਗ੍ਰੰਥਾਵਲੀ ਅਧਿਐਨ ਕੰਟਰੋਲ' : language === 'en' ? 'Satguru Kabir Saheb Granthavali Study Controls' : 'सतगुरु कबीर साहेब ग्रन्थावली समग्र स्वाध्याय नियंत्रण'}
+                    {language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਗ੍ਰੰਥਾਵਲੀ ਅਧਿਐਨ ਕੰਟਰੋਲ' : language === 'en' ? 'Satguru Kabir Saheb Granthavali Study Controls' : 'सतगुरु कबीर साहेब ग्रन्थावली समग्र स्वाध्याय नियंत्रण'}
                   </p>
                 </div>
               </div>
@@ -4546,7 +4546,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                           {language === 'pb' ? 'ਟੈਕਸਟ ਟੂ ਸਪੀਚ (TTS)' : language === 'en' ? 'Text-to-Speech Audio (TTS)' : 'पाठ वाणी वाचन (TTS)'}
                         </h4>
                         <p className="text-[0.6875rem] opacity-75 font-serif">
-                          {language === 'pb' ? 'ਸਤਿਗੁਰੂ ਬਾਣੀ ਦਾ ਸ਼ੁੱਧ ਉਚਾਰਨ ਸ਼੍ਰਵਣ ਕਰੋ' : language === 'en' ? 'Listen to clear audio recitation of Satguru Kabir Bani' : 'सतगुरु कबीर साहेब पावन वाणी का वाचन श्रवण करें'}
+                          {language === 'pb' ? 'ਸਤਗੁਰੂ ਬਾਣੀ ਦਾ ਸ਼ੁੱਧ ਉਚਾਰਨ ਸ਼੍ਰਵਣ ਕਰੋ' : language === 'en' ? 'Listen to clear audio recitation of Satguru Kabir Bani' : 'सतगुरु कबीर साहेब पावन वाणी का वाचन श्रवण करें'}
                         </p>
                       </div>
                     </div>
@@ -4661,11 +4661,11 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 <div className="p-4 rounded-2xl bg-gradient-to-r from-[#7C1D00] via-[#8B2500] to-[#9A3412] text-white space-y-2 shadow-md">
                   <div className="flex items-center gap-2 font-serif font-black text-sm sm:text-base">
                     <span>🌹</span>
-                    <span>{language === 'pb' ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ' : language === 'en' ? 'Satguru Kabir Saheb Nitnem Gutka Saheb' : 'सतगुरु कबीर साहेब नितनेम गुटका साहेब'}</span>
+                    <span>{language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ' : language === 'en' ? 'Satguru Kabir Saheb Nitnem Gutka Saheb' : 'सतगुरु कबीर साहेब नितनेम गुटका साहेब'}</span>
                   </div>
                   <p className="text-xs text-amber-100 leading-relaxed font-serif">
                     {language === 'pb'
-                      ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿਤਯ ਪਾਠ, ਅਸਤੁਤੀ, ਆਰਤੀ, ਚਾਲੀਸਾ ਤੇ ਸੰਪੂਰਨ ਗ੍ਰੰਥ ਸੰਗ੍ਰਹਿ।'
+                      ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿਤਯ ਪਾਠ, ਅਸਤੁਤੀ, ਆਰਤੀ, ਚਾਲੀਸਾ ਤੇ ਸੰਪੂਰਨ ਗ੍ਰੰਥ ਸੰਗ੍ਰਹਿ।'
                       : language === 'en'
                       ? 'Daily liturgy, Astuti prayers, Aarti, Chalisa & complete Granth collection.'
                       : 'सतगुरु कबीर साहेब नित्य पाठ, अस्तुति, आरती, चालीसा एवं समग्र पावन ग्रन्थ संग्रह।'}
@@ -4726,7 +4726,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                       fontSize === 'normal' ? 'text-sm sm:text-base' :
                       fontSize === 'large' ? 'text-base sm:text-lg' : 'text-lg sm:text-xl'
                     }`}>
-                      {language === 'pb' ? '॥ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਅਮਰ ਬਾਣੀ ॥' : language === 'en' ? '|| Satguru Kabir Saheb Sacred Eternal Bani ||' : '॥ सतगुरु कबीर साहेब पावन अमर वाणी ॥'}
+                      {language === 'pb' ? '॥ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਅਮਰ ਬਾਣੀ ॥' : language === 'en' ? '|| Satguru Kabir Saheb Sacred Eternal Bani ||' : '॥ सतगुरु कबीर साहेब पावन अमर वाणी ॥'}
                     </p>
                   </div>
                 </div>
@@ -5232,7 +5232,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
 
                     <div className="pt-4 border-t border-amber-500/20 flex items-center justify-between text-xs font-serif">
                       <span className="text-amber-700 font-bold">
-                        {language === 'pb' ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਬਾਣੀ' : language === 'en' ? 'Satguru Kabir Bani' : 'सतगुरु कबीर वाणी'}
+                        {language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਬਾਣੀ' : language === 'en' ? 'Satguru Kabir Bani' : 'सतगुरु कबीर वाणी'}
                       </span>
                       <span className="opacity-70">
                         {language === 'pb' ? 'ਸਤਯਲੋਕ ਪ੍ਰਕਾਸ਼ਨ' : language === 'en' ? 'Satyalok Publication' : 'सत्यलोक प्रकाशन'}

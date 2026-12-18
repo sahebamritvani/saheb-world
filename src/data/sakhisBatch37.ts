@@ -293,7 +293,7 @@ export const SAKHIS_BATCH_37: Sakhi[] = [
         id: 'q-b37-481',
         question: {
           hi: 'सतगुरु कबीर साहेब के अनुसार जीवन को "तारने" (मुक्त करने) वाला कौन है?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਕੌਣ ਮੁਕਤੀ ਦਿੰਦਾ ਹੈ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਕੌਣ ਮੁਕਤੀ ਦਿੰਦਾ ਹੈ?',
           en: 'According to Satguru Kabir Saheb, who is the one that "liberates" (taarsee) the life?',
         },
         options: {
@@ -838,7 +838,7 @@ export const SAKHIS_BATCH_37: Sakhi[] = [
         id: 'q-b37-488',
         question: {
           hi: 'सतगुरु कबीर साहेब के अनुसार सबसे ऊँचा कौन है?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਸਭ ਤੋਂ ਉੱਚਾ ਕੌਣ ਹੈ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਸਭ ਤੋਂ ਉੱਚਾ ਕੌਣ ਹੈ?',
           en: 'According to Satguru Kabir Saheb, who is the highest?',
         },
         options: {
@@ -953,7 +953,7 @@ export const SAKHIS_BATCH_37: Sakhi[] = [
     transliteration: 'Aasha taji maaya tajai, moh tajai aru maan. Harash shok ninda tajai, kahain kabir sant jaan.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि वास्तविक संत केवल वही है जिसने सभी सांसारिक आशाओं, माया, मोह और मान-अपमान के अहंकार का त्याग कर दिया हो। जो न तो खुशी में अति-उत्साहित होता है, न दुःख में व्याकुल, और जो दूसरों की निंदा या ईर्ष्या से सर्वथा मुक्त हो गया हो।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸੱਚਾ ਸੰਤ ਉਹੀ ਹੈ ਜਿਸਨੇ ਉਮੀਦਾਂ, ਮਾਇਆ, ਮੋਹ ਤੇ ਹੰਕਾਰ ਛੱਡ ਦਿੱਤਾ ਹੋਵੇ। ਜਿਹੜਾ ਖੁਸ਼ੀ-ਗ਼ਮੀ ਤੇ ਨਿੰਦਾ ਤੋਂ ਦੂਰ ਰਹਿੰਦਾ ਹੈ, ਉਹੀ ਅਸਲ ਸੰਤ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਸੱਚਾ ਸੰਤ ਉਹੀ ਹੈ ਜਿਸਨੇ ਉਮੀਦਾਂ, ਮਾਇਆ, ਮੋਹ ਤੇ ਹੰਕਾਰ ਛੱਡ ਦਿੱਤਾ ਹੋਵੇ। ਜਿਹੜਾ ਖੁਸ਼ੀ-ਗ਼ਮੀ ਤੇ ਨਿੰਦਾ ਤੋਂ ਦੂਰ ਰਹਿੰਦਾ ਹੈ, ਉਹੀ ਅਸਲ ਸੰਤ ਹੈ।',
       en: 'Satguru Kabir Saheb proclaims that a true saint is only one who has abandoned all worldly expectations, illusion (Maya), attachment (Moh), and the ego of honor/pride. One who is neither over-excited in joy nor distressed in grief, and who has become completely free from criticizing others or feeling jealousy.',
     },
     wordMeanings: {
@@ -994,7 +994,7 @@ export const SAKHIS_BATCH_37: Sakhi[] = [
         id: 'q-b37-490',
         question: {
           hi: 'सतगुरु कबीर साहेब के अनुसार असली संत कौन है?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਅਸਲੀ ਸੰਤ ਕੌਣ ਹੈ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਨੁਸਾਰ ਅਸਲੀ ਸੰਤ ਕੌਣ ਹੈ?',
           en: 'According to Satguru Kabir Saheb, who is a real saint?',
         },
         options: {
@@ -1149,7 +1149,7 @@ export const SAKHIS_BATCH_37: Sakhi[] = [
         id: 'q-b37-492',
         question: {
           hi: 'सतगुरु कबीर साहेब किसे "साधु" कहने से मना करते हैं?',
-          pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਕਿਸਨੂੰ ਸਾਧੂ ਕਹਿਣ ਤੋਂ ਮਨ੍ਹਾ ਕਰਦੇ ਹਨ?',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਕਿਸਨੂੰ ਸਾਧੂ ਕਹਿਣ ਤੋਂ ਮਨ੍ਹਾ ਕਰਦੇ ਹਨ?',
           en: 'Whom does Satguru Kabir Saheb forbid to be called a "saint"?',
         },
         options: {

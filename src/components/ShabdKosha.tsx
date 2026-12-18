@@ -79,7 +79,7 @@ export const GLOSSARY_DB: KoshaEntry[] = [
       en: 'Time as the relentless hunter waiting in ambush for the soul.'
     },
     mysticalMeaning: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਬੁਢਾਪਾ ਕੁੱਤੇ ਦੀ ਨਿਆਈਂ ਅਤੇ ਜਵਾਨੀ ਖ਼ਰਗੋਸ਼ ਦੀ ਨਿਆਈਂ ਹੈ। ਕਾਲ ਰੂਪੀ ਸ਼ਿਕਾਰੀ ਨੇ ਇਸ ਜੀਵ ਰੂਪੀ ਝੌਂਪੜੀ ਨੂੰ ਦੋਹਾਂ ਵੈਰੀਆਂ ਵਿਚਕਾਰ ਘੇਰ ਰੱਖਿਆ ਹੈ। ਸਤਿਗੁਰੂ ਦੇ ਸੱਚੇ ਨਾਮ ਬਿਨਾਂ ਇਸ ਤੋਂ ਕੋਈ ਨਹੀਂ ਬਚ ਸਕਦਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਬੁਢਾਪਾ ਕੁੱਤੇ ਦੀ ਨਿਆਈਂ ਅਤੇ ਜਵਾਨੀ ਖ਼ਰਗੋਸ਼ ਦੀ ਨਿਆਈਂ ਹੈ। ਕਾਲ ਰੂਪੀ ਸ਼ਿਕਾਰੀ ਨੇ ਇਸ ਜੀਵ ਰੂਪੀ ਝੌਂਪੜੀ ਨੂੰ ਦੋਹਾਂ ਵੈਰੀਆਂ ਵਿਚਕਾਰ ਘੇਰ ਰੱਖਿਆ ਹੈ। ਸਤਗੁਰੂ ਦੇ ਸੱਚੇ ਨਾਮ ਬਿਨਾਂ ਇਸ ਤੋਂ ਕੋਈ ਨਹੀਂ ਬਚ ਸਕਦਾ।',
       hi: 'सतगुरु कबीर साहेब के अनुसार वृद्धावस्था कुत्ते की भांति और युवावस्था खरगोश की भांति है। काल रूपी शिकारी ने यौवन पर बुढ़ापे को शिकार हेतु छोड़ा है। दोनों शत्रुओं के बीच मनुष्य की झोंपड़ी है, अतः सतगुरु के सत्यनाम बिना रक्षा असंभव है।',
       en: 'In Satguru Kabir Saheb\'s mystical warning, old age is like a hound and youth like a rabbit, with Kal the hunter pursuing the fragile body. Only refuge in the Satguru and Satyanaam bestows deliverance.'
     },
@@ -127,7 +127,7 @@ export const GLOSSARY_DB: KoshaEntry[] = [
       en: 'Physical decay, decrepitude, senility.'
     },
     mysticalMeaning: {
-      pb: 'ਕਾਲ ਦਾ ਪ੍ਰਥਮ ਦੂਤ ਜੋ ਦੇਹ ਦੇ ਬਲ, ਤੇਜ ਅਤੇ ਇੰਦਰੀਆਂ ਨੂੰ ਹੌਲੀ-ਹੌਲੀ ਹਰ ਲੈਂਦਾ ਹੈ। ਜੀਵ ਜਦ ਤੱਕ ਬੁਢਾਪੇ ਦੀ ਲਾਚਾਰੀ ਵਿੱਚ ਨਹੀਂ ਘਿਰਦਾ, ਤਦ ਤੱਕ ਸਤਿਗੁਰੂ ਦੇ ਸਿਮਰਨ ਵਿੱਚ ਲੱਗ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ।',
+      pb: 'ਕਾਲ ਦਾ ਪ੍ਰਥਮ ਦੂਤ ਜੋ ਦੇਹ ਦੇ ਬਲ, ਤੇਜ ਅਤੇ ਇੰਦਰੀਆਂ ਨੂੰ ਹੌਲੀ-ਹੌਲੀ ਹਰ ਲੈਂਦਾ ਹੈ। ਜੀਵ ਜਦ ਤੱਕ ਬੁਢਾਪੇ ਦੀ ਲਾਚਾਰੀ ਵਿੱਚ ਨਹੀਂ ਘਿਰਦਾ, ਤਦ ਤੱਕ ਸਤਗੁਰੂ ਦੇ ਸਿਮਰਨ ਵਿੱਚ ਲੱਗ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ।',
       hi: 'काल का वह अग्रदूत जो शरीर की शक्ति, रूप और इंद्रियों को क्षीण कर देता है। सतगुरु कबीर साहेब चेतावनी देते हैं कि मृत्यु और जरा के दोहरे संकट से पहले ही सत्यनाम का अवलंब ले लें।',
       en: 'The herald of Kal that gradually robs the physical vessel of vitality; urging the seeker to awaken to Truth before bodily decrepitude strikes.'
     },
@@ -187,7 +187,7 @@ export const GLOSSARY_DB: KoshaEntry[] = [
   {
     id: 'samrath-satguru',
     term: {
-      pb: 'ਸਮਰਥ ਸਤਿਗੁਰੂ',
+      pb: 'ਸਮਰਥ ਸਤਗੁਰੂ',
       hi: 'समरथ सतगुरु',
       en: 'Samrath Satguru (All-Powerful Master)'
     },
@@ -199,7 +199,7 @@ export const GLOSSARY_DB: KoshaEntry[] = [
       en: 'The all-powerful, compassionate True Master.'
     },
     mysticalMeaning: {
-      pb: 'ਜੋ ਜੀਵ ਸੰਸਾਰਿਕ ਤ੍ਰਿਸ਼ਨਾਵਾਂ ਦਾ ਤਿਆਗ ਕਰਕੇ ਜਿਉਂਦੇ-ਜੀਅ ਮਰਿਆ ਹੋ ਕੇ ਸਤਿਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਸਮਰਪਿਤ ਹੁੰਦਾ ਹੈ, ਉਸਦਾ ਰੱਖਿਅਕ ਆਪ ਸਮਰਥ ਸਤਿਗੁਰੂ ਬਣਦਾ ਹੈ ਅਤੇ ਉਸਨੂੰ ਕੋਈ ਦੁੱਖ ਨਹੀਂ ਪਹੁੰਚ ਸਕਦਾ।',
+      pb: 'ਜੋ ਜੀਵ ਸੰਸਾਰਿਕ ਤ੍ਰਿਸ਼ਨਾਵਾਂ ਦਾ ਤਿਆਗ ਕਰਕੇ ਜਿਉਂਦੇ-ਜੀਅ ਮਰਿਆ ਹੋ ਕੇ ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਸਮਰਪਿਤ ਹੁੰਦਾ ਹੈ, ਉਸਦਾ ਰੱਖਿਅਕ ਆਪ ਸਮਰਥ ਸਤਗੁਰੂ ਬਣਦਾ ਹੈ ਅਤੇ ਉਸਨੂੰ ਕੋਈ ਦੁੱਖ ਨਹੀਂ ਪਹੁੰਚ ਸਕਦਾ।',
       hi: 'संसार की वासनाओं का त्याग कर जो शिष्य जीवित-मृतक की निष्कामता में सतगुरु के समर्पित हो जाता है, समर्थ सतगुरु स्वयं उसकी रक्षा कर काल के भय से मुक्त करते हैं।',
       en: 'The Supreme Spiritual Master who personally guards and liberates the disciple who has relinquished mundane cravings and ego.'
     },
@@ -319,7 +319,7 @@ export const GLOSSARY_DB: KoshaEntry[] = [
       en: 'Kinship or friendship forged purely out of self-interest.'
     },
     mysticalMeaning: {
-      pb: 'ਸੰਸਾਰ ਵਿੱਚ ਸਭ ਰਿਸ਼ਤੇ ਸਵਾਰਥ ਦੀ ਨੀਂਹ \'ਤੇ ਟਿਕੇ ਹਨ। ਪਰ ਜੋ ਮਨੁੱਖ ਬਿਨਾਂ ਕਿਸੇ ਸਵਾਰਥ ਦੇ ਸਭ ਦਾ ਆਦਰ-ਸਤਿਕਾਰ ਕਰਦਾ ਹੈ, ਉਹ ਹੀ ਸੱਚਾ ਬਿਬੇਕੀ ਤੇ ਸੁਜਾਨ ਹੈ। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿਸ਼ਕਾਮ ਪ੍ਰੇਮ ਦੀ ਪ੍ਰੇਰਣਾ ਦਿੰਦੇ ਹਨ।',
+      pb: 'ਸੰਸਾਰ ਵਿੱਚ ਸਭ ਰਿਸ਼ਤੇ ਸਵਾਰਥ ਦੀ ਨੀਂਹ \'ਤੇ ਟਿਕੇ ਹਨ। ਪਰ ਜੋ ਮਨੁੱਖ ਬਿਨਾਂ ਕਿਸੇ ਸਵਾਰਥ ਦੇ ਸਭ ਦਾ ਆਦਰ-ਸਤਿਕਾਰ ਕਰਦਾ ਹੈ, ਉਹ ਹੀ ਸੱਚਾ ਬਿਬੇਕੀ ਤੇ ਸੁਜਾਨ ਹੈ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿਸ਼ਕਾਮ ਪ੍ਰੇਮ ਦੀ ਪ੍ਰੇਰਣਾ ਦਿੰਦੇ ਹਨ।',
       hi: 'संसार में अधिकांश संबंध स्वार्थ की पूर्ति पर आधारित हैं। सतगुरु कबीर साहेब फरमाते हैं कि जो बिना किसी स्वार्थ या लाभ की चाह के सभी का यथोचित आदर-सत्कार करता है, वही सच्चा चतुर व सुजान साधक है।',
       en: 'The universal reality of transactional worldly ties: true spiritual wisdom shines in the seeker who honors all beings unconditionally without self-serving motives.'
     },
@@ -463,12 +463,12 @@ export const GLOSSARY_DB: KoshaEntry[] = [
       en: 'The petulant, wayward jester mind resisting discipline.'
     },
     mysticalMeaning: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਇਹ ਮਨ ਬੜਾ ਮਸਖ਼ਰਾ ਹੈ; ਜੇ ਇਸਨੂੰ ਸੱਚੇ ਰਾਹ \'ਤੇ ਲਾਈਏ ਤਾਂ ਇਹ ਰੁੱਸ ਜਾਂਦਾ ਹੈ। ਜਿੱਥੇ ਪ੍ਰਭੂ ਮਿਲਦੇ ਹਨ, ਓਧਰ ਕਦਮ ਨਹੀਂ ਚੁੱਕਦਾ। ਇਸਨੂੰ ਗਿਆਨ ਤੇ ਨਾਮ ਦੇ ਅੰਕੁਸ਼ ਨਾਲ ਹੀ ਸਾਧਿਆ ਜਾ ਸਕਦਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਇਹ ਮਨ ਬੜਾ ਮਸਖ਼ਰਾ ਹੈ; ਜੇ ਇਸਨੂੰ ਸੱਚੇ ਰਾਹ \'ਤੇ ਲਾਈਏ ਤਾਂ ਇਹ ਰੁੱਸ ਜਾਂਦਾ ਹੈ। ਜਿੱਥੇ ਪ੍ਰਭੂ ਮਿਲਦੇ ਹਨ, ਓਧਰ ਕਦਮ ਨਹੀਂ ਚੁੱਕਦਾ। ਇਸਨੂੰ ਗਿਆਨ ਤੇ ਨਾਮ ਦੇ ਅੰਕੁਸ਼ ਨਾਲ ਹੀ ਸਾਧਿਆ ਜਾ ਸਕਦਾ ਹੈ।',
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि यह मन मसखरे के समान चंचल है; समझाने पर रूठता है और जिस मार्ग पर प्रभु मिलते हैं, उधर एक कदम भी नहीं चलता। इसे केवल सतगुरु के विवेक-अंकुश से ही सन्मार्ग पर लगाया जा सकता है।',
       en: 'The mind acts like a willful jester: rebuke it and it sulks, refuse to tread where God resides. Only the Master’s goad of wisdom can tame it.'
     },
     exampleSakhi: {
-      text: 'कबीर यह मन मसखरा, कहूं तो मानै रोस।\nजा मारग साहिब मिलै, तहां न चालै कोस।।',
+      text: 'कबीर यह मन मसखरा, कहूं तो मानै रोस।\nजा मारग साहेब मिलै, तहां न चालै कोस।।',
       source: 'साखी संग्रह · मन को अंग - १'
     }
   },
@@ -559,7 +559,7 @@ export const GLOSSARY_DB: KoshaEntry[] = [
       en: 'The mesmerizing flame of a lamp and the doomed moth drawn to its incineration.'
     },
     mysticalMeaning: {
-      pb: 'ਮਾਇਆ ਬਲਦੀ ਲਾਟ ਵਰਗੀ ਹੈ ਜਿਸਦੇ ਮੋਹ ਵਿੱਚ ਅਗਿਆਨੀ ਮਨੁੱਖ ਪਤੰਗੇ ਵਾਂਗ ਭਟਕ-ਭਟਕ ਕੇ ਸੜ ਮਰਦਾ ਹੈ। ਕੇਵਲ ਸਤਿਗੁਰੂ ਦੇ ਬ੍ਰਹਮ-ਗਿਆਨ ਨਾਲ ਹੀ ਕੋਈ ਵਿਰਲਾ ਸਾਧਕ ਇਸ ਭਿਆਨਕ ਮੋਹ-ਅੱਗ ਤੋਂ ਬਚ ਕੇ ਮੁਕਤ ਹੁੰਦਾ ਹੈ।',
+      pb: 'ਮਾਇਆ ਬਲਦੀ ਲਾਟ ਵਰਗੀ ਹੈ ਜਿਸਦੇ ਮੋਹ ਵਿੱਚ ਅਗਿਆਨੀ ਮਨੁੱਖ ਪਤੰਗੇ ਵਾਂਗ ਭਟਕ-ਭਟਕ ਕੇ ਸੜ ਮਰਦਾ ਹੈ। ਕੇਵਲ ਸਤਗੁਰੂ ਦੇ ਬ੍ਰਹਮ-ਗਿਆਨ ਨਾਲ ਹੀ ਕੋਈ ਵਿਰਲਾ ਸਾਧਕ ਇਸ ਭਿਆਨਕ ਮੋਹ-ਅੱਗ ਤੋਂ ਬਚ ਕੇ ਮੁਕਤ ਹੁੰਦਾ ਹੈ।',
       hi: 'माया जलते दीपक की लौ के समान आकर्षक किंतु भस्मकारी है। अज्ञानी मनुष्य पतंगे की तरह बार-बार उसी में जलकर नष्ट होते हैं। केवल सतगुरु के विवेक-ज्ञान से ही साधक इस मोह से उद्धार पाता है।',
       en: 'Maya is a scorching lamp flame and worldly mortals are like infatuated moths plunging to their destruction. Only the light of the Satguru’s wisdom saves the soul from this fatal attraction.'
     },
@@ -607,7 +607,7 @@ export const GLOSSARY_DB: KoshaEntry[] = [
       en: 'A venomous serpent that strikes and devours the very one who feeds it.'
     },
     mysticalMeaning: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਮਾਇਆ ਨੂੰ ਇੱਕ ਜ਼ਹਿਰੀਲੀ ਸੱਪਣੀ ਆਖਦੇ ਹਨ ਜੋ ਮੋਹ ਕਰਨ ਵਾਲੇ ਜੀਵਾਂ ਦੀ ਚੇਤਨਾ ਨੂੰ ਹੀ ਡੱਸ ਕੇ ਮਾਰ ਦਿੰਦੀ ਹੈ। ਕੇਵਲ ਸਤਿਗੁਰੂ ਰੂਪੀ ਸਮਰੱਥ ਗਾਰੁੜੀ (ਸਪੇਰਾ) ਹੀ ਇਸਨੂੰ ਗਿਆਨ ਦੇ ਪਟਾਰੇ ਵਿੱਚ ਬੰਨ੍ਹ ਸਕਦਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਮਾਇਆ ਨੂੰ ਇੱਕ ਜ਼ਹਿਰੀਲੀ ਸੱਪਣੀ ਆਖਦੇ ਹਨ ਜੋ ਮੋਹ ਕਰਨ ਵਾਲੇ ਜੀਵਾਂ ਦੀ ਚੇਤਨਾ ਨੂੰ ਹੀ ਡੱਸ ਕੇ ਮਾਰ ਦਿੰਦੀ ਹੈ। ਕੇਵਲ ਸਤਗੁਰੂ ਰੂਪੀ ਸਮਰੱਥ ਗਾਰੁੜੀ (ਸਪੇਰਾ) ਹੀ ਇਸਨੂੰ ਗਿਆਨ ਦੇ ਪਟਾਰੇ ਵਿੱਚ ਬੰਨ੍ਹ ਸਕਦਾ ਹੈ।',
       hi: 'माया अत्यंत विषैली सर्पिणी है जो अपने पोषक अज्ञानी जीवों को ही डस लेती है। केवल समर्थ सतगुरु रूपी गारुड़ी (विष-निवारक) ही अपने दिव्य ज्ञान-मंत्र से इसे वश में कर पिटारे में बंद कर सकते हैं।',
       en: 'Maya is a deadly serpent devouring those who foster her attachments. Only the Satguru—the sovereign snake-charmer—neutralizes her poison and locks her inside the basket of divine wisdom.'
     },
@@ -631,7 +631,7 @@ export const GLOSSARY_DB: KoshaEntry[] = [
       en: 'The enchantress sitting in the worldly marketplace with a noose of desires.'
     },
     mysticalMeaning: {
-      pb: 'ਮਾਇਆ ਸੰਸਾਰਕ ਹੱਟ \'ਤੇ ਭੋਗ-ਵਿਲਾਸਾਂ ਦਾ ਜਾਲ ਵਿਛਾ ਕੇ ਬੈਠੀ ਹੈ ਜਿਸ ਵਿੱਚ ਸਾਰਾ ਸੰਸਾਰ ਫਸ ਗਿਆ। ਪਰ ਸਤਿਗੁਰੂ ਦੇ ਸੱਚੇ ਗਿਆਨ ਦੀ ਕਿਰਪਾਨ ਨਾਲ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਇਸ ਫਾਹੀ ਨੂੰ ਕੱਟ ਕੇ ਅਮਰ ਪਦ ਪਾਇਆ।',
+      pb: 'ਮਾਇਆ ਸੰਸਾਰਕ ਹੱਟ \'ਤੇ ਭੋਗ-ਵਿਲਾਸਾਂ ਦਾ ਜਾਲ ਵਿਛਾ ਕੇ ਬੈਠੀ ਹੈ ਜਿਸ ਵਿੱਚ ਸਾਰਾ ਸੰਸਾਰ ਫਸ ਗਿਆ। ਪਰ ਸਤਗੁਰੂ ਦੇ ਸੱਚੇ ਗਿਆਨ ਦੀ ਕਿਰਪਾਨ ਨਾਲ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਇਸ ਫਾਹੀ ਨੂੰ ਕੱਟ ਕੇ ਅਮਰ ਪਦ ਪਾਇਆ।',
       hi: 'संसार रूपी बाजार में माया अपनी भोग-सामग्री का जाल फैलाए बैठी है। अज्ञानी जन इसके फंदे में फंस जाते हैं, किंतु सतगुरु के ज्ञानोपदेश से विवेकवान साधक इस बंधन को काटकर मुक्त हो जाता है।',
       en: 'Sitting in the bazaar of worldly life, Maya sets snares of sensory temptation. The heedless world gets caught, but the seeker armed with the Master’s wisdom severs the trap and walks free.'
     },
@@ -655,7 +655,7 @@ export const GLOSSARY_DB: KoshaEntry[] = [
       en: 'The deep reservoir of attachments, including supernatural powers and earthly treasures.'
     },
     mysticalMeaning: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਰਿੱਧੀਆਂ-ਸਿੱਧੀਆਂ ਵੀ ਮੋਹ ਦੀ ਖਾਣ ਹਨ। ਜਦ ਤੱਕ ਅੰਦਰਲੀ ਸੂਖਮ ਵਾਸਨਾ ਨੂੰ ਨਹੀਂ ਤਿਆਗਿਆ ਜਾਂਦਾ, ਤਦ ਤੱਕ ਸੱਚੀ ਆਤਮ-ਮੁਕਤੀ ਸੰਭਵ ਨਹੀਂ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਰਿੱਧੀਆਂ-ਸਿੱਧੀਆਂ ਵੀ ਮੋਹ ਦੀ ਖਾਣ ਹਨ। ਜਦ ਤੱਕ ਅੰਦਰਲੀ ਸੂਖਮ ਵਾਸਨਾ ਨੂੰ ਨਹੀਂ ਤਿਆਗਿਆ ਜਾਂਦਾ, ਤਦ ਤੱਕ ਸੱਚੀ ਆਤਮ-ਮੁਕਤੀ ਸੰਭਵ ਨਹੀਂ।',
       hi: 'सतगुरु कबीर साहेब सावधान करते हैं कि अलौकिक सिद्धियां भी मोह की खान हैं। जब तक अंतःकरण से सूक्ष्म वासना का भी क्षय नहीं होता, तब तक सच्चा आत्म-कल्याण असंभव है।',
       en: 'Kabir warns that even subtle psychic powers and material riches are mere mines of delusion. Total surrender requires extinguishing the very roots of latent desire (Vasana).'
     },
@@ -679,7 +679,7 @@ export const GLOSSARY_DB: KoshaEntry[] = [
       en: 'Worldly delusion acting like a desert mirage that endlessly lures the thirsty soul.'
     },
     mysticalMeaning: {
-      pb: 'ਦੇਵਤੇ, ਮਨੁੱਖ ਤੇ ਰਿਸ਼ੀ-ਮੁਨੀ ਸਭ ਇਸ ਮੋਹ ਰੂਪੀ ਮ੍ਰਿਗ-ਤ੍ਰਿਸ਼ਨਾ ਦੇ ਸਾਗਰ ਵਿੱਚ ਡੁੱਬੇ ਹੋਏ ਹਨ। ਕੇਵਲ ਸਤਿਗੁਰੂ ਦੇ ਸੱਚੇ ਗਿਆਨ ਨਾਲ ਹੀ ਇਸ ਭਰਮ ਤੋਂ ਮੁਕਤੀ ਸੰਭਵ ਹੈ।',
+      pb: 'ਦੇਵਤੇ, ਮਨੁੱਖ ਤੇ ਰਿਸ਼ੀ-ਮੁਨੀ ਸਭ ਇਸ ਮੋਹ ਰੂਪੀ ਮ੍ਰਿਗ-ਤ੍ਰਿਸ਼ਨਾ ਦੇ ਸਾਗਰ ਵਿੱਚ ਡੁੱਬੇ ਹੋਏ ਹਨ। ਕੇਵਲ ਸਤਗੁਰੂ ਦੇ ਸੱਚੇ ਗਿਆਨ ਨਾਲ ਹੀ ਇਸ ਭਰਮ ਤੋਂ ਮੁਕਤੀ ਸੰਭਵ ਹੈ।',
       hi: 'देवता, मनुष्य तथा तपस्वी मुनिगण भी इस जग-मोह की मृग-तृष्णा में फंसे हैं। केवल पारखी संत के तत्त्व-विचार और सतगुरु-कृपा से ही इस महा-जाल से उद्धार संभव है।',
       en: 'Mortals and celestial beings alike are bewildered by the mirage of emotional clinging. Only the touch of the True Master dispels this cosmic illusion.'
     },
@@ -715,7 +715,7 @@ export const GLOSSARY_DB: KoshaEntry[] = [
   {
     id: 'satguru-kevat',
     term: {
-      pb: 'ਸਤਿਗੁਰੂ ਕੇਵਟ (ਮਲਾਹ)',
+      pb: 'ਸਤਗੁਰੂ ਕੇਵਟ (ਮਲਾਹ)',
       hi: 'सतगुरु केवट (मल्लाह)',
       en: 'Satguru Kevat (The Divine Helmsman Ferrying Across Delusion)'
     },
@@ -727,7 +727,7 @@ export const GLOSSARY_DB: KoshaEntry[] = [
       en: 'The expert ferryman who navigates the boat safely through turbulent waters.'
     },
     mysticalMeaning: {
-      pb: 'ਮੋਹ ਦੀ ਨਦੀ ਅਤਿਅੰਤ ਵਿਕਰਾਲ ਹੈ। ਇਸ ਤੋਂ ਇਕੱਲਿਆਂ ਪਾਰ ਲੰਘਣਾ ਅਸੰਭਵ ਹੈ। ਜਦੋਂ ਜੀਵ ਸਤਿਗੁਰੂ ਨੂੰ ਆਪਣਾ ਕੇਵਟ ਬਣਾ ਲੈਂਦਾ ਹੈ, ਤਦ ਹੰਸ ਬਣ ਕੇ ਜਮ ਦੇ ਫੰਦੇ ਤੋਂ ਪਾਰ ਹੋ ਜਾਂਦਾ ਹੈ।',
+      pb: 'ਮੋਹ ਦੀ ਨਦੀ ਅਤਿਅੰਤ ਵਿਕਰਾਲ ਹੈ। ਇਸ ਤੋਂ ਇਕੱਲਿਆਂ ਪਾਰ ਲੰਘਣਾ ਅਸੰਭਵ ਹੈ। ਜਦੋਂ ਜੀਵ ਸਤਗੁਰੂ ਨੂੰ ਆਪਣਾ ਕੇਵਟ ਬਣਾ ਲੈਂਦਾ ਹੈ, ਤਦ ਹੰਸ ਬਣ ਕੇ ਜਮ ਦੇ ਫੰਦੇ ਤੋਂ ਪਾਰ ਹੋ ਜਾਂਦਾ ਹੈ।',
       hi: 'मोह की नदी अत्यंत भयावह है जिससे कोई स्वयं पार नहीं हो सकता। केवल सतगुरु रूपी केवट का आश्रय लेकर हंस रूपी विवेकवान भक्त ही मृत्यु और आवागमन से पार उतर पाता है।',
       en: 'The river of attachment is too stormy to cross alone. With Satguru as the master boatman, the discriminating swan-soul sails across the jaws of death into liberation.'
     },
@@ -751,7 +751,7 @@ export const GLOSSARY_DB: KoshaEntry[] = [
       en: 'The brave spiritual warrior who dissolves lust, wrath, greed, and ancestral pride.'
     },
     mysticalMeaning: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਵਿਕਾਰਾਂ ਵਿੱਚ ਫਸੇ ਮਨੁੱਖਾਂ ਤੋਂ ਭਗਤੀ ਨਹੀਂ ਹੋ ਸਕਦੀ। ਭਗਤੀ ਕੇਵਲ ਉਹੀ ਸੂਰਮਾ ਕਰਦਾ ਹੈ ਜੋ ਅੰਦਰੂਨੀ ਕਾਮ-ਕ੍ਰੋਧ ਅਤੇ ਬਾਹਰੀ ਜਾਤ-ਪਾਤ ਦੇ ਹੰਕਾਰ ਨੂੰ ਪੂਰੀ ਤਰ੍ਹਾਂ ਮਿਟਾ ਦੇਵੇ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਵਿਕਾਰਾਂ ਵਿੱਚ ਫਸੇ ਮਨੁੱਖਾਂ ਤੋਂ ਭਗਤੀ ਨਹੀਂ ਹੋ ਸਕਦੀ। ਭਗਤੀ ਕੇਵਲ ਉਹੀ ਸੂਰਮਾ ਕਰਦਾ ਹੈ ਜੋ ਅੰਦਰੂਨੀ ਕਾਮ-ਕ੍ਰੋਧ ਅਤੇ ਬਾਹਰੀ ਜਾਤ-ਪਾਤ ਦੇ ਹੰਕਾਰ ਨੂੰ ਪੂਰੀ ਤਰ੍ਹਾਂ ਮਿਟਾ ਦੇਵੇ।',
       hi: 'कामी, क्रोधी और लालची व्यक्ति भक्ति नहीं कर सकते। भक्ति वही शूरवीर कर सकता है जो आत्म-संयम साधकर कुल, वर्ण और जाति के मिथ्या अभिमान को तिलांजलि दे दे।',
       en: 'True devotion cannot take root in minds obsessed with lust, wrath, or wealth. It demands a spiritual hero who slays internal passions and discards all social and caste arrogance.'
     },
@@ -775,7 +775,7 @@ export const GLOSSARY_DB: KoshaEntry[] = [
       en: 'Just as daylight and dark night cannot occupy the same space, lust and the Holy Name cannot coexist in one heart.'
     },
     mysticalMeaning: {
-      pb: 'ਕਾਮ-ਵਾਸਨਾ ਅੰਧਕਾਰ ਹੈ ਅਤੇ ਸਤਿਗੁਰੂ ਦਾ ਨਾਮ ਪਰਮ ਚਾਨਣ ਹੈ। ਜਦ ਤੱਕ ਹਿਰਦੇ ਵਿੱਚੋਂ ਕਾਮ ਦੀ ਰਾਤ ਨਹੀਂ ਮਿਟਦੀ, ਤਦ ਤੱਕ ਨਾਮ ਦਾ ਸੂਰਜ ਪ੍ਰਗਟ ਨਹੀਂ ਹੋ ਸਕਦਾ।',
+      pb: 'ਕਾਮ-ਵਾਸਨਾ ਅੰਧਕਾਰ ਹੈ ਅਤੇ ਸਤਗੁਰੂ ਦਾ ਨਾਮ ਪਰਮ ਚਾਨਣ ਹੈ। ਜਦ ਤੱਕ ਹਿਰਦੇ ਵਿੱਚੋਂ ਕਾਮ ਦੀ ਰਾਤ ਨਹੀਂ ਮਿਟਦੀ, ਤਦ ਤੱਕ ਨਾਮ ਦਾ ਸੂਰਜ ਪ੍ਰਗਟ ਨਹੀਂ ਹੋ ਸਕਦਾ।',
       hi: 'काम-वासना अज्ञान का अंधकार है और गुरु-नाम दिव्य प्रकाश। जब तक अंतःकरण से काम की कल्पना भी नहीं मिटती, तब तक परमात्मा के सत्यनाम का उदय नहीं होता।',
       en: 'Lust is dense ignorance and the Divine Name is supreme illumination. Until the night of sensual desire is purged, the blazing sun of truth cannot rise within.'
     },
@@ -799,7 +799,7 @@ export const GLOSSARY_DB: KoshaEntry[] = [
       en: 'Lust depicted as a ferocious horseman riding ruthlessly across creation.'
     },
     mysticalMeaning: {
-      pb: 'ਕਾਮ ਦੇ ਕਹਿਰ ਅੱਗੇ ਵੱਡੇ-ਵੱਡੇ ਰਿਸ਼ੀ-ਮੁਨੀ ਵੀ ਢਹਿ-ਢੇਰੀ ਹੋ ਗਏ। ਇਸ ਤੋਂ ਸਿਰਫ਼ ਉਹੀ ਵਿਰਲਾ ਭਗਤ ਬਚਦਾ ਹੈ ਜਿਸਨੂੰ ਸਤਿਗੁਰੂ ਦੇ ਸੱਚੇ ਨਾਮ ਦਾ ਅਮੋਲਕ ਸਹਾਰਾ ਪ੍ਰਾਪਤ ਹੋਵੇ।',
+      pb: 'ਕਾਮ ਦੇ ਕਹਿਰ ਅੱਗੇ ਵੱਡੇ-ਵੱਡੇ ਰਿਸ਼ੀ-ਮੁਨੀ ਵੀ ਢਹਿ-ਢੇਰੀ ਹੋ ਗਏ। ਇਸ ਤੋਂ ਸਿਰਫ਼ ਉਹੀ ਵਿਰਲਾ ਭਗਤ ਬਚਦਾ ਹੈ ਜਿਸਨੂੰ ਸਤਗੁਰੂ ਦੇ ਸੱਚੇ ਨਾਮ ਦਾ ਅਮੋਲਕ ਸਹਾਰਾ ਪ੍ਰਾਪਤ ਹੋਵੇ।',
       hi: 'काम-वासना के विनाशकारी आक्रमण से सामान्य जन ही नहीं, ऋषि-मुनि भी व्याकुल हो जाते हैं। इससे केवल वही भक्त बच पाता है जिसे सतगुरु के सत्यनाम का अमोघ कवच प्राप्त हो।',
       en: 'Before the furious onslaught of carnal passion, even celebrated sages stumble. Only a rare devotee anchored in the Satguru’s Holy Name remains untouchable and victorious.'
     },
@@ -823,7 +823,7 @@ export const GLOSSARY_DB: KoshaEntry[] = [
       en: 'Anger appears singular, but behind it follows an unbroken train of millions of sins.'
     },
     mysticalMeaning: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਚੇਤਾਵਨੀ ਦਿੰਦੇ ਹਨ ਕਿ ਕ੍ਰੋਧ ਨਾਲ ਰਾਗ, ਦ੍ਵੇਸ਼, ਹੰਕਾਰ ਅਤੇ ਈਰਖਾ ਦੇ ਸਾਰੇ ਪਾਪ ਉਪਜਦੇ ਹਨ। ਅਹੰਕਾਰ ਦੇ ਆਉਂਦੇ ਹੀ ਮਨੁੱਖ ਦੀ ਸਾਰੀ ਪੁੰਨ-ਕਮਾਈ ਸੁਆਹ ਹੋ ਜਾਂਦੀ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਚੇਤਾਵਨੀ ਦਿੰਦੇ ਹਨ ਕਿ ਕ੍ਰੋਧ ਨਾਲ ਰਾਗ, ਦ੍ਵੇਸ਼, ਹੰਕਾਰ ਅਤੇ ਈਰਖਾ ਦੇ ਸਾਰੇ ਪਾਪ ਉਪਜਦੇ ਹਨ। ਅਹੰਕਾਰ ਦੇ ਆਉਂਦੇ ਹੀ ਮਨੁੱਖ ਦੀ ਸਾਰੀ ਪੁੰਨ-ਕਮਾਈ ਸੁਆਹ ਹੋ ਜਾਂਦੀ ਹੈ।',
       hi: 'क्रोध राग, द्वेष, ईर्ष्या और अहंकार की जननी है। जैसे ही मन में अहंकार और क्रोध का प्रवेश होता है, मनुष्य के जीवन भर के पुण्य-कर्म जलकर भस्म हो जाते हैं।',
       en: 'Anger gives birth to malice, envy, pride, and illusion. The moment anger and pride enter the heart, a lifetime of accumulated spiritual merit is turned to ashes.'
     },
@@ -1054,7 +1054,7 @@ export const GLOSSARY_DB: KoshaEntry[] = [
       en: 'A secret chart or cipher that reveals hidden buried treasure.'
     },
     mysticalMeaning: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਪ੍ਰਮਾਣਿਕ ਬਾਣੀ ਦਾ ਮੁੱਖ ਗ੍ਰੰਥ, ਜੋ ਮਨੁੱਖੀ ਆਤਮਾ ਨੂੰ ਕਾਲ-ਮਾਇਆ ਦੇ ਜਾਲ ਵਿੱਚੋਂ ਕੱਢ ਕੇ ਅੰਦਰਲੇ ਅਮਰ ਆਤਮ-ਖਜ਼ਾਨੇ ਦਾ ਸੱਚਾ ਭੇਤ ਦੱਸਦਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਪ੍ਰਮਾਣਿਕ ਬਾਣੀ ਦਾ ਮੁੱਖ ਗ੍ਰੰਥ, ਜੋ ਮਨੁੱਖੀ ਆਤਮਾ ਨੂੰ ਕਾਲ-ਮਾਇਆ ਦੇ ਜਾਲ ਵਿੱਚੋਂ ਕੱਢ ਕੇ ਅੰਦਰਲੇ ਅਮਰ ਆਤਮ-ਖਜ਼ਾਨੇ ਦਾ ਸੱਚਾ ਭੇਤ ਦੱਸਦਾ ਹੈ।',
       hi: 'सतगुरु कबीर साहेब की प्रमाणिक मूल वाणी का पवित्र ग्रंथ जो संसार रूपी भूलभुलैया में छिपे हुए आत्म-धन का मार्ग प्रकाशित करता है।',
       en: 'The foundational holy scripture of Satguru Kabir Saheb that discloses the encrypted spiritual treasure of liberation and inner realization.'
     },
@@ -1077,7 +1077,7 @@ export const GLOSSARY_DB: KoshaEntry[] = [
       en: 'The primordial, unperishable essence of the divine Word.'
     },
     mysticalMeaning: {
-      pb: 'ਉਹ ਅਕੱਥ ਅਤੇ ਅਨਾਹਤ ਸਤਯਨਾਮ ਜੋ ਬੋਲਣ ਅਤੇ ਲਿਖਣ ਤੋਂ ਪਰ੍ਹੇ ਹੈ। ਇਹ ਸਤਿਗੁਰੂ ਦੀ ਕਿਰਪਾ ਨਾਲ ਅੰਤਰ-ਹਿਰਦੇ ਵਿੱਚ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ ਅਤੇ ਜੀਵ ਨੂੰ ਕਾਲ-ਚੱਕਰ ਤੋਂ ਸਦਾ ਲਈ ਮੁਕਤ ਕਰ ਦਿੰਦਾ ਹੈ।',
+      pb: 'ਉਹ ਅਕੱਥ ਅਤੇ ਅਨਾਹਤ ਸਤਯਨਾਮ ਜੋ ਬੋਲਣ ਅਤੇ ਲਿਖਣ ਤੋਂ ਪਰ੍ਹੇ ਹੈ। ਇਹ ਸਤਗੁਰੂ ਦੀ ਕਿਰਪਾ ਨਾਲ ਅੰਤਰ-ਹਿਰਦੇ ਵਿੱਚ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ ਅਤੇ ਜੀਵ ਨੂੰ ਕਾਲ-ਚੱਕਰ ਤੋਂ ਸਦਾ ਲਈ ਮੁਕਤ ਕਰ ਦਿੰਦਾ ਹੈ।',
       hi: 'अविनाशी सत्यनाम जो वर्णों और अक्षरों की सीमा से परे है। सतगुरु की कृपा से अंतःकरण में प्रकट होकर यह आत्मा को जन्म-मरण के चक्र से मुक्त कर देता है।',
       en: 'The transcendent Word beyond letters and vocalization that liberates the soul from the wheel of transmigration by the grace of the Satguru.'
     },
@@ -1100,7 +1100,7 @@ export const GLOSSARY_DB: KoshaEntry[] = [
       en: 'Time, cosmic ruler of the three perishable realms.'
     },
     mysticalMeaning: {
-      pb: 'ਤਿੰਨਾਂ ਲੋਕਾਂ ਦਾ ਨਿਆਮਕ ਜੋ ਜੀਵਾਂ ਨੂੰ ਕਰਮਾਂ ਦੇ ਜਾਲ ਅਤੇ ਆਵਾਗਵਨ (ਜਨਮ-ਮਰਨ) ਵਿੱਚ ਉਲਝਾਈ ਰੱਖਦਾ ਹੈ। ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬਵ ਨੂੰ ਇਸ ਕਾਲ ਦੇ ਜਾਲ ਤੋਂ ਉੱਪਰ ਉੱਠ ਕੇ ਸਤਿਲੋਕ (ਅਮਰ ਲੋਕ) ਜਾਣ ਦੀ ਸਿੱਖਿਆ ਦਿੰਦੇ ਹਨ।',
+      pb: 'ਤਿੰਨਾਂ ਲੋਕਾਂ ਦਾ ਨਿਆਮਕ ਜੋ ਜੀਵਾਂ ਨੂੰ ਕਰਮਾਂ ਦੇ ਜਾਲ ਅਤੇ ਆਵਾਗਵਨ (ਜਨਮ-ਮਰਨ) ਵਿੱਚ ਉਲਝਾਈ ਰੱਖਦਾ ਹੈ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀਵ ਨੂੰ ਇਸ ਕਾਲ ਦੇ ਜਾਲ ਤੋਂ ਉੱਪਰ ਉੱਠ ਕੇ ਸਤਿਲੋਕ (ਅਮਰ ਲੋਕ) ਜਾਣ ਦੀ ਸਿੱਖਿਆ ਦਿੰਦੇ ਹਨ।',
       hi: 'ब्रह्मांड का वह नियम जो जीवों को कर्म-बंधन और पुनर्जन्म के चक्र में बांधे रखता है। सतगुरु कबीर साहेब इस काल-जाल से परे अमर सत्यलोक जाने का मार्ग बताते हैं।',
       en: 'The cosmic entity of time and karma that binds embodied souls within the mortal cycle until liberated by the True Word.'
     },
@@ -1123,7 +1123,7 @@ export const GLOSSARY_DB: KoshaEntry[] = [
       en: 'Inverted, paradoxical mystical verse designed to shatter ordinary conceptual logic.'
     },
     mysticalMeaning: {
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਰਹੱਸਮਈ ਸ਼ੈਲੀ (ਜਿਵੇਂ: "ਇਕ ਅਚੰਭਾ ਦੇਖਿਆ ਰੇ ਭਾਈ, ਠਾਢਾ ਸਿੰਘ ਚਰਾਵੈ ਗਾਈ") ਜਿਸਦਾ ਬਾਹਰੀ ਅਰਥ ਅਸੰਭਵ ਲੱਗਦਾ ਹੈ, ਪਰ ਅੰਦਰੂਨੀ ਅਧਿਆਤਮਿਕ ਅਰਥ ਵਿੱਚ ਮਨ, ਆਤਮਾ ਅਤੇ ਇੰਦਰੀਆਂ ਦੇ ਉਲਟਣ ਦਾ ਗੂੜ੍ਹ ਭੇਤ ਹੁੰਦਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਰਹੱਸਮਈ ਸ਼ੈਲੀ (ਜਿਵੇਂ: "ਇਕ ਅਚੰਭਾ ਦੇਖਿਆ ਰੇ ਭਾਈ, ਠਾਢਾ ਸਿੰਘ ਚਰਾਵੈ ਗਾਈ") ਜਿਸਦਾ ਬਾਹਰੀ ਅਰਥ ਅਸੰਭਵ ਲੱਗਦਾ ਹੈ, ਪਰ ਅੰਦਰੂਨੀ ਅਧਿਆਤਮਿਕ ਅਰਥ ਵਿੱਚ ਮਨ, ਆਤਮਾ ਅਤੇ ਇੰਦਰੀਆਂ ਦੇ ਉਲਟਣ ਦਾ ਗੂੜ੍ਹ ਭੇਤ ਹੁੰਦਾ ਹੈ।',
       hi: 'सतगुरु कबीर साहेब की वह गूढ़ शैली जिसका शाब्दिक अर्थ असंभव प्रतीत होता है, किंतु आध्यात्मिक दृष्टि से वह मन को विषयों से उलटकर अंतर्मुखी करने का रहस्य समझाती है।',
       en: 'Mystical paradoxical allegories (e.g. "A tree rooted in the sky") that shock linear logic to awaken the inward eye toward spiritual reversal.'
     },
@@ -1207,7 +1207,7 @@ export const ShabdKosha: React.FC<ShabdKoshaProps> = ({
     { id: 'conduct', label: { pb: 'ਆਚਰਣ ਤੇ ਜੀਵਤ ਮ੍ਰਿਤਕ', hi: 'आचरण व जीवत-मृतक', en: 'Conduct & Ego-Death' } },
     { id: 'yoga-inner', label: { pb: 'ਅੰਦਰੂਨੀ ਸਾਧਨਾ ਤੇ ਯੋਗ', hi: 'आंतरिक साधना व योग', en: 'Inner Sadhana & Yogic' } },
     { id: 'metaphor', label: { pb: 'ਰੂਹਾਨੀ ਪ੍ਰਤੀਕ (Metaphors)', hi: 'आध्यात्मिक प्रतीक', en: 'Mystical Metaphors' } },
-    { id: 'satguru', label: { pb: 'ਸਤਿਗੁਰੂ ਤੇ ਬਾਣੀ', hi: 'सतगुरु एवं वाणी', en: 'Satguru & Truth' } }
+    { id: 'satguru', label: { pb: 'ਸਤਗੁਰੂ ਤੇ ਬਾਣੀ', hi: 'सतगुरु एवं वाणी', en: 'Satguru & Truth' } }
   ];
 
   const handleCopy = (entry: KoshaEntry) => {
@@ -1333,7 +1333,7 @@ export const ShabdKosha: React.FC<ShabdKoshaProps> = ({
               className="text-2xl sm:text-3xl font-black font-serif tracking-tight"
             >
               {language === 'pb' 
-                ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸ਼ਬਦ-ਅੰਮ੍ਰਿਤ ਕੋਸ਼ (ਸੰਧੁੱਕੜੀ ਸ਼ਬਦਾਰਥ)' 
+                ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸ਼ਬਦ-ਅੰਮ੍ਰਿਤ ਕੋਸ਼ (ਸੰਧੁੱਕੜੀ ਸ਼ਬਦਾਰਥ)' 
                 : language === 'en' 
                 ? 'Satguru Kabir Shabd-Amrit Kosha (Mystical Glossary)' 
                 : 'सतगुरु कबीर शब्द-अमृत कोश (संधुक्कड़ी शब्दार्थ)'}

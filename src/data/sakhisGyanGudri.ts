@@ -14,7 +14,7 @@ export const SAKHIS_GYAN_GUDRI: Sakhi[] = [
     },
     bhavarth: {
       hi: 'धर्मदास जी हाथ जोड़कर प्रार्थना करते हैं कि हे सतगुरु! कृपा करके इस शरीर रूपी गुदड़ी का रहस्य समझाइये, ताकि जीवात्मा के मन के समस्त संशय और भ्रम दूर हो सकें।',
-      pb: 'ਧਰਮਦਾਸ ਜੀ ਹੱਥ ਜੋੜ ਕੇ ਬੇਨਤੀ ਕਰਦੇ ਹਨ ਕਿ ਹੇ ਸਤਿਗੁਰੂ! ਕਿਰਪਾ ਕਰਕੇ ਇਸ ਸਰੀਰ ਰੂਪੀ ਗੁਦੜੀ ਦਾ ਭੇਦ ਸਮਝਾਓ, ਤਾਂ ਜੋ ਜੀਵ ਦੇ ਮਨ ਦੇ ਸਾਰੇ ਸ਼ੰਕੇ ਅਤੇ ਭਰਮ ਦੂਰ ਹੋ ਸਕਣ।',
+      pb: 'ਧਰਮਦਾਸ ਜੀ ਹੱਥ ਜੋੜ ਕੇ ਬੇਨਤੀ ਕਰਦੇ ਹਨ ਕਿ ਹੇ ਸਤਗੁਰੂ! ਕਿਰਪਾ ਕਰਕੇ ਇਸ ਸਰੀਰ ਰੂਪੀ ਗੁਦੜੀ ਦਾ ਭੇਦ ਸਮਝਾਓ, ਤਾਂ ਜੋ ਜੀਵ ਦੇ ਮਨ ਦੇ ਸਾਰੇ ਸ਼ੰਕੇ ਅਤੇ ਭਰਮ ਦੂਰ ਹੋ ਸਕਣ।',
       en: 'Dharmadas prays with joined hands, "O Satguru! Please explain the mystery of this body which is like a patched quilt, so that all the doubts of the soul can be removed."',
     },
     wordMeanings: {
@@ -40,7 +40,7 @@ export const SAKHIS_GYAN_GUDRI: Sakhi[] = [
     },
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं—हे धर्मदास! मन लगाकर सुनो, मैं तुम्हें शरीर का भेद समझाता हूँ। जब उस अदृश्य परमात्मा ने सृष्टि की रचना का विचार किया, तो उन्होंने ८४ लाख योनियों रूपी धागे डाले।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ—ਹੇ ਧਰਮਦਾਸ! ਮਨ ਲਗਾ ਕੇ ਸੁਣੋ, ਮੈਂ ਤੁਹਾਨੂੰ ਸਰੀਰ ਦਾ ਭੇਦ ਸਮਝਾਉਂਦਾ ਹਾਂ। ਜਦੋਂ ਉਸ ਅਦ੍ਰਿਸ਼ ਪ੍ਰਮਾਤਮਾ ਨੇ ਸ੍ਰਿਸ਼ਟੀ ਦੀ ਰਚਨਾ ਦਾ ਵਿਚਾਰ ਕੀਤਾ, ਤਾਂ ਉਨ੍ਹਾਂ ਨੇ ੮੪ ਲੱਖ ਜੂਨਾਂ ਰੂਪੀ ਧਾਗੇ ਪਾਏ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ—ਹੇ ਧਰਮਦਾਸ! ਮਨ ਲਗਾ ਕੇ ਸੁਣੋ, ਮੈਂ ਤੁਹਾਨੂੰ ਸਰੀਰ ਦਾ ਭੇਦ ਸਮਝਾਉਂਦਾ ਹਾਂ। ਜਦੋਂ ਉਸ ਅਦ੍ਰਿਸ਼ ਪ੍ਰਮਾਤਮਾ ਨੇ ਸ੍ਰਿਸ਼ਟੀ ਦੀ ਰਚਨਾ ਦਾ ਵਿਚਾਰ ਕੀਤਾ, ਤਾਂ ਉਨ੍ਹਾਂ ਨੇ ੮੪ ਲੱਖ ਜੂਨਾਂ ਰੂਪੀ ਧਾਗੇ ਪਾਏ।',
       en: 'Satguru Kabir Saheb proclaims: "Listen with concentration, Dharmadas. When the Unseen Supreme Being contemplated creation, He cast the threads of 8.4 million species."',
     },
     wordMeanings: {
@@ -180,7 +180,7 @@ export const SAKHIS_GYAN_GUDRI: Sakhi[] = [
     },
     contemplation: { hi: 'क्या मेरे जीवन में धैर्य और ध्यान का स्थान है?', pb: 'ਕੀ ਮੇਰੇ ਜੀਵਨ ਵਿੱਚ ਧੀਰਜ ਅਤੇ ਧਿਆਨ ਦੀ ਜਗ੍ਹਾ ਹੈ?', en: 'Is there a place for patience and meditation in my life?' },
     practicalApplication: { hi: 'आज किसी भी परिस्थिति में धैर्य बनाए रखें।', pb: 'ਅੱਜ ਕਿਸੇ ਵੀ ਹਾਲਤ ਵਿੱਚ ਧੀਰਜ ਬਣਾਈ ਰੱਖੋ।', en: 'Today, maintain patience in every situation.' },
-    samarpanPrayer: { hi: 'हे सतगुरु! मुझे धैर्य और ध्यान की शक्ति दें।', pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਧੀਰਜ ਤੇ ਧਿਆਨ ਦੀ ਸ਼ਕਤੀ ਦਿਓ।', en: 'O Satguru! Give me the power of patience and meditation.' },
+    samarpanPrayer: { hi: 'हे सतगुरु! मुझे धैर्य और ध्यान की शक्ति दें।', pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਧੀਰਜ ਤੇ ਧਿਆਨ ਦੀ ਸ਼ਕਤੀ ਦਿਓ।', en: 'O Satguru! Give me the power of patience and meditation.' },
     quiz: []
   },
   {
@@ -248,7 +248,7 @@ export const SAKHIS_GYAN_GUDRI: Sakhi[] = [
     },
     bhavarth: {
       hi: 'सतगुरु की निरंतर दया और साधु-संगति से सब कुछ प्राप्त होता है। लगन की लाठी लो, हृदय को झोली बनाओ और क्षमा की खड़ाऊँ पहनकर संसार में विचरण करो।',
-      pb: 'ਸਤਿਗੁਰੂ ਦੀ ਮਿਹਰ ਤੇ ਸਾਧ-ਸੰਗਤ ਨਾਲ ਸਭ ਕੁਝ ਮਿਲਦਾ ਹੈ। ਹਿਰਦੇ ਨੂੰ ਝੋਲੀ ਬਣਾਓ ਤੇ ਖਿਮਾ ਧਾਰਨ ਕਰੋ।',
+      pb: 'ਸਤਗੁਰੂ ਦੀ ਮਿਹਰ ਤੇ ਸਾਧ-ਸੰਗਤ ਨਾਲ ਸਭ ਕੁਝ ਮਿਲਦਾ ਹੈ। ਹਿਰਦੇ ਨੂੰ ਝੋਲੀ ਬਣਾਓ ਤੇ ਖਿਮਾ ਧਾਰਨ ਕਰੋ।',
       en: 'Satguru\'s grace and holy company grant everything. Hold onto yearning, keep the heart open, and walk with forgiveness.',
     },
     wordMeanings: {
@@ -258,7 +258,7 @@ export const SAKHIS_GYAN_GUDRI: Sakhi[] = [
     },
     contemplation: { hi: 'क्या मेरे भीतर दूसरों को क्षमा करने का साहस है?', pb: 'ਕੀ ਮੇਰੇ ਅੰਦਰ ਦੂਜਿਆਂ ਨੂੰ ਖਿਮਾ ਕਰਨ ਦੀ ਹਿੰਮਤ ਹੈ?', en: 'Do I have the courage to forgive others?' },
     practicalApplication: { hi: 'आज किसी को हृदय से क्षमा करें।', pb: 'ਅੱਜ ਕਿਸੇ ਨੂੰ ਦਿਲੋਂ ਮਾਫ਼ ਕਰ ਦਿਓ।', en: 'Today, heartily forgive someone.' },
-    samarpanPrayer: { hi: 'हे सतगुरु! मुझे साधु संगति और क्षमा का दान दें।', pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸਾਧ-ਸੰਗਤ ਤੇ ਖਿਮਾ ਦੀ ਦਾਤ ਬਖਸ਼ੋ।', en: 'O Satguru! Grant me holy company and forgiveness.' },
+    samarpanPrayer: { hi: 'हे सतगुरु! मुझे साधु संगति और क्षमा का दान दें।', pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸਾਧ-ਸੰਗਤ ਤੇ ਖਿਮਾ ਦੀ ਦਾਤ ਬਖਸ਼ੋ।', en: 'O Satguru! Grant me holy company and forgiveness.' },
     quiz: []
   },
   {
@@ -388,7 +388,7 @@ export const SAKHIS_GYAN_GUDRI: Sakhi[] = [
     },
     contemplation: { hi: 'क्या मैं सुख-दुःख से ऊपर उठ पाया हूँ?', pb: 'ਕੀ ਮੈਂ ਸੁੱਖ-ਦੁੱਖ ਤੋਂ ਉੱਪਰ ਉੱਠ ਸਕਿਆ ਹਾਂ?', en: 'Have I risen above joy and sorrow?' },
     practicalApplication: { hi: 'आज अपने सुख और दुःख को साक्षी भाव से देखें।', pb: 'ਅੱਜ ਆਪਣੇ ਸੁੱਖ ਤੇ ਦੁੱਖ ਨੂੰ ਇੱਕ ਗਵਾਹ ਵਾਂਗ ਦੇਖੋ।', en: 'Today, observe your joy and sorrow as a witness.' },
-    samarpanPrayer: { hi: 'हे सतगुरु! मुझे आत्म-शुद्धि का मार्ग दिखाएँ।', pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਆਤਮ-ਸ਼ੁੱਧੀ ਦਾ ਰਾਹ ਦਿਖਾਓ।', en: 'O Satguru! Show me the path of self-purification.' },
+    samarpanPrayer: { hi: 'हे सतगुरु! मुझे आत्म-शुद्धि का मार्ग दिखाएँ।', pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਆਤਮ-ਸ਼ੁੱਧੀ ਦਾ ਰਾਹ ਦਿਖਾਓ।', en: 'O Satguru! Show me the path of self-purification.' },
     quiz: []
   },
   {
@@ -586,7 +586,7 @@ export const SAKHIS_GYAN_GUDRI: Sakhi[] = [
     },
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं—हे धर्मदास! इस रहस्य को समझकर अपने भीतर ज्ञान का प्रकाश करो।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ—ਹੇ ਧਰਮਦਾਸ! ਆਪਣੇ ਅੰਦਰ ਗਿਆਨ ਦੀ ਰੌਸ਼ਨੀ ਕਰੋ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ—ਹੇ ਧਰਮਦਾਸ! ਆਪਣੇ ਅੰਦਰ ਗਿਆਨ ਦੀ ਰੌਸ਼ਨੀ ਕਰੋ।',
       en: 'Satguru Kabir Saheb proclaims: "Dharmadas, understand this secret and illuminate your inner self with wisdom."',
     },
     wordMeanings: {
@@ -596,7 +596,7 @@ export const SAKHIS_GYAN_GUDRI: Sakhi[] = [
     },
     contemplation: { hi: 'क्या मेरे भीतर ज्ञान का प्रकाश हुआ है?', pb: 'ਕੀ ਮੇਰੇ ਅੰਦਰ ਗਿਆਨ ਦੀ ਰੌਸ਼ਨੀ ਹੋਈ ਹੈ?', en: 'Has the light of wisdom dawned within me?' },
     practicalApplication: { hi: 'आज अपने ज्ञान को दूसरों के साथ साझा करें।', pb: 'ਅੱਜ ਆਪਣੇ ਗਿਆਨ ਨੂੰ ਦੂਜਿਆਂ ਨਾਲ ਸਾਂਝਾ ਕਰੋ।', en: 'Today, share your knowledge with others.' },
-    samarpanPrayer: { hi: 'हे सतगुरु! मेरे हृदय का अंधकार मिटाएँ।', pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੇਰੇ ਹਿਰਦੇ ਦਾ ਹਨੇਰਾ ਮਿਟਾਓ।', en: 'O Satguru! Erase the darkness of my heart.' },
+    samarpanPrayer: { hi: 'हे सतगुरु! मेरे हृदय का अंधकार मिटाएँ।', pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੇਰੇ ਹਿਰਦੇ ਦਾ ਹਨੇਰਾ ਮਿਟਾਓ।', en: 'O Satguru! Erase the darkness of my heart.' },
     quiz: []
   },
   {
@@ -612,7 +612,7 @@ export const SAKHIS_GYAN_GUDRI: Sakhi[] = [
     },
     bhavarth: {
       hi: 'भक्ति के साधन सतगुरु की बख्शीश हैं। मैं हर पल उनके चरणों में सिर झुकाता हूँ।',
-      pb: 'ਭਗਤੀ ਦੀ ਦਾਤ ਸਤਿਗੁਰੂ ਦੀ ਬਖ਼ਸ਼ੀਸ਼ ਹੈ।',
+      pb: 'ਭਗਤੀ ਦੀ ਦਾਤ ਸਤਗੁਰੂ ਦੀ ਬਖ਼ਸ਼ੀਸ਼ ਹੈ।',
       en: 'The tools of devotion are Guru\'s gifts. I bow to Him every moment.',
     },
     wordMeanings: {
@@ -622,7 +622,7 @@ export const SAKHIS_GYAN_GUDRI: Sakhi[] = [
     },
     contemplation: { hi: 'क्या मैं गुरु की कृपा के प्रति कृतज्ञ हूँ?', pb: 'ਕੀ ਮੈਂ ਗੁਰੂ ਦੀ ਕਿਰਪਾ ਲਈ ਸ਼ੁਕਰਗੁਜ਼ਾਰ ਹਾਂ?', en: 'Am I grateful for Guru\'s grace?' },
     practicalApplication: { hi: 'आज अपने गुरु का सम्मान करें।', pb: 'ਅੱਜ ਆਪਣੇ ਗੁਰੂ ਦਾ ਸਤਿਕਾਰ ਕਰੋ।', en: 'Today, honor your teacher.' },
-    samarpanPrayer: { hi: 'हे सतगुरु! मैं सदा आपका ऋणी हूँ।', pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਂ ਸਦਾ ਆਪ ਜੀ ਦਾ ਰਿਣੀ ਹਾਂ।', en: 'O Satguru! I am forever indebted to you.' },
+    samarpanPrayer: { hi: 'हे सतगुरु! मैं सदा आपका ऋणी हूँ।', pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਂ ਸਦਾ ਆਪ ਜੀ ਦਾ ਰਿਣੀ ਹਾਂ।', en: 'O Satguru! I am forever indebted to you.' },
     quiz: []
   },
   {
@@ -638,7 +638,7 @@ export const SAKHIS_GYAN_GUDRI: Sakhi[] = [
     },
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब दुखों को हरने वाले और अमर करने वाले हैं। वे आदि काल से चारों युगों में विद्यमान हैं।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੁੱਖਾਂ ਨੂੰ ਹਰਨ ਵਾਲੇ ਹਨ। ਉਹ ਚਾਰੋਂ ਜੁੱਗਾਂ ਵਿੱਚ ਮੌਜੂਦ ਹਨ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੁੱਖਾਂ ਨੂੰ ਹਰਨ ਵਾਲੇ ਹਨ। ਉਹ ਚਾਰੋਂ ਜੁੱਗਾਂ ਵਿੱਚ ਮੌਜੂਦ ਹਨ।',
       en: 'Satguru Kabir Saheb removes sorrows and grants immortality. He has existed throughout all four eons.',
     },
     wordMeanings: {
@@ -647,7 +647,7 @@ export const SAKHIS_GYAN_GUDRI: Sakhi[] = [
       en: [{ word: 'Ammer', meaning: 'Immortal' }]
     },
     contemplation: { hi: 'क्या मैं उस अमर शक्ति को पहचान पा रहा हूँ?', pb: 'ਕੀ ਮੈਂ ਉਸ ਅਮਰ ਸ਼ਕਤੀ ਨੂੰ ਪਛਾਣ ਰਿਹਾ ਹਾਂ?', en: 'Can I recognize that immortal power?' },
-    practicalApplication: { hi: 'आज सतगुरु कबीर साहेब की शिक्षाओं का मनन करें।', pb: 'ਅੱਜ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀਆਂ ਸਿੱਖਿਆਵਾਂ ਦਾ ਚਿੰਤਨ ਕਰੋ।', en: 'Today, contemplate Satguru Kabir Saheb\'s teachings.' },
+    practicalApplication: { hi: 'आज सतगुरु कबीर साहेब की शिक्षाओं का मनन करें।', pb: 'ਅੱਜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀਆਂ ਸਿੱਖਿਆਵਾਂ ਦਾ ਚਿੰਤਨ ਕਰੋ।', en: 'Today, contemplate Satguru Kabir Saheb\'s teachings.' },
     samarpanPrayer: { hi: 'हे आदि गुरु कबीर! मेरे बंधन काट दें।', pb: 'ਹੇ ਆਦਿ ਗੁਰੂ ਕਬੀਰ! ਮੇਰੇ ਬੰਧਨ ਕੱਟ ਦਿਓ।', en: 'O Original Guru Kabir! Sever my bonds.' },
     quiz: []
   },
@@ -690,7 +690,7 @@ export const SAKHIS_GYAN_GUDRI: Sakhi[] = [
     },
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं—मैं कभी विचलित नहीं होता, मेरा शब्द समर्थ है। जो शब्द के मार्ग पर चलेगा, वह सत्यलोक पहुँचेगा।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ—ਮੇਰਾ ਸ਼ਬਦ ਸਮਰੱਥ ਹੈ। ਜੋ ਇਸ ਤੇ ਚੱਲੇਗਾ, ਉਹ ਸੱਚਖੰਡ ਪਹੁੰਚੇਗਾ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ—ਮੇਰਾ ਸ਼ਬਦ ਸਮਰੱਥ ਹੈ। ਜੋ ਇਸ ਤੇ ਚੱਲੇਗਾ, ਉਹ ਸੱਚਖੰਡ ਪਹੁੰਚੇਗਾ।',
       en: 'Satguru Kabir Saheb proclaims: "My Word is powerful. I shall escort those souls to the Eternal Abode who follow the Divine Word."',
     },
     wordMeanings: {
@@ -700,7 +700,7 @@ export const SAKHIS_GYAN_GUDRI: Sakhi[] = [
     },
     contemplation: { hi: 'क्या मेरा विश्वास शब्द पर अडिग है?', pb: 'ਕੀ ਮੇਰਾ ਵਿਸ਼ਵਾਸ ਸ਼ਬਦ ਤੇ ਪੱਕਾ ਹੈ?', en: 'Is my faith in the Word unwavering?' },
     practicalApplication: { hi: 'आज गुरु के वचनों पर पूर्ण निष्ठा रखें।', pb: 'ਅੱਜ ਗੁਰੂ ਦੇ ਬਚਨਾਂ ਤੇ ਪੂਰਾ ਭਰੋਸਾ ਰੱਖੋ।', en: 'Today, place full faith in the Guru\'s words.' },
-    samarpanPrayer: { hi: 'हे सतगुरु! मुझे सत्यलोक ले चलें।', pb: 'ਹੇ ਸਤਿਗੁਰੂ! ਮੈਨੂੰ ਸੱਚਖੰਡ ਲੈ ਚੱਲੋ।', en: 'O Satguru! Lead me to the Abode of Truth.' },
+    samarpanPrayer: { hi: 'हे सतगुरु! मुझे सत्यलोक ले चलें।', pb: 'ਹੇ ਸਤਗੁਰੂ! ਮੈਨੂੰ ਸੱਚਖੰਡ ਲੈ ਚੱਲੋ।', en: 'O Satguru! Lead me to the Abode of Truth.' },
     quiz: []
   }
 ];

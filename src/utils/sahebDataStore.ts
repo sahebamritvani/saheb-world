@@ -10,7 +10,7 @@ import {
 } from './textSanitizer';
 import bundledSahebWorldBackup from '../data/saheb-world-backup.json';
 import bundledAdminOverrides from '../data/admin_overrides.json';
-import { BANDICHHOD_VANDANA_ID, BANDICHHOD_VANDANA_RECORD } from '../data/nitnem/bandichhodVandana';
+import { BANDICHHOD_VANDANA_ID, BANDICHHOD_VANDANA_RECORD } from '../data/bandichhodVandana';
 import {
   mapCloudinaryToLocalAsset,
   sanitizeSerializedCloudinaryStrings,
@@ -606,7 +606,7 @@ try {
     if (!recRaw || typeof recRaw !== 'object') continue;
     const rec = recRaw as Partial<SlotStorageRecord>;
     const slotNum = resolveSlotNumber(rec.slotNumber ?? rec.slotId ?? sKey);
-    if (!slotNum) continue;
+    if (!slotNum || slotNum === 1) continue;
     const slotId = SLOT_NUMBER_TO_ID.get(slotNum) || `slot-${slotNum}`;
     const rawJsonStr = typeof rec.rawJson === 'string' ? rec.rawJson : '';
     const updAt = typeof rec.updatedAt === 'number' ? rec.updatedAt : 1700000000000;
@@ -1482,10 +1482,8 @@ export function normalizeRawRecordToSlotItem(
     ...(Array.isArray(raw.tags)
       ? { tags: raw.tags.map((t) => String(t).trim()).filter(Boolean) }
       : {}),
-    ...((raw.id === '21_media_0_1' ||
-      raw.id === 'satguru-ji-01' ||
-      (typeof titleRaw === 'string' && titleRaw.includes('चारों युगों')) ||
-      (typeof raw.imageUrl === 'string' && /Satguru_ji_01|Sahebji_20/i.test(raw.imageUrl)))
+    ...((raw.id === 'satguru-ji-01' ||
+      (typeof raw.imageUrl === 'string' && /Satguru(?:_ji)?[_\s-]*0?1(?=[._/?#-]|$)/i.test(raw.imageUrl)))
       ? { imageUrl: '/images/Charoyug_01.jpg' }
       : typeof raw.imageUrl === 'string' && raw.imageUrl.trim()
       ? { imageUrl: mapCloudinaryToLocalAsset(raw.imageUrl.trim()) }
@@ -1945,15 +1943,23 @@ function hydrateSyncFromLocalStorage(): void {
       }
     }
 
-    // Boot sanitization: purge any cached dummy placeholder entries for Slot #1 in localStorage
+    // Boot sanitization: purge any cached dummy or legacy pre-clean Nitnem entries for Slot #1 in localStorage
     const slot1Mem = slotStoreMemory.get(1);
     if (slot1Mem?.rawJson) {
       const cleaned = stripDummySlot1FromRawJson(slot1Mem.rawJson);
-      if (cleaned.removed > 0) {
+      const rawItems = extractRawItemsFromJson(cleaned.rawJson);
+      const legacyNitnemPrefixRe = /^(?:prabhat|sandhya|gayatri|poonam|poono|laghu-poono|barsait|chalisa|barahmasi|teesa|tisa)[-_]/i;
+      const nonLegacyItems = rawItems.filter((it) => {
+        const id = String(it?.id || '').trim();
+        if (!id || id === BANDICHHOD_VANDANA_ID) return true;
+        return !legacyNitnemPrefixRe.test(id);
+      });
+      const removedLegacy = rawItems.length - nonLegacyItems.length;
+      if (cleaned.removed > 0 || removedLegacy > 0) {
         const nextSlot1: SlotStorageRecord = {
           ...slot1Mem,
-          rawJson: cleaned.rawJson,
-          itemCount: cleaned.itemCount,
+          rawJson: nonLegacyItems.length > 0 ? JSON.stringify(nonLegacyItems, null, 2) : '',
+          itemCount: nonLegacyItems.length,
           updatedAt: Math.max(slot1Mem.updatedAt || 0, Date.now()),
         };
         slotStoreMemory.set(1, nextSlot1);
@@ -2431,22 +2437,38 @@ export async function ensureSlotBuiltinsLoaded(slotOrId: number | string): Promi
           }))
         );
       } else if (slotNum === 22) {
-        const [specialMod, mangalMod] = await Promise.all([
+        const [specialMod, nitnemMod] = await Promise.all([
           import('../data/specialSlotBuiltins'),
-          import('../data/nitnem/poonamKahraMangalVerses'),
+          import('../data/nitnemData'),
         ]);
-        const mangalItems = [...mangalMod.POONAM_MANGAL_VERSES, ...mangalMod.POONAM_KAHRA_VERSES].map((v, idx) => ({
-          id: v.id,
+        const mangalSec = nitnemMod.getNitnemSectionById('poono-4');
+        const kahraSec = nitnemMod.getNitnemSectionById('poono-3');
+        const mangalList = (mangalSec?.verses || []).map((v, idx) => ({
+          id: v.id || `poonam-mangal-${idx + 1}`,
           order: idx + 1,
-          type: v.type,
+          type: 'mangal' as const,
           title: {
-            hi: `${idx + 1}. ${v.type === 'mangal' ? 'मंगल पाठ' : 'कहरा पाठ'}`,
-            pb: `${idx + 1}. ${v.type === 'mangal' ? 'ਮੰਗਲ ਪਾਠ' : 'ਕਹਰਾ ਪਾਠ'}`,
-            en: `${idx + 1}. ${v.type === 'mangal' ? 'Mangal Path' : 'Kahra Path'}`,
+            hi: `${idx + 1}. मंगल पाठ`,
+            pb: `${idx + 1}. ਮੰਗਲ ਪਾਠ`,
+            en: `${idx + 1}. Mangal Path`,
           },
           lines: v.lines,
           bhavarth: v.bhavarth,
         }));
+        const kahraOffset = mangalList.length;
+        const kahraList = (kahraSec?.verses || []).map((v, idx) => ({
+          id: v.id || `poonam-kahra-${idx + 1}`,
+          order: kahraOffset + idx + 1,
+          type: 'kahra' as const,
+          title: {
+            hi: `${kahraOffset + idx + 1}. कहरा पाठ`,
+            pb: `${kahraOffset + idx + 1}. ਕਹਰਾ ਪਾਠ`,
+            en: `${kahraOffset + idx + 1}. Kahra Path`,
+          },
+          lines: v.lines,
+          bhavarth: v.bhavarth,
+        }));
+        const mangalItems = [...mangalList, ...kahraList];
         registerBuiltinSlotItems(22, [
           {
             id: 'chouka-ardas-main',
@@ -2640,9 +2662,27 @@ export function getSlotItems(slotNumber: number): SahebSlotItem[] {
     !rawCleared && record?.rawJson && !isLegacyPlaceholderSlotPayload(slotNum, record.rawJson)
       ? extractRawItemsFromJson(record.rawJson)
       : [];
+  const legacySlot1Re = /^(?:prabhat|sandhya|gayatri|poonam|poono|laghu-poono|barsait|chalisa|barahmasi|teesa|tisa)[-_]/i;
+  const normalizeSlot1TitleKey = (t: string) =>
+    toAsciiDigits(String(t || ''))
+      .replace(/^\d+\s*[.):।\-–—]*\s*/, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
+  const builtinTitleKeys =
+    slotNum === 1
+      ? new Set(builtinItems.map((b) => normalizeSlot1TitleKey(b.title.hi)).filter(Boolean))
+      : new Set<string>();
   const injectedNormalized = injectedRaw
     .filter((raw, idx) => !isRawItemDeleted(raw, deletedSet, slotId, idx))
-    .map((raw, idx) => normalizeRawRecordToSlotItem(raw, slotNum, 'injected', idx));
+    .map((raw, idx) => normalizeRawRecordToSlotItem(raw, slotNum, 'injected', idx))
+    .filter((it) => {
+      if (slotNum !== 1 || it.id === BANDICHHOD_VANDANA_ID) return true;
+      if (legacySlot1Re.test(it.id)) return false;
+      const normTitle = normalizeSlot1TitleKey(it.title.hi);
+      if (normTitle && builtinTitleKeys.has(normTitle)) return false;
+      return true;
+    });
 
   // If an injected item carries the exact same id as a built-in item, let the injected item take precedence without duplicates
   const injectedIds = new Set(injectedNormalized.map((it) => it.id));

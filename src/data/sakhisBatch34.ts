@@ -177,7 +177,7 @@ export const SAKHIS_BATCH_34: Sakhi[] = [
     transliteration: 'Kabir hirday kathor ke, shabd na laagai saar. Sudhi budhi ke hirday vidhe, upaje gyan vichaar.',
     bhavarth: {
       hi: 'सतगुरु कबीर साहेब फरमाते हैं कि जिनका हृदय कठोर है, उनके ऊपर सत्य सार शब्द के उपदेश का उसी प्रकार कोई असर नहीं होता, जिस प्रकार पाषाण पर जल वृष्टि का कोई प्रभाव नहीं पड़ता। जिनमें जिज्ञासा, श्रद्धा व प्रेम है, अर्थात जो सच्चे जिज्ञासु हैं, उन्हीं के हृदय में ज्ञान प्राप्ति के विचार उत्पन्न होते हैं।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਜਿਹੜੇ ਪੱਥਰ ਦਿਲ ਹੁੰਦੇ ਹਨ, ਉਨ੍ਹਾਂ ਤੇ ਗੁਰੂ ਦੇ ਸ਼ਬਦ ਦਾ ਅਸਰ ਨਹੀਂ ਹੁੰਦਾ। ਜਿਨ੍ਹਾਂ ਦੇ ਦਿਲ ਵਿੱਚ ਸ਼ਰਧਾ ਤੇ ਪ੍ਰੇਮ ਹੈ, ਉਥੇ ਹੀ ਗਿਆਨ ਪੈਦਾ ਹੁੰਦਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਜਿਹੜੇ ਪੱਥਰ ਦਿਲ ਹੁੰਦੇ ਹਨ, ਉਨ੍ਹਾਂ ਤੇ ਗੁਰੂ ਦੇ ਸ਼ਬਦ ਦਾ ਅਸਰ ਨਹੀਂ ਹੁੰਦਾ। ਜਿਨ੍ਹਾਂ ਦੇ ਦਿਲ ਵਿੱਚ ਸ਼ਰਧਾ ਤੇ ਪ੍ਰੇਮ ਹੈ, ਉਥੇ ਹੀ ਗਿਆਨ ਪੈਦਾ ਹੁੰਦਾ ਹੈ।',
       en: 'Satguru Kabir Saheb proclaims that the essence of the "Saar Shabd" (True Word) has no effect on those with a hard heart, much like rain having no effect on a stone. Only in the hearts of those with curiosity, faith, and love—the true seekers—do spiritual thoughts and wisdom arise.',
     },
     wordMeanings: {
@@ -691,7 +691,7 @@ export const SAKHIS_BATCH_34: Sakhi[] = [
         },
         options: {
           hi: ['सैकड़ों दीपकों के', 'सतगुरु के ज्ञान के', 'चन्द्रमा के', 'पुस्तकों के'],
-          pb: ['ਦੀਵਿਆਂ ਦੇ', 'ਸਤਿਗੁਰੂ ਦੇ ਗਿਆਨ ਦੇ', 'ਚੰਦ ਦੇ', 'ਕਿਤਾਬਾਂ ਦੇ'],
+          pb: ['ਦੀਵਿਆਂ ਦੇ', 'ਸਤਗੁਰੂ ਦੇ ਗਿਆਨ ਦੇ', 'ਚੰਦ ਦੇ', 'ਕਿਤਾਬਾਂ ਦੇ'],
           en: ['Hundreds of lamps', 'The Satguru’s wisdom', 'The moon', 'Books'],
         },
         correctIndex: 1,

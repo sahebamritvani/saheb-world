@@ -86,7 +86,7 @@ const RAW_SAKHIS_PRABHAT_SANDHYA: any[] = [
 सत्य कबीर का बालका, पारख बिन कंगाल। 
 हंसि तुम्हारी होत है, बेगहि लेहु संभाल।।
 
-हंसन नायक सद्‌गुरु, सत्यलोक जिहि बास। 
+हंसन नायक सतगुरुु, सत्यलोक जिहि बास। 
 जिनके शिशु को जगत में, काल देत है त्रास।।
  
 अवगुन पुति बाल बुधि, तदपि पिता गुन्वंत। 
@@ -504,7 +504,7 @@ Serving God for four ages vs. serving the Guru for one moment—the two are inco
     },
     bhavarth: {
       hi: 'आपके निज नाम (सत्यनाम) को बार-बार नमस्कार है, कृपालु सतगुरु कबीर साहेब को नमस्कार है। संतों की शरण में आने से समस्त पाप भस्म होकर राख हो जाते हैं।',
-      pb: 'ਆਪ ਜੀ ਦੇ ਨਿਜ ਨਾਮ (ਸਤਯਨਾਮ) ਨੂੰ ਵਾਰ-ਵਾਰ ਨਮਸਕਾਰ ਹੈ, ਦਿਆਲੂ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੂੰ ਨਮਸਕਾਰ ਹੈ। ਸੰਤਾਂ ਦੀ ਸ਼ਰਨ ਵਿੱਚ ਆਉਣ ਨਾਲ ਸਾਰੇ ਪਾਪ ਸੜ ਕੇ ਸਵਾਹ ਹੋ ਜਾਂਦੇ ਹਨ।',
+      pb: 'ਆਪ ਜੀ ਦੇ ਨਿਜ ਨਾਮ (ਸਤਯਨਾਮ) ਨੂੰ ਵਾਰ-ਵਾਰ ਨਮਸਕਾਰ ਹੈ, ਦਿਆਲੂ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੂੰ ਨਮਸਕਾਰ ਹੈ। ਸੰਤਾਂ ਦੀ ਸ਼ਰਨ ਵਿੱਚ ਆਉਣ ਨਾਲ ਸਾਰੇ ਪਾਪ ਸੜ ਕੇ ਸਵਾਹ ਹੋ ਜਾਂਦੇ ਹਨ।',
       en: 'Repeated salutations to your Essential Name (Satyanaam) and salutations to the merciful Satguru Kabir Saheb. By seeking refuge in the Saints, all sins are completely incinerated and turned to dust.',
     },
     quiz: []
@@ -594,7 +594,7 @@ Serving God for four ages vs. serving the Guru for one moment—the two are inco
     },
     bhavarth: {
       hi: 'सज्जन पुरुष सतगुरु के चरण कमलों का ध्यान अपने मन में करते हैं। इससे बुढ़ापे और मृत्यु के दुखों का नाश हो जाता है और अविनाशी घर (सत्यलोक) की प्राप्ति होती है।',
-      pb: 'ਭਲੇ ਪੁਰੁਸ਼ ਸਤਿਗੁਰੂ ਦੇ ਚਰਨ ਕਮਲਾਂ ਦਾ ਧਿਆਨ ਕਰਦੇ ਹਨ। ਇਸ ਨਾਲ ਬੁਢਾਪੇ ਤੇ ਮੌਤ ਦੇ ਦੁੱਖ ਦੂਰ ਹੁੰਦੇ ਹਨ ਅਤੇ ਸੱਚਖੰਡ ਦੀ ਪ੍ਰਾਪਤੀ ਹੁੰਦੀ ਹੈ।',
+      pb: 'ਭਲੇ ਪੁਰੁਸ਼ ਸਤਗੁਰੂ ਦੇ ਚਰਨ ਕਮਲਾਂ ਦਾ ਧਿਆਨ ਕਰਦੇ ਹਨ। ਇਸ ਨਾਲ ਬੁਢਾਪੇ ਤੇ ਮੌਤ ਦੇ ਦੁੱਖ ਦੂਰ ਹੁੰਦੇ ਹਨ ਅਤੇ ਸੱਚਖੰਡ ਦੀ ਪ੍ਰਾਪਤੀ ਹੁੰਦੀ ਹੈ।',
       en: 'Noble souls meditate upon the lotus feet of the Satguru within their hearts. This practice destroys the sufferings of old age and death, leading to the attainment of the Eternal Abode (Satyaloak).',
     },
     quiz: []
@@ -642,7 +642,7 @@ export const SAKHIS_PRABHAT_SANDHYA: Sakhi[] = RAW_SAKHIS_PRABHAT_SANDHYA.map((s
   wordMeanings: s.wordMeanings || { hi: [], pb: [], en: [] },
   contemplation: s.contemplation || {
     hi: s.bhavarth?.hi || 'सतगुरु कबीर साहेब की पावन वाणी का नित्य स्वाध्याय करें।',
-    pb: s.bhavarth?.pb || 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਾਣੀ ਦਾ ਨਿੱਤ ਸਵਾਧਿਆਏ ਕਰੋ।',
+    pb: s.bhavarth?.pb || 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਾਣੀ ਦਾ ਨਿੱਤ ਸਵਾਧਿਆਏ ਕਰੋ।',
     en: s.bhavarth?.en || 'Contemplate daily on Satguru Kabir Saheb’s divine words.'
   },
   practicalApplication: s.practicalApplication || {
@@ -652,7 +652,7 @@ export const SAKHIS_PRABHAT_SANDHYA: Sakhi[] = RAW_SAKHIS_PRABHAT_SANDHYA.map((s
   },
   samarpanPrayer: s.samarpanPrayer || {
     hi: 'हे सतगुरु कबीर साहेब! मुझे सत्य के मार्ग पर चलने की शक्ति प्रदान करें। ।।साहेब बंदगी साहेब।।',
-    pb: 'ਹੇ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਮੈਨੂੰ ਸੱਚ ਦੇ ਮਾਰਗ ਤੇ ਚੱਲਣ ਦੀ ਸਮਰੱਥਾ ਬਖਸ਼ੋ। ।।ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।।',
+    pb: 'ਹੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਮੈਨੂੰ ਸੱਚ ਦੇ ਮਾਰਗ ਤੇ ਚੱਲਣ ਦੀ ਸਮਰੱਥਾ ਬਖਸ਼ੋ। ।।ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।।',
     en: 'O Satguru Kabir Saheb! Grant me devotion and strength to walk the path of truth. || Saheb Bandagi Saheb ||'
   },
   quiz: s.quiz || []

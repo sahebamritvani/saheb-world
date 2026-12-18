@@ -128,7 +128,7 @@ export function getEightStepSwadhyayData(sakhi: Sakhi, language: Language): Eigh
   // 1. STEP 1: मूल पावन वाणी (Original Sacred Text + Recitation & Pause Guide)
   const step1Original = {
     title: isHi ? '१. मूल पावन वाणी' : isPb ? '੧. ਮੂਲ ਪਾਵਨ ਬਾਣੀ' : '1. Sacred Original Text (Mool Vani)',
-    subtitle: isHi ? 'सतगुरु साहेब की अमृतवाणी का शुद्ध उच्चारण एवं सरल अनुवाद' : isPb ? 'ਸਤਿਗੁਰੂ ਸਾਹੇਬ ਜੀ ਦੀ ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਦਾ ਸ਼ੁੱਧ ਉਚਾਰਨ ਤੇ ਸਰਲ ਅਰਥ' : 'Authentic Couplet Recitation, Pause Guide & Clear Translation',
+    subtitle: isHi ? 'सतगुरु साहेब की अमृतवाणी का शुद्ध उच्चारण एवं सरल अनुवाद' : isPb ? 'ਸਤਗੁਰੂ ਸਾਹੇਬ ਜੀ ਦੀ ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਦਾ ਸ਼ੁੱਧ ਉਚਾਰਨ ਤੇ ਸਰਲ ਅਰਥ' : 'Authentic Couplet Recitation, Pause Guide & Clear Translation',
     sakhiNumber: sakhi.number,
     text: originalCouplet,
     transliteration: sakhi.transliteration || '',
@@ -388,7 +388,7 @@ export function getEightStepSwadhyayData(sakhi: Sakhi, language: Language): Eigh
 
   // 10. STEP 10: Blessing
   const step10Blessing = {
-    title: isHi ? '१०. सतगुरु कबीर साहेब का दिव्य आशीर्वाद' : isPb ? '੧੦. ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਅਸ਼ੀਰਵਾਦ' : '10. Satguru Kabir Saheb Blessing & Dedication',
+    title: isHi ? '१०. सतगुरु कबीर साहेब का दिव्य आशीर्वाद' : isPb ? '੧੦. ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਅਸ਼ੀਰਵਾਦ' : '10. Satguru Kabir Saheb Blessing & Dedication',
     subtitle: isHi
       ? 'स्वाध्याय संपूर्णता पर गुरु वंदन'
       : isPb

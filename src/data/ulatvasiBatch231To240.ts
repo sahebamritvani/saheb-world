@@ -358,7 +358,7 @@ export const ULATVASI_BATCH_231_TO_240: UlatvasiQuestion[] = [
       },
       kabirPhilosophy: {
         hi: 'सतगुरु का शब्द ही अनुपम कुम्हार है जो जीव के अंतःकरण को दिव्य घट बना देता है।',
-        pb: 'ਸਤਿਗੁਰੂ ਦਾ ਸ਼ਬਦ ਹੀ ਮਨੁੱਖ ਨੂੰ ਸੱਚਾ ਘੜਾ ਬਣਾਉਂਦਾ ਹੈ।',
+        pb: 'ਸਤਗੁਰੂ ਦਾ ਸ਼ਬਦ ਹੀ ਮਨੁੱਖ ਨੂੰ ਸੱਚਾ ਘੜਾ ਬਣਾਉਂਦਾ ਹੈ।',
         en: 'The Word of the True Guru is the supreme potter that shapes the human vessel into a divine receptacle.'
       },
       parakhiInsight: { hi: 'सत्यनाम साहेब।', pb: 'ਸਤਯਨਾਮ ਸਾਹੇਬ।', en: 'Satyanaam Saheb.' }

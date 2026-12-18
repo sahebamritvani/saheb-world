@@ -217,7 +217,7 @@ export function fetchVerseContextForTerm(
     sourceTitle: 'संत कबीर बीजक / साखी संग्रह',
     angName: 'साखी संग्रह',
     collectionType: 'general',
-    verseText: `कहै कबीर सुनहु रे संतो, ${cleanWord} ही सार विचार।\nसत्य नाम सुमिरन करो, उतरो भवजल पार।।`,
+    verseText: `कहै कबीर सुनहु रे संतो, ${cleanWord} ही सार विचार।\nसत्यनाम सुमिरन करो, उतरो भवजल पार।।`,
     bhavarth: term.esotericMeaning?.[language] || term.esotericMeaning?.hi,
   };
 }

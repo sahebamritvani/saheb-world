@@ -98,7 +98,7 @@ const AUTHENTIC_REFLECTIONS: SacredReflection[] = [
     category: 'sadhana',
     text: {
       hi: 'दैनिक जीवन में सतगुरु के बताए १० सूत्रों का पालन ही वास्तविक साधना है। किसी जीव को कष्ट न देना, सत्य और संतोष को धारण करना ही आत्मा का वास्तविक श्रृंगार है।',
-      pb: 'ਰੋਜ਼ਾਨਾ ਜੀਵਨ ਵਿੱਚ ਸਤਿਗੁਰੂ ਦੇ ਦੱਸੇ ੧੦ ਸੂਤਰਾਂ ਦੀ ਪਾਲਣਾ ਹੀ ਅਸਲ ਸਾਧਨਾ ਹੈ। ਕਿਸੇ ਜੀਵ ਨੂੰ ਦੁੱਖ ਨਾ ਦੇਣਾ, ਸੱਚ ਤੇ ਸੰਤੋਖ ਧਾਰਨ ਕਰਨਾ ਹੀ ਆਤਮਾ ਦਾ ਸੱਚਾ ਸ਼ਿੰਗਾਰ ਹੈ।',
+      pb: 'ਰੋਜ਼ਾਨਾ ਜੀਵਨ ਵਿੱਚ ਸਤਗੁਰੂ ਦੇ ਦੱਸੇ ੧੦ ਸੂਤਰਾਂ ਦੀ ਪਾਲਣਾ ਹੀ ਅਸਲ ਸਾਧਨਾ ਹੈ। ਕਿਸੇ ਜੀਵ ਨੂੰ ਦੁੱਖ ਨਾ ਦੇਣਾ, ਸੱਚ ਤੇ ਸੰਤੋਖ ਧਾਰਨ ਕਰਨਾ ਹੀ ਆਤਮਾ ਦਾ ਸੱਚਾ ਸ਼ਿੰਗਾਰ ਹੈ।',
       en: 'Living the 10 Sacred Sutras of Satguru in daily conduct is authentic sadhana. Causing no harm to any living being, and embracing truth and contentment, is the true adornment of the soul.',
     },
     quoteVani: {
@@ -121,7 +121,7 @@ const AUTHENTIC_REFLECTIONS: SacredReflection[] = [
     category: 'philosophy',
     text: {
       hi: 'सतगुरु कबीर साहेब की उलटबांसी बुद्धि को विस्मित करके अंतरात्मा को जगाने वाली कुंजी है। जब हम बाहर खोजने के बजाय भीतर शून्य में ध्यान लगाते हैं, तब परमात्मा का प्रत्यक्ष बोध होता है।',
-      pb: 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਉਲਟਬਾਂਸੀ ਬੁੱਧੀ ਨੂੰ ਹੈਰਾਨ ਕਰਕੇ ਅੰਤਰ-ਆਤਮਾ ਨੂੰ ਜਗਾਉਣ ਵਾਲੀ ਕੁੰਜੀ ਹੈ। ਜਦੋਂ ਬਾਹਰ ਖੋਜਣ ਦੀ ਬਜਾਏ ਅੰਦਰ ਧਿਆਨ ਲਗਾਈਏ, ਤਦ ਪਰਮਾਤਮਾ ਦਾ ਸੱਚਾ ਬੋਧ ਹੁੰਦਾ ਹੈ।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਉਲਟਬਾਂਸੀ ਬੁੱਧੀ ਨੂੰ ਹੈਰਾਨ ਕਰਕੇ ਅੰਤਰ-ਆਤਮਾ ਨੂੰ ਜਗਾਉਣ ਵਾਲੀ ਕੁੰਜੀ ਹੈ। ਜਦੋਂ ਬਾਹਰ ਖੋਜਣ ਦੀ ਬਜਾਏ ਅੰਦਰ ਧਿਆਨ ਲਗਾਈਏ, ਤਦ ਪਰਮਾਤਮਾ ਦਾ ਸੱਚਾ ਬੋਧ ਹੁੰਦਾ ਹੈ।',
       en: 'Satguru Kabir Saheb’s Ulatbansi is the mystical key that bewilders external intellect to awaken the inner consciousness. Turning inward to the silent void reveals the Supreme Reality.',
     },
     quoteVani: {
@@ -144,7 +144,7 @@ const AUTHENTIC_REFLECTIONS: SacredReflection[] = [
     category: 'compassion',
     text: {
       hi: 'प्रेम के बिना समस्त जप, तप और ज्ञान अधूरा है। जो हृदय सबके प्रति समभाव और करुणा रखता है, वही सतगुरु के पावन चरणों का सच्चा अधिकारी है।',
-      pb: 'ਪ੍ਰੇਮ ਤੋਂ ਬਿਨਾਂ ਸਾਰੇ ਜਾਪ, ਤਪ ਤੇ ਗਿਆਨ ਅਧੂਰੇ ਹਨ। ਜਿਸ ਹਿਰਦੇ ਵਿੱਚ ਸਾਰਿਆਂ ਲਈ ਸਮਭਾਵ ਤੇ ਦਇਆ ਹੈ, ਉਹੀ ਸਤਿਗੁਰੂ ਦੇ ਪਾਵਨ ਚਰਨਾਂ ਦਾ ਸੱਚਾ ਅਧਿਕਾਰੀ ਹੈ।',
+      pb: 'ਪ੍ਰੇਮ ਤੋਂ ਬਿਨਾਂ ਸਾਰੇ ਜਾਪ, ਤਪ ਤੇ ਗਿਆਨ ਅਧੂਰੇ ਹਨ। ਜਿਸ ਹਿਰਦੇ ਵਿੱਚ ਸਾਰਿਆਂ ਲਈ ਸਮਭਾਵ ਤੇ ਦਇਆ ਹੈ, ਉਹੀ ਸਤਗੁਰੂ ਦੇ ਪਾਵਨ ਚਰਨਾਂ ਦਾ ਸੱਚਾ ਅਧਿਕਾਰੀ ਹੈ।',
       en: 'Without pure love, all asceticism, recitation, and scholastic wisdom remain incomplete. A heart overflowing with equanimity and compassion is truly worthy of the Satguru’s grace.',
     },
     quoteVani: {
@@ -588,7 +588,7 @@ export const CommunityBoard: React.FC<CommunityBoardProps> = ({ language }) => {
               onChange={(e) => setNoteQuote(e.target.value)}
               placeholder={
                 language === 'pb'
-                  ? 'ਸੰਬੰਧਿਤ ਸਤਿਗੁਰੂ ਕਬੀਰ ਬਾਣੀ / ਉੱਤਰ (ਵਿਕਲਪਿਕ)...'
+                  ? 'ਸੰਬੰਧਿਤ ਸਤਗੁਰੂ ਕਬੀਰ ਬਾਣੀ / ਉੱਤਰ (ਵਿਕਲਪਿਕ)...'
                   : language === 'en'
                   ? 'Related Satguru Kabir Saheb Bani / Answer note (optional)...'
                   : 'संबद्ध सतगुरु कबीर वाणी / समाधान उत्तर (वैकल्पिक)...'
@@ -649,7 +649,7 @@ export const CommunityBoard: React.FC<CommunityBoardProps> = ({ language }) => {
         </h2>
         <p className="text-xs sm:text-sm max-w-xl mx-auto opacity-75 font-serif" style={{ color: theme.textSecondary }}>
           {language === 'pb'
-            ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਸਿੱਖਿਆ, ਸ਼ੁੱਧ ਨਾਮ-ਸਿਮਰਨ ਅਤੇ ਸੱਚੀ ਸਾਧਨਾ ਨਾਲ ਜੁੜੇ ਪ੍ਰਮਾਣਿਤ ਅੰਮ੍ਰਿਤ ਵਿਚਾਰ।'
+            ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਸਿੱਖਿਆ, ਸ਼ੁੱਧ ਨਾਮ-ਸਿਮਰਨ ਅਤੇ ਸੱਚੀ ਸਾਧਨਾ ਨਾਲ ਜੁੜੇ ਪ੍ਰਮਾਣਿਤ ਅੰਮ੍ਰਿਤ ਵਿਚਾਰ।'
             : language === 'en'
             ? 'Verified spiritual reflections and divine insights anchored in Satguru Kabir Saheb’s timeless teachings.'
             : 'सतगुरु कबीर साहेब की पावन शिक्षा, शुद्ध नाम-सुमिरन एवं सच्ची साधना से जुड़े प्रामाणिक अमृत विचार।'}
@@ -778,7 +778,7 @@ export const CommunityBoard: React.FC<CommunityBoardProps> = ({ language }) => {
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>
                         {language === 'pb'
-                          ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਪਾਵਨ ਬਾਣੀ'
+                          ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਪਾਵਨ ਬਾਣੀ'
                           : language === 'en'
                           ? 'Satguru Kabir Sacred Bani'
                           : 'सतगुरु कबीर पावन वाणी'}

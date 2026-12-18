@@ -153,7 +153,7 @@ export const AmritvaniSangrahView: React.FC<AmritvaniSangrahViewProps> = ({ lang
         };
         const defaultSamarpan = {
           hi: 'हे सतगुरु कबीर साहेब! हमें सदा सत्यनाम के पावन प्रकाश में स्थिर रखें।',
-          pb: 'ਹੇ ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਸਾਨੂੰ ਸਦਾ ਸਤਯਨਾਮ ਦੇ ਪਾਵਨ ਪ੍ਰਕਾਸ਼ ਵਿੱਚ ਸਥਿਰ ਰੱਖੋ।',
+          pb: 'ਹੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਸਾਨੂੰ ਸਦਾ ਸਤਯਨਾਮ ਦੇ ਪਾਵਨ ਪ੍ਰਕਾਸ਼ ਵਿੱਚ ਸਥਿਰ ਰੱਖੋ।',
           en: 'O Satguru Kabir Saheb! Keep us steadfast in the luminous grace of Satyanaam.',
         };
         const bhavarthHi = stripSmartPasteTags(v.saralBhavarth?.hi || v.bhavarth?.hi || ch.description.hi || '');
@@ -257,7 +257,7 @@ export const AmritvaniSangrahView: React.FC<AmritvaniSangrahViewProps> = ({ lang
       language,
       source:
         language === 'pb'
-          ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਅੰਮ੍ਰਿਤਬਾਣੀ ਸੰਗ੍ਰਹਿ'
+          ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਅੰਮ੍ਰਿਤਬਾਣੀ ਸੰਗ੍ਰਹਿ'
           : language === 'en'
           ? 'Satguru Kabir Amritvani Sangrah'
           : 'सतगुरु कबीर अमृतवाणी संग्रह',
@@ -300,14 +300,14 @@ export const AmritvaniSangrahView: React.FC<AmritvaniSangrahViewProps> = ({ lang
           className="text-xl sm:text-3xl font-black font-serif leading-tight"
         >
           {language === 'pb'
-            ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਅੰਮ੍ਰਿਤਬਾਣੀ ਸੰਗ੍ਰਹਿ'
+            ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਅੰਮ੍ਰਿਤਬਾਣੀ ਸੰਗ੍ਰਹਿ'
             : language === 'en'
             ? 'Satguru Kabir Amritvani Sangrah'
             : 'सतगुरु कबीर अमृतवाणी संग्रह'}
         </h2>
         <p className="text-xs sm:text-sm font-serif opacity-90 max-w-2xl mx-auto leading-relaxed">
           {language === 'pb'
-            ? 'ਸਤਿਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀਆਂ ਅਮਰ ਅੰਮ੍ਰਿਤ ਬਾਣੀਆਂ — ੫-ਪੜਾਵੀ ਵਿਆਖਿਆ (ਸ਼ਬਦਾਰਥ, ਭਾਵਾਰਥ, ਚਿੰਤਨ, ਆਚਰਣ, ਸਮਰਪਣ) ਅਤੇ ਪਾਵਨ ਆਡੀਓ ਪਾਠ ਸਹਿਤ।'
+            ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀਆਂ ਅਮਰ ਅੰਮ੍ਰਿਤ ਬਾਣੀਆਂ — ੫-ਪੜਾਵੀ ਵਿਆਖਿਆ (ਸ਼ਬਦਾਰਥ, ਭਾਵਾਰਥ, ਚਿੰਤਨ, ਆਚਰਣ, ਸਮਰਪਣ) ਅਤੇ ਪਾਵਨ ਆਡੀਓ ਪਾਠ ਸਹਿਤ।'
             : language === 'en'
             ? 'Sacred collection of Satguru Kabir Saheb’s nectar verses with 5-stage commentary (Word Meanings, Bhavarth, Contemplation, Practice, Prayer) and audio recitation.'
             : 'सतगुरु कबीर साहेब की पावन अमृतवाणियाँ — ५-चरणीय पावन व्याख्या (शब्दार्थ, भावार्थ, चिंतन, आचरण, समर्पण प्रार्थना) एवं मधुर श्रवण पाठ सहित।'}

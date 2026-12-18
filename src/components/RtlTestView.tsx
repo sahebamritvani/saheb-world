@@ -152,7 +152,7 @@ export const RtlTestView: React.FC<RtlTestViewProps> = ({ onClose }) => {
             className="p-4 rounded-xl bg-amber-500/5 dark:bg-amber-400/5 border-2 border-dashed border-amber-500/35 space-y-3"
           >
             <p className="font-serif font-bold text-sm sm:text-base leading-relaxed text-amber-950 dark:text-amber-100">
-              ਪਵਿੱਤਰ ਬਾਣੀ ਦਾ ਅਨੁਵਾਦ <span className="font-sans text-xs bg-amber-500/10 px-2 py-0.5 rounded text-amber-800 dark:text-amber-200" style={{ direction: 'ltr', display: 'inline-block' }}>English Translation</span> ਵਿੱਚ ਪੜ੍ਹੋ ਅਤੇ ਸਤਿਗੁਰੂ ਦੇ ਸੱਚੇ ਉਪਦੇਸ਼ਾਂ ਨੂੰ ਅਪਣਾਓ।
+              ਪਵਿੱਤਰ ਬਾਣੀ ਦਾ ਅਨੁਵਾਦ <span className="font-sans text-xs bg-amber-500/10 px-2 py-0.5 rounded text-amber-800 dark:text-amber-200" style={{ direction: 'ltr', display: 'inline-block' }}>English Translation</span> ਵਿੱਚ ਪੜ੍ਹੋ ਅਤੇ ਸਤਗੁਰੂ ਦੇ ਸੱਚੇ ਉਪਦੇਸ਼ਾਂ ਨੂੰ ਅਪਣਾਓ।
             </p>
           </div>
 
