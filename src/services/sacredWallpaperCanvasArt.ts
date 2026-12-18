@@ -1,8 +1,3 @@
-/**
-• 🎨 Luxury Royal Canvas Art Engine for 'Saheb World'
-• High-craft spiritual backgrounds with fine golden filigree borders,
-• radial illumination, and museum-grade contrast.
-*/
 function drawRoyalFiligreeFrame(
 ctx: CanvasRenderingContext2D,
 width: number,
@@ -18,19 +13,19 @@ ctx.lineWidth = 3;
 ctx.strokeRect(padOuter, padOuter, width - padOuter * 2, height - padOuter * 2);
 ctx.lineWidth = 1.2;
 ctx.strokeRect(padInner, padInner, width - padInner * 2, height - padInner * 2);
-const corners = [
-[padInner, padInner, 1, 1],
-[width - padInner, padInner, -1, 1],
-[padInner, height - padInner, 1, -1],
-[width - padInner, height - padInner, -1, -1],
-];
+const corners = Array.of(
+{ cx: padInner, cy: padInner, sx: 1, sy: 1 },
+{ cx: width - padInner, cy: padInner, sx: -1, sy: 1 },
+{ cx: padInner, cy: height - padInner, sx: 1, sy: -1 },
+{ cx: width - padInner, cy: height - padInner, sx: -1, sy: -1 }
+);
 ctx.strokeStyle = cornerColor;
 ctx.fillStyle = cornerColor;
 ctx.lineWidth = 2;
-for (const [cx, cy, sx, sy] of corners) {
+for (const c of corners) {
 ctx.save();
-ctx.translate(cx, cy);
-ctx.scale(sx, sy);
+ctx.translate(c.cx, c.cy);
+ctx.scale(c.sx, c.sy);
 ctx.beginPath();
 ctx.moveTo(0, 44);
 ctx.bezierCurveTo(2, 18, 18, 2, 44, 0);
@@ -98,7 +93,6 @@ radial.addColorStop(1, 'rgba(15, 8, 4, ' + alpha + ')');
 ctx.fillStyle = radial;
 ctx.fillRect(0, 0, width, height);
 }
-// 1. शाही भोजपत्र (Royal Antique Parchment)
 export function drawRoyalBhojpatraArt(
 ctx: CanvasRenderingContext2D,
 width: number,
@@ -120,7 +114,6 @@ ctx.fillRect(0, 0, width, height);
 drawSubtleMandalaWatermark(ctx, width / 2, height * 0.48, Math.min(width, height) * 0.34, 'rgba(180, 83, 9, 0.08)');
 drawRoyalFiligreeFrame(ctx, width, height, 'rgba(180, 83, 9, 0.55)', '#B45309');
 }
-// 2. शाही मरून व स्वर्ण (Imperial Maroon & Gold)
 export function drawImperialMaroonArt(
 ctx: CanvasRenderingContext2D,
 width: number,
@@ -142,7 +135,6 @@ ctx.fillRect(0, 0, width, height);
 drawSubtleMandalaWatermark(ctx, width / 2, height * 0.48, Math.min(width, height) * 0.36, 'rgba(253, 224, 71, 0.07)');
 drawRoyalFiligreeFrame(ctx, width, height, 'rgba(251, 191, 36, 0.65)', '#FDE047');
 }
-// 3. सत्यलोक स्वर्ण प्रभात (Celestial Satyalok Golden Dawn)
 export function drawSatlokDivyaDhamArt(
 ctx: CanvasRenderingContext2D,
 width: number,
@@ -164,7 +156,6 @@ ctx.fillRect(0, 0, width, height);
 drawSubtleMandalaWatermark(ctx, width / 2, height * 0.48, Math.min(width, height) * 0.34, 'rgba(180, 83, 9, 0.09)');
 drawRoyalFiligreeFrame(ctx, width, height, 'rgba(180, 83, 9, 0.6)', '#B45309');
 }
-// 4. शांत श्वेत कमल सरोवर (Tranquil White Lotus Sanctuary)
 export function drawWhiteLotusSanctuaryArt(
 ctx: CanvasRenderingContext2D,
 width: number,
@@ -183,7 +174,6 @@ bg.addColorStop(0.55, '#072E2D');
 bg.addColorStop(1, '#031717');
 ctx.fillStyle = bg;
 ctx.fillRect(0, 0, width, height);
-// Soft glowing lotus silhouette at bottom center
 const lx = width / 2;
 const ly = height * 0.82;
 const lotusGlow = ctx.createRadialGradient(lx, ly, 8, lx, ly, width * 0.38);
@@ -197,7 +187,6 @@ ctx.fill();
 drawSubtleMandalaWatermark(ctx, width / 2, height * 0.46, Math.min(width, height) * 0.34, 'rgba(253, 224, 71, 0.07)');
 drawRoyalFiligreeFrame(ctx, width, height, 'rgba(251, 191, 36, 0.58)', '#FDE047');
 }
-// 5. पावन बलुआ पत्थर व कबीर धाम आभा (Sacred Heritage Sandstone)
 export function drawKabirChauraKashiArt(
 ctx: CanvasRenderingContext2D,
 width: number,
@@ -217,7 +206,6 @@ ctx.fillRect(0, 0, width, height);
 drawSubtleMandalaWatermark(ctx, width / 2, height * 0.48, Math.min(width, height) * 0.35, 'rgba(253, 224, 71, 0.08)');
 drawRoyalFiligreeFrame(ctx, width, height, 'rgba(245, 158, 11, 0.62)', '#FBBF24');
 }
-// Backwards-compatible aliases mapping all presets to our 6 Luxury Themes
 export const drawLahartaraPondArt = drawWhiteLotusSanctuaryArt;
 export const drawMagharDhamArt = drawImperialMaroonArt;
 export const drawBandhavgarhSadhanaArt = drawWhiteLotusSanctuaryArt;
@@ -239,4 +227,4 @@ drawKabirChauraKashiArt(ctx, width, height);
 } else {
 drawImperialMaroonArt(ctx, width, height);
 }
-           }
+                 }
