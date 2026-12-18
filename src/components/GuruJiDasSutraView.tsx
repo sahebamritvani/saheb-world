@@ -383,7 +383,7 @@ export const GuruJiDasSutraView: React.FC<GuruJiDasSutraViewProps> = ({
   };
 
   const handleShareIndividual = (heading: string, contentText: string) => {
-    const text = `${SACRED_BRANDING.header[activeLang]}\n\n${heading}\n\n${contentText}\n\n${SACRED_BRANDING.footer[activeLang]} 🙏\n\n🌹 ।। सत्यनाम ।। 🌹 — Saheb World (सतगुरु कबीर स्वाध्याय)`;
+    const text = `${SACRED_BRANDING.header[activeLang]}\n\n${heading}\n\n${contentText}\n\n${SACRED_BRANDING.footer[activeLang]}\n\n${SACRED_BRANDING.header[activeLang]} — Saheb World (सतगुरु कबीर स्वाध्याय)`;
     if (typeof navigator !== 'undefined' && navigator.share) {
       navigator.share({ title: heading, text }).catch(() => {
         navigator.clipboard?.writeText(text);
@@ -409,7 +409,7 @@ export const GuruJiDasSutraView: React.FC<GuruJiDasSutraViewProps> = ({
       meaning: 'भावार्थ:',
       lifeWisdom: 'जीवन संदेश:',
       spiritualSynthesis: 'समग्र समीक्षा',
-      closingPrayer: '।। साहेब बंदगी साहेब।।🙏',
+      closingPrayer: '।। साहेब बंदगी साहेब ।।',
       blessingAccept: '१० सूत्र संकल्प ग्रहण करें',
     },
     pb: {
@@ -425,7 +425,7 @@ export const GuruJiDasSutraView: React.FC<GuruJiDasSutraViewProps> = ({
       meaning: 'ਭਾਵਾਰਥ:',
       lifeWisdom: 'ਜੀਵਨ ਸੰਦੇਸ਼:',
       spiritualSynthesis: 'ਸਮੁੱਚੀ ਸਮੀਖਿਆ',
-      closingPrayer: '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।🙏',
+      closingPrayer: '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।',
       blessingAccept: '੧੦ ਸੂਤਰ ਸੰਕਲਪ ਗ੍ਰਹਿਣ ਕਰੋ',
     },
     en: {
@@ -441,7 +441,7 @@ export const GuruJiDasSutraView: React.FC<GuruJiDasSutraViewProps> = ({
       meaning: 'Spiritual Meaning:',
       lifeWisdom: 'Living Wisdom:',
       spiritualSynthesis: 'Holistic Summary',
-      closingPrayer: '|| Saheb Bandagi Saheb || 🙏',
+      closingPrayer: '|| Saheb Bandagi Saheb ||',
       blessingAccept: 'Accept 10 Sutras Pledge',
     },
   }[activeLang];

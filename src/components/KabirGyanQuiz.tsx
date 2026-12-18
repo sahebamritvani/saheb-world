@@ -900,7 +900,7 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
 
   const certStrings = {
     hi: {
-      invocation: '🌹।।सत्यनाम।।🌹',
+      invocation: '॥ सत्यनाम ॥',
       certTitle: 'कबीर ज्ञान प्रमाण-पत्र',
       certSubtitle: 'श्री बंदीछोड़ सतगुरु कबीर साहेब स्वाध्याय पीठ — साहेब वर्ल्ड',
       preamble: 'सप्रेम प्रमाणित किया जाता है कि परम श्रद्धालु हंस जन:',
@@ -908,14 +908,14 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
         'ने सतगुरु कबीर साहेब के पावन ज्ञान एवं वंश बयालीस प्रश्नोत्तरी को पूर्ण श्रद्धा, विवेक एवं भक्ति-भाव के साथ संपन्न किया है।',
       verseHeading: '✦ पावन आशीर्वाद ✦',
       scoreLabel: 'प्राप्तांक:',
-      closingSalutation: '।।साहेब बंदगी साहेब।।🙏',
+      closingSalutation: '।। साहेब बंदगी साहेब ।।',
       downloadBtn: '📥 प्रमाण-पत्र डाउनलोड करें',
       shareBtn: 'शेयर करें',
       openModalBtn: 'प्रीव्यू / डाउनलोड',
       closeBtn: 'बंद करें',
     },
     pb: {
-      invocation: '🌹।।ਸਤਯਨਾਮ।।🌹',
+      invocation: '॥ ਸਤਯਨਾਮ ॥',
       certTitle: 'ਕਬੀਰ ਗਿਆਨ ਪ੍ਰਮਾਣ-ਪੱਤਰ',
       certSubtitle: 'ਸ਼੍ਰੀ ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸਵਾਧਿਆਇ ਪੀਠ — ਸਾਹੇਬ ਵਰਲਡ',
       preamble: 'ਸਪ੍ਰੇਮ ਪ੍ਰਮਾਣਿਤ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਕਿ ਪਰਮ ਸ਼ਰਧਾਲੂ ਹੰਸ ਜਨ:',
@@ -923,14 +923,14 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
         'ਨੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਪਾਵਨ ਗਿਆਨ ਅਤੇ ਵੰਸ਼ ਬਿਆਲੀ ਪ੍ਰਸ਼ਨੋਤਰੀ ਨੂੰ ਪੂਰਨ ਸ਼ਰਧਾ, ਵਿਵੇਕ ਅਤੇ ਭਗਤੀ-ਭਾਵ ਨਾਲ ਸੰਪੰਨ ਕੀਤਾ ਹੈ।',
       verseHeading: '✦ ਪਾਵਨ ਅਸੀਸ ✦',
       scoreLabel: 'ਪ੍ਰਾਪਤ ਅੰਕ:',
-      closingSalutation: '।।ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।।🙏',
+      closingSalutation: '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।',
       downloadBtn: '📥 ਪ੍ਰਮਾਣ-ਪੱਤਰ ਡਾਊਨਲੋਡ ਕਰੋ',
       shareBtn: 'ਸ਼ੇਅਰ ਕਰੋ',
       openModalBtn: 'ਪ੍ਰੀਵਿਊ / ਡਾਊਨਲੋਡ',
       closeBtn: 'ਬੰਦ ਕਰੋ',
     },
     en: {
-      invocation: '🌹।।Satyanaam।।🌹',
+      invocation: '॥ Satyanaam ॥',
       certTitle: 'Certificate of Appreciation',
       certSubtitle: 'Shri Bandichhod Satguru Kabir Saheb Swadhyay Peeth — Saheb World',
       preamble: 'It is lovingly certified that devout seeker:',
@@ -938,7 +938,7 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
         "has successfully completed Satguru Kabir Saheb's Sacred Wisdom & Vansh Bayalis Quiz with pure devotion and spiritual insight.",
       verseHeading: '✦ Sacred Blessing ✦',
       scoreLabel: 'Final Score:',
-      closingSalutation: '।।Saheb Bandagi Saheb।।🙏',
+      closingSalutation: '।। Saheb Bandagi Saheb ।।',
       downloadBtn: '📥 Download Certificate',
       shareBtn: 'Share',
       openModalBtn: 'Preview / Download',
@@ -1375,7 +1375,7 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
       const blob = await (await fetch(dataUrl)).blob();
       const file = new File([blob], fileName, { type: 'image/png' });
       const recipient = formatCertificateSeekerName(stats.seekerName, certLang);
-      const shareText = `${certStrings.invocation}\n${certStrings.certTitle}\n${recipient} — ${certStrings.scoreLabel} ${score}/${sessionQuestions.length}\n${certStrings.closingSalutation}\n🌹 ।। सत्यनाम ।। 🌹 — Saheb World (सतगुरु कबीर स्वाध्याय)`;
+      const shareText = `${certStrings.invocation}\n${certStrings.certTitle}\n${recipient} — ${certStrings.scoreLabel} ${score}/${sessionQuestions.length}\n${certStrings.closingSalutation}\n${certStrings.invocation} — Saheb World (सतगुरु कबीर स्वाध्याय)`;
 
       if (
         typeof navigator !== 'undefined' &&

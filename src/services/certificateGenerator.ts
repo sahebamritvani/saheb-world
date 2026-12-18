@@ -290,9 +290,9 @@ export const SACRED_BLESSING_DOHA: Record<Language, string> = {
 
 export const CERTIFICATE_TEXTS = {
   satyanaam: {
-    hi: '🌹।।सत्यनाम।।🌹',
-    pb: '🌹।।ਸਤਯਨਾਮ।।🌹',
-    en: '🌹।।Satyanaam।।🌹',
+    hi: '॥ सत्यनाम ॥',
+    pb: '॥ ਸਤਯਨਾਮ ॥',
+    en: '॥ Satyanaam ॥',
   },
   preamble: {
     hi: 'सप्रेम प्रमाणित किया जाता है कि परम श्रद्धालु हंस जन:',
@@ -325,9 +325,9 @@ export const CERTIFICATE_TEXTS = {
     en: '✦ Sacred Blessing ✦',
   },
   closingSalutation: {
-    hi: '।।साहेब बंदगी साहेब।।🙏',
-    pb: '।।ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।।🙏',
-    en: '।।Saheb Bandagi Saheb।।🙏',
+    hi: '।। साहेब बंदगी साहेब ।।',
+    pb: '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।',
+    en: '।। Saheb Bandagi Saheb ।।',
   },
   sealTop: {
     hi: 'सत्यनाम',

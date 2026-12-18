@@ -381,11 +381,11 @@ CRITICAL STRICTNESS RULES (MUST FOLLOW):
    - Step 11 (Blessing): Write a warm, distinct 2-sentence 'guruVachan' honoring Satguru's grace for this Ang, a non-overlapping collective 'samarpanSankalp', and a distinct uplifting 'oneLineBlessing'.
 
 6. COMPLETION CERTIFICATE DATA & FORMATTING (Upon Step 11 Completion):
-   - Top Centre Header MUST strictly be: "🌹।।सत्यनाम।।🌹"
+   - Top Centre Header MUST strictly be: "।।सत्यनाम।।"
    - Display the User's Name prominently (e.g., "यह प्रमाणित किया जाता है कि [User Name] ने...").
    - Inside the main highlight box, display ONLY the exact Mool Sakhi that was completed (do NOT insert a second unrelated Doha).
    - Include a 1-line theme-based blessing below the Sakhi and brand the footer line as "Saheb World App • पावन स्वाध्याय मंच".
-   - Bottom Centre Footer MUST strictly be: "।।साहेब बंदगी साहेब।।🙏"
+   - Bottom Centre Footer MUST strictly be: "।। साहेब बंदगी साहेब ।।"
 
 TONE, COLLECTIVE PRONOUNS & STRICT RESPECTFUL TERMINOLOGY RULES:
 - Keep the tone deeply devotional, warm, clear for every age (children, youth, and elders), and grammatically pure.
@@ -601,7 +601,7 @@ TONE, COLLECTIVE PRONOUNS & STRICT RESPECTFUL TERMINOLOGY RULES:
             : 'सतगुरु कबीर साहेब की असीम कृपा से हम सभी के जीवन में सदा सत्यनाम और सद्भाव का प्रकाश बना रहे।'
         },
         certificateData: {
-          topHeader: '🌹।।सत्यनाम।।🌹',
+          topHeader: '॥ सत्यनाम ॥',
           certificationStatement: isPb
             ? `ਇਹ ਪ੍ਰਮਾਣਿਤ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਕਿ ${seekerName || 'ਸਾਧਕ'} ਨੇ ਪਾਵਨ ਸਾਖੀ ਦਾ ਸਫ਼ਲਤਾਪੂਰਵਕ ਅਧਿਐਨ ਕੀਤਾ ਹੈ।`
             : isEn
@@ -610,7 +610,7 @@ TONE, COLLECTIVE PRONOUNS & STRICT RESPECTFUL TERMINOLOGY RULES:
           highlightMoolSakhi: verse,
           oneLineBlessing: isPb ? 'ਅਮਰ ਲੋਕ ਦੇ ਪਾਵਨ ਮਾਰਗ\'ਤੇ ਸਦੀਵੀ ਚੜ੍ਹਦੀ ਕਲਾ ਪ੍ਰਾਪਤ ਹੋਵੇ।' : isEn ? 'May you walk steadily on the sacred path of Amar Lok.' : 'आपकी सुरत निरंतर सतगुरु चरणों और अमर लोक की ओर अग्रसर रहे।',
           footerBrand: 'साहेब वर्ल्ड • पावन स्वाध्याय मंच',
-          bottomFooter: '।।साहेब बंदगी साहेब।।🙏'
+          bottomFooter: '।। साहेब बंदगी साहेब ।।'
         }
       },
       source: 'sacred-rules'
@@ -656,7 +656,7 @@ Notice Rule 3: For step3_wordMeanings, ALWAYS provide accurate hi (Hindi), pb (P
 Notice Rule 2: Provide EXACTLY 2 (not 4) tightly-matched authentic parallel Sakhis/Vanis in step8_crossReferences whose direct theme matches THIS Sakhi precisely (no generic Guru-praise filler or repetitive boilerplate connection wording).
 Notice Rule 4: Generate 5 crisp, deeply Sakhi-specific MCQs in step5_quiz anchored directly in THIS Sakhi's verses, archaic words, Ang theme, and practical meaning, with 4 realistic unique options each and a concise 1-line explanation.
 Notice Rule 5: Connect Steps 2, 7, 9, 10, and 11 directly to "${categoryTitle || 'Sakhi Sangrah'}". Provide 4 distinct daily takeaways in Step 7, 3 non-overlapping collective-pronoun inquiry questions in Step 9 ("क्या हम...", "ਕੀ ਅਸੀਂ...", "Are we..."), make step10_audioIntegration quote/weave exact terms & imagery of THIS Sakhi across its 3 unique multi-sentence stages, and keep Step 11 fields non-overlapping. Use ONLY respectful Sant Mat attribution ("सतगुरु कबीर साहेब फरमाते हैं" / "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ" / "Satguru Kabir Saheb proclaims") with exact spellings ("सत्यनाम", "साहेब", "सतगुरु" / "ਸਤਯਨਾਮ", "ਸਾਹੇਬ", "ਸਤਗੁਰੂ") and collective pronouns ("हम/हमें/हमारा", "ਅਸੀਂ/ਸਾਨੂੰ/ਸਾਡਾ", "we/us/our").
-Notice Rule 6: Populate certificateData strictly per formatting rules with topHeader="🌹।।सत्यनाम।।🌹", bottomFooter="।।साहेब बंदगी साहेब।।🙏", footerBrand="साहेब वर्ल्ड • पावन स्वाध्याय मंच", highlightMoolSakhi="${verse.replace(/"/g, '\\"')}", seekerName="${String(seekerName || 'श्रद्धालु साधक').replace(/"/g, '\\"')}", and a concise 1-line theme-based blessing in the active language.
+Notice Rule 6: Populate certificateData strictly per formatting rules with topHeader="॥ सत्यनाम ॥", bottomFooter="।। साहेब बंदगी साहेब ।।", footerBrand="साहेब वर्ल्ड • पावन स्वाध्याय मंच", highlightMoolSakhi="${verse.replace(/"/g, '\\"')}", seekerName="${String(seekerName || 'श्रद्धालु साधक').replace(/"/g, '\\"')}", and a concise 1-line theme-based blessing in the active language.
 
 SAKHI INPUT:
 - Mode: ${isDailySakhi ? 'Daily Sakhi' : `Sakhi #${sakhiNumber || 1}`}
@@ -852,10 +852,10 @@ ${verse}
           : [],
         certificateData: {
           ...(parsed.certificateData || {}),
-          topHeader: '🌹।।सत्यनाम।।🌹',
+          topHeader: '॥ सत्यनाम ॥',
           highlightMoolSakhi: verse.trim(),
           footerBrand: 'साहेब वर्ल्ड • पावन स्वाध्याय मंच',
-          bottomFooter: '।।साहेब बंदगी साहेब।।🙏',
+          bottomFooter: '।। साहेब बंदगी साहेब ।।',
         },
       };
 
@@ -1025,7 +1025,7 @@ CRITICAL SPELLING RULES FOR TITLES AND COMMENTARY (ONLY):
 - Hindi (hi): Always use 'सतगुरु' (never 'सद्गुरु'), 'सत्यनाम' (never 'सतनाम'), 'साहेब' (never 'साहिब').
 - Punjabi (pb): Always use 'ਸਤਗੁਰੂ' (never 'ਸਤਿਗੁਰੂ'), 'ਸਤਯਨਾਮ' (never 'ਸਤਿਨਾਮ'), 'ਸਾਹੇਬ' (never 'ਸਾਹਿਬ').
 - English (en): Always use 'Satguru', 'Satyanaam', 'Saheb'.
-- Do NOT include quotes of the Sakhi or framing symbols like 🌹।। सत्यनाम ।।🌹 inside the commentary.
+- Do NOT include quotes of the Sakhi or framing symbols like सत्यनाम inside the commentary.
 
 Mool Sakhi:
 """
