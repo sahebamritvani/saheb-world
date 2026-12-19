@@ -2,15 +2,17 @@ import React from 'react';
 import { Language } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 
-export const UprightRoseFiligreeSvg: React.FC<{ flip?: boolean; className?: string }> = () => null;
+export const UprightRoseFiligreeSvg: React.FC<{ flip?: boolean; className?: string; size?: number | string }> = () => null;
 export const GoldenRoseFiligreeIcon = UprightRoseFiligreeSvg;
-export const BandagiLotusHandsIcon: React.FC<{ className?: string }> = () => null;
+export const BandagiLotusHandsIcon: React.FC<{ className?: string; size?: number | string }> = () => null;
 
 export const SatyanaamBanner: React.FC<{
   language?: Language;
   text?: string;
   compact?: boolean;
   className?: string;
+  size?: string | number;
+  color?: string;
 }> = ({ language, compact = false, className = '' }) => {
   const { language: contextLang } = useLanguage();
   const activeLang: Language = language || contextLang || 'hi';
@@ -42,6 +44,8 @@ export const SahebBandagiFooter: React.FC<{
   text?: string;
   compact?: boolean;
   className?: string;
+  size?: string | number;
+  color?: string;
 }> = ({ language, compact = false, className = '' }) => {
   const { language: contextLang } = useLanguage();
   const activeLang: Language = language || contextLang || 'hi';

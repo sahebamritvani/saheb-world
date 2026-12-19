@@ -120,7 +120,7 @@ ratio?: 'square' | 'portrait' | 'story' | '1:1' | '9:16' | '16:9' | string;
 design?: string;
 customText?: string;
 showBranding?: boolean;
-}): Promise {
+}): Promise<{ blob: Blob; objectUrl: string; fileName: string; width: number; height: number }> {
 const { sakhi, language, ratio = '1:1', design = 'royal_bhojpatra', customText, showBranding = true } = options;
 let width = 1080;
 let height = 1080;
@@ -147,7 +147,7 @@ if (themeItem.imageSrc) {
 try {
 const img = new Image();
 img.crossOrigin = 'anonymous';
-await new Promise((resolve) => {
+await new Promise<void>((resolve) => {
 img.onload = () => resolve();
 img.onerror = () => resolve();
 img.src = themeItem.imageSrc!;

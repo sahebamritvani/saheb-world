@@ -1557,19 +1557,71 @@ function MainApp() {
         />
       )}
 
-      {currentView === 'santo-shabdai-bhajan' && <SantoShabdaiBhajanBooklet onClose={() => handleSelectView('daily')} />}
-      {currentView === 'sakhi-memorization' && <SakhiMemorizationDiary onClose={() => handleSelectView('daily')} />}
-      {currentView === 'akhand-radio' && <AkhandRadioPlayer onClose={() => handleSelectView('daily')} />}
-      {currentView === 'prashna-chakra' && <PrashnaChakraGuidance onClose={() => handleSelectView('daily')} />}
-      {currentView === 'sattvic-guide' && <SattvicDietGuide onClose={() => handleSelectView('daily')} />}
-      {currentView === 'ajapa-jaap' && <AjapaJaapPacer onClose={() => handleSelectView('daily')} />}
-      {currentView === 'seva-ledger' && <SevaDashanshLedger onClose={() => handleSelectView('daily')} />}
-      {currentView === 'family-satsang' && <FamilySatsangChecklist onClose={() => handleSelectView('daily')} />}
-      {currentView === 'kabir-calendar' && <KabirPanthCalendar onClose={() => handleSelectView('daily')} />}
-      {currentView === 'chetavani-anthology' && <VairagyaChetawaniReader onClose={() => handleSelectView('daily')} />}
-      {currentView === 'chauka-guide' && <ChaukaAartiStepGuide onClose={() => handleSelectView('daily')} />}
-      {currentView === 'disciples-lives' && <DisciplesAndSaintsLives onClose={() => handleSelectView('daily')} />}
-      {currentView === 'inner-peace-vani' && <InnerPeaceRemedyView onClose={() => handleSelectView('daily')} />}
+      {currentView === 'santo-shabdai-bhajan' && (
+        <MasterFeatureCardLayout currentView={currentView} language={language} onBack={() => handleSelectView('daily')} onSelectLanguage={setLanguage} onOpenSettings={() => setIsSettingsOpen(true)} slotNumber={10}>
+          <SantoShabdaiBhajanBooklet onClose={() => handleSelectView('daily')} />
+        </MasterFeatureCardLayout>
+      )}
+      {currentView === 'sakhi-memorization' && (
+        <MasterFeatureCardLayout currentView={currentView} language={language} onBack={() => handleSelectView('daily')} onSelectLanguage={setLanguage} onOpenSettings={() => setIsSettingsOpen(true)} slotNumber={13}>
+          <SakhiMemorizationDiary onClose={() => handleSelectView('daily')} />
+        </MasterFeatureCardLayout>
+      )}
+      {currentView === 'akhand-radio' && (
+        <MasterFeatureCardLayout currentView={currentView} language={language} onBack={() => handleSelectView('daily')} onSelectLanguage={setLanguage} onOpenSettings={() => setIsSettingsOpen(true)} slotNumber={15}>
+          <AkhandRadioPlayer onClose={() => handleSelectView('daily')} />
+        </MasterFeatureCardLayout>
+      )}
+      {currentView === 'prashna-chakra' && (
+        <MasterFeatureCardLayout currentView={currentView} language={language} onBack={() => handleSelectView('daily')} onSelectLanguage={setLanguage} onOpenSettings={() => setIsSettingsOpen(true)} slotNumber={18}>
+          <PrashnaChakraGuidance onClose={() => handleSelectView('daily')} />
+        </MasterFeatureCardLayout>
+      )}
+      {currentView === 'sattvic-guide' && (
+        <MasterFeatureCardLayout currentView={currentView} language={language} onBack={() => handleSelectView('daily')} onSelectLanguage={setLanguage} onOpenSettings={() => setIsSettingsOpen(true)}>
+          <SattvicDietGuide onClose={() => handleSelectView('daily')} />
+        </MasterFeatureCardLayout>
+      )}
+      {currentView === 'ajapa-jaap' && (
+        <MasterFeatureCardLayout currentView={currentView} language={language} onBack={() => handleSelectView('daily')} onSelectLanguage={setLanguage} onOpenSettings={() => setIsSettingsOpen(true)} slotNumber={25}>
+          <AjapaJaapPacer onClose={() => handleSelectView('daily')} />
+        </MasterFeatureCardLayout>
+      )}
+      {currentView === 'seva-ledger' && (
+        <MasterFeatureCardLayout currentView={currentView} language={language} onBack={() => handleSelectView('daily')} onSelectLanguage={setLanguage} onOpenSettings={() => setIsSettingsOpen(true)} slotNumber={26}>
+          <SevaDashanshLedger onClose={() => handleSelectView('daily')} />
+        </MasterFeatureCardLayout>
+      )}
+      {currentView === 'family-satsang' && (
+        <MasterFeatureCardLayout currentView={currentView} language={language} onBack={() => handleSelectView('daily')} onSelectLanguage={setLanguage} onOpenSettings={() => setIsSettingsOpen(true)} slotNumber={28}>
+          <FamilySatsangChecklist onClose={() => handleSelectView('daily')} />
+        </MasterFeatureCardLayout>
+      )}
+      {currentView === 'kabir-calendar' && (
+        <MasterFeatureCardLayout currentView={currentView} language={language} onBack={() => handleSelectView('daily')} onSelectLanguage={setLanguage} onOpenSettings={() => setIsSettingsOpen(true)} slotNumber={29}>
+          <KabirPanthCalendar onClose={() => handleSelectView('daily')} />
+        </MasterFeatureCardLayout>
+      )}
+      {currentView === 'chetavani-anthology' && (
+        <MasterFeatureCardLayout currentView={currentView} language={language} onBack={() => handleSelectView('daily')} onSelectLanguage={setLanguage} onOpenSettings={() => setIsSettingsOpen(true)} slotNumber={36}>
+          <VairagyaChetawaniReader onClose={() => handleSelectView('daily')} />
+        </MasterFeatureCardLayout>
+      )}
+      {currentView === 'chauka-guide' && (
+        <MasterFeatureCardLayout currentView={currentView} language={language} onBack={() => handleSelectView('daily')} onSelectLanguage={setLanguage} onOpenSettings={() => setIsSettingsOpen(true)} slotNumber={42}>
+          <ChaukaAartiStepGuide onClose={() => handleSelectView('daily')} />
+        </MasterFeatureCardLayout>
+      )}
+      {currentView === 'disciples-lives' && (
+        <MasterFeatureCardLayout currentView={currentView} language={language} onBack={() => handleSelectView('daily')} onSelectLanguage={setLanguage} onOpenSettings={() => setIsSettingsOpen(true)} slotNumber={55}>
+          <DisciplesAndSaintsLives onClose={() => handleSelectView('daily')} />
+        </MasterFeatureCardLayout>
+      )}
+      {currentView === 'inner-peace-vani' && (
+        <MasterFeatureCardLayout currentView={currentView} language={language} onBack={() => handleSelectView('daily')} onSelectLanguage={setLanguage} onOpenSettings={() => setIsSettingsOpen(true)} slotNumber={59}>
+          <InnerPeaceRemedyView onClose={() => handleSelectView('daily')} />
+        </MasterFeatureCardLayout>
+      )}
 
       {/* View: Complete Sandhya Aarti & Prayer Sanctuary */}
       {currentView === 'aarti-sanctuary' && (
@@ -1925,7 +1977,10 @@ function MainApp() {
         'divine-darshan', 'chetavani-saarang', 'sggs-kabir-bani', 'satya-naam', 'aatma-bhushan',
         'gyan-chakra', 'nature-wallpaper', 'mool-siddhant', 'hukamnama',
         'vani-card-maker', 'satvik-sankalp', 'kabir-gyan-quiz', 'vansh-bayalis', 'rehatnama', 'satyanaam-panacea',
-        'amritvani-sangrah', 'divya-darshan-gallery', 'sanskar-baal-vatika', 'chouka-aarti-mangal', 'shanka-samadhan'
+        'amritvani-sangrah', 'divya-darshan-gallery', 'sanskar-baal-vatika', 'chouka-aarti-mangal', 'shanka-samadhan',
+        'santo-shabdai-bhajan', 'sakhi-memorization', 'akhand-radio', 'prashna-chakra', 'sattvic-guide',
+        'ajapa-jaap', 'seva-ledger', 'family-satsang', 'kabir-calendar', 'chetavani-anthology',
+        'chauka-guide', 'disciples-lives', 'inner-peace-vani'
       ].includes(currentView) && (
         <DailyPawanSakhi
           sakhi={currentDailySakhi}

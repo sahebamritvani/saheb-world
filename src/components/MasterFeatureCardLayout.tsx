@@ -91,7 +91,19 @@ const VIEW_TITLES: Record<string, { hi: string; pb: string; en: string }> = {
   'chouka-aarti-mangal': { hi: 'सतगुरु कबीर पावन चौका आरती एवं मंगल पाठ', pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਪਾਵਨ ਚੌਕਾ ਆਰਤੀ ਤੇ ਮੰਗਲ ਪਾਠ', en: 'Satguru Kabir Pawan Chouka Aarti & Mangal Path' },
   'shanka-samadhan': { hi: 'सतगुरु कबीर आध्यात्मिक शंका-समाधान एवं सतगुरु वचन', pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਅਧਿਆਤਮਿਕ ਸ਼ੰਕਾ-ਸਮਾਧਾਨ ਤੇ ਸਤਗੁਰੂ ਬਚਨ', en: 'Satguru Kabir Spiritual Q&A & Satguru Vachan' },
   'sanskar-baal-vatika': { hi: 'कबीर पंथिक गृहस्थ संस्कार एवं बाल वाटिका', pb: 'ਕਬੀਰ ਪੰਥਕ ਗ੍ਰਿਹਸਥ ਸੰਸਕਾਰ ਅਤੇ ਬਾਲ ਬਾਟਿਕਾ', en: 'Kabir Panthic Sanskars & Baal Vatika' },
-  'teerth-wallpapers': { hi: 'दिव्य दर्शन एवं पावन तीर्थ वॉलपेपर गैलरी', pb: 'ਦਿਵਯ ਦਰਸ਼ਨ ਅਤੇ ਪਾਵਨ ਤੀਰਥ ਵਾਲਪੇਪਰ ਗੈਲਰੀ', en: 'Divya Darshan & Sacred Teerth Wallpapers' },
+  'teerth-wallpapers': { hi: 'दिव्य दर्शन एवं पावन तीर्थ वॉलपेपर गैलरी', pb: 'ਦਿਵਯ ਦਰਸ਼ਨ ਅਤੇ ਪਾਵਨ ਤੀਰਥ ਵਾਲਪੇਪਰ ਗੈਲरी', en: 'Divya Darshan & Sacred Teerth Wallpapers' },
+  'santo-shabdai-bhajan': { hi: 'सतगुरु कबीर साहेब के भजन एवं राग-ताली पुस्तिका', pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਭਜਨ ਤੇ ਰਾਗ-ਤਾਲੀ ਪੁਸਤਿਕਾ', en: 'Bhajan & Raag-Taali Booklet' },
+  'sakhi-memorization': { hi: 'साखी कंठस्थ एवं मनन डायरी', pb: 'ਸਾਖੀ ਕੰਠਸਥ ਤੇ ਮਨਨ ਡਾਇਰੀ', en: 'Sakhi Memorization & Contemplation Flashcards' },
+  'akhand-radio': { hi: 'प्रभात व संध्या अखंड श्रवण रेडियो', pb: 'प्रभात ਤੇ ਸੰਧਿਆ ਅਖੰਡ ਸ਼੍ਰਵਣ ਰੇਡੀਓ', en: 'Continuous Prabhat & Sandhya Radio' },
+  'prashna-chakra': { hi: 'संकट व दुविधा में सतगुरु मार्गदर्शन — प्रश्न-चक्र', pb: 'ਸੰਕਟ ਤੇ ਦੁविधा ਵਿੱਚ ਸਤਗੁਰੂ ਮਾਰਗਦਰਸ਼ਨ — ਪ੍ਰਸ਼ਨ-ਚੱਕਰ', en: 'Prashna-Chakra Spiritual Guidance' },
+  'ajapa-jaap': { hi: 'अजपा जाप एवं श्वास-सुरति अभ्यास', pb: 'ਅਜਪਾ ਜਾਪ ਤੇ ਸੁਆਸ-ਸੁਰਤ ਅਭਿਆस', en: 'Ajapa Jaap & Breath-Awareness Rhythm' },
+  'seva-ledger': { hi: 'सत्संग सेवा एवं दान-दशांश हिसाब-किताब', pb: 'ਸਤਿਸੰਗ ਸੇਵਾ ਤੇ ਦਾਨ-ਦਸ਼ਾਂਸ਼ ਹਿਸਾਬ-ਕਿਤਾਬ', en: 'Seva & Dashansh Offline Ledger' },
+  'family-satsang': { hi: 'सत्संग मंडल एवं परिवार स्वाध्याय समूह', pb: 'ਸਤਿਸੰਗ ਮੰਡਲ ਤੇ ਪਰਿਵਾਰ ਸਵਾਧਿਆਏ ਸਮੂਹ', en: 'Family & Satsang Study Checklist' },
+  'kabir-calendar': { hi: 'कबीर पंथिक पर्व, मेला एवं उत्सव कैलेंडर', pb: 'ਕਬੀਰ ਪੰਥਕ ਪਰਵ, ਮੇਲਾ ਤੇ ਉਤਸਵ ਕੈਲੰਡਰ', en: 'Kabir Panth Parva, Mela & Utsav Calendar' },
+  'chetavani-anthology': { hi: 'वैराग्य एवं काल-चेतावनी विशेष पाठ', pb: 'ਵੈਰਾਗ ਤੇ ਕਾਲ-ਚੇਤਾਵਨੀ ਵਿਸ਼ੇਸ਼ ਪਾਠ', en: 'Vairagya & Kaal-Chetawani Anthology' },
+  'chauka-guide': { hi: 'चौका-आरती एवं पूजा-विधि चरणबद्ध प्रशिक्षक', pb: 'ਚੌਕਾ-ਆਰਤੀ ਤੇ ਪੂਜਾ-विधि ਪੜਾਅਵਾਰ ਮਾਰਗਦਰਸ਼ਕ', en: 'Chauka-Aarti Step-by-Step Guide' },
+  'disciples-lives': { hi: 'प्रमुख शिष्य एवं संत चरित्र', pb: 'ਪ੍ਰਮੁੱਖ ਸ਼ਿੱਖ ਤੇ ਸੰਤ ਚਰਿੱਤਰ', en: 'Lives of Principal Disciples & Saints' },
+  'inner-peace-vani': { hi: 'क्रोध, भय, चिंता व अहंकार निवारण वाणी', pb: 'ਕ੍ਰੋਧ, ਭੈ, ਚਿੰता ਤੇ ਹੰਕਾਰ ਨਿਵਾਰਣ ਬਾਣੀ', en: 'Inner Peace Remedy Vani' },
 };
 
 const VIEW_SLOT_FALLBACKS: Partial<Record<AppView, number>> = {
@@ -121,6 +133,19 @@ const VIEW_SLOT_FALLBACKS: Partial<Record<AppView, number>> = {
   'rehatnama': 58,
   'sanskar-baal-vatika': 60,
   'teerth-wallpapers': 60,
+  'santo-shabdai-bhajan': 10,
+  'sakhi-memorization': 13,
+  'akhand-radio': 15,
+  'prashna-chakra': 18,
+  'ajapa-jaap': 25,
+  'seva-ledger': 26,
+  'family-satsang': 28,
+  'kabir-calendar': 29,
+  'chetavani-anthology': 36,
+  'chetavani-saarang': 36,
+  'chauka-guide': 42,
+  'disciples-lives': 55,
+  'inner-peace-vani': 59,
 };
 
 export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = ({

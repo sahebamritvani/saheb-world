@@ -958,7 +958,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
 
     if (!isLoaded) {
       // 100% Offline Procedural Sacred Canvas Art
-      drawProceduralWallpaper(selectedPreset, ctx, width, height, accentColor);
+      drawProceduralWallpaper(ctx, selectedPreset, width, height);
     }
 
     if (textMode !== 'none') {
