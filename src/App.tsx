@@ -34,6 +34,7 @@ import { processPendingGoogleRedirectResult } from './services/seekerProfileServ
 const SAHEB_BADGE_LABELS: Record<string, { satyanaam: string; bandagi: string }> = {
   hi: { satyanaam: '॥ सत्यनाम ॥', bandagi: '॥ साहेब बंदगी साहेब ॥' },
   pb: { satyanaam: '॥ ਸਤਯਨਾਮ ॥', bandagi: '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥' },
+  pa: { satyanaam: '॥ ਸਤਯਨਾਮ ॥', bandagi: '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥' },
   en: { satyanaam: '॥ Satyanaam ॥', bandagi: '॥ Saheb Bandagi Saheb ॥' },
 };
 
@@ -47,6 +48,9 @@ const GlobalSahebBadgeReplacer: React.FC<{ language: string }> = ({ language }) 
       const rightIcon = type === 'satyanaam' ? '🌹' : '🪷';
       return `<span data-saheb-badge="${type}" class="inline-flex items-center gap-1 px-1.5 py-0 mx-0.5 rounded-full bg-[#fdfbf4] border border-[#d4af37] text-[#8b6508] font-semibold text-[11px] leading-tight align-middle select-none whitespace-nowrap"><span class="text-[10px]">${leftIcon}</span><span>${text}</span><span class="text-[10px]">${rightIcon}</span></span>`;
     };
+
+    const satyanaamRegex = /🌹\s*(?:॥\s*(?:सत्यनाम|ਸਤਯਨਾਮ|Satyanaam)\s*॥\s*🌹?)?|(?:\s*॥\s*(?:सत्यनाम|ਸਤਯਨਾਮ|Satyanaam)\s*॥\s*🌹)/gi;
+    const bandagiRegex = /🙏\s*(?:॥\s*(?:साहेब\s*बंदगी\s*साहेब|ਸਾਹੇਬ\s*ਬੰਦਗੀ\s*ਸਾਹੇਬ|Saheb\s*Bandagi\s*Saheb)\s*॥\s*(?:🙏|🪷)?)?|(?:\s*॥\s*(?:साहेब\s*बंदगी\s*साहेब|ਸਾਹੇਬ\s*ਬੰਦਗੀ\s*ਸਾਹੇਬ|Saheb\s*Bandagi\s*Saheb)\s*॥\s*(?:🙏|🪷))/gi;
 
     const replaceEmojis = (rootNode: Node) => {
       if (
@@ -63,23 +67,27 @@ const GlobalSahebBadgeReplacer: React.FC<{ language: string }> = ({ language }) 
       }
 
       if (rootNode.nodeType === Node.TEXT_NODE && rootNode.nodeValue) {
-        const val = nodeValueSafe(rootNode.nodeValue);
+        const val = rootNode.nodeValue;
         if (val.includes('🌹') || val.includes('🙏')) {
-          const span = document.createElement('span');
-          span.innerHTML = val
-            .replace(/🌹/g, createBadge('satyanaam'))
-            .replace(/🙏/g, createBadge('bandagi'));
-          rootNode.parentNode?.replaceChild(span, rootNode);
+          const replaced = val
+            .replace(satyanaamRegex, createBadge('satyanaam'))
+            .replace(bandagiRegex, createBadge('bandagi'));
+
+          if (replaced !== val) {
+            const span = document.createElement('span');
+            span.innerHTML = replaced;
+            rootNode.parentNode?.replaceChild(span, rootNode);
+          }
         }
       } else {
-        rootNode.childNodes.forEach(replaceEmojis);
+        nodeChildren(rootNode).forEach(replaceEmojis);
       }
     };
 
-    const nodeValueSafe = (v: string) => v;
+    const nodeChildren = (n: Node) => Array.from(n.childNodes);
 
     replaceEmojis(document.body);
-    const timer = setTimeout(() => replaceEmojis(document.body), 600);
+    const timer = setTimeout(() => replaceEmojis(document.body), 500);
 
     const observer = new MutationObserver((mutations) => {
       mutations.forEach((m) => {
