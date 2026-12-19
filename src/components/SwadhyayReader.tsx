@@ -78,6 +78,7 @@ import { DiscourseEngine } from './DiscourseEngine';
 import { sacredHaptics } from '../services/haptics';
 import { AmbientSoundPlayer } from './AmbientSoundPlayer';
 import { ReadingModeSelector } from './ReadingModeSelector';
+import { MasterTopbarPortal } from './MasterFeatureCardLayout';
 import { PothiFlipBook, PothiPageData } from './PothiFlipBook';
 import { scrollActiveReaderToTop } from '../hooks/useAutoScroll';
 import { getTodayDateKey, SADHANA_GOAL_EVENT } from '../services/haziriStore';
@@ -1460,6 +1461,18 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
       }
     };
 
+    const handleOpenGlossaryTool = () => setShowSmartGlossingTool(true);
+    const handleResetTodaySakhiEvent = () => handleResetToTodaySakhi();
+    const handleCopyCurrentSakhiEvent = () => {
+      void handleCopyPathUrl();
+    };
+    const handleToggleAmbientEvent = () => handleToggleAmbient();
+    const handleSwadhyayGoalMinsEvent = (e: Event) => {
+      const mins = Number((e as CustomEvent).detail?.mins ?? localStorage.getItem('sahebworld_daily_goal_mins') ?? 0);
+      setDailyGoal(mins);
+      setGoalCompleted(false);
+    };
+
     window.addEventListener('sahebworld_autoscroll_toggled', handleAutoScrollToggled);
     window.addEventListener('sahebworld_toggle_tts', handleToggleTtsEvent);
     window.addEventListener('sahebworld_highlighter_changed', handleHighlighterEvent);
@@ -1469,6 +1482,11 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
     window.addEventListener('sahebworld_moolvani_changed', handleMoolvaniChanged as EventListener);
     window.addEventListener('sahebworld_bell_changed', handleBellChanged as EventListener);
     window.addEventListener('sahebworld_focus_ruler_changed', handleFocusRulerChanged as EventListener);
+    window.addEventListener('sahebworld_open_glossary_tool', handleOpenGlossaryTool);
+    window.addEventListener('sahebworld_reset_today_sakhi', handleResetTodaySakhiEvent);
+    window.addEventListener('sahebworld_copy_current_sakhi', handleCopyCurrentSakhiEvent);
+    window.addEventListener('sahebworld_toggle_ambient_dhun', handleToggleAmbientEvent);
+    window.addEventListener('sahebworld_swadhyay_goal_mins', handleSwadhyayGoalMinsEvent as EventListener);
     
     return () => {
       window.removeEventListener('sahebworld_autoscroll_toggled', handleAutoScrollToggled);
@@ -1480,8 +1498,13 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
       window.removeEventListener('sahebworld_moolvani_changed', handleMoolvaniChanged as EventListener);
       window.removeEventListener('sahebworld_bell_changed', handleBellChanged as EventListener);
       window.removeEventListener('sahebworld_focus_ruler_changed', handleFocusRulerChanged as EventListener);
+      window.removeEventListener('sahebworld_open_glossary_tool', handleOpenGlossaryTool);
+      window.removeEventListener('sahebworld_reset_today_sakhi', handleResetTodaySakhiEvent);
+      window.removeEventListener('sahebworld_copy_current_sakhi', handleCopyCurrentSakhiEvent);
+      window.removeEventListener('sahebworld_toggle_ambient_dhun', handleToggleAmbientEvent);
+      window.removeEventListener('sahebworld_swadhyay_goal_mins', handleSwadhyayGoalMinsEvent as EventListener);
     };
-  }, [sakhi, language, isSpeaking, ttsRate, isZenMode, isLarivaarMode, isVisraamHighlightEnabled, isAkhandScrollActive, globalAutoScrollSpeed]);
+  }, [sakhi, language, isSpeaking, ttsRate, isZenMode, isLarivaarMode, isVisraamHighlightEnabled, isAkhandScrollActive, globalAutoScrollSpeed, isAmbientPlaying]);
 
   // Sync active reading state to localStorage for the global Reading Time / Progress calculations
   useEffect(() => {
@@ -2476,6 +2499,180 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
 
   return (
     <div className="w-full">
+      {!isZenMode && (
+        <MasterTopbarPortal>
+          <select
+            aria-label={language === 'pb' ? 'ਚਰਨ ਚੁਣੋ' : language === 'en' ? 'Jump to Step' : 'चरण चुनें'}
+            value={currentStep}
+            onChange={(e) => {
+              const st = Number(e.target.value) as StudyStep;
+              if (st <= maxUnlockedEightStep) {
+                setCurrentStep(st);
+                sacredHaptics.lightTap();
+                const el = document.getElementById(`eightstep-card-${st}`);
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }
+            }}
+            className="min-h-[30px] px-2 py-0.5 rounded-lg bg-amber-500/15 border border-amber-500/35 text-[11px] font-bold font-serif text-amber-900 dark:text-amber-200 focus:outline-none cursor-pointer shrink-0"
+          >
+            {[
+              { num: 1, label: language === 'pb' ? '੧. ਬਾਣੀ' : language === 'en' ? '1. Verse' : '१. वाणी' },
+              { num: 2, label: language === 'pb' ? '੨. ਸੰਦਰਭ' : language === 'en' ? '2. Context' : '२. संदर्भ' },
+              { num: 3, label: language === 'pb' ? '੩. ਸ਼ਬਦਾਰਥ' : language === 'en' ? '3. Vocab' : '३. शब्दार्थ' },
+              { num: 4, label: language === 'pb' ? '੪. ਸਤਿਸੰਗ' : language === 'en' ? '4. Satsang' : '४. सत्संग' },
+              { num: 5, label: language === 'pb' ? '੫. ਕਵਿਜ਼' : language === 'en' ? '5. Quiz' : '५. बोध प्रश्न' },
+              { num: 6, label: language === 'pb' ? '੬. ਰਹੱਸ' : language === 'en' ? '6. Essence' : '६. रहस्य' },
+              { num: 7, label: language === 'pb' ? '੭. ਸਿੱਖਿਆ' : language === 'en' ? '7. Learning' : '७. शिक्षा' },
+              { num: 8, label: language === 'pb' ? '੮. ੪ ਗ੍ਰੰਥ' : language === 'en' ? '8. Granths' : '८. ४ ग्रंथ' },
+              { num: 9, label: language === 'pb' ? '੯. ਚਿੰਤਨ' : language === 'en' ? '9. Inquiry' : '९. चिंतन' },
+              { num: 10, label: language === 'pb' ? '੧੦. ਯੋਗ' : language === 'en' ? '10. Yoga' : '१०. योग' },
+              { num: 11, label: language === 'pb' ? '੧੧. ਆਸ਼ੀਰਵਾਦ' : language === 'en' ? '11. Blessing' : '११. आशीर्वाद' },
+            ].map((st) => (
+              <option key={st.num} value={st.num} disabled={st.num > maxUnlockedEightStep} className="text-black bg-white">
+                📍 {st.label} ({st.num}/11)
+              </option>
+            ))}
+          </select>
+
+          <button
+            type="button"
+            onClick={handleToggleMoolvani}
+            className={`min-h-[30px] px-2 py-0.5 rounded-lg border text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition ${
+              showMoolvani
+                ? 'bg-[#8B2500] text-white border-[#8B2500]'
+                : 'bg-amber-500/10 border-amber-500/30 text-amber-900 dark:text-amber-200'
+            }`}
+          >
+            <Scroll className="w-3 h-3 shrink-0" />
+            <span>{language === 'pb' ? 'ਮੂਲ ਬਾਣੀ' : language === 'en' ? 'Moolvani' : 'मूलवाणी'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              sacredHaptics.lightTap();
+              setShowBhavarth((prev) => {
+                const next = !prev;
+                try {
+                  localStorage.setItem('sahebworld_show_bhavarth', String(next));
+                } catch {}
+                return next;
+              });
+            }}
+            className={`min-h-[30px] px-2 py-0.5 rounded-lg border text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition ${
+              showBhavarth
+                ? 'bg-[#8B2500] text-white border-[#8B2500]'
+                : 'bg-amber-500/10 border-amber-500/30 text-amber-900 dark:text-amber-200'
+            }`}
+          >
+            <BookOpen className="w-3 h-3 shrink-0" />
+            <span>{language === 'pb' ? 'ਅਰਥ' : language === 'en' ? 'Meaning' : 'अर्थ'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleToggleSpeech()}
+            className={`min-h-[30px] px-2 py-0.5 rounded-lg border text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition ${
+              isSpeaking
+                ? 'bg-[#8B2500] text-white border-[#8B2500]'
+                : 'bg-amber-500/10 border-amber-500/30 text-amber-900 dark:text-amber-200'
+            }`}
+          >
+            {isSpeaking ? <VolumeX className="w-3 h-3 shrink-0" /> : <Volume2 className="w-3 h-3 shrink-0" />}
+            <span>{isSpeaking ? (language === 'pb' ? 'ਰੋਕੋ' : language === 'en' ? 'Stop' : 'रोकें') : (language === 'pb' ? 'ਆਡੀਓ' : language === 'en' ? 'Audio' : 'ऑडियो')}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleToggleAmbient}
+            className={`min-h-[30px] px-2 py-0.5 rounded-lg border text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition ${
+              isAmbientPlaying
+                ? 'bg-[#8B2500] text-white border-[#8B2500]'
+                : 'bg-amber-500/10 border-amber-500/30 text-amber-900 dark:text-amber-200'
+            }`}
+          >
+            <span>🎵 {fl.bgDhun}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleToggleBellSound}
+            className={`min-h-[30px] px-2 py-0.5 rounded-lg border text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition ${
+              bellSoundActive
+                ? 'bg-amber-500/20 border-amber-500/40 text-amber-900 dark:text-amber-200'
+                : 'bg-black/5 border-black/10 text-stone-500'
+            }`}
+          >
+            {bellSoundActive ? <Bell className="w-3 h-3 shrink-0" /> : <BellOff className="w-3 h-3 shrink-0" />}
+            <span>{language === 'pb' ? 'ਘੰਟੀ' : language === 'en' ? 'Bell' : 'घंटी'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowSmartGlossingTool(true)}
+            className="min-h-[30px] px-2 py-0.5 rounded-lg border border-amber-500/35 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <Sparkles className="w-3 h-3 shrink-0" />
+            <span>{language === 'pb' ? 'ਸ਼ਬਦਾਰਥ' : language === 'en' ? 'Glossary' : 'शब्दावली'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleCopyPathUrl}
+            className="min-h-[30px] px-2 py-0.5 rounded-lg border border-amber-500/35 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
+          >
+            {isPathCopied ? <Check className="w-3 h-3 text-emerald-600 shrink-0" /> : <Copy className="w-3 h-3 shrink-0" />}
+            <span>{isPathCopied ? (language === 'pb' ? 'ਕਾਪੀਡ' : language === 'en' ? 'Copied' : 'कॉपी') : (language === 'pb' ? 'ਕਾਪੀ' : language === 'en' ? 'Copy' : 'कॉपी')}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowImageGenerator(true)}
+            className="min-h-[30px] px-2 py-0.5 rounded-lg border border-amber-500/35 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <ImageIcon className="w-3 h-3 shrink-0" />
+            <span>{language === 'pb' ? 'ਕਾਰਡ' : language === 'en' ? 'Card' : 'कार्ड'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleToggleBookmark}
+            className={`min-h-[30px] px-2 py-0.5 rounded-lg border text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition ${
+              isBookmarked
+                ? 'bg-[#8B2500] text-white border-[#8B2500]'
+                : 'bg-amber-500/10 border-amber-500/30 text-amber-900 dark:text-amber-200'
+            }`}
+          >
+            <Bookmark className="w-3 h-3 shrink-0" />
+            <span>{language === 'pb' ? 'ਬੁੱਕਮਾਰਕ' : language === 'en' ? 'Save' : 'बुकमार्क'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleResetToTodaySakhi}
+            className="min-h-[30px] px-2 py-0.5 rounded-lg border border-amber-500/35 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <RotateCcw className="w-3 h-3 shrink-0" />
+            <span>{language === 'pb' ? 'ਅੱਜ ਦੀ ਸਾਖੀ' : language === 'en' ? 'Today' : 'आज की साखी'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setIsZenMode(true);
+              setCurrentReadingMode('zen');
+              if (typeof document !== 'undefined' && !document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+              }
+              window.dispatchEvent(new CustomEvent('sahebworld:fullscreen-change', { detail: { isFullscreen: true } }));
+            }}
+            className="min-h-[30px] px-2 py-0.5 rounded-lg bg-[#8B2500] text-white text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <Maximize2 className="w-3 h-3 shrink-0" />
+            <span>{fl.zenModeBtn}</span>
+          </button>
+        </MasterTopbarPortal>
+      )}
       <div
         id="swadhyay-reader-container"
         style={{
@@ -2519,64 +2716,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
         </div>
       )}
 
-      {/* 11-Step Progress Bar & Stepper Tabs */}
-      <div className="px-4 py-3 border-b border-zinc-100 dark:border-zinc-800">
-        <div className="flex justify-between text-[0.625rem] font-bold mb-1.5 opacity-60">
-          <span>{language === 'hi' ? '११-चरणीय स्वाध्याय प्रगति' : language === 'pb' ? '੧੧-ਚਰਣੀ ਸਵਾਧਿਆਇ ਪ੍ਰਗਤੀ' : '11-Step Swadhyay Progress'}</span>
-          <span>{currentStep} / 11</span>
-        </div>
-        <div className="h-2 bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden">
-          <div 
-            className="h-full bg-amber-500 transition-all duration-500 ease-out"
-            style={{ width: `${(currentStep / 11) * 100}%` }}
-          />
-        </div>
 
-        {/* 11-Step Stepper Navigation Chips */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2 pt-2.5">
-          {[
-            { num: 1, label: language === 'pb' ? '੧. ਬਾਣੀ ਤੇ ਸਰਲ ਅਰਥ' : language === 'en' ? '1. Verse & Meaning' : '१. वाणी व सरल अर्थ' },
-            { num: 2, label: language === 'pb' ? '੨. ਸੰਦਰਭ' : language === 'en' ? '2. Context' : '२. संदर्भ' },
-            { num: 3, label: language === 'pb' ? '੩. ਸ਼ਬਦਾਰਥ' : language === 'en' ? '3. Vocab' : '३. शब्दार्थ' },
-            { num: 4, label: language === 'pb' ? '੪. ਗਹਿਰਾ ਸਤਿਸੰਗ' : language === 'en' ? '4. Deep Satsang' : '४. गहरा सत्संग' },
-            { num: 5, label: language === 'pb' ? '੫. ਕਵਿਜ਼' : language === 'en' ? '5. Quiz' : '५. बोध प्रश्न' },
-            { num: 6, label: language === 'pb' ? '੬. ਤੱਤ-ਰਹੱਸ' : language === 'en' ? '6. Esoteric' : '६. रहस्य व तत्व' },
-            { num: 7, label: language === 'pb' ? '੭. ਸਿੱਖਿਆ' : language === 'en' ? '7. Learning' : '७. मुख्य शिक्षा' },
-            { num: 8, label: language === 'pb' ? '੮. ੪ ਗ੍ਰੰਥ ਪ੍ਰਮਾਣ' : language === 'en' ? '8. 4 Granths' : '८. ४ ग्रंथ प्रमाण' },
-            { num: 9, label: language === 'pb' ? '੯. ਚਿੰਤਨ' : language === 'en' ? '9. Inquiry' : '९. चिंतन' },
-            { num: 10, label: language === 'pb' ? '੧੦. ਯੋਗ' : language === 'en' ? '10. Yoga' : '१०. श्रवण/योग' },
-            { num: 11, label: language === 'pb' ? '੧੧. ਆਸ਼ੀਰਵਾਦ' : language === 'en' ? '11. Blessing' : '११. आशीर्वाद' },
-          ].map((st) => {
-            const isUnlocked = st.num <= maxUnlockedEightStep;
-            const isCurrent = currentStep === st.num;
-            return (
-              <button
-                key={st.num}
-                type="button"
-                onClick={() => {
-                  if (isUnlocked) {
-                    setCurrentStep(st.num as StudyStep);
-                    sacredHaptics.lightTap();
-                    const el = document.getElementById(`eightstep-card-${st.num}`);
-                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                  }
-                }}
-                disabled={!isUnlocked}
-                className={`min-h-[40px] sm:min-h-[30px] px-3 sm:px-2.5 py-1.5 sm:py-1 rounded-xl sm:rounded-lg text-[0.6875rem] sm:text-[0.625rem] font-bold font-serif whitespace-nowrap transition cursor-pointer flex items-center gap-1 ${
-                  isCurrent
-                    ? 'bg-[#8B2500] text-white shadow-xs scale-[1.03]'
-                    : isUnlocked
-                    ? 'bg-amber-500/10 text-amber-900 dark:text-amber-200 hover:bg-amber-500/20'
-                    : 'bg-stone-200/50 dark:bg-stone-800/50 text-stone-400 cursor-not-allowed opacity-50'
-                }`}
-              >
-                {!isUnlocked && <Lock className="w-2.5 h-2.5" />}
-                <span>{st.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
 
       {/* 🔖 Bookmark Success Toast */}
       {bookmarkToastMessage && (
@@ -2586,216 +2726,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
         </div>
       )}
 
-      {/* --- COMPACT SWADHYAY TOOLBAR (Controls already in Settings ⚙️ removed) --- */}
-      <div
-        style={{
-          backgroundColor: rc.bg,
-          borderColor: rc.border,
-        }}
-        className="px-3.5 sm:px-4 py-2 border-b flex flex-wrap items-center justify-between gap-2 text-xs"
-      >
-        {/* Left Side: 7-Option Font Style Selector + Daily Reading Goal Timer */}
-        <div className="flex flex-wrap items-center gap-2">
-          {/* Font Style Selector (Synced with ThemeContext) */}
-          <div
-            className="flex items-center gap-1 bg-black/5 dark:bg-white/5 rounded-xl px-2 py-1 border border-amber-400/20"
-            role="group"
-            aria-label={language === 'pb' ? 'ਲਿਪੀ ਸ਼ੈਲੀ' : language === 'en' ? 'Font Style' : 'लिपि व फॉन्ट शैली'}
-          >
-            <Type className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300 shrink-0" />
-            <select
-              id="swadhyay-font-style-select"
-              value={fontStyle}
-              onChange={(e) => {
-                sacredHaptics.lightTap();
-                setFontStyle(e.target.value as any);
-              }}
-              style={{ color: rc.maroon }}
-              className="bg-transparent text-[0.6875rem] font-bold cursor-pointer focus:outline-none max-w-[165px]"
-              title={language === 'pb' ? 'ਫੌਂਟ ਸ਼ੈਲੀ (7 ਵਿਕਲਪ)' : language === 'en' ? 'Font Style (7 Options)' : 'फॉन्ट शैली चुनें (7 विकल्प)'}
-            >
-              {FONT_STYLE_OPTIONS.map((opt) => (
-                <option key={opt.id} value={opt.id} className="text-black bg-white">
-                  {opt.icon} {opt.label[lang] || opt.label.hi}
-                </option>
-              ))}
-            </select>
-          </div>
 
-          {/* Smart Reading Countdown Timer Widget */}
-          <div className="flex items-center gap-1 bg-black/5 dark:bg-white/5 rounded-lg px-2 py-1 border border-amber-400/15" title="Daily Swadhyay Reading Goal">
-            <Timer className={`w-3.5 h-3.5 ${isTimerActive ? 'animate-spin text-amber-500' : 'text-amber-700 dark:text-amber-300'}`} />
-            <select
-              value={dailyGoal}
-              onChange={(e) => {
-                const mins = parseInt(e.target.value, 10);
-                setDailyGoal(mins);
-                setGoalCompleted(false);
-                if (typeof window !== 'undefined') {
-                  localStorage.setItem('sahebworld_daily_goal_mins', String(mins));
-                }
-              }}
-              style={{ color: rc.text }}
-              className="bg-transparent font-bold text-[0.6875rem] focus:outline-none cursor-pointer max-w-[85px] sm:max-w-none"
-            >
-              <option value="0">{language === 'pb' ? 'ਟੀਚਾ ਚੁਣੋ' : language === 'en' ? 'Goal' : 'लक्ष्य'}</option>
-              <option value="1">1 {language === 'pb' ? 'ਮਿੰਟ' : language === 'en' ? 'min' : 'मिनट'}</option>
-              <option value="5">5 {language === 'pb' ? 'ਮਿੰਟ' : language === 'en' ? 'min' : 'मिनट'}</option>
-              <option value="15">15 {language === 'pb' ? 'ਮਿੰਟ' : language === 'en' ? 'min' : 'मिनट'}</option>
-              <option value="30">30 {language === 'pb' ? 'ਮਿੰਟ' : language === 'en' ? 'min' : 'मिनट'}</option>
-            </select>
-
-            {isTimerActive && timerSecondsLeft > 0 && (
-              <span className="font-mono text-[0.625rem] font-bold text-amber-600 pl-1">
-                {Math.floor(timerSecondsLeft / 60)}:{(timerSecondsLeft % 60).toString().padStart(2, '0')}
-              </span>
-            )}
-            {goalCompleted && (
-              <span className="text-[0.625rem] font-black text-emerald-600 animate-pulse pl-1">
-                ✓ {language === 'pb' ? 'ਪੂਰਾ!' : language === 'en' ? 'Done!' : 'पूर्ण!'}
-              </span>
-            )}
-          </div>
-
-          {/* Live Daily Reading Goal Pill */}
-          <div
-            className="flex items-center gap-1 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200 rounded-lg px-2 py-1 border border-emerald-500/25 text-[0.6875rem] font-bold whitespace-nowrap"
-            title={language === 'pb' ? 'ਅੱਜ ਦਾ ਸਵੈ-ਅਧਿਐਨ ਪਠਨ ਟੀਚਾ' : language === 'en' ? 'Today Swadhyay Reading Goal' : 'आज का स्वाध्याय पठन लक्ष्य'}
-          >
-            <span>🎯</span>
-            <span>
-              {language === 'pb'
-                ? `ਅੱਜ: ${dailySakhisDone}/${dailyPaceTarget}`
-                : language === 'en'
-                ? `Today: ${dailySakhisDone}/${dailyPaceTarget}`
-                : `आज: ${dailySakhisDone}/${dailyPaceTarget}`}
-            </span>
-          </div>
-        </div>
-
-        {/* Right Side: Unique Swadhyay Tools + Unified Settings Entry */}
-        <div className="flex items-center gap-1.5 flex-wrap">
-          <AmbientSoundPlayer language={language} variant="compact" />
-
-          <button
-            type="button"
-            onClick={handleToggleAmbient}
-            style={{
-              backgroundColor: isAmbientPlaying ? rc.accent : 'transparent',
-              color: isAmbientPlaying ? '#FFFFFF' : rc.textSecondary,
-              borderColor: rc.border,
-            }}
-            className="px-2 py-1 rounded-lg border font-bold text-[0.6875rem] flex items-center gap-1 cursor-pointer transition hover:bg-black/5 whitespace-nowrap"
-            title="Background Satyanaam Dhun"
-          >
-            <Volume2 className="w-3 h-3" />
-            <span>{fl.bgDhun}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setShowSmartGlossingTool(true)}
-            style={{
-              backgroundColor: rc.accentLight,
-              color: rc.maroon,
-              borderColor: rc.accent,
-            }}
-            className="px-2.5 py-1 rounded-lg border font-bold text-[0.6875rem] flex items-center gap-1 cursor-pointer hover:opacity-90 active:scale-95 transition whitespace-nowrap"
-            title={language === 'pb' ? 'ਸ਼ਬਦਾਰਥ ਟੂਲ' : language === 'en' ? 'Smart Glossary' : 'शब्दावली टूल'}
-          >
-            <Sparkles className="w-3 h-3 text-amber-600" />
-            <span>{language === 'pb' ? 'ਸ਼ਬਦਾਰਥ' : language === 'en' ? 'Glossary' : 'शब्दावली'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleToggleBellSound}
-            style={{
-              backgroundColor: bellSoundActive ? 'rgba(217, 119, 6, 0.15)' : 'transparent',
-              borderColor: rc.border,
-              color: bellSoundActive ? rc.maroon : rc.textSecondary,
-            }}
-            className="px-2 py-1 rounded-lg border font-bold text-[0.6875rem] flex items-center gap-1 cursor-pointer transition hover:bg-black/5 whitespace-nowrap"
-            title={bellSoundActive ? 'घंटी ध्वनि सक्रिय (चालू)' : 'घंटी ध्वनि बंद'}
-          >
-            {bellSoundActive ? <Bell className="w-3 h-3 text-amber-600" /> : <BellOff className="w-3 h-3 text-stone-400" />}
-            <span>{bellSoundActive ? (language === 'pb' ? 'ਘੰਟੀ: ਚਾਲੂ' : language === 'en' ? 'Bell: ON' : 'घंटी: चालू') : (language === 'pb' ? 'ਘੰਟੀ: ਬੰਦ' : language === 'en' ? 'Bell: OFF' : 'घंटी: बंद')}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleResetToTodaySakhi}
-            style={{
-              backgroundColor: rc.accentLight,
-              borderColor: rc.accent,
-              color: rc.maroon,
-            }}
-            className="px-2.5 py-1 rounded-lg border font-bold text-[0.6875rem] flex items-center gap-1 cursor-pointer transition hover:opacity-90 active:scale-95 whitespace-nowrap"
-            title="आज की दैनिक साखी पर वापस लौटें (Reset to Today's Sakhi)"
-          >
-            <RotateCcw className="w-3 h-3 text-amber-600" />
-            <span>{language === 'pb' ? 'ਅੱਜ ਦੀ ਸਾਖੀ' : language === 'en' ? "Today's Sakhi" : 'आज की साखी'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleCopyPathUrl}
-            style={{
-              backgroundColor: isPathCopied ? 'rgba(34, 197, 94, 0.15)' : 'transparent',
-              borderColor: isPathCopied ? '#22C55E' : rc.border,
-              color: isPathCopied ? '#166534' : rc.textSecondary,
-            }}
-            className="px-2 py-1 rounded-lg border font-bold text-[0.6875rem] flex items-center gap-1 cursor-pointer transition hover:bg-black/5 whitespace-nowrap"
-            title={language === 'hi' ? 'साखी / वाणी कॉपी करें' : language === 'pb' ? 'ਸਾਖੀ / ਬਾਣੀ ਕਾਪੀ ਕਰੋ' : 'Copy Sakhi / Vani'}
-          >
-            {isPathCopied ? <Check className="w-3 h-3 text-green-600" /> : <Copy className="w-3 h-3 text-amber-600" />}
-            <span>{isPathCopied ? (language === 'hi' ? 'कॉपी हुआ' : language === 'pb' ? 'ਕਾਪੀ ਹੋਇਆ' : 'Copied') : (language === 'hi' ? 'कॉपी' : language === 'pb' ? 'ਕਾਪੀ' : 'Copy')}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setIsZenMode(true);
-              setCurrentReadingMode('zen');
-              if (typeof document !== 'undefined' && !document.fullscreenElement) {
-                document.documentElement.requestFullscreen().catch(() => {});
-              }
-              window.dispatchEvent(new CustomEvent('sahebworld:fullscreen-change', { detail: { isFullscreen: true } }));
-            }}
-            style={{
-              backgroundColor: rc.accent,
-              color: '#FFFFFF',
-            }}
-            className="px-2.5 py-1 rounded-lg font-bold text-[0.6875rem] flex items-center gap-1 cursor-pointer hover:opacity-90 active:scale-95 transition whitespace-nowrap"
-          >
-            <Maximize2 className="w-3 h-3" />
-            <span>{fl.zenModeBtn}</span>
-          </button>
-
-          <button
-            type="button"
-            id="swadhyay-toolbar-open-settings"
-            onClick={() => {
-              sacredHaptics.lightTap();
-              if (onOpenSettings) {
-                onOpenSettings();
-              } else {
-                window.dispatchEvent(new CustomEvent('sahebworld_open_settings'));
-              }
-            }}
-            style={{
-              backgroundColor: rc.accentLight,
-              borderColor: rc.accent,
-              color: rc.maroon,
-            }}
-            className="px-2.5 py-1 rounded-lg border font-bold text-[0.6875rem] flex items-center gap-1 cursor-pointer hover:opacity-90 active:scale-95 transition whitespace-nowrap"
-            title={language === 'pb' ? 'ਥੀਮ, ਫੌਂਟ, ਸੁਗਮਤਾ ਅਤੇ ਆਟੋ-ਸਕ੍ਰੌਲ ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'Open Theme, Font & Path Settings' : 'थीम, फ़ॉन्ट, भावार्थ व पाठ साधन सेटिंग्स'}
-          >
-            <SlidersHorizontal className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
-            <span>{language === 'pb' ? 'ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'Settings' : 'सेटिंग्स'}</span>
-          </button>
-        </div>
-      </div>
 
       {/* Smart Reading Progress Session Resume Banner */}
       {lastReadSakhiNo && lastReadSakhiNo !== sakhi.number && (
@@ -2901,116 +2832,6 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
             </div>
           </div>
 
-          {/* Quick Action Buttons */}
-          <div className="flex items-center gap-2">
-            {/* Sacred Quote Image Card Exporter Button */}
-            <button
-              onClick={() => setShowImageGenerator(true)}
-              style={{
-                backgroundColor: rc.bg,
-                borderColor: rc.borderOrnament,
-                color: rc.text,
-              }}
-              className="p-2.5 rounded-xl border transition shadow-sm hover:opacity-90 flex items-center gap-1.5 text-xs font-medium cursor-pointer"
-              title={language === 'pb' ? 'ਪਾਵਨ ਸਾਖੀ ਕਾਰਡ ਬਣਾਓ' : language === 'en' ? 'Create Sacred Quote Card' : 'पावन साखी कार्ड बनाएं'}
-            >
-              <ImageIcon className="w-4 h-4 text-amber-500 animate-pulse" />
-              <span className="hidden sm:inline">{language === 'pb' ? 'ਪਾਵਨ ਕਾਰਡ' : language === 'en' ? 'Quote Card' : 'साखी कार्ड'}</span>
-            </button>
-
-            <div 
-              className="flex items-center border rounded-xl overflow-hidden shadow-sm p-0.5"
-              style={{ backgroundColor: isSpeaking ? rc.accent : rc.bg, borderColor: rc.borderOrnament }}
-            >
-              <button
-                id="listen-couplet-btn"
-                onClick={() => handleToggleSpeech()}
-                title="Listen Couplet Recitation with TTS"
-                style={{
-                  color: isSpeaking ? '#FFFFFF' : rc.text,
-                }}
-                className="px-2.5 py-1.5 transition hover:opacity-90 flex items-center gap-1.5 text-xs font-bold cursor-pointer"
-              >
-                {isSpeaking ? <VolumeX className="w-4 h-4 text-red-300 animate-pulse" /> : <Volume2 className="w-4 h-4 text-amber-600" />}
-                <span className="hidden sm:inline">{isSpeaking ? fl.pauseRecitation : fl.listenRecitation}</span>
-              </button>
-
-              <select
-                value={ttsRate}
-                onChange={(e) => handleSetTtsRate(parseFloat(e.target.value))}
-                style={{ color: isSpeaking ? '#FFFFFF' : rc.text }}
-                className="text-[0.625rem] font-black px-1.5 py-1 cursor-pointer focus:outline-none border-l border-amber-400/30 bg-transparent"
-                title="Text-to-Speech Speed"
-              >
-                <option value="0.75" className="bg-white text-black">0.75x</option>
-                <option value="1" className="bg-white text-black">1.0x</option>
-                <option value="1.25" className="bg-white text-black">1.25x</option>
-                <option value="1.5" className="bg-white text-black">1.5x</option>
-              </select>
-            </div>
-
-            <button
-              id="share-sakhi-btn"
-              onClick={handleShare}
-              title={t.shareSakhiBtn}
-              style={{
-                backgroundColor: rc.bg,
-                borderColor: rc.borderOrnament,
-                color: rc.text,
-              }}
-              className="p-2.5 rounded-xl border transition shadow-sm hover:opacity-90 flex items-center gap-1.5 text-xs font-medium cursor-pointer"
-            >
-              <Share2 className="w-4 h-4" />
-              <span className="hidden sm:inline">{language === 'hi' ? 'टेक्स्ट शेयर' : language === 'pb' ? 'ਟੈਕਸਟ ਸ਼ੇਅਰ' : 'Share Text'}</span>
-            </button>
-
-            {/* 🔖 Sacred Bookmark Toggle Button */}
-            <button
-              id="bookmark-sakhi-btn"
-              onClick={handleToggleBookmark}
-              title={
-                isBookmarked
-                  ? language === 'pb'
-                    ? 'ਬੁੱਕਮਾਰਕ ਹਟਾਓ'
-                    : language === 'en'
-                    ? 'Remove Bookmark'
-                    : 'बुकमार्क हटाएं'
-                  : language === 'pb'
-                  ? 'ਸਾਖੀ ਬੁੱਕਮਾਰਕ ਕਰੋ'
-                  : language === 'en'
-                  ? 'Bookmark Sakhi'
-                  : 'साखी बुकमार्क करें'
-              }
-              style={{
-                backgroundColor: isBookmarked ? rc.accentLight : rc.bg,
-                borderColor: rc.borderOrnament,
-                color: isBookmarked ? rc.maroon : rc.text,
-              }}
-              className="p-2.5 rounded-xl border transition shadow-sm hover:opacity-90 flex items-center gap-1.5 text-xs font-medium cursor-pointer"
-            >
-              <Bookmark className={`w-4 h-4 ${isBookmarked ? 'fill-amber-600 text-amber-600' : ''}`} />
-              <span className="hidden sm:inline">
-                {isBookmarked
-                  ? (language === 'hi' ? 'बुकमार्क किया' : language === 'pb' ? 'ਬੁੱਕਮਾਰਕਡ' : 'Bookmarked')
-                  : (language === 'hi' ? 'बुकमार्क' : language === 'pb' ? 'ਬੁੱਕਮਾਰਕ' : 'Bookmark')}
-              </span>
-            </button>
-
-            <button
-              id="reader-download-card-btn"
-              onClick={() => setShowImageGenerator(true)}
-              title={language === 'hi' ? 'साखी फ़ोटो कार्ड / टेक्स्ट कार्ड' : language === 'pb' ? 'ਸਾਖੀ ਫੋਟੋ ਕਾਰਡ / ਟੈਕਸਟ ਕਾਰਡ' : 'Sakhi Card / Share'}
-              style={{
-                backgroundColor: rc.accent,
-                borderColor: rc.borderOrnament,
-                color: '#FFFFFF',
-              }}
-              className="p-2.5 rounded-xl border transition shadow-sm hover:opacity-95 flex items-center gap-1.5 text-xs font-semibold cursor-pointer"
-            >
-              <Download className="w-4 h-4" />
-              <span className="hidden sm:inline">{language === 'hi' ? 'फ़ोटो कार्ड' : language === 'pb' ? 'ਫੋਟੋ ਕਾਰਡ' : 'Image Card'}</span>
-            </button>
-          </div>
         </div>
 
         {/* Copy confirmation toast */}
@@ -3044,89 +2865,6 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                   <span>{eightStepData.step1_originalText.title}</span>
                 </span>
 
-                <div className="flex flex-wrap items-center gap-2">
-                  {/* Moolvani Visibility Toggle Switch */}
-                  <button
-                    type="button"
-                    onClick={handleToggleMoolvani}
-                    style={{
-                      backgroundColor: showMoolvani ? rc.accentLight : rc.cardBg,
-                      borderColor: rc.accent,
-                      color: rc.maroon,
-                    }}
-                    className="px-3 py-1 rounded-xl border text-xs font-bold flex items-center gap-1.5 hover:opacity-90 cursor-pointer transition"
-                    title={showMoolvani ? 'मूलवाणी छिपाएं' : 'मूलवाणी दिखाएं'}
-                  >
-                    <Scroll className="w-3.5 h-3.5 text-amber-600" />
-                    <span>
-                      {showMoolvani
-                        ? (language === 'pb' ? '📜 ਮੂਲ ਬਾਣੀ ਆਨ' : language === 'en' ? '📜 Moolvani On' : '📜 मूलवाणी ऑन')
-                        : (language === 'pb' ? '📜 ਮੂਲ ਬਾਣੀ ਆਫ਼' : language === 'en' ? '📜 Moolvani Off' : '📜 मूलवाणी बंद')}
-                    </span>
-                    <span className={`inline-flex h-4 w-7 shrink-0 items-center rounded-full p-0.5 transition-colors duration-200 ${showMoolvani ? 'bg-amber-600' : 'bg-stone-300 dark:bg-stone-600'}`}>
-                      <span className={`h-3 w-3 rounded-full bg-white shadow-xs transition-transform duration-200 ${showMoolvani ? 'translate-x-3' : 'translate-x-0'}`} />
-                    </span>
-                  </button>
-
-                  {/* Social Sharing Image Card Button */}
-                  <button
-                    type="button"
-                    onClick={() => setShowImageGenerator(true)}
-                    style={{
-                      backgroundColor: rc.accentLight,
-                      borderColor: rc.accent,
-                      color: rc.maroon,
-                    }}
-                    className="px-3 py-1 rounded-xl border text-xs font-bold flex items-center gap-1.5 hover:opacity-90 cursor-pointer"
-                    title="Generate and Share Beautiful Image Card"
-                  >
-                    <ImageIcon className="w-3.5 h-3.5 text-amber-600" />
-                    <span>{language === 'hi' ? 'सोशल शेयर कार्ड' : language === 'pb' ? 'ਸੋਸ਼ਲ ਸ਼ੇਅਰ ਕਾਰਡ' : 'Share Card'}</span>
-                  </button>
-
-                  {/* Audio Narration Controls */}
-                  <div className="flex items-center gap-1 p-0.5 rounded-xl border" style={{ backgroundColor: rc.cardBg, borderColor: rc.accent }}>
-                    <button
-                      type="button"
-                      onClick={() => handleToggleSpeech()}
-                      style={{ backgroundColor: isSpeaking ? rc.accent : 'transparent', color: isSpeaking ? '#FFFFFF' : rc.maroon }}
-                      className="px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
-                    >
-                      {isSpeaking ? <VolumeX className="w-3.5 h-3.5 text-red-200 animate-pulse" /> : <Volume2 className="w-3.5 h-3.5 text-amber-600" />}
-                      <span>
-                        {isSpeaking
-                          ? language === 'hi'
-                            ? 'विश्राम'
-                            : language === 'pb'
-                            ? 'ਰੋਕੋ'
-                            : 'Pause'
-                          : language === 'hi'
-                          ? 'ऑडियो पाठ'
-                          : language === 'pb'
-                          ? 'ਆਡੀਓ ਪਾਠ'
-                          : 'Audio'}
-                      </span>
-                    </button>
-
-                    <select
-                      value={narrationMode}
-                      onChange={(e) => setNarrationMode(e.target.value as any)}
-                      style={{ color: rc.text }}
-                      className="text-[0.625rem] font-bold px-1.5 py-1 cursor-pointer focus:outline-none border-l border-amber-500/20 bg-transparent"
-                      title={language === 'pb' ? 'ਆਡੀਓ ਵਿਸਤਾਰ' : language === 'en' ? 'Audio Narration Scope' : 'ऑडियो पाठ विस्तार'}
-                    >
-                      <option value="couplet" className="bg-white text-black">
-                        {language === 'pb' ? 'ਕੇਵਲ ਸਾਖੀ' : language === 'en' ? 'Couplet Only' : 'केवल साखी'}
-                      </option>
-                      <option value="couplet_bhavarth" className="bg-white text-black">
-                        {language === 'pb' ? 'ਸਾਖੀ + ਭਾਵਾਰਥ' : language === 'en' ? 'Couplet + Meaning' : 'साखी + भावार्थ'}
-                      </option>
-                      <option value="full" className="bg-white text-black">
-                        {language === 'pb' ? 'ਸੰਪੂਰਨ ਪਾਠ' : language === 'en' ? 'Full Study' : 'संपूर्ण पाठ'}
-                      </option>
-                    </select>
-                  </div>
-                </div>
               </div>
 
               {/* Open Sacred Parchment Typography Flow for Moolvani */}

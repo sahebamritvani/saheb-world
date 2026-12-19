@@ -34,6 +34,10 @@ import {
   Play,
   Square,
   Camera,
+  Copy,
+  Music,
+  Maximize2,
+  Timer,
 } from 'lucide-react';
 import { NityaVaniSettings } from './NityaVaniSettings';
 import { Language, ThemeMode, SACRED_BRANDING, ReaderCustomTheme, ReaderTarget, AppView } from '../types';
@@ -291,6 +295,22 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       return true;
     }
   });
+  const [swadhyayGoalMins, setSwadhyayGoalMins] = useState<number>(() => {
+    try {
+      const saved = localStorage.getItem('sahebworld_daily_goal_mins');
+      return saved ? parseInt(saved, 10) || 0 : 0;
+    } catch {
+      return 0;
+    }
+  });
+  const handleChangeSwadhyayGoalMins = (mins: number) => {
+    sacredHaptics.lightTap();
+    setSwadhyayGoalMins(mins);
+    try {
+      localStorage.setItem('sahebworld_daily_goal_mins', String(mins));
+      window.dispatchEvent(new CustomEvent('sahebworld_swadhyay_goal_mins', { detail: { mins } }));
+    } catch {}
+  };
   const [bellEnabledSetting, setBellEnabledSetting] = useState<boolean>(() => {
     try {
       return localStorage.getItem('sahebworld_bell_enabled') !== 'false';
@@ -1906,6 +1926,113 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     </div>
                     <span className="text-[11px] font-black shrink-0">{focusRulerSetting ? 'ON' : 'OFF'}</span>
                   </button>
+                </div>
+
+                {/* Quick Reader & Swadhyay Actions moved cleanly out of scrollable pages */}
+                <div className="pt-3 border-t border-amber-500/20 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5" style={{ color: theme.sacredMaroon }}>
+                      <Timer className="w-3.5 h-3.5 text-amber-600" />
+                      <span>{isPb ? 'ਸਵਾਧਿਆਏ ਸਮਾਂ ਟੀਚਾ' : isHi ? 'स्वाध्याय समय लक्ष्य (Timer)' : 'Swadhyay Study Timer'}</span>
+                    </span>
+                    <div className="flex flex-wrap items-center gap-1">
+                      {[0, 1, 5, 15, 30].map((mins) => (
+                        <button
+                          key={mins}
+                          type="button"
+                          onClick={() => handleChangeSwadhyayGoalMins(mins)}
+                          style={{
+                            backgroundColor: swadhyayGoalMins === mins ? theme.buttonPrimaryBg : theme.cardBg,
+                            borderColor: swadhyayGoalMins === mins ? theme.accentGold : theme.cardBorder,
+                            color: swadhyayGoalMins === mins ? theme.buttonPrimaryText : theme.textPrimary,
+                          }}
+                          className="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition cursor-pointer"
+                        >
+                          {mins === 0 ? (isPb ? 'ਬੰਦ' : isHi ? 'बंद' : 'Off') : `${mins} ${isPb ? 'ਮਿੰ' : isHi ? 'मि.' : 'm'}`}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sacredHaptics.lightTap();
+                        window.dispatchEvent(new CustomEvent('sahebworld_open_glossary_tool'));
+                        handleCloseModal();
+                      }}
+                      style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder, color: theme.textPrimary }}
+                      className="p-2.5 rounded-xl border text-xs font-bold font-serif flex items-center gap-2 hover:border-amber-500 transition cursor-pointer"
+                    >
+                      <Sparkles className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                      <span className="truncate">{isPb ? 'ਸ਼ਬਦਾਰਥ' : isHi ? 'शब्दावली' : 'Glossary'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sacredHaptics.lightTap();
+                        window.dispatchEvent(new CustomEvent('sahebworld_copy_current_sakhi'));
+                        handleCloseModal();
+                      }}
+                      style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder, color: theme.textPrimary }}
+                      className="p-2.5 rounded-xl border text-xs font-bold font-serif flex items-center gap-2 hover:border-amber-500 transition cursor-pointer"
+                    >
+                      <Copy className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                      <span className="truncate">{isPb ? 'ਕਾਪੀ ਪਾਠ' : isHi ? 'कॉपी पाठ/साखी' : 'Copy Verse'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sacredHaptics.lightTap();
+                        window.dispatchEvent(new CustomEvent('sahebworld_reset_today_sakhi'));
+                        handleCloseModal();
+                      }}
+                      style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder, color: theme.textPrimary }}
+                      className="p-2.5 rounded-xl border text-xs font-bold font-serif flex items-center gap-2 hover:border-amber-500 transition cursor-pointer"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                      <span className="truncate">{isPb ? 'ਅੱਜ ਦੀ ਸਾਖੀ' : isHi ? 'आज की साखी' : "Today's Sakhi"}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sacredHaptics.lightTap();
+                        onToggleDhun();
+                        window.dispatchEvent(new CustomEvent('sahebworld_toggle_ambient_dhun'));
+                      }}
+                      style={{
+                        backgroundColor: isDhunPlaying ? theme.buttonPrimaryBg : theme.cardBg,
+                        borderColor: isDhunPlaying ? theme.accentGold : theme.cardBorder,
+                        color: isDhunPlaying ? theme.buttonPrimaryText : theme.textPrimary,
+                      }}
+                      className="p-2.5 rounded-xl border text-xs font-bold font-serif flex items-center gap-2 hover:border-amber-500 transition cursor-pointer"
+                    >
+                      <Music className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                      <span className="truncate">{isPb ? 'ਪਿਛੋਕੜ ਧੁਨ' : isHi ? 'पृष्ठभूमि धुन' : 'Ambient Dhun'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sacredHaptics.lightTap();
+                        setZenModeActive(true);
+                        try {
+                          localStorage.setItem('sahebworld_zen_mode', 'true');
+                          window.dispatchEvent(new CustomEvent('sahebworld_toggle_zen_mode', { detail: { active: true } }));
+                        } catch {}
+                        handleCloseModal();
+                      }}
+                      style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder, color: theme.textPrimary }}
+                      className="p-2.5 rounded-xl border text-xs font-bold font-serif flex items-center gap-2 hover:border-amber-500 transition cursor-pointer col-span-2 sm:col-span-2"
+                    >
+                      <Maximize2 className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                      <span className="truncate">{isPb ? 'ਜ਼ੇਨ ਇਕਾਗਰਤਾ ਮੋਡ' : isHi ? 'ज़ेन एकाग्रता (Zen Focus)' : 'Zen Focus Mode'}</span>
+                    </button>
+                  </div>
                 </div>
               </div>
 

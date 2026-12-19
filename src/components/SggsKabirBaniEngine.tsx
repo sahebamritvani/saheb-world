@@ -36,6 +36,7 @@ import { speechReciter } from '../services/audioDhun';
 import { SacredLoader } from './SacredLoader';
 import { PaginationControls } from './PaginationControls';
 import { scrollActiveReaderToTop } from '../hooks/useAutoScroll';
+import { MasterTopbarPortal } from './MasterFeatureCardLayout';
 import {
   ADMIN_SLOTS_UPDATED_EVENT,
   SAHEB_DATA_UPDATED_EVENT,
@@ -784,7 +785,37 @@ export const SggsKabirBaniEngine: React.FC<SggsKabirBaniEngineProps> = ({ onBack
         )}
       </div>
 
-      {/* Script Selector & Search Tool Strip */}
+      {/* Fixed Moveable Top Bar Controls for SGGS Kabir Bani Engine */}
+      <MasterTopbarPortal>
+        <select
+          aria-label="SGGS Section"
+          value={activeTab}
+          onChange={(e) => setActiveTab(e.target.value as any)}
+          className="px-2 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border border-amber-500/35 bg-white/95 dark:bg-stone-900 text-amber-950 dark:text-amber-100 shrink-0 cursor-pointer"
+        >
+          <option value="all">{language === 'pb' ? 'ਸਭ ਬਾਣੀ' : language === 'en' ? 'All Bani' : 'सम्पूर्ण वाणी'}</option>
+          <option value="salok">{language === 'pb' ? 'ਸਲੋਕ (੨੪੩)' : language === 'en' ? 'Saloks (243)' : 'सलोक (२४३)'}</option>
+          <option value="shabad">{language === 'pb' ? 'ਰਾਗ ਸ਼ਬਦ' : language === 'en' ? 'Raag Shabads' : 'राग शब्द'}</option>
+          <option value="bavan-akhari">{language === 'pb' ? 'ਬਾਵਨ ਅਖਰੀ' : language === 'en' ? 'Bavan Akhree' : 'बावन अखरी'}</option>
+          <option value="dialogue">{language === 'pb' ? 'ਗੁਰੂ ਸੰਵਾਦ' : language === 'en' ? 'Guru Dialogue' : 'गुरु संवाद'}</option>
+          <option value="raags">{language === 'pb' ? '੨੧ ਰਾਗ' : language === 'en' ? '21 Ragas' : '२१ राग'}</option>
+          <option value="history">{language === 'pb' ? 'ਇਤਿਹਾਸ' : language === 'en' ? 'History' : 'इतिहास'}</option>
+        </select>
+
+        <select
+          aria-label="Script Mode"
+          value={scriptMode}
+          onChange={(e) => setScriptMode(e.target.value as any)}
+          className="px-2 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border border-amber-500/35 bg-white/95 dark:bg-stone-900 text-amber-950 dark:text-amber-100 shrink-0 cursor-pointer"
+        >
+          <option value="tri">3-in-1</option>
+          <option value="pb">☬ ਗੁਰਮੁਖੀ</option>
+          <option value="hi">देवनागरी</option>
+          <option value="en">Roman</option>
+        </select>
+      </MasterTopbarPortal>
+
+      {/* Search & Jump Tool Strip (Pure Reading Utilities) */}
       <div
         ref={verseListRef}
         style={{ backgroundColor: theme.cardBg }}
@@ -848,32 +879,6 @@ export const SggsKabirBaniEngine: React.FC<SggsKabirBaniEngineProps> = ({ onBack
               <ChevronRight className="w-3 h-3" />
             </button>
           </form>
-
-          {/* Script Modes (Gurmukhi, Devanagari, Roman, 3-in-1) */}
-          <div className="flex items-center gap-1 shrink-0 self-end sm:self-auto">
-            <span className="text-[11px] font-serif font-bold text-gray-500 mr-1 hidden sm:inline">
-              {language === 'pb' ? 'ਲਿਪੀ:' : language === 'en' ? 'Script:' : 'लिपि:'}
-            </span>
-            {[
-              { id: 'tri' as const, label: '🌐 3-in-1' },
-              { id: 'pb' as const, label: '☬ ਗੁਰਮੁਖੀ' },
-              { id: 'hi' as const, label: '🪷 देवनागरी' },
-              { id: 'en' as const, label: '🔤 Roman' },
-            ].map((scr) => (
-              <button
-                key={scr.id}
-                type="button"
-                onClick={() => setScriptMode(scr.id)}
-                className={`px-2.5 py-1 rounded-xl text-xs font-serif font-bold transition-all cursor-pointer ${
-                  scriptMode === scr.id
-                    ? 'bg-[#8B2500] text-white shadow-xs'
-                    : 'bg-black/5 dark:bg-white/5 text-gray-700 dark:text-gray-300 hover:bg-amber-500/10'
-                }`}
-              >
-                {scr.label}
-              </button>
-            ))}
-          </div>
         </div>
 
         {shlokJumpError && (
@@ -881,32 +886,6 @@ export const SggsKabirBaniEngine: React.FC<SggsKabirBaniEngineProps> = ({ onBack
             {shlokJumpError}
           </div>
         )}
-
-        {/* Section Navigation Tabs */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-hide pt-1">
-          {[
-            { id: 'all', label: language === 'pb' ? '🌟 ਸਭ ਪਾਵਨ ਬਾਣੀ' : language === 'en' ? '🌟 All Sacred Bani' : '🌟 सम्पूर्ण वाणी' },
-            { id: 'salok', label: language === 'pb' ? '📜 ਸਲੋਕ (੨੪੩)' : language === 'en' ? '📜 Saloks (243)' : '📜 सलोक (२४३)' },
-            { id: 'shabad', label: language === 'pb' ? '🎶 ਰਾਗ ਸ਼ਬਦ' : language === 'en' ? '🎶 Raag Shabads' : '🎶 राग शब्द' },
-            { id: 'bavan-akhari', label: language === 'pb' ? '🔤 ਬਾਵਨ ਅਖਰੀ' : language === 'en' ? '🔤 Bavan Akhree' : '🔤 बावन अखरी' },
-            { id: 'dialogue', label: language === 'pb' ? '👑 ਗੁਰੂ ਸਹਿਬਾਨ ਸੰਵਾਦ' : language === 'en' ? '👑 Guru Dialogue' : '👑 गुरु साहिबान संवाद' },
-            { id: 'raags', label: language === 'pb' ? '🎼 ੨੧ ਰਾਗ ਤੇ ਅਧਿਆਇ' : language === 'en' ? '🎼 21 Ragas & Chapters' : '🎼 २१ राग व अध्याय' },
-            { id: 'history', label: language === 'pb' ? '🏛️ ਪਾਵਨ ਇਤਿਹਾਸ' : language === 'en' ? '🏛️ Sacred History' : '🏛️ पावन इतिहास' },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveTab(tab.id as any)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-serif font-bold whitespace-nowrap transition-all cursor-pointer ${
-                activeTab === tab.id
-                  ? 'bg-[#8B2500] text-white shadow-xs'
-                  : 'bg-black/5 dark:bg-white/5 text-gray-700 dark:text-gray-300 hover:bg-amber-500/10'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
       </div>
 
       {/* VIEW 1: ALL 21 RAGAS & CHAPTERS OVERVIEW */}

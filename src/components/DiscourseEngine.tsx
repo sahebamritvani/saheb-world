@@ -28,6 +28,7 @@ import { useAppTheme } from '../theme/ThemeContext';
 import { speechReciter, ambientReaderAudio, DhunSoundType } from '../services/audioDhun';
 import { parseSakhiInto5StepDiscourse, Discourse5StepData } from '../services/discourseParser';
 import { UnifiedDohaCard } from './UnifiedDohaCard';
+import { MasterTopbarPortal } from './MasterFeatureCardLayout';
 
 interface DiscourseEngineProps {
   language: Language;
@@ -66,6 +67,7 @@ export const DiscourseEngine: React.FC<DiscourseEngineProps> = ({
   }, []);
   const [pastedSakhiText, setPastedSakhiText] = useState<string>('');
   const [isCustomMode, setIsCustomMode] = useState<boolean>(false);
+  const [showSakhiPicker, setShowSakhiPicker] = useState<boolean>(false);
   const [searchFilter, setSearchFilter] = useState<string>('');
 
   // Audio Recitation & Drone Mixer States
@@ -191,6 +193,80 @@ ${discourseData.dainikChintan.questions.join('\n')}
 
   return (
     <div className="space-y-6 max-w-4xl mx-auto pb-12 animate-fadeIn">
+      {/* Fixed Moveable Top Bar Controls for 5-Step Discourse Engine */}
+      <MasterTopbarPortal>
+        <button
+          type="button"
+          onClick={() => {
+            if (isCustomMode) {
+              setIsCustomMode(false);
+              setShowSakhiPicker(true);
+            } else {
+              setShowSakhiPicker((prev) => !prev);
+            }
+          }}
+          className={`px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1 ${
+            !isCustomMode && showSakhiPicker
+              ? 'bg-[#8B2500] text-white border-amber-400/60 shadow-xs'
+              : 'bg-white/80 dark:bg-stone-900/70 text-amber-950 dark:text-amber-100 border-amber-500/30'
+          }`}
+        >
+          <BookOpen className="w-3.5 h-3.5" />
+          <span>{language === 'pb' ? 'ਸਾਖੀ ਚੁਣੋ' : language === 'en' ? 'Select Sakhi' : 'साखी चुनें'}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            setIsCustomMode((prev) => !prev);
+            setShowSakhiPicker(false);
+          }}
+          className={`px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1 ${
+            isCustomMode
+              ? 'bg-[#8B2500] text-white border-amber-400/60 shadow-xs'
+              : 'bg-white/80 dark:bg-stone-900/70 text-amber-950 dark:text-amber-100 border-amber-500/30'
+          }`}
+        >
+          <Edit3 className="w-3.5 h-3.5" />
+          <span>{language === 'pb' ? 'ਪੇਸਟ' : language === 'en' ? 'Paste' : 'पेस्ट'}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={handleToggleSpeech}
+          className={`px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1 ${
+            isSpeaking
+              ? 'bg-[#8B2500] text-white border-amber-400/60 shadow-xs animate-pulse'
+              : 'bg-white/80 dark:bg-stone-900/70 text-amber-950 dark:text-amber-100 border-amber-500/30'
+          }`}
+        >
+          {isSpeaking ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-amber-600" />}
+          <span>{isSpeaking ? (language === 'pb' ? 'ਰੋਕੋ' : language === 'en' ? 'Stop' : 'रोकें') : (language === 'pb' ? 'ਸੁਣੋ' : language === 'en' ? 'Listen' : 'सुनें')}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setShowDroneMixer((prev) => !prev)}
+          className={`px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1 ${
+            isDronePlaying || showDroneMixer
+              ? 'bg-[#8B2500] text-white border-amber-400/60 shadow-xs'
+              : 'bg-white/80 dark:bg-stone-900/70 text-amber-950 dark:text-amber-100 border-amber-500/30'
+          }`}
+        >
+          <Music className="w-3.5 h-3.5" />
+          <span>{language === 'pb' ? 'ਧੁਨ' : language === 'en' ? 'Drone' : 'धुन'}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={handleCopyDiscourse}
+          className="px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border border-amber-500/35 bg-amber-500/15 text-amber-900 dark:text-amber-200 hover:bg-amber-500/25 transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1"
+        >
+          {copiedToast ? <Check className="w-3.5 h-3.5 text-green-600" /> : <Copy className="w-3.5 h-3.5 text-amber-600" />}
+          <span>{copiedToast ? (language === 'pb' ? 'ਕਾਪੀ' : language === 'en' ? 'Copied' : 'कॉपी') : (language === 'pb' ? 'ਸਾਂਝਾ' : language === 'en' ? 'Share' : 'कॉपी')}</span>
+        </button>
+      </MasterTopbarPortal>
+
       {/* --- HEADER BANNER: Satguru Kabir Satyanaam Path-Pradarshak --- */}
       <div
         style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
@@ -217,46 +293,11 @@ ${discourseData.dainikChintan.questions.join('\n')}
               ? 'Select or paste any two-line Sakhi. The engine dynamically expands it into 5 structured spiritual layers aligned with Surat Shabad Yoga.'
               : 'किसी भी दो-पंक्ति साखी का चयन करें या पेस्ट करें। यह पथ-प्रदर्शक इंजन इसे ५ गहन आध्यात्मिक परतों में विश्लेषित करके सुरति-शब्द योग के अनुसार प्रकट करता है।'}
           </p>
-
-          {/* SAKHI INPUT & PARSER TOGGLE BAR */}
-          <div className="pt-3 flex flex-wrap items-center gap-3">
-            <button
-              onClick={() => setIsCustomMode(false)}
-              className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition cursor-pointer ${
-                !isCustomMode
-                  ? 'bg-[#8B2500] text-white shadow-md'
-                  : 'bg-black/5 dark:bg-white/5 border border-amber-500/20 text-amber-900 dark:text-amber-200'
-              }`}
-            >
-              <BookOpen className="w-4 h-4" />
-              <span>{language === 'pb' ? 'ਗ੍ਰੰਥ ਸਾਖੀ ਚੁਣੋ' : language === 'en' ? 'Select Granth Sakhi' : 'ग्रंथ साखी चुनें'}</span>
-            </button>
-
-            <button
-              onClick={() => setIsCustomMode(true)}
-              className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition cursor-pointer ${
-                isCustomMode
-                  ? 'bg-[#8B2500] text-white shadow-md'
-                  : 'bg-black/5 dark:bg-white/5 border border-amber-500/20 text-amber-900 dark:text-amber-200'
-              }`}
-            >
-              <Edit3 className="w-4 h-4" />
-              <span>{language === 'pb' ? 'ਆਪਣੀ ਸਾਖੀ ਪੇਸਟ ਕਰੋ' : language === 'en' ? 'Paste Custom Sakhi' : 'अपनी साखी पेस्ट करें'}</span>
-            </button>
-
-            <button
-              onClick={handleCopyDiscourse}
-              className="ml-auto px-3.5 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 hover:bg-amber-500/10 transition cursor-pointer"
-            >
-              {copiedToast ? <Check className="w-4 h-4 text-green-600" /> : <Copy className="w-4 h-4 text-amber-600" />}
-              <span>{copiedToast ? 'Copied' : 'Share Discourse'}</span>
-            </button>
-          </div>
         </div>
       </div>
 
-      {/* --- SAKHI SELECTOR / PASTE CONTAINER --- */}
-      {isCustomMode ? (
+      {/* --- SAKHI SELECTOR / PASTE CONTAINER (Only shown when explicitly toggled from top bar) --- */}
+      {isCustomMode && (
         <div
           style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
           className="p-5 rounded-3xl border-2 backdrop-blur-md space-y-3 shadow-md animate-fadeIn"
@@ -285,7 +326,9 @@ ${discourseData.dainikChintan.questions.join('\n')}
             </span>
           </div>
         </div>
-      ) : (
+      )}
+
+      {!isCustomMode && showSakhiPicker && (
         <div
           style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
           className="p-5 rounded-3xl border-2 backdrop-blur-md space-y-3 shadow-md animate-fadeIn"
@@ -311,7 +354,10 @@ ${discourseData.dainikChintan.questions.join('\n')}
             {filteredSakhis.map((s) => (
               <button
                 key={s.id}
-                onClick={() => setSelectedSakhi(s)}
+                onClick={() => {
+                  setSelectedSakhi(s);
+                  setShowSakhiPicker(false);
+                }}
                 className={`p-2.5 rounded-xl border text-left text-xs font-serif transition cursor-pointer flex flex-col justify-between gap-1 ${
                   selectedSakhi.number === s.number
                     ? 'bg-[#8B2500] text-white font-bold shadow-sm border-amber-500'
@@ -365,34 +411,6 @@ ${discourseData.dainikChintan.questions.join('\n')}
           <span className="text-xs font-black uppercase tracking-widest text-amber-800 dark:text-amber-300">
             {discourseData.originalText.title}
           </span>
-
-          <div className="flex items-center gap-2">
-            {/* 🎵 Audio Recitation Trigger Button */}
-            <button
-              onClick={handleToggleSpeech}
-              className={`px-3.5 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-xs ${
-                isSpeaking
-                  ? 'bg-[#8B2500] text-white border-amber-500 animate-pulse'
-                  : 'bg-amber-500/10 text-amber-900 dark:text-amber-200 border-amber-500/20 hover:bg-amber-500/20'
-              }`}
-            >
-              {isSpeaking ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-amber-600" />}
-              <span>{isSpeaking ? 'पाठ रोकें' : '🎵 साखी पाठ सुनें'}</span>
-            </button>
-
-            {/* Background Drone Mixer Setting Toggle */}
-            <button
-              onClick={() => setShowDroneMixer(!showDroneMixer)}
-              className={`p-1.5 rounded-xl border text-xs font-bold transition cursor-pointer ${
-                isDronePlaying || showDroneMixer
-                  ? 'bg-[#8B2500] text-white border-amber-500'
-                  : 'bg-amber-500/10 text-amber-900 dark:text-amber-200 border-amber-500/20'
-              }`}
-              title="Anahad Tanpura/Drone Mixer Controls"
-            >
-              <Sliders className="w-4 h-4" />
-            </button>
-          </div>
         </div>
 
         {/* ANAHAD TANPURA / DRONE MIXER DRAWER */}

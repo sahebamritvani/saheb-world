@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { 
   ArrowLeft, 
   Settings, 
@@ -210,6 +211,15 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
     setIsZenActive(false);
   }, [currentView]);
 
+  useEffect(() => {
+    if (!isZenActive && typeof window !== 'undefined') {
+      const rafId = requestAnimationFrame(() => {
+        window.dispatchEvent(new CustomEvent('sahebworld:topbar-portal-ready'));
+      });
+      return () => cancelAnimationFrame(rafId);
+    }
+  }, [isZenActive, currentView]);
+
   // Find metadata from catalog if not explicitly passed
   const cardInCatalog = ALL_DASHBOARD_CARDS.find((c) => {
     if (c.action.kind === 'view' && c.action.view === currentView) return true;
@@ -364,6 +374,9 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
             <Settings className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
             <span>{language === 'pb' ? 'ਸੈਟਿੰਗ' : language === 'en' ? 'Settings' : 'सेटिंग्स'}</span>
           </button>
+
+          {/* Dynamic Reader Quick-Action Portal Slot inside Fixed Horizontally Moveable Bar */}
+          <span id="master-topbar-dynamic-actions" className="contents" />
         </div>
       </header>
 
@@ -405,3 +418,31 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
     </div>
   );
 };
+
+export const MasterTopbarPortal: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [target, setTarget] = useState<HTMLElement | null>(() =>
+    typeof document !== 'undefined' ? document.getElementById('master-topbar-dynamic-actions') : null
+  );
+
+  useEffect(() => {
+    const syncTarget = () => {
+      const el = document.getElementById('master-topbar-dynamic-actions');
+      setTarget((prev) => (prev === el ? prev : el));
+    };
+    syncTarget();
+    const rafId = requestAnimationFrame(syncTarget);
+    const tId = window.setTimeout(syncTarget, 60);
+    window.addEventListener('sahebworld:topbar-portal-ready', syncTarget);
+    window.addEventListener('sahebworld:zen-mode-change', syncTarget);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.clearTimeout(tId);
+      window.removeEventListener('sahebworld:topbar-portal-ready', syncTarget);
+      window.removeEventListener('sahebworld:zen-mode-change', syncTarget);
+    };
+  }, []);
+
+  if (!target || !target.isConnected) return null;
+  return createPortal(children, target);
+};
+

@@ -1067,7 +1067,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
         ctx.font = 'bold 24px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(categoryBadge, width / 2, height * 0.195);
+        ctx.fillText(categoryBadge, width / 2, height * 0.195, width - 160);
       }
 
       // 6. MAIN VERSE TEXT (CENTER) with strict 2 lines & auto-fit horizontal scaling
@@ -1134,7 +1134,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
         visibleVerseLines.forEach((ln) => {
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(ln, width / 2, currentY);
+          ctx.fillText(ln.trim(), width / 2, currentY, maxVerseWidth);
           currentY += lineHeight;
         });
 
@@ -1143,7 +1143,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
         ctx.fillStyle = accentColor;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(SACRED_SHARE_TEMPLATE.attribution[activeLang], width / 2, currentY + 12);
+        ctx.fillText(SACRED_SHARE_TEMPLATE.attribution[activeLang], width / 2, currentY + 12, maxVerseWidth);
         currentY += 34;
 
         ctx.shadowBlur = 0; // Reset shadow
@@ -1226,7 +1226,8 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
         ctx.fillText(
           bhavarthLabel,
           width / 2,
-          boxY + topPadding + 22
+          boxY + topPadding + 22,
+          boxW - 48
         );
 
         // Bhavarth Lines
@@ -1237,7 +1238,9 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
 
         let bY = boxY + topPadding + titleHeight + (curBhavarthFontSize * 0.7);
         bLines.forEach((bl) => {
-          ctx.fillText(bl.trim(), width / 2, bY);
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(bl.trim(), width / 2, bY, boxW - 48);
           bY += bLineHeight;
         });
       }
@@ -1255,7 +1258,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
         ctx.textBaseline = 'middle';
         ctx.fillStyle = accentColor;
         ctx.font = 'bold 22px "Noto Sans Devanagari", "Noto Sans Gurmukhi", sans-serif';
-        ctx.fillText(footerL1, width / 2, height - 110);
+        ctx.fillText(footerL1, width / 2, height - 110, width - 160);
       }
 
       drawSahebBandagiFooterOnCanvas(ctx, width / 2, height - 60, {

@@ -182,6 +182,7 @@ export const Layout: React.FC<LayoutProps> = ({
   // Continuous Smooth Auto-Glide & Touch Gestures
   const [continuousScrollDir, setContinuousScrollDir] = useState<'up' | 'down' | null>(null);
   const continuousRafRef = useRef<number | null>(null);
+  const continuousLastTsRef = useRef<number | null>(null);
   const longPressTimerRef = useRef<number | null>(null);
   const isLongPressingRef = useRef<boolean>(false);
 
@@ -190,6 +191,7 @@ export const Layout: React.FC<LayoutProps> = ({
       cancelAnimationFrame(continuousRafRef.current);
       continuousRafRef.current = null;
     }
+    continuousLastTsRef.current = null;
     setContinuousScrollDir(null);
   };
 
@@ -200,10 +202,13 @@ export const Layout: React.FC<LayoutProps> = ({
   }, [autoScrollActive]);
 
   useEffect(() => {
-    const cancelScroll = () => {
-      if (continuousScrollDir !== null) {
-        stopContinuousScroll();
+    const cancelScroll = (e: Event) => {
+      if (continuousScrollDir === null) return;
+      if (e.type === 'touchstart' && e.target instanceof Node) {
+        const pill = document.getElementById('floating-quick-scroll-pill');
+        if (pill && pill.contains(e.target)) return;
       }
+      stopContinuousScroll();
     };
     window.addEventListener('wheel', cancelScroll, { passive: true });
     window.addEventListener('touchstart', cancelScroll, { passive: true });
@@ -212,31 +217,61 @@ export const Layout: React.FC<LayoutProps> = ({
       window.removeEventListener('wheel', cancelScroll);
       window.removeEventListener('touchstart', cancelScroll);
       window.removeEventListener('keydown', cancelScroll);
-      stopContinuousScroll();
     };
   }, [continuousScrollDir]);
 
-  const startContinuousGlide = (direction: 'up' | 'down') => {
+  useEffect(() => {
+    return () => {
+      if (longPressTimerRef.current) clearTimeout(longPressTimerRef.current);
+      if (continuousRafRef.current !== null) {
+        cancelAnimationFrame(continuousRafRef.current);
+      }
+    };
+  }, []);
+
+  const startContinuousGlide = (direction: 'up' | 'down', forceStart = false) => {
     sacredHaptics.lightTap();
-    if (continuousScrollDir === direction) {
+    if (!forceStart && continuousScrollDir === direction) {
       stopContinuousScroll();
       return;
     }
     stopContinuousScroll();
     setContinuousScrollDir(direction);
 
-    const speedMultiplier = Math.max(0.6, Math.min(6.0, autoScrollSpeed || 1.0));
-    const baseSpeed = direction === 'down' ? 3.4 : -3.4;
-    const delta = baseSpeed * speedMultiplier;
+    // Brisk frame-rate-normalized glide (~900 px/s baseline, responsive to speed setting)
+    const speedMultiplier = Math.max(0.75, Math.min(2.6, autoScrollSpeed || 1.0));
+    const pxPerSecond = (direction === 'down' ? 900 : -900) * speedMultiplier;
+    continuousLastTsRef.current = null;
 
-    const loop = () => {
+    const loop = (ts: number) => {
+      const prevTs = continuousLastTsRef.current;
+      continuousLastTsRef.current = ts;
+      const dt = prevTs === null ? 1 / 60 : Math.min(0.05, Math.max(0.001, (ts - prevTs) / 1000));
+      const delta = pxPerSecond * dt;
+
       const target = resolveActiveScrollContainer();
       if (target) {
         if (target === window) {
-          window.scrollBy(0, delta);
-          if (document.documentElement) document.documentElement.scrollTop += delta;
+          const maxScroll = Math.max(
+            0,
+            (document.documentElement?.scrollHeight || document.body?.scrollHeight || 0) -
+              (window.innerHeight || 0)
+          );
+          const before = window.scrollY || document.documentElement?.scrollTop || 0;
+          if ((direction === 'up' && before <= 0) || (direction === 'down' && before >= maxScroll - 1)) {
+            stopContinuousScroll();
+            return;
+          }
+          window.scrollBy({ top: delta, behavior: 'auto' });
         } else {
-          (target as HTMLElement).scrollTop += delta;
+          const el = target as HTMLElement;
+          const maxScroll = Math.max(0, el.scrollHeight - el.clientHeight);
+          const before = el.scrollTop;
+          if ((direction === 'up' && before <= 0) || (direction === 'down' && before >= maxScroll - 1)) {
+            stopContinuousScroll();
+            return;
+          }
+          el.scrollTo({ top: Math.max(0, Math.min(maxScroll, before + delta)), behavior: 'auto' });
         }
       }
       continuousRafRef.current = requestAnimationFrame(loop);
@@ -3359,16 +3394,19 @@ export const Layout: React.FC<LayoutProps> = ({
             type="button"
             onPointerDown={() => {
               isLongPressingRef.current = false;
+              if (longPressTimerRef.current) clearTimeout(longPressTimerRef.current);
               longPressTimerRef.current = window.setTimeout(() => {
                 isLongPressingRef.current = true;
-                startContinuousGlide('up');
-              }, 350);
+                startContinuousGlide('up', true);
+              }, 260);
             }}
             onPointerUp={() => {
               if (longPressTimerRef.current) clearTimeout(longPressTimerRef.current);
               if (isLongPressingRef.current) {
                 stopContinuousScroll();
-                isLongPressingRef.current = false;
+                window.setTimeout(() => {
+                  isLongPressingRef.current = false;
+                }, 0);
               }
             }}
             onPointerCancel={() => {
@@ -3379,7 +3417,10 @@ export const Layout: React.FC<LayoutProps> = ({
               }
             }}
             onClick={() => {
-              if (isLongPressingRef.current) return;
+              if (isLongPressingRef.current) {
+                isLongPressingRef.current = false;
+                return;
+              }
               if (continuousScrollDir === 'up') {
                 stopContinuousScroll();
               } else {
@@ -3430,16 +3471,19 @@ export const Layout: React.FC<LayoutProps> = ({
             type="button"
             onPointerDown={() => {
               isLongPressingRef.current = false;
+              if (longPressTimerRef.current) clearTimeout(longPressTimerRef.current);
               longPressTimerRef.current = window.setTimeout(() => {
                 isLongPressingRef.current = true;
-                startContinuousGlide('down');
-              }, 350);
+                startContinuousGlide('down', true);
+              }, 260);
             }}
             onPointerUp={() => {
               if (longPressTimerRef.current) clearTimeout(longPressTimerRef.current);
               if (isLongPressingRef.current) {
                 stopContinuousScroll();
-                isLongPressingRef.current = false;
+                window.setTimeout(() => {
+                  isLongPressingRef.current = false;
+                }, 0);
               }
             }}
             onPointerCancel={() => {
@@ -3450,7 +3494,10 @@ export const Layout: React.FC<LayoutProps> = ({
               }
             }}
             onClick={() => {
-              if (isLongPressingRef.current) return;
+              if (isLongPressingRef.current) {
+                isLongPressingRef.current = false;
+                return;
+              }
               if (continuousScrollDir === 'down') {
                 stopContinuousScroll();
               } else {

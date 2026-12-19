@@ -77,6 +77,7 @@ import { sacredHaptics } from '../services/haptics';
 import { backgroundSync } from '../services/backgroundSync';
 import { FlowerBloomAnimation } from './FlowerBloomAnimation';
 import { scrollActiveReaderToTop } from '../hooks/useAutoScroll';
+import { MasterTopbarPortal } from './MasterFeatureCardLayout';
 import confetti from 'canvas-confetti';
 
 const NitnemGutkaReader = lazy(() =>
@@ -359,15 +360,35 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
       const tgt = Number((e as CustomEvent).detail?.target || localStorage.getItem('sahebworld_target_pace') || 21);
       if (tgt > 0) setTargetPace(tgt as ReaderTarget);
     };
+    const handleSettingsZenToggle = (e: Event) => {
+      const detail = (e as CustomEvent<{ active?: boolean }>).detail;
+      setZenMode((prev) => (typeof detail?.active === 'boolean' ? detail.active : !prev));
+    };
+    const handleSettingsDhunToggle = () => {
+      setBgDhun((prev) => {
+        const next = prev === 'off' ? 'tanpura' : 'off';
+        if (next === 'off') {
+          ambientReaderAudio.stop();
+        } else {
+          ambientReaderAudio.start(next);
+          ambientReaderAudio.setSoundType(next);
+        }
+        return next;
+      });
+    };
     window.addEventListener('sahebworld_bhavarth_changed', handleBhavarthChanged);
     window.addEventListener('sahebworld_focus_ruler_changed', handleFocusRulerChanged);
     window.addEventListener(SADHANA_GOAL_EVENT, syncGoalProgress);
     window.addEventListener('sahebworld_target_pace_changed', syncTargetPace as EventListener);
+    window.addEventListener('sahebworld_toggle_zen_mode', handleSettingsZenToggle);
+    window.addEventListener('sahebworld_toggle_ambient_dhun', handleSettingsDhunToggle);
     return () => {
       window.removeEventListener('sahebworld_bhavarth_changed', handleBhavarthChanged);
       window.removeEventListener('sahebworld_focus_ruler_changed', handleFocusRulerChanged);
       window.removeEventListener(SADHANA_GOAL_EVENT, syncGoalProgress);
       window.removeEventListener('sahebworld_target_pace_changed', syncTargetPace as EventListener);
+      window.removeEventListener('sahebworld_toggle_zen_mode', handleSettingsZenToggle);
+      window.removeEventListener('sahebworld_toggle_ambient_dhun', handleSettingsDhunToggle);
     };
   }, []);
 
@@ -2479,17 +2500,9 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
       ) : (
         selectedGranthSlug && (
           <>
-          {/* Sticky 6-Granth Quick Switcher Bar & Return to Bookshelf Hub Button */}
+          {/* Fixed Moveable Top Bar Controls for Master Granth Reader */}
           {!zenMode && (
-            <div
-              id="master-granth-sticky-bar"
-              style={{
-                backgroundColor: themeStyle.card,
-                borderColor: theme.accentGold,
-              }}
-              className="sticky top-2 sm:top-4 z-40 p-2 sm:p-2.5 rounded-2xl border-2 shadow-lg backdrop-blur-md bg-opacity-95 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 transition-all mb-4"
-            >
-              {/* Return to Bookshelf Hub Button */}
+            <MasterTopbarPortal>
               <button
                 type="button"
                 onClick={() => {
@@ -2499,69 +2512,136 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                   setSelectedChapterId('');
                   scrollActiveReaderToTop(null, 'smooth');
                 }}
-                style={{
-                  backgroundColor: theme.stepActiveBg,
-                  color: theme.sacredMaroon,
-                  borderColor: theme.accentGold,
-                }}
-                className="px-3 py-1.5 rounded-xl border font-serif font-black text-xs sm:text-sm flex items-center gap-1.5 shrink-0 shadow-xs hover:scale-105 active:scale-95 transition cursor-pointer"
-                title={language === 'pb' ? 'ਮੁੱਖ ਗ੍ਰੰਥਾਵਲੀ ਦੁਆਰ (All 6 Granthas)' : language === 'en' ? 'Return to Bookshelf Hub (All 6 Granthas)' : '← ग्रन्थालय मुख्य द्वार (All 6 Granthas)'}
+                className="px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border border-amber-500/35 bg-amber-500/15 text-amber-900 dark:text-amber-100 hover:bg-amber-500/25 transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1"
               >
-                <ArrowLeft size={16} className="shrink-0" />
-                <span>{language === 'pb' ? '← ਗ੍ਰੰਥਾਵਲੀ ਮੁੱਖ ਦੁਆਰ' : language === 'en' ? '← Bookshelf Hub' : '← ग्रन्थालय मुख्य द्वार'}</span>
+                <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
+                <span>{language === 'pb' ? 'ਗ੍ਰੰਥਾਵਲੀ' : language === 'en' ? 'Bookshelf' : 'ग्रन्थालय'}</span>
               </button>
 
-              {/* Quick Switcher Pills for Nitnem + 6 Sacred Granthas */}
-              <div className="flex items-center gap-1.5 overflow-x-auto py-1 px-1 custom-scrollbar w-full sm:w-auto">
-                {[
-                  { slug: 'nitnem-gutka', hi: 'नितनेम गुटका', pb: 'ਨਿਤਨੇਮ ਗੁਟਕਾ', en: 'Nitnem Gutka' },
-                  { slug: 'sakhi-sangrah', hi: 'साखी संग्रह', pb: 'ਸਾਖੀ ਸੰਗ੍ਰਹਿ', en: 'Sakhi Sangrah' },
-                  { slug: 'bijak', hi: 'श्री कबीर बीजक', pb: 'ਸ਼੍ਰੀ ਕਬੀਰ ਬੀਜਕ', en: 'Sri Kabir Beejak' },
-                  { slug: 'kabir-sagar', hi: 'श्री कबीर सागर', pb: 'ਸ਼੍ਰੀ ਕਬੀਰ ਸਾਗਰ', en: 'Sri Kabir Sagar' },
-                  { slug: 'shabdawali', hi: 'शब्दावली', pb: 'ਸ਼ਬਦਾਵਲੀ', en: 'Shabdavali' },
-                  { slug: 'granthavali', hi: 'ग्रंथावली', pb: 'ਗ੍ਰੰਥਾਵਲੀ', en: 'Granthavali' },
-                  { slug: 'ulatbaasi', hi: 'उलटबांसी', pb: 'ਉਲਟਬਾਂਸੀ', en: 'Ulatbaasi' },
-                  { slug: 'kar-nainon-deedar', hi: 'कर नैनों दीदार', pb: 'ਕਰ ਨੈਨੋਂ ਦੀਦਾਰ', en: 'Kar Nainon Deedar' },
-                  { slug: 'santo-shabdai-shabd', hi: 'संतो शबदई शबद', pb: 'ਸੰਤੋ ਸ਼ਬਦਈ ਸ਼ਬਦ', en: 'Santo Shabdai' },
-                ].map((g) => {
-                  const isActive = selectedGranthSlug === g.slug;
-                  return (
-                    <button
-                      key={g.slug}
-                      type="button"
-                      onClick={() => {
-                        sacredHaptics.lightTap();
-                        setSelectedGranthSlug(g.slug);
-                        setSelectedChapterId('');
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }}
-                      style={{
-                        backgroundColor: isActive ? theme.buttonPrimaryBg : themeStyle.highlight,
-                        color: isActive ? theme.buttonPrimaryText : themeStyle.text,
-                        borderColor: isActive ? theme.accentGold : themeStyle.border,
-                      }}
-                      className={`px-3 py-1.5 rounded-xl border text-xs font-serif font-black shrink-0 transition-all hover:scale-105 active:scale-95 cursor-pointer whitespace-nowrap shadow-xs ${
-                        isActive ? 'ring-2 ring-amber-500 shadow-sm' : 'opacity-85 hover:opacity-100'
-                      }`}
-                    >
-                      {language === 'pb' ? g.pb : language === 'en' ? g.en : g.hi}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+              {filteredChapters.length > 0 && (
+                <select
+                  aria-label={t.selectChapterLabel}
+                  value={selectedChapterId}
+                  onChange={(e) => {
+                    sacredHaptics.lightTap();
+                    setSelectedChapterId(e.target.value);
+                    setActiveVerseIndex(0);
+                  }}
+                  className="px-2 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border border-amber-500/35 bg-white/95 dark:bg-stone-900 text-amber-950 dark:text-amber-100 max-w-[155px] sm:max-w-[205px] truncate shrink-0 cursor-pointer"
+                >
+                  {filteredChapters.map((ch) => (
+                    <option key={ch.id} value={ch.id}>
+                      {ch.title[language]}
+                    </option>
+                  ))}
+                </select>
+              )}
+
+              <select
+                aria-label="Reader View Mode"
+                value={isPageFlipMode ? 'flip' : isParallelView ? 'parallel' : isInterlinearView ? 'interlinear' : 'scroll'}
+                onChange={(e) => {
+                  sacredHaptics.lightTap();
+                  const val = e.target.value;
+                  setIsPageFlipMode(val === 'flip');
+                  setIsParallelView(val === 'parallel');
+                  setIsInterlinearView(val === 'interlinear');
+                }}
+                className="px-2 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border border-amber-500/35 bg-white/95 dark:bg-stone-900 text-amber-950 dark:text-amber-100 shrink-0 cursor-pointer"
+              >
+                <option value="scroll">{language === 'pb' ? 'ਨਿਰੰਤਰ' : language === 'en' ? 'Scroll' : 'निरंतर'}</option>
+                <option value="parallel">{language === 'pb' ? 'ਸਮਾਨਾਂਤਰ' : language === 'en' ? 'Parallel' : 'समानांतर'}</option>
+                <option value="flip">{language === 'pb' ? '੩D ਪੋਥੀ' : language === 'en' ? '3D Flip' : '३D पोथी'}</option>
+                <option value="interlinear">{language === 'pb' ? 'ਇੰਟਰਲੀਨੀਅਰ' : language === 'en' ? '3-Script' : '३-लिपि'}</option>
+              </select>
+
+              <button
+                type="button"
+                onClick={() => {
+                  sacredHaptics.lightTap();
+                  const next = !showMeaning;
+                  setShowMeaning(next);
+                  setIndividualToggle({});
+                  try {
+                    localStorage.setItem('sahebworld_show_bhavarth', String(next));
+                    window.dispatchEvent(new CustomEvent('sahebworld_bhavarth_changed', { detail: { show: next } }));
+                  } catch {}
+                }}
+                className={`px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1 ${
+                  showMeaning
+                    ? 'bg-[#8B2500] text-white border-amber-400/60 shadow-xs'
+                    : 'bg-white/80 dark:bg-stone-900/70 text-amber-950 dark:text-amber-100 border-amber-500/30'
+                }`}
+              >
+                {showMeaning ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+                <span>{showMeaning ? (language === 'pb' ? 'ਅਰਥ' : language === 'en' ? 'Meaning' : 'अर्थ') : (language === 'pb' ? 'ਕੇਵਲ ਮੂਲ' : language === 'en' ? 'Text Only' : 'केवल मूल')}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleToggleFullRecitation}
+                className={`px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1 ${
+                  isSpeaking || isFullRecitationActive
+                    ? 'bg-[#8B2500] text-white border-amber-400/60 shadow-xs animate-pulse'
+                    : 'bg-white/80 dark:bg-stone-900/70 text-amber-950 dark:text-amber-100 border-amber-500/30'
+                }`}
+              >
+                {isSpeaking || isFullRecitationActive ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-amber-600" />}
+                <span>{isSpeaking || isFullRecitationActive ? (language === 'pb' ? 'ਰੋਕੋ' : language === 'en' ? 'Stop' : 'रोकें') : (language === 'pb' ? 'ਸੁਣੋ' : language === 'en' ? 'Audio' : 'सुनें')}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  sacredHaptics.lightTap();
+                  handleSelectDhun(bgDhun === 'off' ? 'tanpura' : 'off');
+                }}
+                className={`px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1 ${
+                  bgDhun !== 'off'
+                    ? 'bg-[#8B2500] text-white border-amber-400/60 shadow-xs'
+                    : 'bg-white/80 dark:bg-stone-900/70 text-amber-950 dark:text-amber-100 border-amber-500/30'
+                }`}
+              >
+                <Music className="w-3.5 h-3.5" />
+                <span>{language === 'pb' ? 'ਧੁਨ' : language === 'en' ? 'Dhun' : 'धुन'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  sacredHaptics.lightTap();
+                  setZenMode(true);
+                }}
+                className="px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border border-amber-500/30 bg-white/80 dark:bg-stone-900/70 text-amber-950 dark:text-amber-100 hover:bg-amber-500/15 transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1"
+              >
+                <Maximize2 className="w-3.5 h-3.5 text-amber-600" />
+                <span>{language === 'pb' ? 'ਜ਼ੇਨ' : language === 'en' ? 'Zen' : 'ज़ेन'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  sacredHaptics.lightTap();
+                  window.dispatchEvent(new CustomEvent('sahebworld_open_advanced_reading_suite'));
+                }}
+                className="px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border border-amber-500/40 bg-amber-500/15 text-amber-900 dark:text-amber-200 hover:bg-amber-500/25 transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1"
+              >
+                <Settings className="w-3.5 h-3.5 text-amber-600" />
+                <span>{language === 'pb' ? 'ਉੱਨਤ' : language === 'en' ? 'Suite' : 'उन्नत'}</span>
+              </button>
+            </MasterTopbarPortal>
           )}
 
-          {/* Selected Granth Banner Card */}
+          {/* Selected Granth Banner Card (Pure Reading Title & Overview) */}
           {!zenMode && (
         <div
           style={{
             backgroundColor: themeStyle.card,
             borderColor: themeStyle.border,
           }}
-          className="p-4 sm:p-6 rounded-2xl border shadow-md space-y-4"
+          className="p-4 sm:p-5 rounded-2xl border shadow-sm space-y-3"
         >
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b pb-4" style={{ borderColor: themeStyle.border }}>
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b pb-3" style={{ borderColor: themeStyle.border }}>
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-800 dark:text-amber-200 border border-amber-500/30 font-mono">
@@ -2580,69 +2660,6 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
               <p className="text-xs sm:text-sm opacity-85 font-serif">
                 {currentGranth.subtitle[language]}
               </p>
-            </div>
-
-            {/* Chapter Selection Dropdown, Audio Read-Aloud & PDF Export */}
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold opacity-75">{t.selectChapterLabel}</span>
-              <select
-                id="chapter-select-dropdown"
-                value={selectedChapterId}
-                onChange={(e) => {
-                  setSelectedChapterId(e.target.value);
-                  setActiveVerseIndex(0);
-                }}
-                style={{
-                  backgroundColor: themeStyle.highlight,
-                  borderColor: themeStyle.border,
-                  color: themeStyle.text,
-                }}
-                className="w-full max-w-xs px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-serif font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 truncate"
-              >
-                {filteredChapters.map((ch) => (
-                  <option key={ch.id} value={ch.id}>
-                    {ch.title[language]}
-                  </option>
-                ))}
-              </select>
-
-              <button
-                type="button"
-                id="granth-audio-read-aloud-btn"
-                onClick={handleToggleFullRecitation}
-                className={`px-3 py-1.5 rounded-lg border text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-sm ${
-                  isSpeaking || isFullRecitationActive
-                    ? 'bg-[#8B2500] text-white border-[#8B2500] animate-pulse'
-                    : 'bg-amber-600 text-white border-amber-700 hover:bg-amber-700'
-                }`}
-                title={language === 'pb' ? 'ਬਾਣੀ ਸੁਣੋ / ਰੋਕੋ' : language === 'en' ? 'Audio Read-Aloud' : 'वाणी श्रवण करें (Audio Read-Aloud)'}
-              >
-                {isSpeaking || isFullRecitationActive ? <VolumeX size={15} /> : <Volume2 size={15} />}
-                <span>
-                  {isSpeaking || isFullRecitationActive
-                    ? (language === 'pb' ? 'ਵਾਚਣ ਰੋਕੋ' : language === 'en' ? 'Stop Audio' : 'वाचन रोकें')
-                    : (language === 'pb' ? 'ਬਾਣੀ ਸੁਣੋ' : language === 'en' ? 'Audio Read-Aloud' : 'वाणी सुनें')}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  try {
-                    window.print();
-                  } catch {}
-                }}
-                style={{
-                  backgroundColor: theme.stepActiveBg,
-                  color: theme.sacredMaroon,
-                  borderColor: theme.accentGold
-                }}
-                className="px-3 py-1.5 rounded-lg border text-xs font-bold flex items-center gap-1.5 hover:scale-105 transition cursor-pointer shadow-sm"
-                title={language === 'pb' ? 'ਅਧਿਆਇ ਪ੍ਰਿੰਟ / PDF ਸੇਵ ਕਰੋ' : language === 'en' ? 'Print / Export PDF' : 'अध्याय प्रिंट / पीडीएफ सेव करें'}
-              >
-                <FileText size={15} />
-                <span>{language === 'pb' ? 'PDF / ਪ੍ਰਿੰਟ' : language === 'en' ? 'PDF / Print' : 'PDF / प्रिंट'}</span>
-              </button>
             </div>
           </div>
 
@@ -3490,663 +3507,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
         </div>
       )}
 
-      {/* Top Moveable / Sticky Quick-Action Bar */}
-      <div
-        id="master-reader-controls"
-        style={{
-          backgroundColor: themeStyle.card,
-          borderColor: themeStyle.border,
-        }}
-        className="relative z-20 p-2.5 sm:p-3.5 rounded-2xl border shadow-md backdrop-blur-md bg-opacity-95 transition-all duration-200 flex flex-col gap-2 mx-auto w-full max-w-7xl"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          {/* 1. Layout Mode Switcher: Continuous vs Parallel vs Page Flip (3-Col Segmented Control) */}
-          <div className="grid grid-cols-3 sm:flex items-center gap-1 bg-black/5 dark:bg-white/10 p-1 rounded-xl w-full sm:w-auto">
-            <button
-              type="button"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                setIsPageFlipMode(false);
-                setIsParallelView(false);
-                setIsInterlinearView(false);
-              }}
-              className={`px-2 py-1.5 sm:px-3 sm:py-1 rounded-lg font-bold flex items-center justify-center gap-1 text-[0.6875rem] sm:text-xs transition-all cursor-pointer ${
-                !isPageFlipMode && !isParallelView && !isInterlinearView
-                  ? 'bg-[#8B2500] text-white shadow-xs'
-                  : 'text-gray-700 dark:text-gray-300 hover:bg-black/5'
-              }`}
-              title={language === 'pb' ? 'ਨਿਰੰਤਰ ਪਾਠ (Scroll)' : language === 'en' ? 'Continuous Scroll' : 'निरंतर पाठ (Scroll)'}
-            >
-              <BookOpen className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">
-                {language === 'pb' ? '📜 ਨਿਰੰਤਰ' : language === 'en' ? '📜 Scroll' : '📜 निरंतर'}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                setIsPageFlipMode(false);
-                setIsParallelView(true);
-                setIsInterlinearView(false);
-              }}
-              className={`px-2 py-1.5 sm:px-3 sm:py-1 rounded-lg font-bold flex items-center justify-center gap-1 text-[0.6875rem] sm:text-xs transition-all cursor-pointer ${
-                isParallelView
-                  ? 'bg-[#8B2500] text-white shadow-xs'
-                  : 'text-gray-700 dark:text-gray-300 hover:bg-black/5'
-              }`}
-              title={language === 'pb' ? 'ਸਮਾਨਾਂਤਰ ਟੀਕਾ (Parallel)' : language === 'en' ? 'Parallel View' : 'समानांतर टीका (Parallel)'}
-            >
-              <Columns className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">
-                {language === 'pb' ? '📖 ਸਮਾਨਾਂਤਰ' : language === 'en' ? '📖 Parallel' : '📖 समानांतर'}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                setIsParallelView(false);
-                setIsInterlinearView(false);
-                setIsPageFlipMode(true);
-              }}
-              className={`px-2 py-1.5 sm:px-3 sm:py-1 rounded-lg font-bold flex items-center justify-center gap-1 text-[0.6875rem] sm:text-xs transition-all cursor-pointer ${
-                isPageFlipMode
-                  ? 'bg-[#8B2500] text-white shadow-xs'
-                  : 'text-gray-700 dark:text-gray-300 hover:bg-black/5'
-              }`}
-              title={language === 'pb' ? '੩D ਪੋਥੀ (3D Flip)' : language === 'en' ? '3D Pothi Flip' : '३D पोथी (3D Flip)'}
-            >
-              <Scroll className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">
-                {language === 'pb' ? '🪞 ੩D ਪੋਥੀ' : language === 'en' ? '🪞 3D Flip' : '🪞 ३D पोथी'}
-              </span>
-            </button>
-          </div>
-
-          {/* 2. Top Moveable Quick-Action Icons Strip */}
-          <div className="flex items-center gap-1.5 overflow-x-auto py-0.5 max-w-full no-scrollbar">
-            {/* Theme Icon Button */}
-            <button
-              type="button"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                setActiveQuickPanel(activeQuickPanel === 'theme' ? null : 'theme');
-              }}
-              className={`px-2.5 py-1.5 rounded-xl border font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shrink-0 ${
-                activeQuickPanel === 'theme'
-                  ? 'bg-[#8B2500] text-white border-amber-600 shadow-xs'
-                  : 'bg-black/5 dark:bg-white/5 hover:bg-black/10 text-inherit border-black/10 dark:border-white/10'
-              }`}
-              title={language === 'pb' ? 'ਥੀਮ ਚੁਣੋ' : language === 'en' ? 'Choose Theme' : 'थीम चुनें'}
-            >
-              <Palette className="w-3.5 h-3.5 text-amber-600" />
-              <span className="text-[0.6875rem]">
-                {readerTheme === 'mool' && (language === 'pb' ? 'ਮੂਲ' : language === 'en' ? 'Mool' : 'मूल')}
-                {readerTheme === 'comfort' && (language === 'pb' ? 'ਸੁਖਦ' : language === 'en' ? 'Comfort' : 'सुखद')}
-                {readerTheme === 'pothi' && (language === 'pb' ? 'ਪੋਥੀ' : language === 'en' ? 'Pothi' : 'पोथी')}
-                {readerTheme === 'black' && (language === 'pb' ? 'ਬਲੈਕ' : language === 'en' ? 'Black' : 'ब्लैक')}
-                {readerTheme === 'netra' && (language === 'pb' ? 'ਨੇਤਰ' : language === 'en' ? 'Netra' : 'नेत्र')}
-              </span>
-            </button>
-
-            {/* Font & Canvas Width Button */}
-            <button
-              type="button"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                setActiveQuickPanel(activeQuickPanel === 'font' ? null : 'font');
-              }}
-              className={`px-2.5 py-1.5 rounded-xl border font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shrink-0 ${
-                activeQuickPanel === 'font'
-                  ? 'bg-[#8B2500] text-white border-amber-600 shadow-xs'
-                  : 'bg-black/5 dark:bg-white/5 hover:bg-black/10 text-inherit border-black/10 dark:border-white/10'
-              }`}
-              title={language === 'pb' ? 'ਅੱਖਰ ਆਕਾਰ ਤੇ ਵਿਸਤਾਰ' : language === 'en' ? 'Font Size & Canvas Width' : 'फ़ॉन्ट व विस्तार'}
-            >
-              <span className="font-serif font-black text-amber-600">A</span>
-              <span className="text-[0.6875rem] font-mono">
-                {fontSize === 'small' ? 'A-' : fontSize === 'normal' || fontSize === 'medium' ? 'A' : fontSize === 'large' ? 'A+' : fontSize === 'elderly' ? '👵 A+++' : 'A++'} • {widthMode === 'wide' ? '7XL' : '5XL'}
-              </span>
-            </button>
-
-            {/* Highlighter Icon Button */}
-            <button
-              type="button"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                setActiveQuickPanel(activeQuickPanel === 'highlighter' ? null : 'highlighter');
-              }}
-              className={`px-2.5 py-1.5 rounded-xl border font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shrink-0 ${
-                activeQuickPanel === 'highlighter' || activeHighlightColor
-                  ? 'bg-[#8B2500] text-white border-amber-600 shadow-xs'
-                  : 'bg-black/5 dark:bg-white/5 hover:bg-black/10 text-inherit border-black/10 dark:border-white/10'
-              }`}
-              title={language === 'pb' ? 'ਹਾਈਲਾਈਟਰ' : language === 'en' ? 'Highlighter' : 'हाइलाइटर'}
-            >
-              <Highlighter className="w-3.5 h-3.5" />
-              {activeHighlightColor && (
-                <span
-                  style={{
-                    backgroundColor: activeHighlightColor === 'saffron' ? '#F59E0B' : activeHighlightColor === 'green' ? '#10B981' : '#FDE047',
-                  }}
-                  className="w-2.5 h-2.5 rounded-full ring-1 ring-white"
-                />
-              )}
-              <span className="text-[0.6875rem] hidden sm:inline">
-                {language === 'pb' ? 'ਹਾਈਲਾਈਟਰ' : language === 'en' ? 'Highlight' : 'हाइलाइटर'}
-              </span>
-            </button>
-
-            {/* Auto-Scroll Button */}
-            <button
-              type="button"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                setActiveQuickPanel(activeQuickPanel === 'autoscroll' ? null : 'autoscroll');
-              }}
-              className={`px-2.5 py-1.5 rounded-xl border font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shrink-0 ${
-                isAutoPlaying || activeQuickPanel === 'autoscroll'
-                  ? 'bg-[#8B2500] text-white border-amber-600 shadow-xs'
-                  : 'bg-black/5 dark:bg-white/5 hover:bg-black/10 text-inherit border-black/10 dark:border-white/10'
-              }`}
-              title={language === 'pb' ? 'ਸਵੈ-ਸਕ੍ਰੌਲ' : language === 'en' ? 'Auto-Scroll' : 'स्वतः स्क्रॉल'}
-            >
-              {isAutoPlaying ? <Pause className="w-3.5 h-3.5 animate-pulse" /> : <Play className="w-3.5 h-3.5 text-amber-600" />}
-              <span className="text-[0.6875rem]">{autoScrollSpeed}x</span>
-            </button>
-
-            {/* Target Count Button */}
-            <button
-              type="button"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                setActiveQuickPanel(activeQuickPanel === 'target' ? null : 'target');
-              }}
-              className={`px-2.5 py-1.5 rounded-xl border font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shrink-0 ${
-                activeQuickPanel === 'target'
-                  ? 'bg-[#8B2500] text-white border-amber-600 shadow-xs'
-                  : 'bg-black/5 dark:bg-white/5 hover:bg-black/10 text-inherit border-black/10 dark:border-white/10'
-              }`}
-              title={language === 'pb' ? 'ਦੈਨਿਕ ਟੀਚਾ' : language === 'en' ? 'Daily Target' : 'दैनिक लक्ष्य'}
-            >
-              <Target className="w-3.5 h-3.5 text-amber-600" />
-              <span className="text-[0.6875rem] font-mono">{dailySakhisDone}/{targetPace}</span>
-            </button>
-
-            {/* Interlinear View Toggle */}
-            <button
-              type="button"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                setIsInterlinearView(!isInterlinearView);
-                setIsParallelView(false);
-                setIsPageFlipMode(false);
-              }}
-              className={`px-2.5 py-1.5 rounded-xl border font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shrink-0 ${
-                isInterlinearView
-                  ? 'bg-[#8B2500] text-white border-amber-600 shadow-xs'
-                  : 'bg-black/5 dark:bg-white/5 hover:bg-black/10 text-inherit border-black/10 dark:border-white/10'
-              }`}
-              title={language === 'pb' ? 'ਇੰਟਰਲੀਨੀਅਰ ੩-ਭਾਸ਼ਾ ਦਰਸ਼ਨ' : language === 'en' ? 'Interlinear 3-Script View' : 'इंटरलीनियर ३-भाषा दर्शन'}
-            >
-              <FileText className="w-3.5 h-3.5 text-amber-600" />
-              <span className="text-[0.6875rem] hidden sm:inline">{language === 'pb' ? 'ਇੰਟਰਲੀਨੀਅਰ' : language === 'en' ? 'Interlinear' : 'इंटरलीनियर'}</span>
-            </button>
-
-            {/* Shabdarth & Bhavarth Toggle */}
-            <button
-              type="button"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                const next = !showMeaning;
-                setShowMeaning(next);
-                setIndividualToggle({});
-                try {
-                  localStorage.setItem('sahebworld_show_bhavarth', String(next));
-                  window.dispatchEvent(new CustomEvent('sahebworld_bhavarth_changed', { detail: { show: next } }));
-                } catch {}
-              }}
-              className={`px-2.5 py-1.5 rounded-xl border font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shrink-0 ${
-                showMeaning
-                  ? 'bg-[#8B2500] text-white border-amber-600 shadow-xs'
-                  : 'bg-black/5 dark:bg-white/5 hover:bg-black/10 text-inherit border-black/10 dark:border-white/10 opacity-70'
-              }`}
-              title={showMeaning ? (language === 'pb' ? 'ਅਰਥ ਛੁਪਾਓ' : language === 'en' ? 'Hide Meanings' : 'व्याख्या छिपाएं') : (language === 'pb' ? 'ਅਰਥ ਦੇਖੋ' : language === 'en' ? 'Show Meanings' : 'व्याख्या देखें')}
-            >
-              {showMeaning ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-              <span className="text-[0.6875rem] hidden sm:inline">
-                {showMeaning
-                  ? (language === 'pb' ? 'ਅਰਥ ਸਹਿਤ' : language === 'en' ? 'With Meaning' : 'अर्थ सहित')
-                  : (language === 'pb' ? 'ਕੇਵਲ ਮੂਲ' : language === 'en' ? 'Text Only' : 'केवल मूल')}
-              </span>
-            </button>
-
-            {/* Line Guide Focus Beam */}
-            <button
-              type="button"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                const next = !showLineGuide;
-                setShowLineGuide(next);
-                try {
-                  localStorage.setItem('sahebworld_focus_ruler', String(next));
-                  window.dispatchEvent(new CustomEvent('sahebworld_focus_ruler_changed', { detail: { active: next } }));
-                } catch {}
-              }}
-              className={`px-2.5 py-1.5 rounded-xl border font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shrink-0 ${
-                showLineGuide
-                  ? 'bg-amber-500/20 text-amber-700 border-amber-500/40 shadow-xs'
-                  : 'bg-black/5 dark:bg-white/5 hover:bg-black/10 text-inherit border-black/10 dark:border-white/10 opacity-70'
-              }`}
-              title={language === 'pb' ? 'ਪੰਕਤੀ ਗਾਈਡ' : language === 'en' ? 'Line Focus Guide' : 'पंक्ति गाइड'}
-            >
-              <Sliders className="w-3.5 h-3.5 text-amber-600" />
-              <span className="text-[0.6875rem] hidden sm:inline">{language === 'pb' ? 'ਗਾਈਡ' : language === 'en' ? 'Guide' : 'गाइड'}</span>
-            </button>
-
-            {/* Background Dhun Menu Button */}
-            <button
-              type="button"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                setActiveQuickPanel(activeQuickPanel === 'dhun' ? null : 'dhun');
-              }}
-              className={`px-2.5 py-1.5 rounded-xl border font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shrink-0 ${
-                bgDhun !== 'off' || activeQuickPanel === 'dhun'
-                  ? 'bg-[#8B2500] text-white border-amber-600 shadow-xs'
-                  : 'bg-black/5 dark:bg-white/5 hover:bg-black/10 text-inherit border-black/10 dark:border-white/10'
-              }`}
-              title={language === 'pb' ? 'ਪਿਛੋਕੜ ਧੁਨ' : language === 'en' ? 'Background Sacred Dhun' : 'पृष्ठभूमि धुन'}
-            >
-              <Music className="w-3.5 h-3.5" />
-              <span className="text-[0.6875rem]">
-                {bgDhun === 'off' && (language === 'pb' ? 'ਮਿਊਟ' : language === 'en' ? 'Mute' : 'म्यूट')}
-                {bgDhun === 'tanpura' && (language === 'pb' ? 'ਤਾਨਪੂਰਾ' : language === 'en' ? 'Tanpura' : 'तानपुरा')}
-                {bgDhun === 'flute' && (language === 'pb' ? 'ਬਾਂਸੁਰੀ' : language === 'en' ? 'Flute' : 'बांसुरी')}
-                {bgDhun === 'satyanaam' && (language === 'pb' ? 'ਸਤਯਨਾਮ' : language === 'en' ? 'Satyanaam' : 'सत्यनाम')}
-              </span>
-            </button>
-
-            {/* Zen Concentration Mode */}
-            <button
-              type="button"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                setZenMode(!zenMode);
-              }}
-              className={`px-2.5 py-1.5 rounded-xl border font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shrink-0 ${
-                zenMode
-                  ? 'bg-[#8B2500] text-white border-amber-600 shadow-xs'
-                  : 'bg-black/5 dark:bg-white/5 hover:bg-black/10 text-inherit border-black/10 dark:border-white/10'
-              }`}
-              title={language === 'pb' ? 'ਜ਼ੇਨ ਇਕਾਗਰਤਾ ਮੋਡ' : language === 'en' ? 'Zen Focus Mode' : 'ज़ेन एकाग्रता मोड'}
-            >
-              {zenMode ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5 text-amber-600" />}
-              <span className="text-[0.6875rem] hidden sm:inline">{language === 'pb' ? 'ਜ਼ੇਨ' : language === 'en' ? 'Zen' : 'ज़ेन'}</span>
-            </button>
-
-            {/* Divine Breathing Guide Button */}
-            <button
-              type="button"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                setShowBreathingGuide(!showBreathingGuide);
-              }}
-              className={`px-2.5 py-1.5 rounded-xl border font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shrink-0 ${
-                showBreathingGuide
-                  ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-xs'
-                  : 'bg-black/5 dark:bg-white/5 hover:bg-black/10 text-inherit border-black/10 dark:border-white/10'
-              }`}
-              title={language === 'pb' ? 'ਦਿਵਯ ਸੁਆਸ ਚੱਕਰ' : language === 'en' ? 'Sacred Breathing Cycle' : 'दिव्य श्वास चक्र'}
-            >
-              <Sparkles className="w-3.5 h-3.5 animate-pulse text-amber-500" />
-              <span className="text-[0.6875rem] hidden sm:inline">{language === 'pb' ? 'ਸ਼ਵਾਸ ਚੱਕਰ' : language === 'en' ? 'Breath' : 'श्वास चक्र'}</span>
-            </button>
-
-            {/* Advanced Suite Trigger Button */}
-            <button
-              type="button"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                window.dispatchEvent(new CustomEvent('sahebworld_open_advanced_reading_suite'));
-              }}
-              className="px-2.5 py-1.5 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-900 dark:text-amber-200 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shrink-0"
-              title={language === 'pb' ? 'ਉੱਨਤ ਸਾਧਨ' : language === 'en' ? 'Advanced Reading Suite' : 'उन्नत पठन साधन'}
-            >
-              <Settings className="w-3.5 h-3.5 text-amber-600" />
-              <span className="text-[0.6875rem]">{language === 'pb' ? 'ਉੱਨਤ ਸਾਧਨ' : language === 'en' ? 'Reading Suite' : 'उन्नत साधन'}</span>
-            </button>
-
-            {/* Quick Link to Nitnem Gutka Saheb or Sakhi Sangrah */}
-            <button
-              type="button"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                if (selectedGranthSlug === 'sakhi-sangrah') {
-                  setSelectedChapterId('ang-1');
-                } else if (onSelectView) {
-                  onSelectView('nitnem-gutka');
-                } else {
-                  setSelectedGranthSlug('nitnem-gutka');
-                }
-              }}
-              className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 text-white font-bold text-xs flex items-center gap-1.5 transition shadow-xs hover:scale-105 active:scale-95 cursor-pointer shrink-0"
-              title={selectedGranthSlug === 'sakhi-sangrah' ? 'सतगुरु कबीर साखी संग्रह' : (language === 'pb' ? 'ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ' : language === 'en' ? 'Satguru Kabir Saheb Nitnem Gutka Saheb' : 'सतगुरु कबीर साहेब नितनेम गुटका साहेब')}
-            >
-              <span>🌹</span>
-              <span className="text-[0.6875rem] whitespace-nowrap">
-                {selectedGranthSlug === 'sakhi-sangrah'
-                  ? (language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਖੀ ਸੰਗ੍ਰਹਿ' : language === 'en' ? 'Kabir Sakhi Sangrah' : 'सतगुरु कबीर साखी संग्रह')
-                  : (language === 'pb' ? 'ਨਿਤਨੇਮ ਗੁਟਕਾ' : language === 'en' ? 'Nitnem Gutka' : 'नितनेम गुटका साहेब')}
-              </span>
-            </button>
-          </div>
-        </div>
-
-        {/* 3. Expandable Interactive Quick Panels */}
-        {activeQuickPanel && (
-          <div
-            style={{ backgroundColor: themeStyle.highlight, borderColor: themeStyle.border }}
-            className="p-3 rounded-xl border text-xs animate-fadeIn flex flex-wrap items-center justify-between gap-3 shadow-inner"
-          >
-            {/* Theme Panel */}
-            {activeQuickPanel === 'theme' && (
-              <div className="flex flex-wrap items-center gap-1.5 w-full">
-                <span className="font-bold text-amber-700 mr-2 flex items-center gap-1">
-                  <Palette size={14} />
-                  <span>{language === 'pb' ? 'ਥੀਮ ਚੁਣੋ:' : language === 'en' ? 'Choose Theme:' : 'थीम चुनें:'}</span>
-                </span>
-                {(['mool', 'comfort', 'pothi', 'black', 'netra'] as ReaderCustomTheme[]).map((thm) => (
-                  <button
-                    key={thm}
-                    onClick={() => {
-                      sacredHaptics.lightTap();
-                      changeReaderTheme(thm);
-                    }}
-                    className={`px-3 py-1.5 rounded-lg font-serif font-bold text-xs transition cursor-pointer ${
-                      readerTheme === thm ? 'bg-[#8B2500] text-white shadow-xs' : 'bg-black/5 hover:bg-black/10'
-                    }`}
-                  >
-                    {thm === 'mool' && (language === 'pb' ? 'ਮੂਲ' : language === 'en' ? 'Mool' : 'मूल')}
-                    {thm === 'comfort' && (language === 'pb' ? 'ਸੁਖਦ' : language === 'en' ? 'Comfort' : 'सुखद')}
-                    {thm === 'pothi' && (language === 'pb' ? 'ਪੋਥੀ' : language === 'en' ? 'Pothi' : 'पोथी')}
-                    {thm === 'black' && (language === 'pb' ? 'ਬਲੈਕ' : language === 'en' ? 'Black' : 'ब्लैक')}
-                    {thm === 'netra' && (language === 'pb' ? 'ਨੇਤਰ' : language === 'en' ? 'Netra' : 'नेत्र')}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {/* Font Size, Line Height, Script Face & Canvas Width Panel */}
-            {activeQuickPanel === 'font' && (
-              <div className="flex flex-col gap-3 w-full">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-bold text-amber-700 mr-1 flex items-center gap-1">
-                    <Sliders size={14} />
-                    <span>{language === 'pb' ? 'ਅੱਖਰ ਆਕਾਰ:' : language === 'en' ? 'Font Size:' : 'फ़ॉन्ट आकार:'}</span>
-                  </span>
-                  <input
-                    type="range"
-                    min={0}
-                    max={4}
-                    step={1}
-                    value={getFontSizeIndex(fontSize)}
-                    onChange={(e) => {
-                      sacredHaptics.lightTap();
-                      const newFs = getFontSizeFromIndex(Number(e.target.value));
-                      handleSetLocalFontSize(newFs);
-                    }}
-                    className="w-24 sm:w-36 h-2 bg-amber-200 dark:bg-amber-900 rounded-lg appearance-none cursor-pointer accent-amber-600"
-                  />
-                  {(['small', 'normal', 'large', 'xlarge', 'elderly'] as ReaderFontSize[]).map((fs) => (
-                    <button
-                      key={fs}
-                      type="button"
-                      onClick={() => {
-                        sacredHaptics.lightTap();
-                        handleSetLocalFontSize(fs);
-                      }}
-                      className={`min-h-[38px] sm:min-h-[30px] px-2.5 py-1 rounded-lg font-bold text-xs transition cursor-pointer ${
-                        fontSize === fs || (fs === 'normal' && fontSize === 'medium') || (fs === 'xlarge' && fontSize === 'xl')
-                          ? 'bg-[#8B2500] text-white shadow-xs'
-                          : 'bg-black/5 hover:bg-black/10'
-                      }`}
-                    >
-                      {fs === 'small' && (language === 'pb' ? 'A- (ਛੋਟਾ)' : language === 'en' ? 'A- (Small)' : 'A- (छोटा)')}
-                      {fs === 'normal' && (language === 'pb' ? 'A (ਮੱਧਮ)' : language === 'en' ? 'A (Medium)' : 'A (मध्यम)')}
-                      {fs === 'large' && (language === 'pb' ? 'A+ (ਵੱਡਾ)' : language === 'en' ? 'A+ (Large)' : 'A+ (बड़ा)')}
-                      {fs === 'xlarge' && (language === 'pb' ? 'A++ (ਵਿਸ਼ਾਲ)' : language === 'en' ? 'A++ (XL)' : 'A++ (विशाल)')}
-                      {fs === 'elderly' && (language === 'pb' ? '👵 A+++ (ਬਜ਼ੁਰਗ)' : language === 'en' ? '👵 A+++ (Senior)' : '👵 A+++ (बुजुर्ग)')}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-black/10 dark:border-white/10">
-                  {/* Line Spacing Controls (1x - 2x) */}
-                  <div className="flex flex-wrap items-center gap-1.5 list-none">
-                    <span className="font-bold text-amber-700 mr-1">{language === 'pb' ? 'ਲਾਈਨ ਅੰਤਰਾਲ:' : language === 'en' ? 'Line Spacing:' : 'पंक्ति अंतराल:'}</span>
-                    {LINE_HEIGHT_PRESETS.map((lh) => (
-                      <button
-                        key={lh.id}
-                        type="button"
-                        onClick={() => {
-                          sacredHaptics.lightTap();
-                          setLineHeight(lh.id);
-                        }}
-                        className={`min-h-[38px] sm:min-h-[30px] px-2.5 py-1 rounded-lg font-bold text-xs transition cursor-pointer ${
-                          lineHeight === lh.id ||
-                          (lh.id === '1x' && lineHeight === 'small') ||
-                          (lh.id === '1.5x' && lineHeight === 'medium') ||
-                          (lh.id === '2x' && lineHeight === 'large')
-                            ? 'bg-[#8B2500] text-white shadow-xs'
-                            : 'bg-black/5 hover:bg-black/10'
-                        }`}
-                      >
-                        {lh.label}
-                      </button>
-                    ))}
-                  </div>
-
-                  {/* 7-Option Font Style Selector & Canvas Width */}
-                  <div className="flex flex-wrap items-center gap-2">
-                    <div className="flex flex-wrap items-center gap-1 bg-black/5 dark:bg-white/5 p-1 rounded-lg">
-                      {FONT_STYLE_OPTIONS.map((ff) => (
-                        <button
-                          key={ff.id}
-                          type="button"
-                          onClick={() => {
-                            sacredHaptics.lightTap();
-                            setFontStyle(ff.id);
-                          }}
-                          className={`min-h-[34px] sm:min-h-[28px] px-2.5 py-1 rounded-md font-bold text-xs transition cursor-pointer ${
-                            readerFontStyle === ff.id ? 'bg-[#8B2500] text-white shadow-xs' : 'hover:bg-black/10'
-                          }`}
-                        >
-                          <span className={ff.previewClass}>{ff.icon} {ff.label[lang] || ff.label.hi}</span>
-                        </button>
-                      ))}
-                    </div>
-
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-bold text-amber-700">{language === 'pb' ? 'ਕੈਨਵਸ:' : language === 'en' ? 'Width:' : 'विस्तार:'}</span>
-                      {[
-                        { id: 'wide', label: language === 'pb' ? 'ਵਿਸ਼ਾਲ 7XL' : language === 'en' ? 'Wide 7XL' : '7XL' },
-                        { id: 'medium', label: language === 'pb' ? 'ਮੱਧਮ 5XL' : language === 'en' ? 'Medium 5XL' : '5XL' },
-                      ].map((wObj) => (
-                        <button
-                          key={wObj.id}
-                          type="button"
-                          onClick={() => {
-                            sacredHaptics.lightTap();
-                            setWidthMode(wObj.id as any);
-                          }}
-                          className={`min-h-[38px] sm:min-h-[30px] px-2.5 py-1 rounded-lg font-bold text-xs transition cursor-pointer ${
-                            widthMode === wObj.id ? 'bg-[#8B2500] text-white shadow-xs' : 'bg-black/5 hover:bg-black/10'
-                          }`}
-                        >
-                          {wObj.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Highlighter Swatches Panel */}
-            {activeQuickPanel === 'highlighter' && (
-              <div className="flex flex-wrap items-center gap-2.5 w-full">
-                <span className="font-bold text-amber-700 mr-1">{language === 'pb' ? 'ਹਾਈਲਾਈਟਰ ਰੰਗ:' : language === 'en' ? 'Highlighter Color:' : 'हाइलाइटर रंग:'}</span>
-                {(['saffron', 'green', 'yellow'] as HighlightColor[]).map((clr) => (
-                  <button
-                    key={clr}
-                    onClick={() => {
-                      sacredHaptics.lightTap();
-                      setActiveHighlightColor(activeHighlightColor === clr ? null : clr);
-                    }}
-                    style={{
-                      backgroundColor: clr === 'saffron' ? '#F59E0B' : clr === 'green' ? '#10B981' : '#FDE047',
-                    }}
-                    className={`px-3 py-1 rounded-lg font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shadow-xs ${
-                      activeHighlightColor === clr ? 'ring-2 ring-amber-600 scale-105 text-black' : 'opacity-85 hover:opacity-100 text-black'
-                    }`}
-                  >
-                    <span>●</span>
-                    <span>
-                      {clr === 'saffron'
-                        ? (language === 'pb' ? 'ਕੇਸਰੀ' : language === 'en' ? 'Saffron' : 'केसरिया')
-                        : clr === 'green'
-                        ? (language === 'pb' ? 'ਹਰਾ' : language === 'en' ? 'Green' : 'हरा')
-                        : (language === 'pb' ? 'ਪੀਲਾ' : language === 'en' ? 'Yellow' : 'पीला')}
-                    </span>
-                  </button>
-                ))}
-                {activeHighlightColor && (
-                  <button
-                    onClick={() => {
-                      sacredHaptics.lightTap();
-                      setActiveHighlightColor(null);
-                    }}
-                    className="px-2.5 py-1 rounded-lg font-bold text-xs bg-black/10 hover:bg-black/20 text-gray-700 cursor-pointer"
-                  >
-                    {language === 'pb' ? 'ਰੱਦ ਕਰੋ' : language === 'en' ? 'Cancel' : 'रद्द करें'}
-                  </button>
-                )}
-                <span className="text-[0.6875rem] opacity-75 ml-auto">
-                  {language === 'pb' ? '(ਰੰਗ ਚੁਣ ਕੇ ਕਿਸੇ ਵੀ ਪਦ ਤੇ ਕਲਿੱਕ ਕਰੋ)' : language === 'en' ? '(Pick a color, then tap any verse to highlight)' : '(रंग चुनकर किसी भी पद्य पर क्लिक करें)'}
-                </span>
-              </div>
-            )}
-
-            {/* Auto-Scroll & Speed Panel */}
-            {activeQuickPanel === 'autoscroll' && (
-              <div className="flex flex-wrap items-center justify-between gap-3 w-full">
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => {
-                      sacredHaptics.lightTap();
-                      if (isAutoPlaying) {
-                        stopMode7AutoScroll(false);
-                      } else {
-                        startMode7AutoScroll();
-                      }
-                    }}
-                    className={`px-3.5 py-1.5 rounded-lg font-bold text-xs flex items-center gap-1.5 transition cursor-pointer ${
-                      isAutoPlaying ? 'bg-[#8B2500] text-white animate-pulse' : 'bg-black/10 hover:bg-black/20'
-                    }`}
-                  >
-                    {isAutoPlaying ? <Pause size={14} /> : <Play size={14} />}
-                    <span>
-                      {isAutoPlaying
-                        ? (language === 'pb' ? 'ਸਕ੍ਰੋਲ ਰੋਕੋ' : language === 'en' ? 'Pause Scroll' : 'स्क्रॉल रोकें')
-                        : (language === 'pb' ? 'ਸਕ੍ਰੋਲ ਸ਼ੁਰੂ ਕਰੋ' : language === 'en' ? 'Start Scroll' : 'स्क्रॉल शुरू करें')}
-                    </span>
-                  </button>
-                </div>
-
-                <div className="flex items-center gap-1 flex-wrap">
-                  <span className="font-bold text-amber-700 mr-1">{language === 'pb' ? 'ਗਤੀ:' : language === 'en' ? 'Speed:' : 'गति:'}</span>
-                  {AUTO_SCROLL_SPEED_PRESETS.map((spd) => (
-                    <button
-                      key={spd}
-                      onClick={() => {
-                        sacredHaptics.lightTap();
-                        setAutoScrollSpeed(spd);
-                      }}
-                      className={`px-2 py-1 rounded-md font-bold text-xs transition cursor-pointer ${
-                        autoScrollSpeed === spd ? 'bg-[#8B2500] text-white shadow-xs' : 'bg-black/5 hover:bg-black/10'
-                      }`}
-                    >
-                      {spd}x
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Target Pace Panel */}
-            {activeQuickPanel === 'target' && (
-              <div className="flex flex-wrap items-center gap-2 w-full">
-                <span className="font-bold text-amber-700 mr-1">
-                  {language === 'pb'
-                    ? `ਦੈਨਿਕ ਪਾਠ ਟੀਚਾ (${dailySakhisDone}/${targetPace}):`
-                    : language === 'en'
-                    ? `Daily Reading Goal (${dailySakhisDone}/${targetPace}):`
-                    : `दैनिक पठन लक्ष्य (${dailySakhisDone}/${targetPace}):`}
-                </span>
-                {([5, 11, 21, 51, 108] as ReaderTarget[]).map((tgt) => (
-                  <button
-                    key={tgt}
-                    onClick={() => {
-                      sacredHaptics.lightTap();
-                      setTargetPace(tgt);
-                      try {
-                        localStorage.setItem('sahebworld_target_pace', String(tgt));
-                        window.dispatchEvent(new CustomEvent('sahebworld_target_pace_changed', { detail: { target: tgt } }));
-                      } catch {}
-                    }}
-                    className={`px-3 py-1 rounded-lg font-bold text-xs transition cursor-pointer ${
-                      targetPace === tgt ? 'bg-[#8B2500] text-white shadow-xs' : 'bg-black/5 hover:bg-black/10'
-                    }`}
-                  >
-                    {tgt} {language === 'pb' ? 'ਪਦ' : language === 'en' ? 'Verses' : 'पद्य'}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {/* Background Dhun Panel */}
-            {activeQuickPanel === 'dhun' && (
-              <div className="flex flex-wrap items-center gap-2 w-full">
-                <span className="font-bold text-amber-700 mr-1 flex items-center gap-1">
-                  <Music size={14} />
-                  <span>{language === 'pb' ? 'ਪਾਵਨ ਧੁਨ:' : language === 'en' ? 'Sacred Background Dhun:' : 'पावन पृष्ठभूमि धुन:'}</span>
-                </span>
-                {(['off', 'tanpura', 'flute', 'satyanaam'] as (DhunSoundType | 'off')[]).map((snd) => (
-                  <button
-                    key={snd}
-                    onClick={() => {
-                      sacredHaptics.lightTap();
-                      handleSelectDhun(snd);
-                    }}
-                    className={`px-3 py-1.5 rounded-lg font-bold text-xs transition cursor-pointer ${
-                      bgDhun === snd ? 'bg-[#8B2500] text-white shadow-xs' : 'bg-black/5 hover:bg-black/10'
-                    }`}
-                  >
-                    {snd === 'off' && (language === 'pb' ? '🔇 ਮਿਊਟ' : language === 'en' ? '🔇 Mute' : '🔇 म्यूट')}
-                    {snd === 'tanpura' && (language === 'pb' ? '🪕 ਤਾਨਪੂਰਾ' : language === 'en' ? '🪕 Tanpura' : '🪕 तानपुरा')}
-                    {snd === 'flute' && (language === 'pb' ? '🪈 ਬਾਂਸੁਰੀ' : language === 'en' ? '🪈 Flute' : '🪈 बांसुरी')}
-                    {snd === 'satyanaam' && (language === 'pb' ? '🌹 ਸਤਯਨਾਮ ਧੁਨ' : language === 'en' ? '🌹 Satyanaam Dhun' : '🌹 सत्यनाम धुन')}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-      </div>
+      {/* Controls moved cleanly into fixed top bar & Advanced Reading Suite modal */}
 
       {/* Advanced Reading Suite Modal (उन्नत पठन साधन) */}
       {showAdvancedSuiteModal && (

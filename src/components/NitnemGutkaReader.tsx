@@ -96,6 +96,7 @@ import { speechReciter, ambientReaderAudio, DhunSoundType } from '../services/au
 import { AmbientSoundPlayer } from './AmbientSoundPlayer';
 import { PothiFlipBook, PothiPageData, PothiStanzaBlock } from './PothiFlipBook';
 import { ReadingModeSelector } from './ReadingModeSelector';
+import { MasterTopbarPortal } from './MasterFeatureCardLayout';
 import { useAutoScroll as _unusedUseAutoScroll, scrollActiveReaderToTop } from '../hooks/useAutoScroll';
 import { JaapMalaCounter } from './JaapMalaCounter';
 import { SandhukkariGlossaryModal } from './SandhukkariGlossaryModal';
@@ -288,6 +289,7 @@ export function useNitnemScrollPersistence({
   activeVerseIndex,
   versesListLength,
   smoothScrollRef,
+  explicitResetRef,
   onRestorePosition
 }: {
   sectionId: string;
@@ -295,6 +297,7 @@ export function useNitnemScrollPersistence({
   activeVerseIndex: number;
   versesListLength: number;
   smoothScrollRef: React.RefObject<HTMLDivElement | null>;
+  explicitResetRef?: React.MutableRefObject<string | null>;
   onRestorePosition?: (verseIdx: number, scrollTop: number) => void;
 }) {
   const isRestoredRef = useRef<Record<string, boolean>>({});
@@ -364,6 +367,11 @@ export function useNitnemScrollPersistence({
   // Restore scroll position when user returns to reading view
   useEffect(() => {
     if (viewMode !== 'reading' || !sectionId) return;
+    if (explicitResetRef?.current === sectionId) {
+      isRestoredRef.current[sectionId] = true;
+      explicitResetRef.current = null;
+      return;
+    }
     if (isRestoredRef.current[sectionId]) return;
 
     try {
@@ -384,7 +392,7 @@ export function useNitnemScrollPersistence({
     } catch (e) {
       console.error('Error restoring nitnem scroll position:', e);
     }
-  }, [sectionId, viewMode, versesListLength, onRestorePosition]);
+  }, [sectionId, viewMode, versesListLength, onRestorePosition, explicitResetRef]);
 }
 
 export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
@@ -425,6 +433,8 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
     );
     return initial[0]?.id || NITNEM_SECTION_STUBS[0]?.id || 'prabhat-1';
   });
+  const explicitChapterResetRef = useRef<string | null>(null);
+  const topLockTimersRef = useRef<number[]>([]);
 
   // Helper to merge newly loaded sections into state while preserving live edits and injected chapters
   const mergeResolvedSections = useCallback((loaded: NitnemSection[]) => {
@@ -1561,6 +1571,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
     activeVerseIndex,
     versesListLength: versesList.length,
     smoothScrollRef,
+    explicitResetRef: explicitChapterResetRef,
     onRestorePosition: handleRestoreScrollPosition
   });
 
@@ -1637,11 +1648,75 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
     return canonicalSections.findIndex(s => s.id === currentSection.id);
   }, [currentSection.id, canonicalSections]);
 
-  // Handle section switch & auto-scroll to top smoothly
+  // Hard instant top-lock when switching chapters (prevents up-then-down snap bug)
+  const lockReaderToTopInstant = useCallback(() => {
+    topLockTimersRef.current.forEach((id) => window.clearTimeout(id));
+    topLockTimersRef.current = [];
+
+    const forceZeroAll = () => {
+      const candidates: Array<HTMLElement | null> = [
+        smoothScrollRef.current,
+        containerRef.current,
+        document.getElementById('nitnem-smooth-scroll-container'),
+        document.getElementById('nitnem-gutka-reader-root'),
+        document.getElementById('root'),
+        document.documentElement,
+        document.body,
+      ];
+      for (const el of candidates) {
+        if (!el) continue;
+        const prevBehavior = el.style.scrollBehavior;
+        el.style.scrollBehavior = 'auto';
+        el.scrollTop = 0;
+        if (typeof el.scrollTo === 'function') {
+          try {
+            el.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+          } catch {
+            el.scrollTop = 0;
+          }
+        }
+        el.style.scrollBehavior = prevBehavior;
+      }
+      try {
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      } catch {
+        window.scrollTo(0, 0);
+      }
+    };
+
+    forceZeroAll();
+    requestAnimationFrame(() => forceZeroAll());
+    topLockTimersRef.current.push(window.setTimeout(forceZeroAll, 60));
+    topLockTimersRef.current.push(window.setTimeout(forceZeroAll, 160));
+    setActiveVerseIndex(0);
+    setScrollProgressPercent(0);
+  }, []);
+
   useEffect(() => {
-    scrollToContainerTop();
+    return () => {
+      topLockTimersRef.current.forEach((id) => window.clearTimeout(id));
+      topLockTimersRef.current = [];
+    };
+  }, []);
+
+  // Handle section switch & viewMode changes: immediately lock scroll to top
+  useEffect(() => {
+    if (viewMode === 'reading') {
+      lockReaderToTopInstant();
+    } else {
+      scrollActiveReaderToTop(containerRef.current, 'instant');
+    }
     setSelectedLineId(null);
-  }, [selectedSectionId, viewMode]);
+  }, [selectedSectionId, viewMode, lockReaderToTopInstant]);
+
+  // Also re-lock top right after async Nitnem chapter data finishes hydrating
+  const prevLoadingCategoryRef = useRef(isLoadingCategoryData);
+  useEffect(() => {
+    if (prevLoadingCategoryRef.current && !isLoadingCategoryData && viewMode === 'reading') {
+      lockReaderToTopInstant();
+    }
+    prevLoadingCategoryRef.current = isLoadingCategoryData;
+  }, [isLoadingCategoryData, viewMode, lockReaderToTopInstant]);
 
   // Smooth manual scroll tracking without layout jitter
   const handleContainerScroll = () => {
@@ -1734,6 +1809,10 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
   }, []);
 
   const handleSelectSection = (sectionId: string, options?: { autoPlayAudio?: boolean }) => {
+    if (typeof document !== 'undefined' && document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+
     playbackSessionRef.current += 1;
     const scheduledToken = playbackSessionRef.current;
     if (playbackFallbackTimerRef.current) {
@@ -1748,13 +1827,23 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
     setCompletedNextSectionInfo(null);
     activePlaybackCoordRef.current = { verseIdx: 0, lineIdx: 0 };
 
-    setSelectedSectionId(resolveCanonicalNitnemSectionId(sectionId));
+    const canonicalId = resolveCanonicalNitnemSectionId(sectionId);
+    explicitChapterResetRef.current = canonicalId;
+    try {
+      const storedRaw = localStorage.getItem('sahebworld_nitnem_scroll_position');
+      const stored = storedRaw ? JSON.parse(storedRaw) : {};
+      stored[canonicalId] = { verseIndex: 0, scrollTop: 0, timestamp: Date.now() };
+      stored._activeSectionId = canonicalId;
+      localStorage.setItem('sahebworld_nitnem_scroll_position', JSON.stringify(stored));
+    } catch {}
+
+    setSelectedSectionId(canonicalId);
     setActiveVerseIndex(0);
     setPageFlipIndex(0);
     setReadVersesSet(new Set([1]));
     setReadingProgressCount(1);
     setScrollProgressPercent(0);
-    scrollActiveReaderToTop((isZenMode || isFullscreen) ? containerRef.current : smoothScrollRef.current, 'instant');
+    lockReaderToTopInstant();
 
     if (options?.autoPlayAudio || isPureVaniModeRef.current) {
       playbackFallbackTimerRef.current = window.setTimeout(() => {
@@ -1765,6 +1854,9 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
   };
 
   const handleNextSection = () => {
+    if (typeof document !== 'undefined' && document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
     if (currentOverallIndex < 0 && canonicalSections.length > 0) {
       handleSelectSection(canonicalSections[0].id);
       return;
@@ -1776,6 +1868,9 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
   };
 
   const handlePrevSection = () => {
+    if (typeof document !== 'undefined' && document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
     if (currentOverallIndex > 0) {
       const prevSec = canonicalSections[currentOverallIndex - 1];
       handleSelectSection(prevSec.id);
@@ -2682,6 +2777,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
     <div
       ref={containerRef}
       id="nitnem-gutka-reader-root"
+      style={{ overflowAnchor: 'none' }}
       className={`min-h-screen overflow-y-auto overscroll-y-auto touch-pan-y transition-colors duration-300 ${currentThemeStyle.wrapperBg} ${
         isZenMode && viewMode === 'reading'
           ? 'fixed inset-0 z-[160] overflow-y-auto p-0 bg-[#FDF8EE] dark:bg-[#14100C]'
@@ -2692,6 +2788,113 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
           : 'rounded-3xl p-3 sm:p-6 pb-36'
       }`}
     >
+      {/* Compact quick actions inside fixed top bar */}
+      {!isZenMode && !isFullscreen && (
+        <MasterTopbarPortal>
+          {viewMode === 'reading' && (
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  if (isPureVaniMode) {
+                    exitPureVaniMode(true);
+                  } else {
+                    stopAllAudioPlayback();
+                  }
+                  setViewMode('selection');
+                  stopMode7AutoScroll(false);
+                }}
+                className="min-h-[30px] px-2 py-0.5 rounded-lg border border-amber-500/35 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <ArrowLeft size={12} />
+                <span>{language === 'pb' ? 'ਅਨੁਕ੍ਰਮਣਿਕਾ' : language === 'en' ? 'Index' : 'अनुक्रमणिका'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleTogglePureVaniMode}
+                className={`min-h-[30px] px-2 py-0.5 rounded-lg border text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition ${
+                  isPureVaniMode
+                    ? 'bg-[#8B2500] text-white border-[#8B2500]'
+                    : 'bg-amber-500/10 border-amber-500/35 text-amber-900 dark:text-amber-200'
+                }`}
+              >
+                <Volume2 size={12} />
+                <span>{language === 'pb' ? 'ਸਿਰਫ਼ ਬਾਣੀ' : language === 'en' ? 'Pure Vani' : 'सिर्फ वाणी'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  sacredHaptics.lightTap();
+                  if (isAutoPlaying) {
+                    stopMode7AutoScroll(true);
+                  } else {
+                    if (isPureVaniMode) exitPureVaniMode(false);
+                    setIsPageFlipMode(false);
+                    startMode7AutoScroll();
+                  }
+                }}
+                className={`min-h-[30px] px-2 py-0.5 rounded-lg border text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition ${
+                  isAutoPlaying
+                    ? 'bg-[#8B2500] text-white border-[#8B2500]'
+                    : 'bg-amber-500/10 border-amber-500/35 text-amber-900 dark:text-amber-200'
+                }`}
+              >
+                <ScrollText size={12} />
+                <span>{language === 'pb' ? 'ਆਟੋ-ਸਕ੍ਰੌਲ' : language === 'en' ? 'Auto-Scroll' : 'ऑटो-स्क्रॉल'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  sacredHaptics.lightTap();
+                  setIsPageFlipMode((prev) => !prev);
+                }}
+                className={`min-h-[30px] px-2 py-0.5 rounded-lg border text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition ${
+                  isPageFlipMode
+                    ? 'bg-[#8B2500] text-white border-[#8B2500]'
+                    : 'bg-amber-500/10 border-amber-500/35 text-amber-900 dark:text-amber-200'
+                }`}
+              >
+                <BookOpen size={12} />
+                <span>{language === 'pb' ? '3D ਪੋਥੀ' : language === 'en' ? '3D Pothi' : '3D पोथी'}</span>
+              </button>
+            </>
+          )}
+
+          <button
+            type="button"
+            onClick={() => handleToggleBackgroundDhun()}
+            className={`min-h-[30px] px-2 py-0.5 rounded-lg border text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition ${
+              isBackgroundDhunPlaying
+                ? 'bg-[#8B2500] text-white border-[#8B2500]'
+                : 'bg-amber-500/10 border-amber-500/35 text-amber-900 dark:text-amber-200'
+            }`}
+          >
+            {isBackgroundDhunPlaying ? <Music size={12} /> : <VolumeX size={12} />}
+            <span>{rt.bgDhun}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowAllGlossaryModal(true)}
+            className="min-h-[30px] px-2 py-0.5 rounded-lg border border-amber-500/35 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <Sparkles size={12} />
+            <span>{language === 'pb' ? 'ਸ਼ਬਦਾਰਥ' : language === 'en' ? 'Glossary' : 'शब्दावली'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleFullscreen}
+            className="min-h-[30px] px-2 py-0.5 rounded-lg border border-amber-500/35 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <Maximize2 size={12} />
+            <span>{language === 'pb' ? 'ਪੂਰੀ ਸਕਰੀਨ' : language === 'en' ? 'Fullscreen' : 'पूर्ण स्क्रीन'}</span>
+          </button>
+        </MasterTopbarPortal>
+      )}
       {/* True Distraction-Free Zen Top Control Bar (ONLY Official Emblem, Satyanaam, Bhavarth Toggle & Exit Button) */}
       {isZenMode && viewMode === 'reading' && (
         <div
@@ -2774,11 +2977,11 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
           </div>
         </div>
       )}
-      {/* High-Contrast Sacred Header: Shown on Index Selection OR Fullscreen Mode (Hidden during Zen Mode) */}
-      {(viewMode === 'selection' || (isFullscreen && !isZenMode)) && (
+      {/* High-Contrast Sacred Header: Shown in Fullscreen Mode Only (Hidden during Zen Mode) */}
+      {(isFullscreen && !isZenMode) && (
       <div
-        id={isFullscreen ? 'nitnem-fullscreen-topbar' : undefined}
-        className={`bg-gradient-to-r from-[#7C1D00]/95 via-[#8B2500]/95 to-[#9A3412]/95 backdrop-blur-md text-white px-2.5 py-2.5 sm:px-4 sm:py-2.5 flex flex-col sm:flex-row sm:flex-nowrap sm:items-center sm:justify-between gap-2 sm:gap-3 shadow-md ${isFullscreen ? 'sticky top-0 z-30' : 'relative z-20 rounded-t-2xl'} border-b border-amber-300/25 w-full overflow-hidden`}
+        id="nitnem-fullscreen-topbar"
+        className="bg-gradient-to-r from-[#7C1D00]/95 via-[#8B2500]/95 to-[#9A3412]/95 backdrop-blur-md text-white px-2.5 py-2.5 sm:px-4 sm:py-2.5 flex flex-col sm:flex-row sm:flex-nowrap sm:items-center sm:justify-between gap-2 sm:gap-3 shadow-md sticky top-0 z-30 border-b border-amber-300/25 w-full overflow-hidden"
       >
         <div className="flex items-center justify-between gap-2 min-w-0 w-full sm:w-auto sm:flex-1">
           <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 flex-1">
@@ -3968,8 +4171,9 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                   className="nitnem-smooth-scroll-viewport w-full flex-1 select-none"
                   style={{
                     WebkitOverflowScrolling: 'touch',
-                    scrollBehavior: (isAutoPlaying || isFullBaniAudioPlaying || isPureVaniMode) ? 'auto' : 'smooth',
-                    scrollSnapType: (isAutoPlaying || isFullBaniAudioPlaying || isPureVaniMode) ? 'none' : 'y mandatory',
+                    overflowAnchor: 'none',
+                    scrollBehavior: 'auto',
+                    scrollSnapType: 'none',
                   }}
                 >
                   <div className={`${
@@ -4024,32 +4228,6 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                         <h2 className="text-xl sm:text-2xl font-black font-serif text-amber-950 dark:text-amber-100">
                           {currentSection.title[language] || currentSection.title.hi}
                         </h2>
-                        <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              if (isPureVaniMode) {
-                                exitPureVaniMode(true);
-                              } else {
-                                stopAllAudioPlayback();
-                              }
-                              setViewMode('selection');
-                              stopMode7AutoScroll(false);
-                            }}
-                            className="px-3 py-1 rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-xs font-bold flex items-center gap-1 cursor-pointer hover:bg-amber-500/20 transition"
-                          >
-                            <ArrowLeft size={13} />
-                            <span>{language === 'pb' ? 'ਅਧਿਆਇ ਸੂਚੀ' : language === 'en' ? 'Chapters' : 'अनुक्रमणिका'}</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={handleTogglePureVaniMode}
-                            className="px-3 py-1 rounded-lg border border-amber-500/30 bg-amber-600 text-white text-xs font-bold flex items-center gap-1 cursor-pointer hover:opacity-90 transition"
-                          >
-                            <Volume2 size={13} />
-                            <span>{language === 'pb' ? 'ਸਿਰਫ਼ ਬਾਣੀ ਬੰਦ' : language === 'en' ? 'Exit Pure Vani' : 'सामान्य वाचन'}</span>
-                          </button>
-                        </div>
                       </div>
                     ) : (
                       <div 
@@ -4059,106 +4237,8 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                           color: theme.textPrimary,
                           borderColor: 'rgba(217, 119, 6, 0.25)',
                         }}
-                        className="nitnem-verse-snap-item snap-start py-3 sm:py-4 px-2 border-b text-center space-y-2.5"
+                        className="nitnem-verse-snap-item snap-start py-3 sm:py-4 px-2 border-b text-center space-y-1.5"
                       >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              stopAllAudioPlayback();
-                              setViewMode('selection');
-                              stopMode7AutoScroll(false);
-                            }}
-                            className="px-2.5 py-1 rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-xs font-bold flex items-center gap-1 cursor-pointer hover:bg-amber-500/20 transition whitespace-nowrap"
-                          >
-                            <ArrowLeft size={13} />
-                            <span>{language === 'pb' ? '੭-ਭਾਗ ਸੂਚੀ' : language === 'en' ? 'Index' : 'अनुक्रमणिका'}</span>
-                          </button>
-
-                          <div className="flex items-center gap-1.5 flex-wrap">
-                            {/* Live Daily Reading Goal Pill */}
-                            <span
-                              className="px-2.5 py-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200 text-[11px] font-bold flex items-center gap-1 whitespace-nowrap"
-                              title={language === 'pb' ? 'ਅੱਜ ਦਾ ਪਾਠ ਟੀਚਾ' : language === 'en' ? 'Today Reading Goal' : 'आज का पठन लक्ष्य'}
-                            >
-                              <Target size={12} />
-                              <span>
-                                {language === 'pb'
-                                  ? `ਅੱਜ: ${dailySakhisDone}/${dailyPaceTarget}`
-                                  : language === 'en'
-                                  ? `Goal: ${dailySakhisDone}/${dailyPaceTarget}`
-                                  : `लक्ष्य: ${dailySakhisDone}/${dailyPaceTarget}`}
-                              </span>
-                            </span>
-
-                            <button
-                              type="button"
-                              onClick={handleTogglePureVaniMode}
-                              className="px-2.5 py-1 rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-xs font-bold flex items-center gap-1 cursor-pointer hover:bg-amber-500/20 transition whitespace-nowrap"
-                            >
-                              <Volume2 size={13} />
-                              <span>{language === 'pb' ? 'ਸਿਰਫ਼ ਬਾਣੀ' : language === 'en' ? 'Pure Vani' : 'सिर्फ वाणी'}</span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                sacredHaptics.lightTap();
-                                if (isAutoPlaying) {
-                                  stopMode7AutoScroll(true);
-                                } else {
-                                  if (isPureVaniMode) exitPureVaniMode(false);
-                                  setIsPageFlipMode(false);
-                                  startMode7AutoScroll();
-                                }
-                              }}
-                              className={`px-2.5 py-1 rounded-lg border text-xs font-bold flex items-center gap-1 cursor-pointer transition whitespace-nowrap ${
-                                isAutoPlaying
-                                  ? 'bg-[#8B2500] text-white border-[#8B2500] shadow-xs'
-                                  : 'border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-200 hover:bg-amber-500/20'
-                              }`}
-                              title={language === 'pb' ? 'ਮੋਡ ੭ ਆਟੋ-ਸਕ੍ਰੌਲ' : language === 'en' ? 'Mode 7 Auto-Scroll' : 'मोड ७ ऑटो-स्क्रॉल'}
-                              aria-pressed={isAutoPlaying}
-                            >
-                              <ScrollText size={13} />
-                              <span className="hidden sm:inline">{language === 'pb' ? 'ਆਟੋ-ਸਕ੍ਰੌਲ' : language === 'en' ? 'Auto-Scroll' : 'ऑटो-स्क्रॉल'}</span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={toggleFullscreen}
-                              className="px-2.5 py-1 rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-xs font-bold flex items-center gap-1 cursor-pointer hover:bg-amber-500/20 transition whitespace-nowrap"
-                              title={language === 'pb' ? 'ਪੂਰੀ ਸਕਰੀਨ' : language === 'en' ? 'Full Screen' : 'पूर्ण स्क्रीन'}
-                            >
-                              <Maximize2 size={13} />
-                              <span className="hidden sm:inline">{language === 'pb' ? 'ਪੂਰੀ ਸਕਰੀਨ' : language === 'en' ? 'Full Screen' : 'पूर्ण स्क्रीन'}</span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => handleToggleBackgroundDhun()}
-                              className={`px-2 py-1 rounded-lg border text-xs font-bold flex items-center gap-1 cursor-pointer transition whitespace-nowrap ${
-                                isBackgroundDhunPlaying
-                                  ? 'bg-[#8B2500] text-white border-[#8B2500]'
-                                  : 'border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-200'
-                              }`}
-                              title={rt.bgDhun}
-                            >
-                              {isBackgroundDhunPlaying ? <Music size={13} /> : <VolumeX size={13} />}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                if (onOpenSettings) {
-                                  onOpenSettings();
-                                } else {
-                                  window.dispatchEvent(new CustomEvent('sahebworld_open_settings', { detail: { tab: 'reading' } }));
-                                }
-                              }}
-                              className="px-2 py-1 rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-xs font-bold flex items-center gap-1 cursor-pointer hover:bg-amber-500/20 transition whitespace-nowrap"
-                              title={language === 'pb' ? 'ਏਕੀਕ੍ਰਿਤ ਪਾਠ ਤੇ ਐਪ ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'Unified Reading & App Settings' : 'एकीकृत पठन एवं ऐप सेटिंग्स'}
-                            >
-                              <Settings size={13} />
-                            </button>
-                          </div>
-                        </div>
 
                         <div className="space-y-1">
                           <span style={{ color: theme.accentGold }} className="text-[0.625rem] sm:text-xs font-mono font-bold uppercase tracking-wider block">

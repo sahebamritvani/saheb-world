@@ -286,21 +286,37 @@ export function drawSatyanaamBannerOnCanvas(
     typeof rawTextOrOpts === 'string' && rawTextOrOpts.trim()
       ? stripSacredEmojis(rawTextOrOpts)
       : getCleanSatyanaamText(lang);
-  const fontSize = Number(opts.fontSize) || 26;
+  const requestedFontSize = Number(opts.fontSize) || 26;
   const iconScale = Number(opts.iconScale) || 1;
-  const iconSize = Math.round(fontSize * 1.48 * iconScale);
-  const gap = Math.round(fontSize * 0.42);
   const textColor = isBrightHexColor(opts.color) ? opts.color : '#8b6508';
+  const maxWidth = Number(opts.maxWidth) > 0 ? Number(opts.maxWidth) : 0;
 
   ctx.save();
-  ctx.font = `bold ${fontSize}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
-  const metrics = ctx.measureText(cleanText);
-  const textW = metrics.width;
-  const leftIconX = centerX - textW / 2 - gap - iconSize / 2;
-  const rightIconX = centerX + textW / 2 + gap + iconSize / 2;
+  let fontSize = requestedFontSize;
+  let iconSize = Math.round(fontSize * 1.48 * iconScale);
+  let gap = Math.round(fontSize * 0.42);
+  ctx.font = `bold ${fontSize}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif`;
+  let textW = ctx.measureText(cleanText).width;
+
+  if (maxWidth > 0) {
+    const totalW = textW + 2 * (gap + iconSize);
+    if (totalW > maxWidth && totalW > 0) {
+      const scale = Math.max(0.45, (maxWidth - 4) / totalW);
+      fontSize = Math.max(11, Math.floor(requestedFontSize * scale));
+      iconSize = Math.max(14, Math.round(fontSize * 1.48 * iconScale));
+      gap = Math.max(4, Math.round(fontSize * 0.42));
+      ctx.font = `bold ${fontSize}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif`;
+      textW = ctx.measureText(cleanText).width;
+    }
+  }
+
+  const maxTextW = maxWidth > 0 ? Math.max(40, maxWidth - 2 * (gap + iconSize)) : undefined;
+  const effectiveTextW = maxTextW ? Math.min(textW, maxTextW) : textW;
+  const leftIconX = centerX - effectiveTextW / 2 - gap - iconSize / 2;
+  const rightIconX = centerX + effectiveTextW / 2 + gap + iconSize / 2;
 
   // Symmetrical 3D Golden Rose & Filigree Ornaments (left & right)
   drawGoldenRoseFiligreeOnCanvas(ctx, leftIconX, y, { size: iconSize, flip: false });
@@ -312,7 +328,11 @@ export function drawSatyanaamBannerOnCanvas(
     ctx.shadowBlur = 8;
   }
   ctx.fillStyle = textColor;
-  ctx.fillText(cleanText, centerX, y);
+  if (maxTextW) {
+    ctx.fillText(cleanText, centerX, y, maxTextW);
+  } else {
+    ctx.fillText(cleanText, centerX, y);
+  }
   ctx.restore();
 }
 
@@ -338,21 +358,37 @@ export function drawSahebBandagiFooterOnCanvas(
     typeof rawTextOrOpts === 'string' && rawTextOrOpts.trim()
       ? stripSacredEmojis(rawTextOrOpts)
       : getCleanSahebBandagiText(lang);
-  const fontSize = Number(opts.fontSize) || 24;
+  const requestedFontSize = Number(opts.fontSize) || 24;
   const iconScale = Number(opts.iconScale) || 1;
-  const iconSize = Math.round(fontSize * 1.48 * iconScale);
-  const gap = Math.round(fontSize * 0.42);
   const textColor = isBrightHexColor(opts.color) ? opts.color : '#8b6508';
+  const maxWidth = Number(opts.maxWidth) > 0 ? Number(opts.maxWidth) : 0;
 
   ctx.save();
-  ctx.font = `bold ${fontSize}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
-  const metrics = ctx.measureText(cleanText);
-  const textW = metrics.width;
-  const leftIconX = centerX - textW / 2 - gap - iconSize / 2;
-  const rightIconX = centerX + textW / 2 + gap + iconSize / 2;
+  let fontSize = requestedFontSize;
+  let iconSize = Math.round(fontSize * 1.48 * iconScale);
+  let gap = Math.round(fontSize * 0.42);
+  ctx.font = `bold ${fontSize}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif`;
+  let textW = ctx.measureText(cleanText).width;
+
+  if (maxWidth > 0) {
+    const totalW = textW + 2 * (gap + iconSize);
+    if (totalW > maxWidth && totalW > 0) {
+      const scale = Math.max(0.45, (maxWidth - 4) / totalW);
+      fontSize = Math.max(11, Math.floor(requestedFontSize * scale));
+      iconSize = Math.max(14, Math.round(fontSize * 1.48 * iconScale));
+      gap = Math.max(4, Math.round(fontSize * 0.42));
+      ctx.font = `bold ${fontSize}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif`;
+      textW = ctx.measureText(cleanText).width;
+    }
+  }
+
+  const maxTextW = maxWidth > 0 ? Math.max(40, maxWidth - 2 * (gap + iconSize)) : undefined;
+  const effectiveTextW = maxTextW ? Math.min(textW, maxTextW) : textW;
+  const leftIconX = centerX - effectiveTextW / 2 - gap - iconSize / 2;
+  const rightIconX = centerX + effectiveTextW / 2 + gap + iconSize / 2;
 
   // Symmetrical 3D Bandagi Hands with Crimson Roses & Sunburst Halo (left & right)
   drawBandagiLotusHandsOnCanvas(ctx, leftIconX, y, { size: iconSize, flip: false });
@@ -364,7 +400,11 @@ export function drawSahebBandagiFooterOnCanvas(
     ctx.shadowBlur = 8;
   }
   ctx.fillStyle = textColor;
-  ctx.fillText(cleanText, centerX, y);
+  if (maxTextW) {
+    ctx.fillText(cleanText, centerX, y, maxTextW);
+  } else {
+    ctx.fillText(cleanText, centerX, y);
+  }
   ctx.restore();
 }
 

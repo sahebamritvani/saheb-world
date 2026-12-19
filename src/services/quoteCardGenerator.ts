@@ -215,115 +215,148 @@ const cleanVerseSource = (customText || sakhi.text[language] || sakhi.text.hi)
 .replace(/॥\s*(?:ਸਲੋਕ|सलोक|Salok)\s*(?:ਭਗਤ|भगत|Bhagat)\s*(?:ਕਬੀਰ|कबीर|Kabir)\s*(?:ਜੀਉ|जीउ|Jio)\s*(?:ਕੇ|के|Ke)\s*(?:ਸਮਾਪਤ|समाप्त|Samaapat)\s*॥/gi, '')
 .replace(/ਸਮਾਪਤ|समाप्त/gi, '')
 .trim();
+const rawCoupletLines = cleanVerseSource.split('\n').map((l) => l.trim()).filter(Boolean);
 const [l1, l2] = formatCoupletIntoTwoLines(cleanVerseSource, language);
-const rawLines = [l1, l2].filter(Boolean);
+const seedLines = rawCoupletLines.length > 2 ? rawCoupletLines : [l1, l2].filter(Boolean);
 const maxVerseWidth = width - 160;
 let verseFontSize = ratio === '9:16' ? 46 : 40;
+const wrapParagraph = (txt: string, maxW: number): string[] => {
+  if (ctx.measureText(txt).width <= maxW) return [txt];
+  const words = txt.split(/\s+/).filter(Boolean);
+  const out: string[] = [];
+  let cur = '';
+  for (const w of words) {
+    const test = cur ? `${cur} ${w}` : w;
+    if (ctx.measureText(test).width > maxW && cur) {
+      out.push(cur);
+      cur = w;
+    } else {
+      cur = test;
+    }
+  }
+  if (cur) out.push(cur);
+  return out;
+};
 ctx.font = 'bold italic ' + verseFontSize + 'px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
-for (const line of rawLines) {
-while (ctx.measureText(line).width > maxVerseWidth && verseFontSize > 24) {
-verseFontSize -= 1;
-ctx.font = 'bold italic ' + verseFontSize + 'px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
+for (const line of seedLines) {
+  while (ctx.measureText(line).width > maxVerseWidth && verseFontSize > 24) {
+    verseFontSize -= 1;
+    ctx.font = 'bold italic ' + verseFontSize + 'px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
+  }
 }
-}
+const rawLines = seedLines.flatMap((line) => wrapParagraph(line, maxVerseWidth)).slice(0, ratio === '9:16' ? 6 : 4);
 ctx.fillStyle = imageRendered ? '#FFFFFF' : themeItem.text;
 if (imageRendered) {
-ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
-ctx.shadowBlur = 10;
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+  ctx.shadowBlur = 10;
 }
 ctx.textAlign = 'center';
 ctx.textBaseline = 'middle';
-const verseLineHeight = verseFontSize * 1.5;
-let currentY = ratio === '9:16' ? height * 0.31 : height * 0.32;
+const verseLineHeight = verseFontSize * 1.48;
+let currentY = ratio === '9:16' ? height * 0.30 : height * 0.31;
 rawLines.forEach((line) => {
-ctx.fillText(line.trim(), width / 2, currentY, maxVerseWidth);
-currentY += verseLineHeight;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(line.trim(), width / 2, currentY, maxVerseWidth);
+  currentY += verseLineHeight;
 });
 ctx.shadowBlur = 0;
 const attributionText = SACRED_SHARE_TEMPLATE.attribution[language];
+ctx.textAlign = 'center';
+ctx.textBaseline = 'middle';
 ctx.font = 'bold 26px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
 ctx.fillStyle = isLightBg ? '#7F1D1D' : (themeItem.accent || '#FDE047');
-ctx.fillText(attributionText, width / 2, currentY + 14);
+ctx.fillText(attributionText, width / 2, currentY + 14, maxVerseWidth);
 currentY += 48;
 const bhavarth = sakhi.bhavarth[language] || sakhi.bhavarth.hi;
 if (bhavarth) {
-const boxW = width - 150;
-const boxX = 75;
-const footerLimit = height * 0.82;
-const maxAllowedBoxH = Math.max(140, footerLimit - currentY - 24);
-const titlePadding = 52;
-const bottomPadding = 24;
-const words = bhavarth.split(/\s+/).filter(Boolean);
-let bFontSize = ratio === '9:16' ? 26 : 22;
-let bLines: string[] = [];
-let bLineHeight = bFontSize * 1.55;
-while (bFontSize >= 14) {
-ctx.font = 'italic ' + bFontSize + 'px "Noto Sans Devanagari", "Noto Sans Gurmukhi", sans-serif';
-bLines = [];
-let curLine = '';
-for (let n = 0; n < words.length; n++) {
-const testLine = curLine ? curLine + ' ' + words[n] : words[n];
-if (ctx.measureText(testLine).width > boxW - 56) {
-if (curLine) bLines.push(curLine);
-curLine = words[n];
-} else {
-curLine = testLine;
-}
-}
-if (curLine) bLines.push(curLine);
-bLineHeight = bFontSize * 1.55;
-const neededH = titlePadding + bLines.length * bLineHeight + bottomPadding;
-if (neededH <= maxAllowedBoxH || bFontSize <= 14) {
-break;
-}
-bFontSize -= 1;
-}
-const dynamicBoxH = Math.min(maxAllowedBoxH, titlePadding + bLines.length * bLineHeight + bottomPadding);
-const boxY = Math.min(footerLimit - dynamicBoxH, Math.max(currentY + 20, ratio === '9:16' ? height * 0.48 : height * 0.52));
-ctx.fillStyle = imageRendered
-? 'rgba(12, 10, 8, 0.82)'
-: isLightBg
-? 'rgba(255, 253, 247, 0.90)'
-: 'rgba(15, 6, 8, 0.65)';
-ctx.strokeStyle = themeItem.accent || '#D97706';
-ctx.lineWidth = 2;
-if (typeof (ctx as any).roundRect === 'function') {
-ctx.beginPath();
-(ctx as any).roundRect(boxX, boxY, boxW, dynamicBoxH, 16);
-ctx.fill();
-ctx.stroke();
-} else {
-ctx.fillRect(boxX, boxY, boxW, dynamicBoxH);
-ctx.strokeRect(boxX, boxY, boxW, dynamicBoxH);
-}
-const bhavarthLabel =
-language === 'pb' ? 'ਭਾਵਾਰਥ:' : language === 'en' ? 'Essence:' : 'भावार्थ:';
-ctx.fillStyle = themeItem.accent || '#D97706';
-ctx.font = 'bold 22px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
-ctx.fillText('।। ' + bhavarthLabel + ' ।।', width / 2, boxY + 36);
-ctx.font = 'italic ' + bFontSize + 'px "Noto Sans Devanagari", "Noto Sans Gurmukhi", sans-serif';
-ctx.fillStyle = imageRendered ? '#FEF08A' : themeItem.text;
-let bY = boxY + titlePadding + 14;
-bLines.forEach((bl) => {
-ctx.fillText(bl.trim(), width / 2, bY, boxW - 48);
-bY += bLineHeight;
-});
+  const boxW = width - 150;
+  const boxX = 75;
+  const footerLimit = height * 0.82;
+  const maxAllowedBoxH = Math.max(140, footerLimit - currentY - 24);
+  const titlePadding = 52;
+  const bottomPadding = 24;
+  const words = bhavarth.split(/\s+/).filter(Boolean);
+  let bFontSize = ratio === '9:16' ? 26 : 22;
+  let bLines: string[] = [];
+  let bLineHeight = bFontSize * 1.55;
+  while (bFontSize >= 14) {
+    ctx.font = 'italic ' + bFontSize + 'px "Noto Sans Devanagari", "Noto Sans Gurmukhi", sans-serif';
+    bLines = [];
+    let curLine = '';
+    for (let n = 0; n < words.length; n++) {
+      const testLine = curLine ? curLine + ' ' + words[n] : words[n];
+      if (ctx.measureText(testLine).width > boxW - 56) {
+        if (curLine) bLines.push(curLine);
+        curLine = words[n];
+      } else {
+        curLine = testLine;
+      }
+    }
+    if (curLine) bLines.push(curLine);
+    bLineHeight = bFontSize * 1.55;
+    const neededH = titlePadding + bLines.length * bLineHeight + bottomPadding;
+    if (neededH <= maxAllowedBoxH || bFontSize <= 14) {
+      break;
+    }
+    bFontSize -= 1;
+  }
+  const dynamicBoxH = Math.min(maxAllowedBoxH, titlePadding + bLines.length * bLineHeight + bottomPadding);
+  const boxY = Math.min(footerLimit - dynamicBoxH, Math.max(currentY + 20, ratio === '9:16' ? height * 0.48 : height * 0.52));
+  ctx.fillStyle = imageRendered
+    ? 'rgba(12, 10, 8, 0.82)'
+    : isLightBg
+    ? 'rgba(255, 253, 247, 0.90)'
+    : 'rgba(15, 6, 8, 0.65)';
+  ctx.strokeStyle = themeItem.accent || '#D97706';
+  ctx.lineWidth = 2;
+  if (typeof (ctx as any).roundRect === 'function') {
+    ctx.beginPath();
+    (ctx as any).roundRect(boxX, boxY, boxW, dynamicBoxH, 16);
+    ctx.fill();
+    ctx.stroke();
+  } else {
+    ctx.fillRect(boxX, boxY, boxW, dynamicBoxH);
+    ctx.strokeRect(boxX, boxY, boxW, dynamicBoxH);
+  }
+  const bhavarthLabel =
+    language === 'pb' ? 'ਭਾਵਾਰਥ:' : language === 'en' ? 'Essence:' : 'भावार्थ:';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = themeItem.accent || '#D97706';
+  ctx.font = 'bold 22px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
+  ctx.fillText('।। ' + bhavarthLabel + ' ।।', width / 2, boxY + 36, boxW - 48);
+  ctx.font = 'italic ' + bFontSize + 'px "Noto Sans Devanagari", "Noto Sans Gurmukhi", sans-serif';
+  ctx.fillStyle = imageRendered ? '#FEF08A' : themeItem.text;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  let bY = boxY + titlePadding + 14;
+  bLines.forEach((bl) => {
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(bl.trim(), width / 2, bY, boxW - 48);
+    bY += bLineHeight;
+  });
 }
 if (showBranding) {
-const footerL1 =
-language === 'pb'
-? 'ਸੌਜਨਯ: ਸਾਹੇਬ ਵਰਲਡ (Saheb World)'
-: language === 'en'
-? 'Courtesy: Saheb World'
-: 'सौजन्य: साहेब वर्ल्ड (Saheb World)';
-ctx.fillStyle = themeItem.accent || '#D97706';
-ctx.font = 'bold 22px "Noto Sans Devanagari", "Noto Sans Gurmukhi", sans-serif';
-ctx.fillText(footerL1, width / 2, height - (ratio === '9:16' ? 115 : 95));}
+  const footerL1 =
+    language === 'pb'
+      ? 'ਸੌਜਨਯ: ਸਾਹੇਬ ਵਰਲਡ (Saheb World)'
+      : language === 'en'
+      ? 'Courtesy: Saheb World'
+      : 'सौजन्य: साहेब वर्ल्ड (Saheb World)';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = themeItem.accent || '#D97706';
+  ctx.font = 'bold 22px "Noto Sans Devanagari", "Noto Sans Gurmukhi", sans-serif';
+  ctx.fillText(footerL1, width / 2, height - (ratio === '9:16' ? 115 : 95), width - 160);
+}
 drawSahebBandagiFooterOnCanvas(ctx, width / 2, height - (ratio === '9:16' ? 64 : 52), {
-language,
-color: imageRendered ? '#FFFFFF' : themeItem.text,
-fontSize: ratio === '9:16' ? 28 : 24,
-showLotusHands: true,
+  language,
+  color: imageRendered ? '#FFFFFF' : themeItem.text,
+  fontSize: ratio === '9:16' ? 28 : 24,
+  showLotusHands: true,
+  maxWidth: width - 120,
 });
 return new Promise((resolve, reject) => {
 canvas.toBlob(

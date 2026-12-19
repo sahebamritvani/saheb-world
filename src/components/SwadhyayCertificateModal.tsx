@@ -463,17 +463,17 @@ export const SwadhyayCertificateModal: React.FC<SwadhyayCertificateModalProps> =
               }`}
             >
               <div
-                className={`p-3.5 sm:p-5 rounded-xl border-2 border-[#D97706] text-center relative overflow-hidden bg-gradient-to-b from-[#FFFDF7] via-[#FBF5E8] to-[#FFFDF7] flex flex-col justify-between ${
-                  isLandscape ? 'min-h-[340px] gap-2.5' : 'min-h-[540px] gap-3'
+                className={`p-4 sm:p-5 rounded-xl border-2 border-[#D97706] text-center relative overflow-hidden bg-gradient-to-b from-[#FFFDF7] via-[#FBF5E8] to-[#FFFDF7] flex flex-col justify-between ${
+                  isLandscape ? 'min-h-[340px] gap-2.5' : 'min-h-[520px] gap-3'
                 }`}
               >
                 {/* Refined Traditional Golden Ornamental Corner Flourishes */}
-                <CertificateCornerFlourishes compact={isLandscape} />
+                <CertificateCornerFlourishes compact={true} />
 
                 {/* Top Center Invocation + Emblem & Header */}
-                <div className="text-center w-full space-y-1 pt-0.5 relative z-10 flex flex-col items-center">
-                  <div className="pb-0.5">
-                    <SatyanaamBanner language={certLang} size="sm" color="#8C2818" />
+                <div className="text-center w-full space-y-1 pt-2 sm:pt-1.5 px-6 sm:px-8 relative z-10 flex flex-col items-center">
+                  <div className="pb-0.5 max-w-full overflow-hidden">
+                    <SatyanaamBanner language={certLang} compact={true} color="#8C2818" />
                   </div>
                   <div className="flex justify-center mb-0.5">
                     {!swaroopImgError ? (
@@ -597,9 +597,35 @@ export const SwadhyayCertificateModal: React.FC<SwadhyayCertificateModalProps> =
                 </div>
 
                 {/* Balanced Royal Footer Row with Sacred Golden Emblem / Seal */}
-                <div className="pt-2.5 border-t border-[#6B1D1D]/25 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 sm:gap-2 px-1 relative z-10">
-                  <div className="text-left min-w-0">
-                    <span className="font-sans font-semibold text-amber-950/85 text-[9px] sm:text-[10.5px] leading-snug block">
+                {isLandscape ? (
+                  <div className="pt-2.5 pb-1 border-t border-[#6B1D1D]/25 flex flex-col items-center gap-2 sm:grid sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-center sm:gap-2 px-4 sm:px-6 relative z-10">
+                    <div className="text-center sm:text-left min-w-0">
+                      <span className="font-sans font-semibold text-amber-950/85 text-[9.5px] sm:text-[10.5px] leading-snug block">
+                        {certLang === 'pb'
+                          ? `ਤਿਥੀ : ${formattedDate}`
+                          : certLang === 'en'
+                          ? `Date: ${formattedDate}`
+                          : `दिनांक: ${formattedDate}`}
+                      </span>
+                    </div>
+
+                    <div className="flex justify-center shrink-0">
+                      <SacredGoldenSeal language={certLang} compact={true} />
+                    </div>
+
+                    <div className="min-w-0 flex justify-center sm:justify-end overflow-hidden">
+                      <SahebBandagiFooter language={certLang} compact={true} color="#6B1D1D" />
+                    </div>
+                  </div>
+                ) : (
+                  <div className="pt-2.5 pb-2 border-t border-[#6B1D1D]/25 flex flex-col items-center gap-2 px-5 relative z-10">
+                    <div className="flex items-center justify-center gap-3 w-full">
+                      <SacredGoldenSeal language={certLang} compact={true} />
+                    </div>
+                    <div className="w-full flex justify-center overflow-hidden">
+                      <SahebBandagiFooter language={certLang} compact={true} color="#6B1D1D" />
+                    </div>
+                    <span className="font-sans font-semibold text-amber-950/85 text-[10px] leading-snug text-center">
                       {certLang === 'pb'
                         ? `ਤਿਥੀ : ${formattedDate}`
                         : certLang === 'en'
@@ -607,15 +633,7 @@ export const SwadhyayCertificateModal: React.FC<SwadhyayCertificateModalProps> =
                         : `दिनांक: ${formattedDate}`}
                     </span>
                   </div>
-
-                  <div className="flex justify-center shrink-0">
-                    <SacredGoldenSeal language={certLang} />
-                  </div>
-
-                  <div className="text-right min-w-0 flex justify-end">
-                    <SahebBandagiFooter language={certLang} size="sm" color="#6B1D1D" />
-                  </div>
-                </div>
+                )}
               </div>
             </div>
 

@@ -30,6 +30,7 @@ import { speechReciter, satyanaamAudio } from '../services/audioDhun';
 import { formatCoupletString, ensureSatguruKabirSaheb, matchCoupletWordToGlossary } from '../utils/textSanitizer';
 import { PaginationControls } from './PaginationControls';
 import { scrollActiveReaderToTop } from '../hooks/useAutoScroll';
+import { MasterTopbarPortal } from './MasterFeatureCardLayout';
 
 interface AkhandPathProps {
   sakhis: Sakhi[];
@@ -770,118 +771,6 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
 
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <button 
-              type="button"
-              onClick={() => {
-                const msg = language === 'pb' 
-                  ? `ਸਮੁੱਚੀਆਂ ਪਾਵਨ ਸਾਖੀਆਂ ਆਟੋ-ਕਰੈਕਟ ਤਕਨਾਲੋਜੀ ਦੁਆਰਾ ਸ਼ੁੱਧ ਪਾਠ ਵਿੱਚ ਉਪਲਬਧ ਹਨ।`
-                  : language === 'en'
-                  ? `All sacred Sakhis are auto-corrected & verified in pure text format.`
-                  : `समस्त पावन साखियाँ ऑटो-करेक्ट तकनीक द्वारा शुद्ध पाठ रूप में परिमार्जित हैं।`;
-                setRefreshToast(msg);
-                setTimeout(() => setRefreshToast(null), 4000);
-              }}
-              style={{ backgroundColor: 'rgba(16, 185, 129, 0.15)', color: '#059669', borderColor: 'rgba(16, 185, 129, 0.3)' }}
-              className="px-2.5 py-0.5 rounded-full text-[10px] font-bold border flex items-center gap-1 shadow-2xs hover:bg-emerald-500/25 transition cursor-pointer"
-              title="सभी साखियाँ ऑटो-करेक्ट एवं शुद्ध देवनागरी/गुरूमुखी रूप में सत्यापित हैं"
-            >
-              <Sparkles className="w-3 h-3 text-emerald-600 animate-pulse" />
-              <span>{language === 'pb' ? 'ਸੁੱਧ ਪਾਠ' : language === 'en' ? 'Auto-Correct' : 'ऑटो-करेक्ट'}</span>
-            </button>
-          </div>
-
-          {/* Primary Action Buttons Bar */}
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Play/Pause Button */}
-            <button
-              id="toggle-akhand-path-btn"
-              type="button"
-              onClick={handleTogglePlay}
-              style={{
-                backgroundColor: isPlaying ? rc.accent : rc.maroon,
-                color: '#FFFFFF',
-              }}
-              className="px-4 sm:px-5 py-2 rounded-xl font-bold text-xs sm:text-sm shadow-md flex items-center gap-2 transition cursor-pointer active:scale-95"
-            >
-              {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-              <span>{isPlaying ? t.pauseRecitation : t.playRecitation}</span>
-            </button>
-
-            {/* DEDICATED STOP VOICE BUTTON */}
-            <button
-              id="stop-voice-akhand-path-btn"
-              type="button"
-              onClick={handleStopVoice}
-              title={language === 'hi' ? 'स्वर-पाठ / आवाज़ पूर्णतः रोकें' : language === 'pb' ? 'ਪਾਠ ਦੀ ਆਵਾਜ਼ ਰੋਕੋ' : 'Stop voice recitation completely'}
-              style={{
-                backgroundColor: isPlaying ? 'rgba(239, 68, 68, 0.12)' : rc.cardBg,
-                borderColor: isPlaying ? '#EF4444' : rc.border,
-                color: isPlaying ? '#DC2626' : rc.textSecondary,
-              }}
-              className={`px-3 sm:px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer active:scale-95 shadow-xs ${
-                isPlaying ? 'hover:bg-red-600 hover:text-white hover:border-red-600 animate-pulse' : 'hover:border-red-400 hover:text-red-500'
-              }`}
-            >
-              <VolumeX className="w-4 h-4 text-red-500" />
-              <span>{language === 'hi' ? 'स्वर-पाठ रोकें' : language === 'pb' ? 'ਆਵਾਜ਼ ਰੋਕੋ' : 'Stop Voice'}</span>
-            </button>
-
-            {/* OPTIMIZED REFRESH BUTTON (Resets cleanly to beginning with spin animation & toast) */}
-            <button
-              id="reset-akhand-path-btn"
-              type="button"
-              onClick={handleRefreshPath}
-              disabled={isRefreshing}
-              title={fl.refreshTip}
-              style={{
-                backgroundColor: rc.cardBg,
-                borderColor: rc.border,
-                color: rc.text,
-              }}
-              className="p-2 sm:px-3 sm:py-2 rounded-xl border text-xs hover:border-amber-500/60 transition cursor-pointer flex items-center gap-1.5 active:scale-95 disabled:opacity-50"
-            >
-              <RotateCcw className={`w-4 h-4 text-amber-600 dark:text-amber-400 transition-transform ${isRefreshing ? 'animate-spin' : ''}`} />
-              <span className="hidden md:inline font-semibold">{language === 'hi' ? 'ताज़ा करें' : language === 'pb' ? 'ਤਾਜ਼ਾ ਕਰੋ' : 'Refresh'}</span>
-            </button>
-
-            {/* Random Sakhi Jump */}
-            <button
-              id="shuffle-akhand-path-btn"
-              type="button"
-              onClick={handleRandomSakhiJump}
-              title={fl.shuffleTip}
-              style={{
-                backgroundColor: rc.cardBg,
-                borderColor: rc.border,
-                color: rc.textSecondary,
-              }}
-              className="p-2 rounded-xl border text-xs hover:border-amber-500/50 transition cursor-pointer"
-            >
-              <Shuffle className="w-4 h-4" />
-            </button>
-
-            {/* TEXT SHARING EXPORT BUTTON */}
-            <button
-              id="export-akhand-path-btn"
-              type="button"
-              onClick={() => setShowExportModal(true)}
-              title={fl.textExport}
-              style={{
-                backgroundColor: rc.accentLight,
-                borderColor: rc.accent,
-                color: rc.maroon,
-              }}
-              className="px-3 py-2 rounded-xl border text-xs sm:text-sm font-bold flex items-center gap-1.5 transition shadow-xs hover:opacity-90 cursor-pointer active:scale-95"
-            >
-              <FileText className="w-4 h-4 text-amber-700 dark:text-amber-300" />
-              <span className="inline">{fl.textExport}</span>
-            </button>
-
-          </div>
-        </div>
-
         {/* Transient Refresh / Action Notification Toast */}
         {refreshToast && (
           <div
@@ -892,287 +781,108 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
             <span>{refreshToast}</span>
           </div>
         )}
-
-        {/* SAKHI CATEGORIES FILTER BAR (Allows filtering Akhand Path by Sacred Angs / Themes) */}
-        <div className="pt-2 border-t space-y-2" style={{ borderColor: rc.borderOrnament }}>
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="flex items-center gap-1.5 font-bold" style={{ color: rc.textSecondary }}>
-              <Filter className="w-3.5 h-3.5 text-amber-600" />
-              <span>{fl.categoryFilter}:</span>
-            </div>
-
-            {/* Quick dropdown for all categories */}
-            <div className="flex items-center gap-1">
-              <select
-                value={selectedCategory}
-                onChange={(e) => handleSelectCategory(e.target.value)}
-                style={{
-                  backgroundColor: rc.cardBg,
-                  borderColor: rc.border,
-                  color: rc.text,
-                }}
-                className="px-2.5 py-1 rounded-lg border text-xs font-medium cursor-pointer focus:outline-none focus:ring-1 focus:ring-amber-500"
-              >
-                <option value="all">
-                  {fl.allCategories} ({sakhis.length})
-                </option>
-                {categories.map((cat) => (
-                  <option key={cat.id} value={cat.id}>
-                    {cat.title} ({cat.count})
-                  </option>
-                ))}
-              </select>
-
-              {selectedCategory !== 'all' && (
-                <button
-                  type="button"
-                  onClick={() => handleSelectCategory('all')}
-                  title={fl.clearFilter}
-                  style={{ color: rc.maroon }}
-                  className="px-2 py-1 rounded text-xs font-bold hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer flex items-center gap-0.5"
-                >
-                  <X className="w-3 h-3" />
-                  <span className="text-[11px]">{fl.clearFilter}</span>
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* Horizontal scrollable category pill chips */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs">
-            <button
-              type="button"
-              onClick={() => handleSelectCategory('all')}
-              style={{
-                backgroundColor: selectedCategory === 'all' ? rc.maroon : rc.cardBg,
-                color: selectedCategory === 'all' ? '#FFFFFF' : rc.textSecondary,
-                borderColor: selectedCategory === 'all' ? rc.maroon : rc.border,
-              }}
-              className="px-3 py-1 rounded-full border font-bold text-[11px] whitespace-nowrap transition cursor-pointer shadow-2xs"
-            >
-              {language === 'hi' ? 'सभी' : language === 'pb' ? 'ਸਾਰੇ' : 'All'} ({sakhis.length})
-            </button>
-
-            {categories.slice(0, 12).map((cat) => {
-              const isCatActive = selectedCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => handleSelectCategory(cat.id)}
-                  style={{
-                    backgroundColor: isCatActive ? rc.accent : rc.cardBg,
-                    color: isCatActive ? '#FFFFFF' : rc.text,
-                    borderColor: isCatActive ? rc.accent : rc.border,
-                  }}
-                  className={`px-3 py-1 rounded-full border text-[11px] whitespace-nowrap transition cursor-pointer flex items-center gap-1 ${
-                    isCatActive ? 'font-bold shadow-2xs' : 'font-medium hover:border-amber-400/50'
-                  }`}
-                >
-                  <span>{cat.title}</span>
-                  <span 
-                    style={{
-                      backgroundColor: isCatActive ? 'rgba(255,255,255,0.25)' : rc.accentLight,
-                      color: isCatActive ? '#FFFFFF' : rc.maroon,
-                    }}
-                    className="px-1.5 py-0.2 rounded-full text-[9px] font-black"
-                  >
-                    {cat.count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Playback Settings Controls (Speed & AutoScroll) */}
-        <div className="flex flex-wrap items-center justify-between gap-3 text-xs pt-3 border-t" style={{ borderColor: rc.borderOrnament }}>
-          <div className="flex flex-wrap items-center gap-2">
-            <span style={{ color: rc.textSecondary }} className="flex items-center gap-1 font-medium">
-              <Volume2 className="w-3.5 h-3.5 text-amber-600" />
-              <span>{t.readingSpeed}:</span>
-            </span>
-            {/* Playback Speed Slider */}
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg border" style={{ borderColor: rc.border, backgroundColor: rc.bg }}>
-              <span className="text-xs font-bold" style={{ color: rc.text }}>{speed.toFixed(1)}x</span>
-              <input
-                type="range"
-                min="0.2"
-                max="5.0"
-                step="0.1"
-                value={speed}
-                onChange={(e) => handleChangeSpeed(parseFloat(e.target.value))}
-                className="w-32 h-1.5 bg-gray-300 rounded-lg appearance-none cursor-pointer accent-amber-500"
-              />
-            </div>
-
-            {/* Quick Stop Voice / Play Indicator in speed bar */}
-            {isPlaying ? (
-              <button
-                type="button"
-                onClick={handleStopVoice}
-                style={{
-                  backgroundColor: 'rgba(239, 68, 68, 0.15)',
-                  borderColor: '#EF4444',
-                  color: '#DC2626',
-                }}
-                className="px-2.5 py-1 rounded-lg border font-bold text-xs flex items-center gap-1 transition cursor-pointer hover:bg-red-500 hover:text-white"
-                title={language === 'pb' ? 'ਆਵਾਜ਼ ਬੰਦ ਕਰੋ' : language === 'en' ? 'Stop voice' : 'आवाज़ बंद करें'}
-              >
-                <VolumeX className="w-3 h-3 text-red-600" />
-                <span>{language === 'hi' ? 'आवाज़ रोकें' : language === 'pb' ? 'ਆਵਾਜ਼ ਰੋਕੋ' : 'Stop Voice'}</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => handleTogglePlay()}
-                style={{
-                  backgroundColor: rc.accentLight,
-                  borderColor: rc.accent,
-                  color: rc.maroon,
-                }}
-                className="px-2.5 py-1 rounded-lg border font-bold text-xs flex items-center gap-1 transition cursor-pointer hover:opacity-90"
-                title={language === 'pb' ? 'ਪਾਠ ਸੁਣੋ' : language === 'en' ? 'Start voice recitation' : 'स्वर-पाठ शुरू करें'}
-              >
-                <Play className="w-3 h-3 text-amber-700" />
-                <span>{language === 'hi' ? 'पाठ सुनें' : language === 'pb' ? 'ਪਾਠ ਸੁਣੋ' : 'Listen'}</span>
-              </button>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-4">
-            {/* Standard Auto-Center on recitation */}
-            <label className="flex items-center gap-2 cursor-pointer select-none">
-              <input
-                type="checkbox"
-                checked={autoScroll}
-                onChange={(e) => setAutoScroll(e.target.checked)}
-                className="rounded accent-amber-600 cursor-pointer"
-              />
-              <span style={{ color: rc.textSecondary }}>{t.autoScrollLabel}</span>
-            </label>
-
-            {/* Continuous slow hands-free scrolling with custom speed settings */}
-            <div className="flex items-center gap-2 border-l pl-3 border-dashed" style={{ borderColor: rc.borderOrnament }}>
-              <label className="flex items-center gap-1.5 cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={continuousScroll}
-                  onChange={(e) => setContinuousScroll(e.target.checked)}
-                  className="rounded accent-amber-600 cursor-pointer"
-                />
-                <span className="font-bold text-amber-700 dark:text-amber-400">
-                  {language === 'pb' ? 'ਸਵੈ-ਚਾਲਿਤ ਸਕ੍ਰੌਲ:' : language === 'hi' ? 'स्व-चालित स्क्रॉल:' : 'Continuous Scroll:'}
-                </span>
-              </label>
-
-              <div className="flex items-center bg-black/5 dark:bg-white/5 rounded-lg p-0.5 border border-amber-400/10">
-                {(['1x', '1.5x', '2x'] as const).map((spVal) => (
-                  <button
-                    key={spVal}
-                    type="button"
-                    onClick={() => setContinuousSpeed(spVal)}
-                    style={{
-                      backgroundColor: continuousSpeed === spVal ? rc.accent : 'transparent',
-                      color: continuousSpeed === spVal ? '#FFFFFF' : rc.textSecondary,
-                    }}
-                    className={`px-2 py-0.5 rounded font-black text-[10px] cursor-pointer transition-all ${
-                      continuousSpeed === spVal ? 'scale-105 shadow-sm' : 'hover:bg-black/5'
-                    }`}
-                  >
-                    {spVal}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Sadhana Comfort Toolbar (Themes, Font Sizes, Guide, Ambient Dhun) */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style={{ borderColor: rc.borderOrnament }}>
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-1">
-              <span style={{ color: rc.textSecondary }} className="font-bold flex items-center gap-1 text-xs">
-                <Eye className="w-3.5 h-3.5" />
-                <span>{fl.theme}:</span>
-              </span>
-              <div className="flex items-center bg-black/5 dark:bg-white/5 rounded-lg p-0.5 border border-amber-400/10">
-                {[
-                  { id: 'default', label: fl.themeMool },
-                  { id: 'sepia', label: fl.themePothi },
-                  { id: 'oled', label: fl.themeOled },
-                  { id: 'contrast', label: fl.themeEye }
-                ].map(tObj => (
-                  <button
-                    key={tObj.id}
-                    type="button"
-                    onClick={() => setReadingTheme(tObj.id as any)}
-                    style={{
-                      backgroundColor: readingTheme === tObj.id ? rc.accent : 'transparent',
-                      color: readingTheme === tObj.id ? '#FFFFFF' : rc.textSecondary,
-                    }}
-                    className="px-2 py-0.5 rounded font-bold text-[10px] cursor-pointer"
-                  >
-                    {tObj.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1">
-              <span style={{ color: rc.textSecondary }} className="font-bold flex items-center gap-1 text-xs">
-                <Type className="w-3.5 h-3.5" />
-                <span>{fl.font}:</span>
-              </span>
-              <div className="flex items-center bg-black/5 dark:bg-white/5 rounded-lg p-0.5 border border-amber-400/10">
-                {['small', 'medium', 'large', 'xl'].map(size => (
-                  <button
-                    key={size}
-                    type="button"
-                    onClick={() => handleSetLocalFontSize(size as any)}
-                    style={{
-                      backgroundColor: localFontSize === size ? rc.accent : 'transparent',
-                      color: localFontSize === size ? '#FFFFFF' : rc.textSecondary,
-                    }}
-                    className="px-1.5 py-0.5 rounded font-black text-[10px] uppercase cursor-pointer"
-                  >
-                    {size === 'small' ? 'A-' : size === 'medium' ? 'A' : size === 'large' ? 'A+' : 'A++'}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setFocusRuler(!focusRuler)}
-              style={{
-                backgroundColor: focusRuler ? rc.accent : 'transparent',
-                color: focusRuler ? '#FFFFFF' : rc.textSecondary,
-                borderColor: rc.border,
-              }}
-              className="px-2 py-1 rounded-lg border font-bold text-[10px] flex items-center gap-1 cursor-pointer transition hover:bg-black/5"
-            >
-              <span>{fl.marker}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleToggleAmbient}
-              style={{
-                backgroundColor: isAmbientPlaying ? rc.accent : 'transparent',
-                color: isAmbientPlaying ? '#FFFFFF' : rc.textSecondary,
-                borderColor: rc.border,
-              }}
-              className="px-2 py-1 rounded-lg border font-bold text-[10px] flex items-center gap-1 cursor-pointer transition hover:bg-black/5"
-            >
-              <Volume2 className="w-3 h-3" />
-              <span>{fl.bgDhun}</span>
-            </button>
-          </div>
-        </div>
       </div>
+
+      {/* Fixed Moveable Top Bar Controls for Akhand Path (Slot #15) */}
+      <MasterTopbarPortal>
+        <button
+          id="toggle-akhand-path-btn"
+          type="button"
+          onClick={handleTogglePlay}
+          className={`px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1 ${
+            isPlaying
+              ? 'bg-[#8B2500] text-white border-amber-400/60 shadow-xs'
+              : 'bg-amber-600 text-white border-amber-700 hover:bg-amber-700'
+          }`}
+        >
+          {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+          <span>{isPlaying ? t.pauseRecitation : t.playRecitation}</span>
+        </button>
+
+        {isPlaying && (
+          <button
+            id="stop-voice-akhand-path-btn"
+            type="button"
+            onClick={handleStopVoice}
+            className="px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border border-red-400/60 bg-red-600/90 text-white transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1"
+          >
+            <VolumeX className="w-3.5 h-3.5" />
+            <span>{language === 'hi' ? 'रोकें' : language === 'pb' ? 'ਰੋਕੋ' : 'Stop'}</span>
+          </button>
+        )}
+
+        <select
+          aria-label={fl.categoryFilter}
+          value={selectedCategory}
+          onChange={(e) => handleSelectCategory(e.target.value)}
+          className="px-2 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border border-amber-500/35 bg-white/95 dark:bg-stone-900 text-amber-950 dark:text-amber-100 max-w-[140px] sm:max-w-[180px] truncate shrink-0 cursor-pointer"
+        >
+          <option value="all">{fl.allCategories} ({sakhis.length})</option>
+          {categories.map((cat) => (
+            <option key={cat.id} value={cat.id}>
+              {cat.title} ({cat.count})
+            </option>
+          ))}
+        </select>
+
+        <button
+          id="reset-akhand-path-btn"
+          type="button"
+          onClick={handleRefreshPath}
+          disabled={isRefreshing}
+          className="px-2 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border border-amber-500/30 bg-white/80 dark:bg-stone-900/70 text-amber-950 dark:text-amber-100 hover:bg-amber-500/15 transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1"
+          title={fl.refreshTip}
+        >
+          <RotateCcw className={`w-3.5 h-3.5 text-amber-600 ${isRefreshing ? 'animate-spin' : ''}`} />
+          <span>{language === 'hi' ? 'ताज़ा' : language === 'pb' ? 'ਤਾਜ਼ਾ' : 'Reset'}</span>
+        </button>
+
+        <button
+          id="shuffle-akhand-path-btn"
+          type="button"
+          onClick={handleRandomSakhiJump}
+          className="px-2 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border border-amber-500/30 bg-white/80 dark:bg-stone-900/70 text-amber-950 dark:text-amber-100 hover:bg-amber-500/15 transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1"
+          title={fl.shuffleTip}
+        >
+          <Shuffle className="w-3.5 h-3.5 text-amber-600" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setContinuousScroll(!continuousScroll)}
+          className={`px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1 ${
+            continuousScroll
+              ? 'bg-[#8B2500] text-white border-amber-400/60 shadow-xs'
+              : 'bg-white/80 dark:bg-stone-900/70 text-amber-950 dark:text-amber-100 border-amber-500/30'
+          }`}
+        >
+          <Play className="w-3 h-3" />
+          <span>{language === 'pb' ? 'ਸਕ੍ਰੌਲ' : language === 'en' ? 'Glide' : 'स्क्रॉल'}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={handleToggleAmbient}
+          className={`px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1 ${
+            isAmbientPlaying
+              ? 'bg-[#8B2500] text-white border-amber-400/60 shadow-xs'
+              : 'bg-white/80 dark:bg-stone-900/70 text-amber-950 dark:text-amber-100 border-amber-500/30'
+          }`}
+        >
+          <Volume2 className="w-3.5 h-3.5" />
+          <span>{fl.bgDhun}</span>
+        </button>
+
+        <button
+          id="export-akhand-path-btn"
+          type="button"
+          onClick={() => setShowExportModal(true)}
+          className="px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border border-amber-500/35 bg-amber-500/15 text-amber-900 dark:text-amber-200 hover:bg-amber-500/25 transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1"
+        >
+          <FileText className="w-3.5 h-3.5 text-amber-600" />
+          <span>{fl.textExport}</span>
+        </button>
+      </MasterTopbarPortal>
 
       {/* Interactive Glossary Popup inside Continuous Stream */}
       {activeGlossaryItem && (

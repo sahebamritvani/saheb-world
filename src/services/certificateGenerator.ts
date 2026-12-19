@@ -1008,15 +1008,16 @@ export async function generateCertificateCanvas(
     ctx.textBaseline = 'top';
 
     // Top Center Sacred Invocation BEFORE emblem
-    drawSatyanaamBannerOnCanvas(ctx, width / 2, 70, {
+    drawSatyanaamBannerOnCanvas(ctx, width / 2, 78, {
       language,
       color: '#B45309',
       fontSize: 27,
       showFiligree: true,
+      maxWidth: width - 260,
     });
 
-    const medallionRadius = 42;
-    drawSwaroopMedallion(ctx, width / 2, 146, medallionRadius, swaroopImg, serifFont, language);
+    const medallionRadius = 40;
+    drawSwaroopMedallion(ctx, width / 2, 148, medallionRadius, swaroopImg, serifFont, language);
 
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
@@ -1083,22 +1084,28 @@ export async function generateCertificateCanvas(
     drawRoundedRect(ctx, card1X, cardsY, cardW, cardsH, 20);
     ctx.stroke();
 
-    const dohaSize16 = 29;
-    const dohaLineH16 = 44;
+    let dohaSize16 = 29;
+    let dohaLineH16 = 44;
     ctx.font = `bold ${dohaSize16}px ${serifFont}`;
-    const wrappedDoha16 = wrapTextLines(ctx, primaryDoha, cardW - 64);
+    let wrappedDoha16 = wrapTextLines(ctx, primaryDoha, cardW - 64);
+    while (34 + 14 + wrappedDoha16.length * dohaLineH16 > cardsH - 32 && dohaSize16 > 20) {
+      dohaSize16 -= 2;
+      dohaLineH16 -= 3;
+      ctx.font = `bold ${dohaSize16}px ${serifFont}`;
+      wrappedDoha16 = wrapTextLines(ctx, primaryDoha, cardW - 64);
+    }
     const card1InnerH = 34 + 14 + wrappedDoha16.length * dohaLineH16;
-    let c1Y = cardsY + Math.max(24, (cardsH - card1InnerH) / 2);
+    let c1Y = cardsY + Math.max(20, (cardsH - card1InnerH) / 2);
 
     ctx.fillStyle = '#92400E';
     ctx.font = `bold 20px ${sansFont}`;
-    ctx.fillText(CERTIFICATE_TEXTS.blessingHeading[language], card1X + cardW / 2, c1Y);
+    ctx.fillText(CERTIFICATE_TEXTS.blessingHeading[language], card1X + cardW / 2, c1Y, cardW - 48);
     c1Y += 44;
 
     ctx.fillStyle = '#6B1D1D';
     ctx.font = `bold ${dohaSize16}px ${serifFont}`;
     for (const line of wrappedDoha16) {
-      ctx.fillText(line, card1X + cardW / 2, c1Y);
+      ctx.fillText(line, card1X + cardW / 2, c1Y, cardW - 48);
       c1Y += dohaLineH16;
     }
 
@@ -1112,37 +1119,55 @@ export async function generateCertificateCanvas(
     drawRoundedRect(ctx, card2X, cardsY, cardW, cardsH, 20);
     ctx.stroke();
 
-    const sakhiSize16 = 24;
-    const sakhiLineH16 = 34;
-    const blessingSize16 = 20;
-    const blessingLineH16 = 28;
+    let sakhiSize16 = 24;
+    let sakhiLineH16 = 34;
+    let blessingSize16 = 20;
+    let blessingLineH16 = 28;
 
     ctx.font = `600 ${sakhiSize16}px ${serifFont}`;
-    const wrappedSakhi16 = activeSakhiDoha
+    let wrappedSakhi16 = activeSakhiDoha
       ? wrapTextLines(ctx, activeSakhiDoha, cardW - 64).slice(0, 4)
       : [];
 
     ctx.font = `italic 600 ${blessingSize16}px ${serifFont}`;
-    const wrappedBlessing16 = cleanBlessing
+    let wrappedBlessing16 = cleanBlessing
       ? wrapTextLines(ctx, `“${cleanBlessing}”`, cardW - 64).slice(0, 3)
       : [];
 
-    let card2InnerH = 34 + 12;
-    if (wrappedSakhi16.length > 0) card2InnerH += wrappedSakhi16.length * sakhiLineH16 + 14;
-    if (wrappedBlessing16.length > 0) card2InnerH += wrappedBlessing16.length * blessingLineH16;
+    const calcCard2InnerH = () => {
+      let h = 34 + 12;
+      if (wrappedSakhi16.length > 0) h += wrappedSakhi16.length * sakhiLineH16 + 14;
+      if (wrappedBlessing16.length > 0) h += wrappedBlessing16.length * blessingLineH16;
+      return h;
+    };
+    while (calcCard2InnerH() > cardsH - 32 && sakhiSize16 > 18) {
+      sakhiSize16 -= 2;
+      sakhiLineH16 = Math.max(24, sakhiLineH16 - 3);
+      blessingSize16 = Math.max(16, blessingSize16 - 1);
+      blessingLineH16 = Math.max(22, blessingLineH16 - 2);
+      ctx.font = `600 ${sakhiSize16}px ${serifFont}`;
+      wrappedSakhi16 = activeSakhiDoha
+        ? wrapTextLines(ctx, activeSakhiDoha, cardW - 64).slice(0, 4)
+        : [];
+      ctx.font = `italic 600 ${blessingSize16}px ${serifFont}`;
+      wrappedBlessing16 = cleanBlessing
+        ? wrapTextLines(ctx, `“${cleanBlessing}”`, cardW - 64).slice(0, 3)
+        : [];
+    }
 
-    let c2Y = cardsY + Math.max(20, (cardsH - card2InnerH) / 2);
+    const card2InnerH = calcCard2InnerH();
+    let c2Y = cardsY + Math.max(18, (cardsH - card2InnerH) / 2);
 
     ctx.fillStyle = '#92400E';
     ctx.font = `bold 20px ${sansFont}`;
-    ctx.fillText(CERTIFICATE_TEXTS.sakhiSutraHeading[language], card2X + cardW / 2, c2Y);
+    ctx.fillText(CERTIFICATE_TEXTS.sakhiSutraHeading[language], card2X + cardW / 2, c2Y, cardW - 48);
     c2Y += 38;
 
     if (wrappedSakhi16.length > 0) {
       ctx.fillStyle = '#6B1D1D';
       ctx.font = `bold ${sakhiSize16}px ${serifFont}`;
       for (const sLine of wrappedSakhi16) {
-        ctx.fillText(sLine, card2X + cardW / 2, c2Y);
+        ctx.fillText(sLine, card2X + cardW / 2, c2Y, cardW - 48);
         c2Y += sakhiLineH16;
       }
       c2Y += 10;
@@ -1152,7 +1177,7 @@ export async function generateCertificateCanvas(
       ctx.fillStyle = '#5C2410';
       ctx.font = `italic 600 ${blessingSize16}px ${serifFont}`;
       for (const bLine of wrappedBlessing16) {
-        ctx.fillText(bLine, card2X + cardW / 2, c2Y);
+        ctx.fillText(bLine, card2X + cardW / 2, c2Y, cardW - 48);
         c2Y += blessingLineH16;
       }
     }
@@ -1182,6 +1207,7 @@ export async function generateCertificateCanvas(
       color: '#6B1D1D',
       fontSize: 22,
       showLotusHands: true,
+      maxWidth: maxSideW16,
     });
   } else {
     // =========================================================================
@@ -1191,14 +1217,15 @@ export async function generateCertificateCanvas(
     ctx.textBaseline = 'top';
 
     // Top Center Sacred Invocation BEFORE emblem
-    drawSatyanaamBannerOnCanvas(ctx, width / 2, 84, {
+    drawSatyanaamBannerOnCanvas(ctx, width / 2, 92, {
       language,
       color: '#B45309',
       fontSize: 32,
       showFiligree: true,
+      maxWidth: width - 260,
     });
 
-    const medallionRadius = 68;
+    const medallionRadius = 66;
     drawSwaroopMedallion(ctx, width / 2, 198, medallionRadius, swaroopImg, serifFont, language);
 
     ctx.textAlign = 'center';
@@ -1428,12 +1455,13 @@ export async function generateCertificateCanvas(
       ctx.fillText(dateParts.slice(1).join(' '), 92, footerRowY + 13, maxSideColW);
     }
 
-    // Right Closing Salutation with Royal Lotus Hands
+    // Right Closing Salutation with Royal Lotus Hands (clamped to side column width)
     drawSahebBandagiFooterOnCanvas(ctx, width - 92 - maxSideColW / 2, footerRowY, {
       language,
       color: '#6B1D1D',
       fontSize: 19,
       showLotusHands: true,
+      maxWidth: maxSideColW,
     });
   }
 

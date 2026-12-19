@@ -97,6 +97,7 @@ export const CertificateCornerFlourishes: React.FC<{ compact?: boolean }> = ({ c
 
 export const SacredGoldenSeal: React.FC<{ language: Language; compact?: boolean }> = ({
   language,
+  compact = false,
 }) => {
   const seal = SEAL_TEXT_BY_LANG[language] || SEAL_TEXT_BY_LANG.hi;
   const sealUrl = CERTIFICATE_SEAL_URLS[language] || CERTIFICATE_SEAL_URLS.hi;
@@ -106,10 +107,14 @@ export const SacredGoldenSeal: React.FC<{ language: Language; compact?: boolean 
     setImgError(false);
   }, [language, sealUrl]);
 
+  const sizeClass = compact
+    ? 'w-16 h-16 sm:w-[74px] sm:h-[74px]'
+    : 'w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28';
+
   if (!imgError && sealUrl) {
     return (
       <div
-        className="w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden shadow-md ring-2 ring-amber-400/60 shrink-0 select-none bg-[#FFFDF7]"
+        className={`${sizeClass} rounded-full overflow-hidden shadow-md ring-2 ring-amber-400/60 shrink-0 select-none bg-[#FFFDF7]`}
         aria-label={seal.combined}
       >
         <img
@@ -126,7 +131,7 @@ export const SacredGoldenSeal: React.FC<{ language: Language; compact?: boolean 
 
   return (
     <div
-      className="relative inline-flex items-center justify-center shrink-0 select-none w-24 h-24 md:w-28 md:h-28"
+      className={`relative inline-flex items-center justify-center shrink-0 select-none ${sizeClass}`}
       aria-label={seal.combined}
     >
       <svg
@@ -183,12 +188,20 @@ export const SacredGoldenSeal: React.FC<{ language: Language; compact?: boolean 
         </text>
       </svg>
 
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-2 pt-2.5 leading-none">
-        <span className="font-serif font-black text-[#6B1D1D] text-[8.5px] sm:text-[10px] tracking-tight">
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-1.5 pt-2 leading-none">
+        <span
+          className={`font-serif font-black text-[#6B1D1D] tracking-tight ${
+            compact ? 'text-[6.5px] sm:text-[7.5px]' : 'text-[8px] sm:text-[10px]'
+          }`}
+        >
           {seal.top}
         </span>
-        <span className="text-[6.5px] text-[#B45309] leading-none my-0.5">•</span>
-        <span className="font-serif font-extrabold text-[#78350F] text-[7px] sm:text-[8.5px] tracking-tight">
+        <span className="text-[6px] text-[#B45309] leading-none my-0.5">•</span>
+        <span
+          className={`font-serif font-extrabold text-[#78350F] tracking-tight ${
+            compact ? 'text-[5.5px] sm:text-[6.5px]' : 'text-[7px] sm:text-[8.5px]'
+          }`}
+        >
           {seal.bottom}
         </span>
       </div>
