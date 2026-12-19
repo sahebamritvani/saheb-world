@@ -1,4 +1,6 @@
-import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+
+  matchNitnemChapterStub,
+  purgeAllInjectedSlotimport React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Database,
@@ -64,9 +66,7 @@ import {
   getSlotRawJson,
   hydrateAdminSlotsFromIndexedDB,
   inferNitnemScopeForEntry,
-  injectSlotJson,
-  matchNitnemChapterStub,
-  purgeAllInjectedSlots,
+  injectSlotJson,s,
   recoverNitnemSlotData,
   sortItemsAscending,
   validateAdminSlotJson,
