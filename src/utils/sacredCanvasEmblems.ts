@@ -42,7 +42,6 @@ function drawPillBadgeOnCanvas(
   const top = y - boxH / 2;
   const r = boxH / 2;
 
-  // यूनिवर्सल राउंडेड पिल शेप (100% TypeScript और Android APK कंपैटिबल)
   ctx.beginPath();
   ctx.moveTo(x + r, top);
   ctx.lineTo(x + boxW - r, top);
@@ -61,7 +60,6 @@ function drawPillBadgeOnCanvas(
   ctx.strokeStyle = '#d4af37';
   ctx.stroke();
 
-  // बैज का टेक्स्ट
   ctx.fillStyle = '#8b6508';
   ctx.fillText(badgeText, centerX, y);
   ctx.restore();
@@ -90,7 +88,7 @@ export function drawSatyanaamBannerOnCanvas(
   drawPillBadgeOnCanvas(ctx, centerX, y, `🌹 ${cleanText} 🌹`, fontSize);
 }
 
-export function drawSahebBandagiTextOnCanvas(
+export function drawSahebBandagiFooterOnCanvas(
   ctx: CanvasRenderingContext2D,
   centerX: number,
   y: number,
@@ -113,3 +111,4 @@ export function drawSahebBandagiTextOnCanvas(
   drawPillBadgeOnCanvas(ctx, centerX, y, `🙏 ${cleanText} 🪷`, fontSize);
 }
 
+export const drawSahebBandagiTextOnCanvas = drawSahebBandagiFooterOnCanvas;
