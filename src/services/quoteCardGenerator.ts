@@ -142,6 +142,9 @@ const ctx = canvas.getContext('2d');
 if (!ctx) {
 throw new Error('Canvas 2D context not available');
 }
+ctx.direction = 'ltr';
+ctx.textAlign = 'center';
+ctx.textBaseline = 'middle';
 const themeItem = CARD_THEMES[design] || CARD_THEMES.royal_bhojpatra || Object.values(CARD_THEMES) [0];
 let imageRendered = false;
 if (themeItem.imageSrc) {
@@ -194,6 +197,7 @@ language,
 color: themeItem.accent || '#D97706',
 fontSize: ratio === '9:16' ? 38 : 34,
 showFiligree: true,
+maxWidth: width - 120,
 });
 ctx.textAlign = 'center';
 ctx.textBaseline = 'middle';
@@ -206,11 +210,12 @@ language === 'pb'
 ? 'Satguru Kabir Saheb Sacred Sakhi'
 : 'सतगुरु कबीर साहेब पावन साखी',
 width / 2,
-headerY + 46
+headerY + 46,
+width - 160
 );
 ctx.fillStyle = themeItem.accent || '#D97706';
 ctx.font = '20px serif';
-ctx.fillText('✦ ─── ❖ ─── ✦', width / 2, headerY + 80);
+ctx.fillText('✦ ─── ❖ ─── ✦', width / 2, headerY + 80, width - 160);
 const cleanVerseSource = (customText || sakhi.text[language] || sakhi.text.hi)
 .replace(/॥\s*(?:ਸਲੋਕ|सलोक|Salok)\s*(?:ਭਗਤ|भगत|Bhagat)\s*(?:ਕਬੀਰ|कबीर|Kabir)\s*(?:ਜੀਉ|जीउ|Jio)\s*(?:ਕੇ|के|Ke)\s*(?:ਸਮਾਪਤ|समाप्त|Samaapat)\s*॥/gi, '')
 .replace(/ਸਮਾਪਤ|समाप्त/gi, '')

@@ -34,7 +34,7 @@ import { Language, ReaderCustomTheme, ReaderFontSize } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
 import { speechReciter } from '../services/audioDhun';
 import { devanagariToGurmukhi, devanagariToRoman } from '../utils/textSanitizer';
-import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
+import { SatyanaamBanner } from './SacredIcons';
 import {
   stripLeadingInvocationBanner,
   stripSingleTrailingBandagiBanner,
@@ -454,13 +454,6 @@ export const PothiAngPage = forwardRef<HTMLDivElement, {
             </div>
           )}
         </div>
-
-        {/* Sacred Closing Salutation on Last Ang */}
-        {pageData.angNumber === totalPages && (
-          <div className="mt-2 pt-2 text-center border-t border-amber-500/20">
-            <SahebBandagiFooter language={language} size="xs" color="#92400E" />
-          </div>
-        )}
       </div>
     </div>
   );
@@ -754,9 +747,6 @@ export const PothiFlipBook: React.FC<PothiFlipBookProps> = ({
                 : 'इस ३D पोथी पन्ने पर पावन पाठ संकलित किए जाने हेतु यह स्थान पूर्णतः रिक्त एवं तैयार है।'}
             </p>
           </div>
-          <p className="text-xs font-serif font-semibold opacity-75">
-            {language === 'pb' ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।' : language === 'en' ? '|| Saheb Bandagi Saheb ||' : '।। साहेब बंदगी साहेब ।।'}
-          </p>
           {onClose && (
             <div className="pt-1">
               <button

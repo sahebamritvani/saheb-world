@@ -997,8 +997,10 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
         fontSize: 34,
         shadow: true,
         iconScale: 0.95,
+        maxWidth: width - 120,
       });
 
+      ctx.direction = 'ltr';
       ctx.font = 'bold 26px "Noto Serif Devanagari", "Gurmukhi MN", Georgia, serif';
       ctx.fillStyle = accentColor;
       ctx.textAlign = 'center';
@@ -1010,7 +1012,8 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
           ? 'Bandichhod Satguru Kabir Saheb'
           : 'बंदीछोड़ सतगुरु कबीर साहेब',
         width / 2,
-        height * 0.125
+        height * 0.125,
+        width - 160
       );
 
       // Ornamental Divider: ✦ ─── ❖ ─── ✦
@@ -1018,7 +1021,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
       ctx.font = '20px serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('✦ ─── ❖ ─── ✦', width / 2, height * 0.16);
+      ctx.fillText('✦ ─── ❖ ─── ✦', width / 2, height * 0.16, width - 160);
 
       // 5. TEXT CONTENT SELECTION & PREPARATION
       let verseText = '';
@@ -1268,6 +1271,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
         shadow: true,
         iconScale: 0.82,
         align: 'center',
+        maxWidth: width - 120,
       });
     }
 

@@ -104,7 +104,7 @@ import { SacredMaryadaModal } from './SacredMaryadaModal';
 import { ShabadShareModal } from './ShabadShareModal';
 import { AcharyaParamparaModal } from './AcharyaParamparaModal';
 import { ChoukaAartiVidhiModal } from './ChoukaAartiVidhiModal';
-import { SatyanaamBanner, SahebBandagiFooter, BandagiHandsRoseIcon } from './SacredIcons';
+import { SatyanaamBanner, BandagiHandsRoseIcon } from './SacredIcons';
 import {
   stripLeadingInvocationBanner,
   stripSingleTrailingBandagiBanner,
@@ -2910,18 +2910,6 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
           className="fixed top-0 inset-x-0 z-[200] px-3 sm:px-5 py-2 border-b backdrop-blur-md shadow-sm flex items-center justify-between gap-2 print:hidden"
         >
           <div className="flex items-center gap-2 min-w-0 shrink-0">
-            <img
-              src="/images/saheb_world_logo_main.jpg"
-              onError={(e) => {
-                const imgEl = e.currentTarget;
-                if (!imgEl.dataset.localFallback) {
-                  imgEl.dataset.localFallback = '1';
-                  imgEl.src = '/saheb_world_logo_main.jpg';
-                }
-              }}
-              alt="Saheb World"
-              className="w-8 h-8 rounded-full overflow-hidden object-cover scale-[1.03] border border-amber-500/60 bg-[#FFFDF8] shrink-0 shadow-2xs"
-            />
             <span
               style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
               className="text-xs sm:text-sm font-serif font-black tracking-wide whitespace-nowrap"
@@ -4875,10 +4863,6 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                               </div>
                             )}
 
-                            {/* Single Bottom Sacred Closing Salutation */}
-                            <div className="text-center pt-4 mt-2 border-t border-amber-500/20 flex justify-center">
-                              <SahebBandagiFooter language={language} size="sm" />
-                            </div>
                           </div>
                         </article>
                       );

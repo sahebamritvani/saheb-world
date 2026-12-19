@@ -247,46 +247,8 @@ export default defineConfig(({ command }) => {
     },
     build: {
       target: 'esnext',
-      chunkSizeWarningLimit: 3000,
-      rollupOptions: {
-        output: {
-          manualChunks(id: string) {
-            if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/')) {
-              return 'vendor-react';
-            }
-            if (id.includes('node_modules/motion/')) {
-              return 'vendor-motion';
-            }
-            if (id.includes('node_modules/lucide-react/')) {
-              return 'vendor-icons';
-            }
-            if (id.includes('node_modules/firebase/') || id.includes('node_modules/@firebase/')) {
-              return 'vendor-firebase';
-            }
-            if (id.includes('node_modules/echarts/') || id.includes('node_modules/recharts/') || id.includes('node_modules/d3-')) {
-              return 'vendor-charts';
-            }
-            if (id.includes('node_modules/jspdf/') || id.includes('node_modules/html2canvas/')) {
-              return 'vendor-pdf';
-            }
-            const batchMatch = id.match(/\/src\/data\/sakhisBatch(\d+)/);
-            if (batchMatch) {
-              const num = parseInt(batchMatch[1], 10);
-              return num <= 20 ? 'sakhis-batches-1' : 'sakhis-batches-2';
-            }
-            if (
-              id.includes('/src/data/sakhis') &&
-              (id.includes('KoAng') ||
-                id.includes('GyanGudri') ||
-                id.includes('PrabhatSandhya') ||
-                id.includes('Arjinama') ||
-                id.includes('Aarti'))
-            ) {
-              return 'sakhis-angs';
-            }
-          },
-        },
-      },
+      modulePreload: false,
+      chunkSizeWarningLimit: 12000,
     },
     optimizeDeps: {
       include: [

@@ -87,6 +87,7 @@ import { satyanaamAudio, DHUN_STATE_EVENT } from '../services/audioDhun';
 import { satyanaamDhwaniEngine, DHWANI_STATE_EVENT } from '../services/satyanaamDhwaniEngine';
 import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
 import { resolveActiveScrollContainer } from '../hooks/useAutoScroll';
+import { useDraggablePosition } from '../hooks/useDraggablePosition';
 
 import { sacredHaptics } from '../services/haptics';
 import { 
@@ -185,6 +186,22 @@ export const Layout: React.FC<LayoutProps> = ({
   const continuousLastTsRef = useRef<number | null>(null);
   const longPressTimerRef = useRef<number | null>(null);
   const isLongPressingRef = useRef<boolean>(false);
+
+  // Draggable floating positions (Scroll Pill + Saheb Assistant)
+  const scrollPillDrag = useDraggablePosition({
+    storageKey: 'sahebworld_scroll_pill_pos',
+    dragThreshold: 6,
+    margin: 6,
+    topOffset: 42,
+    bottomOffset: 40,
+  });
+  const assistantDrag = useDraggablePosition({
+    storageKey: 'sahebworld_assistant_btn_pos',
+    dragThreshold: 6,
+    margin: 6,
+    topOffset: 42,
+    bottomOffset: 40,
+  });
 
   const stopContinuousScroll = () => {
     if (continuousRafRef.current !== null) {
@@ -2093,22 +2110,6 @@ export const Layout: React.FC<LayoutProps> = ({
           }}
           className="fixed top-0 inset-x-0 z-50 h-[36px] border-b flex items-center justify-center px-3 select-none print:hidden shadow-xs"
         >
-          <div className="absolute left-2.5 sm:left-4 flex items-center gap-1.5">
-            <div className="w-6 h-6 rounded-full overflow-hidden border border-amber-500/60 bg-[#FFFDF8] shrink-0 shadow-2xs">
-              <img
-                src="/images/saheb_world_logo_main.jpg"
-                onError={(e) => {
-                  const imgEl = e.currentTarget;
-                  if (!imgEl.dataset.localFallback) {
-                    imgEl.dataset.localFallback = '1';
-                    imgEl.src = '/saheb_world_logo_main.jpg';
-                  }
-                }}
-                alt="Saheb World"
-                className="w-full h-full object-cover scale-[1.03]"
-              />
-            </div>
-          </div>
           <div className="flex items-center justify-center min-w-0">
             <SatyanaamBanner
               language={language}
@@ -2145,23 +2146,6 @@ export const Layout: React.FC<LayoutProps> = ({
           }}
           className="fixed top-0 inset-x-0 z-[70] h-[52px] border-b px-2.5 sm:px-4 flex items-center justify-between gap-2 shadow-md select-none w-full overflow-hidden print:hidden"
         >
-          <div className="flex items-center gap-2 shrink-0">
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border border-amber-500/70 bg-[#FFFDF8] shrink-0 shadow-2xs">
-              <img
-                src="/images/saheb_world_logo_main.jpg"
-                onError={(e) => {
-                  const imgEl = e.currentTarget;
-                  if (!imgEl.dataset.localFallback) {
-                    imgEl.dataset.localFallback = '1';
-                    imgEl.src = '/saheb_world_logo_main.jpg';
-                  }
-                }}
-                alt="Saheb World"
-                className="w-full h-full object-cover scale-[1.03]"
-              />
-            </div>
-          </div>
-
           <div className="flex items-center justify-center min-w-0 flex-1 px-1 overflow-hidden">
             <SatyanaamBanner
               language={language}
@@ -2227,13 +2211,13 @@ export const Layout: React.FC<LayoutProps> = ({
 
       {/* Sacred Top Header - Shown on Daily Dashboard; Card Screens use unified MasterFeatureCardLayout */}
       {!isFullscreen && currentView === 'daily' && (
-        <SacredHeaderContainer theme={theme} $translucent={!!globalWallpaper}>
+        <SacredHeaderContainer id="sacred-home-header-stack" theme={theme} $translucent={!!globalWallpaper}>
         {/* ================= BAR 1: TOP UTILITY & BRAND BAR ================= */}
         <div
           id="sacred-bar-1-top"
           style={{
             backgroundColor: globalWallpaper
-              ? (isDarkMode ? 'rgba(24, 19, 14, 0.72)' : 'rgba(245, 228, 196, 0.78)')
+              ? (isDarkMode ? 'rgba(24, 19, 14, 0.94)' : 'rgba(245, 228, 196, 0.96)')
               : theme.stepActiveBg,
             borderColor: theme.cardBorder,
           }}
@@ -2428,7 +2412,7 @@ export const Layout: React.FC<LayoutProps> = ({
           style={{ 
             borderColor: theme.accentGold, 
             backgroundColor: globalWallpaper
-              ? (isDarkMode ? 'rgba(24, 19, 14, 0.70)' : 'rgba(245, 228, 196, 0.76)')
+              ? (isDarkMode ? 'rgba(24, 19, 14, 0.93)' : 'rgba(245, 228, 196, 0.95)')
               : theme.stepActiveBg 
           }}
         >
@@ -3377,25 +3361,84 @@ export const Layout: React.FC<LayoutProps> = ({
       </footer>
       )}
 
-      {/* 🧭 Touch-Optimized Floating Right-Side Auto-Glide & Scroll Navigation (≥44px Hitboxes, Non-overlapping) */}
+      {/* 🧭 Compact, Movable Floating Scroll Up/Down Control */}
       {showScrollControls && !effectiveZenMode && (
         <aside
           id="floating-quick-scroll-pill"
+          ref={(node) => {
+            scrollPillDrag.elementRef.current = node;
+          }}
           aria-label="Scroll Navigation"
+          onPointerDown={(e) => {
+            scrollPillDrag.beginDrag(e.clientX, e.clientY, e.pointerId, e.currentTarget);
+          }}
+          onPointerMove={(e) => {
+            const asideEl = e.currentTarget;
+            const pid = e.pointerId;
+            scrollPillDrag.moveDrag(e.clientX, e.clientY, () => {
+              if (longPressTimerRef.current) clearTimeout(longPressTimerRef.current);
+              isLongPressingRef.current = false;
+              stopContinuousScroll();
+              try {
+                asideEl.setPointerCapture(pid);
+              } catch {}
+            });
+          }}
+          onPointerUp={(e) => {
+            try {
+              if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                e.currentTarget.releasePointerCapture(e.pointerId);
+              }
+            } catch {}
+            scrollPillDrag.endDrag();
+          }}
+          onPointerCancel={(e) => {
+            try {
+              if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                e.currentTarget.releasePointerCapture(e.pointerId);
+              }
+            } catch {}
+            scrollPillDrag.endDrag();
+          }}
           style={{
             backgroundColor: '#7C1D00',
             borderColor: '#F59E0B',
             color: '#FFFBEB',
+            ...(scrollPillDrag.position
+              ? {
+                  left: `${scrollPillDrag.position.x}px`,
+                  top: `${scrollPillDrag.position.y}px`,
+                  right: 'auto',
+                  bottom: 'auto',
+                }
+              : {}),
           }}
-          className="fixed bottom-24 right-3 sm:right-4 z-[45] flex flex-col items-center gap-1 p-1 rounded-full border-2 shadow-2xl select-none print:hidden touch-manipulation"
+          className={`fixed z-[45] flex flex-col items-center gap-0.5 p-0.5 rounded-full border-[1.5px] shadow-xl select-none print:hidden touch-none ${
+            scrollPillDrag.position ? '' : 'bottom-24 right-2.5 sm:right-3.5'
+          } ${scrollPillDrag.isDragging ? 'cursor-grabbing ring-2 ring-amber-300/80 scale-105 opacity-95' : 'cursor-grab opacity-90 hover:opacity-100'}`}
+          title={
+            language === 'pb'
+              ? 'ਖਿਸਕਾਉਣ ਯੋਗ ਸਕ੍ਰੌਲ ਬਟਨ'
+              : language === 'en'
+              ? 'Movable Scroll Controls (Drag to move)'
+              : 'खिसकाने योग्य स्क्रॉल बटन (ड्रैग करके कहीं भी रखें)'
+          }
         >
-          {/* Scroll Up Button - Tap for Glide / Long-press / Double-tap for Top */}
+          {/* Tiny visual grip dots */}
+          <div className="flex items-center justify-center gap-[2px] pt-1 pb-0.5 pointer-events-none" aria-hidden="true">
+            <span className="w-[3px] h-[3px] rounded-full bg-amber-300/80" />
+            <span className="w-[3px] h-[3px] rounded-full bg-amber-300/80" />
+            <span className="w-[3px] h-[3px] rounded-full bg-amber-300/80" />
+          </div>
+
+          {/* Scroll Up Button - Compact 32x32, Tap for Glide / Double-tap for Top */}
           <button
             type="button"
             onPointerDown={() => {
               isLongPressingRef.current = false;
               if (longPressTimerRef.current) clearTimeout(longPressTimerRef.current);
               longPressTimerRef.current = window.setTimeout(() => {
+                if (scrollPillDrag.hasMoved()) return;
                 isLongPressingRef.current = true;
                 startContinuousGlide('up', true);
               }, 260);
@@ -3417,6 +3460,7 @@ export const Layout: React.FC<LayoutProps> = ({
               }
             }}
             onClick={() => {
+              if (scrollPillDrag.consumeSuppressedClick()) return;
               if (isLongPressingRef.current) {
                 isLongPressingRef.current = false;
                 return;
@@ -3427,8 +3471,11 @@ export const Layout: React.FC<LayoutProps> = ({
                 startContinuousGlide('up');
               }
             }}
-            onDoubleClick={scrollToTop}
-            className={`w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center transition-all cursor-pointer text-[#FFFBEB] shrink-0 active:scale-95 ${
+            onDoubleClick={() => {
+              if (scrollPillDrag.hasMoved()) return;
+              scrollToTop();
+            }}
+            className={`w-8 h-8 min-w-[32px] min-h-[32px] rounded-full flex items-center justify-center transition-all cursor-pointer text-[#FFFBEB] shrink-0 active:scale-95 ${
               continuousScrollDir === 'up'
                 ? 'bg-amber-400 text-stone-950 font-bold ring-2 ring-amber-300 animate-pulse'
                 : 'hover:bg-amber-400/25'
@@ -3442,15 +3489,18 @@ export const Layout: React.FC<LayoutProps> = ({
             }
             aria-label="Scroll Up"
           >
-            <ChevronUp size={20} strokeWidth={2.8} className="shrink-0" />
+            <ChevronUp size={15} strokeWidth={2.8} className="shrink-0" />
           </button>
 
           {/* Active Glide Center Pause Button */}
           {continuousScrollDir !== null && (
             <button
               type="button"
-              onClick={stopContinuousScroll}
-              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center bg-amber-400 text-stone-950 font-bold shadow-lg animate-pulse hover:bg-amber-300 active:scale-90 transition-all cursor-pointer shrink-0"
+              onClick={() => {
+                if (scrollPillDrag.consumeSuppressedClick()) return;
+                stopContinuousScroll();
+              }}
+              className="w-8 h-8 min-w-[32px] min-h-[32px] rounded-full flex items-center justify-center bg-amber-400 text-stone-950 font-bold shadow-md animate-pulse hover:bg-amber-300 active:scale-90 transition-all cursor-pointer shrink-0"
               title={
                 language === 'pb'
                   ? 'ਗਤੀ ਰੋਕੋ'
@@ -3460,19 +3510,20 @@ export const Layout: React.FC<LayoutProps> = ({
               }
               aria-label="Pause Auto-Scroll"
             >
-              <Pause size={18} strokeWidth={3} className="fill-stone-950 text-stone-950" />
+              <Pause size={13} strokeWidth={3} className="fill-stone-950 text-stone-950" />
             </button>
           )}
 
-          <div className="w-5 h-[1px] bg-amber-400/50 pointer-events-none" />
+          <div className="w-3.5 h-[1px] bg-amber-400/50 pointer-events-none" />
 
-          {/* Scroll Down Button - Tap for Glide / Long-press / Double-tap for Bottom */}
+          {/* Scroll Down Button - Compact 32x32, Tap for Glide / Double-tap for Bottom */}
           <button
             type="button"
             onPointerDown={() => {
               isLongPressingRef.current = false;
               if (longPressTimerRef.current) clearTimeout(longPressTimerRef.current);
               longPressTimerRef.current = window.setTimeout(() => {
+                if (scrollPillDrag.hasMoved()) return;
                 isLongPressingRef.current = true;
                 startContinuousGlide('down', true);
               }, 260);
@@ -3494,6 +3545,7 @@ export const Layout: React.FC<LayoutProps> = ({
               }
             }}
             onClick={() => {
+              if (scrollPillDrag.consumeSuppressedClick()) return;
               if (isLongPressingRef.current) {
                 isLongPressingRef.current = false;
                 return;
@@ -3504,8 +3556,11 @@ export const Layout: React.FC<LayoutProps> = ({
                 startContinuousGlide('down');
               }
             }}
-            onDoubleClick={scrollToBottom}
-            className={`w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center transition-all cursor-pointer text-[#FFFBEB] shrink-0 active:scale-95 ${
+            onDoubleClick={() => {
+              if (scrollPillDrag.hasMoved()) return;
+              scrollToBottom();
+            }}
+            className={`w-8 h-8 min-w-[32px] min-h-[32px] rounded-full flex items-center justify-center transition-all cursor-pointer text-[#FFFBEB] shrink-0 active:scale-95 ${
               continuousScrollDir === 'down'
                 ? 'bg-amber-400 text-stone-950 font-bold ring-2 ring-amber-300 animate-pulse'
                 : 'hover:bg-amber-400/25'
@@ -3519,7 +3574,7 @@ export const Layout: React.FC<LayoutProps> = ({
             }
             aria-label="Scroll Down"
           >
-            <ChevronDown size={20} strokeWidth={2.8} className="shrink-0" />
+            <ChevronDown size={15} strokeWidth={2.8} className="shrink-0" />
           </button>
         </aside>
       )}
@@ -3581,12 +3636,44 @@ export const Layout: React.FC<LayoutProps> = ({
         )}
       </AnimatePresence>
 
-      {/* Floating Quick-Access 100% Offline Saheb Assistant Official Golden Emblem Button */}
+      {/* Floating Movable Quick-Access 100% Offline Saheb Assistant Official Golden Emblem Button */}
       {!effectiveZenMode && (
         <button
           id="floating-saheb-assistant-btn"
+          ref={(node) => {
+            assistantDrag.elementRef.current = node;
+          }}
           type="button"
+          onPointerDown={(e) => {
+            assistantDrag.beginDrag(e.clientX, e.clientY, e.pointerId, e.currentTarget);
+          }}
+          onPointerMove={(e) => {
+            const btnEl = e.currentTarget;
+            const pid = e.pointerId;
+            assistantDrag.moveDrag(e.clientX, e.clientY, () => {
+              try {
+                btnEl.setPointerCapture(pid);
+              } catch {}
+            });
+          }}
+          onPointerUp={(e) => {
+            try {
+              if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                e.currentTarget.releasePointerCapture(e.pointerId);
+              }
+            } catch {}
+            assistantDrag.endDrag();
+          }}
+          onPointerCancel={(e) => {
+            try {
+              if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                e.currentTarget.releasePointerCapture(e.pointerId);
+              }
+            } catch {}
+            assistantDrag.endDrag();
+          }}
           onClick={() => {
+            if (assistantDrag.consumeSuppressedClick()) return;
             sacredHaptics.lightTap();
             setShowSahebAssistantModal(true);
           }}
@@ -3594,16 +3681,26 @@ export const Layout: React.FC<LayoutProps> = ({
             backgroundColor: '#7C1D00',
             borderColor: '#F59E0B',
             color: '#FFFBEB',
+            ...(assistantDrag.position
+              ? {
+                  left: `${assistantDrag.position.x}px`,
+                  top: `${assistantDrag.position.y}px`,
+                  bottom: 'auto',
+                  right: 'auto',
+                }
+              : {}),
           }}
-          className={`fixed left-3 sm:left-5 z-[45] w-11 h-11 rounded-full overflow-hidden border-2 shadow-xl flex items-center justify-center transition-transform hover:scale-105 active:scale-95 cursor-pointer print:hidden ${
-            currentView === 'nitnem-gutka' ? 'bottom-20' : 'bottom-12'
-          }`}
+          className={`fixed z-[45] w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border-2 shadow-xl flex items-center justify-center transition-transform select-none touch-none print:hidden ${
+            assistantDrag.position
+              ? ''
+              : `left-3 sm:left-5 ${currentView === 'nitnem-gutka' ? 'bottom-20' : 'bottom-12'}`
+          } ${assistantDrag.isDragging ? 'cursor-grabbing ring-2 ring-amber-300/80 scale-105' : 'cursor-grab hover:scale-105 active:scale-95'}`}
           title={
             language === 'pb'
-              ? 'ਸਾਹੇਬ ਸਵਾਧਿਆਏ ਸਹਾਇਕ ਖੋਲ੍ਹੋ (100% ਆਫ਼ਲਾਈਨ)'
+              ? 'ਸਾਹੇਬ ਸਵਾਧਿਆਏ ਸਹਾਇਕ (ਖਿਸਕਾਓ ਜਾਂ ਟੈਪ ਕਰੋ)'
               : language === 'en'
-              ? 'Open Saheb Swadhyay Assistant (100% Offline)'
-              : 'साहेब स्वाध्याय सहायक खोलें (100% ऑफ़लाइन)'
+              ? 'Saheb Assistant (Tap to open, drag to move)'
+              : 'साहेब स्वाध्याय सहायक (खोलने हेतु टैप करें, ड्रैग करके कहीं भी रखें)'
           }
           aria-label="Saheb Assistant"
         >
@@ -3613,7 +3710,8 @@ export const Layout: React.FC<LayoutProps> = ({
               e.currentTarget.src = '/saheb_world_logo_main.jpg';
             }}
             alt="Saheb World"
-            className="w-full h-full object-cover scale-[1.03]"
+            draggable={false}
+            className="w-full h-full object-cover scale-[1.03] pointer-events-none select-none"
           />
         </button>
       )}

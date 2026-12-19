@@ -763,8 +763,16 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
             return (
               <div className="w-full flex flex-col items-center space-y-2.5">
                 <div
-                  style={{ borderColor: theme.accentGold, backgroundColor: theme.bgSecondary }}
-                  className="relative w-full max-w-md aspect-[4/5] sm:aspect-[3/4] rounded-3xl border-2 shadow-xl overflow-hidden flex flex-col items-center justify-center p-3 group backdrop-blur-md"
+                  style={
+                    activeSlide
+                      ? { borderColor: theme.accentGold, backgroundColor: theme.bgSecondary }
+                      : undefined
+                  }
+                  className={
+                    activeSlide
+                      ? 'relative w-full max-w-md aspect-[4/5] sm:aspect-[3/4] rounded-3xl border-2 shadow-xl overflow-hidden flex flex-col items-center justify-center p-3 group backdrop-blur-md'
+                      : 'relative w-full max-w-md h-40 sm:h-52 flex items-center justify-center'
+                  }
                 >
                   {activeSlide ? (
                     <div className="relative w-full h-full rounded-2xl overflow-hidden flex items-center justify-center bg-gradient-to-b from-[#2A180B] via-[#3A2210] to-[#1F1208] shadow-inner border border-amber-500/40">
@@ -815,77 +823,14 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                     </div>
                   ) : (
                     <div
-                      style={{
-                        background:
-                          theme.mode === 'mystic_dark' ||
-                          theme.mode === 'amrit_neel' ||
-                          theme.mode === 'flow_state'
-                            ? 'radial-gradient(circle at center, rgba(217, 119, 6, 0.22) 0%, rgba(24, 16, 10, 0.96) 75%)'
-                            : 'radial-gradient(circle at center, #FFFDF5 0%, #FDF2D0 55%, #F5DFB0 100%)',
-                        borderColor: theme.accentGold,
-                      }}
-                      className="relative w-full h-full rounded-2xl overflow-hidden flex flex-col items-center justify-center p-6 text-center shadow-inner border border-amber-500/40"
-                    >
-                      {/* Sacred Golden Lotus Sanctuary Emblem (Clean SVG, never app icon) */}
-                      <div className="relative w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center mb-4">
-                        <div className="absolute inset-0 rounded-full border-2 border-dashed border-amber-500/50 animate-spin-slow" />
-                        <div className="absolute inset-3 rounded-full bg-amber-400/15 blur-md" />
-                        <svg
-                          viewBox="0 0 120 120"
-                          className="w-24 h-24 sm:w-28 sm:h-28 text-amber-600 dark:text-amber-400 drop-shadow-md relative z-10"
-                          fill="none"
-                          aria-hidden="true"
-                        >
-                          <circle cx="60" cy="60" r="52" stroke="currentColor" strokeWidth="2" strokeDasharray="4 4" />
-                          <circle cx="60" cy="60" r="40" stroke="currentColor" strokeWidth="1.5" opacity="0.65" />
-                          <path
-                            d="M60 20 C67 34, 72 44, 60 58 C48 44, 53 34, 60 20 Z"
-                            fill="currentColor"
-                            opacity="0.85"
-                          />
-                          <path
-                            d="M60 58 C74 44, 88 46, 94 58 C82 68, 70 66, 60 58 Z"
-                            fill="currentColor"
-                            opacity="0.7"
-                          />
-                          <path
-                            d="M60 58 C46 44, 32 46, 26 58 C38 68, 50 66, 60 58 Z"
-                            fill="currentColor"
-                            opacity="0.7"
-                          />
-                          <path
-                            d="M36 74 C44 64, 52 64, 60 72 C68 64, 76 64, 84 74 C76 88, 66 94, 60 96 C54 94, 44 88, 36 74 Z"
-                            fill="currentColor"
-                            opacity="0.5"
-                          />
-                          <circle cx="60" cy="58" r="5" fill="#FFFDF7" />
-                        </svg>
-                      </div>
-
-                      <p
-                        style={{ color: theme.sacredMaroon }}
-                        className="text-lg sm:text-xl font-black font-serif tracking-wide"
-                      >
-                        {language === 'pb'
-                          ? '।। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ।।'
-                          : language === 'en'
-                          ? '|| Satguru Kabir Saheb ||'
-                          : '।। सतगुरु कबीर साहेब ।।'}
-                      </p>
-                      <p
-                        style={{ color: theme.textSecondary }}
-                        className="text-xs sm:text-sm font-serif mt-2 max-w-xs leading-relaxed opacity-85"
-                      >
-                        {language === 'pb'
-                          ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਪਾਵਨ ਧਿਆਨ ਤੇ ਦਰਸ਼ਨ ਸਥਲ।'
-                          : language === 'en'
-                          ? 'Satguru Kabir Saheb Sacred Contemplation & Darshan Sanctuary.'
-                          : 'सतगुरु कबीर साहेब पावन ध्यान एवं दर्शन स्थल।'}
-                      </p>
-                    </div>
+                      aria-hidden="true"
+                      className="w-full h-full rounded-2xl"
+                    />
                   )}
 
-                  <div className="absolute inset-0 rounded-3xl ring-1 ring-amber-400/30 pointer-events-none" />
+                  {activeSlide && (
+                    <div className="absolute inset-0 rounded-3xl ring-1 ring-amber-400/30 pointer-events-none" />
+                  )}
                 </div>
 
                 {/* Localized Caption for Active Slot #14 Portrait */}

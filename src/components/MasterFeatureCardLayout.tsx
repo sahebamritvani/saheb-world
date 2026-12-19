@@ -1,8 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { 
   ArrowLeft, 
   Settings, 
+  ChevronLeft,
+  ChevronRight,
+  Sun,
+  Moon,
   Wifi, 
   WifiOff, 
   Sparkles,
@@ -162,7 +166,7 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
   className = '',
   hideCreamContainer = false,
 }) => {
-  const { isDarkMode, theme } = useAppTheme();
+  const { isDarkMode, theme, fontSize, setFontSize, toggleDarkMode } = useAppTheme();
   const isOnline = useOnlineStatus();
   const [isZenActive, setIsZenActive] = useState<boolean>(false);
   const [isFullscreenActive, setIsFullscreenActive] = useState<boolean>(() => {
@@ -172,6 +176,45 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
     } catch {}
     return true;
   });
+
+  const movingBarRef = useRef<HTMLDivElement>(null);
+  const [barCanLeft, setBarCanLeft] = useState(false);
+  const [barCanRight, setBarCanRight] = useState(false);
+
+  const FONT_SCALE_ORDER: Array<'small' | 'normal' | 'medium' | 'large' | 'xlarge' | 'xl' | 'elderly'> = [
+    'small', 'normal', 'medium', 'large', 'xlarge', 'xl', 'elderly'
+  ];
+
+  const adjustFontSize = (delta: -1 | 1) => {
+    sacredHaptics.lightTap();
+    const curIdx = Math.max(0, FONT_SCALE_ORDER.indexOf(fontSize));
+    const nextIdx = Math.max(0, Math.min(FONT_SCALE_ORDER.length - 1, curIdx + delta));
+    setFontSize(FONT_SCALE_ORDER[nextIdx]);
+  };
+
+  const syncMovingBarArrows = useCallback(() => {
+    const el = movingBarRef.current;
+    if (!el) return;
+    setBarCanLeft(el.scrollLeft > 4);
+    setBarCanRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    syncMovingBarArrows();
+    const t = window.setTimeout(syncMovingBarArrows, 180);
+    window.addEventListener('resize', syncMovingBarArrows, { passive: true });
+    window.addEventListener('sahebworld:topbar-portal-ready', syncMovingBarArrows);
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener('resize', syncMovingBarArrows);
+      window.removeEventListener('sahebworld:topbar-portal-ready', syncMovingBarArrows);
+    };
+  }, [syncMovingBarArrows, currentView, language]);
+
+  const scrollMovingBar = (dir: -1 | 1) => {
+    sacredHaptics.lightTap();
+    movingBarRef.current?.scrollBy({ left: dir * 180, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     const handleZenState = (e: Event) => {
@@ -323,60 +366,141 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
           </div>
         </div>
 
-        {/* Line 2: Horizontally Moveable / Scrollable Icon Bar */}
-        <div className="overflow-x-auto whitespace-nowrap no-scrollbar flex items-center gap-2 py-0.5 w-full">
-          {/* Uniform 3-Language Toggle Buttons */}
-          <div 
-            style={{
-              backgroundColor: isDarkMode ? '#241A14' : '#FDF3E0',
-              borderColor: 'rgba(217, 119, 6, 0.4)',
-            }}
-            className="flex items-center border rounded-xl p-0.5 shadow-2xs shrink-0"
+        {/* Line 2: Global Horizontally Moveable / Scrollable User Settings & Reader Action Bar (Slots 1–60) */}
+        <div className="relative flex items-center w-full min-w-0">
+          {barCanLeft && (
+            <button
+              type="button"
+              onClick={() => scrollMovingBar(-1)}
+              aria-label="Scroll toolbar left"
+              className="shrink-0 mr-1 h-6 w-6 rounded-full bg-amber-500/20 hover:bg-amber-500/35 text-amber-900 dark:text-amber-100 border border-amber-500/40 flex items-center justify-center cursor-pointer transition active:scale-90"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+            </button>
+          )}
+
+          <div
+            id="master-global-movable-settings-bar"
+            ref={movingBarRef}
+            onScroll={syncMovingBarArrows}
+            className="overflow-x-auto whitespace-nowrap no-scrollbar flex items-center gap-1.5 sm:gap-2 py-0.5 flex-1 min-w-0 scroll-smooth touch-pan-x"
           >
-            {(['hi', 'pb', 'en'] as Language[]).map((lng) => {
-              const isSelected = language === lng;
-              const label = lng === 'hi' ? 'हिंदी' : lng === 'pb' ? 'ਪੰਜਾਬੀ' : 'EN';
-              return (
-                <button
-                  key={lng}
-                  type="button"
-                  onClick={() => {
-                    sacredHaptics.lightTap();
-                    onSelectLanguage(lng);
-                  }}
-                  style={{
-                    backgroundColor: isSelected ? (isDarkMode ? '#D97706' : '#6B1D1D') : 'transparent',
-                    color: isSelected ? '#FFFFFF' : (isDarkMode ? '#F5F5F5' : '#451A03'),
-                  }}
-                  className={`h-6 px-2 rounded-lg transition-all cursor-pointer flex items-center justify-center text-[10px] font-serif font-black ${isSelected ? 'shadow-xs' : 'hover:opacity-85'}`}
-                >
-                  {label}
-                </button>
-              );
-            })}
+            {/* Global User Settings Button (Opens full Settings Modal across Slots 1–60) */}
+            <button
+              type="button"
+              id="master-topbar-user-settings-btn"
+              onClick={() => {
+                sacredHaptics.lightTap();
+                onOpenSettings();
+              }}
+              style={{
+                backgroundColor: isDarkMode ? '#3A281A' : '#FFF7E6',
+                borderColor: 'rgba(217, 119, 6, 0.6)',
+                color: isDarkMode ? '#FDE68A' : '#6B1D1D',
+              }}
+              className="h-7 px-2.5 rounded-xl border flex items-center justify-center gap-1 hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[11px] font-serif font-black"
+              title={language === 'pb' ? 'ਯੂਜ਼ਰ ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'User Settings' : 'यूज़र सेटिंग्स'}
+            >
+              <Settings className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
+              <span>{language === 'pb' ? 'ਯੂਜ਼ਰ ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'User Settings' : 'यूज़र सेटिंग्स'}</span>
+            </button>
+
+            {/* Quick Reading Font Size Controls (A− / A+) */}
+            <div
+              style={{
+                backgroundColor: isDarkMode ? '#241A14' : '#FDF3E0',
+                borderColor: 'rgba(217, 119, 6, 0.4)',
+              }}
+              className="flex items-center border rounded-xl p-0.5 shadow-2xs shrink-0"
+              aria-label="Font size controls"
+            >
+              <button
+                type="button"
+                onClick={() => adjustFontSize(-1)}
+                disabled={fontSize === 'small'}
+                style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
+                className="h-6 px-1.5 rounded-lg text-[10px] font-black font-serif hover:bg-amber-500/20 disabled:opacity-35 transition cursor-pointer"
+                title={language === 'pb' ? 'ਅੱਖਰ ਛੋਟੇ ਕਰੋ' : language === 'en' ? 'Decrease text size' : 'अक्षर छोटे करें'}
+              >
+                A−
+              </button>
+              <span className="w-[1px] h-3.5 bg-amber-500/30" />
+              <button
+                type="button"
+                onClick={() => adjustFontSize(1)}
+                disabled={fontSize === 'elderly'}
+                style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
+                className="h-6 px-1.5 rounded-lg text-[10px] font-black font-serif hover:bg-amber-500/20 disabled:opacity-35 transition cursor-pointer"
+                title={language === 'pb' ? 'ਅੱਖਰ ਵੱਡੇ ਕਰੋ' : language === 'en' ? 'Increase text size' : 'अक्षर बड़े करें'}
+              >
+                A+
+              </button>
+            </div>
+
+            {/* Quick Reading Theme Toggle (Day / Night) */}
+            <button
+              type="button"
+              onClick={() => {
+                sacredHaptics.lightTap();
+                toggleDarkMode();
+              }}
+              style={{
+                backgroundColor: isDarkMode ? '#2C1E16' : '#FFFDF9',
+                borderColor: 'rgba(217, 119, 6, 0.45)',
+                color: isDarkMode ? '#FDE68A' : '#6B1D1D',
+              }}
+              className="h-7 px-2 rounded-xl border flex items-center justify-center gap-1 hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[10px] font-serif font-black"
+              title={isDarkMode ? (language === 'en' ? 'Light Reading Mode' : 'दिन पठन मोड') : (language === 'en' ? 'Dark Reading Mode' : 'रात्रि पठन मोड')}
+              aria-label="Toggle reading theme"
+            >
+              {isDarkMode ? <Sun className="w-3.5 h-3.5 text-amber-300 shrink-0" /> : <Moon className="w-3.5 h-3.5 text-amber-700 shrink-0" />}
+            </button>
+
+            {/* Uniform 3-Language Toggle Buttons */}
+            <div 
+              style={{
+                backgroundColor: isDarkMode ? '#241A14' : '#FDF3E0',
+                borderColor: 'rgba(217, 119, 6, 0.4)',
+              }}
+              className="flex items-center border rounded-xl p-0.5 shadow-2xs shrink-0"
+            >
+              {(['hi', 'pb', 'en'] as Language[]).map((lng) => {
+                const isSelected = language === lng;
+                const label = lng === 'hi' ? 'हिंदी' : lng === 'pb' ? 'ਪੰਜਾਬੀ' : 'EN';
+                return (
+                  <button
+                    key={lng}
+                    type="button"
+                    onClick={() => {
+                      sacredHaptics.lightTap();
+                      onSelectLanguage(lng);
+                    }}
+                    style={{
+                      backgroundColor: isSelected ? (isDarkMode ? '#D97706' : '#6B1D1D') : 'transparent',
+                      color: isSelected ? '#FFFFFF' : (isDarkMode ? '#F5F5F5' : '#451A03'),
+                    }}
+                    className={`h-6 px-2 rounded-lg transition-all cursor-pointer flex items-center justify-center text-[10px] font-serif font-black ${isSelected ? 'shadow-xs' : 'hover:opacity-85'}`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Dynamic Reader Quick-Action Portal Slot inside Fixed Horizontally Moveable Bar */}
+            <span id="master-topbar-dynamic-actions" className="contents" />
           </div>
 
-          {/* Quick Button for Settings */}
-          <button
-            type="button"
-            onClick={() => {
-              sacredHaptics.lightTap();
-              onOpenSettings();
-            }}
-            style={{
-              backgroundColor: isDarkMode ? '#2C1E16' : '#FFFDF9',
-              borderColor: 'rgba(217, 119, 6, 0.45)',
-              color: isDarkMode ? '#FDE68A' : '#6B1D1D',
-            }}
-            className="h-7 px-2.5 rounded-xl border flex items-center justify-center gap-1 hover:opacity-90 transition-all cursor-pointer shadow-2xs shrink-0 text-xs font-serif font-black"
-            title="Settings"
-          >
-            <Settings className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
-            <span>{language === 'pb' ? 'ਸੈਟਿੰਗ' : language === 'en' ? 'Settings' : 'सेटिंग्स'}</span>
-          </button>
-
-          {/* Dynamic Reader Quick-Action Portal Slot inside Fixed Horizontally Moveable Bar */}
-          <span id="master-topbar-dynamic-actions" className="contents" />
+          {barCanRight && (
+            <button
+              type="button"
+              onClick={() => scrollMovingBar(1)}
+              aria-label="Scroll toolbar right"
+              className="shrink-0 ml-1 h-6 w-6 rounded-full bg-amber-500/20 hover:bg-amber-500/35 text-amber-900 dark:text-amber-100 border border-amber-500/40 flex items-center justify-center cursor-pointer transition active:scale-90"
+            >
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          )}
         </div>
       </header>
 

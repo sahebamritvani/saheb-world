@@ -55,6 +55,12 @@ function measureTopBarOffset(isFullscreen: boolean): number {
     return Math.max(8, Math.min(180, Math.round(r.bottom) + 6));
   }
 
+  const homeHeader = document.getElementById('sacred-home-header-stack');
+  if (isHeaderElementVisible(homeHeader)) {
+    const r = homeHeader.getBoundingClientRect();
+    return Math.max(40, Math.min(220, Math.round(r.bottom) + 4));
+  }
+
   const stickyTopBar = document.getElementById('universal-sacred-sticky-top-bar');
   if (isHeaderElementVisible(stickyTopBar)) {
     const r = stickyTopBar.getBoundingClientRect();
@@ -151,6 +157,7 @@ export const GlobalMode7Controller: React.FC<GlobalMode7ControllerProps> = ({
       const headerCandidates = [
         document.getElementById('nitnem-fullscreen-topbar'),
         document.getElementById('master-screen-header-stack'),
+        document.getElementById('sacred-home-header-stack'),
         document.getElementById('fullscreen-top-return-bar'),
         document.getElementById('universal-sacred-sticky-top-bar'),
         document.getElementById('nitnem-zen-topbar'),

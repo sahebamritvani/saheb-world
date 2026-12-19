@@ -1,6 +1,7 @@
 import express from 'express';
 import path from 'path';
 import fs from 'fs';
+import zlib from 'zlib';
 import { createServer as createViteServer } from 'vite';
 import { GoogleGenAI, Type } from '@google/genai';
 import dotenv from 'dotenv';
@@ -1129,6 +1130,50 @@ ${cleanSakhi}
   const serveBuiltDist = distExists && (isProd || Boolean(process.env.K_SERVICE));
 
   if (serveBuiltDist) {
+    // Lightweight in-memory gzip cache for immutable hashed /assets/* files (zero extra deps)
+    const gzipCache = new Map<string, { buf: Buffer; mime: string }>();
+    const mimeForAsset = (p: string): string | null => {
+      if (p.endsWith('.js') || p.endsWith('.mjs')) return 'application/javascript; charset=UTF-8';
+      if (p.endsWith('.css')) return 'text/css; charset=UTF-8';
+      if (p.endsWith('.json')) return 'application/json; charset=UTF-8';
+      if (p.endsWith('.svg')) return 'image/svg+xml';
+      return null;
+    };
+
+    app.get('/assets/*', (req, res, next) => {
+      const accept = String(req.headers['accept-encoding'] || '');
+      if (!accept.includes('gzip')) return next();
+      const relPath = decodeURIComponent(req.path).replace(/^\/+/, '');
+      if (relPath.includes('..')) return res.status(400).end();
+      const fullPath = path.resolve(distPath, relPath);
+      if (!fullPath.startsWith(path.join(distPath, 'assets') + path.sep)) return next();
+      const mime = mimeForAsset(fullPath);
+      if (!mime) return next();
+
+      try {
+        let entry = gzipCache.get(fullPath);
+        if (!entry) {
+          if (!fs.existsSync(fullPath)) return next();
+          const raw = fs.readFileSync(fullPath);
+          if (raw.length < 1024) return next();
+          const compressed = zlib.gzipSync(raw, { level: 6 });
+          if (gzipCache.size >= 30) {
+            const firstKey = gzipCache.keys().next().value;
+            if (firstKey) gzipCache.delete(firstKey);
+          }
+          entry = { buf: compressed, mime };
+          gzipCache.set(fullPath, entry);
+        }
+        res.setHeader('Content-Type', entry.mime);
+        res.setHeader('Content-Encoding', 'gzip');
+        res.setHeader('Vary', 'Accept-Encoding');
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        return res.status(200).send(entry.buf);
+      } catch {
+        return next();
+      }
+    });
+
     app.use(express.static(distPath, {
       setHeaders: (res, filePath) => {
         if (filePath.endsWith('sw.js')) {
