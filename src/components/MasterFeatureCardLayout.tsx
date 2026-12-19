@@ -271,36 +271,11 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
           backgroundColor: isDarkMode ? 'rgba(28, 20, 15, 0.98)' : '#FDF8EE',
           borderColor: 'rgba(217, 119, 6, 0.3)',
         }}
-        className={`sticky ${isFullscreenActive ? 'top-[56px]' : 'top-[36px]'} z-[45] rounded-2xl border border-b-[1px] p-2.5 sm:p-4 mb-4 sm:mb-5 shadow-md backdrop-blur-md flex flex-col gap-2 transition-all w-full max-w-full overflow-hidden`}
+        className={`sticky ${isFullscreenActive ? 'top-[56px]' : 'top-[36px]'} z-[45] rounded-2xl border border-b-[1px] px-3 py-2 mb-3 shadow-md backdrop-blur-md flex flex-col gap-1.5 transition-all w-full max-w-full overflow-hidden`}
       >
-        {/* Row 1: Top Utility Bar (Back button + Offline Badge on Left | Lang Toggle + Font + Settings on Right) */}
-        <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 border-b border-amber-500/20 pb-2 w-full min-w-0">
-          {/* Left: Official App Icon + Back button + Offline Badge */}
-          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink-0">
-            <button
-              type="button"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                onBack();
-              }}
-              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border border-amber-500/60 bg-[#FFFDF8] shrink-0 shadow-2xs hover:scale-105 transition cursor-pointer"
-              title="Saheb World"
-              aria-label="Saheb World Home"
-            >
-              <img
-                src="/images/saheb_world_logo_main.jpg"
-                onError={(e) => {
-                  const imgEl = e.currentTarget;
-                  if (!imgEl.dataset.localFallback) {
-                    imgEl.dataset.localFallback = '1';
-                    imgEl.src = '/saheb_world_logo_main.jpg';
-                  }
-                }}
-                alt="Saheb World"
-                className="w-full h-full object-cover scale-[1.03]"
-              />
-            </button>
-
+        {/* Line 1: Slim & Compact Fix Bar (Back Button + Slot No. & Granth Name in 1 line) */}
+        <div className="flex items-center justify-between gap-2 border-b border-amber-500/20 pb-1.5 w-full min-w-0">
+          <div className="flex items-center gap-2 min-w-0 flex-1">
             <button
               type="button"
               id="master-back-btn"
@@ -313,115 +288,82 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
                 borderColor: 'rgba(217, 119, 6, 0.45)',
                 color: isDarkMode ? '#FDE68A' : '#6B1D1D',
               }}
-              className="h-8 sm:h-9 px-2 sm:px-3 rounded-xl border-1.5 flex items-center gap-1 hover:opacity-90 hover:scale-105 active:scale-95 transition-all cursor-pointer shadow-xs shrink-0 font-serif font-black text-[11px] sm:text-sm"
-              title={language === 'pb' ? 'ਮੁੱਖ ਪੰਨੇ ਤੇ ਵਾਪਸ' : language === 'en' ? 'Back to Dashboard' : 'मुख्य पृष्ठ पर वापस'}
-              aria-label="Back to dashboard"
+              className="h-7 px-2 rounded-xl border flex items-center gap-1 hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 font-serif font-black text-xs"
+              title="Back"
+              aria-label="Back"
             >
-              <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-700 dark:text-amber-400 shrink-0" />
-              <span>
-                {language === 'pb' ? 'ਵਾਪਸ' : language === 'en' ? 'Back' : 'वापस'}
-              </span>
+              <ArrowLeft className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
+              <span>{language === 'pb' ? 'ਵਾਪਸ' : language === 'en' ? 'Back' : 'वापस'}</span>
             </button>
 
-            {/* 100% Offline Badge (omitted on gallery screen) */}
-            {currentView !== 'teerth-wallpapers' && (
-              <span 
-                className="inline-flex items-center gap-1 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[9.5px] sm:text-xs font-serif font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 shadow-2xs shrink-0"
-                title="100% Offline Functional"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 animate-pulse shrink-0" />
-                <span>
-                  {language === 'pb' ? '੧੦੦% ਔਫਲਾਈਨ' : language === 'en' ? '100% Offline' : '१००% ऑफ़लाइन'}
+            <div className="flex items-center gap-2 min-w-0 flex-1 truncate">
+              {activeSlotNumber && (
+                <span className="shrink-0 text-[10px] font-black font-serif px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/30">
+                  Slot #{activeSlotNumber}
                 </span>
-              </span>
-            )}
-          </div>
-
-          {/* Right: Compact Language Toggle + Font + Settings */}
-          <div className="flex items-center gap-1 sm:gap-2 min-w-0 shrink-0 ml-auto">
-            {/* Uniform 3-Language Toggle Buttons */}
-            <div 
-              style={{
-                backgroundColor: isDarkMode ? '#241A14' : '#FDF3E0',
-                borderColor: 'rgba(217, 119, 6, 0.4)',
-              }}
-              className="flex items-center border rounded-xl p-0.5 shadow-2xs shrink-0"
-            >
-              {(['hi', 'pb', 'en'] as Language[]).map((lng) => {
-                const isSelected = language === lng;
-                const label = lng === 'hi' ? 'हिंदी' : lng === 'pb' ? 'ਪੰਜਾਬੀ' : 'EN';
-                return (
-                  <button
-                    key={lng}
-                    type="button"
-                    id={`master-lang-btn-${lng}`}
-                    onClick={() => {
-                      sacredHaptics.lightTap();
-                      onSelectLanguage(lng);
-                    }}
-                    style={{
-                      backgroundColor: isSelected 
-                        ? (isDarkMode ? '#D97706' : '#6B1D1D') 
-                        : 'transparent',
-                      color: isSelected 
-                        ? '#FFFFFF' 
-                        : (isDarkMode ? '#F5F5F5' : '#451A03'),
-                    }}
-                    className={`h-7 px-1.5 sm:px-2.5 rounded-lg transition-all cursor-pointer flex items-center justify-center text-[10px] sm:text-xs font-serif font-black ${
-                      isSelected ? 'shadow-xs' : 'hover:opacity-85'
-                    }`}
-                    title={lng === 'hi' ? 'हिंदी भाषा' : lng === 'pb' ? 'ਪੰਜਾਬੀ ਭਾਸ਼ਾ' : 'English Language'}
-                  >
-                    {label}
-                  </button>
-                );
-              })}
+              )}
+              <h1 
+                style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }} 
+                className="text-xs sm:text-sm md:text-base font-serif font-black truncate leading-tight"
+                title={resolvedTitle}
+              >
+                {resolvedTitle}
+              </h1>
             </div>
-
-            {/* Quick Button for Unified "⚙️ Settings" (Settings + Accessibility + Reading Suite) */}
-            <button
-              type="button"
-              id="master-settings-btn"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                onOpenSettings();
-              }}
-              style={{
-                backgroundColor: isDarkMode ? '#2C1E16' : '#FFFDF9',
-                borderColor: 'rgba(217, 119, 6, 0.45)',
-                color: isDarkMode ? '#FDE68A' : '#6B1D1D',
-              }}
-              className="h-8 px-2 sm:px-2.5 rounded-xl border flex items-center justify-center gap-1 hover:opacity-90 hover:scale-105 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0"
-              title={language === 'pb' ? 'ਸੈਟਿੰਗਜ਼, ਸੁਗਮਤਾ ਤੇ ਪਠਨ ਸਾਧਨ' : language === 'en' ? 'Settings, Accessibility & Reading Suite' : 'सेटिंग्स, सुगमता एवं पाठ साधन'}
-              aria-label="Settings"
-            >
-              <Settings className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0" />
-              <span className="hidden xs:inline text-[10px] sm:text-xs font-serif font-black">
-                {language === 'pb' ? 'ਸੈਟਿੰਗ' : language === 'en' ? 'Settings' : 'सेटिंग्स'}
-              </span>
-            </button>
           </div>
         </div>
 
-        {/* Row 2: Full-Width Title Bar */}
-        <div className="w-full text-center px-1 sm:px-2 py-0.5 sm:py-1 min-w-0">
-          {resolvedKicker && (
-            <span className="text-[11px] font-black tracking-widest text-[#D97706] uppercase block mb-0.5">
-              {resolvedKicker}
-            </span>
-          )}
-          <h1 
-            style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }} 
-            className="text-base sm:text-lg md:text-xl font-serif font-black whitespace-normal break-words leading-tight drop-shadow-2xs"
-            title={resolvedTitle}
+        {/* Line 2: Horizontally Moveable / Scrollable Icon Bar */}
+        <div className="overflow-x-auto whitespace-nowrap no-scrollbar flex items-center gap-2 py-0.5 w-full">
+          {/* Uniform 3-Language Toggle Buttons */}
+          <div 
+            style={{
+              backgroundColor: isDarkMode ? '#241A14' : '#FDF3E0',
+              borderColor: 'rgba(217, 119, 6, 0.4)',
+            }}
+            className="flex items-center border rounded-xl p-0.5 shadow-2xs shrink-0"
           >
-            {resolvedTitle}
-          </h1>
-          {activeSlotNumber && (
-            <span className="inline-block mt-1 text-[10px] font-black font-serif px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/30">
-              Slot #{activeSlotNumber}
-            </span>
-          )}
+            {(['hi', 'pb', 'en'] as Language[]).map((lng) => {
+              const isSelected = language === lng;
+              const label = lng === 'hi' ? 'हिंदी' : lng === 'pb' ? 'ਪੰਜਾਬੀ' : 'EN';
+              return (
+                <button
+                  key={lng}
+                  type="button"
+                  onClick={() => {
+                    sacredHaptics.lightTap();
+                    onSelectLanguage(lng);
+                  }}
+                  style={{
+                    backgroundColor: isSelected ? (isDarkMode ? '#D97706' : '#6B1D1D') : 'transparent',
+                    color: isSelected ? '#FFFFFF' : (isDarkMode ? '#F5F5F5' : '#451A03'),
+                  }}
+                  className={`h-6 px-2 rounded-lg transition-all cursor-pointer flex items-center justify-center text-[10px] font-serif font-black ${isSelected ? 'shadow-xs' : 'hover:opacity-85'}`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Quick Button for Settings */}
+          <button
+            type="button"
+            onClick={() => {
+              sacredHaptics.lightTap();
+              onOpenSettings();
+            }}
+            style={{
+              backgroundColor: isDarkMode ? '#2C1E16' : '#FFFDF9',
+              borderColor: 'rgba(217, 119, 6, 0.45)',
+              color: isDarkMode ? '#FDE68A' : '#6B1D1D',
+            }}
+            className="h-7 px-2.5 rounded-xl border flex items-center justify-center gap-1 hover:opacity-90 transition-all cursor-pointer shadow-2xs shrink-0 text-xs font-serif font-black"
+            title="Settings"
+          >
+            <Settings className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
+            <span>{language === 'pb' ? 'ਸੈਟਿੰਗ' : language === 'en' ? 'Settings' : 'सेटिंग्स'}</span>
+          </button>
         </div>
       </header>
 

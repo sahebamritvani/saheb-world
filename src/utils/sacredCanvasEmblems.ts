@@ -54,13 +54,37 @@ function drawPillBadgeOnCanvas(
   ctx.quadraticCurveTo(x, top, x + r, top);
   ctx.closePath();
 
-  ctx.fillStyle = '#fdfbf4';
+  // Soft ivory-cream gradient background (Style D)
+  const grad = ctx.createLinearGradient(x, top, x, top + boxH);
+  grad.addColorStop(0, '#fffef9');
+  grad.addColorStop(1, '#f6edd2');
+  ctx.fillStyle = grad;
   ctx.fill();
-  ctx.lineWidth = Math.max(1.5, fontSize * 0.08);
-  ctx.strokeStyle = '#d4af37';
+
+  // Outer metallic gold border
+  ctx.lineWidth = Math.max(2, fontSize * 0.08);
+  ctx.strokeStyle = '#c69c2b';
   ctx.stroke();
 
-  ctx.fillStyle = '#8b6508';
+  // Inner gold ring inset
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = '#e8cb73';
+  ctx.beginPath();
+  const inset = 3;
+  ctx.moveTo(x + r + inset, top + inset);
+  ctx.lineTo(x + boxW - r - inset, top + inset);
+  ctx.quadraticCurveTo(x + boxW - inset, top + inset, x + boxW - inset, top + r + inset);
+  ctx.lineTo(x + boxW - inset, top + boxH - r - inset);
+  ctx.quadraticCurveTo(x + boxW - inset, top + boxH - inset, x + boxW - r - inset, top + boxH - inset);
+  ctx.lineTo(x + r + inset, top + boxH - inset);
+  ctx.quadraticCurveTo(x + inset, top + boxH - inset, x + inset, top + boxH - r - inset);
+  ctx.lineTo(x + inset, top + r + inset);
+  ctx.quadraticCurveTo(x + inset, top + inset, x + r + inset, top + inset);
+  ctx.closePath();
+  ctx.stroke();
+
+  // Rich golden-brown bold typography (Style D)
+  ctx.fillStyle = '#7a5200';
   ctx.fillText(badgeText, centerX, y);
   ctx.restore();
 }
@@ -112,4 +136,3 @@ export function drawSahebBandagiFooterOnCanvas(
 }
 
 export const drawSahebBandagiTextOnCanvas = drawSahebBandagiFooterOnCanvas;
-

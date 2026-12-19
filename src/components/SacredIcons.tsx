@@ -27,8 +27,8 @@ export const SatyanaamBanner: React.FC<{
   return (
     <div className={`inline-flex items-center justify-center select-none ${className}`}>
       <span
-        className={`inline-flex items-center gap-1.5 rounded-full bg-[#fdfbf4] border border-[#d4af37] text-[#8b6508] font-bold shadow-sm whitespace-nowrap ${
-          compact ? 'px-2 py-0.5 text-xs' : 'px-3 py-1 text-sm sm:text-base'
+        className={`inline-flex items-center gap-1.5 rounded-full bg-gradient-to-b from-[#fffef9] to-[#f6edd2] border-2 border-[#c69c2b] ring-1 ring-inset ring-[#e8cb73] text-[#7a5200] font-bold shadow-sm whitespace-nowrap ${
+          compact ? 'px-2.5 py-0.5 text-xs' : 'px-3.5 py-1 text-sm sm:text-base'
         }`}
       >
         <span>🌹</span>
@@ -60,8 +60,8 @@ export const SahebBandagiFooter: React.FC<{
   return (
     <div className={`inline-flex items-center justify-center select-none ${className}`}>
       <span
-        className={`inline-flex items-center gap-1.5 rounded-full bg-[#fdfbf4] border border-[#d4af37] text-[#8b6508] font-bold shadow-sm whitespace-nowrap ${
-          compact ? 'px-2 py-0.5 text-xs' : 'px-3 py-1 text-sm sm:text-base'
+        className={`inline-flex items-center gap-1.5 rounded-full bg-gradient-to-b from-[#fffef9] to-[#f6edd2] border-2 border-[#c69c2b] ring-1 ring-inset ring-[#e8cb73] text-[#7a5200] font-bold shadow-sm whitespace-nowrap ${
+          compact ? 'px-2.5 py-0.5 text-xs' : 'px-3.5 py-1 text-sm sm:text-base'
         }`}
       >
         <span>🙏</span>
@@ -71,4 +71,3 @@ export const SahebBandagiFooter: React.FC<{
     </div>
   );
 };
-

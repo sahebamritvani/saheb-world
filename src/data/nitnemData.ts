@@ -6,6 +6,7 @@ import { jantriEvents2026 } from './jantri';
 import { RAW_CLEARED_TOMBSTONE, getSlotBuiltinOverrides, getSlotDeletedIds } from '../utils/sahebDataStore';
 import { stripSmartPasteTags } from '../utils/textSanitizer';
 import { devanagariToGurmukhi } from '../services/transliteration';
+import { BANDICHHOD_VANDANA_ID, BANDICHHOD_VANDANA_TITLE, BANDICHHOD_VANDANA_STANZAS } from './bandichhodVandana';
 
 export interface CanonicalMasterSubChapter {
   id: string;
@@ -304,6 +305,42 @@ function buildVersesForCanonicalChapter(canonicalId: string): NitnemVersePair[] 
 export const NITNEM_SECTION_STUBS: NitnemSection[] = (() => {
   const list: NitnemSection[] = [];
   let globalChapterCounter = 0;
+
+  globalChapterCounter += 1;
+  const vandanaVerses: NitnemVersePair[] = BANDICHHOD_VANDANA_STANZAS.map((st, idx) => ({
+    id: st.id,
+    type: st.type,
+    lines: {
+      hi: [...st.lines.hi],
+      pb: [...st.lines.pb],
+      en: [...st.lines.en],
+    },
+    bhavarth: { ...st.bhavarth },
+    englishTranslation: st.bhavarth.en,
+  }));
+
+  list.push({
+    id: BANDICHHOD_VANDANA_ID,
+    majorCategoryId: 'prabhat-path',
+    majorCategoryTitle: {
+      hi: 'प्रभात पावन पाठ एवं वंदना',
+      pb: 'ਪ੍ਰਭਾਤ ਪਾਵਨ ਪਾਠ ਅਤੇ ਵੰਦਨਾ',
+      en: 'Prabhat Sacred Recitation & Vandana',
+    },
+    subGroup: 'बंदीछोड़ वंदना',
+    order: 0,
+    chapterNumber: globalChapterCounter,
+    title: { ...BANDICHHOD_VANDANA_TITLE },
+    subtitle: {
+      hi: 'मंगल आरंभ वंदना (६ पद)',
+      pb: 'ਮੰਗਲ ਆਰੰਭ ਵੰਦਨਾ (੬ ਪਦ)',
+      en: 'Opening Sacred Vandana (6 Stanzas)',
+    },
+    iconName: 'Sun',
+    estimatedMinutes: 3,
+    totalVerses: vandanaVerses.length,
+    verses: vandanaVerses,
+  });
 
   for (const sec of NITNEM_MASTER_INDEX_DATA.sections) {
     const catMeta = SECTION_ID_TO_MAJOR_CATEGORY[sec.sectionId] || {
