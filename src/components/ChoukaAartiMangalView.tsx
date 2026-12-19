@@ -13,7 +13,6 @@ import {
 import { Language } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
 import { AUTHENTIC_AARTI_DEFAULTS, AartiSection } from './AartiSanctuary';
-import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
 import { CHOUKA_SECTIONS } from './ChoukaAartiVidhiModal';
 import { getNitnemSectionById } from '../data/nitnemData';
 import { ambientReaderAudio, speechReciter } from '../services/audioDhun';
@@ -244,9 +243,6 @@ export const ChoukaAartiMangalView: React.FC<ChoukaAartiMangalViewProps> = ({ la
         }}
         className="rounded-3xl border-2 p-5 sm:p-7 shadow-lg text-center space-y-3"
       >
-        <div className="flex justify-center pb-1">
-          <SatyanaamBanner language={language} size="sm" color={theme.sacredMaroon} />
-        </div>
         <h2 style={{ color: theme.sacredMaroon }} className="text-xl sm:text-3xl font-black font-serif">
           {language === 'pb'
             ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਪਾਵਨ ਚੌਕਾ ਆਰਤੀ ਤੇ ਮੰਗਲ ਪਾਠ'

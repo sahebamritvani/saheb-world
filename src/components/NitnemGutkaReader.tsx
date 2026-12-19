@@ -105,6 +105,10 @@ import { ShabadShareModal } from './ShabadShareModal';
 import { AcharyaParamparaModal } from './AcharyaParamparaModal';
 import { ChoukaAartiVidhiModal } from './ChoukaAartiVidhiModal';
 import { SatyanaamBanner, SahebBandagiFooter, BandagiHandsRoseIcon } from './SacredIcons';
+import {
+  stripLeadingInvocationBanner,
+  stripSingleTrailingBandagiBanner,
+} from '../utils/sacredTextCleaners';
 import { RehatnamaPreviewModal } from './RehatnamaPreviewModal';
 import { DamakhedaRouteModal } from './DamakhedaRouteModal';
 import { BackupRestoreModal } from './BackupRestoreModal';
@@ -4559,13 +4563,17 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                             }}
                             className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} font-bold sm:font-black sacred-verse-typography [word-break:keep-all] [overflow-wrap:break-word] max-w-full w-full ${getFontSizeClass(fontSizeLevel)} ${getLineHeightClass(lineHeight)} ${currentThemeStyle.textColor}`}
                           >
-                            {lines.map((line, lIdx) => {
+                            {lines.map((rawLine, lIdx) => {
                               const isFirstChapterLine = vIdx === 0 && lIdx === 0;
                               const isLastChapterLine = vIdx === versesList.length - 1 && lIdx === lines.length - 1;
-                              if (
-                                (isFirstChapterLine && isBareOpeningInvocation(line)) ||
-                                (isLastChapterLine && isBareClosingSalutation(line))
-                              ) {
+                              let line = rawLine;
+                              if (isFirstChapterLine) {
+                                line = stripLeadingInvocationBanner(line);
+                              }
+                              if (isLastChapterLine && line) {
+                                line = stripSingleTrailingBandagiBanner(line);
+                              }
+                              if (!line.trim()) {
                                 return null;
                               }
 
@@ -4738,10 +4746,12 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
 
                           {/* UNIFIED PARCHMENT BODY */}
                           <div className="px-3.5 sm:px-8 py-5 sm:py-7 space-y-4">
-                            {/* Single Top Sacred Invocation */}
-                            <div className="text-center pb-2 flex justify-center">
-                              <SatyanaamBanner language={language} size="sm" />
-                            </div>
+                            {/* Single Top Sacred Invocation (only in Zen Mode; global frozen top bar already renders it in normal/fullscreen modes) */}
+                            {isZenMode && (
+                              <div className="text-center pb-2 flex justify-center">
+                                <SatyanaamBanner language={language} size="sm" />
+                              </div>
+                            )}
 
                             {hasRenderableLegacyBody ? (
                               <div className="space-y-4">
@@ -4749,11 +4759,15 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                   style={{ lineHeight: lineSpacingNum }}
                                   className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} text-center font-bold sm:font-black sacred-verse-typography ${getFontSizeClass(fontSizeLevel)} ${getLineHeightClass(lineHeight)} ${currentThemeStyle.textColor} space-y-2`}
                                 >
-                                  {rawBodyLines.map((lineText, idx) => {
-                                    if (
-                                      (idx === 0 && isBareOpeningInvocation(lineText)) ||
-                                      (idx === rawBodyLines.length - 1 && isBareClosingSalutation(lineText))
-                                    ) {
+                                  {rawBodyLines.map((rawLineText, idx) => {
+                                    let lineText = rawLineText;
+                                    if (idx === 0) {
+                                      lineText = stripLeadingInvocationBanner(lineText);
+                                    }
+                                    if (idx === rawBodyLines.length - 1 && lineText) {
+                                      lineText = stripSingleTrailingBandagiBanner(lineText);
+                                    }
+                                    if (!lineText.trim()) {
                                       return null;
                                     }
                                     return <div key={`raw-body-${idx}`}>{renderInteractiveLine(lineText, language)}</div>;

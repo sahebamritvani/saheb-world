@@ -4578,9 +4578,6 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                       </div>
 
                       <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs font-serif text-center space-y-1">
-                        <span className="font-bold text-amber-700 block">
-                          {language === 'pb' ? '।।ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।।' : language === 'en' ? '|| Saheb Bandagi Saheb ||' : '।।साहेब बंदगी साहेब।।'}
-                        </span>
                         <p className="opacity-85 text-[0.6875rem]">
                           {language === 'pb' 
                             ? 'ਸੁਰਤਿ ਨੂੰ ਸ਼ਬਦ ਵਿੱਚ ਲੀਨ ਕਰੋ। ਪਦ ਦੇ ਗੂੜ੍ਹ ਸ਼ਬਦਾਂ ਤੇ ਕਲਿੱਕ ਕਰਕੇ ਅਧਿਆਤਮਕ ਰਹੱਸ ਜਾਣੋ।' 

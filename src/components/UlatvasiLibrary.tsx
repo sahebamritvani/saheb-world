@@ -331,13 +331,6 @@ export const UlatvasiLibrary: React.FC<UlatvasiLibraryProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span
-                  style={{ color: theme.accentGold }}
-                  className="text-xs sm:text-sm font-black font-serif tracking-normal"
-                >
-                  {currentLang === 'pb' ? '।। ਸਤਯਨਾਮ ।।' : currentLang === 'en' ? '।। Satyanaam ।।' : '।। सत्यनाम ।।'}
-                </span>
-                <span aria-hidden="true" style={{ color: theme.textSecondary }}>·</span>
                 <span className="text-xs font-bold font-serif" style={{ color: theme.textSecondary }}>
                   {currentLang === 'hi' ? 'उलटबांसी संग्रह' : currentLang === 'pb' ? 'ਉਲਟਬਾਂਸੀ ਸੰਗ੍ਰਹਿ' : 'Sacred Paradoxes'}
                 </span>

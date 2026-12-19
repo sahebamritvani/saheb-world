@@ -3973,9 +3973,6 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                   <p style={{ color: rc.maroon }} className="text-xs sm:text-sm font-black italic pt-1">
                     {elevenStepData.step11_blessingCertificate.samarpanSankalp}
                   </p>
-                  <p style={{ color: rc.maroon }} className="text-base font-black tracking-widest pt-1 text-center">
-                    {SACRED_BRANDING.footer[language] || SACRED_BRANDING.footer.hi}
-                  </p>
                 </div>
 
                 {/* Action Buttons: Confetti + Blessing + Certificate Modal */}

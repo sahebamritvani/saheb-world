@@ -1126,8 +1126,9 @@ ${cleanSakhi}
   const distPath = path.resolve(process.cwd(), 'dist');
   const distIndexPath = path.join(distPath, 'index.html');
   const distExists = fs.existsSync(distIndexPath);
+  const serveBuiltDist = distExists && (isProd || Boolean(process.env.K_SERVICE));
 
-  if (isProd && distExists) {
+  if (serveBuiltDist) {
     app.use(express.static(distPath, {
       setHeaders: (res, filePath) => {
         if (filePath.endsWith('sw.js')) {
@@ -1137,6 +1138,8 @@ ${cleanSakhi}
         } else if (filePath.endsWith('.html') || filePath.endsWith('version.json')) {
           res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
           res.setHeader('Pragma', 'no-cache');
+        } else if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+          res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
         }
       }
     }));

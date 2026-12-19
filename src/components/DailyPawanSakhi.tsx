@@ -2447,57 +2447,6 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
         }}
       />
 
-      {/* Clean Bottom Footer Bar (#51-#54: हमारे बारे में, उपयोग मार्गदर्शिका, अस्वीकरण, गोपनीयता नीति) */}
-      <footer
-        id="home-sacred-footer-bar"
-        style={{
-          backgroundColor: theme.cardBg,
-          borderColor: theme.cardBorder,
-          color: theme.textSecondary,
-        }}
-        className="rounded-2xl border px-4 py-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-serif font-bold shadow-2xs"
-      >
-        {[
-          {
-            id: 'about',
-            icon: Info,
-            label: language === 'pb' ? 'ਸਾਡੇ ਬਾਰੇ' : language === 'en' ? 'About Us' : 'हमारे बारे में',
-          },
-          {
-            id: 'guide',
-            icon: BookOpen,
-            label: language === 'pb' ? 'ਮਾਰਗਦਰਸ਼ਿਕਾ' : language === 'en' ? 'User Guide' : 'उपयोग मार्गदर्शिका',
-          },
-          {
-            id: 'disclaimer',
-            icon: ShieldCheck,
-            label: language === 'pb' ? 'ਅਸਵੀਕਾਰਤਾ' : language === 'en' ? 'Disclaimer' : 'अस्वीकरण',
-          },
-          {
-            id: 'privacy',
-            icon: Lock,
-            label: language === 'pb' ? 'ਗੋਪਨੀਯਤਾ ਨੀਤੀ' : language === 'en' ? 'Privacy Policy' : 'गोपनीयता नीति',
-          },
-        ].map((link) => {
-          const FooterIcon = link.icon;
-          return (
-            <button
-              key={link.id}
-              type="button"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                window.dispatchEvent(new CustomEvent('sahebworld_open_about_modal', { detail: { section: link.id } }));
-              }}
-              style={{ color: theme.sacredMaroon }}
-              className="min-h-[36px] inline-flex items-center gap-1.5 hover:underline cursor-pointer transition-opacity hover:opacity-85"
-            >
-              <FooterIcon className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-              <span>{link.label}</span>
-            </button>
-          );
-        })}
-      </footer>
-
       {/* SAKHI CATEGORIES EXPLORATION MODAL */}
       {showCategorySelector && (
         <div

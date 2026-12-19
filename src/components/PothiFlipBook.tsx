@@ -35,6 +35,10 @@ import { useAppTheme } from '../theme/ThemeContext';
 import { speechReciter } from '../services/audioDhun';
 import { devanagariToGurmukhi, devanagariToRoman } from '../utils/textSanitizer';
 import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
+import {
+  stripLeadingInvocationBanner,
+  stripSingleTrailingBandagiBanner,
+} from '../utils/sacredTextCleaners';
 
 // Handle both ESM default and CommonJS export formats safely
 const FlipBookComponent: any = (HTMLFlipBook as any)?.default || HTMLFlipBook;
@@ -349,19 +353,37 @@ export const PothiAngPage = forwardRef<HTMLDivElement, {
           )}
         </div>
 
-        {/* Sacred Opening Invocation on Ang 1 */}
-        {pageData.angNumber === 1 &&
-          !firstStanzaResolved.primaryLines[0]?.includes('सत्यनाम') &&
-          !firstStanzaResolved.primaryLines[0]?.includes('ਸਤਯਨਾਮ') && (
-            <div className="text-center pt-1">
-              <SatyanaamBanner language={language} size="xs" color="#92400E" />
-            </div>
-          )}
+        {/* Sacred Opening Invocation on Ang 1 (always visible, including Arambh Vandna) */}
+        {pageData.angNumber === 1 && (
+          <div className="text-center pt-1 flex justify-center">
+            <SatyanaamBanner language={language} size="xs" color="#92400E" />
+          </div>
+        )}
 
         {/* Unified Multi-Stanza Pothi Body (with inline Bhavarth under each stanza when ON) */}
         <div className={isMultiStanzaPage ? 'space-y-4 py-1' : 'space-y-3 py-2 my-auto'}>
           {stanzasToRender.map((stanza, sIdx) => {
             const { hiLines, primaryLines } = resolveLinesForStanza(stanza.originalLines);
+            const isFirstStanzaOnBook = pageData.angNumber === 1 && sIdx === 0;
+            const isLastStanzaOnBook =
+              pageData.angNumber === totalPages && sIdx === stanzasToRender.length - 1;
+
+            const cleanEdgeLines = (arr: string[]) =>
+              arr
+                .map((rawLine, lIdx) => {
+                  let line = rawLine;
+                  if (isFirstStanzaOnBook && lIdx === 0) {
+                    line = stripLeadingInvocationBanner(line);
+                  }
+                  if (isLastStanzaOnBook && lIdx === arr.length - 1 && line) {
+                    line = stripSingleTrailingBandagiBanner(line);
+                  }
+                  return line;
+                })
+                .filter((line) => Boolean(line.trim()));
+
+            const displayPrimaryLines = cleanEdgeLines(primaryLines);
+            const displayHiLines = cleanEdgeLines(hiLines);
             const stanzaBhav = stanza.bhavarth?.[language] || stanza.bhavarth?.hi || '';
 
             return (
@@ -370,7 +392,7 @@ export const PothiAngPage = forwardRef<HTMLDivElement, {
                 className={`text-center ${sIdx > 0 ? 'pt-3 border-t border-amber-500/15' : ''}`}
               >
                 <div className="space-y-1.5 sm:space-y-2">
-                  {primaryLines.map((line, lIdx) => (
+                  {displayPrimaryLines.map((line, lIdx) => (
                     <p
                       key={lIdx}
                       className={`font-serif tracking-wide font-black ${fCls.bani}`}
@@ -379,9 +401,9 @@ export const PothiAngPage = forwardRef<HTMLDivElement, {
                       {line}
                     </p>
                   ))}
-                  {language === 'en' && hiLines.length > 0 && hiLines.join('\n') !== primaryLines.join('\n') && (
+                  {language === 'en' && displayHiLines.length > 0 && displayHiLines.join('\n') !== displayPrimaryLines.join('\n') && (
                     <div className="pt-1.5 mt-1 border-t border-amber-500/15 space-y-1 opacity-90">
-                      {hiLines.map((line, lIdx) => (
+                      {displayHiLines.map((line, lIdx) => (
                         <p
                           key={`pothi-dev-${sIdx}-${lIdx}`}
                           className={`font-serif tracking-wide font-bold ${fCls.meaning}`}

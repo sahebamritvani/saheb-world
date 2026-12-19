@@ -19,7 +19,6 @@ import { Language, SACRED_BRANDING } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
 import { sacredHaptics } from '../services/haptics';
 import { getNitnemSectionById } from '../data/nitnemData';
-import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
 
 interface AartiSanctuaryProps {
   language: Language;
@@ -1089,13 +1088,6 @@ export const AartiSanctuary: React.FC<AartiSanctuaryProps> = ({
         {viewWithBhavarth && AARTI_BHAVARTH_MAP[activeSection] ? (
           /* Rendered Couplet-by-Couplet with Bhavarth View */
           <div className="space-y-5">
-            {/* Single Clean Top Sacred Invocation */}
-            <div className="text-center py-2 border-b border-amber-300/35">
-              <p className="text-base sm:text-lg font-black font-serif tracking-wide text-amber-950 dark:text-amber-200 whitespace-nowrap">
-                {SACRED_BRANDING.header[language] || SACRED_BRANDING.header.hi}
-              </p>
-            </div>
-
             {/* Couplets with Bhavarth after every stanza */}
             {AARTI_BHAVARTH_MAP[activeSection].map((verse, idx) => {
               const lines = (verse.lines as any)[language] && (verse.lines as any)[language].length > 0 
@@ -1139,26 +1131,14 @@ export const AartiSanctuary: React.FC<AartiSanctuaryProps> = ({
               );
             })}
 
-            {/* Single Clean Concluding Salutation */}
-            <div className="text-center pt-4 border-t border-amber-300/40">
-              <SahebBandagiFooter language={language} size="md" color={theme.sacredMaroon} />
-            </div>
           </div>
         ) : (
           /* Rendered Continuous Aarti */
           <div className="space-y-6 text-center">
-            <div className="text-center py-2 border-b border-amber-300/35">
-              <SatyanaamBanner language={language} size="md" color={theme.sacredMaroon} />
-            </div>
-
             <div className={`font-serif whitespace-pre-line leading-loose tracking-wide text-stone-900 dark:text-stone-100 font-medium ${
               fontSize === 'normal' ? 'text-base sm:text-lg' : fontSize === 'large' ? 'text-lg sm:text-xl font-bold' : 'text-xl sm:text-2xl font-bold'
             }`}>
               {currentText}
-            </div>
-
-            <div className="pt-4 border-t border-amber-300/40">
-              <SahebBandagiFooter language={language} size="md" color={theme.sacredMaroon} />
             </div>
           </div>
         )}

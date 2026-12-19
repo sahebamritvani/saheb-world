@@ -111,7 +111,11 @@ export async function checkForNewBuildVersion(force = false): Promise<{
   offline?: boolean;
   remoteBuildId?: string;
 }> {
-  if (typeof window === 'undefined' || !import.meta.env.PROD) {
+  if (
+    typeof window === 'undefined' ||
+    !import.meta.env.PROD ||
+    window.location.hostname.startsWith('ais-dev-')
+  ) {
     return { updated: false };
   }
   if (!navigator.onLine) {
@@ -179,7 +183,11 @@ export async function checkForNewBuildVersion(force = false): Promise<{
  * Registers automatic background version check listeners on visibility, focus, and network reconnect.
  */
 export function initAutoUpdateListeners(): () => void {
-  if (typeof window === 'undefined' || !import.meta.env.PROD) {
+  if (
+    typeof window === 'undefined' ||
+    !import.meta.env.PROD ||
+    window.location.hostname.startsWith('ais-dev-')
+  ) {
     return () => {};
   }
 
@@ -254,7 +262,14 @@ export async function manualCheckAndReloadUpdates(): Promise<'reloading' | 'offl
  * so immediate offline Airplane Mode works seamlessly even before a second online visit.
  */
 export async function warmAppShellOfflineFallback(): Promise<void> {
-  if (typeof window === 'undefined' || !('caches' in window) || !navigator.onLine) return;
+  if (
+    typeof window === 'undefined' ||
+    !('caches' in window) ||
+    !navigator.onLine ||
+    window.location.hostname.startsWith('ais-dev-')
+  ) {
+    return;
+  }
   try {
     const cache = await caches.open('sahebworld-html-shell');
     const urls = ['/', '/index.html'];

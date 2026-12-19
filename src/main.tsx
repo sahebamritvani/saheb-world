@@ -49,9 +49,13 @@ if (typeof window !== 'undefined') {
   });
 }
 
-// In dev preview, never register /sw.js (avoids 25+ parallel precache fetches triggering preview proxy rate limits).
-// Also unregister any stale previously-installed Service Workers and clear shell caches so Vite HMR/ESM stays clean.
-if (typeof window !== 'undefined' && !import.meta.env.PROD) {
+const isAiStudioDevPreview =
+  typeof window !== 'undefined' &&
+  (window.location.hostname.startsWith('ais-dev-') || !import.meta.env.PROD);
+
+// In dev preview (or ais-dev-* proxy host), never register /sw.js (avoids parallel precache bursts triggering "Rate exceeded").
+// Also unregister any stale previously-installed Service Workers and clear shell caches so preview stays fast and clean.
+if (typeof window !== 'undefined' && isAiStudioDevPreview) {
   try {
     clearStaleStaticCaches({ includeScriptureCache: false }).catch(() => {});
     if ('serviceWorker' in navigator) {
@@ -79,8 +83,8 @@ if (typeof window !== 'undefined' && !import.meta.env.PROD) {
   } catch {}
 }
 
-// Initialize persistent PWA Service Worker cleanly in production with automatic silent update reload
-if (typeof window !== 'undefined' && import.meta.env.PROD && 'serviceWorker' in navigator) {
+// Initialize persistent PWA Service Worker cleanly in production/shared hosts with automatic silent update reload
+if (typeof window !== 'undefined' && !isAiStudioDevPreview && import.meta.env.PROD && 'serviceWorker' in navigator) {
   try {
     let hadController = Boolean(navigator.serviceWorker.controller);
 

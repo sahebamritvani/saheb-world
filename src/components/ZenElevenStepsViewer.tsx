@@ -244,9 +244,6 @@ export const ZenElevenStepsViewer: React.FC<ZenElevenStepsViewerProps> = ({
               <div className="text-xl sm:text-2xl font-black leading-relaxed whitespace-pre-line">
                 {formatCoupletString(sakhi.text[language] || sakhi.text.hi)}
               </div>
-              <div className="text-xs text-amber-800 dark:text-amber-300 font-bold tracking-widest pt-2">
-                {SACRED_BRANDING.footer[language] || SACRED_BRANDING.footer.hi}
-              </div>
             </div>
 
             {/* Step 1 Crisp Translation (सरल अर्थ) */}
@@ -1006,9 +1003,6 @@ export const ZenElevenStepsViewer: React.FC<ZenElevenStepsViewerProps> = ({
             </div>
 
             <div className="space-y-2">
-              <span className="text-sm sm:text-base font-bold tracking-wide text-amber-700 dark:text-amber-300 whitespace-nowrap">
-                {SACRED_BRANDING.header[language] || SACRED_BRANDING.header.hi}
-              </span>
               <h3 className="text-xl sm:text-2xl font-black text-amber-900 dark:text-amber-100">
                 {elevenStepData.step11_blessingCertificate.title}
               </h3>

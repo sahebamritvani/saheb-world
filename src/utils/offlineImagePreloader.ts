@@ -3,7 +3,14 @@
  * Ensures 100% offline functionality in PWA and Android APK.
  */
 export async function prewarmSahebWorldMediaCache(): Promise<void> {
-  if (typeof window === 'undefined' || !('caches' in window) || !import.meta.env.PROD) return;
+  if (
+    typeof window === 'undefined' ||
+    !('caches' in window) ||
+    !import.meta.env.PROD ||
+    window.location.hostname.startsWith('ais-dev-')
+  ) {
+    return;
+  }
   try {
     const cache = await caches.open('saheb-world-media-v1');
     const imageUrls = [

@@ -651,20 +651,6 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
               </button>
             </div>
           </div>
-
-          {/* Satyanaam Badge Below Header */}
-          <div className="flex items-center justify-center">
-            <div
-              style={{ color: theme.sacredMaroon }}
-              className="flex flex-row items-center justify-center gap-3 sm:gap-5 text-lg sm:text-xl md:text-2xl font-black tracking-normal font-serif drop-shadow-xs"
-            >
-              <span className="shrink-0 text-xl sm:text-2xl select-none" aria-hidden="true">🌹</span>
-              <span className="whitespace-nowrap">
-                {language === 'pb' ? '।। ਸਤਯਨਾਮ ।।' : language === 'en' ? '|| Satyanaam ||' : '।। सत्यनाम ।।'}
-              </span>
-              <span className="shrink-0 text-xl sm:text-2xl select-none" aria-hidden="true">🌹</span>
-            </div>
-          </div>
         </div>
 
         {/* Toast Alert */}
