@@ -16,7 +16,7 @@ import { satyanaamAudio } from '../services/audioDhun';
 import { sacredHaptics } from '../services/haptics';
 import { triggerBlobDownload } from '../services/quoteCardGenerator';
 import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
-import { drawSatyanaamBannerOnCanvas, drawSahebBandagiFooterOnCanvas } from '../utils/sacredCanvasEmblems';
+import { drawSatyanaamBannerOnCanvas, drawSahebBandagiFooterOnCanvas, preloadSacredCanvasEmblems } from '../utils/sacredCanvasEmblems';
 
 interface ShareAppModalProps {
   isOpen: boolean;
@@ -249,6 +249,7 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({
       drawCornerDot(width - 40, height - 40);
 
       // 3. Top Header: 3D Golden Filigree & Blooming Rose Emblem
+      await preloadSacredCanvasEmblems();
       drawSatyanaamBannerOnCanvas(ctx, width / 2, 126, {
         language,
         color: sacredMaroon,

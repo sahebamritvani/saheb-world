@@ -1,5 +1,6 @@
 import React from 'react';
 import { Language, SACRED_BRANDING } from '../types';
+import { GoldenRoseFiligreeIcon } from './SacredIcons';
 
 interface SacredLoaderProps {
   language?: Language;
@@ -39,9 +40,7 @@ export const SacredLoader: React.FC<SacredLoaderProps> = ({
         <div className="relative flex items-center justify-center w-16 h-16 mb-4">
           <div className="absolute inset-0 rounded-full border-2 border-amber-500/20" />
           <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-amber-600 border-r-amber-500 animate-spin" />
-          <span className="text-xl select-none" aria-hidden="true">
-            🪷
-          </span>
+          <GoldenRoseFiligreeIcon size={28} />
         </div>
         <p className="text-sm sm:text-base font-serif font-black tracking-wide text-amber-950 dark:text-amber-200">
           {defaultTitle}

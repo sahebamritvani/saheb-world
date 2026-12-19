@@ -31,6 +31,8 @@ import {
 import type { AdminGranthSlotId } from './services/adminSlotInjectorStore';
 import { isAdminAuthenticated } from './services/adminAuth';
 import { processPendingGoogleRedirectResult } from './services/seekerProfileService';
+import { buildGoldenRoseFiligreeSvg, buildBandagiHandsRoseSvg } from './utils/sacredSvgArtwork';
+
 const SAHEB_BADGE_LABELS: Record<string, { satyanaam: string; bandagi: string }> = {
   hi: { satyanaam: '॥ सत्यनाम ॥', bandagi: '॥ साहेब बंदगी साहेब ॥' },
   pb: { satyanaam: '॥ ਸਤਯਨਾਮ ॥', bandagi: '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥' },
@@ -38,39 +40,111 @@ const SAHEB_BADGE_LABELS: Record<string, { satyanaam: string; bandagi: string }>
   en: { satyanaam: '॥ Satyanaam ॥', bandagi: '॥ Saheb Bandagi Saheb ॥' },
 };
 
+let inlineEmblemUidCounter = 0;
+
 const GlobalSahebBadgeReplacer: React.FC<{ language: string }> = ({ language }) => {
+  const injectedSpansRef = React.useRef<WeakMap<Text, HTMLSpanElement>>(new WeakMap());
+
   useEffect(() => {
     const labels = SAHEB_BADGE_LABELS[language] || SAHEB_BADGE_LABELS.hi;
+    const injectedSpans = injectedSpansRef.current;
 
-    const createBadge = (type: 'satyanaam' | 'bandagi') => {
-      const text = labels[type];
-      const leftIcon = type === 'satyanaam' ? '🌹' : '🙏';
-      const rightIcon = type === 'satyanaam' ? '🌹' : '🪷';
-      return `<span data-saheb-badge="${type}" class="inline-flex items-center gap-1.5 px-2 py-0.5 mx-0.5 rounded-full bg-gradient-to-b from-[#fffef9] to-[#f6edd2] border-2 border-[#c69c2b] ring-1 ring-inset ring-[#e8cb73] text-[#7a5200] font-bold text-[11px] leading-tight align-middle select-none whitespace-nowrap shadow-sm"><span class="text-[10px]">${leftIcon}</span><span>${text}</span><span class="text-[10px]">${rightIcon}</span></span>`;
+    // Live-update any already-replaced phrase labels when active language changes
+    document.querySelectorAll('[data-saheb-phrase="satyanaam"]').forEach((el) => {
+      if (el.textContent !== labels.satyanaam) {
+        el.textContent = labels.satyanaam;
+      }
+    });
+    document.querySelectorAll('[data-saheb-phrase="bandagi"]').forEach((el) => {
+      if (el.textContent !== labels.bandagi) {
+        el.textContent = labels.bandagi;
+      }
+    });
+
+    const createInlineEmblem = (type: 'satyanaam' | 'bandagi') => {
+      const uid1 = `g${++inlineEmblemUidCounter}`;
+      const uid2 = `g${++inlineEmblemUidCounter}`;
+      if (type === 'satyanaam') {
+        const leftRose = buildGoldenRoseFiligreeSvg({ idPrefix: uid1, flip: false, width: 18, height: 18 });
+        const rightRose = buildGoldenRoseFiligreeSvg({ idPrefix: uid2, flip: true, width: 18, height: 18 });
+        return `<span data-saheb-badge="satyanaam" class="inline-flex items-center gap-1 mx-0.5 text-[#8b6508] dark:text-[#f6d365] font-bold font-serif leading-tight align-middle select-none whitespace-nowrap">${leftRose}<span data-saheb-phrase="satyanaam">${labels.satyanaam}</span>${rightRose}</span>`;
+      }
+      const leftHands = buildBandagiHandsRoseSvg({ idPrefix: uid1, flip: false, width: 18, height: 18 });
+      const rightHands = buildBandagiHandsRoseSvg({ idPrefix: uid2, flip: true, width: 18, height: 18 });
+      return `<span data-saheb-badge="bandagi" class="inline-flex items-center gap-1 mx-0.5 text-[#8b6508] dark:text-[#f6d365] font-bold font-serif leading-tight align-middle select-none whitespace-nowrap">${leftHands}<span data-saheb-phrase="bandagi">${labels.bandagi}</span>${rightHands}</span>`;
     };
 
-    const satyanaamRegex = /(?:🌹\s*)?॥\s*(?:सत्यनाम|ਸਤਯਨਾਮ|सतਯਨਾਮ|Satyanaam)\s*॥(?:\s*🌹)?/gi;
-    const bandagiRegex = /(?:🙏\s*)?॥\s*(?:साहेब\s*बंदगी\s*साहेब|ਸਾਹੇਬ\s*ਬੰਦਗੀ\s*ਸਾਹੇਬ|Saheb\s*Bandagi\s*Saheb)\s*॥(?:\s*[🙏🪷])?/gi;
+    const createInlineIcon = (kind: 'rose' | 'bandagi') => {
+      const uid = `gi${++inlineEmblemUidCounter}`;
+      const svg =
+        kind === 'rose'
+          ? buildGoldenRoseFiligreeSvg({ idPrefix: uid, flip: false, width: 16, height: 16 })
+          : buildBandagiHandsRoseSvg({ idPrefix: uid, flip: false, width: 16, height: 16 });
+      return `<span data-saheb-badge="icon-${kind}" class="inline-flex items-center align-middle select-none mx-0.5">${svg}</span>`;
+    };
 
-    const replaceEmojis = (rootNode: Node) => {
+    const satyanaamPattern = '(?:🌹\\s*)*(?:॥|।।|\\|\\|)\\s*(?:सत्यनाम|ਸਤਯਨਾਮ|सतਯਨਾਮ|Satyanaam)\\s*(?:॥|।।|\\|\\|)(?:\\s*🌹)*';
+    const bandagiPattern = '(?:[🙏🪷🌹]\\s*)*(?:॥|।।|\\|\\|)\\s*(?:साहेब\\s*बंदगी\\s*साहेब|ਸਾਹੇਬ\\s*ਬੰਦਗੀ\\s*ਸਾਹੇਬ|Saheb\\s*Bandagi\\s*Saheb)\\s*(?:॥|।।|\\|\\|)(?:\\s*[🙏🪷🌹])*';
+    const combinedRegex = new RegExp(`(${satyanaamPattern})|(${bandagiPattern})|(🌹)|(🙏)|(🪷)`, 'gi');
+
+    const SKIP_TAGS = new Set(['INPUT', 'TEXTAREA', 'OPTION', 'SELECT', 'SCRIPT', 'STYLE', 'CODE', 'PRE', 'TITLE', 'SVG']);
+
+    let isMutating = false;
+
+    const cleanupInjectedForNode = (node: Node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const paired = injectedSpans.get(node as Text);
+        if (paired) {
+          if (paired.parentNode) paired.parentNode.removeChild(paired);
+          injectedSpans.delete(node as Text);
+        }
+        return;
+      }
+      if (node instanceof Element) {
+        const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+        let cur: Node | null;
+        while ((cur = walker.nextNode())) {
+          const paired = injectedSpans.get(cur as Text);
+          if (paired) {
+            if (paired.parentNode) paired.parentNode.removeChild(paired);
+            injectedSpans.delete(cur as Text);
+          }
+        }
+      }
+    };
+
+    const replaceEmojis = (rootNode: Node, fromCharacterData = false) => {
+      if (!rootNode.isConnected) return;
+
       if (
         rootNode.parentElement &&
-        (['INPUT', 'TEXTAREA', 'SCRIPT', 'STYLE', 'CODE', 'PRE'].includes(rootNode.parentElement.tagName) ||
-          rootNode.parentElement.closest('[data-saheb-badge]') ||
+        (SKIP_TAGS.has(rootNode.parentElement.tagName.toUpperCase()) ||
+          rootNode.parentElement.closest('svg, option, select, [data-saheb-badge]') ||
           rootNode.parentElement.isContentEditable)
       ) {
         return;
       }
 
-      if (rootNode instanceof Element && rootNode.shadowRoot) {
-        rootNode.shadowRoot.childNodes.forEach(replaceEmojis);
+      if (rootNode instanceof Element) {
+        if (SKIP_TAGS.has(rootNode.tagName.toUpperCase()) || rootNode.hasAttribute('data-saheb-badge')) {
+          return;
+        }
       }
 
-      if (rootNode.nodeType === Node.TEXT_NODE && rootNode.nodeValue) {
-        const val = rootNode.nodeValue;
+      if (rootNode.nodeType === Node.TEXT_NODE) {
+        const textNode = rootNode as Text;
+        const val = textNode.nodeValue;
+        if (!val) {
+          if (fromCharacterData && injectedSpans.has(textNode)) {
+            cleanupInjectedForNode(textNode);
+          }
+          return;
+        }
+
         if (
           val.includes('🌹') ||
           val.includes('🙏') ||
+          val.includes('🪷') ||
           val.includes('सत्यनाम') ||
           val.includes('ਸਤਯਨਾਮ') ||
           val.includes('Satyanaam') ||
@@ -78,34 +152,64 @@ const GlobalSahebBadgeReplacer: React.FC<{ language: string }> = ({ language }) 
           val.includes('ਬੰਦਗੀ') ||
           val.includes('Bandagi')
         ) {
-          const replaced = val
-            .replace(satyanaamRegex, createBadge('satyanaam'))
-            .replace(bandagiRegex, createBadge('bandagi'));
+          combinedRegex.lastIndex = 0;
+          const replaced = val.replace(combinedRegex, (_full, gSatyanaam, gBandagi, gRose, gPray, gLotus) => {
+            if (gSatyanaam) return createInlineEmblem('satyanaam');
+            if (gBandagi) return createInlineEmblem('bandagi');
+            if (gRose || gLotus) return createInlineIcon('rose');
+            if (gPray) return createInlineIcon('bandagi');
+            return _full;
+          });
 
-          if (replaced !== val) {
+          if (replaced !== val && textNode.parentNode) {
+            cleanupInjectedForNode(textNode);
             const span = document.createElement('span');
+            span.setAttribute('data-saheb-badge', 'inline-wrapper');
             span.innerHTML = replaced;
-            rootNode.parentNode?.replaceChild(span, rootNode);
+            textNode.parentNode.insertBefore(span, textNode);
+            textNode.nodeValue = '';
+            injectedSpans.set(textNode, span);
+          } else {
+            cleanupInjectedForNode(textNode);
           }
+        } else {
+          cleanupInjectedForNode(textNode);
         }
       } else {
-        nodeChildren(rootNode).forEach(replaceEmojis);
+        Array.from(rootNode.childNodes).forEach((child) => replaceEmojis(child, false));
       }
     };
 
-    const nodeChildren = (n: Node) => Array.from(n.childNodes);
-
-    replaceEmojis(document.body);
-    const timer = setTimeout(() => replaceEmojis(document.body), 500);
-
     const observer = new MutationObserver((mutations) => {
-      mutations.forEach((m) => {
-        m.addedNodes.forEach(replaceEmojis);
-        if (m.type === 'characterData' && m.target) {
-          replaceEmojis(m.target);
-        }
-      });
+      if (isMutating) return;
+      isMutating = true;
+      try {
+        mutations.forEach((m) => {
+          m.removedNodes.forEach(cleanupInjectedForNode);
+          m.addedNodes.forEach((n) => replaceEmojis(n, false));
+          if (m.type === 'characterData' && m.target) {
+            replaceEmojis(m.target, true);
+          }
+        });
+      } finally {
+        observer.takeRecords();
+        isMutating = false;
+      }
     });
+
+    const runPass = () => {
+      if (isMutating) return;
+      isMutating = true;
+      try {
+        replaceEmojis(document.body);
+      } finally {
+        observer.takeRecords();
+        isMutating = false;
+      }
+    };
+
+    runPass();
+    const timer = window.setTimeout(runPass, 500);
 
     observer.observe(document.body, {
       childList: true,
@@ -114,7 +218,7 @@ const GlobalSahebBadgeReplacer: React.FC<{ language: string }> = ({ language }) 
     });
 
     return () => {
-      clearTimeout(timer);
+      window.clearTimeout(timer);
       observer.disconnect();
     };
   }, [language]);
@@ -545,7 +649,14 @@ function MainApp() {
   // Defer hydrating full 1009-sakhi & admin slot vaults until after initial frame settles
   useEffect(() => {
     let active = true;
-    const timer = window.setTimeout(() => {
+    const slotTimer = window.setTimeout(() => {
+      import('./services/adminSlotInjectorStore')
+        .then((mod) => {
+          if (active) setSlotStoreMod(mod);
+        })
+        .catch(() => {});
+    }, 4800);
+    const sakhiTimer = window.setTimeout(() => {
       loadFullSakhisModule()
         .then((mod) => {
           if (!active) return;
@@ -553,15 +664,11 @@ function MainApp() {
           setActiveSakhi((prev) => (prev.id === 'sakhi-1' ? mod.getDailyPawanSakhi(dailyDate) : prev));
         })
         .catch(() => {});
-      import('./services/adminSlotInjectorStore')
-        .then((mod) => {
-          if (active) setSlotStoreMod(mod);
-        })
-        .catch(() => {});
-    }, 3000);
+    }, 5800);
     return () => {
       active = false;
-      window.clearTimeout(timer);
+      window.clearTimeout(slotTimer);
+      window.clearTimeout(sakhiTimer);
     };
   }, []);
 

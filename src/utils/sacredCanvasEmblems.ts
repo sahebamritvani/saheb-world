@@ -1,4 +1,8 @@
 import { Language } from '../types';
+import {
+  buildGoldenRoseFiligreeSvg,
+  buildBandagiHandsRoseSvg,
+} from './sacredSvgArtwork';
 
 export function stripSacredEmojis(raw: string): string {
   return (raw || '')
@@ -19,75 +23,246 @@ export function getCleanSahebBandagiText(language: Language = 'hi'): string {
   return '॥ साहेब बंदगी साहेब ॥';
 }
 
-export function drawGoldenRoseFiligreeOnCanvas(): void {}
-export function drawBandagiLotusHandsOnCanvas(): void {}
+function isBrightHexColor(hex?: string): boolean {
+  if (!hex || typeof hex !== 'string') return false;
+  const clean = hex.trim();
+  const match = clean.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if (!match) return false;
+  let full = match[1];
+  if (full.length === 3) {
+    full = full.split('').map((c) => c + c).join('');
+  }
+  const r = parseInt(full.slice(0, 2), 16) / 255;
+  const g = parseInt(full.slice(2, 4), 16) / 255;
+  const b = parseInt(full.slice(4, 6), 16) / 255;
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return luminance > 0.45;
+}
 
-function drawPillBadgeOnCanvas(
+// ============================================================================
+// Offscreen Pre-Rendered 3D SVG -> Canvas Emblem Cache
+// ============================================================================
+
+const RASTER_SIZE = 192;
+
+interface EmblemCache {
+  roseLeft: HTMLCanvasElement | null;
+  roseRight: HTMLCanvasElement | null;
+  bandagiLeft: HTMLCanvasElement | null;
+  bandagiRight: HTMLCanvasElement | null;
+  promise: Promise<void> | null;
+}
+
+const emblemCache: EmblemCache = {
+  roseLeft: null,
+  roseRight: null,
+  bandagiLeft: null,
+  bandagiRight: null,
+  promise: null,
+};
+
+function rasterizeSvgToOffscreenCanvas(svgMarkup: string): Promise<HTMLCanvasElement | null> {
+  if (typeof window === 'undefined' || typeof Image === 'undefined' || typeof document === 'undefined') {
+    return Promise.resolve(null);
+  }
+  return new Promise((resolve) => {
+    try {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const off = document.createElement('canvas');
+          off.width = RASTER_SIZE;
+          off.height = RASTER_SIZE;
+          const octx = off.getContext('2d');
+          if (octx) {
+            octx.clearRect(0, 0, RASTER_SIZE, RASTER_SIZE);
+            octx.drawImage(img, 0, 0, RASTER_SIZE, RASTER_SIZE);
+            resolve(off);
+            return;
+          }
+        } catch {}
+        resolve(null);
+      };
+      img.onerror = () => resolve(null);
+      img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgMarkup)}`;
+    } catch {
+      resolve(null);
+    }
+  });
+}
+
+export function preloadSacredCanvasEmblems(): Promise<void> {
+  if (typeof window === 'undefined') return Promise.resolve();
+  if (
+    emblemCache.roseLeft &&
+    emblemCache.roseRight &&
+    emblemCache.bandagiLeft &&
+    emblemCache.bandagiRight
+  ) {
+    return Promise.resolve();
+  }
+  if (emblemCache.promise) return emblemCache.promise;
+
+  emblemCache.promise = Promise.all([
+    rasterizeSvgToOffscreenCanvas(
+      buildGoldenRoseFiligreeSvg({ idPrefix: 'cvs-rl', flip: false, width: RASTER_SIZE, height: RASTER_SIZE })
+    ),
+    rasterizeSvgToOffscreenCanvas(
+      buildGoldenRoseFiligreeSvg({ idPrefix: 'cvs-rr', flip: true, width: RASTER_SIZE, height: RASTER_SIZE })
+    ),
+    rasterizeSvgToOffscreenCanvas(
+      buildBandagiHandsRoseSvg({ idPrefix: 'cvs-bl', flip: false, width: RASTER_SIZE, height: RASTER_SIZE })
+    ),
+    rasterizeSvgToOffscreenCanvas(
+      buildBandagiHandsRoseSvg({ idPrefix: 'cvs-br', flip: true, width: RASTER_SIZE, height: RASTER_SIZE })
+    ),
+  ]).then(([rl, rr, bl, br]) => {
+    emblemCache.roseLeft = rl;
+    emblemCache.roseRight = rr;
+    emblemCache.bandagiLeft = bl;
+    emblemCache.bandagiRight = br;
+  });
+
+  return emblemCache.promise;
+}
+
+if (typeof window !== 'undefined') {
+  preloadSacredCanvasEmblems().catch(() => {});
+}
+
+// ============================================================================
+// Canvas Procedural Fallbacks (in case first synchronous draw precedes SVG decode)
+// ============================================================================
+
+function drawFallbackRoseOrnament(
   ctx: CanvasRenderingContext2D,
-  centerX: number,
-  y: number,
-  badgeText: string,
-  fontSize: number
+  cx: number,
+  cy: number,
+  size: number,
+  flip: boolean
 ): void {
   ctx.save();
-  ctx.font = `bold ${fontSize}px "Noto Serif Devanagari", "Noto Sans Gurmukhi", serif`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
+  ctx.translate(cx, cy);
+  if (flip) ctx.scale(-1, 1);
+  const r = size * 0.28;
 
-  const metrics = ctx.measureText(badgeText);
-  const padX = fontSize * 0.9;
-  const boxW = metrics.width + padX * 2;
-  const boxH = fontSize * 1.9;
-  const x = centerX - boxW / 2;
-  const top = y - boxH / 2;
-  const r = boxH / 2;
-
+  // Ambient halo
+  const halo = ctx.createRadialGradient(0, 0, r * 0.2, 0, 0, r * 1.9);
+  halo.addColorStop(0, 'rgba(255, 243, 176, 0.75)');
+  halo.addColorStop(1, 'rgba(212, 175, 55, 0)');
+  ctx.fillStyle = halo;
   ctx.beginPath();
-  ctx.moveTo(x + r, top);
-  ctx.lineTo(x + boxW - r, top);
-  ctx.quadraticCurveTo(x + boxW, top, x + boxW, top + r);
-  ctx.lineTo(x + boxW, top + boxH - r);
-  ctx.quadraticCurveTo(x + boxW, top + boxH, x + boxW - r, top + boxH);
-  ctx.lineTo(x + r, top + boxH);
-  ctx.quadraticCurveTo(x, top + boxH, x, top + boxH - r);
-  ctx.lineTo(x, top + r);
-  ctx.quadraticCurveTo(x, top, x + r, top);
-  ctx.closePath();
-
-  // Soft ivory-cream gradient background (Style D)
-  const grad = ctx.createLinearGradient(x, top, x, top + boxH);
-  grad.addColorStop(0, '#fffef9');
-  grad.addColorStop(1, '#f6edd2');
-  ctx.fillStyle = grad;
+  ctx.arc(0, 0, r * 1.9, 0, Math.PI * 2);
   ctx.fill();
 
-  // Outer metallic gold border
-  ctx.lineWidth = Math.max(2, fontSize * 0.08);
-  ctx.strokeStyle = '#c69c2b';
-  ctx.stroke();
-
-  // Inner gold ring inset
-  ctx.lineWidth = 1;
-  ctx.strokeStyle = '#e8cb73';
+  // Golden Filigree Scroll
+  ctx.strokeStyle = '#d4af37';
+  ctx.lineWidth = Math.max(1.5, size * 0.055);
+  ctx.lineCap = 'round';
   ctx.beginPath();
-  const inset = 3;
-  ctx.moveTo(x + r + inset, top + inset);
-  ctx.lineTo(x + boxW - r - inset, top + inset);
-  ctx.quadraticCurveTo(x + boxW - inset, top + inset, x + boxW - inset, top + r + inset);
-  ctx.lineTo(x + boxW - inset, top + boxH - r - inset);
-  ctx.quadraticCurveTo(x + boxW - inset, top + boxH - inset, x + boxW - r - inset, top + boxH - inset);
-  ctx.lineTo(x + r + inset, top + boxH - inset);
-  ctx.quadraticCurveTo(x + inset, top + boxH - inset, x + inset, top + boxH - r - inset);
-  ctx.lineTo(x + inset, top + r + inset);
-  ctx.quadraticCurveTo(x + inset, top + inset, x + r + inset, top + inset);
-  ctx.closePath();
+  ctx.moveTo(-size * 0.34, size * 0.22);
+  ctx.quadraticCurveTo(0, size * 0.42, size * 0.34, size * 0.16);
   ctx.stroke();
 
-  // Rich golden-brown bold typography (Style D)
-  ctx.fillStyle = '#7a5200';
-  ctx.fillText(badgeText, centerX, y);
+  // Crimson Rosebud
+  const rg = ctx.createRadialGradient(-r * 0.2, -r * 0.2, r * 0.1, 0, 0, r);
+  rg.addColorStop(0, '#fda4af');
+  rg.addColorStop(0.45, '#e11d48');
+  rg.addColorStop(1, '#881337');
+  ctx.fillStyle = rg;
+  ctx.beginPath();
+  ctx.arc(0, -size * 0.05, r, 0, Math.PI * 2);
+  ctx.fill();
   ctx.restore();
 }
+
+function drawFallbackBandagiHands(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  size: number,
+  flip: boolean
+): void {
+  ctx.save();
+  ctx.translate(cx, cy);
+  if (flip) ctx.scale(-1, 1);
+  const r = size * 0.42;
+
+  // Sunburst halo
+  const halo = ctx.createRadialGradient(0, -size * 0.05, r * 0.1, 0, -size * 0.05, r * 1.2);
+  halo.addColorStop(0, 'rgba(255, 251, 235, 0.92)');
+  halo.addColorStop(0.6, 'rgba(253, 230, 138, 0.45)');
+  halo.addColorStop(1, 'rgba(212, 175, 55, 0)');
+  ctx.fillStyle = halo;
+  ctx.beginPath();
+  ctx.arc(0, -size * 0.05, r * 1.2, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Ivory-gold folded hands
+  const palmGrad = ctx.createLinearGradient(0, -r * 0.8, 0, r * 0.5);
+  palmGrad.addColorStop(0, '#fffdf9');
+  palmGrad.addColorStop(1, '#ca9239');
+  ctx.fillStyle = palmGrad;
+  ctx.strokeStyle = '#8b5a10';
+  ctx.lineWidth = Math.max(1, size * 0.025);
+  ctx.beginPath();
+  ctx.moveTo(0, -r * 0.78);
+  ctx.lineTo(-r * 0.36, r * 0.42);
+  ctx.lineTo(r * 0.36, r * 0.42);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Gold cuff
+  ctx.fillStyle = '#d4af37';
+  ctx.fillRect(-r * 0.34, r * 0.4, r * 0.68, r * 0.22);
+
+  // Crimson roses
+  ctx.fillStyle = '#e11d48';
+  ctx.beginPath();
+  ctx.arc(-r * 0.45, r * 0.52, r * 0.22, 0, Math.PI * 2);
+  ctx.arc(r * 0.45, r * 0.52, r * 0.22, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+export function drawGoldenRoseFiligreeOnCanvas(
+  ctx: CanvasRenderingContext2D,
+  centerX: number,
+  centerY: number,
+  opts?: { size?: number; flip?: boolean }
+): void {
+  const size = opts?.size || 40;
+  const flip = Boolean(opts?.flip);
+  const cached = flip ? emblemCache.roseRight : emblemCache.roseLeft;
+  if (cached) {
+    ctx.drawImage(cached, centerX - size / 2, centerY - size / 2, size, size);
+  } else {
+    preloadSacredCanvasEmblems().catch(() => {});
+    drawFallbackRoseOrnament(ctx, centerX, centerY, size, flip);
+  }
+}
+
+export function drawBandagiLotusHandsOnCanvas(
+  ctx: CanvasRenderingContext2D,
+  centerX: number,
+  centerY: number,
+  opts?: { size?: number; flip?: boolean }
+): void {
+  const size = opts?.size || 40;
+  const flip = Boolean(opts?.flip);
+  const cached = flip ? emblemCache.bandagiRight : emblemCache.bandagiLeft;
+  if (cached) {
+    ctx.drawImage(cached, centerX - size / 2, centerY - size / 2, size, size);
+  } else {
+    preloadSacredCanvasEmblems().catch(() => {});
+    drawFallbackBandagiHands(ctx, centerX, centerY, size, flip);
+  }
+}
+
+// ============================================================================
+// Unboxed Banner & Footer Canvas Renderers (ZERO pill-box borders or backgrounds)
+// ============================================================================
 
 export function drawSatyanaamBannerOnCanvas(
   ctx: CanvasRenderingContext2D,
@@ -107,9 +282,38 @@ export function drawSatyanaamBannerOnCanvas(
     lang = opts.language || 'hi';
   }
 
-  const cleanText = getCleanSatyanaamText(lang);
-  const fontSize = opts.fontSize || 22;
-  drawPillBadgeOnCanvas(ctx, centerX, y, `🌹 ${cleanText} 🌹`, fontSize);
+  const cleanText =
+    typeof rawTextOrOpts === 'string' && rawTextOrOpts.trim()
+      ? stripSacredEmojis(rawTextOrOpts)
+      : getCleanSatyanaamText(lang);
+  const fontSize = Number(opts.fontSize) || 26;
+  const iconScale = Number(opts.iconScale) || 1;
+  const iconSize = Math.round(fontSize * 1.48 * iconScale);
+  const gap = Math.round(fontSize * 0.42);
+  const textColor = isBrightHexColor(opts.color) ? opts.color : '#8b6508';
+
+  ctx.save();
+  ctx.font = `bold ${fontSize}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  const metrics = ctx.measureText(cleanText);
+  const textW = metrics.width;
+  const leftIconX = centerX - textW / 2 - gap - iconSize / 2;
+  const rightIconX = centerX + textW / 2 + gap + iconSize / 2;
+
+  // Symmetrical 3D Golden Rose & Filigree Ornaments (left & right)
+  drawGoldenRoseFiligreeOnCanvas(ctx, leftIconX, y, { size: iconSize, flip: false });
+  drawGoldenRoseFiligreeOnCanvas(ctx, rightIconX, y, { size: iconSize, flip: true });
+
+  // Unboxed Royal Golden-Brown Calligraphy
+  if (opts.shadow) {
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
+    ctx.shadowBlur = 8;
+  }
+  ctx.fillStyle = textColor;
+  ctx.fillText(cleanText, centerX, y);
+  ctx.restore();
 }
 
 export function drawSahebBandagiFooterOnCanvas(
@@ -130,9 +334,38 @@ export function drawSahebBandagiFooterOnCanvas(
     lang = opts.language || 'hi';
   }
 
-  const cleanText = getCleanSahebBandagiText(lang);
-  const fontSize = opts.fontSize || 20;
-  drawPillBadgeOnCanvas(ctx, centerX, y, `🙏 ${cleanText} 🪷`, fontSize);
+  const cleanText =
+    typeof rawTextOrOpts === 'string' && rawTextOrOpts.trim()
+      ? stripSacredEmojis(rawTextOrOpts)
+      : getCleanSahebBandagiText(lang);
+  const fontSize = Number(opts.fontSize) || 24;
+  const iconScale = Number(opts.iconScale) || 1;
+  const iconSize = Math.round(fontSize * 1.48 * iconScale);
+  const gap = Math.round(fontSize * 0.42);
+  const textColor = isBrightHexColor(opts.color) ? opts.color : '#8b6508';
+
+  ctx.save();
+  ctx.font = `bold ${fontSize}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  const metrics = ctx.measureText(cleanText);
+  const textW = metrics.width;
+  const leftIconX = centerX - textW / 2 - gap - iconSize / 2;
+  const rightIconX = centerX + textW / 2 + gap + iconSize / 2;
+
+  // Symmetrical 3D Bandagi Hands with Crimson Roses & Sunburst Halo (left & right)
+  drawBandagiLotusHandsOnCanvas(ctx, leftIconX, y, { size: iconSize, flip: false });
+  drawBandagiLotusHandsOnCanvas(ctx, rightIconX, y, { size: iconSize, flip: true });
+
+  // Unboxed Royal Golden-Brown Calligraphy
+  if (opts.shadow) {
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
+    ctx.shadowBlur = 8;
+  }
+  ctx.fillStyle = textColor;
+  ctx.fillText(cleanText, centerX, y);
+  ctx.restore();
 }
 
 export const drawSahebBandagiTextOnCanvas = drawSahebBandagiFooterOnCanvas;

@@ -1,22 +1,20 @@
 import { Language } from '../types';
 import { formatCoupletIntoTwoLines, formatCoupletString } from '../utils/textSanitizer';
+import {
+  drawSatyanaamBannerOnCanvas,
+  drawSahebBandagiFooterOnCanvas,
+  drawGoldenRoseFiligreeOnCanvas,
+  preloadSacredCanvasEmblems,
+} from '../utils/sacredCanvasEmblems';
 
 /**
  * Standardized Sacred Share Template across the entire Saheb World App
- * Strictly enforces:
- * - Top Header: "🌹 ।। सत्यनाम ।। 🌹" (HI), "🌹 ।। ਸਤਯਨਾਮ ।। 🌹" (PB), "🌹 || Satyanaam || 🌹" (EN)
- * - Center Doha: 2 distinct lines, bold maroon text, ending with proper double vertical bar (॥)
- * - Attribution Line right below Doha: "— सतगुरु कबीर साहेब" (HI), "— ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ" (PB), "— Satguru Kabir Saheb" (EN)
- * - Clean Unified Footer (no duplicate branding):
- *   HI: "सौजन्यः साहेब वर्ल्ड साधक परिवार (Saheb World)\n।। साहेब बंदगी साहेब ।। 🙏"
- *   PB: "ਸੌਜੰਨਿਆ: ਸਾਹੇਬ ਵਰਲਡ ਸਾਧਕ ਪਰਿਵਾਰ (Saheb World)\n।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏"
- *   EN: "Courtesy: Saheb World Sadhak Parivar\n|| Saheb Bandagi Saheb || 🙏"
  */
 export const SACRED_SHARE_TEMPLATE = {
   header: {
     hi: '॥ सत्यनाम ॥',
     pb: '॥ ਸਤਯਨਾਮ ॥',
-    en: '|| Satyanaam ||',
+    en: '॥ Satyanaam ॥',
   },
   attribution: {
     hi: '— सतगुरु कबीर साहेब',
@@ -24,9 +22,9 @@ export const SACRED_SHARE_TEMPLATE = {
     en: '— Satguru Kabir Saheb',
   },
   footer: {
-    hi: '॥ सत्यनाम ॥ — Saheb World (सतगुरु कबीर स्वाध्याय)\n।। साहेब बंदगी साहेब ।।',
-    pb: '॥ ਸਤਯਨਾਮ ॥ — Saheb World (ਸਤਗੁਰੂ ਕਬੀਰ ਸਵਾਧਿਆਇ)\n।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।',
-    en: '|| Satyanaam || — Saheb World (Satguru Kabir Swadhyay)\n|| Saheb Bandagi Saheb ||',
+    hi: '॥ सत्यनाम ॥ — Saheb World (सतगुरु कबीर स्वाध्याय)\n॥ साहेब बंदगी साहेब ॥',
+    pb: '॥ ਸਤਯਨਾਮ ॥ — Saheb World (ਸਤਗੁਰੂ ਕਬੀਰ ਸਵਾਧਿਆਇ)\n॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥',
+    en: '॥ Satyanaam ॥ — Saheb World (Satguru Kabir Swadhyay)\n॥ Saheb Bandagi Saheb ॥',
   },
 } as const;
 
@@ -69,11 +67,11 @@ export function buildStandardShareText(options: StandardShareOptions): string {
       .replace(/\s*\(Saheb World\)$/i, '')
       .trim();
     if (language === 'pb') {
-      footerText = `ਸੌਜਨਯ: ${cleaned}\n॥ ਸਤਯਨਾਮ ॥ — Saheb World (ਸਤਗੁਰੂ ਕਬੀਰ ਸਵਾਧਿਆਇ)\n।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।`;
+      footerText = `ਸੌਜਨਯ: ${cleaned}\n॥ ਸਤਯਨਾਮ ॥ — Saheb World (ਸਤਗੁਰੂ ਕਬੀਰ ਸਵਾਧਿਆਇ)\n॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥`;
     } else if (language === 'en') {
-      footerText = `Courtesy: ${cleaned}\n|| Satyanaam || — Saheb World (Satguru Kabir Swadhyay)\n|| Saheb Bandagi Saheb ||`;
+      footerText = `Courtesy: ${cleaned}\n॥ Satyanaam ॥ — Saheb World (Satguru Kabir Swadhyay)\n॥ Saheb Bandagi Saheb ॥`;
     } else {
-      footerText = `सौजन्य: ${cleaned}\n॥ सत्यनाम ॥ — Saheb World (सतगुरु कबीर स्वाध्याय)\n।। साहेब बंदगी साहेब ।।`;
+      footerText = `सौजन्य: ${cleaned}\n॥ सत्यनाम ॥ — Saheb World (सतगुरु कबीर स्वाध्याय)\n॥ साहेब बंदगी साहेब ॥`;
     }
   } else {
     footerText = SACRED_SHARE_TEMPLATE.footer[language] || SACRED_SHARE_TEMPLATE.footer.hi;
@@ -168,6 +166,7 @@ export async function renderStandardDohaCanvas(
   if (!ctx) throw new Error('Canvas 2D context not available');
 
   try {
+    await preloadSacredCanvasEmblems();
     if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) {
       await document.fonts.ready;
     }
@@ -240,30 +239,27 @@ export async function renderStandardDohaCanvas(
     }
   } catch {}
 
-  // 4. Top Header: "🌹 ।। सत्यनाम ।। 🌹"
-  ctx.fillStyle = '#6B1D1D';
-  ctx.font = `bold 42px ${serifFont}`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'top';
-  ctx.fillText(SACRED_SHARE_TEMPLATE.header[language], width / 2, 112);
+  // 4. Top Header: 3D Golden Rose & Filigree Ornament flanking ॥ सत्यनाम ॥
+  drawSatyanaamBannerOnCanvas(ctx, width / 2, 130, {
+    language,
+    color: '#8b6508',
+    fontSize: 40,
+  });
 
   // Decorative divider below header
   ctx.strokeStyle = 'rgba(217, 119, 6, 0.45)';
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(width / 2 - 160, 172);
-  ctx.lineTo(width / 2 - 22, 172);
+  ctx.moveTo(width / 2 - 160, 174);
+  ctx.lineTo(width / 2 - 26, 174);
   ctx.stroke();
 
   ctx.beginPath();
-  ctx.moveTo(width / 2 + 22, 172);
-  ctx.lineTo(width / 2 + 160, 172);
+  ctx.moveTo(width / 2 + 26, 174);
+  ctx.lineTo(width / 2 + 160, 174);
   ctx.stroke();
 
-  ctx.fillStyle = '#D97706';
-  ctx.font = 'bold 20px serif';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('🪷', width / 2, 172);
+  drawGoldenRoseFiligreeOnCanvas(ctx, width / 2, 174, { size: 34 });
 
   // Sub-header / Source (if present)
   let contentTopY = 220;
@@ -400,8 +396,10 @@ export async function renderStandardDohaCanvas(
   ctx.textBaseline = 'top';
   ctx.fillText(footerLine1, width / 2, footerTopY + 16);
 
-  // Sacred closing salutation
-  ctx.fillStyle = '#6B1D1D';
-  ctx.font = `bold 34px ${serifFont}`;
-  ctx.fillText(footerLine2, width / 2, footerTopY + 54);
+  // Sacred closing salutation with 3D Bandagi Hands & Crimson Roses
+  drawSahebBandagiFooterOnCanvas(ctx, width / 2, footerTopY + 72, {
+    language,
+    color: '#8b6508',
+    fontSize: 32,
+  });
 }

@@ -1,8 +1,71 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import * as esbuild from 'esbuild';
 import path from 'path';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+
+function devBundleHeavyDataPlugin(): Plugin {
+  const cache = new Map<string, string>();
+  const targetSuffixes = [
+    '/src/data/sakhis.ts',
+    '/src/data/granths/masterGranthIndex.ts',
+  ];
+
+  return {
+    name: 'dev-bundle-heavy-data',
+    apply: 'serve',
+    handleHotUpdate({ file }) {
+      const normalized = file.replace(/\\/g, '/');
+      if (normalized.includes('/src/data/')) {
+        cache.clear();
+      }
+    },
+    async load(id) {
+      if (id.includes('?')) return null;
+      const normalized = id.replace(/\\/g, '/');
+      const matched = targetSuffixes.some((suffix) => normalized.endsWith(suffix));
+      if (!matched) return null;
+
+      const cached = cache.get(normalized);
+      if (cached) {
+        return { code: cached, map: null };
+      }
+
+      const isGranthIndex = normalized.endsWith('/src/data/granths/masterGranthIndex.ts');
+      const result = await esbuild.build({
+        entryPoints: [id],
+        bundle: true,
+        format: 'esm',
+        write: false,
+        platform: 'browser',
+        target: 'esnext',
+        plugins: [
+          {
+            name: 'externalize-shared-modules',
+            setup(build) {
+              build.onResolve({ filter: /^\.\.\// }, (args) => ({
+                path: args.path,
+                external: true,
+              }));
+              if (isGranthIndex) {
+                build.onResolve({ filter: /^\.\/sakhiSangrahAng\d+/ }, (args) => ({
+                  path: args.path,
+                  external: true,
+                }));
+              }
+            },
+          },
+        ],
+      });
+
+      const code = result.outputFiles[0]?.text;
+      if (!code) return null;
+      cache.set(normalized, code);
+      return { code, map: null };
+    },
+  };
+}
 
 export default defineConfig(({ command }) => {
   const appVersion = process.env.VITE_APP_VERSION || '1.0.0';
@@ -20,6 +83,7 @@ export default defineConfig(({ command }) => {
       __BUILD_ID__: JSON.stringify(buildId),
     },
     plugins: [
+      devBundleHeavyDataPlugin(),
       react(),
       tailwindcss(),
       {
@@ -223,6 +287,21 @@ export default defineConfig(({ command }) => {
           },
         },
       },
+    },
+    optimizeDeps: {
+      include: [
+        'react',
+        'react-dom',
+        'react-dom/client',
+        'lucide-react',
+        'motion/react',
+        'firebase/app',
+        'firebase/auth',
+        'firebase/firestore',
+        'firebase/storage',
+        'canvas-confetti',
+        'qrcode.react',
+      ],
     },
     server: {
       allowedHosts: true,

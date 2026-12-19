@@ -1,10 +1,93 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { Language } from '../types';
 import { useLanguage } from '../context/LanguageContext';
+import {
+  buildGoldenRoseFiligreeSvg,
+  buildBandagiHandsRoseSvg,
+} from '../utils/sacredSvgArtwork';
 
-export const UprightRoseFiligreeSvg: React.FC<{ flip?: boolean; className?: string; size?: number | string }> = () => null;
+function resolveIconSizePx(size?: number | string, compact?: boolean): number {
+  if (typeof size === 'number' && Number.isFinite(size)) return size;
+  if (typeof size === 'string') {
+    const parsed = parseFloat(size);
+    if (!Number.isNaN(parsed) && parsed > 0) return parsed;
+    if (size === 'xs') return 20;
+    if (size === 'sm') return 24;
+    if (size === 'lg') return 36;
+    if (size === 'md') return 28;
+  }
+  return compact ? 20 : 28;
+}
+
+function isBrightHexColor(hex?: string): boolean {
+  if (!hex || typeof hex !== 'string') return false;
+  const clean = hex.trim();
+  const match = clean.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if (!match) return false;
+  let full = match[1];
+  if (full.length === 3) {
+    full = full.split('').map((c) => c + c).join('');
+  }
+  const r = parseInt(full.slice(0, 2), 16) / 255;
+  const g = parseInt(full.slice(2, 4), 16) / 255;
+  const b = parseInt(full.slice(4, 6), 16) / 255;
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return luminance > 0.45;
+}
+
+export const UprightRoseFiligreeSvg: React.FC<{
+  flip?: boolean;
+  className?: string;
+  size?: number | string;
+}> = ({ flip = false, className = '', size = 24 }) => {
+  const uid = useId();
+  const px = resolveIconSizePx(size);
+  const svgHtml = buildGoldenRoseFiligreeSvg({
+    idPrefix: `rose-${uid}`,
+    flip,
+    width: px,
+    height: px,
+  });
+
+  return (
+    <span
+      data-saheb-badge="icon-rose"
+      aria-hidden="true"
+      className={`inline-flex items-center justify-center shrink-0 select-none ${className}`}
+      style={{ width: px, height: px }}
+      dangerouslySetInnerHTML={{ __html: svgHtml }}
+    />
+  );
+};
+
 export const GoldenRoseFiligreeIcon = UprightRoseFiligreeSvg;
-export const BandagiLotusHandsIcon: React.FC<{ className?: string; size?: number | string }> = () => null;
+
+export const BandagiHandsRoseIcon: React.FC<{
+  flip?: boolean;
+  className?: string;
+  size?: number | string;
+}> = ({ flip = false, className = '', size = 26 }) => {
+  const uid = useId();
+  const px = resolveIconSizePx(size);
+  const svgHtml = buildBandagiHandsRoseSvg({
+    idPrefix: `bandagi-${uid}`,
+    flip,
+    width: px,
+    height: px,
+  });
+
+  return (
+    <span
+      data-saheb-badge="icon-bandagi"
+      aria-hidden="true"
+      className={`inline-flex items-center justify-center shrink-0 select-none ${className}`}
+      style={{ width: px, height: px }}
+      dangerouslySetInnerHTML={{ __html: svgHtml }}
+    />
+  );
+};
+
+export const BandagiLotusHandsIcon = BandagiHandsRoseIcon;
 
 export const SatyanaamBanner: React.FC<{
   language?: Language;
@@ -13,27 +96,50 @@ export const SatyanaamBanner: React.FC<{
   className?: string;
   size?: string | number;
   color?: string;
-}> = ({ language, compact = false, className = '' }) => {
+}> = ({ language, text, compact = false, className = '', size, color }) => {
   const { language: contextLang } = useLanguage();
   const activeLang: Language = language || contextLang || 'hi';
 
   const displayText =
-    activeLang === 'pb'
+    text ||
+    (activeLang === 'pb'
       ? '॥ ਸਤਯਨਾਮ ॥'
       : activeLang === 'en'
       ? '॥ Satyanaam ॥'
-      : '॥ सत्यनाम ॥';
+      : '॥ सत्यनाम ॥');
+
+  const isXs = compact || size === 'xs';
+  const isSm = size === 'sm';
+  const isLg = size === 'lg';
+
+  const iconSize = isXs ? 20 : isSm ? 24 : isLg ? 36 : 30;
+  const textSizeClass = isXs
+    ? 'text-xs sm:text-sm'
+    : isSm
+    ? 'text-sm sm:text-base'
+    : isLg
+    ? 'text-lg sm:text-2xl'
+    : 'text-base sm:text-lg';
+
+  const customBrightColor = isBrightHexColor(color) ? color : undefined;
 
   return (
-    <div className={`inline-flex items-center justify-center select-none ${className}`}>
+    <div
+      data-saheb-badge="satyanaam"
+      className={`inline-flex items-center justify-center select-none max-w-full ${className}`}
+    >
       <span
-        className={`inline-flex items-center gap-1.5 rounded-full bg-gradient-to-b from-[#fffef9] to-[#f6edd2] border-2 border-[#c69c2b] ring-1 ring-inset ring-[#e8cb73] text-[#7a5200] font-bold shadow-sm whitespace-nowrap ${
-          compact ? 'px-2.5 py-0.5 text-xs' : 'px-3.5 py-1 text-sm sm:text-base'
-        }`}
+        data-saheb-badge="satyanaam"
+        className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 font-serif font-bold tracking-wide whitespace-nowrap ${
+          customBrightColor ? '' : 'text-[#8b6508] dark:text-[#f6d365]'
+        } ${textSizeClass}`}
+        style={customBrightColor ? { color: customBrightColor } : undefined}
       >
-        <span>🌹</span>
-        <span>{displayText}</span>
-        <span>🌹</span>
+        <GoldenRoseFiligreeIcon size={iconSize} flip={false} />
+        <span className="leading-tight drop-shadow-[0_1px_1px_rgba(255,243,176,0.45)]">
+          {displayText}
+        </span>
+        <GoldenRoseFiligreeIcon size={iconSize} flip={true} />
       </span>
     </div>
   );
@@ -46,27 +152,50 @@ export const SahebBandagiFooter: React.FC<{
   className?: string;
   size?: string | number;
   color?: string;
-}> = ({ language, compact = false, className = '' }) => {
+}> = ({ language, text, compact = false, className = '', size, color }) => {
   const { language: contextLang } = useLanguage();
   const activeLang: Language = language || contextLang || 'hi';
 
   const displayText =
-    activeLang === 'pb'
+    text ||
+    (activeLang === 'pb'
       ? '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥'
       : activeLang === 'en'
       ? '॥ Saheb Bandagi Saheb ॥'
-      : '॥ साहेब बंदगी साहेब ॥';
+      : '॥ साहेब बंदगी साहेब ॥');
+
+  const isXs = compact || size === 'xs';
+  const isSm = size === 'sm';
+  const isLg = size === 'lg';
+
+  const iconSize = isXs ? 20 : isSm ? 24 : isLg ? 34 : 28;
+  const textSizeClass = isXs
+    ? 'text-[11px] sm:text-xs'
+    : isSm
+    ? 'text-xs sm:text-sm'
+    : isLg
+    ? 'text-base sm:text-lg'
+    : 'text-sm sm:text-base';
+
+  const customBrightColor = isBrightHexColor(color) ? color : undefined;
 
   return (
-    <div className={`inline-flex items-center justify-center select-none ${className}`}>
+    <div
+      data-saheb-badge="bandagi"
+      className={`inline-flex items-center justify-center select-none max-w-full ${className}`}
+    >
       <span
-        className={`inline-flex items-center gap-1.5 rounded-full bg-gradient-to-b from-[#fffef9] to-[#f6edd2] border-2 border-[#c69c2b] ring-1 ring-inset ring-[#e8cb73] text-[#7a5200] font-bold shadow-sm whitespace-nowrap ${
-          compact ? 'px-2.5 py-0.5 text-xs' : 'px-3.5 py-1 text-sm sm:text-base'
-        }`}
+        data-saheb-badge="bandagi"
+        className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 font-serif font-bold tracking-wide whitespace-nowrap ${
+          customBrightColor ? '' : 'text-[#8b6508] dark:text-[#f6d365]'
+        } ${textSizeClass}`}
+        style={customBrightColor ? { color: customBrightColor } : undefined}
       >
-        <span>🙏</span>
-        <span>{displayText}</span>
-        <span>🪷</span>
+        <BandagiHandsRoseIcon size={iconSize} flip={false} />
+        <span className="leading-tight drop-shadow-[0_1px_1px_rgba(255,243,176,0.45)]">
+          {displayText}
+        </span>
+        <BandagiHandsRoseIcon size={iconSize} flip={true} />
       </span>
     </div>
   );

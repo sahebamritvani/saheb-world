@@ -1,7 +1,7 @@
 import { Sakhi, Language, SACRED_BRANDING } from '../types';
 import { formatCoupletIntoTwoLines } from '../utils/textSanitizer';
 import { SACRED_SHARE_TEMPLATE } from './shareTemplate';
-import { drawSatyanaamBannerOnCanvas, drawSahebBandagiFooterOnCanvas } from '../utils/sacredCanvasEmblems';
+import { drawSatyanaamBannerOnCanvas, drawSahebBandagiFooterOnCanvas, preloadSacredCanvasEmblems } from '../utils/sacredCanvasEmblems';
 import { drawProceduralWallpaper } from './sacredWallpaperCanvasArt';
 export interface GeneratedCardResult {
 blob: Blob;
@@ -122,6 +122,7 @@ customText?: string;
 showBranding?: boolean;
 }): Promise<{ blob: Blob; objectUrl: string; fileName: string; width: number; height: number }> {
 const { sakhi, language, ratio = '1:1', design = 'royal_bhojpatra', customText, showBranding = true } = options;
+await preloadSacredCanvasEmblems();
 let width = 1080;
 let height = 1080;
 if (ratio === '9:16' || ratio === 'story') {

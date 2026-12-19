@@ -238,7 +238,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
           if (active) setSlotStoreMod(mod);
         })
         .catch(() => {});
-    }, 3500);
+    }, 6200);
 
     const onSlotsUpdate = () => {
       setSakhiStoreRev((v) => v + 1);

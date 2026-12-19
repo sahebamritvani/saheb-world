@@ -1,7 +1,7 @@
 import { Sakhi, Language } from '../types';
 import { buildThemeOneLineBlessing } from './swadhyayElevenSteps';
 import { formatCoupletIntoTwoLines } from '../utils/textSanitizer';
-import { drawSatyanaamBannerOnCanvas, drawSahebBandagiFooterOnCanvas } from '../utils/sacredCanvasEmblems';
+import { drawSatyanaamBannerOnCanvas, drawSahebBandagiFooterOnCanvas, preloadSacredCanvasEmblems } from '../utils/sacredCanvasEmblems';
 
 export type CertificateAspectRatio = '9:16' | '16:9';
 
@@ -899,6 +899,7 @@ export async function generateCertificateCanvas(
   const [swaroopImg, sealImg] = await Promise.all([
     loadSwaroopImage(),
     loadOfficialSealImage(language),
+    preloadSacredCanvasEmblems(),
   ]);
   const aspectRatio: CertificateAspectRatio = options.aspectRatio === '16:9' ? '16:9' : '9:16';
   const isLandscape = aspectRatio === '16:9';

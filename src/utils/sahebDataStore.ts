@@ -1153,6 +1153,32 @@ export function mergeSlotRecordNonDestructive(
   if (rawClearedActive) {
     finalRawJson = '';
     finalCount = 0;
+  } else if (slotNum === 14) {
+    // Slot 14 (Divine Sacred Darshan): Admin and device edits/deletions are top-priority authoritative.
+    // Never resurrect deleted images by merging old base items back.
+    if (incomingItems.length > 0) {
+      finalRawJson = JSON.stringify(incomingItems, null, 2);
+      finalCount = incomingItems.length;
+    } else if (incomingHasExplicitDeletes || incomingRecord.rawJson === '' || incomingRecord.rawJson === '[]') {
+      finalRawJson = '';
+      finalCount = 0;
+    } else if (baseItems.length > 0) {
+      finalRawJson = JSON.stringify(baseItems, null, 2);
+      finalCount = baseItems.length;
+    }
+  } else if (
+    (options?.incomingHasAuthoritativeDeletes || (incomingHasExplicitDeletes && incomingTs > baseTs)) &&
+    incomingItems.length > 0
+  ) {
+    finalRawJson = JSON.stringify(incomingItems, null, 2);
+    finalCount = incomingItems.length;
+  } else if (
+    (options?.incomingHasAuthoritativeDeletes || (incomingHasExplicitDeletes && incomingTs > baseTs)) &&
+    incomingItems.length === 0 &&
+    (incomingRecord.rawJson === '[]' || incomingRecord.rawJson === '')
+  ) {
+    finalRawJson = '';
+    finalCount = 0;
   } else if (incomingItems.length > 0 && baseItems.length > 0) {
     const mergedItems = deduplicateSlotRawItems(slotNum, baseItems, incomingItems, true);
     finalRawJson = JSON.stringify(mergedItems, null, 2);
@@ -1160,7 +1186,7 @@ export function mergeSlotRecordNonDestructive(
   } else if (incomingItems.length > 0) {
     finalRawJson = JSON.stringify(incomingItems, null, 2);
     finalCount = incomingItems.length;
-  } else if (baseItems.length > 0) {
+  } else if (baseItems.length > 0 && !incomingHasExplicitDeletes) {
     finalRawJson = JSON.stringify(baseItems, null, 2);
     finalCount = baseItems.length;
   }

@@ -16,8 +16,13 @@ import { sacredHaptics } from '../services/haptics';
 
 import { formatCoupletString, formatCoupletIntoTwoLines } from '../utils/textSanitizer';
 import { SACRED_SHARE_TEMPLATE, buildStandardShareText } from '../services/shareTemplate';
-import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
-import { drawSatyanaamBannerOnCanvas, drawSahebBandagiFooterOnCanvas } from '../utils/sacredCanvasEmblems';
+import { SatyanaamBanner, SahebBandagiFooter, GoldenRoseFiligreeIcon } from './SacredIcons';
+import {
+  drawSatyanaamBannerOnCanvas,
+  drawSahebBandagiFooterOnCanvas,
+  drawGoldenRoseFiligreeOnCanvas,
+  preloadSacredCanvasEmblems,
+} from '../utils/sacredCanvasEmblems';
 
 interface KabirVaniCardMakerProps {
   language: Language;
@@ -778,6 +783,7 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
     }
 
     // Header text: Satyanaam with Royal 3D Golden Filigree & Rose
+    await preloadSacredCanvasEmblems();
     drawSatyanaamBannerOnCanvas(ctx, size / 2, 165, {
       language,
       color: currentAccentColor,
@@ -785,9 +791,8 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
       showFiligree: true,
     });
 
-    // Lotus divider
-    ctx.font = '44px serif';
-    ctx.fillText('🪷', size / 2, 238);
+    // 3D Golden Rose Filigree Divider (replaces plain lotus emoji)
+    drawGoldenRoseFiligreeOnCanvas(ctx, size / 2, 238, { size: 46 });
 
     // Main quote text: strictly formatted into 2 lines ending with ॥
     const [line1, line2] = formatCoupletIntoTwoLines(quoteText.trim() || PRELOADED_QUOTES[language][0], language);
@@ -1360,8 +1365,8 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                   size="sm"
                   color={prefs.bgMode === 'photo' ? activePhoto.accentColor : activeTheme.accentColor}
                 />
-                <div className="text-2xl select-none" aria-hidden="true">
-                  🪷
+                <div className="flex items-center justify-center py-0.5 select-none" aria-hidden="true">
+                  <GoldenRoseFiligreeIcon size={26} />
                 </div>
               </div>
 

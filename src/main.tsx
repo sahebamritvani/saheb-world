@@ -38,8 +38,9 @@ if (typeof window !== 'undefined') {
     }
   });
 
-  // Clean recovery if a dynamic Vite chunk fails to load after a new deployment
+  // Clean recovery if a dynamic Vite chunk fails to load after a new deployment (production only)
   window.addEventListener('vite:preloadError', () => {
+    if (!import.meta.env.PROD) return;
     clearStaleStaticCaches({ includeScriptureCache: false })
       .catch(() => {})
       .finally(() => {

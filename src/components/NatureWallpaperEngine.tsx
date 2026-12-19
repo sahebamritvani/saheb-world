@@ -36,7 +36,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { sacredHaptics } from '../services/haptics';
 import { drawProceduralWallpaper, drawReadabilityVignette } from '../services/sacredWallpaperCanvasArt';
 import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
-import { drawSatyanaamBannerOnCanvas, drawSahebBandagiFooterOnCanvas } from '../utils/sacredCanvasEmblems';
+import { drawSatyanaamBannerOnCanvas, drawSahebBandagiFooterOnCanvas, preloadSacredCanvasEmblems } from '../utils/sacredCanvasEmblems';
 
 interface NatureWallpaperEngineProps {
   language: Language;
@@ -863,6 +863,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
     if (!ctx) return;
 
     ctx.clearRect(0, 0, width, height);
+    await preloadSacredCanvasEmblems();
 
     const presetObj = presetsList.find((p) => p.id === selectedPreset) || presetsList[0];
 
@@ -1000,6 +1001,8 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
 
       ctx.font = 'bold 26px "Noto Serif Devanagari", "Gurmukhi MN", Georgia, serif';
       ctx.fillStyle = accentColor;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
       ctx.fillText(
         activeLang === 'pb'
           ? 'ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ'
@@ -1013,6 +1016,8 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
       // Ornamental Divider: ✦ ─── ❖ ─── ✦
       ctx.fillStyle = accentColor;
       ctx.font = '20px serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
       ctx.fillText('✦ ─── ❖ ─── ✦', width / 2, height * 0.16);
 
       // 5. TEXT CONTENT SELECTION & PREPARATION
@@ -1060,6 +1065,8 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
       if (categoryBadge) {
         ctx.fillStyle = accentColor;
         ctx.font = 'bold 24px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
         ctx.fillText(categoryBadge, width / 2, height * 0.195);
       }
 
@@ -1077,7 +1084,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
           ? Math.max(22, Math.min(verseFontSize, 32))
           : verseFontSize;
 
-        const maxVerseWidth = width - 140;
+        const maxVerseWidth = width - 160;
 
         // Auto-fit check: smoothly scale down font size so every line fits horizontally
         let effectiveVerseFontSize = baseVerseFontSize;
@@ -1095,6 +1102,8 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
         ctx.font = `bold italic ${effectiveVerseFontSize}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif`;
         ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
         ctx.shadowBlur = 12;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
 
         const wrappedVerseLines: string[] = [];
         rawLines.forEach((rawLine) => {
@@ -1123,6 +1132,8 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
           ? (aspectRatio === '1:1' ? height * 0.23 : height * 0.255)
           : (aspectRatio === '1:1' ? height * 0.25 : height * 0.28);
         visibleVerseLines.forEach((ln) => {
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
           ctx.fillText(ln, width / 2, currentY);
           currentY += lineHeight;
         });
@@ -1130,6 +1141,8 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
         // Attribution Line right below Doha: "— सतगुरु कबीर साहेब" with crisp high contrast and no heavy blurry shadow
         ctx.font = 'bold 24px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
         ctx.fillStyle = accentColor;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
         ctx.fillText(SACRED_SHARE_TEMPLATE.attribution[activeLang], width / 2, currentY + 12);
         currentY += 34;
 
@@ -1139,8 +1152,8 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
       // 7. GLASSMORPHIC BHAVARTH CARD BOX (LOWER HALF - 100% Dynamic Auto-Fit, Zero Clipping)
       if (bhavarthText) {
         currentY += 18;
-        const boxW = width - 150;
-        const boxX = 75;
+        const boxW = width - 160;
+        const boxX = 80;
 
         // Localized Bhavarth Label
         const bhavarthLabel =
@@ -1209,6 +1222,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
         ctx.fillStyle = accentColor;
         ctx.font = 'bold 24px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
         ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
         ctx.fillText(
           bhavarthLabel,
           width / 2,
@@ -1218,6 +1232,8 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
         // Bhavarth Lines
         ctx.fillStyle = '#FEF08A';
         ctx.font = `${curBhavarthFontSize}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
 
         let bY = boxY + topPadding + titleHeight + (curBhavarthFontSize * 0.7);
         bLines.forEach((bl) => {
@@ -1236,6 +1252,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
             : 'सौजन्य: साहेब वर्ल्ड (Saheb World)';
 
         ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
         ctx.fillStyle = accentColor;
         ctx.font = 'bold 22px "Noto Sans Devanagari", "Noto Sans Gurmukhi", sans-serif';
         ctx.fillText(footerL1, width / 2, height - 110);

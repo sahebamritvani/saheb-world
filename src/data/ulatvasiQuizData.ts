@@ -261,38 +261,62 @@ export async function loadUlatvasiBatch(batchIndex: number): Promise<UlatvasiQue
   if (!loader) return [];
 
   const cacheKey = `ulatvasi:batch-${batchIndex}`;
-  try {
-    const data = await loader();
-    loadedBatchesMap.set(batchIndex, data);
-    offlineScriptureCache
-      .cacheOpenedChapter(cacheKey, data, `Ulatvasi Batch ${batchIndex}`)
-      .catch(() => {});
-    return data;
-  } catch (err) {
-    console.warn(`Offline fallback triggered for Ulatvasi batch ${batchIndex}:`, err);
-    const cached = await offlineScriptureCache.getCachedChapter<UlatvasiQuestion[]>(cacheKey);
-    if (Array.isArray(cached) && cached.length > 0) {
-      loadedBatchesMap.set(batchIndex, cached);
-      return cached;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const data = await loader();
+      loadedBatchesMap.set(batchIndex, data);
+      offlineScriptureCache
+        .cacheOpenedChapter(cacheKey, data, `Ulatvasi Batch ${batchIndex}`)
+        .catch(() => {});
+      return data;
+    } catch (err) {
+      if (attempt === 1) {
+        await new Promise((resolve) => setTimeout(resolve, 650));
+        continue;
+      }
+      console.warn(`Offline fallback triggered for Ulatvasi batch ${batchIndex}:`, err);
+      const cached = await offlineScriptureCache.getCachedChapter<UlatvasiQuestion[]>(cacheKey);
+      if (Array.isArray(cached) && cached.length > 0) {
+        loadedBatchesMap.set(batchIndex, cached);
+        return cached;
+      }
+      return [];
     }
-    return [];
   }
+  return [];
 }
 
 export async function loadAllUlatvasiDatabase(): Promise<UlatvasiQuestion[]> {
   if (!allUlatvasiPromise) {
     allUlatvasiPromise = (async () => {
-      const results = await Promise.allSettled(
-        BATCH_LOADERS.map((_, i) => loadUlatvasiBatch(i))
-      );
-      const batchLists = results.map((res) =>
-        res.status === 'fulfilled' ? res.value : []
-      );
-      const full = [...ULATVASI_CORE_QUESTIONS, ...batchLists.flat()];
-      offlineScriptureCache
-        .cacheOpenedChapter('ulatvasi:core-batch-0', batchLists[0] || [], 'Ulatvasi Initial Batch')
-        .catch(() => {});
-      return full;
+      try {
+        const concurrency = import.meta.env.DEV ? 2 : 6;
+        const pauseMs = import.meta.env.DEV ? 75 : 20;
+        const batchLists: UlatvasiQuestion[][] = new Array(BATCH_LOADERS.length).fill([]);
+
+        for (let start = 0; start < BATCH_LOADERS.length; start += concurrency) {
+          const end = Math.min(start + concurrency, BATCH_LOADERS.length);
+          const chunkIndices = Array.from({ length: end - start }, (_, offset) => start + offset);
+          const chunkResults = await Promise.allSettled(
+            chunkIndices.map((idx) => loadUlatvasiBatch(idx))
+          );
+          chunkResults.forEach((res, offset) => {
+            batchLists[start + offset] = res.status === 'fulfilled' ? res.value : [];
+          });
+          if (end < BATCH_LOADERS.length) {
+            await new Promise((resolve) => setTimeout(resolve, pauseMs));
+          }
+        }
+
+        const full = [...ULATVASI_CORE_QUESTIONS, ...batchLists.flat()];
+        offlineScriptureCache
+          .cacheOpenedChapter('ulatvasi:core-batch-0', batchLists[0] || [], 'Ulatvasi Initial Batch')
+          .catch(() => {});
+        return full;
+      } catch (err) {
+        allUlatvasiPromise = null;
+        throw err;
+      }
     })();
   }
   return allUlatvasiPromise;

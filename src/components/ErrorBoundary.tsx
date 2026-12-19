@@ -1,6 +1,7 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { RotateCcw, Home, RefreshCw } from 'lucide-react';
 import { Language } from '../types';
+import { GoldenRoseFiligreeIcon, SatyanaamBanner } from './SacredIcons';
 
 interface Props {
   children: ReactNode;
@@ -90,13 +91,11 @@ export class ErrorBoundary extends Component<Props, State> {
         >
           <div className="max-w-md w-full p-6 sm:p-8 rounded-3xl bg-[#FFFDF9] dark:bg-[#1F150D] border-2 border-amber-500/30 shadow-2xl text-center space-y-5">
             <div className="w-16 h-16 mx-auto rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 flex items-center justify-center">
-              <span className="text-2xl font-serif font-black">🌹</span>
+              <GoldenRoseFiligreeIcon size={34} />
             </div>
 
-            <div className="space-y-1">
-              <h2 className="text-xl font-bold font-serif text-[#8C2818] dark:text-amber-400">
-                ।। सत्यनाम ।।
-              </h2>
+            <div className="space-y-1 flex flex-col items-center">
+              <SatyanaamBanner language={lang} size="md" color="#8C2818" />
               <p className="text-xs opacity-75">{subtitle}</p>
             </div>
 

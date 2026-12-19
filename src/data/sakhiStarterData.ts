@@ -177,9 +177,28 @@ export function getStarterDailySakhi(): Sakhi {
 
 let sakhisModulePromise: Promise<typeof import('./sakhis')> | null = null;
 
+async function importSakhisWithRetry(maxAttempts = 3): Promise<typeof import('./sakhis')> {
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await import('./sakhis');
+    } catch (err) {
+      lastError = err;
+      if (attempt < maxAttempts) {
+        const delayMs = attempt === 1 ? 700 : 1600;
+        await new Promise((resolve) => setTimeout(resolve, delayMs));
+      }
+    }
+  }
+  throw lastError;
+}
+
 export function loadFullSakhisModule(): Promise<typeof import('./sakhis')> {
   if (!sakhisModulePromise) {
-    sakhisModulePromise = import('./sakhis');
+    sakhisModulePromise = importSakhisWithRetry().catch((err) => {
+      sakhisModulePromise = null;
+      throw err;
+    });
   }
   return sakhisModulePromise;
 }

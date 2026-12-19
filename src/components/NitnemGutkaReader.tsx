@@ -103,6 +103,7 @@ import { SacredMaryadaModal } from './SacredMaryadaModal';
 import { ShabadShareModal } from './ShabadShareModal';
 import { AcharyaParamparaModal } from './AcharyaParamparaModal';
 import { ChoukaAartiVidhiModal } from './ChoukaAartiVidhiModal';
+import { SatyanaamBanner, SahebBandagiFooter, BandagiHandsRoseIcon } from './SacredIcons';
 import { RehatnamaPreviewModal } from './RehatnamaPreviewModal';
 import { DamakhedaRouteModal } from './DamakhedaRouteModal';
 import { BackupRestoreModal } from './BackupRestoreModal';
@@ -3226,7 +3227,15 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                   <div style={{ color: theme.accentGold, borderColor: theme.cardBorder }} className="flex items-center justify-between gap-2 text-xs font-serif font-bold pt-2 border-t w-full">
                     <span className="min-w-0 truncate">🔥 {haziriStreak} {language === 'pb' ? 'ਦਿਨ ਲੜੀ' : language === 'en' ? 'Day Streak' : 'दिन निरंतर'}</span>
                     <span className="inline-flex items-center gap-1 underline decoration-dotted shrink-0 whitespace-nowrap">
-                      {haziriMarkedToday ? '🙏 ✓' : (language === 'pb' ? 'ਖੋਲ੍ਹੋ' : language === 'en' ? 'Open' : 'खोलें')} →
+                      {haziriMarkedToday ? (
+                        <span className="inline-flex items-center gap-1">
+                          <BandagiHandsRoseIcon size={15} />
+                          <span>✓</span>
+                        </span>
+                      ) : (
+                        language === 'pb' ? 'ਖੋਲ੍ਹੋ' : language === 'en' ? 'Open' : 'खोलें'
+                      )}{' '}
+                      →
                     </span>
                   </div>
                 </button>
@@ -4650,10 +4659,8 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                           {/* UNIFIED PARCHMENT BODY */}
                           <div className="px-3.5 sm:px-8 py-5 sm:py-7 space-y-4">
                             {/* Single Top Sacred Invocation */}
-                            <div className="text-center pb-2">
-                              <span className={`font-serif font-black text-sm sm:text-base tracking-wide ${currentThemeStyle.accentText}`}>
-                                {language === 'pb' ? '🌹 ।। ਸਤਯਨਾਮ ।। 🌹' : language === 'en' ? '🌹 || Satyanaam || 🌹' : '🌹 ।। सत्यनाम ।। 🌹'}
-                              </span>
+                            <div className="text-center pb-2 flex justify-center">
+                              <SatyanaamBanner language={language} size="sm" />
                             </div>
 
                             {hasRenderableLegacyBody ? (
@@ -4775,10 +4782,8 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                             )}
 
                             {/* Single Bottom Sacred Closing Salutation */}
-                            <div className="text-center pt-4 mt-2 border-t border-amber-500/20">
-                              <span className={`font-serif font-black text-sm sm:text-base tracking-wide ${currentThemeStyle.accentText}`}>
-                                {language === 'pb' ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏' : language === 'en' ? '|| Saheb Bandagi Saheb || 🙏' : '।। साहेब बंदगी साहेब ।। 🙏'}
-                              </span>
+                            <div className="text-center pt-4 mt-2 border-t border-amber-500/20 flex justify-center">
+                              <SahebBandagiFooter language={language} size="sm" />
                             </div>
                           </div>
                         </article>

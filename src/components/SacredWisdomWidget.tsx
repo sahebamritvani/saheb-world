@@ -15,7 +15,6 @@ import {
 import { Sakhi, Language, SACRED_BRANDING } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
 import { STARTER_SAKHIS, loadFullSakhisModule } from '../data/sakhiStarterData';
-import { sakhisDatabase } from '../data/sakhis';
 import { ADMIN_SLOTS_UPDATED_EVENT, getResolvedSakhisList } from '../services/adminSlotInjectorStore';
 import { SAHEB_SLOT_UPDATED_EVENT } from '../utils/sahebDataStore';
 import { sacredHaptics } from '../services/haptics';
@@ -352,11 +351,11 @@ export const SacredWisdomWidget: React.FC<SacredWisdomWidgetProps> = ({
   const [sutraIdx, setSutraIdx] = useState<number>(() => Math.floor(Math.random() * CURATED_AMRIT_SUTRAS.length));
 
   const [sakhisList, setSakhisList] = useState<Sakhi[]>(() =>
-    getResolvedSakhisList(sakhisDatabase?.length ? sakhisDatabase : STARTER_SAKHIS)
+    getResolvedSakhisList(STARTER_SAKHIS)
   );
   // Random Sakhi state
   const [currentSakhi, setCurrentSakhi] = useState<Sakhi>(() => {
-    const initial = getResolvedSakhisList(sakhisDatabase?.length ? sakhisDatabase : STARTER_SAKHIS);
+    const initial = getResolvedSakhisList(STARTER_SAKHIS);
     return initial[0] || STARTER_SAKHIS[0];
   });
 
@@ -367,7 +366,7 @@ export const SacredWisdomWidget: React.FC<SacredWisdomWidgetProps> = ({
 
   useEffect(() => {
     let active = true;
-    let loadedBase: Sakhi[] = sakhisDatabase?.length ? sakhisDatabase : STARTER_SAKHIS;
+    let loadedBase: Sakhi[] = STARTER_SAKHIS;
     const syncResolved = (randomizeIfEmpty = false) => {
       if (!active) return;
       const resolved = getResolvedSakhisList(loadedBase);
