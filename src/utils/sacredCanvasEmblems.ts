@@ -112,3 +112,4 @@ export function drawSahebBandagiFooterOnCanvas(
 }
 
 export const drawSahebBandagiTextOnCanvas = drawSahebBandagiFooterOnCanvas;
+
