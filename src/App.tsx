@@ -45,44 +45,66 @@ const GlobalSahebBadgeReplacer: React.FC<{ language: string }> = ({ language }) 
       const text = labels[type];
       const leftIcon = type === 'satyanaam' ? '🌹' : '🙏';
       const rightIcon = type === 'satyanaam' ? '🌹' : '🪷';
-      return `<span data-saheb-badge="${type}" class="inline-flex items-center gap-1 px-1.5 py-0 mx-0.5 rounded-full bg-[#fdfbf4] border border-[#d4af37] text-[#8b6508] font-semibold text-[11px] leading-tight align-middle select-none"><span class="text-[10px]">${leftIcon}</span><span>${text}</span><span class="text-[10px]">${rightIcon}</span></span>`;
+      return `<span data-saheb-badge="${type}" class="inline-flex items-center gap-1 px-1.5 py-0 mx-0.5 rounded-full bg-[#fdfbf4] border border-[#d4af37] text-[#8b6508] font-semibold text-[11px] leading-tight align-middle select-none whitespace-nowrap"><span class="text-[10px]">${leftIcon}</span><span>${text}</span><span class="text-[10px]">${rightIcon}</span></span>`;
     };
 
-    const replaceEmojis = (node: Node) => {
+    const replaceEmojis = (rootNode: Node) => {
       if (
-        node.parentElement &&
-        (['INPUT', 'TEXTAREA', 'SCRIPT', 'STYLE'].includes(node.parentElement.tagName) ||
-          node.parentElement.closest('[data-saheb-badge]'))
+        rootNode.parentElement &&
+        (['INPUT', 'TEXTAREA', 'SCRIPT', 'STYLE', 'CODE', 'PRE'].includes(rootNode.parentElement.tagName) ||
+          rootNode.parentElement.closest('[data-saheb-badge]') ||
+          rootNode.parentElement.isContentEditable)
       ) {
         return;
       }
 
-      if (node.nodeType === Node.TEXT_NODE && node.nodeValue) {
-        const val = node.nodeValue;
+      if (rootNode instanceof Element && rootNode.shadowRoot) {
+        rootNode.shadowRoot.childNodes.forEach(replaceEmojis);
+      }
+
+      if (rootNode.nodeType === Node.TEXT_NODE && rootNode.nodeValue) {
+        const val = nodeValueSafe(rootNode.nodeValue);
         if (val.includes('🌹') || val.includes('🙏')) {
           const span = document.createElement('span');
           span.innerHTML = val
             .replace(/🌹/g, createBadge('satyanaam'))
             .replace(/🙏/g, createBadge('bandagi'));
-          node.parentNode?.replaceChild(span, node);
+          rootNode.parentNode?.replaceChild(span, rootNode);
         }
       } else {
-        node.childNodes.forEach(replaceEmojis);
+        rootNode.childNodes.forEach(replaceEmojis);
       }
     };
 
+    const nodeValueSafe = (v: string) => v;
+
     replaceEmojis(document.body);
+    const timer = setTimeout(() => replaceEmojis(document.body), 600);
 
     const observer = new MutationObserver((mutations) => {
-      mutations.forEach((m) => m.addedNodes.forEach(replaceEmojis));
+      mutations.forEach((m) => {
+        m.addedNodes.forEach(replaceEmojis);
+        if (m.type === 'characterData' && m.target) {
+          replaceEmojis(m.target);
+        }
+      });
     });
-    observer.observe(document.body, { childList: true, subtree: true });
 
-    return () => observer.disconnect();
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
+
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+    };
   }, [language]);
 
   return null;
 };
+
 const SwadhyayReader = lazy(() => import('./components/SwadhyayReader').then(m => ({ default: m.SwadhyayReader })));
 const AkhandPath = lazy(() => import('./components/AkhandPath').then(m => ({ default: m.AkhandPath })));
 const MasterGranthLibrary = lazy(() => import('./components/MasterGranthLibrary').then(m => ({ default: m.MasterGranthLibrary })));
