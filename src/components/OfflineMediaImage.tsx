@@ -17,7 +17,19 @@ export const OfflineMediaImage: React.FC<OfflineMediaImageProps> = ({
   onError,
   ...rest
 }) => {
+  const isAsyncOfflineUri = Boolean(src && /^offline-(?:media|blob):\/\//i.test(src.trim()));
   const resolvedSrc = useOfflineMediaUrl(src, fallbackSrc);
+
+  // While IndexedDB is resolving an offline-media:// or offline-blob:// upload,
+  // avoid flashing fallbackSrc or firing premature onError events that hide newly uploaded slides.
+  if (isAsyncOfflineUri && !resolvedSrc) {
+    return (
+      <div
+        aria-label={alt}
+        className={`${rest.className || ''} bg-amber-950/20 animate-pulse`}
+      />
+    );
+  }
 
   return (
     <img
@@ -25,10 +37,14 @@ export const OfflineMediaImage: React.FC<OfflineMediaImageProps> = ({
       src={resolvedSrc || fallbackSrc}
       alt={alt}
       onError={(e) => {
-        if (onError) onError(e);
-        if (fallbackSrc && e.currentTarget.src !== new URL(fallbackSrc, window.location.origin).href) {
-          e.currentTarget.src = fallbackSrc;
+        const imgEl = e.currentTarget;
+        const fallbackAbs = fallbackSrc ? new URL(fallbackSrc, window.location.origin).href : '';
+        if (fallbackSrc && imgEl.src !== fallbackAbs && !imgEl.dataset.fallbackApplied) {
+          imgEl.dataset.fallbackApplied = '1';
+          imgEl.src = fallbackSrc;
+          return;
         }
+        if (onError) onError(e);
       }}
     />
   );

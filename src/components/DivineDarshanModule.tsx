@@ -23,8 +23,10 @@ import {
   ChevronDown,
   ChevronUp,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  X
 } from 'lucide-react';
+import { MasterTopbarPortal } from './MasterFeatureCardLayout';
 import { Language, Sakhi } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -168,6 +170,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
   );
   const [activeDarshanSlideIdx, setActiveDarshanSlideIdx] = useState<number>(0);
   const [brokenSlotImageIds, setBrokenSlotImageIds] = useState<Record<string, boolean>>({});
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   useEffect(() => {
     if (!focusSection) return;
@@ -206,7 +209,17 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
 
     const refreshSlot14Images = () => {
       if (!disposed) {
-        setSlot14Images(getSlotMediaImages(14));
+        const nextImages = getSlotMediaImages(14);
+        setSlot14Images((prev) => {
+          if (nextImages.length > prev.length && prev.length > 0) {
+            setActiveDarshanSlideIdx(nextImages.length - 1);
+          } else if (nextImages.length > 0) {
+            setActiveDarshanSlideIdx((cur) => Math.min(cur, nextImages.length - 1));
+          } else {
+            setActiveDarshanSlideIdx(0);
+          }
+          return nextImages;
+        });
         setBrokenSlotImageIds({});
       }
     };
@@ -284,6 +297,21 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
     speechReciter.stop();
     setSpeakingSection(null);
   }, [language]);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setLightboxIndex(null);
+      } else if (e.key === 'ArrowLeft') {
+        setLightboxIndex((prev) => (prev === null ? null : prev - 1));
+      } else if (e.key === 'ArrowRight') {
+        setLightboxIndex((prev) => (prev === null ? null : prev + 1));
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [lightboxIndex !== null]);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -592,6 +620,26 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
         ))}
       </div>
 
+      {/* Move Salutation Vani Speaker Action into the Global Movable Settings Top Bar */}
+      <MasterTopbarPortal>
+        <button
+          type="button"
+          id="slot14-topbar-pranam-btn"
+          onClick={handlePranamChant}
+          className="h-7 px-2.5 rounded-xl flex items-center gap-1 font-bold font-serif text-[11px] border transition-all cursor-pointer hover:opacity-90 active:scale-95 shadow-2xs shrink-0 whitespace-nowrap"
+          style={{
+            backgroundColor: theme.accentGoldLight,
+            borderColor: theme.accentGold,
+            color: theme.sacredMaroon,
+          }}
+          title={language === 'pb' ? 'ਨਮਨ ਵਾਣੀ ਸੁਣੋ' : language === 'en' ? 'Listen Salutation Chant' : 'नमन वाणी सुनें'}
+          aria-label={language === 'pb' ? 'ਨਮਨ ਵਾਣੀ' : language === 'en' ? 'Salutation Chant' : 'नमन वाणी'}
+        >
+          <Volume2 className="w-3.5 h-3.5 shrink-0" />
+          <span>{language === 'pb' ? 'ਨਮਨ ਵਾਣੀ' : language === 'en' ? 'Vani' : 'नमन वाणी'}</span>
+        </button>
+      </MasterTopbarPortal>
+
       {/* Main Darshan Card */}
       <div
         style={{
@@ -601,57 +649,6 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
         }}
         className="rounded-3xl border-2 p-4 sm:p-7 shadow-2xl space-y-6 relative overflow-hidden backdrop-blur-md"
       >
-        {/* Top Header Bar */}
-        <div
-          style={{ borderColor: theme.cardBorder, backgroundColor: theme.stepActiveBg }}
-          className="border-b -mx-4 -mt-4 sm:-mx-7 sm:-mt-7 p-4 sm:p-5 relative flex flex-col gap-4"
-        >
-          {/* Top Row: Language Toggles, Pranam and Back Button */}
-          <div className="flex items-center justify-between gap-3">
-            <div
-              className="flex items-center gap-1 z-10 p-0.5 rounded-md border"
-              style={{
-                backgroundColor: theme.bgSecondary,
-                borderColor: theme.cardBorder,
-              }}
-            >
-              {(['hi', 'pb', 'en'] as Language[]).map((lang) => {
-                const isSelected = language === lang;
-                return (
-                  <button
-                    key={lang}
-                    onClick={() => setLanguage(lang)}
-                    style={{
-                      backgroundColor: isSelected ? theme.buttonPrimaryBg : 'transparent',
-                      color: isSelected ? theme.buttonPrimaryText : theme.textPrimary,
-                    }}
-                    className={`px-2 py-0.5 rounded text-[10px] font-bold transition cursor-pointer ${
-                      isSelected ? 'font-black shadow-xs' : 'hover:opacity-90'
-                    }`}
-                  >
-                    {lang.toUpperCase()}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex items-center gap-2 z-10">
-              <button
-                onClick={handlePranamChant}
-                className="p-2 sm:px-3 sm:py-2 rounded-xl flex items-center gap-1.5 font-bold font-serif text-xs sm:text-sm border transition-all cursor-pointer hover:scale-105 active:scale-95 shadow-2xs"
-                style={{
-                  backgroundColor: theme.accentGoldLight,
-                  borderColor: theme.accentGold,
-                  color: theme.sacredMaroon,
-                }}
-                title={language === 'pb' ? 'ਨਮਨ ਵਾਣੀ' : language === 'en' ? 'Salutation Chant' : 'नमन वाणी'}
-              >
-                <span className="hidden sm:inline">{language === 'pb' ? 'ਨਮਨ' : language === 'en' ? 'Salutation' : 'नमन'}</span>
-                <Volume2 className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </div>
 
         {/* Toast Alert */}
         {toastMessage && (
@@ -764,14 +761,14 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
               <div className="w-full flex flex-col items-center space-y-2.5">
                 <div
                   style={
-                    activeSlide
+                    activeSlide || isAdmin
                       ? { borderColor: theme.accentGold, backgroundColor: theme.bgSecondary }
                       : undefined
                   }
                   className={
-                    activeSlide
+                    activeSlide || isAdmin
                       ? 'relative w-full max-w-md aspect-[4/5] sm:aspect-[3/4] rounded-3xl border-2 shadow-xl overflow-hidden flex flex-col items-center justify-center p-3 group backdrop-blur-md'
-                      : 'relative w-full max-w-md h-40 sm:h-52 flex items-center justify-center'
+                      : 'relative w-full max-w-md h-28 sm:h-36 flex items-center justify-center'
                   }
                 >
                   {activeSlide ? (
@@ -781,12 +778,13 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                         src={activeSlide.url}
                         fallbackSrc="/images/Satguru_ji_02.jpg"
                         alt={activeSlide.title || 'Satguru Kabir Saheb Divine Swaroop'}
-                        onError={() => {
-                          setBrokenSlotImageIds((prev) => ({ ...prev, [activeSlide.id]: true }));
+                        onClick={() => {
+                          sacredHaptics.lightTap();
+                          setLightboxIndex(clampedIdx);
                         }}
                         className={`w-full h-full ${
                           activeSlide.objectFit === 'cover' ? 'object-cover' : 'object-contain'
-                        } rounded-xl select-none`}
+                        } rounded-xl select-none cursor-zoom-in`}
                       />
 
                       {visibleSlides.length > 1 && (
@@ -800,7 +798,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                               );
                             }}
                             aria-label="Previous Darshan Image"
-                            className="absolute left-2 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-black/55 hover:bg-black/75 text-amber-200 border border-amber-400/50 flex items-center justify-center shadow-lg transition cursor-pointer"
+                            className="absolute left-2 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] w-10 h-10 rounded-full bg-black/55 hover:bg-black/75 text-amber-200 border border-amber-400/50 flex items-center justify-center shadow-lg transition cursor-pointer"
                           >
                             <ChevronLeft className="w-5 h-5" />
                           </button>
@@ -811,7 +809,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                               setActiveDarshanSlideIdx((clampedIdx + 1) % visibleSlides.length);
                             }}
                             aria-label="Next Darshan Image"
-                            className="absolute right-2 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-black/55 hover:bg-black/75 text-amber-200 border border-amber-400/50 flex items-center justify-center shadow-lg transition cursor-pointer"
+                            className="absolute right-2 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] w-10 h-10 rounded-full bg-black/55 hover:bg-black/75 text-amber-200 border border-amber-400/50 flex items-center justify-center shadow-lg transition cursor-pointer"
                           >
                             <ChevronRight className="w-5 h-5" />
                           </button>
@@ -821,6 +819,21 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                         </>
                       )}
                     </div>
+                  ) : isAdmin ? (
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      className="w-full h-full rounded-2xl border-2 border-dashed border-amber-500/55 bg-amber-500/5 hover:bg-amber-500/12 flex flex-col items-center justify-center gap-2.5 p-6 text-center transition cursor-pointer"
+                    >
+                      <Upload className="w-7 h-7 text-amber-600 dark:text-amber-400" />
+                      <span className="text-xs sm:text-sm font-serif font-bold text-amber-900 dark:text-amber-200">
+                        {language === 'pb'
+                          ? 'ਪਾਵਨ ਦਰਸ਼ਨ ਚਿੱਤਰ ਅੱਪਲੋਡ ਕਰੋ (Admin)'
+                          : language === 'en'
+                          ? 'Upload Sacred Darshan Portrait (Admin)'
+                          : 'पावन दर्शन स्वरूप अपलोड करें (Admin)'}
+                      </span>
+                    </button>
                   ) : (
                     <div
                       aria-hidden="true"
@@ -1858,120 +1871,369 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
       </div>
 
       {/* ===================================================================== */}
-      {/* ADMIN-MANAGED SACRED DARSHAN GALLERY (PUBLIC READ-ONLY, ADMIN WRITE)  */}
+      {/* ELEVATED SACRED DARSHAN GALLERY (CURATED + ADMIN-UPLOADED + LIGHTBOX) */}
       {/* ===================================================================== */}
-      {(galleryImages.length > 0 || isAdmin) && (
-        <div
-          style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder, color: theme.textPrimary }}
-          className="rounded-3xl border p-5 sm:p-7 shadow-xl space-y-4 backdrop-blur-md"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3" style={{ borderColor: theme.cardBorder }}>
-            <div className="flex items-center gap-2.5">
-              <ImageIcon className="w-5 h-5" style={{ color: theme.accentGold }} />
-              <div>
-                <h3 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-base sm:text-lg">
-                  {language === 'pb'
-                    ? '🖼️ ਪਾਵਨ ਦਰਸ਼ਨ ਚਿੱਤਰ ਸੰਗ੍ਰਹਿ (ਗੈਲਰੀ)'
-                    : language === 'en'
-                    ? '🖼️ Sacred Darshan Image Gallery'
-                    : '🖼️ पावन दर्शन चित्र संग्रह (गैलरी)'}
-                </h3>
-                <p className="text-[11px] font-serif opacity-90" style={{ color: theme.textSecondary }}>
-                  {isAdmin
-                    ? '👑 एडमिन मोड सक्रिय: आप नए पावन चित्र जोड़ या हटा सकते हैं।'
-                    : (language === 'pb'
-                        ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਤੇ ਪਾਵਨ ਧਾਮ ਦਰਸ਼ਨ ਸੰਗ੍ਰਹਿ'
-                        : language === 'en'
-                        ? 'Satguru Kabir Saheb Sacred Darshan Collection'
-                        : 'सतगुरु कबीर साहेब पावन दर्शन चित्र संग्रह')}
-                </p>
-              </div>
-            </div>
+      {(() => {
+        const seenGalleryUrls = new Set<string>();
+        const combinedGalleryItems: Array<{
+          id: string;
+          mediaUrl: string;
+          title: string;
+          description: string;
+          source: 'slot14' | 'gallery';
+          canDelete: boolean;
+        }> = [];
 
-            {isAdmin && (
-              <div>
-                <input
-                  ref={galleryInputRef}
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp,image/*"
-                  onChange={handleUploadGalleryImage}
-                  className="hidden"
-                />
-                <button
-                  type="button"
-                  disabled={isUploadingGallery}
-                  onClick={() => galleryInputRef.current?.click()}
-                  style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
-                  className="min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold font-serif flex items-center gap-1.5 shadow-sm hover:opacity-95 transition cursor-pointer disabled:opacity-60"
-                >
-                  <Upload className="w-3.5 h-3.5" />
-                  <span>{isUploadingGallery ? 'अपलोड हो रहा है...' : '+ नया चित्र अपलोड (Admin)'}</span>
-                </button>
-              </div>
-            )}
-          </div>
+        slot14Images.forEach((img, idx) => {
+          const norm = mapCloudinaryToLocalAsset(img.imageUrl);
+          if (!norm || seenGalleryUrls.has(norm)) return;
+          seenGalleryUrls.add(norm);
+          combinedGalleryItems.push({
+            id: `slot14-${img.id}`,
+            mediaUrl: img.imageUrl,
+            title:
+              img.title?.[language] ||
+              img.title?.hi ||
+              (language === 'pb'
+                ? `ਪਾਵਨ ਦਰਸ਼ਨ ${idx + 1}`
+                : language === 'en'
+                ? `Sacred Darshan ${idx + 1}`
+                : `पावन दर्शन ${idx + 1}`),
+            description: img.subtitle?.[language] || img.subtitle?.hi || '',
+            source: 'slot14',
+            canDelete: false,
+          });
+        });
 
-          {galleryImages.filter((it) => !brokenGalleryIds[it.id]).length > 0 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-              {galleryImages
-                .filter((it) => !brokenGalleryIds[it.id])
-                .map((imgItem) => (
-                <div
-                  key={imgItem.id}
-                  style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
-                  className="rounded-2xl border overflow-hidden shadow-xs flex flex-col"
-                >
-                  <div className="aspect-[4/3] bg-stone-900 overflow-hidden relative flex items-center justify-center">
-                    <OfflineMediaImage
-                      src={imgItem.mediaUrl}
-                      fallbackSrc="/images/Satguru_ji_02.jpg"
-                      alt={imgItem.title}
-                      loading="lazy"
-                      decoding="async"
-                      onError={() => {
-                        setBrokenGalleryIds((prev) => ({ ...prev, [imgItem.id]: true }));
-                      }}
-                      className="w-full h-full object-contain"
-                    />
-                    {isAdmin && (
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteGalleryImage(imgItem.id)}
-                        className="absolute top-2 right-2 p-1.5 rounded-lg bg-red-600/90 hover:bg-red-700 text-white shadow-md cursor-pointer"
-                        title="चित्र हटाएं (Admin Only)"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
-                    )}
+        galleryImages
+          .filter((it) => !brokenGalleryIds[it.id])
+          .forEach((imgItem) => {
+            const norm = mapCloudinaryToLocalAsset(imgItem.mediaUrl);
+            if (!norm || seenGalleryUrls.has(norm)) return;
+            seenGalleryUrls.add(norm);
+            combinedGalleryItems.push({
+              id: imgItem.id,
+              mediaUrl: imgItem.mediaUrl,
+              title:
+                language === 'pb'
+                  ? imgItem.titlePb || imgItem.title
+                  : language === 'en'
+                  ? imgItem.titleEn || imgItem.title
+                  : imgItem.title,
+              description:
+                language === 'pb'
+                  ? imgItem.descriptionPb || imgItem.description || ''
+                  : language === 'en'
+                  ? imgItem.descriptionEn || imgItem.description || ''
+                  : imgItem.description || '',
+              source: 'gallery',
+              canDelete: true,
+            });
+          });
+
+        if (combinedGalleryItems.length === 0 && !isAdmin) return null;
+
+        const safeLightboxIdx =
+          lightboxIndex !== null && combinedGalleryItems.length > 0
+            ? ((lightboxIndex % combinedGalleryItems.length) + combinedGalleryItems.length) %
+              combinedGalleryItems.length
+            : null;
+        const activeLightboxItem =
+          safeLightboxIdx !== null ? combinedGalleryItems[safeLightboxIdx] : null;
+
+        return (
+          <>
+            <section
+              style={{
+                backgroundColor: theme.cardBg,
+                borderColor: theme.accentGold,
+                color: theme.textPrimary,
+              }}
+              className="rounded-3xl border-2 p-4 sm:p-7 shadow-2xl space-y-5 backdrop-blur-md"
+            >
+              {/* Royal Gallery Header */}
+              <div
+                className="flex flex-wrap items-center justify-between gap-3 border-b pb-4"
+                style={{ borderColor: theme.borderOrnament }}
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div
+                    style={{
+                      backgroundColor: theme.accentGoldLight,
+                      borderColor: theme.accentGold,
+                      color: theme.sacredMaroon,
+                    }}
+                    className="w-10 h-10 rounded-2xl border flex items-center justify-center shadow-xs shrink-0"
+                  >
+                    <ImageIcon className="w-5 h-5" />
                   </div>
-                  <div className="p-3 space-y-1">
-                    <h4 className="font-serif font-bold text-xs sm:text-sm truncate" style={{ color: theme.sacredMaroon }}>
-                      {language === 'pb'
-                        ? imgItem.titlePb || imgItem.title
-                        : language === 'en'
-                        ? imgItem.titleEn || imgItem.title
-                        : imgItem.title}
-                    </h4>
-                    {(() => {
-                      const desc =
-                        language === 'pb'
-                          ? imgItem.descriptionPb || imgItem.description
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3
+                        style={{ color: theme.sacredMaroon }}
+                        className="font-serif font-black text-base sm:text-xl leading-tight"
+                      >
+                        {language === 'pb'
+                          ? 'ਪਾਵਨ ਦਰਸ਼ਨ ਚਿੱਤਰ ਦੀਰਘਾ (ਗੈਲਰੀ)'
                           : language === 'en'
-                          ? imgItem.descriptionEn || imgItem.description
-                          : imgItem.description;
-                      return desc ? (
-                        <p className="text-[11px] opacity-75 line-clamp-2" style={{ color: theme.textSecondary }}>
-                          {desc}
-                        </p>
-                      ) : null;
-                    })()}
+                          ? 'Sacred Darshan Gallery'
+                          : 'पावन दर्शन चित्र दीर्घा (गैलरी)'}
+                      </h3>
+                      {combinedGalleryItems.length > 0 && (
+                        <span
+                          style={{
+                            backgroundColor: theme.accentGoldLight,
+                            borderColor: theme.accentGold,
+                            color: theme.sacredMaroon,
+                          }}
+                          className="text-[10px] sm:text-[11px] font-bold font-mono px-2 py-0.5 rounded-full border"
+                        >
+                          {combinedGalleryItems.length}{' '}
+                          {language === 'pb' ? 'ਦਰਸ਼ਨ' : language === 'en' ? 'Portraits' : 'दर्शन'}
+                        </span>
+                      )}
+                    </div>
+                    <p
+                      className="text-[11px] sm:text-xs font-serif opacity-85 mt-0.5"
+                      style={{ color: theme.textSecondary }}
+                    >
+                      {isAdmin
+                        ? language === 'en'
+                          ? 'Admin Mode active: tap any portrait for full view or upload new gallery images.'
+                          : 'एडमिन मोड सक्रिय: किसी भी चित्र पर टैप कर बड़ा दर्शन करें या नया चित्र जोड़ें।'
+                        : language === 'pb'
+                        ? 'ਵੱਡੇ ਦਰਸ਼ਨ ਲਈ ਕਿਸੇ ਵੀ ਤਸਵੀਰ ਉੱਤੇ ਟੈਪ ਕਰੋ।'
+                        : language === 'en'
+                        ? 'Tap any sacred portrait to open full-screen Darshan view.'
+                        : 'पूर्ण स्क्रीन में दिव्य दर्शन हेतु किसी भी चित्र पर टैप करें।'}
+                    </p>
                   </div>
                 </div>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
+
+                {isAdmin && (
+                  <div className="shrink-0">
+                    <input
+                      ref={galleryInputRef}
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/*"
+                      onChange={handleUploadGalleryImage}
+                      className="hidden"
+                    />
+                    <button
+                      type="button"
+                      disabled={isUploadingGallery}
+                      onClick={() => galleryInputRef.current?.click()}
+                      style={{
+                        backgroundColor: theme.buttonPrimaryBg,
+                        color: theme.buttonPrimaryText,
+                      }}
+                      className="min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold font-serif flex items-center gap-1.5 shadow-sm hover:opacity-95 active:scale-95 transition cursor-pointer disabled:opacity-60"
+                    >
+                      <Upload className="w-3.5 h-3.5" />
+                      <span>
+                        {isUploadingGallery
+                          ? 'अपलोड हो रहा है...'
+                          : '+ नया चित्र अपलोड (Admin)'}
+                      </span>
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* Elevated Archival Card Grid */}
+              {combinedGalleryItems.length > 0 && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                  {combinedGalleryItems.map((item, idx) => (
+                    <div
+                      key={item.id}
+                      style={{
+                        backgroundColor: theme.bgSecondary,
+                        borderColor: theme.accentGold,
+                      }}
+                      onClick={() => {
+                        sacredHaptics.lightTap();
+                        setLightboxIndex(idx);
+                      }}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setLightboxIndex(idx);
+                        }
+                      }}
+                      className="group rounded-2xl border overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex flex-col cursor-pointer"
+                    >
+                      <div className="aspect-[4/3] bg-gradient-to-b from-[#2C180B] via-[#3B2110] to-[#1A0E06] overflow-hidden relative flex items-center justify-center p-2">
+                        <OfflineMediaImage
+                          src={item.mediaUrl}
+                          fallbackSrc="/images/Satguru_ji_02.jpg"
+                          alt={item.title}
+                          loading="lazy"
+                          decoding="async"
+                          onError={() => {
+                            if (item.source === 'gallery') {
+                              setBrokenGalleryIds((prev) => ({ ...prev, [item.id]: true }));
+                            }
+                          }}
+                          className="w-full h-full object-contain rounded-lg transition-transform duration-500 group-hover:scale-[1.04]"
+                        />
+
+                        {/* Index Pill */}
+                        <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-black/65 border border-amber-400/50 text-[10px] font-bold font-mono text-amber-100">
+                          #{idx + 1}
+                        </span>
+
+                        {/* Hover Zoom Badge */}
+                        <span className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-black/65 border border-amber-400/50 text-amber-200 flex items-center justify-center opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shadow-md">
+                          <Maximize2 className="w-3.5 h-3.5" />
+                        </span>
+
+                        {/* Admin-Only Delete Control for Firestore Gallery Items */}
+                        {isAdmin && item.canDelete && (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleDeleteGalleryImage(item.id);
+                            }}
+                            className="absolute top-2.5 right-2.5 p-1.5 rounded-lg bg-red-600/90 hover:bg-red-700 text-white shadow-md cursor-pointer z-10"
+                            title="चित्र हटाएं (Admin Only)"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                      </div>
+
+                      <div className="p-3.5 space-y-1 flex-1 flex flex-col justify-between">
+                        <div>
+                          <h4
+                            className="font-serif font-bold text-xs sm:text-sm leading-snug line-clamp-2"
+                            style={{ color: theme.sacredMaroon }}
+                          >
+                            {item.title}
+                          </h4>
+                          {item.description && (
+                            <p
+                              className="text-[11px] font-serif opacity-80 line-clamp-2 mt-1 leading-relaxed"
+                              style={{ color: theme.textSecondary }}
+                            >
+                              {item.description}
+                            </p>
+                          )}
+                        </div>
+                        <div className="pt-2 mt-2 border-t border-amber-500/15 flex items-center justify-between text-[10px] font-serif font-bold" style={{ color: theme.accentGold }}>
+                          <span>
+                            {language === 'pb'
+                              ? 'ਦਿਵਯ ਦਰਸ਼ਨ'
+                              : language === 'en'
+                              ? 'View Portrait'
+                              : 'पूर्ण दर्शन करें'}
+                          </span>
+                          <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+
+            {/* Full-Screen Sacred Darshan Lightbox Viewer */}
+            <AnimatePresence>
+              {activeLightboxItem && safeLightboxIdx !== null && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  onClick={() => setLightboxIndex(null)}
+                  className="fixed inset-0 z-[260] bg-black/92 backdrop-blur-md flex flex-col items-center justify-center p-3 sm:p-6"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={activeLightboxItem.title}
+                >
+                  {/* Close button */}
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIndex(null)}
+                    aria-label="Close gallery preview"
+                    className="fixed top-4 right-4 z-[270] w-10 h-10 rounded-full bg-amber-500/20 hover:bg-amber-500/40 text-amber-100 border border-amber-400/50 flex items-center justify-center cursor-pointer transition"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+
+                  <motion.div
+                    initial={{ scale: 0.94, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.94, opacity: 0 }}
+                    onClick={(e) => e.stopPropagation()}
+                    className="relative w-full max-w-4xl flex flex-col items-center gap-3"
+                  >
+                    <div className="relative w-full flex items-center justify-center">
+                      {combinedGalleryItems.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            sacredHaptics.lightTap();
+                            setLightboxIndex(
+                              (safeLightboxIdx - 1 + combinedGalleryItems.length) %
+                                combinedGalleryItems.length
+                            );
+                          }}
+                          aria-label="Previous Portrait"
+                          className="absolute left-1 sm:left-3 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-black/80 text-amber-100 border border-amber-400/50 flex items-center justify-center cursor-pointer transition"
+                        >
+                          <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+                        </button>
+                      )}
+
+                      <div className="max-h-[70vh] w-full flex items-center justify-center rounded-2xl border border-amber-400/35 bg-[#120A05] p-2 shadow-2xl">
+                        <OfflineMediaImage
+                          key={`lightbox-${activeLightboxItem.id}`}
+                          src={activeLightboxItem.mediaUrl}
+                          fallbackSrc="/images/Satguru_ji_02.jpg"
+                          alt={activeLightboxItem.title}
+                          className="max-h-[66vh] max-w-full object-contain rounded-xl"
+                        />
+                      </div>
+
+                      {combinedGalleryItems.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            sacredHaptics.lightTap();
+                            setLightboxIndex((safeLightboxIdx + 1) % combinedGalleryItems.length);
+                          }}
+                          aria-label="Next Portrait"
+                          className="absolute right-1 sm:right-3 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-black/80 text-amber-100 border border-amber-400/50 flex items-center justify-center cursor-pointer transition"
+                        >
+                          <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="text-center max-w-2xl px-3 space-y-1">
+                      <div className="inline-flex items-center gap-2 text-[11px] font-mono text-amber-300/90">
+                        <span>
+                          {safeLightboxIdx + 1} / {combinedGalleryItems.length}
+                        </span>
+                      </div>
+                      <h4 className="text-sm sm:text-lg font-serif font-black text-amber-100 leading-snug">
+                        {activeLightboxItem.title}
+                      </h4>
+                      {activeLightboxItem.description && (
+                        <p className="text-xs sm:text-sm font-serif text-amber-200/80 leading-relaxed">
+                          {activeLightboxItem.description}
+                        </p>
+                      )}
+                    </div>
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </>
+        );
+      })()}
 
       {shareModalTarget && (
         <QuoteCardModal
