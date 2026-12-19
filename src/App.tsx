@@ -31,7 +31,58 @@ import {
 import type { AdminGranthSlotId } from './services/adminSlotInjectorStore';
 import { isAdminAuthenticated } from './services/adminAuth';
 import { processPendingGoogleRedirectResult } from './services/seekerProfileService';
+const SAHEB_BADGE_LABELS: Record<string, { satyanaam: string; bandagi: string }> = {
+  hi: { satyanaam: '॥ सत्यनाम ॥', bandagi: '॥ साहेब बंदगी साहेब ॥' },
+  pa: { satyanaam: '॥ ਸਤਯਨਾਮ ॥', bandagi: '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥' },
+  en: { satyanaam: '॥ Satyanaam ॥', bandagi: '॥ Saheb Bandagi Saheb ॥' },
+};
 
+const GlobalSahebBadgeReplacer: React.FC<{ language: string }> = ({ language }) => {
+  useEffect(() => {
+    const labels = SAHEB_BADGE_LABELS[language] || SAHEB_BADGE_LABELS.hi;
+
+    const createBadge = (type: 'satyanaam' | 'bandagi') => {
+      const text = labels[type];
+      const leftIcon = type === 'satyanaam' ? '🌹' : '🙏';
+      const rightIcon = type === 'satyanaam' ? '🌹' : '🪷';
+      return `<span data-saheb-badge="${type}" class="inline-flex items-center gap-1 px-1.5 py-0 mx-0.5 rounded-full bg-[#fdfbf4] border border-[#d4af37] text-[#8b6508] font-semibold text-[11px] leading-tight align-middle select-none"><span class="text-[10px]">${leftIcon}</span><span>${text}</span><span class="text-[10px]">${rightIcon}</span></span>`;
+    };
+
+    const replaceEmojis = (node: Node) => {
+      if (
+        node.parentElement &&
+        (['INPUT', 'TEXTAREA', 'SCRIPT', 'STYLE'].includes(node.parentElement.tagName) ||
+          node.parentElement.closest('[data-saheb-badge]'))
+      ) {
+        return;
+      }
+
+      if (node.nodeType === Node.TEXT_NODE && node.nodeValue) {
+        const val = node.nodeValue;
+        if (val.includes('🌹') || val.includes('🙏')) {
+          const span = document.createElement('span');
+          span.innerHTML = val
+            .replace(/🌹/g, createBadge('satyanaam'))
+            .replace(/🙏/g, createBadge('bandagi'));
+          node.parentNode?.replaceChild(span, node);
+        }
+      } else {
+        node.childNodes.forEach(replaceEmojis);
+      }
+    };
+
+    replaceEmojis(document.body);
+
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((m) => m.addedNodes.forEach(replaceEmojis));
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+
+    return () => observer.disconnect();
+  }, [language]);
+
+  return null;
+};
 const SwadhyayReader = lazy(() => import('./components/SwadhyayReader').then(m => ({ default: m.SwadhyayReader })));
 const AkhandPath = lazy(() => import('./components/AkhandPath').then(m => ({ default: m.AkhandPath })));
 const MasterGranthLibrary = lazy(() => import('./components/MasterGranthLibrary').then(m => ({ default: m.MasterGranthLibrary })));
@@ -1998,14 +2049,15 @@ function MainApp() {
           onOpenSlot14={(section) => handleOpenSlot14Section(section)}
           onOpenSlot1={(sectionId) => handleOpenSlot1Section(sectionId)}
         />
-      </ErrorBoundary>
+            </ErrorBoundary>
 
       {/* Network Status & Offline Toast Indicator */}
       <NetworkStatusIndicator />
-
+      <GlobalSahebBadgeReplacer language={language} />
 
     </Layout>
     </>
+    
   );
 }
 
