@@ -38,13 +38,23 @@ function drawPillBadgeOnCanvas(
   const padX = fontSize * 0.9;
   const boxW = metrics.width + padX * 2;
   const boxH = fontSize * 1.9;
-  const left = centerX - boxW / 2;
+  const x = centerX - boxW / 2;
   const top = y - boxH / 2;
-  const radius = boxH / 2;
+  const r = boxH / 2;
 
-  // क्रीम पिल बैकग्राउंड और सुनहरा बॉर्डर (Style D)
+  // यूनिवर्सल राउंडेड पिल शेप (100% TypeScript और Android APK कंपैटिबल)
   ctx.beginPath();
-  ctx.roundRect(left, top, boxW, boxH, radius);
+  ctx.moveTo(x + r, top);
+  ctx.lineTo(x + boxW - r, top);
+  ctx.quadraticCurveTo(x + boxW, top, x + boxW, top + r);
+  ctx.lineTo(x + boxW, top + boxH - r);
+  ctx.quadraticCurveTo(x + boxW, top + boxH, x + boxW - r, top + boxH);
+  ctx.lineTo(x + r, top + boxH);
+  ctx.quadraticCurveTo(x, top + boxH, x, top + boxH - r);
+  ctx.lineTo(x, top + r);
+  ctx.quadraticCurveTo(x, top, x + r, top);
+  ctx.closePath();
+
   ctx.fillStyle = '#fdfbf4';
   ctx.fill();
   ctx.lineWidth = Math.max(1.5, fontSize * 0.08);
