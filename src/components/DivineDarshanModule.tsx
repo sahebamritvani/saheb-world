@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   ArrowLeft, 
@@ -2140,6 +2141,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
             </section>
 
             {/* Full-Screen Sacred Darshan Lightbox Viewer */}
+            {typeof document !== 'undefined' && createPortal(
             <AnimatePresence>
               {activeLightboxItem && safeLightboxIdx !== null && (
                 <motion.div
@@ -2147,7 +2149,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   onClick={() => setLightboxIndex(null)}
-                  className="fixed inset-0 z-[260] bg-black/92 backdrop-blur-md flex flex-col items-center justify-center p-3 sm:p-6"
+                  className="saheb-modal-backdrop saheb-modal-top bg-black/92 backdrop-blur-md flex-col"
                   role="dialog"
                   aria-modal="true"
                   aria-label={activeLightboxItem.title}
@@ -2230,7 +2232,9 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                   </motion.div>
                 </motion.div>
               )}
-            </AnimatePresence>
+            </AnimatePresence>,
+            document.body
+            )}
           </>
         );
       })()}

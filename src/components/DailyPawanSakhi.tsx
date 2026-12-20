@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useState, useMemo, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { 
   Sparkles, 
   BookOpen, 
@@ -2448,7 +2449,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
       />
 
       {/* SAKHI CATEGORIES EXPLORATION MODAL */}
-      {showCategorySelector && (
+      {showCategorySelector && typeof document !== 'undefined' && createPortal(
         <div
           className="saheb-modal-backdrop bg-black/60 backdrop-blur-xs animate-fadeIn"
           onClick={() => setShowCategorySelector(false)}
@@ -2570,11 +2571,12 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* TEXT SHARING EXPORT MODAL */}
-      {showTextExportModal && (
+      {showTextExportModal && typeof document !== 'undefined' && createPortal(
         <div
           className="saheb-modal-backdrop bg-black/60 backdrop-blur-xs animate-fadeIn"
           onClick={() => setShowTextExportModal(false)}
@@ -2709,7 +2711,8 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* Sacred Quote Image Card Designer & Downloader Modal */}

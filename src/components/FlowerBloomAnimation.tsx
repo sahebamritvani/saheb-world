@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Flower2, Sparkles, X, Heart } from 'lucide-react';
 import { Language, SACRED_BRANDING } from '../types';
@@ -53,9 +54,11 @@ export const FlowerBloomAnimation: React.FC<FlowerBloomAnimationProps> = ({
     ? 'May your devotion blossom by the grace of Satguru Kabir Saheb. Satyanaam.'
     : 'सतगुरु कबीर साहेब की असीम कृपा से आपकी साधना व स्वाध्याय सदा फलदायी रहे। सत्यनाम।';
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <AnimatePresence>
-      <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
+      <div className="saheb-modal-backdrop saheb-modal-top bg-black/60 backdrop-blur-sm animate-fadeIn">
         <motion.div
           initial={{ scale: 0.8, opacity: 0, y: 20 }}
           animate={{ scale: 1, opacity: 1, y: 0 }}
@@ -140,6 +143,7 @@ export const FlowerBloomAnimation: React.FC<FlowerBloomAnimationProps> = ({
           </button>
         </motion.div>
       </div>
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 };

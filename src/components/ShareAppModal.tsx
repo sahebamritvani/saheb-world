@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { 
   X, 
   Download, 
@@ -398,7 +399,9 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({
     }
   };
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <div
       id="saheb-world-share-modal-backdrop"
       className="saheb-modal-backdrop bg-black/80 backdrop-blur-md print:hidden"
@@ -562,6 +565,7 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

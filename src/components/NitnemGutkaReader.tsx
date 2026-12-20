@@ -1061,9 +1061,11 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
 
   useEffect(() => {
     const syncBhavarth = (e: Event) => {
-      const detail = (e as CustomEvent).detail;
+      const detail = (e as CustomEvent<{ show?: boolean; showBhavarth?: boolean }>).detail;
       if (typeof detail?.show === 'boolean') {
         setShowBhavarthGlobal(detail.show);
+      } else if (typeof detail?.showBhavarth === 'boolean') {
+        setShowBhavarthGlobal(detail.showBhavarth);
       } else {
         try {
           setShowBhavarthGlobal(localStorage.getItem('sahebworld_show_bhavarth') !== 'false');
@@ -1173,7 +1175,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
     setVerseBhavarthOverrides({});
     try {
       localStorage.setItem('sahebworld_show_bhavarth', String(nextVal));
-      window.dispatchEvent(new CustomEvent('sahebworld_bhavarth_changed', { detail: { show: nextVal } }));
+      window.dispatchEvent(new CustomEvent('sahebworld_bhavarth_changed', { detail: { show: nextVal, showBhavarth: nextVal } }));
     } catch {}
   };
 
@@ -2782,14 +2784,14 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
       ref={containerRef}
       id="nitnem-gutka-reader-root"
       style={{ overflowAnchor: 'none' }}
-      className={`min-h-screen overflow-y-auto overscroll-y-auto touch-pan-y transition-colors duration-300 ${currentThemeStyle.wrapperBg} ${
+      className={`overflow-y-auto overscroll-y-auto touch-pan-y transition-colors duration-300 ${currentThemeStyle.wrapperBg} ${
         isZenMode && viewMode === 'reading'
-          ? 'fixed inset-0 z-[160] overflow-y-auto p-0 bg-[#FDF8EE] dark:bg-[#14100C]'
+          ? 'w-full min-h-[calc(100dvh-120px)] p-0 pb-6 bg-[#FDF8EE] dark:bg-[#14100C]'
           : isFullscreen
-          ? 'fixed top-[52px] inset-x-0 bottom-0 z-40 overflow-y-auto p-0'
+          ? 'fixed top-[52px] inset-x-0 bottom-[36px] z-40 overflow-y-auto p-0 pb-14'
           : viewMode === 'reading'
-          ? 'w-full p-0 pb-48 sm:pb-52'
-          : 'rounded-3xl p-3 sm:p-6 pb-36'
+          ? 'w-full p-0 pb-6 sm:pb-8'
+          : 'rounded-3xl p-3 sm:p-6 pb-8'
       }`}
     >
       {/* Compact quick actions inside fixed top bar */}
@@ -2899,75 +2901,44 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
           </button>
         </MasterTopbarPortal>
       )}
-      {/* True Distraction-Free Zen Top Control Bar (ONLY Official Emblem, Satyanaam, Bhavarth Toggle & Exit Button) */}
+      {/* Zen Mode Exit Action portaled straight into the Global Movable Settings Top Bar (no duplicate Satyanaam / hidden settings) */}
       {isZenMode && viewMode === 'reading' && (
-        <div
-          id="nitnem-zen-topbar"
-          style={{
-            backgroundColor: isDarkMode ? 'rgba(20, 16, 12, 0.96)' : 'rgba(253, 248, 238, 0.96)',
-            borderColor: 'rgba(217, 119, 6, 0.35)',
-          }}
-          className="fixed top-0 inset-x-0 z-[200] px-3 sm:px-5 py-2 border-b backdrop-blur-md shadow-sm flex items-center justify-between gap-2 print:hidden"
-        >
-          <div className="flex items-center gap-2 min-w-0 shrink-0">
-            <span
-              style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
-              className="text-xs sm:text-sm font-serif font-black tracking-wide whitespace-nowrap"
-            >
-              {language === 'pb' ? '।। ਸਤਯਨਾਮ ।।' : language === 'en' ? '|| Satyanaam ||' : '।। सत्यनाम ।।'}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={toggleAllBhavarth}
-              className={`min-h-[36px] px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold font-serif border transition cursor-pointer flex items-center gap-1 active:scale-95 whitespace-nowrap shrink-0 ${
-                showBhavarthGlobal
-                  ? 'bg-amber-600 text-white border-amber-700'
-                  : 'bg-amber-500/10 text-amber-900 dark:text-amber-200 border-amber-500/35 hover:bg-amber-500/20'
-              }`}
-              aria-pressed={showBhavarthGlobal}
-            >
-              {showBhavarthGlobal ? <Eye size={13} /> : <EyeOff size={13} />}
-              <span>{language === 'pb' ? 'ਭਾਵਾਰਥ' : language === 'en' ? 'Meaning' : 'भावार्थ'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                setIsZenMode(false);
-                setCurrentReadingMode('scroll');
-                try {
-                  localStorage.setItem('sahebworld_zen_mode', 'false');
-                } catch {}
-                window.dispatchEvent(new CustomEvent('sahebworld:zen-mode-change', { detail: { active: false } }));
-                window.dispatchEvent(new CustomEvent('sahebworld_toggle_zen_mode', { detail: { active: false } }));
-                if (typeof document !== 'undefined' && document.fullscreenElement) {
-                  document.exitFullscreen().catch(() => {});
-                }
-              }}
-              className="min-h-[36px] px-2.5 sm:px-3.5 py-1 rounded-full bg-[#8B2500] hover:bg-[#701D00] text-white text-[11px] sm:text-xs font-bold font-serif transition cursor-pointer flex items-center gap-1 active:scale-95 whitespace-nowrap shrink-0 shadow-xs"
-              title={
-                language === 'pb'
-                  ? 'ਆਮ ਸਕ੍ਰੀਨ (ਵਾਪਸ ਆਓ)'
-                  : language === 'en'
-                  ? 'Normal Screen (Return)'
-                  : 'सामान्य स्क्रीन (वापस आएँ)'
+        <MasterTopbarPortal>
+          <button
+            type="button"
+            id="nitnem-exit-zen-topbar-btn"
+            onClick={() => {
+              sacredHaptics.lightTap();
+              setIsZenMode(false);
+              setCurrentReadingMode('scroll');
+              try {
+                localStorage.setItem('sahebworld_zen_mode', 'false');
+              } catch {}
+              window.dispatchEvent(new CustomEvent('sahebworld:zen-mode-change', { detail: { active: false } }));
+              window.dispatchEvent(new CustomEvent('sahebworld_toggle_zen_mode', { detail: { active: false } }));
+              if (typeof document !== 'undefined' && document.fullscreenElement) {
+                document.exitFullscreen().catch(() => {});
               }
-            >
-              <X size={13} className="shrink-0" />
-              <span>
-                {language === 'pb'
-                  ? 'ਆਮ ਸਕ੍ਰੀਨ (ਵਾਪਸ ਆਓ)'
-                  : language === 'en'
-                  ? 'Normal Screen (Return)'
-                  : 'सामान्य स्क्रीन (वापस आएँ)'}
-              </span>
-            </button>
-          </div>
-        </div>
+            }}
+            className="h-7 px-2.5 rounded-xl bg-[#8B2500] hover:bg-[#701D00] text-white text-[11px] font-bold font-serif transition cursor-pointer flex items-center gap-1 active:scale-95 whitespace-nowrap shrink-0 shadow-xs"
+            title={
+              language === 'pb'
+                ? 'ਆਮ ਸਕ੍ਰੀਨ (ਵਾਪਸ ਆਓ)'
+                : language === 'en'
+                ? 'Exit Zen'
+                : 'सामान्य स्क्रीन'
+            }
+          >
+            <X size={13} className="shrink-0" />
+            <span>
+              {language === 'pb'
+                ? 'ਆਮ ਸਕ੍ਰੀਨ'
+                : language === 'en'
+                ? 'Exit Zen'
+                : 'सामान्य स्क्रीन'}
+            </span>
+          </button>
+        </MasterTopbarPortal>
       )}
       {/* High-Contrast Sacred Header: Shown in Fullscreen Mode Only (Hidden during Zen Mode) */}
       {(isFullscreen && !isZenMode) && (
@@ -4170,10 +4141,10 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                 >
                   <div className={`${
                     isZenMode
-                      ? 'max-w-3xl mx-auto space-y-4 pb-16 pt-16 sm:pt-20 px-3 sm:px-6'
+                      ? 'max-w-3xl mx-auto space-y-4 pb-6 pt-3 sm:pt-4 px-3 sm:px-6'
                       : isPureVaniMode
-                      ? 'max-w-3xl mx-auto space-y-5 pb-40 sm:pb-44 pt-4 sm:pt-6 px-3 sm:px-6'
-                      : 'space-y-6 pb-44 sm:pb-48 pt-4 sm:pt-6 px-3 sm:px-4'
+                      ? 'max-w-3xl mx-auto space-y-5 pb-24 pt-3 sm:pt-4 px-3 sm:px-6'
+                      : 'space-y-5 pb-6 pt-3 sm:pt-4 px-3 sm:px-4'
                   }`}>
                     {/* Top Sacred Section Header Card */}
                     {isZenMode ? (
@@ -4732,14 +4703,8 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                           </div>
                           )}
 
-                          {/* UNIFIED PARCHMENT BODY */}
-                          <div className="px-3.5 sm:px-8 py-5 sm:py-7 space-y-4">
-                            {/* Single Top Sacred Invocation (only in Zen Mode; global frozen top bar already renders it in normal/fullscreen modes) */}
-                            {isZenMode && (
-                              <div className="text-center pb-2 flex justify-center">
-                                <SatyanaamBanner language={language} size="sm" />
-                              </div>
-                            )}
+                          {/* UNIFIED PARCHMENT BODY (Single global frozen top Satyanaam bar handles invocation cleanly) */}
+                          <div className="px-3.5 sm:px-8 py-4 sm:py-6 space-y-4">
 
                             {hasRenderableLegacyBody ? (
                               <div className="space-y-4">
@@ -4887,6 +4852,83 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                         <p style={{ color: theme.textPrimary }} className="text-sm sm:text-base font-serif font-bold leading-relaxed">
                           {currentSection.lifeMessage[language] || currentSection.lifeMessage.hi}
                         </p>
+                      </div>
+                    )}
+
+                    {/* Compact Inline Page Number + Prev/Next Path Switcher directly ABOVE "अगला उप-अध्याय" */}
+                    {!isPureVaniMode && versesList.length > 0 && (
+                      <div
+                        id="nitnem-inline-page-path-nav"
+                        style={{
+                          backgroundColor: theme.cardBg,
+                          borderColor: theme.accentGold,
+                          color: theme.textPrimary,
+                        }}
+                        className="mt-4 mb-3 p-2.5 sm:p-3 rounded-2xl border shadow-sm flex items-center justify-between gap-2"
+                      >
+                        <button
+                          type="button"
+                          onClick={handlePrevSection}
+                          disabled={currentOverallIndex <= 0}
+                          style={
+                            currentOverallIndex > 0
+                              ? {
+                                  backgroundColor: theme.bgSecondary,
+                                  borderColor: theme.accentGold,
+                                  color: theme.sacredMaroon,
+                                }
+                              : undefined
+                          }
+                          className={`min-h-[40px] flex items-center justify-center gap-1 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold font-serif transition cursor-pointer shrink-0 whitespace-nowrap ${
+                            currentOverallIndex <= 0
+                              ? 'opacity-35 cursor-not-allowed bg-gray-100 dark:bg-zinc-800 text-gray-400'
+                              : 'border hover:opacity-90 active:scale-95 shadow-2xs'
+                          }`}
+                        >
+                          <ChevronLeft size={15} />
+                          <span>{rt.prevPath || 'पिछला पाठ'}</span>
+                        </button>
+
+                        <div className="text-center min-w-0 flex-1 px-1">
+                          <span
+                            style={{ color: theme.accentGold }}
+                            className="text-[11px] font-mono font-black tracking-wide block truncate"
+                          >
+                            {language === 'pb'
+                              ? `ਪੰਨਾ ${Math.max(0, currentOverallIndex) + 1} / ${canonicalSections.length}`
+                              : language === 'en'
+                              ? `Page ${Math.max(0, currentOverallIndex) + 1} / ${canonicalSections.length}`
+                              : `पन्ना ${Math.max(0, currentOverallIndex) + 1} / ${canonicalSections.length}`}
+                          </span>
+                          <p
+                            style={{ color: theme.textPrimary }}
+                            className="text-[11px] sm:text-xs font-serif font-bold truncate"
+                          >
+                            {currentSection?.title?.[language] || currentSection?.title?.hi || ''}
+                          </p>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={handleNextSection}
+                          disabled={currentOverallIndex >= canonicalSections.length - 1}
+                          style={
+                            currentOverallIndex < canonicalSections.length - 1
+                              ? {
+                                  backgroundColor: theme.buttonPrimaryBg,
+                                  color: theme.buttonPrimaryText,
+                                }
+                              : undefined
+                          }
+                          className={`min-h-[40px] flex items-center justify-center gap-1 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold font-serif transition cursor-pointer shrink-0 whitespace-nowrap ${
+                            currentOverallIndex >= canonicalSections.length - 1
+                              ? 'opacity-35 cursor-not-allowed bg-gray-100 dark:bg-zinc-800 text-gray-400'
+                              : 'hover:opacity-95 active:scale-95 shadow-xs'
+                          }`}
+                        >
+                          <span>{rt?.nextPath || 'अगला पाठ'}</span>
+                          <ChevronRight size={15} />
+                        </button>
                       </div>
                     )}
 
@@ -5073,8 +5115,8 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
           </div>
         )}
 
-        {/* View Transition Padding */}
-        <div className="h-16" />
+        {/* Compact clearance for fixed bottom bar */}
+        <div className="h-3" />
       </div>
 
       {/* FIXED FOOTER NAVIGATION PANEL ("पिछला पाठ / अगला पाठ") - Hidden in Pure Vani Audio Mode & Zen Mode */}
@@ -5085,7 +5127,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
             borderColor: theme.cardBorder,
             color: theme.textPrimary,
           }}
-          className="fixed bottom-0 left-0 right-0 z-40 backdrop-blur-md border-t shadow-lg px-3 sm:px-4 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] print:hidden"
+          className="fixed bottom-[36px] left-0 right-0 z-40 backdrop-blur-md border-t shadow-lg px-3 sm:px-4 py-1.5 print:hidden"
         >
           <div className="w-full max-w-6xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
             {/* Previous Paath */}
@@ -5144,7 +5186,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
       {(isFullBaniAudioPlaying || isPureVaniMode || completedNextSectionInfo) && (
         <div
           className={`fixed left-1/2 -translate-x-1/2 z-[130] w-[96%] max-w-xl animate-in slide-in-from-bottom-5 duration-200 print:hidden ${
-            isPureVaniMode ? 'bottom-3' : 'bottom-16 sm:bottom-20'
+            isPureVaniMode ? 'bottom-[44px]' : 'bottom-[98px]'
           }`}
         >
           <div className="px-2.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl bg-zinc-950/95 text-white border border-amber-500/60 shadow-2xl backdrop-blur-md">

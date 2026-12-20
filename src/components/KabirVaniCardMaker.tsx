@@ -138,7 +138,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: '।। ਸਤਯਨਾਮ ।। ਸ਼ਵੇਤ ਕਮਲ ਸੁਨਹਿਰੀ ਪ੍ਰਤੀਕ',
       en: 'Golden Medallion on White Lotus Waters',
     },
-    imgSrc: '',
+    imgSrc: '/images/saheb_world_logo_main.jpg',
     accentColor: '#FDE047',
     borderColor: '#F59E0B',
     innerBorderColor: 'rgba(245, 158, 11, 0.45)',
@@ -157,7 +157,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਸੁਨਹਿਰੀ ਪ੍ਰਕਾਸ਼ ਮਹਿਲ ਤੇ ਦਿਵਯ ਆਭਾ',
       en: 'Celestial Golden Palace & Radiant Steps',
     },
-    imgSrc: '',
+    imgSrc: '/images/Charoyug_01.jpg',
     accentColor: '#FDE047',
     borderColor: '#FBBF24',
     innerBorderColor: 'rgba(251, 191, 36, 0.45)',
@@ -176,7 +176,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਪ੍ਰਭਾਤ ਪਾਵਨ ਸਮਾਧੀ ਤੇ ਸੁਨਹਿਰੀ ਬਾਰਡਰ',
       en: 'Morning Samadhi Sanctuary & Golden Lattice',
     },
-    imgSrc: '',
+    imgSrc: '/images/Satguruji_04.jpg',
     accentColor: '#FDE047',
     borderColor: '#F97316',
     innerBorderColor: 'rgba(249, 115, 22, 0.45)',
@@ -195,7 +195,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਪਾਵਨ ਬਰਗਦ ਛਾਂ ਤੇ ਸੁਨਹਿਰੀ ਪ੍ਰਾਂਗਣ',
       en: 'Sunlit Banyan Courtyard & White Dome',
     },
-    imgSrc: '',
+    imgSrc: '/images/Satguru_ji_02.jpg',
     accentColor: '#FDE047',
     borderColor: '#F59E0B',
     innerBorderColor: 'rgba(245, 158, 11, 0.45)',
@@ -214,7 +214,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਪਰਬਤ ਵਾਦੀ ਤੇ ਸੁਨਹਿਰੀ ਮਹਿਰਾਬ ਆਸ਼ਰਮ',
       en: 'Mountain Valley Kabir Ashram at Dawn',
     },
-    imgSrc: '',
+    imgSrc: '/images/Satguru_ji_03.jpg',
     accentColor: '#FDE047',
     borderColor: '#FACC15',
     innerBorderColor: 'rgba(250, 204, 21, 0.45)',
@@ -233,7 +233,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਸਤਗੁਰੂ ਦਰਸ਼ਨ, ਪੁਸ਼ਪ ਅਰਪਨ ਤੇ ਅਖੰਡ ਦੀਪ',
       en: 'Satguru Portrait, Flowers & Eternal Diya',
     },
-    imgSrc: '',
+    imgSrc: '/images/Sahebji_20.jpg',
     accentColor: '#FDE047',
     borderColor: '#F59E0B',
     innerBorderColor: 'rgba(245, 158, 11, 0.45)',
@@ -252,7 +252,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਸ਼ਾਂਤ ਜਲ ਤੇ ਖਿੜੇ ਸ਼ਵੇਤ ਕਮਲ',
       en: 'Tranquil Floating Lotuses & White Arches',
     },
-    imgSrc: '',
+    imgSrc: '/images/Satguru_ji_05.jpg',
     accentColor: '#86EFAC',
     borderColor: '#34D399',
     innerBorderColor: 'rgba(52, 211, 153, 0.45)',
@@ -271,7 +271,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਸੁਨਹਿਰੀ ਕਿਰਨਾਂ, ਫੁੱਲ ਤੇ ਨਿਰਮਲ ਝਰਨਾ',
       en: 'Golden Forest Rays & Emerald Waterfall',
     },
-    imgSrc: '',
+    imgSrc: '/images/Ulta_variksh.jpg',
     accentColor: '#FDE047',
     borderColor: '#FACC15',
     innerBorderColor: 'rgba(250, 204, 21, 0.45)',
@@ -290,7 +290,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਤਾਜ਼ੇ ਪਾਰਿਜਾਤ ਤੇ ਗੁਲਾਬੀ ਗੁਲਾਬ ਫੁੱਲ',
       en: 'Dewy White Parijat & Soft Pink Roses',
     },
-    imgSrc: '',
+    imgSrc: '/images/satyanaam_rose_3d.jpg',
     accentColor: '#FDA4AF',
     borderColor: '#FB7185',
     innerBorderColor: 'rgba(251, 113, 133, 0.45)',
@@ -309,7 +309,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਹਰੀਆਂ ਪਹਾੜੀਆਂ ਤੇ ਨਿਰਮਲ ਝਰਨਾ ਧਾਰਾ',
       en: 'Lush Green Hills & Flowing Cascade',
     },
-    imgSrc: '',
+    imgSrc: '/images/charo_yug_sahebji_01.jpg',
     accentColor: '#7DD3FC',
     borderColor: '#38BDF8',
     innerBorderColor: 'rgba(56, 189, 248, 0.45)',
@@ -328,7 +328,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਸੁਨਹਿਰੀ ਸੂਰਜ ਮੰਡਲ, ਝਰਨੇ ਤੇ ਕਮਲ ਮਾਰਗ',
       en: 'Golden Sun Halo & Celestial Palace',
     },
-    imgSrc: '',
+    imgSrc: '/images/Charoyug_01.jpg',
     accentColor: '#FDE047',
     borderColor: '#FACC15',
     innerBorderColor: 'rgba(250, 204, 21, 0.45)',
@@ -347,7 +347,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਸ਼ਵੇਤ ਮੰਦਿਰ, ਸਤਰੰਗੀ ਕਿਰਨਾਂ ਤੇ ਕਮਲ ਝਰਨੇ',
       en: 'White Marble Sanctuaries & Rainbow Skies',
     },
-    imgSrc: '',
+    imgSrc: '/images/charo_yug_sahebji_01.jpg',
     accentColor: '#7DD3FC',
     borderColor: '#38BDF8',
     innerBorderColor: 'rgba(56, 189, 248, 0.45)',
@@ -366,7 +366,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਬ੍ਰਹਮੰਡੀ ਪ੍ਰਕਾਸ਼, ਸੁਨਹਿਰੀ ਕਲਸ਼ ਤੇ ਧਿਆਨ ਮਾਰਗ',
       en: 'Radiant Cosmic Temple & Golden Lotus River',
     },
-    imgSrc: '',
+    imgSrc: '/images/Satguruji_04.jpg',
     accentColor: '#FDE047',
     borderColor: '#F59E0B',
     innerBorderColor: 'rgba(245, 158, 11, 0.45)',
@@ -385,7 +385,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਰੰਗ-ਬਿਰੰਗੇ ਗੁਲਾਬ ਤੇ ਸਵੇਰ ਦੀ ਧੁੱਪ',
       en: 'Blooming Rose Trellis Path & Morning Light',
     },
-    imgSrc: '',
+    imgSrc: '/images/satyanaam_rose_3d.jpg',
     accentColor: '#FDA4AF',
     borderColor: '#FB7185',
     innerBorderColor: 'rgba(251, 113, 133, 0.45)',
@@ -404,7 +404,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਸੁਨਹਿਰੀ ਬਾਰਡਰ ਤੇ ਨਿਰਮਲ ਜਲ ਤੇ ਦਿਵਯ ਕਮਲ',
       en: 'Delicate Golden Border & Glowing White Lotus',
     },
-    imgSrc: '',
+    imgSrc: '/images/saheb_world_logo_main.jpg',
     accentColor: '#FDE047',
     borderColor: '#FACC15',
     innerBorderColor: 'rgba(250, 204, 21, 0.45)',
@@ -423,7 +423,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਸਵੇਰ ਦੀ ਸੁਨਹਿਰੀ ਧੁੱਪ ਵਿੱਚ ਖਿੜੇ ਸ਼ਵੇਤ ਕਮਲ',
       en: 'Morning Sunbeams over White Lotus Pond',
     },
-    imgSrc: '',
+    imgSrc: '/images/Satguru_ji_05.jpg',
     accentColor: '#FDE047',
     borderColor: '#FACC15',
     innerBorderColor: 'rgba(250, 204, 21, 0.45)',
@@ -442,7 +442,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਸ਼ਾਂਤ ਜਲ ਪ੍ਰਤਿਬਿੰਬ ਤੇ ਹਰੀਆਂ ਟਾਹਣੀਆਂ',
       en: 'White Lotuses Reflected in Still Pond Water',
     },
-    imgSrc: '',
+    imgSrc: '/images/Satguru_ji_02.jpg',
     accentColor: '#86EFAC',
     borderColor: '#34D399',
     innerBorderColor: 'rgba(52, 211, 153, 0.45)',
@@ -461,7 +461,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਸ਼ੁੱਧ ਸ਼ਵੇਤ ਕਮਲ ਦਲ ਤੇ ਹਰਿਆਲੀ',
       en: 'Pure Luminous White Lotus on Emerald Leaves',
     },
-    imgSrc: '',
+    imgSrc: '/images/Satguru_ji_03.jpg',
     accentColor: '#86EFAC',
     borderColor: '#34D399',
     innerBorderColor: 'rgba(52, 211, 153, 0.45)',
@@ -480,7 +480,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਧੁੰਦ ਵਾਲੀਆਂ ਪਹਾੜੀਆਂ, ਝਰਨਾ ਤੇ ਸ਼ਾਂਤ ਝੀਲ',
       en: 'Misty Green Valley Cascade & Tranquil Lake',
     },
-    imgSrc: '',
+    imgSrc: '/images/Ulta_variksh.jpg',
     accentColor: '#5EEAD4',
     borderColor: '#14B8A6',
     innerBorderColor: 'rgba(20, 184, 166, 0.45)',
@@ -683,6 +683,10 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('Canvas 2D context unavailable');
 
+    ctx.direction = 'ltr';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
     const isPhotoBg = prefs.bgMode === 'photo';
     const currentBorderColor = isPhotoBg ? activePhoto.borderColor : activeTheme.borderColor;
     const currentInnerBorderColor = isPhotoBg ? activePhoto.innerBorderColor : activeTheme.innerBorderColor;
@@ -721,8 +725,13 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
             }
             ctx.drawImage(img, dx, dy, dw, dh);
 
-            // Deep sacred dark scrim overlay for crisp contrast and legibility
-            ctx.fillStyle = 'rgba(12, 8, 4, 0.62)';
+            // Multi-stop sacred dark scrim overlay for luminous depth and crisp legibility
+            const scrim = ctx.createLinearGradient(0, 0, 0, size);
+            scrim.addColorStop(0, 'rgba(14, 7, 4, 0.72)');
+            scrim.addColorStop(0.32, 'rgba(14, 7, 4, 0.46)');
+            scrim.addColorStop(0.68, 'rgba(12, 6, 4, 0.56)');
+            scrim.addColorStop(1, 'rgba(8, 4, 2, 0.84)');
+            ctx.fillStyle = scrim;
             ctx.fillRect(0, 0, size, size);
           }
         } catch {
@@ -794,24 +803,53 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
     // 3D Golden Rose Filigree Divider (replaces plain lotus emoji)
     drawGoldenRoseFiligreeOnCanvas(ctx, size / 2, 238, { size: 46 });
 
-    // Main quote text: strictly formatted into 2 lines ending with ॥
+    // Main quote text: strictly formatted into 2 lines ending with ॥, wrapped cleanly inside maxVerseWidth
+    const maxVerseWidth = size - 190;
     const [line1, line2] = formatCoupletIntoTwoLines(quoteText.trim() || PRELOADED_QUOTES[language][0], language);
-    const dohaLines = [line1, line2].filter(Boolean);
+    const seedLines = [line1, line2].filter(Boolean);
+
+    const wrapLine = (txt: string, maxW: number): string[] => {
+      if (ctx.measureText(txt).width <= maxW) return [txt];
+      const words = txt.split(/\s+/).filter(Boolean);
+      const out: string[] = [];
+      let cur = '';
+      for (const w of words) {
+        const test = cur ? `${cur} ${w}` : w;
+        if (ctx.measureText(test).width > maxW && cur) {
+          out.push(cur);
+          cur = w;
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) out.push(cur);
+      return out;
+    };
 
     ctx.fillStyle = currentTextColor;
     if (isPhotoBg) {
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.95)';
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.92)';
       ctx.shadowBlur = 12;
     }
-    const maxLineLen = Math.max(...dohaLines.map((l) => l.length));
-    const fontSizePx = maxLineLen > 55 ? 38 : maxLineLen > 40 ? 44 : 50;
-    ctx.font = `bold ${fontSizePx}px Georgia, "Noto Sans Devanagari", "Noto Sans Gurmukhi", serif`;
-    const lineHeight = fontSizePx * 1.55;
-    const totalTextHeight = dohaLines.length * lineHeight;
-    let startY = Math.max(320, size / 2 - totalTextHeight / 2 - 20);
 
+    let fontSizePx = 48;
+    ctx.font = `bold ${fontSizePx}px Georgia, "Noto Serif Devanagari", "Noto Serif Gurmukhi", serif`;
+    for (const sl of seedLines) {
+      while (ctx.measureText(sl).width > maxVerseWidth && fontSizePx > 28) {
+        fontSizePx -= 1;
+        ctx.font = `bold ${fontSizePx}px Georgia, "Noto Serif Devanagari", "Noto Serif Gurmukhi", serif`;
+      }
+    }
+
+    const dohaLines = seedLines.flatMap((sl) => wrapLine(sl, maxVerseWidth)).slice(0, 4);
+    const lineHeight = fontSizePx * 1.56;
+    const totalTextHeight = dohaLines.length * lineHeight;
+    let startY = Math.max(335, size / 2 - totalTextHeight / 2 - 14);
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
     for (const line of dohaLines) {
-      ctx.fillText(line, size / 2, startY);
+      ctx.fillText(line.trim(), size / 2, startY, maxVerseWidth);
       startY += lineHeight;
     }
     if (isPhotoBg) {
@@ -820,23 +858,27 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
 
     // Attribution Line right below Doha: "— बंदीछोड़ सतगुरु कबीर साहेब"
     const attributionText = SACRED_SHARE_TEMPLATE.attribution[language];
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
     ctx.fillStyle = currentAccentColor;
-    ctx.font = 'bold 28px Georgia, "Noto Sans Devanagari", "Noto Sans Gurmukhi", serif';
-    ctx.fillText(attributionText, size / 2, startY + 16);
+    ctx.font = 'bold 28px Georgia, "Noto Serif Devanagari", "Noto Serif Gurmukhi", serif';
+    ctx.fillText(attributionText, size / 2, startY + 20, maxVerseWidth);
 
     if (courtesyLine) {
       // Divider above courtesy
       ctx.strokeStyle = currentInnerBorderColor;
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(260, size - 250);
-      ctx.lineTo(size - 260, size - 250);
+      ctx.moveTo(250, size - 246);
+      ctx.lineTo(size - 250, size - 246);
       ctx.stroke();
 
       // Courtesy / Name at bottom
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
       ctx.fillStyle = currentAccentColor;
-      ctx.font = 'bold 32px Georgia, "Noto Sans Devanagari", "Noto Sans Gurmukhi", serif';
-      ctx.fillText(courtesyLine, size / 2, size - 188);
+      ctx.font = 'bold 30px Georgia, "Noto Serif Devanagari", "Noto Serif Gurmukhi", serif';
+      ctx.fillText(courtesyLine, size / 2, size - 186, size - 180);
     }
 
     // Clean Unified Closing Salutation with Royal Lotus Hands
@@ -1148,7 +1190,11 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                     prefs.bgMode === 'photo' ? 'bg-[#6B1D1D] text-white shadow-xs' : 'text-gray-700 dark:text-gray-300'
                   }`}
                 >
-                  {language === 'pb' ? '🏛️ ਪਾਵਨ ਤੀਰਥ ਤੇ ਕੁਦਰਤ (੧੦)' : language === 'en' ? '🏛️ Sacred Photos (10)' : '🏛️ पावन तीर्थ एवं धाम (१०)'}
+                  {language === 'pb'
+                    ? `🏛️ ਪਾਵਨ ਤੀਰਥ ਤੇ ਕੁਦਰਤ (${SACRED_CARD_PHOTO_BACKGROUNDS.length})`
+                    : language === 'en'
+                    ? `🏛️ Sacred Photos (${SACRED_CARD_PHOTO_BACKGROUNDS.length})`
+                    : `🏛️ पावन तीर्थ एवं धाम (${SACRED_CARD_PHOTO_BACKGROUNDS.length})`}
                 </button>
                 <button
                   type="button"
@@ -1349,7 +1395,7 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
               }}
             >
               {prefs.bgMode === 'photo' && (
-                <div className="absolute inset-0 bg-black/60 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-b from-black/72 via-black/48 to-black/78 pointer-events-none" />
               )}
 
               <div

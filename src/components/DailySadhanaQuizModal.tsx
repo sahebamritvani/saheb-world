@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   CheckCircle2, 
@@ -171,7 +172,9 @@ export const DailySadhanaQuizModal: React.FC<DailySadhanaQuizModalProps> = ({
 
   const score = calculateScore();
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <div
       id="daily-sadhana-quiz-overlay"
       onClick={(e) => {
@@ -463,6 +466,7 @@ export const DailySadhanaQuizModal: React.FC<DailySadhanaQuizModalProps> = ({
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

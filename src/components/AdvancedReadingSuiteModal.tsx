@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { 
   BookOpen, 
   Scroll, 
@@ -418,7 +419,9 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
   const exactTop = SACRED_BRANDING.header[language];
   const exactBottom = SACRED_BRANDING.footer[language];
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <div
       id="advanced-reading-suite-overlay"
       onClick={(e) => {
@@ -1054,6 +1057,7 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

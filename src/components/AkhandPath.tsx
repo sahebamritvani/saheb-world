@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { 
   Play, 
   Pause, 
@@ -1133,7 +1134,7 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
       </motion.div>
 
       {/* TEXT SHARING EXPORT MODAL */}
-      {showExportModal && (
+      {showExportModal && typeof document !== 'undefined' && createPortal(
         <div
           className="saheb-modal-backdrop bg-black/60 backdrop-blur-xs animate-fadeIn"
           onClick={() => setShowExportModal(false)}
@@ -1280,7 +1281,8 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

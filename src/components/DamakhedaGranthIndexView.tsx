@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Sparkles, Sun, Moon, Calendar, Repeat, BookOpen, ChevronRight, Play, ZoomIn, Volume2, Shield } from 'lucide-react';
 import { Language } from '../types';
@@ -264,7 +265,7 @@ export const DamakhedaGranthIndexView: React.FC<DamakhedaGranthIndexViewProps> =
       </div>
 
       {/* Teesa Yantra High-Resolution Modal */}
-      {showTeesaModal && (
+      {showTeesaModal && typeof document !== 'undefined' && createPortal(
         <div className="saheb-modal-backdrop z-[300] bg-black/85 backdrop-blur-md" onClick={() => setShowTeesaModal(false)}>
           <div onClick={(e) => e.stopPropagation()} className="saheb-modal-dialog bg-white dark:bg-zinc-900 border-2 border-amber-500 shadow-2xl animate-in fade-in zoom-in-95">
             <div className="px-4 py-3 flex items-center justify-between border-b border-gray-200 dark:border-zinc-800 shrink-0">
@@ -301,7 +302,8 @@ export const DamakhedaGranthIndexView: React.FC<DamakhedaGranthIndexViewProps> =
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

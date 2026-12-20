@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   BookMarked, 
@@ -1654,6 +1655,7 @@ export const ShabdKosha: React.FC<ShabdKoshaProps> = ({
       {/* ==========================================================
           SMART TOOLTIP POPOVER WITH 'EXPAND TO CONTEXT' IN SHABDKOSHA
          ========================================================== */}
+      {typeof document !== 'undefined' && createPortal(
       <AnimatePresence>
         {activeTooltip && (
           <div 
@@ -1864,7 +1866,9 @@ export const ShabdKosha: React.FC<ShabdKoshaProps> = ({
             </motion.div>
           </div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body
+      )}
     </div>
   );
 };

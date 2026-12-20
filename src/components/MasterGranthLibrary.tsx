@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef, Suspense, lazy } from 'react';
+import { createPortal } from 'react-dom';
 import { 
   BookOpen, 
   Scroll, 
@@ -3510,7 +3511,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
       {/* Controls moved cleanly into fixed top bar & Advanced Reading Suite modal */}
 
       {/* Advanced Reading Suite Modal (उन्नत पठन साधन) */}
-      {showAdvancedSuiteModal && (
+      {showAdvancedSuiteModal && typeof document !== 'undefined' && createPortal(
         <div
           onClick={() => setShowAdvancedSuiteModal(false)}
           className="saheb-modal-backdrop bg-black/60 backdrop-blur-sm animate-fadeIn"
@@ -4314,7 +4315,8 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* AI Divine Tranquility Breathing Circle */}

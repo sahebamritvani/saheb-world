@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { X, Volume2, Play, Square, VolumeX, Sliders, Type, CheckCircle } from 'lucide-react';
 import { Language } from '../types';
 import { useAppTheme, GLOBAL_NATURE_PRESETS } from '../theme/ThemeContext';
@@ -46,7 +47,9 @@ export const AccessibilityModal: React.FC<AccessibilityModalProps> = ({ isOpen, 
     setIsSpeaking(false);
   };
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <div
       onClick={() => { handleStopSpeech(); onClose(); }}
       className="saheb-modal-backdrop bg-black/60 backdrop-blur-sm animate-fadeIn overflow-x-hidden"
@@ -251,7 +254,8 @@ export const AccessibilityModal: React.FC<AccessibilityModalProps> = ({ isOpen, 
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 

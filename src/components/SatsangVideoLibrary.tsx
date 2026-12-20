@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { motion } from 'motion/react';
 import {
   Tv,
@@ -629,7 +630,7 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
       </div>
 
       {/* Embedded Theater Player OR Written Satsang Pravachan Reader Modal */}
-      {activeVideo && (
+      {activeVideo && typeof document !== 'undefined' && createPortal(
         <div
           className="saheb-modal-backdrop z-[120] bg-black/85 backdrop-blur-sm"
           onClick={() => setActiveVideo(null)}
@@ -733,7 +734,8 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* Videos & Summaries Grid / Clean Offline Empty State */}

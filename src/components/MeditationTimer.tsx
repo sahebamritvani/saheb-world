@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   Timer, 
@@ -533,6 +534,8 @@ export const MeditationTimer: React.FC<MeditationTimerProps> = ({ language, onOp
       </div>
 
       {/* CELEBRATORY MILESTONE MODAL */}
+      {typeof document !== 'undefined' && createPortal(
+        <>
       <AnimatePresence>
         {showMilestoneModal && (
           <div className="saheb-modal-backdrop bg-black/60 backdrop-blur-xs animate-fadeIn" onClick={() => setShowMilestoneModal(false)}>
@@ -647,6 +650,9 @@ export const MeditationTimer: React.FC<MeditationTimerProps> = ({ language, onOp
           </div>
         )}
       </AnimatePresence>
+        </>,
+        document.body
+      )}
     </div>
   );
 };

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X, BookOpen, ShieldCheck, Sparkles, Languages, Lock, HelpCircle, Mail, Copy, Check } from 'lucide-react';
 import { useAppTheme } from '../theme/ThemeContext';
 import { Language, SACRED_BRANDING } from '../types';
@@ -241,7 +242,9 @@ export const AboutDisclaimerModal: React.FC<AboutDisclaimerModalProps> = ({
   const exactBottom = SACRED_BRANDING.footer[language];
   const content = MODAL_CONTENT[language] || MODAL_CONTENT.hi;
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <div
       id="about-disclaimer-modal-overlay"
       onClick={(e) => {
@@ -562,6 +565,7 @@ export const AboutDisclaimerModal: React.FC<AboutDisclaimerModalProps> = ({
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

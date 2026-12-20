@@ -2099,8 +2099,8 @@ export const Layout: React.FC<LayoutProps> = ({
 
   return (
     <StyledAppContainer theme={theme} $transparentBg={!!globalWallpaper}>
-      {/* Universal Frozen Top Sticky Bar (36px height, z-50, Cream #FDF8EE, Gold bottom border) */}
-      {!isFullscreen && !isExternalZenMode && (
+      {/* Universal Frozen Top Sticky Bar (36px height, z-[210], Cream #FDF8EE, Gold bottom border) — ALL Slots & Zen Mode */}
+      {!isFullscreen && (
         <div
           id="universal-sacred-sticky-top-bar"
           style={{
@@ -2108,7 +2108,7 @@ export const Layout: React.FC<LayoutProps> = ({
             borderColor: '#D97706',
             color: isDarkMode ? '#FDE68A' : '#6B1D1D',
           }}
-          className="fixed top-0 inset-x-0 z-50 h-[36px] border-b flex items-center justify-center px-3 select-none print:hidden shadow-xs"
+          className="fixed top-0 inset-x-0 z-[210] h-[36px] border-b flex items-center justify-center px-3 select-none print:hidden shadow-xs"
         >
           <div className="flex items-center justify-center min-w-0">
             <SatyanaamBanner
@@ -2129,24 +2129,22 @@ export const Layout: React.FC<LayoutProps> = ({
 
       <div
         className={
-          effectiveZenMode
-            ? 'flex flex-col flex-1 w-full min-h-screen'
-            : isFullscreen
-            ? 'pt-[54px] pb-[24px] flex flex-col flex-1 w-full min-h-screen'
+          isFullscreen
+            ? 'pt-[52px] pb-[36px] flex flex-col flex-1 w-full min-h-screen'
             : 'pt-[36px] pb-[36px] flex flex-col flex-1 w-full min-h-screen'
         }
       >
-      {/* Fullscreen Compact Top Return Bar - Solid z-[70] bar above all inner sticky headers */}
-      {isFullscreen && !effectiveZenMode && (
+      {/* Fullscreen Compact Top Return Bar - Solid z-[210] bar with dead-center Satyanaam */}
+      {isFullscreen && (
         <div
           id="fullscreen-top-return-bar"
           style={{
             backgroundColor: isDarkMode ? '#1E150F' : '#FDF8EE',
             borderColor: '#D97706',
           }}
-          className="fixed top-0 inset-x-0 z-[70] h-[52px] border-b px-2.5 sm:px-4 flex items-center justify-between gap-2 shadow-md select-none w-full overflow-hidden print:hidden"
+          className="fixed top-0 inset-x-0 z-[210] h-[52px] border-b px-2.5 sm:px-4 flex items-center justify-center shadow-md select-none w-full overflow-hidden print:hidden"
         >
-          <div className="flex items-center justify-center min-w-0 flex-1 px-1 overflow-hidden">
+          <div className="flex items-center justify-center min-w-0 px-16 overflow-hidden">
             <SatyanaamBanner
               language={language}
               size="xs"
@@ -2154,7 +2152,7 @@ export const Layout: React.FC<LayoutProps> = ({
             />
           </div>
 
-          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <div className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 flex items-center gap-1 sm:gap-1.5 shrink-0">
             <button
               type="button"
               onClick={handleShareApp}
@@ -3208,6 +3206,7 @@ export const Layout: React.FC<LayoutProps> = ({
                       <span>{language === 'pb' ? 'ਪ੍ਰਸ਼ਾਸਕ ਟੂਲ' : language === 'en' ? 'Admin Tools' : 'प्रशासक टूल'}</span>
                     </button>
                   )}
+
                 </div>
               </div>
             </motion.div>
@@ -3216,7 +3215,7 @@ export const Layout: React.FC<LayoutProps> = ({
       </AnimatePresence>
 
       {/* Main App Body - Mobile-safe padding & horizontal clip so sticky Return headers freeze cleanly */}
-      <main className="flex-1 w-full max-w-full mx-auto px-2 xs:px-3 sm:px-4 py-3 sm:py-6 pb-28 overflow-x-clip transition-all duration-300">
+      <main className="flex-1 w-full max-w-full mx-auto px-2 xs:px-3 sm:px-4 py-2 sm:py-4 pb-12 sm:pb-14 overflow-x-clip transition-all duration-300">
         {children}
       </main>
 
@@ -4156,7 +4155,7 @@ export const Layout: React.FC<LayoutProps> = ({
       {/* Saheb World Trilingual Exit Confirmation Modal */}
       <AnimatePresence>
         {showExitConfirmModal && (
-          <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
+          <div className="saheb-modal-backdrop saheb-modal-top bg-black/60 backdrop-blur-sm animate-fadeIn">
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -4165,7 +4164,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 backgroundColor: theme.cardBg,
                 borderColor: theme.accentGold,
               }}
-              className="w-full max-w-sm rounded-3xl border-2 p-6 shadow-2xl text-center space-y-5"
+              className="saheb-modal-dialog max-w-sm rounded-3xl border-2 p-6 shadow-2xl text-center space-y-5 overflow-y-auto"
             >
               <div className="w-14 h-14 mx-auto rounded-full bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-2xl shadow-sm">
                 🕊️
@@ -4347,20 +4346,18 @@ export const Layout: React.FC<LayoutProps> = ({
         )}
       </AnimatePresence>
 
-      {/* Universal Frozen Bottom Sticky Bar (36px height, z-50, Cream #FDF8EE, Gold top border) */}
-      {!isFullscreen && !effectiveZenMode && currentView !== 'nitnem-gutka' && (
-        <div
-          id="universal-sacred-sticky-bottom-bar"
-          style={{
-            backgroundColor: isDarkMode ? '#1E150F' : '#FDF8EE',
-            borderColor: '#D97706',
-            color: isDarkMode ? '#FDE68A' : '#6B1D1D',
-          }}
-          className="fixed bottom-0 inset-x-0 z-50 h-[36px] border-t flex items-center justify-center px-3 select-none print:hidden shadow-xs"
-        >
-          <SahebBandagiFooter language={language} size="sm" color={isDarkMode ? '#FDE68A' : '#6B1D1D'} />
-        </div>
-      )}
+      {/* Universal Frozen Bottom Sticky Bar (36px height, z-[210], Cream #FDF8EE, Gold top border) — ALL Slots #1–#60, Nitnem, Zen & Fullscreen */}
+      <div
+        id="universal-sacred-sticky-bottom-bar"
+        style={{
+          backgroundColor: isDarkMode ? '#1E150F' : '#FDF8EE',
+          borderColor: '#D97706',
+          color: isDarkMode ? '#FDE68A' : '#6B1D1D',
+        }}
+        className="fixed bottom-0 inset-x-0 z-[210] h-[36px] border-t flex items-center justify-center px-3 select-none print:hidden shadow-xs"
+      >
+        <SahebBandagiFooter language={language} size="sm" color={isDarkMode ? '#FDE68A' : '#6B1D1D'} />
+      </div>
     </StyledAppContainer>
   );
 };

@@ -327,13 +327,32 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   });
   const [showResetConfirm, setShowResetConfirm] = useState(false);
 
+  useEffect(() => {
+    const syncBhavarthFromOutside = (e: Event) => {
+      const detail = (e as CustomEvent<{ show?: boolean; showBhavarth?: boolean }>).detail;
+      if (typeof detail?.show === 'boolean') {
+        setShowBhavarthSetting(detail.show);
+      } else if (typeof detail?.showBhavarth === 'boolean') {
+        setShowBhavarthSetting(detail.showBhavarth);
+      } else {
+        try {
+          setShowBhavarthSetting(localStorage.getItem('sahebworld_show_bhavarth') !== 'false');
+        } catch {}
+      }
+    };
+    window.addEventListener('sahebworld_bhavarth_changed', syncBhavarthFromOutside as EventListener);
+    return () => {
+      window.removeEventListener('sahebworld_bhavarth_changed', syncBhavarthFromOutside as EventListener);
+    };
+  }, []);
+
   const toggleShowBhavarthSetting = () => {
     sacredHaptics.lightTap();
     setShowBhavarthSetting((prev) => {
       const next = !prev;
       try {
         localStorage.setItem('sahebworld_show_bhavarth', String(next));
-        window.dispatchEvent(new CustomEvent('sahebworld_bhavarth_changed', { detail: { showBhavarth: next } }));
+        window.dispatchEvent(new CustomEvent('sahebworld_bhavarth_changed', { detail: { show: next, showBhavarth: next } }));
       } catch {}
       return next;
     });
@@ -828,7 +847,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           borderColor: theme.accentGold,
           color: theme.textPrimary,
         }}
-        className="saheb-modal-dialog relative z-20 border-2 shadow-2xl transition-all"
+        className="saheb-modal-dialog sm:max-w-2xl relative z-20 border-2 shadow-2xl transition-all"
       >
         {/* Strict Top Center Sacred Branding */}
         <div

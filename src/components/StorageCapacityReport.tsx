@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { HardDrive, Trash2, ShieldAlert, Check, RefreshCw, Layers, Database, ArrowRight } from 'lucide-react';
 import { Language } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
@@ -259,7 +260,7 @@ export const StorageCapacityReport: React.FC<StorageCapacityReportProps> = ({
       </div>
 
       {/* Confirmation Double Modal */}
-      {showConfirmModal && (
+      {showConfirmModal && typeof document !== 'undefined' && createPortal(
         <div 
           onClick={() => {
             sacredHaptics.lightTap();
@@ -327,7 +328,8 @@ export const StorageCapacityReport: React.FC<StorageCapacityReportProps> = ({
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

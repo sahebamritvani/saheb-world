@@ -11,7 +11,9 @@ import {
   WifiOff, 
   Sparkles,
   CheckCircle2,
-  Bookmark
+  Bookmark,
+  Eye,
+  EyeOff
 } from 'lucide-react';
 import { Language, AppView, SACRED_BRANDING } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
@@ -180,6 +182,54 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
   const movingBarRef = useRef<HTMLDivElement>(null);
   const [barCanLeft, setBarCanLeft] = useState(false);
   const [barCanRight, setBarCanRight] = useState(false);
+  const [showBhavarthGlobal, setShowBhavarthGlobal] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('sahebworld_show_bhavarth') !== 'false';
+    } catch {
+      return true;
+    }
+  });
+
+  useEffect(() => {
+    const syncBhavarth = (e: Event) => {
+      const detail = (e as CustomEvent<{ show?: boolean; showBhavarth?: boolean }>).detail;
+      const next =
+        typeof detail?.show === 'boolean'
+          ? detail.show
+          : typeof detail?.showBhavarth === 'boolean'
+          ? detail.showBhavarth
+          : (() => {
+              try {
+                return localStorage.getItem('sahebworld_show_bhavarth') !== 'false';
+              } catch {
+                return true;
+              }
+            })();
+      setShowBhavarthGlobal(next);
+    };
+    window.addEventListener('sahebworld_bhavarth_changed', syncBhavarth as EventListener);
+    window.addEventListener('storage', syncBhavarth);
+    return () => {
+      window.removeEventListener('sahebworld_bhavarth_changed', syncBhavarth as EventListener);
+      window.removeEventListener('storage', syncBhavarth);
+    };
+  }, []);
+
+  const toggleGlobalBhavarth = () => {
+    sacredHaptics.lightTap();
+    setShowBhavarthGlobal((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('sahebworld_show_bhavarth', String(next));
+        window.dispatchEvent(
+          new CustomEvent('sahebworld_bhavarth_changed', {
+            detail: { show: next, showBhavarth: next },
+          })
+        );
+      } catch {}
+      return next;
+    });
+  };
 
   const FONT_SCALE_ORDER: Array<'small' | 'normal' | 'medium' | 'large' | 'xlarge' | 'xl' | 'elderly'> = [
     'small', 'normal', 'medium', 'large', 'xlarge', 'xl', 'elderly'
@@ -255,7 +305,7 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
   }, [currentView]);
 
   useEffect(() => {
-    if (!isZenActive && typeof window !== 'undefined') {
+    if (typeof window !== 'undefined') {
       const rafId = requestAnimationFrame(() => {
         window.dispatchEvent(new CustomEvent('sahebworld:topbar-portal-ready'));
       });
@@ -304,29 +354,22 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
     return '';
   })();
 
-  if (isZenActive) {
-    return <>{children}</>;
-  }
-
-  return (
-    <div className={`w-full max-w-5xl mx-auto pb-8 transition-all duration-300 ${className}`}>
-      {/* =========================================================================
-          FROZEN 2-ROW NAVIGATION & TITLE HEADER (Directly below 36px/52px Top Bar)
-          - Row 1: ← वापस + 100% Offline | हिंदी | ਪੰਜਾਬੀ | EN + unified ⚙️ Settings
-          - Row 2: Full, untruncated Card/Granth Title centered cleanly
-          ========================================================================= */}
+  const headerBar = (
       <header
         id="master-screen-header-stack"
         style={{
           position: 'sticky',
-          top: isFullscreenActive ? '56px' : '36px',
-          zIndex: 45,
-          backgroundColor: isDarkMode ? 'rgba(28, 20, 15, 0.98)' : '#FDF8EE',
-          borderColor: 'rgba(217, 119, 6, 0.3)',
+          top: isFullscreenActive ? '52px' : '36px',
+          zIndex: 180,
+          backgroundColor: isDarkMode ? 'rgba(28, 20, 15, 0.97)' : 'rgba(253, 248, 238, 0.97)',
+          borderColor: 'rgba(217, 119, 6, 0.35)',
         }}
-        className={`sticky ${isFullscreenActive ? 'top-[56px]' : 'top-[36px]'} z-[45] rounded-2xl border border-b-[1px] px-3 py-2 mb-3 shadow-md backdrop-blur-md flex flex-col gap-1.5 transition-all w-full max-w-full overflow-hidden`}
+        className={`sticky ${isFullscreenActive ? 'top-[52px]' : 'top-[36px]'} z-[180] ${
+          isZenActive ? 'rounded-none border-x-0 border-t-0 mb-2 px-2.5 py-1.5' : 'rounded-2xl border px-3 py-2 mb-3'
+        } border-b shadow-md backdrop-blur-md flex flex-col gap-1.5 transition-all w-full max-w-full overflow-hidden`}
       >
-        {/* Line 1: Slim & Compact Fix Bar (Back Button + Slot No. & Granth Name in 1 line) */}
+        {/* Line 1: Slim & Compact Fix Bar (Hidden in Zen Mode for maximum calm reading space) */}
+        {!isZenActive && (
         <div className="flex items-center justify-between gap-2 border-b border-amber-500/20 pb-1.5 w-full min-w-0">
           <div className="flex items-center gap-2 min-w-0 flex-1">
             <button
@@ -365,6 +408,7 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
             </div>
           </div>
         </div>
+        )}
 
         {/* Line 2: Global Horizontally Moveable / Scrollable User Settings & Reader Action Bar (Slots 1–60) */}
         <div className="relative flex items-center w-full min-w-0">
@@ -385,7 +429,7 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
             onScroll={syncMovingBarArrows}
             className="overflow-x-auto whitespace-nowrap no-scrollbar flex items-center gap-1.5 sm:gap-2 py-0.5 flex-1 min-w-0 scroll-smooth touch-pan-x"
           >
-            {/* Global User Settings Button (Opens full Settings Modal across Slots 1–60) */}
+            {/* Global User Settings Button (Opens full Settings Modal across Slots 1–60 & Zen Mode) */}
             <button
               type="button"
               id="master-topbar-user-settings-btn"
@@ -403,6 +447,26 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
             >
               <Settings className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
               <span>{language === 'pb' ? 'ਯੂਜ਼ਰ ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'User Settings' : 'यूज़र सेटिंग्स'}</span>
+            </button>
+
+            {/* Quick Global Bhavarth (Meaning) Show/Hide Toggle across Slots 1–60 & Zen Mode */}
+            <button
+              type="button"
+              id="master-topbar-bhavarth-toggle-btn"
+              onClick={toggleGlobalBhavarth}
+              aria-pressed={showBhavarthGlobal}
+              style={{
+                backgroundColor: showBhavarthGlobal
+                  ? (isDarkMode ? '#B45309' : '#8B2500')
+                  : (isDarkMode ? '#2C1E16' : '#FFFDF9'),
+                borderColor: showBhavarthGlobal ? '#D97706' : 'rgba(217, 119, 6, 0.45)',
+                color: showBhavarthGlobal ? '#FFFFFF' : (isDarkMode ? '#FDE68A' : '#6B1D1D'),
+              }}
+              className="h-7 px-2.5 rounded-xl border flex items-center justify-center gap-1 hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[11px] font-serif font-black whitespace-nowrap"
+              title={language === 'pb' ? 'ਭਾਵਾਰਥ ਦਿਖਾਓ/ਛੁਪਾਓ' : language === 'en' ? 'Show/Hide Bhavarth' : 'भावार्थ दिखाएँ/छुपाएँ'}
+            >
+              {showBhavarthGlobal ? <Eye className="w-3.5 h-3.5 shrink-0" /> : <EyeOff className="w-3.5 h-3.5 shrink-0" />}
+              <span>{language === 'pb' ? 'ਭਾਵਾਰਥ' : language === 'en' ? 'Meaning' : 'भावार्थ'}</span>
             </button>
 
             {/* Quick Reading Font Size Controls (A− / A+) */}
@@ -503,27 +567,49 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
           )}
         </div>
       </header>
+  );
+
+  if (isZenActive) {
+    return (
+      <div className="w-full">
+        {headerBar}
+        <div className="w-full">{children}</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={`w-full max-w-5xl mx-auto pb-4 transition-all duration-300 ${className}`}>
+      {headerBar}
 
       {/* =========================================================================
           3. HIGH-READABILITY SOLID CREAM CONTAINER (#FDF8EE, 96% opacity, #D97706 border)
           With Low-Opacity (~10%) Satguru Kabir Saheb Background Watermark
           ========================================================================= */}
       {hideCreamContainer ? (
-        <div className="relative w-full z-10">
+        <div className="relative w-full">
           {children}
         </div>
       ) : (
         <div
           id="master-solid-cream-container"
           style={{
-            backgroundColor: isDarkMode ? 'rgba(32, 24, 18, 0.96)' : 'rgba(253, 248, 238, 0.96)',
             borderColor: '#D97706',
           }}
-          className="relative w-full rounded-2xl sm:rounded-3xl border-2 shadow-2xl p-4 sm:p-6 sm:py-8 backdrop-blur-md overflow-x-clip text-[#1A1A1A] dark:text-[#F5F5F5] min-h-[500px]"
+          className="relative w-full rounded-2xl sm:rounded-3xl border-2 shadow-2xl p-4 sm:p-6 sm:py-8 overflow-x-clip text-[#1A1A1A] dark:text-[#F5F5F5] min-h-[500px]"
         >
+          {/* Isolated Frosted Background Layer (never traps fixed-position slot modals) */}
+          <div
+            aria-hidden="true"
+            style={{
+              backgroundColor: isDarkMode ? 'rgba(32, 24, 18, 0.96)' : 'rgba(253, 248, 238, 0.96)',
+            }}
+            className="absolute inset-0 rounded-[inherit] backdrop-blur-md pointer-events-none"
+          />
+
           {/* Subtle (~8% to 10%) Satguru Kabir Saheb Official Portrait Watermark */}
           <div 
-            className="absolute inset-0 pointer-events-none flex items-center justify-center opacity-[0.08] dark:opacity-[0.06] overflow-hidden select-none z-0"
+            className="absolute inset-0 pointer-events-none flex items-center justify-center opacity-[0.08] dark:opacity-[0.06] overflow-hidden select-none rounded-[inherit]"
             aria-hidden="true"
           >
             <img 
@@ -533,8 +619,8 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
             />
           </div>
 
-          {/* Actual Foreground Feature Content (100% Crisp & Readable) */}
-          <div className="relative z-10 w-full">
+          {/* Actual Foreground Feature Content (no z-index trap so child modals always stack freely) */}
+          <div className="relative w-full">
             {children}
           </div>
         </div>

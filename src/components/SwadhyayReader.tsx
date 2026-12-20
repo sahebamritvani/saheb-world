@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { 
   Volume2, 
   VolumeX, 
@@ -4101,7 +4102,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
         <div
           ref={zenContainerRef}
           style={{ backgroundColor: rc.bg }}
-          className="fixed inset-0 z-[100] overflow-y-auto overflow-x-hidden flex flex-col justify-between p-2.5 sm:p-8 select-none transition-all duration-500 animate-fadeIn"
+          className="fixed top-[80px] inset-x-0 bottom-[36px] z-[100] overflow-y-auto overflow-x-hidden flex flex-col justify-between p-2.5 sm:p-6 select-none transition-all duration-500 animate-fadeIn"
         >
           {/* Distraction-Free Header Bar - Compact sticky top bar with prominent Return CTA */}
           <div id="swadhyay-zen-topbar" className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 border-b py-2 px-1 backdrop-blur-md min-h-[52px]" style={{ borderColor: rc.border, backgroundColor: rc.bg }}>
@@ -4658,7 +4659,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
       />
 
       {/* ℹ️ Non-Intrusive Swipe Gesture Help Overlay */}
-      {showSwipeHelp && (
+      {showSwipeHelp && typeof document !== 'undefined' && createPortal(
         <div className="saheb-modal-backdrop z-[110] bg-black/60 backdrop-blur-xs" onClick={() => setShowSwipeHelp(false)}>
           <div 
             style={{ backgroundColor: rc.cardBg, borderColor: rc.accent }}
@@ -4723,7 +4724,8 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* 📜 11th Step Sacred Swadhyay Blessing Certificate Modal */}

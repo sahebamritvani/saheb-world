@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { 
   X, 
   Search, 
@@ -81,7 +82,9 @@ export const KarNainonDeedarModal: React.FC<KarNainonDeedarModalProps> = ({
     }
   };
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <div
       className="saheb-modal-backdrop bg-black/75 backdrop-blur-md animate-in fade-in duration-200"
       onClick={onClose}
@@ -506,6 +509,7 @@ export const KarNainonDeedarModal: React.FC<KarNainonDeedarModalProps> = ({
           </span>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

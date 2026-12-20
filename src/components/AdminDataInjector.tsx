@@ -3876,7 +3876,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
           color: theme.textPrimary,
           maxWidth: '720px',
         }}
-        className="saheb-modal-dialog border-2 shadow-2xl"
+        className="saheb-modal-dialog sm:max-w-3xl border-2 shadow-2xl"
       >
         {/* Slim Single-Line Top Bar */}
         <div

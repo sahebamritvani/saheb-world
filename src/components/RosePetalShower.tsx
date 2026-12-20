@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import confetti from 'canvas-confetti';
 import {
   Sparkles,
@@ -275,7 +276,9 @@ export const RosePetalShower: React.FC<RosePetalShowerProps> = ({
   const isDarkTheme =
     theme.mode === 'mystic_dark' || theme.mode === 'amrit_neel' || theme.mode === 'flow_state';
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <div
       id="divine-blessing-overlay"
       className="saheb-modal-backdrop saheb-modal-top bg-black/75 backdrop-blur-md transition-opacity animate-fadeIn"
@@ -620,6 +623,7 @@ export const RosePetalShower: React.FC<RosePetalShowerProps> = ({
           </span>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

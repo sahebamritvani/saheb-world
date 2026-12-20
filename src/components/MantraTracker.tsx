@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Target, TrendingUp, History, RotateCcw, Plus, CheckCircle2, Trophy, Clock, Bell, ArrowLeft, X, Volume2, VolumeX, Activity, Sparkles, Disc, Sliders } from 'lucide-react';
 import { Language, SACRED_BRANDING } from '../types';
@@ -343,6 +344,8 @@ export const MantraTracker: React.FC<MantraTrackerProps> = ({ language: propLang
       </div>
 
       {/* Dedicated Spiritual Preferences & Nitya Vani Settings Modal */}
+      {typeof document !== 'undefined' && createPortal(
+        <>
       <AnimatePresence>
         {showSpiritualPrefsModal && (
           <motion.div
@@ -443,6 +446,9 @@ export const MantraTracker: React.FC<MantraTrackerProps> = ({ language: propLang
           </motion.div>
         )}
       </AnimatePresence>
+        </>,
+        document.body
+      )}
     </motion.div>
   );
 };

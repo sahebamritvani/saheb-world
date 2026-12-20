@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { Language } from '../types';
 import { auditAllTranslations, TranslationAuditReport } from '../utils/translationAudit';
@@ -116,7 +117,9 @@ export const LanguageDiagnostics: React.FC<{ isEmbedded?: boolean; isOpen?: bool
     );
   }
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <div 
       id="language-diagnostics-backdrop"
       onClick={(e) => {
@@ -355,7 +358,8 @@ export const LanguageDiagnostics: React.FC<{ isEmbedded?: boolean; isOpen?: bool
           </button>
         </div>
       </aside>
-    </div>
+    </div>,
+    document.body
   );
 };
 

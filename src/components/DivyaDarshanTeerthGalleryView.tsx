@@ -696,7 +696,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
             aria-modal="true"
             aria-label={lightboxItem.title[language] || lightboxItem.title.hi}
             onClick={() => setLightboxItem(null)}
-            className="fixed inset-0 z-[9999] flex items-center justify-center p-2 sm:p-5 bg-black/90 backdrop-blur-md animate-fadeIn"
+            className="saheb-modal-backdrop saheb-modal-top bg-black/90 backdrop-blur-md animate-fadeIn"
           >
             <div
               onClick={(e) => e.stopPropagation()}

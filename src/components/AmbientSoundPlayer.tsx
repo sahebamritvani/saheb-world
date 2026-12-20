@@ -292,7 +292,7 @@ export const AmbientSoundPlayer: React.FC<AmbientSoundPlayerProps> = ({
                 </div>
               </div>
             ) : (
-              <div className="fixed inset-0 z-[120]" role="dialog" aria-modal="true" aria-label={headerTitle}>
+              <div className="fixed inset-0 z-[10060]" role="dialog" aria-modal="true" aria-label={headerTitle}>
                 <div onClick={closeMenu} className="fixed inset-0 bg-black/15 transition-opacity" />
                 {/* Desktop / Tablet Viewport-Safe Popover */}
                 <div
@@ -306,7 +306,7 @@ export const AmbientSoundPlayer: React.FC<AmbientSoundPlayerProps> = ({
                     width: `${popoverCoords.width}px`,
                     maxHeight: 'calc(100dvh - 104px)',
                   }}
-                  className="fixed z-[121] rounded-2xl border shadow-2xl p-3 flex flex-col gap-2.5 overflow-hidden animate-fadeIn backdrop-blur-xl"
+                  className="fixed z-[10061] rounded-2xl border shadow-2xl p-3 flex flex-col gap-2.5 overflow-hidden animate-fadeIn backdrop-blur-xl"
                 >
                   <div
                     style={{ borderColor: theme.cardBorder }}
