@@ -65,7 +65,7 @@ export const SwadhyayCertificateModal: React.FC<SwadhyayCertificateModalProps> =
   const [isDownloading, setIsDownloading] = useState(false);
   const [isSharing, setIsSharing] = useState(false);
   const [isPrinting, setIsPrinting] = useState(false);
-  const [logoSrc, setLogoSrc] = useState<string>('/images/saheb_world_logo_main.jpg');
+  const [logoSrc, setLogoSrc] = useState<string>('/images/saheb_world_logo_main.webp');
   const [swaroopImgError, setSwaroopImgError] = useState(false);
   const [userName, setUserName] = useState<string>(() => {
     if (typeof window !== 'undefined') {
@@ -493,8 +493,8 @@ export const SwadhyayCertificateModal: React.FC<SwadhyayCertificateModalProps> =
                             crossOrigin="anonymous"
                             style={{ borderRadius: '50%', overflow: 'hidden' }}
                             onError={() => {
-                              if (logoSrc !== '/icon.png') {
-                                setLogoSrc('/icon.png');
+                              if (logoSrc !== '/icon.webp') {
+                                setLogoSrc('/icon.webp');
                               } else {
                                 setSwaroopImgError(true);
                               }

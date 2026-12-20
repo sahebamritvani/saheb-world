@@ -123,7 +123,7 @@ export const SacredGoldenSeal: React.FC<{ language: Language; compact?: boolean 
           crossOrigin="anonymous"
           referrerPolicy="no-referrer"
           onError={() => setImgError(true)}
-          className="w-full h-full object-cover scale-[1.03]"
+          className="w-full h-full object-contain p-0.5 pointer-events-none select-none"
         />
       </div>
     );

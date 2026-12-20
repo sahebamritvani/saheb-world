@@ -355,9 +355,9 @@ export function getCertificateFooterBrand(language: Language): string {
 }
 
 const SWAROOP_IMAGE_PATHS = [
-  '/images/saheb_world_logo_main.jpg',
-  '/Saheb_World_icon.jpg',
-  '/icon.png',
+  '/images/saheb_world_logo_main.webp',
+  '/Saheb_World_icon.webp',
+  '/icon.webp',
 ];
 
 export async function loadLocalLogoAsBase64(): Promise<string | null> {
@@ -403,9 +403,9 @@ function loadImageSafe(src: string): Promise<HTMLImageElement | null> {
 }
 
 export const CERTIFICATE_SEAL_URLS: Record<Language, string> = {
-  pb: '/images/seal_01.jpg',
-  hi: '/images/seal_02.jpg',
-  en: '/images/seal_03.jpg',
+  pb: '/images/seal_01.webp',
+  hi: '/images/seal_02.webp',
+  en: '/images/seal_03.webp',
 };
 
 const sealImageCache = new Map<Language, HTMLImageElement>();
@@ -677,7 +677,7 @@ export function drawSacredGoldenSeal(
 
     const iw = sealImg.width;
     const ih = sealImg.height;
-    const coverScale = Math.max((radius * 2) / iw, (radius * 2) / ih) * 1.03;
+    const coverScale = (radius * 2 - 4) / Math.max(iw, ih);
     const drawW = iw * coverScale;
     const drawH = ih * coverScale;
     ctx.drawImage(sealImg, centerX - drawW / 2, centerY - drawH / 2, drawW, drawH);

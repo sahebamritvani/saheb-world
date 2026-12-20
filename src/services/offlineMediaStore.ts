@@ -46,12 +46,12 @@ export interface BundledLocalImageMeta {
   category: string;
 }
 
-export const PRIMARY_APP_LOGO_PATH = '/images/saheb_world_logo_main.jpg';
+export const PRIMARY_APP_LOGO_PATH = '/images/saheb_world_logo_main.webp';
 
 export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   {
     id: 'local-charoyug-01',
-    url: '/images/Charoyug_01.jpg',
+    url: '/images/Charoyug_01.webp',
     title: {
       hi: 'चारों युगों में सतगुरु कबीर साहेब दिव्य प्रकटन',
       pb: 'ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਿਵਯ ਪ੍ਰਗਟਨ',
@@ -66,7 +66,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'charo_yug_sahebji_01',
-    url: '/images/charo_yug_sahebji_01.jpg',
+    url: '/images/charo_yug_sahebji_01.webp',
     title: {
       hi: 'चारों युगों में साहेब जी के पावन दर्शन',
       pb: 'ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਾਹੇਬ ਜੀ ਦੇ ਪਾਵਨ ਦਰਸ਼ਨ',
@@ -81,7 +81,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-satguru-02',
-    url: '/images/Satguru_ji_02.jpg',
+    url: '/images/Satguru_ji_02.webp',
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन २ — करुणा एवं भक्ति स्वरूप',
       pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੨ — ਕਰੁਣਾ ਤੇ ਭਗਤੀ ਸਰੂਪ',
@@ -96,7 +96,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-satguru-03',
-    url: '/images/Satguru_ji_03.jpg',
+    url: '/images/Satguru_ji_03.webp',
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन ३ — परम पावन स्वरूप झांकी',
       pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੩ — ਪਰਮ ਪਾਵਨ ਸਰੂਪ ਝਾਕੀ',
@@ -111,7 +111,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-satguru-04',
-    url: '/images/Satguruji_04.jpg',
+    url: '/images/Satguruji_04.webp',
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन ४ — अनंत ज्ञान एवं ध्यान स्वरूप',
       pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੪ — ਅਨੰਤ ਗਿਆਨ ਤੇ ਧਿਆਨ ਸਰੂਪ',
@@ -126,7 +126,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-satguru-05',
-    url: '/images/Satguru_ji_05.jpg',
+    url: '/images/Satguru_ji_05.webp',
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन ५ — पावन साधना कक्ष झांकी',
       pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੫ — ਪਾਵਨ ਸਾਧਨਾ ਕਕਸ਼ ਝਾਕੀ',
@@ -141,7 +141,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-sahebji-20',
-    url: '/images/Sahebji_20.jpg',
+    url: '/images/Sahebji_20.webp',
     title: {
       hi: 'सतगुरु कबीर साहेब एवं पावन आचार्य परंपरा दर्शन',
       pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਤੇ ਪਾਵਨ ਆਚਾਰਯ ਪਰੰਪਰਾ ਦਰਸ਼ਨ',
@@ -156,7 +156,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-ulta-variksh',
-    url: '/images/Ulta_variksh.jpg',
+    url: '/images/Ulta_variksh.webp',
     title: {
       hi: 'उल्टा वृक्ष — सतगुरु कबीर साहेब मूल सिद्धांत चित्रण',
       pb: 'ਉਲਟਾ ਰੁੱਖ — ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਮੂਲ ਸਿਧਾਂਤ ਚਿੱਤਰਣ',
@@ -171,7 +171,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-logo-main',
-    url: '/images/saheb_world_logo_main.jpg',
+    url: '/images/saheb_world_logo_main.webp',
     title: {
       hi: 'साहेब वर्ल्ड — मुख्य पावन प्रतीक चिन्ह',
       pb: 'ਸਾਹੇਬ ਵਰਲਡ — ਮੁੱਖ ਪਾਵਨ ਪ੍ਰਤੀਕ ਚਿੰਨ੍ਹ',
@@ -186,7 +186,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-seal-pb',
-    url: '/images/seal_01.jpg',
+    url: '/images/seal_01.webp',
     title: {
       hi: 'साहेब वर्ल्ड पावन राजमुद्रा (पंजाबी संस्करण)',
       pb: 'ਸਾਹੇਬ ਵਰਲਡ ਪਾਵਨ ਰਾਜਮੁਦਰਾ (ਪੰਜਾਬੀ ਸੰਸਕਰਣ)',
@@ -201,7 +201,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-seal-hi',
-    url: '/images/seal_02.jpg',
+    url: '/images/seal_02.webp',
     title: {
       hi: 'साहेब वर्ल्ड पावन राजमुद्रा (हिन्दी संस्करण)',
       pb: 'ਸਾਹੇਬ ਵਰਲਡ ਪਾਵਨ ਰਾਜਮੁਦਰਾ (ਹਿੰਦੀ ਸੰਸਕਰਣ)',
@@ -216,7 +216,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-seal-en',
-    url: '/images/seal_03.jpg',
+    url: '/images/seal_03.webp',
     title: {
       hi: 'साहेब वर्ल्ड पावन राजमुद्रा (अंग्रेज़ी संस्करण)',
       pb: 'ਸਾਹੇਬ ਵਰਲਡ ਪਾਵਨ ਰਾਜਮੁਦਰਾ (ਅੰਗਰੇਜ਼ੀ ਸੰਸਕਰਣ)',
@@ -448,7 +448,7 @@ export async function saveOfflineMediaFile(
  */
 export function mapCloudinaryToLocalAsset(
   rawUrl: string | undefined | null,
-  fallbackLocalPath = '/images/Charoyug_01.jpg'
+  fallbackLocalPath = '/images/Charoyug_01.webp'
 ): string {
   if (!rawUrl || typeof rawUrl !== 'string') return '';
   const trimmed = rawUrl.trim();
@@ -456,10 +456,10 @@ export function mapCloudinaryToLocalAsset(
 
   // Explicitly rewrite broken 404 Satguru_ji_01 reference everywhere
   if (/Satguru(?:_ji)?[_\s-]*0?1(?=[._/?#-]|$)/i.test(trimmed)) {
-    return '/images/Charoyug_01.jpg';
+    return '/images/Charoyug_01.webp';
   }
   if (/Satguru_ji_04/i.test(trimmed)) {
-    return '/images/Satguruji_04.jpg';
+    return '/images/Satguruji_04.webp';
   }
 
   if (!/cloudinary\.com/i.test(trimmed)) {
@@ -467,18 +467,18 @@ export function mapCloudinaryToLocalAsset(
   }
 
   const lower = trimmed.toLowerCase();
-  if (lower.includes('saheb_world_logo_main')) return '/images/saheb_world_logo_main.jpg';
-  if (lower.includes('seal_01')) return '/images/seal_01.jpg';
-  if (lower.includes('seal_02')) return '/images/seal_02.jpg';
-  if (lower.includes('seal_03')) return '/images/seal_03.jpg';
-  if (lower.includes('charo_yug_sahebji_01')) return '/images/charo_yug_sahebji_01.jpg';
-  if (lower.includes('charoyug_01')) return '/images/Charoyug_01.jpg';
-  if (lower.includes('satguru_ji_02')) return '/images/Satguru_ji_02.jpg';
-  if (lower.includes('satguru_ji_03')) return '/images/Satguru_ji_03.jpg';
-  if (lower.includes('satguruji_04') || lower.includes('satguru_ji_04')) return '/images/Satguruji_04.jpg';
-  if (lower.includes('satguru_ji_05')) return '/images/Satguru_ji_05.jpg';
-  if (lower.includes('sahebji_20')) return '/images/Sahebji_20.jpg';
-  if (lower.includes('ulta_variksh')) return '/images/Ulta_variksh.jpg';
+  if (lower.includes('saheb_world_logo_main')) return '/images/saheb_world_logo_main.webp';
+  if (lower.includes('seal_01')) return '/images/seal_01.webp';
+  if (lower.includes('seal_02')) return '/images/seal_02.webp';
+  if (lower.includes('seal_03')) return '/images/seal_03.webp';
+  if (lower.includes('charo_yug_sahebji_01')) return '/images/charo_yug_sahebji_01.webp';
+  if (lower.includes('charoyug_01')) return '/images/Charoyug_01.webp';
+  if (lower.includes('satguru_ji_02')) return '/images/Satguru_ji_02.webp';
+  if (lower.includes('satguru_ji_03')) return '/images/Satguru_ji_03.webp';
+  if (lower.includes('satguruji_04') || lower.includes('satguru_ji_04')) return '/images/Satguruji_04.webp';
+  if (lower.includes('satguru_ji_05')) return '/images/Satguru_ji_05.webp';
+  if (lower.includes('sahebji_20')) return '/images/Sahebji_20.webp';
+  if (lower.includes('ulta_variksh')) return '/images/Ulta_variksh.webp';
 
   // Placeholder / audio / video Cloudinary links have no offline image equivalent
   if (
@@ -563,7 +563,7 @@ export async function resolveOfflineMediaUrl(rawUrl: string | undefined | null):
  */
 export function useOfflineMediaUrl(
   rawUrl: string | undefined | null,
-  fallbackUrl = '/images/Charoyug_01.jpg'
+  fallbackUrl = '/images/Charoyug_01.webp'
 ): string {
   const [resolved, setResolved] = useState<string>(() => {
     const sync = getSyncOfflineMediaUrl(rawUrl);

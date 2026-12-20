@@ -810,7 +810,7 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
   const [isCertModalOpen, setIsCertModalOpen] = useState(false);
   const [isGeneratingPng, setIsGeneratingPng] = useState(false);
   const [isSharingCert, setIsSharingCert] = useState(false);
-  const [logoSrc, setLogoSrc] = useState<string>('/Saheb_World_icon.jpg');
+  const [logoSrc, setLogoSrc] = useState<string>('/Saheb_World_icon.webp');
   const [swaroopImgError, setSwaroopImgError] = useState(false);
   const certCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -1733,7 +1733,7 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
                               alt="Satguru Kabir Saheb Logo"
                               crossOrigin="anonymous"
                               onError={() => {
-                                if (logoSrc !== '/icon.png') setLogoSrc('/icon.png');
+                                if (logoSrc !== '/icon.webp') setLogoSrc('/icon.webp');
                                 else setSwaroopImgError(true);
                               }}
                               className="w-full h-full object-contain"
