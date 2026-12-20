@@ -73,11 +73,7 @@ function resolveDisplayUrlFromBlob(blob: Blob | null | undefined, updatedAt?: st
   return nextUrl;
 }
 
-const OBSOLETE_DARSHAN_PATTERN = /Satguru(?:_ji)?[_\s-]*0?1(?=[._/?#-]|$)|Satguru%20_?0?1|satguru[-_\s]+01/i;
-
-function isObsoleteSlot14Image(imageData?: string | null, fileName?: string | null): boolean {
-  if (imageData && OBSOLETE_DARSHAN_PATTERN.test(imageData)) return true;
-  if (fileName && OBSOLETE_DARSHAN_PATTERN.test(fileName)) return true;
+function isObsoleteSlot14Image(_imageData?: string | null, _fileName?: string | null): boolean {
   return false;
 }
 
