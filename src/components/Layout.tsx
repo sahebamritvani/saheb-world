@@ -2000,8 +2000,19 @@ export const Layout: React.FC<LayoutProps> = ({
           icon: Bookmark,
         },
         {
-          keyId: 'slot-48-nature-wallpaper',
+          keyId: 'slot-48-vani-card-maker',
           slotNumber: 48,
+          view: 'vani-card-maker' as AppView,
+          label: {
+            hi: 'कबीर वाणी कार्ड स्टूडियो (Sakhi / Vani Card Maker)',
+            pb: 'ਕਬੀਰ ਬਾਣੀ ਕਾਰਡ ਸਟੂਡੀਓ',
+            en: 'Sakhi / Vani Card Maker',
+          },
+          icon: Quote,
+        },
+        {
+          keyId: 'slot-55-nature-wallpaper',
+          slotNumber: 55,
           view: 'nature-wallpaper' as AppView,
           label: {
             hi: 'कुदरत वॉलपेपर जनरेटर',
@@ -2009,17 +2020,6 @@ export const Layout: React.FC<LayoutProps> = ({
             en: 'Nature Wallpaper Engine',
           },
           icon: ImageIcon,
-        },
-        {
-          keyId: 'slot-55-vani-card-maker',
-          slotNumber: 55,
-          view: 'disciples-lives' as AppView,
-          label: {
-            hi: 'प्रमुख शिष्य एवं संत चरित्र',
-            pb: 'ਪ੍ਰਮੁੱਖ ਸ਼ਿੱਖ ਤੇ ਸੰਤ ਚਰਿੱਤਰ',
-            en: 'Lives of Principal Disciples & Saints',
-          },
-          icon: Crown,
         },
         {
           keyId: 'slot-56-satvik-sankalp',

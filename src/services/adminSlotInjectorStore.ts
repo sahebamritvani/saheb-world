@@ -895,14 +895,14 @@ export type AdminGranthSlotId =
   | 'slot-45-universe-map'
   | 'slot-46-deep-search'
   | 'slot-47-diary'
-  | 'slot-48-nature-wallpaper'
+  | 'slot-48-vani-card-maker'
   | 'slot-49-auto-correct'
   | 'slot-50-health-diagnostic'
   | 'slot-51-user-guide'
   | 'slot-52-about-us'
   | 'slot-53-disclaimer'
   | 'slot-54-privacy-policy'
-  | 'slot-55-vani-card-maker'
+  | 'slot-55-nature-wallpaper'
   | 'slot-56-satvik-sankalp'
   | 'slot-57-kabir-gyan-quiz'
   | 'slot-58-rehatnama'
@@ -1791,22 +1791,22 @@ const RAW_ADMIN_GRANTH_SLOTS: AdminGranthSlotDefinition[] = [
     },
   },
   {
-    id: 'slot-48-nature-wallpaper',
+    id: 'slot-48-vani-card-maker',
     slotNumber: 48,
     category: 'studio',
-    label: '#48: कुदरत वॉलपेपर जनरेटर',
+    label: '#48: सतगुरु कबीर वाणी कार्ड मेकर',
     title: {
-      hi: '#48: कुदरत वॉलपेपर जनरेटर',
-      pb: '#48: ਕੁਦਰਤ ਵਾਲਪੇਪਰ ਜਨਰੇਟਰ',
-      en: '#48: Nature Wallpaper Engine',
+      hi: '#48: सतगुरु कबीर वाणी कार्ड मेकर',
+      pb: '#48: ਸਤਗੁਰੂ ਕਬੀਰ ਬਾਣੀ ਕਾਰਡ ਮੇਕਰ',
+      en: '#48: Satguru Kabir Vani Card Maker',
     },
-    targetSlug: 'nature-wallpaper',
-    targetViews: ['nature-wallpaper'],
+    targetSlug: 'vani-card-maker',
+    targetViews: ['vani-card-maker'],
     studyMode: 'no_paste',
     description: {
-      hi: 'इंटरैक्टिव कैनवास जनरेटर टूल (no_paste) — साखी/वाणी व प्रकृति पृष्ठभूमि का सृजन',
-      pb: 'ਇੰਟਰਐਕਟਿਵ ਕੈਨਵਸ ਜਨਰੇਟਰ ਟੂਲ (no_paste) — ਸਾਖੀ/ਬਾਣੀ ਤੇ ਕੁਦਰਤੀ ਪਿਛੋਕੜ ਦਾ ਸਿਰਜਣ',
-      en: 'Interactive canvas generator tool (no_paste) combining any Sakhi/Vani with nature backgrounds',
+      hi: 'सुंदर आध्यात्मिक थीम व सौजन्य नाम के साथ पावन संदेश कार्ड डाउनलोड और साझा करें',
+      pb: 'ਸੁੰਦਰ ਰੂਹਾਨੀ ਥੀਮ ਤੇ ਆਪਣੇ ਨਾਮ ਨਾਲ ਪਾਵਨ ਸੰਦੇਸ਼ ਕਾਰਡ ਬਣਾਓ ਤੇ ਸਾਂਝਾ ਕਰੋ',
+      en: 'Design, download and share spiritual greeting cards with themes and courtesy name',
     },
   },
   {
@@ -1918,21 +1918,22 @@ const RAW_ADMIN_GRANTH_SLOTS: AdminGranthSlotDefinition[] = [
     },
   },
   {
-    id: 'slot-55-vani-card-maker',
+    id: 'slot-55-nature-wallpaper',
     slotNumber: 55,
     category: 'studio',
-    label: '#55: सतगुरु कबीर वाणी कार्ड मेकर',
+    label: '#55: कुदरत वॉलपेपर जनरेटर',
     title: {
-      hi: '#55: सतगुरु कबीर वाणी कार्ड मेकर',
-      pb: '#55: ਸਤਗੁਰੂ ਕਬੀਰ ਬਾਣੀ ਕਾਰਡ ਮੇਕਰ',
-      en: '#55: Satguru Kabir Vani Card Maker',
+      hi: '#55: कुदरत वॉलपेपर जनरेटर',
+      pb: '#55: ਕੁਦਰਤ ਵਾਲਪੇਪਰ ਜਨਰੇਟਰ',
+      en: '#55: Nature Wallpaper Engine',
     },
-    targetSlug: 'vani-card-maker',
-    targetViews: ['vani-card-maker'],
+    targetSlug: 'nature-wallpaper',
+    targetViews: ['nature-wallpaper'],
+    studyMode: 'no_paste',
     description: {
-      hi: 'सुंदर आध्यात्मिक थीम व सौजन्य नाम के साथ पावन संदेश कार्ड डाउनलोड और साझा करें',
-      pb: 'ਸੁੰਦਰ ਰੂਹਾਨੀ ਥੀਮ ਤੇ ਆਪਣੇ ਨਾਮ ਨਾਲ ਪਾਵਨ ਸੰਦੇਸ਼ ਕਾਰਡ ਬਣਾਓ ਤੇ ਸਾਂਝਾ ਕਰੋ',
-      en: 'Design, download and share spiritual greeting cards with themes and courtesy name',
+      hi: 'इंटरैक्टिव कैनवास जनरेटर टूल (no_paste) — साखी/वाणी व प्रकृति पृष्ठभूमि का सृजन',
+      pb: 'ਇੰਟਰਐਕਟਿਵ ਕੈਨਵਸ ਜਨਰੇਟਰ ਟੂਲ (no_paste) — ਸਾਖੀ/ਬਾਣੀ ਤੇ ਕੁਦਰਤੀ ਪਿਛੋਕੜ ਦਾ ਸਿਰਜਣ',
+      en: 'Interactive canvas generator tool (no_paste) combining any Sakhi/Vani with nature backgrounds',
     },
   },
   {
