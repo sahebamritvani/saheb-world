@@ -32,8 +32,8 @@ import {
   purifyCommentaryText,
   strictNumericalCompare,
 } from '../utils/sahebDataStore';
-const FOUR_YUGA_BANNER_URL = '/images/Sahebji_20.jpg';
-const FOUR_YUGA_BANNER_FALLBACK_URL = '/images/Charoyug_01.jpg';
+const FOUR_YUGA_BANNER_URL = '/images/Sahebji_20.webp';
+const FOUR_YUGA_BANNER_FALLBACK_URL = '/images/Charoyug_01.webp';
 
 interface AcharyaParamparaProps {
   language: Language;

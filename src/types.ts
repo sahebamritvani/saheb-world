@@ -280,7 +280,7 @@ export interface NitnemSection {
   id: string;
   order?: number;
   chapterNumber?: number;
-  majorCategoryId?: 'prabhat-path' | 'sandhya-path' | 'gayatri' | 'poonam-mahatmya' | 'chalisa' | 'barahmasi' | 'teesa-yantra';
+  majorCategoryId?: 'vandana' | 'prabhat-path' | 'sandhya-path' | 'gayatri' | 'poonam-mahatmya' | 'chalisa' | 'barahmasi' | 'teesa-yantra';
   majorCategoryTitle?: {
     hi: string;
     pb: string;

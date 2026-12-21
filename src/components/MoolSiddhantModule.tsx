@@ -467,7 +467,7 @@ export const MoolSiddhantModule: React.FC<MoolSiddhantModuleProps> = ({
                  }}
                />
                <img
-                 src="/images/Ulta_variksh.jpg"
+                 src="/images/Ulta_variksh.webp"
                  alt={activeLang === 'pb' ? 'ਊਰਧਵ ਮੂਲ ਰੁੱਖ — ਸਤਯਨਾਮ ਮੂਲ' : activeLang === 'en' ? 'The Inverted Cosmic Tree (Urdhva Moola)' : 'ऊर्ध्व मूल वृक्ष — सत्यनाम मूल'}
                  className={`w-full max-w-2xl mx-auto h-auto max-h-[480px] object-contain rounded-xl block relative z-10 transition-all duration-700 ${
                    isWatered

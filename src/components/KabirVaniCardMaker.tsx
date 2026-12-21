@@ -9,20 +9,37 @@ import {
   Palette,
   Quote,
   RotateCcw,
+  Copy,
+  FileText,
+  Image as ImageIcon,
 } from 'lucide-react';
-import { AppView, Language, SACRED_BRANDING } from '../types';
+import { AppView, Language, Sakhi } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
 import { sacredHaptics } from '../services/haptics';
+import { sakhisDatabase } from '../data/sakhis';
+import { getResolvedSakhisList } from '../services/adminSlotInjectorStore';
+import { getLocalizedGranthaName, formatSakhiShareText } from '../data/translations';
 
-import { formatCoupletString, formatCoupletIntoTwoLines } from '../utils/textSanitizer';
+import { formatCoupletIntoTwoLines, ensureSatguruKabirSaheb } from '../utils/textSanitizer';
 import { SACRED_SHARE_TEMPLATE, buildStandardShareText } from '../services/shareTemplate';
 import { SatyanaamBanner, SahebBandagiFooter, GoldenRoseFiligreeIcon } from './SacredIcons';
 import {
   drawSatyanaamBannerOnCanvas,
   drawSahebBandagiFooterOnCanvas,
-  drawGoldenRoseFiligreeOnCanvas,
   preloadSacredCanvasEmblems,
 } from '../utils/sacredCanvasEmblems';
+import {
+  BORDER_STYLES,
+  CONTEXTUAL_SCENES,
+  STICKER_ICONS,
+  CardBorderStyle,
+  CardStickerIconId,
+  ContextualSceneSelection,
+  detectContextualScene,
+  drawBorderStyleOnCanvas,
+  drawContextualSceneOnCanvas,
+  drawStickerIconOnCanvas,
+} from '../utils/contextualCardArt';
 
 interface KabirVaniCardMakerProps {
   language: Language;
@@ -50,8 +67,8 @@ const CARD_THEMES: CardThemeConfig[] = [
   {
     id: 'saffron-sunset',
     name: {
-      hi: 'केसरिया संध्या (Saffron Sunset)',
-      pb: 'ਕੇਸਰੀ ਸੰਧਿਆ (Saffron Sunset)',
+      hi: 'केसरिया संध्या',
+      pb: 'ਕੇਸਰੀ ਸੰਧਿਆ',
       en: 'Saffron Sunset',
     },
     bgGradient: ['#7C2D12', '#C2410C', '#D97706'],
@@ -66,8 +83,8 @@ const CARD_THEMES: CardThemeConfig[] = [
   {
     id: 'pure-white-gold',
     name: {
-      hi: 'श्वेत एवं स्वर्ण (Pure White & Gold)',
-      pb: 'ਸ਼ੁੱਧ ਚਿੱਟਾ ਤੇ ਸੁਨਹਿਰੀ (White & Gold)',
+      hi: 'श्वेत एवं स्वर्ण',
+      pb: 'ਸ਼ੁੱਧ ਚਿੱਟਾ ਤੇ ਸੁਨਹਿਰੀ',
       en: 'Pure White & Gold',
     },
     bgGradient: ['#FFFFFF', '#FDF8EE', '#FEF3C7'],
@@ -82,8 +99,8 @@ const CARD_THEMES: CardThemeConfig[] = [
   {
     id: 'royal-maroon',
     name: {
-      hi: 'शाही महरून (Royal Maroon)',
-      pb: 'ਸ਼ਾਹੀ ਮਹਿਰੂਨ (Royal Maroon)',
+      hi: 'शाही महरून',
+      pb: 'ਸ਼ਾਹੀ ਮਹਿਰੂਨ',
       en: 'Royal Maroon',
     },
     bgGradient: ['#3B0A0A', '#6B1D1D', '#4C0D0D'],
@@ -98,8 +115,8 @@ const CARD_THEMES: CardThemeConfig[] = [
   {
     id: 'serene-lotus',
     name: {
-      hi: 'शान्त कमल (Serene Lotus)',
-      pb: 'ਸ਼ਾਂਤ ਕਮਲ (Serene Lotus)',
+      hi: 'शान्त कमल',
+      pb: 'ਸ਼ਾਂਤ ਕਮਲ',
       en: 'Serene Lotus',
     },
     bgGradient: ['#FFF1F2', '#FDF2F8', '#FEF3C7'],
@@ -118,6 +135,7 @@ export interface SacredCardPhotoBg {
   name: Record<Language, string>;
   sub: Record<Language, string>;
   imgSrc: string;
+  hasSacredSwaroop?: boolean;
   accentColor: string;
   borderColor: string;
   innerBorderColor: string;
@@ -126,44 +144,6 @@ export interface SacredCardPhotoBg {
 }
 
 export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
-  {
-    id: 'card-neeru-teela',
-    name: {
-      hi: 'Saheb World स्वर्ण प्रतीक',
-      pb: 'Saheb World ਸੁਨਹਿਰੀ ਪ੍ਰਤੀਕ',
-      en: 'Saheb World Golden Medallion',
-    },
-    sub: {
-      hi: '।। सत्यनाम ।। श्वेत कमल सरोवर स्वर्ण पदक',
-      pb: '।। ਸਤਯਨਾਮ ।। ਸ਼ਵੇਤ ਕਮਲ ਸੁਨਹਿਰੀ ਪ੍ਰਤੀਕ',
-      en: 'Golden Medallion on White Lotus Waters',
-    },
-    imgSrc: '/images/saheb_world_logo_main.jpg',
-    accentColor: '#FDE047',
-    borderColor: '#F59E0B',
-    innerBorderColor: 'rgba(245, 158, 11, 0.45)',
-    textColor: '#FFFDF7',
-    previewBg: 'linear-gradient(135deg, #2D0A0A 0%, #8C3E1E 100%)',
-  },
-  {
-    id: 'card-charan-paduka',
-    name: {
-      hi: 'सत्यलोक दिव्य धाम',
-      pb: 'ਸਤਿਲੋਕ ਦਿਵਯ ਧਾਮ',
-      en: 'Satyalok Divya Dham',
-    },
-    sub: {
-      hi: 'स्वर्णिम प्रकाश महल व अनंत सोपान',
-      pb: 'ਸੁਨਹਿਰੀ ਪ੍ਰਕਾਸ਼ ਮਹਿਲ ਤੇ ਦਿਵਯ ਆਭਾ',
-      en: 'Celestial Golden Palace & Radiant Steps',
-    },
-    imgSrc: '/images/Charoyug_01.jpg',
-    accentColor: '#FDE047',
-    borderColor: '#FBBF24',
-    innerBorderColor: 'rgba(251, 191, 36, 0.45)',
-    textColor: '#FFFDF7',
-    previewBg: 'linear-gradient(135deg, #2B1704 0%, #B87C21 100%)',
-  },
   {
     id: 'card-maghar-sunset',
     name: {
@@ -176,7 +156,8 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਪ੍ਰਭਾਤ ਪਾਵਨ ਸਮਾਧੀ ਤੇ ਸੁਨਹਿਰੀ ਬਾਰਡਰ',
       en: 'Morning Samadhi Sanctuary & Golden Lattice',
     },
-    imgSrc: '/images/Satguruji_04.jpg',
+    imgSrc: '/images/Satguruji_04.webp',
+    hasSacredSwaroop: true,
     accentColor: '#FDE047',
     borderColor: '#F97316',
     innerBorderColor: 'rgba(249, 115, 22, 0.45)',
@@ -195,7 +176,8 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਪਾਵਨ ਬਰਗਦ ਛਾਂ ਤੇ ਸੁਨਹਿਰੀ ਪ੍ਰਾਂਗਣ',
       en: 'Sunlit Banyan Courtyard & White Dome',
     },
-    imgSrc: '/images/Satguru_ji_02.jpg',
+    imgSrc: '/images/Satguru_ji_02.webp',
+    hasSacredSwaroop: true,
     accentColor: '#FDE047',
     borderColor: '#F59E0B',
     innerBorderColor: 'rgba(245, 158, 11, 0.45)',
@@ -214,7 +196,8 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਪਰਬਤ ਵਾਦੀ ਤੇ ਸੁਨਹਿਰੀ ਮਹਿਰਾਬ ਆਸ਼ਰਮ',
       en: 'Mountain Valley Kabir Ashram at Dawn',
     },
-    imgSrc: '/images/Satguru_ji_03.jpg',
+    imgSrc: '/images/Satguru_ji_03.webp',
+    hasSacredSwaroop: true,
     accentColor: '#FDE047',
     borderColor: '#FACC15',
     innerBorderColor: 'rgba(250, 204, 21, 0.45)',
@@ -233,7 +216,8 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਸਤਗੁਰੂ ਦਰਸ਼ਨ, ਪੁਸ਼ਪ ਅਰਪਨ ਤੇ ਅਖੰਡ ਦੀਪ',
       en: 'Satguru Portrait, Flowers & Eternal Diya',
     },
-    imgSrc: '/images/Sahebji_20.jpg',
+    imgSrc: '/images/Sahebji_20.webp',
+    hasSacredSwaroop: true,
     accentColor: '#FDE047',
     borderColor: '#F59E0B',
     innerBorderColor: 'rgba(245, 158, 11, 0.45)',
@@ -252,7 +236,8 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਸ਼ਾਂਤ ਜਲ ਤੇ ਖਿੜੇ ਸ਼ਵੇਤ ਕਮਲ',
       en: 'Tranquil Floating Lotuses & White Arches',
     },
-    imgSrc: '/images/Satguru_ji_05.jpg',
+    imgSrc: '/images/Satguru_ji_05.webp',
+    hasSacredSwaroop: true,
     accentColor: '#86EFAC',
     borderColor: '#34D399',
     innerBorderColor: 'rgba(52, 211, 153, 0.45)',
@@ -271,126 +256,13 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਸੁਨਹਿਰੀ ਕਿਰਨਾਂ, ਫੁੱਲ ਤੇ ਨਿਰਮਲ ਝਰਨਾ',
       en: 'Golden Forest Rays & Emerald Waterfall',
     },
-    imgSrc: '/images/Ulta_variksh.jpg',
+    imgSrc: '/images/Ulta_variksh.webp',
+    hasSacredSwaroop: true,
     accentColor: '#FDE047',
     borderColor: '#FACC15',
     innerBorderColor: 'rgba(250, 204, 21, 0.45)',
     textColor: '#FFFDF7',
     previewBg: 'linear-gradient(135deg, #241103 0%, #E08226 100%)',
-  },
-  {
-    id: 'card-divine-banyan-portal',
-    name: {
-      hi: 'पारिजात व गुलाब मंदिर उद्यान',
-      pb: 'ਪਾਰਿਜਾਤ ਤੇ ਗੁਲਾਬ ਮੰਦਿਰ ਬਗ਼ੀਚਾ',
-      en: 'Parijat & Rose Temple Garden',
-    },
-    sub: {
-      hi: 'सुगंधित पारिजात व गुलाबी गुलाब प्रभात दर्शन',
-      pb: 'ਤਾਜ਼ੇ ਪਾਰਿਜਾਤ ਤੇ ਗੁਲਾਬੀ ਗੁਲਾਬ ਫੁੱਲ',
-      en: 'Dewy White Parijat & Soft Pink Roses',
-    },
-    imgSrc: '/images/satyanaam_rose_3d.jpg',
-    accentColor: '#FDA4AF',
-    borderColor: '#FB7185',
-    innerBorderColor: 'rgba(251, 113, 133, 0.45)',
-    textColor: '#FFFDF7',
-    previewBg: 'linear-gradient(135deg, #220808 0%, #881337 100%)',
-  },
-  {
-    id: 'card-sacred-hillside',
-    name: {
-      hi: 'हरित पर्वत झरना',
-      pb: 'ਹਰਾ ਪਰਬਤ ਝਰਨਾ',
-      en: 'Emerald Mountain Waterfall',
-    },
-    sub: {
-      hi: 'हरियाली, पर्वत शृंखला व स्वच्छ निर्झर धारा',
-      pb: 'ਹਰੀਆਂ ਪਹਾੜੀਆਂ ਤੇ ਨਿਰਮਲ ਝਰਨਾ ਧਾਰਾ',
-      en: 'Lush Green Hills & Flowing Cascade',
-    },
-    imgSrc: '/images/charo_yug_sahebji_01.jpg',
-    accentColor: '#7DD3FC',
-    borderColor: '#38BDF8',
-    innerBorderColor: 'rgba(56, 189, 248, 0.45)',
-    textColor: '#FFFDF7',
-    previewBg: 'linear-gradient(135deg, #041724 0%, #156B9E 100%)',
-  },
-  {
-    id: 'card-satyanaam-palace',
-    name: {
-      hi: 'सत्यनाम — स्वर्णिम सत्यलोक महल',
-      pb: 'ਸਤਯਨਾਮ — ਸੁਨਹਿਰੀ ਸਤਿਲੋਕ ਮਹਿਲ',
-      en: 'Satyanaam — Golden Satyalok Palace',
-    },
-    sub: {
-      hi: 'स्वर्ण सूर्य आभा, निर्झर व कमल सोपान',
-      pb: 'ਸੁਨਹਿਰੀ ਸੂਰਜ ਮੰਡਲ, ਝਰਨੇ ਤੇ ਕਮਲ ਮਾਰਗ',
-      en: 'Golden Sun Halo & Celestial Palace',
-    },
-    imgSrc: '/images/Charoyug_01.jpg',
-    accentColor: '#FDE047',
-    borderColor: '#FACC15',
-    innerBorderColor: 'rgba(250, 204, 21, 0.45)',
-    textColor: '#FFFDF7',
-    previewBg: 'linear-gradient(135deg, #2B1A06 0%, #9A6418 100%)',
-  },
-  {
-    id: 'card-satyanaam-rainbow',
-    name: {
-      hi: 'सत्यनाम — इंद्रधनुषी श्वेत धाम',
-      pb: 'ਸਤਯਨਾਮ — ਸਤਰੰਗੀ ਸ਼ਵੇਤ ਧਾਮ',
-      en: 'Satyanaam — Celestial Rainbow Dham',
-    },
-    sub: {
-      hi: 'श्वेत मंदिर शिखर, इंद्रधनुषी आभा व कमल सरोवर',
-      pb: 'ਸ਼ਵੇਤ ਮੰਦਿਰ, ਸਤਰੰਗੀ ਕਿਰਨਾਂ ਤੇ ਕਮਲ ਝਰਨੇ',
-      en: 'White Marble Sanctuaries & Rainbow Skies',
-    },
-    imgSrc: '/images/charo_yug_sahebji_01.jpg',
-    accentColor: '#7DD3FC',
-    borderColor: '#38BDF8',
-    innerBorderColor: 'rgba(56, 189, 248, 0.45)',
-    textColor: '#FFFDF7',
-    previewBg: 'linear-gradient(135deg, #0C1E2E 0%, #0284C7 100%)',
-  },
-  {
-    id: 'card-satyanaam-cosmic',
-    name: {
-      hi: 'सत्यनाम — दिव्य प्रकाश मंदिर',
-      pb: 'ਸਤਯਨਾਮ — ਦਿਵਯ ਪ੍ਰਕਾਸ਼ ਮੰਦਿਰ',
-      en: 'Satyanaam — Cosmic Golden Mandir',
-    },
-    sub: {
-      hi: 'अनंत दिव्य प्रकाश, स्वर्ण मंदिर व कमल सरिता',
-      pb: 'ਬ੍ਰਹਮੰਡੀ ਪ੍ਰਕਾਸ਼, ਸੁਨਹਿਰੀ ਕਲਸ਼ ਤੇ ਧਿਆਨ ਮਾਰਗ',
-      en: 'Radiant Cosmic Temple & Golden Lotus River',
-    },
-    imgSrc: '/images/Satguruji_04.jpg',
-    accentColor: '#FDE047',
-    borderColor: '#F59E0B',
-    innerBorderColor: 'rgba(245, 158, 11, 0.45)',
-    textColor: '#FFFDF7',
-    previewBg: 'linear-gradient(135deg, #2D1804 0%, #B45309 100%)',
-  },
-  {
-    id: 'card-rose-arch-garden',
-    name: {
-      hi: 'गुलाब पुष्प मेहराब उद्यान',
-      pb: 'ਗੁਲਾਬ ਪੁਸ਼ਪ ਮਹਿਰਾਬ ਬਗ਼ੀਚਾ',
-      en: 'Sunlit Rose Archway Garden',
-    },
-    sub: {
-      hi: 'सतरंगी गुलाब कुंज, पावन पथ व सुनहरी किरणें',
-      pb: 'ਰੰਗ-ਬਿਰੰਗੇ ਗੁਲਾਬ ਤੇ ਸਵੇਰ ਦੀ ਧੁੱਪ',
-      en: 'Blooming Rose Trellis Path & Morning Light',
-    },
-    imgSrc: '/images/satyanaam_rose_3d.jpg',
-    accentColor: '#FDA4AF',
-    borderColor: '#FB7185',
-    innerBorderColor: 'rgba(251, 113, 133, 0.45)',
-    textColor: '#FFFDF7',
-    previewBg: 'linear-gradient(135deg, #2A0812 0%, #881337 100%)',
   },
   {
     id: 'card-framed-white-lotus',
@@ -404,31 +276,13 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਸੁਨਹਿਰੀ ਬਾਰਡਰ ਤੇ ਨਿਰਮਲ ਜਲ ਤੇ ਦਿਵਯ ਕਮਲ',
       en: 'Delicate Golden Border & Glowing White Lotus',
     },
-    imgSrc: '/images/saheb_world_logo_main.jpg',
+    imgSrc: '/images/Satguru_ji_05.webp',
+    hasSacredSwaroop: true,
     accentColor: '#FDE047',
     borderColor: '#FACC15',
     innerBorderColor: 'rgba(250, 204, 21, 0.45)',
     textColor: '#FFFDF7',
     previewBg: 'linear-gradient(135deg, #422006 0%, #CA8A04 100%)',
-  },
-  {
-    id: 'card-golden-kamal-dawn',
-    name: {
-      hi: 'स्वर्ण प्रभात कमल सरोवर',
-      pb: 'ਸੁਨਹਿਰੀ ਪ੍ਰਭਾਤ ਕਮਲ ਸਰੋਵਰ',
-      en: 'Golden Sunlight Lotus Pond',
-    },
-    sub: {
-      hi: 'प्रभात स्वर्ण किरणों में खिले पावन श्वेत कमल',
-      pb: 'ਸਵੇਰ ਦੀ ਸੁਨਹਿਰੀ ਧੁੱਪ ਵਿੱਚ ਖਿੜੇ ਸ਼ਵੇਤ ਕਮਲ',
-      en: 'Morning Sunbeams over White Lotus Pond',
-    },
-    imgSrc: '/images/Satguru_ji_05.jpg',
-    accentColor: '#FDE047',
-    borderColor: '#FACC15',
-    innerBorderColor: 'rgba(250, 204, 21, 0.45)',
-    textColor: '#FFFDF7',
-    previewBg: 'linear-gradient(135deg, #062216 0%, #14532D 100%)',
   },
   {
     id: 'card-reflection-lotus-lake',
@@ -442,7 +296,8 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਸ਼ਾਂਤ ਜਲ ਪ੍ਰਤਿਬਿੰਬ ਤੇ ਹਰੀਆਂ ਟਾਹਣੀਆਂ',
       en: 'White Lotuses Reflected in Still Pond Water',
     },
-    imgSrc: '/images/Satguru_ji_02.jpg',
+    imgSrc: '/images/Satguru_ji_02.webp',
+    hasSacredSwaroop: true,
     accentColor: '#86EFAC',
     borderColor: '#34D399',
     innerBorderColor: 'rgba(52, 211, 153, 0.45)',
@@ -461,49 +316,31 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਸ਼ੁੱਧ ਸ਼ਵੇਤ ਕਮਲ ਦਲ ਤੇ ਹਰਿਆਲੀ',
       en: 'Pure Luminous White Lotus on Emerald Leaves',
     },
-    imgSrc: '/images/Satguru_ji_03.jpg',
+    imgSrc: '/images/Satguru_ji_03.webp',
+    hasSacredSwaroop: true,
     accentColor: '#86EFAC',
     borderColor: '#34D399',
     innerBorderColor: 'rgba(52, 211, 153, 0.45)',
     textColor: '#FFFDF7',
     previewBg: 'linear-gradient(135deg, #022C22 0%, #059669 100%)',
   },
-  {
-    id: 'card-misty-emerald-waterfall',
-    name: {
-      hi: 'नील-हरित वादी झरना व सरोवर',
-      pb: 'ਨੀਲ-ਹਰੀ ਵਾਦੀ ਝਰਨਾ ਤੇ ਸਰੋਵਰ',
-      en: 'Misty Emerald Waterfall & Lake',
-    },
-    sub: {
-      hi: 'धुंध से ढकी हरित वादियाँ, प्रपात व शांत जल',
-      pb: 'ਧੁੰਦ ਵਾਲੀਆਂ ਪਹਾੜੀਆਂ, ਝਰਨਾ ਤੇ ਸ਼ਾਂਤ ਝੀਲ',
-      en: 'Misty Green Valley Cascade & Tranquil Lake',
-    },
-    imgSrc: '/images/Ulta_variksh.jpg',
-    accentColor: '#5EEAD4',
-    borderColor: '#14B8A6',
-    innerBorderColor: 'rgba(20, 184, 166, 0.45)',
-    textColor: '#FFFDF7',
-    previewBg: 'linear-gradient(135deg, #042F2E 0%, #0F766E 100%)',
-  },
 ];
 
 const PRELOADED_QUOTES: Record<Language, string[]> = {
   hi: [
-    'ना हम किया ना कर सके, ना करने योग सरीर।\nजो कुछ किया साहेब किया, कहत कबीर कबीर॥',
+    'ना हम किया ना कर सके, ना करने जोग सरीर।\nजो कुछ किया साहेब किया, कहत कबीर कबीर॥',
     'गुरु गोविन्द दोऊ खड़े, काके लागू पाँय।\nबलिहारी गुरु आपने, गोविन्द दियो बताय॥',
     'ऐसी वाणी बोलिए, मन का आपा खोय।\nऔरन को शीतल करे, आपहुं शीतल होय॥',
     'माटी कहे कुम्हार से, तू क्या रूँदे मोहि।\nइक दिन ऐसा आएगा, मैं रूँदूंगी तोहि॥',
   ],
   pb: [
-    'ਨਾ ਹਮ ਕੀਆ ਨਾ ਕਰ ਸਕੇ, ਨਾ ਕਰਨੇ ਯੋਗ ਸਰੀਰ।\nਜੋ ਕੁਛ ਕੀਆ ਸਾਹੇਬ ਕੀਆ, ਕਹਤ ਕਬੀਰ ਕਬੀਰ॥',
+    'ਨਾ ਹਮ ਕੀਆ ਨਾ ਕਰ ਸਕੇ, ਨਾ ਕਰਨੇ ਜੋਗ ਸਰੀਰ।\nਜੋ ਕੁਛ ਕੀਆ ਸਾਹੇਬ ਕੀਆ, ਕਹਤ ਕਬੀਰ ਕਬੀਰ॥',
     'ਗੁਰੂ ਗੋਵਿੰਦ ਦੋਊ ਖੜੇ, ਕਾਕੇ ਲਾਗੂ ਪਾਂਇ।\nਬਲਿਹਾਰੀ ਗੁਰੂ ਆਪਨੇ, ਗੋਵਿੰਦ ਦਿਓ ਬਤਾਇ॥',
     'ਐਸੀ ਬਾਣੀ ਬੋਲੀਏ, ਮਨ ਕਾ ਆਪਾ ਖੋਇ।\nਔਰਨ ਕੋ ਸੀਤਲ ਕਰੇ, ਆਪਹੁਂ ਸੀਤਲ ਹੋਇ॥',
     'ਮਾਟੀ ਕਹੇ ਕੁਮ੍ਹਾਰ ਸੇ, ਤੂ ਕਿਆ ਰੂੰਦੇ ਮੋਹਿ।\nਇਕ ਦਿਨ ਐਸਾ ਆਏਗਾ, ਮੈਂ ਰੂੰਦੂੰਗੀ ਤੋਹਿ॥',
   ],
   en: [
-    'Naa ham kiyaa naa kar sake, naa karne yog sareer |\nJo kuchh kiyaa Saheb kiyaa, kahat Kabir Kabir ||',
+    'Neither did I do it nor could I; this body has no strength to act.\nWhatever has been done, Saheb alone did it, says Kabir.',
     'Guru and God both stand before me, to whom should I bow first?\nGlory to the Guru, who showed me the path to God.',
     'Speak such sacred words that dissolve personal pride;\nSoothing the hearts of others while filling yourself with divine peace.',
     'Clay says to the potter, why do you trample me?\nA day shall come, when I shall trample thee.',
@@ -515,46 +352,21 @@ const STORAGE_KEY = 'sahebworld_card_maker_prefs_v1';
 interface CardMakerPrefs {
   senderName: string;
   selectedTheme: CardThemeId;
-  bgMode: 'photo' | 'gradient';
+  bgMode: 'contextual' | 'photo' | 'gradient';
+  contextualScene: ContextualSceneSelection;
+  borderStyle: CardBorderStyle;
+  lastActiveBorderStyle: CardBorderStyle;
+  stickerIcon: CardStickerIconId;
   selectedPhotoId: string;
   cardsGeneratedCount: number;
   showBranding: boolean;
-}
-
-function wrapCanvasText(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  maxWidth: number
-): string[] {
-  const paragraphs = text.split('\n');
-  const lines: string[] = [];
-
-  for (const para of paragraphs) {
-    const words = para.trim().split(/\s+/).filter(Boolean);
-    if (words.length === 0) {
-      lines.push('');
-      continue;
-    }
-    let currentLine = words[0];
-    for (let i = 1; i < words.length; i++) {
-      const testLine = `${currentLine} ${words[i]}`;
-      if (ctx.measureText(testLine).width <= maxWidth) {
-        currentLine = testLine;
-      } else {
-        lines.push(currentLine);
-        currentLine = words[i];
-      }
-    }
-    lines.push(currentLine);
-  }
-  return lines;
+  showBhavarth: boolean;
+  aspectRatio: '1:1' | '9:16' | '16:9';
 }
 
 export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
   language,
-  onSelectLanguage,
   onNavigateView,
-  onClose,
 }) => {
   const { theme, isDarkMode } = useAppTheme();
 
@@ -563,39 +375,83 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
+        const safePhotoId =
+          typeof parsed.selectedPhotoId === 'string' &&
+          SACRED_CARD_PHOTO_BACKGROUNDS.some((p) => p.id === parsed.selectedPhotoId)
+            ? parsed.selectedPhotoId
+            : 'card-maghar-sunset';
+        const storedBorder: CardBorderStyle = parsed.borderStyle || 'royal-double-gold';
         return {
           senderName: typeof parsed.senderName === 'string' ? parsed.senderName : '',
           selectedTheme: parsed.selectedTheme || 'saffron-sunset',
-          bgMode: (parsed.bgMode === 'photo' || parsed.bgMode === 'gradient') ? parsed.bgMode : 'photo',
-          selectedPhotoId: typeof parsed.selectedPhotoId === 'string' ? parsed.selectedPhotoId : 'card-neeru-teela',
+          bgMode:
+            parsed.bgMode === 'contextual' || parsed.bgMode === 'photo' || parsed.bgMode === 'gradient'
+              ? parsed.bgMode
+              : 'contextual',
+          contextualScene: parsed.contextualScene || 'auto',
+          borderStyle: storedBorder,
+          lastActiveBorderStyle:
+            storedBorder !== 'no-border'
+              ? storedBorder
+              : parsed.lastActiveBorderStyle || 'royal-double-gold',
+          stickerIcon: parsed.stickerIcon || 'none',
+          selectedPhotoId: safePhotoId,
           cardsGeneratedCount: Number(parsed.cardsGeneratedCount) || 0,
           showBranding: typeof parsed.showBranding === 'boolean' ? parsed.showBranding : true,
+          showBhavarth: typeof parsed.showBhavarth === 'boolean' ? parsed.showBhavarth : true,
+          aspectRatio:
+            parsed.aspectRatio === '9:16' || parsed.aspectRatio === '16:9'
+              ? parsed.aspectRatio
+              : '1:1',
         };
       }
     } catch {}
     return {
       senderName: '',
       selectedTheme: 'saffron-sunset',
-      bgMode: 'photo',
-      selectedPhotoId: 'card-neeru-teela',
+      bgMode: 'contextual',
+      contextualScene: 'auto',
+      borderStyle: 'royal-double-gold',
+      lastActiveBorderStyle: 'royal-double-gold',
+      stickerIcon: 'none',
+      selectedPhotoId: 'card-maghar-sunset',
       cardsGeneratedCount: 0,
       showBranding: true,
+      showBhavarth: true,
+      aspectRatio: '1:1',
     };
   });
 
+  const [resolvedSakhis] = useState<Sakhi[]>(() => getResolvedSakhisList(sakhisDatabase));
+  const [sourceMode, setSourceMode] = useState<'presets' | 'sakhi' | 'custom'>('presets');
+  const [selectedSakhiId, setSelectedSakhiId] = useState<string>(
+    () => getResolvedSakhisList(sakhisDatabase)[0]?.id || 'sakhi-1'
+  );
+  const [studioTab, setStudioTab] = useState<'card' | 'text'>('card');
   const [selectedPresetIdx, setSelectedPresetIdx] = useState<number>(0);
   const [quoteText, setQuoteText] = useState<string>(() => PRELOADED_QUOTES[language][0]);
+  const [bhavarthText, setBhavarthText] = useState<string>('');
   const [isCustomMode, setIsCustomMode] = useState<boolean>(false);
+  const [copiedFull, setCopiedFull] = useState<boolean>(false);
+  const [copiedVerse, setCopiedVerse] = useState<boolean>(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const previewBgCanvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  const selectedSakhi =
+    resolvedSakhis.find((s) => s.id === selectedSakhiId) || resolvedSakhis[0] || sakhisDatabase[0];
 
   useEffect(() => {
-    if (!isCustomMode) {
+    if (sourceMode === 'sakhi' && selectedSakhi) {
+      setQuoteText(selectedSakhi.text[language] || selectedSakhi.text.hi);
+      setBhavarthText(ensureSatguruKabirSaheb(selectedSakhi.bhavarth[language] || selectedSakhi.bhavarth.hi));
+    } else if (!isCustomMode && sourceMode === 'presets') {
       const presets = PRELOADED_QUOTES[language] || PRELOADED_QUOTES.hi;
       setQuoteText(presets[selectedPresetIdx] || presets[0]);
+      setBhavarthText('');
     }
-  }, [language, selectedPresetIdx, isCustomMode]);
+  }, [language, selectedPresetIdx, isCustomMode, sourceMode, selectedSakhi]);
 
   useEffect(() => {
     try {
@@ -603,8 +459,23 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
     } catch {}
   }, [prefs]);
 
+  const detectedSceneId = detectContextualScene(quoteText || PRELOADED_QUOTES[language][0]);
+  const activeContextualSceneId =
+    prefs.contextualScene === 'auto' ? detectedSceneId : prefs.contextualScene;
+  const activeContextualMeta = CONTEXTUAL_SCENES[activeContextualSceneId];
   const activeTheme = CARD_THEMES.find((t) => t.id === prefs.selectedTheme) || CARD_THEMES[0];
-  const activePhoto = SACRED_CARD_PHOTO_BACKGROUNDS.find((p) => p.id === prefs.selectedPhotoId) || SACRED_CARD_PHOTO_BACKGROUNDS[0];
+  const activePhoto =
+    SACRED_CARD_PHOTO_BACKGROUNDS.find((p) => p.id === prefs.selectedPhotoId) ||
+    SACRED_CARD_PHOTO_BACKGROUNDS[0];
+
+  useEffect(() => {
+    if (prefs.bgMode !== 'contextual') return;
+    const bgCanvas = previewBgCanvasRef.current;
+    if (!bgCanvas) return;
+    const ctx = bgCanvas.getContext('2d');
+    if (!ctx) return;
+    drawContextualSceneOnCanvas(ctx, bgCanvas.width, activeContextualSceneId);
+  }, [prefs.bgMode, activeContextualSceneId]);
 
   const ui = {
     hi: {
@@ -617,15 +488,15 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
       namePlaceholder: 'उदा. रामदास साहेब / आपका शुभ नाम',
       courtesyPrefix: 'सौजन्य:',
       chooseTheme: '३. आध्यात्मिक थीम चुनें',
-      livePreview: 'कार्ड पूर्वावलोकन (Live Preview)',
-      downloadBtn: 'कार्ड डाउनलोड करें (PNG)',
+      livePreview: 'कार्ड पूर्वावलोकन',
+      downloadBtn: 'कार्ड डाउनलोड करें',
       shareBtn: 'शेयर करें',
       whatsappBtn: 'WhatsApp पर भेजें',
       resetBtn: 'रीसेट',
       createdLabel: 'निर्मित कार्ड:',
       downloadedToast: 'पावन वाणी कार्ड सफलतापूर्वक डाउनलोड हो गया!',
       sharedToast: 'कार्ड साझा किया गया!',
-      defaultCourtesy: 'सौजन्य: साहेब वर्ल्ड (Saheb World)',
+      defaultCourtesy: 'सौजन्य: साहेब वर्ल्ड',
     },
     pb: {
       title: 'ਕਬੀਰ ਬਾਣੀ ਕਾਰਡ ਮੇਕਰ',
@@ -637,15 +508,15 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
       namePlaceholder: 'ਜਿਵੇਂ: ਗੁਰਮੁਖ ਸਿੰਘ / ਤੁਹਾਡਾ ਨਾਮ',
       courtesyPrefix: 'ਸੌਜਨਯ:',
       chooseTheme: '੩. ਅਧਿਆਤਮਕ ਥੀਮ ਚੁਣੋ',
-      livePreview: 'ਕਾਰਡ ਝਲਕ (Live Preview)',
-      downloadBtn: 'ਕਾਰਡ ਡਾਊਨਲੋਡ ਕਰੋ (PNG)',
+      livePreview: 'ਕਾਰਡ ਝਲਕ',
+      downloadBtn: 'ਕਾਰਡ ਡਾਊਨਲੋਡ ਕਰੋ',
       shareBtn: 'ਸਾਂਝਾ ਕਰੋ',
-      whatsappBtn: 'WhatsApp ਤੇ ਭੇਜੋ',
+      whatsappBtn: 'ਵਟਸਐਪ ਤੇ ਭੇਜੋ',
       resetBtn: 'ਰੀਸੈੱਟ',
       createdLabel: 'ਬਣਾਏ ਗਏ ਕਾਰਡ:',
       downloadedToast: 'ਪਾਵਨ ਬਾਣੀ ਕਾਰਡ ਸਫਲਤਾਪੂਰਵਕ ਡਾਊਨਲੋਡ ਹੋ ਗਿਆ!',
       sharedToast: 'ਕਾਰਡ ਸਾਂਝਾ ਕੀਤਾ ਗਿਆ!',
-      defaultCourtesy: 'ਸੌਜਨਯ: ਸਾਹੇਬ ਵਰਲਡ (Saheb World)',
+      defaultCourtesy: 'ਸੌਜਨਯ: ਸਾਹੇਬ ਵਰਲਡ',
     },
     en: {
       title: 'Kabir Vani Greeting Card Maker',
@@ -677,9 +548,12 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
 
   const renderCardToCanvas = async (): Promise<{ blob: Blob; dataUrl: string }> => {
     const canvas = canvasRef.current || document.createElement('canvas');
-    const size = 1080;
-    canvas.width = size;
-    canvas.height = size;
+    const isStory = prefs.aspectRatio === '9:16';
+    const isWide = prefs.aspectRatio === '16:9';
+    const width = isWide ? 1920 : 1080;
+    const height = isStory ? 1920 : 1080;
+    canvas.width = width;
+    canvas.height = height;
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('Canvas 2D context unavailable');
 
@@ -687,14 +561,57 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
+    const isContextual = prefs.bgMode === 'contextual';
     const isPhotoBg = prefs.bgMode === 'photo';
-    const currentBorderColor = isPhotoBg ? activePhoto.borderColor : activeTheme.borderColor;
-    const currentInnerBorderColor = isPhotoBg ? activePhoto.innerBorderColor : activeTheme.innerBorderColor;
-    const currentAccentColor = isPhotoBg ? activePhoto.accentColor : activeTheme.accentColor;
-    const currentTextColor = isPhotoBg ? activePhoto.textColor : activeTheme.textColor;
-    const currentMutedColor = isPhotoBg ? '#FDE68A' : activeTheme.mutedColor;
+    const currentBorderColor = isContextual
+      ? activeContextualMeta.borderColor
+      : isPhotoBg
+      ? activePhoto.borderColor
+      : activeTheme.borderColor;
+    const currentInnerBorderColor = isContextual
+      ? activeContextualMeta.innerBorderColor
+      : isPhotoBg
+      ? activePhoto.innerBorderColor
+      : activeTheme.innerBorderColor;
+    const currentAccentColor = isContextual
+      ? activeContextualMeta.accentColor
+      : isPhotoBg
+      ? activePhoto.accentColor
+      : activeTheme.accentColor;
+    const currentTextColor = isContextual
+      ? activeContextualMeta.textColor
+      : isPhotoBg
+      ? activePhoto.textColor
+      : activeTheme.textColor;
+    const currentMutedColor = isContextual
+      ? activeContextualMeta.mutedColor
+      : isPhotoBg
+      ? '#FDE68A'
+      : activeTheme.mutedColor;
 
-    if (isPhotoBg) {
+    let useSplitSwaroop = false;
+    let contentLeftX = 0;
+    let contentWidth = width;
+    let contentTopY = 0;
+
+    if (isContextual) {
+      if (width === height) {
+        drawContextualSceneOnCanvas(ctx, width, activeContextualSceneId);
+      } else {
+        // Fill full aspect ratio using scaled square scene + gentle gradient fade
+        const off = document.createElement('canvas');
+        off.width = 1080;
+        off.height = 1080;
+        const offCtx = off.getContext('2d');
+        if (offCtx) {
+          drawContextualSceneOnCanvas(offCtx, 1080, activeContextualSceneId);
+          const scale = Math.max(width / 1080, height / 1080);
+          const dw = 1080 * scale;
+          const dh = 1080 * scale;
+          ctx.drawImage(off, (width - dw) / 2, (height - dh) / 2, dw, dh);
+        }
+      }
+    } else if (isPhotoBg) {
       let photoLoaded = false;
       if (activePhoto.imgSrc) {
         try {
@@ -708,31 +625,60 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
 
           if (img.complete && img.naturalWidth > 0) {
             photoLoaded = true;
-            const imgRatio = img.naturalWidth / img.naturalHeight;
-            const canvasRatio = 1;
-            let dw = size;
-            let dh = size;
-            let dx = 0;
-            let dy = 0;
-            if (imgRatio > canvasRatio) {
-              dh = size;
-              dw = size * imgRatio;
-              dx = (size - dw) / 2;
-            } else {
-              dw = size;
-              dh = size / imgRatio;
-              dy = (size - dh) / 2;
-            }
-            ctx.drawImage(img, dx, dy, dw, dh);
+            if (activePhoto.hasSacredSwaroop) {
+              useSplitSwaroop = true;
+              const baseGrad = ctx.createLinearGradient(0, 0, width, height);
+              baseGrad.addColorStop(0, '#1B0C08');
+              baseGrad.addColorStop(1, '#0E0604');
+              ctx.fillStyle = baseGrad;
+              ctx.fillRect(0, 0, width, height);
 
-            // Multi-stop sacred dark scrim overlay for luminous depth and crisp legibility
-            const scrim = ctx.createLinearGradient(0, 0, 0, size);
-            scrim.addColorStop(0, 'rgba(14, 7, 4, 0.72)');
-            scrim.addColorStop(0.32, 'rgba(14, 7, 4, 0.46)');
-            scrim.addColorStop(0.68, 'rgba(12, 6, 4, 0.56)');
-            scrim.addColorStop(1, 'rgba(8, 4, 2, 0.84)');
-            ctx.fillStyle = scrim;
-            ctx.fillRect(0, 0, size, size);
+              if (isStory) {
+                const zoneH = Math.round(height * 0.36);
+                const pad = prefs.borderStyle !== 'no-border' ? 66 : 30;
+                const boxW = width - pad * 2;
+                const boxH = zoneH - pad;
+                const imgRatio = img.naturalWidth / img.naturalHeight;
+                const dw = imgRatio > boxW / boxH ? boxW : boxH * imgRatio;
+                const dh = imgRatio > boxW / boxH ? boxW / imgRatio : boxH;
+                const dx = pad + (boxW - dw) / 2;
+                const dy = pad + (boxH - dh) / 2;
+                ctx.drawImage(img, dx, dy, dw, dh);
+                ctx.strokeStyle = currentInnerBorderColor;
+                ctx.lineWidth = 2.5;
+                ctx.strokeRect(dx, dy, dw, dh);
+                contentTopY = zoneH + 12;
+              } else {
+                const splitX = Math.round(width * 0.42);
+                const pad = prefs.borderStyle !== 'no-border' ? 66 : 30;
+                const boxW = splitX - pad - 12;
+                const boxH = height - pad * 2;
+                const imgRatio = img.naturalWidth / img.naturalHeight;
+                const dw = imgRatio > boxW / boxH ? boxW : boxH * imgRatio;
+                const dh = imgRatio > boxW / boxH ? boxW / imgRatio : boxH;
+                const dx = pad + (boxW - dw) / 2;
+                const dy = pad + (boxH - dh) / 2;
+                ctx.drawImage(img, dx, dy, dw, dh);
+                ctx.strokeStyle = currentInnerBorderColor;
+                ctx.lineWidth = 2.5;
+                ctx.strokeRect(dx, dy, dw, dh);
+                contentLeftX = splitX;
+                contentWidth = width - splitX;
+              }
+            } else {
+              const imgRatio = img.naturalWidth / img.naturalHeight;
+              const canvasRatio = width / height;
+              const dw = imgRatio > canvasRatio ? height * imgRatio : width;
+              const dh = imgRatio > canvasRatio ? height : width / imgRatio;
+              ctx.drawImage(img, (width - dw) / 2, (height - dh) / 2, dw, dh);
+
+              const scrim = ctx.createLinearGradient(0, 0, 0, height);
+              scrim.addColorStop(0, 'rgba(14, 7, 4, 0.72)');
+              scrim.addColorStop(0.5, 'rgba(14, 7, 4, 0.5)');
+              scrim.addColorStop(1, 'rgba(8, 4, 2, 0.84)');
+              ctx.fillStyle = scrim;
+              ctx.fillRect(0, 0, width, height);
+            }
           }
         } catch {
           photoLoaded = false;
@@ -741,70 +687,73 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
 
       if (!photoLoaded) {
         const hexMatches = activePhoto.previewBg.match(/#[0-9A-Fa-f]{6}/g);
-        const grad = ctx.createLinearGradient(0, 0, size, size);
+        const grad = ctx.createLinearGradient(0, 0, width, height);
         grad.addColorStop(0, hexMatches?.[0] || '#2D0A0A');
         grad.addColorStop(0.5, activePhoto.borderColor || '#5C1910');
         grad.addColorStop(1, hexMatches?.[1] || '#B45309');
         ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, size, size);
+        ctx.fillRect(0, 0, width, height);
         ctx.fillStyle = 'rgba(12, 8, 4, 0.42)';
-        ctx.fillRect(0, 0, size, size);
+        ctx.fillRect(0, 0, width, height);
       }
     } else {
-      // Gradient background
-      const grad = ctx.createLinearGradient(0, 0, size, size);
+      const grad = ctx.createLinearGradient(0, 0, width, height);
       grad.addColorStop(0, activeTheme.bgGradient[0]);
       grad.addColorStop(0.5, activeTheme.bgGradient[1]);
       grad.addColorStop(1, activeTheme.bgGradient[2]);
       ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, size, size);
+      ctx.fillRect(0, 0, width, height);
 
-      // Subtle radial glow
-      const rad = ctx.createRadialGradient(size / 2, size * 0.45, 40, size / 2, size * 0.45, size * 0.55);
+      const rad = ctx.createRadialGradient(width / 2, height * 0.45, 40, width / 2, height * 0.45, Math.max(width, height) * 0.55);
       rad.addColorStop(0, 'rgba(255,255,255,0.12)');
       rad.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = rad;
-      ctx.fillRect(0, 0, size, size);
+      ctx.fillRect(0, 0, width, height);
     }
 
-    // Outer frame
-    ctx.strokeStyle = currentBorderColor;
-    ctx.lineWidth = 10;
-    ctx.strokeRect(42, 42, size - 84, size - 84);
-
-    // Inner hairline frame
-    ctx.strokeStyle = currentInnerBorderColor;
-    ctx.lineWidth = 3;
-    ctx.strokeRect(66, 66, size - 132, size - 132);
-
-    // Corner ornamental lotus arcs
-    const corners = [
-      [66, 66],
-      [size - 66, 66],
-      [66, size - 66],
-      [size - 66, size - 66],
-    ];
-    ctx.fillStyle = currentBorderColor;
-    for (const [cx, cy] of corners) {
-      ctx.beginPath();
-      ctx.arc(cx, cy, 10, 0, Math.PI * 2);
-      ctx.fill();
+    // Selected Traditional Border Frame (completely omitted when borderStyle === 'no-border')
+    if (prefs.borderStyle !== 'no-border') {
+      if (width === height) {
+        drawBorderStyleOnCanvas(ctx, width, prefs.borderStyle, currentBorderColor, currentInnerBorderColor);
+      } else {
+        ctx.save();
+        ctx.strokeStyle = currentBorderColor;
+        ctx.lineWidth = 8;
+        ctx.strokeRect(42, 42, width - 84, height - 84);
+        ctx.strokeStyle = currentInnerBorderColor;
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(60, 60, width - 120, height - 120);
+        ctx.restore();
+      }
     }
 
-    // Header text: Satyanaam with Royal 3D Golden Filigree & Rose
+    const contentCenterX = useSplitSwaroop ? contentLeftX + contentWidth / 2 : width / 2;
+    const maxVerseWidth = contentWidth - (useSplitSwaroop ? 104 : 180);
+
+    // Header text: Satyanaam with Royal 3D Golden Filigree
     await preloadSacredCanvasEmblems();
-    drawSatyanaamBannerOnCanvas(ctx, size / 2, 165, {
+    const headerY = contentTopY + (isStory ? 132 : 148);
+    drawSatyanaamBannerOnCanvas(ctx, contentCenterX, headerY, {
       language,
       color: currentAccentColor,
-      fontSize: 34,
+      fontSize: useSplitSwaroop ? 28 : isStory ? 38 : 34,
       showFiligree: true,
+      maxWidth: contentWidth - 110,
     });
 
-    // 3D Golden Rose Filigree Divider (replaces plain lotus emoji)
-    drawGoldenRoseFiligreeOnCanvas(ctx, size / 2, 238, { size: 46 });
+    if (prefs.stickerIcon !== 'none') {
+      drawStickerIconOnCanvas(ctx, contentCenterX, headerY + 62, prefs.stickerIcon, currentAccentColor, 38);
+    }
 
-    // Main quote text: strictly formatted into 2 lines ending with ॥, wrapped cleanly inside maxVerseWidth
-    const maxVerseWidth = size - 190;
+    // Reserve footer zone with generous bottom padding inside border
+    const footerBottomSafeY = height - (isStory ? 116 : 112);
+    const courtesyY = footerBottomSafeY - 58;
+    const footerDividerY = courtesyLine ? courtesyY - 40 : footerBottomSafeY - 38;
+    const safeBandTop = headerY + (prefs.stickerIcon !== 'none' ? 112 : 76);
+    const safeBandBottom = footerDividerY - 26;
+    const safeBandH = Math.max(220, safeBandBottom - safeBandTop);
+
+    // Main quote text
     const [line1, line2] = formatCoupletIntoTwoLines(quoteText.trim() || PRELOADED_QUOTES[language][0], language);
     const seedLines = [line1, line2].filter(Boolean);
 
@@ -826,68 +775,133 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
       return out;
     };
 
-    ctx.fillStyle = currentTextColor;
-    if (isPhotoBg) {
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.92)';
-      ctx.shadowBlur = 12;
-    }
-
-    let fontSizePx = 48;
+    let fontSizePx = useSplitSwaroop ? 34 : isStory ? 50 : 46;
     ctx.font = `bold ${fontSizePx}px Georgia, "Noto Serif Devanagari", "Noto Serif Gurmukhi", serif`;
     for (const sl of seedLines) {
-      while (ctx.measureText(sl).width > maxVerseWidth && fontSizePx > 28) {
+      while (ctx.measureText(sl).width > maxVerseWidth && fontSizePx > 24) {
         fontSizePx -= 1;
         ctx.font = `bold ${fontSizePx}px Georgia, "Noto Serif Devanagari", "Noto Serif Gurmukhi", serif`;
       }
     }
 
-    const dohaLines = seedLines.flatMap((sl) => wrapLine(sl, maxVerseWidth)).slice(0, 4);
-    const lineHeight = fontSizePx * 1.56;
-    const totalTextHeight = dohaLines.length * lineHeight;
-    let startY = Math.max(335, size / 2 - totalTextHeight / 2 - 14);
+    const dohaLines = seedLines.flatMap((sl) => wrapLine(sl, maxVerseWidth)).slice(0, isStory ? 6 : 4);
+    const lineHeight = fontSizePx * 1.54;
+    const totalVerseH = dohaLines.length * lineHeight + 48;
 
+    // Optional Bhavarth measurement
+    const activeBhavarth = prefs.showBhavarth ? bhavarthText.trim() : '';
+    let bFontSize = useSplitSwaroop ? 19 : isStory ? 26 : 22;
+    let bLines: string[] = [];
+    let bLineH = bFontSize * 1.52;
+    let bhavarthBoxH = 0;
+    const bBoxW = contentWidth - (useSplitSwaroop ? 96 : 168);
+    const bBoxX = contentCenterX - bBoxW / 2;
+
+    if (activeBhavarth) {
+      const bWords = activeBhavarth.split(/\s+/).filter(Boolean);
+      const maxBH = Math.max(120, safeBandH - totalVerseH - 64);
+      while (bFontSize >= 13) {
+        ctx.font = `italic ${bFontSize}px "Noto Sans Devanagari", "Noto Sans Gurmukhi", sans-serif`;
+        bLines = [];
+        let cur = '';
+        for (const w of bWords) {
+          const test = cur ? `${cur} ${w}` : w;
+          if (ctx.measureText(test).width > bBoxW - 48 && cur) {
+            bLines.push(cur);
+            cur = w;
+          } else {
+            cur = test;
+          }
+        }
+        if (cur) bLines.push(cur);
+        bLineH = bFontSize * 1.52;
+        const needed = 58 + bLines.length * bLineH;
+        if (needed <= maxBH || bFontSize <= 13) {
+          bhavarthBoxH = Math.min(maxBH, needed);
+          break;
+        }
+        bFontSize -= 1;
+      }
+    }
+
+    const midGap = activeBhavarth && bhavarthBoxH > 0 ? Math.min(64, Math.max(22, (safeBandH - totalVerseH - bhavarthBoxH) * 0.34)) : 0;
+    const totalGroupH = totalVerseH + midGap + bhavarthBoxH;
+    let startY = safeBandTop + Math.max(0, (safeBandH - totalGroupH) / 2) + lineHeight * 0.5;
+
+    ctx.fillStyle = currentTextColor;
+    if (isPhotoBg || isContextual) {
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.92)';
+      ctx.shadowBlur = 12;
+    }
+    ctx.font = `bold ${fontSizePx}px Georgia, "Noto Serif Devanagari", "Noto Serif Gurmukhi", serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     for (const line of dohaLines) {
-      ctx.fillText(line.trim(), size / 2, startY, maxVerseWidth);
+      ctx.fillText(line.trim(), contentCenterX, startY, maxVerseWidth);
       startY += lineHeight;
     }
-    if (isPhotoBg) {
-      ctx.shadowBlur = 0;
+    ctx.shadowBlur = 0;
+
+    // Attribution Line right below Doha
+    const attributionText = SACRED_SHARE_TEMPLATE.attribution[language];
+    ctx.fillStyle = currentAccentColor;
+    ctx.font = `bold ${useSplitSwaroop ? 22 : 26}px Georgia, "Noto Serif Devanagari", "Noto Serif Gurmukhi", serif`;
+    ctx.fillText(attributionText, contentCenterX, startY + 12, maxVerseWidth);
+
+    if (activeBhavarth && bLines.length > 0 && bhavarthBoxH > 0) {
+      const boxY = Math.min(safeBandBottom - bhavarthBoxH, startY + 46 + midGap);
+      ctx.save();
+      ctx.fillStyle = isPhotoBg || isContextual ? 'rgba(12, 8, 6, 0.72)' : 'rgba(255, 255, 255, 0.14)';
+      ctx.strokeStyle = currentInnerBorderColor;
+      ctx.lineWidth = 2;
+      if (typeof ctx.roundRect === 'function') {
+        ctx.beginPath();
+        ctx.roundRect(bBoxX, boxY, bBoxW, bhavarthBoxH, 18);
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        ctx.fillRect(bBoxX, boxY, bBoxW, bhavarthBoxH);
+        ctx.strokeRect(bBoxX, boxY, bBoxW, bhavarthBoxH);
+      }
+      ctx.restore();
+
+      const bLabel = language === 'pb' ? 'ਭਾਵਾਰਥ' : language === 'en' ? 'Essence' : 'भावार्थ';
+      ctx.fillStyle = currentAccentColor;
+      ctx.font = `bold ${useSplitSwaroop ? 18 : 20}px Georgia, "Noto Serif Devanagari", "Noto Serif Gurmukhi", serif`;
+      ctx.fillText(`।। ${bLabel} ।।`, contentCenterX, boxY + 26, bBoxW - 36);
+
+      ctx.fillStyle = currentMutedColor;
+      ctx.font = `italic ${bFontSize}px "Noto Sans Devanagari", "Noto Sans Gurmukhi", sans-serif`;
+      let bY = boxY + 52;
+      for (const bl of bLines) {
+        ctx.fillText(bl.trim(), contentCenterX, bY, bBoxW - 44);
+        bY += bLineH;
+      }
     }
 
-    // Attribution Line right below Doha: "— बंदीछोड़ सतगुरु कबीर साहेब"
-    const attributionText = SACRED_SHARE_TEMPLATE.attribution[language];
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = currentAccentColor;
-    ctx.font = 'bold 28px Georgia, "Noto Serif Devanagari", "Noto Serif Gurmukhi", serif';
-    ctx.fillText(attributionText, size / 2, startY + 20, maxVerseWidth);
-
     if (courtesyLine) {
-      // Divider above courtesy
       ctx.strokeStyle = currentInnerBorderColor;
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(250, size - 246);
-      ctx.lineTo(size - 250, size - 246);
+      ctx.moveTo(contentCenterX - Math.min(260, contentWidth * 0.28), footerDividerY);
+      ctx.lineTo(contentCenterX + Math.min(260, contentWidth * 0.28), footerDividerY);
       ctx.stroke();
 
-      // Courtesy / Name at bottom
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
       ctx.fillStyle = currentAccentColor;
-      ctx.font = 'bold 30px Georgia, "Noto Serif Devanagari", "Noto Serif Gurmukhi", serif';
-      ctx.fillText(courtesyLine, size / 2, size - 186, size - 180);
+      ctx.font = `bold ${useSplitSwaroop ? 22 : 26}px Georgia, "Noto Serif Devanagari", "Noto Serif Gurmukhi", serif`;
+      ctx.fillText(courtesyLine, contentCenterX, courtesyY, contentWidth - 110);
     }
 
-    // Clean Unified Closing Salutation with Royal Lotus Hands
-    drawSahebBandagiFooterOnCanvas(ctx, size / 2, size - 122, {
-      language,
-      color: currentMutedColor,
-      fontSize: 28,
-      showLotusHands: true,
-    });
+    // Single clean Saheb Bandagi Footer (NO duplicate salutation text line below it)
+    if (prefs.showBranding) {
+      drawSahebBandagiFooterOnCanvas(ctx, contentCenterX, footerBottomSafeY, {
+        language,
+        color: currentMutedColor,
+        fontSize: useSplitSwaroop ? 21 : 25,
+        showLotusHands: true,
+        maxWidth: contentWidth - 110,
+      });
+    }
 
     const dataUrl = canvas.toDataURL('image/png');
     const blob = await new Promise<Blob>((resolve, reject) => {
@@ -1011,12 +1025,29 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
           >
             {ui.title}
           </h1>
-          <span
-            style={{ color: theme.textSecondary }}
-            className="text-xs font-serif font-bold tabular-nums"
-          >
-            {ui.createdLabel} {prefs.cardsGeneratedCount}
-          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                sacredHaptics.lightTap();
+                onNavigateView('nature-wallpaper');
+              }}
+              style={{ borderColor: '#D97706', color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
+              className="px-3 py-1 rounded-xl border text-xs font-serif font-bold hover:bg-amber-500/10 transition cursor-pointer"
+            >
+              {language === 'pb'
+                ? 'HD ਵਾਲਪੇਪਰ ਸਟੂਡੀਓ →'
+                : language === 'en'
+                ? 'HD Wallpaper Studio →'
+                : 'HD वॉलपेपर स्टूडियो →'}
+            </button>
+            <span
+              style={{ color: theme.textSecondary }}
+              className="text-xs font-serif font-bold tabular-nums"
+            >
+              {ui.createdLabel} {prefs.cardsGeneratedCount}
+            </span>
+          </div>
         </div>
         <p style={{ color: theme.textSecondary }} className="text-xs sm:text-sm font-serif leading-relaxed max-w-3xl">
           {ui.subtitle}
@@ -1034,9 +1065,37 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
           className="lg:col-span-6 rounded-3xl border p-5 sm:p-6 shadow-sm space-y-5 flex flex-col justify-between"
         >
           <div className="space-y-5">
-            {/* 1. Quote Selection */}
+            {/* Studio Mode Tabs: Visual Card Designer vs Text Share/Copy */}
+            <div className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-black/5 dark:bg-black/30 border border-amber-500/20">
+              <button
+                type="button"
+                onClick={() => setStudioTab('card')}
+                className={`py-2 px-3 rounded-xl text-xs font-serif font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
+                  studioTab === 'card' ? 'bg-[#6B1D1D] text-white shadow-xs' : 'text-gray-700 dark:text-gray-300'
+                }`}
+              >
+                <ImageIcon className="w-3.5 h-3.5 shrink-0" />
+                <span>
+                  {language === 'pb' ? 'ਕਾਰਡ ਡਿਜ਼ਾਈਨ' : language === 'en' ? 'Card Designer' : 'कार्ड डिज़ाइन'}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setStudioTab('text')}
+                className={`py-2 px-3 rounded-xl text-xs font-serif font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
+                  studioTab === 'text' ? 'bg-[#6B1D1D] text-white shadow-xs' : 'text-gray-700 dark:text-gray-300'
+                }`}
+              >
+                <FileText className="w-3.5 h-3.5 shrink-0" />
+                <span>
+                  {language === 'pb' ? 'ਪਾਠ ਕਾਪੀ / ਸਾਂਝਾ' : language === 'en' ? 'Text Share / Copy' : 'टेक्स्ट शेयर / कॉपी'}
+                </span>
+              </button>
+            </div>
+
+            {/* 1. Quote / Sakhi Sangrah Selection */}
             <div className="space-y-2.5">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <label
                   style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
                   className="text-sm font-serif font-black flex items-center gap-2"
@@ -1044,59 +1103,144 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                   <Quote className="w-4 h-4 text-[#D97706]" />
                   <span>{ui.selectQuote}</span>
                 </label>
-                <button
-                  type="button"
-                  onClick={() => {
-                    sacredHaptics.lightTap();
-                    setIsCustomMode((prev) => !prev);
-                  }}
-                  style={
-                    isCustomMode
-                      ? { backgroundColor: '#6B1D1D', color: '#FFFFFF' }
-                      : { backgroundColor: theme.bgSecondary, color: theme.textPrimary, borderColor: theme.cardBorder }
-                  }
-                  className="px-3 py-1.5 rounded-lg border text-xs font-serif font-bold cursor-pointer transition whitespace-nowrap"
-                >
-                  {ui.writeOwn}
-                </button>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sacredHaptics.lightTap();
+                      setSourceMode('presets');
+                      setIsCustomMode(false);
+                    }}
+                    style={
+                      sourceMode === 'presets' && !isCustomMode
+                        ? { backgroundColor: '#6B1D1D', color: '#FFFFFF' }
+                        : { backgroundColor: theme.bgSecondary, color: theme.textPrimary, borderColor: theme.cardBorder }
+                    }
+                    className="px-2.5 py-1 rounded-lg border text-[11px] font-serif font-bold cursor-pointer transition whitespace-nowrap"
+                  >
+                    {language === 'pb' ? 'ਚੁਣੀਆਂ ਸਾਖੀਆਂ' : language === 'en' ? 'Curated' : 'चुनिंदा'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sacredHaptics.lightTap();
+                      setSourceMode('sakhi');
+                      setIsCustomMode(false);
+                    }}
+                    style={
+                      sourceMode === 'sakhi'
+                        ? { backgroundColor: '#6B1D1D', color: '#FFFFFF' }
+                        : { backgroundColor: theme.bgSecondary, color: theme.textPrimary, borderColor: theme.cardBorder }
+                    }
+                    className="px-2.5 py-1 rounded-lg border text-[11px] font-serif font-bold cursor-pointer transition whitespace-nowrap"
+                  >
+                    {language === 'pb' ? 'ਸਾਖੀ ਸੰਗ੍ਰਹਿ' : language === 'en' ? 'Sakhi Sangrah' : 'साखी संग्रह'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sacredHaptics.lightTap();
+                      setSourceMode('custom');
+                      setIsCustomMode(true);
+                    }}
+                    style={
+                      isCustomMode || sourceMode === 'custom'
+                        ? { backgroundColor: '#6B1D1D', color: '#FFFFFF' }
+                        : { backgroundColor: theme.bgSecondary, color: theme.textPrimary, borderColor: theme.cardBorder }
+                    }
+                    className="px-2.5 py-1 rounded-lg border text-[11px] font-serif font-bold cursor-pointer transition whitespace-nowrap"
+                  >
+                    {ui.writeOwn}
+                  </button>
+                </div>
               </div>
 
-              <div className="space-y-2">
-                {(PRELOADED_QUOTES[language] || PRELOADED_QUOTES.hi).map((q, idx) => {
-                  const selected = !isCustomMode && selectedPresetIdx === idx;
-                  return (
+              {sourceMode === 'sakhi' ? (
+                <div className="space-y-2">
+                  <select
+                    value={selectedSakhiId}
+                    onChange={(e) => setSelectedSakhiId(e.target.value)}
+                    style={{
+                      backgroundColor: theme.bgSecondary,
+                      borderColor: theme.cardBorder,
+                      color: theme.textPrimary,
+                    }}
+                    className="w-full p-2.5 rounded-xl border text-xs font-serif"
+                  >
+                    {resolvedSakhis.map((s) => (
+                      <option key={s.id} value={s.id}>
+                        {language === 'pb' ? 'ਸਾਖੀ' : language === 'en' ? 'Sakhi' : 'साखी'} #{s.number} —{' '}
+                        {getLocalizedGranthaName(s.grantha, language)} —{' '}
+                        {(s.text[language] || s.text.hi).split('\n')[0].slice(0, 42)}
+                      </option>
+                    ))}
+                  </select>
+                  <div
+                    className="flex items-center justify-between p-2.5 rounded-xl border"
+                    style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
+                  >
+                    <span style={{ color: theme.textPrimary }} className="text-xs font-serif font-bold">
+                      {language === 'pb'
+                        ? 'ਕਾਰਡ ਉੱਤੇ ਭਾਵਾਰਥ ਦਿਖਾਓ'
+                        : language === 'en'
+                        ? 'Show Bhavarth on Card'
+                        : 'कार्ड पर भावार्थ दिखाएं'}
+                    </span>
                     <button
-                      key={idx}
                       type="button"
-                      onClick={() => {
-                        sacredHaptics.lightTap();
-                        setIsCustomMode(false);
-                        setSelectedPresetIdx(idx);
-                        setQuoteText(q);
-                      }}
-                      style={{
-                        backgroundColor: selected
-                          ? isDarkMode
-                            ? 'rgba(217, 119, 6, 0.2)'
-                            : '#FDF8EE'
-                          : theme.bgSecondary,
-                        borderColor: selected ? '#D97706' : theme.cardBorder,
-                        color: theme.textPrimary,
-                      }}
-                      className="w-full text-left p-3 rounded-xl border text-xs sm:text-sm font-serif leading-relaxed transition cursor-pointer flex items-start justify-between gap-2"
+                      aria-pressed={prefs.showBhavarth}
+                      onClick={() => setPrefs((prev) => ({ ...prev, showBhavarth: !prev.showBhavarth }))}
+                      className={`w-11 h-5.5 rounded-full transition-colors relative p-0.5 cursor-pointer ${
+                        prefs.showBhavarth ? 'bg-[#6B1D1D]' : 'bg-gray-400 dark:bg-gray-600'
+                      }`}
                     >
-                      <span className="whitespace-pre-line">{q}</span>
-                      {selected && <Check className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />}
+                      <div
+                        className={`w-4 h-4 rounded-full bg-white transition-transform ${
+                          prefs.showBhavarth ? 'translate-x-5' : 'translate-x-0'
+                        }`}
+                      />
                     </button>
-                  );
-                })}
-              </div>
+                  </div>
+                </div>
+              ) : sourceMode === 'presets' ? (
+                <div className="space-y-2">
+                  {(PRELOADED_QUOTES[language] || PRELOADED_QUOTES.hi).map((q, idx) => {
+                    const selected = !isCustomMode && selectedPresetIdx === idx;
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => {
+                          sacredHaptics.lightTap();
+                          setIsCustomMode(false);
+                          setSelectedPresetIdx(idx);
+                          setQuoteText(q);
+                        }}
+                        style={{
+                          backgroundColor: selected
+                            ? isDarkMode
+                              ? 'rgba(217, 119, 6, 0.2)'
+                              : '#FDF8EE'
+                            : theme.bgSecondary,
+                          borderColor: selected ? '#D97706' : theme.cardBorder,
+                          color: theme.textPrimary,
+                        }}
+                        className="w-full text-left p-3 rounded-xl border text-xs sm:text-sm font-serif leading-relaxed transition cursor-pointer flex items-start justify-between gap-2"
+                      >
+                        <span className="whitespace-pre-line">{q}</span>
+                        {selected && <Check className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : null}
 
               <textarea
                 rows={3}
                 value={quoteText}
                 onChange={(e) => {
                   setIsCustomMode(true);
+                  setSourceMode('custom');
                   setQuoteText(e.target.value);
                 }}
                 placeholder={ui.customPlaceholder}
@@ -1107,6 +1251,50 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                 }}
                 className="w-full p-3 rounded-xl border text-sm font-serif focus:outline-none focus:ring-2 focus:ring-amber-500/50 resize-none"
               />
+
+              {/* Aspect Ratio Selector: 1:1 / 9:16 / 16:9 */}
+              <div className="grid grid-cols-3 gap-1.5 pt-1">
+                {(['1:1', '9:16', '16:9'] as const).map((ratioOpt) => {
+                  const selected = prefs.aspectRatio === ratioOpt;
+                  const subLabel =
+                    ratioOpt === '1:1'
+                      ? language === 'pb'
+                        ? 'ਪੋਸਟ / ਡੀਪੀ'
+                        : language === 'en'
+                        ? 'Post / DP'
+                        : 'पोस्ट / DP'
+                      : ratioOpt === '9:16'
+                      ? language === 'pb'
+                        ? 'ਸਟੇਟਸ / ਰੀਲ'
+                        : language === 'en'
+                        ? 'Story / Reel'
+                        : 'स्टेटस / रील'
+                      : language === 'pb'
+                      ? 'ਵਾਈਡ / ਬੈਨਰ'
+                      : language === 'en'
+                      ? 'Banner'
+                      : 'बैनर';
+                  return (
+                    <button
+                      key={ratioOpt}
+                      type="button"
+                      onClick={() => {
+                        sacredHaptics.lightTap();
+                        setPrefs((prev) => ({ ...prev, aspectRatio: ratioOpt }));
+                      }}
+                      style={{
+                        backgroundColor: selected ? '#6B1D1D' : theme.bgSecondary,
+                        borderColor: selected ? '#D97706' : theme.cardBorder,
+                        color: selected ? '#FFFFFF' : theme.textPrimary,
+                      }}
+                      className="py-1.5 px-2 rounded-xl border text-center transition cursor-pointer"
+                    >
+                      <span className="text-xs font-bold block">{ratioOpt}</span>
+                      <span className="text-[10px] opacity-85 block">{subLabel}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             {/* 2. Sender Name */}
@@ -1134,20 +1322,21 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
               />
             </div>
 
-            {/* Branding Toggle */}
+            {/* Watermark Toggle ("Show Saheb World Watermark" — ON by default) */}
             <div
               className="flex items-center justify-between p-3.5 rounded-2xl border"
               style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
             >
               <span style={{ color: theme.textPrimary }} className="text-xs sm:text-sm font-serif font-bold">
                 {language === 'pb'
-                  ? 'ਐਪ ਦਾ ਨਾਮ ਅਤੇ ਵਾਟਰਮਾਰਕ ਦਿਖਾਓ'
+                  ? 'ਸਾਹੇਬ ਵਰਲਡ ਵਾਟਰਮਾਰਕ ਦਿਖਾਓ'
                   : language === 'en'
-                  ? 'Show "Saheb World" Branding & Watermark'
-                  : 'ऐप का नाम एवं वाटरमार्क दिखाएं'}
+                  ? 'Show Saheb World Watermark'
+                  : 'साहेब वर्ल्ड वाटरमार्क दिखाएं'}
               </span>
               <button
                 type="button"
+                aria-pressed={prefs.showBranding}
                 onClick={() => {
                   sacredHaptics.lightTap();
                   setPrefs((prev) => ({ ...prev, showBranding: !prev.showBranding }));
@@ -1164,7 +1353,7 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
               </button>
             </div>
 
-            {/* 3. Background Themes & Sacred Photos */}
+            {/* 3. Background Art, Themes & Sacred Photos */}
             <div className="space-y-2.5">
               <div
                 style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
@@ -1178,23 +1367,19 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                 </div>
               </div>
 
-              {/* Sub-tabs: Photo Backgrounds vs Color Themes */}
-              <div className="flex gap-1.5 p-1 rounded-2xl bg-black/5 dark:bg-black/30 border border-amber-500/20">
+              {/* Sub-tabs: 100% Offline Contextual Art vs Color Themes vs Sacred Photos */}
+              <div className="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-black/5 dark:bg-black/30 border border-amber-500/20">
                 <button
                   type="button"
                   onClick={() => {
                     sacredHaptics.lightTap();
-                    setPrefs((prev) => ({ ...prev, bgMode: 'photo' }));
+                    setPrefs((prev) => ({ ...prev, bgMode: 'contextual' }));
                   }}
-                  className={`flex-1 py-2 px-2.5 rounded-xl font-bold text-xs transition cursor-pointer text-center ${
-                    prefs.bgMode === 'photo' ? 'bg-[#6B1D1D] text-white shadow-xs' : 'text-gray-700 dark:text-gray-300'
+                  className={`py-2 px-2 rounded-xl font-bold text-xs transition cursor-pointer text-center ${
+                    prefs.bgMode === 'contextual' ? 'bg-[#6B1D1D] text-white shadow-xs' : 'text-gray-700 dark:text-gray-300'
                   }`}
                 >
-                  {language === 'pb'
-                    ? `🏛️ ਪਾਵਨ ਤੀਰਥ ਤੇ ਕੁਦਰਤ (${SACRED_CARD_PHOTO_BACKGROUNDS.length})`
-                    : language === 'en'
-                    ? `🏛️ Sacred Photos (${SACRED_CARD_PHOTO_BACKGROUNDS.length})`
-                    : `🏛️ पावन तीर्थ एवं धाम (${SACRED_CARD_PHOTO_BACKGROUNDS.length})`}
+                  {language === 'pb' ? '✨ ਪ੍ਰਸੰਗਕ ਕਲਾ' : language === 'en' ? '✨ Contextual Art' : '✨ भावानुरूप कला'}
                 </button>
                 <button
                   type="button"
@@ -1202,16 +1387,86 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                     sacredHaptics.lightTap();
                     setPrefs((prev) => ({ ...prev, bgMode: 'gradient' }));
                   }}
-                  className={`flex-1 py-2 px-2.5 rounded-xl font-bold text-xs transition cursor-pointer text-center ${
+                  className={`py-2 px-2 rounded-xl font-bold text-xs transition cursor-pointer text-center ${
                     prefs.bgMode === 'gradient' ? 'bg-[#6B1D1D] text-white shadow-xs' : 'text-gray-700 dark:text-gray-300'
                   }`}
                 >
-                  {language === 'pb' ? '🎨 ਰੰਗ ਤੇ ਗ੍ਰੇਡੀਐਂਟ' : language === 'en' ? '🎨 Color Themes' : '🎨 रंग व ग्रेडिएंट'}
+                  {language === 'pb' ? '🎨 ਰੰਗ ਥੀਮ' : language === 'en' ? '🎨 Color Themes' : '🎨 रंग थीम'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    sacredHaptics.lightTap();
+                    setPrefs((prev) => ({ ...prev, bgMode: 'photo' }));
+                  }}
+                  className={`py-2 px-2 rounded-xl font-bold text-xs transition cursor-pointer text-center ${
+                    prefs.bgMode === 'photo' ? 'bg-[#6B1D1D] text-white shadow-xs' : 'text-gray-700 dark:text-gray-300'
+                  }`}
+                >
+                  {language === 'pb'
+                    ? `🏛️ ਤੀਰਥ (${SACRED_CARD_PHOTO_BACKGROUNDS.length})`
+                    : language === 'en'
+                    ? `🏛️ Photos (${SACRED_CARD_PHOTO_BACKGROUNDS.length})`
+                    : `🏛️ तीर्थ (${SACRED_CARD_PHOTO_BACKGROUNDS.length})`}
                 </button>
               </div>
 
-              {prefs.bgMode === 'photo' ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[300px] overflow-y-auto pr-1 custom-scrollbar">
+              {prefs.bgMode === 'contextual' ? (
+                <div className="space-y-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sacredHaptics.lightTap();
+                        setPrefs((prev) => ({ ...prev, contextualScene: 'auto' }));
+                      }}
+                      style={{
+                        borderColor: prefs.contextualScene === 'auto' ? '#D97706' : theme.cardBorder,
+                        backgroundColor: theme.bgSecondary,
+                        color: theme.textPrimary,
+                      }}
+                      className={`min-h-[44px] px-3 py-2 rounded-xl border-2 text-xs font-serif font-bold text-left flex items-center justify-between cursor-pointer ${
+                        prefs.contextualScene === 'auto' ? 'ring-2 ring-amber-500/30' : ''
+                      }`}
+                    >
+                      <span>
+                        {language === 'pb'
+                          ? 'ਆਟੋ (ਬਾਣੀ ਅਨੁਸਾਰ ਦ੍ਰਿਸ਼)'
+                          : language === 'en'
+                          ? 'Auto (Match Vani Keywords)'
+                          : 'ऑटो (वाणी के भाव अनुसार दृश्य)'}
+                      </span>
+                      {prefs.contextualScene === 'auto' && <Check className="w-3.5 h-3.5 text-[#D97706]" />}
+                    </button>
+
+                    {Object.values(CONTEXTUAL_SCENES).map((scene) => {
+                      const selected = prefs.contextualScene === scene.id;
+                      return (
+                        <button
+                          key={scene.id}
+                          type="button"
+                          onClick={() => {
+                            sacredHaptics.lightTap();
+                            setPrefs((prev) => ({ ...prev, contextualScene: scene.id }));
+                          }}
+                          style={{
+                            borderColor: selected ? '#D97706' : theme.cardBorder,
+                            backgroundColor: theme.bgSecondary,
+                            color: theme.textPrimary,
+                          }}
+                          className={`min-h-[44px] px-3 py-2 rounded-xl border-2 text-xs font-serif font-bold text-left flex items-center justify-between cursor-pointer ${
+                            selected ? 'ring-2 ring-amber-500/30' : ''
+                          }`}
+                        >
+                          <span className="truncate">{scene.name[language] || scene.name.hi}</span>
+                          {selected && <Check className="w-3.5 h-3.5 text-[#D97706] shrink-0" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : prefs.bgMode === 'photo' ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[260px] overflow-y-auto pr-1 custom-scrollbar">
                   {SACRED_CARD_PHOTO_BACKGROUNDS.map((photo) => {
                     const isSelected = prefs.selectedPhotoId === photo.id;
                     return (
@@ -1230,21 +1485,18 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                           isSelected ? 'ring-2 ring-amber-500/40 shadow-xs' : 'hover:border-amber-500/50'
                         }`}
                       >
-                        {photo.imgSrc ? (
-                          <img
-                            src={photo.imgSrc}
-                            alt={photo.name[language] || photo.name.hi}
-                            className="w-10 h-10 rounded-lg object-cover border border-amber-500/30 shrink-0"
-                            onError={(e) => {
-                              (e.target as HTMLElement).style.display = 'none';
-                            }}
-                          />
-                        ) : (
-                          <span
-                            className="w-10 h-10 rounded-lg border border-amber-500/30 shrink-0"
-                            style={{ background: photo.previewBg }}
-                          />
-                        )}
+                        <div className="w-10 h-10 rounded-lg border border-amber-500/30 shrink-0 overflow-hidden" style={{ background: photo.previewBg }}>
+                          {photo.imgSrc && (
+                            <img
+                              src={photo.imgSrc}
+                              alt={photo.name[language] || photo.name.hi}
+                              className="w-full h-full object-cover"
+                              onError={(e) => {
+                                (e.target as HTMLElement).style.display = 'none';
+                              }}
+                            />
+                          )}
+                        </div>
                         <div className="min-w-0 flex-1">
                           <p style={{ color: theme.textPrimary }} className="text-xs font-serif font-bold truncate">
                             {photo.name[language] || photo.name.hi}
@@ -1291,6 +1543,104 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                   })}
                 </div>
               )}
+            </div>
+
+            {/* 4. One-Tap Border On / Off Toggle & Frame Style Selector */}
+            <div className="space-y-2.5">
+              <div
+                className="flex items-center justify-between p-3 rounded-2xl border"
+                style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
+              >
+                <span style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }} className="text-xs sm:text-sm font-serif font-black">
+                  {language === 'pb'
+                    ? `ਬਾਰਡਰ: ${prefs.borderStyle !== 'no-border' ? 'ਚਾਲੂ' : 'ਬੰਦ'}`
+                    : language === 'en'
+                    ? `Border: ${prefs.borderStyle !== 'no-border' ? 'On' : 'Off'}`
+                    : `बॉर्डर: ${prefs.borderStyle !== 'no-border' ? 'चालू' : 'बंद'}`}
+                </span>
+                <button
+                  type="button"
+                  aria-pressed={prefs.borderStyle !== 'no-border'}
+                  onClick={() => {
+                    sacredHaptics.lightTap();
+                    setPrefs((prev) => ({
+                      ...prev,
+                      borderStyle:
+                        prev.borderStyle === 'no-border'
+                          ? prev.lastActiveBorderStyle || 'royal-double-gold'
+                          : 'no-border',
+                    }));
+                  }}
+                  className={`w-12 h-6 rounded-full transition-colors relative p-1 cursor-pointer ${
+                    prefs.borderStyle !== 'no-border' ? 'bg-[#6B1D1D]' : 'bg-gray-400 dark:bg-gray-600'
+                  }`}
+                >
+                  <div
+                    className={`w-4 h-4 rounded-full bg-white transition-transform ${
+                      prefs.borderStyle !== 'no-border' ? 'translate-x-6' : 'translate-x-0'
+                    }`}
+                  />
+                </button>
+              </div>
+              {prefs.borderStyle !== 'no-border' && (
+                <div className="flex flex-wrap gap-1.5">
+                  {BORDER_STYLES.filter((b) => b.id !== 'no-border').map((b) => {
+                    const selected = prefs.borderStyle === b.id;
+                    return (
+                      <button
+                        key={b.id}
+                        type="button"
+                        onClick={() => {
+                          sacredHaptics.lightTap();
+                          setPrefs((prev) => ({ ...prev, borderStyle: b.id, lastActiveBorderStyle: b.id }));
+                        }}
+                        style={{
+                          backgroundColor: selected ? '#6B1D1D' : theme.bgSecondary,
+                          borderColor: selected ? '#D97706' : theme.cardBorder,
+                          color: selected ? '#FFFFFF' : theme.textPrimary,
+                        }}
+                        className="px-3 py-1.5 rounded-xl border text-xs font-serif font-bold transition cursor-pointer"
+                      >
+                        {b.name[language] || b.name.hi}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* 5. Spiritual Sticker Icon Selector (Defaults to None so no stray rose overlaps couplets) */}
+            <div className="space-y-2">
+              <div style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }} className="text-sm font-serif font-black">
+                {language === 'pb'
+                  ? '੫. ਆਧਿਆਤਮਿਕ ਪ੍ਰਤੀਕ (ਵਿਕਲਪਿਕ)'
+                  : language === 'en'
+                  ? '5. Optional Sacred Symbol'
+                  : '५. आध्यात्मिक प्रतीक चिन्ह (ऐच्छिक)'}
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {STICKER_ICONS.map((st) => {
+                  const selected = prefs.stickerIcon === st.id;
+                  return (
+                    <button
+                      key={st.id}
+                      type="button"
+                      onClick={() => {
+                        sacredHaptics.lightTap();
+                        setPrefs((prev) => ({ ...prev, stickerIcon: st.id }));
+                      }}
+                      style={{
+                        backgroundColor: selected ? '#6B1D1D' : theme.bgSecondary,
+                        borderColor: selected ? '#D97706' : theme.cardBorder,
+                        color: selected ? '#FFFFFF' : theme.textPrimary,
+                      }}
+                      className="px-3 py-1.5 rounded-xl border text-xs font-serif font-bold transition cursor-pointer"
+                    >
+                      {st.name[language] || st.name.hi}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
@@ -1371,105 +1721,356 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
               <Sparkles className="w-4 h-4 text-[#D97706]" />
               <span>{ui.livePreview}</span>
             </span>
-            <span style={{ color: theme.textSecondary }} className="text-xs font-serif truncate max-w-[200px]">
-              {prefs.bgMode === 'photo' ? (activePhoto.name[language] || activePhoto.name.hi) : (activeTheme.name[language] || activeTheme.name.hi)}
+            <span style={{ color: theme.textSecondary }} className="text-xs font-serif truncate max-w-[220px]">
+              {prefs.bgMode === 'contextual'
+                ? activeContextualMeta.name[language] || activeContextualMeta.name.hi
+                : prefs.bgMode === 'photo'
+                ? activePhoto.name[language] || activePhoto.name.hi
+                : activeTheme.name[language] || activeTheme.name.hi}
             </span>
           </div>
 
-          {/* Card Visual Frame */}
-          <div className="flex-1 flex items-center justify-center">
-            <div
-              className={`w-full max-w-[460px] aspect-square rounded-2xl p-5 sm:p-8 shadow-xl relative flex flex-col justify-between text-center transition-all overflow-hidden ${
-                prefs.bgMode === 'photo' ? '' : activeTheme.previewBgClass
-              }`}
-              style={{
-                border: `4px solid ${prefs.bgMode === 'photo' ? activePhoto.borderColor : activeTheme.borderColor}`,
-                backgroundImage:
-                  prefs.bgMode === 'photo'
-                    ? activePhoto.imgSrc
-                      ? `url(${activePhoto.imgSrc})`
-                      : activePhoto.previewBg
-                    : undefined,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-              }}
-            >
-              {prefs.bgMode === 'photo' && (
-                <div className="absolute inset-0 bg-gradient-to-b from-black/72 via-black/48 to-black/78 pointer-events-none" />
-              )}
-
+          {/* Card Visual Frame OR Text Share/Copy Panel */}
+          {studioTab === 'text' ? (
+            <div className="flex-1 flex flex-col justify-between space-y-4">
               <div
-                className="absolute inset-3 rounded-xl pointer-events-none"
-                style={{
-                  border: `1.5px solid ${prefs.bgMode === 'photo' ? activePhoto.innerBorderColor : activeTheme.innerBorderColor}`,
-                }}
-              />
-
-              <div className="relative z-10 space-y-1.5 pt-2 flex flex-col items-center">
-                <SatyanaamBanner
-                  language={language}
-                  size="sm"
-                  color={prefs.bgMode === 'photo' ? activePhoto.accentColor : activeTheme.accentColor}
-                />
-                <div className="flex items-center justify-center py-0.5 select-none" aria-hidden="true">
-                  <GoldenRoseFiligreeIcon size={26} />
-                </div>
-              </div>
-
-              <div className="relative z-10 px-2 my-auto space-y-2">
-                {(() => {
-                  const [l1, l2] = formatCoupletIntoTwoLines(quoteText.trim() || PRELOADED_QUOTES[language][0], language);
-                  return (
-                    <>
-                      <div className="space-y-1">
-                        <p
-                          style={{ color: prefs.bgMode === 'photo' ? activePhoto.textColor : activeTheme.textColor }}
-                          className="text-sm sm:text-base md:text-lg font-serif font-bold leading-relaxed whitespace-pre-line break-words drop-shadow-md"
-                        >
-                          {l1}
-                        </p>
-                        {l2 && (
-                          <p
-                            style={{ color: prefs.bgMode === 'photo' ? activePhoto.textColor : activeTheme.textColor }}
-                            className="text-sm sm:text-base md:text-lg font-serif font-bold leading-relaxed whitespace-pre-line break-words drop-shadow-md"
-                          >
-                            {l2}
-                          </p>
-                        )}
-                      </div>
-                      <p
-                        style={{ color: prefs.bgMode === 'photo' ? activePhoto.accentColor : activeTheme.accentColor }}
-                        className="text-xs sm:text-sm font-serif font-bold"
-                      >
-                        {SACRED_SHARE_TEMPLATE.attribution[language]}
-                      </p>
-                    </>
-                  );
-                })()}
-              </div>
-
-              <div
-                className="relative z-10 pt-3 border-t space-y-1 pb-1"
-                style={{
-                  borderColor: prefs.bgMode === 'photo' ? activePhoto.innerBorderColor : activeTheme.innerBorderColor,
-                }}
+                style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
+                className="p-4 sm:p-5 rounded-2xl border space-y-3 font-serif text-left"
               >
-                <p
-                  style={{ color: prefs.bgMode === 'photo' ? activePhoto.accentColor : activeTheme.accentColor }}
-                  className="text-xs sm:text-sm font-serif font-black"
-                >
-                  {courtesyLine}
-                </p>
-                <div className="flex justify-center pt-0.5">
-                  <SahebBandagiFooter
-                    language={language}
-                    size="sm"
-                    color={prefs.bgMode === 'photo' ? '#FDE68A' : activeTheme.mutedColor}
-                  />
+                <div className="flex items-center justify-between border-b border-amber-500/20 pb-2 text-xs font-bold text-amber-800 dark:text-amber-300">
+                  <span>{SACRED_SHARE_TEMPLATE.header[language]}</span>
+                  {sourceMode === 'sakhi' && selectedSakhi && (
+                    <span>
+                      {language === 'pb'
+                        ? `ਸਾਖੀ #${selectedSakhi.number}`
+                        : language === 'en'
+                        ? `Sakhi #${selectedSakhi.number}`
+                        : `साखी #${selectedSakhi.number}`}
+                    </span>
+                  )}
                 </div>
+                <p style={{ color: theme.textPrimary }} className="text-sm sm:text-base font-bold whitespace-pre-line leading-relaxed">
+                  {quoteText.trim() || PRELOADED_QUOTES[language][0]}
+                </p>
+                <p style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }} className="text-xs font-bold">
+                  {SACRED_SHARE_TEMPLATE.attribution[language]}
+                </p>
+                {prefs.showBhavarth && bhavarthText.trim() && (
+                  <div className="pt-2 border-t border-amber-500/15 space-y-1">
+                    <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400">
+                      {language === 'pb' ? 'ਭਾਵਾਰਥ:' : language === 'en' ? 'Essence:' : 'भावार्थ:'}
+                    </span>
+                    <p style={{ color: theme.textSecondary }} className="text-xs leading-relaxed">
+                      {bhavarthText}
+                    </p>
+                  </div>
+                )}
+                {courtesyLine && (
+                  <p style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }} className="text-xs font-bold pt-2 border-t border-dashed border-amber-500/20">
+                    {courtesyLine}
+                  </p>
+                )}
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const txt = formatSakhiShareText(
+                      quoteText.trim() || PRELOADED_QUOTES[language][0],
+                      bhavarthText,
+                      '',
+                      language,
+                      sourceMode === 'sakhi' ? selectedSakhi?.number : undefined
+                    );
+                    try {
+                      await navigator.clipboard.writeText(txt);
+                      setCopiedFull(true);
+                      showToast(language === 'pb' ? 'ਪੂਰਾ ਪਾਠ ਕਾਪੀ ਹੋ ਗਿਆ!' : language === 'en' ? 'Full text copied!' : 'संपूर्ण पाठ कॉपी हो गया!');
+                      setTimeout(() => setCopiedFull(false), 2500);
+                    } catch {}
+                  }}
+                  className="min-h-[44px] px-3 py-2 rounded-xl bg-[#6B1D1D] hover:bg-[#541515] text-white text-xs font-serif font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <Copy className="w-3.5 h-3.5 shrink-0" />
+                  <span>
+                    {copiedFull
+                      ? language === 'pb' ? 'ਕਾਪੀ ਹੋਇਆ!' : language === 'en' ? 'Copied!' : 'कॉपी हुआ!'
+                      : language === 'pb' ? 'ਪੂਰਾ ਪਾਠ ਕਾਪੀ' : language === 'en' ? 'Copy Full Text' : 'संपूर्ण कॉपी'}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(quoteText.trim() || PRELOADED_QUOTES[language][0]);
+                      setCopiedVerse(true);
+                      showToast(language === 'pb' ? 'ਸਾਖੀ ਕਾਪੀ ਹੋ ਗਈ!' : language === 'en' ? 'Verse copied!' : 'साखी कॉपी हो गई!');
+                      setTimeout(() => setCopiedVerse(false), 2500);
+                    } catch {}
+                  }}
+                  className="min-h-[44px] px-3 py-2 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-xs font-serif font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <Copy className="w-3.5 h-3.5 shrink-0" />
+                  <span>
+                    {copiedVerse
+                      ? language === 'pb' ? 'ਕਾਪੀ ਹੋਇਆ!' : language === 'en' ? 'Copied!' : 'कॉपी हुआ!'
+                      : language === 'pb' ? 'ਕੇਵਲ ਸਾਖੀ ਕਾਪੀ' : language === 'en' ? 'Copy Verse' : 'केवल साखी कॉपी'}
+                  </span>
+                </button>
               </div>
             </div>
-          </div>
+          ) : (
+            <div className="flex-1 flex items-center justify-center">
+              {(() => {
+                const pBorderColor =
+                  prefs.bgMode === 'contextual'
+                    ? activeContextualMeta.borderColor
+                    : prefs.bgMode === 'photo'
+                    ? activePhoto.borderColor
+                    : activeTheme.borderColor;
+                const pInnerBorderColor =
+                  prefs.bgMode === 'contextual'
+                    ? activeContextualMeta.innerBorderColor
+                    : prefs.bgMode === 'photo'
+                    ? activePhoto.innerBorderColor
+                    : activeTheme.innerBorderColor;
+                const pAccentColor =
+                  prefs.bgMode === 'contextual'
+                    ? activeContextualMeta.accentColor
+                    : prefs.bgMode === 'photo'
+                    ? activePhoto.accentColor
+                    : activeTheme.accentColor;
+                const pTextColor =
+                  prefs.bgMode === 'contextual'
+                    ? activeContextualMeta.textColor
+                    : prefs.bgMode === 'photo'
+                    ? activePhoto.textColor
+                    : activeTheme.textColor;
+                const pMutedColor =
+                  prefs.bgMode === 'contextual'
+                    ? activeContextualMeta.mutedColor
+                    : prefs.bgMode === 'photo'
+                    ? '#FDE68A'
+                    : activeTheme.mutedColor;
+                const isSplitPreview = prefs.bgMode === 'photo' && Boolean(activePhoto.hasSacredSwaroop);
+                const ratioClass =
+                  prefs.aspectRatio === '9:16'
+                    ? 'max-w-[320px] aspect-[9/16]'
+                    : prefs.aspectRatio === '16:9'
+                    ? 'max-w-[560px] aspect-video'
+                    : 'max-w-[460px] aspect-square';
+                const [l1, l2] = formatCoupletIntoTwoLines(
+                  quoteText.trim() || PRELOADED_QUOTES[language][0],
+                  language
+                );
+
+                return (
+                  <div
+                    className={`w-full ${ratioClass} rounded-2xl shadow-xl relative overflow-hidden transition-all ${
+                      prefs.bgMode === 'gradient' ? activeTheme.previewBgClass : ''
+                    } ${isSplitPreview ? 'bg-[#150A06]' : ''}`}
+                    style={{
+                      backgroundImage:
+                        prefs.bgMode === 'photo' && !isSplitPreview
+                          ? activePhoto.imgSrc
+                            ? `url(${activePhoto.imgSrc}), ${activePhoto.previewBg}`
+                            : activePhoto.previewBg
+                          : undefined,
+                      backgroundSize: 'cover',
+                      backgroundPosition: 'center',
+                    }}
+                  >
+                    {prefs.bgMode === 'contextual' && (
+                      <canvas
+                        ref={previewBgCanvasRef}
+                        width={540}
+                        height={540}
+                        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                        aria-hidden="true"
+                      />
+                    )}
+
+                    {prefs.bgMode === 'photo' && !isSplitPreview && (
+                      <div className="absolute inset-0 bg-gradient-to-b from-black/72 via-black/48 to-black/78 pointer-events-none" />
+                    )}
+
+                    {/* Border Style Overlay (Completely hidden when borderStyle === 'no-border') */}
+                    {prefs.borderStyle !== 'no-border' && (
+                      <svg
+                        viewBox="0 0 100 100"
+                        className="absolute inset-0 w-full h-full pointer-events-none z-[5]"
+                        preserveAspectRatio="none"
+                        aria-hidden="true"
+                      >
+                        {prefs.borderStyle === 'minimal-classic' && (
+                          <rect x="4.2" y="4.2" width="91.6" height="91.6" fill="none" stroke={pBorderColor} strokeWidth="0.55" />
+                        )}
+                        {prefs.borderStyle === 'sacred-arch' && (
+                          <>
+                            <rect x="3.4" y="3.4" width="93.2" height="93.2" fill="none" stroke={pBorderColor} strokeWidth="0.85" />
+                            <path d="M 6.8 93.2 L 6.8 20 Q 6.8 8.5 50 5.8 Q 93.2 8.5 93.2 20 L 93.2 93.2 Z" fill="none" stroke={pBorderColor} strokeWidth="0.55" />
+                            <rect x="5.3" y="5.3" width="89.4" height="89.4" fill="none" stroke={pInnerBorderColor} strokeWidth="0.3" />
+                          </>
+                        )}
+                        {(prefs.borderStyle === 'royal-double-gold' || prefs.borderStyle === 'ornate-lotus-corner') && (
+                          <>
+                            <rect x="3.8" y="3.8" width="92.4" height="92.4" fill="none" stroke={pBorderColor} strokeWidth="1" />
+                            <rect x="6" y="6" width="88" height="88" fill="none" stroke={pInnerBorderColor} strokeWidth="0.35" />
+                            {prefs.borderStyle === 'royal-double-gold' ? (
+                              <>
+                                <circle cx="6" cy="6" r="1.1" fill={pBorderColor} />
+                                <circle cx="94" cy="6" r="1.1" fill={pBorderColor} />
+                                <circle cx="6" cy="94" r="1.1" fill={pBorderColor} />
+                                <circle cx="94" cy="94" r="1.1" fill={pBorderColor} />
+                              </>
+                            ) : (
+                              <>
+                                {[
+                                  [6, 6, 45],
+                                  [94, 6, 135],
+                                  [94, 94, -135],
+                                  [6, 94, -45],
+                                ].map(([cx, cy, deg], idx) => (
+                                  <g key={idx} transform={`translate(${cx} ${cy}) rotate(${deg})`}>
+                                    <path d="M0,0 Q-1.1,2.2 0,4.1 Q1.1,2.2 0,0" fill={pBorderColor} />
+                                    <path d="M0,0 Q-1.1,2.2 0,4.1 Q1.1,2.2 0,0" fill={pBorderColor} transform="rotate(-28)" />
+                                    <path d="M0,0 Q-1.1,2.2 0,4.1 Q1.1,2.2 0,0" fill={pBorderColor} transform="rotate(28)" />
+                                  </g>
+                                ))}
+                              </>
+                            )}
+                          </>
+                        )}
+                      </svg>
+                    )}
+
+                    {/* Inner Layout: Safe-Zone Split when Swaroop is active, full-card centered otherwise */}
+                    <div
+                      className={`relative z-10 w-full h-full flex ${
+                        isSplitPreview
+                          ? prefs.aspectRatio === '9:16'
+                            ? 'flex-col p-5 pb-7 gap-3'
+                            : 'flex-row p-5 pb-7 gap-3 items-stretch'
+                          : 'flex-col justify-between p-6 sm:p-8 pb-8 sm:pb-10 text-center'
+                      }`}
+                    >
+                      {isSplitPreview && (
+                        <div
+                          className={`rounded-xl overflow-hidden border border-amber-400/45 shrink-0 flex items-center justify-center bg-black/40 ${
+                            prefs.aspectRatio === '9:16' ? 'w-full h-[36%]' : 'w-[40%] h-full'
+                          }`}
+                          style={{ background: activePhoto.previewBg }}
+                        >
+                          <img
+                            src={activePhoto.imgSrc}
+                            alt={activePhoto.name[language] || activePhoto.name.hi}
+                            className="w-full h-full object-contain"
+                            onError={(e) => {
+                              (e.currentTarget as HTMLElement).style.display = 'none';
+                            }}
+                          />
+                        </div>
+                      )}
+
+                      <div className={`flex-1 flex flex-col justify-between text-center min-w-0 ${isSplitPreview ? 'py-1 px-1' : ''}`}>
+                        <div className="space-y-1.5 pt-1 flex flex-col items-center">
+                          <SatyanaamBanner language={language} size="sm" color={pAccentColor} />
+                          {prefs.stickerIcon !== 'none' && (
+                            <div className="flex items-center justify-center py-0.5 select-none" aria-hidden="true">
+                              {prefs.stickerIcon === 'golden-rose' && <GoldenRoseFiligreeIcon size={24} />}
+                              {prefs.stickerIcon === 'sacred-lotus' && (
+                                <svg width="26" height="24" viewBox="0 0 32 30">
+                                  <path d="M16 4 C13 12 13 18 16 22 C19 18 19 12 16 4 Z" fill={pAccentColor} />
+                                  <path d="M16 22 C10 17 8 10 10 7 C13 10 15 16 16 22 Z" fill={pAccentColor} opacity="0.82" />
+                                  <path d="M16 22 C22 17 24 10 22 7 C19 10 17 16 16 22 Z" fill={pAccentColor} opacity="0.82" />
+                                  <rect x="7" y="24" width="18" height="2" rx="1" fill={pAccentColor} />
+                                </svg>
+                              )}
+                              {prefs.stickerIcon === 'eternal-diya' && (
+                                <svg width="24" height="24" viewBox="0 0 32 32">
+                                  <path d="M16 3 C20 10 19 16 16 17 C13 16 12 10 16 3 Z" fill="#FDE047" />
+                                  <path d="M8 20 A8 5 0 0 0 24 20 Z" fill={pAccentColor} />
+                                </svg>
+                              )}
+                              {prefs.stickerIcon === 'celestial-chakra' && (
+                                <svg width="24" height="24" viewBox="0 0 32 32">
+                                  <circle cx="16" cy="16" r="8" fill="none" stroke={pAccentColor} strokeWidth="2" />
+                                  <circle cx="16" cy="16" r="3" fill={pAccentColor} />
+                                  {[0, 30, 60, 90, 120, 150].map((deg) => (
+                                    <line
+                                      key={deg}
+                                      x1="16"
+                                      y1="4"
+                                      x2="16"
+                                      y2="28"
+                                      stroke={pAccentColor}
+                                      strokeWidth="1.4"
+                                      transform={`rotate(${deg} 16 16)`}
+                                    />
+                                  ))}
+                                </svg>
+                              )}
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="px-1.5 my-auto space-y-2">
+                          <div className="space-y-1">
+                            <p
+                              style={{ color: pTextColor }}
+                              className={`${
+                                isSplitPreview ? 'text-xs sm:text-sm' : 'text-sm sm:text-base md:text-lg'
+                              } font-serif font-bold leading-relaxed whitespace-pre-line break-words drop-shadow-md`}
+                            >
+                              {l1}
+                            </p>
+                            {l2 && (
+                              <p
+                                style={{ color: pTextColor }}
+                                className={`${
+                                  isSplitPreview ? 'text-xs sm:text-sm' : 'text-sm sm:text-base md:text-lg'
+                                } font-serif font-bold leading-relaxed whitespace-pre-line break-words drop-shadow-md`}
+                              >
+                                {l2}
+                              </p>
+                            )}
+                          </div>
+                          <p style={{ color: pAccentColor }} className="text-[11px] sm:text-xs font-serif font-bold">
+                            {SACRED_SHARE_TEMPLATE.attribution[language]}
+                          </p>
+                          {prefs.showBhavarth && bhavarthText.trim() && (
+                            <p
+                              style={{ color: pMutedColor, borderColor: pInnerBorderColor }}
+                              className="text-[10px] sm:text-[11px] font-serif italic line-clamp-3 px-2 py-1.5 rounded-lg bg-black/35 border leading-snug"
+                            >
+                              {bhavarthText}
+                            </p>
+                          )}
+                        </div>
+
+                        <div
+                          className="pt-2 border-t space-y-1.5 pb-1"
+                          style={{ borderColor: pInnerBorderColor }}
+                        >
+                          {courtesyLine && (
+                            <p style={{ color: pAccentColor }} className="text-[11px] sm:text-xs font-serif font-black">
+                              {courtesyLine}
+                            </p>
+                          )}
+                          {prefs.showBranding && (
+                            <div className="flex justify-center pt-0.5">
+                              <SahebBandagiFooter language={language} size="sm" color={pMutedColor} />
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
+            </div>
+          )}
 
           <canvas ref={canvasRef} className="hidden" aria-hidden="true" />
         </div>

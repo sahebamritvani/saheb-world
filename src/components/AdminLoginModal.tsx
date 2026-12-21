@@ -120,7 +120,9 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
       );
       setTimeout(() => {
         setStatusNotice(null);
-      }, 2500);
+        onClose();
+        window.dispatchEvent(new CustomEvent(OPEN_ADMIN_INJECTOR_EVENT));
+      }, 350);
     } else {
       setStatusNotice(
         language === 'pb'

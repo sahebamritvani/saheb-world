@@ -63,7 +63,8 @@ export type DashboardCardIconKey =
   | 'info'
   | 'lock'
   | 'helpCircle'
-  | 'trophy';
+  | 'trophy'
+  | 'quote';
 
 export interface DashboardCategoryMeta {
   id: DashboardCategoryNumber;

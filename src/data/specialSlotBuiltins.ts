@@ -306,7 +306,7 @@ export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
     id: '21_media_0_1',
     order: 1,
     mediaType: 'image',
-    imageUrl: '/images/Charoyug_01.jpg',
+    imageUrl: '/images/Charoyug_01.webp',
     tags: ['charo-yug', 'darshan', 'teerth', 'wallpaper', 'acharya-parampara'],
     title: {
       hi: 'चारों युगों में सतगुरु कबीर साहेब दिव्य प्रकटन',
@@ -323,7 +323,7 @@ export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
     id: 'charo_yug_sahebji_01',
     order: 2,
     mediaType: 'image',
-    imageUrl: '/images/charo_yug_sahebji_01.jpg',
+    imageUrl: '/images/charo_yug_sahebji_01.webp',
     tags: ['charo-yug', 'darshan', 'teerth', 'wallpaper'],
     title: {
       hi: 'चारों युगों में साहेब जी के पावन दर्शन',
@@ -340,7 +340,7 @@ export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
     id: 'satguru-ji-02',
     order: 3,
     mediaType: 'image',
-    imageUrl: '/images/Satguru_ji_02.jpg',
+    imageUrl: '/images/Satguru_ji_02.webp',
     tags: ['darshan', 'wallpaper', 'teerth'],
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन २ — करुणा एवं भक्ति स्वरूप',
@@ -357,7 +357,7 @@ export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
     id: 'satguru-ji-03',
     order: 4,
     mediaType: 'image',
-    imageUrl: '/images/Satguru_ji_03.jpg',
+    imageUrl: '/images/Satguru_ji_03.webp',
     tags: ['darshan', 'wallpaper', 'teerth'],
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन ३ — परम पावन स्वरूप झांकी',
@@ -374,7 +374,7 @@ export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
     id: 'satguru-ji-04',
     order: 5,
     mediaType: 'image',
-    imageUrl: '/images/Satguruji_04.jpg',
+    imageUrl: '/images/Satguruji_04.webp',
     tags: ['darshan', 'wallpaper', 'teerth'],
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन ४ — अनंत ज्ञान एवं ध्यान स्वरूप',
@@ -391,7 +391,7 @@ export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
     id: 'satguru-ji-05',
     order: 6,
     mediaType: 'image',
-    imageUrl: '/images/Satguru_ji_05.jpg',
+    imageUrl: '/images/Satguru_ji_05.webp',
     tags: ['darshan', 'wallpaper', 'teerth'],
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन ५ — पावन साधना कक्ष झांकी',
@@ -408,7 +408,7 @@ export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
     id: 'sahebji-20',
     order: 7,
     mediaType: 'image',
-    imageUrl: '/images/Sahebji_20.jpg',
+    imageUrl: '/images/Sahebji_20.webp',
     tags: ['darshan', 'acharya-parampara', 'teerth', 'wallpaper'],
     title: {
       hi: 'सतगुरु कबीर साहेब एवं पावन आचार्य परंपरा दर्शन',
@@ -425,7 +425,7 @@ export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
     id: 'ulta-variksh',
     order: 8,
     mediaType: 'image',
-    imageUrl: '/images/Ulta_variksh.jpg',
+    imageUrl: '/images/Ulta_variksh.webp',
     tags: ['darshan', 'teerth', 'wallpaper', 'siddhant'],
     title: {
       hi: 'उल्टा वृक्ष — सतगुरु कबीर साहेब मूल सिद्धांत चित्रण',
@@ -439,76 +439,8 @@ export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
     },
   },
   {
-    id: 'saheb-world-logo-main',
-    order: 9,
-    mediaType: 'image',
-    imageUrl: '/images/saheb_world_logo_main.jpg',
-    tags: ['darshan', 'emblem'],
-    title: {
-      hi: 'साहेब वर्ल्ड — मुख्य पावन प्रतीक चिन्ह',
-      pb: 'ਸਾਹੇਬ ਵਰਲਡ — ਮੁੱਖ ਪਾਵਨ ਪ੍ਰਤੀਕ ਚਿੰਨ੍ਹ',
-      en: 'Saheb World — Official Sacred Emblem',
-    },
-    subtitle: {
-      hi: 'सत्यनाम, सतगुरु कबीर साहेब एवं अमरलोक की पावन स्मृति को समर्पित साहेब वर्ल्ड का आधिकारिक दिव्य प्रतीक चिन्ह।',
-      pb: 'ਸਤਯਨਾਮ, ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਤੇ ਅਮਰਲੋਕ ਦੀ ਪਾਵਨ ਯਾਦ ਨੂੰ ਸਮਰਪਿਤ ਸਾਹੇਬ ਵਰਲਡ ਦਾ ਅਧਿਕਾਰਤ ਦਿਵਯ ਪ੍ਰਤੀਕ ਚਿੰਨ੍ਹ।',
-      en: 'The official sacred emblem of Saheb World dedicated to Satyanaam, Satguru Kabir Saheb, and the eternal teachings of Amarlok.',
-    },
-  },
-  {
-    id: 'seal-01',
-    order: 10,
-    mediaType: 'image',
-    imageUrl: '/images/seal_01.jpg',
-    tags: ['darshan', 'emblem', 'seal'],
-    title: {
-      hi: 'साहेब वर्ल्ड पावन राजमुद्रा (पंजाबी संस्करण)',
-      pb: 'ਸਾਹੇਬ ਵਰਲਡ ਪਾਵਨ ਰਾਜਮੁਦਰਾ (ਪੰਜਾਬੀ ਸੰਸਕਰਣ)',
-      en: 'Saheb World Sacred Seal (Punjabi Edition)',
-    },
-    subtitle: {
-      hi: 'पंजाबी (गुरुमुखी) साधना प्रमाणपत्रों और पावन समर्पण पत्रों पर अंकित होने वाली सत्यनाम एवं साहेब बंदगी की आधिकारिक राजमुद्रा।',
-      pb: 'ਪੰਜਾਬੀ (ਗੁਰਮੁਖੀ) ਸਾਧਨਾ ਸਰਟੀਫਿਕੇਟਾਂ ਅਤੇ ਪਾਵਨ ਸਮਰਪਣ ਪੱਤਰਾਂ ਉੱਤੇ ਅੰਕਿਤ ਹੋਣ ਵਾਲੀ ਸਤਯਨਾਮ ਤੇ ਸਾਹੇਬ ਬੰਦਗੀ ਦੀ ਅਧਿਕਾਰਤ ਰਾਜਮੁਦਰਾ।',
-      en: 'The official Gurmukhi ceremonial seal of Satyanaam and Saheb Bandagi imprinted upon Punjabi Swadhyay certificates and dedication cards.',
-    },
-  },
-  {
-    id: 'seal-02',
-    order: 11,
-    mediaType: 'image',
-    imageUrl: '/images/seal_02.jpg',
-    tags: ['darshan', 'emblem', 'seal'],
-    title: {
-      hi: 'साहेब वर्ल्ड पावन राजमुद्रा (हिन्दी संस्करण)',
-      pb: 'ਸਾਹੇਬ ਵਰਲਡ ਪਾਵਨ ਰਾਜਮੁਦਰਾ (ਹਿੰਦੀ ਸੰਸਕਰਣ)',
-      en: 'Saheb World Sacred Seal (Hindi Edition)',
-    },
-    subtitle: {
-      hi: 'हिन्दी स्वाध्याय प्रमाणपत्रों, साखी कार्ड्स और पावन आध्यात्मिक सम्मान पत्रों की प्रामाणिक सतगुरु कबीर साहेब राजमुद्रा।',
-      pb: 'ਹਿੰਦੀ ਸਵਾਧਿਆਏ ਸਰਟੀਫਿਕੇਟਾਂ, ਸਾਖੀ ਕਾਰਡਾਂ ਅਤੇ ਪਾਵਨ ਅਧਿਆਤਮਕ ਸਨਮਾਨ ਪੱਤਰਾਂ ਦੀ ਪ੍ਰਮਾਣਿਕ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਰਾਜਮੁਦਰਾ।',
-      en: 'The authentic Devanagari ceremonial seal of Satguru Kabir Saheb gracing Hindi Swadhyay certificates and sacred scripture keepsakes.',
-    },
-  },
-  {
-    id: 'seal-03',
-    order: 12,
-    mediaType: 'image',
-    imageUrl: '/images/seal_03.jpg',
-    tags: ['darshan', 'emblem', 'seal'],
-    title: {
-      hi: 'साहेब वर्ल्ड पावन राजमुद्रा (अंग्रेज़ी संस्करण)',
-      pb: 'ਸਾਹੇਬ ਵਰਲਡ ਪਾਵਨ ਰਾਜਮੁਦਰਾ (ਅੰਗਰੇਜ਼ੀ ਸੰਸਕਰਣ)',
-      en: 'Saheb World Sacred Seal (English Edition)',
-    },
-    subtitle: {
-      hi: 'अंग्रेज़ी स्वाध्याय प्रमाणपत्रों और वैश्विक साधक समुदाय के पावन दस्तावेजों के लिए सत्यनाम व साहेब बंदगी की आधिकारिक राजमुद्रा।',
-      pb: 'ਅੰਗਰੇਜ਼ੀ ਸਵਾਧਿਆਏ ਸਰਟੀਫਿਕੇਟਾਂ ਅਤੇ ਵਿਸ਼ਵ-ਵਿਆਪੀ ਸਾਧਕ ਭਾਈਚਾਰੇ ਦੇ ਪਾਵਨ ਦਸਤਾਵੇਜ਼ਾਂ ਲਈ ਸਤਯਨਾਮ ਤੇ ਸਾਹੇਬ ਬੰਦਗੀ ਦੀ ਅਧਿਕਾਰਤ ਰਾਜਮੁਦਰਾ।',
-      en: 'The official English ceremonial seal of Satyanaam and Saheb Bandagi used across global Swadhyay certificates and devotional publications.',
-    },
-  },
-  {
     id: 'builtin-lotus',
-    order: 13,
+    order: 9,
     title: {
       pb: 'ਲਹਿਰਤਾਰਾ ਨੀਲ ਕਮਲ ਪ੍ਰਕਾਸ਼',
       en: 'Lahartara Sacred Lotus Manifestation',

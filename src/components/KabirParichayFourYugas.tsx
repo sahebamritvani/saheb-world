@@ -580,7 +580,7 @@ export const KabirParichayFourYugas: React.FC<KabirParichayFourYugasProps> = ({
             {/* Four Yugas Offline Sacred Banner */}
             <div className="mt-4 w-full rounded-2xl border-2 border-amber-500/35 overflow-hidden bg-gradient-to-b from-amber-50/60 to-amber-100/40 dark:from-stone-900/80 dark:to-stone-950 p-2 sm:p-3 shadow-xs flex flex-col items-center">
               <img
-                src="/images/Charoyug_01.jpg"
+                src="/images/Charoyug_01.webp"
                 alt={
                   language === 'pb'
                     ? 'ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਿਵਯ ਪ੍ਰਗਟਨ'

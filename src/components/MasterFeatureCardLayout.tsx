@@ -137,6 +137,8 @@ const VIEW_SLOT_FALLBACKS: Partial<Record<AppView, number>> = {
   'quiz': 33,
   'ulatvasi-quiz': 34,
   'acharya-parampara': 40,
+  'vani-card-maker': 48,
+  'nature-wallpaper': 55,
   'rehatnama': 58,
   'sanskar-baal-vatika': 60,
   'teerth-wallpapers': 60,
@@ -613,7 +615,7 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
             aria-hidden="true"
           >
             <img 
-              src="/images/saheb_world_logo_main.jpg" 
+              src="/images/saheb_world_logo_main.webp" 
               alt="" 
               className="w-72 h-72 sm:w-96 sm:h-96 md:w-[480px] md:h-[480px] rounded-full object-cover filter contrast-125" 
             />

@@ -62,14 +62,12 @@ import {
   Maximize2,
   Home,
   Minimize2,
-  Database,
   UserCheck,
   Package,
   LogOut,
-  Pause
+  Pause,
+  Quote
 } from 'lucide-react';
-import { OPEN_ADMIN_INJECTOR_EVENT } from '../utils/sahebEvents';
-import { isAdminAuthenticated } from '../services/adminAuth';
 import { motion, AnimatePresence } from 'motion/react';
 import { QRCodeSVG } from 'qrcode.react';
 import { Language, AppView, SACRED_BRANDING, Sakhi } from '../types';
@@ -145,14 +143,13 @@ export const Layout: React.FC<LayoutProps> = ({
     } catch {}
     return true;
   });
-  const [isAdmin, setIsAdmin] = useState<boolean>(() => isAdminAuthenticated());
   const [isExternalZenMode, setIsExternalZenMode] = useState<boolean>(false);
   const [showAdminLoginModal, setShowAdminLoginModal] = useState(false);
   const [showSeekerProfileModal, setShowSeekerProfileModal] = useState(false);
   const [showSahebAssistantModal, setShowSahebAssistantModal] = useState(false);
   const [showExitConfirmModal, setShowExitConfirmModal] = useState(false);
   const [showSessionClosedScreen, setShowSessionClosedScreen] = useState(false);
-  const brandTapTimestampsRef = useRef<number[]>([]);
+  const versionTapTimestampsRef = useRef<number[]>([]);
 
   // Compute unified Zen Mode across internal and external triggers
   const effectiveZenMode =
@@ -347,30 +344,22 @@ export const Layout: React.FC<LayoutProps> = ({
   }, [isFullscreen]);
 
   const handleHeaderBrandTap = () => {
-    const now = Date.now();
-    const recentTaps = brandTapTimestampsRef.current.filter((ts) => now - ts <= 3000);
-    recentTaps.push(now);
-    brandTapTimestampsRef.current = recentTaps;
-
-    if (recentTaps.length >= 5) {
-      brandTapTimestampsRef.current = [];
-      sacredHaptics.mediumTap();
-      setShowAdminLoginModal(true);
-      return;
-    }
-
     onSelectView('daily');
   };
 
-  useEffect(() => {
-    const syncAdmin = () => setIsAdmin(isAdminAuthenticated());
-    window.addEventListener('sahebworld:admin-auth-change', syncAdmin);
-    window.addEventListener('storage', syncAdmin);
-    return () => {
-      window.removeEventListener('sahebworld:admin-auth-change', syncAdmin);
-      window.removeEventListener('storage', syncAdmin);
-    };
-  }, []);
+  const handleVersionFooterTap = () => {
+    const now = Date.now();
+    const recentTaps = versionTapTimestampsRef.current.filter((ts) => now - ts <= 3000);
+    recentTaps.push(now);
+    versionTapTimestampsRef.current = recentTaps;
+
+    if (recentTaps.length >= 7) {
+      versionTapTimestampsRef.current = [];
+      sacredHaptics.mediumTap();
+      setIsSidebarOpen(false);
+      setShowAdminLoginModal(true);
+    }
+  };
 
   useEffect(() => {
     const handleFullscreenChange = () => {
@@ -2246,12 +2235,12 @@ export const Layout: React.FC<LayoutProps> = ({
               >
                 <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden shrink-0 shadow-2xs border border-amber-600/45 bg-[#FFFDF8]">
                   <img
-                    src="/images/saheb_world_logo_main.jpg"
+                    src="/images/saheb_world_logo_main.webp"
                     onError={(e) => {
                       const imgEl = e.currentTarget;
                       if (!imgEl.dataset.localFallback) {
                         imgEl.dataset.localFallback = '1';
-                        imgEl.src = '/saheb_world_logo_main.jpg';
+                        imgEl.src = '/pwa-maskable-512x512.webp';
                       }
                     }}
                     alt={t.appName}
@@ -2289,9 +2278,9 @@ export const Layout: React.FC<LayoutProps> = ({
                 aria-label={language === 'pb' ? 'ਐਪ ਇੰਸਟਾਲ ਕਰੋ' : language === 'en' ? 'Install App' : 'ऐप इंस्टॉल करें'}
               >
                 <img
-                  src="/images/saheb_world_logo_main.jpg"
+                  src="/images/saheb_world_logo_main.webp"
                   onError={(e) => {
-                    e.currentTarget.src = '/pwa-maskable-512x512.png';
+                    e.currentTarget.src = '/pwa-maskable-512x512.webp';
                   }}
                   alt=""
                   aria-hidden="true"
@@ -2676,9 +2665,9 @@ export const Layout: React.FC<LayoutProps> = ({
                         style={{ borderColor: theme.accentGold }}
                       >
                         <img
-                          src="/images/saheb_world_logo_main.jpg"
+                          src="/images/saheb_world_logo_main.webp"
                           onError={(e) => {
-                            e.currentTarget.src = '/saheb_world_logo_main.jpg';
+                            e.currentTarget.src = '/pwa-maskable-512x512.webp';
                           }}
                           alt={t.appName}
                           className="w-full h-full object-cover scale-[1.03]"
@@ -3191,22 +3180,18 @@ export const Layout: React.FC<LayoutProps> = ({
                     <Settings className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
                     <span>{language === 'pb' ? 'ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'Settings' : 'सेटिंग्स'}</span>
                   </button>
-                  {isAdmin && (
-                    <button
-                      type="button"
-                      id="sidebar-open-admin-injector-btn"
-                      onClick={() => {
-                        setIsSidebarOpen(false);
-                        window.dispatchEvent(new CustomEvent(OPEN_ADMIN_INJECTOR_EVENT));
-                      }}
-                      style={{ color: theme.textMuted }}
-                      className="inline-flex items-center justify-center gap-1 text-[10px] font-serif opacity-75 hover:opacity-100 transition cursor-pointer"
-                    >
-                      <Database className="w-3 h-3" />
-                      <span>{language === 'pb' ? 'ਪ੍ਰਸ਼ਾਸਕ ਟੂਲ' : language === 'en' ? 'Admin Tools' : 'प्रशासक टूल'}</span>
-                    </button>
-                  )}
-
+                </div>
+                <div className="flex items-center justify-start pt-1">
+                  <button
+                    type="button"
+                    id="sidebar-version-label"
+                    onClick={handleVersionFooterTap}
+                    style={{ color: theme.textMuted }}
+                    className="text-[10px] font-mono opacity-45 hover:opacity-70 transition select-none cursor-default px-1 py-0.5"
+                    aria-label="App Version"
+                  >
+                    v1.0.0
+                  </button>
                 </div>
               </div>
             </motion.div>
@@ -3636,7 +3621,9 @@ export const Layout: React.FC<LayoutProps> = ({
       </AnimatePresence>
 
       {/* Floating Movable Quick-Access 100% Offline Saheb Assistant Official Golden Emblem Button */}
-      {!effectiveZenMode && (
+      {!effectiveZenMode &&
+        currentView !== 'nature-wallpaper' &&
+        currentView !== 'vani-card-maker' && (
         <button
           id="floating-saheb-assistant-btn"
           ref={(node) => {
@@ -3704,9 +3691,9 @@ export const Layout: React.FC<LayoutProps> = ({
           aria-label="Saheb Assistant"
         >
           <img
-            src="/images/saheb_world_logo_main.jpg"
+            src="/images/saheb_world_logo_main.webp"
             onError={(e) => {
-              e.currentTarget.src = '/saheb_world_logo_main.jpg';
+              e.currentTarget.src = '/pwa-maskable-512x512.webp';
             }}
             alt="Saheb World"
             draggable={false}
@@ -3793,9 +3780,9 @@ export const Layout: React.FC<LayoutProps> = ({
                   <div className="flex flex-col items-center justify-center gap-2">
                     <div className="w-20 h-20 rounded-[22px] overflow-hidden border-2 border-amber-500/60 bg-[#FAF4E6] shadow-lg flex items-center justify-center">
                       <img
-                        src="/images/saheb_world_logo_main.jpg"
+                        src="/images/saheb_world_logo_main.webp"
                         onError={(e) => {
-                          e.currentTarget.src = '/pwa-maskable-512x512.png';
+                          e.currentTarget.src = '/pwa-maskable-512x512.webp';
                         }}
                         alt="Saheb World App Icon"
                         className="w-full h-full object-cover scale-[1.03]"
@@ -3834,9 +3821,9 @@ export const Layout: React.FC<LayoutProps> = ({
                       className="w-full min-h-[48px] py-3.5 px-4 rounded-xl font-black font-serif text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg hover:brightness-105 active:scale-[0.98] transition cursor-pointer"
                     >
                       <img
-                        src="/images/saheb_world_logo_main.jpg"
+                        src="/images/saheb_world_logo_main.webp"
                         onError={(e) => {
-                          e.currentTarget.src = '/pwa-maskable-512x512.png';
+                          e.currentTarget.src = '/pwa-maskable-512x512.webp';
                         }}
                         alt=""
                         aria-hidden="true"
@@ -4085,7 +4072,7 @@ export const Layout: React.FC<LayoutProps> = ({
           >
             <div className="flex items-center gap-2.5 min-w-0">
               <img
-                src="/pwa-maskable-192x192.png"
+                src="/pwa-maskable-192x192.webp"
                 alt="Saheb World"
                 className="w-10 h-10 rounded-xl border border-amber-500/35 shrink-0 bg-[#FAF4E6] object-contain"
               />
@@ -4122,9 +4109,9 @@ export const Layout: React.FC<LayoutProps> = ({
                 className="min-h-[44px] px-3 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-serif font-bold text-xs flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
               >
                 <img
-                  src="/images/saheb_world_logo_main.jpg"
+                  src="/images/saheb_world_logo_main.webp"
                   onError={(e) => {
-                    e.currentTarget.src = '/pwa-maskable-512x512.png';
+                    e.currentTarget.src = '/pwa-maskable-512x512.webp';
                   }}
                   alt=""
                   aria-hidden="true"

@@ -25,6 +25,7 @@ export interface CardThemeItem {
   secondary?: string;
   accent?: string;
   imageSrc?: string;
+  hasSacredSwaroop?: boolean;
   isLight?: boolean;
 }
 
@@ -80,17 +81,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     secondary: '#A7F3D0',
     accent: '#FDE047',
   },
-  saheb_app_icon: {
-    id: 'saheb_app_icon',
-    label: 'Saheb World स्वर्ण प्रतीक',
-    bg: '#380910',
-    text: '#FFFBEB',
-    secondary: '#FDE68A',
-    accent: '#FACC15',
-    imageSrc: '/images/saheb_world_logo_main.jpg',
-  },
-
-  // === Scenic & Sacred Bundled Photo Themes ===
+  // === Scenic & Sacred Bundled Photo Themes (Logo, Seals & text-baked Charoyug strictly excluded) ===
   bandhavgarh_forest: {
     id: 'bandhavgarh_forest',
     label: 'बांधवगढ़ पावन स्थल',
@@ -98,7 +89,8 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#ECFDF5',
     secondary: '#A7F3D0',
     accent: '#FDE047',
-    imageSrc: '/images/Ulta_variksh.jpg',
+    imageSrc: '/images/Ulta_variksh.webp',
+    hasSacredSwaroop: true,
   },
   jagannath_puri_math: {
     id: 'jagannath_puri_math',
@@ -107,7 +99,6 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FEF9C3',
     secondary: '#FDE68A',
     accent: '#FACC15',
-    imageSrc: '/images/Charoyug_01.jpg',
   },
   damakheda_darshan: {
     id: 'damakheda_darshan',
@@ -116,7 +107,8 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFEDD5',
     secondary: '#FDE68A',
     accent: '#F59E0B',
-    imageSrc: '/images/Sahebji_20.jpg',
+    imageSrc: '/images/Sahebji_20.webp',
+    hasSacredSwaroop: true,
   },
   neeru_teela_entrance: {
     id: 'neeru_teela_entrance',
@@ -125,7 +117,8 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#FDE68A',
     accent: '#FACC15',
-    imageSrc: '/images/Satguru_ji_02.jpg',
+    imageSrc: '/images/Satguru_ji_02.webp',
+    hasSacredSwaroop: true,
   },
   kabirchaura_charan_paduka: {
     id: 'kabirchaura_charan_paduka',
@@ -134,7 +127,8 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#FDE68A',
     accent: '#FBBF24',
-    imageSrc: '/images/Satguru_ji_03.jpg',
+    imageSrc: '/images/Satguru_ji_03.webp',
+    hasSacredSwaroop: true,
   },
   maghar_sunset_samadhi: {
     id: 'maghar_sunset_samadhi',
@@ -143,7 +137,8 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#FDE68A',
     accent: '#F97316',
-    imageSrc: '/images/Satguruji_04.jpg',
+    imageSrc: '/images/Satguruji_04.webp',
+    hasSacredSwaroop: true,
   },
   kabirchaura_campus_shikhara: {
     id: 'kabirchaura_campus_shikhara',
@@ -152,7 +147,8 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#BAE6FD',
     accent: '#FACC15',
-    imageSrc: '/images/Satguru_ji_05.jpg',
+    imageSrc: '/images/Satguru_ji_05.webp',
+    hasSacredSwaroop: true,
   },
   kabir_mandir_satsang_garbhagriha: {
     id: 'kabir_mandir_satsang_garbhagriha',
@@ -161,7 +157,6 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#FDE68A',
     accent: '#FACC15',
-    imageSrc: '/images/charo_yug_sahebji_01.jpg',
   },
   kabir_samadhi_shrine_floral: {
     id: 'kabir_samadhi_shrine_floral',
@@ -170,7 +165,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#FDE68A',
     accent: '#F59E0B',
-    imageSrc: '/images/satyanaam_rose_3d.jpg',
+    imageSrc: '/images/satyanaam_rose_3d.webp',
   },
   kabir_inner_sanctum_door: {
     id: 'kabir_inner_sanctum_door',
@@ -179,7 +174,8 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#A7F3D0',
     accent: '#FDE047',
-    imageSrc: '/images/Sahebji_20.jpg',
+    imageSrc: '/images/Sahebji_20.webp',
+    hasSacredSwaroop: true,
   },
   tapovan_golden_sunrise_banyan: {
     id: 'tapovan_golden_sunrise_banyan',
@@ -188,7 +184,8 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#FDE68A',
     accent: '#FACC15',
-    imageSrc: '/images/Ulta_variksh.jpg',
+    imageSrc: '/images/Ulta_variksh.webp',
+    hasSacredSwaroop: true,
   },
   divine_banyan_portal_light: {
     id: 'divine_banyan_portal_light',
@@ -197,7 +194,8 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#A7F3D0',
     accent: '#FDE047',
-    imageSrc: '/images/Satguru_ji_02.jpg',
+    imageSrc: '/images/Satguru_ji_02.webp',
+    hasSacredSwaroop: true,
   },
   sacred_hillside_nature_grove: {
     id: 'sacred_hillside_nature_grove',
@@ -206,7 +204,8 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#BAE6FD',
     accent: '#FDE047',
-    imageSrc: '/images/Satguru_ji_03.jpg',
+    imageSrc: '/images/Satguru_ji_03.webp',
+    hasSacredSwaroop: true,
   },
   satyanaam_celestial_palace: {
     id: 'satyanaam_celestial_palace',
@@ -215,7 +214,6 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFBEB',
     secondary: '#FDE68A',
     accent: '#FACC15',
-    imageSrc: '/images/Charoyug_01.jpg',
   },
   satyanaam_rainbow_temples: {
     id: 'satyanaam_rainbow_temples',
@@ -224,7 +222,6 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#F0F9FF',
     secondary: '#BAE6FD',
     accent: '#FDE047',
-    imageSrc: '/images/charo_yug_sahebji_01.jpg',
   },
   satyanaam_cosmic_mandir: {
     id: 'satyanaam_cosmic_mandir',
@@ -233,7 +230,8 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFBEB',
     secondary: '#FDE68A',
     accent: '#F59E0B',
-    imageSrc: '/images/Satguruji_04.jpg',
+    imageSrc: '/images/Satguruji_04.webp',
+    hasSacredSwaroop: true,
   },
   rose_arch_garden: {
     id: 'rose_arch_garden',
@@ -242,7 +240,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFF1F2',
     secondary: '#FDA4AF',
     accent: '#FDE047',
-    imageSrc: '/images/satyanaam_rose_3d.jpg',
+    imageSrc: '/images/satyanaam_rose_3d.webp',
   },
   golden_kamal_sarovar_dawn: {
     id: 'golden_kamal_sarovar_dawn',
@@ -251,7 +249,8 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FEF9C3',
     secondary: '#FDE68A',
     accent: '#FACC15',
-    imageSrc: '/images/Satguru_ji_05.jpg',
+    imageSrc: '/images/Satguru_ji_05.webp',
+    hasSacredSwaroop: true,
   },
   reflection_lotus_lake: {
     id: 'reflection_lotus_lake',
@@ -284,7 +283,6 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#FDE68A',
     accent: '#FACC15',
-    imageSrc: '/images/saheb_world_logo_main.jpg',
   },
 
   // === Legacy Aliases ===
@@ -413,8 +411,17 @@ export async function generateQuoteCardCanvas(options: {
   design?: string;
   customText?: string;
   showBranding?: boolean;
+  showBorder?: boolean;
 }): Promise<{ blob: Blob; objectUrl: string; fileName: string; width: number; height: number }> {
-  const { sakhi, language, ratio = '1:1', design = 'royal_bhojpatra', customText, showBranding = true } = options;
+  const {
+    sakhi,
+    language,
+    ratio = '1:1',
+    design = 'royal_bhojpatra',
+    customText,
+    showBranding = true,
+    showBorder = true,
+  } = options;
   await preloadSacredCanvasEmblems();
 
   const isStory = ratio === '9:16' || ratio === 'story';
@@ -449,6 +456,12 @@ export async function generateQuoteCardCanvas(options: {
   const themeItem = CARD_THEMES[design] || CARD_THEMES.royal_bhojpatra;
   let imageRendered = false;
 
+  let useSplitSwaroop = false;
+  let contentLeftX = 0;
+  let contentWidth = width;
+  let contentTopY = 0;
+  let contentHeight = height;
+
   if (themeItem.imageSrc) {
     try {
       const img = new Image();
@@ -460,54 +473,126 @@ export async function generateQuoteCardCanvas(options: {
       });
       if (img.complete && img.naturalWidth > 0) {
         imageRendered = true;
-        const imgRatio = img.naturalWidth / img.naturalHeight;
-        const canvasRatio = width / height;
-        let dw = width;
-        let dh = height;
-        let dx = 0;
-        let dy = 0;
-        if (imgRatio > canvasRatio) {
-          dh = height;
-          dw = height * imgRatio;
-          dx = (width - dw) / 2;
+        if (themeItem.hasSacredSwaroop) {
+          useSplitSwaroop = true;
+          // Draw clean dark ambient canvas backdrop first
+          const baseGrad = ctx.createLinearGradient(0, 0, width, height);
+          baseGrad.addColorStop(0, '#1B0C08');
+          baseGrad.addColorStop(1, '#0F0705');
+          ctx.fillStyle = baseGrad;
+          ctx.fillRect(0, 0, width, height);
+
+          if (isStory) {
+            // 9:16: Swaroop in top 36% safe zone, text cleanly below
+            const zoneH = Math.round(height * 0.36);
+            const pad = showBorder ? 58 : 28;
+            const boxX = pad;
+            const boxY = pad;
+            const boxW = width - pad * 2;
+            const boxH = zoneH - pad;
+            const imgRatio = img.naturalWidth / img.naturalHeight;
+            const boxRatio = boxW / boxH;
+            let dw = boxW;
+            let dh = boxH;
+            if (imgRatio > boxRatio) {
+              dw = boxW;
+              dh = boxW / imgRatio;
+            } else {
+              dh = boxH;
+              dw = boxH * imgRatio;
+            }
+            const dx = boxX + (boxW - dw) / 2;
+            const dy = boxY + (boxH - dh) / 2;
+            ctx.save();
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.48)';
+            ctx.lineWidth = 2.5;
+            ctx.drawImage(img, dx, dy, dw, dh);
+            ctx.strokeRect(dx, dy, dw, dh);
+            ctx.restore();
+            contentTopY = zoneH + 10;
+            contentHeight = height - contentTopY;
+          } else {
+            // 1:1 & 16:9: Swaroop cleanly framed on left 40%, text on right 60%
+            const splitX = Math.round(width * 0.42);
+            const pad = showBorder ? 54 : 26;
+            const boxX = pad;
+            const boxY = pad;
+            const boxW = splitX - pad - 14;
+            const boxH = height - pad * 2;
+            const imgRatio = img.naturalWidth / img.naturalHeight;
+            const boxRatio = boxW / boxH;
+            let dw = boxW;
+            let dh = boxH;
+            if (imgRatio > boxRatio) {
+              dw = boxW;
+              dh = boxW / imgRatio;
+            } else {
+              dh = boxH;
+              dw = boxH * imgRatio;
+            }
+            const dx = boxX + (boxW - dw) / 2;
+            const dy = boxY + (boxH - dh) / 2;
+            ctx.save();
+            ctx.drawImage(img, dx, dy, dw, dh);
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.52)';
+            ctx.lineWidth = 2.5;
+            ctx.strokeRect(dx, dy, dw, dh);
+            ctx.restore();
+            contentLeftX = splitX;
+            contentWidth = width - splitX;
+          }
         } else {
-          dw = width;
-          dh = width / imgRatio;
-          dy = (height - dh) / 2;
+          const imgRatio = img.naturalWidth / img.naturalHeight;
+          const canvasRatio = width / height;
+          let dw = width;
+          let dh = height;
+          let dx = 0;
+          let dy = 0;
+          if (imgRatio > canvasRatio) {
+            dh = height;
+            dw = height * imgRatio;
+            dx = (width - dw) / 2;
+          } else {
+            dw = width;
+            dh = width / imgRatio;
+            dy = (height - dh) / 2;
+          }
+          ctx.drawImage(img, dx, dy, dw, dh);
+
+          // Rich multi-stop dark scrim so sacred artwork breathes while text stays razor sharp
+          const scrim = ctx.createLinearGradient(0, 0, 0, height);
+          scrim.addColorStop(0, 'rgba(14, 7, 4, 0.72)');
+          scrim.addColorStop(0.28, 'rgba(14, 7, 4, 0.48)');
+          scrim.addColorStop(0.55, 'rgba(12, 6, 4, 0.56)');
+          scrim.addColorStop(0.84, 'rgba(10, 5, 3, 0.74)');
+          scrim.addColorStop(1, 'rgba(8, 4, 2, 0.88)');
+          ctx.fillStyle = scrim;
+          ctx.fillRect(0, 0, width, height);
+
+          const vignette = ctx.createRadialGradient(
+            width / 2,
+            height * 0.46,
+            width * 0.14,
+            width / 2,
+            height * 0.46,
+            Math.max(width, height) * 0.72
+          );
+          vignette.addColorStop(0, 'rgba(0, 0, 0, 0)');
+          vignette.addColorStop(1, 'rgba(8, 4, 2, 0.44)');
+          ctx.fillStyle = vignette;
+          ctx.fillRect(0, 0, width, height);
         }
-        ctx.drawImage(img, dx, dy, dw, dh);
 
-        // Rich multi-stop dark scrim so sacred artwork breathes while text stays razor sharp
-        const scrim = ctx.createLinearGradient(0, 0, 0, height);
-        scrim.addColorStop(0, 'rgba(14, 7, 4, 0.72)');
-        scrim.addColorStop(0.28, 'rgba(14, 7, 4, 0.48)');
-        scrim.addColorStop(0.55, 'rgba(12, 6, 4, 0.56)');
-        scrim.addColorStop(0.84, 'rgba(10, 5, 3, 0.74)');
-        scrim.addColorStop(1, 'rgba(8, 4, 2, 0.88)');
-        ctx.fillStyle = scrim;
-        ctx.fillRect(0, 0, width, height);
-
-        const vignette = ctx.createRadialGradient(
-          width / 2,
-          height * 0.46,
-          width * 0.14,
-          width / 2,
-          height * 0.46,
-          Math.max(width, height) * 0.72
-        );
-        vignette.addColorStop(0, 'rgba(0, 0, 0, 0)');
-        vignette.addColorStop(1, 'rgba(8, 4, 2, 0.44)');
-        ctx.fillStyle = vignette;
-        ctx.fillRect(0, 0, width, height);
-
-        // Ornate golden double filigree frame matching royal procedural themes
-        drawCardOrnamentalFrame(
-          ctx,
-          width,
-          height,
-          'rgba(251, 191, 36, 0.68)',
-          themeItem.accent || '#FDE047'
-        );
+        // Ornate golden double filigree frame matching royal procedural themes (only if Border is ON)
+        if (showBorder) {
+          drawCardOrnamentalFrame(
+            ctx,
+            width,
+            height,
+            'rgba(251, 191, 36, 0.68)',
+            themeItem.accent || '#FDE047'
+          );
+        }
       }
     } catch {
       imageRendered = false;
@@ -515,7 +600,7 @@ export async function generateQuoteCardCanvas(options: {
   }
 
   if (!imageRendered) {
-    drawProceduralWallpaper(ctx, design, width, height);
+    drawProceduralWallpaper(ctx, design, width, height, showBorder);
   }
 
   const isLightBg =
@@ -530,22 +615,23 @@ export async function generateQuoteCardCanvas(options: {
     ? themeItem.accent || '#FDE047'
     : themeItem.accent || (isLightBg ? '#B45309' : '#FACC15');
   const primaryTextColor = imageRendered ? '#FFFFFF' : themeItem.text;
-  const sidePadding = isWide ? 180 : 88;
-  const maxVerseWidth = width - sidePadding * 2;
+  const contentCenterX = useSplitSwaroop ? contentLeftX + contentWidth / 2 : width / 2;
+  const sidePadding = useSplitSwaroop ? 48 : isWide ? 180 : 88;
+  const maxVerseWidth = contentWidth - sidePadding * 2;
 
   // === 1. Header Zone ===
-  const headerY = isStory ? 160 : isPortrait ? 130 : isWide ? 102 : 108;
-  drawSatyanaamBannerOnCanvas(ctx, width / 2, headerY, {
+  const headerY = contentTopY + (useSplitSwaroop && isStory ? 66 : isStory ? 160 : isPortrait ? 130 : isWide ? 102 : 108);
+  drawSatyanaamBannerOnCanvas(ctx, contentCenterX, headerY, {
     language,
     color: accentColor,
-    fontSize: isStory ? 44 : isPortrait ? 38 : 34,
+    fontSize: useSplitSwaroop && !isWide ? 28 : isStory ? 44 : isPortrait ? 38 : 34,
     showFiligree: true,
-    maxWidth: width - 140,
+    maxWidth: contentWidth - (useSplitSwaroop ? 84 : 140),
   });
 
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.font = `bold ${isStory ? 28 : 24}px "Noto Sans Devanagari", "Noto Sans Gurmukhi", sans-serif`;
+  ctx.font = `bold ${useSplitSwaroop ? 20 : isStory ? 28 : 24}px "Noto Sans Devanagari", "Noto Sans Gurmukhi", sans-serif`;
   ctx.fillStyle = imageRendered ? '#FEF3C7' : primaryTextColor;
   ctx.fillText(
     language === 'pb'
@@ -553,22 +639,22 @@ export async function generateQuoteCardCanvas(options: {
       : language === 'en'
       ? 'Satguru Kabir Saheb Sacred Sakhi'
       : 'सतगुरु कबीर साहेब पावन साखी',
-    width / 2,
-    headerY + (isStory ? 60 : 48),
+    contentCenterX,
+    headerY + (useSplitSwaroop ? 42 : isStory ? 60 : 48),
     maxVerseWidth
   );
 
   ctx.fillStyle = accentColor;
-  ctx.font = `${isStory ? 24 : 20}px serif`;
-  const headerDividerY = headerY + (isStory ? 104 : 84);
-  ctx.fillText('✦ ─── ❖ ─── ✦', width / 2, headerDividerY, maxVerseWidth);
+  ctx.font = `${isStory ? 22 : 18}px serif`;
+  const headerDividerY = headerY + (useSplitSwaroop ? 72 : isStory ? 104 : 84);
+  ctx.fillText('✦ ─── ❖ ─── ✦', contentCenterX, headerDividerY, maxVerseWidth);
 
-  const headerBottomY = headerDividerY + (isStory ? 34 : 24);
+  const headerBottomY = headerDividerY + (useSplitSwaroop ? 20 : isStory ? 34 : 24);
 
   // === 2. Footer Reserved Zone ===
-  const footerSalutationY = height - (isStory ? 96 : isPortrait ? 72 : 58);
-  const footerCourtesyY = height - (isStory ? 164 : isPortrait ? 128 : 104);
-  const footerDividerY = height - (isStory ? 210 : isPortrait ? 168 : 138);
+  const footerSalutationY = height - (isStory ? 92 : isPortrait ? 72 : 66);
+  const footerCourtesyY = height - (isStory ? 156 : isPortrait ? 126 : 112);
+  const footerDividerY = height - (isStory ? 198 : isPortrait ? 164 : 144);
   const footerTopY = showBranding ? footerDividerY - 18 : footerSalutationY - 54;
 
   // === 3. Measure Verse Block ===
@@ -604,10 +690,10 @@ export async function generateQuoteCardCanvas(options: {
     return out;
   };
 
-  let verseFontSize = isStory ? 54 : isPortrait ? 46 : isWide ? 44 : 42;
+  let verseFontSize = useSplitSwaroop && !isWide ? 32 : isStory ? 50 : isPortrait ? 46 : isWide ? 42 : 42;
   ctx.font = `bold italic ${verseFontSize}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif`;
   for (const line of seedLines) {
-    while (ctx.measureText(line).width > maxVerseWidth && verseFontSize > 26) {
+    while (ctx.measureText(line).width > maxVerseWidth && verseFontSize > 22) {
       verseFontSize -= 1;
       ctx.font = `bold italic ${verseFontSize}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif`;
     }
@@ -615,40 +701,40 @@ export async function generateQuoteCardCanvas(options: {
   const rawLines = seedLines
     .flatMap((line) => wrapParagraph(line, maxVerseWidth))
     .slice(0, isStory ? 8 : 5);
-  const verseLineHeight = verseFontSize * (isStory ? 1.62 : 1.5);
+  const verseLineHeight = verseFontSize * (isStory ? 1.56 : 1.48);
   const coupletTextH = rawLines.length * verseLineHeight;
 
-  const badgeFontSize = isStory ? 24 : 20;
-  const badgeH = isStory ? 54 : 38;
-  const attributionGapTop = isStory ? 34 : 20;
-  const attributionH = isStory ? 44 : 34;
+  const badgeFontSize = useSplitSwaroop ? 18 : isStory ? 24 : 20;
+  const badgeH = useSplitSwaroop ? 34 : isStory ? 54 : 38;
+  const attributionGapTop = useSplitSwaroop ? 16 : isStory ? 34 : 20;
+  const attributionH = useSplitSwaroop ? 30 : isStory ? 44 : 34;
 
   // === 4. Measure Bhavarth Box ===
   const bhavarth = (sakhi.bhavarth?.[language] || sakhi.bhavarth?.hi || '').trim();
-  const boxX = isWide ? 180 : 76;
-  const boxW = width - boxX * 2;
+  const boxX = useSplitSwaroop ? contentLeftX + 34 : isWide ? 180 : 76;
+  const boxW = useSplitSwaroop ? contentWidth - (showBorder ? 96 : 68) : width - boxX * 2;
   const bhavarthAvailableH = Math.max(
-    180,
-    footerTopY - headerBottomY - (badgeH + coupletTextH + attributionGapTop + attributionH + (isStory ? 170 : 90))
+    130,
+    footerTopY - headerBottomY - (badgeH + coupletTextH + attributionGapTop + attributionH + (isStory ? 120 : 72))
   );
-  const maxBoxH = Math.min(isStory ? 620 : isPortrait ? 420 : isWide ? 280 : 320, bhavarthAvailableH);
-  const boxTitlePadTop = isStory ? 66 : 52;
-  const boxPadBottom = isStory ? 40 : 28;
+  const maxBoxH = Math.min(useSplitSwaroop && isStory ? 380 : isStory ? 620 : isPortrait ? 420 : isWide ? 280 : 300, bhavarthAvailableH);
+  const boxTitlePadTop = useSplitSwaroop ? 44 : isStory ? 66 : 52;
+  const boxPadBottom = useSplitSwaroop ? 22 : isStory ? 40 : 28;
 
-  let bFontSize = isStory ? 31 : isPortrait ? 26 : 22;
+  let bFontSize = useSplitSwaroop ? 20 : isStory ? 31 : isPortrait ? 26 : 22;
   let bLines: string[] = [];
-  let bLineHeight = bFontSize * 1.6;
+  let bLineHeight = bFontSize * 1.56;
   let bhavarthBoxH = 0;
 
   if (bhavarth) {
     const words = bhavarth.split(/\s+/).filter(Boolean);
-    while (bFontSize >= 15) {
+    while (bFontSize >= 13) {
       ctx.font = `italic ${bFontSize}px "Noto Sans Devanagari", "Noto Sans Gurmukhi", sans-serif`;
       bLines = [];
       let curLine = '';
       for (let n = 0; n < words.length; n++) {
         const testLine = curLine ? `${curLine} ${words[n]}` : words[n];
-        if (ctx.measureText(testLine).width > boxW - 76) {
+        if (ctx.measureText(testLine).width > boxW - 56) {
           if (curLine) bLines.push(curLine);
           curLine = words[n];
         } else {
@@ -656,10 +742,10 @@ export async function generateQuoteCardCanvas(options: {
         }
       }
       if (curLine) bLines.push(curLine);
-      bLineHeight = bFontSize * (isStory ? 1.62 : 1.54);
+      bLineHeight = bFontSize * (isStory ? 1.56 : 1.5);
       const neededH = boxTitlePadTop + bLines.length * bLineHeight + boxPadBottom;
-      if (neededH <= maxBoxH || bFontSize <= 15) {
-        bhavarthBoxH = Math.min(maxBoxH, Math.max(isStory ? 220 : 140, neededH));
+      if (neededH <= maxBoxH || bFontSize <= 13) {
+        bhavarthBoxH = Math.min(maxBoxH, Math.max(useSplitSwaroop ? 120 : isStory ? 220 : 140, neededH));
         break;
       }
       bFontSize -= 1;
@@ -667,23 +753,19 @@ export async function generateQuoteCardCanvas(options: {
   }
 
   // === 5. Distribute Vertical Spacing Evenly (Eliminates 9:16 Lower-Half Gap) ===
-  const safeBandH = Math.max(200, footerTopY - headerBottomY);
-  const midDividerH = bhavarth ? (isStory ? 44 : 24) : 0;
-  const plaquePadY = isStory ? 46 : 24;
+  const safeBandH = Math.max(180, footerTopY - headerBottomY);
+  const midDividerH = bhavarth ? (isStory ? 36 : 20) : 0;
+  const plaquePadY = useSplitSwaroop ? 20 : isStory ? 44 : 24;
   const coupletCardH = plaquePadY + badgeH + coupletTextH + attributionGapTop + attributionH + plaquePadY;
   const contentTotalH = coupletCardH + (bhavarth ? midDividerH + bhavarthBoxH : 0);
 
-  // Evenly distribute remaining space: top margin, gap between couplet & Bhavarth, bottom margin
   const remaining = Math.max(0, safeBandH - contentTotalH);
   const outerGap = bhavarth ? Math.round(remaining * 0.34) : Math.round(remaining * 0.5);
   const innerGap = bhavarth ? Math.round(remaining * 0.32) : 0;
 
   const coupletCardTopY = headerBottomY + outerGap;
 
-  // Soft translucent royal plaque framing the couplet on tall 9:16 cards or photo themes
   if (isStory || imageRendered) {
-    const plaqueX = boxX;
-    const plaqueW = boxW;
     ctx.save();
     ctx.fillStyle = imageRendered
       ? 'rgba(12, 7, 5, 0.58)'
@@ -694,12 +776,12 @@ export async function generateQuoteCardCanvas(options: {
     ctx.lineWidth = 2;
     if (typeof (ctx as any).roundRect === 'function') {
       ctx.beginPath();
-      (ctx as any).roundRect(plaqueX, coupletCardTopY, plaqueW, coupletCardH, 24);
+      (ctx as any).roundRect(boxX, coupletCardTopY, boxW, coupletCardH, 22);
       ctx.fill();
       ctx.stroke();
     } else {
-      ctx.fillRect(plaqueX, coupletCardTopY, plaqueW, coupletCardH);
-      ctx.strokeRect(plaqueX, coupletCardTopY, plaqueW, coupletCardH);
+      ctx.fillRect(boxX, coupletCardTopY, boxW, coupletCardH);
+      ctx.strokeRect(boxX, coupletCardTopY, boxW, coupletCardH);
     }
     ctx.restore();
   }
@@ -716,7 +798,7 @@ export async function generateQuoteCardCanvas(options: {
       : language === 'en'
       ? `॥ Sacred Sakhi #${sakhi.number} ॥`
       : `॥ पावन साखी #${sakhi.number} ॥`;
-  ctx.fillText(sakhiBadgeText, width / 2, sakhiBadgeY, boxW - 60);
+  ctx.fillText(sakhiBadgeText, contentCenterX, sakhiBadgeY, boxW - 40);
 
   // Main Couplet lines (explicit center + maxWidth)
   let currentY = coupletCardTopY + plaquePadY + badgeH + verseLineHeight * 0.5;
@@ -729,7 +811,7 @@ export async function generateQuoteCardCanvas(options: {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   for (const line of rawLines) {
-    ctx.fillText(line.trim(), width / 2, currentY, maxVerseWidth - 12);
+    ctx.fillText(line.trim(), contentCenterX, currentY, maxVerseWidth - 12);
     currentY += verseLineHeight;
   }
   ctx.shadowBlur = 0;
@@ -740,9 +822,9 @@ export async function generateQuoteCardCanvas(options: {
     coupletCardTopY + plaquePadY + badgeH + coupletTextH + attributionGapTop + attributionH * 0.4;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.font = `bold ${isStory ? 28 : 24}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif`;
+  ctx.font = `bold ${useSplitSwaroop ? 20 : isStory ? 28 : 24}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif`;
   ctx.fillStyle = isLightBg ? '#7F1D1D' : accentColor;
-  ctx.fillText(attributionText, width / 2, attributionY, maxVerseWidth);
+  ctx.fillText(attributionText, contentCenterX, attributionY, maxVerseWidth);
 
   // === 6. Bhavarth Box ===
   if (bhavarth && bLines.length > 0) {
@@ -754,7 +836,7 @@ export async function generateQuoteCardCanvas(options: {
       ctx.font = '22px serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('❖   ✦   ❖', width / 2, midY, boxW);
+      ctx.fillText('❖   ✦   ❖', contentCenterX, midY, boxW);
       ctx.restore();
     }
 
@@ -787,10 +869,9 @@ export async function generateQuoteCardCanvas(options: {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = accentColor;
-    ctx.font = `bold ${isStory ? 26 : 22}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif`;
-    ctx.fillText(`।। ${bhavarthLabel} ।।`, width / 2, boxY + (isStory ? 40 : 32), boxW - 56);
+    ctx.font = `bold ${useSplitSwaroop ? 20 : isStory ? 26 : 22}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif`;
+    ctx.fillText(`।। ${bhavarthLabel} ।।`, contentCenterX, boxY + (useSplitSwaroop ? 26 : isStory ? 40 : 32), boxW - 48);
 
-    // Vertically center the Bhavarth lines inside the box body area
     const bodyTop = boxY + boxTitlePadTop;
     const bodyH = bhavarthBoxH - boxTitlePadTop - boxPadBottom;
     const totalLinesH = bLines.length * bLineHeight;
@@ -801,7 +882,7 @@ export async function generateQuoteCardCanvas(options: {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     for (const bl of bLines) {
-      ctx.fillText(bl.trim(), width / 2, bY, boxW - 64);
+      ctx.fillText(bl.trim(), contentCenterX, bY, boxW - 48);
       bY += bLineHeight;
     }
   }
@@ -812,30 +893,30 @@ export async function generateQuoteCardCanvas(options: {
     ctx.strokeStyle = isLightBg ? 'rgba(180, 83, 9, 0.35)' : 'rgba(251, 191, 36, 0.38)';
     ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.moveTo(width * 0.22, footerDividerY);
-    ctx.lineTo(width * 0.78, footerDividerY);
+    ctx.moveTo(contentCenterX - boxW * 0.35, footerDividerY);
+    ctx.lineTo(contentCenterX + boxW * 0.35, footerDividerY);
     ctx.stroke();
     ctx.restore();
 
     const footerL1 =
       language === 'pb'
-        ? 'ਸੌਜਨਯ: ਸਾਹੇਬ ਵਰਲਡ (Saheb World)'
+        ? 'ਸੌਜਨਯ: ਸਾਹੇਬ ਵਰਲਡ'
         : language === 'en'
         ? 'Courtesy: Saheb World'
-        : 'सौजन्य: साहेब वर्ल्ड (Saheb World)';
+        : 'सौजन्य: साहेब वर्ल्ड';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = isLightBg ? '#78350F' : accentColor;
-    ctx.font = `bold ${isStory ? 26 : 22}px "Noto Sans Devanagari", "Noto Sans Gurmukhi", sans-serif`;
-    ctx.fillText(footerL1, width / 2, footerCourtesyY, width - 160);
+    ctx.font = `bold ${useSplitSwaroop ? 20 : isStory ? 26 : 22}px "Noto Sans Devanagari", "Noto Sans Gurmukhi", sans-serif`;
+    ctx.fillText(footerL1, contentCenterX, footerCourtesyY, contentWidth - 100);
   }
 
-  drawSahebBandagiFooterOnCanvas(ctx, width / 2, footerSalutationY, {
+  drawSahebBandagiFooterOnCanvas(ctx, contentCenterX, footerSalutationY, {
     language,
     color: imageRendered ? '#FFFFFF' : primaryTextColor,
-    fontSize: isStory ? 32 : 26,
+    fontSize: useSplitSwaroop ? 22 : isStory ? 32 : 26,
     showLotusHands: true,
-    maxWidth: width - 120,
+    maxWidth: contentWidth - 96,
   });
 
   return new Promise((resolve, reject) => {

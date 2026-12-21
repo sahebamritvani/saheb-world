@@ -539,7 +539,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `saheb-world-${item.id}.jpg`;
+        a.download = `saheb-world-${item.id}.webp`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -613,7 +613,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
       try {
         const a = document.createElement('a');
         a.href = await getAttachmentUrl(safeUrl);
-        a.download = `saheb-world-${item.id}.jpg`;
+        a.download = `saheb-world-${item.id}.webp`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -870,7 +870,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
               type="url"
               value={urlInput}
               onChange={(e) => setUrlInput(e.target.value)}
-              placeholder="/images/Satguru_ji_02.jpg"
+              placeholder="/images/Satguru_ji_02.webp"
               style={{
                 backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF',
                 borderColor: theme.cardBorder,
@@ -1025,7 +1025,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
                   >
                     <OfflineMediaImage
                       src={item.imageUrl}
-                      fallbackSrc="/images/saheb_world_logo_main.jpg"
+                      fallbackSrc="/images/images/saheb_world_logo_main.webp"
                       alt={item.title[language] || item.title.hi}
                       loading="lazy"
                       className={
@@ -1211,7 +1211,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
                   {lightboxItem.imageUrl ? (
                     <OfflineMediaImage
                       src={lightboxItem.imageUrl}
-                      fallbackSrc="/images/saheb_world_logo_main.jpg"
+                      fallbackSrc="/images/images/saheb_world_logo_main.webp"
                       alt={lightboxItem.title[language] || lightboxItem.title.hi}
                       className={
                         imageFitMode === 'cover'

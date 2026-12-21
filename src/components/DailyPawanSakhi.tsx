@@ -54,7 +54,8 @@ import {
   Atom,
   BookMarked,
   TrendingUp,
-  Image as ImageIcon
+  Image as ImageIcon,
+  Quote
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sakhi, Language, SACRED_BRANDING, AppView, SggsKabirVerse } from '../types';
@@ -765,6 +766,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
       case 'lock': return <Lock className={className} />;
       case 'helpCircle': return <HelpCircle className={className} />;
       case 'trophy': return <Trophy className={className} />;
+      case 'quote': return <Quote className={className} />;
       default: return <BookOpen className={className} />;
     }
   };

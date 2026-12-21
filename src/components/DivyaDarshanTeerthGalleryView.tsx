@@ -66,7 +66,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਸਤਯੁਗ ਵਿੱਚ ਸਤਯਸੁਕ੍ਰਿਤ, ਤ੍ਰੇਤਾ ਵਿੱਚ ਮੁਨਿੰਦਰ, ਦੁਆਪਰ ਵਿੱਚ ਕਰੁਣਾਮਯ ਤੇ ਕਲਯੁਗ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ — ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਯਨਾਮ ਦੀ ਅਖੰਡ ਅਮਰ ਜੋਤੀ।',
       en: 'Satyasukrit in Satyuga, Munindra in Tretayuga, Karunamaya in Dwaparayuga, and Satguru Kabir Saheb in Kaliyuga — the eternal unbroken flame of Satyanaam across all four ages.',
     },
-    imageUrl: '/images/Charoyug_01.jpg',
+    imageUrl: '/images/Charoyug_01.webp',
     order: 0,
   },
   {
@@ -81,7 +81,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਸਤਯੁਗ, ਤ੍ਰੇਤਾ, ਦੁਆਪਰ ਅਤੇ ਕਲਯੁਗ — ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਵਿਆਪਕ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦੀ ਅਖੰਡ ਮਹਿਮਾ, ਸਤਯਨਾਮ ਉਪਦੇਸ਼ ਅਤੇ ਅਟੱਲ ਮਾਰਗਦਰਸ਼ਨ ਦਾ ਪਾਵਨ ਚਿੱਤਰਣ।',
       en: 'A divine portrayal of Satguru Kabir Saheb Ji’s eternal glory, Satyanaam grace, and timeless spiritual guidance spanning across Satyuga, Tretayuga, Dwaparayuga, and Kaliyuga.',
     },
-    imageUrl: '/images/charo_yug_sahebji_01.jpg',
+    imageUrl: '/images/charo_yug_sahebji_01.webp',
     order: 1,
   },
   {
@@ -96,7 +96,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਦਇਆ, ਖਿਮਾ, ਸ਼ੀਲ ਅਤੇ ਸਤਯਨਾਮ ਸਿਮਰਨ ਦੀ ਪ੍ਰੇਰਨਾ ਦਿੰਦੇ ਹੋਏ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦਾ ਸ਼ਾਂਤ, ਕਰੁਣਾਮਯ ਅਤੇ ਪਾਵਨ ਸਰੂਪ।',
       en: 'A serene and compassionate portrayal of Satguru Kabir Saheb inspiring mercy, forgiveness, humility, and steady Satyanaam remembrance.',
     },
-    imageUrl: '/images/Satguru_ji_02.jpg',
+    imageUrl: '/images/Satguru_ji_02.webp',
     order: 2,
   },
   {
@@ -111,7 +111,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਅਮਰਲੋਕ ਦੇ ਦਾਤਾ ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦਾ ਤੇਜੱਸਵੀ ਅਤੇ ਕਲਿਆਣਕਾਰੀ ਸਰੂਪ, ਜੋ ਸਾਧਕ ਦੇ ਹਿਰਦੇ ਵਿੱਚ ਸ਼ਾਂਤੀ ਤੇ ਨਿਰਭੈਤਾ ਭਰਦਾ ਹੈ।',
       en: 'A radiant darshan of Bandichhod Satguru Kabir Saheb, Bestower of Amarlok, awakening inner stillness and fearless devotion within the seeker.',
     },
-    imageUrl: '/images/Satguru_ji_03.jpg',
+    imageUrl: '/images/Satguru_ji_03.webp',
     order: 3,
   },
   {
@@ -126,7 +126,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਸਤਯਨਾਮ ਸਾਰਸ਼ਬਦ ਦੇ ਪ੍ਰਕਾਸ਼ ਅਤੇ ਅੰਤਰਮੁਖੀ ਸੁਰਤਿ-ਧਿਆਨ ਦੀ ਸਾਧਨਾ ਨੂੰ ਸਮਰਪਿਤ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦਾ ਦਿਵਯ ਦਰਸ਼ਨ ਵਾਲਪੇਪਰ।',
       en: 'A luminous meditation wallpaper of Satguru Kabir Saheb dedicated to inner Surat-Shabd awareness and the radiant truth of Satyanaam.',
     },
-    imageUrl: '/images/Satguruji_04.jpg',
+    imageUrl: '/images/Satguruji_04.webp',
     order: 4,
   },
   {
@@ -141,7 +141,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਪ੍ਰਭਾਤ-ਸੰਧਿਆ ਨਿਤਨੇਮ, ਚੌਕਾ ਆਰਤੀ ਅਤੇ ਸ਼ਾਂਤ ਸਤਯਨਾਮ ਧਿਆਨ ਕਕਸ਼ ਲਈ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦੀ ਪਾਵਨ ਭਗਤੀਮਈ ਝਾਕੀ।',
       en: 'A devotional sanctuary wallpaper of Satguru Kabir Saheb ideal for daily Nitnem, Chouka Aarti, and peaceful Satyanaam contemplation.',
     },
-    imageUrl: '/images/Satguru_ji_05.jpg',
+    imageUrl: '/images/Satguru_ji_05.webp',
     order: 5,
   },
   {
@@ -156,7 +156,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ, ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਅਤੇ ਪਾਵਨ ਵੰਸ਼ ਬਿਆਲੀਸ ਆਚਾਰਯ ਪਰੰਪਰਾ ਦੀ ਦਿਵਯ ਝਾਕੀ ਜੋ ਸਤਯਨਾਮ ਮਾਰਗ ਦਾ ਮਾਰਗਦਰਸ਼ਨ ਕਰਦੀ ਹੈ।',
       en: 'A reverent spiritual portrayal honoring Satguru Kabir Saheb, Dhani Dharmadas Saheb, and the sacred Acharya lineage illuminating the path of Satyanaam.',
     },
-    imageUrl: '/images/Sahebji_20.jpg',
+    imageUrl: '/images/Sahebji_20.webp',
     order: 6,
   },
   {
@@ -171,7 +171,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਅਮਰਲੋਕ ਦੇ ਸਤਯਨਾਮ ਰੂਪੀ ਪਰਮ ਮੂਲ ਤੋਂ ਉਤਪੰਨ ਸ੍ਰਿਸ਼ਟੀ ਅਤੇ ਸੁਰਤਿ-ਮਾਰਗ ਦੇ ਗਹਿਰੇ ਅਧਿਆਤਮ ਨੂੰ ਦਰਸਾਉਂਦਾ ਪਰੰਪਰਾਗਤ ਉਲਟਾ ਰੁੱਖ ਤੱਤ-ਗਿਆਨ ਚਿੱਤਰ।',
       en: 'The traditional Kabir Panth metaphysical illustration of the Inverted Tree, depicting creation rooted above in Amarlok and the ascent of consciousness through Satyanaam.',
     },
-    imageUrl: '/images/Ulta_variksh.jpg',
+    imageUrl: '/images/Ulta_variksh.webp',
     order: 7,
   },
 ];
@@ -302,7 +302,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `saheb-world-${item.id}.jpg`;
+        a.download = `saheb-world-${item.id}.webp`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -376,7 +376,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
       try {
         const a = document.createElement('a');
         a.href = await getAttachmentUrl(safeUrl);
-        a.download = `saheb-world-${item.id}.jpg`;
+        a.download = `saheb-world-${item.id}.webp`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -456,7 +456,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
           <div className="w-10 h-10 rounded-full p-0.5 border border-amber-500/60 overflow-hidden bg-amber-500/15 shrink-0">
             <OfflineMediaImage
               src={wallpapers[0]?.imageUrl || SACRED_OFFLINE_WALLPAPERS[0]?.imageUrl}
-              fallbackSrc="/images/saheb_world_logo_main.jpg"
+              fallbackSrc="/images/images/saheb_world_logo_main.webp"
               alt="Satguru Kabir Saheb Swaroop"
               className="w-full h-full object-cover rounded-full"
             />
@@ -606,7 +606,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
                 >
                   <OfflineMediaImage
                     src={item.imageUrl}
-                    fallbackSrc="/images/saheb_world_logo_main.jpg"
+                    fallbackSrc="/images/images/saheb_world_logo_main.webp"
                     alt={item.title[language] || item.title.hi}
                     loading="lazy"
                     className={
@@ -760,7 +760,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
                   )}
                   <OfflineMediaImage
                     src={lightboxItem.imageUrl}
-                    fallbackSrc="/images/saheb_world_logo_main.jpg"
+                    fallbackSrc="/images/images/saheb_world_logo_main.webp"
                     alt={lightboxItem.title[language] || lightboxItem.title.hi}
                     className={
                       imageFitMode === 'cover'

@@ -54,7 +54,7 @@ import {
   stripDummySlot1Items,
 } from '../utils/sahebDataStore';
 import { BANDICHHOD_VANDANA_RECORD } from '../data/bandichhodVandana';
-import { LEGACY_NITNEM_ID_ALIASES, NITNEM_SECTION_STUBS } from '../data/nitnemData';
+import { NITNEM_SECTION_STUBS } from '../data/nitnemData';
 import { db } from '../lib/firebase';
 import { doc, getDoc, setDoc, onSnapshot, deleteField, collection, deleteDoc, query, limit } from 'firebase/firestore';
 import { mapCloudinaryToLocalAsset } from './offlineMediaStore';
@@ -107,6 +107,7 @@ export function numericalSortScore(a: any, b: any): number {
 }
 
 export type NitnemSectionScopeId =
+  | 'vandana'
   | 'prabhat'
   | 'sandhya'
   | 'gayatri'
@@ -120,6 +121,7 @@ export const NITNEM_SCOPE_META: Array<{
   categoryId: NonNullable<NitnemSection['majorCategoryId']>;
   title: { hi: string; pb: string; en: string };
 }> = [
+  { scope: 'vandana', categoryId: 'vandana', title: { hi: '०. बंदीछोड़ वंदना', pb: '੦. ਬੰਦੀਛੋੜ ਵੰਦਨਾ', en: '0. Bandichhod Vandana' } },
   { scope: 'prabhat', categoryId: 'prabhat-path', title: { hi: '१. प्रभात (प्रातः) पाठ', pb: '੧. ਪ੍ਰਭਾਤ (ਪ੍ਰਾਤਹ) ਪਾਠ', en: '1. Prabhat (Morning) Path' } },
   { scope: 'sandhya', categoryId: 'sandhya-path', title: { hi: '२. मूल संध्या पाठ', pb: '੨. ਮੂਲ ਸੰਧਿਆ ਪਾਠ', en: '2. Mool Sandhya (Evening) Path' } },
   { scope: 'gayatri', categoryId: 'gayatri', title: { hi: '३. गायत्री', pb: '੩. ਗਾਇਤਰੀ', en: '3. Gayatri Path' } },
@@ -164,16 +166,18 @@ export interface CanonicalNitnemChapter {
 
 export const NITNEM_CANONICAL_CHAPTERS: CanonicalNitnemChapter[] = (() => {
   const sectionOrderCounts = new Map<NitnemSectionScopeId, number>();
-  return NITNEM_SECTION_STUBS.map((sec, idx) => {
+  let nonVandanaGlobalOrder = 0;
+  return NITNEM_SECTION_STUBS.map((sec) => {
     const scope = getScopeFromCategoryId(sec.majorCategoryId);
     const nextSecOrder = (sectionOrderCounts.get(scope) || 0) + 1;
     sectionOrderCounts.set(scope, nextSecOrder);
+    const globalOrder = scope === 'vandana' ? 0 : ++nonVandanaGlobalOrder;
     const categoryTitleHi =
       typeof sec.majorCategoryTitle === 'string'
         ? sec.majorCategoryTitle
         : sec.majorCategoryTitle?.hi || getCategoryMetaForScope(scope).title.hi;
     return {
-      globalOrder: idx + 1,
+      globalOrder,
       sectionOrder: nextSecOrder,
       scope,
       categoryId: sec.majorCategoryId || getCategoryMetaForScope(scope).categoryId,
@@ -191,12 +195,6 @@ const CANONICAL_BY_SUB_OR_SEC_ID = new Map<string, CanonicalNitnemChapter>();
 for (const ch of NITNEM_CANONICAL_CHAPTERS) {
   CANONICAL_BY_SUB_OR_SEC_ID.set(ch.sectionId.toLowerCase(), ch);
   CANONICAL_BY_SUB_OR_SEC_ID.set(ch.subId.toLowerCase(), ch);
-}
-for (const [legacyId, canonicalId] of Object.entries(LEGACY_NITNEM_ID_ALIASES)) {
-  const matched = CANONICAL_BY_SUB_OR_SEC_ID.get(canonicalId.toLowerCase());
-  if (matched) {
-    CANONICAL_BY_SUB_OR_SEC_ID.set(legacyId.toLowerCase(), matched);
-  }
 }
 
 export function getNitnemCompositeKey(scope: NitnemSectionScopeId, chapterTitle: string): string {
@@ -257,6 +255,9 @@ export function parseNitnemScopeFromToken(token?: string): NitnemSectionScopeId 
   const compositePrefix = trimmed.includes('::') ? trimmed.split('::')[0] : '';
   const candidate = compositePrefix || trimmed;
 
+  if (candidate === 'vandana' || candidate === '1_vani_0_1' || candidate.startsWith('vandana-') || candidate.startsWith('vandana_')) {
+    return 'vandana';
+  }
   if (candidate === 'prabhat' || candidate === 'prabhat-path' || candidate.startsWith('prabhat-') || candidate.startsWith('prabhat_')) {
     return 'prabhat';
   }
@@ -306,6 +307,9 @@ function detectUnambiguousTitleScope(titleHi: string): NitnemSectionScopeId | nu
   const tAscii = toAsciiDigits(titleHi || '').trim().toLowerCase();
   if (!tAscii) return null;
 
+  if (tAscii.includes('बंदीछोड़') || tAscii.includes('bandichhod')) {
+    return 'vandana';
+  }
   // Check section-exclusive subjects BEFORE Prabhat (note: "प्रभात गायत्री" is Gayatri!)
   if (tAscii.includes('गायत्री') || tAscii.includes('gayatri') || tAscii.includes('महानिशा') || tAscii.includes('मध्याह्न') || tAscii.includes('मध्याहन')) {
     return 'gayatri';
@@ -2622,11 +2626,14 @@ export async function recoverNitnemSlotData(): Promise<{
   // Build canonical clean list strictly from nitnem_master_index + nitnem_clean (+ part2) & Bandichhod Vandana
   const canonicalBase = deduplicateSlotRawItems(1, stubItems, [BANDICHHOD_VANDANA_RECORD], true);
 
-  // Preserve only truly custom extra non-legacy, non-dummy chapters
+  // Preserve canonical NITNEM_SECTION_STUBS IDs and truly custom chapters, while discarding obsolete legacy Nitnem IDs
+  const canonicalIdSet = new Set(NITNEM_SECTION_STUBS.map((s) => s.id));
   const legacyPrefixRe = /^(?:prabhat|sandhya|gayatri|poonam|poono|laghu-poono|barsait|chalisa|barahmasi|teesa|tisa)[-_]/i;
   const customOnly = preExistingNonDummy.filter((item) => {
     const id = String(item?.id || '').trim();
-    return Boolean(id) && !legacyPrefixRe.test(id);
+    if (!id) return false;
+    if (canonicalIdSet.has(id)) return true;
+    return !legacyPrefixRe.test(id);
   });
   const canonicalCombined = deduplicateSlotRawItems(1, canonicalBase, customOnly, false);
   const cleanedCanonical = stripDummySlot1Items(canonicalCombined);
@@ -3155,8 +3162,8 @@ export function getSampleJsonForSlot(slotId: AdminGranthSlotId): string {
     return JSON.stringify(
       [
         {
-          id: 'prabhat-aarambh-vandana',
-          title: '१. मंगल वंदना (प्रभात पाठ)',
+          id: 'prabhat-1',
+          title: '१. आरंभ वंदना (प्रभात पाठ)',
           lines: [
             'सत्यनाम सतगुरु कबीर साहेब, आदि अनादि अनंत ।',
             'बंदगी साहेब पद कमल, मिटे सकल भव फंद ॥',
@@ -3888,6 +3895,7 @@ function normalizeRawVerseToGranthVerse(item: unknown, idx: number): GranthVerse
 }
 
 const NITNEM_CATEGORY_SCOPES = new Set([
+  'vandana',
   'prabhat',
   'prabhat-path',
   'sandhya',
@@ -4183,6 +4191,11 @@ const NITNEM_CATEGORY_DEFS: Array<{
   keywords: string[];
 }> = [
   {
+    id: 'vandana',
+    title: { hi: '०. बंदीछोड़ वंदना', pb: '੦. ਬੰਦੀਛੋੜ ਵੰਦਨਾ', en: '0. Bandichhod Vandana' },
+    keywords: ['बंदीछोड़', 'bandichhod', '1_vani_0_1', '0.'],
+  },
+  {
     id: 'prabhat-path',
     title: { hi: '१. प्रभात (प्रातः) पाठ', pb: '੧. ਪ੍ਰਭਾਤ (ਪ੍ਰਾਤਹ) ਪਾਠ', en: '1. Prabhat (Morning) Path' },
     keywords: ['प्रभात', 'प्रातः', 'prabhat', 'morning', 'सुमिरन', 'आरम्भ', 'वंदना', '1.'],
@@ -4237,16 +4250,13 @@ function inferNitnemCategory(ch: GranthChapter, fallbackIndex: number): { id: Ni
     }
   }
   const byIdx = NITNEM_CATEGORY_DEFS[fallbackIndex % NITNEM_CATEGORY_DEFS.length];
-  return byIdx ? { id: byIdx.id, title: byIdx.title } : { id: 'prabhat-path', title: NITNEM_CATEGORY_DEFS[0].title };
+  return byIdx ? { id: byIdx.id, title: byIdx.title } : { id: 'prabhat-path', title: NITNEM_CATEGORY_DEFS[1].title };
 }
 
 function buildNitnemSubIdToSectionIdMap(): Map<string, string> {
   const map = new Map<string, string>();
   for (const sec of NITNEM_SECTION_STUBS) {
     map.set(sec.id, sec.id);
-  }
-  for (const [legacyId, canonicalId] of Object.entries(LEGACY_NITNEM_ID_ALIASES)) {
-    map.set(legacyId, canonicalId);
   }
   return map;
 }

@@ -41,7 +41,7 @@ import {
   stripSmartPasteTags,
 } from '../utils/textSanitizer';
 
-const OFFICIAL_LOGO_URL = '/images/saheb_world_logo_main.jpg';
+const OFFICIAL_LOGO_URL = '/images/images/saheb_world_logo_main.webp';
 
 const SADHNA_CHECKIN_STORAGE_KEY = 'sahebworld_jantri_sadhna_checkins_v1';
 
@@ -605,7 +605,7 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
               <img
                 src={OFFICIAL_LOGO_URL}
                 onError={(e) => {
-                  e.currentTarget.src = '/saheb_world_logo_main.jpg';
+                  e.currentTarget.src = '/images/saheb_world_logo_main.webp';
                 }}
                 alt="Saheb World"
                 className="w-full h-full object-cover scale-[1.03]"

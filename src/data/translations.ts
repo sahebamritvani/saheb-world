@@ -1733,7 +1733,7 @@ export const translations: Record<Language, AppTranslations> = {
     resetPortraitBtn: 'Reset to Default Swaroop',
     customPortraitActive: 'Authentic Traditional Portrait Active',
     tilakAuthenticityNote: 'Traditional Kabir Panthi Tilak: Sacred white vertical mark (urdhva pundra) from forehead down the nose',
-    uploadPortraitHelp: 'If you wish to display your exact authentic temple or ashram portrait (such as kabir-saheb-wallpaper.jpg), upload it here.',
+    uploadPortraitHelp: 'If you wish to display your exact authentic temple or ashram portrait (such as kabir-saheb-wallpaper.webp), upload it here.',
     portraitUpdatedSuccess: 'Authentic portrait successfully updated and saved!',
     uploadChangeImageBtn: 'Upload / Change Image',
     uploadAuthenticPortraitTitle: 'Upload Authentic Portrait of Satguru Kabir Saheb',

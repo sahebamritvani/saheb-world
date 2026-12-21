@@ -760,7 +760,7 @@ Pure English essence...
           ? 'offline-media://video_sample_mp4'
           : mType === 'audio'
           ? 'offline-media://audio_sample_mp3'
-          : '/images/Charoyug_01.jpg';
+          : '/images/Charoyug_01.webp';
       const tagSample =
         slotNumber === 32
           ? 'satsang, video'

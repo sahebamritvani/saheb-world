@@ -777,7 +777,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                       <OfflineMediaImage
                         key={`${activeSlide.id}-${activeSlide.url}`}
                         src={activeSlide.url}
-                        fallbackSrc="/images/Satguru_ji_02.jpg"
+                        fallbackSrc="/images/Satguru_ji_02.webp"
                         alt={activeSlide.title || 'Satguru Kabir Saheb Divine Swaroop'}
                         onClick={() => {
                           sacredHaptics.lightTap();
@@ -891,7 +891,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                         >
                           <OfflineMediaImage
                             src={slide.url}
-                            fallbackSrc="/images/Satguru_ji_02.jpg"
+                            fallbackSrc="/images/Satguru_ji_02.webp"
                             alt={slide.title || `Darshan ${idx + 1}`}
                             className="w-full h-full object-contain"
                           />
@@ -2068,7 +2068,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                       <div className="aspect-[4/3] bg-gradient-to-b from-[#2C180B] via-[#3B2110] to-[#1A0E06] overflow-hidden relative flex items-center justify-center p-2">
                         <OfflineMediaImage
                           src={item.mediaUrl}
-                          fallbackSrc="/images/Satguru_ji_02.jpg"
+                          fallbackSrc="/images/Satguru_ji_02.webp"
                           alt={item.title}
                           loading="lazy"
                           decoding="async"
@@ -2193,7 +2193,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                         <OfflineMediaImage
                           key={`lightbox-${activeLightboxItem.id}`}
                           src={activeLightboxItem.mediaUrl}
-                          fallbackSrc="/images/Satguru_ji_02.jpg"
+                          fallbackSrc="/images/Satguru_ji_02.webp"
                           alt={activeLightboxItem.title}
                           className="max-h-[66vh] max-w-full object-contain rounded-xl"
                         />

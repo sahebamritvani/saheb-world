@@ -28,7 +28,7 @@ const DEDICATION_COPY: Record<
   hi: {
     topSalutation: '॥ सत्यनाम ॥',
     sectionTitle: 'पावन समर्पण एवं वसुधैव कुटुम्बकम्',
-    sakhiLine1: 'ना हम किया ना कर सके, ना करने योग सरीर।',
+    sakhiLine1: 'ना हम किया ना कर सके, ना करने जोग सरीर।',
     sakhiLine2: 'जो कुछ किया साहेब किया, कहत कबीर कबीर॥',
     meaningText:
       'हे साहेब! न तो हमने कुछ किया है और न ही यह शरीर स्वयं कुछ करने योग्य है; जो कुछ भी शुभ कार्य संपन्न हुआ है, वह केवल आपकी ही असीम कृपा से हुआ है।',
@@ -41,7 +41,7 @@ const DEDICATION_COPY: Record<
   pb: {
     topSalutation: '॥ ਸਤਯਨਾਮ ॥',
     sectionTitle: 'ਪਾਵਨ ਸਮਰਪਣ ਤੇ ਵਸੁਧੈਵ ਕੁਟੁੰਬਕਮ',
-    sakhiLine1: 'ਨਾ ਹਮ ਕੀਆ ਨਾ ਕਰ ਸਕੇ, ਨਾ ਕਰਨੇ ਯੋਗ ਸਰੀਰ।',
+    sakhiLine1: 'ਨਾ ਹਮ ਕੀਆ ਨਾ ਕਰ ਸਕੇ, ਨਾ ਕਰਨੇ ਜੋਗ ਸਰੀਰ।',
     sakhiLine2: 'ਜੋ ਕੁਛ ਕੀਆ ਸਾਹੇਬ ਕੀਆ, ਕਹਤ ਕਬੀਰ ਕਬੀਰ॥',
     meaningText:
       'ਹੇ ਸਾਹੇਬ! ਨਾ ਤਾਂ ਅਸੀਂ ਕੁਝ ਕੀਤਾ ਹੈ ਅਤੇ ਨਾ ਹੀ ਇਹ ਸਰੀਰ ਖੁਦ ਕੁਝ ਕਰਨ ਦੇ ਯੋਗ ਹੈ; ਜੋ ਕੁਝ ਵੀ ਸ਼ੁਭ ਕਾਰਜ ਸੰਪੰਨ ਹੋਇਆ ਹੈ, ਉਹ ਕੇਵਲ ਆਪ ਜੀ ਦੀ ਹੀ ਅਸੀਮ ਕਿਰਪਾ ਨਾਲ ਹੋਇਆ ਹੈ।',
@@ -54,8 +54,8 @@ const DEDICATION_COPY: Record<
   en: {
     topSalutation: '|| Satyanaam ||',
     sectionTitle: 'Sacred Dedication & Vasudhaiva Kutumbakam',
-    sakhiLine1: 'Naa ham kiyaa naa kar sake, naa karne yog sareer |',
-    sakhiLine2: 'Jo kuchh kiyaa Saheb kiyaa, kahat Kabir Kabir ||',
+    sakhiLine1: 'Neither did I do it nor could I; this body has no strength to act.',
+    sakhiLine2: 'Whatever has been done, Saheb alone did it, says Kabir.',
     meaningText:
       'O Saheb! Neither have we accomplished anything, nor is this mortal body capable on its own; whatever auspicious work has come to fruition is solely through Your boundless grace.',
     familyHeading: 'Vasudhaiva Kutumbakam — The Whole World Is One Family',

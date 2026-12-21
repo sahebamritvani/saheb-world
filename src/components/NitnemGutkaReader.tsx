@@ -59,7 +59,6 @@ import {
   CanonicalMasterChapter,
   CanonicalMasterSubChapter,
   NitnemMajorCategoryId,
-  resolveCanonicalNitnemSectionId,
   getSmartNitnemRecommendation,
   SmartNitnemRecommendation,
   getAllNitnemSectionsSync,
@@ -431,7 +430,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
   const [isLoadingCategoryData, setIsLoadingCategoryData] = useState<boolean>(false);
   const [selectedGranthCategory, setSelectedGranthCategory] = useState<string>('all');
   const [selectedSectionId, setSelectedSectionId] = useState<string>(() => {
-    if (initialSectionId) return resolveCanonicalNitnemSectionId(initialSectionId);
+    if (initialSectionId) return initialSectionId;
     const initial = getAllNitnemSectionsSync().filter(
       (s) => s.id !== '1_vani_0_1' && s.chapterNumber !== 0
     );
@@ -618,7 +617,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
   useEffect(() => {
     if (!initialSectionId) return;
     setSelectedGranthCategory('all');
-    setSelectedSectionId(resolveCanonicalNitnemSectionId(initialSectionId));
+    setSelectedSectionId(initialSectionId);
     setViewMode('reading');
     window.scrollTo({ top: 0, behavior: 'smooth' });
     onConsumeInitialSection?.();
@@ -629,7 +628,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
       const secId = (e as CustomEvent<{ sectionId?: string }>).detail?.sectionId;
       if (!secId) return;
       setSelectedGranthCategory('all');
-      setSelectedSectionId(resolveCanonicalNitnemSectionId(secId));
+      setSelectedSectionId(secId);
       setViewMode('reading');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -1427,12 +1426,12 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
     );
   }, [selectedGranthCategory]);
 
-  // Active section data with canonical alias normalization
+  // Active section data with canonical ID lookup
   const currentSection = useMemo<NitnemSection>(() => {
-    const resolvedId = resolveCanonicalNitnemSectionId(selectedSectionId);
+    const resolvedId = selectedSectionId || 'prabhat-1';
     let found =
-      canonicalSections.find((s) => s.id === resolvedId || s.id === selectedSectionId) ||
-      nitnemSections.find((s) => s.id === resolvedId || s.id === selectedSectionId);
+      canonicalSections.find((s) => s.id === resolvedId) ||
+      nitnemSections.find((s) => s.id === resolvedId);
     if (!found && resolvedId) {
       const normalized = resolvedId.toLowerCase().replace(/[-_]/g, '');
       found = canonicalSections.find(
@@ -1833,7 +1832,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
     setCompletedNextSectionInfo(null);
     activePlaybackCoordRef.current = { verseIdx: 0, lineIdx: 0 };
 
-    const canonicalId = resolveCanonicalNitnemSectionId(sectionId);
+    const canonicalId = sectionId || 'prabhat-1';
     explicitChapterResetRef.current = canonicalId;
     try {
       const storedRaw = localStorage.getItem('sahebworld_nitnem_scroll_position');

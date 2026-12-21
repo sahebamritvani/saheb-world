@@ -46,7 +46,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
       <img
         src="/pwa-maskable-512x512.png"
         onError={(e) => {
-          e.currentTarget.src = '/Saheb_World_icon.jpg';
+          e.currentTarget.src = '/images/saheb_world_logo_main.webp';
         }}
         alt=""
         aria-hidden="true"

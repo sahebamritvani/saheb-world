@@ -402,8 +402,8 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
         try {
           new Notification(title, {
             body,
-            icon: '/saheb_world_logo_main.jpg',
-            badge: '/saheb_world_logo_main.jpg',
+            icon: '/images/saheb_world_logo_main.webp',
+            badge: '/images/saheb_world_logo_main.webp',
           });
         } catch {}
       }
@@ -587,7 +587,7 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
 
     if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
       try {
-        new Notification(title, { body, icon: '/saheb_world_logo_main.jpg' });
+        new Notification(title, { body, icon: '/images/saheb_world_logo_main.webp' });
       } catch {}
     }
 

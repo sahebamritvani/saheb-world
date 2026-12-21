@@ -810,7 +810,7 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
   const [isCertModalOpen, setIsCertModalOpen] = useState(false);
   const [isGeneratingPng, setIsGeneratingPng] = useState(false);
   const [isSharingCert, setIsSharingCert] = useState(false);
-  const [logoSrc, setLogoSrc] = useState<string>('/Saheb_World_icon.webp');
+  const [logoSrc, setLogoSrc] = useState<string>('/images/saheb_world_logo_main.webp');
   const [swaroopImgError, setSwaroopImgError] = useState(false);
   const certCanvasRef = useRef<HTMLCanvasElement | null>(null);
 

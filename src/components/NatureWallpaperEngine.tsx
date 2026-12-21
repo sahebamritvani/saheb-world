@@ -22,7 +22,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { Sakhi, Language, SACRED_BRANDING } from '../types';
-import { translations } from '../data/translations';
+import { translations, getLocalizedGranthaName } from '../data/translations';
 import { sakhisDatabase } from '../data/sakhis';
 import { ADMIN_SLOTS_UPDATED_EVENT, getInjectedSggsVerses, getResolvedSakhisList } from '../services/adminSlotInjectorStore';
 import { RAW_CLEARED_TOMBSTONE, SAHEB_SLOT_UPDATED_EVENT, getSlotDeletedIds, isRawItemDeleted } from '../utils/sahebDataStore';
@@ -234,6 +234,8 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
     const incomingLines =
       activeLang === 'pb'
         ? incoming.moolGurmukhi
+        : activeLang === 'en' && incoming.bhavarth?.en
+        ? [incoming.bhavarth.en]
         : activeLang === 'en' && incoming.moolRoman?.length
         ? incoming.moolRoman
         : incoming.moolDevanagari;
@@ -420,25 +422,6 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
       useProceduralCanvas: true,
       accent: '#FBBF24',
       previewGradient: 'linear-gradient(135deg, #160904 0%, #39170A 50%, #682912 100%)',
-    },
-    {
-      id: 'saheb_app_icon',
-      category: 'dhams',
-      title:
-        activeLang === 'pb'
-          ? 'Saheb World ਸੁਨਹਿਰੀ ਪ੍ਰਤੀਕ'
-          : activeLang === 'en'
-          ? 'Saheb World Golden Emblem'
-          : 'Saheb World स्वर्ण प्रतीक',
-      sub:
-        activeLang === 'pb'
-          ? '।। ਸਤਯਨਾਮ ।। ਸ਼ਵੇਤ ਕਮਲ ਤੇ ਸੁਨਹਿਰੀ ਪ੍ਰਤੀਕ'
-          : activeLang === 'en'
-          ? 'Official Trilingual Golden Medallion on Lotus Lake'
-          : '।। सत्यनाम ।। श्वेत कमल सरोवर स्वर्ण पदक',
-      useProceduralCanvas: true,
-      accent: '#FACC15',
-      previewGradient: 'linear-gradient(135deg, #2D0A0A 0%, #5C1910 50%, #B45309 100%)',
     },
     {
       id: 'bandhavgarh_forest',
@@ -958,8 +941,8 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
     }
 
     if (!isLoaded) {
-      // 100% Offline Procedural Sacred Canvas Art
-      drawProceduralWallpaper(ctx, selectedPreset, width, height);
+      // 100% Offline Procedural Sacred Canvas Art (respects Border On/Off toggle)
+      drawProceduralWallpaper(ctx, selectedPreset, width, height, showCornerOrnaments);
     }
 
     if (textMode !== 'none') {
@@ -1041,7 +1024,8 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
         verseText = cleanColophonText([l1, l2].filter(Boolean).join('\n'));
         bhavarthText = ensureSatguruKabirSaheb(currentSakhi.bhavarth[activeLang] || currentSakhi.bhavarth.hi);
         const sakhiLabel = activeLang === 'pb' ? 'ਸਾਖੀ' : activeLang === 'en' ? 'Sakhi' : 'साखी';
-        categoryBadge = `${sakhiLabel} #${currentSakhi.number} • ${currentSakhi.grantha}`;
+        const localizedGrantha = getLocalizedGranthaName(currentSakhi.grantha, activeLang);
+        categoryBadge = `${sakhiLabel} #${currentSakhi.number} • ${localizedGrantha}`;
       } else if (textMode === 'sggs') {
         const lines =
           activeLang === 'pb'
@@ -1073,41 +1057,33 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
         ctx.fillText(categoryBadge, width / 2, height * 0.195, width - 160);
       }
 
-      // 6. MAIN VERSE TEXT (CENTER) with strict 2 lines & auto-fit horizontal scaling
+      // 6. MEASURE VERSE & BHAVARTH FIRST SO 9:16 & 1:1 ARE PERFECTLY CENTERED (No empty lower-half gap)
+      const safeBandTop = height * (categoryBadge ? 0.235 : 0.205);
+      const footerReservedTop = showBranding ? height - 155 : height - 110;
+      const safeBandHeight = Math.max(240, footerReservedTop - safeBandTop);
+
       const rawLines = verseText
         .split('\n')
         .map((l) => l.trim())
         .filter(Boolean);
 
-      let currentY = (aspectRatio === '1:1' ? height * 0.25 : height * 0.28);
+      const maxVerseWidth = width - 160;
+      let effectiveVerseFontSize = rawLines.length > 3
+        ? Math.max(22, Math.min(verseFontSize, 32))
+        : verseFontSize;
+      let visibleVerseLines: string[] = [];
+      let verseLineHeight = effectiveVerseFontSize * 1.48;
 
       if (rawLines.length > 0) {
-        const isLongPassage = rawLines.length > 3;
-        const baseVerseFontSize = isLongPassage
-          ? Math.max(22, Math.min(verseFontSize, 32))
-          : verseFontSize;
-
-        const maxVerseWidth = width - 160;
-
-        // Auto-fit check: smoothly scale down font size so every line fits horizontally
-        let effectiveVerseFontSize = baseVerseFontSize;
-        for (let testSize = baseVerseFontSize; testSize >= 20; testSize -= 1) {
+        for (let testSize = effectiveVerseFontSize; testSize >= 20; testSize -= 1) {
           ctx.font = `bold italic ${testSize}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif`;
-          const allFit = rawLines.every((l) => ctx.measureText(l).width <= maxVerseWidth);
-          if (allFit) {
+          if (rawLines.every((l) => ctx.measureText(l).width <= maxVerseWidth)) {
             effectiveVerseFontSize = testSize;
             break;
           }
           effectiveVerseFontSize = testSize;
         }
-
-        ctx.fillStyle = '#FFFFFF';
         ctx.font = `bold italic ${effectiveVerseFontSize}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif`;
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
-        ctx.shadowBlur = 12;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-
         const wrappedVerseLines: string[] = [];
         rawLines.forEach((rawLine) => {
           if (ctx.measureText(rawLine).width <= maxVerseWidth) {
@@ -1127,57 +1103,31 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
             if (cur) wrappedVerseLines.push(cur);
           }
         });
-
         const maxVerseDisplayLines = aspectRatio === '9:16' ? 8 : 5;
-        const visibleVerseLines = wrappedVerseLines.slice(0, maxVerseDisplayLines);
-        const lineHeight = effectiveVerseFontSize * (visibleVerseLines.length > 4 ? 1.32 : 1.48);
-        currentY = isLongPassage
-          ? (aspectRatio === '1:1' ? height * 0.23 : height * 0.255)
-          : (aspectRatio === '1:1' ? height * 0.25 : height * 0.28);
-        visibleVerseLines.forEach((ln) => {
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(ln.trim(), width / 2, currentY, maxVerseWidth);
-          currentY += lineHeight;
-        });
-
-        // Attribution Line right below Doha: "— सतगुरु कबीर साहेब" with crisp high contrast and no heavy blurry shadow
-        ctx.font = 'bold 24px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
-        ctx.fillStyle = accentColor;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(SACRED_SHARE_TEMPLATE.attribution[activeLang], width / 2, currentY + 12, maxVerseWidth);
-        currentY += 34;
-
-        ctx.shadowBlur = 0; // Reset shadow
+        visibleVerseLines = wrappedVerseLines.slice(0, maxVerseDisplayLines);
+        verseLineHeight = effectiveVerseFontSize * (visibleVerseLines.length > 4 ? 1.38 : 1.54);
       }
 
-      // 7. GLASSMORPHIC BHAVARTH CARD BOX (LOWER HALF - 100% Dynamic Auto-Fit, Zero Clipping)
+      const verseBlockHeight = visibleVerseLines.length > 0
+        ? visibleVerseLines.length * verseLineHeight + 52
+        : 0;
+
+      // Measure Bhavarth card height
+      const boxW = width - 160;
+      const boxX = 80;
+      const bhavarthLabel = activeLang === 'pb' ? 'ਭਾਵਾਰਥ:' : activeLang === 'en' ? 'Essence:' : 'भावार्थ:';
+      const titleHeight = 46;
+      const topPadding = 22;
+      const bottomPadding = 24;
+      const maxAllowedBoxH = Math.max(140, safeBandHeight - verseBlockHeight - (aspectRatio === '9:16' ? 120 : 48));
+
+      let curBhavarthFontSize = bhavarthFontSize;
+      let bLines: string[] = [];
+      let bLineHeight = curBhavarthFontSize * 1.56;
+      let finalBoxH = 0;
+
       if (bhavarthText) {
-        currentY += 18;
-        const boxW = width - 160;
-        const boxX = 80;
-
-        // Localized Bhavarth Label
-        const bhavarthLabel =
-          activeLang === 'pb'
-            ? 'ਭਾਵਾਰਥ:'
-            : activeLang === 'en'
-            ? 'Essence:'
-            : 'भावार्थ:';
-
-        const footerLimit = height * 0.82;
-        const maxAllowedBoxH = Math.max(140, footerLimit - currentY);
-        const titleHeight = 44;
-        const topPadding = 20;
-        const bottomPadding = 20;
-
         const bWords = bhavarthText.split(/\s+/).filter(Boolean);
-        let curBhavarthFontSize = bhavarthFontSize;
-        let bLines: string[] = [];
-        let bLineHeight = curBhavarthFontSize * 1.54;
-
-        // Auto-fit loop: dynamically scale down font size so 100% of the Bhavarth text fits safely without clipping
         while (curBhavarthFontSize >= 14) {
           ctx.font = `${curBhavarthFontSize}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif`;
           bLines = [];
@@ -1192,25 +1142,50 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
             }
           }
           if (curLine) bLines.push(curLine);
-
-          bLineHeight = curBhavarthFontSize * 1.54;
+          bLineHeight = curBhavarthFontSize * 1.56;
           const totalContentH = topPadding + titleHeight + (bLines.length * bLineHeight) + bottomPadding;
           if (totalContentH <= maxAllowedBoxH || curBhavarthFontSize <= 14) {
+            finalBoxH = Math.min(maxAllowedBoxH, Math.max(120, totalContentH));
             break;
           }
           curBhavarthFontSize -= 1;
         }
+      }
 
-        const dynamicBoxH = topPadding + titleHeight + (bLines.length * bLineHeight) + bottomPadding;
-        const finalBoxH = Math.min(maxAllowedBoxH, Math.max(120, dynamicBoxH));
-        const boxY = currentY;
+      const middleGap = verseBlockHeight > 0 && finalBoxH > 0
+        ? Math.min(aspectRatio === '9:16' ? 92 : 42, Math.max(24, (safeBandHeight - verseBlockHeight - finalBoxH) * 0.36))
+        : 0;
+      const totalGroupH = verseBlockHeight + middleGap + finalBoxH;
+      let currentY = safeBandTop + Math.max(0, (safeBandHeight - totalGroupH) / 2);
 
-        // Dark Glass Card Background
+      // Draw Verse lines
+      if (visibleVerseLines.length > 0) {
+        currentY += verseLineHeight * 0.5;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `bold italic ${effectiveVerseFontSize}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif`;
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
+        ctx.shadowBlur = 12;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        visibleVerseLines.forEach((ln) => {
+          ctx.fillText(ln.trim(), width / 2, currentY, maxVerseWidth);
+          currentY += verseLineHeight;
+        });
+
+        ctx.font = 'bold 24px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
+        ctx.fillStyle = accentColor;
+        ctx.fillText(SACRED_SHARE_TEMPLATE.attribution[activeLang], width / 2, currentY + 14, maxVerseWidth);
+        currentY += 52 - verseLineHeight * 0.5;
+        ctx.shadowBlur = 0;
+      }
+
+      // Draw Bhavarth Card Box
+      if (bhavarthText && finalBoxH > 0) {
+        const boxY = Math.min(footerReservedTop - finalBoxH, currentY + middleGap);
         ctx.fillStyle = `rgba(12, 10, 8, ${glassCardOpacity})`;
         ctx.strokeStyle = accentColor;
         ctx.lineWidth = 2;
-
-        // Safe rounded rect
         if (typeof ctx.roundRect === 'function') {
           ctx.beginPath();
           ctx.roundRect(boxX, boxY, boxW, finalBoxH, 20);
@@ -1221,28 +1196,19 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
           ctx.strokeRect(boxX, boxY, boxW, finalBoxH);
         }
 
-        // Bhavarth Label
         ctx.fillStyle = accentColor;
         ctx.font = 'bold 24px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(
-          bhavarthLabel,
-          width / 2,
-          boxY + topPadding + 22,
-          boxW - 48
-        );
+        ctx.fillText(bhavarthLabel, width / 2, boxY + topPadding + 20, boxW - 48);
 
-        // Bhavarth Lines
         ctx.fillStyle = '#FEF08A';
         ctx.font = `${curBhavarthFontSize}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-
-        let bY = boxY + topPadding + titleHeight + (curBhavarthFontSize * 0.7);
+        const bBodyTop = boxY + topPadding + titleHeight;
+        const bBodyH = finalBoxH - topPadding - titleHeight - bottomPadding;
+        const bTotalH = bLines.length * bLineHeight;
+        let bY = bBodyTop + Math.max(0, (bBodyH - bTotalH) / 2) + bLineHeight * 0.45;
         bLines.forEach((bl) => {
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
           ctx.fillText(bl.trim(), width / 2, bY, boxW - 48);
           bY += bLineHeight;
         });
@@ -1252,19 +1218,19 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
       if (showBranding) {
         const footerL1 =
           activeLang === 'pb'
-            ? 'ਸੌਜਨਯ: ਸਾਹੇਬ ਵਰਲਡ (Saheb World)'
+            ? 'ਸੌਜਨਯ: ਸਾਹੇਬ ਵਰਲਡ'
             : activeLang === 'en'
             ? 'Courtesy: Saheb World'
-            : 'सौजन्य: साहेब वर्ल्ड (Saheb World)';
+            : 'सौजन्य: साहेब वर्ल्ड';
 
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = accentColor;
         ctx.font = 'bold 22px "Noto Sans Devanagari", "Noto Sans Gurmukhi", sans-serif';
-        ctx.fillText(footerL1, width / 2, height - 110, width - 160);
+        ctx.fillText(footerL1, width / 2, height - 118, width - 160);
       }
 
-      drawSahebBandagiFooterOnCanvas(ctx, width / 2, height - 60, {
+      drawSahebBandagiFooterOnCanvas(ctx, width / 2, height - 68, {
         language: activeLang,
         color: '#FFFFFF',
         fontSize: 26,
@@ -1517,7 +1483,11 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                 </span>
               </label>
               <span className="text-[10px] text-amber-700 dark:text-amber-300 font-semibold bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
-                100% ऑफ़लाइन कैनवास HD
+                {activeLang === 'pb'
+                  ? '100% ਆਫਲਾਈਨ ਕੈਨਵਸ HD'
+                  : activeLang === 'en'
+                  ? '100% Offline Canvas HD'
+                  : '100% ऑफ़लाइन कैनवास HD'}
               </span>
             </div>
 
@@ -2079,22 +2049,37 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                   />
                 ))}
               </div>
+            </div>
 
-              <label className="flex items-center gap-2 cursor-pointer font-bold text-[11px] text-amber-950 dark:text-amber-200">
-                <input
-                  type="checkbox"
-                  checked={showCornerOrnaments}
-                  onChange={(e) => setShowCornerOrnaments(e.target.checked)}
-                  className="rounded text-amber-600 focus:ring-amber-500 w-4 h-4 cursor-pointer"
+            {/* One-Tap Border On / Off Toggle */}
+            <div
+              className="flex items-center justify-between p-3.5 rounded-2xl border mt-2"
+              style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
+            >
+              <span className="text-xs sm:text-sm font-serif font-bold text-amber-950 dark:text-amber-200">
+                {activeLang === 'pb'
+                  ? `ਬਾਰਡਰ: ${showCornerOrnaments ? 'ਚਾਲੂ' : 'ਬੰਦ'}`
+                  : activeLang === 'en'
+                  ? `Border: ${showCornerOrnaments ? 'On' : 'Off'}`
+                  : `बॉर्डर: ${showCornerOrnaments ? 'चालू' : 'बंद'}`}
+              </span>
+              <button
+                type="button"
+                aria-pressed={showCornerOrnaments}
+                onClick={() => {
+                  sacredHaptics.lightTap();
+                  setShowCornerOrnaments((prev) => !prev);
+                }}
+                className={`w-12 h-6 rounded-full transition-colors relative p-1 cursor-pointer ${
+                  showCornerOrnaments ? 'bg-[#6B1D1D]' : 'bg-gray-400 dark:bg-gray-600'
+                }`}
+              >
+                <div
+                  className={`w-4 h-4 rounded-full bg-white transition-transform ${
+                    showCornerOrnaments ? 'translate-x-6' : 'translate-x-0'
+                  }`}
                 />
-                <span>
-                  {activeLang === 'pb'
-                    ? 'ਸੁਨਹਿਰੀ ਬਾਰਡਰ ਤੇ ਕੋਨੇ ਦੀ ਸਜਾਵਟ'
-                    : activeLang === 'en'
-                    ? 'Golden Border & Corner Ornaments'
-                    : 'स्वर्ण बॉर्डर व कोना आभूषण'}
-                </span>
-              </label>
+              </button>
             </div>
           </div>
         </div>

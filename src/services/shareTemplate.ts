@@ -220,7 +220,7 @@ export async function renderStandardDohaCanvas(
   try {
     const img = new Image();
     img.crossOrigin = 'anonymous';
-    img.src = '/Saheb_World_icon.jpg';
+    img.src = '/images/saheb_world_logo_main.webp';
     await new Promise((resolve) => {
       img.onload = resolve;
       img.onerror = resolve;

@@ -96,7 +96,8 @@ ctx.fillRect(0, 0, width, height);
 export function drawRoyalBhojpatraArt(
 ctx: CanvasRenderingContext2D,
 width: number,
-height: number
+height: number,
+showBorder: boolean = true
 ): void {
 const bg = ctx.createRadialGradient(
 width / 2,
@@ -112,12 +113,15 @@ bg.addColorStop(1, '#E5CFA8');
 ctx.fillStyle = bg;
 ctx.fillRect(0, 0, width, height);
 drawSubtleMandalaWatermark(ctx, width / 2, height * 0.48, Math.min(width, height) * 0.34, 'rgba(180, 83, 9, 0.08)');
+if (showBorder) {
 drawRoyalFiligreeFrame(ctx, width, height, 'rgba(180, 83, 9, 0.55)', '#B45309');
+}
 }
 export function drawImperialMaroonArt(
 ctx: CanvasRenderingContext2D,
 width: number,
-height: number
+height: number,
+showBorder: boolean = true
 ): void {
 const bg = ctx.createRadialGradient(
 width / 2,
@@ -133,12 +137,15 @@ bg.addColorStop(1, '#1A0307');
 ctx.fillStyle = bg;
 ctx.fillRect(0, 0, width, height);
 drawSubtleMandalaWatermark(ctx, width / 2, height * 0.48, Math.min(width, height) * 0.36, 'rgba(253, 224, 71, 0.07)');
+if (showBorder) {
 drawRoyalFiligreeFrame(ctx, width, height, 'rgba(251, 191, 36, 0.65)', '#FDE047');
+}
 }
 export function drawSatlokDivyaDhamArt(
 ctx: CanvasRenderingContext2D,
 width: number,
-height: number
+height: number,
+showBorder: boolean = true
 ): void {
 const bg = ctx.createLinearGradient(0, 0, 0, height);
 bg.addColorStop(0, '#FFFBEB');
@@ -154,12 +161,15 @@ halo.addColorStop(1, 'rgba(245, 158, 11, 0)');
 ctx.fillStyle = halo;
 ctx.fillRect(0, 0, width, height);
 drawSubtleMandalaWatermark(ctx, width / 2, height * 0.48, Math.min(width, height) * 0.34, 'rgba(180, 83, 9, 0.09)');
+if (showBorder) {
 drawRoyalFiligreeFrame(ctx, width, height, 'rgba(180, 83, 9, 0.6)', '#B45309');
+}
 }
 export function drawWhiteLotusSanctuaryArt(
 ctx: CanvasRenderingContext2D,
 width: number,
-height: number
+height: number,
+showBorder: boolean = true
 ): void {
 const bg = ctx.createRadialGradient(
 width / 2,
@@ -185,12 +195,15 @@ ctx.beginPath();
 ctx.arc(lx, ly, width * 0.38, 0, Math.PI * 2);
 ctx.fill();
 drawSubtleMandalaWatermark(ctx, width / 2, height * 0.46, Math.min(width, height) * 0.34, 'rgba(253, 224, 71, 0.07)');
+if (showBorder) {
 drawRoyalFiligreeFrame(ctx, width, height, 'rgba(251, 191, 36, 0.58)', '#FDE047');
+}
 }
 export function drawKabirChauraKashiArt(
 ctx: CanvasRenderingContext2D,
 width: number,
-height: number
+height: number,
+showBorder: boolean = true
 ): void {
 const bg = ctx.createLinearGradient(0, 0, 0, height);
 bg.addColorStop(0, '#2C1409');
@@ -204,7 +217,9 @@ warmGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
 ctx.fillStyle = warmGlow;
 ctx.fillRect(0, 0, width, height);
 drawSubtleMandalaWatermark(ctx, width / 2, height * 0.48, Math.min(width, height) * 0.35, 'rgba(253, 224, 71, 0.08)');
+if (showBorder) {
 drawRoyalFiligreeFrame(ctx, width, height, 'rgba(245, 158, 11, 0.62)', '#FBBF24');
+}
 }
 export const drawLahartaraPondArt = drawWhiteLotusSanctuaryArt;
 export const drawMagharDhamArt = drawImperialMaroonArt;
@@ -213,18 +228,19 @@ export function drawProceduralWallpaper(
 ctx: CanvasRenderingContext2D,
 preset: string,
 width: number,
-height: number
+height: number,
+showBorder: boolean = true
 ): void {
 const key = (preset || '').toLowerCase();
 if (key.includes('bhojpatra') || key.includes('parchment') || key.includes('light')) {
-drawRoyalBhojpatraArt(ctx, width, height);
+drawRoyalBhojpatraArt(ctx, width, height, showBorder);
 } else if (key.includes('satlok') || key.includes('dawn') || key.includes('sunrise') || key.includes('golden')) {
-drawSatlokDivyaDhamArt(ctx, width, height);
+drawSatlokDivyaDhamArt(ctx, width, height, showBorder);
 } else if (key.includes('lotus') || key.includes('lahartara') || key.includes('emerald') || key.includes('nature') || key.includes('forest')) {
-drawWhiteLotusSanctuaryArt(ctx, width, height);
+drawWhiteLotusSanctuaryArt(ctx, width, height, showBorder);
 } else if (key.includes('kashi') || key.includes('chaura') || key.includes('sandstone') || key.includes('samadhi')) {
-drawKabirChauraKashiArt(ctx, width, height);
+drawKabirChauraKashiArt(ctx, width, height, showBorder);
 } else {
-drawImperialMaroonArt(ctx, width, height);
+drawImperialMaroonArt(ctx, width, height, showBorder);
 }
-                 }
+}

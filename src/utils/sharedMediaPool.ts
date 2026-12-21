@@ -43,7 +43,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'charoyug-01',
     order: 0,
-    imageUrl: '/images/Charoyug_01.jpg',
+    imageUrl: '/images/Charoyug_01.webp',
     tags: ['darshan', 'wallpaper', 'teerth', 'charo-yug'],
     title: {
       hi: 'चारों युगों में सतगुरु कबीर साहेब दिव्य प्रकटन',
@@ -59,7 +59,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'charo_yug_sahebji_01',
     order: 1,
-    imageUrl: '/images/charo_yug_sahebji_01.jpg',
+    imageUrl: '/images/charo_yug_sahebji_01.webp',
     tags: ['darshan', 'wallpaper', 'teerth', 'charo-yug'],
     title: {
       hi: 'चारों युगों में साहेब जी के पावन दर्शन',
@@ -75,7 +75,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'satguru-ji-02',
     order: 2,
-    imageUrl: '/images/Satguru_ji_02.jpg',
+    imageUrl: '/images/Satguru_ji_02.webp',
     tags: ['darshan', 'wallpaper', 'teerth'],
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन २ — करुणा एवं भक्ति स्वरूप',
@@ -91,7 +91,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'satguru-ji-03',
     order: 3,
-    imageUrl: '/images/Satguru_ji_03.jpg',
+    imageUrl: '/images/Satguru_ji_03.webp',
     tags: ['darshan', 'wallpaper', 'teerth'],
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन ३ — परम पावन स्वरूप झांकी',
@@ -107,7 +107,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'satguru-ji-04',
     order: 4,
-    imageUrl: '/images/Satguruji_04.jpg',
+    imageUrl: '/images/Satguruji_04.webp',
     tags: ['darshan', 'wallpaper', 'teerth'],
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन ४ — अनंत ज्ञान एवं ध्यान स्वरूप',
@@ -123,7 +123,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'satguru-ji-05',
     order: 5,
-    imageUrl: '/images/Satguru_ji_05.jpg',
+    imageUrl: '/images/Satguru_ji_05.webp',
     tags: ['darshan', 'wallpaper', 'teerth'],
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन ५ — पावन साधना कक्ष झांकी',
@@ -139,7 +139,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'sahebji-20',
     order: 6,
-    imageUrl: '/images/Sahebji_20.jpg',
+    imageUrl: '/images/Sahebji_20.webp',
     tags: ['darshan', 'wallpaper', 'teerth', 'acharya-parampara'],
     title: {
       hi: 'सतगुरु कबीर साहेब एवं पावन आचार्य परंपरा दर्शन',
@@ -155,7 +155,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'ulta-variksh',
     order: 7,
-    imageUrl: '/images/Ulta_variksh.jpg',
+    imageUrl: '/images/Ulta_variksh.webp',
     tags: ['darshan', 'wallpaper', 'teerth', 'siddhant'],
     title: {
       hi: 'उल्टा वृक्ष — सतगुरु कबीर साहेब मूल सिद्धांत चित्रण',
@@ -264,7 +264,23 @@ export function getSharedImagePool(options: {
 
   const mergedByKey = new Map<string, SharedPoolImageItem>();
 
+  const isProtectedLogoOrSeal = (candidate: SharedPoolImageItem): boolean => {
+    const id = (candidate.id || '').toLowerCase();
+    const url = (candidate.imageUrl || '').toLowerCase();
+    const tags = candidate.tags || [];
+    if (
+      /saheb[_-]?world[_-]?logo|saheb[_-]?world[_-]?icon|^seal[_-]?0?[123]|^sm_seal_|^sm_logo_main/.test(id) ||
+      /saheb[_-]?world[_-]?logo|saheb[_-]?world[_-]?icon|\/seal[_-]?0?[123]\./.test(url) ||
+      tags.includes('seal') ||
+      tags.includes('emblem')
+    ) {
+      return true;
+    }
+    return false;
+  };
+
   const upsertPoolItem = (candidate: SharedPoolImageItem) => {
+    if (isProtectedLogoOrSeal(candidate)) return;
     const rawUrlKey = candidate.imageUrl ? mapCloudinaryToLocalAsset(candidate.imageUrl).toLowerCase() : '';
     const dedupeKey = rawUrlKey || `id::${candidate.id}`;
     const existing = mergedByKey.get(dedupeKey);
@@ -299,7 +315,7 @@ export function getSharedImagePool(options: {
     const isLegacySatguru1 =
       it.id === 'satguru-ji-01' ||
       /Satguru(?:_ji)?[_\s-]*0?1(?=[._/?#-]|$)|Satguru%20_?0?1/i.test(rawCandidateFromItem);
-    const rawUrlCandidate = isLegacySatguru1 ? '/images/Charoyug_01.jpg' : rawCandidateFromItem;
+    const rawUrlCandidate = isLegacySatguru1 ? '/images/Charoyug_01.webp' : rawCandidateFromItem;
     const optimizedUrl = rawUrlCandidate ? mapCloudinaryToLocalAsset(rawUrlCandidate) : undefined;
     const svgType = (it.raw?.sacredSvgType as SharedPoolImageItem['sacredSvgType']) || undefined;
     if (!optimizedUrl && !svgType) return;
@@ -440,7 +456,7 @@ export function getSharedImagePool(options: {
     const charoyugSeed = SACRED_WALLPAPER_POOL_SEED[0];
     const effectiveId = isLegacySatguru1 ? charoyugSeed.id : it.id;
     const rawUrlCandidate = isLegacySatguru1
-      ? '/images/Charoyug_01.jpg'
+      ? '/images/Charoyug_01.webp'
       : rawFromItem;
     const optimizedUrl = mapCloudinaryToLocalAsset(rawUrlCandidate);
     seenSlot60Ids.add(it.id);

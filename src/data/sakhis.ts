@@ -80,7 +80,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
     text: {
       hi: 'गुरु गोविंद दोऊ खड़े, काके लागूं पाँय ।\nबलिहारी गुरु आपने, गोविंद दियो बताय ॥',
       pb: 'ਗੁਰੂ ਗੋਵਿੰਦ ਦੋਊ ਖੜੇ, ਕਾਕੇ ਲਾਗੂੰ ਪਾਂਯ ।\nਬਲਿਹਾਰੀ ਗੁਰੂ ਆਪਨੇ, ਗੋਵਿੰਦ ਦੀਓ ਬਤਾਯ ॥',
-      en: 'Guru Govind do-oo khade, kaake laagun paan-y |\nBalihari Guru aapne, Govind diyo bataay ||',
+      en: 'Guru and God both stand before me, at whose feet should I bow?\nGlory unto the Satguru, who showed me the way to God.',
     },
     transliteration: 'Guru Govinda do-u khade, kake lagu paye. Balihari Guru aapne, Govind diyo bataye.',
     bhavarth: {
@@ -247,12 +247,12 @@ const INITIAL_SAKHIS: Sakhi[] = [
       en: 'Glory of Satguru & Surrender (Samarpan)',
     },
     text: {
-      hi: 'ना हम किया ना कर सके, ना करने योग सरीर।\nजो कुछ किया साहेब किया, कहत कबीर कबीर॥',
-      pb: 'ਨਾ ਹਮ ਕੀਆ ਨਾ ਕਰ ਸਕੇ, ਨਾ ਕਰਨੇ ਯੋਗ ਸਰੀਰ।\nਜੋ ਕੁਛ ਕੀਆ ਸਾਹੇਬ ਕੀਆ, ਕਹਤ ਕਬੀਰ ਕਬੀਰ॥',
-      en: 'Naa ham kiyaa naa kar sake, naa karne yog sareer |\nJo kuchh kiyaa Saheb kiyaa, kahat Kabir Kabir ||',
+      hi: 'ना हम किया ना कर सके, ना करने जोग सरीर।\nजो कुछ किया साहेब किया, कहत कबीर कबीर॥',
+      pb: 'ਨਾ ਹਮ ਕੀਆ ਨਾ ਕਰ ਸਕੇ, ਨਾ ਕਰਨੇ ਜੋਗ ਸਰੀਰ।\nਜੋ ਕੁਛ ਕੀਆ ਸਾਹੇਬ ਕੀਆ, ਕਹਤ ਕਬੀਰ ਕਬੀਰ॥',
+      en: 'Neither did I do it nor could I; this body has no strength to act.\nWhatever has been done, Saheb alone did it, says Kabir.',
     },
     transliteration:
-      'Naa ham kiyaa naa kar sake, naa karne yog sareer. Jo kuchh kiyaa Saheb kiyaa, kahat Kabir Kabir.',
+      'Naa ham kiyaa naa kar sake, naa karne jog sareer. Jo kuchh kiyaa Saheb kiyaa, kahat Kabir Kabir.',
     bhavarth: {
       hi: 'हे साहेब! न तो हमने कुछ किया है और न ही यह शरीर स्वयं कुछ करने योग्य है; जो कुछ भी शुभ कार्य संपन्न हुआ है, वह केवल आपकी ही असीम कृपा से हुआ है। सच्चा साधक सदा कर्तापन के अहंकार से मुक्त होकर प्रत्येक सत्कर्म का श्रेय अपने सतगुरु कबीर साहेब के चरणों में समर्पित करता है।',
       pb: 'ਹੇ ਸਾਹੇਬ! ਨਾ ਤਾਂ ਅਸੀਂ ਕੁਝ ਕੀਤਾ ਹੈ ਅਤੇ ਨਾ ਹੀ ਇਹ ਸਰੀਰ ਖੁਦ ਕੁਝ ਕਰਨ ਦੇ ਯੋਗ ਹੈ; ਜੋ ਕੁਝ ਵੀ ਸ਼ੁਭ ਕਾਰਜ ਸੰਪੰਨ ਹੋਇਆ ਹੈ, ਉਹ ਕੇਵਲ ਆਪ ਜੀ ਦੀ ਹੀ ਅਸੀਮ ਕਿਰਪਾ ਨਾਲ ਹੋਇਆ ਹੈ। ਸੱਚਾ ਸਾਧਕ ਕਰਤਾਪਨ ਦੇ ਹੰਕਾਰ ਤੋਂ ਮੁਕਤ ਰਹਿ ਕੇ ਹਰ ਸਤਕਰਮ ਦਾ ਸਿਹਰਾ ਸਤਗੁਰੂ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਿਤ ਕਰਦਾ ਹੈ।',
@@ -261,18 +261,18 @@ const INITIAL_SAKHIS: Sakhi[] = [
     wordMeanings: {
       hi: [
         { word: 'ना हम किया (Naa ham kiyaa)', meaning: 'मैंने स्वयं कुछ नहीं किया (कर्ताभाव से रहित)' },
-        { word: 'करने योग सरीर (Karne yog sareer)', meaning: 'यह नश्वर शरीर अपने बल पर कुछ करने योग्य नहीं' },
+        { word: 'करने जोग सरीर (Karne jog sareer)', meaning: 'यह नश्वर शरीर अपने बल पर कुछ करने योग्य नहीं' },
         { word: 'साहेब किया (Saheb kiyaa)', meaning: 'जो कुछ भी शुभ हुआ वह केवल सतगुरु साहेब की दया से हुआ' },
         { word: 'कहत कबीर (Kahat Kabir)', meaning: 'सतगुरु कबीर साहेब का अटल सत्य उपदेश' },
       ],
       pb: [
         { word: 'ਨਾ ਹਮ ਕੀਆ (Naa ham kiyaa)', meaning: 'ਅਸੀਂ ਆਪਣੇ ਆਪ ਕੁਝ ਨਹੀਂ ਕੀਤਾ' },
-        { word: 'ਕਰਨੇ ਯੋਗ ਸਰੀਰ (Karne yog sareer)', meaning: 'ਇਹ ਸਰੀਰ ਖੁਦ ਕੁਝ ਕਰਨ ਦੇ ਸਮਰੱਥ ਨਹੀਂ' },
+        { word: 'ਕਰਨੇ ਜੋਗ ਸਰੀਰ (Karne jog sareer)', meaning: 'ਇਹ ਸਰੀਰ ਖੁਦ ਕੁਝ ਕਰਨ ਦੇ ਸਮਰੱਥ ਨਹੀਂ' },
         { word: 'ਸਾਹੇਬ ਕੀਆ (Saheb kiyaa)', meaning: 'ਜੋ ਕੁਝ ਵੀ ਭਲਾ ਹੋਇਆ ਉਹ ਸਾਹੇਬ ਜੀ ਦੀ ਕਿਰਪਾ ਨਾਲ ਹੋਇਆ' },
       ],
       en: [
         { word: 'Naa ham kiyaa', meaning: 'Not done by the individual ego' },
-        { word: 'Karne yog sareer', meaning: 'This mortal frame is powerless on its own' },
+        { word: 'Karne jog sareer', meaning: 'This mortal frame is powerless on its own' },
         { word: 'Saheb kiyaa', meaning: 'Accomplished purely by the Divine Grace of Saheb' },
       ],
     },
@@ -332,7 +332,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
     text: {
       hi: 'पोथी पढ़ि पढ़ि जग मुआ, पंडित भया न कोय ।\nढाई आखर प्रेम का, पढ़े सो पंडित होय ॥',
       pb: 'ਪੋਥੀ ਪੜ੍ਹ ਪੜ੍ਹ ਜਗ ਮੁਆ, ਪੰਡਿਤ ਭਯਾ ਨ ਕੋਯ ।\nਢਾਈ ਆਖਰ ਪ੍ਰੇਮ ਕਾ, ਪੜ੍ਹੇ ਸੋ ਪੰਡਿਤ ਹੋਯ ॥',
-      en: 'Pothi padhi padhi jag mua, pandit bhaya na koy |\nDhai aakhar prem ka, padhe so pandit hoy ||',
+      en: 'Reading thick books the world perished, yet none became truly wise.\nOne who reads the two-and-a-half letters of love is truly enlightened.',
     },
     transliteration: 'Pothi padhi padhi jag mua, pandit bhaya na koy. Dhai aakhar prem ka, padhe so pandit hoy.',
     bhavarth: {
@@ -495,7 +495,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
     text: {
       hi: 'माटी कहे कुम्हार से, तू क्या रूँदे मोहि ।\nएक दिन ऐसा आएगा, मैं रूँदूंगी तोहि ॥',
       pb: 'ਮਾਟੀ ਕਹੈ ਕੁਮ੍ਹਾਰ ਸੇ, ਤੂ ਕਿਆ ਰੂੰਦੈ ਮੋਹਿ ।\nਇਕ ਦਿਨ ਐਸਾ ਆਏਗਾ, ਮੈਂ ਰੂੰਦੂੰਗੀ ਤੋਹਿ ॥',
-      en: 'Maati kahe kumhaar se, tu kya roonde mohi |\nEk din aisa aayega, main roondoongi tohi ||',
+      en: 'The clay says to the potter, why do you trample me today?\nA day shall come when I shall trample you beneath.',
     },
     transliteration: 'Mati kahe kumhar se, tu kya ronde mohi. Ek din aisa aayega, main rondungi tohi.',
     bhavarth: {
@@ -658,7 +658,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
     text: {
       hi: 'माला फेरत जुग भया, फिरा न मन का फेर ।\nकर का मनका डारि दे, मन का मनका फेर ॥',
       pb: 'ਮਾਲਾ ਫੇਰਤ ਜੁਗ ਭਯਾ, ਫਿਰਾ ਨ ਮਨ ਕਾ ਫੇਰ ।\nਕਰ ਕਾ ਮਨਕਾ ਡਾਰਿ ਦੇ, ਮਨ ਕਾ ਮਨਕਾ ਫੇਰ ॥',
-      en: 'Maala pherat jug bhaya, phira na man ka pher |\nKar ka manka daari de, man ka manka pher ||',
+      en: 'Ages passed turning the rosary beads, yet the mind did not turn.\nSet aside the wooden beads and turn the bead of your mind.',
     },
     transliteration: 'Mala pheyrat jug bhaya, phira na man ka pher. Kar ka manka dari de, man ka manka pher.',
     bhavarth: {
@@ -821,7 +821,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
     text: {
       hi: 'साँच बराबर तप नहीं, झूठ बराबर पाप ।\nजाके हिरदै साँच है, ताके हिरदै आप ॥',
       pb: 'ਸਾਂਚ ਬਰਾਬਰ ਤਪ ਨਹੀਂ, ਝੂਠ ਬਰਾਬਰ ਪਾਪ ।\nਜਾਕੇ ਹਿਰਦੈ ਸਾਂਚ ਹੈ, ਤਾਕੇ ਹਿਰਦੈ ਆਪ ॥',
-      en: 'Saanch baraabar tap nahin, jhooth baraabar paap |\nJaake hirdai saanch hai, taake hirdai aap ||',
+      en: 'No austerity equals Truth, and no sin equals falsehood.\nIn whose heart Truth dwells, there the Supreme Lord abides.',
     },
     transliteration: 'Sanch barabar tap nahi, jhooth barabar paap. Jaake hirde sanch hai, take hirde aap.',
     bhavarth: {
@@ -980,7 +980,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
     text: {
       hi: 'जिन गुर जैसा जाण्या, तिन कूं तैसा लाभ ।\nओस प्यास न भाजसी, जब लगि धसै न आभ ॥',
       pb: 'ਜਿਨ ਗੁਰ ਜੈਸਾ ਜਾਣਿਆ, ਤਿਨ ਕੂੰ ਤੈਸਾ ਲਾਭ ।\nਓਸ ਪਿਆਸ ਨ ਭਾਜਸੀ, ਜਬ ਲਗਿ ਧਸੈ ਨ ਆਭ ॥',
-      en: 'Jin Gur jaisa jaanya, tin koon taisa laabh |\nOas pyaas na bhaajasi, jab lagi dhasai na aabh ||',
+      en: 'As one recognizes the Satguru, so is the grace one receives.\nDew cannot quench thirst until one dives deep into the river.',
     },
     transliteration: 'Jina Gura jaisa janya, tina kun taisa labha. Osa pyasa na bhajasi, jaba lagi dhasai na abha.',
     bhavarth: {
@@ -1091,7 +1091,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
     text: {
       hi: 'अक्षर पुरुष एक पेड़ है, निरंजन वाकी डार ।\nतीनों देवा शाखा हैं, पात रूप संसार ॥',
       pb: 'ਅਕਸ਼ਰ ਪੁਰੁਸ਼ ਏਕ ਪੇੜ ਹੈ, ਨਿਰੰਜਨ ਵਾਕੀ ਡਾਰ ।\nਤੀਨੋਂ ਦੇਵਾ ਸਾਖਾ ਹੈਂ, ਪਾਤ ਰੂਪ ਸੰਸਾਰ ॥',
-      en: 'Akshar Purush ek ped hai, Niranjan vaaki daar |\nTeeno Deva shaakha hain, paat roop sansar ||',
+      en: 'Akshar Purush is one tree, and Niranjan is its branch;\nThe three deities are its twigs, and the world is its leaves.',
     },
     transliteration: 'Akshara Purusha eka peda hai, Niranjana vaki dara. Tino Deva shakha hain, pata rupa sansara.',
     bhavarth: {
@@ -1174,7 +1174,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
     text: {
       hi: 'माया महा ठगिनी हम जानी ।\nतिरगुन फाँस लिए कर डोलै, बोलै मधुरी बानी ॥',
       pb: 'ਮਾਇਆ ਮਹਾ ਠਗਿਨੀ ਹਮ ਜਾਨੀ ।\nਤਿਰਗੁਨ ਫਾਂਸ ਲੀਏ ਕਰ ਡੋਲੈ, ਬੋਲੈ ਮਧੁਰੀ ਬਾਨੀ ॥',
-      en: 'Maya maha thagini hum jaani |\nTirgun phans liye kar doley, boley madhuri baani ||',
+      en: 'I have recognized Maya to be the great deceiver;\nHolding the noose of three gunas, she speaks sweetly while wandering.',
     },
     transliteration: 'Maya maha thagini ham jani. Tirguna phansa liye kara doley, boley madhuri bani.',
     bhavarth: {

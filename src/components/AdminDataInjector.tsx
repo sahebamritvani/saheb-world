@@ -35,7 +35,18 @@ import {
   Video,
   Cloud,
   Wand2,
+  Github,
+  KeyRound,
+  Loader2,
+  ExternalLink,
 } from 'lucide-react';
+import {
+  clearGitHubToken,
+  GitHubSyncConfig,
+  loadGitHubSyncConfig,
+  publishAdminOverridesToGitHub,
+  saveGitHubSyncConfig,
+} from '../services/githubPublishService';
 import { SakhiVideoStudio } from './SakhiVideoStudio';
 import { AdminSakhiCardGenerator } from './AdminSakhiCardGenerator';
 import { Language } from '../types';
@@ -980,6 +991,17 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
   const [isPushingCloud, setIsPushingCloud] = useState<boolean>(false);
   const [cloudSyncStatus, setCloudSyncStatus] = useState<string | null>(null);
 
+  // GitHub Direct-Publish (Permanent APK Sync) state
+  const [githubConfig, setGithubConfig] = useState<GitHubSyncConfig>(() => loadGitHubSyncConfig());
+  const [isGitHubPanelExpanded, setIsGitHubPanelExpanded] = useState<boolean>(false);
+  const [isPublishingGitHub, setIsPublishingGitHub] = useState<boolean>(false);
+  const [githubPublishBanner, setGithubPublishBanner] = useState<{
+    type: 'success' | 'error';
+    text: string;
+    commitUrl?: string;
+  } | null>(null);
+  const [githubTokenNotice, setGithubTokenNotice] = useState<string | null>(null);
+
   // Offline Media & Local Asset Manager state for Slot #14 / visual slots
   const [slotMediaImages, setSlotMediaImages] = useState<SlotMediaImageItem[]>([]);
   const [newMediaUrl, setNewMediaUrl] = useState<string>('');
@@ -1428,7 +1450,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
     setEditingBuiltinSource(false);
     setEditingRawOrder(undefined);
     setItemSearchQuery('');
-    setVisibleUnifiedCount(40);
+    setVisibleUnifiedCount(selectedSlotId === 'slot-1-nitnem' ? 120 : 40);
     setNitnemFormSectionScope('prabhat');
     setNitnemSelectedStubId('');
     setSectionTitleInput('');
@@ -2746,18 +2768,23 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
       }).catch(() => {});
     }
 
-    const audioExtra = isAudioSlot || isVideoSlot
-      ? {
-          mediaType: isVideoSlot ? 'video' : 'audio',
-          ...(trimmedAudioUrl ? { mediaUrl: trimmedAudioUrl } : {}),
-          artist: sanitizeSacredText(sectionAudioArtistInput.trim() || 'पूज्य पंथ श्री हुजूर आचार्य श्री'),
-          duration: sectionAudioDurationInput.trim() || (isVideoSlot ? 'MP4 सत्संग' : '05:00'),
-          category: isVideoSlot ? 'amritvani' : sectionAudioCategoryInput,
-        }
-      : undefined;
+    const audioExtra =
+      isAudioSlot || isVideoSlot || (selectedSlotId === 'slot-1-nitnem' && trimmedAudioUrl)
+        ? {
+            ...(isAudioSlot || isVideoSlot ? { mediaType: isVideoSlot ? 'video' : 'audio' } : {}),
+            ...(trimmedAudioUrl ? { mediaUrl: trimmedAudioUrl, audioUrl: trimmedAudioUrl } : {}),
+            ...(isAudioSlot || isVideoSlot
+              ? {
+                  artist: sanitizeSacredText(sectionAudioArtistInput.trim() || 'पूज्य पंथ श्री हुजूर आचार्य श्री'),
+                  duration: sectionAudioDurationInput.trim() || (isVideoSlot ? 'MP4 सत्संग' : '05:00'),
+                  category: isVideoSlot ? 'amritvani' : sectionAudioCategoryInput,
+                }
+              : {}),
+          }
+        : undefined;
 
     let bijakExtra: Record<string, unknown> | undefined;
-    if (isBijakSlot || isSakhiSangrahSlot) {
+    if (isBijakSlot || isSakhiSangrahSlot || selectedSlotId === 'slot-1-nitnem') {
       const shabdarthLines = bijakShabdarthInput
         .split('\n')
         .map((l) => l.trim())
@@ -2772,9 +2799,13 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
         ? enforceCollectivePronouns(autoCorrectSacredText(bijakSamarpanInput), 'hi').trim()
         : '';
       bijakExtra = {
-        type: isSakhiSangrahSlot
-          ? 'sakhi'
-          : BIJAK_11_SECTIONS.find((s) => s.id === bijakSectionIdInput)?.type || 'pada',
+        ...(selectedSlotId === 'slot-1-nitnem'
+          ? {}
+          : {
+              type: isSakhiSangrahSlot
+                ? 'sakhi'
+                : BIJAK_11_SECTIONS.find((s) => s.id === bijakSectionIdInput)?.type || 'pada',
+            }),
         ...(shabdarthLines.length > 0 ? { shabdarth: shabdarthLines } : {}),
         ...(chintanClean ? { contemplation: chintanClean } : {}),
         ...(acharanaClean ? { practicalApplication: acharanaClean } : {}),
@@ -2928,11 +2959,13 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
             pb: lines.map((l) => devanagariToGurmukhi(l)),
             en: lines,
           },
-          ...(bhavarth || englishTranslation
+          ...(bhavarth || ksSaralBhavarthPbInput.trim() || englishTranslation
             ? {
                 bhavarth: {
                   hi: bhavarth,
-                  pb: '',
+                  pb: ksSaralBhavarthPbInput.trim()
+                    ? sanitizePunjabiSacredText(ksSaralBhavarthPbInput.trim())
+                    : '',
                   en: englishTranslation || '',
                 },
               }
@@ -3101,7 +3134,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
 
   const populateSpecialSlotExtra = (target: EasyHindiItem) => {
     const ex = target.extra || {};
-    if (isBijakSlot || isSakhiSangrahSlot) {
+    if (isBijakSlot || isSakhiSangrahSlot || selectedSlotId === 'slot-1-nitnem') {
       if (isBijakSlot && target.sectionId && BIJAK_11_SECTIONS.some((s) => s.id === target.sectionId)) {
         setBijakSectionIdInput(target.sectionId);
       }
@@ -3130,9 +3163,17 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
       } else {
         setBijakShabdarthInput('');
       }
-      setBijakChintanInput(readLocTriple(ex.contemplation).hi);
+      setBijakChintanInput(readLocTriple(ex.contemplation ?? ex.spiritualEssence ?? ex.chintan).hi);
       setBijakAcharanaInput(readLocTriple(ex.practicalApplication).hi);
       setBijakSamarpanInput(readLocTriple(ex.samarpanPrayer).hi);
+      if (selectedSlotId === 'slot-1-nitnem') {
+        const bhVal = ex.bhavarth;
+        const pbText =
+          bhVal && typeof bhVal === 'object' && !Array.isArray(bhVal)
+            ? String((bhVal as Record<string, unknown>).pb || '')
+            : '';
+        setKsSaralBhavarthPbInput(pbText);
+      }
     }
 
     if (isKabirSagarSlot) {
@@ -3242,7 +3283,12 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
         : uItem.bhavarth?.en
         ? stripSmartPasteTags(uItem.bhavarth.en)
         : undefined,
-      extra: uItem.raw || {},
+      extra: {
+        ...(uItem.raw || {}),
+        ...(uItem.bhavarth ? { bhavarth: uItem.bhavarth } : {}),
+        ...(uItem.shabdarth ? { shabdarth: uItem.shabdarth } : {}),
+        ...(uItem.chintan ? { contemplation: uItem.chintan } : {}),
+      },
     };
 
     const isNitnemSlot = selectedSlotId === 'slot-1-nitnem';
@@ -3502,16 +3548,17 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
 
     const existingIdx = nitnemSavedCanonicalIndexMap.get(canonical.sectionId);
     if (existingIdx !== undefined && itemsList[existingIdx]) {
-      const target = itemsList[existingIdx];
-      setEditingIndex(existingIdx);
-      setEditingBuiltinSource(false);
-      setEditingId(canonical.sectionId);
-      setEditingRawOrder(canonical.globalOrder);
-      setSectionTitleInput(target.title || canonical.titleHi);
-      setSectionLinesInput(target.lines.join('\n'));
-      setSectionBhavarthInput(target.bhavarth || '');
-      setSectionEnglishInput(target.englishTranslation || '');
+      handleEditLoadedItem(existingIdx);
       showSuccessToast(`✓ अध्याय #${canonical.globalOrder} "${canonical.titleHi}" संपादन हेतु लोड किया गया!`);
+      return;
+    }
+
+    const builtinMatch = unifiedSlotItems.find(
+      (u) => u.source !== 'injected' && u.id === canonical.sectionId
+    );
+    if (builtinMatch) {
+      handleEditUnifiedBuiltinItem(builtinMatch);
+      showSuccessToast(`✓ मूल अध्याय #${canonical.globalOrder} "${canonical.titleHi}" पूर्ण वाणी व भावार्थ सहित लोड किया गया!`);
       return;
     }
 
@@ -3519,6 +3566,10 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
       setSectionLinesInput('');
       setSectionBhavarthInput('');
       setSectionEnglishInput('');
+      setKsSaralBhavarthPbInput('');
+      setBijakShabdarthInput('');
+      setBijakChintanInput('');
+      setSectionAudioUrlInput('');
     }
     setEditingIndex(null);
     setEditingBuiltinSource(false);
@@ -3978,6 +4029,327 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
               <span>{actionError}</span>
             </div>
           )}
+
+          {/* Collapsible Publish to GitHub (Permanent APK Sync) Panel */}
+          <div
+            id="admin-github-publish-panel"
+            style={{
+              backgroundColor: isDarkMode ? 'rgba(15, 23, 42, 0.85)' : '#F8FAFC',
+              borderColor: '#0EA5E9',
+            }}
+            className="p-3.5 sm:p-4 rounded-2xl border-2 space-y-3 shadow-xs"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => setIsGitHubPanelExpanded((v) => !v)}
+                className="flex items-center gap-2 text-left cursor-pointer min-w-0 flex-1"
+              >
+                <Github className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" />
+                <span className="text-xs sm:text-sm font-black font-serif text-sky-950 dark:text-sky-200 truncate">
+                  Publish to GitHub (Permanent APK Sync)
+                </span>
+                {isGitHubPanelExpanded ? (
+                  <ChevronUp className="w-4 h-4 text-sky-600 shrink-0" />
+                ) : (
+                  <ChevronDown className="w-4 h-4 text-sky-600 shrink-0" />
+                )}
+              </button>
+
+              <div className="flex items-center gap-1.5 shrink-0 flex-wrap">
+                <span
+                  className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border ${
+                    githubConfig.token.trim()
+                      ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
+                      : 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/30'
+                  }`}
+                >
+                  {githubConfig.token.trim() ? 'Token Saved' : 'Token Needed'}
+                </span>
+                <button
+                  type="button"
+                  disabled={isPublishingGitHub}
+                  onClick={async () => {
+                    setGithubPublishBanner(null);
+                    setIsPublishingGitHub(true);
+                    try {
+                      const jsonStr = exportAllAdminOverridesJsonString();
+                      const res = await publishAdminOverridesToGitHub(githubConfig, jsonStr);
+                      if (res.ok) {
+                        setGithubPublishBanner({
+                          type: 'success',
+                          text: res.message,
+                          commitUrl: res.commitUrl,
+                        });
+                      } else {
+                        setGithubPublishBanner({
+                          type: 'error',
+                          text: res.error || res.message,
+                        });
+                        setIsGitHubPanelExpanded(true);
+                      }
+                    } finally {
+                      setIsPublishingGitHub(false);
+                    }
+                  }}
+                  className="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold font-serif flex items-center gap-1 shadow-xs transition cursor-pointer disabled:opacity-60"
+                >
+                  {isPublishingGitHub ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
+                  ) : (
+                    <Github className="w-3.5 h-3.5 shrink-0" />
+                  )}
+                  <span>{isPublishingGitHub ? 'Publishing...' : 'Publish to GitHub'}</span>
+                </button>
+              </div>
+            </div>
+
+            {githubPublishBanner && (
+              <div
+                className={`p-3 rounded-xl border text-xs font-serif flex items-start justify-between gap-2 ${
+                  githubPublishBanner.type === 'success'
+                    ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-900 dark:text-emerald-200 font-bold'
+                    : 'bg-red-500/12 border-red-500/40 text-red-900 dark:text-red-200 font-bold'
+                }`}
+              >
+                <div className="flex items-start gap-2 min-w-0">
+                  {githubPublishBanner.type === 'success' ? (
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  ) : (
+                    <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                  )}
+                  <span className="leading-relaxed">{githubPublishBanner.text}</span>
+                </div>
+                {githubPublishBanner.commitUrl && (
+                  <a
+                    href={githubPublishBanner.commitUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[11px] underline shrink-0"
+                  >
+                    <span>View Commit</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                )}
+              </div>
+            )}
+
+            {isGitHubPanelExpanded && (
+              <div className="space-y-3 pt-2 border-t border-sky-500/25">
+                <p className="text-[11px] font-serif opacity-85 leading-relaxed">
+                  Save all local slot overrides (Slots #1–#60) directly into{' '}
+                  <code className="font-mono font-bold">src/data/admin_overrides.json</code> on GitHub so every future web & Android APK build includes your latest edits automatically.
+                </p>
+
+                <div className="space-y-1.5">
+                  <label className="block text-[11px] font-bold font-serif">
+                    GitHub Personal Access Token (PAT)
+                  </label>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div className="relative flex-1 min-w-[200px]">
+                      <KeyRound className="w-3.5 h-3.5 text-sky-600 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <input
+                        type="password"
+                        autoComplete="off"
+                        value={githubConfig.token}
+                        onChange={(e) =>
+                          setGithubConfig((prev) => ({ ...prev, token: e.target.value }))
+                        }
+                        placeholder="ghp_..."
+                        style={{
+                          backgroundColor: isDarkMode ? '#0F172A' : '#FFFFFF',
+                          borderColor: theme.cardBorder,
+                          color: theme.textPrimary,
+                        }}
+                        className="w-full min-h-[38px] pl-8 pr-3 py-1.5 rounded-xl border text-xs font-mono outline-none focus:ring-2 focus:ring-sky-500/40"
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const saved = saveGitHubSyncConfig(githubConfig);
+                        setGithubConfig(saved);
+                        setGithubTokenNotice(
+                          saved.token
+                            ? '✓ Token saved locally in browser storage.'
+                            : 'Token cleared.'
+                        );
+                        setTimeout(() => setGithubTokenNotice(null), 3000);
+                      }}
+                      className="min-h-[38px] px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold font-serif cursor-pointer"
+                    >
+                      Save Token
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const cleared = clearGitHubToken();
+                        setGithubConfig(cleared);
+                        setGithubTokenNotice('Token cleared from localStorage.');
+                        setTimeout(() => setGithubTokenNotice(null), 3000);
+                      }}
+                      className="min-h-[38px] px-3 py-1.5 rounded-xl border border-red-500/40 bg-red-500/10 hover:bg-red-500/20 text-red-700 dark:text-red-300 text-xs font-bold font-serif cursor-pointer"
+                    >
+                      Clear Token
+                    </button>
+                  </div>
+                  {githubTokenNotice && (
+                    <p className="text-[11px] font-bold font-serif text-emerald-700 dark:text-emerald-300">
+                      {githubTokenNotice}
+                    </p>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div className="space-y-1">
+                    <label className="block text-[11px] font-bold font-serif">
+                      Repository Owner
+                    </label>
+                    <input
+                      type="text"
+                      value={githubConfig.owner}
+                      onChange={(e) => {
+                        const next = { ...githubConfig, owner: e.target.value };
+                        setGithubConfig(next);
+                        saveGitHubSyncConfig(next);
+                      }}
+                      style={{
+                        backgroundColor: isDarkMode ? '#0F172A' : '#FFFFFF',
+                        borderColor: theme.cardBorder,
+                        color: theme.textPrimary,
+                      }}
+                      className="w-full min-h-[36px] px-3 py-1.5 rounded-xl border text-xs font-mono outline-none"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="block text-[11px] font-bold font-serif">
+                      Repository Name
+                    </label>
+                    <input
+                      type="text"
+                      value={githubConfig.repo}
+                      onChange={(e) => {
+                        const next = { ...githubConfig, repo: e.target.value };
+                        setGithubConfig(next);
+                        saveGitHubSyncConfig(next);
+                      }}
+                      style={{
+                        backgroundColor: isDarkMode ? '#0F172A' : '#FFFFFF',
+                        borderColor: theme.cardBorder,
+                        color: theme.textPrimary,
+                      }}
+                      className="w-full min-h-[36px] px-3 py-1.5 rounded-xl border text-xs font-mono outline-none"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="block text-[11px] font-bold font-serif">Branch</label>
+                    <input
+                      type="text"
+                      value={githubConfig.branch}
+                      onChange={(e) => {
+                        const next = { ...githubConfig, branch: e.target.value };
+                        setGithubConfig(next);
+                        saveGitHubSyncConfig(next);
+                      }}
+                      style={{
+                        backgroundColor: isDarkMode ? '#0F172A' : '#FFFFFF',
+                        borderColor: theme.cardBorder,
+                        color: theme.textPrimary,
+                      }}
+                      className="w-full min-h-[36px] px-3 py-1.5 rounded-xl border text-xs font-mono outline-none"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="block text-[11px] font-bold font-serif">
+                      Target File Path
+                    </label>
+                    <input
+                      type="text"
+                      value={githubConfig.filePath}
+                      onChange={(e) => {
+                        const next = { ...githubConfig, filePath: e.target.value };
+                        setGithubConfig(next);
+                        saveGitHubSyncConfig(next);
+                      }}
+                      style={{
+                        backgroundColor: isDarkMode ? '#0F172A' : '#FFFFFF',
+                        borderColor: theme.cardBorder,
+                        color: theme.textPrimary,
+                      }}
+                      className="w-full min-h-[36px] px-3 py-1.5 rounded-xl border text-xs font-mono outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    disabled={isPublishingGitHub}
+                    onClick={async () => {
+                      setGithubPublishBanner(null);
+                      setIsPublishingGitHub(true);
+                      try {
+                        const savedCfg = saveGitHubSyncConfig(githubConfig);
+                        setGithubConfig(savedCfg);
+                        const jsonStr = exportAllAdminOverridesJsonString();
+                        const res = await publishAdminOverridesToGitHub(savedCfg, jsonStr);
+                        if (res.ok) {
+                          setGithubPublishBanner({
+                            type: 'success',
+                            text: res.message,
+                            commitUrl: res.commitUrl,
+                          });
+                        } else {
+                          setGithubPublishBanner({
+                            type: 'error',
+                            text: res.error || res.message,
+                          });
+                        }
+                      } finally {
+                        setIsPublishingGitHub(false);
+                      }
+                    }}
+                    className="flex-1 min-w-[180px] min-h-[40px] px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold font-serif flex items-center justify-center gap-2 shadow-sm transition cursor-pointer disabled:opacity-60"
+                  >
+                    {isPublishingGitHub ? (
+                      <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+                    ) : (
+                      <Github className="w-4 h-4 shrink-0" />
+                    )}
+                    <span>{isPublishingGitHub ? 'Publishing to GitHub...' : 'Publish to GitHub'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      try {
+                        const jsonStr = exportAllAdminOverridesJsonString();
+                        const blob = new Blob([jsonStr], { type: 'application/json' });
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = 'admin_overrides.json';
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                        setToastMessage('✓ admin_overrides.json डाउनलोड हो गया!');
+                        window.setTimeout(() => setToastMessage(null), 3000);
+                      } catch (err) {
+                        setActionError(
+                          `✗ डाउनलोड त्रुटि: ${err instanceof Error ? err.message : String(err)}`
+                        );
+                      }
+                    }}
+                    className="min-h-[40px] px-3.5 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold font-serif flex items-center justify-center gap-1.5 shadow-sm transition cursor-pointer"
+                  >
+                    <Download className="w-4 h-4 shrink-0" />
+                    <span>Download admin_overrides.json</span>
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
 
           {/* Consolidated Authorized Admin Panel (Darshan Portrait + Media Studio + Auth Controls) */}
           <div
@@ -5135,7 +5507,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     type="text"
                     value={newMediaUrl}
                     onChange={(e) => setNewMediaUrl(e.target.value)}
-                    placeholder="/images/Satguru_ji_02.jpg या offline-media://..."
+                    placeholder="/images/Satguru_ji_02.webp या offline-media://..."
                     className="flex-1 min-h-[40px] px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-xs font-mono outline-none"
                     style={{ color: theme.textPrimary }}
                   />
@@ -6694,7 +7066,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     <div className="pt-1 border-t border-amber-500/20 space-y-1">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <label className="text-[11px] font-bold font-serif text-amber-900 dark:text-amber-200">
-                          २) ७-खंड व सटीक अध्याय चुनें (7-Section + Chapter Dropdown — #1 से #{NITNEM_CANONICAL_CHAPTERS.length}):
+                          २) {NITNEM_SCOPE_META.length}-खंड व सटीक अध्याय चुनें ({NITNEM_SCOPE_META.length}-Section + Chapter Dropdown — #1 से #{NITNEM_CANONICAL_CHAPTERS.length}):
                         </label>
                         {nitnemSelectedStubId && (
                           <span className="text-[10px] font-bold font-serif text-emerald-700 dark:text-emerald-300">
@@ -6713,7 +7085,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         className="w-full px-3 py-2 rounded-xl border text-xs font-bold font-serif outline-none focus:ring-2 focus:ring-amber-500/40 cursor-pointer"
                       >
                         <option value="">
-                          — ७ खंडों में से सटीक लक्ष्य अध्याय चुनें (स्वतः खंड व क्रम जुड़ जाएगा) —
+                          — {NITNEM_SCOPE_META.length} खंडों में से सटीक लक्ष्य अध्याय चुनें (स्वतः खंड व क्रम जुड़ जाएगा) —
                         </option>
                         {NITNEM_SCOPE_META.map((meta) => {
                           const groupChapters = NITNEM_CANONICAL_CHAPTERS.filter(
@@ -7167,11 +7539,13 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                   />
                 </div>
 
-                {/* 5-Stage Commentary Fields (Bijak & Sakhi Sangrah 60 Angas) */}
-                {(isBijakSlot || isSakhiSangrahSlot) && (
+                {/* Shabdarth & Chintan Commentary Fields (Bijak, Sakhi Sangrah & Slot #1 Nitnem) */}
+                {(isBijakSlot || isSakhiSangrahSlot || selectedSlotId === 'slot-1-nitnem') && (
                   <div className="p-3 rounded-xl border border-amber-500/35 bg-amber-500/5 space-y-2.5">
                     <span className="text-xs font-black font-serif text-[#8B2500] dark:text-amber-200 block">
-                      {isSakhiSangrahSlot
+                      {selectedSlotId === 'slot-1-nitnem'
+                        ? '📖 नितनेम गुटका साहेब पावन व्याख्या (शब्दार्थ, चिंतन एवं ऑडियो/मीडिया लिंक)'
+                        : isSakhiSangrahSlot
                         ? '📖 साखी संग्रह ५-चरणीय पावन व्याख्या (शब्दार्थ, भावार्थ, चिंतन, आचरण एवं समर्पण प्रार्थना)'
                         : '📖 बीजक ५-चरणीय पावन व्याख्या (१. शब्दार्थ से ५. समर्पण प्रार्थना तक)'}
                     </span>
@@ -7255,13 +7629,13 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                   />
                 </div>
 
-                {isKabirSagarSlot && (
+                {(isKabirSagarSlot || selectedSlotId === 'slot-1-nitnem') && (
                   <div className="space-y-1">
                     <label className="block text-xs font-bold font-serif text-amber-950 dark:text-amber-200">
-                      ਪੰਜਾਬੀ ਸਰਲ ਭਾਵਾਰਥ (Optional — रिक्त छोड़ने पर स्वतः लिप्यंतरण होगा)
+                      ਪੰਜਾਬੀ ਸਰਲ ਭਾਵਾਰਥ (Punjabi Bhavarth — Optional, auto-transliterates if empty)
                     </label>
                     <textarea
-                      rows={2}
+                      rows={selectedSlotId === 'slot-1-nitnem' ? 3 : 2}
                       value={ksSaralBhavarthPbInput}
                       onChange={(e) => setKsSaralBhavarthPbInput(e.target.value)}
                       placeholder="ਪੰਜਾਬੀ ਵਿੱਚ ਸਰਲ ਭਾਵਾਰਥ..."
@@ -7293,7 +7667,9 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                   />
                 </div>
 
-                {(selectedSlotId === 'slot-31-audio-library' || selectedSlotId === 'slot-32-satsang-video') && (
+                {(selectedSlotId === 'slot-31-audio-library' ||
+                  selectedSlotId === 'slot-32-satsang-video' ||
+                  selectedSlotId === 'slot-1-nitnem') && (
                   <div className="p-3 rounded-xl border border-emerald-500/35 bg-emerald-500/5 space-y-2.5">
                     <div className="flex items-center gap-1.5 text-xs font-bold font-serif text-emerald-800 dark:text-emerald-300">
                       {selectedSlotId === 'slot-32-satsang-video' ? (
@@ -7871,15 +8247,57 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                 <span>सभी स्लॉट्स रीसेट करें</span>
               </button>
 
-              <button
-                type="button"
-                disabled={isSaving || (cmsMode === 'raw' && Boolean(jsonInput.trim()) && !validation.valid)}
-                onClick={handleInject}
-                className="min-h-[42px] px-6 py-2.5 rounded-xl bg-[#8B2500] hover:bg-amber-700 text-white text-xs sm:text-sm font-bold font-serif flex items-center gap-2 shadow-md transition cursor-pointer disabled:opacity-50"
-              >
-                <Save className="w-4 h-4 shrink-0" />
-                <span>{isSaving ? 'सहेजा जा रहा है...' : '💾 ऐप में सेव व लागू करें'}</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  disabled={isPublishingGitHub}
+                  onClick={async () => {
+                    setGithubPublishBanner(null);
+                    setIsPublishingGitHub(true);
+                    try {
+                      const savedCfg = saveGitHubSyncConfig(githubConfig);
+                      setGithubConfig(savedCfg);
+                      const jsonStr = exportAllAdminOverridesJsonString();
+                      const res = await publishAdminOverridesToGitHub(savedCfg, jsonStr);
+                      if (res.ok) {
+                        setGithubPublishBanner({
+                          type: 'success',
+                          text: res.message,
+                          commitUrl: res.commitUrl,
+                        });
+                        showSuccessToast(res.message);
+                      } else {
+                        setGithubPublishBanner({
+                          type: 'error',
+                          text: res.error || res.message,
+                        });
+                        setIsGitHubPanelExpanded(true);
+                        setActionError(res.error || res.message);
+                      }
+                    } finally {
+                      setIsPublishingGitHub(false);
+                    }
+                  }}
+                  className="min-h-[42px] px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold font-serif flex items-center gap-2 shadow-md transition cursor-pointer disabled:opacity-50"
+                >
+                  {isPublishingGitHub ? (
+                    <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+                  ) : (
+                    <Github className="w-4 h-4 shrink-0" />
+                  )}
+                  <span>{isPublishingGitHub ? 'Publishing...' : 'Publish to GitHub'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={isSaving || (cmsMode === 'raw' && Boolean(jsonInput.trim()) && !validation.valid)}
+                  onClick={handleInject}
+                  className="min-h-[42px] px-6 py-2.5 rounded-xl bg-[#8B2500] hover:bg-amber-700 text-white text-xs sm:text-sm font-bold font-serif flex items-center gap-2 shadow-md transition cursor-pointer disabled:opacity-50"
+                >
+                  <Save className="w-4 h-4 shrink-0" />
+                  <span>{isSaving ? 'सहेजा जा रहा है...' : '💾 ऐप में सेव व लागू करें'}</span>
+                </button>
+              </div>
             </div>
           )}
           </>

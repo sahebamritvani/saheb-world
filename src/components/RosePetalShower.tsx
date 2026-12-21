@@ -384,7 +384,7 @@ export const RosePetalShower: React.FC<RosePetalShowerProps> = ({
                 {portraitState.imageData ? (
                   <OfflineMediaImage
                     src={portraitState.imageData}
-                    fallbackSrc="/images/Satguru_ji_02.jpg"
+                    fallbackSrc="/images/Satguru_ji_02.webp"
                     alt="Satguru Kabir Saheb"
                     className={`w-full h-full ${portraitState.objectFit === 'cover' ? 'object-cover' : 'object-contain'} select-none`}
                   />

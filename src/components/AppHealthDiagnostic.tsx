@@ -112,7 +112,7 @@ export const AppHealthDiagnostic: React.FC<HealthDiagnosticProps> = ({ language,
           '/pwa-maskable-192x192.png',
           '/pwa-maskable-512x512.png',
           '/apple-touch-icon.png',
-          '/Saheb_World_icon.jpg'
+          '/images/saheb_world_logo_main.webp'
         ];
         await Promise.allSettled(urlsToCache.map((u) => cache.add(u)));
         await checkPwaStatus();

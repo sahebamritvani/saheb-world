@@ -10,6 +10,7 @@ import {
 } from './textSanitizer';
 import bundledSahebWorldBackup from '../data/saheb-world-backup.json';
 import bundledAdminOverrides from '../data/admin_overrides.json';
+import nitnemMasterIndexJson from '../data/nitnem_master_index.json';
 import { BANDICHHOD_VANDANA_ID, BANDICHHOD_VANDANA_RECORD } from '../data/bandichhodVandana';
 import {
   mapCloudinaryToLocalAsset,
@@ -39,6 +40,33 @@ export const SAHEB_LEGACY_SLOT_PREFIX = 'sahebworld_admin_slot_';
 export const SAHEB_LEGACY_CONSOLIDATED_KEY = 'saheb_world_injected_data';
 export const SAHEB_LEGACY_IDB_NAME = 'sahebworld_admin_injector_db';
 export const SAHEB_LEGACY_IDB_STORE = 'slots';
+
+const CANONICAL_NITNEM_ID_SET: Set<string> = (() => {
+  const ids = new Set<string>([BANDICHHOD_VANDANA_ID]);
+  const sections = (nitnemMasterIndexJson as { sections?: Array<{ chapters?: Array<{ id?: string; subChapters?: Array<{ id?: string }> }> }> })?.sections || [];
+  for (const sec of sections) {
+    for (const ch of sec.chapters || []) {
+      if (ch.subChapters && ch.subChapters.length > 0) {
+        for (const sub of ch.subChapters) {
+          if (sub.id) ids.add(sub.id);
+        }
+      } else if (ch.id) {
+        ids.add(ch.id);
+      }
+    }
+  }
+  return ids;
+})();
+
+const OBSOLETE_LEGACY_NITNEM_PREFIX_RE = /^(?:prabhat|sandhya|gayatri|poonam|poono|laghu-poono|barsait|chalisa|barahmasi|teesa|tisa)[-_]/i;
+
+export function isObsoleteLegacyNitnemId(rawId?: string): boolean {
+  const id = String(rawId || '').trim();
+  if (!id || id === BANDICHHOD_VANDANA_ID || CANONICAL_NITNEM_ID_SET.has(id)) {
+    return false;
+  }
+  return OBSOLETE_LEGACY_NITNEM_PREFIX_RE.test(id);
+}
 
 export interface CanonicalSlotRef {
   slotNumber: number;
@@ -966,6 +994,7 @@ export function deduplicateSlotRawItems(
   const semanticIndexMap = new Map<string, number>();
 
   const NITNEM_SCOPE_TOKENS = new Set([
+    'vandana',
     'prabhat', 'prabhat-path', 'sandhya', 'sandhya-path',
     'gayatri', 'poono', 'poonam', 'poonam-mahatmya',
     'chalisa', 'barahmasi', 'teesa', 'teesa-yantra', 'other',
@@ -1483,7 +1512,7 @@ export function normalizeRawRecordToSlotItem(
       : {}),
     ...((raw.id === 'satguru-ji-01' ||
       (typeof raw.imageUrl === 'string' && /Satguru(?:_ji)?[_\s-]*0?1(?=[._/?#-]|$)/i.test(raw.imageUrl)))
-      ? { imageUrl: '/images/Charoyug_01.jpg' }
+      ? { imageUrl: '/images/Charoyug_01.webp' }
       : typeof raw.imageUrl === 'string' && raw.imageUrl.trim()
       ? { imageUrl: mapCloudinaryToLocalAsset(raw.imageUrl.trim()) }
       : {}),
@@ -1942,16 +1971,14 @@ function hydrateSyncFromLocalStorage(): void {
       }
     }
 
-    // Boot sanitization: purge any cached dummy or legacy pre-clean Nitnem entries for Slot #1 in localStorage
+    // Boot sanitization: purge any cached dummy or obsolete legacy pre-clean Nitnem entries for Slot #1 in localStorage while preserving canonical NITNEM_SECTION_STUBS
     const slot1Mem = slotStoreMemory.get(1);
     if (slot1Mem?.rawJson) {
       const cleaned = stripDummySlot1FromRawJson(slot1Mem.rawJson);
       const rawItems = extractRawItemsFromJson(cleaned.rawJson);
-      const legacyNitnemPrefixRe = /^(?:prabhat|sandhya|gayatri|poonam|poono|laghu-poono|barsait|chalisa|barahmasi|teesa|tisa)[-_]/i;
       const nonLegacyItems = rawItems.filter((it) => {
         const id = String(it?.id || '').trim();
-        if (!id || id === BANDICHHOD_VANDANA_ID) return true;
-        return !legacyNitnemPrefixRe.test(id);
+        return !isObsoleteLegacyNitnemId(id);
       });
       const removedLegacy = rawItems.length - nonLegacyItems.length;
       if (cleaned.removed > 0 || removedLegacy > 0) {
@@ -2253,19 +2280,45 @@ export async function ensureSlotBuiltinsLoaded(slotOrId: number | string): Promi
         const sections = await mod.loadAllNitnemSections();
         registerBuiltinSlotItems(
           1,
-          sections.map((sec, idx) => ({
-            id: sec.id,
-            order: idx + 1,
-            sectionId: sec.majorCategoryId || 'prabhat-path',
-            title: sec.title,
-            lines: {
-              hi: sec.verses.flatMap((v) => v.lines.hi),
-              pb: sec.verses.flatMap((v) => v.lines.pb),
-              en: sec.verses.flatMap((v) => v.lines.en),
-            },
-            bhavarth: sec.verses[0]?.bhavarth || sec.subtitle,
-            verses: sec.verses,
-          }))
+          sections.map((sec, idx) => {
+            const joinVerseField = (langKey: 'hi' | 'pb' | 'en'): string => {
+              const vals = sec.verses
+                .map((v, vIdx) => {
+                  const rawText =
+                    langKey === 'en' && v.englishTranslation
+                      ? v.englishTranslation
+                      : v.bhavarth?.[langKey] || '';
+                  const clean = String(rawText || '').trim();
+                  if (!clean) return '';
+                  return sec.verses.length > 1 ? `(${vIdx + 1}) ${clean}` : clean;
+                })
+                .filter(Boolean);
+              return vals.join('\n');
+            };
+            const bhHi = joinVerseField('hi') || sec.subtitle?.hi || '';
+            const bhPb = joinVerseField('pb') || sec.subtitle?.pb || '';
+            const bhEn = joinVerseField('en') || sec.subtitle?.en || '';
+            const firstShabdarth = sec.verses.find((v) => v.shabdarth)?.shabdarth;
+            const firstEssence = sec.verses.find((v) => v.spiritualEssence)?.spiritualEssence;
+            const secAudioUrl = (sec as unknown as { audioUrl?: string }).audioUrl;
+            return {
+              id: sec.id,
+              order: idx + 1,
+              sectionId: sec.majorCategoryId || 'prabhat-path',
+              title: sec.title,
+              lines: {
+                hi: sec.verses.flatMap((v) => v.lines.hi),
+                pb: sec.verses.flatMap((v) => v.lines.pb),
+                en: sec.verses.flatMap((v) => v.lines.en),
+              },
+              bhavarth: { hi: bhHi, pb: bhPb, en: bhEn },
+              ...(bhEn ? { englishTranslation: bhEn } : {}),
+              ...(firstShabdarth ? { shabdarth: firstShabdarth } : {}),
+              ...(firstEssence ? { contemplation: firstEssence, spiritualEssence: firstEssence } : {}),
+              ...(secAudioUrl ? { mediaUrl: secAudioUrl, audioUrl: secAudioUrl } : {}),
+              verses: sec.verses,
+            };
+          })
         );
       } else if (slotNum === 2) {
         const angMod = await import('../data/granths/masterGranthIndex');
@@ -2661,7 +2714,6 @@ export function getSlotItems(slotNumber: number): SahebSlotItem[] {
     !rawCleared && record?.rawJson && !isLegacyPlaceholderSlotPayload(slotNum, record.rawJson)
       ? extractRawItemsFromJson(record.rawJson)
       : [];
-  const legacySlot1Re = /^(?:prabhat|sandhya|gayatri|poonam|poono|laghu-poono|barsait|chalisa|barahmasi|teesa|tisa)[-_]/i;
   const normalizeSlot1TitleKey = (t: string) =>
     toAsciiDigits(String(t || ''))
       .replace(/^\d+\s*[.):।\-–—]*\s*/, '')
@@ -2677,7 +2729,7 @@ export function getSlotItems(slotNumber: number): SahebSlotItem[] {
     .map((raw, idx) => normalizeRawRecordToSlotItem(raw, slotNum, 'injected', idx))
     .filter((it) => {
       if (slotNum !== 1 || it.id === BANDICHHOD_VANDANA_ID) return true;
-      if (legacySlot1Re.test(it.id)) return false;
+      if (isObsoleteLegacyNitnemId(it.id)) return false;
       const normTitle = normalizeSlot1TitleKey(it.title.hi);
       if (normTitle && builtinTitleKeys.has(normTitle)) return false;
       return true;
@@ -3138,13 +3190,20 @@ export function getAllAdminOverridesPayload(): SahebAdminOverridesPayload {
     const bundledOverride = bundledOverridesMemory.get(slotNum);
     const memRec = slotStoreMemory.get(slotNum);
 
-    const candidate =
-      deviceOverride ||
-      bundledOverride ||
-      (memRec && !bundledBaselineSlots.has(slotNum) ? memRec : undefined);
+    let candidate: SlotStorageRecord | undefined;
+    if (bundledOverride && deviceOverride) {
+      candidate = mergeSlotRecordNonDestructive(bundledOverride, deviceOverride, {
+        incomingHasAuthoritativeDeletes: true,
+      });
+    } else {
+      candidate =
+        deviceOverride ||
+        bundledOverride ||
+        (memRec && !bundledBaselineSlots.has(slotNum) ? memRec : undefined);
+    }
     if (!candidate) continue;
 
-    if (slotNum === 1 && !deviceOverride && !bundledOverride) {
+    if (slotNum === 1 && !deviceOverride && !bundledOverride && (!memRec || bundledBaselineSlots.has(1))) {
       continue;
     }
 

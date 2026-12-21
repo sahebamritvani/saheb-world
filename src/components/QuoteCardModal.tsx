@@ -72,10 +72,11 @@ export const QuoteCardModal: React.FC<QuoteCardModalProps> = ({
     | string
   >('royal_bhojpatra');
   const [cardRatio, setCardRatio] = useState<'1:1' | '9:16'>('1:1');
+  const [showBorder, setShowBorder] = useState<boolean>(true);
 
   useEffect(() => {
     setGeneratedCard(null);
-  }, [sakhi.id, cardDesign, cardRatio, cardLanguage]);
+  }, [sakhi.id, cardDesign, cardRatio, cardLanguage, showBorder]);
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
   const [generatedCard, setGeneratedCard] = useState<GeneratedCardResult | null>(null);
   const [downloadSuccessToast, setDownloadSuccessToast] = useState<string | null>(null);
@@ -264,6 +265,7 @@ export const QuoteCardModal: React.FC<QuoteCardModalProps> = ({
         language: cardLanguage,
         ratio: cardRatio,
         design: cardDesign,
+        showBorder,
       });
 
       setGeneratedCard(result);
@@ -424,7 +426,7 @@ export const QuoteCardModal: React.FC<QuoteCardModalProps> = ({
             }`}
           >
             <FileText className="w-4 h-4 shrink-0" />
-            <span className="truncate">{cardLanguage === 'hi' ? '📝 टेक्स्ट शेयर (Share as Text)' : cardLanguage === 'pb' ? '📝 ਟੈਕਸਟ ਸ਼ੇਅਰ (Share as Text)' : '📝 Share as Text'}</span>
+            <span className="truncate">{cardLanguage === 'hi' ? '📝 टेक्स्ट शेयर' : cardLanguage === 'pb' ? '📝 ਪਾਠ ਸਾਂਝਾ ਕਰੋ' : '📝 Share as Text'}</span>
           </button>
         </div>
 
@@ -520,8 +522,8 @@ export const QuoteCardModal: React.FC<QuoteCardModalProps> = ({
                   </label>
                   <div className="flex gap-1.5">
                     {[
-                      { id: '1:1', label: '1:1', sub: 'पोस्ट / DP' },
-                      { id: '9:16', label: '9:16', sub: 'स्टेटस / स्टोरी' },
+                      { id: '1:1', label: '1:1', sub: cardLanguage === 'pb' ? 'ਪੋਸਟ / ਡੀਪੀ' : cardLanguage === 'en' ? 'Post / DP' : 'पोस्ट / DP' },
+                      { id: '9:16', label: '9:16', sub: cardLanguage === 'pb' ? 'ਸਟੇਟਸ / ਸਟੋਰੀ' : cardLanguage === 'en' ? 'Status / Story' : 'स्टेटस / स्टोरी' },
                     ].map((rObj) => (
                       <button
                         key={rObj.id}
@@ -541,6 +543,29 @@ export const QuoteCardModal: React.FC<QuoteCardModalProps> = ({
                       </button>
                     ))}
                   </div>
+                  {/* One-Tap Border On / Off Toggle */}
+                  <button
+                    type="button"
+                    aria-pressed={showBorder}
+                    onClick={() => {
+                      setShowBorder((prev) => !prev);
+                      setGeneratedCard(null);
+                    }}
+                    className={`w-full mt-2 py-1.5 px-2.5 rounded-xl border text-[11px] font-bold flex items-center justify-between transition cursor-pointer ${
+                      showBorder
+                        ? 'bg-[#8B2500] text-white border-amber-600 shadow-xs'
+                        : 'bg-black/5 dark:bg-white/5 border-black/15 dark:border-white/15 text-neutral-800 dark:text-neutral-200'
+                    }`}
+                  >
+                    <span>
+                      {cardLanguage === 'pb'
+                        ? `ਬਾਰਡਰ: ${showBorder ? 'ਚਾਲੂ' : 'ਬੰਦ'}`
+                        : cardLanguage === 'en'
+                        ? `Border: ${showBorder ? 'On' : 'Off'}`
+                        : `बॉर्डर: ${showBorder ? 'चालू' : 'बंद'}`}
+                    </span>
+                    <span className="text-[10px] opacity-90">{showBorder ? '●' : '○'}</span>
+                  </button>
                 </div>
               </div>
 
@@ -570,7 +595,9 @@ export const QuoteCardModal: React.FC<QuoteCardModalProps> = ({
               ) : (
                 /* Live CSS Card Preview (constrained to max-h-[48vh]) */
                 <div
-                  className="p-3.5 sm:p-4 rounded-2xl border text-center relative overflow-y-auto max-h-[48vh] transition-all duration-300 shadow-md flex flex-col justify-start gap-2.5"
+                  className={`p-3.5 sm:p-4 pb-5 rounded-2xl text-center relative overflow-y-auto max-h-[48vh] transition-all duration-300 shadow-md flex flex-col justify-start gap-2.5 ${
+                    showBorder ? 'border-2' : 'border-0'
+                  }`}
                   style={{
                     backgroundColor: currentTheme.bg,
                     backgroundImage: currentTheme.imageSrc
@@ -578,7 +605,7 @@ export const QuoteCardModal: React.FC<QuoteCardModalProps> = ({
                       : undefined,
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
-                    borderColor: currentTheme.accent,
+                    borderColor: showBorder ? currentTheme.accent : 'transparent',
                     color: currentTheme.imageSrc ? '#FFFFFF' : currentTheme.text,
                   }}
                 >
@@ -674,7 +701,14 @@ export const QuoteCardModal: React.FC<QuoteCardModalProps> = ({
               <div className="p-3.5 rounded-2xl bg-amber-500/5 dark:bg-amber-950/20 border border-amber-500/20 space-y-2.5 font-serif">
                 <div className="flex items-center justify-between pb-2 border-b border-amber-500/20 text-[11px] text-amber-900/80 dark:text-amber-200/80 font-bold">
                   <span>{SACRED_SHARE_TEMPLATE.header[cardLanguage] || SACRED_BRANDING.header[cardLanguage]}</span>
-                  <span>{customBadgeText || `साखी #${sakhi.number}`}</span>
+                  <span>
+                    {customBadgeText ||
+                      (cardLanguage === 'pb'
+                        ? `ਸਾਖੀ #${sakhi.number}`
+                        : cardLanguage === 'en'
+                        ? `Sakhi #${sakhi.number}`
+                        : `साखी #${sakhi.number}`)}
+                  </span>
                 </div>
 
                 {/* Verse */}

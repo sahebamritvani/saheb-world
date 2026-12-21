@@ -33,7 +33,7 @@ export interface VerseSteekCommentary {
 // Specialized Steek repository for sacred Nitnem Gutka & Kabir Bani
 export const NITNEM_STEEK_DATA: Record<string, Partial<VerseSteekCommentary>> = {
   // Morning Mangalacharan & Vandana
-  'prabhat-mangalacharan': {
+  'prabhat-2': {
     contextAndSatire: {
       hi: 'सतगुरु कबीर साहेब का यह मंगलाचरण बाह्य आडंबरों और पाखंडों पर गहरा कटाक्ष है। सतगुरु कबीर साहेब फरमाते हैं कि ईश्वर किसी तीर्थ, पत्थर या मूर्ति में नहीं, बल्कि जीवात्मा के भीतर ही सत्यनाम के रूप में विद्यमान है।',
       pb: "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਇਹ ਮੰਗਲਾਚਰਨ ਬਾਹਰੀ ਕਰਮ-ਕਾਂਡਾਂ 'ਤੇ ਚੋਟ ਕਰਦਾ ਹੈ। ਪ੍ਰਭੂ ਬਾਹਰੀ ਤੀਰਥਾਂ ਵਿੱਚ ਨਹੀਂ, ਸਗੋਂ ਜੀਵ ਦੇ ਅੰਦਰ ਹੀ ਵਸਦਾ ਹੈ।",
@@ -50,7 +50,7 @@ export const NITNEM_STEEK_DATA: Record<string, Partial<VerseSteekCommentary>> = 
       en: 'Begin the dawn by relinquishing worldly anxieties and meditating upon Satyanaam in quiet devotion.'
     }
   },
-  'prabhat-aarambh-vandana': {
+  'prabhat-1': {
     contextAndSatire: {
       hi: 'यहाँ साहेब मिथ्या गुरुओं (जो केवल वेशभूषा और धन के लोभी हैं) की पोल खोलते हुए सच्चे पूर्ण सतगुरु की महिमा बताते हैं, जो भवसागर से पार उतारने का सामर्थ्य रखते हैं।',
       pb: 'ਇੱਥੇ ਸਾਹੇਬ ਝੂਠੇ ਭੇਖੀ ਗੁਰੂਆਂ ਦਾ ਖੰਡਨ ਕਰਦੇ ਹੋਏ ਪੂਰਨ ਸਤਗੁਰੂ ਦੀ ਮਹਿਮਾ ਪ੍ਰਗਟ ਕਰਦੇ ਹਨ।',
@@ -67,7 +67,7 @@ export const NITNEM_STEEK_DATA: Record<string, Partial<VerseSteekCommentary>> = 
       en: 'Recite with complete surrender of ego, seeking the protective grace of the Master.'
     }
   },
-  'sandhya-aarti': {
+  'sandhya-17-1': {
     contextAndSatire: {
       hi: 'थाल में दीपक सजाकर की जाने वाली भौतिक आरती पर सतगुरु कबीर साहेब फरमाते हैं: सारा ब्रह्मांड जब निरंतर परमात्मा की आरती उतार रहा है, तो मनुष्य पीतल के दीपक से किसे प्रकाशित करेगा?',
       pb: 'ਬਾਹਰੀ ਦੀਵਿਆਂ ਵਾਲੀ ਆਰਤੀ ਦਾ ਖੰਡਨ: ਸਮੁੱਚੀ ਕਾਇਨਾਤ ਜਿਸ ਪ੍ਰਭੂ ਦੀ ਆਰਤੀ ਕਰ ਰਹੀ ਹੈ, ਉਸਨੂੰ ਦੀਵੇ ਦੀ ਕੀ ਲੋੜ?',
