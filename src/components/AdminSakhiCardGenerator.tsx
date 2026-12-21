@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import {
   Sparkles,
   Download,
@@ -9,11 +9,16 @@ import {
   AlertTriangle,
   Wand2,
   RefreshCw,
+  Search,
+  Shuffle,
+  ShieldCheck,
+  ShieldOff,
 } from 'lucide-react';
 import { Language } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
 import { applySacredFraming, SACRED_FRAME_TOKENS, stripSacredFraming } from '../utils/textSanitizer';
 import { purifyCommentaryText } from '../utils/sahebDataStore';
+import { sakhisDatabase } from '../data/sakhis';
 import {
   DEFAULT_SCENE_PALETTES,
   exportSakhiCardForFirebase,
@@ -21,6 +26,14 @@ import {
   SakhiVisualScene,
   SakhiVisualSceneId,
 } from '../utils/sakhiCardRenderer';
+import {
+  BORDER_STYLES,
+  CardBorderStyle,
+  CONTEXTUAL_SCENES,
+  ContextualSceneId,
+  ContextualSceneSelection,
+  detectContextualScene,
+} from '../utils/contextualCardArt';
 import {
   publishAdminSacredMedia,
   SacredMediaItem,
@@ -99,9 +112,9 @@ const PRESET_SAKHIS = [
   {
     id: 'deepak_jyoti',
     label: {
-      hi: 'माटी कहे कुम्हार से',
-      pb: 'ਮਾਟੀ ਕਹੇ ਕੁਮ੍ਹਾਰ ਸੇ',
-      en: 'Mati Kahe Kumhar Se',
+      hi: 'जब दीपक देख्या माहिं',
+      pb: 'ਜਬ ਦੀਪਕ ਦੇਖਿਆ ਮਾਹਿ',
+      en: 'Jab Deepak Dekhya Mahi',
     },
     sakhi: 'जब मैं था तब हरि नहीं, अब हरि हैं मैं नाहिं।\nसब अंधियारा मिटि गया, जब दीपक देख्या माहिं॥',
     title: {
@@ -118,7 +131,7 @@ const PRESET_SAKHIS = [
   },
 ];
 
-const SCENE_OPTIONS: Array<{ id: SakhiVisualSceneId; label: Record<Language, string> }> = [
+const ATMOSPHERIC_SCENES: Array<{ id: SakhiVisualSceneId; label: Record<Language, string> }> = [
   { id: 'forest_deer', label: { hi: '🦌 कस्तूरी वन व मृग', pb: '🦌 ਕਸਤੂਰੀ ਜੰਗਲ ਤੇ ਮ੍ਰਿਗ', en: '🦌 Forest & Deer' } },
   { id: 'guru_radiance', label: { hi: '✨ सतगुरु दिव्य आभा', pb: '✨ ਸਤਗੁਰੂ ਦਿਵਯ ਆਭਾ', en: '✨ Satguru Radiance' } },
   { id: 'lotus_dawn', label: { hi: '🪷 पावन कमल सरोवर', pb: '🪷 ਪਾਵਨ ਕਮਲ ਸਰੋਵਰ', en: '🪷 Sacred Lotus Pond' } },
@@ -127,6 +140,13 @@ const SCENE_OPTIONS: Array<{ id: SakhiVisualSceneId; label: Record<Language, str
   { id: 'loom_kashi', label: { hi: '🧵 काशी करघा प्रकाश', pb: '🧵 ਕਾਸ਼ੀ ਕਰਘਾ ਪ੍ਰਕਾਸ਼', en: '🧵 Golden Loom' } },
   { id: 'mountain_sunrise', label: { hi: '🌅 अरुणोदय प्रभात', pb: '🌅 ਅਰੁਣੋਦਯ ਪ੍ਰਭਾਤ', en: '🌅 Dawn Sunrise' } },
 ];
+
+const ACTIVE_BORDER_OPTIONS = BORDER_STYLES.filter((b) => b.id !== 'no-border');
+
+const isProtectedBrandAsset = (url: string): boolean => {
+  const lower = (url || '').toLowerCase();
+  return /saheb[_-]?world[_-]?logo|saheb[_-]?world[_-]?icon|\/seal[_-]?0?[123]\./.test(lower);
+};
 
 export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = ({
   language,
@@ -137,6 +157,8 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const bgFileInputRef = useRef<HTMLInputElement | null>(null);
 
+  const [sakhiSearchQuery, setSakhiSearchQuery] = useState<string>('');
+  const [selectedDbSakhiId, setSelectedDbSakhiId] = useState<string>('');
   const [sakhiInput, setSakhiInput] = useState<string>(PRESET_SAKHIS[0].sakhi);
   const [titles, setTitles] = useState<Record<Language, string>>(PRESET_SAKHIS[0].title);
   const [commentaries, setCommentaries] = useState<Record<Language, string>>(PRESET_SAKHIS[0].commentary);
@@ -146,8 +168,17 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
     palette: DEFAULT_SCENE_PALETTES.forest_deer,
   });
 
-  const [aspectRatio, setAspectRatio] = useState<'4:5' | '1:1'>('4:5');
-  const [bgSourceMode, setBgSourceMode] = useState<'ai_scene' | 'gallery' | 'upload'>('ai_scene');
+  // Default to 100% offline Sakhi-matched contextual artwork engine
+  const [bgSourceMode, setBgSourceMode] = useState<'contextual' | 'ai_scene' | 'gallery' | 'upload'>('contextual');
+  const [contextualSelection, setContextualSelection] = useState<ContextualSceneSelection>('auto');
+
+  // Border & Watermark toggles (both ON by default, toggleable independently or via 1-tap presets)
+  const [showBorder, setShowBorder] = useState<boolean>(true);
+  const [borderStyle, setBorderStyle] = useState<CardBorderStyle>('royal-double-gold');
+  const [showWatermark, setShowWatermark] = useState<boolean>(true);
+  const [watermarkText, setWatermarkText] = useState<string>('');
+
+  const [aspectRatio, setAspectRatio] = useState<'4:5' | '1:1'>('1:1');
   const [galleryImages, setGalleryImages] = useState<SacredMediaItem[]>([]);
   const [selectedGalleryUrl, setSelectedGalleryUrl] = useState<string>('');
   const [uploadedBgUrl, setUploadedBgUrl] = useState<string>('');
@@ -157,9 +188,37 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
   const [isPublishing, setIsPublishing] = useState<boolean>(false);
   const [statusMessage, setStatusMessage] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
 
+  // Filter full built-in Sakhi database for quick selection
+  const filteredSakhis = useMemo(() => {
+    const q = sakhiSearchQuery.trim().toLowerCase();
+    if (!q) return sakhisDatabase.slice(0, 60);
+    return sakhisDatabase
+      .filter((s) => {
+        const num = String(s.number || '');
+        const blob = `${num} ${s.text?.hi || ''} ${s.text?.pb || ''} ${s.text?.en || ''} ${
+          s.categoryTitle?.hi || ''
+        } ${s.categoryTitle?.en || ''} ${s.bhavarth?.hi || ''}`.toLowerCase();
+        return blob.includes(q);
+      })
+      .slice(0, 60);
+  }, [sakhiSearchQuery]);
+
+  // Auto-detect exact contextual visual scene matching the chosen/typed Sakhi
+  const detectedContextualSceneId: ContextualSceneId = useMemo(
+    () => detectContextualScene(`${sakhiInput} ${commentaries.hi || ''} ${commentaries.en || ''}`),
+    [sakhiInput, commentaries.hi, commentaries.en]
+  );
+
+  const activeContextualSceneId: ContextualSceneId =
+    contextualSelection === 'auto' ? detectedContextualSceneId : contextualSelection;
+
   useEffect(() => {
     const unsub = subscribeToSacredMedia((items) => {
-      setGalleryImages(items.filter((it) => it.mediaType === 'image' && it.mediaUrl));
+      setGalleryImages(
+        items.filter(
+          (it) => it.mediaType === 'image' && it.mediaUrl && !isProtectedBrandAsset(it.mediaUrl)
+        )
+      );
     });
     return () => unsub();
   }, []);
@@ -203,19 +262,42 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
     };
   }, [bgSourceMode, selectedGalleryUrl, uploadedBgUrl]);
 
-  // Re-render card canvas whenever language, Sakhi, commentary, scene, or bg image updates
-  const redrawCanvas = useCallback(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    renderSakhiCardToCanvas(canvas, {
+  const buildRenderOptions = useCallback(
+    (pureBackgroundOnly = false) => ({
       sakhiText: sakhiInput,
       commentaryText: commentaries[language] || '',
       language,
       visualScene,
-      customBgImage: bgSourceMode === 'ai_scene' ? null : loadedBgImg,
+      contextualSceneId: bgSourceMode === 'contextual' ? activeContextualSceneId : undefined,
+      customBgImage: bgSourceMode === 'gallery' || bgSourceMode === 'upload' ? loadedBgImg : null,
       aspectRatio,
-    });
-  }, [sakhiInput, commentaries, language, visualScene, bgSourceMode, loadedBgImg, aspectRatio]);
+      showBorder,
+      borderStyle,
+      showWatermark,
+      watermarkText,
+      pureBackgroundOnly,
+    }),
+    [
+      sakhiInput,
+      commentaries,
+      language,
+      visualScene,
+      bgSourceMode,
+      activeContextualSceneId,
+      loadedBgImg,
+      aspectRatio,
+      showBorder,
+      borderStyle,
+      showWatermark,
+      watermarkText,
+    ]
+  );
+
+  const redrawCanvas = useCallback(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    renderSakhiCardToCanvas(canvas, buildRenderOptions(false));
+  }, [buildRenderOptions]);
 
   useEffect(() => {
     redrawCanvas();
@@ -224,7 +306,44 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
     }
   }, [redrawCanvas]);
 
+  const handlePickDatabaseSakhi = (sakhiId: string) => {
+    setSelectedDbSakhiId(sakhiId);
+    const found = sakhisDatabase.find((s) => s.id === sakhiId);
+    if (!found) return;
+    const sakhiBody = found.text[language] || found.text.hi || found.text.pb || found.text.en || '';
+    setSakhiInput(sakhiBody);
+    setTitles({
+      hi: purifyCommentaryText(`${found.categoryTitle?.hi || 'सतगुरु कबीर साहेब साखी'} #${found.number}`, 'hi'),
+      pb: purifyCommentaryText(`${found.categoryTitle?.pb || 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸਾਖੀ'} #${found.number}`, 'pb'),
+      en: purifyCommentaryText(`${found.categoryTitle?.en || 'Satguru Kabir Saheb Sakhi'} #${found.number}`, 'en'),
+    });
+    setCommentaries({
+      hi: purifyCommentaryText(found.bhavarth?.hi || '', 'hi'),
+      pb: purifyCommentaryText(found.bhavarth?.pb || '', 'pb'),
+      en: purifyCommentaryText(found.bhavarth?.en || '', 'en'),
+    });
+    setContextualSelection('auto');
+    setBgSourceMode('contextual');
+    const autoScene = detectContextualScene(`${sakhiBody} ${found.bhavarth?.hi || ''} ${found.bhavarth?.en || ''}`);
+    setStatusMessage({
+      type: 'ok',
+      text:
+        language === 'pb'
+          ? `✓ ਸਾਖੀ #${found.number} ਚੁਣੀ ਗਈ — ਆਟੋ ਦ੍ਰਿਸ਼: ${CONTEXTUAL_SCENES[autoScene].name.pb}`
+          : language === 'en'
+          ? `✓ Selected Sakhi #${found.number} — Auto Scene: ${CONTEXTUAL_SCENES[autoScene].name.en}`
+          : `✓ साखी #${found.number} चुनी गई — ऑटो दृश्य तैयार: ${CONTEXTUAL_SCENES[autoScene].name.hi}`,
+    });
+  };
+
+  const handlePickRandomSakhi = () => {
+    if (!sakhisDatabase.length) return;
+    const random = sakhisDatabase[Math.floor(Math.random() * sakhisDatabase.length)];
+    handlePickDatabaseSakhi(random.id);
+  };
+
   const handleSelectPreset = (preset: (typeof PRESET_SAKHIS)[number]) => {
+    setSelectedDbSakhiId('');
     setSakhiInput(preset.sakhi);
     setTitles(preset.title);
     setCommentaries(preset.commentary);
@@ -233,7 +352,8 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
       moodLabel: preset.label.en,
       palette: DEFAULT_SCENE_PALETTES[preset.sceneId],
     });
-    setBgSourceMode('ai_scene');
+    setContextualSelection('auto');
+    setBgSourceMode('contextual');
     setStatusMessage(null);
   };
 
@@ -302,7 +422,7 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
     } catch (err: any) {
       setStatusMessage({
         type: 'err',
-        text: err?.message || 'AI सेवा से जुड़ने में त्रुटि हुई।',
+        text: err?.message || 'AI सेवा से जुड़ने में त्रुटि हुई — ऑफ़लाइन ऑटो दृश्य सक्रिय है।',
       });
     } finally {
       setIsGeneratingAi(false);
@@ -324,17 +444,14 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
     e.target.value = '';
   };
 
-  const handleDownloadPng = () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    redrawCanvas();
+  const triggerCanvasDownload = (canvas: HTMLCanvasElement, fileName: string) => {
     canvas.toBlob(
       (blob) => {
         if (!blob) return;
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `saheb-sakhi-card-${language}-${Date.now()}.png`;
+        a.download = fileName;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -343,6 +460,21 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
       'image/png',
       1.0
     );
+  };
+
+  const handleDownloadPng = () => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    redrawCanvas();
+    const suffix = `${showBorder ? 'border' : 'noborder'}-${showWatermark ? 'wm' : 'nowm'}`;
+    triggerCanvasDownload(canvas, `saheb-sakhi-card-${language}-${suffix}-${Date.now()}.png`);
+  };
+
+  const handleDownloadPureArtworkPng = () => {
+    const off = document.createElement('canvas');
+    renderSakhiCardToCanvas(off, buildRenderOptions(true));
+    const suffix = `${showBorder ? 'border' : 'noborder'}-${showWatermark ? 'wm' : 'nowm'}`;
+    triggerCanvasDownload(off, `saheb-sakhi-artwork-${activeContextualSceneId}-${suffix}-${Date.now()}.png`);
   };
 
   const handlePublishToFirebase = async () => {
@@ -363,14 +495,8 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
         `${commentaries.hi || ''} ${framedBody ? `— ${framedBody.replace(/\n+/g, ' ')}` : ''}`.trim(),
         'hi'
       );
-      const pbDesc = purifyCommentaryText(
-        `${commentaries.pb || hiDesc}`.trim(),
-        'pb'
-      );
-      const enDesc = purifyCommentaryText(
-        `${commentaries.en || hiDesc}`.trim(),
-        'en'
-      );
+      const pbDesc = purifyCommentaryText(`${commentaries.pb || hiDesc}`.trim(), 'pb');
+      const enDesc = purifyCommentaryText(`${commentaries.en || hiDesc}`.trim(), 'en');
 
       const res = await publishAdminSacredMedia({
         mediaType: 'image',
@@ -429,18 +555,18 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
             <Wand2 className="w-4 h-4 text-amber-600 shrink-0" />
             <span>
               {language === 'pb'
-                ? '🪄 ਆਟੋ ਸਾਖੀ ਕਾਰਡ ਮੇਕਰ (Auto Sakhi Card Generator)'
+                ? '🪄 ਸਾਖੀ ਚਿੱਤਰ ਤੇ ਕਾਰਡ ਇੰਜਣ (ਬਾਰਡਰ ਤੇ ਵਾਟਰਮਾਰਕ ਸਮੇਤ/ਬਿਨਾਂ)'
                 : language === 'en'
-                ? '🪄 Auto Sakhi Card Generator'
-                : '🪄 साखी कार्ड मेकर (Auto Sakhi Card Generator)'}
+                ? '🪄 Sakhi Image & Card Engine (With / Without Border & Watermark)'
+                : '🪄 साखी चित्र एवं कार्ड इंजन (बॉर्डर व वॉटरमार्क सहित / रहित)'}
             </span>
           </h3>
           <p className="text-[11px] font-serif opacity-80" style={{ color: theme.textSecondary }}>
             {language === 'pb'
-              ? 'ਮੂਲ ਸਾਖੀ ਨੂੰ ਬਦਲੇ ਬਿਨਾਂ ਤਿੰਨ-ਭਾਸ਼ਾਈ ਭਾਵਾਰਥ, ਸ਼ੁੱਧ ਫ਼ਰੇਮ ਅਤੇ AI ਦ੍ਰਿਸ਼ ਸਹਿਤ ਕਾਰਡ ਬਣਾਓ।'
+              ? 'ਜੋ ਸਾਖੀ ਚੁਣੋ, ਉਸੇ ਅਨੁਸਾਰ 100% ਆਫ਼ਲਾਈਨ ਪਾਵਨ ਚਿੱਤਰ ਆਪਣੇ ਆਪ ਬਣੇਗਾ — ਬਾਰਡਰ ਤੇ ਵਾਟਰਮਾਰਕ ਚਾਲੂ ਜਾਂ ਬੰਦ ਕਰੋ।'
               : language === 'en'
-              ? 'Generate multilingual commentary with strict spelling, single sacred framing, and text-free artwork.'
-              : 'मूल साखी को बिना बदले त्रिभाषी शुद्ध भावार्थ, एकल पावन फ़्रेम और संदर्भित दृश्य के साथ साखी कार्ड बनाएं।'}
+              ? 'Select any Sakhi to instantly generate matching 100% offline artwork — with or without border and watermark.'
+              : 'जो साखी चुनें, उसी के अनुसार 100% ऑफ़लाइन पावन चित्र स्वतः बनेगा — बॉर्डर व वॉटरमार्क सहित या रहित डाउनलोड करें।'}
           </p>
         </div>
 
@@ -489,18 +615,68 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Left Controls */}
         <div className="lg:col-span-7 space-y-3.5">
-          {/* Quick Presets */}
-          <div className="space-y-1.5">
-            <span className="text-[11px] font-bold font-serif opacity-80 block">
-              {language === 'pb' ? 'ਤੁਰੰਤ ਨਮੂਨਾ ਚੁਣੋ:' : language === 'en' ? 'Quick Sakhi Presets:' : 'त्वरित प्रसिद्ध साखी चुनें:'}
-            </span>
-            <div className="flex flex-wrap gap-1.5">
+          {/* Full Database Sakhi Picker (Any Sakhi -> Matching Artwork!) */}
+          <div className="p-3 rounded-xl border border-emerald-500/35 bg-emerald-500/5 space-y-2">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <span className="text-xs font-black font-serif text-emerald-900 dark:text-emerald-300">
+                📖 संपूर्ण साखी संग्रह से चुनें ({sakhisDatabase.length} साखियाँ) — चुनते ही चित्र बनेगा
+              </span>
+              <button
+                type="button"
+                onClick={handlePickRandomSakhi}
+                className="px-2.5 py-1 rounded-lg border border-emerald-600/40 bg-white dark:bg-zinc-900 hover:bg-emerald-500/15 text-[11px] font-bold font-serif text-emerald-900 dark:text-emerald-200 flex items-center gap-1 cursor-pointer"
+              >
+                <Shuffle className="w-3 h-3" />
+                <span>रैंडम साखी</span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <div className="relative sm:col-span-5">
+                <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 opacity-60" />
+                <input
+                  type="text"
+                  value={sakhiSearchQuery}
+                  onChange={(e) => setSakhiSearchQuery(e.target.value)}
+                  placeholder="खोजें (जैसे: समुंद, दीपक, कमल, गुरु...)"
+                  style={{
+                    backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF',
+                    borderColor: theme.cardBorder,
+                    color: theme.textPrimary,
+                  }}
+                  className="w-full pl-8 pr-2.5 py-1.5 rounded-lg border text-xs font-serif outline-none"
+                />
+              </div>
+              <select
+                value={selectedDbSakhiId}
+                onChange={(e) => handlePickDatabaseSakhi(e.target.value)}
+                style={{
+                  backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF',
+                  borderColor: theme.cardBorder,
+                  color: theme.textPrimary,
+                }}
+                className="sm:col-span-7 px-2.5 py-1.5 rounded-lg border text-xs font-bold font-serif outline-none cursor-pointer"
+              >
+                <option value="">-- साखी चुनें (तुरंत संदर्भित दृश्य बनेगा) --</option>
+                {filteredSakhis.map((s) => {
+                  const previewLine = (s.text?.[language] || s.text?.hi || '').replace(/\s+/g, ' ').slice(0, 56);
+                  return (
+                    <option key={s.id} value={s.id}>
+                      #{s.number} • {previewLine}
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+
+            {/* Quick Presets */}
+            <div className="flex flex-wrap gap-1.5 pt-0.5">
               {PRESET_SAKHIS.map((preset) => (
                 <button
                   key={preset.id}
                   type="button"
                   onClick={() => handleSelectPreset(preset)}
-                  className="px-2.5 py-1 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-[11px] font-bold font-serif text-amber-950 dark:text-amber-200 transition cursor-pointer"
+                  className="px-2 py-0.5 rounded-md border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-[10.5px] font-bold font-serif text-amber-950 dark:text-amber-200 transition cursor-pointer"
                 >
                   {preset.label[language]}
                 </button>
@@ -523,7 +699,7 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
               </span>
             </div>
             <textarea
-              rows={4}
+              rows={3}
               value={sakhiInput}
               onChange={(e) => setSakhiInput(e.target.value)}
               placeholder="कस्तूरी कुंडल बसै, मृग ढूँढै बन माहि..."
@@ -541,100 +717,116 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
             )}
           </div>
 
-          {/* AI Generate Trigger */}
-          <button
-            type="button"
-            id="sakhi-card-ai-generate-btn"
-            disabled={isGeneratingAi || !sakhiInput.trim()}
-            onClick={handleAutoGenerateAi}
-            className="w-full min-h-[42px] px-4 py-2 rounded-xl bg-gradient-to-r from-[#8B2500] to-amber-700 hover:opacity-95 text-white text-xs sm:text-sm font-bold font-serif flex items-center justify-center gap-2 shadow-sm transition cursor-pointer disabled:opacity-50"
-          >
-            {isGeneratingAi ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-            <span>
-              {isGeneratingAi
-                ? language === 'pb'
-                  ? 'AI ਤਿੰਨ-ਭਾਸ਼ਾਈ ਭਾਵਾਰਥ ਤੇ ਦ੍ਰਿਸ਼ ਬਣਾ ਰਿਹਾ ਹੈ...'
-                  : language === 'en'
-                  ? 'Generating Multilingual Meaning & Artwork...'
-                  : 'AI भावार्थ एवं दिव्य दृश्य तैयार कर रहा है...'
-                : language === 'pb'
-                ? '✨ AI ਨਾਲ ਭਾਵਾਰਥ ਅਤੇ ਪਾਵਨ ਬੈਕਗ੍ਰਾਊਂਡ ਬਣਾਓ'
-                : language === 'en'
-                ? '✨ Auto-Generate Meaning & Context Artwork (AI)'
-                : '✨ AI से शुद्ध भावार्थ व दिव्य बैकग्राउंड बनाएं'}
-            </span>
-          </button>
-
-          {/* Active Language Title + Commentary Editor (Strict Spelling Enforced ONLY here) */}
-          <div className="p-3 rounded-xl border border-amber-500/35 bg-amber-500/5 space-y-2.5">
-            <div className="flex items-center justify-between gap-2">
+          {/* Border & Watermark Controls (1-Tap Modes + Independent Toggles) */}
+          <div className="p-3 rounded-xl border-2 border-amber-500/45 bg-amber-500/8 space-y-2.5">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
               <span className="text-xs font-black font-serif text-[#8B2500] dark:text-amber-200">
-                {language === 'pb'
-                  ? 'ਭਾਵਾਰਥ / ਟਿੱਪਣੀ (ਪੰਜਾਬੀ: ਸਤਗੁਰੂ, ਸਤਯਨਾਮ, ਸਾਹੇਬ)'
-                  : language === 'en'
-                  ? 'Commentary / Meaning (Satguru, Satyanaam, Saheb)'
-                  : 'अर्थ / भावार्थ (शुद्ध वर्तनी: सतगुरु, सत्यनाम, साहेब)'}
+                🖼️ बॉर्डर एवं वॉटरमार्क नियंत्रण (With / Without)
               </span>
-              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-900 dark:text-amber-200">
-                {language.toUpperCase()}
-              </span>
+              <div className="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowBorder(true);
+                    setShowWatermark(true);
+                    if (borderStyle === 'no-border') setBorderStyle('royal-double-gold');
+                  }}
+                  className={`px-2.5 py-1 rounded-lg text-[10.5px] font-bold font-serif border transition cursor-pointer flex items-center gap-1 ${
+                    showBorder && showWatermark
+                      ? 'bg-[#8B2500] text-white border-[#8B2500] shadow-xs'
+                      : 'bg-white/80 dark:bg-zinc-900 border-amber-500/40 text-amber-950 dark:text-amber-200'
+                  }`}
+                >
+                  <ShieldCheck className="w-3 h-3" />
+                  <span>बॉर्डर + वॉटरमार्क सहित</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowBorder(false);
+                    setShowWatermark(false);
+                  }}
+                  className={`px-2.5 py-1 rounded-lg text-[10.5px] font-bold font-serif border transition cursor-pointer flex items-center gap-1 ${
+                    !showBorder && !showWatermark
+                      ? 'bg-emerald-700 text-white border-emerald-700 shadow-xs'
+                      : 'bg-white/80 dark:bg-zinc-900 border-amber-500/40 text-amber-950 dark:text-amber-200'
+                  }`}
+                >
+                  <ShieldOff className="w-3 h-3" />
+                  <span>बिना बॉर्डर व वॉटरमार्क</span>
+                </button>
+              </div>
             </div>
 
-            <input
-              type="text"
-              value={titles[language]}
-              onChange={(e) =>
-                setTitles((prev) => ({
-                  ...prev,
-                  [language]: e.target.value,
-                }))
-              }
-              onBlur={() =>
-                setTitles((prev) => ({
-                  ...prev,
-                  [language]: purifyCommentaryText(prev[language], language),
-                }))
-              }
-              placeholder={
-                language === 'pb' ? 'ਕਾਰਡ ਦਾ ਸਿਰਲੇਖ...' : language === 'en' ? 'Card Title...' : 'कार्ड का शीर्षक...'
-              }
-              style={{
-                backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF',
-                borderColor: theme.cardBorder,
-                color: theme.textPrimary,
-              }}
-              className="w-full px-3 py-2 rounded-xl border text-xs font-bold font-serif outline-none"
-            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {/* Border Toggle */}
+              <div className="p-2 rounded-lg border border-amber-500/30 bg-white/75 dark:bg-zinc-900/75 space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold font-serif">बॉर्डर (Frame)</span>
+                  <button
+                    type="button"
+                    onClick={() => setShowBorder((v) => !v)}
+                    className={`px-2.5 py-0.5 rounded-md text-[10px] font-bold transition cursor-pointer ${
+                      showBorder
+                        ? 'bg-[#8B2500] text-white'
+                        : 'bg-stone-300 dark:bg-zinc-700 text-stone-800 dark:text-stone-200'
+                    }`}
+                  >
+                    {showBorder ? 'चालू (With Border)' : 'बंद (No Border)'}
+                  </button>
+                </div>
+                {showBorder && (
+                  <div className="flex flex-wrap gap-1">
+                    {ACTIVE_BORDER_OPTIONS.map((b) => (
+                      <button
+                        key={b.id}
+                        type="button"
+                        onClick={() => setBorderStyle(b.id)}
+                        className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold font-serif border cursor-pointer ${
+                          borderStyle === b.id
+                            ? 'bg-amber-600 text-white border-amber-600'
+                            : 'border-amber-500/30 text-amber-950 dark:text-amber-200'
+                        }`}
+                      >
+                        {b.name[language]}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
 
-            <textarea
-              rows={3}
-              value={commentaries[language]}
-              onChange={(e) =>
-                setCommentaries((prev) => ({
-                  ...prev,
-                  [language]: e.target.value,
-                }))
-              }
-              onBlur={() =>
-                setCommentaries((prev) => ({
-                  ...prev,
-                  [language]: purifyCommentaryText(prev[language], language),
-                }))
-              }
-              placeholder={
-                language === 'pb'
-                  ? 'ਇਸ ਸਾਖੀ ਦਾ ਭਾਵਾਰਥ...'
-                  : language === 'en'
-                  ? 'Brief spiritual commentary...'
-                  : 'इस साखी का सरल आध्यात्मिक भावार्थ...'
-              }
-              style={{
-                backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF',
-                borderColor: theme.cardBorder,
-                color: theme.textPrimary,
-              }}
-              className="w-full p-2.5 rounded-xl border text-xs font-serif leading-relaxed outline-none resize-y"
-            />
+              {/* Watermark Toggle */}
+              <div className="p-2 rounded-lg border border-amber-500/30 bg-white/75 dark:bg-zinc-900/75 space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold font-serif">वॉटरमार्क (Watermark)</span>
+                  <button
+                    type="button"
+                    onClick={() => setShowWatermark((v) => !v)}
+                    className={`px-2.5 py-0.5 rounded-md text-[10px] font-bold transition cursor-pointer ${
+                      showWatermark
+                        ? 'bg-[#8B2500] text-white'
+                        : 'bg-stone-300 dark:bg-zinc-700 text-stone-800 dark:text-stone-200'
+                    }`}
+                  >
+                    {showWatermark ? 'चालू (With Watermark)' : 'बंद (No Watermark)'}
+                  </button>
+                </div>
+                {showWatermark && (
+                  <input
+                    type="text"
+                    value={watermarkText}
+                    onChange={(e) => setWatermarkText(e.target.value)}
+                    placeholder="साहेब वर्ल्ड • सतगुरु कबीर साहेब (वैकल्पिक)"
+                    style={{
+                      backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF',
+                      borderColor: theme.cardBorder,
+                      color: theme.textPrimary,
+                    }}
+                    className="w-full px-2 py-1 rounded border text-[10.5px] font-serif outline-none"
+                  />
+                )}
+              </div>
+            </div>
           </div>
 
           {/* Background Artwork Controls */}
@@ -642,17 +834,11 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <span className="text-xs font-bold font-serif text-[#8B2500] dark:text-amber-300 flex items-center gap-1.5">
                 <ImageIcon className="w-3.5 h-3.5" />
-                <span>
-                  {language === 'pb'
-                    ? 'ਪਿੱਠਭੂਮੀ ਚਿੱਤਰ (ਬਿਨਾਂ ਕਿਸੇ ਟੈਕਸਟ ਦੇ)'
-                    : language === 'en'
-                    ? 'Background Artwork (Zero Embedded Text)'
-                    : 'पृष्ठभूमि चित्र (टेक्स्ट-मुक्त कलाकृति)'}
-                </span>
+                <span>पृष्ठभूमि चित्र इंजन (साखी आधारित 100% ऑफ़लाइन कलाकृति)</span>
               </span>
 
               <div className="flex items-center gap-1">
-                {(['4:5', '1:1'] as const).map((ratio) => (
+                {(['1:1', '4:5'] as const).map((ratio) => (
                   <button
                     key={ratio}
                     type="button"
@@ -672,6 +858,17 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
             <div className="flex flex-wrap gap-1.5">
               <button
                 type="button"
+                onClick={() => setBgSourceMode('contextual')}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
+                  bgSourceMode === 'contextual'
+                    ? 'bg-emerald-700 text-white border-emerald-700'
+                    : 'border-stone-300 dark:border-zinc-700'
+                }`}
+              >
+                🪄 साखी-ऑटो दृश्य (100% ऑफ़लाइन)
+              </button>
+              <button
+                type="button"
                 onClick={() => setBgSourceMode('ai_scene')}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
                   bgSourceMode === 'ai_scene'
@@ -679,7 +876,7 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
                     : 'border-stone-300 dark:border-zinc-700'
                 }`}
               >
-                🎨 AI संदर्भित दृश्य
+                🎨 कलात्मक थीम
               </button>
               <button
                 type="button"
@@ -696,7 +893,7 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
                     : 'border-stone-300 dark:border-zinc-700'
                 }`}
               >
-                🖼️ गैलरी चित्र ({galleryImages.length})
+                🖼️ गैलरी ({galleryImages.length})
               </button>
               <button
                 type="button"
@@ -719,9 +916,46 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
               />
             </div>
 
+            {bgSourceMode === 'contextual' && (
+              <div className="space-y-1.5 pt-1">
+                <p className="text-[10.5px] font-bold font-serif text-emerald-800 dark:text-emerald-300">
+                  ✨ सक्रिय दृश्य:{' '}
+                  {CONTEXTUAL_SCENES[activeContextualSceneId].name[language]}
+                  {contextualSelection === 'auto' ? ' (साखी शब्दों से स्वतः पहचाना गया)' : ' (मैनुअल चयन)'}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setContextualSelection('auto')}
+                    className={`px-2 py-1 rounded-lg text-[10px] font-bold font-serif border transition cursor-pointer ${
+                      contextualSelection === 'auto'
+                        ? 'bg-emerald-700 text-white border-emerald-700'
+                        : 'border-emerald-500/35 text-emerald-900 dark:text-emerald-200'
+                    }`}
+                  >
+                    ✨ ऑटो (साखी के अनुसार)
+                  </button>
+                  {(Object.keys(CONTEXTUAL_SCENES) as ContextualSceneId[]).map((sceneKey) => (
+                    <button
+                      key={sceneKey}
+                      type="button"
+                      onClick={() => setContextualSelection(sceneKey)}
+                      className={`px-2 py-1 rounded-lg text-[10px] font-bold font-serif border transition cursor-pointer ${
+                        contextualSelection === sceneKey
+                          ? 'bg-amber-600 text-white border-amber-600'
+                          : 'border-amber-500/30 hover:bg-amber-500/15 text-amber-950 dark:text-amber-200'
+                      }`}
+                    >
+                      {CONTEXTUAL_SCENES[sceneKey].name[language]}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {bgSourceMode === 'ai_scene' && (
               <div className="flex flex-wrap gap-1.5 pt-1">
-                {SCENE_OPTIONS.map((sc) => (
+                {ATMOSPHERIC_SCENES.map((sc) => (
                   <button
                     key={sc.id}
                     type="button"
@@ -769,18 +1003,101 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
               </div>
             )}
           </div>
+
+          {/* Active Language Title + Commentary Editor + Optional AI refinement */}
+          <div className="p-3 rounded-xl border border-amber-500/35 bg-amber-500/5 space-y-2.5">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <span className="text-xs font-black font-serif text-[#8B2500] dark:text-amber-200">
+                {language === 'pb'
+                  ? 'ਭਾਵਾਰਥ / ਟਿੱਪਣੀ (ਪੰਜਾਬੀ: ਸਤਗੁਰੂ, ਸਤਯਨਾਮ, ਸਾਹੇਬ)'
+                  : language === 'en'
+                  ? 'Commentary / Meaning (Satguru, Satyanaam, Saheb)'
+                  : 'अर्थ / भावार्थ (शुद्ध वर्तनी: सतगुरु, सत्यनाम, साहेब)'}
+              </span>
+              <button
+                type="button"
+                id="sakhi-card-ai-generate-btn"
+                disabled={isGeneratingAi || !sakhiInput.trim()}
+                onClick={handleAutoGenerateAi}
+                className="px-2.5 py-1 rounded-lg bg-[#8B2500] hover:opacity-90 text-white text-[10.5px] font-bold font-serif flex items-center gap-1 cursor-pointer disabled:opacity-50"
+              >
+                {isGeneratingAi ? <RefreshCw className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3" />}
+                <span>{isGeneratingAi ? 'तैयार हो रहा है...' : 'AI भावार्थ भरें (वैकल्पिक)'}</span>
+              </button>
+            </div>
+
+            <input
+              type="text"
+              value={titles[language]}
+              onChange={(e) =>
+                setTitles((prev) => ({
+                  ...prev,
+                  [language]: e.target.value,
+                }))
+              }
+              onBlur={() =>
+                setTitles((prev) => ({
+                  ...prev,
+                  [language]: purifyCommentaryText(prev[language], language),
+                }))
+              }
+              placeholder={
+                language === 'pb' ? 'ਕਾਰਡ ਦਾ ਸਿਰਲੇਖ...' : language === 'en' ? 'Card Title...' : 'कार्ड का शीर्षक...'
+              }
+              style={{
+                backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF',
+                borderColor: theme.cardBorder,
+                color: theme.textPrimary,
+              }}
+              className="w-full px-3 py-1.5 rounded-xl border text-xs font-bold font-serif outline-none"
+            />
+
+            <textarea
+              rows={2}
+              value={commentaries[language]}
+              onChange={(e) =>
+                setCommentaries((prev) => ({
+                  ...prev,
+                  [language]: e.target.value,
+                }))
+              }
+              onBlur={() =>
+                setCommentaries((prev) => ({
+                  ...prev,
+                  [language]: purifyCommentaryText(prev[language], language),
+                }))
+              }
+              placeholder={
+                language === 'pb'
+                  ? 'ਇਸ ਸਾਖੀ ਦਾ ਭਾਵਾਰਥ...'
+                  : language === 'en'
+                  ? 'Brief spiritual commentary...'
+                  : 'इस साखी का सरल आध्यात्मिक भावार्थ...'
+              }
+              style={{
+                backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF',
+                borderColor: theme.cardBorder,
+                color: theme.textPrimary,
+              }}
+              className="w-full p-2.5 rounded-xl border text-xs font-serif leading-relaxed outline-none resize-y"
+            />
+          </div>
         </div>
 
         {/* Right Column: Live Crisp Card Preview + Export / Firebase Live Buttons */}
         <div className="lg:col-span-5 space-y-3">
-          <div className="p-2.5 rounded-2xl border border-amber-500/40 bg-stone-950/90 flex flex-col items-center">
+          <div className="p-2.5 rounded-2xl border border-amber-500/40 bg-stone-950/90 flex flex-col items-center gap-2">
             <canvas
               ref={canvasRef}
               className="w-full max-w-[340px] h-auto rounded-xl shadow-lg"
             />
+            <span className="text-[10px] font-bold font-serif text-amber-200/90 text-center">
+              {showBorder ? '✓ बॉर्डर सहित' : '✕ बिना बॉर्डर'} •{' '}
+              {showWatermark ? '✓ वॉटरमार्क सहित' : '✕ बिना वॉटरमार्क'} • {aspectRatio}
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+          <div className="grid grid-cols-1 gap-2">
             <button
               type="button"
               id="sakhi-card-download-btn"
@@ -789,11 +1106,19 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
             >
               <Download className="w-4 h-4 shrink-0" />
               <span>
-                {language === 'pb'
-                  ? '⬇️ ਡਾਊਨਲੋਡ ਕਰੋ (Download PNG)'
-                  : language === 'en'
-                  ? '⬇️ Download Card (PNG)'
-                  : '⬇️ डाउनलोड करें (Download PNG)'}
+                ⬇️ कार्ड डाउनलोड करें (PNG • {showBorder ? 'बॉर्डर' : 'बिना बॉर्डर'}/{showWatermark ? 'वॉटरमार्क' : 'साफ़'})
+              </span>
+            </button>
+
+            <button
+              type="button"
+              id="sakhi-art-download-btn"
+              onClick={handleDownloadPureArtworkPng}
+              className="w-full min-h-[40px] px-4 py-2 rounded-xl border-2 border-amber-600/50 bg-amber-500/10 hover:bg-amber-500/20 text-amber-950 dark:text-amber-200 text-xs font-bold font-serif flex items-center justify-center gap-2 transition cursor-pointer"
+            >
+              <ImageIcon className="w-4 h-4 shrink-0" />
+              <span>
+                🎨 केवल साखी पृष्ठभूमि इमेज डाउनलोड (Pure Art PNG)
               </span>
             </button>
 

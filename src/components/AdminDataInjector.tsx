@@ -5305,9 +5305,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
             </div>
           ) : (
             <>
-          {(selectedSlotMeta.slotNumber === 14 ||
-            [21, 40, 48, 60].includes(selectedSlotMeta.slotNumber) ||
-            showOfflineMediaPanelForSlot) ? (
+          {[14, 21, 40, 48, 60].includes(selectedSlotMeta.slotNumber) ? (
             <div
               style={{
                 backgroundColor: isDarkMode ? 'rgba(16, 185, 129, 0.08)' : 'rgba(236, 253, 245, 0.85)',
@@ -5334,9 +5332,31 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       : 'फ़ोन/डिवाइस से सीधे फ़ाइल चुनें (WebP/JPEG IndexedDB में 100% ऑफ़लाइन सुरक्षित) या बंडल्ड `/images/` फ़ोल्डर से छवि चुनें व शीर्षक (hi/pb/en) सेट करें।'}
                   </p>
                 </div>
-                <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 text-[10px] font-mono font-bold">
-                  {slotMediaImages.length} Offline Images
-                </span>
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  {[
+                    { id: 'slot-14-divine-darshan' as AdminGranthSlotId, num: 14, short: 'दर्शन #14' },
+                    { id: 'slot-21-damakheda-index' as AdminGranthSlotId, num: 21, short: 'दिव्य गैलरी #21' },
+                    { id: 'slot-40-acharya-parampara' as AdminGranthSlotId, num: 40, short: 'आचार्य #40' },
+                    { id: 'slot-48-vani-card-maker' as AdminGranthSlotId, num: 48, short: 'कार्ड मेकर #48' },
+                    { id: 'slot-60-teerth-darshan' as AdminGranthSlotId, num: 60, short: 'वॉलपेपर #60' },
+                  ].map((s) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => setSelectedSlotId(s.id)}
+                      className={`px-2 py-0.5 rounded-md text-[10px] font-bold border transition cursor-pointer ${
+                        selectedSlotMeta.slotNumber === s.num
+                          ? 'bg-emerald-700 text-white border-emerald-700'
+                          : 'bg-white/80 dark:bg-zinc-900 border-emerald-500/40 text-emerald-900 dark:text-emerald-200 hover:bg-emerald-500/15'
+                      }`}
+                    >
+                      {s.short}
+                    </button>
+                  ))}
+                  <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 text-[10px] font-mono font-bold">
+                    {slotMediaImages.length} Offline Images
+                  </span>
+                </div>
               </div>
 
               {/* Existing images list */}
@@ -5563,15 +5583,33 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
               </div>
             </div>
           ) : (
-            <div className="flex justify-end">
-              <button
-                type="button"
-                onClick={() => setShowOfflineMediaPanelForSlot(true)}
-                className="px-3 py-1.5 rounded-xl border border-emerald-600/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-900 dark:text-emerald-200 text-xs font-bold font-serif flex items-center gap-1.5 cursor-pointer"
-              >
-                <ImageIcon className="w-3.5 h-3.5" />
-                <span>📁 स्लॉट #{selectedSlotMeta.slotNumber} के लिए ऑफ़लाइन इमेज/मीडिया प्रबंधक खोलें</span>
-              </button>
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-3 py-2">
+              <span className="text-[11px] font-serif font-bold text-emerald-900 dark:text-emerald-200">
+                {selectedSlotMeta.slotNumber === 1
+                  ? '📖 Slot #1 नितनेम गुटका साहेब (पाठ) का है — इमेज/मीडिया के लिए सही विज़ुअल स्लॉट चुनें:'
+                  : `🖼️ ऑफ़लाइन इमेज एवं मीडिया प्रबंधक (विज़ुअल स्लॉट):`}
+              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {[
+                  { id: 'slot-14-divine-darshan' as AdminGranthSlotId, label: 'Slot #14 दर्शन' },
+                  { id: 'slot-21-damakheda-index' as AdminGranthSlotId, label: 'Slot #21 दिव्य गैलरी' },
+                  { id: 'slot-48-vani-card-maker' as AdminGranthSlotId, label: 'Slot #48 कार्ड मेकर' },
+                  { id: 'slot-60-teerth-darshan' as AdminGranthSlotId, label: 'Slot #60 वॉलपेपर' },
+                ].map((target) => (
+                  <button
+                    key={target.id}
+                    type="button"
+                    onClick={() => {
+                      setShowOfflineMediaPanelForSlot(false);
+                      setSelectedSlotId(target.id);
+                    }}
+                    className="px-2.5 py-1 rounded-lg border border-emerald-600/40 bg-white dark:bg-zinc-900 hover:bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer transition"
+                  >
+                    <ImageIcon className="w-3 h-3 shrink-0" />
+                    <span>{target.label}</span>
+                  </button>
+                ))}
+              </div>
             </div>
           )}
 

@@ -1,6 +1,11 @@
 import { Language } from '../types';
 import { applySacredFraming } from './textSanitizer';
 import { purifyCommentaryText } from './sahebEvents';
+import {
+  CardBorderStyle,
+  ContextualSceneId,
+  drawContextualSceneOnCanvas,
+} from './contextualCardArt';
 
 export type SakhiVisualSceneId =
   | 'forest_deer'
@@ -344,16 +349,125 @@ export interface RenderSakhiCardOptions {
   commentaryText: string;
   language: Language;
   visualScene: SakhiVisualScene;
+  contextualSceneId?: ContextualSceneId;
   customBgImage?: HTMLImageElement | null;
   aspectRatio?: '4:5' | '1:1';
+  showBorder?: boolean;
+  borderStyle?: CardBorderStyle;
+  showWatermark?: boolean;
+  watermarkText?: string;
+  pureBackgroundOnly?: boolean;
+}
+
+function drawSakhiCardBorder(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  borderStyle: CardBorderStyle
+) {
+  if (borderStyle === 'no-border') return;
+
+  ctx.save();
+  if (borderStyle === 'minimal-classic') {
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.8)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(40, 40, width - 80, height - 80);
+    ctx.restore();
+    return;
+  }
+
+  if (borderStyle === 'sacred-arch') {
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.82)';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(36, 36, width - 72, height - 72);
+
+    ctx.strokeStyle = 'rgba(253, 230, 138, 0.65)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(68, height - 62);
+    ctx.lineTo(68, 200);
+    ctx.quadraticCurveTo(68, 82, width / 2, 58);
+    ctx.quadraticCurveTo(width - 68, 82, width - 68, 200);
+    ctx.lineTo(width - 68, height - 62);
+    ctx.closePath();
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(253, 230, 138, 0.35)';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(52, 52, width - 104, height - 104);
+    ctx.restore();
+    return;
+  }
+
+  if (borderStyle === 'ornate-lotus-corner') {
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.8)';
+    ctx.lineWidth = 5;
+    ctx.strokeRect(38, 38, width - 76, height - 76);
+
+    ctx.strokeStyle = 'rgba(253, 230, 138, 0.45)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(58, 58, width - 116, height - 116);
+
+    const corners: Array<[number, number, number]> = [
+      [58, 58, Math.PI * 0.25],
+      [width - 58, 58, Math.PI * 0.75],
+      [width - 58, height - 58, -Math.PI * 0.75],
+      [58, height - 58, -Math.PI * 0.25],
+    ];
+    ctx.fillStyle = 'rgba(251, 191, 36, 0.9)';
+    for (const [cx, cy, angle] of corners) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle);
+      for (const pAng of [-0.48, 0, 0.48]) {
+        ctx.save();
+        ctx.rotate(pAng);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(-8, 16, 0, 30);
+        ctx.quadraticCurveTo(8, 16, 0, 0);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+    return;
+  }
+
+  // Default: royal-double-gold
+  const outerPad = 42;
+  const innerPad = 56;
+  ctx.strokeStyle = 'rgba(251, 191, 36, 0.75)';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(outerPad, outerPad, width - outerPad * 2, height - outerPad * 2);
+
+  ctx.strokeStyle = 'rgba(253, 230, 138, 0.42)';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(innerPad, innerPad, width - innerPad * 2, height - innerPad * 2);
+
+  ctx.fillStyle = 'rgba(251, 191, 36, 0.85)';
+  [
+    [outerPad, outerPad],
+    [width - outerPad, outerPad],
+    [outerPad, height - outerPad],
+    [width - outerPad, height - outerPad],
+  ].forEach(([cx, cy]) => {
+    ctx.beginPath();
+    ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.restore();
 }
 
 /**
  * Renders the full sacred Sakhi Card onto an HTMLCanvasElement with:
+ * - Offline Sakhi-matched contextual artwork OR atmospheric AI scene OR custom image
  * - Single sacred top invocation & closing salutation (zero double-wrapping)
  * - Unaltered Mool Sakhi text
  * - Strictly spelled commentary in active UI language
- * - High-contrast scrim & ornate double border
+ * - Toggleable border (multiple sacred styles or completely off)
+ * - Toggleable watermark signature
  */
 export function renderSakhiCardToCanvas(
   canvas: HTMLCanvasElement,
@@ -367,9 +481,21 @@ export function renderSakhiCardToCanvas(
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  const { language, sakhiText, commentaryText, visualScene, customBgImage } = options;
+  const {
+    language,
+    sakhiText,
+    commentaryText,
+    visualScene,
+    contextualSceneId,
+    customBgImage,
+    showBorder = true,
+    borderStyle = 'royal-double-gold',
+    showWatermark = true,
+    watermarkText,
+    pureBackgroundOnly = false,
+  } = options;
 
-  // 1. Background image or AI atmospheric canvas art (ZERO text in artwork)
+  // 1. Background image, offline contextual Sakhi artwork, or atmospheric canvas art (ZERO text in artwork)
   if (customBgImage && customBgImage.complete && customBgImage.naturalWidth > 0) {
     const imgAspect = customBgImage.naturalWidth / customBgImage.naturalHeight;
     const canvasAspect = width / height;
@@ -385,46 +511,72 @@ export function renderSakhiCardToCanvas(
       offsetY = -(drawH - height) / 2;
     }
     ctx.drawImage(customBgImage, offsetX, offsetY, drawW, drawH);
+  } else if (contextualSceneId) {
+    if (width === height) {
+      drawContextualSceneOnCanvas(ctx, width, contextualSceneId);
+    } else {
+      const sqSize = Math.max(width, height);
+      const off = document.createElement('canvas');
+      off.width = sqSize;
+      off.height = sqSize;
+      const offCtx = off.getContext('2d');
+      if (offCtx) {
+        drawContextualSceneOnCanvas(offCtx, sqSize, contextualSceneId);
+        const offsetX = -(sqSize - width) / 2;
+        const offsetY = -(sqSize - height) / 2;
+        ctx.drawImage(off, offsetX, offsetY, sqSize, sqSize);
+      } else {
+        renderSakhiBackgroundArtwork(ctx, width, height, visualScene);
+      }
+    }
   } else {
     renderSakhiBackgroundArtwork(ctx, width, height, visualScene);
   }
 
+  // If exporting pure generated Sakhi background image only, stop cleanly here
+  if (pureBackgroundOnly) {
+    if (showBorder && borderStyle !== 'no-border') {
+      drawSakhiCardBorder(ctx, width, height, borderStyle);
+    }
+    if (showWatermark) {
+      const wmText =
+        watermarkText?.trim() ||
+        (language === 'pb'
+          ? 'ਸਾਹੇਬ ਵਰਲਡ • ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ'
+          : language === 'en'
+          ? 'Saheb World • Satguru Kabir Saheb'
+          : 'साहेब वर्ल्ड • सतगुरु कबीर साहेब');
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = `600 24px ${CANVAS_FONT_STACK}`;
+      ctx.fillStyle = 'rgba(253, 230, 138, 0.78)';
+      ctx.shadowColor = 'rgba(0,0,0,0.72)';
+      ctx.shadowBlur = 8;
+      ctx.fillText(wmText, width / 2, height - (showBorder && borderStyle !== 'no-border' ? 88 : 52));
+      ctx.restore();
+    }
+    return;
+  }
+
   // 2. High-contrast warm dark scrim so typography has > 7:1 contrast on any artwork
   const scrim = ctx.createRadialGradient(width * 0.5, height * 0.5, width * 0.1, width * 0.5, height * 0.5, height * 0.68);
-  scrim.addColorStop(0, 'rgba(18, 9, 5, 0.58)');
-  scrim.addColorStop(0.65, 'rgba(14, 7, 4, 0.72)');
-  scrim.addColorStop(1, 'rgba(9, 4, 2, 0.86)');
+  scrim.addColorStop(0, 'rgba(18, 9, 5, 0.52)');
+  scrim.addColorStop(0.65, 'rgba(14, 7, 4, 0.68)');
+  scrim.addColorStop(1, 'rgba(9, 4, 2, 0.84)');
   ctx.fillStyle = scrim;
   ctx.fillRect(0, 0, width, height);
 
-  // 3. Ornate Sacred Double Border & Corner Florals
-  const outerPad = 42;
-  const innerPad = 56;
-  ctx.strokeStyle = 'rgba(251, 191, 36, 0.75)';
-  ctx.lineWidth = 3;
-  ctx.strokeRect(outerPad, outerPad, width - outerPad * 2, height - outerPad * 2);
-
-  ctx.strokeStyle = 'rgba(253, 230, 138, 0.42)';
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(innerPad, innerPad, width - innerPad * 2, height - innerPad * 2);
-
-  const cornerSize = 18;
-  ctx.fillStyle = 'rgba(251, 191, 36, 0.85)';
-  [
-    [outerPad, outerPad],
-    [width - outerPad, outerPad],
-    [outerPad, height - outerPad],
-    [width - outerPad, height - outerPad],
-  ].forEach(([cx, cy]) => {
-    ctx.beginPath();
-    ctx.arc(cx, cy, cornerSize * 0.35, 0, Math.PI * 2);
-    ctx.fill();
-  });
+  // 3. Optional Sacred Border Frame
+  const effectiveBorderStyle = showBorder ? borderStyle : 'no-border';
+  if (effectiveBorderStyle !== 'no-border') {
+    drawSakhiCardBorder(ctx, width, height, effectiveBorderStyle);
+  }
 
   // 4. Prepare anti-double-wrapped framing + strictly spelled commentary (Mool Sakhi stays unaltered)
   const framed = applySacredFraming(sakhiText, language);
   const cleanCommentary = purifyCommentaryText(commentaryText || '', language).trim();
-  const maxTextWidth = width - 196;
+  const maxTextWidth = width - (effectiveBorderStyle === 'no-border' ? 140 : 196);
 
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
@@ -434,36 +586,38 @@ export function renderSakhiCardToCanvas(
   ctx.fillStyle = '#FCD34D';
   ctx.shadowColor = 'rgba(0,0,0,0.65)';
   ctx.shadowBlur = 12;
-  ctx.fillText(framed.top, width / 2, 132);
+  ctx.fillText(framed.top, width / 2, effectiveBorderStyle === 'no-border' ? 116 : 132);
 
   // Ornamental hairline beneath top frame
   ctx.shadowBlur = 0;
   ctx.strokeStyle = 'rgba(252, 211, 77, 0.45)';
   ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.moveTo(width * 0.28, 178);
-  ctx.lineTo(width * 0.72, 178);
+  ctx.moveTo(width * 0.28, effectiveBorderStyle === 'no-border' ? 162 : 178);
+  ctx.lineTo(width * 0.72, effectiveBorderStyle === 'no-border' ? 162 : 178);
   ctx.stroke();
 
   // Bottom Sacred Frame (fixed anchor near bottom)
-  const bottomY = height - 122;
+  const bottomY = height - (showWatermark ? 124 : 96);
   ctx.font = `700 38px ${CANVAS_FONT_STACK}`;
   ctx.fillStyle = '#FCD34D';
   ctx.shadowColor = 'rgba(0,0,0,0.65)';
   ctx.shadowBlur = 12;
   ctx.fillText(framed.bottom, width / 2, bottomY);
 
-  // Subtle brand signature right below closing frame
+  // Optional Watermark / Brand Signature right below closing frame
   ctx.shadowBlur = 0;
-  ctx.font = `600 22px ${CANVAS_FONT_STACK}`;
-  ctx.fillStyle = 'rgba(253, 230, 138, 0.72)';
-  const brandLine =
-    language === 'pb'
-      ? 'ਸਾਹੇਬ ਵਰਲਡ • ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸਵਾਧਿਆਏ'
-      : language === 'en'
-      ? 'Saheb World • Satguru Kabir Saheb Sacred Swadhyay'
-      : 'साहेब वर्ल्ड • सतगुरु कबीर साहेब पावन स्वाध्याय';
-  ctx.fillText(brandLine, width / 2, bottomY + 46);
+  if (showWatermark) {
+    ctx.font = `600 22px ${CANVAS_FONT_STACK}`;
+    ctx.fillStyle = 'rgba(253, 230, 138, 0.76)';
+    const defaultBrand =
+      language === 'pb'
+        ? 'ਸਾਹੇਬ ਵਰਲਡ • ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਸਵਾਧਿਆਏ'
+        : language === 'en'
+        ? 'Saheb World • Satguru Kabir Saheb Sacred Swadhyay'
+        : 'साहेब वर्ल्ड • सतगुरु कबीर साहेब पावन स्वाध्याय';
+    ctx.fillText(watermarkText?.trim() || defaultBrand, width / 2, bottomY + 46);
+  }
 
   // Ornamental hairline above bottom frame
   ctx.strokeStyle = 'rgba(252, 211, 77, 0.35)';
@@ -473,9 +627,9 @@ export function renderSakhiCardToCanvas(
   ctx.lineTo(width * 0.72, bottomY - 48);
   ctx.stroke();
 
-  // 5. Measure & Auto-Fit Mool Sakhi + Commentary inside vertical safe zone [220, bottomY - 82]
-  const safeTop = 228;
-  const safeBottom = bottomY - 86;
+  // 5. Measure & Auto-Fit Mool Sakhi + Commentary inside vertical safe zone
+  const safeTop = effectiveBorderStyle === 'no-border' ? 204 : 228;
+  const safeBottom = bottomY - 82;
   const safeHeight = safeBottom - safeTop;
 
   let sakhiFontSize = framed.body.length > 160 ? 38 : framed.body.length > 100 ? 44 : 50;
