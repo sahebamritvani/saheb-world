@@ -1289,7 +1289,7 @@ export async function generateCertificateCanvas(
     }
 
     // Two Separated Golden Cards Stacked Cleanly Between Body and Footer
-    const footerDividerY = height - 285; // y = 1635
+    const footerDividerY = height - 305; // y = 1615
     const boxX = 88;
     const boxW = width - 176;
     const sectionTopY = compY + 24;
@@ -1426,7 +1426,7 @@ export async function generateCertificateCanvas(
       }
     }
 
-    // --- Balanced 3-Column Footer with Sacred Golden Emblem / Seal ---
+    // --- Vertically Stacked Portrait Footer: Date -> Sacred Golden Seal -> Saheb Bandagi ---
     ctx.strokeStyle = 'rgba(107, 29, 29, 0.28)';
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -1434,34 +1434,24 @@ export async function generateCertificateCanvas(
     ctx.lineTo(width - 92, footerDividerY);
     ctx.stroke();
 
-    const footerRowY = height - 160; // y = 1760
-    const sealR9 = 74;
-
-    // Center Sacred Golden Seal
-    drawSacredGoldenSeal(ctx, width / 2, footerRowY, sealR9, language, serifFont, sealImg);
-
-    const maxSideColW = width / 2 - (sealR9 + 24) - 92; // ~354px clear space per side
-
-    // Left Date
-    ctx.textAlign = 'left';
+    // 1. Date above Seal (centered)
+    ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#78350F';
-    ctx.font = `600 20px ${sansFont}`;
-    const dateParts = wrapTextLines(ctx, dateLabel, maxSideColW);
-    if (dateParts.length === 1) {
-      ctx.fillText(dateParts[0], 92, footerRowY, maxSideColW);
-    } else {
-      ctx.fillText(dateParts[0], 92, footerRowY - 13, maxSideColW);
-      ctx.fillText(dateParts.slice(1).join(' '), 92, footerRowY + 13, maxSideColW);
-    }
+    ctx.font = `600 22px ${sansFont}`;
+    ctx.fillText(dateLabel, width / 2, 1648, width - 184);
 
-    // Right Closing Salutation with Royal Lotus Hands (clamped to side column width)
-    drawSahebBandagiFooterOnCanvas(ctx, width - 92 - maxSideColW / 2, footerRowY, {
+    // 2. Center Sacred Golden Seal
+    const sealR9 = 64;
+    drawSacredGoldenSeal(ctx, width / 2, 1736, sealR9, language, serifFont, sealImg);
+
+    // 3. Closing Salutation at the very bottom with Royal Lotus Hands
+    drawSahebBandagiFooterOnCanvas(ctx, width / 2, 1834, {
       language,
       color: '#6B1D1D',
-      fontSize: 19,
+      fontSize: 22,
       showLotusHands: true,
-      maxWidth: maxSideColW,
+      maxWidth: width - 184,
     });
   }
 

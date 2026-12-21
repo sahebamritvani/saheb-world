@@ -33,7 +33,7 @@ import { ensureSlotBuiltinsLoaded } from '../utils/sahebDataStore';
 import {
   LocalGalleryEntryInput,
   SharedPoolImageItem,
-  getSharedImagePool,
+  getSlot21SatguruDarshanImages,
 } from '../utils/sharedMediaPool';
 
 interface DivyaDarshanGalleryViewProps {
@@ -276,7 +276,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
 
   const galleryList: SharedPoolImageItem[] = useMemo(() => {
     void syncTick;
-    return getSharedImagePool({ cloudMedia, localItems });
+    return getSlot21SatguruDarshanImages({ cloudMedia, localItems });
   }, [cloudMedia, localItems, syncTick]);
 
   const teerthWallpaperCount = useMemo(

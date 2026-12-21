@@ -1249,7 +1249,7 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
       }
 
       // Golden Score & Blessing Box expanding gracefully down to footer divider — zero blank gap
-      const footerDividerY = h - 295;
+      const footerDividerY = h - 305;
       const boxX = 88;
       const boxW = w - 176;
       const boxY = compY + 34;
@@ -1304,7 +1304,7 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
         cursorY += 54;
       }
 
-      // Footer Divider + Balanced 3-Column Footer with Sacred Golden Seal
+      // Footer Divider + Vertically Stacked Portrait Footer: Date -> Sacred Golden Seal -> Saheb Bandagi
       ctx.strokeStyle = 'rgba(107, 29, 29, 0.28)';
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -1312,33 +1312,28 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
       ctx.lineTo(w - 96, footerDividerY);
       ctx.stroke();
 
-      const footerRowY = h - 160;
-      const sealR9 = 74;
-      drawSacredGoldenSeal(ctx, w / 2, footerRowY, sealR9, certLang, serifFont, sealImg);
-      const maxSideColW = w / 2 - (sealR9 + 24) - 92;
-
-      ctx.textAlign = 'left';
+      // 1. Date above Seal (centered)
+      ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = '#78350F';
-      ctx.font = `600 20px ${sansFont}`;
-      const dateParts = wrapTextLines(ctx, dateLabel, maxSideColW);
-      if (dateParts.length === 1) {
-        ctx.fillText(dateParts[0], 92, footerRowY, maxSideColW);
-      } else {
-        ctx.fillText(dateParts[0], 92, footerRowY - 13, maxSideColW);
-        ctx.fillText(dateParts.slice(1).join(' '), 92, footerRowY + 13, maxSideColW);
-      }
+      ctx.font = `600 22px ${sansFont}`;
+      ctx.fillText(dateLabel, w / 2, 1648, w - 192);
 
-      let closingSize9 = 21;
+      // 2. Center Sacred Golden Seal
+      const sealR9 = 64;
+      drawSacredGoldenSeal(ctx, w / 2, 1736, sealR9, certLang, serifFont, sealImg);
+
+      // 3. Closing Salutation at the very bottom (centered)
+      let closingSize9 = 24;
       ctx.font = `bold ${closingSize9}px ${serifFont}`;
-      while (ctx.measureText(certStrings.closingSalutation).width > maxSideColW && closingSize9 > 15) {
+      while (ctx.measureText(certStrings.closingSalutation).width > w - 192 && closingSize9 > 16) {
         closingSize9 -= 1;
         ctx.font = `bold ${closingSize9}px ${serifFont}`;
       }
-      ctx.textAlign = 'right';
+      ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = '#6B1D1D';
-      ctx.fillText(certStrings.closingSalutation, w - 92, footerRowY, maxSideColW);
+      ctx.fillText(certStrings.closingSalutation, w / 2, 1834, w - 192);
     }
 
     const ratioSuffix = isLandscape ? '16x9' : '9x16';
@@ -1795,26 +1790,44 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
                     </p>
                   </div>
 
-                  {/* Balanced 3-Column Footer with Sacred Golden Seal */}
-                  <div className="pt-2.5 border-t border-[#6B1D1D]/25 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 sm:gap-2 px-1 relative z-10">
-                    <div className="text-left min-w-0">
-                      <span className="font-sans font-semibold text-amber-950/85 text-[9px] sm:text-[10.5px] leading-snug block">
+                  {/* Footer with Sacred Golden Seal — 3-col on 16:9, stacked Date -> Seal -> Salutation on 9:16 */}
+                  {isLandscape ? (
+                    <div className="pt-2.5 border-t border-[#6B1D1D]/25 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 sm:gap-2 px-1 relative z-10">
+                      <div className="text-left min-w-0">
+                        <span className="font-sans font-semibold text-amber-950/85 text-[9px] sm:text-[10.5px] leading-snug block">
+                          {certLang === 'pb'
+                            ? `ਤਿਥੀ : ${formattedDate}`
+                            : certLang === 'en'
+                            ? `Date: ${formattedDate}`
+                            : `दिनांक: ${formattedDate}`}
+                        </span>
+                      </div>
+                      <div className="flex justify-center shrink-0">
+                        <SacredGoldenSeal language={certLang} />
+                      </div>
+                      <div className="text-right min-w-0">
+                        <span className="font-bold font-serif text-[#6B1D1D] text-[8.5px] sm:text-[10.5px] leading-tight block break-words">
+                          {certStrings.closingSalutation}
+                        </span>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="pt-2.5 pb-1.5 border-t border-[#6B1D1D]/25 flex flex-col items-center gap-1.5 px-4 relative z-10">
+                      <span className="font-sans font-semibold text-amber-950/85 text-[10px] leading-snug text-center">
                         {certLang === 'pb'
                           ? `ਤਿਥੀ : ${formattedDate}`
                           : certLang === 'en'
                           ? `Date: ${formattedDate}`
                           : `दिनांक: ${formattedDate}`}
                       </span>
-                    </div>
-                    <div className="flex justify-center shrink-0">
-                      <SacredGoldenSeal language={certLang} />
-                    </div>
-                    <div className="text-right min-w-0">
-                      <span className="font-bold font-serif text-[#6B1D1D] text-[8.5px] sm:text-[10.5px] leading-tight block break-words">
+                      <div className="flex items-center justify-center w-full py-0.5">
+                        <SacredGoldenSeal language={certLang} compact={true} />
+                      </div>
+                      <span className="font-bold font-serif text-[#6B1D1D] text-[10px] sm:text-[11px] leading-tight text-center break-words">
                         {certStrings.closingSalutation}
                       </span>
                     </div>
-                  </div>
+                  )}
                 </div>
               </div>
             );

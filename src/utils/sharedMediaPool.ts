@@ -533,3 +533,82 @@ export function getSlot60WallpapersFromPool(cloudMedia: SacredMediaItem[] = []):
       item.tags.some((t) => t === 'wallpaper' || t === 'teerth')
   );
 }
+
+/**
+ * Checks whether a pool image strictly depicts Satguru Kabir Saheb Ji
+ * for Slot #21 (Divya Darshan Gallery). Excludes Ulta Variksh, diagrams,
+ * SVG emblems, app logo, sacred seals, and style/theme/misc/nature/teerth-site wallpapers.
+ */
+export function isSatguruKabirSahebSlot21Image(item: SharedPoolImageItem): boolean {
+  if (!item.imageUrl || item.sacredSvgType) return false;
+
+  const id = (item.id || '').toLowerCase();
+  const url = (item.imageUrl || '').toLowerCase();
+  const tags = (item.tags || []).map((t) => t.toLowerCase());
+  const titleBlob = `${item.title?.hi || ''} ${item.title?.pb || ''} ${item.title?.en || ''}`.toLowerCase();
+
+  // Never allow app logo or sacred seals
+  if (
+    /saheb[_-]?world[_-]?logo|saheb[_-]?world[_-]?icon|^seal[_-]?0?[123]|^sm_seal_|^sm_logo_main/.test(id) ||
+    /saheb[_-]?world[_-]?logo|saheb[_-]?world[_-]?icon|\/seal[_-]?0?[123]\./.test(url) ||
+    tags.includes('seal') ||
+    tags.includes('emblem') ||
+    tags.includes('logo')
+  ) {
+    return false;
+  }
+
+  // Explicitly exclude Ulta Variksh, diagrams, and non-Satguru wallpaper categories
+  const excludedPattern =
+    /ulta[_-]?variksh|inverted[_-]?tree|siddhant|diagram|style|theme|misc|miscellaneous|nature|abstract|background|maghar|smadhi|samadhi|temple|mandir|ashram|flower|rose|lotus|petal|candle|diya|sky|ocean|mountain|forest|gradient|texture/;
+  if (
+    excludedPattern.test(id) ||
+    excludedPattern.test(url) ||
+    tags.some((t) =>
+      [
+        'siddhant',
+        'diagram',
+        'style',
+        'styles',
+        'theme',
+        'themes',
+        'style-theme',
+        'misc',
+        'miscellaneous',
+        'nature',
+        'abstract',
+        'maghar',
+        'smadhi',
+        'samadhi',
+        'flower',
+        'lotus',
+        'temple',
+      ].includes(t)
+    )
+  ) {
+    return false;
+  }
+
+  // Keep only Satguru Kabir Saheb / Saheb Ji / Charo Yug images (or explicit slot21 items that passed exclusions)
+  const satguruPattern =
+    /satguru|sahebji|saheb[_-]?ji|charo[_-]?yug|kabir|swaroop|parampara|acharya|amritvani/;
+  return (
+    item.source === 'slot21' ||
+    satguruPattern.test(id) ||
+    satguruPattern.test(url) ||
+    satguruPattern.test(titleBlob) ||
+    tags.includes('charo-yug') ||
+    tags.includes('acharya-parampara')
+  );
+}
+
+/**
+ * Slot #21 strictly returns Satguru Kabir Saheb Ji darshan images only.
+ */
+export function getSlot21SatguruDarshanImages(options: {
+  cloudMedia?: SacredMediaItem[];
+  localItems?: LocalGalleryEntryInput[];
+}): SharedPoolImageItem[] {
+  return getSharedImagePool(options).filter(isSatguruKabirSahebSlot21Image);
+}
+

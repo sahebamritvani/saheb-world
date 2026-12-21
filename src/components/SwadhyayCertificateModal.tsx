@@ -618,13 +618,7 @@ export const SwadhyayCertificateModal: React.FC<SwadhyayCertificateModalProps> =
                     </div>
                   </div>
                 ) : (
-                  <div className="pt-2.5 pb-2 border-t border-[#6B1D1D]/25 flex flex-col items-center gap-2 px-5 relative z-10">
-                    <div className="flex items-center justify-center gap-3 w-full">
-                      <SacredGoldenSeal language={certLang} compact={true} />
-                    </div>
-                    <div className="w-full flex justify-center overflow-hidden">
-                      <SahebBandagiFooter language={certLang} compact={true} color="#6B1D1D" />
-                    </div>
+                  <div className="pt-2.5 pb-2 border-t border-[#6B1D1D]/25 flex flex-col items-center gap-1.5 px-5 relative z-10">
                     <span className="font-sans font-semibold text-amber-950/85 text-[10px] leading-snug text-center">
                       {certLang === 'pb'
                         ? `ਤਿਥੀ : ${formattedDate}`
@@ -632,6 +626,12 @@ export const SwadhyayCertificateModal: React.FC<SwadhyayCertificateModalProps> =
                         ? `Date: ${formattedDate}`
                         : `दिनांक: ${formattedDate}`}
                     </span>
+                    <div className="flex items-center justify-center w-full py-0.5">
+                      <SacredGoldenSeal language={certLang} compact={true} />
+                    </div>
+                    <div className="w-full flex justify-center overflow-hidden">
+                      <SahebBandagiFooter language={certLang} compact={true} color="#6B1D1D" />
+                    </div>
                   </div>
                 )}
               </div>
