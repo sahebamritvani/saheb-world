@@ -23,7 +23,11 @@ import {
   SAHEB_SLOT_UPDATED_EVENT,
   ensureSlotBuiltinsLoaded,
 } from '../utils/sahebDataStore';
-import { getSlot60WallpapersFromPool } from '../utils/sharedMediaPool';
+import {
+  getSlot60WallpapersFromPool,
+  getWallpaperCategory,
+  WallpaperCategoryKey,
+} from '../utils/sharedMediaPool';
 
 interface TeerthGalleryViewProps {
   language: Language;
@@ -174,6 +178,81 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
     imageUrl: '/images/Ulta_variksh.webp',
     order: 7,
   },
+  {
+    id: 'sahebji-26',
+    title: {
+      hi: 'सतगुरु कबीर साहेब पावन दिव्य स्वरूप',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਿਵਯ ਸਰੂਪ',
+      en: 'Satguru Kabir Saheb Sacred Swaroop Darshan',
+    },
+    subtitle: {
+      hi: 'सत्यनाम सार उपदेश दाता सतगुरु कबीर साहेब जी का पावन दिव्य स्वरूप दर्शन।',
+      pb: 'ਸਤਯਨਾਮ ਸਾਰ ਉਪਦੇਸ਼ ਦਾਤਾ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦਾ ਪਾਵਨ ਦਿਵਯ ਸਰੂਪ ਦਰਸ਼ਨ।',
+      en: 'A divine sacred wallpaper of Satguru Kabir Saheb, bestower of the eternal truth of Satyanaam.',
+    },
+    imageUrl: '/images/Sahebji_26.webp',
+    order: 8,
+  },
+  {
+    id: 'mansarovar-white-swan',
+    title: {
+      hi: 'मानसरोवर एवं श्वेत हंस — सुरति तत्व चित्रण',
+      pb: 'ਮਾਨਸਰੋਵਰ ਤੇ ਚਿੱਟਾ ਹੰਸ — ਸੁਰਤਿ ਤੱਤ ਚਿੱਤਰਣ',
+      en: 'Mansarovar & White Swan — Sacred Spiritual Theme',
+    },
+    subtitle: {
+      hi: 'निर्मल सुरति रूपी हंस और सत्यनाम के मानसरोवर में मुक्ता फल चुगने का पावन आध्यात्मिक प्रतीक।',
+      pb: 'ਨਿਰਮਲ ਸੁਰਤਿ ਰੂਪੀ ਹੰਸ ਅਤੇ ਸਤਯਨਾਮ ਦੇ ਮਾਨਸਰੋਵਰ ਵਿੱਚ ਮੋਤੀ ਚੁਗਣ ਦਾ ਪਾਵਨ ਅਧਿਆਤਮਕ ਪ੍ਰਤੀਕ।',
+      en: 'The spiritual allegory of the pure soul as a white swan diving in the sacred lake of Mansarovar and partaking of pearls of truth.',
+    },
+    imageUrl: '/images/Mansarovar_White_Swan.webp',
+    order: 9,
+  },
+  {
+    id: 'beautiful-nature-scene',
+    title: {
+      hi: 'कुदरत का पावन सौंदर्य — शांत प्रकृति दृश्य',
+      pb: 'ਕੁਦਰਤ ਦਾ ਪਾਵਨ ਸੁਹੱਪਣ — ਸ਼ਾਂਤ ਕੁਦਰਤ ਦ੍ਰਿਸ਼',
+      en: 'Sacred Nature & Serene Landscape',
+    },
+    subtitle: {
+      hi: 'साहिब की अनुपम कुदरत का दिव्य शांत दृश्य, जो अंतर्मन में शांति और सहज ध्यान जगाता है।',
+      pb: 'ਸਾਹਿਬ ਦੀ ਬੇਮਿਸਾਲ ਕੁਦਰਤ ਦਾ ਦਿਵਯ ਸ਼ਾਂਤ ਦ੍ਰਿਸ਼, ਜੋ ਅੰਤਰਮਨ ਵਿੱਚ ਸ਼ਾਂਤੀ ਤੇ ਸਹਿਜ ਧਿਆਨ ਜਗਾਉਂਦਾ ਹੈ।',
+      en: 'A serene spiritual landscape celebrating the timeless harmony and quietude of nature.',
+    },
+    imageUrl: '/images/Beautiful_scene.webp',
+    order: 10,
+  },
+  {
+    id: 'beautiful-nature-scene-01',
+    title: {
+      hi: 'पावन प्राकृतिक छटा — विविध वॉलपेपर',
+      pb: 'ਪਾਵਨ ਕੁਦਰਤੀ ਛਟਾ — ਵਿਵਿਧ ਵਾਲਪੇਪਰ',
+      en: 'Pawan Prakriti — Miscellaneous Wallpaper',
+    },
+    subtitle: {
+      hi: 'सत्यनाम ध्यान, मोबाइल होम स्क्रीन और शांत वातावरण हेतु पावन प्राकृतिक छटा।',
+      pb: 'ਸਤਯਨਾਮ ਧਿਆਨ, ਮੋਬਾਈਲ ਹੋਮ ਸਕ੍ਰੀਨ ਤੇ ਸ਼ਾਂਤ ਵਾਤਾਵਰਣ ਲਈ ਪਾਵਨ ਕੁਦਰਤੀ ਛਟਾ।',
+      en: 'A contemplative natural wallpaper for peaceful daily remembrance and meditation.',
+    },
+    imageUrl: '/images/Beautiful_nature_scene_01.webp',
+    order: 11,
+  },
+  {
+    id: 'nishan-saheb-01',
+    title: {
+      hi: 'पावन निशान साहेब — सत्यनाम ध्वज',
+      pb: 'ਪਾਵਨ ਨਿਸ਼ਾਨ ਸਾਹੇਬ — ਸਤਯਨਾਮ ਧਵਜ',
+      en: 'Sacred Nishan Saheb — Divine Flag',
+    },
+    subtitle: {
+      hi: 'सत्य, अहिंसा, दया और सत्यनाम की अखंड विजय का पावन प्रतीक निशान साहेब।',
+      pb: 'ਸੱਚ, ਅਹਿੰਸਾ, ਦਇਆ ਅਤੇ ਸਤਯਨਾਮ ਦੀ ਅਖੰਡ ਜਿੱਤ ਦਾ ਪਾਵਨ ਪ੍ਰਤੀਕ ਨਿਸ਼ਾਨ ਸਾਹੇਬ।',
+      en: 'The sacred Nishan Saheb flag symbolizing the triumph of truth, compassion, and eternal Satyanaam.',
+    },
+    imageUrl: '/images/Nishan_Saheb_01.webp',
+    order: 12,
+  },
 ];
 
 export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = ({
@@ -249,16 +328,37 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
       }));
   }, [cloudMedia, syncTick]);
 
+  const [selectedCategory, setSelectedCategory] = useState<WallpaperCategoryKey>('all');
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<WallpaperCategoryKey, number> = {
+      all: wallpapers.length,
+      sacred: 0,
+      styles_themes: 0,
+      miscellaneous: 0,
+    };
+    for (const w of wallpapers) {
+      const cat = getWallpaperCategory(w);
+      counts[cat] = (counts[cat] || 0) + 1;
+    }
+    return counts;
+  }, [wallpapers]);
+
+  const filteredWallpapers: TeerthItem[] = useMemo(() => {
+    if (selectedCategory === 'all') return wallpapers;
+    return wallpapers.filter((w) => getWallpaperCategory(w) === selectedCategory);
+  }, [wallpapers, selectedCategory]);
+
   const lightboxIndex = lightboxItem
-    ? wallpapers.findIndex((w) => w.id === lightboxItem.id)
+    ? filteredWallpapers.findIndex((w) => w.id === lightboxItem.id)
     : -1;
 
   const handleNavigateLightbox = (direction: -1 | 1) => {
-    if (lightboxIndex === -1 || wallpapers.length === 0) return;
+    if (lightboxIndex === -1 || filteredWallpapers.length === 0) return;
     sacredHaptics.lightTap();
     const nextIdx =
-      (lightboxIndex + direction + wallpapers.length) % wallpapers.length;
-    setLightboxItem(wallpapers[nextIdx]);
+      (lightboxIndex + direction + filteredWallpapers.length) % filteredWallpapers.length;
+    setLightboxItem(filteredWallpapers[nextIdx]);
   };
 
   useEffect(() => {
@@ -456,7 +556,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
           <div className="w-10 h-10 rounded-full p-0.5 border border-amber-500/60 overflow-hidden bg-amber-500/15 shrink-0">
             <OfflineMediaImage
               src={wallpapers[0]?.imageUrl || SACRED_OFFLINE_WALLPAPERS[0]?.imageUrl}
-              fallbackSrc="/images/images/saheb_world_logo_main.webp"
+              fallbackSrc="/images/saheb_world_logo_main.webp"
               alt="Satguru Kabir Saheb Swaroop"
               className="w-full h-full object-cover rounded-full"
             />
@@ -542,6 +642,64 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
         </div>
       </div>
 
+      {/* 3 Dedicated Categories: Sacred Wallpapers, Style & Themes, Miscellaneous Wallpapers */}
+      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl border border-amber-500/35 bg-white/70 dark:bg-stone-900/70 shadow-2xs">
+        {(
+          [
+            {
+              key: 'all' as WallpaperCategoryKey,
+              label: { hi: 'सभी वॉलपेपर', pb: 'ਸਾਰੇ ਵਾਲਪੇਪਰ', en: 'All' },
+              icon: '❖',
+            },
+            {
+              key: 'sacred' as WallpaperCategoryKey,
+              label: { hi: 'पावन दर्शन वॉलपेपर', pb: 'ਪਾਵਨ ਦਰਸ਼ਨ ਵਾਲਪੇਪਰ', en: 'Sacred Wallpapers' },
+              icon: '🪷',
+            },
+            {
+              key: 'styles_themes' as WallpaperCategoryKey,
+              label: { hi: 'स्टाइल एवं थीम्स', pb: 'ਸਟਾਈਲ ਅਤੇ ਥੀਮਜ਼', en: 'Style & Themes' },
+              icon: '🎨',
+            },
+            {
+              key: 'miscellaneous' as WallpaperCategoryKey,
+              label: { hi: 'विविध वॉलपेपर', pb: 'ਵਿਵਿਧ ਵਾਲਪੇਪਰ', en: 'Miscellaneous' },
+              icon: '✨',
+            },
+          ] as const
+        ).map((cat) => {
+          const isSelected = selectedCategory === cat.key;
+          const count = categoryCounts[cat.key] || 0;
+          return (
+            <button
+              key={cat.key}
+              type="button"
+              onClick={() => {
+                sacredHaptics.lightTap();
+                setSelectedCategory(cat.key);
+              }}
+              className={`px-3 py-1.5 rounded-xl text-xs font-serif font-bold transition flex items-center gap-1.5 cursor-pointer ${
+                isSelected
+                  ? 'bg-[#7F1D1D] text-amber-200 shadow-xs ring-1 ring-amber-400/50'
+                  : 'bg-transparent text-amber-950 dark:text-amber-200 hover:bg-amber-500/15'
+              }`}
+            >
+              <span>{cat.icon}</span>
+              <span>{cat.label[language]}</span>
+              <span
+                className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono tabular-nums ${
+                  isSelected
+                    ? 'bg-amber-400/25 text-amber-100 font-bold'
+                    : 'bg-black/5 dark:bg-white/10 opacity-75'
+                }`}
+              >
+                {count}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
       {statusMsg && (
         <div
           className={`p-3 rounded-xl border text-xs sm:text-sm font-bold font-serif flex items-center gap-2 ${
@@ -561,7 +719,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
 
       {/* Responsive 1-2 Column Gallery Grid — spacious for both Landscape & Portrait images with contain/cover toggle */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {wallpapers.map((item) => (
+        {filteredWallpapers.map((item) => (
           <div
             key={item.id}
             style={{
@@ -705,9 +863,9 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
               {/* Sticky Popup Header Bar */}
               <div className="shrink-0 flex items-center justify-between gap-3 px-4 py-3 border-b border-amber-500/25 bg-black/60">
                 <div className="min-w-0 flex items-center gap-2.5">
-                  {wallpapers.length > 1 && lightboxIndex >= 0 && (
+                  {filteredWallpapers.length > 1 && lightboxIndex >= 0 && (
                     <span className="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/35 text-amber-200 font-mono text-xs tabular-nums shrink-0">
-                      {lightboxIndex + 1} / {wallpapers.length}
+                      {lightboxIndex + 1} / {filteredWallpapers.length}
                     </span>
                   )}
                   <h3 className="font-serif font-bold text-sm sm:text-base text-amber-50 truncate">
@@ -730,7 +888,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
 
               {/* Flexible Image Canvas Viewport — contain (default) or cover */}
               <div className="relative flex-1 min-h-0 flex items-center justify-center p-2.5 sm:p-4 bg-black/50 overflow-hidden">
-                {wallpapers.length > 1 && (
+                {filteredWallpapers.length > 1 && (
                   <button
                     type="button"
                     onClick={() => handleNavigateLightbox(-1)}
@@ -760,7 +918,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
                   )}
                   <OfflineMediaImage
                     src={lightboxItem.imageUrl}
-                    fallbackSrc="/images/images/saheb_world_logo_main.webp"
+                    fallbackSrc="/images/saheb_world_logo_main.webp"
                     alt={lightboxItem.title[language] || lightboxItem.title.hi}
                     className={
                       imageFitMode === 'cover'
@@ -770,7 +928,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
                   />
                 </div>
 
-                {wallpapers.length > 1 && (
+                {filteredWallpapers.length > 1 && (
                   <button
                     type="button"
                     onClick={() => handleNavigateLightbox(1)}

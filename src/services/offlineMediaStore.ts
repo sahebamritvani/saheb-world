@@ -229,6 +229,81 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
     },
     category: 'प्रमाणपत्र मुहर',
   },
+  {
+    id: 'local-sahebji-26',
+    url: '/images/Sahebji_26.webp',
+    title: {
+      hi: 'सतगुरु कबीर साहेब पावन दिव्य स्वरूप',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਿਵਯ ਸਰੂਪ',
+      en: 'Satguru Kabir Saheb Sacred Swaroop Darshan',
+    },
+    description: {
+      hi: 'सत्यनाम सार उपदेश दाता सतगुरु कबीर साहेब जी का पावन दिव्य स्वरूप दर्शन।',
+      pb: 'ਸਤਯਨਾਮ ਸਾਰ ਉਪਦੇਸ਼ ਦਾਤਾ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦਾ ਪਾਵਨ ਦਿਵਯ ਸਰੂਪ ਦਰਸ਼ਨ।',
+      en: 'A divine sacred wallpaper of Satguru Kabir Saheb, bestower of the eternal truth of Satyanaam.',
+    },
+    category: 'दिव्य दर्शन',
+  },
+  {
+    id: 'local-mansarovar-white-swan',
+    url: '/images/Mansarovar_White_Swan.webp',
+    title: {
+      hi: 'मानसरोवर एवं श्वेत हंस — सुरति तत्व चित्रण',
+      pb: 'ਮਾਨਸਰੋਵਰ ਤੇ ਚਿੱਟਾ ਹੰਸ — ਸੁਰਤਿ ਤੱਤ ਚਿੱਤਰਣ',
+      en: 'Mansarovar & White Swan — Sacred Spiritual Theme',
+    },
+    description: {
+      hi: 'निर्मल सुरति रूपी हंस और सत्यनाम के मानसरोवर में मुक्ता फल चुगने का पावन आध्यात्मिक प्रतीक।',
+      pb: 'ਨਿਰਮਲ ਸੁਰਤਿ ਰੂਪੀ ਹੰਸ ਅਤੇ ਸਤਯਨਾਮ ਦੇ ਮਾਨਸਰੋਵਰ ਵਿੱਚ ਮੋਤੀ ਚੁਗਣ ਦਾ ਪਾਵਨ ਅਧਿਆਤਮਕ ਪ੍ਰਤੀਕ।',
+      en: 'The spiritual allegory of the pure soul as a white swan diving in the sacred lake of Mansarovar and partaking of pearls of truth.',
+    },
+    category: 'स्टाइल एवं थीम्स',
+  },
+  {
+    id: 'local-beautiful-scene',
+    url: '/images/Beautiful_scene.webp',
+    title: {
+      hi: 'कुदरत का पावन सौंदर्य — शांत प्रकृति दृश्य',
+      pb: 'ਕੁਦਰਤ ਦਾ ਪਾਵਨ ਸੁਹੱਪਣ — ਸ਼ਾਂਤ ਕੁਦਰਤ ਦ੍ਰਿਸ਼',
+      en: 'Sacred Nature & Serene Landscape',
+    },
+    description: {
+      hi: 'साहिब की अनुपम कुदरत का दिव्य शांत दृश्य, जो अंतर्मन में शांति और सहज ध्यान जगाता है।',
+      pb: 'ਸਾਹਿਬ ਦੀ ਬੇਮਿਸਾਲ ਕੁਦਰਤ ਦਾ ਦਿਵਯ ਸ਼ਾਂਤ ਦ੍ਰਿਸ਼, ਜੋ ਅੰਤਰਮਨ ਵਿੱਚ ਸ਼ਾਂਤੀ ਤੇ ਸਹਿਜ ਧਿਆਨ ਜਗਾਉਂਦਾ ਹੈ।',
+      en: 'A serene spiritual landscape celebrating the timeless harmony and quietude of nature.',
+    },
+    category: 'स्टाइल एवं थीम्स',
+  },
+  {
+    id: 'local-beautiful-nature-scene-01',
+    url: '/images/Beautiful_nature_scene_01.webp',
+    title: {
+      hi: 'पावन प्राकृतिक छटा — विविध वॉलपेपर',
+      pb: 'ਪਾਵਨ ਕੁਦਰਤੀ ਛਟਾ — ਵਿਵਿਧ ਵਾਲਪੇਪਰ',
+      en: 'Pawan Prakriti — Miscellaneous Wallpaper',
+    },
+    description: {
+      hi: 'सत्यनाम ध्यान, मोबाइल होम स्क्रीन और शांत वातावरण हेतु पावन प्राकृतिक छटा।',
+      pb: 'ਸਤਯਨਾਮ ਧਿਆਨ, ਮੋਬਾਈਲ ਹੋਮ ਸਕ੍ਰੀਨ ਤੇ ਸ਼ਾਂਤ ਵਾਤਾਵਰਣ ਲਈ ਪਾਵਨ ਕੁਦਰਤੀ ਛਟਾ।',
+      en: 'A contemplative natural wallpaper for peaceful daily remembrance and meditation.',
+    },
+    category: 'विविध वॉलपेपर',
+  },
+  {
+    id: 'local-nishan-saheb-01',
+    url: '/images/Nishan_Saheb_01.webp',
+    title: {
+      hi: 'पावन निशान साहेब — सत्यनाम ध्वज',
+      pb: 'ਪਾਵਨ ਨਿਸ਼ਾਨ ਸਾਹੇਬ — ਸਤਯਨਾਮ ਧਵਜ',
+      en: 'Sacred Nishan Saheb — Divine Flag',
+    },
+    description: {
+      hi: 'सत्य, अहिंसा, दया और सत्यनाम की अखंड विजय का पावन प्रतीक निशान साहेब।',
+      pb: 'ਸੱਚ, ਅਹਿੰਸਾ, ਦਇਆ ਅਤੇ ਸਤਯਨਾਮ ਦੀ ਅਖੰਡ ਜਿੱਤ ਦਾ ਪਾਵਨ ਪ੍ਰਤੀਕ ਨਿਸ਼ਾਨ ਸਾਹੇਬ।',
+      en: 'The sacred Nishan Saheb flag symbolizing the triumph of truth, compassion, and eternal Satyanaam.',
+    },
+    category: 'विविध वॉलपेपर',
+  },
 ] as const;
 
 const objectUrlCache = new Map<string, string>();

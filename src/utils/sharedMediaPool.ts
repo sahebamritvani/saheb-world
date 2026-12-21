@@ -156,7 +156,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
     id: 'ulta-variksh',
     order: 7,
     imageUrl: '/images/Ulta_variksh.webp',
-    tags: ['darshan', 'wallpaper', 'teerth', 'siddhant'],
+    tags: ['wallpaper', 'teerth', 'misc', 'miscellaneous', 'siddhant'],
     title: {
       hi: 'उल्टा वृक्ष — सतगुरु कबीर साहेब मूल सिद्धांत चित्रण',
       pb: 'ਉਲਟਾ ਰੁੱਖ — ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਮੂਲ ਸਿਧਾਂਤ ਚਿੱਤਰਣ',
@@ -166,6 +166,86 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
       hi: 'अमरलोक के सत्यनाम रूपी परम मूल से उत्पन्न सृष्टि और सुरति-पंथ के गहन अध्यात्म को दर्शाने वाला पारंपरिक उल्टा वृक्ष तत्व-ज्ञान चित्र।',
       pb: 'ਅਮਰਲੋਕ ਦੇ ਸਤਯਨਾਮ ਰੂਪੀ ਪਰਮ ਮੂਲ ਤੋਂ ਉਤਪੰਨ ਸ੍ਰਿਸ਼ਟੀ ਅਤੇ ਸੁਰਤਿ-ਮਾਰਗ ਦੇ ਗਹਿਰੇ ਅਧਿਆਤਮ ਨੂੰ ਦਰਸਾਉਂਦਾ ਪਰੰਪਰਾਗਤ ਉਲਟਾ ਰੁੱਖ ਤੱਤ-ਗਿਆਨ ਚਿੱਤਰ।',
       en: 'The traditional Kabir Panth metaphysical illustration of the Inverted Tree, depicting creation rooted above in Amarlok and the ascent of consciousness through Satyanaam.',
+    },
+  },
+  {
+    id: 'sahebji-26',
+    order: 8,
+    imageUrl: '/images/Sahebji_26.webp',
+    tags: ['darshan', 'wallpaper', 'teerth', 'sacred'],
+    title: {
+      hi: 'सतगुरु कबीर साहेब पावन दिव्य स्वरूप',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਿਵਯ ਸਰੂਪ',
+      en: 'Satguru Kabir Saheb Sacred Swaroop Darshan',
+    },
+    subtitle: {
+      hi: 'सत्यनाम सार उपदेश दाता सतगुरु कबीर साहेब जी का पावन दिव्य स्वरूप दर्शन।',
+      pb: 'ਸਤਯਨਾਮ ਸਾਰ ਉਪਦੇਸ਼ ਦਾਤਾ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦਾ ਪਾਵਨ ਦਿਵਯ ਸਰੂਪ ਦਰਸ਼ਨ।',
+      en: 'A divine sacred wallpaper of Satguru Kabir Saheb, bestower of the eternal truth of Satyanaam.',
+    },
+  },
+  {
+    id: 'mansarovar-white-swan',
+    order: 9,
+    imageUrl: '/images/Mansarovar_White_Swan.webp',
+    tags: ['wallpaper', 'teerth', 'style-theme', 'styles-themes', 'nature'],
+    title: {
+      hi: 'मानसरोवर एवं श्वेत हंस — सुरति तत्व चित्रण',
+      pb: 'ਮਾਨਸਰੋਵਰ ਤੇ ਚਿੱਟਾ ਹੰਸ — ਸੁਰਤਿ ਤੱਤ ਚਿੱਤਰਣ',
+      en: 'Mansarovar & White Swan — Sacred Spiritual Theme',
+    },
+    subtitle: {
+      hi: 'निर्मल सुरति रूपी हंस और सत्यनाम के मानसरोवर में मुक्ता फल चुगने का पावन आध्यात्मिक प्रतीक।',
+      pb: 'ਨਿਰਮਲ ਸੁਰਤਿ ਰੂਪੀ ਹੰਸ ਅਤੇ ਸਤਯਨਾਮ ਦੇ ਮਾਨਸਰੋਵਰ ਵਿੱਚ ਮੋਤੀ ਚੁਗਣ ਦਾ ਪਾਵਨ ਅਧਿਆਤਮਕ ਪ੍ਰਤੀਕ।',
+      en: 'The spiritual allegory of the pure soul as a white swan diving in the sacred lake of Mansarovar and partaking of pearls of truth.',
+    },
+  },
+  {
+    id: 'beautiful-nature-scene',
+    order: 10,
+    imageUrl: '/images/Beautiful_scene.webp',
+    tags: ['wallpaper', 'teerth', 'style-theme', 'styles-themes', 'nature'],
+    title: {
+      hi: 'कुदरत का पावन सौंदर्य — शांत प्रकृति दृश्य',
+      pb: 'ਕੁਦਰਤ ਦਾ ਪਾਵਨ ਸੁਹੱਪਣ — ਸ਼ਾਂਤ ਕੁਦਰਤ ਦ੍ਰਿਸ਼',
+      en: 'Sacred Nature & Serene Landscape',
+    },
+    subtitle: {
+      hi: 'साहिब की अनुपम कुदरत का दिव्य शांत दृश्य, जो अंतर्मन में शांति और सहज ध्यान जगाता है।',
+      pb: 'ਸਾਹਿਬ ਦੀ ਬੇਮਿਸਾਲ ਕੁਦਰਤ ਦਾ ਦਿਵਯ ਸ਼ਾਂਤ ਦ੍ਰਿਸ਼, ਜੋ ਅੰਤਰਮਨ ਵਿੱਚ ਸ਼ਾਂਤੀ ਤੇ ਸਹਿਜ ਧਿਆਨ ਜਗਾਉਂਦਾ ਹੈ।',
+      en: 'A serene spiritual landscape celebrating the timeless harmony and quietude of nature.',
+    },
+  },
+  {
+    id: 'beautiful-nature-scene-01',
+    order: 11,
+    imageUrl: '/images/Beautiful_nature_scene_01.webp',
+    tags: ['wallpaper', 'teerth', 'misc', 'miscellaneous', 'nature'],
+    title: {
+      hi: 'पावन प्राकृतिक छटा — विविध वॉलपेपर',
+      pb: 'ਪਾਵਨ ਕੁਦਰਤੀ ਛਟਾ — ਵਿਵਿਧ ਵਾਲਪੇਪਰ',
+      en: 'Pawan Prakriti — Miscellaneous Wallpaper',
+    },
+    subtitle: {
+      hi: 'सत्यनाम ध्यान, मोबाइल होम स्क्रीन और शांत वातावरण हेतु पावन प्राकृतिक छटा।',
+      pb: 'ਸਤਯਨਾਮ ਧਿਆਨ, ਮੋਬਾਈਲ ਹੋਮ ਸਕ੍ਰੀਨ ਤੇ ਸ਼ਾਂਤ ਵਾਤਾਵਰਣ ਲਈ ਪਾਵਨ ਕੁਦਰਤੀ ਛਟਾ।',
+      en: 'A contemplative natural wallpaper for peaceful daily remembrance and meditation.',
+    },
+  },
+  {
+    id: 'nishan-saheb-01',
+    order: 12,
+    imageUrl: '/images/Nishan_Saheb_01.webp',
+    tags: ['wallpaper', 'teerth', 'misc', 'miscellaneous', 'nishan-saheb'],
+    title: {
+      hi: 'पावन निशान साहेब — सत्यनाम ध्वज',
+      pb: 'ਪਾਵਨ ਨਿਸ਼ਾਨ ਸਾਹੇਬ — ਸਤਯਨਾਮ ਧਵਜ',
+      en: 'Sacred Nishan Saheb — Divine Flag',
+    },
+    subtitle: {
+      hi: 'सत्य, अहिंसा, दया और सत्यनाम की अखंड विजय का पावन प्रतीक निशान साहेब।',
+      pb: 'ਸੱਚ, ਅਹਿੰਸਾ, ਦਇਆ ਅਤੇ ਸਤਯਨਾਮ ਦੀ ਅਖੰਡ ਜਿੱਤ ਦਾ ਪਾਵਨ ਪ੍ਰਤੀਕ ਨਿਸ਼ਾਨ ਸਾਹੇਬ।',
+      en: 'The sacred Nishan Saheb flag symbolizing the triumph of truth, compassion, and eternal Satyanaam.',
     },
   },
 ];
@@ -560,7 +640,7 @@ export function isSatguruKabirSahebSlot21Image(item: SharedPoolImageItem): boole
 
   // Explicitly exclude Ulta Variksh, diagrams, and non-Satguru wallpaper categories
   const excludedPattern =
-    /ulta[_-]?variksh|inverted[_-]?tree|siddhant|diagram|style|theme|misc|miscellaneous|nature|abstract|background|maghar|smadhi|samadhi|temple|mandir|ashram|flower|rose|lotus|petal|candle|diya|sky|ocean|mountain|forest|gradient|texture/;
+    /ulta[_-]?variksh|inverted[_-]?tree|siddhant|diagram|nishan|dhwaj|flag|style|theme|misc|miscellaneous|nature|abstract|background|maghar|smadhi|samadhi|temple|mandir|ashram|flower|rose|lotus|petal|candle|diya|sky|ocean|mountain|forest|gradient|texture/;
   if (
     excludedPattern.test(id) ||
     excludedPattern.test(url) ||
@@ -568,6 +648,7 @@ export function isSatguruKabirSahebSlot21Image(item: SharedPoolImageItem): boole
       [
         'siddhant',
         'diagram',
+        'nishan-saheb',
         'style',
         'styles',
         'theme',
@@ -611,4 +692,53 @@ export function getSlot21SatguruDarshanImages(options: {
 }): SharedPoolImageItem[] {
   return getSharedImagePool(options).filter(isSatguruKabirSahebSlot21Image);
 }
+
+export type WallpaperCategoryKey = 'all' | 'sacred' | 'styles_themes' | 'miscellaneous';
+
+/**
+ * Categorizes wallpaper items into:
+ * 1. 'sacred': Sacred Satguru Kabir Saheb Ji Darshan Wallpapers
+ * 2. 'styles_themes': Style & Themes (Mansarovar, Nature, Spiritual themes)
+ * 3. 'miscellaneous': Miscellaneous Wallpapers (Ulta Variksh diagram, Scenic nature, Nishan Saheb)
+ */
+export function getWallpaperCategory(item: {
+  id?: string;
+  imageUrl?: string;
+  tags?: string[];
+}): 'sacred' | 'styles_themes' | 'miscellaneous' {
+  const id = (item.id || '').toLowerCase();
+  const url = (item.imageUrl || '').toLowerCase();
+  const tags = (item.tags || []).map((t) => t.toLowerCase());
+
+  if (
+    tags.includes('style-theme') ||
+    tags.includes('styles-themes') ||
+    tags.includes('style') ||
+    tags.includes('theme') ||
+    id.includes('mansarovar') ||
+    url.includes('mansarovar') ||
+    id === 'beautiful-nature-scene' ||
+    url.includes('beautiful_scene')
+  ) {
+    return 'styles_themes';
+  }
+
+  if (
+    tags.includes('misc') ||
+    tags.includes('miscellaneous') ||
+    tags.includes('siddhant') ||
+    tags.includes('nishan-saheb') ||
+    id.includes('ulta-variksh') ||
+    url.includes('ulta_variksh') ||
+    id.includes('nishan') ||
+    url.includes('nishan') ||
+    id.includes('beautiful-nature-scene-01') ||
+    url.includes('beautiful_nature_scene_01')
+  ) {
+    return 'miscellaneous';
+  }
+
+  return 'sacred';
+}
+
 
