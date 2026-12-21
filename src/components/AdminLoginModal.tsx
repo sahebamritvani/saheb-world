@@ -25,6 +25,28 @@ interface AdminLoginModalProps {
   onOpenSettings?: () => void;
 }
 
+const PIN_ATTEMPTS_KEY = 'sahebworld_admin_pin_attempts';
+const PIN_LOCK_UNTIL_KEY = 'sahebworld_admin_pin_lock_until';
+const MAX_PIN_ATTEMPTS = 3;
+const PIN_LOCK_DURATION_MS = 60_000;
+
+function readLockRemainingSeconds(): number {
+  if (typeof window === 'undefined') return 0;
+  try {
+    const until = Number(localStorage.getItem(PIN_LOCK_UNTIL_KEY) || '0') || 0;
+    if (until <= Date.now()) {
+      if (until > 0) {
+        localStorage.removeItem(PIN_LOCK_UNTIL_KEY);
+        localStorage.removeItem(PIN_ATTEMPTS_KEY);
+      }
+      return 0;
+    }
+    return Math.ceil((until - Date.now()) / 1000);
+  } catch {
+    return 0;
+  }
+}
+
 export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
   isOpen,
   onClose,
@@ -35,6 +57,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
   const [passkeyInput, setPasskeyInput] = useState<string>('');
   const [statusNotice, setStatusNotice] = useState<string | null>(null);
   const [isSigningIn, setIsSigningIn] = useState<boolean>(false);
+  const [lockRemainingSec, setLockRemainingSec] = useState<number>(() => readLockRemainingSeconds());
 
   // Set / Reset PIN UI state
   const [showPinSetup, setShowPinSetup] = useState<boolean>(false);
@@ -42,6 +65,15 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
   const [newPinInput, setNewPinInput] = useState<string>('');
   const [confirmPinInput, setConfirmPinInput] = useState<string>('');
   const [customPinSaved, setCustomPinSaved] = useState<boolean>(() => hasCustomAdminPin());
+
+  useEffect(() => {
+    if (!isOpen) return;
+    setLockRemainingSec(readLockRemainingSeconds());
+    const timer = window.setInterval(() => {
+      setLockRemainingSec(readLockRemainingSeconds());
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [isOpen]);
 
   useEffect(() => {
     const syncAuth = () => {
@@ -108,7 +140,25 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
 
   const handlePasskeySubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const remaining = readLockRemainingSeconds();
+    if (remaining > 0) {
+      setLockRemainingSec(remaining);
+      setStatusNotice(
+        language === 'pb'
+          ? `🔒 3 ਗਲਤ ਕੋਸ਼ਿਸ਼ਾਂ ਕਾਰਨ ਪਿੰਨ ${remaining} ਸਕਿੰਟ ਲਈ ਲਾਕ ਹੈ।`
+          : language === 'en'
+          ? `🔒 Too many wrong attempts. Locked for ${remaining}s.`
+          : `🔒 3 गलत प्रयासों के कारण पिन ${remaining} सेकंड के लिए लॉक है।`
+      );
+      return;
+    }
+
     if (verifyAdminPin(passkeyInput)) {
+      try {
+        localStorage.removeItem(PIN_ATTEMPTS_KEY);
+        localStorage.removeItem(PIN_LOCK_UNTIL_KEY);
+      } catch {}
+      setLockRemainingSec(0);
       setIsAdmin(true);
       setPasskeyInput('');
       setStatusNotice(
@@ -124,12 +174,33 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
         window.dispatchEvent(new CustomEvent(OPEN_ADMIN_INJECTOR_EVENT));
       }, 350);
     } else {
+      let nextAttempts = 1;
+      try {
+        nextAttempts = (Number(localStorage.getItem(PIN_ATTEMPTS_KEY) || '0') || 0) + 1;
+        if (nextAttempts >= MAX_PIN_ATTEMPTS) {
+          const until = Date.now() + PIN_LOCK_DURATION_MS;
+          localStorage.setItem(PIN_LOCK_UNTIL_KEY, String(until));
+          localStorage.setItem(PIN_ATTEMPTS_KEY, String(nextAttempts));
+          setLockRemainingSec(60);
+          setPasskeyInput('');
+          setStatusNotice(
+            language === 'pb'
+              ? '🔒 3 ਗਲਤ ਪਿੰਨ! ਸੁਰੱਖਿਆ ਲਈ 60 ਸਕਿੰਟ ਲਈ ਲਾਕ ਕੀਤਾ ਗਿਆ।'
+              : language === 'en'
+              ? '🔒 3 wrong attempts! Auto-locked for 60 seconds.'
+              : '🔒 3 गलत प्रयास! सुरक्षा के लिए 60 सेकंड हेतु ऑटो-लॉक।'
+          );
+          return;
+        }
+        localStorage.setItem(PIN_ATTEMPTS_KEY, String(nextAttempts));
+      } catch {}
+      const left = Math.max(0, MAX_PIN_ATTEMPTS - nextAttempts);
       setStatusNotice(
         language === 'pb'
-          ? '✗ ਅਯੋਗ ਪਿੰਨ / ਪਾਸਕੀ। ਕਿਰਪਾ ਕਰਕੇ ਸਹੀ ਪਿੰਨ ਦਰਜ ਕਰੋ।'
+          ? `✗ ਅਯੋਗ ਪਿੰਨ। (${left} ਕੋਸ਼ਿਸ਼ਾਂ ਬਾਕੀ)`
           : language === 'en'
-          ? '✗ Invalid PIN / Passkey. Please try again.'
-          : '✗ अमान्य पिन / पासकी। कृपया सही एडमिन पिन दर्ज करें।'
+          ? `✗ Invalid PIN. (${left} attempts remaining)`
+          : `✗ अमान्य पिन। (${left} प्रयास शेष)`
       );
       setTimeout(() => setStatusNotice(null), 4000);
     }
@@ -451,43 +522,59 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                 <div className="flex-1 h-px bg-amber-600/20" />
               </div>
 
-              <form onSubmit={handlePasskeySubmit} className="flex items-center gap-2">
-                <div className="relative flex-1">
-                  <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-amber-600 opacity-70 pointer-events-none" />
-                  <input
-                    type="password"
-                    autoComplete="off"
-                    value={passkeyInput}
-                    onChange={(e) => setPasskeyInput(e.target.value)}
-                    placeholder={
-                      language === 'pb'
-                        ? 'ਐਡਮਿਨ ਪਿੰਨ ਦਰਜ ਕਰੋ'
-                        : language === 'en'
-                        ? 'Enter Admin PIN'
-                        : 'एडमिन पिन दर्ज करें'
-                    }
+              <form onSubmit={handlePasskeySubmit} className="space-y-2">
+                {lockRemainingSec > 0 && (
+                  <p className="text-xs font-bold font-serif text-center text-red-700 dark:text-red-300 bg-red-500/10 border border-red-500/30 rounded-xl px-3 py-2">
+                    {language === 'pb'
+                      ? `🔒 3 ਗਲਤ ਕੋਸ਼ਿਸ਼ਾਂ • ${lockRemainingSec}s ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ`
+                      : language === 'en'
+                      ? `🔒 Locked after 3 wrong attempts • Try again in ${lockRemainingSec}s`
+                      : `🔒 3 गलत प्रयासों से लॉक • ${lockRemainingSec} सेकंड बाद पुनः प्रयास करें`}
+                  </p>
+                )}
+                <div className="flex items-center gap-2">
+                  <div className="relative flex-1">
+                    <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-amber-600 opacity-70 pointer-events-none" />
+                    <input
+                      type="password"
+                      inputMode="numeric"
+                      autoComplete="off"
+                      disabled={lockRemainingSec > 0}
+                      value={passkeyInput}
+                      onChange={(e) => setPasskeyInput(e.target.value)}
+                      placeholder={
+                        language === 'pb'
+                          ? 'ਐਡਮਿਨ ਪਿੰਨ ਦਰਜ ਕਰੋ'
+                          : language === 'en'
+                          ? 'Enter Admin PIN'
+                          : 'एडमिन पिन दर्ज करें'
+                      }
+                      style={{
+                        backgroundColor: theme.bgSecondary,
+                        borderColor: theme.cardBorder,
+                        color: theme.textPrimary,
+                      }}
+                      className="w-full min-h-[44px] pl-9 pr-3 py-2 rounded-xl border text-xs sm:text-sm font-mono focus:outline-none focus:ring-2 focus:ring-amber-500 disabled:opacity-50"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={lockRemainingSec > 0}
                     style={{
-                      backgroundColor: theme.bgSecondary,
-                      borderColor: theme.cardBorder,
-                      color: theme.textPrimary,
+                      backgroundColor: theme.buttonPrimaryBg,
+                      color: theme.buttonPrimaryText,
                     }}
-                    className="w-full min-h-[44px] pl-9 pr-3 py-2 rounded-xl border text-xs sm:text-sm font-mono focus:outline-none focus:ring-2 focus:ring-amber-500"
-                  />
+                    className="min-h-[44px] py-2 px-4 rounded-xl text-xs sm:text-sm font-bold font-serif transition cursor-pointer shadow-xs whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {lockRemainingSec > 0
+                      ? `${lockRemainingSec}s`
+                      : language === 'pb'
+                      ? 'ਪ੍ਰਮਾਣਿਤ'
+                      : language === 'en'
+                      ? 'Verify'
+                      : 'सत्यापित करें'}
+                  </button>
                 </div>
-                <button
-                  type="submit"
-                  style={{
-                    backgroundColor: theme.buttonPrimaryBg,
-                    color: theme.buttonPrimaryText,
-                  }}
-                  className="min-h-[44px] py-2 px-4 rounded-xl text-xs sm:text-sm font-bold font-serif transition cursor-pointer shadow-xs whitespace-nowrap"
-                >
-                  {language === 'pb'
-                    ? 'ਪ੍ਰਮਾਣਿਤ'
-                    : language === 'en'
-                    ? 'Verify'
-                    : 'सत्यापित करें'}
-                </button>
               </form>
 
               {showPinSetup ? (

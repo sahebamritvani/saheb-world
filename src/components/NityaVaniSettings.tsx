@@ -20,67 +20,24 @@ import { db, auth, handleFirestoreError, OperationType } from '../lib/firebase';
 import { Language } from '../types';
 import { translations } from '../data/translations';
 import { useAppTheme } from '../theme/ThemeContext';
-import { satyanaamAudio } from '../services/audioDhun';
+import {
+  REMINDER_STORAGE_KEYS as STORAGE_KEYS,
+  TimeFormatMode,
+  normalize24hTime,
+  parse24hParts,
+  formatDisplayTime,
+  showSacredNotification,
+  getScheduledReminderCopy,
+} from '../services/reminderNotificationService';
 
 interface NityaVaniSettingsProps {
   language: Language;
-}
-
-type TimeFormatMode = '12h' | '24h';
-
-const STORAGE_KEYS = {
-  morningEnabled: 'sahebworld_morning_reminder_enabled',
-  morningTime: 'sahebworld_morning_reminder_time',
-  eveningEnabled: 'sahebworld_evening_reminder_enabled',
-  eveningTime: 'sahebworld_evening_reminder_time',
-  chintanEnabled: 'sahebworld_chintan_reminder_enabled',
-  chintanTime: 'sahebworld_chintan_reminder_time',
-  mantraEnabled: 'sahebworld_mantra_reminder_enabled',
-  mantraTime: 'sahebworld_mantra_reminder_time',
-  legacyEnabled: 'sahebworld_nitya_vani_enabled',
-  legacyTime: 'sahebworld_nitya_vani_time',
-  timeFormat: 'sahebworld_reminder_time_format',
-  localUpdatedAt: 'sahebworld_reminders_local_updated_at',
-};
-
-function normalize24hTime(val: string | null | undefined, fallback: string): string {
-  if (!val || typeof val !== 'string') return fallback;
-  const trimmed = val.trim();
-  const m = trimmed.match(/^([01]?[0-9]|2[0-3]):([0-5][0-9])$/);
-  if (!m) return fallback;
-  return `${m[1].padStart(2, '0')}:${m[2]}`;
-}
-
-function parse24hParts(time24: string): { hour24: number; minute: number; hour12: number; period: 'AM' | 'PM' } {
-  const safe = normalize24hTime(time24, '05:00');
-  const [hStr, mStr] = safe.split(':');
-  const hour24 = Math.min(23, Math.max(0, parseInt(hStr, 10) || 0));
-  const minute = Math.min(59, Math.max(0, parseInt(mStr, 10) || 0));
-  const period: 'AM' | 'PM' = hour24 >= 12 ? 'PM' : 'AM';
-  const hour12 = hour24 % 12 === 0 ? 12 : hour24 % 12;
-  return { hour24, minute, hour12, period };
 }
 
 function to24hString(hour12: number, minute: number, period: 'AM' | 'PM'): string {
   let h24 = hour12 % 12;
   if (period === 'PM') h24 += 12;
   return `${String(h24).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
-}
-
-function formatDisplayTime(time24: string, mode: TimeFormatMode): string {
-  const { hour24, minute, hour12, period } = parse24hParts(time24);
-  const mm = String(minute).padStart(2, '0');
-  if (mode === '24h') {
-    return `${String(hour24).padStart(2, '0')}:${mm}`;
-  }
-  return `${String(hour12).padStart(2, '0')}:${mm} ${period}`;
-}
-
-function getLocalDateStamp(date = new Date()): string {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, '0');
-  const d = String(date.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
 }
 
 interface ReminderStateSnapshot {
@@ -339,135 +296,49 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
     }
   };
 
-  const triggerScheduledAlert = useCallback(
-    (type: 'morning' | 'evening' | 'chintan' | 'mantra') => {
-      try {
-        satyanaamAudio.ringSatyanaamTripleChime();
-      } catch {}
-
-      const title =
-        type === 'morning'
-          ? isHi
-            ? '।। सत्यनाम ।। प्रातः अमृतवेला नितनेम व ध्यान'
-            : isPb
-            ? '।। ਸਤਯਨਾਮ ।। ਸਵੇਰ ਅੰਮ੍ਰਿਤਵੇਲਾ ਨਿਤਨੇਮ ਤੇ ਧਿਆਨ'
-            : 'Satyanaam - Morning Nitnem & Dhyan'
-          : type === 'evening'
-          ? isHi
-            ? '।। सत्यनाम ।। सायं संध्या आरती व नाम सुमिरन'
-            : isPb
-            ? '।। ਸਤਯਨਾਮ ।। ਸ਼ਾਮ ਸੰਧਿਆ ਆਰਤੀ ਤੇ ਨਾਮ ਸਿਮਰਨ'
-            : 'Satyanaam - Evening Aarti & Simran'
-          : type === 'chintan'
-          ? isHi
-            ? '।। सत्यनाम ।। पावन दैनिक चिंतन समय'
-            : isPb
-            ? '।। ਸਤਯਨਾਮ ।। ਪਾਵਨ ਰੋਜ਼ਾਨਾ ਚਿੰਤਨ ਸਮਾਂ'
-            : 'Satyanaam - Daily Chintan Time'
-          : isHi
-          ? '।। सत्यनाम ।। नाम-सिमरन (मंत्र) ट्रैकर स्मरण'
-          : isPb
-          ? '।। ਸਤਯਨਾਮ ।। ਨਾਮ-ਸਿਮਰਨ (ਮੰਤਰ) ਯਾਦ-ਦਹਾਨੀ'
-          : 'Satyanaam - Mantra Tracker Reminder';
-
-      const body =
-        type === 'morning'
-          ? isHi
-            ? 'उठ जाग मुसाफिर भोर भई, अब रैन कहाँ जो सोवत है।'
-            : isPb
-            ? 'ਉੱਠ ਜਾਗ ਮੁਸਾਫਿਰ ਭੋਰ ਭਈ, ਅਬ ਰੈਣ ਕਹਾਂ ਜੋ ਸੋਵਤ ਹੈ।'
-            : 'Awaken to the sacred dawn.'
-          : type === 'evening'
-          ? isHi
-            ? 'सांझ भई दिन बीता, घट में जोत जगाओ।'
-            : isPb
-            ? 'ਸਾਂਝ ਭਈ ਦਿਨ ਬੀਤਾ, ਘਟ ਮੇਂ ਜੋਤ ਜਗਾਓ।'
-            : 'Evening falls. Kindle the flame of devotion.'
-          : type === 'chintan'
-          ? isHi
-            ? 'आज का पावन दैनिक चिंतन एवं साखी स्वाध्याय पूर्ण करें।'
-            : isPb
-            ? 'ਅੱਜ ਦਾ ਪਾਵਨ ਰੋਜ਼ਾਨਾ ਚਿੰਤਨ ਅਤੇ ਸਾਖੀ ਸਵਾਧਿਆਏ ਪੂਰਾ ਕਰੋ।'
-            : 'Time for your daily contemplation and sacred study.'
-          : isHi
-          ? 'अपने आज के नाम-सिमरन (माला) का लक्ष्य पूर्ण करें।'
-          : isPb
-          ? 'ਆਪਣੇ ਅੱਜ ਦੇ ਨਾਮ-ਸਿਮਰਨ (ਮਾਲਾ) ਦਾ ਟੀਚਾ ਪੂਰਾ ਕਰੋ।'
-          : 'Keep up with your daily mantra chanting goals.';
-
-      setActiveScheduledNotice(body);
-      setTimeout(() => setActiveScheduledNotice(null), 8000);
-
-      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+  const notifyReminderEnabled = useCallback(
+    async (slot: 'morning' | 'evening', time24: string) => {
+      if (typeof Notification !== 'undefined' && !isIframe && Notification.permission === 'default') {
         try {
-          new Notification(title, {
-            body,
-            icon: '/images/saheb_world_logo_main.webp',
-            badge: '/images/saheb_world_logo_main.webp',
-          });
+          const result = await Notification.requestPermission();
+          setPermission(result);
         } catch {}
       }
+      const displayTime = formatDisplayTime(time24, timeFormat);
+      const copy = getScheduledReminderCopy(slot, language);
+      const title =
+        slot === 'morning'
+          ? isHi
+            ? '✓ प्रातः स्मरण नोटिफिकेशन सक्रिय'
+            : isPb
+            ? '✓ ਸਵੇਰ ਸਿਮਰਨ ਨੋਟੀਫਿਕੇਸ਼ਨ ਚਾਲੂ'
+            : '✓ Morning Reminder Enabled'
+          : isHi
+          ? '✓ सायं स्मरण नोटिफिकेशन सक्रिय'
+          : isPb
+          ? '✓ ਸ਼ਾਮ ਸਿਮਰਨ ਨੋਟੀਫਿਕੇਸ਼ਨ ਚਾਲੂ'
+          : '✓ Evening Reminder Enabled';
+      const body =
+        isHi
+          ? `${displayTime} बजे स्मरण मिलेगा — ${copy.body}`
+          : isPb
+          ? `${displayTime} ਵਜੇ ਯਾਦ ਮਿਲੇਗੀ — ${copy.body}`
+          : `Scheduled for ${displayTime} — ${copy.body}`;
+
+      setActiveScheduledNotice(body);
+      setTimeout(() => setActiveScheduledNotice(null), 6000);
+
+      showSacredNotification({
+        title,
+        body,
+        timeLabel: displayTime,
+        type: slot,
+        playChime: true,
+        systemNotify: true,
+      });
     },
-    [isHi, isPb]
+    [isHi, isIframe, isPb, language, timeFormat]
   );
-
-  // Active Background Scheduler: checks local clock every 20 seconds
-  useEffect(() => {
-    const checkSchedule = () => {
-      if (typeof window === 'undefined') return;
-      const now = new Date();
-      const hours = String(now.getHours()).padStart(2, '0');
-      const minutes = String(now.getMinutes()).padStart(2, '0');
-      const currentTimeStr = `${hours}:${minutes}`;
-      const todayDateStr = getLocalDateStamp(now);
-
-      if (morningEnabled && currentTimeStr === morningTime) {
-        const lastMorning = localStorage.getItem('sahebworld_last_morning_alert');
-        if (lastMorning !== todayDateStr) {
-          localStorage.setItem('sahebworld_last_morning_alert', todayDateStr);
-          triggerScheduledAlert('morning');
-        }
-      }
-
-      if (eveningEnabled && currentTimeStr === eveningTime) {
-        const lastEvening = localStorage.getItem('sahebworld_last_evening_alert');
-        if (lastEvening !== todayDateStr) {
-          localStorage.setItem('sahebworld_last_evening_alert', todayDateStr);
-          triggerScheduledAlert('evening');
-        }
-      }
-
-      if (chintanEnabled && currentTimeStr === chintanTime) {
-        const lastChintan = localStorage.getItem('sahebworld_last_chintan_alert');
-        if (lastChintan !== todayDateStr) {
-          localStorage.setItem('sahebworld_last_chintan_alert', todayDateStr);
-          triggerScheduledAlert('chintan');
-        }
-      }
-
-      if (mantraEnabled && currentTimeStr === mantraTime) {
-        const lastMantra = localStorage.getItem('sahebworld_last_mantra_alert');
-        if (lastMantra !== todayDateStr) {
-          localStorage.setItem('sahebworld_last_mantra_alert', todayDateStr);
-          triggerScheduledAlert('mantra');
-        }
-      }
-    };
-
-    const interval = setInterval(checkSchedule, 20000);
-    checkSchedule();
-    return () => clearInterval(interval);
-  }, [
-    morningEnabled,
-    morningTime,
-    eveningEnabled,
-    eveningTime,
-    chintanEnabled,
-    chintanTime,
-    mantraEnabled,
-    mantraTime,
-    triggerScheduledAlert,
-  ]);
 
   // Auth Listener
   useEffect(() => {
@@ -548,63 +419,88 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
     try {
       const result = await Notification.requestPermission();
       setPermission(result);
+      if (result === 'granted') {
+        showSacredNotification({
+          title: isHi
+            ? '✓ नोटिफिकेशन अनुमति सक्रिय'
+            : isPb
+            ? '✓ ਨੋਟੀਫਿਕੇਸ਼ਨ ਆਗਿਆ ਚਾਲੂ'
+            : '✓ Notifications Enabled',
+          body: isHi
+            ? 'अब आपको आपके चुने समय पर पावन स्मरण संदेश प्राप्त होंगे।'
+            : isPb
+            ? 'ਹੁਣ ਤੁਹਾਨੂੰ ਚੁਣੇ ਸਮੇਂ ਤੇ ਪਾਵਨ ਸਿਮਰਨ ਸੁਨੇਹੇ ਮਿਲਣਗੇ।'
+            : 'You will now receive sacred reminders at your chosen times.',
+          type: 'info',
+          playChime: true,
+          systemNotify: true,
+        });
+      }
       return result;
     } catch {
       return 'denied';
     }
   };
 
-  const handleTestAlert = (type: 'morning' | 'evening' | 'chintan' | 'mantra') => {
-    try {
-      satyanaamAudio.ringSatyanaamTripleChime();
-    } catch {}
+  const handleTestAlert = async (type: 'morning' | 'evening' | 'chintan' | 'mantra') => {
+    if (typeof Notification !== 'undefined' && !isIframe && Notification.permission === 'default') {
+      try {
+        const result = await Notification.requestPermission();
+        setPermission(result);
+      } catch {}
+    }
 
+    const slotTime = type === 'morning' ? morningTime : eveningTime;
+    const displayTime = formatDisplayTime(slotTime, timeFormat);
     const title =
       type === 'morning'
         ? isHi
-          ? 'प्रातः स्मरण (परीक्षण)'
+          ? '॥ सत्यनाम ॥ प्रातः स्मरण (परीक्षण)'
           : isPb
-          ? 'ਸਵੇਰ ਦਾ ਸਿਮਰਨ (ਟੈਸਟ)'
-          : 'Morning Reminder (Test)'
+          ? '॥ ਸਤਯਨਾਮ ॥ ਸਵੇਰ ਦਾ ਸਿਮਰਨ (ਟੈਸਟ)'
+          : '॥ Satyanaam ॥ Morning Reminder (Test)'
         : isHi
-        ? 'सायं स्मरण (परीक्षण)'
+        ? '॥ सत्यनाम ॥ सायं स्मरण (परीक्षण)'
         : isPb
-        ? 'ਸ਼ਾਮ ਦਾ ਸਿਮਰਨ (ਟੈਸਟ)'
-        : 'Evening Reminder (Test)';
+        ? '॥ ਸਤਯਨਾਮ ॥ ਸ਼ਾਮ ਦਾ ਸਿਮਰਨ (ਟੈਸਟ)'
+        : '॥ Satyanaam ॥ Evening Reminder (Test)';
 
     const body =
       type === 'morning'
         ? isHi
-          ? 'प्रातः कालीन नितनेम स्वाध्याय करें।'
+          ? 'प्रातः कालीन नितनेम व नाम सुमिरन करें।'
           : isPb
-          ? 'ਸਵੇਰ ਦਾ ਨਿਤਨੇਮ ਸਵਾਧਿਆਏ ਕਰੋ।'
-          : 'Morning Nitnem study.'
+          ? 'ਸਵੇਰ ਦਾ ਨਿਤਨੇਮ ਤੇ ਨਾਮ ਸਿਮਰਨ ਕਰੋ।'
+          : 'Morning Nitnem study & Satyanaam remembrance.'
         : isHi
         ? 'सायं कालीन आरती व सुमिरन करें।'
         : isPb
         ? 'ਸ਼ਾਮ ਦੀ ਆਰਤੀ ਤੇ ਸਿਮਰਨ ਕਰੋ।'
-        : 'Evening Aarti and Simran.';
+        : 'Evening Aarti & Satyanaam remembrance.';
 
-    if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
-      try {
-        new Notification(title, { body, icon: '/images/saheb_world_logo_main.webp' });
-      } catch {}
-    }
+    showSacredNotification({
+      title,
+      body,
+      timeLabel: displayTime,
+      type: 'test',
+      playChime: true,
+      systemNotify: true,
+    });
 
     setTestAlertToast(
       type === 'morning'
         ? isHi
-          ? `प्रातः स्मरण परीक्षण सफल (${formatDisplayTime(morningTime, timeFormat)})`
+          ? `प्रातः स्मरण परीक्षण सफल (${displayTime})`
           : isPb
-          ? `ਸਵੇਰ ਸਿਮਰਨ ਟੈਸਟ ਸਫਲ (${formatDisplayTime(morningTime, timeFormat)})`
-          : `Morning reminder tested (${formatDisplayTime(morningTime, timeFormat)})`
+          ? `ਸਵੇਰ ਸਿਮਰਨ ਟੈਸਟ ਸਫਲ (${displayTime})`
+          : `Morning reminder tested (${displayTime})`
         : isHi
-        ? `सायं स्मरण परीक्षण सफल (${formatDisplayTime(eveningTime, timeFormat)})`
+        ? `सायं स्मरण परीक्षण सफल (${displayTime})`
         : isPb
-        ? `ਸ਼ਾਮ ਸਿਮਰਨ ਟੈਸਟ ਸਫਲ (${formatDisplayTime(eveningTime, timeFormat)})`
-        : `Evening reminder tested (${formatDisplayTime(eveningTime, timeFormat)})`
+        ? `ਸ਼ਾਮ ਸਿਮਰਨ ਟੈਸਟ ਸਫਲ (${displayTime})`
+        : `Evening reminder tested (${displayTime})`
     );
-    setTimeout(() => setTestAlertToast(null), 3500);
+    setTimeout(() => setTestAlertToast(null), 4000);
   };
 
   const handleSave = async () => {
@@ -878,15 +774,27 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
               : 'In-app chimes & local alerts active'}
           </span>
         </div>
-        {permission !== 'granted' && !isIframe && (
+        <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
-            onClick={requestPermission}
-            className="min-h-[36px] px-3 py-1 rounded-lg bg-[#8B2500] text-white font-bold text-[11px] hover:bg-[#7C1D00] transition cursor-pointer shrink-0"
+            onClick={() => {
+              void handleTestAlert(morningEnabled ? 'morning' : 'evening');
+            }}
+            className="min-h-[36px] px-2.5 py-1 rounded-lg border border-amber-600/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-900 dark:text-amber-200 font-bold text-[11px] transition cursor-pointer shrink-0 flex items-center gap-1"
           >
-            {isHi ? 'अनुमति दें' : isPb ? 'ਇਜਾਜ਼ਤ ਦਿਓ' : 'Grant'}
+            <Bell className="w-3.5 h-3.5 shrink-0" />
+            <span>{isHi ? 'टेस्ट' : isPb ? 'ਟੈਸਟ' : 'Test'}</span>
           </button>
-        )}
+          {permission !== 'granted' && !isIframe && (
+            <button
+              type="button"
+              onClick={requestPermission}
+              className="min-h-[36px] px-3 py-1 rounded-lg bg-[#8B2500] text-white font-bold text-[11px] hover:bg-[#7C1D00] transition cursor-pointer shrink-0"
+            >
+              {isHi ? 'अनुमति दें' : isPb ? 'ਇਜਾਜ਼ਤ ਦਿਓ' : 'Grant'}
+            </button>
+          )}
+        </div>
       </div>
 
 
@@ -947,6 +855,9 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
                   ? '✓ ਸਵੇਰ ਸਿਮਰਨ ਬੰਦ ਕੀਤਾ ਗਿਆ'
                   : '✓ Morning reminder turned OFF'
               );
+              if (nextEnabled) {
+                void notifyReminderEnabled('morning', morningTime);
+              }
             }}
             className={`w-12 h-7 rounded-full p-1 transition-colors duration-200 flex items-center shrink-0 cursor-pointer ${
               morningEnabled ? 'bg-[#8B2500]' : 'bg-stone-300 dark:bg-zinc-600'
@@ -1030,6 +941,9 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
                   ? '✓ ਸ਼ਾਮ ਸਿਮਰਨ ਬੰਦ ਕੀਤਾ ਗਿਆ'
                   : '✓ Evening reminder turned OFF'
               );
+              if (nextEnabled) {
+                void notifyReminderEnabled('evening', eveningTime);
+              }
             }}
             className={`w-12 h-7 rounded-full p-1 transition-colors duration-200 flex items-center shrink-0 cursor-pointer ${
               eveningEnabled ? 'bg-[#8B2500]' : 'bg-stone-300 dark:bg-zinc-600'

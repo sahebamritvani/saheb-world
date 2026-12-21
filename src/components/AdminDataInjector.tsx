@@ -4073,8 +4073,10 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     setGithubPublishBanner(null);
                     setIsPublishingGitHub(true);
                     try {
+                      const savedCfg = saveGitHubSyncConfig(githubConfig);
+                      setGithubConfig(savedCfg);
                       const jsonStr = exportAllAdminOverridesJsonString();
-                      const res = await publishAdminOverridesToGitHub(githubConfig, jsonStr);
+                      const res = await publishAdminOverridesToGitHub(savedCfg, jsonStr);
                       if (res.ok) {
                         setGithubPublishBanner({
                           type: 'success',

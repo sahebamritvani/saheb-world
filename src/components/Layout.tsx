@@ -66,7 +66,8 @@ import {
   Package,
   LogOut,
   Pause,
-  Quote
+  Quote,
+  Bell
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { QRCodeSVG } from 'qrcode.react';
@@ -83,6 +84,11 @@ const SahebAssistantModal = lazy(() => import('./SahebAssistantModal').then((m) 
 import { GlobalMode7Controller } from './GlobalMode7Controller';
 import { satyanaamAudio, DHUN_STATE_EVENT } from '../services/audioDhun';
 import { satyanaamDhwaniEngine, DHWANI_STATE_EVENT } from '../services/satyanaamDhwaniEngine';
+import {
+  SHOW_IN_APP_NOTIFICATION_EVENT,
+  InAppNotificationPayload,
+  checkDueReminders,
+} from '../services/reminderNotificationService';
 import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
 import { resolveActiveScrollContainer } from '../hooks/useAutoScroll';
 import { useDraggablePosition } from '../hooks/useDraggablePosition';
@@ -149,7 +155,33 @@ export const Layout: React.FC<LayoutProps> = ({
   const [showSahebAssistantModal, setShowSahebAssistantModal] = useState(false);
   const [showExitConfirmModal, setShowExitConfirmModal] = useState(false);
   const [showSessionClosedScreen, setShowSessionClosedScreen] = useState(false);
+  const [inAppNotification, setInAppNotification] = useState<InAppNotificationPayload | null>(null);
+  const inAppNotifTimerRef = useRef<number | null>(null);
   const versionTapTimestampsRef = useRef<number[]>([]);
+
+  useEffect(() => {
+    const handleInAppNotif = (e: Event) => {
+      const detail = (e as CustomEvent<InAppNotificationPayload>).detail;
+      if (!detail || !detail.title) return;
+      setInAppNotification(detail);
+      if (inAppNotifTimerRef.current) clearTimeout(inAppNotifTimerRef.current);
+      inAppNotifTimerRef.current = window.setTimeout(() => {
+        setInAppNotification((prev) => (prev?.id === detail.id ? null : prev));
+      }, 7500);
+    };
+
+    window.addEventListener(SHOW_IN_APP_NOTIFICATION_EVENT, handleInAppNotif);
+    checkDueReminders(language);
+    const interval = window.setInterval(() => {
+      checkDueReminders(language);
+    }, 15000);
+
+    return () => {
+      window.removeEventListener(SHOW_IN_APP_NOTIFICATION_EVENT, handleInAppNotif);
+      window.clearInterval(interval);
+      if (inAppNotifTimerRef.current) clearTimeout(inAppNotifTimerRef.current);
+    };
+  }, [language]);
 
   // Compute unified Zen Mode across internal and external triggers
   const effectiveZenMode =
@@ -2627,13 +2659,13 @@ export const Layout: React.FC<LayoutProps> = ({
       <AnimatePresence>
         {isSidebarOpen && (
           <>
-            {/* Overlay */}
+            {/* Overlay (above fixed top bar z-[210]) */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsSidebarOpen(false)}
-              className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[100]"
+              className="fixed inset-0 bg-black/45 backdrop-blur-sm z-[220]"
             />
             
               {/* Sidebar Content */}
@@ -2642,13 +2674,16 @@ export const Layout: React.FC<LayoutProps> = ({
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed inset-y-0 left-0 w-[310px] sm:w-[360px] z-[101] shadow-2xl flex flex-col"
+              className="fixed inset-y-0 left-0 w-[310px] sm:w-[360px] z-[221] shadow-2xl flex flex-col"
               style={{ backgroundColor: theme.cardBg }}
             >
               {/* Sidebar Header with Saheb World Branding */}
-              <div className="p-4 border-b flex flex-col gap-2" style={{ borderColor: theme.cardBorder, backgroundColor: theme.stepActiveBg }}>
+              <div
+                className="px-4 pb-3.5 pt-[max(0.875rem,env(safe-area-inset-top))] border-b flex flex-col gap-2 shrink-0"
+                style={{ borderColor: theme.cardBorder, backgroundColor: theme.stepActiveBg }}
+              >
                 {/* Top Center Satyanaam in Sidebar */}
-                <div className="text-center w-full flex justify-center py-0.5">
+                <div className="text-center w-full flex justify-center py-0.5 min-h-[26px]">
                   <SatyanaamBanner language={language} size="sm" color={theme.sacredMaroon} />
                 </div>
 
@@ -3147,10 +3182,19 @@ export const Layout: React.FC<LayoutProps> = ({
                   borderColor: theme.cardBorder, 
                   backgroundColor: theme.stepActiveBg 
                 }} 
-                className="p-4 border-t text-center space-y-2 shrink-0"
+                className="px-4 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] border-t text-center space-y-2 shrink-0"
               >
-                <div className="flex justify-center py-0.5">
-                  <SahebBandagiFooter language={language} size="sm" color={theme.sacredMaroon} />
+                <div className="relative flex items-center justify-center py-0.5 min-h-[24px] pl-10 pr-2">
+                  <span
+                    id="sidebar-version-label"
+                    onClick={handleVersionFooterTap}
+                    style={{ color: theme.textMuted }}
+                    className="absolute left-0 top-1/2 -translate-y-1/2 text-[10px] font-mono opacity-60 hover:opacity-80 transition select-none cursor-default px-1 py-0.5 leading-none"
+                    aria-label="Version 1.0.0"
+                  >
+                    v1.0.0
+                  </span>
+                  <SahebBandagiFooter language={language} size="xs" color={theme.sacredMaroon} />
                 </div>
                 <div className="flex flex-wrap items-center justify-center gap-3">
                   <button
@@ -3181,18 +3225,6 @@ export const Layout: React.FC<LayoutProps> = ({
                     <span>{language === 'pb' ? 'ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'Settings' : 'सेटिंग्स'}</span>
                   </button>
                 </div>
-                <div className="flex items-center justify-start pt-1">
-                  <button
-                    type="button"
-                    id="sidebar-version-label"
-                    onClick={handleVersionFooterTap}
-                    style={{ color: theme.textMuted }}
-                    className="text-[10px] font-mono opacity-45 hover:opacity-70 transition select-none cursor-default px-1 py-0.5"
-                    aria-label="App Version"
-                  >
-                    v1.0.0
-                  </button>
-                </div>
               </div>
             </motion.div>
           </>
@@ -3203,6 +3235,63 @@ export const Layout: React.FC<LayoutProps> = ({
       <main className="flex-1 w-full max-w-full mx-auto px-2 xs:px-3 sm:px-4 py-2 sm:py-4 pb-12 sm:pb-14 overflow-x-clip transition-all duration-300">
         {children}
       </main>
+
+      {/* Global Sacred In-App Notification Banner (visible across all views & modals) */}
+      <AnimatePresence>
+        {inAppNotification && (
+          <motion.div
+            key={inAppNotification.id}
+            initial={{ opacity: 0, y: -24, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -20, scale: 0.96 }}
+            transition={{ duration: 0.22 }}
+            role="status"
+            aria-live="polite"
+            style={{
+              backgroundColor: isDarkMode ? '#1F1711' : '#FFFDF8',
+              borderColor: theme.accentGold,
+              color: theme.textPrimary,
+            }}
+            className="fixed top-[max(0.75rem,env(safe-area-inset-top))] left-1/2 -translate-x-1/2 z-[10060] w-[calc(100%-1.5rem)] max-w-md border-2 rounded-2xl shadow-2xl p-3.5 flex items-start gap-3 print:hidden"
+          >
+            <div
+              className="w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0 shadow-xs mt-0.5"
+              style={{ backgroundColor: theme.sacredMaroon }}
+            >
+              <Bell className="w-4 h-4" />
+            </div>
+            <div className="min-w-0 flex-1 space-y-0.5">
+              <div className="flex items-center justify-between gap-2">
+                <p
+                  className="text-xs font-black font-serif leading-snug truncate"
+                  style={{ color: theme.sacredMaroon }}
+                >
+                  {inAppNotification.title}
+                </p>
+                {inAppNotification.timeLabel && (
+                  <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-200 shrink-0">
+                    {inAppNotification.timeLabel}
+                  </span>
+                )}
+              </div>
+              <p className="text-xs font-serif opacity-90 leading-snug">
+                {inAppNotification.body}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                if (inAppNotifTimerRef.current) clearTimeout(inAppNotifTimerRef.current);
+                setInAppNotification(null);
+              }}
+              className="p-1 rounded-lg opacity-65 hover:opacity-100 hover:bg-black/5 cursor-pointer shrink-0"
+              aria-label="Close notification"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Non-intrusive Clipboard Confirmation Banner after Share App click */}
       {shareFallbackBanner && (

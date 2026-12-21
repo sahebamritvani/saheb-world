@@ -3230,9 +3230,17 @@ export function getAllAdminOverridesPayload(): SahebAdminOverridesPayload {
     };
   }
 
+  const bundledImages =
+    bundledAdminOverrides &&
+    typeof bundledAdminOverrides === 'object' &&
+    Array.isArray((bundledAdminOverrides as Record<string, unknown>).images)
+      ? ((bundledAdminOverrides as Record<string, unknown>).images as unknown[])
+      : undefined;
+
   return {
     version: 1,
     updatedAt: latestUpdatedAt || Date.now(),
+    ...(bundledImages ? { images: bundledImages } : {}),
     slots,
   };
 }
