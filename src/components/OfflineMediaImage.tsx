@@ -12,7 +12,7 @@ export interface OfflineMediaImageProps extends React.ImgHTMLAttributes<HTMLImag
  */
 export const OfflineMediaImage: React.FC<OfflineMediaImageProps> = ({
   src,
-  fallbackSrc = '/images/Charoyug_01.webp',
+  fallbackSrc = '/assets/aistudio/Charoyug_05_13924185.jpg',
   alt = '',
   onError,
   ...rest

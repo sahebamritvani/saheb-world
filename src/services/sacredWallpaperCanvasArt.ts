@@ -1,5 +1,5 @@
 const SWAROOP_BAKED_SATYANAAM_RE =
-  /satguruji_04|sahebji_04|sahebji_26|charo_yug_sahebji|charoyug/i;
+  /satguruji_04|sahebji_04|sahebji_26|sahebji_21|sahebji_22|sahebji_33|sahebji_abed2609|charo_yug_sahebji|charoyug/i;
 
 /**
  * Returns true if the given image asset already has "॥ सत्यनाम ॥" baked into its artwork

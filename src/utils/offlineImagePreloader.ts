@@ -7,7 +7,8 @@ export async function prewarmSahebWorldMediaCache(): Promise<void> {
     typeof window === 'undefined' ||
     !('caches' in window) ||
     !import.meta.env.PROD ||
-    window.location.hostname.startsWith('ais-dev-')
+    window.location.hostname.startsWith('ais-dev-') ||
+    window.location.hostname.startsWith('ais-pre-')
   ) {
     return;
   }

@@ -114,7 +114,8 @@ export async function checkForNewBuildVersion(force = false): Promise<{
   if (
     typeof window === 'undefined' ||
     !import.meta.env.PROD ||
-    window.location.hostname.startsWith('ais-dev-')
+    window.location.hostname.startsWith('ais-dev-') ||
+    window.location.hostname.startsWith('ais-pre-')
   ) {
     return { updated: false };
   }
@@ -186,7 +187,8 @@ export function initAutoUpdateListeners(): () => void {
   if (
     typeof window === 'undefined' ||
     !import.meta.env.PROD ||
-    window.location.hostname.startsWith('ais-dev-')
+    window.location.hostname.startsWith('ais-dev-') ||
+    window.location.hostname.startsWith('ais-pre-')
   ) {
     return () => {};
   }
@@ -266,7 +268,8 @@ export async function warmAppShellOfflineFallback(): Promise<void> {
     typeof window === 'undefined' ||
     !('caches' in window) ||
     !navigator.onLine ||
-    window.location.hostname.startsWith('ais-dev-')
+    window.location.hostname.startsWith('ais-dev-') ||
+    window.location.hostname.startsWith('ais-pre-')
   ) {
     return;
   }

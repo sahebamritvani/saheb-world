@@ -24,6 +24,11 @@ export interface AshramLocation {
   };
   mapsUrl: string;
   type: 'historical' | 'regional';
+  imageUrl?: string;
+  galleryImages?: Array<{
+    url: string;
+    caption: { hi: string; pb: string; en: string };
+  }>;
 }
 
 export const ASHRAMS_DATA: AshramLocation[] = [
@@ -101,6 +106,25 @@ export const ASHRAMS_DATA: AshramLocation[] = [
       en: 'To shatter the prevailing superstition that dying in Kashi grants heaven while dying in Maghar leads to hell, Satguru Kabir Saheb left Kashi for Maghar in His final days. On Magh Shukla Ekadashi, Samvat 1575 (1518 CE), He departed from this mortal world, leaving behind fragrant flowers beneath His shroud. Today, adjacent shrines stand here as timeless symbols of communal harmony.',
     },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Kabir+Samadhi+and+Mazar+Maghar',
+    imageUrl: '/assets/aistudio/Maghar_smadhi_sthal_03_8cdf008f.jpg',
+    galleryImages: [
+      {
+        url: '/assets/aistudio/Maghar_smadhi_sthal_03_8cdf008f.jpg',
+        caption: {
+          hi: 'प्रभात विहंगम दर्शन',
+          pb: 'ਪ੍ਰਭਾਤ ਵਿਹੰਗਮ ਦਰਸ਼ਨ',
+          en: 'Morning Aerial View',
+        },
+      },
+      {
+        url: '/assets/aistudio/Magarh_samadhi_sthal_01_9844512f.jpg',
+        caption: {
+          hi: 'स्वर्णिम मेहराब दर्शन',
+          pb: 'ਸੁਨਹਿਰੀ ਮੇਹਰਾਬ ਦਰਸ਼ਨ',
+          en: 'Golden Arch View',
+        },
+      },
+    ],
   },
   {
     id: 'kabir-chaura-puri',
@@ -126,6 +150,25 @@ export const ASHRAMS_DATA: AshramLocation[] = [
       en: 'Situated near the sea in Jagannath Puri, Kabir Chaura Math marks the historic site where Satguru Kabir Saheb manifested divine equality and universal compassion, uplifting seekers beyond ritualistic barriers toward the unifying Truth of Satyanaam.',
     },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Kabir+Chaura+Math+Jagannath+Puri+Odisha',
+    imageUrl: '/assets/aistudio/Jagannath_puri_math_04_2065dee0.jpg',
+    galleryImages: [
+      {
+        url: '/assets/aistudio/Jagannath_puri_math_04_2065dee0.jpg',
+        caption: {
+          hi: 'बाह्य मंदिर दर्शन',
+          pb: 'ਬਾਹਰੀ ਮੰਦਰ ਦਰਸ਼ਨ',
+          en: 'Exterior Shrine View',
+        },
+      },
+      {
+        url: '/assets/aistudio/Jagannath_puri_math_02_314a7044.jpg',
+        caption: {
+          hi: 'गर्भगृह एवं गद्दी दर्शन',
+          pb: 'ਗਰਭਗ੍ਰਹਿ ਤੇ ਗੱਦੀ ਦਰਸ਼ਨ',
+          en: 'Inner Sanctum & Gaddi',
+        },
+      },
+    ],
   },
   {
     id: 'bandhavgarh',
@@ -151,6 +194,17 @@ export const ASHRAMS_DATA: AshramLocation[] = [
       en: 'The spiritual workplace of Dhani Dharmadas Saheb Ji and the original seat (Adi Gaddi) of the Kabir Dharmadas lineage. It was here that Satguru Kabir Saheb blessed Dharmadas Ji with the \'Vansh Bayalis\' lineage, and the 1st Vanshacharya, Chudamani Naam Saheb Ji, hoisted the sacred flag of the Panth.',
     },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Bandhavgarh+Kabir+Ashram',
+    imageUrl: '/assets/aistudio/Dharamdas_aaminmata_smadhi_2d1b68f2.jpg',
+    galleryImages: [
+      {
+        url: '/assets/aistudio/Dharamdas_aaminmata_smadhi_2d1b68f2.jpg',
+        caption: {
+          hi: 'धनी धर्मदास साहेब एवं माता आमिनी देवी समाधि',
+          pb: 'ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਤੇ ਮਾਤਾ ਆਮਿਨੀ ਦੇਵੀ ਸਮਾਧੀ',
+          en: 'Dharamdas Saheb & Mata Amini Devi Samadhi',
+        },
+      },
+    ],
   },
   {
     id: 'kawardha',

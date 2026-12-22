@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   MapPin, 
@@ -11,7 +12,9 @@ import {
   Sparkles, 
   Sun,
   ArrowLeft,
-  Info
+  Info,
+  Maximize2,
+  X
 } from 'lucide-react';
 import { Language, SACRED_BRANDING } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
@@ -36,6 +39,7 @@ export const SacredAshrams: React.FC<SacredAshramsProps> = ({
   const [activeTab, setActiveTab] = useState<'physical' | 'inner'>('physical');
   const [searchQuery, setSearchQuery] = useState('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [lightboxPhoto, setLightboxPhoto] = useState<{ url: string; title: string; caption?: string } | null>(null);
 
   const filteredAshrams = ASHRAMS_DATA.filter((ashram) => {
     const query = searchQuery.toLowerCase();
@@ -251,6 +255,52 @@ export const SacredAshrams: React.FC<SacredAshramsProps> = ({
                       <p className="font-serif text-xs sm:text-sm leading-relaxed text-stone-700 dark:text-stone-300 opacity-95">
                         {ashram.description[language]}
                       </p>
+
+                      {/* Authentic Sacred Shrine Photos (when available) */}
+                      {(ashram.galleryImages?.length || ashram.imageUrl) && (
+                        <div className="pt-2 space-y-2">
+                          <div
+                            className={`grid gap-2 ${
+                              (ashram.galleryImages?.length || 0) > 1 ? 'grid-cols-2' : 'grid-cols-1'
+                            }`}
+                          >
+                            {(ashram.galleryImages?.length
+                              ? ashram.galleryImages
+                              : [{ url: ashram.imageUrl!, caption: ashram.name }]
+                            ).map((photo) => (
+                              <button
+                                key={photo.url}
+                                type="button"
+                                onClick={() => {
+                                  sacredHaptics.lightTap();
+                                  setLightboxPhoto({
+                                    url: photo.url,
+                                    title: ashram.name[language],
+                                    caption: photo.caption[language],
+                                  });
+                                }}
+                                className="group/photo relative rounded-xl overflow-hidden border border-amber-500/35 bg-stone-950/90 p-1 text-left cursor-pointer shadow-xs hover:border-amber-400 transition"
+                              >
+                                <div className="relative w-full h-44 sm:h-48 flex items-center justify-center rounded-lg overflow-hidden bg-stone-950">
+                                  <img
+                                    src={photo.url}
+                                    alt={`${ashram.name[language]} — ${photo.caption[language]}`}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="w-full h-full object-contain"
+                                  />
+                                  <span className="absolute top-2 right-2 p-1.5 rounded-lg bg-black/60 text-amber-200 opacity-85 group-hover/photo:opacity-100 transition">
+                                    <Maximize2 className="w-3.5 h-3.5" />
+                                  </span>
+                                </div>
+                                <p className="px-2 py-1.5 text-[11px] font-serif font-bold text-amber-100 text-center leading-tight">
+                                  {photo.caption[language]}
+                                </p>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   </div>
 
@@ -385,6 +435,53 @@ export const SacredAshrams: React.FC<SacredAshramsProps> = ({
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Teerth Photo Lightbox Modal */}
+      {lightboxPhoto &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={lightboxPhoto.title}
+            onClick={() => setLightboxPhoto(null)}
+            className="saheb-modal-backdrop saheb-modal-top bg-black/90 backdrop-blur-md animate-fadeIn"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-4xl max-h-[92dvh] rounded-2xl border border-amber-500/45 bg-[#140E0A] text-white shadow-2xl flex flex-col overflow-hidden"
+            >
+              <div className="shrink-0 flex items-center justify-between gap-3 px-4 py-3 border-b border-amber-500/25 bg-black/60">
+                <div className="min-w-0">
+                  <h3 className="font-serif font-bold text-sm sm:text-base text-amber-50 truncate">
+                    {lightboxPhoto.title}
+                  </h3>
+                  {lightboxPhoto.caption && (
+                    <p className="font-serif text-[11px] text-amber-200/85 truncate">
+                      {lightboxPhoto.caption}
+                    </p>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setLightboxPhoto(null)}
+                  aria-label="Close"
+                  className="w-9 h-9 rounded-full bg-white/15 hover:bg-red-600/85 border border-white/25 text-white flex items-center justify-center transition cursor-pointer shrink-0"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              <div className="flex-1 min-h-0 flex items-center justify-center p-3 sm:p-5 bg-black/50 overflow-hidden">
+                <img
+                  src={lightboxPhoto.url}
+                  alt={lightboxPhoto.caption || lightboxPhoto.title}
+                  className="max-w-full max-h-[76dvh] w-auto h-auto object-contain rounded-xl shadow-2xl"
+                />
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
     </motion.div>
   );
 };

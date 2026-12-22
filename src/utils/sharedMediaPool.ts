@@ -43,17 +43,17 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'charoyug-01',
     order: 0,
-    imageUrl: '/images/Charoyug_01.webp',
-    tags: ['darshan', 'wallpaper', 'teerth', 'charo-yug'],
+    imageUrl: '/assets/aistudio/Charoyug_05_13924185.jpg',
+    tags: ['darshan', 'wallpaper', 'teerth', 'charo-yug', 'sacred'],
     title: {
       hi: 'चारों युगों में सतगुरु कबीर साहेब दिव्य प्रकटन',
       pb: 'ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਿਵਯ ਪ੍ਰਗਟਨ',
       en: 'Divine Manifestation of Satguru Kabir Saheb Across Four Yugas',
     },
     subtitle: {
-      hi: 'सतयुग में सत्यसुकृत, त्रेता में मुनिन्द्र, द्वापर में करुणामय और कलियुग में सतगुरु कबीर साहेब — चारों युगों में सत्यनाम की अखंड अमर ज्योति।',
-      pb: 'ਸਤਯੁਗ ਵਿੱਚ ਸਤਯਸੁਕ੍ਰਿਤ, ਤ੍ਰੇਤਾ ਵਿੱਚ ਮੁਨਿੰਦਰ, ਦੁਆਪਰ ਵਿੱਚ ਕਰੁਣਾਮਯ ਤੇ ਕਲਯੁਗ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ — ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਯਨਾਮ ਦੀ ਅਖੰਡ ਅਮਰ ਜੋਤੀ।',
-      en: 'Satyasukrit in Satyuga, Munindra in Tretayuga, Karunamaya in Dwaparayuga, and Satguru Kabir Saheb in Kaliyuga — the eternal unbroken flame of Satyanaam across all four ages.',
+      hi: 'सतयुग में सतसुकृत साहेब, त्रेतायुग में मुनीन्द्र नाम साहेब, द्वापरयुग में करुणामय नाम साहेब और कलियुग में कबीर साहेब — चारों युगों में सत्यनाम की अखंड अमर ज्योति।',
+      pb: 'ਸਤਯੁਗ ਵਿੱਚ ਸਤਸੁਕ੍ਰਿਤ ਸਾਹੇਬ, ਤ੍ਰੇਤਾਯੁਗ ਵਿੱਚ ਮੁਨਿੰਦਰ ਨਾਮ ਸਾਹੇਬ, ਦੁਆਪਰਯੁਗ ਵਿੱਚ ਕਰੁਣਾਮਯ ਨਾਮ ਸਾਹੇਬ ਤੇ ਕਲਯੁਗ ਵਿੱਚ ਕਬੀਰ ਸਾਹੇਬ — ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਯਨਾਮ ਦੀ ਅਖੰਡ ਅਮਰ ਜੋਤੀ।',
+      en: 'Satsukrit Saheb in Satyuga, Munindra Naam Saheb in Tretayuga, Karunamaya Naam Saheb in Dwaparayuga, and Satguru Kabir Saheb in Kaliyuga — the eternal unbroken flame of Satyanaam across all four ages.',
     },
   },
   {
@@ -139,17 +139,145 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'sahebji-20',
     order: 6,
-    imageUrl: '/images/Sahebji_20.webp',
-    tags: ['darshan', 'wallpaper', 'teerth', 'acharya-parampara'],
+    imageUrl: '/assets/aistudio/Sahebji_21_5abd1af6.jpg',
+    tags: ['darshan', 'wallpaper', 'teerth', 'acharya-parampara', 'charo-yug', 'sacred'],
     title: {
-      hi: 'सतगुरु कबीर साहेब एवं पावन आचार्य परंपरा दर्शन',
-      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਤੇ ਪਾਵਨ ਆਚਾਰਯ ਪਰੰਪਰਾ ਦਰਸ਼ਨ',
-      en: 'Satguru Kabir Saheb & Sacred Acharya Parampara Darshan',
+      hi: 'चारों युग, सतगुरु कबीर साहेब, धनी धर्मदास साहेब एवं १६ वंशगुरु दर्शन',
+      pb: 'ਚਹੁੰ ਯੁਗ, ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ, ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਤੇ ੧੬ ਵੰਸ਼ਗੁਰੂ ਦਰਸ਼ਨ',
+      en: 'Four Yugas, Satguru Kabir Saheb, Dhani Dharamdas Saheb & 16 Vansh Gurus',
     },
     subtitle: {
-      hi: 'सतगुरु कबीर साहेब, धनी धर्मदास साहेब एवं पावन वंश बयालीस आचार्य परंपरा की दिव्य आध्यात्मिक झांकी जो सत्यनाम मार्ग का मार्गदर्शन करती है।',
-      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ, ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਅਤੇ ਪਾਵਨ ਵੰਸ਼ ਬਿਆਲੀਸ ਆਚਾਰਯ ਪਰੰਪਰਾ ਦੀ ਦਿਵਯ ਝਾਕੀ ਜੋ ਸਤਯਨਾਮ ਮਾਰਗ ਦਾ ਮਾਰਗਦਰਸ਼ਨ ਕਰਦੀ ਹੈ।',
-      en: 'A reverent spiritual portrayal honoring Satguru Kabir Saheb, Dhani Dharmadas Saheb, and the sacred Acharya lineage illuminating the path of Satyanaam.',
+      hi: 'शीर्ष पर चारों युगों के दिव्य स्वरूप, मध्य में सतगुरु कबीर साहेब एवं धनी धर्मदास साहेब तथा नीचे कबीर पंथ के १६ पावन वंशगुरुओं की अखंड परंपरा झांकी।',
+      pb: 'ਸਿਖਰ ਉੱਤੇ ਚਹੁੰ ਯੁਗਾਂ ਦੇ ਦਿਵਯ ਸਰੂਪ, ਵਿਚਕਾਰ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਤੇ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਅਤੇ ਹੇਠਾਂ ਕਬੀਰ ਪੰਥ ਦੇ ੧੬ ਪਾਵਨ ਵੰਸ਼ਗੁਰੂਆਂ ਦੀ ਅਖੰਡ ਪਰੰਪਰਾ ਝਾਕੀ।',
+      en: 'A sacred lineage chart depicting the Four Yugas above, Satguru Kabir Saheb blessing Dhani Dharamdas Saheb at the center, and the 16 Vansh Gurus of Kabir Panth below.',
+    },
+  },
+  {
+    id: 'sahebji-22-vansh-gurus',
+    order: 6.2,
+    imageUrl: '/assets/aistudio/Sahebji_22_a4cbc2c0.jpg',
+    tags: ['darshan', 'wallpaper', 'teerth', 'acharya-parampara', 'sacred'],
+    title: {
+      hi: 'कबीर पंथ — १६ वंशगुरु पावन दर्शन',
+      pb: 'ਕਬੀਰ ਪੰਥ — ੧੬ ਵੰਸ਼ਗੁਰੂ ਪਾਵਨ ਦਰਸ਼ਨ',
+      en: 'Kabir Panth — 16 Vansh Gurus Sacred Darshan',
+    },
+    subtitle: {
+      hi: 'चूरामणि नाम साहेब जी से लेकर उदितमुनि नाम साहेब जी तक कबीर पंथ के समस्त १६ पावन वंशगुरुओं का सुसज्जित चित्र संग्रह।',
+      pb: 'ਚੂੜਾਮਣੀ ਨਾਮ ਸਾਹੇਬ ਜੀ ਤੋਂ ਲੈ ਕੇ ਉਦਿਤਮੁਨੀ ਨਾਮ ਸਾਹੇਬ ਜੀ ਤੱਕ ਕਬੀਰ ਪੰਥ ਦੇ ਸਮੁੱਚੇ ੧੬ ਪਾਵਨ ਵੰਸ਼ਗੁਰੂਆਂ ਦਾ ਸਜਾਵਟੀ ਚਿੱਤਰ ਸੰਗ੍ਰਹਿ।',
+      en: 'A complete ornate 16-portrait gallery honoring the sacred Vansh Gurus of Kabir Panth, from Chudamani Naam Saheb Ji through Uditmuni Naam Saheb Ji.',
+    },
+  },
+  {
+    id: 'sahebji-33-kamal-hans',
+    order: 6.4,
+    imageUrl: '/assets/aistudio/Sahebji_33_74c519ea.jpg',
+    tags: ['darshan', 'wallpaper', 'teerth', 'sacred'],
+    title: {
+      hi: 'सतगुरु कबीर साहेब — श्वेत कमल एवं हंस सरोवर पावन स्वरूप',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ — ਸ਼ਵੇਤ ਕਮਲ ਅਤੇ ਹੰਸ ਸਰੋਵਰ ਪਾਵਨ ਸਰੂਪ',
+      en: 'Satguru Kabir Saheb — White Lotus & Swans Sacred Swaroop',
+    },
+    subtitle: {
+      hi: 'प्रभात सूर्योदय, शांत सरोवर, श्वेत हंसों और खिले हुए श्वेत कमल पर विराजमान सतगुरु कबीर साहेब जी का दिव्य आशीर्वाद स्वरूप।',
+      pb: 'ਪ੍ਰਭਾਤ ਸੂਰਜ ਚੜ੍ਹਨ, ਸ਼ਾਂਤ ਸਰੋਵਰ, ਚਿੱਟੇ ਹੰਸਾਂ ਅਤੇ ਖਿੜੇ ਹੋਏ ਸ਼ਵੇਤ ਕਮਲ ਉੱਤੇ ਬਿਰਾਜਮਾਨ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦਾ ਦਿਵਯ ਆਸ਼ੀਰਵਾਦ ਸਰੂਪ।',
+      en: 'A serene dawn darshan of Satguru Kabir Saheb seated in blessing upon a blooming white lotus amidst tranquil waters and white swans.',
+    },
+  },
+  {
+    id: 'sahebji-vat-vriksh',
+    order: 6.6,
+    imageUrl: '/assets/aistudio/Sahebji_abed2609.jpg',
+    tags: ['darshan', 'wallpaper', 'teerth', 'sacred'],
+    title: {
+      hi: 'सतगुरु कबीर साहेब — पावन वटवृक्ष एवं प्रभात सरिता ध्यान स्वरूप',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ — ਪਾਵਨ ਵਟਵ੍ਰਿਕਸ਼ ਅਤੇ ਪ੍ਰਭਾਤ ਨਦੀ ਧਿਆਨ ਸਰੂਪ',
+      en: 'Satguru Kabir Saheb — Sacred Banyan Tree & Dawn River Darshan',
+    },
+    subtitle: {
+      hi: 'पावन वटवृक्ष की छाया, प्रभात सरिता, प्रज्वलित दीपक और करघों के शांत वातावरण में सत्यनाम ध्यान एवं उपदेश देते सतगुरु कबीर साहेब जी का दिव्य स्वरूप।',
+      pb: 'ਪਾਵਨ ਵਟਵ੍ਰਿਕਸ਼ ਦੀ ਛਾਂ, ਪ੍ਰਭਾਤ ਨਦੀ, ਜਗਦੇ ਦੀਵੇ ਅਤੇ ਖੱਡੀਆਂ ਦੇ ਸ਼ਾਂਤ ਵਾਤਾਵਰਣ ਵਿੱਚ ਸਤਯਨਾਮ ਧਿਆਨ ਤੇ ਉਪਦੇਸ਼ ਦਿੰਦੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦਾ ਦਿਵਯ ਸਰੂਪ।',
+      en: 'A radiant sunrise darshan of Satguru Kabir Saheb seated in quiet grace beneath a sacred banyan tree beside weaving looms, lotus river, and a glowing diya.',
+    },
+  },
+  {
+    id: 'dharamdas-aaminmata-samadhi',
+    order: 6.7,
+    imageUrl: '/assets/aistudio/Dharamdas_aaminmata_smadhi_2d1b68f2.jpg',
+    tags: ['teerth', 'wallpaper', 'samadhi', 'bandhavgarh', 'sacred'],
+    title: {
+      hi: 'धनी धर्मदास साहेब एवं माता आमिनी देवी पावन समाधि स्थल',
+      pb: 'ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਅਤੇ ਮਾਤਾ ਆਮਿਨੀ ਦੇਵੀ ਪਾਵਨ ਸਮਾਧੀ ਸਥਲ',
+      en: 'Dhani Dharamdas Saheb & Mata Amini Devi Sacred Samadhi Shrine',
+    },
+    subtitle: {
+      hi: 'सतगुरु कबीर साहेब के परम शिष्य धनी धर्मदास साहेब एवं माता आमिनी देवी जी के पावन युगल समाधि मंदिर का शांत प्रभात दर्शन।',
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਪਰਮ ਸ਼ਿਸ਼ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਅਤੇ ਮਾਤਾ ਆਮਿਨੀ ਦੇਵੀ ਜੀ ਦੇ ਪਾਵਨ ਜੋੜੇ ਸਮਾਧੀ ਮੰਦਰ ਦਾ ਸ਼ਾਂਤ ਪ੍ਰਭਾਤ ਦਰਸ਼ਨ।',
+      en: 'A peaceful morning view of the twin white-domed Samadhi shrines dedicated to Dhani Dharamdas Saheb and Mata Amini Devi.',
+    },
+  },
+  {
+    id: 'maghar-samadhi-aerial',
+    order: 6.75,
+    imageUrl: '/assets/aistudio/Maghar_smadhi_sthal_03_8cdf008f.jpg',
+    tags: ['teerth', 'wallpaper', 'maghar', 'samadhi', 'sacred'],
+    title: {
+      hi: 'मगहर पावन समाधि स्थल — प्रभात विहंगम दर्शन',
+      pb: 'ਮਗਹਰ ਪਾਵਨ ਸਮਾਧੀ ਸਥਲ — ਪ੍ਰਭਾਤ ਵਿਹੰਗਮ ਦਰਸ਼ਨ',
+      en: 'Maghar Sacred Samadhi Sthal — Morning Aerial Darshan',
+    },
+    subtitle: {
+      hi: 'संत कबीर नगर (मगहर) स्थित सतगुरु कबीर साहेब जी की पावन निर्वाण स्थली और सद्भाव के प्रतीक दोनों श्वेत गुंबद स्मारकों का स्वच्छ प्रभात विहंगम दर्शन।',
+      pb: 'ਸੰਤ ਕਬੀਰ ਨਗਰ (ਮਗਹਰ) ਸਥਿਤ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦੀ ਪਾਵਨ ਨਿਰਵਾਣ ਸਥਲੀ ਅਤੇ ਸਾਂਝੀਵਾਲਤਾ ਦੇ ਪ੍ਰਤੀਕ ਦੋਵਾਂ ਸ਼ਵੇਤ ਗੁੰਬਦ ਸਮਾਰਕਾਂ ਦਾ ਸਾਫ਼ ਪ੍ਰਭਾਤ ਦਰਸ਼ਨ।',
+      en: 'A clear misty morning aerial view of both white-domed shrines at Maghar Samadhi Sthal (Sant Kabir Nirvana Sthali), standing side by side as timeless symbols of unity.',
+    },
+  },
+  {
+    id: 'maghar-samadhi-gold-arch',
+    order: 6.8,
+    imageUrl: '/assets/aistudio/Magarh_samadhi_sthal_01_9844512f.jpg',
+    tags: ['teerth', 'wallpaper', 'maghar', 'samadhi', 'sacred'],
+    title: {
+      hi: 'मगहर पावन समाधि स्थल — स्वर्णिम मेहराब दर्शन',
+      pb: 'ਮਗਹਰ ਪਾਵਨ ਸਮਾਧੀ ਸਥਲ — ਸੁਨਹਿਰੀ ਮੇਹਰਾਬ ਦਰਸ਼ਨ',
+      en: 'Maghar Sacred Samadhi Sthal — Golden Arch Framed Darshan',
+    },
+    subtitle: {
+      hi: 'सुसज्जित स्वर्णिम जालीदार मेहराब में सजे मगहर पावन समाधि स्थल (निर्वाण स्थली) के दिव्य प्रभात स्मारक दर्शन।',
+      pb: 'ਸਜਾਵਟੀ ਸੁਨਹਿਰੀ ਜਾਲੀਦਾਰ ਮੇਹਰਾਬ ਵਿੱਚ ਸਜੇ ਮਗਹਰ ਪਾਵਨ ਸਮਾਧੀ ਸਥਲ (ਨਿਰਵਾਣ ਸਥਲੀ) ਦੇ ਦਿਵਯ ਪ੍ਰਭਾਤ ਸਮਾਰਕ ਦਰਸ਼ਨ।',
+      en: 'An ornate golden-arch framed morning view of the historic twin white-domed shrines at Maghar Samadhi Sthal.',
+    },
+  },
+  {
+    id: 'jagannath-puri-math-exterior',
+    order: 6.85,
+    imageUrl: '/assets/aistudio/Jagannath_puri_math_04_2065dee0.jpg',
+    tags: ['teerth', 'wallpaper', 'jagannath-puri', 'mandir', 'sacred'],
+    title: {
+      hi: 'कबीर चौरा मठ, जगन्नाथ पुरी — पावन बाह्य दर्शन',
+      pb: 'ਕਬੀਰ ਚੌਰਾ ਮੱਠ, ਜਗਨਨਾਥ ਪੁਰੀ — ਪਾਵਨ ਬਾਹਰੀ ਦਰਸ਼ਨ',
+      en: 'Kabir Chaura Math, Jagannath Puri — Sacred Exterior Darshan',
+    },
+    subtitle: {
+      hi: 'ओडिशा स्थित ऐतिहासिक कबीर चौरा मठ, जगन्नाथ पुरी का स्वर्ण कलश युक्त पावन श्वेत मंदिर एवं बाहर विराजमान सतगुरु कबीर साहेब जी के चित्र दर्शन।',
+      pb: 'ਉੜੀਸਾ ਸਥਿਤ ਇਤਿਹਾਸਕ ਕਬੀਰ ਚੌਰਾ ਮੱਠ, ਜਗਨਨਾਥ ਪੁਰੀ ਦਾ ਸੁਨਹਿਰੀ ਕਲਸ਼ ਵਾਲਾ ਪਾਵਨ ਸ਼ਵੇਤ ਮੰਦਰ ਅਤੇ ਬਾਹਰ ਸਜੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦੇ ਚਿੱਤਰ ਦਰਸ਼ਨ।',
+      en: 'Exterior view of the historic white-domed Kabir Chaura Math in Jagannath Puri, Odisha, crowned with a golden kalash and inscribed plaque.',
+    },
+  },
+  {
+    id: 'jagannath-puri-math-sanctum',
+    order: 6.9,
+    imageUrl: '/assets/aistudio/Jagannath_puri_math_02_314a7044.jpg',
+    tags: ['teerth', 'wallpaper', 'jagannath-puri', 'mandir', 'sacred'],
+    title: {
+      hi: 'कबीर चौरा मठ, जगन्नाथ पुरी — पावन गर्भगृह एवं गद्दी दर्शन',
+      pb: 'ਕਬੀਰ ਚੌਰਾ ਮੱਠ, ਜਗਨਨਾਥ ਪੁਰੀ — ਪਾਵਨ ਗਰਭਗ੍ਰਹਿ ਤੇ ਗੱਦੀ ਦਰਸ਼ਨ',
+      en: 'Kabir Chaura Math, Jagannath Puri — Inner Sanctum & Gaddi Darshan',
+    },
+    subtitle: {
+      hi: 'श्वेत वस्त्र, गेंदा पुष्प माला, प्रज्वलित दीपक, कलश एवं सतगुरु कबीर साहेब जी के पावन स्वरूपों से सुसज्जित जगन्नाथ पुरी मठ की पवित्र गद्दी के आंतरिक दर्शन।',
+      pb: 'ਚਿੱਟੇ ਵਸਤਰ, ਗੇਂਦੇ ਦੇ ਫੁੱਲਾਂ ਦੀਆਂ ਮਾਲਾਵਾਂ, ਜਗਦੇ ਦੀਵੇ, ਕਲਸ਼ ਅਤੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦੇ ਪਾਵਨ ਸਰੂਪਾਂ ਨਾਲ ਸਜੀ ਜਗਨਨਾਥ ਪੁਰੀ ਮੱਠ ਦੀ ਪਵਿੱਤਰ ਗੱਦੀ ਦੇ ਅੰਦਰੂਨੀ ਦਰਸ਼ਨ।',
+      en: 'Inner sanctum darshan of the sacred Gaddi at Kabir Chaura Math, Jagannath Puri, adorned with white satin, marigold garlands, brass lota, glowing diya, and portraits of Satguru Kabir Saheb.',
     },
   },
   {
@@ -555,7 +683,7 @@ export function getSharedImagePool(options: {
     const isLegacySatguru1 =
       it.id === 'satguru-ji-01' ||
       /Satguru(?:_ji)?[_\s-]*0?1(?=[._/?#-]|$)|Satguru%20_?0?1/i.test(rawCandidateFromItem);
-    const rawUrlCandidate = isLegacySatguru1 ? '/images/Charoyug_01.webp' : rawCandidateFromItem;
+    const rawUrlCandidate = isLegacySatguru1 ? '/assets/aistudio/Charoyug_05_13924185.jpg' : rawCandidateFromItem;
     const optimizedUrl = rawUrlCandidate ? mapCloudinaryToLocalAsset(rawUrlCandidate) : undefined;
     const svgType = (it.raw?.sacredSvgType as SharedPoolImageItem['sacredSvgType']) || undefined;
     if (!optimizedUrl && !svgType) return;
@@ -689,14 +817,14 @@ export function getSharedImagePool(options: {
       (typeof it.imageUrl === 'string' && it.imageUrl.trim()) ||
       (typeof it.raw?.imageUrl === 'string' && it.raw.imageUrl.trim()) ||
       '';
-    if (!rawFromItem || /^data:/i.test(rawFromItem) || rawFromItem.startsWith('/assets/')) return;
+    if (!rawFromItem || /^data:/i.test(rawFromItem) || (rawFromItem.startsWith('/assets/') && !rawFromItem.startsWith('/assets/aistudio/'))) return;
     const isLegacySatguru1 =
       it.id === 'satguru-ji-01' ||
       /Satguru(?:_ji)?[_\s-]*0?1(?=[._/?#-]|$)|Satguru%20_?0?1/i.test(rawFromItem);
     const charoyugSeed = SACRED_WALLPAPER_POOL_SEED[0];
     const effectiveId = isLegacySatguru1 ? charoyugSeed.id : it.id;
     const rawUrlCandidate = isLegacySatguru1
-      ? '/images/Charoyug_01.webp'
+      ? '/assets/aistudio/Charoyug_05_13924185.jpg'
       : rawFromItem;
     const optimizedUrl = mapCloudinaryToLocalAsset(rawUrlCandidate);
     seenSlot60Ids.add(it.id);

@@ -32,8 +32,9 @@ import {
   purifyCommentaryText,
   strictNumericalCompare,
 } from '../utils/sahebDataStore';
-const FOUR_YUGA_BANNER_URL = '/images/Sahebji_20.webp';
-const FOUR_YUGA_BANNER_FALLBACK_URL = '/images/Charoyug_01.webp';
+const FOUR_YUGA_BANNER_URL = '/assets/aistudio/Sahebji_21_5abd1af6.jpg';
+const FOUR_YUGA_BANNER_FALLBACK_URL = '/assets/aistudio/Charoyug_05_13924185.jpg';
+const VANSH_GURUS_CHART_URL = '/assets/aistudio/Sahebji_22_a4cbc2c0.jpg';
 
 interface AcharyaParamparaProps {
   language: Language;
@@ -263,10 +264,10 @@ export const AcharyaParampara: React.FC<AcharyaParamparaProps> = ({
           />
           <p className="mt-2 text-center text-[11px] sm:text-xs font-serif font-bold text-amber-900 dark:text-amber-200 leading-relaxed px-1">
             {langKey === 'pb'
-              ? 'ਸਤਯੁਗ (ਸਤਯਸੁਕ੍ਰਿਤ ਸਾਹੇਬ), ਤ੍ਰੇਤਾ ਯੁਗ (ਮੁਨਿੰਦਰ ਨਾਮ ਸਾਹੇਬ), ਦ੍ਵਾਪਰ ਯੁਗ (ਕਰੁਣਾਮਯ ਨਾਮ ਸਾਹੇਬ) ਅਤੇ ਕਲਯੁਗ (ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ) ਦੇ ਪਾਵਨ ਸਰੂਪ।'
+              ? 'ਚਹੁੰ ਯੁਗਾਂ ਦੇ ਦਿਵ੍ਯ ਸਰੂਪ, ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਤੇ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਅਤੇ ੧੬ ਪਾਵਨ ਵੰਸ਼ਗੁਰੂਆਂ ਦੀ ਅਖੰਡ ਪਰੰਪਰਾ।'
               : langKey === 'en'
-              ? 'Sacred manifestations across Satyuga (Satyasukrit Saheb), Tretayuga (Munindra Naam Saheb), Dwaparayuga (Karunamay Naam Saheb), and Kaliyuga (Satguru Kabeer Saheb).'
-              : 'सतयुग (सत्यसुकृत साहेब), त्रेता युग (मुनिन्द्र नाम साहेब), द्वापर युग (करुणामय नाम साहेब) एवं कलियुग (सतगुरु कबीर साहेब) के पावन स्वरूप।'}
+              ? 'Sacred depiction of the Four Yugas, Satguru Kabir Saheb blessing Dhani Dharamdas Saheb, and the unbroken 16 Vansh Guru lineage.'
+              : 'चारों युगों के दिव्य स्वरूप, सतगुरु कबीर साहेब एवं धनी धर्मदास साहेब तथा १६ पावन वंशगुरुओं की अखंड परंपरा।'}
           </p>
         </div>
 
@@ -461,6 +462,31 @@ export const AcharyaParampara: React.FC<AcharyaParamparaProps> = ({
           <Crown className="w-5 h-5 text-amber-600 shrink-0" />
           <span className="line-clamp-2">{ui.vanshListHeading}</span>
         </h2>
+
+        {/* Dedicated 16 Vansh Gurus Sacred Portrait Chart */}
+        <div className="w-full rounded-2xl border-2 border-amber-500/35 overflow-hidden bg-gradient-to-b from-amber-50/60 to-amber-100/40 dark:from-stone-900/80 dark:to-stone-950 p-2 sm:p-3 shadow-xs flex flex-col items-center">
+          <img
+            src={VANSH_GURUS_CHART_URL}
+            alt={
+              langKey === 'pb'
+                ? 'ਕਬੀਰ ਪੰਥ — ੧੬ ਵੰਸ਼ਗੁਰੂ ਪਾਵਨ ਦਰਸ਼ਨ'
+                : langKey === 'en'
+                ? 'Kabir Panth — 16 Vansh Gurus Sacred Darshan'
+                : 'कबीर पंथ — १६ वंशगुरु पावन दर्शन'
+            }
+            loading="lazy"
+            decoding="async"
+            className="w-full h-auto max-h-[540px] object-contain rounded-xl shadow-xs"
+          />
+          <p className="mt-2 text-center text-[11px] sm:text-xs font-serif font-bold text-amber-900 dark:text-amber-200 leading-relaxed px-1">
+            {langKey === 'pb'
+              ? 'ਚੂੜਾਮਣੀ ਨਾਮ ਸਾਹੇਬ ਜੀ ਤੋਂ ਲੈ ਕੇ ਉਦਿਤਮੁਨੀ ਨਾਮ ਸਾਹੇਬ ਜੀ ਤੱਕ ਕਬੀਰ ਪੰਥ ਦੇ ੧੬ ਪਾਵਨ ਵੰਸ਼ਗੁਰੂ।'
+              : langKey === 'en'
+              ? 'The 16 sacred Vansh Gurus of Kabir Panth, from Chudamani Naam Saheb Ji through Uditmuni Naam Saheb Ji.'
+              : 'चूरामणि नाम साहेब जी से लेकर उदितमुनि नाम साहेब जी तक कबीर पंथ के १६ पावन वंशगुरु।'}
+          </p>
+        </div>
+
         <div className="space-y-4">
           {lineageEntries.map((acharya) => (
             <motion.div

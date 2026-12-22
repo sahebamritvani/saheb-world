@@ -49,13 +49,16 @@ if (typeof window !== 'undefined') {
   });
 }
 
-const isAiStudioDevPreview =
+const isAiStudioPreview =
   typeof window !== 'undefined' &&
-  (window.location.hostname.startsWith('ais-dev-') || !import.meta.env.PROD);
+  (window.location.hostname.startsWith('ais-dev-') ||
+    window.location.hostname.startsWith('ais-pre-') ||
+    !import.meta.env.PROD);
 
-// In dev preview (or ais-dev-* proxy host), never register /sw.js (avoids parallel precache bursts triggering "Rate exceeded").
+// In dev/shared AI Studio preview proxy hosts (ais-dev-*, ais-pre-*), never register /sw.js
+// (avoids 289-entry parallel Workbox precache bursts triggering "Rate exceeded").
 // Also unregister any stale previously-installed Service Workers and clear shell caches so preview stays fast and clean.
-if (typeof window !== 'undefined' && isAiStudioDevPreview) {
+if (typeof window !== 'undefined' && isAiStudioPreview) {
   try {
     clearStaleStaticCaches({ includeScriptureCache: false }).catch(() => {});
     if ('serviceWorker' in navigator) {
@@ -84,7 +87,7 @@ if (typeof window !== 'undefined' && isAiStudioDevPreview) {
 }
 
 // Initialize persistent PWA Service Worker cleanly in production/shared hosts with automatic silent update reload
-if (typeof window !== 'undefined' && !isAiStudioDevPreview && import.meta.env.PROD && 'serviceWorker' in navigator) {
+if (typeof window !== 'undefined' && !isAiStudioPreview && import.meta.env.PROD && 'serviceWorker' in navigator) {
   try {
     let hadController = Boolean(navigator.serviceWorker.controller);
 
