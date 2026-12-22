@@ -96,7 +96,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
               className="absolute z-10 w-[190px] h-[190px] sm:w-[220px] sm:h-[220px] rounded-full border-[4px] shadow-2xl flex items-center justify-center overflow-hidden"
             >
               <img 
-                src="/images/images/saheb_world_logo_main.webp" 
+                src="/images/saheb_world_logo_main.webp" 
                 onError={(e) => {
                   const imgEl = e.currentTarget;
                   if (!imgEl.dataset.localFallback) {

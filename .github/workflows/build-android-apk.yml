@@ -67,12 +67,15 @@ jobs:
           echo "APK_VERSION_CODE=${VERSION_CODE}" >> "$GITHUB_ENV"
           echo "APK_VERSION_NAME=${VERSION_NAME}" >> "$GITHUB_ENV"
 
-      - name: Build Offline Web Bundle
+      - name: TypeScript Verification & Offline Web Bundle Build
         env:
           VITE_APP_VERSION: ${{ steps.meta.outputs.version_name }}
           VITE_APP_VERSION_CODE: ${{ steps.meta.outputs.version_code }}
           VITE_GITHUB_REPOSITORY: ${{ github.repository }}
-        run: npm run build
+        run: |
+          npx tsc --noEmit
+          npm run build
+          test -f dist/index.html || (echo "Error: dist/index.html missing after vite build" && exit 1)
 
       - name: Initialize & Sync Capacitor Android Project
         run: |
@@ -119,9 +122,11 @@ jobs:
 
       - name: Build Signed Release APK
         working-directory: android
+        env:
+          GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx2g -XX:+UseG1GC
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease
+          ./gradlew assembleRelease --no-daemon --stacktrace
 
       - name: Collect Release APK Files
         id: collect

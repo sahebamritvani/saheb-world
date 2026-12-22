@@ -1025,7 +1025,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
                   >
                     <OfflineMediaImage
                       src={item.imageUrl}
-                      fallbackSrc="/images/images/saheb_world_logo_main.webp"
+                      fallbackSrc="/images/saheb_world_logo_main.webp"
                       alt={item.title[language] || item.title.hi}
                       loading="lazy"
                       className={
@@ -1211,7 +1211,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
                   {lightboxItem.imageUrl ? (
                     <OfflineMediaImage
                       src={lightboxItem.imageUrl}
-                      fallbackSrc="/images/images/saheb_world_logo_main.webp"
+                      fallbackSrc="/images/saheb_world_logo_main.webp"
                       alt={lightboxItem.title[language] || lightboxItem.title.hi}
                       className={
                         imageFitMode === 'cover'

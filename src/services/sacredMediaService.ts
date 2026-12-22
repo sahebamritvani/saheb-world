@@ -239,7 +239,7 @@ export const CANONICAL_CLOUD_IMAGES: SacredMediaItem[] = [
     tags: ['darshan', 'emblem'],
     speakerOrArtist: 'साहेब वर्ल्ड',
     duration: '',
-    mediaUrl: '/images/images/saheb_world_logo_main.webp',
+    mediaUrl: '/images/saheb_world_logo_main.webp',
     createdAt: new Date('2026-12-15T06:30:00Z').toISOString(),
     updatedAt: new Date('2026-12-15T06:30:00Z').toISOString(),
     updatedBy: 'smongia76@gmail.com',

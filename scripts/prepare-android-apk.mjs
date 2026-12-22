@@ -6,8 +6,24 @@ const ROOT = process.cwd();
 const ANDROID_DIR = path.join(ROOT, 'android');
 const APP_DIR = path.join(ANDROID_DIR, 'app');
 const RES_DIR = path.join(APP_DIR, 'src', 'main', 'res');
-const MASTER_JPG = path.join(ROOT, 'public', 'Saheb_World_icon.jpg');
-const MASKABLE_PNG = path.join(ROOT, 'public', 'pwa-maskable-512x512.png');
+const ICON_CANDIDATES = [
+  path.join(ROOT, 'public', 'pwa-maskable-512x512.png'),
+  path.join(ROOT, 'public', 'icon-512.png'),
+  path.join(ROOT, 'public', '512x512.png'),
+  path.join(ROOT, 'public', 'images', 'saheb_world_logo_main.webp'),
+  path.join(ROOT, 'public', 'Saheb_World_icon.jpg'),
+];
+
+function resolveMasterIcon() {
+  for (const candidate of ICON_CANDIDATES) {
+    if (fs.existsSync(candidate)) {
+      return candidate;
+    }
+  }
+  throw new Error(
+    `Master app icon not found. Checked:\n${ICON_CANDIDATES.map((c) => `  - ${c}`).join('\n')}`
+  );
+}
 
 const VERSION_CODE = Math.max(1, Number.parseInt(process.env.APK_VERSION_CODE || '1', 10) || 1);
 const VERSION_NAME = (process.env.APK_VERSION_NAME || `1.0.${VERSION_CODE}`).trim();
@@ -41,12 +57,7 @@ function ensureDir(dirPath) {
   fs.mkdirSync(dirPath, { recursive: true });
 }
 
-async function generateAndroidIcons() {
-  const sourceIcon = fs.existsSync(MASKABLE_PNG) ? MASKABLE_PNG : MASTER_JPG;
-  if (!fs.existsSync(sourceIcon)) {
-    throw new Error(`Master icon not found at ${sourceIcon}`);
-  }
-
+async function generateAndroidIcons(sourceIcon) {
   for (const { folder, launcher, foreground } of ICON_DENSITIES) {
     const outDir = path.join(RES_DIR, folder);
     ensureDir(outDir);
@@ -93,7 +104,7 @@ async function generateAndroidIcons() {
         `</svg>`
     );
 
-    const trimmedArt = await sharp(MASTER_JPG)
+    const trimmedArt = await sharp(sourceIcon)
       .resize(artSize, artSize, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 1 } })
       .ensureAlpha()
       .composite([{ input: fgCircleMask, blend: 'dest-in' }])
@@ -146,7 +157,7 @@ async function generateAndroidIcons() {
     .toFile(path.join(rootResDrawable, 'app_icon.png'));
 }
 
-async function generateSplashScreens() {
+async function generateSplashScreens(sourceIcon) {
   for (const { folder, width, height } of SPLASH_CONFIGS) {
     const outDir = path.join(RES_DIR, folder);
     ensureDir(outDir);
@@ -162,7 +173,7 @@ async function generateSplashScreens() {
         `</svg>`
     );
 
-    const emblemBuf = await sharp(MASTER_JPG)
+    const emblemBuf = await sharp(sourceIcon)
       .resize(emblemSize, emblemSize, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 1 } })
       .ensureAlpha()
       .composite([{ input: circleMask, blend: 'dest-in' }])
@@ -199,7 +210,7 @@ function patchGradleAndManifest() {
     gradle = gradle.replace(/versionCode\s+\d+/g, `versionCode ${VERSION_CODE}`);
     gradle = gradle.replace(/versionName\s+["'][^"']+["']/g, `versionName "${VERSION_NAME}"`);
 
-    // Configure release keystore signing cleanly if provided
+    // Configure release keystore signing cleanly if provided (idempotent)
     if (HAS_KEYSTORE && !gradle.includes('signingConfigs {')) {
       const signingBlock = `    signingConfigs {
         release {
@@ -210,7 +221,9 @@ function patchGradleAndManifest() {
         }
     }
     buildTypes {`;
-      gradle = gradle.replace(/\s*buildTypes\s*\{/, `\n${signingBlock}`);
+      gradle = gradle.replace(/\n[ \t]*buildTypes\s*\{/, `\n${signingBlock}`);
+    }
+    if (HAS_KEYSTORE && !gradle.includes('signingConfig signingConfigs.release')) {
       gradle = gradle.replace(
         /(buildTypes\s*\{[\s\S]*?release\s*\{)/,
         `$1\n            signingConfig signingConfigs.release`
@@ -257,8 +270,10 @@ async function main() {
   if (!fs.existsSync(APP_DIR)) {
     throw new Error('Android project directory missing. Run "npx cap add android" first.');
   }
-  await generateAndroidIcons();
-  await generateSplashScreens();
+  const sourceIcon = resolveMasterIcon();
+  console.log(`Using master icon: ${path.relative(ROOT, sourceIcon)}`);
+  await generateAndroidIcons(sourceIcon);
+  await generateSplashScreens(sourceIcon);
   patchGradleAndManifest();
   console.log(
     `✓ Android Capacitor APK assets & manifest prepared (v${VERSION_NAME}, code ${VERSION_CODE}, signedRelease=${HAS_KEYSTORE})`

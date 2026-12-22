@@ -303,94 +303,79 @@ export function drawContextualSceneOnCanvas(
       ctx.fill();
     }
   } else if (sceneId === 'spiritual-flame') {
+    // Rich dark velvet canvas behind all text — zero rays or flame behind middle text zone
     const bg = ctx.createLinearGradient(0, 0, 0, size);
     bg.addColorStop(0, '#1B0B1E');
-    bg.addColorStop(0.45, '#3E1424');
-    bg.addColorStop(0.8, '#6B1D1D');
-    bg.addColorStop(1, '#26080A');
+    bg.addColorStop(0.45, '#2E0E1C');
+    bg.addColorStop(0.82, '#3D1014');
+    bg.addColorStop(1, '#1A0507');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, size, size);
 
-    // Radiant golden aura & rays from center
+    // Subtle soft radiant aura strictly at the bottom medallion zone (below text)
     const cx = size * 0.5;
-    const cy = size * 0.46;
-    const rays = 24;
-    ctx.save();
-    ctx.translate(cx, cy);
-    for (let i = 0; i < rays; i++) {
-      ctx.rotate((Math.PI * 2) / rays);
-      const rayGrad = ctx.createLinearGradient(0, 0, size * 0.55, 0);
-      rayGrad.addColorStop(0, 'rgba(253, 224, 71, 0.16)');
-      rayGrad.addColorStop(1, 'rgba(253, 224, 71, 0)');
-      ctx.fillStyle = rayGrad;
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(size * 0.56, -size * 0.032);
-      ctx.lineTo(size * 0.56, size * 0.032);
-      ctx.closePath();
-      ctx.fill();
-    }
-    ctx.restore();
-
-    const aura = ctx.createRadialGradient(cx, cy, size * 0.01, cx, cy, size * 0.48);
-    aura.addColorStop(0, 'rgba(254, 240, 138, 0.42)');
-    aura.addColorStop(0.35, 'rgba(245, 158, 11, 0.18)');
+    const fy = size * 0.895;
+    const aura = ctx.createRadialGradient(cx, fy - size * 0.02, size * 0.008, cx, fy, size * 0.16);
+    aura.addColorStop(0, 'rgba(254, 240, 138, 0.34)');
+    aura.addColorStop(0.45, 'rgba(245, 158, 11, 0.14)');
     aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
     ctx.fillStyle = aura;
-    ctx.fillRect(0, 0, size, size);
-
-    // Stylized subtle spiritual flame motif near lower-middle background
-    const fy = size * 0.78;
-    ctx.save();
-    ctx.fillStyle = 'rgba(253, 224, 71, 0.28)';
     ctx.beginPath();
-    ctx.moveTo(cx, fy - size * 0.14);
-    ctx.bezierCurveTo(cx + size * 0.075, fy - size * 0.05, cx + size * 0.055, fy + size * 0.02, cx, fy + size * 0.02);
-    ctx.bezierCurveTo(cx - size * 0.055, fy + size * 0.02, cx - size * 0.075, fy - size * 0.05, cx, fy - size * 0.14);
+    ctx.arc(cx, fy, size * 0.16, 0, Math.PI * 2);
     ctx.fill();
-    // Subtle diya bowl
-    ctx.fillStyle = 'rgba(217, 119, 6, 0.38)';
+
+    // Small sacred Diya & Flame emblem nested cleanly in lower medallion zone
+    ctx.save();
+    ctx.fillStyle = 'rgba(253, 224, 71, 0.55)';
     ctx.beginPath();
-    ctx.ellipse(cx, fy + size * 0.03, size * 0.085, size * 0.024, 0, 0, Math.PI);
+    ctx.moveTo(cx, fy - size * 0.068);
+    ctx.bezierCurveTo(cx + size * 0.028, fy - size * 0.025, cx + size * 0.02, fy + size * 0.006, cx, fy + size * 0.006);
+    ctx.bezierCurveTo(cx - size * 0.02, fy + size * 0.006, cx - size * 0.028, fy - size * 0.025, cx, fy - size * 0.068);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255, 251, 235, 0.72)';
+    ctx.beginPath();
+    ctx.ellipse(cx, fy - size * 0.024, size * 0.008, size * 0.018, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(217, 119, 6, 0.65)';
+    ctx.beginPath();
+    ctx.ellipse(cx, fy + size * 0.012, size * 0.042, size * 0.012, 0, 0, Math.PI);
     ctx.fill();
     ctx.restore();
   } else if (sceneId === 'blooming-lotus') {
     const bg = ctx.createLinearGradient(0, 0, size, size);
-    bg.addColorStop(0, '#3B0726');
-    bg.addColorStop(0.5, '#6B123C');
-    bg.addColorStop(1, '#2B091D');
+    bg.addColorStop(0, '#2B061D');
+    bg.addColorStop(0.5, '#4A0D2B');
+    bg.addColorStop(1, '#1F0515');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, size, size);
 
-    const glow = ctx.createRadialGradient(size * 0.5, size * 0.5, size * 0.04, size * 0.5, size * 0.5, size * 0.52);
-    glow.addColorStop(0, 'rgba(253, 230, 138, 0.22)');
-    glow.addColorStop(0.5, 'rgba(244, 114, 182, 0.14)');
-    glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, size, size);
+    // Gentle pure ambient glow near top-edge & bottom-edge only (pure dark velvet center)
+    const lowerGlow = ctx.createRadialGradient(size * 0.5, size * 0.90, size * 0.01, size * 0.5, size * 0.90, size * 0.24);
+    lowerGlow.addColorStop(0, 'rgba(253, 230, 138, 0.20)');
+    lowerGlow.addColorStop(0.55, 'rgba(244, 114, 182, 0.10)');
+    lowerGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = lowerGlow;
+    ctx.fillRect(0, size * 0.68, size, size * 0.32);
 
-    // Serene water ripples at bottom
-    ctx.strokeStyle = 'rgba(253, 230, 138, 0.18)';
-    ctx.lineWidth = Math.max(1.5, size * 0.0025);
-    for (let r = 1; r <= 4; r++) {
-      ctx.beginPath();
-      ctx.ellipse(size * 0.5, size * 0.84, size * (0.14 + r * 0.08), size * (0.018 + r * 0.008), 0, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-
-    // Blooming lotus backdrop near bottom center
+    // Compact lotus emblem placed cleanly in lower margin zone (zero text overlap)
     const lx = size * 0.5;
-    const ly = size * 0.83;
-    const petalAngles = [-0.85, -0.5, -0.22, 0, 0.22, 0.5, 0.85];
+    const ly = size * 0.915;
+    ctx.strokeStyle = 'rgba(253, 230, 138, 0.20)';
+    ctx.lineWidth = Math.max(1.2, size * 0.0018);
+    ctx.beginPath();
+    ctx.ellipse(lx, ly + size * 0.012, size * 0.11, size * 0.014, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    const petalAngles = [-0.82, -0.46, -0.18, 0, 0.18, 0.46, 0.82];
     for (const ang of petalAngles) {
       ctx.save();
       ctx.translate(lx, ly);
       ctx.rotate(ang);
-      ctx.fillStyle = ang === 0 ? 'rgba(253, 230, 138, 0.26)' : 'rgba(251, 207, 232, 0.18)';
+      ctx.fillStyle = ang === 0 ? 'rgba(253, 230, 138, 0.36)' : 'rgba(251, 207, 232, 0.24)';
       ctx.beginPath();
       ctx.moveTo(0, 0);
-      ctx.quadraticCurveTo(-size * 0.045, -size * 0.09, 0, -size * 0.17);
-      ctx.quadraticCurveTo(size * 0.045, -size * 0.09, 0, 0);
+      ctx.quadraticCurveTo(-size * 0.022, -size * 0.042, 0, -size * 0.072);
+      ctx.quadraticCurveTo(size * 0.022, -size * 0.042, 0, 0);
       ctx.fill();
       ctx.restore();
     }
@@ -403,96 +388,75 @@ export function drawContextualSceneOnCanvas(
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, size, size);
 
-    // Golden sunrise horizon glow
-    const horizon = ctx.createRadialGradient(size * 0.5, size * 0.88, size * 0.02, size * 0.5, size * 0.88, size * 0.56);
-    horizon.addColorStop(0, 'rgba(253, 224, 71, 0.42)');
-    horizon.addColorStop(0.45, 'rgba(245, 158, 11, 0.18)');
+    // Golden sunrise horizon glow strictly at lower band
+    const horizon = ctx.createRadialGradient(size * 0.5, size * 0.92, size * 0.02, size * 0.5, size * 0.92, size * 0.45);
+    horizon.addColorStop(0, 'rgba(253, 224, 71, 0.32)');
+    horizon.addColorStop(0.45, 'rgba(245, 158, 11, 0.14)');
     horizon.addColorStop(1, 'rgba(0, 0, 0, 0)');
     ctx.fillStyle = horizon;
-    ctx.fillRect(0, 0, size, size);
+    ctx.fillRect(0, size * 0.58, size, size * 0.42);
 
-    // Clean deterministic starfield
-    for (let i = 0; i < 42; i++) {
+    // Clean deterministic starfield along upper sky margin only
+    for (let i = 0; i < 36; i++) {
       const sx = ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1;
       const sy = ((Math.sin(i * 78.233) * 19341.123) % 1 + 1) % 1;
-      if (sy > 0.72) continue;
-      const radius = size * (0.0018 + (i % 3) * 0.0012);
+      if (sy > 0.24) continue;
+      const radius = size * (0.0016 + (i % 3) * 0.001);
       ctx.fillStyle = `rgba(254, 249, 195, ${0.35 + (i % 4) * 0.14})`;
       ctx.beginPath();
       ctx.arc(sx * size, sy * size, radius, 0, Math.PI * 2);
       ctx.fill();
     }
-
-    // Celestial golden orbit ring
-    ctx.strokeStyle = 'rgba(253, 230, 138, 0.16)';
-    ctx.lineWidth = Math.max(1.5, size * 0.002);
-    ctx.beginPath();
-    ctx.arc(size * 0.5, size * 0.48, size * 0.3, 0, Math.PI * 2);
-    ctx.stroke();
   } else if (sceneId === 'serene-lake-tree') {
     const bg = ctx.createLinearGradient(0, 0, 0, size);
     bg.addColorStop(0, '#092B2B');
-    bg.addColorStop(0.48, '#0F4C4C');
-    bg.addColorStop(0.74, '#134E4A');
-    bg.addColorStop(1, '#042F2E');
+    bg.addColorStop(0.48, '#0D3F3F');
+    bg.addColorStop(0.76, '#0E3B39');
+    bg.addColorStop(1, '#042524');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, size, size);
 
-    const sunGlow = ctx.createRadialGradient(size * 0.5, size * 0.44, size * 0.02, size * 0.5, size * 0.44, size * 0.48);
-    sunGlow.addColorStop(0, 'rgba(253, 224, 71, 0.28)');
-    sunGlow.addColorStop(0.55, 'rgba(52, 211, 153, 0.12)');
-    sunGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    ctx.fillStyle = sunGlow;
-    ctx.fillRect(0, 0, size, size);
-
-    // Calm lake water bands at bottom
-    const lakeGrad = ctx.createLinearGradient(0, size * 0.72, 0, size);
-    lakeGrad.addColorStop(0, 'rgba(13, 148, 136, 0.36)');
-    lakeGrad.addColorStop(1, 'rgba(4, 47, 46, 0.65)');
+    // Calm lake water bands strictly in bottom band
+    const lakeGrad = ctx.createLinearGradient(0, size * 0.80, 0, size);
+    lakeGrad.addColorStop(0, 'rgba(13, 148, 136, 0.24)');
+    lakeGrad.addColorStop(1, 'rgba(4, 47, 46, 0.70)');
     ctx.fillStyle = lakeGrad;
-    ctx.fillRect(0, size * 0.72, size, size * 0.28);
+    ctx.fillRect(0, size * 0.80, size, size * 0.20);
 
     ctx.strokeStyle = 'rgba(253, 230, 138, 0.16)';
     ctx.lineWidth = Math.max(1.5, size * 0.002);
-    for (let r = 0; r < 5; r++) {
-      const y = size * (0.76 + r * 0.045);
+    for (let r = 0; r < 3; r++) {
+      const y = size * (0.86 + r * 0.036);
       ctx.beginPath();
-      ctx.moveTo(size * (0.2 + r * 0.04), y);
-      ctx.lineTo(size * (0.8 - r * 0.04), y);
+      ctx.moveTo(size * (0.28 + r * 0.05), y);
+      ctx.lineTo(size * (0.72 - r * 0.05), y);
       ctx.stroke();
     }
-
-    // Subtle sacred tree canopy glow on side edge (pure geometric symmetry, zero stray artifacts)
-    ctx.strokeStyle = 'rgba(253, 230, 138, 0.18)';
-    ctx.lineWidth = Math.max(2, size * 0.004);
-    ctx.beginPath();
-    ctx.moveTo(size * 0.5, size * 0.72);
-    ctx.quadraticCurveTo(size * 0.5, size * 0.62, size * 0.44, size * 0.56);
-    ctx.moveTo(size * 0.5, size * 0.66);
-    ctx.quadraticCurveTo(size * 0.52, size * 0.61, size * 0.57, size * 0.57);
-    ctx.stroke();
   } else {
-    // Default: divine temple arches & lotus mandala
+    // Default: divine temple arch framing + upper crown Lotus Mandala medallion (ZERO symbol behind text!)
     const bg = ctx.createLinearGradient(0, 0, size, size);
-    bg.addColorStop(0, '#2B0909');
-    bg.addColorStop(0.5, '#591616');
-    bg.addColorStop(1, '#310B0B');
+    bg.addColorStop(0, '#240707');
+    bg.addColorStop(0.5, '#4A1212');
+    bg.addColorStop(1, '#260808');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, size, size);
 
-    const glow = ctx.createRadialGradient(size * 0.5, size * 0.5, size * 0.03, size * 0.5, size * 0.5, size * 0.52);
-    glow.addColorStop(0, 'rgba(251, 191, 36, 0.28)');
-    glow.addColorStop(0.5, 'rgba(217, 119, 6, 0.12)');
-    glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, size, size);
+    // Compact Lotus Mandala strictly in the UPPER HEADER MEDALLION ZONE (never behind center text!)
+    const mcx = size * 0.5;
+    const mcy = size * 0.145;
+    const mGlow = ctx.createRadialGradient(mcx, mcy, size * 0.008, mcx, mcy, size * 0.14);
+    mGlow.addColorStop(0, 'rgba(251, 191, 36, 0.22)');
+    mGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = mGlow;
+    ctx.beginPath();
+    ctx.arc(mcx, mcy, size * 0.14, 0, Math.PI * 2);
+    ctx.fill();
 
-    // Subtle Lotus Mandala rings at center
     ctx.save();
-    ctx.translate(size * 0.5, size * 0.5);
-    ctx.strokeStyle = 'rgba(253, 224, 71, 0.16)';
-    ctx.lineWidth = Math.max(1.5, size * 0.0022);
-    for (const r of [0.16, 0.26, 0.36]) {
+    ctx.translate(mcx, mcy);
+    ctx.strokeStyle = 'rgba(253, 224, 71, 0.24)';
+    ctx.lineWidth = Math.max(1.2, size * 0.0016);
+    for (const r of [0.032, 0.052, 0.072]) {
       ctx.beginPath();
       ctx.arc(0, 0, size * r, 0, Math.PI * 2);
       ctx.stroke();
@@ -501,29 +465,29 @@ export function drawContextualSceneOnCanvas(
     for (let i = 0; i < petals; i++) {
       ctx.rotate((Math.PI * 2) / petals);
       ctx.beginPath();
-      ctx.moveTo(0, -size * 0.14);
-      ctx.quadraticCurveTo(size * 0.045, -size * 0.22, 0, -size * 0.31);
-      ctx.quadraticCurveTo(-size * 0.045, -size * 0.22, 0, -size * 0.14);
+      ctx.moveTo(0, -size * 0.032);
+      ctx.quadraticCurveTo(size * 0.014, -size * 0.052, 0, -size * 0.072);
+      ctx.quadraticCurveTo(-size * 0.014, -size * 0.052, 0, -size * 0.032);
       ctx.stroke();
     }
     ctx.restore();
 
-    // Subtle divine temple arch silhouette lines
-    ctx.strokeStyle = 'rgba(253, 230, 138, 0.2)';
-    ctx.lineWidth = Math.max(2, size * 0.003);
+    // Subtle temple arch silhouette along outer frame edges only
+    ctx.strokeStyle = 'rgba(253, 230, 138, 0.14)';
+    ctx.lineWidth = Math.max(1.6, size * 0.0022);
     ctx.beginPath();
-    ctx.moveTo(size * 0.16, size * 0.88);
-    ctx.lineTo(size * 0.16, size * 0.35);
-    ctx.quadraticCurveTo(size * 0.16, size * 0.18, size * 0.5, size * 0.11);
-    ctx.quadraticCurveTo(size * 0.84, size * 0.18, size * 0.84, size * 0.35);
-    ctx.lineTo(size * 0.84, size * 0.88);
+    ctx.moveTo(size * 0.11, size * 0.89);
+    ctx.lineTo(size * 0.11, size * 0.30);
+    ctx.quadraticCurveTo(size * 0.11, size * 0.12, size * 0.5, size * 0.08);
+    ctx.quadraticCurveTo(size * 0.89, size * 0.12, size * 0.89, size * 0.30);
+    ctx.lineTo(size * 0.89, size * 0.89);
     ctx.stroke();
   }
 
-  // Gentle vignette so center typography always reads crystal clear
-  const vignette = ctx.createRadialGradient(size * 0.5, size * 0.5, size * 0.22, size * 0.5, size * 0.5, size * 0.72);
-  vignette.addColorStop(0, 'rgba(0, 0, 0, 0.18)');
-  vignette.addColorStop(1, 'rgba(0, 0, 0, 0.52)');
+  // Deep velvety vignette keeping the entire central text zone crystal clear & unobstructed
+  const vignette = ctx.createRadialGradient(size * 0.5, size * 0.5, size * 0.18, size * 0.5, size * 0.5, size * 0.74);
+  vignette.addColorStop(0, 'rgba(0, 0, 0, 0.22)');
+  vignette.addColorStop(1, 'rgba(0, 0, 0, 0.58)');
   ctx.fillStyle = vignette;
   ctx.fillRect(0, 0, size, size);
 
@@ -574,17 +538,17 @@ export function drawBorderStyleOnCanvas(
 
   if (borderStyle === 'ornate-lotus-corner') {
     ctx.strokeStyle = borderColor;
-    ctx.lineWidth = 8;
-    ctx.strokeRect(42, 42, size - 84, size - 84);
+    ctx.lineWidth = 6;
+    ctx.strokeRect(38, 38, size - 76, size - 76);
     ctx.strokeStyle = innerBorderColor;
-    ctx.lineWidth = 3;
-    ctx.strokeRect(66, 66, size - 132, size - 132);
+    ctx.lineWidth = 2.4;
+    ctx.strokeRect(58, 58, size - 116, size - 116);
 
     const corners: Array<[number, number, number]> = [
-      [66, 66, Math.PI * 0.25],
-      [size - 66, 66, Math.PI * 0.75],
-      [size - 66, size - 66, -Math.PI * 0.75],
-      [66, size - 66, -Math.PI * 0.25],
+      [58, 58, Math.PI * 0.25],
+      [size - 58, 58, Math.PI * 0.75],
+      [size - 58, size - 58, -Math.PI * 0.75],
+      [58, size - 58, -Math.PI * 0.25],
     ];
     for (const [cx, cy, angle] of corners) {
       ctx.save();
@@ -607,26 +571,50 @@ export function drawBorderStyleOnCanvas(
     return;
   }
 
-  // Default: royal-double-gold
+  // Default: royal-double-gold — ornate double-line golden corner filigree border
+  const padOuter = Math.round(size * 0.032);
+  const gap = Math.max(12, Math.round(size * 0.013));
+  const padInner = padOuter + gap;
+  const scrollLen = Math.max(44, Math.round(size * 0.06));
+
   ctx.strokeStyle = borderColor;
-  ctx.lineWidth = 10;
-  ctx.strokeRect(42, 42, size - 84, size - 84);
+  ctx.lineWidth = Math.max(4, size * 0.0046);
+  ctx.strokeRect(padOuter, padOuter, size - padOuter * 2, size - padOuter * 2);
 
   ctx.strokeStyle = innerBorderColor;
-  ctx.lineWidth = 3;
-  ctx.strokeRect(66, 66, size - 132, size - 132);
+  ctx.lineWidth = Math.max(1.8, size * 0.002);
+  ctx.strokeRect(padInner, padInner, size - padInner * 2, size - padInner * 2);
 
   const corners = [
-    [66, 66],
-    [size - 66, 66],
-    [66, size - 66],
-    [size - 66, size - 66],
+    { cx: padInner, cy: padInner, sx: 1, sy: 1 },
+    { cx: size - padInner, cy: padInner, sx: -1, sy: 1 },
+    { cx: padInner, cy: size - padInner, sx: 1, sy: -1 },
+    { cx: size - padInner, cy: size - padInner, sx: -1, sy: -1 },
   ];
+  ctx.strokeStyle = borderColor;
   ctx.fillStyle = borderColor;
-  for (const [cx, cy] of corners) {
+  ctx.lineWidth = Math.max(2, size * 0.0025);
+  ctx.lineCap = 'round';
+  for (const c of corners) {
+    ctx.save();
+    ctx.translate(c.cx, c.cy);
+    ctx.scale(c.sx, c.sy);
     ctx.beginPath();
-    ctx.arc(cx, cy, 10, 0, Math.PI * 2);
+    ctx.moveTo(0, scrollLen);
+    ctx.bezierCurveTo(scrollLen * 0.06, scrollLen * 0.34, scrollLen * 0.34, scrollLen * 0.06, scrollLen, 0);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(scrollLen * 0.14, scrollLen * 0.14);
+    ctx.bezierCurveTo(scrollLen * 0.42, scrollLen * 0.14, scrollLen * 0.52, scrollLen * 0.34, scrollLen * 0.4, scrollLen * 0.46);
+    ctx.bezierCurveTo(scrollLen * 0.28, scrollLen * 0.56, scrollLen * 0.18, scrollLen * 0.44, scrollLen * 0.28, scrollLen * 0.34);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(scrollLen * 0.12, scrollLen * 0.12, Math.max(3.5, size * 0.004), 0, Math.PI * 2);
     ctx.fill();
+    ctx.beginPath();
+    ctx.arc(-gap * 0.99, -gap * 0.99, Math.max(4, size * 0.0048), 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
   }
   ctx.restore();
 }

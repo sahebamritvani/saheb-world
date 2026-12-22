@@ -247,12 +247,12 @@ const INITIAL_SAKHIS: Sakhi[] = [
       en: 'Glory of Satguru & Surrender (Samarpan)',
     },
     text: {
-      hi: 'ना हम किया ना कर सके, ना करने जोग सरीर।\nजो कुछ किया साहेब किया, कहत कबीर कबीर॥',
-      pb: 'ਨਾ ਹਮ ਕੀਆ ਨਾ ਕਰ ਸਕੇ, ਨਾ ਕਰਨੇ ਜੋਗ ਸਰੀਰ।\nਜੋ ਕੁਛ ਕੀਆ ਸਾਹੇਬ ਕੀਆ, ਕਹਤ ਕਬੀਰ ਕਬੀਰ॥',
+      hi: 'ना हम किया ना कर सके, ना करने योग सरीर।\nजो कुछ किया साहेब किया, कहत कबीर कबीर॥',
+      pb: 'ਨਾ ਹਮ ਕੀਆ ਨਾ ਕਰ ਸਕੇ, ਨਾ ਕਰਨੇ ਯੋਗ ਸਰੀਰ।\nਜੋ ਕੁਛ ਕੀਆ ਸਾਹੇਬ ਕੀਆ, ਕਹਤ ਕਬੀਰ ਕਬੀਰ॥',
       en: 'Neither did I do it nor could I; this body has no strength to act.\nWhatever has been done, Saheb alone did it, says Kabir.',
     },
     transliteration:
-      'Naa ham kiyaa naa kar sake, naa karne jog sareer. Jo kuchh kiyaa Saheb kiyaa, kahat Kabir Kabir.',
+      'Naa ham kiyaa naa kar sake, naa karne yog sareer. Jo kuchh kiyaa Saheb kiyaa, kahat Kabir Kabir.',
     bhavarth: {
       hi: 'हे साहेब! न तो हमने कुछ किया है और न ही यह शरीर स्वयं कुछ करने योग्य है; जो कुछ भी शुभ कार्य संपन्न हुआ है, वह केवल आपकी ही असीम कृपा से हुआ है। सच्चा साधक सदा कर्तापन के अहंकार से मुक्त होकर प्रत्येक सत्कर्म का श्रेय अपने सतगुरु कबीर साहेब के चरणों में समर्पित करता है।',
       pb: 'ਹੇ ਸਾਹੇਬ! ਨਾ ਤਾਂ ਅਸੀਂ ਕੁਝ ਕੀਤਾ ਹੈ ਅਤੇ ਨਾ ਹੀ ਇਹ ਸਰੀਰ ਖੁਦ ਕੁਝ ਕਰਨ ਦੇ ਯੋਗ ਹੈ; ਜੋ ਕੁਝ ਵੀ ਸ਼ੁਭ ਕਾਰਜ ਸੰਪੰਨ ਹੋਇਆ ਹੈ, ਉਹ ਕੇਵਲ ਆਪ ਜੀ ਦੀ ਹੀ ਅਸੀਮ ਕਿਰਪਾ ਨਾਲ ਹੋਇਆ ਹੈ। ਸੱਚਾ ਸਾਧਕ ਕਰਤਾਪਨ ਦੇ ਹੰਕਾਰ ਤੋਂ ਮੁਕਤ ਰਹਿ ਕੇ ਹਰ ਸਤਕਰਮ ਦਾ ਸਿਹਰਾ ਸਤਗੁਰੂ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਿਤ ਕਰਦਾ ਹੈ।',
@@ -261,18 +261,18 @@ const INITIAL_SAKHIS: Sakhi[] = [
     wordMeanings: {
       hi: [
         { word: 'ना हम किया (Naa ham kiyaa)', meaning: 'मैंने स्वयं कुछ नहीं किया (कर्ताभाव से रहित)' },
-        { word: 'करने जोग सरीर (Karne jog sareer)', meaning: 'यह नश्वर शरीर अपने बल पर कुछ करने योग्य नहीं' },
+        { word: 'करने योग सरीर (Karne yog sareer)', meaning: 'यह नश्वर शरीर अपने बल पर कुछ करने योग्य नहीं' },
         { word: 'साहेब किया (Saheb kiyaa)', meaning: 'जो कुछ भी शुभ हुआ वह केवल सतगुरु साहेब की दया से हुआ' },
         { word: 'कहत कबीर (Kahat Kabir)', meaning: 'सतगुरु कबीर साहेब का अटल सत्य उपदेश' },
       ],
       pb: [
         { word: 'ਨਾ ਹਮ ਕੀਆ (Naa ham kiyaa)', meaning: 'ਅਸੀਂ ਆਪਣੇ ਆਪ ਕੁਝ ਨਹੀਂ ਕੀਤਾ' },
-        { word: 'ਕਰਨੇ ਜੋਗ ਸਰੀਰ (Karne jog sareer)', meaning: 'ਇਹ ਸਰੀਰ ਖੁਦ ਕੁਝ ਕਰਨ ਦੇ ਸਮਰੱਥ ਨਹੀਂ' },
+        { word: 'ਕਰਨੇ ਯੋਗ ਸਰੀਰ (Karne yog sareer)', meaning: 'ਇਹ ਸਰੀਰ ਖੁਦ ਕੁਝ ਕਰਨ ਦੇ ਸਮਰੱਥ ਨਹੀਂ' },
         { word: 'ਸਾਹੇਬ ਕੀਆ (Saheb kiyaa)', meaning: 'ਜੋ ਕੁਝ ਵੀ ਭਲਾ ਹੋਇਆ ਉਹ ਸਾਹੇਬ ਜੀ ਦੀ ਕਿਰਪਾ ਨਾਲ ਹੋਇਆ' },
       ],
       en: [
         { word: 'Naa ham kiyaa', meaning: 'Not done by the individual ego' },
-        { word: 'Karne jog sareer', meaning: 'This mortal frame is powerless on its own' },
+        { word: 'Karne yog sareer', meaning: 'This mortal frame is powerless on its own' },
         { word: 'Saheb kiyaa', meaning: 'Accomplished purely by the Divine Grace of Saheb' },
       ],
     },

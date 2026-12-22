@@ -94,11 +94,11 @@ export const SAKHI_SANGRAH_ANG_1_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'ना हम किया ना कर सके, ना करने जोग सरीर।',
+        'ना हम किया ना कर सके, ना करने योग सरीर।',
         'जो कुछ किया साहेब किया, कहत कबीर कबीर॥'
       ],
       pb: [
-        'ਨਾ ਹਮ ਕੀਆ ਨਾ ਕਰ ਸਕੇ, ਨਾ ਕਰਨੇ ਜੋਗ ਸਰੀਰ।',
+        'ਨਾ ਹਮ ਕੀਆ ਨਾ ਕਰ ਸਕੇ, ਨਾ ਕਰਨੇ ਯੋਗ ਸਰੀਰ।',
         'ਜੋ ਕੁਛ ਕੀਆ ਸਾਹੇਬ ਕੀਆ, ਕਹਤ ਕਬੀਰ ਕਬੀਰ॥'
       ],
       en: [
@@ -109,17 +109,17 @@ export const SAKHI_SANGRAH_ANG_1_VERSES: GranthVerse[] = [
     shabdarth: {
       hi: [
         { word: 'ना हम किया', meaning: 'मैंने स्वयं कुछ नहीं किया (कर्तापन से रहित)' },
-        { word: 'करने जोग सरीर', meaning: 'यह शरीर अपने बल पर कुछ करने योग्य नहीं' },
+        { word: 'करने योग सरीर', meaning: 'यह शरीर अपने बल पर कुछ करने योग्य नहीं' },
         { word: 'साहेब किया', meaning: 'जो कुछ भी शुभ कार्य हुआ वह केवल साहेब की कृपा से हुआ' }
       ],
       pb: [
         { word: 'ਨਾ ਹਮ ਕੀਆ', meaning: 'ਅਸੀਂ ਆਪਣੇ ਆਪ ਕੁਝ ਨਹੀਂ ਕੀਤਾ' },
-        { word: 'ਕਰਨੇ ਜੋਗ ਸਰੀਰ', meaning: 'ਇਹ ਸਰੀਰ ਖੁਦ ਕੁਝ ਕਰਨ ਦੇ ਯੋਗ ਨਹੀਂ' },
+        { word: 'ਕਰਨੇ ਯੋਗ ਸਰੀਰ', meaning: 'ਇਹ ਸਰੀਰ ਖੁਦ ਕੁਝ ਕਰਨ ਦੇ ਯੋਗ ਨਹੀਂ' },
         { word: 'ਸਾਹੇਬ ਕੀਆ', meaning: 'ਜੋ ਕੁਝ ਵੀ ਸ਼ੁਭ ਕਾਰਜ ਹੋਇਆ ਉਹ ਸਾਹੇਬ ਦੀ ਕਿਰਪਾ ਨਾਲ ਹੋਇਆ' }
       ],
       en: [
         { word: 'Naa ham kiyaa', meaning: 'Nothing was done by personal ego' },
-        { word: 'Karne jog sareer', meaning: 'This body has no capability on its own' },
+        { word: 'Karne yog sareer', meaning: 'This body has no capability on its own' },
         { word: 'Saheb kiyaa', meaning: 'All good is accomplished by Saheb’s grace' }
       ]
     },

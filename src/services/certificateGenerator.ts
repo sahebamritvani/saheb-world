@@ -356,8 +356,8 @@ export function getCertificateFooterBrand(language: Language): string {
 
 const SWAROOP_IMAGE_PATHS = [
   '/images/saheb_world_logo_main.webp',
-  '/Saheb_World_icon.webp',
-  '/icon.webp',
+  '/pwa-512x512.png',
+  '/icon-512.png',
 ];
 
 export async function loadLocalLogoAsBase64(): Promise<string | null> {

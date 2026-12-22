@@ -34,7 +34,12 @@ import { SACRED_SHARE_TEMPLATE, buildStandardShareText } from '../services/share
 import { useAppTheme } from '../theme/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { sacredHaptics } from '../services/haptics';
-import { drawProceduralWallpaper, drawReadabilityVignette } from '../services/sacredWallpaperCanvasArt';
+import {
+  drawProceduralWallpaper,
+  drawReadabilityVignette,
+  doesImageHaveBakedSatyanaam,
+  drawOrnateDoubleGoldFrame,
+} from '../services/sacredWallpaperCanvasArt';
 import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
 import { drawSatyanaamBannerOnCanvas, drawSahebBandagiFooterOnCanvas, preloadSacredCanvasEmblems } from '../utils/sacredCanvasEmblems';
 
@@ -179,7 +184,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
     return null;
   });
 
-  const [aspectRatio, setAspectRatio] = useState<'1:1' | '9:16' | '16:9'>('9:16');
+  const [aspectRatio, setAspectRatio] = useState<'1:1' | '4:5' | '9:16' | '16:9'>('9:16');
   const [textMode, setTextMode] = useState<'sakhi' | 'sggs' | 'custom' | 'none'>(
     initialHukamnama?.verse ? 'sggs' : 'sakhi'
   );
@@ -834,6 +839,8 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
     let height = 1920; // Default 9:16
     if (aspectRatio === '1:1') {
       height = 1080;
+    } else if (aspectRatio === '4:5') {
+      height = 1350;
     } else if (aspectRatio === '16:9') {
       width = 1920;
       height = 1080;
@@ -949,39 +956,23 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
       // 2. High-Contrast Gentle Readability Vignette
       drawReadabilityVignette(ctx, width, height, overlayOpacity);
 
-      // 3. Ornate Golden Outer Frames
+      // 3. Ornate Double-Line Golden Corner Frame (respects Border On/Off toggle)
       if (showCornerOrnaments) {
-        ctx.strokeStyle = accentColor;
-        ctx.lineWidth = 6;
-        ctx.strokeRect(36, 36, width - 72, height - 72);
-
-        ctx.lineWidth = 2;
-        ctx.strokeRect(48, 48, width - 96, height - 96);
-
-        const drawOrnament = (x: number, y: number) => {
-          ctx.beginPath();
-          ctx.arc(x, y, 12, 0, Math.PI * 2);
-          ctx.fillStyle = accentColor;
-          ctx.fill();
-          ctx.strokeStyle = '#000000';
-          ctx.lineWidth = 2;
-          ctx.stroke();
-        };
-        drawOrnament(36, 36);
-        drawOrnament(width - 36, 36);
-        drawOrnament(36, height - 36);
-        drawOrnament(width - 36, height - 36);
+        drawOrnateDoubleGoldFrame(ctx, width, height, accentColor, accentColor);
       }
 
-      // 4. HEADER BRANDING (TOP) - 3D Sculpted Golden Filigree & Blooming Rose Emblem
-      drawSatyanaamBannerOnCanvas(ctx, width / 2, height * 0.08, {
-        language: activeLang,
-        color: '#FFFFFF',
-        fontSize: 34,
-        shadow: true,
-        iconScale: 0.95,
-        maxWidth: width - 120,
-      });
+      // 4. HEADER BRANDING (TOP) — Omit duplicate Satyanaam banner if selected Swaroop already has it baked in
+      const skipDuplicateSatyanaam = doesImageHaveBakedSatyanaam(presetObj.imgSrc);
+      if (!skipDuplicateSatyanaam) {
+        drawSatyanaamBannerOnCanvas(ctx, width / 2, height * 0.08, {
+          language: activeLang,
+          color: '#FFFFFF',
+          fontSize: 34,
+          shadow: true,
+          iconScale: 0.95,
+          maxWidth: width - 120,
+        });
+      }
 
       ctx.direction = 'ltr';
       ctx.font = 'bold 26px "Noto Serif Devanagari", "Gurmukhi MN", Georgia, serif';
@@ -995,7 +986,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
           ? 'Bandichhod Satguru Kabir Saheb'
           : 'बंदीछोड़ सतगुरु कबीर साहेब',
         width / 2,
-        height * 0.125,
+        skipDuplicateSatyanaam ? height * 0.095 : height * 0.125,
         width - 160
       );
 
@@ -1004,7 +995,12 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
       ctx.font = '20px serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('✦ ─── ❖ ─── ✦', width / 2, height * 0.16, width - 160);
+      ctx.fillText(
+        '✦ ─── ❖ ─── ✦',
+        width / 2,
+        skipDuplicateSatyanaam ? height * 0.13 : height * 0.16,
+        width - 160
+      );
 
       // 5. TEXT CONTENT SELECTION & PREPARATION
       let verseText = '';
@@ -1059,7 +1055,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
 
       // 6. MEASURE VERSE & BHAVARTH FIRST SO 9:16 & 1:1 ARE PERFECTLY CENTERED (No empty lower-half gap)
       const safeBandTop = height * (categoryBadge ? 0.235 : 0.205);
-      const footerReservedTop = showBranding ? height - 155 : height - 110;
+      const footerReservedTop = showBranding ? height - 172 : height - 120;
       const safeBandHeight = Math.max(240, footerReservedTop - safeBandTop);
 
       const rawLines = verseText
@@ -1227,10 +1223,10 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
         ctx.textBaseline = 'middle';
         ctx.fillStyle = accentColor;
         ctx.font = 'bold 22px "Noto Sans Devanagari", "Noto Sans Gurmukhi", sans-serif';
-        ctx.fillText(footerL1, width / 2, height - 118, width - 160);
+        ctx.fillText(footerL1, width / 2, height - 134, width - 160);
       }
 
-      drawSahebBandagiFooterOnCanvas(ctx, width / 2, height - 68, {
+      drawSahebBandagiFooterOnCanvas(ctx, width / 2, height - 76, {
         language: activeLang,
         color: '#FFFFFF',
         fontSize: 26,
@@ -1652,24 +1648,34 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
               </span>
             </label>
 
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {[
                 {
                   id: '9:16',
                   label: '📱 9:16',
                   desc:
                     activeLang === 'pb'
-                      ? 'ਮੋਬਾਈਲ ਲੌਕ-ਸਕ੍ਰੀਨ / ਸਟੋਰੀ'
+                      ? 'ਮੋਬਾਈਲ ਸਟੋਰੀ'
                       : activeLang === 'en'
-                      ? 'Mobile Lockscreen / Story'
-                      : 'मोबाइल लॉक-स्क्रीन / स्टोरी',
+                      ? 'Lockscreen / Story'
+                      : 'मोबाइल स्टोरी',
+                },
+                {
+                  id: '4:5',
+                  label: '📲 4:5',
+                  desc:
+                    activeLang === 'pb'
+                      ? 'ਪੋਰਟਰੇਟ ਪੋਸਟ'
+                      : activeLang === 'en'
+                      ? 'Portrait Post'
+                      : 'पोर्ट्रेट पोस्ट',
                 },
                 {
                   id: '1:1',
                   label: '🖼️ 1:1',
                   desc:
                     activeLang === 'pb'
-                      ? 'ਪ੍ਰੋਫਾਈਲ DP / WhatsApp'
+                      ? 'ਪ੍ਰੋਫਾਈਲ DP'
                       : activeLang === 'en'
                       ? 'Profile DP / Square Post'
                       : 'प्रोफ़ाइल DP / व्हाट्सएप',

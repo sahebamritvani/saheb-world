@@ -6,6 +6,7 @@ import {
   ContextualSceneId,
   drawContextualSceneOnCanvas,
 } from './contextualCardArt';
+import { drawOrnateDoubleGoldFrame } from '../services/sacredWallpaperCanvasArt';
 
 export type SakhiVisualSceneId =
   | 'forest_deer'
@@ -196,14 +197,13 @@ export function renderSakhiBackgroundArtwork(
     ctx.fillRect(40, 14, 6, 58);
     ctx.restore();
   } else if (scene.sceneId === 'lotus_dawn') {
-    // Serene reflecting pond at bottom
-    const waterGrad = ctx.createLinearGradient(0, h * 0.64, 0, h);
-    waterGrad.addColorStop(0, hexToRgba(palette.glowColor, 0.2));
-    waterGrad.addColorStop(1, 'rgba(12, 6, 16, 0.92)');
+    // Serene reflecting band & compact lotus silhouettes strictly along lower edge
+    const waterGrad = ctx.createLinearGradient(0, h * 0.80, 0, h);
+    waterGrad.addColorStop(0, hexToRgba(palette.glowColor, 0.14));
+    waterGrad.addColorStop(1, 'rgba(12, 6, 16, 0.94)');
     ctx.fillStyle = waterGrad;
-    ctx.fillRect(0, h * 0.64, w, h * 0.36);
+    ctx.fillRect(0, h * 0.80, w, h * 0.20);
 
-    // Subtle lotus petal silhouettes floating along pond bottom
     const drawLotus = (cx: number, cy: number, scale: number, alpha: number) => {
       ctx.save();
       ctx.translate(cx, cy);
@@ -214,55 +214,58 @@ export function renderSakhiBackgroundArtwork(
         ctx.rotate(a * 0.34);
         ctx.beginPath();
         ctx.moveTo(0, 0);
-        ctx.quadraticCurveTo(-22, -45, 0, -78);
-        ctx.quadraticCurveTo(22, -45, 0, 0);
+        ctx.quadraticCurveTo(-14, -26, 0, -46);
+        ctx.quadraticCurveTo(14, -26, 0, 0);
         ctx.fill();
         ctx.restore();
       }
       ctx.restore();
     };
-    drawLotus(w * 0.22, h * 0.87, w / 1080, 0.26);
-    drawLotus(w * 0.78, h * 0.88, (w / 1080) * 0.88, 0.22);
-    drawLotus(w * 0.5, h * 0.91, (w / 1080) * 1.15, 0.24);
+    drawLotus(w * 0.20, h * 0.935, (w / 1080) * 0.72, 0.24);
+    drawLotus(w * 0.80, h * 0.935, (w / 1080) * 0.72, 0.24);
   } else if (scene.sceneId === 'diya_sanctum') {
-    // Glowing golden diya flame at lower sanctuary
-    const flameGrad = ctx.createRadialGradient(w * 0.5, h * 0.84, 4, w * 0.5, h * 0.84, w * 0.16);
-    flameGrad.addColorStop(0, 'rgba(255, 250, 220, 0.95)');
-    flameGrad.addColorStop(0.35, hexToRgba(palette.glowColor, 0.55));
+    // Glowing golden diya flame cleanly in upper medallion / lower edge zone (never behind text)
+    const fx = w * 0.5;
+    const fy = h * 0.915;
+    const flameGrad = ctx.createRadialGradient(fx, fy - 12, 4, fx, fy, w * 0.12);
+    flameGrad.addColorStop(0, 'rgba(255, 250, 220, 0.72)');
+    flameGrad.addColorStop(0.45, hexToRgba(palette.glowColor, 0.28));
     flameGrad.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = flameGrad;
-    ctx.fillRect(0, h * 0.68, w, h * 0.32);
+    ctx.beginPath();
+    ctx.arc(fx, fy, w * 0.12, 0, Math.PI * 2);
+    ctx.fill();
 
     ctx.save();
-    ctx.translate(w * 0.5, h * 0.86);
-    const sc = w / 1080;
+    ctx.translate(fx, fy);
+    const sc = (w / 1080) * 0.62;
     ctx.scale(sc, sc);
-    ctx.fillStyle = 'rgba(254, 240, 138, 0.82)';
+    ctx.fillStyle = 'rgba(254, 240, 138, 0.85)';
     ctx.beginPath();
-    ctx.moveTo(0, -64);
-    ctx.quadraticCurveTo(-22, -22, 0, 0);
-    ctx.quadraticCurveTo(22, -22, 0, -64);
+    ctx.moveTo(0, -54);
+    ctx.quadraticCurveTo(-18, -18, 0, 0);
+    ctx.quadraticCurveTo(18, -18, 0, -54);
     ctx.fill();
-    ctx.fillStyle = 'rgba(69, 26, 3, 0.9)';
+    ctx.fillStyle = 'rgba(69, 26, 3, 0.92)';
     ctx.beginPath();
-    ctx.ellipse(0, 18, 52, 16, 0, 0, Math.PI);
+    ctx.ellipse(0, 14, 42, 13, 0, 0, Math.PI);
     ctx.fill();
     ctx.restore();
   } else if (scene.sceneId === 'ocean_drop') {
-    // Tranquil ocean horizon & concentric ripples
+    // Tranquil ocean horizon & concentric ripples along lower band
     ctx.fillStyle = 'rgba(8, 17, 33, 0.72)';
-    ctx.fillRect(0, h * 0.65, w, h * 0.35);
-    ctx.strokeStyle = hexToRgba(palette.accentColor, 0.22);
+    ctx.fillRect(0, h * 0.78, w, h * 0.22);
+    ctx.strokeStyle = hexToRgba(palette.accentColor, 0.18);
     ctx.lineWidth = 2;
-    [0.08, 0.15, 0.24, 0.35].forEach((r) => {
+    [0.08, 0.15, 0.24].forEach((r) => {
       ctx.beginPath();
-      ctx.ellipse(w * 0.5, h * 0.78, w * r, h * (r * 0.18), 0, 0, Math.PI * 2);
+      ctx.ellipse(w * 0.5, h * 0.88, w * r, h * (r * 0.12), 0, 0, Math.PI * 2);
       ctx.stroke();
     });
   } else if (scene.sceneId === 'loom_kashi') {
     // Luminous woven golden threads crisscrossing delicately
     ctx.save();
-    ctx.strokeStyle = hexToRgba(palette.accentColor, 0.11);
+    ctx.strokeStyle = hexToRgba(palette.accentColor, 0.08);
     ctx.lineWidth = 1.5;
     for (let i = 0; i <= 16; i++) {
       const y = (h / 16) * i;
@@ -280,13 +283,13 @@ export function renderSakhiBackgroundArtwork(
     }
     ctx.restore();
   } else if (scene.sceneId === 'guru_radiance') {
-    // Sacred mandala aura rings behind center
+    // Compact sacred mandala halo strictly in upper medallion zone (center stays pure velvet)
     ctx.save();
     ctx.strokeStyle = hexToRgba(palette.accentColor, 0.22);
-    ctx.lineWidth = 2;
-    [0.18, 0.28, 0.38].forEach((r) => {
+    ctx.lineWidth = 1.6;
+    [0.048, 0.072, 0.096].forEach((r) => {
       ctx.beginPath();
-      ctx.arc(w * 0.5, h * 0.38, w * r, 0, Math.PI * 2);
+      ctx.arc(w * 0.5, h * 0.14, w * r, 0, Math.PI * 2);
       ctx.stroke();
     });
     ctx.restore();
@@ -435,28 +438,8 @@ function drawSakhiCardBorder(
     return;
   }
 
-  // Default: royal-double-gold
-  const outerPad = 42;
-  const innerPad = 56;
-  ctx.strokeStyle = 'rgba(251, 191, 36, 0.75)';
-  ctx.lineWidth = 3;
-  ctx.strokeRect(outerPad, outerPad, width - outerPad * 2, height - outerPad * 2);
-
-  ctx.strokeStyle = 'rgba(253, 230, 138, 0.42)';
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(innerPad, innerPad, width - innerPad * 2, height - innerPad * 2);
-
-  ctx.fillStyle = 'rgba(251, 191, 36, 0.85)';
-  [
-    [outerPad, outerPad],
-    [width - outerPad, outerPad],
-    [outerPad, height - outerPad],
-    [width - outerPad, height - outerPad],
-  ].forEach(([cx, cy]) => {
-    ctx.beginPath();
-    ctx.arc(cx, cy, 6, 0, Math.PI * 2);
-    ctx.fill();
-  });
+  // Default: royal-double-gold — ornate double-line golden corner filigree frame
+  drawOrnateDoubleGoldFrame(ctx, width, height, 'rgba(251, 191, 36, 0.78)', '#FDE047');
   ctx.restore();
 }
 
@@ -597,26 +580,26 @@ export function renderSakhiCardToCanvas(
   ctx.lineTo(width * 0.72, effectiveBorderStyle === 'no-border' ? 162 : 178);
   ctx.stroke();
 
-  // Bottom Sacred Frame (fixed anchor near bottom)
-  const bottomY = height - (showWatermark ? 124 : 96);
-  ctx.font = `700 38px ${CANVAS_FONT_STACK}`;
+  // Bottom Sacred Frame (generous spacing above ornate golden corner border)
+  const bottomY = height - (showWatermark ? 142 : 108);
+  ctx.font = `700 36px ${CANVAS_FONT_STACK}`;
   ctx.fillStyle = '#FCD34D';
   ctx.shadowColor = 'rgba(0,0,0,0.65)';
   ctx.shadowBlur = 12;
   ctx.fillText(framed.bottom, width / 2, bottomY);
 
-  // Optional Watermark / Brand Signature right below closing frame
+  // Optional Watermark / Brand Signature above closing frame with clean breathing room
   ctx.shadowBlur = 0;
   if (showWatermark) {
     ctx.font = `600 22px ${CANVAS_FONT_STACK}`;
-    ctx.fillStyle = 'rgba(253, 230, 138, 0.76)';
+    ctx.fillStyle = 'rgba(253, 230, 138, 0.86)';
     const defaultBrand =
       language === 'pb'
-        ? 'ਸਾਹੇਬ ਵਰਲਡ • ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਸਵਾਧਿਆਏ'
+        ? 'ਸੌਜਨਯ: ਸਾਹੇਬ ਵਰਲਡ'
         : language === 'en'
-        ? 'Saheb World • Satguru Kabir Saheb Sacred Swadhyay'
-        : 'साहेब वर्ल्ड • सतगुरु कबीर साहेब पावन स्वाध्याय';
-    ctx.fillText(watermarkText?.trim() || defaultBrand, width / 2, bottomY + 46);
+        ? 'Courtesy: Saheb World'
+        : 'सौजन्य: साहेब वर्ल्ड';
+    ctx.fillText(watermarkText?.trim() || defaultBrand, width / 2, bottomY - 52);
   }
 
   // Ornamental hairline above bottom frame

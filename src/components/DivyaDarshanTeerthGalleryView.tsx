@@ -764,7 +764,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
                 >
                   <OfflineMediaImage
                     src={item.imageUrl}
-                    fallbackSrc="/images/images/saheb_world_logo_main.webp"
+                    fallbackSrc="/images/saheb_world_logo_main.webp"
                     alt={item.title[language] || item.title.hi}
                     loading="lazy"
                     className={

@@ -40,6 +40,11 @@ import {
   drawContextualSceneOnCanvas,
   drawStickerIconOnCanvas,
 } from '../utils/contextualCardArt';
+import {
+  doesImageHaveBakedSatyanaam,
+  drawBlendedSacredSwaroop,
+  drawOrnateDoubleGoldFrame,
+} from '../services/sacredWallpaperCanvasArt';
 
 interface KabirVaniCardMakerProps {
   language: Language;
@@ -172,11 +177,11 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       en: 'Kabir Chaura Marble Shrine',
     },
     sub: {
-      hi: 'विशाल वट छाया व सुनहरा प्रभात प्रांगण',
-      pb: 'ਪਾਵਨ ਬਰਗਦ ਛਾਂ ਤੇ ਸੁਨਹਿਰੀ ਪ੍ਰਾਂਗਣ',
-      en: 'Sunlit Banyan Courtyard & White Dome',
+      hi: 'पावन साहेब स्वरूप व स्वर्ण आभा',
+      pb: 'ਪਾਵਨ ਸਾਹੇਬ ਸਰੂਪ ਤੇ ਸੁਨਹਿਰੀ ਆਭਾ',
+      en: 'Sacred Saheb Swaroop & Golden Aura',
     },
-    imgSrc: '/images/Satguru_ji_02.webp',
+    imgSrc: '/images/Sahebji_26.webp',
     hasSacredSwaroop: true,
     accentColor: '#FDE047',
     borderColor: '#F59E0B',
@@ -187,16 +192,16 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
   {
     id: 'card-kabir-mandir-garbhagriha',
     name: {
-      hi: 'पर्वत कबीर आश्रम दर्शन',
-      pb: 'ਪਰਬਤ ਕਬੀਰ ਆਸ਼ਰਮ ਦਰਸ਼ਨ',
-      en: 'Misty Mountain Kabir Ashram',
+      hi: 'चारों युग सतगुरु साहेब',
+      pb: 'ਚਾਰੋਂ ਯੁਗ ਸਤਗੁਰੂ ਸਾਹੇਬ',
+      en: 'Four Yugas Satguru Saheb',
     },
     sub: {
-      hi: 'धुंध-छादित पर्वत व स्वर्ण मेहराबदार आश्रम',
-      pb: 'ਪਰਬਤ ਵਾਦੀ ਤੇ ਸੁਨਹਿਰੀ ਮਹਿਰਾਬ ਆਸ਼ਰਮ',
-      en: 'Mountain Valley Kabir Ashram at Dawn',
+      hi: 'सतयुग, त्रेता, द्वापर व कलियुग अवतरण',
+      pb: 'ਸਤਯੁਗ, ਤ੍ਰੇਤਾ, ਦੁਆਪਰ ਤੇ ਕਲਿਯੁਗ ਅਵਤਰਣ',
+      en: 'Satyug, Treta, Dwapar & Kaliyug Darshan',
     },
-    imgSrc: '/images/Satguru_ji_03.webp',
+    imgSrc: '/images/charo_yug_sahebji.webp',
     hasSacredSwaroop: true,
     accentColor: '#FDE047',
     borderColor: '#FACC15',
@@ -207,17 +212,16 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
   {
     id: 'card-kabir-samadhi-floral',
     name: {
-      hi: 'पावन समाधि एवं अंतःकक्ष',
-      pb: 'ਪਾਵਨ ਸਮਾਧੀ ਤੇ ਅੰਦਰੂਨੀ ਦਰਸ਼ਨ',
-      en: 'Sacred Samadhi & Inner Sanctum',
+      hi: 'पुष्प उद्यान व शांत दर्शन',
+      pb: 'ਪੁਸ਼ਪ ਉਦਿਆਨ ਤੇ ਸ਼ਾਂਤ ਦਰਸ਼ਨ',
+      en: 'Sacred Rose Garden Serenity',
     },
     sub: {
-      hi: 'सतगुरु दर्शन, पुष्प अर्पण व अखंड दीप',
-      pb: 'ਸਤਗੁਰੂ ਦਰਸ਼ਨ, ਪੁਸ਼ਪ ਅਰਪਨ ਤੇ ਅਖੰਡ ਦੀਪ',
-      en: 'Satguru Portrait, Flowers & Eternal Diya',
+      hi: 'दिव्य पुष्प अर्पण व स्वर्ण आभा',
+      pb: 'ਦਿਵਯ ਪੁਸ਼ਪ ਅਰਪਣ ਤੇ ਸੁਨਹਿਰੀ ਆਭਾ',
+      en: 'Blooming Rose Sanctuary & Golden Glow',
     },
-    imgSrc: '/images/Sahebji_20.webp',
-    hasSacredSwaroop: true,
+    imgSrc: '/images/Rose_flower_garden_01.webp',
     accentColor: '#FDE047',
     borderColor: '#F59E0B',
     innerBorderColor: 'rgba(245, 158, 11, 0.45)',
@@ -227,17 +231,16 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
   {
     id: 'card-inner-sanctum-door',
     name: {
-      hi: 'श्वेत कमल व सत्यलोक मेहराब',
-      pb: 'ਸ਼ਵੇਤ ਕਮਲ ਤੇ ਸਤਿਲੋਕ ਮਹਿਰਾਬ',
-      en: 'White Lotus & Satyalok Arches',
+      hi: 'पावन निशान साहेब दर्शन',
+      pb: 'ਪਾਵਨ ਨਿਸ਼ਾਨ ਸਾਹੇਬ ਦਰਸ਼ਨ',
+      en: 'Sacred Nishan Saheb Darshan',
     },
     sub: {
-      hi: 'शांत जल पर खिले श्वेत कमल व संगमरमर द्वार',
-      pb: 'ਸ਼ਾਂਤ ਜਲ ਤੇ ਖਿੜੇ ਸ਼ਵੇਤ ਕਮਲ',
-      en: 'Tranquil Floating Lotuses & White Arches',
+      hi: 'श्वेत सत्यध्वज व पावन आध्यात्मिक आभा',
+      pb: 'ਸ਼ਵੇਤ ਸਤਯਧਵਜ ਤੇ ਪਾਵਨ ਆਭਾ',
+      en: 'Pure White Flag of Truth & Grace',
     },
-    imgSrc: '/images/Satguru_ji_05.webp',
-    hasSacredSwaroop: true,
+    imgSrc: '/images/Nishan_Saheb_01.webp',
     accentColor: '#86EFAC',
     borderColor: '#34D399',
     innerBorderColor: 'rgba(52, 211, 153, 0.45)',
@@ -247,17 +250,16 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
   {
     id: 'card-tapovan-sunrise',
     name: {
-      hi: 'तपोवन स्वर्णिम वन प्रपात',
-      pb: 'ਤਪੋਵਨ ਸੁਨਹਿਰੀ ਜੰਗਲ ਝਰਨਾ',
-      en: 'Sunlit Forest Cascade & Pool',
+      hi: 'तपोवन पावन वट वृक्ष',
+      pb: 'ਤਪੋਵਨ ਪਾਵਨ ਵਟ ਬ੍ਰਿਛ',
+      en: 'Tapovan Sacred Banyan Tree',
     },
     sub: {
-      hi: 'स्वर्ण किरणें, श्वेत पुष्प व निर्मल जलप्रपात',
-      pb: 'ਸੁਨਹਿਰੀ ਕਿਰਨਾਂ, ਫੁੱਲ ਤੇ ਨਿਰਮਲ ਝਰਨਾ',
-      en: 'Golden Forest Rays & Emerald Waterfall',
+      hi: 'स्वर्ण किरणें व पावन वट छाया',
+      pb: 'ਸੁਨਹਿਰੀ ਕਿਰਨਾਂ ਤੇ ਪਾਵਨ ਛਾਂ',
+      en: 'Golden Forest Rays & Sacred Shade',
     },
-    imgSrc: '/images/Ulta_variksh.webp',
-    hasSacredSwaroop: true,
+    imgSrc: '/images/Vat_variksh_01.webp',
     accentColor: '#FDE047',
     borderColor: '#FACC15',
     innerBorderColor: 'rgba(250, 204, 21, 0.45)',
@@ -267,17 +269,16 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
   {
     id: 'card-framed-white-lotus',
     name: {
-      hi: 'स्वर्ण फ्रेम — दिव्य श्वेत कमल',
-      pb: 'ਸੁਨਹਿਰੀ ਫ੍ਰੇਮ — ਦਿਵਯ ਸ਼ਵੇਤ ਕਮਲ',
-      en: 'Golden Framed Luminous Lotus',
+      hi: 'स्वर्ण प्रभात सूर्योदय',
+      pb: 'ਸੁਨਹਿਰੀ ਪ੍ਰਭਾਤ ਸੂਰਜ-ਉਦੇ',
+      en: 'Golden Dawn Sunrise',
     },
     sub: {
-      hi: 'पारंपरिक स्वर्ण बॉर्डर व दैदीप्यमान श्वेत कमल',
-      pb: 'ਸੁਨਹਿਰੀ ਬਾਰਡਰ ਤੇ ਨਿਰਮਲ ਜਲ ਤੇ ਦਿਵਯ ਕਮਲ',
-      en: 'Delicate Golden Border & Glowing White Lotus',
+      hi: 'ब्रह्म मुहूर्त की शांत स्वर्णिम किरणें',
+      pb: 'ਬ੍ਰਹਮ ਮੁਹੂਰਤ ਦੀਆਂ ਸ਼ਾਂਤ ਸੁਨਹਿਰੀ ਕਿਰਨਾਂ',
+      en: 'Serene Golden Morning Horizon',
     },
-    imgSrc: '/images/Satguru_ji_05.webp',
-    hasSacredSwaroop: true,
+    imgSrc: '/images/Sunrise_01.webp',
     accentColor: '#FDE047',
     borderColor: '#FACC15',
     innerBorderColor: 'rgba(250, 204, 21, 0.45)',
@@ -287,17 +288,16 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
   {
     id: 'card-reflection-lotus-lake',
     name: {
-      hi: 'पावन प्रतिबिंब श्वेत कमल झील',
-      pb: 'ਪਾਵਨ ਪ੍ਰਤਿਬਿੰਬ ਸ਼ਵੇਤ ਕਮਲ ਝੀਲ',
-      en: 'Mirror Reflection Lotus Lake',
+      hi: 'पावन सरिता गोधूलि बेला',
+      pb: 'ਪਾਵਨ ਨਦੀ ਸੰਧਿਆ ਵੇਲਾ',
+      en: 'Sacred River Twilight',
     },
     sub: {
-      hi: 'निर्मल सरोवर जल पर श्वेत कमल प्रतिबिंब',
-      pb: 'ਸ਼ਾਂਤ ਜਲ ਪ੍ਰਤਿਬਿੰਬ ਤੇ ਹਰੀਆਂ ਟਾਹਣੀਆਂ',
-      en: 'White Lotuses Reflected in Still Pond Water',
+      hi: 'निर्मल सरोवर जल व शांत संध्या',
+      pb: 'ਨਿਰਮਲ ਜਲ ਤੇ ਸ਼ਾਂਤ ਸੰਧਿਆ',
+      en: 'Tranquil River Reflections at Dusk',
     },
-    imgSrc: '/images/Satguru_ji_02.webp',
-    hasSacredSwaroop: true,
+    imgSrc: '/images/sacred_river_twilight_wallpaper.webp',
     accentColor: '#86EFAC',
     borderColor: '#34D399',
     innerBorderColor: 'rgba(52, 211, 153, 0.45)',
@@ -307,17 +307,16 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
   {
     id: 'card-radiant-white-lotus',
     name: {
-      hi: 'प्रफुल्लित श्वेत कमल दर्शन',
-      pb: 'ਖਿੜਿਆ ਹੋਇਆ ਸ਼ਵੇਤ ਕਮਲ ਦਰਸ਼ਨ',
-      en: 'Radiant Blooming White Lotus',
+      hi: 'श्वेत एवं गुलाब पुष्प वाटिका',
+      pb: 'ਸ਼ਵੇਤ ਤੇ ਗੁਲਾਬ ਪੁਸ਼ਪ ਵਾਟਿਕਾ',
+      en: 'White & Rose Floral Sanctuary',
     },
     sub: {
-      hi: 'हरित पत्तों पर दैदीप्यमान शुद्ध श्वेत कमल',
-      pb: 'ਸ਼ੁੱਧ ਸ਼ਵੇਤ ਕਮਲ ਦਲ ਤੇ ਹਰਿਆਲੀ',
-      en: 'Pure Luminous White Lotus on Emerald Leaves',
+      hi: 'शुद्ध श्वेत व गुलाब पुष्पों की सुगंध',
+      pb: 'ਸ਼ੁੱਧ ਸ਼ਵੇਤ ਤੇ ਗੁਲਾਬ ਫੁੱਲਾਂ ਦੀ ਸੁੰਦਰਤਾ',
+      en: 'Pure White & Rose Blossoms in Morning Dew',
     },
-    imgSrc: '/images/Satguru_ji_03.webp',
-    hasSacredSwaroop: true,
+    imgSrc: '/images/Rose_and_white_flowers_garden_02.webp',
     accentColor: '#86EFAC',
     borderColor: '#34D399',
     innerBorderColor: 'rgba(52, 211, 153, 0.45)',
@@ -328,16 +327,16 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
 
 const PRELOADED_QUOTES: Record<Language, string[]> = {
   hi: [
-    'ना हम किया ना कर सके, ना करने जोग सरीर।\nजो कुछ किया साहेब किया, कहत कबीर कबीर॥',
+    'ना हम किया ना कर सके, ना करने योग सरीर।\nजो कुछ किया साहेब किया, कहत कबीर कबीर॥',
     'गुरु गोविन्द दोऊ खड़े, काके लागू पाँय।\nबलिहारी गुरु आपने, गोविन्द दियो बताय॥',
     'ऐसी वाणी बोलिए, मन का आपा खोय।\nऔरन को शीतल करे, आपहुं शीतल होय॥',
-    'माटी कहे कुम्हार से, तू क्या रूँदे मोहि।\nइक दिन ऐसा आएगा, मैं रूँदूंगी तोहि॥',
+    'माटी कहे कुम्हार से, तू क्या रौंदे मोहि।\nइक दिन ऐसा आएगा, मैं रौंदूंगी तोहि॥',
   ],
   pb: [
-    'ਨਾ ਹਮ ਕੀਆ ਨਾ ਕਰ ਸਕੇ, ਨਾ ਕਰਨੇ ਜੋਗ ਸਰੀਰ।\nਜੋ ਕੁਛ ਕੀਆ ਸਾਹੇਬ ਕੀਆ, ਕਹਤ ਕਬੀਰ ਕਬੀਰ॥',
+    'ਨਾ ਹਮ ਕੀਆ ਨਾ ਕਰ ਸਕੇ, ਨਾ ਕਰਨੇ ਯੋਗ ਸਰੀਰ।\nਜੋ ਕੁਛ ਕੀਆ ਸਾਹੇਬ ਕੀਆ, ਕਹਤ ਕਬੀਰ ਕਬੀਰ॥',
     'ਗੁਰੂ ਗੋਵਿੰਦ ਦੋਊ ਖੜੇ, ਕਾਕੇ ਲਾਗੂ ਪਾਂਇ।\nਬਲਿਹਾਰੀ ਗੁਰੂ ਆਪਨੇ, ਗੋਵਿੰਦ ਦਿਓ ਬਤਾਇ॥',
     'ਐਸੀ ਬਾਣੀ ਬੋਲੀਏ, ਮਨ ਕਾ ਆਪਾ ਖੋਇ।\nਔਰਨ ਕੋ ਸੀਤਲ ਕਰੇ, ਆਪਹੁਂ ਸੀਤਲ ਹੋਇ॥',
-    'ਮਾਟੀ ਕਹੇ ਕੁਮ੍ਹਾਰ ਸੇ, ਤੂ ਕਿਆ ਰੂੰਦੇ ਮੋਹਿ।\nਇਕ ਦਿਨ ਐਸਾ ਆਏਗਾ, ਮੈਂ ਰੂੰਦੂੰਗੀ ਤੋਹਿ॥',
+    'ਮਾਟੀ ਕਹੇ ਕੁਮ੍ਹਾਰ ਸੇ, ਤੂ ਕਿਆ ਰੌਂਦੇ ਮੋਹਿ।\nਇਕ ਦਿਨ ਐਸਾ ਆਏਗਾ, ਮੈਂ ਰੌਂਦੂੰਗੀ ਤੋਹਿ॥',
   ],
   en: [
     'Neither did I do it nor could I; this body has no strength to act.\nWhatever has been done, Saheb alone did it, says Kabir.',
@@ -361,7 +360,7 @@ interface CardMakerPrefs {
   cardsGeneratedCount: number;
   showBranding: boolean;
   showBhavarth: boolean;
-  aspectRatio: '1:1' | '9:16' | '16:9';
+  aspectRatio: '1:1' | '4:5' | '9:16' | '16:9';
 }
 
 export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
@@ -400,7 +399,7 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
           showBranding: typeof parsed.showBranding === 'boolean' ? parsed.showBranding : true,
           showBhavarth: typeof parsed.showBhavarth === 'boolean' ? parsed.showBhavarth : true,
           aspectRatio:
-            parsed.aspectRatio === '9:16' || parsed.aspectRatio === '16:9'
+            parsed.aspectRatio === '4:5' || parsed.aspectRatio === '9:16' || parsed.aspectRatio === '16:9'
               ? parsed.aspectRatio
               : '1:1',
         };
@@ -549,9 +548,10 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
   const renderCardToCanvas = async (): Promise<{ blob: Blob; dataUrl: string }> => {
     const canvas = canvasRef.current || document.createElement('canvas');
     const isStory = prefs.aspectRatio === '9:16';
+    const isPortrait = prefs.aspectRatio === '4:5';
     const isWide = prefs.aspectRatio === '16:9';
     const width = isWide ? 1920 : 1080;
-    const height = isStory ? 1920 : 1080;
+    const height = isStory ? 1920 : isPortrait ? 1350 : 1080;
     canvas.width = width;
     canvas.height = height;
     const ctx = canvas.getContext('2d');
@@ -635,33 +635,25 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
 
               if (isStory) {
                 const zoneH = Math.round(height * 0.36);
-                const pad = prefs.borderStyle !== 'no-border' ? 66 : 30;
-                const boxW = width - pad * 2;
-                const boxH = zoneH - pad;
-                const imgRatio = img.naturalWidth / img.naturalHeight;
-                const dw = imgRatio > boxW / boxH ? boxW : boxH * imgRatio;
-                const dh = imgRatio > boxW / boxH ? boxW / imgRatio : boxH;
-                const dx = pad + (boxW - dw) / 2;
-                const dy = pad + (boxH - dh) / 2;
-                ctx.drawImage(img, dx, dy, dw, dh);
-                ctx.strokeStyle = currentInnerBorderColor;
-                ctx.lineWidth = 2.5;
-                ctx.strokeRect(dx, dy, dw, dh);
-                contentTopY = zoneH + 12;
+                const pad = prefs.borderStyle !== 'no-border' ? 62 : 28;
+                drawBlendedSacredSwaroop(ctx, img, {
+                  x: pad,
+                  y: pad,
+                  w: width - pad * 2,
+                  h: zoneH - pad + 16,
+                  orientation: 'top',
+                });
+                contentTopY = zoneH + 14;
               } else {
-                const splitX = Math.round(width * 0.42);
-                const pad = prefs.borderStyle !== 'no-border' ? 66 : 30;
-                const boxW = splitX - pad - 12;
-                const boxH = height - pad * 2;
-                const imgRatio = img.naturalWidth / img.naturalHeight;
-                const dw = imgRatio > boxW / boxH ? boxW : boxH * imgRatio;
-                const dh = imgRatio > boxW / boxH ? boxW / imgRatio : boxH;
-                const dx = pad + (boxW - dw) / 2;
-                const dy = pad + (boxH - dh) / 2;
-                ctx.drawImage(img, dx, dy, dw, dh);
-                ctx.strokeStyle = currentInnerBorderColor;
-                ctx.lineWidth = 2.5;
-                ctx.strokeRect(dx, dy, dw, dh);
+                const splitX = Math.round(width * (isPortrait ? 0.43 : 0.42));
+                const pad = prefs.borderStyle !== 'no-border' ? 60 : 28;
+                drawBlendedSacredSwaroop(ctx, img, {
+                  x: pad,
+                  y: pad,
+                  w: splitX - pad - 4,
+                  h: height - pad * 2,
+                  orientation: 'left',
+                });
                 contentLeftX = splitX;
                 contentWidth = width - splitX;
               }
@@ -713,43 +705,42 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
 
     // Selected Traditional Border Frame (completely omitted when borderStyle === 'no-border')
     if (prefs.borderStyle !== 'no-border') {
-      if (width === height) {
-        drawBorderStyleOnCanvas(ctx, width, prefs.borderStyle, currentBorderColor, currentInnerBorderColor);
+      if (prefs.borderStyle === 'royal-double-gold' || width !== height) {
+        drawOrnateDoubleGoldFrame(ctx, width, height, currentBorderColor, currentAccentColor);
       } else {
-        ctx.save();
-        ctx.strokeStyle = currentBorderColor;
-        ctx.lineWidth = 8;
-        ctx.strokeRect(42, 42, width - 84, height - 84);
-        ctx.strokeStyle = currentInnerBorderColor;
-        ctx.lineWidth = 2.5;
-        ctx.strokeRect(60, 60, width - 120, height - 120);
-        ctx.restore();
+        drawBorderStyleOnCanvas(ctx, width, prefs.borderStyle, currentBorderColor, currentInnerBorderColor);
       }
     }
 
     const contentCenterX = useSplitSwaroop ? contentLeftX + contentWidth / 2 : width / 2;
     const maxVerseWidth = contentWidth - (useSplitSwaroop ? 104 : 180);
 
-    // Header text: Satyanaam with Royal 3D Golden Filigree
+    // Header text: Satyanaam with Royal 3D Golden Filigree (omitted if Swaroop already has it baked in)
     await preloadSacredCanvasEmblems();
-    const headerY = contentTopY + (isStory ? 132 : 148);
-    drawSatyanaamBannerOnCanvas(ctx, contentCenterX, headerY, {
-      language,
-      color: currentAccentColor,
-      fontSize: useSplitSwaroop ? 28 : isStory ? 38 : 34,
-      showFiligree: true,
-      maxWidth: contentWidth - 110,
-    });
-
-    if (prefs.stickerIcon !== 'none') {
-      drawStickerIconOnCanvas(ctx, contentCenterX, headerY + 62, prefs.stickerIcon, currentAccentColor, 38);
+    const hasBakedSatyanaam = useSplitSwaroop && doesImageHaveBakedSatyanaam(activePhoto.imgSrc);
+    const headerY = contentTopY + (isStory ? 126 : isPortrait ? 132 : 148);
+    if (!hasBakedSatyanaam) {
+      drawSatyanaamBannerOnCanvas(ctx, contentCenterX, headerY, {
+        language,
+        color: currentAccentColor,
+        fontSize: useSplitSwaroop ? 28 : isStory ? 38 : 34,
+        showFiligree: true,
+        maxWidth: contentWidth - 110,
+      });
     }
 
-    // Reserve footer zone with generous bottom padding inside border
-    const footerBottomSafeY = height - (isStory ? 116 : 112);
-    const courtesyY = footerBottomSafeY - 58;
-    const footerDividerY = courtesyLine ? courtesyY - 40 : footerBottomSafeY - 38;
-    const safeBandTop = headerY + (prefs.stickerIcon !== 'none' ? 112 : 76);
+    if (prefs.stickerIcon !== 'none') {
+      const iconY = hasBakedSatyanaam ? headerY : headerY + 62;
+      drawStickerIconOnCanvas(ctx, contentCenterX, iconY, prefs.stickerIcon, currentAccentColor, 38);
+    }
+
+    // Reserve footer zone with generous balanced bottom padding above Courtesy & Bandagi
+    const footerBottomSafeY = height - (isStory ? 116 : isPortrait ? 106 : 108);
+    const courtesyY = footerBottomSafeY - 60;
+    const footerDividerY = courtesyLine ? courtesyY - 40 : footerBottomSafeY - 40;
+    const safeBandTop = hasBakedSatyanaam
+      ? headerY + (prefs.stickerIcon !== 'none' ? 48 : -10)
+      : headerY + (prefs.stickerIcon !== 'none' ? 112 : 76);
     const safeBandBottom = footerDividerY - 26;
     const safeBandH = Math.max(220, safeBandBottom - safeBandTop);
 
@@ -1252,9 +1243,9 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                 className="w-full p-3 rounded-xl border text-sm font-serif focus:outline-none focus:ring-2 focus:ring-amber-500/50 resize-none"
               />
 
-              {/* Aspect Ratio Selector: 1:1 / 9:16 / 16:9 */}
-              <div className="grid grid-cols-3 gap-1.5 pt-1">
-                {(['1:1', '9:16', '16:9'] as const).map((ratioOpt) => {
+              {/* Aspect Ratio Selector: 1:1 / 4:5 / 9:16 / 16:9 */}
+              <div className="grid grid-cols-4 gap-1.5 pt-1">
+                {(['1:1', '4:5', '9:16', '16:9'] as const).map((ratioOpt) => {
                   const selected = prefs.aspectRatio === ratioOpt;
                   const subLabel =
                     ratioOpt === '1:1'
@@ -1263,6 +1254,12 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                         : language === 'en'
                         ? 'Post / DP'
                         : 'पोस्ट / DP'
+                      : ratioOpt === '4:5'
+                      ? language === 'pb'
+                        ? 'ਪੋਰਟਰੇਟ'
+                        : language === 'en'
+                        ? 'Portrait'
+                        : 'पोर्ट्रेट'
                       : ratioOpt === '9:16'
                       ? language === 'pb'
                         ? 'ਸਟੇਟਸ / ਰੀਲ'
@@ -1270,7 +1267,7 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                         ? 'Story / Reel'
                         : 'स्टेटस / रील'
                       : language === 'pb'
-                      ? 'ਵਾਈਡ / ਬੈਨਰ'
+                      ? 'ਬੈਨਰ'
                       : language === 'en'
                       ? 'Banner'
                       : 'बैनर';
@@ -1854,9 +1851,12 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                     ? '#FDE68A'
                     : activeTheme.mutedColor;
                 const isSplitPreview = prefs.bgMode === 'photo' && Boolean(activePhoto.hasSacredSwaroop);
+                const hideDuplicateSatyanaam = isSplitPreview && doesImageHaveBakedSatyanaam(activePhoto.imgSrc);
                 const ratioClass =
                   prefs.aspectRatio === '9:16'
                     ? 'max-w-[320px] aspect-[9/16]'
+                    : prefs.aspectRatio === '4:5'
+                    ? 'max-w-[390px] aspect-[4/5]'
                     : prefs.aspectRatio === '16:9'
                     ? 'max-w-[560px] aspect-video'
                     : 'max-w-[460px] aspect-square';
@@ -1919,10 +1919,11 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                             <rect x="6" y="6" width="88" height="88" fill="none" stroke={pInnerBorderColor} strokeWidth="0.35" />
                             {prefs.borderStyle === 'royal-double-gold' ? (
                               <>
-                                <circle cx="6" cy="6" r="1.1" fill={pBorderColor} />
-                                <circle cx="94" cy="6" r="1.1" fill={pBorderColor} />
-                                <circle cx="6" cy="94" r="1.1" fill={pBorderColor} />
-                                <circle cx="94" cy="94" r="1.1" fill={pBorderColor} />
+                                <circle cx="3.8" cy="3.8" r="0.9" fill={pAccentColor} />
+                                <circle cx="96.2" cy="3.8" r="0.9" fill={pAccentColor} />
+                                <circle cx="3.8" cy="96.2" r="0.9" fill={pAccentColor} />
+                                <circle cx="96.2" cy="96.2" r="0.9" fill={pAccentColor} />
+                                <path d="M 6 14 Q 6.5 6.5 14 6 M 86 6 Q 93.5 6.5 94 14 M 94 86 Q 93.5 93.5 86 94 M 14 94 Q 6.5 93.5 6 86" fill="none" stroke={pAccentColor} strokeWidth="0.45" />
                               </>
                             ) : (
                               <>
@@ -1945,27 +1946,39 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                       </svg>
                     )}
 
-                    {/* Inner Layout: Safe-Zone Split when Swaroop is active, full-card centered otherwise */}
+                    {/* Inner Layout: Seamlessly blended Swaroop safe-zone when active */}
                     <div
                       className={`relative z-10 w-full h-full flex ${
                         isSplitPreview
                           ? prefs.aspectRatio === '9:16'
-                            ? 'flex-col p-5 pb-7 gap-3'
-                            : 'flex-row p-5 pb-7 gap-3 items-stretch'
+                            ? 'flex-col p-5 pb-7 gap-2'
+                            : 'flex-row p-5 pb-7 gap-2 items-stretch'
                           : 'flex-col justify-between p-6 sm:p-8 pb-8 sm:pb-10 text-center'
                       }`}
                     >
                       {isSplitPreview && (
                         <div
-                          className={`rounded-xl overflow-hidden border border-amber-400/45 shrink-0 flex items-center justify-center bg-black/40 ${
-                            prefs.aspectRatio === '9:16' ? 'w-full h-[36%]' : 'w-[40%] h-full'
+                          className={`relative shrink-0 flex items-center justify-center ${
+                            prefs.aspectRatio === '9:16' ? 'w-full h-[38%]' : 'w-[42%] h-full'
                           }`}
-                          style={{ background: activePhoto.previewBg }}
                         >
+                          <div
+                            className="absolute inset-0 pointer-events-none rounded-full opacity-55 blur-xl"
+                            style={{
+                              background:
+                                'radial-gradient(circle, rgba(251,191,36,0.34) 0%, rgba(217,119,6,0.12) 48%, transparent 72%)',
+                            }}
+                          />
                           <img
                             src={activePhoto.imgSrc}
                             alt={activePhoto.name[language] || activePhoto.name.hi}
-                            className="w-full h-full object-contain"
+                            className="relative z-10 w-full h-full object-contain"
+                            style={{
+                              WebkitMaskImage:
+                                'radial-gradient(ellipse 84% 86% at 50% 48%, #000 58%, rgba(0,0,0,0.85) 74%, transparent 98%)',
+                              maskImage:
+                                'radial-gradient(ellipse 84% 86% at 50% 48%, #000 58%, rgba(0,0,0,0.85) 74%, transparent 98%)',
+                            }}
                             onError={(e) => {
                               (e.currentTarget as HTMLElement).style.display = 'none';
                             }}
@@ -1975,7 +1988,9 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
 
                       <div className={`flex-1 flex flex-col justify-between text-center min-w-0 ${isSplitPreview ? 'py-1 px-1' : ''}`}>
                         <div className="space-y-1.5 pt-1 flex flex-col items-center">
-                          <SatyanaamBanner language={language} size="sm" color={pAccentColor} />
+                          {!hideDuplicateSatyanaam && (
+                            <SatyanaamBanner language={language} size="sm" color={pAccentColor} />
+                          )}
                           {prefs.stickerIcon !== 'none' && (
                             <div className="flex items-center justify-center py-0.5 select-none" aria-hidden="true">
                               {prefs.stickerIcon === 'golden-rose' && <GoldenRoseFiligreeIcon size={24} />}

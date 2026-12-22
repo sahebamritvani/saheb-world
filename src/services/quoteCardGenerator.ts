@@ -6,7 +6,12 @@ import {
   drawSahebBandagiFooterOnCanvas,
   preloadSacredCanvasEmblems,
 } from '../utils/sacredCanvasEmblems';
-import { drawProceduralWallpaper } from './sacredWallpaperCanvasArt';
+import {
+  drawProceduralWallpaper,
+  doesImageHaveBakedSatyanaam,
+  drawBlendedSacredSwaroop,
+  drawOrnateDoubleGoldFrame,
+} from './sacredWallpaperCanvasArt';
 
 export interface GeneratedCardResult {
   blob: Blob;
@@ -89,8 +94,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#ECFDF5',
     secondary: '#A7F3D0',
     accent: '#FDE047',
-    imageSrc: '/images/Ulta_variksh.webp',
-    hasSacredSwaroop: true,
+    imageSrc: '/images/Vat_variksh_01.webp',
   },
   jagannath_puri_math: {
     id: 'jagannath_puri_math',
@@ -107,7 +111,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFEDD5',
     secondary: '#FDE68A',
     accent: '#F59E0B',
-    imageSrc: '/images/Sahebji_20.webp',
+    imageSrc: '/images/Sahebji_26.webp',
     hasSacredSwaroop: true,
   },
   neeru_teela_entrance: {
@@ -117,7 +121,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#FDE68A',
     accent: '#FACC15',
-    imageSrc: '/images/Satguru_ji_02.webp',
+    imageSrc: '/images/Satguruji_04.webp',
     hasSacredSwaroop: true,
   },
   kabirchaura_charan_paduka: {
@@ -127,7 +131,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#FDE68A',
     accent: '#FBBF24',
-    imageSrc: '/images/Satguru_ji_03.webp',
+    imageSrc: '/images/charo_yug_sahebji.webp',
     hasSacredSwaroop: true,
   },
   maghar_sunset_samadhi: {
@@ -147,7 +151,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#BAE6FD',
     accent: '#FACC15',
-    imageSrc: '/images/Satguru_ji_05.webp',
+    imageSrc: '/images/Sahebji_26.webp',
     hasSacredSwaroop: true,
   },
   kabir_mandir_satsang_garbhagriha: {
@@ -165,7 +169,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#FDE68A',
     accent: '#F59E0B',
-    imageSrc: '/images/satyanaam_rose_3d.webp',
+    imageSrc: '/images/Rose_flower_garden_01.webp',
   },
   kabir_inner_sanctum_door: {
     id: 'kabir_inner_sanctum_door',
@@ -174,8 +178,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#A7F3D0',
     accent: '#FDE047',
-    imageSrc: '/images/Sahebji_20.webp',
-    hasSacredSwaroop: true,
+    imageSrc: '/images/Nishan_Saheb_01.webp',
   },
   tapovan_golden_sunrise_banyan: {
     id: 'tapovan_golden_sunrise_banyan',
@@ -184,8 +187,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#FDE68A',
     accent: '#FACC15',
-    imageSrc: '/images/Ulta_variksh.webp',
-    hasSacredSwaroop: true,
+    imageSrc: '/images/Vat_variksh_01.webp',
   },
   divine_banyan_portal_light: {
     id: 'divine_banyan_portal_light',
@@ -194,8 +196,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#A7F3D0',
     accent: '#FDE047',
-    imageSrc: '/images/Satguru_ji_02.webp',
-    hasSacredSwaroop: true,
+    imageSrc: '/images/Beautiful_nature_scene_01.webp',
   },
   sacred_hillside_nature_grove: {
     id: 'sacred_hillside_nature_grove',
@@ -204,8 +205,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#BAE6FD',
     accent: '#FDE047',
-    imageSrc: '/images/Satguru_ji_03.webp',
-    hasSacredSwaroop: true,
+    imageSrc: '/images/Mountain_01.webp',
   },
   satyanaam_celestial_palace: {
     id: 'satyanaam_celestial_palace',
@@ -240,7 +240,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFF1F2',
     secondary: '#FDA4AF',
     accent: '#FDE047',
-    imageSrc: '/images/satyanaam_rose_3d.webp',
+    imageSrc: '/images/Rose_and_white_flowers_garden_02.webp',
   },
   golden_kamal_sarovar_dawn: {
     id: 'golden_kamal_sarovar_dawn',
@@ -249,8 +249,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FEF9C3',
     secondary: '#FDE68A',
     accent: '#FACC15',
-    imageSrc: '/images/Satguru_ji_05.webp',
-    hasSacredSwaroop: true,
+    imageSrc: '/images/Sunrise_01.webp',
   },
   reflection_lotus_lake: {
     id: 'reflection_lotus_lake',
@@ -329,46 +328,7 @@ function drawCardOrnamentalFrame(
   borderColor: string,
   cornerColor: string
 ): void {
-  const padOuter = Math.round(Math.min(width, height) * 0.032);
-  const padInner = padOuter + 12;
-  ctx.save();
-  ctx.strokeStyle = borderColor;
-  ctx.lineWidth = 3.5;
-  ctx.strokeRect(padOuter, padOuter, width - padOuter * 2, height - padOuter * 2);
-
-  ctx.lineWidth = 1.4;
-  ctx.globalAlpha = 0.8;
-  ctx.strokeRect(padInner, padInner, width - padInner * 2, height - padInner * 2);
-  ctx.globalAlpha = 1;
-
-  const corners = [
-    { cx: padInner, cy: padInner, sx: 1, sy: 1 },
-    { cx: width - padInner, cy: padInner, sx: -1, sy: 1 },
-    { cx: padInner, cy: height - padInner, sx: 1, sy: -1 },
-    { cx: width - padInner, cy: height - padInner, sx: -1, sy: -1 },
-  ];
-  ctx.strokeStyle = cornerColor;
-  ctx.fillStyle = cornerColor;
-  ctx.lineWidth = 2.2;
-  for (const c of corners) {
-    ctx.save();
-    ctx.translate(c.cx, c.cy);
-    ctx.scale(c.sx, c.sy);
-    ctx.beginPath();
-    ctx.moveTo(0, 48);
-    ctx.bezierCurveTo(2, 18, 18, 2, 48, 0);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(8, 8);
-    ctx.bezierCurveTo(24, 8, 30, 17, 25, 25);
-    ctx.bezierCurveTo(20, 31, 12, 29, 12, 22);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(6, 6, 3.6, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-  ctx.restore();
+  drawOrnateDoubleGoldFrame(ctx, width, height, borderColor, cornerColor);
 }
 
 export function triggerBlobDownload(objectUrl: string, fileName: string): void {
@@ -407,7 +367,7 @@ export async function downloadOrShareImage(
 export async function generateQuoteCardCanvas(options: {
   sakhi: Sakhi;
   language: Language;
-  ratio?: 'square' | 'portrait' | 'story' | '1:1' | '9:16' | '16:9' | string;
+  ratio?: 'square' | 'portrait' | 'story' | '1:1' | '4:5' | '9:16' | '16:9' | string;
   design?: string;
   customText?: string;
   showBranding?: boolean;
@@ -426,7 +386,7 @@ export async function generateQuoteCardCanvas(options: {
 
   const isStory = ratio === '9:16' || ratio === 'story';
   const isWide = ratio === '16:9';
-  const isPortrait = ratio === 'portrait';
+  const isPortrait = ratio === 'portrait' || ratio === '4:5';
 
   let width = 1080;
   let height = 1080;
@@ -483,61 +443,29 @@ export async function generateQuoteCardCanvas(options: {
           ctx.fillRect(0, 0, width, height);
 
           if (isStory) {
-            // 9:16: Swaroop in top 36% safe zone, text cleanly below
+            // 9:16: Seamless blended Swaroop in top 36% safe zone, text cleanly below
             const zoneH = Math.round(height * 0.36);
-            const pad = showBorder ? 58 : 28;
-            const boxX = pad;
-            const boxY = pad;
-            const boxW = width - pad * 2;
-            const boxH = zoneH - pad;
-            const imgRatio = img.naturalWidth / img.naturalHeight;
-            const boxRatio = boxW / boxH;
-            let dw = boxW;
-            let dh = boxH;
-            if (imgRatio > boxRatio) {
-              dw = boxW;
-              dh = boxW / imgRatio;
-            } else {
-              dh = boxH;
-              dw = boxH * imgRatio;
-            }
-            const dx = boxX + (boxW - dw) / 2;
-            const dy = boxY + (boxH - dh) / 2;
-            ctx.save();
-            ctx.strokeStyle = 'rgba(251, 191, 36, 0.48)';
-            ctx.lineWidth = 2.5;
-            ctx.drawImage(img, dx, dy, dw, dh);
-            ctx.strokeRect(dx, dy, dw, dh);
-            ctx.restore();
-            contentTopY = zoneH + 10;
+            const pad = showBorder ? 62 : 28;
+            drawBlendedSacredSwaroop(ctx, img, {
+              x: pad,
+              y: pad,
+              w: width - pad * 2,
+              h: zoneH - pad + 16,
+              orientation: 'top',
+            });
+            contentTopY = zoneH + 14;
             contentHeight = height - contentTopY;
           } else {
-            // 1:1 & 16:9: Swaroop cleanly framed on left 40%, text on right 60%
-            const splitX = Math.round(width * 0.42);
-            const pad = showBorder ? 54 : 26;
-            const boxX = pad;
-            const boxY = pad;
-            const boxW = splitX - pad - 14;
-            const boxH = height - pad * 2;
-            const imgRatio = img.naturalWidth / img.naturalHeight;
-            const boxRatio = boxW / boxH;
-            let dw = boxW;
-            let dh = boxH;
-            if (imgRatio > boxRatio) {
-              dw = boxW;
-              dh = boxW / imgRatio;
-            } else {
-              dh = boxH;
-              dw = boxH * imgRatio;
-            }
-            const dx = boxX + (boxW - dw) / 2;
-            const dy = boxY + (boxH - dh) / 2;
-            ctx.save();
-            ctx.drawImage(img, dx, dy, dw, dh);
-            ctx.strokeStyle = 'rgba(251, 191, 36, 0.52)';
-            ctx.lineWidth = 2.5;
-            ctx.strokeRect(dx, dy, dw, dh);
-            ctx.restore();
+            // 1:1, 4:5 & 16:9: Seamless blended Swaroop on left zone, text on clean right zone
+            const splitX = Math.round(width * (isPortrait ? 0.43 : 0.42));
+            const pad = showBorder ? 58 : 26;
+            drawBlendedSacredSwaroop(ctx, img, {
+              x: pad,
+              y: pad,
+              w: splitX - pad - 4,
+              h: height - pad * 2,
+              orientation: 'left',
+            });
             contentLeftX = splitX;
             contentWidth = width - splitX;
           }
@@ -620,19 +548,26 @@ export async function generateQuoteCardCanvas(options: {
   const maxVerseWidth = contentWidth - sidePadding * 2;
 
   // === 1. Header Zone ===
-  const headerY = contentTopY + (useSplitSwaroop && isStory ? 66 : isStory ? 160 : isPortrait ? 130 : isWide ? 102 : 108);
-  drawSatyanaamBannerOnCanvas(ctx, contentCenterX, headerY, {
-    language,
-    color: accentColor,
-    fontSize: useSplitSwaroop && !isWide ? 28 : isStory ? 44 : isPortrait ? 38 : 34,
-    showFiligree: true,
-    maxWidth: contentWidth - (useSplitSwaroop ? 84 : 140),
-  });
+  const hasBakedSatyanaam = useSplitSwaroop && doesImageHaveBakedSatyanaam(themeItem.imageSrc);
+  const headerY = contentTopY + (useSplitSwaroop && isStory ? 56 : isStory ? 160 : isPortrait ? 130 : isWide ? 102 : 108);
+
+  if (!hasBakedSatyanaam) {
+    drawSatyanaamBannerOnCanvas(ctx, contentCenterX, headerY, {
+      language,
+      color: accentColor,
+      fontSize: useSplitSwaroop && !isWide ? 28 : isStory ? 44 : isPortrait ? 38 : 34,
+      showFiligree: true,
+      maxWidth: contentWidth - (useSplitSwaroop ? 84 : 140),
+    });
+  }
 
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.font = `bold ${useSplitSwaroop ? 20 : isStory ? 28 : 24}px "Noto Sans Devanagari", "Noto Sans Gurmukhi", sans-serif`;
+  ctx.font = `bold ${useSplitSwaroop ? 22 : isStory ? 28 : 24}px "Noto Sans Devanagari", "Noto Sans Gurmukhi", sans-serif`;
   ctx.fillStyle = imageRendered ? '#FEF3C7' : primaryTextColor;
+  const titleY = hasBakedSatyanaam
+    ? headerY + (isStory ? 16 : 24)
+    : headerY + (useSplitSwaroop ? 42 : isStory ? 60 : 48);
   ctx.fillText(
     language === 'pb'
       ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਸਾਖੀ'
@@ -640,22 +575,22 @@ export async function generateQuoteCardCanvas(options: {
       ? 'Satguru Kabir Saheb Sacred Sakhi'
       : 'सतगुरु कबीर साहेब पावन साखी',
     contentCenterX,
-    headerY + (useSplitSwaroop ? 42 : isStory ? 60 : 48),
+    titleY,
     maxVerseWidth
   );
 
   ctx.fillStyle = accentColor;
   ctx.font = `${isStory ? 22 : 18}px serif`;
-  const headerDividerY = headerY + (useSplitSwaroop ? 72 : isStory ? 104 : 84);
+  const headerDividerY = titleY + (useSplitSwaroop ? 32 : isStory ? 44 : 36);
   ctx.fillText('✦ ─── ❖ ─── ✦', contentCenterX, headerDividerY, maxVerseWidth);
 
   const headerBottomY = headerDividerY + (useSplitSwaroop ? 20 : isStory ? 34 : 24);
 
-  // === 2. Footer Reserved Zone ===
-  const footerSalutationY = height - (isStory ? 92 : isPortrait ? 72 : 66);
-  const footerCourtesyY = height - (isStory ? 156 : isPortrait ? 126 : 112);
-  const footerDividerY = height - (isStory ? 198 : isPortrait ? 164 : 144);
-  const footerTopY = showBranding ? footerDividerY - 18 : footerSalutationY - 54;
+  // === 2. Footer Reserved Zone (balanced spacing above Courtesy & Bandagi) ===
+  const footerSalutationY = height - (isStory ? 96 : isPortrait ? 82 : 76);
+  const footerCourtesyY = height - (isStory ? 162 : isPortrait ? 138 : 126);
+  const footerDividerY = height - (isStory ? 206 : isPortrait ? 176 : 160);
+  const footerTopY = showBranding ? footerDividerY - 22 : footerSalutationY - 58;
 
   // === 3. Measure Verse Block ===
   const cleanVerseSource = (customText || sakhi.text[language] || sakhi.text.hi)

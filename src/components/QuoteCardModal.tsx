@@ -26,6 +26,7 @@ import { satyanaamAudio } from '../services/audioDhun';
 import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
 import { formatCoupletString, formatCoupletIntoTwoLines, ensureSatguruKabirSaheb } from '../utils/textSanitizer';
 import { SACRED_SHARE_TEMPLATE } from '../services/shareTemplate';
+import { doesImageHaveBakedSatyanaam } from '../services/sacredWallpaperCanvasArt';
 
 interface QuoteCardModalProps {
   isOpen: boolean;
@@ -71,7 +72,7 @@ export const QuoteCardModal: React.FC<QuoteCardModalProps> = ({
     | 'damakheda_darshan'
     | string
   >('royal_bhojpatra');
-  const [cardRatio, setCardRatio] = useState<'1:1' | '9:16'>('1:1');
+  const [cardRatio, setCardRatio] = useState<'1:1' | '4:5' | '9:16'>('1:1');
   const [showBorder, setShowBorder] = useState<boolean>(true);
 
   useEffect(() => {
@@ -523,6 +524,7 @@ export const QuoteCardModal: React.FC<QuoteCardModalProps> = ({
                   <div className="flex gap-1.5">
                     {[
                       { id: '1:1', label: '1:1', sub: cardLanguage === 'pb' ? 'ਪੋਸਟ / ਡੀਪੀ' : cardLanguage === 'en' ? 'Post / DP' : 'पोस्ट / DP' },
+                      { id: '4:5', label: '4:5', sub: cardLanguage === 'pb' ? 'ਪੋਰਟਰੇਟ' : cardLanguage === 'en' ? 'Portrait' : 'पोर्ट्रेट' },
                       { id: '9:16', label: '9:16', sub: cardLanguage === 'pb' ? 'ਸਟੇਟਸ / ਸਟੋਰੀ' : cardLanguage === 'en' ? 'Status / Story' : 'स्टेटस / स्टोरी' },
                     ].map((rObj) => (
                       <button
@@ -594,102 +596,152 @@ export const QuoteCardModal: React.FC<QuoteCardModalProps> = ({
                 </div>
               ) : (
                 /* Live CSS Card Preview (constrained to max-h-[48vh]) */
-                <div
-                  className={`p-3.5 sm:p-4 pb-5 rounded-2xl text-center relative overflow-y-auto max-h-[48vh] transition-all duration-300 shadow-md flex flex-col justify-start gap-2.5 ${
-                    showBorder ? 'border-2' : 'border-0'
-                  }`}
-                  style={{
-                    backgroundColor: currentTheme.bg,
-                    backgroundImage: currentTheme.imageSrc
-                      ? `linear-gradient(rgba(12, 8, 5, 0.62), rgba(12, 8, 5, 0.72)), url(${currentTheme.imageSrc})`
-                      : undefined,
-                    backgroundSize: 'cover',
-                    backgroundPosition: 'center',
-                    borderColor: showBorder ? currentTheme.accent : 'transparent',
-                    color: currentTheme.imageSrc ? '#FFFFFF' : currentTheme.text,
-                  }}
-                >
-                  {/* Header preview */}
-                  <div className="space-y-0.5 flex flex-col items-center">
-                    <SatyanaamBanner language={cardLanguage} size="sm" color={currentTheme.secondary} />
-                    <span
-                      style={{ color: currentTheme.accent }}
-                      className="text-[11px] font-bold font-serif block opacity-90"
-                    >
-                      {translations[cardLanguage].bandichhorLabel}
-                    </span>
+                (() => {
+                  const isSwaroopSplit = Boolean(currentTheme.hasSacredSwaroop && currentTheme.imageSrc);
+                  const hideDupSatyanaam = isSwaroopSplit && doesImageHaveBakedSatyanaam(currentTheme.imageSrc);
+                  return (
                     <div
-                      style={{ backgroundColor: currentTheme.accent }}
-                      className="w-20 h-[1.5px] mx-auto opacity-50 my-1"
-                    />
-                  </div>
-
-                  {/* Couplet Body Preview */}
-                  <div className="space-y-1 py-0.5">
-                    <span
-                      style={{ color: currentTheme.accent }}
-                      className="text-[10px] font-mono font-bold tracking-wider uppercase block"
+                      className={`p-3.5 sm:p-4 pb-5 rounded-2xl text-center relative overflow-y-auto max-h-[48vh] transition-all duration-300 shadow-md flex ${
+                        isSwaroopSplit ? 'flex-row items-center gap-3' : 'flex-col justify-start gap-2.5'
+                      }`}
+                      style={{
+                        backgroundColor: isSwaroopSplit ? '#160A06' : currentTheme.bg,
+                        backgroundImage:
+                          !isSwaroopSplit && currentTheme.imageSrc
+                            ? `linear-gradient(rgba(12, 8, 5, 0.62), rgba(12, 8, 5, 0.72)), url(${currentTheme.imageSrc})`
+                            : undefined,
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center',
+                        color: currentTheme.imageSrc ? '#FFFFFF' : currentTheme.text,
+                      }}
                     >
-                      {customBadgeText
-                        ? customBadgeText
-                        : cardLanguage === 'pb'
-                        ? `ਸਾਖੀ #${sakhi.number} • ${getLocalizedGranthaName(sakhi.grantha, 'pb')}`
-                        : cardLanguage === 'en'
-                        ? `Sakhi #${sakhi.number} • ${getLocalizedGranthaName(sakhi.grantha, 'en')}`
-                        : `साखी #${sakhi.number} • ${getLocalizedGranthaName(sakhi.grantha, 'hi')}`}
-                    </span>
-                    {(() => {
-                      const [l1, l2] = formatCoupletIntoTwoLines(sakhi.text[cardLanguage] || sakhi.text.hi, cardLanguage);
-                      return (
-                        <>
-                          <p style={{ color: currentTheme.secondary }} className="font-serif font-black leading-relaxed text-xs sm:text-sm">
-                            {l1}
-                          </p>
-                          {l2 && (
-                            <p style={{ color: currentTheme.secondary }} className="font-serif font-black leading-relaxed text-xs sm:text-sm">
-                              {l2}
-                            </p>
+                      {/* Ornate double-line golden corner frame overlay (toggleable) */}
+                      {showBorder && (
+                        <svg
+                          viewBox="0 0 100 100"
+                          className="absolute inset-0 w-full h-full pointer-events-none z-[5]"
+                          preserveAspectRatio="none"
+                          aria-hidden="true"
+                        >
+                          <rect x="2.4" y="2.4" width="95.2" height="95.2" fill="none" stroke={currentTheme.accent || '#FACC15'} strokeWidth="0.9" />
+                          <rect x="4.4" y="4.4" width="91.2" height="91.2" fill="none" stroke={currentTheme.accent || '#FDE68A'} strokeWidth="0.35" opacity="0.78" />
+                          <path d="M 4.4 11 Q 5 5 11 4.4 M 89 4.4 Q 95 5 95.6 11 M 95.6 89 Q 95 95 89 95.6 M 11 95.6 Q 5 95 4.4 89" fill="none" stroke={currentTheme.accent || '#FDE047'} strokeWidth="0.5" />
+                        </svg>
+                      )}
+
+                      {isSwaroopSplit && currentTheme.imageSrc && (
+                        <div className="relative w-[38%] max-w-[140px] shrink-0 flex items-center justify-center">
+                          <div
+                            className="absolute inset-0 pointer-events-none rounded-full opacity-55 blur-xl"
+                            style={{
+                              background:
+                                'radial-gradient(circle, rgba(251,191,36,0.34) 0%, rgba(217,119,6,0.12) 48%, transparent 72%)',
+                            }}
+                          />
+                          <img
+                            src={currentTheme.imageSrc}
+                            alt={currentTheme.label}
+                            className="relative z-10 w-full h-auto max-h-[34vh] object-contain"
+                            style={{
+                              WebkitMaskImage:
+                                'radial-gradient(ellipse 84% 86% at 50% 48%, #000 58%, rgba(0,0,0,0.85) 74%, transparent 98%)',
+                              maskImage:
+                                'radial-gradient(ellipse 84% 86% at 50% 48%, #000 58%, rgba(0,0,0,0.85) 74%, transparent 98%)',
+                            }}
+                            onError={(e) => {
+                              (e.currentTarget as HTMLElement).style.display = 'none';
+                            }}
+                          />
+                        </div>
+                      )}
+
+                      <div className="relative z-10 flex-1 flex flex-col justify-start gap-2.5 min-w-0">
+                        {/* Header preview */}
+                        <div className="space-y-0.5 flex flex-col items-center">
+                          {!hideDupSatyanaam && (
+                            <SatyanaamBanner language={cardLanguage} size="sm" color={currentTheme.secondary} />
                           )}
-                          <p style={{ color: currentTheme.accent }} className="font-serif font-bold text-[11px] pt-0.5">
-                            {SACRED_SHARE_TEMPLATE.attribution[cardLanguage]}
+                          <span
+                            style={{ color: currentTheme.accent }}
+                            className="text-[11px] font-bold font-serif block opacity-90"
+                          >
+                            {translations[cardLanguage].bandichhorLabel}
+                          </span>
+                          <div
+                            style={{ backgroundColor: currentTheme.accent }}
+                            className="w-20 h-[1.5px] mx-auto opacity-50 my-1"
+                          />
+                        </div>
+
+                        {/* Couplet Body Preview */}
+                        <div className="space-y-1 py-0.5">
+                          <span
+                            style={{ color: currentTheme.accent }}
+                            className="text-[10px] font-mono font-bold tracking-wider uppercase block"
+                          >
+                            {customBadgeText
+                              ? customBadgeText
+                              : cardLanguage === 'pb'
+                              ? `ਸਾਖੀ #${sakhi.number} • ${getLocalizedGranthaName(sakhi.grantha, 'pb')}`
+                              : cardLanguage === 'en'
+                              ? `Sakhi #${sakhi.number} • ${getLocalizedGranthaName(sakhi.grantha, 'en')}`
+                              : `साखी #${sakhi.number} • ${getLocalizedGranthaName(sakhi.grantha, 'hi')}`}
+                          </span>
+                          {(() => {
+                            const [l1, l2] = formatCoupletIntoTwoLines(sakhi.text[cardLanguage] || sakhi.text.hi, cardLanguage);
+                            return (
+                              <>
+                                <p style={{ color: currentTheme.secondary }} className="font-serif font-black leading-relaxed text-xs sm:text-sm">
+                                  {l1}
+                                </p>
+                                {l2 && (
+                                  <p style={{ color: currentTheme.secondary }} className="font-serif font-black leading-relaxed text-xs sm:text-sm">
+                                    {l2}
+                                  </p>
+                                )}
+                                <p style={{ color: currentTheme.accent }} className="font-serif font-bold text-[11px] pt-0.5">
+                                  {SACRED_SHARE_TEMPLATE.attribution[cardLanguage]}
+                                </p>
+                              </>
+                            );
+                          })()}
+                        </div>
+
+                        {/* Bhavarth Box Preview */}
+                        <div
+                          style={{
+                            borderColor: currentTheme.accent,
+                            backgroundColor: cardDesign === 'oled' ? '#1F1F1F' : 'rgba(184, 120, 40, 0.08)',
+                          }}
+                          className="p-2 rounded-xl border text-left text-[11px] leading-relaxed"
+                        >
+                          <span
+                            style={{ color: currentTheme.accent }}
+                            className="font-bold block text-[10px] uppercase tracking-wider mb-0.5"
+                          >
+                            {translations[cardLanguage].bhavarthLabel}
+                          </span>
+                          <p className="line-clamp-3 font-serif opacity-90">
+                            {ensureSatguruKabirSaheb(sakhi.bhavarth[cardLanguage] || sakhi.bhavarth.hi)}
                           </p>
-                        </>
-                      );
-                    })()}
-                  </div>
+                        </div>
 
-                  {/* Bhavarth Box Preview */}
-                  <div
-                    style={{
-                      borderColor: currentTheme.accent,
-                      backgroundColor: cardDesign === 'oled' ? '#1F1F1F' : 'rgba(184, 120, 40, 0.05)',
-                    }}
-                    className="p-2 rounded-xl border text-left text-[11px] leading-relaxed"
-                  >
-                    <span
-                      style={{ color: currentTheme.accent }}
-                      className="font-bold block text-[10px] uppercase tracking-wider mb-0.5"
-                    >
-                      {translations[cardLanguage].bhavarthLabel}
-                    </span>
-                    <p className="line-clamp-3 font-serif opacity-90">
-                      {ensureSatguruKabirSaheb(sakhi.bhavarth[cardLanguage] || sakhi.bhavarth.hi)}
-                    </p>
-                  </div>
-
-                  {/* Clean Unified Footer Preview */}
-                  <div
-                    style={{ borderColor: currentTheme.accent }}
-                    className="pt-1.5 border-t border-dashed opacity-85 text-center text-[10px] font-serif space-y-0.5"
-                  >
-                    <p style={{ color: currentTheme.accent }} className="font-sans font-bold">
-                      {SACRED_SHARE_TEMPLATE.footer[cardLanguage].split('\n')[0]}
-                    </p>
-                    <div className="flex justify-center pt-0.5">
-                      <SahebBandagiFooter language={cardLanguage} size="sm" color={currentTheme.secondary} />
+                        {/* Clean Unified Footer Preview */}
+                        <div
+                          style={{ borderColor: currentTheme.accent }}
+                          className="pt-1.5 border-t border-dashed opacity-85 text-center text-[10px] font-serif space-y-0.5"
+                        >
+                          <p style={{ color: currentTheme.accent }} className="font-sans font-bold">
+                            {SACRED_SHARE_TEMPLATE.footer[cardLanguage].split('\n')[0]}
+                          </p>
+                          <div className="flex justify-center pt-0.5">
+                            <SahebBandagiFooter language={cardLanguage} size="sm" color={currentTheme.secondary} />
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </div>
+                  );
+                })()
               )}
             </div>
           )}
