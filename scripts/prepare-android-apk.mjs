@@ -7,11 +7,20 @@ const ANDROID_DIR = path.join(ROOT, 'android');
 const APP_DIR = path.join(ANDROID_DIR, 'app');
 const RES_DIR = path.join(APP_DIR, 'src', 'main', 'res');
 const ICON_CANDIDATES = [
+  path.join(ROOT, 'public', 'Saheb_world_icon.webp'),
+  path.join(ROOT, 'public', 'Saheb_world_icon.png'),
+  path.join(ROOT, 'public', 'Saheb_world_icon.jpg'),
+  path.join(ROOT, 'public', 'Saheb_World_icon.webp'),
+  path.join(ROOT, 'public', 'Saheb_World_icon.png'),
+  path.join(ROOT, 'public', 'Saheb_World_icon.jpg'),
+  path.join(ROOT, 'public', 'images', 'saheb_world_logo_main.webp'),
   path.join(ROOT, 'public', 'pwa-maskable-512x512.png'),
   path.join(ROOT, 'public', 'icon-512.png'),
   path.join(ROOT, 'public', '512x512.png'),
-  path.join(ROOT, 'public', 'images', 'saheb_world_logo_main.webp'),
-  path.join(ROOT, 'public', 'Saheb_World_icon.jpg'),
+  path.join(ROOT, 'src', 'assets', 'Saheb_world_icon.webp'),
+  path.join(ROOT, 'src', 'assets', 'Saheb_world_icon.png'),
+  path.join(ROOT, 'src', 'assets', 'Saheb_world_icon.jpg'),
+  path.join(ROOT, 'src', 'assets', 'Saheb_World_icon.jpg'),
 ];
 
 function resolveMasterIcon() {
