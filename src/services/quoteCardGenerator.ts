@@ -42,7 +42,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
   },
   maghar_dham: {
     id: 'maghar_dham',
-    label: 'शाही मरून व स्वर्ण (Imperial Maroon)',
+    label: 'सतगुरु कबीर साहेब — पावन ध्यान स्वरूप',
     bg: '#380910',
     text: '#FFFBEB',
     secondary: '#FDE68A',
@@ -132,7 +132,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
   },
   maghar_sunset_samadhi: {
     id: 'maghar_sunset_samadhi',
-    label: 'मगहर धाम — स्वर्णिम संध्या',
+    label: 'सतगुरु कबीर साहेब — पावन ध्यान स्वरूप',
     bg: '#240A02',
     text: '#FFFDF7',
     secondary: '#FDE68A',

@@ -390,16 +390,16 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
       category: 'dhams',
       title:
         activeLang === 'pb'
-          ? 'ਮਗਹਰ ਨਿਰਵਾਣ ਅਸਥਲੀ'
+          ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ — ਪਾਵਨ ਧਿਆਨ ਸਰੂਪ'
           : activeLang === 'en'
-          ? 'Maghar Nirvana Sthal'
-          : 'मगहर निर्वाण स्थली',
+          ? 'Satguru Kabir Saheb — Sacred Meditation Swaroop'
+          : 'सतगुरु कबीर साहेब — पावन ध्यान स्वरूप',
       sub:
         activeLang === 'pb'
-          ? 'ਸ਼ਾਂਤ ਸ਼ਵੇਤ ਗੁੰਬਦ, ਸੁਨਹਿਰੀ ਬਾਰਡਰ ਤੇ ਪ੍ਰਾਂਗਣ'
+          ? 'ਪਾਵਨ ਧਿਆਨ ਸਰੂਪ ਤੇ ਸੁਨਹਿਰੀ ਬਾਰਡਰ'
           : activeLang === 'en'
-          ? 'Peaceful Marble Domes & Golden Frame'
-          : 'शांत संगमरमर गुंबद, स्वर्ण बॉर्डर व प्रांगण',
+          ? 'Sacred Meditation Swaroop & Golden Lattice'
+          : 'पावन ध्यान स्वरूप व स्वर्ण फ्रेम',
       useProceduralCanvas: true,
       accent: '#F59E0B',
       previewGradient: 'linear-gradient(135deg, #1C0D05 0%, #481E09 50%, #B4571A 100%)',

@@ -97,7 +97,7 @@ export const QuoteCardModal: React.FC<QuoteCardModalProps> = ({
     },
     {
       id: 'maghar_dham',
-      label: cardLanguage === 'pb' ? 'ਮਗਹਰ ਪਾਵਨ ਸਮਾਧੀ' : cardLanguage === 'en' ? 'Maghar Nirvana Dham' : 'मगहर पावन समाधि स्थल',
+      label: cardLanguage === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ — ਪਾਵਨ ਧਿਆਨ ਸਰੂਪ' : cardLanguage === 'en' ? 'Satguru Kabir Saheb — Sacred Meditation Swaroop' : 'सतगुरु कबीर साहेब — पावन ध्यान स्वरूप',
       bg: '#180E08',
       text: '#FEF3C7',
     },
@@ -145,7 +145,7 @@ export const QuoteCardModal: React.FC<QuoteCardModalProps> = ({
     },
     {
       id: 'maghar_sunset_samadhi',
-      label: cardLanguage === 'pb' ? 'ਮਗਹਰ ਧਾਮ — ਸੁਨਹਿਰੀ ਸੰਧਿਆ' : cardLanguage === 'en' ? 'Maghar Dham — Golden Sunset' : 'मगहर धाम — स्वर्णिम संध्या',
+      label: cardLanguage === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ — ਪਾਵਨ ਧਿਆਨ ਸਰੂਪ' : cardLanguage === 'en' ? 'Satguru Kabir Saheb — Sacred Meditation Swaroop' : 'सतगुरु कबीर साहेब — पावन ध्यान स्वरूप',
       bg: '#240A02',
       text: '#FFFDF7',
     },

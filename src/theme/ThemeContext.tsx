@@ -223,8 +223,8 @@ export const GLOBAL_NATURE_PRESETS: GlobalNaturePreset[] = [
   {
     id: 'maghar_dham',
     category: 'dhams',
-    name: { hi: 'मगहर निर्वाण स्थली', pb: 'ਮਗਹਰ ਨਿਰਵਾਣ ਅਸਥਲੀ', en: 'Maghar Nirvana Sthal' },
-    sub: { hi: 'शांत संगमरमर गुंबद, स्वर्ण बॉर्डर व प्रांगण', pb: 'ਸ਼ਾਂਤ ਸ਼ਵੇਤ ਗੁੰਬਦ ਤੇ ਸੁਨਹਿਰੀ ਬਾਰਡਰ', en: 'Peaceful Marble Domes & Golden Frame' },
+    name: { hi: 'सतगुरु कबीर साहेब — पावन ध्यान स्वरूप', pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ — ਪਾਵਨ ਧਿਆਨ ਸਰੂਪ', en: 'Satguru Kabir Saheb — Sacred Meditation Swaroop' },
+    sub: { hi: 'पावन ध्यान स्वरूप व स्वर्ण फ्रेम', pb: 'ਪਾਵਨ ਧਿਆਨ ਸਰੂਪ ਤੇ ਸੁਨਹਿਰੀ ਬਾਰਡਰ', en: 'Sacred Meditation Swaroop & Golden Lattice' },
     accent: '#F59E0B',
     previewBg: magharDhamGradient,
   },
