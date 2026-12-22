@@ -1188,10 +1188,21 @@ ${cleanSakhi}
         }
       }
     }));
-    app.get('*', (req, res) => {
+    app.get('*', (req, res, next) => {
       res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
       res.setHeader('Pragma', 'no-cache');
-      res.sendFile(distIndexPath);
+      if (!fs.existsSync(distIndexPath)) {
+        const rootIndexPath = path.resolve(process.cwd(), 'index.html');
+        if (fs.existsSync(rootIndexPath)) {
+          return res.sendFile(rootIndexPath);
+        }
+        return res.status(503).send('Application bundle is refreshing, please reload shortly.');
+      }
+      res.sendFile(distIndexPath, (err) => {
+        if (err && !res.headersSent) {
+          next(err);
+        }
+      });
     });
   } else {
     app.get('/version.json', (_req, res) => {

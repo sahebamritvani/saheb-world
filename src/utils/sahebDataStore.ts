@@ -554,6 +554,57 @@ function stripDummySlot1FromRawJson(rawJson?: string): { rawJson: string; remove
   };
 }
 
+function sanitizeSlot1PrabhatRecord(rec: SlotStorageRecord): { rec: SlotStorageRecord; changed: boolean } {
+  if (rec.slotNumber !== 1) return { rec, changed: false };
+  let changed = false;
+
+  const isProtectedBatchId = (id: string): boolean =>
+    /^(prabhat|sandhya|gayatri|poono|chalisa|barahmasi|teesa)-/.test(id);
+
+  const rawOverrides = rec.overrides || {};
+  const nextOverrides: Record<string, Record<string, unknown>> = {};
+  for (const [k, v] of Object.entries(rawOverrides)) {
+    if (isProtectedBatchId(k) && !Array.isArray(v?.verses)) {
+      changed = true;
+      continue;
+    }
+    nextOverrides[k] = v;
+  }
+
+  const isLegacyProtectedTombstone = (t: string): boolean =>
+    isProtectedBatchId(t) ||
+    /^__title__:(prabhat|sandhya|gayatri|poono|chalisa|barahmasi|teesa):/.test(t);
+
+  const rawDeletedIds = Array.isArray(rec.deletedIds) ? rec.deletedIds : [];
+  const nextDeletedIds = rawDeletedIds.filter((t) => {
+    if (isLegacyProtectedTombstone(t)) {
+      changed = true;
+      return false;
+    }
+    return true;
+  });
+
+  const rawDeletedKeys = Array.isArray(rec.deletedKeys) ? rec.deletedKeys : [];
+  const nextDeletedKeys = rawDeletedKeys.filter((t) => {
+    if (isLegacyProtectedTombstone(t)) {
+      changed = true;
+      return false;
+    }
+    return true;
+  });
+
+  if (!changed) return { rec, changed: false };
+  return {
+    rec: {
+      ...rec,
+      overrides: nextOverrides,
+      deletedIds: nextDeletedIds,
+      deletedKeys: nextDeletedKeys,
+    },
+    changed: true,
+  };
+}
+
 function isLegacyPlaceholderSlotPayload(slotNum: number, rawJson?: string): boolean {
   if (!rawJson || !rawJson.trim()) return false;
   if (slotNum === 1) {
@@ -680,7 +731,7 @@ function parseAdminOverridesSource(raw: unknown): Map<number, SlotStorageRecord>
     if (!rawJsonStr && Object.keys(overridesObj).length === 0 && deleted.length === 0) {
       continue;
     }
-    result.set(slotNum, {
+    const baseRec: SlotStorageRecord = {
       slotNumber: slotNum,
       slotId,
       rawJson: rawJsonStr,
@@ -689,7 +740,12 @@ function parseAdminOverridesSource(raw: unknown): Map<number, SlotStorageRecord>
       deletedKeys: deleted,
       itemCount,
       updatedAt: typeof vObj.updatedAt === 'number' ? vObj.updatedAt : Date.now(),
-    });
+    };
+    const finalRec = slotNum === 1 ? sanitizeSlot1PrabhatRecord(baseRec).rec : baseRec;
+    if (!finalRec.rawJson && Object.keys(finalRec.overrides || {}).length === 0 && (finalRec.deletedIds || []).length === 0) {
+      continue;
+    }
+    result.set(slotNum, finalRec);
   }
   return result;
 }
@@ -1971,25 +2027,48 @@ function hydrateSyncFromLocalStorage(): void {
       }
     }
 
-    // Boot sanitization: purge any cached dummy or obsolete legacy pre-clean Nitnem entries for Slot #1 in localStorage while preserving canonical NITNEM_SECTION_STUBS
+    // Boot sanitization: purge any cached dummy, obsolete legacy pre-clean Nitnem entries, or flat prabhat-* summary shortcuts for Slot #1 in localStorage while preserving canonical NITNEM_SECTION_STUBS
+    let slot1SanitizedMirrorNeeded = false;
+    const devSlot1 = adminDeviceOverridesMemory.get(1);
+    if (devSlot1) {
+      const sanDev = sanitizeSlot1PrabhatRecord(devSlot1);
+      if (sanDev.changed) {
+        adminDeviceOverridesMemory.set(1, sanDev.rec);
+        slot1SanitizedMirrorNeeded = true;
+      }
+    }
     const slot1Mem = slotStoreMemory.get(1);
-    if (slot1Mem?.rawJson) {
-      const cleaned = stripDummySlot1FromRawJson(slot1Mem.rawJson);
-      const rawItems = extractRawItemsFromJson(cleaned.rawJson);
-      const nonLegacyItems = rawItems.filter((it) => {
-        const id = String(it?.id || '').trim();
-        return !isObsoleteLegacyNitnemId(id);
-      });
-      const removedLegacy = rawItems.length - nonLegacyItems.length;
-      if (cleaned.removed > 0 || removedLegacy > 0) {
-        const nextSlot1: SlotStorageRecord = {
-          ...slot1Mem,
-          rawJson: nonLegacyItems.length > 0 ? JSON.stringify(nonLegacyItems, null, 2) : '',
-          itemCount: nonLegacyItems.length,
-          updatedAt: Math.max(slot1Mem.updatedAt || 0, Date.now()),
-        };
+    if (slot1Mem) {
+      let nextSlot1 = slot1Mem;
+      const sanPrabhat = sanitizeSlot1PrabhatRecord(nextSlot1);
+      if (sanPrabhat.changed) {
+        nextSlot1 = sanPrabhat.rec;
+        slot1SanitizedMirrorNeeded = true;
+      }
+      if (nextSlot1.rawJson) {
+        const cleaned = stripDummySlot1FromRawJson(nextSlot1.rawJson);
+        const rawItems = extractRawItemsFromJson(cleaned.rawJson);
+        const nonLegacyItems = rawItems.filter((it) => {
+          const id = String(it?.id || '').trim();
+          return !isObsoleteLegacyNitnemId(id);
+        });
+        const removedLegacy = rawItems.length - nonLegacyItems.length;
+        if (cleaned.removed > 0 || removedLegacy > 0) {
+          nextSlot1 = {
+            ...nextSlot1,
+            rawJson: nonLegacyItems.length > 0 ? JSON.stringify(nonLegacyItems, null, 2) : '',
+            itemCount: nonLegacyItems.length,
+            updatedAt: Math.max(nextSlot1.updatedAt || 0, Date.now()),
+          };
+          slot1SanitizedMirrorNeeded = true;
+        }
+      }
+      if (slot1SanitizedMirrorNeeded) {
         slotStoreMemory.set(1, nextSlot1);
       }
+    }
+    if (slot1SanitizedMirrorNeeded) {
+      syncLocalStorageMirror();
     }
     const legacySlot1Key = `${SAHEB_LEGACY_SLOT_PREFIX}slot-1-nitnem`;
     const legacySlot1Val = localStorage.getItem(legacySlot1Key);
@@ -3554,15 +3633,22 @@ export async function hydrateSahebMasterStore(): Promise<void> {
             const val = cursor.value as SlotStorageRecord | undefined;
             if (val && typeof val.slotNumber === 'number') {
               let incomingVal = val;
-              if (val.slotNumber === 1 && val.rawJson) {
-                const cleaned = stripDummySlot1FromRawJson(val.rawJson);
-                if (cleaned.removed > 0) {
-                  incomingVal = {
-                    ...val,
-                    rawJson: cleaned.rawJson,
-                    itemCount: cleaned.itemCount,
-                  };
+              if (val.slotNumber === 1) {
+                const sanPrabhat = sanitizeSlot1PrabhatRecord(incomingVal);
+                if (sanPrabhat.changed) {
+                  incomingVal = sanPrabhat.rec;
                   changed = true;
+                }
+                if (incomingVal.rawJson) {
+                  const cleaned = stripDummySlot1FromRawJson(incomingVal.rawJson);
+                  if (cleaned.removed > 0) {
+                    incomingVal = {
+                      ...incomingVal,
+                      rawJson: cleaned.rawJson,
+                      itemCount: cleaned.itemCount,
+                    };
+                    changed = true;
+                  }
                 }
               }
               const existing = slotStoreMemory.get(incomingVal.slotNumber);

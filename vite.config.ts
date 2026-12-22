@@ -246,6 +246,7 @@ export default defineConfig(({ command }) => {
       },
     },
     build: {
+      outDir: 'dist',
       target: 'esnext',
       modulePreload: false,
       chunkSizeWarningLimit: 12000,

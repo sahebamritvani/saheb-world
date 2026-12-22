@@ -344,6 +344,14 @@ function applyAdminOverrideToSection(
   )
     .map((l) => stripSmartPasteTags(String(l)))
     .filter(Boolean);
+  const linesPbRaw =
+    !Array.isArray(rawLines) && Array.isArray(rawLines?.pb)
+      ? rawLines.pb.map((l) => stripSmartPasteTags(String(l))).filter(Boolean)
+      : [];
+  const linesEnRaw =
+    !Array.isArray(rawLines) && Array.isArray(rawLines?.en)
+      ? rawLines.en.map((l) => stripSmartPasteTags(String(l))).filter(Boolean)
+      : [];
 
   const bhObj = ov.bhavarth as Record<string, string> | string | undefined;
   const bhHi = stripSmartPasteTags(typeof bhObj === 'string' ? bhObj : bhObj?.hi || '');
@@ -416,11 +424,22 @@ function applyAdminOverrideToSection(
       ? ov.audioUrl.trim()
       : undefined;
 
+  const rawOvVerses = Array.isArray(ov.verses) ? (ov.verses as NitnemVersePair[]) : null;
+  const isProtectedCleanFlatOverride =
+    /^(prabhat|sandhya|gayatri|poono|chalisa|barahmasi|teesa)-/.test(sec.id) &&
+    sec.verses.length > 0 &&
+    !rawOvVerses;
+
   return {
     ...sec,
     title: { hi: titleHi, pb: titlePb, en: titleEn },
     ...(audioUrl ? { audioUrl } : {}),
-    ...(linesHi.length > 0
+    ...(rawOvVerses && rawOvVerses.length > 0
+      ? {
+          totalVerses: rawOvVerses.length,
+          verses: rawOvVerses,
+        }
+      : !isProtectedCleanFlatOverride && linesHi.length > 0
       ? {
           totalVerses: 1,
           verses: [
@@ -429,8 +448,8 @@ function applyAdminOverrideToSection(
               type: 'sakhi' as const,
               lines: {
                 hi: linesHi,
-                pb: linesHi.map((l) => devanagariToGurmukhi(l)),
-                en: linesHi,
+                pb: linesPbRaw.length === linesHi.length ? linesPbRaw : linesHi.map((l) => devanagariToGurmukhi(l)),
+                en: linesEnRaw.length === linesHi.length ? linesEnRaw : linesHi,
               },
               ...(parsedShabdarth ? { shabdarth: parsedShabdarth } : {}),
               bhavarth: {
