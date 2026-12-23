@@ -2,6 +2,7 @@ import {
   ADMIN_GRANTH_SLOTS,
   AdminGranthSlotId,
   getNitnemCompositeKey,
+  getScopeFromCategoryId,
   getSlotRawJson,
   inferNitnemScopeForEntry,
   injectSlotJson,
@@ -55,6 +56,20 @@ export interface SmartPasteSlotMismatchInfo {
   selectedSlotId: AdminGranthSlotId;
   mismatchedSlots: Array<{ slotNumber: number; slotId: AdminGranthSlotId; label: string }>;
   totalBlocks: number;
+}
+
+export interface SmartPasteChapterConflictItem {
+  slotNumber: number;
+  slotId: AdminGranthSlotId;
+  chapterNumber: number;
+  existingTitle: string;
+  suggestedChapterNumber: number;
+  blockLabel: string;
+}
+
+export interface SmartPasteChapterConflictInfo {
+  hasConflicts: boolean;
+  conflicts: SmartPasteChapterConflictItem[];
 }
 
 interface ParsedBlockData {
@@ -406,6 +421,163 @@ export function inspectSmartPasteSlotMismatches(
     selectedSlotId: selectedMeta.id,
     mismatchedSlots,
     totalBlocks: rawBlocks.length,
+  };
+}
+
+function parseExistingSlotItemsArray(existingRaw: string): Record<string, unknown>[] {
+  try {
+    if (!existingRaw || !existingRaw.trim()) return [];
+    const p = JSON.parse(existingRaw);
+    if (Array.isArray(p)) return p as Record<string, unknown>[];
+    if (p && typeof p === 'object') {
+      const po = p as Record<string, unknown>;
+      if (Array.isArray(po.chapters)) return po.chapters as Record<string, unknown>[];
+      if (Array.isArray(po.sections)) return po.sections as Record<string, unknown>[];
+      if (Array.isArray(po.verses)) return po.verses as Record<string, unknown>[];
+      if (Array.isArray(po.items)) return po.items as Record<string, unknown>[];
+      return [po];
+    }
+  } catch {}
+  return [];
+}
+
+function extractItemTitleText(it: Record<string, unknown>): string {
+  const t = it.title;
+  if (typeof t === 'string' && t.trim()) return stripSmartPasteTags(t).trim();
+  if (t && typeof t === 'object') {
+    const o = t as Record<string, unknown>;
+    const val = o.hi || o.en || o.pb || '';
+    if (typeof val === 'string' && val.trim()) return stripSmartPasteTags(val).trim();
+  }
+  const tHi = it.titleHi;
+  if (typeof tHi === 'string' && tHi.trim()) return stripSmartPasteTags(tHi).trim();
+  return '';
+}
+
+function extractItemChapterOrOrder(it: Record<string, unknown>, tType: string, isSlot6: boolean): number {
+  if (isSlot6) return Number(it.number || 0) || 0;
+  if (tType === 'sggs_shabad') return Number(it.chapterNum ?? it.chapterNumber ?? it.chapter ?? 0) || 0;
+  if (tType === 'rehatnama') return Number(it.ruleNumber ?? it.chapterNumber ?? it.order ?? 0) || 0;
+  if (tType === 'acharya_parampara') return Number(it.vanshNumber ?? it.chapterNumber ?? it.order ?? 0) || 0;
+  if (tType === 'sakhi_11step') return Number(it.sakhiNumber ?? it.chapterNumber ?? it.order ?? 0) || 0;
+  return (
+    Number(it.chapterNumber ?? it.chapter ?? it.order ?? it.orderNumber ?? it.number ?? 0) || 0
+  );
+}
+
+function extractBlockExplicitChapterNum(fields: Record<string, string>, tType: string, isSlot6: boolean): number {
+  const raw = isSlot6
+    ? fields.ORDER || fields.NUM || fields.INDEX || ''
+    : tType === 'sggs_shabad'
+    ? fields.CHAPTER || fields.CHAPTER_NUM || fields.CHAPTER_NUMBER || fields.CH || fields.ADHYAY || ''
+    : tType === 'rehatnama'
+    ? fields.RULE || fields.RULE_NUM || fields.CHAPTER || fields.ORDER || fields.NUM || ''
+    : tType === 'acharya_parampara'
+    ? fields.VANSH || fields.CHAPTER || fields.ORDER || fields.NUM || ''
+    : tType === 'sakhi_11step'
+    ? fields.SAKHI || fields.SAKHI_NUM || fields.CHAPTER || fields.ORDER || fields.NUM || ''
+    : fields.CHAPTER ||
+      fields.CHAPTER_NUM ||
+      fields.CHAPTER_NUMBER ||
+      fields.CH ||
+      fields.ADHYAY ||
+      fields.ORDER ||
+      fields.NUM ||
+      fields.INDEX ||
+      '';
+  const parsed = Number(toAsciiDigits(String(raw || '').trim()));
+  return Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : 0;
+}
+
+export function inspectSmartPasteChapterConflicts(
+  rawText: string,
+  selectedSlotId: AdminGranthSlotId,
+  options?: {
+    forceTargetSlot?: boolean;
+    slot33SubMode?: Slot33SubMode;
+  }
+): SmartPasteChapterConflictInfo {
+  const cleaned = (rawText || '').trim();
+  if (!cleaned) return { hasConflicts: false, conflicts: [] };
+
+  const rawBlocks = splitSmartPasteRawBlocks(cleaned);
+  if (rawBlocks.length === 0) return { hasConflicts: false, conflicts: [] };
+
+  const grouped = new Map<AdminGranthSlotId, ParsedBlockData[]>();
+  rawBlocks.forEach((blk) => {
+    const parsed = parseBlockTags(blk);
+    const slotHint = parsed.fields.SLOT || parsed.fields.TARGET_SLOT || '';
+    const resolved = options?.forceTargetSlot
+      ? normalizeFallbackSlot(selectedSlotId)
+      : resolveSmartSlotId(slotHint, selectedSlotId);
+    if (!grouped.has(resolved.slotId)) grouped.set(resolved.slotId, []);
+    grouped.get(resolved.slotId)!.push(parsed);
+  });
+
+  const conflicts: SmartPasteChapterConflictItem[] = [];
+
+  for (const [slotId, blocks] of grouped.entries()) {
+    const slotMeta = ADMIN_GRANTH_SLOTS.find((s) => s.id === slotId);
+    const slotNumber = slotMeta?.slotNumber || 1;
+    const tType = getTemplateTypeForSlot(slotNumber, options?.slot33SubMode || 'sakhi_11step');
+    if (tType === 'no_paste' || tType === 'quiz' || tType === 'media') continue;
+
+    const isSlot6 = slotId === 'slot-6-ulatbaasi';
+    const existingRaw = getSlotRawJson(slotId);
+    const existingItems = isSlot6
+      ? (parseSlot6RawToItems(existingRaw) as unknown as Record<string, unknown>[])
+      : parseExistingSlotItemsArray(existingRaw);
+
+    if (existingItems.length === 0) continue;
+
+    const usedNumbers = new Set<number>();
+    let maxExisting = 0;
+    const numToTitle = new Map<number, string>();
+
+    existingItems.forEach((it) => {
+      const n = extractItemChapterOrOrder(it, tType, isSlot6);
+      if (n > 0) {
+        usedNumbers.add(n);
+        if (n > maxExisting) maxExisting = n;
+        if (!numToTitle.has(n)) {
+          numToTitle.set(n, extractItemTitleText(it) || `Chapter #${n}`);
+        }
+      }
+    });
+
+    blocks.forEach((parsed, idx) => {
+      const chNum = extractBlockExplicitChapterNum(parsed.fields, tType, isSlot6);
+      if (!chNum || !usedNumbers.has(chNum)) {
+        if (chNum > 0) {
+          usedNumbers.add(chNum);
+          if (chNum > maxExisting) maxExisting = chNum;
+        }
+        return;
+      }
+      let nextFree = maxExisting + 1;
+      while (usedNumbers.has(nextFree)) nextFree++;
+      usedNumbers.add(nextFree);
+      if (nextFree > maxExisting) maxExisting = nextFree;
+
+      const blockLabel =
+        stripSmartPasteTags(
+          parsed.fields.TITLE_HI || parsed.fields.TITLE || parsed.fields.TITLE_EN || `Block #${idx + 1}`
+        ).trim() || `Block #${idx + 1}`;
+
+      conflicts.push({
+        slotNumber,
+        slotId,
+        chapterNumber: chNum,
+        existingTitle: numToTitle.get(chNum) || `Chapter #${chNum}`,
+        suggestedChapterNumber: nextFree,
+        blockLabel,
+      });
+    });
+  }
+
+  return {
+    hasConflicts: conflicts.length > 0,
+    conflicts,
   };
 }
 
@@ -1643,6 +1815,8 @@ export async function executeSmartMultiSlotPaste(
   options?: {
     forceTargetSlot?: boolean;
     slot33SubMode?: Slot33SubMode;
+    overwriteExistingChapter?: boolean;
+    autoIncrementChapters?: boolean;
   }
 ): Promise<SmartPasteExecutionResult> {
   const cleaned = (rawText || '').trim();
@@ -1685,6 +1859,9 @@ export async function executeSmartMultiSlotPaste(
 
   let totalSaved = 0;
   const touched: AdminGranthSlotId[] = [];
+  const autoIncrementNotes: string[] = [];
+  const shouldOverwrite = Boolean(options?.overwriteExistingChapter);
+  const shouldAutoIncrement = Boolean(options?.autoIncrementChapters) && !shouldOverwrite;
   let blockedNoPasteNote = '';
 
   for (const [slotId, blockEntries] of groupedBySlot.entries()) {
@@ -1706,9 +1883,15 @@ export async function executeSmartMultiSlotPaste(
 
       blockEntries.forEach(({ parsed }, idx) => {
         const { fields } = parsed;
-        const orderNum =
+        let orderNum =
           Number(toAsciiDigits(fields.ORDER || fields.NUM || fields.INDEX || '')) ||
           nextList.reduce((m, it) => Math.max(m, it.number), 250) + idx + 1;
+        if (shouldAutoIncrement && nextList.some((it) => it.number === orderNum)) {
+          const origNum = orderNum;
+          const maxNum = nextList.reduce((m, it) => Math.max(m, it.number), 0);
+          orderNum = maxNum + 1;
+          autoIncrementNotes.push(`#${origNum}→#${orderNum}`);
+        }
         const titleHi = purifyUlatbansiSacredSpelling(
           stripSmartPasteTags(fields.TITLE_HI || fields.TITLE || `उलटबांसी #${orderNum}`),
           'hi'
@@ -1794,8 +1977,23 @@ export async function executeSmartMultiSlotPaste(
       const savedSummaries: string[] = [];
       blockEntries.forEach(({ parsed, sggsChapterNum }) => {
         const built = buildSggsItemFromFields(parsed.fields, 'slot-8-sggs', merged.length, sggsChapterNum, parsed.rawBlock);
-        const chNum = Number(built.chapterNum || built.chapterNumber || 1);
+        let chNum = Number(built.chapterNum || built.chapterNumber || 1);
         const shabNum = Number(built.order || built.shabadNumber || 1);
+        if (
+          shouldAutoIncrement &&
+          merged.some((it) => Number(it.chapterNum || it.chapterNumber || 1) === chNum)
+        ) {
+          const origCh = chNum;
+          const maxCh = merged.reduce(
+            (m, it) => Math.max(m, Number(it.chapterNum || it.chapterNumber || 0)),
+            0
+          );
+          chNum = maxCh + 1;
+          built.chapterNum = chNum;
+          built.chapterNumber = chNum;
+          built.chapter = chNum;
+          autoIncrementNotes.push(`Ch #${origCh}→#${chNum}`);
+        }
         built.id = `slot-8-sggs-ch${chNum}-sh${shabNum}`;
 
         const existingIdx = merged.findIndex((it) => {
@@ -1806,7 +2004,7 @@ export async function executeSmartMultiSlotPaste(
           return false;
         });
 
-        if (existingIdx >= 0) {
+        if (existingIdx >= 0 && !shouldAutoIncrement) {
           merged[existingIdx] = { ...merged[existingIdx], ...built };
         } else {
           merged.push(built);
@@ -1951,7 +2149,33 @@ export async function executeSmartMultiSlotPaste(
         return false;
       });
 
-      if (existingIdx >= 0) {
+      if (existingIdx >= 0 && shouldAutoIncrement) {
+        const origNum = extractItemChapterOrOrder(builtObj, tType, false);
+        const maxNum = nextItems.reduce(
+          (m, it) => Math.max(m, extractItemChapterOrOrder(it, tType, false)),
+          0
+        );
+        const nextNum = Math.max(maxNum + 1, origNum + 1);
+        if (builtObj.chapterNumber !== undefined) builtObj.chapterNumber = nextNum;
+        if (builtObj.chapter !== undefined) builtObj.chapter = nextNum;
+        if (builtObj.order !== undefined) builtObj.order = nextNum;
+        if (builtObj.orderNumber !== undefined) builtObj.orderNumber = nextNum;
+        if (builtObj.number !== undefined) builtObj.number = nextNum;
+        if (tType === 'rehatnama') builtObj.ruleNumber = nextNum;
+        if (tType === 'acharya_parampara') builtObj.vanshNumber = nextNum;
+        if (tType === 'sakhi_11step') builtObj.sakhiNumber = nextNum;
+        if (tType === 'nitnem') {
+          const scopeStr = String(builtObj.majorCategoryId || builtObj.sectionId || 'prabhat');
+          const keyTitle = extractItemTitleText(builtObj) || String(nextNum);
+          builtObj.compositeKey = getNitnemCompositeKey(
+            getScopeFromCategoryId(scopeStr),
+            `${keyTitle} #${nextNum}`
+          );
+        }
+        builtObj.id = `${slotId}-auto-${nextNum}-${Date.now()}-${idx}`;
+        if (origNum > 0) autoIncrementNotes.push(`#${origNum}→#${nextNum}`);
+        nextItems.push(builtObj);
+      } else if (existingIdx >= 0) {
         const keepCanonicalId =
           typeof builtObj.id === 'string' && /^\d+_vani_\d+_\d+$/i.test(builtObj.id)
             ? builtObj.id
@@ -1986,10 +2210,15 @@ export async function executeSmartMultiSlotPaste(
     };
   }
 
+  const autoNote =
+    autoIncrementNotes.length > 0
+      ? ` (Auto-incremented: ${autoIncrementNotes.slice(0, 5).join(', ')})`
+      : '';
+
   return {
     ok: true,
     savedCount: totalSaved,
     slotsTouched: touched,
-    summaryHi: `✨ जादुई सेव सफल! ${touched.length} स्लॉट(स) में ${totalSaved} प्रविष्टियाँ सटीक क्रम में सहेजी गईं!`,
+    summaryHi: `✨ जादुई सेव सफल! ${touched.length} स्लॉट(स) में ${totalSaved} प्रविष्टियाँ सटीक क्रम में सहेजी गईं!${autoNote}`,
   };
 }

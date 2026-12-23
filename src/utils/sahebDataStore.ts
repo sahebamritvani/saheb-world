@@ -2517,6 +2517,60 @@ export async function ensureSlotBuiltinsLoaded(slotOrId: number | string): Promi
             sggsReference: v.sggsReference,
           }))
         );
+      } else if (slotNum === 9) {
+        const mod = await import('../data/granths/karNainonDeedar');
+        registerBuiltinSlotItems(
+          9,
+          mod.KAR_NAINON_DEEDAR_VERSES.map((v, idx) => ({
+            id: v.id || `knd-${idx + 1}`,
+            order: idx + 1,
+            sectionId: 'kar-nainon-deedar',
+            title: {
+              hi: idx === 0 ? 'कर नैनों दीदार — टेक' : `कर नैनों दीदार — पद #${idx}`,
+              pb: idx === 0 ? 'ਕਰ ਨੈਨੋ ਦੀਦਾਰ — ਟੇਕ' : `ਕਰ ਨੈਨੋ ਦੀਦਾਰ — ਪਦ #${idx}`,
+              en: idx === 0 ? 'Kar Nainon Deedar — Refrain' : `Kar Nainon Deedar — Verse #${idx}`,
+            },
+            lines: v.lines,
+            bhavarth: v.bhavarth,
+            ...(v.spiritualEssence ? { spiritualEssence: v.spiritualEssence } : {}),
+          }))
+        );
+      } else if (slotNum === 10) {
+        const mod = await import('../data/granths/santoShabdaiShabd');
+        registerBuiltinSlotItems(
+          10,
+          mod.SANTO_SHABDAI_SHABD_VERSES.map((v, idx) => ({
+            id: v.id || `ssss-${idx + 1}`,
+            order: idx + 1,
+            sectionId: 'santo-shabdai-shabd',
+            title: {
+              hi: idx === 0 ? 'संतो शब्दई शब्द बखाना — टेक' : `संतो शब्दई शब्द बखाना — पद #${idx}`,
+              pb: idx === 0 ? 'ਸੰਤੋ ਸ਼ਬਦਈ ਸ਼ਬਦ ਬਖਾਨਾ — ਟੇਕ' : `ਸੰਤੋ ਸ਼ਬਦਈ ਸ਼ਬਦ ਬਖਾਨਾ — ਪਦ #${idx}`,
+              en: idx === 0 ? 'Santo Shabdai Shabd — Refrain' : `Santo Shabdai Shabd — Verse #${idx}`,
+            },
+            lines: v.lines,
+            bhavarth: v.bhavarth,
+            ...(v.spiritualEssence ? { spiritualEssence: v.spiritualEssence } : {}),
+          }))
+        );
+      } else if (slotNum === 11) {
+        const mod = await import('../data/satyanaamDohas');
+        registerBuiltinSlotItems(
+          11,
+          mod.SATYANAAM_SACRED_DOHAS.map((d, idx) => ({
+            id: d.id,
+            order: idx + 1,
+            sectionId: 'satyanaam-dohas',
+            title: d.label,
+            lines: {
+              hi: [...d.lines.hi],
+              pb: [...d.lines.pb],
+              en: [...d.lines.en],
+            },
+            bhavarth: d.bhavarth,
+            englishTranslation: d.meaningEn,
+          }))
+        );
       } else if (slotNum === 12) {
         const mod = await import('../data/specialSlotBuiltins');
         registerBuiltinSlotItems(12, mod.BUILTIN_AMRITVANI_ENTRIES as unknown as Array<Record<string, unknown>>);
@@ -2690,6 +2744,27 @@ export async function ensureSlotBuiltinsLoaded(slotOrId: number | string): Promi
               en: [r.ruleText.en],
             },
             bhavarth: r.commentary,
+          }))
+        );
+      } else if (slotNum === 60) {
+        const mod = await import('./sharedMediaPool');
+        registerBuiltinSlotItems(
+          60,
+          mod.SACRED_WALLPAPER_POOL_SEED.map((w) => ({
+            id: w.id,
+            order: w.order,
+            sectionId: mod.getWallpaperCategory(w),
+            title: w.title,
+            lines: {
+              hi: [w.subtitle.hi],
+              pb: [w.subtitle.pb],
+              en: [w.subtitle.en],
+            },
+            subtitle: w.subtitle,
+            bhavarth: w.subtitle,
+            mediaType: 'image',
+            imageUrl: w.imageUrl,
+            tags: w.tags,
           }))
         );
       }

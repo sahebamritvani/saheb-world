@@ -12,6 +12,7 @@ import {
   setCustomAdminPin,
   resetCustomAdminPin,
   hasCustomAdminPin,
+  isAdminInjectorBuildEnabled,
 } from '../services/adminAuth';
 import { OPEN_ADMIN_INJECTOR_EVENT } from '../services/adminSlotInjectorStore';
 import { auth } from '../lib/firebase';
@@ -171,7 +172,9 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
       setTimeout(() => {
         setStatusNotice(null);
         onClose();
-        window.dispatchEvent(new CustomEvent(OPEN_ADMIN_INJECTOR_EVENT));
+        if (isAdminInjectorBuildEnabled()) {
+          window.dispatchEvent(new CustomEvent(OPEN_ADMIN_INJECTOR_EVENT));
+        }
       }, 350);
     } else {
       let nextAttempts = 1;
@@ -452,28 +455,30 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                 </button>
               )}
 
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  window.dispatchEvent(new CustomEvent(OPEN_ADMIN_INJECTOR_EVENT));
-                }}
-                style={{
-                  backgroundColor: theme.stepActiveBg,
-                  borderColor: theme.accentGold,
-                  color: theme.sacredMaroon,
-                }}
-                className="w-full min-h-[44px] py-2.5 px-4 rounded-xl border text-xs sm:text-sm font-bold font-serif transition cursor-pointer flex items-center justify-center gap-2 hover:brightness-95"
-              >
-                <Database className="w-4 h-4 text-amber-600 shrink-0" />
-                <span>
-                  {language === 'pb'
-                    ? 'ਪ੍ਰਸ਼ਾਸਕ ਟੂਲ (Authorized Admin Panel) ਖੋਲ੍ਹੋ'
-                    : language === 'en'
-                    ? 'Open Admin Tools & Panel'
-                    : 'प्रशासक टूल (Authorized Admin Panel) खोलें'}
-                </span>
-              </button>
+              {isAdminInjectorBuildEnabled() && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    window.dispatchEvent(new CustomEvent(OPEN_ADMIN_INJECTOR_EVENT));
+                  }}
+                  style={{
+                    backgroundColor: theme.stepActiveBg,
+                    borderColor: theme.accentGold,
+                    color: theme.sacredMaroon,
+                  }}
+                  className="w-full min-h-[44px] py-2.5 px-4 rounded-xl border text-xs sm:text-sm font-bold font-serif transition cursor-pointer flex items-center justify-center gap-2 hover:brightness-95"
+                >
+                  <Database className="w-4 h-4 text-amber-600 shrink-0" />
+                  <span>
+                    {language === 'pb'
+                      ? 'ਪ੍ਰਸ਼ਾਸਕ ਟੂਲ (Authorized Admin Panel) ਖੋਲ੍ਹੋ'
+                      : language === 'en'
+                      ? 'Open Admin Tools & Panel'
+                      : 'प्रशासक टूल (Authorized Admin Panel) खोलें'}
+                  </span>
+                </button>
+              )}
 
               {showPinSetup ? (
                 renderPinSetupSection()
@@ -537,7 +542,9 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                     <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-amber-600 opacity-70 pointer-events-none" />
                     <input
                       type="password"
-                      inputMode="numeric"
+                      inputMode="text"
+                      autoCapitalize="none"
+                      autoCorrect="off"
                       autoComplete="off"
                       disabled={lockRemainingSec > 0}
                       value={passkeyInput}

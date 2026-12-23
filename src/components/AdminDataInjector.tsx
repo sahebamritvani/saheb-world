@@ -84,7 +84,9 @@ import {
 } from '../services/adminSlotInjectorStore';
 import {
   executeSmartMultiSlotPaste,
+  inspectSmartPasteChapterConflicts,
   inspectSmartPasteSlotMismatches,
+  SmartPasteChapterConflictInfo,
   SmartPasteSlotMismatchInfo,
 } from '../services/smartPasteParser';
 import {
@@ -164,9 +166,11 @@ import {
 import { OfflineMediaImage } from './OfflineMediaImage';
 import {
   isAdminAuthenticated,
+  isAdminInjectorBuildEnabled,
   setAdminAuthenticated,
   isFirebaseAdminVerified,
 } from '../services/adminAuth';
+import { MiniDuplicateSahebEditor } from './MiniDuplicateSahebEditor';
 import { SAKHI_SANGRAH_ANG_METADATA } from '../data/granths/masterGranthIndex';
 import { KABIR_SAGAR_BODHS } from '../data/granths/kabirSagar';
 import { BIJAK_11_SECTIONS } from '../data/granths/bijakGranth';
@@ -984,6 +988,9 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
   const [isSmartSaving, setIsSmartSaving] = useState<boolean>(false);
   const [slot33SubMode, setSlot33SubMode] = useState<Slot33SubMode>('sakhi_11step');
   const [smartPasteMismatchInfo, setSmartPasteMismatchInfo] = useState<SmartPasteSlotMismatchInfo | null>(null);
+  const [smartPasteConflictInfo, setSmartPasteConflictInfo] = useState<SmartPasteChapterConflictInfo | null>(null);
+  const [overwriteExistingChapter, setOverwriteExistingChapter] = useState<boolean>(false);
+  const [injectorViewMode, setInjectorViewMode] = useState<'mini_editor' | 'classic_tools'>('mini_editor');
   const [blankTemplateCopiedFeedback, setBlankTemplateCopiedFeedback] = useState<boolean>(false);
   const [isBackingUp, setIsBackingUp] = useState<boolean>(false);
   const [isRestoringBackup, setIsRestoringBackup] = useState<boolean>(false);
@@ -1349,7 +1356,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
   };
 
   useEffect(() => {
-    if (isOpen && (!isAdmin || (import.meta.env.PROD && !isAdminAuthenticated()))) {
+    if (isOpen && (!isAdmin || !isAdminInjectorBuildEnabled() || (import.meta.env.PROD && !isAdminAuthenticated()))) {
       onClose();
     }
   }, [isOpen, isAdmin, onClose]);
@@ -1796,7 +1803,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
     });
   }, [isUlatbansiSlot, ulatbansiUnifiedList, ulatbansiRealmFilter, ulatbansiItemSearch]);
 
-  if (!isOpen || !isAdmin || (import.meta.env.PROD && !isAdminAuthenticated())) return null;
+  if (!isOpen || !isAdmin || !isAdminInjectorBuildEnabled() || (import.meta.env.PROD && !isAdminAuthenticated())) return null;
 
   const showSuccessToast = (msg: string) => {
     setToastMessage(msg);
@@ -3434,21 +3441,41 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
     refreshUnifiedSlotState(selectedSlotMeta.slotNumber);
   };
 
-  const handleRunSmartPaste = async (mode: 'default' | 'force-selected' | 'allow-switch' = 'default') => {
+  const handleRunSmartPaste = async (
+    mode: 'default' | 'force-selected' | 'allow-switch' = 'default',
+    conflictMode?: 'prompt' | 'auto-increment' | 'overwrite'
+  ) => {
     setActionError(null);
     if (mode === 'default') {
       const mismatch = inspectSmartPasteSlotMismatches(smartPasteInput, selectedSlotId);
       if (mismatch.hasMismatch) {
         setSmartPasteMismatchInfo(mismatch);
+        setSmartPasteConflictInfo(null);
+        return;
+      }
+    }
+    const effectiveOverwrite = conflictMode === 'overwrite' || overwriteExistingChapter;
+    const effectiveAutoInc = conflictMode === 'auto-increment';
+    if (!effectiveOverwrite && !effectiveAutoInc) {
+      const conflictInfo = inspectSmartPasteChapterConflicts(smartPasteInput, selectedSlotId, {
+        forceTargetSlot: mode === 'force-selected',
+        slot33SubMode,
+      });
+      if (conflictInfo.hasConflicts) {
+        setSmartPasteConflictInfo(conflictInfo);
+        setSmartPasteMismatchInfo(null);
         return;
       }
     }
     setSmartPasteMismatchInfo(null);
+    setSmartPasteConflictInfo(null);
     setIsSmartSaving(true);
     try {
       const res = await executeSmartMultiSlotPaste(smartPasteInput, selectedSlotId, {
         forceTargetSlot: mode === 'force-selected',
         slot33SubMode,
+        overwriteExistingChapter: effectiveOverwrite,
+        autoIncrementChapters: effectiveAutoInc,
       });
       if (!res.ok) {
         setActionError(res.errorHi || 'स्मार्ट पेस्ट सहेजने में त्रुटि हुई।');
@@ -3925,9 +3952,9 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
           backgroundColor: theme.cardBg,
           borderColor: theme.accentGold,
           color: theme.textPrimary,
-          maxWidth: '720px',
+          maxWidth: injectorViewMode === 'mini_editor' ? '1240px' : '720px',
         }}
-        className="saheb-modal-dialog sm:max-w-3xl border-2 shadow-2xl"
+        className={`saheb-modal-dialog ${injectorViewMode === 'mini_editor' ? 'sm:max-w-6xl' : 'sm:max-w-3xl'} border-2 shadow-2xl`}
       >
         {/* Slim Single-Line Top Bar */}
         <div
@@ -4030,6 +4057,56 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
             </div>
           )}
 
+          {/* Top Mode Switcher: Mini Duplicate Editor (Pre-Loaded) vs Classic Smart Paste & Tools */}
+          <div
+            className="flex flex-wrap items-center gap-2 p-1.5 rounded-xl border"
+            style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.cardBorder }}
+          >
+            <button
+              type="button"
+              onClick={() => setInjectorViewMode('mini_editor')}
+              className={`flex-1 min-w-[200px] min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-black font-serif transition cursor-pointer flex items-center justify-center gap-1.5 ${
+                injectorViewMode === 'mini_editor'
+                  ? 'bg-[#8B2500] text-white shadow-xs'
+                  : 'hover:bg-amber-500/10'
+              }`}
+              style={{ color: injectorViewMode === 'mini_editor' ? '#FFFFFF' : theme.textPrimary }}
+            >
+              <span>📚 Mini Duplicate Editor (Pre-Loaded)</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setInjectorViewMode('classic_tools')}
+              className={`flex-1 min-w-[200px] min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-black font-serif transition cursor-pointer flex items-center justify-center gap-1.5 ${
+                injectorViewMode === 'classic_tools'
+                  ? 'bg-[#8B2500] text-white shadow-xs'
+                  : 'hover:bg-amber-500/10'
+              }`}
+              style={{ color: injectorViewMode === 'classic_tools' ? '#FFFFFF' : theme.textPrimary }}
+            >
+              <span>✨ Classic Smart Paste & Tools</span>
+            </button>
+          </div>
+
+          {injectorViewMode === 'mini_editor' && (
+            <MiniDuplicateSahebEditor
+              language={language}
+              initialSlotId={selectedSlotId}
+              onSlotChanged={(slotId) => setSelectedSlotId(slotId)}
+              onNotify={(msg, isErr) => {
+                if (isErr) {
+                  setActionError(msg);
+                } else {
+                  setActionError(null);
+                  setToastMessage(msg);
+                  window.setTimeout(() => setToastMessage(null), 3500);
+                }
+              }}
+            />
+          )}
+
+          {injectorViewMode === 'classic_tools' && (
+          <>
           {/* Collapsible Publish to GitHub (Permanent APK Sync) Panel */}
           <div
             id="admin-github-publish-panel"
@@ -5727,6 +5804,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                   onChange={(e) => {
                     setSmartPasteInput(e.target.value);
                     if (smartPasteMismatchInfo) setSmartPasteMismatchInfo(null);
+                    if (smartPasteConflictInfo) setSmartPasteConflictInfo(null);
                   }}
                   placeholder={activeArchetypeMeta?.getPlaceholder(selectedSlotMeta.slotNumber) || ''}
                   style={{
@@ -5780,6 +5858,80 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                   </div>
                 )}
 
+                {smartPasteConflictInfo?.hasConflicts && (
+                  <div className="p-3 rounded-xl border-2 border-amber-600/70 bg-amber-500/15 space-y-2 text-xs font-serif">
+                    <div className="flex items-start gap-2">
+                      <AlertTriangle className="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0 mt-0.5" />
+                      <div className="space-y-1">
+                        <p className="font-black text-amber-950 dark:text-amber-100">
+                          {language === 'pb'
+                            ? '⚠️ ਅਧਿਆਇ ਨੰਬਰ ਪਹਿਲਾਂ ਤੋਂ ਮੌਜੂਦ ਹੈ'
+                            : language === 'en'
+                            ? '⚠️ Chapter Number Already Exists'
+                            : '⚠️ अध्याय संख्या पहले से मौजूद है'}
+                        </p>
+                        <ul className="list-disc pl-4 space-y-0.5 opacity-95">
+                          {smartPasteConflictInfo.conflicts.slice(0, 5).map((c, ci) => (
+                            <li key={`${c.slotId}-${c.chapterNumber}-${ci}`}>
+                              Slot #{c.slotNumber} — <b>Chapter #{c.chapterNumber}</b> ({c.existingTitle}) → next available: <b>#{c.suggestedChapterNumber}</b>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-end gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setSmartPasteConflictInfo(null)}
+                        className="px-3 py-1.5 rounded-lg border border-stone-400/50 text-[11px] font-bold hover:bg-black/5 cursor-pointer"
+                      >
+                        {language === 'pb' ? 'ਰੱਦ ਕਰੋ' : language === 'en' ? 'Cancel' : 'रद्द करें'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleRunSmartPaste('default', 'auto-increment')}
+                        className="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold cursor-pointer"
+                      >
+                        {language === 'pb'
+                          ? `ਅਗਲੇ ਨੰਬਰ #${smartPasteConflictInfo.conflicts[0]?.suggestedChapterNumber} ਤੇ ਸੇਵ ਕਰੋ`
+                          : language === 'en'
+                          ? `Auto-increment to #${smartPasteConflictInfo.conflicts[0]?.suggestedChapterNumber}`
+                          : `अगले नंबर #${smartPasteConflictInfo.conflicts[0]?.suggestedChapterNumber} पर सेव करें`}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleRunSmartPaste('default', 'overwrite')}
+                        className="px-3 py-1.5 rounded-lg bg-[#8B2500] hover:bg-amber-700 text-white text-[11px] font-bold cursor-pointer"
+                      >
+                        {language === 'pb'
+                          ? 'ਮੌਜੂਦਾ ਅਧਿਆਇ ਬਦਲੋ (Overwrite)'
+                          : language === 'en'
+                          ? 'Overwrite Existing Chapter'
+                          : 'मौजूदा अध्याय बदलें (Overwrite)'}
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                <label className="inline-flex items-center gap-2 text-[11px] font-bold font-serif cursor-pointer select-none opacity-90 hover:opacity-100">
+                  <input
+                    type="checkbox"
+                    checked={overwriteExistingChapter}
+                    onChange={(e) => {
+                      setOverwriteExistingChapter(e.target.checked);
+                      if (e.target.checked && smartPasteConflictInfo) setSmartPasteConflictInfo(null);
+                    }}
+                    className="w-3.5 h-3.5 accent-[#8B2500] rounded cursor-pointer"
+                  />
+                  <span>
+                    {language === 'pb'
+                      ? 'ਮੌਜੂਦਾ ਅਧਿਆਇ ਨੂੰ ਬਦਲੋ (Overwrite existing chapter)'
+                      : language === 'en'
+                      ? 'Overwrite existing chapter'
+                      : 'मौजूदा अध्याय को बदलें (Overwrite existing chapter)'}
+                  </span>
+                </label>
+
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   {activeArchetypeMeta && (
                     <button
@@ -5787,6 +5939,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       onClick={() => {
                         setSmartPasteInput(activeArchetypeMeta.getBlankTemplate(selectedSlotMeta.slotNumber));
                         setSmartPasteMismatchInfo(null);
+                        setSmartPasteConflictInfo(null);
                       }}
                       className="px-3 py-1.5 rounded-xl border border-amber-600/40 bg-white/75 dark:bg-stone-900/75 hover:bg-amber-500/15 text-[#8B2500] dark:text-amber-200 text-xs font-bold font-serif cursor-pointer"
                     >
@@ -8339,6 +8492,8 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                 </button>
               </div>
             </div>
+          )}
+          </>
           )}
           </>
           )}

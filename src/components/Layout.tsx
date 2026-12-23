@@ -92,6 +92,7 @@ import {
 import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
 import { resolveActiveScrollContainer } from '../hooks/useAutoScroll';
 import { useDraggablePosition } from '../hooks/useDraggablePosition';
+import { OPEN_ADMIN_LOGIN_EVENT } from '../utils/sahebEvents';
 
 import { sacredHaptics } from '../services/haptics';
 import { 
@@ -379,9 +380,10 @@ export const Layout: React.FC<LayoutProps> = ({
     onSelectView('daily');
   };
 
-  const handleVersionFooterTap = () => {
+  const handleVersionFooterTap = (e?: React.MouseEvent<HTMLElement>) => {
+    e?.stopPropagation();
     const now = Date.now();
-    const recentTaps = versionTapTimestampsRef.current.filter((ts) => now - ts <= 3000);
+    const recentTaps = versionTapTimestampsRef.current.filter((ts) => now - ts <= 4000);
     recentTaps.push(now);
     versionTapTimestampsRef.current = recentTaps;
 
@@ -392,6 +394,17 @@ export const Layout: React.FC<LayoutProps> = ({
       setShowAdminLoginModal(true);
     }
   };
+
+  useEffect(() => {
+    const handleOpenAdminLogin = () => {
+      setIsSidebarOpen(false);
+      setShowAdminLoginModal(true);
+    };
+    window.addEventListener(OPEN_ADMIN_LOGIN_EVENT, handleOpenAdminLogin);
+    return () => {
+      window.removeEventListener(OPEN_ADMIN_LOGIN_EVENT, handleOpenAdminLogin);
+    };
+  }, []);
 
   useEffect(() => {
     const handleFullscreenChange = () => {
@@ -3187,9 +3200,10 @@ export const Layout: React.FC<LayoutProps> = ({
                 <div className="relative flex items-center justify-center py-0.5 min-h-[24px] pl-10 pr-2">
                   <span
                     id="sidebar-version-label"
+                    data-admin-version-trigger="true"
                     onClick={handleVersionFooterTap}
-                    style={{ color: theme.textMuted }}
-                    className="absolute left-0 top-1/2 -translate-y-1/2 text-[10px] font-mono opacity-60 hover:opacity-80 transition select-none cursor-default px-1 py-0.5 leading-none"
+                    style={{ color: theme.textMuted, touchAction: 'manipulation' }}
+                    className="absolute left-0 top-1/2 -translate-y-1/2 text-[10px] font-mono opacity-60 hover:opacity-80 transition select-none cursor-default px-1.5 py-1 leading-none"
                     aria-label="Version 1.0.0"
                   >
                     v1.0.0

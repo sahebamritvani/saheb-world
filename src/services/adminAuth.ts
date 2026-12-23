@@ -9,9 +9,21 @@ export const MASTER_DEFAULT_ADMIN_PIN = '1518';
 export const ADMIN_RECOVERY_PHRASE = 'SATYANAAM1518';
 const AUTHORIZED_PASSKEYS = ['SatguruKabirSaheb@76', 'SahebAdmin76', 'KabirSahebAdmin108'];
 
+export const OWNER_DEFAULT_PIN_NUMERIC = '1008';
+export const OWNER_DEFAULT_PIN_WORD = 'saheb';
+
 export function isAuthorizedAdminEmail(email?: string | null): boolean {
   if (!email) return false;
   return email.toLowerCase().trim() === AUTHORIZED_ADMIN_EMAIL.toLowerCase();
+}
+
+/**
+ * Pure client-side gate for the hidden Mini Duplicate Saheb World Admin Data Injector.
+ * Requires zero environment variables so public builds and APKs keep all Admin UI
+ * 100% hidden until the owner completes the 7-tap Version gesture and enters a valid PIN.
+ */
+export function isAdminInjectorBuildEnabled(): boolean {
+  return isAdminAuthenticated();
 }
 
 export function isAdminAuthenticated(): boolean {
@@ -81,11 +93,14 @@ export function setAdminAuthenticated(authStatus: boolean): void {
 export function verifyAdminPin(passkey: string): boolean {
   const clean = (passkey || '').trim();
   if (!clean) return false;
+  const cleanLower = clean.toLowerCase();
 
   const customPin = getCustomAdminPin();
   const envPin = getEnvAdminPin();
 
   const valid =
+    clean === OWNER_DEFAULT_PIN_NUMERIC ||
+    cleanLower === OWNER_DEFAULT_PIN_WORD ||
     clean === '7777' ||
     clean === MASTER_DEFAULT_ADMIN_PIN ||
     (customPin !== null && clean === customPin) ||

@@ -34,7 +34,7 @@ function resolveMasterIcon() {
   );
 }
 
-const VERSION_CODE = Math.max(1, Number.parseInt(process.env.APK_VERSION_CODE || '1', 10) || 1);
+const VERSION_CODE = Math.max(2, Number.parseInt(process.env.APK_VERSION_CODE || '2', 10) || 2);
 const VERSION_NAME = (process.env.APK_VERSION_NAME || `1.0.${VERSION_CODE}`).trim();
 const HAS_KEYSTORE = Boolean(
   process.env.ANDROID_KEYSTORE_PATH && fs.existsSync(process.env.ANDROID_KEYSTORE_PATH)
@@ -179,9 +179,10 @@ async function generateAndroidIcons(sourceIcon) {
       .toFile(path.join(outDir, 'ic_launcher_round.png'));
 
     // 3. Android Adaptive Foreground Layer (108dp transparent canvas)
-    // Emblem sized to 64% of 108dp (~69.1dp) so it fills Android's 72dp circular mask
-    // generously while keeping the full golden rim 100% unclipped across launchers.
-    const artSize = Math.round(foreground * 0.64);
+    // Emblem sized cleanly to 70% of 108dp canvas (~75.6dp) and paired with a 6% inset
+    // in mipmap-anydpi-v26/ic_launcher*.xml so it renders comfortably inside Android's
+    // 66dp-72dp circular mask with zero top/bottom white gaps and zero edge cropping.
+    const artSize = Math.round(foreground * 0.70);
     const pad = Math.round((foreground - artSize) / 2);
     const adaptiveEmblem = await createCircularEmblemBuffer(sourceIcon, artSize);
 
@@ -235,7 +236,11 @@ async function generateAndroidIcons(sourceIcon) {
   const adaptiveXml = `<?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/ic_launcher_background" />
-    <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+    <foreground>
+        <inset
+            android:drawable="@mipmap/ic_launcher_foreground"
+            android:inset="6%" />
+    </foreground>
 </adaptive-icon>
 `;
   fs.writeFileSync(path.join(anydpiDir, 'ic_launcher.xml'), adaptiveXml);

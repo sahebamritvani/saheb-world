@@ -24,12 +24,13 @@ import {
   GALLERY_FILTER_EVENT,
   GALLERY_FILTER_STORAGE_KEY,
   OPEN_ADMIN_INJECTOR_EVENT,
+  OPEN_ADMIN_LOGIN_EVENT,
   SAHEB_DATA_UPDATED_EVENT,
   SAHEB_LOCAL_STORAGE_KEY,
   SAHEB_SLOT_UPDATED_EVENT,
 } from './utils/sahebEvents';
 import type { AdminGranthSlotId } from './services/adminSlotInjectorStore';
-import { isAdminAuthenticated } from './services/adminAuth';
+import { isAdminAuthenticated, isAdminInjectorBuildEnabled } from './services/adminAuth';
 import { processPendingGoogleRedirectResult } from './services/seekerProfileService';
 import { buildGoldenRoseFiligreeSvg, buildBandagiHandsRoseSvg } from './utils/sacredSvgArtwork';
 
@@ -789,7 +790,7 @@ function MainApp() {
       setSakhiUpdateVersion((prev) => prev + 1);
     };
     const handleOpenAdminInjector = (e: Event) => {
-      if (!isAdminAuthenticated()) {
+      if (!isAdminInjectorBuildEnabled() || !isAdminAuthenticated()) {
         setIsAdminInjectorOpen(false);
         return;
       }
@@ -798,14 +799,51 @@ function MainApp() {
       setIsAdminInjectorOpen(true);
     };
     const handleAdminAuthChange = () => {
-      if (!isAdminAuthenticated()) {
+      if (!isAdminInjectorBuildEnabled() || !isAdminAuthenticated()) {
         setIsAdminInjectorOpen(false);
         setAdminInjectorInitialSlotId(null);
       }
     };
+    // Optional local/dev URL shortcut (?admin=saheb); public builds use only the 7-tap Version gesture + PIN
+    const checkSecretAdminQueryParam = () => {
+      if (typeof window === 'undefined' || !import.meta.env.DEV) return;
+      try {
+        const searchParams = new URLSearchParams(window.location.search);
+        const rawHash = window.location.hash || '';
+        const hashQueryIdx = rawHash.indexOf('?');
+        const hashParams = hashQueryIdx >= 0 ? new URLSearchParams(rawHash.slice(hashQueryIdx + 1)) : null;
+
+        const adminFlag = (searchParams.get('admin') || hashParams?.get('admin') || '').trim().toLowerCase();
+        if (adminFlag !== 'saheb') return;
+
+        // Clean secret query parameter immediately so it does not linger in URL/history
+        searchParams.delete('admin');
+        const nextSearch = searchParams.toString();
+        let nextHash = rawHash;
+        if (hashParams && hashQueryIdx >= 0) {
+          hashParams.delete('admin');
+          const nextHashQ = hashParams.toString();
+          nextHash = rawHash.slice(0, hashQueryIdx) + (nextHashQ ? `?${nextHashQ}` : '');
+        }
+        const cleanUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}${nextHash}`;
+        window.history.replaceState(window.history.state, '', cleanUrl);
+
+        if (isAdminAuthenticated()) {
+          setAdminInjectorInitialSlotId(null);
+          setIsAdminInjectorOpen(true);
+        } else {
+          window.setTimeout(() => {
+            window.dispatchEvent(new CustomEvent(OPEN_ADMIN_LOGIN_EVENT));
+          }, 120);
+        }
+      } catch {
+        // Ignore malformed URLs safely
+      }
+    };
+    checkSecretAdminQueryParam();
     const handleShortcut = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'i') {
-        if (!isAdminAuthenticated()) return;
+        if (!isAdminInjectorBuildEnabled() || !isAdminAuthenticated()) return;
         e.preventDefault();
         setAdminInjectorInitialSlotId(null);
         setIsAdminInjectorOpen((prev) => !prev);
@@ -920,6 +958,12 @@ function MainApp() {
     let lastTapTime = 0;
 
     const handleTouchStart = (e: TouchEvent) => {
+      // 0. Never interrupt the discreet 7-tap Version unlock gesture
+      const targetEl = e.target as HTMLElement | null;
+      if (targetEl?.closest?.('[data-admin-version-trigger="true"], #sidebar-version-label')) {
+        return;
+      }
+
       // 1. Reset on 3-finger simultaneous touch
       if (e.touches && e.touches.length >= 3) {
         console.warn("[Navigation Emergency] 3-finger touch detected. Resetting to daily view.");
@@ -2184,8 +2228,8 @@ function MainApp() {
         </ErrorBoundary>
       )}
 
-      {/* Admin All-Card Slot Data Injector Modal */}
-      {isAdminInjectorOpen && (
+      {/* Admin All-Card Slot Data Injector Modal (Strictly hidden in public prod builds & APKs) */}
+      {isAdminInjectorBuildEnabled() && isAdminInjectorOpen && (
         <ErrorBoundary compact language={language} onGoHome={() => setIsAdminInjectorOpen(false)}>
           <Suspense fallback={null}>
             <AdminDataInjector

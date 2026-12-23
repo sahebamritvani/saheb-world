@@ -10,6 +10,7 @@ export const SAHEB_SLOT_UPDATED_EVENT = 'saheb-slot-updated';
 export const SAHEB_DATA_UPDATED_EVENT = 'saheb-data-updated';
 export const ADMIN_SLOTS_UPDATED_EVENT = 'sahebworld:admin-slots-updated';
 export const OPEN_ADMIN_INJECTOR_EVENT = 'sahebworld:open-admin-injector';
+export const OPEN_ADMIN_LOGIN_EVENT = 'sahebworld:open-admin-login';
 
 export const GALLERY_FILTER_STORAGE_KEY = 'sahebworld_gallery_filter';
 export const GALLERY_FILTER_EVENT = 'sahebworld-gallery-filter';

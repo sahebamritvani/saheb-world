@@ -62,8 +62,8 @@ jobs:
       - name: Compute Version Metadata
         id: meta
         run: |
-          VERSION_CODE="${{ github.run_number }}"
-          VERSION_NAME="1.0.${{ github.run_number }}"
+          VERSION_CODE=$(( ${{ github.run_number }} + 1 ))
+          VERSION_NAME="1.0.${VERSION_CODE}"
           echo "version_code=${VERSION_CODE}" >> "$GITHUB_OUTPUT"
           echo "version_name=${VERSION_NAME}" >> "$GITHUB_OUTPUT"
           echo "APP_VERSION_NAME=${VERSION_NAME}" >> "$GITHUB_ENV"
