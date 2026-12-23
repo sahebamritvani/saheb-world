@@ -111,9 +111,9 @@ export interface BlendedSwaroopOptions {
 }
 
 /**
- * Seamlessly blends a Sacred Swaroop portrait onto the card's dark/warm velvet canvas
- * using a soft arched vignette + feathered alpha mask, warm radial halo, and delicate
- * golden arched filigree — completely eliminating the harsh "pasted-on rectangular sticker" look.
+ * Renders a Sacred Swaroop portrait cleanly inside an unobstructed rectangular card
+ * with subtle rounded corners, exact aspect ratio preservation, and a delicate golden hairline
+ * border — with zero arch cutout, zero feathered mask, and zero heavy dark vignette.
  */
 export function drawBlendedSacredSwaroop(
   ctx: CanvasRenderingContext2D,
@@ -125,9 +125,7 @@ export function drawBlendedSacredSwaroop(
     y,
     w,
     h,
-    haloColor = 'rgba(251, 191, 36, 0.32)',
-    archStrokeColor = 'rgba(253, 224, 71, 0.48)',
-    orientation = 'left',
+    archStrokeColor = 'rgba(251, 191, 36, 0.52)',
   } = opts;
 
   const imgRatio = img.naturalWidth / img.naturalHeight;
@@ -145,149 +143,46 @@ export function drawBlendedSacredSwaroop(
   const dy = Math.round(y + (h - dh) / 2);
   const iw = Math.max(2, Math.round(dw));
   const ih = Math.max(2, Math.round(dh));
-  const cx = dx + iw / 2;
-  const cy = dy + ih / 2;
+  const radius = Math.max(12, Math.min(22, Math.round(Math.min(iw, ih) * 0.045)));
 
-  // 1. Soft radiant golden halo behind the Swaroop zone
+  // Soft outer ambient shadow for clean separation (never covers or darkens the image itself)
   ctx.save();
-  const haloR = Math.max(iw, ih) * 0.78;
-  const halo = ctx.createRadialGradient(cx, cy, Math.min(iw, ih) * 0.08, cx, cy, haloR);
-  halo.addColorStop(0, haloColor);
-  halo.addColorStop(0.45, 'rgba(217, 119, 6, 0.14)');
-  halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
-  ctx.fillStyle = halo;
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.36)';
+  ctx.shadowBlur = 18;
+  ctx.shadowOffsetY = 6;
+  ctx.fillStyle = '#1D0E09';
   ctx.beginPath();
-  ctx.arc(cx, cy, haloR, 0, Math.PI * 2);
+  if (typeof ctx.roundRect === 'function') {
+    ctx.roundRect(dx, dy, iw, ih, radius);
+  } else {
+    ctx.rect(dx, dy, iw, ih);
+  }
   ctx.fill();
   ctx.restore();
 
-  // 2. Render portrait onto an offscreen canvas with soft feathered arch/vignette alpha mask
-  const off = document.createElement('canvas');
-  off.width = iw;
-  off.height = ih;
-  const octx = off.getContext('2d');
-
-  if (octx) {
-    // Slightly inset source crop (1.8%) to trim any thin outer parchment line baked into the asset
-    const sx = Math.round(img.naturalWidth * 0.018);
-    const sy = Math.round(img.naturalHeight * 0.012);
-    const sw = Math.max(1, img.naturalWidth - sx * 2);
-    const sh = Math.max(1, img.naturalHeight - Math.round(img.naturalHeight * 0.032));
-
-    octx.drawImage(img, sx, sy, sw, sh, 0, 0, iw, ih);
-
-    // Subtle warm-toned tint harmonize along outer edges using destination-in feathered mask
-    octx.globalCompositeOperation = 'destination-in';
-
-    // Horizontal edge feathering (so left/right dissolve smoothly into velvet canvas)
-    const hMask = octx.createLinearGradient(0, 0, iw, 0);
-    hMask.addColorStop(0, 'rgba(0,0,0,0)');
-    hMask.addColorStop(0.11, 'rgba(0,0,0,0.88)');
-    hMask.addColorStop(0.18, 'rgba(0,0,0,1)');
-    hMask.addColorStop(0.82, 'rgba(0,0,0,1)');
-    hMask.addColorStop(0.89, 'rgba(0,0,0,0.88)');
-    hMask.addColorStop(1, 'rgba(0,0,0,0)');
-    octx.fillStyle = hMask;
-    octx.fillRect(0, 0, iw, ih);
-
-    // Vertical edge feathering (preserves top header clearly while gently blending into lower canvas)
-    const vMask = octx.createLinearGradient(0, 0, 0, ih);
-    vMask.addColorStop(0, 'rgba(0,0,0,0)');
-    vMask.addColorStop(0.08, 'rgba(0,0,0,0.92)');
-    vMask.addColorStop(0.14, 'rgba(0,0,0,1)');
-    vMask.addColorStop(0.82, 'rgba(0,0,0,1)');
-    vMask.addColorStop(0.92, 'rgba(0,0,0,0.68)');
-    vMask.addColorStop(1, 'rgba(0,0,0,0)');
-    octx.fillStyle = vMask;
-    octx.fillRect(0, 0, iw, ih);
-
-    // Soft radial dome feathering to remove all sharp rectangular corners
-    const cornerMask = octx.createRadialGradient(
-      iw * 0.5,
-      ih * 0.48,
-      Math.min(iw, ih) * 0.34,
-      iw * 0.5,
-      ih * 0.5,
-      Math.max(iw, ih) * 0.68
-    );
-    cornerMask.addColorStop(0, 'rgba(0,0,0,1)');
-    cornerMask.addColorStop(0.76, 'rgba(0,0,0,0.92)');
-    cornerMask.addColorStop(1, 'rgba(0,0,0,0)');
-    octx.fillStyle = cornerMask;
-    octx.fillRect(0, 0, iw, ih);
-
-    octx.globalCompositeOperation = 'source-over';
-
-    // Composite seamlessly onto main canvas
-    ctx.save();
-    ctx.drawImage(off, dx, dy, iw, ih);
-    ctx.restore();
-  } else {
-    ctx.drawImage(img, dx, dy, iw, ih);
-  }
-
-  // 3. Delicate warm vignette around the arched frame to bind Swaroop into dark canvas
+  // Clip cleanly to subtle rounded rectangle and draw full unobstructed Swaroop image
   ctx.save();
-  const bindVignette = ctx.createRadialGradient(
-    cx,
-    cy,
-    Math.min(iw, ih) * 0.32,
-    cx,
-    cy,
-    Math.max(iw, ih) * 0.66
-  );
-  bindVignette.addColorStop(0, 'rgba(0, 0, 0, 0)');
-  bindVignette.addColorStop(0.78, 'rgba(24, 10, 6, 0.14)');
-  bindVignette.addColorStop(1, 'rgba(15, 6, 4, 0.44)');
-  ctx.fillStyle = bindVignette;
-  ctx.fillRect(dx - 8, dy - 8, iw + 16, ih + 16);
+  ctx.beginPath();
+  if (typeof ctx.roundRect === 'function') {
+    ctx.roundRect(dx, dy, iw, ih, radius);
+  } else {
+    ctx.rect(dx, dy, iw, ih);
+  }
+  ctx.clip();
+  ctx.drawImage(img, dx, dy, iw, ih);
   ctx.restore();
 
-  // 4. Refined golden inner halo arch (graceful curved dome, NEVER a harsh rectangle)
+  // Subtle single golden hairline border around the clean rectangular card
   ctx.save();
-  const archInset = Math.max(4, Math.min(iw, ih) * 0.028);
-  const ax = dx + archInset;
-  const ay = dy + archInset;
-  const aw = iw - archInset * 2;
-  const ah = ih - archInset * 2;
-  const archRadius = Math.min(aw * 0.46, ah * 0.24);
-
   ctx.strokeStyle = archStrokeColor;
-  ctx.lineWidth = 1.8;
+  ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(ax, ay + ah * 0.88);
-  ctx.lineTo(ax, ay + archRadius);
-  ctx.quadraticCurveTo(ax, ay, ax + aw / 2, ay);
-  ctx.quadraticCurveTo(ax + aw, ay, ax + aw, ay + archRadius);
-  ctx.lineTo(ax + aw, ay + ah * 0.88);
-  ctx.stroke();
-
-  // Subtle decorative golden divider separating Swaroop zone from adjacent text zone
-  ctx.strokeStyle = 'rgba(253, 224, 71, 0.26)';
-  ctx.lineWidth = 1.2;
-  if (orientation === 'top') {
-    const lineY = dy + ih + 8;
-    const lineGrad = ctx.createLinearGradient(cx - iw * 0.42, lineY, cx + iw * 0.42, lineY);
-    lineGrad.addColorStop(0, 'rgba(253, 224, 71, 0)');
-    lineGrad.addColorStop(0.5, 'rgba(253, 224, 71, 0.55)');
-    lineGrad.addColorStop(1, 'rgba(253, 224, 71, 0)');
-    ctx.strokeStyle = lineGrad;
-    ctx.beginPath();
-    ctx.moveTo(cx - iw * 0.42, lineY);
-    ctx.lineTo(cx + iw * 0.42, lineY);
-    ctx.stroke();
+  if (typeof ctx.roundRect === 'function') {
+    ctx.roundRect(dx, dy, iw, ih, radius);
   } else {
-    const lineX = dx + iw + 10;
-    const lineGrad = ctx.createLinearGradient(lineX, dy + ih * 0.14, lineX, dy + ih * 0.86);
-    lineGrad.addColorStop(0, 'rgba(253, 224, 71, 0)');
-    lineGrad.addColorStop(0.5, 'rgba(253, 224, 71, 0.42)');
-    lineGrad.addColorStop(1, 'rgba(253, 224, 71, 0)');
-    ctx.strokeStyle = lineGrad;
-    ctx.beginPath();
-    ctx.moveTo(lineX, dy + ih * 0.14);
-    ctx.lineTo(lineX, dy + ih * 0.86);
-    ctx.stroke();
+    ctx.rect(dx, dy, iw, ih);
   }
+  ctx.stroke();
   ctx.restore();
 }
 

@@ -77,6 +77,7 @@ import { ensureSlotBuiltinsLoaded, getSlotItems, SAHEB_SLOT_UPDATED_EVENT } from
 import { devanagariToRoman } from '../utils/textSanitizer';
 import { SacredLoader } from './SacredLoader';
 import { triggerSacredFlowerShower } from '../services/flowerShower';
+import { UnifiedReadingTopBar } from './UnifiedReadingTopBar';
 import {
   getHaziriState,
   getTodayDateKey,
@@ -4572,138 +4573,59 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                       );
 
                       return (
-                        <article
-                          id="nitnem-unified-chapter-card"
-                          className={`rounded-3xl border-2 backdrop-blur-md shadow-md overflow-hidden transition-colors duration-200 ${currentThemeStyle.cardBg} ${currentThemeStyle.cardBorder}`}
-                        >
-                          {/* SINGLE TOP ACTION BAR + ONE MASTER BHAVARTH TOGGLE (Hidden in Zen Mode) */}
+                        <div className="space-y-3">
+                          {/* UNIFIED HORIZONTAL SCROLLABLE TOP SETTINGS & ACTION BAR (Outside & above the reading card) */}
                           {!isZenMode && (
-                          <div className="px-3.5 sm:px-6 py-3 border-b border-amber-500/25 bg-amber-500/5 dark:bg-amber-950/30 flex flex-wrap items-center justify-between gap-2">
-                            <div className="flex items-center gap-2 min-w-0">
-                              <span className={`text-xs font-serif font-bold truncate ${currentThemeStyle.accentText}`}>
-                                {language === 'pb'
-                                  ? `ਅਧਿਆਇ ${granthContext.currentIndex + 1}/${Math.max(1, granthContext.totalCount)}`
-                                  : language === 'en'
-                                  ? `Chapter ${granthContext.currentIndex + 1}/${Math.max(1, granthContext.totalCount)}`
-                                  : `अध्याय ${granthContext.currentIndex + 1}/${Math.max(1, granthContext.totalCount)}`}
-                                {hasRenderableVerses && (
-                                  <span className="opacity-75 font-mono">
-                                    {' · '}{versesList.length} {language === 'pb' ? 'ਪਦ' : language === 'en' ? 'Stanzas' : 'पद'}
-                                  </span>
-                                )}
-                              </span>
-                            </div>
-
-                            <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 ml-auto">
-                              {/* Master Bhavarth Show/Hide Toggle (persisted in localStorage) */}
-                              {!isPureVaniMode && (
-                                <button
-                                  type="button"
-                                  id="nitnem-master-bhavarth-toggle"
-                                  onClick={toggleAllBhavarth}
-                                  className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-serif font-bold flex items-center gap-1.5 transition cursor-pointer border whitespace-nowrap ${
-                                    showBhavarthGlobal
-                                      ? 'bg-[#8B2500] text-white border-[#8B2500] shadow-xs'
-                                      : 'bg-amber-500/10 hover:bg-amber-500/20 text-amber-900 dark:text-amber-200 border-amber-500/35'
-                                  }`}
-                                  aria-pressed={showBhavarthGlobal}
-                                >
-                                  {showBhavarthGlobal ? <EyeOff size={14} /> : <Eye size={14} />}
-                                  <span>
-                                    {showBhavarthGlobal
-                                      ? (language === 'pb' ? 'ਭਾਵਾਰਥ ਛੁਪਾਓ' : language === 'en' ? 'Hide Bhavarth' : 'भावार्थ छुपाएँ')
-                                      : (language === 'pb' ? 'ਭਾਵਾਰਥ ਦਿਖਾਓ' : language === 'en' ? 'Show Bhavarth' : 'भावार्थ दिखाएँ')}
-                                  </span>
-                                </button>
-                              )}
-
-                              {/* Pin Active Stanza */}
-                              {activeTargetVerse && (
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    sacredHaptics.lightTap();
-                                    setPinnedVerseId(isChapterPinned ? null : activeTargetVerse.id);
-                                  }}
-                                  title={isChapterPinned ? (language === 'pb' ? 'ਪਿਨ ਹਟਾਓ' : language === 'en' ? 'Unpin' : 'पिन हटाएं') : (language === 'pb' ? 'ਪਿਨ ਕਰੋ' : language === 'en' ? 'Pin' : 'पिन करें')}
-                                  className={`min-w-[36px] min-h-[36px] p-2 rounded-xl transition cursor-pointer flex items-center justify-center ${
-                                    isChapterPinned
-                                      ? 'bg-[#8B2500] text-white shadow-xs'
-                                      : 'hover:bg-black/5 dark:hover:bg-white/10 text-gray-700 dark:text-gray-200'
-                                  }`}
-                                  aria-label="Pin Stanza"
-                                >
-                                  <Pin size={15} className={isChapterPinned ? 'rotate-45' : ''} />
-                                </button>
-                              )}
-
-                              {/* Bookmark Chapter */}
-                              {activeTargetVerse && (
-                                <button
-                                  type="button"
-                                  onClick={() => toggleBookmark(activeTargetVerse)}
-                                  title={isChapterBookmarked ? (language === 'pb' ? 'ਬੁੱਕਮਾਰਕ ਹਟਾਓ' : language === 'en' ? 'Remove Bookmark' : 'बुकमार्क हटाएं') : (language === 'pb' ? 'ਬੁੱਕਮਾਰਕ ਕਰੋ' : language === 'en' ? 'Bookmark Chapter' : 'बुकमार्क करें')}
-                                  className={`min-w-[36px] min-h-[36px] p-2 rounded-xl transition cursor-pointer flex items-center justify-center ${
-                                    isChapterBookmarked
-                                      ? 'bg-amber-500 text-white shadow-xs'
-                                      : 'hover:bg-black/5 dark:hover:bg-white/10 text-gray-700 dark:text-gray-200'
-                                  }`}
-                                  aria-label="Bookmark Chapter"
-                                >
-                                  {isChapterBookmarked ? <BookmarkCheck size={15} /> : <Bookmark size={15} />}
-                                </button>
-                              )}
-
-                              {/* Audio Chapter Recitation */}
-                              {hasRenderableVerses && (
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    if (isFullBaniAudioPlaying) {
-                                      handlePauseOrResumeAudio();
-                                    } else {
-                                      playBaniFromCoord(activeVerseIndex || 0, 0);
+                            <UnifiedReadingTopBar
+                              id="nitnem-unified-top-bar"
+                              language={language}
+                              showBhavarth={showBhavarthGlobal}
+                              onToggleBhavarth={!isPureVaniMode ? toggleAllBhavarth : undefined}
+                              isPinned={isChapterPinned}
+                              onTogglePin={
+                                activeTargetVerse
+                                  ? () => {
+                                      sacredHaptics.lightTap();
+                                      setPinnedVerseId(isChapterPinned ? null : activeTargetVerse.id);
                                     }
-                                  }}
-                                  title={language === 'pb' ? 'ਪਾਠ ਸੁਣੋ' : language === 'en' ? 'Listen Chapter Audio' : 'संपूर्ण पाठ श्रवण'}
-                                  className={`min-w-[36px] min-h-[36px] p-2 rounded-xl transition cursor-pointer flex items-center justify-center ${
-                                    isFullBaniAudioPlaying && !isAudioPaused
-                                      ? 'bg-[#8B2500] text-white animate-pulse'
-                                      : 'hover:bg-black/5 dark:hover:bg-white/10 text-gray-700 dark:text-gray-200'
-                                  }`}
-                                  aria-label="Chapter Audio"
-                                >
-                                  {isFullBaniAudioPlaying && !isAudioPaused ? <Pause size={15} /> : <Volume2 size={15} />}
-                                </button>
-                              )}
-
-                              {/* Copy Full Chapter */}
-                              <button
-                                type="button"
-                                onClick={handleCopyFullChapter}
-                                title={language === 'pb' ? 'ਪੂਰਾ ਪਾਠ ਕਾਪੀ ਕਰੋ' : language === 'en' ? 'Copy Full Chapter' : 'संपूर्ण पाठ कॉपी करें'}
-                                className="min-w-[36px] min-h-[36px] p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-gray-700 dark:text-gray-200 transition cursor-pointer flex items-center justify-center"
-                                aria-label="Copy Chapter"
-                              >
-                                {copiedId === 'chapter-unified' ? <Check size={15} className="text-green-600" /> : <Copy size={15} />}
-                              </button>
-
-                              {/* Share Full Chapter */}
-                              <button
-                                type="button"
-                                onClick={handleShareFullChapter}
-                                title={language === 'pb' ? 'ਸ਼ੇਅਰ ਕਰੋ' : language === 'en' ? 'Share Chapter' : 'शेयर करें'}
-                                className="min-w-[36px] min-h-[36px] p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-gray-700 dark:text-gray-200 transition cursor-pointer flex items-center justify-center"
-                                aria-label="Share Chapter"
-                              >
-                                <Share2 size={15} />
-                              </button>
-                            </div>
-                          </div>
+                                  : undefined
+                              }
+                              isBookmarked={isChapterBookmarked}
+                              onToggleBookmark={activeTargetVerse ? () => toggleBookmark(activeTargetVerse) : undefined}
+                              isAudioPlaying={Boolean(isFullBaniAudioPlaying && !isAudioPaused)}
+                              onToggleAudio={
+                                hasRenderableVerses
+                                  ? () => {
+                                      if (isFullBaniAudioPlaying) {
+                                        handlePauseOrResumeAudio();
+                                      } else {
+                                        playBaniFromCoord(activeVerseIndex || 0, 0);
+                                      }
+                                    }
+                                  : undefined
+                              }
+                              isCopied={copiedId === 'chapter-unified'}
+                              onCopy={handleCopyFullChapter}
+                              onShare={handleShareFullChapter}
+                              onFontSizeChange={(next) => setFontSizeLevel(next)}
+                              extraControls={
+                                <span className={`shrink-0 whitespace-nowrap px-2.5 h-9 inline-flex items-center text-[11px] font-serif font-bold rounded-lg border border-amber-500/20 opacity-85 ${currentThemeStyle.accentText}`}>
+                                  {language === 'pb'
+                                    ? `ਅਧਿਆਇ ${granthContext.currentIndex + 1}/${Math.max(1, granthContext.totalCount)}`
+                                    : language === 'en'
+                                    ? `Ch ${granthContext.currentIndex + 1}/${Math.max(1, granthContext.totalCount)}`
+                                    : `अध्याय ${granthContext.currentIndex + 1}/${Math.max(1, granthContext.totalCount)}`}
+                                </span>
+                              }
+                            />
                           )}
 
-                          {/* UNIFIED PARCHMENT BODY (Single global frozen top Satyanaam bar handles invocation cleanly) */}
-                          <div className="px-3.5 sm:px-8 py-4 sm:py-6 space-y-4">
+                          <article
+                            id="nitnem-unified-chapter-card"
+                            className={`rounded-3xl border-2 backdrop-blur-md shadow-md overflow-hidden transition-colors duration-200 ${currentThemeStyle.cardBg} ${currentThemeStyle.cardBorder}`}
+                          >
+                            {/* UNIFIED PARCHMENT BODY (100% clean — zero action-button rows inside card) */}
+                            <div className="px-3.5 sm:px-8 py-4 sm:py-6 space-y-4">
 
                             {hasRenderableLegacyBody ? (
                               <div className="space-y-4">
@@ -4828,7 +4750,8 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                             )}
 
                           </div>
-                        </article>
+                          </article>
+                        </div>
                       );
                     })()}
 
@@ -5114,8 +5037,8 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
           </div>
         )}
 
-        {/* Compact clearance for fixed bottom bar */}
-        <div className="h-3" />
+        {/* Generous clearance for fixed bottom bar & floating emblem */}
+        <div className="h-28" />
       </div>
 
       {/* FIXED FOOTER NAVIGATION PANEL ("पिछला पाठ / अगला पाठ") - Hidden in Pure Vani Audio Mode & Zen Mode */}

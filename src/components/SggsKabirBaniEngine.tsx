@@ -37,6 +37,7 @@ import { SacredLoader } from './SacredLoader';
 import { PaginationControls } from './PaginationControls';
 import { scrollActiveReaderToTop } from '../hooks/useAutoScroll';
 import { MasterTopbarPortal } from './MasterFeatureCardLayout';
+import { UnifiedReadingTopBar } from './UnifiedReadingTopBar';
 import {
   ADMIN_SLOTS_UPDATED_EVENT,
   SAHEB_DATA_UPDATED_EVENT,
@@ -1413,6 +1414,27 @@ export const SggsKabirBaniEngine: React.FC<SggsKabirBaniEngineProps> = ({ onBack
               language={language}
               itemLabel={{ hi: 'वाणी', pb: 'ਬਾਣੀ', en: 'Verses' }}
             />
+            {paginatedVerses[0] && (
+              <UnifiedReadingTopBar
+                id="sggs-unified-top-bar"
+                language={language}
+                showBhavarth={expandedVerseId !== null}
+                onToggleBhavarth={() => {
+                  if (expandedVerseId !== null) {
+                    setExpandedVerseId(null);
+                  } else {
+                    setExpandedVerseId(paginatedVerses[0].id);
+                  }
+                }}
+                isBookmarked={savedBookmarks.includes(paginatedVerses[0].id)}
+                onToggleBookmark={() => toggleBookmark(paginatedVerses[0].id)}
+                isAudioPlaying={Boolean(isPlayingAudio && currentPlayingId === paginatedVerses[0].id)}
+                onToggleAudio={() => handleTogglePlayVerse(paginatedVerses[0])}
+                isCopied={copiedVerseId === paginatedVerses[0].id}
+                onCopy={() => handleCopy(paginatedVerses[0])}
+                onShare={() => handleCopy(paginatedVerses[0])}
+              />
+            )}
             {paginatedVerses.map((verse, vIdx) => {
               const isExpanded = expandedVerseId === verse.id;
               const currentStep = activeStepTab[verse.id] || 0;
@@ -1464,85 +1486,27 @@ export const SggsKabirBaniEngine: React.FC<SggsKabirBaniEngineProps> = ({ onBack
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => handleTogglePlayVerse(verse)}
-                        className={`p-2 rounded-xl transition cursor-pointer flex items-center gap-1 text-xs font-serif font-bold ${
-                          isPlayingAudio && currentPlayingId === verse.id
-                            ? 'bg-[#8B2500] text-white shadow-xs animate-pulse'
-                            : 'hover:bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20'
-                        }`}
-                        title={
-                          isPlayingAudio && currentPlayingId === verse.id
-                            ? language === 'pb'
-                              ? 'ਰੋਕੋ'
-                              : language === 'en'
-                              ? 'Stop Voice'
-                              : 'रोकें'
-                            : language === 'pb'
-                            ? 'ਸੁਣੋ'
+                    {/* Clean subtle meaning toggle only (zero inline action-button row inside card) */}
+                    <button
+                      type="button"
+                      onClick={() => setExpandedVerseId(isExpanded ? null : verse.id)}
+                      className="text-xs font-serif font-bold text-amber-800 dark:text-amber-300 hover:opacity-80 flex items-center gap-1 cursor-pointer"
+                    >
+                      <span>
+                        {isExpanded
+                          ? language === 'pb'
+                            ? 'ਸੰਖੇਪ'
                             : language === 'en'
-                            ? 'Listen Voice'
-                            : 'सुनें'
-                        }
-                      >
-                        {isPlayingAudio && currentPlayingId === verse.id ? (
-                          <>
-                            <VolumeX size={15} />
-                            <span className="hidden sm:inline">{language === 'pb' ? 'ਬੰਦ ਕਰੋ' : language === 'en' ? 'Stop' : 'रोकें'}</span>
-                          </>
-                        ) : (
-                          <>
-                            <Volume2 size={15} />
-                            <span className="hidden sm:inline">{language === 'pb' ? 'ਪਾਠ ਸੁਣੋ' : language === 'en' ? 'Listen' : 'पाठ सुनें'}</span>
-                          </>
-                        )}
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => toggleBookmark(verse.id)}
-                        className={`p-2 rounded-xl transition cursor-pointer ${
-                          isBookmarked
-                            ? 'bg-amber-500/20 text-amber-700'
-                            : 'hover:bg-black/5 text-gray-400'
-                        }`}
-                        title={language === 'pb' ? 'ਬੁੱਕਮਾਰਕ ਕਰੋ' : language === 'en' ? 'Bookmark' : 'बुकमार्क करें'}
-                      >
-                        <Bookmark size={15} className={isBookmarked ? 'fill-amber-600 text-amber-600' : ''} />
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => handleCopy(verse)}
-                        className="p-2 rounded-xl hover:bg-black/5 text-gray-500 transition cursor-pointer"
-                        title={language === 'pb' ? 'ਕਾਪੀ ਕਰੋ' : language === 'en' ? 'Copy' : 'कॉपी करें'}
-                      >
-                        {copiedVerseId === verse.id ? <Check size={15} className="text-emerald-600" /> : <Copy size={15} />}
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => setExpandedVerseId(isExpanded ? null : verse.id)}
-                        className="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-serif font-bold text-xs transition cursor-pointer flex items-center gap-1"
-                      >
-                        <span>
-                          {isExpanded
-                            ? language === 'pb'
-                              ? 'ਸੰਖੇਪ'
-                              : language === 'en'
-                              ? 'Collapse'
-                              : 'संक्षेप'
-                            : language === 'pb'
-                            ? '੫ ਚਰਨ ਵਿਆਖਿਆ'
-                            : language === 'en'
-                            ? '5-Step Meaning'
-                            : '५ चरण व्याख्या'}
-                        </span>
-                        {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-                      </button>
-                    </div>
+                            ? 'Hide Meaning'
+                            : 'संक्षेप'
+                          : language === 'pb'
+                          ? '੫ ਚਰਨ ਵਿਆਖਿਆ'
+                          : language === 'en'
+                          ? '5-Step Meaning'
+                          : '५ चरण व्याख्या'}
+                      </span>
+                      {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                    </button>
                   </div>
 
                   {/* Title of the Shabad / Salok */}

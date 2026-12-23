@@ -50,6 +50,7 @@ import {
   ChevronDown,
   ChevronUp
 } from 'lucide-react';
+import { UnifiedReadingTopBar, setGlobalBhavarthVisible } from './UnifiedReadingTopBar';
 import { motion, AnimatePresence } from 'motion/react';
 import { Language, SACRED_BRANDING, ReaderCustomTheme, ReaderFontSize, ReaderTarget, AppView } from '../types';
 import { translations, getVerseTypeLabel } from '../data/translations';
@@ -4428,6 +4429,32 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
         </div>
       )}
 
+      {/* UNIFIED HORIZONTAL SCROLLABLE TOP SETTINGS & ACTION BAR (All Slots 2–7) */}
+      {!zenMode && currentChapter && filteredVerses.length > 0 && (() => {
+        const activeVerse = filteredVerses[isPageFlipMode ? pageFlipIndex : 0] || filteredVerses[0];
+        return (
+          <UnifiedReadingTopBar
+            id="granth-unified-top-bar"
+            language={language}
+            showBhavarth={showMeaning}
+            onToggleBhavarth={() => {
+              const next = !showMeaning;
+              setShowMeaning(next);
+              setIndividualToggle({});
+              setGlobalBhavarthVisible(next);
+            }}
+            isBookmarked={Boolean(activeVerse && diarySavedId === activeVerse.id)}
+            onToggleBookmark={activeVerse ? () => handleSaveVerseToDiary(activeVerse) : undefined}
+            isAudioPlaying={Boolean(isSpeaking && speakingVerseId === activeVerse?.id)}
+            onToggleAudio={activeVerse ? () => handleSpeakVerse(activeVerse) : undefined}
+            isCopied={Boolean(activeVerse && copiedId === activeVerse.id)}
+            onCopy={activeVerse ? () => handleCopyVerse(activeVerse) : undefined}
+            onShare={activeVerse ? () => handleCopyVerse(activeVerse) : undefined}
+            onFontSizeChange={(next) => setFontSize(next)}
+          />
+        );
+      })()}
+
       {/* Main Verses Reading View: 3D Page Flip vs Parallel View vs Continuous Scroll */}
       {isPageFlipMode ? (
         /* SKEUOMORPHIC 3D PAGE FLIP STYLE MODE */
@@ -4606,48 +4633,14 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                     className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-6 relative"
                   >
                     <div className="space-y-4">
-                      {/* Verse Header Actions */}
-                      <div className="flex items-center justify-between border-b pb-3" style={{ borderColor: themeStyle.border }}>
-                        <div className="flex items-center gap-2">
-                          <span
-                            style={{ backgroundColor: themeStyle.badgeBg }}
-                            className="px-3 py-1 rounded-lg text-xs font-black font-serif text-amber-800 dark:text-amber-200 border border-amber-500/30"
-                          >
-                            {getVerseTypeLabel(verse.type, verse.id, language)} #{pageFlipIndex + 1}
-                          </span>
-                        </div>
-
-                        <div className="flex items-center gap-1.5">
-                          {/* Audio Recite */}
-                          <button
-                            type="button"
-                            onClick={() => handleSpeakVerse(verse)}
-                            className={`p-2 rounded-xl transition cursor-pointer ${
-                              isThisSpeaking ? 'bg-[#8B2500] text-white animate-pulse' : 'hover:bg-black/5 text-gray-700 dark:text-gray-200'
-                            }`}
-                            title={language === 'pb' ? 'ਬਾਣੀ ਪਾਠ ਆਡੀਓ' : language === 'en' ? 'Audio Recite' : 'वाणी पाठ ऑडियो'}
-                          >
-                            <Volume2 size={16} />
-                          </button>
-                          {/* Copy */}
-                          <button
-                            type="button"
-                            onClick={() => handleCopyVerse(verse)}
-                            className="p-2 rounded-xl hover:bg-black/5 text-gray-700 dark:text-gray-200 transition cursor-pointer"
-                            title={language === 'pb' ? 'ਕਾਪੀ ਕਰੋ' : language === 'en' ? 'Copy' : 'प्रतिलिपि बनाएं'}
-                          >
-                            {copiedId === verse.id ? <Check size={16} className="text-green-600" /> : <Copy size={16} />}
-                          </button>
-                          {/* Save to Diary */}
-                          <button
-                            type="button"
-                            onClick={() => handleSaveVerseToDiary(verse)}
-                            className="p-2 rounded-xl hover:bg-black/5 text-gray-700 dark:text-gray-200 transition cursor-pointer"
-                            title={language === 'pb' ? 'ਡਾਇਰੀ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਕਰੋ' : language === 'en' ? 'Save to Diary' : 'डायरी में सहेजें'}
-                          >
-                            {diarySavedId === verse.id ? <CheckCircle2 size={16} className="text-amber-600" /> : <Bookmark size={16} />}
-                          </button>
-                        </div>
+                      {/* Clean Verse Header Badge — Zero inline action-button rows inside card */}
+                      <div className="flex items-center justify-center md:justify-start border-b pb-3" style={{ borderColor: themeStyle.border }}>
+                        <span
+                          style={{ backgroundColor: themeStyle.badgeBg }}
+                          className="px-3 py-1 rounded-lg text-xs font-black font-serif text-amber-800 dark:text-amber-200 border border-amber-500/30"
+                        >
+                          {getVerseTypeLabel(verse.type, verse.id, language)} #{pageFlipIndex + 1}
+                        </span>
                       </div>
 
                       {verse.dialogues && verse.dialogues.length > 0 ? (
@@ -4917,57 +4910,13 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                         )}
 
                         <div className="space-y-3">
-                          <div className="flex items-center justify-between border-b pb-2.5" style={{ borderColor: themeStyle.border }}>
-                            <span
-                              style={{ backgroundColor: themeStyle.badgeBg }}
-                              className="px-2.5 py-0.5 rounded-md text-xs font-black font-serif text-amber-800 dark:text-amber-200"
-                            >
-                              {getVerseTypeLabel(verse.type, verse.id, language)} #{globalIdx + 1}
-                            </span>
-
-                          <div className="flex items-center gap-1">
-                            {/* Speech Recitation */}
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleSpeakVerse(verse);
-                              }}
-                              className={`p-1.5 rounded-lg border transition-all ${
-                                isThisSpeaking ? 'bg-[#8B2500] text-white' : 'hover:bg-black/5'
-                              }`}
-                              style={{ borderColor: themeStyle.border }}
-                              title="वाणी श्रवण करें"
-                            >
-                              {isThisSpeaking ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-amber-600" />}
-                            </button>
-                            {/* Copy */}
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleCopyVerse(verse);
-                              }}
-                              className="p-1.5 rounded-lg border hover:bg-black/5 transition-all"
-                              style={{ borderColor: themeStyle.border }}
-                              title="पद्य कॉपी करें"
-                            >
-                              {copiedId === verse.id ? <Check className="w-4 h-4 text-green-600" /> : <Copy className="w-4 h-4 opacity-70" />}
-                            </button>
-                            {/* Save to Diary */}
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleSaveVerseToDiary(verse);
-                              }}
-                              className="p-1.5 rounded-lg border hover:bg-black/5 transition-all"
-                              style={{ borderColor: themeStyle.border }}
-                              title="डायरी में सहेजें"
-                            >
-                              {diarySavedId === verse.id ? <CheckCircle2 className="w-4 h-4 text-amber-600" /> : <Bookmark className="w-4 h-4 opacity-70" />}
-                            </button>
-                          </div>
+                        <div className="flex items-center justify-start border-b pb-2.5" style={{ borderColor: themeStyle.border }}>
+                          <span
+                            style={{ backgroundColor: themeStyle.badgeBg }}
+                            className="px-2.5 py-0.5 rounded-md text-xs font-black font-serif text-amber-800 dark:text-amber-200"
+                          >
+                            {getVerseTypeLabel(verse.type, verse.id, language)} #{globalIdx + 1}
+                          </span>
                         </div>
 
                         {/* Sacred Verse Lines OR Satsang Samvad Left Column */}
@@ -5324,94 +5273,6 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                     )}
                   </div>
 
-                  <div className="flex items-center gap-[6px] text-xs shrink-0">
-                    {/* Highlighter Picker Button */}
-                    <div className="hidden sm:flex items-center gap-1 mr-1">
-                      {(['saffron', 'green', 'yellow'] as HighlightColor[]).map((clr) => (
-                        <button
-                          key={clr}
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleToggleHighlight(verse.id, clr);
-                          }}
-                          style={{
-                            backgroundColor: clr === 'saffron' ? '#F59E0B' : clr === 'green' ? '#10B981' : '#FDE047',
-                          }}
-                          className={`w-3.5 h-3.5 rounded-full border transition-transform cursor-pointer ${
-                            highlight === clr ? 'scale-125 ring-2 ring-amber-600' : 'opacity-70 hover:opacity-100'
-                          }`}
-                          title={`हाइलाइट: ${clr}`}
-                        />
-                      ))}
-                    </div>
-
-                    {/* Speech Recitation */}
-                    <button
-                      id={`speak-verse-${verse.id}`}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleSpeakVerse(verse);
-                      }}
-                      className={`p-1.5 rounded-lg border transition-all ${
-                        isThisSpeaking ? 'bg-[#8B2500] text-white' : 'hover:bg-black/5'
-                      }`}
-                      style={{ borderColor: themeStyle.border }}
-                      title="वाणी श्रवण करें"
-                    >
-                      {isThisSpeaking ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-amber-600" />}
-                    </button>
-
-                    {/* Toggle Individual Verse Meaning (देखो / छिपाओ) */}
-                    {(verse.shabdarth || verse.bhavarth || verse.spiritualEssence) && (
-                      <button
-                        id={`toggle-meaning-${verse.id}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          toggleIndividualMeaning(verse.id);
-                        }}
-                        className={`p-1.5 rounded-lg border transition-all flex items-center gap-1 text-xs font-serif ${
-                          isMeaningVisible(verse.id)
-                            ? 'bg-amber-500/15 text-amber-800 border-amber-500/30 font-bold'
-                            : 'opacity-70 hover:opacity-100 bg-black/5'
-                        }`}
-                        title={isMeaningVisible(verse.id) ? "शब्दार्थ-भावार्थ छिपाएं" : "शब्दार्थ-भावार्थ देखें"}
-                      >
-                        {isMeaningVisible(verse.id) ? <Eye className="w-4 h-4 text-amber-600" /> : <EyeOff className="w-4 h-4 opacity-70" />}
-                        <span className="text-[0.6875rem] hidden sm:inline">
-                          {isMeaningVisible(verse.id) ? 'छिपाएं' : 'देखें'}
-                        </span>
-                      </button>
-                    )}
-
-                    {/* Copy */}
-                    <button
-                      id={`copy-verse-${verse.id}`}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleCopyVerse(verse);
-                      }}
-                      className="p-1.5 rounded-lg border hover:bg-black/5 transition-all"
-                      style={{ borderColor: themeStyle.border }}
-                      title="पद्य व भावार्थ कॉपी करें"
-                    >
-                      {copiedId === verse.id ? <Check className="w-4 h-4 text-green-600" /> : <Share2 className="w-4 h-4 opacity-70" />}
-                    </button>
-
-                    {/* Save to Diary */}
-                    <button
-                      id={`save-diary-${verse.id}`}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleSaveVerseToDiary(verse);
-                      }}
-                      className="p-1.5 rounded-lg border hover:bg-black/5 transition-all"
-                      style={{ borderColor: themeStyle.border }}
-                      title="आध्यात्मिक डायरी में सहेजें"
-                    >
-                      {diarySavedId === verse.id ? <CheckCircle2 className="w-4 h-4 text-amber-600" /> : <Bookmark className="w-4 h-4 opacity-70" />}
-                    </button>
-                  </div>
                 </div>
 
                 {verse.dialogues && verse.dialogues.length > 0 ? (

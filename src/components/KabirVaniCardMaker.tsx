@@ -41,7 +41,6 @@ import {
   drawStickerIconOnCanvas,
 } from '../utils/contextualCardArt';
 import {
-  doesImageHaveBakedSatyanaam,
   drawBlendedSacredSwaroop,
   drawOrnateDoubleGoldFrame,
 } from '../services/sacredWallpaperCanvasArt';
@@ -633,29 +632,32 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
               ctx.fillStyle = baseGrad;
               ctx.fillRect(0, 0, width, height);
 
+              const topBannerReserve = isStory ? 174 : isPortrait ? 148 : 138;
+              const bottomReserve = isStory ? 168 : 158;
               if (isStory) {
-                const zoneH = Math.round(height * 0.36);
-                const pad = prefs.borderStyle !== 'no-border' ? 62 : 28;
+                const zoneH = Math.round(height * 0.30);
+                const pad = prefs.borderStyle !== 'no-border' ? 62 : 34;
                 drawBlendedSacredSwaroop(ctx, img, {
                   x: pad,
-                  y: pad,
+                  y: topBannerReserve,
                   w: width - pad * 2,
-                  h: zoneH - pad + 16,
+                  h: zoneH,
                   orientation: 'top',
                 });
-                contentTopY = zoneH + 14;
+                contentTopY = topBannerReserve + zoneH + 14;
               } else {
-                const splitX = Math.round(width * (isPortrait ? 0.43 : 0.42));
-                const pad = prefs.borderStyle !== 'no-border' ? 60 : 28;
+                const splitX = Math.round(width * (isPortrait ? 0.42 : 0.41));
+                const pad = prefs.borderStyle !== 'no-border' ? 60 : 32;
                 drawBlendedSacredSwaroop(ctx, img, {
                   x: pad,
-                  y: pad,
-                  w: splitX - pad - 4,
-                  h: height - pad * 2,
+                  y: topBannerReserve + 8,
+                  w: splitX - pad - 14,
+                  h: height - topBannerReserve - bottomReserve - 16,
                   orientation: 'left',
                 });
                 contentLeftX = splitX;
                 contentWidth = width - splitX;
+                contentTopY = topBannerReserve;
               }
             } else {
               const imgRatio = img.naturalWidth / img.naturalHeight;
@@ -665,9 +667,9 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
               ctx.drawImage(img, (width - dw) / 2, (height - dh) / 2, dw, dh);
 
               const scrim = ctx.createLinearGradient(0, 0, 0, height);
-              scrim.addColorStop(0, 'rgba(14, 7, 4, 0.72)');
-              scrim.addColorStop(0.5, 'rgba(14, 7, 4, 0.5)');
-              scrim.addColorStop(1, 'rgba(8, 4, 2, 0.84)');
+              scrim.addColorStop(0, 'rgba(14, 7, 4, 0.46)');
+              scrim.addColorStop(0.5, 'rgba(14, 7, 4, 0.34)');
+              scrim.addColorStop(1, 'rgba(8, 4, 2, 0.56)');
               ctx.fillStyle = scrim;
               ctx.fillRect(0, 0, width, height);
             }
@@ -715,33 +717,31 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
     const contentCenterX = useSplitSwaroop ? contentLeftX + contentWidth / 2 : width / 2;
     const maxVerseWidth = contentWidth - (useSplitSwaroop ? 104 : 180);
 
-    // Header text: Satyanaam with Royal 3D Golden Filigree (omitted if Swaroop already has it baked in)
+    // Header text: Prominent TOP CENTER ॥ सत्यनाम ॥ on every generated card
     await preloadSacredCanvasEmblems();
-    const hasBakedSatyanaam = useSplitSwaroop && doesImageHaveBakedSatyanaam(activePhoto.imgSrc);
-    const headerY = contentTopY + (isStory ? 126 : isPortrait ? 132 : 148);
-    if (!hasBakedSatyanaam) {
-      drawSatyanaamBannerOnCanvas(ctx, contentCenterX, headerY, {
-        language,
-        color: currentAccentColor,
-        fontSize: useSplitSwaroop ? 28 : isStory ? 38 : 34,
-        showFiligree: true,
-        maxWidth: contentWidth - 110,
-      });
-    }
+    const headerY = prefs.borderStyle !== 'no-border'
+      ? (isStory ? 104 : isPortrait ? 92 : 90)
+      : (isStory ? 84 : isPortrait ? 72 : 70);
+    drawSatyanaamBannerOnCanvas(ctx, width / 2, headerY, {
+      language,
+      color: currentAccentColor,
+      fontSize: isStory ? 40 : isPortrait ? 36 : 34,
+      showFiligree: true,
+      maxWidth: width - 120,
+    });
 
     if (prefs.stickerIcon !== 'none') {
-      const iconY = hasBakedSatyanaam ? headerY : headerY + 62;
-      drawStickerIconOnCanvas(ctx, contentCenterX, iconY, prefs.stickerIcon, currentAccentColor, 38);
+      drawStickerIconOnCanvas(ctx, contentCenterX, useSplitSwaroop ? contentTopY + 34 : headerY + 62, prefs.stickerIcon, currentAccentColor, 38);
     }
 
     // Reserve footer zone with generous balanced bottom padding above Courtesy & Bandagi
     const footerBottomSafeY = height - (isStory ? 116 : isPortrait ? 106 : 108);
-    const courtesyY = footerBottomSafeY - 60;
-    const footerDividerY = courtesyLine ? courtesyY - 40 : footerBottomSafeY - 40;
-    const safeBandTop = hasBakedSatyanaam
-      ? headerY + (prefs.stickerIcon !== 'none' ? 48 : -10)
-      : headerY + (prefs.stickerIcon !== 'none' ? 112 : 76);
-    const safeBandBottom = footerDividerY - 26;
+    const courtesyY = footerBottomSafeY - 56;
+    const footerDividerY = courtesyLine ? courtesyY - 34 : footerBottomSafeY - 38;
+    const safeBandTop = useSplitSwaroop
+      ? contentTopY + (prefs.stickerIcon !== 'none' ? 68 : 20)
+      : headerY + (prefs.stickerIcon !== 'none' ? 112 : 72);
+    const safeBandBottom = footerDividerY - 24;
     const safeBandH = Math.max(220, safeBandBottom - safeBandTop);
 
     // Main quote text
@@ -870,27 +870,28 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
       }
     }
 
+    const footerCenterX = width / 2;
     if (courtesyLine) {
       ctx.strokeStyle = currentInnerBorderColor;
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(contentCenterX - Math.min(260, contentWidth * 0.28), footerDividerY);
-      ctx.lineTo(contentCenterX + Math.min(260, contentWidth * 0.28), footerDividerY);
+      ctx.moveTo(footerCenterX - Math.min(280, width * 0.28), footerDividerY);
+      ctx.lineTo(footerCenterX + Math.min(280, width * 0.28), footerDividerY);
       ctx.stroke();
 
       ctx.fillStyle = currentAccentColor;
       ctx.font = `bold ${useSplitSwaroop ? 22 : 26}px Georgia, "Noto Serif Devanagari", "Noto Serif Gurmukhi", serif`;
-      ctx.fillText(courtesyLine, contentCenterX, courtesyY, contentWidth - 110);
+      ctx.fillText(courtesyLine, footerCenterX, courtesyY, width - 110);
     }
 
     // Single clean Saheb Bandagi Footer (NO duplicate salutation text line below it)
     if (prefs.showBranding) {
-      drawSahebBandagiFooterOnCanvas(ctx, contentCenterX, footerBottomSafeY, {
+      drawSahebBandagiFooterOnCanvas(ctx, footerCenterX, footerBottomSafeY, {
         language,
         color: currentMutedColor,
-        fontSize: useSplitSwaroop ? 21 : 25,
+        fontSize: useSplitSwaroop ? 23 : 25,
         showLotusHands: true,
-        maxWidth: contentWidth - 110,
+        maxWidth: width - 110,
       });
     }
 
@@ -1851,7 +1852,6 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                     ? '#FDE68A'
                     : activeTheme.mutedColor;
                 const isSplitPreview = prefs.bgMode === 'photo' && Boolean(activePhoto.hasSacredSwaroop);
-                const hideDuplicateSatyanaam = isSplitPreview && doesImageHaveBakedSatyanaam(activePhoto.imgSrc);
                 const ratioClass =
                   prefs.aspectRatio === '9:16'
                     ? 'max-w-[320px] aspect-[9/16]'
@@ -1892,7 +1892,7 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                     )}
 
                     {prefs.bgMode === 'photo' && !isSplitPreview && (
-                      <div className="absolute inset-0 bg-gradient-to-b from-black/72 via-black/48 to-black/78 pointer-events-none" />
+                      <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/32 to-black/52 pointer-events-none" />
                     )}
 
                     {/* Border Style Overlay (Completely hidden when borderStyle === 'no-border') */}
@@ -1946,51 +1946,39 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                       </svg>
                     )}
 
-                    {/* Inner Layout: Seamlessly blended Swaroop safe-zone when active */}
-                    <div
-                      className={`relative z-10 w-full h-full flex ${
-                        isSplitPreview
-                          ? prefs.aspectRatio === '9:16'
-                            ? 'flex-col p-5 pb-7 gap-2'
-                            : 'flex-row p-5 pb-7 gap-2 items-stretch'
-                          : 'flex-col justify-between p-6 sm:p-8 pb-8 sm:pb-10 text-center'
-                      }`}
-                    >
-                      {isSplitPreview && (
-                        <div
-                          className={`relative shrink-0 flex items-center justify-center ${
-                            prefs.aspectRatio === '9:16' ? 'w-full h-[38%]' : 'w-[42%] h-full'
-                          }`}
-                        >
-                          <div
-                            className="absolute inset-0 pointer-events-none rounded-full opacity-55 blur-xl"
-                            style={{
-                              background:
-                                'radial-gradient(circle, rgba(251,191,36,0.34) 0%, rgba(217,119,6,0.12) 48%, transparent 72%)',
-                            }}
-                          />
-                          <img
-                            src={activePhoto.imgSrc}
-                            alt={activePhoto.name[language] || activePhoto.name.hi}
-                            className="relative z-10 w-full h-full object-contain"
-                            style={{
-                              WebkitMaskImage:
-                                'radial-gradient(ellipse 84% 86% at 50% 48%, #000 58%, rgba(0,0,0,0.85) 74%, transparent 98%)',
-                              maskImage:
-                                'radial-gradient(ellipse 84% 86% at 50% 48%, #000 58%, rgba(0,0,0,0.85) 74%, transparent 98%)',
-                            }}
-                            onError={(e) => {
-                              (e.currentTarget as HTMLElement).style.display = 'none';
-                            }}
-                          />
-                        </div>
-                      )}
+                    {/* Inner Layout: Top-center Satyanaam header + Clean unobstructed Swaroop card + Vani + Centered Footer */}
+                    <div className="relative z-10 w-full h-full flex flex-col justify-between p-5 sm:p-7 pb-6 sm:pb-8 text-center gap-2">
+                      <div className="flex flex-col items-center shrink-0 pt-0.5">
+                        <SatyanaamBanner language={language} size="sm" color={pAccentColor} />
+                      </div>
 
-                      <div className={`flex-1 flex flex-col justify-between text-center min-w-0 ${isSplitPreview ? 'py-1 px-1' : ''}`}>
-                        <div className="space-y-1.5 pt-1 flex flex-col items-center">
-                          {!hideDuplicateSatyanaam && (
-                            <SatyanaamBanner language={language} size="sm" color={pAccentColor} />
-                          )}
+                      <div
+                        className={`flex-1 min-h-0 flex ${
+                          isSplitPreview
+                            ? prefs.aspectRatio === '9:16'
+                              ? 'flex-col gap-2.5 items-center'
+                              : 'flex-row gap-3 items-center'
+                            : 'flex-col justify-center items-center'
+                        }`}
+                      >
+                        {isSplitPreview && (
+                          <div
+                            className={`relative shrink-0 flex items-center justify-center ${
+                              prefs.aspectRatio === '9:16' ? 'w-full h-[40%]' : 'w-[42%] h-full'
+                            }`}
+                          >
+                            <img
+                              src={activePhoto.imgSrc}
+                              alt={activePhoto.name[language] || activePhoto.name.hi}
+                              className="w-full h-full object-contain rounded-xl border border-amber-400/45 shadow-md"
+                              onError={(e) => {
+                                (e.currentTarget as HTMLElement).style.display = 'none';
+                              }}
+                            />
+                          </div>
+                        )}
+
+                        <div className="flex-1 flex flex-col justify-center text-center min-w-0 px-1.5 space-y-2">
                           {prefs.stickerIcon !== 'none' && (
                             <div className="flex items-center justify-center py-0.5 select-none" aria-hidden="true">
                               {prefs.stickerIcon === 'golden-rose' && <GoldenRoseFiligreeIcon size={24} />}
@@ -2028,9 +2016,7 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                               )}
                             </div>
                           )}
-                        </div>
 
-                        <div className="px-1.5 my-auto space-y-2">
                           <div className="space-y-1">
                             <p
                               style={{ color: pTextColor }}
@@ -2063,22 +2049,22 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                             </p>
                           )}
                         </div>
+                      </div>
 
-                        <div
-                          className="pt-2 border-t space-y-1.5 pb-1"
-                          style={{ borderColor: pInnerBorderColor }}
-                        >
-                          {courtesyLine && (
-                            <p style={{ color: pAccentColor }} className="text-[11px] sm:text-xs font-serif font-black">
-                              {courtesyLine}
-                            </p>
-                          )}
-                          {prefs.showBranding && (
-                            <div className="flex justify-center pt-0.5">
-                              <SahebBandagiFooter language={language} size="sm" color={pMutedColor} />
-                            </div>
-                          )}
-                        </div>
+                      <div
+                        className="pt-2 border-t space-y-1 shrink-0"
+                        style={{ borderColor: pInnerBorderColor }}
+                      >
+                        {courtesyLine && (
+                          <p style={{ color: pAccentColor }} className="text-[11px] sm:text-xs font-serif font-black">
+                            {courtesyLine}
+                          </p>
+                        )}
+                        {prefs.showBranding && (
+                          <div className="flex justify-center pt-0.5">
+                            <SahebBandagiFooter language={language} size="sm" color={pMutedColor} />
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>

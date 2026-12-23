@@ -10,6 +10,10 @@ function devBundleHeavyDataPlugin(): Plugin {
   const targetSuffixes = [
     '/src/data/sakhis.ts',
     '/src/data/granths/masterGranthIndex.ts',
+    '/src/data/nitnemData.ts',
+    '/src/data/ulatvasiQuizData.ts',
+    '/src/data/ulatvasiMetadata.ts',
+    '/src/data/sggsKabirBaniData.ts',
   ];
 
   return {

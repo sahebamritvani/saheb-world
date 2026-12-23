@@ -37,7 +37,6 @@ import { sacredHaptics } from '../services/haptics';
 import {
   drawProceduralWallpaper,
   drawReadabilityVignette,
-  doesImageHaveBakedSatyanaam,
   drawOrnateDoubleGoldFrame,
 } from '../services/sacredWallpaperCanvasArt';
 import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
@@ -961,18 +960,15 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
         drawOrnateDoubleGoldFrame(ctx, width, height, accentColor, accentColor);
       }
 
-      // 4. HEADER BRANDING (TOP) — Omit duplicate Satyanaam banner if selected Swaroop already has it baked in
-      const skipDuplicateSatyanaam = doesImageHaveBakedSatyanaam(presetObj.imgSrc);
-      if (!skipDuplicateSatyanaam) {
-        drawSatyanaamBannerOnCanvas(ctx, width / 2, height * 0.08, {
-          language: activeLang,
-          color: '#FFFFFF',
-          fontSize: 34,
-          shadow: true,
-          iconScale: 0.95,
-          maxWidth: width - 120,
-        });
-      }
+      // 4. HEADER BRANDING (TOP CENTER) — Prominent ॥ सत्यनाम ॥ on every generated wallpaper
+      drawSatyanaamBannerOnCanvas(ctx, width / 2, height * 0.08, {
+        language: activeLang,
+        color: '#FFFFFF',
+        fontSize: 34,
+        shadow: true,
+        iconScale: 0.95,
+        maxWidth: width - 120,
+      });
 
       ctx.direction = 'ltr';
       ctx.font = 'bold 26px "Noto Serif Devanagari", "Gurmukhi MN", Georgia, serif';
@@ -986,21 +982,20 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
           ? 'Bandichhod Satguru Kabir Saheb'
           : 'बंदीछोड़ सतगुरु कबीर साहेब',
         width / 2,
-        skipDuplicateSatyanaam ? height * 0.095 : height * 0.125,
+        height * 0.125,
         width - 160
       );
 
-      // Ornamental Divider: ✦ ─── ❖ ─── ✦
-      ctx.fillStyle = accentColor;
-      ctx.font = '20px serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(
-        '✦ ─── ❖ ─── ✦',
-        width / 2,
-        skipDuplicateSatyanaam ? height * 0.13 : height * 0.16,
-        width - 160
-      );
+      // Subtle clean hairline beneath header (no stray floating dot/symbol above Vani)
+      ctx.save();
+      ctx.strokeStyle = accentColor;
+      ctx.globalAlpha = 0.35;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(width * 0.3, height * 0.155);
+      ctx.lineTo(width * 0.7, height * 0.155);
+      ctx.stroke();
+      ctx.restore();
 
       // 5. TEXT CONTENT SELECTION & PREPARATION
       let verseText = '';

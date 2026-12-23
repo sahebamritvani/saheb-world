@@ -1,6 +1,6 @@
 import { AppView } from '../types';
 import { AdminGranthSlotId } from '../services/adminSlotInjectorStore';
-import { PINNED_CORE_CONFIG, SlotCategoryKey, getSlotCategory } from '../utils/sahebDataStore';
+import { PINNED_CORE_CONFIG, SlotCategoryKey, getSlotCategory } from '../utils/sahebSlotConfig';
 
 export { PINNED_CORE_CONFIG };
 

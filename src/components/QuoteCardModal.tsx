@@ -26,7 +26,7 @@ import { satyanaamAudio } from '../services/audioDhun';
 import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
 import { formatCoupletString, formatCoupletIntoTwoLines, ensureSatguruKabirSaheb } from '../utils/textSanitizer';
 import { SACRED_SHARE_TEMPLATE } from '../services/shareTemplate';
-import { doesImageHaveBakedSatyanaam } from '../services/sacredWallpaperCanvasArt';
+
 
 interface QuoteCardModalProps {
   isOpen: boolean;
@@ -598,17 +598,14 @@ export const QuoteCardModal: React.FC<QuoteCardModalProps> = ({
                 /* Live CSS Card Preview (constrained to max-h-[48vh]) */
                 (() => {
                   const isSwaroopSplit = Boolean(currentTheme.hasSacredSwaroop && currentTheme.imageSrc);
-                  const hideDupSatyanaam = isSwaroopSplit && doesImageHaveBakedSatyanaam(currentTheme.imageSrc);
                   return (
                     <div
-                      className={`p-3.5 sm:p-4 pb-5 rounded-2xl text-center relative overflow-y-auto max-h-[48vh] transition-all duration-300 shadow-md flex ${
-                        isSwaroopSplit ? 'flex-row items-center gap-3' : 'flex-col justify-start gap-2.5'
-                      }`}
+                      className="p-3.5 sm:p-4 pb-5 rounded-2xl text-center relative overflow-y-auto max-h-[48vh] transition-all duration-300 shadow-md flex flex-col justify-between gap-2.5"
                       style={{
                         backgroundColor: isSwaroopSplit ? '#160A06' : currentTheme.bg,
                         backgroundImage:
                           !isSwaroopSplit && currentTheme.imageSrc
-                            ? `linear-gradient(rgba(12, 8, 5, 0.62), rgba(12, 8, 5, 0.72)), url(${currentTheme.imageSrc})`
+                            ? `linear-gradient(rgba(12, 8, 5, 0.42), rgba(12, 8, 5, 0.56)), url(${currentTheme.imageSrc})`
                             : undefined,
                         backgroundSize: 'cover',
                         backgroundPosition: 'center',
@@ -629,114 +626,102 @@ export const QuoteCardModal: React.FC<QuoteCardModalProps> = ({
                         </svg>
                       )}
 
-                      {isSwaroopSplit && currentTheme.imageSrc && (
-                        <div className="relative w-[38%] max-w-[140px] shrink-0 flex items-center justify-center">
-                          <div
-                            className="absolute inset-0 pointer-events-none rounded-full opacity-55 blur-xl"
-                            style={{
-                              background:
-                                'radial-gradient(circle, rgba(251,191,36,0.34) 0%, rgba(217,119,6,0.12) 48%, transparent 72%)',
-                            }}
-                          />
-                          <img
-                            src={currentTheme.imageSrc}
-                            alt={currentTheme.label}
-                            className="relative z-10 w-full h-auto max-h-[34vh] object-contain"
-                            style={{
-                              WebkitMaskImage:
-                                'radial-gradient(ellipse 84% 86% at 50% 48%, #000 58%, rgba(0,0,0,0.85) 74%, transparent 98%)',
-                              maskImage:
-                                'radial-gradient(ellipse 84% 86% at 50% 48%, #000 58%, rgba(0,0,0,0.85) 74%, transparent 98%)',
-                            }}
-                            onError={(e) => {
-                              (e.currentTarget as HTMLElement).style.display = 'none';
-                            }}
-                          />
-                        </div>
-                      )}
-
-                      <div className="relative z-10 flex-1 flex flex-col justify-start gap-2.5 min-w-0">
-                        {/* Header preview */}
-                        <div className="space-y-0.5 flex flex-col items-center">
-                          {!hideDupSatyanaam && (
-                            <SatyanaamBanner language={cardLanguage} size="sm" color={currentTheme.secondary} />
-                          )}
-                          <span
-                            style={{ color: currentTheme.accent }}
-                            className="text-[11px] font-bold font-serif block opacity-90"
-                          >
-                            {translations[cardLanguage].bandichhorLabel}
-                          </span>
-                          <div
-                            style={{ backgroundColor: currentTheme.accent }}
-                            className="w-20 h-[1.5px] mx-auto opacity-50 my-1"
-                          />
-                        </div>
-
-                        {/* Couplet Body Preview */}
-                        <div className="space-y-1 py-0.5">
-                          <span
-                            style={{ color: currentTheme.accent }}
-                            className="text-[10px] font-mono font-bold tracking-wider uppercase block"
-                          >
-                            {customBadgeText
-                              ? customBadgeText
-                              : cardLanguage === 'pb'
-                              ? `ਸਾਖੀ #${sakhi.number} • ${getLocalizedGranthaName(sakhi.grantha, 'pb')}`
-                              : cardLanguage === 'en'
-                              ? `Sakhi #${sakhi.number} • ${getLocalizedGranthaName(sakhi.grantha, 'en')}`
-                              : `साखी #${sakhi.number} • ${getLocalizedGranthaName(sakhi.grantha, 'hi')}`}
-                          </span>
-                          {(() => {
-                            const [l1, l2] = formatCoupletIntoTwoLines(sakhi.text[cardLanguage] || sakhi.text.hi, cardLanguage);
-                            return (
-                              <>
-                                <p style={{ color: currentTheme.secondary }} className="font-serif font-black leading-relaxed text-xs sm:text-sm">
-                                  {l1}
-                                </p>
-                                {l2 && (
-                                  <p style={{ color: currentTheme.secondary }} className="font-serif font-black leading-relaxed text-xs sm:text-sm">
-                                    {l2}
-                                  </p>
-                                )}
-                                <p style={{ color: currentTheme.accent }} className="font-serif font-bold text-[11px] pt-0.5">
-                                  {SACRED_SHARE_TEMPLATE.attribution[cardLanguage]}
-                                </p>
-                              </>
-                            );
-                          })()}
-                        </div>
-
-                        {/* Bhavarth Box Preview */}
-                        <div
-                          style={{
-                            borderColor: currentTheme.accent,
-                            backgroundColor: cardDesign === 'oled' ? '#1F1F1F' : 'rgba(184, 120, 40, 0.08)',
-                          }}
-                          className="p-2 rounded-xl border text-left text-[11px] leading-relaxed"
+                      {/* Top-Center Sacred Satyanaam Header */}
+                      <div className="relative z-10 space-y-0.5 flex flex-col items-center">
+                        <SatyanaamBanner language={cardLanguage} size="sm" color={currentTheme.secondary} />
+                        <span
+                          style={{ color: currentTheme.accent }}
+                          className="text-[11px] font-bold font-serif block opacity-90"
                         >
-                          <span
-                            style={{ color: currentTheme.accent }}
-                            className="font-bold block text-[10px] uppercase tracking-wider mb-0.5"
-                          >
-                            {translations[cardLanguage].bhavarthLabel}
-                          </span>
-                          <p className="line-clamp-3 font-serif opacity-90">
-                            {ensureSatguruKabirSaheb(sakhi.bhavarth[cardLanguage] || sakhi.bhavarth.hi)}
-                          </p>
-                        </div>
-
-                        {/* Clean Unified Footer Preview */}
+                          {translations[cardLanguage].bandichhorLabel}
+                        </span>
                         <div
-                          style={{ borderColor: currentTheme.accent }}
-                          className="pt-1.5 border-t border-dashed opacity-85 text-center text-[10px] font-serif space-y-0.5"
-                        >
-                          <p style={{ color: currentTheme.accent }} className="font-sans font-bold">
-                            {SACRED_SHARE_TEMPLATE.footer[cardLanguage].split('\n')[0]}
-                          </p>
-                          <div className="flex justify-center pt-0.5">
-                            <SahebBandagiFooter language={cardLanguage} size="sm" color={currentTheme.secondary} />
+                          style={{ backgroundColor: currentTheme.accent }}
+                          className="w-20 h-[1.5px] mx-auto opacity-45 my-0.5"
+                        />
+                      </div>
+
+                      {/* Middle Content: Clean Rectangular Swaroop Card + Vani */}
+                      <div className={`relative z-10 flex ${isSwaroopSplit ? 'flex-row items-center gap-3' : 'flex-col gap-2.5'}`}>
+                        {isSwaroopSplit && currentTheme.imageSrc && (
+                          <div className="w-[38%] max-w-[140px] shrink-0 flex items-center justify-center">
+                            <img
+                              src={currentTheme.imageSrc}
+                              alt={currentTheme.label}
+                              className="w-full h-auto max-h-[30vh] object-contain rounded-xl border border-amber-400/45 shadow-md"
+                              onError={(e) => {
+                                (e.currentTarget as HTMLElement).style.display = 'none';
+                              }}
+                            />
                           </div>
+                        )}
+
+                        <div className="flex-1 flex flex-col justify-start gap-2 min-w-0">
+                          {/* Couplet Body Preview */}
+                          <div className="space-y-1 py-0.5">
+                            <span
+                              style={{ color: currentTheme.accent }}
+                              className="text-[10px] font-mono font-bold tracking-wider uppercase block"
+                            >
+                              {customBadgeText
+                                ? customBadgeText
+                                : cardLanguage === 'pb'
+                                ? `ਸਾਖੀ #${sakhi.number} • ${getLocalizedGranthaName(sakhi.grantha, 'pb')}`
+                                : cardLanguage === 'en'
+                                ? `Sakhi #${sakhi.number} • ${getLocalizedGranthaName(sakhi.grantha, 'en')}`
+                                : `साखी #${sakhi.number} • ${getLocalizedGranthaName(sakhi.grantha, 'hi')}`}
+                            </span>
+                            {(() => {
+                              const [l1, l2] = formatCoupletIntoTwoLines(sakhi.text[cardLanguage] || sakhi.text.hi, cardLanguage);
+                              return (
+                                <>
+                                  <p style={{ color: currentTheme.secondary }} className="font-serif font-black leading-relaxed text-xs sm:text-sm">
+                                    {l1}
+                                  </p>
+                                  {l2 && (
+                                    <p style={{ color: currentTheme.secondary }} className="font-serif font-black leading-relaxed text-xs sm:text-sm">
+                                      {l2}
+                                    </p>
+                                  )}
+                                  <p style={{ color: currentTheme.accent }} className="font-serif font-bold text-[11px] pt-0.5">
+                                    {SACRED_SHARE_TEMPLATE.attribution[cardLanguage]}
+                                  </p>
+                                </>
+                              );
+                            })()}
+                          </div>
+
+                          {/* Bhavarth Box Preview */}
+                          <div
+                            style={{
+                              borderColor: currentTheme.accent,
+                              backgroundColor: cardDesign === 'oled' ? '#1F1F1F' : 'rgba(184, 120, 40, 0.08)',
+                            }}
+                            className="p-2 rounded-xl border text-left text-[11px] leading-relaxed"
+                          >
+                            <span
+                              style={{ color: currentTheme.accent }}
+                              className="font-bold block text-[10px] uppercase tracking-wider mb-0.5"
+                            >
+                              {translations[cardLanguage].bhavarthLabel}
+                            </span>
+                            <p className="line-clamp-3 font-serif opacity-90">
+                              {ensureSatguruKabirSaheb(sakhi.bhavarth[cardLanguage] || sakhi.bhavarth.hi)}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Clean Centered Footer Preview */}
+                      <div
+                        style={{ borderColor: currentTheme.accent }}
+                        className="relative z-10 pt-1.5 border-t border-dashed opacity-90 text-center text-[10px] font-serif space-y-0.5"
+                      >
+                        <p style={{ color: currentTheme.accent }} className="font-sans font-bold">
+                          {SACRED_SHARE_TEMPLATE.footer[cardLanguage].split('\n')[0]}
+                        </p>
+                        <div className="flex justify-center pt-0.5">
+                          <SahebBandagiFooter language={cardLanguage} size="sm" color={currentTheme.secondary} />
                         </div>
                       </div>
                     </div>

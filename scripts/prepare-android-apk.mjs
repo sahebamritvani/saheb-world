@@ -7,30 +7,41 @@ const ANDROID_DIR = path.join(ROOT, 'android');
 const APP_DIR = path.join(ANDROID_DIR, 'app');
 const RES_DIR = path.join(APP_DIR, 'src', 'main', 'res');
 const ICON_CANDIDATES = [
+  path.join(ROOT, 'public', 'Saheb_World_icon.jpg'),
   path.join(ROOT, 'public', '512x512.png'),
   path.join(ROOT, 'public', 'Saheb_world_icon.jpg'),
   path.join(ROOT, 'public', 'Saheb_world_icon.webp'),
   path.join(ROOT, 'public', 'Saheb_world_icon.png'),
   path.join(ROOT, 'public', 'Saheb_World_icon.webp'),
   path.join(ROOT, 'public', 'Saheb_World_icon.png'),
-  path.join(ROOT, 'public', 'Saheb_World_icon.jpg'),
-  path.join(ROOT, 'public', 'images', 'saheb_world_logo_main.webp'),
-  path.join(ROOT, 'public', 'pwa-maskable-512x512.png'),
   path.join(ROOT, 'public', 'icon-512.png'),
+  path.join(ROOT, 'public', 'pwa-512x512.png'),
+  path.join(ROOT, 'public', 'pwa-maskable-512x512.png'),
+  path.join(ROOT, 'public', 'icon.png'),
+  path.join(ROOT, 'public', 'apple-touch-icon.png'),
+  path.join(ROOT, 'public', 'images', 'saheb_world_logo_main.webp'),
+  path.join(ROOT, 'public', 'assets', 'Saheb_World_icon.jpg'),
+  path.join(ROOT, 'public', 'assets', 'Saheb_world_icon.jpg'),
+  path.join(ROOT, 'src', 'assets', 'Saheb_World_icon.jpg'),
+  path.join(ROOT, 'src', 'assets', 'Saheb_world_icon.jpg'),
   path.join(ROOT, 'src', 'assets', 'Saheb_world_icon.webp'),
   path.join(ROOT, 'src', 'assets', 'Saheb_world_icon.png'),
-  path.join(ROOT, 'src', 'assets', 'Saheb_world_icon.jpg'),
-  path.join(ROOT, 'src', 'assets', 'Saheb_World_icon.jpg'),
 ];
 
-function resolveMasterIcon() {
+async function resolveMasterIcon() {
   for (const candidate of ICON_CANDIDATES) {
-    if (fs.existsSync(candidate)) {
+    try {
+      if (!fs.existsSync(candidate)) continue;
+      const stat = fs.statSync(candidate);
+      if (!stat.isFile() || stat.size === 0) continue;
+      await sharp(candidate).metadata();
       return candidate;
+    } catch {
+      console.warn(`Skipping unreadable icon candidate: ${path.relative(ROOT, candidate)}`);
     }
   }
   throw new Error(
-    `Master app icon not found. Checked:\n${ICON_CANDIDATES.map((c) => `  - ${c}`).join('\n')}`
+    `Master app icon not found or unreadable. Checked:\n${ICON_CANDIDATES.map((c) => `  - ${path.relative(ROOT, c)}`).join('\n')}`
   );
 }
 
@@ -328,6 +339,25 @@ function patchGradleAndManifest() {
     fs.writeFileSync(stringsXmlPath, stringsXml);
   }
 
+  // Enforce valid Google Maven Central mirror in root & Capacitor plugin Gradle files (prevents 429 Rate Exceeded)
+  const MIRROR_URL = 'https://maven-central.storage-download.googleapis.com/maven2';
+  const gradleRepoFiles = [
+    path.join(ANDROID_DIR, 'build.gradle'),
+    path.join(ANDROID_DIR, 'capacitor-cordova-android-plugins', 'build.gradle'),
+  ];
+  for (const repoGradlePath of gradleRepoFiles) {
+    if (!fs.existsSync(repoGradlePath)) continue;
+    let repoGradle = fs.readFileSync(repoGradlePath, 'utf8');
+    repoGradle = repoGradle.replace(/https:\/\/googleapis\.com(?=['"])/g, MIRROR_URL);
+    if (!repoGradle.includes(MIRROR_URL)) {
+      repoGradle = repoGradle.replace(
+        /^([ \t]*)mavenCentral\(\)/gm,
+        `$1maven { url '${MIRROR_URL}' }\n$1mavenCentral()`
+      );
+    }
+    fs.writeFileSync(repoGradlePath, repoGradle);
+  }
+
   const manifestPath = path.join(APP_DIR, 'src', 'main', 'AndroidManifest.xml');
   if (fs.existsSync(manifestPath)) {
     let manifest = fs.readFileSync(manifestPath, 'utf8');
@@ -351,7 +381,7 @@ async function main() {
   if (!fs.existsSync(APP_DIR)) {
     throw new Error('Android project directory missing. Run "npx cap add android" first.');
   }
-  const sourceIcon = resolveMasterIcon();
+  const sourceIcon = await resolveMasterIcon();
   console.log(`Using master icon: ${path.relative(ROOT, sourceIcon)}`);
   await generateAndroidIcons(sourceIcon);
   await generateSplashScreens(sourceIcon);

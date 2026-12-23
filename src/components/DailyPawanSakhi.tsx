@@ -225,22 +225,61 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
 
   const [slotStoreMod, setSlotStoreMod] = useState<typeof import('../services/adminSlotInjectorStore') | null>(null);
 
+  const ensureFullSakhisLoaded = React.useCallback(async (): Promise<Sakhi[]> => {
+    try {
+      const mod = await loadFullSakhisModule();
+      if (mod.sakhisDatabase?.length) {
+        setBaseSakhisList(mod.sakhisDatabase);
+        return mod.sakhisDatabase;
+      }
+    } catch {}
+    return baseSakhisList;
+  }, [baseSakhisList]);
+
   useEffect(() => {
     let active = true;
-    const deferTimer = window.setTimeout(() => {
-      loadFullSakhisModule()
-        .then((mod) => {
-          if (active && mod.sakhisDatabase?.length) {
-            setBaseSakhisList(mod.sakhisDatabase);
-          }
-        })
-        .catch(() => {});
-      import('../services/adminSlotInjectorStore')
-        .then((mod) => {
-          if (active) setSlotStoreMod(mod);
-        })
-        .catch(() => {});
-    }, 6200);
+    const hostname = typeof window !== 'undefined' ? window.location.hostname : '';
+    const isPreviewHost =
+      !import.meta.env.PROD || hostname.startsWith('ais-dev-') || hostname.startsWith('ais-pre-');
+
+    const hasLocalSlotOverrides = (() => {
+      try {
+        if (
+          localStorage.getItem(CONSOLIDATED_INJECTED_STORAGE_KEY) ||
+          localStorage.getItem(SAHEB_LOCAL_STORAGE_KEY)
+        ) {
+          return true;
+        }
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith('sahebworld_admin_slot_')) return true;
+        }
+      } catch {}
+      return false;
+    })();
+
+    const deferSlotTimer =
+      hasLocalSlotOverrides || !isPreviewHost
+        ? window.setTimeout(() => {
+            import('../services/adminSlotInjectorStore')
+              .then((mod) => {
+                if (active) setSlotStoreMod(mod);
+              })
+              .catch(() => {});
+          }, isPreviewHost ? 2500 : 7500)
+        : null;
+
+    const deferSakhisTimer = !isPreviewHost
+      ? window.setTimeout(() => {
+          loadFullSakhisModule()
+            .then((mod) => {
+              if (active && mod.sakhisDatabase?.length) {
+                setBaseSakhisList(mod.sakhisDatabase);
+              }
+            })
+            .catch(() => {});
+        }, 10500)
+      : null;
 
     const onSlotsUpdate = () => {
       setSakhiStoreRev((v) => v + 1);
@@ -266,7 +305,8 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
     window.addEventListener('storage', onStorageSync);
     return () => {
       active = false;
-      window.clearTimeout(deferTimer);
+      if (deferSlotTimer !== null) window.clearTimeout(deferSlotTimer);
+      if (deferSakhisTimer !== null) window.clearTimeout(deferSakhisTimer);
       speechReciter.stop();
       window.removeEventListener(SAHEB_SLOT_UPDATED_EVENT, onSlotsUpdate);
       window.removeEventListener(ADMIN_SLOTS_UPDATED_EVENT, onSlotsUpdate);
@@ -552,7 +592,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
   const [sakhiJumpNumber, setSakhiJumpNumber] = useState('');
   const [sakhiJumpError, setSakhiJumpError] = useState<string | null>(null);
 
-  const handleSakhiNumberJump = (e: React.FormEvent) => {
+  const handleSakhiNumberJump = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!sakhiJumpNumber.trim()) return;
     const num = parseInt(sakhiJumpNumber.trim(), 10);
@@ -562,9 +602,11 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
       return;
     }
 
+    const loadedBase = baseSakhisList.length <= STARTER_SAKHIS.length ? await ensureFullSakhisLoaded() : baseSakhisList;
+    const activeList = slotStoreMod ? slotStoreMod.getResolvedSakhisList(loadedBase) : loadedBase;
     const found =
-      sakhisList.find((s) => s.number === num) ||
-      (num >= 1 && num <= sakhisList.length ? sakhisList[num - 1] : undefined);
+      activeList.find((s) => s.number === num) ||
+      (num >= 1 && num <= activeList.length ? activeList[num - 1] : undefined);
     if (found) {
       sacredHaptics.divineBlessing();
       setSakhiJumpError(null);
@@ -583,10 +625,10 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
     } else {
       setSakhiJumpError(
         language === 'pb' 
-          ? `ਸਾਖੀ #${num} ਨਹੀਂ ਮਿਲੀ (ਕੁੱਲ ਉਪਲਬਧ ਸਾਖੀਆਂ: ੧ ਤੋਂ ${sakhisList.length})` 
+          ? `ਸਾਖੀ #${num} ਨਹੀਂ ਮਿਲੀ (ਕੁੱਲ ਉਪਲਬਧ ਸਾਖੀਆਂ: ੧ ਤੋਂ ${activeList.length})` 
           : language === 'en'
-          ? `Sakhi #${num} not found (Range: 1 to ${sakhisList.length})`
-          : `साखी #${num} नहीं मिली (उपलब्ध सीमा: १ से ${sakhisList.length})`
+          ? `Sakhi #${num} not found (Range: 1 to ${activeList.length})`
+          : `साखी #${num} नहीं मिली (उपलब्ध सीमा: १ से ${activeList.length})`
       );
       setTimeout(() => setSakhiJumpError(null), 3500);
     }
@@ -874,7 +916,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
   };
 
   // --- OPTIMIZED REFRESH HANDLER ---
-  const handleRefresh = () => {
+  const handleRefresh = async () => {
     setIsRefreshing(true);
     speechReciter.stop();
     setIsSpeaking(false);
@@ -882,8 +924,10 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
     if (onRefreshSakhi) {
       onRefreshSakhi();
     } else if (onSelectSakhi) {
+      const loadedBase = baseSakhisList.length <= STARTER_SAKHIS.length ? await ensureFullSakhisLoaded() : baseSakhisList;
+      const activeList = slotStoreMod ? slotStoreMod.getResolvedSakhisList(loadedBase) : loadedBase;
       // Pick an inspiring random sakhi from the database
-      const randomSakhi = sakhisList[Math.floor(Math.random() * sakhisList.length)] || sakhisList[0];
+      const randomSakhi = activeList[Math.floor(Math.random() * activeList.length)] || activeList[0];
       onSelectSakhi(randomSakhi);
     } else if (onSelectDate && !isToday) {
       onSelectDate(new Date());
@@ -1372,7 +1416,10 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
               
               <button
                 type="button"
-                onClick={() => setShowCategorySelector(true)}
+                onClick={() => {
+                  ensureFullSakhisLoaded();
+                  setShowCategorySelector(true);
+                }}
                 title={language === 'hi' ? 'श्रेणियाँ / अंग देखें' : language === 'pb' ? 'ਸ਼੍ਰੇਣੀਆਂ / ਅੰਗ ਵੇਖੋ' : 'Explore Categories'}
                 style={{ backgroundColor: theme.accentGoldLight, color: theme.sacredMaroon }}
                 className="px-2 py-0.5 rounded-lg text-[0.6875rem] font-semibold hover:opacity-85 transition cursor-pointer flex items-center gap-1 border border-amber-400/20 shrink-0"

@@ -542,11 +542,11 @@ export function renderSakhiCardToCanvas(
     return;
   }
 
-  // 2. High-contrast warm dark scrim so typography has > 7:1 contrast on any artwork
-  const scrim = ctx.createRadialGradient(width * 0.5, height * 0.5, width * 0.1, width * 0.5, height * 0.5, height * 0.68);
-  scrim.addColorStop(0, 'rgba(18, 9, 5, 0.52)');
-  scrim.addColorStop(0.65, 'rgba(14, 7, 4, 0.68)');
-  scrim.addColorStop(1, 'rgba(9, 4, 2, 0.84)');
+  // 2. Gentle warm readable scrim so sacred artwork breathes cleanly while typography stays crisp
+  const scrim = ctx.createRadialGradient(width * 0.5, height * 0.5, width * 0.14, width * 0.5, height * 0.5, height * 0.72);
+  scrim.addColorStop(0, 'rgba(18, 9, 5, 0.34)');
+  scrim.addColorStop(0.65, 'rgba(14, 7, 4, 0.46)');
+  scrim.addColorStop(1, 'rgba(9, 4, 2, 0.58)');
   ctx.fillStyle = scrim;
   ctx.fillRect(0, 0, width, height);
 

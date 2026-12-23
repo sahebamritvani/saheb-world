@@ -19,6 +19,7 @@ import { useAppTheme } from '../theme/ThemeContext';
 import { sacredHaptics } from '../services/haptics';
 import { formatCoupletString } from '../utils/textSanitizer';
 import { buildStandardShareText, renderStandardDohaCanvas } from '../services/shareTemplate';
+import { useGlobalBhavarthVisible } from './UnifiedReadingTopBar';
 
 export interface UnifiedDohaCardProps {
   id?: string | number;
@@ -54,9 +55,14 @@ export const UnifiedDohaCard: React.FC<UnifiedDohaCardProps> = ({
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
   const [showShareMenu, setShowShareMenu] = useState(false);
+  const [globalBhavarthVisible] = useGlobalBhavarthVisible(defaultExpandedMeaning);
   const [isMeaningExpanded, setIsMeaningExpanded] = useState(defaultExpandedMeaning);
   const [isGeneratingImage, setIsGeneratingImage] = useState(false);
   const shareMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setIsMeaningExpanded(globalBhavarthVisible);
+  }, [globalBhavarthVisible]);
 
   // Storage key for bookmark
   const verseKey = id ? `verse_${id}` : verseNumber ? `verse_num_${verseNumber}` : `verse_${typeof text === 'string' ? text.slice(0, 20) : text.hi.slice(0, 20)}`;
@@ -315,143 +321,18 @@ export const UnifiedDohaCard: React.FC<UnifiedDohaCardProps> = ({
           : 'bg-[#FDF8EE]/45 text-[#1A1A1A]'
       } ${className}`}
     >
-      {/* Top Row: Clean Unboxed Vani Label on Left (flex-1 min-w-0) + 4 Compact Action Icons on Right (zero overlap) */}
-      <div className="flex items-center justify-between gap-[6px] mb-3.5 select-none">
-        <div className="flex-1 min-w-0">
-          <span
-            style={{ color: '#D97706' }}
-            className="text-xs sm:text-sm font-serif font-black tracking-wide truncate block"
-          >
-            {customBadge || (
-              language === 'pb' ? '✦ ਪ੍ਰਮਾਣਿਕ ਪਾਵਨ ਬਾਣੀ' :
-              language === 'en' ? '✦ Authentic Sacred Vani' :
-              '✦ प्रामाणिक पावन वाणी'
-            )}{verseNumber ? ` #${verseNumber}` : ''}
-          </span>
-        </div>
-
-        {/* Right: 4 Compact Action Icons (Audio, Copy, Share, Bookmark) */}
-        <div className="shrink-0 flex items-center gap-[6px]">
-          {/* 1. Audio Play Button */}
-          <button
-            type="button"
-            onClick={handleToggleAudio}
-            className={`w-8 h-8 rounded-lg border transition-all cursor-pointer flex items-center justify-center active:scale-95 ${
-              isPlayingAudio
-                ? 'bg-amber-600 text-white border-amber-700 ring-2 ring-amber-500/40'
-                : 'bg-[#FFFDF9] dark:bg-stone-800/80 text-amber-800 dark:text-amber-200 border-amber-600/25 hover:bg-amber-50 dark:hover:bg-stone-700'
-            }`}
-            title={isPlayingAudio ? 'वाणी रोकें' : 'वाणी श्रवण करें'}
-            aria-label="Play sacred audio"
-          >
-            {isPlayingAudio ? (
-              <VolumeX className="w-3.5 h-3.5 animate-pulse text-amber-100" />
-            ) : (
-              <Volume2 className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
-            )}
-          </button>
-
-          {/* 2. Copy Text Button */}
-          <button
-            type="button"
-            onClick={handleCopyText}
-            className={`w-8 h-8 rounded-lg border transition-all cursor-pointer flex items-center justify-center active:scale-95 ${
-              isCopied
-                ? 'bg-emerald-600 text-white border-emerald-700'
-                : 'bg-[#FFFDF9] dark:bg-stone-800/80 text-amber-800 dark:text-amber-200 border-amber-600/25 hover:bg-amber-50 dark:hover:bg-stone-700'
-            }`}
-            title="पावन वाणी कॉपी करें"
-            aria-label="Copy verse text"
-          >
-            {isCopied ? (
-              <Check className="w-3.5 h-3.5 text-white" />
-            ) : (
-              <Copy className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
-            )}
-          </button>
-
-          {/* 3. Share Menu Dropdown Button */}
-          <div className="relative" ref={shareMenuRef}>
-            <button
-              type="button"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                setShowShareMenu(!showShareMenu);
-              }}
-              className="w-8 h-8 rounded-lg border bg-[#FFFDF9] dark:bg-stone-800/80 text-amber-800 dark:text-amber-200 border-amber-600/25 hover:bg-amber-50 dark:hover:bg-stone-700 transition-all cursor-pointer flex items-center justify-center active:scale-95"
-              title="साझा करें (Share)"
-              aria-label="Share verse"
-            >
-              <Share2 className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
-            </button>
-
-            {/* Dropdown Menu */}
-            <AnimatePresence>
-              {showShareMenu && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95, y: -6 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95, y: -6 }}
-                  className="absolute right-0 top-full mt-1.5 w-60 z-50 rounded-2xl border border-amber-600/35 bg-[#FFFDF9] dark:bg-stone-900 shadow-xl p-1.5 text-stone-800 dark:text-amber-100 backdrop-blur-md"
-                >
-                  <button
-                    type="button"
-                    onClick={handleShareImage}
-                    disabled={isGeneratingImage}
-                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left text-xs font-serif font-bold hover:bg-amber-500/15 transition-colors cursor-pointer"
-                  >
-                    <ImageIcon className="w-4 h-4 text-amber-600 shrink-0" />
-                    <div>
-                      <div className="font-black text-amber-900 dark:text-amber-200">
-                        {language === 'pb' ? 'ਚਿੱਤਰ ਰੂਪ ਵਿੱਚ ਸਾਂਝਾ ਕਰੋ' : language === 'en' ? 'Share as Image' : 'चित्र रूप में साझा करें'}
-                      </div>
-                      <div className="text-[10px] text-stone-500 dark:text-stone-400">
-                        {language === 'pb' ? 'ਸੁੰਦਰ ਭੋਜਪੱਤਰ ਕਾਰਡ' : language === 'en' ? 'Sacred parchment card' : 'पावन भोजपत्र कार्ड'}
-                      </div>
-                    </div>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleShareText}
-                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left text-xs font-serif font-bold hover:bg-amber-500/15 transition-colors cursor-pointer mt-1"
-                  >
-                    <MessageSquare className="w-4 h-4 text-amber-600 shrink-0" />
-                    <div>
-                      <div className="font-black text-amber-900 dark:text-amber-200">
-                        {language === 'pb' ? 'ਟੈਕਸਟ ਸਾਂਝਾ ਕਰੋ' : language === 'en' ? 'Share as Text' : 'टेक्स्ट साझा करें'}
-                      </div>
-                      <div className="text-[10px] text-stone-500 dark:text-stone-400">
-                        WhatsApp / Messages
-                      </div>
-                    </div>
-                  </button>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* 4. Sacred Ribbon Bookmark */}
-          <button
-            type="button"
-            onClick={handleToggleBookmark}
-            className={`w-8 h-8 rounded-lg border transition-all cursor-pointer flex items-center justify-center active:scale-95 ${
-              isBookmarked
-                ? 'bg-amber-500/20 text-amber-600 dark:text-amber-400 border-amber-600'
-                : 'bg-[#FFFDF9] dark:bg-stone-800/80 text-stone-400 hover:text-amber-600 border-amber-600/25 hover:bg-amber-50 dark:hover:bg-stone-700'
-            }`}
-            title={isBookmarked ? 'बुकमार्क से हटाएं' : 'पावन बुकमार्क में जोड़ें'}
-            aria-label="Bookmark verse"
-          >
-            <Bookmark
-              className={`w-3.5 h-3.5 transition-all ${
-                isBookmarked
-                  ? 'fill-[#D97706] text-[#D97706]'
-                  : 'text-stone-500 dark:text-stone-400'
-              }`}
-            />
-          </button>
-        </div>
+      {/* Clean Unboxed Vani Label Only — Zero inline action-button rows inside card */}
+      <div className="flex items-center justify-center mb-3 select-none">
+        <span
+          style={{ color: '#D97706' }}
+          className="text-xs sm:text-sm font-serif font-black tracking-wide text-center"
+        >
+          {customBadge || (
+            language === 'pb' ? '✦ ਪ੍ਰਮਾਣਿਕ ਪਾਵਨ ਬਾਣੀ' :
+            language === 'en' ? '✦ Authentic Sacred Vani' :
+            '✦ प्रामाणिक पावन वाणी'
+          )}{verseNumber ? ` #${verseNumber}` : ''}
+        </span>
       </div>
 
       {/* Middle: Main Doha / Vani in Bold Maroon (2 clean lines) */}

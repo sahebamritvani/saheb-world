@@ -31,7 +31,6 @@ import {
 } from './utils/sahebEvents';
 import type { AdminGranthSlotId } from './services/adminSlotInjectorStore';
 import { isAdminAuthenticated, isAdminInjectorBuildEnabled } from './services/adminAuth';
-import { processPendingGoogleRedirectResult } from './services/seekerProfileService';
 import { buildGoldenRoseFiligreeSvg, buildBandagiHandsRoseSvg } from './utils/sacredSvgArtwork';
 
 const SAHEB_BADGE_LABELS: Record<string, { satyanaam: string; bandagi: string }> = {
@@ -319,16 +318,20 @@ function MainApp() {
       },
     });
     const timer = window.setTimeout(() => {
-      import('./services/offlineMediaStore')
-        .then(({ runOneTimeCloudinaryMigrationCleanup }) => runOneTimeCloudinaryMigrationCleanup())
-        .then(async (cleaned) => {
-          if (cleaned) {
-            const { refreshSahebStoreFromLocalStorage, emitSlotUpdatedEvents } = await import('./utils/sahebDataStore');
-            refreshSahebStoreFromLocalStorage();
-            emitSlotUpdatedEvents('all', 'hydrate');
-          }
-        })
-        .catch(() => {});
+      try {
+        if (localStorage.getItem('sahebworld_cloudinary_migration_v1') !== 'done') {
+          import('./services/offlineMediaStore')
+            .then(({ runOneTimeCloudinaryMigrationCleanup }) => runOneTimeCloudinaryMigrationCleanup())
+            .then(async (cleaned) => {
+              if (cleaned) {
+                const { refreshSahebStoreFromLocalStorage, emitSlotUpdatedEvents } = await import('./utils/sahebDataStore');
+                refreshSahebStoreFromLocalStorage();
+                emitSlotUpdatedEvents('all', 'hydrate');
+              }
+            })
+            .catch(() => {});
+        }
+      } catch {}
       if (import.meta.env.PROD) {
         prewarmSahebWorldMediaCache().catch(() => {});
       }
@@ -338,7 +341,13 @@ function MainApp() {
 
   // Silent automatic version check & reload listener for new Vercel deployments
   useEffect(() => {
-    processPendingGoogleRedirectResult().catch(() => {});
+    try {
+      if (localStorage.getItem('sahebworld_google_auth_context')) {
+        import('./services/seekerProfileService')
+          .then(({ processPendingGoogleRedirectResult }) => processPendingGoogleRedirectResult())
+          .catch(() => {});
+      }
+    } catch {}
     return initAutoUpdateListeners();
   }, []);
 

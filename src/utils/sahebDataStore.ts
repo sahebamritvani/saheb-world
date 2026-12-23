@@ -24,14 +24,24 @@ import {
   SAHEB_SLOT_UPDATED_EVENT,
   purifyCommentaryText,
 } from './sahebEvents';
+import {
+  PINNED_CORE_CONFIG,
+  SLOT_CATEGORY_SLOTS,
+  type SlotCategoryKey,
+  getSlotCategory,
+} from './sahebSlotConfig';
 
 export {
   ADMIN_SLOTS_UPDATED_EVENT,
+  PINNED_CORE_CONFIG,
   SAHEB_DATA_UPDATED_EVENT,
   SAHEB_LOCAL_STORAGE_KEY,
   SAHEB_SLOT_UPDATED_EVENT,
+  SLOT_CATEGORY_SLOTS,
+  getSlotCategory,
   purifyCommentaryText,
 };
+export type { SlotCategoryKey };
 
 export const SAHEB_MASTER_DB_NAME = 'SahebWorldMasterDB';
 export const SAHEB_MASTER_DB_VERSION = 1;
@@ -232,23 +242,6 @@ export type SlotRecordType =
   | 'media_or_gallery'
   | 'utility_readonly';
 
-export type SlotCategoryKey =
-  | 'library'
-  | 'sadhana'
-  | 'knowledge'
-  | 'explore'
-  | 'policies'
-  | 'studio';
-
-export const SLOT_CATEGORY_SLOTS: Record<SlotCategoryKey, number[]> = {
-  library: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 29, 36, 58],
-  sadhana: [16, 22, 24, 25, 26, 27, 28, 31, 32, 59],
-  knowledge: [23, 33, 37, 38, 39, 40, 41, 42, 57, 60],
-  explore: [30, 43, 44, 45, 46, 47, 49, 50],
-  policies: [51, 52, 53, 54],
-  studio: [21, 34, 35, 48, 55, 56],
-};
-
 export type TemplateType =
   | 'nitnem'
   | 'sggs_shabad'
@@ -300,28 +293,6 @@ export interface SlotRegistryEntry {
   category: SlotCategoryKey;
 }
 
-export const PINNED_CORE_CONFIG = {
-  key: 'pinnedCore' as const,
-  id: 'pinned-mool-siddhant',
-  view: 'mool-siddhant' as const,
-  isOutsideSlots: true,
-  label: {
-    hi: 'केन्द्रीय मूल सिद्धांत',
-    pb: 'ਕੇਂਦਰੀ ਮੂਲ ਸਿਧਾਂਤ',
-    en: 'Central Core Principle',
-  },
-  title: {
-    hi: 'मूल सिद्धांत: एक सत्यनाम से सब सधै',
-    pb: 'ਮੂਲ ਸਿਧਾਂਤ: ਇੱਕ ਸਤਯਨਾਮ ਤੋਂ ਸਭ ਸਧੈ',
-    en: 'Core Principle: Master the One Satyanaam',
-  },
-  doha: {
-    hi: 'सत्यनाम को साध ले, सब कुछ सधता जाय।\nकहैं कबीर इस मूल बिन, सारा जीवन जाय॥',
-    pb: 'ਸਤਯਨਾਮ ਨੂੰ ਸਾਧ ਲੈ, ਸਭ ਕੁਝ ਸਧਦਾ ਜਾਇ।\nਕਹੈਂ ਕਬੀਰ ਇਸ ਮੂਲ ਬਿਨ, ਸਾਰਾ ਜੀਵਨ ਜਾਇ॥',
-    en: 'Master the One Satyanaam, and everything in life falls into place;\nKabir says, without this One Root, the entire life goes in vain.',
-  },
-};
-
 const BASE_SLOT_RECORD_TYPES: Record<SlotRecordType, number[]> = {
   rehatnama: [58],
   sakhi: [2, 13, 15, 35, 36],
@@ -332,13 +303,6 @@ const BASE_SLOT_RECORD_TYPES: Record<SlotRecordType, number[]> = {
   media_or_gallery: [21, 31, 32],
   utility_readonly: [24, 25, 26, 27, 28, 30, 43, 46, 47, 48, 49, 50, 55, 56],
 };
-
-export function getSlotCategory(slotNumber: number): SlotCategoryKey {
-  for (const [cat, slots] of Object.entries(SLOT_CATEGORY_SLOTS) as Array<[SlotCategoryKey, number[]]>) {
-    if (slots.includes(slotNumber)) return cat;
-  }
-  return 'library';
-}
 
 export function getRecordTypeForSlot(slotNumber: number): SlotRecordType {
   for (const [type, slots] of Object.entries(BASE_SLOT_RECORD_TYPES) as Array<[SlotRecordType, number[]]>) {

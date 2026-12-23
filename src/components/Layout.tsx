@@ -3501,7 +3501,7 @@ export const Layout: React.FC<LayoutProps> = ({
               : {}),
           }}
           className={`fixed z-[45] flex flex-col items-center gap-0.5 p-0.5 rounded-full border-[1.5px] shadow-xl select-none print:hidden touch-none ${
-            scrollPillDrag.position ? '' : 'bottom-24 right-2.5 sm:right-3.5'
+            scrollPillDrag.position ? '' : 'bottom-[108px] right-2.5 sm:right-3.5'
           } ${scrollPillDrag.isDragging ? 'cursor-grabbing ring-2 ring-amber-300/80 scale-105 opacity-95' : 'cursor-grab opacity-90 hover:opacity-100'}`}
           title={
             language === 'pb'
@@ -3782,7 +3782,27 @@ export const Layout: React.FC<LayoutProps> = ({
           className={`fixed z-[45] w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border-2 shadow-xl flex items-center justify-center transition-transform select-none touch-none print:hidden ${
             assistantDrag.position
               ? ''
-              : `left-3 sm:left-5 ${currentView === 'nitnem-gutka' ? 'bottom-20' : 'bottom-12'}`
+              : `left-3 sm:left-5 ${
+                  [
+                    'nitnem-gutka',
+                    'grantha',
+                    'sggs-kabir',
+                    'swadhyay',
+                    'ulatvasi',
+                    'bhajan',
+                    'daily-sakhi',
+                    'kabir-sagar',
+                    'bijak',
+                    'sakhi-sangrah',
+                    'granthavali',
+                    'shabdawali',
+                    'amritvani',
+                    'vairagya-chetawani',
+                    'santo-shabdai',
+                  ].includes(currentView)
+                    ? 'bottom-[104px] sm:bottom-[108px]'
+                    : 'bottom-14'
+                }`
           } ${assistantDrag.isDragging ? 'cursor-grabbing ring-2 ring-amber-300/80 scale-105' : 'cursor-grab hover:scale-105 active:scale-95'}`}
           title={
             language === 'pb'
