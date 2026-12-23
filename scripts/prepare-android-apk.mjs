@@ -7,16 +7,16 @@ const ANDROID_DIR = path.join(ROOT, 'android');
 const APP_DIR = path.join(ANDROID_DIR, 'app');
 const RES_DIR = path.join(APP_DIR, 'src', 'main', 'res');
 const ICON_CANDIDATES = [
+  path.join(ROOT, 'public', '512x512.png'),
+  path.join(ROOT, 'public', 'Saheb_world_icon.jpg'),
   path.join(ROOT, 'public', 'Saheb_world_icon.webp'),
   path.join(ROOT, 'public', 'Saheb_world_icon.png'),
-  path.join(ROOT, 'public', 'Saheb_world_icon.jpg'),
   path.join(ROOT, 'public', 'Saheb_World_icon.webp'),
   path.join(ROOT, 'public', 'Saheb_World_icon.png'),
   path.join(ROOT, 'public', 'Saheb_World_icon.jpg'),
   path.join(ROOT, 'public', 'images', 'saheb_world_logo_main.webp'),
   path.join(ROOT, 'public', 'pwa-maskable-512x512.png'),
   path.join(ROOT, 'public', 'icon-512.png'),
-  path.join(ROOT, 'public', '512x512.png'),
   path.join(ROOT, 'src', 'assets', 'Saheb_world_icon.webp'),
   path.join(ROOT, 'src', 'assets', 'Saheb_world_icon.png'),
   path.join(ROOT, 'src', 'assets', 'Saheb_world_icon.jpg'),
@@ -66,102 +66,190 @@ function ensureDir(dirPath) {
   fs.mkdirSync(dirPath, { recursive: true });
 }
 
+/**
+ * Full-bleed warm sacred golden-cream radial gradient (#FFFDF7 -> #F3E3B8)
+ * matching res/drawable/ic_launcher_background.xml.
+ */
+function buildGoldenCreamBackgroundSvg(width, height, radiusPercent = 62) {
+  return Buffer.from(
+    `<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">` +
+      `<defs>` +
+      `<radialGradient id="bg" cx="50%" cy="50%" r="${radiusPercent}%">` +
+      `<stop offset="0%" stop-color="#FFFDF7"/>` +
+      `<stop offset="55%" stop-color="#FAF0D5"/>` +
+      `<stop offset="100%" stop-color="#F3E3B8"/>` +
+      `</radialGradient>` +
+      `</defs>` +
+      `<rect width="${width}" height="${height}" fill="url(#bg)"/>` +
+      `</svg>`
+  );
+}
+
+/**
+ * Produces a razor-sharp circularly masked Saheb World Golden Chakra & Sacred Swaroop
+ * medallion with a clean anti-aliased golden bevel ring so corner marble shadows and
+ * bottom-right artifacts are completely removed while preserving 100% of the outer rim.
+ */
+async function createCircularEmblemBuffer(sourceIcon, emblemSize) {
+  const half = emblemSize / 2;
+  const clipRadius = emblemSize * 0.488;
+  const ringStroke = Math.max(1.0, emblemSize * 0.015);
+  const ringRadius = clipRadius - ringStroke / 2;
+
+  const circleMask = Buffer.from(
+    `<svg width="${emblemSize}" height="${emblemSize}" xmlns="http://www.w3.org/2000/svg">` +
+      `<circle cx="${half}" cy="${half}" r="${clipRadius.toFixed(2)}" fill="white"/>` +
+      `</svg>`
+  );
+
+  const goldRimOverlay = Buffer.from(
+    `<svg width="${emblemSize}" height="${emblemSize}" xmlns="http://www.w3.org/2000/svg">` +
+      `<defs>` +
+      `<linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">` +
+      `<stop offset="0%" stop-color="#F8E2A2"/>` +
+      `<stop offset="35%" stop-color="#C99A3B"/>` +
+      `<stop offset="68%" stop-color="#A87A24"/>` +
+      `<stop offset="100%" stop-color="#EAD084"/>` +
+      `</linearGradient>` +
+      `</defs>` +
+      `<circle cx="${half}" cy="${half}" r="${ringRadius.toFixed(2)}" fill="none" stroke="url(#goldRim)" stroke-width="${ringStroke.toFixed(2)}"/>` +
+      `</svg>`
+  );
+
+  // Use the full square emblem centered cleanly via lanczos3 resampling.
+  return sharp(sourceIcon)
+    .resize(emblemSize, emblemSize, {
+      fit: 'cover',
+      position: 'centre',
+      kernel: sharp.kernel.lanczos3,
+    })
+    .ensureAlpha()
+    .composite([
+      { input: circleMask, blend: 'dest-in' },
+      { input: goldRimOverlay, blend: 'over' },
+    ])
+    .png()
+    .toBuffer();
+}
+
 async function generateAndroidIcons(sourceIcon) {
   for (const { folder, launcher, foreground } of ICON_DENSITIES) {
     const outDir = path.join(RES_DIR, folder);
     ensureDir(outDir);
 
-    // 1. Legacy Square/Rounded Launcher Icon
-    const roundedRadius = Math.round(launcher * 0.2);
+    const legacyBg = buildGoldenCreamBackgroundSvg(launcher, launcher, 68);
+
+    // 1. Legacy Rounded-Square Launcher Icon (warm golden-cream full-bleed + centered emblem)
+    const legacyArtSize = Math.round(launcher * 0.90);
+    const legacyArtPad = Math.round((launcher - legacyArtSize) / 2);
+    const legacyEmblem = await createCircularEmblemBuffer(sourceIcon, legacyArtSize);
+    const roundedRadius = Math.round(launcher * 0.22);
     const roundedMask = Buffer.from(
       `<svg width="${launcher}" height="${launcher}" xmlns="http://www.w3.org/2000/svg">` +
         `<rect x="0" y="0" width="${launcher}" height="${launcher}" rx="${roundedRadius}" ry="${roundedRadius}" fill="white"/>` +
         `</svg>`
     );
 
-    await sharp(sourceIcon)
-      .resize(launcher, launcher, { fit: 'cover' })
+    await sharp(legacyBg)
       .ensureAlpha()
-      .composite([{ input: roundedMask, blend: 'dest-in' }])
+      .composite([
+        { input: legacyEmblem, top: legacyArtPad, left: legacyArtPad },
+        { input: roundedMask, blend: 'dest-in' },
+      ])
       .png({ compressionLevel: 9 })
       .toFile(path.join(outDir, 'ic_launcher.png'));
 
-    // 2. Round Launcher Icon
+    // 2. Round Launcher Icon (fills circle seamlessly with zero white gaps or clipping)
+    const roundArtSize = Math.round(launcher * 0.93);
+    const roundArtPad = Math.round((launcher - roundArtSize) / 2);
+    const roundEmblem = await createCircularEmblemBuffer(sourceIcon, roundArtSize);
     const circleMask = Buffer.from(
       `<svg width="${launcher}" height="${launcher}" xmlns="http://www.w3.org/2000/svg">` +
         `<circle cx="${launcher / 2}" cy="${launcher / 2}" r="${launcher / 2}" fill="white"/>` +
         `</svg>`
     );
 
-    await sharp(sourceIcon)
-      .resize(launcher, launcher, { fit: 'cover' })
+    await sharp(legacyBg)
       .ensureAlpha()
-      .composite([{ input: circleMask, blend: 'dest-in' }])
+      .composite([
+        { input: roundEmblem, top: roundArtPad, left: roundArtPad },
+        { input: circleMask, blend: 'dest-in' },
+      ])
       .png({ compressionLevel: 9 })
       .toFile(path.join(outDir, 'ic_launcher_round.png'));
 
-    // 3. Android Adaptive Foreground Layer (108dp canvas with emblem safely inside 72dp center)
-    const artSize = Math.round(foreground * 0.72);
+    // 3. Android Adaptive Foreground Layer (108dp transparent canvas)
+    // Emblem sized to 64% of 108dp (~69.1dp) so it fills Android's 72dp circular mask
+    // generously while keeping the full golden rim 100% unclipped across launchers.
+    const artSize = Math.round(foreground * 0.64);
     const pad = Math.round((foreground - artSize) / 2);
-    const fgCircleMask = Buffer.from(
-      `<svg width="${artSize}" height="${artSize}" xmlns="http://www.w3.org/2000/svg">` +
-        `<defs><radialGradient id="g" cx="50%" cy="50%" r="50%">` +
-        `<stop offset="88%" stop-color="white" stop-opacity="1"/>` +
-        `<stop offset="99%" stop-color="white" stop-opacity="0"/>` +
-        `</radialGradient></defs>` +
-        `<circle cx="${artSize / 2}" cy="${artSize / 2}" r="${artSize / 2}" fill="url(#g)"/>` +
-        `</svg>`
-    );
-
-    const trimmedArt = await sharp(sourceIcon)
-      .resize(artSize, artSize, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 1 } })
-      .ensureAlpha()
-      .composite([{ input: fgCircleMask, blend: 'dest-in' }])
-      .png()
-      .toBuffer();
+    const adaptiveEmblem = await createCircularEmblemBuffer(sourceIcon, artSize);
 
     await sharp({
       create: {
         width: foreground,
         height: foreground,
         channels: 4,
-        background: { r: 255, g: 253, b: 245, alpha: 0 },
+        background: { r: 243, g: 227, b: 184, alpha: 0 },
       },
     })
-      .composite([{ input: trimmedArt, top: pad, left: pad }])
+      .composite([{ input: adaptiveEmblem, top: pad, left: pad }])
       .png({ compressionLevel: 9 })
       .toFile(path.join(outDir, 'ic_launcher_foreground.png'));
   }
 
-  // Write Adaptive Icon XML & Background Color
+  // Write Adaptive Icon XML, Warm Golden-Cream Radial Background Drawable & Fallback Color
+  const drawableDir = path.join(RES_DIR, 'drawable');
   const valuesDir = path.join(RES_DIR, 'values');
   const anydpiDir = path.join(RES_DIR, 'mipmap-anydpi-v26');
+  ensureDir(drawableDir);
   ensureDir(valuesDir);
   ensureDir(anydpiDir);
+
+  fs.writeFileSync(
+    path.join(drawableDir, 'ic_launcher_background.xml'),
+    `<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:type="radial"
+        android:centerX="50%"
+        android:centerY="50%"
+        android:gradientRadius="62%"
+        android:startColor="#FFFDF7"
+        android:centerColor="#FAF0D5"
+        android:endColor="#F3E3B8" />
+</shape>
+`
+  );
 
   fs.writeFileSync(
     path.join(valuesDir, 'ic_launcher_background.xml'),
     `<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#FFFDF5</color>
+    <color name="ic_launcher_background">#F3E3B8</color>
 </resources>
 `
   );
 
   const adaptiveXml = `<?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/ic_launcher_background" />
+    <background android:drawable="@drawable/ic_launcher_background" />
     <foreground android:drawable="@mipmap/ic_launcher_foreground" />
 </adaptive-icon>
 `;
   fs.writeFileSync(path.join(anydpiDir, 'ic_launcher.xml'), adaptiveXml);
   fs.writeFileSync(path.join(anydpiDir, 'ic_launcher_round.xml'), adaptiveXml);
 
-  // Sync top-level /res/drawable/app_icon.png as well
+  // Sync top-level /res/drawable/app_icon.png with matching warm golden-cream canvas
   const rootResDrawable = path.join(ROOT, 'res', 'drawable');
   ensureDir(rootResDrawable);
-  await sharp(sourceIcon)
-    .resize(512, 512, { fit: 'cover' })
+  const storeBg = buildGoldenCreamBackgroundSvg(512, 512, 68);
+  const storeArtSize = Math.round(512 * 0.92);
+  const storePad = Math.round((512 - storeArtSize) / 2);
+  const storeEmblem = await createCircularEmblemBuffer(sourceIcon, storeArtSize);
+  await sharp(storeBg)
+    .composite([{ input: storeEmblem, top: storePad, left: storePad }])
     .png({ compressionLevel: 9 })
     .toFile(path.join(rootResDrawable, 'app_icon.png'));
 }
@@ -172,31 +260,10 @@ async function generateSplashScreens(sourceIcon) {
     ensureDir(outDir);
 
     const emblemSize = Math.round(Math.min(width, height) * 0.42);
-    const circleMask = Buffer.from(
-      `<svg width="${emblemSize}" height="${emblemSize}" xmlns="http://www.w3.org/2000/svg">` +
-        `<defs><radialGradient id="s" cx="50%" cy="50%" r="50%">` +
-        `<stop offset="86%" stop-color="white" stop-opacity="1"/>` +
-        `<stop offset="99%" stop-color="white" stop-opacity="0"/>` +
-        `</radialGradient></defs>` +
-        `<circle cx="${emblemSize / 2}" cy="${emblemSize / 2}" r="${emblemSize / 2}" fill="url(#s)"/>` +
-        `</svg>`
-    );
+    const emblemBuf = await createCircularEmblemBuffer(sourceIcon, emblemSize);
+    const splashBg = buildGoldenCreamBackgroundSvg(width, height, 65);
 
-    const emblemBuf = await sharp(sourceIcon)
-      .resize(emblemSize, emblemSize, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 1 } })
-      .ensureAlpha()
-      .composite([{ input: circleMask, blend: 'dest-in' }])
-      .png()
-      .toBuffer();
-
-    await sharp({
-      create: {
-        width,
-        height,
-        channels: 4,
-        background: { r: 255, g: 253, b: 208, alpha: 1 }, // #FFFDD0
-      },
-    })
+    await sharp(splashBg)
       .composite([
         {
           input: emblemBuf,
@@ -204,7 +271,7 @@ async function generateSplashScreens(sourceIcon) {
           top: Math.round((height - emblemSize) / 2),
         },
       ])
-      .flatten({ background: { r: 255, g: 253, b: 208 } })
+      .flatten({ background: { r: 243, g: 227, b: 184 } })
       .png({ compressionLevel: 9 })
       .toFile(path.join(outDir, 'splash.png'));
   }
