@@ -4409,31 +4409,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
         </div>
       )}
 
-      {/* UNIFIED HORIZONTAL SCROLLABLE TOP SETTINGS & ACTION BAR (All Slots 2–7) */}
-      {!zenMode && currentChapter && filteredVerses.length > 0 && (() => {
-        const activeVerse = filteredVerses[isPageFlipMode ? pageFlipIndex : 0] || filteredVerses[0];
-        return (
-          <UnifiedReadingTopBar
-            id="granth-unified-top-bar"
-            language={language}
-            showBhavarth={showMeaning}
-            onToggleBhavarth={() => {
-              const next = !showMeaning;
-              setShowMeaning(next);
-              setIndividualToggle({});
-              setGlobalBhavarthVisible(next);
-            }}
-            isBookmarked={Boolean(activeVerse && diarySavedId === activeVerse.id)}
-            onToggleBookmark={activeVerse ? () => handleSaveVerseToDiary(activeVerse) : undefined}
-            isAudioPlaying={Boolean(isSpeaking && speakingVerseId === activeVerse?.id)}
-            onToggleAudio={activeVerse ? () => handleSpeakVerse(activeVerse) : undefined}
-            isCopied={Boolean(activeVerse && copiedId === activeVerse.id)}
-            onCopy={activeVerse ? () => handleCopyVerse(activeVerse) : undefined}
-            onShare={activeVerse ? () => handleCopyVerse(activeVerse) : undefined}
-            onFontSizeChange={(next) => setFontSize(next)}
-          />
-        );
-      })()}
+
 
       {/* Main Verses Reading View: 3D Page Flip vs Parallel View vs Continuous Scroll */}
       {isPageFlipMode ? (

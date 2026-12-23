@@ -4574,51 +4574,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
 
                       return (
                         <div className="space-y-3">
-                          {/* UNIFIED HORIZONTAL SCROLLABLE TOP SETTINGS & ACTION BAR (Outside & above the reading card) */}
-                          {!isZenMode && (
-                            <UnifiedReadingTopBar
-                              id="nitnem-unified-top-bar"
-                              language={language}
-                              showBhavarth={showBhavarthGlobal}
-                              onToggleBhavarth={!isPureVaniMode ? toggleAllBhavarth : undefined}
-                              isPinned={isChapterPinned}
-                              onTogglePin={
-                                activeTargetVerse
-                                  ? () => {
-                                      sacredHaptics.lightTap();
-                                      setPinnedVerseId(isChapterPinned ? null : activeTargetVerse.id);
-                                    }
-                                  : undefined
-                              }
-                              isBookmarked={isChapterBookmarked}
-                              onToggleBookmark={activeTargetVerse ? () => toggleBookmark(activeTargetVerse) : undefined}
-                              isAudioPlaying={Boolean(isFullBaniAudioPlaying && !isAudioPaused)}
-                              onToggleAudio={
-                                hasRenderableVerses
-                                  ? () => {
-                                      if (isFullBaniAudioPlaying) {
-                                        handlePauseOrResumeAudio();
-                                      } else {
-                                        playBaniFromCoord(activeVerseIndex || 0, 0);
-                                      }
-                                    }
-                                  : undefined
-                              }
-                              isCopied={copiedId === 'chapter-unified'}
-                              onCopy={handleCopyFullChapter}
-                              onShare={handleShareFullChapter}
-                              onFontSizeChange={(next) => setFontSizeLevel(next)}
-                              extraControls={
-                                <span className={`shrink-0 whitespace-nowrap px-2.5 h-9 inline-flex items-center text-[11px] font-serif font-bold rounded-lg border border-amber-500/20 opacity-85 ${currentThemeStyle.accentText}`}>
-                                  {language === 'pb'
-                                    ? `ਅਧਿਆਇ ${granthContext.currentIndex + 1}/${Math.max(1, granthContext.totalCount)}`
-                                    : language === 'en'
-                                    ? `Ch ${granthContext.currentIndex + 1}/${Math.max(1, granthContext.totalCount)}`
-                                    : `अध्याय ${granthContext.currentIndex + 1}/${Math.max(1, granthContext.totalCount)}`}
-                                </span>
-                              }
-                            />
-                          )}
+
 
                           <article
                             id="nitnem-unified-chapter-card"
