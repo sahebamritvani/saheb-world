@@ -2301,6 +2301,31 @@ export const Layout: React.FC<LayoutProps> = ({
               </div>
             </div>
 
+            {/* Center: Top Sacred Satyanaam Banner & Trilingual Switcher */}
+            <div className="flex-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2.5 px-1 min-w-0">
+              <SatyanaamBanner language={language} size="sm" color={theme.sacredMaroon} />
+              <div className="flex items-center gap-0.5 rounded-full p-0.5 border border-amber-600/35 bg-amber-500/10 shrink-0">
+                {(['hi', 'pb', 'en'] as const).map((lang) => (
+                  <button
+                    key={lang}
+                    type="button"
+                    onClick={() => {
+                      sacredHaptics.lightTap();
+                      onSelectLanguage(lang);
+                    }}
+                    className={`px-1.5 sm:px-2 py-0.5 rounded-full text-[9.5px] sm:text-[11px] font-serif font-bold transition-all cursor-pointer ${
+                      language === lang
+                        ? 'bg-amber-800 text-amber-50 shadow-xs'
+                        : 'text-amber-900 dark:text-amber-200 hover:bg-amber-500/20'
+                    }`}
+                    title={lang === 'hi' ? 'हिन्दी' : lang === 'pb' ? 'ਪੰਜਾਬੀ' : 'English'}
+                  >
+                    {lang === 'hi' ? 'हिन्दी' : lang === 'pb' ? 'ਪੰਜਾਬੀ' : 'EN'}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             {/* Right: Install App, Seeker Profile, Settings & Fullscreen Buttons */}
             <div className="z-10 shrink-0 flex items-center gap-1 sm:gap-1.5 justify-end justify-self-end">
             {/* Install App Button — Hidden only in standalone display mode */}
@@ -4464,9 +4489,23 @@ export const Layout: React.FC<LayoutProps> = ({
           borderColor: '#D97706',
           color: isDarkMode ? '#FDE68A' : '#6B1D1D',
         }}
-        className="fixed bottom-0 inset-x-0 z-[210] h-[36px] border-t flex items-center justify-center px-3 select-none print:hidden shadow-xs"
+        className="fixed bottom-0 inset-x-0 z-[210] h-[36px] border-t flex items-center justify-between px-3 select-none print:hidden shadow-xs"
       >
-        <SahebBandagiFooter language={language} size="sm" color={isDarkMode ? '#FDE68A' : '#6B1D1D'} />
+        <span
+          id="sticky-bar-version-label"
+          data-admin-version-trigger="true"
+          onClick={handleVersionFooterTap}
+          style={{ touchAction: 'manipulation' }}
+          className="text-[10px] font-mono opacity-50 hover:opacity-80 transition select-none cursor-pointer px-1.5 py-1 leading-none shrink-0"
+          title="v1.0.0"
+          aria-label="Version 1.0.0"
+        >
+          v1.0.0
+        </span>
+        <div className="flex-1 flex justify-center">
+          <SahebBandagiFooter language={language} size="sm" color={isDarkMode ? '#FDE68A' : '#6B1D1D'} />
+        </div>
+        <div className="w-10 shrink-0" />
       </div>
     </StyledAppContainer>
   );
