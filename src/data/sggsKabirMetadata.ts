@@ -115,9 +115,9 @@ export interface SggsGranthIntroCard {
 export const SGGS_KABIR_STATS = {
   totalShabads: 227,
   totalSaloks: 243,
-  totalRaags: 17,
+  totalRaags: 18,
   totalSections: 21,
-  totalAngRange: 'Ang 91 to Ang 1377',
+  totalAngRange: 'Ang 92 to Ang 1377',
   specialCompositions: ['ਬਾਵਨ ਅਖਰੀ (Bavan Akhree)', 'ਪੰਦਰਹ ਥਿਤੀ (Pandrah Thiti)', 'ਸਤ ਵਾਰ (Sat Vaar)'],
 };
 
@@ -211,7 +211,7 @@ export const SGGS_21_CHAPTERS: SggsChapterMeta[] = [
       en: 'Treasures of Satyanaam, inner detachment, and awakening in Siri Raag.',
     },
     defaultCategory: 'shabad',
-    raagAliases: ['सिरी राग', 'ਸਿਰੀ ਰਾਗ', 'सिरी', 'ਸਿਰੀ', 'siri'],
+    raagAliases: ['सिरी राग', 'सिरीराग', 'ਸਿਰੀ ਰਾਗ', 'ਸਿਰੀਰਾਗੁ', 'सिरी', 'ਸਿਰੀ', 'siri', 'sri raag'],
   },
   {
     number: 2,

@@ -45,12 +45,13 @@ export interface SggsKabirVerse {
 export const SGGS_KABIR_STATS = {
   totalShabads: 227,
   totalSaloks: 243,
-  totalRaags: 17,
-  totalAngRange: 'Ang 323 to Ang 1377',
+  totalRaags: 18,
+  totalAngRange: 'Ang 92 to Ang 1377',
   specialCompositions: ['ਬਾਵਨ ਅਖਰੀ (Bavan Akhari)', 'ਥਿਤੀ (Thiti)', 'ਵਾਰ ੭ (Gauri 7 Vaar)'],
 };
 
 export const SGGS_KABIR_RAAGS = [
+  { namePb: 'ਸਿਰੀਰਾਗੁ', nameHi: 'सिरीराग', nameEn: 'Sri Raag', count: 1, angStart: 92 },
   { namePb: 'ਗਉੜੀ', nameHi: 'गउड़ी', nameEn: 'Gauri', count: 74, angStart: 323 },
   { namePb: 'ਆਸਾ', nameHi: 'आसा', nameEn: 'Asa', count: 37, angStart: 475 },
   { namePb: 'ਗੂਜਰੀ', nameHi: 'गूजरी', nameEn: 'Gujri', count: 2, angStart: 524 },
@@ -74,6 +75,130 @@ export const SGGS_KABIR_RAAGS = [
 ];
 
 export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
+  // -------------------------------------------------------------------------
+  // SRI RAAG SHABAD 1 (Ang 92)
+  // -------------------------------------------------------------------------
+  {
+    id: 'sggs-shabad-sriraag-1',
+    category: 'shabad',
+    raag: 'Sri Raag',
+    ang: 92,
+    title: {
+      pb: 'ਸਿਰੀਰਾਗੁ: ਐਸਾ ਤੈਂ ਜਗੁ ਭਰਮਿ ਲਾਇਆ',
+      hi: 'सिरीराग: ऐसा तैं जगु भरमि लाइआ',
+      en: 'Sri Raag: Aisaa Tain Jagu Bharami Laaiaa',
+    },
+    moolGurmukhi: [
+      'ਸਿਰੀਰਾਗੁ ਕਬੀਰ ਜੀਉ ਕਾ ॥ ਏਕੁ ਸੁਆਨੁ ਕੈ ਘਰਿ ਗਾਵਣਾ ॥',
+      'ਐਸਾ ਤੈਂ ਜਗੁ ਭਰਮਿ ਲਾਇਆ ॥',
+      'ਕੈਸੇ ਬੂਝੈ ਜਬ ਮੋਹਿਆ ਹੈ ਮਾਇਆ ॥੧॥ ਰਹਾਉ ॥',
+      'ਕਹਤ ਕਬੀਰ ਛੋਡਿ ਬਿਖਿਆ ਰਸ ਇਤੁ ਸੰਗਤਿ ਨਿਹਚਉ ਮਰਣਾ ॥',
+      'ਰਮਈਆ ਜਪਹੁ ਪ੍ਰਾਣੀ ਅਨਤ ਜੀਵਣ ਬਾਣੀ ਇਨ ਬਿਧਿ ਭਵ ਸਾਗਰੁ ਤਰਣਾ ॥੨॥',
+      'ਜਾਂ ਤਿਸੁ ਭਾਵੈ ਤਾ ਲਾਗੈ ਭਾਉ ॥',
+      'ਭਰਮੁ ਭੁਲਾਵਾ ਵਿਚਹੁ ਜਾਇ ॥',
+      'ਉਪਜੈ ਸਹਜੁ ਗਿਆਨ ਮਤਿ ਜਾਗੈ ॥',
+      'ਗੁਰ ਪ੍ਰਸਾਦਿ ਅੰਤਰਿ ਲਿਵ ਲਾਗੈ ॥੩॥',
+      'ਇਤੁ ਸੰਗਤਿ ਨਾਹੀ ਮਰਣਾ ॥',
+      'ਹੁਕਮੁ ਪਛਾਣਿ ਤਾ ਖਸਮੈ ਮਿਲਣਾ ॥੧॥ ਰਹਾਉ ਦੂਜਾ ॥',
+    ],
+    moolDevanagari: [
+      'सिरीरागु कबीर जीउ का ॥ एकु सुआनु कै घरि गावणा ॥',
+      'ऐसा तैं जगु भरमि लाइआ ॥',
+      'कैसे बूझै जब मोहिआ है माइआ ॥१॥ रहाउ ॥',
+      'कहत कबीर छोडि बिखिआ रस इतु संगति निहचउ मरणा ॥',
+      'रमईआ जपहु प्राणी अनत जीवण बाणी इन बिधि भव सागरु तरणा ॥२॥',
+      'जां तिसु भावै ता लागै भाउ ॥',
+      'भरमु भुलावा विचहु जाइ ॥',
+      'उपजै सहजु गिआन मति जागै ॥',
+      'गुर प्रसादि अंतरि लिव लागै ॥३॥',
+      'इतु संगति नाही मरणा ॥',
+      'हुकमु पछाणि ता खसमै मिलणा ॥੧॥ रहाउ दूजा ॥',
+    ],
+    moolRoman: [
+      'Siriraagu Kabeer Jeeu Kaa || Eku Suaanu Kai Ghari Gaavanaa ||',
+      'Aisaa Tain Jagu Bharami Laaiaa ||',
+      'Kaise Boojhai Jab Mohiaa Hai Maaiaa ||1|| Rahaau ||',
+      'Kahat Kabeer Chhodi Bikhiaa Ras Itu Sangati Nihachau Maranaa ||',
+      'Ramaeeaa Japahu Praanee Anat Jeevan Baanee In Bidhi Bhav Saagaru Taranaa ||2||',
+      'Jaan Tisu Bhaavai Taa Laagai Bhaau ||',
+      'Bharamu Bhulaavaa Vichahu Jaai ||',
+      'Upajai Sahaju Giaan Mati Jaagai ||',
+      'Gur Prasaadi Antari Liv Laagai ||3||',
+      'Itu Sangati Naahee Maranaa ||',
+      'Hukamu Pachhaani Taa Khasamai Milanaa ||1|| Rahaau Doojaa ||',
+    ],
+    shabdarth: [
+      {
+        word: 'ਭਰਮਿ / भरमि',
+        meaning: {
+          pb: 'ਭੁਲੇਖੇ ਤੇ ਭ੍ਰਮ ਵਿੱਚ',
+          hi: 'भ्रम और अज्ञान के भटकाव में',
+          en: 'In worldly delusion and doubt',
+        },
+      },
+      {
+        word: 'ਬਿਖਿਆ ਰਸ / बिखिआ रस',
+        meaning: {
+          pb: 'ਵਿਸ਼ੇ-ਵਿਕਾਰਾਂ ਦੇ ਜ਼ਹਿਰੀਲੇ ਸੁਆਦ',
+          hi: 'सांसारिक विषय-विकारों के मोहक स्वाद',
+          en: 'Toxic pleasures of sensual indulgence and attachment',
+        },
+      },
+      {
+        word: 'ਇਤੁ ਸੰਗਤਿ / इतु संगति',
+        meaning: {
+          pb: 'ਇਸ ਮਾਇਆ ਦੀ ਸੰਗਤ ਵਿੱਚ / ਇਸ ਸਤਿਸੰਗਤਿ ਵਿੱਚ (ਦੋਹਾਂ ਰਹਾਉ ਅਨੁਸਾਰ)',
+          hi: 'इस विकार-संगत में (प्रथम) तथा इस सत्य-भक्ति संगति में (द्वितीय रहाउ)',
+          en: 'In such worldly company (and in true holy company in the final refrain)',
+        },
+      },
+      {
+        word: 'ਅਨਤ ਜੀਵਣ ਬਾਣੀ / अनत जीवण बाणी',
+        meaning: {
+          pb: 'ਅਮਰ ਆਤਮਿਕ ਜੀਵਨ ਬਖਸ਼ਣ ਵਾਲੀ ਸਤਯਨਾਮ ਬਾਣੀ',
+          hi: 'अमर आत्मिक जीवन देने वाली पावन सत्यनाम वाणी',
+          en: 'The eternal, life-giving sacred Word of Satyanaam',
+        },
+      },
+      {
+        word: 'ਸਹਜੁ / सहजु',
+        meaning: {
+          pb: 'ਆਤਮਿਕ ਸ਼ਾਂਤੀ ਅਤੇ ਸਹਿਜ ਅਡੋਲ ਅਵਸਥਾ',
+          hi: 'आत्मिक शांति और सहज स्थिर अवस्था',
+          en: 'Natural spiritual poise, serenity, and Sahaj state',
+        },
+      },
+      {
+        word: 'ਹੁਕਮੁ ਪਛਾਣਿ / हुकमु पछाणि',
+        meaning: {
+          pb: 'ਪਰਮਾਤਮਾ ਦੇ ਸੱਚੇ ਹੁਕਮ ਤੇ ਰਜ਼ਾ ਨੂੰ ਪਛਾਣ ਕੇ',
+          hi: 'परमात्मा के सत्य नियम (हुकम) को पहचानकर',
+          en: 'Recognizing and harmonizing with the Divine Will (Hukam)',
+        },
+      },
+    ],
+    bhavarth: {
+      pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਫ਼ਰਮਾਉਂਦੇ ਹਨ ਕਿ ਹੇ ਪ੍ਰਭੂ, ਤੂੰ ਸੰਸਾਰ ਨੂੰ ਮਾਇਆ ਦੇ ਭ੍ਰਮ ਵਿੱਚ ਪਾਇਆ ਹੋਇਆ ਹੈ; ਜਦੋਂ ਮਨ ਮਾਇਆ ਦੇ ਮੋਹ ਵਿੱਚ ਫਸਿਆ ਹੋਵੇ ਤਾਂ ਸੱਚ ਕਿਵੇਂ ਸਮਝ ਆਵੇ? ਹੇ ਪ੍ਰਾਣੀ! ਵਿਸ਼ੇ-ਵਿਕਾਰਾਂ ਦਾ ਰਸ ਛੱਡ ਕੇ ਸਤਯਨਾਮ ਦਾ ਸਿਮਰਨ ਕਰੋ, ਕਿਉਂਕਿ ਇਸ ਅਮਰ ਜੀਵਨ ਦੇਣ ਵਾਲੀ ਬਾਣੀ ਨਾਲ ਹੀ ਭਵਸਾਗਰ ਤੋਂ ਪਾਰ ਉਤਾਰਾ ਹੁੰਦਾ ਹੈ। ਜਦੋਂ ਮਾਲਕ ਦੀ ਮਿਹਰ ਹੁੰਦੀ ਹੈ, ਤਦ ਅੰਦਰੋਂ ਭ੍ਰਮ ਮਿਟਦਾ ਹੈ, ਸਹਿਜ ਅਵਸਥਾ ਤੇ ਗਿਆਨ-ਮੱਤ ਜਾਗਦੀ ਹੈ ਅਤੇ ਸਤਗੁਰੂ ਦੀ ਕਿਰਪਾ ਨਾਲ ਅੰਤਰ-ਲਿਵ ਜੁੜ ਜਾਂਦੀ ਹੈ। ਸੱਚੀ ਸਾਧਸੰਗਤ ਅਤੇ ਪ੍ਰਭੂ-ਹੁਕਮ ਦੀ ਪਛਾਣ ਨਾਲ ਆਤਮਿਕ ਮੌਤ ਮਿਟਦੀ ਹੈ ਅਤੇ ਖਸਮ-ਪ੍ਰਭੂ ਨਾਲ ਮਿਲਾਪ ਹੁੰਦਾ ਹੈ।',
+      hi: 'सतगुरु कबीर साहेब फरमाते हैं कि हे सृजनहार, आपने इस संसार को माया के भ्रम में लगा रखा है; जब जीव माया में मोहित रहता है तो वह परम सत्य को कैसे समझ सकता है? अतः हे प्राणी, विषय-विकारों के रस को त्याग दो क्योंकि इनकी संगति में निश्चित ही आत्मिक मृत्यु होती है। अमर जीवन प्रदान करने वाली पावन वाणी और सत्यनाम का जप करो—इसी विधि से संसार-सागर पार होता है। जब परमपिता को भाता है तब हृदय में सच्चा प्रेम जागता है, भ्रम-भुलावा मिटता है, सहज अवस्था व विवेक-बुद्धि जाग्रत होती है और सतगुरु की कृपा से अंतर्मन में लिव लग जाती है। इस सत्य-संगति में आध्यात्मिक मरण नहीं होता और हुकम को पहचानकर स्वामी से मिलन हो जाता है।',
+      en: 'Satguru Kabir Saheb reveals: You have kept this world entangled in Maya’s illusion; while captivated by worldly attachment, how can a seeker discern Ultimate Truth? Abandon fleeting sensual indulgences, for in their company lies certain spiritual death; instead chant the eternal life-giving Word of Satyanaam, and thereby cross the ocean of existence. When it pleases the Supreme Lord, true love awakens, delusion vanishes, Sahaj poise and enlightened wisdom blossom, and by the Satguru’s grace inner absorption takes hold. In this sacred company there is no spiritual death; realizing the Divine Will (Hukam), one unites with the Eternal Beloved.',
+    },
+    chintan: {
+      pb: 'ਅਸੀਂ ਆਪਣੇ ਆਪ ਤੋਂ ਪੁੱਛੀਏ ਕਿ ਸਾਡੀ ਸੁਰਤਿ ਮਾਇਆ ਦੇ ਭੁਲੇਖੇ ਵਿੱਚ ਉਲਝੀ ਹੋਈ ਹੈ ਜਾਂ ਸਤਗੁਰੂ ਦੀ ਕਿਰਪਾ ਨਾਲ ਸਤਯਨਾਮ ਦੀ ਅੰਤਰ-ਲਿਵ ਵਿੱਚ ਜੁੜ ਰਹੀ ਹੈ?',
+      hi: 'हमें आत्म-मंथन करना चाहिए कि हम क्षणभंगुर विषय-सुखों की संगति में भटक रहे हैं या सतगुरु कृपा से सत्यनाम व सहज विवेक की शरण में स्थिर हो रहे हैं।',
+      en: 'Let us reflect deeply on whether our awareness is lost in fleeting illusions or steadied by Satguru’s grace in inner Satyanaam remembrance.',
+    },
+    acharana: {
+      pb: 'ਅੱਜ ਅਸੀਂ ਵਿਸ਼ੇ-ਵਿਕਾਰਾਂ ਤੇ ਦਿਖਾਵੇ ਤੋਂ ਦੂਰ ਰਹਿ ਕੇ ਨਿਮਰਤਾ, ਸਤਿਸੰਗਤਿ ਅਤੇ ਪ੍ਰਭੂ ਦੇ ਹੁਕਮ ਦੀ ਪਛਾਣ ਵਿੱਚ ਦਿਨ ਬਤੀਤ ਕਰੀਏ।',
+      hi: 'आज हम इंद्रियों के मोहक आकर्षणों से संयम रखकर सत्य-संगति, सुमिरन और ईश्वरीय नियम (हुकम) की सहज स्वीकृति का आचरण करें।',
+      en: 'Practice mindful restraint from sensory distractions today, cultivating sacred company, humility, and acceptance of the Divine Order.',
+    },
+    samarpan: {
+      pb: 'ਹੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਸਾਡੇ ਅੰਦਰੋਂ ਮਾਇਆ ਦਾ ਭ੍ਰਮ-ਭੁਲਾਵਾ ਦੂਰ ਕਰੋ ਅਤੇ ਸਾਨੂੰ ਆਪਣੇ ਸਤਯਨਾਮ ਤੇ ਹੁਕਮ ਦੀ ਅਟੱਲ ਲਿਵ ਬਖਸ਼ੋ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ!',
+      hi: 'हे सतगुरु कबीर साहेब! हमारे अंतःकरण से माया का भ्रम-भुलावा मिटाकर अपनी कृपा से हमें सत्यनाम और सहज ज्ञान की अखंड लिव प्रदान करें। साहेब बंदगी साहेब!',
+      en: 'O Satguru Kabir Saheb! Dispel all illusion of Maya from our hearts and bless us with steady inner absorption in Your Satyanaam and Hukam. Saheb Bandagi Saheb!',
+    },
+    sggsReference: 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ, ਅੰਗ ੯੨ (Sri Raag - Satguru Kabir Saheb)',
+  },
   // -------------------------------------------------------------------------
   // SALOK 1 (Ang 1364)
   // -------------------------------------------------------------------------

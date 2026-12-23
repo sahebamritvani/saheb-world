@@ -2557,27 +2557,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 <option value="interlinear">{language === 'pb' ? 'ਇੰਟਰਲੀਨੀਅਰ' : language === 'en' ? '3-Script' : '३-लिपि'}</option>
               </select>
 
-              <button
-                type="button"
-                onClick={() => {
-                  sacredHaptics.lightTap();
-                  const next = !showMeaning;
-                  setShowMeaning(next);
-                  setIndividualToggle({});
-                  try {
-                    localStorage.setItem('sahebworld_show_bhavarth', String(next));
-                    window.dispatchEvent(new CustomEvent('sahebworld_bhavarth_changed', { detail: { show: next } }));
-                  } catch {}
-                }}
-                className={`px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1 ${
-                  showMeaning
-                    ? 'bg-[#8B2500] text-white border-amber-400/60 shadow-xs'
-                    : 'bg-white/80 dark:bg-stone-900/70 text-amber-950 dark:text-amber-100 border-amber-500/30'
-                }`}
-              >
-                {showMeaning ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-                <span>{showMeaning ? (language === 'pb' ? 'ਅਰਥ' : language === 'en' ? 'Meaning' : 'अर्थ') : (language === 'pb' ? 'ਕੇਵਲ ਮੂਲ' : language === 'en' ? 'Text Only' : 'केवल मूल')}</span>
-              </button>
+
 
               <button
                 type="button"
