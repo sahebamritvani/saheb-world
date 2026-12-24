@@ -54,6 +54,9 @@ export const getHaziriState = (): HaziriState => {
     const raw = localStorage.getItem(STORAGE_HAZIRI_KEY);
     if (raw) {
       const data = JSON.parse(raw);
+      if (!data || typeof data !== 'object') {
+        throw new Error('Invalid haziri payload');
+      }
       const history: HaziriRecord[] = Array.isArray(data.history) ? data.history : [];
       const isTodayMarked = history.some((h) => h.dateStr === todayKey);
       const bypassFloor = hasReset || Boolean(data.wasReset);

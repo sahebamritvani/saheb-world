@@ -345,11 +345,15 @@ export const Layout: React.FC<LayoutProps> = ({
     const handlePopState = (e: PopStateEvent) => {
       if (currentView === 'daily') {
         e.preventDefault();
-        window.history.pushState(null, '', window.location.href);
+        try {
+          window.history.pushState(null, '', window.location.href);
+        } catch {}
         setShowExitConfirmModal(true);
       }
     };
-    window.history.pushState(null, '', window.location.href);
+    try {
+      window.history.pushState(null, '', window.location.href);
+    } catch {}
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, [currentView]);
@@ -448,12 +452,13 @@ export const Layout: React.FC<LayoutProps> = ({
   const recognitionRef = useRef<any>(null);
 
   useEffect(() => {
-    const SpeechRecognitionAPI = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    if (SpeechRecognitionAPI) {
-      const rec = new SpeechRecognitionAPI();
-      rec.continuous = false;
-      rec.interimResults = false;
-      rec.lang = language === 'hi' ? 'hi-IN' : language === 'pb' ? 'pa-IN' : 'en-US';
+    try {
+      const SpeechRecognitionAPI = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+      if (SpeechRecognitionAPI) {
+        const rec = new SpeechRecognitionAPI();
+        rec.continuous = false;
+        rec.interimResults = false;
+        rec.lang = language === 'hi' ? 'hi-IN' : language === 'pb' ? 'pa-IN' : 'en-US';
 
       rec.onstart = () => {
         setIsListeningVoice(true);
@@ -556,6 +561,9 @@ export const Layout: React.FC<LayoutProps> = ({
       };
 
       recognitionRef.current = rec;
+      }
+    } catch {
+      recognitionRef.current = null;
     }
   }, [language]);
 
@@ -786,9 +794,11 @@ export const Layout: React.FC<LayoutProps> = ({
     window.addEventListener('sahebworld:open-install-modal', handleOpenInstallModal);
     window.addEventListener('sahebworld:share-app', handleShareAppEvent);
 
-    if (window.matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone === true) {
-      setIsAppInstalled(true);
-    }
+    try {
+      if (Boolean(window.matchMedia?.('(display-mode: standalone)').matches) || (navigator as any).standalone === true) {
+        setIsAppInstalled(true);
+      }
+    } catch {}
 
     return () => {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
@@ -1441,7 +1451,7 @@ export const Layout: React.FC<LayoutProps> = ({
           view: 'santo-shabdai-bhajan' as AppView,
           label: {
             hi: 'सतगुरु कबीर साहेब के भजन एवं राग-ताली पुस्तिका',
-            pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਭਜਨ ਤੇ ਰਾਗ-ਤਾਲੀ ਪੁस्तिका',
+            pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਭਜਨ ਤੇ ਰਾਗ-ਤਾਲੀ ਪੁਸਤਿਕਾ',
             en: 'Kabir Bhajan & Raag-Taali Booklet',
           },
           icon: ScrollText,

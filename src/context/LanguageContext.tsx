@@ -49,10 +49,12 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode; initialLang
   const [language, setLanguageState] = useState<Language>(() => {
     if (initialLanguage) return initialLanguage;
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('sahebworld_lang');
-      if (saved && (saved === 'hi' || saved === 'pb' || saved === 'en')) {
-        return saved as Language;
-      }
+      try {
+        const saved = localStorage.getItem('sahebworld_lang');
+        if (saved && (saved === 'hi' || saved === 'pb' || saved === 'en')) {
+          return saved as Language;
+        }
+      } catch {}
     }
     return 'hi';
   });
@@ -88,7 +90,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode; initialLang
     const oldLang = language;
     setLanguageState(lang);
     if (typeof window !== 'undefined') {
-      localStorage.setItem('sahebworld_lang', lang);
+      try {
+        localStorage.setItem('sahebworld_lang', lang);
+      } catch {}
       syncHtmlAttributes(lang);
       
       // Telemetry

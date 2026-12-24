@@ -83,8 +83,8 @@ async function sendSystemNotification(title: string, body: string, tag: string):
 
   const options: NotificationOptions = {
     body,
-    icon: '/images/saheb_world_logo_main.webp',
-    badge: '/images/saheb_world_logo_main.webp',
+    icon: '/Saheb_World_icon.jpg',
+    badge: '/Saheb_World_icon.jpg',
     tag,
   };
 

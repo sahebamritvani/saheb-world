@@ -151,7 +151,14 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
   const lastLocalEditRef = useRef<number>(0);
   const autoSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const badgeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const isIframe = typeof window !== 'undefined' && window.self !== window.top;
+  const isIframe = (() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return window.self !== window.top;
+    } catch {
+      return true;
+    }
+  })();
 
   // Keep ref to latest state for reliable immediate persistence + async Firestore flush
   const stateRef = useRef<ReminderStateSnapshot>({

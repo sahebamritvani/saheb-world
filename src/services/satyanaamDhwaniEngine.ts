@@ -131,9 +131,8 @@ class SatyanaamDhwaniEngine {
             this.masterVolume = Math.max(0.05, Math.min(1, parsed));
           }
         }
+        this.isMuted = localStorage.getItem('sahebworld_is_muted') === 'true';
       } catch {}
-
-      this.isMuted = localStorage.getItem('sahebworld_is_muted') === 'true';
       window.addEventListener('sahebworld_mute_changed', (e: Event) => {
         const detail = (e as CustomEvent<boolean>).detail;
         this.isMuted = Boolean(detail);

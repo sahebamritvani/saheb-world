@@ -129,14 +129,16 @@ class AmbientAudioEngine {
 
   constructor() {
     if (typeof window !== 'undefined') {
-      const savedSound = localStorage.getItem('sahebworld_ambient_sound') as AmbientSoundType;
-      const savedVol = localStorage.getItem('sahebworld_ambient_vol');
-      if (savedVol !== null) {
-        this.volume = parseFloat(savedVol) || 0.45;
-      }
-      if (savedSound && savedSound !== 'none') {
-        this.currentSound = savedSound;
-      }
+      try {
+        const savedSound = localStorage.getItem('sahebworld_ambient_sound') as AmbientSoundType;
+        const savedVol = localStorage.getItem('sahebworld_ambient_vol');
+        if (savedVol !== null) {
+          this.volume = parseFloat(savedVol) || 0.45;
+        }
+        if (savedSound && savedSound !== 'none') {
+          this.currentSound = savedSound;
+        }
+      } catch {}
     }
   }
 
@@ -205,7 +207,9 @@ class AmbientAudioEngine {
       this.masterGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.08);
     }
     if (typeof window !== 'undefined') {
-      localStorage.setItem('sahebworld_ambient_vol', String(this.volume));
+      try {
+        localStorage.setItem('sahebworld_ambient_vol', String(this.volume));
+      } catch {}
     }
     this.notify();
   }
@@ -236,7 +240,9 @@ class AmbientAudioEngine {
     this.isPlaying = true;
 
     if (typeof window !== 'undefined') {
-      localStorage.setItem('sahebworld_ambient_sound', sound);
+      try {
+        localStorage.setItem('sahebworld_ambient_sound', sound);
+      } catch {}
     }
 
     const now = this.ctx.currentTime;

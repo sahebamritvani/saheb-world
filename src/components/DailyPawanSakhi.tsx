@@ -321,20 +321,24 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
     };
   }, []);
 
-  const sakhisList = useMemo(
-    () => (slotStoreMod ? slotStoreMod.getResolvedSakhisList(baseSakhisList) : baseSakhisList),
-    [baseSakhisList, sakhiStoreRev, slotStoreMod]
-  );
+  const sakhisList = useMemo(() => {
+    try {
+      const resolved = slotStoreMod ? slotStoreMod.getResolvedSakhisList(baseSakhisList) : baseSakhisList;
+      return Array.isArray(resolved) && resolved.length > 0 ? resolved : baseSakhisList;
+    } catch {
+      return baseSakhisList;
+    }
+  }, [baseSakhisList, sakhiStoreRev, slotStoreMod]);
 
   // Telemetry: Log Sakhi Read
   useEffect(() => {
     analytics.logEvent({
       name: 'sakhi_read',
       params: { 
-        sakhi_id: sakhi.number, 
+        sakhi_id: sakhi?.number ?? 0, 
       }
     });
-  }, [sakhi.number, lang]);
+  }, [sakhi?.number, lang]);
 
   // --- DAINIK CHINTAN (SAKHI-ALIGNED DAILY REFLECTION) STATE ---
   const [showKalChintan, setShowKalChintan] = useState<boolean>(() => {
@@ -1688,7 +1692,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
             {/* Sacred Couplet Display */}
  <div className="my-2 p-3 sm:p-4 rounded-2xl bg-amber-500/10 dark:bg-amber-400/5 border border-amber-500/25 text-center">
  <div className="text-sm sm:text-base md:text-lg font-serif font-black leading-[1.7] whitespace-pre-line" style={{ color: theme.textPrimary }}>
-                {formatCoupletIntoTwoLines(sakhi?.text?.[language] || sakhi?.text?.hi || '')}
+                {formatCoupletString(sakhi?.text?.[language] || sakhi?.text?.hi || '')}
  </div>
  </div>
 

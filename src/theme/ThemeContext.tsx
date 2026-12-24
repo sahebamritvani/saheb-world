@@ -776,70 +776,68 @@ export const isNightTimeSolar = (date = new Date()): boolean => {
   return hours >= 18.5 || hours < 6.0;
 };
 
+const safeStorageGet = (key: string): string | null => {
+  try {
+    return typeof window !== 'undefined' ? window.localStorage.getItem(key) : null;
+  } catch {
+    return null;
+  }
+};
+
+const safeStorageSet = (key: string, value: string): void => {
+  try {
+    if (typeof window !== 'undefined') window.localStorage.setItem(key, value);
+  } catch {}
+};
+
+const safeStorageRemove = (key: string): void => {
+  try {
+    if (typeof window !== 'undefined') window.localStorage.removeItem(key);
+  } catch {}
+};
+
 export const SpiritualThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isSahajMode, setIsSahajModeState] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('sahebworld_sahaj_mode') === 'true';
-    }
-    return false;
+    return safeStorageGet('sahebworld_sahaj_mode') === 'true';
   });
 
   const [isAutoNightMode, setIsAutoNightModeState] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('sahebworld_auto_night_mode') === 'true';
-    }
-    return false;
+    return safeStorageGet('sahebworld_auto_night_mode') === 'true';
   });
 
   const [isMuted, setIsMutedState] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('sahebworld_is_muted') === 'true';
-    }
-    return false;
+    return safeStorageGet('sahebworld_is_muted') === 'true';
   });
 
   const [speechRate, setSpeechRateState] = useState<number>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('sahebworld_speech_rate');
-      return saved ? parseFloat(saved) : 1.0;
-    }
-    return 1.0;
+    const saved = safeStorageGet('sahebworld_speech_rate');
+    const parsed = saved ? parseFloat(saved) : 1.0;
+    return Number.isFinite(parsed) ? parsed : 1.0;
   });
 
   const [readingFramework, setReadingFrameworkState] = useState<'scroll' | 'parallel' | 'flip'>(() => {
-    if (typeof window !== 'undefined') {
-      return (localStorage.getItem('sahebworld_reading_framework') as any) || 'scroll';
-    }
-    return 'scroll';
+    return (safeStorageGet('sahebworld_reading_framework') as any) || 'scroll';
   });
 
   const [autoScrollActive, setAutoScrollActiveState] = useState<boolean>(false);
   const [isAutoScrolling, setIsAutoScrollingState] = useState<boolean>(false);
 
   const [autoScrollSpeed, setAutoScrollSpeedState] = useState<number>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('sahebworld_autoscroll_speed');
-      const parsed = saved ? parseFloat(saved) : 1.0;
-      if (Number.isFinite(parsed) && parsed >= 0.2 && parsed <= 5) {
-        return parsed;
-      }
+    const saved = safeStorageGet('sahebworld_autoscroll_speed');
+    const parsed = saved ? parseFloat(saved) : 1.0;
+    if (Number.isFinite(parsed) && parsed >= 0.2 && parsed <= 5) {
+      return parsed;
     }
     return 1.0;
   });
 
   const [isBreathingActive, setIsBreathingActiveState] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('sahebworld_breathing_active') === 'true';
-    }
-    return false;
+    return safeStorageGet('sahebworld_breathing_active') === 'true';
   });
 
   const [keepScreenAwake, setKeepScreenAwakeState] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('sahebworld_nitnem_wakelock');
-      return saved === null ? true : saved === 'true';
-    }
-    return true;
+    const saved = safeStorageGet('sahebworld_nitnem_wakelock');
+    return saved === null ? true : saved === 'true';
   });
 
   const preMode7WakeLockRef = React.useRef<boolean | null>(null);
@@ -848,94 +846,70 @@ export const SpiritualThemeProvider: React.FC<{ children: React.ReactNode }> = (
   const [chapterNavigatorVersion, setChapterNavigatorVersion] = useState<number>(0);
 
   const [zenModeActive, setZenModeActiveState] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('sahebworld_zen_mode_active') === 'true';
-    }
-    return false;
+    return safeStorageGet('sahebworld_zen_mode_active') === 'true';
   });
 
   const [larivaarModeActive, setLarivaarModeActiveState] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('sahebworld_larivaar_mode_active') === 'true';
-    }
-    return false;
+    return safeStorageGet('sahebworld_larivaar_mode_active') === 'true';
   });
 
   const [visraamModeActive, setVisraamModeActiveState] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('sahebworld_visraam_mode_active') === 'true';
-    }
-    return false;
+    return safeStorageGet('sahebworld_visraam_mode_active') === 'true';
   });
   const [themeMode, setThemeModeState] = useState<ThemeMode>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('sahebworld_theme_mode');
-      if (saved && ['bhojpatra', 'amrit_neel', 'mystic_dark', 'flow_state', 'high_readability_light'].includes(saved)) {
-        return saved as ThemeMode;
-      }
+    const saved = safeStorageGet('sahebworld_theme_mode');
+    if (saved && ['bhojpatra', 'amrit_neel', 'mystic_dark', 'flow_state', 'high_readability_light'].includes(saved)) {
+      return saved as ThemeMode;
     }
     return 'bhojpatra';
   });
 
   const [globalWallpaper, setGlobalWallpaperState] = useState<string | null>(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('sahebworld_global_wallpaper');
-    }
-    return null;
+    return safeStorageGet('sahebworld_global_wallpaper');
   });
 
   const [fontSize, setFontSizeState] = useState<'small' | 'normal' | 'medium' | 'large' | 'xlarge' | 'xl' | 'elderly'>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('sahebworld_fontsize');
-      if (saved && ['small', 'normal', 'medium', 'large', 'xlarge', 'xl', 'elderly'].includes(saved)) {
-        return saved as any;
-      }
+    const saved = safeStorageGet('sahebworld_fontsize');
+    if (saved && ['small', 'normal', 'medium', 'large', 'xlarge', 'xl', 'elderly'].includes(saved)) {
+      return saved as any;
     }
     return 'normal';
   });
 
   const [lineHeight, setLineHeightState] = useState<LineHeightOption>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('sahebworld_lineheight');
-      if (saved && ['small', 'medium', 'large', '1x', '1.25x', '1.5x', '1.75x', '2x'].includes(saved)) {
-        return saved as LineHeightOption;
-      }
+    const saved = safeStorageGet('sahebworld_lineheight');
+    if (saved && ['small', 'medium', 'large', '1x', '1.25x', '1.5x', '1.75x', '2x'].includes(saved)) {
+      return saved as LineHeightOption;
     }
     return '1.5x';
   });
 
   const [widthMode, setWidthModeState] = useState<'narrow' | 'medium' | 'wide'>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('sahebworld_widthmode');
-      if (saved && ['narrow', 'medium', 'wide'].includes(saved)) {
-        return saved as 'narrow' | 'medium' | 'wide';
-      }
+    const saved = safeStorageGet('sahebworld_widthmode');
+    if (saved && ['narrow', 'medium', 'wide'].includes(saved)) {
+      return saved as 'narrow' | 'medium' | 'wide';
     }
     return 'wide';
   });
 
   const [fontStyle, setFontStyleState] = useState<FontStyleId>(() => {
-    if (typeof window !== 'undefined') {
-      const savedStyle = localStorage.getItem('sahebworld_font_style') as FontStyleId | null;
-      if (savedStyle && FONT_STYLE_OPTIONS.some((o) => o.id === savedStyle)) {
-        return savedStyle;
-      }
-      const legacyFamily = localStorage.getItem('sahebworld_fontfamily');
-      if (legacyFamily === 'sans') return 'saral';
+    const savedStyle = safeStorageGet('sahebworld_font_style') as FontStyleId | null;
+    if (savedStyle && FONT_STYLE_OPTIONS.some((o) => o.id === savedStyle)) {
+      return savedStyle;
     }
+    const legacyFamily = safeStorageGet('sahebworld_fontfamily');
+    if (legacyFamily === 'sans') return 'saral';
     return 'granth';
   });
 
   const [fontFamily, setFontFamilyState] = useState<'serif' | 'sans'>(() => {
-    if (typeof window !== 'undefined') {
-      const savedStyle = localStorage.getItem('sahebworld_font_style') as FontStyleId | null;
-      if (savedStyle && FONT_STYLE_OPTIONS.some((o) => o.id === savedStyle)) {
-        return getFontStyleOption(savedStyle).family;
-      }
-      const saved = localStorage.getItem('sahebworld_fontfamily');
-      if (saved && ['serif', 'sans'].includes(saved)) {
-        return saved as 'serif' | 'sans';
-      }
+    const savedStyle = safeStorageGet('sahebworld_font_style') as FontStyleId | null;
+    if (savedStyle && FONT_STYLE_OPTIONS.some((o) => o.id === savedStyle)) {
+      return getFontStyleOption(savedStyle).family;
+    }
+    const saved = safeStorageGet('sahebworld_fontfamily');
+    if (saved && ['serif', 'sans'].includes(saved)) {
+      return saved as 'serif' | 'sans';
     }
     return 'serif';
   });
@@ -944,7 +918,7 @@ export const SpiritualThemeProvider: React.FC<{ children: React.ReactNode }> = (
     const oldMode = themeMode;
     setThemeModeState(mode);
     if (typeof window !== 'undefined') {
-      localStorage.setItem('sahebworld_theme_mode', mode);
+      safeStorageSet('sahebworld_theme_mode', mode);
       // Telemetry
       if (oldMode !== mode) {
         analytics.logEvent({
@@ -957,23 +931,17 @@ export const SpiritualThemeProvider: React.FC<{ children: React.ReactNode }> = (
 
   const setFontSize = (size: 'small' | 'normal' | 'medium' | 'large' | 'xlarge' | 'xl' | 'elderly') => {
     setFontSizeState(size);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('sahebworld_fontsize', size);
-    }
+    safeStorageSet('sahebworld_fontsize', size);
   };
 
   const setLineHeight = (height: LineHeightOption) => {
     setLineHeightState(height);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('sahebworld_lineheight', height);
-    }
+    safeStorageSet('sahebworld_lineheight', height);
   };
 
   const setWidthMode = (mode: 'narrow' | 'medium' | 'wide') => {
     setWidthModeState(mode);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('sahebworld_widthmode', mode);
-    }
+    safeStorageSet('sahebworld_widthmode', mode);
   };
 
   const setFontStyle = (style: FontStyleId) => {
@@ -981,8 +949,8 @@ export const SpiritualThemeProvider: React.FC<{ children: React.ReactNode }> = (
     setFontStyleState(opt.id);
     setFontFamilyState(opt.family);
     if (typeof window !== 'undefined') {
-      localStorage.setItem('sahebworld_font_style', opt.id);
-      localStorage.setItem('sahebworld_fontfamily', opt.family);
+      safeStorageSet('sahebworld_font_style', opt.id);
+      safeStorageSet('sahebworld_fontfamily', opt.family);
       window.dispatchEvent(new CustomEvent('sahebworld_fontstyle_changed', { detail: opt.id }));
       window.dispatchEvent(new CustomEvent('sahebworld_fontfamily_changed', { detail: opt.family }));
     }
@@ -994,8 +962,8 @@ export const SpiritualThemeProvider: React.FC<{ children: React.ReactNode }> = (
     const nextStyle: FontStyleId = currentOpt.family === font ? currentOpt.id : (font === 'sans' ? 'saral' : 'granth');
     setFontStyleState(nextStyle);
     if (typeof window !== 'undefined') {
-      localStorage.setItem('sahebworld_fontfamily', font);
-      localStorage.setItem('sahebworld_font_style', nextStyle);
+      safeStorageSet('sahebworld_fontfamily', font);
+      safeStorageSet('sahebworld_font_style', nextStyle);
       window.dispatchEvent(new CustomEvent('sahebworld_fontfamily_changed', { detail: font }));
       window.dispatchEvent(new CustomEvent('sahebworld_fontstyle_changed', { detail: nextStyle }));
     }
@@ -1003,18 +971,16 @@ export const SpiritualThemeProvider: React.FC<{ children: React.ReactNode }> = (
 
   const setIsSahajMode = (enabled: boolean) => {
     setIsSahajModeState(enabled);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('sahebworld_sahaj_mode', String(enabled));
-    }
+    safeStorageSet('sahebworld_sahaj_mode', String(enabled));
   };
 
   const setGlobalWallpaper = (wallpaperId: string | null) => {
     setGlobalWallpaperState(wallpaperId);
     if (typeof window !== 'undefined') {
       if (wallpaperId) {
-        localStorage.setItem('sahebworld_global_wallpaper', wallpaperId);
+        safeStorageSet('sahebworld_global_wallpaper', wallpaperId);
       } else {
-        localStorage.removeItem('sahebworld_global_wallpaper');
+        safeStorageRemove('sahebworld_global_wallpaper');
       }
       window.dispatchEvent(new CustomEvent('sahebworld_wallpaper_changed', { detail: wallpaperId }));
     }
@@ -1022,9 +988,7 @@ export const SpiritualThemeProvider: React.FC<{ children: React.ReactNode }> = (
 
   const setIsAutoNightMode = (enabled: boolean) => {
     setIsAutoNightModeState(enabled);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('sahebworld_auto_night_mode', String(enabled));
-    }
+    safeStorageSet('sahebworld_auto_night_mode', String(enabled));
     if (enabled) {
       const isNight = isNightTimeSolar();
       setThemeMode(isNight ? 'mystic_dark' : 'bhojpatra');
@@ -1034,24 +998,20 @@ export const SpiritualThemeProvider: React.FC<{ children: React.ReactNode }> = (
   const setSpeechRate = (rate: number) => {
     setSpeechRateState(rate);
     if (typeof window !== 'undefined') {
-      localStorage.setItem('sahebworld_speech_rate', String(rate));
+      safeStorageSet('sahebworld_speech_rate', String(rate));
       window.dispatchEvent(new CustomEvent('sahebworld_tts_settings_changed', { detail: { rate } }));
     }
   };
 
   const setReadingFramework = (framework: 'scroll' | 'parallel' | 'flip') => {
     setReadingFrameworkState(framework);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('sahebworld_reading_framework', framework);
-    }
+    safeStorageSet('sahebworld_reading_framework', framework);
   };
 
   const setAutoScrollActive = (active: boolean) => {
     setAutoScrollActiveState(active);
     setIsAutoScrollingState(active);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('sahebworld_autoscroll_active', String(active));
-    }
+    safeStorageSet('sahebworld_autoscroll_active', String(active));
   };
 
   const setIsAutoScrolling = (scrolling: boolean) => {
@@ -1062,7 +1022,7 @@ export const SpiritualThemeProvider: React.FC<{ children: React.ReactNode }> = (
     const clamped = Number.isFinite(speed) ? Math.min(5, Math.max(0.2, speed)) : 1;
     setAutoScrollSpeedState(clamped);
     if (typeof window !== 'undefined') {
-      localStorage.setItem('sahebworld_autoscroll_speed', String(clamped));
+      safeStorageSet('sahebworld_autoscroll_speed', String(clamped));
       window.dispatchEvent(new CustomEvent('sahebworld_autoscroll_speed_changed', { detail: { speed: clamped } }));
     }
   };
@@ -1070,7 +1030,7 @@ export const SpiritualThemeProvider: React.FC<{ children: React.ReactNode }> = (
   const setIsBreathingActive = (active: boolean) => {
     setIsBreathingActiveState(active);
     if (typeof window !== 'undefined') {
-      localStorage.setItem('sahebworld_breathing_active', String(active));
+      safeStorageSet('sahebworld_breathing_active', String(active));
       window.dispatchEvent(new CustomEvent('sahebworld_breathing_changed', { detail: { active } }));
     }
   };
@@ -1270,7 +1230,7 @@ export const SpiritualThemeProvider: React.FC<{ children: React.ReactNode }> = (
   const setZenModeActive = (active: boolean) => {
     setZenModeActiveState(active);
     if (typeof window !== 'undefined') {
-      localStorage.setItem('sahebworld_zen_mode_active', String(active));
+      safeStorageSet('sahebworld_zen_mode_active', String(active));
       window.dispatchEvent(new CustomEvent('sahebworld_zen_mode_active', { detail: active }));
     }
   };
@@ -1278,7 +1238,7 @@ export const SpiritualThemeProvider: React.FC<{ children: React.ReactNode }> = (
   const setLarivaarModeActive = (active: boolean) => {
     setLarivaarModeActiveState(active);
     if (typeof window !== 'undefined') {
-      localStorage.setItem('sahebworld_larivaar_mode_active', String(active));
+      safeStorageSet('sahebworld_larivaar_mode_active', String(active));
       window.dispatchEvent(new CustomEvent('sahebworld_larivaar_mode_active', { detail: active }));
     }
   };
@@ -1286,7 +1246,7 @@ export const SpiritualThemeProvider: React.FC<{ children: React.ReactNode }> = (
   const setVisraamModeActive = (active: boolean) => {
     setVisraamModeActiveState(active);
     if (typeof window !== 'undefined') {
-      localStorage.setItem('sahebworld_visraam_mode_active', String(active));
+      safeStorageSet('sahebworld_visraam_mode_active', String(active));
       window.dispatchEvent(new CustomEvent('sahebworld_visraam_mode_active', { detail: active }));
     }
   };
@@ -1374,7 +1334,7 @@ export const SpiritualThemeProvider: React.FC<{ children: React.ReactNode }> = (
   const setIsMuted = (enabled: boolean) => {
     setIsMutedState(enabled);
     if (typeof window !== 'undefined') {
-      localStorage.setItem('sahebworld_is_muted', String(enabled));
+      safeStorageSet('sahebworld_is_muted', String(enabled));
       window.dispatchEvent(new CustomEvent('sahebworld_mute_changed', { detail: enabled }));
     }
   };

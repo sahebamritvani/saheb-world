@@ -53,10 +53,14 @@ export function usePWAInstall() {
   );
   const [isInstalled, setIsInstalled] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
-    return (
-      window.matchMedia('(display-mode: standalone)').matches ||
-      (window.navigator as unknown as { standalone?: boolean }).standalone === true
-    );
+    try {
+      return (
+        Boolean(window.matchMedia?.('(display-mode: standalone)').matches) ||
+        (window.navigator as unknown as { standalone?: boolean }).standalone === true
+      );
+    } catch {
+      return false;
+    }
   });
   const [isIOS, setIsIOS] = useState<boolean>(false);
   const [isAndroid, setIsAndroid] = useState<boolean>(false);
@@ -95,10 +99,12 @@ export function usePWAInstall() {
     }
 
     const checkStandalone = () => {
-      const standalone =
-        window.matchMedia('(display-mode: standalone)').matches ||
-        (window.navigator as unknown as { standalone?: boolean }).standalone === true;
-      setIsInstalled(standalone);
+      try {
+        const standalone =
+          Boolean(window.matchMedia?.('(display-mode: standalone)').matches) ||
+          (window.navigator as unknown as { standalone?: boolean }).standalone === true;
+        setIsInstalled(standalone);
+      } catch {}
     };
     checkStandalone();
 
@@ -175,7 +181,14 @@ export function usePWAInstall() {
     return false;
   }, [deferredPrompt]);
 
-  const isInIframe = typeof window !== 'undefined' && window.self !== window.top;
+  const isInIframe = (() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return window.self !== window.top;
+    } catch {
+      return true;
+    }
+  })();
 
   return {
     isInstallable: !!deferredPrompt,

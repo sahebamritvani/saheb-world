@@ -752,7 +752,9 @@ function MainApp() {
         setIsAdminInjectorOpen(false);
         setCurrentView('daily');
         if (typeof window !== 'undefined') {
-          window.history.pushState(null, '', '#/daily');
+          try {
+            window.history.pushState(null, '', '#/daily');
+          } catch {}
         }
       }
     };
@@ -769,7 +771,9 @@ function MainApp() {
       setIsAdminInjectorOpen(false);
       setCurrentView('daily');
       if (typeof window !== 'undefined') {
-        window.history.pushState(null, '', '#/daily');
+        try {
+          window.history.pushState(null, '', '#/daily');
+        } catch {}
       }
     };
 

@@ -58,18 +58,17 @@ class SatyanaamAudioEngine {
 
   constructor() {
     if (typeof window !== 'undefined') {
-      const savedVocal = localStorage.getItem('sahebworld_vocal_dhun');
-      if (savedVocal !== null) {
-        this.vocalChantEnabled = savedVocal === 'true';
-      }
       try {
+        const savedVocal = localStorage.getItem('sahebworld_vocal_dhun');
+        if (savedVocal !== null) {
+          this.vocalChantEnabled = savedVocal === 'true';
+        }
         const savedMix = localStorage.getItem('sahebworld_dhun_sound_mix');
         if (savedMix) {
           this.soundMix = { ...DEFAULT_DHUN_SOUND_MIX, ...JSON.parse(savedMix) };
         }
+        this.isMuted = localStorage.getItem('sahebworld_is_muted') === 'true';
       } catch {}
-
-      this.isMuted = localStorage.getItem('sahebworld_is_muted') === 'true';
       window.addEventListener('sahebworld_mute_changed', (e: any) => {
         this.isMuted = e.detail;
         if (this.isMuted) {
@@ -197,7 +196,9 @@ class SatyanaamAudioEngine {
   public setVocalChantEnabled(enabled: boolean) {
     this.vocalChantEnabled = enabled;
     if (typeof window !== 'undefined') {
-      localStorage.setItem('sahebworld_vocal_dhun', String(enabled));
+      try {
+        localStorage.setItem('sahebworld_vocal_dhun', String(enabled));
+      } catch {}
     }
     if (!enabled && typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
@@ -1088,7 +1089,9 @@ class AmbientReaderDhunEngine {
       const AudioContextClass = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       this.ctx = new AudioContextClass();
       
-      this.isMuted = localStorage.getItem('sahebworld_is_muted') === 'true';
+      try {
+        this.isMuted = localStorage.getItem('sahebworld_is_muted') === 'true';
+      } catch {}
       window.addEventListener('sahebworld_mute_changed', (e: any) => {
         this.isMuted = e.detail;
         if (this.masterGain && this.ctx) {
