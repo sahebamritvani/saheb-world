@@ -7,7 +7,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { sacredHaptics } from '../services/haptics';
 import { 
   Sun, 
-  Sparkles, 
+  Feather, 
   RotateCcw, 
   Maximize2, 
   Minimize2, 
@@ -1188,7 +1188,7 @@ export const EChartsUniverseVisualizer: React.FC<EChartsUniverseVisualizerProps>
             {/* Pinned Header */}
  <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-amber-500/30 bg-stone-950/90 shrink-0">
  <div className="flex items-center gap-2 min-w-0 flex-1">
- <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
+ <Feather className="w-4 h-4 text-amber-400 shrink-0" />
  <h5 className="font-serif font-black text-xs sm:text-sm text-amber-200 leading-snug break-words">
                   {selectedNodeInfo.title}
  </h5>

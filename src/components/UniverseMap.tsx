@@ -4,6 +4,7 @@ import { SacredLoader } from './SacredLoader';
 const EChartsUniverseVisualizer = lazy(() =>
   import('./EChartsUniverseVisualizer').then((m) => ({ default: m.EChartsUniverseVisualizer }))
 );
+import { BrahmandDarshanChart } from './BrahmandDarshanChart';
 import { 
   Compass, 
   ChevronRight, 
@@ -12,7 +13,7 @@ import {
   Volume2, 
   VolumeX, 
   ArrowLeft, 
-  Sparkles, 
+  Feather, 
   Layers, 
   RotateCcw,
   Search,
@@ -414,8 +415,8 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
   const t = translations[language];
   const levels = t.universeLevels;
 
-  // View toggle: 'visualizer' (ECharts Sunburst & Hierarchy) vs 'stages-list' (8 Sacred Stages Breakdown) vs 'subtle-levels' (9 Subtle Planes & Hz)
-  const [activeViewTab, setActiveViewTab] = useState<'visualizer' | 'stages-list' | 'subtle-levels'>('visualizer');
+  // View toggle: 'srishti-cosmos' (14 Lokas & Srishti SVG + Guide) vs 'visualizer' vs 'stages-list' vs 'subtle-levels'
+  const [activeViewTab, setActiveViewTab] = useState<'srishti-cosmos' | 'visualizer' | 'stages-list' | 'subtle-levels'>('srishti-cosmos');
   
   // Search query filter for universe hierarchy teachings
   const [searchFilter, setSearchFilter] = useState<string>('');
@@ -593,7 +594,6 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
         }}
         className="rounded-3xl p-4 sm:p-6 text-white shadow-xl relative overflow-hidden border-2 mb-4"
       >
- <div className="absolute -right-10 -bottom-10 text-9xl opacity-10 pointer-events-none">✨</div>
         
  <div className="flex items-center justify-between gap-3 relative z-10">
  <div className="space-y-1 min-w-0 flex-1">
@@ -681,13 +681,29 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
               type="button"
               onClick={() => {
                 sacredHaptics.lightTap();
+                setActiveViewTab('srishti-cosmos');
+              }}
+              style={{
+                backgroundColor: activeViewTab === 'srishti-cosmos' ? theme.buttonPrimaryBg : 'transparent',
+                color: activeViewTab === 'srishti-cosmos' ? theme.buttonPrimaryText : theme.textPrimary,
+              }}
+              className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold font-serif transition-all cursor-pointer flex items-center gap-1.5 leading-[1.6]"
+            >
+ <Feather className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-500 shrink-0" />
+ <span className="whitespace-nowrap">{language === 'pb' ? 'ਸ੍ਰਿਸ਼ਟੀ ਤੇ ੧੪ ਲੋਕ ਚਿੱਤਰ' : language === 'en' ? '14 Lokas & Srishti SVG' : 'सृष्टि व १४ लोक चित्र'}</span>
+ </button>
+
+ <button
+              type="button"
+              onClick={() => {
+                sacredHaptics.lightTap();
                 setActiveViewTab('visualizer');
               }}
               style={{
                 backgroundColor: activeViewTab === 'visualizer' ? theme.buttonPrimaryBg : 'transparent',
                 color: activeViewTab === 'visualizer' ? theme.buttonPrimaryText : theme.textPrimary,
               }}
-              className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold font-serif transition-all cursor-pointer flex items-center gap-1.5"
+              className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold font-serif transition-all cursor-pointer flex items-center gap-1.5 leading-[1.6]"
             >
  <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-500 shrink-0" />
  <span className="whitespace-nowrap">{language === 'pb' ? 'ਬ੍ਰਹਿਮੰਡ ਚੱਕਰ ਦਰਸ਼ਨ' : language === 'en' ? 'Brahmand Chakra Darshan' : 'ब्रह्मांड चक्र दर्शन'}</span>
@@ -703,7 +719,7 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
                 backgroundColor: activeViewTab === 'stages-list' ? theme.buttonPrimaryBg : 'transparent',
                 color: activeViewTab === 'stages-list' ? theme.buttonPrimaryText : theme.textPrimary,
               }}
-              className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold font-serif transition-all cursor-pointer flex items-center gap-1.5"
+              className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold font-serif transition-all cursor-pointer flex items-center gap-1.5 leading-[1.6]"
             >
  <Compass className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
  <span className="whitespace-nowrap">{language === 'pb' ? 'ਮੰਡਲ ਉਪਦੇਸ਼ ਵਿਸਥਾਰ' : language === 'en' ? 'Sacred Realms Detail' : 'मंडल उपदेश विस्तार'}</span>
@@ -719,7 +735,7 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
                 backgroundColor: activeViewTab === 'subtle-levels' ? theme.buttonPrimaryBg : 'transparent',
                 color: activeViewTab === 'subtle-levels' ? theme.buttonPrimaryText : theme.textPrimary,
               }}
-              className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold font-serif transition-all cursor-pointer flex items-center gap-1.5"
+              className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold font-serif transition-all cursor-pointer flex items-center gap-1.5 leading-[1.6]"
             >
  <Music className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
  <span className="whitespace-nowrap">{language === 'pb' ? '੯ ਸੂਖਮ ਲੋਕ ਤੇ ਨਾਦ' : language === 'en' ? '9 Subtle Planes & Hz' : '९ सूक्ष्म लोक एवं नाद'}</span>
@@ -755,6 +771,11 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
             {language === 'pb' ? 'ਰੋਕੋ' : language === 'en' ? 'Stop' : 'रोकें'}
  </button>
  </div>
+      )}
+
+      {/* TAB 0: Interactive 14 Lokas & Srishti SVG + Trilingual Guide */}
+      {activeViewTab === 'srishti-cosmos' && (
+        <BrahmandDarshanChart language={language} searchQuery={searchFilter} />
       )}
 
       {/* TAB 1: Brahmand Chakra Darshan (Sunburst, Network & Tree Visualizer) */}
@@ -864,7 +885,7 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
 
  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${badgeColor}`}>
                         {isAnami
-                          ? (language === 'pb' ? '👑 ਸਰਵਉੱਚ ਸ਼ਿਖਰ' : language === 'en' ? '👑 Absolute Top' : '👑 सर्वोच्च शिखर')
+                          ? (language === 'pb' ? 'ਸਰਵਉੱਚ ਸ਼ਿਖਰ' : language === 'en' ? 'Absolute Top' : 'सर्वोच्च शिखर')
                           : isSatyaloka 
                           ? (language === 'pb' ? 'ਅਮਰਲੋਕ' : language === 'en' ? 'Amarlok' : 'अमरलोक') 
                           : isTransition 
@@ -897,7 +918,7 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
                         {language === 'pb' ? `ਪੜਾਅ ${currentStage.stageNumber}` : language === 'en' ? `Realm ${currentStage.stageNumber}` : `पड़ाव ${currentStage.stageNumber}`}
  </span>
  <span className="font-mono text-[10px] uppercase font-bold text-gray-500 dark:text-gray-400">
-                        {currentStage.realmType === 'anamilok' ? '👑 ABSOLUTE APEX' : currentStage.realmType.toUpperCase()}
+                        {currentStage.realmType === 'anamilok' ? 'ABSOLUTE APEX' : currentStage.realmType.toUpperCase()}
  </span>
  </div>
  <h3 
@@ -906,8 +927,9 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
                     >
                       {currentStage.title[language]}
  </h3>
- <p className="text-xs text-amber-700 dark:text-amber-400 font-medium break-words">
-                      📍 {currentStage.region[language]}
+ <p className="text-xs text-amber-700 dark:text-amber-400 font-medium break-words flex items-center gap-1">
+                      <Compass className="w-3.5 h-3.5 shrink-0" />
+                      <span>{currentStage.region[language]}</span>
  </p>
  </div>
 
@@ -988,7 +1010,7 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
               }}
               className="px-5 py-2 sm:px-6 sm:py-2.5 rounded-full border-2 text-xs font-bold flex items-center gap-2 transition-all hover:shadow-md active:scale-95 shadow-sm cursor-pointer backdrop-blur-md"
             >
-              {journeyActive ? <VolumeX className="w-4 h-4 animate-pulse" /> : <Sparkles className="w-4 h-4" />}
+              {journeyActive ? <VolumeX className="w-4 h-4 animate-pulse" /> : <Feather className="w-4 h-4" />}
  <span>{journeyActive ? t.stopJourneyBtn : t.startJourneyBtn}</span>
  </button>
             {journeyActive && (
@@ -1044,7 +1066,7 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
  </h3>
                           {isAnami ? (
  <span className="px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-black uppercase tracking-tighter bg-red-600 text-white">
-                              👑 {language === 'pb' ? 'ਸਰਵਉੱਚ ਸ਼ਿਖਰ' : language === 'en' ? 'Supreme Apex' : 'सर्वोच्च शिखर'}
+                              {language === 'pb' ? 'ਸਰਵਉੱਚ ਸ਼ਿਖਰ' : language === 'en' ? 'Supreme Apex' : 'सर्वोच्च शिखर'}
  </span>
                           ) : isSpiritualRealm ? (
  <span className="px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-bold uppercase tracking-tighter bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 border border-amber-300">
@@ -1146,8 +1168,9 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
 
             {/* Scrollable Body */}
  <div className="p-4 space-y-3 overflow-y-auto flex-1 break-words">
- <p className="text-xs text-amber-700 dark:text-amber-400 font-medium">
-                📍 {currentStage.region[language]}
+ <p className="text-xs text-amber-700 dark:text-amber-400 font-medium flex items-center gap-1">
+                <Compass className="w-3.5 h-3.5 shrink-0" />
+                <span>{currentStage.region[language]}</span>
  </p>
 
  <div className="space-y-1">
