@@ -80,6 +80,7 @@ export default defineConfig(({ command }) => {
       : 'dev';
 
   return {
+    base: '/',
     define: {
       __APP_VERSION__: JSON.stringify(appVersion),
       __APP_VERSION_CODE__: appVersionCode,
