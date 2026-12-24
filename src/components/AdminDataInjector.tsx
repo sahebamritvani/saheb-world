@@ -3960,20 +3960,29 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
         {/* Slim Single-Line Top Bar */}
  <div
           style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.cardBorder }}
-          className="px-3 sm:px-5 py-2.5 border-b flex items-center justify-between gap-2 shrink-0"
+          className="px-3 sm:px-5 py-2.5 border-b flex flex-wrap items-center justify-between gap-2 shrink-0"
         >
  <div className="flex items-center gap-2 min-w-0">
  <h2
               style={{ color: theme.sacredMaroon }}
-              className="text-xs sm:text-sm font-black font-serif leading-tight truncate"
+              className="text-xs sm:text-sm font-black font-serif leading-[1.7] py-0.5 whitespace-nowrap"
             >
-              {language === 'pb'
-                ? `ਪ੍ਰਸ਼ਾਸਕ ਟੂਲ — ਸਤਗੁਰੂ ਸਾਹੇਬ ਐਡਮਿਨ ਪੈਨਲ (${totalSlots} ਸਲੋਟ)`
-                : language === 'en'
-                ? `Admin Tools — Satguru Saheb Admin Panel (${totalSlots} Slots)`
-                : `प्रशासक टूल — सतगुरु साहेब एडमिन पैनल (Authorized) (${totalSlots} स्लॉट्स)`}
+              <span className="sm:hidden">
+                {language === 'pb'
+                  ? 'ਪ੍ਰਬੰਧਨ'
+                  : language === 'en'
+                  ? 'Admin'
+                  : 'प्रबंधन'}
+              </span>
+              <span className="hidden sm:inline">
+                {language === 'pb'
+                  ? `ਪ੍ਰਬੰਧਨ — ਸਾਹੇਬ ਵਰਲਡ (${totalSlots} ਸਲੋਟ)`
+                  : language === 'en'
+                  ? `Admin — Saheb World (${totalSlots} Slots)`
+                  : `प्रबंधन — साहेब वर्ल्ड (${totalSlots} स्लॉट्स)`}
+              </span>
  </h2>
- <span className="hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-300">
+ <span className="hidden md:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 whitespace-nowrap">
               Live + IndexedDB
  </span>
  </div>

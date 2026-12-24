@@ -400,10 +400,10 @@ export const MoolSiddhantModule: React.FC<MoolSiddhantModuleProps> = ({
  <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-b border-amber-500/20 pb-4">
  <div>
  <div className="flex items-center gap-2">
- <span className="text-lg">🌳</span>
+ <Sparkles className="w-5 h-5 text-amber-600 dark:text-amber-300 shrink-0" />
  <h3 
                   style={{ color: '#6B1D1D' }} 
-                  className="font-serif font-black text-lg sm:text-xl dark:text-amber-300"
+                  className="font-serif font-black text-lg sm:text-xl dark:text-amber-300 leading-[1.7] py-0.5"
                 >
                   {activeLang === 'pb' ? 'ਊਰਧਵ ਮੂਲ ਰੁੱਖ (ਅਲੌਕਿਕ ਦਰਸ਼ਨ)' : activeLang === 'en' ? 'The Inverted Cosmic Tree (Urdhva Moola)' : 'ऊर्ध्व मूल वृक्ष (अलौकिक दर्शन)'}
  </h3>
@@ -454,28 +454,6 @@ export const MoolSiddhantModule: React.FC<MoolSiddhantModuleProps> = ({
                 opacity: isWatered ? 1 : 0.85,
               }}
             />
-
- <div className="relative w-full flex justify-center py-2">
-               {/* Soft ambient luminous white-gold radiance behind image when watered */}
- <div
-                 className="absolute inset-0 pointer-events-none transition-opacity duration-700 rounded-xl"
-                 style={{
-                   background: isDarkMode
-                     ? 'radial-gradient(circle at center, rgba(251,191,36,0.25) 0%, transparent 70%)'
-                     : 'radial-gradient(circle at center, rgba(253,224,71,0.45) 0%, transparent 75%)',
-                   opacity: isWatered ? 1 : 0.4,
-                 }}
-               />
- <img
-                 src="/images/Ulta_variksh.webp"
-                 alt={activeLang === 'pb' ? 'ਊਰਧਵ ਮੂਲ ਰੁੱਖ — ਸਤਯਨਾਮ ਮੂਲ' : activeLang === 'en' ? 'The Inverted Cosmic Tree (Urdhva Moola)' : 'ऊर्ध्व मूल वृक्ष — सत्यनाम मूल'}
-                 className={`w-full max-w-2xl mx-auto h-auto max-h-[480px] object-contain rounded-xl block relative z-10 transition-all duration-700 ${
-                   isWatered
-                     ? 'drop-shadow-[0_0_30px_rgba(253,224,71,0.92)] scale-[1.015] ring-2 ring-amber-400/60'
-                     : 'drop-shadow-md'
-                 }`}
-               />
- </div>
 
             {/* High-Contrast Cream Philosophy Footer Box (Zero dark-on-dark bug) */}
  <div

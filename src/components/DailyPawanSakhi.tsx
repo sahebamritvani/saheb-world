@@ -1406,6 +1406,125 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
         </div>
       </div>
 
+      {/* PINNED ROYAL SANDALWOOD-GOLD CORE PRINCIPLE & SAHAJ MODE (७ नित्य साधना) CARDS */}
+      <div className="grid grid-cols-1 md:grid-cols-[1.35fr_0.65fr] gap-3">
+        {/* Pinned: Central Core Principle */}
+        <button
+          type="button"
+          id="home-pinned-mool-siddhant-card"
+          onClick={() => {
+            sacredHaptics.lightTap();
+            if (onNavigateView) onNavigateView('mool-siddhant');
+          }}
+          style={{
+            background: isDarkMode
+              ? 'linear-gradient(135deg, #2D1F14 0%, #1E140E 100%)'
+              : 'linear-gradient(135deg, #FFFDF5 0%, #F7E8C3 100%)',
+            borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
+          }}
+          className="w-full rounded-2xl border-2 px-4 py-3.5 shadow-md hover:shadow-lg transition-all cursor-pointer text-left flex items-center gap-3 group relative overflow-hidden"
+        >
+          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C28A2B' : '#B47B1B' }} className="pointer-events-none absolute top-1.5 left-1.5 w-3 h-3 border-t-2 border-l-2 rounded-tl-xs opacity-70" />
+          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C28A2B' : '#B47B1B' }} className="pointer-events-none absolute bottom-1.5 right-1.5 w-3 h-3 border-b-2 border-r-2 rounded-br-xs opacity-70" />
+          <div
+            style={{
+              backgroundColor: isDarkMode ? '#3E2A1A' : '#8B2500',
+              borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
+            }}
+            className="w-11 h-11 rounded-xl border flex items-center justify-center text-amber-100 shrink-0 shadow-xs"
+          >
+            <BookOpen className="w-5 h-5" />
+          </div>
+          <div className="min-w-0 flex-1 space-y-0.5">
+            <p
+              style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
+              className="text-xs sm:text-sm font-serif font-black leading-[1.7] py-0.5"
+            >
+              {language === 'pb'
+                ? 'ਕੇਂਦਰੀ ਮੂਲ ਸਿਧਾਂਤ — ਮੂਲ ਸਿਧਾਂਤ: ਇੱਕ ਸਤਯਨਾਮ ਤੋਂ ਸਭ ਸਧੈ'
+                : language === 'en'
+                ? 'Central Core Principle — One Satyanaam Masters All'
+                : 'केन्द्रीय मूल सिद्धांत — मूल सिद्धांत: एक सत्यनाम से सब सधै'}
+            </p>
+            <p
+              style={{ color: theme.textSecondary }}
+              className="text-[11px] font-serif leading-[1.6]"
+            >
+              {language === 'pb'
+                ? 'ਮੂਲ ਗਹੇ ਤੇ ਸਬ ਗਹੇ • ਊਰਧਵ ਮੂਲ ਦਰਸ਼ਨ'
+                : language === 'en'
+                ? 'Hold the root and all else is fulfilled • Tap to open'
+                : 'मूल गहे ते सब गहे • दर्शन हेतु स्पर्श करें'}
+            </p>
+          </div>
+          <ChevronRight
+            className="w-4 h-4 shrink-0 opacity-75 group-hover:translate-x-0.5 transition-transform"
+            style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
+          />
+        </button>
+
+        {/* Sahaj Mode (7 Essentials) Toggle Card */}
+        <button
+          type="button"
+          id="home-sahaj-mode-toggle-card"
+          aria-pressed={isSahajMode}
+          onClick={() => {
+            sacredHaptics.lightTap();
+            setIsSahajMode(!isSahajMode);
+          }}
+          style={{
+            background: isSahajMode
+              ? 'linear-gradient(135deg, #6B1D1D 0%, #8B2500 100%)'
+              : isDarkMode
+              ? 'linear-gradient(135deg, #251A12 0%, #1B120C 100%)'
+              : 'linear-gradient(135deg, #FFFDF6 0%, #F5E6C4 100%)',
+            borderColor: isSahajMode ? '#D97706' : (isDarkMode ? '#C28A2B' : '#B47B1B'),
+          }}
+          className="w-full rounded-2xl border-2 px-4 py-3.5 shadow-md hover:shadow-lg transition-all cursor-pointer text-left flex items-center justify-between gap-3"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div
+              style={{
+                backgroundColor: isSahajMode ? 'rgba(255,255,255,0.16)' : (isDarkMode ? '#3A281A' : '#F3E3BD'),
+                borderColor: isSahajMode ? 'rgba(253,230,138,0.5)' : (isDarkMode ? '#C28A2B' : '#B47B1B'),
+              }}
+              className="w-10 h-10 rounded-xl border flex items-center justify-center shrink-0"
+            >
+              <Feather className={`w-5 h-5 ${isSahajMode ? 'text-amber-200' : 'text-amber-800 dark:text-amber-300'}`} />
+            </div>
+            <div className="min-w-0">
+              <p
+                style={{ color: isSahajMode ? '#FFFBEB' : (isDarkMode ? '#FDE68A' : '#6B1D1D') }}
+                className="text-xs sm:text-sm font-serif font-black leading-[1.7] py-0.5"
+              >
+                {language === 'pb'
+                  ? 'ਸਹਿਜ ਮੋਡ (੭ ਨਿੱਤ ਸਾਧਨਾ)'
+                  : language === 'en'
+                  ? 'Sahaj Mode (7 Essentials)'
+                  : 'सहज मोड (७ नित्य साधना)'}
+              </p>
+              <p
+                style={{ color: isSahajMode ? '#FDE68A' : theme.textSecondary }}
+                className="text-[11px] font-serif leading-[1.55]"
+              >
+                {isSahajMode
+                  ? (language === 'pb' ? 'ਸਰਲ ਦਰਸ਼ਨ ਚਾਲੂ ਹੈ' : language === 'en' ? 'Simplified view active' : 'सरल दर्शन सक्रिय है')
+                  : (language === 'pb' ? '੭ ਮੁੱਖ ਸਾਧਨਾ ਕਾਰਡ ਵੇਖੋ' : language === 'en' ? 'Focus on 7 core cards' : '७ मुख्य साधना कार्ड देखें')}
+              </p>
+            </div>
+          </div>
+          <span
+            style={{
+              backgroundColor: isSahajMode ? '#FDE68A' : (isDarkMode ? '#382618' : '#E7D19E'),
+              color: isSahajMode ? '#6B1D1D' : (isDarkMode ? '#FDE68A' : '#6B1D1D'),
+            }}
+            className="px-2.5 py-1 rounded-full text-[10px] font-serif font-black leading-[1.5] shrink-0"
+          >
+            {isSahajMode ? 'ON' : 'OFF'}
+          </span>
+        </button>
+      </div>
+
       {/* GLOBAL SEARCH BAR: Searches across all 60 Slots, Shabads, Angs, and Sakhis */}
  <div className="relative z-30 space-y-2">
  <div
@@ -2830,12 +2949,19 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
  <h3 className="text-lg sm:text-xl font-black font-serif tracking-tight leading-[1.7] py-0.5" style={{ color: theme.sacredMaroon }}>
                   {language === 'pb' ? 'ਸਾਹੇਬ ਵਰਲਡ ਸਮੁੱਚੇ ਪਾਵਨ ਫੀਚਰਸ ਤੇ ਗ੍ਰੰਥਾਵਲੀ' : language === 'en' ? 'Saheb World Sacred Granths & Features' : 'साहेब वर्ल्ड समग्र ग्रन्थालय एवं समस्त फीचर्स'}
  </h3>
- <span className="text-xs font-bold font-serif tabular-nums opacity-80 leading-[1.6]" style={{ color: theme.sacredMaroon }}>
-                  {language === 'pb'
-                    ? `· ${ALL_DASHBOARD_CARDS.length} ਪਾਵਨ ਗ੍ਰੰਥ ਅਤੇ ਸਾਧਨਾ ਸਾਧਨ (ਸੰਪੂਰਨ ਸੰਗ੍ਰਹਿ)`
-                    : language === 'en'
-                    ? `· ${ALL_DASHBOARD_CARDS.length} Sacred Granths & Sadhana Tools (Complete Library)`
-                    : `· ${ALL_DASHBOARD_CARDS.length} पावन ग्रन्थ एवं साधना साधन (संपूर्ण संग्रह)`}
+ <span
+   style={{
+     backgroundColor: isDarkMode ? '#3A281A' : '#F6E6BF',
+     borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
+     color: isDarkMode ? '#FDE68A' : '#6B1D1D',
+   }}
+   className="inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-black font-serif leading-[1.6] tabular-nums"
+ >
+   {language === 'pb'
+     ? 'ਕ੍ਰਮ ੧–੬੦ • ੬ ਸ਼੍ਰੇਣੀਆਂ'
+     : language === 'en'
+     ? 'Order 1–60 • 6 Categories'
+     : 'क्रम १–६० • ६ श्रेणियाँ'}
  </span>
  </div>
  <p className="text-xs mt-0.5 leading-relaxed" style={{ color: theme.textSecondary }}>

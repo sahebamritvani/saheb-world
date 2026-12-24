@@ -415,13 +415,24 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
   const rt = READER_LOCAL_T[lang] || READER_LOCAL_T.hi;
 
   const isOpeningVandanaSection = useCallback(
-    (sec: Pick<NitnemSection, 'id' | 'chapterNumber'> | null | undefined): boolean =>
-      Boolean(sec && (sec.id === '1_vani_0_1' || sec.chapterNumber === 0)),
+    (sec: Pick<NitnemSection, 'id' | 'chapterNumber' | 'majorCategoryId' | 'subGroup'> | null | undefined): boolean =>
+      Boolean(
+        sec &&
+          (sec.id === '1_vani_0_1' ||
+            sec.chapterNumber === 0 ||
+            sec.majorCategoryId === 'vandana' ||
+            String(sec.subGroup || '').toLowerCase().includes('bandichhod') ||
+            String(sec.subGroup || '').includes('बंदीछोड़'))
+      ),
     []
   );
 
-  // Selected Category filter & Selected Section / Paath (Strictly 67 canonical chapters)
+  // Selected Category filter & Selected Section / Paath
   const [nitnemSections, setNitnemSections] = useState<NitnemSection[]>(() => getAllNitnemSectionsSync());
+  const vandanaSections = useMemo(
+    () => nitnemSections.filter((s) => isOpeningVandanaSection(s)),
+    [nitnemSections, isOpeningVandanaSection]
+  );
   const canonicalSections = useMemo(
     () => nitnemSections.filter((s) => !isOpeningVandanaSection(s)),
     [nitnemSections, isOpeningVandanaSection]
@@ -1404,6 +1415,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
   }, [selectedGranthCategory, canonicalSections]);
 
   const MASTER_SECTION_TO_CAT_ID: Record<string, NitnemMajorCategoryId> = {
+    vandana: 'vandana',
     prabhat: 'prabhat-path',
     sandhya: 'sandhya-path',
     gayatri: 'gayatri',
@@ -1471,9 +1483,12 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
     return [];
   }, [currentSection]);
 
-  // Category-scoped ordered Granth sub-chapter sequence (strictly canonical 67 chapters)
+  // Category-scoped ordered Granth sub-chapter sequence
   const getGranthPlaylistContext = (sectionId: string) => {
-    const sec = canonicalSections.find(s => s.id === sectionId) || currentSection;
+    const sec =
+      vandanaSections.find(s => s.id === sectionId) ||
+      canonicalSections.find(s => s.id === sectionId) ||
+      currentSection;
     if (!sec) {
       return {
         granthSections: [] as NitnemSection[],
@@ -1482,7 +1497,9 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
         nextSection: null as NitnemSection | null,
       };
     }
-    const granthSections = canonicalSections.filter(s => s.majorCategoryId === sec.majorCategoryId);
+    const granthSections = isOpeningVandanaSection(sec)
+      ? vandanaSections
+      : canonicalSections.filter(s => s.majorCategoryId === sec.majorCategoryId);
     const idx = granthSections.findIndex(s => s.id === sec.id);
     const safeIdx = idx >= 0 ? idx : 0;
     const nextSec = safeIdx < granthSections.length - 1 ? granthSections[safeIdx + 1] : null;
@@ -1496,7 +1513,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
 
   const granthContext = useMemo(() => {
     return getGranthPlaylistContext(currentSection.id);
-  }, [currentSection, canonicalSections]);
+  }, [currentSection, canonicalSections, vandanaSections, isOpeningVandanaSection]);
 
   // Peaceful gentle flower shower only when arriving at a populated final chapter of a major Nitnem path
   useEffect(() => {
@@ -3476,6 +3493,24 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
               {/* Category Tabs in Selection View (Visible when Index is open) */}
               {!isIndexSectionCollapsed && (
  <div className="flex items-center gap-1.5 overflow-x-auto pt-2 pb-1 scrollbar-hide border-t border-white/20">
+                  <button
+                    key="vandana"
+                    type="button"
+                    onClick={() => handleSelectCategory('vandana')}
+                    className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold leading-[1.6] transition-all whitespace-nowrap border cursor-pointer flex items-center gap-1.5 ${
+                      selectedGranthCategory === 'vandana'
+                        ? 'bg-white text-[#7C1D00] font-black shadow-md border-white'
+                        : 'bg-white/15 hover:bg-white/25 text-white border-white/20'
+                    }`}
+                  >
+                    <span>
+                      {language === 'pb'
+                        ? '੦. ਬੰਦੀਛੋੜ ਵੰਦਨਾ'
+                        : language === 'en'
+                        ? '0. Bandichhod Vandana'
+                        : '०. बंदीछोड़ वंदना'}
+                    </span>
+                  </button>
                   {MAJOR_GRANTH_CATEGORIES.map((cat) => {
                     const isSmartSuggestedCat =
                       cat.id === smartRecommendation.primaryCategoryId ||
@@ -3502,9 +3537,126 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
               )}
  </div>
 
-            {/* 3. STRICT 7-SECTION INDEX FROM src/data/nitnem_master_index.json */}
+            {/* 3. SECTION 0 (०. बंदीछोड़ वंदना) + STRICT 7-SECTION INDEX */}
             {!isIndexSectionCollapsed && (
  <div className="space-y-4">
+                {(selectedGranthCategory === 'all' || selectedGranthCategory === 'vandana') && vandanaSections.length > 0 && (
+                  <div
+                    id="nitnem-section-0-bandichhod-vandana"
+                    style={{
+                      backgroundColor: theme.cardBg,
+                      borderColor: theme.accentGold,
+                      color: theme.textPrimary,
+                    }}
+                    className="rounded-3xl p-4 sm:p-5 shadow-md hover:shadow-lg backdrop-blur-md transition-all space-y-3 border-2 ring-2 ring-amber-500/20"
+                  >
+                    <div style={{ borderColor: theme.cardBorder }} className="flex items-center justify-between gap-2 border-b pb-2.5">
+                      <div
+                        onClick={() => toggleSingleIndexSection('vandana')}
+                        className="flex items-center gap-3 cursor-pointer group min-w-0 flex-1 pr-2"
+                      >
+                        <div
+                          style={{
+                            backgroundColor: theme.buttonPrimaryBg,
+                            color: theme.buttonPrimaryText,
+                          }}
+                          className="w-10 h-10 rounded-2xl flex items-center justify-center font-serif font-black text-sm shadow-xs shrink-0 group-hover:scale-105 transition-transform"
+                        >
+                          {language === 'pb' ? '੦' : language === 'en' ? '0' : '०'}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <h3 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-base sm:text-lg leading-[1.7] py-0.5 transition-colors">
+                            {language === 'pb'
+                              ? '੦. ਬੰਦੀਛੋੜ ਵੰਦਨਾ'
+                              : language === 'en'
+                              ? '0. Bandichhod Vandana'
+                              : '०. बंदीछोड़ वंदना'}
+                          </h3>
+                          <span style={{ color: theme.textSecondary }} className="text-[11px] font-serif block">
+                            {language === 'pb'
+                              ? `ਮੰਗਲ ਆਰੰਭ ਵੰਦਨਾ (${vandanaSections.length} ਪਾਵਨ ਇੰਦਰਾਜ)`
+                              : language === 'en'
+                              ? `Opening Sacred Vandana (${vandanaSections.length} ${vandanaSections.length === 1 ? 'entry' : 'entries'})`
+                              : `मंगल आरंभ वंदना (${vandanaSections.length} पावन प्रविष्टि)`}
+                          </span>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const firstId = vandanaSections[0]?.id;
+                          if (firstId) {
+                            setSelectedSectionId(firstId);
+                            setViewMode('reading');
+                            try {
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                            } catch {}
+                          }
+                        }}
+                        style={{
+                          backgroundColor: theme.buttonPrimaryBg,
+                          color: theme.buttonPrimaryText,
+                        }}
+                        className="px-3.5 py-2 rounded-xl text-xs font-serif font-black leading-[1.6] shadow-xs hover:opacity-90 active:scale-95 transition cursor-pointer shrink-0 whitespace-nowrap"
+                      >
+                        {language === 'pb' ? 'ਪਾਠ ਖੋਲ੍ਹੋ' : language === 'en' ? 'Open Path' : 'पाठ खोलें'}
+                      </button>
+                    </div>
+
+                    {!collapsedIndexSections['vandana'] && (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {vandanaSections.map((vSec, vIdx) => {
+                          const vTitle = vSec.title?.[language] || vSec.title?.hi || (language === 'pb' ? 'ਬੰਦੀਛੋੜ ਵੰਦਨਾ' : language === 'en' ? 'Bandichhod Vandana' : 'बंदीछोड़ वंदना');
+                          const vSub = vSec.subtitle?.[language] || vSec.subtitle?.hi || '';
+                          const vVerseCount = vSec.totalVerses || vSec.verses?.length || 0;
+                          return (
+                            <button
+                              key={vSec.id || `vandana-${vIdx}`}
+                              type="button"
+                              onClick={() => {
+                                sacredHaptics.lightTap();
+                                setSelectedSectionId(vSec.id);
+                                setViewMode('reading');
+                                try {
+                                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                                } catch {}
+                              }}
+                              style={{
+                                backgroundColor: theme.stepActiveBg,
+                                borderColor: theme.cardBorder,
+                                color: theme.textPrimary,
+                              }}
+                              className="w-full text-left rounded-2xl border px-3.5 py-3 hover:border-amber-500 transition-all cursor-pointer flex items-center justify-between gap-2.5"
+                            >
+                              <div className="min-w-0 flex-1 space-y-0.5">
+                                <p style={{ color: theme.sacredMaroon }} className="text-xs sm:text-sm font-serif font-black leading-[1.7] py-0.5 break-words">
+                                  {vTitle}
+                                </p>
+                                {vSub && (
+                                  <p style={{ color: theme.textSecondary }} className="text-[11px] font-serif leading-[1.6] line-clamp-2">
+                                    {vSub}
+                                  </p>
+                                )}
+                              </div>
+                              <div className="flex items-center gap-1.5 shrink-0">
+                                {vVerseCount > 0 && (
+                                  <span
+                                    style={{ borderColor: theme.cardBorder, color: theme.sacredMaroon }}
+                                    className="px-2 py-0.5 rounded-full border text-[10px] font-bold font-serif tabular-nums bg-amber-500/10"
+                                  >
+                                    {vVerseCount}
+                                  </span>
+                                )}
+                                <ChevronRight className="w-4 h-4 opacity-70" style={{ color: theme.sacredMaroon }} />
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )}
+
                 {filteredGranthSuchi.map((section: CanonicalMasterSection) => {
                   const sectionTitle = section.title[language] || section.title.hi;
                   const majorCatId = MASTER_SECTION_TO_CAT_ID[section.sectionId] || 'prabhat-path';

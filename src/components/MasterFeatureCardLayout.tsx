@@ -20,6 +20,7 @@ import { sacredHaptics } from '../services/haptics';
 import { ALL_DASHBOARD_CARDS } from '../data/dashboardCardsCatalog';
 import { useOnlineStatus } from '../hooks/usePWAInstall';
 import { SlotSacredArtwork } from './SlotSacredArtwork';
+import { SatyanaamBanner } from './SacredIcons';
 
 export interface MasterFeatureCardLayoutProps {
   currentView: AppView;
@@ -389,54 +390,67 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
         id="master-screen-header-stack"
         style={{
           position: 'sticky',
-          top: isFullscreenActive ? '52px' : '36px',
-          zIndex: 180,
-          backgroundColor: isDarkMode ? 'rgba(28, 20, 15, 0.97)' : 'rgba(253, 248, 238, 0.97)',
-          borderColor: 'rgba(217, 119, 6, 0.35)',
+          top: isFullscreenActive ? '52px' : '0px',
+          zIndex: 190,
+          backgroundColor: isDarkMode ? 'rgba(28, 20, 15, 0.98)' : 'rgba(253, 248, 238, 0.98)',
+          borderColor: 'rgba(217, 119, 6, 0.4)',
         }}
-        className={`sticky ${isFullscreenActive ? 'top-[52px]' : 'top-[36px]'} z-[180] ${
+        className={`sticky ${isFullscreenActive ? 'top-[52px]' : 'top-0'} z-[190] ${
           isZenActive ? 'rounded-none border-x-0 border-t-0 mb-2 px-2.5 py-1.5' : 'rounded-2xl border px-3 py-2 mb-3'
         } border-b shadow-md backdrop-blur-md flex flex-col gap-1.5 transition-all w-full max-w-full overflow-hidden`}
       >
-        {/* Line 1: Slim & Compact Fix Bar (Hidden in Zen Mode for maximum calm reading space) */}
+        {/* Consolidated Line 1: Back + Single Centered ॥ सत्यनाम ॥ + Slot Title (generous line-height prevents matra clipping) */}
         {!isZenActive && (
- <div className="flex items-center justify-between gap-2 border-b border-amber-500/20 pb-1.5 w-full min-w-0">
- <div className="flex items-center gap-2 min-w-0 flex-1">
- <button
-              type="button"
-              id="master-back-btn"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                onBack();
-              }}
-              style={{
-                backgroundColor: isDarkMode ? '#2C1E16' : '#FFFDF9',
-                borderColor: 'rgba(217, 119, 6, 0.45)',
-                color: isDarkMode ? '#FDE68A' : '#6B1D1D',
-              }}
-              className="min-h-[34px] px-2.5 py-1 rounded-xl border flex items-center gap-1 leading-[1.65] hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 font-serif font-black text-xs"
-              title="Back"
-              aria-label="Back"
-            >
- <ArrowLeft className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
- <span>{language === 'pb' ? 'ਵਾਪਸ' : language === 'en' ? 'Back' : 'वापस'}</span>
- </button>
+ <div className="flex flex-col gap-1 border-b border-amber-500/20 pb-1.5 w-full min-w-0">
+   <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2 w-full min-w-0">
+     <button
+       type="button"
+       id="master-back-btn"
+       onClick={() => {
+         sacredHaptics.lightTap();
+         onBack();
+       }}
+       style={{
+         backgroundColor: isDarkMode ? '#2C1E16' : '#FFFDF9',
+         borderColor: 'rgba(217, 119, 6, 0.45)',
+         color: isDarkMode ? '#FDE68A' : '#6B1D1D',
+       }}
+       className="min-h-[34px] px-2.5 py-1 rounded-xl border flex items-center gap-1 leading-[1.75] hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 font-serif font-black text-xs"
+       title="Back"
+       aria-label="Back"
+     >
+       <ArrowLeft className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
+       <span>{language === 'pb' ? 'ਵਾਪਸ' : language === 'en' ? 'Back' : 'वापस'}</span>
+     </button>
 
- <div className="flex items-center gap-2 min-w-0 flex-1">
-              {activeSlotNumber && (
- <span className="shrink-0 text-[10px] font-black font-serif px-2 py-0.5 leading-[1.5] rounded-full bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/30">
-                  Slot #{activeSlotNumber}
- </span>
-              )}
- <h1 
-                style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }} 
-                className="text-xs sm:text-sm md:text-base font-serif font-black truncate leading-[1.75] py-0.5"
-                title={resolvedTitle}
-              >
-                {resolvedTitle}
- </h1>
- </div>
- </div>
+     <div className="flex items-center justify-center min-w-0 px-1 py-0.5">
+       {!isFullscreenActive && (
+         <SatyanaamBanner
+           language={language}
+           size="xs"
+           color={isDarkMode ? '#FDE68A' : '#6B1D1D'}
+         />
+       )}
+     </div>
+
+     <div className="flex items-center justify-end shrink-0">
+       {activeSlotNumber ? (
+         <span className="text-[10px] font-black font-serif px-2 py-0.5 leading-[1.6] rounded-full bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/35 whitespace-nowrap">
+           Slot #{activeSlotNumber}
+         </span>
+       ) : (
+         <span className="w-10" aria-hidden="true" />
+       )}
+     </div>
+   </div>
+
+   <h1
+     style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
+     className="text-xs sm:text-sm md:text-base font-serif font-black text-center leading-[1.75] py-0.5 px-1 break-words"
+     title={resolvedTitle}
+   >
+     {resolvedTitle}
+   </h1>
  </div>
         )}
 
@@ -457,7 +471,7 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
             id="master-global-movable-settings-bar"
             ref={movingBarRef}
             onScroll={syncMovingBarArrows}
-            className="overflow-x-auto whitespace-nowrap no-scrollbar flex items-center gap-1.5 sm:gap-2 py-0.5 flex-1 min-w-0 scroll-smooth touch-pan-x"
+            className="overflow-x-auto whitespace-nowrap no-scrollbar flex items-center gap-1.5 sm:gap-2 py-1 flex-1 min-w-0 scroll-smooth touch-pan-x"
           >
             {/* Global User Settings Button (Opens full Settings Modal across Slots 1–60 & Zen Mode) */}
  <button

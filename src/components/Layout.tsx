@@ -148,7 +148,7 @@ export const Layout: React.FC<LayoutProps> = ({
       const saved = localStorage.getItem('sahebworld_fullscreen');
       if (saved !== null) return saved === '1';
     } catch {}
-    return true;
+    return false;
   });
   const [isExternalZenMode, setIsExternalZenMode] = useState<boolean>(false);
   const [showAdminLoginModal, setShowAdminLoginModal] = useState(false);
@@ -2136,8 +2136,8 @@ export const Layout: React.FC<LayoutProps> = ({
 
   return (
  <StyledAppContainer theme={theme} $transparentBg={!!globalWallpaper}>
-      {/* Universal Frozen Top Sticky Bar (36px height, z-[210], Cream #FDF8EE, Gold bottom border) — ALL Slots & Zen Mode */}
-      {!isFullscreen && (
+      {/* Universal Frozen Top Sticky Bar (36px height, z-[210], Cream #FDF8EE, Gold bottom border) — Home screen only; Slots 1–60 consolidate Satyanaam into their single sticky header */}
+      {!isFullscreen && currentView === 'daily' && (
  <div
           id="universal-sacred-sticky-top-bar"
           style={{
@@ -2168,7 +2168,9 @@ export const Layout: React.FC<LayoutProps> = ({
         className={
           isFullscreen
             ? 'pt-[52px] pb-[36px] flex flex-col flex-1 w-full min-h-screen'
-            : 'pt-[36px] pb-[36px] flex flex-col flex-1 w-full min-h-screen'
+            : currentView === 'daily'
+            ? 'pt-[36px] pb-[36px] flex flex-col flex-1 w-full min-h-screen'
+            : 'pt-0 pb-[36px] flex flex-col flex-1 w-full min-h-screen'
         }
       >
       {/* Fullscreen Compact Top Return Bar - Solid z-[210] bar with dead-center Satyanaam */}
