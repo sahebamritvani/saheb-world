@@ -76,6 +76,8 @@ jobs:
           VITE_APP_VERSION_CODE: ${{ steps.meta.outputs.version_code }}
           VITE_GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
+          test -s public/Saheb_World_icon.jpg
+          node scripts/generate-pwa-icons.cjs
           npx tsc --noEmit
           npm run build
           test -f dist/index.html || (echo "Error: dist/index.html missing after vite build" && exit 1)
@@ -121,7 +123,7 @@ jobs:
             echo "mode=ephemeral" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Inject Golden Chakra Icons, Splash & Versioning
+      - name: Convert Saheb_World_icon.jpg into Android mipmap-* Launcher Icons & Splash
         run: |
           test -s public/Saheb_World_icon.jpg
           node scripts/prepare-android-apk.mjs
@@ -130,6 +132,9 @@ jobs:
             test -s "android/app/src/main/res/$d/ic_launcher_round.png"
             test -s "android/app/src/main/res/$d/ic_launcher_foreground.png"
           done
+          test -s "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml"
+          test -s "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml"
+          ls -lh android/app/src/main/res/mipmap-*/*
 
       - name: Build Signed Release APK
         working-directory: android

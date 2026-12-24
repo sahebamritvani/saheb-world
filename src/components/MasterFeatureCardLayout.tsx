@@ -360,14 +360,14 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
   const resolvedTitle = (() => {
     if (title) {
       if (typeof title === 'string') return title;
-      return title[language] || title.hi || '';
+      return title?.[language] || title?.hi || '';
     }
     if (cardInCatalog) {
-      return cardInCatalog.title[language] || cardInCatalog.title.hi;
+      return cardInCatalog?.title?.[language] || cardInCatalog?.title?.hi || '';
     }
     const fallback = VIEW_TITLES[currentView];
     if (fallback) {
-      return fallback[language] || fallback.hi;
+      return fallback?.[language] || fallback?.hi || '';
     }
     return 'सत्यनाम पावन दर्शन';
   })();
@@ -376,10 +376,10 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
   const resolvedKicker = (() => {
     if (kicker) {
       if (typeof kicker === 'string') return kicker;
-      return kicker[language] || kicker.hi || '';
+      return kicker?.[language] || kicker?.hi || '';
     }
     if (cardInCatalog) {
-      return cardInCatalog.kicker[language] || cardInCatalog.kicker.hi;
+      return cardInCatalog?.kicker?.[language] || cardInCatalog?.kicker?.hi || '';
     }
     return '';
   })();

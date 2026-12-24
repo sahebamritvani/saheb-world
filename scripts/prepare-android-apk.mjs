@@ -148,14 +148,17 @@ async function generateAndroidIcons(sourceIcon) {
     const outDir = path.join(RES_DIR, folder);
     ensureDir(outDir);
 
-    // Remove any default Capacitor .webp launcher icons to prevent Android resource collisions
-    for (const staleWebp of [
+    // Remove any default Capacitor launcher icon variants to prevent Android resource collisions
+    for (const staleIcon of [
       'ic_launcher.webp',
       'ic_launcher_round.webp',
       'ic_launcher_foreground.webp',
       'ic_launcher_background.webp',
+      'ic_launcher_background.png',
+      'ic_launcher_monochrome.webp',
+      'ic_launcher_monochrome.png',
     ]) {
-      const stalePath = path.join(outDir, staleWebp);
+      const stalePath = path.join(outDir, staleIcon);
       if (fs.existsSync(stalePath)) {
         fs.unlinkSync(stalePath);
       }
@@ -470,6 +473,16 @@ allprojects {
   const manifestPath = path.join(APP_DIR, 'src', 'main', 'AndroidManifest.xml');
   if (fs.existsSync(manifestPath)) {
     let manifest = fs.readFileSync(manifestPath, 'utf8');
+    if (manifest.includes('android:icon=')) {
+      manifest = manifest.replace(/android:icon="[^"]*"/, 'android:icon="@mipmap/ic_launcher"');
+    } else {
+      manifest = manifest.replace('<application', '<application android:icon="@mipmap/ic_launcher"');
+    }
+    if (manifest.includes('android:roundIcon=')) {
+      manifest = manifest.replace(/android:roundIcon="[^"]*"/, 'android:roundIcon="@mipmap/ic_launcher_round"');
+    } else {
+      manifest = manifest.replace('<application', '<application android:roundIcon="@mipmap/ic_launcher_round"');
+    }
     if (!manifest.includes('android:usesCleartextTraffic')) {
       manifest = manifest.replace(
         '<application',

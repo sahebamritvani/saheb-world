@@ -380,32 +380,34 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
 
   useEffect(() => {
     setKalSavedToast(false);
-  }, [sakhi.number]);
+  }, [sakhi?.number]);
 
   const activeThemeTitle =
-    sakhi.categoryTitle?.[language] ||
-    sakhi.categoryTitle?.hi ||
+    sakhi?.categoryTitle?.[language] ||
+    sakhi?.categoryTitle?.hi ||
     (language === 'pb' ? 'ਪਾਵਨ ਸਵਾਧਿਆਏ' : language === 'en' ? 'Sacred Contemplation' : 'पावन स्वाध्याय');
 
   const activeContemplationPrompt =
-    sakhi.contemplation?.[language] ||
-    sakhi.contemplation?.hi ||
+    sakhi?.contemplation?.[language] ||
+    sakhi?.contemplation?.hi ||
     (language === 'pb'
-      ? `ਸਾਖੀ #${sakhi.number} (${activeThemeTitle}) ਦੀ ਸਿੱਖਿਆ ਅੱਜ ਸਾਡੇ ਵਿਚਾਰਾਂ, ਬੋਲ-ਬਾਣੀ ਅਤੇ ਰੋਜ਼ਾਨਾ ਵਿਵਹਾਰ ਨੂੰ ਕਿਵੇਂ ਨਿਖਾਰ ਸਕਦੀ ਹੈ?`
+      ? `ਸਾਖੀ #${sakhi?.number ?? 1} (${activeThemeTitle}) ਦੀ ਸਿੱਖਿਆ ਅੱਜ ਸਾਡੇ ਵਿਚਾਰਾਂ, ਬੋਲ-ਬਾਣੀ ਅਤੇ ਰੋਜ਼ਾਨਾ ਵਿਵਹਾਰ ਨੂੰ ਕਿਵੇਂ ਨਿਖਾਰ ਸਕਦੀ ਹੈ?`
       : language === 'en'
-      ? `How can the core teaching of Sakhi #${sakhi.number} (${activeThemeTitle}) shape our thoughts, speech, and actions today?`
-      : `साखी #${sakhi.number} (${activeThemeTitle}) का पावन संदेश आज हमारे विचारों, वाणी और दैनिक आचरण को किस प्रकार नई दिशा दे सकता है?`);
+      ? `How can the core teaching of Sakhi #${sakhi?.number ?? 1} (${activeThemeTitle}) shape our thoughts, speech, and actions today?`
+      : `साखी #${sakhi?.number ?? 1} (${activeThemeTitle}) का पावन संदेश आज हमारे विचारों, वाणी और दैनिक आचरण को किस प्रकार नई दिशा दे सकता है?`);
 
   const activePracticalStep =
-    sakhi.practicalApplication?.[language] || sakhi.practicalApplication?.hi || '';
+    sakhi?.practicalApplication?.[language] || sakhi?.practicalApplication?.hi || '';
 
   const activeSakhiPrayer =
-    sakhi.samarpanPrayer?.[language] || sakhi.samarpanPrayer?.hi || '';
+    sakhi?.samarpanPrayer?.[language] || sakhi?.samarpanPrayer?.hi || '';
 
   const activeWordMeaningsList =
-    sakhi.wordMeanings?.[language]?.length
+    Array.isArray(sakhi?.wordMeanings?.[language]) && sakhi.wordMeanings[language].length > 0
       ? sakhi.wordMeanings[language]
-      : sakhi.wordMeanings?.hi || [];
+      : Array.isArray(sakhi?.wordMeanings?.hi)
+      ? sakhi.wordMeanings.hi
+      : [];
 
   const dynamicThoughtStarters = [
     ...activeWordMeaningsList.slice(0, 2).map((wm) => ({
@@ -500,22 +502,27 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
       let currentSteps = 1;
 
       if (typeof window !== 'undefined') {
-        const savedCurrent = localStorage.getItem(`sahebworld_max_unlocked_eight_step_sakhi_${sakhi.number}`) ||
-                            localStorage.getItem(`sahebworld_max_unlocked_ten_step_sakhi_${sakhi.number}`);
-        if (savedCurrent) {
-          currentSteps = parseInt(savedCurrent, 10);
-        }
-
-        for (let i = 0; i < localStorage.length; i++) {
-          const key = localStorage.key(i);
-          if (key && (key.startsWith('sahebworld_max_unlocked_eight_step_sakhi_') || key.startsWith('sahebworld_max_unlocked_ten_step_sakhi_'))) {
-            studied++;
-            const val = parseInt(localStorage.getItem(key) || '1', 10);
-            if (val >= 8) {
-              completed++;
+        try {
+          const savedCurrent = localStorage.getItem(`sahebworld_max_unlocked_eight_step_sakhi_${sakhi?.number ?? 1}`) ||
+                              localStorage.getItem(`sahebworld_max_unlocked_ten_step_sakhi_${sakhi?.number ?? 1}`);
+          if (savedCurrent) {
+            const parsedSteps = parseInt(savedCurrent, 10);
+            if (Number.isFinite(parsedSteps) && parsedSteps > 0) {
+              currentSteps = parsedSteps;
             }
           }
-        }
+
+          for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+            if (key && (key.startsWith('sahebworld_max_unlocked_eight_step_sakhi_') || key.startsWith('sahebworld_max_unlocked_ten_step_sakhi_'))) {
+              studied++;
+              const val = parseInt(localStorage.getItem(key) || '1', 10);
+              if (val >= 8) {
+                completed++;
+              }
+            }
+          }
+        } catch {}
       }
 
       // Calculate Rank
@@ -569,7 +576,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
       window.removeEventListener('sahebworld_step_updated', updateStats);
       window.removeEventListener('focus', updateStats);
     };
-  }, [sakhi.number, language]);
+  }, [sakhi?.number, language]);
 
   // --- SADHANA HAZIRI (DAILY ATTENDANCE) STATES ---
   const [haziriState, setHaziriState] = useState<HaziriState>(getHaziriState);
@@ -619,9 +626,13 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
     }
 
     const loadedBase = baseSakhisList.length <= STARTER_SAKHIS.length ? await ensureFullSakhisLoaded() : baseSakhisList;
-    const activeList = slotStoreMod ? slotStoreMod.getResolvedSakhisList(loadedBase) : loadedBase;
+    let activeList = loadedBase;
+    try {
+      const resolved = slotStoreMod ? slotStoreMod.getResolvedSakhisList(loadedBase) : loadedBase;
+      if (Array.isArray(resolved) && resolved.length > 0) activeList = resolved;
+    } catch {}
     const found =
-      activeList.find((s) => s.number === num) ||
+      activeList.find((s) => s?.number === num) ||
       (num >= 1 && num <= activeList.length ? activeList[num - 1] : undefined);
     if (found) {
       sacredHaptics.divineBlessing();
@@ -719,7 +730,11 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
 
   useEffect(() => {
     if (!slotStoreMod) return;
-    setAdminSlotStatuses(slotStoreMod.getAllSlotStatuses());
+    try {
+      setAdminSlotStatuses(slotStoreMod.getAllSlotStatuses() || {});
+    } catch {
+      setAdminSlotStatuses({});
+    }
   }, [slotStoreMod, sakhiStoreRev]);
 
   const filteredDashboardCards = useMemo(() => {
@@ -745,17 +760,17 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
       }
       if (!q) return true;
       const haystack = [
-        String(card.slotNumber),
- `#${card.slotNumber}`,
-        card.title.hi,
-        card.title.pb,
-        card.title.en,
-        card.description.hi,
-        card.description.pb,
-        card.description.en,
-        card.kicker.hi,
-        card.kicker.pb,
-        card.kicker.en,
+        String(card?.slotNumber ?? ''),
+ `#${card?.slotNumber ?? ''}`,
+        card?.title?.hi || '',
+        card?.title?.pb || '',
+        card?.title?.en || '',
+        card?.description?.hi || '',
+        card?.description?.pb || '',
+        card?.description?.en || '',
+        card?.kicker?.hi || '',
+        card?.kicker?.pb || '',
+        card?.kicker?.en || '',
       ]
         .join(' ')
         .toLowerCase();
@@ -772,20 +787,23 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
     if (!query) return null;
 
     // 1. Slots match (1-60)
-    const matchingSlots = ALL_DASHBOARD_CARDS.filter((card) => {
-      const text = `${card.slotNumber} #${card.slotNumber} ${card.title.hi} ${card.title.pb} ${card.title.en} ${card.description.hi}`.toLowerCase();
+    const matchingSlots = (ALL_DASHBOARD_CARDS || []).filter((card) => {
+      if (!card) return false;
+      const text = `${card.slotNumber ?? ''} #${card.slotNumber ?? ''} ${card.title?.hi || ''} ${card.title?.pb || ''} ${card.title?.en || ''} ${card.description?.hi || ''}`.toLowerCase();
       return text.includes(query);
     }).slice(0, 4);
 
     // 2. SGGS Shabads & Angs match
-    const matchingSggs = SGGS_KABIR_VERSES_COLLECTION.filter((verse) => {
-      const text = `${verse.ang} ang ${verse.raag} ${verse.title.hi} ${verse.title.pb} ${verse.title.en} ${verse.moolDevanagari?.join(' ') || ''}`.toLowerCase();
+    const matchingSggs = (SGGS_KABIR_VERSES_COLLECTION || []).filter((verse) => {
+      if (!verse) return false;
+      const text = `${verse.ang ?? ''} ang ${verse.raag || ''} ${verse.title?.hi || ''} ${verse.title?.pb || ''} ${verse.title?.en || ''} ${Array.isArray(verse.moolDevanagari) ? verse.moolDevanagari.join(' ') : ''}`.toLowerCase();
       return text.includes(query);
     }).slice(0, 4);
 
     // 3. Sakhis match
-    const matchingSakhis = sakhisList.filter((s) => {
-      const text = `${s.number} ${s.text.hi} ${s.text.pb} ${s.text.en} ${s.bhavarth.hi}`.toLowerCase();
+    const matchingSakhis = (sakhisList || []).filter((s) => {
+      if (!s) return false;
+      const text = `${s.number ?? ''} ${s.text?.hi || ''} ${s.text?.pb || ''} ${s.text?.en || ''} ${s.bhavarth?.hi || ''}`.toLowerCase();
       return text.includes(query);
     }).slice(0, 4);
 
@@ -1011,6 +1029,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
   };
 
   const handleLaunchDashboardCard = (card: DashboardFeatureCard) => {
+    if (!card?.action) return;
     sacredHaptics.lightTap();
     const action = card.action;
 
@@ -1216,10 +1235,14 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
       onRefreshSakhi();
     } else if (onSelectSakhi) {
       const loadedBase = baseSakhisList.length <= STARTER_SAKHIS.length ? await ensureFullSakhisLoaded() : baseSakhisList;
-      const activeList = slotStoreMod ? slotStoreMod.getResolvedSakhisList(loadedBase) : loadedBase;
+      let activeList = loadedBase;
+      try {
+        const resolved = slotStoreMod ? slotStoreMod.getResolvedSakhisList(loadedBase) : loadedBase;
+        if (Array.isArray(resolved) && resolved.length > 0) activeList = resolved;
+      } catch {}
       // Pick an inspiring random sakhi from the database
-      const randomSakhi = activeList[Math.floor(Math.random() * activeList.length)] || activeList[0];
-      onSelectSakhi(randomSakhi);
+      const randomSakhi = activeList[Math.floor(Math.random() * activeList.length)] || activeList[0] || STARTER_SAKHIS[0];
+      if (randomSakhi) onSelectSakhi(randomSakhi);
     } else if (onSelectDate && !isToday) {
       onSelectDate(new Date());
     }
@@ -1736,7 +1759,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                     style={{ borderColor: theme.cardBorder }}
                   >
                     {/* Word Meanings */}
-                    {sakhi.wordMeanings && sakhi.wordMeanings[language] && sakhi.wordMeanings[language].length > 0 && (
+                    {Array.isArray(sakhi?.wordMeanings?.[language]) && sakhi.wordMeanings[language].length > 0 && (
  <div className="p-2.5 rounded-xl bg-amber-500/5 border border-amber-500/20 text-xs font-serif">
  <span className="font-bold text-amber-900 dark:text-amber-200 block mb-1">
                           {language === 'pb' ? 'ਸ਼ਬਦਾਰਥ:' : language === 'en' ? 'Word Meanings:' : 'शब्दार्थ:'}
@@ -1744,7 +1767,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
  <div className="flex flex-wrap gap-1.5">
                           {sakhi.wordMeanings[language].map((wm, idx) => (
  <span key={idx} className="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-amber-500/15">
- <strong>{wm.word}</strong>: {wm.meaning}
+ <strong>{wm?.word || ''}</strong>: {wm?.meaning || ''}
  </span>
                           ))}
  </div>
@@ -2261,11 +2284,13 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                   const shareText = buildStandardShareText({
                     text: sakhi?.text?.[language] || sakhi?.text?.hi || '',
                     language,
-                    sakhiNumber: sakhi.number,
+                    sakhiNumber: sakhi?.number ?? 1,
                   });
-                  await navigator.clipboard.writeText(shareText);
-                  setCopiedToast(true);
-                  setTimeout(() => setCopiedToast(false), 2000);
+                  try {
+                    await navigator.clipboard?.writeText(shareText);
+                    setCopiedToast(true);
+                    setTimeout(() => setCopiedToast(false), 2000);
+                  } catch {}
                 }}
                 style={{ backgroundColor: theme.stepActiveBg, color: theme.sacredMaroon }}
                 className="px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition shadow-xs border border-amber-200 cursor-pointer"

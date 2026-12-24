@@ -2258,9 +2258,9 @@ export const Layout: React.FC<LayoutProps> = ({
           }}
           className={`border-b select-none ${globalWallpaper ? 'backdrop-blur-md' : ''}`}
         >
- <div className="py-1.5 px-2.5 sm:px-5 relative flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-2 gap-y-1.5 min-h-[40px] w-full">
+ <div className="py-1.5 px-2.5 sm:px-5 relative flex flex-wrap xl:flex-nowrap items-center justify-between gap-x-3 gap-y-1.5 min-h-[40px] w-full">
             {/* Left: Sidebar Toggle & App Brand */}
- <div className="order-1 z-10 flex items-center gap-1.5 sm:gap-2 min-w-0 max-w-[58%] sm:max-w-none lg:shrink-0">
+ <div className="order-1 z-10 flex items-center gap-2 min-w-0 flex-1 xl:flex-none xl:shrink-0">
  <button
                 id="header-sidebar-toggle-btn"
                 onClick={() => setIsSidebarOpen(true)}
@@ -2281,31 +2281,17 @@ export const Layout: React.FC<LayoutProps> = ({
                 title="Saheb World"
                 onClick={handleHeaderBrandTap}
               >
- <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden shrink-0 shadow-2xs border border-amber-600/45 bg-[#FFFDF8]">
- <img
-                    src="/Saheb_World_icon.jpg"
-                    onError={(e) => {
-                      const imgEl = e.currentTarget;
-                      if (!imgEl.dataset.localFallback) {
-                        imgEl.dataset.localFallback = '1';
-                        imgEl.src = '/pwa-512x512.png';
-                      }
-                    }}
-                    alt={t.appName}
-                    className="w-full h-full object-cover"
-                  />
- </div>
  <span
                   style={{ color: theme.sacredMaroon }}
-                  className="text-xs sm:text-sm font-black font-serif tracking-tight drop-shadow-xs truncate leading-[1.6] py-0.5"
+                  className="text-xs sm:text-sm font-black font-serif tracking-tight drop-shadow-xs truncate whitespace-nowrap leading-[1.65] py-0.5"
                 >
-                  {t.appName}
+                  {t?.appName || 'साहेब वर्ल्ड'}
  </span>
  </div>
  </div>
 
-            {/* Center: Trilingual Switcher (Wraps cleanly onto its own row on <lg screens so appName never collides) */}
-            <div className="order-3 lg:order-2 w-full lg:w-auto lg:flex-1 flex items-center justify-center pt-1 lg:pt-0 border-t border-amber-500/20 lg:border-t-0 px-1 min-w-0">
+            {/* Center: Trilingual Switcher (Wraps cleanly onto its own centered row on <xl screens so appName never collides) */}
+            <div className="order-3 xl:order-2 w-full xl:w-auto xl:flex-1 flex items-center justify-center pt-1.5 xl:pt-0 border-t border-amber-500/20 xl:border-t-0 px-1 min-w-0">
               <div className="flex items-center gap-0.5 rounded-full p-0.5 border border-amber-600/35 bg-amber-500/10 shrink-0">
                 {(['hi', 'pb', 'en'] as const).map((lang) => (
                   <button
@@ -2315,7 +2301,7 @@ export const Layout: React.FC<LayoutProps> = ({
                       sacredHaptics.lightTap();
                       onSelectLanguage(lang);
                     }}
-                    className={`px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-serif font-bold leading-[1.6] transition-all cursor-pointer ${
+                    className={`px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-serif font-bold leading-[1.65] transition-all cursor-pointer whitespace-nowrap ${
                       language === lang
                         ? 'bg-amber-800 text-amber-50 shadow-xs'
                         : 'text-amber-900 dark:text-amber-200 hover:bg-amber-500/20'
@@ -2329,7 +2315,7 @@ export const Layout: React.FC<LayoutProps> = ({
             </div>
 
             {/* Right: Install App, Seeker Profile, Settings & Fullscreen Buttons */}
- <div className="order-2 lg:order-3 z-10 shrink-0 flex items-center gap-1 sm:gap-1.5 justify-end justify-self-end">
+ <div className="order-2 xl:order-3 z-10 shrink-0 flex items-center gap-1 sm:gap-1.5 justify-end">
             {/* Install App Button — Hidden only in standalone display mode */}
             {!(pwaStandalone || isAppInstalled) && (
  <button
