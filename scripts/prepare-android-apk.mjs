@@ -339,12 +339,30 @@ function patchGradleAndManifest() {
     fs.writeFileSync(stringsXmlPath, stringsXml);
   }
 
-  // Enforce valid Google Maven Central mirror in root & Capacitor plugin Gradle files (prevents 429 Rate Exceeded)
+  // Enforce Google Maven Central mirrors across ALL Android & Capacitor Gradle files (prevents 429 Rate Exceeded)
   const MIRROR_URL = 'https://maven-central.storage-download.googleapis.com/maven2';
+  const MIRROR_EU_URL = 'https://maven-central-eu.storage-download.googleapis.com/maven2';
+  const MIRROR_ASIA_URL = 'https://maven-central-asia.storage-download.googleapis.com/maven2';
   const gradleRepoFiles = [
     path.join(ANDROID_DIR, 'build.gradle'),
+    path.join(ANDROID_DIR, 'settings.gradle'),
+    path.join(APP_DIR, 'build.gradle'),
     path.join(ANDROID_DIR, 'capacitor-cordova-android-plugins', 'build.gradle'),
   ];
+
+  // Also patch Capacitor Android plugin Gradle files under node_modules/@capacitor/*
+  const capacitorScopeDir = path.join(ROOT, 'node_modules', '@capacitor');
+  if (fs.existsSync(capacitorScopeDir)) {
+    for (const pkg of fs.readdirSync(capacitorScopeDir)) {
+      for (const relSub of ['android/build.gradle', 'capacitor/build.gradle', 'build.gradle']) {
+        const candidate = path.join(capacitorScopeDir, pkg, relSub);
+        if (fs.existsSync(candidate)) {
+          gradleRepoFiles.push(candidate);
+        }
+      }
+    }
+  }
+
   for (const repoGradlePath of gradleRepoFiles) {
     if (!fs.existsSync(repoGradlePath)) continue;
     let repoGradle = fs.readFileSync(repoGradlePath, 'utf8');
@@ -352,10 +370,78 @@ function patchGradleAndManifest() {
     if (!repoGradle.includes(MIRROR_URL)) {
       repoGradle = repoGradle.replace(
         /^([ \t]*)mavenCentral\(\)/gm,
-        `$1maven { url '${MIRROR_URL}' }\n$1mavenCentral()`
+        `$1maven { url '${MIRROR_URL}' }\n$1maven { url '${MIRROR_EU_URL}' }\n$1maven { url '${MIRROR_ASIA_URL}' }`
       );
+    } else {
+      // Remove bare mavenCentral() if Google mirror is already configured so Gradle never hits rate-limited repo.maven.apache.org
+      repoGradle = repoGradle.replace(/^[ \t]*mavenCentral\(\)[ \t]*\r?\n?/gm, '');
     }
     fs.writeFileSync(repoGradlePath, repoGradle);
+  }
+
+  // Write Gradle init script to intercept any remaining repo.maven.apache.org / repo1.maven.org calls
+  const initMirrorPath = path.join(ANDROID_DIR, 'init-maven-mirror.gradle');
+  fs.writeFileSync(
+    initMirrorPath,
+    `gradle.settingsEvaluated { settings ->
+    settings.pluginManagement.repositories.all { repo ->
+        if (repo instanceof MavenArtifactRepository) {
+            def u = repo.url.toString()
+            if (u.contains('repo.maven.apache.org') || u.contains('repo1.maven.org')) {
+                repo.setUrl('${MIRROR_URL}')
+            }
+        }
+    }
+    settings.dependencyResolutionManagement.repositories.all { repo ->
+        if (repo instanceof MavenArtifactRepository) {
+            def u = repo.url.toString()
+            if (u.contains('repo.maven.apache.org') || u.contains('repo1.maven.org')) {
+                repo.setUrl('${MIRROR_URL}')
+            }
+        }
+    }
+}
+
+allprojects {
+    buildscript {
+        repositories.all { repo ->
+            if (repo instanceof MavenArtifactRepository) {
+                def u = repo.url.toString()
+                if (u.contains('repo.maven.apache.org') || u.contains('repo1.maven.org')) {
+                    repo.setUrl('${MIRROR_URL}')
+                }
+            }
+        }
+    }
+    repositories.all { repo ->
+        if (repo instanceof MavenArtifactRepository) {
+            def u = repo.url.toString()
+            if (u.contains('repo.maven.apache.org') || u.contains('repo1.maven.org')) {
+                repo.setUrl('${MIRROR_URL}')
+            }
+        }
+    }
+}
+`
+  );
+
+  // Add resilient HTTP timeouts to android/gradle.properties
+  const gradlePropsPath = path.join(ANDROID_DIR, 'gradle.properties');
+  if (fs.existsSync(gradlePropsPath)) {
+    let props = fs.readFileSync(gradlePropsPath, 'utf8');
+    const timeoutProps = [
+      'systemProp.http.connectionTimeout=60000',
+      'systemProp.http.socketTimeout=60000',
+      'systemProp.org.gradle.internal.http.connectionTimeout=60000',
+      'systemProp.org.gradle.internal.http.socketTimeout=60000',
+    ];
+    for (const line of timeoutProps) {
+      const key = line.split('=')[0];
+      if (!props.includes(key)) {
+        props += `${props.endsWith('\n') ? '' : '\n'}${line}\n`;
+      }
+    }
+    fs.writeFileSync(gradlePropsPath, props);
   }
 
   const manifestPath = path.join(APP_DIR, 'src', 'main', 'AndroidManifest.xml');

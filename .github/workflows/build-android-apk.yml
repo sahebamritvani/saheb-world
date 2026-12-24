@@ -82,7 +82,8 @@ jobs:
 
       - name: Initialize & Sync Capacitor Android Project
         run: |
-          if [ ! -d "android" ]; then
+          if [ ! -f "android/app/build.gradle" ]; then
+            rm -rf android
             npx cap add android
           fi
           npx cap sync android
@@ -126,10 +127,12 @@ jobs:
       - name: Build Signed Release APK
         working-directory: android
         env:
-          GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx2g -XX:+UseG1GC
+          GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx2g -XX:+UseG1GC -Dhttp.connectionTimeout=60000 -Dhttp.socketTimeout=60000
         run: |
+          mkdir -p "$HOME/.gradle/init.d"
+          cp -f init-maven-mirror.gradle "$HOME/.gradle/init.d/maven-mirror.gradle"
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon --stacktrace
+          ./gradlew assembleRelease --no-daemon --max-workers=2 --init-script init-maven-mirror.gradle --stacktrace
 
       - name: Collect Release APK Files
         id: collect
