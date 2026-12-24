@@ -9,7 +9,6 @@ import {
   Moon,
   Wifi, 
   WifiOff, 
-  Sparkles,
   CheckCircle2,
   Bookmark,
   Eye,
@@ -20,6 +19,7 @@ import { useAppTheme } from '../theme/ThemeContext';
 import { sacredHaptics } from '../services/haptics';
 import { ALL_DASHBOARD_CARDS } from '../data/dashboardCardsCatalog';
 import { useOnlineStatus } from '../hooks/usePWAInstall';
+import { SlotSacredArtwork } from './SlotSacredArtwork';
 
 export interface MasterFeatureCardLayoutProps {
   currentView: AppView;
@@ -116,45 +116,73 @@ const VIEW_TITLES: Record<string, { hi: string; pb: string; en: string }> = {
 const VIEW_SLOT_FALLBACKS: Partial<Record<AppView, number>> = {
  'nitnem-gutka': 1,
  'grantha': 4,
+ 'ulatvasi-library': 6,
+ 'sggs-kabir-bani': 8,
+ 'santo-shabdai-bhajan': 10,
+ 'satya-naam': 11,
  'amritvani-sangrah': 12,
  'daily': 13,
+ 'sakhi-memorization': 13,
  'divine-darshan': 14,
  'akhand-path': 15,
+ 'akhand-radio': 15,
  'aarti-sanctuary': 16,
  'aatma-bhushan': 17,
  'gyan-chakra': 17,
  'hukamnama': 18,
+ 'prashna-chakra': 18,
  'das-sutra': 19,
  'dainik-chintan': 20,
+ 'sattvic-guide': 20,
  'divya-darshan-gallery': 21,
+ 'damakheda-index': 21,
+ 'bhajan-repository': 22,
  'chouka-aarti-mangal': 22,
  'shanka-samadhan': 23,
  'dhun': 23,
  'mantra-tracker': 24,
  'meditation-timer': 25,
+ 'ajapa-jaap': 25,
+ 'seva-ledger': 26,
+ 'spiritual-discipline': 26,
  'growth-dashboard': 27,
+ 'family-satsang': 28,
+ 'sadhana-goals': 28,
+ 'kabir-calendar': 29,
+ 'divine-guidance': 29,
+ 'community-board': 30,
+ 'audio-library': 31,
+ 'satsang-video': 32,
  'swadhyay': 33,
  'quiz': 33,
  'ulatvasi-quiz': 34,
- 'acharya-parampara': 40,
- 'vani-card-maker': 48,
- 'nature-wallpaper': 55,
- 'rehatnama': 58,
- 'sanskar-baal-vatika': 60,
- 'teerth-wallpapers': 60,
- 'santo-shabdai-bhajan': 10,
- 'sakhi-memorization': 13,
- 'akhand-radio': 15,
- 'prashna-chakra': 18,
- 'ajapa-jaap': 25,
- 'seva-ledger': 26,
- 'family-satsang': 28,
- 'kabir-calendar': 29,
+ 'doha-memory': 35,
  'chetavani-anthology': 36,
  'chetavani-saarang': 36,
+ 'shabd-kosha': 37,
+ 'life-journey': 38,
+ 'sacred-leelas': 39,
+ 'acharya-parampara': 40,
+ 'vansh-bayalis': 40,
+ 'discourse-engine': 41,
  'chauka-guide': 42,
+ 'jantri': 43,
+ 'sacred-ashrams': 44,
+ 'universe-map': 45,
+ 'deep-search': 46,
+ 'diary': 47,
+ 'vani-card-maker': 48,
+ 'auto-correct': 49,
+ 'health-diagnostic': 50,
+ 'nature-wallpaper': 55,
  'disciples-lives': 55,
+ 'satvik-sankalp': 56,
+ 'kabir-gyan-quiz': 57,
+ 'rehatnama': 58,
+ 'satyanaam-panacea': 59,
  'inner-peace-vani': 59,
+ 'sanskar-baal-vatika': 60,
+ 'teerth-wallpapers': 60,
 };
 
 export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = ({
@@ -590,6 +618,13 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
           ========================================================================= */}
       {hideCreamContainer ? (
  <div className="relative w-full">
+          {activeSlotNumber && activeSlotNumber >= 1 && activeSlotNumber <= 60 && (
+            <SlotSacredArtwork
+              slotId={activeSlotNumber}
+              language={language}
+              customTitle={resolvedTitle}
+            />
+          )}
           {children}
  </div>
       ) : (
@@ -623,6 +658,13 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
 
           {/* Actual Foreground Feature Content (no z-index trap so child modals always stack freely) */}
  <div className="relative w-full">
+            {activeSlotNumber && activeSlotNumber >= 1 && activeSlotNumber <= 60 && (
+              <SlotSacredArtwork
+                slotId={activeSlotNumber}
+                language={language}
+                customTitle={resolvedTitle}
+              />
+            )}
             {children}
  </div>
  </div>

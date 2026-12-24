@@ -1127,7 +1127,8 @@ ${cleanSakhi}
   const distPath = path.resolve(process.cwd(), 'dist');
   const distIndexPath = path.join(distPath, 'index.html');
   const distExists = fs.existsSync(distIndexPath);
-  const serveBuiltDist = distExists && (isProd || Boolean(process.env.K_SERVICE));
+  const isDevCommand = process.env.NODE_ENV === 'development' || process.argv.includes('--port');
+  const serveBuiltDist = distExists && !isDevCommand && (isProd || Boolean(process.env.K_SERVICE));
 
   if (serveBuiltDist) {
     // Lightweight in-memory gzip cache for immutable hashed /assets/* files (zero extra deps)

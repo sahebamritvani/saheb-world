@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, BookOpen, ShieldCheck, Sparkles, Languages, Lock, HelpCircle, Mail, Copy, Check } from 'lucide-react';
+import { X, BookOpen, ShieldCheck, Feather, Languages, Lock, HelpCircle, Mail, Copy, Check } from 'lucide-react';
 import { useAppTheme } from '../theme/ThemeContext';
 import { Language, SACRED_BRANDING } from '../types';
 import { UserGuideView } from './UserGuideView';
 import { SacredDedicationCard } from './SacredDedicationCard';
+import { SlotSacredArtwork } from './SlotSacredArtwork';
 import { sacredHaptics } from '../services/haptics';
 import { ADMIN_SLOTS_UPDATED_EVENT } from '../utils/sahebEvents';
 import type { AdminGranthSlotId } from '../services/adminSlotInjectorStore';
@@ -269,7 +270,7 @@ export const AboutDisclaimerModal: React.FC<AboutDisclaimerModalProps> = ({
           className="border-b py-2.5 px-4 text-center select-none flex items-center justify-between shrink-0"
         >
  <div className="flex items-center gap-1.5 flex-wrap">
- <Sparkles className="w-4 h-4 text-amber-600 animate-pulse" />
+ <Feather className="w-4 h-4 text-amber-600" />
  <span
               style={{ color: theme.sacredMaroon }}
               className="text-sm sm:text-base font-bold tracking-wider font-serif"
@@ -359,6 +360,11 @@ export const AboutDisclaimerModal: React.FC<AboutDisclaimerModalProps> = ({
 
         {/* Scrollable Body — Strictly Separated Sections */}
  <div className="saheb-modal-body space-y-6 overscroll-contain">
+          <SlotSacredArtwork
+            slotId={currentTab === 'guide' ? 51 : currentTab === 'about' ? 52 : currentTab === 'disclaimer' ? 53 : 54}
+            language={language}
+            compact
+          />
           {currentTab === 'guide' && (
  <div id="user-guide-section" className="animate-fadeIn">
  <UserGuideView language={language} onClose={onClose} />
