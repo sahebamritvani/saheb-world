@@ -1383,27 +1383,6 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
             className="w-full max-h-[210px] object-contain rounded-xl mx-auto"
           />
         </div>
-
-        {/* Trilingual Language Switcher */}
-        <div className="flex items-center gap-1 rounded-full p-1 border border-amber-600/40 bg-amber-500/10 shadow-2xs">
-          {(['hi', 'pb', 'en'] as const).map((lang) => (
-            <button
-              key={lang}
-              type="button"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                if (setLanguage) setLanguage(lang);
-              }}
-              className={`px-3.5 py-1 rounded-full text-xs font-serif font-black leading-[1.65] transition-all cursor-pointer ${
-                language === lang
-                  ? 'bg-amber-800 text-amber-50 shadow-xs'
-                  : 'text-amber-900 dark:text-amber-200 hover:bg-amber-500/20'
-              }`}
-            >
-              {lang === 'hi' ? 'हिन्दी' : lang === 'pb' ? 'ਪੰਜਾਬੀ' : 'English'}
-            </button>
-          ))}
-        </div>
       </div>
 
       {/* PINNED ROYAL SANDALWOOD-GOLD CORE PRINCIPLE & SAHAJ MODE (७ नित्य साधना) CARDS */}

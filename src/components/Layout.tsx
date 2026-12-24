@@ -3408,7 +3408,7 @@ export const Layout: React.FC<LayoutProps> = ({
               : theme.cardBg,
             borderColor: theme.accentGold,
           }}
-          className={`w-full border-t select-none print:hidden mt-auto ${globalWallpaper ? 'backdrop-blur-md' : ''}`}
+          className={`w-full border-t select-none print:hidden mt-auto pb-16 ${globalWallpaper ? 'backdrop-blur-md' : ''}`}
         >
  <div className="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
             {/* Left: Quick Dhun Audio ("सत्यनाम पावन धुन") directly above Bottom Sticky Bar */}
