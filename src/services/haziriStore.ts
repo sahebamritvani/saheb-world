@@ -51,7 +51,7 @@ export const getHaziriState = (): HaziriState => {
   const hasReset = isResetActive();
 
   try {
-    const raw = localStorage.getItem(STORAGE_HAZIRI_KEY);
+    const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(STORAGE_HAZIRI_KEY) : null;
     if (raw) {
       const data = JSON.parse(raw);
       if (!data || typeof data !== 'object') {

@@ -125,7 +125,12 @@ function MainApp() {
         version: '1.2.0',
       },
     });
+    const isAiStudioPreviewHost =
+      typeof window !== 'undefined' &&
+      (window.location.hostname.startsWith('ais-dev-') ||
+        window.location.hostname.startsWith('ais-pre-'));
     const timer = window.setTimeout(() => {
+      if (isAiStudioPreviewHost) return;
       try {
         if (localStorage.getItem('sahebworld_cloudinary_migration_v1') !== 'done') {
           import('./services/offlineMediaStore')
@@ -464,16 +469,14 @@ function MainApp() {
   const [dailyDate, setDailyDate] = useState<Date>(() => new Date());
   const [slotStoreMod, setSlotStoreMod] = useState<typeof import('./services/adminSlotInjectorStore') | null>(null);
 
-  // Defer hydrating full 1009-sakhi & admin slot vaults until after initial frame settles
+  // Defer hydrating full 1009-sakhi vault until after initial frame settles (skip automatic burst on AI Studio preview hosts)
   useEffect(() => {
+    const isAiStudioPreviewHost =
+      typeof window !== 'undefined' &&
+      (window.location.hostname.startsWith('ais-dev-') ||
+        window.location.hostname.startsWith('ais-pre-'));
+    if (isAiStudioPreviewHost) return;
     let active = true;
-    const slotTimer = window.setTimeout(() => {
-      import('./services/adminSlotInjectorStore')
-        .then((mod) => {
-          if (active) setSlotStoreMod(mod);
-        })
-        .catch(() => {});
-    }, 4800);
     const sakhiTimer = window.setTimeout(() => {
       loadFullSakhisModule()
         .then((mod) => {
@@ -485,7 +488,6 @@ function MainApp() {
     }, 5800);
     return () => {
       active = false;
-      window.clearTimeout(slotTimer);
       window.clearTimeout(sakhiTimer);
     };
   }, []);
@@ -608,7 +610,12 @@ function MainApp() {
 
   // Re-render when bulk replacements or admin slot updates are applied
   useEffect(() => {
+    const isAiStudioPreviewHost =
+      typeof window !== 'undefined' &&
+      (window.location.hostname.startsWith('ais-dev-') ||
+        window.location.hostname.startsWith('ais-pre-'));
     const hydrateTimer = window.setTimeout(() => {
+      if (isAiStudioPreviewHost) return;
       import('./services/adminSlotInjectorStore')
         .then(async (storeMod) => {
           setSlotStoreMod(storeMod);
@@ -1011,23 +1018,16 @@ function MainApp() {
       isDhunPlaying={isDhunPlaying}
       onToggleDhun={handleToggleDhun}
     >
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={currentView}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.18, ease: "easeInOut" }}
-          className="w-full min-h-screen"
+      {/* Always render main view immediately at full opacity (prevents opacity:0 blank screen traps) */}
+      <div key={currentView} className="w-full min-h-screen">
+        <ErrorBoundary
+          compact
+          language={language}
+          key={`view-eb-${currentView}-${errorRetryKey}`}
+          onRetry={() => setErrorRetryKey((k) => k + 1)}
+          onGoHome={() => handleSelectView('daily')}
         >
-          <ErrorBoundary
-            compact
-            language={language}
-            key={`view-eb-${currentView}-${errorRetryKey}`}
-            onRetry={() => setErrorRetryKey((k) => k + 1)}
-            onGoHome={() => handleSelectView('daily')}
-          >
-            <Suspense fallback={<SacredLoader language={language} />}>
+          <Suspense fallback={<SacredLoader language={language} />}>
           {/* View 1: Daily Pawan Sakhi Swadhyay */}
       {currentView === 'daily' && (
         <DailyPawanSakhi
@@ -2020,8 +2020,7 @@ function MainApp() {
       )}
             </Suspense>
           </ErrorBoundary>
-        </motion.div>
-      </AnimatePresence>
+      </div>
 
       {/* Global Rose Petal Shower & Divine Blessing Modal */}
       {isBlessingOpen && (
