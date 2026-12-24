@@ -617,16 +617,16 @@ export const FALLBACK_HUKAMNAMA_VERSE: SggsKabirVerse = {
     en: 'Salok 1 • True Rosary',
   },
   moolGurmukhi: [
-    'ਕਬੀਰ ਮੇਰੀ ਸਿਮਰਨੀ ਰਸਨਾ ਊਪਰਿ ਰਾਮੁ ॥',
-    'ਆਦਿ ਜੁਗਾਦੀ ਸਗਲ ਭਗਤ ਤਾ ਕੋ ਸੁਖੁ ਬਿਸ੍ਰਾਮੁ ॥੧॥',
+ 'ਕਬੀਰ ਮੇਰੀ ਸਿਮਰਨੀ ਰਸਨਾ ਊਪਰਿ ਰਾਮੁ ॥',
+ 'ਆਦਿ ਜੁਗਾਦੀ ਸਗਲ ਭਗਤ ਤਾ ਕੋ ਸੁਖੁ ਬਿਸ੍ਰਾਮੁ ॥੧॥',
   ],
   moolDevanagari: [
-    'कबीर मेरी सिमरनी रसना ऊपरि रामु ॥',
-    'आदि जुगादी सगल भगत ता को सुखु बिस्रामु ॥१॥',
+ 'कबीर मेरी सिमरनी रसना ऊपरि रामु ॥',
+ 'आदि जुगादी सगल भगत ता को सुखु बिस्रामु ॥१॥',
   ],
   moolRoman: [
-    'Kabeer maeree simaranee rasanaa oopar raam ||',
-    'Aadh jugaadhee sagal bhagat thaa ko sukh bisraam ||1||',
+ 'Kabeer maeree simaranee rasanaa oopar raam ||',
+ 'Aadh jugaadhee sagal bhagat thaa ko sukh bisraam ||1||',
   ],
   shabdarth: [
     {

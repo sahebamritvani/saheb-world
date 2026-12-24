@@ -80,57 +80,57 @@ export const KabirPanthCalendar: React.FC<KabirPanthCalendarProps> = ({ onClose 
   const { theme } = useAppTheme();
 
   return (
-    <div className="max-w-4xl mx-auto p-4 sm:p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-700 dark:text-amber-300">
-            <CalendarDays className="w-5 h-5" />
-          </div>
-          <div>
-            <h1 className="text-lg sm:text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="max-w-4xl mx-auto p-4 sm:p-6 space-y-6">
+ <div className="flex items-center justify-between">
+ <div className="flex items-center gap-3">
+ <div className="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-700 dark:text-amber-300">
+ <CalendarDays className="w-5 h-5" />
+ </div>
+ <div>
+ <h1 className="text-lg sm:text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
               {language === 'pb' ? 'ਕਬੀਰ ਪੰਥਕ ਪर्व, ਮੇਲਾ ਤੇ ਉਤਸਵ ਕੈਲੰਡਰ' : language === 'en' ? 'Kabir Panth Parva, Mela & Utsav Calendar' : 'कबीर पंथिक पर्व, मेला एवं उत्सव कैलेंडर'}
-            </h1>
-            <p className="text-xs font-serif opacity-80">
+ </h1>
+ <p className="text-xs font-serif opacity-80">
               {language === 'pb' ? 'ਪ੍ਰਮੁੱਖ ਪੰਥਕ ਦਿਹਾੜੇ, ਪੂਨੋ ਤੇ ਉਤਸਵਾਂ ਦਾ ਮਹਾਤਮ' : language === 'en' ? 'Curated calendar of major Kabir Panth occasions and observances' : 'कबीर पंथ के प्रमुख पर्वों, मेलों एवं पूनो व्रतों की पावन मार्गदर्शिका'}
-            </p>
-          </div>
-        </div>
+ </p>
+ </div>
+ </div>
         {onClose && (
-          <button
+ <button
             onClick={onClose}
             className="px-3 py-1.5 rounded-xl border text-xs font-bold font-serif flex items-center gap-1.5 hover:bg-amber-500/10 cursor-pointer"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>वापस</span>
-          </button>
+ <ArrowLeft className="w-4 h-4" />
+ <span>वापस</span>
+ </button>
         )}
-      </div>
+ </div>
 
-      <div className="grid grid-cols-1 gap-4">
+ <div className="grid grid-cols-1 gap-4">
         {PARVAS_DATA.map((p) => (
-          <div
+ <div
             key={p.id}
             className="p-5 sm:p-6 rounded-2xl border-2 space-y-3 shadow-sm"
             style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
           >
-            <div className="flex items-center justify-between gap-2 flex-wrap">
-              <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/20 text-amber-900 dark:text-amber-200 flex items-center gap-1">
-                <Star className="w-3 h-3 text-amber-600" />
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/20 text-amber-900 dark:text-amber-200 flex items-center gap-1">
+ <Star className="w-3 h-3 text-amber-600" />
                 {p.timing[language] || p.timing.hi}
-              </span>
-            </div>
-            <h2 className="text-base sm:text-lg font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ </span>
+ </div>
+ <h2 className="text-base sm:text-lg font-black font-serif" style={{ color: theme.sacredMaroon }}>
               {p.title[language] || p.title.hi}
-            </h2>
-            <p className="text-xs sm:text-sm font-serif leading-relaxed" style={{ color: theme.textPrimary }}>
-              <b>महत्व:</b> {p.significance[language] || p.significance.hi}
-            </p>
-            <p className="text-xs font-serif leading-relaxed text-emerald-800 dark:text-emerald-300 font-bold">
-              <b>विधि व अनुष्ठान:</b> {p.observance[language] || p.observance.hi}
-            </p>
-          </div>
+ </h2>
+ <p className="text-xs sm:text-sm font-serif leading-relaxed" style={{ color: theme.textPrimary }}>
+ <b>महत्व:</b> {p.significance[language] || p.significance.hi}
+ </p>
+ <p className="text-xs font-serif leading-relaxed text-emerald-800 dark:text-emerald-300 font-bold">
+ <b>विधि व अनुष्ठान:</b> {p.observance[language] || p.observance.hi}
+ </p>
+ </div>
         ))}
-      </div>
-    </div>
+ </div>
+ </div>
   );
 };

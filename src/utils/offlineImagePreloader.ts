@@ -15,14 +15,14 @@ export async function prewarmSahebWorldMediaCache(): Promise<void> {
   try {
     const cache = await caches.open('saheb-world-media-v1');
     const imageUrls = [
-      '/images/saheb_world_logo_main.webp',
-      '/images/seal_01.webp',
-      '/images/seal_02.webp',
-      '/images/seal_03.webp',
-      '/images/charo_yug_sahebji_01.webp',
-      '/images/Satguruji_04.webp',
-      '/images/Sahebji_26.webp',
-      '/images/Vat_variksh_01.webp',
+ '/images/saheb_world_logo_main.webp',
+ '/images/seal_01.webp',
+ '/images/seal_02.webp',
+ '/images/seal_03.webp',
+ '/images/charo_yug_sahebji_01.webp',
+ '/images/Satguruji_04.webp',
+ '/images/Sahebji_26.webp',
+ '/images/Vat_variksh_01.webp',
     ];
     for (const url of imageUrls) {
       try {

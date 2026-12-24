@@ -382,10 +382,10 @@ export const CommunityBoard: React.FC<CommunityBoardProps> = ({ language }) => {
   const handleShareReflection = async (reflection: SacredReflection) => {
     sacredHaptics.lightTap();
     const text =
-      `🙏 साहेब बंदगी साहेब! 🙏\n\n` +
-      `🌸 ${reflection.authorName} (${reflection.date}):\n\n` +
-      `"${reflection.text[language] || reflection.text.hi}"\n\n` +
-      `🌹 ।। सत्यनाम ।। 🌹 — Saheb World (सतगुरु कबीर स्वाध्याय)\n।। साहेब बंदगी साहेब ।। 🙏`;
+ `॥ साहेब बंदगी साहेब ॥\n\n` +
+ `🌸 ${reflection.authorName} (${reflection.date}):\n\n` +
+ `"${reflection.text[language] || reflection.text.hi}"\n\n` +
+ `॥ सत्यनाम ॥ — Saheb World (सतगुरु कबीर स्वाध्याय)\n॥ साहेब बंदगी साहेब ॥`;
 
     try {
       if (navigator.share) {
@@ -432,15 +432,15 @@ export const CommunityBoard: React.FC<CommunityBoardProps> = ({ language }) => {
 
   const notebookNoticeText =
     language === 'pb'
-      ? '🪷 ਇਹ ਆਫ਼ਲਾਈਨ ਨਿੱਜੀ ਸਤਿਸੰਗ ਨੋਟਬੁੱਕ ਅਤੇ ਪੰਥਕ ਜਿਗਿਆਸਾ-ਸਮਾਧਾਨ ਮੰਚ ਹੈ (ਤੁਹਾਡੇ ਵਿਚਾਰ ਤੁਹਾਡੇ ਡਿਵਾਈਸ ਤੇ ਸੁਰੱਖਿਅਤ ਰਹਿੰਦੇ ਹਨ)।'
+      ? 'ਇਹ ਆਫ਼ਲਾਈਨ ਨਿੱਜੀ ਸਤਿਸੰਗ ਨੋਟਬੁੱਕ ਅਤੇ ਪੰਥਕ ਜਿਗਿਆਸਾ-ਸਮਾਧਾਨ ਮੰਚ ਹੈ (ਤੁਹਾਡੇ ਵਿਚਾਰ ਤੁਹਾਡੇ ਡਿਵਾਈਸ ਤੇ ਸੁਰੱਖਿਅਤ ਰਹਿੰਦੇ ਹਨ)।'
       : language === 'en'
-      ? '🪷 This is an offline personal Satsang notebook & Panthic Q&A forum (your reflections and notes remain safely stored on your device).'
-      : '🪷 यह ऑफ़लाइन व्यक्तिगत सत्संग नोटबुक एवं पंथिक जिज्ञासा-समाधान मंच है (आपके विचार और सत्संग नोट्स पूर्णतः आपके डिवाइस पर सुरक्षित रहते हैं)।';
+      ? 'This is an offline personal Satsang notebook & Panthic Q&A forum (your reflections and notes remain safely stored on your device).'
+      : 'यह ऑफ़लाइन व्यक्तिगत सत्संग नोटबुक एवं पंथिक जिज्ञासा-समाधान मंच है (आपके विचार और सत्संग नोट्स पूर्णतः आपके डिवाइस पर सुरक्षित रहते हैं)।';
 
   return (
-    <div className="max-w-3xl mx-auto space-y-4 pb-20 relative">
+ <div className="max-w-3xl mx-auto space-y-4 pb-20 relative">
       {/* Offline Spiritual Notebook & Panthic Q&A Notice Banner (Top of Screen) */}
-      <motion.div
+ <motion.div
         initial={{ opacity: 0, y: -6 }}
         animate={{ opacity: 1, y: 0 }}
         style={{
@@ -450,26 +450,26 @@ export const CommunityBoard: React.FC<CommunityBoardProps> = ({ language }) => {
         }}
         className="p-3.5 sm:p-4 rounded-2xl border-2 shadow-sm flex items-start gap-3"
       >
-        <BookOpen className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-        <p className="text-xs sm:text-sm font-serif font-bold leading-relaxed">
+ <BookOpen className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+ <p className="text-xs sm:text-sm font-serif font-bold leading-relaxed">
           {notebookNoticeText}
-        </p>
-      </motion.div>
+ </p>
+ </motion.div>
 
       {/* Navigation & Header Status + Add Note CTA */}
-      <div className="flex flex-wrap items-center justify-between gap-2 py-1">
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-          <span className="text-xs font-bold uppercase tracking-wider font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="flex flex-wrap items-center justify-between gap-2 py-1">
+ <div className="flex items-center gap-2">
+ <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+ <span className="text-xs font-bold uppercase tracking-wider font-serif" style={{ color: theme.sacredMaroon }}>
             {language === 'hi'
               ? 'संत-मिलनी — साधना मंच (सत्संग संवाद)'
               : language === 'pb'
               ? 'ਸੰਤ-ਮਿਲਨੀ — ਸਾਧਨਾ ਮੰਚ (ਸਤਿਸੰਗ ਸੰਵਾਦ)'
               : 'Sant-Milani — Sadhana Forum'}
-          </span>
-        </div>
+ </span>
+ </div>
 
-        <button
+ <button
           type="button"
           onClick={() => {
             sacredHaptics.lightTap();
@@ -483,7 +483,7 @@ export const CommunityBoard: React.FC<CommunityBoardProps> = ({ language }) => {
           className="px-3.5 py-2 rounded-xl border text-xs font-black font-serif flex items-center gap-1.5 shadow-sm hover:opacity-95 active:scale-95 transition cursor-pointer"
         >
           {isComposerOpen ? <X className="w-4 h-4" /> : <PlusCircle className="w-4 h-4" />}
-          <span>
+ <span>
             {isComposerOpen
               ? language === 'pb'
                 ? 'ਬੰਦ ਕਰੋ'
@@ -495,14 +495,14 @@ export const CommunityBoard: React.FC<CommunityBoardProps> = ({ language }) => {
               : language === 'en'
               ? 'Add Satsang Note / Q&A'
               : 'नया सत्संग नोट / जिज्ञासा लिखें'}
-          </span>
-        </button>
-      </div>
+ </span>
+ </button>
+ </div>
 
       {/* Offline Personal Satsang Note / Panthic Q&A Composer */}
-      <AnimatePresence>
+ <AnimatePresence>
         {isComposerOpen && (
-          <motion.form
+ <motion.form
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
@@ -513,21 +513,21 @@ export const CommunityBoard: React.FC<CommunityBoardProps> = ({ language }) => {
             }}
             className="p-4 sm:p-5 rounded-3xl border-2 shadow-md space-y-3 overflow-hidden"
           >
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm sm:text-base font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="flex items-center justify-between">
+ <h3 className="text-sm sm:text-base font-black font-serif" style={{ color: theme.sacredMaroon }}>
                 {language === 'pb'
                   ? '📝 ਨਿੱਜੀ ਸਤਿਸੰਗ ਨੋਟਬੁੱਕ ਤੇ ਪੰਥਕ ਜਿਗਿਆਸਾ'
                   : language === 'en'
                   ? '📝 Personal Offline Satsang Notebook & Q&A'
                   : '📝 व्यक्तिगत ऑफ़लाइन सत्संग नोटबुक एवं जिज्ञासा-समाधान'}
-              </h3>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+ </h3>
+ <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
                 {language === 'pb' ? 'ਆਫ਼ਲਾਈਨ ਸੇਵ' : language === 'en' ? 'Saved Offline' : 'डिवाइस पर सुरक्षित'}
-              </span>
-            </div>
+ </span>
+ </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <input
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+ <input
                 type="text"
                 value={noteAuthor}
                 onChange={(e) => setNoteAuthor(e.target.value)}
@@ -542,31 +542,31 @@ export const CommunityBoard: React.FC<CommunityBoardProps> = ({ language }) => {
                 className="w-full px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm bg-white dark:bg-stone-900 focus:outline-none focus:border-amber-500"
               />
 
-              <select
+ <select
                 value={noteCategory}
                 onChange={(e) => setNoteCategory(e.target.value as ReflectionCategory)}
                 style={{ borderColor: theme.cardBorder, color: theme.textPrimary }}
                 className="w-full px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm bg-white dark:bg-stone-900 focus:outline-none focus:border-amber-500 font-serif font-bold"
               >
-                <option value="jigyasa">
+ <option value="jigyasa">
                   {language === 'pb' ? 'ਪੰਥਕ ਜਿਗਿਆਸਾ-ਸਮਾਧਾਨ' : language === 'en' ? 'Panthic Q&A' : 'पंथिक जिज्ञासा-समाधान'}
-                </option>
-                <option value="sumiran">
+ </option>
+ <option value="sumiran">
                   {language === 'pb' ? 'ਸਿਮਰਨ ਮਹਿਮਾ' : language === 'en' ? 'Sumiran' : 'सुमिरन महिमा'}
-                </option>
-                <option value="sadhana">
+ </option>
+ <option value="sadhana">
                   {language === 'pb' ? 'ਸਾਧਨਾ ਬੋਧ' : language === 'en' ? 'Sadhana' : 'साधना बोध'}
-                </option>
-                <option value="philosophy">
+ </option>
+ <option value="philosophy">
                   {language === 'pb' ? 'ਕਬੀਰ ਦਰਸ਼ਨ' : language === 'en' ? 'Philosophy' : 'कबीर दर्शन'}
-                </option>
-                <option value="compassion">
+ </option>
+ <option value="compassion">
                   {language === 'pb' ? 'ਪ੍ਰੇਮ ਤੇ ਦਇਆ' : language === 'en' ? 'Compassion' : 'प्रेम व दया'}
-                </option>
-              </select>
-            </div>
+ </option>
+ </select>
+ </div>
 
-            <textarea
+ <textarea
               required
               rows={3}
               value={noteText}
@@ -582,7 +582,7 @@ export const CommunityBoard: React.FC<CommunityBoardProps> = ({ language }) => {
               className="w-full p-3.5 rounded-2xl border text-xs sm:text-sm bg-white dark:bg-stone-900 focus:outline-none focus:border-amber-500 leading-relaxed"
             />
 
-            <textarea
+ <textarea
               rows={2}
               value={noteQuote}
               onChange={(e) => setNoteQuote(e.target.value)}
@@ -597,8 +597,8 @@ export const CommunityBoard: React.FC<CommunityBoardProps> = ({ language }) => {
               className="w-full p-3 rounded-2xl border text-xs sm:text-sm bg-white dark:bg-stone-900 focus:outline-none focus:border-amber-500 leading-relaxed"
             />
 
-            <div className="flex justify-end gap-2">
-              <button
+ <div className="flex justify-end gap-2">
+ <button
                 type="submit"
                 style={{
                   backgroundColor: theme.buttonPrimaryBg,
@@ -606,58 +606,58 @@ export const CommunityBoard: React.FC<CommunityBoardProps> = ({ language }) => {
                 }}
                 className="px-5 py-2.5 rounded-xl text-xs font-black font-serif flex items-center gap-1.5 shadow-md hover:opacity-95 active:scale-95 transition cursor-pointer"
               >
-                <Save className="w-4 h-4" />
-                <span>
+ <Save className="w-4 h-4" />
+ <span>
                   {language === 'pb'
                     ? 'ਡਿਵਾਈਸ ਤੇ ਸੁਰੱਖਿਅਤ ਕਰੋ'
                     : language === 'en'
                     ? 'Save Offline to Device'
                     : 'डिवाइस पर सुरक्षित करें'}
-                </span>
-              </button>
-            </div>
-          </motion.form>
+ </span>
+ </button>
+ </div>
+ </motion.form>
         )}
-      </AnimatePresence>
+ </AnimatePresence>
 
       {/* Toast Notification */}
       {shareNotice && (
-        <motion.div
+ <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           className="p-3 rounded-2xl bg-amber-500/10 border-2 border-amber-500/30 text-amber-900 dark:text-amber-200 text-xs font-bold text-center shadow-md flex items-center justify-center gap-2"
         >
-          <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-          <span>{shareNotice}</span>
-        </motion.div>
+ <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+ <span>{shareNotice}</span>
+ </motion.div>
       )}
 
       {/* Header Banner */}
-      <div className="text-center space-y-2">
-        <motion.div
+ <div className="text-center space-y-2">
+ <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest border shadow-2xs"
           style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold, color: theme.sacredMaroon }}
         >
-          <MessageSquare className="w-4 h-4" />
-          <span>{language === 'pb' ? 'ਪਾਵਨ ਸਤਿਸੰਗ ਵਿਚਾਰ ਮੰਚ' : language === 'en' ? 'Sacred Satsang Forum' : 'पावन सत्संग विचार मंच'}</span>
-        </motion.div>
+ <MessageSquare className="w-4 h-4" />
+ <span>{language === 'pb' ? 'ਪਾਵਨ ਸਤਿਸੰਗ ਵਿਚਾਰ ਮੰਚ' : language === 'en' ? 'Sacred Satsang Forum' : 'पावन सत्संग विचार मंच'}</span>
+ </motion.div>
 
-        <h2 className="text-2xl sm:text-3xl font-black font-serif tracking-tight" style={{ color: theme.textPrimary }}>
+ <h2 className="text-2xl sm:text-3xl font-black font-serif tracking-tight" style={{ color: theme.textPrimary }}>
           {language === 'pb' ? 'ਸਤਿਸੰਗ ਵਿਚਾਰ ਤੇ ਰੂਹਾਨੀ ਅਨੁਭੂਤੀਆਂ' : language === 'en' ? 'Satsang Discourses & Spiritual Insights' : 'सत्संग विचार एवं आध्यात्मिक अनुभूतियाँ'}
-        </h2>
-        <p className="text-xs sm:text-sm max-w-xl mx-auto opacity-75 font-serif" style={{ color: theme.textSecondary }}>
+ </h2>
+ <p className="text-xs sm:text-sm max-w-xl mx-auto opacity-75 font-serif" style={{ color: theme.textSecondary }}>
           {language === 'pb'
             ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਸਿੱਖਿਆ, ਸ਼ੁੱਧ ਨਾਮ-ਸਿਮਰਨ ਅਤੇ ਸੱਚੀ ਸਾਧਨਾ ਨਾਲ ਜੁੜੇ ਪ੍ਰਮਾਣਿਤ ਅੰਮ੍ਰਿਤ ਵਿਚਾਰ।'
             : language === 'en'
             ? 'Verified spiritual reflections and divine insights anchored in Satguru Kabir Saheb’s timeless teachings.'
             : 'सतगुरु कबीर साहेब की पावन शिक्षा, शुद्ध नाम-सुमिरन एवं सच्ची साधना से जुड़े प्रामाणिक अमृत विचार।'}
-        </p>
-      </div>
+ </p>
+ </div>
 
       {/* Category Pills */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-2 no-scrollbar">
+ <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-2 no-scrollbar">
         {[
           { id: 'all', label: language === 'pb' ? 'ਸਾਰੇ ਵਿਚਾਰ' : language === 'en' ? 'All Reflections' : 'सर्व विचार' },
           { id: 'jigyasa', label: language === 'pb' ? 'ਜਿਗਿਆਸਾ-ਸਮਾਧਾਨ' : language === 'en' ? 'Panthic Q&A' : 'जिज्ञासा-समाधान' },
@@ -666,7 +666,7 @@ export const CommunityBoard: React.FC<CommunityBoardProps> = ({ language }) => {
           { id: 'philosophy', label: language === 'pb' ? 'ਕਬੀਰ ਦਰਸ਼ਨ' : language === 'en' ? 'Philosophy' : 'कबीर दर्शन' },
           { id: 'compassion', label: language === 'pb' ? 'ਪ੍ਰੇਮ ਤੇ ਦਇਆ' : language === 'en' ? 'Compassion' : 'प्रेम व दया' },
         ].map((cat) => (
-          <button
+ <button
             key={cat.id}
             type="button"
             onClick={() => {
@@ -681,20 +681,20 @@ export const CommunityBoard: React.FC<CommunityBoardProps> = ({ language }) => {
             className="px-3.5 py-1.5 rounded-xl border text-xs font-bold font-serif whitespace-nowrap shadow-2xs transition-all hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-md"
           >
             {cat.label}
-          </button>
+ </button>
         ))}
-      </div>
+ </div>
 
       {/* Reflections Feed */}
-      <div className="space-y-4 pt-2">
-        <AnimatePresence mode="popLayout">
+ <div className="space-y-4 pt-2">
+ <AnimatePresence mode="popLayout">
           {filteredReflections.map((item, idx) => {
             const isLiked = !!likedPosts[item.id];
             const currentLikes = likeCounts[item.id] ?? item.initialLikes;
             const isPersonal = item.source === 'personal';
 
             return (
-              <motion.div
+ <motion.div
                 key={item.id}
                 layout
                 initial={{ opacity: 0, y: 15 }}
@@ -705,36 +705,36 @@ export const CommunityBoard: React.FC<CommunityBoardProps> = ({ language }) => {
                 className="p-5 sm:p-6 rounded-3xl border-2 space-y-4 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden backdrop-blur-md select-text"
               >
                 {/* Background Watermark Quote */}
-                <div
+ <div
                   className="absolute -top-3 -right-2 text-8xl font-serif opacity-5 pointer-events-none select-none"
                   style={{ color: theme.sacredMaroon }}
                 >
-                  <Quote className="w-24 h-24" />
-                </div>
+ <Quote className="w-24 h-24" />
+ </div>
 
                 {/* Author & Verification Header */}
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-9 h-9 rounded-full bg-amber-500/15 flex items-center justify-center shrink-0 border border-amber-500/30">
-                      <UserCircle className="w-5 h-5 text-amber-700 dark:text-amber-300" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-xs sm:text-sm font-black font-serif truncate" style={{ color: theme.textPrimary }}>
+ <div className="flex items-center justify-between gap-3">
+ <div className="flex items-center gap-2.5 min-w-0">
+ <div className="w-9 h-9 rounded-full bg-amber-500/15 flex items-center justify-center shrink-0 border border-amber-500/30">
+ <UserCircle className="w-5 h-5 text-amber-700 dark:text-amber-300" />
+ </div>
+ <div className="min-w-0">
+ <div className="flex items-center gap-1.5">
+ <span className="text-xs sm:text-sm font-black font-serif truncate" style={{ color: theme.textPrimary }}>
                           {item.authorName}
-                        </span>
-                        <span title="प्रामाणिक सत्संगी">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        </span>
-                      </div>
-                      <span className="text-[0.625rem] font-bold text-amber-700 dark:text-amber-400 font-serif block truncate">
+ </span>
+ <span title="प्रामाणिक सत्संगी">
+ <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+ </span>
+ </div>
+ <span className="text-[0.625rem] font-bold text-amber-700 dark:text-amber-400 font-serif block truncate">
                         {item.verifiedTitle[language] || item.verifiedTitle.hi} • {item.date}
-                      </span>
-                    </div>
-                  </div>
+ </span>
+ </div>
+ </div>
 
-                  <div className="flex items-center gap-2 shrink-0">
-                    <span className="text-[0.625rem] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/20">
+ <div className="flex items-center gap-2 shrink-0">
+ <span className="text-[0.625rem] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/20">
                       {isPersonal
                         ? language === 'pb'
                           ? 'ਨਿੱਜੀ ਨੋਟ'
@@ -746,93 +746,93 @@ export const CommunityBoard: React.FC<CommunityBoardProps> = ({ language }) => {
                         : language === 'en'
                         ? 'Verified'
                         : 'प्रामाणिक'}
-                    </span>
+ </span>
                     {isPersonal && (
-                      <button
+ <button
                         type="button"
                         onClick={() => handleDeletePersonalNote(item.id)}
                         className="p-1.5 rounded-lg text-stone-400 hover:text-red-600 hover:bg-red-500/10 transition cursor-pointer"
                         title={language === 'pb' ? 'ਹਟਾਓ' : language === 'en' ? 'Delete note' : 'नोट हटाएं'}
                       >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
+ <Trash2 className="w-4 h-4" />
+ </button>
                     )}
-                  </div>
-                </div>
+ </div>
+ </div>
 
                 {/* Reflection Body Text */}
-                <p className="text-sm sm:text-base font-serif leading-relaxed whitespace-pre-line" style={{ color: theme.textPrimary }}>
+ <p className="text-sm sm:text-base font-serif leading-relaxed whitespace-pre-line" style={{ color: theme.textPrimary }}>
                   {item.text[language] || item.text.hi}
-                </p>
+ </p>
 
                 {/* Associated Sacred Verse / Resolution */}
                 {item.quoteVani && (
-                  <div
+ <div
                     style={{
                       backgroundColor: theme.mode === 'mystic_dark' ? '#140F0A' : theme.stepActiveBg,
                       borderColor: theme.accentGold,
                     }}
                     className="p-3.5 rounded-2xl border-l-4 border shadow-2xs space-y-1"
                   >
-                    <div className="flex items-center gap-1.5 text-[0.6875rem] font-bold text-amber-800 dark:text-amber-400">
-                      <Sparkles className="w-3.5 h-3.5" />
-                      <span>
+ <div className="flex items-center gap-1.5 text-[0.6875rem] font-bold text-amber-800 dark:text-amber-400">
+ <Sparkles className="w-3.5 h-3.5" />
+ <span>
                         {language === 'pb'
                           ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਪਾਵਨ ਬਾਣੀ'
                           : language === 'en'
                           ? 'Satguru Kabir Sacred Bani'
                           : 'सतगुरु कबीर पावन वाणी'}
-                      </span>
-                    </div>
-                    <p className="text-xs sm:text-sm font-serif font-bold italic whitespace-pre-line" style={{ color: theme.sacredMaroon }}>
+ </span>
+ </div>
+ <p className="text-xs sm:text-sm font-serif font-bold italic whitespace-pre-line" style={{ color: theme.sacredMaroon }}>
                       {item.quoteVani[language] || item.quoteVani.hi}
-                    </p>
-                  </div>
+ </p>
+ </div>
                 )}
 
                 {/* Footer Actions (Like & Share) */}
-                <div className="flex items-center justify-between pt-3 border-t border-amber-600/15">
-                  <div className="flex items-center gap-4">
-                    <button
+ <div className="flex items-center justify-between pt-3 border-t border-amber-600/15">
+ <div className="flex items-center gap-4">
+ <button
                       type="button"
                       onClick={() => handleToggleLike(item.id, item.initialLikes)}
                       className="flex items-center gap-1.5 text-xs font-bold transition-all hover:scale-105 active:scale-95 cursor-pointer"
                       style={{ color: isLiked ? '#DC2626' : theme.textSecondary }}
                       title={isLiked ? 'साधना नमन' : 'नमन करें'}
                     >
-                      <div className={`p-1.5 rounded-full transition-colors ${isLiked ? 'bg-red-500/15' : 'hover:bg-amber-500/10'}`}>
-                        <Heart className={`w-4 h-4 ${isLiked ? 'fill-red-600 text-red-600' : ''}`} />
-                      </div>
-                      <span className="font-mono">{currentLikes}</span>
-                    </button>
+ <div className={`p-1.5 rounded-full transition-colors ${isLiked ? 'bg-red-500/15' : 'hover:bg-amber-500/10'}`}>
+ <Heart className={`w-4 h-4 ${isLiked ? 'fill-red-600 text-red-600' : ''}`} />
+ </div>
+ <span className="font-mono">{currentLikes}</span>
+ </button>
 
-                    <button
+ <button
                       type="button"
                       onClick={() => handleShareReflection(item)}
                       className="flex items-center gap-1.5 text-xs font-bold transition-all hover:scale-105 active:scale-95 cursor-pointer text-amber-700 dark:text-amber-300"
                       title={language === 'pb' ? 'ਵਟਸਐਪ ਤੇ ਸਾਂਝਾ ਕਰੋ' : language === 'en' ? 'Share' : 'व्हाट्सएप पर शेयर करें'}
                     >
-                      <div className="p-1.5 rounded-full hover:bg-amber-500/10">
-                        <Share2 className="w-4 h-4" />
-                      </div>
-                      <span className="font-serif hidden sm:inline">
+ <div className="p-1.5 rounded-full hover:bg-amber-500/10">
+ <Share2 className="w-4 h-4" />
+ </div>
+ <span className="font-serif hidden sm:inline">
                         {language === 'pb' ? 'ਸਾਂਝਾ ਕਰੋ' : language === 'en' ? 'Share' : 'शेयर'}
-                      </span>
-                    </button>
-                  </div>
+ </span>
+ </button>
+ </div>
 
-                  <div className="flex items-center gap-1 text-[0.625rem] text-emerald-700 dark:text-emerald-400 font-serif font-bold">
-                    <ShieldCheck className="w-3.5 h-3.5" />
-                    <span>
+ <div className="flex items-center gap-1 text-[0.625rem] text-emerald-700 dark:text-emerald-400 font-serif font-bold">
+ <ShieldCheck className="w-3.5 h-3.5" />
+ <span>
                       {language === 'pb' ? 'ਆਫ਼ਲਾਈਨ ਸੁਰੱਖਿਅਤ' : language === 'en' ? 'Offline Ready' : '१००% ऑफ़लाइन सुरक्षित'}
-                    </span>
-                  </div>
-                </div>
-              </motion.div>
+ </span>
+ </div>
+ </div>
+ </motion.div>
             );
           })}
-        </AnimatePresence>
-      </div>
-    </div>
+ </AnimatePresence>
+ </div>
+ </div>
   );
 };

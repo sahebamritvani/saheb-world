@@ -525,14 +525,14 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
     const formatted = formatDisplayTime(value24, timeFormat);
 
     return (
-      <div className="pt-2 space-y-2.5">
-        <div className="flex items-center justify-between gap-2 flex-wrap">
-          <div
+ <div className="pt-2 space-y-2.5">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <div
             className="flex items-center gap-1.5 text-[11px] font-bold opacity-85"
             style={{ color: theme.textPrimary }}
           >
-            <Clock className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
-            <span>
+ <Clock className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
+ <span>
               {slot === 'morning'
                 ? isHi
                   ? 'प्रातः समय चुनें'
@@ -544,10 +544,10 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
                 : isPb
                 ? 'ਸ਼ਾਮ ਦਾ ਸਮਾਂ ਚੁਣੋ'
                 : 'Select Evening Time'}
-            </span>
-          </div>
+ </span>
+ </div>
 
-          <span
+ <span
             className="px-2.5 py-0.5 rounded-md font-mono font-black text-xs border"
             style={{
               backgroundColor: theme.bgSecondary,
@@ -556,13 +556,13 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
             }}
           >
             {formatted}
-          </span>
-        </div>
+ </span>
+ </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+ <div className="flex flex-wrap items-center gap-2">
           {/* Hour Selector */}
-          <div className="flex items-center gap-1 flex-1 min-w-[150px]">
-            <select
+ <div className="flex items-center gap-1 flex-1 min-w-[150px]">
+ <select
               aria-label={slot === 'morning' ? 'Morning Hour' : 'Evening Hour'}
               value={timeFormat === '12h' ? hour12 : hour24}
               onChange={(e) => {
@@ -581,18 +581,18 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
               }}
             >
               {(timeFormat === '12h' ? HOURS_12 : HOURS_24).map((h) => (
-                <option key={h} value={h}>
+ <option key={h} value={h}>
                   {String(h).padStart(2, '0')} {isHi ? 'बजे' : isPb ? 'ਵਜੇ' : 'hr'}
-                </option>
+ </option>
               ))}
-            </select>
+ </select>
 
-            <span className="font-mono font-black text-base opacity-70" style={{ color: theme.textPrimary }}>
+ <span className="font-mono font-black text-base opacity-70" style={{ color: theme.textPrimary }}>
               :
-            </span>
+ </span>
 
             {/* Minute Selector */}
-            <select
+ <select
               aria-label={slot === 'morning' ? 'Morning Minute' : 'Evening Minute'}
               value={minute}
               onChange={(e) => {
@@ -611,16 +611,16 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
               }}
             >
               {MINUTES_60.map((m) => (
-                <option key={m} value={m}>
+ <option key={m} value={m}>
                   {String(m).padStart(2, '0')} {isHi ? 'मि.' : isPb ? 'ਮਿੰਟ' : 'min'}
-                </option>
+ </option>
               ))}
-            </select>
-          </div>
+ </select>
+ </div>
 
           {/* 12-Hour AM / PM Toggle */}
           {timeFormat === '12h' && (
-            <div
+ <div
               className="inline-flex rounded-lg border p-0.5 shrink-0"
               style={{ borderColor: theme.cardBorder, backgroundColor: theme.bgSecondary }}
               role="group"
@@ -629,7 +629,7 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
               {(['AM', 'PM'] as const).map((p) => {
                 const active = period === p;
                 return (
-                  <button
+ <button
                     key={p}
                     type="button"
                     aria-pressed={active}
@@ -641,14 +641,14 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
                     }`}
                   >
                     {p}
-                  </button>
+ </button>
                 );
               })}
-            </div>
+ </div>
           )}
 
           {/* Test Sound Button */}
-          <button
+ <button
             type="button"
             onClick={() => handleTestAlert(slot)}
             className="min-h-[42px] px-3 py-2 rounded-lg border text-xs font-bold flex items-center gap-1 hover:bg-amber-500/10 cursor-pointer shrink-0"
@@ -667,44 +667,44 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
                 : 'Test evening alert'
             }
           >
-            <Volume2 className="w-3.5 h-3.5" />
-            <span>{isHi ? 'परीक्षण' : isPb ? 'ਟੈਸਟ' : 'Test'}</span>
-          </button>
-        </div>
-      </div>
+ <Volume2 className="w-3.5 h-3.5" />
+ <span>{isHi ? 'परीक्षण' : isPb ? 'ਟੈਸਟ' : 'Test'}</span>
+ </button>
+ </div>
+ </div>
     );
   };
 
   return (
-    <div
+ <div
       className="p-4 sm:p-5 rounded-2xl border space-y-4 transition-all shadow-sm"
       style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
     >
       {/* Header with 12h / 24h Format Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-amber-900/10 dark:border-amber-100/10">
-        <div className="flex items-center gap-3 min-w-0">
-          <div
+ <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-amber-900/10 dark:border-amber-100/10">
+ <div className="flex items-center gap-3 min-w-0">
+ <div
             className="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 shadow-sm"
             style={{ backgroundColor: theme.sacredMaroon }}
           >
-            <Bell className="w-5 h-5" />
-          </div>
-          <div className="min-w-0">
-            <h4 className="text-sm font-bold font-serif" style={{ color: theme.textPrimary }}>
+ <Bell className="w-5 h-5" />
+ </div>
+ <div className="min-w-0">
+ <h4 className="text-sm font-bold font-serif" style={{ color: theme.textPrimary }}>
               {isHi ? 'दैनिक स्मरण सूचनाएँ (Push Notifications)' : isPb ? 'ਰੋਜ਼ਾਨਾ ਸਿਮਰਨ ਸੂਚਨਾਵਾਂ' : 'Daily Sadhana Push Notifications'}
-            </h4>
-            <p className="text-[11px] opacity-75" style={{ color: theme.textSecondary }}>
+ </h4>
+ <p className="text-[11px] opacity-75" style={{ color: theme.textSecondary }}>
               {isHi
                 ? 'साधकों के लिए सुबह-शाम नितनेम, आरती और ध्यान का पावन स्मरण'
                 : isPb
                 ? 'ਸਵੇਰ-ਸ਼ਾਮ ਨਿਤਨੇਮ ਤੇ ਧਿਆਨ ਦਾ ਪਾਵਨ ਚੇਤਾਵਨੀ ਸੰਦੇਸ਼'
                 : 'Morning & Evening reminders for daily Nitnem, Aarti & Meditation'}
-            </p>
-          </div>
-        </div>
+ </p>
+ </div>
+ </div>
 
         {/* 12-Hour / 24-Hour Format Switcher */}
-        <div
+ <div
           className="inline-flex items-center rounded-xl border p-0.5 shrink-0"
           style={{ borderColor: theme.cardBorder, backgroundColor: theme.cardBg }}
           role="group"
@@ -713,7 +713,7 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
           {(['12h', '24h'] as const).map((fmt) => {
             const active = timeFormat === fmt;
             return (
-              <button
+ <button
                 key={fmt}
                 type="button"
                 aria-pressed={active}
@@ -735,32 +735,32 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
                   : isPb
                   ? '24 ਘੰਟੇ'
                   : '24 Hr'}
-              </button>
+ </button>
             );
           })}
-        </div>
-      </div>
+ </div>
+ </div>
 
       {/* Live Instant Save Confirmation Pill */}
       {inlineChangeBadge && (
-        <div className="px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-900 dark:text-emerald-200 text-xs font-bold font-serif flex items-center gap-2 animate-fadeIn">
-          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-          <span>{inlineChangeBadge}</span>
-        </div>
+ <div className="px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-900 dark:text-emerald-200 text-xs font-bold font-serif flex items-center gap-2 animate-fadeIn">
+ <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+ <span>{inlineChangeBadge}</span>
+ </div>
       )}
 
       {/* Permission Status Bar */}
-      <div
+ <div
         className="flex items-center justify-between p-3 rounded-xl border text-xs gap-2"
         style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
       >
-        <div className="flex items-center gap-2 min-w-0">
+ <div className="flex items-center gap-2 min-w-0">
           {permission === 'granted' ? (
-            <ShieldCheck className="w-4 h-4 text-green-600 shrink-0" />
+ <ShieldCheck className="w-4 h-4 text-green-600 shrink-0" />
           ) : (
-            <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0" />
+ <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0" />
           )}
-          <span className="font-semibold truncate" style={{ color: theme.textPrimary }}>
+ <span className="font-semibold truncate" style={{ color: theme.textPrimary }}>
             {permission === 'granted'
               ? isHi
                 ? 'ब्राउज़र सूचना अनुमति सक्रिय है'
@@ -772,52 +772,52 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
               : isPb
               ? 'ਇਨ-ਐਪ ਸਿਮਰਨ ਕਿਰਿਆਸ਼ੀਲ'
               : 'In-app chimes & local alerts active'}
-          </span>
-        </div>
-        <div className="flex items-center gap-1.5 shrink-0">
-          <button
+ </span>
+ </div>
+ <div className="flex items-center gap-1.5 shrink-0">
+ <button
             type="button"
             onClick={() => {
               void handleTestAlert(morningEnabled ? 'morning' : 'evening');
             }}
             className="min-h-[36px] px-2.5 py-1 rounded-lg border border-amber-600/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-900 dark:text-amber-200 font-bold text-[11px] transition cursor-pointer shrink-0 flex items-center gap-1"
           >
-            <Bell className="w-3.5 h-3.5 shrink-0" />
-            <span>{isHi ? 'टेस्ट' : isPb ? 'ਟੈਸਟ' : 'Test'}</span>
-          </button>
+ <Bell className="w-3.5 h-3.5 shrink-0" />
+ <span>{isHi ? 'टेस्ट' : isPb ? 'ਟੈਸਟ' : 'Test'}</span>
+ </button>
           {permission !== 'granted' && !isIframe && (
-            <button
+ <button
               type="button"
               onClick={requestPermission}
               className="min-h-[36px] px-3 py-1 rounded-lg bg-[#8B2500] text-white font-bold text-[11px] hover:bg-[#7C1D00] transition cursor-pointer shrink-0"
             >
               {isHi ? 'अनुमति दें' : isPb ? 'ਇਜਾਜ਼ਤ ਦਿਓ' : 'Grant'}
-            </button>
+ </button>
           )}
-        </div>
-      </div>
+ </div>
+ </div>
 
 
 
       {/* 1. Morning Reminder (प्रातः स्मरण) */}
-      <div
+ <div
         className="p-4 rounded-xl border space-y-3 transition-all"
         style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
       >
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-700 flex items-center justify-center shrink-0">
-              <Sunrise className="w-4 h-4" />
-            </div>
-            <div className="min-w-0">
-              <span className="font-bold text-xs sm:text-sm block" style={{ color: theme.textPrimary }}>
+ <div className="flex items-center justify-between gap-3">
+ <div className="flex items-center gap-2.5 min-w-0">
+ <div className="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-700 flex items-center justify-center shrink-0">
+ <Sunrise className="w-4 h-4" />
+ </div>
+ <div className="min-w-0">
+ <span className="font-bold text-xs sm:text-sm block" style={{ color: theme.textPrimary }}>
                 {isHi
                   ? '१. प्रातः स्मरण: अमृतवेला नितनेम व ध्यान'
                   : isPb
                   ? '੧. ਸਵੇਰ ਦਾ ਸਿਮਰਨ: ਅੰਮ੍ਰਿਤ ਵੇਲਾ ਨਿਤਨੇਮ'
                   : '1. Morning: Amritvela Nitnem & Dhyan'}
-              </span>
-              <span className="text-[11px] opacity-80 block" style={{ color: theme.textSecondary }}>
+ </span>
+ <span className="text-[11px] opacity-80 block" style={{ color: theme.textSecondary }}>
                 {morningEnabled
                   ? isHi
                     ? `सक्रिय · ${formatDisplayTime(morningTime, timeFormat)}`
@@ -829,11 +829,11 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
                   : isPb
                   ? 'ਬੰਦ'
                   : 'Off'}
-              </span>
-            </div>
-          </div>
+ </span>
+ </div>
+ </div>
 
-          <button
+ <button
             type="button"
             role="switch"
             aria-checked={morningEnabled}
@@ -863,13 +863,13 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
               morningEnabled ? 'bg-[#8B2500]' : 'bg-stone-300 dark:bg-zinc-600'
             }`}
           >
-            <span
+ <span
               className={`w-5 h-5 bg-white rounded-full shadow-md transition-transform duration-200 ${
                 morningEnabled ? 'translate-x-5' : 'translate-x-0'
               }`}
             />
-          </button>
-        </div>
+ </button>
+ </div>
 
         {morningEnabled &&
           renderTimeSelector('morning', morningTime, (nextTime) => {
@@ -883,27 +883,27 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
                 : `✓ Morning time saved: ${formatDisplayTime(safe, timeFormat)}`
             );
           })}
-      </div>
+ </div>
 
       {/* 2. Evening Reminder (सायं स्मरण) */}
-      <div
+ <div
         className="p-4 rounded-xl border space-y-3 transition-all"
         style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
       >
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-lg bg-orange-500/15 text-orange-700 flex items-center justify-center shrink-0">
-              <Sunset className="w-4 h-4" />
-            </div>
-            <div className="min-w-0">
-              <span className="font-bold text-xs sm:text-sm block" style={{ color: theme.textPrimary }}>
+ <div className="flex items-center justify-between gap-3">
+ <div className="flex items-center gap-2.5 min-w-0">
+ <div className="w-9 h-9 rounded-lg bg-orange-500/15 text-orange-700 flex items-center justify-center shrink-0">
+ <Sunset className="w-4 h-4" />
+ </div>
+ <div className="min-w-0">
+ <span className="font-bold text-xs sm:text-sm block" style={{ color: theme.textPrimary }}>
                 {isHi
                   ? '२. सायं स्मरण: संध्या आरती व नाम सुमिरन'
                   : isPb
                   ? '੨. ਸ਼ਾਮ ਦਾ ਸਿਮਰਨ: ਸੰਧਿਆ ਆਰਤੀ'
                   : '2. Evening: Sandhya Aarti & Simran'}
-              </span>
-              <span className="text-[11px] opacity-80 block" style={{ color: theme.textSecondary }}>
+ </span>
+ <span className="text-[11px] opacity-80 block" style={{ color: theme.textSecondary }}>
                 {eveningEnabled
                   ? isHi
                     ? `सक्रिय · ${formatDisplayTime(eveningTime, timeFormat)}`
@@ -915,11 +915,11 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
                   : isPb
                   ? 'ਬੰਦ'
                   : 'Off'}
-              </span>
-            </div>
-          </div>
+ </span>
+ </div>
+ </div>
 
-          <button
+ <button
             type="button"
             role="switch"
             aria-checked={eveningEnabled}
@@ -949,13 +949,13 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
               eveningEnabled ? 'bg-[#8B2500]' : 'bg-stone-300 dark:bg-zinc-600'
             }`}
           >
-            <span
+ <span
               className={`w-5 h-5 bg-white rounded-full shadow-md transition-transform duration-200 ${
                 eveningEnabled ? 'translate-x-5' : 'translate-x-0'
               }`}
             />
-          </button>
-        </div>
+ </button>
+ </div>
 
         {eveningEnabled &&
           renderTimeSelector('evening', eveningTime, (nextTime) => {
@@ -969,19 +969,19 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
                 : `✓ Evening time saved: ${formatDisplayTime(safe, timeFormat)}`
             );
           })}
-      </div>
+ </div>
 
       {/* Scheduled Alert Live Toast */}
       {activeScheduledNotice && (
-        <div className="p-3 rounded-xl bg-amber-500 text-stone-950 text-xs font-bold text-center shadow-lg flex items-center justify-center gap-2">
-          <Sparkles className="w-4 h-4 shrink-0" />
-          <span>{activeScheduledNotice}</span>
-        </div>
+ <div className="p-3 rounded-xl bg-amber-500 text-stone-950 text-xs font-bold text-center shadow-lg flex items-center justify-center gap-2">
+ <Sparkles className="w-4 h-4 shrink-0" />
+ <span>{activeScheduledNotice}</span>
+ </div>
       )}
 
       {/* Save Settings Action */}
-      <div className="pt-1">
-        <button
+ <div className="pt-1">
+ <button
           type="button"
           onClick={handleSave}
           disabled={saving}
@@ -989,47 +989,47 @@ export const NityaVaniSettings: React.FC<NityaVaniSettingsProps> = ({ language }
           style={{ backgroundColor: savedSuccess ? '#15803d' : theme.sacredMaroon }}
         >
           {saving ? (
-            <motion.div
+ <motion.div
               animate={{ rotate: 360 }}
               transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
               className="w-4 h-4 border-2 border-white border-t-transparent rounded-full"
             />
           ) : savedSuccess ? (
-            <>
-              <CheckCircle2 className="w-4 h-4" />
-              <span>
+ <>
+ <CheckCircle2 className="w-4 h-4" />
+ <span>
                 {isHi ? 'स्मरण सेटिंग्स सुरक्षित हो गईं!' : isPb ? 'ਸੈਟਿੰਗਾਂ ਸੰਭਾਲੀਆਂ ਗਈਆਂ!' : 'Reminders saved successfully!'}
-              </span>
-            </>
+ </span>
+ </>
           ) : (
-            <>
-              <Save className="w-4 h-4" />
-              <span>
+ <>
+ <Save className="w-4 h-4" />
+ <span>
                 {isHi
                   ? 'स्मरण सेटिंग्स सुरक्षित करें (Save Reminders)'
                   : isPb
                   ? 'ਸੈਟਿੰਗਾਂ ਸੰਭਾਲੋ'
                   : 'Save Reminder Settings'}
-              </span>
-            </>
+ </span>
+ </>
           )}
-        </button>
-      </div>
+ </button>
+ </div>
 
       {/* Animated Confirmation Toast */}
-      <AnimatePresence>
+ <AnimatePresence>
         {testAlertToast && (
-          <motion.div
+ <motion.div
             initial={{ opacity: 0, y: 5 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -5 }}
             className="p-2.5 rounded-xl bg-green-50 border border-green-200 text-green-900 text-xs text-center font-bold flex items-center justify-center gap-2"
           >
-            <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0" />
-            <span>{testAlertToast}</span>
-          </motion.div>
+ <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0" />
+ <span>{testAlertToast}</span>
+ </motion.div>
         )}
-      </AnimatePresence>
-    </div>
+ </AnimatePresence>
+ </div>
   );
 };

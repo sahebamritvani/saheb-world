@@ -222,7 +222,7 @@ export function checkDueReminders(language: Language): void {
     const morningEnabled = readBool(REMINDER_STORAGE_KEYS.morningEnabled, defaultMorning);
     const morningTime = normalize24hTime(
       localStorage.getItem(REMINDER_STORAGE_KEYS.morningTime) || localStorage.getItem(REMINDER_STORAGE_KEYS.legacyTime),
-      '05:00'
+ '05:00'
     );
 
     const eveningEnabled = readBool(REMINDER_STORAGE_KEYS.eveningEnabled, true);

@@ -79,126 +79,126 @@ interface ParsedBlockData {
 }
 
 const MULTILINE_TAG_KEYS = new Set([
-  'GURMUKHI',
-  'DEVANAGARI',
-  'MOOL_VANI',
-  'ROMAN',
-  'VERSE_PAIRS',
-  'LINES',
-  'BODY',
-  'BODY_HI',
-  'BODY_PA',
-  'BODY_PB',
-  'BODY_EN',
-  'TEXT',
-  'TEXT_HI',
-  'TEXT_PA',
-  'TEXT_PB',
-  'TEXT_EN',
-  'SHABDARTH',
-  'SHABDARTH_HI',
-  'SHABDARTH_PA',
-  'SHABDARTH_PB',
-  'SHABDARTH_EN',
-  'GLOSSARY',
-  'BHAVARTH',
-  'BHAVARTH_HI',
-  'BHAVARTH_PA',
-  'BHAVARTH_PB',
-  'BHAVARTH_EN',
-  'SARAL_BHAVARTH',
-  'SARAL_BHAVARTH_HI',
-  'SARAL_BHAVARTH_PA',
-  'SARAL_BHAVARTH_PB',
-  'SARAL_BHAVARTH_EN',
-  'JEEVAN_SANDESH',
-  'JEEVAN_SANDESH_HI',
-  'JEEVAN_SANDESH_PA',
-  'JEEVAN_SANDESH_PB',
-  'JEEVAN_SANDESH_EN',
-  'CHINTAN',
-  'CHINTAN_HI',
-  'CHINTAN_PA',
-  'CHINTAN_PB',
-  'CHINTAN_EN',
-  'CONTEMPLATION',
-  'ACHARAN',
-  'ACHARAN_HI',
-  'ACHARAN_PA',
-  'ACHARAN_PB',
-  'ACHARAN_EN',
-  'ACHARANA',
-  'ACHARANA_HI',
-  'ACHARANA_PA',
-  'ACHARANA_PB',
-  'ACHARANA_EN',
-  'PRACTICAL',
-  'SAMARPAN',
-  'SAMARPAN_HI',
-  'SAMARPAN_PA',
-  'SAMARPAN_PB',
-  'SAMARPAN_EN',
-  'PRAYER',
-  'ENGLISH',
-  'ENGLISH_TRANSLATION',
-  'PRASANG',
-  'PRASANG_HI',
-  'PRASANG_PA',
-  'PRASANG_PB',
-  'PRASANG_EN',
-  'JIGYASA',
-  'SATGURU_VANI',
-  'DOHA',
-  'DEEP_INSIGHT',
-  'DAILY_DISCIPLINE',
-  'NOTE',
-  'NOTE_HI',
-  'NOTE_PA',
-  'NOTE_PB',
-  'NOTE_EN',
-  'EXPLANATION',
-  'EXPLANATION_HI',
-  'EXPLANATION_PA',
-  'EXPLANATION_PB',
-  'EXPLANATION_EN',
-  'STEP_1_MOOL_VANI',
-  'STEP_1_ARTH_HI',
-  'STEP_1_ARTH_PA',
-  'STEP_1_ARTH_PB',
-  'STEP_1_ARTH_EN',
-  'STEP_1_PATH_VIDHI_HI',
-  'STEP_2_SANDARBH_HI',
-  'STEP_2_SANDARBH_PA',
-  'STEP_2_SANDARBH_PB',
-  'STEP_2_SANDARBH_EN',
-  'STEP_3_SHABDARTH',
-  'STEP_4_BHAVARTH_HI',
-  'STEP_4_PRERNA_HI',
-  'STEP_4_MANTHAN_HI',
-  'STEP_5_QUIZ',
-  'STEP_6_RAHASYA_HI',
-  'STEP_6_NISHKARSH_HI',
-  'STEP_7_SHIKSHA_HI',
-  'STEP_8_SAMANANTAR',
-  'STEP_9_CHINTAN_HI',
-  'STEP_10_DHYAN_HI',
-  'STEP_11_AASHIRVAD_HI',
-  'STEP_11_SANKALP_HI',
-  'RITUAL_STEPS',
-  'RITUAL_STEPS_HI',
-  'RITUAL_STEPS_PA',
-  'RITUAL_STEPS_PB',
-  'RITUAL_STEPS_EN',
-  'KATHA',
-  'KATHA_HI',
-  'KATHA_PA',
-  'KATHA_PB',
-  'KATHA_EN',
-  'BAL_SANKALP',
-  'BAL_SANKALP_HI',
-  'BAL_SANKALP_PA',
-  'BAL_SANKALP_PB',
-  'BAL_SANKALP_EN',
+ 'GURMUKHI',
+ 'DEVANAGARI',
+ 'MOOL_VANI',
+ 'ROMAN',
+ 'VERSE_PAIRS',
+ 'LINES',
+ 'BODY',
+ 'BODY_HI',
+ 'BODY_PA',
+ 'BODY_PB',
+ 'BODY_EN',
+ 'TEXT',
+ 'TEXT_HI',
+ 'TEXT_PA',
+ 'TEXT_PB',
+ 'TEXT_EN',
+ 'SHABDARTH',
+ 'SHABDARTH_HI',
+ 'SHABDARTH_PA',
+ 'SHABDARTH_PB',
+ 'SHABDARTH_EN',
+ 'GLOSSARY',
+ 'BHAVARTH',
+ 'BHAVARTH_HI',
+ 'BHAVARTH_PA',
+ 'BHAVARTH_PB',
+ 'BHAVARTH_EN',
+ 'SARAL_BHAVARTH',
+ 'SARAL_BHAVARTH_HI',
+ 'SARAL_BHAVARTH_PA',
+ 'SARAL_BHAVARTH_PB',
+ 'SARAL_BHAVARTH_EN',
+ 'JEEVAN_SANDESH',
+ 'JEEVAN_SANDESH_HI',
+ 'JEEVAN_SANDESH_PA',
+ 'JEEVAN_SANDESH_PB',
+ 'JEEVAN_SANDESH_EN',
+ 'CHINTAN',
+ 'CHINTAN_HI',
+ 'CHINTAN_PA',
+ 'CHINTAN_PB',
+ 'CHINTAN_EN',
+ 'CONTEMPLATION',
+ 'ACHARAN',
+ 'ACHARAN_HI',
+ 'ACHARAN_PA',
+ 'ACHARAN_PB',
+ 'ACHARAN_EN',
+ 'ACHARANA',
+ 'ACHARANA_HI',
+ 'ACHARANA_PA',
+ 'ACHARANA_PB',
+ 'ACHARANA_EN',
+ 'PRACTICAL',
+ 'SAMARPAN',
+ 'SAMARPAN_HI',
+ 'SAMARPAN_PA',
+ 'SAMARPAN_PB',
+ 'SAMARPAN_EN',
+ 'PRAYER',
+ 'ENGLISH',
+ 'ENGLISH_TRANSLATION',
+ 'PRASANG',
+ 'PRASANG_HI',
+ 'PRASANG_PA',
+ 'PRASANG_PB',
+ 'PRASANG_EN',
+ 'JIGYASA',
+ 'SATGURU_VANI',
+ 'DOHA',
+ 'DEEP_INSIGHT',
+ 'DAILY_DISCIPLINE',
+ 'NOTE',
+ 'NOTE_HI',
+ 'NOTE_PA',
+ 'NOTE_PB',
+ 'NOTE_EN',
+ 'EXPLANATION',
+ 'EXPLANATION_HI',
+ 'EXPLANATION_PA',
+ 'EXPLANATION_PB',
+ 'EXPLANATION_EN',
+ 'STEP_1_MOOL_VANI',
+ 'STEP_1_ARTH_HI',
+ 'STEP_1_ARTH_PA',
+ 'STEP_1_ARTH_PB',
+ 'STEP_1_ARTH_EN',
+ 'STEP_1_PATH_VIDHI_HI',
+ 'STEP_2_SANDARBH_HI',
+ 'STEP_2_SANDARBH_PA',
+ 'STEP_2_SANDARBH_PB',
+ 'STEP_2_SANDARBH_EN',
+ 'STEP_3_SHABDARTH',
+ 'STEP_4_BHAVARTH_HI',
+ 'STEP_4_PRERNA_HI',
+ 'STEP_4_MANTHAN_HI',
+ 'STEP_5_QUIZ',
+ 'STEP_6_RAHASYA_HI',
+ 'STEP_6_NISHKARSH_HI',
+ 'STEP_7_SHIKSHA_HI',
+ 'STEP_8_SAMANANTAR',
+ 'STEP_9_CHINTAN_HI',
+ 'STEP_10_DHYAN_HI',
+ 'STEP_11_AASHIRVAD_HI',
+ 'STEP_11_SANKALP_HI',
+ 'RITUAL_STEPS',
+ 'RITUAL_STEPS_HI',
+ 'RITUAL_STEPS_PA',
+ 'RITUAL_STEPS_PB',
+ 'RITUAL_STEPS_EN',
+ 'KATHA',
+ 'KATHA_HI',
+ 'KATHA_PA',
+ 'KATHA_PB',
+ 'KATHA_EN',
+ 'BAL_SANKALP',
+ 'BAL_SANKALP_HI',
+ 'BAL_SANKALP_PA',
+ 'BAL_SANKALP_PB',
+ 'BAL_SANKALP_EN',
 ]);
 
 const COLON_KEY_REGEX =
@@ -484,7 +484,7 @@ function extractBlockExplicitChapterNum(fields: Record<string, string>, tType: s
       fields.ORDER ||
       fields.NUM ||
       fields.INDEX ||
-      '';
+ '';
   const parsed = Number(toAsciiDigits(String(raw || '').trim()));
   return Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : 0;
 }
@@ -863,7 +863,7 @@ function parseOrderNumber(fields: Record<string, string>, fallback: number): num
         fields.SHABAD_NO ||
         fields.INDEX ||
         fields.NUM ||
-        ''
+ ''
     )
   );
   return Number.isFinite(num) && num > 0 ? Math.floor(num) : fallback;
@@ -1894,7 +1894,7 @@ export async function executeSmartMultiSlotPaste(
         }
         const titleHi = purifyUlatbansiSacredSpelling(
           stripSmartPasteTags(fields.TITLE_HI || fields.TITLE || `उलटबांसी #${orderNum}`),
-          'hi'
+ 'hi'
         );
         const verseHi = stripSmartPasteTags(
           fields.MOOL_VANI || fields.DEVANAGARI || fields.BODY_HI || fields.LINES || fields.RAW_BODY || ''
@@ -1903,15 +1903,15 @@ export async function executeSmartMultiSlotPaste(
 
         const outwardHi = purifyUlatbansiCommentary(
           stripSmartPasteTags(fields.OUTWARD || fields.SHABDARTH_HI || fields.SHABDARTH || ''),
-          'hi'
+ 'hi'
         );
         const inwardHi = purifyUlatbansiCommentary(
           stripSmartPasteTags(fields.INWARD || fields.BHAVARTH_HI || fields.BHAVARTH || ''),
-          'hi'
+ 'hi'
         );
         const sadhanaHi = purifyUlatbansiCommentary(
           stripSmartPasteTags(fields.SADHANA || fields.ACHARAN_HI || fields.ACHARAN || fields.CHINTAN_HI || fields.CHINTAN || ''),
-          'hi'
+ 'hi'
         );
 
         const explicitOutwardPb = stripSmartPasteTags(fields.SHABDARTH_PA || fields.SHABDARTH_PB || '').trim();
@@ -1925,7 +1925,7 @@ export async function executeSmartMultiSlotPaste(
           titleHi,
           titlePb: purifyUlatbansiSacredSpelling(
             stripSmartPasteTags(fields.TITLE_PA || fields.TITLE_PB || devanagariToGurmukhi(titleHi)),
-            'pb'
+ 'pb'
           ),
           titleEn: purifyUlatbansiSacredSpelling(stripSmartPasteTags(fields.TITLE_EN || titleHi), 'en'),
           verseHi,
@@ -2169,7 +2169,7 @@ export async function executeSmartMultiSlotPaste(
           const keyTitle = extractItemTitleText(builtObj) || String(nextNum);
           builtObj.compositeKey = getNitnemCompositeKey(
             getScopeFromCategoryId(scopeStr),
-            `${keyTitle} #${nextNum}`
+ `${keyTitle} #${nextNum}`
           );
         }
         builtObj.id = `${slotId}-auto-${nextNum}-${Date.now()}-${idx}`;
@@ -2206,7 +2206,7 @@ export async function executeSmartMultiSlotPaste(
       summaryHi: '',
       errorHi:
         blockedNoPasteNote ||
-        'कोई सहेजने योग्य प्रविष्टि या मान्य मीडिया नहीं मिली। कृपया चयनित स्लॉट के मानक टैग्स जांचें।',
+ 'कोई सहेजने योग्य प्रविष्टि या मान्य मीडिया नहीं मिली। कृपया चयनित स्लॉट के मानक टैग्स जांचें।',
     };
   }
 

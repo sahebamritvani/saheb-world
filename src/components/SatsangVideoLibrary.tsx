@@ -72,13 +72,13 @@ const OfflineVideoPlayer: React.FC<{
   const resolvedSrc = useOfflineMediaUrl(src, '');
   if (!resolvedSrc) {
     return (
-      <div className="w-full h-full flex items-center justify-center bg-black text-amber-200/80 text-xs font-serif">
+ <div className="w-full h-full flex items-center justify-center bg-black text-amber-200/80 text-xs font-serif">
         लोड हो रहा है...
-      </div>
+ </div>
     );
   }
   return (
-    <video
+ <video
       src={resolvedSrc}
       controls
       preload="metadata"
@@ -212,7 +212,7 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
         category: mapCategoryToken(categorySource || titleRec.hi),
         speaker: purifyCommentaryText(
           autoCorrectSacredText(String(speakerSource || 'सतगुरु कबीर साहेब आश्रम')),
-          'hi'
+ 'hi'
         ),
         duration: String(durationSource || 'MP4 सत्संग'),
         description: descRec,
@@ -301,21 +301,21 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
         category: mapCategoryToken(it.category),
         speaker: purifyCommentaryText(
           autoCorrectSacredText(it.speakerOrArtist || 'सतगुरु कबीर साहेब आश्रम'),
-          'hi'
+ 'hi'
         ),
         duration: it.duration || 'MP4 सत्संग',
         description: {
           hi: purifyCommentaryText(
             autoCorrectSacredText(it.description || 'सतगुरु कबीर साहेब पावन सत्संग वीडियो दर्शन।'),
-            'hi'
+ 'hi'
           ),
           pb: purifyCommentaryText(
             sanitizePunjabiSacredText(it.description || 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਸਤਿਸੰਗ ਵੀਡੀਓ ਦਰਸ਼ਨ।'),
-            'pb'
+ 'pb'
           ),
           en: purifyCommentaryText(
             sanitizeEnglishSacredText(it.description || 'Sacred Satsang video discourse of Satguru Kabir Saheb.'),
-            'en'
+ 'en'
           ),
         },
         source: 'studio',
@@ -327,7 +327,7 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
 
   const [activeVideo, setActiveVideo] = useState<SatsangVideo | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<
-    'all' | 'bijak' | 'anurag' | 'amritvani' | 'yoga' | 'leela' | 'bookmarks'
+ 'all' | 'bijak' | 'anurag' | 'amritvani' | 'yoga' | 'leela' | 'bookmarks'
   >('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -356,7 +356,7 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
 
   const handleCopyShare = (video: SatsangVideo, e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
-    const text = `🌹 ।। सत्यनाम ।। 🌹\n\nपावन सत्संग वीडियो: ${video.title[language] || video.title.hi}\n${video.mediaUrl}\n\n।। साहेब बंदगी साहेब ।। 🙏`;
+    const text = `॥ सत्यनाम ॥\n\nपावन सत्संग वीडियो: ${video.title[language] || video.title.hi}\n${video.mediaUrl}\n\n॥ साहेब बंदगी साहेब ॥`;
     navigator.clipboard.writeText(text);
     setCopiedId(video.id);
     setTimeout(() => setCopiedId(null), 2500);
@@ -426,73 +426,73 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
   });
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6 pb-20 px-1 sm:px-0">
+ <div className="max-w-4xl mx-auto space-y-6 pb-20 px-1 sm:px-0">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-xl sm:text-2xl font-black font-serif flex items-center gap-2" style={{ color: theme.sacredMaroon }}>
-            <Tv className="w-6 h-6 text-amber-600 shrink-0" />
-            <span>
+ <div className="flex flex-wrap items-center justify-between gap-3">
+ <div>
+ <h2 className="text-xl sm:text-2xl font-black font-serif flex items-center gap-2" style={{ color: theme.sacredMaroon }}>
+ <Tv className="w-6 h-6 text-amber-600 shrink-0" />
+ <span>
               {isHi
                 ? 'पावन सत्संग वीडियो संग्रह'
                 : isPb
                 ? 'ਪਾਵਨ ਸਤਿਸੰਗ ਵੀਡੀਓ ਸੰਗ੍ਰਹਿ'
                 : 'Satsang Video Discourses'}
-            </span>
-          </h2>
-          <p className="text-xs opacity-75" style={{ color: theme.textSecondary }}>
+ </span>
+ </h2>
+ <p className="text-xs opacity-75" style={{ color: theme.textSecondary }}>
             {isHi
               ? 'सतगुरु कबीर साहेब के प्रामाणिक सत्संग MP4 वीडियो संग्रह (अनुराग सागर, बीजक, अमृतवाणी एवं सूरत-शब्द योग)'
               : isPb
               ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਪਾਵਨ ਸਤਿਸੰਗ MP4 ਵੀਡੀਓ ਸੰਗ੍ਰਹਿ (ਅਨੁਰਾਗ ਸਾਗਰ, ਬੀਜਕ, ਅੰਮ੍ਰਿਤਬਾਣੀ ਤੇ ਸੁਰਤ-ਸ਼ਬਦ ਯੋਗ)'
               : 'Authentic Offline MP4 Satsang video discourses on Satguru Kabir Saheb’s teachings'}
-          </p>
-        </div>
+ </p>
+ </div>
 
-        <div className="flex items-center gap-2 flex-wrap">
+ <div className="flex items-center gap-2 flex-wrap">
           {isAdmin && (
-            <button
+ <button
               type="button"
               onClick={() => setShowAddForm((p) => !p)}
               className="min-h-[40px] px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm cursor-pointer transition"
             >
-              <Plus className="w-4 h-4" />
-              <span>{isHi ? 'नया वीडियो जोड़ें (Admin)' : isPb ? 'ਨਵਾਂ ਵੀਡੀਓ ਜੋੜੋ' : 'Add Video'}</span>
-            </button>
+ <Plus className="w-4 h-4" />
+ <span>{isHi ? 'नया वीडियो जोड़ें (Admin)' : isPb ? 'ਨਵਾਂ ਵੀਡੀਓ ਜੋੜੋ' : 'Add Video'}</span>
+ </button>
           )}
-        </div>
-      </div>
+ </div>
+ </div>
 
       {adminStatusMsg && (
-        <div
+ <div
           className="p-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 text-xs font-bold text-center"
           style={{ color: theme.textPrimary }}
         >
           {adminStatusMsg}
-        </div>
+ </div>
       )}
 
       {/* Admin-Only Video Upload Drawer */}
       {isAdmin && showAddForm && (
-        <form
+ <form
           onSubmit={handleAdminPublishVideo}
           className="p-5 rounded-3xl border-2 border-emerald-500/40 space-y-3.5 shadow-lg"
           style={{ backgroundColor: theme.cardBg }}
         >
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              <h3 className="text-sm font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="flex items-center justify-between">
+ <div className="flex items-center gap-2">
+ <ShieldCheck className="w-4 h-4 text-emerald-600" />
+ <h3 className="text-sm font-black font-serif" style={{ color: theme.sacredMaroon }}>
                 नया सत्संग वीडियो जोड़ें / अपलोड करें (Admin Only)
-              </h3>
-            </div>
-            <button type="button" onClick={() => setShowAddForm(false)} className="p-1.5 rounded-lg hover:bg-black/10 cursor-pointer">
-              <X className="w-4 h-4" />
-            </button>
-          </div>
+ </h3>
+ </div>
+ <button type="button" onClick={() => setShowAddForm(false)} className="p-1.5 rounded-lg hover:bg-black/10 cursor-pointer">
+ <X className="w-4 h-4" />
+ </button>
+ </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+ <input
               type="text"
               required
               value={videoTitle}
@@ -501,19 +501,19 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
               className="w-full px-3 py-2 rounded-xl border text-xs font-bold outline-none"
               style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder, color: theme.textPrimary }}
             />
-            <select
+ <select
               value={videoCategory}
               onChange={(e) => setVideoCategory(e.target.value as SatsangVideo['category'])}
               className="w-full px-3 py-2 rounded-xl border text-xs font-bold outline-none"
               style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder, color: theme.textPrimary }}
             >
-              <option value="anurag">अनुराग सागर (Anurag Sagar)</option>
-              <option value="bijak">बीजक विचार (Bijak)</option>
-              <option value="amritvani">अमृतवाणी (Amritvani)</option>
-              <option value="yoga">सूरत-शब्द योग (Surat Shabad)</option>
-              <option value="leela">जीवन लीला (Divine Leela)</option>
-            </select>
-            <input
+ <option value="anurag">अनुराग सागर (Anurag Sagar)</option>
+ <option value="bijak">बीजक विचार (Bijak)</option>
+ <option value="amritvani">अमृतवाणी (Amritvani)</option>
+ <option value="yoga">सूरत-शब्द योग (Surat Shabad)</option>
+ <option value="leela">जीवन लीला (Divine Leela)</option>
+ </select>
+ <input
               type="text"
               value={videoSpeaker}
               onChange={(e) => setVideoSpeaker(e.target.value)}
@@ -521,7 +521,7 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
               className="w-full px-3 py-2 rounded-xl border text-xs outline-none"
               style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder, color: theme.textPrimary }}
             />
-            <input
+ <input
               type="text"
               value={videoDuration}
               onChange={(e) => setVideoDuration(e.target.value)}
@@ -529,9 +529,9 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
               className="w-full px-3 py-2 rounded-xl border text-xs font-mono outline-none"
               style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder, color: theme.textPrimary }}
             />
-          </div>
+ </div>
 
-          <textarea
+ <textarea
             rows={2}
             value={videoDescription}
             onChange={(e) => setVideoDescription(e.target.value)}
@@ -540,10 +540,10 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
             style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder, color: theme.textPrimary }}
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
-            <div className="flex items-center gap-2">
-              <Link2 className="w-4 h-4 text-amber-600 shrink-0" />
-              <input
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+ <div className="flex items-center gap-2">
+ <Link2 className="w-4 h-4 text-amber-600 shrink-0" />
+ <input
                 type="text"
                 value={videoUrlOrYt}
                 onChange={(e) => setVideoUrlOrYt(e.target.value)}
@@ -551,35 +551,35 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
                 className="w-full px-3 py-2 rounded-xl border text-xs outline-none"
                 style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder, color: theme.textPrimary }}
               />
-            </div>
+ </div>
 
-            <label className="flex items-center gap-2 px-3 py-2 rounded-xl border border-dashed border-amber-500/50 cursor-pointer text-xs font-bold hover:bg-amber-500/10">
-              <Upload className="w-4 h-4 text-amber-600 shrink-0" />
-              <span className="truncate">{videoFile ? videoFile.name : 'या MP4/WebM वीडियो फ़ाइल चुनें'}</span>
-              <input
+ <label className="flex items-center gap-2 px-3 py-2 rounded-xl border border-dashed border-amber-500/50 cursor-pointer text-xs font-bold hover:bg-amber-500/10">
+ <Upload className="w-4 h-4 text-amber-600 shrink-0" />
+ <span className="truncate">{videoFile ? videoFile.name : 'या MP4/WebM वीडियो फ़ाइल चुनें'}</span>
+ <input
                 type="file"
                 accept="video/mp4,video/webm,video/*"
                 className="hidden"
                 onChange={(e) => setVideoFile(e.target.files?.[0] || null)}
               />
-            </label>
-          </div>
+ </label>
+ </div>
 
-          <button
+ <button
             type="submit"
             disabled={isPublishing || (!videoFile && !videoUrlOrYt.trim())}
             className="w-full min-h-[44px] py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md disabled:opacity-50 cursor-pointer transition"
           >
             {isPublishing ? 'अपलोड हो रहा है...' : '☁️ सभी भक्तों के लिए वीडियो प्रकाशित करें'}
-          </button>
-        </form>
+ </button>
+ </form>
       )}
 
       {/* Search & Categories */}
-      <div className="space-y-3">
-        <div className="relative">
-          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50" />
-          <input
+ <div className="space-y-3">
+ <div className="relative">
+ <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50" />
+ <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -593,10 +593,10 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
             className="w-full pl-10 pr-4 py-2.5 rounded-xl border text-sm outline-none shadow-xs"
             style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder, color: theme.textPrimary }}
           />
-        </div>
+ </div>
 
         {/* Category Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+ <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
           {[
             { id: 'all', label: isHi ? 'सभी सत्संग' : isPb ? 'ਸਾਰੇ ਸਤਿਸੰਗ' : 'All Discourses' },
             {
@@ -611,7 +611,7 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
           ].map((cat) => {
             const isSelected = selectedCategory === cat.id;
             return (
-              <button
+ <button
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(cat.id as typeof selectedCategory)}
@@ -623,71 +623,71 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
                 className="px-3.5 py-1.5 rounded-full border text-xs font-bold whitespace-nowrap cursor-pointer transition shadow-2xs backdrop-blur-md"
               >
                 {cat.label}
-              </button>
+ </button>
             );
           })}
-        </div>
-      </div>
+ </div>
+ </div>
 
       {/* Embedded Theater Player OR Written Satsang Pravachan Reader Modal */}
       {activeVideo && typeof document !== 'undefined' && createPortal(
-        <div
+ <div
           className="saheb-modal-backdrop z-[120] bg-black/85 backdrop-blur-sm"
           onClick={() => setActiveVideo(null)}
         >
-          <div
+ <div
             className="saheb-modal-dialog border shadow-2xl backdrop-blur-xl"
             style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-4 py-3 border-b shrink-0" style={{ borderColor: theme.cardBorder }}>
-              <div className="flex items-center gap-2 truncate pr-2">
-                <Video className="w-5 h-5 text-amber-600 shrink-0" />
-                <h4 className="font-bold text-sm sm:text-base font-serif truncate" style={{ color: theme.textPrimary }}>
+ <div className="flex items-center justify-between px-4 py-3 border-b shrink-0" style={{ borderColor: theme.cardBorder }}>
+ <div className="flex items-center gap-2 truncate pr-2">
+ <Video className="w-5 h-5 text-amber-600 shrink-0" />
+ <h4 className="font-bold text-sm sm:text-base font-serif truncate" style={{ color: theme.textPrimary }}>
                   {activeVideo.title[language] || activeVideo.title.hi}
-                </h4>
-              </div>
-              <button
+ </h4>
+ </div>
+ <button
                 type="button"
                 onClick={() => setActiveVideo(null)}
                 className="p-1.5 rounded-full border border-black/10 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer shrink-0"
               >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
+ <X className="w-5 h-5" />
+ </button>
+ </div>
 
-            <div className="saheb-modal-body !p-0">
-              <div className="relative aspect-video w-full bg-black">
-                <OfflineVideoPlayer
+ <div className="saheb-modal-body !p-0">
+ <div className="relative aspect-video w-full bg-black">
+ <OfflineVideoPlayer
                   src={activeVideo.mediaUrl}
                   className="w-full h-full object-contain bg-black"
                 />
-              </div>
+ </div>
 
-              <div className="p-4 space-y-2">
-                <span className="font-mono text-xs text-amber-700 dark:text-amber-300 font-bold block">
+ <div className="p-4 space-y-2">
+ <span className="font-mono text-xs text-amber-700 dark:text-amber-300 font-bold block">
                   {activeVideo.duration} • {activeVideo.speaker}
-                </span>
-                <p className="text-xs leading-relaxed opacity-85 font-serif" style={{ color: theme.textSecondary }}>
+ </span>
+ <p className="text-xs leading-relaxed opacity-85 font-serif" style={{ color: theme.textSecondary }}>
                   {activeVideo.description[language] || activeVideo.description.hi}
-                </p>
-              </div>
-            </div>
+ </p>
+ </div>
+ </div>
 
-            <div className="px-4 py-3 border-t flex items-center justify-between gap-2 shrink-0" style={{ borderColor: theme.cardBorder }}>
-              <div className="flex items-center gap-2">
-                <button
+ <div className="px-4 py-3 border-t flex items-center justify-between gap-2 shrink-0" style={{ borderColor: theme.cardBorder }}>
+ <div className="flex items-center gap-2">
+ <button
                   type="button"
                   onClick={() => toggleBookmark(activeVideo.id)}
                   className="px-3 py-2 rounded-xl border flex items-center gap-1.5 cursor-pointer hover:bg-amber-500/10 text-xs font-bold"
                   style={{ borderColor: theme.cardBorder }}
                 >
                   {bookmarkedVideoIds.includes(activeVideo.id) ? (
-                    <BookmarkCheck className="w-4 h-4 text-amber-600" />
+ <BookmarkCheck className="w-4 h-4 text-amber-600" />
                   ) : (
-                    <Bookmark className="w-4 h-4 opacity-50" />
+ <Bookmark className="w-4 h-4 opacity-50" />
                   )}
-                  <span>
+ <span>
                     {bookmarkedVideoIds.includes(activeVideo.id)
                       ? isHi
                         ? 'सहेजा गया'
@@ -699,17 +699,17 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
                       : isPb
                       ? 'ਬੁੱਕਮਾਰਕ'
                       : 'Bookmark'}
-                  </span>
-                </button>
+ </span>
+ </button>
 
-                <button
+ <button
                   type="button"
                   onClick={() => handleCopyShare(activeVideo)}
                   className="px-3 py-2 rounded-xl border flex items-center gap-1.5 cursor-pointer hover:bg-amber-500/10 text-xs font-bold"
                   style={{ borderColor: theme.cardBorder }}
                 >
                   {copiedId === activeVideo.id ? <Check className="w-4 h-4 text-green-600" /> : <Share2 className="w-4 h-4 opacity-50" />}
-                  <span>
+ <span>
                     {copiedId === activeVideo.id
                       ? isHi
                         ? 'कॉपी हुआ'
@@ -721,36 +721,36 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
                       : isPb
                       ? 'ਸਾਂਝਾ ਕਰੋ'
                       : 'Share'}
-                  </span>
-                </button>
-              </div>
+ </span>
+ </button>
+ </div>
 
-              <button
+ <button
                 type="button"
                 onClick={() => setActiveVideo(null)}
                 className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition cursor-pointer"
               >
                 {isHi ? 'बंद करें' : isPb ? 'ਬੰਦ ਕਰੋ' : 'Close'}
-              </button>
-            </div>
-          </div>
-        </div>,
+ </button>
+ </div>
+ </div>
+ </div>,
         document.body
       )}
 
       {/* Videos & Summaries Grid / Clean Offline Empty State */}
       {filteredVideos.length === 0 ? (
-        <div
+ <div
           style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
           className="p-8 sm:p-12 text-center rounded-3xl border-2 space-y-3 shadow-xs"
         >
-          <div className="w-16 h-16 mx-auto rounded-full bg-amber-500/10 flex items-center justify-center text-amber-600">
-            <Tv className="w-8 h-8 opacity-50" />
-          </div>
-          <h3 className="font-serif font-bold text-base sm:text-lg" style={{ color: theme.sacredMaroon }}>
+ <div className="w-16 h-16 mx-auto rounded-full bg-amber-500/10 flex items-center justify-center text-amber-600">
+ <Tv className="w-8 h-8 opacity-50" />
+ </div>
+ <h3 className="font-serif font-bold text-base sm:text-lg" style={{ color: theme.sacredMaroon }}>
             {isHi ? 'पावन सत्संग वीडियो संग्रह' : isPb ? 'ਪਾਵਨ ਸਤਿਸੰਗ ਵੀਡੀਓ ਸੰਗ੍ਰਹਿ' : 'Satsang Video Discourses'}
-          </h3>
-          <p className="text-xs sm:text-sm max-w-md mx-auto leading-relaxed font-serif" style={{ color: theme.textSecondary }}>
+ </h3>
+ <p className="text-xs sm:text-sm max-w-md mx-auto leading-relaxed font-serif" style={{ color: theme.textSecondary }}>
             {selectedCategory === 'bookmarks'
               ? isHi
                 ? 'अभी कोई सत्संग बुकमार्क नहीं किया गया है। किसी भी सत्संग कार्ड पर ⭐ बुकमार्क बटन दबाकर उसे यहाँ सहेजें।'
@@ -758,93 +758,93 @@ export const SatsangVideoLibrary: React.FC<SatsangVideoLibraryProps> = ({ langua
                 ? 'ਹਾਲੇ ਕੋਈ ਸਤਿਸੰਗ ਬੁੱਕਮਾਰਕ ਨਹੀਂ ਕੀਤਾ ਗਿਆ ਹੈ।'
                 : 'No Satsang discourses have been bookmarked yet.'
               : isHi
-              ? '🪷 अभी कोई सत्संग वीडियो लोड नहीं है। एडमिन पैनल (Slot #32 या Media Studio) से डिवाइस वीडियो फ़ाइल अपलोड करते ही वे यहाँ ऑफ़लाइन उपलब्ध होंगे।'
+              ? 'अभी कोई सत्संग वीडियो लोड नहीं है। एडमिन पैनल (Slot #32 या Media Studio) से डिवाइस वीडियो फ़ाइल अपलोड करते ही वे यहाँ ऑफ़लाइन उपलब्ध होंगे।'
               : isPb
-              ? '🪷 ਹਾਲੇ ਕੋਈ ਸਤਿਸੰਗ ਵੀਡੀਓ ਲੋਡ ਨਹੀਂ ਹੈ। ਐਡਮਿਨ ਪੈਨਲ (Slot #32 ਜਾਂ Media Studio) ਤੋਂ ਵੀਡੀਓ ਫ਼ਾਈਲ ਅਪਲੋਡ ਕਰਦਿਆਂ ਹੀ ਉਹ ਇੱਥੇ ਉਪਲਬਧ ਹੋਣਗੇ।'
-              : '🪷 No Satsang videos are loaded yet. Upload MP4/WebM video files via Admin Panel (Slot #32 or Media Studio) to play them offline here.'}
-          </p>
-        </div>
+              ? 'ਹਾਲੇ ਕੋਈ ਸਤਿਸੰਗ ਵੀਡੀਓ ਲੋਡ ਨਹੀਂ ਹੈ। ਐਡਮਿਨ ਪੈਨਲ (Slot #32 ਜਾਂ Media Studio) ਤੋਂ ਵੀਡੀਓ ਫ਼ਾਈਲ ਅਪਲੋਡ ਕਰਦਿਆਂ ਹੀ ਉਹ ਇੱਥੇ ਉਪਲਬਧ ਹੋਣਗੇ।'
+              : 'No Satsang videos are loaded yet. Upload MP4/WebM video files via Admin Panel (Slot #32 or Media Studio) to play them offline here.'}
+ </p>
+ </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {filteredVideos.map((video) => {
             const isBookmarked = bookmarkedVideoIds.includes(video.id);
             return (
-              <motion.div
+ <motion.div
                 key={video.id}
                 whileHover={{ scale: 1.01 }}
                 className="p-4 rounded-3xl border space-y-3 transition shadow-sm hover:shadow-md flex flex-col justify-between"
                 style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
               >
-                <div className="space-y-2.5">
+ <div className="space-y-2.5">
                   {/* Clean HTML5 <video controls preload="metadata"> resolving offline-media:// blobs */}
-                  <div className="aspect-video w-full rounded-2xl bg-black relative overflow-hidden shadow-inner">
-                    <OfflineVideoPlayer
+ <div className="aspect-video w-full rounded-2xl bg-black relative overflow-hidden shadow-inner">
+ <OfflineVideoPlayer
                       src={video.mediaUrl}
                       onClick={(e) => e.stopPropagation()}
                       className="w-full h-full object-contain bg-black"
                     />
-                    <button
+ <button
                       type="button"
                       onClick={() => setActiveVideo(video)}
                       aria-label={isHi ? 'बड़ा दृश्य खोलें' : isPb ? 'ਵੱਡਾ ਦ੍ਰਿਸ਼ ਖੋਲ੍ਹੋ' : 'Open Theater View'}
                       title={isHi ? 'बड़ा दृश्य खोलें' : isPb ? 'ਵੱਡਾ ਦ੍ਰਿਸ਼ ਖੋਲ੍ਹੋ' : 'Open Theater View'}
                       className="absolute top-2 right-2 p-1.5 rounded-lg bg-black/65 hover:bg-black/85 text-white transition cursor-pointer"
                     >
-                      <Maximize2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
+ <Maximize2 className="w-3.5 h-3.5" />
+ </button>
+ </div>
 
-                  <div onClick={() => setActiveVideo(video)} className="cursor-pointer">
-                    <div className="flex items-center justify-between gap-2 mb-1">
-                      <span className="px-2 py-0.5 rounded-md bg-amber-600/15 text-amber-800 dark:text-amber-300 text-[10px] font-mono font-bold">
+ <div onClick={() => setActiveVideo(video)} className="cursor-pointer">
+ <div className="flex items-center justify-between gap-2 mb-1">
+ <span className="px-2 py-0.5 rounded-md bg-amber-600/15 text-amber-800 dark:text-amber-300 text-[10px] font-mono font-bold">
                         {video.duration}
-                      </span>
-                    </div>
-                    <h3 className="font-bold text-sm sm:text-base font-serif line-clamp-2 leading-snug" style={{ color: theme.textPrimary }}>
+ </span>
+ </div>
+ <h3 className="font-bold text-sm sm:text-base font-serif line-clamp-2 leading-snug" style={{ color: theme.textPrimary }}>
                       {video.title[language] || video.title.hi}
-                    </h3>
-                    <p className="text-xs opacity-75 line-clamp-2 mt-1" style={{ color: theme.textSecondary }}>
+ </h3>
+ <p className="text-xs opacity-75 line-clamp-2 mt-1" style={{ color: theme.textSecondary }}>
                       {video.description[language] || video.description.hi}
-                    </p>
-                  </div>
-                </div>
+ </p>
+ </div>
+ </div>
 
-                <div className="flex items-center justify-between pt-2 border-t text-[11px]" style={{ borderColor: theme.cardBorder }}>
-                  <span className="opacity-60 font-medium truncate pr-2">{video.speaker}</span>
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <button
+ <div className="flex items-center justify-between pt-2 border-t text-[11px]" style={{ borderColor: theme.cardBorder }}>
+ <span className="opacity-60 font-medium truncate pr-2">{video.speaker}</span>
+ <div className="flex items-center gap-1.5 shrink-0">
+ <button
                       type="button"
                       onClick={(e) => toggleBookmark(video.id, e)}
                       className="p-1.5 rounded-lg border border-black/5 hover:bg-black/5 cursor-pointer"
                       title={isBookmarked ? 'बुकमार्क हटाएँ' : 'बुकमार्क करें'}
                     >
                       {isBookmarked ? <BookmarkCheck className="w-3.5 h-3.5 text-amber-600" /> : <Bookmark className="w-3.5 h-3.5 opacity-50" />}
-                    </button>
-                    <button
+ </button>
+ <button
                       type="button"
                       onClick={(e) => handleCopyShare(video, e)}
                       className="p-1.5 rounded-lg border border-black/5 hover:bg-black/5 cursor-pointer"
                       title="Share"
                     >
-                      <Share2 className="w-3.5 h-3.5 opacity-50" />
-                    </button>
+ <Share2 className="w-3.5 h-3.5 opacity-50" />
+ </button>
                     {isAdmin && video.source === 'studio' && (
-                      <button
+ <button
                         type="button"
                         onClick={(e) => handleAdminDeleteVideo(e, video.id)}
                         className="p-1.5 rounded-lg border border-red-500/20 text-red-600 hover:bg-red-500/10 cursor-pointer"
                         title="एडमिन: वीडियो हटाएँ"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
+ <Trash2 className="w-3.5 h-3.5" />
+ </button>
                     )}
-                  </div>
-                </div>
-              </motion.div>
+ </div>
+ </div>
+ </motion.div>
             );
           })}
-        </div>
+ </div>
       )}
-    </div>
+ </div>
   );
 };

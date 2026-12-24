@@ -113,16 +113,16 @@ export interface RestoreBackupResult {
 const REDUNDANT_LS_EXACT_KEYS = new Set([
   SAHEB_LOCAL_STORAGE_KEY,
   SAHEB_LEGACY_CONSOLIDATED_KEY,
-  'sahebworld_custom_darshan_image',
+ 'sahebworld_custom_darshan_image',
   GALLERY_LS_KEY,
   WALLPAPER_PHOTO_LS_KEY,
 ]);
 
 const ARRAY_MERGE_LS_KEYS = new Set([
-  'sahebworld_diary_entries',
-  'sahebworld_sacred_bookmarks',
-  'sahebworld_custom_dhun_playlists',
-  'saheb_leelas_read',
+ 'sahebworld_diary_entries',
+ 'sahebworld_sacred_bookmarks',
+ 'sahebworld_custom_dhun_playlists',
+ 'saheb_leelas_read',
 ]);
 
 function extractItemTitleText(item: Record<string, unknown>): string {
@@ -585,106 +585,106 @@ function mergeArrayLocalStorageValue(key: string, incomingRaw: string): string {
 }
 
 const COMMENTARY_FIELD_KEYS = new Set([
-  'bhavarth',
-  'meaning',
-  'translation',
-  'commentary',
-  'explanation',
-  'context',
-  'summary',
-  'lifeMessage',
-  'chintan',
-  'acharana',
-  'acharan',
-  'samarpan',
-  'steek',
-  'shabdarth',
-  'subtitle',
-  'note',
-  'katha',
-  'balSankalp',
-  'question',
-  'options',
-  'sahebVaniArth',
-  'hindiMeaning',
-  'meaningHi',
-  'bhavarthHi',
-  'bhavarthPb',
-  'bhavarthEn',
-  'bhavarth_hi',
-  'bhavarth_pb',
-  'bhavarth_en',
-  'englishTranslation',
-  'translationEn',
-  'practicalSadhanaHi',
-  'practicalSadhanaPb',
-  'practicalSadhanaEn',
-  'step1ArthHi',
-  'step1ArthPb',
-  'step1ArthEn',
-  'step1PathVidhiHi',
-  'step2SandarbhHi',
-  'step2SandarbhPb',
-  'step2SandarbhEn',
-  'step4BhavarthHi',
-  'step4PrernaHi',
-  'step4ManthanHi',
-  'step6RahasyaHi',
-  'step6NishkarshHi',
-  'step7ShikshaHi',
-  'step8Samanantar',
-  'step9ChintanHi',
-  'step10DhyanHi',
-  'step11AashirvadHi',
-  'step11SankalpHi',
+ 'bhavarth',
+ 'meaning',
+ 'translation',
+ 'commentary',
+ 'explanation',
+ 'context',
+ 'summary',
+ 'lifeMessage',
+ 'chintan',
+ 'acharana',
+ 'acharan',
+ 'samarpan',
+ 'steek',
+ 'shabdarth',
+ 'subtitle',
+ 'note',
+ 'katha',
+ 'balSankalp',
+ 'question',
+ 'options',
+ 'sahebVaniArth',
+ 'hindiMeaning',
+ 'meaningHi',
+ 'bhavarthHi',
+ 'bhavarthPb',
+ 'bhavarthEn',
+ 'bhavarth_hi',
+ 'bhavarth_pb',
+ 'bhavarth_en',
+ 'englishTranslation',
+ 'translationEn',
+ 'practicalSadhanaHi',
+ 'practicalSadhanaPb',
+ 'practicalSadhanaEn',
+ 'step1ArthHi',
+ 'step1ArthPb',
+ 'step1ArthEn',
+ 'step1PathVidhiHi',
+ 'step2SandarbhHi',
+ 'step2SandarbhPb',
+ 'step2SandarbhEn',
+ 'step4BhavarthHi',
+ 'step4PrernaHi',
+ 'step4ManthanHi',
+ 'step6RahasyaHi',
+ 'step6NishkarshHi',
+ 'step7ShikshaHi',
+ 'step8Samanantar',
+ 'step9ChintanHi',
+ 'step10DhyanHi',
+ 'step11AashirvadHi',
+ 'step11SankalpHi',
 ]);
 
 const VERBATIM_LOCALIZED_KEY_ONLY_FIELDS = new Set([
-  'lines',
-  'title',
-  'chapterTitle',
-  'moolVani',
-  'moolDevanagari',
-  'moolGurmukhi',
-  'body',
+ 'lines',
+ 'title',
+ 'chapterTitle',
+ 'moolVani',
+ 'moolDevanagari',
+ 'moolGurmukhi',
+ 'body',
 ]);
 
 const METADATA_ENVELOPE_KEYS = new Set([
-  'app',
-  'appName',
-  'domain',
-  'origin',
-  'version',
-  'schemaVersion',
-  'exportedAt',
-  'timestamp',
-  'totalCanonicalSlots',
-  'source',
-  'createdAt',
-  'updatedAt',
-  'description',
-  'notes',
+ 'app',
+ 'appName',
+ 'domain',
+ 'origin',
+ 'version',
+ 'schemaVersion',
+ 'exportedAt',
+ 'timestamp',
+ 'totalCanonicalSlots',
+ 'source',
+ 'createdAt',
+ 'updatedAt',
+ 'description',
+ 'notes',
 ]);
 
 const CONTAINER_ENVELOPE_KEYS = new Set([
-  'slots',
-  'records',
-  'vaniRecords',
-  'customVani',
-  'data',
-  'deletedKeys',
-  'deletedIds',
-  'nitnem',
-  'images',
-  'localStorage',
-  'bookmarks',
-  'diary',
-  'malaCount',
-  'lastRead',
-  'settings',
-  'items',
-  'chapters',
-  'sections',
+ 'slots',
+ 'records',
+ 'vaniRecords',
+ 'customVani',
+ 'data',
+ 'deletedKeys',
+ 'deletedIds',
+ 'nitnem',
+ 'images',
+ 'localStorage',
+ 'bookmarks',
+ 'diary',
+ 'malaCount',
+ 'lastRead',
+ 'settings',
+ 'items',
+ 'chapters',
+ 'sections',
 ]);
 
 function stripBomAndTrim(raw: string): string {
@@ -858,28 +858,28 @@ function isDeterministicRecordKey(key: string): boolean {
 
 function looksLikeVaniOrSlotRecord(obj: Record<string, unknown>): boolean {
   return (
-    'lines' in obj ||
-    'moolVani' in obj ||
-    'moolDevanagari' in obj ||
-    'mool' in obj ||
-    'mool_vani' in obj ||
-    'bhavarth' in obj ||
-    'sahebVaniArth' in obj ||
-    'hindiMeaning' in obj ||
-    'verses' in obj ||
-    'doha' in obj ||
-    'sakhi' in obj ||
-    'shabad' in obj ||
-    'title' in obj ||
-    'text' in obj ||
-    'content' in obj ||
-    'body' in obj ||
-    'bodyHi' in obj ||
-    'question' in obj ||
-    'rawJson' in obj ||
-    'overrides' in obj ||
-    'deletedIds' in obj ||
-    'deletedKeys' in obj
+ 'lines' in obj ||
+ 'moolVani' in obj ||
+ 'moolDevanagari' in obj ||
+ 'mool' in obj ||
+ 'mool_vani' in obj ||
+ 'bhavarth' in obj ||
+ 'sahebVaniArth' in obj ||
+ 'hindiMeaning' in obj ||
+ 'verses' in obj ||
+ 'doha' in obj ||
+ 'sakhi' in obj ||
+ 'shabad' in obj ||
+ 'title' in obj ||
+ 'text' in obj ||
+ 'content' in obj ||
+ 'body' in obj ||
+ 'bodyHi' in obj ||
+ 'question' in obj ||
+ 'rawJson' in obj ||
+ 'overrides' in obj ||
+ 'deletedIds' in obj ||
+ 'deletedKeys' in obj
   );
 }
 
@@ -936,13 +936,13 @@ function inferSlotNumberFromItem(
   }
 
   if (
-    'doha' in item ||
-    'sakhi' in item ||
-    'sakhiNumber' in item ||
-    'sakhiNo' in item ||
-    'sahebVaniArth' in item ||
-    'lines' in item ||
-    'bhavarth' in item
+ 'doha' in item ||
+ 'sakhi' in item ||
+ 'sakhiNumber' in item ||
+ 'sakhiNo' in item ||
+ 'sahebVaniArth' in item ||
+ 'lines' in item ||
+ 'bhavarth' in item
   ) {
     return 2;
   }

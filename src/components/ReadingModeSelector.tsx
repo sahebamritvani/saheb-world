@@ -101,7 +101,7 @@ export const READING_MODES_LIST: ReadingMode[] = [
   },
   {
     id: 'larivaar',
-    icon: '🪷',
+    icon: '✦',
     titleHi: '५. लारीवार अखंड पाठ',
     titlePb: '੫. ਲਾਰੀਵਾਰ ਅਖੰਡ ਪਾਠ',
     titleEn: '5. Larivaar Unbroken Text',
@@ -149,7 +149,7 @@ export const READING_MODES_LIST: ReadingMode[] = [
   },
   {
     id: 'akhand',
-    icon: '🔱',
+    icon: '✦',
     titleHi: '९. अखंड पाठ मोड (Akhand Path)',
     titlePb: '੯. ਅਖੰਡ ਪਾਠ ਮੋਡ (Akhand Path)',
     titleEn: '9. Akhand Path Mode',
@@ -190,14 +190,14 @@ export const ReadingModeSelector: React.FC<ReadingModeSelectorProps> = ({
   };
 
   return (
-    <div className="w-full space-y-4">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+ <div className="w-full space-y-4">
+ <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         {READING_MODES_LIST.map((mode) => {
           const { title, desc } = getLocalizedTexts(mode);
           const active = isModeActive(mode.id);
 
           return (
-            <button
+ <button
               key={mode.id}
               type="button"
               onClick={() => {
@@ -210,37 +210,37 @@ export const ReadingModeSelector: React.FC<ReadingModeSelectorProps> = ({
                   : 'bg-white/80 dark:bg-zinc-800/80 border-gray-200 dark:border-zinc-700 text-gray-800 dark:text-gray-200 hover:border-amber-400 hover:scale-[1.01]'
               }`}
             >
-              <div className="flex items-start gap-2.5 w-full">
+ <div className="flex items-start gap-2.5 w-full">
                 {/* Simulated Mode Visual Preview */}
-                <div className={`w-12 h-12 rounded-xl shrink-0 ${mode.previewBg} border border-amber-500/10 flex flex-col items-center justify-center relative overflow-hidden shadow-inner`}>
+ <div className={`w-12 h-12 rounded-xl shrink-0 ${mode.previewBg} border border-amber-500/10 flex flex-col items-center justify-center relative overflow-hidden shadow-inner`}>
                   {/* Mode Icon */}
-                  <span className="text-xl relative z-10">{mode.icon}</span>
+ <span className="text-xl relative z-10">{mode.icon}</span>
                   {/* Animated Simulated Dots/Lines representing text content */}
-                  <div className="absolute inset-x-1 bottom-1.5 flex flex-col gap-0.5 opacity-60">
-                    <div className={`h-1 rounded-full ${mode.previewDotColor} w-[80%] mx-auto`} />
-                    <div className={`h-1 rounded-full ${mode.previewDotColor} w-[60%] mx-auto`} />
-                  </div>
-                </div>
+ <div className="absolute inset-x-1 bottom-1.5 flex flex-col gap-0.5 opacity-60">
+ <div className={`h-1 rounded-full ${mode.previewDotColor} w-[80%] mx-auto`} />
+ <div className={`h-1 rounded-full ${mode.previewDotColor} w-[60%] mx-auto`} />
+ </div>
+ </div>
 
-                <div className="min-w-0 flex-1">
-                  <span className="font-serif font-black text-xs sm:text-sm block truncate leading-tight">
+ <div className="min-w-0 flex-1">
+ <span className="font-serif font-black text-xs sm:text-sm block truncate leading-tight">
                     {title}
-                  </span>
-                  <p className={`text-[10px] font-serif block mt-1 leading-snug line-clamp-2 ${active ? 'text-amber-100' : 'text-gray-500 dark:text-gray-400'}`}>
+ </span>
+ <p className={`text-[10px] font-serif block mt-1 leading-snug line-clamp-2 ${active ? 'text-amber-100' : 'text-gray-500 dark:text-gray-400'}`}>
                     {desc}
-                  </p>
-                </div>
-              </div>
+ </p>
+ </div>
+ </div>
 
               {active && (
-                <div className="absolute top-2 right-2 w-4 h-4 rounded-full bg-white text-amber-800 flex items-center justify-center text-[10px] font-bold shadow-xs">
+ <div className="absolute top-2 right-2 w-4 h-4 rounded-full bg-white text-amber-800 flex items-center justify-center text-[10px] font-bold shadow-xs">
                   ✓
-                </div>
+ </div>
               )}
-            </button>
+ </button>
           );
         })}
-      </div>
-    </div>
+ </div>
+ </div>
   );
 };

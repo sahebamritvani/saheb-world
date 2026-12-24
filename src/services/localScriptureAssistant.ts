@@ -270,10 +270,10 @@ function buildExpandedTerms(rawQuery: string): {
 } {
   const normalized = normalizeText(rawQuery);
   const stopWords = new Set([
-    'का', 'के', 'की', 'को', 'में', 'से', 'पर', 'है', 'हैं', 'हूँ', 'हो', 'और', 'या', 'क्या', 'कैसे', 'क्यों',
-    'कब', 'करें', 'करने', 'वाला', 'लिए', 'नहीं', 'मेरा', 'मेरी', 'मेरे', 'हम', 'अपने', 'बताएं', 'बताओ',
-    'ਦਾ', 'ਦੇ', 'ਦੀ', 'ਨੂੰ', 'ਵਿੱਚ', 'ਤੋਂ', 'ਉੱਤੇ', 'ਹੈ', 'ਹਨ', 'ਅਤੇ', 'ਕੀ', 'ਕਿਵੇਂ', 'ਲਈ',
-    'the', 'is', 'am', 'are', 'to', 'of', 'in', 'for', 'how', 'what', 'why', 'when', 'do', 'does', 'a', 'an', 'my', 'i', 'me', 'about', 'with',
+ 'का', 'के', 'की', 'को', 'में', 'से', 'पर', 'है', 'हैं', 'हूँ', 'हो', 'और', 'या', 'क्या', 'कैसे', 'क्यों',
+ 'कब', 'करें', 'करने', 'वाला', 'लिए', 'नहीं', 'मेरा', 'मेरी', 'मेरे', 'हम', 'अपने', 'बताएं', 'बताओ',
+ 'ਦਾ', 'ਦੇ', 'ਦੀ', 'ਨੂੰ', 'ਵਿੱਚ', 'ਤੋਂ', 'ਉੱਤੇ', 'ਹੈ', 'ਹਨ', 'ਅਤੇ', 'ਕੀ', 'ਕਿਵੇਂ', 'ਲਈ',
+ 'the', 'is', 'am', 'are', 'to', 'of', 'in', 'for', 'how', 'what', 'why', 'when', 'do', 'does', 'a', 'an', 'my', 'i', 'me', 'about', 'with',
   ]);
 
   const rawTokens = normalized.split(' ').filter((w) => w.length >= 2 && !stopWords.has(w));
@@ -512,10 +512,10 @@ export async function searchOfflineScriptures(
       query: '',
       guidanceSummary:
         language === 'pb'
-          ? '🪷 ਸਾਹੇਬ ਸਵਾਧਿਆਏ ਸਹਾਇਕ ਪੂਰੀ ਤਰ੍ਹਾਂ ਆਫ਼ਲਾਈਨ ਹੈ। ਕੋਈ ਵੀ ਜੀਵਨ-ਪ੍ਰਸ਼ਨ, ਸ਼ਬਦ ਜਾਂ ਉੱਪਰ ਦਿੱਤਾ ਵਿਸ਼ਾ ਚੁਣੋ ਅਤੇ ਪ੍ਰਮਾਣਿਕ ਬਾਣੀ ਪ੍ਰਾਪਤ ਕਰੋ।'
+          ? 'ਸਾਹੇਬ ਸਵਾਧਿਆਏ ਸਹਾਇਕ ਪੂਰੀ ਤਰ੍ਹਾਂ ਆਫ਼ਲਾਈਨ ਹੈ। ਕੋਈ ਵੀ ਜੀਵਨ-ਪ੍ਰਸ਼ਨ, ਸ਼ਬਦ ਜਾਂ ਉੱਪਰ ਦਿੱਤਾ ਵਿਸ਼ਾ ਚੁਣੋ ਅਤੇ ਪ੍ਰਮਾਣਿਕ ਬਾਣੀ ਪ੍ਰਾਪਤ ਕਰੋ।'
           : language === 'en'
-          ? '🪷 Saheb Swadhyay Assistant works 100% offline. Ask a life question, enter any keyword, or tap a topic chip above for authentic scripture wisdom.'
-          : '🪷 साहेब स्वाध्याय सहायक पूर्णतः ऑफ़लाइन कार्य करता है। कोई भी जीवन-प्रश्न या शब्द लिखें अथवा ऊपर दिए गए विषय चुनकर सतगुरु कबीर साहेब की प्रामाणिक वाणी और भावार्थ देखें।',
+          ? 'Saheb Swadhyay Assistant works 100% offline. Ask a life question, enter any keyword, or tap a topic chip above for authentic scripture wisdom.'
+          : 'साहेब स्वाध्याय सहायक पूर्णतः ऑफ़लाइन कार्य करता है। कोई भी जीवन-प्रश्न या शब्द लिखें अथवा ऊपर दिए गए विषय चुनकर सतगुरु कबीर साहेब की प्रामाणिक वाणी और भावार्थ देखें।',
       totalCount: featuredSakhis.length + featuredGlossary.length + featuredChouka.length,
       sakhis: featuredSakhis,
       sggs: [],

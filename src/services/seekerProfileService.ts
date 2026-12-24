@@ -42,7 +42,7 @@ export function computeSeekerBadge(streak: number, dailyMinutes: number, totalDa
   if (streak >= 7 || totalDays >= 15 || dailyMinutes >= 15) {
     return { level: 'sadhak', hi: 'साधक', pb: 'ਸਾਧਕ', en: 'Sadhak', emoji: '🪔' };
   }
-  return { level: 'jigyasa', hi: 'जिज्ञासु', pb: 'ਜਿਗਿਆਸੂ', en: 'Jigyasa', emoji: '🪷' };
+  return { level: 'jigyasa', hi: 'जिज्ञासु', pb: 'ਜਿਗਿਆਸੂ', en: 'Jigyasa', emoji: '✦' };
 }
 
 export function readLocalSadhanaStats(): {

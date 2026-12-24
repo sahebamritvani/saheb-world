@@ -16,7 +16,7 @@ export const AatmaBhushanModule: React.FC<AatmaBhushanModuleProps> = ({
   onOpenDeepSearch
 }) => {
   return (
-    <GyanChakra
+ <GyanChakra
       language={language}
       onClose={onClose}
       onSaveToDiary={onSaveToDiary}

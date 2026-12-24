@@ -266,23 +266,23 @@ export function getEightStepSwadhyayData(sakhi: Sakhi, language: Language): Eigh
       : `Synchronize breath remembrance of Satyanaam with this Ang’s discipline: ${angProfile.practiceDirective}`,
     innerChimeGuidance: isHi
       ? [
-          `१. शांत आसन में बैठकर '${categoryTitle}' के केंद्रीय भाव (${angProfile.angFocus}) का मौन स्मरण करें।`,
-          '२. श्वास लेते समय "सत्य" और छोड़ते समय "नाम" का मानसिक अजपा जाप करें।',
-          `३. ध्यान का आलंबन: ${angProfile.meditationAnchor}।`,
-          '४. अनहद शांति और आनंद का अनुभव करते हुए सतगुरु चरणों में विश्राम करें।',
+ `१. शांत आसन में बैठकर '${categoryTitle}' के केंद्रीय भाव (${angProfile.angFocus}) का मौन स्मरण करें।`,
+ '२. श्वास लेते समय "सत्य" और छोड़ते समय "नाम" का मानसिक अजपा जाप करें।',
+ `३. ध्यान का आलंबन: ${angProfile.meditationAnchor}।`,
+ '४. अनहद शांति और आनंद का अनुभव करते हुए सतगुरु चरणों में विश्राम करें।',
         ]
       : isPb
       ? [
-          `੧. ਸ਼ਾਂਤ ਆਸਣ ਵਿੱਚ ਬੈਠ ਕੇ '${categoryTitle}' (${angProfile.angFocus}) ਦੇ ਪਾਵਨ ਭਾਵ ਦਾ ਮਨਨ ਕਰੋ।`,
-          '੨. ਸੁਆਸ ਲੈਂਦੇ ਸਮੇਂ "ਸਤਿ" ਅਤੇ ਛੱਡਦੇ ਸਮੇਂ "ਨਾਮ" ਦਾ ਮਾਨਸਿਕ ਸਿਮਰਨ ਕਰੋ।',
-          `੩. ਧਿਆਨ-ਬਿੰਦੂ: ${angProfile.meditationAnchor}।`,
-          '੪. ਅੰਦਰੂਨੀ ਅਨਹਦ ਸ਼ਾਂਤੀ ਦਾ ਅਨੁਭਵ ਕਰਦੇ ਹੋਏ ਵਿਸ਼ਰਾਮ ਕਰੋ।',
+ `੧. ਸ਼ਾਂਤ ਆਸਣ ਵਿੱਚ ਬੈਠ ਕੇ '${categoryTitle}' (${angProfile.angFocus}) ਦੇ ਪਾਵਨ ਭਾਵ ਦਾ ਮਨਨ ਕਰੋ।`,
+ '੨. ਸੁਆਸ ਲੈਂਦੇ ਸਮੇਂ "ਸਤਿ" ਅਤੇ ਛੱਡਦੇ ਸਮੇਂ "ਨਾਮ" ਦਾ ਮਾਨਸਿਕ ਸਿਮਰਨ ਕਰੋ।',
+ `੩. ਧਿਆਨ-ਬਿੰਦੂ: ${angProfile.meditationAnchor}।`,
+ '੪. ਅੰਦਰੂਨੀ ਅਨਹਦ ਸ਼ਾਂਤੀ ਦਾ ਅਨੁਭਵ ਕਰਦੇ ਹੋਏ ਵਿਸ਼ਰਾਮ ਕਰੋ।',
         ]
       : [
-          `1. Sit in stillness and focus calmly on the essence of '${categoryTitle}': ${angProfile.angFocus}.`,
-          '2. Mentally vibrate "Sat" on inhalation and "Naam" on exhalation.',
-          `3. Meditation Anchor: ${angProfile.meditationAnchor}.`,
-          '4. Rest peacefully in the inner unstruck silence.',
+ `1. Sit in stillness and focus calmly on the essence of '${categoryTitle}': ${angProfile.angFocus}.`,
+ '2. Mentally vibrate "Sat" on inhalation and "Naam" on exhalation.',
+ `3. Meditation Anchor: ${angProfile.meditationAnchor}.`,
+ '4. Rest peacefully in the inner unstruck silence.',
         ],
     ghatMandirVisual: isHi
       ? `घट मंदिर में साखी #${sakhi.number} की पावन ज्योति`

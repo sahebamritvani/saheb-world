@@ -19,73 +19,73 @@ export interface CertificateRenderOptions {
 }
 
 const HONORIFIC_PREFIXES = [
-  'श्री/सुश्री',
-  'ਸ਼੍ਰੀ/ਸੁਸ਼੍ਰੀ',
-  'ਸ੍ਰੀ/ਸ੍ਰੀਮਤੀ',
-  'shri/smt',
-  'sri/smt',
-  'श्रीमती',
-  'सुश्री',
-  'श्रीमान',
-  'श्री',
-  'साध्वी',
-  'साधक',
-  'साधु',
-  'संत',
-  'सन्त',
-  'आचार्य',
-  'महंत',
-  'स्वामी',
-  'भक्त',
-  'गुरु',
-  'भाई',
-  'बहन',
-  'माता',
-  'डॉ',
-  'पं',
-  'प्रो',
-  'ਸ੍ਰੀਮਤੀ',
-  'ਸ਼੍ਰੀਮਤੀ',
-  'ਸੁਸ੍ਰੀ',
-  'ਸੁਸ਼੍ਰੀ',
-  'ਸ੍ਰੀਮਾਨ',
-  'ਸ੍ਰੀ',
-  'ਸ਼੍ਰੀ',
-  'ਸਾਧਵੀ',
-  'ਸਾਧਕ',
-  'ਸਾਧੂ',
-  'ਸੰਤ',
-  'ਭਗਤ',
-  'ਭਾਈ',
-  'ਬੀਬੀ',
-  'ਮਾਤਾ',
-  'ਸਰਦਾਰ',
-  'ਡਾ',
-  'shrimati',
-  'sushri',
-  'shree',
-  'shri',
-  'sri',
-  'mrs',
-  'ms',
-  'mr',
-  'miss',
-  'smt',
-  'sant',
-  'sadhu',
-  'sadhak',
-  'sadhvi',
-  'seeker',
-  'devotee',
-  'bhai',
-  'sardar',
-  'bibi',
-  'mata',
-  'swami',
-  'acharya',
-  'mahant',
-  'dr',
-  'prof',
+ 'श्री/सुश्री',
+ 'ਸ਼੍ਰੀ/ਸੁਸ਼੍ਰੀ',
+ 'ਸ੍ਰੀ/ਸ੍ਰੀਮਤੀ',
+ 'shri/smt',
+ 'sri/smt',
+ 'श्रीमती',
+ 'सुश्री',
+ 'श्रीमान',
+ 'श्री',
+ 'साध्वी',
+ 'साधक',
+ 'साधु',
+ 'संत',
+ 'सन्त',
+ 'आचार्य',
+ 'महंत',
+ 'स्वामी',
+ 'भक्त',
+ 'गुरु',
+ 'भाई',
+ 'बहन',
+ 'माता',
+ 'डॉ',
+ 'पं',
+ 'प्रो',
+ 'ਸ੍ਰੀਮਤੀ',
+ 'ਸ਼੍ਰੀਮਤੀ',
+ 'ਸੁਸ੍ਰੀ',
+ 'ਸੁਸ਼੍ਰੀ',
+ 'ਸ੍ਰੀਮਾਨ',
+ 'ਸ੍ਰੀ',
+ 'ਸ਼੍ਰੀ',
+ 'ਸਾਧਵੀ',
+ 'ਸਾਧਕ',
+ 'ਸਾਧੂ',
+ 'ਸੰਤ',
+ 'ਭਗਤ',
+ 'ਭਾਈ',
+ 'ਬੀਬੀ',
+ 'ਮਾਤਾ',
+ 'ਸਰਦਾਰ',
+ 'ਡਾ',
+ 'shrimati',
+ 'sushri',
+ 'shree',
+ 'shri',
+ 'sri',
+ 'mrs',
+ 'ms',
+ 'mr',
+ 'miss',
+ 'smt',
+ 'sant',
+ 'sadhu',
+ 'sadhak',
+ 'sadhvi',
+ 'seeker',
+ 'devotee',
+ 'bhai',
+ 'sardar',
+ 'bibi',
+ 'mata',
+ 'swami',
+ 'acharya',
+ 'mahant',
+ 'dr',
+ 'prof',
 ];
 
 /**
@@ -112,17 +112,17 @@ export function localizeGranthaName(grantha: string | undefined, language: Langu
   const key = raw.toLowerCase();
 
   const map: Record<string, { hi: string; pb: string; en: string }> = {
-    'kabir sagar': { hi: 'कबीर सागर', pb: 'ਕਬੀਰ ਸਾਗਰ', en: 'Kabir Sagar' },
-    'sakhi sangrah': { hi: 'साखी संग्रह', pb: 'ਸਾਖੀ ਸੰਗ੍ਰਹਿ', en: 'Sakhi Sangrah' },
-    'bijak': { hi: 'कबीर बीजक', pb: 'ਕਬੀਰ ਬੀਜਕ', en: 'Kabir Bijak' },
-    'kabir bijak': { hi: 'कबीर बीजक', pb: 'ਕਬੀਰ ਬੀਜਕ', en: 'Kabir Bijak' },
-    'beejak': { hi: 'कबीर बीजक', pb: 'ਕਬੀਰ ਬੀਜਕ', en: 'Kabir Bijak' },
-    'anurag sagar': { hi: 'अनुराग सागर', pb: 'ਅਨੁਰਾਗ ਸਾਗਰ', en: 'Anurag Sagar' },
-    'padavali': { hi: 'कबीर पदावली', pb: 'ਕਬੀਰ ਪਦਾਵਲੀ', en: 'Kabir Padavali' },
-    'prabhat-sandhya': { hi: 'प्रभात-संध्या पाठ', pb: 'ਪ੍ਰਭਾਤ-ਸੰਧਿਆ ਪਾਠ', en: 'Prabhat-Sandhya Path' },
-    'granthavali': { hi: 'कबीर ग्रंथावली', pb: 'ਕਬੀਰ ਗ੍ਰੰਥਾਵਲੀ', en: 'Kabir Granthavali' },
-    'kabir granthavali': { hi: 'कबीर ग्रंथावली', pb: 'ਕਬੀਰ ਗ੍ਰੰਥਾਵਲੀ', en: 'Kabir Granthavali' },
-    'shabdawali': { hi: 'कबीर शब्दावली', pb: 'ਕਬੀਰ ਸ਼ਬਦਾਵਲੀ', en: 'Kabir Shabdawali' },
+ 'kabir sagar': { hi: 'कबीर सागर', pb: 'ਕਬੀਰ ਸਾਗਰ', en: 'Kabir Sagar' },
+ 'sakhi sangrah': { hi: 'साखी संग्रह', pb: 'ਸਾਖੀ ਸੰਗ੍ਰਹਿ', en: 'Sakhi Sangrah' },
+ 'bijak': { hi: 'कबीर बीजक', pb: 'ਕਬੀਰ ਬੀਜਕ', en: 'Kabir Bijak' },
+ 'kabir bijak': { hi: 'कबीर बीजक', pb: 'ਕਬੀਰ ਬੀਜਕ', en: 'Kabir Bijak' },
+ 'beejak': { hi: 'कबीर बीजक', pb: 'ਕਬੀਰ ਬੀਜਕ', en: 'Kabir Bijak' },
+ 'anurag sagar': { hi: 'अनुराग सागर', pb: 'ਅਨੁਰਾਗ ਸਾਗਰ', en: 'Anurag Sagar' },
+ 'padavali': { hi: 'कबीर पदावली', pb: 'ਕਬੀਰ ਪਦਾਵਲੀ', en: 'Kabir Padavali' },
+ 'prabhat-sandhya': { hi: 'प्रभात-संध्या पाठ', pb: 'ਪ੍ਰਭਾਤ-ਸੰਧਿਆ ਪਾਠ', en: 'Prabhat-Sandhya Path' },
+ 'granthavali': { hi: 'कबीर ग्रंथावली', pb: 'ਕਬੀਰ ਗ੍ਰੰਥਾਵਲੀ', en: 'Kabir Granthavali' },
+ 'kabir granthavali': { hi: 'कबीर ग्रंथावली', pb: 'ਕਬੀਰ ਗ੍ਰੰਥਾਵਲੀ', en: 'Kabir Granthavali' },
+ 'shabdawali': { hi: 'कबीर शब्दावली', pb: 'ਕਬੀਰ ਸ਼ਬਦਾਵਲੀ', en: 'Kabir Shabdawali' },
   };
 
   if (map[key]) {
@@ -216,9 +216,9 @@ export function formatCertificateSakhiDoha(rawVerse: string | undefined, languag
         .replace(/^[🌹\s।॥|/]*(?:सत्यनाम|सतनाम|ਸਤਯਨਾਮ|ਸਤਨਾਮ|ਸਤਿਨਾਮ|Satyanaam|Satyanam|Satnaam)[🌹\s।॥|/]*/i, '')
         .replace(
           /[।\s।॥|/]*(?:साहेब\s*बंदगी(?:\s*साहेब)?|ਸਾਹੇਬ\s*ਬੰਦਗੀ(?:\s*ਸਾਹੇਬ)?|ਸਾਹਿਬ\s*ਬੰਦਗੀ(?:\s*ਸਾਹਿਬ)?|Saheb\s*Banda?gi(?:\s*Saheb)?)[🙏\s।॥|/\.]*$/gi,
-          ''
+ ''
         )
-        .replace(/🙏+/g, '')
+        .replace(/[\u{1F64F}\u{1F339}\u{1FAB7}\u{1F549}]+/gu, '')
         .trim()
     )
     .filter(Boolean);
@@ -355,9 +355,9 @@ export function getCertificateFooterBrand(language: Language): string {
 }
 
 const SWAROOP_IMAGE_PATHS = [
-  '/images/saheb_world_logo_main.webp',
-  '/pwa-512x512.png',
-  '/icon-512.png',
+ '/images/saheb_world_logo_main.webp',
+ '/pwa-512x512.png',
+ '/icon-512.png',
 ];
 
 export async function loadLocalLogoAsBase64(): Promise<string | null> {
@@ -917,9 +917,9 @@ export async function generateCertificateCanvas(
   }
 
   const serifFont =
-    '"Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
+ '"Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
   const sansFont =
-    '"Noto Sans Devanagari", "Noto Sans Gurmukhi", system-ui, sans-serif';
+ '"Noto Sans Devanagari", "Noto Sans Gurmukhi", system-ui, sans-serif';
 
   // 1. Royal Ivory-Cream Parchment Background (#FFFDF7)
   ctx.fillStyle = '#FFFDF7';
@@ -1462,7 +1462,7 @@ export async function generateCertificateCanvas(
         if (b) resolve(b);
         else reject(new Error('Failed to create certificate PNG blob'));
       },
-      'image/png',
+ 'image/png',
       1.0
     );
   });
@@ -1555,16 +1555,16 @@ export async function printCertificateSafely(
       const htmlDoc = `<!DOCTYPE html>
 <html>
 <head>
-  <meta charset="utf-8" />
-  <title>${generated.fileNamePdf}</title>
-  <style>
+ <meta charset="utf-8" />
+ <title>${generated.fileNamePdf}</title>
+ <style>
     @page { size: A4 ${isLandscape ? 'landscape' : 'portrait'}; margin: 6mm; }
     html, body { margin: 0; padding: 0; background: #ffffff; text-align: center; }
     img { max-width: 100%; max-height: 98vh; width: auto; height: auto; display: block; margin: 0 auto; }
-  </style>
+ </style>
 </head>
 <body>
-  <img id="cert-img" src="${generated.dataUrl}" alt="Swadhyay Certificate" />
+ <img id="cert-img" src="${generated.dataUrl}" alt="Swadhyay Certificate" />
 </body>
 </html>`;
 

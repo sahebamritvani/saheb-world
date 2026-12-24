@@ -15,7 +15,7 @@ const LANGUAGES_CONFIG = [
   {
     code: 'hi' as Language,
     label: 'हिन्दी',
-    scriptBadge: '🚩 हि',
+    scriptBadge: 'हि',
     greeting: 'सत्यनाम • साहेब बंदगी साहेब',
     shortName: 'हिंदी'
   },
@@ -46,7 +46,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
   const handleLangChange = onLanguageChange || ctx.setLanguage;
 
   return (
-    <div 
+ <div 
       className={`inline-flex items-center p-1 sm:p-1.5 rounded-2xl shadow-inner border transition-all duration-300 ${className}`}
       style={{
         backgroundColor: '#FFFDD0', // Authentic Pothi Cream
@@ -56,11 +56,11 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
       role="group"
       aria-label="Language selection without page reload"
     >
-      <div className="flex items-center gap-1 sm:gap-1.5">
+ <div className="flex items-center gap-1 sm:gap-1.5">
         {LANGUAGES_CONFIG.map((langItem) => {
           const isActive = activeLang === langItem.code;
           return (
-            <button
+ <button
               key={langItem.code}
               type="button"
               onClick={() => { console.log('Lang switch clicked:', langItem.code); handleLangChange(langItem.code); }}
@@ -76,34 +76,34 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
               title={langItem.greeting}
             >
               {/* Script Badge */}
-              <span className="text-[10px] sm:text-xs tracking-wider">
+ <span className="text-[10px] sm:text-xs tracking-wider">
                 {langItem.scriptBadge}
-              </span>
+ </span>
 
               {/* Language Name */}
-              <span>{variant === 'pothi-compact' ? langItem.shortName : langItem.label}</span>
+ <span>{variant === 'pothi-compact' ? langItem.shortName : langItem.label}</span>
 
               {/* Active Indicator Icon */}
               {isActive && (
-                <Check className="w-3 h-3 text-[#FFD700] shrink-0" />
+ <Check className="w-3 h-3 text-[#FFD700] shrink-0" />
               )}
-            </button>
+ </button>
           );
         })}
         {/* Script Selection (Conditional) */}
-        <div className="flex items-center gap-1.5 mt-2 p-1 border-t border-[#8B4513]/20 pt-2">
-          <span className="text-[10px] text-[#8B4513] font-bold uppercase tracking-wider mr-1">Script:</span>
+ <div className="flex items-center gap-1.5 mt-2 p-1 border-t border-[#8B4513]/20 pt-2">
+ <span className="text-[10px] text-[#8B4513] font-bold uppercase tracking-wider mr-1">Script:</span>
           {activeLang === 'hi' && (
-            <button className="px-3 py-1 bg-[#8B4513] text-white rounded-lg text-xs font-bold">Devanagari</button>
+ <button className="px-3 py-1 bg-[#8B4513] text-white rounded-lg text-xs font-bold">Devanagari</button>
           )}
           {activeLang === 'pb' && (
-            <button className="px-3 py-1 bg-[#8B4513] text-white rounded-lg text-xs font-bold cursor-not-allowed opacity-90">Gurmukhi</button>
+ <button className="px-3 py-1 bg-[#8B4513] text-white rounded-lg text-xs font-bold cursor-not-allowed opacity-90">Gurmukhi</button>
           )}
           {activeLang === 'en' && (
-            <button className="px-3 py-1 bg-[#8B4513] text-white rounded-lg text-xs font-bold">ABC (Roman)</button>
+ <button className="px-3 py-1 bg-[#8B4513] text-white rounded-lg text-xs font-bold">ABC (Roman)</button>
           )}
-        </div>
-      </div>
-    </div>
+ </div>
+ </div>
+ </div>
   );
 };

@@ -1293,16 +1293,16 @@ export const SACRED_FRAME_TOKENS: Record<
   { top: string; bottom: string }
 > = {
   hi: {
-    top: '🌹।। सत्यनाम ।।🌹',
-    bottom: '।। साहेब बंदगी साहेब ।। 🙏',
+    top: '॥ सत्यनाम ॥',
+    bottom: '॥ साहेब बंदगी साहेब ॥',
   },
   pb: {
-    top: '🌹।। ਸਤਯਨਾਮ ।।🌹',
-    bottom: '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏',
+    top: '॥ ਸਤਯਨਾਮ ॥',
+    bottom: '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥',
   },
   en: {
-    top: '🌹 || Satyanaam || 🌹',
-    bottom: '|| Saheb Bandagi Saheb || 🙏',
+    top: '॥ Satyanaam ॥',
+    bottom: '॥ Saheb Bandagi Saheb ॥',
   },
 };
 

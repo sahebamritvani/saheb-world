@@ -141,10 +141,10 @@ export function getCategoryMetaForScope(scope: NitnemSectionScopeId) {
 }
 
 const INDIC_DIGIT_MAP: Record<string, string> = {
-  '०': '0', '१': '1', '२': '2', '३': '3', '४': '4',
-  '५': '5', '६': '6', '७': '7', '८': '8', '९': '9',
-  '੦': '0', '੧': '1', '੨': '2', '੩': '3', '੪': '4',
-  '੫': '5', '੬': '6', '੭': '7', '੮': '8', '੯': '9',
+ '०': '0', '१': '1', '२': '2', '३': '3', '४': '4',
+ '५': '5', '६': '6', '७': '7', '८': '8', '९': '9',
+ '੦': '0', '੧': '1', '੨': '2', '੩': '3', '੪': '4',
+ '੫': '5', '੬': '6', '੭': '7', '੮': '8', '੯': '9',
 };
 
 export function toAsciiDigits(text: string): string {
@@ -283,24 +283,24 @@ export function parseNitnemScopeFromToken(token?: string): NitnemSectionScopeId 
 }
 
 const SANDHYA_EXCLUSIVE_KEYWORDS = [
-  'संध्या सुमिरन आरती',
-  'गौड़ी',
-  'गौरी',
-  'सुमिरन संध्या',
-  'ज्ञान स्तोत्र',
-  'ज्ञान स्त्रोत',
-  'विज्ञान स्त्रोत',
-  'विज्ञान स्तोत्र',
-  'दया सागर',
-  'दयासागर',
-  'अधिक महिमा',
-  'चेतावनी साखी',
-  'सत का शब्द',
-  'अष्टक',
-  'त्रिभंगी',
-  'अर्जीनामा - 2',
-  'अर्जीनामा 2',
-  'मूल संध्या',
+ 'संध्या सुमिरन आरती',
+ 'गौड़ी',
+ 'गौरी',
+ 'सुमिरन संध्या',
+ 'ज्ञान स्तोत्र',
+ 'ज्ञान स्त्रोत',
+ 'विज्ञान स्त्रोत',
+ 'विज्ञान स्तोत्र',
+ 'दया सागर',
+ 'दयासागर',
+ 'अधिक महिमा',
+ 'चेतावनी साखी',
+ 'सत का शब्द',
+ 'अष्टक',
+ 'त्रिभंगी',
+ 'अर्जीनामा - 2',
+ 'अर्जीनामा 2',
+ 'मूल संध्या',
 ];
 
 function detectUnambiguousTitleScope(titleHi: string): NitnemSectionScopeId | null {
@@ -2891,16 +2891,16 @@ export function getSampleJsonForSlot(slotId: AdminGranthSlotId): string {
             en: `${chMeta.title.en} • Sacred Shabad 1`,
           },
           moolGurmukhi: [
-            'ਸਤਿਗੁਰੁ ਖੋਜਹੁ ਮਨ ਮੇਰੇ ॥',
-            'ਸਚੁ ਨਾਮੁ ਵਸੈ ਹਿਰਦੇ ਤੇਰੇ ॥',
+ 'ਸਤਿਗੁਰੁ ਖੋਜਹੁ ਮਨ ਮੇਰੇ ॥',
+ 'ਸਚੁ ਨਾਮੁ ਵਸੈ ਹਿਰਦੇ ਤੇਰੇ ॥',
           ],
           moolDevanagari: [
-            'सतगुरु खोजहु मन मेरे ॥',
-            'सच नामु वसै हिरदे तेरे ॥',
+ 'सतगुरु खोजहु मन मेरे ॥',
+ 'सच नामु वसै हिरदे तेरे ॥',
           ],
           moolRoman: [
-            'Satguru khojahu man mere ||',
-            'Sach naamu vasai hirde tere ||',
+ 'Satguru khojahu man mere ||',
+ 'Sach naamu vasai hirde tere ||',
           ],
           shabdarth: [
             {
@@ -2995,10 +2995,10 @@ export function getSampleJsonForSlot(slotId: AdminGranthSlotId): string {
           type: 'sakhi',
           title: '१. गुरुदेव को अंग • पावन साखी',
           lines: [
-            '🌹।। सत्यनाम ।।🌹',
-            'सतगुरु की महिमा अनंत, अनंत किया उपगार ।',
-            'लोचन अनंत उघाड़िया, अनंत दिखावणहार ॥',
-            '।। साहेब बंदगी साहेब।।🙏',
+ '॥ सत्यनाम ॥',
+ 'सतगुरु की महिमा अनंत, अनंत किया उपगार ।',
+ 'लोचन अनंत उघाड़िया, अनंत दिखावणहार ॥',
+ '॥ साहेब बंदगी साहेब ॥',
           ],
           shabdarth: [
             {
@@ -3019,15 +3019,15 @@ export function getSampleJsonForSlot(slotId: AdminGranthSlotId): string {
             },
           ],
           bhavarth:
-            'सतगुरु साहेब की महिमा अपार है, उन्होंने हम पर अनंत उपकार किए हैं। उन्होंने हमारे भीतर के ज्ञान-नेत्र खोल दिए, जिससे हमें अविनाशी सत्यनाम का दर्शन प्राप्त हुआ।',
+ 'सतगुरु साहेब की महिमा अपार है, उन्होंने हम पर अनंत उपकार किए हैं। उन्होंने हमारे भीतर के ज्ञान-नेत्र खोल दिए, जिससे हमें अविनाशी सत्यनाम का दर्शन प्राप्त हुआ।',
           contemplation:
-            'क्या हम प्रतिदिन कृतज्ञता के साथ सतगुरु साहेब के ज्ञान और विवेक को अपने जीवन में उतार रहे हैं?',
+ 'क्या हम प्रतिदिन कृतज्ञता के साथ सतगुरु साहेब के ज्ञान और विवेक को अपने जीवन में उतार रहे हैं?',
           practicalApplication:
-            'आज हम अहंकार छोड़कर विनम्रता से सबका सम्मान करें और शांत चित्त से सत्यनाम का सुमिरन करें।',
+ 'आज हम अहंकार छोड़कर विनम्रता से सबका सम्मान करें और शांत चित्त से सत्यनाम का सुमिरन करें।',
           samarpanPrayer:
-            'हे सतगुरु कबीर साहेब! हमारे अंतःकरण के ज्ञान-चक्षु सदा जागृत रखें और हमें अपने पावन सत्यनाम की शरण में रखें।',
+ 'हे सतगुरु कबीर साहेब! हमारे अंतःकरण के ज्ञान-चक्षु सदा जागृत रखें और हमें अपने पावन सत्यनाम की शरण में रखें।',
           englishTranslation:
-            'Infinite is the glory of Satguru Saheb, and boundless is His grace. He opened our inner eye of wisdom and revealed the eternal Satyanaam.',
+ 'Infinite is the glory of Satguru Saheb, and boundless is His grace. He opened our inner eye of wisdom and revealed the eternal Satyanaam.',
         },
       ],
       null,
@@ -3044,10 +3044,10 @@ export function getSampleJsonForSlot(slotId: AdminGranthSlotId): string {
           type: 'ramaini',
           title: '१. रमैनी (८४ पद्य) • बीजक पावन वाणी',
           lines: [
-            '🌹।। सत्यनाम ।।🌹',
-            'अंतर ज्योति शब्द प्रकासा, दुरमति दूरि भया भ्रम नासा ।',
-            'कहैं कबीर सुनो भाई साधो, सतगुरु चरण गहौ आराधो ॥',
-            '।। साहेब बंदगी साहेब।।🙏',
+ '॥ सत्यनाम ॥',
+ 'अंतर ज्योति शब्द प्रकासा, दुरमति दूरि भया भ्रम नासा ।',
+ 'कहैं कबीर सुनो भाई साधो, सतगुरु चरण गहौ आराधो ॥',
+ '॥ साहेब बंदगी साहेब ॥',
           ],
           shabdarth: [
             {
@@ -3068,15 +3068,15 @@ export function getSampleJsonForSlot(slotId: AdminGranthSlotId): string {
             },
           ],
           bhavarth:
-            'सतगुरु कबीर साहेब हमें समझाते हैं कि जब हृदय में सत्यनाम का दिव्य शब्द प्रकाशित होता है, तब अज्ञान और भ्रम मिट जाते हैं। हमें निष्कपट भाव से सतगुरु साहेब के चरणों की शरण ग्रहण करनी चाहिए।',
+ 'सतगुरु कबीर साहेब हमें समझाते हैं कि जब हृदय में सत्यनाम का दिव्य शब्द प्रकाशित होता है, तब अज्ञान और भ्रम मिट जाते हैं। हमें निष्कपट भाव से सतगुरु साहेब के चरणों की शरण ग्रहण करनी चाहिए।',
           contemplation:
-            'क्या हम बाहरी आडंबरों को छोड़कर अपने अंतर्मन में सत्यनाम के प्रकाश का अनुभव कर रहे हैं?',
+ 'क्या हम बाहरी आडंबरों को छोड़कर अपने अंतर्मन में सत्यनाम के प्रकाश का अनुभव कर रहे हैं?',
           practicalApplication:
-            'आज हम शांत मन से कुछ समय आत्म-चिंतन करें और प्रत्येक व्यवहार में सत्य व विनम्रता का पालन करें।',
+ 'आज हम शांत मन से कुछ समय आत्म-चिंतन करें और प्रत्येक व्यवहार में सत्य व विनम्रता का पालन करें।',
           samarpanPrayer:
-            'हे सतगुरु कबीर साहेब! हमारे अंतःकरण से समस्त भ्रम दूर कर हमें अपने सत्यनाम में सदा अटल रखें।',
+ 'हे सतगुरु कबीर साहेब! हमारे अंतःकरण से समस्त भ्रम दूर कर हमें अपने सत्यनाम में सदा अटल रखें।',
           englishTranslation:
-            'When the inner light of the True Word shines, delusion vanishes. Satguru Kabir Saheb counsels us to hold firmly to the shelter of the True Master and abide in Satyanaam.',
+ 'When the inner light of the True Word shines, delusion vanishes. Satguru Kabir Saheb counsels us to hold firmly to the shelter of the True Master and abide in Satyanaam.',
         },
       ],
       null,
@@ -3093,7 +3093,7 @@ export function getSampleJsonForSlot(slotId: AdminGranthSlotId): string {
           type: 'katha',
           title: '१. ज्ञान सागर • सृष्टि एवं हंस परिचय संवाद',
           prasangPrishthabhumi:
-            'काशी में एक जिज्ञासु साधक सतगुरु कबीर साहेब के चरणों में बैठकर आत्मा के मूल स्वरूप और शांति के मार्ग के विषय में विनम्र प्रश्न पूछते हैं।',
+ 'काशी में एक जिज्ञासु साधक सतगुरु कबीर साहेब के चरणों में बैठकर आत्मा के मूल स्वरूप और शांति के मार्ग के विषय में विनम्र प्रश्न पूछते हैं।',
           dialogues: [
             {
               role: 'seeker',
@@ -3122,35 +3122,35 @@ export function getSampleJsonForSlot(slotId: AdminGranthSlotId): string {
               },
               embeddedVerse: {
                 hi: [
-                  '🌹।। सत्यनाम ।।🌹',
-                  'पाणी ही तै हिम भया, हिम ह्वै गया बिलाय ।',
-                  'जो कुछ था सोई भया, अब कछु कहा न जाय ॥',
-                  '।। साहेब बंदगी साहेब।।🙏',
+ '॥ सत्यनाम ॥',
+ 'पाणी ही तै हिम भया, हिम ह्वै गया बिलाय ।',
+ 'जो कुछ था सोई भया, अब कछु कहा न जाय ॥',
+ '॥ साहेब बंदगी साहेब ॥',
                 ],
                 pb: [
-                  '🌹।। ਸਤਯਨਾਮ ।।🌹',
-                  'ਪਾਣੀ ਹੀ ਤੈ ਹਿਮ ਭਇਆ, ਹਿਮ ਹ੍ਵੈ ਗਇਆ ਬਿਲਾਇ ।',
-                  'ਜੋ ਕੁਛ ਥਾ ਸੋਈ ਭਇਆ, ਅਬ ਕਛੁ ਕਹਾ ਨ ਜਾਇ ॥',
-                  '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।।🙏',
+ '॥ ਸਤਯਨਾਮ ॥',
+ 'ਪਾਣੀ ਹੀ ਤੈ ਹਿਮ ਭਇਆ, ਹਿਮ ਹ੍ਵੈ ਗਇਆ ਬਿਲਾਇ ।',
+ 'ਜੋ ਕੁਛ ਥਾ ਸੋਈ ਭਇਆ, ਅਬ ਕਛੁ ਕਹਾ ਨ ਜਾਇ ॥',
+ '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥',
                 ],
                 en: [
-                  'Water turns into ice, and ice melts back into water;',
-                  'What originally was, remains forever—beyond all words to express.',
+ 'Water turns into ice, and ice melts back into water;',
+ 'What originally was, remains forever—beyond all words to express.',
                 ],
               },
             },
           ],
           saralBhavarth:
-            'जैसे बर्फ वास्तव में पानी ही है और पिघलकर पुनः पानी बन जाती है, वैसे ही हमारी आत्मा सत्यपुरुष का ही शुद्ध स्वरूप है। एक सत्यनाम के स्मरण से हमारा सारा भेद मिट जाता है।',
+ 'जैसे बर्फ वास्तव में पानी ही है और पिघलकर पुनः पानी बन जाती है, वैसे ही हमारी आत्मा सत्यपुरुष का ही शुद्ध स्वरूप है। एक सत्यनाम के स्मरण से हमारा सारा भेद मिट जाता है।',
           deepInsight:
-            'व्यावहारिक दृष्टांत: जैसे समुद्र की एक बूँद समुद्र से अलग दिखते हुए भी जल ही है, उसी प्रकार जब हम अपने अहंकार को विसर्जित कर प्रेम और दया अपनाते हैं, तब हमें सर्वत्र एक ही सत्य का दर्शन होता है।',
+ 'व्यावहारिक दृष्टांत: जैसे समुद्र की एक बूँद समुद्र से अलग दिखते हुए भी जल ही है, उसी प्रकार जब हम अपने अहंकार को विसर्जित कर प्रेम और दया अपनाते हैं, तब हमें सर्वत्र एक ही सत्य का दर्शन होता है।',
           dailyDiscipline: {
             title: 'हमारा आज का संकल्प',
             actionStep:
-              'आज हम किसी से भी कठोर वचन नहीं बोलेंगे और प्रातः-सायं १५ मिनट शांत बैठकर सत्यनाम का सुमिरन करेंगे।',
+ 'आज हम किसी से भी कठोर वचन नहीं बोलेंगे और प्रातः-सायं १५ मिनट शांत बैठकर सत्यनाम का सुमिरन करेंगे।',
           },
           englishTranslation:
-            'Just as ice melts back into water, the individual soul realizes its eternal unity with Satyapurush through loving remembrance of Satyanaam.',
+ 'Just as ice melts back into water, the individual soul realizes its eternal unity with Satyapurush through loving remembrance of Satyanaam.',
         },
       ],
       null,
@@ -3165,8 +3165,8 @@ export function getSampleJsonForSlot(slotId: AdminGranthSlotId): string {
           id: 'prabhat-1',
           title: '१. आरंभ वंदना (प्रभात पाठ)',
           lines: [
-            'सत्यनाम सतगुरु कबीर साहेब, आदि अनादि अनंत ।',
-            'बंदगी साहेब पद कमल, मिटे सकल भव फंद ॥',
+ 'सत्यनाम सतगुरु कबीर साहेब, आदि अनादि अनंत ।',
+ 'बंदगी साहेब पद कमल, मिटे सकल भव फंद ॥',
           ],
           context: 'प्रभात वेला में सतगुरु कबीर साहेब एवं सत्यनाम की मंगल वंदना।',
         },
@@ -3182,8 +3182,8 @@ export function getSampleJsonForSlot(slotId: AdminGranthSlotId): string {
         {
           title: `${slot.title.hi.replace(/^#\d+:\s*/, '')} — विशेष साधना सूत्र`,
           lines: [
-            'श्वास-श्वास में सत्यनाम का अविरल सुमिरन करें।',
-            'मन को शांत कर सतगुरु कबीर साहेब के चरणों में ध्यान लगाएं।',
+ 'श्वास-श्वास में सत्यनाम का अविरल सुमिरन करें।',
+ 'मन को शांत कर सतगुरु कबीर साहेब के चरणों में ध्यान लगाएं।',
           ],
           context: 'दैनिक साधना, सिमरन एवं आत्मिक स्थिरता हेतु पावन निर्देश।',
         },
@@ -3199,8 +3199,8 @@ export function getSampleJsonForSlot(slotId: AdminGranthSlotId): string {
         {
           title: `${slot.title.hi.replace(/^#\d+:\s*/, '')} — पावन प्रविष्टि`,
           lines: [
-            'सतगुरु कबीर साहेब ने सत्यनाम के सारशब्द द्वारा जीव का मार्गदर्शन किया।',
-            'सच्चे विवेक व अभ्यास से जीवन में परम शांति प्राप्त होती है।',
+ 'सतगुरु कबीर साहेब ने सत्यनाम के सारशब्द द्वारा जीव का मार्गदर्शन किया।',
+ 'सच्चे विवेक व अभ्यास से जीवन में परम शांति प्राप्त होती है।',
           ],
           context: 'आध्यात्मिक बोध, इतिहास एवं स्वाध्याय चिंतन हेतु प्रमाणिक विवरण।',
         },
@@ -3216,8 +3216,8 @@ export function getSampleJsonForSlot(slotId: AdminGranthSlotId): string {
         {
           title: `${slot.title.hi.replace(/^#\d+:\s*/, '')} — अद्यतन जानकारी`,
           lines: [
-            'सत्यनाम महामंत्र के स्मरण से समस्त लोकों व तीर्थों का पुण्य प्राप्त होता है।',
-            'अतिरिक्त निर्देश एवं अद्यतन सूचना प्रविष्टि।',
+ 'सत्यनाम महामंत्र के स्मरण से समस्त लोकों व तीर्थों का पुण्य प्राप्त होता है।',
+ 'अतिरिक्त निर्देश एवं अद्यतन सूचना प्रविष्टि।',
           ],
           context: 'अतिरिक्त विवरण, मार्गदर्शिका एवं नीतियों हेतु प्रमाणिक सूचना।',
         },
@@ -3232,8 +3232,8 @@ export function getSampleJsonForSlot(slotId: AdminGranthSlotId): string {
       {
         title: 'अध्याय १',
         lines: [
-          'सत्यनाम सुमिरन करो, तजो सकल भ्रम जाल ।',
-          'सतगुरु कबीर साहेब चरण गहि, छूटे जम जंजाल ॥',
+ 'सत्यनाम सुमिरन करो, तजो सकल भ्रम जाल ।',
+ 'सतगुरु कबीर साहेब चरण गहि, छूटे जम जंजाल ॥',
         ],
         context: 'सतगुरु की कृपा और सत्यनाम के सुमिरन से समस्त भ्रम व भव-बंधन समाप्त हो जाते हैं।',
       },
@@ -3805,7 +3805,7 @@ function normalizeRawVerseToGranthVerse(item: unknown, idx: number): GranthVerse
   const firstDialogueLine =
     dialogues?.find((d) => d.embeddedVerse?.hi?.length)?.embeddedVerse?.hi?.[0] ||
     dialogues?.[0]?.text?.hi ||
-    '';
+ '';
 
   if (lines.hi.length === 0 && !bhavarth?.hi && !explicitEnglish && !dialogues?.length) return null;
   const sanitizedHiLines = lines.hi.map((l) => sanitizeSacredText(l)).filter(Boolean);
@@ -3835,8 +3835,8 @@ function normalizeRawVerseToGranthVerse(item: unknown, idx: number): GranthVerse
   }
 
   const validTypes = [
-    'doha', 'chaupai', 'pada', 'ramaini', 'shabad', 'salok', 'ulatbaasi',
-    'sakhi', 'chhand', 'katha', 'mangal', 'aarti', 'stuti', 'vandana', 'sortha',
+ 'doha', 'chaupai', 'pada', 'ramaini', 'shabad', 'salok', 'ulatbaasi',
+ 'sakhi', 'chhand', 'katha', 'mangal', 'aarti', 'stuti', 'vandana', 'sortha',
   ];
   const rawType = typeof obj.type === 'string' && validTypes.includes(obj.type) ? (obj.type as GranthVerse['type']) : 'pada';
 
@@ -3895,18 +3895,18 @@ function normalizeRawVerseToGranthVerse(item: unknown, idx: number): GranthVerse
 }
 
 const NITNEM_CATEGORY_SCOPES = new Set([
-  'vandana',
-  'prabhat',
-  'prabhat-path',
-  'sandhya',
-  'sandhya-path',
-  'gayatri',
-  'poonam',
-  'poonam-mahatmya',
-  'chalisa',
-  'barahmasi',
-  'teesa',
-  'teesa-yantra',
+ 'vandana',
+ 'prabhat',
+ 'prabhat-path',
+ 'sandhya',
+ 'sandhya-path',
+ 'gayatri',
+ 'poonam',
+ 'poonam-mahatmya',
+ 'chalisa',
+ 'barahmasi',
+ 'teesa',
+ 'teesa-yantra',
 ]);
 
 export function getInjectedGranthChapters(slotId: AdminGranthSlotId): GranthChapter[] | null {
@@ -3958,9 +3958,9 @@ export function getInjectedGranthChapters(slotId: AdminGranthSlotId): GranthChap
             el &&
             typeof el === 'object' &&
             (Array.isArray((el as Record<string, unknown>).verses) ||
-              'title' in (el as Record<string, unknown>) ||
-              'chapterNumber' in (el as Record<string, unknown>) ||
-              'name' in (el as Record<string, unknown>))
+ 'title' in (el as Record<string, unknown>) ||
+ 'chapterNumber' in (el as Record<string, unknown>) ||
+ 'name' in (el as Record<string, unknown>))
         );
       if (looksLikeChapters) {
         rawChapters = sortItemsAscending(parsed);

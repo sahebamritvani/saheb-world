@@ -71,7 +71,7 @@ export const NewModulesNavBar: React.FC<NewModulesNavBarProps> = ({
   ];
 
   return (
-    <div
+ <div
       style={{
         backgroundColor: isDarkMode ? 'rgba(28, 22, 18, 0.94)' : 'rgba(253, 248, 238, 0.96)',
         borderColor: theme.cardBorder,
@@ -79,12 +79,12 @@ export const NewModulesNavBar: React.FC<NewModulesNavBarProps> = ({
       className="rounded-2xl border p-3 sm:p-4 shadow-sm"
     >
       {/* Smooth Module Switcher Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+ <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = currentView === item.view;
           return (
-            <button
+ <button
               key={item.view}
               type="button"
               onClick={() => {
@@ -109,12 +109,12 @@ export const NewModulesNavBar: React.FC<NewModulesNavBarProps> = ({
                 isActive ? 'shadow-sm' : 'hover:border-amber-500/60'
               }`}
             >
-              <Icon className="w-4 h-4 shrink-0" />
-              <span className="truncate">{item.label[language] || item.label.hi}</span>
-            </button>
+ <Icon className="w-4 h-4 shrink-0" />
+ <span className="truncate">{item.label[language] || item.label.hi}</span>
+ </button>
           );
         })}
-      </div>
-    </div>
+ </div>
+ </div>
   );
 };

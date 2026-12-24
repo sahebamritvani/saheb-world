@@ -85,7 +85,7 @@ export const getLeaderboardEntries = async (): Promise<LeaderboardEntry[]> => {
     let userTitle = 'कौतूहल खोजी';
     let userBadge = '🌟';
     if (profile.totalScore >= 1500) { userTitle = 'परम तत्वदर्शी'; userBadge = '👑'; }
-    else if (profile.totalScore >= 1000) { userTitle = 'साहेब कृपा पात्र'; userBadge = '🪷'; }
+    else if (profile.totalScore >= 1000) { userTitle = 'साहेब कृपा पात्र'; userBadge = ''; }
     else if (profile.totalScore >= 600) { userTitle = 'उलटबांसी पारखी'; userBadge = '💎'; }
     else if (profile.totalScore >= 300) { userTitle = 'गूढ़ भेदिया'; userBadge = '🔮'; }
 
@@ -135,7 +135,7 @@ export const getLeaderboardEntries = async (): Promise<LeaderboardEntry[]> => {
               streak: profile.bestStreak,
               accuracy: profile.totalAttempts > 0 ? Math.round((profile.correctAttempts / profile.totalAttempts) * 100) : 100,
               title: profile.totalScore >= 1000 ? 'साहेब कृपा पात्र' : 'उलटबांसी पारखी',
-              badge: profile.totalScore >= 1000 ? '🪷' : '💎',
+              badge: profile.totalScore >= 1000 ? '' : '💎',
               timestamp: Date.now(),
               isCurrentUser: true,
             });
@@ -191,7 +191,7 @@ export const syncScoreToLeaderboard = async (
       let title = 'कौतूहल खोजी';
       let badge = '🌟';
       if (profile.totalScore >= 1500) { title = 'परम तत्वदर्शी'; badge = '👑'; }
-      else if (profile.totalScore >= 1000) { title = 'साहेब कृपा पात्र'; badge = '🪷'; }
+      else if (profile.totalScore >= 1000) { title = 'साहेब कृपा पात्र'; badge = ''; }
       else if (profile.totalScore >= 600) { title = 'उलटबांसी पारखी'; badge = '💎'; }
       else if (profile.totalScore >= 300) { title = 'गूढ़ भेदिया'; badge = '🔮'; }
 

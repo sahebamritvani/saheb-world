@@ -41,7 +41,7 @@ const VANSH_CONTENT: Record<
   hi: {
     title: 'वंश बयालीस (४२ पीढ़ियों) की पावन परंपरा एवं रहस्य',
     subtitle:
-      'सतगुरु कबीर साहेब द्वारा धनी धर्मदास साहेब जी को प्रदान किए गए दिव्य आशीर्वाद और अटल गुरु परंपरा का परिचय।',
+ 'सतगुरु कबीर साहेब द्वारा धनी धर्मदास साहेब जी को प्रदान किए गए दिव्य आशीर्वाद और अटल गुरु परंपरा का परिचय।',
     studiedLabel: 'अध्ययन प्रगति:',
     markStudied: 'पठित चिह्नित करें',
     studiedDone: 'अध्ययन पूर्ण',
@@ -51,7 +51,7 @@ const VANSH_CONTENT: Record<
   pb: {
     title: 'ਵੰਸ਼ ਬਿਆਲੀ (੪੨ ਪੀੜ੍ਹੀਆਂ) ਦੀ ਪਾਵਨ ਪਰੰਪਰਾ ਅਤੇ ਮਹਿਮਾ',
     subtitle:
-      'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਵੱਲੋਂ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਜੀ ਨੂੰ ਬਖ਼ਸ਼ੇ ਗਏ ਦਿਵ੍ਯ ਵਰਦਾਨ ਅਤੇ ਅਟੱਲ ਗੁਰੂ ਪਰੰਪਰਾ ਦਾ ਪਰਿਚੈ।',
+ 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਵੱਲੋਂ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਜੀ ਨੂੰ ਬਖ਼ਸ਼ੇ ਗਏ ਦਿਵ੍ਯ ਵਰਦਾਨ ਅਤੇ ਅਟੱਲ ਗੁਰੂ ਪਰੰਪਰਾ ਦਾ ਪਰਿਚੈ।',
     studiedLabel: 'ਅਧਿਐਨ ਪ੍ਰਗਤੀ:',
     markStudied: 'ਪੜ੍ਹਿਆ ਹੋਇਆ ਚਿੰਨ੍ਹਿਤ ਕਰੋ',
     studiedDone: 'ਅਧਿਐਨ ਸੰਪੂਰਨ',
@@ -61,7 +61,7 @@ const VANSH_CONTENT: Record<
   en: {
     title: 'The Sacred Tradition & Glory of Vansh Bayalis (42 Generations)',
     subtitle:
-      'An introduction to the divine boon granted by Satguru Kabir Saheb to Dhani Dharmadas Saheb Ji and the unbroken Guru lineage.',
+ 'An introduction to the divine boon granted by Satguru Kabir Saheb to Dhani Dharmadas Saheb Ji and the unbroken Guru lineage.',
     studiedLabel: 'Study Progress:',
     markStudied: 'Mark as Studied',
     studiedDone: 'Studied',
@@ -162,57 +162,57 @@ export const VanshBayalisModule: React.FC<VanshBayalisModuleProps> = ({
   const ui = VANSH_CONTENT[language] || VANSH_CONTENT.hi;
 
   return (
-    <div className="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 animate-fadeIn">
+ <div className="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 animate-fadeIn">
 
 
       {/* Header */}
-      <div
+ <div
         style={{
           backgroundColor: isDarkMode ? '#231812' : '#FDF8EE',
           borderColor: '#D97706',
         }}
         className="rounded-3xl border-2 p-5 sm:p-7 shadow-md space-y-3"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#6B1D1D] text-amber-300 flex items-center justify-center shrink-0">
-              <Crown className="w-6 h-6" />
-            </div>
-            <div>
-              <h1
+ <div className="flex flex-wrap items-center justify-between gap-2">
+ <div className="flex items-center gap-3">
+ <div className="w-11 h-11 rounded-2xl bg-[#6B1D1D] text-amber-300 flex items-center justify-center shrink-0">
+ <Crown className="w-6 h-6" />
+ </div>
+ <div>
+ <h1
                 style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
                 className="text-xl sm:text-3xl font-serif font-black tracking-tight"
               >
                 {ui.title}
-              </h1>
-            </div>
-          </div>
-          <span
+ </h1>
+ </div>
+ </div>
+ <span
             style={{ color: theme.textSecondary }}
             className="text-xs font-serif font-bold tabular-nums"
           >
             {ui.studiedLabel} {studiedIds.length} / {VANSH_SECTIONS.length}
-          </span>
-        </div>
+ </span>
+ </div>
 
-        <p style={{ color: theme.textSecondary }} className="text-xs sm:text-sm font-serif leading-relaxed">
+ <p style={{ color: theme.textSecondary }} className="text-xs sm:text-sm font-serif leading-relaxed">
           {ui.subtitle}
-        </p>
+ </p>
 
-        <div className="h-2 w-full rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
-          <div
+ <div className="h-2 w-full rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+ <div
             className="h-full bg-[#D97706] rounded-full transition-all duration-300"
             style={{ width: `${(studiedIds.length / VANSH_SECTIONS.length) * 100}%` }}
           />
-        </div>
-      </div>
+ </div>
+ </div>
 
       {/* 4 Structured Sections */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+ <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {VANSH_SECTIONS.map((sec) => {
           const isStudied = studiedIds.includes(sec.id);
           return (
-            <div
+ <div
               key={sec.id}
               style={{
                 backgroundColor: isDarkMode ? '#1C1612' : '#FFFFFF',
@@ -220,26 +220,26 @@ export const VanshBayalisModule: React.FC<VanshBayalisModuleProps> = ({
               }}
               className="rounded-3xl border p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-4 transition"
             >
-              <div className="space-y-2.5">
-                <div className="flex items-start justify-between gap-2">
-                  <h2
+ <div className="space-y-2.5">
+ <div className="flex items-start justify-between gap-2">
+ <h2
                     style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
                     className="text-base sm:text-lg font-serif font-black leading-snug"
                   >
                     {sec.title[language]}
-                  </h2>
-                  <BookOpen className="w-4 h-4 text-[#D97706] shrink-0 mt-1" />
-                </div>
-                <p
+ </h2>
+ <BookOpen className="w-4 h-4 text-[#D97706] shrink-0 mt-1" />
+ </div>
+ <p
                   style={{ color: theme.textPrimary }}
                   className="text-xs sm:text-sm font-serif leading-relaxed opacity-90"
                 >
                   {sec.body[language]}
-                </p>
-              </div>
+ </p>
+ </div>
 
-              <div className="pt-3 border-t flex justify-end" style={{ borderColor: theme.cardBorder }}>
-                <button
+ <div className="pt-3 border-t flex justify-end" style={{ borderColor: theme.cardBorder }}>
+ <button
                   type="button"
                   onClick={() => toggleSectionStudied(sec.id)}
                   style={
@@ -250,21 +250,21 @@ export const VanshBayalisModule: React.FC<VanshBayalisModuleProps> = ({
                   className="min-h-[38px] px-3.5 py-1.5 rounded-xl border text-xs font-serif font-bold flex items-center gap-1.5 cursor-pointer transition"
                 >
                   {isStudied ? (
-                    <CheckCircle2 className="w-4 h-4 text-amber-300 shrink-0" />
+ <CheckCircle2 className="w-4 h-4 text-amber-300 shrink-0" />
                   ) : (
-                    <Circle className="w-4 h-4 opacity-50 shrink-0" />
+ <Circle className="w-4 h-4 opacity-50 shrink-0" />
                   )}
-                  <span>{isStudied ? ui.studiedDone : ui.markStudied}</span>
-                </button>
-              </div>
-            </div>
+ <span>{isStudied ? ui.studiedDone : ui.markStudied}</span>
+ </button>
+ </div>
+ </div>
           );
         })}
-      </div>
+ </div>
 
       {/* Cross Navigation Links */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <button
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+ <button
           type="button"
           onClick={() => {
             sacredHaptics.lightTap();
@@ -278,14 +278,14 @@ export const VanshBayalisModule: React.FC<VanshBayalisModuleProps> = ({
           }}
           className="min-h-[52px] p-4 rounded-2xl border text-sm font-serif font-bold flex items-center justify-between gap-3 cursor-pointer hover:brightness-95 transition"
         >
-          <span className="flex items-center gap-2">
-            <History className="w-5 h-5 text-[#D97706] shrink-0" />
-            <span>{ui.exploreLineage}</span>
-          </span>
-          <ArrowRight className="w-4 h-4 shrink-0" />
-        </button>
+ <span className="flex items-center gap-2">
+ <History className="w-5 h-5 text-[#D97706] shrink-0" />
+ <span>{ui.exploreLineage}</span>
+ </span>
+ <ArrowRight className="w-4 h-4 shrink-0" />
+ </button>
 
-        <button
+ <button
           type="button"
           onClick={() => {
             sacredHaptics.lightTap();
@@ -294,14 +294,14 @@ export const VanshBayalisModule: React.FC<VanshBayalisModuleProps> = ({
           }}
           className="min-h-[52px] p-4 rounded-2xl bg-[#6B1D1D] hover:bg-[#541515] text-white text-sm font-serif font-bold flex items-center justify-between gap-3 cursor-pointer transition shadow-sm"
         >
-          <span className="flex items-center gap-2">
-            <Award className="w-5 h-5 text-amber-300 shrink-0" />
-            <span>{ui.takeQuiz}</span>
-          </span>
-          <ArrowRight className="w-4 h-4 shrink-0" />
-        </button>
-      </div>
+ <span className="flex items-center gap-2">
+ <Award className="w-5 h-5 text-amber-300 shrink-0" />
+ <span>{ui.takeQuiz}</span>
+ </span>
+ <ArrowRight className="w-4 h-4 shrink-0" />
+ </button>
+ </div>
 
-    </div>
+ </div>
   );
 };

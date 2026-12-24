@@ -18,147 +18,147 @@ export const NO_PASTE_SOURCE_NOTES: Record<number, NoPasteSourceNote> = {
     badgeHi: 'स्वचालित पाठ स्रोत (no_paste)',
     titleHi: 'स्लॉट #13: दैनिक पावन साखी — स्रोत स्लॉट #2 से पठित',
     descriptionHi:
-      'दैनिक पावन साखी अपनी सभी साखियाँ सीधे स्लॉट #2 (सतगुरु कबीर साखी संग्रह ग्रन्थ) से पढ़ती है। नई साखी जोड़ने या संपादित करने के लिए स्लॉट #2 चुनें।',
+ 'दैनिक पावन साखी अपनी सभी साखियाँ सीधे स्लॉट #2 (सतगुरु कबीर साखी संग्रह ग्रन्थ) से पढ़ती है। नई साखी जोड़ने या संपादित करने के लिए स्लॉट #2 चुनें।',
     sourceRefHi: 'स्रोत डेटा: स्लॉट #2 (साखी संग्रह ग्रन्थ)',
   },
   15: {
     badgeHi: 'अखंड पाठ इंजन (no_paste)',
     titleHi: 'स्लॉट #15: अखंड साखी पाठ — स्रोत स्लॉट #2 से पठित',
     descriptionHi:
-      'अखंड पाठ मोड निरंतर पाठ हेतु अपनी संपूर्ण साखियाँ स्लॉट #2 (साखी संग्रह ग्रन्थ) से लेता है। पाठ संपादन के लिए स्लॉट #2 का उपयोग करें।',
+ 'अखंड पाठ मोड निरंतर पाठ हेतु अपनी संपूर्ण साखियाँ स्लॉट #2 (साखी संग्रह ग्रन्थ) से लेता है। पाठ संपादन के लिए स्लॉट #2 का उपयोग करें।',
     sourceRefHi: 'स्रोत डेटा: स्लॉट #2 (साखी संग्रह ग्रन्थ)',
   },
   24: {
     badgeHi: 'साधना उपयोगिता (no_paste)',
     titleHi: 'स्लॉट #24: सत्यनाम मंत्र जाप काउंटर — इंटरैक्टिव साधना उपकरण',
     descriptionHi:
-      'यह स्लॉट स्थानीय माला जाप संख्या व हज़ारी रिकॉर्ड ट्रैक करने वाला इंटरैक्टिव काउंटर है; इसमें ग्रंथ या वाणी पेस्ट नहीं की जाती।',
+ 'यह स्लॉट स्थानीय माला जाप संख्या व हज़ारी रिकॉर्ड ट्रैक करने वाला इंटरैक्टिव काउंटर है; इसमें ग्रंथ या वाणी पेस्ट नहीं की जाती।',
     sourceRefHi: 'स्थानीय साधना प्रगति व माला डेटा',
   },
   25: {
     badgeHi: 'साधना उपयोगिता (no_paste)',
     titleHi: 'स्लॉट #25: ध्यान व सुमिरन टाइमर — इंटरैक्टिव उपकरण',
     descriptionHi:
-      'यह स्लॉट ध्यान सत्र व श्वास-सुमिरन समय प्रबंधन के लिए इंटरैक्टिव टाइमर है। इसमें वाणी पेस्ट की आवश्यकता नहीं है।',
+ 'यह स्लॉट ध्यान सत्र व श्वास-सुमिरन समय प्रबंधन के लिए इंटरैक्टिव टाइमर है। इसमें वाणी पेस्ट की आवश्यकता नहीं है।',
     sourceRefHi: 'इंटरैक्टिव ध्यान टाइमर',
   },
   26: {
     badgeHi: 'साधना उपयोगिता (no_paste)',
     titleHi: 'स्लॉट #26: सात्विक जीवन एवं आचरण नियम (इंटरैक्टिव चेकलिस्ट)',
     descriptionHi:
-      'यह स्लॉट दैनिक सात्विक आचरण की अंतर्निर्मित साधना सूची संचालित करता है; रहतनामा नियमों के लिए स्लॉट #58 का उपयोग करें।',
+ 'यह स्लॉट दैनिक सात्विक आचरण की अंतर्निर्मित साधना सूची संचालित करता है; रहतनामा नियमों के लिए स्लॉट #58 का उपयोग करें।',
     sourceRefHi: 'स्थानीय आचरण प्रगति व स्लॉट #58 संदर्भ',
   },
   27: {
     badgeHi: 'विश्लेषण डैशबोर्ड (no_paste)',
     titleHi: 'स्लॉट #27: आध्यात्मिक प्रगति डैशबोर्ड — स्वचालित सांख्यिकी',
     descriptionHi:
-      'यह स्लॉट उपयोगकर्ता के पठन, जप, ध्यान व स्वाध्याय आँकड़ों को स्वतः संकलित कर प्रदर्शित करता है।',
+ 'यह स्लॉट उपयोगकर्ता के पठन, जप, ध्यान व स्वाध्याय आँकड़ों को स्वतः संकलित कर प्रदर्शित करता है।',
     sourceRefHi: 'स्रोत: स्थानीय साधना व अध्ययन प्रगति',
   },
   28: {
     badgeHi: 'लक्ष्य ट्रैकर (no_paste)',
     titleHi: 'स्लॉट #28: दैनिक साधना संकल्प एवं लक्ष्य — इंटरैक्टिव ट्रैकर',
     descriptionHi:
-      'यह स्लॉट साधक के दैनिक पाठ व सुमिरन लक्ष्यों को स्थानीय रूप से ट्रैक करता है।',
+ 'यह स्लॉट साधक के दैनिक पाठ व सुमिरन लक्ष्यों को स्थानीय रूप से ट्रैक करता है।',
     sourceRefHi: 'स्थानीय साधना लक्ष्य एवं हज़ारी लॉग',
   },
   30: {
     badgeHi: 'सत्संग मंच (no_paste)',
     titleHi: 'स्लॉट #30: पावन सत्संग व सामुदायिक विचार मंच',
     descriptionHi:
-      'यह स्लॉट सामुदायिक सत्संग संवाद एवं विचार साझा करने का लाइव मंच है; इसमें स्थिर वाणी पेस्ट नहीं की जाती।',
+ 'यह स्लॉट सामुदायिक सत्संग संवाद एवं विचार साझा करने का लाइव मंच है; इसमें स्थिर वाणी पेस्ट नहीं की जाती।',
     sourceRefHi: 'लाइव सत्संग समुदाय डेटा',
   },
   41: {
     badgeHi: 'अंतर-ग्रंथ प्रवचन इंजन (no_paste)',
     titleHi: 'स्लॉट #41: साहेब वाणी प्रवचन इंजन — ग्रंथ स्लॉट्स से पठित',
     descriptionHi:
-      'प्रवचन इंजन विषय-आधारित प्रवचन तैयार करने के लिए सीधे स्लॉट #2 (साखी), #3 (बीजक), #4 (ग्रंथावली), #6 (उलटबांसी), #7 (शब्दावली) व #8 (गुरु ग्रंथ साहिब जी वाणी) से डेटा पढ़ता है।',
+ 'प्रवचन इंजन विषय-आधारित प्रवचन तैयार करने के लिए सीधे स्लॉट #2 (साखी), #3 (बीजक), #4 (ग्रंथावली), #6 (उलटबांसी), #7 (शब्दावली) व #8 (गुरु ग्रंथ साहिब जी वाणी) से डेटा पढ़ता है।',
     sourceRefHi: 'स्रोत डेटा: स्लॉट #2, #3, #4, #6, #7, #8',
   },
   43: {
     badgeHi: 'कैलेंडर इंजन (no_paste)',
     titleHi: 'स्लॉट #43: कबीर पंथ जंत्री एवं पावन पर्व कैलेंडर',
     descriptionHi:
-      'यह स्लॉट पूर्णिमा, प्राकट्य दिवस व आचार्य परंपरा तिथियों की अंतर्निर्मित पंचांग गणना प्रदर्शित करता है।',
+ 'यह स्लॉट पूर्णिमा, प्राकट्य दिवस व आचार्य परंपरा तिथियों की अंतर्निर्मित पंचांग गणना प्रदर्शित करता है।',
     sourceRefHi: 'अंतर्निर्मित जंत्री व स्लॉट #40 तिथियाँ',
   },
   46: {
     badgeHi: 'खोज इंजन (no_paste)',
     titleHi: 'स्लॉट #46: महा-खोज (Deep Search) — सभी ग्रंथ स्लॉट्स से खोज',
     descriptionHi:
-      'महा-खोज इंजन पूरे ऐप के सभी पावन ग्रंथ स्लॉट्स (#1 से #60) में त्वरित खोज करता है; इसमें अलग से डेटा पेस्ट नहीं किया जाता।',
+ 'महा-खोज इंजन पूरे ऐप के सभी पावन ग्रंथ स्लॉट्स (#1 से #60) में त्वरित खोज करता है; इसमें अलग से डेटा पेस्ट नहीं किया जाता।',
     sourceRefHi: 'स्रोत डेटा: सभी सक्रिय ग्रंथ व वाणी स्लॉट्स',
   },
   47: {
     badgeHi: 'व्यक्तिगत डायरी (no_paste)',
     titleHi: 'स्लॉट #47: साधना डायरी व आत्म-लेखन — निजी संग्रह',
     descriptionHi:
-      'साधना डायरी साधक के निजी चिंतन व स्व-लेखन नोट्स को स्थानीय/क्लाउड खाते में सुरक्षित रखती है।',
+ 'साधना डायरी साधक के निजी चिंतन व स्व-लेखन नोट्स को स्थानीय/क्लाउड खाते में सुरक्षित रखती है।',
     sourceRefHi: 'साधक की निजी डायरी प्रविष्टियाँ',
   },
   48: {
     badgeHi: 'इंटरैक्टिव कैनवास स्टूडियो (no_paste)',
     titleHi: 'स्लॉट #48: कुदरत वॉलपेपर जनरेटर — इंटरैक्टिव कैनवास टूल',
     descriptionHi:
-      'यह स्लॉट किसी भी साखी या वाणी को प्रकृति पृष्ठभूमि के साथ जोड़कर कस्टम वॉलपेपर बनाने का इंटरैक्टिव कैनवास टूल है। इसमें स्टैटिक डेटा या गैलरी फ़ोटो पेस्ट नहीं किए जाते — दिव्य चित्रों व तीर्थ वॉलपेपर के लिए स्लॉट #21 का उपयोग करें।',
+ 'यह स्लॉट किसी भी साखी या वाणी को प्रकृति पृष्ठभूमि के साथ जोड़कर कस्टम वॉलपेपर बनाने का इंटरैक्टिव कैनवास टूल है। इसमें स्टैटिक डेटा या गैलरी फ़ोटो पेस्ट नहीं किए जाते — दिव्य चित्रों व तीर्थ वॉलपेपर के लिए स्लॉट #21 का उपयोग करें।',
     sourceRefHi: 'स्रोत वाणी: स्लॉट #2, #3, #13 (कैनवास टूल)',
   },
   49: {
     badgeHi: 'सिस्टम उपयोगिता (no_paste)',
     titleHi: 'स्लॉट #49: पावन वर्तनी व पाठ शोधक (Auto-Correct Tool)',
     descriptionHi:
-      'यह आंतरिक उपयोगिता वाणी व टीकाओं में सतगुरु, सत्यनाम, साहेब जैसी पावन वर्तनी की शुद्धता सुनिश्चित करती है।',
+ 'यह आंतरिक उपयोगिता वाणी व टीकाओं में सतगुरु, सत्यनाम, साहेब जैसी पावन वर्तनी की शुद्धता सुनिश्चित करती है।',
     sourceRefHi: 'आंतरिक वर्तनी मानकीकरण इंजन',
   },
   50: {
     badgeHi: 'डायग्नोस्टिक उपकरण (no_paste)',
     titleHi: 'स्लॉट #50: ऐप स्वास्थ्य एवं सिंक डायग्नोस्टिक',
     descriptionHi:
-      'यह स्लॉट स्थानीय डेटाबेस, ऑफ़लाइन कैश व क्लाउड सिंक की स्थिति की जाँच करता है।',
+ 'यह स्लॉट स्थानीय डेटाबेस, ऑफ़लाइन कैश व क्लाउड सिंक की स्थिति की जाँच करता है।',
     sourceRefHi: 'सिस्टम स्वास्थ्य व स्टोरेज जाँच',
   },
   51: {
     badgeHi: 'स्थिर मार्गदर्शिका (no_paste)',
     titleHi: 'स्लॉट #51: उपयोगकर्ता मार्गदर्शिका (User Guide)',
     descriptionHi:
-      'यह स्लॉट ऐप के सभी खंडों व पठन सुविधाओं का अंतर्निर्मित परिचय प्रदर्शित करता है।',
+ 'यह स्लॉट ऐप के सभी खंडों व पठन सुविधाओं का अंतर्निर्मित परिचय प्रदर्शित करता है।',
     sourceRefHi: 'अंतर्निर्मित मार्गदर्शिका सामग्री',
   },
   52: {
     badgeHi: 'स्थिर परिचय पृष्ठ (no_paste)',
     titleHi: 'स्लॉट #52: हमारे बारे में (About Saheb World)',
     descriptionHi:
-      'यह स्लॉट साहेब वर्ल्ड के उद्देश्य, कबीर पंथ मर्यादा एवं निःशुल्क सेवा परिचय को प्रदर्शित करता है।',
+ 'यह स्लॉट साहेब वर्ल्ड के उद्देश्य, कबीर पंथ मर्यादा एवं निःशुल्क सेवा परिचय को प्रदर्शित करता है।',
     sourceRefHi: 'अंतर्निर्मित परिचय पृष्ठ',
   },
   53: {
     badgeHi: 'नीति पृष्ठ (no_paste)',
     titleHi: 'स्लॉट #53: अस्वीकरण (Disclaimer)',
     descriptionHi:
-      'यह स्लॉट ऐप की आध्यात्मिक एवं शैक्षणिक अस्वीकरण नीति प्रदर्शित करता है।',
+ 'यह स्लॉट ऐप की आध्यात्मिक एवं शैक्षणिक अस्वीकरण नीति प्रदर्शित करता है।',
     sourceRefHi: 'स्थिर नीति दस्तावेज़',
   },
   54: {
     badgeHi: 'नीति पृष्ठ (no_paste)',
     titleHi: 'स्लॉट #54: गोपनीयता नीति (Privacy Policy)',
     descriptionHi:
-      'यह स्लॉट उपयोगकर्ता डेटा सुरक्षा एवं गोपनीयता नीति प्रदर्शित करता है।',
+ 'यह स्लॉट उपयोगकर्ता डेटा सुरक्षा एवं गोपनीयता नीति प्रदर्शित करता है।',
     sourceRefHi: 'स्थिर नीति दस्तावेज़',
   },
   55: {
     badgeHi: 'इंटरैक्टिव कार्ड स्टूडियो (no_paste)',
     titleHi: 'स्लॉट #55: पावन वाणी कार्ड मेकर — ग्रंथ स्लॉट्स से पठित',
     descriptionHi:
-      'वाणी कार्ड मेकर स्लॉट #2, #3, #8 आदि की किसी भी वाणी से साझा करने योग्य कार्ड बनाता है; इसमें अलग से वाणी पेस्ट नहीं की जाती।',
+ 'वाणी कार्ड मेकर स्लॉट #2, #3, #8 आदि की किसी भी वाणी से साझा करने योग्य कार्ड बनाता है; इसमें अलग से वाणी पेस्ट नहीं की जाती।',
     sourceRefHi: 'स्रोत वाणी: स्लॉट #1–#8 व स्थानीय कैनवास',
   },
   56: {
     badgeHi: 'इंटरैक्टिव संकल्प टूल (no_paste)',
     titleHi: 'स्लॉट #56: सात्विक संकल्प पत्र — इंटरैक्टिव प्रतिज्ञा',
     descriptionHi:
-      'यह स्लॉट साधक के सात्विक जीवन संकल्प व प्रमाण-पत्र निर्माण हेतु इंटरैक्टिव टूल है।',
+ 'यह स्लॉट साधक के सात्विक जीवन संकल्प व प्रमाण-पत्र निर्माण हेतु इंटरैक्टिव टूल है।',
     sourceRefHi: 'साधक की व्यक्तिगत संकल्प स्थिति',
   },
 };
@@ -169,7 +169,7 @@ export function getNoPasteSourceNote(slotNumber: number): NoPasteSourceNote {
       badgeHi: 'रीड-ओनली / स्वचालित स्लॉट (no_paste)',
       titleHi: `स्लॉट #${slotNumber}: स्वचालित स्रोत आधारित स्लॉट`,
       descriptionHi:
-        'यह स्लॉट अपना डेटा सीधे अन्य स्रोत स्लॉट्स या इंटरैक्टिव टूल से प्राप्त करता है। इसमें स्मार्ट पेस्ट की आवश्यकता नहीं है।',
+ 'यह स्लॉट अपना डेटा सीधे अन्य स्रोत स्लॉट्स या इंटरैक्टिव टूल से प्राप्त करता है। इसमें स्मार्ट पेस्ट की आवश्यकता नहीं है।',
       sourceRefHi: 'अंतर्निर्मित स्रोत प्रणाली',
     }
   );
@@ -189,11 +189,11 @@ const ARCHETYPE_TEMPLATES: Record<Exclude<TemplateType, 'no_paste'>, ArchetypeTe
     templateType: 'nitnem',
     badgeHi: 'नितनेम गुटका साहेब (Slot #1)',
     tagsSummaryHi:
-      '[SLOT] • [CHAPTER] • [ORDER] • [TITLE_HI/PA/EN] • [VERSE_PAIRS] (पद-दर-पद) या [BODY_HI/PA/EN] • [BHAVARTH_HI/PA/EN] • [JEEVAN_SANDESH_HI/PA/EN] • [GLOSSARY] (वैकल्पिक)',
+ '[SLOT] • [CHAPTER] • [ORDER] • [TITLE_HI/PA/EN] • [VERSE_PAIRS] (पद-दर-पद) या [BODY_HI/PA/EN] • [BHAVARTH_HI/PA/EN] • [JEEVAN_SANDESH_HI/PA/EN] • [GLOSSARY] (वैकल्पिक)',
     hintHi:
-      'पद-दर-पद नितनेम पाठ के लिए `[VERSE_PAIRS]` (`|| HI:`, `|| PA:`, `|| EN:`) अथवा `[BODY_HI/PA/EN]` + `[BHAVARTH_HI/PA/EN]` और `[JEEVAN_SANDESH_HI/PA/EN]` जोड़ें। कई पाठ `===NEXT===` से अलग करें।',
+ 'पद-दर-पद नितनेम पाठ के लिए `[VERSE_PAIRS]` (`|| HI:`, `|| PA:`, `|| EN:`) अथवा `[BODY_HI/PA/EN]` + `[BHAVARTH_HI/PA/EN]` और `[JEEVAN_SANDESH_HI/PA/EN]` जोड़ें। कई पाठ `===NEXT===` से अलग करें।',
     getPlaceholder: (slotNumber) =>
-      `[SLOT: ${slotNumber}]
+ `[SLOT: ${slotNumber}]
 [CHAPTER: 0]
 [ORDER: 1]
 [TITLE_HI: बंदीछोड़ सतगुरु कबीर साहेब वंदना]
@@ -213,7 +213,7 @@ const ARCHETYPE_TEMPLATES: Record<Exclude<TemplateType, 'no_paste'>, ArchetypeTe
 True prayer is making our spoken words and daily deeds one.
 ===NEXT===`,
     getBlankTemplate: (slotNumber) =>
-      `[SLOT: ${slotNumber}]
+ `[SLOT: ${slotNumber}]
 [CHAPTER: prabhat]
 [ORDER: 1]
 [TITLE_HI: ]
@@ -240,11 +240,11 @@ True prayer is making our spoken words and daily deeds one.
     templateType: 'sggs_shabad',
     badgeHi: 'SGGS कबीर बाणी (Slot #8)',
     tagsSummaryHi:
-      '[SLOT] • [CHAPTER] • [ANG] • [TITLE_HI/PA/EN] • [GURMUKHI] • [DEVANAGARI] • [ROMAN] • [SHABDARTH_HI/PA/EN] • [BHAVARTH_HI/PA/EN] • [CHINTAN_HI/PA/EN] • [ACHARAN_HI/PA/EN] • [SAMARPAN_HI/PA/EN]',
+ '[SLOT] • [CHAPTER] • [ANG] • [TITLE_HI/PA/EN] • [GURMUKHI] • [DEVANAGARI] • [ROMAN] • [SHABDARTH_HI/PA/EN] • [BHAVARTH_HI/PA/EN] • [CHINTAN_HI/PA/EN] • [ACHARAN_HI/PA/EN] • [SAMARPAN_HI/PA/EN]',
     hintHi:
-      'SGGS कबीर बाणी (केवल स्लॉट #8 हेतु [GURMUKHI], [DEVANAGARI], [ROMAN] + ५-चरणीय त्रैभाषी व्याख्या)। मूल बाणी अक्षुण्ण रहती है।',
+ 'SGGS कबीर बाणी (केवल स्लॉट #8 हेतु [GURMUKHI], [DEVANAGARI], [ROMAN] + ५-चरणीय त्रैभाषी व्याख्या)। मूल बाणी अक्षुण्ण रहती है।',
     getPlaceholder: (slotNumber) =>
-      `[SLOT: ${slotNumber}]
+ `[SLOT: ${slotNumber}]
 [CHAPTER: 2]
 [ANG: 323]
 [TITLE_HI: राग गौड़ी • शब्द १]
@@ -288,7 +288,7 @@ Practical conduct...
 O Satguru Kabir Saheb, grant us shelter in Satyanaam.
 ===NEXT===`,
     getBlankTemplate: (slotNumber) =>
-      `[SLOT: ${slotNumber}]
+ `[SLOT: ${slotNumber}]
 [CHAPTER: 1]
 [ANG: ]
 [TITLE_HI: ]
@@ -337,11 +337,11 @@ Word: English meaning
     templateType: 'kabir_sagar_dialogue',
     badgeHi: 'कबीर सागर संवाद (Slot #5 — शून्य पृष्ठ संख्या)',
     tagsSummaryHi:
-      '[SLOT] • [SECTION_ID] • [PRASANG] • दोहराने योग्य [JIGYASA] / [SATGURU_VANI] • [DOHA] • [SARAL_BHAVARTH_HI/PA/EN] • [DEEP_INSIGHT] • [DAILY_DISCIPLINE]',
+ '[SLOT] • [SECTION_ID] • [PRASANG] • दोहराने योग्य [JIGYASA] / [SATGURU_VANI] • [DOHA] • [SARAL_BHAVARTH_HI/PA/EN] • [DEEP_INSIGHT] • [DAILY_DISCIPLINE]',
     hintHi:
-      'कबीर सागर संवाद प्रारूप (बिना पृष्ठ संख्या के): [JIGYASA] व [SATGURU_VANI] को संवाद क्रम में जितनी बार चाहें दोहराएं, फिर [DOHA] व सार जोड़ें।',
+ 'कबीर सागर संवाद प्रारूप (बिना पृष्ठ संख्या के): [JIGYASA] व [SATGURU_VANI] को संवाद क्रम में जितनी बार चाहें दोहराएं, फिर [DOHA] व सार जोड़ें।',
     getPlaceholder: (slotNumber) =>
-      `[SLOT: ${slotNumber}]
+ `[SLOT: ${slotNumber}]
 [SECTION_ID: ks-bodh-1]
 [PRASANG]
 धनी धर्मदास साहेब जी की विनम्र जिज्ञासा पर सतगुरु कबीर साहेब जी का अमर बोध संवाद...
@@ -364,7 +364,7 @@ Simple English essence...
 दैनिक साधना नियम: प्रातः सत्यनाम सुमिरन व सत्य आचरण।
 ===NEXT===`,
     getBlankTemplate: (slotNumber) =>
-      `[SLOT: ${slotNumber}]
+ `[SLOT: ${slotNumber}]
 [SECTION_ID: ks-bodh-1]
 [PRASANG]
 
@@ -391,11 +391,11 @@ Simple English essence...
     templateType: 'granth_5step',
     badgeHi: '५-चरणीय सद्ग्रंथ (Slots #2, #3, #4, #6, #7, #35, #36)',
     tagsSummaryHi:
-      '[SLOT] • [CHAPTER] • [ORDER] • [TITLE_HI/PA/EN] • [MOOL_VANI] • [SHABDARTH_HI/PA/EN] • [BHAVARTH_HI/PA/EN] • [CHINTAN_HI/PA/EN] • [ACHARAN_HI/PA/EN] • [SAMARPAN_HI/PA/EN]',
+ '[SLOT] • [CHAPTER] • [ORDER] • [TITLE_HI/PA/EN] • [MOOL_VANI] • [SHABDARTH_HI/PA/EN] • [BHAVARTH_HI/PA/EN] • [CHINTAN_HI/PA/EN] • [ACHARAN_HI/PA/EN] • [SAMARPAN_HI/PA/EN]',
     hintHi:
-      '५-चरणीय ग्रंथ वाणी ([MOOL_VANI] अक्षुण्ण रहती है; शब्दार्थ, भावार्थ, चिंतन, आचरण व समर्पण की त्रैभाषी व्याख्या सतगुरु, सत्यनाम, साहेब वर्तनी सहित सहेजी जाती है)।',
+ '५-चरणीय ग्रंथ वाणी ([MOOL_VANI] अक्षुण्ण रहती है; शब्दार्थ, भावार्थ, चिंतन, आचरण व समर्पण की त्रैभाषी व्याख्या सतगुरु, सत्यनाम, साहेब वर्तनी सहित सहेजी जाती है)।',
     getPlaceholder: (slotNumber) =>
-      `[SLOT: ${slotNumber}]
+ `[SLOT: ${slotNumber}]
 [CHAPTER: 1]
 [ORDER: 1]
 [TITLE_HI: गुरुदेव महिमा पद १]
@@ -436,7 +436,7 @@ Practical conduct...
 O Satguru Kabir Saheb, keep us steadfast in Satyanaam devotion.
 ===NEXT===`,
     getBlankTemplate: (slotNumber) =>
-      `[SLOT: ${slotNumber}]
+ `[SLOT: ${slotNumber}]
 [CHAPTER: 1]
 [ORDER: 1]
 [TITLE_HI: ]
@@ -481,11 +481,11 @@ Word: English meaning
     templateType: 'sakhi_11step',
     badgeHi: '११-चरणीय स्वाध्याय साखी (Slot #33)',
     tagsSummaryHi:
-      '[SLOT] • [SAKHI_NO] • [GRANTH] • [ANG_NAME] • [STEP_1_MOOL_VANI] • [STEP_1_ARTH_HI/PA/EN] • [STEP_1_PATH_VIDHI_HI] • [STEP_2_SANDARBH_HI/PA/EN] • [STEP_3_SHABDARTH] • [STEP_4_*] • [STEP_5_QUIZ] • [STEP_6_*] • [STEP_7_SHIKSHA_HI] • [STEP_8_SAMANANTAR] • [STEP_9_CHINTAN_HI] • [STEP_10_DHYAN_HI] • [STEP_11_AASHIRVAD_HI] • [STEP_11_SANKALP_HI]',
+ '[SLOT] • [SAKHI_NO] • [GRANTH] • [ANG_NAME] • [STEP_1_MOOL_VANI] • [STEP_1_ARTH_HI/PA/EN] • [STEP_1_PATH_VIDHI_HI] • [STEP_2_SANDARBH_HI/PA/EN] • [STEP_3_SHABDARTH] • [STEP_4_*] • [STEP_5_QUIZ] • [STEP_6_*] • [STEP_7_SHIKSHA_HI] • [STEP_8_SAMANANTAR] • [STEP_9_CHINTAN_HI] • [STEP_10_DHYAN_HI] • [STEP_11_AASHIRVAD_HI] • [STEP_11_SANKALP_HI]',
     hintHi:
-      '११-चरणीय पूर्ण स्वाध्याय साखी डेटा पेस्ट करें (प्रश्नोत्तरी के लिए ऊपर "प्रश्नोत्तरी" टॉगल चुनें)।',
+ '११-चरणीय पूर्ण स्वाध्याय साखी डेटा पेस्ट करें (प्रश्नोत्तरी के लिए ऊपर "प्रश्नोत्तरी" टॉगल चुनें)।',
     getPlaceholder: (slotNumber) =>
-      `[SLOT: ${slotNumber}]
+ `[SLOT: ${slotNumber}]
 [SAKHI_NO: 1]
 [GRANTH: सतगुरु कबीर साखी संग्रह]
 [ANG_NAME: गुरुदेव को अंग]
@@ -534,7 +534,7 @@ Sacred context of awakening inner spiritual sight through Satguru grace.
 मैं आज दिनभर सत्य, दया और सत्यनाम सुमिरन में स्थिर रहूँगा।
 ===NEXT===`,
     getBlankTemplate: (slotNumber) =>
-      `[SLOT: ${slotNumber}]
+ `[SLOT: ${slotNumber}]
 [SAKHI_NO: 1]
 [GRANTH: ]
 [ANG_NAME: ]
@@ -588,9 +588,9 @@ Sacred context of awakening inner spiritual sight through Satguru grace.
     badgeHi: 'कबीर पंथ रहतनामा (Slot #58)',
     tagsSummaryHi: '[SLOT] • [RULE] • [TEXT_HI] • [TEXT_PA] • [TEXT_EN]',
     hintHi:
-      'रहतनामा नियम संख्या `[RULE: 1..50]` व तीनों भाषाओं `[TEXT_HI]`, `[TEXT_PA]`, `[TEXT_EN]` में नियम पेस्ट करें।',
+ 'रहतनामा नियम संख्या `[RULE: 1..50]` व तीनों भाषाओं `[TEXT_HI]`, `[TEXT_PA]`, `[TEXT_EN]` में नियम पेस्ट करें।',
     getPlaceholder: (slotNumber) =>
-      `[SLOT: ${slotNumber}]
+ `[SLOT: ${slotNumber}]
 [RULE: 1]
 [TEXT_HI]
 एक अविगत सत्य पुरुष एवं सतगुरु कबीर साहेब में अनन्य भक्ति रखें।
@@ -600,7 +600,7 @@ Sacred context of awakening inner spiritual sight through Satguru grace.
 Hold unwavering devotion toward the Eternal Truth Purusha and Satguru Kabir Saheb.
 ===NEXT===`,
     getBlankTemplate: (slotNumber) =>
-      `[SLOT: ${slotNumber}]
+ `[SLOT: ${slotNumber}]
 [RULE: 1]
 [TEXT_HI]
 
@@ -615,11 +615,11 @@ Hold unwavering devotion toward the Eternal Truth Purusha and Satguru Kabir Sahe
     templateType: 'acharya_parampara',
     badgeHi: 'आचार्य परंपरा व वंश बयालीस (Slot #40)',
     tagsSummaryHi:
-      '[SLOT] • [VANSH] • [NAME_HI/PA/EN] • [PRAKATYA] • [CHADAR_TILAK] • [GADDI_HI/PA/EN] • [SATLOK_GAMAN] • [NOTE_HI/PA/EN]',
+ '[SLOT] • [VANSH] • [NAME_HI/PA/EN] • [PRAKATYA] • [CHADAR_TILAK] • [GADDI_HI/PA/EN] • [SATLOK_GAMAN] • [NOTE_HI/PA/EN]',
     hintHi:
-      'वंश क्रमांक `[VANSH]`, नाम `[NAME_HI/PA/EN]`, प्राकट्य `[PRAKATYA]`, चादर तिलक `[CHADAR_TILAK]`, गद्दी `[GADDI_HI/PA/EN]`, सतलोक गमन `[SATLOK_GAMAN]` और विवरण `[NOTE_HI/PA/EN]` जोड़ें।',
+ 'वंश क्रमांक `[VANSH]`, नाम `[NAME_HI/PA/EN]`, प्राकट्य `[PRAKATYA]`, चादर तिलक `[CHADAR_TILAK]`, गद्दी `[GADDI_HI/PA/EN]`, सतलोक गमन `[SATLOK_GAMAN]` और विवरण `[NOTE_HI/PA/EN]` जोड़ें।',
     getPlaceholder: (slotNumber) =>
-      `[SLOT: ${slotNumber}]
+ `[SLOT: ${slotNumber}]
 [VANSH: 1]
 [NAME_HI: प्रथम वंशाचार्य श्री चूड़ामणि नाम साहेब जी]
 [NAME_PA: ਪ੍ਰਥਮ ਵੰਸ਼ਾਚਾਰੀਆ ਸ੍ਰੀ ਚੂੜਾਮਣੀ ਨਾਮ ਸਾਹੇਬ ਜੀ]
@@ -638,7 +638,7 @@ Hold unwavering devotion toward the Eternal Truth Purusha and Satguru Kabir Sahe
 First sacred son of Dhani Dharmadas Saheb Ji and foundational bearer of the Vansh Bayalis lineage.
 ===NEXT===`,
     getBlankTemplate: (slotNumber) =>
-      `[SLOT: ${slotNumber}]
+ `[SLOT: ${slotNumber}]
 [VANSH: 1]
 [NAME_HI: ]
 [NAME_PA: ]
@@ -662,11 +662,11 @@ First sacred son of Dhani Dharmadas Saheb Ji and foundational bearer of the Vans
     templateType: 'general_vani',
     badgeHi: 'सामान्य पावन वाणी / पाठ (General Vani)',
     tagsSummaryHi:
-      '[SLOT] • [CHAPTER] • [ORDER] • [TITLE_HI/PA/EN] • [BODY_HI/PA/EN] • [BHAVARTH_HI/PA/EN]',
+ '[SLOT] • [CHAPTER] • [ORDER] • [TITLE_HI/PA/EN] • [BODY_HI/PA/EN] • [BHAVARTH_HI/PA/EN]',
     hintHi:
-      'सामान्य वाणी व संग्रह स्लॉट्स (#9–#12, #14, #16–#20, #22, #23, #29, #37–#39, #44, #45, #59) हेतु अध्याय, क्रम, शीर्षक, मूल वाणी `[BODY_HI/PA/EN]` व भावार्थ `[BHAVARTH_HI/PA/EN]` भरें।',
+ 'सामान्य वाणी व संग्रह स्लॉट्स (#9–#12, #14, #16–#20, #22, #23, #29, #37–#39, #44, #45, #59) हेतु अध्याय, क्रम, शीर्षक, मूल वाणी `[BODY_HI/PA/EN]` व भावार्थ `[BHAVARTH_HI/PA/EN]` भरें।',
     getPlaceholder: (slotNumber) =>
-      `[SLOT: ${slotNumber}]
+ `[SLOT: ${slotNumber}]
 [CHAPTER: 1]
 [ORDER: 1]
 [TITLE_HI: पावन वाणी शीर्षक]
@@ -686,7 +686,7 @@ Remember Satyanaam with unwavering faith in the heart...
 Pure English essence...
 ===NEXT===`,
     getBlankTemplate: (slotNumber) =>
-      `[SLOT: ${slotNumber}]
+ `[SLOT: ${slotNumber}]
 [CHAPTER: 1]
 [ORDER: 1]
 [TITLE_HI: ]
@@ -711,11 +711,11 @@ Pure English essence...
     templateType: 'quiz',
     badgeHi: 'प्रश्नोत्तरी / ज्ञान क्विज़ (Slots #34, #42, #57 व #33 प्रश्नोत्तरी)',
     tagsSummaryHi:
-      '[SLOT] • [SOURCE_SLOT] • [SOURCE_KEY] • [QUESTION_HI/PA/EN] • [OPTIONS_HI/PA/EN] • [ANSWER_INDEX] • [EXPLANATION_HI/PA/EN]',
+ '[SLOT] • [SOURCE_SLOT] • [SOURCE_KEY] • [QUESTION_HI/PA/EN] • [OPTIONS_HI/PA/EN] • [ANSWER_INDEX] • [EXPLANATION_HI/PA/EN]',
     hintHi:
-      'क्विज़ प्रश्न पेस्ट करें: `[OPTIONS_HI/PA/EN]` में विकल्प `|` या नई पंक्ति से अलग करें तथा `[ANSWER_INDEX]` में शून्य-आधारित सही क्रम (`0`–`3`) लिखें।',
+ 'क्विज़ प्रश्न पेस्ट करें: `[OPTIONS_HI/PA/EN]` में विकल्प `|` या नई पंक्ति से अलग करें तथा `[ANSWER_INDEX]` में शून्य-आधारित सही क्रम (`0`–`3`) लिखें।',
     getPlaceholder: (slotNumber) =>
-      `[SLOT: ${slotNumber}]
+ `[SLOT: ${slotNumber}]
 [SOURCE_SLOT: ${slotNumber === 34 ? 6 : slotNumber === 42 ? 5 : slotNumber === 33 ? 2 : 40}]
 [SOURCE_KEY: item-1]
 [QUESTION_HI: सतगुरु कबीर साहेब का पावन प्राकट्य किस सरोवर में हुआ था?]
@@ -730,7 +730,7 @@ Pure English essence...
 [EXPLANATION_EN: Satguru Kabir Saheb manifested on a lotus in the sacred Lahartara pond in Kashi.]
 ===NEXT===`,
     getBlankTemplate: (slotNumber) =>
-      `[SLOT: ${slotNumber}]
+ `[SLOT: ${slotNumber}]
 [SOURCE_SLOT: ]
 [SOURCE_KEY: ]
 [QUESTION_HI: ]
@@ -750,9 +750,9 @@ Pure English essence...
     templateType: 'media',
     badgeHi: 'मीडिया व दर्शन गैलरी (Slots #21, #31, #32)',
     tagsSummaryHi:
-      '[SLOT] • [ORDER] • [MEDIA_TYPE: image|audio|video] • [TITLE_HI/PA/EN] • [MEDIA_URL] • [CAPTION_HI/PA/EN] • [TAGS]',
+ '[SLOT] • [ORDER] • [MEDIA_TYPE: image|audio|video] • [TITLE_HI/PA/EN] • [MEDIA_URL] • [CAPTION_HI/PA/EN] • [TAGS]',
     hintHi:
-      'मीडिया प्रविष्टि पेस्ट करें (#21 के लिए `image` + `/images/...` या `offline-media://...` व तीर्थ वॉलपेपर हेतु `teerth` टैग; #31 के लिए `audio`; #32 के लिए MP4 / `offline-media://` `video`)।',
+ 'मीडिया प्रविष्टि पेस्ट करें (#21 के लिए `image` + `/images/...` या `offline-media://...` व तीर्थ वॉलपेपर हेतु `teerth` टैग; #31 के लिए `audio`; #32 के लिए MP4 / `offline-media://` `video`)।',
     getPlaceholder: (slotNumber) => {
       const mType = slotNumber === 31 ? 'audio' : slotNumber === 32 ? 'video' : 'image';
       const urlSample =
@@ -802,9 +802,9 @@ Pure English essence...
     templateType: 'sanskar_baal',
     badgeHi: 'गृहस्थ संस्कार एवं बाल वाटिका (Slot #60)',
     tagsSummaryHi:
-      '[SLOT: 60] • [SUB_TYPE: sanskar|baal_vatika] • [ORDER] • [TITLE_HI/PA/EN] • [DOHA] • [RITUAL_STEPS_HI/PA/EN] • [KATHA_HI/PA/EN] • [BAL_SANKALP_HI/PA/EN] • [BHAVARTH_HI/PA/EN] • [ACHARAN_HI/PA/EN]',
+ '[SLOT: 60] • [SUB_TYPE: sanskar|baal_vatika] • [ORDER] • [TITLE_HI/PA/EN] • [DOHA] • [RITUAL_STEPS_HI/PA/EN] • [KATHA_HI/PA/EN] • [BAL_SANKALP_HI/PA/EN] • [BHAVARTH_HI/PA/EN] • [ACHARAN_HI/PA/EN]',
     hintHi:
-      'स्लॉट #60 के लिए `[SUB_TYPE: sanskar]` (संस्कार विधि + चरण + दोहा + अर्थ) या `[SUB_TYPE: baal_vatika]` (बाल साखी + `[KATHA]` + `[BAL_SANKALP]`) पेस्ट करें।',
+ 'स्लॉट #60 के लिए `[SUB_TYPE: sanskar]` (संस्कार विधि + चरण + दोहा + अर्थ) या `[SUB_TYPE: baal_vatika]` (बाल साखी + `[KATHA]` + `[BAL_SANKALP]`) पेस्ट करें।',
     getPlaceholder: (slotNumber) => `[SLOT: ${slotNumber}]
 [SUB_TYPE: sanskar]
 [ORDER: 7]

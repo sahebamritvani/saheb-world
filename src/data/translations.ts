@@ -754,8 +754,8 @@ export const translations: Record<Language, AppTranslations> = {
     kabirNirvanLabel: 'सतगुरु कबीर साहेब निर्वाण दिवस',
     guruJayantiLabel: 'गुरु जयंती',
     magharUtsavLabel: 'मगहर पावन उत्सव',
-    satnamSalutation: '🌹 ।। सत्यनाम ।। 🌹',
-    sahebBangiSalutation: '।। साहेब बंदगी साहेब ।। 🙏',
+    satnamSalutation: '॥ सत्यनाम ॥',
+    sahebBangiSalutation: '॥ साहेब बंदगी साहेब ॥',
     monthlyGridTitle: 'साहेब वार्षिक जंत्री 2026',
     // Mantra Tracker
     mantraTrackerTitle: 'सत्यनाम नाम-सिमरन आवर्तन',
@@ -1263,8 +1263,8 @@ export const translations: Record<Language, AppTranslations> = {
     kabirNirvanLabel: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿਰਵਾਣ ਦਿਵਸ',
     guruJayantiLabel: 'ਗੁਰੂ ਜਯੰਤੀ',
     magharUtsavLabel: 'ਮਗਹਰ ਪਾਵਨ ਉਤਸਵ',
-    satnamSalutation: '🌹।।ਸਤਯਨਾਮ।।🌹',
-    sahebBangiSalutation: '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।।🙏',
+    satnamSalutation: '॥ ਸਤਯਨਾਮ ॥',
+    sahebBangiSalutation: '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥',
     monthlyGridTitle: 'ਸਾਹੇਬ ਸਾਲਾਨਾ ਜੰਤਰੀ 2026',
     // Mantra Tracker
     mantraTrackerTitle: 'ਸਤਯਨਾਮ ਨਾਮ-ਸਿਮਰਨ ਆਵਰਤਨ',
@@ -1804,8 +1804,8 @@ export const translations: Record<Language, AppTranslations> = {
     kabirNirvanLabel: 'Satguru Kabir Saheb Nirvana Day',
     guruJayantiLabel: 'Guru Jayanti',
     magharUtsavLabel: 'Maghar Sacred Festival',
-    satnamSalutation: '🌹||Satyanaam||🌹',
-    sahebBangiSalutation: '|| Saheb Bandagi Saheb || 🙏',
+    satnamSalutation: '॥ Satyanaam ॥',
+    sahebBangiSalutation: '॥ Saheb Bandagi Saheb ॥',
     monthlyGridTitle: 'Annual Saheb Jantri 2026',
     // Mantra Tracker
     mantraTrackerTitle: 'Satyanaam Mantra Tracker',
@@ -2159,27 +2159,27 @@ export function formatSakhiShareText(
 }
 
 export const GRANTHA_TRANSLATIONS: Record<string, Record<Language, string>> = {
-  'Sakhi Sangrah': {
+ 'Sakhi Sangrah': {
     hi: 'साखी संग्रह',
     pb: 'ਸਾਖੀ ਸੰਗ੍ਰਹਿ',
     en: 'Sakhi Sangrah',
   },
-  'Kabir Sagar': {
+ 'Kabir Sagar': {
     hi: 'कबीर सागर',
     pb: 'ਕਬੀਰ ਸਾਗਰ',
     en: 'Kabir Sagar',
   },
-  'Bijak': {
+ 'Bijak': {
     hi: 'बीजक',
     pb: 'ਬੀਜਕ',
     en: 'Bijak',
   },
-  'Anurag Sagar': {
+ 'Anurag Sagar': {
     hi: 'अनुराग सागर',
     pb: 'ਅਨੁਰਾਗ ਸਾਗਰ',
     en: 'Anurag Sagar',
   },
-  'Padavali': {
+ 'Padavali': {
     hi: 'पदावली',
     pb: 'ਪਦਾਵਲੀ',
     en: 'Padavali',

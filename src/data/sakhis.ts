@@ -252,7 +252,7 @@ const INITIAL_SAKHIS: Sakhi[] = [
       en: 'Neither did I do it nor could I; this body has no strength to act.\nWhatever has been done, Saheb alone did it, says Kabir.',
     },
     transliteration:
-      'Naa ham kiyaa naa kar sake, naa karne yog sareer. Jo kuchh kiyaa Saheb kiyaa, kahat Kabir Kabir.',
+ 'Naa ham kiyaa naa kar sake, naa karne yog sareer. Jo kuchh kiyaa Saheb kiyaa, kahat Kabir Kabir.',
     bhavarth: {
       hi: 'हे साहेब! न तो हमने कुछ किया है और न ही यह शरीर स्वयं कुछ करने योग्य है; जो कुछ भी शुभ कार्य संपन्न हुआ है, वह केवल आपकी ही असीम कृपा से हुआ है। सच्चा साधक सदा कर्तापन के अहंकार से मुक्त होकर प्रत्येक सत्कर्म का श्रेय अपने सतगुरु कबीर साहेब के चरणों में समर्पित करता है।',
       pb: 'ਹੇ ਸਾਹੇਬ! ਨਾ ਤਾਂ ਅਸੀਂ ਕੁਝ ਕੀਤਾ ਹੈ ਅਤੇ ਨਾ ਹੀ ਇਹ ਸਰੀਰ ਖੁਦ ਕੁਝ ਕਰਨ ਦੇ ਯੋਗ ਹੈ; ਜੋ ਕੁਝ ਵੀ ਸ਼ੁਭ ਕਾਰਜ ਸੰਪੰਨ ਹੋਇਆ ਹੈ, ਉਹ ਕੇਵਲ ਆਪ ਜੀ ਦੀ ਹੀ ਅਸੀਮ ਕਿਰਪਾ ਨਾਲ ਹੋਇਆ ਹੈ। ਸੱਚਾ ਸਾਧਕ ਕਰਤਾਪਨ ਦੇ ਹੰਕਾਰ ਤੋਂ ਮੁਕਤ ਰਹਿ ਕੇ ਹਰ ਸਤਕਰਮ ਦਾ ਸਿਹਰਾ ਸਤਗੁਰੂ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਿਤ ਕਰਦਾ ਹੈ।',

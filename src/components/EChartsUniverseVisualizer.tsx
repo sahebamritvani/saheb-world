@@ -924,24 +924,24 @@ export const EChartsUniverseVisualizer: React.FC<EChartsUniverseVisualizerProps>
   const currentOption = chartMode === 'sunburst' ? sunburstOption : chartMode === 'network' ? networkOption : treeOption;
 
   const content = (
-    <div className={`w-full ${isFullscreen ? 'fixed inset-0 z-[220] bg-stone-950 flex flex-col h-[100dvh] w-[100vw] overflow-hidden' : 'space-y-3'}`}>
+ <div className={`w-full ${isFullscreen ? 'fixed inset-0 z-[220] bg-stone-950 flex flex-col h-[100dvh] w-[100vw] overflow-hidden' : 'space-y-3'}`}>
       {/* Toast Confirmation for Reset */}
       {resetToast && (
-        <div className="fixed top-12 left-1/2 -translate-x-1/2 z-[260] px-4 py-1.5 rounded-full bg-amber-500 text-stone-950 text-xs font-bold font-serif shadow-xl flex items-center gap-1.5 animate-fadeIn">
-          <Check size={13} />
-          <span>{resetToast}</span>
-        </div>
+ <div className="fixed top-12 left-1/2 -translate-x-1/2 z-[260] px-4 py-1.5 rounded-full bg-amber-500 text-stone-950 text-xs font-bold font-serif shadow-xl flex items-center gap-1.5 animate-fadeIn">
+ <Check size={13} />
+ <span>{resetToast}</span>
+ </div>
       )}
 
       {/* Top Search Filter Bar (Highlights relevant hierarchy branches and Granth teachings) */}
-      <div className={`p-2.5 sm:p-3 border-b border-amber-500/20 shrink-0 ${
+ <div className={`p-2.5 sm:p-3 border-b border-amber-500/20 shrink-0 ${
         isFullscreen ? 'bg-stone-900/95 text-amber-100' : 'rounded-2xl bg-amber-500/10 border border-amber-500/30'
       }`}>
         {/* Row 1: Search Input + Quick Actions */}
-        <div className="flex items-center justify-between gap-1.5 sm:gap-2 flex-wrap sm:flex-nowrap">
-          <div className="relative flex-1 min-w-[180px]">
-            <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-600 dark:text-amber-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
+ <div className="flex items-center justify-between gap-1.5 sm:gap-2 flex-wrap sm:flex-nowrap">
+ <div className="relative flex-1 min-w-[180px]">
+ <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-600 dark:text-amber-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+ <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -949,22 +949,22 @@ export const EChartsUniverseVisualizer: React.FC<EChartsUniverseVisualizerProps>
               className="w-full pl-9 pr-8 py-1.5 rounded-xl border border-amber-500/30 bg-white/80 dark:bg-stone-900/80 text-xs font-serif focus:outline-none focus:ring-2 focus:ring-amber-500 text-stone-900 dark:text-stone-100 placeholder-stone-400"
             />
             {searchQuery && (
-              <button
+ <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 p-0.5"
                 title="Clear Search"
               >
-                <X size={12} />
-              </button>
+ <X size={12} />
+ </button>
             )}
-          </div>
+ </div>
 
-          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+ <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
             {/* Quick Language Switcher */}
-            <div className="flex items-center bg-black/30 dark:bg-white/10 p-0.5 rounded-lg border border-amber-500/30">
+ <div className="flex items-center bg-black/30 dark:bg-white/10 p-0.5 rounded-lg border border-amber-500/30">
               {(['hi', 'pb', 'en'] as Language[]).map((l) => (
-                <button
+ <button
                   key={l}
                   type="button"
                   onClick={() => {
@@ -978,23 +978,23 @@ export const EChartsUniverseVisualizer: React.FC<EChartsUniverseVisualizerProps>
                   }`}
                 >
                   {l === 'hi' ? 'HI' : l === 'pb' ? 'PB' : 'EN'}
-                </button>
+ </button>
               ))}
-            </div>
+ </div>
 
             {/* Reset Button */}
-            <button
+ <button
               type="button"
               onClick={resetView}
               className="px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-900 dark:text-amber-200 text-xs font-serif font-bold transition flex items-center gap-1 cursor-pointer border border-amber-500/30 active:scale-95"
               title="Reset View"
             >
-              <RotateCcw size={11} className="text-amber-600 dark:text-amber-300" />
-              <span className="text-[10px] sm:text-[11px]">{language === 'pb' ? 'ਰੀਸੈੱਟ' : language === 'en' ? 'Reset' : 'रीसेट'}</span>
-            </button>
+ <RotateCcw size={11} className="text-amber-600 dark:text-amber-300" />
+ <span className="text-[10px] sm:text-[11px]">{language === 'pb' ? 'ਰੀਸੈੱਟ' : language === 'en' ? 'Reset' : 'रीसेट'}</span>
+ </button>
 
             {/* Fullscreen Toggle */}
-            <button
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.lightTap();
@@ -1004,26 +1004,26 @@ export const EChartsUniverseVisualizer: React.FC<EChartsUniverseVisualizerProps>
               title={isFullscreen ? 'Exit Fullscreen' : 'Full Page View'}
             >
               {isFullscreen ? (
-                <>
-                  <Minimize2 size={12} />
-                  <span className="text-[10px] sm:text-xs">{language === 'pb' ? 'ਛੋਟਾ ਕਰੋ' : language === 'en' ? 'Exit' : 'छोटा करें'}</span>
-                </>
+ <>
+ <Minimize2 size={12} />
+ <span className="text-[10px] sm:text-xs">{language === 'pb' ? 'ਛੋਟਾ ਕਰੋ' : language === 'en' ? 'Exit' : 'छोटा करें'}</span>
+ </>
               ) : (
-                <>
-                  <Maximize2 size={12} />
-                  <span className="text-[10px] sm:text-xs">{language === 'pb' ? 'ਪੂਰਾ ਪੰਨਾ' : language === 'en' ? 'Full' : 'फुल स्क्रीन'}</span>
-                </>
+ <>
+ <Maximize2 size={12} />
+ <span className="text-[10px] sm:text-xs">{language === 'pb' ? 'ਪੂਰਾ ਪੰਨਾ' : language === 'en' ? 'Full' : 'फुल स्क्रीन'}</span>
+ </>
               )}
-            </button>
-          </div>
-        </div>
+ </button>
+ </div>
+ </div>
 
         {/* Row 2: Quick Search Tags + Mode Selector Buttons */}
-        <div className="flex items-center justify-between gap-2 mt-2 pt-1.5 border-t border-amber-500/15 overflow-x-auto">
+ <div className="flex items-center justify-between gap-2 mt-2 pt-1.5 border-t border-amber-500/15 overflow-x-auto">
           {/* Quick Granth Teaching Filter Chips */}
-          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5 shrink-0">
+ <div className="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5 shrink-0">
             {searchTags.map((tag) => (
-              <button
+ <button
                 key={tag.query}
                 type="button"
                 onClick={() => {
@@ -1037,12 +1037,12 @@ export const EChartsUniverseVisualizer: React.FC<EChartsUniverseVisualizerProps>
                 }`}
               >
                 {tag.label}
-              </button>
+ </button>
             ))}
-          </div>
+ </div>
 
-          <div className="flex items-center gap-1 bg-black/20 dark:bg-white/10 p-0.5 rounded-xl border border-amber-500/20 shrink-0">
-            <button
+ <div className="flex items-center gap-1 bg-black/20 dark:bg-white/10 p-0.5 rounded-xl border border-amber-500/20 shrink-0">
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.lightTap();
@@ -1054,11 +1054,11 @@ export const EChartsUniverseVisualizer: React.FC<EChartsUniverseVisualizerProps>
                   : 'text-stone-700 dark:text-stone-300 hover:bg-amber-500/10'
               }`}
             >
-              <Sun size={11} />
-              <span className="text-[10px] sm:text-xs">{language === 'pb' ? 'ਬ੍ਰਹਿਮੰਡ ਚੱਕਰ' : language === 'en' ? 'Brahmand Chakra' : 'ब्रह्मांड चक्र'}</span>
-            </button>
+ <Sun size={11} />
+ <span className="text-[10px] sm:text-xs">{language === 'pb' ? 'ਬ੍ਰਹਿਮੰਡ ਚੱਕਰ' : language === 'en' ? 'Brahmand Chakra' : 'ब्रह्मांड चक्र'}</span>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.lightTap();
@@ -1070,11 +1070,11 @@ export const EChartsUniverseVisualizer: React.FC<EChartsUniverseVisualizerProps>
                   : 'text-stone-700 dark:text-stone-300 hover:bg-amber-500/10'
               }`}
             >
-              <Network size={11} />
-              <span className="text-[10px] sm:text-xs">{language === 'pb' ? 'ਨੈੱਟਵਰਕ' : language === 'en' ? 'Network' : 'नेटवर्क'}</span>
-            </button>
+ <Network size={11} />
+ <span className="text-[10px] sm:text-xs">{language === 'pb' ? 'ਨੈੱਟਵਰਕ' : language === 'en' ? 'Network' : 'नेटवर्क'}</span>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.lightTap();
@@ -1086,15 +1086,15 @@ export const EChartsUniverseVisualizer: React.FC<EChartsUniverseVisualizerProps>
                   : 'text-stone-700 dark:text-stone-300 hover:bg-amber-500/10'
               }`}
             >
-              <GitFork size={11} />
-              <span className="text-[10px] sm:text-xs">{language === 'pb' ? 'ਟ੍ਰੀ' : language === 'en' ? 'Tree' : 'ट्री'}</span>
-            </button>
-          </div>
-        </div>
-      </div>
+ <GitFork size={11} />
+ <span className="text-[10px] sm:text-xs">{language === 'pb' ? 'ਟ੍ਰੀ' : language === 'en' ? 'Tree' : 'ट्री'}</span>
+ </button>
+ </div>
+ </div>
+ </div>
 
       {/* Main Visualizer Area — centered cleanly with pointer-events enabled and zero top clipping */}
-      <div 
+ <div 
         style={{ backgroundColor: isFullscreen ? '#0c0a09' : theme.cardBg }}
         className={`relative z-20 pointer-events-auto transition-all duration-300 ${
           isFullscreen 
@@ -1102,13 +1102,13 @@ export const EChartsUniverseVisualizer: React.FC<EChartsUniverseVisualizerProps>
             : 'rounded-3xl p-2 sm:p-4 border-2 shadow-sm overflow-visible'
         }`}
       >
-        <div
+ <div
           ref={chartWrapperRef}
           className={`relative z-20 w-full flex items-center justify-center pointer-events-auto touch-manipulation ${
             isFullscreen ? 'h-full' : 'h-[360px] xs:h-[400px] sm:h-[480px]'
           }`}
         >
-          <ReactECharts
+ <ReactECharts
             key={`echarts_${chartKey}_${chartMode}_${language}_${isFullscreen}_${searchQuery}`}
             ref={chartRef}
             option={currentOption}
@@ -1127,39 +1127,39 @@ export const EChartsUniverseVisualizer: React.FC<EChartsUniverseVisualizerProps>
             }}
             opts={{ renderer: 'canvas' }}
           />
-        </div>
+ </div>
 
         {/* Legend Footer (Non-fullscreen view only) */}
         {!isFullscreen && (
-          <div className="pt-2.5 border-t border-amber-500/15 flex items-center justify-between gap-2 flex-wrap text-[10px] sm:text-[11px] font-serif text-stone-600 dark:text-stone-400">
-            <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
-              <span className="flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rounded-full bg-red-700 inline-block" />
-                <span>{language === 'pb' ? 'ਅਨਾਮੀ ਲੋਕ (ਅਕਹ ਲੋਕ)' : language === 'en' ? 'Anami Lok (Akah)' : 'अनामी लोक (अकह)'}</span>
-              </span>
-              <span className="flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block" />
-                <span>{language === 'pb' ? 'ਅਗਮ • ਅਲਖ • ਸਤਯਲੋਕ' : language === 'en' ? 'Agam • Alakh • Satyalok' : 'अगम • अलख • सत्यलोक'}</span>
-              </span>
-              <span className="flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rounded-full bg-indigo-500 inline-block" />
-                <span>{language === 'pb' ? 'ਭੰਵਰ • ਮਹਾਸੁੰਨ • ਪਾਰਬ੍ਰਹਮ' : language === 'en' ? 'Bhanwar • Mahasunna • Parabrahm' : 'भंवर • महासुन्न • पारब्रह्म'}</span>
-              </span>
-              <span className="flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rounded-full bg-stone-600 inline-block" />
-                <span>{language === 'pb' ? '੨੧ ਬ੍ਰਹਿਮੰਡ (ਕਾਲ)' : language === 'en' ? '21 Universes (Kaal)' : '२१ ब्रह्मांड (काल)'}</span>
-              </span>
-            </div>
-            <span className="text-[10px] italic text-amber-700 dark:text-amber-300 font-bold">
+ <div className="pt-2.5 border-t border-amber-500/15 flex items-center justify-between gap-2 flex-wrap text-[10px] sm:text-[11px] font-serif text-stone-600 dark:text-stone-400">
+ <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
+ <span className="flex items-center gap-1">
+ <span className="w-2.5 h-2.5 rounded-full bg-red-700 inline-block" />
+ <span>{language === 'pb' ? 'ਅਨਾਮੀ ਲੋਕ (ਅਕਹ ਲੋਕ)' : language === 'en' ? 'Anami Lok (Akah)' : 'अनामी लोक (अकह)'}</span>
+ </span>
+ <span className="flex items-center gap-1">
+ <span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block" />
+ <span>{language === 'pb' ? 'ਅਗਮ • ਅਲਖ • ਸਤਯਲੋਕ' : language === 'en' ? 'Agam • Alakh • Satyalok' : 'अगम • अलख • सत्यलोक'}</span>
+ </span>
+ <span className="flex items-center gap-1">
+ <span className="w-2.5 h-2.5 rounded-full bg-indigo-500 inline-block" />
+ <span>{language === 'pb' ? 'ਭੰਵਰ • ਮਹਾਸੁੰਨ • ਪਾਰਬ੍ਰਹਮ' : language === 'en' ? 'Bhanwar • Mahasunna • Parabrahm' : 'भंवर • महासुन्न • पारब्रह्म'}</span>
+ </span>
+ <span className="flex items-center gap-1">
+ <span className="w-2.5 h-2.5 rounded-full bg-stone-600 inline-block" />
+ <span>{language === 'pb' ? '੨੧ ਬ੍ਰਹਿਮੰਡ (ਕਾਲ)' : language === 'en' ? '21 Universes (Kaal)' : '२१ ब्रह्मांड (काल)'}</span>
+ </span>
+ </div>
+ <span className="text-[10px] italic text-amber-700 dark:text-amber-300 font-bold">
               💡 {language === 'pb' ? 'ਕਿਸੇ ਵੀ ਮੰਡਲ \'ਤੇ ਕਲਿੱਕ ਕਰਕੇ ਪੂਰਾ ਕਬੀਰ ਸਾਗਰ ਉਪਦੇਸ਼ ਵੇਖੋ' : language === 'en' ? 'Tap any segment to open the Kabir Sagar Upadesh panel' : 'किसी भी मंडल पर टैप करके कबीर सागर उपदेश देखें'}
-            </span>
-          </div>
+ </span>
+ </div>
         )}
-      </div>
+ </div>
 
       {/* Centered Modal for Kabir Sagar Upadesh Panel (Always unobstructed & visible on tap) */}
       {selectedNodeInfo && (
-        <div
+ <div
           onClick={() => setSelectedNodeInfo(null)}
           style={{
             position: 'fixed',
@@ -1172,7 +1172,7 @@ export const EChartsUniverseVisualizer: React.FC<EChartsUniverseVisualizerProps>
           }}
           className="bg-black/65 backdrop-blur-xs pointer-events-auto"
         >
-          <div
+ <div
             onClick={(e) => e.stopPropagation()}
             style={{
               width: '100%',
@@ -1186,71 +1186,71 @@ export const EChartsUniverseVisualizer: React.FC<EChartsUniverseVisualizerProps>
             className="bg-stone-900 text-amber-100 border-2 border-amber-500/60 shadow-2xl font-serif"
           >
             {/* Pinned Header */}
-            <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-amber-500/30 bg-stone-950/90 shrink-0">
-              <div className="flex items-center gap-2 min-w-0 flex-1">
-                <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
-                <h5 className="font-serif font-black text-xs sm:text-sm text-amber-200 leading-snug break-words">
+ <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-amber-500/30 bg-stone-950/90 shrink-0">
+ <div className="flex items-center gap-2 min-w-0 flex-1">
+ <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
+ <h5 className="font-serif font-black text-xs sm:text-sm text-amber-200 leading-snug break-words">
                   {selectedNodeInfo.title}
-                </h5>
-              </div>
-              <button
+ </h5>
+ </div>
+ <button
                 type="button"
                 onClick={() => setSelectedNodeInfo(null)}
                 className="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-amber-200 transition cursor-pointer shrink-0"
                 aria-label="Close Upadesh"
               >
-                <X size={16} />
-              </button>
-            </div>
+ <X size={16} />
+ </button>
+ </div>
 
             {/* Scrollable Body */}
-            <div className="p-4 space-y-3 overflow-y-auto flex-1 break-words">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+ <div className="p-4 space-y-3 overflow-y-auto flex-1 break-words">
+ <div className="flex items-center gap-2 flex-wrap">
+ <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
                   {selectedNodeInfo.realm}
-                </span>
-                <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-stone-200 border border-white/15">
+ </span>
+ <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-stone-200 border border-white/15">
                   {selectedNodeInfo.category}
-                </span>
-              </div>
+ </span>
+ </div>
 
-              <p className="text-xs sm:text-sm text-stone-100 leading-relaxed font-sans">
+ <p className="text-xs sm:text-sm text-stone-100 leading-relaxed font-sans">
                 {selectedNodeInfo.desc}
-              </p>
+ </p>
 
               {selectedNodeInfo.granthTeaching && (
-                <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-500/30 text-xs font-sans text-amber-100 leading-relaxed">
+ <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-500/30 text-xs font-sans text-amber-100 leading-relaxed">
                   📖 <strong>{language === 'pb' ? 'ਕਬੀਰ ਸਾਗਰ ਉਪਦੇਸ਼:' : language === 'en' ? 'Kabir Sagar Upadesh:' : 'कबीर सागर उपदेश:'}</strong> {selectedNodeInfo.granthTeaching}
-                </div>
+ </div>
               )}
 
               {selectedNodeInfo.stateOfSoul && (
-                <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-amber-300 font-medium">
-                  <strong>{language === 'pb' ? 'ਆਤਮਾ ਦੀ ਸਥਿਤੀ:' : language === 'en' ? 'State of Soul:' : 'जीवात्मा की स्थिति:'}</strong> {selectedNodeInfo.stateOfSoul}
-                </div>
+ <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-amber-300 font-medium">
+ <strong>{language === 'pb' ? 'ਆਤਮਾ ਦੀ ਸਥਿਤੀ:' : language === 'en' ? 'State of Soul:' : 'जीवात्मा की स्थिति:'}</strong> {selectedNodeInfo.stateOfSoul}
+ </div>
               )}
 
               {selectedNodeInfo.verse && (
-                <div className="p-3 rounded-xl bg-amber-500/15 border-l-4 border-amber-400 text-xs italic font-bold text-amber-100 leading-relaxed whitespace-pre-line">
+ <div className="p-3 rounded-xl bg-amber-500/15 border-l-4 border-amber-400 text-xs italic font-bold text-amber-100 leading-relaxed whitespace-pre-line">
                   📜 "{selectedNodeInfo.verse}"
-                </div>
+ </div>
               )}
-            </div>
+ </div>
 
             {/* Pinned Footer */}
-            <div className="px-4 py-2.5 border-t border-amber-500/25 bg-stone-950/90 flex justify-end shrink-0">
-              <button
+ <div className="px-4 py-2.5 border-t border-amber-500/25 bg-stone-950/90 flex justify-end shrink-0">
+ <button
                 type="button"
                 onClick={() => setSelectedNodeInfo(null)}
                 className="px-4 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs cursor-pointer transition"
               >
                 {language === 'pb' ? 'ਬੰਦ ਕਰੋ' : language === 'en' ? 'Close' : 'बंद करें'}
-              </button>
-            </div>
-          </div>
-        </div>
+ </button>
+ </div>
+ </div>
+ </div>
       )}
-    </div>
+ </div>
   );
 
   return isFullscreen && typeof document !== 'undefined'

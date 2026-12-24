@@ -117,10 +117,10 @@ export const DailyHukamnamaCard: React.FC<DailyHukamnamaCardProps> = ({
   const handleShareClick = () => {
     sacredHaptics.lightTap();
     const header = isPb
-      ? '☬ ਪਾਵਨ ਦੈਨਿਕ ਹੁਕਮਨਾਮਾ • ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ'
+      ? 'ਪਾਵਨ ਦੈਨਿਕ ਹੁਕਮਨਾਮਾ • ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ'
       : isEn
-      ? '☬ Sacred Daily Hukamnama • Sri Guru Granth Sahib Ji'
-      : '☬ पावन दैनिक हुकमनामा • श्री गुरु ग्रंथ साहेब जी';
+      ? 'Sacred Daily Hukamnama • Sri Guru Granth Sahib Ji'
+      : 'पावन दैनिक हुकमनामा • श्री गुरु ग्रंथ साहेब जी';
     const sub = isPb
       ? `ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਬਾਣੀ (ਅੰਗ ${verse.ang})`
       : isEn
@@ -133,18 +133,18 @@ export const DailyHukamnamaCard: React.FC<DailyHukamnamaCardProps> = ({
       ? `Daily Life Discipline:\n• ${discipline.vicharPoint}\n• ${discipline.aacharanPoint}`
       : `दैनिक जीवन में अनुशासन:\n• ${discipline.vicharPoint}\n• ${discipline.aacharanPoint}`;
     const footer = isPb
-      ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏'
+      ? '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥'
       : isEn
-      ? '|| Saheb Bandagi Saheb || 🙏'
-      : '।। साहेब बंदगी साहेब ।। 🙏';
+      ? '॥ Saheb Bandagi Saheb ॥'
+      : '॥ साहेब बंदगी साहेब ॥';
 
     const shareText =
-      `${header}\n${sub}\n\n` +
-      `${verse.moolGurmukhi.join('\n')}\n\n` +
-      `${verse.moolDevanagari.join('\n')}\n\n` +
-      `${bhavarthLabel}\n${bhavarthText}\n\n` +
-      `${discLabel}\n\n` +
-      `${footer}\nSaheb World`;
+ `${header}\n${sub}\n\n` +
+ `${verse.moolGurmukhi.join('\n')}\n\n` +
+ `${verse.moolDevanagari.join('\n')}\n\n` +
+ `${bhavarthLabel}\n${bhavarthText}\n\n` +
+ `${discLabel}\n\n` +
+ `${footer}\nSaheb World`;
 
     if (onOpenShare) {
       onOpenShare(shareText);
@@ -169,51 +169,55 @@ export const DailyHukamnamaCard: React.FC<DailyHukamnamaCardProps> = ({
   return (
     <div
       style={{
-        backgroundColor: theme.cardBg,
-        borderColor: theme.accentGold,
+        background: theme.mode === 'mystic_dark'
+          ? 'linear-gradient(160deg, #241911 0%, #1C130D 60%, #170F0A 100%)'
+          : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 58%, #F4E2B8 100%)',
+        borderColor: theme.mode === 'mystic_dark' ? '#C28A2B' : '#B47B1B',
         color: theme.textPrimary,
       }}
-      className="relative rounded-3xl overflow-hidden border shadow-xl p-5 sm:p-7 backdrop-blur-md transition-colors duration-300"
+      className="relative rounded-3xl overflow-hidden border-2 shadow-xl p-5 sm:p-7 backdrop-blur-md transition-colors duration-300"
     >
       {/* Decorative Golden Corner Accents */}
-      <div className="absolute top-0 right-0 w-28 h-28 bg-radial from-amber-400/15 via-transparent to-transparent pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-36 h-36 bg-radial from-orange-400/10 via-transparent to-transparent pointer-events-none" />
+      <span aria-hidden="true" style={{ borderColor: theme.mode === 'mystic_dark' ? '#C28A2B' : '#B47B1B' }} className="pointer-events-none absolute top-2.5 left-2.5 w-4 h-4 border-t-2 border-l-2 rounded-tl-sm opacity-75" />
+      <span aria-hidden="true" style={{ borderColor: theme.mode === 'mystic_dark' ? '#C28A2B' : '#B47B1B' }} className="pointer-events-none absolute top-2.5 right-2.5 w-4 h-4 border-t-2 border-r-2 rounded-tr-sm opacity-75" />
+      <span aria-hidden="true" style={{ borderColor: theme.mode === 'mystic_dark' ? '#C28A2B' : '#B47B1B' }} className="pointer-events-none absolute bottom-2.5 left-2.5 w-4 h-4 border-b-2 border-l-2 rounded-bl-sm opacity-75" />
+      <span aria-hidden="true" style={{ borderColor: theme.mode === 'mystic_dark' ? '#C28A2B' : '#B47B1B' }} className="pointer-events-none absolute bottom-2.5 right-2.5 w-4 h-4 border-b-2 border-r-2 rounded-br-sm opacity-75" />
 
       {/* TOP BAR: Title Badge, SGGS Ang, and Quick Language Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b" style={{ borderColor: theme.cardBorder }}>
-        <div className="flex items-center gap-2">
-          <div
+ <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b" style={{ borderColor: theme.cardBorder }}>
+ <div className="flex items-center gap-2">
+ <div
             style={{ backgroundColor: theme.stepActiveBg, color: theme.accentGold, borderColor: theme.cardBorder }}
             className="p-2 rounded-2xl border"
           >
-            <Scroll className="w-5 h-5" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <span style={{ color: theme.sacredMaroon }} className="font-serif font-black text-sm sm:text-base">
-                {isPb ? '☬ ਦੈਨਿਕ ਪਾਵਨ ਹੁਕਮਨਾਮਾ' : isEn ? '☬ Daily Pawan Hukamnama' : '☬ दैनिक पावन हुकमनामा'}
-              </span>
-            </div>
-            <p className="text-[11px] font-serif text-amber-950/80 dark:text-amber-200/80 font-bold">
+ <Scroll className="w-5 h-5" />
+ </div>
+ <div>
+ <div className="flex items-center gap-2 flex-wrap">
+ <span style={{ color: theme.sacredMaroon }} className="font-serif font-black text-sm sm:text-base">
+                {isPb ? 'ਦੈਨਿਕ ਪਾਵਨ ਹੁਕਮਨਾਮਾ' : isEn ? 'Daily Pawan Hukamnama' : 'दैनिक पावन हुकमनामा'}
+ </span>
+ </div>
+ <p className="text-[11px] font-serif text-amber-950/80 dark:text-amber-200/80 font-bold">
               {isPb
                 ? 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ — ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਬਾਣੀ (ਰੋਜ਼ਾਨਾ 12:00 AM ਤਬਦੀਲ)'
                 : isEn
                 ? 'Sri Guru Granth Sahib Ji — Satguru Kabir Saheb Vani (Auto-updates daily at 12:00 AM)'
                 : 'श्री गुरु ग्रंथ साहेब जी — सतगुरु कबीर साहेब वाणी (दैनिक 12:00 AM स्वतः परिवर्तन)'}
-            </p>
-            <p style={{ color: theme.textSecondary }} className="text-xs font-serif">
+ </p>
+ <p style={{ color: theme.textSecondary }} className="text-xs font-serif">
               {isPb ? 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ' : isEn ? 'Sri Guru Granth Sahib Ji' : 'श्री गुरु ग्रंथ साहेब जी'} •{' '}
               {isPb ? 'ਅੰਗ' : isEn ? 'Ang' : 'अंग'} {verse.ang} {verse.raag ? `(${verse.raag})` : ''}
-            </p>
-          </div>
-        </div>
+ </p>
+ </div>
+ </div>
 
         {/* Global Language Pill Switcher */}
-        <div
+ <div
           style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
           className="flex items-center gap-1 p-1 rounded-2xl border"
         >
-          <Languages className="w-3.5 h-3.5 ml-1.5 mr-0.5" style={{ color: theme.accentGold }} />
+ <Languages className="w-3.5 h-3.5 ml-1.5 mr-0.5" style={{ color: theme.accentGold }} />
           {[
             { code: 'hi', label: 'हिंदी' },
             { code: 'pb', label: 'ਪੰਜਾਬੀ' },
@@ -221,7 +225,7 @@ export const DailyHukamnamaCard: React.FC<DailyHukamnamaCardProps> = ({
           ].map((l) => {
             const isSel = language === l.code;
             return (
-              <button
+ <button
                 key={l.code}
                 type="button"
                 onClick={() => {
@@ -238,86 +242,86 @@ export const DailyHukamnamaCard: React.FC<DailyHukamnamaCardProps> = ({
                 }`}
               >
                 {l.label}
-              </button>
+ </button>
             );
           })}
-        </div>
-      </div>
+ </div>
+ </div>
 
       {/* SACRED MOOL VANI */}
-      <div className="py-5 space-y-3">
-        <div
+ <div className="py-5 space-y-3">
+ <div
           style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
           className="p-4 rounded-2xl border shadow-inner"
         >
           {language === 'pb' ? (
-            <div className="space-y-1 text-center">
+ <div className="space-y-1 text-center">
               {verse.moolGurmukhi.map((line: string, idx: number) => (
-                <p
+ <p
                   key={idx}
                   style={{ color: theme.sacredMaroon }}
                   className="font-serif font-black text-base sm:text-xl leading-relaxed tracking-normal"
                 >
                   {sanitizeSacredLine(line)}
-                </p>
+ </p>
               ))}
-            </div>
+ </div>
           ) : isEn ? (
-            <div className="space-y-2.5 text-center">
+ <div className="space-y-2.5 text-center">
               {verse.moolRoman && verse.moolRoman.length > 0 && (
-                <div className="space-y-1">
+ <div className="space-y-1">
                   {verse.moolRoman.map((line: string, idx: number) => (
-                    <p
+ <p
                       key={idx}
                       style={{ color: theme.sacredMaroon }}
                       className="font-serif font-bold text-sm sm:text-lg italic leading-relaxed"
                     >
                       {sanitizeSacredLine(line)}
-                    </p>
+ </p>
                   ))}
-                </div>
+ </div>
               )}
-              <div className="pt-2 border-t space-y-1" style={{ borderColor: theme.cardBorder }}>
+ <div className="pt-2 border-t space-y-1" style={{ borderColor: theme.cardBorder }}>
                 {verse.moolDevanagari.map((line: string, idx: number) => (
-                  <p
+ <p
                     key={`en-dev-${idx}`}
                     style={{ color: theme.textPrimary }}
                     className="font-serif font-bold text-sm sm:text-base leading-relaxed"
                   >
                     {sanitizeSacredLine(line)}
-                  </p>
+ </p>
                 ))}
-              </div>
-            </div>
+ </div>
+ </div>
           ) : (
-            <div className="space-y-1 text-center">
+ <div className="space-y-1 text-center">
               {verse.moolDevanagari.map((line: string, idx: number) => (
-                <p
+ <p
                   key={idx}
                   style={{ color: theme.sacredMaroon }}
                   className="font-serif font-black text-base sm:text-xl leading-relaxed tracking-normal"
                 >
                   {sanitizeSacredLine(line)}
-                </p>
+ </p>
               ))}
-            </div>
+ </div>
           )}
-        </div>
+ </div>
 
         {/* BHAVARTH (COLLAPSED BY DEFAULT) */}
-        <div className="space-y-1.5">
-          <div
+ <div className="space-y-1.5">
+ <div
             onClick={() => {
               sacredHaptics.lightTap();
               setShowBhavarth((prev) => !prev);
             }}
             className="flex items-center justify-between gap-2 cursor-pointer select-none"
           >
-            <span style={{ color: theme.accentGold }} className="text-[11px] font-bold flex items-center gap-1">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>{isPb ? 'ਗਹਿਰਾ ਅਧਿਆਤਮਿਕ ਭਾਵਾਰਥ:' : isEn ? 'Deep Spiritual Meaning:' : 'गहन आध्यात्मिक भावार्थ:'}</span>
-            </span>
-            <button
+ <span style={{ color: theme.accentGold }} className="text-[11px] font-bold flex items-center gap-1 leading-[1.6]">
+ <BookOpen className="w-3.5 h-3.5" />
+ <span>{isPb ? 'ਗਹਿਰਾ ਅਧਿਆਤਮਿਕ ਭਾਵਾਰਥ:' : isEn ? 'Deep Spiritual Meaning:' : 'गहन आध्यात्मिक भावार्थ:'}</span>
+ </span>
+ <button
               type="button"
               aria-expanded={showBhavarth}
               onClick={(e) => {
@@ -341,7 +345,7 @@ export const DailyHukamnamaCard: React.FC<DailyHukamnamaCardProps> = ({
               className="min-h-[34px] px-3 py-1 rounded-xl border text-xs font-bold font-serif inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0 hover:opacity-95 active:scale-95 transition shadow-2xs"
             >
               {showBhavarth ? <ChevronUp className="w-3.5 h-3.5 shrink-0" /> : <ChevronDown className="w-3.5 h-3.5 shrink-0" />}
-              <span>
+ <span>
                 {showBhavarth
                   ? isPb
                     ? 'ਲੁਕਾਓ'
@@ -353,45 +357,45 @@ export const DailyHukamnamaCard: React.FC<DailyHukamnamaCardProps> = ({
                   : isEn
                   ? 'Show'
                   : 'दिखाएं'}
-              </span>
-            </button>
-          </div>
+ </span>
+ </button>
+ </div>
           {showBhavarth && (
-            <p
+ <p
               style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder, color: theme.textPrimary }}
               className="text-xs sm:text-sm leading-relaxed font-serif p-3 rounded-xl border animate-fadeIn"
             >
               {bhavarthText}
-            </p>
+ </p>
           )}
-        </div>
+ </div>
 
         {/* DAINIK JEEVAN ANUSHASAN (DAILY LIFE DISCIPLINE TEASER) */}
-        <div
+ <div
           style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.cardBorder }}
           className="p-3.5 rounded-2xl border space-y-2"
         >
-          <div className="flex items-center justify-between gap-2">
-            <span style={{ color: theme.sacredMaroon }} className="font-bold text-xs flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-              <span>{discipline.title}</span>
-            </span>
-            <span style={{ color: theme.accentGold }} className="text-[10px] font-bold">
+ <div className="flex items-center justify-between gap-2">
+ <span style={{ color: theme.sacredMaroon }} className="font-bold text-xs flex items-center gap-1.5">
+ <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+ <span>{discipline.title}</span>
+ </span>
+ <span style={{ color: theme.accentGold }} className="text-[10px] font-bold">
               {isPb ? 'ਅੱਜ ਦਾ ਪਾਵਨ ਸੰਕਲਪ' : isEn ? "Today's Sacred Resolve" : 'आज का पावन संकल्प'}
-            </span>
-          </div>
+ </span>
+ </div>
 
-          <p style={{ color: theme.textSecondary }} className="text-xs leading-normal line-clamp-2">
+ <p style={{ color: theme.textSecondary }} className="text-xs leading-normal line-clamp-2">
             • <strong>{isPb ? 'ਆਚਰਣ' : isEn ? 'Conduct' : 'आचरण'}:</strong> {discipline.aacharanPoint}
-          </p>
-        </div>
-      </div>
+ </p>
+ </div>
+ </div>
 
       {/* FOOTER ACTIONS */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style={{ borderColor: theme.cardBorder }}>
-        <div className="flex items-center gap-2">
+ <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t" style={{ borderColor: theme.cardBorder }}>
+ <div className="flex items-center gap-2">
           {/* Audio Recitation */}
-          <button
+ <button
             type="button"
             onClick={handleToggleAudio}
             style={
@@ -405,7 +409,7 @@ export const DailyHukamnamaCard: React.FC<DailyHukamnamaCardProps> = ({
             title={isPb ? 'ਪਾਵਨ ਬਾਣੀ ਸੁਣੋ' : isEn ? 'Listen to Sacred Vani' : 'पावन वाणी श्रवण करें'}
           >
             {isPlayingAudio ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-            <span className="hidden sm:inline">
+ <span className="hidden sm:inline">
               {isPlayingAudio
                 ? isPb
                   ? 'ਰੋਕੋ'
@@ -417,25 +421,25 @@ export const DailyHukamnamaCard: React.FC<DailyHukamnamaCardProps> = ({
                 : isEn
                 ? 'Listen'
                 : 'श्रवण'}
-            </span>
-          </button>
+ </span>
+ </button>
 
           {/* Share Button */}
-          <button
+ <button
             type="button"
             onClick={handleShareClick}
             style={{ backgroundColor: theme.bgSecondary, color: theme.textPrimary, borderColor: theme.cardBorder }}
             className="p-2.5 rounded-xl border hover:opacity-90 transition cursor-pointer flex items-center gap-1 text-xs font-bold"
             title={isPb ? 'ਹੁਕਮਨਾਮਾ ਸਾਂਝਾ ਕਰੋ' : isEn ? 'Share Hukamnama' : 'हुकमनामा साझा करें'}
           >
-            <Share2 className="w-4 h-4" />
+ <Share2 className="w-4 h-4" />
             {shareCopied && (
-              <span>{isPb ? '✓ ਕਾਪੀ' : isEn ? '✓ Copied' : '✓ कॉपी'}</span>
+ <span>{isPb ? '✓ ਕਾਪੀ' : isEn ? '✓ Copied' : '✓ कॉपी'}</span>
             )}
-          </button>
+ </button>
 
           {onOpenWallpaperEngine && (
-            <button
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.lightTap();
@@ -445,14 +449,14 @@ export const DailyHukamnamaCard: React.FC<DailyHukamnamaCardProps> = ({
               className="p-2.5 rounded-xl border hover:opacity-90 transition cursor-pointer flex items-center gap-1.5 text-xs font-bold"
               title={isPb ? 'ਹੁਕਮਨਾਮਾ ਵਾਲਪੇਪਰ ਬਣਾਓ' : isEn ? 'Create Hukamnama Wallpaper' : 'हुकमनामा वॉलपेपर बनाएं'}
             >
-              <ImageIcon className="w-4 h-4" style={{ color: theme.accentGold }} />
-              <span className="hidden sm:inline">{isPb ? 'ਵਾਲਪੇਪਰ' : isEn ? 'Wallpaper' : 'वॉलपेपर'}</span>
-            </button>
+ <ImageIcon className="w-4 h-4" style={{ color: theme.accentGold }} />
+ <span className="hidden sm:inline">{isPb ? 'ਵਾਲਪੇਪਰ' : isEn ? 'Wallpaper' : 'वॉलपेपर'}</span>
+ </button>
           )}
-        </div>
+ </div>
 
         {/* Full View Interactive Action Button */}
-        <button
+ <button
           id="open-full-hukamnama-salok-btn"
           type="button"
           onClick={() => {
@@ -466,15 +470,15 @@ export const DailyHukamnamaCard: React.FC<DailyHukamnamaCardProps> = ({
           }}
           className="flex-1 sm:flex-initial py-2.5 px-4 rounded-xl border-2 font-serif font-black text-xs sm:text-sm shadow-md hover:scale-[1.02] active:scale-95 transition flex items-center justify-center gap-1.5 cursor-pointer"
         >
-          <span>
+ <span>
             {isPb
               ? 'ਸੰਪੂਰਨ ਸਲੋਕ ਅਤੇ ਜੀਵਨ ਅਨੁਸ਼ਾਸਨ ਖੋਲ੍ਹੋ →'
               : isEn
               ? 'Open Full Salok & Daily Discipline →'
               : 'संपूर्ण सलोक एवं जीवन अनुशासन खोलें →'}
-          </span>
-        </button>
-      </div>
-    </div>
+ </span>
+ </button>
+ </div>
+ </div>
   );
 };

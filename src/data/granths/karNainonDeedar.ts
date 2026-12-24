@@ -16,13 +16,13 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'कर नैनों दीदार महल में प्यारा है ॥ टेक ॥'
+ 'कर नैनों दीदार महल में प्यारा है ॥ टेक ॥'
       ],
       pb: [
-        'ਕਰ ਨੈਨੋ ਦੀਦਾਰ ਮਹਲ ਮੇਂ ਪ੍ਯਾਰਾ ਹੈ ॥ ਟੇਕ ॥'
+ 'ਕਰ ਨੈਨੋ ਦੀਦਾਰ ਮਹਲ ਮੇਂ ਪ੍ਯਾਰਾ ਹੈ ॥ ਟੇਕ ॥'
       ],
       en: [
-        'Kar nainon deedar mahal mein pyara hai || Refrain ||'
+ 'Kar nainon deedar mahal mein pyara hai || Refrain ||'
       ]
     },
     bhavarth: {
@@ -41,16 +41,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'काम क्रोध मद लोभ बिसारो, सील संतोष क्षमा सत धारो ।',
-        'मद्य मांस मिथ्या तज डारो, हो ज्ञान घोड़े असवार, भरम से न्यारा है ॥ १ ॥'
+ 'काम क्रोध मद लोभ बिसारो, सील संतोष क्षमा सत धारो ।',
+ 'मद्य मांस मिथ्या तज डारो, हो ज्ञान घोड़े असवार, भरम से न्यारा है ॥ १ ॥'
       ],
       pb: [
-        'ਕਾਮ ਕ੍ਰੋਧ ਮਦ ਲੋਭ ਬਿਸਾਰੋ, ਸੀਲ ਸੰਤੋਸ਼ ਛਮਾ ਸਤ ਧਾਰੋ ।',
-        'ਮਦ੍ਯ ਮਾਂਸ ਮਿਥ੍ਯਾ ਤਜ ਡਾਰੋ, ਹੋ ਗਿਆਨ ਘੋੜੇ ਅਸਵਾਰ, ਭਰਮ ਸੇ ਨ੍ਯਾਰਾ ਹੈ ॥ ੧ ॥'
+ 'ਕਾਮ ਕ੍ਰੋਧ ਮਦ ਲੋਭ ਬਿਸਾਰੋ, ਸੀਲ ਸੰਤੋਸ਼ ਛਮਾ ਸਤ ਧਾਰੋ ।',
+ 'ਮਦ੍ਯ ਮਾਂਸ ਮਿਥ੍ਯਾ ਤਜ ਡਾਰੋ, ਹੋ ਗਿਆਨ ਘੋੜੇ ਅਸਵਾਰ, ਭਰਮ ਸੇ ਨ੍ਯਾਰਾ ਹੈ ॥ ੧ ॥'
       ],
       en: [
-        'Kaam krodh mada lobh bisaro, seel santosh kshama sat dharo.',
-        'Mady maans mithya taj daro, ho gyaan ghode aswaar, bharam se nyara hai. ||1||'
+ 'Kaam krodh mada lobh bisaro, seel santosh kshama sat dharo.',
+ 'Mady maans mithya taj daro, ho gyaan ghode aswaar, bharam se nyara hai. ||1||'
       ]
     },
     bhavarth: {
@@ -69,16 +69,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'धोती नेती वस्ती पाओ, आसन पद्म जुगत से लाओ ।',
-        'कुंभक कर रेचक करवाओ, पहले मूल सुधार कारज हो सारा है ॥ २ ॥'
+ 'धोती नेती वस्ती पाओ, आसन पद्म जुगत से लाओ ।',
+ 'कुंभक कर रेचक करवाओ, पहले मूल सुधार कारज हो सारा है ॥ २ ॥'
       ],
       pb: [
-        'ਧੋਤੀ ਨੇਤੀ ਵਸਤੀ ਪਾਓ, ਆਸਨ ਪਦ੍ਮ ਜੁਗਤ ਸੇ ਲਾਓ ।',
-        'ਕੁੰਭਕ ਕਰ ਰੇਚਕ ਕਰਵਾਓ, ਪਹਲੇ ਮੂਲ ਸੁਧਾਰ ਕਾਰਜ ਹੋ ਸਾਰਾ ਹੈ ॥ ੨ ॥'
+ 'ਧੋਤੀ ਨੇਤੀ ਵਸਤੀ ਪਾਓ, ਆਸਨ ਪਦ੍ਮ ਜੁਗਤ ਸੇ ਲਾਓ ।',
+ 'ਕੁੰਭਕ ਕਰ ਰੇਚਕ ਕਰਵਾਓ, ਪਹਲੇ ਮੂਲ ਸੁਧਾਰ ਕਾਰਜ ਹੋ ਸਾਰਾ ਹੈ ॥ ੨ ॥'
       ],
       en: [
-        'Dhoti neti vasti paao, aasan padma jugat se laao.',
-        'Kumbhak kar rechak karwaao, pahle mool sudhaar kaaraj ho saara hai. ||2||'
+ 'Dhoti neti vasti paao, aasan padma jugat se laao.',
+ 'Kumbhak kar rechak karwaao, pahle mool sudhaar kaaraj ho saara hai. ||2||'
       ]
     },
     bhavarth: {
@@ -97,16 +97,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'मूल कँवल दल चतुर बखानो, किलंग (क्लीं) जाप लाल रंग मानो ।',
-        'देव गनेश तहँ रोपा थानो, रिद्धि सिद्धि चँवर दुलारा है ॥ ३ ॥'
+ 'मूल कँवल दल चतुर बखानो, किलंग (क्लीं) जाप लाल रंग मानो ।',
+ 'देव गनेश तहँ रोपा थानो, रिद्धि सिद्धि चँवर दुलारा है ॥ ३ ॥'
       ],
       pb: [
-        'ਮੂਲ ਕੰਵਲ ਦਲ ਚਤੁਰ ਬਖਾਨੋ, ਕਿਲੰਗ (ਕਲੀਂ) ਜਾਪ ਲਾਲ ਰੰਗ ਮਾਨੋ ।',
-        'ਦੇਵ ਗਨੇਸ਼ ਤਹੰ ਰੋਪਾ ਥਾਨੋ, ਰਿੱਧੀ ਸਿੱਧੀ ਚੰਵਰ ਦੁਲਾਰਾ ਹੈ ॥ ੩ ॥'
+ 'ਮੂਲ ਕੰਵਲ ਦਲ ਚਤੁਰ ਬਖਾਨੋ, ਕਿਲੰਗ (ਕਲੀਂ) ਜਾਪ ਲਾਲ ਰੰਗ ਮਾਨੋ ।',
+ 'ਦੇਵ ਗਨੇਸ਼ ਤਹੰ ਰੋਪਾ ਥਾਨੋ, ਰਿੱਧੀ ਸਿੱਧੀ ਚੰਵਰ ਦੁਲਾਰਾ ਹੈ ॥ ੩ ॥'
       ],
       en: [
-        'Mool kanwal dal chatur bakhano, kilang (kling) jaap laal rang maano.',
-        'Dev ganesh tahan ropa thaano, riddhi siddhi chanwar dulaara hai. ||3||'
+ 'Mool kanwal dal chatur bakhano, kilang (kling) jaap laal rang maano.',
+ 'Dev ganesh tahan ropa thaano, riddhi siddhi chanwar dulaara hai. ||3||'
       ]
     },
     bhavarth: {
@@ -125,16 +125,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'स्वाद चक्र षट्दल बिस्तारो, ब्रह्मा सावित्री रूप निहारो ।',
-        'उलट नागिनी का सिर मारो, तहाँ शब्द ओंकारा है ॥ ४ ॥'
+ 'स्वाद चक्र षट्दल बिस्तारो, ब्रह्मा सावित्री रूप निहारो ।',
+ 'उलट नागिनी का सिर मारो, तहाँ शब्द ओंकारा है ॥ ४ ॥'
       ],
       pb: [
-        'ਸ੍ਵਾਦ ਚਕ੍ਰ ਼ਟਦਲ ਬਿਸਤਾਰੋ, ਬ੍ਰਹ੍ਮਾ ਸਾਵਿਤ੍ਰੀ ਰੂਪ ਨਿਹਾਰੋ ।',
-        'ਉਲਟ ਨਾਗਿਨੀ ਕਾ ਸਿਰ ਮਾਰੋ, ਤਹਾਂ ਸ਼ਬਦ ਓੰਕਾਰਾ ਹੈ ॥ ੪ ॥'
+ 'ਸ੍ਵਾਦ ਚਕ੍ਰ ਼ਟਦਲ ਬਿਸਤਾਰੋ, ਬ੍ਰਹ੍ਮਾ ਸਾਵਿਤ੍ਰੀ ਰੂਪ ਨਿਹਾਰੋ ।',
+ 'ਉਲਟ ਨਾਗਿਨੀ ਕਾ ਸਿਰ ਮਾਰੋ, ਤਹਾਂ ਸ਼ਬਦ ਓੰਕਾਰਾ ਹੈ ॥ ੪ ॥'
       ],
       en: [
-        'Swaad chakra shatdal bistaro, brahma savitri roop nihaaro.',
-        'Ulat nagini ka sir maaro, tahan shabd omkaara hai. ||4||'
+ 'Swaad chakra shatdal bistaro, brahma savitri roop nihaaro.',
+ 'Ulat nagini ka sir maaro, tahan shabd omkaara hai. ||4||'
       ]
     },
     bhavarth: {
@@ -153,16 +153,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'नाभि अष्टकँवल दल साजा, श्वेत सिंहासन विष्णु बिराजा ।',
-        'हिरिंग (ह्रीं) जाप तासु मुख गाजा, लछमी शिव आधारा है ॥ ५ ॥'
+ 'नाभि अष्टकँवल दल साजा, श्वेत सिंहासन विष्णु बिराजा ।',
+ 'हिरिंग (ह्रीं) जाप तासु मुख गाजा, लछमी शिव आधारा है ॥ ५ ॥'
       ],
       pb: [
-        'ਨਾਭੀ ਅਸ਼ਟਕੰਵਲ ਦਲ ਸਾਜਾ, ਸ਼ਵੇਤ ਸਿੰਹਾਸਨ ਵਿਸ਼ਣੂ ਬਿਰਾਜਾ ।',
-        'ਹਿਰਿੰਗ (ਹਰੀਂ) ਜਾਪ ਤਾਸੁ ਮੁਖ ਗਾਜਾ, ਲਛਮੀ ਸ਼ਿਵ ਆਧਾਰਾ ਹੈ ॥ ੫ ॥'
+ 'ਨਾਭੀ ਅਸ਼ਟਕੰਵਲ ਦਲ ਸਾਜਾ, ਸ਼ਵੇਤ ਸਿੰਹਾਸਨ ਵਿਸ਼ਣੂ ਬਿਰਾਜਾ ।',
+ 'ਹਿਰਿੰਗ (ਹਰੀਂ) ਜਾਪ ਤਾਸੁ ਮੁਖ ਗਾਜਾ, ਲਛਮੀ ਸ਼ਿਵ ਆਧਾਰਾ ਹੈ ॥ ੫ ॥'
       ],
       en: [
-        'Naabhi ashtakanwal dal saaja, shwet singhasan vishnu biraaja.',
-        'Hiring (hring) jaap taasu mukh gaaja, lachhmi shiv aadhaara hai. ||5||'
+ 'Naabhi ashtakanwal dal saaja, shwet singhasan vishnu biraaja.',
+ 'Hiring (hring) jaap taasu mukh gaaja, lachhmi shiv aadhaara hai. ||5||'
       ]
     },
     bhavarth: {
@@ -181,16 +181,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'द्वादश कँवल हृदय के माहीं, जग गौर शिव ध्यान लगाई ।',
-        'सोहं शब्द तहाँ धुन छाई, गण करैं जैजैकारा है ॥ ६ ॥'
+ 'द्वादश कँवल हृदय के माहीं, जग गौर शिव ध्यान लगाई ।',
+ 'सोहं शब्द तहाँ धुन छाई, गण करैं जैजैकारा है ॥ ६ ॥'
       ],
       pb: [
-        'ਦ੍ਵਾਦਸ਼ ਕੰਵਲ ਹ੍ਰਿਦਯ ਕੇ ਮਾਹੀਂ, ਜਗ ਗੌਰ ਸ਼ਿਵ ਧ੍ਯਾਨ ਲਗਾਈ ।',
-        'ਸੋਹੰ ਸ਼ਬਦ ਤਹਾਂ ਧੁਨ ਛਾਈ, ਗਣ ਕਰੈਂ ਜੈਜੈਕਾਰਾ ਹੈ ॥ ੬ ॥'
+ 'ਦ੍ਵਾਦਸ਼ ਕੰਵਲ ਹ੍ਰਿਦਯ ਕੇ ਮਾਹੀਂ, ਜਗ ਗੌਰ ਸ਼ਿਵ ਧ੍ਯਾਨ ਲਗਾਈ ।',
+ 'ਸੋਹੰ ਸ਼ਬਦ ਤਹਾਂ ਧੁਨ ਛਾਈ, ਗਣ ਕਰੈਂ ਜੈਜੈਕਾਰਾ ਹੈ ॥ ੬ ॥'
       ],
       en: [
-        'Dwadas kanwal hriday ke maahin, jag gaur shiv dhyaan lagaai.',
-        'Soham shabd tahan dhun chhaai, gan karain jaijaikaara hai. ||6||'
+ 'Dwadas kanwal hriday ke maahin, jag gaur shiv dhyaan lagaai.',
+ 'Soham shabd tahan dhun chhaai, gan karain jaijaikaara hai. ||6||'
       ]
     },
     bhavarth: {
@@ -209,16 +209,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'षोड़श दल कँवल कंठ के माहीं, ता मध्य बसे अविद्या बाई ।',
-        'हरि हर ब्रह्मा चँवर दुराई, जहाँ श्रींगनाम उचारा है ॥ ७ ॥'
+ 'षोड़श दल कँवल कंठ के माहीं, ता मध्य बसे अविद्या बाई ।',
+ 'हरि हर ब्रह्मा चँवर दुराई, जहाँ श्रींगनाम उचारा है ॥ ७ ॥'
       ],
       pb: [
-        'ਸ਼ੋੜਸ਼ ਦਲ ਕੰਵਲ ਕੰਠ ਕੇ ਮਾਹੀਂ, ਤਾ ਮਧ੍ਯ ਬਸੇ ਅਵਿਦ੍ਯਾ ਬਾਈ ।',
-        'ਹਰਿ ਹਰ ਬ੍ਰਹ੍ਮਾ ਚੰਵਰ ਦੁਰਾਈ, ਜਹਾਂ ਸ਼੍ਰੀੰਗਨਾਮ ਉਚਾਰਾ ਹੈ ॥ ੭ ॥'
+ 'ਸ਼ੋੜਸ਼ ਦਲ ਕੰਵਲ ਕੰਠ ਕੇ ਮਾਹੀਂ, ਤਾ ਮਧ੍ਯ ਬਸੇ ਅਵਿਦ੍ਯਾ ਬਾਈ ।',
+ 'ਹਰਿ ਹਰ ਬ੍ਰਹ੍ਮਾ ਚੰਵਰ ਦੁਰਾਈ, ਜਹਾਂ ਸ਼੍ਰੀੰਗਨਾਮ ਉਚਾਰਾ ਹੈ ॥ ੭ ॥'
       ],
       en: [
-        'Shodash dal kanwal kanth ke maahin, taa madhya base avidya baai.',
-        'Hari har brahma chanwar duraai, jahan shringnaam uchaara hai. ||7||'
+ 'Shodash dal kanwal kanth ke maahin, taa madhya base avidya baai.',
+ 'Hari har brahma chanwar duraai, jahan shringnaam uchaara hai. ||7||'
       ]
     },
     bhavarth: {
@@ -237,16 +237,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'ता पर कंज कँवल है भाई, बग भौंरा दुइ रूप लखाई ।',
-        'निज मन करत तहाँ ठकुराई, सो नैनन के पिछवारा है ॥ ८ ॥'
+ 'ता पर कंज कँवल है भाई, बग भौंरा दुइ रूप लखाई ।',
+ 'निज मन करत तहाँ ठकुराई, सो नैनन के पिछवारा है ॥ ८ ॥'
       ],
       pb: [
-        'ਤਾ ਪਰ ਕੰਜ ਕੰਵਲ ਹੈ ਭਾਈ, ਬਗ ਭੌਂਰਾ ਦੁਇ ਰੂਪ ਲਖਾਈ ।',
-        'ਨਿਜ ਮਨ ਕਰਤ ਤਹਾਂ ਠੁਕ੍ਰਾਈ, ਸੋ ਨੈਨਨ ਕੇ ਪਿਛਵਾਰਾ ਹੈ ॥ ੮ ॥'
+ 'ਤਾ ਪਰ ਕੰਜ ਕੰਵਲ ਹੈ ਭਾਈ, ਬਗ ਭੌਂਰਾ ਦੁਇ ਰੂਪ ਲਖਾਈ ।',
+ 'ਨਿਜ ਮਨ ਕਰਤ ਤਹਾਂ ਠੁਕ੍ਰਾਈ, ਸੋ ਨੈਨਨ ਕੇ ਪਿਛਵਾਰਾ ਹੈ ॥ ੮ ॥'
       ],
       en: [
-        'Taa par kanj kanwal hai bhaai, bag bhaura dui roop lakhaai.',
-        'Nij man karat tahan thukraai, so nainan ke pachhwaara hai. ||8||'
+ 'Taa par kanj kanwal hai bhaai, bag bhaura dui roop lakhaai.',
+ 'Nij man karat tahan thukraai, so nainan ke pachhwaara hai. ||8||'
       ]
     },
     bhavarth: {
@@ -265,16 +265,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'कँवलन भेद किया निरवारा, यह सब रचना पिण्ड मंझारा ।',
-        'सतसंग कर सतगुरु सिर धारा, वह सत्यनाम उचारा है ॥ ९ ॥'
+ 'कँवलन भेद किया निरवारा, यह सब रचना पिण्ड मंझारा ।',
+ 'सतसंग कर सतगुरु सिर धारा, वह सत्यनाम उचारा है ॥ ९ ॥'
       ],
       pb: [
-        'ਕੰਵਲਨ ਭੇਦ ਕਿਯਾ ਨਿਰਵਾਰਾ, ਯਹ ਸਬ ਰਚਨਾ ਪਿੰਡ ਮੰਝਾਰਾ ।',
-        'ਸਤਸੰਗ ਕਰ ਸਤਗੁਰੁ ਸਿਰ ਧਾਰਾ, ਵਹ ਸਤ੍ਯਨਾਮ ਉਚਾਰਾ ਹੈ ॥ ੯ ॥'
+ 'ਕੰਵਲਨ ਭੇਦ ਕਿਯਾ ਨਿਰਵਾਰਾ, ਯਹ ਸਬ ਰਚਨਾ ਪਿੰਡ ਮੰਝਾਰਾ ।',
+ 'ਸਤਸੰਗ ਕਰ ਸਤਗੁਰੁ ਸਿਰ ਧਾਰਾ, ਵਹ ਸਤ੍ਯਨਾਮ ਉਚਾਰਾ ਹੈ ॥ ੯ ॥'
       ],
       en: [
-        'Kanwalan bhed kiya nirwaara, yah sab rachna pind manjhaara.',
-        'Satsang kar satguru sir dhaara, vah satyanaam uchaara hai. ||9||'
+ 'Kanwalan bhed kiya nirwaara, yah sab rachna pind manjhaara.',
+ 'Satsang kar satguru sir dhaara, vah satyanaam uchaara hai. ||9||'
       ]
     },
     bhavarth: {
@@ -293,16 +293,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'आँख कान मुख बंद कराओ, अनहद झींगा शब्द सुनाओ ।',
-        'दोनों तिल एकतार मिलाओ, तब देखो गुलजारा है ॥ १० ॥'
+ 'आँख कान मुख बंद कराओ, अनहद झींगा शब्द सुनाओ ।',
+ 'दोनों तिल एकतार मिलाओ, तब देखो गुलजारा है ॥ १० ॥'
       ],
       pb: [
-        'ਆੰਖ ਕਾਨ ਮੁਖ ਬੰਦ ਕਰਾਓ, ਅਨਹਦ ਝੀਂਗਾ ਸ਼ਬਦ ਸੁਨਾਓ ।',
-        'ਦੋਨੋਂ ਤਿਲ ਏਕਤਾਰ ਮਿਲਾਓ, ਤਬ ਦੇਖੋ ਗੁਲਜਾਰਾ ਹੈ ॥ ੧੦ ॥'
+ 'ਆੰਖ ਕਾਨ ਮੁਖ ਬੰਦ ਕਰਾਓ, ਅਨਹਦ ਝੀਂਗਾ ਸ਼ਬਦ ਸੁਨਾਓ ।',
+ 'ਦੋਨੋਂ ਤਿਲ ਏਕਤਾਰ ਮਿਲਾਓ, ਤਬ ਦੇਖੋ ਗੁਲਜਾਰਾ ਹੈ ॥ ੧੦ ॥'
       ],
       en: [
-        'Aankh kaan mukh band karaao, anhad jhinga shabd sunaao.',
-        'Donon til ektaar milaao, tab dekho guljaara hai. ||10||'
+ 'Aankh kaan mukh band karaao, anhad jhinga shabd sunaao.',
+ 'Donon til ektaar milaao, tab dekho guljaara hai. ||10||'
       ]
     },
     bhavarth: {
@@ -321,16 +321,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'चंद सूर एकै घर लाओ, सुषमन सेती ध्यान लगाओ ।',
-        'त्रिवेणी के संग समाओ, भोर उतर चल पारा है ॥ ११ ॥'
+ 'चंद सूर एकै घर लाओ, सुषमन सेती ध्यान लगाओ ।',
+ 'त्रिवेणी के संग समाओ, भोर उतर चल पारा है ॥ ११ ॥'
       ],
       pb: [
-        'ਚੰਦ ਸੂਰ ਏਕੈ ਘਰ ਲਾਓ, ਸੁਸ਼ਮਨ ਸੇਤੀ ਧ੍ਯਾਨ ਲਗਾਓ ।',
-        'ਤ੍ਰਿਵੇਣੀ ਕੇ ਸੰਗ ਸਮਾਓ, ਭੋਰ ਉਤਰ ਚਲ ਪਾਰਾ ਹੈ ॥ ੧੧ ॥'
+ 'ਚੰਦ ਸੂਰ ਏਕੈ ਘਰ ਲਾਓ, ਸੁਸ਼ਮਨ ਸੇਤੀ ਧ੍ਯਾਨ ਲਗਾਓ ।',
+ 'ਤ੍ਰਿਵੇਣੀ ਕੇ ਸੰਗ ਸਮਾਓ, ਭੋਰ ਉਤਰ ਚਲ ਪਾਰਾ ਹੈ ॥ ੧੧ ॥'
       ],
       en: [
-        'Chand soor ekai ghar laao, sushman seti dhyaan lagaao.',
-        'Triveni ke sang samaao, bhor utar chal paara hai. ||11||'
+ 'Chand soor ekai ghar laao, sushman seti dhyaan lagaao.',
+ 'Triveni ke sang samaao, bhor utar chal paara hai. ||11||'
       ]
     },
     bhavarth: {
@@ -349,16 +349,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'घंटा संख सुनो धुन दोई, सहस कँवल दल जगमग होई ।',
-        'ता मध्य करता निरखो सोई, बंकनाल धस पारा है ॥ १२ ॥'
+ 'घंटा संख सुनो धुन दोई, सहस कँवल दल जगमग होई ।',
+ 'ता मध्य करता निरखो सोई, बंकनाल धस पारा है ॥ १२ ॥'
       ],
       pb: [
-        'ਘੰਟਾ ਸ਼ੰਖ ਸੁਨੋ ਧੁਨ ਦੋਈ, ਸਹਸ ਕੰਵਲ ਦਲ ਜਗਮਗ ਹੋਈ ।',
-        'ਤਾ ਮਧ੍ਯ ਕਰਤਾ ਨਿਰਖੋ ਸੋਈ, ਬੰਕਨਾਲ ਧਸ ਪਾਰਾ ਹੈ ॥ ੧੨ ॥'
+ 'ਘੰਟਾ ਸ਼ੰਖ ਸੁਨੋ ਧੁਨ ਦੋਈ, ਸਹਸ ਕੰਵਲ ਦਲ ਜਗਮਗ ਹੋਈ ।',
+ 'ਤਾ ਮਧ੍ਯ ਕਰਤਾ ਨਿਰਖੋ ਸੋਈ, ਬੰਕਨਾਲ ਧਸ ਪਾਰਾ ਹੈ ॥ ੧੨ ॥'
       ],
       en: [
-        'Ghanta sankh suno dhun doi, sahas kanwal dal jagmag hoi.',
-        'Taa madhya karta nirkho soi, banknaal dhas paara hai. ||12||'
+ 'Ghanta sankh suno dhun doi, sahas kanwal dal jagmag hoi.',
+ 'Taa madhya karta nirkho soi, banknaal dhas paara hai. ||12||'
       ]
     },
     bhavarth: {
@@ -377,16 +377,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'डाकिन शाकिन बहु किलकारें, जम किंकर धर्मदूत हकारें ।',
-        'सत्यनाम सुन भागें सारे, जब सतगुरु नाम उचारा है ॥ १३ ॥'
+ 'डाकिन शाकिन बहु किलकारें, जम किंकर धर्मदूत हकारें ।',
+ 'सत्यनाम सुन भागें सारे, जब सतगुरु नाम उचारा है ॥ १३ ॥'
       ],
       pb: [
-        'ਡਾਕਿਨ ਸ਼ਾਕਿਨ ਬਹੁ ਕਿਲਕਾਰੈਂ, ਜਮ ਕਿੰਕਰ ਧਰਮਦੂਤ ਹਕਾਰੈਂ ।',
-        'ਸਤ੍ਯਨਾਮ ਸੁਨ ਭਾਗੈਂ ਸਾਰੇ, ਜਬ ਸਤਗੁਰੁ ਨਾਮ ਉਚਾਰਾ ਹੈ ॥ ੧੩ ॥'
+ 'ਡਾਕਿਨ ਸ਼ਾਕਿਨ ਬਹੁ ਕਿਲਕਾਰੈਂ, ਜਮ ਕਿੰਕਰ ਧਰਮਦੂਤ ਹਕਾਰੈਂ ।',
+ 'ਸਤ੍ਯਨਾਮ ਸੁਨ ਭਾਗੈਂ ਸਾਰੇ, ਜਬ ਸਤਗੁਰੁ ਨਾਮ ਉਚਾਰਾ ਹੈ ॥ ੧੩ ॥'
       ],
       en: [
-        'Daakin shaakin bahu kilkaaren, jam kinkar dharmdoot hakaaren.',
-        'Satyanaam sun bhaagen saare, jab satguru naam uchaara hai. ||13||'
+ 'Daakin shaakin bahu kilkaaren, jam kinkar dharmdoot hakaaren.',
+ 'Satyanaam sun bhaagen saare, jab satguru naam uchaara hai. ||13||'
       ]
     },
     bhavarth: {
@@ -405,16 +405,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'गगन मंडल विच उर्धमुख कुआँ, गुरुमुख साधू भर भर पीया ।',
-        'निगुरा प्यास मरे बिन कीया, जा के हिये अंधियारा है ॥ १४ ॥'
+ 'गगन मंडल विच उर्धमुख कुआँ, गुरुमुख साधू भर भर पीया ।',
+ 'निगुरा प्यास मरे बिन कीया, जा के हिये अंधियारा है ॥ १४ ॥'
       ],
       pb: [
-        'ਗਗਨ ਮੰਡਲ ਵਿਚ ਉਰਧਮੁਖ ਕੁਆਂ, ਗੁਰੁਮੁਖ ਸਾਧੂ ਭਰ ਭਰ ਪੀਯਾ ।',
-        'ਨਿਗੁਰਾ ਪ੍ਯਾਸ ਮਰੇ ਬਿਨ ਕੀਯਾ, ਜਾ ਕੇ ਹਿਯੇ ਅੰਧਿਯਾਰਾ ਹੈ ॥ ੧੪ ॥'
+ 'ਗਗਨ ਮੰਡਲ ਵਿਚ ਉਰਧਮੁਖ ਕੁਆਂ, ਗੁਰੁਮੁਖ ਸਾਧੂ ਭਰ ਭਰ ਪੀਯਾ ।',
+ 'ਨਿਗੁਰਾ ਪ੍ਯਾਸ ਮਰੇ ਬਿਨ ਕੀਯਾ, ਜਾ ਕੇ ਹਿਯੇ ਅੰਧਿਯਾਰਾ ਹੈ ॥ ੧੪ ॥'
       ],
       en: [
-        'Gagan mandal vich urdhmukh kuaan, gurumukh sadhu bhar bhar peeya.',
-        'Nigura pyaas mare bin keeya, ja ke hiye andhiyaara hai. ||14||'
+ 'Gagan mandal vich urdhmukh kuaan, gurumukh sadhu bhar bhar peeya.',
+ 'Nigura pyaas mare bin keeya, ja ke hiye andhiyaara hai. ||14||'
       ]
     },
     bhavarth: {
@@ -433,16 +433,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'त्रिकुटी महल में विद्या सारा, घनहर गरजें बजे नगारा ।',
-        'लाल बरन सूरज उजियारा, चतुर कँवल मंझार शब्द ओंकारा है ॥ १५ ॥'
+ 'त्रिकुटी महल में विद्या सारा, घनहर गरजें बजे नगारा ।',
+ 'लाल बरन सूरज उजियारा, चतुर कँवल मंझार शब्द ओंकारा है ॥ १५ ॥'
       ],
       pb: [
-        'ਤ੍ਰਿਕੁਟੀ ਮਹਲ ਮੇਂ ਵਿਦ੍ਯਾ ਸਾਰਾ, ਘਨਹਰ ਗਰਜੈਂ ਬਜੇ ਨਗਾਰਾ ।',
-        'ਲਾਲ ਬਰਨ ਸੂਰਜ ਉਜਿਯਾਰਾ, ਚਤੁਰ ਕੰਵਲ ਮੰਝਾਰ ਸ਼ਬਦ ਓੰਕਾਰਾ ਹੈ ॥ ੧੫ ॥'
+ 'ਤ੍ਰਿਕੁਟੀ ਮਹਲ ਮੇਂ ਵਿਦ੍ਯਾ ਸਾਰਾ, ਘਨਹਰ ਗਰਜੈਂ ਬਜੇ ਨਗਾਰਾ ।',
+ 'ਲਾਲ ਬਰਨ ਸੂਰਜ ਉਜਿਯਾਰਾ, ਚਤੁਰ ਕੰਵਲ ਮੰਝਾਰ ਸ਼ਬਦ ਓੰਕਾਰਾ ਹੈ ॥ ੧੫ ॥'
       ],
       en: [
-        'Trikuti mahal mein vidya saara, ghanhar garjen baje nagaara.',
-        'Laal baran sooraj ujicyaara, chatur kanwal manjhaardabd omkaara hai. ||15||'
+ 'Trikuti mahal mein vidya saara, ghanhar garjen baje nagaara.',
+ 'Laal baran sooraj ujicyaara, chatur kanwal manjhaardabd omkaara hai. ||15||'
       ]
     },
     bhavarth: {
@@ -461,16 +461,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'साध सोई जिन यह गढ़ लीना, नौ दरवाजे परगट चीन्हा ।',
-        'दसवाँ खोल जाय जिन दीन्हा, जहाँ कुंभकरन रहा मारा है ॥ १६ ॥'
+ 'साध सोई जिन यह गढ़ लीना, नौ दरवाजे परगट चीन्हा ।',
+ 'दसवाँ खोल जाय जिन दीन्हा, जहाँ कुंभकरन रहा मारा है ॥ १६ ॥'
       ],
       pb: [
-        'ਸਾਧ ਸੋਈ ਜਿਨ ਯਹ ਗੜ੍ਹ ਲੀਨਾ, ਨੌ ਦਰਵਾਜੇ ਪਰਗਟ ਚੀਨ੍ਹਾ ।',
-        'ਦਸਵਾਂ ਖੋਲ ਜਾਯ ਜਿਨ ਦੀਨ੍ਹਾ, ਜਹਾਂ ਕੁੰਭਕਰਨ ਰਹਾ ਮਾਰਾ ਹੈ ॥ ੧੬ ॥'
+ 'ਸਾਧ ਸੋਈ ਜਿਨ ਯਹ ਗੜ੍ਹ ਲੀਨਾ, ਨੌ ਦਰਵਾਜੇ ਪਰਗਟ ਚੀਨ੍ਹਾ ।',
+ 'ਦਸਵਾਂ ਖੋਲ ਜਾਯ ਜਿਨ ਦੀਨ੍ਹਾ, ਜਹਾਂ ਕੁੰਭਕਰਨ ਰਹਾ ਮਾਰਾ ਹੈ ॥ ੧੬ ॥'
       ],
       en: [
-        'Saadh soi jin yah gadh leena, nau darwaaje pargat cheenha.',
-        'Daswaan khol jaay jin deenha, jahan kumbhkaran raha maara hai. ||16||'
+ 'Saadh soi jin yah gadh leena, nau darwaaje pargat cheenha.',
+ 'Daswaan khol jaay jin deenha, jahan kumbhkaran raha maara hai. ||16||'
       ]
     },
     bhavarth: {
@@ -489,16 +489,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'आगे सेत सुन्न है भाई, मानसरोवर पैठ अन्हाई ।',
-        'हंसन मिल हंसा होइ जाई, मिलै जो अमी अहारा है ॥ १७ ॥'
+ 'आगे सेत सुन्न है भाई, मानसरोवर पैठ अन्हाई ।',
+ 'हंसन मिल हंसा होइ जाई, मिलै जो अमी अहारा है ॥ १७ ॥'
       ],
       pb: [
-        'ਆਗੇ ਸ਼ਵੇਤ ਸੁੰਨ ਹੈ ਭਾਈ, ਮਾਨਸਰੋਵਰ ਪੈਠ ਅਨ੍ਹਾਈ ।',
-        'ਹੰਸਨ ਮਿਲ ਹੰਸਾ ਹੋਇ ਜਾਈ, ਮਿਲੈ ਜੋ ਅਮੀ ਅਹਾਰਾ ਹੈ ॥ ੧੭ ॥'
+ 'ਆਗੇ ਸ਼ਵੇਤ ਸੁੰਨ ਹੈ ਭਾਈ, ਮਾਨਸਰੋਵਰ ਪੈਠ ਅਨ੍ਹਾਈ ।',
+ 'ਹੰਸਨ ਮਿਲ ਹੰਸਾ ਹੋਇ ਜਾਈ, ਮਿਲੈ ਜੋ ਅਮੀ ਅਹਾਰਾ ਹੈ ॥ ੧੭ ॥'
       ],
       en: [
-        'Aage set sunn hai bhaai, maansarovar paith anhaai.',
-        'Hansan mil hansa hoi jaai, milai jo ami ahaara hai. ||17||'
+ 'Aage set sunn hai bhaai, maansarovar paith anhaai.',
+ 'Hansan mil hansa hoi jaai, milai jo ami ahaara hai. ||17||'
       ]
     },
     bhavarth: {
@@ -517,16 +517,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'किंगरी सारंग बजै सितारा, अच्छर ब्रह्म सुन्न दरबारा ।',
-        'द्वादश भानु हंस उजियारा, खटदल कँवल मंझार शब्द रारंकारा है ॥ १८ ॥'
+ 'किंगरी सारंग बजै सितारा, अच्छर ब्रह्म सुन्न दरबारा ।',
+ 'द्वादश भानु हंस उजियारा, खटदल कँवल मंझार शब्द रारंकारा है ॥ १८ ॥'
       ],
       pb: [
-        'ਕਿੰਗਰੀ ਸਾਰੰਗ ਬਜੈ ਸਿਤਾਰਾ, ਅੱਛਰ ਬ੍ਰਹ੍ਮ ਸੁੰਨ ਦਰਬਾਰਾ ।',
-        'ਦ੍ਵਾਦਸ਼ ਭਾਨੁ ਹੰਸ ਉਜਿਯਾਰਾ, ਖਟਦਲ ਕੰਵਲ ਮੰਝਾਰ ਸ਼ਬਦ ਰਾਰੰਕਾਰਾ ਹੈ ॥ ੧੮ ॥'
+ 'ਕਿੰਗਰੀ ਸਾਰੰਗ ਬਜੈ ਸਿਤਾਰਾ, ਅੱਛਰ ਬ੍ਰਹ੍ਮ ਸੁੰਨ ਦਰਬਾਰਾ ।',
+ 'ਦ੍ਵਾਦਸ਼ ਭਾਨੁ ਹੰਸ ਉਜਿਯਾਰਾ, ਖਟਦਲ ਕੰਵਲ ਮੰਝਾਰ ਸ਼ਬਦ ਰਾਰੰਕਾਰਾ ਹੈ ॥ ੧੮ ॥'
       ],
       en: [
-        'Kingari saarang bajai sitaara, achhar brahm sunn darbaara.',
-        'Dwadas bhaanu hans ujicyaara, khatdal kanwal manjhaardabd rarankaara hai. ||18||'
+ 'Kingari saarang bajai sitaara, achhar brahm sunn darbaara.',
+ 'Dwadas bhaanu hans ujicyaara, khatdal kanwal manjhaardabd rarankaara hai. ||18||'
       ]
     },
     bhavarth: {
@@ -545,16 +545,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'महासुन्न सिन्ध विषम घाटी, बिन सतगुरु पावै नहीं बाटी ।',
-        'व्याघ्र सिंह सरप बहु काटी, तहाँ सहज अचिंत पसारा है ॥ १९ ॥'
+ 'महासुन्न सिन्ध विषम घाटी, बिन सतगुरु पावै नहीं बाटी ।',
+ 'व्याघ्र सिंह सरप बहु काटी, तहाँ सहज अचिंत पसारा है ॥ १९ ॥'
       ],
       pb: [
-        'ਮਹਾਸੁੰਨ ਸਿੰਧ ਵਿਸ਼ਮ ਘਾਟੀ, ਬਿਨ ਸਤਗੁਰ ਪਾਵੈ ਨਹੀ ਬਾਟੀ ।',
-        'ਵ੍ਯਾਘ੍ਰ ਸਿੰਘ ਸਰਪ ਬਹੁ ਕਾਟੀ, ਤਹਾਂ ਸਹਜ ਅਚਿੰਤ ਪਸਾਰਾ ਹੈ ॥ ੧੯ ॥'
+ 'ਮਹਾਸੁੰਨ ਸਿੰਧ ਵਿਸ਼ਮ ਘਾਟੀ, ਬਿਨ ਸਤਗੁਰ ਪਾਵੈ ਨਹੀ ਬਾਟੀ ।',
+ 'ਵ੍ਯਾਘ੍ਰ ਸਿੰਘ ਸਰਪ ਬਹੁ ਕਾਟੀ, ਤਹਾਂ ਸਹਜ ਅਚਿੰਤ ਪਸਾਰਾ ਹੈ ॥ ੧੯ ॥'
       ],
       en: [
-        'Mahasunn sindh visham ghaati, bin satguru paavai nahi baati.',
-        'Byaaghr singh sarap bahu kaati, tahan sahaj achint pasaara hai. ||19||'
+ 'Mahasunn sindh visham ghaati, bin satguru paavai nahi baati.',
+ 'Byaaghr singh sarap bahu kaati, tahan sahaj achint pasaara hai. ||19||'
       ]
     },
     bhavarth: {
@@ -573,16 +573,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'अष्टदल कँवल पारब्रह्म भाई, दाहिने द्वादश अचिंत रहाई ।',
-        'बायें दस दल सहज समाई, यूँ कँवलन निरवारा है ॥ २० ॥'
+ 'अष्टदल कँवल पारब्रह्म भाई, दाहिने द्वादश अचिंत रहाई ।',
+ 'बायें दस दल सहज समाई, यूँ कँवलन निरवारा है ॥ २० ॥'
       ],
       pb: [
-        'ਅਸ਼ਟਦਲ ਕੰਵਲ ਪਾਰਬ੍ਰਹ੍ਮ ਭਾਈ, ਦਾਹਿਨੇ ਦ੍ਵਾਦਸ਼ ਅਚਿੰਤ ਰਹਾਈ ।',
-        'ਬਾਏਂ ਦਸ ਦਲ ਸਹਜ ਸਮਾਈ, ਯੂੰ ਕੰਵਲਨ ਨਿਰਵਾਰਾ ਹੈ ॥ ੨੦ ॥'
+ 'ਅਸ਼ਟਦਲ ਕੰਵਲ ਪਾਰਬ੍ਰਹ੍ਮ ਭਾਈ, ਦਾਹਿਨੇ ਦ੍ਵਾਦਸ਼ ਅਚਿੰਤ ਰਹਾਈ ।',
+ 'ਬਾਏਂ ਦਸ ਦਲ ਸਹਜ ਸਮਾਈ, ਯੂੰ ਕੰਵਲਨ ਨਿਰਵਾਰਾ ਹੈ ॥ ੨੦ ॥'
       ],
       en: [
-        'Ashtdal kanwal paarbrahm bhaai, daahine dwadas achint rahaai.',
-        'Baayen das dal sahaj samaai, yoon kanwalan nirwaara hai. ||20||'
+ 'Ashtdal kanwal paarbrahm bhaai, daahine dwadas achint rahaai.',
+ 'Baayen das dal sahaj samaai, yoon kanwalan nirwaara hai. ||20||'
       ]
     },
     bhavarth: {
@@ -601,16 +601,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'पाँच ब्रह्म पाँचों अण्ड बीनो, पाँच ब्रह्म निःअक्षर चीन्हो ।',
-        'चार मुकाम गुप्त तहँ कीन्हो, जा मध्य बंदीवान पुरुष दरबारा है ॥ २१ ॥'
+ 'पाँच ब्रह्म पाँचों अण्ड बीनो, पाँच ब्रह्म निःअक्षर चीन्हो ।',
+ 'चार मुकाम गुप्त तहँ कीन्हो, जा मध्य बंदीवान पुरुष दरबारा है ॥ २१ ॥'
       ],
       pb: [
-        'ਪਾਂਚ ਬ੍ਰਹ੍ਮ ਪਾਂਚੋਂ ਅੰਡ ਬੀਨੋ, ਪਾਂਚ ਬ੍ਰਹ੍ਮ ਨਿਃਅਕਸ਼ਰ ਚੀਨ੍ਹੋ ।',
-        'ਚਾਰ ਮੁਕਾਮ ਗੁਪਤ ਤਹੰ ਕੀਨ੍ਹੋ, ਜਾ ਮਧ੍ਯ ਬੰਦੀਵਾਨ ਪੁਰੁਸ਼ ਦਰਬਾਰਾ ਹੈ ॥ ੨੧ ॥'
+ 'ਪਾਂਚ ਬ੍ਰਹ੍ਮ ਪਾਂਚੋਂ ਅੰਡ ਬੀਨੋ, ਪਾਂਚ ਬ੍ਰਹ੍ਮ ਨਿਃਅਕਸ਼ਰ ਚੀਨ੍ਹੋ ।',
+ 'ਚਾਰ ਮੁਕਾਮ ਗੁਪਤ ਤਹੰ ਕੀਨ੍ਹੋ, ਜਾ ਮਧ੍ਯ ਬੰਦੀਵਾਨ ਪੁਰੁਸ਼ ਦਰਬਾਰਾ ਹੈ ॥ ੨੧ ॥'
       ],
       en: [
-        'Paanch brahm paanchon and beeno, paanch brahm nih-akshar cheenho.',
-        'Chaar mukaam gupt tahan keenho, ja madhya bandeewaan purush darbaara hai. ||21||'
+ 'Paanch brahm paanchon and beeno, paanch brahm nih-akshar cheenho.',
+ 'Chaar mukaam gupt tahan keenho, ja madhya bandeewaan purush darbaara hai. ||21||'
       ]
     },
     bhavarth: {
@@ -629,16 +629,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'दो परबत के संधि निहारो, भँवर गुफा ते संत पुकारो ।',
-        'हंसा करते केल अपारो, तहाँ गुरन दरबारा है ॥ २२ ॥'
+ 'दो परबत के संधि निहारो, भँवर गुफा ते संत पुकारो ।',
+ 'हंसा करते केल अपारो, तहाँ गुरन दरबारा है ॥ २२ ॥'
       ],
       pb: [
-        'ਦੋ ਪਰਬਤ ਕੇ ਸੰਧਿ ਨਿਹਾਰੋ, ਭੰਵਰ ਗੁਫਾ ਤੇ ਸੰਤ ਪੁਕਾਰੋ ।',
-        'ਹੰਸਾ ਕਰਤੇ ਕੇਲ ਅਪਾਰੋ, ਤਹਾਂ ਗੁਰਨ ਦਰਬਾਰਾ ਹੈ ॥ ੨੨ ॥'
+ 'ਦੋ ਪਰਬਤ ਕੇ ਸੰਧਿ ਨਿਹਾਰੋ, ਭੰਵਰ ਗੁਫਾ ਤੇ ਸੰਤ ਪੁਕਾਰੋ ।',
+ 'ਹੰਸਾ ਕਰਤੇ ਕੇਲ ਅਪਾਰੋ, ਤਹਾਂ ਗੁਰਨ ਦਰਬਾਰਾ ਹੈ ॥ ੨੨ ॥'
       ],
       en: [
-        'Do parbat ke sandhi nihaaro, bhanwar gupha te sant pukaaro.',
-        'Hansa karte kel apaaro, tahan guran darbaara hai. ||22||'
+ 'Do parbat ke sandhi nihaaro, bhanwar gupha te sant pukaaro.',
+ 'Hansa karte kel apaaro, tahan guran darbaara hai. ||22||'
       ]
     },
     bhavarth: {
@@ -657,16 +657,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'सहस अठासी दीप रचाये, हीरे पन्ने महल जड़ाये ।',
-        'मुरली बजत अखंड सदाये, तहाँ सोहं झुनकारा है ॥ २३ ॥'
+ 'सहस अठासी दीप रचाये, हीरे पन्ने महल जड़ाये ।',
+ 'मुरली बजत अखंड सदाये, तहाँ सोहं झुनकारा है ॥ २३ ॥'
       ],
       pb: [
-        'ਸਹਸ ਅਠਾਸੀ ਦੀਪ ਰਚਾਏ, ਹੀਰੇ ਪੰਨੇ ਮਹਲ ਜੜਾਏ ।',
-        'ਮੁਰਲੀ ਬਜਤ ਅਖੰਡ ਸਦਾਏ, ਤਹਾਂ ਸੋਹੰ ਝੁਨਕਾਰਾ ਹੈ ॥ ੨੩ ॥'
+ 'ਸਹਸ ਅਠਾਸੀ ਦੀਪ ਰਚਾਏ, ਹੀਰੇ ਪੰਨੇ ਮਹਲ ਜੜਾਏ ।',
+ 'ਮੁਰਲੀ ਬਜਤ ਅਖੰਡ ਸਦਾਏ, ਤਹਾਂ ਸੋਹੰ ਝੁਨਕਾਰਾ ਹੈ ॥ ੨੩ ॥'
       ],
       en: [
-        'Sahas athaasi deep rachaaye, heere panne mahal jadaaye.',
-        'Murali bajat akhand sadaaye, tahan soham jhunkaara hai. ||23||'
+ 'Sahas athaasi deep rachaaye, heere panne mahal jadaaye.',
+ 'Murali bajat akhand sadaaye, tahan soham jhunkaara hai. ||23||'
       ]
     },
     bhavarth: {
@@ -685,16 +685,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'सोहं हद्द तजी जब भाई, सत्त लोक की हद पुनि आई ।',
-        'उठत सुगंध महा अधिकाई, जा को वार न पारा है ॥ २४ ॥'
+ 'सोहं हद्द तजी जब भाई, सत्त लोक की हद पुनि आई ।',
+ 'उठत सुगंध महा अधिकाई, जा को वार न पारा है ॥ २४ ॥'
       ],
       pb: [
-        'ਸੋਹੰ ਹੱਦ ਤਜੀ ਜਬ ਭਾਈ, ਸੱਤ ਲੋਕ ਕੀ ਹਦ ਪੁਨਿ ਆਈ ।',
-        'ਉਠਤ ਸੁਗੰਧ ਮਹਾ ਅਧਿਕਾਈ, ਜਾ ਕੋ ਵਾਰ ਨ ਪਾਰਾ ਹੈ ॥ ੨੪ ॥'
+ 'ਸੋਹੰ ਹੱਦ ਤਜੀ ਜਬ ਭਾਈ, ਸੱਤ ਲੋਕ ਕੀ ਹਦ ਪੁਨਿ ਆਈ ।',
+ 'ਉਠਤ ਸੁਗੰਧ ਮਹਾ ਅਧਿਕਾਈ, ਜਾ ਕੋ ਵਾਰ ਨ ਪਾਰਾ ਹੈ ॥ ੨੪ ॥'
       ],
       en: [
-        'Soham hadd taji jab bhaai, satt lok ki had puni aai.',
-        'Utat sugandh maha adhikaai, ja ko waar na paara hai. ||24||'
+ 'Soham hadd taji jab bhaai, satt lok ki had puni aai.',
+ 'Utat sugandh maha adhikaai, ja ko waar na paara hai. ||24||'
       ]
     },
     bhavarth: {
@@ -713,16 +713,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'षोड़श भानु हंस को रूपा, बीना सत धुन बजै अनूपा ।',
-        'हंसा करते चँवर सिर भूपा, सत्त पुरुष दरबारा है ॥ २५ ॥'
+ 'षोड़श भानु हंस को रूपा, बीना सत धुन बजै अनूपा ।',
+ 'हंसा करते चँवर सिर भूपा, सत्त पुरुष दरबारा है ॥ २५ ॥'
       ],
       pb: [
-        'ਸ਼ੋੜਸ਼ ਭਾਨੁ ਹੰਸ ਕੋ ਰੂਪਾ, ਬੀਨਾ ਸਤ ਧੁਨ ਬਜੈ ਅਨੂਪਾ ।',
-        'ਹੰਸਾ ਕਰਤੇ ਚੰਵਰ ਸਿਰ ਭੂਪਾ, ਸੱਤ ਪੁਰੁਸ਼ ਦਰਬਾਰਾ ਹੈ ॥ ੨੫ ॥'
+ 'ਸ਼ੋੜਸ਼ ਭਾਨੁ ਹੰਸ ਕੋ ਰੂਪਾ, ਬੀਨਾ ਸਤ ਧੁਨ ਬਜੈ ਅਨੂਪਾ ।',
+ 'ਹੰਸਾ ਕਰਤੇ ਚੰਵਰ ਸਿਰ ਭੂਪਾ, ਸੱਤ ਪੁਰੁਸ਼ ਦਰਬਾਰਾ ਹੈ ॥ ੨੫ ॥'
       ],
       en: [
-        'Shodash bhaanu hans ko roopa, beena sat dhun bajai anoopa.',
-        'Hansa karte chanwar sir bhoopa, satt purush darbaara hai. ||25||'
+ 'Shodash bhaanu hans ko roopa, beena sat dhun bajai anoopa.',
+ 'Hansa karte chanwar sir bhoopa, satt purush darbaara hai. ||25||'
       ]
     },
     bhavarth: {
@@ -741,16 +741,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'कोटिन भानु उदय जो होई, एते ही पुनि चंद्र लखोई ।',
-        'पुरुष रोम सम एक न होई, ऐसा पुरुष दीदारा है ॥ २६ ॥'
+ 'कोटिन भानु उदय जो होई, एते ही पुनि चंद्र लखोई ।',
+ 'पुरुष रोम सम एक न होई, ऐसा पुरुष दीदारा है ॥ २६ ॥'
       ],
       pb: [
-        'ਕੋਟਿਨ ਭਾਨੁ ਉਦਯ ਜੋ ਹੋਈ, ਏਤੇ ਹੀ ਪੁਨਿ ਚੰਦ੍ਰ ਲਖੋਈ ।',
-        'ਪੁਰੁਸ਼ ਰੋਮ ਸਮ ਏਕ ਨ ਹੋਈ, ਐਸਾ ਪੁਰੁਸ਼ ਦੀਦਾਰਾ ਹੈ ॥ ੨੬ ॥'
+ 'ਕੋਟਿਨ ਭਾਨੁ ਉਦਯ ਜੋ ਹੋਈ, ਏਤੇ ਹੀ ਪੁਨਿ ਚੰਦ੍ਰ ਲਖੋਈ ।',
+ 'ਪੁਰੁਸ਼ ਰੋਮ ਸਮ ਏਕ ਨ ਹੋਈ, ਐਸਾ ਪੁਰੁਸ਼ ਦੀਦਾਰਾ ਹੈ ॥ ੨੬ ॥'
       ],
       en: [
-        'Kotin bhaanu uday jo hoi, ete hee puni chandr lakhoi.',
-        'Purush rom sam ek na hoi, aisa purush deedara hai. ||26||'
+ 'Kotin bhaanu uday jo hoi, ete hee puni chandr lakhoi.',
+ 'Purush rom sam ek na hoi, aisa purush deedara hai. ||26||'
       ]
     },
     bhavarth: {
@@ -769,16 +769,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'आगे अलख लोक है भाई, अलख पुरुष की तहाँ ठकुराई ।',
-        'अरबन सूर रोम सम नाहीं, ऐसा अलख निहारा है ॥ २७ ॥'
+ 'आगे अलख लोक है भाई, अलख पुरुष की तहाँ ठकुराई ।',
+ 'अरबन सूर रोम सम नाहीं, ऐसा अलख निहारा है ॥ २७ ॥'
       ],
       pb: [
-        'ਆਗੇ ਅਲਖ ਲੋਕ ਹੈ ਭਾਈ, ਅਲਖ ਪੁਰੁਸ਼ ਕੀ ਤਹਾਂ ਠਕੁਰਾਈ ।',
-        'ਅਰਬਨ ਸੂਰ ਰੋਮ ਸਮ ਨਾਹੀ, ਐਸਾ ਅਲਖ ਨਿਹਾਰਾ ਹੈ ॥ ੨੭ ॥'
+ 'ਆਗੇ ਅਲਖ ਲੋਕ ਹੈ ਭਾਈ, ਅਲਖ ਪੁਰੁਸ਼ ਕੀ ਤਹਾਂ ਠਕੁਰਾਈ ।',
+ 'ਅਰਬਨ ਸੂਰ ਰੋਮ ਸਮ ਨਾਹੀ, ਐਸਾ ਅਲਖ ਨਿਹਾਰਾ ਹੈ ॥ ੨੭ ॥'
       ],
       en: [
-        'Aage alakh lok hai bhaai, alakh purush ki tahan thukraai.',
-        'Arban soor rom sam naahin, aisa alakh nihaara hai. ||27||'
+ 'Aage alakh lok hai bhaai, alakh purush ki tahan thukraai.',
+ 'Arban soor rom sam naahin, aisa alakh nihaara hai. ||27||'
       ]
     },
     bhavarth: {
@@ -797,16 +797,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'ता पर अगम महल इक साजा, अगम पुरुष ताहि को राजा ।',
-        'खरबन सूर रोम इक लाजा, ऐसा अगम अपारा है ॥ २८ ॥'
+ 'ता पर अगम महल इक साजा, अगम पुरुष ताहि को राजा ।',
+ 'खरबन सूर रोम इक लाजा, ऐसा अगम अपारा है ॥ २८ ॥'
       ],
       pb: [
-        'ਤਾ ਪਰ ਅਗਮ ਮਹਲ ਇਕ ਸਾਜਾ, ਅਗਮ ਪੁਰੁਸ਼ ਤਾਹਿ ਕੋ ਰਾਜਾ ।',
-        'ਖਰਬਨ ਸੂਰ ਰੋਮ ਇਕ ਲਾਜਾ, ਐਸਾ ਅਗਮ ਅਪਾਰਾ ਹੈ ॥ ੨੮ ॥'
+ 'ਤਾ ਪਰ ਅਗਮ ਮਹਲ ਇਕ ਸਾਜਾ, ਅਗਮ ਪੁਰੁਸ਼ ਤਾਹਿ ਕੋ ਰਾਜਾ ।',
+ 'ਖਰਬਨ ਸੂਰ ਰੋਮ ਇਕ ਲਾਜਾ, ਐਸਾ ਅਗਮ ਅਪਾਰਾ ਹੈ ॥ ੨੮ ॥'
       ],
       en: [
-        'Taa par agam mahal ik saaja, agam purush taahi ko raaja.',
-        'Kharban soor rom ik laaja, aisa agam apaara hai. ||28||'
+ 'Taa par agam mahal ik saaja, agam purush taahi ko raaja.',
+ 'Kharban soor rom ik laaja, aisa agam apaara hai. ||28||'
       ]
     },
     bhavarth: {
@@ -825,16 +825,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'ता पर अकह लोक है भाई, पुरुष अनामी तहाँ रहाई ।',
-        'जो पहुँचा जानेगा वाही, कहन सुनन से न्यारा है ॥ २९ ॥'
+ 'ता पर अकह लोक है भाई, पुरुष अनामी तहाँ रहाई ।',
+ 'जो पहुँचा जानेगा वाही, कहन सुनन से न्यारा है ॥ २९ ॥'
       ],
       pb: [
-        'ਤਾ ਪਰ ਅਕਹ ਲੋਕ ਹੈ ਭਾਈ, ਪੁਰੁਸ਼ ਅਨਾਮੀ ਤਹਾਂ ਰਹਾਈ ।',
-        'ਜੋ ਪਹੁੰਚਾ ਜਾਨੇਗਾ ਵਾਹੀ, ਕਹਨ ਸੁਨਨ ਸੇ ਨ੍ਯਾਰਾ ਹੈ ॥ ੨੯ ॥'
+ 'ਤਾ ਪਰ ਅਕਹ ਲੋਕ ਹੈ ਭਾਈ, ਪੁਰੁਸ਼ ਅਨਾਮੀ ਤਹਾਂ ਰਹਾਈ ।',
+ 'ਜੋ ਪਹੁੰਚਾ ਜਾਨੇਗਾ ਵਾਹੀ, ਕਹਨ ਸੁਨਨ ਸੇ ਨ੍ਯਾਰਾ ਹੈ ॥ ੨੯ ॥'
       ],
       en: [
-        'Taa par akah lok hai bhaai, purush anaami tahan rahaai.',
-        'Jo pahuncha jaanega vaahi, kahan sunan se nyara hai. ||29||'
+ 'Taa par akah lok hai bhaai, purush anaami tahan rahaai.',
+ 'Jo pahuncha jaanega vaahi, kahan sunan se nyara hai. ||29||'
       ]
     },
     bhavarth: {
@@ -853,16 +853,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'काया भेद किया निरवारा, यह सब रचना पिण्ड मंझारा ।',
-        'माया अविगत जाल पसारा, सो कारीगर भारा है ॥ ३० ॥'
+ 'काया भेद किया निरवारा, यह सब रचना पिण्ड मंझारा ।',
+ 'माया अविगत जाल पसारा, सो कारीगर भारा है ॥ ३० ॥'
       ],
       pb: [
-        'ਕਾਯਾ ਭੇਦ ਕਿਯਾ ਨਿਰਵਾਰਾ, ਯਹ ਸਬ ਰਚਨਾ ਪਿੰਡ ਮੰਝਾਰਾ ।',
-        'ਮਾਇਆ ਅਵਿਗਤ ਜਾਲ ਪਸਾਰਾ, ਸੋ ਕਾਰੀਗਰ ਭਾਰਾ ਹੈ ॥ ੩੦ ॥'
+ 'ਕਾਯਾ ਭੇਦ ਕਿਯਾ ਨਿਰਵਾਰਾ, ਯਹ ਸਬ ਰਚਨਾ ਪਿੰਡ ਮੰਝਾਰਾ ।',
+ 'ਮਾਇਆ ਅਵਿਗਤ ਜਾਲ ਪਸਾਰਾ, ਸੋ ਕਾਰੀਗਰ ਭਾਰਾ ਹੈ ॥ ੩੦ ॥'
       ],
       en: [
-        'Kaaya bhed kiya nirwaara, yah sab rachna pind manjhaara.',
-        'Maaya avigat jaal pasaara, so kaarigar bhaara hai. ||30||'
+ 'Kaaya bhed kiya nirwaara, yah sab rachna pind manjhaara.',
+ 'Maaya avigat jaal pasaara, so kaarigar bhaara hai. ||30||'
       ]
     },
     bhavarth: {
@@ -881,16 +881,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'आदि माया कीन्ही चतुराई, झूठी बाजी पिण्ड दिखाई ।',
-        'अविगत रचन रची अण्ड माहीं, ता का प्रतिबिंब डारा है ॥ ३१ ॥'
+ 'आदि माया कीन्ही चतुराई, झूठी बाजी पिण्ड दिखाई ।',
+ 'अविगत रचन रची अण्ड माहीं, ता का प्रतिबिंब डारा है ॥ ३१ ॥'
       ],
       pb: [
-        'ਆਦਿ ਮਾਇਆ ਕੀਨ੍ਹੀ ਚਤੁਰਾਈ, ਝੂਠੀ ਬਾਜੀ ਪਿੰਡ ਦਿਖਾਈ ।',
-        'ਅਵਿਗਤ ਰਚਨ ਰਚੀ ਅੰਡ ਮਾਹੀ, ਤਾ ਕਾ ਪ੍ਰਤਿਬੰਬ ਡਾਰਾ ਹੈ ॥ ੩੧ ॥'
+ 'ਆਦਿ ਮਾਇਆ ਕੀਨ੍ਹੀ ਚਤੁਰਾਈ, ਝੂਠੀ ਬਾਜੀ ਪਿੰਡ ਦਿਖਾਈ ।',
+ 'ਅਵਿਗਤ ਰਚਨ ਰਚੀ ਅੰਡ ਮਾਹੀ, ਤਾ ਕਾ ਪ੍ਰਤਿਬੰਬ ਡਾਰਾ ਹੈ ॥ ੩੧ ॥'
       ],
       en: [
-        'Aadi maaya keenhi chaturaai, jhoothi baaji pind dikhaai.',
-        'Avigat rachan rachi and maahin, taa ka pratibimb daara hai. ||31||'
+ 'Aadi maaya keenhi chaturaai, jhoothi baaji pind dikhaai.',
+ 'Avigat rachan rachi and maahin, taa ka pratibimb daara hai. ||31||'
       ]
     },
     bhavarth: {
@@ -909,16 +909,16 @@ export const KAR_NAINON_DEEDAR_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'शब्द बिहंगम चाल हमारी, कहैं कबीर सतगुरु दइ तारी ।',
-        'खुले कपाट शब्द झुनकारी, पिण्ड अण्ड के पार सो देस हमारा है ॥ ३२ ॥'
+ 'शब्द बिहंगम चाल हमारी, कहैं कबीर सतगुरु दइ तारी ।',
+ 'खुले कपाट शब्द झुनकारी, पिण्ड अण्ड के पार सो देस हमारा है ॥ ३२ ॥'
       ],
       pb: [
-        'ਸ਼ਬਦ ਬਿਹੰਗਮ ਚਾਲ ਹਮਾਰੀ, ਕਹੈਂ ਕਬੀਰ ਸਤਗੁਰ ਦਇ ਤਾਰੀ ।',
-        'ਖੁਲੇ ਕਪਾਟ ਸ਼ਬਦ ਝੁਨਕਾਰੀ, ਪਿੰਡ ਅੰਡ ਕੇ ਪਾਰ ਸੋ ਦੇਸ ਹਮਾਰਾ ਹੈ ॥ ੩੨ ॥'
+ 'ਸ਼ਬਦ ਬਿਹੰਗਮ ਚਾਲ ਹਮਾਰੀ, ਕਹੈਂ ਕਬੀਰ ਸਤਗੁਰ ਦਇ ਤਾਰੀ ।',
+ 'ਖੁਲੇ ਕਪਾਟ ਸ਼ਬਦ ਝੁਨਕਾਰੀ, ਪਿੰਡ ਅੰਡ ਕੇ ਪਾਰ ਸੋ ਦੇਸ ਹਮਾਰਾ ਹੈ ॥ ੩੨ ॥'
       ],
       en: [
-        'Shabd bihangam chaal hamaari, kahain kabir satgur dai taari.',
-        'Khule kapaat shabd jhunkaari, pind and ke paar so des hamaara hai. ||32||'
+ 'Shabd bihangam chaal hamaari, kahain kabir satgur dai taari.',
+ 'Khule kapaat shabd jhunkaari, pind and ke paar so des hamaara hai. ||32||'
       ]
     },
     bhavarth: {

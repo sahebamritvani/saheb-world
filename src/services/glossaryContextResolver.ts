@@ -81,7 +81,7 @@ function searchCollectionForTerm(
         collectionType === 'moh-ko-ang' ? 'मोह को अंग' :
         collectionType === 'kaam-ko-ang' ? 'काम को अंग' :
         collectionType === 'updesh-ko-ang' ? 'उपदेश को अंग' :
-        'जीवत मृतक को अंग'
+ 'जीवत मृतक को अंग'
       );
       const sourceTitle = `${s.grantha || 'साखी संग्रह'} • ${catTitle} #${s.number || ''}`;
 

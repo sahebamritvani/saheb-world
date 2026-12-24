@@ -136,132 +136,132 @@ export const StorageCapacityReport: React.FC<StorageCapacityReportProps> = ({
   };
 
   return (
-    <div className="space-y-5">
+ <div className="space-y-5">
       {/* Category Breakdown Table */}
-      <div 
+ <div 
         style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
         className="p-4 sm:p-5 rounded-2xl border shadow-2xs space-y-4"
       >
-        <h4 className="text-xs sm:text-sm font-black uppercase tracking-wider flex items-center gap-1.5" style={{ color: theme.sacredMaroon }}>
-          <Layers className="w-4 h-4 text-amber-600" />
-          <span>{isHi ? 'भंडारण श्रेणी विवरण' : isPb ? 'ਭੰਡਾਰਨ ਸ਼੍ਰੇਣੀ ਵੇਰਵਾ' : 'Storage Category Breakdown'}</span>
-        </h4>
+ <h4 className="text-xs sm:text-sm font-black uppercase tracking-wider flex items-center gap-1.5" style={{ color: theme.sacredMaroon }}>
+ <Layers className="w-4 h-4 text-amber-600" />
+ <span>{isHi ? 'भंडारण श्रेणी विवरण' : isPb ? 'ਭੰਡਾਰਨ ਸ਼੍ਰੇਣੀ ਵੇਰਵਾ' : 'Storage Category Breakdown'}</span>
+ </h4>
 
         {successNotice && (
-          <div className="p-3 rounded-xl bg-emerald-500/10 border-2 border-emerald-500/30 text-emerald-900 dark:text-emerald-200 text-xs font-bold font-serif text-center flex items-center justify-center gap-1.5 animate-fadeIn">
-            <Check className="w-4 h-4 text-emerald-600" />
-            <span>{successNotice}</span>
-          </div>
+ <div className="p-3 rounded-xl bg-emerald-500/10 border-2 border-emerald-500/30 text-emerald-900 dark:text-emerald-200 text-xs font-bold font-serif text-center flex items-center justify-center gap-1.5 animate-fadeIn">
+ <Check className="w-4 h-4 text-emerald-600" />
+ <span>{successNotice}</span>
+ </div>
         )}
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-xs text-left border-collapse">
-            <thead>
-              <tr style={{ borderColor: theme.cardBorder }} className="border-b text-[10px] uppercase opacity-60 tracking-wider">
-                <th className="py-2.5 font-bold">{isHi ? 'श्रेणी' : isPb ? 'ਸ਼੍ਰੇਣੀ' : 'Category'}</th>
-                <th className="py-2.5 font-bold text-center">{isHi ? 'वर्णन' : isPb ? 'ਵੇਰਵਾ' : 'Scope'}</th>
-                <th className="py-2.5 font-bold text-right">{isHi ? 'आकार' : isPb ? 'ਆਕਾਰ' : 'Size'}</th>
-                <th className="py-2.5 font-bold text-right">{isHi ? 'प्रबंध' : isPb ? 'ਪ੍ਰਬੰਧ' : 'Manage'}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y" style={{ borderColor: theme.cardBorder }}>
+ <div className="overflow-x-auto">
+ <table className="w-full text-xs text-left border-collapse">
+ <thead>
+ <tr style={{ borderColor: theme.cardBorder }} className="border-b text-[10px] uppercase opacity-60 tracking-wider">
+ <th className="py-2.5 font-bold">{isHi ? 'श्रेणी' : isPb ? 'ਸ਼੍ਰੇਣੀ' : 'Category'}</th>
+ <th className="py-2.5 font-bold text-center">{isHi ? 'वर्णन' : isPb ? 'ਵੇਰਵਾ' : 'Scope'}</th>
+ <th className="py-2.5 font-bold text-right">{isHi ? 'आकार' : isPb ? 'ਆਕਾਰ' : 'Size'}</th>
+ <th className="py-2.5 font-bold text-right">{isHi ? 'प्रबंध' : isPb ? 'ਪ੍ਰਬੰਧ' : 'Manage'}</th>
+ </tr>
+ </thead>
+ <tbody className="divide-y" style={{ borderColor: theme.cardBorder }}>
               {/* Category 1: Diary */}
-              <tr>
-                <td className="py-3 font-serif font-black" style={{ color: theme.textPrimary }}>
+ <tr>
+ <td className="py-3 font-serif font-black" style={{ color: theme.textPrimary }}>
                   📝 {isHi ? 'साधना जर्नल' : isPb ? 'ਸਾਧਨਾ ਜਰਨਲ' : 'Diary Entries'}
-                </td>
-                <td className="py-3 text-stone-500 dark:text-stone-400">
+ </td>
+ <td className="py-3 text-stone-500 dark:text-stone-400">
                   {isHi ? 'व्यक्तिगत विचार, संकल्प व टिप्पणियां' : isPb ? 'ਨਿੱਜੀ ਵਿਚਾਰ, ਸੰਕਲਪ ਅਤੇ ਟਿੱਪਣੀਆਂ' : 'My Reflections & Daily logs'}
-                </td>
-                <td className="py-3 text-right font-mono font-bold" style={{ color: theme.sacredMaroon }}>
+ </td>
+ <td className="py-3 text-right font-mono font-bold" style={{ color: theme.sacredMaroon }}>
                   {storageDetails.diary} KB
-                </td>
-                <td className="py-3 text-right">
-                  <button
+ </td>
+ <td className="py-3 text-right">
+ <button
                     onClick={() => triggerConfirmModal('diary')}
                     className="px-2.5 py-1 text-[11px] font-bold text-red-600 bg-red-500/5 hover:bg-red-500/15 border border-red-200 dark:border-red-900/30 rounded-lg cursor-pointer transition"
                   >
                     {isHi ? 'साफ़ करें' : isPb ? 'ਸਾਫ਼ ਕਰੋ' : 'Clear'}
-                  </button>
-                </td>
-              </tr>
+ </button>
+ </td>
+ </tr>
 
               {/* Category 2: Progress */}
-              <tr>
-                <td className="py-3 font-serif font-black" style={{ color: theme.textPrimary }}>
+ <tr>
+ <td className="py-3 font-serif font-black" style={{ color: theme.textPrimary }}>
                   📖 {isHi ? 'स्वाध्याय प्रगति' : isPb ? 'ਪਠਨ ਪ੍ਰਗਤੀ' : 'Progress Cache'}
-                </td>
-                <td className="py-3 text-stone-500 dark:text-stone-400">
+ </td>
+ <td className="py-3 text-stone-500 dark:text-stone-400">
                   {isHi ? 'अनलॉक सोपान, अंतिम साखी व बुकमार्क' : isPb ? 'ਅਨਲੌਕ ਪੜਾਅ, ਅੰਤਿਮ ਸਾਖੀ ਅਤੇ ਬੁੱਕਮਾਰਕ' : 'Step unlocking & Reading index'}
-                </td>
-                <td className="py-3 text-right font-mono font-bold" style={{ color: theme.sacredMaroon }}>
+ </td>
+ <td className="py-3 text-right font-mono font-bold" style={{ color: theme.sacredMaroon }}>
                   {storageDetails.progress} KB
-                </td>
-                <td className="py-3 text-right">
-                  <button
+ </td>
+ <td className="py-3 text-right">
+ <button
                     onClick={() => triggerConfirmModal('progress')}
                     className="px-2.5 py-1 text-[11px] font-bold text-red-600 bg-red-500/5 hover:bg-red-500/15 border border-red-200 dark:border-red-900/30 rounded-lg cursor-pointer transition"
                   >
                     {isHi ? 'रीसेट करें' : isPb ? 'ਰੀਸੈੱਟ ਕਰੋ' : 'Reset'}
-                  </button>
-                </td>
-              </tr>
+ </button>
+ </td>
+ </tr>
 
               {/* Category 3: Goals */}
-              <tr>
-                <td className="py-3 font-serif font-black" style={{ color: theme.textPrimary }}>
+ <tr>
+ <td className="py-3 font-serif font-black" style={{ color: theme.textPrimary }}>
                   🎯 {isHi ? 'साधना लक्ष्य' : isPb ? 'ਸਾਧਨਾ ਟੀਚੇ' : 'Sadhana Goals'}
-                </td>
-                <td className="py-3 text-stone-500 dark:text-stone-400">
+ </td>
+ <td className="py-3 text-stone-500 dark:text-stone-400">
                   {isHi ? 'अखंड प्रवाह, माला जाप व ध्यान सत्र' : isPb ? 'ਅਖੰਡ ਪ੍ਰਵਾਹ, ਮਾਲਾ ਜਾਪ ਅਤੇ ਧਿਆਨ ਸੈਸ਼ਨ' : 'Daily meditation & Simran logs'}
-                </td>
-                <td className="py-3 text-right font-mono font-bold" style={{ color: theme.sacredMaroon }}>
+ </td>
+ <td className="py-3 text-right font-mono font-bold" style={{ color: theme.sacredMaroon }}>
                   {storageDetails.goals} KB
-                </td>
-                <td className="py-3 text-right text-stone-400 italic text-[11px] font-serif">
+ </td>
+ <td className="py-3 text-right text-stone-400 italic text-[11px] font-serif">
                   {isHi ? 'सिंक सुरक्षित' : isPb ? 'ਸਿੰਕ ਸੁਰੱਖਿਅਤ' : 'Synced'}
-                </td>
-              </tr>
+ </td>
+ </tr>
 
               {/* Category 4: Prefs */}
-              <tr>
-                <td className="py-3 font-serif font-black" style={{ color: theme.textPrimary }}>
+ <tr>
+ <td className="py-3 font-serif font-black" style={{ color: theme.textPrimary }}>
                   ⚙️ {isHi ? 'ऐप प्राथमिकताएं' : isPb ? 'ਮੋਡ ਤੇ ਸੈਟਿੰਗ' : 'Preferences'}
-                </td>
-                <td className="py-3 text-stone-500 dark:text-stone-400">
+ </td>
+ <td className="py-3 text-stone-500 dark:text-stone-400">
                   {isHi ? 'पाठ आकार, थीम मोड, भाषा' : isPb ? 'ਪਾਠ ਆਕਾਰ, ਥੀਮ ਮੋਡ ਅਤੇ ਭਾਸ਼ਾ' : 'Font size, sound & reading layout'}
-                </td>
-                <td className="py-3 text-right font-mono font-bold" style={{ color: theme.sacredMaroon }}>
+ </td>
+ <td className="py-3 text-right font-mono font-bold" style={{ color: theme.sacredMaroon }}>
                   {storageDetails.prefs} KB
-                </td>
-                <td className="py-3 text-right text-stone-400 italic text-[11px] font-serif">
+ </td>
+ <td className="py-3 text-right text-stone-400 italic text-[11px] font-serif">
                   {isHi ? 'सुरक्षित' : isPb ? 'ਸੁਰੱਖਿਅਤ' : 'Protected'}
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+ </td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
 
         {/* Global Reset Controls */}
-        <div className="pt-3 border-t flex flex-col sm:flex-row items-center justify-between gap-3 text-xs" style={{ borderColor: theme.cardBorder }}>
-          <div className="flex items-center gap-1.5 opacity-70">
-            <RefreshCw className="w-3.5 h-3.5 text-amber-600 animate-spin" style={{ animationDuration: '6s' }} />
-            <span>{isHi ? 'डेटा प्रबंधन स्वायत्तता रिपोर्ट' : isPb ? 'ਸਥਾਨਕ ਡੇਟਾ ਪ੍ਰਬੰਧਨ ਰਿਪੋਰਟ' : 'Autonomous local data engine'}</span>
-          </div>
+ <div className="pt-3 border-t flex flex-col sm:flex-row items-center justify-between gap-3 text-xs" style={{ borderColor: theme.cardBorder }}>
+ <div className="flex items-center gap-1.5 opacity-70">
+ <RefreshCw className="w-3.5 h-3.5 text-amber-600 animate-spin" style={{ animationDuration: '6s' }} />
+ <span>{isHi ? 'डेटा प्रबंधन स्वायत्तता रिपोर्ट' : isPb ? 'ਸਥਾਨਕ ਡੇਟਾ ਪ੍ਰਬੰਧਨ ਰਿਪੋਰਟ' : 'Autonomous local data engine'}</span>
+ </div>
 
-          <button
+ <button
             onClick={() => triggerConfirmModal('all')}
             className="w-full sm:w-auto px-4 py-2 rounded-xl text-xs font-bold text-white bg-red-600 hover:bg-red-700 hover:scale-105 active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5 shadow-sm"
           >
-            <Trash2 className="w-4 h-4" />
-            <span>{isHi ? 'संपूर्ण ऐप डेटा साफ़ करें' : isPb ? 'ਸਾਰਾ ਐਪ ਡੇਟਾ ਸਾਫ਼ ਕਰੋ' : 'Clear App Cache & All Data'}</span>
-          </button>
-        </div>
-      </div>
+ <Trash2 className="w-4 h-4" />
+ <span>{isHi ? 'संपूर्ण ऐप डेटा साफ़ करें' : isPb ? 'ਸਾਰਾ ਐਪ ਡੇਟਾ ਸਾਫ਼ ਕਰੋ' : 'Clear App Cache & All Data'}</span>
+ </button>
+ </div>
+ </div>
 
       {/* Confirmation Double Modal */}
       {showConfirmModal && typeof document !== 'undefined' && createPortal(
-        <div 
+ <div 
           onClick={() => {
             sacredHaptics.lightTap();
             setShowConfirmModal(false);
@@ -269,21 +269,21 @@ export const StorageCapacityReport: React.FC<StorageCapacityReportProps> = ({
           }}
           className="saheb-modal-backdrop z-[150] bg-black/75 backdrop-blur-xs animate-fadeIn cursor-pointer"
         >
-          <div 
+ <div 
             onClick={(e) => e.stopPropagation()}
             style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
             className="saheb-modal-dialog relative border-2 shadow-2xl animate-scaleUp text-center cursor-default"
           >
-            <div className="saheb-modal-body space-y-4">
-              <div className="w-12 h-10 rounded-xl bg-red-500/10 text-red-600 border border-red-500/20 flex items-center justify-center mx-auto">
-                <ShieldAlert className="w-6 h-6 animate-pulse" />
-              </div>
+ <div className="saheb-modal-body space-y-4">
+ <div className="w-12 h-10 rounded-xl bg-red-500/10 text-red-600 border border-red-500/20 flex items-center justify-center mx-auto">
+ <ShieldAlert className="w-6 h-6 animate-pulse" />
+ </div>
 
-              <div className="space-y-1.5">
-                <h4 className="font-serif font-black text-sm uppercase text-red-600">
+ <div className="space-y-1.5">
+ <h4 className="font-serif font-black text-sm uppercase text-red-600">
                   {isHi ? '⚠️ अंतिम चेतावनी' : isPb ? '⚠️ ਅੰਤਿਮ ਚੇਤਾਵਨੀ' : '⚠️ Master Reset Confirmation'}
-                </h4>
-                <p style={{ color: theme.textPrimary }} className="text-xs font-serif leading-relaxed">
+ </h4>
+ <p style={{ color: theme.textPrimary }} className="text-xs font-serif leading-relaxed">
                   {resetCategory === 'diary' ? (
                     isHi
                       ? 'क्या आप सचमुच अपने सभी साधना जर्नल डायरी के पावन विचारों को हटाना चाहते हैं? यह प्रक्रिया अपरिवर्तनीय है!'
@@ -303,12 +303,12 @@ export const StorageCapacityReport: React.FC<StorageCapacityReportProps> = ({
                       ? 'ਕੀ ਤੁਸੀਂ ਸੱਚਮੁੱਚ ਸਾਹੇਬ ਵਰਲਡ ਐਪ ਦਾ ਸਾਰਾ ਸਥਾਨਕ ਡੇਟਾ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ? ਤੁਹਾਡੀ ਪ੍ਰਗਤੀ ਤੇ ਡਾਇਰੀ ਦੋਵੇਂ ਹਮੇਸ਼ਾ ਲਈ ਮਿਟ ਜਾਣਗੀਆਂ।'
                       : 'This will perform a full factory reset of SahebWorld, clearing all progress, custom themes, goals, and spiritual diary logs. Are you absolutely certain?'
                   )}
-                </p>
-              </div>
-            </div>
+ </p>
+ </div>
+ </div>
 
-            <div style={{ borderColor: theme.cardBorder }} className="px-4 py-3 border-t flex gap-2 shrink-0">
-              <button
+ <div style={{ borderColor: theme.cardBorder }} className="px-4 py-3 border-t flex gap-2 shrink-0">
+ <button
                 onClick={() => {
                   sacredHaptics.lightTap();
                   setShowConfirmModal(false);
@@ -318,19 +318,19 @@ export const StorageCapacityReport: React.FC<StorageCapacityReportProps> = ({
                 className="flex-1 py-2 rounded-xl border text-xs font-bold hover:bg-black/5 active:scale-95 transition cursor-pointer"
               >
                 {isHi ? 'नहीं, वापस जाएं' : isPb ? 'ਨਹੀਂ, ਵਾਪਸ ਜਾਓ' : 'Cancel'}
-              </button>
+ </button>
 
-              <button
+ <button
                 onClick={() => handleClearCache(resetCategory || 'all')}
                 className="flex-1 py-2 rounded-xl text-xs font-bold text-white bg-red-600 hover:bg-red-700 active:scale-95 transition cursor-pointer"
               >
                 {isHi ? 'हाँ, नष्ट करें' : isPb ? 'ਹਾਂ, ਮਿਟਾਓ' : 'Yes, Delete'}
-              </button>
-            </div>
-          </div>
-        </div>,
+ </button>
+ </div>
+ </div>
+ </div>,
         document.body
       )}
-    </div>
+ </div>
   );
 };

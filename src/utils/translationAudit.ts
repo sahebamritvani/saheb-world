@@ -28,11 +28,11 @@ export interface TranslationAuditReport {
 
 // Keys that are intentionally identical across languages (e.g. universal mantras, numbers, or branding)
 const EXEMPT_KEYS = new Set<string>([
-  'aspectRatioLabel', // technical
-  'appVersionValue',
-  'appName',
-  'diaryTags',
-  'universeLevels',
+ 'aspectRatioLabel', // technical
+ 'appVersionValue',
+ 'appName',
+ 'diaryTags',
+ 'universeLevels',
 ]);
 
 export const auditAllTranslations = (): TranslationAuditReport => {

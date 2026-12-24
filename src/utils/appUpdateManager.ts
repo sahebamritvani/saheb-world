@@ -145,7 +145,7 @@ export async function checkForNewBuildVersion(force = false): Promise<{
       method: 'GET',
       cache: 'no-store',
       headers: {
-        'Cache-Control': 'no-cache, no-store, must-revalidate',
+ 'Cache-Control': 'no-cache, no-store, must-revalidate',
         Pragma: 'no-cache',
       },
     });

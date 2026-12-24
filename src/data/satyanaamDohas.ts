@@ -53,16 +53,16 @@ export const SATYANAAM_SACRED_DOHAS: readonly SatyanaamSacredDoha[] = [
     },
     lines: {
       hi: [
-        'सत्यनाम सुन भागे सारे, ज्यों दीपक देख पतंगा।',
-        'कहैं कबीर सुनो भाई साधो, घट में बहती गंगा॥',
+ 'सत्यनाम सुन भागे सारे, ज्यों दीपक देख पतंगा।',
+ 'कहैं कबीर सुनो भाई साधो, घट में बहती गंगा॥',
       ],
       pb: [
-        'ਸਤਯਨਾਮ ਸੁਨ ਭਾਗੇ ਸਾਰੇ, ਜ੍ਯੋਂ ਦੀਪਕ ਦੇਖ ਪਤੰਗਾ।',
-        'ਕਹੈਂ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸਾਧੋ, ਘਟ ਮੇਂ ਬਹਤੀ ਗੰਗਾ॥',
+ 'ਸਤਯਨਾਮ ਸੁਨ ਭਾਗੇ ਸਾਰੇ, ਜ੍ਯੋਂ ਦੀਪਕ ਦੇਖ ਪਤੰਗਾ।',
+ 'ਕਹੈਂ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸਾਧੋ, ਘਟ ਮੇਂ ਬਹਤੀ ਗੰਗਾ॥',
       ],
       en: [
-        'Satyanaam sun bhaage saare, jyon deepak dekh patangaa.',
-        'Kahain Kabeer suno bhaaee saadho, ghat mein bahatee Gangaa.',
+ 'Satyanaam sun bhaage saare, jyon deepak dekh patangaa.',
+ 'Kahain Kabeer suno bhaaee saadho, ghat mein bahatee Gangaa.',
       ],
     },
     bhavarth: {
@@ -71,7 +71,7 @@ export const SATYANAAM_SACRED_DOHAS: readonly SatyanaamSacredDoha[] = [
       en: 'Hearing the Supreme Name Satyanaam, all negative forces flee like moths before a glowing lamp. Satguru Kabir Saheb proclaims: Listen, O seekers, the sacred Ganga of immortality flows within your own heart.',
     },
     meaningEn:
-      'Hearing the Supreme Name Satyanaam, all negative forces flee like moths before a glowing lamp. Satguru Kabir Saheb proclaims: Listen, O seekers, the sacred Ganga of immortality flows within your own heart.',
+ 'Hearing the Supreme Name Satyanaam, all negative forces flee like moths before a glowing lamp. Satguru Kabir Saheb proclaims: Listen, O seekers, the sacred Ganga of immortality flows within your own heart.',
   },
   {
     id: 'satyanaam-doha-2',
@@ -82,16 +82,16 @@ export const SATYANAAM_SACRED_DOHAS: readonly SatyanaamSacredDoha[] = [
     },
     lines: {
       hi: [
-        'सत्यनाम सुन भागे सारे, यम के दूत निशानी।',
-        'कहैं कबीर सुनो भाई साधो, अमरलोक की बानी॥',
+ 'सत्यनाम सुन भागे सारे, यम के दूत निशानी।',
+ 'कहैं कबीर सुनो भाई साधो, अमरलोक की बानी॥',
       ],
       pb: [
-        'ਸਤਯਨਾਮ ਸੁਨ ਭਾਗੇ ਸਾਰੇ, ਯਮ ਕੇ ਦੂਤ ਨਿਸ਼ਾਨੀ।',
-        'ਕਹੈਂ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸਾਧੋ, ਅਮਰਲੋਕ ਕੀ ਬਾਨੀ॥',
+ 'ਸਤਯਨਾਮ ਸੁਨ ਭਾਗੇ ਸਾਰੇ, ਯਮ ਕੇ ਦੂਤ ਨਿਸ਼ਾਨੀ।',
+ 'ਕਹੈਂ ਕਬੀਰ ਸੁਨੋ ਭਾਈ ਸਾਧੋ, ਅਮਰਲੋਕ ਕੀ ਬਾਨੀ॥',
       ],
       en: [
-        'Satyanaam sun bhaage saare, Yam ke doot nishaanee.',
-        'Kahain Kabeer suno bhaaee saadho, Amarlok kee baanee.',
+ 'Satyanaam sun bhaage saare, Yam ke doot nishaanee.',
+ 'Kahain Kabeer suno bhaaee saadho, Amarlok kee baanee.',
       ],
     },
     bhavarth: {
@@ -100,7 +100,7 @@ export const SATYANAAM_SACRED_DOHAS: readonly SatyanaamSacredDoha[] = [
       en: 'Hearing the Supreme Name Satyanaam, even the messengers of Yama retreat at its sacred mark. Satguru Kabir Saheb proclaims: Listen, O seekers, this is the divine speech of the Immortal Abode (Amarlok).',
     },
     meaningEn:
-      'Hearing the Supreme Name Satyanaam, even the messengers of Yama retreat at its sacred mark. Satguru Kabir Saheb proclaims: Listen, O seekers, this is the divine speech of the Immortal Abode (Amarlok).',
+ 'Hearing the Supreme Name Satyanaam, even the messengers of Yama retreat at its sacred mark. Satguru Kabir Saheb proclaims: Listen, O seekers, this is the divine speech of the Immortal Abode (Amarlok).',
   },
   {
     id: 'satyanaam-doha-3',
@@ -111,16 +111,16 @@ export const SATYANAAM_SACRED_DOHAS: readonly SatyanaamSacredDoha[] = [
     },
     lines: {
       hi: [
-        'कबीर सब जग निर्धन, धनवंता नाहिं कोय ।',
-        'धनवंता सोइ जानिये, सत्यनाम धन होय ॥',
+ 'कबीर सब जग निर्धन, धनवंता नाहिं कोय ।',
+ 'धनवंता सोइ जानिये, सत्यनाम धन होय ॥',
       ],
       pb: [
-        'ਕਬੀਰ ਸਬ ਜਗ ਨਿਰਧਨ, ਧਨਵੰਤਾ ਨਾਹਿਂ ਕੋਇ ।',
-        'ਧਨਵੰਤਾ ਸੋਇ ਜਾਨਿਯੇ, ਸਤਯਨਾਮ ਧਨ ਹੋਇ ॥',
+ 'ਕਬੀਰ ਸਬ ਜਗ ਨਿਰਧਨ, ਧਨਵੰਤਾ ਨਾਹਿਂ ਕੋਇ ।',
+ 'ਧਨਵੰਤਾ ਸੋਇ ਜਾਨਿਯੇ, ਸਤਯਨਾਮ ਧਨ ਹੋਇ ॥',
       ],
       en: [
-        'Kabir sab jag nirdhan, dhanwanta naahin koy |',
-        'Dhanwanta soi jaaniye, Satyanaam dhan hoy ||',
+ 'Kabir sab jag nirdhan, dhanwanta naahin koy |',
+ 'Dhanwanta soi jaaniye, Satyanaam dhan hoy ||',
       ],
     },
     bhavarth: {
@@ -129,7 +129,7 @@ export const SATYANAAM_SACRED_DOHAS: readonly SatyanaamSacredDoha[] = [
       en: 'Satguru Kabir Saheb declares that the entire world is truly poor despite material wealth, for worldly riches perish at the end. Only that soul is genuinely wealthy who possesses the eternal spiritual treasure of Satyanaam.',
     },
     meaningEn:
-      'Satguru Kabir Saheb declares that the entire world is truly poor despite material wealth, for worldly riches perish at the end. Only that soul is genuinely wealthy who possesses the eternal spiritual treasure of Satyanaam.',
+ 'Satguru Kabir Saheb declares that the entire world is truly poor despite material wealth, for worldly riches perish at the end. Only that soul is genuinely wealthy who possesses the eternal spiritual treasure of Satyanaam.',
   },
 ] as const;
 

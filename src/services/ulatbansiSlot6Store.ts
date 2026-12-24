@@ -51,7 +51,7 @@ export const ULATBANSI_REALM_TITLES: Record<UlatvasiRealm, { hi: string; pb: str
     pb: 'ਅੰਤਰਯੋਗ (Yogic)',
     en: 'Yogic',
   },
-  'shunya-samadhi': {
+ 'shunya-samadhi': {
     hi: 'शून्य-समाधि (Absolute)',
     pb: 'ਸੁੰਨ-ਸਮਾਧੀ (Absolute)',
     en: 'Absolute',
@@ -59,7 +59,7 @@ export const ULATBANSI_REALM_TITLES: Record<UlatvasiRealm, { hi: string; pb: str
 };
 
 export const ULATBANSI_INTRO_BLOCKS: Record<
-  'hi' | 'pb' | 'en',
+ 'hi' | 'pb' | 'en',
   Array<{ id: string; heading: string; body: string }>
 > = {
   hi: [
@@ -315,11 +315,11 @@ export function parseSlot6RawToItems(rawJson: string): UlatbansiSlot6Item[] {
       const fallbackEn = String(obj.englishTranslation ?? obj.translationEn ?? '').trim();
 
       const handled = new Set([
-        'id', 'number', 'realm', 'title', 'verse', 'lines', 'content', 'moolVani',
-        'outwardImagery', 'literalParadox', 'outerScene',
-        'inwardEssence', 'deepMeaning', 'bhavarth', 'context', 'meaning',
-        'practicalSadhana', 'practicalApplication', 'sadhana', 'kabirPhilosophy',
-        'englishTranslation', 'translationEn', 'verses',
+ 'id', 'number', 'realm', 'title', 'verse', 'lines', 'content', 'moolVani',
+ 'outwardImagery', 'literalParadox', 'outerScene',
+ 'inwardEssence', 'deepMeaning', 'bhavarth', 'context', 'meaning',
+ 'practicalSadhana', 'practicalApplication', 'sadhana', 'kabirPhilosophy',
+ 'englishTranslation', 'translationEn', 'verses',
       ]);
       const extra: Record<string, unknown> = {};
       for (const [k, v] of Object.entries(obj)) {
@@ -461,56 +461,56 @@ function buildDistractorOptions(realm: UlatvasiRealm): { hi: string[]; pb: strin
   if (realm === 'antaryog') {
     return {
       hi: [
-        'केवल बाहरी भौतिक व्यायाम व मुद्रा प्रदर्शन',
-        'संसार के धन-वैभव और मान-बड़ाई का संग्रह',
-        'शास्त्रों का बिना अनुभव के शाब्दिक वाद-विवाद',
+ 'केवल बाहरी भौतिक व्यायाम व मुद्रा प्रदर्शन',
+ 'संसार के धन-वैभव और मान-बड़ाई का संग्रह',
+ 'शास्त्रों का बिना अनुभव के शाब्दिक वाद-विवाद',
       ],
       pb: [
-        'ਕੇਵਲ ਬਾਹਰੀ ਸਰੀਰਕ ਕਸਰਤ ਅਤੇ ਵਿਖਾਵਾ',
-        'ਸੰਸਾਰਕ ਧਨ-ਦੌਲਤ ਅਤੇ ਮਾਨ-ਵਡਿਆਈ ਦਾ ਸੰਗ੍ਰਹਿ',
-        'ਬਿਨਾਂ ਅੰਤਰ-ਅਨੁਭਵ ਦੇ ਕੇਵਲ ਸ਼ਬਦੀ ਬਹਿਸ',
+ 'ਕੇਵਲ ਬਾਹਰੀ ਸਰੀਰਕ ਕਸਰਤ ਅਤੇ ਵਿਖਾਵਾ',
+ 'ਸੰਸਾਰਕ ਧਨ-ਦੌਲਤ ਅਤੇ ਮਾਨ-ਵਡਿਆਈ ਦਾ ਸੰਗ੍ਰਹਿ',
+ 'ਬਿਨਾਂ ਅੰਤਰ-ਅਨੁਭਵ ਦੇ ਕੇਵਲ ਸ਼ਬਦੀ ਬਹਿਸ',
       ],
       en: [
-        'Mere outward physical posture without awareness',
-        'Accumulation of worldly wealth and fame',
-        'Bookish debate devoid of inner realization',
+ 'Mere outward physical posture without awareness',
+ 'Accumulation of worldly wealth and fame',
+ 'Bookish debate devoid of inner realization',
       ],
     };
   }
   if (realm === 'shunya-samadhi') {
     return {
       hi: [
-        'भौतिक आकाश की ऊँचाई का बाहरी मापन',
-        'माया और अहंकार की बाहरी तुष्टि',
-        'केवल इंद्रिय सुख और संसारी कल्पना',
+ 'भौतिक आकाश की ऊँचाई का बाहरी मापन',
+ 'माया और अहंकार की बाहरी तुष्टि',
+ 'केवल इंद्रिय सुख और संसारी कल्पना',
       ],
       pb: [
-        'ਭੌਤਿਕ ਅਕਾਸ਼ ਦੀ ਉਚਾਈ ਦਾ ਬਾਹਰੀ ਮਾਪ',
-        'ਮਾਇਆ ਅਤੇ ਹਉਮੈ ਦੀ ਬਾਹਰੀ ਸੰਤੁਸ਼ਟੀ',
-        'ਕੇਵਲ ਇੰਦਰੀ-ਸੁੱਖ ਅਤੇ ਸੰਸਾਰਕ ਕਲਪਨਾ',
+ 'ਭੌਤਿਕ ਅਕਾਸ਼ ਦੀ ਉਚਾਈ ਦਾ ਬਾਹਰੀ ਮਾਪ',
+ 'ਮਾਇਆ ਅਤੇ ਹਉਮੈ ਦੀ ਬਾਹਰੀ ਸੰਤੁਸ਼ਟੀ',
+ 'ਕੇਵਲ ਇੰਦਰੀ-ਸੁੱਖ ਅਤੇ ਸੰਸਾਰਕ ਕਲਪਨਾ',
       ],
       en: [
-        'Measuring physical altitude in the outer sky',
-        'Gratifying egoic pride and worldly illusion',
-        'Fleeting sensory indulgence and fantasy',
+ 'Measuring physical altitude in the outer sky',
+ 'Gratifying egoic pride and worldly illusion',
+ 'Fleeting sensory indulgence and fantasy',
       ],
     };
   }
   return {
     hi: [
-      'बाहरी संसार की असंभव चमत्कारी कथा',
-      'केवल शाब्दिक अलंकार और लौकिक वर्णन',
-      'बिना विचार के बाहरी कर्मकांड का आडंबर',
+ 'बाहरी संसार की असंभव चमत्कारी कथा',
+ 'केवल शाब्दिक अलंकार और लौकिक वर्णन',
+ 'बिना विचार के बाहरी कर्मकांड का आडंबर',
     ],
     pb: [
-      'ਬਾਹਰੀ ਸੰਸਾਰ ਦੀ ਅਸੰਭਵ ਚਮਤਕਾਰੀ ਕਹਾਣੀ',
-      'ਕੇਵਲ ਸ਼ਬਦੀ ਅਲੰਕਾਰ ਅਤੇ ਦੁਨਿਆਵੀ ਵਰਣਨ',
-      'ਬਿਨਾਂ ਵਿਵੇਕ ਦੇ ਬਾਹਰੀ ਦਿਖਾਵੇ ਦਾ ਕਰਮਕਾਂਡ',
+ 'ਬਾਹਰੀ ਸੰਸਾਰ ਦੀ ਅਸੰਭਵ ਚਮਤਕਾਰੀ ਕਹਾਣੀ',
+ 'ਕੇਵਲ ਸ਼ਬਦੀ ਅਲੰਕਾਰ ਅਤੇ ਦੁਨਿਆਵੀ ਵਰਣਨ',
+ 'ਬਿਨਾਂ ਵਿਵੇਕ ਦੇ ਬਾਹਰੀ ਦਿਖਾਵੇ ਦਾ ਕਰਮਕਾਂਡ',
     ],
     en: [
-      'A literal physical impossibility in the outer world',
-      'Mere poetic exaggeration without spiritual depth',
-      'Mechanical outer ritual devoid of discernment',
+ 'A literal physical impossibility in the outer world',
+ 'Mere poetic exaggeration without spiritual depth',
+ 'Mechanical outer ritual devoid of discernment',
     ],
   };
 }
@@ -525,7 +525,7 @@ function buildQuestionFromSlot6Item(
 
   const titleHi = purifyUlatbansiSacredSpelling(
     item.titleHi || baseQuestion?.title.hi || `${num}. उलटबांसी पद`,
-    'hi'
+ 'hi'
   );
   const titlePb = toPbFallback(titleHi, item.titlePb || baseQuestion?.title.pb);
   const titleEn = item.titleEn.trim()
@@ -550,7 +550,7 @@ function buildQuestionFromSlot6Item(
 
   const outHi = purifyUlatbansiCommentary(
     item.outwardImageryHi || baseQuestion?.literalParadox.hi || 'बाहरी संसार की दृष्टि से यह दृश्य उल्टा प्रतीत होता है।',
-    'hi'
+ 'hi'
   );
   const outPb = item.outwardImageryPb.trim()
     ? purifyUlatbansiCommentary(item.outwardImageryPb, 'pb')
@@ -560,11 +560,11 @@ function buildQuestionFromSlot6Item(
   const outEn = item.outwardImageryEn.trim()
     ? purifyUlatbansiCommentary(item.outwardImageryEn, 'en')
     : baseQuestion?.literalParadox.en ||
-      'To outward worldly eyes this imagery appears inverted, pointing to an inner spiritual paradox.';
+ 'To outward worldly eyes this imagery appears inverted, pointing to an inner spiritual paradox.';
 
   const inHi = purifyUlatbansiCommentary(
     item.inwardEssenceHi || baseQuestion?.mysticalUnveiling.deepMeaning.hi || 'अंतर्मुखी सुरति द्वारा एक सत्यनाम से जुड़ने का पावन रहस्य।',
-    'hi'
+ 'hi'
   );
   const inPb = item.inwardEssencePb.trim()
     ? purifyUlatbansiCommentary(item.inwardEssencePb, 'pb')
@@ -574,11 +574,11 @@ function buildQuestionFromSlot6Item(
   const inEn = item.inwardEssenceEn.trim()
     ? purifyUlatbansiCommentary(item.inwardEssenceEn, 'en')
     : baseQuestion?.mysticalUnveiling.deepMeaning.en ||
-      'Turning awareness inward from sensory distraction to unite with Eternal Satyanaam within.';
+ 'Turning awareness inward from sensory distraction to unite with Eternal Satyanaam within.';
 
   const defaultSadHi =
     baseQuestion?.mysticalUnveiling.kabirPhilosophy?.hi ||
-    'हम प्रतिदिन शांत मन से अंतर्मुखी होकर श्वास-श्वास में सत्यनाम का सुमिरन करें।';
+ 'हम प्रतिदिन शांत मन से अंतर्मुखी होकर श्वास-श्वास में सत्यनाम का सुमिरन करें।';
   const sadHi = purifyUlatbansiCommentary(item.practicalSadhanaHi || defaultSadHi, 'hi');
   const sadPb = item.practicalSadhanaPb.trim()
     ? purifyUlatbansiCommentary(item.practicalSadhanaPb, 'pb')
@@ -588,7 +588,7 @@ function buildQuestionFromSlot6Item(
   const sadEn = item.practicalSadhanaEn.trim()
     ? purifyUlatbansiCommentary(item.practicalSadhanaEn, 'en')
     : baseQuestion?.mysticalUnveiling.kabirPhilosophy?.en ||
-      'Let us turn our awareness inward daily and abide in steady remembrance of Satyanaam.';
+ 'Let us turn our awareness inward daily and abide in steady remembrance of Satyanaam.';
 
   const distractors = buildDistractorOptions(realm);
   const hasCustomOptions = Boolean(baseQuestion && baseQuestion.options?.hi?.length >= 4);
@@ -611,7 +611,7 @@ function buildQuestionFromSlot6Item(
         ? baseQuestion.symbols
         : [
             {
-              symbol: '🪷 उलटबांसी प्रतीक',
+              symbol: 'उलटबांसी प्रतीक',
               meaning: {
                 hi: buildCompactChoice(inHi, 'अंतर्मुखी सत्यनाम योग'),
                 pb: buildCompactChoice(inPb, 'ਅੰਤਰਮੁਖੀ ਸਤਯਨਾਮ ਯੋਗ'),

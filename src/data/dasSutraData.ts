@@ -192,9 +192,9 @@ export const TEN_SATYA_VACHAN_SUTRAS: SatyaVachanSutra[] = [
 
 export const DAS_SUTRAS_METADATA = {
   headerBadge: {
-    hi: '🌹।।सत्यनाम।।🌹',
-    pb: '🌹।।ਸਤਯਨਾਮ।।🌹',
-    en: '🌹||Satyanaam||🌹',
+    hi: '॥ सत्यनाम ॥',
+    pb: '॥ ਸਤਯਨਾਮ ॥',
+    en: '॥ Satyanaam ॥',
   },
   title: {
     hi: '१० सत्य वचन सूत्र',
@@ -254,8 +254,8 @@ export const DAS_SUTRAS_METADATA = {
     },
   ],
   salutation: {
-    hi: '।। साहेब बंदगी साहेब।।🙏',
-    pb: '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।🙏',
-    en: '|| Saheb Bandagi Saheb || 🙏',
+    hi: '॥ साहेब बंदगी साहेब ॥',
+    pb: '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥',
+    en: '॥ Saheb Bandagi Saheb ॥',
   },
 };

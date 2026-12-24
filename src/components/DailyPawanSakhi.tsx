@@ -18,6 +18,7 @@ import {
   RotateCcw,
   Sun,
   Scroll,
+  ScrollText,
   Download,
   Copy,
   FileText,
@@ -61,7 +62,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sakhi, Language, SACRED_BRANDING, AppView, SggsKabirVerse } from '../types';
-import { GoldenRoseFiligreeIcon, BandagiLotusHandsIcon, SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
+import { SahebBandagiFooter } from './SacredIcons';
 import { formatCoupletString, formatCoupletIntoTwoLines } from '../utils/textSanitizer';
 import { SACRED_SHARE_TEMPLATE, buildStandardShareText } from '../services/shareTemplate';
 import { translations, formatSakhiShareText } from '../data/translations';
@@ -730,7 +731,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
       if (!q) return true;
       const haystack = [
         String(card.slotNumber),
-        `#${card.slotNumber}`,
+ `#${card.slotNumber}`,
         card.title.hi,
         card.title.pb,
         card.title.en,
@@ -905,18 +906,28 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
         key={card.slotId}
         id={`dashboard-card-${card.slotId}`}
         onClick={() => handleLaunchDashboardCard(card)}
-        style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
-        className={`p-3.5 sm:p-4 rounded-2xl border ${card.hoverBorderClass} transition-all duration-200 hover:scale-[1.015] active:scale-[0.985] cursor-pointer flex flex-col justify-between h-full group text-left shadow-sm hover:shadow-md relative`}
+        style={{
+          background: isDarkMode
+            ? 'linear-gradient(160deg, #241911 0%, #1C130D 65%, #170F0A 100%)'
+            : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 65%, #F4E2B8 100%)',
+          borderColor: isDarkMode ? 'rgba(194, 138, 43, 0.65)' : 'rgba(180, 123, 27, 0.6)',
+        }}
+        className={`p-3.5 sm:p-4 rounded-2xl border-2 ${card.hoverBorderClass} transition-all duration-200 hover:scale-[1.015] active:scale-[0.985] cursor-pointer flex flex-col justify-between h-full group text-left shadow-sm hover:shadow-md relative overflow-hidden`}
       >
+        <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C28A2B' : '#B47B1B' }} className="pointer-events-none absolute top-1.5 left-1.5 w-2.5 h-2.5 border-t-2 border-l-2 rounded-tl-xs opacity-65" />
+        <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C28A2B' : '#B47B1B' }} className="pointer-events-none absolute top-1.5 right-1.5 w-2.5 h-2.5 border-t-2 border-r-2 rounded-tr-xs opacity-65" />
+        <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C28A2B' : '#B47B1B' }} className="pointer-events-none absolute bottom-1.5 left-1.5 w-2.5 h-2.5 border-b-2 border-l-2 rounded-bl-xs opacity-65" />
+        <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C28A2B' : '#B47B1B' }} className="pointer-events-none absolute bottom-1.5 right-1.5 w-2.5 h-2.5 border-b-2 border-r-2 rounded-br-xs opacity-65" />
+
         <div className="space-y-2 w-full">
-          {/* Header: Slot #, Kicker, Bookmark Star, Icon */}
+          {/* Header: Slot #, Kicker, Bookmark Star, Clean Book/Scroll/Feather Icon */}
           <div className="flex items-center justify-between gap-1.5">
-            <div className="flex items-center gap-1.5 text-[11px] font-bold font-serif min-w-0 truncate">
-              <span className="font-mono tabular-nums opacity-70" style={{ color: theme.textSecondary }}>
+            <div className="flex items-center gap-1.5 text-[11px] font-bold font-serif min-w-0 truncate leading-[1.6]">
+              <span className="font-mono tabular-nums opacity-75" style={{ color: theme.textSecondary }}>
                 #{paddedNum}
               </span>
               <span aria-hidden="true" className="opacity-40">·</span>
-              <span className={`truncate ${card.accentClass}`}>
+              <span className={`truncate py-0.5 ${card.accentClass}`}>
                 {card.kicker[language] || card.kicker.hi}
               </span>
               {isLoaded && slotStatus && (
@@ -937,11 +948,11 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 title={isBookmarked ? 'Remove bookmark' : 'Bookmark slot'}
                 aria-label="Bookmark slot"
               >
-                <Star
+                <Bookmark
                   className={`w-3.5 h-3.5 ${
                     isBookmarked
-                      ? 'fill-amber-500 text-amber-500'
-                      : 'text-gray-400 dark:text-gray-500 hover:text-amber-500'
+                      ? 'fill-amber-600 text-amber-600 dark:fill-amber-400 dark:text-amber-400'
+                      : 'text-amber-800/45 dark:text-amber-300/45 hover:text-amber-600'
                   }`}
                 />
               </button>
@@ -954,13 +965,13 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
 
           <div>
             <h5
-              className="font-serif font-black text-xs sm:text-sm leading-snug tracking-tight transition line-clamp-1"
+              className="font-serif font-black text-xs sm:text-sm leading-[1.75] py-0.5 tracking-tight transition line-clamp-2"
               style={{ color: theme.sacredMaroon }}
             >
               {card.title[language] || card.title.hi}
             </h5>
             <p
-              className="text-[11px] opacity-85 mt-0.5 line-clamp-2 font-serif leading-relaxed"
+              className="text-[11px] opacity-85 mt-0.5 line-clamp-2 font-serif leading-[1.7]"
               style={{ color: theme.textSecondary }}
             >
               {card.description[language] || card.description.hi}
@@ -969,10 +980,10 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
         </div>
 
         <div
-          style={{ borderColor: theme.cardBorder }}
-          className="mt-2.5 pt-2 border-t w-full flex items-center justify-between text-[11px] font-bold"
+          style={{ borderColor: isDarkMode ? 'rgba(194, 138, 43, 0.32)' : 'rgba(180, 123, 27, 0.28)' }}
+          className="mt-2.5 pt-2 border-t w-full flex items-center justify-between text-[11px] font-bold leading-[1.6]"
         >
-          <span className={`font-serif ${card.accentClass}`}>
+          <span className={`font-serif py-0.5 ${card.accentClass}`}>
             {card.actionLabel[language] || card.actionLabel.hi}
           </span>
           <ChevronRight
@@ -1035,40 +1046,45 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
 
   const renderDashboardCardIcon = (iconKey: DashboardCardIconKey, className: string) => {
     switch (iconKey) {
-      case 'book': return <BookOpen className={className} />;
-      case 'library': return <Library className={className} />;
-      case 'scroll': return <Scroll className={className} />;
-      case 'sparkles': return <Sparkles className={className} />;
-      case 'flame': return <Flame className={className} />;
-      case 'atom': return <Atom className={className} />;
-      case 'sun': return <Sun className={className} />;
-      case 'compass': return <Compass className={className} />;
-      case 'music': return <Music className={className} />;
-      case 'music2': return <Music2 className={className} />;
-      case 'target': return <Target className={className} />;
-      case 'timer': return <Timer className={className} />;
-      case 'shieldCheck': return <ShieldCheck className={className} />;
-      case 'trendingUp': return <TrendingUp className={className} />;
-      case 'messageSquare': return <MessageSquare className={className} />;
-      case 'play': return <Play className={className} />;
-      case 'feather': return <Feather className={className} />;
-      case 'bookmark': return <Bookmark className={className} />;
-      case 'shieldAlert': return <ShieldAlert className={className} />;
-      case 'bookMarked': return <BookMarked className={className} />;
-      case 'crown': return <Crown className={className} />;
-      case 'history': return <History className={className} />;
-      case 'calendarDays': return <CalendarDays className={className} />;
-      case 'mapPin': return <MapPin className={className} />;
-      case 'search': return <Search className={className} />;
-      case 'image': return <ImageIcon className={className} />;
-      case 'spellCheck': return <SpellCheck className={className} />;
-      case 'activity': return <Activity className={className} />;
-      case 'info': return <Info className={className} />;
-      case 'lock': return <Lock className={className} />;
-      case 'helpCircle': return <HelpCircle className={className} />;
-      case 'trophy': return <Trophy className={className} />;
-      case 'quote': return <Quote className={className} />;
-      default: return <BookOpen className={className} />;
+      case 'book':
+      case 'library':
+      case 'bookMarked':
+      case 'search':
+      case 'info':
+      case 'helpCircle':
+        return <BookOpen className={className} />;
+      case 'scroll':
+      case 'compass':
+      case 'shieldCheck':
+      case 'shieldAlert':
+      case 'lock':
+      case 'calendarDays':
+      case 'history':
+      case 'mapPin':
+      case 'atom':
+      case 'sun':
+        return <Scroll className={className} />;
+      case 'sparkles':
+      case 'flame':
+      case 'music':
+      case 'music2':
+      case 'play':
+      case 'crown':
+      case 'activity':
+      case 'image':
+        return <ScrollText className={className} />;
+      case 'feather':
+      case 'bookmark':
+      case 'target':
+      case 'timer':
+      case 'trendingUp':
+      case 'messageSquare':
+      case 'spellCheck':
+      case 'trophy':
+      case 'quote':
+        return <Feather className={className} />;
+      default:
+        return <BookOpen className={className} />;
     }
   };
 
@@ -1164,7 +1180,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
     } else {
       setIsSpeaking(true);
       const bhavarthHeading = language === 'hi' ? 'भावार्थ' : language === 'pb' ? 'ਅਰਥ' : 'Meaning';
-      const fullSakhiSpeech = `${sakhi.text[language]} । ${bhavarthHeading} । ${sakhi.bhavarth[language]}`;
+      const fullSakhiSpeech = `${sakhi?.text?.[language] || sakhi?.text?.hi || ''} । ${bhavarthHeading} । ${sakhi?.bhavarth?.[language] || sakhi?.bhavarth?.hi || ''}`;
       speechReciter.speak(
         fullSakhiSpeech,
         language,
@@ -1210,10 +1226,10 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
 
   // --- TEXT EXPORT GENERATION ---
   const generateExportText = () => {
-    const [l1, l2] = formatCoupletIntoTwoLines(sakhi.text[language], language);
+    const [l1, l2] = formatCoupletIntoTwoLines(sakhi?.text?.[language] || sakhi?.text?.hi || '', language);
     let out = `${SACRED_SHARE_TEMPLATE.header[language]}\n`;
     out += `${language === 'hi' ? 'सतगुरु कबीर साहेब पावन साखी' : language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਸਾਖੀ' : 'Satguru Kabir Saheb Sacred Sakhi'} #${sakhi.number}\n`;
-    out += `[${sakhi.categoryTitle[language]}]\n`;
+    out += `[${sakhi?.categoryTitle?.[language] || sakhi?.categoryTitle?.hi || ''}]\n`;
     out += `--------------------------------------------------------\n\n`;
     out += `${l1}\n${l2}\n`;
     out += `${SACRED_SHARE_TEMPLATE.attribution[language]}\n\n`;
@@ -1231,10 +1247,10 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
     }
 
     out += `${language === 'hi' ? '।। भावार्थ ।।' : language === 'pb' ? '।। ਭਾਵਾਰਥ ।।' : '|| Spiritual Meaning ||'}\n`;
-    out += `${sakhi.bhavarth[language]}\n\n`;
+    out += `${sakhi?.bhavarth?.[language] || sakhi?.bhavarth?.hi || ''}\n\n`;
 
     out += `${language === 'hi' ? '।। आत्म-चिंतन प्रश्न ।।' : language === 'pb' ? '।। ਆਤਮ-ਚਿੰਤਨ ।।' : '|| Self-Inquiry ||'}\n`;
-    out += `${sakhi.contemplation[language]}\n\n`;
+    out += `${sakhi?.contemplation?.[language] || sakhi?.contemplation?.hi || ''}\n\n`;
 
     out += `--------------------------------------------------------\n`;
     out += `${SACRED_SHARE_TEMPLATE.footer[language]}\n`;
@@ -1290,12 +1306,47 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
   }, [selectedCategoryFilter, sakhisList]);
 
   return (
-    <div className="space-y-4 sm:space-y-6 max-w-5xl mx-auto w-full px-2 sm:px-4 overflow-hidden break-words">
-      {/* 1. SACRED TOP HEADER: Top Center Satyanaam Banner & Trilingual Switcher */}
-      <div className="flex flex-col items-center justify-center gap-2 pt-1 pb-1 select-none">
-        <SatyanaamBanner language={language} size="md" color={theme.sacredMaroon} />
+ <div className="space-y-4 sm:space-y-6 max-w-5xl mx-auto w-full px-2 sm:px-4 overflow-hidden break-words">
+      {/* 1. ROYAL SANDALWOOD SANCTUARY IDENTITY & CLEAN SAHEB WORLD LOGO (ZERO TEXT OVERLAP) */}
+      <div
+        style={{
+          background: isDarkMode
+            ? 'linear-gradient(160deg, #241911 0%, #1C130D 58%, #170F0A 100%)'
+            : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 58%, #F4E2B8 100%)',
+          borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
+        }}
+        className="rounded-3xl border-2 p-4 sm:p-5 shadow-md flex flex-col items-center justify-center gap-3 select-none relative overflow-hidden"
+      >
+        <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C28A2B' : '#B47B1B' }} className="pointer-events-none absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 rounded-tl-sm opacity-75" />
+        <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C28A2B' : '#B47B1B' }} className="pointer-events-none absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 rounded-tr-sm opacity-75" />
+        <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C28A2B' : '#B47B1B' }} className="pointer-events-none absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 rounded-bl-sm opacity-75" />
+        <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C28A2B' : '#B47B1B' }} className="pointer-events-none absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 rounded-br-sm opacity-75" />
+
+        <h2
+          style={{ color: theme.sacredMaroon }}
+          className="text-sm sm:text-base md:text-lg font-serif font-black text-center leading-[1.75] py-0.5 tracking-wide"
+        >
+          {language === 'pb'
+            ? 'ਸਾਹੇਬ ਵਰਲਡ (ਮੁੱਖ ਧਾਮ) • ਸਾਤਵਿਕ ਸਵਾਧਿਆਇ'
+            : language === 'en'
+            ? 'Saheb World (Main Sanctuary) • Sattvic Swadhyay'
+            : 'साहेब वर्ल्ड (मुख्य धाम) • सात्विक स्वाध्याय'}
+        </h2>
+
+        {/* Clean Unobstructed Sacred Logo / Emblem directly below heading — ZERO text overlap */}
+        <div
+          style={{ borderColor: isDarkMode ? 'rgba(194, 138, 43, 0.55)' : 'rgba(180, 123, 27, 0.5)' }}
+          className="w-full max-w-[340px] sm:max-w-[380px] rounded-2xl overflow-hidden border-2 bg-[#FFFDF8] dark:bg-[#19110B] p-1.5 shadow-sm"
+        >
+          <img
+            src="/Saheb_World_icon.jpg"
+            alt="Saheb World"
+            className="w-full max-h-[210px] object-contain rounded-xl mx-auto"
+          />
+        </div>
+
         {/* Trilingual Language Switcher */}
-        <div className="flex items-center gap-1 rounded-full p-1 border border-amber-600/35 bg-amber-500/10 shadow-2xs">
+        <div className="flex items-center gap-1 rounded-full p-1 border border-amber-600/40 bg-amber-500/10 shadow-2xs">
           {(['hi', 'pb', 'en'] as const).map((lang) => (
             <button
               key={lang}
@@ -1304,7 +1355,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 sacredHaptics.lightTap();
                 if (setLanguage) setLanguage(lang);
               }}
-              className={`px-3 py-1 rounded-full text-xs font-serif font-black transition-all cursor-pointer ${
+              className={`px-3.5 py-1 rounded-full text-xs font-serif font-black leading-[1.65] transition-all cursor-pointer ${
                 language === lang
                   ? 'bg-amber-800 text-amber-50 shadow-xs'
                   : 'text-amber-900 dark:text-amber-200 hover:bg-amber-500/20'
@@ -1317,17 +1368,17 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
       </div>
 
       {/* GLOBAL SEARCH BAR: Searches across all 60 Slots, Shabads, Angs, and Sakhis */}
-      <div className="relative z-30 space-y-2">
-        <div
+ <div className="relative z-30 space-y-2">
+ <div
           style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
           className="rounded-2xl border p-2 sm:p-2.5 shadow-sm backdrop-blur-md flex flex-col sm:flex-row gap-2"
         >
           {/* Main Global Search Input */}
-          <div className="relative flex-1 group">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Search className="w-4 h-4 text-amber-600 group-focus-within:text-amber-500 transition-colors" />
-            </div>
-            <input
+ <div className="relative flex-1 group">
+ <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+ <Search className="w-4 h-4 text-amber-600 group-focus-within:text-amber-500 transition-colors" />
+ </div>
+ <input
               type="text"
               value={globalSearchInput}
               onChange={(e) => {
@@ -1346,7 +1397,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
               style={{ color: theme.textPrimary }}
             />
             {globalSearchInput && (
-              <button
+ <button
                 type="button"
                 onClick={() => {
                   setGlobalSearchInput('');
@@ -1354,23 +1405,23 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 }}
                 className="absolute inset-y-0 right-2 flex items-center p-1 hover:bg-black/5 rounded-full transition text-gray-400 cursor-pointer"
               >
-                <X className="w-4 h-4" />
-              </button>
+ <X className="w-4 h-4" />
+ </button>
             )}
-          </div>
+ </div>
 
           {/* Quick Sakhi # Jump form */}
-          <form
+ <form
             onSubmit={handleSakhiNumberJump}
             className="flex items-center gap-1.5 shrink-0 bg-amber-500/10 dark:bg-amber-400/10 p-1 rounded-xl border border-amber-500/25"
           >
-            <div className="flex items-center gap-1 pl-1.5">
-              <Compass className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300 shrink-0" />
-              <span className="text-[0.6875rem] font-serif font-black text-amber-900 dark:text-amber-200 whitespace-nowrap">
+ <div className="flex items-center gap-1 pl-1.5">
+ <Compass className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300 shrink-0" />
+ <span className="text-[0.6875rem] font-serif font-black text-amber-900 dark:text-amber-200 whitespace-nowrap">
                 {language === 'pb' ? 'ਸਾਖੀ ਨੰ.' : language === 'en' ? 'Sakhi #' : 'साखी नं.'}
-              </span>
-            </div>
-            <input
+ </span>
+ </div>
+ <input
               type="number"
               min="1"
               value={sakhiJumpNumber}
@@ -1379,43 +1430,43 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
               className="w-18 sm:w-20 px-2 py-1.5 rounded-lg border border-amber-500/30 bg-white dark:bg-zinc-800 text-xs font-bold font-mono focus:ring-2 focus:ring-amber-500 text-center"
               style={{ color: theme.textPrimary }}
             />
-            <button
+ <button
               type="submit"
               className="px-2.5 py-1.5 rounded-lg font-serif font-bold text-xs bg-amber-600 hover:bg-amber-700 text-white shadow-xs transition flex items-center gap-1 cursor-pointer active:scale-95"
             >
-              <span>{language === 'pb' ? 'ਜਾਓ' : language === 'en' ? 'Go' : 'जाएं'}</span>
-              <ChevronRight className="w-3.5 h-3.5" />
-            </button>
-          </form>
-        </div>
+ <span>{language === 'pb' ? 'ਜਾਓ' : language === 'en' ? 'Go' : 'जाएं'}</span>
+ <ChevronRight className="w-3.5 h-3.5" />
+ </button>
+ </form>
+ </div>
 
         {/* Global Live Search Results Dropdown Overlay */}
         {showGlobalDropdown && globalSearchResults && globalSearchResults.totalCount > 0 && (
-          <div
+ <div
             style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
             className="absolute top-full left-0 right-0 mt-1.5 rounded-2xl border-2 shadow-2xl p-3 z-50 max-h-[380px] overflow-y-auto space-y-3"
           >
-            <div className="flex items-center justify-between border-b pb-1.5">
-              <span className="text-[11px] font-serif font-bold text-amber-800 dark:text-amber-300">
+ <div className="flex items-center justify-between border-b pb-1.5">
+ <span className="text-[11px] font-serif font-bold text-amber-800 dark:text-amber-300">
                 {language === 'pb' ? `ਖੋਜ ਨਤੀਜੇ (${globalSearchResults.totalCount})` : language === 'en' ? `Search Results (${globalSearchResults.totalCount})` : `खोज परिणाम (${globalSearchResults.totalCount})`}
-              </span>
-              <button
+ </span>
+ <button
                 type="button"
                 onClick={() => setShowGlobalDropdown(false)}
                 className="text-gray-400 hover:text-gray-600 p-0.5 cursor-pointer"
               >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            </div>
+ <X className="w-3.5 h-3.5" />
+ </button>
+ </div>
 
             {/* Slots Matches */}
             {globalSearchResults.slots.length > 0 && (
-              <div className="space-y-1">
-                <span className="text-[10px] font-serif font-black uppercase text-amber-700 dark:text-amber-400 tracking-wider">
+ <div className="space-y-1">
+ <span className="text-[10px] font-serif font-black uppercase text-amber-700 dark:text-amber-400 tracking-wider">
                   {language === 'pb' ? 'ਪਾਵਨ ਸਲੋਟ' : language === 'en' ? 'Sacred Slots' : 'पावन स्लॉट'}
-                </span>
+ </span>
                 {globalSearchResults.slots.map((s) => (
-                  <div
+ <div
                     key={s.slotId}
                     onClick={() => {
                       setShowGlobalDropdown(false);
@@ -1424,28 +1475,28 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                     }}
                     className="p-2 rounded-xl hover:bg-amber-500/10 cursor-pointer flex items-center justify-between text-xs transition"
                   >
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-900 dark:text-amber-200">
+ <div className="flex items-center gap-2 min-w-0">
+ <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-900 dark:text-amber-200">
                         #{s.slotNumber}
-                      </span>
-                      <span className="font-serif font-bold truncate" style={{ color: theme.sacredMaroon }}>
+ </span>
+ <span className="font-serif font-bold truncate" style={{ color: theme.sacredMaroon }}>
                         {s.title[language] || s.title.hi}
-                      </span>
-                    </div>
-                    <ChevronRight className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                  </div>
+ </span>
+ </div>
+ <ChevronRight className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+ </div>
                 ))}
-              </div>
+ </div>
             )}
 
             {/* SGGS Kabir Bani Matches */}
             {globalSearchResults.sggs.length > 0 && (
-              <div className="space-y-1">
-                <span className="text-[10px] font-serif font-black uppercase text-amber-700 dark:text-amber-400 tracking-wider">
+ <div className="space-y-1">
+ <span className="text-[10px] font-serif font-black uppercase text-amber-700 dark:text-amber-400 tracking-wider">
                   {language === 'pb' ? 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਬਾਣੀ' : language === 'en' ? 'SGGS Kabir Vani' : 'श्री गुरु ग्रंथ साहिब वाणी'}
-                </span>
+ </span>
                 {globalSearchResults.sggs.map((v) => (
-                  <div
+ <div
                     key={v.id}
                     onClick={() => {
                       setShowGlobalDropdown(false);
@@ -1454,28 +1505,28 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                     }}
                     className="p-2 rounded-xl hover:bg-amber-500/10 cursor-pointer flex items-center justify-between text-xs transition"
                   >
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="text-[10px] font-serif px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-900 dark:text-emerald-200">
+ <div className="flex items-center gap-2 min-w-0">
+ <span className="text-[10px] font-serif px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-900 dark:text-emerald-200">
                         {v.raag} • Ang {v.ang}
-                      </span>
-                      <span className="font-serif font-bold truncate" style={{ color: theme.sacredMaroon }}>
+ </span>
+ <span className="font-serif font-bold truncate" style={{ color: theme.sacredMaroon }}>
                         {v.title[language] || v.title.hi}
-                      </span>
-                    </div>
-                    <ChevronRight className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                  </div>
+ </span>
+ </div>
+ <ChevronRight className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+ </div>
                 ))}
-              </div>
+ </div>
             )}
 
             {/* Sakhis Matches */}
             {globalSearchResults.sakhis.length > 0 && (
-              <div className="space-y-1">
-                <span className="text-[10px] font-serif font-black uppercase text-amber-700 dark:text-amber-400 tracking-wider">
+ <div className="space-y-1">
+ <span className="text-[10px] font-serif font-black uppercase text-amber-700 dark:text-amber-400 tracking-wider">
                   {language === 'pb' ? 'ਸਾਖੀ ਸੰਗ੍ਰਹਿ' : language === 'en' ? 'Sakhi Verses' : 'साखी संग्रह'}
-                </span>
+ </span>
                 {globalSearchResults.sakhis.map((sk) => (
-                  <div
+ <div
                     key={sk.id}
                     onClick={() => {
                       setShowGlobalDropdown(false);
@@ -1485,38 +1536,43 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                     }}
                     className="p-2 rounded-xl hover:bg-amber-500/10 cursor-pointer flex items-center justify-between text-xs transition"
                   >
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-900 dark:text-amber-200">
+ <div className="flex items-center gap-2 min-w-0">
+ <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-900 dark:text-amber-200">
                         #{sk.number}
-                      </span>
-                      <span className="font-serif font-bold truncate" style={{ color: theme.sacredMaroon }}>
+ </span>
+ <span className="font-serif font-bold truncate" style={{ color: theme.sacredMaroon }}>
                         {sk.text[language] || sk.text.hi}
-                      </span>
-                    </div>
-                    <ChevronRight className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                  </div>
+ </span>
+ </div>
+ <ChevronRight className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+ </div>
                 ))}
-              </div>
+ </div>
             )}
-          </div>
+ </div>
         )}
 
         {/* Sakhi Jump Error Toast */}
         {sakhiJumpError && (
-          <div className="p-2 rounded-xl bg-red-500/15 border border-red-500/30 text-red-700 dark:text-red-300 text-xs font-bold text-center animate-fadeIn shadow-xs">
+ <div className="p-2 rounded-xl bg-red-500/15 border border-red-500/30 text-red-700 dark:text-red-300 text-xs font-bold text-center animate-fadeIn shadow-xs">
             {sakhiJumpError}
-          </div>
+ </div>
         )}
-      </div>
+ </div>
 
       {/* 2. HERO DARSHAN & TODAY'S AMRIT VANI CARD */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
+ <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
         {/* Unobstructed Sacred Swaroop Banner - ZERO TEXT OVERLAP ON SWAROOP */}
         <div
-          style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
-          className="md:col-span-5 rounded-3xl border-2 p-3 sm:p-4 shadow-md flex flex-col items-center justify-center text-center group"
+          style={{
+            background: isDarkMode
+              ? 'linear-gradient(160deg, #241911 0%, #1C130D 100%)'
+              : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 60%, #F4E2B8 100%)',
+            borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
+          }}
+          className="md:col-span-5 rounded-3xl border-2 p-3 sm:p-4 shadow-md flex flex-col items-center justify-center text-center group relative overflow-hidden"
         >
-          <div className="w-full aspect-[4/3] sm:aspect-square max-h-[300px] rounded-2xl overflow-hidden relative border border-amber-500/30 shadow-inner bg-gradient-to-b from-[#FFFDF7] to-[#F5E6C8] dark:from-[#251B12] dark:to-[#17100A] flex items-center justify-center">
+          <div className="w-full aspect-[4/3] sm:aspect-square max-h-[300px] rounded-2xl overflow-hidden relative border border-amber-500/35 shadow-inner bg-gradient-to-b from-[#FFFDF7] to-[#F5E6C8] dark:from-[#251B12] dark:to-[#17100A] flex items-center justify-center">
             <img
               src="/images/Satguruji_04.webp"
               onError={(e) => {
@@ -1531,10 +1587,10 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
             />
           </div>
           <div className="mt-2.5 space-y-0.5 select-none">
-            <h4 className="text-xs sm:text-sm font-serif font-black tracking-wide" style={{ color: theme.sacredMaroon }}>
+            <h4 className="text-xs sm:text-sm font-serif font-black tracking-wide leading-[1.7] py-0.5" style={{ color: theme.sacredMaroon }}>
               {language === 'pb' ? 'ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ' : language === 'en' ? 'Bandichhor Satguru Kabir Saheb' : 'बंदीछोड़ सतगुरु कबीर साहेब'}
             </h4>
-            <p className="text-[10px] sm:text-[11px] font-serif text-amber-800/80 dark:text-amber-300/80">
+            <p className="text-[10px] sm:text-[11px] font-serif text-amber-800/80 dark:text-amber-300/80 leading-[1.6]">
               {language === 'pb' ? 'ਪਾਵਨ ਦਰਸ਼ਨ • ਅਮਰ ਲੋਕ ਧਾਮ' : language === 'en' ? 'Holy Darshan • Amar Lok' : 'पावन स्वरूप दर्शन • अमर लोक धाम'}
             </p>
           </div>
@@ -1542,30 +1598,35 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
 
         {/* Today's Amrit Vani / आज की अमृत वाणी Card */}
         <div
-          style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
-          className="md:col-span-7 rounded-3xl border-2 p-4 sm:p-5 shadow-md flex flex-col justify-between"
+          style={{
+            background: isDarkMode
+              ? 'linear-gradient(160deg, #241911 0%, #1C130D 100%)'
+              : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 60%, #F4E2B8 100%)',
+            borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
+          }}
+          className="md:col-span-7 rounded-3xl border-2 p-4 sm:p-5 shadow-md flex flex-col justify-between relative overflow-hidden"
         >
           <div>
             {/* Header: Title + Date Navigator */}
             <div className="flex items-center justify-between border-b pb-2.5 mb-2.5" style={{ borderColor: theme.cardBorder }}>
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
-                <h3 className="text-sm sm:text-base font-serif font-black" style={{ color: theme.sacredMaroon }}>
+                <BookOpen className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0" />
+                <h3 className="text-sm sm:text-base font-serif font-black leading-[1.7] py-0.5" style={{ color: theme.sacredMaroon }}>
                   {language === 'pb' ? 'ਅੱਜ ਦੀ ਅੰਮ੍ਰਿਤ ਬਾਣੀ' : language === 'en' ? "Today's Amrit Vani" : 'आज की अमृत वाणी'}
                 </h3>
               </div>
-              <div className="flex items-center gap-1.5 flex-wrap">
+ <div className="flex items-center gap-1.5 flex-wrap">
                 {/* Date shift controls */}
-                <div className="inline-flex items-center gap-0.5 rounded-lg bg-amber-500/10 border border-amber-500/30 p-0.5 text-xs">
-                  <button
+ <div className="inline-flex items-center gap-0.5 rounded-lg bg-amber-500/10 border border-amber-500/30 p-0.5 text-xs">
+ <button
                     type="button"
                     onClick={() => shiftDailyDateBy(-1)}
                     className="p-1 rounded hover:bg-amber-500/20 text-amber-900 dark:text-amber-200 cursor-pointer"
                     title={language === 'pb' ? 'ਪਿਛਲੀ ਸਾਖੀ' : language === 'en' ? 'Previous' : 'पिछली'}
                   >
-                    <ChevronLeft className="w-3 h-3" />
-                  </button>
-                  <button
+ <ChevronLeft className="w-3 h-3" />
+ </button>
+ <button
                     type="button"
                     onClick={() => {
                       try {
@@ -1579,8 +1640,8 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                     className="px-1.5 py-0.5 text-[11px] font-serif font-bold text-amber-900 dark:text-amber-100 cursor-pointer"
                   >
                     {shortDateFormatted}
-                  </button>
-                  <input
+ </button>
+ <input
                     ref={datePickerRef}
                     type="date"
                     max={todayIsoValue}
@@ -1596,42 +1657,42 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                     className="sr-only"
                     aria-label="Select Sakhi Date"
                   />
-                  <button
+ <button
                     type="button"
                     disabled={isToday}
                     onClick={() => shiftDailyDateBy(1)}
                     className="p-1 rounded hover:bg-amber-500/20 text-amber-900 dark:text-amber-200 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
                     title={language === 'pb' ? 'ਅਗਲੀ ਸਾਖੀ' : language === 'en' ? 'Next' : 'अगली'}
                   >
-                    <ChevronRight className="w-3 h-3" />
-                  </button>
-                </div>
-                <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-[10px] font-mono font-bold text-amber-900 dark:text-amber-200">
+ <ChevronRight className="w-3 h-3" />
+ </button>
+ </div>
+ <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-[10px] font-mono font-bold text-amber-900 dark:text-amber-200">
                   #{sakhi.number}
-                </span>
-              </div>
-            </div>
+ </span>
+ </div>
+ </div>
 
             {/* Sacred Couplet Display */}
-            <div className="my-2 p-3 sm:p-4 rounded-2xl bg-amber-500/10 dark:bg-amber-400/5 border border-amber-500/25 text-center">
-              <div className="text-sm sm:text-base md:text-lg font-serif font-black leading-relaxed whitespace-pre-line" style={{ color: theme.textPrimary }}>
-                {formatCoupletIntoTwoLines(sakhi.text[language] || sakhi.text.hi)}
-              </div>
-            </div>
+ <div className="my-2 p-3 sm:p-4 rounded-2xl bg-amber-500/10 dark:bg-amber-400/5 border border-amber-500/25 text-center">
+ <div className="text-sm sm:text-base md:text-lg font-serif font-black leading-[1.7] whitespace-pre-line" style={{ color: theme.textPrimary }}>
+                {formatCoupletIntoTwoLines(sakhi?.text?.[language] || sakhi?.text?.hi || '')}
+ </div>
+ </div>
 
             {/* Bhavarth */}
-            <div className="my-2 p-2.5 sm:p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-amber-600/15">
-              <span className="text-[10px] font-serif font-black uppercase tracking-wider block text-amber-800 dark:text-amber-300 mb-0.5">
+ <div className="my-2 p-2.5 sm:p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-amber-600/15">
+ <span className="text-[10px] font-serif font-black uppercase tracking-wider block text-amber-800 dark:text-amber-300 mb-0.5 leading-[1.6]">
                 {language === 'pb' ? 'ਭਾਵਾਰਥ' : language === 'en' ? 'Spiritual Meaning' : 'भावार्थ'}
-              </span>
-              <p className="text-xs sm:text-[13px] font-serif leading-relaxed line-clamp-3" style={{ color: theme.textSecondary }}>
-                {sakhi.bhavarth[language] || sakhi.bhavarth.hi}
-              </p>
-            </div>
+ </span>
+ <p className="text-xs sm:text-[13px] font-serif leading-[1.7] line-clamp-3" style={{ color: theme.textSecondary }}>
+                {sakhi?.bhavarth?.[language] || sakhi?.bhavarth?.hi || ''}
+ </p>
+ </div>
 
             {/* Expandable Deep Study Accordion (Word Meanings, Quiz & Notes) */}
-            <div className="pt-1">
-              <button
+ <div className="pt-1">
+ <button
                 type="button"
                 onClick={() => {
                   sacredHaptics.lightTap();
@@ -1639,19 +1700,19 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 }}
                 className="text-[11px] font-serif font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1 hover:underline cursor-pointer"
               >
-                <span>{showDeepStudy ? '▼' : '►'}</span>
-                <span>
+ <span>{showDeepStudy ? '▼' : '►'}</span>
+ <span>
                   {language === 'pb'
                     ? 'ਵਿਸਤ੍ਰਿਤ ਅਧਿਐਨ (ਸ਼ਬਦਾਰਥ, ਪ੍ਰਸ਼ਨੋਤਰੀ ਤੇ ਡਾਇਰੀ)'
                     : language === 'en'
                     ? 'Deep Study (Word Meanings, Quiz & Diary)'
                     : 'गहन अध्ययन (शब्दार्थ, प्रश्नोत्तरी व चिंतन)'}
-                </span>
-              </button>
+ </span>
+ </button>
 
-              <AnimatePresence>
+ <AnimatePresence>
                 {showDeepStudy && (
-                  <motion.div
+ <motion.div
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
@@ -1660,23 +1721,23 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                   >
                     {/* Word Meanings */}
                     {sakhi.wordMeanings && sakhi.wordMeanings[language] && sakhi.wordMeanings[language].length > 0 && (
-                      <div className="p-2.5 rounded-xl bg-amber-500/5 border border-amber-500/20 text-xs font-serif">
-                        <span className="font-bold text-amber-900 dark:text-amber-200 block mb-1">
+ <div className="p-2.5 rounded-xl bg-amber-500/5 border border-amber-500/20 text-xs font-serif">
+ <span className="font-bold text-amber-900 dark:text-amber-200 block mb-1">
                           {language === 'pb' ? 'ਸ਼ਬਦਾਰਥ:' : language === 'en' ? 'Word Meanings:' : 'शब्दार्थ:'}
-                        </span>
-                        <div className="flex flex-wrap gap-1.5">
+ </span>
+ <div className="flex flex-wrap gap-1.5">
                           {sakhi.wordMeanings[language].map((wm, idx) => (
-                            <span key={idx} className="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-amber-500/15">
-                              <strong>{wm.word}</strong>: {wm.meaning}
-                            </span>
+ <span key={idx} className="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-amber-500/15">
+ <strong>{wm.word}</strong>: {wm.meaning}
+ </span>
                           ))}
-                        </div>
-                      </div>
+ </div>
+ </div>
                     )}
 
                     {/* Quiz & Diary Action Buttons */}
-                    <div className="flex items-center gap-2 pt-1">
-                      <button
+ <div className="flex items-center gap-2 pt-1">
+ <button
                         type="button"
                         onClick={() => {
                           sacredHaptics.lightTap();
@@ -1685,10 +1746,10 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                         style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold, color: theme.sacredMaroon }}
                         className="flex-1 py-1.5 px-2.5 rounded-xl border text-xs font-serif font-bold flex items-center justify-center gap-1 cursor-pointer hover:scale-102 transition"
                       >
-                        <HelpCircle className="w-3.5 h-3.5 text-amber-600" />
-                        <span>{language === 'pb' ? 'ਪ੍ਰਸ਼ਨੋਤਰੀ ਖੇਡੋ' : language === 'en' ? 'Daily Quiz' : 'दैनिक प्रश्नोत्तरी'}</span>
-                      </button>
-                      <button
+ <HelpCircle className="w-3.5 h-3.5 text-amber-600" />
+ <span>{language === 'pb' ? 'ਪ੍ਰਸ਼ਨੋਤਰੀ ਖੇਡੋ' : language === 'en' ? 'Daily Quiz' : 'दैनिक प्रश्नोत्तरी'}</span>
+ </button>
+ <button
                         type="button"
                         onClick={() => {
                           sacredHaptics.lightTap();
@@ -1697,19 +1758,19 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                         style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold, color: theme.sacredMaroon }}
                         className="flex-1 py-1.5 px-2.5 rounded-xl border text-xs font-serif font-bold flex items-center justify-center gap-1 cursor-pointer hover:scale-102 transition"
                       >
-                        <Edit3 className="w-3.5 h-3.5 text-amber-600" />
-                        <span>{language === 'pb' ? 'ਚਿੰਤਨ ਡਾਇਰੀ' : language === 'en' ? 'Reflection Diary' : 'चिंतन डायरी'}</span>
-                      </button>
-                    </div>
-                  </motion.div>
+ <Edit3 className="w-3.5 h-3.5 text-amber-600" />
+ <span>{language === 'pb' ? 'ਚਿੰਤਨ ਡਾਇਰੀ' : language === 'en' ? 'Reflection Diary' : 'चिंतन डायरी'}</span>
+ </button>
+ </div>
+ </motion.div>
                 )}
-              </AnimatePresence>
-            </div>
-          </div>
+ </AnimatePresence>
+ </div>
+ </div>
 
           {/* Quick Action Buttons: Share & Make Wallpaper + Audio Player */}
-          <div className="flex items-center gap-2 pt-2.5 border-t mt-2" style={{ borderColor: theme.cardBorder }}>
-            <button
+ <div className="flex items-center gap-2 pt-2.5 border-t mt-2" style={{ borderColor: theme.cardBorder }}>
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.lightTap();
@@ -1718,21 +1779,21 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
               style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
               className="flex-1 min-h-[40px] py-2 px-3 rounded-xl font-serif font-bold text-xs flex items-center justify-center gap-1.5 transition shadow-xs cursor-pointer active:scale-95"
             >
-              <Share2 className="w-3.5 h-3.5" />
-              <span>{language === 'pb' ? 'ਸ਼ੇਅਰ ਕਰੋ' : language === 'en' ? 'Share' : 'शेयर'}</span>
-            </button>
+ <Share2 className="w-3.5 h-3.5" />
+ <span>{language === 'pb' ? 'ਸ਼ੇਅਰ ਕਰੋ' : language === 'en' ? 'Share' : 'शेयर'}</span>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={handleMakeWallpaper}
               style={{ borderColor: theme.accentGold, color: theme.sacredMaroon, backgroundColor: theme.stepActiveBg }}
               className="flex-1 min-h-[40px] py-2 px-3 rounded-xl font-serif font-bold text-xs flex items-center justify-center gap-1.5 border transition shadow-xs cursor-pointer active:scale-95 hover:bg-amber-500/20"
             >
-              <ImageIcon className="w-3.5 h-3.5 text-amber-600" />
-              <span>{language === 'pb' ? 'ਵਾਲਪੇਪਰ ਬਣਾਓ' : language === 'en' ? 'Make Wallpaper' : 'वॉलपेपर बनाएं'}</span>
-            </button>
+ <ImageIcon className="w-3.5 h-3.5 text-amber-600" />
+ <span>{language === 'pb' ? 'ਵਾਲਪੇਪਰ ਬਣਾਓ' : language === 'en' ? 'Make Wallpaper' : 'वॉलपेपर बनाएं'}</span>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={handleToggleSpeech}
               style={{ borderColor: theme.accentGold, backgroundColor: isSpeaking ? theme.accentGold : theme.cardBg }}
@@ -1741,41 +1802,46 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
               aria-label="Audio Reciter"
             >
               {isSpeaking ? <VolumeX className="w-4 h-4 text-white" /> : <Volume2 className="w-4 h-4 text-amber-700 dark:text-amber-300" />}
-            </button>
-          </div>
-        </div>
-      </div>
+ </button>
+ </div>
+ </div>
+ </div>
 
       {/* 3. CONTINUE READING & 4 QUICK DEVOTIONAL TILES */}
-      <div className="space-y-3">
+ <div className="space-y-3">
         {/* Continue Reading Strip */}
         <div
           onClick={handleResumeReading}
-          style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold }}
+          style={{
+            background: isDarkMode
+              ? 'linear-gradient(160deg, #271B12 0%, #1E140D 100%)'
+              : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 60%, #F4E2B8 100%)',
+            borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
+          }}
           className="rounded-2xl border-2 p-3 sm:p-3.5 shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:shadow-md transition group active:scale-[0.99]"
         >
           <div className="flex items-center gap-3 min-w-0 flex-1">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center shadow-xs shrink-0 group-hover:scale-105 transition-transform">
-              <Bookmark className="w-4.5 h-4.5 text-amber-100" />
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-700 text-white flex items-center justify-center shadow-xs shrink-0 group-hover:scale-105 transition-transform">
+              <BookOpen className="w-4.5 h-4.5 text-amber-100" />
             </div>
             <div className="min-w-0 flex-1">
-              <span className="text-[10px] sm:text-[11px] font-serif font-black uppercase tracking-wider block text-amber-800 dark:text-amber-300 truncate">
+              <span className="text-[10px] sm:text-[11px] font-serif font-black uppercase tracking-wider block text-amber-800 dark:text-amber-300 truncate leading-[1.6]">
                 {language === 'pb' ? 'ਜਿੱਥੇ ਛੱਡਿਆ ਸੀ ਉੱਥੋਂ ਪੜ੍ਹੋ' : language === 'en' ? 'Continue Reading' : 'जहाँ छोड़ा था वहाँ से पढ़ें'}
               </span>
-              <h4 className="text-xs sm:text-sm font-serif font-black truncate" style={{ color: theme.sacredMaroon }}>
-                {lastReadState.title} — {lastReadState.subtitle}
+              <h4 className="text-xs sm:text-sm font-serif font-black truncate leading-[1.7] py-0.5" style={{ color: theme.sacredMaroon }}>
+                {lastReadState?.title || 'Saheb World'} — {lastReadState?.subtitle || ''}
               </h4>
             </div>
           </div>
           <div className="flex items-center gap-1 shrink-0">
-            <span className="text-xs font-serif font-bold text-amber-700 dark:text-amber-300 hidden xs:inline">
+            <span className="text-xs font-serif font-bold text-amber-700 dark:text-amber-300 hidden xs:inline leading-[1.6]">
               {language === 'pb' ? 'ਜਾਰੀ ਰੱਖੋ' : language === 'en' ? 'Resume' : 'आगे पढ़ें'}
             </span>
             <ChevronRight className="w-4 h-4 text-amber-700 dark:text-amber-300 group-hover:translate-x-1 transition-transform" />
           </div>
         </div>
 
-        {/* 4 Quick-Access Feature Cards */}
+        {/* 4 Quick-Access Feature Cards — Royal Sandalwood & Gold + Clean Book/Scroll/Feather Line Icons */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3">
           {/* Card 1: Nitnem Gutka Saheb (Slot 1) */}
           <button
@@ -1784,20 +1850,25 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
               sacredHaptics.lightTap();
               if (onNavigateView) onNavigateView('nitnem-gutka');
             }}
-            style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
-            className="rounded-2xl border-2 p-3 text-left shadow-xs hover:shadow-md transition-all hover:scale-[1.01] flex flex-col justify-between gap-2 cursor-pointer group active:scale-95"
+            style={{
+              background: isDarkMode
+                ? 'linear-gradient(160deg, #241911 0%, #1C130D 100%)'
+                : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 65%, #F4E2B8 100%)',
+              borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
+            }}
+            className="rounded-2xl border-2 p-3 text-left shadow-xs hover:shadow-md transition-all hover:scale-[1.01] flex flex-col justify-between gap-2 cursor-pointer group active:scale-95 relative overflow-hidden"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-serif font-black px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-900 dark:text-amber-200 border border-amber-500/30">
+              <span className="text-[10px] font-serif font-black px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-900 dark:text-amber-200 border border-amber-500/35">
                 Slot #1
               </span>
-              <GoldenRoseFiligreeIcon size={18} />
+              <BookOpen className="w-4 h-4 text-amber-700 dark:text-amber-400" />
             </div>
             <div>
-              <h4 className="font-serif font-black text-xs sm:text-sm leading-snug line-clamp-1" style={{ color: theme.sacredMaroon }}>
+              <h4 className="font-serif font-black text-xs sm:text-sm leading-[1.75] py-0.5 line-clamp-2" style={{ color: theme.sacredMaroon }}>
                 {language === 'pb' ? 'ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ' : language === 'en' ? 'Nitnem Gutka Saheb' : 'नितनेम गुटका साहेब'}
               </h4>
-              <p className="text-[10px] sm:text-[11px] font-serif text-amber-800/80 dark:text-amber-300/80 line-clamp-1 mt-0.5">
+              <p className="text-[10px] sm:text-[11px] font-serif text-amber-800/80 dark:text-amber-300/80 leading-[1.6] line-clamp-1 mt-0.5">
                 {language === 'pb' ? 'ਨਿਤਨੇਮ ਤੇ ਪਾਵਨ ਪਾਠ' : language === 'en' ? 'Daily Prayer & Recitations' : 'नित्य पाठ एवं संग्रह'}
               </p>
             </div>
@@ -1810,20 +1881,25 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
               sacredHaptics.lightTap();
               if (onNavigateView) onNavigateView('sggs-kabir-bani');
             }}
-            style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
-            className="rounded-2xl border-2 p-3 text-left shadow-xs hover:shadow-md transition-all hover:scale-[1.01] flex flex-col justify-between gap-2 cursor-pointer group active:scale-95"
+            style={{
+              background: isDarkMode
+                ? 'linear-gradient(160deg, #241911 0%, #1C130D 100%)'
+                : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 65%, #F4E2B8 100%)',
+              borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
+            }}
+            className="rounded-2xl border-2 p-3 text-left shadow-xs hover:shadow-md transition-all hover:scale-[1.01] flex flex-col justify-between gap-2 cursor-pointer group active:scale-95 relative overflow-hidden"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-serif font-black px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-900 dark:text-amber-200 border border-amber-500/30">
+              <span className="text-[10px] font-serif font-black px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-900 dark:text-amber-200 border border-amber-500/35">
                 Slot #8
               </span>
-              <Sparkles className="w-4 h-4 text-amber-600" />
+              <ScrollText className="w-4 h-4 text-amber-700 dark:text-amber-400" />
             </div>
             <div>
-              <h4 className="font-serif font-black text-xs sm:text-sm leading-snug line-clamp-1" style={{ color: theme.sacredMaroon }}>
+              <h4 className="font-serif font-black text-xs sm:text-sm leading-[1.75] py-0.5 line-clamp-2" style={{ color: theme.sacredMaroon }}>
                 {language === 'pb' ? 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਬਾਣੀ' : language === 'en' ? 'SGGS Kabir Vani' : 'श्री गुरु ग्रंथ साहिब वाणी'}
               </h4>
-              <p className="text-[10px] sm:text-[11px] font-serif text-amber-800/80 dark:text-amber-300/80 line-clamp-1 mt-0.5">
+              <p className="text-[10px] sm:text-[11px] font-serif text-amber-800/80 dark:text-amber-300/80 leading-[1.6] line-clamp-1 mt-0.5">
                 {language === 'pb' ? '੧੮ ਰਾਗ • ਅੰਗ ੯੨ ਤੋਂ ੧੩੭੭' : language === 'en' ? '18 Raags • Ang 92-1377' : '18 राग • अंग 92 से 1377'}
               </p>
             </div>
@@ -1836,20 +1912,25 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
               sacredHaptics.lightTap();
               if (onNavigateView) onNavigateView('nature-wallpaper');
             }}
-            style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
-            className="rounded-2xl border-2 p-3 text-left shadow-xs hover:shadow-md transition-all hover:scale-[1.01] flex flex-col justify-between gap-2 cursor-pointer group active:scale-95"
+            style={{
+              background: isDarkMode
+                ? 'linear-gradient(160deg, #241911 0%, #1C130D 100%)'
+                : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 65%, #F4E2B8 100%)',
+              borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
+            }}
+            className="rounded-2xl border-2 p-3 text-left shadow-xs hover:shadow-md transition-all hover:scale-[1.01] flex flex-col justify-between gap-2 cursor-pointer group active:scale-95 relative overflow-hidden"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-serif font-black px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-900 dark:text-amber-200 border border-amber-500/30">
+              <span className="text-[10px] font-serif font-black px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-900 dark:text-amber-200 border border-amber-500/35">
                 Studio
               </span>
-              <ImageIcon className="w-4 h-4 text-amber-600" />
+              <Feather className="w-4 h-4 text-amber-700 dark:text-amber-400" />
             </div>
             <div>
-              <h4 className="font-serif font-black text-xs sm:text-sm leading-snug line-clamp-1" style={{ color: theme.sacredMaroon }}>
+              <h4 className="font-serif font-black text-xs sm:text-sm leading-[1.75] py-0.5 line-clamp-2" style={{ color: theme.sacredMaroon }}>
                 {language === 'pb' ? 'ਵਾਲਪੇਪਰ ਸਟੂਡੀਓ' : language === 'en' ? 'Wallpaper Studio' : 'वॉलपेपर स्टूडियो'}
               </h4>
-              <p className="text-[10px] sm:text-[11px] font-serif text-amber-800/80 dark:text-amber-300/80 line-clamp-1 mt-0.5">
+              <p className="text-[10px] sm:text-[11px] font-serif text-amber-800/80 dark:text-amber-300/80 leading-[1.6] line-clamp-1 mt-0.5">
                 {language === 'pb' ? 'ਕੁਦਰਤ ਤੇ ਬਾਣੀ ਵਾਲਪੇਪਰ' : language === 'en' ? 'Nature & Vani Wallpapers' : 'कुदरत व वाणी वॉलपेपर'}
               </p>
             </div>
@@ -1862,20 +1943,25 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
               sacredHaptics.lightTap();
               if (onNavigateView) onNavigateView('divine-darshan');
             }}
-            style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
-            className="rounded-2xl border-2 p-3 text-left shadow-xs hover:shadow-md transition-all hover:scale-[1.01] flex flex-col justify-between gap-2 cursor-pointer group active:scale-95"
+            style={{
+              background: isDarkMode
+                ? 'linear-gradient(160deg, #241911 0%, #1C130D 100%)'
+                : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 65%, #F4E2B8 100%)',
+              borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
+            }}
+            className="rounded-2xl border-2 p-3 text-left shadow-xs hover:shadow-md transition-all hover:scale-[1.01] flex flex-col justify-between gap-2 cursor-pointer group active:scale-95 relative overflow-hidden"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-serif font-black px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-900 dark:text-amber-200 border border-amber-500/30">
+              <span className="text-[10px] font-serif font-black px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-900 dark:text-amber-200 border border-amber-500/35">
                 Slot #14
               </span>
-              <Crown className="w-4 h-4 text-amber-600" />
+              <Scroll className="w-4 h-4 text-amber-700 dark:text-amber-400" />
             </div>
             <div>
-              <h4 className="font-serif font-black text-xs sm:text-sm leading-snug line-clamp-1" style={{ color: theme.sacredMaroon }}>
+              <h4 className="font-serif font-black text-xs sm:text-sm leading-[1.75] py-0.5 line-clamp-2" style={{ color: theme.sacredMaroon }}>
                 {language === 'pb' ? 'ਦਿਵਯ ਪਾਵਨ ਦਰਸ਼ਨ' : language === 'en' ? 'Sacred Swaroop Gallery' : 'दिव्य स्वरूप गैलरी'}
               </h4>
-              <p className="text-[10px] sm:text-[11px] font-serif text-amber-800/80 dark:text-amber-300/80 line-clamp-1 mt-0.5">
+              <p className="text-[10px] sm:text-[11px] font-serif text-amber-800/80 dark:text-amber-300/80 leading-[1.6] line-clamp-1 mt-0.5">
                 {language === 'pb' ? 'ਪਾਵਨ ਦਰਸ਼ਨ ਤੇ ਤੀਰਥ' : language === 'en' ? 'Holy Darshan & Teerth' : 'पावन दर्शन एवं तीर्थ'}
               </p>
             </div>
@@ -1884,7 +1970,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
       </div>
 
       {/* Main Daily Pawan Sakhi Card - Clean, Uncluttered, Edge-to-Edge Mobile Friendly */}
-      <div
+ <div
         id="daily-pawan-sakhi-container"
         style={{
           backgroundColor: globalWallpaper
@@ -1896,37 +1982,37 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
         className={`rounded-3xl border shadow-sm overflow-hidden flex flex-col transition-all relative max-w-full ${globalWallpaper ? 'backdrop-blur-md' : ''}`}
       >
         {/* Card Body */}
-        <div className="p-4 sm:p-6 space-y-4 sm:space-y-5 max-w-full">
+ <div className="p-4 sm:p-6 space-y-4 sm:space-y-5 max-w-full">
           {/* Daily Pawan Sakhi Title Banner with Slot #13 & Date Navigator */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 border-b pb-3.5" style={{ borderColor: theme.cardBorder }}>
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black font-serif bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/35 shrink-0">
+ <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 border-b pb-3.5" style={{ borderColor: theme.cardBorder }}>
+ <div>
+ <div className="flex items-center gap-2 flex-wrap">
+ <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black font-serif bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/35 shrink-0">
                   Slot #13
-                </span>
-                <h2 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-base sm:text-lg">
+ </span>
+ <h2 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-base sm:text-lg">
                   {language === 'pb' ? 'ਦੈਨਿਕ ਪਾਵਨ ਸਾਖੀ (ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਅੰਮ੍ਰਿਤ ਬਚਨ)' : language === 'en' ? 'Daily Pawan Sakhi (Bandichhor Satguru Kabir Saheb Amrit Vachan)' : 'दैनिक पावन साखी (बंदीछोड़ सतगुरु कबीर साहेब का अमृत वचन)'}
-                </h2>
-              </div>
-              <p className="text-xs font-serif font-bold text-amber-900/80 dark:text-amber-200/80 mt-0.5">
+ </h2>
+ </div>
+ <p className="text-xs font-serif font-bold text-amber-900/80 dark:text-amber-200/80 mt-0.5">
                 {language === 'pb' ? `ਰੋਜ਼ਾਨਾ 12:00 AM स्वतः ਪਰਿਵਰਤਨ • ${sakhi.categoryTitle?.pb || 'ਗੁਰੂ ਪਰਖ ਕੋ ਅੰਗ'}` : language === 'en' ? `Auto-updates daily at 12:00 AM • ${sakhi.categoryTitle?.en || 'Guru Parakh Ko Ang'}` : `दैनिक 12:00 AM स्वतः परिवर्तन • ${sakhi.categoryTitle?.hi || 'गुरु पारख को अंग'}`}
-              </p>
-            </div>
+ </p>
+ </div>
 
             {/* Interactive Date Navigator for Swadhyay of Any Date (e.g. 1 दिस॰ 2026 | आज) */}
-            <div className="self-end sm:self-center flex items-center gap-1.5 flex-wrap">
-              <div className="inline-flex items-center gap-1 rounded-xl bg-amber-500/10 border border-amber-500/35 p-1 shadow-2xs">
-                <button
+ <div className="self-end sm:self-center flex items-center gap-1.5 flex-wrap">
+ <div className="inline-flex items-center gap-1 rounded-xl bg-amber-500/10 border border-amber-500/35 p-1 shadow-2xs">
+ <button
                   type="button"
                   onClick={() => shiftDailyDateBy(-1)}
                   className="p-1 rounded-lg hover:bg-amber-500/20 text-amber-900 dark:text-amber-200 transition cursor-pointer"
                   title={language === 'pb' ? 'ਪਿਛਲੇ ਦਿਨ ਦੀ ਸਾਖੀ' : language === 'en' ? 'Previous Day Sakhi' : 'पिछले दिन की साखी'}
                   aria-label="Previous day"
                 >
-                  <ChevronLeft className="w-3.5 h-3.5" />
-                </button>
+ <ChevronLeft className="w-3.5 h-3.5" />
+ </button>
 
-                <button
+ <button
                   type="button"
                   onClick={() => {
                     try {
@@ -1940,11 +2026,11 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                   className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg hover:bg-amber-500/15 text-xs font-serif font-black text-amber-900 dark:text-amber-100 transition cursor-pointer whitespace-nowrap"
                   title={language === 'pb' ? 'ਤਾਰੀਖ਼ ਬਦਲੋ (ਪਿਛਲੇ ਦਿਨਾਂ ਦਾ ਸਵਾਧਿਆਇ)' : language === 'en' ? 'Pick Date for Past Sakhi Swadhyay' : 'तिथि बदलें (पिछली तिथियों का स्वाध्याय)'}
                 >
-                  <Calendar className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300 shrink-0" />
-                  <span>{shortDateFormatted}</span>
-                </button>
+ <Calendar className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300 shrink-0" />
+ <span>{shortDateFormatted}</span>
+ </button>
 
-                <input
+ <input
                   ref={datePickerRef}
                   type="date"
                   max={todayIsoValue}
@@ -1961,7 +2047,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                   aria-label="Select Sakhi Date"
                 />
 
-                <button
+ <button
                   type="button"
                   disabled={isToday}
                   onClick={() => shiftDailyDateBy(1)}
@@ -1969,11 +2055,11 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                   title={language === 'pb' ? 'ਅਗਲੇ ਦਿਨ ਦੀ ਸਾਖੀ' : language === 'en' ? 'Next Day Sakhi' : 'अगले दिन की साखी'}
                   aria-label="Next day"
                 >
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
+ <ChevronRight className="w-3.5 h-3.5" />
+ </button>
+ </div>
 
-              <button
+ <button
                 type="button"
                 onClick={() => {
                   sacredHaptics.lightTap();
@@ -1987,20 +2073,20 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 title={language === 'pb' ? 'ਅੱਜ ਦੀ ਸਾਖੀ ਉੱਤੇ ਆਓ' : language === 'en' ? "Jump to Today's Sakhi" : 'आज की साखी पर लौटें'}
               >
                 {language === 'pb' ? 'ਅੱਜ' : language === 'en' ? 'Today' : 'आज'}
-              </button>
-            </div>
-          </div>
+ </button>
+ </div>
+ </div>
 
           {/* Metadata & Actions Bar (Clean Single-Row Layout) */}
-          <div className="flex flex-wrap items-center justify-between gap-2.5 border-b pb-3" style={{ borderColor: theme.cardBorder }}>
+ <div className="flex flex-wrap items-center justify-between gap-2.5 border-b pb-3" style={{ borderColor: theme.cardBorder }}>
             {/* Date + Category Pill */}
-            <div className="flex items-center gap-2 flex-wrap min-w-0">
-              <div className="flex items-center gap-1.5 text-xs" style={{ color: theme.textSecondary }}>
-                <Calendar className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                <span className="font-bold whitespace-nowrap">{dateFormatted}</span>
-              </div>
+ <div className="flex items-center gap-2 flex-wrap min-w-0">
+ <div className="flex items-center gap-1.5 text-xs" style={{ color: theme.textSecondary }}>
+ <Calendar className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+ <span className="font-bold whitespace-nowrap">{dateFormatted}</span>
+ </div>
               
-              <button
+ <button
                 type="button"
                 onClick={() => {
                   ensureFullSakhisLoaded();
@@ -2010,12 +2096,12 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 style={{ backgroundColor: theme.accentGoldLight, color: theme.sacredMaroon }}
                 className="px-2 py-0.5 rounded-lg text-[0.6875rem] font-semibold hover:opacity-85 transition cursor-pointer flex items-center gap-1 border border-amber-400/20 shrink-0"
               >
-                <Layers className="w-3 h-3 text-amber-600" />
-                <span>{sakhi.categoryTitle[language] || sakhi.categoryTitle.hi}</span>
-              </button>
+ <Layers className="w-3 h-3 text-amber-600" />
+ <span>{sakhi.categoryTitle[language] || sakhi.categoryTitle.hi}</span>
+ </button>
 
               {isCustomSakhiActive ? (
-                <button
+ <button
                   type="button"
                   onClick={() => {
                     if (onSelectDate) onSelectDate(new Date());
@@ -2023,16 +2109,16 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                   title={language === 'hi' ? 'आज स्वतः चक्र पर लौटें' : language === 'pb' ? 'ਅੱਜ ਸਵੈ-ਚਾਲਿਤ ਤੇ ਪਰਤੋ' : 'Return to Auto-rotating'}
                   className="flex items-center gap-1 bg-amber-600 hover:bg-amber-500 text-white rounded-lg py-0.5 px-2 border border-amber-500/20 font-bold text-[0.625rem] cursor-pointer transition active:scale-95 shadow-xs shrink-0"
                 >
-                  <RotateCcw className="w-3 h-3 text-white shrink-0 animate-spin-slow" />
-                  <span>{language === 'hi' ? 'दैनिक चक्र' : language === 'pb' ? 'ਦੈਨਿਕ ਚੱਕਰ' : 'Auto-rotating'}</span>
-                </button>
+ <RotateCcw className="w-3 h-3 text-white shrink-0 animate-spin-slow" />
+ <span>{language === 'hi' ? 'दैनिक चक्र' : language === 'pb' ? 'ਦੈਨਿਕ ਚੱਕਰ' : 'Auto-rotating'}</span>
+ </button>
               ) : null}
-            </div>
+ </div>
 
             {/* Quick Actions (Audio, 5-Step Swadhyay, Quiz, Blessing) */}
-            <div className="flex items-center gap-1.5 flex-wrap">
+ <div className="flex items-center gap-1.5 flex-wrap">
               {/* Audio Speech */}
-              <button
+ <button
                 id="daily-listen-speech-btn"
                 type="button"
                 onClick={handleToggleSpeech}
@@ -2047,11 +2133,11 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 }`}
               >
                 {isSpeaking ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-amber-600" />}
-                <span className="text-[0.6875rem]">{isSpeaking ? (language === 'hi' ? 'रोकें' : language === 'pb' ? 'ਰੋਕੋ' : 'Stop') : t.listenBtn}</span>
-              </button>
+ <span className="text-[0.6875rem]">{isSpeaking ? (language === 'hi' ? 'रोकें' : language === 'pb' ? 'ਰੋਕੋ' : 'Stop') : t.listenBtn}</span>
+ </button>
 
               {/* Swadhyay 11-Step Guide for currently selected date/sakhi */}
-              <button
+ <button
                 type="button"
                 onClick={() => onStartSwadhyay()}
                 style={{
@@ -2061,12 +2147,12 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 }}
                 className="px-2.5 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1 transition shadow-xs hover:scale-105 active:scale-95 cursor-pointer shrink-0"
               >
-                <Compass className="w-3.5 h-3.5 text-amber-600" />
-                <span className="text-[0.6875rem]">{language === 'hi' ? 'स्वाध्याय' : language === 'pb' ? 'ਸਵਾਧਿਆਏ' : 'Swadhyay'}</span>
-              </button>
+ <Compass className="w-3.5 h-3.5 text-amber-600" />
+ <span className="text-[0.6875rem]">{language === 'hi' ? 'स्वाध्याय' : language === 'pb' ? 'ਸਵਾਧਿਆਏ' : 'Swadhyay'}</span>
+ </button>
 
               {/* Sadhana Quiz */}
-              <button
+ <button
                 type="button"
                 id="daily-sadhana-quiz-btn"
                 onClick={() => {
@@ -2080,12 +2166,12 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 }}
                 className="px-2.5 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1 transition shadow-xs hover:scale-105 active:scale-95 cursor-pointer shrink-0"
               >
-                <HelpCircle className="w-3.5 h-3.5 text-amber-600" />
-                <span className="text-[0.6875rem]">{language === 'hi' ? 'प्रश्नोत्तरी' : language === 'pb' ? 'ਕੁਇਜ਼' : 'Quiz'}</span>
-              </button>
+ <HelpCircle className="w-3.5 h-3.5 text-amber-600" />
+ <span className="text-[0.6875rem]">{language === 'hi' ? 'प्रश्नोत्तरी' : language === 'pb' ? 'ਕੁਇਜ਼' : 'Quiz'}</span>
+ </button>
 
               {/* Blessing */}
-              <button
+ <button
                 id="daily-open-blessing-btn"
                 onClick={onOpenBlessing}
                 title={t.blessingBtn}
@@ -2096,68 +2182,68 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 }}
                 className="p-1.5 rounded-xl border text-xs font-semibold flex items-center justify-center transition shadow-xs hover:opacity-95 cursor-pointer shrink-0"
               >
-                <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-              </button>
-            </div>
-          </div>
+ <Feather className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
+ </button>
+ </div>
+ </div>
 
           {/* Quick Toast notifications */}
           {refreshNotification && (
-            <div
+ <div
               style={{ backgroundColor: theme.stepActiveBg, color: theme.sacredMaroon, borderColor: theme.accentGold }}
               className="p-2 rounded-xl border text-center text-xs font-semibold shadow-xs animate-fadeIn flex items-center justify-center gap-2"
             >
-              <RotateCcw className="w-3 h-3 text-amber-600 animate-spin" />
-              <span>{refreshNotification}</span>
-            </div>
+ <RotateCcw className="w-3 h-3 text-amber-600 animate-spin" />
+ <span>{refreshNotification}</span>
+ </div>
           )}
 
           {copiedToast && (
-            <div
+ <div
               style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
               className="p-2 rounded-xl text-center text-xs font-semibold shadow-md animate-fadeIn"
             >
               {t.shareCopiedToast}
-            </div>
+ </div>
           )}
 
           {bookmarkedToast && (
-            <div
+ <div
               style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
               className="p-2 rounded-xl text-center text-xs font-semibold shadow-md animate-fadeIn"
             >
               {t.savedToBookmarks}
-            </div>
+ </div>
           )}
 
           {/* Central Sacred Couplet Display (Open Sacred Scripture Flow on Cream) */}
-          <div
+ <div
             id="daily-couplet-highlight"
             className="py-4 sm:py-6 px-2 sm:px-6 text-center space-y-3 relative overflow-hidden max-w-full break-words bg-[#FDF8EE]/60 dark:bg-transparent rounded-2xl"
           >
             {/* Couplet Text */}
-            <p
+ <p
               style={{ color: theme.sacredMaroon, lineHeight: resolveLineHeightNumeric(lineHeight) }}
               className={`${activeFontClass} font-bold ${resolveLineHeightClass(lineHeight)} whitespace-pre-line tracking-wide break-words ${fontSizes[fontSize]}`}
             >
-              {formatCoupletString(sakhi.text[language] || sakhi.text.hi)}
-            </p>
+              {formatCoupletString(sakhi?.text?.[language] || sakhi?.text?.hi || '')}
+ </p>
 
             {sakhi.transliteration && (
-              <p
+ <p
                 style={{ color: theme.textMuted }}
                 className="text-xs sm:text-sm italic font-sans opacity-90 max-w-xl mx-auto break-words"
               >
-                "{sakhi.transliteration}"
-              </p>
+ "{sakhi.transliteration}"
+ </p>
             )}
 
             {/* Compact Action Pills */}
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-2">
-              <button
+ <div className="pt-2 flex flex-wrap items-center justify-center gap-2">
+ <button
                 onClick={async () => {
                   const shareText = buildStandardShareText({
-                    text: sakhi.text[language],
+                    text: sakhi?.text?.[language] || sakhi?.text?.hi || '',
                     language,
                     sakhiNumber: sakhi.number,
                   });
@@ -2168,27 +2254,27 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 style={{ backgroundColor: theme.stepActiveBg, color: theme.sacredMaroon }}
                 className="px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition shadow-xs border border-amber-200 cursor-pointer"
               >
-                <Copy className="w-3 h-3" />
-                <span>{language === 'hi' ? 'कॉपी' : language === 'pb' ? 'ਕਾਪੀ' : 'Copy'}</span>
-              </button>
+ <Copy className="w-3 h-3" />
+ <span>{language === 'hi' ? 'कॉपी' : language === 'pb' ? 'ਕਾਪੀ' : 'Copy'}</span>
+ </button>
 
-              <button
+ <button
                 onClick={() => {
                   const text = buildStandardShareText({
-                    text: sakhi.text[language],
+                    text: sakhi?.text?.[language] || sakhi?.text?.hi || '',
                     language,
-                    meaning: sakhi.bhavarth[language],
+                    meaning: sakhi?.bhavarth?.[language] || sakhi?.bhavarth?.hi || '',
                     sakhiNumber: sakhi.number,
                   });
                   window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
                 }}
                 className="px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 bg-[#25D366] text-white hover:opacity-90 transition shadow-xs cursor-pointer"
               >
-                <Share2 className="w-3 h-3" />
-                <span>WhatsApp</span>
-              </button>
+ <Share2 className="w-3 h-3" />
+ <span>WhatsApp</span>
+ </button>
 
-              <button
+ <button
                 id="daily-sakhi-chintan-toggle-btn"
                 type="button"
                 aria-expanded={showKalChintan}
@@ -2220,8 +2306,8 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 }
                 className="px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition shadow-xs border cursor-pointer"
               >
-                <Feather className={`w-3 h-3 ${showKalChintan ? 'text-amber-200' : 'text-indigo-600'}`} />
-                <span>
+ <Feather className={`w-3 h-3 ${showKalChintan ? 'text-amber-200' : 'text-indigo-600'}`} />
+ <span>
                   {showKalChintan
                     ? language === 'hi'
                       ? 'दैनिक चिंतन छुपाएं'
@@ -2233,34 +2319,34 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                     : language === 'pb'
                     ? 'ਦੈਨਿਕ ਚਿੰਤਨ ਦਿਖਾਓ'
                     : 'Daily Reflection'}
-                </span>
+ </span>
                 {showKalChintan ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
-              </button>
-            </div>
-          </div>
+ </button>
+ </div>
+ </div>
 
           {/* Thin Golden Scripture Divider */}
-          <div className="relative flex items-center justify-center my-1" aria-hidden="true">
-            <div className="w-full border-t" style={{ borderColor: 'rgba(217, 119, 6, 0.25)' }} />
-            <span className="px-2.5 text-[11px] text-[#D97706] font-serif bg-[#FDF8EE] dark:bg-stone-900 select-none">
+ <div className="relative flex items-center justify-center my-1" aria-hidden="true">
+ <div className="w-full border-t" style={{ borderColor: 'rgba(217, 119, 6, 0.25)' }} />
+ <span className="px-2.5 text-[11px] text-[#D97706] font-serif bg-[#FDF8EE] dark:bg-stone-900 select-none">
               ✦
-            </span>
-            <div className="w-full border-t" style={{ borderColor: 'rgba(217, 119, 6, 0.25)' }} />
-          </div>
+ </span>
+ <div className="w-full border-t" style={{ borderColor: 'rgba(217, 119, 6, 0.25)' }} />
+ </div>
 
           {/* Essential Bhavarth (Collapsed by default with toggle) */}
-          <div className="py-2 px-1 sm:px-2 space-y-2 overflow-hidden break-words">
-            <div
+ <div className="py-2 px-1 sm:px-2 space-y-2 overflow-hidden break-words">
+ <div
               onClick={() => {
                 sacredHaptics.lightTap();
                 setShowBhavarth((prev) => !prev);
               }}
               className="flex items-center justify-between gap-2 cursor-pointer select-none"
             >
-              <span style={{ color: theme.accentGold }} className="text-xs font-bold uppercase tracking-wider block">
+ <span style={{ color: theme.accentGold }} className="text-xs font-bold uppercase tracking-wider block">
                 {t.divineBhavarthLabel}
-              </span>
-              <button
+ </span>
+ <button
                 type="button"
                 aria-expanded={showBhavarth}
                 onClick={(e) => {
@@ -2284,13 +2370,13 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 className="min-h-[36px] px-3 py-1.5 rounded-xl border text-xs font-bold font-serif inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0 hover:opacity-95 active:scale-95 transition shadow-2xs"
               >
                 {showBhavarth ? <ChevronUp className="w-3.5 h-3.5 shrink-0" /> : <ChevronDown className="w-3.5 h-3.5 shrink-0" />}
-                <span>
+ <span>
                   {showBhavarth ? (language === 'hi' ? 'छिपाएं' : language === 'pb' ? 'ਲੁਕਾਓ' : 'Hide') : (language === 'hi' ? 'दिखाएं' : language === 'pb' ? 'ਦਿਖਾਓ' : 'Show')}
-                </span>
-              </button>
-            </div>
+ </span>
+ </button>
+ </div>
             {showBhavarth && (
-              <p
+ <p
                 style={{
                   color: theme.textPrimary,
                   backgroundColor: theme.bgSecondary,
@@ -2300,14 +2386,14 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 className={`text-sm sm:text-base ${resolveLineHeightClass(lineHeight)} ${activeFontClass} break-words p-3 rounded-xl border`}
               >
                 {sakhi.bhavarth[language] || sakhi.bhavarth.hi}
-              </p>
+ </p>
             )}
-          </div>
+ </div>
 
           {/* ========================================================================= */}
           {/* DAINIK CHINTAN CARD: SINGLE FOCUSED REFLECTION & DIARY INPUT              */}
           {/* ========================================================================= */}
-          <div 
+ <div 
             id="dainik-chintan-kal-trigger-section"
             style={{
               backgroundColor: theme.bgSecondary,
@@ -2316,7 +2402,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
             className="mt-4 p-3.5 sm:p-5 rounded-2xl border-2 shadow-sm space-y-3 text-left transition-all"
           >
             {/* Header (Clicking row or button cleanly toggles देखें / छुपाएं) */}
-            <div
+ <div
               onClick={() => {
                 sacredHaptics.lightTap();
                 setShowKalChintan(!showKalChintan);
@@ -2325,35 +2411,35 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 showKalChintan ? 'border-b pb-3 border-amber-500/20' : ''
               }`}
             >
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-700 dark:text-indigo-300 shrink-0">
-                  <Feather className="w-4 h-4 sm:w-5 sm:h-5" />
-                </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="px-2 py-0.5 rounded-full text-[0.625rem] font-black uppercase font-serif tracking-wider bg-indigo-500/20 text-indigo-900 dark:text-indigo-200 border border-indigo-500/40">
+ <div className="flex items-center gap-2.5 min-w-0">
+ <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-700 dark:text-indigo-300 shrink-0">
+ <Feather className="w-4 h-4 sm:w-5 sm:h-5" />
+ </div>
+ <div className="min-w-0">
+ <div className="flex items-center gap-2 flex-wrap">
+ <span className="px-2 py-0.5 rounded-full text-[0.625rem] font-black uppercase font-serif tracking-wider bg-indigo-500/20 text-indigo-900 dark:text-indigo-200 border border-indigo-500/40">
                       {language === 'pb' ? 'ਦੈਨਿਕ ਚਿੰਤਨ' : language === 'en' ? 'Daily Reflection' : 'दैनिक चिंतन'}
-                    </span>
-                    <span className="text-[0.625rem] font-serif font-bold text-amber-700 dark:text-amber-300 truncate">
+ </span>
+ <span className="text-[0.625rem] font-serif font-bold text-amber-700 dark:text-amber-300 truncate">
                       {activeThemeTitle} • #{sakhi.number}
-                    </span>
-                  </div>
-                  <h4 
+ </span>
+ </div>
+ <h4 
                     style={{ color: theme.sacredMaroon }}
                     className="text-sm sm:text-base font-black font-serif tracking-tight mt-0.5 leading-snug flex items-center gap-1.5"
                   >
-                    <span>
+ <span>
                       {language === 'pb' 
                         ? `ਦੈਨਿਕ ਚਿੰਤਨ: '${activeThemeTitle}' ਅਤੇ ਅੱਜ ਦਾ ਆਚਰਣ` 
                         : language === 'en' 
                         ? `Daily Reflection: '${activeThemeTitle}' & Mindful Living` 
                         : `दैनिक चिंतन: '${activeThemeTitle}' व आज का आचरण`}
-                    </span>
-                  </h4>
-                </div>
-              </div>
+ </span>
+ </h4>
+ </div>
+ </div>
 
-              <button
+ <button
                 type="button"
                 aria-expanded={showKalChintan}
                 onClick={(e) => {
@@ -2377,18 +2463,18 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 className="px-3.5 py-2 rounded-xl border text-xs font-serif font-black flex items-center justify-center gap-1.5 hover:opacity-95 transition shadow-xs cursor-pointer shrink-0"
               >
                 {showKalChintan ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                <span>
+ <span>
                   {showKalChintan
                     ? (language === 'pb' ? 'ਸਮੇਟੋ' : language === 'en' ? 'Collapse' : 'समेटें')
                     : (language === 'pb' ? 'ਦੈਨਿਕ ਚਿੰਤਨ ਵੇਖੋ' : language === 'en' ? 'View Reflection' : 'दैनिक चिंतन देखें')}
-                </span>
-              </button>
-            </div>
+ </span>
+ </button>
+ </div>
 
             {/* Expandable Prompt + Reflection Box (Shown only when देखें / Show is active) */}
-            <AnimatePresence initial={false}>
+ <AnimatePresence initial={false}>
               {showKalChintan && (
-                <motion.div
+ <motion.div
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: 'auto' }}
                   exit={{ opacity: 0, height: 0 }}
@@ -2396,9 +2482,9 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                   className="overflow-hidden space-y-3.5 pt-1"
                 >
                   {/* Single Focused Self-Reflection Question & Practical Spiritual Practice */}
-                  <div className="space-y-3 font-serif">
-                    <div className="p-3.5 rounded-2xl bg-white/75 dark:bg-stone-900/55 border border-amber-500/25 space-y-1.5">
-                      <span
+ <div className="space-y-3 font-serif">
+ <div className="p-3.5 rounded-2xl bg-white/75 dark:bg-stone-900/55 border border-amber-500/25 space-y-1.5">
+ <span
                         style={{ color: theme.sacredMaroon }}
                         className="text-[0.6875rem] font-black uppercase tracking-wider block"
                       >
@@ -2407,41 +2493,41 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                           : language === 'en'
                           ? "Today's Self-Reflection Question"
                           : 'आज का आत्म-चिंतन प्रश्न'}
-                      </span>
-                      <p className="text-xs sm:text-sm font-semibold text-stone-800 dark:text-stone-100 leading-relaxed italic">
-                        "{activeContemplationPrompt}"
-                      </p>
-                    </div>
+ </span>
+ <p className="text-xs sm:text-sm font-semibold text-stone-800 dark:text-stone-100 leading-relaxed italic">
+ "{activeContemplationPrompt}"
+ </p>
+ </div>
 
-                    <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 flex items-start gap-2">
-                      <Sparkles className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                      <div className="space-y-0.5 min-w-0">
-                        <span className="text-[0.6875rem] font-black uppercase tracking-wider text-amber-900 dark:text-amber-300 block">
+ <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 flex items-start gap-2">
+ <ScrollText className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
+ <div className="space-y-0.5 min-w-0">
+ <span className="text-[0.6875rem] font-black uppercase tracking-wider text-amber-900 dark:text-amber-300 block">
                           {language === 'pb'
                             ? 'ਦੈਨਿਕ ਆਚਰਣ ਸੂਤਰ'
                             : language === 'en'
                             ? 'Practical Spiritual Practice'
                             : 'दैनिक आचरण सूत्र'}
-                        </span>
-                        <p className="text-xs sm:text-[0.8125rem] text-stone-800 dark:text-stone-200 leading-relaxed">
+ </span>
+ <p className="text-xs sm:text-[0.8125rem] text-stone-800 dark:text-stone-200 leading-relaxed">
                           {activePracticalStep ||
                             (language === 'pb'
                               ? `ਅੱਜ '${activeThemeTitle}' ਦੇ ਭਾਵ ਅਨੁਸਾਰ ਮਿੱਠੀ ਬਾਣੀ ਤੇ ਸਤਯਨਾਮ ਸਿਮਰਨ ਦਾ ਅਭਿਆਸ ਕਰੋ।`
                               : language === 'en'
                               ? `Practice calm mindfulness and inner Satyanaam remembrance aligned with '${activeThemeTitle}' today.`
                               : `आज '${activeThemeTitle}' के भाव के अनुरूप शांत वाणी व सत्यनाम स्मरण को दैनिक आचरण में उतारें।`)}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
+ </p>
+ </div>
+ </div>
+ </div>
 
                   {/* Dynamic Sakhi Thought Starters Chips */}
-                  <div className="flex flex-wrap items-center gap-1.5 text-[0.6875rem] font-serif">
-                    <span className="text-stone-500 font-bold mr-1">
+ <div className="flex flex-wrap items-center gap-1.5 text-[0.6875rem] font-serif">
+ <span className="text-stone-500 font-bold mr-1">
                       {language === 'pb' ? 'ਮਨਨ ਸੰਕੇਤ:' : language === 'en' ? 'Thought Starters:' : 'चिंतन सूत्र:'}
-                    </span>
+ </span>
                     {dynamicThoughtStarters.map((chip, i) => (
-                      <button
+ <button
                         key={i}
                         type="button"
                         onClick={() => {
@@ -2452,13 +2538,13 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                         className="px-2.5 py-1 rounded-xl bg-white/80 dark:bg-stone-800 border border-amber-200/60 dark:border-stone-700 text-stone-700 dark:text-stone-200 hover:bg-amber-100/70 transition cursor-pointer shadow-xs"
                       >
                         + {chip.label}
-                      </button>
+ </button>
                     ))}
-                  </div>
+ </div>
 
                   {/* Textarea */}
-                  <div className="relative">
-                    <textarea
+ <div className="relative">
+ <textarea
                       value={kalReflectionText}
                       onChange={(e) => setKalReflectionText(e.target.value)}
                       placeholder={
@@ -2475,15 +2561,15 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                       }}
                       className="w-full p-3.5 sm:p-4 rounded-2xl border text-sm font-serif focus:outline-none focus:ring-2 focus:ring-amber-500 resize-none h-32 leading-relaxed"
                     />
-                    <div className="absolute right-3 bottom-3 text-[0.625rem] font-mono text-stone-400">
+ <div className="absolute right-3 bottom-3 text-[0.625rem] font-mono text-stone-400">
                       {kalReflectionText.length} {language === 'pb' ? 'ਅੱਖਰ' : language === 'en' ? 'chars' : 'वर्ण'}
-                    </div>
-                  </div>
+ </div>
+ </div>
 
                   {/* Actions Bar */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                    <div className="flex items-center gap-2">
-                      <button
+ <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+ <div className="flex items-center gap-2">
+ <button
                         type="button"
                         onClick={handleSaveKalReflection}
                         disabled={!kalReflectionText.trim()}
@@ -2493,12 +2579,12 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                         }}
                         className="px-5 py-2.5 rounded-2xl text-xs font-serif font-black disabled:opacity-40 hover:scale-105 transition flex items-center gap-2 shadow-sm cursor-pointer"
                       >
-                        <Save className="w-4 h-4" />
-                        <span>{language === 'pb' ? 'ਡਾਇਰੀ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਕਰੋ' : language === 'en' ? 'Save Reflection to Diary' : 'चिंतन डायरी में सुरक्षित करें'}</span>
-                      </button>
+ <Save className="w-4 h-4" />
+ <span>{language === 'pb' ? 'ਡਾਇਰੀ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਕਰੋ' : language === 'en' ? 'Save Reflection to Diary' : 'चिंतन डायरी में सुरक्षित करें'}</span>
+ </button>
 
                       {pastKalNotes.length > 0 && (
-                        <button
+ <button
                           type="button"
                           onClick={() => {
                             sacredHaptics.lightTap();
@@ -2506,13 +2592,13 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                           }}
                           className="px-3 py-2 rounded-xl text-xs font-serif font-semibold text-stone-600 dark:text-stone-300 hover:bg-black/5 dark:hover:bg-white/5 transition cursor-pointer flex items-center gap-1.5"
                         >
-                          <BookOpen className="w-3.5 h-3.5 text-amber-700" />
-                          <span>{language === 'pb' ? `ਪਿਛਲੇ ਚਿੰਤਨ (${pastKalNotes.length})` : language === 'en' ? `Previous (${pastKalNotes.length})` : `पूर्व चिंतन (${pastKalNotes.length})`}</span>
-                        </button>
+ <BookOpen className="w-3.5 h-3.5 text-amber-700" />
+ <span>{language === 'pb' ? `ਪਿਛਲੇ ਚਿੰਤਨ (${pastKalNotes.length})` : language === 'en' ? `Previous (${pastKalNotes.length})` : `पूर्व चिंतन (${pastKalNotes.length})`}</span>
+ </button>
                       )}
-                    </div>
+ </div>
 
-                    <button
+ <button
                       type="button"
                       onClick={() => {
                         sacredHaptics.lightTap();
@@ -2521,60 +2607,60 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                       className="text-xs font-serif font-semibold text-stone-500 hover:text-stone-800 transition cursor-pointer"
                     >
                       {language === 'pb' ? 'ਲੁਕਾਓ' : language === 'en' ? 'Hide' : 'छुपाएं'}
-                    </button>
-                  </div>
+ </button>
+ </div>
 
                   {/* Celebratory Saved Toast */}
                   {kalSavedToast && (
-                    <motion.div
+ <motion.div
                       initial={{ opacity: 0, y: -5 }}
                       animate={{ opacity: 1, y: 0 }}
                       className="p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-800 dark:text-emerald-200 text-xs font-serif flex items-center gap-2"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                      <span>
+ <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+ <span>
                         {language === 'pb'
-                          ? `✨ ਤੁਹਾਡਾ ਦੈਨਿਕ ਚਿੰਤਨ (ਸਾਖੀ #${sakhi.number} · ${activeThemeTitle}) ਡਾਇਰੀ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੋਇਆ! ${activeSakhiPrayer || 'ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।'}`
+                          ? `ਤੁਹਾਡਾ ਦੈਨਿਕ ਚਿੰਤਨ (ਸਾਖੀ #${sakhi.number} · ${activeThemeTitle}) ਡਾਇਰੀ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੋਇਆ! ${activeSakhiPrayer || 'ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।'}`
                           : language === 'en'
-                          ? `✨ Your Daily Reflection (Sakhi #${sakhi.number} · ${activeThemeTitle}) has been saved to your journal! ${activeSakhiPrayer || 'Saheb Bandagi Saheb.'}`
-                          : `✨ आपका दैनिक चिंतन (साखी #${sakhi.number} · ${activeThemeTitle}) डायरी में सुरक्षित हुआ! ${activeSakhiPrayer || 'साहेब बंदगी साहेब।'}`}
-                      </span>
-                    </motion.div>
+                          ? `Your Daily Reflection (Sakhi #${sakhi.number} · ${activeThemeTitle}) has been saved to your journal! ${activeSakhiPrayer || 'Saheb Bandagi Saheb.'}`
+                          : `आपका दैनिक चिंतन (साखी #${sakhi.number} · ${activeThemeTitle}) डायरी में सुरक्षित हुआ! ${activeSakhiPrayer || 'साहेब बंदगी साहेब।'}`}
+ </span>
+ </motion.div>
                   )}
 
                   {/* Previous Reflections Accordion */}
                   {showPastKalNotes && pastKalNotes.length > 0 && (
-                    <div className="mt-3 p-3.5 rounded-2xl bg-white/70 dark:bg-stone-900/60 border border-amber-200/50 space-y-2 text-left">
-                      <h5 className="text-xs font-serif font-black text-amber-900 dark:text-amber-200 uppercase tracking-wider">
+ <div className="mt-3 p-3.5 rounded-2xl bg-white/70 dark:bg-stone-900/60 border border-amber-200/50 space-y-2 text-left">
+ <h5 className="text-xs font-serif font-black text-amber-900 dark:text-amber-200 uppercase tracking-wider">
                         {language === 'pb' ? 'ਪਿਛਲੇ ਦੈਨਿਕ ਚਿੰਤਨ:' : language === 'en' ? 'Previous Daily Reflection Entries:' : 'पूर्व दैनिक चिंतन प्रविष्टियाँ:'}
-                      </h5>
-                      <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
+ </h5>
+ <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
                         {pastKalNotes.map((note) => (
-                          <div key={note.id} className="p-2.5 rounded-xl bg-amber-50/60 dark:bg-stone-800/60 border border-stone-200/50 text-xs font-serif">
-                            <div className="text-[0.625rem] font-mono text-stone-400 mb-1 flex items-center justify-between gap-2">
-                              <span>{note.date}</span>
+ <div key={note.id} className="p-2.5 rounded-xl bg-amber-50/60 dark:bg-stone-800/60 border border-stone-200/50 text-xs font-serif">
+ <div className="text-[0.625rem] font-mono text-stone-400 mb-1 flex items-center justify-between gap-2">
+ <span>{note.date}</span>
                               {note.sakhiNumber && (
-                                <span className="text-amber-700 dark:text-amber-300 font-bold">
+ <span className="text-amber-700 dark:text-amber-300 font-bold">
                                   #{note.sakhiNumber}{note.themeTitle ? ` · ${note.themeTitle}` : ''}
-                                </span>
+ </span>
                               )}
-                            </div>
-                            <p className="text-stone-800 dark:text-stone-200 leading-relaxed italic">"{note.text}"</p>
-                          </div>
+ </div>
+ <p className="text-stone-800 dark:text-stone-200 leading-relaxed italic">"{note.text}"</p>
+ </div>
                         ))}
-                      </div>
-                    </div>
+ </div>
+ </div>
                   )}
-                </motion.div>
+ </motion.div>
               )}
-            </AnimatePresence>
-          </div>
+ </AnimatePresence>
+ </div>
 
-        </div>
-      </div>
+ </div>
+ </div>
 
       {/* Daily Hukamnama Card (Automatic 12:00 AM change without repetition) — Positioned after Darshan, Gutka & Daily Sakhi Cards */}
-      <DailyHukamnamaCard
+ <DailyHukamnamaCard
         language={lang}
         onLanguageChange={setLanguage}
         onOpenFullView={() => {
@@ -2587,44 +2673,44 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
       />
 
       {/* Compact Today's Vow Check-Pill ("आज का संकल्प") */}
-      <div
+ <div
         id="home-compact-vow-pill"
         style={{ backgroundColor: theme.cardBg, borderColor: isTodayVowDone ? '#10B981' : theme.cardBorder }}
         className="rounded-2xl border px-3.5 py-2.5 shadow-xs flex items-center justify-between gap-3"
       >
-        <button
+ <button
           type="button"
           onClick={handleToggleCompactVow}
           className="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer"
         >
-          <span
+ <span
             className={`w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
               isTodayVowDone
                 ? 'bg-emerald-600 border-emerald-600 text-white'
                 : 'border-amber-600/45 text-amber-700 dark:text-amber-300'
             }`}
           >
-            <Check className="w-3.5 h-3.5" />
-          </span>
-          <div className="min-w-0 flex-1">
-            <span
+ <Check className="w-3.5 h-3.5" />
+ </span>
+ <div className="min-w-0 flex-1">
+ <span
               style={{ color: isTodayVowDone ? '#059669' : theme.accentGold }}
               className="text-[11px] font-bold uppercase tracking-wider block"
             >
               {language === 'pb' ? 'ਅੱਜ ਦਾ ਸੰਕਲਪ' : language === 'en' ? "Today's Vow" : 'आज का संकल्प'}
               {isTodayVowDone ? ' ✓' : ''}
-            </span>
-            <p
+ </span>
+ <p
               style={{ color: theme.textPrimary }}
               className="text-xs font-serif font-semibold truncate"
             >
               {dailyVowSummary.text[language] || dailyVowSummary.text.hi}
-            </p>
-          </div>
-        </button>
+ </p>
+ </div>
+ </button>
 
         {onNavigateView && (
-          <button
+ <button
             type="button"
             onClick={() => {
               sacredHaptics.lightTap();
@@ -2634,93 +2720,95 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
             className="px-2.5 py-1.5 rounded-xl border text-[11px] font-bold font-serif shrink-0 cursor-pointer hover:opacity-90 whitespace-nowrap"
           >
             {language === 'pb' ? 'Slot #28 →' : language === 'en' ? 'Slot #28 →' : 'Slot #28 →'}
-          </button>
+ </button>
         )}
-      </div>
+ </div>
 
       {/* Compact Single-Row Spiritual Swadhyay Progress Strip */}
-      <div
+ <div
         id="home-compact-swadhyay-progress-strip"
         style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
         className="rounded-2xl border px-3.5 py-2.5 shadow-xs flex flex-wrap sm:flex-nowrap items-center justify-between gap-3"
       >
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div
+ <div className="flex items-center gap-2.5 min-w-0">
+ <div
             style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold }}
             className="w-8 h-8 rounded-xl border flex items-center justify-center text-amber-600 shrink-0"
           >
-            <Trophy className="w-4 h-4" />
-          </div>
-          <div className="min-w-0">
-            <span className="font-serif font-black text-xs sm:text-sm block truncate" style={{ color: theme.sacredMaroon }}>
+ <Trophy className="w-4 h-4" />
+ </div>
+ <div className="min-w-0">
+ <span className="font-serif font-black text-xs sm:text-sm block truncate" style={{ color: theme.sacredMaroon }}>
               {language === 'hi' ? 'आध्यात्मिक स्वाध्याय प्रगति' : language === 'pb' ? 'ਅਧਿਆਤਮਕ ਸਵਾਧਿਆਏ ਪ੍ਰਗਤੀ' : 'Spiritual Swadhyay Progress'}
-            </span>
-            <span className="text-[11px] font-serif text-amber-700 dark:text-amber-300 block truncate">
+ </span>
+ <span className="text-[11px] font-serif text-amber-700 dark:text-amber-300 block truncate">
               {Math.min(swadhyayStats.currentSakhiSteps, 11)}/11 {language === 'hi' ? 'चरण' : language === 'pb' ? 'ਚਰਣ' : 'Steps'} ·{' '}
               {swadhyayStats.completedSakhis} {language === 'hi' ? 'साखियाँ पूर्ण' : language === 'pb' ? 'ਸਾਖੀਆਂ ਪੂਰੀਆਂ' : 'Sakhis'} · {swadhyayStats.milestoneTitle}
-            </span>
-          </div>
-        </div>
+ </span>
+ </div>
+ </div>
 
-        <div className="flex items-center gap-2.5 w-full sm:w-44 shrink-0">
-          <div className="h-2 flex-1 bg-black/10 dark:bg-white/10 rounded-full overflow-hidden">
-            <div
+ <div className="flex items-center gap-2.5 w-full sm:w-44 shrink-0">
+ <div className="h-2 flex-1 bg-black/10 dark:bg-white/10 rounded-full overflow-hidden">
+ <div
               className="h-full bg-gradient-to-r from-amber-500 to-orange-600 rounded-full transition-all duration-500"
               style={{ width: `${Math.max(4, Math.round(swadhyayStats.milestoneProgress))}%` }}
             />
-          </div>
-          <span className="text-[11px] font-bold font-mono text-amber-700 dark:text-amber-300 shrink-0">
+ </div>
+ <span className="text-[11px] font-bold font-mono text-amber-700 dark:text-amber-300 shrink-0">
             {Math.round(swadhyayStats.milestoneProgress)}%
-          </span>
-        </div>
-      </div>
+ </span>
+ </div>
+ </div>
 
       {/* ========================================================================= */}
       {/* SAHEB WORLD SACRED FEATURES & MASTER GRANTHALAYA DIRECTORY                */}
       {/* ========================================================================= */}
-      <section 
+ <section 
         id="saheb-world-features-directory"
         style={{
-          backgroundColor: theme.cardBg,
-          borderColor: theme.cardBorder,
+          background: isDarkMode
+            ? 'linear-gradient(160deg, #211710 0%, #18100A 100%)'
+            : 'linear-gradient(160deg, #FFFDF6 0%, #FAF1DA 100%)',
+          borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
           color: theme.textPrimary,
         }}
-        className="rounded-3xl border shadow-xl p-4 sm:p-7 space-y-5 animate-fadeIn transition-all"
+        className="rounded-3xl border-2 shadow-xl p-4 sm:p-7 space-y-5 animate-fadeIn transition-all"
       >
         {/* Header with Sacred Branding & Single Collapse Control */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b pb-4" style={{ borderColor: theme.cardBorder }}>
-          <div className="flex items-center gap-3 min-w-0">
-            <div 
+ <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b pb-4" style={{ borderColor: theme.cardBorder }}>
+ <div className="flex items-center gap-3 min-w-0">
+ <div 
               style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold, color: theme.sacredMaroon }} 
               className="w-11 h-11 rounded-2xl border flex items-center justify-center shadow-xs shrink-0"
             >
-              <Library className="w-6 h-6" />
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="text-lg sm:text-xl font-black font-serif tracking-tight" style={{ color: theme.sacredMaroon }}>
+ <BookOpen className="w-6 h-6" />
+ </div>
+ <div className="min-w-0">
+ <div className="flex items-center gap-2 flex-wrap">
+ <h3 className="text-lg sm:text-xl font-black font-serif tracking-tight leading-[1.7] py-0.5" style={{ color: theme.sacredMaroon }}>
                   {language === 'pb' ? 'ਸਾਹੇਬ ਵਰਲਡ ਸਮੁੱਚੇ ਪਾਵਨ ਫੀਚਰਸ ਤੇ ਗ੍ਰੰਥਾਵਲੀ' : language === 'en' ? 'Saheb World Sacred Granths & Features' : 'साहेब वर्ल्ड समग्र ग्रन्थालय एवं समस्त फीचर्स'}
-                </h3>
-                <span className="text-xs font-bold font-serif tabular-nums opacity-80" style={{ color: theme.sacredMaroon }}>
+ </h3>
+ <span className="text-xs font-bold font-serif tabular-nums opacity-80 leading-[1.6]" style={{ color: theme.sacredMaroon }}>
                   {language === 'pb'
                     ? `· ${ALL_DASHBOARD_CARDS.length} ਪਾਵਨ ਗ੍ਰੰਥ ਅਤੇ ਸਾਧਨਾ ਸਾਧਨ (ਸੰਪੂਰਨ ਸੰਗ੍ਰਹਿ)`
                     : language === 'en'
                     ? `· ${ALL_DASHBOARD_CARDS.length} Sacred Granths & Sadhana Tools (Complete Library)`
                     : `· ${ALL_DASHBOARD_CARDS.length} पावन ग्रन्थ एवं साधना साधन (संपूर्ण संग्रह)`}
-                </span>
-              </div>
-              <p className="text-xs mt-0.5 leading-relaxed" style={{ color: theme.textSecondary }}>
+ </span>
+ </div>
+ <p className="text-xs mt-0.5 leading-relaxed" style={{ color: theme.textSecondary }}>
                 {language === 'pb'
                   ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਪਾਵਨ ਗ੍ਰੰਥ, ਨਿਤਨੇਮ, ਸਾਧਨਾ, ਕਬੀਰ ਬਾਣੀ ਕਾਰਡ ਮੇਕਰ, ਸਾਤਵਿਕ ਸੰਕਲਪ ਟਰੈਕਰ, ਕਬੀਰ ਗਿਆਨ ਪ੍ਰਸ਼ਨੋਤਰੀ ਤੇ ਰਹਤਨਾਮਾ (੫੦ ਨਿਯਮ)'
                   : language === 'en'
                   ? 'Satguru Kabir Saheb Holy Granths, Nitnem, Sadhana, Kabir Vani Card Maker, Satvik Sankalp Tracker, Kabir Gyan Quiz & Rehatnama (50 Rules)'
                   : 'सतगुरु कबीर साहेब के पावन ग्रन्थ, नितनेम, साधना, कबीर वाणी कार्ड मेकर, सात्विक संकल्प ट्रैकर, कबीर ज्ञान प्रश्नोत्तरी व रहतनामा (50 नियम)'}
-              </p>
-            </div>
-          </div>
+ </p>
+ </div>
+ </div>
 
-          <div className="flex items-center flex-wrap gap-2 shrink-0 self-end sm:self-center">
-            <button
+ <div className="flex items-center flex-wrap gap-2 shrink-0 self-end sm:self-center">
+ <button
               type="button"
               id="dashboard-quick-sahaj-toggle-btn"
               onClick={() => {
@@ -2732,18 +2820,18 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 borderColor: isSahajMode ? theme.buttonPrimaryBg : theme.cardBorder,
                 color: isSahajMode ? theme.buttonPrimaryText : theme.sacredMaroon,
               }}
-              className="min-h-[40px] px-3.5 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 shadow-xs hover:scale-105 transition cursor-pointer shrink-0 whitespace-nowrap"
+              className="min-h-[40px] px-3.5 py-1.5 rounded-xl border text-xs font-bold leading-[1.65] flex items-center gap-1.5 shadow-xs hover:scale-105 transition cursor-pointer shrink-0 whitespace-nowrap"
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>
+ <Feather className="w-3.5 h-3.5" />
+ <span>
                 {isSahajMode
                   ? (language === 'pb' ? 'ਸਹਿਜ ਮੋਡ ON' : language === 'en' ? 'Sahaj Mode ON' : 'सहज मोड ON')
                   : (language === 'pb' ? 'ਸਹਿਜ ਮੋਡ' : language === 'en' ? 'Sahaj Mode' : 'सहज मोड')}
-              </span>
-            </button>
+ </span>
+ </button>
 
             {/* Single Master Expand / Collapse Toggle */}
-            <button
+ <button
               type="button"
               onClick={toggleFeaturesSection}
               style={{
@@ -2767,64 +2855,64 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
               }
             >
               {isFeaturesSectionCollapsed ? (
-                <>
-                  <ChevronDown className="w-4 h-4" />
-                  <span>
+ <>
+ <ChevronDown className="w-4 h-4" />
+ <span>
                     {language === 'pb'
                       ? `ਸਮੁੱਚੇ ${ALL_DASHBOARD_CARDS.length} ਕਾਰਡ ਖੋਲ੍ਹੋ`
                       : language === 'en'
                       ? `Open All ${ALL_DASHBOARD_CARDS.length} Cards`
                       : `समस्त ${ALL_DASHBOARD_CARDS.length} कार्ड्स खोलें`}
-                  </span>
-                </>
+ </span>
+ </>
               ) : (
-                <>
-                  <ChevronUp className="w-4 h-4" />
-                  <span>{language === 'pb' ? 'ਸਮੇਟੋ' : language === 'en' ? 'Collapse' : 'समेटें'}</span>
-                </>
+ <>
+ <ChevronUp className="w-4 h-4" />
+ <span>{language === 'pb' ? 'ਸਮੇਟੋ' : language === 'en' ? 'Collapse' : 'समेटें'}</span>
+ </>
               )}
-            </button>
-          </div>
-        </div>
+ </button>
+ </div>
+ </div>
 
         {/* Collapsed Preview State */}
         {isFeaturesSectionCollapsed ? (
-          <div 
+ <div 
             style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.cardBorder }}
             className="p-4 sm:p-5 rounded-2xl border text-center space-y-2.5 animate-fadeIn"
           >
-            <div className="flex flex-wrap items-center justify-center gap-2.5 text-xs font-bold font-serif tabular-nums" style={{ color: theme.sacredMaroon }}>
+ <div className="flex flex-wrap items-center justify-center gap-2.5 text-xs font-bold font-serif tabular-nums" style={{ color: theme.sacredMaroon }}>
               {DASHBOARD_CATEGORIES.map((cat, idx) => {
                 const count = ALL_DASHBOARD_CARDS.filter((c) => c.categoryId === cat.id).length;
                 return (
-                  <React.Fragment key={cat.id}>
+ <React.Fragment key={cat.id}>
                     {idx > 0 && <span aria-hidden="true" className="opacity-40">·</span>}
-                    <span>
+ <span>
                       {cat.shortTitle[language] || cat.shortTitle.hi} ({count})
-                    </span>
-                  </React.Fragment>
+ </span>
+ </React.Fragment>
                 );
               })}
-            </div>
-            <p className="text-xs max-w-md mx-auto" style={{ color: theme.textSecondary }}>
+ </div>
+ <p className="text-xs max-w-md mx-auto" style={{ color: theme.textSecondary }}>
               {language === 'pb'
                 ? 'ਫੀਚਰਸ ਸੈਕਸ਼ਨ ਸਮੇਟਿਆ ਹੋਇਆ ਹੈ। ਉੱਪਰ ਦਿੱਤੇ ਬਟਨ ਰਾਹੀਂ ਸਾਰੇ 60 ਕਾਰਡ ਖੋਲ੍ਹੇ ਜਾ ਸਕਦੇ ਹਨ।'
                 : language === 'en'
                 ? 'Features directory is collapsed. Use the toggle button above to open all 60 cards.'
                 : 'फीचर्स सेक्शन अभी समेटा गया है। ऊपर दिए गए बटन से समस्त 60 कार्ड्स खोले जा सकते हैं।'}
-            </p>
-          </div>
+ </p>
+ </div>
         ) : (
-          <div className="space-y-5">
+ <div className="space-y-5">
             {/* Search & Category Filter Toolbar */}
-            <div className="space-y-3">
-              <div className="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
-                <div className="relative flex-1">
-                  <Search
+ <div className="space-y-3">
+ <div className="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
+ <div className="relative flex-1">
+ <Search
                     className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 opacity-60 pointer-events-none"
                     style={{ color: theme.textSecondary }}
                   />
-                  <input
+ <input
                     id="dashboard-cards-search-input"
                     type="text"
                     value={dashboardCardSearch}
@@ -2844,18 +2932,18 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                     className="w-full min-h-[44px] pl-10 pr-10 py-2 rounded-xl border text-xs sm:text-sm font-serif outline-none focus:ring-2 focus:ring-amber-500/40"
                   />
                   {dashboardCardSearch && (
-                    <button
+ <button
                       type="button"
                       onClick={() => setDashboardCardSearch('')}
                       aria-label={language === 'pb' ? 'ਖੋਜ ਸਾਫ਼ ਕਰੋ' : language === 'en' ? 'Clear search' : 'खोज साफ़ करें'}
                       className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg hover:bg-black/10 dark:hover:bg-white/10 cursor-pointer"
                     >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
+ <X className="w-3.5 h-3.5" />
+ </button>
                   )}
-                </div>
+ </div>
 
-                <div
+ <div
                   className="text-xs font-semibold font-serif tabular-nums whitespace-nowrap shrink-0 self-end sm:self-center px-1"
                   style={{ color: theme.textSecondary }}
                 >
@@ -2864,11 +2952,11 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                     : language === 'en'
                     ? `Showing ${filteredDashboardCards.length} / ${ALL_DASHBOARD_CARDS.length} cards`
                     : `प्रदर्शित कार्ड्स: ${filteredDashboardCards.length} / ${ALL_DASHBOARD_CARDS.length}`}
-                </div>
-              </div>
+ </div>
+ </div>
 
               {/* Category Filter Pills (All 1-60, Nitnem & Aarti, SGGS Vani, Sakhi & Bijak, Bhajan & Shabad, Bookmarked) */}
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+ <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
                 {[
                   { key: 'all' as const, label: { hi: `समस्त (${ALL_DASHBOARD_CARDS.length})`, pb: `ਸਾਰੇ (${ALL_DASHBOARD_CARDS.length})`, en: `All (${ALL_DASHBOARD_CARDS.length})` } },
                   { key: 'nitnem_aarti' as const, label: { hi: 'नितनेम व आरती', pb: 'ਨਿਤਨੇਮ ਤੇ ਆਰਤੀ', en: 'Nitnem & Aarti' } },
@@ -2879,7 +2967,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 ].map((pill) => {
                   const active = activeDirectoryFilter === pill.key;
                   return (
-                    <button
+ <button
                       key={pill.key}
                       type="button"
                       onClick={() => {
@@ -2891,29 +2979,29 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                         color: active ? theme.buttonPrimaryText : theme.textPrimary,
                         borderColor: active ? theme.buttonPrimaryBg : theme.cardBorder,
                       }}
-                      className="min-h-[38px] px-3.5 py-1.5 rounded-xl border text-xs font-bold font-serif tabular-nums transition cursor-pointer whitespace-nowrap shrink-0 hover:scale-105 active:scale-95"
+                      className="min-h-[40px] px-3.5 py-1.5 rounded-xl border text-xs font-bold font-serif leading-[1.7] tabular-nums transition cursor-pointer whitespace-nowrap shrink-0 hover:scale-105 active:scale-95"
                     >
                       {pill.label[language] || pill.label.hi}
-                    </button>
+ </button>
                   );
                 })}
-              </div>
-            </div>
+ </div>
+ </div>
 
             {/* Empty Filter State */}
             {filteredDashboardCards.length === 0 ? (
-              <div
+ <div
                 style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
                 className="p-8 rounded-2xl border text-center space-y-3"
               >
-                <p className="text-sm font-bold font-serif" style={{ color: theme.sacredMaroon }}>
+ <p className="text-sm font-bold font-serif" style={{ color: theme.sacredMaroon }}>
                   {language === 'pb'
                     ? 'ਤੁਹਾਡੀ ਖੋਜ ਜਾਂ ਫਿਲਟਰ ਅਨੁਸਾਰ ਕੋਈ ਕਾਰਡ ਨਹੀਂ ਮਿਲਿਆ।'
                     : language === 'en'
                     ? 'No cards matched your current search or filter.'
                     : 'आपकी खोज अथवा फ़िल्टर के अनुसार कोई कार्ड नहीं मिला।'}
-                </p>
-                <button
+ </p>
+ <button
                   type="button"
                   onClick={() => {
                     sacredHaptics.lightTap();
@@ -2924,22 +3012,22 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                   className="min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold font-serif cursor-pointer hover:opacity-90 transition"
                 >
                   {language === 'pb' ? 'ਫਿਲਟਰ ਰੀਸੈਟ ਕਰੋ' : language === 'en' ? 'Reset Filters' : 'फ़िल्टर रीसेट करें'}
-                </button>
-              </div>
+ </button>
+ </div>
             ) : (
               /* Clean 60 Slots Responsive Grid */
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 animate-fadeIn">
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 animate-fadeIn">
                 {filteredDashboardCards.map((card) => renderSlotCard(card))}
-              </div>
+ </div>
             )}
-          </div>
+ </div>
         )}
-      </section>
+ </section>
 
       {/* ========================================================================= */}
       {/* HOME SCREEN FOOTER CARD: पावन समर्पण एवं वसुधैव कुटुम्बकम्              */}
       {/* ========================================================================= */}
-      <SacredDedicationCard
+ <SacredDedicationCard
         language={language}
         variant="home"
         onOpenCardMaker={() => {
@@ -2953,14 +3041,14 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
       {/* ========================================================================= */}
       {/* SACRED DEDICATION FOOTER: ॥ साहेब बंदगी साहेब ॥ & Subtle Version Text     */}
       {/* ========================================================================= */}
-      <div
+ <div
         id="home-sacred-devotional-footer"
         style={{ borderColor: theme.cardBorder }}
         className="py-6 sm:py-8 text-center space-y-2 select-none border-t mt-4"
       >
-        <SahebBandagiFooter language={language} size="md" color={theme.sacredMaroon} />
-        <div className="pt-1 flex items-center justify-center gap-2">
-          <span
+ <SahebBandagiFooter language={language} size="md" color={theme.sacredMaroon} />
+ <div className="pt-1 flex items-center justify-center gap-2">
+ <span
             id="home-version-label"
             data-admin-version-trigger="true"
             onClick={handleHomeVersionTap}
@@ -2970,17 +3058,17 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
             aria-label="Version 1.0.0"
           >
             v1.0.0
-          </span>
-        </div>
-      </div>
+ </span>
+ </div>
+ </div>
 
       {/* SAKHI CATEGORIES EXPLORATION MODAL */}
       {showCategorySelector && typeof document !== 'undefined' && createPortal(
-        <div
+ <div
           className="saheb-modal-backdrop bg-black/60 backdrop-blur-xs animate-fadeIn"
           onClick={() => setShowCategorySelector(false)}
         >
-          <div
+ <div
             onClick={(e) => e.stopPropagation()}
             style={{
               backgroundColor: theme.cardBg,
@@ -2990,32 +3078,32 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
             className="saheb-modal-dialog border shadow-2xl"
           >
             {/* Pinned Header */}
-            <div className="px-4 py-3 flex items-center justify-between border-b shrink-0" style={{ borderColor: theme.cardBorder }}>
-              <div className="flex items-center gap-2 min-w-0">
-                <div className="p-2 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 shrink-0">
-                  <Layers className="w-5 h-5" />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="text-base sm:text-lg font-bold font-serif truncate" style={{ color: theme.sacredMaroon }}>
+ <div className="px-4 py-3 flex items-center justify-between border-b shrink-0" style={{ borderColor: theme.cardBorder }}>
+ <div className="flex items-center gap-2 min-w-0">
+ <div className="p-2 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 shrink-0">
+ <Layers className="w-5 h-5" />
+ </div>
+ <div className="min-w-0">
+ <h3 className="text-base sm:text-lg font-bold font-serif truncate" style={{ color: theme.sacredMaroon }}>
                     {language === 'hi' ? 'पावन साखी श्रेणियाँ (अंग संग्रह)' : language === 'pb' ? 'ਪਾਵਨ ਸਾਖੀ ਸ਼੍ਰੇਣੀਆਂ (ਅੰਗ ਸੰਗ੍ਰਹਿ)' : 'Sakhi Sacred Categories (Angs)'}
-                  </h3>
-                  <p className="text-xs truncate" style={{ color: theme.textSecondary }}>
+ </h3>
+ <p className="text-xs truncate" style={{ color: theme.textSecondary }}>
                     {language === 'hi' ? 'आध्यात्मिक विषय के अनुसार साखियों का चयन करें' : language === 'pb' ? 'ਵਿਸ਼ੇ ਅਨੁਸਾਰ ਸਾਖੀਆਂ ਦੀ ਚੋਣ ਕਰੋ' : 'Select spiritual verses by sacred theme'}
-                  </p>
-                </div>
-              </div>
-              <button
+ </p>
+ </div>
+ </div>
+ <button
                 type="button"
                 onClick={() => setShowCategorySelector(false)}
                 className="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition cursor-pointer shrink-0"
               >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
+ <X className="w-5 h-5" />
+ </button>
+ </div>
 
             {/* Pinned Category Pills Selector */}
-            <div className="px-4 py-2.5 border-b flex items-center gap-1.5 overflow-x-auto scrollbar-none text-xs shrink-0" style={{ borderColor: theme.cardBorder }}>
-              <button
+ <div className="px-4 py-2.5 border-b flex items-center gap-1.5 overflow-x-auto scrollbar-none text-xs shrink-0" style={{ borderColor: theme.cardBorder }}>
+ <button
                 type="button"
                 onClick={() => setSelectedCategoryFilter('all')}
                 style={{
@@ -3026,9 +3114,9 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 className="px-3 py-1 rounded-full border font-bold text-xs whitespace-nowrap cursor-pointer transition"
               >
                 {language === 'hi' ? 'सभी अंग' : language === 'pb' ? 'ਸਾਰੇ ਅੰਗ' : 'All Categories'} ({sakhisList.length})
-              </button>
+ </button>
               {allCategories.map((cat) => (
-                <button
+ <button
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedCategoryFilter(cat.id)}
@@ -3039,37 +3127,37 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                   }}
                   className="px-3 py-1 rounded-full border text-xs whitespace-nowrap cursor-pointer transition flex items-center gap-1 font-medium"
                 >
-                  <span>{cat.title}</span>
-                  <span className="text-[0.625rem] opacity-75">({cat.count})</span>
-                </button>
+ <span>{cat.title}</span>
+ <span className="text-[0.625rem] opacity-75">({cat.count})</span>
+ </button>
               ))}
-            </div>
+ </div>
 
             {/* Scrollable Sakhis in this category */}
-            <div className="saheb-modal-body space-y-2 divide-y" style={{ borderColor: theme.borderOrnament }}>
+ <div className="saheb-modal-body space-y-2 divide-y" style={{ borderColor: theme.borderOrnament }}>
               {categorySakhis.map((item) => (
-                <div
+ <div
                   key={item.id}
                   className="pt-2 first:pt-0 pb-2 flex items-start justify-between gap-3 hover:bg-black/5 dark:hover:bg-white/5 p-2 rounded-xl transition"
                 >
-                  <div className="space-y-1 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span 
+ <div className="space-y-1 min-w-0">
+ <div className="flex items-center gap-2">
+ <span 
                         style={{ backgroundColor: theme.accentGoldLight, color: theme.sacredMaroon }}
                         className="px-2 py-0.2 rounded-full text-[0.625rem] font-bold"
                       >
                         #{item.number}
-                      </span>
-                      <span className="text-[0.6875rem] font-semibold truncate" style={{ color: theme.textSecondary }}>
+ </span>
+ <span className="text-[0.6875rem] font-semibold truncate" style={{ color: theme.textSecondary }}>
                         {item.categoryTitle[language]}
-                      </span>
-                    </div>
-                    <p className="font-serif text-xs sm:text-sm font-bold line-clamp-2" style={{ color: theme.sacredMaroon }}>
+ </span>
+ </div>
+ <p className="font-serif text-xs sm:text-sm font-bold line-clamp-2" style={{ color: theme.sacredMaroon }}>
                       {item.text[language]}
-                    </p>
-                  </div>
+ </p>
+ </div>
 
-                  <button
+ <button
                     type="button"
                     onClick={() => {
                       if (onSelectSakhi) {
@@ -3081,33 +3169,33 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                     className="px-3 py-1.5 rounded-lg text-xs font-bold hover:opacity-90 shrink-0 cursor-pointer shadow-xs"
                   >
                     {language === 'hi' ? 'चुनें' : language === 'pb' ? 'ਚੁਣੋ' : 'Select'}
-                  </button>
-                </div>
+ </button>
+ </div>
               ))}
-            </div>
+ </div>
 
             {/* Pinned Close Footer */}
-            <div className="px-4 py-3 border-t flex justify-end shrink-0" style={{ borderColor: theme.cardBorder }}>
-              <button
+ <div className="px-4 py-3 border-t flex justify-end shrink-0" style={{ borderColor: theme.cardBorder }}>
+ <button
                 type="button"
                 onClick={() => setShowCategorySelector(false)}
                 className="px-4 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 text-xs font-bold cursor-pointer"
               >
                 {language === 'hi' ? 'बंद करें' : language === 'pb' ? 'ਬੰਦ ਕਰੋ' : 'Close'}
-              </button>
-            </div>
-          </div>
-        </div>,
+ </button>
+ </div>
+ </div>
+ </div>,
         document.body
       )}
 
       {/* TEXT SHARING EXPORT MODAL */}
       {showTextExportModal && typeof document !== 'undefined' && createPortal(
-        <div
+ <div
           className="saheb-modal-backdrop bg-black/60 backdrop-blur-xs animate-fadeIn"
           onClick={() => setShowTextExportModal(false)}
         >
-          <div
+ <div
             onClick={(e) => e.stopPropagation()}
             style={{
               backgroundColor: theme.cardBg,
@@ -3117,59 +3205,59 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
             className="saheb-modal-dialog border shadow-2xl"
           >
             {/* Pinned Modal Header */}
-            <div className="px-4 py-3 flex items-center justify-between border-b shrink-0" style={{ borderColor: theme.cardBorder }}>
-              <div className="flex items-center gap-2 min-w-0">
-                <div className="p-2 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 shrink-0">
-                  <FileText className="w-5 h-5" />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="text-base sm:text-lg font-bold font-serif truncate" style={{ color: theme.sacredMaroon }}>
+ <div className="px-4 py-3 flex items-center justify-between border-b shrink-0" style={{ borderColor: theme.cardBorder }}>
+ <div className="flex items-center gap-2 min-w-0">
+ <div className="p-2 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 shrink-0">
+ <FileText className="w-5 h-5" />
+ </div>
+ <div className="min-w-0">
+ <h3 className="text-base sm:text-lg font-bold font-serif truncate" style={{ color: theme.sacredMaroon }}>
                     {language === 'hi' ? 'साखी पाठ निर्यात व शेयर' : language === 'pb' ? 'ਸਾਖੀ ਪਾਠ ਨਿਰਯਾਤ ਅਤੇ ਸ਼ੇਅਰ' : 'Export & Share Sacred Text'}
-                  </h3>
-                  <p className="text-xs truncate" style={{ color: theme.textSecondary }}>
+ </h3>
+ <p className="text-xs truncate" style={{ color: theme.textSecondary }}>
                     {language === 'hi'
                       ? `साखी #${sakhi.number} - ${sakhi.categoryTitle.hi}`
                       : language === 'pb'
                       ? `ਸਾਖੀ #${sakhi.number} - ${sakhi.categoryTitle.pb || sakhi.categoryTitle.hi}`
                       : `Sakhi #${sakhi.number} - ${sakhi.categoryTitle.en || sakhi.categoryTitle.hi}`}
-                  </p>
-                </div>
-              </div>
-              <button
+ </p>
+ </div>
+ </div>
+ <button
                 type="button"
                 onClick={() => setShowTextExportModal(false)}
                 className="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition cursor-pointer shrink-0"
               >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
+ <X className="w-5 h-5" />
+ </button>
+ </div>
 
             {/* Scrollable Body */}
-            <div className="saheb-modal-body space-y-4">
+ <div className="saheb-modal-body space-y-4">
               {/* Options Toggle */}
-              <div className="flex items-center justify-between text-xs px-1">
-                <label className="flex items-center gap-2 cursor-pointer select-none">
-                  <input
+ <div className="flex items-center justify-between text-xs px-1">
+ <label className="flex items-center gap-2 cursor-pointer select-none">
+ <input
                     type="checkbox"
                     checked={includeMeanings}
                     onChange={(e) => setIncludeMeanings(e.target.checked)}
                     className="rounded accent-amber-600 cursor-pointer"
                   />
-                  <span className="font-semibold" style={{ color: theme.textSecondary }}>
+ <span className="font-semibold" style={{ color: theme.textSecondary }}>
                     {language === 'hi' ? 'विस्तृत शब्दार्थ शामिल करें' : language === 'pb' ? 'ਸ਼ਬਦਾਰਥ ਸ਼ਾਮਲ ਕਰੋ' : 'Include Word Meanings'}
-                  </span>
-                </label>
+ </span>
+ </label>
 
                 {exportCopied && (
-                  <span className="text-green-600 font-bold flex items-center gap-1 animate-fadeIn">
-                    <Check className="w-3.5 h-3.5" />
-                    <span>{language === 'hi' ? 'कॉपी हो गया!' : language === 'pb' ? 'ਕਾਪੀ ਹੋ ਗਿਆ!' : 'Copied!'}</span>
-                  </span>
+ <span className="text-green-600 font-bold flex items-center gap-1 animate-fadeIn">
+ <Check className="w-3.5 h-3.5" />
+ <span>{language === 'hi' ? 'कॉपी हो गया!' : language === 'pb' ? 'ਕਾਪੀ ਹੋ ਗਿਆ!' : 'Copied!'}</span>
+ </span>
                 )}
-              </div>
+ </div>
 
               {/* Live Text Preview Box */}
-              <textarea
+ <textarea
                 readOnly
                 value={generateExportText()}
                 style={{
@@ -3179,11 +3267,11 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 }}
                 className="w-full h-44 p-3 rounded-xl border font-mono text-xs focus:outline-none resize-none select-all"
               />
-            </div>
+ </div>
 
             {/* Pinned Action Buttons Footer */}
-            <div className="px-4 py-3 border-t grid grid-cols-1 sm:grid-cols-3 gap-2 shrink-0" style={{ borderColor: theme.cardBorder }}>
-              <button
+ <div className="px-4 py-3 border-t grid grid-cols-1 sm:grid-cols-3 gap-2 shrink-0" style={{ borderColor: theme.cardBorder }}>
+ <button
                 type="button"
                 onClick={handleCopyTextExport}
                 style={{
@@ -3193,7 +3281,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 className="p-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm hover:opacity-95 transition cursor-pointer active:scale-95"
               >
                 {exportCopied ? <Check className="w-4 h-4 text-green-300" /> : <Copy className="w-4 h-4" />}
-                <span>
+ <span>
                   {exportCopied
                     ? language === 'hi'
                       ? 'कॉपी हुआ'
@@ -3205,10 +3293,10 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                     : language === 'pb'
                     ? 'ਟੈਕਸਟ ਕਾਪੀ ਕਰੋ'
                     : 'Copy Text'}
-                </span>
-              </button>
+ </span>
+ </button>
 
-              <button
+ <button
                 type="button"
                 onClick={handleNativeShareExport}
                 style={{
@@ -3218,11 +3306,11 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 }}
                 className="p-2.5 rounded-xl border font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm hover:opacity-95 transition cursor-pointer active:scale-95"
               >
-                <Share2 className="w-4 h-4" />
-                <span>{language === 'hi' ? 'शेयर करें' : language === 'pb' ? 'ਸਾਂਝਾ ਕਰੋ' : 'Share'}</span>
-              </button>
+ <Share2 className="w-4 h-4" />
+ <span>{language === 'hi' ? 'शेयर करें' : language === 'pb' ? 'ਸਾਂਝਾ ਕਰੋ' : 'Share'}</span>
+ </button>
 
-              <button
+ <button
                 type="button"
                 onClick={handleDownloadTextDoc}
                 style={{
@@ -3232,44 +3320,44 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 }}
                 className="p-2.5 rounded-xl border font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm hover:opacity-95 transition cursor-pointer active:scale-95"
               >
-                <Download className="w-4 h-4 text-amber-600" />
-                <span>{language === 'hi' ? 'फ़ाइल डाउनलोड (.txt)' : language === 'pb' ? 'ਫ਼ਾਈਲ ਡਾਊਨਲੋਡ (.txt)' : 'Download .txt'}</span>
-              </button>
-            </div>
-          </div>
-        </div>,
+ <Download className="w-4 h-4 text-amber-600" />
+ <span>{language === 'hi' ? 'फ़ाइल डाउनलोड (.txt)' : language === 'pb' ? 'ਫ਼ਾਈਲ ਡਾਊਨਲੋਡ (.txt)' : 'Download .txt'}</span>
+ </button>
+ </div>
+ </div>
+ </div>,
         document.body
       )}
 
       {/* Sacred Quote Image Card Designer & Downloader Modal */}
       {showCardModal && (
-        <Suspense fallback={null}>
-          <QuoteCardModal
+ <Suspense fallback={null}>
+ <QuoteCardModal
             isOpen={true}
             onClose={() => setShowCardModal(false)}
             sakhi={sakhi}
             initialLanguage={language}
           />
-        </Suspense>
+ </Suspense>
       )}
 
       {/* Daily Sadhana Haziri Modal */}
       {showHaziriModal && (
-        <Suspense fallback={null}>
-          <HaziriModal
+ <Suspense fallback={null}>
+ <HaziriModal
             isOpen={true}
             onClose={() => setShowHaziriModal(false)}
             language={language}
             haziriState={haziriState}
             onTriggerFlowerShower={onOpenBlessing}
           />
-        </Suspense>
+ </Suspense>
       )}
 
       {/* Daily Sadhana 5-Question Quiz Modal */}
       {showDailyQuizModal && (
-        <Suspense fallback={null}>
-          <DailySadhanaQuizModal
+ <Suspense fallback={null}>
+ <DailySadhanaQuizModal
             isOpen={true}
             onClose={() => setShowDailyQuizModal(false)}
             sakhi={sakhi}
@@ -3279,8 +3367,8 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
             }}
             onSaveToDiary={onSaveToDiary}
           />
-        </Suspense>
+ </Suspense>
       )}
-    </div>
+ </div>
   );
 };

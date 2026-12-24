@@ -241,83 +241,83 @@ export const DohaMemoryTrainer: React.FC<DohaMemoryTrainerProps> = ({
   };
 
   return (
-    <div 
+ <div 
       style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold, color: theme.textPrimary }}
       className="max-w-2xl mx-auto rounded-3xl border-2 shadow-2xl overflow-hidden my-4 sm:my-8 animate-fadeIn"
     >
       {/* Top Header */}
-      <div 
+ <div 
         style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.cardBorder }}
         className="border-b py-3 px-4 sm:px-6 flex items-center justify-between select-none"
       >
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-700 dark:text-amber-300 flex items-center justify-center">
-            <Flame className="w-4 h-4" />
-          </div>
-          <div>
-            <h3 className="font-serif font-black text-sm sm:text-base text-amber-900 dark:text-amber-200">
+ <div className="flex items-center gap-2">
+ <div className="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-700 dark:text-amber-300 flex items-center justify-center">
+ <Flame className="w-4 h-4" />
+ </div>
+ <div>
+ <h3 className="font-serif font-black text-sm sm:text-base text-amber-900 dark:text-amber-200">
               {language === 'pb' ? 'ਦੋਹਾ ਮੈਮੋਰੀ ਟ੍ਰੇਨਰ (ਚੇਤਾਵਨੀ ਬਾਣੀ)' : language === 'en' ? 'Doha Memory Trainer' : 'दोहा स्मृति ट्रेनर (चेतावनी बाणी)'}
-            </h3>
-            <p className="text-[10px] font-serif opacity-75">
+ </h3>
+ <p className="text-[10px] font-serif opacity-75">
               {language === 'pb' ? 'ਮਨ ਵਿੱਚੋਂ ਚੇਤਾਵਨੀ ਦੋਹੇ ਪੂਰੇ ਕਰੋ' : language === 'en' ? 'Recall missing couplet halves from memory' : 'स्मृति से साखी की दूसरी पंक्ति पहचानें'}
-            </p>
-          </div>
-        </div>
+ </p>
+ </div>
+ </div>
 
-      </div>
+ </div>
 
       {/* Content Body */}
-      <div className="p-5 sm:p-8 space-y-6">
+ <div className="p-5 sm:p-8 space-y-6">
         {!isCompleted ? (
-          <>
+ <>
             {/* Progress Bar */}
-            <div className="flex items-center justify-between text-xs font-mono font-bold text-amber-700 dark:text-amber-300">
-              <span>
+ <div className="flex items-center justify-between text-xs font-mono font-bold text-amber-700 dark:text-amber-300">
+ <span>
                 {language === 'pb' ? `ਪ੍ਰਸ਼ਨ ${currentIndex + 1} / ${trainerVerses.length}` : language === 'en' ? `Question ${currentIndex + 1} of ${trainerVerses.length}` : `प्रश्न ${currentIndex + 1} / ${trainerVerses.length}`}
-              </span>
-              <span>
+ </span>
+ <span>
                 {language === 'pb'
                   ? `ਸਕੋਰ: ${score}`
                   : language === 'en'
                   ? `Score: ${score}`
                   : `स्कोर: ${score}`}
-              </span>
-            </div>
+ </span>
+ </div>
 
             {/* Display First Line */}
-            <div 
+ <div 
               style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
               className="p-5 rounded-2xl border text-center space-y-3 relative shadow-inner"
             >
-              <div className="flex items-center justify-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+ <div className="flex items-center justify-center gap-2">
+ <span className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
                   {language === 'pb'
                     ? 'ਪਹਿਲੀ ਪੰਕਤੀ (ਸਿਮਰਨ ਕਰੋ):'
                     : language === 'en'
                     ? 'First Line (Prompt):'
                     : 'प्रथम पंक्ति (स्मरण करें):'}
-                </span>
-                <button
+ </span>
+ <button
                   onClick={() => handlePlayVoice(currentTrainer.firstLine[language] || currentTrainer.firstLine.hi)}
                   className="p-1 rounded hover:bg-amber-500/25 transition text-amber-800 dark:text-amber-200 cursor-pointer"
                   title={language === 'pb' ? 'ਬਾਣੀ ਸੁਣੋ' : language === 'en' ? 'Listen Audio' : 'श्रवण करें'}
                 >
-                  <Volume2 className="w-4 h-4" />
-                </button>
-              </div>
+ <Volume2 className="w-4 h-4" />
+ </button>
+ </div>
 
-              <p className="font-serif font-black text-lg sm:text-xl text-amber-950 dark:text-amber-100 leading-relaxed">
-                "{currentTrainer.firstLine[language] || currentTrainer.firstLine.hi}"
-              </p>
-            </div>
+ <p className="font-serif font-black text-lg sm:text-xl text-amber-950 dark:text-amber-100 leading-relaxed">
+ "{currentTrainer.firstLine[language] || currentTrainer.firstLine.hi}"
+ </p>
+ </div>
 
             {/* Prompt for Missing Line */}
-            <div className="space-y-3">
-              <p className="text-xs font-bold font-serif opacity-85">
+ <div className="space-y-3">
+ <p className="text-xs font-bold font-serif opacity-85">
                 {language === 'pb' ? 'ਕਿਰਪਾ ਕਰਕੇ ਸਹੀ ਦੂਜੀ ਪੰਕਤੀ ਚੁਣੋ:' : language === 'en' ? 'Select the correct completing line from memory:' : 'स्मृति के आधार पर सही दूसरी पंक्ति चुनें:'}
-              </p>
+ </p>
 
-              <div className="space-y-2.5">
+ <div className="space-y-2.5">
                 {currentTrainer.options.map((opt) => {
                   const isSelected = selectedOptionId === opt.id;
                   const isCorrect = opt.id === currentTrainer.correctOptionId;
@@ -339,7 +339,7 @@ export const DohaMemoryTrainer: React.FC<DohaMemoryTrainerProps> = ({
                   }
 
                   return (
-                    <button
+ <button
                       key={opt.id}
                       type="button"
                       onClick={() => handleSelectOption(opt.id)}
@@ -353,25 +353,25 @@ export const DohaMemoryTrainer: React.FC<DohaMemoryTrainerProps> = ({
                         !isAnswered ? 'hover:scale-[1.01] hover:border-amber-400 active:scale-[0.99]' : ''
                       }`}
                     >
-                      <div className="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 font-sans text-[11px]">
+ <div className="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 font-sans text-[11px]">
                         {isAnswered && isCorrect ? (
-                          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+ <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                         ) : isAnswered && isSelected ? (
-                          <XCircle className="w-4 h-4 text-rose-500" />
+ <XCircle className="w-4 h-4 text-rose-500" />
                         ) : (
                           String.fromCharCode(65 + opt.id - 1)
                         )}
-                      </div>
-                      <span className="flex-1 leading-relaxed">{opt.text[language] || opt.text.hi}</span>
-                    </button>
+ </div>
+ <span className="flex-1 leading-relaxed">{opt.text[language] || opt.text.hi}</span>
+ </button>
                   );
                 })}
-              </div>
-            </div>
+ </div>
+ </div>
 
             {/* Immediate Spiritual Context upon Completion */}
             {isAnswered && (
-              <motion.div
+ <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 style={{
@@ -380,22 +380,22 @@ export const DohaMemoryTrainer: React.FC<DohaMemoryTrainerProps> = ({
                 }}
                 className="p-4 rounded-2xl border text-xs sm:text-sm font-serif leading-relaxed space-y-1.5 shadow-md"
               >
-                <div className="flex items-center gap-1.5 font-black text-amber-700 dark:text-amber-300">
-                  <Sparkles className="w-4 h-4" />
-                  <span>{language === 'pb' ? 'ਆਤਮਿਕ ਅਰਥ ਤੇ ਰਹੱਸ' : language === 'en' ? 'Spiritual Insight & Context' : 'आध्यात्मिक रहस्य एवं प्रसंग'}</span>
-                </div>
-                <p style={{ color: isDarkMode ? '#FFFDF7' : '#78350F' }}>
+ <div className="flex items-center gap-1.5 font-black text-amber-700 dark:text-amber-300">
+ <Sparkles className="w-4 h-4" />
+ <span>{language === 'pb' ? 'ਆਤਮਿਕ ਅਰਥ ਤੇ ਰਹੱਸ' : language === 'en' ? 'Spiritual Insight & Context' : 'आध्यात्मिक रहस्य एवं प्रसंग'}</span>
+ </div>
+ <p style={{ color: isDarkMode ? '#FFFDF7' : '#78350F' }}>
                   {currentTrainer.spiritualContext[language] || currentTrainer.spiritualContext.hi}
-                </p>
+ </p>
 
-                <div className="pt-3">
-                  <button
+ <div className="pt-3">
+ <button
                     type="button"
                     onClick={handleNext}
                     style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
                     className="w-full py-3 rounded-xl font-bold text-xs sm:text-sm shadow-lg hover:scale-[1.01] active:scale-[0.99] transition cursor-pointer flex items-center justify-center gap-2"
                   >
-                    <span>
+ <span>
                       {currentIndex < trainerVerses.length - 1
                         ? language === 'pb'
                           ? 'ਅਗਲਾ ਦੋਹਾ ➔'
@@ -407,29 +407,29 @@ export const DohaMemoryTrainer: React.FC<DohaMemoryTrainerProps> = ({
                         : language === 'en'
                         ? 'Complete Practice'
                         : 'प्रशिक्षण पूर्ण करें'}
-                    </span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </motion.div>
+ </span>
+ <ArrowRight className="w-4 h-4" />
+ </button>
+ </div>
+ </motion.div>
             )}
-          </>
+ </>
         ) : (
           /* Completed View */
-          <div className="text-center space-y-5 py-6 animate-fadeIn">
-            <div className="w-16 h-16 mx-auto rounded-full bg-amber-500/20 text-amber-500 border-2 border-amber-400/50 flex items-center justify-center animate-bounce shadow-lg">
-              <Award className="w-8 h-8 text-amber-600 dark:text-amber-300" />
-            </div>
+ <div className="text-center space-y-5 py-6 animate-fadeIn">
+ <div className="w-16 h-16 mx-auto rounded-full bg-amber-500/20 text-amber-500 border-2 border-amber-400/50 flex items-center justify-center animate-bounce shadow-lg">
+ <Award className="w-8 h-8 text-amber-600 dark:text-amber-300" />
+ </div>
 
-            <div className="space-y-1.5">
-              <span className="text-xs font-mono font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400 block">
+ <div className="space-y-1.5">
+ <span className="text-xs font-mono font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400 block">
                 {language === 'pb'
                   ? 'ਮੈਮੋਰੀ ਟ੍ਰੇਨਰ ਸਫ਼ਲ'
                   : language === 'en'
                   ? 'Memory Trainer Completed'
                   : 'स्मृति अभ्यास संपन्न'}
-              </span>
-              <h3 className="font-serif font-black text-xl sm:text-2xl text-amber-900 dark:text-amber-100">
+ </span>
+ <h3 className="font-serif font-black text-xl sm:text-2xl text-amber-900 dark:text-amber-100">
                 {score === trainerVerses.length
                   ? language === 'pb'
                     ? 'ਪੂਰਨ ਸਿਮਰਤੀ ਸਿੱਧੀ (Perfect Recall)'
@@ -441,37 +441,37 @@ export const DohaMemoryTrainer: React.FC<DohaMemoryTrainerProps> = ({
                   : language === 'en'
                   ? '✨ Sacred Practice Completed'
                   : '✨ पावन अभ्यास संपन्न'}
-              </h3>
-              <p className="text-xs sm:text-sm font-serif opacity-80">
+ </h3>
+ <p className="text-xs sm:text-sm font-serif opacity-80">
                 {language === 'pb'
                   ? `ਤੁਸੀਂ ${trainerVerses.length} ਵਿੱਚੋਂ ${score} ਦੋਹੇ ਆਪਣੀ ਯਾਦਦਾਸ਼ਤ ਨਾਲ ਪੂਰੇ ਕੀਤੇ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਾਣੀ ਤੁਹਾਡੇ ਹਿਰਦੇ ਵਿੱਚ ਸਦਾ ਅਮਰ ਰਹੇ।`
                   : language === 'en'
                   ? `You recalled ${score} out of ${trainerVerses.length} sacred couplets from memory. May Satguru Kabir Saheb's eternal Vani shine within your heart.`
                   : `आपने ${trainerVerses.length} में से ${score} दोहे अपनी स्मृति से पूर्ण किए। सतगुरु कबीर साहेब की वाणी आपके हृदय में सदा अमर रहे।`}
-              </p>
-            </div>
+ </p>
+ </div>
 
-            <div className="pt-3">
-              <button
+ <div className="pt-3">
+ <button
                 type="button"
                 onClick={handleRestart}
                 style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
                 className="w-full py-3 rounded-xl font-bold text-xs sm:text-sm shadow-md hover:scale-105 transition cursor-pointer flex items-center justify-center gap-2"
               >
-                <RotateCcw className="w-4 h-4" />
-                <span>
+ <RotateCcw className="w-4 h-4" />
+ <span>
                   {language === 'pb'
                     ? 'ਦੁਬਾਰਾ ਅਭਿਆਸ ਕਰੋ'
                     : language === 'en'
                     ? 'Restart Practice'
                     : 'पुनः अभ्यास करें (Restart)'}
-                </span>
-              </button>
-            </div>
-          </div>
+ </span>
+ </button>
+ </div>
+ </div>
         )}
-      </div>
+ </div>
 
-    </div>
+ </div>
   );
 };

@@ -132,10 +132,10 @@ export function buildStandardShareText(options: StandardShareOptions): string {
  * Guaranteed:
  * - Warm cream background (#FFFDF7 / #FDF8EE)
  * - Dual gold and maroon borders (#D97706 / #6B1D1D) with corner ornaments
- * - Top Header: "🌹 ।। सत्यनाम ।। 🌹"
+ * - Top Header: "॥ सत्यनाम ॥"
  * - Center Doha: Bold maroon (#6B1D1D), 2 distinct lines ending with double vertical bar (॥)
  * - Attribution Line: "— सतगुरु कबीर साहेब"
- * - Clean Unified Footer: "सौजन्यः साहेब वर्ल्ड साधक परिवार (Saheb World)\n।। साहेब बंदगी साहेब ।। 🙏"
+ * - Clean Unified Footer: "सौजन्यः साहेब वर्ल्ड साधक परिवार (Saheb World)\n॥ साहेब बंदगी साहेब ॥"
  * - Zero duplicate branding!
  */
 export async function renderStandardDohaCanvas(
@@ -367,7 +367,7 @@ export async function renderStandardDohaCanvas(
 
   // 8. Clean Unified Footer:
   // "सौजन्यः साहेब वर्ल्ड साधक परिवार (Saheb World)"
-  // "।। साहेब बंदगी साहेब ।। 🙏"
+  // "॥ साहेब बंदगी साहेब ॥"
   // (Zero duplicate branding!)
   const footerLine1 =
     customCourtesy && customCourtesy.trim()

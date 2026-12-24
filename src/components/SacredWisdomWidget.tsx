@@ -482,13 +482,13 @@ export const SacredWisdomWidget: React.FC<SacredWisdomWidgetProps> = ({
     const takeawayBlock = activeEntry.takeaway ? `\n✨ ${takeawayLabel} ${activeEntry.takeaway}\n` : '';
 
     return (
-      `।। ${header} ।।\n\n` +
-      `📜 ${tag} (${activeEntry.categoryLabel})\n\n` +
-      `"${activeEntry.verse}"\n\n` +
-      `💡 ${meaningLabel} ${activeEntry.bhavarth}\n` +
-      `${takeawayBlock}\n` +
-      `।। ${footer} ।।\n` +
-      `📱 Saheb World App`
+ `।। ${header} ।।\n\n` +
+ `📜 ${tag} (${activeEntry.categoryLabel})\n\n` +
+ `"${activeEntry.verse}"\n\n` +
+ `💡 ${meaningLabel} ${activeEntry.bhavarth}\n` +
+ `${takeawayBlock}\n` +
+ `।। ${footer} ।।\n` +
+ `📱 Saheb World App`
     );
   };
 
@@ -572,7 +572,7 @@ export const SacredWisdomWidget: React.FC<SacredWisdomWidgetProps> = ({
   };
 
   return (
-    <motion.div
+ <motion.div
       id="sacred-wisdom-widget"
       initial={{ opacity: 0, y: 22, scale: 0.99 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -585,42 +585,42 @@ export const SacredWisdomWidget: React.FC<SacredWisdomWidgetProps> = ({
       className="rounded-3xl border-2 p-5 sm:p-7 shadow-xl space-y-4 relative overflow-hidden transition-all group"
     >
       {/* Decorative Subtle Background Aura */}
-      <div
+ <div
         className="absolute -right-12 -top-12 w-40 h-40 rounded-full blur-2xl opacity-15 pointer-events-none"
         style={{ backgroundColor: theme.accentGold }}
       />
-      <div
+ <div
         className="absolute -left-12 -bottom-12 w-40 h-40 rounded-full blur-2xl opacity-10 pointer-events-none"
         style={{ backgroundColor: theme.sacredMaroon }}
       />
 
       {/* Widget Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3.5" style={{ borderColor: theme.cardBorder }}>
-        <div className="flex items-center gap-2.5">
-          <div
+ <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3.5" style={{ borderColor: theme.cardBorder }}>
+ <div className="flex items-center gap-2.5">
+ <div
             style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold }}
             className="w-10 h-10 rounded-2xl border flex items-center justify-center text-amber-600 shadow-2xs shrink-0"
           >
-            <Sparkles className="w-5 h-5 animate-pulse" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="font-serif font-black text-base sm:text-lg" style={{ color: theme.sacredMaroon }}>
+ <Sparkles className="w-5 h-5 animate-pulse" />
+ </div>
+ <div>
+ <div className="flex items-center gap-2 flex-wrap">
+ <h3 className="font-serif font-black text-base sm:text-lg" style={{ color: theme.sacredMaroon }}>
                 {language === 'pb' ? 'ਪਾਵਨ ਬਿਬੇਕ ਤੇ ਅਮਰ ਸੂਤਰ' : language === 'en' ? 'Sacred Wisdom & Sutras' : 'पावन विवेक एवं अमर सूत्र'}
-              </h3>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30">
+ </h3>
+ <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30">
                 {activeEntry.isSutra ? `${language === 'pb' ? 'ਸੂਤਰ' : language === 'en' ? 'Sutra' : 'सूत्र'} ${activeEntry.number}/${CURATED_AMRIT_SUTRAS.length}` : `#${activeEntry.number}`}
-              </span>
-            </div>
-            <p className="text-[11px] opacity-75 font-serif line-clamp-1" style={{ color: theme.textSecondary }}>
+ </span>
+ </div>
+ <p className="text-[11px] opacity-75 font-serif line-clamp-1" style={{ color: theme.textSecondary }}>
               {activeEntry.categoryLabel} • {activeEntry.grantha}
-            </p>
-          </div>
-        </div>
+ </p>
+ </div>
+ </div>
 
         {/* Action Controls Toolbar */}
-        <div className="flex items-center gap-1.5 shrink-0">
-          <button
+ <div className="flex items-center gap-1.5 shrink-0">
+ <button
             type="button"
             onClick={handleToggleAudio}
             style={{
@@ -632,19 +632,19 @@ export const SacredWisdomWidget: React.FC<SacredWisdomWidgetProps> = ({
             title={isPlayingAudio ? 'Stop Audio' : 'Listen Verse'}
           >
             {isPlayingAudio ? (
-              <>
-                <VolumeX className="w-4 h-4 animate-pulse" />
-                <span className="text-[11px] hidden sm:inline">{language === 'pb' ? 'ਰੋਕੋ' : language === 'en' ? 'Stop' : 'रोकें'}</span>
-              </>
+ <>
+ <VolumeX className="w-4 h-4 animate-pulse" />
+ <span className="text-[11px] hidden sm:inline">{language === 'pb' ? 'ਰੋਕੋ' : language === 'en' ? 'Stop' : 'रोकें'}</span>
+ </>
             ) : (
-              <>
-                <Volume2 className="w-4 h-4" style={{ color: theme.accentGold }} />
-                <span className="text-[11px] hidden sm:inline">{language === 'pb' ? 'ਸੁਣੋ' : language === 'en' ? 'Listen' : 'सुनें'}</span>
-              </>
+ <>
+ <Volume2 className="w-4 h-4" style={{ color: theme.accentGold }} />
+ <span className="text-[11px] hidden sm:inline">{language === 'pb' ? 'ਸੁਣੋ' : language === 'en' ? 'Listen' : 'सुनें'}</span>
+ </>
             )}
-          </button>
+ </button>
 
-          <button
+ <button
             type="button"
             onClick={handleShuffle}
             disabled={isShuffling}
@@ -656,11 +656,11 @@ export const SacredWisdomWidget: React.FC<SacredWisdomWidgetProps> = ({
             className="p-2 sm:px-2.5 sm:py-2 rounded-xl border text-xs font-bold transition hover:scale-105 active:scale-95 cursor-pointer shadow-2xs flex items-center gap-1.5 disabled:opacity-50"
             title={language === 'pb' ? 'ਅਗਲਾ ਸੂਤਰ' : language === 'en' ? 'Next Sutra' : 'अगला सूत्र'}
           >
-            <RotateCw className={`w-4 h-4 text-amber-600 ${isShuffling ? 'animate-spin' : ''}`} />
-            <span className="text-[11px] hidden sm:inline">{language === 'pb' ? 'ਅਗਲਾ' : language === 'en' ? 'Next' : 'अगला सूत्र'}</span>
-          </button>
+ <RotateCw className={`w-4 h-4 text-amber-600 ${isShuffling ? 'animate-spin' : ''}`} />
+ <span className="text-[11px] hidden sm:inline">{language === 'pb' ? 'ਅਗਲਾ' : language === 'en' ? 'Next' : 'अगला सूत्र'}</span>
+ </button>
 
-          <button
+ <button
             type="button"
             onClick={handleCopyToClipboard}
             style={{
@@ -672,19 +672,19 @@ export const SacredWisdomWidget: React.FC<SacredWisdomWidgetProps> = ({
             title={language === 'pb' ? 'ਕਾਪੀ ਕਰੋ' : language === 'en' ? 'Copy to Clipboard' : 'कॉपी करें'}
           >
             {isCopied ? (
-              <>
-                <Check className="w-4 h-4" />
-                <span className="text-[11px]">{language === 'pb' ? 'ਕਾਪੀ ਹੋ ਗਿਆ' : language === 'en' ? 'Copied' : 'कॉपी हुआ'}</span>
-              </>
+ <>
+ <Check className="w-4 h-4" />
+ <span className="text-[11px]">{language === 'pb' ? 'ਕਾਪੀ ਹੋ ਗਿਆ' : language === 'en' ? 'Copied' : 'कॉपी हुआ'}</span>
+ </>
             ) : (
-              <>
-                <Copy className="w-4 h-4 text-amber-600" />
-                <span className="text-[11px] hidden sm:inline">{language === 'pb' ? 'ਕਾਪੀ' : language === 'en' ? 'Copy' : 'कॉपी'}</span>
-              </>
+ <>
+ <Copy className="w-4 h-4 text-amber-600" />
+ <span className="text-[11px] hidden sm:inline">{language === 'pb' ? 'ਕਾਪੀ' : language === 'en' ? 'Copy' : 'कॉपी'}</span>
+ </>
             )}
-          </button>
+ </button>
 
-          <button
+ <button
             type="button"
             onClick={handleShare}
             style={{
@@ -695,16 +695,16 @@ export const SacredWisdomWidget: React.FC<SacredWisdomWidgetProps> = ({
             className="p-2 sm:px-3.5 sm:py-2 rounded-xl border text-xs font-bold transition hover:scale-105 active:scale-95 cursor-pointer shadow-md flex items-center gap-1.5"
             title={language === 'pb' ? 'ਸੋਸ਼ਲ ਮੀਡੀਆ ਤੇ ਸਾਂਝਾ ਕਰੋ' : language === 'en' ? 'Share Verse' : 'सोशल मीडिया पर शेयर करें'}
           >
-            <Share2 className="w-4 h-4" />
-            <span className="text-[11px]">{language === 'pb' ? 'ਸ਼ੇਅਰ' : language === 'en' ? 'Share' : 'शेयर'}</span>
-          </button>
-        </div>
-      </div>
+ <Share2 className="w-4 h-4" />
+ <span className="text-[11px]">{language === 'pb' ? 'ਸ਼ੇਅਰ' : language === 'en' ? 'Share' : 'शेयर'}</span>
+ </button>
+ </div>
+ </div>
 
       {/* Curated Mode & Quick Sutra Picker Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="inline-flex items-center p-1 rounded-xl border text-[11px] font-bold" style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}>
-          <button
+ <div className="flex flex-wrap items-center justify-between gap-2">
+ <div className="inline-flex items-center p-1 rounded-xl border text-[11px] font-bold" style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}>
+ <button
             type="button"
             onClick={() => {
               sacredHaptics.lightTap();
@@ -715,8 +715,8 @@ export const SacredWisdomWidget: React.FC<SacredWisdomWidgetProps> = ({
             }`}
           >
             {language === 'pb' ? '✨ ਅਮਰ ਸੂਤਰ (10)' : language === 'en' ? '✨ Amrit Sutras (10)' : '✨ अमर सूत्र संग्रह (10)'}
-          </button>
-          <button
+ </button>
+ <button
             type="button"
             onClick={() => {
               sacredHaptics.lightTap();
@@ -727,13 +727,13 @@ export const SacredWisdomWidget: React.FC<SacredWisdomWidgetProps> = ({
             }`}
           >
             {language === 'pb' ? `📜 ਸਾਖੀ ਬਿਬੇਕ (${sakhisList.length}+)` : language === 'en' ? `📜 Sakhi Wisdom (${sakhisList.length}+)` : `📜 साखी विवेक (${sakhisList.length}+)`}
-          </button>
-        </div>
+ </button>
+ </div>
 
         {sourceMode === 'sutra' && (
-          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full">
+ <div className="flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full">
             {CURATED_AMRIT_SUTRAS.map((s, idx) => (
-              <button
+ <button
                 key={s.id}
                 type="button"
                 onClick={() => {
@@ -748,15 +748,15 @@ export const SacredWisdomWidget: React.FC<SacredWisdomWidgetProps> = ({
                 title={s.categoryTitle[language] || s.categoryTitle.hi}
               >
                 {s.number}
-              </button>
+ </button>
             ))}
-          </div>
+ </div>
         )}
-      </div>
+ </div>
 
       {/* Main Verse Content Card */}
-      <AnimatePresence mode="wait">
-        <motion.div
+ <AnimatePresence mode="wait">
+ <motion.div
           key={`${sourceMode}-${activeEntry.id}`}
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -765,88 +765,88 @@ export const SacredWisdomWidget: React.FC<SacredWisdomWidgetProps> = ({
           style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
           className="rounded-2xl border p-4 sm:p-6 space-y-3.5 text-center relative"
         >
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <span
+ <div className="flex flex-wrap items-center justify-center gap-2">
+ <span
               style={{ color: theme.accentGold }}
               className="text-[11px] uppercase tracking-widest font-black font-serif"
             >
               {language === 'pb' ? '।। ਸਤਗੁਰੂ ਕਬੀਰ ਬਚਨਾਮ੍ਰਿਤ ।।' : language === 'en' ? '।। Satguru Kabir Sacred Word ।।' : '।। सतगुरु कबीर वचनामृत ।।'}
-            </span>
-            <span className="text-[11px] font-bold font-serif px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/25">
+ </span>
+ <span className="text-[11px] font-bold font-serif px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/25">
               {activeEntry.categoryLabel}
-            </span>
-          </div>
+ </span>
+ </div>
 
-          <p
+ <p
             style={{ color: theme.sacredMaroon }}
             className="font-serif font-black text-base sm:text-xl md:text-2xl leading-relaxed whitespace-pre-line tracking-wide"
           >
             {language === 'en' ? activeEntry.verse : formatCoupletString(activeEntry.verse, language)}
-          </p>
+ </p>
 
           {activeEntry.transliteration && (
-            <p className="text-xs sm:text-sm italic opacity-75 max-w-xl mx-auto font-sans">
+ <p className="text-xs sm:text-sm italic opacity-75 max-w-xl mx-auto font-sans">
               {activeEntry.transliteration}
-            </p>
+ </p>
           )}
 
-          <div
+ <div
             style={{ borderColor: theme.cardBorder }}
             className="pt-3 mt-3 border-t text-left space-y-2.5"
           >
             {activeEntry.takeaway && (
-              <div
+ <div
                 style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold }}
                 className="px-3.5 py-2.5 rounded-xl border flex items-start gap-2"
               >
-                <span className="text-xs font-black text-amber-700 dark:text-amber-300 shrink-0 mt-0.5">
+ <span className="text-xs font-black text-amber-700 dark:text-amber-300 shrink-0 mt-0.5">
                   {language === 'pb' ? '✨ ਸੂਤਰ ਸਾਰ:' : language === 'en' ? '✨ Takeaway:' : '✨ सूत्र सार:'}
-                </span>
-                <p className="text-xs sm:text-sm font-bold leading-snug font-serif" style={{ color: theme.sacredMaroon }}>
+ </span>
+ <p className="text-xs sm:text-sm font-bold leading-snug font-serif" style={{ color: theme.sacredMaroon }}>
                   {activeEntry.takeaway}
-                </p>
-              </div>
+ </p>
+ </div>
             )}
-            <div className="flex items-start gap-2">
-              <span className="text-xs font-black text-amber-600 shrink-0 mt-0.5">
+ <div className="flex items-start gap-2">
+ <span className="text-xs font-black text-amber-600 shrink-0 mt-0.5">
                 {language === 'pb' ? 'ਭਾਵਾਰਥ:' : language === 'en' ? 'Meaning:' : 'भावार्थ:'}
-              </span>
-              <p className="text-xs sm:text-sm leading-relaxed opacity-90 font-serif" style={{ color: theme.textSecondary }}>
+ </span>
+ <p className="text-xs sm:text-sm leading-relaxed opacity-90 font-serif" style={{ color: theme.textSecondary }}>
                 {activeEntry.bhavarth}
-              </p>
-            </div>
-          </div>
-        </motion.div>
-      </AnimatePresence>
+ </p>
+ </div>
+ </div>
+ </motion.div>
+ </AnimatePresence>
 
       {/* Quick Journaling & Contemplation Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs">
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span className="opacity-75 font-serif" style={{ color: theme.textSecondary }}>
+ <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs">
+ <div className="flex items-center gap-2">
+ <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+ <span className="opacity-75 font-serif" style={{ color: theme.textSecondary }}>
             {language === 'pb'
               ? 'ਰੋਜ਼ਾਨਾ ਅੰਮ੍ਰਿਤ ਵਚਨਾਂ ਦਾ ਮਨਨ ਕਰੋ'
               : language === 'en'
               ? 'Contemplate sacred wisdom daily'
               : 'दैनिक पावन वचनों का आत्म-मनन करें'}
-          </span>
-        </div>
+ </span>
+ </div>
 
-        <div className="flex items-center gap-2">
+ <div className="flex items-center gap-2">
           {onOpenDiaryWithVerse && (
-            <button
+ <button
               type="button"
               onClick={handleReflectInJournal}
               style={{ color: theme.accentGold }}
               className="font-bold flex items-center gap-1.5 hover:underline cursor-pointer"
             >
-              <Feather className="w-3.5 h-3.5" />
-              <span>{language === 'pb' ? 'ਡਾਇਰੀ ਵਿੱਚ ਦਰਜ ਕਰੋ' : language === 'en' ? 'Reflect in Journal' : 'जर्नल / डायरी में चिंतन लिखें'}</span>
-            </button>
+ <Feather className="w-3.5 h-3.5" />
+ <span>{language === 'pb' ? 'ਡਾਇਰੀ ਵਿੱਚ ਦਰਜ ਕਰੋ' : language === 'en' ? 'Reflect in Journal' : 'जर्नल / डायरी में चिंतन लिखें'}</span>
+ </button>
           )}
 
           {onOpenSwadhyay && (
-            <button
+ <button
               type="button"
               onClick={() => onOpenSwadhyay(activeEntry.rawSakhi)}
               style={{
@@ -856,22 +856,22 @@ export const SacredWisdomWidget: React.FC<SacredWisdomWidgetProps> = ({
               }}
               className="px-3 py-1 rounded-xl border font-bold flex items-center gap-1 hover:scale-105 transition cursor-pointer"
             >
-              <BookOpen className="w-3.5 h-3.5 text-amber-600" />
-              <span>{language === 'pb' ? 'ਸਵਾਧਿਆਏ' : language === 'en' ? 'Swadhyay' : 'स्वाध्याय'}</span>
-              <ChevronRight className="w-3 h-3 opacity-70" />
-            </button>
+ <BookOpen className="w-3.5 h-3.5 text-amber-600" />
+ <span>{language === 'pb' ? 'ਸਵਾਧਿਆਏ' : language === 'en' ? 'Swadhyay' : 'स्वाध्याय'}</span>
+ <ChevronRight className="w-3 h-3 opacity-70" />
+ </button>
           )}
-        </div>
-      </div>
+ </div>
+ </div>
 
       {shareToast && (
-        <div
+ <div
           style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold, color: theme.sacredMaroon }}
           className="p-2.5 rounded-xl border text-center text-xs font-bold animate-fadeIn shadow-md"
         >
           {shareToast}
-        </div>
+ </div>
       )}
-    </motion.div>
+ </motion.div>
   );
 };

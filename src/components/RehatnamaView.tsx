@@ -53,7 +53,7 @@ const UI_TEXT: Record<
   hi: {
     title: 'रहतनामा (कबीर पंथ के 50 धार्मिक नियम)',
     subtitle:
-      'सतगुरु कबीर साहेब एवं धनी धर्मदास साहेब परंपरा द्वारा प्रतिपादित सात्विक आचरण, सत्यनाम सुमिरन, दया और अहिंसा के ५० पावन नियम।',
+ 'सतगुरु कबीर साहेब एवं धनी धर्मदास साहेब परंपरा द्वारा प्रतिपादित सात्विक आचरण, सत्यनाम सुमिरन, दया और अहिंसा के ५० पावन नियम।',
     searchPlaceholder: 'नियम संख्या या शब्द खोजें...',
     allCategories: 'सभी ५० नियम',
     practicedLabel: 'पालन संकल्प:',
@@ -67,7 +67,7 @@ const UI_TEXT: Record<
   pb: {
     title: 'ਰਹਿਤਨਾਮਾ (ਕਬੀਰ ਪੰਥ ਦੇ ੫੦ ਧਾਰਮਿਕ ਨਿਯਮ)',
     subtitle:
-      'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਤੇ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਪਰੰਪਰਾ ਵੱਲੋਂ ਦੱਸੇ ਸਾਤਵਿਕ ਆਚਰਣ, ਸਤਯਨਾਮ ਸਿਮਰਨ, ਦਇਆ ਅਤੇ ਅਹਿੰਸਾ ਦੇ ੫੦ ਪਾਵਨ ਨਿਯਮ।',
+ 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਤੇ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਪਰੰਪਰਾ ਵੱਲੋਂ ਦੱਸੇ ਸਾਤਵਿਕ ਆਚਰਣ, ਸਤਯਨਾਮ ਸਿਮਰਨ, ਦਇਆ ਅਤੇ ਅਹਿੰਸਾ ਦੇ ੫੦ ਪਾਵਨ ਨਿਯਮ।',
     searchPlaceholder: 'ਨਿਯਮ ਨੰਬਰ ਜਾਂ ਸ਼ਬਦ ਖੋਜੋ...',
     allCategories: 'ਸਾਰੇ ੫੦ ਨਿਯਮ',
     practicedLabel: 'ਪਾਲਣਾ ਸੰਕਲਪ:',
@@ -81,7 +81,7 @@ const UI_TEXT: Record<
   en: {
     title: 'Rehatnama (50 Religious Rules of Kabir Panth)',
     subtitle:
-      '50 foundational spiritual, ethical, and Satvik rules of Satyanaam remembrance, compassion, ahimsa, and Guru discipline.',
+ '50 foundational spiritual, ethical, and Satvik rules of Satyanaam remembrance, compassion, ahimsa, and Guru discipline.',
     searchPlaceholder: 'Search rule number or keyword...',
     allCategories: 'All 50 Rules',
     practicedLabel: 'Practice Progress:',
@@ -156,7 +156,7 @@ export const RehatnamaView: React.FC<RehatnamaViewProps> = ({ language }) => {
           !isRawItemDeleted(
             { id: r.id, ruleNumber: r.ruleNumber, title: r.title[langKey] || r.title.hi },
             builtinDeletedSet,
-            'slot-58-rehatnama',
+ 'slot-58-rehatnama',
             idx
           )
       ).map((r) => ({
@@ -205,14 +205,14 @@ export const RehatnamaView: React.FC<RehatnamaViewProps> = ({ language }) => {
         it.lines[langKey]?.join(' ') ||
           it.lines.hi?.join(' ') ||
           fallback?.ruleText[langKey] ||
-          '',
+ '',
         langKey
       );
       const commentary = purifyCommentaryText(
         it.bhavarth?.[langKey] ||
           it.bhavarth?.hi ||
           fallback?.commentary[langKey] ||
-          '',
+ '',
         langKey
       );
 
@@ -251,59 +251,59 @@ export const RehatnamaView: React.FC<RehatnamaViewProps> = ({ language }) => {
   };
 
   return (
-    <motion.div
+ <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       className="max-w-5xl mx-auto p-3 sm:p-6 space-y-5"
     >
       {/* Header Banner */}
-      <div
+ <div
         style={{
           backgroundColor: isDarkMode ? '#231812' : '#FDF8EE',
           borderColor: '#D97706',
         }}
         className="rounded-3xl border-2 p-5 sm:p-7 shadow-md space-y-3"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-start gap-3 min-w-0 flex-1">
-            <div className="w-11 h-11 rounded-2xl bg-[#6B1D1D] text-amber-300 flex items-center justify-center shrink-0">
-              <ScrollText className="w-6 h-6" />
-            </div>
-            <div className="min-w-0 flex-1">
-              <h1
+ <div className="flex flex-wrap items-center justify-between gap-3">
+ <div className="flex items-start gap-3 min-w-0 flex-1">
+ <div className="w-11 h-11 rounded-2xl bg-[#6B1D1D] text-amber-300 flex items-center justify-center shrink-0">
+ <ScrollText className="w-6 h-6" />
+ </div>
+ <div className="min-w-0 flex-1">
+ <h1
                 style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
                 className="text-lg sm:text-2xl font-serif font-black leading-snug line-clamp-2"
               >
                 {ui.title}
-              </h1>
-            </div>
-          </div>
+ </h1>
+ </div>
+ </div>
 
-          <span
+ <span
             style={{ color: theme.textSecondary }}
             className="text-xs font-serif font-bold tabular-nums shrink-0 whitespace-nowrap"
           >
             {ui.practicedLabel} {practicedIds.length} / {rules.length}
-          </span>
-        </div>
+ </span>
+ </div>
 
-        <p style={{ color: theme.textPrimary }} className="text-xs sm:text-sm font-serif leading-relaxed opacity-90">
+ <p style={{ color: theme.textPrimary }} className="text-xs sm:text-sm font-serif leading-relaxed opacity-90">
           {ui.subtitle}
-        </p>
+ </p>
 
-        <div className="h-2 w-full rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
-          <div
+ <div className="h-2 w-full rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+ <div
             className="h-full bg-[#D97706] rounded-full transition-all duration-300"
             style={{ width: `${rules.length ? (practicedIds.length / rules.length) * 100 : 0}%` }}
           />
-        </div>
-      </div>
+ </div>
+ </div>
 
       {/* Search & Category Filter */}
-      <div className="space-y-3">
-        <div className="relative">
-          <Search className="w-4 h-4 text-amber-700 dark:text-amber-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
+ <div className="space-y-3">
+ <div className="relative">
+ <Search className="w-4 h-4 text-amber-700 dark:text-amber-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+ <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -315,10 +315,10 @@ export const RehatnamaView: React.FC<RehatnamaViewProps> = ({ language }) => {
             }}
             className="w-full pl-10 pr-4 py-2.5 rounded-2xl border text-xs sm:text-sm font-serif focus:outline-none focus:border-amber-500"
           />
-        </div>
+ </div>
 
-        <div className="flex flex-wrap gap-2">
-          <button
+ <div className="flex flex-wrap gap-2">
+ <button
             type="button"
             onClick={() => {
               sacredHaptics.lightTap();
@@ -332,12 +332,12 @@ export const RehatnamaView: React.FC<RehatnamaViewProps> = ({ language }) => {
             className="px-3 py-1.5 rounded-xl border text-xs font-serif font-bold cursor-pointer transition shrink-0 whitespace-nowrap"
           >
             {ui.allCategories}
-          </button>
+ </button>
 
           {(Object.keys(REHATNAMA_CATEGORIES) as RehatnamaCategoryId[]).map((catId) => {
             const active = selectedCategory === catId;
             return (
-              <button
+ <button
                 key={catId}
                 type="button"
                 onClick={() => {
@@ -352,15 +352,15 @@ export const RehatnamaView: React.FC<RehatnamaViewProps> = ({ language }) => {
                 className="px-3 py-1.5 rounded-xl border text-xs font-serif font-bold cursor-pointer transition shrink-0 whitespace-nowrap"
               >
                 {REHATNAMA_CATEGORIES[catId][langKey]}
-              </button>
+ </button>
             );
           })}
-        </div>
-      </div>
+ </div>
+ </div>
 
       {/* Rules Grid / List (1..50 Strictly Numerical) */}
       {filteredRules.length === 0 ? (
-        <div
+ <div
           style={{
             backgroundColor: isDarkMode ? '#1C1612' : '#FFFFFF',
             borderColor: theme.cardBorder,
@@ -368,13 +368,13 @@ export const RehatnamaView: React.FC<RehatnamaViewProps> = ({ language }) => {
           className="rounded-2xl border p-8 text-center font-serif text-sm opacity-80"
         >
           {rules.length === 0 ? ui.unpopulatedMsg : ui.emptyMsg}
-        </div>
+ </div>
       ) : (
-        <div className="space-y-3.5">
+ <div className="space-y-3.5">
           {filteredRules.map((rule) => {
             const isPracticed = practicedIds.includes(rule.id);
             return (
-              <div
+ <div
                 key={rule.id}
                 style={{
                   backgroundColor: isDarkMode ? '#1C1612' : '#FFFFFF',
@@ -382,25 +382,25 @@ export const RehatnamaView: React.FC<RehatnamaViewProps> = ({ language }) => {
                 }}
                 className="rounded-3xl border p-4 sm:p-5 shadow-xs space-y-3 transition"
               >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-start gap-3 min-w-0 flex-1">
-                    <div className="min-w-[40px] h-10 px-2 rounded-2xl bg-amber-100 dark:bg-amber-950/50 border border-amber-300/60 dark:border-amber-700/50 flex items-center justify-center font-serif font-black text-xs sm:text-sm text-amber-900 dark:text-amber-300 shrink-0 whitespace-nowrap tabular-nums">
+ <div className="flex items-start justify-between gap-3">
+ <div className="flex items-start gap-3 min-w-0 flex-1">
+ <div className="min-w-[40px] h-10 px-2 rounded-2xl bg-amber-100 dark:bg-amber-950/50 border border-amber-300/60 dark:border-amber-700/50 flex items-center justify-center font-serif font-black text-xs sm:text-sm text-amber-900 dark:text-amber-300 shrink-0 whitespace-nowrap tabular-nums">
                       #{rule.ruleNumber}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <span className="text-[10px] font-serif font-bold text-amber-700 dark:text-amber-400 block mb-0.5">
+ </div>
+ <div className="min-w-0 flex-1">
+ <span className="text-[10px] font-serif font-bold text-amber-700 dark:text-amber-400 block mb-0.5">
                         {REHATNAMA_CATEGORIES[rule.category][langKey]}
-                      </span>
-                      <h3
+ </span>
+ <h3
                         style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
                         className="text-sm sm:text-base font-serif font-black leading-snug line-clamp-2"
                       >
                         {rule.title}
-                      </h3>
-                    </div>
-                  </div>
+ </h3>
+ </div>
+ </div>
 
-                  <button
+ <button
                     type="button"
                     onClick={() => togglePracticed(rule.id)}
                     style={
@@ -411,44 +411,44 @@ export const RehatnamaView: React.FC<RehatnamaViewProps> = ({ language }) => {
                     className="min-h-[36px] px-3 py-1 rounded-xl border text-[11px] font-serif font-bold flex items-center gap-1.5 cursor-pointer transition shrink-0 whitespace-nowrap"
                   >
                     {isPracticed ? (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+ <CheckCircle2 className="w-3.5 h-3.5 text-amber-300 shrink-0" />
                     ) : (
-                      <Circle className="w-3.5 h-3.5 opacity-50 shrink-0" />
+ <Circle className="w-3.5 h-3.5 opacity-50 shrink-0" />
                     )}
-                    <span>{isPracticed ? ui.doneLabel : ui.markDone}</span>
-                  </button>
-                </div>
+ <span>{isPracticed ? ui.doneLabel : ui.markDone}</span>
+ </button>
+ </div>
 
-                <div
+ <div
                   style={{
                     backgroundColor: isDarkMode ? 'rgba(217, 119, 6, 0.08)' : 'rgba(253, 248, 238, 0.9)',
                     borderColor: 'rgba(217, 119, 6, 0.25)',
                   }}
                   className="p-3 sm:p-3.5 rounded-2xl border flex items-start gap-2.5"
                 >
-                  <ShieldCheck className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                  <p style={{ color: theme.textPrimary }} className="text-xs sm:text-sm font-serif font-bold leading-relaxed">
+ <ShieldCheck className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+ <p style={{ color: theme.textPrimary }} className="text-xs sm:text-sm font-serif font-bold leading-relaxed">
                     {rule.ruleText}
-                  </p>
-                </div>
+ </p>
+ </div>
 
                 {rule.commentary && (
-                  <p style={{ color: theme.textSecondary }} className="text-xs font-serif leading-relaxed px-1">
+ <p style={{ color: theme.textSecondary }} className="text-xs font-serif leading-relaxed px-1">
                     {rule.commentary}
-                  </p>
+ </p>
                 )}
-              </div>
+ </div>
             );
           })}
-        </div>
+ </div>
       )}
 
       {/* Closing Banner */}
-      <div className="text-center pt-4 pb-6">
-        <p className="text-sm text-amber-700 dark:text-amber-400 font-serif font-bold tracking-widest uppercase">
+ <div className="text-center pt-4 pb-6">
+ <p className="text-sm text-amber-700 dark:text-amber-400 font-serif font-bold tracking-widest uppercase">
           {ui.closing}
-        </p>
-      </div>
-    </motion.div>
+ </p>
+ </div>
+ </motion.div>
   );
 };

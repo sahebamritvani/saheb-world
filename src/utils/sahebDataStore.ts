@@ -459,10 +459,10 @@ const builtinCatalogMemory = new Map<number, SahebSlotItem[]>();
 const builtinLoadPromises = new Map<number, Promise<SahebSlotItem[]>>();
 
 export const INDIC_DIGIT_MAP: Record<string, string> = {
-  '०': '0', '१': '1', '२': '2', '३': '3', '४': '4',
-  '५': '5', '६': '6', '७': '7', '८': '8', '९': '9',
-  '੦': '0', '੧': '1', '੨': '2', '੩': '3', '੪': '4',
-  '੫': '5', '੬': '6', '੭': '7', '੮': '8', '੯': '9',
+ '०': '0', '१': '1', '२': '2', '३': '3', '४': '4',
+ '५': '5', '६': '6', '७': '7', '८': '8', '९': '9',
+ '੦': '0', '੧': '1', '੨': '2', '੩': '3', '੪': '4',
+ '੫': '5', '੬': '6', '੭': '7', '੮': '8', '੯': '9',
 };
 
 export function toAsciiDigits(text: string): string {
@@ -478,9 +478,9 @@ export function getBundledBackupData() {
 }
 
 const DUMMY_SLOT1_PHRASES = [
-  'पावन वचनों का अमृत सुमिरन',
-  'ਪਾਵਨ ਬਚਨਾਂ ਦਾ ਅੰਮ੍ਰਿਤ ਸਿਮਰਨ',
-  'sacred contemplation of satguru kabir saheb',
+ 'पावन वचनों का अमृत सुमिरन',
+ 'ਪਾਵਨ ਬਚਨਾਂ ਦਾ ਅੰਮ੍ਰਿਤ ਸਿਮਰਨ',
+ 'sacred contemplation of satguru kabir saheb',
 ];
 
 export function isDummySlot1Item(item: unknown): boolean {
@@ -831,7 +831,7 @@ export function extractChapterAndShabadNumbers(
             (rawTitle as Record<string, unknown>).hi ??
               (rawTitle as Record<string, unknown>).pb ??
               (rawTitle as Record<string, unknown>).en ??
-              ''
+ ''
           )
         : ''
     );
@@ -873,7 +873,7 @@ export function extractChapterAndShabadNumbers(
             (rawTitle as Record<string, unknown>).hi ??
               (rawTitle as Record<string, unknown>).pb ??
               (rawTitle as Record<string, unknown>).en ??
-              ''
+ ''
           )
         : ''
     );
@@ -1014,10 +1014,10 @@ export function deduplicateSlotRawItems(
   const semanticIndexMap = new Map<string, number>();
 
   const NITNEM_SCOPE_TOKENS = new Set([
-    'vandana',
-    'prabhat', 'prabhat-path', 'sandhya', 'sandhya-path',
-    'gayatri', 'poono', 'poonam', 'poonam-mahatmya',
-    'chalisa', 'barahmasi', 'teesa', 'teesa-yantra', 'other',
+ 'vandana',
+ 'prabhat', 'prabhat-path', 'sandhya', 'sandhya-path',
+ 'gayatri', 'poono', 'poonam', 'poonam-mahatmya',
+ 'chalisa', 'barahmasi', 'teesa', 'teesa-yantra', 'other',
   ]);
 
   const computeKeys = (item: Record<string, unknown>, fallbackIdx: number) => {

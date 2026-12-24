@@ -33,7 +33,7 @@ export interface VerseSteekCommentary {
 // Specialized Steek repository for sacred Nitnem Gutka & Kabir Bani
 export const NITNEM_STEEK_DATA: Record<string, Partial<VerseSteekCommentary>> = {
   // Morning Mangalacharan & Vandana
-  'prabhat-2': {
+ 'prabhat-2': {
     contextAndSatire: {
       hi: 'सतगुरु कबीर साहेब का यह मंगलाचरण बाह्य आडंबरों और पाखंडों पर गहरा कटाक्ष है। सतगुरु कबीर साहेब फरमाते हैं कि ईश्वर किसी तीर्थ, पत्थर या मूर्ति में नहीं, बल्कि जीवात्मा के भीतर ही सत्यनाम के रूप में विद्यमान है।',
       pb: "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਇਹ ਮੰਗਲਾਚਰਨ ਬਾਹਰੀ ਕਰਮ-ਕਾਂਡਾਂ 'ਤੇ ਚੋਟ ਕਰਦਾ ਹੈ। ਪ੍ਰਭੂ ਬਾਹਰੀ ਤੀਰਥਾਂ ਵਿੱਚ ਨਹੀਂ, ਸਗੋਂ ਜੀਵ ਦੇ ਅੰਦਰ ਹੀ ਵਸਦਾ ਹੈ।",
@@ -50,7 +50,7 @@ export const NITNEM_STEEK_DATA: Record<string, Partial<VerseSteekCommentary>> = 
       en: 'Begin the dawn by relinquishing worldly anxieties and meditating upon Satyanaam in quiet devotion.'
     }
   },
-  'prabhat-1': {
+ 'prabhat-1': {
     contextAndSatire: {
       hi: 'यहाँ साहेब मिथ्या गुरुओं (जो केवल वेशभूषा और धन के लोभी हैं) की पोल खोलते हुए सच्चे पूर्ण सतगुरु की महिमा बताते हैं, जो भवसागर से पार उतारने का सामर्थ्य रखते हैं।',
       pb: 'ਇੱਥੇ ਸਾਹੇਬ ਝੂਠੇ ਭੇਖੀ ਗੁਰੂਆਂ ਦਾ ਖੰਡਨ ਕਰਦੇ ਹੋਏ ਪੂਰਨ ਸਤਗੁਰੂ ਦੀ ਮਹਿਮਾ ਪ੍ਰਗਟ ਕਰਦੇ ਹਨ।',
@@ -67,7 +67,7 @@ export const NITNEM_STEEK_DATA: Record<string, Partial<VerseSteekCommentary>> = 
       en: 'Recite with complete surrender of ego, seeking the protective grace of the Master.'
     }
   },
-  'sandhya-17-1': {
+ 'sandhya-17-1': {
     contextAndSatire: {
       hi: 'थाल में दीपक सजाकर की जाने वाली भौतिक आरती पर सतगुरु कबीर साहेब फरमाते हैं: सारा ब्रह्मांड जब निरंतर परमात्मा की आरती उतार रहा है, तो मनुष्य पीतल के दीपक से किसे प्रकाशित करेगा?',
       pb: 'ਬਾਹਰੀ ਦੀਵਿਆਂ ਵਾਲੀ ਆਰਤੀ ਦਾ ਖੰਡਨ: ਸਮੁੱਚੀ ਕਾਇਨਾਤ ਜਿਸ ਪ੍ਰਭੂ ਦੀ ਆਰਤੀ ਕਰ ਰਹੀ ਹੈ, ਉਸਨੂੰ ਦੀਵੇ ਦੀ ਕੀ ਲੋੜ?',
@@ -119,29 +119,29 @@ export function getVerseSteekCommentary(
   // Fallback / dynamic esoteric commentary based on verse themes & Kabir philosophy
   const defaultContextAndSatire = {
     hi: customSteek.contextAndSatire?.hi || 
-      `सतगुरु कबीर साहेब की यह वाणी साधक को संसार के नश्वर प्रपंच, माया के मोह और झूठे पाखंडों से सावधान करती है। सतगुरु कबीर साहेब दो टूक सत्य फरमाते हैं कि बिना आत्म-पहचान और सतगुरु के ज्ञान के मनुष्य जीवन व्यर्थ बीत जाता है।`,
+ `सतगुरु कबीर साहेब की यह वाणी साधक को संसार के नश्वर प्रपंच, माया के मोह और झूठे पाखंडों से सावधान करती है। सतगुरु कबीर साहेब दो टूक सत्य फरमाते हैं कि बिना आत्म-पहचान और सतगुरु के ज्ञान के मनुष्य जीवन व्यर्थ बीत जाता है।`,
     pb: customSteek.contextAndSatire?.pb ||
-      `ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਇਹ ਬਚਨ ਸੰਸਾਰ ਦੀ ਮਾਇਆ ਅਤੇ ਝੂਠੇ ਮੋਹ ਤੋਂ ਜਾਗਰੂਕ ਕਰਦਾ ਹੈ। ਆਤਮ-ਗਿਆਨ ਤੋਂ ਬਿਨਾਂ ਮਨੁੱਖਾ ਜੀਵਨ ਅਧੂਰਾ ਹੈ।`,
+ `ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਇਹ ਬਚਨ ਸੰਸਾਰ ਦੀ ਮਾਇਆ ਅਤੇ ਝੂਠੇ ਮੋਹ ਤੋਂ ਜਾਗਰੂਕ ਕਰਦਾ ਹੈ। ਆਤਮ-ਗਿਆਨ ਤੋਂ ਬਿਨਾਂ ਮਨੁੱਖਾ ਜੀਵਨ ਅਧੂਰਾ ਹੈ।`,
     en: customSteek.contextAndSatire?.en ||
-      `Satguru Kabir Saheb proclaims truth beyond worldly illusions, religious hypocrisy, and attachment to the transient body, awakening the soul to its eternal truth.`
+ `Satguru Kabir Saheb proclaims truth beyond worldly illusions, religious hypocrisy, and attachment to the transient body, awakening the soul to its eternal truth.`
   };
 
   const defaultEsotericSecret = {
     hi: customSteek.esotericSecret?.hi ||
-      `गूढ़ रहस्य: यह पद जीवात्मा (हंस) को काल निरंजन के बंधन से मुक्त होकर अमरलोक की ओर आरोहण करने का गुप्त संकेत देता है। श्वास-श्वास में नाम का सुमिरन ही इस भवसागर का बेड़ा पार लगाता है।`,
+ `गूढ़ रहस्य: यह पद जीवात्मा (हंस) को काल निरंजन के बंधन से मुक्त होकर अमरलोक की ओर आरोहण करने का गुप्त संकेत देता है। श्वास-श्वास में नाम का सुमिरन ही इस भवसागर का बेड़ा पार लगाता है।`,
     pb: customSteek.esotericSecret?.pb ||
-      `ਗੂੜ੍ਹ ਭੇਦ: ਇਹ ਪਾਵਨ ਪਦ ਜੀਵ-ਆਤਮਾ ਨੂੰ ਮਾਇਆ ਤੋਂ ਛੁਟਕਾਰਾ ਪਾ ਕੇ ਪਰਮ ਧਾਮ ਵੱਲ ਵਧਣ ਦਾ ਮਾਰਗ ਦਰਸਾਉਂਦਾ ਹੈ।`,
+ `ਗੂੜ੍ਹ ਭੇਦ: ਇਹ ਪਾਵਨ ਪਦ ਜੀਵ-ਆਤਮਾ ਨੂੰ ਮਾਇਆ ਤੋਂ ਛੁਟਕਾਰਾ ਪਾ ਕੇ ਪਰਮ ਧਾਮ ਵੱਲ ਵਧਣ ਦਾ ਮਾਰਗ ਦਰਸਾਉਂਦਾ ਹੈ।`,
     en: customSteek.esotericSecret?.en ||
-      `Esoteric Secret: This verse unlocks the inner science of soul liberation (Hansa Pad) from the web of Kaal-Maya through unbroken remembrance of the True Name.`
+ `Esoteric Secret: This verse unlocks the inner science of soul liberation (Hansa Pad) from the web of Kaal-Maya through unbroken remembrance of the True Name.`
   };
 
   const defaultSadhanaApplication = {
     hi: customSteek.sadhanaApplication?.hi ||
-      `साधना सूत्र: वाणी को केवल कंठ से न दोहराएँ, बल्कि इसके भाव को अंतःकरण में उतारें। दिनभर कर्म करते हुए भीतर 'सत्यनाम' की अखंड सुरति बनाए रखें।`,
+ `साधना सूत्र: वाणी को केवल कंठ से न दोहराएँ, बल्कि इसके भाव को अंतःकरण में उतारें। दिनभर कर्म करते हुए भीतर 'सत्यनाम' की अखंड सुरति बनाए रखें।`,
     pb: customSteek.sadhanaApplication?.pb ||
-      `ਸਾਧਨਾ ਕੁੰਜੀ: ਬਾਣੀ ਨੂੰ ਸਿਰਫ ਪੜ੍ਹੋ ਨਾ, ਸਗੋਂ ਜੀਵਨ ਵਿੱਚ ਅਪਣਾਓ ਅਤੇ ਹਰ ਸਾਹ ਨਾਲ ਸਿਮਰਨ ਕਰੋ।`,
+ `ਸਾਧਨਾ ਕੁੰਜੀ: ਬਾਣੀ ਨੂੰ ਸਿਰਫ ਪੜ੍ਹੋ ਨਾ, ਸਗੋਂ ਜੀਵਨ ਵਿੱਚ ਅਪਣਾਓ ਅਤੇ ਹਰ ਸਾਹ ਨਾਲ ਸਿਮਰਨ ਕਰੋ।`,
     en: customSteek.sadhanaApplication?.en ||
-      `Practical Sadhana: Do not merely chant the words; imbibe their essence into your consciousness and maintain remembrance (Surati) throughout daily tasks.`
+ `Practical Sadhana: Do not merely chant the words; imbibe their essence into your consciousness and maintain remembrance (Surati) throughout daily tasks.`
   };
 
   const bhavarthEn = verse.bhavarth?.en?.trim() || '';
@@ -162,7 +162,7 @@ export function getVerseSteekCommentary(
     verse.translationEn?.trim() ||
     (hasDistinctEnglishBhavarth ? bhavarthEn : '') ||
     (hasDistinctEnglishLines ? englishLinesText : '') ||
-    'Sacred divine verse of Satguru Kabir Saheb revealing the path of Truth and inner liberation.';
+ 'Sacred divine verse of Satguru Kabir Saheb revealing the path of Truth and inner liberation.';
 
   return {
     contextAndSatire: defaultContextAndSatire,

@@ -40,7 +40,7 @@ export const SLOT_40_HEADER = {
   hi: {
     title: 'आचार्य परंपरा व वंश बयालीस महिमा',
     subtitle:
-      "सतगुरु कबीर साहेब द्वारा चारों युगों में प्रवाहित सत्यनाम भक्ति एवं धनी धर्मदास साहेब जी की अटल 'वंश बयालीस' गुरु परंपरा का प्रमाणिक परिचय।",
+ "सतगुरु कबीर साहेब द्वारा चारों युगों में प्रवाहित सत्यनाम भक्ति एवं धनी धर्मदास साहेब जी की अटल 'वंश बयालीस' गुरु परंपरा का प्रमाणिक परिचय।",
     fourYugaHeading: 'चारों युगों में सतगुरु साहेब का प्राकट्य एवं अखंड धारा',
     sakhiHeading: 'वंश बयालीस व गुरु महिमा की पावन साखियाँ',
     mahimaHeading: 'वंश बयालीस की पावन महिमा (४ प्रमुख अंग)',
@@ -55,7 +55,7 @@ export const SLOT_40_HEADER = {
   pb: {
     title: 'ਆਚਾਰੀਆ ਪਰੰਪਰਾ ਅਤੇ ਵੰਸ਼ ਬਿਆਲੀ ਮਹਿਮਾ',
     subtitle:
-      "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਵੱਲੋਂ ਚਾਰੇ ਜੁੱਗਾਂ ਵਿੱਚ ਪ੍ਰਵਾਹਿਤ ਸਤਯਨਾਮ ਭਗਤੀ ਅਤੇ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਜੀ ਦੀ ਅਟੱਲ 'ਵੰਸ਼ ਬਿਆਲੀ' ਗੁਰੂ ਪਰੰਪਰਾ ਦਾ ਪ੍ਰਮਾਣਿਕ ਪਰਿਚੈ।",
+ "ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਵੱਲੋਂ ਚਾਰੇ ਜੁੱਗਾਂ ਵਿੱਚ ਪ੍ਰਵਾਹਿਤ ਸਤਯਨਾਮ ਭਗਤੀ ਅਤੇ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਜੀ ਦੀ ਅਟੱਲ 'ਵੰਸ਼ ਬਿਆਲੀ' ਗੁਰੂ ਪਰੰਪਰਾ ਦਾ ਪ੍ਰਮਾਣਿਕ ਪਰਿਚੈ।",
     fourYugaHeading: 'ਚਾਰੇ ਜੁੱਗਾਂ ਵਿੱਚ ਸਤਗੁਰੂ ਸਾਹੇਬ ਦਾ ਪ੍ਰਕਾਸ਼ ਅਤੇ ਅਖੰਡ ਧਾਰਾ',
     sakhiHeading: 'ਵੰਸ਼ ਬਿਆਲੀ ਅਤੇ ਗੁਰੂ ਮਹਿਮਾ ਦੀਆਂ ਪਾਵਨ ਸਾਖੀਆਂ',
     mahimaHeading: 'ਵੰਸ਼ ਬਿਆਲੀ ਦੀ ਪਾਵਨ ਮਹਿਮਾ (੪ ਪ੍ਰਮੁੱਖ ਅੰਗ)',
@@ -70,7 +70,7 @@ export const SLOT_40_HEADER = {
   en: {
     title: 'Acharya Parampara & Vansh Bayalis Glory',
     subtitle:
-      "Authentic account of Satguru Kabir Saheb's eternal Satyanaam stream across the Four Yugas and the unbroken 42-generation Vansh Bayalis lineage from Dhani Dharmadas Saheb Ji.",
+ "Authentic account of Satguru Kabir Saheb's eternal Satyanaam stream across the Four Yugas and the unbroken 42-generation Vansh Bayalis lineage from Dhani Dharmadas Saheb Ji.",
     fourYugaHeading: 'Satguru Kabir Saheb Across the Four Yugas',
     sakhiHeading: 'Sacred Sakhis on Vansh Bayalis & Guru Glory',
     mahimaHeading: 'Glory of Vansh Bayalis (4 Sacred Pillars)',
@@ -173,16 +173,16 @@ export const VANSH_AUTHENTIC_SAKHIS: VanshSakhiItem[] = [
     },
     lines: {
       hi: [
-        'बयालीस वंश कीन्ह परवाना, नाम बिना नहिं हंस उबराना ।',
-        'जग में ज्योति जले अविनाशी, छूटे जीव जन्म चौरासी ॥',
+ 'बयालीस वंश कीन्ह परवाना, नाम बिना नहिं हंस उबराना ।',
+ 'जग में ज्योति जले अविनाशी, छूटे जीव जन्म चौरासी ॥',
       ],
       pb: [
-        'ਬਿਆਲੀਸ ਵੰਸ਼ ਕੀਨ੍ਹ ਪਰਵਾਨਾ, ਨਾਮ ਬਿਨਾ ਨਹਿਂ ਹੰਸ ਉਬਰਾਨਾ ।',
-        'ਜਗ ਮੇਂ ਜੋਤਿ ਜਲੇ ਅਵਿਨਾਸ਼ੀ, ਛੂਟੇ ਜੀਵ ਜਨਮ ਚੌਰਾਸੀ ॥',
+ 'ਬਿਆਲੀਸ ਵੰਸ਼ ਕੀਨ੍ਹ ਪਰਵਾਨਾ, ਨਾਮ ਬਿਨਾ ਨਹਿਂ ਹੰਸ ਉਬਰਾਨਾ ।',
+ 'ਜਗ ਮੇਂ ਜੋਤਿ ਜਲੇ ਅਵਿਨਾਸ਼ੀ, ਛੂਟੇ ਜੀਵ ਜਨਮ ਚੌਰਾਸੀ ॥',
       ],
       en: [
-        'Bayaalis vansh keenha parvaanaa, naam binaa nahin hans ubraanaa.',
-        'Jag men jyoti jale avinaashi, chhoote jeev janam chauraasi.',
+ 'Bayaalis vansh keenha parvaanaa, naam binaa nahin hans ubraanaa.',
+ 'Jag men jyoti jale avinaashi, chhoote jeev janam chauraasi.',
       ],
     },
     bhavarth: {
@@ -200,16 +200,16 @@ export const VANSH_AUTHENTIC_SAKHIS: VanshSakhiItem[] = [
     },
     lines: {
       hi: [
-        'सत्यनाम के परस ते, मिटे सकल भ्रम सूल ।',
-        'बयालीस वंश प्रकाशिया, सतगुरु चरण के मूल ॥',
+ 'सत्यनाम के परस ते, मिटे सकल भ्रम सूल ।',
+ 'बयालीस वंश प्रकाशिया, सतगुरु चरण के मूल ॥',
       ],
       pb: [
-        'ਸਤਯਨਾਮ ਕੇ ਪਰਸ ਤੇ, ਮਿਟੇ ਸਕਲ ਭ੍ਰਮ ਸੂਲ ।',
-        'ਬਿਆਲੀਸ ਵੰਸ਼ ਪ੍ਰਕਾਸ਼ਿਆ, ਸਤਗੁਰੂ ਚਰਨ ਕੇ ਮੂਲ ॥',
+ 'ਸਤਯਨਾਮ ਕੇ ਪਰਸ ਤੇ, ਮਿਟੇ ਸਕਲ ਭ੍ਰਮ ਸੂਲ ।',
+ 'ਬਿਆਲੀਸ ਵੰਸ਼ ਪ੍ਰਕਾਸ਼ਿਆ, ਸਤਗੁਰੂ ਚਰਨ ਕੇ ਮੂਲ ॥',
       ],
       en: [
-        'Satyanaam ke paras te, mite sakal bhram sool.',
-        'Bayaalis vansh prakaashiyaa, satguru charan ke mool.',
+ 'Satyanaam ke paras te, mite sakal bhram sool.',
+ 'Bayaalis vansh prakaashiyaa, satguru charan ke mool.',
       ],
     },
     bhavarth: {
@@ -227,16 +227,16 @@ export const VANSH_AUTHENTIC_SAKHIS: VanshSakhiItem[] = [
     },
     lines: {
       hi: [
-        'सतयुग सतसुकृत कहे, त्रेता नाम मुनीन्द्र ।',
-        'द्वापर करुणामय कहे, कलि में नाम कबीन्द्र ॥',
+ 'सतयुग सतसुकृत कहे, त्रेता नाम मुनीन्द्र ।',
+ 'द्वापर करुणामय कहे, कलि में नाम कबीन्द्र ॥',
       ],
       pb: [
-        'ਸਤਯੁਗ ਸਤਸੁਕ੍ਰਿਤ ਕਹੇ, ਤ੍ਰੇਤਾ ਨਾਮ ਮੁਨੀਂਦਰ ।',
-        'ਦੁਆਪਰ ਕਰੁਣਾਮਯ ਕਹੇ, ਕਲਿ ਮੇਂ ਨਾਮ ਕਬੀਂਦਰ ॥',
+ 'ਸਤਯੁਗ ਸਤਸੁਕ੍ਰਿਤ ਕਹੇ, ਤ੍ਰੇਤਾ ਨਾਮ ਮੁਨੀਂਦਰ ।',
+ 'ਦੁਆਪਰ ਕਰੁਣਾਮਯ ਕਹੇ, ਕਲਿ ਮੇਂ ਨਾਮ ਕਬੀਂਦਰ ॥',
       ],
       en: [
-        'Satyug Satsukrit kahe, Treta naam Munindra.',
-        'Dwapar Karunamay kahe, Kali men naam Kabindra.',
+ 'Satyug Satsukrit kahe, Treta naam Munindra.',
+ 'Dwapar Karunamay kahe, Kali men naam Kabindra.',
       ],
     },
     bhavarth: {

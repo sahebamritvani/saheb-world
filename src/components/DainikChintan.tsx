@@ -119,19 +119,19 @@ function buildInjectedChintanSeeds(): ChintanSeed[] {
         contemplationEssence: { hi: essenceHi, pb: essencePb, en: essenceEn },
         inquiryQuestions: {
           hi: [
-            'इस पावन वाणी का आज के दैनिक आचरण में क्या मुख्य संदेश है?',
-            'मन के किन विकारों या भ्रमों को छोड़कर हमें सहज सत्यनाम की ओर बढ़ना चाहिए?',
-            'आज के दिन हम इस उपदेश को अपने व्यवहार में कैसे उतार सकते हैं?',
+ 'इस पावन वाणी का आज के दैनिक आचरण में क्या मुख्य संदेश है?',
+ 'मन के किन विकारों या भ्रमों को छोड़कर हमें सहज सत्यनाम की ओर बढ़ना चाहिए?',
+ 'आज के दिन हम इस उपदेश को अपने व्यवहार में कैसे उतार सकते हैं?',
           ],
           pb: [
-            'ਇਸ ਪਾਵਨ ਬਾਣੀ ਦਾ ਅੱਜ ਦੇ ਰੋਜ਼ਾਨਾ ਆਚਰਣ ਵਿੱਚ ਕੀ ਮੁੱਖ ਸੰਦੇਸ਼ ਹੈ?',
-            'ਮਨ ਦੇ ਕਿਹੜੇ ਵਿਕਾਰਾਂ ਨੂੰ ਛੱਡ ਕੇ ਸਾਨੂੰ ਸਹਿਜ ਸਤਯਨਾਮ ਵੱਲ ਵਧਣਾ ਚਾਹੀਦਾ ਹੈ?',
-            'ਅੱਜ ਅਸੀਂ ਇਸ ਉਪਦੇਸ਼ ਨੂੰ ਆਪਣੇ ਵਿਵਹਾਰ ਵਿੱਚ ਕਿਵੇਂ ਅਪਣਾ ਸਕਦੇ ਹਾਂ?',
+ 'ਇਸ ਪਾਵਨ ਬਾਣੀ ਦਾ ਅੱਜ ਦੇ ਰੋਜ਼ਾਨਾ ਆਚਰਣ ਵਿੱਚ ਕੀ ਮੁੱਖ ਸੰਦੇਸ਼ ਹੈ?',
+ 'ਮਨ ਦੇ ਕਿਹੜੇ ਵਿਕਾਰਾਂ ਨੂੰ ਛੱਡ ਕੇ ਸਾਨੂੰ ਸਹਿਜ ਸਤਯਨਾਮ ਵੱਲ ਵਧਣਾ ਚਾਹੀਦਾ ਹੈ?',
+ 'ਅੱਜ ਅਸੀਂ ਇਸ ਉਪਦੇਸ਼ ਨੂੰ ਆਪਣੇ ਵਿਵਹਾਰ ਵਿੱਚ ਕਿਵੇਂ ਅਪਣਾ ਸਕਦੇ ਹਾਂ?',
           ],
           en: [
-            'What is the core message of this sacred verse for our daily conduct?',
-            'Which inner illusions or restlessness should we let go of to abide in Satyanaam?',
-            'How can we put this teaching into gentle practice today?',
+ 'What is the core message of this sacred verse for our daily conduct?',
+ 'Which inner illusions or restlessness should we let go of to abide in Satyanaam?',
+ 'How can we put this teaching into gentle practice today?',
           ],
         },
         sadhanaSankalp: { hi: sankalpHi, pb: sankalpPb, en: sankalpEn },
@@ -416,8 +416,8 @@ export const DainikChintan: React.FC<DainikChintanProps> = ({
     const formatted = journalEntries
       .map((entry, idx) => {
         let text = `प्रविष्टि #${idx + 1}\n` +
-          `• ${dateLabel}: ${entry.dateStr}\n` +
-          `• ${titleLabel}: ${entry.chintanTitle}\n`;
+ `• ${dateLabel}: ${entry.dateStr}\n` +
+ `• ${titleLabel}: ${entry.chintanTitle}\n`;
 
         if (entry.verse) {
           text += `• ${verseLabel}:\n${entry.verse}\n`;
@@ -513,7 +513,7 @@ ${bottom}`;
   };
 
   return (
-    <div
+ <div
       id="dainik-chintan-hub"
       style={{
         backgroundColor: theme.cardBg,
@@ -523,54 +523,54 @@ ${bottom}`;
       className="rounded-3xl border shadow-2xl overflow-hidden flex flex-col transition-all duration-300"
     >
       {/* Main Header & Tab Navigation */}
-      <div className="p-4 sm:p-6 border-b space-y-4" style={{ borderColor: theme.cardBorder }}>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div
+ <div className="p-4 sm:p-6 border-b space-y-4" style={{ borderColor: theme.cardBorder }}>
+ <div className="flex flex-wrap items-center justify-between gap-3">
+ <div className="flex items-center gap-3">
+ <div
               style={{
                 backgroundColor: 'rgba(245, 158, 11, 0.15)',
                 borderColor: '#F59E0B',
               }}
               className="w-12 h-12 rounded-2xl border-2 flex items-center justify-center shadow-inner shrink-0"
             >
-              <Feather className="w-6 h-6 text-amber-500 animate-pulse" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span
+ <Feather className="w-6 h-6 text-amber-500 animate-pulse" />
+ </div>
+ <div>
+ <div className="flex items-center gap-2">
+ <span
                   style={{ backgroundColor: theme.accentGoldLight, color: theme.sacredMaroon }}
                   className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border border-amber-400/30"
                 >
                   🌸 DAINIK CHINTAN
-                </span>
-                <span className="text-xs font-semibold" style={{ color: theme.textSecondary }}>
+ </span>
+ <span className="text-xs font-semibold" style={{ color: theme.textSecondary }}>
                   {selectedChintan.categoryTitle[language]}
-                </span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-black font-serif tracking-tight mt-0.5" style={{ color: theme.sacredMaroon }}>
+ </span>
+ </div>
+ <h2 className="text-xl sm:text-2xl font-black font-serif tracking-tight mt-0.5" style={{ color: theme.sacredMaroon }}>
                 {tr.title}
-              </h2>
-            </div>
-          </div>
+ </h2>
+ </div>
+ </div>
 
           {/* Quick Metrics & Actions */}
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+ <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             {/* Offline Ready Badge */}
-            <div
+ <div
               className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold shadow-xs"
             >
-              <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-              <span>
+ <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+ <span>
                 {language === 'pb'
                   ? '੧੦੦% ਆਫ਼ਲਾਈਨ ਡਾਇਰੀ'
                   : language === 'en'
                   ? '100% Offline Ready'
                   : '१००% ऑफ़लाइन सुरक्षित'}
-              </span>
-            </div>
+ </span>
+ </div>
 
             {/* Contemplation Streak */}
-            <div
+ <div
               style={{
                 backgroundColor: 'rgba(239, 68, 68, 0.1)',
                 borderColor: '#EF4444',
@@ -579,12 +579,12 @@ ${bottom}`;
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl border text-xs font-bold shadow-xs"
               title="Daily Contemplation Streak"
             >
-              <Flame className="w-4 h-4 text-orange-500" />
-              <span>{streakCount} {language === 'pb' ? 'ਦਿਨ ਪ੍ਰਵਾਹ' : language === 'en' ? 'days' : 'दिन प्रवाह'} 🔥</span>
-            </div>
+ <Flame className="w-4 h-4 text-orange-500" />
+ <span>{streakCount} {language === 'pb' ? 'ਦਿਨ ਪ੍ਰਵਾਹ' : language === 'en' ? 'days' : 'दिन प्रवाह'} 🔥</span>
+ </div>
 
             {/* Share Button */}
-            <button
+ <button
               type="button"
               onClick={handleShareChintan}
               style={{
@@ -594,21 +594,21 @@ ${bottom}`;
               className="px-3 py-1.5 rounded-2xl border text-xs font-bold flex items-center gap-1.5 hover:border-amber-500 transition cursor-pointer shadow-xs"
               title={tr.shareBtn}
             >
-              <Share2 className="w-3.5 h-3.5 text-amber-500" />
-              <span className="hidden sm:inline">{tr.shareBtn}</span>
-            </button>
-          </div>
-        </div>
+ <Share2 className="w-3.5 h-3.5 text-amber-500" />
+ <span className="hidden sm:inline">{tr.shareBtn}</span>
+ </button>
+ </div>
+ </div>
 
         {shareToast && (
-          <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-bold text-center">
+ <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-bold text-center">
             {shareToast}
-          </div>
+ </div>
         )}
 
         {/* Tab Navigation Controls */}
-        <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-2xl border bg-black/5 dark:bg-white/5" style={{ borderColor: theme.cardBorder }}>
-          <button
+ <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-2xl border bg-black/5 dark:bg-white/5" style={{ borderColor: theme.cardBorder }}>
+ <button
             type="button"
             onClick={() => setActiveTab('today')}
             style={{
@@ -617,11 +617,11 @@ ${bottom}`;
             }}
             className="px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs"
           >
-            <BookOpen className="w-3.5 h-3.5" />
-            <span>{tr.tabToday}</span>
-          </button>
+ <BookOpen className="w-3.5 h-3.5" />
+ <span>{tr.tabToday}</span>
+ </button>
 
-          <button
+ <button
             type="button"
             onClick={() => setActiveTab('timer')}
             style={{
@@ -630,11 +630,11 @@ ${bottom}`;
             }}
             className="px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs"
           >
-            <Timer className="w-3.5 h-3.5" />
-            <span>{tr.tabTimer}</span>
-          </button>
+ <Timer className="w-3.5 h-3.5" />
+ <span>{tr.tabTimer}</span>
+ </button>
 
-          <button
+ <button
             type="button"
             onClick={() => setActiveTab('journal')}
             style={{
@@ -643,11 +643,11 @@ ${bottom}`;
             }}
             className="px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs"
           >
-            <Edit3 className="w-3.5 h-3.5" />
-            <span>{tr.tabJournal} ({journalEntries.length})</span>
-          </button>
+ <Edit3 className="w-3.5 h-3.5" />
+ <span>{tr.tabJournal} ({journalEntries.length})</span>
+ </button>
 
-          <button
+ <button
             type="button"
             onClick={() => setActiveTab('wheel')}
             style={{
@@ -656,11 +656,11 @@ ${bottom}`;
             }}
             className="px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs"
           >
-            <Layers className="w-3.5 h-3.5" />
-            <span>{tr.tabWheel}</span>
-          </button>
+ <Layers className="w-3.5 h-3.5" />
+ <span>{tr.tabWheel}</span>
+ </button>
 
-          <button
+ <button
             type="button"
             onClick={() => setActiveTab('das-sutra')}
             style={{
@@ -669,45 +669,45 @@ ${bottom}`;
             }}
             className="px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs"
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-            <span>{language === 'pb' ? '੧੦ ਸਤਯ ਵਚਨ' : language === 'en' ? '10 Truth Sutras' : '१० सत्य वचन सूत्र'}</span>
-          </button>
-        </div>
-      </div>
+ <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+ <span>{language === 'pb' ? '੧੦ ਸਤਯ ਵਚਨ' : language === 'en' ? '10 Truth Sutras' : '१० सत्य वचन सूत्र'}</span>
+ </button>
+ </div>
+ </div>
 
       {/* TAB 1: TODAY'S CONTEMPLATION & INQUIRY */}
       {activeTab === 'today' && (
-        <div className="p-4 sm:p-6 space-y-6">
+ <div className="p-4 sm:p-6 space-y-6">
           {/* Admin-Injected Custom Contemplations Selector (Slot #20) */}
           {injectedChintanList.length > 0 && (
-            <div
+ <div
               style={{
                 backgroundColor: 'rgba(245, 158, 11, 0.08)',
                 borderColor: 'rgba(217, 119, 6, 0.35)',
               }}
               className="p-3.5 rounded-2xl border space-y-2"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-extrabold text-amber-800 dark:text-amber-300 font-serif">
+ <div className="flex items-center justify-between gap-2">
+ <span className="text-xs font-extrabold text-amber-800 dark:text-amber-300 font-serif">
                   {language === 'pb'
                     ? `✨ ਵਿਸ਼ੇਸ਼ ਸੰਕਲਿਤ ਮਨਨ (${injectedChintanList.length})`
                     : language === 'en'
                     ? `✨ Custom Contemplations (${injectedChintanList.length})`
                     : `✨ विशेष संकलित मनन (${injectedChintanList.length})`}
-                </span>
-                <button
+ </span>
+ <button
                   type="button"
                   onClick={() => setSelectedChintan(getTodayChintan())}
                   className="text-[11px] font-bold underline text-amber-700 dark:text-amber-300 cursor-pointer"
                 >
                   {language === 'pb' ? 'ਅੱਜ ਦਾ ਮਨਨ' : language === 'en' ? "Today's Default" : 'आज का मूल चिंतन'}
-                </button>
-              </div>
-              <div className="flex flex-wrap gap-2">
+ </button>
+ </div>
+ <div className="flex flex-wrap gap-2">
                 {injectedChintanList.map((seed) => {
                   const isActive = selectedChintan.id === seed.id;
                   return (
-                    <button
+ <button
                       key={seed.id}
                       type="button"
                       onClick={() => setSelectedChintan(seed)}
@@ -719,36 +719,36 @@ ${bottom}`;
                       className="px-3 py-1.5 rounded-xl border text-xs font-bold font-serif transition cursor-pointer shadow-2xs"
                     >
                       {seed.title[language]}
-                    </button>
+ </button>
                   );
                 })}
-              </div>
-            </div>
+ </div>
+ </div>
           )}
 
           {/* Main Contemplation Banner */}
-          <div
+ <div
             style={{
               backgroundColor: theme.bgSecondary,
               borderColor: theme.borderOrnament,
             }}
             className="p-5 sm:p-7 rounded-3xl border-2 shadow-md space-y-4"
           >
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-black px-3 py-1 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+ <div className="flex items-center justify-between">
+ <span className="text-xs font-black px-3 py-1 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30">
                 {selectedChintan.categoryTitle[language]}
-              </span>
-              <span className="text-xs font-semibold" style={{ color: theme.textSecondary }}>
+ </span>
+ <span className="text-xs font-semibold" style={{ color: theme.textSecondary }}>
                 {language === 'pb' ? 'ਦਿਨ' : language === 'en' ? 'Day' : 'दिवस'} #{selectedChintan.dayNumber}
-              </span>
-            </div>
+ </span>
+ </div>
 
-            <h3 className="text-xl sm:text-2xl font-black font-serif tracking-wide" style={{ color: theme.sacredMaroon }}>
+ <h3 className="text-xl sm:text-2xl font-black font-serif tracking-wide" style={{ color: theme.sacredMaroon }}>
               {selectedChintan.title[language]}
-            </h3>
+ </h3>
 
             {/* Sacred Couplet via UnifiedDohaCard */}
-            <UnifiedDohaCard
+ <UnifiedDohaCard
               id={`chintan-${selectedChintan.id}`}
               verseNumber={selectedChintan.dayNumber}
               badgeLabel={selectedChintan.categoryTitle}
@@ -757,42 +757,42 @@ ${bottom}`;
             />
 
             {/* Core Teaching & Deep Contemplation */}
-            <div className="space-y-3 pt-2">
-              <div className="space-y-1">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+ <div className="space-y-3 pt-2">
+ <div className="space-y-1">
+ <span className="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">
                   {language === 'pb' ? '💡 ਮੁੱਖ ਅਧਿਆਤਮਿਕ ਮਰਮ:' : language === 'en' ? '💡 Core Spiritual Essence:' : '💡 मुख्य आध्यात्मिक मर्म:'}
-                </span>
-                <p className="text-sm sm:text-base font-medium leading-relaxed" style={{ color: theme.textPrimary }}>
+ </span>
+ <p className="text-sm sm:text-base font-medium leading-relaxed" style={{ color: theme.textPrimary }}>
                   {selectedChintan.coreTeaching[language]}
-                </p>
-              </div>
+ </p>
+ </div>
 
-              <div
+ <div
                 style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
                 className="p-4 rounded-xl border text-xs sm:text-sm leading-relaxed"
               >
-                <strong className="block mb-1 text-amber-700 dark:text-amber-300">
+ <strong className="block mb-1 text-amber-700 dark:text-amber-300">
                   {language === 'pb' ? 'ਗੂੜ੍ਹਾ ਅੰਤਰਮੁਖੀ ਚਿੰਤਨ:' : language === 'en' ? 'Deep Contemplative Inquiry:' : 'गहन अंतर्मुखी चिंतन:'}
-                </strong>
-                <p style={{ color: theme.textSecondary }}>
+ </strong>
+ <p style={{ color: theme.textSecondary }}>
                   {selectedChintan.contemplationEssence[language]}
-                </p>
-              </div>
-            </div>
-          </div>
+ </p>
+ </div>
+ </div>
+ </div>
 
           {/* 3 DEEP SELF-INQUIRY QUESTIONS */}
-          <div className="space-y-3">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-amber-500" />
-              <h4 className="text-base sm:text-lg font-bold font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="space-y-3">
+ <div className="flex items-center gap-2">
+ <Sparkles className="w-5 h-5 text-amber-500" />
+ <h4 className="text-base sm:text-lg font-bold font-serif" style={{ color: theme.sacredMaroon }}>
                 {tr.inquiryHeading}
-              </h4>
-            </div>
+ </h4>
+ </div>
 
-            <div className="space-y-3">
+ <div className="space-y-3">
               {selectedChintan.inquiryQuestions[language].map((q, idx) => (
-                <div
+ <div
                   key={idx}
                   style={{
                     backgroundColor: theme.bgSecondary,
@@ -800,15 +800,15 @@ ${bottom}`;
                   }}
                   className="p-4 rounded-2xl border space-y-2"
                 >
-                  <div className="flex items-start gap-2.5">
-                    <span className="w-6 h-6 rounded-full bg-amber-500 text-stone-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
+ <div className="flex items-start gap-2.5">
+ <span className="w-6 h-6 rounded-full bg-amber-500 text-stone-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
                       {idx + 1}
-                    </span>
-                    <p className="text-sm font-semibold leading-snug" style={{ color: theme.textPrimary }}>
+ </span>
+ <p className="text-sm font-semibold leading-snug" style={{ color: theme.textPrimary }}>
                       {q}
-                    </p>
-                  </div>
-                  <input
+ </p>
+ </div>
+ <input
                     type="text"
                     placeholder={language === 'pb' ? 'ਤੁਹਾਡਾ ਉੱਤਰ / ਅੰਤਰਦ੍ਰਿਸ਼ਟੀ...' : language === 'en' ? 'Your inner reflection / answer...' : 'आपका उत्तर / अंतर्दृष्टि...'}
                     value={inquiryAnswers[idx] || ''}
@@ -820,27 +820,27 @@ ${bottom}`;
                     className="w-full px-3.5 py-2 rounded-xl border text-xs sm:text-sm bg-white dark:bg-stone-900 focus:outline-none focus:border-amber-500 transition"
                     style={{ borderColor: theme.cardBorder }}
                   />
-                </div>
+ </div>
               ))}
-            </div>
-          </div>
+ </div>
+ </div>
 
           {/* DAILY SANKALP (RESOLVE) */}
-          <div
+ <div
             style={{
               backgroundColor: isSankalpDone ? 'rgba(34, 197, 94, 0.1)' : 'rgba(245, 158, 11, 0.1)',
               borderColor: isSankalpDone ? '#22C55E' : '#F59E0B',
             }}
             className="p-5 rounded-2xl border-2 space-y-3"
           >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Heart className="w-4 h-4 text-red-500 animate-pulse" />
-                <span className="text-xs font-black uppercase tracking-wider text-amber-700 dark:text-amber-400">
+ <div className="flex items-center justify-between">
+ <div className="flex items-center gap-2">
+ <Heart className="w-4 h-4 text-red-500 animate-pulse" />
+ <span className="text-xs font-black uppercase tracking-wider text-amber-700 dark:text-amber-400">
                   {tr.sankalpHeading}
-                </span>
-              </div>
-              <button
+ </span>
+ </div>
+ <button
                 type="button"
                 onClick={() => {
                   const nextSankalp = !isSankalpDone;
@@ -851,30 +851,30 @@ ${bottom}`;
                   isSankalpDone ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-stone-950'
                 }`}
               >
-                <Check className="w-3.5 h-3.5" />
-                <span>{isSankalpDone ? (language === 'pb' ? 'ਸਵੀਕਾਰ ਕੀਤਾ ✓' : language === 'en' ? 'Accepted ✓' : 'स्वीकृत ✓') : tr.resolveAccept}</span>
-              </button>
-            </div>
+ <Check className="w-3.5 h-3.5" />
+ <span>{isSankalpDone ? (language === 'pb' ? 'ਸਵੀਕਾਰ ਕੀਤਾ ✓' : language === 'en' ? 'Accepted ✓' : 'स्वीकृत ✓') : tr.resolveAccept}</span>
+ </button>
+ </div>
 
-            <p className="text-sm sm:text-base font-serif italic font-bold leading-relaxed" style={{ color: theme.sacredMaroon }}>
-              "{selectedChintan.sadhanaSankalp[language]}"
-            </p>
-          </div>
+ <p className="text-sm sm:text-base font-serif italic font-bold leading-relaxed" style={{ color: theme.sacredMaroon }}>
+ "{selectedChintan.sadhanaSankalp[language]}"
+ </p>
+ </div>
 
           {/* QUICK REFLECTION NOTE PAD & SAVE */}
-          <div className="space-y-3 pt-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold" style={{ color: theme.textSecondary }}>
+ <div className="space-y-3 pt-2">
+ <div className="flex items-center justify-between">
+ <span className="text-xs font-bold" style={{ color: theme.textSecondary }}>
                 {language === 'pb' ? '📝 ਨਿੱਜੀ ਸਾਧਨਾ ਚਿੰਤਨ ਡਾਇਰੀ ਇੰਦਰਾਜ:' : language === 'en' ? '📝 Personal Spiritual Contemplation Entry:' : '📝 व्यक्तिगत साधना चिंतन डायरी प्रविष्टि:'}
-              </span>
+ </span>
               {isSavedRecently && (
-                <span className="text-xs font-bold text-emerald-600 animate-pulse">
+ <span className="text-xs font-bold text-emerald-600 animate-pulse">
                   {language === 'pb' ? 'ਸਫਲਤਾਪੂਰਵਕ ਸੰਭਾਲਿਆ ਗਿਆ! ✓' : language === 'en' ? 'Successfully Saved! ✓' : 'सफलतापूर्वक सुरक्षित हो गया! ✓'}
-                </span>
+ </span>
               )}
-            </div>
+ </div>
 
-            <textarea
+ <textarea
               rows={3}
               value={reflectionText}
               onChange={(e) => {
@@ -887,18 +887,18 @@ ${bottom}`;
               style={{ borderColor: theme.cardBorder }}
             />
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <button
+ <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+ <button
                 type="button"
                 onClick={() => setActiveTab('timer')}
                 className="px-4 py-2.5 rounded-xl border text-xs font-bold flex items-center gap-2 hover:bg-black/5 cursor-pointer"
                 style={{ borderColor: theme.cardBorder }}
               >
-                <Timer className="w-4 h-4 text-amber-500" />
-                <span>{language === 'pb' ? 'ਸ਼ਾਂਤ ਧਿਆਨ ਟਾਈਮਰ ਸ਼ੁਰੂ ਕਰੋ' : language === 'en' ? 'Start Meditation Timer' : 'शांत ध्यान टाइमर शुरू करें'}</span>
-              </button>
+ <Timer className="w-4 h-4 text-amber-500" />
+ <span>{language === 'pb' ? 'ਸ਼ਾਂਤ ਧਿਆਨ ਟਾਈਮਰ ਸ਼ੁਰੂ ਕਰੋ' : language === 'en' ? 'Start Meditation Timer' : 'शांत ध्यान टाइमर शुरू करें'}</span>
+ </button>
 
-              <button
+ <button
                 type="button"
                 onClick={handleSaveJournalEntry}
                 style={{
@@ -907,29 +907,29 @@ ${bottom}`;
                 }}
                 className="px-6 py-3 rounded-2xl font-black text-sm flex items-center gap-2 shadow-lg active:scale-95 cursor-pointer transition hover:opacity-90"
               >
-                <Save className="w-4 h-4" />
-                <span>{tr.saveBtn}</span>
-              </button>
-            </div>
-          </div>
-        </div>
+ <Save className="w-4 h-4" />
+ <span>{tr.saveBtn}</span>
+ </button>
+ </div>
+ </div>
+ </div>
       )}
 
       {/* TAB 2: SILENT CONTEMPLATION & MEDITATION TIMER */}
       {activeTab === 'timer' && (
-        <div className="p-4 sm:p-6 space-y-6 text-center">
-          <div className="space-y-1">
-            <h3 className="text-xl sm:text-2xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="p-4 sm:p-6 space-y-6 text-center">
+ <div className="space-y-1">
+ <h3 className="text-xl sm:text-2xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
               {language === 'pb' ? 'ਸ਼ਾਂਤ ਚਿੰਤਨ ਤੇ ਧਿਆਨ ਸਾਧਨਾ' : language === 'en' ? 'Silent Contemplation & Meditation' : 'शांत चिंतन व ध्यान साधना'}
-            </h3>
-            <p className="text-xs sm:text-sm" style={{ color: theme.textSecondary }}>
+ </h3>
+ <p className="text-xs sm:text-sm" style={{ color: theme.textSecondary }}>
               {selectedChintan.meditationGuide[language]}
-            </p>
-          </div>
+ </p>
+ </div>
 
           {/* BREATHING LOTUS VISUALIZER */}
-          <div className="py-6 flex flex-col items-center justify-center">
-            <div
+ <div className="py-6 flex flex-col items-center justify-center">
+ <div
               style={{
                 backgroundColor: 'rgba(245, 158, 11, 0.1)',
                 borderColor: isTimerRunning ? '#F59E0B' : theme.cardBorder,
@@ -942,30 +942,30 @@ ${bottom}`;
                   : ''
               }`}
             >
-              <div className="text-4xl sm:text-5xl font-black font-mono tracking-wider" style={{ color: theme.sacredMaroon }}>
+ <div className="text-4xl sm:text-5xl font-black font-mono tracking-wider" style={{ color: theme.sacredMaroon }}>
                 {formatTimer(timeRemaining)}
-              </div>
+ </div>
 
-              <div className="mt-2 text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">
+ <div className="mt-2 text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">
                 {isTimerRunning
                   ? timerStage === 'inhale'
                     ? (language === 'pb' ? 'ਸੁਆਸ ਅੰਦਰ ਲਓ • "ਸਤਯ"' : language === 'en' ? 'Inhale • "Satya"' : 'श्वास अंदर लें • "सत्य"')
                     : (language === 'pb' ? 'ਸੁਆਸ ਛੱਡੋ • "ਨਾਮ"' : language === 'en' ? 'Exhale • "Naam"' : 'श्वास छोड़ें • "नाम"')
                   : (language === 'pb' ? 'ਸ਼ਾਂਤ ਬੈਠੋ' : language === 'en' ? 'Sit Quietly' : 'शांत बैठें')}
-              </div>
+ </div>
 
-              <div className="text-xs opacity-70 mt-1">
+ <div className="text-xs opacity-70 mt-1">
                 {selectedChintan.title[language]}
-              </div>
-            </div>
-          </div>
+ </div>
+ </div>
+ </div>
 
           {/* TIMER PRESET CONTROLS */}
-          <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="space-y-2">
+ <span className="text-xs font-bold uppercase tracking-wider font-serif" style={{ color: theme.sacredMaroon }}>
               {language === 'pb' ? 'ਧਿਆਨ ਸਮਾਂ ਚੁਣੋ:' : language === 'en' ? 'Select Duration:' : 'ध्यान समय चुनें:'}
-            </span>
-            <div className="flex flex-wrap items-center justify-center gap-2">
+ </span>
+ <div className="flex flex-wrap items-center justify-center gap-2">
               {[
                 { label: '10m', sec: 600 },
                 { label: '15m', sec: 900 },
@@ -974,7 +974,7 @@ ${bottom}`;
                 { label: '45m', sec: 2700 },
                 { label: '60m', sec: 3600 },
               ].map((p) => (
-                <button
+ <button
                   key={p.sec}
                   type="button"
                   onClick={() => handleStartTimer(p.sec)}
@@ -986,24 +986,24 @@ ${bottom}`;
                   style={{ borderColor: theme.cardBorder }}
                 >
                   {p.label}
-                </button>
+ </button>
               ))}
-            </div>
-          </div>
+ </div>
+ </div>
 
           {/* ACTION BUTTONS */}
-          <div className="flex items-center justify-center gap-3 pt-2">
+ <div className="flex items-center justify-center gap-3 pt-2">
             {isTimerRunning ? (
-              <button
+ <button
                 type="button"
                 onClick={handlePauseTimer}
                 className="px-6 py-3 rounded-2xl bg-amber-500 text-stone-950 font-black text-sm flex items-center gap-2 shadow-lg cursor-pointer"
               >
-                <Pause className="w-4 h-4" />
-                <span>विराम (Pause)</span>
-              </button>
+ <Pause className="w-4 h-4" />
+ <span>विराम (Pause)</span>
+ </button>
             ) : (
-              <button
+ <button
                 type="button"
                 onClick={() => setIsTimerRunning(true)}
                 style={{
@@ -1012,22 +1012,22 @@ ${bottom}`;
                 }}
                 className="px-6 py-3 rounded-2xl font-black text-sm flex items-center gap-2 shadow-lg cursor-pointer"
               >
-                <Play className="w-4 h-4" />
-                <span>आरंभ करें (Start)</span>
-              </button>
+ <Play className="w-4 h-4" />
+ <span>आरंभ करें (Start)</span>
+ </button>
             )}
 
-            <button
+ <button
               type="button"
               onClick={handleResetTimer}
               className="p-3 rounded-2xl border flex items-center justify-center hover:bg-black/5 cursor-pointer"
               style={{ borderColor: theme.cardBorder }}
               title="Reset Timer"
             >
-              <RotateCcw className="w-4 h-4 text-stone-500" />
-            </button>
+ <RotateCcw className="w-4 h-4 text-stone-500" />
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={() => {
                 try {
@@ -1038,32 +1038,32 @@ ${bottom}`;
               style={{ borderColor: theme.cardBorder }}
               title="Ring Sacred Chime"
             >
-              <Volume2 className="w-4 h-4 text-amber-500" />
-            </button>
-          </div>
-        </div>
+ <Volume2 className="w-4 h-4 text-amber-500" />
+ </button>
+ </div>
+ </div>
       )}
 
       {/* TAB 3: CONTEMPLATION JOURNAL HISTORY */}
       {activeTab === 'journal' && (
-        <div className="p-4 sm:p-6 space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 className="text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="p-4 sm:p-6 space-y-6">
+ <div className="flex flex-wrap items-center justify-between gap-2">
+ <div>
+ <h3 className="text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
                 {language === 'pb' ? 'ਸਾਧਨਾ ਚਿੰਤਨ ਡਾਇਰੀ' : language === 'en' ? 'Sadhana Contemplation Journal' : 'साधना आत्म-चिंतन डायरी'}
-              </h3>
-              <p className="text-xs" style={{ color: theme.textSecondary }}>
+ </h3>
+ <p className="text-xs" style={{ color: theme.textSecondary }}>
                 {language === 'pb' 
                   ? `ਕੁੱਲ ${journalEntries.length} ਪਾਵਨ ਚਿੰਤਨ ਪ੍ਰਵਿਸ਼ਟੀਆਂ ਸੁਰੱਖਿਅਤ` 
                   : language === 'en' 
                   ? `Total ${journalEntries.length} sacred reflections saved` 
                   : `कुल ${journalEntries.length} पावन चिंतन प्रविष्टियाँ सुरक्षित`}
-              </p>
-            </div>
+ </p>
+ </div>
             
-            <div className="flex items-center gap-2">
+ <div className="flex items-center gap-2">
               {journalEntries.length > 0 && (
-                <button
+ <button
                   type="button"
                   onClick={handleExportJournal}
                   style={{
@@ -1074,12 +1074,12 @@ ${bottom}`;
                   className="px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 shadow-xs hover:border-amber-500/50 cursor-pointer transition"
                   title={language === 'pb' ? 'ਡਾਇਰੀ ਡਾਊਨਲੋਡ ਕਰੋ' : language === 'en' ? 'Download Journal' : 'डायरी डाउनलोड करें'}
                 >
-                  <Download className="w-3.5 h-3.5 text-amber-600" />
-                  <span>{language === 'pb' ? 'ਡਾਊਨਲੋਡ' : language === 'en' ? 'Download' : 'डायरी डाउनलोड'}</span>
-                </button>
+ <Download className="w-3.5 h-3.5 text-amber-600" />
+ <span>{language === 'pb' ? 'ਡਾਊਨਲੋਡ' : language === 'en' ? 'Download' : 'डायरी डाउनलोड'}</span>
+ </button>
               )}
 
-              <button
+ <button
                 type="button"
                 onClick={() => setActiveTab('today')}
                 style={{
@@ -1088,121 +1088,121 @@ ${bottom}`;
                 }}
                 className="px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer"
               >
-                <Edit3 className="w-3.5 h-3.5" />
-                <span>{language === 'pb' ? 'ਨਵਾਂ ਚਿੰਤਨ ਲਿਖੋ' : language === 'en' ? 'New Reflection' : 'नया चिंतन लिखें'}</span>
-              </button>
-            </div>
-          </div>
+ <Edit3 className="w-3.5 h-3.5" />
+ <span>{language === 'pb' ? 'ਨਵਾਂ ਚਿੰਤਨ ਲਿਖੋ' : language === 'en' ? 'New Reflection' : 'नया चिंतन लिखें'}</span>
+ </button>
+ </div>
+ </div>
 
           {journalEntries.length === 0 ? (
-            <div
+ <div
               style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
               className="p-8 rounded-3xl border text-center space-y-3"
             >
-              <div className="text-4xl">📖</div>
-              <p className="text-sm font-semibold" style={{ color: theme.textSecondary }}>
+ <div className="text-4xl">📖</div>
+ <p className="text-sm font-semibold" style={{ color: theme.textSecondary }}>
                 {language === 'pb'
                   ? 'ਅਜੇ ਤੱਕ ਕੋਈ ਚਿੰਤਨ ਡਾਇਰੀ ਇੰਦਰਾਜ ਨਹੀਂ ਲਿਖਿਆ ਗਿਆ। ਅੱਜ ਦਾ ਚਿੰਤਨ ਪੜ੍ਹ ਕੇ ਆਪਣੇ ਵਿਚਾਰ ਸੰਭਾਲੋ।'
                   : language === 'en'
                   ? 'No contemplation journal entries yet. Read today’s contemplation and save your inner reflections offline.'
                   : 'अभी तक कोई चिंतन डायरी प्रविष्टि नहीं लिखी गई है। आज का चिंतन पढ़कर अपने भाव दर्ज करें।'}
-              </p>
-              <button
+ </p>
+ <button
                 type="button"
                 onClick={() => setActiveTab('today')}
                 className="px-4 py-2 rounded-xl bg-amber-500 text-stone-950 text-xs font-bold shadow-md cursor-pointer"
               >
                 {language === 'pb' ? 'ਅੱਜ ਦਾ ਚਿੰਤਨ ਸ਼ੁਰੂ ਕਰੋ' : language === 'en' ? 'Start Today’s Contemplation' : 'आज का चिंतन शुरू करें'}
-              </button>
-            </div>
+ </button>
+ </div>
           ) : (
-            <div className="space-y-4">
+ <div className="space-y-4">
               {journalEntries.map((entry) => (
-                <div
+ <div
                   key={entry.id}
                   style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
                   className="p-5 rounded-2xl border space-y-3 shadow-xs"
                 >
-                  <div className="flex items-center justify-between border-b pb-2" style={{ borderColor: theme.cardBorder }}>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-black text-amber-600 dark:text-amber-400">
+ <div className="flex items-center justify-between border-b pb-2" style={{ borderColor: theme.cardBorder }}>
+ <div className="flex items-center gap-2">
+ <span className="text-xs font-black text-amber-600 dark:text-amber-400">
                         {entry.dateStr}
-                      </span>
-                      <span>•</span>
-                      <strong className="text-sm font-bold" style={{ color: theme.sacredMaroon }}>
+ </span>
+ <span>•</span>
+ <strong className="text-sm font-bold" style={{ color: theme.sacredMaroon }}>
                         {entry.chintanTitle}
-                      </strong>
-                    </div>
+ </strong>
+ </div>
 
-                    <button
+ <button
                       type="button"
                       onClick={() => handleDeleteJournalEntry(entry.id)}
                       className="text-stone-400 hover:text-red-500 p-1 cursor-pointer"
                       title="Delete Entry"
                     >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
+ <Trash2 className="w-4 h-4" />
+ </button>
+ </div>
 
                   {entry.verse && (
-                    <p className="text-xs italic font-serif text-amber-800 dark:text-amber-300">
-                      "{entry.verse}"
-                    </p>
+ <p className="text-xs italic font-serif text-amber-800 dark:text-amber-300">
+ "{entry.verse}"
+ </p>
                   )}
 
                   {entry.reflectionText && (
-                    <p className="text-xs sm:text-sm leading-relaxed" style={{ color: theme.textPrimary }}>
+ <p className="text-xs sm:text-sm leading-relaxed" style={{ color: theme.textPrimary }}>
                       {entry.reflectionText}
-                    </p>
+ </p>
                   )}
 
                   {entry.answers && Object.keys(entry.answers).length > 0 && (
-                    <div className="space-y-1 pt-1 text-xs" style={{ color: theme.textSecondary }}>
-                      <span className="font-bold">प्रश्नोत्तरी उत्तर:</span>
+ <div className="space-y-1 pt-1 text-xs" style={{ color: theme.textSecondary }}>
+ <span className="font-bold">प्रश्नोत्तरी उत्तर:</span>
                       {Object.entries(entry.answers).map(([qIdx, ans]) => (
-                        <div key={qIdx} className="pl-2 border-l-2 border-amber-500">
-                          <strong>प्रश्न {Number(qIdx) + 1}:</strong> {ans}
-                        </div>
+ <div key={qIdx} className="pl-2 border-l-2 border-amber-500">
+ <strong>प्रश्न {Number(qIdx) + 1}:</strong> {ans}
+ </div>
                       ))}
-                    </div>
+ </div>
                   )}
 
                   {entry.sankalpAccepted && (
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-600">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>साधना संकल्प पूर्णतः स्वीकृत व समर्पित</span>
-                    </div>
+ <div className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-600">
+ <CheckCircle2 className="w-3.5 h-3.5" />
+ <span>साधना संकल्प पूर्णतः स्वीकृत व समर्पित</span>
+ </div>
                   )}
-                </div>
+ </div>
               ))}
-            </div>
+ </div>
           )}
-        </div>
+ </div>
       )}
 
       {/* TAB 4: 30-DAY CONTEMPLATION WHEEL */}
       {activeTab === 'wheel' && (
-        <div className="p-4 sm:p-6 space-y-6">
-          <div className="text-center space-y-1">
-            <h3 className="text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="p-4 sm:p-6 space-y-6">
+ <div className="text-center space-y-1">
+ <h3 className="text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
               {language === 'pb' ? '੩੦-ਦਿਨਾ ਚਿੰਤਨ ਸੋਪਾਨ ਚੱਕਰ' : language === 'en' ? '30-Day Contemplation Journey Wheel' : '३०-दिवसीय चिंतन सोपान चक्र'}
-            </h3>
-            <p className="text-xs sm:text-sm font-serif" style={{ color: theme.textSecondary }}>
+ </h3>
+ <p className="text-xs sm:text-sm font-serif" style={{ color: theme.textSecondary }}>
               {language === 'pb' 
                 ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਾਣੀ ਦੇ ਵੱਖ-ਵੱਖ ਅੰਗਾਂ ਤੇ ਆਧਾਰਿਤ ਗੂੜ੍ਹ ਆਤਮ-ਮੰਥਨ ਸੂਤਰ' 
                 : language === 'en' 
                 ? 'Deep contemplative verses grounded in the eternal wisdom of Satguru Kabir Saheb' 
                 : 'सतगुरु कबीर साहेब की अमर वाणी के विभिन्न अध्यायों पर आधारित गहन आत्म-मंथन सूत्र'}
-            </p>
-          </div>
+ </p>
+ </div>
 
           {/* Categorized Themes Grid (Includes Custom Admin Slot #20 Seeds + 30-Day Wheel) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {[...injectedChintanList, ...DAINIK_CHINTAN_LIST].map((seed) => {
               const isCurrent = seed.id === selectedChintan.id;
 
               return (
-                <div
+ <div
                   key={seed.id}
                   onClick={() => {
                     setSelectedChintan(seed);
@@ -1216,45 +1216,45 @@ ${bottom}`;
                     isCurrent ? 'ring-2 ring-amber-500/40' : ''
                   }`}
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+ <div className="flex items-center justify-between">
+ <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30">
                       {seed.categoryTitle[language]}
-                    </span>
-                    <span className="text-xs font-bold opacity-60">
+ </span>
+ <span className="text-xs font-bold opacity-60">
                       {language === 'pb' ? `ਦਿਨ ${seed.dayNumber}` : language === 'en' ? `Day ${seed.dayNumber}` : `दिवस ${seed.dayNumber}`}
-                    </span>
-                  </div>
+ </span>
+ </div>
 
-                  <h4 className="text-base font-bold font-serif" style={{ color: theme.sacredMaroon }}>
+ <h4 className="text-base font-bold font-serif" style={{ color: theme.sacredMaroon }}>
                     {seed.title[language]}
-                  </h4>
+ </h4>
 
-                  <p className="text-xs line-clamp-2 leading-relaxed" style={{ color: theme.textSecondary }}>
+ <p className="text-xs line-clamp-2 leading-relaxed" style={{ color: theme.textSecondary }}>
                     {seed.coreTeaching[language]}
-                  </p>
+ </p>
 
-                  <div className="flex items-center justify-between pt-1 text-xs font-bold text-amber-600 dark:text-amber-400">
-                    <span>{language === 'pb' ? 'ਚਿੰਤਨ ਕਰੋ' : language === 'en' ? 'Contemplate' : 'चिंतन करें'}</span>
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </div>
-                </div>
+ <div className="flex items-center justify-between pt-1 text-xs font-bold text-amber-600 dark:text-amber-400">
+ <span>{language === 'pb' ? 'ਚਿੰਤਨ ਕਰੋ' : language === 'en' ? 'Contemplate' : 'चिंतन करें'}</span>
+ <ChevronRight className="w-3.5 h-3.5" />
+ </div>
+ </div>
               );
             })}
-          </div>
-        </div>
+ </div>
+ </div>
       )}
 
       {/* TAB 5: 10 SATYA VACHAN SUTRAS & DEEP ANALYSIS */}
       {activeTab === 'das-sutra' && (
-        <div className="p-2 sm:p-4 animate-in fade-in duration-300">
-          <GuruJiDasSutraView
+ <div className="p-2 sm:p-4 animate-in fade-in duration-300">
+ <GuruJiDasSutraView
             language={language}
             onChangeLanguage={onChangeLanguage}
             onOpenBlessing={onOpenBlessing}
           />
-        </div>
+ </div>
       )}
 
-    </div>
+ </div>
   );
 };

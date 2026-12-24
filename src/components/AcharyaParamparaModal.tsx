@@ -166,12 +166,12 @@ export const AcharyaParamparaModal: React.FC<AcharyaParamparaModalProps> = ({
   const currentLang = language === 'pb' ? 'pb' : language === 'en' ? 'en' : 'hi';
 
   const modalContent = (
-    <AnimatePresence>
-      <div
+ <AnimatePresence>
+ <div
         className="saheb-modal-backdrop bg-black/85 backdrop-blur-md"
         onClick={onClose}
       >
-        <motion.div
+ <motion.div
           initial={{ opacity: 0, scale: 0.94, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.94, y: 12 }}
@@ -179,75 +179,75 @@ export const AcharyaParamparaModal: React.FC<AcharyaParamparaModalProps> = ({
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="px-4 py-3 border-b border-amber-200 dark:border-zinc-800 bg-gradient-to-r from-amber-600 to-yellow-600 text-white flex items-center justify-between shrink-0">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-lg shadow-sm shrink-0">
-                🪷
-              </div>
-              <div className="min-w-0">
-                <h3 className="text-sm sm:text-base font-black font-serif text-white line-clamp-2 leading-tight">
+ <div className="px-4 py-3 border-b border-amber-200 dark:border-zinc-800 bg-gradient-to-r from-amber-600 to-yellow-600 text-white flex items-center justify-between shrink-0">
+ <div className="flex items-center gap-3 min-w-0">
+ <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-lg shadow-sm shrink-0">
+                
+ </div>
+ <div className="min-w-0">
+ <h3 className="text-sm sm:text-base font-black font-serif text-white line-clamp-2 leading-tight">
                   {language === 'pb' ? 'ਆਚਾਰੀਆ ਪਰੰਪਰਾ ਅਤੇ ਵੰਸ਼ ਬਿਆਲੀ' : language === 'en' ? 'Acharya Parampara & Vansh Bayalis' : 'आचार्य परंपरा व वंश बयालीस महिमा'}
-                </h3>
-                <p className="text-[11px] font-serif opacity-90 text-amber-100 line-clamp-1">
+ </h3>
+ <p className="text-[11px] font-serif opacity-90 text-amber-100 line-clamp-1">
                   {language === 'pb' ? 'ਦਾਮਾਖੇੜਾ ਪਾਵਨ ਗੱਦੀ ਅਤੇ ੧੬ ਵੰਸ਼ਾਚਾਰੀਆ · ਸਲੋਟ #40' : language === 'en' ? 'Damakheda Gaddi & 16 Vanshacharyas · Slot #40' : 'दामाखेड़ा पावन गद्दी व १६ वंशाचार्य · स्लॉट #40'}
-                </p>
-              </div>
-            </div>
-            <button
+ </p>
+ </div>
+ </div>
+ <button
               type="button"
               onClick={onClose}
               className="p-2 rounded-xl bg-black/20 hover:bg-black/30 text-white transition cursor-pointer shrink-0"
               aria-label="Close"
             >
-              <X size={18} />
-            </button>
-          </div>
+ <X size={18} />
+ </button>
+ </div>
 
           {/* Scrollable Body */}
-          <div className="saheb-modal-body space-y-4 bg-amber-50/40 dark:bg-zinc-950/40">
-            <div className="p-3.5 rounded-2xl bg-amber-500/10 dark:bg-amber-950/40 border border-amber-500/30 text-amber-950 dark:text-amber-100 text-xs sm:text-sm leading-relaxed font-serif">
+ <div className="saheb-modal-body space-y-4 bg-amber-50/40 dark:bg-zinc-950/40">
+ <div className="p-3.5 rounded-2xl bg-amber-500/10 dark:bg-amber-950/40 border border-amber-500/30 text-amber-950 dark:text-amber-100 text-xs sm:text-sm leading-relaxed font-serif">
               {language === 'pb'
                 ? 'ਕਬੀਰ ਧਰਮਨਗਰ ਦਾਮਾਖੇੜਾ (ਛੱਤੀਸਗੜ੍ਹ) ਕਬੀਰ ਪੰਥ ਦੀ ਮੂਲ ਗੱਦੀ ਹੈ ਜਿੱਥੋਂ ਵੰਸ਼ ਬയാਲੀਸ ਆਚਾਰਯ ਪਰੰਪਰਾ ਦੁਆਰਾ ਸਤਯਨਾਮ ਦਾ ਸੁਨੇਹਾ ਪੂਰੀ ਦੁਨੀਆ ਵਿੱਚ ਪ੍ਰਸਾਰਿਤ ਹੋ ਰਿਹਾ ਹੈ।'
                 : language === 'en'
                 ? 'Kabir Dharamnagar Damakheda is the sacred principal seat of Kabir Panth where the unbroken Vansh Bayalis Acharya lineage preserves and propagates the eternal message of Satyanaam.'
                 : 'कबीर धर्मनगर दामाखेड़ा (छत्तीसगढ़) कबीर पंथ की मूल पावन गद्दी है जहाँ से वंश बयालीस आचार्यों द्वारा सत्यनाम का अलख जगाया जा रहा है।'}
-            </div>
+ </div>
 
-            <div className="space-y-3">
+ <div className="space-y-3">
               {ACHARYA_LINEAGE.map((acharya, index) => (
-                <div
+ <div
                   key={index}
                   className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-amber-200 dark:border-zinc-800 shadow-sm space-y-2 relative overflow-hidden"
                 >
-                  <div className="absolute top-0 right-0 w-24 h-24 bg-amber-500/5 rounded-bl-full pointer-events-none" />
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-600/10 dark:bg-amber-500/20 text-amber-900 dark:text-amber-200">
+ <div className="absolute top-0 right-0 w-24 h-24 bg-amber-500/5 rounded-bl-full pointer-events-none" />
+ <div className="flex items-center justify-between gap-2">
+ <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-600/10 dark:bg-amber-500/20 text-amber-900 dark:text-amber-200">
                       {acharya.period[currentLang]}
-                    </span>
-                    <span className="text-xs font-serif font-bold text-amber-700 dark:text-amber-400">
+ </span>
+ <span className="text-xs font-serif font-bold text-amber-700 dark:text-amber-400">
                       {acharya.role[currentLang]}
-                    </span>
-                  </div>
+ </span>
+ </div>
 
-                  <h4 className="font-serif font-bold text-sm sm:text-base text-amber-950 dark:text-amber-100">
+ <h4 className="font-serif font-bold text-sm sm:text-base text-amber-950 dark:text-amber-100">
                     {acharya.title[currentLang]}
-                  </h4>
+ </h4>
 
-                  <p className="text-xs sm:text-sm font-serif text-neutral-700 dark:text-neutral-300 leading-relaxed">
+ <p className="text-xs sm:text-sm font-serif text-neutral-700 dark:text-neutral-300 leading-relaxed">
                     {acharya.description[currentLang]}
-                  </p>
-                </div>
+ </p>
+ </div>
               ))}
-            </div>
-          </div>
+ </div>
+ </div>
 
           {/* Footer */}
-          <div className="p-3.5 border-t border-amber-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex flex-wrap items-center justify-between gap-2 shrink-0">
-            <span className="font-serif text-xs font-bold text-amber-900 dark:text-amber-300">
+ <div className="p-3.5 border-t border-amber-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex flex-wrap items-center justify-between gap-2 shrink-0">
+ <span className="font-serif text-xs font-bold text-amber-900 dark:text-amber-300">
               {language === 'pb' ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।' : language === 'en' ? '|| Saheb Bandagi Saheb ||' : '।। साहेब बंदगी साहेब ।।'}
-            </span>
+ </span>
             {onOpenFullPage && (
-              <button
+ <button
                 type="button"
                 onClick={() => {
                   onClose();
@@ -255,20 +255,20 @@ export const AcharyaParamparaModal: React.FC<AcharyaParamparaModalProps> = ({
                 }}
                 className="px-4 py-2 rounded-xl bg-[#6B1D1D] hover:bg-[#541515] text-white font-serif font-bold text-xs flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap shadow-sm"
               >
-                <span>
+ <span>
                   {language === 'pb'
                     ? 'ਪੂਰਾ ਪੰਨਾ ਖੋਲ੍ਹੋ'
                     : language === 'en'
                     ? 'Open Full Page'
                     : 'पूरा पेज खोलें'}
-                </span>
-                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-              </button>
+ </span>
+ <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+ </button>
             )}
-          </div>
-        </motion.div>
-      </div>
-    </AnimatePresence>
+ </div>
+ </motion.div>
+ </div>
+ </AnimatePresence>
   );
 
   if (typeof document !== 'undefined') {

@@ -89,43 +89,43 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Sri Raag: Aisaa Tain Jagu Bharami Laaiaa',
     },
     moolGurmukhi: [
-      'ਸਿਰੀਰਾਗੁ ਕਬੀਰ ਜੀਉ ਕਾ ॥ ਏਕੁ ਸੁਆਨੁ ਕੈ ਘਰਿ ਗਾਵਣਾ ॥',
-      'ਐਸਾ ਤੈਂ ਜਗੁ ਭਰਮਿ ਲਾਇਆ ॥',
-      'ਕੈਸੇ ਬੂਝੈ ਜਬ ਮੋਹਿਆ ਹੈ ਮਾਇਆ ॥੧॥ ਰਹਾਉ ॥',
-      'ਕਹਤ ਕਬੀਰ ਛੋਡਿ ਬਿਖਿਆ ਰਸ ਇਤੁ ਸੰਗਤਿ ਨਿਹਚਉ ਮਰਣਾ ॥',
-      'ਰਮਈਆ ਜਪਹੁ ਪ੍ਰਾਣੀ ਅਨਤ ਜੀਵਣ ਬਾਣੀ ਇਨ ਬਿਧਿ ਭਵ ਸਾਗਰੁ ਤਰਣਾ ॥੨॥',
-      'ਜਾਂ ਤਿਸੁ ਭਾਵੈ ਤਾ ਲਾਗੈ ਭਾਉ ॥',
-      'ਭਰਮੁ ਭੁਲਾਵਾ ਵਿਚਹੁ ਜਾਇ ॥',
-      'ਉਪਜੈ ਸਹਜੁ ਗਿਆਨ ਮਤਿ ਜਾਗੈ ॥',
-      'ਗੁਰ ਪ੍ਰਸਾਦਿ ਅੰਤਰਿ ਲਿਵ ਲਾਗੈ ॥੩॥',
-      'ਇਤੁ ਸੰਗਤਿ ਨਾਹੀ ਮਰਣਾ ॥',
-      'ਹੁਕਮੁ ਪਛਾਣਿ ਤਾ ਖਸਮੈ ਮਿਲਣਾ ॥੧॥ ਰਹਾਉ ਦੂਜਾ ॥',
+ 'ਸਿਰੀਰਾਗੁ ਕਬੀਰ ਜੀਉ ਕਾ ॥ ਏਕੁ ਸੁਆਨੁ ਕੈ ਘਰਿ ਗਾਵਣਾ ॥',
+ 'ਐਸਾ ਤੈਂ ਜਗੁ ਭਰਮਿ ਲਾਇਆ ॥',
+ 'ਕੈਸੇ ਬੂਝੈ ਜਬ ਮੋਹਿਆ ਹੈ ਮਾਇਆ ॥੧॥ ਰਹਾਉ ॥',
+ 'ਕਹਤ ਕਬੀਰ ਛੋਡਿ ਬਿਖਿਆ ਰਸ ਇਤੁ ਸੰਗਤਿ ਨਿਹਚਉ ਮਰਣਾ ॥',
+ 'ਰਮਈਆ ਜਪਹੁ ਪ੍ਰਾਣੀ ਅਨਤ ਜੀਵਣ ਬਾਣੀ ਇਨ ਬਿਧਿ ਭਵ ਸਾਗਰੁ ਤਰਣਾ ॥੨॥',
+ 'ਜਾਂ ਤਿਸੁ ਭਾਵੈ ਤਾ ਲਾਗੈ ਭਾਉ ॥',
+ 'ਭਰਮੁ ਭੁਲਾਵਾ ਵਿਚਹੁ ਜਾਇ ॥',
+ 'ਉਪਜੈ ਸਹਜੁ ਗਿਆਨ ਮਤਿ ਜਾਗੈ ॥',
+ 'ਗੁਰ ਪ੍ਰਸਾਦਿ ਅੰਤਰਿ ਲਿਵ ਲਾਗੈ ॥੩॥',
+ 'ਇਤੁ ਸੰਗਤਿ ਨਾਹੀ ਮਰਣਾ ॥',
+ 'ਹੁਕਮੁ ਪਛਾਣਿ ਤਾ ਖਸਮੈ ਮਿਲਣਾ ॥੧॥ ਰਹਾਉ ਦੂਜਾ ॥',
     ],
     moolDevanagari: [
-      'सिरीरागु कबीर जीउ का ॥ एकु सुआनु कै घरि गावणा ॥',
-      'ऐसा तैं जगु भरमि लाइआ ॥',
-      'कैसे बूझै जब मोहिआ है माइआ ॥१॥ रहाउ ॥',
-      'कहत कबीर छोडि बिखिआ रस इतु संगति निहचउ मरणा ॥',
-      'रमईआ जपहु प्राणी अनत जीवण बाणी इन बिधि भव सागरु तरणा ॥२॥',
-      'जां तिसु भावै ता लागै भाउ ॥',
-      'भरमु भुलावा विचहु जाइ ॥',
-      'उपजै सहजु गिआन मति जागै ॥',
-      'गुर प्रसादि अंतरि लिव लागै ॥३॥',
-      'इतु संगति नाही मरणा ॥',
-      'हुकमु पछाणि ता खसमै मिलणा ॥੧॥ रहाउ दूजा ॥',
+ 'सिरीरागु कबीर जीउ का ॥ एकु सुआनु कै घरि गावणा ॥',
+ 'ऐसा तैं जगु भरमि लाइआ ॥',
+ 'कैसे बूझै जब मोहिआ है माइआ ॥१॥ रहाउ ॥',
+ 'कहत कबीर छोडि बिखिआ रस इतु संगति निहचउ मरणा ॥',
+ 'रमईआ जपहु प्राणी अनत जीवण बाणी इन बिधि भव सागरु तरणा ॥२॥',
+ 'जां तिसु भावै ता लागै भाउ ॥',
+ 'भरमु भुलावा विचहु जाइ ॥',
+ 'उपजै सहजु गिआन मति जागै ॥',
+ 'गुर प्रसादि अंतरि लिव लागै ॥३॥',
+ 'इतु संगति नाही मरणा ॥',
+ 'हुकमु पछाणि ता खसमै मिलणा ॥੧॥ रहाउ दूजा ॥',
     ],
     moolRoman: [
-      'Siriraagu Kabeer Jeeu Kaa || Eku Suaanu Kai Ghari Gaavanaa ||',
-      'Aisaa Tain Jagu Bharami Laaiaa ||',
-      'Kaise Boojhai Jab Mohiaa Hai Maaiaa ||1|| Rahaau ||',
-      'Kahat Kabeer Chhodi Bikhiaa Ras Itu Sangati Nihachau Maranaa ||',
-      'Ramaeeaa Japahu Praanee Anat Jeevan Baanee In Bidhi Bhav Saagaru Taranaa ||2||',
-      'Jaan Tisu Bhaavai Taa Laagai Bhaau ||',
-      'Bharamu Bhulaavaa Vichahu Jaai ||',
-      'Upajai Sahaju Giaan Mati Jaagai ||',
-      'Gur Prasaadi Antari Liv Laagai ||3||',
-      'Itu Sangati Naahee Maranaa ||',
-      'Hukamu Pachhaani Taa Khasamai Milanaa ||1|| Rahaau Doojaa ||',
+ 'Siriraagu Kabeer Jeeu Kaa || Eku Suaanu Kai Ghari Gaavanaa ||',
+ 'Aisaa Tain Jagu Bharami Laaiaa ||',
+ 'Kaise Boojhai Jab Mohiaa Hai Maaiaa ||1|| Rahaau ||',
+ 'Kahat Kabeer Chhodi Bikhiaa Ras Itu Sangati Nihachau Maranaa ||',
+ 'Ramaeeaa Japahu Praanee Anat Jeevan Baanee In Bidhi Bhav Saagaru Taranaa ||2||',
+ 'Jaan Tisu Bhaavai Taa Laagai Bhaau ||',
+ 'Bharamu Bhulaavaa Vichahu Jaai ||',
+ 'Upajai Sahaju Giaan Mati Jaagai ||',
+ 'Gur Prasaadi Antari Liv Laagai ||3||',
+ 'Itu Sangati Naahee Maranaa ||',
+ 'Hukamu Pachhaani Taa Khasamai Milanaa ||1|| Rahaau Doojaa ||',
     ],
     shabdarth: [
       {
@@ -212,16 +212,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 1: Divine Name upon the Tongue (Spiritual Rosary)',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਮੇਰੀ ਸਿਮਰਨੀ ਰਸਨਾ ਊਪਰਿ ਰਾਮੁ ॥',
-      'ਆਦਿ ਜੁਗਾਦੀ ਸਗਲ ਭਗਤ ਤਾ ਕੋ ਸੁਖੁ ਬਿਸ੍ਰਾਮੁ ॥੧॥',
+ 'ਕਬੀਰ ਮੇਰੀ ਸਿਮਰਨੀ ਰਸਨਾ ਊਪਰਿ ਰਾਮੁ ॥',
+ 'ਆਦਿ ਜੁਗਾਦੀ ਸਗਲ ਭਗਤ ਤਾ ਕੋ ਸੁਖੁ ਬਿਸ੍ਰਾਮੁ ॥੧॥',
     ],
     moolDevanagari: [
-      'कबीर मेरी सिमरनी रसना ऊपरि रामु ॥',
-      'आदि जुगादी सगल भगत ता को सुखु बिस्रामु ॥१॥',
+ 'कबीर मेरी सिमरनी रसना ऊपरि रामु ॥',
+ 'आदि जुगादी सगल भगत ता को सुखु बिस्रामु ॥१॥',
     ],
     moolRoman: [
-      'Kabīr merī simranī rasnā ūpar rām.',
-      'Ādi jugādī sagal bhagat tā ko sukh bisrām. ||1||',
+ 'Kabīr merī simranī rasnā ūpar rām.',
+ 'Ādi jugādī sagal bhagat tā ko sukh bisrām. ||1||',
     ],
     shabdarth: [
       {
@@ -285,16 +285,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 2: Blessed is this Birth that Contemplates the Creator',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਮੇਰੀ ਜਾਤਿ ਕਉ ਸਭੁ ਕੋ ਹਸਨੇਹਾਰੁ ॥',
-      'ਬਲਿਹਾਰੀ ਇਸ ਜਾਤਿ ਕਉ ਜਿਹ ਜਪਿਓ ਸਿਰਜਨਹਾਰੁ ॥੨॥',
+ 'ਕਬੀਰ ਮੇਰੀ ਜਾਤਿ ਕਉ ਸਭੁ ਕੋ ਹਸਨੇਹਾਰੁ ॥',
+ 'ਬਲਿਹਾਰੀ ਇਸ ਜਾਤਿ ਕਉ ਜਿਹ ਜਪਿਓ ਸਿਰਜਨਹਾਰੁ ॥੨॥',
     ],
     moolDevanagari: [
-      'कबीर मेरी जाति कउ सभु को हसनेहारु ॥',
-      'बलिहारी इस जाति कउ जिह जपिओ सिरजनहारु ॥२॥',
+ 'कबीर मेरी जाति कउ सभु को हसनेहारु ॥',
+ 'बलिहारी इस जाति कउ जिह जपिओ सिरजनहारु ॥२॥',
     ],
     moolRoman: [
-      'Kabīr merī jāt kau sabh ko hasnehār.',
-      'Balihārī is jāt kau jih japio sirjanhār. ||2||',
+ 'Kabīr merī jāt kau sabh ko hasnehār.',
+ 'Balihārī is jāt kau jih japio sirjanhār. ||2||',
     ],
     shabdarth: [
       {
@@ -358,16 +358,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 3: Why Do You Waver? Drink the Nectar of the Name',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਡਗਮਗ ਕਿਆ ਕਰਹਿ ਕਹਾ ਡੁਲਾਵਹਿ ਜੀਉ ॥',
-      'ਸਰਬ ਸੂਖ ਕੋ ਨਾਇਕੋ ਰਾਮ ਨਾਮ ਰਸੁ ਪੀਉ ॥੩॥',
+ 'ਕਬੀਰ ਡਗਮਗ ਕਿਆ ਕਰਹਿ ਕਹਾ ਡੁਲਾਵਹਿ ਜੀਉ ॥',
+ 'ਸਰਬ ਸੂਖ ਕੋ ਨਾਇਕੋ ਰਾਮ ਨਾਮ ਰਸੁ ਪੀਉ ॥੩॥',
     ],
     moolDevanagari: [
-      'कबीर डगमग किआ करहि कहा डुलावहि जीउ ॥',
-      'सरब सूख को नाइको राम नाम रसु पीउ ॥३॥',
+ 'कबीर डगमग किआ करहि कहा डुलावहि जीउ ॥',
+ 'सरब सूख को नाइको राम नाम रसु पीउ ॥३॥',
     ],
     moolRoman: [
-      'Kabīr dagmag kiā karahi kahā dulāvahi jīu.',
-      'Sarab sūkh ko nāiko rām nām ras pīu. ||3||',
+ 'Kabīr dagmag kiā karahi kahā dulāvahi jīu.',
+ 'Sarab sūkh ko nāiko rām nām ras pīu. ||3||',
     ],
     shabdarth: [
       {
@@ -431,16 +431,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 4: Golden Earrings are Like Burnt Reeds Without the Name',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਕੰਚਨ ਕੇ ਕੁੰਡਲ ਬਨੇ ਊਪਰਿ ਲਾਲ ਜੜਾਉ ॥',
-      'ਦੀਸਹਿ ਦਾਧੇ ਕਾਨ ਜਿਉ ਜਿਨ੍ ਮਨਿ ਨਾਹੀ ਨਾਉ ॥੪॥',
+ 'ਕਬੀਰ ਕੰਚਨ ਕੇ ਕੁੰਡਲ ਬਨੇ ਊਪਰਿ ਲਾਲ ਜੜਾਉ ॥',
+ 'ਦੀਸਹਿ ਦਾਧੇ ਕਾਨ ਜਿਉ ਜਿਨ੍ ਮਨਿ ਨਾਹੀ ਨਾਉ ॥੪॥',
     ],
     moolDevanagari: [
-      'कबीर कंचन के कुंडल बने ऊपरि लाल जड़ाउ ॥',
-      'दीसहि दाधे कान जिउ जिन्ह मनि नाही नाउ ॥४॥',
+ 'कबीर कंचन के कुंडल बने ऊपरि लाल जड़ाउ ॥',
+ 'दीसहि दाधे कान जिउ जिन्ह मनि नाही नाउ ॥४॥',
     ],
     moolRoman: [
-      'Kabīr kanchan ke kundal bane ūpar lāl jaṛāu.',
-      'Dīsahi dādhe kān jiu jinh man nāhī nāu. ||4||',
+ 'Kabīr kanchan ke kundal bane ūpar lāl jaṛāu.',
+ 'Dīsahi dādhe kān jiu jinh man nāhī nāu. ||4||',
     ],
     shabdarth: [
       {
@@ -504,16 +504,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 5: Dying While Alive (Fearless Spiritual Vision)',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਐਸਾ ਏਕੁ ਆਧੁ ਜੋ ਜੀਵਤ ਮਿਰਤਕੁ ਹੋਇ ॥',
-      'ਨਿਰਭੈ ਹੋਇ ਕੈ ਗੁਨ ਰਵੈ ਜਤ ਪੇਖਉ ਤਤ ਸੋਇ ॥੫॥',
+ 'ਕਬੀਰ ਐਸਾ ਏਕੁ ਆਧੁ ਜੋ ਜੀਵਤ ਮਿਰਤਕੁ ਹੋਇ ॥',
+ 'ਨਿਰਭੈ ਹੋਇ ਕੈ ਗੁਨ ਰਵੈ ਜਤ ਪੇਖਉ ਤਤ ਸੋਇ ॥੫॥',
     ],
     moolDevanagari: [
-      'कबीर ऐसा एकु आधु जो जीवत मिरतकु होइ ॥',
-      'निरभै होइ कै गुन रवै जत पेखउ तत सोइ ॥५॥',
+ 'कबीर ऐसा एकु आधु जो जीवत मिरतकु होइ ॥',
+ 'निरभै होइ कै गुन रवै जत पेखउ तत सोइ ॥५॥',
     ],
     moolRoman: [
-      'Kabīr aisā ek ādh jo jīvat mirtak hoi.',
-      'Nirbhai hoi kai gun ravai jat pekhau tat soi. ||5||',
+ 'Kabīr aisā ek ādh jo jīvat mirtak hoi.',
+ 'Nirbhai hoi kai gun ravai jat pekhau tat soi. ||5||',
     ],
     shabdarth: [
       {
@@ -569,16 +569,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 6: The Day Ego Died, Supreme Bliss Blossomed',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਜਾ ਦਿਨ ਹਉ ਮੂਆ ਪਾਛੈ ਭਇਆ ਅਨੰਦੁ ॥',
-      'ਮੋਹਿ ਮਿਲਿਓ ਪ੍ਰਭੁ ਆਪਨਾ ਸੰਗੀ ਭਜਹਿ ਗੋੁਬਿੰਦੁ ॥੬॥',
+ 'ਕਬੀਰ ਜਾ ਦਿਨ ਹਉ ਮੂਆ ਪਾਛੈ ਭਇਆ ਅਨੰਦੁ ॥',
+ 'ਮੋਹਿ ਮਿਲਿਓ ਪ੍ਰਭੁ ਆਪਨਾ ਸੰਗੀ ਭਜਹਿ ਗੋੁਬਿੰਦੁ ॥੬॥',
     ],
     moolDevanagari: [
-      'कबीर जा दिन हउ मूआ पाछै भइआ अनंदु ॥',
-      'मोहि मिलिओ प्रभु आपना संगी भजहि गोबिंदु ॥६॥',
+ 'कबीर जा दिन हउ मूआ पाछै भइआ अनंदु ॥',
+ 'मोहि मिलिओ प्रभु आपना संगी भजहि गोबिंदु ॥६॥',
     ],
     moolRoman: [
-      'Kabīr jā din hau mūā pāchhai bhaiā anand.',
-      'Mohi milio prabh āpnā sangī bhajah gobind. ||6||',
+ 'Kabīr jā din hau mūā pāchhai bhaiā anand.',
+ 'Mohi milio prabh āpnā sangī bhajah gobind. ||6||',
     ],
     shabdarth: [
       {
@@ -642,16 +642,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 7: I am the Worst of All; All Others are Good',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸਭ ਤੇ ਹਮ ਬੁਰੇ ਹਮ ਤਜਿ ਭਲੋ ਸਭੁ ਕੋਇ ॥',
-      'ਜਿਨਿ ਐਸਾ ਕਰਿ ਬੂਝਿਆ ਮੀਤੁ ਹਮਾਰਾ ਸੋਇ ॥੭॥',
+ 'ਕਬੀਰ ਸਭ ਤੇ ਹਮ ਬੁਰੇ ਹਮ ਤਜਿ ਭਲੋ ਸਭੁ ਕੋਇ ॥',
+ 'ਜਿਨਿ ਐਸਾ ਕਰਿ ਬੂਝਿਆ ਮੀਤੁ ਹਮਾਰਾ ਸੋਇ ॥੭॥',
     ],
     moolDevanagari: [
-      'कबीर सभ ते हम बुरे हम तजि भलो सभु कोइ ॥',
-      'जिनि ऐसा करि बूझिआ मीतु हमारा सोइ ॥७॥',
+ 'कबीर सभ ते हम बुरे हम तजि भलो सभु कोइ ॥',
+ 'जिनि ऐसा करि बूझिआ मीतु हमारा सोइ ॥७॥',
     ],
     moolRoman: [
-      'Kabīr sabh te ham bure ham taj bhalo sabh koi.',
-      'Jin aisā kar būjhiā mīt hamārā soi. ||7||',
+ 'Kabīr sabh te ham bure ham taj bhalo sabh koi.',
+ 'Jin aisā kar būjhiā mīt hamārā soi. ||7||',
     ],
     shabdarth: [
       {
@@ -707,16 +707,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 8: Maya Came in Diverse Disguises, but Guru Protected Me',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਆਈ ਮੁਝਹਿ ਪਹਿ ਅਨਿਕ ਕਰੇ ਕਰਿ ਭੇਸ ॥',
-      'ਹਮ ਰਾਖੇ ਗੁਰ ਆਪਨੇ ਉਨਿ ਕੀਨੋ ਆਦੇਸੁ ॥੮॥',
+ 'ਕਬੀਰ ਆਈ ਮੁਝਹਿ ਪਹਿ ਅਨਿਕ ਕਰੇ ਕਰਿ ਭੇਸ ॥',
+ 'ਹਮ ਰਾਖੇ ਗੁਰ ਆਪਨੇ ਉਨਿ ਕੀਨੋ ਆਦੇਸੁ ॥੮॥',
     ],
     moolDevanagari: [
-      'कबीर आई मुझहि पहि अनिक करे करि भेस ॥',
-      'हम राखे गुर आपने उनि कीनो आदेसु ॥८॥',
+ 'कबीर आई मुझहि पहि अनिक करे करि भेस ॥',
+ 'हम राखे गुर आपने उनि कीनो आदेसु ॥८॥',
     ],
     moolRoman: [
-      'Kabīr āī mujhah pah anik kare kar bhes.',
-      'Ham rākhe gur āpne un kīno ādes. ||8||',
+ 'Kabīr āī mujhah pah anik kare kar bhes.',
+ 'Ham rākhe gur āpne un kīno ādes. ||8||',
     ],
     shabdarth: [
       {
@@ -772,16 +772,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 9: Slay that (Ego) Whose Death Brings True Peace',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸੋਈ ਮਾਰੀਐ ਜਿਹ ਮੂਐ ਸੁਖੁ ਹੋਇ ॥',
-      'ਭਲੋ ਭਲੋ ਸਭੁ ਕੋ ਕਹੈ ਬੁਰੋ ਨ ਮਾਨੈ ਕੋਇ ॥੯॥',
+ 'ਕਬੀਰ ਸੋਈ ਮਾਰੀਐ ਜਿਹ ਮੂਐ ਸੁਖੁ ਹੋਇ ॥',
+ 'ਭਲੋ ਭਲੋ ਸਭੁ ਕੋ ਕਹੈ ਬੁਰੋ ਨ ਮਾਨੈ ਕੋਇ ॥੯॥',
     ],
     moolDevanagari: [
-      'कबीर सोई मारीऐ जिह मूऐ सुखु होइ ॥',
-      'भलो भलो सभु को कहै बुरो न मानै कोइ ॥९॥',
+ 'कबीर सोई मारीऐ जिह मूऐ सुखु होइ ॥',
+ 'भलो भलो सभु को कहै बुरो न मानै कोइ ॥९॥',
     ],
     moolRoman: [
-      'Kabīr soī mārīai jih mūai sukh hoi.',
-      'Bhalo bhalo sabh ko kahai buro na mānai koi. ||9||',
+ 'Kabīr soī mārīai jih mūai sukh hoi.',
+ 'Bhalo bhalo sabh ko kahai buro na mānai koi. ||9||',
     ],
     shabdarth: [
       {
@@ -829,16 +829,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 10: When Nights Turn Dark, Sins Rise (Divine Chastisement)',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਰਾਤੀ ਹੋਵਹਿ ਕਾਰੀਆ ਕਾਰੇ ਊਭੇ ਜੰਤ ॥',
-      'ਲੈ ਫਾਹੇ ਉਠਿ ਧਾਵਤੇ ਸਿ ਜਾਨਿ ਮਾਰੇ ਭਗਵੰਤ ॥੧੦॥',
+ 'ਕਬੀਰ ਰਾਤੀ ਹੋਵਹਿ ਕਾਰੀਆ ਕਾਰੇ ਊਭੇ ਜੰਤ ॥',
+ 'ਲੈ ਫਾਹੇ ਉਠਿ ਧਾਵਤੇ ਸਿ ਜਾਨਿ ਮਾਰੇ ਭਗਵੰਤ ॥੧੦॥',
     ],
     moolDevanagari: [
-      'कबीर राती होवहि कारीआ कारे ऊभे जंत ॥',
-      'लै फाहे उठि धावते सि जानि मारे भगवंत ॥१०॥',
+ 'कबीर राती होवहि कारीआ कारे ऊभे जंत ॥',
+ 'लै फाहे उठि धावते सि जानि मारे भगवंत ॥१०॥',
     ],
     moolRoman: [
-      'Kabīr rātī hovahi kārīā kāre ūbhe jant.',
-      'Lai phāhe uth dhāvate si jān māre bhagvant. ||10||',
+ 'Kabīr rātī hovahi kārīā kāre ūbhe jant.',
+ 'Lai phāhe uth dhāvate si jān māre bhagvant. ||10||',
     ],
     shabdarth: [
       {
@@ -894,16 +894,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 11: The Blessed Sandalwood Tree Transmutes the Forest',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਚੰਦਨ ਕਾ ਬਿਰਵਾ ਭਲਾ ਬੇੜਿਓ ਢਾਕ ਪਲਾਸ ॥',
-      'ਓਇ ਭੀ ਚੰਦਨੁ ਹੋਇ ਰਹੇ ਬਸੇ ਜੁ ਚੰਦਨ ਪਾਸਿ ॥੧੧॥',
+ 'ਕਬੀਰ ਚੰਦਨ ਕਾ ਬਿਰਵਾ ਭਲਾ ਬੇੜਿਓ ਢਾਕ ਪਲਾਸ ॥',
+ 'ਓਇ ਭੀ ਚੰਦਨੁ ਹੋਇ ਰਹੇ ਬਸੇ ਜੁ ਚੰਦਨ ਪਾਸਿ ॥੧੧॥',
     ],
     moolDevanagari: [
-      'कबीर चंदन का बिरवा भला बेड़िओ ढाक पलास ॥',
-      'ओइ भी चंदनु होइ रहे बसे जु चंदन पासि ॥११॥',
+ 'कबीर चंदन का बिरवा भला बेड़िओ ढाक पलास ॥',
+ 'ओइ भी चंदनु होइ रहे बसे जु चंदन पासि ॥११॥',
     ],
     moolRoman: [
-      'Kabīr chandan kā birvā bhalā beṛio dhāk palās.',
-      'Oi bhī chandan hoi rahe base ju chandan pās. ||11||',
+ 'Kabīr chandan kā birvā bhalā beṛio dhāk palās.',
+ 'Oi bhī chandan hoi rahe base ju chandan pās. ||11||',
     ],
     shabdarth: [
       {
@@ -959,16 +959,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 12: The Bamboo Drowns in Pride (No Fragrance Absorbed)',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਬਾਂਸੁ ਬਡਾਈ ਬੂਡਿਆ ਇਉ ਮਤ ਡੂਬਹੁ ਕੋਇ ॥',
-      'ਚੰਦਨ ਕੈ ਨਿਕਟੇ ਬਸੈ ਬਾਂਸੁ ਸੁਗੰਧੁ ਨ ਹੋਇ ॥੧੨॥',
+ 'ਕਬੀਰ ਬਾਂਸੁ ਬਡਾਈ ਬੂਡਿਆ ਇਉ ਮਤ ਡੂਬਹੁ ਕੋਇ ॥',
+ 'ਚੰਦਨ ਕੈ ਨਿਕਟੇ ਬਸੈ ਬਾਂਸੁ ਸੁਗੰਧੁ ਨ ਹੋਇ ॥੧੨॥',
     ],
     moolDevanagari: [
-      'कबीर बांसु बडाई बूडिआ इउ मत डूबहु कोइ ॥',
-      'चंदन कै निकटे बसै बांसु सुगंधु न होइ ॥१२॥',
+ 'कबीर बांसु बडाई बूडिआ इउ मत डूबहु कोइ ॥',
+ 'चंदन कै निकटे बसै बांसु सुगंधु न होइ ॥१२॥',
     ],
     moolRoman: [
-      'Kabīr bāns badāī būdiā iu mat dūbahu koi.',
-      'Chandan kai nikte basai bāns sugandh na hoi. ||12||',
+ 'Kabīr bāns badāī būdiā iu mat dūbahu koi.',
+ 'Chandan kai nikte basai bāns sugandh na hoi. ||12||',
     ],
     shabdarth: [
       {
@@ -1016,16 +1016,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 13: Lost Faith for the World, Striking an Axe to One\'s Own Feet',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਦੀਨੁ ਗਵਾਇਆ ਦੁਨੀ ਸਿਉ ਦੁਨੀ ਨ ਚਾਲੀ ਸਾਥਿ ॥',
-      'ਪਾਇ ਕੁਹਾੜਾ ਮਾਰਿਆ ਗਾਫਲਿ ਅਪੁਨੈ ਹਾਥਿ ॥੧੩॥',
+ 'ਕਬੀਰ ਦੀਨੁ ਗਵਾਇਆ ਦੁਨੀ ਸਿਉ ਦੁਨੀ ਨ ਚਾਲੀ ਸਾਥਿ ॥',
+ 'ਪਾਇ ਕੁਹਾੜਾ ਮਾਰਿਆ ਗਾਫਲਿ ਅਪੁਨੈ ਹਾਥਿ ॥੧੩॥',
     ],
     moolDevanagari: [
-      'कबीर दीनु गवाइआ दुनी सिउ दुनी न चाली साथि ॥',
-      'पाइ कुहाड़ा मारिआ गाफलि अपुनै हाथि ॥१३॥',
+ 'कबीर दीनु गवाइआ दुनी सिउ दुनी न चाली साथि ॥',
+ 'पाइ कुहाड़ा मारिआ गाफलि अपुनै हाथि ॥१३॥',
     ],
     moolRoman: [
-      'Kabīr dīn gavāiā dunī siu dunī na chālī sāth.',
-      'Pāi kuhāṛā māriā gāphal apunai hāth. ||13||',
+ 'Kabīr dīn gavāiā dunī siu dunī na chālī sāth.',
+ 'Pāi kuhāṛā māriā gāphal apunai hāth. ||13||',
     ],
     shabdarth: [
       {
@@ -1081,16 +1081,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 14: Without the Beloved Lord, the Entire World is a Wilderness',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਜਹ ਜਹ ਹਉ ਫਿਰਿਓ ਕਉਤਕ ਠਾਓ ਠਾਇ ॥',
-      'ਇਕ ਰਾਮ ਸਨੇਹੀ ਬਾਹਰਾ ਊਜਰੁ ਮੇਰੈ ਭਾਂਇ ॥੧੪॥',
+ 'ਕਬੀਰ ਜਹ ਜਹ ਹਉ ਫਿਰਿਓ ਕਉਤਕ ਠਾਓ ਠਾਇ ॥',
+ 'ਇਕ ਰਾਮ ਸਨੇਹੀ ਬਾਹਰਾ ਊਜਰੁ ਮੇਰੈ ਭਾਂਇ ॥੧੪॥',
     ],
     moolDevanagari: [
-      'कबीर जह जह हउ फिरिओ कउतक ठाओ ठाइ ॥',
-      'इक राम सनेही बाहरा ऊजरु मेरै भांइ ॥१४॥',
+ 'कबीर जह जह हउ फिरिओ कउतक ठाओ ठाइ ॥',
+ 'इक राम सनेही बाहरा ऊजरु मेरै भांइ ॥१४॥',
     ],
     moolRoman: [
-      'Kabīr jah jah hau phirio kautak thāo thāi.',
-      'Ik rām snehī bāhrā ūjar merai bhāi. ||14||',
+ 'Kabīr jah jah hau phirio kautak thāo thāi.',
+ 'Ik rām snehī bāhrā ūjar merai bhāi. ||14||',
     ],
     shabdarth: [
       {
@@ -1154,16 +1154,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 15: Better is the Saint\'s Humble Hut Than a Wicked Palace',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸੰਤਨ ਕੀ ਝੁੰਗੀਆ ਭਲੀ ਭਠਿ ਕੁਸਤੀ ਗਾਉ ॥',
-      'ਆਗਿ ਲਗਉ ਤਿਹ ਧਉਲਹਰ ਜਿਹ ਨਾਹੀ ਹਰਿ ਕੋ ਨਾਉ ॥੧੫॥',
+ 'ਕਬੀਰ ਸੰਤਨ ਕੀ ਝੁੰਗੀਆ ਭਲੀ ਭਠਿ ਕੁਸਤੀ ਗਾਉ ॥',
+ 'ਆਗਿ ਲਗਉ ਤਿਹ ਧਉਲਹਰ ਜਿਹ ਨਾਹੀ ਹਰਿ ਕੋ ਨਾਉ ॥੧੫॥',
     ],
     moolDevanagari: [
-      'कबीर संतन की झुंगीआ भली भठि कुसती गाउ ॥',
-      'आगि लगउ तिह धउलहर जिह नाही हरि को नाउ ॥१५॥',
+ 'कबीर संतन की झुंगीआ भली भठि कुसती गाउ ॥',
+ 'आगि लगउ तिह धउलहर जिह नाही हरि को नाउ ॥१५॥',
     ],
     moolRoman: [
-      'Kabīr santan kī jhungīā bhalī bhath kustī gāu.',
-      'Āg lagau tih dhaulhar jih nāhī har ko nāu. ||15||',
+ 'Kabīr santan kī jhungīā bhalī bhath kustī gāu.',
+ 'Āg lagau tih dhaulhar jih nāhī har ko nāu. ||15||',
     ],
     shabdarth: [
       {
@@ -1227,16 +1227,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 16: Why Mourn the Saint Who Returns to the Eternal Abode?',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸੰਤ ਮੂਏ ਕਿਆ ਰੋਈਐ ਜੋ ਅਪੁਨੇ ਗ੍ਰਿਹਿ ਜਾਇ ॥',
-      'ਰੋਵਹੁ ਸਾਕਤ ਬਾਪੁਰੇ ਜੁ ਹਾਟੈ ਹਾਟ ਬਿਕਾਇ ॥੧੬॥',
+ 'ਕਬੀਰ ਸੰਤ ਮੂਏ ਕਿਆ ਰੋਈਐ ਜੋ ਅਪੁਨੇ ਗ੍ਰਿਹਿ ਜਾਇ ॥',
+ 'ਰੋਵਹੁ ਸਾਕਤ ਬਾਪੁਰੇ ਜੁ ਹਾਟੈ ਹਾਟ ਬਿਕਾਇ ॥੧੬॥',
     ],
     moolDevanagari: [
-      'कबीर संत मूए किआ रोईऐ जो अपुने ग्रिहि जाइ ॥',
-      'रोवहु साकत बापुरे जु हाटै हाਟ बिकाइ ॥१६॥',
+ 'कबीर संत मूए किआ रोईऐ जो अपुने ग्रिहि जाइ ॥',
+ 'रोवहु साकत बापुरे जु हाटै हाਟ बिकाइ ॥१६॥',
     ],
     moolRoman: [
-      'Kabīr sant mūe kiā roīai jo apune grihi jāi.',
-      'Rovahu sākat bāpure ju hātai hāt bikāi. ||16||',
+ 'Kabīr sant mūe kiā roīai jo apune grihi jāi.',
+ 'Rovahu sākat bāpure ju hātai hāt bikāi. ||16||',
     ],
     shabdarth: [
       {
@@ -1300,16 +1300,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 17: The Wicked is Like a Mine of Garlic',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸਾਕਤੁ ਐਸਾ ਹੈ ਜੈਸੀ ਲਸਨ ਕੀ ਖਾਨਿ ॥',
-      'ਕੋਨੇ ਬੈਠੇ ਖਾਈਐ ਪਰਗਟ ਹੋਇ ਨਿਦਾਨਿ ॥੧੭॥',
+ 'ਕਬੀਰ ਸਾਕਤੁ ਐਸਾ ਹੈ ਜੈਸੀ ਲਸਨ ਕੀ ਖਾਨਿ ॥',
+ 'ਕੋਨੇ ਬੈਠੇ ਖਾਈਐ ਪਰਗਟ ਹੋਇ ਨਿਦਾਨਿ ॥੧੭॥',
     ],
     moolDevanagari: [
-      'कबीर साकतु ऐसा है जैसी लसन की खानि ॥',
-      'कोने बैठे खाईऐ परगट होइ निदानि ॥१७॥',
+ 'कबीर साकतु ऐसा है जैसी लसन की खानि ॥',
+ 'कोने बैठे खाईऐ परगट होइ निदानि ॥१७॥',
     ],
     moolRoman: [
-      'Kabīr sākat aisā hai jaisī lasan kī khān.',
-      'Kone baithe khāīai pargat hoi nidān. ||17||',
+ 'Kabīr sākat aisā hai jaisī lasan kī khān.',
+ 'Kone baithe khāīai pargat hoi nidān. ||17||',
     ],
     shabdarth: [
       {
@@ -1373,16 +1373,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 18: Maya is the Churning Pot, Saints Taste the Butter',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਮਾਇਆ ਡੋਲਨੀ ਪਵਨੁ ਝਕੋਲਨਹਾਰੁ ॥',
-      'ਸੰਤਹੁ ਮਾਖਨੁ ਖਾਇਆ ਛਾਛਿ ਪੀਐ ਸੰਸਾਰੁ ॥੧੮॥',
+ 'ਕਬੀਰ ਮਾਇਆ ਡੋਲਨੀ ਪਵਨੁ ਝਕੋਲਨਹਾਰੁ ॥',
+ 'ਸੰਤਹੁ ਮਾਖਨੁ ਖਾਇਆ ਛਾਛਿ ਪੀਐ ਸੰਸਾਰੁ ॥੧੮॥',
     ],
     moolDevanagari: [
-      'कबीर माइआ डोलनी पवनु झकोलनहारु ॥',
-      'संतहु माखनु खाइआ छाछि पीऐ संसारु ॥१८॥',
+ 'कबीर माइआ डोलनी पवनु झकोलनहारु ॥',
+ 'संतहु माखनु खाइआ छाछि पीऐ संसारु ॥१८॥',
     ],
     moolRoman: [
-      'Kabīr māiā dolnī pavan jhakolanhār.',
-      'Santahu mākhan khāiā chhāchh pīai sansār. ||18||',
+ 'Kabīr māiā dolnī pavan jhakolanhār.',
+ 'Santahu mākhan khāiā chhāchh pīai sansār. ||18||',
     ],
     shabdarth: [
       {
@@ -1446,16 +1446,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 19: The Cool Breeze of Breath Churns the Nectar',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਮਾਇਆ ਡੋਲਨੀ ਪਵਨ ਵਹੈ ਹਿਵ ਧਾਰ ॥',
-      'ਜਿਨਿ ਬਿਲੋਇਆ ਤਿਨਿ ਖਾਇਆ ਅਵਰ ਬਿਲੋਵਨਹਾਰ ॥੧੯॥',
+ 'ਕਬੀਰ ਮਾਇਆ ਡੋਲਨੀ ਪਵਨ ਵਹੈ ਹਿਵ ਧਾਰ ॥',
+ 'ਜਿਨਿ ਬਿਲੋਇਆ ਤਿਨਿ ਖਾਇਆ ਅਵਰ ਬਿਲੋਵਨਹਾਰ ॥੧੯॥',
     ],
     moolDevanagari: [
-      'कबीर माइआ डोलनी पवन वहै हिव धार ॥',
-      'जिनि बिलोइआ तिनि खाइआ अवर बिलोवनहार ॥१९॥',
+ 'कबीर माइआ डोलनी पवन वहै हिव धार ॥',
+ 'जिनि बिलोइआ तिनि खाइआ अवर बिलोवनहार ॥१९॥',
     ],
     moolRoman: [
-      'Kabīr māiā dolnī pavan vahai hiv dhār.',
-      'Jin biloīā tin khāiā avar bilovanhār. ||19||',
+ 'Kabīr māiā dolnī pavan vahai hiv dhār.',
+ 'Jin biloīā tin khāiā avar bilovanhār. ||19||',
     ],
     shabdarth: [
       {
@@ -1511,16 +1511,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 20: Maya the Thief Plunders All, but Kabir Smashed It to Pieces',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਮਾਇਆ ਚੋਰਟੀ ਮੁਸਿ ਮੁਸਿ ਲਾਵੈ ਹਾਟਿ ॥',
-      'ਏਕੁ ਕਬੀਰਾ ਨਾ ਮੁਸੈ ਜਿਨਿ ਕੀਨੀ ਬਾਰਹ ਬਾਟ ॥੨੦॥',
+ 'ਕਬੀਰ ਮਾਇਆ ਚੋਰਟੀ ਮੁਸਿ ਮੁਸਿ ਲਾਵੈ ਹਾਟਿ ॥',
+ 'ਏਕੁ ਕਬੀਰਾ ਨਾ ਮੁਸੈ ਜਿਨਿ ਕੀਨੀ ਬਾਰਹ ਬਾਟ ॥੨੦॥',
     ],
     moolDevanagari: [
-      'कबीर माइआ चोरटी मुसि मुसि लावै हाटि ॥',
-      'एकु कबीरा ना मुसै जिनि कीनी बारह बाट ॥२०॥',
+ 'कबीर माइआ चोरटी मुसि मुसि लावै हाटि ॥',
+ 'एकु कबीरा ना मुसै जिनि कीनी बारह बाट ॥२०॥',
     ],
     moolRoman: [
-      'Kabīr māiā chortī mus mus lāvai hāt.',
-      'Ek kabīrā nā musai jin kīnī bārah bāt. ||20||',
+ 'Kabīr māiā chortī mus mus lāvai hāt.',
+ 'Ek kabīrā nā musai jin kīnī bārah bāt. ||20||',
     ],
     shabdarth: [
       {
@@ -1584,16 +1584,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 48: The Robe of Flesh Burns to Ash',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਖਿੰਥਾ ਜਲਿ ਕੋਇਲਾ ਭਈ ਖਾਪਰੁ ਫੂਟ ਮਫੂਟ॥',
-      'ਜੋਗੀ ਬਪੁੜਾ ਖੇਲਿਓ ਆਸਨਿ ਰਹੀ ਬਿਭੂਤਿ ॥੪੮॥',
+ 'ਕਬੀਰ ਖਿੰਥਾ ਜਲਿ ਕੋਇਲਾ ਭਈ ਖਾਪਰੁ ਫੂਟ ਮਫੂਟ॥',
+ 'ਜੋਗੀ ਬਪੁੜਾ ਖੇਲਿਓ ਆਸਨਿ ਰਹੀ ਬਿਭੂਤਿ ॥੪੮॥',
     ],
     moolDevanagari: [
-      'कबीर खिंथा जलि कोयला भई खापरु फूट मफूट॥',
-      'जोगी बपुड़ा खेलिओ आसनि रही बिभूति ॥४८॥',
+ 'कबीर खिंथा जलि कोयला भई खापरु फूट मफूट॥',
+ 'जोगी बपुड़ा खेलिओ आसनि रही बिभूति ॥४८॥',
     ],
     moolRoman: [
-      'Kabīr khinthā jal koilā bhaī khāpar phūt maphūt.',
-      'Jogī bapurā khelio āsan rahī bibhūt. ||48||',
+ 'Kabīr khinthā jal koilā bhaī khāpar phūt maphūt.',
+ 'Jogī bapurā khelio āsan rahī bibhūt. ||48||',
     ],
     shabdarth: [
       {
@@ -1657,16 +1657,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 49: The Fish in Shallow Water Should Seek the Great Ocean',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਥੋਰੈ ਜਲਿ ਮਾਛੁਲੀ ਝੀਵਰਿ ਮੇਲਿਓ ਜਾਲੁ ॥',
-      'ਇਹ ਟੋਘਨੈ ਨ ਛੂਟਸਹਿ ਫਿਰਿ ਕਰਿ ਸਮੁੰਦੁ ਸਮ੍ਹਾਲਿ ॥੪੯॥',
+ 'ਕਬੀਰ ਥੋਰੈ ਜਲਿ ਮਾਛੁਲੀ ਝੀਵਰਿ ਮੇਲਿਓ ਜਾਲੁ ॥',
+ 'ਇਹ ਟੋਘਨੈ ਨ ਛੂਟਸਹਿ ਫਿਰਿ ਕਰਿ ਸਮੁੰਦੁ ਸਮ੍ਹਾਲਿ ॥੪੯॥',
     ],
     moolDevanagari: [
-      'कबीर थोरै जलि माछुली झीवरि मेलिओ जालु ॥',
-      'इह टोधनै न छूटसहि ফিরि करि समुंदु सम्हालि ॥४९॥',
+ 'कबीर थोरै जलि माछुली झीवरि मेलिओ जालु ॥',
+ 'इह टोधनै न छूटसहि ফিরि करि समुंदु सम्हालि ॥४९॥',
     ],
     moolRoman: [
-      'Kabīr thorai jal māchhulī jhīvar melio jāl.',
-      'Ih toghanai na chhūtsahi phir kar samund samhāl. ||49||',
+ 'Kabīr thorai jal māchhulī jhīvar melio jāl.',
+ 'Ih toghanai na chhūtsahi phir kar samund samhāl. ||49||',
     ],
     shabdarth: [
       {
@@ -1730,16 +1730,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 50: Never Forsake the Ocean, Though Saline',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸਮੁੰਦੁ ਨ ਛੋਡੀਐ ਜਉ ਅਤਿ ਖਾਰੋ ਹੋਇ ॥',
-      'ਪੋਖਰਿ ਪੋਖਰਿ ਢੂਢਤੇ ਭਲੋ ਨ ਕਹਿਹੈ ਕੋਇ ॥੫੦॥',
+ 'ਕਬੀਰ ਸਮੁੰਦੁ ਨ ਛੋਡੀਐ ਜਉ ਅਤਿ ਖਾਰੋ ਹੋਇ ॥',
+ 'ਪੋਖਰਿ ਪੋਖਰਿ ਢੂਢਤੇ ਭਲੋ ਨ ਕਹਿਹੈ ਕੋਇ ॥੫੦॥',
     ],
     moolDevanagari: [
-      'कबीर समुंदु न छोडीऐ जउ अति खारो होइ ॥',
-      'पोखरि पोखरि ढूढते भलो न कहिहै कोइ ॥५०॥',
+ 'कबीर समुंदु न छोडीऐ जउ अति खारो होइ ॥',
+ 'पोखरि पोखरि ढूढते भलो न कहिहै कोइ ॥५०॥',
     ],
     moolRoman: [
-      'Kabīr samund na chhodīai jau ati khāro hoi.',
-      'Pokhar pokhar dhūdhate bhalo na kahihai koi. ||50||',
+ 'Kabīr samund na chhodīai jau ati khāro hoi.',
+ 'Pokhar pokhar dhūdhate bhalo na kahihai koi. ||50||',
     ],
     shabdarth: [
       {
@@ -1795,16 +1795,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 51: The Unguided Sink; Embrace Humility',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਨਿਗੁਸਾਂਏਂ ਬਹਿ ਗਏ ਥਾਂਘੀ ਨਾਹੀ ਕੋਇ ॥',
-      'ਦੀਨ ਗਰੀਬੀ ਆਪੁਨੀ ਕਰਤੇ ਹੋਇ ਸੁ ਹੋਇ ॥੫੧॥',
+ 'ਕਬੀਰ ਨਿਗੁਸਾਂਏਂ ਬਹਿ ਗਏ ਥਾਂਘੀ ਨਾਹੀ ਕੋਇ ॥',
+ 'ਦੀਨ ਗਰੀਬੀ ਆਪੁਨੀ ਕਰਤੇ ਹੋਇ ਸੁ ਹੋਇ ॥੫੧॥',
     ],
     moolDevanagari: [
-      'कबीर निगुसाएं बहि गए थांघी नाही कोइ ॥',
-      'दीन गरीबी आपुनी करते होइ सु होइ ॥५१॥',
+ 'कबीर निगुसाएं बहि गए थांघी नाही कोइ ॥',
+ 'दीन गरीबी आपुनी करते होइ सु होइ ॥५१॥',
     ],
     moolRoman: [
-      'Kabīr nigusāen bahi gae thānghī nāhī koi.',
-      'Dīn garībī āpunī karte hoi su hoi. ||51||',
+ 'Kabīr nigusāen bahi gae thānghī nāhī koi.',
+ 'Dīn garībī āpunī karte hoi su hoi. ||51||',
     ],
     shabdarth: [
       {
@@ -1860,16 +1860,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 52: Blessed is the Saint\'s Dog Over the Unguided Mother',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਬੈਸਨਉ ਕੀ ਕੂਕਰਿ ਭਲੀ ਸਾਕਤ ਕੀ ਬੁਰੀ ਮਾਇ ॥',
-      'ਓਹ ਨਿਤ ਸੁਨੈ ਹਰਿ ਨਾਮ ਜਸੁ ਉਹ ਪਾਪ ਬਿਸਾਹਨ ਜਾਇ ॥੫੨॥',
+ 'ਕਬੀਰ ਬੈਸਨਉ ਕੀ ਕੂਕਰਿ ਭਲੀ ਸਾਕਤ ਕੀ ਬੁਰੀ ਮਾਇ ॥',
+ 'ਓਹ ਨਿਤ ਸੁਨੈ ਹਰਿ ਨਾਮ ਜਸੁ ਉਹ ਪਾਪ ਬਿਸਾਹਨ ਜਾਇ ॥੫੨॥',
     ],
     moolDevanagari: [
-      'कबीर बैसनउ की कूकरि भली साकत की बुरी माइ ॥',
-      'ओह नित सुनै हरि नाम जसु उह पाप बिसाहन जाइ ॥५२॥',
+ 'कबीर बैसनउ की कूकरि भली साकत की बुरी माइ ॥',
+ 'ओह नित सुनै हरि नाम जसु उह पाप बिसाहन जाइ ॥५२॥',
     ],
     moolRoman: [
-      'Kabīr baisnau kī kūkar bhalī sākat kī burī māi.',
-      'Oh nit sunai har nām jas uh pāp bisāhan jāi. ||52||',
+ 'Kabīr baisnau kī kūkar bhalī sākat kī burī māi.',
+ 'Oh nit sunai har nām jas uh pāp bisāhan jāi. ||52||',
     ],
     shabdarth: [
       {
@@ -1933,16 +1933,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 53: The Vulnerable Deer in the Lush Forest of Maya',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਹਰਨਾ ਦੁਬਲਾ ਇਹੁ ਹਰੀਆਰਾ ਤਾਲੁ ॥',
-      'ਲਾਖ ਅਹੇਰੀ ਏਕੁ ਜੀਉ ਕੇਤਾ ਬੰਚਉ ਕਾਲੁ ॥੫੩॥',
+ 'ਕਬੀਰ ਹਰਨਾ ਦੁਬਲਾ ਇਹੁ ਹਰੀਆਰਾ ਤਾਲੁ ॥',
+ 'ਲਾਖ ਅਹੇਰੀ ਏਕੁ ਜੀਉ ਕੇਤਾ ਬੰਚਉ ਕਾਲੁ ॥੫੩॥',
     ],
     moolDevanagari: [
-      'कबीर हरना दुबला इहु हरीआरा तालु ॥',
-      'लाख अहेरी एकु जीउ केता बंचउ कालु ॥५३॥',
+ 'कबीर हरना दुबला इहु हरीआरा तालु ॥',
+ 'लाख अहेरी एकु जीउ केता बंचउ कालु ॥५३॥',
     ],
     moolRoman: [
-      'Kabīr harnā dubalā ih harīārā tāl.',
-      'Lākh aherī ek jīo ketā banchau kāl. ||53||',
+ 'Kabīr harnā dubalā ih harīārā tāl.',
+ 'Lākh aherī ek jīo ketā banchau kāl. ||53||',
     ],
     shabdarth: [
       {
@@ -2006,16 +2006,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 54: Living on Ganga\'s Banks Without Devotion Brings No Liberation',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਗੰਗਾ ਤੀਰ ਜੁ ਘਰੁ ਕਰਹਿ ਪੀਵਹਿ ਨਿਰਮਲ ਨੀਰੁ ॥',
-      'ਬਿਨੁ ਹਰਿ ਭਗਤਿ ਨ ਮੁਕਤਿ ਹੋਇ ਇਉ ਕਹਿ ਰਮੇ ਕਬੀਰ ॥੫੪॥',
+ 'ਕਬੀਰ ਗੰਗਾ ਤੀਰ ਜੁ ਘਰੁ ਕਰਹਿ ਪੀਵਹਿ ਨਿਰਮਲ ਨੀਰੁ ॥',
+ 'ਬਿਨੁ ਹਰਿ ਭਗਤਿ ਨ ਮੁਕਤਿ ਹੋਇ ਇਉ ਕਹਿ ਰਮੇ ਕਬੀਰ ॥੫੪॥',
     ],
     moolDevanagari: [
-      'कबीर गंगा तीर जु घरु करहि पीवहि निरमल नीरु ॥',
-      'बिनु हरि भगति न मुकति होइ इउ कहि रमे कबीर ॥५४॥',
+ 'कबीर गंगा तीर जु घरु करहि पीवहि निरमल नीरु ॥',
+ 'बिनु हरि भगति न मुकति होइ इउ कहि रमे कबीर ॥५४॥',
     ],
     moolRoman: [
-      'Kabīr gangā tīr ju ghar karahi pīvehi nirmal nīr.',
-      'Bin har bhagat na mukat hoi iu kahi rame kabīr. ||54||',
+ 'Kabīr gangā tīr ju ghar karahi pīvehi nirmal nīr.',
+ 'Bin har bhagat na mukat hoi iu kahi rame kabīr. ||54||',
     ],
     shabdarth: [
       {
@@ -2071,16 +2071,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 55: The Mind Becomes Pure Like Ganga Water',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਮਨੁ ਨਿਰਮਲੁ ਭਇਆ ਜੈਸਾ ਗੰਗਾ ਨੀਰੁ ॥',
-      'ਪਾਛੈ ਲਾਗੋ ਹਰਿ ਫਿਰੈ ਕਹਤ ਕਬੀਰ ਕਬੀਰ ॥੫੫॥',
+ 'ਕਬੀਰ ਮਨੁ ਨਿਰਮਲੁ ਭਇਆ ਜੈਸਾ ਗੰਗਾ ਨੀਰੁ ॥',
+ 'ਪਾਛੈ ਲਾਗੋ ਹਰਿ ਫਿਰੈ ਕਹਤ ਕਬੀਰ ਕਬੀਰ ॥੫੫॥',
     ],
     moolDevanagari: [
-      'कबीर मनु निरमलु भइआ जैसा गंगा नीरु ॥',
-      'पाछै लागो हरि फिरै कहत कबीर कबीर ॥५५॥',
+ 'कबीर मनु निरमलु भइआ जैसा गंगा नीरु ॥',
+ 'पाछै लागो हरि फिरै कहत कबीर कबीर ॥५५॥',
     ],
     moolRoman: [
-      'Kabīr man nirmal bhaia jaisā gangā nīr.',
-      'Pāchhai lāgo har phirai kahat kabīr kabīr. ||55||',
+ 'Kabīr man nirmal bhaia jaisā gangā nīr.',
+ 'Pāchhai lāgo har phirai kahat kabīr kabīr. ||55||',
     ],
     shabdarth: [
       {
@@ -2136,16 +2136,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 56: Turmeric is Yellow, Lime is White; Love Blends All',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਹਰਦੀ ਪੀਅਰੀ ਚੂੰਨਾਂ ਊਜਲ ਭਾਇ ॥',
-      'ਰਾਮ ਸਨੇਹੀ ਤਉ ਮਿਲੈ ਦੋਨਉ ਬਰਨ ਗਵਾਇ ॥੫੬॥',
+ 'ਕਬੀਰ ਹਰਦੀ ਪੀਅਰੀ ਚੂੰਨਾਂ ਊਜਲ ਭਾਇ ॥',
+ 'ਰਾਮ ਸਨੇਹੀ ਤਉ ਮਿਲੈ ਦੋਨਉ ਬਰਨ ਗਵਾਇ ॥੫੬॥',
     ],
     moolDevanagari: [
-      'कबीर हरदी पीअरी चूंना ऊजल भाइ ॥',
-      'राम सनेही तउ मिलै दोनउ बरन गवाइ ॥५६॥',
+ 'कबीर हरदी पीअरी चूंना ऊजल भाइ ॥',
+ 'राम सनेही तउ मिलै दोनउ बरन गवाइ ॥५६॥',
     ],
     moolRoman: [
-      'Kabīr hardī pīarī chūnā ūjal bhāi.',
-      'Rām sanehī tau milai donau baran gavāi. ||56||',
+ 'Kabīr hardī pīarī chūnā ūjal bhāi.',
+ 'Rām sanehī tau milai donau baran gavāi. ||56||',
     ],
     shabdarth: [
       {
@@ -2209,16 +2209,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 57: Blessed is the Love That Erases All Caste and Class',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਹਰਦੀ ਪੀਰਤਨੁ ਹਰੈ ਚੂਨ ਚਿਹਨੁ ਨ ਰਹਾਇ ॥',
-      'ਬਲਿਹਾਰੀ ਇਹ ਪ੍ਰੀਤਿ ਕਉ ਜਿਹ ਜਾਤਿ ਬਰਨੁ ਕੁਲੁ ਜਾਇ ॥੫੭॥',
+ 'ਕਬੀਰ ਹਰਦੀ ਪੀਰਤਨੁ ਹਰੈ ਚੂਨ ਚਿਹਨੁ ਨ ਰਹਾਇ ॥',
+ 'ਬਲਿਹਾਰੀ ਇਹ ਪ੍ਰੀਤਿ ਕਉ ਜਿਹ ਜਾਤਿ ਬਰਨੁ ਕੁਲੁ ਜਾਇ ॥੫੭॥',
     ],
     moolDevanagari: [
-      'कबीर हरदी पीरतनु हरै चून चिह्ननु न रहाइ ॥',
-      'बलिहारी इह प्रीति कउ जिह जाति बरनु कुलु जाइ ॥५७॥',
+ 'कबीर हरदी पीरतनु हरै चून चिह्ननु न रहाइ ॥',
+ 'बलिहारी इह प्रीति कउ जिह जाति बरनु कुलु जाइ ॥५७॥',
     ],
     moolRoman: [
-      'Kabīr hardī pīrtan harai chūn chihanu na rahāi.',
-      'Balihārī ih prīt kau jih jāt baran kul jāi. ||57||',
+ 'Kabīr hardī pīrtan harai chūn chihanu na rahāi.',
+ 'Balihārī ih prīt kau jih jāt baran kul jāi. ||57||',
     ],
     shabdarth: [
       {
@@ -2282,16 +2282,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 58: The Gate of Liberation is Needle-Thin; The Ego is an Elephant',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਮੁਕਤਿ ਦੁਆਰਾ ਸੰਕੁਰਾ ਰਾਈ ਦਸਏਂ ਭਾਇ ॥',
-      'ਮਨੁ ਤਉ ਮੈਗਲੁ ਹੋਇ ਰਹਿਓ ਨਿਕਸੋ ਕਿਉ ਕੈ ਜਾਇ ॥੫੮॥',
+ 'ਕਬੀਰ ਮੁਕਤਿ ਦੁਆਰਾ ਸੰਕੁਰਾ ਰਾਈ ਦਸਏਂ ਭਾਇ ॥',
+ 'ਮਨੁ ਤਉ ਮੈਗਲੁ ਹੋਇ ਰਹਿਓ ਨਿਕਸੋ ਕਿਉ ਕੈ ਜਾਇ ॥੫੮॥',
     ],
     moolDevanagari: [
-      'कबीर मुकति दुआरा संकुरा राई दसेएं भाइ ॥',
-      'मनु तउ मैगलु होइ रहिओ निकसो किउ कै जाइ ॥५८॥',
+ 'कबीर मुकति दुआरा संकुरा राई दसेएं भाइ ॥',
+ 'मनु तउ मैगलु होइ रहिओ निकसो किउ कै जाइ ॥५८॥',
     ],
     moolRoman: [
-      'Kabīr mukat duārā sankurā rāī dasen bhāi.',
-      'Man tau maigal hoi rahio nikso kiu kai jāi. ||58||',
+ 'Kabīr mukat duārā sankurā rāī dasen bhāi.',
+ 'Man tau maigal hoi rahio nikso kiu kai jāi. ||58||',
     ],
     shabdarth: [
       {
@@ -2355,16 +2355,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 59: When the True Master Bestows Grace, the Gate Opens Wide',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਐਸਾ ਸਤਿਗੁਰੁ ਜੇ ਮਿਲੈ ਤੁਠਾ ਕਰੇ ਪਸਾਉ ॥',
-      'ਮੁਕਤਿ ਦੁਆਰਾ ਮੋਕਲਾ ਸਹਜੇ ਆਵਉ ਜਾਉ ॥੫੯॥',
+ 'ਕਬੀਰ ਐਸਾ ਸਤਿਗੁਰੁ ਜੇ ਮਿਲੈ ਤੁਠਾ ਕਰੇ ਪਸਾਉ ॥',
+ 'ਮੁਕਤਿ ਦੁਆਰਾ ਮੋਕਲਾ ਸਹਜੇ ਆਵਉ ਜਾਉ ॥੫੯॥',
     ],
     moolDevanagari: [
-      'कबीर ऐसा सतगुरु जे मिलै तुठा करे पसाउ ॥',
-      'मुकति दुआरा मोकला सहजे आवउ जाउ ॥५९॥',
+ 'कबीर ऐसा सतगुरु जे मिलै तुठा करे पसाउ ॥',
+ 'मुकति दुआरा मोकला सहजे आवउ जाउ ॥५९॥',
     ],
     moolRoman: [
-      'Kabīr aisā satgur je milai tuthā kare pasāu.',
-      'Mukat duārā mokalā sahje āvau jāu. ||59||',
+ 'Kabīr aisā satgur je milai tuthā kare pasāu.',
+ 'Mukat duārā mokalā sahje āvau jāu. ||59||',
     ],
     shabdarth: [
       {
@@ -2436,16 +2436,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 60: I Have No Hut, No Home, No Name or Caste',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਨਾ ਮੋੁਹਿ ਛਾਨਿ ਨ ਛਾਪਰੀ ਨਾ ਮੋੁਹਿ ਘਰੁ ਨਹੀ ਗਾਉ ॥',
-      'ਮਤ ਹਰਿ ਪੂਛੈ ਕਉਨੁ ਹੈ ਮੇਰੇ ਜਾਤਿ ਨ ਨਾਉ ॥੬੦॥',
+ 'ਕਬੀਰ ਨਾ ਮੋੁਹਿ ਛਾਨਿ ਨ ਛਾਪਰੀ ਨਾ ਮੋੁਹਿ ਘਰੁ ਨਹੀ ਗਾਉ ॥',
+ 'ਮਤ ਹਰਿ ਪੂਛੈ ਕਉਨੁ ਹੈ ਮੇਰੇ ਜਾਤਿ ਨ ਨਾਉ ॥੬੦॥',
     ],
     moolDevanagari: [
-      'कबीर ना मोहि छानिन छापरी ना मोहि घरु नही गाउ ॥',
-      'मत हरि पूछै कउनु है मेरे जाति न नाउ॥६०॥',
+ 'कबीर ना मोहि छानिन छापरी ना मोहि घरु नही गाउ ॥',
+ 'मत हरि पूछै कउनु है मेरे जाति न नाउ॥६०॥',
     ],
     moolRoman: [
-      'Kabīr nā mohi chhān ni chhāprī nā mohi ghar nahī gāu.',
-      'Mat har pūchhai kaun hai mere jāt na nāu. ||60||',
+ 'Kabīr nā mohi chhān ni chhāprī nā mohi ghar nahī gāu.',
+ 'Mat har pūchhai kaun hai mere jāt na nāu. ||60||',
     ],
     shabdarth: [
       {
@@ -2501,16 +2501,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 61: I Long to Die at the Lord\'s Doorstep',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਮੁਹਿ ਮਰਨੇ ਕਾ ਚਾਉ ਹੈ ਮਰਉ ਤ ਹਰਿ ਕੈ ਦੁਆਰ ॥',
-      'ਮਤ ਹਰਿ ਪੂਛੈ ਕਉਨੁ ਹੈ ਪਰਾ ਹਮਾਰੈ ਬਾਰ ॥੬੧॥',
+ 'ਕਬੀਰ ਮੁਹਿ ਮਰਨੇ ਕਾ ਚਾਉ ਹੈ ਮਰਉ ਤ ਹਰਿ ਕੈ ਦੁਆਰ ॥',
+ 'ਮਤ ਹਰਿ ਪੂਛੈ ਕਉਨੁ ਹੈ ਪਰਾ ਹਮਾਰੈ ਬਾਰ ॥੬੧॥',
     ],
     moolDevanagari: [
-      'कबीर मुहि मरने का चाउ है मरउ त हरि कै दुआर ॥',
-      'मत हरि पूछै कउनु है परा हमारै बार ॥६१॥',
+ 'कबीर मुहि मरने का चाउ है मरउ त हरि कै दुआर ॥',
+ 'मत हरि पूछै कउनु है परा हमारै बार ॥६१॥',
     ],
     moolRoman: [
-      'Kabīr muhi marane kā chāu hai marau ta har kai duār.',
-      'Mat har pūchhai kaun hai parā hamārai bār. ||61||',
+ 'Kabīr muhi marane kā chāu hai marau ta har kai duār.',
+ 'Mat har pūchhai kaun hai parā hamārai bār. ||61||',
     ],
     shabdarth: [
       {
@@ -2566,16 +2566,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 62: I Have Done Nothing; All is the Lord\'s Will',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਨਾ ਹਮ ਕੀਆ ਨ ਕਰਹਿਗੇ ਨਾ ਕਰਿ ਸਕੈ ਸਰੀਰੁ ॥',
-      'ਕਿਆ ਜਾਨਉ ਕਿਛੁ ਹਰਿ ਕੀਆ ਭਇਓ ਕਬੀਰੁ ਕਬੀਰੁ ॥੬੨॥',
+ 'ਕਬੀਰ ਨਾ ਹਮ ਕੀਆ ਨ ਕਰਹਿਗੇ ਨਾ ਕਰਿ ਸਕੈ ਸਰੀਰੁ ॥',
+ 'ਕਿਆ ਜਾਨਉ ਕਿਛੁ ਹਰਿ ਕੀਆ ਭਇਓ ਕਬੀਰੁ ਕਬੀਰੁ ॥੬੨॥',
     ],
     moolDevanagari: [
-      'कबीर ना हम कीआ न करहिगे ना करि सकै सरीरु ॥',
-      'किआ जानउ किछु हरि कीआ भइओ कबीरू कबीरू ॥६२॥',
+ 'कबीर ना हम कीआ न करहिगे ना करि सकै सरीरु ॥',
+ 'किआ जानउ किछु हरि कीआ भइओ कबीरू कबीरू ॥६२॥',
     ],
     moolRoman: [
-      'Kabīr nā ham kīā na karhige nā kar sakai sarīr.',
-      'Kiā jānau kichh har kīā bhaio kabīr kabīr. ||62||',
+ 'Kabīr nā ham kīā na karhige nā kar sakai sarīr.',
+ 'Kiā jānau kichh har kīā bhaio kabīr kabīr. ||62||',
     ],
     shabdarth: [
       {
@@ -2631,16 +2631,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 63: Dust of Feet of One Who Subconsciously Chants Ram',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸੁਪਨੈਹੂ ਬਰੜਾਇ ਕੈ ਜਿਹ ਮੁਖਿ ਨਿਕਸੈ ਰਾਮੁ ॥',
-      'ਤਾ ਕੇ ਪਗ ਕੀ ਪਾਨਹੀ ਮੇਰੇ ਤਨ ਕੋ ਚਾਮੁ ॥੬੩॥',
+ 'ਕਬੀਰ ਸੁਪਨੈਹੂ ਬਰੜਾਇ ਕੈ ਜਿਹ ਮੁਖਿ ਨਿਕਸੈ ਰਾਮੁ ॥',
+ 'ਤਾ ਕੇ ਪਗ ਕੀ ਪਾਨਹੀ ਮੇਰੇ ਤਨ ਕੋ ਚਾਮੁ ॥੬੩॥',
     ],
     moolDevanagari: [
-      'कबीर सुपनैहू बरड़ाइ कै जिह मुखि निकसै रामु ॥',
-      'ता के पग की पानही मेरे तन को ਚਾਮੁ ॥६३॥',
+ 'कबीर सुपनैहू बरड़ाइ कै जिह मुखि निकसै रामु ॥',
+ 'ता के पग की पानही मेरे तन को ਚਾਮੁ ॥६३॥',
     ],
     moolRoman: [
-      'Kabīr supanaihu barṛāi kai jih mukhi niksai rām.',
-      'Tā ke pag kī pānahī mere tan ko chām. ||63||',
+ 'Kabīr supanaihu barṛāi kai jih mukhi niksai rām.',
+ 'Tā ke pag kī pānahī mere tan ko chām. ||63||',
     ],
     shabdarth: [
       {
@@ -2704,16 +2704,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 64: We Are Clay Puppets; Why Hoard Space in Vain?',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਮਾਟੀ ਕੇ ਹਮ ਪੂਤਰੇ ਮਾਨਸੁ ਰਾਖਿਓੁ ਨਾਉ ॥',
-      'ਚਾਰਿ ਦਿਵਸ ਕੇ ਪਾਹੁਨੇ ਬਡ ਬਡ ਰੂੰਧਹਿ ਠਾਉ ॥੬੪॥',
+ 'ਕਬੀਰ ਮਾਟੀ ਕੇ ਹਮ ਪੂਤਰੇ ਮਾਨਸੁ ਰਾਖਿਓੁ ਨਾਉ ॥',
+ 'ਚਾਰਿ ਦਿਵਸ ਕੇ ਪਾਹੁਨੇ ਬਡ ਬਡ ਰੂੰਧਹਿ ਠਾਉ ॥੬੪॥',
     ],
     moolDevanagari: [
-      'कबीर माटी के हम पूतरे मानसु राखिओ नाउ ॥',
-      'चारि दिवस के पाहुने बड बड रूंधहि ठाउ ॥६४॥',
+ 'कबीर माटी के हम पूतरे मानसु राखिओ नाउ ॥',
+ 'चारि दिवस के पाहुने बड बड रूंधहि ठाउ ॥६४॥',
     ],
     moolRoman: [
-      'Kabīr mātī ke ham pūtre mānas rākhiu nāu.',
-      'Chār divas ke pāhune baḍ baḍ rūndhih ṭhāu. ||64||',
+ 'Kabīr mātī ke ham pūtre mānas rākhiu nāu.',
+ 'Chār divas ke pāhune baḍ baḍ rūndhih ṭhāu. ||64||',
     ],
     shabdarth: [
       {
@@ -2777,16 +2777,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 65: Crushed Like Henna in Devotion, Yet Awaiting Grace',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਮਹਿਦੀ ਕਰਿ ਘਾਲਿਆ ਆਪੁ ਪੀਸਾਇ ਪੀਸਾਇ ॥',
-      'ਤੈ ਸਹ ਬਾਤ ਨ ਪੂਛੀਐ ਕਬਹੁ ਨ ਲਾਈ ਪਾਇ ॥੬੫॥',
+ 'ਕਬੀਰ ਮਹਿਦੀ ਕਰਿ ਘਾਲਿਆ ਆਪੁ ਪੀਸਾਇ ਪੀਸਾਇ ॥',
+ 'ਤੈ ਸਹ ਬਾਤ ਨ ਪੂਛੀਐ ਕਬਹੁ ਨ ਲਾਈ ਪਾਇ ॥੬੫॥',
     ],
     moolDevanagari: [
-      'कबीर महिदी करि घालिआ आपु पीसाइ पीसाइ ॥',
-      'तै सह बात न पूछीऐ कबहु न लाइ पाइ ॥६५॥',
+ 'कबीर महिदी करि घालिआ आपु पीसाइ पीसाइ ॥',
+ 'तै सह बात न पूछीऐ कबहु न लाइ पाइ ॥६५॥',
     ],
     moolRoman: [
-      'Kabīr mahidī kar ghāliā āp pīsāi pīsāi.',
-      'Tai sah bāt na pūchīai kabahu nā lāi pāi. ||65||',
+ 'Kabīr mahidī kar ghāliā āp pīsāi pīsāi.',
+ 'Tai sah bāt na pūchīai kabahu nā lāi pāi. ||65||',
     ],
     shabdarth: [
       {
@@ -2850,16 +2850,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 66: How Can We Forsake the Door Where None Are Turned Away?',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਜਿਹ ਦਰਿ ਆਵਤ ਜਾਤਿਅਹੁ ਹਟਕੈ ਨਾਹੀ ਕੋਇ ॥',
-      'ਸੋ ਦਰੁ ਕੈਸੇ ਛੋਡੀਐ ਜੋ ਦਰੁ ਐਸਾ ਹੋਇ ॥੬੬॥',
+ 'ਕਬੀਰ ਜਿਹ ਦਰਿ ਆਵਤ ਜਾਤਿਅਹੁ ਹਟਕੈ ਨਾਹੀ ਕੋਇ ॥',
+ 'ਸੋ ਦਰੁ ਕੈਸੇ ਛੋਡੀਐ ਜੋ ਦਰੁ ਐਸਾ ਹੋਇ ॥੬੬॥',
     ],
     moolDevanagari: [
-      'कबीर जिह दरि आवत जातिअहु हटकाई नाही कोइ ॥',
-      'सो दरु कैसै छोडीऐ जो दरु ऐसा होइ॥६६॥',
+ 'कबीर जिह दरि आवत जातिअहु हटकाई नाही कोइ ॥',
+ 'सो दरु कैसै छोडीऐ जो दरु ऐसा होइ॥६६॥',
     ],
     moolRoman: [
-      'Kabīr jih dar āvat jātiahu haṭkai nāhī koi.',
-      'So dar kaisā chodīai jo dar aisā hoi. ||66||',
+ 'Kabīr jih dar āvat jātiahu haṭkai nāhī koi.',
+ 'So dar kaisā chodīai jo dar aisā hoi. ||66||',
     ],
     shabdarth: [
       {
@@ -2915,16 +2915,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 67: I Was Drowning, Saved by Virtues; Fled the Fragile Body-Boat',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਡੂਬਾ ਥਾ ਪੈ ਉਬਰਿਓ ਗੁਨ ਕੀ ਲਹਰਿ ਝਬਕਿ ॥',
-      'ਜਬ ਦੇਖਿਓ ਬੇੜਾ ਜਰਜਰਾ ਤਬ ਉਤਰਿ ਪਰਿਓ ਹਉ ਫਰਕਿ ॥੬੭॥',
+ 'ਕਬੀਰ ਡੂਬਾ ਥਾ ਪੈ ਉਬਰਿਓ ਗੁਨ ਕੀ ਲਹਰਿ ਝਬਕਿ ॥',
+ 'ਜਬ ਦੇਖਿਓ ਬੇੜਾ ਜਰਜਰਾ ਤਬ ਉਤਰਿ ਪਰਿਓ ਹਉ ਫਰਕਿ ॥੬੭॥',
     ],
     moolDevanagari: [
-      'कबीर डूबा था पै उबरिओ गुन की लहरि झबकि॥',
-      'जब देखिओ बेड़ा जरजरा तब उतरि परिओ हउ फरकि॥६७॥',
+ 'कबीर डूबा था पै उबरिओ गुन की लहरि झबकि॥',
+ 'जब देखिओ बेड़ा जरजरा तब उतरि परिओ हउ फरकि॥६७॥',
     ],
     moolRoman: [
-      'Kabīr ḍūbā thā pai ubrio gun kī lahar jhabak.',
-      'Jab dekhiou beṛā jarjarā tab utar paio hau farki. ||67||',
+ 'Kabīr ḍūbā thā pai ubrio gun kī lahar jhabak.',
+ 'Jab dekhiou beṛā jarjarā tab utar paio hau farki. ||67||',
     ],
     shabdarth: [
       {
@@ -2988,16 +2988,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 68: The Sinner Dislikes Devotion, Like a Fly Seeking Filth',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਪਾਪੀ ਭਗਤਿ ਨ ਭਾਵਈ ਹਰਿ ਪੂਜਾ ਨ ਸੁਹਾਇ ॥',
-      'ਮਾਖੀ ਚੰਦਨੁ ਪਰਹਰੈ ਜਹ ਬਿਗੰਧ ਤਹ ਜਾਇ ॥੬੮॥',
+ 'ਕਬੀਰ ਪਾਪੀ ਭਗਤਿ ਨ ਭਾਵਈ ਹਰਿ ਪੂਜਾ ਨ ਸੁਹਾਇ ॥',
+ 'ਮਾਖੀ ਚੰਦਨੁ ਪਰਹਰੈ ਜਹ ਬਿਗੰਧ ਤਹ ਜਾਇ ॥੬੮॥',
     ],
     moolDevanagari: [
-      'कबीर पापी भगति न भावई हरि पूजा न सुहाइ ॥',
-      'माखी चंदनु परहरै जह बिगंध तह जाइ ॥६८॥',
+ 'कबीर पापी भगति न भावई हरि पूजा न सुहाइ ॥',
+ 'माखी चंदनु परहरै जह बिगंध तह जाइ ॥६८॥',
     ],
     moolRoman: [
-      'Kabīr pāpī bhagat na bhāvai har pūjā na suhāi.',
-      'Mākhi chandan parharai jah bigandh tah jāi. ||68||',
+ 'Kabīr pāpī bhagat na bhāvai har pūjā na suhāi.',
+ 'Mākhi chandan parharai jah bigandh tah jāi. ||68||',
     ],
     shabdarth: [
       {
@@ -3053,16 +3053,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 69: Doctor, Patient, and World Die; Only the Detached Kabir Lives',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਬੈਦੁ ਮੂਆ ਰੋਗੀ ਮੂਆ ਮੂਆ ਸਭੁ ਸੰਸਾਰੁ ॥',
-      'ਏਕੁ ਕਬੀਰਾ ਨਾ ਮੂਆ ਜਿਹ ਨਾਹੀ ਰੋਵਨਹਾਰੁ ॥੬੯॥',
+ 'ਕਬੀਰ ਬੈਦੁ ਮੂਆ ਰੋਗੀ ਮੂਆ ਮੂਆ ਸਭੁ ਸੰਸਾਰੁ ॥',
+ 'ਏਕੁ ਕਬੀਰਾ ਨਾ ਮੂਆ ਜਿਹ ਨਾਹੀ ਰੋਵਨਹਾਰੁ ॥੬੯॥',
     ],
     moolDevanagari: [
-      'कबीर बैदु मूआ रोगी मूआ मूआ सभु संसारु ॥',
-      'एकु कबीरा ना मूआ जिह नाही रोवनहारु ॥६९॥',
+ 'कबीर बैदु मूआ रोगी मूआ मूआ सभु संसारु ॥',
+ 'एकु कबीरा ना मूआ जिह नाही रोवनहारु ॥६९॥',
     ],
     moolRoman: [
-      'Kabīr baid mūā rogī mūā mūā sabh sansār.',
-      'Ek kabīr nā mūā jih nāhī rovanhār. ||69||',
+ 'Kabīr baid mūā rogī mūā mūā sabh sansār.',
+ 'Ek kabīr nā mūā jih nāhī rovanhār. ||69||',
     ],
     shabdarth: [
       {
@@ -3118,16 +3118,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 70: Unremembered Ram, the Wooden Pot Bakes But Once',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਰਾਮੁ ਨ ਧਿਆਇਓ ਮੋਟੀ ਲਾਗੀ ਖੋਰਿ ॥',
-      'ਕਾਇਆ ਹਾਂਡੀ ਕਾਠ ਕੀ ਨਾ ਓਹ ਚਰੈ ਬਹੋਰਿ ॥੭੦॥',
+ 'ਕਬੀਰ ਰਾਮੁ ਨ ਧਿਆਇਓ ਮੋਟੀ ਲਾਗੀ ਖੋਰਿ ॥',
+ 'ਕਾਇਆ ਹਾਂਡੀ ਕਾਠ ਕੀ ਨਾ ਓਹ ਚਰੈ ਬਹੋਰਿ ॥੭੦॥',
     ],
     moolDevanagari: [
-      'कबीर रामु न धिआइओ मोटी लागी खोरि ॥',
-      'काइआ हांडी काठ की ना ओह चरै बहोरि ॥७०॥',
+ 'कबीर रामु न धिआइओ मोटी लागी खोरि ॥',
+ 'काइआ हांडी काठ की ना ओह चरै बहोरि ॥७०॥',
     ],
     moolRoman: [
-      'Kabīr rām na dhiāio moṭī lāgī khor.',
-      'Kāiā hāṇḍī kāṭh kī nā oh charai bahor. ||70||',
+ 'Kabīr rām na dhiāio moṭī lāgī khor.',
+ 'Kāiā hāṇḍī kāṭh kī nā oh charai bahor. ||70||',
     ],
     shabdarth: [
       {
@@ -3183,16 +3183,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 71: Why Fear Death When Dedicated in Divine Love?',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਐਸੀ ਹੋਇ ਪਰੀ ਮਨ ਕੋ ਭਾਵਤੁ ਕੀਨੁ ॥',
-      'ਮਰਨੇ ਤੇ ਕਿਆ ਡਰਪਨਾ ਜਬ ਹਾਥਿ ਸਿਧਉਰਾ ਲੀਨ ॥੭੧॥',
+ 'ਕਬੀਰ ਐਸੀ ਹੋਇ ਪਰੀ ਮਨ ਕੋ ਭਾਵਤੁ ਕੀਨੁ ॥',
+ 'ਮਰਨੇ ਤੇ ਕਿਆ ਡਰਪਨਾ ਜਬ ਹਾਥਿ ਸਿਧਉਰਾ ਲੀਨ ॥੭੧॥',
     ],
     moolDevanagari: [
-      'कबीर ऐसी होइ परी मन को भावतु कीनु ॥',
-      'मरने ते किआ डरपना जब हाथि सिधउरा लीन ॥७१॥',
+ 'कबीर ऐसी होइ परी मन को भावतु कीनु ॥',
+ 'मरने ते किआ डरपना जब हाथि सिधउरा लीन ॥७१॥',
     ],
     moolRoman: [
-      'Kabīr aisī hoi parī man ko bhāvat kīn.',
-      'Marne te kiā ḍarpanā jab hāth sidhaurā līn. ||71||',
+ 'Kabīr aisī hoi parī man ko bhāvat kīn.',
+ 'Marne te kiā ḍarpanā jab hāth sidhaurā līn. ||71||',
     ],
     shabdarth: [
       {
@@ -3248,16 +3248,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 72: Suck the Sugarcane for Juice; Strive for Virtues',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਰਸ ਕੋ ਗਾਂਡੋ ਚੂਸੀਐ ਗੁਨ ਕਉ ਮਰੀਐ ਰੋਇ ॥',
-      'ਅਵਗੁਨੀਆਰੇ ਮਾਨਸੈ ਭਲੋ ਨ ਕਹਿਹੈ ਕੋਇ ॥੭੨॥',
+ 'ਕਬੀਰ ਰਸ ਕੋ ਗਾਂਡੋ ਚੂਸੀਐ ਗੁਨ ਕਉ ਮਰੀਐ ਰੋਇ ॥',
+ 'ਅਵਗੁਨੀਆਰੇ ਮਾਨਸੈ ਭਲੋ ਨ ਕਹਿਹੈ ਕੋਇ ॥੭੨॥',
     ],
     moolDevanagari: [
-      'कबीर रस को गांडो चूसीऐ गुन कउ मरीऐ रोइ ॥',
-      'अवगुनीआरे मानसै भलो न कहिहै कोइ ॥७२॥',
+ 'कबीर रस को गांडो चूसीऐ गुन कउ मरीऐ रोइ ॥',
+ 'अवगुनीआरे मानसै भलो न कहिहै कोइ ॥७२॥',
     ],
     moolRoman: [
-      'Kabīr ras ko gāṇḍo chūsīai gun kau marīai roi.',
-      'Avgunīāre mānsai bhalo na kahihai koi. ||72||',
+ 'Kabīr ras ko gāṇḍo chūsīai gun kau marīai roi.',
+ 'Avgunīāre mānsai bhalo na kahihai koi. ||72||',
     ],
     shabdarth: [
       {
@@ -3313,16 +3313,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 73: The Water-Pot of Breath Will Break; Remember the Guru',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਗਾਗਰਿ ਜਲ ਭਰੀ ਆਜੁ ਕਾਲਿ ਜੈਹੈ ਫੂਟਿ ॥',
-      'ਗੁਰੁ ਜੁ ਨ ਚੇਤਹਿ ਆਪਨੋ ਅਧ ਮਾਝਿ ਲੀਜਹਿਗੇ ਲੂਟਿ ॥੭੩॥',
+ 'ਕਬੀਰ ਗਾਗਰਿ ਜਲ ਭਰੀ ਆਜੁ ਕਾਲਿ ਜੈਹੈ ਫੂਟਿ ॥',
+ 'ਗੁਰੁ ਜੁ ਨ ਚੇਤਹਿ ਆਪਨੋ ਅਧ ਮਾਝਿ ਲੀਜਹਿਗੇ ਲੂਟਿ ॥੭੩॥',
     ],
     moolDevanagari: [
-      'कबीर गागरि जल भरी आजु कालि जैहै फूटि ॥',
-      'गुरु जु न चेतहि आपनो अध माझि लीजहिगे लुटि ॥७३॥',
+ 'कबीर गागरि जल भरी आजु कालि जैहै फूटि ॥',
+ 'गुरु जु न चेतहि आपनो अध माझि लीजहिगे लुटि ॥७३॥',
     ],
     moolRoman: [
-      'Kabīr gāgar jal bharī āj kāl jaihai phūṭ.',
-      'Gur ju na chetahi āpano adh mājhi lījihige lūṭ. ||73||',
+ 'Kabīr gāgar jal bharī āj kāl jaihai phūṭ.',
+ 'Gur ju na chetahi āpano adh mājhi lījihige lūṭ. ||73||',
     ],
     shabdarth: [
       {
@@ -3378,16 +3378,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 14 (74): I Am the Lord\'s Dog, Named Moti; Bound by His Leash',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਕੂਕਰੁ ਰਾਮ ਕੋ ਮੁਤੀਆ ਮੇਰੋ ਨਾਉ ॥',
-      'ਗਲੇ ਹਮਾਰੇ ਜੇਵਰੀ ਜਹ ਖਿੰਚੈ ਤਹ ਜਾਉ ॥੭੪॥',
+ 'ਕਬੀਰ ਕੂਕਰੁ ਰਾਮ ਕੋ ਮੁਤੀਆ ਮੇਰੋ ਨਾਉ ॥',
+ 'ਗਲੇ ਹਮਾਰੇ ਜੇਵਰੀ ਜਹ ਖਿੰਚੈ ਤਹ ਜਾਉ ॥੭੪॥',
     ],
     moolDevanagari: [
-      'कबीर कूकरु राम को मुतीआ मेरो नाउ ॥',
-      'गले हमारे जेवरी जह खिंचै तह जाउ ॥७४॥',
+ 'कबीर कूकरु राम को मुतीआ मेरो नाउ ॥',
+ 'गले हमारे जेवरी जह खिंचै तह जाउ ॥७४॥',
     ],
     moolRoman: [
-      'Kabīr kūkar rām ko mutīā mero nāu.',
-      'Gale hamāre jevarī jah khinchai tah jāu. ||74||',
+ 'Kabīr kūkar rām ko mutīā mero nāu.',
+ 'Gale hamāre jevarī jah khinchai tah jāu. ||74||',
     ],
     shabdarth: [
       {
@@ -3451,16 +3451,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 75: What Use is a Wooden Rosary If the Heart Forgets Ram?',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਜਪਨੀ ਕਾਠ ਕੀ ਕਿਆ ਦਿਖਲਾਵਹਿ ਲੋਇ ॥',
-      'ਹਿਰਦੈ ਰਾਮੁ ਨ ਚੇਤਹੀ ਇਹ ਜਪਨੀ ਕਿਆ ਹੋਇ ॥੭੫॥',
+ 'ਕਬੀਰ ਜਪਨੀ ਕਾਠ ਕੀ ਕਿਆ ਦਿਖਲਾਵਹਿ ਲੋਇ ॥',
+ 'ਹਿਰਦੈ ਰਾਮੁ ਨ ਚੇਤਹੀ ਇਹ ਜਪਨੀ ਕਿਆ ਹੋਇ ॥੭੫॥',
     ],
     moolDevanagari: [
-      'कबीर जपनी काठ की किआ दिखलावहि लोइ ॥',
-      'हिरदै रामु न चेतही इह जपनी किआ होइ ॥७५॥',
+ 'कबीर जपनी काठ की किआ दिखलावहि लोइ ॥',
+ 'हिरदै रामु न चेतही इह जपनी किआ होइ ॥७५॥',
     ],
     moolRoman: [
-      'Kabīr japnī kāṭh kī kiā dikhlāvahi loi.',
-      'Hirdai rām na chetahī ih japnī kiā hoi. ||75||',
+ 'Kabīr japnī kāṭh kī kiā dikhlāvahi loi.',
+ 'Hirdai rām na chetahī ih japnī kiā hoi. ||75||',
     ],
     shabdarth: [
       {
@@ -3516,16 +3516,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 76: The Serpent of Divine Separation Dwells in the Mind',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਬਿਰਹੁ ਭੁਯੰਗਮੁ ਮਨਿ ਬਸੈ ਮੰਤੁ ਨ ਮਾਨੈ ਕੋਇ ॥',
-      'ਰਾਮ ਬਿਓਗੀ ਨਾ ਜੀਐ ਜੀਐ ਤ ਬਉਰਾ ਹੋਇ ॥੭੬॥',
+ 'ਕਬੀਰ ਬਿਰਹੁ ਭੁਯੰਗਮੁ ਮਨਿ ਬਸੈ ਮੰਤੁ ਨ ਮਾਨੈ ਕੋਇ ॥',
+ 'ਰਾਮ ਬਿਓਗੀ ਨਾ ਜੀਐ ਜੀਐ ਤ ਬਉਰਾ ਹੋਇ ॥੭੬॥',
     ],
     moolDevanagari: [
-      'कबीर बिरहु भुयंगमु मनि बसै मंतु न मानै कोई ॥',
-      'राम बियोगी ना जीए जीए त बउरा होइ ॥७६॥',
+ 'कबीर बिरहु भुयंगमु मनि बसै मंतु न मानै कोई ॥',
+ 'राम बियोगी ना जीए जीए त बउरा होइ ॥७६॥',
     ],
     moolRoman: [
-      'Kabīr birah bhuyangam man basai mant na mānai koi.',
-      'Rām biogī nā jīai jīai ta baurā hoi. ||76||',
+ 'Kabīr birah bhuyangam man basai mant na mānai koi.',
+ 'Rām biogī nā jīai jīai ta baurā hoi. ||76||',
     ],
     shabdarth: [
       {
@@ -3589,16 +3589,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 77: Touchstone and Sandalwood Transmute Iron and Wood',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਪਾਰਸ ਚੰਦਨੈ ਤਿਨ੍ਹ ਹੈ ਏਕ ਸੁਗੰਧ ॥',
-      'ਤਿਹ ਮਿਲਿ ਤੇਊ ਊਤਮ ਭਏ ਲੋਹ ਕਾਠ ਨਿਰਗੰਧ ॥੭੭॥',
+ 'ਕਬੀਰ ਪਾਰਸ ਚੰਦਨੈ ਤਿਨ੍ਹ ਹੈ ਏਕ ਸੁਗੰਧ ॥',
+ 'ਤਿਹ ਮਿਲਿ ਤੇਊ ਊਤਮ ਭਏ ਲੋਹ ਕਾਠ ਨਿਰਗੰਧ ॥੭੭॥',
     ],
     moolDevanagari: [
-      'कबीर पारस चंदनै तिन्ह है एक सुगंध ॥',
-      'तिह मिलि तेऊ ऊतम भए लोह काठ निरगंध ॥७७॥',
+ 'कबीर पारस चंदनै तिन्ह है एक सुगंध ॥',
+ 'तिह मिलि तेऊ ऊतम भए लोह काठ निरगंध ॥७७॥',
     ],
     moolRoman: [
-      'Kabīr pāras chandanai tinh hai ek sugand.',
-      'Tih mili teū ūtam bhae loh kāṭh nirgand. ||77||',
+ 'Kabīr pāras chandanai tinh hai ek sugand.',
+ 'Tih mili teū ūtam bhae loh kāṭh nirgand. ||77||',
     ],
     shabdarth: [
       {
@@ -3662,16 +3662,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 78: The Blow of Death is Cruel; Saved by the Saint\'s Refuge',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਜਮ ਕਾ ਡੇਂਗਾ ਬੁਰਾ ਹੈ ਓਹ ਨਹੀ ਸਹਿਆ ਜਾਇ ॥',
-      'ਏਕੁ ਜੁ ਸਾਧੂ ਮੋਹਿ ਮਿਲਿਓ ਤਿਨ੍ਹਿ ਲੀਆ ਅੰਚਲਿ ਲਾਇ ॥੭੮॥',
+ 'ਕਬੀਰ ਜਮ ਕਾ ਡੇਂਗਾ ਬੁਰਾ ਹੈ ਓਹ ਨਹੀ ਸਹਿਆ ਜਾਇ ॥',
+ 'ਏਕੁ ਜੁ ਸਾਧੂ ਮੋਹਿ ਮਿਲਿਓ ਤਿਨ੍ਹਿ ਲੀਆ ਅੰਚਲਿ ਲਾਇ ॥੭੮॥',
     ],
     moolDevanagari: [
-      'कबीर जम का डेंगा बुरा है ओह नही सहिया जाइ ॥',
-      'एकु जु साधू मोहि मिलिओ तिन्ह लीआ अंचलि लाइ ॥७८॥',
+ 'कबीर जम का डेंगा बुरा है ओह नही सहिया जाइ ॥',
+ 'एकु जु साधू मोहि मिलिओ तिन्ह लीआ अंचलि लाइ ॥७८॥',
     ],
     moolRoman: [
-      'Kabīr jam kā ḍengā burā hai oh nahī sahiā jāi.',
-      'Ek ju sādhū mohi milio tinh līā anchal lāi. ||78||',
+ 'Kabīr jam kā ḍengā burā hai oh nahī sahiā jāi.',
+ 'Ek ju sādhū mohi milio tinh līā anchal lāi. ||78||',
     ],
     shabdarth: [
       {
@@ -3727,16 +3727,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 79: The Physician Boasts, But Life Belongs to God',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਬੈਦੁ ਕਹੈ ਹਉ ਹੀ ਭਲਾ ਦਾਰੂ ਮੇਰੈ ਵਸਿ ॥',
-      'ਇਹ ਤਉ ਬਸਤੁ ਗੁਪਾਲ ਕੀ ਜਬ ਭਾਵੈ ਲੇਇ ਖਸਿ ॥੭੯॥',
+ 'ਕਬੀਰ ਬੈਦੁ ਕਹੈ ਹਉ ਹੀ ਭਲਾ ਦਾਰੂ ਮੇਰੈ ਵਸਿ ॥',
+ 'ਇਹ ਤਉ ਬਸਤੁ ਗੁਪਾਲ ਕੀ ਜਬ ਭਾਵੈ ਲੇਇ ਖਸਿ ॥੭੯॥',
     ],
     moolDevanagari: [
-      'कबीर बैदु कहै हउ ही भला दारू मेरै वसि ॥',
-      'इह तउ बसतु गुपाल की जब भावै लेइ खसि ॥७९॥',
+ 'कबीर बैदु कहै हउ ही भला दारू मेरै वसि ॥',
+ 'इह तउ बसतु गुपाल की जब भावै लेइ खसि ॥७९॥',
     ],
     moolRoman: [
-      'Kabīr baid kahai hau hī bhalā dārū merai vasi.',
-      'Ih tau basat gupāl kī jab bhāvai lei khasi. ||79||',
+ 'Kabīr baid kahai hau hī bhalā dārū merai vasi.',
+ 'Ih tau basat gupāl kī jab bhāvai lei khasi. ||79||',
     ],
     shabdarth: [
       {
@@ -3792,16 +3792,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 80: Beat Your Drum for Ten Days; Life is Like Boats Meeting on a River',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਨਉਬਤਿ ਆਪਨੀ ਦਿਨ ਦਸ ਲੇਹੁ ਬਜਾਇ ॥',
-      'ਨਦੀ ਨਾਵ ਸੰਜੋਗ ਜਿਉ ਬਹੁਰਿ ਨ ਮਿਲਹੈ ਆਇ ॥੮੦॥',
+ 'ਕਬੀਰ ਨਉਬਤਿ ਆਪਨੀ ਦਿਨ ਦਸ ਲੇਹੁ ਬਜਾਇ ॥',
+ 'ਨਦੀ ਨਾਵ ਸੰਜੋਗ ਜਿਉ ਬਹੁਰਿ ਨ ਮਿਲਹੈ ਆਇ ॥੮੦॥',
     ],
     moolDevanagari: [
-      'कबीर नउबति आपनी दिन दस लेहु बजाइ ॥',
-      'नदी नाव संजोग जिउ बहुरि न मिलhai आइ ॥८०॥',
+ 'कबीर नउबति आपनी दिन दस लेहु बजाइ ॥',
+ 'नदी नाव संजोग जिउ बहुरि न मिलhai आइ ॥८०॥',
     ],
     moolRoman: [
-      'Kabīr naubat āpanī din das lehu bajāi.',
-      'Nadī nāv sanjog jiu bahur na milhai āi. ||80||',
+ 'Kabīr naubat āpanī din das lehu bajāi.',
+ 'Nadī nāv sanjog jiu bahur na milhai āi. ||80||',
     ],
     shabdarth: [
       {
@@ -3865,16 +3865,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 81: Seven Oceans of Ink Cannot Describe the Lord\'s Glory',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸਾਤ ਸਮੁੰਦਹਿ ਮਸੁ ਕਰਉ ਕਲਮ ਕਰਉ ਬਨਰਾਇ ॥',
-      'ਬਸੁਧਾ ਕਾਗਦੁ ਜਉ ਕਰਉ ਹਰਿ ਜਸੁ ਲਿਖن ਨ ਜਾਇ ॥੮੧॥',
+ 'ਕਬੀਰ ਸਾਤ ਸਮੁੰਦਹਿ ਮਸੁ ਕਰਉ ਕਲਮ ਕਰਉ ਬਨਰਾਇ ॥',
+ 'ਬਸੁਧਾ ਕਾਗਦੁ ਜਉ ਕਰਉ ਹਰਿ ਜਸੁ ਲਿਖن ਨ ਜਾਇ ॥੮੧॥',
     ],
     moolDevanagari: [
-      'कबीर सात समुंदहि मसु करउ कलम करओ बनराइ ॥',
-      'बसुधा कागदु जउ करउ हरि जसु लिखन न जाइ ॥८१॥',
+ 'कबीर सात समुंदहि मसु करउ कलम करओ बनराइ ॥',
+ 'बसुधा कागदु जउ करउ हरि जसु लिखन न जाइ ॥८१॥',
     ],
     moolRoman: [
-      'Kabīr sāt samundahi mas karau kalam karo banrāi.',
-      'Basudhā kāgad jau karau har jas likhan na jāi. ||81||',
+ 'Kabīr sāt samundahi mas karau kalam karo banrāi.',
+ 'Basudhā kāgad jau karau har jas likhan na jāi. ||81||',
     ],
     shabdarth: [
       {
@@ -3946,16 +3946,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 82: What Can Caste Do When God Dwells in the Heart?',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਜਾਤਿ ਜੁਲਾਹਾ ਕਿਆ ਕਰੈ ਹਿਰਦੈ ਬਸੇ ਗੁਪਾਲ ॥',
-      'ਕਬੀਰ ਰਮਈਆ ਕੰਠਿ ਮਿਲੁ ਚੂਕਹਿ ਸਰਬ ਜੰਜਾਲ ॥੮੨॥',
+ 'ਕਬੀਰ ਜਾਤਿ ਜੁਲਾਹਾ ਕਿਆ ਕਰੈ ਹਿਰਦੈ ਬਸੇ ਗੁਪਾਲ ॥',
+ 'ਕਬੀਰ ਰਮਈਆ ਕੰਠਿ ਮਿਲੁ ਚੂਕਹਿ ਸਰਬ ਜੰਜਾਲ ॥੮੨॥',
     ],
     moolDevanagari: [
-      'कबीर जाति जुलाहा किआ करै हिरदै बसै गुपाल ॥',
-      'कबीर रमईआ कंठि मिलु चूकहि सरब जंजाल ॥८२॥',
+ 'कबीर जाति जुलाहा किआ करै हिरदै बसै गुपाल ॥',
+ 'कबीर रमईआ कंठि मिलु चूकहि सरब जंजाल ॥८२॥',
     ],
     moolRoman: [
-      'Kabīr jāt julāhā kiā karai hirdai basai gupāl.',
-      'Kabīr rameīā kaṇṭh mil chūkahī sarab janjāl. ||82||',
+ 'Kabīr jāt julāhā kiā karai hirdai basai gupāl.',
+ 'Kabīr rameīā kaṇṭh mil chūkahī sarab janjāl. ||82||',
     ],
     shabdarth: [
       {
@@ -4019,16 +4019,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 83: Who Burns the Body-Temple and Slays the Five Vices?',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਐਸਾ ਕੋ ਨਹੀ ਮੰਦਰੁ ਦੇਇ ਜਰਾਇ ॥',
-      'ਪਾਂਚਓ ਲਰਿਕੇ ਮਾਰਿ ਕੈ ਰਹੈ ਰਾਮ ਲਿਉ ਲਾਇ ॥੮੩॥',
+ 'ਕਬੀਰ ਐਸਾ ਕੋ ਨਹੀ ਮੰਦਰੁ ਦੇਇ ਜਰਾਇ ॥',
+ 'ਪਾਂਚਓ ਲਰਿਕੇ ਮਾਰਿ ਕੈ ਰਹੈ ਰਾਮ ਲਿਉ ਲਾਇ ॥੮੩॥',
     ],
     moolDevanagari: [
-      'कबीर ऐसा को नही मंदरु देइ जराइ ॥',
-      'पांचओ लरिके मारि कै रहै राम लिउ लाइ ॥८३॥',
+ 'कबीर ऐसा को नही मंदरु देइ जराइ ॥',
+ 'पांचओ लरिके मारि कै रहै राम लिउ लाइ ॥८३॥',
     ],
     moolRoman: [
-      'Kabīr aisā ko nahī mandar dei jarāi.',
-      'Pānchao larike māri kai rahai rām liu lāi. ||83||',
+ 'Kabīr aisā ko nahī mandar dei jarāi.',
+ 'Pānchao larike māri kai rahai rām liu lāi. ||83||',
     ],
     shabdarth: [
       {
@@ -4084,16 +4084,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 84: Who Surrenders Body Attachment? The World Slumbers On',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਐਸਾ ਕੋ ਨਹੀ ਇਹੁ ਤਨੁ ਦੇਵੈ ਫੁਕਿ ॥',
-      'ਅੰਧਾ ਲੋਗ ਨ ਜਾਨਈ ਰਹਿਓ ਕਬੀਰਾ ਬੁਕਿ ॥੮੪॥',
+ 'ਕਬੀਰ ਐਸਾ ਕੋ ਨਹੀ ਇਹੁ ਤਨੁ ਦੇਵੈ ਫੁਕਿ ॥',
+ 'ਅੰਧਾ ਲੋਗ ਨ ਜਾਨਈ ਰਹਿਓ ਕਬੀਰਾ ਬੁਕਿ ॥੮੪॥',
     ],
     moolDevanagari: [
-      'कबीर ऐसा को नही इहु तनु देवै फुकि ॥',
-      'अंधा लोग न जानई रहिओ कबीरा बुकि ॥८४॥',
+ 'कबीर ऐसा को नही इहु तनु देवै फुकि ॥',
+ 'अंधा लोग न जानई रहिओ कबीरा बुकि ॥८४॥',
     ],
     moolRoman: [
-      'Kabīr aisā ko nahī ih tan devai fuki.',
-      'Andhā log na jānaī rahio kabīrā buki. ||84||',
+ 'Kabīr aisā ko nahī ih tan devai fuki.',
+ 'Andhā log na jānaī rahio kabīrā buki. ||84||',
     ],
     shabdarth: [
       {
@@ -4149,16 +4149,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 85: The Sati on the Pyre Proclaims the Ultimate Truth',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸਤੀ ਪੁਕਾਰੈ ਚਿਹ ਚੜੀ ਸੁਨੁ ਹੋ ਬੀਰ ਮਸਾਨ ॥',
-      'ਲੋਗੁ ਸਬਾਇਆ ਚਲਿ ਗਇਓ ਹਮ ਤੁਮ ਕਾਮੁ ਨਿਦਾਨ ॥੮੫॥',
+ 'ਕਬੀਰ ਸਤੀ ਪੁਕਾਰੈ ਚਿਹ ਚੜੀ ਸੁਨੁ ਹੋ ਬੀਰ ਮਸਾਨ ॥',
+ 'ਲੋਗੁ ਸਬਾਇਆ ਚਲਿ ਗਇਓ ਹਮ ਤੁਮ ਕਾਮੁ ਨਿਦਾਨ ॥੮੫॥',
     ],
     moolDevanagari: [
-      'कबीर सती पुकारै चिह चड़ी सुनु हो बिर मसान ॥',
-      'लोगु सबाइआ चलि गइओ हम तुम कामु निदान ॥८५॥',
+ 'कबीर सती पुकारै चिह चड़ी सुनु हो बिर मसान ॥',
+ 'लोगु सबाइआ चलि गइओ हम तुम कामु निदान ॥८५॥',
     ],
     moolRoman: [
-      'Kabīr satī pukarai cih chaṛī sun ho bīr masān.',
-      'Log sabaiā chal gaio ham tum kām nidān. ||85||',
+ 'Kabīr satī pukarai cih chaṛī sun ho bīr masān.',
+ 'Log sabaiā chal gaio ham tum kām nidān. ||85||',
     ],
     shabdarth: [
       {
@@ -4222,16 +4222,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 86: The Mind is a Wandering Bird; It Bears the Fruit of Its Company',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਮਨੁ ਪੰਖੀ ਭਇਓ ਉਡਿ ਉਡਿ ਦਹ ਦਿਸ ਜਾਇ ॥',
-      'ਜੋ ਜੈਸੀ ਸੰਗਤਿ ਮਿਲੈ ਸੋ ਤੈਸੋ ਫਲੁ ਖਾਇ ॥੮੬॥',
+ 'ਕਬੀਰ ਮਨੁ ਪੰਖੀ ਭਇਓ ਉਡਿ ਉਡਿ ਦਹ ਦਿਸ ਜਾਇ ॥',
+ 'ਜੋ ਜੈਸੀ ਸੰਗਤਿ ਮਿਲੈ ਸੋ ਤੈਸੋ ਫਲੁ ਖਾਇ ॥੮੬॥',
     ],
     moolDevanagari: [
-      'कबीर मनु पंखी भइओ उडि उडि दह दिसि जाइ ॥',
-      'जो जैसी संगति मिलै सो तैसो फलु खाइ ॥८६॥',
+ 'कबीर मनु पंखी भइओ उडि उडि दह दिसि जाइ ॥',
+ 'जो जैसी संगति मिलै सो तैसो फलु खाइ ॥८६॥',
     ],
     moolRoman: [
-      'Kabīr man pankhī bhaio uḍ uḍ dah dis jāi.',
-      'Jo jaisī sangat milai so taiso phal khāi. ||86||',
+ 'Kabīr man pankhī bhaio uḍ uḍ dah dis jāi.',
+ 'Jo jaisī sangat milai so taiso phal khāi. ||86||',
     ],
     shabdarth: [
       {
@@ -4287,16 +4287,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 87: Seeking the Lord Without, I Found Him Within; I Became He',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਜਾ ਕਉ ਖੋਜਤੇ ਪਾਇਓ ਸੋਈ ਠਉਰੁ ॥',
-      'ਸੋਈ ਫਿਰਿ ਕੈ ਤੂ ਭਇਆ ਜਾ ਕਉ ਕਹਤਾ ਅਉਰੁ ॥੮੭॥',
+ 'ਕਬੀਰ ਜਾ ਕਉ ਖੋਜਤੇ ਪਾਇਓ ਸੋਈ ਠਉਰੁ ॥',
+ 'ਸੋਈ ਫਿਰਿ ਕੈ ਤੂ ਭਇਆ ਜਾ ਕਉ ਕਹਤਾ ਅਉਰੁ ॥੮੭॥',
     ],
     moolDevanagari: [
-      'कबीर जा कउ खोजते पाइओ सोई ठउरु ॥',
-      'सोई फिरि कै तू भइआ जा कउ कहता अउरु ॥८७॥',
+ 'कबीर जा कउ खोजते पाइओ सोई ठउरु ॥',
+ 'सोई फिरि कै तू भइआ जा कउ कहता अउरु ॥८७॥',
     ],
     moolRoman: [
-      'Kabīr jā kau khojate pāio soi ṭhaur.',
-      'Soi phir kai tū bhaiā jā kau kahtā aur. ||87||',
+ 'Kabīr jā kau khojate pāio soi ṭhaur.',
+ 'Soi phir kai tū bhaiā jā kau kahtā aur. ||87||',
     ],
     shabdarth: [
       {
@@ -4352,16 +4352,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 88: Destroyed by Bad Company; The Banana Plant Pierced by the Thorn-Bush',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਮਾਰੀ ਮਰਉ ਕੁਸੰਗ ਕੀ ਕੇਲੇ ਨਿਕਟਿ ਜੁ ਬੇਰਿ ॥',
-      'ਉਹ ਝੁਲੈ ਉਹ ਚੀਰੀਐ ਸਾਕਤ ਸੰਗੁ ਨ ਹੇਰਿ ॥੮੮॥',
+ 'ਕਬੀਰ ਮਾਰੀ ਮਰਉ ਕੁਸੰਗ ਕੀ ਕੇਲੇ ਨਿਕਟਿ ਜੁ ਬੇਰਿ ॥',
+ 'ਉਹ ਝੁਲੈ ਉਹ ਚੀਰੀਐ ਸਾਕਤ ਸੰਗੁ ਨ ਹੇਰਿ ॥੮੮॥',
     ],
     moolDevanagari: [
-      'कबीर मारी मरउ कुसंग की केले निकति जु बेरि ॥',
-      'उह झुलै उह चीरीऐ साकत संगु न हेरि ॥८८॥',
+ 'कबीर मारी मरउ कुसंग की केले निकति जु बेरि ॥',
+ 'उह झुलै उह चीरीऐ साकत संगु न हेरि ॥८८॥',
     ],
     moolRoman: [
-      'Kabīr mārī marau kusang kī kele nikat ju ber.',
-      'Oh jhulai oh chīrīai sākat sang na her. ||88||',
+ 'Kabīr mārī marau kusang kī kele nikat ju ber.',
+ 'Oh jhulai oh chīrīai sākat sang na her. ||88||',
     ],
     shabdarth: [
       {
@@ -4425,16 +4425,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 89: Carrying the Load of Others\' Sins on a Steep Path',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਭਾਰ ਪਰਾਈ ਸਿਰਿ ਚਰੈ ਚਲਿਓ ਚਾਹੈ ਬਾਟ ॥',
-      'ਅਪਨੇ ਭਾਰਹਿ ਨਾ ਡਰੈ ਆਗੈ ਅਉਘਟ ਘਾਟ ॥੮੯॥',
+ 'ਕਬੀਰ ਭਾਰ ਪਰਾਈ ਸਿਰਿ ਚਰੈ ਚਲਿਓ ਚਾਹੈ ਬਾਟ ॥',
+ 'ਅਪਨੇ ਭਾਰਹਿ ਨਾ ਡਰੈ ਆਗੈ ਅਉਘਟ ਘਾਟ ॥੮੯॥',
     ],
     moolDevanagari: [
-      'कबीर भार पराई सिरि चरै चलिओ चाहै बाट ॥',
-      'अपने भारहि ना डरै आगै अउघट घाट ॥८९॥',
+ 'कबीर भार पराई सिरि चरै चलिओ चाहै बाट ॥',
+ 'अपने भारहि ना डरै आगै अउघट घाट ॥८९॥',
     ],
     moolRoman: [
-      'Kabīr bhār parāī sir charai chalio chāhai bāṭ.',
-      'Apne bhārah nā ḍarai āgai aughaṭ ghāṭ. ||89||',
+ 'Kabīr bhār parāī sir charai chalio chāhai bāṭ.',
+ 'Apne bhārah nā ḍarai āgai aughaṭ ghāṭ. ||89||',
     ],
     shabdarth: [
       {
@@ -4490,16 +4490,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 90: The Burnt Log Pleads Not to Fall Into the Blacksmith\'s Fire Again',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਬਨ ਕੀ ਦਾਧੀ ਲਾਕਰੀ ਠਾਢੀ ਕਰੈ ਪੁਕਾਰ ॥',
-      'ਮਤਿ ਬਸਿ ਪਰਉ ਲੁਹਾਰ ਕੇ ਜਾਰੈ ਦੂਜੀ ਬਾਰ ॥੯੦॥',
+ 'ਕਬੀਰ ਬਨ ਕੀ ਦਾਧੀ ਲਾਕਰੀ ਠਾਢੀ ਕਰੈ ਪੁਕਾਰ ॥',
+ 'ਮਤਿ ਬਸਿ ਪਰਉ ਲੁਹਾਰ ਕੇ ਜਾਰੈ ਦੂਜੀ ਬਾਰ ॥੯੦॥',
     ],
     moolDevanagari: [
-      'कबीर बन की दाधी लाकरी ठाढी करै पुकार ॥',
-      'मति बसि परउ लुहार के जारै दूजी बार ॥९०॥',
+ 'कबीर बन की दाधी लाकरी ठाढी करै पुकार ॥',
+ 'मति बसि परउ लुहार के जारै दूजी बार ॥९०॥',
     ],
     moolRoman: [
-      'Kabīr ban kī dādhī lākarī ṭhāḍī karai pukār.',
-      'Mat basi parau luhār ke jārai dūjī bār. ||90||',
+ 'Kabīr ban kī dādhī lākarī ṭhāḍī karai pukār.',
+ 'Mat basi parau luhār ke jārai dūjī bār. ||90||',
     ],
     shabdarth: [
       {
@@ -4555,16 +4555,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 91: When One Ego Dies, Two Vices Die; Conquering the Inner Six',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਏਕ ਮਰੰਤੇ ਦੁਇ ਮੂਏ ਦੋਇ ਮਰੰਤਹ ਚਾਰਿ ॥',
-      'ਚਾਰਿ ਮਰੰਤਹ ਛਹ ਮੂਏ ਚਾਰਿ ਪੁਰਖ ਦੁਇ ਨਾਰਿ ॥੯੧॥',
+ 'ਕਬੀਰ ਏਕ ਮਰੰਤੇ ਦੁਇ ਮੂਏ ਦੋਇ ਮਰੰਤਹ ਚਾਰਿ ॥',
+ 'ਚਾਰਿ ਮਰੰਤਹ ਛਹ ਮੂਏ ਚਾਰਿ ਪੁਰਖ ਦੁਇ ਨਾਰਿ ॥੯੧॥',
     ],
     moolDevanagari: [
-      'कबीर एक मरंते दुइ मूए दोइ मरंतह चारि ॥',
-      'चारि मरंतह छह मूए चारि पुरख दुइ नारि ॥९१॥',
+ 'कबीर एक मरंते दुइ मूए दोइ मरंतह चारि ॥',
+ 'चारि मरंतह छह मूए चारि पुरख दुइ नारि ॥९१॥',
     ],
     moolRoman: [
-      'Kabīr ek marante dui mūe doi marantah chār.',
-      'Chār marantah chhah mūe chār purakh dui nāri. ||91||',
+ 'Kabīr ek marante dui mūe doi marantah chār.',
+ 'Chār marantah chhah mūe chār purakh dui nāri. ||91||',
     ],
     shabdarth: [
       {
@@ -4628,16 +4628,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 92: I Searched the Whole World; Without the Name, All Wander in Vain',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਦੇਖਿ ਦੇਖਿ ਜਗੁ ਢੂੰਢਿਆ ਕਹੂੰ ਨ ਪਾਇਆ ਠਉਰੁ ॥',
-      'ਜਿਨਿ ਹਰਿ ਕਾ ਨਾਮੁ ਨ ਚੇਤਿਓ ਕਹਾ ਭੁਲਾਨੇ ਅਉਰ ॥੯੨॥',
+ 'ਕਬੀਰ ਦੇਖਿ ਦੇਖਿ ਜਗੁ ਢੂੰਢਿਆ ਕਹੂੰ ਨ ਪਾਇਆ ਠਉਰੁ ॥',
+ 'ਜਿਨਿ ਹਰਿ ਕਾ ਨਾਮੁ ਨ ਚੇਤਿਓ ਕਹਾ ਭੁਲਾਨੇ ਅਉਰ ॥੯੨॥',
     ],
     moolDevanagari: [
-      'कबीर देखि देखि जगु ढूंढिया कहूं न पाइआ ठउरु ॥',
-      'जिनि हरि का नामु न चेतिओ कहा भुलाने अउरु ॥९२॥',
+ 'कबीर देखि देखि जगु ढूंढिया कहूं न पाइआ ठउरु ॥',
+ 'जिनि हरि का नामु न चेतिओ कहा भुलाने अउरु ॥९२॥',
     ],
     moolRoman: [
-      'Kabīr dekhi dekhi jag ḍhūṇḍhiā kahūṅ na pāiā ṭhaur.',
-      'Jin har kā nām na chetiō kahā bhulāne aur. ||92||',
+ 'Kabīr dekhi dekhi jag ḍhūṇḍhiā kahūṅ na pāiā ṭhaur.',
+ 'Jin har kā nām na chetiō kahā bhulāne aur. ||92||',
     ],
     shabdarth: [
       {
@@ -4693,16 +4693,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 93: Keep Company with Saints; Shun the Godless',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸੰਗਤਿ ਕਰੀਐ ਸਾਧ ਕੀ ਅੰਤਿ ਕਰੈ ਨਿਰਬਾਹੁ ॥',
-      'ਸਾਕਤ ਸੰਗੁ ਨ ਕੀਜੀਐ ਜਾ ਤੇ ਹੋਇ ਬਿਨਾਹੁ ॥੯੩॥',
+ 'ਕਬੀਰ ਸੰਗਤਿ ਕਰੀਐ ਸਾਧ ਕੀ ਅੰਤਿ ਕਰੈ ਨਿਰਬਾਹੁ ॥',
+ 'ਸਾਕਤ ਸੰਗੁ ਨ ਕੀਜੀਐ ਜਾ ਤੇ ਹੋਇ ਬਿਨਾਹੁ ॥੯੩॥',
     ],
     moolDevanagari: [
-      'कबीर संगति करीऐ साध की अंति करै निरबाहु ॥',
-      'साकत संगु न कीजीऐ जा ते होइ बिनाहु ॥९३॥',
+ 'कबीर संगति करीऐ साध की अंति करै निरबाहु ॥',
+ 'साकत संगु न कीजीऐ जा ते होइ बिनाहु ॥९३॥',
     ],
     moolRoman: [
-      'Kabīr sangat karīai sādh kī ant karai nirbāhu.',
-      'Sākat sang na kījīai jā te hoi bināhu. ||93||',
+ 'Kabīr sangat karīai sādh kī ant karai nirbāhu.',
+ 'Sākat sang na kījīai jā te hoi bināhu. ||93||',
     ],
     shabdarth: [
       {
@@ -4766,16 +4766,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 94: One Who Remembers God with Awareness Lives Unblemished in the World',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਜਗ ਮਹਿ ਚੇਤਿਓ ਜਾਨਿ ਕੈ ਜਗ ਮਹਿ ਰਹਿਓ ਸਮਾਇ ॥',
-      'ਜਿਨਿ ਹਰਿ ਕਾ ਨਾਮੁ ਨ ਚੇਤਿਓ ਬਾਦਹਿ ਜਨਮੇਂ ਆਇ ॥੯੪॥',
+ 'ਕਬੀਰ ਜਗ ਮਹਿ ਚੇਤਿਓ ਜਾਨਿ ਕੈ ਜਗ ਮਹਿ ਰਹਿਓ ਸਮਾਇ ॥',
+ 'ਜਿਨਿ ਹਰਿ ਕਾ ਨਾਮੁ ਨ ਚੇਤਿਓ ਬਾਦਹਿ ਜਨਮੇਂ ਆਇ ॥੯੪॥',
     ],
     moolDevanagari: [
-      'कबीर जग महि चेतिओ जानि कै जग महि रहिओ समाइ ॥',
-      'जिनि हरि का नामु न चेतिओ बादahi जनमें आइ ॥९४॥',
+ 'कबीर जग महि चेतिओ जानि कै जग महि रहिओ समाइ ॥',
+ 'जिनि हरि का नामु न चेतिओ बादahi जनमें आइ ॥९४॥',
     ],
     moolRoman: [
-      'Kabīr jag mah cetiō jāni kai jag mah rahio samāi.',
-      'Jin har kā nām na chetiō bādahi janmen āi. ||94||',
+ 'Kabīr jag mah cetiō jāni kai jag mah rahio samāi.',
+ 'Jin har kā nām na chetiō bādahi janmen āi. ||94||',
     ],
     shabdarth: [
       {
@@ -4839,16 +4839,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 95: Place All Hope in the Divine Alone; All Other Expectations End in Despair',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਆਸਾ ਕਰੀਐ ਰਾਮ ਕੀ ਅਵਰੈ ਆਸ ਨਿਰਾਸ ॥',
-      'ਨਰਕਿ ਪਰਹਿ ਤੇ ਮਾਨਈ ਜੋ ਹਰਿ ਨਾਮ ਉਦਾਸ ॥੯੫॥',
+ 'ਕਬੀਰ ਆਸਾ ਕਰੀਐ ਰਾਮ ਕੀ ਅਵਰੈ ਆਸ ਨਿਰਾਸ ॥',
+ 'ਨਰਕਿ ਪਰਹਿ ਤੇ ਮਾਨਈ ਜੋ ਹਰਿ ਨਾਮ ਉਦਾਸ ॥੯੫॥',
     ],
     moolDevanagari: [
-      'कबीर आसा करीऐ राम की अवरै आसा निरास ॥',
-      'नरकि परहि ते मानई जो हरि नाम उदास ॥९५॥',
+ 'कबीर आसा करीऐ राम की अवरै आसा निरास ॥',
+ 'नरकि परहि ते मानई जो हरि नाम उदास ॥९५॥',
     ],
     moolRoman: [
-      'Kabīr āsā karīai Rām kī avrai ās nirās.',
-      'Narak parahi te mānaī jo har nām udās. ||95||',
+ 'Kabīr āsā karīai Rām kī avrai ās nirās.',
+ 'Narak parahi te mānaī jo har nām udās. ||95||',
     ],
     shabdarth: [
       {
@@ -4912,16 +4912,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 96: Cultivating Many Worldly Acquaintances While Forgetting the Divine Friend',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸਿਖ ਸਾਖਾ ਬਹੁਤੇ ਕੀਏ ਕੇਸੋ ਕੀਓ ਨ ਮੀਤੁ ॥',
-      'ਚਾਲੇ ਥੇ ਹਰਿ ਮਿਲਨ ਕਉ ਬੀਚੈ ਅਟਕਿਓ ਚੀਤੁ ॥੯੬॥',
+ 'ਕਬੀਰ ਸਿਖ ਸਾਖਾ ਬਹੁਤੇ ਕੀਏ ਕੇਸੋ ਕੀਓ ਨ ਮੀਤੁ ॥',
+ 'ਚਾਲੇ ਥੇ ਹਰਿ ਮਿਲਨ ਕਉ ਬੀਚੈ ਅਟਕਿਓ ਚੀਤੁ ॥੯੬॥',
     ],
     moolDevanagari: [
-      'कबीर सिख साखा बहुते कीए केसो कीओ न मीतु ॥',
-      'चाले थे हरि मिलन कउ बीचै अटकिओ चीतु ॥९६॥',
+ 'कबीर सिख साखा बहुते कीए केसो कीओ न मीतु ॥',
+ 'चाले थे हरि मिलन कउ बीचै अटकिओ चीतु ॥९६॥',
     ],
     moolRoman: [
-      'Kabīr sikh sākhā bahute kīe keso kīo na mīt.',
-      'Chāle the har milan kau bīchai atakio chīt. ||96||',
+ 'Kabīr sikh sākhā bahute kīe keso kīo na mīt.',
+ 'Chāle the har milan kau bīchai atakio chīt. ||96||',
     ],
     shabdarth: [
       {
@@ -4985,16 +4985,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 97: What Can Human Effort Achieve Without Divine Grace?',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਕਾਰਨੁ ਬਪੁਰਾ ਕਿਆ ਕਰੈ ਜਉ ਰਾਮੁ ਨ ਕਰੈ ਸਹਾਇ ॥',
-      'ਜਿਹ ਜਿਹ ਡਾਲੀ ਪਗੁ ਧਰਉ ਸੋਈ ਮੁਰਿ ਮੁਰਿ ਜਾਇ ॥੯੭॥',
+ 'ਕਬੀਰ ਕਾਰਨੁ ਬਪੁਰਾ ਕਿਆ ਕਰੈ ਜਉ ਰਾਮੁ ਨ ਕਰੈ ਸਹਾਇ ॥',
+ 'ਜਿਹ ਜਿਹ ਡਾਲੀ ਪਗੁ ਧਰਉ ਸੋਈ ਮੁਰਿ ਮੁਰਿ ਜਾਇ ॥੯੭॥',
     ],
     moolDevanagari: [
-      'कबीर कारनु बपुरा किआ करै जउ रामु न करै सहाइ ॥',
-      'जਿਹ जिह डाली पगु धरउ सोई मुरि मुरि जाइ ॥९७॥',
+ 'कबीर कारनु बपुरा किआ करै जउ रामु न करै सहाइ ॥',
+ 'जਿਹ जिह डाली पगु धरउ सोई मुरि मुरि जाइ ॥९७॥',
     ],
     moolRoman: [
-      'Kabīr kāran bapurā kiā karai jau Rām na karai sahāi.',
-      'Jih jih ḍālī pag dharau soī mur mur jāi. ||97||',
+ 'Kabīr kāran bapurā kiā karai jau Rām na karai sahāi.',
+ 'Jih jih ḍālī pag dharau soī mur mur jāi. ||97||',
     ],
     shabdarth: [
       {
@@ -5058,16 +5058,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 98: Preaching to Others While Neglecting Personal Practice',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਅਵਰਹ ਕਉ ਉਪਦੇਸਤੇ ਮੁਖ ਮੈ ਪਰਿ ਹੈ ਰੇਤੁ ॥',
-      'ਰਾਸਿ ਬਿਰਾਨੀ ਰਾਖਤੇ ਖਾਯਾ ਘਰ ਕਾ ਖੇਤੁ ॥੯੮॥',
+ 'ਕਬੀਰ ਅਵਰਹ ਕਉ ਉਪਦੇਸਤੇ ਮੁਖ ਮੈ ਪਰਿ ਹੈ ਰੇਤੁ ॥',
+ 'ਰਾਸਿ ਬਿਰਾਨੀ ਰਾਖਤੇ ਖਾਯਾ ਘਰ ਕਾ ਖੇਤੁ ॥੯੮॥',
     ],
     moolDevanagari: [
-      'कबीर अवरह कउ उपदेसते मुख मै परि है रेतु ॥',
-      'रासि बिरानी राखते खाया घर का खेतु ॥९८॥',
+ 'कबीर अवरह कउ उपदेसते मुख मै परि है रेतु ॥',
+ 'रासि बिरानी राखते खाया घर का खेतु ॥९८॥',
     ],
     moolRoman: [
-      'Kabīr avrah kau upadeste mukh mai pari hai ret.',
-      'Rās birānī rākhte khāyā ghar kā khet. ||98||',
+ 'Kabīr avrah kau upadeste mukh mai pari hai ret.',
+ 'Rās birānī rākhte khāyā ghar kā khet. ||98||',
     ],
     shabdarth: [
       {
@@ -5139,16 +5139,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 99: Abide in the Holy Company of Saints, Even on Meager Fare',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸਾਧੂ ਕੀ ਸੰਗਤਿ ਰਹਉ ਜਉ ਕੀ ਭੂਸੀ ਖਾਉ ॥',
-      'ਹੋਨਹਾਰੁ ਸੋ ਹੋਇ ਹੈ ਸਾਕਤ ਸੰਗਿ ਨ ਜਾਉ ॥੯੯॥',
+ 'ਕਬੀਰ ਸਾਧੂ ਕੀ ਸੰਗਤਿ ਰਹਉ ਜਉ ਕੀ ਭੂਸੀ ਖਾਉ ॥',
+ 'ਹੋਨਹਾਰੁ ਸੋ ਹੋਇ ਹੈ ਸਾਕਤ ਸੰਗਿ ਨ ਜਾਉ ॥੯੯॥',
     ],
     moolDevanagari: [
-      'कबीर साधू की संगति रहउ जउ की भूसी खाउ ॥',
-      'होनहारु सो होइ hai साकत संगि न जाउ ॥९९॥',
+ 'कबीर साधू की संगति रहउ जउ की भूसी खाउ ॥',
+ 'होनहारु सो होइ hai साकत संगि न जाउ ॥९९॥',
     ],
     moolRoman: [
-      'Kabīr sādhū kī sangat rahau jau kī bhūsī khāu.',
-      'Honahār so hoi hai sākat sang na jāu. ||99||',
+ 'Kabīr sādhū kī sangat rahau jau kī bhūsī khāu.',
+ 'Honahār so hoi hai sākat sang na jāu. ||99||',
     ],
     shabdarth: [
       {
@@ -5212,16 +5212,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 100: Company of the Holy Deepens Love Daily; The Impure Mind Cannot Be Washed Clean',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸੰਗਤਿ ਸਾਧ ਕੀ ਦਿਨ ਦਿਨ ਦੂਨਾ ਹੇਤੁ ॥',
-      'ਸਾਕਤ ਕਾਰੀ ਕਾਂਬਰੀ ਧੋਏ ਹੋਇ ਨ ਸੇਤੁ ॥੧੦੦॥',
+ 'ਕਬੀਰ ਸੰਗਤਿ ਸਾਧ ਕੀ ਦਿਨ ਦਿਨ ਦੂਨਾ ਹੇਤੁ ॥',
+ 'ਸਾਕਤ ਕਾਰੀ ਕਾਂਬਰੀ ਧੋਏ ਹੋਇ ਨ ਸੇਤੁ ॥੧੦੦॥',
     ],
     moolDevanagari: [
-      'कबीर संगति साध की दिन दिन दूना हेतु ॥',
-      'साकत कारी कांबरी धोए होइ न सेतु ॥१०१॥',
+ 'कबीर संगति साध की दिन दिन दूना हेतु ॥',
+ 'साकत कारी कांबरी धोए होइ न सेतु ॥१०१॥',
     ],
     moolRoman: [
-      'Kabīr sangat sādh kī din din dūnā het.',
-      'Sākat kārī kāmbarī dhoe hoi na set. ||100||',
+ 'Kabīr sangat sādh kī din din dūnā het.',
+ 'Sākat kārī kāmbarī dhoe hoi na set. ||100||',
     ],
     shabdarth: [
       {
@@ -5285,16 +5285,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 101: Shaving the Head Without Cleansing the Mind Is Futile',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਮਨੁ ਮੁੰਡਿਆ ਨਹੀ ਕੇਸ ਮੁੰਡਾਏ ਕਾਂਇ ॥',
-      'ਜੋ ਕਿਛੁ ਕੀਆ ਸੋ ਮਨ ਕੀਆ ਮੁੰਡਾ ਮੂੰਡੁ ਅਜਾਂਇ ॥੧੦੧॥',
+ 'ਕਬੀਰ ਮਨੁ ਮੁੰਡਿਆ ਨਹੀ ਕੇਸ ਮੁੰਡਾਏ ਕਾਂਇ ॥',
+ 'ਜੋ ਕਿਛੁ ਕੀਆ ਸੋ ਮਨ ਕੀਆ ਮੁੰਡਾ ਮੂੰਡੁ ਅਜਾਂਇ ॥੧੦੧॥',
     ],
     moolDevanagari: [
-      'कबीर मनु मुंडिआ नही केस मुंडाए काइ ॥',
-      'जो किछु कीआ सो मन कीआ मुंडा मुंडु अजाइ ॥१०१॥',
+ 'कबीर मनु मुंडिआ नही केस मुंडाए काइ ॥',
+ 'जो किछु कीआ सो मन कीआ मुंडा मुंडु अजाइ ॥१०१॥',
     ],
     moolRoman: [
-      'Kabīr man mundiā nahī kes mundāe kāi.',
-      'Jo kichu kīā so man kīā mundā mūnd ajāi. ||101||',
+ 'Kabīr man mundiā nahī kes mundāe kāi.',
+ 'Jo kichu kīā so man kīā mundā mūnd ajāi. ||101||',
     ],
     shabdarth: [
       {
@@ -5358,16 +5358,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 102: Never Forsake the Lord, Even if Body and Wealth Perish',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਰਾਮੁ ਨ ਛੋਡੀਐ ਤਨੁ ਧਨੁ ਜਾਇ ਤ ਜਾਉ ॥',
-      'ਚਰਨ ਕਮਲ ਚਿਤੁ ਬੇਧਿਆ ਰਾਮਹਿ ਨਾਮਿ ਸਮਾਉ ॥੧੦੨॥',
+ 'ਕਬੀਰ ਰਾਮੁ ਨ ਛੋਡੀਐ ਤਨੁ ਧਨੁ ਜਾਇ ਤ ਜਾਉ ॥',
+ 'ਚਰਨ ਕਮਲ ਚਿਤੁ ਬੇਧਿਆ ਰਾਮਹਿ ਨਾਮਿ ਸਮਾਉ ॥੧੦੨॥',
     ],
     moolDevanagari: [
-      'कबीर रामु न छोडीऐ तनु धनु जाइ त जाउ ॥',
-      'चरन कमल चितु बेधिआ रामहि नामि समाउ ॥१०२॥',
+ 'कबीर रामु न छोडीऐ तनु धनु जाइ त जाउ ॥',
+ 'चरन कमल चितु बेधिआ रामहि नामि समाउ ॥१०२॥',
     ],
     moolRoman: [
-      'Kabīr Rām na choḍīai tan dhan jāi ta jāu.',
-      'Charan kamal chit bedhiā rāmah nām samāu. ||102||',
+ 'Kabīr Rām na choḍīai tan dhan jāi ta jāu.',
+ 'Charan kamal chit bedhiā rāmah nām samāu. ||102||',
     ],
     shabdarth: [
       {
@@ -5431,16 +5431,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 103: The Instrument of the Body When the Player Departs',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਜੋ ਹਮ ਜੰਤੁ ਬਜਾਵਤੇ ਟੂਟਿ ਗਈਂ ਸਭ ਤਾਰ ॥',
-      'ਜੰਤੁ ਬਿਚਾਰਾ ਕਿਆ ਕਰੈ ਚਲੇ ਬਜਾਵਨਹਾਰ ॥੧੦੩॥',
+ 'ਕਬੀਰ ਜੋ ਹਮ ਜੰਤੁ ਬਜਾਵਤੇ ਟੂਟਿ ਗਈਂ ਸਭ ਤਾਰ ॥',
+ 'ਜੰਤੁ ਬਿਚਾਰਾ ਕਿਆ ਕਰੈ ਚਲੇ ਬਜਾਵਨਹਾਰ ॥੧੦੩॥',
     ],
     moolDevanagari: [
-      'कबीर जो हम जंतु बजावते टूटि गईं सभ तार ॥',
-      'जंतु बिचारा किआ करै चले बजावनहार ॥१०३॥',
+ 'कबीर जो हम जंतु बजावते टूटि गईं सभ तार ॥',
+ 'जंतु बिचारा किआ करै चले बजावनहार ॥१०३॥',
     ],
     moolRoman: [
-      'Kabīr jo ham jant bajāvte ṭūṭ gaīṁ sabh tār.',
-      'Jant bichārā kiā karai chale bajāvanhār. ||103||',
+ 'Kabīr jo ham jant bajāvte ṭūṭ gaīṁ sabh tār.',
+ 'Jant bichārā kiā karai chale bajāvanhār. ||103||',
     ],
     shabdarth: [
       {
@@ -5504,16 +5504,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 104: Condemning False Gurus Who Sink With Their Disciples in Ritualism',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਮਾਇ ਮੂੰਡਉ ਤਿਹ ਗੁਰੂ ਕੀ ਜਾ ਤੇ ਭਰਮੁ ਨ ਜਾਇ ॥',
-      'ਆਪ ਡੁਬੇ ਚਹੁ ਬੇਦ ਮਹਿ ਚੇਲੇ ਦੀਏ ਬਹਾਇ ॥੧੦੪॥',
+ 'ਕਬੀਰ ਮਾਇ ਮੂੰਡਉ ਤਿਹ ਗੁਰੂ ਕੀ ਜਾ ਤੇ ਭਰਮੁ ਨ ਜਾਇ ॥',
+ 'ਆਪ ਡੁਬੇ ਚਹੁ ਬੇਦ ਮਹਿ ਚੇਲੇ ਦੀਏ ਬਹਾਇ ॥੧੦੪॥',
     ],
     moolDevanagari: [
-      'कबीर माइ मुंडउ तिह गुरु की जा ते भरमु न जाइ ॥',
-      'आप डुबे चहु बेद महि चेले दीए बहाइ ॥१०४॥',
+ 'कबीर माइ मुंडउ तिह गुरु की जा ते भरमु न जाइ ॥',
+ 'आप डुबे चहु बेद महि चेले दीए बहाइ ॥१०४॥',
     ],
     moolRoman: [
-      'Kabīr māi mūṇḍau tih gurū kī jā te bharam na jāi.',
-      'Āp dube chahu bed mahi chele dīe bahāi. ||104||',
+ 'Kabīr māi mūṇḍau tih gurū kī jā te bharam na jāi.',
+ 'Āp dube chahu bed mahi chele dīe bahāi. ||104||',
     ],
     shabdarth: [
       {
@@ -5577,16 +5577,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 105: Hidden Sins Are Finally Exposed Before the Divine Judge',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਜੇਤੇ ਪਾਪ ਕੀਏ ਰਾਖੇ ਤਲੈ ਦੁਰਾਇ ॥',
-      'ਪਰਗਟ ਭਏ ਨਿਦਾਨ ਸਭ ਜਬ ਪੂਛੇ ਧਰਮ ਰਾਇ ॥੧੦੫॥',
+ 'ਕਬੀਰ ਜੇਤੇ ਪਾਪ ਕੀਏ ਰਾਖੇ ਤਲੈ ਦੁਰਾਇ ॥',
+ 'ਪਰਗਟ ਭਏ ਨਿਦਾਨ ਸਭ ਜਬ ਪੂਛੇ ਧਰਮ ਰਾਇ ॥੧੦੫॥',
     ],
     moolDevanagari: [
-      'कबीर जेते पाप कीए राखे तलै दुराइ ॥',
-      'परगट भए निदान सभ जब पूछे धरम राइ ॥१०५॥',
+ 'कबीर जेते पाप कीए राखे तलै दुराइ ॥',
+ 'परगट भए निदान सभ जब पूछे धरम राइ ॥१०५॥',
     ],
     moolRoman: [
-      'Kabīr jete pāp kīe rākhe talai durāi.',
-      'Pargat bhae nidān sabh jab pūche dharam rāi. ||105||',
+ 'Kabīr jete pāp kīe rākhe talai durāi.',
+ 'Pargat bhae nidān sabh jab pūche dharam rāi. ||105||',
     ],
     shabdarth: [
       {
@@ -5650,16 +5650,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 106: Forsaking Divine Remembrance for Family Attachment',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਹਰਿ ਕਾ ਸਿਮਰਨੁ ਛਾਡਿ ਕੈ ਪਾਲਿਓ ਬਹੁਤੁ ਕੁਟੰਬੁ ॥',
-      'ਧੰਧਾ ਕਰਤਾ ਰਹਿ ਗਇਆ ਭਾਈ ਰਹਿਆ ਨ ਬੰਧੁ ॥੧੦੬॥',
+ 'ਕਬੀਰ ਹਰਿ ਕਾ ਸਿਮਰਨੁ ਛਾਡਿ ਕੈ ਪਾਲਿਓ ਬਹੁਤੁ ਕੁਟੰਬੁ ॥',
+ 'ਧੰਧਾ ਕਰਤਾ ਰਹਿ ਗਇਆ ਭਾਈ ਰਹਿਆ ਨ ਬੰਧੁ ॥੧੦੬॥',
     ],
     moolDevanagari: [
-      'कबीर हरि का सिमरनु छाडि कै पालिओ बहुतु कुटुंबु ॥',
-      'धंधा करता रहि गइआ भाई रहिआ न बंधु ॥१०६॥',
+ 'कबीर हरि का सिमरनु छाडि कै पालिओ बहुतु कुटुंबु ॥',
+ 'धंधा करता रहि गइआ भाई रहिआ न बंधु ॥१०६॥',
     ],
     moolRoman: [
-      'Kabīr har kā simran chhād kai pālio bahut kuṭamb.',
-      'Dhandhā kartā rah gaiā bhāī rahiā na bandh. ||106||',
+ 'Kabīr har kā simran chhād kai pālio bahut kuṭamb.',
+ 'Dhandhā kartā rah gaiā bhāī rahiā na bandh. ||106||',
     ],
     shabdarth: [
       {
@@ -5723,16 +5723,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 107: Abandoning God for Superstitious Night Vigils Results in Degradation',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਹਰਿ ਕਾ ਸਿਮਰਨੁ ਛਾਡਿ ਕੈ ਰਾਤਿ ਜਗਾਵਨ ਜਾਇ ॥',
-      'ਸਰਪਨਿ ਹੋਇ ਕੈ ਅਉਤਰੈ ਜਾਏ ਅਪੁਨੇ ਖਾਇ ॥੧੦੭॥',
+ 'ਕਬੀਰ ਹਰਿ ਕਾ ਸਿਮਰਨੁ ਛਾਡਿ ਕੈ ਰਾਤਿ ਜਗਾਵਨ ਜਾਇ ॥',
+ 'ਸਰਪਨਿ ਹੋਇ ਕੈ ਅਉਤਰੈ ਜਾਏ ਅਪੁਨੇ ਖਾਇ ॥੧੦੭॥',
     ],
     moolDevanagari: [
-      'कबीर हरि का सिमरनु छाडि कै राति जगावन जाइ ॥',
-      'सरपनि होइ कै अउतरै जाए अपुने खाइ ॥१०७॥',
+ 'कबीर हरि का सिमरनु छाडि कै राति जगावन जाइ ॥',
+ 'सरपनि होइ कै अउतरै जाए अपुने खाइ ॥१०७॥',
     ],
     moolRoman: [
-      'Kabīr har kā simran chhād kai rāt jagāvan jāi.',
-      'Sarpan hoi kai autrai jāe apune khāi. ||107||',
+ 'Kabīr har kā simran chhād kai rāt jagāvan jāi.',
+ 'Sarpan hoi kai autrai jāe apune khāi. ||107||',
     ],
     shabdarth: [
       {
@@ -5796,16 +5796,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 108: Observing Ritual Fasts Instead of Remembering God Leads to Bondage',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਹਰਿ ਕਾ ਸਿਮਰਨੁ ਛਾਡਿ ਕੈ ਅਹੋਈ ਰਾਖੈ ਨਾਰਿ ॥',
-      'ਗਦਹੀ ਹੋਇ ਕੈ ਅਉਤਰੈ ਭਾਰੁ ਸਹੈ ਮਨ ਚਾਰਿ ॥੧੦੮॥',
+ 'ਕਬੀਰ ਹਰਿ ਕਾ ਸਿਮਰਨੁ ਛਾਡਿ ਕੈ ਅਹੋਈ ਰਾਖੈ ਨਾਰਿ ॥',
+ 'ਗਦਹੀ ਹੋਇ ਕੈ ਅਉਤਰੈ ਭਾਰੁ ਸਹੈ ਮਨ ਚਾਰਿ ॥੧੦੮॥',
     ],
     moolDevanagari: [
-      'कबीर हरि का सिमरनु छाडि कै अहोई राखे नारि ॥',
-      'गदही होइ कै अउतरै भारु सहै मन चारि ॥१०८॥',
+ 'कबीर हरि का सिमरनु छाडि कै अहोई राखे नारि ॥',
+ 'गदही होइ कै अउतरै भारु सहै मन चारि ॥१०८॥',
     ],
     moolRoman: [
-      'Kabīr har kā simran chhād kai ahoī rākhe nāri.',
-      'Gadhī hoi kai autrai bhār sahai man chāri. ||108||',
+ 'Kabīr har kā simran chhād kai ahoī rākhe nāri.',
+ 'Gadhī hoi kai autrai bhār sahai man chāri. ||108||',
     ],
     shabdarth: [
       {
@@ -5869,16 +5869,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 109: Spiritual Devotion Is Like Walking on a Razor\'s Edge',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਚਤੁਰਾਈ ਅਤਿ ਘਨੀ ਹਰਿ ਜਪਿ ਹਿਰਦੈ ਮਾਹਿ ॥',
-      'ਸੂਰੀ ਊਪਰਿ ਖੇਲਨਾ ਗਿਰੈ ਤ ਠਾਹਰ ਨਾਹਿ ॥੧੦੯॥',
+ 'ਕਬੀਰ ਚਤੁਰਾਈ ਅਤਿ ਘਨੀ ਹਰਿ ਜਪਿ ਹਿਰਦੈ ਮਾਹਿ ॥',
+ 'ਸੂਰੀ ਊਪਰਿ ਖੇਲਨਾ ਗਿਰੈ ਤ ਠਾਹਰ ਨਾਹਿ ॥੧੦੯॥',
     ],
     moolDevanagari: [
-      'कबीर चतुराई अति घनी हरि जपि हिरदै माहि ॥',
-      'सूरी ऊपरि खेलना गिरै त ठाहर नाहि ॥१०९॥',
+ 'कबीर चतुराई अति घनी हरि जपि हिरदै माहि ॥',
+ 'सूरी ऊपरि खेलना गिरै त ठाहर नाहि ॥१०९॥',
     ],
     moolRoman: [
-      'Kabīr chaturāī ati ghanī har jap hirdai māhi.',
-      'Sūrī ūpar khelna girai ta ṭhāhar nāhi. ||109||',
+ 'Kabīr chaturāī ati ghanī har jap hirdai māhi.',
+ 'Sūrī ūpar khelna girai ta ṭhāhar nāhi. ||109||',
     ],
     shabdarth: [
       {
@@ -5942,16 +5942,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 110: Blessed Is the Mouth That Utters the Divine Name',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸੋੁਈ ਮੁਖੁ ਧੰਨਿ ਹੈ ਜਾ ਮੁਖਿ ਕਹੀਐ ਰਾਮੁ ॥',
-      'ਦੇਹੀ ਕਿਸ ਕੀ ਬਾਪੁਰੀ ਪਵਿਤ੍ਰ ਹੋਇਗੋ ਗ੍ਰਾਮੁ ॥੧੧੦॥',
+ 'ਕਬੀਰ ਸੋੁਈ ਮੁਖੁ ਧੰਨਿ ਹੈ ਜਾ ਮੁਖਿ ਕਹੀਐ ਰਾਮੁ ॥',
+ 'ਦੇਹੀ ਕਿਸ ਕੀ ਬਾਪੁਰੀ ਪਵਿਤ੍ਰ ਹੋਇਗੋ ਗ੍ਰਾਮੁ ॥੧੧੦॥',
     ],
     moolDevanagari: [
-      'कबीर सोई मुखु धंनि है जा मुखि कहीऐ रामु ॥',
-      'देही किस की बापुरी पवित्र होइगो ग्रामु ॥११०॥',
+ 'कबीर सोई मुखु धंनि है जा मुखि कहीऐ रामु ॥',
+ 'देही किस की बापुरी पवित्र होइगो ग्रामु ॥११०॥',
     ],
     moolRoman: [
-      'Kabīr soī mukh dhan hai jā mukh kahīai Rām.',
-      'Dehī kis kī bāpurī pavitr hoigo grām. ||110||',
+ 'Kabīr soī mukh dhan hai jā mukh kahīai Rām.',
+ 'Dehī kis kī bāpurī pavitr hoigo grām. ||110||',
     ],
     shabdarth: [
       {
@@ -6015,16 +6015,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 111: Blessed Is the Family That Produces a Devotee of God',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸੋਈ ਕੁਲ ਭਲੀ ਜਾ ਕੁਲ ਹਰਿ ਕੋ ਦਾਸੁ ॥',
-      'ਜਿਹ ਕੁਲ ਦਾਸੁ ਨ ਊਪਜੈ ਸੋ ਕੁਲ ਢਾਕੁ ਪਲਾਸੁ ॥੧੧੧॥',
+ 'ਕਬੀਰ ਸੋਈ ਕੁਲ ਭਲੀ ਜਾ ਕੁਲ ਹਰਿ ਕੋ ਦਾਸੁ ॥',
+ 'ਜਿਹ ਕੁਲ ਦਾਸੁ ਨ ਊਪਜੈ ਸੋ ਕੁਲ ਢਾਕੁ ਪਲਾਸੁ ॥੧੧੧॥',
     ],
     moolDevanagari: [
-      'कबीर सोई कुल भली जा कुल हरि को दासु ॥',
-      'जिह कुल दासु न ऊपजै सो कुल ढाकु प्लासु ॥१११॥',
+ 'कबीर सोई कुल भली जा कुल हरि को दासु ॥',
+ 'जिह कुल दासु न ऊपजै सो कुल ढाकु प्लासु ॥१११॥',
     ],
     moolRoman: [
-      'Kabīr soī kul bhalī jā kul har ko dās.',
-      'Jih kul dās na ūpjai so kul ḍhāk palās. ||111||',
+ 'Kabīr soī kul bhalī jā kul har ko dās.',
+ 'Jih kul dās na ūpjai so kul ḍhāk palās. ||111||',
     ],
     shabdarth: [
       {
@@ -6088,16 +6088,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 112: A Humble Life Spent in Divine Remembrance Surpasses Vast Worldly Empire',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਹੈ ਗਇ ਬਾਹਨ ਸਘਨ ਘਨ ਲਾਖ ਧਜਾ ਫਹਰਾਹਿ ॥',
-      'ਇਆ ਸੁਖ ਤੇ ਭਿਖਾ ਭਲੀ ਜਉ ਹਰਿ ਸਿਮਰਤ ਦਿਨ ਜਾਹਿ ॥੧੧੨॥',
+ 'ਕਬੀਰ ਹੈ ਗਇ ਬਾਹਨ ਸਘਨ ਘਨ ਲਾਖ ਧਜਾ ਫਹਰਾਹਿ ॥',
+ 'ਇਆ ਸੁਖ ਤੇ ਭਿਖਾ ਭਲੀ ਜਉ ਹਰਿ ਸਿਮਰਤ ਦਿਨ ਜਾਹਿ ॥੧੧੨॥',
     ],
     moolDevanagari: [
-      'कबीर है गइ बाहन सघन घन लाख धजा फहराहि ॥',
-      'इआ सुख ते भिखा भली जउ हरि सिमरत दिन जाहि ॥११२॥',
+ 'कबीर है गइ बाहन सघन घन लाख धजा फहराहि ॥',
+ 'इआ सुख ते भिखा भली जउ हरि सिमरत दिन जाहि ॥११२॥',
     ],
     moolRoman: [
-      'Kabīr hai gai bāhan saghan ghan lākh dhajā faharāhi.',
-      'Iā sukh te bhikhā bhalī jau har simrat din jāhi. ||112||',
+ 'Kabīr hai gai bāhan saghan ghan lākh dhajā faharāhi.',
+ 'Iā sukh te bhikhā bhalī jau har simrat din jāhi. ||112||',
     ],
     shabdarth: [
       {
@@ -6161,16 +6161,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 113: Searching the Whole World, Finding None Truly Attached to Another Without God',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸਭੁ ਜਗੁ ਹਉ ਫਿਰਿਓ ਮਾਂਦਲ ਕੰਧ ਚਢਾਇ ॥',
-      'ਕੋਈ ਕਾਹੂ ਕੋ ਨਹੀ ਸਭ ਦੇਖੀ ਠੋਕਿ ਬਜਾਇ ॥੧੧੩॥',
+ 'ਕਬੀਰ ਸਭੁ ਜਗੁ ਹਉ ਫਿਰਿਓ ਮਾਂਦਲ ਕੰਧ ਚਢਾਇ ॥',
+ 'ਕੋਈ ਕਾਹੂ ਕੋ ਨਹੀ ਸਭ ਦੇਖੀ ਠੋਕਿ ਬਜਾਇ ॥੧੧੩॥',
     ],
     moolDevanagari: [
-      'कबीर सभु जगु हउ फिरिओ मांदल कंध चढाइ ॥',
-      'कोई काहू को नही सभ देखी ठोकि बजाइ ॥११३॥',
+ 'कबीर सभु जगु हउ फिरिओ मांदल कंध चढाइ ॥',
+ 'कोई काहू को नही सभ देखी ठोकि बजाइ ॥११३॥',
     ],
     moolRoman: [
-      'Kabīr sabh jag hau firiō māndal kand chaḍāi.',
-      'Koī kāhū ko nahī sabh dekhī ṭhok bajāi. ||113||',
+ 'Kabīr sabh jag hau firiō māndal kand chaḍāi.',
+ 'Koī kāhū ko nahī sabh dekhī ṭhok bajāi. ||113||',
     ],
     shabdarth: [
       {
@@ -6235,22 +6235,22 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Raag Prabhati: First Allah Created the Divine Light; All are Children of Nature',
     },
     moolGurmukhi: [
-      'ਅਵਲਿ ਅਲਹ ਨੂਰੁ ਉਪਾਇਆ ਕੁਦਰਤਿ ਕੇ ਸਭ ਬੰਦੇ ॥',
-      'ਏਕ ਨੂਰ ਤੇ ਸਭੁ ਜਗੁ ਉਪਜਿਆ ਕਉਨ ਭਲੇ ਕੋ ਮੰਦੇ ॥੧॥',
-      'ਲੋਗਾ ਭਰਮਿ ਨ ਭੂਲਹੁ ਭਾਈ ॥',
-      'ਖਾਲਿਕੁ ਖਲਕ ਖਲਕ ਮਹਿ ਖਾਲਿਕੁ ਪੂਰਿ ਰਹਿਓ ਸ੍ਰਬ ਠਾਂਈ ॥੧॥ ਰਹਾਉ ॥',
+ 'ਅਵਲਿ ਅਲਹ ਨੂਰੁ ਉਪਾਇਆ ਕੁਦਰਤਿ ਕੇ ਸਭ ਬੰਦੇ ॥',
+ 'ਏਕ ਨੂਰ ਤੇ ਸਭੁ ਜਗੁ ਉਪਜਿਆ ਕਉਨ ਭਲੇ ਕੋ ਮੰਦੇ ॥੧॥',
+ 'ਲੋਗਾ ਭਰਮਿ ਨ ਭੂਲਹੁ ਭਾਈ ॥',
+ 'ਖਾਲਿਕੁ ਖਲਕ ਖਲਕ ਮਹਿ ਖਾਲਿਕੁ ਪੂਰਿ ਰਹਿਓ ਸ੍ਰਬ ਠਾਂਈ ॥੧॥ ਰਹਾਉ ॥',
     ],
     moolDevanagari: [
-      'अवलि अलह नूरु उपाइआ कुदरति के सभ बंदे ॥',
-      'एक नूर ते सभु जगु उपजिआ कउन भले को मंदे ॥१॥',
-      'लोगा भरमि न भूलहु भाई ॥',
-      'खालिकु खलक खलक महि खालिकु पूरि रहिओ स्रब ठांई ॥१॥ रहाउ ॥',
+ 'अवलि अलह नूरु उपाइआ कुदरति के सभ बंदे ॥',
+ 'एक नूर ते सभु जगु उपजिआ कउन भले को मंदे ॥१॥',
+ 'लोगा भरमि न भूलहु भाई ॥',
+ 'खालिकु खलक खलक महि खालिकु पूरि रहिओ स्रब ठांई ॥१॥ रहाउ ॥',
     ],
     moolRoman: [
-      'Aval alah nūr upāiā kudrat ke sabh bande.',
-      'Ek nūr te sabh jag upjiā kaun bhale ko mande. ||1||',
-      'Logā bharam na bhūlahu bhāī.',
-      'Khālik khalak khalak mahi khālik pūr rahio srab thāī. ||1|| Rahāu.',
+ 'Aval alah nūr upāiā kudrat ke sabh bande.',
+ 'Ek nūr te sabh jag upjiā kaun bhale ko mande. ||1||',
+ 'Logā bharam na bhūlahu bhāī.',
+ 'Khālik khalak khalak mahi khālik pūr rahio srab thāī. ||1|| Rahāu.',
     ],
     shabdarth: [
       {
@@ -6315,22 +6315,22 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Raag Maru: The Battle Drum Resounds in Inner Heavens (True Spiritual Warrior)',
     },
     moolGurmukhi: [
-      'ਗਗਨ ਦਮਾਮਾ ਬਾਜਿਓ ਪਰਿਓ ਨੀਸਾਨੈ ਘਾਵ ॥',
-      'ਖੇਤੁ ਜੁ ਮਾਂਡਿਓ ਸੂਰਮਾ ਅਬ ਜੂਝਨ ਕੋ ਦਾਵ ॥੧॥',
-      'ਸੂਰਾ ਸੋ ਪਹਿਚਾਨੀਐ ਜੁ ਲਰੈ ਦੀਨ ਕੇ ਹੇਤ ॥',
-      'ਪੁਰਜਾ ਪੁਰਜਾ ਕਟਿ ਮਰੈ ਕਬਹੂ ਨ ਛਾਡੈ ਖੇਤੁ ॥੨॥੨॥',
+ 'ਗਗਨ ਦਮਾਮਾ ਬਾਜਿਓ ਪਰਿਓ ਨੀਸਾਨੈ ਘਾਵ ॥',
+ 'ਖੇਤੁ ਜੁ ਮਾਂਡਿਓ ਸੂਰਮਾ ਅਬ ਜੂਝਨ ਕੋ ਦਾਵ ॥੧॥',
+ 'ਸੂਰਾ ਸੋ ਪਹਿਚਾਨੀਐ ਜੁ ਲਰੈ ਦੀਨ ਕੇ ਹੇਤ ॥',
+ 'ਪੁਰਜਾ ਪੁਰਜਾ ਕਟਿ ਮਰੈ ਕਬਹੂ ਨ ਛਾਡੈ ਖੇਤੁ ॥੨॥੨॥',
     ],
     moolDevanagari: [
-      'गगन दमामा बाजिओ परिओ नीसानै घाव ॥',
-      'खेतु जु मांडिओ सूरमा अब जूझन को दाव ॥१॥',
-      'सूरा सो पहिचानीऐ जु लरै दीन के हेत ॥',
-      'पुरजा पुरजा कटि मरै कबहू न छाडै खेतु ॥२॥२॥',
+ 'गगन दमामा बाजिओ परिओ नीसानै घाव ॥',
+ 'खेतु जु मांडिओ सूरमा अब जूझन को दाव ॥१॥',
+ 'सूरा सो पहिचानीऐ जु लरै दीन के हेत ॥',
+ 'पुरजा पुरजा कटि मरै कबहू न छाडै खेतु ॥२॥२॥',
     ],
     moolRoman: [
-      'Gagan damāmā bājio pario nīsānai ghāv.',
-      'Khet ju māndio sūrmā ab jūjhan ko dāv. ||1||',
-      'Sūrā so pahichānīai ju larai dīn ke het.',
-      'Purjā purjā kat marai kabhū na chhādai khet. ||2||2||',
+ 'Gagan damāmā bājio pario nīsānai ghāv.',
+ 'Khet ju māndio sūrmā ab jūjhan ko dāv. ||1||',
+ 'Sūrā so pahichānīai ju larai dīn ke het.',
+ 'Purjā purjā kat marai kabhū na chhādai khet. ||2||2||',
     ],
     shabdarth: [
       {
@@ -6394,16 +6394,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 114: Pearls of Spiritual Wisdom Scattered Along the Path, Yet Ignored by the Blind Soul',
     },
     moolGurmukhi: [
-      'ਮਾਰਗਿ ਮੋਤੀ ਬੀਥਰੇ ਅੰਧਾ ਨਿਕਸਿਓ ਆਇ ॥',
-      'ਜੋਤਿ ਬਿਨਾ ਜਗਦੀਸ ਕੀ ਜਗਤੁ ਉਲੰਘੇ ਜਾਇ ॥੧੧੪॥',
+ 'ਮਾਰਗਿ ਮੋਤੀ ਬੀਥਰੇ ਅੰਧਾ ਨਿਕਸਿਓ ਆਇ ॥',
+ 'ਜੋਤਿ ਬਿਨਾ ਜਗਦੀਸ ਕੀ ਜਗਤੁ ਉਲੰਘੇ ਜਾਇ ॥੧੧੪॥',
     ],
     moolDevanagari: [
-      'मारगि मोती बीथरे अंधा निकसिओ आइ ॥',
-      'जोति बिना जगदीस की जगतु उलघे जाइ ॥११४॥',
+ 'मारगि मोती बीथरे अंधा निकसिओ आइ ॥',
+ 'जोति बिना जगदीस की जगतु उलघे जाइ ॥११४॥',
     ],
     moolRoman: [
-      'Mārag mīti bīthre andhā nicsio āi.',
-      'Jot binā jagdīs kī jagat ulanghe jāi. ||114||',
+ 'Mārag mīti bīthre andhā nicsio āi.',
+ 'Jot binā jagdīs kī jagat ulanghe jāi. ||114||',
     ],
     shabdarth: [
       {
@@ -6467,16 +6467,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 115: Kabir\'s Lineage Endangered Due to Worldly Attachment',
     },
     moolGurmukhi: [
-      'ਬੂਡਾ ਬੰਸੁ ਕਬੀਰ ਕਾ ਉਪਜਿਓ ਪੂਤੁ ਕਮਾਲੁ ॥',
-      'ਹਰਿ ਕਾ ਸਿਮਰਨੁ ਛਾਡਿ ਕੈ ਘਰਿ ਲੇ ਆਯਾ ਮਾਲੁ ॥੧੧੫॥',
+ 'ਬੂਡਾ ਬੰਸੁ ਕਬੀਰ ਕਾ ਉਪਜਿਓ ਪੂਤੁ ਕਮਾਲੁ ॥',
+ 'ਹਰਿ ਕਾ ਸਿਮਰਨੁ ਛਾਡਿ ਕੈ ਘਰਿ ਲੇ ਆਯਾ ਮਾਲੁ ॥੧੧੫॥',
     ],
     moolDevanagari: [
-      'बूडा बंसु कबीर का उपजिओ पूतु कमालु ॥',
-      'हरि का सिमरनु छाडि कै घरि ले आया मालु ॥११५॥',
+ 'बूडा बंसु कबीर का उपजिओ पूतु कमालु ॥',
+ 'हरि का सिमरनु छाडि कै घरि ले आया मालु ॥११५॥',
     ],
     moolRoman: [
-      'Būḍā bans Kabīr kā upjiō pūt kamāl.',
-      'Har kā simran chhād kai ghar le āyā māl. ||115||',
+ 'Būḍā bans Kabīr kā upjiō pūt kamāl.',
+ 'Har kā simran chhād kai ghar le āyā māl. ||115||',
     ],
     shabdarth: [
       {
@@ -6540,16 +6540,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 116: Visiting Holy Saints Alone and With Unwavering Resolve',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸਾਧੂ ਕਉ ਮਿਲਨੇ ਜਾਈਐ ਸਾਥਿ ਨ ਲੀਜੈ ਕੋਇ ॥',
-      'ਪਾਛੈ ਪਾਉ ਨ ਦੀਜੀਐ ਆਗੈ ਹੋਇ ਸੁ ਹੋਇ ॥੧੧੬॥',
+ 'ਕਬੀਰ ਸਾਧੂ ਕਉ ਮਿਲਨੇ ਜਾਈਐ ਸਾਥਿ ਨ ਲੀਜੈ ਕੋਇ ॥',
+ 'ਪਾਛੈ ਪਾਉ ਨ ਦੀਜੀਐ ਆਗੈ ਹੋਇ ਸੁ ਹੋਇ ॥੧੧੬॥',
     ],
     moolDevanagari: [
-      'कबीर साधू कउ मिलने जाईऐ साथि न लीजै कोइ ॥',
-      'पाछै पाउ न दीजीऐ आगै होइ सु होइ ॥११६॥',
+ 'कबीर साधू कउ मिलने जाईऐ साथि न लीजै कोइ ॥',
+ 'पाछै पाउ न दीजीऐ आगै होइ सु होइ ॥११६॥',
     ],
     moolRoman: [
-      'Kabīr sādhū kau milne jāīai sāth na lījai koi.',
-      'Pāchhai pāu na dījai āgai hoi su hoi. ||116||',
+ 'Kabīr sādhū kau milne jāīai sāth na lījai koi.',
+ 'Pāchhai pāu na dījai āgai hoi su hoi. ||116||',
     ],
     shabdarth: [
       {
@@ -6613,16 +6613,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 117: Do Not Bind Yourself with the Rope of Worldly Attachment',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਜਗੁ ਬਾਧਿਓ ਜਿਹ ਜੇਵਰੀ ਤਿਹ ਮਤ ਬੰਧਹੁ ਕਬੀਰ ॥',
-      'ਜੈਹਹਿ ਆਟਾ ਲੋਨ ਜਿਉ ਸੋਨ ਸਮਾਨਿ ਸਰੀਰੁ ॥੧੧੭॥',
+ 'ਕਬੀਰ ਜਗੁ ਬਾਧਿਓ ਜਿਹ ਜੇਵਰੀ ਤਿਹ ਮਤ ਬੰਧਹੁ ਕਬੀਰ ॥',
+ 'ਜੈਹਹਿ ਆਟਾ ਲੋਨ ਜਿਉ ਸੋਨ ਸਮਾਨਿ ਸਰੀਰੁ ॥੧੧੭॥',
     ],
     moolDevanagari: [
-      'कबीर जगु बाधिओ जिह जेवरी तिह मत बंधहु कबीर ॥',
-      'जैहहि आटा लोन जिउ सोन समानि शरीरु ॥११७॥',
+ 'कबीर जगु बाधिओ जिह जेवरी तिह मत बंधहु कबीर ॥',
+ 'जैहहि आटा लोन जिउ सोन समानि शरीरु ॥११७॥',
     ],
     moolRoman: [
-      'Kabīr jag bādhiō jih jevrī tih mat bandhahu Kabīr.',
-      'Jaihi āṭā lon jiu son samān sharīr. ||117||',
+ 'Kabīr jag bādhiō jih jevrī tih mat bandhahu Kabīr.',
+ 'Jaihi āṭā lon jiu son samān sharīr. ||117||',
     ],
     shabdarth: [
       {
@@ -6686,16 +6686,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 118: Attachment Lingers Even at the Moment of Death',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਹੰਸੁ ਉਡਿਓ ਤਨੁ ਗਾਡਿਓ ਸੋਝਾਈ ਸੈਨਾਹ ॥',
-      'ਅਜਹੂ ਜੀਉ ਨ ਛੋਡਈ ਰੰਕਾਈ ਨੈਨਾਹ ॥੧੧੮॥',
+ 'ਕਬੀਰ ਹੰਸੁ ਉਡਿਓ ਤਨੁ ਗਾਡਿਓ ਸੋਝਾਈ ਸੈਨਾਹ ॥',
+ 'ਅਜਹੂ ਜੀਉ ਨ ਛੋਡਈ ਰੰਕਾਈ ਨੈਨਾਹ ॥੧੧੮॥',
     ],
     moolDevanagari: [
-      'कबीर हंसु उडिओ तनु गाडिओ सोझाई सैनाह ॥',
-      'अजहू जीउ न छोडई रंकाइ नैनाह ॥११८॥',
+ 'कबीर हंसु उडिओ तनु गाडिओ सोझाई सैनाह ॥',
+ 'अजहू जीउ न छोडई रंकाइ नैनाह ॥११८॥',
     ],
     moolRoman: [
-      'Kabīr hans uḍiō tan gāḍiō sojhāī saināh.',
-      'Ajahū jīu na choḍīai rankāī naināh. ||118||',
+ 'Kabīr hans uḍiō tan gāḍiō sojhāī saināh.',
+ 'Ajahū jīu na choḍīai rankāī naināh. ||118||',
     ],
     shabdarth: [
       {
@@ -6759,16 +6759,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 119: Yearning to Behold the Divine with Eyes, Ears, and Heart',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਨੈਨ ਨਿਹਾਰਉ ਤੁਝ ਕਉ ਸ੍ਰਵਨ ਸਨਉ ਤੁਅ ਨਾਉ ॥',
-      'ਬੈਠ ਉਚਰਉ ਤੁਅ ਨਾਮ ਜੀ ਚਰਨ ਕਮਲ ਰਿਦ ਠਾਉ ॥੧੧੯॥',
+ 'ਕਬੀਰ ਨੈਨ ਨਿਹਾਰਉ ਤੁਝ ਕਉ ਸ੍ਰਵਨ ਸਨਉ ਤੁਅ ਨਾਉ ॥',
+ 'ਬੈਠ ਉਚਰਉ ਤੁਅ ਨਾਮ ਜੀ ਚਰਨ ਕਮਲ ਰਿਦ ਠਾਉ ॥੧੧੯॥',
     ],
     moolDevanagari: [
-      'कबीर नैन निहारउ तुझ कउ स्रवन सनउ तुअ नाउ ॥',
-      'बैठ उचरउ तुअ नाम जी चरन कमल रिद ठाउ ॥११९॥',
+ 'कबीर नैन निहारउ तुझ कउ स्रवन सनउ तुअ नाउ ॥',
+ 'बैठ उचरउ तुअ नाम जी चरन कमल रिद ठाउ ॥११९॥',
     ],
     moolRoman: [
-      'Kabīr nain nihārau tujh kau sravan sanao tuā nāu.',
-      'Baiṭh ucharau tuā nām jī charan kamal rid ṭhāu. ||119||',
+ 'Kabīr nain nihārau tujh kau sravan sanao tuā nāu.',
+ 'Baiṭh ucharau tuā nām jī charan kamal rid ṭhāu. ||119||',
     ],
     shabdarth: [
       {
@@ -6832,16 +6832,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 120: Transcending Heaven and Hell Through Satguru\'s Grace',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸੁਰਗ ਨਰਕ ਤੇ ਮੈ ਰਹਿਓ ਸਤਿਗੁਰ ਕੇ ਪਰਸਾਦਿ ॥',
-      'ਚਰਨ ਕਮਲ ਕੀ ਮਉਜ ਮਹਿ ਰਹਉ ਅੰਤਿ ਅਰੁ ਆਦਿ ॥੧੨੦॥',
+ 'ਕਬੀਰ ਸੁਰਗ ਨਰਕ ਤੇ ਮੈ ਰਹਿਓ ਸਤਿਗੁਰ ਕੇ ਪਰਸਾਦਿ ॥',
+ 'ਚਰਨ ਕਮਲ ਕੀ ਮਉਜ ਮਹਿ ਰਹਉ ਅੰਤਿ ਅਰੁ ਆਦਿ ॥੧੨੦॥',
     ],
     moolDevanagari: [
-      'कबीर सुरग नरक ते मै रहिओ सतिगुर के परसादि ॥',
-      'चरन कमल की मौज महि रहउ अंति अरु आदि ॥१२०॥',
+ 'कबीर सुरग नरक ते मै रहिओ सतिगुर के परसादि ॥',
+ 'चरन कमल की मौज महि रहउ अंति अरु आदि ॥१२०॥',
     ],
     moolRoman: [
-      'Kabīr surag narak te mai rahiō satigur ke parsād.',
-      'Charan kamal kī mauj mahi rahau ant aru ād. ||120||',
+ 'Kabīr surag narak te mai rahiō satigur ke parsād.',
+ 'Charan kamal kī mauj mahi rahau ant aru ād. ||120||',
     ],
     shabdarth: [
       {
@@ -6905,16 +6905,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 121: The Bliss of Divine Union Cannot Be Described; It Must Be Experienced',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਚਰਨ ਕਮਲ ਕੀ ਮਉਜ ਕੋ ਕਹਿ ਕैसे ਉਨਮਾਨ ॥',
-      'ਕਹਿਬੇ ਕਉ ਸੋਭਾ ਨਹੀ ਦੇਖਾ ਹੀ ਪਰਵਾਨੁ ॥੧੨੧॥',
+ 'ਕਬੀਰ ਚਰਨ ਕਮਲ ਕੀ ਮਉਜ ਕੋ ਕਹਿ ਕैसे ਉਨਮਾਨ ॥',
+ 'ਕਹਿਬੇ ਕਉ ਸੋਭਾ ਨਹੀ ਦੇਖਾ ਹੀ ਪਰਵਾਨੁ ॥੧੨੧॥',
     ],
     moolDevanagari: [
-      'कबीर चरन कमल की मौज को कहि कैसे उनमान ॥',
-      'कहिबे कउ सोभा नही देखा ही परवानु ॥१२१॥',
+ 'कबीर चरन कमल की मौज को कहि कैसे उनमान ॥',
+ 'कहिबे कउ सोभा नही देखा ही परवानु ॥१२१॥',
     ],
     moolRoman: [
-      'Kabīr charan kamal kī mauj ko kahi kaise unmān.',
-      'Kahibe kau sobhā nahī dekhā hī parvān. ||121||',
+ 'Kabīr charan kamal kī mauj ko kahi kaise unmān.',
+ 'Kahibe kau sobhā nahī dekhā hī parvān. ||121||',
     ],
     shabdarth: [
       {
@@ -6978,16 +6978,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 122: Singing the Praises of the Indescribable Lord',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਦੇਖਿ ਕੈ ਕਿਹ ਕਹਉ ਕਹੇ ਨ ਕੋ ਪਤੀਆਇ ॥',
-      'ਹਰਿ ਜੈਸਾ ਤੈਸਾ ਉਹੀ ਰਹਉ ਹਰਖਿ ਗੁਨ ਗਾਇ ॥੧੨੨॥',
+ 'ਕਬੀਰ ਦੇਖਿ ਕੈ ਕਿਹ ਕਹਉ ਕਹੇ ਨ ਕੋ ਪਤੀਆਇ ॥',
+ 'ਹਰਿ ਜੈਸਾ ਤੈਸਾ ਉਹੀ ਰਹਉ ਹਰਖਿ ਗੁਨ ਗਾਇ ॥੧੨੨॥',
     ],
     moolDevanagari: [
-      'कबीर देखि कै किह कहउ कहे न को पतीआइ ॥',
-      'हरि ਜੈਸਾ तैसा उही रहउ हरखि गुन गाइ ॥१२२॥',
+ 'कबीर देखि कै किह कहउ कहे न को पतीआइ ॥',
+ 'हरि ਜੈਸਾ तैसा उही रहउ हरखि गुन गाइ ॥१२२॥',
     ],
     moolRoman: [
-      'Kabīr dekh kai kih kahau kahe na ko patīāi.',
-      'Har jaisā taisā uhee rahau harkhi gun gāi. ||122||',
+ 'Kabīr dekh kai kih kahau kahe na ko patīāi.',
+ 'Har jaisā taisā uhee rahau harkhi gun gāi. ||122||',
     ],
     shabdarth: [
       {
@@ -7051,16 +7051,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 123: The Crane Foraging While Remembering Its Young (Worldly Attachment)',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਚੁਗੈ ਚਿਤਾਰੈ ਭੀ ਚੁਗੈ ਚੁਗਿ ਚੁਗਿ ਚਿਤਾਰੇ ॥',
-      'ਜੈਸੇ ਬਚਰਹਿ ਕੂੰਜ ਮਨ ਮਾਇਆ ਮਮਤਾ ਰੇ ॥੧੨੩॥',
+ 'ਕਬੀਰ ਚੁਗੈ ਚਿਤਾਰੈ ਭੀ ਚੁਗੈ ਚੁਗਿ ਚੁਗਿ ਚਿਤਾਰੇ ॥',
+ 'ਜੈਸੇ ਬਚਰਹਿ ਕੂੰਜ ਮਨ ਮਾਇਆ ਮਮਤਾ ਰੇ ॥੧੨੩॥',
     ],
     moolDevanagari: [
-      'कबीर चुगै चितारै भी चुगै चुगि चुगि चितारे ॥',
-      'जैसे बच्रहि कूंज मन माया ममता रे ॥१२३॥',
+ 'कबीर चुगै चितारै भी चुगै चुगि चुगि चितारे ॥',
+ 'जैसे बच्रहि कूंज मन माया ममता रे ॥१२३॥',
     ],
     moolRoman: [
-      'Kabīr chugai chitārai bhī chugai chug chug chitāre.',
-      'Jaise bachrahi kūnj man māyā mamatā re. ||123||',
+ 'Kabīr chugai chitārai bhī chugai chug chug chitāre.',
+ 'Jaise bachrahi kūnj man māyā mamatā re. ||123||',
     ],
     shabdarth: [
       {
@@ -7124,16 +7124,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 124: Dying of Thirst Amidst Abundance (The Plover and the Clouds)',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਅੰਬਰ ਘਨਹਰੁ ਛਾਇਆ ਬਰਖਿ ਭਰੇ ਸਰ ਤਾਲ ॥',
-      'ਚਾਤ੍ਰਿਕ ਜਿਉ ਤਰਸਤ ਰਹੈ ਤਿਨ ਕੋ ਕਉਨੁ ਹਵਾਲੁ ॥੧੨੪॥',
+ 'ਕਬੀਰ ਅੰਬਰ ਘਨਹਰੁ ਛਾਇਆ ਬਰਖਿ ਭਰੇ ਸਰ ਤਾਲ ॥',
+ 'ਚਾਤ੍ਰਿਕ ਜਿਉ ਤਰਸਤ ਰਹੈ ਤਿਨ ਕੋ ਕਉਨੁ ਹਵਾਲੁ ॥੧੨੪॥',
     ],
     moolDevanagari: [
-      'कबीर अंबर घनहरु छाइआ बरखि भरे सर ताल ॥',
-      'चात्रिक जिउ तरसत रहै तिन को कउनु हवालु ॥१२੪॥',
+ 'कबीर अंबर घनहरु छाइआ बरखि भरे सर ताल ॥',
+ 'चात्रिक जिउ तरसत रहै तिन को कउनु हवालु ॥१२੪॥',
     ],
     moolRoman: [
-      'Kabīr ambar ghanhar chhāiā barakh bhare sar tāl.',
-      'Chātrak jiu tarsat rahai tin ko kaun havāl. ||124||',
+ 'Kabīr ambar ghanhar chhāiā barakh bhare sar tāl.',
+ 'Chātrak jiu tarsat rahai tin ko kaun havāl. ||124||',
     ],
     shabdarth: [
       {
@@ -7197,16 +7197,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 125: The Chakvi Bird Reunites at Dawn, But the Godless Remain Estranged Forever',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਚਕਈ ਜਉ ਨਿਸਿ ਬੀਛੁਰੈ ਆਇ ਮਿਲੈ ਪਰਭਾਤਿ ॥',
-      'ਜੋ ਨਰ ਬਿਛਰੇ ਰਾਮ ਸਿਉ ਨਾ ਦਿਨ ਮਿਲੇ ਨ ਰਾਤਿ ॥੧੨੫॥',
+ 'ਕਬੀਰ ਚਕਈ ਜਉ ਨਿਸਿ ਬੀਛੁਰੈ ਆਇ ਮਿਲੈ ਪਰਭਾਤਿ ॥',
+ 'ਜੋ ਨਰ ਬਿਛਰੇ ਰਾਮ ਸਿਉ ਨਾ ਦਿਨ ਮਿਲੇ ਨ ਰਾਤਿ ॥੧੨੫॥',
     ],
     moolDevanagari: [
-      'कबीर चकई जउ निसि बीचुरै आइ मिलै प्रभाति ॥',
-      'जो नर बिछरे राम सिउ ना दिन मिले न राति ॥१२५॥',
+ 'कबीर चकई जउ निसि बीचुरै आइ मिलै प्रभाति ॥',
+ 'जो नर बिछरे राम सिउ ना दिन मिले न राति ॥१२५॥',
     ],
     moolRoman: [
-      'Kabīr chakī jau nis bīchurai āi milai prabhāti.',
-      'Jo nar bichre Rām siu nā din mile na rāti. ||125||',
+ 'Kabīr chakī jau nis bīchurai āi milai prabhāti.',
+ 'Jo nar bichre Rām siu nā din mile na rāti. ||125||',
     ],
     shabdarth: [
       {
@@ -7270,16 +7270,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 126: The Conch Shell Separated from the Ocean',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਰੈਨਾਇਰ ਬਿਛੋਰਿਆ ਰਹੁ ਰੇ ਸੰਖ ਮਝੂਰਿ ॥',
-      'ਦੇਵਲ ਦੇਵਲ ਧਾਹੜੀ ਦੇਸਹਿ ਉਗਵਤ ਸੂਰ ॥੧੨੬॥',
+ 'ਕਬੀਰ ਰੈਨਾਇਰ ਬਿਛੋਰਿਆ ਰਹੁ ਰੇ ਸੰਖ ਮਝੂਰਿ ॥',
+ 'ਦੇਵਲ ਦੇਵਲ ਧਾਹੜੀ ਦੇਸਹਿ ਉਗਵਤ ਸੂਰ ॥੧੨੬॥',
     ],
     moolDevanagari: [
-      'कबीर रैनाइर बिछोरिआ रहु रे संख मझूरि ॥',
-      'देवल देवल धाहड़ी देसहि उगवत सूर ॥१२६॥',
+ 'कबीर रैनाइर बिछोरिआ रहु रे संख मझूरि ॥',
+ 'देवल देवल धाहड़ी देसहि उगवत सूर ॥१२६॥',
     ],
     moolRoman: [
-      'Kabīr rainair bi-choriā rahu re sankh majhūr.',
-      'Deval deval dhāhaṛī desahi ugvat sūr. ||126||',
+ 'Kabīr rainair bi-choriā rahu re sankh majhūr.',
+ 'Deval deval dhāhaṛī desahi ugvat sūr. ||126||',
     ],
     shabdarth: [
       {
@@ -7343,16 +7343,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 127: Why Sleep in Illusion? Wake Up and Weep in Contemplation of Life\'s Transience',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸੂਤਾ ਕਿਆ ਕਰਹਿ ਜਾਗੁ ਰੋਇ ਭੈ ਦੁਖ ॥',
-      'ਜਾ ਕਾ ਬਾਸਾ ਗੋਰ ਮਹਿ ਸੋ ਕਿਉ ਸੋਵੈ ਸੁਖ ॥੧੨੭॥',
+ 'ਕਬੀਰ ਸੂਤਾ ਕਿਆ ਕਰਹਿ ਜਾਗੁ ਰੋਇ ਭੈ ਦੁਖ ॥',
+ 'ਜਾ ਕਾ ਬਾਸਾ ਗੋਰ ਮਹਿ ਸੋ ਕਿਉ ਸੋਵੈ ਸੁਖ ॥੧੨੭॥',
     ],
     moolDevanagari: [
-      'कबीर सूता किआ करहि जागु रोइ भै दुख ॥',
-      'जा का बासा गोर महि सो किउ सोवै सुख ॥१२७॥',
+ 'कबीर सूता किआ करहि जागु रोइ भै दुख ॥',
+ 'जा का बासा गोर महि सो किउ सोवै सुख ॥१२७॥',
     ],
     moolRoman: [
-      'Kabīr sūtā kiā karai jāg roi bhai dukh.',
-      'Jā kā bāsā gor mahi so kiū sovai sukh. ||127||',
+ 'Kabīr sūtā kiā karai jāg roi bhai dukh.',
+ 'Jā kā bāsā gor mahi so kiū sovai sukh. ||127||',
     ],
     shabdarth: [
       {
@@ -7416,16 +7416,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 128: Why Sleep in Ignorance? One Day You Must Lie Down with Limbs Extended in Death',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸੂਤਾ ਕਿਆ ਕਰਹਿ ਉਠਿ ਕਿ ਨ ਜਪਹਿ ਮੁਰਾਰਿ ॥',
-      'ਇਕ ਦਿਨ ਸੋਵਨੁ ਹੋਇਗੋ ਲਾਂਬੇ ਗੋਡ ਪਸਾਰਿ ॥੧੨੮॥',
+ 'ਕਬੀਰ ਸੂਤਾ ਕਿਆ ਕਰਹਿ ਉਠਿ ਕਿ ਨ ਜਪਹਿ ਮੁਰਾਰਿ ॥',
+ 'ਇਕ ਦਿਨ ਸੋਵਨੁ ਹੋਇਗੋ ਲਾਂਬੇ ਗੋਡ ਪਸਾਰਿ ॥੧੨੮॥',
     ],
     moolDevanagari: [
-      'कबीर सूता किआ करहि उठि कि न जपहि मुरारि ॥',
-      'इक दिन सोवनु होइगो लाम्बे गोड पसारि ॥१२८॥',
+ 'कबीर सूता किआ करहि उठि कि न जपहि मुरारि ॥',
+ 'इक दिन सोवनु होइगो लाम्बे गोड पसारि ॥१२८॥',
     ],
     moolRoman: [
-      'Kabīr sūtā kiā karai uṭh ki na japahi murāri.',
-      'Ik din sovan hoigo lāmbe goḍ pasāri. ||128||',
+ 'Kabīr sūtā kiā karai uṭh ki na japahi murāri.',
+ 'Ik din sovan hoigo lāmbe goḍ pasāri. ||128||',
     ],
     shabdarth: [
       {
@@ -7489,16 +7489,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 129: Reconnect with the Divine Source from Which You Separated',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸੂਤਾ ਕਿਆ ਕਰਹਿ ਬੈਠਾ ਰਹੁ ਅਰੁ ਜਾਗੁ ॥',
-      'ਜਾ ਕੋ ਸੰਗ ਤੇ ਬੀਛੁਰਾ ਤਾਹੀ ਕੇ ਸੰਗਿ ਲਾਗੁ ॥੧੨੯॥',
+ 'ਕਬੀਰ ਸੂਤਾ ਕਿਆ ਕਰਹਿ ਬੈਠਾ ਰਹੁ ਅਰੁ ਜਾਗੁ ॥',
+ 'ਜਾ ਕੋ ਸੰਗ ਤੇ ਬੀਛੁਰਾ ਤਾਹੀ ਕੇ ਸੰਗਿ ਲਾਗੁ ॥੧੨੯॥',
     ],
     moolDevanagari: [
-      'कबीर सूता किआ करहि बैठी रहु अरु जागु ॥',
-      'जा को संग ते बीछुरा ताही के संगि लागु ॥१२९॥',
+ 'कबीर सूता किआ करहि बैठी रहु अरु जागु ॥',
+ 'जा को संग ते बीछुरा ताही के संगि लागु ॥१२९॥',
     ],
     moolRoman: [
-      'Kabīr sūtā kiā karai baiṭhā rahu aru jāg.',
-      'Jā ko sang te bīchurā tāhī ke sang lāg. ||129||',
+ 'Kabīr sūtā kiā karai baiṭhā rahu aru jāg.',
+ 'Jā ko sang te bīchurā tāhī ke sang lāg. ||129||',
     ],
     shabdarth: [
       {
@@ -7562,16 +7562,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 130: Never Abandon the Path of the Saints; Their Sight Purifies the Soul',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸੰਤ ਕੀ ਗੈਲ ਨ ਛੋਡੀਐ ਮਾਰਗਿ ਲਾਗਾ ਜਾਉ ॥',
-      'ਪੇਖਤ ਹੀ ਪੰਨੀਤ ਹੋਇ ਭੇਟਤ ਜਪੀਐ ਨਾਉ ॥੧੩੦॥',
+ 'ਕਬੀਰ ਸੰਤ ਕੀ ਗੈਲ ਨ ਛੋਡੀਐ ਮਾਰਗਿ ਲਾਗਾ ਜਾਉ ॥',
+ 'ਪੇਖਤ ਹੀ ਪੰਨੀਤ ਹੋਇ ਭੇਟਤ ਜਪੀਐ ਨਾਉ ॥੧੩੦॥',
     ],
     moolDevanagari: [
-      'कबीर संत की गैल न छोडीऐ मारगि लागा जाउ ॥',
-      'पेखत ही पनीत होइ भेटत जपीऐ नाउ ॥१३०॥',
+ 'कबीर संत की गैल न छोडीऐ मारगि लागा जाउ ॥',
+ 'पेखत ही पनीत होइ भेटत जपीऐ नाउ ॥१३०॥',
     ],
     moolRoman: [
-      'Kabīr sant kī gail na choḍīai mārag lāgā jāu.',
-      'Pekhat hī paneet hoi bheṭat japīai nāu. ||130||',
+ 'Kabīr sant kī gail na choḍīai mārag lāgā jāu.',
+ 'Pekhat hī paneet hoi bheṭat japīai nāu. ||130||',
     ],
     shabdarth: [
       {
@@ -7635,16 +7635,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 131: Shun the Company of the Godless; Sin Leaves Its Stain Like Soot',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸਾਕਤ ਸੰਗੁ ਨ ਕੀਜੀਐ ਦੂਰਹਿ ਜਾਈਐ ਭਾਗਿ ॥',
-      'ਬਾਸਨੁ ਕਾਰੋ ਪਰਸੀਐ ਤਉ ਕਛੁ ਲਾਗੈ ਦਾਗੁ ॥੧੩੧॥',
+ 'ਕਬੀਰ ਸਾਕਤ ਸੰਗੁ ਨ ਕੀਜੀਐ ਦੂਰਹਿ ਜਾਈਐ ਭਾਗਿ ॥',
+ 'ਬਾਸਨੁ ਕਾਰੋ ਪਰਸੀਐ ਤਉ ਕਛੁ ਲਾਗੈ ਦਾਗੁ ॥੧੩੧॥',
     ],
     moolDevanagari: [
-      'कबीर साकत संगु न कीजीऐ दूरहि जईऐ भागि ॥',
-      'बासनु कारो परसीऐ तउ कछु लागै दागु ॥१३१॥',
+ 'कबीर साकत संगु न कीजीऐ दूरहि जईऐ भागि ॥',
+ 'बासनु कारो परसीऐ तउ कछु लागै दागु ॥१३१॥',
     ],
     moolRoman: [
-      'Kabīr sākat sang na kījīai dūrah jāīai bhāg.',
-      'Bāsan kāro parasīai tau kachu lāgai dāg. ||131||',
+ 'Kabīr sākat sang na kījīai dūrah jāīai bhāg.',
+ 'Bāsan kāro parasīai tau kachu lāgai dāg. ||131||',
     ],
     shabdarth: [
       {
@@ -7708,16 +7708,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 132: Old Age Arrives Without Remembering God; Too Late When Fire Consumes the House',
     },
     moolGurmukhi: [
-      'ਕਬੀਰਾ ਰਾਮੁ ਨ ਚੇਤਿਓ ਜਰਾ ਪਹੂੰਚਿਓ ਆਇ ॥',
-      'ਲਾਗੀ ਮੰਦਿਰ ਦੁਆਰ ਤੇ ਅਬ ਕਿਆ ਕਾਢਿਆ ਜਾਇ ॥੧੩੨॥',
+ 'ਕਬੀਰਾ ਰਾਮੁ ਨ ਚੇਤਿਓ ਜਰਾ ਪਹੂੰਚਿਓ ਆਇ ॥',
+ 'ਲਾਗੀ ਮੰਦਿਰ ਦੁਆਰ ਤੇ ਅਬ ਕਿਆ ਕਾਢਿਆ ਜਾਇ ॥੧੩੨॥',
     ],
     moolDevanagari: [
-      'कबीरा रामु न चेतिओ जरा पहूंचिओ आइ ॥',
-      'लागी मंदिर द्वार ते अब किआ काढिआ जाइ ॥१३२॥',
+ 'कबीरा रामु न चेतिओ जरा पहूंचिओ आइ ॥',
+ 'लागी मंदिर द्वार ते अब किआ काढिआ जाइ ॥१३२॥',
     ],
     moolRoman: [
-      'Kabīr Rām na chetiō jarā pahūnchiō āi.',
-      'Lāgī mandir dvār te ab kiā kāḍhiā jāi. ||132||',
+ 'Kabīr Rām na chetiō jarā pahūnchiō āi.',
+ 'Lāgī mandir dvār te ab kiā kāḍhiā jāi. ||132||',
     ],
     shabdarth: [
       {
@@ -7781,16 +7781,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 133: Whatever Happens Is Caused by the Creator Alone',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਕਾਰਨੁ ਸੋ ਭਇਓ ਜੋ ਕੀਨੋ ਕਰਤਾਰਿ ॥',
-      'ਤਿਸੁ ਬਿਨੁ ਦੂਸਰੁ ਕੋ ਨਹੀ ਏਕੈ ਸਿਰਜਨਹਾਰੁ ॥੧੩੩॥',
+ 'ਕਬੀਰ ਕਾਰਨੁ ਸੋ ਭਇਓ ਜੋ ਕੀਨੋ ਕਰਤਾਰਿ ॥',
+ 'ਤਿਸੁ ਬਿਨੁ ਦੂਸਰੁ ਕੋ ਨਹੀ ਏਕੈ ਸਿਰਜਨਹਾਰੁ ॥੧੩੩॥',
     ],
     moolDevanagari: [
-      'कबीर कारनु सो भइओ जो कीनो करतारि ॥',
-      'तिसु बिनु दूसरु को नही एकै सिरजनहारु ॥१३३॥',
+ 'कबीर कारनु सो भइओ जो कीनो करतारि ॥',
+ 'तिसु बिनु दूसरु को नही एकै सिरजनहारु ॥१३३॥',
     ],
     moolRoman: [
-      'Kabīr kāran so bhaīō jo kīnō kartār.',
-      'Tis bin dūsar ko nahī ekai sirjanhār. ||133||',
+ 'Kabīr kāran so bhaīō jo kīnō kartār.',
+ 'Tis bin dūsar ko nahī ekai sirjanhār. ||133||',
     ],
     shabdarth: [
       {
@@ -7854,16 +7854,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 134: Only Untainted Fruits Reach the Master',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਫਲ ਲਾਗੇ ਫਲਨਿ ਪਾਕਨਿ ਲਾਗੇ ਆਂਬ ॥',
-      'ਜਾਇ ਪਹੂਚਹਿ ਖਸਮ ਕਉ ਜਉ ਬੀਚਿ ਨ ਖਾਹੀ ਕਾਂਬ ॥੧੩੪॥',
+ 'ਕਬੀਰ ਫਲ ਲਾਗੇ ਫਲਨਿ ਪਾਕਨਿ ਲਾਗੇ ਆਂਬ ॥',
+ 'ਜਾਇ ਪਹੂਚਹਿ ਖਸਮ ਕਉ ਜਉ ਬੀਚਿ ਨ ਖਾਹੀ ਕਾਂਬ ॥੧੩੪॥',
     ],
     moolDevanagari: [
-      'कबीर फल लागे फलनि पाकनि लागे आंब ॥',
-      'जाइ पहूचहि खसम कउ जउ बीचि न खाही कांब ॥१३४॥',
+ 'कबीर फल लागे फलनि पाकनि लागे आंब ॥',
+ 'जाइ पहूचहि खसम कउ जउ बीचि न खाही कांब ॥१३४॥',
     ],
     moolRoman: [
-      'Kabīr phal lāge phalan pākan lāge āmb.',
-      'Jāi pahūchah khasam kau jau bīch na khāhī kāmb. ||134||',
+ 'Kabīr phal lāge phalan pākan lāge āmb.',
+ 'Jāi pahūchah khasam kau jau bīch na khāhī kāmb. ||134||',
     ],
     shabdarth: [
       {
@@ -7927,16 +7927,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 135: Buying Idols and Stubborn Rituals lead to Confusion',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਠਾਕੁਰੁ ਪੂਜਹਿ ਮੋਲਿ ਲੇ ਮਨਹਠਿ ਤੀਰਥ ਜਾਹਿ ॥',
-      'ਦੇਖਾ ਦੇਖੀ ਸ੍ਵਾਂਗੁ ਧਰਿ ਭੂਲੇ ਭਟਕਾ ਖਾਹਿ ॥੧੩੫॥',
+ 'ਕਬੀਰ ਠਾਕੁਰੁ ਪੂਜਹਿ ਮੋਲਿ ਲੇ ਮਨਹਠਿ ਤੀਰਥ ਜਾਹਿ ॥',
+ 'ਦੇਖਾ ਦੇਖੀ ਸ੍ਵਾਂਗੁ ਧਰਿ ਭੂਲੇ ਭਟਕਾ ਖਾਹਿ ॥੧੩੫॥',
     ],
     moolDevanagari: [
-      'कबीर ठाकुरु पूजहि मोलि ले मनहठि तीरथ जाहि ॥',
-      'देखा देखी स्वांगु धरि भूले भटका खाहि ॥१३५॥',
+ 'कबीर ठाकुरु पूजहि मोलि ले मनहठि तीरथ जाहि ॥',
+ 'देखा देखी स्वांगु धरि भूले भटका खाहि ॥१३५॥',
     ],
     moolRoman: [
-      'Kabīr ṭhākur pūjah mol le manhaṭh tīrath jāhi.',
-      'Dekhā dekhī svāng dhar bhūle bhaṭkā khāhi. ||135||',
+ 'Kabīr ṭhākur pūjah mol le manhaṭh tīrath jāhi.',
+ 'Dekhā dekhī svāng dhar bhūle bhaṭkā khāhi. ||135||',
     ],
     shabdarth: [
       {
@@ -8000,16 +8000,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 136: Worshiping Stone Idols Drowns Soul in Ignorance',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਪਾਹਨੁ ਪਰਮੇਸੁਰੁ ਕੀਆ ਪੂਜੈ ਸਭੁ ਸੰਸਾਰੁ ॥',
-      'ਇਸ ਭਰਵਾਸੇ ਜੋ ਰਹੇ ਬੂਡੈ ਕਾਲੀ ਧਾਰ ॥੧੩੬॥',
+ 'ਕਬੀਰ ਪਾਹਨੁ ਪਰਮੇਸੁਰੁ ਕੀਆ ਪੂਜੈ ਸਭੁ ਸੰਸਾਰੁ ॥',
+ 'ਇਸ ਭਰਵਾਸੇ ਜੋ ਰਹੇ ਬੂਡੈ ਕਾਲੀ ਧਾਰ ॥੧੩੬॥',
     ],
     moolDevanagari: [
-      'कबीर पाहनु परमेसुरु कीआ पूजै सभु संसारु ॥',
-      'इस भरवासे जो रहे बूडै काली धार ॥१३६॥',
+ 'कबीर पाहनु परमेसुरु कीआ पूजै सभु संसारु ॥',
+ 'इस भरवासे जो रहे बूडै काली धार ॥१३६॥',
     ],
     moolRoman: [
-      'Kabīr pāhan parmesur kīā pūjai sabh sansār.',
-      'Is bharvāse jo rahe būḍai kālī dhār. ||136||',
+ 'Kabīr pāhan parmesur kīā pūjai sabh sansār.',
+ 'Is bharvāse jo rahe būḍai kālī dhār. ||136||',
     ],
     shabdarth: [
       {
@@ -8073,16 +8073,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 137: Books and Rituals Are Like Paper Prisons',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਕਾਗਦ ਕੀ ਓਬਰੀ ਮਸੁ ਕੇ ਕਰਮ ਕਪਾਟ ॥',
-      'ਪਾਹਨ ਬੋਰੀ ਪਿਰਥਮੀ ਪੰਡਿਤ ਪਾੜੀ ਬਾਟ ॥੧੩੭॥',
+ 'ਕਬੀਰ ਕਾਗਦ ਕੀ ਓਬਰੀ ਮਸੁ ਕੇ ਕਰਮ ਕਪਾਟ ॥',
+ 'ਪਾਹਨ ਬੋਰੀ ਪਿਰਥਮੀ ਪੰਡਿਤ ਪਾੜੀ ਬਾਟ ॥੧੩੭॥',
     ],
     moolDevanagari: [
-      'कबीर कागद की ओबरी मसु के करम कपाट ॥',
-      'पाहन बोरी पिरथमी पंडित पाड़ी बाट ॥१३७॥',
+ 'कबीर कागद की ओबरी मसु के करम कपाट ॥',
+ 'पाहन बोरी पिरथमी पंडित पाड़ी बाट ॥१३७॥',
     ],
     moolRoman: [
-      'Kabīr kāgad kī obrī mas ke karam kapāṭ.',
-      'Pāhan borī pirthamī panḍit pāṛī bāṭ. ||137||',
+ 'Kabīr kāgad kī obrī mas ke karam kapāṭ.',
+ 'Pāhan borī pirthamī panḍit pāṛī bāṭ. ||137||',
     ],
     shabdarth: [
       {
@@ -8146,16 +8146,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 138: Do Today What You Planned for Tomorrow',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਕਾਲਿ ਕਰੰਤਾ ਅਬਹਿ ਕਰੁ ਅਬ ਕਰਤਾ ਸੁਇ ਤਾਲ ॥',
-      'ਪਾਛੈ ਕਛੂ ਨ ਹੋਇਗਾ ਜਉ ਸਿਰ ਪਰਿ ਆਵੈ ਕਾਲੁ ॥੧੩੮॥',
+ 'ਕਬੀਰ ਕਾਲਿ ਕਰੰਤਾ ਅਬਹਿ ਕਰੁ ਅਬ ਕਰਤਾ ਸੁਇ ਤਾਲ ॥',
+ 'ਪਾਛੈ ਕਛੂ ਨ ਹੋਇਗਾ ਜਉ ਸਿਰ ਪਰਿ ਆਵੈ ਕਾਲੁ ॥੧੩੮॥',
     ],
     moolDevanagari: [
-      'कबीर कालि करंता अबहि करु अब करता सुइ ताल ॥',
-      'पाछै कछू न होइगा जउ सिर परि आवै कालु ॥१३८॥',
+ 'कबीर कालि करंता अबहि करु अब करता सुइ ताल ॥',
+ 'पाछै कछू न होइगा जउ सिर परि आवै कालु ॥१३८॥',
     ],
     moolRoman: [
-      'Kabīr kāl karantā abah kar ab kartā sui tāl.',
-      'Pāchhai kachhū na hoīgā jau sir par āvai kāl. ||138||',
+ 'Kabīr kāl karantā abah kar ab kartā sui tāl.',
+ 'Pāchhai kachhū na hoīgā jau sir par āvai kāl. ||138||',
     ],
     shabdarth: [
       {
@@ -8219,16 +8219,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 139: The Hypocrite Shiny Outside But Black Within',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਐਸਾ ਜੰਤੁ ਇਕੁ ਦੇਖਿਆ ਜੈਸੀ ਧੋਈ ਲਾਖ ॥',
-      'ਦੀਸੈ ਚੰਚਲੁ ਬਹੁ ਗੁਨਾ ਮਤਿ ਹੀਨਾ ਨਾਪਾਕ ॥੧੩੯॥',
+ 'ਕਬੀਰ ਐਸਾ ਜੰਤੁ ਇਕੁ ਦੇਖਿਆ ਜੈਸੀ ਧੋਈ ਲਾਖ ॥',
+ 'ਦੀਸੈ ਚੰਚਲੁ ਬਹੁ ਗੁਨਾ ਮਤਿ ਹੀਨਾ ਨਾਪਾਕ ॥੧੩੯॥',
     ],
     moolDevanagari: [
-      'कबीर ऐसा जंतु इकु देखिआ जैसी धोई लाख ॥',
-      'दीसै चंचलु बहु गुना मति हीना नापाक ॥१३९॥',
+ 'कबीर ऐसा जंतु इकु देखिआ जैसी धोई लाख ॥',
+ 'दीसै चंचलु बहु गुना मति हीना नापाक ॥१३९॥',
     ],
     moolRoman: [
-      'Kabīr aisā jant ik dekhiā jaisī dhoī lākh.',
-      'Dīsai chanchal bahu gunā mat hīnā nāpāk. ||139||',
+ 'Kabīr aisā jant ik dekhiā jaisī dhoī lākh.',
+ 'Dīsai chanchal bahu gunā mat hīnā nāpāk. ||139||',
     ],
     shabdarth: [
       {
@@ -8292,16 +8292,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 140: Even Death Respects the Devotee of the Almighty',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਮੇਰੀ ਬੁਧਿ ਕਉ ਜਮੁ ਨ ਕਰੈ ਤਿਸਕਾਰ ॥',
-      'ਜਿਨਿ ਇਹੁ ਜਮੂਆ ਸਿਰਜਿਆ ਸੁ ਜਪਿਆ ਪਰਵਿਦਗਾਰ ॥੧੪੦॥',
+ 'ਕਬੀਰ ਮੇਰੀ ਬੁਧਿ ਕਉ ਜਮੁ ਨ ਕਰੈ ਤਿਸਕਾਰ ॥',
+ 'ਜਿਨਿ ਇਹੁ ਜਮੂਆ ਸਿਰਜਿਆ ਸੁ ਜਪਿਆ ਪਰਵਿਦਗਾਰ ॥੧੪੦॥',
     ],
     moolDevanagari: [
-      'कबीर मेरी बुद्धि कउ जमु न करै तिसकार ॥',
-      'जिनि इहु जमूआ सिरजिआ सु जपिआ परविदगार ॥१४०॥',
+ 'कबीर मेरी बुद्धि कउ जमु न करै तिसकार ॥',
+ 'जिनि इहु जमूआ सिरजिआ सु जपिआ परविदगार ॥१४०॥',
     ],
     moolRoman: [
-      'Kabīr merī budh kau jam na karai tiskār.',
-      'Jin ih jamūā sirjiā su japiā parvidgār. ||140||',
+ 'Kabīr merī budh kau jam na karai tiskār.',
+ 'Jin ih jamūā sirjiā su japiā parvidgār. ||140||',
     ],
     shabdarth: [
       {
@@ -8365,16 +8365,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 141: Devotion Fills the Soul with the Fragrance of Divine Musk',
     },
     moolGurmukhi: [
-      'ਕਬੀਰੁ ਕਸਤੂਰੀ ਭਇਆ ਭਵਰ ਭਏ ਸਭ ਦਾਸ ॥',
-      'ਜਿਉ ਜਿਉ ਭਗਤਿ ਕਬੀਰ ਕੀ ਤਿਉ ਤਿਉ ਰਾਮ ਨਿਵਾਸ ॥੧੪੧॥',
+ 'ਕਬੀਰੁ ਕਸਤੂਰੀ ਭਇਆ ਭਵਰ ਭਏ ਸਭ ਦਾਸ ॥',
+ 'ਜਿਉ ਜਿਉ ਭਗਤਿ ਕਬੀਰ ਕੀ ਤਿਉ ਤਿਉ ਰਾਮ ਨਿਵਾਸ ॥੧੪੧॥',
     ],
     moolDevanagari: [
-      'कबीरु कस्तूरी भइआ भवर भए सभ दास ॥',
-      'जिउ जिउ भगति कबीर की तिउ तिउ राम निवास ॥१४१॥',
+ 'कबीरु कस्तूरी भइआ भवर भए सभ दास ॥',
+ 'जिउ जिउ भगति कबीर की तिउ तिउ राम निवास ॥१४१॥',
     ],
     moolRoman: [
-      'Kabīr kastūrī bhaīā bhavar bhae sabh dās.',
-      'Jiu jiu bhagat Kabīr kī tiu tiu Rām nivās. ||141||',
+ 'Kabīr kastūrī bhaīā bhavar bhae sabh dās.',
+ 'Jiu jiu bhagat Kabīr kī tiu tiu Rām nivās. ||141||',
     ],
     shabdarth: [
       {
@@ -8438,16 +8438,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 142: Entangled in Family Worldly Clamor, Death Suddenly Arrives',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਗਹਗਚਿ ਪਰਿਓ ਕੁਟੰਬ ਕੈ ਕਾਂਠੈ ਰਹਿ ਗਇਓ ਰਾਮੁ ॥',
-      'ਆਇ ਪਰੇ ਧਰਮ ਰਾਇ ਕੇ ਬੀਚਹਿ ਧੁਮਾ ਧਾਮ ॥੧੪੨॥',
+ 'ਕਬੀਰ ਗਹਗਚਿ ਪਰਿਓ ਕੁਟੰਬ ਕੈ ਕਾਂਠੈ ਰਹਿ ਗਇਓ ਰਾਮੁ ॥',
+ 'ਆਇ ਪਰੇ ਧਰਮ ਰਾਇ ਕੇ ਬੀਚਹਿ ਧੁਮਾ ਧਾਮ ॥੧੪੨॥',
     ],
     moolDevanagari: [
-      'कबीर गहगचि परिओ कुटंब कै कांठै रहि गइओ रामु ॥',
-      'आइ परे धरम राइ के बीचहि धुमा धाम ॥१४२॥',
+ 'कबीर गहगचि परिओ कुटंब कै कांठै रहि गइओ रामु ॥',
+ 'आइ परे धरम राइ के बीचहि धुमा धाम ॥१४२॥',
     ],
     moolRoman: [
-      'Kabīr gahgach pariō kuṭamb kai kāṇṭhai rah gaiō Rām.',
-      'Āi pare Dharam Rāi ke bīchah dhumā dhām. ||142||',
+ 'Kabīr gahgach pariō kuṭamb kai kāṇṭhai rah gaiō Rām.',
+ 'Āi pare Dharam Rāi ke bīchah dhumā dhām. ||142||',
     ],
     shabdarth: [
       {
@@ -8511,16 +8511,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 143: A Swine Is Better Than a Godless Materialist',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸਾਕਤ ਤੇ ਸੂਕਰ ਭਲਾ ਰਾਖੈ ਆਛਾ ਗਾਉ ॥',
-      'ਉਹੁ ਸਾਕਤੁ ਬਪੁਰਾ ਮਰਿ ਗਇਆ ਕੋਇ ਨ ਲੈਹੈ ਨਾਉ ॥੧੪੩॥',
+ 'ਕਬੀਰ ਸਾਕਤ ਤੇ ਸੂਕਰ ਭਲਾ ਰਾਖੈ ਆਛਾ ਗਾਉ ॥',
+ 'ਉਹੁ ਸਾਕਤੁ ਬਪੁਰਾ ਮਰਿ ਗਇਆ ਕੋਇ ਨ ਲੈਹੈ ਨਾਉ ॥੧੪੩॥',
     ],
     moolDevanagari: [
-      'कबीर साकत ते सूकरु भला राखै आछा गाउ ॥',
-      'ओहु साकतु बापुरा मरि गइआ कोइ न ਲੈਹੈ ਨਾਉ ॥१४३॥',
+ 'कबीर साकत ते सूकरु भला राखै आछा गाउ ॥',
+ 'ओहु साकतु बापुरा मरि गइआ कोइ न ਲੈਹੈ ਨਾਉ ॥१४३॥',
     ],
     moolRoman: [
-      'Kabīr sākat te sūkar bhalā rākhai āchhā gāu.',
-      'Oh sākat bapurā mar gaiā koi na laihai nāu. ||143||',
+ 'Kabīr sākat te sūkar bhalā rākhai āchhā gāu.',
+ 'Oh sākat bapurā mar gaiā koi na laihai nāu. ||143||',
     ],
     shabdarth: [
       {
@@ -8584,16 +8584,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 144: Hoarding Wealth Cannot Buy Eternity When Death Takes All',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਕਉਡੀ ਕਉਡੀ ਜੋਰਿ ਕੈ ਜੋਰੇ ਲਾਖ ਕਰੋਰਿ ॥',
-      'ਚਲਤੀ ਬਾਰ ਨ ਕਛੁ ਮਿਲਿਓ ਲਈ ਲੰਗੋਟੀ ਤੋਰਿ ॥੧੪੪॥',
+ 'ਕਬੀਰ ਕਉਡੀ ਕਉਡੀ ਜੋਰਿ ਕੈ ਜੋਰੇ ਲਾਖ ਕਰੋਰਿ ॥',
+ 'ਚਲਤੀ ਬਾਰ ਨ ਕਛੁ ਮਿਲਿਓ ਲਈ ਲੰਗੋਟੀ ਤੋਰਿ ॥੧੪੪॥',
     ],
     moolDevanagari: [
-      'कबीर कउडी कउडी जोरि कै जोरे लाख करोरਿ ॥',
-      'चलती बार न कछु मिलिओ लई लंगोटी तोरि ॥१४੪॥',
+ 'कबीर कउडी कउडी जोरि कै जोरे लाख करोरਿ ॥',
+ 'चलती बार न कछु मिलिओ लई लंगोटी तोरि ॥१४੪॥',
     ],
     moolRoman: [
-      'Kabīr kauḍī kauḍī jor kai jore lākh karor.',
-      'Chaltī bār na kachh miliō laī langoṭī tor. ||144||',
+ 'Kabīr kauḍī kauḍī jor kai jore lākh karor.',
+ 'Chaltī bār na kachh miliō laī langoṭī tor. ||144||',
     ],
     shabdarth: [
       {
@@ -8657,16 +8657,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 145: Rosaries Around Neck Mean Nothing If Heart Is Full of Impurity',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਬੈਸਨੋ ਹੂਆ ਤ ਕਿਆ ਭਇਆ ਮਾਲਾ ਮੇਲੀਂ ਚਾਰਿ ॥',
-      'ਬਾਹਰਿ ਕੰਚਨੁ ਬਾਰਹਾ ਭੀਤਰਿ ਭਰੀ ਭੰਗਾਰ ॥੧੪੫॥',
+ 'ਕਬੀਰ ਬੈਸਨੋ ਹੂਆ ਤ ਕਿਆ ਭਇਆ ਮਾਲਾ ਮੇਲੀਂ ਚਾਰਿ ॥',
+ 'ਬਾਹਰਿ ਕੰਚਨੁ ਬਾਰਹਾ ਭੀਤਰਿ ਭਰੀ ਭੰਗਾਰ ॥੧੪੫॥',
     ],
     moolDevanagari: [
-      'कबीर बैसनो हूआ त किआ भइआ माला मेलीं चारि ॥',
-      'बाहरि कंचनु बारहा भीतरि भरी भंगਾਰ ॥१४५॥',
+ 'कबीर बैसनो हूआ त किआ भइआ माला मेलीं चारि ॥',
+ 'बाहरि कंचनु बारहा भीतरि भरी भंगਾਰ ॥१४५॥',
     ],
     moolRoman: [
-      'Kabīr baisno hūā ta kiā bhaīā mālā melīñ chār.',
-      'Bāhar kanchan bārahā bhītar bharī bhangār. ||145||',
+ 'Kabīr baisno hūā ta kiā bhaīā mālā melīñ chār.',
+ 'Bāhar kanchan bārahā bhītar bharī bhangār. ||145||',
     ],
     shabdarth: [
       {
@@ -8738,16 +8738,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 146: Become a Pebble on the Path Discarding Pride',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਰੋੜਾ ਹੋਇ ਰਹੁ ਬਾਟ ਕਾ ਤਜਿ ਮਨ ਕਾ ਅਭਿਮਾਨੁ ॥',
-      'ਐਸਾ ਕੋਈ ਦਾਸੁ ਹੋਇ ਤਾਹਿ ਮਿਲੈ ਭਗਵਾਨੁ ॥੧੪੬॥',
+ 'ਕਬੀਰ ਰੋੜਾ ਹੋਇ ਰਹੁ ਬਾਟ ਕਾ ਤਜਿ ਮਨ ਕਾ ਅਭਿਮਾਨੁ ॥',
+ 'ਐਸਾ ਕੋਈ ਦਾਸੁ ਹੋਇ ਤਾਹਿ ਮਿਲੈ ਭਗਵਾਨੁ ॥੧੪੬॥',
     ],
     moolDevanagari: [
-      'कबीर रोड़ा होइ राहु बाट का तजि मन का अभिमानु ॥',
-      'ऐसा कोई दासु होइ ताहि मिलै भगवानु ॥१४६॥',
+ 'कबीर रोड़ा होइ राहु बाट का तजि मन का अभिमानु ॥',
+ 'ऐसा कोई दासु होइ ताहि मिलै भगवानु ॥१४६॥',
     ],
     moolRoman: [
-      'Kabīr roṛā hoi rahu bāṭ kā taj man kā abhimān.',
-      'Aisā koī dās hoi tāhi milai bhagvān. ||146||',
+ 'Kabīr roṛā hoi rahu bāṭ kā taj man kā abhimān.',
+ 'Aisā koī dās hoi tāhi milai bhagvān. ||146||',
     ],
     shabdarth: [
       {
@@ -8811,16 +8811,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 147: Be Like the Dust of the Earth',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਰੋੜਾ ਹੂਆ ਤ ਕਿਆ ਭਇਆ ਪੰਥੀ ਕਉ ਦੁਖੁ ਦੇਇ ॥',
-      'ਐਸਾ ਤੇਰਾ ਦਾਸੁ ਹੈ ਜਿਉ ਧਰਨੀ ਮਹਿ ਖੇਹ ॥੧੪੭॥',
+ 'ਕਬੀਰ ਰੋੜਾ ਹੂਆ ਤ ਕਿਆ ਭਇਆ ਪੰਥੀ ਕਉ ਦੁਖੁ ਦੇਇ ॥',
+ 'ਐਸਾ ਤੇਰਾ ਦਾਸੁ ਹੈ ਜਿਉ ਧਰਨੀ ਮਹਿ ਖੇਹ ॥੧੪੭॥',
     ],
     moolDevanagari: [
-      'कबीर रोड़ा हूआ त किआ भइआ पंथी कउ दुखु देइ ॥',
-      'ऐसा तेरा दासु है जिउ धरनी महि खेह ॥१४७॥',
+ 'कबीर रोड़ा हूआ त किआ भइआ पंथी कउ दुखु देइ ॥',
+ 'ऐसा तेरा दासु है जिउ धरनी महि खेह ॥१४७॥',
     ],
     moolRoman: [
-      'Kabīr roṛā hūā ta kiā bhaīā panthī kau dukh dei.',
-      'Aisā terā dās hai jiu dharnī mah kheh. ||147||',
+ 'Kabīr roṛā hūā ta kiā bhaīā panthī kau dukh dei.',
+ 'Aisā terā dās hai jiu dharnī mah kheh. ||147||',
     ],
     shabdarth: [
       {
@@ -8876,16 +8876,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 148: Be Pure and All-Embracing Like Water',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਖੇਹ ਹੂਈ ਤਉ ਕਿਆ ਭਇਆ ਜਉ ਉਡਿ ਲਾਗੈ ਅੰਗ ॥',
-      'ਹਰਿ ਜਨੁ ਐਸਾ ਚਾਹੀਐ ਜਿਉ ਪਾਨੀ ਸਰਬੰਗ ॥੧੪੮॥',
+ 'ਕਬੀਰ ਖੇਹ ਹੂਈ ਤਉ ਕਿਆ ਭਇਆ ਜਉ ਉਡਿ ਲਾਗੈ ਅੰਗ ॥',
+ 'ਹਰਿ ਜਨੁ ਐਸਾ ਚਾਹੀਐ ਜਿਉ ਪਾਨੀ ਸਰਬੰਗ ॥੧੪੮॥',
     ],
     moolDevanagari: [
-      'कबीर खेह हूई तउ किआ भइआ जउ उड़ਿ लागै अंग ॥',
-      'हरि जनु ऐसा चाहीऐ जिਉ पानी सरबंग ॥१४८॥',
+ 'कबीर खेह हूई तउ किआ भइआ जउ उड़ਿ लागै अंग ॥',
+ 'हरि जनु ऐसा चाहीऐ जिਉ पानी सरबंग ॥१४८॥',
     ],
     moolRoman: [
-      'Kabīr kheh hūī tau kiā bhaīā jau uḍ lāgai ang.',
-      'Har jan aisā chāhīai jiu pānī sarbang. ||148||',
+ 'Kabīr kheh hūī tau kiā bhaīā jau uḍ lāgai ang.',
+ 'Har jan aisā chāhīai jiu pānī sarbang. ||148||',
     ],
     shabdarth: [
       {
@@ -8941,16 +8941,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 149: The Devotee Should Become One With the Lord Himself',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਪਾਨੀ ਹੂਆ ਤ ਕਿਆ ਭਇਆ ਸੀਰਾ ਤਾਤਾ ਹੋਇ ॥',
-      'ਹਰਿ ਜਨੁ ਐਸਾ ਚਾਹੀਐ ਜੈਸਾ ਹਰਿ ਹੀ ਹੋਇ ॥੧੪੯॥',
+ 'ਕਬੀਰ ਪਾਨੀ ਹੂਆ ਤ ਕਿਆ ਭਇਆ ਸੀਰਾ ਤਾਤਾ ਹੋਇ ॥',
+ 'ਹਰਿ ਜਨੁ ਐਸਾ ਚਾਹੀਐ ਜੈਸਾ ਹਰਿ ਹੀ ਹੋਇ ॥੧੪੯॥',
     ],
     moolDevanagari: [
-      'कबीर पानी हूआ त किआ भइआ सीरा ताता होइ ॥',
-      'हरि जनु ऐसा चाहीऐ जैसा हरि ही होइ ॥१४९॥',
+ 'कबीर पानी हूआ त किआ भइआ सीरा ताता होइ ॥',
+ 'हरि जनु ऐसा चाहीऐ जैसा हरि ही होइ ॥१४९॥',
     ],
     moolRoman: [
-      'Kabīr pānī hūā ta kiā bhaīā sīrā tātā hoi.',
-      'Har jan aisā chāhīai jaisā Har hī hoi. ||149||',
+ 'Kabīr pānī hūā ta kiā bhaīā sīrā tātā hoi.',
+ 'Har jan aisā chāhīai jaisā Har hī hoi. ||149||',
     ],
     shabdarth: [
       {
@@ -9006,16 +9006,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 150: Begged Bread in Holy Company Is Superior to Royal Palaces',
     },
     moolGurmukhi: [
-      'ਊਚ ਭਵਨ ਕਨਕਾਮਨੀ ਸਿਖਰਿ ਧਜਾ ਫਹਰਾਇ ॥',
-      'ਤਾ ਤੇ ਭਲੀ ਮਧੂਕਰੀ ਸੰਤਸੰਗਿ ਗੁਨ ਗਾਇ ॥੧੫੦॥',
+ 'ਊਚ ਭਵਨ ਕਨਕਾਮਨੀ ਸਿਖਰਿ ਧਜਾ ਫਹਰਾਇ ॥',
+ 'ਤਾ ਤੇ ਭਲੀ ਮਧੂਕਰੀ ਸੰਤਸੰਗਿ ਗੁਨ ਗਾਇ ॥੧੫੦॥',
     ],
     moolDevanagari: [
-      'ऊच भवन कनकामनी सिखरि धजा फहराइ ॥',
-      'ता ते भली मधूकरी संतसंगि गुन गाइ ॥१५०॥',
+ 'ऊच भवन कनकामनी सिखरि धजा फहराइ ॥',
+ 'ता ते भली मधूकरी संतसंगि गुन गाइ ॥१५०॥',
     ],
     moolRoman: [
-      'Ūch bhavan kanakāmanī sikhar dhajā phahrāi.',
-      'Tā te bhalī madhūkarī sant-sang gun gāi. ||150||',
+ 'Ūch bhavan kanakāmanī sikhar dhajā phahrāi.',
+ 'Tā te bhalī madhūkarī sant-sang gun gāi. ||150||',
     ],
     shabdarth: [
       {
@@ -9079,16 +9079,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 151: A Wilderness with Saints Is Better Than a Godless City',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਪਾਟਨ ਤੇ ਊਜਰੁ ਭਲਾ ਰਾਮ ਭਗਤ ਜਿਹ ਠਾਇ ॥',
-      'ਰਾਮ ਸਨੇਹੀ ਬਾਹਰਾ ਜਮ ਪੁਰੁ ਮੇਰੇ ਭਾਂਇ ॥੧੫੧॥',
+ 'ਕਬੀਰ ਪਾਟਨ ਤੇ ਊਜਰੁ ਭਲਾ ਰਾਮ ਭਗਤ ਜਿਹ ਠਾਇ ॥',
+ 'ਰਾਮ ਸਨੇਹੀ ਬਾਹਰਾ ਜਮ ਪੁਰੁ ਮੇਰੇ ਭਾਂਇ ॥੧੫੧॥',
     ],
     moolDevanagari: [
-      'कबीर पाटन ते ऊजरु भला राम भगत जिह ठाइ ॥',
-      'राम सनेही बाहरा जम पुरु मेरे भांइ ॥१५१॥',
+ 'कबीर पाटन ते ऊजरु भला राम भगत जिह ठाइ ॥',
+ 'राम सनेही बाहरा जम पुरु मेरे भांइ ॥१५१॥',
     ],
     moolRoman: [
-      'Kabīr pāṭan te ūjar bhalā Rām bhagat jih ṭhāi.',
-      'Rām sanehī bāhrā jam pur mere bhāñi. ||151||',
+ 'Kabīr pāṭan te ūjar bhalā Rām bhagat jih ṭhāi.',
+ 'Rām sanehī bāhrā jam pur mere bhāñi. ||151||',
     ],
     shabdarth: [
       {
@@ -9152,16 +9152,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 152: Abiding at the Ghat of Sahaj Sunn Beyond Dualities',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਗੰਗ ਜਮੁਨ ਕੇ ਅੰਤਰੇ ਸਹਜ ਸੁੰਨ ਕੇ ਘਾਟ ॥',
-      'ਤਹਾ ਕਬੀਰੈ ਮਟੁ ਕੀਆ ਖੋਜਤ ਮੁਨਿ ਜਨ ਬਾਟ ॥੧੫੨॥',
+ 'ਕਬੀਰ ਗੰਗ ਜਮੁਨ ਕੇ ਅੰਤਰੇ ਸਹਜ ਸੁੰਨ ਕੇ ਘਾਟ ॥',
+ 'ਤਹਾ ਕਬੀਰੈ ਮਟੁ ਕੀਆ ਖੋਜਤ ਮੁਨਿ ਜਨ ਬਾਟ ॥੧੫੨॥',
     ],
     moolDevanagari: [
-      'कबीर गंग समुन के अंतरे सहज सुंन के घाट ॥',
-      'तहा कबीरै मटु कीआ खोजत मुनि जन बाट ॥१५२॥',
+ 'कबीर गंग समुन के अंतरे सहज सुंन के घाट ॥',
+ 'तहा कबीरै मटु कीआ खोजत मुनि जन बाट ॥१५२॥',
     ],
     moolRoman: [
-      'Kabīr Gang Jamun ke antare sahaj sunn ke ghāṭ.',
-      'Tahā Kabīrai maṭ kīā khojat mun jan bāṭ. ||152||',
+ 'Kabīr Gang Jamun ke antare sahaj sunn ke ghāṭ.',
+ 'Tahā Kabīrai maṭ kīā khojat mun jan bāṭ. ||152||',
     ],
     shabdarth: [
       {
@@ -9225,16 +9225,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 153: Enduring Initial Pure Devotion Is Worth Millions of Jewels',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਜੈਸੀ ਉਪਜੀ ਪੇਡ ਤੇ ਜਉ ਤੈਸੀ ਨਿਬਹੈ ਓੜਿ ॥',
-      'ਹੀਰਾ ਕਿਸ ਕਾ ਬਾਪੁਰਾ ਪੁਜਹਿ ਨ ਰਤਨ ਕਰੋੜਿ ॥੧੫੩॥',
+ 'ਕਬੀਰ ਜੈਸੀ ਉਪਜੀ ਪੇਡ ਤੇ ਜਉ ਤੈਸੀ ਨਿਬਹੈ ਓੜਿ ॥',
+ 'ਹੀਰਾ ਕਿਸ ਕਾ ਬਾਪੁਰਾ ਪੁਜਹਿ ਨ ਰਤਨ ਕਰੋੜਿ ॥੧੫੩॥',
     ],
     moolDevanagari: [
-      'कबीर जैसी उपजीेड ते जउ तैसी निबहै ओड़ਿ ॥',
-      'हीरा किस का बापुरा पुजहि न रतन करोड़ਿ ॥१५३॥',
+ 'कबीर जैसी उपजीेड ते जउ तैसी निबहै ओड़ਿ ॥',
+ 'हीरा किस का बापुरा पुजहि न रतन करोड़ਿ ॥१५३॥',
     ],
     moolRoman: [
-      'Kabīr jaisī upjī peḍ te jau taisī nibhai oṛ.',
-      'Hīrā kis kā bāpurā pujah na ratan karoṛ. ||153||',
+ 'Kabīr jaisī upjī peḍ te jau taisī nibhai oṛ.',
+ 'Hīrā kis kā bāpurā pujah na ratan karoṛ. ||153||',
     ],
     shabdarth: [
       {
@@ -9298,16 +9298,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 154: Priceless Diamond Squandered Like Shells Without True Appraiser',
     },
     moolGurmukhi: [
-      'ਕਬੀਰਾ ਏਕੁ ਅਚੰਭਉ ਦੇਖਿਓ ਹੀਰਾ ਹਾਟ ਬਿਕਾਇ ॥',
-      'ਬਨਜਨਹਾਰੇ ਬਾਹਰਾ ਕਉਡੀ ਬਦਲੈ ਜਾਇ ॥੧੫੪॥',
+ 'ਕਬੀਰਾ ਏਕੁ ਅਚੰਭਉ ਦੇਖਿਓ ਹੀਰਾ ਹਾਟ ਬਿਕਾਇ ॥',
+ 'ਬਨਜਨਹਾਰੇ ਬਾਹਰਾ ਕਉਡੀ ਬਦਲੈ ਜਾਇ ॥੧੫੪॥',
     ],
     moolDevanagari: [
-      'कबीरा एकु अचंभउ देखिओ हीरा हाट बिकाइ ॥',
-      'बनजनहारे बाहरा कउडी बदलै जाइ ॥१५४॥',
+ 'कबीरा एकु अचंभउ देखिओ हीरा हाट बिकाइ ॥',
+ 'बनजनहारे बाहरा कउडी बदलै जाइ ॥१५४॥',
     ],
     moolRoman: [
-      'Kabīrā ek achambhau dekhiō hīrā hāṭ bikāi.',
-      'Banjanhāre bāhrā kauḍī badlai jāi. ||154||',
+ 'Kabīrā ek achambhau dekhiō hīrā hāṭ bikāi.',
+ 'Banjanhāre bāhrā kauḍī badlai jāi. ||154||',
     ],
     shabdarth: [
       {
@@ -9371,16 +9371,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 155: Where Forgiveness Dwells, God Himself Abides',
     },
     moolGurmukhi: [
-      'ਕਬੀਰਾ ਜਹਾ ਗਿਆਨੁ ਤਹ ਧਰਮੁ ਹੈ ਜਹਾ ਝੂਠੁ ਤਹ ਪਾਪੁ ॥',
-      'ਜਹਾ ਲੋਭੁ ਤਹ ਕਾਲੁ ਹੈ ਜਹਾ ਖਿਮਾ ਤਹ ਆਪਿ ॥੧੫੫॥',
+ 'ਕਬੀਰਾ ਜਹਾ ਗਿਆਨੁ ਤਹ ਧਰਮੁ ਹੈ ਜਹਾ ਝੂਠੁ ਤਹ ਪਾਪੁ ॥',
+ 'ਜਹਾ ਲੋਭੁ ਤਹ ਕਾਲੁ ਹੈ ਜਹਾ ਖਿਮਾ ਤਹ ਆਪਿ ॥੧੫੫॥',
     ],
     moolDevanagari: [
-      'कबीरा जहा गिआनु तह धरमु है जहा झूथु तह पापु ॥',
-      'जहा लोभु तह कालु है जहा खिमा तह आपि ॥१५५॥',
+ 'कबीरा जहा गिआनु तह धरमु है जहा झूथु तह पापु ॥',
+ 'जहा लोभु तह कालु है जहा खिमा तह आपि ॥१५५॥',
     ],
     moolRoman: [
-      'Kabīrā jahā giān tah dharam hai jahā jhūṭh tah pāp.',
-      'Jahā lobh tah kāl hai jahā khimā tah āp. ||155||',
+ 'Kabīrā jahā giān tah dharam hai jahā jhūṭh tah pāp.',
+ 'Jahā lobh tah kāl hai jahā khimā tah āp. ||155||',
     ],
     shabdarth: [
       {
@@ -9444,16 +9444,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 156: Renouncing Wealth Means Nothing If Ego Is Not Abandoned',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਮਾਇਆ ਤਜੀ ਤ ਕਿਆ ਭਇਆ ਜਉ ਮਾਨੁ ਤਜਿਆ ਨਹੀ ਜਾਇ ॥',
-      'ਮਾਨ ਮੁਨੀ ਮੁਨਿਵਰ ਗਲੇ ਮਾਨੁ ਸਭੈ ਕਉ ਖਾਇ ॥੧੫੬॥',
+ 'ਕਬੀਰ ਮਾਇਆ ਤਜੀ ਤ ਕਿਆ ਭਇਆ ਜਉ ਮਾਨੁ ਤਜਿਆ ਨਹੀ ਜਾਇ ॥',
+ 'ਮਾਨ ਮੁਨੀ ਮੁਨਿਵਰ ਗਲੇ ਮਾਨੁ ਸਭੈ ਕਉ ਖਾਇ ॥੧੫੬॥',
     ],
     moolDevanagari: [
-      'कबीर माइआ तजी त किआ भइआ जउ मानु तजिआ नही जाइ ॥',
-      'मान मुनी मुनिवर गले मानु सभै कउ खाइ ॥१५६॥',
+ 'कबीर माइआ तजी त किआ भइआ जउ मानु तजिआ नही जाइ ॥',
+ 'मान मुनी मुनिवर गले मानु सभै कउ खाइ ॥१५६॥',
     ],
     moolRoman: [
-      'Kabīr māiā tajī ta kiā bhaīā jau mān tajiā nahī jāi.',
-      'Mān munī munivar gale mān sabhai kau khāi. ||156||',
+ 'Kabīr māiā tajī ta kiā bhaīā jau mān tajiā nahī jāi.',
+ 'Mān munī munivar gale mān sabhai kau khāi. ||156||',
     ],
     shabdarth: [
       {
@@ -9509,16 +9509,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 157: Struck by the Arrow of the True Guru’s Word',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸਾਚਾ ਸਤਿਗੁਰੁ ਮੈ ਮਿਲਿਆ ਸਬਦੁ ਜੁ ਬਾਹਿਆ ਏਕੁ ॥',
-      'ਲਾਗਤ ਹੀ ਭੁਇ ਮਿਲਿ ਗਇਆ ਪਰਿਆ ਕਲੇਜੇ ਛੇਕੁ ॥੧੫੭॥',
+ 'ਕਬੀਰ ਸਾਚਾ ਸਤਿਗੁਰੁ ਮੈ ਮਿਲਿਆ ਸਬਦੁ ਜੁ ਬਾਹਿਆ ਏਕੁ ॥',
+ 'ਲਾਗਤ ਹੀ ਭੁਇ ਮਿਲਿ ਗਇਆ ਪਰਿਆ ਕਲੇਜੇ ਛੇਕੁ ॥੧੫੭॥',
     ],
     moolDevanagari: [
-      'कबीर साचा सतिगुरु मै मिलिआ सबदु जु बाहिआ एकु ॥',
-      'लागत ही भुइ मिलि गइआ परिआ कलेजे छेकु ॥१५७॥',
+ 'कबीर साचा सतिगुरु मै मिलिआ सबदु जु बाहिआ एकु ॥',
+ 'लागत ही भुइ मिलि गइआ परिआ कलेजे छेकु ॥१५७॥',
     ],
     moolRoman: [
-      'Kabīr sāchā satgur mai miliā sabad ju bāhiā ek.',
-      'Lāgat hī bhui mil gaiā pariā kaleje chhek. ||157||',
+ 'Kabīr sāchā satgur mai miliā sabad ju bāhiā ek.',
+ 'Lāgat hī bhui mil gaiā pariā kaleje chhek. ||157||',
     ],
     shabdarth: [
       {
@@ -9582,16 +9582,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 158: The Flawed Disciple Is Like Hollow Bamboo',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸਾਚਾ ਸਤਿਗੁਰੁ ਕਿਆ ਕਰੈ ਜਉ ਸਿਖਾ ਮਹਿ ਚੂਕ ॥',
-      'ਅੰਧੇ ਏਕ ਨ ਲਾਗਈ ਜਿਉ ਬਾਂਸੁ ਬਜਾਈਐ ਫੂਕ ॥੧੫੮॥',
+ 'ਕਬੀਰ ਸਾਚਾ ਸਤਿਗੁਰੁ ਕਿਆ ਕਰੈ ਜਉ ਸਿਖਾ ਮਹਿ ਚੂਕ ॥',
+ 'ਅੰਧੇ ਏਕ ਨ ਲਾਗਈ ਜਿਉ ਬਾਂਸੁ ਬਜਾਈਐ ਫੂਕ ॥੧੫੮॥',
     ],
     moolDevanagari: [
-      'कबीर साचा सतिगुरु किआ करै जउ सिखा महि चूक ॥',
-      'अंधे एक न लागई जिउ बांसु बजाईऐ फूक ॥१५८॥',
+ 'कबीर साचा सतिगुरु किआ करै जउ सिखा महि चूक ॥',
+ 'अंधे एक न लागई जिउ बांसु बजाईऐ फूक ॥१५८॥',
     ],
     moolRoman: [
-      'Kabīr sāchā satgur kiā karai jau sikhā mah chūk.',
-      'Andhe ek na lāgī jiu bāns bajāīai phūk. ||158||',
+ 'Kabīr sāchā satgur kiā karai jau sikhā mah chūk.',
+ 'Andhe ek na lāgī jiu bāns bajāīai phūk. ||158||',
     ],
     shabdarth: [
       {
@@ -9647,16 +9647,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 159: The Queen Cannot Match the Humble Devotee’s Water-Carrier',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਹੈ ਗੈ ਬਾਹਨ ਸਘਨ ਘਨ ਛਤ੍ਰਪਤੀ ਕੀ ਨਾਰਿ ॥',
-      'ਤਾਸੁ ਪਟੰਤਰ ਨਾ ਪੁਜੈ ਹਰਿ ਜਨ ਕੀ ਪਨਿਹਾਰਿ ॥੧੫੯॥',
+ 'ਕਬੀਰ ਹੈ ਗੈ ਬਾਹਨ ਸਘਨ ਘਨ ਛਤ੍ਰਪਤੀ ਕੀ ਨਾਰਿ ॥',
+ 'ਤਾਸੁ ਪਟੰਤਰ ਨਾ ਪੁਜੈ ਹਰਿ ਜਨ ਕੀ ਪਨਿਹਾਰਿ ॥੧੫੯॥',
     ],
     moolDevanagari: [
-      'कबीर है गै बाहन सघन घन छत्रपती की नारि ॥',
-      'तासु पटंतर ना पुजै हरि जन की पनिहारि ॥१५९॥',
+ 'कबीर है गै बाहन सघन घन छत्रपती की नारि ॥',
+ 'तासु पटंतर ना पुजै हरि जन की पनिहारि ॥१५९॥',
     ],
     moolRoman: [
-      'Kabīr hai gai bāhan saghan ghan chhatrapatī kī nār.',
-      'Tās paṭantar nā pujai Har jan kī panihār. ||159||',
+ 'Kabīr hai gai bāhan saghan ghan chhatrapatī kī nār.',
+ 'Tās paṭantar nā pujai Har jan kī panihār. ||159||',
     ],
     shabdarth: [
       {
@@ -9720,16 +9720,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 160: Why the Queen Is Criticized and the Servant Woman Honored',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਨ੍ਰਿਪ ਨਾਰੀ ਕਿਉ ਨਿੰਦੀਐ ਕਿਉ ਹਰਿ ਚੇਰੀ ਕਉ ਮਾਨੁ ॥',
-      'ਓਹ ਮਾਂਗ ਸਵਾਰੈ ਬਿਖੈ ਕਉ ਓਹ ਸਿਮਰੈ ਹਰਿ ਨਾਮੁ ॥੧੬੦॥',
+ 'ਕਬੀਰ ਨ੍ਰਿਪ ਨਾਰੀ ਕਿਉ ਨਿੰਦੀਐ ਕਿਉ ਹਰਿ ਚੇਰੀ ਕਉ ਮਾਨੁ ॥',
+ 'ਓਹ ਮਾਂਗ ਸਵਾਰੈ ਬਿਖੈ ਕਉ ਓਹ ਸਿਮਰੈ ਹਰਿ ਨਾਮੁ ॥੧੬੦॥',
     ],
     moolDevanagari: [
-      'कबीर न्रिप नारी किउ निंदीऐ किउ हरि चेरी कउ मानु ॥',
-      'ओह मांग सवारै बिखै कउ ओह सिमरै हरि नामु ॥१६०॥',
+ 'कबीर न्रिप नारी किउ निंदीऐ किउ हरि चेरी कउ मानु ॥',
+ 'ओह मांग सवारै बिखै कउ ओह सिमरै हरि नामु ॥१६०॥',
     ],
     moolRoman: [
-      'Kabīr nrip nārī kiu nindīai kiu Har cherī kau mān.',
-      'Oh māng savārai bikhai kau oh simrai Har nām. ||160||',
+ 'Kabīr nrip nārī kiu nindīai kiu Har cherī kau mān.',
+ 'Oh māng savārai bikhai kau oh simrai Har nām. ||160||',
     ],
     shabdarth: [
       {
@@ -9793,16 +9793,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 161: Steadfast Peace Attained Through the Satguru’s Pillar of Word',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਥੂਨੀ ਪਾਈ ਥਿਤਿ ਭਈ ਸਤਿਗੁਰ ਬੰਧੀ ਧੀਰ ॥',
-      'ਕਬੀਰ ਹੀਰਾ ਬਨਜਿਆ ਮਾਨ ਸਰੋਵਰ ਤੀਰ ॥੧੬੧॥',
+ 'ਕਬੀਰ ਥੂਨੀ ਪਾਈ ਥਿਤਿ ਭਈ ਸਤਿਗੁਰ ਬੰਧੀ ਧੀਰ ॥',
+ 'ਕਬੀਰ ਹੀਰਾ ਬਨਜਿਆ ਮਾਨ ਸਰੋਵਰ ਤੀਰ ॥੧੬੧॥',
     ],
     moolDevanagari: [
-      'कबीर थूनी पाई थिति भई सतिगुर बांधी धीर ॥',
-      'कबीर हीरा बनजिआ मान सरोवर तीर ॥१६१॥',
+ 'कबीर थूनी पाई थिति भई सतिगुर बांधी धीर ॥',
+ 'कबीर हीरा बनजिआ मान सरोवर तीर ॥१६१॥',
     ],
     moolRoman: [
-      'Kabīr thūnī pāī thit bhaī satgur bandhī dhīr.',
-      'Kabīr hīrā banjiā mān sarovar tīr. ||161||',
+ 'Kabīr thūnī pāī thit bhaī satgur bandhī dhīr.',
+ 'Kabīr hīrā banjiā mān sarovar tīr. ||161||',
     ],
     shabdarth: [
       {
@@ -9866,16 +9866,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 162: Devotees Are Jewelers Trading in God’s Diamond Name',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਹਰਿ ਹੀਰਾ ਜਨੁ ਜਉਹਰੀ ਲੇ ਕੈ ਮਾਂਡੈ ਹਾਟ ॥',
-      'ਜਬ ਹੀ ਪਾਈਅਹਿ ਪਾਰਖੂ ਤਬ ਹੀਰਨ ਕੀ ਸਾਟ ॥੧੬੨॥',
+ 'ਕਬੀਰ ਹਰਿ ਹੀਰਾ ਜਨੁ ਜਉਹਰੀ ਲੇ ਕੈ ਮਾਂਡੈ ਹਾਟ ॥',
+ 'ਜਬ ਹੀ ਪਾਈਅਹਿ ਪਾਰਖੂ ਤਬ ਹੀਰਨ ਕੀ ਸਾਟ ॥੧੬੨॥',
     ],
     moolDevanagari: [
-      'कबीर हरि हीरा जनु जौहरी ले कै मांडै हाट ॥',
-      'जब ही पाईअहि पारखू तब हीरन की साट ॥१६२॥',
+ 'कबीर हरि हीरा जनु जौहरी ले कै मांडै हाट ॥',
+ 'जब ही पाईअहि पारखू तब हीरन की साट ॥१६२॥',
     ],
     moolRoman: [
-      'Kabīr Har hīrā jan jauharī le kai māṇḍai hāṭ.',
-      'Jab hī pāīah pārakhū tab hīran kī sāṭ. ||162||',
+ 'Kabīr Har hīrā jan jauharī le kai māṇḍai hāṭ.',
+ 'Jab hī pāīah pārakhū tab hīran kī sāṭ. ||162||',
     ],
     shabdarth: [
       {
@@ -9939,16 +9939,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 163: Remember God Daily, Not Just in Times of Need',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਕਾਮ ਪਰੇ ਹਰਿ ਸਿਮਰੀਐ ਐਸਾ ਸਿਮਰਹੁ ਨਿਤ ॥',
-      'ਅਮਰਾ ਪੁਰ ਬਾਸਾ ਕਰਹੁ ਹਰਿ ਗਇਆ ਬਹੋਰੈ ਬਿਤ ॥੧੬੩॥',
+ 'ਕਬੀਰ ਕਾਮ ਪਰੇ ਹਰਿ ਸਿਮਰੀਐ ਐਸਾ ਸਿਮਰਹੁ ਨਿਤ ॥',
+ 'ਅਮਰਾ ਪੁਰ ਬਾਸਾ ਕਰਹੁ ਹਰਿ ਗਇਆ ਬਹੋਰੈ ਬਿਤ ॥੧੬੩॥',
     ],
     moolDevanagari: [
-      'कबीर काम परे हरि सिमरीऐ ऐसा सिमरहु नित ॥',
-      'अमरा पुर बासा करहु हरि गइआ बहोरै बित ॥१६३॥',
+ 'कबीर काम परे हरि सिमरीऐ ऐसा सिमरहु नित ॥',
+ 'अमरा पुर बासा करहु हरि गइआ बहोरै बित ॥१६३॥',
     ],
     moolRoman: [
-      'Kabīr kām pare Har simrīai aisā simrahu nit.',
-      'Amarā pur bāsā karahu Har gaiā bahorai bit. ||163||',
+ 'Kabīr kām pare Har simrīai aisā simrahu nit.',
+ 'Amarā pur bāsā karahu Har gaiā bahorai bit. ||163||',
     ],
     shabdarth: [
       {
@@ -10012,16 +10012,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 164: Two Are Worthy of Devotion—The Saint and the Lord',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸੇਵਾ ਕਉ ਦੁਇ ਭਲੇ ਏਕੁ ਸੰਤੁ ਇਕੁ ਰਾਮੁ ॥',
-      'ਰਾਮੁ ਜੁ ਦਾਤਾ ਮੁਕਤਿ ਕੋ ਸੰਤੁ ਜਪਾਵੈ ਨਾਮੁ ॥੧੬੪॥',
+ 'ਕਬੀਰ ਸੇਵਾ ਕਉ ਦੁਇ ਭਲੇ ਏਕੁ ਸੰਤੁ ਇਕੁ ਰਾਮੁ ॥',
+ 'ਰਾਮੁ ਜੁ ਦਾਤਾ ਮੁਕਤਿ ਕੋ ਸੰਤੁ ਜਪਾਵੈ ਨਾਮੁ ॥੧੬੪॥',
     ],
     moolDevanagari: [
-      'कबीर सेवा कउ दुइ भले एकु संतु इकु रामु ॥',
-      'रामु जु दाता मुकति को संतु जपावै नामु ॥१६४॥',
+ 'कबीर सेवा कउ दुइ भले एकु संतु इकु रामु ॥',
+ 'रामु जु दाता मुकति को संतु जपावै नामु ॥१६४॥',
     ],
     moolRoman: [
-      'Kabīr sevā kau dui bhale ek sant ik Rām.',
-      'Rām ju dātā mukti ko sant japāvai nām. ||164||',
+ 'Kabīr sevā kau dui bhale ek sant ik Rām.',
+ 'Rām ju dātā mukti ko sant japāvai nām. ||164||',
     ],
     shabdarth: [
       {
@@ -10085,16 +10085,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 165: Climbing the Steep Pass of Divine Devotion',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਜਿਹ ਮਾਰਗਿ ਪੰਡਿਤ ਗਏ ਪਾਛੈ ਪਰੀ ਬਹੀਰ ॥',
-      'ਇਕ ਅਵਘਟ ਘਾਟੀ ਰਾਮ ਕੀ ਤਿਹ ਚੜਿ ਰਹਿਓ ਕਬੀਰ ॥੧੬੫॥',
+ 'ਕਬੀਰ ਜਿਹ ਮਾਰਗਿ ਪੰਡਿਤ ਗਏ ਪਾਛੈ ਪਰੀ ਬਹੀਰ ॥',
+ 'ਇਕ ਅਵਘਟ ਘਾਟੀ ਰਾਮ ਕੀ ਤਿਹ ਚੜਿ ਰਹਿਓ ਕਬੀਰ ॥੧੬੫॥',
     ],
     moolDevanagari: [
-      'कबीर जिह मारगि पंडित गए पाछै परी बहीर ॥',
-      'इक अवघट घाटी राम की तिह चढ़ि रहिओ कबीर ॥१६५॥',
+ 'कबीर जिह मारगि पंडित गए पाछै परी बहीर ॥',
+ 'इक अवघट घाटी राम की तिह चढ़ि रहिओ कबीर ॥१६५॥',
     ],
     moolRoman: [
-      'Kabīr jih mārag paṇḍit gae pāchhai parī bahīr.',
-      'Ik avghaṭ ghāṭī Rām kī tih chaṛh rahio Kabīr. ||165||',
+ 'Kabīr jih mārag paṇḍit gae pāchhai parī bahīr.',
+ 'Ik avghaṭ ghāṭī Rām kī tih chaṛh rahio Kabīr. ||165||',
     ],
     shabdarth: [
       {
@@ -10150,16 +10150,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 166: Dying in Worldly Anxieties and False Family Pride',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਦੁਨੀਆ ਕੇ ਦੋਖੇ ਮੂਆ ਚਾਲਤ ਕੁਲ ਕੀ ਕਾਨਿ ॥',
-      'ਤਬ ਕੁਲੁ ਕਿਸ ਕਾ ਲਾਜਸੀ ਜਬ ਲੇ ਧਰਹਿ ਮਸਾਨਿ ॥੧੬੬॥',
+ 'ਕਬੀਰ ਦੁਨੀਆ ਕੇ ਦੋਖੇ ਮੂਆ ਚਾਲਤ ਕੁਲ ਕੀ ਕਾਨਿ ॥',
+ 'ਤਬ ਕੁਲੁ ਕਿਸ ਕਾ ਲਾਜਸੀ ਜਬ ਲੇ ਧਰਹਿ ਮਸਾਨਿ ॥੧੬੬॥',
     ],
     moolDevanagari: [
-      'कबीर दुनीआ के दोखे मूआ चालत कुल की कानि ॥',
-      'तब कुलु किस का लाजसी जब ले धरहि मसानि ॥१६६॥',
+ 'कबीर दुनीआ के दोखे मूआ चालत कुल की कानि ॥',
+ 'तब कुलु किस का लाजसी जब ले धरहि मसानि ॥१६६॥',
     ],
     moolRoman: [
-      'Kabīr dunīā ke dokhe mūā chālat kul kī kān.',
-      'Tab kul kis kā lājasī jab le dharah masān. ||166||',
+ 'Kabīr dunīā ke dokhe mūā chālat kul kī kān.',
+ 'Tab kul kis kā lājasī jab le dharah masān. ||166||',
     ],
     shabdarth: [
       {
@@ -10223,16 +10223,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 167: Beware of Conforming; Your End Is Approaching Too',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਡੂਬਹਿਗੋ ਰੇ ਬਾਪੁਰੇ ਬਹੁ ਲੋਗਨ ਕੀ ਕਾਨਿ ॥',
-      'ਪਾਰੋਸੀ ਕੇ ਜੋ ਹੂਆ ਤੂ ਅਪਨੇ ਭੀ ਜਾਨੁ ॥੧੬੭॥',
+ 'ਕਬੀਰ ਡੂਬਹਿਗੋ ਰੇ ਬਾਪੁਰੇ ਬਹੁ ਲੋਗਨ ਕੀ ਕਾਨਿ ॥',
+ 'ਪਾਰੋਸੀ ਕੇ ਜੋ ਹੂਆ ਤੂ ਅਪਨੇ ਭੀ ਜਾਨੁ ॥੧੬੭॥',
     ],
     moolDevanagari: [
-      'कबीर डूबहिगो रे बापुरे बहु लोगन की कानि ॥',
-      'पारोसी के जो हूआ तू अपने भी जानु ॥१६७॥',
+ 'कबीर डूबहिगो रे बापुरे बहु लोगन की कानि ॥',
+ 'पारोसी के जो हूआ तू अपने भी जानु ॥१६७॥',
     ],
     moolRoman: [
-      'Kabīr ḍūbahigo re bāpure bahu logan kī kān.',
-      'Pārosī ke jo hūā tū apne bhī jān. ||167||',
+ 'Kabīr ḍūbahigo re bāpure bahu logan kī kān.',
+ 'Pārosī ke jo hūā tū apne bhī jān. ||167||',
     ],
     shabdarth: [
       {
@@ -10296,16 +10296,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 168: Blessed Is Simple Unattached Alms-Living',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਭਲੀ ਮਧੂਕਰੀ ਨਾਨਾ ਬਿਧਿ ਕੋ ਨਾਜੁ ॥',
-      'ਦਾਵਾ ਕਾਹੂ ਕੋ ਨਹੀ ਬਡਾ ਦੇਸੁ ਬਡ ਰਾਜੁ ॥੧੬੮॥',
+ 'ਕਬੀਰ ਭਲੀ ਮਧੂਕਰੀ ਨਾਨਾ ਬਿਧਿ ਕੋ ਨਾਜੁ ॥',
+ 'ਦਾਵਾ ਕਾਹੂ ਕੋ ਨਹੀ ਬਡਾ ਦੇਸੁ ਬਡ ਰਾਜੁ ॥੧੬੮॥',
     ],
     moolDevanagari: [
-      'कबीर भली मधूकरी नाना बिधि को नाजु ॥',
-      'दावा काहू को नही बडा देसु बड राजु ॥१६८॥',
+ 'कबीर भली मधूकरी नाना बिधि को नाजु ॥',
+ 'दावा काहू को नही बडा देसु बड राजु ॥१६८॥',
     ],
     moolRoman: [
-      'Kabīr bhalī madhūkarī nānā bidh ko nāj.',
-      'Dāvā kāhū ko nahī baḍā des baḍ rāj. ||168||',
+ 'Kabīr bhalī madhūkarī nānā bidh ko nāj.',
+ 'Dāvā kāhū ko nahī baḍā des baḍ rāj. ||168||',
     ],
     shabdarth: [
       {
@@ -10369,16 +10369,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 169: Claiming Property Burns the Soul; Detached Souls Excel Kings',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਦਾਵੈ ਦਾਝਨੁ ਹੋਤੁ ਹੈ ਨਿਰਦਾਵੈ ਰਹੈ ਨਿਸੰਕ ॥',
-      'ਜੋ ਜਨੁ ਨਿਰਦਾਵੈ ਰਹੈ ਸੋ ਗਨੈ ਇੰਦ੍ਰ ਸੋ ਰੰਕ ॥੧੬੯॥',
+ 'ਕਬੀਰ ਦਾਵੈ ਦਾਝਨੁ ਹੋਤੁ ਹੈ ਨਿਰਦਾਵੈ ਰਹੈ ਨਿਸੰਕ ॥',
+ 'ਜੋ ਜਨੁ ਨਿਰਦਾਵੈ ਰਹੈ ਸੋ ਗਨੈ ਇੰਦ੍ਰ ਸੋ ਰੰਕ ॥੧੬੯॥',
     ],
     moolDevanagari: [
-      'कबीर दावै दाझनु होतु है निरदावै रहै निसंक ॥',
-      'जो जनु निरदावै रहै सो गनै इंद्र सो रंक ॥१६९॥',
+ 'कबीर दावै दाझनु होतु है निरदावै रहै निसंक ॥',
+ 'जो जनु निरदावै रहै सो गनै इंद्र सो रंक ॥१६९॥',
     ],
     moolRoman: [
-      'Kabīr dāvai dājhan hot hai nirdāvai rahai nisank.',
-      'Jo jan nirdāvai rahai so ganai Indra so rank. ||169||',
+ 'Kabīr dāvai dājhan hot hai nirdāvai rahai nisank.',
+ 'Jo jan nirdāvai rahai so ganai Indra so rank. ||169||',
     ],
     shabdarth: [
       {
@@ -10442,16 +10442,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 170: Drink Deeply from the Overflowing Lake of Divine Nectar',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਪਾਲਿ ਸਮੁਹਾ ਸਰਵਰੁ ਭਰਾ ਪੀ ਨ ਸਕੈ ਕੋਈ ਨੀਰੁ ॥',
-      'ਭਾਗ ਬਡੇ ਤੈ ਪਾਇਓ ਤੂੰ ਭਰਿ ਭਰਿ ਪੀਉ ਕਬੀਰ ॥੧੭੦॥',
+ 'ਕਬੀਰ ਪਾਲਿ ਸਮੁਹਾ ਸਰਵਰੁ ਭਰਾ ਪੀ ਨ ਸਕੈ ਕੋਈ ਨੀਰੁ ॥',
+ 'ਭਾਗ ਬਡੇ ਤੈ ਪਾਇਓ ਤੂੰ ਭਰਿ ਭਰਿ ਪੀਉ ਕਬੀਰ ॥੧੭੦॥',
     ],
     moolDevanagari: [
-      'कबीर पालि समुहा सरवरु भरा पी न सकै कोई नीरु ॥',
-      'भाग बडे तै पाइओ तू भरि भरि पीउ कबीर ॥१७०॥',
+ 'कबीर पालि समुहा सरवरु भरा पी न सकै कोई नीरु ॥',
+ 'भाग बडे तै पाइओ तू भरि भरि पीउ कबीर ॥१७०॥',
     ],
     moolRoman: [
-      'Kabīr pāl samuhā sarvar bharā pī na sakai koī nīr.',
-      'Bhāg baḍe tai pāio tū bhar bhar pīu Kabīr. ||170||',
+ 'Kabīr pāl samuhā sarvar bharā pī na sakai koī nīr.',
+ 'Bhāg baḍe tai pāio tū bhar bhar pīu Kabīr. ||170||',
     ],
     shabdarth: [
       {
@@ -10515,16 +10515,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 171: As Morning Stars Fade, So Fades the Body; Holding to RAM',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਪਰਭਾਤੇ ਤਾਰੇ ਖਿਸਹਿ ਤਿਉ ਇਹੁ ਖਿਸੈ ਸਰੀਰੁ ॥',
-      'ਏ ਦੁਇ ਅਖਰ ਨਾ ਖਿਸਹਿ ਸੋ ਗਹਿ ਰਹਿਓ ਕਬੀਰੁ ॥੧੭੧॥',
+ 'ਕਬੀਰ ਪਰਭਾਤੇ ਤਾਰੇ ਖਿਸਹਿ ਤਿਉ ਇਹੁ ਖਿਸੈ ਸਰੀਰੁ ॥',
+ 'ਏ ਦੁਇ ਅਖਰ ਨਾ ਖਿਸਹਿ ਸੋ ਗਹਿ ਰਹਿਓ ਕਬੀਰੁ ॥੧੭੧॥',
     ],
     moolDevanagari: [
-      'कबीर परभाते तारे खिसहि तिउ इहु खिसै सरीरु ॥',
-      'ए दुइ अखर ना खिसहि सो गहि रहिओ कबीरु ॥१७१॥',
+ 'कबीर परभाते तारे खिसहि तिउ इहु खिसै सरीरु ॥',
+ 'ए दुइ अखर ना खिसहि सो गहि रहिओ कबीरु ॥१७१॥',
     ],
     moolRoman: [
-      'Kabīr parbhāte tāre khisah tiu ih khisai sarīr.',
-      'E dui akhar nā khisah so gah rahio Kabīr. ||171||',
+ 'Kabīr parbhāte tāre khisah tiu ih khisai sarīr.',
+ 'E dui akhar nā khisah so gah rahio Kabīr. ||171||',
     ],
     shabdarth: [
       {
@@ -10588,16 +10588,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 172: The Wooden House Ablaze; Scholars Burn, Devotees Escape',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਕੋਠੀ ਕਾਠ ਕੀ ਦਹ ਦਿਸਿ ਲਾਗੀ ਆਗਿ ॥',
-      'ਪੰਡਿਤ ਪੰਡਿਤ ਜਲਿ ਮੁਏ ਮੂਰਖ ਉਬਰੇ ਭਾਗਿ ॥੧੭੨॥',
+ 'ਕਬੀਰ ਕੋਠੀ ਕਾਠ ਕੀ ਦਹ ਦਿਸਿ ਲਾਗੀ ਆਗਿ ॥',
+ 'ਪੰਡਿਤ ਪੰਡਿਤ ਜਲਿ ਮੁਏ ਮੂਰਖ ਉਬਰੇ ਭਾਗਿ ॥੧੭੨॥',
     ],
     moolDevanagari: [
-      'कबीर कोठी काठ की दह दिसि लागी आगि ॥',
-      'पंडित पंडित जलि मुए मूरख उबरे भागि ॥१७२॥',
+ 'कबीर कोठी काठ की दह दिसि लागी आगि ॥',
+ 'पंडित पंडित जलि मुए मूरख उबरे भागि ॥१७२॥',
     ],
     moolRoman: [
-      'Kabīr koṭhī kāṭh kī dah dis lāgī āg.',
-      'Paṇḍit paṇḍit jal mue mūrakh ubare bhāg. ||172||',
+ 'Kabīr koṭhī kāṭh kī dah dis lāgī āg.',
+ 'Paṇḍit paṇḍit jal mue mūrakh ubare bhāg. ||172||',
     ],
     shabdarth: [
       {
@@ -10661,16 +10661,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 173: Dispelling Doubt and Fixing the Mind on God’s Feet',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸੰਸਾ ਦੂਰਿ ਕਰੁ ਕਾਗਦ ਦੇਹ ਬਿਹਾਇ ॥',
-      'ਬਾਵਨ ਅਖਰ ਸੋਧਿ ਕੈ ਹਰਿ ਚਰਨੀ ਚਿਤੁ ਲਾਇ ॥੧੭੩॥',
+ 'ਕਬੀਰ ਸੰਸਾ ਦੂਰਿ ਕਰੁ ਕਾਗਦ ਦੇਹ ਬਿਹਾਇ ॥',
+ 'ਬਾਵਨ ਅਖਰ ਸੋਧਿ ਕੈ ਹਰਿ ਚਰਨੀ ਚਿਤੁ ਲਾਇ ॥੧੭੩॥',
     ],
     moolDevanagari: [
-      'कबीर संसा दूरि करु कागद देह बिहाइ ॥',
-      'बावन अखर सोधि कै हरि चरनी चितु लाइ ॥१७३॥',
+ 'कबीर संसा दूरि करु कागद देह बिहाइ ॥',
+ 'बावन अखर सोधि कै हरि चरनी चितु लाइ ॥१७३॥',
     ],
     moolRoman: [
-      'Kabīr sansā dūr kar kāgad deh bihāe.',
-      'Bāvan akhar sodh kai Har charnī chit lāe. ||173||',
+ 'Kabīr sansā dūr kar kāgad deh bihāe.',
+ 'Bāvan akhar sodh kai Har charnī chit lāe. ||173||',
     ],
     shabdarth: [
       {
@@ -10734,16 +10734,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 174: A Saint Never Abandons Saintliness, Like Sandalwood with Snakes',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸੰਤੁ ਨ ਛਾਡੈ ਸੰਤਈ ਜਉ ਕੋਟਿਕ ਮਿਲਹਿ ਅਸੰਤ ॥',
-      'ਮਲਿਆਗਰੁ ਭੁਯੰਗਮ ਬੇਢਿਓ ਤ ਸੀਤਲਤਾ ਨ ਤਜੰਤ ॥੧੭੪॥',
+ 'ਕਬੀਰ ਸੰਤੁ ਨ ਛਾਡੈ ਸੰਤਈ ਜਉ ਕੋਟਿਕ ਮਿਲਹਿ ਅਸੰਤ ॥',
+ 'ਮਲਿਆਗਰੁ ਭੁਯੰਗਮ ਬੇਢਿਓ ਤ ਸੀਤਲਤਾ ਨ ਤਜੰਤ ॥੧੭੪॥',
     ],
     moolDevanagari: [
-      'कबीर संतु न छाडै संतई जउ कोटिक मिलहि असंत ॥',
-      'मलिआगरु भुयंगम बेढिओ त सीतलता न तजंत ॥१७४॥',
+ 'कबीर संतु न छाडै संतई जउ कोटिक मिलहि असंत ॥',
+ 'मलिआगरु भुयंगम बेढिओ त सीतलता न तजंत ॥१७४॥',
     ],
     moolRoman: [
-      'Kabīr sant na chhāḍai santī jau koṭik milah asant.',
-      'Maliāgar bhuyangam beḍhio ta sītaltā na tajant. ||174||',
+ 'Kabīr sant na chhāḍai santī jau koṭik milah asant.',
+ 'Maliāgar bhuyangam beḍhio ta sītaltā na tajant. ||174||',
     ],
     shabdarth: [
       {
@@ -10807,16 +10807,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 175: Mind Cooled by Brahm Gyan; Worldly Flames Become Water',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਮਨੁ ਸੀਤਲੁ ਭਇਆ ਪਾਇਆ ਬ੍ਰਹਮ ਗਿਆਨੁ ॥',
-      'ਜਿਨਿ ਜੁਆਲਾ ਜਗੁ ਜਾਰਿਆ ਸੁ ਜਨ ਕੇ ਉਦਕ ਸਮਾਨਿ ॥੧੭੫॥',
+ 'ਕਬੀਰ ਮਨੁ ਸੀਤਲੁ ਭਇਆ ਪਾਇਆ ਬ੍ਰਹਮ ਗਿਆਨੁ ॥',
+ 'ਜਿਨਿ ਜੁਆਲਾ ਜਗੁ ਜਾਰਿਆ ਸੁ ਜਨ ਕੇ ਉਦਕ ਸਮਾਨਿ ॥੧੭੫॥',
     ],
     moolDevanagari: [
-      'कबीर मनु सीतलु भइआ पाइआ ब्रहम गिआनु ॥',
-      'जिनि दुआला जगु जारिआ सु जन के उदक समानि ॥१७५॥',
+ 'कबीर मनु सीतलु भइआ पाइआ ब्रहम गिआनु ॥',
+ 'जिनि दुआला जगु जारिआ सु जन के उदक समानि ॥१७५॥',
     ],
     moolRoman: [
-      'Kabīr man sītal bhaīā pāiā Braham giān.',
-      'Jin juālā jag jāriā su jan ke udak samān. ||175||',
+ 'Kabīr man sītal bhaīā pāiā Braham giān.',
+ 'Jin juālā jag jāriā su jan ke udak samān. ||175||',
     ],
     shabdarth: [
       {
@@ -10888,16 +10888,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 176: The Creation Is the Creator’s Game; Known Only to Love-Drunk Devotees',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸਾਰੀ ਸਿਰਜਨਹਾਰ ਕੀ ਜਾਨੈ ਨਾਹੀ ਕੋਇ ॥',
-      'ਕੈ ਜਾਨੈ ਆਪਨ ਧਨੀ ਕੈ ਦਾਸੁ ਦੀਵਾਨੀ ਹੋਇ ॥੧੭੬॥',
+ 'ਕਬੀਰ ਸਾਰੀ ਸਿਰਜਨਹਾਰ ਕੀ ਜਾਨੈ ਨਾਹੀ ਕੋਇ ॥',
+ 'ਕੈ ਜਾਨੈ ਆਪਨ ਧਨੀ ਕੈ ਦਾਸੁ ਦੀਵਾਨੀ ਹੋਇ ॥੧੭੬॥',
     ],
     moolDevanagari: [
-      'कबीर सारी सिरजनहार की जानै नाही कोइ ॥',
-      'कै जानै आपन धनी कै दासु दीवानी होइ ॥१७६॥',
+ 'कबीर सारी सिरजनहार की जानै नाही कोइ ॥',
+ 'कै जानै आपन धनी कै दासु दीवानी होइ ॥१७६॥',
     ],
     moolRoman: [
-      'Kabīr sārī sirjanhār kī jānai nāhī koi.',
-      'Kai jānai āpan dhanī kai dās dīvānī hoi. ||176||',
+ 'Kabīr sārī sirjanhār kī jānai nāhī koi.',
+ 'Kai jānai āpan dhanī kai dās dīvānī hoi. ||176||',
     ],
     shabdarth: [
       {
@@ -10961,16 +10961,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 177: Blessed Divine Fear Dissolves Worldly Pursuits Like Hail Melting into Water',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਭਲੀ ਭਈ ਜੋ ਭਉ ਪਰਿਆ ਦਿਸਾ ਗਈ ਸਭ ਭੂਲਿ ॥',
-      'ਓਰਾ ਗਰਿ ਪਾਨੀ ਭਇਆ ਜਾਇ ਮਿਲਿਓ ਢਲਿ ਕੂਲਿ ॥੧੭੭॥',
+ 'ਕਬੀਰ ਭਲੀ ਭਈ ਜੋ ਭਉ ਪਰਿਆ ਦਿਸਾ ਗਈ ਸਭ ਭੂਲਿ ॥',
+ 'ਓਰਾ ਗਰਿ ਪਾਨੀ ਭਇਆ ਜਾਇ ਮਿਲਿਓ ਢਲਿ ਕੂਲਿ ॥੧੭੭॥',
     ],
     moolDevanagari: [
-      'कबीर भली भई जो भउ परिआ दिसा गई सभ भूलि ॥',
-      'ओरा गरि पानी भइआ जाइ मिलिओ ढलि कूल॥१७७॥',
+ 'कबीर भली भई जो भउ परिआ दिसा गई सभ भूलि ॥',
+ 'ओरा गरि पानी भइआ जाइ मिलिओ ढलि कूल॥१७७॥',
     ],
     moolRoman: [
-      'Kabīr bhalī bhaī jo bhau pariā disā gaī sabh bhūl.',
-      'Orā gar pānī bhaīā jāe milio ḍhal kūl. ||177||',
+ 'Kabīr bhalī bhaī jo bhau pariā disā gaī sabh bhūl.',
+ 'Orā gar pānī bhaīā jāe milio ḍhal kūl. ||177||',
     ],
     shabdarth: [
       {
@@ -11042,16 +11042,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 178: The Body Built of Dust Returns to Dust in the End',
     },
     moolGurmukhi: [
-      'ਕਬੀਰਾ ਧੂਰਿ ਸਕੇਲਿ ਕੈ ਪੁਰੀਆ ਬਾਂਧੀ ਦੇਹ ॥',
-      'ਦਿਵਸ ਚਾਰਿ ਕੋ ਪੇਖਨਾ ਅੰਤਿ ਖੇਹ ਕੀ ਖੇਹ ॥੧੭੮॥',
+ 'ਕਬੀਰਾ ਧੂਰਿ ਸਕੇਲਿ ਕੈ ਪੁਰੀਆ ਬਾਂਧੀ ਦੇਹ ॥',
+ 'ਦਿਵਸ ਚਾਰਿ ਕੋ ਪੇਖਨਾ ਅੰਤਿ ਖੇਹ ਕੀ ਖੇਹ ॥੧੭੮॥',
     ],
     moolDevanagari: [
-      'कबीरा धूलि सकेलि कै पुरीआ बांधी देह ॥',
-      'दिवस चारि को पेखना अंति खेह की खेह ॥१७८॥',
+ 'कबीरा धूलि सकेलि कै पुरीआ बांधी देह ॥',
+ 'दिवस चारि को पेखना अंति खेह की खेह ॥१७८॥',
     ],
     moolRoman: [
-      'Kabīrā dhūr sakel kai purīā bāndhī deh.',
-      'Divas chār ko pekhanā ant kheh kī kheh. ||178||',
+ 'Kabīrā dhūr sakel kai purīā bāndhī deh.',
+ 'Divas chār ko pekhanā ant kheh kī kheh. ||178||',
     ],
     shabdarth: [
       {
@@ -11123,16 +11123,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 179: Without Meeting Gur-Gobind, All Life Turns to Dust',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸੂਰਜ ਚਾਂਦ ਕੈ ਉਦੈ ਭਈ ਸਭ ਦੇਹ ॥',
-      'ਗੁਰ ਗੋਬਿੰਦ ਕੇ ਬਿਨੁ ਮਿਲੇ ਪਲਟਿ ਭਈ ਸਭ ਖੇਹ ॥੧੭੯॥',
+ 'ਕਬੀਰ ਸੂਰਜ ਚਾਂਦ ਕੈ ਉਦੈ ਭਈ ਸਭ ਦੇਹ ॥',
+ 'ਗੁਰ ਗੋਬਿੰਦ ਕੇ ਬਿਨੁ ਮਿਲੇ ਪਲਟਿ ਭਈ ਸਭ ਖੇਹ ॥੧੭੯॥',
     ],
     moolDevanagari: [
-      'कबीर सूरज चांद कै उदै भई सभ देह ॥',
-      'गुर गोबिंद के बिनु मिले पलटि भई सभ खेह ॥१७९॥',
+ 'कबीर सूरज चांद कै उदै भई सभ देह ॥',
+ 'गुर गोबिंद के बिनु मिले पलटि भई सभ खेह ॥१७९॥',
     ],
     moolRoman: [
-      'Kabīr sūraj chānd kai udai bhaī sabh deh.',
-      'Gur Gobind ke bin mile palaṭ bhaī sabh kheh. ||179||',
+ 'Kabīr sūraj chānd kai udai bhaī sabh deh.',
+ 'Gur Gobind ke bin mile palaṭ bhaī sabh kheh. ||179||',
     ],
     shabdarth: [
       {
@@ -11188,16 +11188,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 180: Where Direct Realization Exists, Fear Vanishes',
     },
     moolGurmukhi: [
-      'ਜਹ ਅਨਭਉ ਤਹ ਭੈ ਨਹੀ ਜਹ ਭਉ ਤਹ ਹਰਿ ਨਾਹਿ ॥',
-      'ਕਹਿਓ ਕਬੀਰ ਬਿਚਾਰਿ ਕੈ ਸੰਤ ਸੁਨਹੁ ਮਨ ਮਾਹਿ ॥੧੮੦॥',
+ 'ਜਹ ਅਨਭਉ ਤਹ ਭੈ ਨਹੀ ਜਹ ਭਉ ਤਹ ਹਰਿ ਨਾਹਿ ॥',
+ 'ਕਹਿਓ ਕਬੀਰ ਬਿਚਾਰਿ ਕੈ ਸੰਤ ਸੁਨਹੁ ਮਨ ਮਾਹਿ ॥੧੮੦॥',
     ],
     moolDevanagari: [
-      'जह अनभउ तह भय नही जह भउ तह हरि नाहि ॥',
-      'कहओ कबीर बिचारि कै संत सुनहु मन माहि ॥१८०॥',
+ 'जह अनभउ तह भय नही जह भउ तह हरि नाहि ॥',
+ 'कहओ कबीर बिचारि कै संत सुनहु मन माहि ॥१८०॥',
     ],
     moolRoman: [
-      'Jah anbhau tah bhai nahī jah bhau tah Har nāh.',
-      'Kahio Kabīr bichār kai sant sunahu man māh. ||180||',
+ 'Jah anbhau tah bhai nahī jah bhau tah Har nāh.',
+ 'Kahio Kabīr bichār kai sant sunahu man māh. ||180||',
     ],
     shabdarth: [
       {
@@ -11253,16 +11253,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 181: The Ignorant Sleep Calmly; Realizing Truth Sparks Intense Yearning',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਜਿਨਹੁ ਕਿਛੁ ਜਾਨਿਆ ਨਹੀ ਤਿਨ ਸੁਖ ਨੀਦ ਬਿਹਾਇ ॥',
-      'ਹਮਹੁ ਜੁ ਬੂਝਾ ਬੂਝਨਾ ਪੂਰੀ ਪਰੀ ਬਲਾਇ ॥੧੮੧॥',
+ 'ਕਬੀਰ ਜਿਨਹੁ ਕਿਛੁ ਜਾਨਿਆ ਨਹੀ ਤਿਨ ਸੁਖ ਨੀਦ ਬਿਹਾਇ ॥',
+ 'ਹਮਹੁ ਜੁ ਬੂਝਾ ਬੂਝਨਾ ਪੂਰੀ ਪਰੀ ਬਲਾਇ ॥੧੮੧॥',
     ],
     moolDevanagari: [
-      'कबीर जिनहु किछु जानिआ नही तिन सुख नीद बिहाइ ॥',
-      'हमहु जु बूझा बूझना पूरी परी बलाइ ॥१८१॥',
+ 'कबीर जिनहु किछु जानिआ नही तिन सुख नीद बिहाइ ॥',
+ 'हमहु जु बूझा बूझना पूरी परी बलाइ ॥१८१॥',
     ],
     moolRoman: [
-      'Kabīr jinah kichh jāniā nahī tin sukh nīd bihāe.',
-      'Hamah ju būjhā būjhanā pūrī parī balāe. ||181||',
+ 'Kabīr jinah kichh jāniā nahī tin sukh nīd bihāe.',
+ 'Hamah ju būjhā būjhanā pūrī parī balāe. ||181||',
     ],
     shabdarth: [
       {
@@ -11326,16 +11326,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 182: Struck by the Secret Arrow of the Guru’s Word, Kabir Stays Still',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਮਾਰੇ ਬਹੁਤੁ ਪੁਕਾਰਿਆ ਪੀਰ ਪੁਕਾਰੈ ਅਉਰ ॥',
-      'ਲਾਗੀ ਚੋਟ ਮਰੰਮ ਕੀ ਰਹਿਓ ਕਬੀਰਾ ਠਉਰ ॥੧੮੨॥',
+ 'ਕਬੀਰ ਮਾਰੇ ਬਹੁਤੁ ਪੁਕਾਰਿਆ ਪੀਰ ਪੁਕਾਰੈ ਅਉਰ ॥',
+ 'ਲਾਗੀ ਚੋਟ ਮਰੰਮ ਕੀ ਰਹਿਓ ਕਬੀਰਾ ਠਉਰ ॥੧੮੨॥',
     ],
     moolDevanagari: [
-      'कबीर मारे बहुतु पुकारिआ पीर पुकारै और ॥',
-      'लागी चोट मरंम की रहिओ कबीरा ਠउर ॥१८२॥',
+ 'कबीर मारे बहुतु पुकारिआ पीर पुकारै और ॥',
+ 'लागी चोट मरंम की रहिओ कबीरा ਠउर ॥१८२॥',
     ],
     moolRoman: [
-      'Kabīr māre bahut pukāriā pīr pukārai aur.',
-      'Lāgī choṭ maram kī rahio Kabīrā ਠaur. ||182||',
+ 'Kabīr māre bahut pukāriā pīr pukārai aur.',
+ 'Lāgī choṭ maram kī rahio Kabīrā ਠaur. ||182||',
     ],
     shabdarth: [
       {
@@ -11399,16 +11399,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 183: Enduring the Ego-Killing Strike of the Word',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਚੋਟ ਸੁਹੇਲੀ ਸੇਲ ਕੀ ਲਾਗਤ ਲੇਇ ਉਸਾਸ ॥',
-      'ਚੋਟ ਸਹਾਰੈ ਸਬਦ ਕੀ ਤਾਸੁ ਗੁਰੂ ਮੈ ਦਾਸ ॥੧੮੩॥',
+ 'ਕਬੀਰ ਚੋਟ ਸੁਹੇਲੀ ਸੇਲ ਕੀ ਲਾਗਤ ਲੇਇ ਉਸਾਸ ॥',
+ 'ਚੋਟ ਸਹਾਰੈ ਸਬਦ ਕੀ ਤਾਸੁ ਗੁਰੂ ਮੈ ਦਾਸ ॥੧੮੩॥',
     ],
     moolDevanagari: [
-      'कबीर चोट सुहेली सेल की लागत लेइ उसास ॥',
-      'चोट सहारै सबद की तासु गुरू मै दास ॥१८३॥',
+ 'कबीर चोट सुहेली सेल की लागत लेइ उसास ॥',
+ 'चोट सहारै सबद की तासु गुरू मै दास ॥१८३॥',
     ],
     moolRoman: [
-      'Kabīr choṭ suhelī sel kī lāgat lei usās.',
-      'Choṭ sahārai sabad kī tās gurū mai dās. ||183||',
+ 'Kabīr choṭ suhelī sel kī lāgat lei usās.',
+ 'Choṭ sahārai sabad kī tās gurū mai dās. ||183||',
     ],
     shabdarth: [
       {
@@ -11472,16 +11472,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 184: God Is Not Deaf; Behold Him Within Your Own Heart',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਮੁਲਾਂ ਮੁਨਾਰੇ ਕਿਆ ਚਢਹਿ ਸਾਂਈ ਨ ਬਹਰਾ ਹੋਇ ॥',
-      'ਜਾ ਕਾਰਨਿ ਤੂੰ ਬਾਂਗ ਦੇਹਿ ਦਿਲ ਹੀ ਭੀਤਰਿ ਜੋਇ ॥੧੮੪॥',
+ 'ਕਬੀਰ ਮੁਲਾਂ ਮੁਨਾਰੇ ਕਿਆ ਚਢਹਿ ਸਾਂਈ ਨ ਬਹਰਾ ਹੋਇ ॥',
+ 'ਜਾ ਕਾਰਨਿ ਤੂੰ ਬਾਂਗ ਦੇਹਿ ਦਿਲ ਹੀ ਭੀਤਰਿ ਜੋਇ ॥੧੮੪॥',
     ],
     moolDevanagari: [
-      'कबीर मुलां मुनारे किआ चढहि सांई न बहरा होइ ॥',
-      'जा कारनि तू बांग देहि दिल ही भीतरि जोइ ॥१८४॥',
+ 'कबीर मुलां मुनारे किआ चढहि सांई न बहरा होइ ॥',
+ 'जा कारनि तू बांग देहि दिल ही भीतरि जोइ ॥१८४॥',
     ],
     moolRoman: [
-      'Kabīr mulān munāre kiā chaḍhah sāṅī na bahrā hoi.',
-      'Jā kāran tūūṅ bāng deh dil hī bhītar joi. ||184||',
+ 'Kabīr mulān munāre kiā chaḍhah sāṅī na bahrā hoi.',
+ 'Jā kāran tūūṅ bāng deh dil hī bhītar joi. ||184||',
     ],
     shabdarth: [
       {
@@ -11545,16 +11545,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 185: Without Inner Contentment, Pilgrimage Is Futile',
     },
     moolGurmukhi: [
-      'ਸੇਖ ਸਬੂਰੀ ਬਾਹਰਾ ਕਿਆ ਹਜ ਕਾਬੇ ਜਾਇ ॥',
-      'ਕਬੀਰ ਜਾ ਕੀ ਦਿਲ ਸਾਬਤਿ ਨਹੀਂ ਤਾ ਕਉ ਕਹਾਂ ਖੁਦਾਇ ॥੧੮੫॥',
+ 'ਸੇਖ ਸਬੂਰੀ ਬਾਹਰਾ ਕਿਆ ਹਜ ਕਾਬੇ ਜਾਇ ॥',
+ 'ਕਬੀਰ ਜਾ ਕੀ ਦਿਲ ਸਾਬਤਿ ਨਹੀਂ ਤਾ ਕਉ ਕਹਾਂ ਖੁਦਾਇ ॥੧੮੫॥',
     ],
     moolDevanagari: [
-      'सेख सबूरी बाहरा किआ हज काबे जाइ ॥',
-      'कबीर जा की दिल साबति नही ता कउ कहां खुदाइ ॥१८५॥',
+ 'सेख सबूरी बाहरा किआ हज काबे जाइ ॥',
+ 'कबीर जा की दिल साबति नही ता कउ कहां खुदाइ ॥१८५॥',
     ],
     moolRoman: [
-      'Sekh sabūrī bāharā kiā haj kābe jāe.',
-      'Kabīr jā kī dil sābat nahī tā kau kahāṅ khudāe. ||185||',
+ 'Sekh sabūrī bāharā kiā haj kābe jāe.',
+ 'Kabīr jā kī dil sābat nahī tā kau kahāṅ khudāe. ||185||',
     ],
     shabdarth: [
       {
@@ -11618,16 +11618,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 186: Worship Allah; The Holy Name Extinguishes Desires',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਅਲਹ ਕੀ ਕਰਿ ਬੰਦਗੀ ਜਿਹ ਸਿਮਰਤ ਦੁਖੁ ਜਾਇ ॥',
-      'ਦਿਲ ਮਹਿ ਸਾਂਈ ਪਰਗਟੈ ਬੁਝੈ ਬਲੰਤੀ ਨਾਂਇ ॥੧੮੬॥',
+ 'ਕਬੀਰ ਅਲਹ ਕੀ ਕਰਿ ਬੰਦਗੀ ਜਿਹ ਸਿਮਰਤ ਦੁਖੁ ਜਾਇ ॥',
+ 'ਦਿਲ ਮਹਿ ਸਾਂਈ ਪਰਗਟੈ ਬੁਝੈ ਬਲੰਤੀ ਨਾਂਇ ॥੧੮੬॥',
     ],
     moolDevanagari: [
-      'कबीर अलह की करि बंदगी जिह सिमरत दुखु जाइ ॥',
-      'दिल महि सांई परगटै बुझै बलंती नांइ ॥१८६॥',
+ 'कबीर अलह की करि बंदगी जिह सिमरत दुखु जाइ ॥',
+ 'दिल महि सांई परगटै बुझै बलंती नांइ ॥१८६॥',
     ],
     moolRoman: [
-      'Kabīr Alah kī kar bandagī jih simrat dukh jāe.',
-      'Dil mah sāṅī pargaṭai bujhai balantī nāṅe. ||186||',
+ 'Kabīr Alah kī kar bandagī jih simrat dukh jāe.',
+ 'Dil mah sāṅī pargaṭai bujhai balantī nāṅe. ||186||',
     ],
     shabdarth: [
       {
@@ -11691,16 +11691,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 187: Oppression Cannot Be Called Lawful; Divine Judgment Awaits',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਜੋਰੀ ਕੀਏ ਜੁਲਮੁ ਹੈ ਕਹਤਾ ਨਾਉ ਹਲਾਲੁ ॥',
-      'ਦਫਤਰਿ ਲੇਖਾ ਮਾਂਗੀਐ ਤਬ ਹੋਇਗੋ ਕਉਨੁ ਹਵਾਲੁ ॥੧੮੭॥',
+ 'ਕਬੀਰ ਜੋਰੀ ਕੀਏ ਜੁਲਮੁ ਹੈ ਕਹਤਾ ਨਾਉ ਹਲਾਲੁ ॥',
+ 'ਦਫਤਰਿ ਲੇਖਾ ਮਾਂਗੀਐ ਤਬ ਹੋਇਗੋ ਕਉਨੁ ਹਵਾਲੁ ॥੧੮੭॥',
     ],
     moolDevanagari: [
-      'कबीर जोरी कीए जुलमु है कहता नाउ हलालु ॥',
-      'दफतरि लेखा मांगीऐ तब होइगो कउनु हवालु ॥१८७॥',
+ 'कबीर जोरी कीए जुलमु है कहता नाउ हलालु ॥',
+ 'दफतरि लेखा मांगीऐ तब होइगो कउनु हवालु ॥१८७॥',
     ],
     moolRoman: [
-      'Kabīr jorī kīe julam hai kahtā nāu halāl.',
-      'Daftar lekhā māngīai tab hoigo kaun havāl. ||187||',
+ 'Kabīr jorī kīe julam hai kahtā nāu halāl.',
+ 'Daftar lekhā māngīai tab hoigo kaun havāl. ||187||',
     ],
     shabdarth: [
       {
@@ -11772,16 +11772,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 188: Simple Khichdi Is Blessed; Avoid Meat to Escape Karmic Retribution',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਖੂਬੁ ਖਾਨਾ ਖੀਚਰੀ ਜਾ ਮਹਿ ਅੰਮ੍ਰਿਤੁ ਲੋਨੁ ॥',
-      'ਹੇਰਾ ਰੋਟੀ ਕਾਰਨੇ ਗਲਾ ਕਟਾਵੈ ਕਉਨੁ ॥੧੮੮॥',
+ 'ਕਬੀਰ ਖੂਬੁ ਖਾਨਾ ਖੀਚਰੀ ਜਾ ਮਹਿ ਅੰਮ੍ਰਿਤੁ ਲੋਨੁ ॥',
+ 'ਹੇਰਾ ਰੋਟੀ ਕਾਰਨੇ ਗਲਾ ਕਟਾਵੈ ਕਉਨੁ ॥੧੮੮॥',
     ],
     moolDevanagari: [
-      'कबीर खूबु खाना खीचरी जा महि अम्रितु लोनु ॥',
-      'हेरा रोटी कारने गला कटावै कउनु ॥१८८॥',
+ 'कबीर खूबु खाना खीचरी जा महि अम्रितु लोनु ॥',
+ 'हेरा रोटी कारने गला कटावै कउनु ॥१८८॥',
     ],
     moolRoman: [
-      'Kabīr khūb khānā khīcharī jā mah amrit lon.',
-      'Herā roṭī kārne galā kaṭāvai kaun. ||188||',
+ 'Kabīr khūb khānā khīcharī jā mah amrit lon.',
+ 'Herā roṭī kārne galā kaṭāvai kaun. ||188||',
     ],
     shabdarth: [
       {
@@ -11853,16 +11853,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 189: The Guru’s Wisdom Takes Root When Worldly Afflictions Vanish',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਗੁਰੁ ਲਾਗਾ ਤਬ ਜਾਨੀਐ ਮਿਟੈ ਮੋਹੁ ਤਨ ਤਾਪ ॥',
-      'ਹਰਖ ਸੋਗ ਦਾਝੈ ਨਹੀ ਤਬ ਹਰਿ ਆਪਹਿ ਆਪਿ ॥੧੮੯॥',
+ 'ਕਬੀਰ ਗੁਰੁ ਲਾਗਾ ਤਬ ਜਾਨੀਐ ਮਿਟੈ ਮੋਹੁ ਤਨ ਤਾਪ ॥',
+ 'ਹਰਖ ਸੋਗ ਦਾਝੈ ਨਹੀ ਤਬ ਹਰਿ ਆਪਹਿ ਆਪਿ ॥੧੮੯॥',
     ],
     moolDevanagari: [
-      'कबीर गुरु लागा तब जानीऐ मिटै मोहु तन ताप ॥',
-      'हरख सोग दाझै नही तब हरि आपसहि आपि ॥१८९॥',
+ 'कबीर गुरु लागा तब जानीऐ मिटै मोहु तन ताप ॥',
+ 'हरख सोग दाझै नही तब हरि आपसहि आपि ॥१८९॥',
     ],
     moolRoman: [
-      'Kabīr gur lāgā tab jānīai miṭai moh tan tāp.',
-      'Harakh sog dājhai nahī tab Har āpah āp. ||189||',
+ 'Kabīr gur lāgā tab jānīai miṭai moh tan tāp.',
+ 'Harakh sog dājhai nahī tab Har āpah āp. ||189||',
     ],
     shabdarth: [
       {
@@ -11934,16 +11934,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 190: Distinguishing the All-Pervading Lord from the Historical Avatar',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਰਾਮ ਕਹਨ ਮਹਿ ਭੇਦੁ ਹੈ ਤਾ ਮਹਿ ਏਕੁ ਬਿਚਾਰੁ ॥',
-      'ਸੋਈ ਰਾਮੁ ਸਭੈ ਕਹਹਿ ਸੋਈ ਕਉਤਕਹਾਰ ॥੧੯੦॥',
+ 'ਕਬੀਰ ਰਾਮ ਕਹਨ ਮਹਿ ਭੇਦੁ ਹੈ ਤਾ ਮਹਿ ਏਕੁ ਬਿਚਾਰੁ ॥',
+ 'ਸੋਈ ਰਾਮੁ ਸਭੈ ਕਹਹਿ ਸੋਈ ਕਉਤਕਹਾਰ ॥੧੯੦॥',
     ],
     moolDevanagari: [
-      'कबीर राम कहन महि भेदु है ता महि एकु बिचारु ॥',
-      'सोई रामु सभै कहहि सोई कउतकहार ॥१९०॥',
+ 'कबीर राम कहन महि भेदु है ता महि एकु बिचारु ॥',
+ 'सोई रामु सभै कहहि सोई कउतकहार ॥१९०॥',
     ],
     moolRoman: [
-      'Kabīr Rām kahan mah bhed hai tā mah ek bichār.',
-      'Soī Rām sabhai kahah soī kautakhār. ||190||',
+ 'Kabīr Rām kahan mah bhed hai tā mah ek bichār.',
+ 'Soī Rām sabhai kahah soī kautakhār. ||190||',
     ],
     shabdarth: [
       {
@@ -11999,16 +11999,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 191: Utter the Name of RAM with Spiritual Discrimination',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਰਾਮੈ ਰਾਮ ਕਹੁ ਕਹਿਬੇ ਮਾਹਿ ਬਿਬੇਕ ॥',
-      'ਏਕੁ ਅਨੇਕਹਿ ਮਿਲਿ ਗਇਆ ਏਕ ਸਮਾਨਾ ਏਕ ॥੧੯੧॥',
+ 'ਕਬੀਰ ਰਾਮੈ ਰਾਮ ਕਹੁ ਕਹਿਬੇ ਮਾਹਿ ਬਿਬੇਕ ॥',
+ 'ਏਕੁ ਅਨੇਕਹਿ ਮਿਲਿ ਗਇਆ ਏਕ ਸਮਾਨਾ ਏਕ ॥੧੯੧॥',
     ],
     moolDevanagari: [
-      'कबीर रामै राम कहु कहिबे माहि बिबेक ॥',
-      'एकु अनेकहि मिलि गइआ एक समाना एक ॥१९१॥',
+ 'कबीर रामै राम कहु कहिबे माहि बिबेक ॥',
+ 'एकु अनेकहि मिलि गइआ एक समाना एक ॥१९१॥',
     ],
     moolRoman: [
-      'Kabīr Rāmai Rām kah kahibe māh bibek.',
-      'Ek anekah mil gaiā ek samānā ek. ||191||',
+ 'Kabīr Rāmai Rām kah kahibe māh bibek.',
+ 'Ek anekah mil gaiā ek samānā ek. ||191||',
     ],
     shabdarth: [
       {
@@ -12072,16 +12072,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 192: A House Without Saints or Devotion Is Like a Graveyard',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਜਾ ਘਰ ਸਾਧ ਨ ਸੇਵੀਅਹਿ ਹਰਿ ਕੀ ਸੇਵਾ ਨਾਹਿ ॥',
-      'ਤੇ ਘਰ ਮਰਹਟ ਸਾਰਖੇ ਭੂਤ ਬਸਹਿ ਤਿਨ ਮਾਹਿ ॥੧੯੨॥',
+ 'ਕਬੀਰ ਜਾ ਘਰ ਸਾਧ ਨ ਸੇਵੀਅਹਿ ਹਰਿ ਕੀ ਸੇਵਾ ਨਾਹਿ ॥',
+ 'ਤੇ ਘਰ ਮਰਹਟ ਸਾਰਖੇ ਭੂਤ ਬਸਹਿ ਤਿਨ ਮਾਹਿ ॥੧੯੨॥',
     ],
     moolDevanagari: [
-      'कबीर जा घर साध न सेवीअहि हरि की सेवा नाहि ॥',
-      'ते घर मरहट सारखे भूत बसहि तिन माहि ॥१९२॥',
+ 'कबीर जा घर साध न सेवीअहि हरि की सेवा नाहि ॥',
+ 'ते घर मरहट सारखे भूत बसहि तिन माहि ॥१९२॥',
     ],
     moolRoman: [
-      'Kabīr jā ghar sādh na sevīah Har kī sevā nāh.',
-      'Te ghar marhaṭ sārakhe bhūt basah tin māh. ||192||',
+ 'Kabīr jā ghar sādh na sevīah Har kī sevā nāh.',
+ 'Te ghar marhaṭ sārakhe bhūt basah tin māh. ||192||',
     ],
     shabdarth: [
       {
@@ -12145,16 +12145,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 193: Struck by the Satguru’s Arrow, Senses Become Dead to Evil',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਗੂੰਗਾ ਹੂਆ ਬਾਵਰਾ ਬਹਰਾ ਹੂਆ ਕਾਨ ॥',
-      'ਪਾਵਹੁ ਤੇ ਪਿੰਗੁਲ ਭਇਆ ਮਾਰਿਆ ਸਤਿਗੁਰ ਬਾਨ ॥੧੯੩॥',
+ 'ਕਬੀਰ ਗੂੰਗਾ ਹੂਆ ਬਾਵਰਾ ਬਹਰਾ ਹੂਆ ਕਾਨ ॥',
+ 'ਪਾਵਹੁ ਤੇ ਪਿੰਗੁਲ ਭਇਆ ਮਾਰਿਆ ਸਤਿਗੁਰ ਬਾਨ ॥੧੯੩॥',
     ],
     moolDevanagari: [
-      'कबीर गूंगा हूआ बावरा बहरा हूआ कान ॥',
-      'पावहु ते पिंगुल भइआ मारिआ सतिगुर बान ॥१९३॥',
+ 'कबीर गूंगा हूआ बावरा बहरा हूआ कान ॥',
+ 'पावहु ते पिंगुल भइआ मारिआ सतिगुर बान ॥१९३॥',
     ],
     moolRoman: [
-      'Kabīr gūngā hūā bāvarā bahrā hūā kān.',
-      'Pāvahu te pingul bhaīā māriā satgur bān. ||193||',
+ 'Kabīr gūngā hūā bāvarā bahrā hūā kān.',
+ 'Pāvahu te pingul bhaīā māriā satgur bān. ||193||',
     ],
     shabdarth: [
       {
@@ -12226,16 +12226,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 194: Struck by the Heroic Satguru’s Arrow of Love',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸਤਿਗੁਰ ਸੂਰਮੇ ਬਾਹਿਆ ਬਾਨੁ ਜੁ ਏਕੁ ॥',
-      'ਲਾਗਤ ਹੀ ਭੁਇ ਗਿਰਿ ਪਰਿਆ ਪਰਾ ਕਰੇਜੇ ਛੇਕੁ ॥੧੯੪॥',
+ 'ਕਬੀਰ ਸਤਿਗੁਰ ਸੂਰਮੇ ਬਾਹਿਆ ਬਾਨੁ ਜੁ ਏਕੁ ॥',
+ 'ਲਾਗਤ ਹੀ ਭੁਇ ਗਿਰਿ ਪਰਿਆ ਪਰਾ ਕਰੇਜੇ ਛੇਕੁ ॥੧੯੪॥',
     ],
     moolDevanagari: [
-      'कबीर सतिगुर सूरमे बाहिआ बानु जु एकु ॥',
-      'लागत ही भुइ गिरि परिआ परा करेजे छेकु ॥१९४॥',
+ 'कबीर सतिगुर सूरमे बाहिआ बानु जु एकु ॥',
+ 'लागत ही भुइ गिरि परिआ परा करेजे छेकु ॥१९४॥',
     ],
     moolRoman: [
-      'Kabīr satgur sūrme bāhiā bān ju ek.',
-      'Lāgat hī bhui gir pariā parā kareje chhek. ||194||',
+ 'Kabīr satgur sūrme bāhiā bān ju ek.',
+ 'Lāgat hī bhui gir pariā parā kareje chhek. ||194||',
     ],
     shabdarth: [
       {
@@ -12299,16 +12299,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 195: Without Holy Company, the Soul Turns to Ashes in Evil Company',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਨਿਰਮਲ ਬੂੰਦ ਅਕਾਸ ਕੀ ਪਰਿ ਗਈ ਭੂਮਿ ਬਿਕਾਰ ॥',
-      'ਬਿਨੁ ਸੰਗਤਿ ਇਉ ਮਾਂਨਈ ਹੋਇ ਗਈ ਭਠ ਛਾਰ ॥੧੯੫॥',
+ 'ਕਬੀਰ ਨਿਰਮਲ ਬੂੰਦ ਅਕਾਸ ਕੀ ਪਰਿ ਗਈ ਭੂਮਿ ਬਿਕਾਰ ॥',
+ 'ਬਿਨੁ ਸੰਗਤਿ ਇਉ ਮਾਂਨਈ ਹੋਇ ਗਈ ਭਠ ਛਾਰ ॥੧੯੫॥',
     ],
     moolDevanagari: [
-      'कबीर निरमल बूंद अकास की परि गई भूमि बिकार ॥',
-      'बिनु संगति इउ मांनई होइ गई भठ छार ॥१९५॥',
+ 'कबीर निरमल बूंद अकास की परि गई भूमि बिकार ॥',
+ 'बिनु संगति इउ मांनई होइ गई भठ छार ॥१९५॥',
     ],
     moolRoman: [
-      'Kabīr nirmal būnd akās kī par gaī bhūm bikār.',
-      'Bin sangat iu mānnī hoi gaī bhaṭh chhār. ||195||',
+ 'Kabīr nirmal būnd akās kī par gaī bhūm bikār.',
+ 'Bin sangat iu mānnī hoi gaī bhaṭh chhār. ||195||',
     ],
     shabdarth: [
       {
@@ -12372,16 +12372,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 196: Merged with the Guru’s Wisdom, No Illusion Can Separate You',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਨਿਰਮਲ ਬੂੰਦ ਅਕਾਸ ਕੀ ਲੀਨੀ ਭੂਮਿ ਮਿਲਾਇ ॥',
-      'ਅਨਿਕ ਸਿਆਨੇ ਪਚਿ ਗਏ ਨਾ ਨਿਰਵਾਰੀ ਜਾਇ ॥੧੯੬॥',
+ 'ਕਬੀਰ ਨਿਰਮਲ ਬੂੰਦ ਅਕਾਸ ਕੀ ਲੀਨੀ ਭੂਮਿ ਮਿਲਾਇ ॥',
+ 'ਅਨਿਕ ਸਿਆਨੇ ਪਚਿ ਗਏ ਨਾ ਨਿਰਵਾਰੀ ਜਾਇ ॥੧੯੬॥',
     ],
     moolDevanagari: [
-      'कबीर निरमल बूंद अकास की लीनी भूमि मिलाइ ॥',
-      'अनिक सिआने पचि गए ना निरवारी जाइ ॥१९६॥',
+ 'कबीर निरमल बूंद अकास की लीनी भूमि मिलाइ ॥',
+ 'अनिक सिआने पचि गए ना निरवारी जाइ ॥१९६॥',
     ],
     moolRoman: [
-      'Kabīr nirmal būnd akās kī līnī bhūm milāe.',
-      'Anik siāne pach gae nā nirvārī jāe. ||196||',
+ 'Kabīr nirmal būnd akās kī līnī bhūm milāe.',
+ 'Anik siāne pach gae nā nirvārī jāe. ||196||',
     ],
     shabdarth: [
       {
@@ -12437,16 +12437,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 197: On the Way to Mecca, God Met Me and Challenged My Bias',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਹਜ ਕਾਬੇ ਹਉ ਜਾਇ ਥਾ ਆਗੈ ਮਿਲਿਆ ਖੁਦਾਇ ॥',
-      'ਸਾਂਈ ਮੁਝ ਸਿਉ ਲਰਿ ਪਰਿਆ ਤੁਝੈ ਕਿਨ੍ਹਿ ਫੁਰਮਾਈ ਗਾਇ ॥੧੯੭॥',
+ 'ਕਬੀਰ ਹਜ ਕਾਬੇ ਹਉ ਜਾਇ ਥਾ ਆਗੈ ਮਿਲਿਆ ਖੁਦਾਇ ॥',
+ 'ਸਾਂਈ ਮੁਝ ਸਿਉ ਲਰਿ ਪਰਿਆ ਤੁਝੈ ਕਿਨ੍ਹਿ ਫੁਰਮਾਈ ਗਾਇ ॥੧੯੭॥',
     ],
     moolDevanagari: [
-      'कबीर हज काबे हउ जाइ था आगै मिलिआ खुदाइ ॥',
-      'सांई मुझ सिउ लरि परिआ तुझै किन्हि फुरमाई गाइ ॥१९७॥',
+ 'कबीर हज काबे हउ जाइ था आगै मिलिआ खुदाइ ॥',
+ 'सांई मुझ सिउ लरि परिआ तुझै किन्हि फुरमाई गाइ ॥१९७॥',
     ],
     moolRoman: [
-      'Kabīr haj kābe hau jāe thā āgai miliā khudāe.',
-      'Sāṅī mujh siu lar pariā tujhai kinh furmāī gāe. ||197||',
+ 'Kabīr haj kābe hau jāe thā āgai miliā khudāe.',
+ 'Sāṅī mujh siu lar pariā tujhai kinh furmāī gāe. ||197||',
     ],
     shabdarth: [
       {
@@ -12502,16 +12502,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 198: Outer Pilgrimages Cannot Make God Speak to You',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਹਜ ਕਾਬੈ ਹੋਇ ਹੋਇ ਗਇਆ ਕੇਤੀ ਬਾਰ ਕਬੀਰ ॥',
-      'ਸਾਂਈ ਮੁਝ ਮਹਿ ਕਿਆ ਖਤਾ ਮੁਖਹੁ ਨ ਬੋਲੈ ਪੀਰ ॥੧੯੮॥',
+ 'ਕਬੀਰ ਹਜ ਕਾਬੈ ਹੋਇ ਹੋਇ ਗਇਆ ਕੇਤੀ ਬਾਰ ਕਬੀਰ ॥',
+ 'ਸਾਂਈ ਮੁਝ ਮਹਿ ਕਿਆ ਖਤਾ ਮੁਖਹੁ ਨ ਬੋਲੈ ਪੀਰ ॥੧੯੮॥',
     ],
     moolDevanagari: [
-      'कबीर हज काबै होइ होइ गइआ केती बार कबीर ॥',
-      'सांई मुझ महि किआ खता मुखहु न बोलै पीर ॥१९८॥',
+ 'कबीर हज काबै होइ होइ गइआ केती बार कबीर ॥',
+ 'सांई मुझ महि किआ खता मुखहु न बोलै पीर ॥१९८॥',
     ],
     moolRoman: [
-      'Kabīr haj kābai hoi hoi gaiā ketī bār Kabīr.',
-      'Sāṅī mujh mah kiā khatā mukhahu na bolai pīr. ||198||',
+ 'Kabīr haj kābai hoi hoi gaiā ketī bār Kabīr.',
+ 'Sāṅī mujh mah kiā khatā mukhahu na bolai pīr. ||198||',
     ],
     shabdarth: [
       {
@@ -12575,16 +12575,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 199: Cruelty to Creatures Cannot Be Called Halal; Divine Account Awaits',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਜੀਅ ਜੁ ਮਾਰਹਿ ਜੋਰੁ ਕਰਿ ਕਹਤੇ ਹਹਿ ਜੁ ਹਲਾਲੁ ॥',
-      'ਦਫਤਰੁ ਦਈ ਜਬ ਕਾਢਿ ਹੈ ਹੋਇਗਾ ਕਉਨੁ ਹਵਾਲੁ ॥੧੯੯॥',
+ 'ਕਬੀਰ ਜੀਅ ਜੁ ਮਾਰਹਿ ਜੋਰੁ ਕਰਿ ਕਹਤੇ ਹਹਿ ਜੁ ਹਲਾਲੁ ॥',
+ 'ਦਫਤਰੁ ਦਈ ਜਬ ਕਾਢਿ ਹੈ ਹੋਇਗਾ ਕਉਨੁ ਹਵਾਲੁ ॥੧੯੯॥',
     ],
     moolDevanagari: [
-      'कबीर जीअ जु मारहि जोरु करि कहते हहि जु हलालु ॥',
-      'दफतरु दई जब काढि है होइगा कउनु हवालु ॥१९९॥',
+ 'कबीर जीअ जु मारहि जोरु करि कहते हहि जु हलालु ॥',
+ 'दफतरु दई जब काढि है होइगा कउनु हवालु ॥१९९॥',
     ],
     moolRoman: [
-      'Kabīr jīa ju mārah jor kar kahte hah ju halāl.',
-      'Daftar daī jab kāḍh hai hoigā kaun havāl. ||199||',
+ 'Kabīr jīa ju mārah jor kar kahte hah ju halāl.',
+ 'Daftar daī jab kāḍh hai hoigā kaun havāl. ||199||',
     ],
     shabdarth: [
       {
@@ -12640,16 +12640,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 200: Oppression Brings Punishing Retribution in the Court of God',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਜੋਰੁ ਕੀਆ ਸੋ ਜੁਲਮੁ ਹੈ ਲੇਇ ਜਬਾਬੁ ਖੁਦਾਇ ॥',
-      'ਦਫਤਰਿ ਲੇਖਾ ਨੀਕਸੈ ਮਾਰ ਮੁਹੈ ਮੁਹਿ ਖਾਇ ॥੨੦੦॥',
+ 'ਕਬੀਰ ਜੋਰੁ ਕੀਆ ਸੋ ਜੁਲਮੁ ਹੈ ਲੇਇ ਜਬਾਬੁ ਖੁਦਾਇ ॥',
+ 'ਦਫਤਰਿ ਲੇਖਾ ਨੀਕਸੈ ਮਾਰ ਮੁਹੈ ਮੁਹਿ ਖਾਇ ॥੨੦੦॥',
     ],
     moolDevanagari: [
-      'कबीर जोरु कीआ सो जुलमु है लेइ जबाबु खुदाइ ॥',
-      'दफतरि लेखा नीकसै मार मुहै मुहि खाइ ॥२००॥',
+ 'कबीर जोरु कीआ सो जुलमु है लेइ जबाबु खुदाइ ॥',
+ 'दफतरि लेखा नीकसै मार मुहै मुहि खाइ ॥२००॥',
     ],
     moolRoman: [
-      'Kabīr jor kīā so julam hai lei jabāb khudāe.',
-      'Daftar lekhā nīksai mār muhai muh khāe. ||200||',
+ 'Kabīr jor kīā so julam hai lei jabāb khudāe.',
+ 'Daftar lekhā nīksai mār muhai muh khāe. ||200||',
     ],
     shabdarth: [
       {
@@ -12705,16 +12705,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 201: Rendering Accounts Is Easy when the Heart Is Pure',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਲੇਖਾ ਦੇਨਾ ਸੁਹੇਲਾ ਜਉ ਦਿਲ ਸੂਚੀ ਹੋਇ ॥',
-      'ਉਸੁ ਸਾਚੇ ਦੀਬਾਨ ਮਹਿ ਪਲਾ ਨ ਪਕਰੈ ਕੋਇ ॥੨੦੧॥',
+ 'ਕਬੀਰ ਲੇਖਾ ਦੇਨਾ ਸੁਹੇਲਾ ਜਉ ਦਿਲ ਸੂਚੀ ਹੋਇ ॥',
+ 'ਉਸੁ ਸਾਚੇ ਦੀਬਾਨ ਮਹਿ ਪਲਾ ਨ ਪਕਰੈ ਕੋਇ ॥੨੦੧॥',
     ],
     moolDevanagari: [
-      'कबीर लेखा देना सुहेला जउ दिल सूची होइ ॥',
-      'उसु साचे दीबान महि पला न पकरै कोइ ॥२०१॥',
+ 'कबीर लेखा देना सुहेला जउ दिल सूची होइ ॥',
+ 'उसु साचे दीबान महि पला न पकरै कोइ ॥२०१॥',
     ],
     moolRoman: [
-      'Kabīr lekhā denā suhelā jau dil sūchī hoi.',
-      'Us sāche dībān mah palā na pakrai koi. ||201||',
+ 'Kabīr lekhā denā suhelā jau dil sūchī hoi.',
+ 'Us sāche dībān mah palā na pakrai koi. ||201||',
     ],
     shabdarth: [
       {
@@ -12770,16 +12770,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 202: Duality Ensnares Scholars, Ascetics, and Siddhas Alike',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਧਰਤੀ ਅਰੁ ਆਕਾਸ ਮਹਿ ਦੁਇ ਤੂੰ ਬਰੀ ਅਬਧ ॥',
-      'ਖਟ ਦਰਸਨ ਸੰਸੇ ਪਰੇ ਅਰੁ ਚਉਰਾਸੀਹ ਸਿਧ ॥੨੦੨॥',
+ 'ਕਬੀਰ ਧਰਤੀ ਅਰੁ ਆਕਾਸ ਮਹਿ ਦੁਇ ਤੂੰ ਬਰੀ ਅਬਧ ॥',
+ 'ਖਟ ਦਰਸਨ ਸੰਸੇ ਪਰੇ ਅਰੁ ਚਉਰਾਸੀਹ ਸਿਧ ॥੨੦੨॥',
     ],
     moolDevanagari: [
-      'कबीर धरती अरु आकास महि दुइ तू बरी अबध ॥',
-      'खट दरसन संसे परे अरु चउरासीह सिध ॥२०२॥',
+ 'कबीर धरती अरु आकास महि दुइ तू बरी अबध ॥',
+ 'खट दरसन संसे परे अरु चउरासीह सिध ॥२०२॥',
     ],
     moolRoman: [
-      'Kabīr dhartī ar ākās mah dui tūūṅ barī abadh.',
-      'Khaṭ darsan sanse pare ar chaurāsīh sidh. ||202||',
+ 'Kabīr dhartī ar ākās mah dui tūūṅ barī abadh.',
+ 'Khaṭ darsan sanse pare ar chaurāsīh sidh. ||202||',
     ],
     shabdarth: [
       {
@@ -12843,16 +12843,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 203: Nothing Is Mine; Surrendering Yours Back to You Costs Me Nothing',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਮੇਰਾ ਮੁਝ ਮਹਿ ਕਿਛੁ ਨਹੀ ਜੋ ਕਿਛੁ ਹੈ ਸੋ ਤੇਰਾ ॥',
-      'ਤੇਰਾ ਤੁਝ ਕਉ ਸਉਪਤੇ ਕਿਆ ਲਾਗੈ ਮੇਰਾ ॥੨੦੩॥',
+ 'ਕਬੀਰ ਮੇਰਾ ਮੁਝ ਮਹਿ ਕਿਛੁ ਨਹੀ ਜੋ ਕਿਛੁ ਹੈ ਸੋ ਤੇਰਾ ॥',
+ 'ਤੇਰਾ ਤੁਝ ਕਉ ਸਉਪਤੇ ਕਿਆ ਲਾਗੈ ਮੇਰਾ ॥੨੦੩॥',
     ],
     moolDevanagari: [
-      'कबीर मेरा मुझ महि किछु नही जो किछु है सो तेरा ॥',
-      'तेरा तुझ कउ सउपते किआ लागै मेरा ॥२०३॥',
+ 'कबीर मेरा मुझ महि किछु नही जो किछु है सो तेरा ॥',
+ 'तेरा तुझ कउ सउपते किआ लागै मेरा ॥२०३॥',
     ],
     moolRoman: [
-      'Kabīr merā mujh mah kichh nahī jo kichh hai so terā.',
-      'Terā tujh kau saupte kiā lāgai merā. ||203||',
+ 'Kabīr merā mujh mah kichh nahī jo kichh hai so terā.',
+ 'Terā tujh kau saupte kiā lāgai merā. ||203||',
     ],
     shabdarth: [
       {
@@ -12916,16 +12916,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 204: Chanting "You, You", I Have Become You; Ego Dissolved Everywhere',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਤੂੰ ਤੂੰ ਕਰਤਾ ਤੂ ਹੂਆ ਮੁਝ ਮਹਿ ਰਹਾ ਨ ਹੂੰ ॥',
-      'ਜਬ ਆਪਾ ਪਰ ਕਾ ਮਿਟਿ ਗਇਆ ਜਤ ਦੇਖਉ ਤਤ ਤੂ ॥੨੦੪॥',
+ 'ਕਬੀਰ ਤੂੰ ਤੂੰ ਕਰਤਾ ਤੂ ਹੂਆ ਮੁਝ ਮਹਿ ਰਹਾ ਨ ਹੂੰ ॥',
+ 'ਜਬ ਆਪਾ ਪਰ ਕਾ ਮਿਟਿ ਗਇਆ ਜਤ ਦੇਖਉ ਤਤ ਤੂ ॥੨੦੪॥',
     ],
     moolDevanagari: [
-      'कबीर तू तू करता तू हूआ मुझ महि रहा न हूं ॥',
-      'जब आपा पर का मिटि गइआ जत देखउ तत तू ॥२०४॥',
+ 'कबीर तू तू करता तू हूआ मुझ महि रहा न हूं ॥',
+ 'जब आपा पर का मिटि गइआ जत देखउ तत तू ॥२०४॥',
     ],
     moolRoman: [
-      'Kabīr tūūṅ tūūṅ kartā tū hūā mujh mah rahā na hūūṅ.',
-      'Jab āpā par kā miṭ gaiā jat dekhau tat tū. ||204||',
+ 'Kabīr tūūṅ tūūṅ kartā tū hūā mujh mah rahā na hūūṅ.',
+ 'Jab āpā par kā miṭ gaiā jat dekhau tat tū. ||204||',
     ],
     shabdarth: [
       {
@@ -12989,16 +12989,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 205: Thinking Evil and Boasting Falsely; Departing Disappointed',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਬਿਕਾਰਹ ਚਿਤਵਤੇ ਝੂਠੇ ਕਰਤ ਗੁਮਾਨ ॥',
-      'ਮਨੋਰਥ ਕੋਇ ਨ ਪੂਰਿਓ ਚਾਲੇ ਊਠਿ ਨਿਰਾਸ ॥੨੦੫॥',
+ 'ਕਬੀਰ ਬਿਕਾਰਹ ਚਿਤਵਤੇ ਝੂਠੇ ਕਰਤ ਗੁਮਾਨ ॥',
+ 'ਮਨੋਰਥ ਕੋਇ ਨ ਪੂਰਿਓ ਚਾਲੇ ਊਠਿ ਨਿਰਾਸ ॥੨੦੫॥',
     ],
     moolDevanagari: [
-      'कबीर बिकारह चितवते झूठे करत गुमान ॥',
-      'मनोरथ कोइ न पूरिओ चाले ऊठि निरास ॥२०५॥',
+ 'कबीर बिकारह चितवते झूठे करत गुमान ॥',
+ 'मनोरथ कोइ न पूरिओ चाले ऊठि निरास ॥२०५॥',
     ],
     moolRoman: [
-      'Kabīr bikārah chitvate jhūṭhe karat gumān.',
-      'Manorath koi na pūrio chāle ūṭh nirās. ||205||',
+ 'Kabīr bikārah chitvate jhūṭhe karat gumān.',
+ 'Manorath koi na pūrio chāle ūṭh nirās. ||205||',
     ],
     shabdarth: [
       {
@@ -13062,16 +13062,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 206: Whoever Remembers God Is Peaceful; Protected by the Creator',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਹਰਿ ਕਾ ਸਿਮਰਨੁ ਜੋ ਕਰੈ ਸੋ ਸੁਖੀਆ ਸੰਸਾਰਿ ॥',
-      'ਇਤ ਉਤ ਕਤਹਿ ਨ ਡੋਲਈ ਜਿਸੁ ਰਾਖੈ ਸਿਰਜਨਹਾਰੁ ॥੨੦੬॥',
+ 'ਕਬੀਰ ਹਰਿ ਕਾ ਸਿਮਰਨੁ ਜੋ ਕਰੈ ਸੋ ਸੁਖੀਆ ਸੰਸਾਰਿ ॥',
+ 'ਇਤ ਉਤ ਕਤਹਿ ਨ ਡੋਲਈ ਜਿਸੁ ਰਾਖੈ ਸਿਰਜਨਹਾਰੁ ॥੨੦੬॥',
     ],
     moolDevanagari: [
-      'कबीर हरि का सिमरनु जो करै सो सुखीआ संसारि ॥',
-      'इत उत कतहि न डोलई जिसु राखै सिरजनहारु ॥२०६॥',
+ 'कबीर हरि का सिमरनु जो करै सो सुखीआ संसारि ॥',
+ 'इत उत कतहि न डोलई जिसु राखै सिरजनहारु ॥२०६॥',
     ],
     moolRoman: [
-      'Kabīr Har kā simran jo karai so sukhīā sansār.',
-      'It ut katah na ḍolaī jis rākhai Sirjanhār. ||206||',
+ 'Kabīr Har kā simran jo karai so sukhīā sansār.',
+ 'It ut katah na ḍolaī jis rākhai Sirjanhār. ||206||',
     ],
     shabdarth: [
       {
@@ -13127,16 +13127,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 207: Saved by the Satguru from the Press of Evil; Past Devotion Awakened',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਘਾਣੀ ਪੀੜਤੇ ਸਤਿਗੁਰ ਲੀਏ ਛਡਾਇ ॥',
-      'ਪਰਾ ਪੂਰਬਲੀ ਭਾਵਨੀ ਪਰਗਟੁ ਹੋਈ ਆਇ ॥੨੦੭॥',
+ 'ਕਬੀਰ ਘਾਣੀ ਪੀੜਤੇ ਸਤਿਗੁਰ ਲੀਏ ਛਡਾਇ ॥',
+ 'ਪਰਾ ਪੂਰਬਲੀ ਭਾਵਨੀ ਪਰਗਟੁ ਹੋਈ ਆਇ ॥੨੦੭॥',
     ],
     moolDevanagari: [
-      'कबीर घाणी पीड़ते सतिगुर लीए छडाइ ॥',
-      'परा पूरबली भावनी परगटु होई आइ ॥२०७॥',
+ 'कबीर घाणी पीड़ते सतिगुर लीए छडाइ ॥',
+ 'परा पूरबली भावनी परगटु होई आइ ॥२०७॥',
     ],
     moolRoman: [
-      'Kabīr ghāṇī pīṛte satgur līe chhaḍāe.',
-      'Parā pūrbalī bhāvnī pargaṭ hoī āe. ||207||',
+ 'Kabīr ghāṇī pīṛte satgur līe chhaḍāe.',
+ 'Parā pūrbalī bhāvnī pargaṭ hoī āe. ||207||',
     ],
     shabdarth: [
       {
@@ -13192,16 +13192,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 208: Delaying Devotion Accumulates Sins; Death Arrives Unexpectedly',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਟਾਲੈ ਟੋਲੈ ਦਿਨੁ ਗਇਆ ਬਿਆਜੁ ਬਢੰਤਉ ਜਾਇ ॥',
-      'ਨਾ ਹਰਿ ਭਜਿਓ ਨ ਖਤੁ ਫਟਿਓ ਕਾਲੁ ਪਹੂੰਚੋ ਆਇ ॥੨੦੮॥',
+ 'ਕਬੀਰ ਟਾਲੈ ਟੋਲੈ ਦਿਨੁ ਗਇਆ ਬਿਆਜੁ ਬਢੰਤਉ ਜਾਇ ॥',
+ 'ਨਾ ਹਰਿ ਭਜਿਓ ਨ ਖਤੁ ਫਟਿਓ ਕਾਲੁ ਪਹੂੰਚੋ ਆਇ ॥੨੦੮॥',
     ],
     moolDevanagari: [
-      'कबीर टालै टोलै दिनु गइआ बिआजु बढंतउ जाइ ॥',
-      'ना हरि भजिओ न खतु फटिओ कालु पहूंचो आइ ॥२०८॥',
+ 'कबीर टालै टोलै दिनु गइआ बिआजु बढंतउ जाइ ॥',
+ 'ना हरि भजिओ न खतु फटिओ कालु पहूंचो आइ ॥२०८॥',
     ],
     moolRoman: [
-      'Kabīr ṭālai ṭolai din gaiā biāj baḍhantau jāe.',
-      'Nā Har bhajio na khat faṭio kāl pahūṅcho āe. ||208||',
+ 'Kabīr ṭālai ṭolai din gaiā biāj baḍhantau jāe.',
+ 'Nā Har bhajio na khat faṭio kāl pahūṅcho āe. ||208||',
     ],
     shabdarth: [
       {
@@ -13265,19 +13265,19 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 209: Mahala 5 - Mind like a barking dog',
     },
     moolGurmukhi: [
-      'ਮਹਲਾ ੫ ॥',
-      'ਕਬੀਰ ਕੂਕਰੁ ਭਉਕਨਾ ਕਰੰਗ ਪਿਛੈ ਉਠਿ ਧਾਇ ॥',
-      'ਕਰਮੀ ਸਤਿਗੁਰੁ ਪਾਇਆ ਜਿਨਿ ਹਉ ਲੀਆ ਛਡਾਇ ॥੨੦੯॥',
+ 'ਮਹਲਾ ੫ ॥',
+ 'ਕਬੀਰ ਕੂਕਰੁ ਭਉਕਨਾ ਕਰੰਗ ਪਿਛੈ ਉਠਿ ਧਾਇ ॥',
+ 'ਕਰਮੀ ਸਤਿਗੁਰੁ ਪਾਇਆ ਜਿਨਿ ਹਉ ਲੀਆ ਛਡਾਇ ॥੨੦੯॥',
     ],
     moolDevanagari: [
-      'महला ५ ॥',
-      'कबीर कूकरु भउकना करंग पिछै उठि धाइ ॥',
-      'करमी सतिगुरु पाइआ जिनि हउ लीआ छडाइ ॥२०९॥',
+ 'महला ५ ॥',
+ 'कबीर कूकरु भउकना करंग पिछै उठि धाइ ॥',
+ 'करमी सतिगुरु पाइआ जिनि हउ लीआ छडाइ ॥२०९॥',
     ],
     moolRoman: [
-      'Mahalaa 5 ||',
-      'Kabeer kookar bhaukanaa karang pichhai uth dhai ||',
-      'Karamee satigur paaiaa jin hau leeaa chhadai ||209||',
+ 'Mahalaa 5 ||',
+ 'Kabeer kookar bhaukanaa karang pichhai uth dhai ||',
+ 'Karamee satigur paaiaa jin hau leeaa chhadai ||209||',
     ],
     shabdarth: [
       {
@@ -13349,19 +13349,19 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 210: Mahala 5 - Earth belongs to the Holy',
     },
     moolGurmukhi: [
-      'ਮਹਲਾ ੫ ॥',
-      'ਕਬੀਰ ਧਰਤੀ ਸਾਧ ਕੀ ਤਸਕਰ ਬੈਸਹਿ ਗਾਹਿ ॥',
-      'ਧਰਤੀ ਭਾਰਿ ਨ ਬਿਆਪਈ ਓਨ ਕਉ ਲਾਹੂ ਲਾਹਿ ॥੨੧੦॥',
+ 'ਮਹਲਾ ੫ ॥',
+ 'ਕਬੀਰ ਧਰਤੀ ਸਾਧ ਕੀ ਤਸਕਰ ਬੈਸਹਿ ਗਾਹਿ ॥',
+ 'ਧਰਤੀ ਭਾਰਿ ਨ ਬਿਆਪਈ ਓਨ ਕਉ ਲਾਹੂ ਲਾਹਿ ॥੨੧੦॥',
     ],
     moolDevanagari: [
-      'महला ५ ॥',
-      'कबीर धरती साध की तसकर बैसहि गाहि ॥',
-      'धरती भारि न बिअपई ओन कउ लाहू लाहि ॥२१०॥',
+ 'महला ५ ॥',
+ 'कबीर धरती साध की तसकर बैसहि गाहि ॥',
+ 'धरती भारि न बिअपई ओन कउ लाहू लाहि ॥२१०॥',
     ],
     moolRoman: [
-      'Mahalaa 5 ||',
-      'Kabeer dharatee saadh kee tasakar baisahi gaahi ||',
-      'Dharatee bhaar na biaapee on kau lahoo laahi ||210||',
+ 'Mahalaa 5 ||',
+ 'Kabeer dharatee saadh kee tasakar baisahi gaahi ||',
+ 'Dharatee bhaar na biaapee on kau lahoo laahi ||210||',
     ],
     shabdarth: [
       {
@@ -13433,19 +13433,19 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 211: Mahala 5 - Husk pounded for rice',
     },
     moolGurmukhi: [
-      'ਮਹਲਾ ੫ ॥',
-      'ਕਬੀਰ ਚਾਵਲ ਕਾਰਨੇ ਤੁਖ ਕਉ ਮੁਹਲੀ ਲਾਇ ॥',
-      'ਸੰਗਿ ਕੁਸੰਗੀ ਬੈਸਤੇ ਤਬ ਪੂਛੈ ਧਰਮ ਰਾਇ ॥੨੧੧॥',
+ 'ਮਹਲਾ ੫ ॥',
+ 'ਕਬੀਰ ਚਾਵਲ ਕਾਰਨੇ ਤੁਖ ਕਉ ਮੁਹਲੀ ਲਾਇ ॥',
+ 'ਸੰਗਿ ਕੁਸੰਗੀ ਬੈਸਤੇ ਤਬ ਪੂਛੈ ਧਰਮ ਰਾਇ ॥੨੧੧॥',
     ],
     moolDevanagari: [
-      'महला ५ ॥',
-      'कबीर चावल कारने तुख कउ मुहली लाइ ॥',
-      'संगि कुसंगी बैसते तब पूछै धरम राइ ॥२११॥',
+ 'महला ५ ॥',
+ 'कबीर चावल कारने तुख कउ मुहली लाइ ॥',
+ 'संगि कुसंगी बैसते तब पूछै धरम राइ ॥२११॥',
     ],
     moolRoman: [
-      'Mahalaa 5 ||',
-      'Kabeer chaaval kaarane tukh kau muhalee laai ||',
-      'Sang kusangee baisate tab poochhai dharam rai ||211||',
+ 'Mahalaa 5 ||',
+ 'Kabeer chaaval kaarane tukh kau muhalee laai ||',
+ 'Sang kusangee baisate tab poochhai dharam rai ||211||',
     ],
     shabdarth: [
       {
@@ -13517,16 +13517,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 212: Trilochan Ji asks Namdev Ji about Maya',
     },
     moolGurmukhi: [
-      'ਨਾਮਾ ਮਾਇਆ ਮੋਹਿਆ ਕਹੈ ਤਿਲੋਚਨੁ ਮੀਤ ॥',
-      'ਕਾਹੇ ਛੀਪਹੁ ਛਾਇਲੈ ਰਾਮ ਨ ਲਾਵਹੁ ਚੀਤੁ ॥੨੧੨॥',
+ 'ਨਾਮਾ ਮਾਇਆ ਮੋਹਿਆ ਕਹੈ ਤਿਲੋਚਨੁ ਮੀਤ ॥',
+ 'ਕਾਹੇ ਛੀਪਹੁ ਛਾਇਲੈ ਰਾਮ ਨ ਲਾਵਹੁ ਚੀਤੁ ॥੨੧੨॥',
     ],
     moolDevanagari: [
-      'नामा माइआ मोहिआ कहै तिलोचनु मीत ॥',
-      'काहे छीपहु छाइलै राम न लावहु चीतु ॥२१२॥',
+ 'नामा माइआ मोहिआ कहै तिलोचनु मीत ॥',
+ 'काहे छीपहु छाइलै राम न लावहु चीतु ॥२१२॥',
     ],
     moolRoman: [
-      'Naamaa maaiaa mohiaa kahai tilochan meet ||',
-      'Kaahe chheepahu chhailai raam na laavahu cheet ||212||',
+ 'Naamaa maaiaa mohiaa kahai tilochan meet ||',
+ 'Kaahe chheepahu chhailai raam na laavahu cheet ||212||',
     ],
     shabdarth: [
       {
@@ -13598,16 +13598,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 213: Namdev Ji replies - Hands to work, mind to God',
     },
     moolGurmukhi: [
-      'ਨਾਮਾ ਕਹੈ ਤਿਲੋਚਨਾ ਮੁਖ ਤੇ ਰਾਮੁ ਸੰਮਾਲੑਿ ॥',
-      'ਹਾਥ ਪਾਉ ਕਰਿ ਕਾਮੁ ਸਭੁ ਚੀਤੁ ਨਿਰੰਜਨ ਨਾਲਿ ॥੨੧੩॥',
+ 'ਨਾਮਾ ਕਹੈ ਤਿਲੋਚਨਾ ਮੁਖ ਤੇ ਰਾਮੁ ਸੰਮਾਲੑਿ ॥',
+ 'ਹਾਥ ਪਾਉ ਕਰਿ ਕਾਮੁ ਸਭੁ ਚੀਤੁ ਨਿਰੰਜਨ ਨਾਲਿ ॥੨੧੩॥',
     ],
     moolDevanagari: [
-      'नामा कहै तिलोचना मुख ते रामु सम्हालि ॥',
-      'हाथ पाउ करि कामु सभु चीतु निरंजन नालि ॥२१३॥',
+ 'नामा कहै तिलोचना मुख ते रामु सम्हालि ॥',
+ 'हाथ पाउ करि कामु सभु चीतु निरंजन नालि ॥२१३॥',
     ],
     moolRoman: [
-      'Naamaa kahai tilochanaa mukh te raam samhaal ||',
-      'Haath paau kar kaam sabh cheet niranjan naali ||213||',
+ 'Naamaa kahai tilochanaa mukh te raam samhaal ||',
+ 'Haath paau kar kaam sabh cheet niranjan naali ||213||',
     ],
     shabdarth: [
       {
@@ -13671,19 +13671,19 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 214: Mahala 5 - None is ours except the Creator',
     },
     moolGurmukhi: [
-      'ਮਹਲਾ ੫ ॥',
-      'ਕਬੀਰਾ ਹਮਰਾ ਕੋ ਨਹੀ ਹਮ ਕਿਸਹੂ ਕੇ ਨਾਹਿ ॥',
-      'ਜਿਨਿ ਇਹੁ ਰਚਨੁ ਰਚਾਇਆ ਤਿਸ ਹੀ ਮਾਹਿ ਸਮਾਹਿ ॥੨੧੪॥',
+ 'ਮਹਲਾ ੫ ॥',
+ 'ਕਬੀਰਾ ਹਮਰਾ ਕੋ ਨਹੀ ਹਮ ਕਿਸਹੂ ਕੇ ਨਾਹਿ ॥',
+ 'ਜਿਨਿ ਇਹੁ ਰਚਨੁ ਰਚਾਇਆ ਤਿਸ ਹੀ ਮਾਹਿ ਸਮਾਹਿ ॥੨੧੪॥',
     ],
     moolDevanagari: [
-      'महला ५ ॥',
-      'कबीरा हमारा को नही हम किसहू के नाहि ॥',
-      'जिनि इहु रचनु रचाइआ तिस ही माहि समाहि ॥२१४॥',
+ 'महला ५ ॥',
+ 'कबीरा हमारा को नही हम किसहू के नाहि ॥',
+ 'जिनि इहु रचनु रचाइआ तिस ही माहि समाहि ॥२१४॥',
     ],
     moolRoman: [
-      'Mahalaa 5 ||',
-      'Kabeeraa hamaraa ko nahee ham kisahoo ke naahi ||',
-      'Jin ihu rachan rachaiaa tis hee maah samaahi ||214||',
+ 'Mahalaa 5 ||',
+ 'Kabeeraa hamaraa ko nahee ham kisahoo ke naahi ||',
+ 'Jin ihu rachan rachaiaa tis hee maah samaahi ||214||',
     ],
     shabdarth: [
       {
@@ -13747,16 +13747,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 215: Flour dropped in mud is lost',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਕੀਚੜਿ ਆਟਾ ਗਿਰਿ ਪਰਿਆ ਕਿਛੂ ਨ ਆਇਓ ਹਾਥ ॥',
-      'ਪੀਸਤ ਪੀਸਤ ਚਾਬਿਆ ਸੋਈ ਨਿਬਹਿਆ ਸਾਥ ॥੨੧੫॥',
+ 'ਕਬੀਰ ਕੀਚੜਿ ਆਟਾ ਗਿਰਿ ਪਰਿਆ ਕਿਛੂ ਨ ਆਇਓ ਹਾਥ ॥',
+ 'ਪੀਸਤ ਪੀਸਤ ਚਾਬਿਆ ਸੋਈ ਨਿਬਹਿਆ ਸਾਥ ॥੨੧੫॥',
     ],
     moolDevanagari: [
-      'कबीर कीचड़ि आटा गिरि परिआ किछू न आइओ हाथ ॥',
-      'पीसत पीसत चाबिआ सोई निबहिआ साथ ॥२१५॥',
+ 'कबीर कीचड़ि आटा गिरि परिआ किछू न आइओ हाथ ॥',
+ 'पीसत पीसत चाबिआ सोई निबहिआ साथ ॥२१५॥',
     ],
     moolRoman: [
-      'Kabeer keechari aataa giri pariaa kichhoo na aaio haath ||',
-      'Peesat peesat chaabiaa soee nibhiaa saath ||215||',
+ 'Kabeer keechari aataa giri pariaa kichhoo na aaio haath ||',
+ 'Peesat peesat chaabiaa soee nibhiaa saath ||215||',
     ],
     shabdarth: [
       {
@@ -13828,16 +13828,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 216: Mind knows right yet commits sin',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਮਨੁ ਜਾਨੈ ਸਭ ਬਾਤ ਜਾਨਤ ਹੀ ਅਉਗਨੁ ਕਰੈ ॥',
-      'ਕਾਹੇ ਕੀ ਕੁਸਲਾਤ ਹਾਥਿ ਦੀਪੁ ਕੂਏ ਪਰੈ ॥੨੧੬॥',
+ 'ਕਬੀਰ ਮਨੁ ਜਾਨੈ ਸਭ ਬਾਤ ਜਾਨਤ ਹੀ ਅਉਗਨੁ ਕਰੈ ॥',
+ 'ਕਾਹੇ ਕੀ ਕੁਸਲਾਤ ਹਾਥਿ ਦੀਪੁ ਕੂਏ ਪਰੈ ॥੨੧੬॥',
     ],
     moolDevanagari: [
-      'कबीर मनु जानै सभ बात जानत ही अउगनु करै ॥',
-      'काहे की कुसलात हाथि दीपू कूए परै ॥२१६॥',
+ 'कबीर मनु जानै सभ बात जानत ही अउगनु करै ॥',
+ 'काहे की कुसलात हाथि दीपू कूए परै ॥२१६॥',
     ],
     moolRoman: [
-      'Kabeer man jaanai sabh baat jaanat hee augan karai ||',
-      'Kaahe kee kusalaat haathi deep kooe parai ||216||',
+ 'Kabeer man jaanai sabh baat jaanat hee augan karai ||',
+ 'Kaahe kee kusalaat haathi deep kooe parai ||216||',
     ],
     shabdarth: [
       {
@@ -13909,16 +13909,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 217: Bound in love with the All-Knowing Lord',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਲਾਗੀ ਪ੍ਰੀਤਿ ਸੁਜਾਨ ਸਿਉ ਬਰਜੈ ਲੋਗੁ ਅਜਾਨੁ ॥',
-      'ਤਾ ਸਿਉ ਟੂਟੀ ਕਿਉ ਬਨੈ ਜਾ ਕੇ ਜੀਅ ਪਰਾਨ ॥੨੧੭॥',
+ 'ਕਬੀਰ ਲਾਗੀ ਪ੍ਰੀਤਿ ਸੁਜਾਨ ਸਿਉ ਬਰਜੈ ਲੋਗੁ ਅਜਾਨੁ ॥',
+ 'ਤਾ ਸਿਉ ਟੂਟੀ ਕਿਉ ਬਨੈ ਜਾ ਕੇ ਜੀਅ ਪਰਾਨ ॥੨੧੭॥',
     ],
     moolDevanagari: [
-      'कबीर लागी प्रीति सुजान सिउ बरजै लोगु अजानु ॥',
-      'ता सिउ टूटी किउ बनै जा के जीअ परानु ॥२१७॥',
+ 'कबीर लागी प्रीति सुजान सिउ बरजै लोगु अजानु ॥',
+ 'ता सिउ टूटी किउ बनै जा के जीअ परानु ॥२१७॥',
     ],
     moolRoman: [
-      'Kabeer laagee preeti sujaan siu barjai log ajaan ||',
-      'Taa siu tootee kiu banai jaa ke jia paraan ||217||',
+ 'Kabeer laagee preeti sujaan siu barjai log ajaan ||',
+ 'Taa siu tootee kiu banai jaa ke jia paraan ||217||',
     ],
     shabdarth: [
       {
@@ -13990,16 +13990,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 218: Why do you waste your life building and decorating palaces?',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਕੋਠੇ ਮੰਡਪ ਹੇਤੁ ਕਰਿ ਕਾਹੇ ਮਰਹੁ ਸਵਾਰਿ ॥',
-      'ਕਾਰਜੁ ਸਾਢੇ ਤੀਨਿ ਹਥ ਘਨੀ ਤ ਪਉਨੇ ਚਾਰਿ ॥੨੧੮॥',
+ 'ਕਬੀਰ ਕੋਠੇ ਮੰਡਪ ਹੇਤੁ ਕਰਿ ਕਾਹੇ ਮਰਹੁ ਸਵਾਰਿ ॥',
+ 'ਕਾਰਜੁ ਸਾਢੇ ਤੀਨਿ ਹਥ ਘਨੀ ਤ ਪਉਨੇ ਚਾਰਿ ॥੨੧੮॥',
     ],
     moolDevanagari: [
-      'कबीर कोठे मंडप हेतु करि काहे मरहु सवारि ॥',
-      'कारजु साढे तीनि हथ घनी त पउने चारि ॥२१८॥',
+ 'कबीर कोठे मंडप हेतु करि काहे मरहु सवारि ॥',
+ 'कारजु साढे तीनि हथ घनी त पउने चारि ॥२१८॥',
     ],
     moolRoman: [
-      'Kabeer kothe mandap het kar kaahe marahu savaar ||',
-      'Kaaraj saadhe teen hath ghanee ta paune chaar ||218||',
+ 'Kabeer kothe mandap het kar kaahe marahu savaar ||',
+ 'Kaaraj saadhe teen hath ghanee ta paune chaar ||218||',
     ],
     shabdarth: [
       {
@@ -14071,16 +14071,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 219: What I plan, does not happen; what can my planning accomplish?',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਜੋ ਮੈ ਚਿਤਵਉ ਨਾ ਕਰੈ ਕਿਆ ਮੇਰੇ ਚਿਤਵੇ ਹੋਇ ॥',
-      'ਅਪਨਾ ਚਿਤਵਿਆ ਹਰਿ ਕਰੈ ਜੋ ਮੇਰੇ ਚਿਤਿ ਨ ਹੋਇ ॥੨੧੯॥',
+ 'ਕਬੀਰ ਜੋ ਮੈ ਚਿਤਵਉ ਨਾ ਕਰੈ ਕਿਆ ਮੇਰੇ ਚਿਤਵੇ ਹੋਇ ॥',
+ 'ਅਪਨਾ ਚਿਤਵਿਆ ਹਰਿ ਕਰੈ ਜੋ ਮੇਰੇ ਚਿਤਿ ਨ ਹੋਇ ॥੨੧੯॥',
     ],
     moolDevanagari: [
-      'कबीर जो मै चितवउ ना करै किआ मेरे चितवे होइ ॥',
-      'अपना चितविआ हरि करै जो मेरे चिति न होइ ॥२१९॥',
+ 'कबीर जो मै चितवउ ना करै किआ मेरे चितवे होइ ॥',
+ 'अपना चितविआ हरि करै जो मेरे चिति न होइ ॥२१९॥',
     ],
     moolRoman: [
-      'Kabeer jo mai chitvau naa karai kia mere chitve hoi ||',
-      'Apnaa chitviaa har karai jo mere chit na hoi ||219||',
+ 'Kabeer jo mai chitvau naa karai kia mere chitve hoi ||',
+ 'Apnaa chitviaa har karai jo mere chit na hoi ||219||',
     ],
     shabdarth: [
       {
@@ -14136,19 +14136,19 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 220: Guru Amar Das Ji - The Lord Himself guides our thoughts and grants peace.',
     },
     moolGurmukhi: [
-      'ਮਃ ੩ ॥',
-      'ਚਿੰਤਾ ਭਿ ਆਪਿ ਕਰਾਇਸੀ ਅਚਿੰਤ ਭਿ ਆਪੇ ਦੇਇ ॥',
-      'ਨਾਨਕ ਸੋ ਸਾਲਾਹੀਐ ਜਿ ਸਭਨਾ ਸਾਰ ਕਰੇਇ ॥੨੨੦॥',
+ 'ਮਃ ੩ ॥',
+ 'ਚਿੰਤਾ ਭਿ ਆਪਿ ਕਰਾਇਸੀ ਅਚਿੰਤ ਭਿ ਆਪੇ ਦੇਇ ॥',
+ 'ਨਾਨਕ ਸੋ ਸਾਲਾਹੀਐ ਜਿ ਸਭਨਾ ਸਾਰ ਕਰੇਇ ॥੨੨੦॥',
     ],
     moolDevanagari: [
-      'मः ३ ॥',
-      'चिंता भि आपि कराइसी अचिंत भि आपे देइ ॥',
-      'नानक सो सालाहीऐ जि सभना सार करेइ ॥२२०॥',
+ 'मः ३ ॥',
+ 'चिंता भि आपि कराइसी अचिंत भि आपे देइ ॥',
+ 'नानक सो सालाहीऐ जि सभना सार करेइ ॥२२०॥',
     ],
     moolRoman: [
-      'Mahalaa tija ||',
-      'Chintaa bhee aap karaisee achint bhee aape dei ||',
-      'Naanak so saalaaheeiai jise sabhnaa saar karei ||220||',
+ 'Mahalaa tija ||',
+ 'Chintaa bhee aap karaisee achint bhee aape dei ||',
+ 'Naanak so saalaaheeiai jise sabhnaa saar karei ||220||',
     ],
     shabdarth: [
       {
@@ -14204,19 +14204,19 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 221: Guru Arjan Dev Ji - The mortal did not remember the Lord, and wandered in greed.',
     },
     moolGurmukhi: [
-      'ਮਃ ੫ ॥',
-      'ਕਬੀਰ ਰਾਮੁ ਨ ਚੇਤਿਓ ਫਿਰਿਆ ਲਾਲਚ ਮਾਹਿ ॥',
-      'ਪਾਪ ਕਰੰਤਾ ਮਰਿ ਗਇਆ ਅਉਧ ਪੁਨੀ ਖਿਨ ਮਾਹਿ ॥੨੨੧॥',
+ 'ਮਃ ੫ ॥',
+ 'ਕਬੀਰ ਰਾਮੁ ਨ ਚੇਤਿਓ ਫਿਰਿਆ ਲਾਲਚ ਮਾਹਿ ॥',
+ 'ਪਾਪ ਕਰੰਤਾ ਮਰਿ ਗਇਆ ਅਉਧ ਪੁਨੀ ਖਿਨ ਮਾਹਿ ॥੨੨੧॥',
     ],
     moolDevanagari: [
-      'मः ५ ॥',
-      'कबीर रामु न चेतिओ फिरिआ लालच माहि ॥',
-      'पाप करंता मरि गइआ अउध पुनी खिन माहि ॥२२१॥',
+ 'मः ५ ॥',
+ 'कबीर रामु न चेतिओ फिरिआ लालच माहि ॥',
+ 'पाप करंता मरि गइआ अउध पुनी खिन माहि ॥२२१॥',
     ],
     moolRoman: [
-      'Mahalaa panjva ||',
-      'Kabeer raamu na chetio firiaa laalach maahi ||',
-      'Paap karantaa mari gaiaa audh punee khin maahi ||221||',
+ 'Mahalaa panjva ||',
+ 'Kabeer raamu na chetio firiaa laalach maahi ||',
+ 'Paap karantaa mari gaiaa audh punee khin maahi ||221||',
     ],
     shabdarth: [
       {
@@ -14272,16 +14272,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 222: This body is a fragile clay pot, made of raw elements.',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਕਾਇਆ ਕਾਚੀ ਕਾਰਵੀ ਕੇਵਲ ਕਾਚੀ ਧਾਤੁ ॥',
-      'ਸਾਬਤੁ ਰਖਹਿ ਤ ਰਾਮ ਭਜੁ ਨਾਹਿ ਨ ਬਿਨਠੀ ਬਾਤ ॥੨੨੨॥',
+ 'ਕਬੀਰ ਕਾਇਆ ਕਾਚੀ ਕਾਰਵੀ ਕੇਵਲ ਕਾਚੀ ਧਾਤੁ ॥',
+ 'ਸਾਬਤੁ ਰਖਹਿ ਤ ਰਾਮ ਭਜੁ ਨਾਹਿ ਨ ਬਿਨਠੀ ਬਾਤ ॥੨੨੨॥',
     ],
     moolDevanagari: [
-      'कबीर काइआ काची कारवी केवल काची धातु ॥',
-      'साबतु रखहि त राम भजु नाहि न बिनठी बात ॥२२२॥',
+ 'कबीर काइआ काची कारवी केवल काची धातु ॥',
+ 'साबतु रखहि त राम भजु नाहि न बिनठी बात ॥२२२॥',
     ],
     moolRoman: [
-      'Kabeer kaaiaa kaachee kaaravee keval kaachee dhaatu ||',
-      'Saabatu rakhahi ta raam bhaju naahi na binathee baat ||222||',
+ 'Kabeer kaaiaa kaachee kaaravee keval kaachee dhaatu ||',
+ 'Saabatu rakhahi ta raam bhaju naahi na binathee baat ||222||',
     ],
     shabdarth: [
       {
@@ -14337,16 +14337,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 223: Cry out the Name of Keshav; do not sleep in heedlessness.',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਕੇਸੋ ਕੇਸੋ ਕੂਕੀਐ ਨ ਸੋਈਐ ਅਸਾਰ ॥',
-      'ਰਾਤਿ ਦਿਵਸ ਕੇ ਕੂਕਨੇ ਕਬਹੂ ਕੇ ਸੁਨੈ ਪੁਕਾਰ ॥੨੨੩॥',
+ 'ਕਬੀਰ ਕੇਸੋ ਕੇਸੋ ਕੂਕੀਐ ਨ ਸੋਈਐ ਅਸਾਰ ॥',
+ 'ਰਾਤਿ ਦਿਵਸ ਕੇ ਕੂਕਨੇ ਕਬਹੂ ਕੇ ਸੁਨੈ ਪੁਕਾਰ ॥੨੨੩॥',
     ],
     moolDevanagari: [
-      'कबीर केसो केसो कूकीऐ न सोईऐ असार ॥',
-      'राति दिवस के कूकने कबहू के सुनै पुकार ॥२२३॥',
+ 'कबीर केसो केसो कूकीऐ न सोईऐ असार ॥',
+ 'राति दिवस के कूकने कबहू के सुनै पुकार ॥२२३॥',
     ],
     moolRoman: [
-      'Kabeer keso keso kookeeai na soeeai asaar ||',
-      'Raati divas ke kookane kabahoo ke sunai pukaar ||223||',
+ 'Kabeer keso keso kookeeai na soeeai asaar ||',
+ 'Raati divas ke kookane kabahoo ke sunai pukaar ||223||',
     ],
     shabdarth: [
       {
@@ -14402,16 +14402,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 224: This body is like a dense banana forest, and the mind is an intoxicated elephant.',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਕਾਇਆ ਕਜਲੀ ਬਨੁ ਭਇਆ ਮਨੁ ਕੁੰਚਰੁ ਮਯ ਮੰਤੁ ॥',
-      'ਅੰਕਸੁ ਗਾਨੁ ਰਤਨੁ ਹੈ ਖੇਵਟੁ ਬਿਰਲਾ ਸੰਤੁ ॥...',
+ 'ਕਬੀਰ ਕਾਇਆ ਕਜਲੀ ਬਨੁ ਭਇਆ ਮਨੁ ਕੁੰਚਰੁ ਮਯ ਮੰਤੁ ॥',
+ 'ਅੰਕਸੁ ਗਾਨੁ ਰਤਨੁ ਹੈ ਖੇਵਟੁ ਬਿਰਲਾ ਸੰਤੁ ॥...',
     ],
     moolDevanagari: [
-      'कबीर काइआ कजली बनु भइआ मनु कुंचरु मय मंतु ॥',
-      'अंकसु गानु रतनु है खेवटु बिरला संतु ॥२२४॥',
+ 'कबीर काइआ कजली बनु भइआ मनु कुंचरु मय मंतु ॥',
+ 'अंकसु गानु रतनु है खेवटु बिरला संतु ॥२२४॥',
     ],
     moolRoman: [
-      'Kabeer kaaiaa kajalee banu bhaiaa manu kuncharu may mantu ||',
-      'Ankasu gaanu ratanu hai khevatu birlaa santu ||224||',
+ 'Kabeer kaaiaa kajalee banu bhaiaa manu kuncharu may mantu ||',
+ 'Ankasu gaanu ratanu hai khevatu birlaa santu ||224||',
     ],
     shabdarth: [
       {
@@ -14483,16 +14483,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 225: The Lord\'s Name is a priceless jewel; keep it in the purse of your mouth.',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਰਾਮ ਰਤਨੁ ਮੁਖੁ ਕੋਥਰੀ ਪਾਰਖ ਆਗੈ ਖੋਲਿ ॥',
-      'ਕੋਈ ਆਇ ਮਿਲੈਗੋ ਗਾਹਕੀ ਲੇ ਗੋ ਮਹਗੇ ਮੋਲਿ ॥੨੨੫॥',
+ 'ਕਬੀਰ ਰਾਮ ਰਤਨੁ ਮੁਖੁ ਕੋਥਰੀ ਪਾਰਖ ਆਗੈ ਖੋਲਿ ॥',
+ 'ਕੋਈ ਆਇ ਮਿਲੈਗੋ ਗਾਹਕੀ ਲੇ ਗੋ ਮਹਗੇ ਮੋਲਿ ॥੨੨੫॥',
     ],
     moolDevanagari: [
-      'कबीर राम रतनु मुखु कोथरी पारख आगै खोलि ॥',
-      'कोई आइ मिलैगो गाहकी ले गो महगे मोलि ॥२२५॥',
+ 'कबीर राम रतनु मुखु कोथरी पारख आगै खोलि ॥',
+ 'कोई आइ मिलैगो गाहकी ले गो महगे मोलि ॥२२५॥',
     ],
     moolRoman: [
-      'Kabeer raam ratanu mukhu kotharee paarakh aagai kholi ||',
-      'Koee aai milaigo gaahakee le go mahage moli ||225||',
+ 'Kabeer raam ratanu mukhu kotharee paarakh aagai kholi ||',
+ 'Koee aai milaigo gaahakee le go mahage moli ||225||',
     ],
     shabdarth: [
       {
@@ -14548,16 +14548,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 226: The mortal did not recognize the Lord\'s Name, and fed his large family.',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਰਾਮ ਨਾਮੁ ਜਾਨਿਓ ਨਹੀਂ ਪਾਲਿਓ ਕਟਕੁ ਕੁਟੰਬੁ ॥',
-      'ਧੰਧੇ ਹੀ ਮਹਿ ਮਰਿ ਗਇਓ ਬਾਹਰਿ ਭਈ ਨ ਬੰਬ ॥੨੨੬॥',
+ 'ਕਬੀਰ ਰਾਮ ਨਾਮੁ ਜਾਨਿਓ ਨਹੀਂ ਪਾਲਿਓ ਕਟਕੁ ਕੁਟੰਬੁ ॥',
+ 'ਧੰਧੇ ਹੀ ਮਹਿ ਮਰਿ ਗਇਓ ਬਾਹਰਿ ਭਈ ਨ ਬੰਬ ॥੨੨੬॥',
     ],
     moolDevanagari: [
-      'कबीर राम नामु जानिओ नहीं पालिओ कटकु कुट्मबु ॥',
-      'धंधे ही महि मरि गइओ बाहरि भई न बंब ॥२२६॥',
+ 'कबीर राम नामु जानिओ नहीं पालिओ कटकु कुट्मबु ॥',
+ 'धंधे ही महि मरि गइओ बाहरि भई न बंब ॥२२६॥',
     ],
     moolRoman: [
-      'Kabeer raam naamu jaanio nahee paalio kataku kutambu ||',
-      'Dhandhe hee mahi mari gaio baahari bhee na bamb ||226||',
+ 'Kabeer raam naamu jaanio nahee paalio kataku kutambu ||',
+ 'Dhandhe hee mahi mari gaio baahari bhee na bamb ||226||',
     ],
     shabdarth: [
       {
@@ -14613,16 +14613,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 227: In the blinking of an eye, moments of life pass away.',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਆਖੀ ਕੇਰੇ ਮਾਟੁਕੇ ਪਲੁ ਪਲੁ ਗਈ ਬਿਹਾਇ ॥',
-      'ਮਨੁ ਜੰਜਾਲੁ ਨ ਛੋਡਈ ਜਮ ਦੀਆ ਦਮਾਮਾ ਆਇ ॥੨੨੭॥',
+ 'ਕਬੀਰ ਆਖੀ ਕੇਰੇ ਮਾਟੁਕੇ ਪਲੁ ਪਲੁ ਗਈ ਬਿਹਾਇ ॥',
+ 'ਮਨੁ ਜੰਜਾਲੁ ਨ ਛੋਡਈ ਜਮ ਦੀਆ ਦਮਾਮਾ ਆਇ ॥੨੨੭॥',
     ],
     moolDevanagari: [
-      'कबीर आखी केरे माटुके पलु पलु गई बिहाइ ॥',
-      'मनु जंजालु न छोडई जम दीआ दमामा आइ ॥२२७॥',
+ 'कबीर आखी केरे माटुके पलु पलु गई बिहाइ ॥',
+ 'मनु जंजालु न छोडई जम दीआ दमामा आइ ॥२२७॥',
     ],
     moolRoman: [
-      'Kabeer aakhee kere maatuke palu palu gee bihaai ||',
-      'Manu janjaalu na dhodai jam deeaa damaamaa aai ||227||',
+ 'Kabeer aakhee kere maatuke palu palu gee bihaai ||',
+ 'Manu janjaalu na dhodai jam deeaa damaamaa aai ||227||',
     ],
     shabdarth: [
       {
@@ -14678,16 +14678,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 228: The Lord is the tree, and detached devotion is the fruit.',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਤਰਵਰ ਰੂਪੀ ਰਾਮੁ ਹੈ ਫਲ ਰੂਪੀ ਬੈਰਾਗੁ ॥',
-      'ਛਾਇਆ ਰੂਪੀ ਸਾਧੁ ਹੈ ਜਿਨਿ ਤਜਿਆ ਬਾਦੁ ਬਿਬਾਦੁ ॥੨੨੮॥',
+ 'ਕਬੀਰ ਤਰਵਰ ਰੂਪੀ ਰਾਮੁ ਹੈ ਫਲ ਰੂਪੀ ਬੈਰਾਗੁ ॥',
+ 'ਛਾਇਆ ਰੂਪੀ ਸਾਧੁ ਹੈ ਜਿਨਿ ਤਜਿਆ ਬਾਦੁ ਬਿਬਾਦੁ ॥੨੨੮॥',
     ],
     moolDevanagari: [
-      'कबीर तरवर रूपी रामु है फल रूपी बैरागु ॥',
-      'छाइआ रूपी साधु है जिनि तजिआ बादु बिबादु ॥२२८॥',
+ 'कबीर तरवर रूपी रामु है फल रूपी बैरागु ॥',
+ 'छाइआ रूपी साधु है जिनि तजिआ बादु बिबादु ॥२२८॥',
     ],
     moolRoman: [
-      'Kabeer taravar roopee raamu hai fal roopee bairaagu ||',
-      'Chhaiaa roopee saadhu hai jini tajiaa baadu bibaadu ||228||',
+ 'Kabeer taravar roopee raamu hai fal roopee bairaagu ||',
+ 'Chhaiaa roopee saadhu hai jini tajiaa baadu bibaadu ||228||',
     ],
     shabdarth: [
       {
@@ -14743,16 +14743,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 229: Sow such a seed of devotion which bears fruit all twelve months.',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਐਸਾ ਬੀਜੁ ਬੋਇ ਬਾਰਹ ਮਾਸ ਫਲੰਤ ॥',
-      'ਸੀਤਲ ਛਾਇਆ ਗਹਿਰ ਫਲ ਪੰਖੀ ਕੇਲ ਕਰੰਤ ॥੨੨੯॥',
+ 'ਕਬੀਰ ਐਸਾ ਬੀਜੁ ਬੋਇ ਬਾਰਹ ਮਾਸ ਫਲੰਤ ॥',
+ 'ਸੀਤਲ ਛਾਇਆ ਗਹਿਰ ਫਲ ਪੰਖੀ ਕੇਲ ਕਰੰਤ ॥੨੨੯॥',
     ],
     moolDevanagari: [
-      'कबीर ऐसा बीजु बोइ बारह मास फलंत ॥',
-      'सीतल छाइआ गहिर फल पंखी केल करंत ॥२२९॥',
+ 'कबीर ऐसा बीजु बोइ बारह मास फलंत ॥',
+ 'सीतल छाइआ गहिर फल पंखी केल करंत ॥२२९॥',
     ],
     moolRoman: [
-      'Kabeer aisaa beeju boi baarah maas falant ||',
-      'Seetal chhaiaa gahira fal pankhee kel karant ||229||',
+ 'Kabeer aisaa beeju boi baarah maas falant ||',
+ 'Seetal chhaiaa gahira fal pankhee kel karant ||229||',
     ],
     shabdarth: [
       {
@@ -14808,16 +14808,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 230: The giver is the tree, and mercy is the fruit.',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਦਾਤਾ ਤਰਵਰੁ ਦਯਾ ਫਲੁ ਉਪਕਾਰੀ ਜੀਵੰਤ ॥',
-      'ਪੰਖੀ ਚਲੇ ਦਿਸਾਵਰੀ ਬਿਰਖਾ ਸੁਫਲ ਫਲੰਤ ॥੨੩੦॥',
+ 'ਕਬੀਰ ਦਾਤਾ ਤਰਵਰੁ ਦਯਾ ਫਲੁ ਉਪਕਾਰੀ ਜੀਵੰਤ ॥',
+ 'ਪੰਖੀ ਚਲੇ ਦਿਸਾਵਰੀ ਬਿਰਖਾ ਸੁਫਲ ਫਲੰਤ ॥੨੩੦॥',
     ],
     moolDevanagari: [
-      'कबीर दाता तरवरु दया फलु उपकारी जीवंत ॥',
-      'पंखी चले दिसावरी बिरखा सुफल फलंत ॥२३०॥',
+ 'कबीर दाता तरवरु दया फलु उपकारी जीवंत ॥',
+ 'पंखी चले दिसावरी बिरखा सुफल फलंत ॥२३०॥',
     ],
     moolRoman: [
-      'Kabeer daataa taravaru dayaa falu upakaaree jeevant ||',
-      'Pankhee chale disaavaree birakhaa sufal falant ||230||',
+ 'Kabeer daataa taravaru dayaa falu upakaaree jeevant ||',
+ 'Pankhee chale disaavaree birakhaa sufal falant ||230||',
     ],
     shabdarth: [
       {
@@ -14873,16 +14873,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 231: Blessed is the association of holy saints.',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਸਾਧੂ ਸੰਗੁ ਪਰਾਪਤੀ ਲਿਖਿਆ ਹੋਇ ਲਿਲਾਟ ॥',
-      'ਮੁਕਤਿ ਪਦਾਰਥੁ ਪਾਈਐ ਠਾਕ ਨ ਅਵਘਟ ਘਾਟ ॥੨੩੧॥',
+ 'ਕਬੀਰ ਸਾਧੂ ਸੰਗੁ ਪਰਾਪਤੀ ਲਿਖਿਆ ਹੋਇ ਲਿਲਾਟ ॥',
+ 'ਮੁਕਤਿ ਪਦਾਰਥੁ ਪਾਈਐ ਠਾਕ ਨ ਅਵਘਟ ਘਾਟ ॥੨੩੧॥',
     ],
     moolDevanagari: [
-      'कबीर साधू संगु परापती लिखिया होइ लीलाट ॥',
-      'मुकति पदारथु पाईऐ ठाक न अवघट घाट ॥२३१॥',
+ 'कबीर साधू संगु परापती लिखिया होइ लीलाट ॥',
+ 'मुकति पदारथु पाईऐ ठाक न अवघट घाट ॥२३१॥',
     ],
     moolRoman: [
-      'Kabeer saadhoo sangu paraapatee likhiaa hoi lilaat ||',
-      'Mukati padaarathu paaeeai thaak na avaghat ghaat ||231||',
+ 'Kabeer saadhoo sangu paraapatee likhiaa hoi lilaat ||',
+ 'Mukati padaarathu paaeeai thaak na avaghat ghaat ||231||',
     ],
     shabdarth: [
       {
@@ -14938,16 +14938,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 232: A single moment in communion with the saints is supreme.',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਏਕ ਘੜੀ ਆਧੀ ਘਰੀ ਆਧੀ ਹੂੰ ਤੇ ਆਧ ॥',
-      'ਭਗਤਨ ਸੇਤੀ ਗੋਸਟੇ ਜੋ ਕੀਨੇ ਸੋ ਲਾਭ ॥੨੩੨॥',
+ 'ਕਬੀਰ ਏਕ ਘੜੀ ਆਧੀ ਘਰੀ ਆਧੀ ਹੂੰ ਤੇ ਆਧ ॥',
+ 'ਭਗਤਨ ਸੇਤੀ ਗੋਸਟੇ ਜੋ ਕੀਨੇ ਸੋ ਲਾਭ ॥੨੩੨॥',
     ],
     moolDevanagari: [
-      'कबीर एक घड़ी आधी घरी आधी हूं ते आध ॥',
-      'भगतन सेती गोसटे जो कीने सो लाभ ॥२३२॥',
+ 'कबीर एक घड़ी आधी घरी आधी हूं ते आध ॥',
+ 'भगतन सेती गोसटे जो कीने सो लाभ ॥२३२॥',
     ],
     moolRoman: [
-      'Kabeer ek ghadee aadhee gharee aadhee hoon te aadh ||',
-      'Bhagatan seetee goste jo keene so laabh ||232||',
+ 'Kabeer ek ghadee aadhee gharee aadhee hoon te aadh ||',
+ 'Bhagatan seetee goste jo keene so laabh ||232||',
     ],
     shabdarth: [
       {
@@ -15003,16 +15003,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 233: Intoxicants and vices destroy all spiritual merit.',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਭਾਂਗ ਮਾਛੁਲੀ ਸੁਰਾ ਪਾਨਿ ਜੋ ਜੋ ਪ੍ਰਾਨੀ ਖਾਂਹਿ ॥',
-      'ਤੀਰਥ ਬਰਤ ਨੇਮ ਕੀਏ ਤੇ ਸਭੈ ਰਸਾਤਲਿ ਜਾਂਹਿ ॥੨੩੩॥',
+ 'ਕਬੀਰ ਭਾਂਗ ਮਾਛੁਲੀ ਸੁਰਾ ਪਾਨਿ ਜੋ ਜੋ ਪ੍ਰਾਨੀ ਖਾਂਹਿ ॥',
+ 'ਤੀਰਥ ਬਰਤ ਨੇਮ ਕੀਏ ਤੇ ਸਭੈ ਰਸਾਤਲਿ ਜਾਂਹਿ ॥੨੩੩॥',
     ],
     moolDevanagari: [
-      'कबीर भांग माछुली सुरा पानि जो जो प्रानी खांहि ॥',
-      'तीरथ बरत नेम कीए ते सभै रसातलि जांहि ॥२३३॥',
+ 'कबीर भांग माछुली सुरा पानि जो जो प्रानी खांहि ॥',
+ 'तीरथ बरत नेम कीए ते सभै रसातलि जांहि ॥२३३॥',
     ],
     moolRoman: [
-      'Kabeer bhaang maachhulee suraa paani jo jo praanee khaanhi ||',
-      'Teerath barat nem keee te sabhai rasaatali jaanhi ||233||',
+ 'Kabeer bhaang maachhulee suraa paani jo jo praanee khaanhi ||',
+ 'Teerath barat nem keee te sabhai rasaatali jaanhi ||233||',
     ],
     shabdarth: [
       {
@@ -15068,16 +15068,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 234: Keeping eyes lowered, I cherish my beloved Lord within.',
     },
     moolGurmukhi: [
-      'ਨੀਚੇ ਲੋਇਨ ਕਰਿ ਰਹਉ ਲੇ ਸਾਜਨ ਘਟ ਮਾਹਿ ॥',
-      'ਸਭ ਰਸ ਖੇਲਉ ਪੀਅ ਸਉ ਕਿਸੀ ਲਖਾਵਉ ਨਾਹਿ ॥੨੩੪॥',
+ 'ਨੀਚੇ ਲੋਇਨ ਕਰਿ ਰਹਉ ਲੇ ਸਾਜਨ ਘਟ ਮਾਹਿ ॥',
+ 'ਸਭ ਰਸ ਖੇਲਉ ਪੀਅ ਸਉ ਕਿਸੀ ਲਖਾਵਉ ਨਾਹਿ ॥੨੩੪॥',
     ],
     moolDevanagari: [
-      'नीचे लोइन करि रहउ ले साजन घट माहि ॥',
-      'सभ रस खेलउ पीअ सउ किसी लखावउ नाहि ॥२३४॥',
+ 'नीचे लोइन करि रहउ ले साजन घट माहि ॥',
+ 'सभ रस खेलउ पीअ सउ किसी लखावउ नाहि ॥२३४॥',
     ],
     moolRoman: [
-      'Neeche loin kari rahau le saajan ghat maahi ||',
-      'Sabh ras khelau peea sau kisee lakhaavau naahi ||234||',
+ 'Neeche loin kari rahau le saajan ghat maahi ||',
+ 'Sabh ras khelau peea sau kisee lakhaavau naahi ||234||',
     ],
     shabdarth: [
       {
@@ -15133,16 +15133,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 235: My soul gazes at You all eight watches of the day.',
     },
     moolGurmukhi: [
-      'ਆਠ ਜਾਮ ਚਉਸਠਿ ਘਰੀ ਤੁਅ ਨਿਰਖਤ ਰਹੈ ਜੀਉ ॥',
-      'ਨੀਚੇ ਲੋਇਨ ਕਿਉ ਕਰਉ ਸਭ ਘਟ ਦੇਖਉ ਪੀਉ ॥੨੩੫॥',
+ 'ਆਠ ਜਾਮ ਚਉਸਠਿ ਘਰੀ ਤੁਅ ਨਿਰਖਤ ਰਹੈ ਜੀਉ ॥',
+ 'ਨੀਚੇ ਲੋਇਨ ਕਿਉ ਕਰਉ ਸਭ ਘਟ ਦੇਖਉ ਪੀਉ ॥੨੩੫॥',
     ],
     moolDevanagari: [
-      'आठ जाम चउसठि घरी तुअ निरखत रहै जीउ ॥',
-      'नीचे लोइन किउ करउ सभ घट देखउ पीउ ॥२३५॥',
+ 'आठ जाम चउसठि घरी तुअ निरखत रहै जीउ ॥',
+ 'नीचे लोइन किउ करउ सभ घट देखउ पीउ ॥२३५॥',
     ],
     moolRoman: [
-      'Aath jaam chausathi gharee tua nirakhat rahai jeeu ||',
-      'Neeche loin kiu karau sabh ghat dekhau peeu ||235||',
+ 'Aath jaam chausathi gharee tua nirakhat rahai jeeu ||',
+ 'Neeche loin kiu karau sabh ghat dekhau peeu ||235||',
     ],
     shabdarth: [
       {
@@ -15198,16 +15198,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 236: The soul and the Beloved are indistinguishably one.',
     },
     moolGurmukhi: [
-      'ਸੁਨੁ ਸਖੀ ਪੀਅ ਮਹਿ ਜੀਉ ਬਸੈ ਜੀਅ ਮਹਿ ਬਸੈ ਕਿ ਪੀਉ ॥',
-      'ਜੀਉ ਪੀਉ ਬੂਝਉ ਨਹੀ ਘਟ ਮਹਿ ਜੀਉ ਕਿ ਪੀਉ ॥੨੩੬॥',
+ 'ਸੁਨੁ ਸਖੀ ਪੀਅ ਮਹਿ ਜੀਉ ਬਸੈ ਜੀਅ ਮਹਿ ਬਸੈ ਕਿ ਪੀਉ ॥',
+ 'ਜੀਉ ਪੀਉ ਬੂਝਉ ਨਹੀ ਘਟ ਮਹਿ ਜੀਉ ਕਿ ਪੀਉ ॥੨੩੬॥',
     ],
     moolDevanagari: [
-      'सुनु सखी पीअ महि जीउ बसै जीअ महि बसै कि पीउ ॥',
-      'जीउ पीउ बूझउ नही घट महि जीउ कि पीउ ॥२३६॥',
+ 'सुनु सखी पीअ महि जीउ बसै जीअ महि बसै कि पीउ ॥',
+ 'जीउ पीउ बूझउ नही घट महि जीउ कि पीउ ॥२३६॥',
     ],
     moolRoman: [
-      'Sunu sakhee peea mahi jeeu basai jeea mahi basai ki peeu ||',
-      'Jeeu peeu boojhau nahee ghat mahi jeeu ki peeu ||236||',
+ 'Sunu sakhee peea mahi jeeu basai jeea mahi basai ki peeu ||',
+ 'Jeeu peeu boojhau nahee ghat mahi jeeu ki peeu ||236||',
     ],
     shabdarth: [
       {
@@ -15262,16 +15262,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 237: The true teacher is one who knows the Divine, not just rituals.',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਬਾਮਨੁ ਗੁਰੂ ਹੈ ਜਗਤ ਕਾ ਭਗਤਨ ਕਾ ਗੁਰੁ ਨਾਹਿ ॥',
-      'ਅਰਝਿ ਉਰਝਿ ਕੈ ਪਚਿ ਮੁਆ ਚਾਰਉ ਬੇਦਹੁ ਮਾਹਿ ॥੨੩੭॥',
+ 'ਕਬੀਰ ਬਾਮਨੁ ਗੁਰੂ ਹੈ ਜਗਤ ਕਾ ਭਗਤਨ ਕਾ ਗੁਰੁ ਨਾਹਿ ॥',
+ 'ਅਰਝਿ ਉਰਝਿ ਕੈ ਪਚਿ ਮੁਆ ਚਾਰਉ ਬੇਦਹੁ ਮਾਹਿ ॥੨੩੭॥',
     ],
     moolDevanagari: [
-      'कबीर बामनु गुरू है जगत का भगतन का गुरू नाहि ॥',
-      'अरझि उरझि कै पचि मूआ चारउ बेदहु माहि ॥२३७॥',
+ 'कबीर बामनु गुरू है जगत का भगतन का गुरू नाहि ॥',
+ 'अरझि उरझि कै पचि मूआ चारउ बेदहु माहि ॥२३७॥',
     ],
     moolRoman: [
-      'Kabeer baamanu guroo hai jagat kaa bhagatan kaa guru naahi ||',
-      'Arajhi urajhi kai pachi muaa chaarau bedahu maahi ||237||',
+ 'Kabeer baamanu guroo hai jagat kaa bhagatan kaa guru naahi ||',
+ 'Arajhi urajhi kai pachi muaa chaarau bedahu maahi ||237||',
     ],
     shabdarth: [
       {
@@ -15326,16 +15326,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 238: God is like sugar scattered in the sand; only the humble can find Him.',
     },
     moolGurmukhi: [
-      'ਹਰਿ ਹੈ ਖਾਂਡੁ ਰੇਤੁ ਮਹਿ ਬਿਖਰੀ ਹਾਥੀ ਚੁਨੀ ਨ ਜਾਇ ॥',
-      'ਕਹਿ ਕਬੀਰ ਗੁਰਿ ਭਲੀ ਬੁਝਾਈ ਕੀਟੀ ਹੋਇ ਕੈ ਖਾਇ ॥੨੩੮॥',
+ 'ਹਰਿ ਹੈ ਖਾਂਡੁ ਰੇਤੁ ਮਹਿ ਬਿਖਰੀ ਹਾਥੀ ਚੁਨੀ ਨ ਜਾਇ ॥',
+ 'ਕਹਿ ਕਬੀਰ ਗੁਰਿ ਭਲੀ ਬੁਝਾਈ ਕੀਟੀ ਹੋਇ ਕੈ ਖਾਇ ॥੨੩੮॥',
     ],
     moolDevanagari: [
-      'हरि है खांडु रेतु महि बिखरी हाथी चुनी न जाइ ॥',
-      'कहि कबीर गुरि भली बुझाई कीटी होय कै खाइ ॥२३८॥',
+ 'हरि है खांडु रेतु महि बिखरी हाथी चुनी न जाइ ॥',
+ 'कहि कबीर गुरि भली बुझाई कीटी होय कै खाइ ॥२३८॥',
     ],
     moolRoman: [
-      'Hari hai khaandu retu mahi bikharee haathee chunee na jaai ||',
-      'Kahi Kabeer guri bhalee bujhaaee keetee hoi kai khaai ||238||',
+ 'Hari hai khaandu retu mahi bikharee haathee chunee na jaai ||',
+ 'Kahi Kabeer guri bhalee bujhaaee keetee hoi kai khaai ||238||',
     ],
     shabdarth: [
       {
@@ -15390,16 +15390,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 239: If you desire the path of Divine Love, surrender your head.',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਜਉ ਤੁਹਿ ਸਾਧ ਪਿਰੰਮ ਕੀ ਸੀਸੁ ਕਾਟਿ ਕਰਿ ਗੋਇ ॥',
-      'ਖੇਲਤ ਖੇਲਤ ਹਾਲ ਕਰਿ ਜੋ ਕਿਛੁ ਹੋਇ ਤ ਹੋਇ ॥੨੩੯॥',
+ 'ਕਬੀਰ ਜਉ ਤੁਹਿ ਸਾਧ ਪਿਰੰਮ ਕੀ ਸੀਸੁ ਕਾਟਿ ਕਰਿ ਗੋਇ ॥',
+ 'ਖੇਲਤ ਖੇਲਤ ਹਾਲ ਕਰਿ ਜੋ ਕਿਛੁ ਹੋਇ ਤ ਹੋਇ ॥੨੩੯॥',
     ],
     moolDevanagari: [
-      'कबीर जउ तुहि साध पिरंम की सीसु काटि करि गोइ ॥',
-      'खेलत खेलत हाल करि जो किछु होइ त होइ ॥२३९॥',
+ 'कबीर जउ तुहि साध पिरंम की सीसु काटि करि गोइ ॥',
+ 'खेलत खेलत हाल करि जो किछु होइ त होइ ॥२३९॥',
     ],
     moolRoman: [
-      'Kabeer jau tuhi saadh piramm kee seesu kaati kari goi ||',
-      'Khelat khelat haal kari jo kichhu hoi ta hoi ||239||',
+ 'Kabeer jau tuhi saadh piramm kee seesu kaati kari goi ||',
+ 'Khelat khelat haal kari jo kichhu hoi ta hoi ||239||',
     ],
     shabdarth: [
       {
@@ -15454,16 +15454,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 240: Play the game of love with a perfected Guru.',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਜਉ ਤੁਹਿ ਸਾਧ ਪਿਰੰਮ ਕੀ ਪਾਕੇ ਸੇਤੀ ਖੇਲੁ ॥',
-      'ਕਾਚੀ ਸਰਸਉਂ ਪੇਲਿ ਕੈ ਨਾ ਖਲਿ ਭਈ ਨ ਤੇਲੁ ॥੨੪੦॥',
+ 'ਕਬੀਰ ਜਉ ਤੁਹਿ ਸਾਧ ਪਿਰੰਮ ਕੀ ਪਾਕੇ ਸੇਤੀ ਖੇਲੁ ॥',
+ 'ਕਾਚੀ ਸਰਸਉਂ ਪੇਲਿ ਕੈ ਨਾ ਖਲਿ ਭਈ ਨ ਤੇਲੁ ॥੨੪੦॥',
     ],
     moolDevanagari: [
-      'कबीर जउ तुहि साध पिरंम की पाके सेती खेलु ॥',
-      'काची सरसउं पेलि कै ना खलि भई न तेलु ॥२४०॥',
+ 'कबीर जउ तुहि साध पिरंम की पाके सेती खेलु ॥',
+ 'काची सरसउं पेलि कै ना खलि भई न तेलु ॥२४०॥',
     ],
     moolRoman: [
-      'Kabeer jau tuhi saadh piramm kee paake setee khelu ||',
-      'Kaachee sarasaun peli kai naa khali bhaee na telu ||240||',
+ 'Kabeer jau tuhi saadh piramm kee paake setee khelu ||',
+ 'Kaachee sarasaun peli kai naa khali bhaee na telu ||240||',
     ],
     shabdarth: [
       {
@@ -15526,16 +15526,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 241: Bhagat Namdev Ji - Without saints, how can the Lord be found?',
     },
     moolGurmukhi: [
-      'ਢੂੰਢਤ ਡੋਲਹਿ ਅੰਧ ਗਤਿ ਅਰੁ ਚੀਨਤ ਨਾਹੀ ਸੰਤ ॥',
-      'ਕਹਿ ਨਾਮਾ ਕਿਉ ਪਾਈਐ ਬਿਨੁ ਭਗਤਹੁ ਭਗਵੰਤੁ ॥੨੪੧॥',
+ 'ਢੂੰਢਤ ਡੋਲਹਿ ਅੰਧ ਗਤਿ ਅਰੁ ਚੀਨਤ ਨਾਹੀ ਸੰਤ ॥',
+ 'ਕਹਿ ਨਾਮਾ ਕਿਉ ਪਾਈਐ ਬਿਨੁ ਭਗਤਹੁ ਭਗਵੰਤੁ ॥੨੪੧॥',
     ],
     moolDevanagari: [
-      'ढूंढत डोलहि अंध गति अरु चीनत नाही संत ॥',
-      'कहि नामा किउ पाईऐ बिनु भगतहु भगवंतु ॥२४१॥',
+ 'ढूंढत डोलहि अंध गति अरु चीनत नाही संत ॥',
+ 'कहि नामा किउ पाईऐ बिनु भगतहु भगवंतु ॥२४१॥',
     ],
     moolRoman: [
-      'Dhoondhat dolahi andh gati aru cheenat naahee sant ||',
-      'Kahi Naamaa kiu paaeeai binu bhagatahu bhagavantu ||241||',
+ 'Dhoondhat dolahi andh gati aru cheenat naahee sant ||',
+ 'Kahi Naamaa kiu paaeeai binu bhagatahu bhagavantu ||241||',
     ],
     shabdarth: [
       {
@@ -15590,16 +15590,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 242: Bhagat Ravidas Ji - Abandoning the diamond of God\'s Name leads to misery.',
     },
     moolGurmukhi: [
-      'ਹਰਿ ਸੋ ਹੀਰਾ ਛਾਡਿ ਕੈ ਕਰਹਿ ਆਨ ਕੀ ਆਸ ॥',
-      'ਤੇ ਨਰ ਦੋਜਕ ਜਾਹਿਗੇ ਸਤਿ ਭਾਖੈ ਰਵਿਦਾਸ ॥੨੪੨॥',
+ 'ਹਰਿ ਸੋ ਹੀਰਾ ਛਾਡਿ ਕੈ ਕਰਹਿ ਆਨ ਕੀ ਆਸ ॥',
+ 'ਤੇ ਨਰ ਦੋਜਕ ਜਾਹਿਗੇ ਸਤਿ ਭਾਖੈ ਰਵਿਦਾਸ ॥੨੪੨॥',
     ],
     moolDevanagari: [
-      'हरि सो हीरा छाडि कै करहि आन की आस ॥',
-      'ते नर दोजक जाहिगे सति भाखै रविदास ॥२४२॥',
+ 'हरि सो हीरा छाडि कै करहि आन की आस ॥',
+ 'ते नर दोजक जाहिगे सति भाखै रविदास ॥२४२॥',
     ],
     moolRoman: [
-      'Hari so heeraa chhaadi kai karahi aan kee aas ||',
-      'Te nar dojak jaahige sati bhaakhai Ravidaas ||242||',
+ 'Hari so heeraa chhaadi kai karahi aan kee aas ||',
+ 'Te nar dojak jaahige sati bhaakhai Ravidaas ||242||',
     ],
     shabdarth: [
       {
@@ -15654,16 +15654,16 @@ export const SGGS_KABIR_VERSES_COLLECTION: SggsKabirVerse[] = [
       en: 'Salok 243: Practise righteousness in household or embrace true renunciation.',
     },
     moolGurmukhi: [
-      'ਕਬੀਰ ਜਉ ਗ੍ਰਿਹੁ ਕਰਹਿ ਤ ਧਰਮੁ ਕਰੁ ਨਾਹੀ ਤ ਕਰੁ ਬੈਰਾਗੁ ॥',
-      'ਬੈਰਾਗੀ ਬੰਧਨੁ ਕਰੈ ਤਾ ਕੋ ਬਡੋ ਅਭਾਗੁ ॥੨੪੩॥',
+ 'ਕਬੀਰ ਜਉ ਗ੍ਰਿਹੁ ਕਰਹਿ ਤ ਧਰਮੁ ਕਰੁ ਨਾਹੀ ਤ ਕਰੁ ਬੈਰਾਗੁ ॥',
+ 'ਬੈਰਾਗੀ ਬੰਧਨੁ ਕਰੈ ਤਾ ਕੋ ਬਡੋ ਅਭਾਗੁ ॥੨੪੩॥',
     ],
     moolDevanagari: [
-      'कबीर जउ ग्रिहु करहि त धरमु करु नाही त करु बैरागु ॥',
-      'बैरागी बंधनु करै ता को बडो अभागु ॥२४३॥',
+ 'कबीर जउ ग्रिहु करहि त धरमु करु नाही त करु बैरागु ॥',
+ 'बैरागी बंधनु करै ता को बडो अभागु ॥२४३॥',
     ],
     moolRoman: [
-      'Kabeer jau grihu karahi ta dharamu karu naahee ta karu bairaagu ||',
-      'Bairaagee bandhanu karai taa ko bado abhaagu ||243||',
+ 'Kabeer jau grihu karahi ta dharamu karu naahee ta karu bairaagu ||',
+ 'Bairaagee bandhanu karai taa ko bado abhaagu ||243||',
     ],
     shabdarth: [
       {

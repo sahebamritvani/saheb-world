@@ -202,10 +202,10 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
   );
   const [customTitle, setCustomTitle] = useState<string>('।। सत्यनाम ।।');
   const [customText, setCustomText] = useState<string>(
-    'कबीर मेरी सिमरनी रसना ऊपरि रामु ॥\nआदि जुगादी सगल भगत ता को सुखु बिस्रामु ॥'
+ 'कबीर मेरी सिमरनी रसना ऊपरि रामु ॥\nआदि जुगादी सगल भगत ता को सुखु बिस्रामु ॥'
   );
   const [customBhavarth, setCustomBhavarth] = useState<string>(
-    'मेरी रसना पर निरंतर राम नाम का वास है, यही मेरी सच्ची सिमरनी है। युगांतरों से समस्त भक्तों ने इसी से परम सुख पाया है।'
+ 'मेरी रसना पर निरंतर राम नाम का वास है, यही मेरी सच्ची सिमरनी है। युगांतरों से समस्त भक्तों ने इसी से परम सुख पाया है।'
   );
 
   const [overlayOpacity, setOverlayOpacity] = useState<number>(0.55);
@@ -244,7 +244,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
         ? incoming.moolRoman
         : incoming.moolDevanagari;
     setCustomTitle(
-      `${incoming.title?.[activeLang] || incoming.title?.hi || 'दैनिक हुकमनामा'} (${
+ `${incoming.title?.[activeLang] || incoming.title?.hi || 'दैनिक हुकमनामा'} (${
         activeLang === 'pb' ? 'ਅੰਗ' : activeLang === 'en' ? 'Ang' : 'अंग'
       } ${incoming.ang})`
     );
@@ -285,7 +285,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
               !isRawItemDeleted(
                 { id: v.id, title: v.title?.hi || v.moolDevanagari?.[0] || '' },
                 deletedSet8,
-                'slot-8-sggs',
+ 'slot-8-sggs',
                 idx
               )
           );
@@ -1245,7 +1245,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
           fileName: `SahebWorld_Nature_Wallpaper_${Date.now()}.png`,
         });
       },
-      'image/png',
+ 'image/png',
       0.95
     );
   };
@@ -1347,7 +1347,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
 
         const status = await downloadOrShareImage(
           previewResult,
-          'Saheb World Nature Wallpaper',
+ 'Saheb World Nature Wallpaper',
           shareText
         );
         setToastMessage(
@@ -1382,38 +1382,38 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
   };
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto pb-24">
+ <div className="space-y-6 max-w-7xl mx-auto pb-24">
       {/* Header Banner */}
-      <div
+ <div
         style={{
           background: 'linear-gradient(135deg, #1A0F03 0%, #4A280B 50%, #9E5B1A 100%)',
           color: '#FFFFFF',
         }}
         className="rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden text-white"
       >
-        <div className="relative z-10 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-200 text-xs font-serif font-bold">
-              <Sun className="w-4 h-4 text-amber-400" />
-              <span>
+ <div className="relative z-10 space-y-3">
+ <div className="flex flex-wrap items-center justify-between gap-2">
+ <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-200 text-xs font-serif font-bold">
+ <Sun className="w-4 h-4 text-amber-400" />
+ <span>
                 {activeLang === 'pb'
                   ? 'ਕੁਦਰਤ ਵਾਲਪੇਪਰ ਇੰਜਣ'
                   : activeLang === 'en'
                   ? 'Nature Wallpaper Engine'
                   : 'कुदरत वॉलपेपर इंजन'}
-              </span>
-            </div>
+ </span>
+ </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+ <div className="flex flex-wrap items-center gap-2">
               {/* Global Language Switcher */}
-              <div
+ <div
                 className="inline-flex items-center gap-1 p-1 rounded-xl bg-black/35 border border-amber-400/35 backdrop-blur-sm"
                 role="group"
                 aria-label="Global Language Switcher"
               >
-                <Languages className="w-3.5 h-3.5 text-amber-300 ml-1.5 mr-0.5 shrink-0" />
+ <Languages className="w-3.5 h-3.5 text-amber-300 ml-1.5 mr-0.5 shrink-0" />
                 {(['hi', 'pb', 'en'] as Language[]).map((langOpt) => (
-                  <button
+ <button
                     key={langOpt}
                     type="button"
                     onClick={() => {
@@ -1428,62 +1428,62 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                     }`}
                   >
                     {langOpt === 'hi' ? 'हिंदी' : langOpt === 'pb' ? 'ਪੰਜਾਬੀ' : 'English'}
-                  </button>
+ </button>
                 ))}
-              </div>
+ </div>
 
-            </div>
-          </div>
+ </div>
+ </div>
 
-          <h1 className="text-2xl sm:text-4xl font-black font-serif tracking-wide text-amber-100">
+ <h1 className="text-2xl sm:text-4xl font-black font-serif tracking-wide text-amber-100">
             {activeLang === 'pb'
               ? '🌿 ਕੁਦਰਤ ਵਾਲਪੇਪਰ ਅਤੇ ਡਿਜੀਟਲ ਚਿੱਤਰ ਕਾਰਡ ਜਨਰੇਟਰ'
               : activeLang === 'en'
               ? '🌿 Nature Wallpaper & Sacred Card Generator'
               : '🌿 कुदरत वॉलपेपर एवं डिजिटल चित्र कार्ड जनरेटर'}
-          </h1>
+ </h1>
 
-          <p className="text-xs sm:text-base text-amber-100/90 max-w-3xl leading-relaxed">
+ <p className="text-xs sm:text-base text-amber-100/90 max-w-3xl leading-relaxed">
             {activeLang === 'pb'
               ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀਆਂ ਪਾਵਨ ਸਾਖੀਆਂ, ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦੇ ਸਲੋਕ ਅਤੇ ਸਤਯਨਾਮ ਮਹਾਂਮੰਤਰ ਦੇ ਕੁਦਰਤੀ ਵਾਲਪੇਪਰ ਤਿਆਰ ਕਰੋ। ਮੋਬਾਈਲ (9:16), ਡੀਪੀ (1:1) ਤੇ ਡੈਸਕਟਾਪ (16:9) ਲਈ HD ਡਾਊਨਲੋਡ ਕਰੋ।'
               : activeLang === 'en'
               ? 'Create HD nature wallpapers of Satguru Kabir Saheb Sacred Sakhis, Sri Guru Granth Sahib Saloks, and Satyanaam Mantra for Mobile Lockscreen (9:16), DP (1:1), or Desktop (16:9).'
               : 'सतगुरु कबीर साहेब की पावन साखियों, श्री गुरु ग्रंथ साहिब के सलोक एवं सत्यनाम महामंत्र के प्राकृतिक वॉलपेपर तैयार करें। मोबाइल लॉक-स्क्रीन (9:16), प्रोफाइल डीपी (1:1) व डेस्कटॉप (16:9) के लिए HD डाउनलोड करें।'}
-          </p>
-        </div>
-      </div>
+ </p>
+ </div>
+ </div>
 
       {/* Main Studio Grid: Left Studio Controls vs Right Canvas Preview */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+ <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* LEFT COLUMN: CONTROLS (7 Cols) */}
-        <div
+ <div
           style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder, color: theme.textPrimary }}
           className="lg:col-span-7 space-y-5 p-5 sm:p-6 rounded-3xl border backdrop-blur-md shadow-lg text-xs"
         >
           {/* SECTION 1: PRESET BACKGROUND & CUSTOM PHOTO SELECTOR */}
-          <div className="space-y-3">
-            <div className="flex items-center justify-between">
-              <label className="font-bold text-sm font-serif text-amber-950 dark:text-amber-200 flex items-center gap-2">
-                <ImageIcon className="w-4 h-4 text-amber-600" />
-                <span>
+ <div className="space-y-3">
+ <div className="flex items-center justify-between">
+ <label className="font-bold text-sm font-serif text-amber-950 dark:text-amber-200 flex items-center gap-2">
+ <ImageIcon className="w-4 h-4 text-amber-600" />
+ <span>
                   {activeLang === 'pb'
                     ? '੧. ਪਾਵਨ ਧਾਮ, ਕੁਦਰਤ ਥੀਮ ਜਾਂ ਫੋਟੋ ਚੁਣੋ:'
                     : activeLang === 'en'
                     ? '1. Select Sacred Dham, Nature Theme or Photo:'
                     : '१. पावन धाम, प्राकृतिक थीम या फ़ोटो चुनें:'}
-                </span>
-              </label>
-              <span className="text-[10px] text-amber-700 dark:text-amber-300 font-semibold bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
+ </span>
+ </label>
+ <span className="text-[10px] text-amber-700 dark:text-amber-300 font-semibold bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
                 {activeLang === 'pb'
                   ? '100% ਆਫਲਾਈਨ ਕੈਨਵਸ HD'
                   : activeLang === 'en'
                   ? '100% Offline Canvas HD'
                   : '100% ऑफ़लाइन कैनवास HD'}
-              </span>
-            </div>
+ </span>
+ </div>
 
             {/* Custom Photo Upload & Status Bar */}
-            <input
+ <input
               ref={photoFileInputRef}
               type="file"
               accept="image/*"
@@ -1491,25 +1491,25 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
               onChange={handleCustomPhotoSelected}
             />
 
-            <div className="flex flex-wrap items-center gap-2">
-              <button
+ <div className="flex flex-wrap items-center gap-2">
+ <button
                 type="button"
                 onClick={() => photoFileInputRef.current?.click()}
                 className="flex-1 py-2.5 px-3.5 rounded-2xl border-2 border-dashed border-amber-500/60 hover:border-amber-500 bg-amber-500/10 hover:bg-amber-500/15 text-amber-950 dark:text-amber-200 font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer shadow-xs"
               >
-                <Camera className="w-4 h-4 text-amber-600 shrink-0" />
-                <span className="truncate">
+ <Camera className="w-4 h-4 text-amber-600 shrink-0" />
+ <span className="truncate">
                   {activeLang === 'pb'
                     ? '📸 ਆਪਣੀ ਗੈਲਰੀ ਚੋਂ ਧਾਮ/ਚਿੱਤਰ ਅਪਲੋਡ ਕਰੋ'
                     : activeLang === 'en'
                     ? '📸 Upload Dham/Photo from Gallery'
                     : '📸 अपनी गैलरी से धाम/चित्र अपलोड करें'}
-                </span>
-              </button>
+ </span>
+ </button>
 
               {customPhotoSrc && (
-                <div className="flex items-center gap-1.5">
-                  <button
+ <div className="flex items-center gap-1.5">
+ <button
                     type="button"
                     onClick={() => {
                       setSelectedPreset('custom_photo');
@@ -1521,12 +1521,12 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                         : 'border-amber-500/40 text-amber-900 dark:text-amber-200 hover:bg-amber-500/10'
                     }`}
                   >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-white" />
-                    <span>
+ <CheckCircle2 className="w-3.5 h-3.5 text-white" />
+ <span>
                       {activeLang === 'pb' ? 'ਮੇਰੀ ਫੋਟੋ' : activeLang === 'en' ? 'My Photo' : 'कस्टम चित्र'}
-                    </span>
-                  </button>
-                  <button
+ </span>
+ </button>
+ <button
                     type="button"
                     title={activeLang === 'pb' ? 'ਫੋਟੋ ਹਟਾਓ' : activeLang === 'en' ? 'Remove custom photo' : 'कस्टम फ़ोटो हटाएं'}
                     onClick={() => {
@@ -1541,18 +1541,18 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                     }}
                     className="p-2 rounded-xl border border-red-500/30 text-red-500 hover:bg-red-500/10 transition cursor-pointer"
                   >
-                    <TrashIcon className="w-3.5 h-3.5" />
-                  </button>
-                </div>
+ <TrashIcon className="w-3.5 h-3.5" />
+ </button>
+ </div>
               )}
-            </div>
+ </div>
 
             {/* 4 Curated Category Tabs */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-1">
+ <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-1">
               {SACRED_WALLPAPER_CATEGORIES.map((cat) => {
                 const isCatActive = selectedCategory === cat.id && selectedPreset !== 'custom_photo';
                 return (
-                  <button
+ <button
                     key={cat.id}
                     type="button"
                     onClick={() => {
@@ -1570,21 +1570,21 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                         : 'border-black/10 dark:border-white/10 text-stone-700 dark:text-stone-300 hover:bg-black/5 dark:hover:bg-white/5'
                     }`}
                   >
-                    <span>{cat.icon}</span>
-                    <span className="truncate">{cat.title[activeLang] || cat.title.hi}</span>
-                  </button>
+ <span>{cat.icon}</span>
+ <span className="truncate">{cat.title[activeLang] || cat.title.hi}</span>
+ </button>
                 );
               })}
-            </div>
+ </div>
 
             {/* Presets Grid for Active Category */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
               {presetsList
                 .filter((p) => p.category === selectedCategory)
                 .map((preset) => {
                   const isSelected = selectedPreset === preset.id;
                   return (
-                    <button
+ <button
                       key={preset.id}
                       type="button"
                       onClick={() => {
@@ -1599,7 +1599,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                       }`}
                     >
                       {/* Visual Thumbnail */}
-                      <div
+ <div
                         className="w-12 h-12 rounded-xl shrink-0 border border-amber-500/40 shadow-inner overflow-hidden flex items-center justify-center bg-black/50"
                         style={{
                           backgroundImage: preset.imgSrc
@@ -1610,40 +1610,40 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                         }}
                       />
 
-                      <div className="min-w-0 flex-1 pr-6">
-                        <strong className="block text-xs font-serif font-bold text-amber-950 dark:text-amber-100 truncate">
+ <div className="min-w-0 flex-1 pr-6">
+ <strong className="block text-xs font-serif font-bold text-amber-950 dark:text-amber-100 truncate">
                           {preset.title}
-                        </strong>
-                        <span className="text-[10px] text-gray-500 dark:text-gray-400 block truncate mt-0.5 leading-tight">
+ </strong>
+ <span className="text-[10px] text-gray-500 dark:text-gray-400 block truncate mt-0.5 leading-tight">
                           {preset.sub}
-                        </span>
-                      </div>
+ </span>
+ </div>
 
                       {isSelected && (
-                        <span className="absolute top-2 right-2 p-1 rounded-full bg-[#8B2500] text-white shadow-xs">
-                          <Check className="w-3 h-3" />
-                        </span>
+ <span className="absolute top-2 right-2 p-1 rounded-full bg-[#8B2500] text-white shadow-xs">
+ <Check className="w-3 h-3" />
+ </span>
                       )}
-                    </button>
+ </button>
                   );
                 })}
-            </div>
-          </div>
+ </div>
+ </div>
 
           {/* SECTION 2: ASPECT RATIO */}
-          <div className="space-y-2 pt-2 border-t border-black/10 dark:border-white/10">
-            <label className="font-bold text-sm font-serif text-amber-950 dark:text-amber-200 flex items-center gap-2">
-              <Maximize2 className="w-4 h-4 text-amber-600" />
-              <span>
+ <div className="space-y-2 pt-2 border-t border-black/10 dark:border-white/10">
+ <label className="font-bold text-sm font-serif text-amber-950 dark:text-amber-200 flex items-center gap-2">
+ <Maximize2 className="w-4 h-4 text-amber-600" />
+ <span>
                 {activeLang === 'pb'
                   ? '੨. ਚਿੱਤਰ ਆਕਾਰ (Aspect Ratio):'
                   : activeLang === 'en'
                   ? '2. Canvas Aspect Ratio:'
                   : '२. चित्र आकार (Aspect Ratio):'}
-              </span>
-            </label>
+ </span>
+ </label>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+ <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {[
                 {
                   id: '9:16',
@@ -1686,7 +1686,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                       : 'डेस्कटॉप / लैपटॉप',
                 },
               ].map((rObj) => (
-                <button
+ <button
                   key={rObj.id}
                   type="button"
                   onClick={() => setAspectRatio(rObj.id as any)}
@@ -1696,14 +1696,14 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                       : 'bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10 text-gray-700 dark:text-gray-300'
                   }`}
                 >
-                  <span className="block font-bold text-xs">{rObj.label}</span>
-                  <span className="text-[9px] block opacity-80 mt-0.5">{rObj.desc}</span>
-                </button>
+ <span className="block font-bold text-xs">{rObj.label}</span>
+ <span className="text-[9px] block opacity-80 mt-0.5">{rObj.desc}</span>
+ </button>
               ))}
-            </div>
+ </div>
 
             {/* Smart Image Fit Toggle */}
-            <div className="grid grid-cols-2 gap-2 pt-1">
+ <div className="grid grid-cols-2 gap-2 pt-1">
               {[
                 {
                   id: 'fit' as const,
@@ -1724,7 +1724,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                       : '⛶ फुल कवर (Full Fill)',
                 },
               ].map((fitOpt) => (
-                <button
+ <button
                   key={fitOpt.id}
                   type="button"
                   onClick={() => {
@@ -1738,27 +1738,27 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                   }`}
                 >
                   {fitOpt.label}
-                </button>
+ </button>
               ))}
-            </div>
-          </div>
+ </div>
+ </div>
 
           {/* SECTION 3: TEXT SOURCE SELECTION */}
-          <div className="space-y-3 pt-2 border-t border-black/10 dark:border-white/10">
-            <label className="font-bold text-sm font-serif text-amber-950 dark:text-amber-200 flex items-center gap-2">
-              <Type className="w-4 h-4 text-amber-600" />
-              <span>
+ <div className="space-y-3 pt-2 border-t border-black/10 dark:border-white/10">
+ <label className="font-bold text-sm font-serif text-amber-950 dark:text-amber-200 flex items-center gap-2">
+ <Type className="w-4 h-4 text-amber-600" />
+ <span>
                 {activeLang === 'pb'
                   ? '੩. ਪਾਵਨ ਬਾਣੀ ਤੇ ਪਾਠ ਚੁਣੋ:'
                   : activeLang === 'en'
                   ? '3. Choose Sacred Vani & Text:'
                   : '३. पावन वाणी एवं पाठ चुनें:'}
-              </span>
-            </label>
+ </span>
+ </label>
 
             {/* Sub-tabs for text source */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-2xl bg-black/5 dark:bg-black/30 border border-amber-500/20">
-              <button
+ <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-2xl bg-black/5 dark:bg-black/30 border border-amber-500/20">
+ <button
                 type="button"
                 onClick={() => setTextMode('sakhi')}
                 className={`py-2 px-2 rounded-xl font-bold text-xs transition cursor-pointer text-center ${
@@ -1766,19 +1766,19 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                 }`}
               >
                 {activeLang === 'pb' ? '📜 ਸਾਖੀ ਸੰਗ੍ਰਹਿ' : activeLang === 'en' ? '📜 Sakhi Archive' : '📜 साखी संग्रह'}
-              </button>
+ </button>
 
-              <button
+ <button
                 type="button"
                 onClick={() => setTextMode('sggs')}
                 className={`py-2 px-2 rounded-xl font-bold text-xs transition cursor-pointer text-center ${
                   textMode === 'sggs' ? 'bg-[#8B2500] text-white shadow-xs' : 'text-gray-700 dark:text-gray-300'
                 }`}
               >
-                {activeLang === 'pb' ? '☬ SGGS ਸਲੋਕ' : activeLang === 'en' ? '☬ SGGS Salok' : '☬ SGGS सलोक'}
-              </button>
+                {activeLang === 'pb' ? 'SGGS ਸਲੋਕ' : activeLang === 'en' ? 'SGGS Salok' : 'SGGS सलोक'}
+ </button>
 
-              <button
+ <button
                 type="button"
                 onClick={() => setTextMode('custom')}
                 className={`py-2 px-2 rounded-xl font-bold text-xs transition cursor-pointer text-center ${
@@ -1786,9 +1786,9 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                 }`}
               >
                 {activeLang === 'pb' ? '✏️ ਖੁਦ ਦਾ ਪਾਠ' : activeLang === 'en' ? '✏️ Custom Text' : '✏️ स्वयं का पाठ'}
-              </button>
+ </button>
 
-              <button
+ <button
                 type="button"
                 onClick={() => setTextMode('none')}
                 className={`py-2 px-2 rounded-xl font-bold text-xs transition cursor-pointer text-center ${
@@ -1796,35 +1796,35 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                 }`}
               >
                 {activeLang === 'pb' ? '🚫 ਬਿਨਾਂ ਪਾਠ' : activeLang === 'en' ? '🚫 Text-Free HD' : '🚫 बिना पाठ (साफ़ चित्र)'}
-              </button>
-            </div>
+ </button>
+ </div>
 
             {textMode === 'none' && (
-              <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-900 dark:text-amber-200">
-                <p className="font-bold flex items-center gap-1.5">
-                  <span>✨</span>
-                  <span>
+ <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-900 dark:text-amber-200">
+ <p className="font-bold flex items-center gap-1.5">
+ <span>✨</span>
+ <span>
                     {activeLang === 'pb'
                       ? 'ਸਾਫ਼ HD ਵਾਲਪੇਪਰ ਮੋਡ: ਬਿਨਾਂ ਕਿਸੇ ਪਾਠ, ਵਿਗਨੇਟ ਜਾਂ ਵਾਟਰਮਾਰਕ ਦੇ ਸ਼ੁੱਧ ਚਿੱਤਰ।'
                       : activeLang === 'en'
                       ? 'Text-Free HD Mode: 100% clean wallpaper without text, vignettes, or watermarks.'
                       : 'साफ़ HD वॉलपेपर मोड: बिना किसी पाठ, विग्नेट अथवा वॉटरमार्क के १००% शुद्ध चित्र डाउनलोड होगा।'}
-                  </span>
-                </p>
-              </div>
+ </span>
+ </p>
+ </div>
             )}
 
             {/* Dropdown / Selector based on active textMode */}
             {textMode === 'sakhi' && (
-              <div className="space-y-1">
-                <label className="block text-[11px] font-bold text-amber-900 dark:text-amber-300">
+ <div className="space-y-1">
+ <label className="block text-[11px] font-bold text-amber-900 dark:text-amber-300">
                   {activeLang === 'pb'
                     ? `ਸਾਖੀ ਚੁਣੋ (${resolvedSakhis.length} ਸਾਖੀਆਂ ਉਪਲਬਧ ਹਨ):`
                     : activeLang === 'en'
                     ? `Select Sakhi (${resolvedSakhis.length} available):`
                     : `साखी चुनें (${resolvedSakhis.length} साखियाँ उपलब्ध हैं):`}
-                </label>
-                <select
+ </label>
+ <select
                   value={selectedSakhiId}
                   onChange={(e) => setSelectedSakhiId(e.target.value)}
                   className="w-full p-2.5 rounded-xl border border-black/15 dark:border-white/15 bg-white dark:bg-zinc-900 text-amber-950 dark:text-amber-100 font-serif text-xs"
@@ -1832,102 +1832,102 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                   {resolvedSakhis.map((s: Sakhi) => {
                     const [l1, l2] = formatCoupletIntoTwoLines(s.text[activeLang] || s.text.hi, activeLang);
                     return (
-                      <option key={s.id} value={s.id}>
+ <option key={s.id} value={s.id}>
                         #{s.number} • {l1} / {l2}
-                      </option>
+ </option>
                     );
                   })}
-                </select>
-              </div>
+ </select>
+ </div>
             )}
 
             {textMode === 'sggs' && (
-              <div className="space-y-1">
-                <label className="block text-[11px] font-bold text-amber-900 dark:text-amber-300">
+ <div className="space-y-1">
+ <label className="block text-[11px] font-bold text-amber-900 dark:text-amber-300">
                   {activeLang === 'pb'
                     ? 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਕਬੀਰ ਬਾਣੀ / ਹੁਕਮਨਾਮਾ:'
                     : activeLang === 'en'
                     ? 'Sri Guru Granth Sahib Ji Kabir Vani / Hukamnama:'
                     : 'श्री गुरु ग्रंथ साहिब जी कबीर वाणी / हुकमनामा:'}
-                </label>
-                <select
+ </label>
+ <select
                   value={selectedSalokId}
                   onChange={(e) => setSelectedSalokId(e.target.value)}
                   className="w-full p-2.5 rounded-xl border border-black/15 dark:border-white/15 bg-white dark:bg-zinc-900 text-amber-950 dark:text-amber-100 font-serif text-xs"
                 >
                   {sggsVerses.map((s) => (
-                    <option key={s.id} value={s.id}>
+ <option key={s.id} value={s.id}>
                       {(s.title[activeLang] || s.title.pb)} ({activeLang === 'pb' ? 'ਅੰਗ' : activeLang === 'en' ? 'Ang' : 'अंग'} {s.ang})
-                    </option>
+ </option>
                   ))}
-                </select>
-              </div>
+ </select>
+ </div>
             )}
 
             {textMode === 'custom' && (
-              <div className="space-y-2">
-                <div>
-                  <label className="block text-[11px] font-bold text-amber-900 dark:text-amber-300 mb-1">
+ <div className="space-y-2">
+ <div>
+ <label className="block text-[11px] font-bold text-amber-900 dark:text-amber-300 mb-1">
                     {activeLang === 'pb' ? 'ਸਿਰਲੇਖ (Header Label - ਵਿਕਲਪਿਕ):' : activeLang === 'en' ? 'Header Label (Optional):' : 'शीर्षक (Header Label - ऐच्छिक):'}
-                  </label>
-                  <input
+ </label>
+ <input
                     type="text"
                     value={customTitle}
                     placeholder={activeLang === 'pb' ? 'ਖਾਲੀ ਛੱਡੋ ਜਾਂ ਸਿਰਲੇਖ ਲਿਖੋ...' : activeLang === 'en' ? 'Leave blank or enter title...' : 'खाली छोड़ें या शीर्षक लिखें...'}
                     onChange={(e) => setCustomTitle(e.target.value)}
                     className="w-full p-2 rounded-xl border border-black/15 dark:border-white/15 bg-white dark:bg-zinc-900 text-amber-950 dark:text-amber-100 font-serif text-xs"
                   />
-                </div>
+ </div>
 
-                <div>
-                  <label className="block text-[11px] font-bold text-amber-900 dark:text-amber-300 mb-1">
+ <div>
+ <label className="block text-[11px] font-bold text-amber-900 dark:text-amber-300 mb-1">
                     {activeLang === 'pb' ? 'ਮੂਲ ਸਾਖੀ / ਦੋਹਾ (2 ਸਤਰਾਂ - ਵਿਕਲਪਿਕ):' : activeLang === 'en' ? 'Original Sakhi / Couplet (Optional):' : 'मूल साखी / दोहा (2 पंक्तियाँ - ऐच्छिक):'}
-                  </label>
-                  <textarea
+ </label>
+ <textarea
                     rows={2}
                     value={customText}
                     placeholder={activeLang === 'pb' ? 'ਖਾਲੀ ਛੱਡੋ ਜਾਂ ਮੂਲ ਪਾਠ ਲਿਖੋ...' : activeLang === 'en' ? 'Leave blank or enter text...' : 'खाली छोड़ें या मूल पाठ लिखें...'}
                     onChange={(e) => setCustomText(e.target.value)}
                     className="w-full p-2 rounded-xl border border-black/15 dark:border-white/15 bg-white dark:bg-zinc-900 text-amber-950 dark:text-amber-100 font-serif text-xs"
                   />
-                </div>
+ </div>
 
-                <div>
-                  <label className="block text-[11px] font-bold text-amber-900 dark:text-amber-300 mb-1">
+ <div>
+ <label className="block text-[11px] font-bold text-amber-900 dark:text-amber-300 mb-1">
                     {activeLang === 'pb' ? 'ਭਾਵਾਰਥ (Spiritual Essence - ਵਿਕਲਪਿਕ):' : activeLang === 'en' ? 'Spiritual Essence (Optional):' : 'भावार्थ (Spiritual Essence - ऐच्छिक):'}
-                  </label>
-                  <textarea
+ </label>
+ <textarea
                     rows={2}
                     value={customBhavarth}
                     placeholder={activeLang === 'pb' ? 'ਖਾਲੀ ਛੱਡੋ ਜਾਂ ਭਾਵਾਰਥ ਲਿਖੋ...' : activeLang === 'en' ? 'Leave blank or enter essence...' : 'खाली छोड़ें या भावार्थ लिखें...'}
                     onChange={(e) => setCustomBhavarth(e.target.value)}
                     className="w-full p-2 rounded-xl border border-black/15 dark:border-white/15 bg-white dark:bg-zinc-900 text-amber-950 dark:text-amber-100 font-serif text-xs"
                   />
-                </div>
-              </div>
+ </div>
+ </div>
             )}
-          </div>
+ </div>
 
           {/* SECTION 4: SLIDERS & FINE TUNING */}
-          <div className="space-y-3 pt-2 border-t border-black/10 dark:border-white/10">
-            <label className="font-bold text-sm font-serif text-amber-950 dark:text-amber-200 flex items-center gap-2">
-              <Sliders className="w-4 h-4 text-amber-600" />
-              <span>
+ <div className="space-y-3 pt-2 border-t border-black/10 dark:border-white/10">
+ <label className="font-bold text-sm font-serif text-amber-950 dark:text-amber-200 flex items-center gap-2">
+ <Sliders className="w-4 h-4 text-amber-600" />
+ <span>
                 {activeLang === 'pb'
                   ? '੪. ਰੋਸ਼ਨੀ ਤੇ ਪਾਰਦਰਸ਼ਤਾ ਕੰਟਰੋਲ:'
                   : activeLang === 'en'
                   ? '4. Lighting & Typography Controls:'
                   : '४. प्रकाश व पारदर्शिता नियंत्रण:'}
-              </span>
-            </label>
+ </span>
+ </label>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <div className="flex justify-between text-[11px] font-bold mb-1">
-                  <span>{activeLang === 'pb' ? 'ਡਾਰਕ ਵਿਗਨੇਟ ਛਾਂ:' : activeLang === 'en' ? 'Dark Vignette Shade:' : 'डार्क विग्नेट छाया:'}</span>
-                  <span>{Math.round(overlayOpacity * 100)}%</span>
-                </div>
-                <input
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+ <div>
+ <div className="flex justify-between text-[11px] font-bold mb-1">
+ <span>{activeLang === 'pb' ? 'ਡਾਰਕ ਵਿਗਨੇਟ ਛਾਂ:' : activeLang === 'en' ? 'Dark Vignette Shade:' : 'डार्क विग्नेट छाया:'}</span>
+ <span>{Math.round(overlayOpacity * 100)}%</span>
+ </div>
+ <input
                   type="range"
                   min="0.1"
                   max="0.85"
@@ -1936,14 +1936,14 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                   onChange={(e) => setOverlayOpacity(parseFloat(e.target.value))}
                   className="w-full accent-amber-600 cursor-pointer"
                 />
-              </div>
+ </div>
 
-              <div>
-                <div className="flex justify-between text-[11px] font-bold mb-1">
-                  <span>{activeLang === 'pb' ? 'ਭਾਵਾਰਥ ਕਾਰਡ ਪਾਰਦਰਸ਼ਤਾ:' : activeLang === 'en' ? 'Meaning Card Opacity:' : 'भावार्थ कार्ड पारदर्शिता:'}</span>
-                  <span>{Math.round(glassCardOpacity * 100)}%</span>
-                </div>
-                <input
+ <div>
+ <div className="flex justify-between text-[11px] font-bold mb-1">
+ <span>{activeLang === 'pb' ? 'ਭਾਵਾਰਥ ਕਾਰਡ ਪਾਰਦਰਸ਼ਤਾ:' : activeLang === 'en' ? 'Meaning Card Opacity:' : 'भावार्थ कार्ड पारदर्शिता:'}</span>
+ <span>{Math.round(glassCardOpacity * 100)}%</span>
+ </div>
+ <input
                   type="range"
                   min="0.4"
                   max="0.95"
@@ -1952,14 +1952,14 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                   onChange={(e) => setGlassCardOpacity(parseFloat(e.target.value))}
                   className="w-full accent-amber-600 cursor-pointer"
                 />
-              </div>
+ </div>
 
-              <div>
-                <div className="flex justify-between text-[11px] font-bold mb-1">
-                  <span>{activeLang === 'pb' ? 'ਮੁੱਖ ਬਾਣੀ ਅੱਖਰ ਆਕਾਰ:' : activeLang === 'en' ? 'Main Verse Font Size:' : 'मुख्य वाणी अक्षर आकार:'}</span>
-                  <span>{verseFontSize}px</span>
-                </div>
-                <input
+ <div>
+ <div className="flex justify-between text-[11px] font-bold mb-1">
+ <span>{activeLang === 'pb' ? 'ਮੁੱਖ ਬਾਣੀ ਅੱਖਰ ਆਕਾਰ:' : activeLang === 'en' ? 'Main Verse Font Size:' : 'मुख्य वाणी अक्षर आकार:'}</span>
+ <span>{verseFontSize}px</span>
+ </div>
+ <input
                   type="range"
                   min="24"
                   max="80"
@@ -1968,14 +1968,14 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                   onChange={(e) => setVerseFontSize(parseInt(e.target.value, 10))}
                   className="w-full accent-amber-600 cursor-pointer"
                 />
-              </div>
+ </div>
 
-              <div>
-                <div className="flex justify-between text-[11px] font-bold mb-1">
-                  <span>{activeLang === 'pb' ? 'ਭਾਵਾਰਥ ਅੱਖਰ ਆਕਾਰ:' : activeLang === 'en' ? 'Meaning Font Size:' : 'भावार्थ अक्षर आकार:'}</span>
-                  <span>{bhavarthFontSize}px</span>
-                </div>
-                <input
+ <div>
+ <div className="flex justify-between text-[11px] font-bold mb-1">
+ <span>{activeLang === 'pb' ? 'ਭਾਵਾਰਥ ਅੱਖਰ ਆਕਾਰ:' : activeLang === 'en' ? 'Meaning Font Size:' : 'भावार्थ अक्षर आकार:'}</span>
+ <span>{bhavarthFontSize}px</span>
+ </div>
+ <input
                   type="range"
                   min="14"
                   max="60"
@@ -1984,22 +1984,22 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                   onChange={(e) => setBhavarthFontSize(parseInt(e.target.value, 10))}
                   className="w-full accent-amber-600 cursor-pointer"
                 />
-              </div>
-            </div>
+ </div>
+ </div>
 
             {/* Branding Toggle */}
-            <div
+ <div
               className="flex items-center justify-between p-3.5 rounded-2xl border mt-3"
               style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
             >
-              <span className="text-xs sm:text-sm font-serif font-bold text-amber-950 dark:text-amber-200">
+ <span className="text-xs sm:text-sm font-serif font-bold text-amber-950 dark:text-amber-200">
                 {activeLang === 'pb'
                   ? 'ਐਪ ਦਾ ਨਾਮ ਅਤੇ ਵਾਟਰਮਾਰਕ ਦਿਖਾਓ'
                   : activeLang === 'en'
                   ? 'Show "Saheb World" Branding & Watermark'
                   : 'ऐप का नाम एवं वाटरमार्क दिखाएं'}
-              </span>
-              <button
+ </span>
+ <button
                 type="button"
                 onClick={() => {
                   sacredHaptics.lightTap();
@@ -2009,28 +2009,28 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                   showBranding ? 'bg-[#6B1D1D]' : 'bg-gray-400 dark:bg-gray-600'
                 }`}
               >
-                <div
+ <div
                   className={`w-4 h-4 rounded-full bg-white transition-transform ${
                     showBranding ? 'translate-x-6' : 'translate-x-0'
                   }`}
                 />
-              </button>
-            </div>
+ </button>
+ </div>
 
             {/* Accent Color Selection & Frame Toggle */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-              <button
+ <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+ <button
                 type="button"
                 onClick={handleResetSettings}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-800 dark:text-amber-200 font-bold hover:bg-amber-500/20 transition cursor-pointer"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>{activeLang === 'pb' ? 'ਰੀਸੈੱਟ ਕਰੋ' : activeLang === 'en' ? 'Reset All' : 'रीसेट करें'}</span>
-              </button>
-              <div className="flex items-center gap-2">
-                <span className="font-bold text-[11px] text-amber-950 dark:text-amber-200">
+ <RotateCcw className="w-3.5 h-3.5" />
+ <span>{activeLang === 'pb' ? 'ਰੀਸੈੱਟ ਕਰੋ' : activeLang === 'en' ? 'Reset All' : 'रीसेट करें'}</span>
+ </button>
+ <div className="flex items-center gap-2">
+ <span className="font-bold text-[11px] text-amber-950 dark:text-amber-200">
                   {activeLang === 'pb' ? 'ਅੱਖਰ ਰੰਗ:' : activeLang === 'en' ? 'Accent Color:' : 'अक्षर वर्ण:'}
-                </span>
+ </span>
                 {[
                   { name: 'Gold', hex: '#FACC15' },
                   { name: 'Saffron', hex: '#F97316' },
@@ -2038,7 +2038,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                   { name: 'Cyan', hex: '#38BDF8' },
                   { name: 'White', hex: '#FFFFFF' },
                 ].map((col) => (
-                  <button
+ <button
                     key={col.hex}
                     type="button"
                     onClick={() => setAccentColor(col.hex)}
@@ -2049,22 +2049,22 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                     title={col.name}
                   />
                 ))}
-              </div>
-            </div>
+ </div>
+ </div>
 
             {/* One-Tap Border On / Off Toggle */}
-            <div
+ <div
               className="flex items-center justify-between p-3.5 rounded-2xl border mt-2"
               style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
             >
-              <span className="text-xs sm:text-sm font-serif font-bold text-amber-950 dark:text-amber-200">
+ <span className="text-xs sm:text-sm font-serif font-bold text-amber-950 dark:text-amber-200">
                 {activeLang === 'pb'
                   ? `ਬਾਰਡਰ: ${showCornerOrnaments ? 'ਚਾਲੂ' : 'ਬੰਦ'}`
                   : activeLang === 'en'
                   ? `Border: ${showCornerOrnaments ? 'On' : 'Off'}`
                   : `बॉर्डर: ${showCornerOrnaments ? 'चालू' : 'बंद'}`}
-              </span>
-              <button
+ </span>
+ <button
                 type="button"
                 aria-pressed={showCornerOrnaments}
                 onClick={() => {
@@ -2075,77 +2075,77 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                   showCornerOrnaments ? 'bg-[#6B1D1D]' : 'bg-gray-400 dark:bg-gray-600'
                 }`}
               >
-                <div
+ <div
                   className={`w-4 h-4 rounded-full bg-white transition-transform ${
                     showCornerOrnaments ? 'translate-x-6' : 'translate-x-0'
                   }`}
                 />
-              </button>
-            </div>
-          </div>
-        </div>
+ </button>
+ </div>
+ </div>
+ </div>
 
         {/* RIGHT COLUMN: LIVE CANVAS PREVIEW & DOWNLOAD (5 Cols) */}
-        <div className="lg:col-span-5 space-y-4 sticky top-6">
-          <div
+ <div className="lg:col-span-5 space-y-4 sticky top-6">
+ <div
             style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder, color: theme.textPrimary }}
             className="p-4 sm:p-5 rounded-3xl border backdrop-blur-md shadow-xl space-y-4 text-center"
           >
-            <div className="flex items-center justify-between border-b border-black/10 dark:border-white/10 pb-3">
-              <span className="font-serif font-bold text-sm text-amber-950 dark:text-amber-100 flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-amber-600" />
-                <span>
+ <div className="flex items-center justify-between border-b border-black/10 dark:border-white/10 pb-3">
+ <span className="font-serif font-bold text-sm text-amber-950 dark:text-amber-100 flex items-center gap-1.5">
+ <Sparkles className="w-4 h-4 text-amber-600" />
+ <span>
                   {activeLang === 'pb'
                     ? `ਲਾਈਵ ਵਾਲਪੇਪਰ ਪ੍ਰੀਵਿਊ (${aspectRatio})`
                     : activeLang === 'en'
                     ? `Live Wallpaper Preview (${aspectRatio})`
                     : `लाइव वॉलपेपर पूर्वावलोकन (${aspectRatio})`}
-                </span>
-              </span>
+ </span>
+ </span>
 
-              <button
+ <button
                 type="button"
                 onClick={handleResetSettings}
                 className="p-1.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 text-amber-700 dark:text-amber-300 transition cursor-pointer"
                 title={activeLang === 'pb' ? 'ਰੀਸੈੱਟ ਕਰੋ' : activeLang === 'en' ? 'Reset Preview' : 'रीसेट करें'}
               >
-                <RotateCcw className="w-4 h-4" />
-              </button>
-            </div>
+ <RotateCcw className="w-4 h-4" />
+ </button>
+ </div>
 
             {/* Hidden actual canvas element for drawing */}
-            <canvas ref={canvasRef} className="hidden" />
+ <canvas ref={canvasRef} className="hidden" />
 
             {/* Live Rendered Image Preview Container */}
-            <div className="bg-black/80 rounded-2xl p-2 border border-amber-500/20 overflow-hidden shadow-inner flex items-center justify-center min-h-[360px] max-h-[520px]">
+ <div className="bg-black/80 rounded-2xl p-2 border border-amber-500/20 overflow-hidden shadow-inner flex items-center justify-center min-h-[360px] max-h-[520px]">
               {previewResult ? (
-                <img
+ <img
                   src={previewResult.objectUrl}
                   alt="Nature Wallpaper Preview"
                   className="max-h-[480px] w-auto rounded-xl object-contain shadow-2xl transition scale-[1] hover:scale-[1.01]"
                 />
               ) : (
-                <div className="p-8 text-white/60 font-serif text-xs animate-pulse">
+ <div className="p-8 text-white/60 font-serif text-xs animate-pulse">
                   {activeLang === 'pb'
                     ? 'ਵਾਲਪੇਪਰ ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ...'
                     : activeLang === 'en'
                     ? 'Rendering wallpaper...'
                     : 'वॉलपेपर तैयार हो रहा है...'}
-                </div>
+ </div>
               )}
-            </div>
+ </div>
 
             {/* Toast Message */}
             {toastMessage && (
-              <div className="p-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs shadow-md animate-fadeIn flex items-center justify-center gap-2">
-                <Check className="w-4 h-4" />
-                <span>{toastMessage}</span>
-              </div>
+ <div className="p-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs shadow-md animate-fadeIn flex items-center justify-center gap-2">
+ <Check className="w-4 h-4" />
+ <span>{toastMessage}</span>
+ </div>
             )}
 
             {/* ACTION BUTTONS */}
-            <div className="space-y-2 pt-1">
-              <button
+ <div className="space-y-2 pt-1">
+ <button
                 type="button"
                 onClick={() => {
                   const targetTheme = selectedPreset === 'custom_photo' ? (customPhotoSrc || null) : selectedPreset;
@@ -2167,7 +2167,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                 }`}
               >
                 {Boolean(globalWallpaper && (globalWallpaper === selectedPreset || (selectedPreset === 'custom_photo' && globalWallpaper === customPhotoSrc))) ? <X size={18} /> : <Sparkles size={18} />}
-                <span>
+ <span>
                   {Boolean(globalWallpaper && (globalWallpaper === selectedPreset || (selectedPreset === 'custom_photo' && globalWallpaper === customPhotoSrc)))
                     ? activeLang === 'pb'
                       ? 'ਵਾਲਪੇਪਰ ਹਟਾਓ (Remove Global)'
@@ -2179,64 +2179,64 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                     : activeLang === 'en'
                     ? 'Apply Across Entire App'
                     : 'पूरे ऐप पर लगाएं (Apply Globally)'}
-                </span>
-              </button>
+ </span>
+ </button>
 
-              <button
+ <button
                 type="button"
                 onClick={() => handleDownloadOrShare(false)}
                 disabled={isGenerating || !previewResult}
                 className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-bold text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
-                <Download className="w-4.5 h-4.5" />
-                <span>
+ <Download className="w-4.5 h-4.5" />
+ <span>
                   {activeLang === 'pb'
                     ? 'HD ਵਾਲਪੇਪਰ ਡਾਊਨਲੋਡ ਕਰੋ (PNG)'
                     : activeLang === 'en'
                     ? 'Download HD Wallpaper (PNG)'
                     : 'HD वॉलपेपर डाउनलोड करें (PNG)'}
-                </span>
-              </button>
+ </span>
+ </button>
 
-              <button
+ <button
                 type="button"
                 onClick={() => handleDownloadOrShare(true)}
                 disabled={isGenerating || !previewResult}
                 className="w-full py-3 px-4 rounded-2xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-amber-950 dark:text-amber-100 font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer border border-black/10 dark:border-white/10"
               >
-                <Share2 className="w-4 h-4 text-amber-600" />
-                <span>
+ <Share2 className="w-4 h-4 text-amber-600" />
+ <span>
                   {activeLang === 'pb'
                     ? '📱 ਗੈਲਰੀ ਵਿੱਚ ਸੇਵ ਕਰੋ / ਸਾਂਝਾ ਕਰੋ'
                     : activeLang === 'en'
                     ? '📱 Save to Gallery / Share'
                     : '📱 गैलरी में सहेजें / मोबाइल शेयर'}
-                </span>
-              </button>
-            </div>
+ </span>
+ </button>
+ </div>
 
             {/* Mobile wallpaper tip */}
-            <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-950 dark:text-amber-200 text-[11px] text-left flex items-start gap-2">
-              <Smartphone className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-              <p className="leading-relaxed">
+ <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-950 dark:text-amber-200 text-[11px] text-left flex items-start gap-2">
+ <Smartphone className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+ <p className="leading-relaxed">
                 {activeLang === 'pb' ? (
-                  <>
-                    <strong>ਮੋਬਾਈਲ ਲੌਕ-ਸਕ੍ਰੀਨ ਸੁਝਾਅ:</strong> ਡਾਊਨਲੋਡ ਕੀਤੇ ਚਿੱਤਰ ਨੂੰ ਆਪਣੇ ਫ਼ੋਨ ਦੀ ਗੈਲਰੀ ਵਿੱਚ ਖੋਲ੍ਹੋ ਅਤੇ "Set as Wallpaper" ਚੁਣੋ।
-                  </>
+ <>
+ <strong>ਮੋਬਾਈਲ ਲੌਕ-ਸਕ੍ਰੀਨ ਸੁਝਾਅ:</strong> ਡਾਊਨਲੋਡ ਕੀਤੇ ਚਿੱਤਰ ਨੂੰ ਆਪਣੇ ਫ਼ੋਨ ਦੀ ਗੈਲਰੀ ਵਿੱਚ ਖੋਲ੍ਹੋ ਅਤੇ "Set as Wallpaper" ਚੁਣੋ।
+ </>
                 ) : activeLang === 'en' ? (
-                  <>
-                    <strong>Lockscreen Tip:</strong> Open the downloaded HD PNG in your phone Gallery and choose "Set as Wallpaper".
-                  </>
+ <>
+ <strong>Lockscreen Tip:</strong> Open the downloaded HD PNG in your phone Gallery and choose "Set as Wallpaper".
+ </>
                 ) : (
-                  <>
-                    <strong>मोबाइल लॉक-स्क्रीन टिप:</strong> डाउनलोड किए गए चित्र को अपने फ़ोन की Gallery में खोलें और "Set as Wallpaper" चुनें।
-                  </>
+ <>
+ <strong>मोबाइल लॉक-स्क्रीन टिप:</strong> डाउनलोड किए गए चित्र को अपने फ़ोन की Gallery में खोलें और "Set as Wallpaper" चुनें।
+ </>
                 )}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+ </p>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
   );
 };

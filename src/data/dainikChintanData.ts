@@ -78,19 +78,19 @@ export const DAINIK_CHINTAN_LIST: ChintanSeed[] = [
     },
     inquiryQuestions: {
       hi: [
-        'क्या मैं अपने दैनिक कार्यों को बोझ समझकर करता हूँ, या सतगुरु साहेब की सेवा मानकर?',
-        'क्या मेरी साधना केवल पूजा स्थल तक सीमित है या जीवन के हर क्षण में बहती है?',
-        'आज के कर्मों में मैंने कितनी शांति, प्रेम और आनंद का अनुभव किया?'
+ 'क्या मैं अपने दैनिक कार्यों को बोझ समझकर करता हूँ, या सतगुरु साहेब की सेवा मानकर?',
+ 'क्या मेरी साधना केवल पूजा स्थल तक सीमित है या जीवन के हर क्षण में बहती है?',
+ 'आज के कर्मों में मैंने कितनी शांति, प्रेम और आनंद का अनुभव किया?'
       ],
       pb: [
-        'ਕੀ ਮੈਂ ਆਪਣੇ ਕੰਮਾਂ ਨੂੰ ਬੋਝ ਸਮਝਦਾ ਹਾਂ ਜਾਂ ਸਤਗੁਰੂ ਸਾਹੇਬ ਦੀ ਸੇਵਾ?',
-        'ਕੀ ਮੇਰੀ ਸਾਧਨਾ ਸਿਰਫ ਪੂਜਾ ਰੂਮ ਤੱਕ ਹੈ ਜਾਂ ਹਰ ਪਲ ਵਿਚ ਹੈ?',
-        'ਅੱਜ ਦੇ ਕੰਮਾਂ ਵਿਚ ਕਿੰਨੀ ਸ਼ਾਂਤੀ ਮਿਲੀ?'
+ 'ਕੀ ਮੈਂ ਆਪਣੇ ਕੰਮਾਂ ਨੂੰ ਬੋਝ ਸਮਝਦਾ ਹਾਂ ਜਾਂ ਸਤਗੁਰੂ ਸਾਹੇਬ ਦੀ ਸੇਵਾ?',
+ 'ਕੀ ਮੇਰੀ ਸਾਧਨਾ ਸਿਰਫ ਪੂਜਾ ਰੂਮ ਤੱਕ ਹੈ ਜਾਂ ਹਰ ਪਲ ਵਿਚ ਹੈ?',
+ 'ਅੱਜ ਦੇ ਕੰਮਾਂ ਵਿਚ ਕਿੰਨੀ ਸ਼ਾਂਤੀ ਮਿਲੀ?'
       ],
       en: [
-        'Do I perform my daily duties as a stressful chore, or as sacred devotional service to Satguru Saheb?',
-        'Is my spiritual practice restricted to an altar, or infused into every waking moment?',
-        'How much tranquility, love, and cheerfulness did I bring into my actions today?'
+ 'Do I perform my daily duties as a stressful chore, or as sacred devotional service to Satguru Saheb?',
+ 'Is my spiritual practice restricted to an altar, or infused into every waking moment?',
+ 'How much tranquility, love, and cheerfulness did I bring into my actions today?'
       ]
     },
     sadhanaSankalp: {
@@ -119,9 +119,9 @@ export const DAINIK_CHINTAN_LIST: ChintanSeed[] = [
       en: '10 Eternal Truth Sutras (Deep Spiritual Analysis)'
     },
     verse: {
-      hi: '🌹।।सत्यनाम।।🌹\n\n१. जीवन से भागो नहीं, जीवन में जागो।\n२. ईश्वर को मानो नहीं, ईश्वर को जानो।\n३. भक्ति को करो नहीं, स्वयं (खुद) को पहचानो।\n४. अपने को बाहर नहीं, अपने को भीतर खोजो।\n५. ईश्वर से नहीं, अपने कर्मों से डरो।\n६. अंधकार से डरो नहीं, अंधकार से लड़ो।\n७. चित्त में चिंता नहीं, चित्त में चिंतन करो।\n८. मन से हारो नहीं, मन में नमन व मनन करो।\n९. भरोसा दूसरों पर नहीं, भरोसा स्वयं पर करो।\n१०. स्वयं को गुरुर में नहीं, स्वयं को सरूर में रखो।\n\n।। साहेब बंदगी साहेब।।🙏',
-      pb: '🌹।।ਸਤਯਨਾਮ।।🌹\n\n੧. ਜੀਵਨ ਤੋਂ ਭੱਜੋ ਨਹੀਂ, ਜੀਵਨ ਵਿੱਚ ਜਾਗੋ।\n੨. ਰੱਬ ਨੂੰ ਕੇਵਲ ਮੰਨੋ ਨਹੀਂ, ਰੱਬ ਨੂੰ ਜਾਣੋ ਤੇ ਅਨੁਭਵ ਕਰੋ।\n੩. ਭਗਤੀ ਨੂੰ ਸਿਰਫ਼ ਕਰੋ ਨਹੀਂ, ਆਪਣੇ ਆਪ (ਖ਼ੁਦ) ਨੂੰ ਪਛਾਣੋ।\n੪. ਆਪਣੇ ਆਪ ਨੂੰ ਬਾਹਰ ਨਹੀਂ, ਅੰਦਰ ਖੋਜੋ।\n੫. ਰੱਬ ਤੋਂ ਨਹੀਂ, ਆਪਣੇ ਕਰਮਾਂ ਤੋਂ ਡਰੋ।\n੬. ਹਨੇਰੇ ਤੋਂ ਡਰੋ ਨਹੀਂ, ਹਨੇਰੇ ਨਾਲ ਲੜੋ।\n੭. ਮਨ ਵਿੱਚ ਚਿੰਤਾ ਨਹੀਂ, ਚਿੱਤ ਵਿੱਚ ਚਿੰਤਨ ਕਰੋ।\n੮. ਮਨ ਤੋਂ ਹਾਰੋ ਨਹੀਂ, ਮਨ ਵਿੱਚ ਨਮਨ ਤੇ ਮੰਨਨ ਕਰੋ।\n੯. ਭਰੋਸਾ ਦੂਜਿਆਂ ਤੇ ਨਹੀਂ, ਭਰੋਸਾ ਆਪਣੇ ਆਪ ਤੇ ਕਰੋ।\n੧੦. ਆਪਣੇ ਆਪ ਨੂੰ ਗੁਰੂਰ (ਹੰਕਾਰ) ਵਿੱਚ ਨਹੀਂ, ਸਤਗੁਰੂ ਦੇ ਸਰੂਰ ਵਿੱਚ ਰੱਖੋ।\n\n।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।🙏',
-      en: '🌹||Satyanaam||🌹\n\n1. Do not flee from life, awaken within life.\n2. Do not blindly believe God, know and experience God.\n3. Do not reduce devotion to ritual, realize your true Inner Self.\n4. Do not search for Truth outside, seek within your heart.\n5. Do not fear God, fear bad karma and wrong deeds.\n6. Do not fear darkness, ignite wisdom and fight it.\n7. Keep no anxiety in mind, engage in divine contemplation.\n8. Do not surrender to mental weakness: bow in humility and reflect deeply.\n9. Do not depend on others, cultivate self-reliance.\n10. Dwell not in ego (gurur), rest in divine intoxication & humility (saroor).\n\n|| Saheb Bandagi Saheb ||🙏'
+      hi: '॥ सत्यनाम ॥\n\n१. जीवन से भागो नहीं, जीवन में जागो।\n२. ईश्वर को मानो नहीं, ईश्वर को जानो।\n३. भक्ति को करो नहीं, स्वयं (खुद) को पहचानो।\n४. अपने को बाहर नहीं, अपने को भीतर खोजो।\n५. ईश्वर से नहीं, अपने कर्मों से डरो।\n६. अंधकार से डरो नहीं, अंधकार से लड़ो।\n७. चित्त में चिंता नहीं, चित्त में चिंतन करो।\n८. मन से हारो नहीं, मन में नमन व मनन करो।\n९. भरोसा दूसरों पर नहीं, भरोसा स्वयं पर करो।\n१०. स्वयं को गुरुर में नहीं, स्वयं को सरूर में रखो।\n\n॥ साहेब बंदगी साहेब ॥',
+      pb: '॥ ਸਤਯਨਾਮ ॥\n\n੧. ਜੀਵਨ ਤੋਂ ਭੱਜੋ ਨਹੀਂ, ਜੀਵਨ ਵਿੱਚ ਜਾਗੋ।\n੨. ਰੱਬ ਨੂੰ ਕੇਵਲ ਮੰਨੋ ਨਹੀਂ, ਰੱਬ ਨੂੰ ਜਾਣੋ ਤੇ ਅਨੁਭਵ ਕਰੋ।\n੩. ਭਗਤੀ ਨੂੰ ਸਿਰਫ਼ ਕਰੋ ਨਹੀਂ, ਆਪਣੇ ਆਪ (ਖ਼ੁਦ) ਨੂੰ ਪਛਾਣੋ।\n੪. ਆਪਣੇ ਆਪ ਨੂੰ ਬਾਹਰ ਨਹੀਂ, ਅੰਦਰ ਖੋਜੋ।\n੫. ਰੱਬ ਤੋਂ ਨਹੀਂ, ਆਪਣੇ ਕਰਮਾਂ ਤੋਂ ਡਰੋ।\n੬. ਹਨੇਰੇ ਤੋਂ ਡਰੋ ਨਹੀਂ, ਹਨੇਰੇ ਨਾਲ ਲੜੋ।\n੭. ਮਨ ਵਿੱਚ ਚਿੰਤਾ ਨਹੀਂ, ਚਿੱਤ ਵਿੱਚ ਚਿੰਤਨ ਕਰੋ।\n੮. ਮਨ ਤੋਂ ਹਾਰੋ ਨਹੀਂ, ਮਨ ਵਿੱਚ ਨਮਨ ਤੇ ਮੰਨਨ ਕਰੋ।\n੯. ਭਰੋਸਾ ਦੂਜਿਆਂ ਤੇ ਨਹੀਂ, ਭਰੋਸਾ ਆਪਣੇ ਆਪ ਤੇ ਕਰੋ।\n੧੦. ਆਪਣੇ ਆਪ ਨੂੰ ਗੁਰੂਰ (ਹੰਕਾਰ) ਵਿੱਚ ਨਹੀਂ, ਸਤਗੁਰੂ ਦੇ ਸਰੂਰ ਵਿੱਚ ਰੱਖੋ।\n\n॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥',
+      en: '॥ Satyanaam ॥\n\n1. Do not flee from life, awaken within life.\n2. Do not blindly believe God, know and experience God.\n3. Do not reduce devotion to ritual, realize your true Inner Self.\n4. Do not search for Truth outside, seek within your heart.\n5. Do not fear God, fear bad karma and wrong deeds.\n6. Do not fear darkness, ignite wisdom and fight it.\n7. Keep no anxiety in mind, engage in divine contemplation.\n8. Do not surrender to mental weakness: bow in humility and reflect deeply.\n9. Do not depend on others, cultivate self-reliance.\n10. Dwell not in ego (gurur), rest in divine intoxication & humility (saroor).\n\n॥ Saheb Bandagi Saheb ॥'
     },
     coreTeaching: {
       hi: 'सतगुरु कबीर साहेब के यह १० सत्य वचन जीवन-रूपांतरण के सर्वोच्च सूत्र हैं। यह अंधविश्वास से विवेक, कर्मकाण्ड से आत्मज्ञान, और चिंताओं से सहज सरूर की ओर ले जाने वाली अमर साधना-यात्रा हैं।',
@@ -135,19 +135,19 @@ export const DAINIK_CHINTAN_LIST: ChintanSeed[] = [
     },
     inquiryQuestions: {
       hi: [
-        'क्या मैं जीवन की परिस्थितियों से भाग रहा हूँ या उनमें जागकर साहेब का विधान स्वीकार कर रहा हूँ?',
-        'जब मन में निराशा या डर आता है, तो क्या मैं मन से हार जाता हूँ या नमन व मनन करके समाधान खोजता हूँ?',
-        'क्या मेरा जीवन अहंकार (गुरुर) में बीत रहा है या सतगुरु-नाम के सहज सरूर व आनंद में?'
+ 'क्या मैं जीवन की परिस्थितियों से भाग रहा हूँ या उनमें जागकर साहेब का विधान स्वीकार कर रहा हूँ?',
+ 'जब मन में निराशा या डर आता है, तो क्या मैं मन से हार जाता हूँ या नमन व मनन करके समाधान खोजता हूँ?',
+ 'क्या मेरा जीवन अहंकार (गुरुर) में बीत रहा है या सतगुरु-नाम के सहज सरूर व आनंद में?'
       ],
       pb: [
-        'ਕੀ ਮੈਂ ਹਾਲਾਤਾਂ ਤੋਂ ਭੱਜ ਰਿਹਾ ਹਾਂ ਜਾਂ ਜਾਗ ਕੇ ਸਾਹੇਬ ਦਾ ਭਾਣਾ ਮੰਨ ਰਿਹਾ ਹਾਂ?',
-        'ਜਦੋਂ ਮਨ ਡੋਲਦਾ ਹੈ, ਕੀ ਮੈਂ ਨਮਨ ਤੇ ਮੰਨਨ ਕਰਦਾ ਹਾਂ?',
-        'ਕੀ ਮੈਂ ਹਉਮੈ (ਗੁਰੁਰ) ਵਿਚ ਹਾਂ ਜਾਂ ਸਤਗੁਰੂ ਦੇ ਅਮ੍ਰਿਤ ਸਰੂਰ ਵਿਚ?'
+ 'ਕੀ ਮੈਂ ਹਾਲਾਤਾਂ ਤੋਂ ਭੱਜ ਰਿਹਾ ਹਾਂ ਜਾਂ ਜਾਗ ਕੇ ਸਾਹੇਬ ਦਾ ਭਾਣਾ ਮੰਨ ਰਿਹਾ ਹਾਂ?',
+ 'ਜਦੋਂ ਮਨ ਡੋਲਦਾ ਹੈ, ਕੀ ਮੈਂ ਨਮਨ ਤੇ ਮੰਨਨ ਕਰਦਾ ਹਾਂ?',
+ 'ਕੀ ਮੈਂ ਹਉਮੈ (ਗੁਰੁਰ) ਵਿਚ ਹਾਂ ਜਾਂ ਸਤਗੁਰੂ ਦੇ ਅਮ੍ਰਿਤ ਸਰੂਰ ਵਿਚ?'
       ],
       en: [
-        'Am I fleeing life’s challenges or awakening to divine purpose within them?',
-        'When mental turmoil strikes, do I collapse or pause to practice humility (naman) and contemplation (manan)?',
-        'Am I living in egoistic pride (gurur) or resting in the sweet ecstasy of Satguru’s presence (saroor)?'
+ 'Am I fleeing life’s challenges or awakening to divine purpose within them?',
+ 'When mental turmoil strikes, do I collapse or pause to practice humility (naman) and contemplation (manan)?',
+ 'Am I living in egoistic pride (gurur) or resting in the sweet ecstasy of Satguru’s presence (saroor)?'
       ]
     },
     sadhanaSankalp: {
@@ -192,19 +192,19 @@ export const DAINIK_CHINTAN_LIST: ChintanSeed[] = [
     },
     inquiryQuestions: {
       hi: [
-        'आज दिनभर में कौन से विचार या भावनाएं मुझे सबसे अधिक विचलित कर रही हैं?',
-        'क्या मैं मन के सुख-दुःख के साथ बह जाता हूँ, या शांत रहकर उसे देख पाता हूँ?',
-        'यदि मैं मन की तरंगों से परे साक्षी हूँ, तो भय का क्या औचित्य है?'
+ 'आज दिनभर में कौन से विचार या भावनाएं मुझे सबसे अधिक विचलित कर रही हैं?',
+ 'क्या मैं मन के सुख-दुःख के साथ बह जाता हूँ, या शांत रहकर उसे देख पाता हूँ?',
+ 'यदि मैं मन की तरंगों से परे साक्षी हूँ, तो भय का क्या औचित्य है?'
       ],
       pb: [
-        'ਅੱਜ ਦਿਨ ਵਿੱਚ ਕਿਹੜੇ ਵਿਚਾਰ ਮੈਨੂੰ ਸਭ ਤੋਂ ਵੱਧ ਪਰੇਸ਼ਾਨ ਕਰ ਰਹੇ ਹਨ?',
-        'ਕੀ ਮੈਂ ਮਨ ਦੇ ਸੁੱਖ-ਦੁੱਖ ਨਾਲ ਵਹਿ ਜਾਂਦਾ ਹਾਂ, ਜਾਂ ਸ਼ਾਂਤ ਰਹਿ ਕੇ ਦੇਖਦਾ ਹਾਂ?',
-        'ਜੇਕਰ ਮੈਂ ਵਿਚਾਰਾਂ ਤੋਂ ਪਰੇ ਸਾਖੀ ਹਾਂ, ਤਾਂ ਡਰ ਦਾ ਕੀ ਕਾਰਨ ਹੈ?'
+ 'ਅੱਜ ਦਿਨ ਵਿੱਚ ਕਿਹੜੇ ਵਿਚਾਰ ਮੈਨੂੰ ਸਭ ਤੋਂ ਵੱਧ ਪਰੇਸ਼ਾਨ ਕਰ ਰਹੇ ਹਨ?',
+ 'ਕੀ ਮੈਂ ਮਨ ਦੇ ਸੁੱਖ-ਦੁੱਖ ਨਾਲ ਵਹਿ ਜਾਂਦਾ ਹਾਂ, ਜਾਂ ਸ਼ਾਂਤ ਰਹਿ ਕੇ ਦੇਖਦਾ ਹਾਂ?',
+ 'ਜੇਕਰ ਮੈਂ ਵਿਚਾਰਾਂ ਤੋਂ ਪਰੇ ਸਾਖੀ ਹਾਂ, ਤਾਂ ਡਰ ਦਾ ਕੀ ਕਾਰਨ ਹੈ?'
       ],
       en: [
-        'Which restless thoughts or worries attempted to distract me today?',
-        'Did I react impulsively to mind storms, or maintain centered awareness?',
-        'If I am the eternal witness beyond thoughts, why should I harbor fear?'
+ 'Which restless thoughts or worries attempted to distract me today?',
+ 'Did I react impulsively to mind storms, or maintain centered awareness?',
+ 'If I am the eternal witness beyond thoughts, why should I harbor fear?'
       ]
     },
     sadhanaSankalp: {
@@ -249,19 +249,19 @@ export const DAINIK_CHINTAN_LIST: ChintanSeed[] = [
     },
     inquiryQuestions: {
       hi: [
-        'आज मैंने कितना समय व्यर्थ की बातों, गपशप या नकारात्मक चिंतन में गंवाया?',
-        'क्या मैं दूसरों के अवगुण देखने में व्यस्त हूँ, या अपने अंतर्मन को सुधार रहा हूँ?',
-        'आज के दिन का सबसे मूल्यवान आध्यात्मिक सार क्या था जो मुझे जीवनभर याद रखना चाहिए?'
+ 'आज मैंने कितना समय व्यर्थ की बातों, गपशप या नकारात्मक चिंतन में गंवाया?',
+ 'क्या मैं दूसरों के अवगुण देखने में व्यस्त हूँ, या अपने अंतर्मन को सुधार रहा हूँ?',
+ 'आज के दिन का सबसे मूल्यवान आध्यात्मिक सार क्या था जो मुझे जीवनभर याद रखना चाहिए?'
       ],
       pb: [
-        'ਅੱਜ ਮੈਂ ਕਿੰਨਾ ਸਮਾਂ ਵਿਅਰਥ ਗੱਲਾਂ ਜਾਂ ਨਕਾਰਾਤਮਕ ਸੋਚ ਵਿੱਚ ਗੁਆਇਆ?',
-        'ਕੀ ਮੈਂ ਦੂਜਿਆਂ ਦੇ ਔਗੁਣ ਦੇਖ ਰਿਹਾ ਹਾਂ ਜਾਂ ਆਪਣੇ ਅੰਦਰ ਨੂੰ ਸੁਧਾਰ ਰਿਹਾ ਹਾਂ?',
-        'ਅੱਜ ਦਾ ਸਭ ਤੋਂ ਵੱਡਾ ਆਤਮਿਕ ਸਬਕ ਕੀ ਸੀ?'
+ 'ਅੱਜ ਮੈਂ ਕਿੰਨਾ ਸਮਾਂ ਵਿਅਰਥ ਗੱਲਾਂ ਜਾਂ ਨਕਾਰਾਤਮਕ ਸੋਚ ਵਿੱਚ ਗੁਆਇਆ?',
+ 'ਕੀ ਮੈਂ ਦੂਜਿਆਂ ਦੇ ਔਗੁਣ ਦੇਖ ਰਿਹਾ ਹਾਂ ਜਾਂ ਆਪਣੇ ਅੰਦਰ ਨੂੰ ਸੁਧਾਰ ਰਿਹਾ ਹਾਂ?',
+ 'ਅੱਜ ਦਾ ਸਭ ਤੋਂ ਵੱਡਾ ਆਤਮਿਕ ਸਬਕ ਕੀ ਸੀ?'
       ],
       en: [
-        'How much precious time did I spend today on fruitless gossip or idle rumination?',
-        'Am I occupied inspecting the faults of others, or purifying my own inner vessel?',
-        'What is the core spiritual essence of today that will uplift my consciousness?'
+ 'How much precious time did I spend today on fruitless gossip or idle rumination?',
+ 'Am I occupied inspecting the faults of others, or purifying my own inner vessel?',
+ 'What is the core spiritual essence of today that will uplift my consciousness?'
       ]
     },
     sadhanaSankalp: {
@@ -306,19 +306,19 @@ export const DAINIK_CHINTAN_LIST: ChintanSeed[] = [
     },
     inquiryQuestions: {
       hi: [
-        'क्या मेरा ज्ञान मुझे विनम्र बना रहा है या मेरे अंदर बौद्धिक अहंकार उत्पन्न कर रहा है?',
-        'आज मैंने किसी से बात करते समय कितनी करुणा, मिठास और प्रेम का अनुभव किया?',
-        'सतगुरु के प्रति मेरा समर्पण कितना सच्चा और निःस्वार्थ है?'
+ 'क्या मेरा ज्ञान मुझे विनम्र बना रहा है या मेरे अंदर बौद्धिक अहंकार उत्पन्न कर रहा है?',
+ 'आज मैंने किसी से बात करते समय कितनी करुणा, मिठास और प्रेम का अनुभव किया?',
+ 'सतगुरु के प्रति मेरा समर्पण कितना सच्चा और निःस्वार्थ है?'
       ],
       pb: [
-        'ਕੀ ਮੇਰਾ ਗਿਆਨ ਮੈਨੂੰ ਨਿਮਰ ਬਣਾ ਰਿਹਾ ਹੈ ਜਾਂ ਹਉਮੈ ਪੈਦਾ ਕਰ ਰਿਹਾ ਹੈ?',
-        'ਅੱਜ ਮੈਂ ਦੂਜਿਆਂ ਨਾਲ ਗੱਲ ਕਰਦੇ ਸਮੇਂ ਕਿੰਨਾ ਪ੍ਰੇਮ ਮਹਿਸੂਸ ਕੀਤਾ?',
-        'ਸਤਗੁਰੂ ਪ੍ਰਤੀ ਮੇਰਾ ਸਮਰਪਣ ਕਿੰਨਾ ਸੱਚਾ ਹੈ?'
+ 'ਕੀ ਮੇਰਾ ਗਿਆਨ ਮੈਨੂੰ ਨਿਮਰ ਬਣਾ ਰਿਹਾ ਹੈ ਜਾਂ ਹਉਮੈ ਪੈਦਾ ਕਰ ਰਿਹਾ ਹੈ?',
+ 'ਅੱਜ ਮੈਂ ਦੂਜਿਆਂ ਨਾਲ ਗੱਲ ਕਰਦੇ ਸਮੇਂ ਕਿੰਨਾ ਪ੍ਰੇਮ ਮਹਿਸੂਸ ਕੀਤਾ?',
+ 'ਸਤਗੁਰੂ ਪ੍ਰਤੀ ਮੇਰਾ ਸਮਰਪਣ ਕਿੰਨਾ ਸੱਚਾ ਹੈ?'
       ],
       en: [
-        'Is my spiritual knowledge making me genuinely humble, or fueling pride?',
-        'How much compassion, sweetness, and patience did I extend to others today?',
-        'Is my devotion to the Satguru unconditional and free from worldly bargaining?'
+ 'Is my spiritual knowledge making me genuinely humble, or fueling pride?',
+ 'How much compassion, sweetness, and patience did I extend to others today?',
+ 'Is my devotion to the Satguru unconditional and free from worldly bargaining?'
       ]
     },
     sadhanaSankalp: {
@@ -363,19 +363,19 @@ export const DAINIK_CHINTAN_LIST: ChintanSeed[] = [
     },
     inquiryQuestions: {
       hi: [
-        'जब मैं पूजा या सिमरन में बैठता हूँ, तो मेरा मन वास्तव में कहाँ होता है?',
-        'क्या मेरी भक्ति केवल बाहरी दिखावे तक सीमित है या अंतर्मन में रूपांतरण ला रही है?',
-        'आज कितनी सांसों में मैंने परमात्मा का सच्चा विस्मरण या स्मरण किया?'
+ 'जब मैं पूजा या सिमरन में बैठता हूँ, तो मेरा मन वास्तव में कहाँ होता है?',
+ 'क्या मेरी भक्ति केवल बाहरी दिखावे तक सीमित है या अंतर्मन में रूपांतरण ला रही है?',
+ 'आज कितनी सांसों में मैंने परमात्मा का सच्चा विस्मरण या स्मरण किया?'
       ],
       pb: [
-        'ਜਦੋਂ ਮੈਂ ਸਿਮਰਨ ਵਿਚ ਬੈਠਦਾ ਹਾਂ, ਤਾਂ ਮੇਰਾ ਮਨ ਕਿੱਥੇ ਭਟਕਦਾ ਹੈ?',
-        'ਕੀ ਮੇਰੀ ਭਗਤੀ ਦਿਖਾਵਾ ਹੈ ਜਾਂ ਅੰਦਰੂਨੀ ਬਦਲਾਅ ਲਿਆ ਰਹੀ ਹੈ?',
-        'ਅੱਜ ਕਿੰਨੀਆਂ ਸਵਾਸਾਂ ਵਿਚ ਸਤਯਨਾਮ ਯਾਦ ਰਿਹਾ?'
+ 'ਜਦੋਂ ਮੈਂ ਸਿਮਰਨ ਵਿਚ ਬੈਠਦਾ ਹਾਂ, ਤਾਂ ਮੇਰਾ ਮਨ ਕਿੱਥੇ ਭਟਕਦਾ ਹੈ?',
+ 'ਕੀ ਮੇਰੀ ਭਗਤੀ ਦਿਖਾਵਾ ਹੈ ਜਾਂ ਅੰਦਰੂਨੀ ਬਦਲਾਅ ਲਿਆ ਰਹੀ ਹੈ?',
+ 'ਅੱਜ ਕਿੰਨੀਆਂ ਸਵਾਸਾਂ ਵਿਚ ਸਤਯਨਾਮ ਯਾਦ ਰਿਹਾ?'
       ],
       en: [
-        'During prayer or meditation, where does my mind actually wander?',
-        'Is my spiritual practice an external ritual, or a deep inner transformation?',
-        'How often today did I practice conscious breathing with Satyanaam remembrance?'
+ 'During prayer or meditation, where does my mind actually wander?',
+ 'Is my spiritual practice an external ritual, or a deep inner transformation?',
+ 'How often today did I practice conscious breathing with Satyanaam remembrance?'
       ]
     },
     sadhanaSankalp: {
@@ -420,19 +420,19 @@ export const DAINIK_CHINTAN_LIST: ChintanSeed[] = [
     },
     inquiryQuestions: {
       hi: [
-        'क्या मैं दिनभर बाहरी शोर में खोया रहता हूँ या अपने भीतर के मौन नाद को भी सुनता हूँ?',
-        'सत्यनाम सुमिरन करते समय मेरी सुरति कितनी गहरी उतरती है?',
-        'क्या मैंने कभी आंतरिक शांति और शब्द के स्पंदन का अनुभव किया है?'
+ 'क्या मैं दिनभर बाहरी शोर में खोया रहता हूँ या अपने भीतर के मौन नाद को भी सुनता हूँ?',
+ 'सत्यनाम सुमिरन करते समय मेरी सुरति कितनी गहरी उतरती है?',
+ 'क्या मैंने कभी आंतरिक शांति और शब्द के स्पंदन का अनुभव किया है?'
       ],
       pb: [
-        'ਕੀ ਮੈਂ ਬਾਹਰੀ ਸ਼ੋਰ ਵਿਚ ਗੁਆਚਿਆ ਰਹਿੰਦਾ ਹਾਂ ਜਾਂ ਅੰਦਰੂਨੀ ਮੌਨ ਸੁਣਦਾ ਹਾਂ?',
-        'ਸਤਯਨਾਮ ਸਿਮਰਨ ਵਿਚ ਮੇਰਾ ਧਿਆਨ ਕਿੰਨਾ ਡੂੰਘਾ ਉਤਰਦਾ ਹੈ?',
-        'ਕੀ ਮੈਂ ਅੰਦਰੂਨੀ ਸ਼ਾਂਤੀ ਦਾ ਅਨੁਭਵ ਕੀਤਾ ਹੈ?'
+ 'ਕੀ ਮੈਂ ਬਾਹਰੀ ਸ਼ੋਰ ਵਿਚ ਗੁਆਚਿਆ ਰਹਿੰਦਾ ਹਾਂ ਜਾਂ ਅੰਦਰੂਨੀ ਮੌਨ ਸੁਣਦਾ ਹਾਂ?',
+ 'ਸਤਯਨਾਮ ਸਿਮਰਨ ਵਿਚ ਮੇਰਾ ਧਿਆਨ ਕਿੰਨਾ ਡੂੰਘਾ ਉਤਰਦਾ ਹੈ?',
+ 'ਕੀ ਮੈਂ ਅੰਦਰੂਨੀ ਸ਼ਾਂਤੀ ਦਾ ਅਨੁਭਵ ਕੀਤਾ ਹੈ?'
       ],
       en: [
-        'Do I remain lost in outer noise, or do I pause to tune into inner silence?',
-        'How deeply does my consciousness absorb into the sacred vibration of Satyanaam?',
-        'Have I tasted the serene bliss of the celestial inner resonance?'
+ 'Do I remain lost in outer noise, or do I pause to tune into inner silence?',
+ 'How deeply does my consciousness absorb into the sacred vibration of Satyanaam?',
+ 'Have I tasted the serene bliss of the celestial inner resonance?'
       ]
     },
     sadhanaSankalp: {
@@ -477,19 +477,19 @@ export const DAINIK_CHINTAN_LIST: ChintanSeed[] = [
     },
     inquiryQuestions: {
       hi: [
-        'यदि आज मेरा इस संसार में अंतिम दिन हो, तो क्या मेरे मन में कोई पछतावा या बैर बचेगा?',
-        'क्या मैं नश्वर वस्तुओं के लिए अपनी आत्मा की शांति का सौदा कर रहा हूँ?',
-        'क्या मैंने आज किसी से क्षमा मांगी या किसी को क्षमा किया?'
+ 'यदि आज मेरा इस संसार में अंतिम दिन हो, तो क्या मेरे मन में कोई पछतावा या बैर बचेगा?',
+ 'क्या मैं नश्वर वस्तुओं के लिए अपनी आत्मा की शांति का सौदा कर रहा हूँ?',
+ 'क्या मैंने आज किसी से क्षमा मांगी या किसी को क्षमा किया?'
       ],
       pb: [
-        'ਜੇਕਰ ਅੱਜ ਮੇਰਾ ਆਖਰੀ ਦਿਨ ਹੋਵੇ, ਤਾਂ ਕੀ ਮੇਰੇ ਮਨ ਵਿਚ ਕੋਈ ਗਿਲਾ-ਸ਼ਿਕਵਾ ਰਹੇਗਾ?',
-        'ਕੀ ਮੈਂ ਨਾਸ਼ਵਾਨ ਚੀਜ਼ਾਂ ਪਿੱਛੇ ਅੰਦਰੂਨੀ ਸ਼ਾਂਤੀ ਗੁਆ ਰਿਹਾ ਹਾਂ?',
-        'ਕੀ ਮੈਂ ਅੱਜ ਕਿਸੇ ਨੂੰ ਦਿਲੋਂ ਮੁਆਫ਼ ਕੀਤਾ?'
+ 'ਜੇਕਰ ਅੱਜ ਮੇਰਾ ਆਖਰੀ ਦਿਨ ਹੋਵੇ, ਤਾਂ ਕੀ ਮੇਰੇ ਮਨ ਵਿਚ ਕੋਈ ਗਿਲਾ-ਸ਼ਿਕਵਾ ਰਹੇਗਾ?',
+ 'ਕੀ ਮੈਂ ਨਾਸ਼ਵਾਨ ਚੀਜ਼ਾਂ ਪਿੱਛੇ ਅੰਦਰੂਨੀ ਸ਼ਾਂਤੀ ਗੁਆ ਰਿਹਾ ਹਾਂ?',
+ 'ਕੀ ਮੈਂ ਅੱਜ ਕਿਸੇ ਨੂੰ ਦਿਲੋਂ ਮੁਆਫ਼ ਕੀਤਾ?'
       ],
       en: [
-        'If today were my final day on earth, would I hold onto any grudges or regrets?',
-        'Am I trading my inner soul-peace for fleeting material trinkets?',
-        'Have I forgiven everyone and sought forgiveness with a pure, light heart?'
+ 'If today were my final day on earth, would I hold onto any grudges or regrets?',
+ 'Am I trading my inner soul-peace for fleeting material trinkets?',
+ 'Have I forgiven everyone and sought forgiveness with a pure, light heart?'
       ]
     },
     sadhanaSankalp: {
@@ -534,19 +534,19 @@ export const DAINIK_CHINTAN_LIST: ChintanSeed[] = [
     },
     inquiryQuestions: {
       hi: [
-        'आज मैंने अपनी खुशी और शांति के लिए बाहरी परिस्थितियों या लोगों पर कितनी निर्भरता रखी?',
-        'क्या मैं दिन में कुछ समय पूर्ण एकांत और अंतर्मुखता में बिताता हूँ?',
-        'मेरे हृदय मंदिर में जो साहेब विराजमान हैं, क्या मैं उनके प्रति सजग हूँ?'
+ 'आज मैंने अपनी खुशी और शांति के लिए बाहरी परिस्थितियों या लोगों पर कितनी निर्भरता रखी?',
+ 'क्या मैं दिन में कुछ समय पूर्ण एकांत और अंतर्मुखता में बिताता हूँ?',
+ 'मेरे हृदय मंदिर में जो साहेब विराजमान हैं, क्या मैं उनके प्रति सजग हूँ?'
       ],
       pb: [
-        'ਕੀ ਮੈਂ ਆਪਣੀ ਖੁਸ਼ੀ ਲਈ ਬਾਹਰੀ ਚੀਜ਼ਾਂ ਤੇ ਨਿਰਭਰ ਹਾਂ?',
-        'ਕੀ ਮੈਂ ਰੋਜ਼ਾਨਾ ਕੁਝ ਸਮਾਂ ਅੰਦਰੂਨੀ ਇਕਾਂਤ ਵਿਚ ਬਿਤਾਉਂਦਾ ਹਾਂ?',
-        'ਕੀ ਮੈਂ ਅੰਦਰ ਬੈਠੇ ਸਾਹੇਬ ਨੂੰ ਯਾਦ ਰੱਖਦਾ ਹਾਂ?'
+ 'ਕੀ ਮੈਂ ਆਪਣੀ ਖੁਸ਼ੀ ਲਈ ਬਾਹਰੀ ਚੀਜ਼ਾਂ ਤੇ ਨਿਰਭਰ ਹਾਂ?',
+ 'ਕੀ ਮੈਂ ਰੋਜ਼ਾਨਾ ਕੁਝ ਸਮਾਂ ਅੰਦਰੂਨੀ ਇਕਾਂਤ ਵਿਚ ਬਿਤਾਉਂਦਾ ਹਾਂ?',
+ 'ਕੀ ਮੈਂ ਅੰਦਰ ਬੈਠੇ ਸਾਹੇਬ ਨੂੰ ਯਾਦ ਰੱਖਦਾ ਹਾਂ?'
       ],
       en: [
-        'How much did I depend on external approval or circumstances for my peace today?',
-        'Do I gift myself quiet moments of total inward contemplation each day?',
-        'Am I mindful of the sacred Divine Presence residing in the shrine of my own heart?'
+ 'How much did I depend on external approval or circumstances for my peace today?',
+ 'Do I gift myself quiet moments of total inward contemplation each day?',
+ 'Am I mindful of the sacred Divine Presence residing in the shrine of my own heart?'
       ]
     },
     sadhanaSankalp: {

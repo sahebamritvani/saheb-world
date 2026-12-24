@@ -584,50 +584,50 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
   };
 
   return (
-    <div className="space-y-4 sm:space-y-6 pb-16 max-w-5xl mx-auto px-3 sm:px-6 py-2 sm:py-4 relative z-10 pointer-events-auto">
+ <div className="space-y-4 sm:space-y-6 pb-16 max-w-5xl mx-auto px-3 sm:px-6 py-2 sm:py-4 relative z-10 pointer-events-auto">
       {/* Top Banner */}
-      <div 
+ <div 
         style={{ 
           background: 'linear-gradient(135deg, #6B1800 0%, #8B2500 55%, #9A3412 100%)',
           borderColor: theme.accentGold 
         }}
         className="rounded-3xl p-4 sm:p-6 text-white shadow-xl relative overflow-hidden border-2 mb-4"
       >
-        <div className="absolute -right-10 -bottom-10 text-9xl opacity-10 pointer-events-none">✨</div>
+ <div className="absolute -right-10 -bottom-10 text-9xl opacity-10 pointer-events-none">✨</div>
         
-        <div className="flex items-center justify-between gap-3 relative z-10">
-          <div className="space-y-1 min-w-0 flex-1">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-bold uppercase tracking-widest border border-white/30 font-mono">
+ <div className="flex items-center justify-between gap-3 relative z-10">
+ <div className="space-y-1 min-w-0 flex-1">
+ <div className="flex items-center gap-2 flex-wrap">
+ <span className="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-bold uppercase tracking-widest border border-white/30 font-mono">
                 {t.kabirSagarBrahmandDarshan}
-              </span>
-              <span className="px-2 py-0.5 rounded-full bg-red-600/80 text-[10px] font-bold border border-red-300 font-serif">
+ </span>
+ <span className="px-2 py-0.5 rounded-full bg-red-600/80 text-[10px] font-bold border border-red-300 font-serif">
                 {language === 'pb' ? '੧. ਅਨਾਮੀ ਲੋਕ (ਅਕਹ ਲੋਕ)' : language === 'en' ? '1. Anami Lok (Akah Lok)' : '१. अनामी लोक (अकह लोक)'}
-              </span>
-            </div>
-            <h2 className="text-lg sm:text-2xl font-black font-serif truncate">
+ </span>
+ </div>
+ <h2 className="text-lg sm:text-2xl font-black font-serif truncate">
               {t.tabUniverseMap}
-            </h2>
-          </div>
+ </h2>
+ </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <button
+ <div className="flex items-center gap-2 shrink-0">
+ <button
               type="button"
               onClick={resetEntireMap}
               className="px-2.5 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-bold font-serif transition-all flex items-center gap-1 cursor-pointer border border-white/30 active:scale-95"
               title="Reset View to Anami Lok"
             >
-              <RotateCcw size={13} />
-              <span className="hidden xs:inline text-[11px]">{language === 'pb' ? 'ਰੀਸੈੱਟ' : language === 'en' ? 'Reset' : 'रीसेट'}</span>
-            </button>
+ <RotateCcw size={13} />
+ <span className="hidden xs:inline text-[11px]">{language === 'pb' ? 'ਰੀਸੈੱਟ' : language === 'en' ? 'Reset' : 'रीसेट'}</span>
+ </button>
 
-          </div>
-        </div>
-      </div>
+ </div>
+ </div>
+ </div>
 
       {/* Header Section */}
-      <div className="text-center space-y-2">
-        <h1 
+ <div className="text-center space-y-2">
+ <h1 
           className="text-base sm:text-xl md:text-2xl font-black font-serif tracking-tight leading-snug px-1"
           style={{ color: theme.sacredMaroon }}
         >
@@ -636,21 +636,21 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
             : language === 'en' 
             ? 'Anami Lok (Akah Lok) → Agam Lok → Alakh Lok → Satyalok (Amarlok) → Bhanwar Gupha → Mahasunna → Parabrahm (Sunn) → Trikuti → 21 Brahmands' 
             : 'अनामी लोक (अकह लोक) → अगम लोक → अलख लोक → सत्यलोक (अमरलोक) → भंवर गुफा → महासुन्न → पारब्रह्म (सुन्न) → त्रिकुटी → २१ ब्रह्मांड'}
-        </h1>
+ </h1>
         
-        <p className="text-xs sm:text-sm max-w-3xl mx-auto text-gray-600 dark:text-gray-400 font-serif leading-relaxed px-2">
+ <p className="text-xs sm:text-sm max-w-3xl mx-auto text-gray-600 dark:text-gray-400 font-serif leading-relaxed px-2">
           {language === 'pb'
             ? 'ਕਬੀਰ ਸਾਗਰ ਅਨੁਸਾਰ ਪਾਵਨ ਸ੍ਰਿਸ਼ਟੀ ਕ੍ਰਮ: ਸਭ ਤੋਂ ਉੱਪਰ ਅਨਾਮੀ ਲੋਕ (ਅਕਹ ਲੋਕ), ਉਸ ਤੋਂ ਬਾਅਦ ਅਗਮ, ਅਲਖ, ਸਤਯਲੋਕ (ਅਮਰਲੋਕ), ਭੰਵਰ ਗੁਫ਼ਾ, ਮਹਾਸੁੰਨ, ਪਾਰਬ੍ਰਹਮ (ਸੁੰਨ), ਤ੍ਰਿਕੁਟੀ ਅਤੇ ਕਾਲ ਦੇ ੨੧ ਬ੍ਰਹਿਮੰਡ।'
             : language === 'en'
             ? 'Authentic Kabir Sagar order: Anami Lok (Akah Lok) at the supreme apex, followed by Agam Lok, Alakh Lok, Satyalok (Amarlok), Bhanwar Gupha, Mahasunna, Parabrahm (Sunn), Trikuti, and the 21 Brahmands of Kaal.'
             : 'कबीर सागर अनुसार पावन सृष्टि क्रम: सर्वोच्च शिखर अनामी लोक (अकह लोक), उसके उपरांत अगम लोक, अलख लोक, सत्यलोक (अमरलोक), भंवर गुफा, महासुन्न, पारब्रह्म (सुन्न), त्रिकुटी एवं काल के २१ ब्रह्मांड।'}
-        </p>
+ </p>
 
         {/* Global Search Filter Input for Teachings & Granth Sections */}
-        <div className="pt-2 max-w-xl mx-auto">
-          <div className="relative">
-            <Search className="w-4 h-4 text-amber-600 dark:text-amber-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
+ <div className="pt-2 max-w-xl mx-auto">
+ <div className="relative">
+ <Search className="w-4 h-4 text-amber-600 dark:text-amber-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+ <input
               type="text"
               value={searchFilter}
               onChange={(e) => setSearchFilter(e.target.value)}
@@ -659,25 +659,25 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
               className="w-full pl-10 pr-9 py-2 rounded-2xl border-2 text-xs sm:text-sm font-serif focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-xs placeholder-gray-400"
             />
             {searchFilter && (
-              <button
+ <button
                 type="button"
                 onClick={() => setSearchFilter('')}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-0.5"
                 title="Clear Search"
               >
-                <X size={14} />
-              </button>
+ <X size={14} />
+ </button>
             )}
-          </div>
-        </div>
+ </div>
+ </div>
 
         {/* Navigation Tabs */}
-        <div className="pt-1 flex justify-center w-full overflow-x-auto pb-1">
-          <div 
+ <div className="pt-1 flex justify-center w-full overflow-x-auto pb-1">
+ <div 
             style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
             className="p-1 rounded-2xl border-2 shadow-sm inline-flex gap-1 max-w-full flex-wrap sm:flex-nowrap justify-center backdrop-blur-md"
           >
-            <button
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.lightTap();
@@ -689,11 +689,11 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
               }}
               className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold font-serif transition-all cursor-pointer flex items-center gap-1.5"
             >
-              <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-500 shrink-0" />
-              <span className="whitespace-nowrap">{language === 'pb' ? 'ਬ੍ਰਹਿਮੰਡ ਚੱਕਰ ਦਰਸ਼ਨ' : language === 'en' ? 'Brahmand Chakra Darshan' : 'ब्रह्मांड चक्र दर्शन'}</span>
-            </button>
+ <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-500 shrink-0" />
+ <span className="whitespace-nowrap">{language === 'pb' ? 'ਬ੍ਰਹਿਮੰਡ ਚੱਕਰ ਦਰਸ਼ਨ' : language === 'en' ? 'Brahmand Chakra Darshan' : 'ब्रह्मांड चक्र दर्शन'}</span>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.lightTap();
@@ -705,11 +705,11 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
               }}
               className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold font-serif transition-all cursor-pointer flex items-center gap-1.5"
             >
-              <Compass className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-              <span className="whitespace-nowrap">{language === 'pb' ? 'ਮੰਡਲ ਉਪਦੇਸ਼ ਵਿਸਥਾਰ' : language === 'en' ? 'Sacred Realms Detail' : 'मंडल उपदेश विस्तार'}</span>
-            </button>
+ <Compass className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+ <span className="whitespace-nowrap">{language === 'pb' ? 'ਮੰਡਲ ਉਪਦੇਸ਼ ਵਿਸਥਾਰ' : language === 'en' ? 'Sacred Realms Detail' : 'मंडल उपदेश विस्तार'}</span>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.lightTap();
@@ -721,30 +721,30 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
               }}
               className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold font-serif transition-all cursor-pointer flex items-center gap-1.5"
             >
-              <Music className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-              <span className="whitespace-nowrap">{language === 'pb' ? '੯ ਸੂਖਮ ਲੋਕ ਤੇ ਨਾਦ' : language === 'en' ? '9 Subtle Planes & Hz' : '९ सूक्ष्म लोक एवं नाद'}</span>
-            </button>
-          </div>
-        </div>
-      </div>
+ <Music className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+ <span className="whitespace-nowrap">{language === 'pb' ? '੯ ਸੂਖਮ ਲੋਕ ਤੇ ਨਾਦ' : language === 'en' ? '9 Subtle Planes & Hz' : '९ सूक्ष्म लोक एवं नाद'}</span>
+ </button>
+ </div>
+ </div>
+ </div>
 
       {/* Subtle Active Naad Indicator (Shown ONLY when a Naad frequency is actively playing) */}
       {(playingFreq !== null || journeyActive) && (
-        <div
+ <div
           style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
           className="flex items-center justify-between gap-2 px-3.5 py-2 rounded-2xl border shadow-xs text-xs font-serif"
         >
-          <div className="flex items-center gap-2 min-w-0">
-            <Volume2 className="w-4 h-4 text-amber-600 shrink-0" />
-            <span className="truncate font-bold" style={{ color: theme.sacredMaroon }}>
+ <div className="flex items-center gap-2 min-w-0">
+ <Volume2 className="w-4 h-4 text-amber-600 shrink-0" />
+ <span className="truncate font-bold" style={{ color: theme.sacredMaroon }}>
               {language === 'pb'
                 ? `ਅਨਹਦ ਨਾਦ ਧੁਨੀ ਚਾਲੂ: ${levels.find(l => l.id === playingFreq)?.frequency || ''}`
                 : language === 'en'
                 ? `Active Naad Frequency: ${levels.find(l => l.id === playingFreq)?.frequency || ''}`
                 : `सक्रिय नाद ध्वनि: ${levels.find(l => l.id === playingFreq)?.frequency || ''}`}
-            </span>
-          </div>
-          <button
+ </span>
+ </div>
+ <button
             type="button"
             onClick={() => {
               setJourneyActive(false);
@@ -753,19 +753,19 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
             className="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold cursor-pointer shrink-0 hover:bg-rose-700"
           >
             {language === 'pb' ? 'ਰੋਕੋ' : language === 'en' ? 'Stop' : 'रोकें'}
-          </button>
-        </div>
+ </button>
+ </div>
       )}
 
       {/* TAB 1: Brahmand Chakra Darshan (Sunburst, Network & Tree Visualizer) */}
       {activeViewTab === 'visualizer' && (
-        <div className="space-y-4 sm:space-y-6 relative z-20 pointer-events-auto">
-          <div 
+ <div className="space-y-4 sm:space-y-6 relative z-20 pointer-events-auto">
+ <div 
             style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold }}
             className="p-3 sm:p-5 rounded-3xl border-2 space-y-4 shadow-sm relative z-20 pointer-events-auto"
           >
-            <Suspense fallback={<SacredLoader language={language} compact />}>
-              <EChartsUniverseVisualizer
+ <Suspense fallback={<SacredLoader language={language} compact />}>
+ <EChartsUniverseVisualizer
                 externalSearchQuery={searchFilter}
                 onSelectNode={(node) => {
                   const titleLower = node.title.toLowerCase();
@@ -780,33 +780,33 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
                   }
                 }}
               />
-            </Suspense>
-          </div>
-        </div>
+ </Suspense>
+ </div>
+ </div>
       )}
 
       {/* TAB 2: Sacred Realms Detail (Anami Lok Top -> Satlok -> Alakh -> Agam -> Brahmands) */}
       {activeViewTab === 'stages-list' && (
-        <div className="space-y-4 sm:space-y-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
+ <div className="space-y-4 sm:space-y-6">
+ <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
             {/* Left Column: List of Stages */}
-            <div className="lg:col-span-7 space-y-2.5">
-              <div className="flex items-center justify-between gap-2">
-                <h3 
+ <div className="lg:col-span-7 space-y-2.5">
+ <div className="flex items-center justify-between gap-2">
+ <h3 
                   style={{ color: theme.sacredMaroon }}
                   className="text-xs sm:text-base font-black font-serif flex items-center gap-2 truncate"
                 >
-                  <Layers className="w-4 h-4 text-amber-600 shrink-0" />
-                  <span>
+ <Layers className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>
                     {language === 'pb' ? 'ਸ੍ਰਿਸ਼ਟੀ ਮੰਡਲ ਕ੍ਰਮ (ਅਨਾਮੀ ਲੋਕ ਸਭ ਤੋਂ ਉੱਪਰ)' : language === 'en' ? 'Cosmic Hierarchy (Anami Lok at Top)' : 'सृष्टि मंडल क्रम (अनामी लोक सबसे ऊपर)'}
-                  </span>
-                </h3>
-                <span className="text-[10px] font-bold text-red-600 dark:text-red-400 font-serif">
+ </span>
+ </h3>
+ <span className="text-[10px] font-bold text-red-600 dark:text-red-400 font-serif">
                   {filteredStages.length} {language === 'pb' ? 'ਮੰਡਲ' : language === 'en' ? 'Realms' : 'मंडल'}
-                </span>
-              </div>
+ </span>
+ </div>
 
-              <div className="space-y-2">
+ <div className="space-y-2">
                 {filteredStages.map((stg) => {
                   const isSelected = selectedStageId === stg.id;
                   const isAnami = stg.realmType === 'anamilok';
@@ -819,7 +819,7 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
                   else if (isTransition) badgeColor = 'bg-indigo-500/10 text-indigo-800 dark:text-indigo-300 border-indigo-500/20';
 
                   return (
-                    <button
+ <button
                       type="button"
                       key={stg.id}
                       onClick={() => {
@@ -835,8 +835,8 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
                         isSelected ? 'ring-2 ring-amber-500/40 shadow-md' : 'opacity-95 hover:opacity-100'
                       }`}
                     >
-                      <div className="flex items-center gap-2.5 min-w-0 flex-1 overflow-hidden">
-                        <div 
+ <div className="flex items-center gap-2.5 min-w-0 flex-1 overflow-hidden">
+ <div 
                           className={`w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center text-xs font-black shrink-0 border ${
                             isAnami
                               ? 'bg-red-600 text-white border-red-700 shadow-sm'
@@ -848,21 +848,21 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
                           }`}
                         >
                           {stg.stageNumber}
-                        </div>
-                        <div className="min-w-0 flex-1 overflow-hidden">
-                          <h4 
+ </div>
+ <div className="min-w-0 flex-1 overflow-hidden">
+ <h4 
                             style={{ color: isSelected ? theme.sacredMaroon : theme.textPrimary }}
                             className="font-bold text-xs sm:text-sm font-serif truncate"
                           >
                             {stg.title[language]}
-                          </h4>
-                          <span className="text-[10px] text-gray-500 dark:text-gray-400 block truncate">
+ </h4>
+ <span className="text-[10px] text-gray-500 dark:text-gray-400 block truncate">
                             {stg.region[language]}
-                          </span>
-                        </div>
-                      </div>
+ </span>
+ </div>
+ </div>
 
-                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${badgeColor}`}>
+ <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${badgeColor}`}>
                         {isAnami
                           ? (language === 'pb' ? '👑 ਸਰਵਉੱਚ ਸ਼ਿਖਰ' : language === 'en' ? '👑 Absolute Top' : '👑 सर्वोच्च शिखर')
                           : isSatyaloka 
@@ -870,17 +870,17 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
                           : isTransition 
                           ? (language === 'pb' ? 'ਪਾਰਬ੍ਰਹਮ' : language === 'en' ? 'Parabrahm' : 'पारब्रह्म') 
                           : (language === 'pb' ? '੨੧ ਬ੍ਰਹਿਮੰਡ' : language === 'en' ? '21 Brahmands' : '२१ ब्रह्मांड')}
-                      </span>
-                    </button>
+ </span>
+ </button>
                   );
                 })}
-              </div>
-            </div>
+ </div>
+ </div>
 
             {/* Right Column: Stage Detail Inspector Card */}
-            <div className="lg:col-span-5 lg:sticky lg:top-20">
-              <AnimatePresence mode="wait">
-                <motion.div
+ <div className="lg:col-span-5 lg:sticky lg:top-20">
+ <AnimatePresence mode="wait">
+ <motion.div
                   key={currentStage.id}
                   initial={{ opacity: 0, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -891,95 +891,95 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
                   }}
                   className="rounded-3xl border-2 shadow-xl p-4 sm:p-6 space-y-3.5 overflow-hidden break-words backdrop-blur-md"
                 >
-                  <div className="border-b pb-2.5 space-y-1" style={{ borderColor: theme.cardBorder }}>
-                    <div className="flex items-center justify-between gap-2 flex-wrap text-xs">
-                      <span className="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 text-[10px] font-bold border border-amber-500/30">
+ <div className="border-b pb-2.5 space-y-1" style={{ borderColor: theme.cardBorder }}>
+ <div className="flex items-center justify-between gap-2 flex-wrap text-xs">
+ <span className="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 text-[10px] font-bold border border-amber-500/30">
                         {language === 'pb' ? `ਪੜਾਅ ${currentStage.stageNumber}` : language === 'en' ? `Realm ${currentStage.stageNumber}` : `पड़ाव ${currentStage.stageNumber}`}
-                      </span>
-                      <span className="font-mono text-[10px] uppercase font-bold text-gray-500 dark:text-gray-400">
+ </span>
+ <span className="font-mono text-[10px] uppercase font-bold text-gray-500 dark:text-gray-400">
                         {currentStage.realmType === 'anamilok' ? '👑 ABSOLUTE APEX' : currentStage.realmType.toUpperCase()}
-                      </span>
-                    </div>
-                    <h3 
+ </span>
+ </div>
+ <h3 
                       style={{ color: theme.sacredMaroon }}
                       className="text-base sm:text-xl font-black font-serif leading-tight break-words"
                     >
                       {currentStage.title[language]}
-                    </h3>
-                    <p className="text-xs text-amber-700 dark:text-amber-400 font-medium break-words">
+ </h3>
+ <p className="text-xs text-amber-700 dark:text-amber-400 font-medium break-words">
                       📍 {currentStage.region[language]}
-                    </p>
-                  </div>
+ </p>
+ </div>
 
                   {/* Nature / Description */}
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 font-serif">
+ <div className="space-y-1">
+ <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 font-serif">
                       {t.realmNature}
-                    </span>
-                    <p className="text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed font-sans break-words">
+ </span>
+ <p className="text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed font-sans break-words">
                       {currentStage.nature[language]}
-                    </p>
-                  </div>
+ </p>
+ </div>
 
                   {/* Granth Teaching Section */}
-                  <div 
+ <div 
                     style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold }}
                     className="p-3 rounded-2xl border space-y-1 break-words"
                   >
-                    <div className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 font-serif">
-                      <BookOpen className="w-3.5 h-3.5 text-amber-600" />
-                      <span>{language === 'pb' ? 'ਗ੍ਰੰਥ ਉਪਦੇਸ਼ ਮਰਮ:' : language === 'en' ? 'Granth Section Teaching:' : 'ग्रंथ उपदेश मर्म:'}</span>
-                    </div>
-                    <p className="text-xs font-serif leading-snug font-medium text-amber-950 dark:text-amber-100 break-words">
+ <div className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 font-serif">
+ <BookOpen className="w-3.5 h-3.5 text-amber-600" />
+ <span>{language === 'pb' ? 'ਗ੍ਰੰਥ ਉਪਦੇਸ਼ ਮਰਮ:' : language === 'en' ? 'Granth Section Teaching:' : 'ग्रंथ उपदेश मर्म:'}</span>
+ </div>
+ <p className="text-xs font-serif leading-snug font-medium text-amber-950 dark:text-amber-100 break-words">
                       {currentStage.granthTeaching[language]}
-                    </p>
-                  </div>
+ </p>
+ </div>
 
                   {/* Soul State */}
-                  <div 
+ <div 
                     style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
                     className="p-3 rounded-2xl border space-y-1 break-words"
                   >
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 font-serif">
+ <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 font-serif">
                       {t.soulInternalState}
-                    </span>
-                    <p className="text-xs font-serif leading-snug break-words">
+ </span>
+ <p className="text-xs font-serif leading-snug break-words">
                       {currentStage.soulExperience[language]}
-                    </p>
-                  </div>
+ </p>
+ </div>
 
                   {/* Scriptural Verse */}
-                  <div 
+ <div 
                     style={{ borderColor: theme.accentGold }}
                     className="p-3 rounded-2xl border-l-4 bg-amber-500/10 space-y-1 break-words"
                   >
-                    <span className="text-[10px] font-bold text-amber-800 dark:text-amber-300 font-serif block">
+ <span className="text-[10px] font-bold text-amber-800 dark:text-amber-300 font-serif block">
                       {t.kabirSagarProof}
-                    </span>
-                    <p className="font-serif italic font-black text-xs text-amber-950 dark:text-amber-100 break-words leading-relaxed">
-                      "{currentStage.kabirSagarVerse[language]}"
-                    </p>
-                  </div>
+ </span>
+ <p className="font-serif italic font-black text-xs text-amber-950 dark:text-amber-100 break-words leading-relaxed">
+ "{currentStage.kabirSagarVerse[language]}"
+ </p>
+ </div>
 
                   {/* Gateway Key */}
-                  <div className="pt-1 flex items-center justify-between gap-2 flex-wrap text-xs">
-                    <span className="text-gray-500 dark:text-gray-400 font-serif">{t.liberationKey}</span>
-                    <span className="font-bold text-emerald-700 dark:text-emerald-400 font-serif break-words">
+ <div className="pt-1 flex items-center justify-between gap-2 flex-wrap text-xs">
+ <span className="text-gray-500 dark:text-gray-400 font-serif">{t.liberationKey}</span>
+ <span className="font-bold text-emerald-700 dark:text-emerald-400 font-serif break-words">
                       ✓ {currentStage.unlockedWith[language]}
-                    </span>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-        </div>
+ </span>
+ </div>
+ </motion.div>
+ </AnimatePresence>
+ </div>
+ </div>
+ </div>
       )}
 
       {/* TAB 3: 9 Subtle Celestial Planes & Sound Frequencies */}
       {activeViewTab === 'subtle-levels' && (
-        <div className="space-y-4 sm:space-y-6">
-          <div className="flex flex-col items-center gap-2">
-            <button
+ <div className="space-y-4 sm:space-y-6">
+ <div className="flex flex-col items-center gap-2">
+ <button
               onClick={startJourney}
               style={{ 
                 backgroundColor: journeyActive ? theme.buttonPrimaryBg : theme.bgSecondary,
@@ -989,16 +989,16 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
               className="px-5 py-2 sm:px-6 sm:py-2.5 rounded-full border-2 text-xs font-bold flex items-center gap-2 transition-all hover:shadow-md active:scale-95 shadow-sm cursor-pointer backdrop-blur-md"
             >
               {journeyActive ? <VolumeX className="w-4 h-4 animate-pulse" /> : <Sparkles className="w-4 h-4" />}
-              <span>{journeyActive ? t.stopJourneyBtn : t.startJourneyBtn}</span>
-            </button>
+ <span>{journeyActive ? t.stopJourneyBtn : t.startJourneyBtn}</span>
+ </button>
             {journeyActive && (
-              <span className="text-[10px] font-bold uppercase tracking-widest text-amber-600 animate-pulse font-serif">
+ <span className="text-[10px] font-bold uppercase tracking-widest text-amber-600 animate-pulse font-serif">
                 {t.journeyDesc}
-              </span>
+ </span>
             )}
-          </div>
+ </div>
 
-          <div className="max-w-4xl mx-auto px-1 sm:px-2 relative z-20 pointer-events-auto space-y-3 sm:space-y-4">
+ <div className="max-w-4xl mx-auto px-1 sm:px-2 relative z-20 pointer-events-auto space-y-3 sm:space-y-4">
             {levels.map((level) => {
               const isExpanded = expandedId === level.id;
               const isPlaying = playingFreq === level.id;
@@ -1007,7 +1007,7 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
               const isSpiritualRealm = level.id <= 3;
 
               return (
-                <div
+ <div
                   key={level.id}
                   role="button"
                   tabIndex={0}
@@ -1032,29 +1032,29 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
                     }
                   }}
                 >
-                  <div className="flex items-center justify-between gap-2.5 sm:gap-4 flex-wrap sm:flex-nowrap">
-                    <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1 overflow-hidden">
-                      <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 flex items-center justify-center shrink-0 ${colors.bg} ${colors.border}`}>
-                        <span className="font-bold text-xs">{level.id}</span>
-                      </div>
-                      <div className="min-w-0 flex-1 overflow-hidden">
-                        <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-                          <h3 className="text-sm sm:text-lg font-bold font-serif truncate" style={{ color: theme.textPrimary }}>
+ <div className="flex items-center justify-between gap-2.5 sm:gap-4 flex-wrap sm:flex-nowrap">
+ <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1 overflow-hidden">
+ <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 flex items-center justify-center shrink-0 ${colors.bg} ${colors.border}`}>
+ <span className="font-bold text-xs">{level.id}</span>
+ </div>
+ <div className="min-w-0 flex-1 overflow-hidden">
+ <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+ <h3 className="text-sm sm:text-lg font-bold font-serif truncate" style={{ color: theme.textPrimary }}>
                             {level.title}
-                          </h3>
+ </h3>
                           {isAnami ? (
-                            <span className="px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-black uppercase tracking-tighter bg-red-600 text-white">
+ <span className="px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-black uppercase tracking-tighter bg-red-600 text-white">
                               👑 {language === 'pb' ? 'ਸਰਵਉੱਚ ਸ਼ਿਖਰ' : language === 'en' ? 'Supreme Apex' : 'सर्वोच्च शिखर'}
-                            </span>
+ </span>
                           ) : isSpiritualRealm ? (
-                            <span className="px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-bold uppercase tracking-tighter bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 border border-amber-300">
+ <span className="px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-bold uppercase tracking-tighter bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 border border-amber-300">
                               {language === 'pb' ? 'ਅਮਰਲੋਕ' : language === 'en' ? 'Amarlok' : 'अमरलोक'}
-                            </span>
+ </span>
                           ) : null}
-                        </div>
-                        <div className="flex items-center gap-2.5 text-xs font-bold flex-wrap" style={{ color: theme.accentGold }}>
-                          <span className="truncate">{level.entity}</span>
-                          <button
+ </div>
+ <div className="flex items-center gap-2.5 text-xs font-bold flex-wrap" style={{ color: theme.accentGold }}>
+ <span className="truncate">{level.entity}</span>
+ <button
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
@@ -1063,40 +1063,40 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
                             className="relative z-30 pointer-events-auto flex items-center gap-1 hover:underline cursor-pointer shrink-0 px-1.5 py-0.5 rounded-md bg-amber-500/10"
                           >
                             {isPlaying ? <VolumeX className="w-3.5 h-3.5 text-rose-500" /> : <Volume2 className="w-3.5 h-3.5" />}
-                            <span className={isPlaying ? 'text-rose-500' : ''}>{level.frequency}</span>
-                          </button>
-                        </div>
-                      </div>
-                    </div>
+ <span className={isPlaying ? 'text-rose-500' : ''}>{level.frequency}</span>
+ </button>
+ </div>
+ </div>
+ </div>
 
-                    <div className="text-gray-400 shrink-0">
+ <div className="text-gray-400 shrink-0">
                       {isExpanded ? <ChevronDown className="w-5 h-5" /> : <ChevronRight className="w-5 h-5" />}
-                    </div>
-                  </div>
+ </div>
+ </div>
 
                   {isExpanded && (
-                    <div className="pt-3 mt-3 border-t space-y-2.5 overflow-hidden break-words" style={{ borderColor: theme.cardBorder }}>
-                      <p className="text-xs sm:text-sm leading-relaxed break-words" style={{ color: theme.textSecondary }}>
+ <div className="pt-3 mt-3 border-t space-y-2.5 overflow-hidden break-words" style={{ borderColor: theme.cardBorder }}>
+ <p className="text-xs sm:text-sm leading-relaxed break-words" style={{ color: theme.textSecondary }}>
                         {level.description}
-                      </p>
+ </p>
 
                       {level.vani && (
-                        <div className="p-3 rounded-xl bg-amber-500/10 border-l-4 border-amber-500 font-serif italic text-xs font-bold break-words leading-relaxed">
-                          "{level.vani}"
-                        </div>
+ <div className="p-3 rounded-xl bg-amber-500/10 border-l-4 border-amber-500 font-serif italic text-xs font-bold break-words leading-relaxed">
+ "{level.vani}"
+ </div>
                       )}
-                    </div>
+ </div>
                   )}
-                </div>
+ </div>
               );
             })}
-          </div>
-        </div>
+ </div>
+ </div>
       )}
 
       {/* Centered Modal: Tab 2 Kabir Sagar Upadesh Detail Panel */}
       {stageDetailModalOpen && (
-        <div
+ <div
           onClick={() => setStageDetailModalOpen(false)}
           style={{
             position: 'fixed',
@@ -1109,7 +1109,7 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
           }}
           className="bg-black/60 backdrop-blur-xs pointer-events-auto"
         >
-          <div
+ <div
             onClick={(e) => e.stopPropagation()}
             style={{
               width: '100%',
@@ -1125,90 +1125,90 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
             className="border-2 shadow-2xl font-serif"
           >
             {/* Pinned Header */}
-            <div className="flex items-center justify-between gap-2 px-4 py-3 border-b shrink-0" style={{ borderColor: theme.cardBorder, backgroundColor: theme.stepActiveBg }}>
-              <div className="min-w-0 flex-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 block">
+ <div className="flex items-center justify-between gap-2 px-4 py-3 border-b shrink-0" style={{ borderColor: theme.cardBorder, backgroundColor: theme.stepActiveBg }}>
+ <div className="min-w-0 flex-1">
+ <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 block">
                   {language === 'pb' ? `ਪੜਾਅ ${currentStage.stageNumber}` : language === 'en' ? `Realm ${currentStage.stageNumber}` : `पड़ाव ${currentStage.stageNumber}`}
-                </span>
-                <h3 style={{ color: theme.sacredMaroon }} className="text-sm sm:text-base font-black leading-snug break-words">
+ </span>
+ <h3 style={{ color: theme.sacredMaroon }} className="text-sm sm:text-base font-black leading-snug break-words">
                   {currentStage.title[language]}
-                </h3>
-              </div>
-              <button
+ </h3>
+ </div>
+ <button
                 type="button"
                 onClick={() => setStageDetailModalOpen(false)}
                 className="p-1.5 rounded-full bg-black/10 dark:bg-white/10 hover:opacity-80 cursor-pointer shrink-0"
                 aria-label="Close modal"
               >
-                <X size={16} />
-              </button>
-            </div>
+ <X size={16} />
+ </button>
+ </div>
 
             {/* Scrollable Body */}
-            <div className="p-4 space-y-3 overflow-y-auto flex-1 break-words">
-              <p className="text-xs text-amber-700 dark:text-amber-400 font-medium">
+ <div className="p-4 space-y-3 overflow-y-auto flex-1 break-words">
+ <p className="text-xs text-amber-700 dark:text-amber-400 font-medium">
                 📍 {currentStage.region[language]}
-              </p>
+ </p>
 
-              <div className="space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+ <div className="space-y-1">
+ <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
                   {t.realmNature}
-                </span>
-                <p className="text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed font-sans">
+ </span>
+ <p className="text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed font-sans">
                   {currentStage.nature[language]}
-                </p>
-              </div>
+ </p>
+ </div>
 
-              <div style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold }} className="p-3 rounded-2xl border space-y-1">
-                <div className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
-                  <BookOpen className="w-3.5 h-3.5 text-amber-600" />
-                  <span>{language === 'pb' ? 'ਕਬੀਰ ਸਾਗਰ ਉਪਦੇਸ਼:' : language === 'en' ? 'Kabir Sagar Upadesh:' : 'कबीर सागर उपदेश:'}</span>
-                </div>
-                <p className="text-xs leading-snug font-medium text-amber-950 dark:text-amber-100">
+ <div style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold }} className="p-3 rounded-2xl border space-y-1">
+ <div className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+ <BookOpen className="w-3.5 h-3.5 text-amber-600" />
+ <span>{language === 'pb' ? 'ਕਬੀਰ ਸਾਗਰ ਉਪਦੇਸ਼:' : language === 'en' ? 'Kabir Sagar Upadesh:' : 'कबीर सागर उपदेश:'}</span>
+ </div>
+ <p className="text-xs leading-snug font-medium text-amber-950 dark:text-amber-100">
                   {currentStage.granthTeaching[language]}
-                </p>
-              </div>
+ </p>
+ </div>
 
-              <div style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }} className="p-3 rounded-2xl border space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+ <div style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }} className="p-3 rounded-2xl border space-y-1">
+ <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
                   {t.soulInternalState}
-                </span>
-                <p className="text-xs leading-snug">{currentStage.soulExperience[language]}</p>
-              </div>
+ </span>
+ <p className="text-xs leading-snug">{currentStage.soulExperience[language]}</p>
+ </div>
 
-              <div style={{ borderColor: theme.accentGold }} className="p-3 rounded-2xl border-l-4 bg-amber-500/10 space-y-1">
-                <span className="text-[10px] font-bold text-amber-800 dark:text-amber-300 block">
+ <div style={{ borderColor: theme.accentGold }} className="p-3 rounded-2xl border-l-4 bg-amber-500/10 space-y-1">
+ <span className="text-[10px] font-bold text-amber-800 dark:text-amber-300 block">
                   {t.kabirSagarProof}
-                </span>
-                <p className="italic font-black text-xs text-amber-950 dark:text-amber-100 leading-relaxed">
-                  "{currentStage.kabirSagarVerse[language]}"
-                </p>
-              </div>
+ </span>
+ <p className="italic font-black text-xs text-amber-950 dark:text-amber-100 leading-relaxed">
+ "{currentStage.kabirSagarVerse[language]}"
+ </p>
+ </div>
 
-              <div className="text-xs flex items-center justify-between gap-2 flex-wrap pt-1">
-                <span className="text-gray-500 dark:text-gray-400">{t.liberationKey}</span>
-                <span className="font-bold text-emerald-700 dark:text-emerald-400">✓ {currentStage.unlockedWith[language]}</span>
-              </div>
-            </div>
+ <div className="text-xs flex items-center justify-between gap-2 flex-wrap pt-1">
+ <span className="text-gray-500 dark:text-gray-400">{t.liberationKey}</span>
+ <span className="font-bold text-emerald-700 dark:text-emerald-400">✓ {currentStage.unlockedWith[language]}</span>
+ </div>
+ </div>
 
             {/* Pinned Footer */}
-            <div className="px-4 py-2.5 border-t flex justify-end shrink-0" style={{ borderColor: theme.cardBorder, backgroundColor: theme.stepActiveBg }}>
-              <button
+ <div className="px-4 py-2.5 border-t flex justify-end shrink-0" style={{ borderColor: theme.cardBorder, backgroundColor: theme.stepActiveBg }}>
+ <button
                 type="button"
                 onClick={() => setStageDetailModalOpen(false)}
                 style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
                 className="px-4 py-1.5 rounded-xl font-bold text-xs cursor-pointer"
               >
                 {language === 'pb' ? 'ਬੰਦ ਕਰੋ' : language === 'en' ? 'Close' : 'बंद करें'}
-              </button>
-            </div>
-          </div>
-        </div>
+ </button>
+ </div>
+ </div>
+ </div>
       )}
 
       {/* Centered Modal: Tab 3 Subtle Lok Kabir Sagar Upadesh Panel */}
       {activeSubtleLevelModal && (
-        <div
+ <div
           onClick={() => setActiveSubtleLevelModal(null)}
           style={{
             position: 'fixed',
@@ -1221,7 +1221,7 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
           }}
           className="bg-black/60 backdrop-blur-xs pointer-events-auto"
         >
-          <div
+ <div
             onClick={(e) => e.stopPropagation()}
             style={{
               width: '100%',
@@ -1237,82 +1237,82 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
             className="border-2 shadow-2xl font-serif"
           >
             {/* Pinned Header */}
-            <div className="flex items-center justify-between gap-2 px-4 py-3 border-b shrink-0" style={{ borderColor: theme.cardBorder, backgroundColor: theme.stepActiveBg }}>
-              <div className="flex items-center gap-2 min-w-0 flex-1">
-                <span className="w-7 h-7 rounded-full flex items-center justify-center font-black text-xs text-white bg-amber-600 shrink-0">
+ <div className="flex items-center justify-between gap-2 px-4 py-3 border-b shrink-0" style={{ borderColor: theme.cardBorder, backgroundColor: theme.stepActiveBg }}>
+ <div className="flex items-center gap-2 min-w-0 flex-1">
+ <span className="w-7 h-7 rounded-full flex items-center justify-center font-black text-xs text-white bg-amber-600 shrink-0">
                   {activeSubtleLevelModal.id}
-                </span>
-                <h3 style={{ color: theme.sacredMaroon }} className="text-sm sm:text-base font-black leading-snug break-words">
+ </span>
+ <h3 style={{ color: theme.sacredMaroon }} className="text-sm sm:text-base font-black leading-snug break-words">
                   {activeSubtleLevelModal.title}
-                </h3>
-              </div>
-              <button
+ </h3>
+ </div>
+ <button
                 type="button"
                 onClick={() => setActiveSubtleLevelModal(null)}
                 className="p-1.5 rounded-full bg-black/10 dark:bg-white/10 hover:opacity-80 cursor-pointer shrink-0"
                 aria-label="Close Upadesh"
               >
-                <X size={16} />
-              </button>
-            </div>
+ <X size={16} />
+ </button>
+ </div>
 
             {/* Scrollable Body */}
-            <div className="p-4 space-y-3 overflow-y-auto flex-1 break-words">
-              <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 block mb-0.5">
+ <div className="p-4 space-y-3 overflow-y-auto flex-1 break-words">
+ <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs">
+ <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 block mb-0.5">
                   {t.entityLabel}
-                </span>
-                <span className="font-bold" style={{ color: theme.textPrimary }}>{activeSubtleLevelModal.entity}</span>
-              </div>
+ </span>
+ <span className="font-bold" style={{ color: theme.textPrimary }}>{activeSubtleLevelModal.entity}</span>
+ </div>
 
-              <div className="space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+ <div className="space-y-1">
+ <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
                   {language === 'pb' ? 'ਕਬੀਰ ਸਾਗਰ ਉਪਦੇਸ਼:' : language === 'en' ? 'Kabir Sagar Upadesh:' : 'कबीर सागर उपदेश:'}
-                </span>
-                <p className="text-xs sm:text-sm leading-relaxed font-sans" style={{ color: theme.textSecondary }}>
+ </span>
+ <p className="text-xs sm:text-sm leading-relaxed font-sans" style={{ color: theme.textSecondary }}>
                   {activeSubtleLevelModal.description}
-                </p>
-              </div>
+ </p>
+ </div>
 
               {activeSubtleLevelModal.vani && (
-                <div className="p-3 rounded-xl bg-amber-500/10 border-l-4 border-amber-500 space-y-1">
-                  <span className="text-[10px] font-bold text-amber-800 dark:text-amber-300 block">
+ <div className="p-3 rounded-xl bg-amber-500/10 border-l-4 border-amber-500 space-y-1">
+ <span className="text-[10px] font-bold text-amber-800 dark:text-amber-300 block">
                     {t.vaniLabel}
-                  </span>
-                  <p className="italic font-bold text-xs leading-relaxed" style={{ color: theme.textPrimary }}>
+ </span>
+ <p className="italic font-bold text-xs leading-relaxed" style={{ color: theme.textPrimary }}>
                     {activeSubtleLevelModal.vani}
-                  </p>
-                </div>
+ </p>
+ </div>
               )}
-            </div>
+ </div>
 
             {/* Pinned Footer */}
-            <div className="px-4 py-2.5 border-t flex items-center justify-between gap-2 shrink-0" style={{ borderColor: theme.cardBorder, backgroundColor: theme.stepActiveBg }}>
-              <button
+ <div className="px-4 py-2.5 border-t flex items-center justify-between gap-2 shrink-0" style={{ borderColor: theme.cardBorder, backgroundColor: theme.stepActiveBg }}>
+ <button
                 type="button"
                 onClick={() => playFrequency(activeSubtleLevelModal.frequency, activeSubtleLevelModal.id)}
                 className="px-3 py-1.5 rounded-xl border border-amber-500/40 bg-amber-500/15 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                 style={{ color: theme.sacredMaroon }}
               >
                 {playingFreq === activeSubtleLevelModal.id ? <VolumeX className="w-3.5 h-3.5 text-rose-600" /> : <Volume2 className="w-3.5 h-3.5" />}
-                <span>
+ <span>
                   {playingFreq === activeSubtleLevelModal.id
                     ? (language === 'pb' ? 'ਨਾਦ ਰੋਕੋ' : language === 'en' ? 'Stop Naad' : 'नाद रोकें')
                     : `${t.listenFrequencyBtn} (${activeSubtleLevelModal.frequency})`}
-                </span>
-              </button>
-              <button
+ </span>
+ </button>
+ <button
                 type="button"
                 onClick={() => setActiveSubtleLevelModal(null)}
                 style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
                 className="px-4 py-1.5 rounded-xl font-bold text-xs cursor-pointer"
               >
                 {language === 'pb' ? 'ਬੰਦ ਕਰੋ' : language === 'en' ? 'Close' : 'बंद करें'}
-              </button>
-            </div>
-          </div>
-        </div>
+ </button>
+ </div>
+ </div>
+ </div>
       )}
-    </div>
+ </div>
   );
 };

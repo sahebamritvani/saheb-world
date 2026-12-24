@@ -185,7 +185,7 @@ export const ENRICHED_16_BHUSHAN: BhushanExtended[] = AATMA_16_BHUSHAN.map((b, i
       pb: 'ਵੈਰਾਗ ਨਾਲ ਵਾਸਨਾਵਾਂ ਦਾ ਤੂਫ਼ਾਨ ਥੰਮ੍ਹਦਾ ਹੈ ਅਤੇ ਅੰਦਰ ਅਸੀਮ, ਅਖੰਡ ਸ਼ਾਂਤੀ ਦੀ ਸਥਾਪਨਾ ਹੁੰਦੀ ਹੈ।',
       en: 'Detachment calms the storms of desire, instilling profound and unshakeable inner peace.'
     },
-    'nij-dharm': {
+ 'nij-dharm': {
       hi: 'परम शांति में स्थित होकर आत्मा अपने मूल स्वरूप और सत्यलोक के निज धर्म को पहचानती है।',
       pb: 'ਪਰਮ ਸ਼ਾਂਤੀ ਵਿੱਚ ਸਥਿਰ ਹੋ ਕੇ ਆਤਮਾ ਆਪਣੇ ਅਸਲ ਸਰੂਪ ਅਤੇ ਸਤਿਲੋਕ ਦੇ ਨਿੱਜ ਧਰਮ ਨੂੰ ਪਛਾਣਦੀ ਹੈ।',
       en: 'In deep stillness, the soul awakens to its primal identity and eternal spiritual duty.'
@@ -268,7 +268,7 @@ export const ENRICHED_16_BHUSHAN: BhushanExtended[] = AATMA_16_BHUSHAN.map((b, i
       pb: 'ਰੌਲੇ-ਰੱਪੇ ਤੇ ਝਗੜਿਆਂ ਤੋਂ ਦੂਰ ਰਹਿ ਕੇ ਰੋਜ਼ਾਨਾ ੧੫ ਮਿੰਟ ਇਕਾਂਤ ਧਿਆਨ ਕਰੋ।',
       en: 'Spend 15 minutes in quiet solitary meditation, resting in the eternal calm within.'
     },
-    'nij-dharm': {
+ 'nij-dharm': {
       hi: 'परम शांति में स्थित होकर आत्मा अपने मूल स्वरूप और सत्यलोक के निज धर्म को पहचानती है।',
       pb: 'ਪਰਮ ਸ਼ਾਂਤੀ ਵਿੱਚ ਸਥਿਰ ਹੋ ਕੇ ਆਤਮਾ ਆਪਣੇ ਅਸਲ ਸਰੂਪ ਅਤੇ ਸਤਿਲੋਕ ਦੇ ਨਿੱਜ ਧਰਮ ਨੂੰ ਪਛਾਣਦੀ ਹੈ।',
       en: 'In deep stillness, the soul awakens to its primal identity and eternal spiritual duty.'
@@ -512,7 +512,7 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
 
     if (onSaveToDiary) {
       onSaveToDiary(
-        `[ज्ञान चक्र - ${t(b.name)}]\n${b.sakhi.text}\n${t(b.sakhi.meaning)}`,
+ `[ज्ञान चक्र - ${t(b.name)}]\n${b.sakhi.text}\n${t(b.sakhi.meaning)}`,
         b.order
       );
     }
@@ -602,14 +602,14 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
   };
 
   return (
-    <div 
+ <div 
       className="max-w-7xl mx-auto px-2 sm:px-4 py-4 sm:py-8 space-y-6 transition-colors duration-300"
       style={{ color: theme.textPrimary }}
     >
       {/* Toast Notification */}
-      <AnimatePresence>
+ <AnimatePresence>
         {savedToast && (
-          <motion.div
+ <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
@@ -620,65 +620,65 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
               color: '#065F46'
             }}
           >
-            <CheckCircle2 className="w-5 h-5 text-emerald-500 animate-bounce" />
-            <span>
+ <CheckCircle2 className="w-5 h-5 text-emerald-500 animate-bounce" />
+ <span>
               {language === 'pb' ? `"${savedToast}" ਸਿਧਾਂਤ ਨੋਟਸ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਕੀਤਾ ਗਿਆ!` : 
                language === 'en' ? `"${savedToast}" saved to Siddhant Notes!` : 
-               `"${savedToast}" सिद्धांत विचार में सुरक्षित किया गया!`}
-            </span>
-          </motion.div>
+ `"${savedToast}" सिद्धांत विचार में सुरक्षित किया गया!`}
+ </span>
+ </motion.div>
         )}
         {copiedToast && (
-          <motion.div
+ <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             className="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl shadow-xl flex items-center gap-2 border text-sm font-bold backdrop-blur-md bg-amber-50 border-amber-400 text-amber-900"
           >
-            <Check className="w-5 h-5 text-amber-600" />
-            <span>
+ <Check className="w-5 h-5 text-amber-600" />
+ <span>
               {language === 'pb' ? 'ਪਾਵਨ ਸੰਦੇਸ਼ ਕਲਿੱਪਬੋਰਡ \'ਤੇ ਕਾਪੀ ਹੋ ਗਿਆ!' : 
                language === 'en' ? 'Sacred wisdom copied to clipboard!' : 
-               'पावन संदेश क्लिपबोर्ड पर कॉपी हो गया!'}
-            </span>
-          </motion.div>
+ 'पावन संदेश क्लिपबोर्ड पर कॉपी हो गया!'}
+ </span>
+ </motion.div>
         )}
-      </AnimatePresence>
+ </AnimatePresence>
 
       {/* Top Header & Navigation Bar inside Clean Cream/Off-White Rounded Card Container (#FFFDF7) */}
-      <div 
+ <div 
         className="p-5 sm:p-6 rounded-3xl border-2 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4"
         style={{
           backgroundColor: '#FFFDF7',
           borderColor: '#D97706',
         }}
       >
-        <div className="flex items-center gap-3 w-full sm:w-auto">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xl">☸️</span>
-              <h1 className="text-xl sm:text-2xl font-black font-serif tracking-tight text-[#6B1D1D]">
+ <div className="flex items-center gap-3 w-full sm:w-auto">
+ <div>
+ <div className="flex items-center gap-2">
+ <span className="text-xl">✦</span>
+ <h1 className="text-xl sm:text-2xl font-black font-serif tracking-tight text-[#6B1D1D]">
                 {language === 'pb' ? 'ਗਿਆਨ-ਚੱਕਰ : ਆਤਮਾ ਦੇ ੧੬ ਭੂਸ਼ਣ' : 
                  language === 'en' ? 'Gyan-Chakra: 16 Jewels of the Soul' : 
-                 'ज्ञान-चक्र • आत्मा के 16 भूषण'}
-              </h1>
-            </div>
-            <p className="text-xs sm:text-sm font-serif font-semibold text-amber-900/90 mt-1">
+ 'ज्ञान-चक्र • आत्मा के 16 भूषण'}
+ </h1>
+ </div>
+ <p className="text-xs sm:text-sm font-serif font-semibold text-amber-900/90 mt-1">
               {language === 'pb' ? 'ਇੱਕ ਸਤਯਨਾਮ ਨੂੰ ਸਾਧਣ ਨਾਲ ਆਤਮਾ ਦੇ ਇਹ ੧੬ ਅਲੌਕਿਕ ਗਹਿਣੇ ਆਪਣੇ ਆਪ ਪ੍ਰਗਟ ਹੁੰਦੇ ਹਨ।' : 
                language === 'en' ? 'By mastering the One Satyanaam, these 16 divine ornaments naturally blossom within the soul.' : 
-               'एक सत्यनाम को साधने से आत्मा के ये १६ अलौकिक आभूषण स्वतः प्रस्फुटित होते हैं।'}
-            </p>
-          </div>
-        </div>
+ 'एक सत्यनाम को साधने से आत्मा के ये १६ अलौकिक आभूषण स्वतः प्रस्फुटित होते हैं।'}
+ </p>
+ </div>
+ </div>
 
         {/* Action Controls & Layout Switcher */}
-        <div className="flex items-center gap-2 w-full sm:w-auto justify-end flex-wrap">
+ <div className="flex items-center gap-2 w-full sm:w-auto justify-end flex-wrap">
           {/* View Mode Switcher */}
-          <div 
+ <div 
             className="flex items-center p-1 rounded-2xl border backdrop-blur-md"
             style={{ backgroundColor: '#FAF0DC', borderColor: '#D97706' }}
           >
-            <button
+ <button
               type="button"
               onClick={() => { sacredHaptics.lightTap(); setViewLayout('chakra'); }}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
@@ -689,10 +689,10 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                 color: viewLayout === 'chakra' ? '#FEF3C7' : '#2C1810'
               }}
             >
-              <CircleDot className="w-4 h-4" />
-              <span>{language === 'pb' ? 'ਚੱਕਰ' : language === 'en' ? 'Chakra Wheel' : 'चक्र दर्शन'}</span>
-            </button>
-            <button
+ <CircleDot className="w-4 h-4" />
+ <span>{language === 'pb' ? 'ਚੱਕਰ' : language === 'en' ? 'Chakra Wheel' : 'चक्र दर्शन'}</span>
+ </button>
+ <button
               type="button"
               onClick={() => { sacredHaptics.lightTap(); setViewLayout('cards'); }}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
@@ -703,10 +703,10 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                 color: viewLayout === 'cards' ? '#FEF3C7' : '#2C1810'
               }}
             >
-              <Grid className="w-4 h-4" />
-              <span>{language === 'pb' ? 'ਸੂਚੀ' : language === 'en' ? 'Cards Grid' : 'ग्रिड सूची'}</span>
-            </button>
-            <button
+ <Grid className="w-4 h-4" />
+ <span>{language === 'pb' ? 'ਸੂਚੀ' : language === 'en' ? 'Cards Grid' : 'ग्रिड सूची'}</span>
+ </button>
+ <button
               type="button"
               onClick={() => { sacredHaptics.lightTap(); setViewLayout('journey'); }}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
@@ -717,13 +717,13 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                 color: viewLayout === 'journey' ? '#FEF3C7' : '#2C1810'
               }}
             >
-              <Compass className="w-4 h-4" />
-              <span>{language === 'pb' ? 'ਸਾਧਨਾ ਪਥ' : language === 'en' ? 'Path Journey' : 'साधना सोपान'}</span>
-            </button>
-          </div>
+ <Compass className="w-4 h-4" />
+ <span>{language === 'pb' ? 'ਸਾਧਨਾ ਪਥ' : language === 'en' ? 'Path Journey' : 'साधना सोपान'}</span>
+ </button>
+ </div>
 
           {/* Auto Spin / Play Button */}
-          <button
+ <button
             type="button"
             onClick={() => {
               sacredHaptics.mediumTap();
@@ -738,18 +738,18 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
             title={isAutoSpinning ? 'Pause Auto Tour' : 'Start Auto Tour'}
           >
             {isAutoSpinning ? <Pause className="w-4 h-4 animate-pulse" /> : <Play className="w-4 h-4" />}
-            <span className="hidden sm:inline font-serif">
+ <span className="hidden sm:inline font-serif">
               {isAutoSpinning ? 
                 (language === 'pb' ? 'ਯਾਤਰਾ ਰੋਕੋ' : language === 'en' ? 'Pause Tour' : 'भ्रमण रोकें') : 
                 (language === 'pb' ? 'ਸਵੈ-ਚਾਲਿਤ ਯਾਤਰਾ' : language === 'en' ? 'Auto Tour' : 'स्वचालित परिक्रमा')}
-            </span>
-          </button>
-        </div>
-      </div>
+ </span>
+ </button>
+ </div>
+ </div>
 
       {/* 4 Pillars Filter Tabs Bar */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-        <button
+ <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+ <button
           type="button"
           onClick={() => { sacredHaptics.lightTap(); setSelectedPillarFilter('all'); }}
           className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all border cursor-pointer backdrop-blur-md ${
@@ -762,10 +762,10 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
           }}
         >
           {language === 'pb' ? 'ਸਾਰੇ ੧੬ ਭੂਸ਼ਣ (੧੬/੧੬)' : language === 'en' ? 'All 16 Jewels (16/16)' : 'समग्र 16 भूषण (16/16)'}
-        </button>
+ </button>
 
         {PILLARS_CONFIG.map((pillar) => (
-          <button
+ <button
             key={pillar.id}
             type="button"
             onClick={() => { sacredHaptics.lightTap(); setSelectedPillarFilter(pillar.id); }}
@@ -778,19 +778,19 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
               color: selectedPillarFilter === 'active' || selectedPillarFilter === pillar.id ? '#FFFFFF' : '#2C1810'
             }}
           >
-            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: selectedPillarFilter === pillar.id ? '#FFFFFF' : pillar.color }} />
-            <span>{t(pillar.title)}</span>
-          </button>
+ <span className="w-2 h-2 rounded-full" style={{ backgroundColor: selectedPillarFilter === pillar.id ? '#FFFFFF' : pillar.color }} />
+ <span>{t(pillar.title)}</span>
+ </button>
         ))}
-      </div>
+ </div>
 
       {/* ========================================================================= */}
       {/* VIEW 1: THE INTERACTIVE 3D SACRED WHEEL (3D चक्र दर्शन)                      */}
       {/* ========================================================================= */}
       {viewLayout === 'chakra' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+ <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left / Center Column: Interactive 3D Circular Chakra Canvas */}
-          <div 
+ <div 
             className="lg:col-span-6 xl:col-span-6 rounded-3xl border p-4 sm:p-6 shadow-sm flex flex-col items-center justify-center relative overflow-hidden backdrop-blur-md"
             style={{ 
               backgroundColor: theme.cardBg, 
@@ -800,7 +800,7 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
             }}
           >
             {/* Background Sacred Mandala Glow */}
-            <div 
+ <div 
               className="absolute inset-0 opacity-15 pointer-events-none animate-pulse"
               style={{
                 background: `radial-gradient(circle at center, ${currentBhushan.pillarColor} 0%, transparent 70%)`
@@ -808,7 +808,7 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
             />
 
             {/* Circular 3D Chakra SVG Container with Touch/Mouse Drag */}
-            <div 
+ <div 
               className="w-full max-w-[480px] aspect-square relative flex items-center justify-center select-none cursor-grab active:cursor-grabbing"
               style={{ transformStyle: 'preserve-3d' }}
               onMouseDown={(e) => handleTouchOrMouseDown(e.clientX, e.clientY)}
@@ -819,7 +819,7 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
               onTouchMove={(e) => handleTouchOrMouseMove(e.touches[0].clientX, e.touches[0].clientY)}
               onTouchEnd={handleTouchOrMouseUp}
             >
-              <svg 
+ <svg 
                 viewBox="0 0 600 600" 
                 className="w-full h-full drop-shadow-xl transition-transform duration-100 ease-out"
                 style={{
@@ -827,25 +827,25 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                   transform: `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`
                 }}
               >
-                <defs>
+ <defs>
                   {/* Glowing 3D Filter */}
-                  <filter id="glow3D" x="-30%" y="-30%" width="160%" height="160%">
-                    <feGaussianBlur stdDeviation="6" result="blur" />
-                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                  </filter>
-                  <radialGradient id="hubGradient" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#FFFFFF" />
-                    <stop offset="60%" stopColor="#FEF3C7" />
-                    <stop offset="100%" stopColor="#F59E0B" />
-                  </radialGradient>
-                  <radialGradient id="centerAura" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#FBBF24" stopOpacity="0.65" />
-                    <stop offset="100%" stopColor="#D97706" stopOpacity="0" />
-                  </radialGradient>
-                </defs>
+ <filter id="glow3D" x="-30%" y="-30%" width="160%" height="160%">
+ <feGaussianBlur stdDeviation="6" result="blur" />
+ <feComposite in="SourceGraphic" in2="blur" operator="over" />
+ </filter>
+ <radialGradient id="hubGradient" cx="50%" cy="50%" r="50%">
+ <stop offset="0%" stopColor="#FFFFFF" />
+ <stop offset="60%" stopColor="#FEF3C7" />
+ <stop offset="100%" stopColor="#F59E0B" />
+ </radialGradient>
+ <radialGradient id="centerAura" cx="50%" cy="50%" r="50%">
+ <stop offset="0%" stopColor="#FBBF24" stopOpacity="0.65" />
+ <stop offset="100%" stopColor="#D97706" stopOpacity="0" />
+ </radialGradient>
+ </defs>
 
                 {/* Spinning Wheel Group */}
-                <g 
+ <g 
                   style={{
                     transformOrigin: `${center}px ${center}px`,
                     transform: `rotate(${wheelRotation}deg)`,
@@ -853,7 +853,7 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                   }}
                 >
                   {/* Outer Decorative Orbit Ring */}
-                  <circle
+ <circle
                     cx={center}
                     cy={center}
                     r={outerRadius + 10}
@@ -865,7 +865,7 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                   />
 
                   {/* Outer Golden Border Ring */}
-                  <circle
+ <circle
                     cx={center}
                     cy={center}
                     r={outerRadius}
@@ -883,7 +883,7 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                     const { x, y } = getSegmentCenterCoords(index);
 
                     return (
-                      <g 
+ <g 
                         key={bhushan.id}
                         onClick={(e) => {
                           e.stopPropagation();
@@ -893,7 +893,7 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                         style={{ opacity: isFilteredIn ? 1 : 0.25 }}
                       >
                         {/* Segment Arc Path with 3D Pop-out Elevation */}
-                        <path
+ <path
                           d={pathD}
                           fill={isSelected ? '#FEF3C7' : `${bhushan.pillarColor}28`}
                           stroke={isSelected ? '#FFFFFF' : bhushan.pillarColor}
@@ -907,7 +907,7 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                         />
 
                         {/* Segment Label / Number (Counter-rotated so numbers stay perfectly upright) */}
-                        <text
+ <text
                           x={x}
                           y={y}
                           textAnchor="middle"
@@ -920,11 +920,11 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                           transform={`rotate(${-wheelRotation} ${x} ${y})`}
                         >
                           {bhushan.order}
-                        </text>
+ </text>
 
                         {/* Highlight Ring around active segment */}
                         {isSelected && (
-                          <circle
+ <circle
                             cx={x}
                             cy={y}
                             r="19"
@@ -936,13 +936,13 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                             transform={`rotate(${-wheelRotation} ${x} ${y})`}
                           />
                         )}
-                      </g>
+ </g>
                     );
                   })}
-                </g>
+ </g>
 
                 {/* Inner Quadrants Ring */}
-                <circle
+ <circle
                   cx={center}
                   cy={center}
                   r={innerRadius}
@@ -953,23 +953,23 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                 />
 
                 {/* Center 3D Hub: Luminous Golden-White Lotus Medallion Displaying Satyanaam */}
-                <circle cx={center} cy={center} r="120" fill="url(#centerAura)" className="animate-pulse" />
-                <circle cx={center} cy={center} r="100" fill="#FFFDF7" stroke="#F59E0B" strokeWidth="4" filter="url(#glow3D)" />
-                <circle cx={center} cy={center} r="90" fill="url(#hubGradient)" opacity="0.4" />
+ <circle cx={center} cy={center} r="120" fill="url(#centerAura)" className="animate-pulse" />
+ <circle cx={center} cy={center} r="100" fill="#FFFDF7" stroke="#F59E0B" strokeWidth="4" filter="url(#glow3D)" />
+ <circle cx={center} cy={center} r="90" fill="url(#hubGradient)" opacity="0.4" />
 
                 {/* Center Content: Upright Satyanaam Medallion */}
-                <g className="select-none pointer-events-none">
-                  <text
+ <g className="select-none pointer-events-none">
+ <text
                     x={center}
                     y={center - 32}
                     textAnchor="middle"
                     dominantBaseline="central"
                     fontSize="24"
                   >
-                    🪷
-                  </text>
+                    
+ </text>
 
-                  <text
+ <text
                     x={center}
                     y={center - 2}
                     textAnchor="middle"
@@ -980,9 +980,9 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                     fontFamily="serif"
                   >
                     {language === 'pb' ? '॥ ਸਤਯਨਾਮ ॥' : language === 'en' ? '|| Satyanaam ||' : '॥ सत्यनाम ॥'}
-                  </text>
+ </text>
 
-                  <text
+ <text
                     x={center}
                     y={center + 22}
                     textAnchor="middle"
@@ -993,9 +993,9 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                     fontFamily="serif"
                   >
                     {t(currentBhushan.name)}
-                  </text>
+ </text>
 
-                  <text
+ <text
                     x={center}
                     y={center + 38}
                     textAnchor="middle"
@@ -1006,15 +1006,15 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                   >
                     {language === 'pb' ? `ਭੂਸ਼ਣ ${currentBhushan.order}/੧੬` : 
                      language === 'en' ? `Jewel ${currentBhushan.order}/16` : 
-                     `भूषण ${currentBhushan.order}/16`}
-                  </text>
-                </g>
-              </svg>
-            </div>
+ `भूषण ${currentBhushan.order}/16`}
+ </text>
+ </g>
+ </svg>
+ </div>
 
             {/* Quick Segment Slider / Traverser */}
-            <div className="w-full mt-4 pt-4 border-t flex items-center justify-between gap-2" style={{ borderColor: theme.borderOrnament }}>
-              <button
+ <div className="w-full mt-4 pt-4 border-t flex items-center justify-between gap-2" style={{ borderColor: theme.borderOrnament }}>
+ <button
                 type="button"
                 onClick={handlePrev}
                 style={{
@@ -1024,20 +1024,20 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                 }}
                 className="px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1 hover:scale-105 active:scale-95 transition-all cursor-pointer"
               >
-                <ChevronLeft className="w-4 h-4" />
-                <span>{language === 'pb' ? 'ਪਿਛਲਾ' : language === 'en' ? 'Previous' : 'पिछला'}</span>
-              </button>
+ <ChevronLeft className="w-4 h-4" />
+ <span>{language === 'pb' ? 'ਪਿਛਲਾ' : language === 'en' ? 'Previous' : 'पिछला'}</span>
+ </button>
 
-              <div className="text-center">
-                <span className="text-xs font-bold" style={{ color: '#6B1D1D' }}>
+ <div className="text-center">
+ <span className="text-xs font-bold" style={{ color: '#6B1D1D' }}>
                   {currentBhushan.order}. {t(currentBhushan.name)}
-                </span>
-                <div className="text-[10px]" style={{ color: theme.textSecondary }}>
+ </span>
+ <div className="text-[10px]" style={{ color: theme.textSecondary }}>
                   {t(currentBhushan.pillarTitle)}
-                </div>
-              </div>
+ </div>
+ </div>
 
-              <button
+ <button
                 type="button"
                 onClick={handleNext}
                 style={{
@@ -1047,14 +1047,14 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                 }}
                 className="px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1 hover:scale-105 active:scale-95 transition-all cursor-pointer"
               >
-                <span>{language === 'pb' ? 'ਅਗਲਾ' : language === 'en' ? 'Next' : 'अगला'}</span>
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
+ <span>{language === 'pb' ? 'ਅਗਲਾ' : language === 'en' ? 'Next' : 'अगला'}</span>
+ <ChevronRight className="w-4 h-4" />
+ </button>
+ </div>
+ </div>
 
           {/* Right Column: Detailed Explanation & Relationship Panel */}
-          <div 
+ <div 
             className="lg:col-span-6 xl:col-span-6 rounded-3xl border p-5 sm:p-7 shadow-sm space-y-5 relative backdrop-blur-md"
             style={{ 
               backgroundColor: theme.cardBg, 
@@ -1063,26 +1063,26 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
             }}
           >
             {/* Header Badge & Action Icons */}
-            <div className="flex items-start justify-between gap-3 border-b pb-4" style={{ borderColor: theme.borderOrnament }}>
-              <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <span 
+ <div className="flex items-start justify-between gap-3 border-b pb-4" style={{ borderColor: theme.borderOrnament }}>
+ <div>
+ <div className="flex items-center gap-2 mb-1">
+ <span 
                     className="px-2.5 py-0.5 rounded-lg text-xs font-bold text-white shadow-xs"
                     style={{ backgroundColor: currentBhushan.pillarColor }}
                   >
                     #{currentBhushan.order} • {t(currentBhushan.pillarTitle)}
-                  </span>
-                </div>
-                <h2 className="text-2xl sm:text-3xl font-black font-serif tracking-tight" style={{ color: theme.sacredMaroon }}>
+ </span>
+ </div>
+ <h2 className="text-2xl sm:text-3xl font-black font-serif tracking-tight" style={{ color: theme.sacredMaroon }}>
                   {t(currentBhushan.name)}
-                </h2>
-              </div>
+ </h2>
+ </div>
 
               {/* Action Buttons: Audio, Diary, Share, Deep Search */}
-              <div className="flex items-center gap-2 flex-wrap justify-end">
+ <div className="flex items-center gap-2 flex-wrap justify-end">
                 {/* View Related Sakhis Button */}
                 {onOpenDeepSearch && (
-                  <button
+ <button
                     type="button"
                     onClick={() => {
                       sacredHaptics.lightTap();
@@ -1096,13 +1096,13 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                     }}
                     title="View Related Sakhis in Deep Search"
                   >
-                    <Search className="w-4 h-4" />
-                    <span className="hidden sm:inline">{language === 'pb' ? 'ਸੰਬੰਧਿਤ ਸਾਖੀਆਂ' : language === 'en' ? 'Related Sakhis' : 'संबंधित साखियां'}</span>
-                  </button>
+ <Search className="w-4 h-4" />
+ <span className="hidden sm:inline">{language === 'pb' ? 'ਸੰਬੰਧਿਤ ਸਾਖੀਆਂ' : language === 'en' ? 'Related Sakhis' : 'संबंधित साखियां'}</span>
+ </button>
                 )}
 
                 {/* Audio Recitation Button */}
-                <button
+ <button
                   type="button"
                   onClick={handleToggleSpeech}
                   className="p-2 rounded-xl border transition-all cursor-pointer hover:scale-105 active:scale-95"
@@ -1114,10 +1114,10 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                   title={isSpeaking ? 'Stop Speech' : 'Listen with Web Speech API'}
                 >
                   {isSpeaking ? <VolumeX className="w-5 h-5 animate-pulse" /> : <Volume2 className="w-5 h-5" />}
-                </button>
+ </button>
 
                 {/* Save to Siddhant Notes Button */}
-                <button
+ <button
                   type="button"
                   onClick={handleSaveToDiaryLocal}
                   className="p-2 rounded-xl border transition-all cursor-pointer hover:scale-105 active:scale-95"
@@ -1128,11 +1128,11 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                   }}
                   title="Save to Siddhant Notes & Spiritual Diary"
                 >
-                  <Bookmark className="w-5 h-5" />
-                </button>
+ <Bookmark className="w-5 h-5" />
+ </button>
 
                 {/* Share Button */}
-                <button
+ <button
                   type="button"
                   onClick={handleShare}
                   className="p-2 rounded-xl border transition-all cursor-pointer hover:scale-105 active:scale-95"
@@ -1143,57 +1143,57 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                   }}
                   title="Share Sacred Teaching"
                 >
-                  <Share2 className="w-5 h-5" />
-                </button>
-              </div>
-            </div>
+ <Share2 className="w-5 h-5" />
+ </button>
+ </div>
+ </div>
 
             {/* 1. Definition (परिभाषा) */}
-            <div className="space-y-1.5">
-              <div className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5" style={{ color: currentBhushan.pillarColor }}>
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>{language === 'pb' ? 'ਆਤਮਿਕ ਅਰਥ ਤੇ ਪਰਿਭਾਸ਼ਾ' : language === 'en' ? 'Spiritual Definition' : 'आत्मिक अर्थ व परिभाषा'}</span>
-              </div>
-              <p className="text-base sm:text-lg font-medium leading-relaxed" style={{ color: theme.textPrimary }}>
+ <div className="space-y-1.5">
+ <div className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5" style={{ color: currentBhushan.pillarColor }}>
+ <Sparkles className="w-3.5 h-3.5" />
+ <span>{language === 'pb' ? 'ਆਤਮਿਕ ਅਰਥ ਤੇ ਪਰਿਭਾਸ਼ਾ' : language === 'en' ? 'Spiritual Definition' : 'आत्मिक अर्थ व परिभाषा'}</span>
+ </div>
+ <p className="text-base sm:text-lg font-medium leading-relaxed" style={{ color: theme.textPrimary }}>
                 {t(currentBhushan.definition)}
-              </p>
-            </div>
+ </p>
+ </div>
 
             {/* 2. Relationship in Gyan-Chakra (ज्ञान चक्र में अंतर्संबंध) */}
-            <div 
+ <div 
               className="p-4 rounded-2xl border space-y-1.5"
               style={{
                 backgroundColor: `${currentBhushan.pillarColor}0A`,
                 borderColor: `${currentBhushan.pillarColor}33`
               }}
             >
-              <div className="text-xs font-bold flex items-center gap-1.5" style={{ color: currentBhushan.pillarColor }}>
-                <Compass className="w-4 h-4" />
-                <span>
+ <div className="text-xs font-bold flex items-center gap-1.5" style={{ color: currentBhushan.pillarColor }}>
+ <Compass className="w-4 h-4" />
+ <span>
                   {language === 'pb' ? 'ਗਿਆਨ-ਚੱਕਰ ਵਿੱਚ ਅੰਤਰ-ਸੰਬੰਧ' : 
                    language === 'en' ? 'Position & Interconnection in the Chakra' : 
-                   'ज्ञान-चक्र में आध्यात्मिक अंतर्संबंध'}
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm leading-relaxed" style={{ color: theme.textPrimary }}>
+ 'ज्ञान-चक्र में आध्यात्मिक अंतर्संबंध'}
+ </span>
+ </div>
+ <p className="text-xs sm:text-sm leading-relaxed" style={{ color: theme.textPrimary }}>
                 {t(currentBhushan.relationship)}
-              </p>
-            </div>
+ </p>
+ </div>
 
             {/* 3. Authentic Kabir Sakhi (पावन कबीर साखी) */}
-            <div 
+ <div 
               className="p-4 sm:p-5 rounded-2xl border space-y-2 relative overflow-hidden"
               style={{
                 backgroundColor: theme.stepActiveBg,
                 borderColor: theme.cardBorder
               }}
             >
-              <div className="flex items-center justify-between text-xs font-bold" style={{ color: theme.sacredMaroon }}>
-                <div className="flex items-center gap-1.5">
-                  <BookOpen className="w-4 h-4 text-amber-500" />
-                  <span>{language === 'pb' ? 'ਪ੍ਰਮਾਣਿਕ ਸਾਖੀ' : language === 'en' ? 'Authentic Kabir Sakhi' : 'पावन कबीर साखी'}</span>
-                </div>
-                <button
+ <div className="flex items-center justify-between text-xs font-bold" style={{ color: theme.sacredMaroon }}>
+ <div className="flex items-center gap-1.5">
+ <BookOpen className="w-4 h-4 text-amber-500" />
+ <span>{language === 'pb' ? 'ਪ੍ਰਮਾਣਿਕ ਸਾਖੀ' : language === 'en' ? 'Authentic Kabir Sakhi' : 'पावन कबीर साखी'}</span>
+ </div>
+ <button
                   type="button"
                   onClick={() => {
                     speechReciter.speak(currentBhushan.sakhi.text, language);
@@ -1201,34 +1201,34 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                   }}
                   className="text-[11px] flex items-center gap-1 hover:underline cursor-pointer text-amber-700"
                 >
-                  <Volume2 className="w-3.5 h-3.5" />
-                  <span>{language === 'pb' ? 'ਸਾਖੀ ਸੁਣੋ' : language === 'en' ? 'Play Verse' : 'साखी श्रवण'}</span>
-                </button>
-              </div>
+ <Volume2 className="w-3.5 h-3.5" />
+ <span>{language === 'pb' ? 'ਸਾਖੀ ਸੁਣੋ' : language === 'en' ? 'Play Verse' : 'साखी श्रवण'}</span>
+ </button>
+ </div>
 
-              <div className="font-serif font-bold text-base sm:text-lg text-amber-950 italic whitespace-pre-line">
-                "{formatCoupletString(currentBhushan.sakhi.text)}"
-              </div>
+ <div className="font-serif font-bold text-base sm:text-lg text-amber-950 italic whitespace-pre-line">
+ "{formatCoupletString(currentBhushan.sakhi.text)}"
+ </div>
 
-              <div className="text-xs sm:text-sm text-neutral-700 pt-1 border-t border-amber-500/15 leading-relaxed">
-                <span className="font-bold text-amber-900">{language === 'pb' ? 'ਭਾਵਾਰਥ: ' : language === 'en' ? 'Meaning: ' : 'भावार्थ: '}</span>
+ <div className="text-xs sm:text-sm text-neutral-700 pt-1 border-t border-amber-500/15 leading-relaxed">
+ <span className="font-bold text-amber-900">{language === 'pb' ? 'ਭਾਵਾਰਥ: ' : language === 'en' ? 'Meaning: ' : 'भावार्थ: '}</span>
                 {t(currentBhushan.sakhi.meaning)}
-              </div>
-            </div>
+ </div>
+ </div>
 
             {/* 4. Leela Katha (प्रेरक ऐतिहासिक प्रसंग) */}
-            <div className="space-y-1.5 pt-1">
-              <div className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5" style={{ color: theme.sacredMaroon }}>
-                <Flame className="w-3.5 h-3.5 text-orange-500" />
-                <span>{language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀਵਨ ਲੀਲਾ ਪ੍ਰਸੰਗ' : language === 'en' ? 'Satguru Kabir Saheb Historical Leela Narrative' : 'सतगुरु कबीर साहेब जीवन लीला प्रसंग'}</span>
-              </div>
-              <p className="text-xs sm:text-sm leading-relaxed text-justify opacity-90" style={{ color: theme.textSecondary }}>
+ <div className="space-y-1.5 pt-1">
+ <div className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5" style={{ color: theme.sacredMaroon }}>
+ <Flame className="w-3.5 h-3.5 text-orange-500" />
+ <span>{language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀਵਨ ਲੀਲਾ ਪ੍ਰਸੰਗ' : language === 'en' ? 'Satguru Kabir Saheb Historical Leela Narrative' : 'सतगुरु कबीर साहेब जीवन लीला प्रसंग'}</span>
+ </div>
+ <p className="text-xs sm:text-sm leading-relaxed text-justify opacity-90" style={{ color: theme.textSecondary }}>
                 {t(currentBhushan.katha)}
-              </p>
-            </div>
+ </p>
+ </div>
 
             {/* 5. Daily Sadhana Practice (दैनिक साधना संकल्प) */}
-            <div 
+ <div 
               className="p-3.5 rounded-2xl border flex items-start gap-3"
               style={{
                 backgroundColor: theme.cardBg,
@@ -1236,32 +1236,32 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                 boxShadow: '0 2px 10px -2px rgba(16, 185, 129, 0.1)'
               }}
             >
-              <div className="p-2 rounded-xl bg-emerald-500/15 text-emerald-700 shrink-0">
-                <Sparkles className="w-4 h-4" />
-              </div>
-              <div className="space-y-1">
-                <span className="text-xs font-bold text-emerald-800 dark:text-emerald-300 block uppercase tracking-wider">
+ <div className="p-2 rounded-xl bg-emerald-500/15 text-emerald-700 shrink-0">
+ <Sparkles className="w-4 h-4" />
+ </div>
+ <div className="space-y-1">
+ <span className="text-xs font-bold text-emerald-800 dark:text-emerald-300 block uppercase tracking-wider">
                   {language === 'pb' ? 'ਦੈਨਿਕ ਸਾਧਨਾ ਸੰਕਲਪ' : language === 'en' ? 'Daily Sadhana Practice Resolution' : 'दैनिक साधना संकल्प अभ्यास'}
-                </span>
-                <p className="text-xs sm:text-sm font-serif leading-relaxed" style={{ color: theme.textPrimary }}>
+ </span>
+ <p className="text-xs sm:text-sm font-serif leading-relaxed" style={{ color: theme.textPrimary }}>
                   {t(currentBhushan.dailyPractice)}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+ </p>
+ </div>
+ </div>
+ </div>
+ </div>
       )}
 
       {/* ========================================================================= */}
       {/* VIEW 2: CARDS GRID VIEW */}
       {/* ========================================================================= */}
       {viewLayout === 'cards' && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {filteredBhushans.map((bhushan, index) => {
             const isSelected = selectedIndex === bhushan.order - 1;
 
             return (
-              <motion.div
+ <motion.div
                 key={bhushan.id}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -1277,59 +1277,59 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                   boxShadow: isSelected ? '0 10px 25px -5px rgba(217, 119, 6, 0.2)' : theme.cardShadow
                 }}
               >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span 
+ <div className="space-y-2">
+ <div className="flex items-center justify-between">
+ <span 
                       className="px-2.5 py-0.5 rounded-lg text-xs font-bold text-white shadow-xs"
                       style={{ backgroundColor: bhushan.pillarColor }}
                     >
                       #{bhushan.order}
-                    </span>
-                    <span className="text-[11px] font-bold opacity-75" style={{ color: theme.textSecondary }}>
+ </span>
+ <span className="text-[11px] font-bold opacity-75" style={{ color: theme.textSecondary }}>
                       {t(bhushan.pillarTitle).split(' ')[3] || ''}
-                    </span>
-                  </div>
+ </span>
+ </div>
 
-                  <h3 className="text-lg font-black font-serif group-hover:text-amber-700 transition-colors" style={{ color: theme.sacredMaroon }}>
+ <h3 className="text-lg font-black font-serif group-hover:text-amber-700 transition-colors" style={{ color: theme.sacredMaroon }}>
                     {t(bhushan.name)}
-                  </h3>
+ </h3>
 
-                  <p className="text-xs line-clamp-3 leading-relaxed opacity-90" style={{ color: theme.textPrimary }}>
+ <p className="text-xs line-clamp-3 leading-relaxed opacity-90" style={{ color: theme.textPrimary }}>
                     {t(bhushan.definition)}
-                  </p>
-                </div>
+ </p>
+ </div>
 
-                <div className="pt-2 border-t flex items-center justify-between text-xs font-bold" style={{ borderColor: theme.borderOrnament, color: bhushan.pillarColor }}>
-                  <span>{language === 'pb' ? 'ਚੱਕਰ ਵਿੱਚ ਵੇਖੋ' : language === 'en' ? 'View in Wheel' : 'चक्र में देखें'}</span>
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </motion.div>
+ <div className="pt-2 border-t flex items-center justify-between text-xs font-bold" style={{ borderColor: theme.borderOrnament, color: bhushan.pillarColor }}>
+ <span>{language === 'pb' ? 'ਚੱਕਰ ਵਿੱਚ ਵੇਖੋ' : language === 'en' ? 'View in Wheel' : 'चक्र में देखें'}</span>
+ <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+ </div>
+ </motion.div>
             );
           })}
-        </div>
+ </div>
       )}
 
       {/* ========================================================================= */}
       {/* VIEW 3: PATH JOURNEY VIEW (साधना सोपान)                                     */}
       {/* ========================================================================= */}
       {viewLayout === 'journey' && (
-        <div className="max-w-4xl mx-auto space-y-6">
-          <div className="text-center space-y-2">
-            <h2 className="text-2xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="max-w-4xl mx-auto space-y-6">
+ <div className="text-center space-y-2">
+ <h2 className="text-2xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
               {language === 'pb' ? 'ਆਤਮਾ ਦਾ ਸਤਲੋਕ ਆਰੋਹਣ ਪਥ (੧੬ ਸੋਪਾਨ)' : 
                language === 'en' ? 'The 16-Step Ascent Path to Satlok' : 
-               'आत्मा का सत्यलोक आरोहण पथ (16 साधना सोपान)'}
-            </h2>
-            <p className="text-xs sm:text-sm" style={{ color: theme.textSecondary }}>
+ 'आत्मा का सत्यलोक आरोहण पथ (16 साधना सोपान)'}
+ </h2>
+ <p className="text-xs sm:text-sm" style={{ color: theme.textSecondary }}>
               {language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੁਆਰਾ ਦਰਸਾਏ ਗਏ ੧੬ ਅਧਿਆਤਮਕ ਕਦਮਾਂ ਦੀ ਲੜੀਵਾਰ ਯਾਤਰਾ' : 
                language === 'en' ? 'Sequential spiritual journey through the 16 divine stages taught by Satguru Kabir Saheb' : 
-               'सतगुरु कबीर साहेब द्वारा दर्शाये गए 16 आध्यात्मिक सोपानों की क्रमबद्ध मार्गदर्शिका'}
-            </p>
-          </div>
+ 'सतगुरु कबीर साहेब द्वारा दर्शाये गए 16 आध्यात्मिक सोपानों की क्रमबद्ध मार्गदर्शिका'}
+ </p>
+ </div>
 
-          <div className="relative border-l-2 ml-4 sm:ml-8 pl-4 sm:pl-8 space-y-8" style={{ borderColor: '#D97706' }}>
+ <div className="relative border-l-2 ml-4 sm:ml-8 pl-4 sm:pl-8 space-y-8" style={{ borderColor: '#D97706' }}>
             {ENRICHED_16_BHUSHAN.map((bhushan, index) => (
-              <motion.div
+ <motion.div
                 key={bhushan.id}
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -1337,43 +1337,43 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                 className="relative space-y-2"
               >
                 {/* Timeline Dot */}
-                <div 
+ <div 
                   className="absolute -left-[25px] sm:-left-[41px] top-1 w-6 h-6 rounded-full border-2 flex items-center justify-center text-xs font-black shadow-md text-white"
                   style={{ backgroundColor: bhushan.pillarColor, borderColor: '#FFFDF7' }}
                 >
                   {bhushan.order}
-                </div>
+ </div>
 
-                <div 
+ <div 
                   className="p-5 rounded-3xl border-2 shadow-sm space-y-3"
                   style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span 
+ <div className="flex flex-wrap items-center justify-between gap-2">
+ <span 
                       className="px-2.5 py-0.5 rounded-lg text-xs font-bold text-white shadow-xs"
                       style={{ backgroundColor: bhushan.pillarColor }}
                     >
                       {t(bhushan.pillarTitle)}
-                    </span>
-                    <span className="text-xs font-serif opacity-75" style={{ color: theme.textSecondary }}>
+ </span>
+ <span className="text-xs font-serif opacity-75" style={{ color: theme.textSecondary }}>
                       {language === 'pb' ? `ਸੋपान ${bhushan.order} / ੧੬` : language === 'en' ? `Step ${bhushan.order} of 16` : `सोपान ${bhushan.order} / 16`}
-                    </span>
-                  </div>
+ </span>
+ </div>
 
-                  <h3 className="text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ <h3 className="text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
                     {t(bhushan.name)}
-                  </h3>
+ </h3>
 
-                  <p className="text-sm font-medium leading-relaxed" style={{ color: theme.textPrimary }}>
+ <p className="text-sm font-medium leading-relaxed" style={{ color: theme.textPrimary }}>
                     {t(bhushan.definition)}
-                  </p>
+ </p>
 
-                  <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs sm:text-sm font-serif italic text-amber-950">
-                    "{formatCoupletString(bhushan.sakhi.text)}"
-                  </div>
+ <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs sm:text-sm font-serif italic text-amber-950">
+ "{formatCoupletString(bhushan.sakhi.text)}"
+ </div>
 
-                  <div className="pt-2 flex justify-end">
-                    <button
+ <div className="pt-2 flex justify-end">
+ <button
                       type="button"
                       onClick={() => {
                         handleSelectSegment(bhushan.order - 1);
@@ -1386,17 +1386,17 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
                       }}
                       className="px-4 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 hover:scale-105 active:scale-95 transition-all cursor-pointer shadow-xs"
                     >
-                      <span>{language === 'pb' ? 'ਚੱਕਰ ਵਿੱਚ ਵੇਖੋ' : language === 'en' ? 'Open in Wheel' : 'चक्र दर्शन में देखें'}</span>
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              </motion.div>
+ <span>{language === 'pb' ? 'ਚੱਕਰ ਵਿੱਚ ਵੇਖੋ' : language === 'en' ? 'Open in Wheel' : 'चक्र दर्शन में देखें'}</span>
+ <ChevronRight className="w-4 h-4" />
+ </button>
+ </div>
+ </div>
+ </motion.div>
             ))}
-          </div>
-        </div>
+ </div>
+ </div>
       )}
 
-    </div>
+ </div>
   );
 };

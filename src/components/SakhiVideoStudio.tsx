@@ -158,10 +158,10 @@ export const SakhiVideoStudio: React.FC<SakhiVideoStudioProps> = ({ language }) 
   const [slotVaniOptions, setSlotVaniOptions] = useState<VaniOption[]>([]);
   const [selectedVaniId, setSelectedVaniId] = useState<string>('');
   const [customVerse, setCustomVerse] = useState<string>(
-    'गुरु गोविंद दोऊ खड़े, काके लागूं पाँय।\nबलिहारी गुरु आपने, गोविंद दियो बताय॥'
+ 'गुरु गोविंद दोऊ खड़े, काके लागूं पाँय।\nबलिहारी गुरु आपने, गोविंद दियो बताय॥'
   );
   const [customMeaning, setCustomMeaning] = useState<string>(
-    'सतगुरु के बिना परब्रह्म सत्यनाम का बोध संभव नहीं, अतः सतगुरु का स्थान सर्वोपरि है।'
+ 'सतगुरु के बिना परब्रह्म सत्यनाम का बोध संभव नहीं, अतः सतगुरु का स्थान सर्वोपरि है।'
   );
 
   // Customization
@@ -1013,57 +1013,57 @@ export const SakhiVideoStudio: React.FC<SakhiVideoStudioProps> = ({ language }) 
   };
 
   return (
-    <div className="space-y-5">
+ <div className="space-y-5">
       {/* Header Banner */}
-      <div
+ <div
         style={{
           backgroundColor: isDarkMode ? '#1C1712' : '#FFFDF9',
           borderColor: theme.accentGold,
         }}
         className="p-4 sm:p-5 rounded-2xl border-2 shadow-sm space-y-2 text-left"
       >
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-700 flex items-center justify-center shrink-0 border border-amber-500/40">
-            <Film className="w-5 h-5 text-amber-600" />
-          </div>
-          <div>
-            <h2 className="text-base sm:text-lg font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="flex items-center gap-3">
+ <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-700 flex items-center justify-center shrink-0 border border-amber-500/40">
+ <Film className="w-5 h-5 text-amber-600" />
+ </div>
+ <div>
+ <h2 className="text-base sm:text-lg font-black font-serif" style={{ color: theme.sacredMaroon }}>
               {language === 'pb'
                 ? '🎬 ਸਾਖੀ ਵੀਡੀਓ ਸਟੂਡੀਓ (YouTube Shorts & Status)'
                 : language === 'en'
                 ? '🎬 Sakhi Video Status & YouTube Maker'
                 : '🎬 साखी वीडियो स्टूडियो (YouTube Shorts & Status)'}
-            </h2>
-            <p className="text-xs sm:text-sm font-serif text-amber-900 dark:text-amber-300">
+ </h2>
+ <p className="text-xs sm:text-sm font-serif text-amber-900 dark:text-amber-300">
               {language === 'pb'
                 ? '੧੦੦% ਔਫਲਾਈਨ ਅਤੇ ਜ਼ੀਰੋ-ਕੌਸਟ HTML5 ਵੀਡੀਓ ਜਨਰੇਟਰ (ਬਿਨਾਂ ਕਿਸੇ URL ਦੇ)'
                 : language === 'en'
                 ? '100% Offline & Zero-API-Cost HD Video Generator (Strictly Zero Raw URLs)'
                 : '100% ऑफ़लाइन एवं ज़ीरो-API-कॉस्ट एचडी वीडियो जेनरेटर — सीधे ब्राउज़र में वीडियो बनाएं'}
-            </p>
-          </div>
-        </div>
-      </div>
+ </p>
+ </div>
+ </div>
+ </div>
 
       {errorBanner && (
-        <div className="p-3 rounded-xl border border-red-500/40 bg-red-500/10 text-red-800 dark:text-red-200 text-xs font-bold font-serif flex items-center gap-2">
-          <AlertTriangle className="w-4 h-4 shrink-0 text-red-600" />
-          <span>{errorBanner}</span>
-        </div>
+ <div className="p-3 rounded-xl border border-red-500/40 bg-red-500/10 text-red-800 dark:text-red-200 text-xs font-bold font-serif flex items-center gap-2">
+ <AlertTriangle className="w-4 h-4 shrink-0 text-red-600" />
+ <span>{errorBanner}</span>
+ </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+ <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Controls Column */}
-        <div className="lg:col-span-6 space-y-4 text-left">
+ <div className="lg:col-span-6 space-y-4 text-left">
           {/* 1. Vani Input from 59 Slots or Custom */}
-          <div className="p-4 rounded-xl border bg-white dark:bg-zinc-900 border-amber-500/30 space-y-3">
-            <div className="flex items-center justify-between gap-2 flex-wrap">
-              <label className="text-xs font-black font-serif uppercase tracking-wider text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
-                <BookOpen className="w-4 h-4 text-amber-600" />
-                <span>५९ स्लॉट्स में से वाणी चुनें या पेस्ट करें</span>
-              </label>
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <button
+ <div className="p-4 rounded-xl border bg-white dark:bg-zinc-900 border-amber-500/30 space-y-3">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <label className="text-xs font-black font-serif uppercase tracking-wider text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
+ <BookOpen className="w-4 h-4 text-amber-600" />
+ <span>५९ स्लॉट्स में से वाणी चुनें या पेस्ट करें</span>
+ </label>
+ <div className="flex items-center gap-1.5 flex-wrap">
+ <button
                   type="button"
                   onClick={handleToggleVoiceoverPreview}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 cursor-pointer transition border ${
@@ -1073,68 +1073,68 @@ export const SakhiVideoStudio: React.FC<SakhiVideoStudioProps> = ({ language }) 
                   }`}
                   title="शुद्ध हिंदी उच्चारण के साथ वाणी व भावार्थ सुनें"
                 >
-                  <Mic className="w-3 h-3" />
-                  <span>{isVoicePreviewPlaying ? 'वाणी रोकें' : 'वाणी सुनें'}</span>
-                </button>
-                <button
+ <Mic className="w-3 h-3" />
+ <span>{isVoicePreviewPlaying ? 'वाणी रोकें' : 'वाणी सुनें'}</span>
+ </button>
+ <button
                   type="button"
                   onClick={handleSanitizeSpelling}
                   className="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200 text-[11px] font-bold flex items-center gap-1 cursor-pointer hover:bg-amber-200 transition"
                   title="सतगुरु, सत्यनाम, साहेब वर्तनी शुद्ध करें"
                 >
-                  <Sparkles className="w-3 h-3" />
-                  <span>वर्तनी शुद्ध करें</span>
-                </button>
-              </div>
-            </div>
+ <Sparkles className="w-3 h-3" />
+ <span>वर्तनी शुद्ध करें</span>
+ </button>
+ </div>
+ </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div>
-                <label className="text-[11px] font-bold text-gray-700 dark:text-gray-300 block mb-1">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+ <div>
+ <label className="text-[11px] font-bold text-gray-700 dark:text-gray-300 block mb-1">
                   स्लॉट चुनें (1 – 59):
-                </label>
-                <select
+ </label>
+ <select
                   value={selectedSlotId}
                   onChange={(e) => setSelectedSlotId(e.target.value as AdminGranthSlotId)}
                   className="w-full p-2 rounded-lg border border-amber-500/40 bg-amber-50/50 dark:bg-zinc-800 text-xs font-serif font-bold text-gray-900 dark:text-white"
                 >
                   {core59Slots.map((slot) => (
-                    <option key={slot.id} value={slot.id}>
+ <option key={slot.id} value={slot.id}>
                       {slot.title[language] || slot.label}
-                    </option>
+ </option>
                   ))}
-                </select>
-              </div>
+ </select>
+ </div>
 
-              <div>
-                <label className="text-[11px] font-bold text-gray-700 dark:text-gray-300 block mb-1">
+ <div>
+ <label className="text-[11px] font-bold text-gray-700 dark:text-gray-300 block mb-1">
                   साखी / शब्द प्रविष्टि:
-                </label>
-                <select
+ </label>
+ <select
                   value={selectedVaniId}
                   onChange={(e) => handleSelectVani(e.target.value)}
                   disabled={slotVaniOptions.length === 0}
                   className="w-full p-2 rounded-lg border border-amber-500/40 bg-amber-50/50 dark:bg-zinc-800 text-xs font-serif font-bold text-gray-900 dark:text-white disabled:opacity-60"
                 >
                   {slotVaniOptions.length === 0 ? (
-                    <option value="">कस्टम वाणी नीचे पेस्ट करें</option>
+ <option value="">कस्टम वाणी नीचे पेस्ट करें</option>
                   ) : (
                     slotVaniOptions.map((opt) => (
-                      <option key={opt.id} value={opt.id}>
+ <option key={opt.id} value={opt.id}>
                         {opt.label}
-                      </option>
+ </option>
                     ))
                   )}
-                </select>
-              </div>
-            </div>
+ </select>
+ </div>
+ </div>
 
-            <div className="space-y-1.5 pt-1">
-              <label className="text-[11px] font-bold text-gray-700 dark:text-gray-300 flex items-center gap-1">
-                <Type className="w-3.5 h-3.5 text-amber-600" />
-                <span>मुख्य पावन वाणी / साखी (Verse):</span>
-              </label>
-              <textarea
+ <div className="space-y-1.5 pt-1">
+ <label className="text-[11px] font-bold text-gray-700 dark:text-gray-300 flex items-center gap-1">
+ <Type className="w-3.5 h-3.5 text-amber-600" />
+ <span>मुख्य पावन वाणी / साखी (Verse):</span>
+ </label>
+ <textarea
                 value={customVerse}
                 onChange={(e) => {
                   setCustomVerse(e.target.value);
@@ -1143,13 +1143,13 @@ export const SakhiVideoStudio: React.FC<SakhiVideoStudioProps> = ({ language }) 
                 rows={3}
                 className="w-full p-2.5 rounded-lg border border-amber-500/30 bg-amber-50/30 dark:bg-zinc-800 text-xs sm:text-sm font-serif text-gray-900 dark:text-white"
               />
-            </div>
+ </div>
 
-            <div className="space-y-1.5">
-              <label className="text-[11px] font-bold text-gray-700 dark:text-gray-300">
+ <div className="space-y-1.5">
+ <label className="text-[11px] font-bold text-gray-700 dark:text-gray-300">
                 सरल भावार्थ (Meaning):
-              </label>
-              <textarea
+ </label>
+ <textarea
                 value={customMeaning}
                 onChange={(e) => {
                   setCustomMeaning(e.target.value);
@@ -1158,23 +1158,23 @@ export const SakhiVideoStudio: React.FC<SakhiVideoStudioProps> = ({ language }) 
                 rows={2}
                 className="w-full p-2.5 rounded-lg border border-amber-500/30 bg-amber-50/30 dark:bg-zinc-800 text-xs sm:text-sm font-serif text-gray-900 dark:text-white"
               />
-            </div>
-          </div>
+ </div>
+ </div>
 
           {/* 2. Divine Animated Themes & Format */}
-          <div className="p-4 rounded-xl border bg-white dark:bg-zinc-900 border-amber-500/30 space-y-4">
-            <h3 className="text-xs font-black font-serif uppercase tracking-wider text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
-              <ImageIcon className="w-4 h-4 text-amber-600" />
-              <span>दिव्य एनिमेटेड थीम, बार्डर एवं आकार</span>
-            </h3>
+ <div className="p-4 rounded-xl border bg-white dark:bg-zinc-900 border-amber-500/30 space-y-4">
+ <h3 className="text-xs font-black font-serif uppercase tracking-wider text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
+ <ImageIcon className="w-4 h-4 text-amber-600" />
+ <span>दिव्य एनिमेटेड थीम, बार्डर एवं आकार</span>
+ </h3>
 
-            <div className="space-y-3">
-              <div>
-                <label className="text-[11px] font-bold text-gray-700 dark:text-gray-300 block mb-1">
+ <div className="space-y-3">
+ <div>
+ <label className="text-[11px] font-bold text-gray-700 dark:text-gray-300 block mb-1">
                   आकार (Aspect Ratio):
-                </label>
-                <div className="flex gap-2">
-                  <button
+ </label>
+ <div className="flex gap-2">
+ <button
                     type="button"
                     onClick={() => {
                       setAspectRatio('9:16');
@@ -1186,10 +1186,10 @@ export const SakhiVideoStudio: React.FC<SakhiVideoStudioProps> = ({ language }) 
                         : 'bg-gray-100 dark:bg-zinc-800 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-zinc-700'
                     }`}
                   >
-                    <Smartphone className="w-3.5 h-3.5" />
-                    <span>9:16 Shorts</span>
-                  </button>
-                  <button
+ <Smartphone className="w-3.5 h-3.5" />
+ <span>9:16 Shorts</span>
+ </button>
+ <button
                     type="button"
                     onClick={() => {
                       setAspectRatio('16:9');
@@ -1201,22 +1201,22 @@ export const SakhiVideoStudio: React.FC<SakhiVideoStudioProps> = ({ language }) 
                         : 'bg-gray-100 dark:bg-zinc-800 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-zinc-700'
                     }`}
                   >
-                    <Monitor className="w-3.5 h-3.5" />
-                    <span>16:9 YouTube</span>
-                  </button>
-                </div>
-              </div>
+ <Monitor className="w-3.5 h-3.5" />
+ <span>16:9 YouTube</span>
+ </button>
+ </div>
+ </div>
 
               {/* Dynamic Duration + Auto-Match Voice Length + Custom Seconds */}
-              <div className="p-3 rounded-xl border border-amber-500/30 bg-amber-50/40 dark:bg-zinc-800/60 space-y-2.5">
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <label className="text-[11px] font-bold text-gray-800 dark:text-gray-200 flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-amber-600" />
-                    <span>वीडियो अवधि (Duration): <span className="text-amber-700 dark:text-amber-300 font-black">{effectiveDurationSec}s</span></span>
-                  </label>
+ <div className="p-3 rounded-xl border border-amber-500/30 bg-amber-50/40 dark:bg-zinc-800/60 space-y-2.5">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <label className="text-[11px] font-bold text-gray-800 dark:text-gray-200 flex items-center gap-1.5">
+ <Clock className="w-3.5 h-3.5 text-amber-600" />
+ <span>वीडियो अवधि (Duration): <span className="text-amber-700 dark:text-amber-300 font-black">{effectiveDurationSec}s</span></span>
+ </label>
 
-                  <label className="inline-flex items-center gap-2 cursor-pointer select-none">
-                    <input
+ <label className="inline-flex items-center gap-2 cursor-pointer select-none">
+ <input
                       type="checkbox"
                       checked={autoMatchVoiceLength}
                       onChange={(e) => {
@@ -1225,14 +1225,14 @@ export const SakhiVideoStudio: React.FC<SakhiVideoStudioProps> = ({ language }) 
                       }}
                       className="w-4 h-4 accent-amber-600 rounded cursor-pointer"
                     />
-                    <span className="text-[11px] font-bold text-amber-900 dark:text-amber-200">
+ <span className="text-[11px] font-bold text-amber-900 dark:text-amber-200">
                       ऑडियो के अनुसार स्वतः अवधि (Auto-Match Voice Length)
-                    </span>
-                  </label>
-                </div>
+ </span>
+ </label>
+ </div>
 
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <button
+ <div className="flex items-center gap-1.5 flex-wrap">
+ <button
                     type="button"
                     onClick={() => {
                       setAutoMatchVoiceLength(true);
@@ -1245,9 +1245,9 @@ export const SakhiVideoStudio: React.FC<SakhiVideoStudioProps> = ({ language }) 
                     }`}
                   >
                     Auto ({effectiveDurationSec}s)
-                  </button>
+ </button>
                   {[15, 30, 45, 60].map((sec) => (
-                    <button
+ <button
                       key={sec}
                       type="button"
                       onClick={() => {
@@ -1263,17 +1263,17 @@ export const SakhiVideoStudio: React.FC<SakhiVideoStudioProps> = ({ language }) 
                       }`}
                     >
                       {sec}s
-                    </button>
+ </button>
                   ))}
 
-                  <div className="flex items-center gap-1.5 ml-auto">
-                    <label
+ <div className="flex items-center gap-1.5 ml-auto">
+ <label
                       htmlFor="custom-video-seconds"
                       className="text-[11px] font-bold text-gray-700 dark:text-gray-300 whitespace-nowrap"
                     >
                       सेकंड (Sec):
-                    </label>
-                    <input
+ </label>
+ <input
                       id="custom-video-seconds"
                       type="number"
                       min={5}
@@ -1299,10 +1299,10 @@ export const SakhiVideoStudio: React.FC<SakhiVideoStudioProps> = ({ language }) 
                       }}
                       className="w-16 py-1 px-2 rounded-lg border border-amber-500/50 bg-white dark:bg-zinc-900 text-xs font-bold text-center text-gray-900 dark:text-white"
                     />
-                  </div>
-                </div>
+ </div>
+ </div>
 
-                <p className="text-[11px] text-amber-900/80 dark:text-amber-300/90 font-serif">
+ <p className="text-[11px] text-amber-900/80 dark:text-amber-300/90 font-serif">
                   {isDetectingAudioDuration
                     ? '⏳ संलग्न ऑडियो फ़ाइल की सटीक अवधि पढ़ी जा रही है...'
                     : autoMatchVoiceLength
@@ -1310,23 +1310,23 @@ export const SakhiVideoStudio: React.FC<SakhiVideoStudioProps> = ({ language }) 
                       ? `✓ संलग्न ऑडियो अवधि: ${detectedAudioDurationSec.toFixed(1)}s (+2s शांति विराम = ${effectiveDurationSec}s)`
                       : `✓ वाणी व भावार्थ लंबाई के अनुसार स्वतः अनुमानित पाठ अवधि: ${effectiveDurationSec}s`
                     : `✓ कस्टम निर्धारित अवधि: ${effectiveDurationSec}s (सीमा: 5–180 सेकंड)`}
-                </p>
-              </div>
-            </div>
+ </p>
+ </div>
+ </div>
 
             {/* Divine Animated Themes */}
-            <div className="space-y-2">
-              <label className="text-[11px] font-bold text-gray-700 dark:text-gray-300 block">
+ <div className="space-y-2">
+ <label className="text-[11px] font-bold text-gray-700 dark:text-gray-300 block">
                 दिव्य एनिमेटेड बैकग्राउंड:
-              </label>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+ </label>
+ <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 {[
                   { id: 'satyalok', label: '✨ Satyalok White Light' },
-                  { id: 'lotus_lake', label: '🪷 White Lotus Lake' },
+                  { id: 'lotus_lake', label: 'White Lotus Lake' },
                   { id: 'sunrise', label: '🌅 Brahma Muhurta Sunrise' },
                   { id: 'parijat', label: '🌸 Parijat Garden' },
                 ].map((th) => (
-                  <button
+ <button
                     key={th.id}
                     type="button"
                     onClick={() => {
@@ -1340,35 +1340,35 @@ export const SakhiVideoStudio: React.FC<SakhiVideoStudioProps> = ({ language }) 
                     }`}
                   >
                     {th.label}
-                  </button>
+ </button>
                 ))}
-                <label
+ <label
                   className={`col-span-2 sm:col-span-1 py-2 px-2.5 rounded-lg border text-xs font-bold transition cursor-pointer text-center truncate flex items-center justify-center gap-1 ${
                     bgTheme === 'custom'
                       ? 'bg-amber-700 text-white border-amber-700 shadow-sm'
                       : 'bg-amber-50/70 dark:bg-zinc-800 text-amber-900 dark:text-amber-200 border-amber-500/40'
                   }`}
                 >
-                  <FileUp className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate">{customBgName ? customBgName : 'कस्टम वॉलपेपर'}</span>
-                  <input type="file" accept="image/*" onChange={handleWallpaperUpload} className="hidden" />
-                </label>
-              </div>
-            </div>
+ <FileUp className="w-3.5 h-3.5 shrink-0" />
+ <span className="truncate">{customBgName ? customBgName : 'कस्टम वॉलपेपर'}</span>
+ <input type="file" accept="image/*" onChange={handleWallpaperUpload} className="hidden" />
+ </label>
+ </div>
+ </div>
 
             {/* Border Style */}
-            <div>
-              <label className="text-[11px] font-bold text-gray-700 dark:text-gray-300 block mb-1.5">
+ <div>
+ <label className="text-[11px] font-bold text-gray-700 dark:text-gray-300 block mb-1.5">
                 बॉर्डर फ्रेम (Border Frame):
-              </label>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+ </label>
+ <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {[
                   { id: 'golden_lattice', label: 'Golden Lattice' },
                   { id: 'royal_arch', label: 'Royal Arch' },
                   { id: 'maroon_gold', label: 'Classic Maroon-Gold' },
                   { id: 'none', label: 'Clean / None' },
                 ].map((b) => (
-                  <button
+ <button
                     key={b.id}
                     type="button"
                     onClick={() => {
@@ -1382,20 +1382,20 @@ export const SakhiVideoStudio: React.FC<SakhiVideoStudioProps> = ({ language }) 
                     }`}
                   >
                     {b.label}
-                  </button>
+ </button>
                 ))}
-              </div>
-            </div>
-          </div>
+ </div>
+ </div>
+ </div>
 
           {/* 3. Optional Audio Track */}
-          <div className="p-4 rounded-xl border bg-white dark:bg-zinc-900 border-amber-500/30 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="text-xs font-black font-serif uppercase tracking-wider text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
-                <Music className="w-4 h-4 text-amber-600" />
-                <span>ऑडियो ट्रैक (Optional Audio)</span>
-              </h3>
-              <button
+ <div className="p-4 rounded-xl border bg-white dark:bg-zinc-900 border-amber-500/30 space-y-3">
+ <div className="flex items-center justify-between gap-2">
+ <h3 className="text-xs font-black font-serif uppercase tracking-wider text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
+ <Music className="w-4 h-4 text-amber-600" />
+ <span>ऑडियो ट्रैक (Optional Audio)</span>
+ </h3>
+ <button
                 type="button"
                 onClick={() => setMuteAudio(!muteAudio)}
                 className={`px-2.5 py-1 rounded-lg border text-[11px] font-bold flex items-center gap-1 cursor-pointer ${
@@ -1405,18 +1405,18 @@ export const SakhiVideoStudio: React.FC<SakhiVideoStudioProps> = ({ language }) 
                 }`}
               >
                 {muteAudio ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-                <span>{muteAudio ? 'Muted' : 'Audio On'}</span>
-              </button>
-            </div>
+ <span>{muteAudio ? 'Muted' : 'Audio On'}</span>
+ </button>
+ </div>
 
-            <div className="flex items-center gap-2">
-              <label className="flex-1 py-2 px-3 rounded-lg border border-dashed border-amber-500/50 bg-amber-50/40 dark:bg-zinc-800 text-xs font-bold text-amber-900 dark:text-amber-200 cursor-pointer flex items-center justify-center gap-2 hover:bg-amber-100/50 transition">
-                <FileUp className="w-4 h-4 text-amber-700 shrink-0" />
-                <span className="truncate">{audioFile ? audioFile.name : 'लोकल .mp3 / .wav भजन चुनें'}</span>
-                <input type="file" accept=".mp3,.wav,audio/*" onChange={handleAudioUpload} className="hidden" />
-              </label>
+ <div className="flex items-center gap-2">
+ <label className="flex-1 py-2 px-3 rounded-lg border border-dashed border-amber-500/50 bg-amber-50/40 dark:bg-zinc-800 text-xs font-bold text-amber-900 dark:text-amber-200 cursor-pointer flex items-center justify-center gap-2 hover:bg-amber-100/50 transition">
+ <FileUp className="w-4 h-4 text-amber-700 shrink-0" />
+ <span className="truncate">{audioFile ? audioFile.name : 'लोकल .mp3 / .wav भजन चुनें'}</span>
+ <input type="file" accept=".mp3,.wav,audio/*" onChange={handleAudioUpload} className="hidden" />
+ </label>
               {audioFile && (
-                <button
+ <button
                   type="button"
                   onClick={() => {
                     if (audioUrl) {
@@ -1430,27 +1430,27 @@ export const SakhiVideoStudio: React.FC<SakhiVideoStudioProps> = ({ language }) 
                   className="px-3 py-2 rounded-lg bg-red-100 text-red-700 hover:bg-red-200 font-bold text-xs cursor-pointer"
                 >
                   हटाएं
-                </button>
+ </button>
               )}
-            </div>
-            <div className="text-[11px] text-gray-600 dark:text-gray-400 font-serif">
+ </div>
+ <div className="text-[11px] text-gray-600 dark:text-gray-400 font-serif">
               {muteAudio
                 ? '• वीडियो बिना ध्वनि (Silent) बनेगी'
                 : audioFile
                 ? `✓ संलग्न ऑडियो: ${audioFile.name}${detectedAudioDurationSec ? ` (${Math.ceil(detectedAudioDurationSec)}s)` : ''}`
                 : '✓ कोमल एवं मधुर तनपुरा ड्रोन सक्रिय (450Hz लो-पास फ़िल्टर, सॉफ्ट 0.08 वॉल्यूम)'}
-            </div>
-          </div>
-        </div>
+ </div>
+ </div>
+ </div>
 
         {/* Right Preview & Export Column */}
-        <div className="lg:col-span-6 space-y-4 flex flex-col items-center">
-          <div className="w-full p-4 rounded-xl border bg-white dark:bg-zinc-900 border-amber-500/30 text-center space-y-3">
-            <div className="flex items-center justify-between">
-              <h3 className="text-xs font-black font-serif uppercase tracking-wider text-amber-900 dark:text-amber-200">
+ <div className="lg:col-span-6 space-y-4 flex flex-col items-center">
+ <div className="w-full p-4 rounded-xl border bg-white dark:bg-zinc-900 border-amber-500/30 text-center space-y-3">
+ <div className="flex items-center justify-between">
+ <h3 className="text-xs font-black font-serif uppercase tracking-wider text-amber-900 dark:text-amber-200">
                 लाइव कैनवास प्रीव्यू ({aspectRatio})
-              </h3>
-              <button
+ </h3>
+ <button
                 type="button"
                 onClick={() => {
                   renderStartTimeRef.current = performance.now();
@@ -1461,23 +1461,23 @@ export const SakhiVideoStudio: React.FC<SakhiVideoStudioProps> = ({ language }) 
                 }`}
               >
                 {isPlayingPreview ? <Square className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                <span>{isPlayingPreview ? 'प्रीव्यू रोकें' : 'एनिमेशन चलाएं'}</span>
-              </button>
-            </div>
+ <span>{isPlayingPreview ? 'प्रीव्यू रोकें' : 'एनिमेशन चलाएं'}</span>
+ </button>
+ </div>
 
             {/* Canvas Preview Container */}
-            <div
+ <div
               className={`relative mx-auto overflow-hidden rounded-xl border-2 border-amber-500/50 shadow-lg bg-black flex items-center justify-center ${
                 aspectRatio === '9:16' ? 'w-full max-w-[260px] aspect-[9/16]' : 'w-full max-w-[440px] aspect-video'
               }`}
             >
-              <canvas ref={canvasRef} className="w-full h-full object-contain" />
-            </div>
+ <canvas ref={canvasRef} className="w-full h-full object-contain" />
+ </div>
 
             {/* Render / Download Action */}
-            <div className="pt-2 space-y-2">
+ <div className="pt-2 space-y-2">
               {!isRendering && !videoBlobUrl && (
-                <button
+ <button
                   type="button"
                   onClick={handleGenerateVideo}
                   style={{
@@ -1486,57 +1486,57 @@ export const SakhiVideoStudio: React.FC<SakhiVideoStudioProps> = ({ language }) 
                   }}
                   className="w-full py-3.5 px-4 rounded-xl font-black font-serif text-sm shadow-lg hover:brightness-105 active:scale-[0.98] transition flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <Film className="w-4 h-4" />
-                  <span>🎬 {effectiveDurationSec}s एचडी वीडियो बनाएं (Render Video)</span>
-                </button>
+ <Film className="w-4 h-4" />
+ <span>🎬 {effectiveDurationSec}s एचडी वीडियो बनाएं (Render Video)</span>
+ </button>
               )}
 
               {isRendering && (
-                <div className="p-4 rounded-xl bg-amber-500/15 border border-amber-500/40 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-amber-900 dark:text-amber-200">
-                    <span className="flex items-center gap-1.5">
-                      <RefreshCw className="w-4 h-4 animate-spin text-amber-700" />
-                      <span>पावन वीडियो रिकॉर्ड व रेंडर हो रही है... ({effectiveDurationSec}s)</span>
-                    </span>
-                    <span>{renderProgress}%</span>
-                  </div>
-                  <div className="w-full h-2.5 rounded-full bg-gray-200 dark:bg-zinc-800 overflow-hidden">
-                    <div className="h-full bg-amber-600 transition-all duration-150" style={{ width: `${renderProgress}%` }} />
-                  </div>
-                </div>
+ <div className="p-4 rounded-xl bg-amber-500/15 border border-amber-500/40 space-y-2">
+ <div className="flex items-center justify-between text-xs font-bold text-amber-900 dark:text-amber-200">
+ <span className="flex items-center gap-1.5">
+ <RefreshCw className="w-4 h-4 animate-spin text-amber-700" />
+ <span>पावन वीडियो रिकॉर्ड व रेंडर हो रही है... ({effectiveDurationSec}s)</span>
+ </span>
+ <span>{renderProgress}%</span>
+ </div>
+ <div className="w-full h-2.5 rounded-full bg-gray-200 dark:bg-zinc-800 overflow-hidden">
+ <div className="h-full bg-amber-600 transition-all duration-150" style={{ width: `${renderProgress}%` }} />
+ </div>
+ </div>
               )}
 
               {videoBlobUrl && !isRendering && (
-                <div className="p-3 rounded-xl bg-emerald-500/15 border-2 border-emerald-500/45 space-y-2.5">
-                  <div className="flex items-center justify-center gap-2 text-emerald-900 dark:text-emerald-200 font-bold text-xs">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                    <span>वीडियो सफलतापूर्वक तैयार है!</span>
-                  </div>
-                  <video src={videoBlobUrl} controls className="w-full max-h-48 rounded-lg bg-black" />
-                  <div className="flex gap-2">
-                    <button
+ <div className="p-3 rounded-xl bg-emerald-500/15 border-2 border-emerald-500/45 space-y-2.5">
+ <div className="flex items-center justify-center gap-2 text-emerald-900 dark:text-emerald-200 font-bold text-xs">
+ <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+ <span>वीडियो सफलतापूर्वक तैयार है!</span>
+ </div>
+ <video src={videoBlobUrl} controls className="w-full max-h-48 rounded-lg bg-black" />
+ <div className="flex gap-2">
+ <button
                       type="button"
                       onClick={handleDownloadVideo}
                       className="flex-1 py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black font-serif text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 cursor-pointer transition"
                     >
-                      <Download className="w-4 h-4" />
-                      <span>⬇️ वीडियो डाउनलोड करें (Download Video)</span>
-                    </button>
-                    <button
+ <Download className="w-4 h-4" />
+ <span>⬇️ वीडियो डाउनलोड करें (Download Video)</span>
+ </button>
+ <button
                       type="button"
                       onClick={() => setVideoBlobUrl(null)}
                       className="px-3 py-2.5 rounded-xl border border-amber-600/40 text-amber-900 dark:text-amber-200 font-bold text-xs flex items-center gap-1 cursor-pointer hover:bg-amber-500/10"
                       title="नया वीडियो बनाएं"
                     >
-                      <RotateCcw className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
+ <RotateCcw className="w-4 h-4" />
+ </button>
+ </div>
+ </div>
               )}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
   );
 };

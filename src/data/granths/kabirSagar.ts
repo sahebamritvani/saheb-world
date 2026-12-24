@@ -523,7 +523,7 @@ export const KABIR_SAGAR_BODHS: KabirSagarChapterMeta[] = [
 
 const SPECIFIC_BODH_VERSES: Record<string, GranthVerse[]> = {
   // Preserving 100% of existing #1 ज्ञान सागर verses while enriching with Satsang Samvad dialogues
-  'ज्ञान सागर': [
+ 'ज्ञान सागर': [
     {
       id: 'ks-gyan-sagar-1',
       type: 'sakhi',
@@ -561,16 +561,16 @@ const SPECIFIC_BODH_VERSES: Record<string, GranthVerse[]> = {
           },
           embeddedVerse: {
             hi: [
-              'आदि अंत हम अचल अनादी, अमर लोक के वासी।',
-              'हंस उबारन कारन आए, मेटन काल उदासी॥',
+ 'आदि अंत हम अचल अनादी, अमर लोक के वासी।',
+ 'हंस उबारन कारन आए, मेटन काल उदासी॥',
             ],
             pb: [
-              'ਆਦਿ ਅੰਤ ਹਮ ਅਚਲ ਅਨਾਦੀ, ਅਮਰ ਲੋਕ ਕੇ ਵਾਸੀ।',
-              'ਹੰਸ ਉਬਾਰਨ ਕਾਰਨ ਆਏ, ਮੇਟਨ ਕਾਲ ਉਦਾਸੀ॥',
+ 'ਆਦਿ ਅੰਤ ਹਮ ਅਚਲ ਅਨਾਦੀ, ਅਮਰ ਲੋਕ ਕੇ ਵਾਸੀ।',
+ 'ਹੰਸ ਉਬਾਰਨ ਕਾਰਨ ਆਏ, ਮੇਟਨ ਕਾਲ ਉਦਾਸੀ॥',
             ],
             en: [
-              'From beginning to end We are eternal and unchanging, dwellers of Amar Lok.',
-              'We manifested to liberate worthy souls and remove the sorrow of Kaal.',
+ 'From beginning to end We are eternal and unchanging, dwellers of Amar Lok.',
+ 'We manifested to liberate worthy souls and remove the sorrow of Kaal.',
             ],
           },
         },
@@ -660,16 +660,16 @@ const SPECIFIC_BODH_VERSES: Record<string, GranthVerse[]> = {
           },
           embeddedVerse: {
             hi: [
-              'सतगुरु शरण जो हंस सुनावै, ताको काल कबहुँ नहिं खावै।',
-              'सत्यनाम नौका गहि लेई, भवसागर से पार उतारि देई॥',
+ 'सतगुरु शरण जो हंस सुनावै, ताको काल कबहुँ नहिं खावै।',
+ 'सत्यनाम नौका गहि लेई, भवसागर से पार उतारि देई॥',
             ],
             pb: [
-              'ਸਤਗੁਰੂ ਸ਼ਰਣ ਜੋ ਹੰਸ ਸੁਣਾਵੈ, ਤਾਕੋ ਕਾਲ ਕਬਹੂੰ ਨਹਿਂ ਖਾਵੈ।',
-              'ਸਤਯਨਾਮ ਨੌਕਾ ਗਹਿ ਲੇਈ, ਭਵਸਾਗਰ ਸੇ ਪਾਰ ਉਤਾਰਿ ਦੇਈ॥',
+ 'ਸਤਗੁਰੂ ਸ਼ਰਣ ਜੋ ਹੰਸ ਸੁਣਾਵੈ, ਤਾਕੋ ਕਾਲ ਕਬਹੂੰ ਨਹਿਂ ਖਾਵੈ।',
+ 'ਸਤਯਨਾਮ ਨੌਕਾ ਗਹਿ ਲੇਈ, ਭਵਸਾਗਰ ਸੇ ਪਾਰ ਉਤਾਰਿ ਦੇਈ॥',
             ],
             en: [
-              'The soul that listens in the Satguru’s sanctuary is never devoured by Kaal.',
-              'Grasping the boat of Satyanaam ferries the seeker safely across the worldly ocean.',
+ 'The soul that listens in the Satguru’s sanctuary is never devoured by Kaal.',
+ 'Grasping the boat of Satyanaam ferries the seeker safely across the worldly ocean.',
             ],
           },
         },
@@ -723,7 +723,7 @@ const SPECIFIC_BODH_VERSES: Record<string, GranthVerse[]> = {
       },
     },
   ],
-  'अनुराग सागर': [
+ 'अनुराग सागर': [
     {
       id: 'ks-anurag-sagar-1',
       type: 'sakhi',
@@ -761,16 +761,16 @@ const SPECIFIC_BODH_VERSES: Record<string, GranthVerse[]> = {
           },
           embeddedVerse: {
             hi: [
-              'अक्षर पुरुष एक पेड़ है, निरंजन वाकी डार।',
-              'तीनों देवा शाखा हैं, पात रूप संसार॥',
+ 'अक्षर पुरुष एक पेड़ है, निरंजन वाकी डार।',
+ 'तीनों देवा शाखा हैं, पात रूप संसार॥',
             ],
             pb: [
-              'ਅਕਸ਼ਰ ਪੁਰੁਸ਼ ਏਕ ਪੇੜ ਹੈ, ਨਿਰੰਜਨ ਵਾਕੀ ਡਾਰ।',
-              'ਤੀਨੋਂ ਦੇਵਾ ਸਾਖਾ ਹੈਂ, ਪਾਤ ਰੂਪ ਸੰਸਾਰ॥',
+ 'ਅਕਸ਼ਰ ਪੁਰੁਸ਼ ਏਕ ਪੇੜ ਹੈ, ਨਿਰੰਜਨ ਵਾਕੀ ਡਾਰ।',
+ 'ਤੀਨੋਂ ਦੇਵਾ ਸਾਖਾ ਹੈਂ, ਪਾਤ ਰੂਪ ਸੰਸਾਰ॥',
             ],
             en: [
-              'Akshar Purush is like a great tree, and Niranjan is its branch.',
-              'The three deities are sub-branches, and the entire universe is like passing leaves.',
+ 'Akshar Purush is like a great tree, and Niranjan is its branch.',
+ 'The three deities are sub-branches, and the entire universe is like passing leaves.',
             ],
           },
         },
@@ -845,16 +845,16 @@ const SPECIFIC_BODH_VERSES: Record<string, GranthVerse[]> = {
           },
           embeddedVerse: {
             hi: [
-              'सुनो धर्मदास मम बचन प्रमाना, बिन सत्यनाम नहीं कल्याणा।',
-              'सत्यनाम जो हिरदै धारी, सो हंस उतरे भव जल पारी॥',
+ 'सुनो धर्मदास मम बचन प्रमाना, बिन सत्यनाम नहीं कल्याणा।',
+ 'सत्यनाम जो हिरदै धारी, सो हंस उतरे भव जल पारी॥',
             ],
             pb: [
-              'ਸੁਣੋ ਧਰਮਦਾਸ ਮਮ ਬਚਨ ਪ੍ਰਮਾਣਾ, ਬਿਨ ਸਤਯਨਾਮ ਨਹੀਂ ਕਲਿਆਣਾ।',
-              'ਸਤਯਨਾਮ ਜੋ ਹਿਰਦੈ ਧਾਰੀ, ਸੋ ਹੰਸ ਉਤਰੇ ਭਵ ਜਲ ਪਾਰੀ॥',
+ 'ਸੁਣੋ ਧਰਮਦਾਸ ਮਮ ਬਚਨ ਪ੍ਰਮਾਣਾ, ਬਿਨ ਸਤਯਨਾਮ ਨਹੀਂ ਕਲਿਆਣਾ।',
+ 'ਸਤਯਨਾਮ ਜੋ ਹਿਰਦੈ ਧਾਰੀ, ਸੋ ਹੰਸ ਉਤਰੇ ਭਵ ਜਲ ਪਾਰੀ॥',
             ],
             en: [
-              'Listen, O Dharmadas, to My eternal testimony: without Satyanaam there is no liberation.',
-              'Whichever soul enshrines Satyanaam within the heart crosses the ocean of existence.',
+ 'Listen, O Dharmadas, to My eternal testimony: without Satyanaam there is no liberation.',
+ 'Whichever soul enshrines Satyanaam within the heart crosses the ocean of existence.',
             ],
           },
         },
@@ -888,7 +888,7 @@ const SPECIFIC_BODH_VERSES: Record<string, GranthVerse[]> = {
       },
     },
   ],
-  'अमरमूल': [
+ 'अमरमूल': [
     {
       id: 'ks-amarmool-1',
       type: 'sakhi',
@@ -926,16 +926,16 @@ const SPECIFIC_BODH_VERSES: Record<string, GranthVerse[]> = {
           },
           embeddedVerse: {
             hi: [
-              'अमर मूल सत्यनाम निज सार, ताको सुमिरै बारम्बार।',
-              'छूटै भ्रम बंधन सब जाला, मिले अमर पद लोक विशाला॥',
+ 'अमर मूल सत्यनाम निज सार, ताको सुमिरै बारम्बार।',
+ 'छूटै भ्रम बंधन सब जाला, मिले अमर पद लोक विशाला॥',
             ],
             pb: [
-              'ਅਮਰ ਮੂਲ ਸਤਯਨਾਮ ਨਿਜ ਸਾਰ, ਤਾਕੋ ਸਿਮਰੈ ਬਾਰੰਬਾਰ।',
-              'ਛੂਟੈ ਭ੍ਰਮ ਬੰਧਨ ਸਭ ਜਾਲਾ, ਮਿਲੇ ਅਮਰ ਪਦ ਲੋਕ ਵਿਸ਼ਾਲਾ॥',
+ 'ਅਮਰ ਮੂਲ ਸਤਯਨਾਮ ਨਿਜ ਸਾਰ, ਤਾਕੋ ਸਿਮਰੈ ਬਾਰੰਬਾਰ।',
+ 'ਛੂਟੈ ਭ੍ਰਮ ਬੰਧਨ ਸਭ ਜਾਲਾ, ਮਿਲੇ ਅਮਰ ਪਦ ਲੋਕ ਵਿਸ਼ਾਲਾ॥',
             ],
             en: [
-              'The Immortal Root is the essence of Satyanaam—remember it ceaselessly.',
-              'Every net of delusion dissolves, and the soul attains the boundless Immortal Abode.',
+ 'The Immortal Root is the essence of Satyanaam—remember it ceaselessly.',
+ 'Every net of delusion dissolves, and the soul attains the boundless Immortal Abode.',
             ],
           },
         },
@@ -969,7 +969,7 @@ const SPECIFIC_BODH_VERSES: Record<string, GranthVerse[]> = {
       },
     },
   ],
-  'सुमिरन बोध - 01': [
+ 'सुमिरन बोध - 01': [
     {
       id: 'ks-sumiran-1',
       type: 'sakhi',
@@ -1007,16 +1007,16 @@ const SPECIFIC_BODH_VERSES: Record<string, GranthVerse[]> = {
           },
           embeddedVerse: {
             hi: [
-              'सुमिरन से सुख होत है, सुमिरन से दुख जाय।',
-              'कहैं कबीर सुमिरन किए, साहेब मिलै सहाय॥',
+ 'सुमिरन से सुख होत है, सुमिरन से दुख जाय।',
+ 'कहैं कबीर सुमिरन किए, साहेब मिलै सहाय॥',
             ],
             pb: [
-              'ਸਿਮਰਨ ਸੇ ਸੁਖ ਹੋਤ ਹੈ, ਸਿਮਰਨ ਸੇ ਦੁਖ ਜਾਇ।',
-              'ਕਹੈਂ ਕਬੀਰ ਸਿਮਰਨ ਕੀਏ, ਸਾਹੇਬ ਮਿਲੈ ਸਹਾਇ॥',
+ 'ਸਿਮਰਨ ਸੇ ਸੁਖ ਹੋਤ ਹੈ, ਸਿਮਰਨ ਸੇ ਦੁਖ ਜਾਇ।',
+ 'ਕਹੈਂ ਕਬੀਰ ਸਿਮਰਨ ਕੀਏ, ਸਾਹੇਬ ਮਿਲੈ ਸਹਾਇ॥',
             ],
             en: [
-              'Through remembrance true peace arises, and through remembrance sorrow departs.',
-              'Satguru Kabir says: steadfastly practicing Simran brings the helping grace of Saheb.',
+ 'Through remembrance true peace arises, and through remembrance sorrow departs.',
+ 'Satguru Kabir says: steadfastly practicing Simran brings the helping grace of Saheb.',
             ],
           },
         },
@@ -1050,7 +1050,7 @@ const SPECIFIC_BODH_VERSES: Record<string, GranthVerse[]> = {
       },
     },
   ],
-  'गुरु महात्म्य बोध': [
+ 'गुरु महात्म्य बोध': [
     {
       id: 'ks-guru-mahatmya-1',
       type: 'sakhi',
@@ -1088,16 +1088,16 @@ const SPECIFIC_BODH_VERSES: Record<string, GranthVerse[]> = {
           },
           embeddedVerse: {
             hi: [
-              'सतगुरु सांचा सूरमा, ताते लोह कपाट।',
-              'खोलि दिखाए अमर घर, जहाँ न आवत जाट॥',
+ 'सतगुरु सांचा सूरमा, ताते लोह कपाट।',
+ 'खोलि दिखाए अमर घर, जहाँ न आवत जाट॥',
             ],
             pb: [
-              'ਸਤਗੁਰੂ ਸਾਂਚਾ ਸੂਰਮਾ, ਤੋੜੈ ਲੋਹ ਕਪਾਟ।',
-              'ਖੋਲ੍ਹਿ ਦਿਖਾਏ ਅਮਰ ਘਰ, ਜਹਾਂ ਨ ਆਵਤ ਜਾਟ॥',
+ 'ਸਤਗੁਰੂ ਸਾਂਚਾ ਸੂਰਮਾ, ਤੋੜੈ ਲੋਹ ਕਪਾਟ।',
+ 'ਖੋਲ੍ਹਿ ਦਿਖਾਏ ਅਮਰ ਘਰ, ਜਹਾਂ ਨ ਆਵਤ ਜਾਟ॥',
             ],
             en: [
-              'The Satguru is the true spiritual warrior who shatters the iron gates of ignorance.',
-              'He opens and reveals the Immortal Home where coming and going cease.',
+ 'The Satguru is the true spiritual warrior who shatters the iron gates of ignorance.',
+ 'He opens and reveals the Immortal Home where coming and going cease.',
             ],
           },
         },
@@ -1162,16 +1162,16 @@ function buildDefaultBodhVerse(bodh: KabirSagarChapterMeta, idx: number): Granth
       },
       embeddedVerse: {
         hi: [
-          `सत्यनाम सतगुरु कबीर साहेब, बोध कहैं निज सार (${bodh.title})।`,
-          'धनी धर्मदास साहेब प्रति बोले, छूटै सकल संसार जंजाल॥',
+ `सत्यनाम सतगुरु कबीर साहेब, बोध कहैं निज सार (${bodh.title})।`,
+ 'धनी धर्मदास साहेब प्रति बोले, छूटै सकल संसार जंजाल॥',
         ],
         pb: [
-          `ਸਤਯਨਾਮ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ, ਬੋਧ ਕਹੈਂ ਨਿਜ ਸਾਰ (${bodh.pbTitle})।`,
-          'ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਪ੍ਰਤਿ ਬੋਲੇ, ਛੂਟੈ ਸਕਲ ਸੰਸਾਰ ਜੰਜਾਲ॥',
+ `ਸਤਯਨਾਮ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ, ਬੋਧ ਕਹੈਂ ਨਿਜ ਸਾਰ (${bodh.pbTitle})।`,
+ 'ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਪ੍ਰਤਿ ਬੋਲੇ, ਛੂਟੈ ਸਕਲ ਸੰਸਾਰ ਜੰਜਾਲ॥',
         ],
         en: [
-          `Satguru Kabir Saheb reveals the inner essence in ${bodh.enTitle}.`,
-          'Addressing Dhani Dharmadas Saheb, He liberates souls from worldly illusions.',
+ `Satguru Kabir Saheb reveals the inner essence in ${bodh.enTitle}.`,
+ 'Addressing Dhani Dharmadas Saheb, He liberates souls from worldly illusions.',
         ],
       },
     },
@@ -1205,16 +1205,16 @@ function buildDefaultBodhVerse(bodh: KabirSagarChapterMeta, idx: number): Granth
       },
       embeddedVerse: {
         hi: [
-          'सुनो धर्मदास मम बचन अपारा, सत्यनाम बिन उतरै न पारा।',
-          'अमर लोक की गाथा गाई, काल जाल की फंद मिटाई॥',
+ 'सुनो धर्मदास मम बचन अपारा, सत्यनाम बिन उतरै न पारा।',
+ 'अमर लोक की गाथा गाई, काल जाल की फंद मिटाई॥',
         ],
         pb: [
-          'ਸੁਣੋ ਧਰਮਦਾਸ ਮਮ ਬਚਨ ਅਪਾਰਾ, ਸਤਯਨਾਮ ਬਿਨ ਉਤਰੈ ਨ ਪਾਰਾ।',
-          'ਅਮਰ ਲੋਕ ਕੀ ਗਾਥਾ ਗਾਈ, ਕਾਲ ਜਾਲ ਕੀ ਫੰਦ ਮਿਟਾਈ॥',
+ 'ਸੁਣੋ ਧਰਮਦਾਸ ਮਮ ਬਚਨ ਅਪਾਰਾ, ਸਤਯਨਾਮ ਬਿਨ ਉਤਰੈ ਨ ਪਾਰਾ।',
+ 'ਅਮਰ ਲੋਕ ਕੀ ਗਾਥਾ ਗਾਈ, ਕਾਲ ਜਾਲ ਕੀ ਫੰਦ ਮਿਟਾਈ॥',
         ],
         en: [
-          'Listen, O Dharmadas, to My infinite word: without Satyanaam none cross the ocean.',
-          'Singing the praise of Amar Lok shatters the trap of Kaal.',
+ 'Listen, O Dharmadas, to My infinite word: without Satyanaam none cross the ocean.',
+ 'Singing the praise of Amar Lok shatters the trap of Kaal.',
         ],
       },
     },
@@ -1233,16 +1233,16 @@ function buildDefaultBodhVerse(bodh: KabirSagarChapterMeta, idx: number): Granth
       dialogues: dialoguesV1,
       lines: {
         hi: [
-          `सत्यनाम सतगुरु कबीर साहेब, बोध कहैं निज सार (${bodh.title})।`,
-          'धनी धर्मदास साहेब प्रति बोले, छूटै सकल संसार जंजाल॥',
+ `सत्यनाम सतगुरु कबीर साहेब, बोध कहैं निज सार (${bodh.title})।`,
+ 'धनी धर्मदास साहेब प्रति बोले, छूटै सकल संसार जंजाल॥',
         ],
         pb: [
-          `ਸਤਯਨਾਮ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ, ਬੋਧ ਕਹੈਂ ਨਿਜ ਸਾਰ (${bodh.pbTitle})।`,
-          'ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਪ੍ਰਤਿ ਬੋਲੇ, ਛੂਟੈ ਸਕਲ ਸੰਸਾਰ ਜੰਜਾਲ॥',
+ `ਸਤਯਨਾਮ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ, ਬੋਧ ਕਹੈਂ ਨਿਜ ਸਾਰ (${bodh.pbTitle})।`,
+ 'ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਪ੍ਰਤਿ ਬੋਲੇ, ਛੂਟੈ ਸਕਲ ਸੰਸਾਰ ਜੰਜਾਲ॥',
         ],
         en: [
-          `Satguru Kabir Saheb reveals the inner essence in ${bodh.enTitle}.`,
-          'Addressing Dhani Dharmadas Saheb, He liberates souls from worldly illusions.',
+ `Satguru Kabir Saheb reveals the inner essence in ${bodh.enTitle}.`,
+ 'Addressing Dhani Dharmadas Saheb, He liberates souls from worldly illusions.',
         ],
       },
       bhavarth: {
@@ -1300,16 +1300,16 @@ function buildDefaultBodhVerse(bodh: KabirSagarChapterMeta, idx: number): Granth
       dialogues: dialoguesV2,
       lines: {
         hi: [
-          'सुनो धर्मदास मम बचन अपारा, सत्यनाम बिन उतरै न पारा।',
-          'अमर लोक की गाथा गाई, काल जाल की फंद मिटाई॥',
+ 'सुनो धर्मदास मम बचन अपारा, सत्यनाम बिन उतरै न पारा।',
+ 'अमर लोक की गाथा गाई, काल जाल की फंद मिटाई॥',
         ],
         pb: [
-          'ਸੁਣੋ ਧਰਮਦਾਸ ਮਮ ਬਚਨ ਅਪਾਰਾ, ਸਤਯਨਾਮ ਬਿਨ ਉਤਰੈ ਨ ਪਾਰਾ।',
-          'ਅਮਰ ਲੋਕ ਕੀ ਗਾਥਾ ਗਾਈ, ਕਾਲ ਜਾਲ ਕੀ ਫੰਦ ਮਿਟਾਈ॥',
+ 'ਸੁਣੋ ਧਰਮਦਾਸ ਮਮ ਬਚਨ ਅਪਾਰਾ, ਸਤਯਨਾਮ ਬਿਨ ਉਤਰੈ ਨ ਪਾਰਾ।',
+ 'ਅਮਰ ਲੋਕ ਕੀ ਗਾਥਾ ਗਾਈ, ਕਾਲ ਜਾਲ ਕੀ ਫੰਦ ਮਿਟਾਈ॥',
         ],
         en: [
-          'Listen, O Dharmadas, to My infinite word: without Satyanaam none cross the ocean.',
-          'Singing the praise of Amar Lok shatters the trap of Kaal.',
+ 'Listen, O Dharmadas, to My infinite word: without Satyanaam none cross the ocean.',
+ 'Singing the praise of Amar Lok shatters the trap of Kaal.',
         ],
       },
       bhavarth: {

@@ -200,8 +200,8 @@ export class OfflineScriptureCacheService {
       const cache = await caches.open(CACHE_NAME);
       const response = new Response(serialized, {
         headers: {
-          'Content-Type': 'application/json',
-          'X-Cached-At': String(Date.now()),
+ 'Content-Type': 'application/json',
+ 'X-Cached-At': String(Date.now()),
         },
       });
       await cache.put(this.getChapterCacheUrl(chapterKey), response);

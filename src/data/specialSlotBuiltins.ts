@@ -23,16 +23,16 @@ export const BUILTIN_AMRITVANI_ENTRIES: AmritvaniBuiltinEntry[] = [
     },
     lines: {
       hi: [
-        'गुरु गोविन्द दोऊ खड़े, काके लागूँ पाँय ।',
-        'बलिहारी गुरु आपने, जिन गोविन्द दियो बताय ॥',
+ 'गुरु गोविन्द दोऊ खड़े, काके लागूँ पाँय ।',
+ 'बलिहारी गुरु आपने, जिन गोविन्द दियो बताय ॥',
       ],
       pb: [
-        'ਗੁਰੂ ਗੋਬਿੰਦ ਦੋਊ ਖੜੇ, ਕਾਕੇ ਲਾਗੂੰ ਪਾਂਯ ।',
-        'ਬਲਿਹਾਰੀ ਗੁਰੂ ਆਪਨੇ, ਜਿਨ ਗੋਬਿੰਦ ਦਿਯੋ ਬਤਾਯ ॥',
+ 'ਗੁਰੂ ਗੋਬਿੰਦ ਦੋਊ ਖੜੇ, ਕਾਕੇ ਲਾਗੂੰ ਪਾਂਯ ।',
+ 'ਬਲਿਹਾਰੀ ਗੁਰੂ ਆਪਨੇ, ਜਿਨ ਗੋਬਿੰਦ ਦਿਯੋ ਬਤਾਯ ॥',
       ],
       en: [
-        'Guru Govind dou khade, kaake laagoon paany |',
-        'Balihaari Guru aapne, jin Govind diyo bataay ||',
+ 'Guru Govind dou khade, kaake laagoon paany |',
+ 'Balihaari Guru aapne, jin Govind diyo bataay ||',
       ],
     },
     shabdarth: [
@@ -71,16 +71,16 @@ export const BUILTIN_AMRITVANI_ENTRIES: AmritvaniBuiltinEntry[] = [
     },
     lines: {
       hi: [
-        'ऐसी वाणी बोलिए, मन का आपा खोय ।',
-        'औरन को शीतल करै, आपहु शीतल होय ॥',
+ 'ऐसी वाणी बोलिए, मन का आपा खोय ।',
+ 'औरन को शीतल करै, आपहु शीतल होय ॥',
       ],
       pb: [
-        'ਐਸੀ ਬਾਣੀ ਬੋਲੀਏ, ਮਨ ਕਾ ਆਪਾ ਖੋਯ ।',
-        'ਔਰਨ ਕੋ ਸ਼ੀਤਲ ਕਰੈ, ਆਪਹੁ ਸ਼ੀਤਲ ਹੋਯ ॥',
+ 'ਐਸੀ ਬਾਣੀ ਬੋਲੀਏ, ਮਨ ਕਾ ਆਪਾ ਖੋਯ ।',
+ 'ਔਰਨ ਕੋ ਸ਼ੀਤਲ ਕਰੈ, ਆਪਹੁ ਸ਼ੀਤਲ ਹੋਯ ॥',
       ],
       en: [
-        'Aisi vaani boliye, man ka aapaa khoy |',
-        'Auran ko sheetal karai, aapahu sheetal hoy ||',
+ 'Aisi vaani boliye, man ka aapaa khoy |',
+ 'Auran ko sheetal karai, aapahu sheetal hoy ||',
       ],
     },
     shabdarth: [
@@ -118,16 +118,16 @@ export const BUILTIN_AMRITVANI_ENTRIES: AmritvaniBuiltinEntry[] = [
     },
     lines: {
       hi: [
-        'कस्तूरी कुंडल बसै, मृग ढूँढै बन माँहि ।',
-        'ऐसे घट घट साहेब है, दुनिया देखे नाँहि ॥',
+ 'कस्तूरी कुंडल बसै, मृग ढूँढै बन माँहि ।',
+ 'ऐसे घट घट साहेब है, दुनिया देखे नाँहि ॥',
       ],
       pb: [
-        'ਕਸਤੂਰੀ ਕੁੰਡਲ ਬਸੈ, ਮ੍ਰਿਗ ਢੂੰਢੈ ਬਨ ਮਾਂਹਿ ।',
-        'ਐਸੇ ਘਟ ਘਟ ਸਾਹੇਬ ਹੈ, ਦੁਨੀਆ ਦੇਖੇ ਨਾਂਹਿ ॥',
+ 'ਕਸਤੂਰੀ ਕੁੰਡਲ ਬਸੈ, ਮ੍ਰਿਗ ਢੂੰਢੈ ਬਨ ਮਾਂਹਿ ।',
+ 'ਐਸੇ ਘਟ ਘਟ ਸਾਹੇਬ ਹੈ, ਦੁਨੀਆ ਦੇਖੇ ਨਾਂਹਿ ॥',
       ],
       en: [
-        'Kasturi kundal basai, mrig dhoondhai ban maanhi |',
-        'Aise ghat ghat Saheb hai, duniya dekhe naanhi ||',
+ 'Kasturi kundal basai, mrig dhoondhai ban maanhi |',
+ 'Aise ghat ghat Saheb hai, duniya dekhe naanhi ||',
       ],
     },
     shabdarth: [
@@ -165,16 +165,16 @@ export const BUILTIN_AMRITVANI_ENTRIES: AmritvaniBuiltinEntry[] = [
     },
     lines: {
       hi: [
-        'दुःख में सुमिरन सब करै, सुख में करै न कोय ।',
-        'जो सुख में सुमिरन करै, तो दुःख काहे को होय ॥',
+ 'दुःख में सुमिरन सब करै, सुख में करै न कोय ।',
+ 'जो सुख में सुमिरन करै, तो दुःख काहे को होय ॥',
       ],
       pb: [
-        'ਦੁੱਖ ਮੇਂ ਸੁਮਿਰਨ ਸਬ ਕਰੈ, ਸੁੱਖ ਮੇਂ ਕਰੈ ਨ ਕੋਯ ।',
-        'ਜੋ ਸੁੱਖ ਮੇਂ ਸੁਮਿਰਨ ਕਰੈ, ਤੋ ਦੁੱਖ ਕਾਹੇ ਕੋ ਹੋਯ ॥',
+ 'ਦੁੱਖ ਮੇਂ ਸੁਮਿਰਨ ਸਬ ਕਰੈ, ਸੁੱਖ ਮੇਂ ਕਰੈ ਨ ਕੋਯ ।',
+ 'ਜੋ ਸੁੱਖ ਮੇਂ ਸੁਮਿਰਨ ਕਰੈ, ਤੋ ਦੁੱਖ ਕਾਹੇ ਕੋ ਹੋਯ ॥',
       ],
       en: [
-        'Dukh mein sumiran sab karai, sukh mein karai na koy |',
-        'Jo sukh mein sumiran karai, to dukh kaahe ko hoy ||',
+ 'Dukh mein sumiran sab karai, sukh mein karai na koy |',
+ 'Jo sukh mein sumiran karai, to dukh kaahe ko hoy ||',
       ],
     },
     shabdarth: [
@@ -212,16 +212,16 @@ export const BUILTIN_AMRITVANI_ENTRIES: AmritvaniBuiltinEntry[] = [
     },
     lines: {
       hi: [
-        'साईं इतना दीजिए, जा में कुटुम समाय ।',
-        'मैं भी भूखा ना रहूँ, साधु न भूखा जाय ॥',
+ 'साईं इतना दीजिए, जा में कुटुम समाय ।',
+ 'मैं भी भूखा ना रहूँ, साधु न भूखा जाय ॥',
       ],
       pb: [
-        'ਸਾਈਂ ਇਤਨਾ ਦੀਜੀਏ, ਜਾ ਮੇਂ ਕੁਟੁੰਬ ਸਮਾਯ ।',
-        'ਮੈਂ ਭੀ ਭੂਖਾ ਨਾ ਰਹੂੰ, ਸਾਧੂ ਨ ਭੂਖਾ ਜਾਯ ॥',
+ 'ਸਾਈਂ ਇਤਨਾ ਦੀਜੀਏ, ਜਾ ਮੇਂ ਕੁਟੁੰਬ ਸਮਾਯ ।',
+ 'ਮੈਂ ਭੀ ਭੂਖਾ ਨਾ ਰਹੂੰ, ਸਾਧੂ ਨ ਭੂਖਾ ਜਾਯ ॥',
       ],
       en: [
-        'Saai itnaa dijiye, jaa mein kutumb samaay |',
-        'Main bhi bhookhaa naa rahoon, saadhu na bhookhaa jaay ||',
+ 'Saai itnaa dijiye, jaa mein kutumb samaay |',
+ 'Main bhi bhookhaa naa rahoon, saadhu na bhookhaa jaay ||',
       ],
     },
     shabdarth: [
@@ -256,36 +256,36 @@ export const ARDAS_TEXT: Record<Language, { title: string; subtitle: string; sta
     title: 'पावन बंदगी अरदास एवं चौका समर्पण प्रार्थना',
     subtitle: 'सत्यनाम स्मरण व चौका-आरती उपरांत संपूर्ण विश्व कल्याण हेतु विनम्र अरदास',
     stanzas: [
-      '🌹 ।। सत्यनाम ।। 🌹',
-      'हे बंदीछोड़ सतगुरु कबीर साहेब! हे धनी धर्मदास साहेब जी! हे वंश बयालीस के समस्त पावन आचार्यों!',
-      'हमारी अज्ञानता, त्रुटि और प्रमाद को क्षमा कर हमें अपने श्रीचरणों की अटल भक्ति एवं सत्यनाम का दृढ़ भरोसा प्रदान करें।',
-      'संसार के समस्त जीवों में दया, सत्य, अहिंसा, शील, क्षमा और संतोष का वास हो। सभी व्यसन-विकारों से मुक्त होकर सात्विक मार्ग पर अग्रसर हों।',
-      'चौका-आरती व मंगल पाठ की यह पावन साधना सर्व जीवों के कल्याण, शांति एवं अमरलोक पथ की प्रेरक बने।',
-      '।। साहेब बंदगी साहेब ।। 🙏',
+ '॥ सत्यनाम ॥',
+ 'हे बंदीछोड़ सतगुरु कबीर साहेब! हे धनी धर्मदास साहेब जी! हे वंश बयालीस के समस्त पावन आचार्यों!',
+ 'हमारी अज्ञानता, त्रुटि और प्रमाद को क्षमा कर हमें अपने श्रीचरणों की अटल भक्ति एवं सत्यनाम का दृढ़ भरोसा प्रदान करें।',
+ 'संसार के समस्त जीवों में दया, सत्य, अहिंसा, शील, क्षमा और संतोष का वास हो। सभी व्यसन-विकारों से मुक्त होकर सात्विक मार्ग पर अग्रसर हों।',
+ 'चौका-आरती व मंगल पाठ की यह पावन साधना सर्व जीवों के कल्याण, शांति एवं अमरलोक पथ की प्रेरक बने।',
+ '॥ साहेब बंदगी साहेब ॥',
     ],
   },
   pb: {
     title: 'ਪਾਵਨ ਬੰਦਗੀ ਅਰਦਾਸ ਅਤੇ ਚੌਕਾ ਸਮਰਪਣ ਪ੍ਰਾਰਥਨਾ',
     subtitle: 'ਸਤਯਨਾਮ ਸਿਮਰਨ ਤੇ ਚੌਕਾ-ਆਰਤੀ ਉਪਰੰਤ ਸਰਬੱਤ ਦੇ ਭਲੇ ਲਈ ਨਿਮਰ ਅਰਦਾਸ',
     stanzas: [
-      '🌹 ।। ਸਤਯਨਾਮ ।। 🌹',
-      'ਹੇ ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਹੇ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਜੀ! ਹੇ ਵੰਸ਼ ਬਿਆਲੀਸ ਦੇ ਸਮੂਹ ਪਾਵਨ ਆਚਾਰਯ!',
-      'ਸਾਡੀਆਂ ਭੁੱਲਾਂ-ਚੁੱਕਾਂ ਬਖਸ਼ ਕੇ ਸਾਨੂੰ ਆਪਣੇ ਪਾਵਨ ਚਰਨਾਂ ਦੀ ਅਟੱਲ ਭਗਤੀ ਅਤੇ ਸਤਯਨਾਮ ਦਾ ਦ੍ਰਿੜ੍ਹ ਆਸਰਾ ਪ੍ਰਦਾਨ ਕਰੋ।',
-      'ਸੰਸਾਰ ਦੇ ਸਾਰੇ ਜੀਵਾਂ ਵਿੱਚ ਦਇਆ, ਸੱਚ, ਅਹਿੰਸਾ, ਸ਼ੀਲ, ਖਿਮਾ ਤੇ ਸੰਤੋਖ ਦਾ ਵਾਸ ਹੋਵੇ ਅਤੇ ਸਭ ਨਸ਼ਿਆਂ ਤੋਂ ਮੁਕਤ ਹੋ ਕੇ ਸਾਤਵਿਕ ਜੀਵਨ ਜਿਊਣ।',
-      'ਚੌਕਾ-ਆਰਤੀ ਅਤੇ ਮੰਗਲ ਪਾਠ ਦੀ ਇਹ ਪਾਵਨ ਸਾਧਨਾ ਸਰਬੱਤ ਦੇ ਕਲਿਆਣ ਤੇ ਅਮਰਲੋਕ ਮਾਰਗ ਦੀ ਪ੍ਰੇਰਕ ਬਣੇ।',
-      '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏',
+ '॥ ਸਤਯਨਾਮ ॥',
+ 'ਹੇ ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ! ਹੇ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਜੀ! ਹੇ ਵੰਸ਼ ਬਿਆਲੀਸ ਦੇ ਸਮੂਹ ਪਾਵਨ ਆਚਾਰਯ!',
+ 'ਸਾਡੀਆਂ ਭੁੱਲਾਂ-ਚੁੱਕਾਂ ਬਖਸ਼ ਕੇ ਸਾਨੂੰ ਆਪਣੇ ਪਾਵਨ ਚਰਨਾਂ ਦੀ ਅਟੱਲ ਭਗਤੀ ਅਤੇ ਸਤਯਨਾਮ ਦਾ ਦ੍ਰਿੜ੍ਹ ਆਸਰਾ ਪ੍ਰਦਾਨ ਕਰੋ।',
+ 'ਸੰਸਾਰ ਦੇ ਸਾਰੇ ਜੀਵਾਂ ਵਿੱਚ ਦਇਆ, ਸੱਚ, ਅਹਿੰਸਾ, ਸ਼ੀਲ, ਖਿਮਾ ਤੇ ਸੰਤੋਖ ਦਾ ਵਾਸ ਹੋਵੇ ਅਤੇ ਸਭ ਨਸ਼ਿਆਂ ਤੋਂ ਮੁਕਤ ਹੋ ਕੇ ਸਾਤਵਿਕ ਜੀਵਨ ਜਿਊਣ।',
+ 'ਚੌਕਾ-ਆਰਤੀ ਅਤੇ ਮੰਗਲ ਪਾਠ ਦੀ ਇਹ ਪਾਵਨ ਸਾਧਨਾ ਸਰਬੱਤ ਦੇ ਕਲਿਆਣ ਤੇ ਅਮਰਲੋਕ ਮਾਰਗ ਦੀ ਪ੍ਰੇਰਕ ਬਣੇ।',
+ '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥',
     ],
   },
   en: {
     title: 'Sacred Bandagi Ardas & Chouka Surrender Prayer',
     subtitle: 'Humble prayer for universal peace and Satyanaam grace after Chouka Aarti & Mangal Path',
     stanzas: [
-      '🌹 || Satyanaam || 🌹',
-      'O Bandichhor Satguru Kabir Saheb! O Dhani Dharmadas Saheb Ji! O Sacred Acharyas of Vansh Bayalis!',
-      'Forgive our shortcomings and bless us with steadfast devotion at Your lotus feet and unwavering faith in Satyanaam.',
-      'May compassion, truth, non-violence, forgiveness, and contentment dwell in all beings, freeing everyone from addictions and sorrow.',
-      'May this sacred Chouka Aarti and Mangal Path bring peace, harmony, and spiritual awakening to all.',
-      '|| Saheb Bandagi Saheb || 🙏',
+ '॥ Satyanaam ॥',
+ 'O Bandichhor Satguru Kabir Saheb! O Dhani Dharmadas Saheb Ji! O Sacred Acharyas of Vansh Bayalis!',
+ 'Forgive our shortcomings and bless us with steadfast devotion at Your lotus feet and unwavering faith in Satyanaam.',
+ 'May compassion, truth, non-violence, forgiveness, and contentment dwell in all beings, freeing everyone from addictions and sorrow.',
+ 'May this sacred Chouka Aarti and Mangal Path bring peace, harmony, and spiritual awakening to all.',
+ '॥ Saheb Bandagi Saheb ॥',
     ],
   },
 };

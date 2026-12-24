@@ -38,123 +38,123 @@ export interface MasterFeatureCardLayoutProps {
 
 // Fallback catalog of localized titles for all views
 const VIEW_TITLES: Record<string, { hi: string; pb: string; en: string }> = {
-  'daily': { hi: 'दैनिक पावन साखी', pb: 'ਦੈਨਿਕ ਪਾਵਨ ਸਾਖੀ', en: 'Daily Pawan Sakhi' },
-  'swadhyay': { hi: '११-चरणीय पारंपरिक स्वाध्याय', pb: '੧੧-ਪੜਾਵੀ ਪਰੰਪਰਾਗਤ ਸਵਾਧਿਆਏ', en: '11-Step Traditional Swadhyay' },
-  'das-sutra': { hi: '१० सत्य वचन सूत्र', pb: '੧੦ ਸੱਤ ਵਚਨ ਸੂਤਰ', en: '10 Satya Vachan Sutras' },
-  'dainik-chintan': { hi: 'दैनिक चिंतन एवं मनन', pb: 'ਦੈਨਿਕ ਚਿੰਤਨ ਤੇ ਮਨਨ', en: 'Daily Contemplation' },
-  'nitnem-gutka': { hi: 'नितनेम गुटका साहेब', pb: 'ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ', en: 'Nitnem Gutka Saheb' },
-  'grantha': { hi: 'समग्र पावन ग्रन्थालय', pb: 'ਸਮੁੱਚੀ ਪਾਵਨ ਗ੍ਰੰਥਾਵਲੀ', en: 'Sacred Granth Library' },
-  'quiz': { hi: 'आध्यात्मिक प्रश्नोत्तरी', pb: 'ਰੂਹਾਨੀ ਪ੍ਰਸ਼ਨੋਤਰੀ', en: 'Spiritual Quiz' },
-  'akhand-path': { hi: 'अखंड साखी पाठ (अविराम श्रवण)', pb: 'ਅਖੰਡ ਸਾਖੀ ਪਾਠ (ਨਿਰੰਤਰ ਸ਼੍ਰਵਣ)', en: 'Akhand Sakhi Path' },
-  'diary': { hi: 'आत्मिक डायरी एवं चिंतन', pb: 'ਆਤਮਿਕ ਡਾਇਰੀ ਤੇ ਚਿੰਤਨ', en: 'Spiritual Diary & Reflection' },
-  'dhun': { hi: 'सत्यनाम पावन धुन एवं सुमिरन', pb: 'ਸਤਯਨਾਮ ਪਾਵਨ ਧੁਨ ਤੇ ਸਿਮਰਨ', en: 'Satyanaam Sacred Dhun' },
-  'jantri': { hi: 'पावन कबीर जंत्री एवं उत्सव', pb: 'ਪਾਵਨ ਕਬੀਰ ਜੰਤਰੀ ਤੇ ਉਤਸਵ', en: 'Sacred Kabir Jantri' },
-  'mantra-tracker': { hi: 'नाम-सिमरन आवर्तन (माला काउंटर)', pb: 'ਨਾਮ-ਸਿਮਰਨ (ਮਾਲਾ ਜਾਪ ਕਾਊਂਟਰ)', en: 'Simran & Jaap Counter' },
-  'audio-library': { hi: 'पावन ऑडियो लाइब्रेरी', pb: 'ਪਾਵਨ ਆਡੀਓ ਲਾਇਬ੍ਰੇਰੀ', en: 'Sacred Audio Library' },
-  'universe-map': { hi: 'अलौकिक ब्रह्मांड दर्शन', pb: 'ਅਲੌਕਿਕ ਬ੍ਰਹਿਮੰਡ ਦਰਸ਼ਨ', en: 'Sacred Universe Map' },
-  'aatma-bhushan': { hi: 'आत्मा के १६ भूषण', pb: 'ਆਤਮਾ ਦੇ ੧੬ ਭੂਸ਼ਣ', en: '16 Ornaments of Soul' },
-  'gyan-chakra': { hi: 'ज्ञान चक्र • आत्मा के १६ भूषण', pb: 'ਗਿਆਨ ਚੱਕਰ • ਆਤਮਾ ਦੇ ੧੬ ਭੂਸ਼ਣ', en: 'Gyan Chakra 3D Sacred Wheel' },
-  'life-journey': { hi: 'सतगुरु कबीर साहेब परिचय एवं चारों युग लीलाएं', pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਰਿਚੈ ਤੇ ਚਾਰੇ ਜੁੱਗ ਲੀਲਾਵਾਂ', en: 'Satguru Kabir Biography & Four Yugas' },
-  'auto-correct': { hi: 'सत्यनाम शुद्धि साधन', pb: 'ਸਤਯਨਾਮ ਸ਼ੁੱਧੀ ਸਾਧਨ', en: 'Satyanaam Auto-Correct' },
-  'sacred-ashrams': { hi: 'पावन ऐतिहासिक आश्रम व तीर्थ', pb: 'ਪਾਵਨ ਇਤਿਹਾਸਕ ਆਸ਼ਰਮ ਤੇ ਤੀਰਥ', en: 'Sacred Ashrams & Shrines' },
-  'discourse-engine': { hi: 'सतगुरु सत्संग प्रवचन', pb: 'ਸਤਗੁਰੂ ਸਤਿਸੰਗ ਪ੍ਰਵਚਨ', en: 'Satsang Discourse Engine' },
-  'divine-guidance': { hi: 'सतगुरु दिव्य आदेश एवं मार्गदर्शन', pb: 'ਸਤਗੁਰੂ ਦਿਵਯ ਆਦੇਸ਼ ਤੇ ਮਾਰਗਦਰਸ਼ਨ', en: 'Divine Guidance Oracle' },
-  'spiritual-discipline': { hi: 'पंचामृत नेम एवं साधना ट्रैकर', pb: 'ਪੰਚਾਮ੍ਰਿਤ ਨੇਮ ਤੇ ਸਾਧਨਾ ਟਰੈਕਰ', en: 'Panchamrit Vows Tracker' },
-  'sacred-leelas': { hi: 'सतगुरु कबीर अमर लीलाएं', pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਅਮਰ ਲੀਲਾਵਾਂ', en: 'Sacred Kabir Leelas' },
-  'aarti-sanctuary': { hi: 'अलौकिक संध्या आरती एवं प्रभात गान', pb: 'ਅਲੌਕਿਕ ਸੰਧਿਆ ਆਰਤੀ ਤੇ ਪ੍ਰਭਾਤ ਗਾਨ', en: 'Evening Aarti & Morning Chants' },
-  'shabd-kosha': { hi: 'कबीर वाणी शब्दकोश', pb: 'ਕਬੀਰ ਬਾਣੀ ਸ਼ਬਦਕੋਸ਼', en: 'Kabir Vani Shabdakosha' },
-  'satsang-video': { hi: 'पावन सत्संग वीडियो लाइब्रेरी', pb: 'ਪਾਵਨ ਸਤਿਸੰਗ ਵੀਡੀਓ ਲਾਇਬ੍ਰੇਰੀ', en: 'Satsang Video Library' },
-  'sadhana-goals': { hi: 'दैनिक साधना लक्ष्य एवं संकल्प', pb: 'ਰੋਜ਼ਾਨਾ ਸਾਧਨਾ ਟੀਚੇ ਤੇ ਸੰਕਲਪ', en: 'Daily Sadhana Goals Tracker' },
-  'growth-dashboard': { hi: 'आध्यात्मिक साधना प्रगति डैशबोर्ड', pb: 'ਰੂਹਾਨੀ ਸਾਧਨਾ ਪ੍ਰਗਤੀ ਡੈਸ਼ਬੋਰਡ', en: 'Spiritual Growth Dashboard' },
-  'bhajan-repository': { hi: 'पावन भजन व पद संग्रह', pb: 'ਪਾਵਨ ਭਜਨ ਤੇ ਪਦ ਸੰਗ੍ਰਹਿ', en: 'Bhajan & Pad Repository' },
-  'damakheda-index': { hi: 'दामाखेड़ा ग्रन्थ सूची', pb: 'ਦਾਮਾਖੇੜਾ ਗ੍ਰੰਥ ਸੂਚੀ', en: 'Damakheda Granth Index' },
-  'acharya-parampara': { hi: 'आचार्य परंपरा व वंश बयालीस महिमा', pb: 'ਆਚਾਰਯ ਪਰੰਪਰਾ ਤੇ ਵੰਸ਼ ਬਿਆਲੀਸ ਮਹਿਮਾ', en: 'Acharya Parampara & Vansh Bayalis' },
-  'divine-darshan': { hi: 'सतगुरु कबीर साहेब दिव्य पावन दर्शन', pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਿਵਯ ਪਾਵਨ ਦਰਸ਼ਨ', en: 'Satguru Kabir Saheb Divine Darshan' },
-  'chetavani-saarang': { hi: 'चेतावनी सारंग', pb: 'ਚੇਤਾਵਨੀ ਸਾਰੰਗ', en: 'Chetavani Saarang' },
-  'sggs-kabir-bani': { hi: 'श्री गुरु ग्रंथ साहिब एवं सतगुरु कबीर साहेब वाणी', pb: 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਤੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਬਾਣੀ', en: 'Sri Guru Granth Sahib & Satguru Kabir Saheb Bani' },
-  'doha-memory': { hi: 'दोहा स्मृति साधना', pb: 'ਦੋਹਾ ਸਮ੍ਰਿਤੀ ਸਾਧਨਾ', en: 'Doha Memory Trainer' },
-  'satya-naam': { hi: 'सत्यनाम एवं सारशब्द', pb: 'ਸਤਯਨਾਮ ਅਤੇ ਸਾਰਸ਼ਬਦ', en: 'Satyanaam & Saar Shabd' },
-  'nature-wallpaper': { hi: 'कुदरत वॉलपेपर जनरेटर', pb: 'ਕੁਦਰਤ ਵਾਲਪੇਪਰ ਜਨਰੇਟਰ', en: 'Nature Wallpaper Generator' },
-  'mool-siddhant': { hi: 'मूल सिद्धांत (एक सत्यनाम से सब सधै)', pb: 'ਮੂਲ ਸਿਧਾਂਤ (ਇੱਕ ਸਤਯਨਾਮ ਤੋਂ ਸਭ ਸਧੈ)', en: 'Core Principle (Master the One Satyanaam)' },
-  'hukamnama': { hi: 'पावन दैनिक हुकमनामा', pb: 'ਪਾਵਨ ਦੈਨਿਕ ਹੁਕਮਨਾਮਾ', en: 'Daily Hukamnama' },
-  'vani-card-maker': { hi: 'कबीर वाणी कार्ड स्टूडियो', pb: 'ਕਬੀਰ ਬਾਣੀ ਕਾਰਡ ਸਟੂਡੀਓ', en: 'Kabir Vani Card Studio' },
-  'satvik-sankalp': { hi: 'नशामुक्ति एवं सात्विक संकल्प', pb: 'ਨਸ਼ਾਮੁਕਤੀ ਤੇ ਸਾਤਵਿਕ ਸੰਕਲਪ', en: 'Satvik Sankalp Tracker' },
-  'kabir-gyan-quiz': { hi: 'कबीर ज्ञान प्रश्नोत्तरी', pb: 'ਕਬੀਰ ਗਿਆਨ ਕੁਇਜ਼', en: 'Kabir Gyan Quiz' },
-  'vansh-bayalis': { hi: 'आचार्य परंपरा व वंश बयालीस महिमा', pb: 'ਆਚਾਰਯ ਪਰੰਪਰਾ ਤੇ ਵੰਸ਼ ਬਿਆਲੀਸ ਮਹਿਮਾ', en: 'Acharya Parampara & Vansh Bayalis' },
-  'rehatnama': { hi: 'रहतनामा (कबीर पंथ के 50 धार्मिक नियम)', pb: 'ਰਹਤਨਾਮਾ (ਕਬੀਰ ਪੰਥ ਦੇ ੫੦ ਧਾਰਮਿਕ ਨਿਯਮ)', en: 'Rehatnama (50 Religious Rules)' },
-  'satyanaam-panacea': { 
+ 'daily': { hi: 'दैनिक पावन साखी', pb: 'ਦੈਨਿਕ ਪਾਵਨ ਸਾਖੀ', en: 'Daily Pawan Sakhi' },
+ 'swadhyay': { hi: '११-चरणीय पारंपरिक स्वाध्याय', pb: '੧੧-ਪੜਾਵੀ ਪਰੰਪਰਾਗਤ ਸਵਾਧਿਆਏ', en: '11-Step Traditional Swadhyay' },
+ 'das-sutra': { hi: '१० सत्य वचन सूत्र', pb: '੧੦ ਸੱਤ ਵਚਨ ਸੂਤਰ', en: '10 Satya Vachan Sutras' },
+ 'dainik-chintan': { hi: 'दैनिक चिंतन एवं मनन', pb: 'ਦੈਨਿਕ ਚਿੰਤਨ ਤੇ ਮਨਨ', en: 'Daily Contemplation' },
+ 'nitnem-gutka': { hi: 'नितनेम गुटका साहेब', pb: 'ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ', en: 'Nitnem Gutka Saheb' },
+ 'grantha': { hi: 'समग्र पावन ग्रन्थालय', pb: 'ਸਮੁੱਚੀ ਪਾਵਨ ਗ੍ਰੰਥਾਵਲੀ', en: 'Sacred Granth Library' },
+ 'quiz': { hi: 'आध्यात्मिक प्रश्नोत्तरी', pb: 'ਰੂਹਾਨੀ ਪ੍ਰਸ਼ਨੋਤਰੀ', en: 'Spiritual Quiz' },
+ 'akhand-path': { hi: 'अखंड साखी पाठ (अविराम श्रवण)', pb: 'ਅਖੰਡ ਸਾਖੀ ਪਾਠ (ਨਿਰੰਤਰ ਸ਼੍ਰਵਣ)', en: 'Akhand Sakhi Path' },
+ 'diary': { hi: 'आत्मिक डायरी एवं चिंतन', pb: 'ਆਤਮਿਕ ਡਾਇਰੀ ਤੇ ਚਿੰਤਨ', en: 'Spiritual Diary & Reflection' },
+ 'dhun': { hi: 'सत्यनाम पावन धुन एवं सुमिरन', pb: 'ਸਤਯਨਾਮ ਪਾਵਨ ਧੁਨ ਤੇ ਸਿਮਰਨ', en: 'Satyanaam Sacred Dhun' },
+ 'jantri': { hi: 'पावन कबीर जंत्री एवं उत्सव', pb: 'ਪਾਵਨ ਕਬੀਰ ਜੰਤਰੀ ਤੇ ਉਤਸਵ', en: 'Sacred Kabir Jantri' },
+ 'mantra-tracker': { hi: 'नाम-सिमरन आवर्तन (माला काउंटर)', pb: 'ਨਾਮ-ਸਿਮਰਨ (ਮਾਲਾ ਜਾਪ ਕਾਊਂਟਰ)', en: 'Simran & Jaap Counter' },
+ 'audio-library': { hi: 'पावन ऑडियो लाइब्रेरी', pb: 'ਪਾਵਨ ਆਡੀਓ ਲਾਇਬ੍ਰੇਰੀ', en: 'Sacred Audio Library' },
+ 'universe-map': { hi: 'अलौकिक ब्रह्मांड दर्शन', pb: 'ਅਲੌਕਿਕ ਬ੍ਰਹਿਮੰਡ ਦਰਸ਼ਨ', en: 'Sacred Universe Map' },
+ 'aatma-bhushan': { hi: 'आत्मा के १६ भूषण', pb: 'ਆਤਮਾ ਦੇ ੧੬ ਭੂਸ਼ਣ', en: '16 Ornaments of Soul' },
+ 'gyan-chakra': { hi: 'ज्ञान चक्र • आत्मा के १६ भूषण', pb: 'ਗਿਆਨ ਚੱਕਰ • ਆਤਮਾ ਦੇ ੧੬ ਭੂਸ਼ਣ', en: 'Gyan Chakra 3D Sacred Wheel' },
+ 'life-journey': { hi: 'सतगुरु कबीर साहेब परिचय एवं चारों युग लीलाएं', pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਰਿਚੈ ਤੇ ਚਾਰੇ ਜੁੱਗ ਲੀਲਾਵਾਂ', en: 'Satguru Kabir Biography & Four Yugas' },
+ 'auto-correct': { hi: 'सत्यनाम शुद्धि साधन', pb: 'ਸਤਯਨਾਮ ਸ਼ੁੱਧੀ ਸਾਧਨ', en: 'Satyanaam Auto-Correct' },
+ 'sacred-ashrams': { hi: 'पावन ऐतिहासिक आश्रम व तीर्थ', pb: 'ਪਾਵਨ ਇਤਿਹਾਸਕ ਆਸ਼ਰਮ ਤੇ ਤੀਰਥ', en: 'Sacred Ashrams & Shrines' },
+ 'discourse-engine': { hi: 'सतगुरु सत्संग प्रवचन', pb: 'ਸਤਗੁਰੂ ਸਤਿਸੰਗ ਪ੍ਰਵਚਨ', en: 'Satsang Discourse Engine' },
+ 'divine-guidance': { hi: 'सतगुरु दिव्य आदेश एवं मार्गदर्शन', pb: 'ਸਤਗੁਰੂ ਦਿਵਯ ਆਦੇਸ਼ ਤੇ ਮਾਰਗਦਰਸ਼ਨ', en: 'Divine Guidance Oracle' },
+ 'spiritual-discipline': { hi: 'पंचामृत नेम एवं साधना ट्रैकर', pb: 'ਪੰਚਾਮ੍ਰਿਤ ਨੇਮ ਤੇ ਸਾਧਨਾ ਟਰੈਕਰ', en: 'Panchamrit Vows Tracker' },
+ 'sacred-leelas': { hi: 'सतगुरु कबीर अमर लीलाएं', pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਅਮਰ ਲੀਲਾਵਾਂ', en: 'Sacred Kabir Leelas' },
+ 'aarti-sanctuary': { hi: 'अलौकिक संध्या आरती एवं प्रभात गान', pb: 'ਅਲੌਕਿਕ ਸੰਧਿਆ ਆਰਤੀ ਤੇ ਪ੍ਰਭਾਤ ਗਾਨ', en: 'Evening Aarti & Morning Chants' },
+ 'shabd-kosha': { hi: 'कबीर वाणी शब्दकोश', pb: 'ਕਬੀਰ ਬਾਣੀ ਸ਼ਬਦਕੋਸ਼', en: 'Kabir Vani Shabdakosha' },
+ 'satsang-video': { hi: 'पावन सत्संग वीडियो लाइब्रेरी', pb: 'ਪਾਵਨ ਸਤਿਸੰਗ ਵੀਡੀਓ ਲਾਇਬ੍ਰੇਰੀ', en: 'Satsang Video Library' },
+ 'sadhana-goals': { hi: 'दैनिक साधना लक्ष्य एवं संकल्प', pb: 'ਰੋਜ਼ਾਨਾ ਸਾਧਨਾ ਟੀਚੇ ਤੇ ਸੰਕਲਪ', en: 'Daily Sadhana Goals Tracker' },
+ 'growth-dashboard': { hi: 'आध्यात्मिक साधना प्रगति डैशबोर्ड', pb: 'ਰੂਹਾਨੀ ਸਾਧਨਾ ਪ੍ਰਗਤੀ ਡੈਸ਼ਬੋਰਡ', en: 'Spiritual Growth Dashboard' },
+ 'bhajan-repository': { hi: 'पावन भजन व पद संग्रह', pb: 'ਪਾਵਨ ਭਜਨ ਤੇ ਪਦ ਸੰਗ੍ਰਹਿ', en: 'Bhajan & Pad Repository' },
+ 'damakheda-index': { hi: 'दामाखेड़ा ग्रन्थ सूची', pb: 'ਦਾਮਾਖੇੜਾ ਗ੍ਰੰਥ ਸੂਚੀ', en: 'Damakheda Granth Index' },
+ 'acharya-parampara': { hi: 'आचार्य परंपरा व वंश बयालीस महिमा', pb: 'ਆਚਾਰਯ ਪਰੰਪਰਾ ਤੇ ਵੰਸ਼ ਬਿਆਲੀਸ ਮਹਿਮਾ', en: 'Acharya Parampara & Vansh Bayalis' },
+ 'divine-darshan': { hi: 'सतगुरु कबीर साहेब दिव्य पावन दर्शन', pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਿਵਯ ਪਾਵਨ ਦਰਸ਼ਨ', en: 'Satguru Kabir Saheb Divine Darshan' },
+ 'chetavani-saarang': { hi: 'चेतावनी सारंग', pb: 'ਚੇਤਾਵਨੀ ਸਾਰੰਗ', en: 'Chetavani Saarang' },
+ 'sggs-kabir-bani': { hi: 'श्री गुरु ग्रंथ साहिब एवं सतगुरु कबीर साहेब वाणी', pb: 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਤੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਬਾਣੀ', en: 'Sri Guru Granth Sahib & Satguru Kabir Saheb Bani' },
+ 'doha-memory': { hi: 'दोहा स्मृति साधना', pb: 'ਦੋਹਾ ਸਮ੍ਰਿਤੀ ਸਾਧਨਾ', en: 'Doha Memory Trainer' },
+ 'satya-naam': { hi: 'सत्यनाम एवं सारशब्द', pb: 'ਸਤਯਨਾਮ ਅਤੇ ਸਾਰਸ਼ਬਦ', en: 'Satyanaam & Saar Shabd' },
+ 'nature-wallpaper': { hi: 'कुदरत वॉलपेपर जनरेटर', pb: 'ਕੁਦਰਤ ਵਾਲਪੇਪਰ ਜਨਰੇਟਰ', en: 'Nature Wallpaper Generator' },
+ 'mool-siddhant': { hi: 'मूल सिद्धांत (एक सत्यनाम से सब सधै)', pb: 'ਮੂਲ ਸਿਧਾਂਤ (ਇੱਕ ਸਤਯਨਾਮ ਤੋਂ ਸਭ ਸਧੈ)', en: 'Core Principle (Master the One Satyanaam)' },
+ 'hukamnama': { hi: 'पावन दैनिक हुकमनामा', pb: 'ਪਾਵਨ ਦੈਨਿਕ ਹੁਕਮਨਾਮਾ', en: 'Daily Hukamnama' },
+ 'vani-card-maker': { hi: 'कबीर वाणी कार्ड स्टूडियो', pb: 'ਕਬੀਰ ਬਾਣੀ ਕਾਰਡ ਸਟੂਡੀਓ', en: 'Kabir Vani Card Studio' },
+ 'satvik-sankalp': { hi: 'नशामुक्ति एवं सात्विक संकल्प', pb: 'ਨਸ਼ਾਮੁਕਤੀ ਤੇ ਸਾਤਵਿਕ ਸੰਕਲਪ', en: 'Satvik Sankalp Tracker' },
+ 'kabir-gyan-quiz': { hi: 'कबीर ज्ञान प्रश्नोत्तरी', pb: 'ਕਬੀਰ ਗਿਆਨ ਕੁਇਜ਼', en: 'Kabir Gyan Quiz' },
+ 'vansh-bayalis': { hi: 'आचार्य परंपरा व वंश बयालीस महिमा', pb: 'ਆਚਾਰਯ ਪਰੰਪਰਾ ਤੇ ਵੰਸ਼ ਬਿਆਲੀਸ ਮਹਿਮਾ', en: 'Acharya Parampara & Vansh Bayalis' },
+ 'rehatnama': { hi: 'रहतनामा (कबीर पंथ के 50 धार्मिक नियम)', pb: 'ਰਹਤਨਾਮਾ (ਕਬੀਰ ਪੰਥ ਦੇ ੫੦ ਧਾਰਮਿਕ ਨਿਯਮ)', en: 'Rehatnama (50 Religious Rules)' },
+ 'satyanaam-panacea': { 
     hi: 'सत्यनाम महा-औषधि (Satyanaam Panacea)', 
     pb: 'ਸਤਯਨਾਮ ਮਹਾ-ਔਸ਼ਧੀ (Satyanaam Panacea)', 
     en: 'Satyanaam Panacea (Universal Spiritual Remedy)' 
   },
-  'ulatvasi-quiz': { hi: 'उलटबांसी 3D गेमिंग प्रश्नोत्तरी', pb: 'ਉਲਟਬਾਂਸੀ ੩ਡੀ ਕੁਇਜ਼', en: 'Ulatvasi 3D Quiz' },
-  'ulatvasi-library': { hi: '२५० उलटबांसी पद संग्रह', pb: '੨੫੦ ਉਲਟਬਾਂਸੀ ਪਦ ਸੰਗ੍ਰਹਿ', en: '250 Ulatvasi Library' },
-  'deep-search': { hi: 'समग्र ग्रन्थ अन्वेषण', pb: 'ਸਮੁੱਚੀ ਗ੍ਰੰਥ ਖੋਜ', en: 'Deep Scripture Search' },
-  'meditation-timer': { hi: 'सुमिरन टाइमर एवं आत्म-ध्यान', pb: 'ਸੁਮਿਰਨ ਟਾਈਮਰ ਤੇ ਆਤਮ-ਧਿਆਨ', en: 'Sumiran & Meditation Timer' },
-  'community-board': { hi: 'साधना मंच (सत्संग संवाद)', pb: 'ਸਾਧਨਾ ਮੰਚ (ਸਤਿਸੰਗ ਸੰਵਾਦ)', en: 'Sadhana Community Board' },
-  'health-diagnostic': { hi: 'ऐप स्वास्थ्य एवं ऑफ़लाइन स्थिति', pb: 'ਐਪ ਸਿਹਤ ਤੇ ਔਫਲਾਈਨ ਸਥਿਤੀ', en: 'App Diagnostic & Offline Status' },
-  'amritvani-sangrah': { hi: 'सतगुरु कबीर अमृतवाणी संग्रह', pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਅੰਮ੍ਰਿਤਬਾਣੀ ਸੰਗ੍ਰਹਿ', en: 'Satguru Kabir Amritvani Sangrah' },
-  'divya-darshan-gallery': { hi: 'सतगुरु कबीर दिव्य दर्शन एवं पावन चित्र दीर्घा', pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਦਿਵਯ ਦਰਸ਼ਨ ਤੇ ਪਾਵਨ ਚਿੱਤਰ ਗੈਲਰੀ', en: 'Satguru Kabir Divya Darshan & Sacred Gallery' },
-  'chouka-aarti-mangal': { hi: 'सतगुरु कबीर पावन चौका आरती एवं मंगल पाठ', pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਪਾਵਨ ਚੌਕਾ ਆਰਤੀ ਤੇ ਮੰਗਲ ਪਾਠ', en: 'Satguru Kabir Pawan Chouka Aarti & Mangal Path' },
-  'shanka-samadhan': { hi: 'सतगुरु कबीर आध्यात्मिक शंका-समाधान एवं सतगुरु वचन', pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਅਧਿਆਤਮਿਕ ਸ਼ੰਕਾ-ਸਮਾਧਾਨ ਤੇ ਸਤਗੁਰੂ ਬਚਨ', en: 'Satguru Kabir Spiritual Q&A & Satguru Vachan' },
-  'sanskar-baal-vatika': { hi: 'कबीर पंथिक गृहस्थ संस्कार एवं बाल वाटिका', pb: 'ਕਬੀਰ ਪੰਥਕ ਗ੍ਰਿਹਸਥ ਸੰਸਕਾਰ ਅਤੇ ਬਾਲ ਬਾਟਿਕਾ', en: 'Kabir Panthic Sanskars & Baal Vatika' },
-  'teerth-wallpapers': { hi: 'दिव्य दर्शन एवं पावन तीर्थ वॉलपेपर गैलरी', pb: 'ਦਿਵਯ ਦਰਸ਼ਨ ਅਤੇ ਪਾਵਨ ਤੀਰਥ ਵਾਲਪੇਪਰ ਗੈਲरी', en: 'Divya Darshan & Sacred Teerth Wallpapers' },
-  'santo-shabdai-bhajan': { hi: 'सतगुरु कबीर साहेब के भजन एवं राग-ताली पुस्तिका', pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਭਜਨ ਤੇ ਰਾਗ-ਤਾਲੀ ਪੁਸਤਿਕਾ', en: 'Bhajan & Raag-Taali Booklet' },
-  'sakhi-memorization': { hi: 'साखी कंठस्थ एवं मनन डायरी', pb: 'ਸਾਖੀ ਕੰਠਸਥ ਤੇ ਮਨਨ ਡਾਇਰੀ', en: 'Sakhi Memorization & Contemplation Flashcards' },
-  'akhand-radio': { hi: 'प्रभात व संध्या अखंड श्रवण रेडियो', pb: 'प्रभात ਤੇ ਸੰਧਿਆ ਅਖੰਡ ਸ਼੍ਰਵਣ ਰੇਡੀਓ', en: 'Continuous Prabhat & Sandhya Radio' },
-  'prashna-chakra': { hi: 'संकट व दुविधा में सतगुरु मार्गदर्शन — प्रश्न-चक्र', pb: 'ਸੰਕਟ ਤੇ ਦੁविधा ਵਿੱਚ ਸਤਗੁਰੂ ਮਾਰਗਦਰਸ਼ਨ — ਪ੍ਰਸ਼ਨ-ਚੱਕਰ', en: 'Prashna-Chakra Spiritual Guidance' },
-  'ajapa-jaap': { hi: 'अजपा जाप एवं श्वास-सुरति अभ्यास', pb: 'ਅਜਪਾ ਜਾਪ ਤੇ ਸੁਆਸ-ਸੁਰਤ ਅਭਿਆस', en: 'Ajapa Jaap & Breath-Awareness Rhythm' },
-  'seva-ledger': { hi: 'सत्संग सेवा एवं दान-दशांश हिसाब-किताब', pb: 'ਸਤਿਸੰਗ ਸੇਵਾ ਤੇ ਦਾਨ-ਦਸ਼ਾਂਸ਼ ਹਿਸਾਬ-ਕਿਤਾਬ', en: 'Seva & Dashansh Offline Ledger' },
-  'family-satsang': { hi: 'सत्संग मंडल एवं परिवार स्वाध्याय समूह', pb: 'ਸਤਿਸੰਗ ਮੰਡਲ ਤੇ ਪਰਿਵਾਰ ਸਵਾਧਿਆਏ ਸਮੂਹ', en: 'Family & Satsang Study Checklist' },
-  'kabir-calendar': { hi: 'कबीर पंथिक पर्व, मेला एवं उत्सव कैलेंडर', pb: 'ਕਬੀਰ ਪੰਥਕ ਪਰਵ, ਮੇਲਾ ਤੇ ਉਤਸਵ ਕੈਲੰਡਰ', en: 'Kabir Panth Parva, Mela & Utsav Calendar' },
-  'chetavani-anthology': { hi: 'वैराग्य एवं काल-चेतावनी विशेष पाठ', pb: 'ਵੈਰਾਗ ਤੇ ਕਾਲ-ਚੇਤਾਵਨੀ ਵਿਸ਼ੇਸ਼ ਪਾਠ', en: 'Vairagya & Kaal-Chetawani Anthology' },
-  'chauka-guide': { hi: 'चौका-आरती एवं पूजा-विधि चरणबद्ध प्रशिक्षक', pb: 'ਚੌਕਾ-ਆਰਤੀ ਤੇ ਪੂਜਾ-विधि ਪੜਾਅਵਾਰ ਮਾਰਗਦਰਸ਼ਕ', en: 'Chauka-Aarti Step-by-Step Guide' },
-  'disciples-lives': { hi: 'प्रमुख शिष्य एवं संत चरित्र', pb: 'ਪ੍ਰਮੁੱਖ ਸ਼ਿੱਖ ਤੇ ਸੰਤ ਚਰਿੱਤਰ', en: 'Lives of Principal Disciples & Saints' },
-  'inner-peace-vani': { hi: 'क्रोध, भय, चिंता व अहंकार निवारण वाणी', pb: 'ਕ੍ਰੋਧ, ਭੈ, ਚਿੰता ਤੇ ਹੰਕਾਰ ਨਿਵਾਰਣ ਬਾਣੀ', en: 'Inner Peace Remedy Vani' },
+ 'ulatvasi-quiz': { hi: 'उलटबांसी 3D गेमिंग प्रश्नोत्तरी', pb: 'ਉਲਟਬਾਂਸੀ ੩ਡੀ ਕੁਇਜ਼', en: 'Ulatvasi 3D Quiz' },
+ 'ulatvasi-library': { hi: '२५० उलटबांसी पद संग्रह', pb: '੨੫੦ ਉਲਟਬਾਂਸੀ ਪਦ ਸੰਗ੍ਰਹਿ', en: '250 Ulatvasi Library' },
+ 'deep-search': { hi: 'समग्र ग्रन्थ अन्वेषण', pb: 'ਸਮੁੱਚੀ ਗ੍ਰੰਥ ਖੋਜ', en: 'Deep Scripture Search' },
+ 'meditation-timer': { hi: 'सुमिरन टाइमर एवं आत्म-ध्यान', pb: 'ਸੁਮਿਰਨ ਟਾਈਮਰ ਤੇ ਆਤਮ-ਧਿਆਨ', en: 'Sumiran & Meditation Timer' },
+ 'community-board': { hi: 'साधना मंच (सत्संग संवाद)', pb: 'ਸਾਧਨਾ ਮੰਚ (ਸਤਿਸੰਗ ਸੰਵਾਦ)', en: 'Sadhana Community Board' },
+ 'health-diagnostic': { hi: 'ऐप स्वास्थ्य एवं ऑफ़लाइन स्थिति', pb: 'ਐਪ ਸਿਹਤ ਤੇ ਔਫਲਾਈਨ ਸਥਿਤੀ', en: 'App Diagnostic & Offline Status' },
+ 'amritvani-sangrah': { hi: 'सतगुरु कबीर अमृतवाणी संग्रह', pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਅੰਮ੍ਰਿਤਬਾਣੀ ਸੰਗ੍ਰਹਿ', en: 'Satguru Kabir Amritvani Sangrah' },
+ 'divya-darshan-gallery': { hi: 'सतगुरु कबीर दिव्य दर्शन एवं पावन चित्र दीर्घा', pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਦਿਵਯ ਦਰਸ਼ਨ ਤੇ ਪਾਵਨ ਚਿੱਤਰ ਗੈਲਰੀ', en: 'Satguru Kabir Divya Darshan & Sacred Gallery' },
+ 'chouka-aarti-mangal': { hi: 'सतगुरु कबीर पावन चौका आरती एवं मंगल पाठ', pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਪਾਵਨ ਚੌਕਾ ਆਰਤੀ ਤੇ ਮੰਗਲ ਪਾਠ', en: 'Satguru Kabir Pawan Chouka Aarti & Mangal Path' },
+ 'shanka-samadhan': { hi: 'सतगुरु कबीर आध्यात्मिक शंका-समाधान एवं सतगुरु वचन', pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਅਧਿਆਤਮਿਕ ਸ਼ੰਕਾ-ਸਮਾਧਾਨ ਤੇ ਸਤਗੁਰੂ ਬਚਨ', en: 'Satguru Kabir Spiritual Q&A & Satguru Vachan' },
+ 'sanskar-baal-vatika': { hi: 'कबीर पंथिक गृहस्थ संस्कार एवं बाल वाटिका', pb: 'ਕਬੀਰ ਪੰਥਕ ਗ੍ਰਿਹਸਥ ਸੰਸਕਾਰ ਅਤੇ ਬਾਲ ਬਾਟਿਕਾ', en: 'Kabir Panthic Sanskars & Baal Vatika' },
+ 'teerth-wallpapers': { hi: 'दिव्य दर्शन एवं पावन तीर्थ वॉलपेपर गैलरी', pb: 'ਦਿਵਯ ਦਰਸ਼ਨ ਅਤੇ ਪਾਵਨ ਤੀਰਥ ਵਾਲਪੇਪਰ ਗੈਲरी', en: 'Divya Darshan & Sacred Teerth Wallpapers' },
+ 'santo-shabdai-bhajan': { hi: 'सतगुरु कबीर साहेब के भजन एवं राग-ताली पुस्तिका', pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਭਜਨ ਤੇ ਰਾਗ-ਤਾਲੀ ਪੁਸਤਿਕਾ', en: 'Bhajan & Raag-Taali Booklet' },
+ 'sakhi-memorization': { hi: 'साखी कंठस्थ एवं मनन डायरी', pb: 'ਸਾਖੀ ਕੰਠਸਥ ਤੇ ਮਨਨ ਡਾਇਰੀ', en: 'Sakhi Memorization & Contemplation Flashcards' },
+ 'akhand-radio': { hi: 'प्रभात व संध्या अखंड श्रवण रेडियो', pb: 'प्रभात ਤੇ ਸੰਧਿਆ ਅਖੰਡ ਸ਼੍ਰਵਣ ਰੇਡੀਓ', en: 'Continuous Prabhat & Sandhya Radio' },
+ 'prashna-chakra': { hi: 'संकट व दुविधा में सतगुरु मार्गदर्शन — प्रश्न-चक्र', pb: 'ਸੰਕਟ ਤੇ ਦੁविधा ਵਿੱਚ ਸਤਗੁਰੂ ਮਾਰਗਦਰਸ਼ਨ — ਪ੍ਰਸ਼ਨ-ਚੱਕਰ', en: 'Prashna-Chakra Spiritual Guidance' },
+ 'ajapa-jaap': { hi: 'अजपा जाप एवं श्वास-सुरति अभ्यास', pb: 'ਅਜਪਾ ਜਾਪ ਤੇ ਸੁਆਸ-ਸੁਰਤ ਅਭਿਆस', en: 'Ajapa Jaap & Breath-Awareness Rhythm' },
+ 'seva-ledger': { hi: 'सत्संग सेवा एवं दान-दशांश हिसाब-किताब', pb: 'ਸਤਿਸੰਗ ਸੇਵਾ ਤੇ ਦਾਨ-ਦਸ਼ਾਂਸ਼ ਹਿਸਾਬ-ਕਿਤਾਬ', en: 'Seva & Dashansh Offline Ledger' },
+ 'family-satsang': { hi: 'सत्संग मंडल एवं परिवार स्वाध्याय समूह', pb: 'ਸਤਿਸੰਗ ਮੰਡਲ ਤੇ ਪਰਿਵਾਰ ਸਵਾਧਿਆਏ ਸਮੂਹ', en: 'Family & Satsang Study Checklist' },
+ 'kabir-calendar': { hi: 'कबीर पंथिक पर्व, मेला एवं उत्सव कैलेंडर', pb: 'ਕਬੀਰ ਪੰਥਕ ਪਰਵ, ਮੇਲਾ ਤੇ ਉਤਸਵ ਕੈਲੰਡਰ', en: 'Kabir Panth Parva, Mela & Utsav Calendar' },
+ 'chetavani-anthology': { hi: 'वैराग्य एवं काल-चेतावनी विशेष पाठ', pb: 'ਵੈਰਾਗ ਤੇ ਕਾਲ-ਚੇਤਾਵਨੀ ਵਿਸ਼ੇਸ਼ ਪਾਠ', en: 'Vairagya & Kaal-Chetawani Anthology' },
+ 'chauka-guide': { hi: 'चौका-आरती एवं पूजा-विधि चरणबद्ध प्रशिक्षक', pb: 'ਚੌਕਾ-ਆਰਤੀ ਤੇ ਪੂਜਾ-विधि ਪੜਾਅਵਾਰ ਮਾਰਗਦਰਸ਼ਕ', en: 'Chauka-Aarti Step-by-Step Guide' },
+ 'disciples-lives': { hi: 'प्रमुख शिष्य एवं संत चरित्र', pb: 'ਪ੍ਰਮੁੱਖ ਸ਼ਿੱਖ ਤੇ ਸੰਤ ਚਰਿੱਤਰ', en: 'Lives of Principal Disciples & Saints' },
+ 'inner-peace-vani': { hi: 'क्रोध, भय, चिंता व अहंकार निवारण वाणी', pb: 'ਕ੍ਰੋਧ, ਭੈ, ਚਿੰता ਤੇ ਹੰਕਾਰ ਨਿਵਾਰਣ ਬਾਣੀ', en: 'Inner Peace Remedy Vani' },
 };
 
 const VIEW_SLOT_FALLBACKS: Partial<Record<AppView, number>> = {
-  'nitnem-gutka': 1,
-  'grantha': 4,
-  'amritvani-sangrah': 12,
-  'daily': 13,
-  'divine-darshan': 14,
-  'akhand-path': 15,
-  'aarti-sanctuary': 16,
-  'aatma-bhushan': 17,
-  'gyan-chakra': 17,
-  'hukamnama': 18,
-  'das-sutra': 19,
-  'dainik-chintan': 20,
-  'divya-darshan-gallery': 21,
-  'chouka-aarti-mangal': 22,
-  'shanka-samadhan': 23,
-  'dhun': 23,
-  'mantra-tracker': 24,
-  'meditation-timer': 25,
-  'growth-dashboard': 27,
-  'swadhyay': 33,
-  'quiz': 33,
-  'ulatvasi-quiz': 34,
-  'acharya-parampara': 40,
-  'vani-card-maker': 48,
-  'nature-wallpaper': 55,
-  'rehatnama': 58,
-  'sanskar-baal-vatika': 60,
-  'teerth-wallpapers': 60,
-  'santo-shabdai-bhajan': 10,
-  'sakhi-memorization': 13,
-  'akhand-radio': 15,
-  'prashna-chakra': 18,
-  'ajapa-jaap': 25,
-  'seva-ledger': 26,
-  'family-satsang': 28,
-  'kabir-calendar': 29,
-  'chetavani-anthology': 36,
-  'chetavani-saarang': 36,
-  'chauka-guide': 42,
-  'disciples-lives': 55,
-  'inner-peace-vani': 59,
+ 'nitnem-gutka': 1,
+ 'grantha': 4,
+ 'amritvani-sangrah': 12,
+ 'daily': 13,
+ 'divine-darshan': 14,
+ 'akhand-path': 15,
+ 'aarti-sanctuary': 16,
+ 'aatma-bhushan': 17,
+ 'gyan-chakra': 17,
+ 'hukamnama': 18,
+ 'das-sutra': 19,
+ 'dainik-chintan': 20,
+ 'divya-darshan-gallery': 21,
+ 'chouka-aarti-mangal': 22,
+ 'shanka-samadhan': 23,
+ 'dhun': 23,
+ 'mantra-tracker': 24,
+ 'meditation-timer': 25,
+ 'growth-dashboard': 27,
+ 'swadhyay': 33,
+ 'quiz': 33,
+ 'ulatvasi-quiz': 34,
+ 'acharya-parampara': 40,
+ 'vani-card-maker': 48,
+ 'nature-wallpaper': 55,
+ 'rehatnama': 58,
+ 'sanskar-baal-vatika': 60,
+ 'teerth-wallpapers': 60,
+ 'santo-shabdai-bhajan': 10,
+ 'sakhi-memorization': 13,
+ 'akhand-radio': 15,
+ 'prashna-chakra': 18,
+ 'ajapa-jaap': 25,
+ 'seva-ledger': 26,
+ 'family-satsang': 28,
+ 'kabir-calendar': 29,
+ 'chetavani-anthology': 36,
+ 'chetavani-saarang': 36,
+ 'chauka-guide': 42,
+ 'disciples-lives': 55,
+ 'inner-peace-vani': 59,
 };
 
 export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = ({
@@ -234,7 +234,7 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
   };
 
   const FONT_SCALE_ORDER: Array<'small' | 'normal' | 'medium' | 'large' | 'xlarge' | 'xl' | 'elderly'> = [
-    'small', 'normal', 'medium', 'large', 'xlarge', 'xl', 'elderly'
+ 'small', 'normal', 'medium', 'large', 'xlarge', 'xl', 'elderly'
   ];
 
   const adjustFontSize = (delta: -1 | 1) => {
@@ -357,7 +357,7 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
   })();
 
   const headerBar = (
-      <header
+ <header
         id="master-screen-header-stack"
         style={{
           position: 'sticky',
@@ -372,9 +372,9 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
       >
         {/* Line 1: Slim & Compact Fix Bar (Hidden in Zen Mode for maximum calm reading space) */}
         {!isZenActive && (
-        <div className="flex items-center justify-between gap-2 border-b border-amber-500/20 pb-1.5 w-full min-w-0">
-          <div className="flex items-center gap-2 min-w-0 flex-1">
-            <button
+ <div className="flex items-center justify-between gap-2 border-b border-amber-500/20 pb-1.5 w-full min-w-0">
+ <div className="flex items-center gap-2 min-w-0 flex-1">
+ <button
               type="button"
               id="master-back-btn"
               onClick={() => {
@@ -386,53 +386,53 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
                 borderColor: 'rgba(217, 119, 6, 0.45)',
                 color: isDarkMode ? '#FDE68A' : '#6B1D1D',
               }}
-              className="h-7 px-2 rounded-xl border flex items-center gap-1 hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 font-serif font-black text-xs"
+              className="min-h-[34px] px-2.5 py-1 rounded-xl border flex items-center gap-1 leading-[1.65] hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 font-serif font-black text-xs"
               title="Back"
               aria-label="Back"
             >
-              <ArrowLeft className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
-              <span>{language === 'pb' ? 'ਵਾਪਸ' : language === 'en' ? 'Back' : 'वापस'}</span>
-            </button>
+ <ArrowLeft className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
+ <span>{language === 'pb' ? 'ਵਾਪਸ' : language === 'en' ? 'Back' : 'वापस'}</span>
+ </button>
 
-            <div className="flex items-center gap-2 min-w-0 flex-1 truncate">
+ <div className="flex items-center gap-2 min-w-0 flex-1">
               {activeSlotNumber && (
-                <span className="shrink-0 text-[10px] font-black font-serif px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/30">
+ <span className="shrink-0 text-[10px] font-black font-serif px-2 py-0.5 leading-[1.5] rounded-full bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/30">
                   Slot #{activeSlotNumber}
-                </span>
+ </span>
               )}
-              <h1 
+ <h1 
                 style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }} 
-                className="text-xs sm:text-sm md:text-base font-serif font-black truncate leading-tight"
+                className="text-xs sm:text-sm md:text-base font-serif font-black truncate leading-[1.75] py-0.5"
                 title={resolvedTitle}
               >
                 {resolvedTitle}
-              </h1>
-            </div>
-          </div>
-        </div>
+ </h1>
+ </div>
+ </div>
+ </div>
         )}
 
         {/* Line 2: Global Horizontally Moveable / Scrollable User Settings & Reader Action Bar (Slots 1–60) */}
-        <div className="relative flex items-center w-full min-w-0">
+ <div className="relative flex items-center w-full min-w-0">
           {barCanLeft && (
-            <button
+ <button
               type="button"
               onClick={() => scrollMovingBar(-1)}
               aria-label="Scroll toolbar left"
               className="shrink-0 mr-1 h-6 w-6 rounded-full bg-amber-500/20 hover:bg-amber-500/35 text-amber-900 dark:text-amber-100 border border-amber-500/40 flex items-center justify-center cursor-pointer transition active:scale-90"
             >
-              <ChevronLeft className="w-3.5 h-3.5" />
-            </button>
+ <ChevronLeft className="w-3.5 h-3.5" />
+ </button>
           )}
 
-          <div
+ <div
             id="master-global-movable-settings-bar"
             ref={movingBarRef}
             onScroll={syncMovingBarArrows}
             className="overflow-x-auto whitespace-nowrap no-scrollbar flex items-center gap-1.5 sm:gap-2 py-0.5 flex-1 min-w-0 scroll-smooth touch-pan-x"
           >
             {/* Global User Settings Button (Opens full Settings Modal across Slots 1–60 & Zen Mode) */}
-            <button
+ <button
               type="button"
               id="master-topbar-user-settings-btn"
               onClick={() => {
@@ -444,15 +444,15 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
                 borderColor: 'rgba(217, 119, 6, 0.6)',
                 color: isDarkMode ? '#FDE68A' : '#6B1D1D',
               }}
-              className="h-7 px-2.5 rounded-xl border flex items-center justify-center gap-1 hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[11px] font-serif font-black"
+              className="min-h-[34px] px-2.5 py-1 rounded-xl border flex items-center justify-center gap-1 leading-[1.65] hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[11px] font-serif font-black"
               title={language === 'pb' ? 'ਯੂਜ਼ਰ ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'User Settings' : 'यूज़र सेटिंग्स'}
             >
-              <Settings className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
-              <span>{language === 'pb' ? 'ਯੂਜ਼ਰ ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'User Settings' : 'यूज़र सेटिंग्स'}</span>
-            </button>
+ <Settings className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
+ <span>{language === 'pb' ? 'ਯੂਜ਼ਰ ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'User Settings' : 'यूज़र सेटिंग्स'}</span>
+ </button>
 
             {/* Quick Global Bhavarth (Meaning) Show/Hide Toggle across Slots 1–60 & Zen Mode */}
-            <button
+ <button
               type="button"
               id="master-topbar-bhavarth-toggle-btn"
               onClick={toggleGlobalBhavarth}
@@ -464,15 +464,15 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
                 borderColor: showBhavarthGlobal ? '#D97706' : 'rgba(217, 119, 6, 0.45)',
                 color: showBhavarthGlobal ? '#FFFFFF' : (isDarkMode ? '#FDE68A' : '#6B1D1D'),
               }}
-              className="h-7 px-2.5 rounded-xl border flex items-center justify-center gap-1 hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[11px] font-serif font-black whitespace-nowrap"
+              className="min-h-[34px] px-2.5 py-1 rounded-xl border flex items-center justify-center gap-1 leading-[1.65] hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[11px] font-serif font-black whitespace-nowrap"
               title={language === 'pb' ? 'ਭਾਵਾਰਥ ਦਿਖਾਓ/ਛੁਪਾਓ' : language === 'en' ? 'Show/Hide Bhavarth' : 'भावार्थ दिखाएँ/छुपाएँ'}
             >
               {showBhavarthGlobal ? <Eye className="w-3.5 h-3.5 shrink-0" /> : <EyeOff className="w-3.5 h-3.5 shrink-0" />}
-              <span>{language === 'pb' ? 'ਭਾਵਾਰਥ' : language === 'en' ? 'Meaning' : 'भावार्थ'}</span>
-            </button>
+ <span>{language === 'pb' ? 'ਭਾਵਾਰਥ' : language === 'en' ? 'Meaning' : 'भावार्थ'}</span>
+ </button>
 
             {/* Quick Reading Font Size Controls (A− / A+) */}
-            <div
+ <div
               style={{
                 backgroundColor: isDarkMode ? '#241A14' : '#FDF3E0',
                 borderColor: 'rgba(217, 119, 6, 0.4)',
@@ -480,31 +480,31 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
               className="flex items-center border rounded-xl p-0.5 shadow-2xs shrink-0"
               aria-label="Font size controls"
             >
-              <button
+ <button
                 type="button"
                 onClick={() => adjustFontSize(-1)}
                 disabled={fontSize === 'small'}
                 style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
-                className="h-6 px-1.5 rounded-lg text-[10px] font-black font-serif hover:bg-amber-500/20 disabled:opacity-35 transition cursor-pointer"
+                className="min-h-[28px] px-2 py-0.5 rounded-lg text-[10px] font-black font-serif leading-[1.5] hover:bg-amber-500/20 disabled:opacity-35 transition cursor-pointer"
                 title={language === 'pb' ? 'ਅੱਖਰ ਛੋਟੇ ਕਰੋ' : language === 'en' ? 'Decrease text size' : 'अक्षर छोटे करें'}
               >
                 A−
-              </button>
-              <span className="w-[1px] h-3.5 bg-amber-500/30" />
-              <button
+ </button>
+ <span className="w-[1px] h-3.5 bg-amber-500/30" />
+ <button
                 type="button"
                 onClick={() => adjustFontSize(1)}
                 disabled={fontSize === 'elderly'}
                 style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
-                className="h-6 px-1.5 rounded-lg text-[10px] font-black font-serif hover:bg-amber-500/20 disabled:opacity-35 transition cursor-pointer"
+                className="min-h-[28px] px-2 py-0.5 rounded-lg text-[10px] font-black font-serif leading-[1.5] hover:bg-amber-500/20 disabled:opacity-35 transition cursor-pointer"
                 title={language === 'pb' ? 'ਅੱਖਰ ਵੱਡੇ ਕਰੋ' : language === 'en' ? 'Increase text size' : 'अक्षर बड़े करें'}
               >
                 A+
-              </button>
-            </div>
+ </button>
+ </div>
 
             {/* Quick Reading Theme Toggle (Day / Night) */}
-            <button
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.lightTap();
@@ -515,15 +515,15 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
                 borderColor: 'rgba(217, 119, 6, 0.45)',
                 color: isDarkMode ? '#FDE68A' : '#6B1D1D',
               }}
-              className="h-7 px-2 rounded-xl border flex items-center justify-center gap-1 hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[10px] font-serif font-black"
+              className="min-h-[34px] px-2.5 py-1 rounded-xl border flex items-center justify-center gap-1 hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[10px] font-serif font-black"
               title={isDarkMode ? (language === 'en' ? 'Light Reading Mode' : 'दिन पठन मोड') : (language === 'en' ? 'Dark Reading Mode' : 'रात्रि पठन मोड')}
               aria-label="Toggle reading theme"
             >
               {isDarkMode ? <Sun className="w-3.5 h-3.5 text-amber-300 shrink-0" /> : <Moon className="w-3.5 h-3.5 text-amber-700 shrink-0" />}
-            </button>
+ </button>
 
             {/* Uniform 3-Language Toggle Buttons */}
-            <div 
+ <div 
               style={{
                 backgroundColor: isDarkMode ? '#241A14' : '#FDF3E0',
                 borderColor: 'rgba(217, 119, 6, 0.4)',
@@ -534,7 +534,7 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
                 const isSelected = language === lng;
                 const label = lng === 'hi' ? 'हिंदी' : lng === 'pb' ? 'ਪੰਜਾਬੀ' : 'EN';
                 return (
-                  <button
+ <button
                     key={lng}
                     type="button"
                     onClick={() => {
@@ -545,43 +545,43 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
                       backgroundColor: isSelected ? (isDarkMode ? '#D97706' : '#6B1D1D') : 'transparent',
                       color: isSelected ? '#FFFFFF' : (isDarkMode ? '#F5F5F5' : '#451A03'),
                     }}
-                    className={`h-6 px-2 rounded-lg transition-all cursor-pointer flex items-center justify-center text-[10px] font-serif font-black ${isSelected ? 'shadow-xs' : 'hover:opacity-85'}`}
+                    className={`min-h-[28px] px-2 py-0.5 rounded-lg transition-all cursor-pointer flex items-center justify-center text-[10px] font-serif font-black leading-[1.6] ${isSelected ? 'shadow-xs' : 'hover:opacity-85'}`}
                   >
                     {label}
-                  </button>
+ </button>
                 );
               })}
-            </div>
+ </div>
 
             {/* Dynamic Reader Quick-Action Portal Slot inside Fixed Horizontally Moveable Bar */}
-            <span id="master-topbar-dynamic-actions" className="contents" />
-          </div>
+ <span id="master-topbar-dynamic-actions" className="contents" />
+ </div>
 
           {barCanRight && (
-            <button
+ <button
               type="button"
               onClick={() => scrollMovingBar(1)}
               aria-label="Scroll toolbar right"
               className="shrink-0 ml-1 h-6 w-6 rounded-full bg-amber-500/20 hover:bg-amber-500/35 text-amber-900 dark:text-amber-100 border border-amber-500/40 flex items-center justify-center cursor-pointer transition active:scale-90"
             >
-              <ChevronRight className="w-3.5 h-3.5" />
-            </button>
+ <ChevronRight className="w-3.5 h-3.5" />
+ </button>
           )}
-        </div>
-      </header>
+ </div>
+ </header>
   );
 
   if (isZenActive) {
     return (
-      <div className="w-full">
+ <div className="w-full">
         {headerBar}
-        <div className="w-full">{children}</div>
-      </div>
+ <div className="w-full">{children}</div>
+ </div>
     );
   }
 
   return (
-    <div className={`w-full max-w-5xl mx-auto pb-4 transition-all duration-300 ${className}`}>
+ <div className={`w-full max-w-5xl mx-auto pb-4 transition-all duration-300 ${className}`}>
       {headerBar}
 
       {/* =========================================================================
@@ -589,11 +589,11 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
           With Low-Opacity (~10%) Satguru Kabir Saheb Background Watermark
           ========================================================================= */}
       {hideCreamContainer ? (
-        <div className="relative w-full">
+ <div className="relative w-full">
           {children}
-        </div>
+ </div>
       ) : (
-        <div
+ <div
           id="master-solid-cream-container"
           style={{
             borderColor: '#D97706',
@@ -601,7 +601,7 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
           className="relative w-full rounded-2xl sm:rounded-3xl border-2 shadow-2xl p-4 sm:p-6 sm:py-8 overflow-x-clip text-[#1A1A1A] dark:text-[#F5F5F5] min-h-[500px]"
         >
           {/* Isolated Frosted Background Layer (never traps fixed-position slot modals) */}
-          <div
+ <div
             aria-hidden="true"
             style={{
               backgroundColor: isDarkMode ? 'rgba(32, 24, 18, 0.96)' : 'rgba(253, 248, 238, 0.96)',
@@ -610,24 +610,24 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
           />
 
           {/* Subtle (~8% to 10%) Satguru Kabir Saheb Official Portrait Watermark */}
-          <div 
+ <div 
             className="absolute inset-0 pointer-events-none flex items-center justify-center opacity-[0.08] dark:opacity-[0.06] overflow-hidden select-none rounded-[inherit]"
             aria-hidden="true"
           >
-            <img 
+ <img 
               src="/images/saheb_world_logo_main.webp" 
               alt="" 
               className="w-72 h-72 sm:w-96 sm:h-96 md:w-[480px] md:h-[480px] rounded-full object-cover filter contrast-125" 
             />
-          </div>
+ </div>
 
           {/* Actual Foreground Feature Content (no z-index trap so child modals always stack freely) */}
-          <div className="relative w-full">
+ <div className="relative w-full">
             {children}
-          </div>
-        </div>
+ </div>
+ </div>
       )}
-    </div>
+ </div>
   );
 };
 

@@ -117,25 +117,25 @@ export function generateUniqueUlatvasiAnalysis(params: AnalysisParams): Ulatvasi
   } else {
     // Dynamic formula based on ID modulo variety
     const formulasHi = [
-      "अहंकार की मृत्यु → परम भक्ति व सत्यनाम का प्राकट्य",
-      "बहिर्मुखी वृत्तियों का अंत → अंतर्मुखी सुरति का अमृत-साक्षात्कार",
-      "मायावी द्वैत का विनाश → अद्वैत परब्रह्म में पूर्ण लय",
-      "स्थूल देहाभिमान का त्याग → सूक्ष्म अनाहत नाद में समाधि",
-      "संसारी कामनाओं का शांत होना → हृदय-कमल का दिव्य प्रफुल्लन"
+ "अहंकार की मृत्यु → परम भक्ति व सत्यनाम का प्राकट्य",
+ "बहिर्मुखी वृत्तियों का अंत → अंतर्मुखी सुरति का अमृत-साक्षात्कार",
+ "मायावी द्वैत का विनाश → अद्वैत परब्रह्म में पूर्ण लय",
+ "स्थूल देहाभिमान का त्याग → सूक्ष्म अनाहत नाद में समाधि",
+ "संसारी कामनाओं का शांत होना → हृदय-कमल का दिव्य प्रफुल्लन"
     ];
     const formulasPb = [
-      "ਹਉਮੈ ਦੀ ਮੌਤ → ਪਰਮ ਭਗਤੀ ਤੇ ਸਤਯਨਾਮ ਦਾ ਪ੍ਰਕਾਸ਼",
-      "ਬਾਹਰਮੁਖੀ ਬ੍ਰਿਤੀਆਂ ਦਾ ਅੰਤ → ਅੰਤਰਮੁਖੀ ਸੁਰਤ ਦਾ ਅੰਮ੍ਰਿਤ-ਸਾਖਿਆਤਕਾਰ",
-      "ਮਾਇਆਵੀ ਦ੍ਵੈਤ ਦਾ ਨਾਸ → ਅਦ੍ਵੈਤ ਪਰਮ-ਤੱਤ ਵਿੱਚ ਸੰਪੂਰਣ ਲੀਨਤਾ",
-      "ਸਰੀਰਕ ਮੋਹ ਦਾ ਤਿਆਗ → ਸੂਖਮ ਅਨਾਹਤ ਧੁਨ ਵਿੱਚ ਸਮਾਧੀ",
-      "ਦੁਨਿਆਵੀ ਵਾਸਨਾਵਾਂ ਦੀ ਸ਼ਾਂਤੀ → ਹਿਰਦੇ-ਕਮਲ ਦਾ ਅਲੌਕਿਕ ਖਿੜਨਾ"
+ "ਹਉਮੈ ਦੀ ਮੌਤ → ਪਰਮ ਭਗਤੀ ਤੇ ਸਤਯਨਾਮ ਦਾ ਪ੍ਰਕਾਸ਼",
+ "ਬਾਹਰਮੁਖੀ ਬ੍ਰਿਤੀਆਂ ਦਾ ਅੰਤ → ਅੰਤਰਮੁਖੀ ਸੁਰਤ ਦਾ ਅੰਮ੍ਰਿਤ-ਸਾਖਿਆਤਕਾਰ",
+ "ਮਾਇਆਵੀ ਦ੍ਵੈਤ ਦਾ ਨਾਸ → ਅਦ੍ਵੈਤ ਪਰਮ-ਤੱਤ ਵਿੱਚ ਸੰਪੂਰਣ ਲੀਨਤਾ",
+ "ਸਰੀਰਕ ਮੋਹ ਦਾ ਤਿਆਗ → ਸੂਖਮ ਅਨਾਹਤ ਧੁਨ ਵਿੱਚ ਸਮਾਧੀ",
+ "ਦੁਨਿਆਵੀ ਵਾਸਨਾਵਾਂ ਦੀ ਸ਼ਾਂਤੀ → ਹਿਰਦੇ-ਕਮਲ ਦਾ ਅਲੌਕਿਕ ਖਿੜਨਾ"
     ];
     const formulasEn = [
-      "Dissolution of Ego → Dawn of Pure Devotion and True Name",
-      "Quieting External Desires → Inner Consciousness Immersed in Nectar",
-      "Extinction of Duality → Complete Merging into the Supreme Source",
-      "Surrender of Body Attachment → Absorption into the Unstruck Melody",
-      "Calming Sensory Turbulence → Blossoming of the Inner Heart Lotus"
+ "Dissolution of Ego → Dawn of Pure Devotion and True Name",
+ "Quieting External Desires → Inner Consciousness Immersed in Nectar",
+ "Extinction of Duality → Complete Merging into the Supreme Source",
+ "Surrender of Body Attachment → Absorption into the Unstruck Melody",
+ "Calming Sensory Turbulence → Blossoming of the Inner Heart Lotus"
     ];
     const idx = numId % 5;
     formula = isPb ? formulasPb[idx] : isEn ? formulasEn[idx] : formulasHi[idx];
@@ -219,31 +219,31 @@ export function generateUniqueUlatvasiAnalysis(params: AnalysisParams): Ulatvasi
   } else {
     // Highly tailored cycling variations based on verse number
     const guidancesHi = [
-      "दैनिक साधना सूत्र: प्रभात व संध्या स्वाध्याय के समय सुरति को दसम द्वार पर केंद्रित कर प्रत्येक श्वास में 'सत्यनाम' का अजपा जाप करें।",
-      "दैनिक साधना सूत्र: संसार के दृश्यमान प्रपंच को स्वप्नवत जानकर अपनी चेतना को अविनाशी साक्षी भाव में स्थिर रखने का अभ्यास करें।",
-      "दैनिक साधना सूत्र: समस्त कर्ता-भाव और मान-बड़ाई को सतगुरु के श्रीचरणों में समर्पित कर निष्काम भक्ति का अमृत रस पिएं।",
-      "दैनिक साधना सूत्र: अंतर्मुखी मौन धारण कर भीतर अनाहत शबद की सूक्ष्म झंकार पर ध्यान लगाएं और चित्त को पूर्ण शांत करें।",
-      "दैनिक साधना सूत्र: नेत्र मूँदकर भृकुटि के मध्य स्वप्रकाश रूपी आत्म-ज्योति का दीदार करें और अज्ञान के अंधकार को मिटाएं।",
-      "दैनिक साधना सूत्र: अपने आचार-विचार में सत्य, दया, क्षमा और वैराग्य को धारण कर गुरु-आज्ञा का पूर्ण निष्ठा से पालन करें।",
-      "दैनिक साधना सूत्र: श्वासों के आवागमन का सूक्ष्म साक्षी बनें और नाम-स्मरण द्वारा मन के समस्त संशयों का नाश करें।"
+ "दैनिक साधना सूत्र: प्रभात व संध्या स्वाध्याय के समय सुरति को दसम द्वार पर केंद्रित कर प्रत्येक श्वास में 'सत्यनाम' का अजपा जाप करें।",
+ "दैनिक साधना सूत्र: संसार के दृश्यमान प्रपंच को स्वप्नवत जानकर अपनी चेतना को अविनाशी साक्षी भाव में स्थिर रखने का अभ्यास करें।",
+ "दैनिक साधना सूत्र: समस्त कर्ता-भाव और मान-बड़ाई को सतगुरु के श्रीचरणों में समर्पित कर निष्काम भक्ति का अमृत रस पिएं।",
+ "दैनिक साधना सूत्र: अंतर्मुखी मौन धारण कर भीतर अनाहत शबद की सूक्ष्म झंकार पर ध्यान लगाएं और चित्त को पूर्ण शांत करें।",
+ "दैनिक साधना सूत्र: नेत्र मूँदकर भृकुटि के मध्य स्वप्रकाश रूपी आत्म-ज्योति का दीदार करें और अज्ञान के अंधकार को मिटाएं।",
+ "दैनिक साधना सूत्र: अपने आचार-विचार में सत्य, दया, क्षमा और वैराग्य को धारण कर गुरु-आज्ञा का पूर्ण निष्ठा से पालन करें।",
+ "दैनिक साधना सूत्र: श्वासों के आवागमन का सूक्ष्म साक्षी बनें और नाम-स्मरण द्वारा मन के समस्त संशयों का नाश करें।"
     ];
     const guidancesPb = [
-      "ਰੋਜ਼ਾਨਾ ਸਾਧਨਾ ਸੂਤਰ: ਪ੍ਰਭਾਤ ਤੇ ਸੰਧਿਆ ਸਮੇਂ ਸੁਰਤ ਨੂੰ ਦਸਮ ਦੁਆਰ 'ਤੇ ਇਕਾਗਰ ਕਰਕੇ ਹਰ ਸੁਆਸ ਵਿੱਚ 'ਸਤਯਨਾਮ' ਦਾ ਅਜਪਾ ਜਾਪ ਕਰੋ।",
-      "ਰੋਜ਼ਾਨਾ ਸਾਧਨਾ ਸੂਤਰ: ਸੰਸਾਰ ਦੇ ਨਾਸ਼ਵੰਤ ਪਾਸਾਰੇ ਨੂੰ ਸੁਪਨੇ ਸਮਾਨ ਜਾਣ ਕੇ ਆਪਣੀ ਚੇਤਨਾ ਨੂੰ ਸਾਖੀ ਭਾਵ ਵਿੱਚ ਸਥਿਰ ਰੱਖੋ।",
-      "ਰੋਜ਼ਾਨਾ ਸਾਧਨਾ ਸੂਤਰ: ਸਾਰੀ ਹਉਮੈ ਤੇ ਮਾਨ-ਵਡਿਆਈ ਨੂੰ ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਣ ਕਰਕੇ ਨਿਸ਼ਕਾਮ ਭਗਤੀ ਦਾ ਅੰਮ੍ਰਿਤ ਪਾਨ ਕਰੋ।",
-      "ਰੋਜ਼ਾਨਾ ਸਾਧਨਾ ਸੂਤਰ: ਅੰਦਰੂਨੀ ਮੌਨ ਧਾਰਨ ਕਰਕੇ ਅੰਦਰ ਗੂੰਜ ਰਹੀ ਅਨਾਹਤ ਧੁਨ ਉੱਤੇ ਧਿਆਨ ਟਿਕਾਓ ਤੇ ਚਿੱਤ ਨੂੰ ਸ਼ਾਂਤ ਕਰੋ।",
-      "ਰੋਜ਼ਾਨਾ ਸਾਧਨਾ ਸੂਤਰ: ਅੱਖਾਂ ਬੰਦ ਕਰਕੇ ਭ੍ਰਿਕੁਟੀ ਦੇ ਵਿਚਕਾਰ ਆਤਮ-ਜੋਤ ਦਾ ਦੀਦਾਰ ਕਰੋ ਅਤੇ ਅਗਿਆਨ ਦੇ ਹਨੇਰੇ ਨੂੰ ਮਿਟਾਓ।",
-      "ਰੋਜ਼ਾਨਾ ਸਾਧਨਾ ਸੂਤਰ: ਆਪਣੇ ਜੀਵਨ ਵਿੱਚ ਸੱਚ, ਦਇਆ, ਖਿਮਾ ਅਤੇ ਵੈਰਾਗ ਧਾਰਨ ਕਰਕੇ ਗੁਰੂ-ਆਗਿਆ ਦਾ ਪਾਲਣ ਕਰੋ।",
-      "ਰੋਜ਼ਾਨਾ ਸਾਧਨਾ ਸੂਤਰ: ਸੁਆਸਾਂ ਦੇ ਆਉਣ-ਜਾਣ ਦੇ ਸਾਖੀ ਬਣੋ ਅਤੇ ਨਾਮ-ਸਿਮਰਨ ਦੁਆਰਾ ਮਨ ਦੇ ਸਾਰੇ ਭਰਮਾਂ ਨੂੰ ਦੂਰ ਕਰੋ।"
+ "ਰੋਜ਼ਾਨਾ ਸਾਧਨਾ ਸੂਤਰ: ਪ੍ਰਭਾਤ ਤੇ ਸੰਧਿਆ ਸਮੇਂ ਸੁਰਤ ਨੂੰ ਦਸਮ ਦੁਆਰ 'ਤੇ ਇਕਾਗਰ ਕਰਕੇ ਹਰ ਸੁਆਸ ਵਿੱਚ 'ਸਤਯਨਾਮ' ਦਾ ਅਜਪਾ ਜਾਪ ਕਰੋ।",
+ "ਰੋਜ਼ਾਨਾ ਸਾਧਨਾ ਸੂਤਰ: ਸੰਸਾਰ ਦੇ ਨਾਸ਼ਵੰਤ ਪਾਸਾਰੇ ਨੂੰ ਸੁਪਨੇ ਸਮਾਨ ਜਾਣ ਕੇ ਆਪਣੀ ਚੇਤਨਾ ਨੂੰ ਸਾਖੀ ਭਾਵ ਵਿੱਚ ਸਥਿਰ ਰੱਖੋ।",
+ "ਰੋਜ਼ਾਨਾ ਸਾਧਨਾ ਸੂਤਰ: ਸਾਰੀ ਹਉਮੈ ਤੇ ਮਾਨ-ਵਡਿਆਈ ਨੂੰ ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਣ ਕਰਕੇ ਨਿਸ਼ਕਾਮ ਭਗਤੀ ਦਾ ਅੰਮ੍ਰਿਤ ਪਾਨ ਕਰੋ।",
+ "ਰੋਜ਼ਾਨਾ ਸਾਧਨਾ ਸੂਤਰ: ਅੰਦਰੂਨੀ ਮੌਨ ਧਾਰਨ ਕਰਕੇ ਅੰਦਰ ਗੂੰਜ ਰਹੀ ਅਨਾਹਤ ਧੁਨ ਉੱਤੇ ਧਿਆਨ ਟਿਕਾਓ ਤੇ ਚਿੱਤ ਨੂੰ ਸ਼ਾਂਤ ਕਰੋ।",
+ "ਰੋਜ਼ਾਨਾ ਸਾਧਨਾ ਸੂਤਰ: ਅੱਖਾਂ ਬੰਦ ਕਰਕੇ ਭ੍ਰਿਕੁਟੀ ਦੇ ਵਿਚਕਾਰ ਆਤਮ-ਜੋਤ ਦਾ ਦੀਦਾਰ ਕਰੋ ਅਤੇ ਅਗਿਆਨ ਦੇ ਹਨੇਰੇ ਨੂੰ ਮਿਟਾਓ।",
+ "ਰੋਜ਼ਾਨਾ ਸਾਧਨਾ ਸੂਤਰ: ਆਪਣੇ ਜੀਵਨ ਵਿੱਚ ਸੱਚ, ਦਇਆ, ਖਿਮਾ ਅਤੇ ਵੈਰਾਗ ਧਾਰਨ ਕਰਕੇ ਗੁਰੂ-ਆਗਿਆ ਦਾ ਪਾਲਣ ਕਰੋ।",
+ "ਰੋਜ਼ਾਨਾ ਸਾਧਨਾ ਸੂਤਰ: ਸੁਆਸਾਂ ਦੇ ਆਉਣ-ਜਾਣ ਦੇ ਸਾਖੀ ਬਣੋ ਅਤੇ ਨਾਮ-ਸਿਮਰਨ ਦੁਆਰਾ ਮਨ ਦੇ ਸਾਰੇ ਭਰਮਾਂ ਨੂੰ ਦੂਰ ਕਰੋ।"
     ];
     const guidancesEn = [
-      "Daily Sadhana Practice: Anchor awareness at the Tenth Gate during morning and evening contemplation, repeating 'Satyanaam' with each breath.",
-      "Daily Sadhana Practice: Recognize the transient world as a fleeting dream, anchoring your core consciousness in the witness state.",
-      "Daily Sadhana Practice: Surrender all doership and egoic pride at the Satguru's feet, drinking the pure nectar of desireless devotion.",
-      "Daily Sadhana Practice: Cultivate inner silence, tuning your inner ear to the subtle reverberation of the Unstruck Sound.",
-      "Daily Sadhana Practice: Close external eyes to behold the self-luminous light within the forehead, dissolving the darkness of ignorance.",
-      "Daily Sadhana Practice: Embody truth, compassion, forgiveness, and dispassion in daily life, aligning fully with the Satguru's guidance.",
-      "Daily Sadhana Practice: Become a conscious observer of your incoming and outgoing breath, dissolving all doubts in the current of the Divine Name."
+ "Daily Sadhana Practice: Anchor awareness at the Tenth Gate during morning and evening contemplation, repeating 'Satyanaam' with each breath.",
+ "Daily Sadhana Practice: Recognize the transient world as a fleeting dream, anchoring your core consciousness in the witness state.",
+ "Daily Sadhana Practice: Surrender all doership and egoic pride at the Satguru's feet, drinking the pure nectar of desireless devotion.",
+ "Daily Sadhana Practice: Cultivate inner silence, tuning your inner ear to the subtle reverberation of the Unstruck Sound.",
+ "Daily Sadhana Practice: Close external eyes to behold the self-luminous light within the forehead, dissolving the darkness of ignorance.",
+ "Daily Sadhana Practice: Embody truth, compassion, forgiveness, and dispassion in daily life, aligning fully with the Satguru's guidance.",
+ "Daily Sadhana Practice: Become a conscious observer of your incoming and outgoing breath, dissolving all doubts in the current of the Divine Name."
     ];
     const gIdx = (numId * 3) % 7;
     sadhanaGuidance = isPb ? guidancesPb[gIdx] : isEn ? guidancesEn[gIdx] : guidancesHi[gIdx];
@@ -314,31 +314,31 @@ export function generateUniqueUlatvasiAnalysis(params: AnalysisParams): Ulatvasi
   } else {
     // Cycling diverse classical Sant Mahavakyas
     const quotesHi = [
-      "।। उलटि कमल परगासिया, मिटिया अँधियारा ।। ",
-      "।। जो जन उलटि पवन को साधे, सोई जन अमर पद पावै ।। ",
-      "।। सुरति समाई शब्द में, भया परम उजियारा ।। ",
-      "।। गगन मंडल में अमृत बरसै, जहां अनहद तूर बजावै ।। ",
-      "।। मन मरे माया तजे, तब छूटे भव-जाल ।। ",
-      "।। सूक्ष्म में स्थूल समाया, गुरु-कृपा से भेद लखाया ।। ",
-      "।। सहज समाधि सुख उपजै, मिटे जनम-मरण का त्रास ।। "
+ "।। उलटि कमल परगासिया, मिटिया अँधियारा ।। ",
+ "।। जो जन उलटि पवन को साधे, सोई जन अमर पद पावै ।। ",
+ "।। सुरति समाई शब्द में, भया परम उजियारा ।। ",
+ "।। गगन मंडल में अमृत बरसै, जहां अनहद तूर बजावै ।। ",
+ "।। मन मरे माया तजे, तब छूटे भव-जाल ।। ",
+ "।। सूक्ष्म में स्थूल समाया, गुरु-कृपा से भेद लखाया ।। ",
+ "।। सहज समाधि सुख उपजै, मिटे जनम-मरण का त्रास ।। "
     ];
     const quotesPb = [
-      "।। ਉਲਟਿ ਕਮਲ ਪਰਗਾਸਿਆ, ਮਿਟਿਆ ਅੰਧਿਆਰਾ ।। ",
-      "।। ਜੋ ਜਨ ਉਲਟਿ ਪਵਨ ਕੋ ਸਾਧੇ, ਸੋਈ ਜਨ ਅਮਰ ਪਦ ਪਾਵੈ ।। ",
-      "।। ਸੁਰਤਿ ਸਮਾਈ ਸ਼ਬਦ ਵਿੱਚ, ਭਇਆ ਪਰਮ ਉਜਿਆਰਾ ।। ",
-      "।। ਗਗਨ ਮੰਡਲ ਵਿੱਚ ਅੰਮ੍ਰਿਤ ਬਰਸੈ, ਜਹਾਂ ਅਨਾਹਤ ਤੂਰ ਬਜਾਵੈ ।। ",
-      "।। ਮਨ ਮਰੇ ਮਾਇਆ ਤਜੇ, ਤਬ ਛੂਟੇ ਭਵ-ਜਾਲ ।। ",
-      "।। ਸੂਖਮ ਵਿੱਚ ਸਥੂਲ ਸਮਾਇਆ, ਗੁਰ-ਕਿਰਪਾ ਸੇ ਭੇਦ ਲਖਾਇਆ ।। ",
-      "।। ਸਹਿਜ ਸਮਾਧੀ ਸੁਖ ਉਪਜੈ, ਮਿਟੇ ਜਨਮ-ਮਰਣ ਕਾ ਤ੍ਰਾਸ ।। "
+ "।। ਉਲਟਿ ਕਮਲ ਪਰਗਾਸਿਆ, ਮਿਟਿਆ ਅੰਧਿਆਰਾ ।। ",
+ "।। ਜੋ ਜਨ ਉਲਟਿ ਪਵਨ ਕੋ ਸਾਧੇ, ਸੋਈ ਜਨ ਅਮਰ ਪਦ ਪਾਵੈ ।। ",
+ "।। ਸੁਰਤਿ ਸਮਾਈ ਸ਼ਬਦ ਵਿੱਚ, ਭਇਆ ਪਰਮ ਉਜਿਆਰਾ ।। ",
+ "।। ਗਗਨ ਮੰਡਲ ਵਿੱਚ ਅੰਮ੍ਰਿਤ ਬਰਸੈ, ਜਹਾਂ ਅਨਾਹਤ ਤੂਰ ਬਜਾਵੈ ।। ",
+ "।। ਮਨ ਮਰੇ ਮਾਇਆ ਤਜੇ, ਤਬ ਛੂਟੇ ਭਵ-ਜਾਲ ।। ",
+ "।। ਸੂਖਮ ਵਿੱਚ ਸਥੂਲ ਸਮਾਇਆ, ਗੁਰ-ਕਿਰਪਾ ਸੇ ਭੇਦ ਲਖਾਇਆ ।। ",
+ "।। ਸਹਿਜ ਸਮਾਧੀ ਸੁਖ ਉਪਜੈ, ਮਿਟੇ ਜਨਮ-ਮਰਣ ਕਾ ਤ੍ਰਾਸ ।। "
     ];
     const quotesEn = [
-      "|| Turn the inner lotus upward, and all darkness vanishes ||",
-      "|| One who masters the inward breath attains the deathless realm ||",
-      "|| Consciousness dissolves into the Word, bathing in eternal light ||",
-      "|| Nectar rains in the inner skies where the unstruck melody plays ||",
-      "|| When the mind stills and illusion fades, the cosmic snare falls away ||",
-      "|| The infinite merges into the subtle by the grace of the Satguru ||",
-      "|| In Sahaj Samadhi divine bliss dawns, ending the cycle of mortality ||"
+ "|| Turn the inner lotus upward, and all darkness vanishes ||",
+ "|| One who masters the inward breath attains the deathless realm ||",
+ "|| Consciousness dissolves into the Word, bathing in eternal light ||",
+ "|| Nectar rains in the inner skies where the unstruck melody plays ||",
+ "|| When the mind stills and illusion fades, the cosmic snare falls away ||",
+ "|| The infinite merges into the subtle by the grace of the Satguru ||",
+ "|| In Sahaj Samadhi divine bliss dawns, ending the cycle of mortality ||"
     ];
     const qIdx = (numId * 5) % 7;
     coreQuote = isPb ? quotesPb[qIdx] : isEn ? quotesEn[qIdx] : quotesHi[qIdx];

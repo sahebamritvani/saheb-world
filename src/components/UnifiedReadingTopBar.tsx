@@ -22,12 +22,12 @@ export const GLOBAL_BHAVARTH_STORAGE_KEY = 'sahebworld_global_bhavarth_visible';
 export const GLOBAL_BHAVARTH_EVENT = 'sahebworld:global-bhavarth-change';
 
 const FONT_SIZE_ORDER: Array<'small' | 'normal' | 'medium' | 'large' | 'xlarge' | 'elderly'> = [
-  'small',
-  'normal',
-  'medium',
-  'large',
-  'xlarge',
-  'elderly',
+ 'small',
+ 'normal',
+ 'medium',
+ 'large',
+ 'xlarge',
+ 'elderly',
 ];
 
 export function getInitialGlobalBhavarthVisible(): boolean {
@@ -176,7 +176,7 @@ export const UnifiedReadingTopBar: React.FC<UnifiedReadingTopBarProps> = ({
   };
 
   const baseBtnClass =
-    'inline-flex items-center justify-center gap-1 shrink-0 whitespace-nowrap rounded-lg px-2.5 h-9 text-xs font-bold border transition-all active:scale-95 cursor-pointer select-none';
+    'inline-flex items-center justify-center gap-1 shrink-0 whitespace-nowrap rounded-lg px-2.5 min-h-[36px] py-1 text-xs font-bold leading-[1.65] border transition-all active:scale-95 cursor-pointer select-none';
   const neutralBtnClass = isDarkMode
     ? 'bg-slate-800/85 text-amber-100 border-amber-500/30 hover:bg-slate-700/90'
     : 'bg-[#FFFDF5] text-[#5C1A1B] border-amber-500/35 hover:bg-amber-50';
@@ -185,7 +185,7 @@ export const UnifiedReadingTopBar: React.FC<UnifiedReadingTopBarProps> = ({
     : 'bg-amber-500/20 text-[#6B1220] border-amber-600/60';
 
   return (
-    <div
+ <div
       id={id}
       data-unified-reading-topbar="true"
       className={`${stickyTopClass} w-full ${
@@ -194,26 +194,26 @@ export const UnifiedReadingTopBar: React.FC<UnifiedReadingTopBarProps> = ({
           : 'bg-[#FDFBF5]/95 border-amber-500/30'
       } backdrop-blur-md border rounded-xl shadow-sm px-2 py-1.5 ${className}`}
     >
-      <div
+ <div
         className="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar scrollbar-hide touch-pan-x"
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none', WebkitOverflowScrolling: 'touch' }}
         role="toolbar"
         aria-label={language === 'pb' ? 'ਪਾਠ ਕੰਟਰੋਲ ਪੱਟੀ' : language === 'en' ? 'Reading Controls' : 'पठन नियंत्रण पट्टी'}
       >
         {/* 1. User Settings */}
-        <button
+ <button
           type="button"
           onClick={handleOpenSettings}
           title={labels.settings}
           aria-label={labels.settings}
           className={`${baseBtnClass} ${neutralBtnClass}`}
         >
-          <Settings className="w-3.5 h-3.5" />
-          <span>{labels.settings}</span>
-        </button>
+ <Settings className="w-3.5 h-3.5" />
+ <span>{labels.settings}</span>
+ </button>
 
         {/* 2. Bhavarth Toggle */}
-        <button
+ <button
           type="button"
           onClick={handleToggleBhavarth}
           title={labels.bhavarth}
@@ -222,16 +222,16 @@ export const UnifiedReadingTopBar: React.FC<UnifiedReadingTopBarProps> = ({
           className={`${baseBtnClass} ${effectiveBhavarth ? activeBtnClass : neutralBtnClass}`}
         >
           {effectiveBhavarth ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-          <span>{labels.bhavarth}</span>
-        </button>
+ <span>{labels.bhavarth}</span>
+ </button>
 
         {/* 3. Font Size A- / A+ */}
-        <div
-          className={`inline-flex items-center shrink-0 rounded-lg border overflow-hidden h-9 ${
+ <div
+          className={`inline-flex items-center shrink-0 rounded-lg border overflow-hidden min-h-[36px] ${
             isDarkMode ? 'border-amber-500/30 bg-slate-800/85' : 'border-amber-500/35 bg-[#FFFDF5]'
           }`}
         >
-          <button
+ <button
             type="button"
             onClick={handleDecreaseFont}
             disabled={currentFontIdx <= 0}
@@ -241,11 +241,11 @@ export const UnifiedReadingTopBar: React.FC<UnifiedReadingTopBarProps> = ({
               isDarkMode ? 'text-amber-100 hover:bg-slate-700' : 'text-[#5C1A1B] hover:bg-amber-50'
             }`}
           >
-            <span>A</span>
-            <Minus className="w-2.5 h-2.5" />
-          </button>
-          <div className={`w-px h-4 ${isDarkMode ? 'bg-amber-500/25' : 'bg-amber-500/30'}`} />
-          <button
+ <span>A</span>
+ <Minus className="w-2.5 h-2.5" />
+ </button>
+ <div className={`w-px h-4 ${isDarkMode ? 'bg-amber-500/25' : 'bg-amber-500/30'}`} />
+ <button
             type="button"
             onClick={handleIncreaseFont}
             disabled={currentFontIdx >= FONT_SIZE_ORDER.length - 1}
@@ -255,13 +255,13 @@ export const UnifiedReadingTopBar: React.FC<UnifiedReadingTopBarProps> = ({
               isDarkMode ? 'text-amber-100 hover:bg-slate-700' : 'text-[#5C1A1B] hover:bg-amber-50'
             }`}
           >
-            <span>A</span>
-            <Plus className="w-2.5 h-2.5" />
-          </button>
-        </div>
+ <span>A</span>
+ <Plus className="w-2.5 h-2.5" />
+ </button>
+ </div>
 
         {/* 4. Theme / Night Toggle */}
-        <button
+ <button
           type="button"
           onClick={toggleDarkMode}
           title={isDarkMode ? labels.day : labels.night}
@@ -269,12 +269,12 @@ export const UnifiedReadingTopBar: React.FC<UnifiedReadingTopBarProps> = ({
           className={`${baseBtnClass} ${isDarkMode ? activeBtnClass : neutralBtnClass}`}
         >
           {isDarkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
-          <span>{isDarkMode ? labels.day : labels.night}</span>
-        </button>
+ <span>{isDarkMode ? labels.day : labels.night}</span>
+ </button>
 
         {/* 5. Pin */}
         {onTogglePin && (
-          <button
+ <button
             type="button"
             onClick={onTogglePin}
             title={isPinned ? labels.pinned : labels.pin}
@@ -282,14 +282,14 @@ export const UnifiedReadingTopBar: React.FC<UnifiedReadingTopBarProps> = ({
             aria-pressed={isPinned}
             className={`${baseBtnClass} ${isPinned ? activeBtnClass : neutralBtnClass}`}
           >
-            <Pin className={`w-3.5 h-3.5 ${isPinned ? 'fill-current' : ''}`} />
-            <span>{isPinned ? labels.pinned : labels.pin}</span>
-          </button>
+ <Pin className={`w-3.5 h-3.5 ${isPinned ? 'fill-current' : ''}`} />
+ <span>{isPinned ? labels.pinned : labels.pin}</span>
+ </button>
         )}
 
         {/* 6. Bookmark */}
         {onToggleBookmark && (
-          <button
+ <button
             type="button"
             onClick={onToggleBookmark}
             title={isBookmarked ? labels.saved : labels.bookmark}
@@ -298,13 +298,13 @@ export const UnifiedReadingTopBar: React.FC<UnifiedReadingTopBarProps> = ({
             className={`${baseBtnClass} ${isBookmarked ? activeBtnClass : neutralBtnClass}`}
           >
             {isBookmarked ? <BookmarkCheck className="w-3.5 h-3.5" /> : <Bookmark className="w-3.5 h-3.5" />}
-            <span>{isBookmarked ? labels.saved : labels.bookmark}</span>
-          </button>
+ <span>{isBookmarked ? labels.saved : labels.bookmark}</span>
+ </button>
         )}
 
         {/* 7. Audio / TTS Speaker */}
         {onToggleAudio && (
-          <button
+ <button
             type="button"
             onClick={onToggleAudio}
             title={isAudioPlaying ? labels.stop : labels.audio}
@@ -317,13 +317,13 @@ export const UnifiedReadingTopBar: React.FC<UnifiedReadingTopBarProps> = ({
             }`}
           >
             {isAudioPlaying ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-            <span>{isAudioPlaying ? labels.stop : labels.audio}</span>
-          </button>
+ <span>{isAudioPlaying ? labels.stop : labels.audio}</span>
+ </button>
         )}
 
         {/* 8. Copy */}
         {onCopy && (
-          <button
+ <button
             type="button"
             onClick={onCopy}
             title={isCopied ? labels.copied : labels.copy}
@@ -333,26 +333,26 @@ export const UnifiedReadingTopBar: React.FC<UnifiedReadingTopBarProps> = ({
             }`}
           >
             {isCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{isCopied ? labels.copied : labels.copy}</span>
-          </button>
+ <span>{isCopied ? labels.copied : labels.copy}</span>
+ </button>
         )}
 
         {/* 9. Share */}
         {onShare && (
-          <button
+ <button
             type="button"
             onClick={onShare}
             title={labels.share}
             aria-label={labels.share}
             className={`${baseBtnClass} ${neutralBtnClass}`}
           >
-            <Share2 className="w-3.5 h-3.5" />
-            <span>{labels.share}</span>
-          </button>
+ <Share2 className="w-3.5 h-3.5" />
+ <span>{labels.share}</span>
+ </button>
         )}
 
         {extraControls}
-      </div>
-    </div>
+ </div>
+ </div>
   );
 };

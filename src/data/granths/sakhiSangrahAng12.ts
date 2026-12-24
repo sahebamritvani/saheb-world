@@ -7,16 +7,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'कबीर गुरु की भक्ति का, मन में बहुत हुलास।',
-        'मन-मनसा माजै नहीं, होन चहत है दास।।'
+ 'कबीर गुरु की भक्ति का, मन में बहुत हुलास।',
+ 'मन-मनसा माजै नहीं, होन चहत है दास।।'
       ],
       pb: [
         devanagariToGurmukhi('कबीर गुरु की भक्ति का, मन में बहुत हुलास।'),
         devanagariToGurmukhi('मन-मनसा माजै नहीं, होन चहत है दास।।')
       ],
       en: [
-        'Kabeer guru kee bhakti ka, man mein bahut hulaas.',
-        'Man-mansa maajai naheen, hon chahat hai daas.'
+ 'Kabeer guru kee bhakti ka, man mein bahut hulaas.',
+ 'Man-mansa maajai naheen, hon chahat hai daas.'
       ]
     },
     bhavarth: {
@@ -30,16 +30,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'निर्पक्षी की भक्ति है, निर्मोही को ज्ञान।',
-        'निरद्वंदी की मुक्ति है, निर्लोभी निर्बान।।'
+ 'निर्पक्षी की भक्ति है, निर्मोही को ज्ञान।',
+ 'निरद्वंदी की मुक्ति है, निर्लोभी निर्बान।।'
       ],
       pb: [
         devanagariToGurmukhi('निर्पक्षी की भक्ति है, निर्मोही को ज्ञान।'),
         devanagariToGurmukhi('निरद्वंदी की मुक्ति है, निर्लोभी निर्बान।।')
       ],
       en: [
-        'Nirapakshi kee bhakti hai, nirmohee ko gyaan.',
-        'Niradvandee kee mukti hai, nirlobhee nirbaan.'
+ 'Nirapakshi kee bhakti hai, nirmohee ko gyaan.',
+ 'Niradvandee kee mukti hai, nirlobhee nirbaan.'
       ]
     },
     bhavarth: {
@@ -53,16 +53,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'भक्ति भाव भादौ नदी, सबहि चली घहराय।',
-        'सरिता सोई सराहिये, जेठ मास ठहराय।।'
+ 'भक्ति भाव भादौ नदी, सबहि चली घहराय।',
+ 'सरिता सोई सराहिये, जेठ मास ठहराय।।'
       ],
       pb: [
         devanagariToGurmukhi('भक्ति भाव भादौ नदी, सबहि चली घहराय।'),
         devanagariToGurmukhi('सरिता सोई सराहिये, जेठ मास ठहराय।।')
       ],
       en: [
-        'Bhakti bhaav bhaadau nadee, sabahi chalee ghaharaay.',
-        'Sarita soee saraahiye, jeth maas thaharaay.'
+ 'Bhakti bhaav bhaadau nadee, sabahi chalee ghaharaay.',
+ 'Sarita soee saraahiye, jeth maas thaharaay.'
       ]
     },
     bhavarth: {
@@ -76,16 +76,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'जब लग भक्ति सकाम है, तब लग निष्फल सेव।',
-        'कहैं कबीर वह क्यों मिलै, निकामी निजदेव।।'
+ 'जब लग भक्ति सकाम है, तब लग निष्फल सेव।',
+ 'कहैं कबीर वह क्यों मिलै, निकामी निजदेव।।'
       ],
       pb: [
         devanagariToGurmukhi('जब लग भक्ति सकाम है, तब लग निष्फल सेव।'),
         devanagariToGurmukhi('कहैं कबीर वह क्यों मिलै, निकामी निजदेव।।')
       ],
       en: [
-        'Jab lag bhakti sakaam hai, tab lag nishphal sev.',
-        'Kahain kabeer vah kyon milai, nikaamee nijadev.'
+ 'Jab lag bhakti sakaam hai, tab lag nishphal sev.',
+ 'Kahain kabeer vah kyon milai, nikaamee nijadev.'
       ]
     },
     bhavarth: {
@@ -99,16 +99,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'तिमिर गया रवि देखते, कुमति गयी गुरु ज्ञान।',
-        'सुमति गयी अति लोभते, भक्ति गयी अभिमान।।'
+ 'तिमिर गया रवि देखते, कुमति गयी गुरु ज्ञान।',
+ 'सुमति गयी अति लोभते, भक्ति गयी अभिमान।।'
       ],
       pb: [
         devanagariToGurmukhi('तिमिर गया रवि देखते, कुमति गयी गुरु ज्ञान।'),
         devanagariToGurmukhi('सुमति गयी अति लोभते, भक्ति गयी अभिमान।।')
       ],
       en: [
-        'Timir gaya ravi dekhte, kumati gayee guru gyaan.',
-        'Sumati gayee ati lobhate, bhakti gayee abhimaan.'
+ 'Timir gaya ravi dekhte, kumati gayee guru gyaan.',
+ 'Sumati gayee ati lobhate, bhakti gayee abhimaan.'
       ]
     },
     bhavarth: {
@@ -122,16 +122,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'भक्ति भेष बहु अन्तरा, जैसे धरनि अकाश।',
-        'भक्त लीन गुरु चरण में, भेष जगत की आश।।'
+ 'भक्ति भेष बहु अन्तरा, जैसे धरनि अकाश।',
+ 'भक्त लीन गुरु चरण में, भेष जगत की आश।।'
       ],
       pb: [
         devanagariToGurmukhi('भक्ति भेष बहु अन्तरा, जैसे धरनि अकाश।'),
         devanagariToGurmukhi('भक्त लीन गुरु चरण में, भेष जगत की आश।।')
       ],
       en: [
-        'Bhakti bhesh bahu antara, jaise dharani aakaash.',
-        'Bhakt leen guru charan mein, bhesh jagat kee aash.'
+ 'Bhakti bhesh bahu antara, jaise dharani aakaash.',
+ 'Bhakt leen guru charan mein, bhesh jagat kee aash.'
       ]
     },
     bhavarth: {
@@ -145,16 +145,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'कामी क्रोधी लालची, इनते भक्ति न होय।',
-        'भक्ति करै कोई सूरमा, जाति बरन कुल खोय।।'
+ 'कामी क्रोधी लालची, इनते भक्ति न होय।',
+ 'भक्ति करै कोई सूरमा, जाति बरन कुल खोय।।'
       ],
       pb: [
         devanagariToGurmukhi('कामी क्रोधी लालची, इनते भक्ति न होय।'),
         devanagariToGurmukhi('भक्ति करै कोई सूरमा, जाति बरन कुल खोय।।')
       ],
       en: [
-        'Kaamee krodhee laalachee, inate bhakti na hoy.',
-        'Bhakti karai koee sooramaa, jaati baran kul khoy.'
+ 'Kaamee krodhee laalachee, inate bhakti na hoy.',
+ 'Bhakti karai koee sooramaa, jaati baran kul khoy.'
       ]
     },
     bhavarth: {
@@ -168,16 +168,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'जब लग नाता जाति का, तब लग भक्ति न होय।',
-        'नाता तोड़े गुरु भजै, भक्ति कहावै सोय।।'
+ 'जब लग नाता जाति का, तब लग भक्ति न होय।',
+ 'नाता तोड़े गुरु भजै, भक्ति कहावै सोय।।'
       ],
       pb: [
         devanagariToGurmukhi('जब लग नाता जाति का, तब लग भक्ति न होय।'),
         devanagariToGurmukhi('नाता तोड़े गुरु भजै, भक्ति कहावै सोय।।')
       ],
       en: [
-        'Jab lag naata jaati ka, tab lag bhakti na hoy.',
-        'Naata tode guru bhajai, bhakti kahaavai soy.'
+ 'Jab lag naata jaati ka, tab lag bhakti na hoy.',
+ 'Naata tode guru bhajai, bhakti kahaavai soy.'
       ]
     },
     bhavarth: {
@@ -191,16 +191,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'प्रेम बिना जो भक्ति है, सो निज दंभ विचार।',
-        'उदर भरन के कारन, जन्म गंवाये सार।।'
+ 'प्रेम बिना जो भक्ति है, सो निज दंभ विचार।',
+ 'उदर भरन के कारन, जन्म गंवाये सार।।'
       ],
       pb: [
         devanagariToGurmukhi('प्रेम बिना जो भक्ति है, सो निज दंभ विचार।'),
         devanagariToGurmukhi('उदर भरन के कारन, जन्म गंवाये सार।।')
       ],
       en: [
-        'Prem bina jo bhakti hai, so nij dambh vichaar.',
-        'Udar bharan ke kaaran, janm ganvaaye saar.'
+ 'Prem bina jo bhakti hai, so nij dambh vichaar.',
+ 'Udar bharan ke kaaran, janm ganvaaye saar.'
       ]
     },
     bhavarth: {
@@ -214,16 +214,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'भाव बिना नहिं भक्ति जग, भक्ति बिना नहीं भाव।',
-        'भक्ति भाव इक रूप है, दोऊ एक सुभाव।।'
+ 'भाव बिना नहिं भक्ति जग, भक्ति बिना नहीं भाव।',
+ 'भक्ति भाव इक रूप है, दोऊ एक सुभाव।।'
       ],
       pb: [
         devanagariToGurmukhi('भाव बिना नहिं भक्ति जग, भक्ति बिना नहीं भाव।'),
         devanagariToGurmukhi('भक्ति भाव इक रूप है, दोऊ एक सुभाव।।')
       ],
       en: [
-        'Bhaav bina nahin bhakti jag, bhakti bina nahin bhaav.',
-        'Bhakti bhaav ik roop hai, doou ek subhaav.'
+ 'Bhaav bina nahin bhakti jag, bhakti bina nahin bhaav.',
+ 'Bhakti bhaav ik roop hai, doou ek subhaav.'
       ]
     },
     bhavarth: {
@@ -237,16 +237,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'जाति बरन कुल खोय के, भक्ति करै चितलाय।',
-        'कहैं कबीर सतगुरु मिले, आवागमन निशाय।।'
+ 'जाति बरन कुल खोय के, भक्ति करै चितलाय।',
+ 'कहैं कबीर सतगुरु मिले, आवागमन निशाय।।'
       ],
       pb: [
         devanagariToGurmukhi('जाति बरन कुल खोय के, भक्ति करै चितलाय।'),
         devanagariToGurmukhi('कहैं कबीर सतगुरु मिले, आवागमन निशाय।।')
       ],
       en: [
-        'Jaati baran kul khoy ke, bhakti karai chitlaay.',
-        'Kahain kabeer sataguru mile, aavaagaman nishaay.'
+ 'Jaati baran kul khoy ke, bhakti karai chitlaay.',
+ 'Kahain kabeer sataguru mile, aavaagaman nishaay.'
       ]
     },
     bhavarth: {
@@ -260,16 +260,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'विषय त्याग बैराग है, समता कहिये ज्ञान।',
-        'सुखदायी सब जीव सों, यही भक्ति परमान।।'
+ 'विषय त्याग बैराग है, समता कहिये ज्ञान।',
+ 'सुखदायी सब जीव सों, यही भक्ति परमान।।'
       ],
       pb: [
         devanagariToGurmukhi('विषय त्याग बैराग है, समता कहिये ज्ञान।'),
         devanagariToGurmukhi('सुखदायी सब जीव सों, यही भक्ति परमान।।')
       ],
       en: [
-        'Vishay tyaag bairaag hai, samata kahiye gyaan.',
-        'Sukhadaayee sab jeev son, yahee bhakti paramaan.'
+ 'Vishay tyaag bairaag hai, samata kahiye gyaan.',
+ 'Sukhadaayee sab jeev son, yahee bhakti paramaan.'
       ]
     },
     bhavarth: {
@@ -283,16 +283,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'भक्ति पदारथ तब मिले, जब गुरु होय सहाय।',
-        'प्रेम प्रीति की भक्ति जो, पूरण भाग मिलाय।।'
+ 'भक्ति पदारथ तब मिले, जब गुरु होय सहाय।',
+ 'प्रेम प्रीति की भक्ति जो, पूरण भाग मिलाय।।'
       ],
       pb: [
         devanagariToGurmukhi('भक्ति पदारथ तब मिले, जब गुरु होय सहाय।'),
         devanagariToGurmukhi('प्रेम प्रीति की भक्ति जो, पूरण भाग मिलाय।।')
       ],
       en: [
-        'Bhakti padaarath tab mile, jab guru hoy sahaay.',
-        'Prem preeti kee bhakti jo, pooran bhaag milaay.'
+ 'Bhakti padaarath tab mile, jab guru hoy sahaay.',
+ 'Prem preeti kee bhakti jo, pooran bhaag milaay.'
       ]
     },
     bhavarth: {
@@ -306,16 +306,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'और कर्म सब कर्म हैं, भक्ति कर्म निह्कर्म।',
-        'कहैं कबीर पुकारि के, भक्ति करो तजि भर्म।।'
+ 'और कर्म सब कर्म हैं, भक्ति कर्म निह्कर्म।',
+ 'कहैं कबीर पुकारि के, भक्ति करो तजि भर्म।।'
       ],
       pb: [
         devanagariToGurmukhi('और कर्म सब कर्म हैं, भक्ति कर्म निह्कर्म।'),
         devanagariToGurmukhi('कहैं कबीर पुकारि के, भक्ति करो तजि भर्म।।')
       ],
       en: [
-        'Aur karm sab karm hain, bhakti karm nihkarm.',
-        'Kahain kabeer pukaari ke, bhakti karo taji bharm.'
+ 'Aur karm sab karm hain, bhakti karm nihkarm.',
+ 'Kahain kabeer pukaari ke, bhakti karo taji bharm.'
       ]
     },
     bhavarth: {
@@ -329,16 +329,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'भक्ति महल बहु ऊंच है, दूरहि ते दरशाय।',
-        'जो कोई जन भक्ति करे, शोभा बरनि न जाय।।'
+ 'भक्ति महल बहु ऊंच है, दूरहि ते दरशाय।',
+ 'जो कोई जन भक्ति करे, शोभा बरनि न जाय।।'
       ],
       pb: [
         devanagariToGurmukhi('भक्ति महल बहु ऊंच है, दूरहि ते दरशाय।'),
         devanagariToGurmukhi('जो कोई जन भक्ति करे, शोभा बरनि न जाय।।')
       ],
       en: [
-        'Bhakti mahal bahu oonch hai, doorahi te darashaay.',
-        'Jo koee jan bhakti kare, shobha barani na jaay.'
+ 'Bhakti mahal bahu oonch hai, doorahi te darashaay.',
+ 'Jo koee jan bhakti kare, shobha barani na jaay.'
       ]
     },
     bhavarth: {
@@ -352,16 +352,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'भक्तन की यह रीति है, बंधे करे जो भाव।',
-        'परमारथ के कारने, यह तन रहो कि जाव।।'
+ 'भक्तन की यह रीति है, बंधे करे जो भाव।',
+ 'परमारथ के कारने, यह तन रहो कि जाव।।'
       ],
       pb: [
         devanagariToGurmukhi('भक्तन की यह रीति है, बंधे करे जो भाव।'),
         devanagariToGurmukhi('परमारथ के कारने, यह तन रहो कि जाव।।')
       ],
       en: [
-        'Bhaktan kee yah reeti hai, bandhe kare jo bhaav.',
-        'Paramaarath ke kaarane, yah tan raho ki jaav.'
+ 'Bhaktan kee yah reeti hai, bandhe kare jo bhaav.',
+ 'Paramaarath ke kaarane, yah tan raho ki jaav.'
       ]
     },
     bhavarth: {
@@ -375,16 +375,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'भक्ति बिना नहिं निस्तरै, लाख करै जो कोय।',
-        'शब्द सनेही ह्वै रहै, घर को पहुंचे सोय।।'
+ 'भक्ति बिना नहिं निस्तरै, लाख करै जो कोय।',
+ 'शब्द सनेही ह्वै रहै, घर को पहुंचे सोय।।'
       ],
       pb: [
         devanagariToGurmukhi('भक्ति बिना नहिं निस्तरै, लाख करै जो कोय।'),
         devanagariToGurmukhi('शब्द सनेही ह्वै रहै, घर को पहुंचे सोय।।')
       ],
       en: [
-        'Bhakti bina nahin nistarai, laakh karai jo koy.',
-        'Shabad sanehee hvai rahai, ghar ko pahunche soy.'
+ 'Bhakti bina nahin nistarai, laakh karai jo koy.',
+ 'Shabad sanehee hvai rahai, ghar ko pahunche soy.'
       ]
     },
     bhavarth: {
@@ -398,16 +398,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'भक्ति कठिन अति दुर्लभ, भेष सुगम नित सोय।',
-        'भक्ति जु न्यारी भेष से, यह जानै सब कोय।।'
+ 'भक्ति कठिन अति दुर्लभ, भेष सुगम नित सोय।',
+ 'भक्ति जु न्यारी भेष से, यह जानै सब कोय।।'
       ],
       pb: [
         devanagariToGurmukhi('भक्ति कठिन अति दुर्लभ, भेष सुगम नित सोय।'),
         devanagariToGurmukhi('भक्ति जु न्यारी भेष से, यह जानै सब कोय।।')
       ],
       en: [
-        'Bhakti kathin ati durlabh, bhesh sugam nit soy.',
-        'Bhakti ju nyaaree bhesh se, yah jaanai sab koy.'
+ 'Bhakti kathin ati durlabh, bhesh sugam nit soy.',
+ 'Bhakti ju nyaaree bhesh se, yah jaanai sab koy.'
       ]
     },
     bhavarth: {
@@ -421,16 +421,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'भक्ति-बीज पलटै नहीं, जो जुग जाय अनन्त।',
-        'ऊंच नीच घर अवतरै, होय सन्त का सन्त।।'
+ 'भक्ति-बीज पलटै नहीं, जो जुग जाय अनन्त।',
+ 'ऊंच नीच घर अवतरै, होय सन्त का सन्त।।'
       ],
       pb: [
         devanagariToGurmukhi('भक्ति-बीज पलटै नहीं, जो जुग जाय अनन्त।'),
         devanagariToGurmukhi('ऊंच नीच घर अवतरै, होय सन्त का सन्त।।')
       ],
       en: [
-        'Bhakti-beej paltai nahin, jo jug jaay anant.',
-        'Oonch neech ghar avatarai, hoy sant ka sant.'
+ 'Bhakti-beej paltai nahin, jo jug jaay anant.',
+ 'Oonch neech ghar avatarai, hoy sant ka sant.'
       ]
     },
     bhavarth: {
@@ -444,16 +444,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'देखा देखी भक्ति का, कबहुं न चढ़सी रंग।',
-        'विपत्ति पड़े यों छाड़सी, केचुलि तजत भुजंग।।'
+ 'देखा देखी भक्ति का, कबहुं न चढ़सी रंग।',
+ 'विपत्ति पड़े यों छाड़सी, केचुलि तजत भुजंग।।'
       ],
       pb: [
         devanagariToGurmukhi('देखा देखी भक्ति का, कबहुं न चढ़सी रंग।'),
         devanagariToGurmukhi('विपत्ति पड़े यों छाड़सी, केचुलि तजत भुजंग।।')
       ],
       en: [
-        'Dekha dekhee bhakti ka, kabahun na chadhasee rang.',
-        'Vipatti pade yon chhaadassee, kechuli tajat bhujang.'
+ 'Dekha dekhee bhakti ka, kabahun na chadhasee rang.',
+ 'Vipatti pade yon chhaadassee, kechuli tajat bhujang.'
       ]
     },
     bhavarth: {
@@ -467,16 +467,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'आरत है गुरु भक्ति करु, सब कारज सिध होय।',
-        'करम जाल भौजाल में, भक्त फंसै नहिं कोय।।'
+ 'आरत है गुरु भक्ति करु, सब कारज सिध होय।',
+ 'करम जाल भौजाल में, भक्त फंसै नहिं कोय।।'
       ],
       pb: [
         devanagariToGurmukhi('आरत है गुरु भक्ति करु, सब कारज सिध होय।'),
         devanagariToGurmukhi('करम जाल भौजाल में, भक्त फंसै नहिं कोय।।')
       ],
       en: [
-        'Aarat hai guru bhakti karu, sab kaaraj sidh hoy.',
-        'Karam jaal bhaujaal mein, bhakt phansai nahin koy.'
+ 'Aarat hai guru bhakti karu, sab kaaraj sidh hoy.',
+ 'Karam jaal bhaujaal mein, bhakt phansai nahin koy.'
       ]
     },
     bhavarth: {
@@ -490,16 +490,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'भक्ति दुहेली गुरुन की, नहिं कायर का काम।',
-        'सीस उतारे हाथ सों, ताहि मिलै निज धाम।।'
+ 'भक्ति दुहेली गुरुन की, नहिं कायर का काम।',
+ 'सीस उतारे हाथ सों, ताहि मिलै निज धाम।।'
       ],
       pb: [
         devanagariToGurmukhi('भक्ति दुहेली गुरुन की, नहिं कायर का काम।'),
         devanagariToGurmukhi('सीस उतारे हाथ सों, ताहि मिलै निज धाम।।')
       ],
       en: [
-        'Bhakti duhelee gurun kee, nahin kaayar ka kaam.',
-        'Sees utaare haath son, taahi milai nij dhaam.'
+ 'Bhakti duhelee gurun kee, nahin kaayar ka kaam.',
+ 'Sees utaare haath son, taahi milai nij dhaam.'
       ]
     },
     bhavarth: {
@@ -513,16 +513,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'भक्ति जु सीढ़ी मुक्ति की, चढ़े भक्त हरषाय।',
-        'और न कोई चढ़ि सकै, निज मन समझो आय।।'
+ 'भक्ति जु सीढ़ी मुक्ति की, चढ़े भक्त हरषाय।',
+ 'और न कोई चढ़ि सकै, निज मन समझो आय।।'
       ],
       pb: [
         devanagariToGurmukhi('भक्ति जु सीढ़ी मुक्ति की, चढ़े भक्त हरषाय।'),
         devanagariToGurmukhi('और न कोई चढ़ि सकै, निज मन समझो आय।।')
       ],
       en: [
-        'Bhakti ju seedhee mukti kee, chadhe bhakt harashaay.',
-        'Aur na koee chadhi sakai, nij man samajho aay.'
+ 'Bhakti ju seedhee mukti kee, chadhe bhakt harashaay.',
+ 'Aur na koee chadhi sakai, nij man samajho aay.'
       ]
     },
     bhavarth: {
@@ -536,16 +536,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'भक्ति सोई जो भाव सों, इक मन चित को राख।',
-        'सांच शील सो खेलिए, मैं तें दोऊ नाख।।'
+ 'भक्ति सोई जो भाव सों, इक मन चित को राख।',
+ 'सांच शील सो खेलिए, मैं तें दोऊ नाख।।'
       ],
       pb: [
         devanagariToGurmukhi('भक्ति सोई जो भाव सों, इक मन चित को राख।'),
         devanagariToGurmukhi('सांच शील सो खेलिए, मैं तें दोऊ नाख।।')
       ],
       en: [
-        'Bhakti soee jo bhaav son, ik man chit ko raakh.',
-        'Saanch sheel so kheliye, main te doou naakh.'
+ 'Bhakti soee jo bhaav son, ik man chit ko raakh.',
+ 'Saanch sheel so kheliye, main te doou naakh.'
       ]
     },
     bhavarth: {
@@ -559,16 +559,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'भक्ति निसैनी मुक्ति की, संत चढ़े सब धाय।',
-        'जिन जिन मन आलस किया, जनम जनम पछिताय।।'
+ 'भक्ति निसैनी मुक्ति की, संत चढ़े सब धाय।',
+ 'जिन जिन मन आलस किया, जनम जनम पछिताय।।'
       ],
       pb: [
         devanagariToGurmukhi('भक्ति निसैनी मुक्ति की, संत चढ़े सब धाय।'),
         devanagariToGurmukhi('जिन जिन मन आलस किया, जनम जनम पछिताय।।')
       ],
       en: [
-        'Bhakti nisainee mukti kee, sant chadhe sab dhaay.',
-        'Jin jin man aalas kiya, janam janam pachhitaay.'
+ 'Bhakti nisainee mukti kee, sant chadhe sab dhaay.',
+ 'Jin jin man aalas kiya, janam janam pachhitaay.'
       ]
     },
     bhavarth: {
@@ -582,16 +582,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'भक्ति पंथ बहु कठिन है, रती न चालै खोट।',
-        'निराधार का खेल है, अधर थार की चोट।।'
+ 'भक्ति पंथ बहु कठिन है, रती न चालै खोट।',
+ 'निराधार का खेल है, अधर थार की चोट।।'
       ],
       pb: [
         devanagariToGurmukhi('भक्ति पंथ बहु कठिन है, रती न चालै खोट।'),
         devanagariToGurmukhi('निराधार का खेल है, अधर थार की चोट।।')
       ],
       en: [
-        'Bhakti panth bahu kathin hai, ratee na chaalai khot.',
-        'Niraadhaar ka khel hai, adhar thaar kee chot.'
+ 'Bhakti panth bahu kathin hai, ratee na chaalai khot.',
+ 'Niraadhaar ka khel hai, adhar thaar kee chot.'
       ]
     },
     bhavarth: {
@@ -605,16 +605,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'भक्ति गेंद चौगान की, भावै कोइ लै जाय।',
-        'कहैं कबीर कछु भेद नहिं, कहां रंक कहं राय।।'
+ 'भक्ति गेंद चौगान की, भावै कोइ लै जाय।',
+ 'कहैं कबीर कछु भेद नहिं, कहां रंक कहं राय।।'
       ],
       pb: [
         devanagariToGurmukhi('भक्ति गेंद चौगान की, भावै कोइ लै जाय।'),
         devanagariToGurmukhi('कहैं कबीर कछु भेद नहिं, कहां रंक कहं राय।।')
       ],
       en: [
-        'Bhakti gend chaugaan kee, bhaavai koee lai jaay.',
-        'Kahain kabeer kachhu bhed naheen, kahaan rank kahaan raay.'
+ 'Bhakti gend chaugaan kee, bhaavai koee lai jaay.',
+ 'Kahain kabeer kachhu bhed naheen, kahaan rank kahaan raay.'
       ]
     },
     bhavarth: {
@@ -628,16 +628,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'कबीर गुरु की भक्ति बिन, धिक जीवन संसार।',
-        'धूवां का सा धौरहरा, बिनसत लगे न बार।।'
+ 'कबीर गुरु की भक्ति बिन, धिक जीवन संसार।',
+ 'धूवां का सा धौरहरा, बिनसत लगे न बार।।'
       ],
       pb: [
         devanagariToGurmukhi('कबीर गुरु की भक्ति बिन, धिक जीवन संसार।'),
         devanagariToGurmukhi('धूवां का सा धौरहरा, बिनसत लगे न बार।।')
       ],
       en: [
-        'Kabeer guru kee bhakti bin, dhik jeevan sansaar.',
-        'Dhoovaan ka sa dhaurahara, binsat laage na baar.'
+ 'Kabeer guru kee bhakti bin, dhik jeevan sansaar.',
+ 'Dhoovaan ka sa dhaurahara, binsat laage na baar.'
       ]
     },
     bhavarth: {
@@ -651,16 +651,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'भक्ति दुवारा सांकरा, राई दशवें भाय।',
-        'मन तो मैंगल होय रहा, कैसे आवै जाय।।'
+ 'भक्ति दुवारा सांकरा, राई दशवें भाय।',
+ 'मन तो मैंगल होय रहा, कैसे आवै जाय।।'
       ],
       pb: [
         devanagariToGurmukhi('भक्ति दुवारा सांकरा, राई दशवें भाय।'),
         devanagariToGurmukhi('मन तो मैंगल होय रहा, कैसे आवै जाय।।')
       ],
       en: [
-        'Bhakti duvaara saankara, raaee dashaven bhaay.',
-        'Man to maigal hoy raha, kaise aavai jaay.'
+ 'Bhakti duvaara saankara, raaee dashaven bhaay.',
+ 'Man to maigal hoy raha, kaise aavai jaay.'
       ]
     },
     bhavarth: {
@@ -674,16 +674,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'टोटे में भक्ति करै, ताका नाम सपूत।',
-        'मायाधारी मसखरैं, केते गये अऊत।।'
+ 'टोटे में भक्ति करै, ताका नाम सपूत।',
+ 'मायाधारी मसखरैं, केते गये अऊत।।'
       ],
       pb: [
         devanagariToGurmukhi('टोटे में भक्ति करै, ताका नाम सपूत।'),
         devanagariToGurmukhi('मायाधारी मसखरैं, केते गये अऊत।।')
       ],
       en: [
-        'Tote mein bhakti karai, taaka naam sapoot.',
-        'Maayaadhaaree masakhrain, kete gaye aut.'
+ 'Tote mein bhakti karai, taaka naam sapoot.',
+ 'Maayaadhaaree masakhrain, kete gaye aut.'
       ]
     },
     bhavarth: {
@@ -697,16 +697,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'भक्ति-भक्ति सब कोई कहै, भक्ति न जाने भेव।',
-        'परण भक्ति जब मिलै, कृपा करै गुरुदेव ।।'
+ 'भक्ति-भक्ति सब कोई कहै, भक्ति न जाने भेव।',
+ 'परण भक्ति जब मिलै, कृपा करै गुरुदेव ।।'
       ],
       pb: [
         devanagariToGurmukhi('भक्ति-भक्ति सब कोई कहै, भक्ति न जाने भेव।'),
         devanagariToGurmukhi('परण भक्ति जब मिलै, कृपा करै गुरुदेव ।।')
       ],
       en: [
-        'Bhakti-bhakti sab koee kahai, bhakti na jaane bhev.',
-        'Paran bhakti jab milai, kripa karai gurudev.'
+ 'Bhakti-bhakti sab koee kahai, bhakti na jaane bhev.',
+ 'Paran bhakti jab milai, kripa karai gurudev.'
       ]
     },
     bhavarth: {
@@ -720,16 +720,16 @@ export const SAKHI_SANGRAH_ANG_12_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'कबीर गुरु की भक्ति करु, तज विषया रस चौंज।',
-        'बार-बार नहिं पाइये, मानुष जनम की मौज।।'
+ 'कबीर गुरु की भक्ति करु, तज विषया रस चौंज।',
+ 'बार-बार नहिं पाइये, मानुष जनम की मौज।।'
       ],
       pb: [
         devanagariToGurmukhi('कबीर गुरु की भक्ति करु, तज विषया रस चौंज।'),
         devanagariToGurmukhi('बार-बार नहिं पाइये, मानुष जनम की मौज।।')
       ],
       en: [
-        'Kabeer guru kee bhakti karu, taj vishaya ras chaunj.',
-        'Baar-baar nahin paaiye, maanush janam kee mauj.'
+ 'Kabeer guru kee bhakti karu, taj vishaya ras chaunj.',
+ 'Baar-baar nahin paaiye, maanush janam kee mauj.'
       ]
     },
     bhavarth: {

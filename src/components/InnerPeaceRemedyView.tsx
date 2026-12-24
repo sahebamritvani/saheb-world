@@ -86,35 +86,35 @@ export const InnerPeaceRemedyView: React.FC<InnerPeaceRemedyProps> = ({ onClose 
   const currentRemedy = REMEDIES_DATA.find((r) => r.category === selectedCategory) || REMEDIES_DATA[0];
 
   return (
-    <div className="max-w-3xl mx-auto p-4 sm:p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-700 dark:text-amber-300">
-            <Heart className="w-5 h-5" />
-          </div>
-          <div>
-            <h1 className="text-lg sm:text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="max-w-3xl mx-auto p-4 sm:p-6 space-y-6">
+ <div className="flex items-center justify-between">
+ <div className="flex items-center gap-3">
+ <div className="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-700 dark:text-amber-300">
+ <Heart className="w-5 h-5" />
+ </div>
+ <div>
+ <h1 className="text-lg sm:text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
               {language === 'pb' ? 'ਕ੍ਰੋਧ, ਭੈ, ਚਿੰਤਾ ਤੇ ਅਹੰਕਾਰ ਨਿਵਾਰਣ ਬਾਣੀ' : language === 'en' ? 'Inner Peace Remedy Vani' : 'क्रोध, भय, चिंता व अहंकार निवारण वाणी'}
-            </h1>
-            <p className="text-xs font-serif opacity-80">
+ </h1>
+ <p className="text-xs font-serif opacity-80">
               {language === 'pb' ? 'ਮਾਨਸਿਕ ਅਸ਼ਾਂਤੀ ਤੇ ਨਕਾਰਾਤਮਕ ਭਾਵਾਂ ਲਈ ਤੁਰੰਤ ਰਾਹਤ ਬਾਣੀ' : language === 'en' ? 'Instant emotional state selector with targeted comforting Sakhis and calming reflection' : 'भावनात्मक असंतुलन, क्रोध व चिंता निवारण हेतु सतगुरु की पावन सात्विक सांत्वना'}
-            </p>
-          </div>
-        </div>
+ </p>
+ </div>
+ </div>
         {onClose && (
-          <button
+ <button
             onClick={onClose}
             className="px-3 py-1.5 rounded-xl border text-xs font-bold font-serif flex items-center gap-1.5 hover:bg-amber-500/10 cursor-pointer"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>वापस</span>
-          </button>
+ <ArrowLeft className="w-4 h-4" />
+ <span>वापस</span>
+ </button>
         )}
-      </div>
+ </div>
 
-      <div className="flex gap-2 overflow-x-auto pb-1">
+ <div className="flex gap-2 overflow-x-auto pb-1">
         {REMEDIES_DATA.map((r) => (
-          <button
+ <button
             key={r.category}
             onClick={() => setSelectedCategory(r.category)}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold font-serif border whitespace-nowrap transition cursor-pointer ${
@@ -122,34 +122,34 @@ export const InnerPeaceRemedyView: React.FC<InnerPeaceRemedyProps> = ({ onClose 
             }`}
           >
             {r.label[language] || r.label.hi}
-          </button>
+ </button>
         ))}
-      </div>
+ </div>
 
       {currentRemedy && (
-        <div
+ <div
           className="p-6 sm:p-8 rounded-3xl border-2 space-y-6 shadow-md"
           style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
         >
-          <div className="space-y-3">
-            <span className="px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/20 text-amber-900 dark:text-amber-200">
+ <div className="space-y-3">
+ <span className="px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/20 text-amber-900 dark:text-amber-200">
               {currentRemedy.label[language] || currentRemedy.label.hi}
-            </span>
-            <p className="text-base sm:text-lg font-bold font-serif leading-relaxed" style={{ color: theme.sacredMaroon }}>
+ </span>
+ <p className="text-base sm:text-lg font-bold font-serif leading-relaxed" style={{ color: theme.sacredMaroon }}>
               &quot;{currentRemedy.verse[language] || currentRemedy.verse.hi}&quot;
-            </p>
-          </div>
+ </p>
+ </div>
 
-          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-1.5">
-            <span className="text-xs font-black font-serif text-emerald-800 dark:text-emerald-300">
+ <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-1.5">
+ <span className="text-xs font-black font-serif text-emerald-800 dark:text-emerald-300">
               🌿 मानसिक शांति व समाधान:
-            </span>
-            <p className="text-xs sm:text-sm font-serif leading-relaxed opacity-90" style={{ color: theme.textPrimary }}>
+ </span>
+ <p className="text-xs sm:text-sm font-serif leading-relaxed opacity-90" style={{ color: theme.textPrimary }}>
               {currentRemedy.remedy[language] || currentRemedy.remedy.hi}
-            </p>
-          </div>
-        </div>
+ </p>
+ </div>
+ </div>
       )}
-    </div>
+ </div>
   );
 };

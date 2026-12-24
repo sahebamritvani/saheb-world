@@ -60,20 +60,20 @@ export const FloatingAutoScrollBar: React.FC<FloatingAutoScrollBarProps> = ({
           inhale: 'ਸੁਆਸ ਭਰੋ • 4s',
           hold: 'ਰੋਕੋ • 4s',
           exhale: 'ਛੱਡੋ • 4s',
-          'hold-out': 'ਸ਼ਾਂਤ • 4s',
+ 'hold-out': 'ਸ਼ਾਂਤ • 4s',
         }
       : language === 'en'
       ? {
           inhale: 'Inhale • 4s',
           hold: 'Hold • 4s',
           exhale: 'Exhale • 4s',
-          'hold-out': 'Calm • 4s',
+ 'hold-out': 'Calm • 4s',
         }
       : {
           inhale: 'श्वास भरें • 4s',
           hold: 'रोकें • 4s',
           exhale: 'छोड़ें • 4s',
-          'hold-out': 'शांत • 4s',
+ 'hold-out': 'शांत • 4s',
         };
 
   const nextChapterText =
@@ -86,7 +86,7 @@ export const FloatingAutoScrollBar: React.FC<FloatingAutoScrollBarProps> = ({
       : null;
 
   return (
-    <div
+ <div
       id="global-mode7-topbar"
       role="region"
       aria-label={
@@ -99,7 +99,7 @@ export const FloatingAutoScrollBar: React.FC<FloatingAutoScrollBarProps> = ({
       style={{ top: `${topOffsetPx}px` }}
       className="fixed left-1/2 -translate-x-1/2 z-[160] flex flex-col items-center gap-1 max-w-[calc(100vw-16px)] pointer-events-none print:hidden"
     >
-      <div
+ <div
         style={{
           backgroundColor: isDarkMode ? 'rgba(28, 20, 15, 0.96)' : 'rgba(253, 248, 238, 0.96)',
           borderColor: theme.accentGold,
@@ -108,7 +108,7 @@ export const FloatingAutoScrollBar: React.FC<FloatingAutoScrollBarProps> = ({
         className="pointer-events-auto rounded-2xl border-2 shadow-xl backdrop-blur-md px-2 sm:px-2.5 py-1 flex items-center gap-1 sm:gap-1.5"
       >
         {/* Play / Pause Toggle */}
-        <button
+ <button
           type="button"
           id="mode7-play-pause-btn"
           onClick={() => {
@@ -133,11 +133,11 @@ export const FloatingAutoScrollBar: React.FC<FloatingAutoScrollBarProps> = ({
           aria-label={isPaused ? 'Resume Auto-Scroll' : 'Pause Auto-Scroll'}
         >
           {isPaused ? <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Pause className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
-        </button>
+ </button>
 
         {/* Speed Stepper: - [0.2x..5x] + */}
-        <div className="flex items-center gap-0.5 sm:gap-1">
-          <button
+ <div className="flex items-center gap-0.5 sm:gap-1">
+ <button
             type="button"
             id="mode7-speed-down-btn"
             disabled={!canSlowDown}
@@ -147,18 +147,18 @@ export const FloatingAutoScrollBar: React.FC<FloatingAutoScrollBarProps> = ({
             title={language === 'pb' ? 'ਹੌਲੀ ਕਰੋ' : language === 'en' ? 'Slower' : 'धीमा करें'}
             aria-label="Decrease auto-scroll speed"
           >
-            <Minus className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-          </button>
+ <Minus className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+ </button>
 
-          <span
+ <span
             id="mode7-speed-badge"
             style={{ color: theme.sacredMaroon }}
             className="px-1.5 py-0.5 text-[11px] sm:text-xs font-mono font-black tabular-nums min-w-[36px] text-center select-none"
           >
             {speed}x
-          </span>
+ </span>
 
-          <button
+ <button
             type="button"
             id="mode7-speed-up-btn"
             disabled={!canSpeedUp}
@@ -168,13 +168,13 @@ export const FloatingAutoScrollBar: React.FC<FloatingAutoScrollBarProps> = ({
             title={language === 'pb' ? 'ਤੇਜ਼ ਕਰੋ' : language === 'en' ? 'Faster' : 'तेज़ करें'}
             aria-label="Increase auto-scroll speed"
           >
-            <Plus className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-          </button>
-        </div>
+ <Plus className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+ </button>
+ </div>
 
         {/* Breathing Guide Toggle / Indicator */}
         {onToggleBreathing && (
-          <button
+ <button
             type="button"
             id="mode7-breathing-toggle-btn"
             onClick={() => {
@@ -196,13 +196,13 @@ export const FloatingAutoScrollBar: React.FC<FloatingAutoScrollBarProps> = ({
             }
             aria-pressed={isBreathingActive}
           >
-            <span aria-hidden="true">🌬️</span>
-            <span>{language === 'pb' ? 'ਸੁਆਸ' : language === 'en' ? 'Breath' : 'श्वास'}</span>
-          </button>
+ <span aria-hidden="true">🌬️</span>
+ <span>{language === 'pb' ? 'ਸੁਆਸ' : language === 'en' ? 'Breath' : 'श्वास'}</span>
+ </button>
         )}
 
         {/* Close Mode #7 & Return to Mode #1 */}
-        <button
+ <button
           type="button"
           id="mode7-close-btn"
           onClick={() => {
@@ -219,34 +219,34 @@ export const FloatingAutoScrollBar: React.FC<FloatingAutoScrollBarProps> = ({
           }
           aria-label="Close Mode 7 Auto-Scroll"
         >
-          <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-        </button>
-      </div>
+ <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+ </button>
+ </div>
 
       {/* Non-intrusive Compact Breathing Guide & 3s Next-Chapter Countdown Strip */}
       {(isBreathingActive || nextChapterText) && (
-        <div className="pointer-events-none flex flex-wrap items-center justify-center gap-1.5">
+ <div className="pointer-events-none flex flex-wrap items-center justify-center gap-1.5">
           {isBreathingActive && (
-            <div
+ <div
               id="mode7-breathing-phase-pill"
               className="rounded-full bg-teal-900/90 text-teal-50 border border-teal-400/50 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-serif font-bold shadow-md backdrop-blur-md flex items-center gap-1.5"
             >
-              <Wind className="w-3 h-3 text-teal-300 animate-pulse shrink-0" />
-              <span>{breathLabels[breathPhase]}</span>
-            </div>
+ <Wind className="w-3 h-3 text-teal-300 animate-pulse shrink-0" />
+ <span>{breathLabels[breathPhase]}</span>
+ </div>
           )}
 
           {nextChapterText && (
-            <div
+ <div
               id="mode7-next-chapter-indicator"
               className="rounded-full bg-[#6B1D1D]/95 text-amber-100 border border-amber-400/60 px-3 py-0.5 text-[10px] sm:text-[11px] font-serif font-bold shadow-md backdrop-blur-md flex items-center gap-1.5 animate-pulse"
             >
-              <span>📖</span>
-              <span>{nextChapterText}</span>
-            </div>
+ <span>📖</span>
+ <span>{nextChapterText}</span>
+ </div>
           )}
-        </div>
+ </div>
       )}
-    </div>
+ </div>
   );
 };

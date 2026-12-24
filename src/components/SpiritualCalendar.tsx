@@ -88,20 +88,20 @@ function saveCheckInsToStorage(next: SadhnaCheckInMap): void {
 
 // Custom Full Moon icon (पूर्णिमा - Glowing Golden Orb)
 const FullMoonIcon: React.FC<{ className?: string }> = ({ className = 'w-3.5 h-3.5' }) => (
-  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.5">
-    <circle cx="12" cy="12" r="9" className="fill-amber-400 stroke-amber-500" />
-    <circle cx="9" cy="9" r="1.5" className="fill-amber-100 opacity-80 stroke-none" />
-    <circle cx="15" cy="14" r="2" className="fill-amber-100 opacity-70 stroke-none" />
-    <circle cx="13" cy="8" r="1" className="fill-amber-100 opacity-70 stroke-none" />
-  </svg>
+ <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.5">
+ <circle cx="12" cy="12" r="9" className="fill-amber-400 stroke-amber-500" />
+ <circle cx="9" cy="9" r="1.5" className="fill-amber-100 opacity-80 stroke-none" />
+ <circle cx="15" cy="14" r="2" className="fill-amber-100 opacity-70 stroke-none" />
+ <circle cx="13" cy="8" r="1" className="fill-amber-100 opacity-70 stroke-none" />
+ </svg>
 );
 
 // Custom No Moon / New Moon icon (अमावस्या)
 const NoMoonIcon: React.FC<{ className?: string }> = ({ className = 'w-3.5 h-3.5' }) => (
-  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.75">
-    <circle cx="12" cy="12" r="9" className="fill-slate-800 stroke-slate-500" />
-    <circle cx="12" cy="12" r="7" stroke="currentColor" strokeDasharray="2 2" className="stroke-slate-400 opacity-60" />
-  </svg>
+ <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.75">
+ <circle cx="12" cy="12" r="9" className="fill-slate-800 stroke-slate-500" />
+ <circle cx="12" cy="12" r="7" stroke="currentColor" strokeDasharray="2 2" className="stroke-slate-400 opacity-60" />
+ </svg>
 );
 
 interface SpiritualCalendarProps {
@@ -567,15 +567,15 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
       weekday: 'short',
     });
     return (
-      <button
+ <button
         type="button"
         onClick={() => jumpToDate(dateStr)}
         className="w-full py-1 rounded-lg hover:bg-amber-500/15 transition cursor-pointer flex flex-col items-center leading-tight tabular-nums"
         title={dateStr}
       >
-        <span className="text-[11px] sm:text-sm font-black text-amber-950 dark:text-amber-200">{day}</span>
-        <span className="text-[9px] sm:text-[10px] opacity-65">{dayName}</span>
-      </button>
+ <span className="text-[11px] sm:text-sm font-black text-amber-950 dark:text-amber-200">{day}</span>
+ <span className="text-[9px] sm:text-[10px] opacity-65">{dayName}</span>
+ </button>
     );
   };
 
@@ -588,21 +588,21 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
   void baseEventsBackupRef;
 
   return (
-    <motion.div
+ <motion.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 12 }}
       className="max-w-6xl mx-auto px-2.5 sm:px-6 py-4 sm:py-6 space-y-5 pb-28 select-none"
     >
       {/* Top Sadhna Panchang Header */}
-      <div
+ <div
         style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
         className="rounded-3xl border-2 shadow-xl p-4 sm:p-6 relative overflow-hidden space-y-4"
       >
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-amber-500/80 bg-[#FFFDF8] shadow-md shrink-0">
-              <img
+ <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+ <div className="flex items-center gap-3.5 min-w-0">
+ <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-amber-500/80 bg-[#FFFDF8] shadow-md shrink-0">
+ <img
                 src={OFFICIAL_LOGO_URL}
                 onError={(e) => {
                   e.currentTarget.src = '/images/saheb_world_logo_main.webp';
@@ -610,28 +610,28 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
                 alt="Saheb World"
                 className="w-full h-full object-cover scale-[1.03]"
               />
-            </div>
+ </div>
 
-            <div className="space-y-1 min-w-0">
-              <div className="flex flex-wrap items-center gap-1.5 text-xs font-serif font-bold text-amber-800 dark:text-amber-300">
-                <span>
+ <div className="space-y-1 min-w-0">
+ <div className="flex flex-wrap items-center gap-1.5 text-xs font-serif font-bold text-amber-800 dark:text-amber-300">
+ <span>
                   {language === 'pb'
                     ? 'ਸਾਹੇਬ ਜੰਤਰੀ ਤੇ ਸਾਧਨਾ ਪੰਚਾਂਗ'
                     : language === 'en'
                     ? 'Saheb Jantri & Sadhna Panchang'
                     : 'साहेब जंत्री एवं साधना पंचांग'}
-                </span>
-                <span aria-hidden="true">·</span>
-                <span className="tabular-nums">
+ </span>
+ <span aria-hidden="true">·</span>
+ <span className="tabular-nums">
                   {language === 'pb' ? 'ਸੰਮਤ ੨੦੮੨-੮੩' : language === 'en' ? 'Samvat 2082-83' : 'संवत् २०८२-८३'}
-                </span>
-                <span aria-hidden="true">·</span>
-                <span>
+ </span>
+ <span aria-hidden="true">·</span>
+ <span>
                   {language === 'pb' ? 'ਆਫ਼ਲਾਈਨ' : language === 'en' ? 'Offline' : 'पूर्णतः ऑफ़लाइन'}
-                </span>
-              </div>
+ </span>
+ </div>
 
-              <h1
+ <h1
                 style={{ color: theme.sacredMaroon }}
                 className="text-xl sm:text-3xl font-black font-serif tracking-tight leading-tight"
               >
@@ -640,58 +640,58 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
                   : language === 'en'
                   ? 'Saheb Jantri & Sadhna Panchang'
                   : 'साहेब जंत्री एवं साधना पंचांग'}
-              </h1>
+ </h1>
 
-              <p className="text-xs sm:text-sm font-serif" style={{ color: theme.textSecondary }}>
+ <p className="text-xs sm:text-sm font-serif" style={{ color: theme.textSecondary }}>
                 {language === 'pb'
                   ? 'ਪੂਰਨਮਾਸ਼ੀ, ਮੱਸਿਆ, ਸੰਗਰਾਂਦ, ਏਕਾਦਸ਼ੀ, ਕਬੀਰ ਪੁਰਬ ਅਤੇ ਨਿੱਤ-ਪਾਠ ਸੰਕਲਪ'
                   : language === 'en'
                   ? 'Purnima, Amavasya, Sangrand, Ekadashi, Satguru Kabir Parvs & Daily Nitya-Path Check-In'
                   : 'पूर्णिमा, अमावस्या, संग्रांद, एकादशी, सतगुरु कबीर पर्व एवं दैनिक नित्य-पाठ संकल्प'}
-              </p>
-            </div>
-          </div>
+ </p>
+ </div>
+ </div>
 
           {/* Direct Quick Link to Slot #1 Section 4 (Poono Mahatmya Path) */}
-          <div className="flex flex-col items-stretch sm:items-end gap-1.5 w-full sm:w-auto shrink-0">
-            <button
+ <div className="flex flex-col items-stretch sm:items-end gap-1.5 w-full sm:w-auto shrink-0">
+ <button
               type="button"
               id="jantri-open-poono-mahatmya-btn"
               onClick={openPoonoMahatmyaPath}
               className="min-h-[44px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white text-xs sm:text-sm font-black font-serif shadow-md transition cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap"
             >
-              <FullMoonIcon className="w-4 h-4 shrink-0" />
-              <span>
+ <FullMoonIcon className="w-4 h-4 shrink-0" />
+ <span>
                 {language === 'pb'
                   ? 'ਪੂਨੋ ਮਹਾਤਮਯ ਪਾਠ ਖੋਲ੍ਹੋ'
                   : language === 'en'
                   ? 'Open Poono Mahatmya Path'
                   : 'पूनो महात्म्य पाठ खोलें'}
-              </span>
-              <ArrowRight className="w-4 h-4 shrink-0" />
-            </button>
+ </span>
+ <ArrowRight className="w-4 h-4 shrink-0" />
+ </button>
             {activeMonthPurnima && (
-              <button
+ <button
                 type="button"
                 onClick={() => jumpToDate(activeMonthPurnima.date)}
                 className="text-[11px] font-serif font-bold text-amber-800 dark:text-amber-300 hover:underline cursor-pointer text-center sm:text-right tabular-nums"
               >
                 🌕 {monthNames[language][month]} {language === 'pb' ? 'ਪੂਰਨਮਾਸ਼ੀ:' : language === 'en' ? 'Purnima:' : 'पूर्णिमा:'}{' '}
                 {parseDateKey(activeMonthPurnima.date).getDate()} {monthNames[language][month]}
-              </button>
+ </button>
             )}
-          </div>
-        </div>
+ </div>
+ </div>
 
         {panchangOpenFeedback && (
-          <div className="p-2.5 rounded-xl border border-amber-500/40 bg-amber-500/15 text-xs font-bold font-serif text-amber-950 dark:text-amber-200 text-center">
+ <div className="p-2.5 rounded-xl border border-amber-500/40 bg-amber-500/15 text-xs font-bold font-serif text-amber-950 dark:text-amber-200 text-center">
             {panchangOpenFeedback}
-          </div>
+ </div>
         )}
 
         {/* Two Highlighted Major Parv Shortcut Cards (Tappable to jump to date) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
-          <button
+ <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
+ <button
             type="button"
             onClick={() => jumpToDate('2026-05-30')}
             style={{
@@ -702,35 +702,35 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
             }}
             className="p-4 rounded-2xl border-2 shadow-xs space-y-1.5 text-left hover:brightness-98 active:scale-[0.99] transition cursor-pointer"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="font-black font-serif text-amber-800 dark:text-amber-300">
+ <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+ <span className="font-black font-serif text-amber-800 dark:text-amber-300">
                 🌕 {language === 'pb' ? 'ਪਰਮ ਪ੍ਰਗਟ ਦਿਵਸ' : language === 'en' ? 'Sacred Manifestation' : 'परम प्राकट्य दिवस'}
-              </span>
-              <span className="font-mono font-bold text-amber-900 dark:text-amber-200 text-xs tabular-nums">
+ </span>
+ <span className="font-mono font-bold text-amber-900 dark:text-amber-200 text-xs tabular-nums">
                 {language === 'pb'
                   ? '੩੦ ਮਈ ੨੦੨੬ · ਜੇਠ ਪੂਰਨਮਾਸ਼ੀ'
                   : language === 'en'
                   ? '30 May 2026 · Jyeshtha Purnima'
                   : '३० मई २०२६ · ज्येष्ठ पूर्णिमा'}
-              </span>
-            </div>
-            <h3 style={{ color: theme.sacredMaroon }} className="text-base sm:text-lg font-black font-serif">
+ </span>
+ </div>
+ <h3 style={{ color: theme.sacredMaroon }} className="text-base sm:text-lg font-black font-serif">
               {language === 'pb'
                 ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਪ੍ਰਗਟ ਦਿਵਸ'
                 : language === 'en'
                 ? 'Satguru Kabir Saheb Prakatya Divas'
                 : 'सतगुरु कबीर साहेब प्राकट्य दिवस'}
-            </h3>
-            <p className="text-xs font-serif leading-relaxed" style={{ color: theme.textSecondary }}>
+ </h3>
+ <p className="text-xs font-serif leading-relaxed" style={{ color: theme.textSecondary }}>
               {language === 'pb'
                 ? 'ਕਾਸ਼ੀ ਦੇ ਲਹਿਰਤਾਰਾ ਸਰੋਵਰ ਵਿੱਚ ਨੀਲੇ ਕੰਵਲ ਉੱਤੇ ਪੂਰਨ ਸਤਪੁਰੁਸ਼ ਦਾ ਅਲੌਕਿਕ ਪ੍ਰਗਟਾਵਾ।'
                 : language === 'en'
                 ? 'Divine self-manifestation upon the radiant lotus of Lahartara Pond, Kashi.'
                 : 'काशी के लहरतारा सरोवर में नीले कमल पुष्प पर पूर्ण सत्यपुरुष का अलौकिक प्राकट्य एवं चौका-आरती पर्व।'}
-            </p>
-          </button>
+ </p>
+ </button>
 
-          <button
+ <button
             type="button"
             onClick={() => jumpToDate('2026-02-04')}
             style={{
@@ -741,41 +741,41 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
             }}
             className="p-4 rounded-2xl border-2 shadow-xs space-y-1.5 text-left hover:brightness-98 active:scale-[0.99] transition cursor-pointer"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="font-black font-serif text-indigo-800 dark:text-indigo-300">
+ <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+ <span className="font-black font-serif text-indigo-800 dark:text-indigo-300">
                 🪔 {language === 'pb' ? 'ਮਗਹਰ ਨਿਰਵਾਣ ਉਤਸਵ' : language === 'en' ? 'Maghar Nirvana Festival' : 'मगहर निर्वाण पर्व'}
-              </span>
-              <span className="font-mono font-bold text-indigo-900 dark:text-indigo-200 text-xs tabular-nums">
+ </span>
+ <span className="font-mono font-bold text-indigo-900 dark:text-indigo-200 text-xs tabular-nums">
                 {language === 'pb'
                   ? '੪ ਫ਼ਰਵਰੀ ੨੦੨੬ · ਮਾਘ ਸ਼ੁਕਲ'
                   : language === 'en'
                   ? '4 Feb 2026 · Magh Shukla'
                   : '४ फरवरी २०२६ · माघ शुक्ल'}
-              </span>
-            </div>
-            <h3 style={{ color: theme.sacredMaroon }} className="text-base sm:text-lg font-black font-serif">
+ </span>
+ </div>
+ <h3 style={{ color: theme.sacredMaroon }} className="text-base sm:text-lg font-black font-serif">
               {language === 'pb'
                 ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਨਿਰਵਾਣ ਦਿਵਸ (ਮਗਹਰ)'
                 : language === 'en'
                 ? 'Satguru Kabir Saheb Nirvana Day (Maghar)'
                 : 'सतगुरु कबीर साहेब निर्वाण दिवस (मगहर)'}
-            </h3>
-            <p className="text-xs font-serif leading-relaxed" style={{ color: theme.textSecondary }}>
+ </h3>
+ <p className="text-xs font-serif leading-relaxed" style={{ color: theme.textSecondary }}>
               {language === 'pb'
                 ? 'ਮਗਹਰ ਦੀ ਧਰਤੀ ਤੋਂ ਦੇਹ ਦਾ ਸੁਗੰਧਿਤ ਪੁਸ਼ਪਾਂ ਵਿੱਚ ਰੂਪਾਂਤਰਣ ਅਤੇ ਅਮਰਲੋਕ ਮਹਾਪ੍ਰਯਾਣ।'
                 : language === 'en'
                 ? 'Ascension from Maghar to Amar Lok, leaving fragrant flowers beneath the sacred sheet.'
                 : 'मगहर की पावन धरा से देह का सुगंधित पुष्पों में रूपांतरण एवं अमरलोक महाप्रयाण।'}
-            </p>
-          </button>
-        </div>
+ </p>
+ </button>
+ </div>
 
         {/* Interactive Panchang Filter Controls */}
-        <div className="pt-1 flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <span className="text-xs font-bold mr-1 flex items-center gap-1" style={{ color: theme.textSecondary }}>
-            <Filter className="w-3.5 h-3.5" />
-            <span>{language === 'pb' ? 'ਫਿਲਟਰ:' : language === 'en' ? 'Filter:' : 'फ़िल्टर:'}</span>
-          </span>
+ <div className="pt-1 flex flex-wrap items-center gap-1.5 sm:gap-2">
+ <span className="text-xs font-bold mr-1 flex items-center gap-1" style={{ color: theme.textSecondary }}>
+ <Filter className="w-3.5 h-3.5" />
+ <span>{language === 'pb' ? 'ਫਿਲਟਰ:' : language === 'en' ? 'Filter:' : 'फ़िल्टर:'}</span>
+ </span>
           {[
             {
               id: 'all' as JantriFilter,
@@ -812,7 +812,7 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
                   : '⭐ कबीर एवं संत पर्व',
             },
           ].map((chip) => (
-            <button
+ <button
               key={chip.id}
               type="button"
               onClick={() => {
@@ -827,59 +827,59 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
               className="min-h-[38px] px-3 py-1.5 rounded-xl border text-[11px] sm:text-xs font-bold font-serif transition-all cursor-pointer shadow-2xs whitespace-nowrap"
             >
               {chip.label}
-            </button>
+ </button>
           ))}
-        </div>
-      </div>
+ </div>
+ </div>
 
       {/* Main Interactive Monthly Calendar Grid */}
-      <div
+ <div
         className="rounded-3xl shadow-xl overflow-hidden border-2 backdrop-blur-md"
         style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
       >
         {/* Month Navigation Header */}
-        <div
+ <div
           className="p-3.5 sm:p-5 border-b flex flex-wrap items-center justify-between gap-2.5"
           style={{ borderColor: theme.cardBorder, backgroundColor: theme.stepActiveBg }}
         >
-          <div className="flex items-center gap-2 sm:gap-3">
-            <button
+ <div className="flex items-center gap-2 sm:gap-3">
+ <button
               type="button"
               onClick={prevMonth}
               className="min-w-[44px] min-h-[44px] rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 transition cursor-pointer flex items-center justify-center"
               title={language === 'pb' ? 'ਪਿਛਲਾ ਮਹੀਨਾ' : language === 'en' ? 'Previous Month' : 'पिछला माह'}
               aria-label="Previous Month"
             >
-              <ChevronLeft className="w-5 h-5" style={{ color: theme.sacredMaroon }} />
-            </button>
-            <h2
+ <ChevronLeft className="w-5 h-5" style={{ color: theme.sacredMaroon }} />
+ </button>
+ <h2
               className="text-lg sm:text-2xl font-black font-serif tabular-nums"
               style={{ color: theme.sacredMaroon }}
             >
               {monthNames[language][month]} {year}
-            </h2>
-            <button
+ </h2>
+ <button
               type="button"
               onClick={nextMonth}
               className="min-w-[44px] min-h-[44px] rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 transition cursor-pointer flex items-center justify-center"
               title={language === 'pb' ? 'ਅਗਲਾ ਮਹੀਨਾ' : language === 'en' ? 'Next Month' : 'अगला माह'}
               aria-label="Next Month"
             >
-              <ChevronRight className="w-5 h-5" style={{ color: theme.sacredMaroon }} />
-            </button>
-          </div>
+ <ChevronRight className="w-5 h-5" style={{ color: theme.sacredMaroon }} />
+ </button>
+ </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <button
+ <div className="flex flex-wrap items-center gap-2">
+ <button
               type="button"
               onClick={() => jumpToDate(todayStr, false)}
               className="min-h-[40px] px-3 py-1.5 rounded-xl border text-xs font-bold font-serif bg-emerald-600/15 border-emerald-600/35 text-emerald-900 dark:text-emerald-200 hover:bg-emerald-600 hover:text-white transition cursor-pointer flex items-center gap-1.5"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>{language === 'pb' ? 'ਅੱਜ' : language === 'en' ? 'Today' : 'आज'}</span>
-            </button>
+ <RotateCcw className="w-3.5 h-3.5" />
+ <span>{language === 'pb' ? 'ਅੱਜ' : language === 'en' ? 'Today' : 'आज'}</span>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={() => jumpToDate('2026-05-30', false)}
               className="min-h-[40px] px-2.5 py-1.5 rounded-xl border text-xs font-bold font-serif bg-amber-500/15 border-amber-500/35 text-amber-900 dark:text-amber-200 hover:bg-amber-600 hover:text-white transition cursor-pointer"
@@ -889,9 +889,9 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
                 : language === 'en'
                 ? 'Prakatya · May'
                 : 'प्रकट दिवस · मई'}
-            </button>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={() => jumpToDate('2026-02-04', false)}
               className="min-h-[40px] px-2.5 py-1.5 rounded-xl border text-xs font-bold font-serif bg-indigo-500/15 border-indigo-500/35 text-indigo-900 dark:text-indigo-200 hover:bg-indigo-600 hover:text-white transition cursor-pointer"
@@ -901,23 +901,23 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
                 : language === 'en'
                 ? 'Nirvana · Feb'
                 : 'निर्वाण · फरवरी'}
-            </button>
-          </div>
-        </div>
+ </button>
+ </div>
+ </div>
 
         {/* Days of Week Header */}
-        <div className="grid grid-cols-7 bg-black/5 dark:bg-white/5 border-b" style={{ borderColor: theme.cardBorder }}>
+ <div className="grid grid-cols-7 bg-black/5 dark:bg-white/5 border-b" style={{ borderColor: theme.cardBorder }}>
           {dayLabels[language].map((label, i) => (
-            <div key={i} className="py-2.5 text-center text-[11px] font-black uppercase tracking-wider opacity-75">
+ <div key={i} className="py-2.5 text-center text-[11px] font-black uppercase tracking-wider opacity-75">
               {label}
-            </div>
+ </div>
           ))}
-        </div>
+ </div>
 
         {/* Interactive Days Grid */}
-        <div className="grid grid-cols-7">
+ <div className="grid grid-cols-7">
           {Array.from({ length: firstDayOfMonth }).map((_, i) => (
-            <div
+ <div
               key={`pad-${i}`}
               className="min-h-[68px] sm:min-h-[108px] border-r border-b opacity-25 bg-black/[0.02]"
               style={{ borderColor: theme.cardBorder }}
@@ -938,7 +938,7 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
             );
 
             return (
-              <button
+ <button
                 key={day}
                 type="button"
                 onClick={() => jumpToDate(dateStr)}
@@ -955,8 +955,8 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
                     : 'hover:bg-black/5 dark:hover:bg-white/5'
                 }`}
               >
-                <div className="flex items-center justify-between gap-0.5 w-full">
-                  <span
+ <div className="flex items-center justify-between gap-0.5 w-full">
+ <span
                     className={`text-[11px] sm:text-xs font-black px-1.5 py-0.5 rounded-md tabular-nums ${
                       isToday
                         ? 'bg-[#8B2500] text-white shadow-xs'
@@ -966,11 +966,11 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
                     }`}
                   >
                     {day}
-                  </span>
+ </span>
 
-                  <div className="flex items-center gap-0.5 shrink-0">
+ <div className="flex items-center gap-0.5 shrink-0">
                     {dayHasPurnima && (
-                      <span
+ <span
                         title={
                           language === 'pb'
                             ? 'ਪੂਰਨਮਾਸ਼ੀ (ਪੂਨੋ ਮਹਾਤਮਯ)'
@@ -980,11 +980,11 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
                         }
                         className="inline-flex items-center justify-center rounded-full bg-amber-400/30 border border-amber-500/60 p-0.5"
                       >
-                        <FullMoonIcon className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                      </span>
+ <FullMoonIcon className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+ </span>
                     )}
                     {daySadhnaDone && (
-                      <span
+ <span
                         title={
                           language === 'pb'
                             ? 'ਰੋਜ਼ਾਨਾ ਸਾਧਨਾ ਦਰਜ'
@@ -994,196 +994,196 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
                         }
                         className="w-3.5 h-3.5 rounded-full bg-emerald-600 text-white flex items-center justify-center"
                       >
-                        <Check className="w-2.5 h-2.5 stroke-[3]" />
-                      </span>
+ <Check className="w-2.5 h-2.5 stroke-[3]" />
+ </span>
                     )}
-                  </div>
-                </div>
+ </div>
+ </div>
 
-                <div className="mt-1 space-y-1 overflow-hidden w-full">
+ <div className="mt-1 space-y-1 overflow-hidden w-full">
                   {events.slice(0, 2).map((e, idx) => (
-                    <div
+ <div
                       key={idx}
                       className={`text-[8.5px] sm:text-[10px] px-1 py-0.5 rounded-md border leading-tight flex items-center gap-1 font-serif font-bold ${getEventBg(
                         e.type
                       )}`}
                     >
-                      <span className="flex-shrink-0">{getEventIcon(e.type)}</span>
-                      <span className="truncate">{e.title[language]}</span>
-                    </div>
+ <span className="flex-shrink-0">{getEventIcon(e.type)}</span>
+ <span className="truncate">{e.title[language]}</span>
+ </div>
                   ))}
                   {events.length > 2 && (
-                    <span className="block text-[8px] sm:text-[9px] font-bold opacity-75 px-1">
+ <span className="block text-[8px] sm:text-[9px] font-bold opacity-75 px-1">
                       +{events.length - 2}
-                    </span>
+ </span>
                   )}
-                </div>
-              </button>
+ </div>
+ </button>
             );
           })}
-        </div>
-      </div>
+ </div>
+ </div>
 
       {/* Selected Date Detail Card + Offline Daily Sadhna Sankalp & Nitya-Path Check-In */}
-      <div
+ <div
         ref={detailCardRef}
         id="jantri-selected-date-detail"
         style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
         className="rounded-3xl border-2 shadow-xl p-4 sm:p-6 space-y-5"
       >
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b pb-3.5" style={{ borderColor: theme.cardBorder }}>
-          <div className="space-y-1 min-w-0">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-serif font-bold text-amber-800 dark:text-amber-300">
-              <span>
+ <div className="flex flex-wrap items-start justify-between gap-3 border-b pb-3.5" style={{ borderColor: theme.cardBorder }}>
+ <div className="space-y-1 min-w-0">
+ <div className="flex flex-wrap items-center gap-2 text-xs font-serif font-bold text-amber-800 dark:text-amber-300">
+ <span>
                 {language === 'pb'
                   ? 'ਚੁਣੀ ਗਈ ਤਿਥੀ ਤੇ ਸਾਧਨਾ ਸੰਕਲਪ'
                   : language === 'en'
                   ? 'Selected Date · Panchang & Sadhna Check-In'
                   : 'चयनित तिथि · पंचांग विवरण एवं साधना संकल्प'}
-              </span>
+ </span>
               {selectedDateStr === todayStr && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span className="text-emerald-700 dark:text-emerald-300">
+ <>
+ <span aria-hidden="true">·</span>
+ <span className="text-emerald-700 dark:text-emerald-300">
                     {language === 'pb' ? 'ਅੱਜ ਦਾ ਦਿਨ' : language === 'en' ? 'Today' : 'आज का दिन'}
-                  </span>
-                </>
+ </span>
+ </>
               )}
-            </div>
-            <h3
+ </div>
+ <h3
               style={{ color: theme.sacredMaroon }}
               className="text-lg sm:text-2xl font-black font-serif leading-snug"
             >
               {formattedSelectedDate}
-            </h3>
-          </div>
+ </h3>
+ </div>
 
-          <div className="text-right text-xs font-serif shrink-0 tabular-nums" style={{ color: theme.textSecondary }}>
-            <div className="font-black" style={{ color: theme.sacredMaroon }}>
+ <div className="text-right text-xs font-serif shrink-0 tabular-nums" style={{ color: theme.textSecondary }}>
+ <div className="font-black" style={{ color: theme.sacredMaroon }}>
               {selectedCompletedCount} / 3{' '}
               {language === 'pb' ? 'ਸੰਕਲਪ ਪੂਰੇ' : language === 'en' ? 'Completed' : 'संकल्प पूर्ण'}
-            </div>
-            <div className="opacity-80">
+ </div>
+ <div className="opacity-80">
               {language === 'pb'
                 ? `${monthNames[language][month]} ਸਾਧਨਾ ਦਿਨ: ${monthCheckInSummary.activeDays}`
                 : language === 'en'
                 ? `${monthNames[language][month]} active days: ${monthCheckInSummary.activeDays}`
                 : `${monthNames[language][month]} साधना दिवस: ${monthCheckInSummary.activeDays}`}
-            </div>
-          </div>
-        </div>
+ </div>
+ </div>
+ </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+ <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
           {/* Left Column: Tithi / Parv Spiritual Significance */}
-          <div
+ <div
             style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
             className="p-4 sm:p-5 rounded-2xl border space-y-3.5 flex flex-col justify-between"
           >
-            <div className="space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <h4 className="text-sm sm:text-base font-black font-serif flex items-center gap-2" style={{ color: theme.sacredMaroon }}>
-                  <CalendarDays className="w-4 h-4 text-amber-600 shrink-0" />
-                  <span>
+ <div className="space-y-3">
+ <div className="flex items-center justify-between gap-2">
+ <h4 className="text-sm sm:text-base font-black font-serif flex items-center gap-2" style={{ color: theme.sacredMaroon }}>
+ <CalendarDays className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>
                     {language === 'pb'
                       ? 'ਤਿਥੀ, ਪੁਰਬ ਅਤੇ ਮਹੱਤਵ'
                       : language === 'en'
                       ? 'Panchang Tithi & Spiritual Significance'
                       : 'पावन तिथि, पर्व एवं आध्यात्मिक महत्व'}
-                  </span>
-                </h4>
-              </div>
+ </span>
+ </h4>
+ </div>
 
               {selectedDateEvents.length > 0 ? (
-                <div className="space-y-3">
+ <div className="space-y-3">
                   {selectedDateEvents.map((ev, idx) => (
-                    <div
+ <div
                       key={idx}
                       className={`p-3.5 rounded-xl border space-y-1.5 ${getEventBg(ev.type)}`}
                     >
-                      <div className="flex items-center gap-2 font-serif font-black text-sm">
+ <div className="flex items-center gap-2 font-serif font-black text-sm">
                         {getEventIcon(ev.type)}
-                        <span>{ev.title[language]}</span>
-                      </div>
+ <span>{ev.title[language]}</span>
+ </div>
                       {ev.description && (
-                        <p className="text-xs sm:text-sm font-serif leading-relaxed opacity-90">
+ <p className="text-xs sm:text-sm font-serif leading-relaxed opacity-90">
                           {ev.description[language]}
-                        </p>
+ </p>
                       )}
-                    </div>
+ </div>
                   ))}
-                </div>
+ </div>
               ) : (
-                <div className="p-3.5 rounded-xl border border-amber-500/25 bg-amber-500/5 space-y-1.5">
-                  <div className="font-serif font-black text-sm" style={{ color: theme.sacredMaroon }}>
+ <div className="p-3.5 rounded-xl border border-amber-500/25 bg-amber-500/5 space-y-1.5">
+ <div className="font-serif font-black text-sm" style={{ color: theme.sacredMaroon }}>
                     {language === 'pb'
                       ? 'ਨਿੱਤ ਸਵਾਧਿਆਏ ਤੇ ਸਤਯਨਾਮ ਸਿਮਰਨ ਦਿਵਸ'
                       : language === 'en'
                       ? 'Daily Nitya Swadhyay & Satyanaam Simran Day'
                       : 'नित्य स्वाध्याय एवं सत्यनाम सुमिरन दिवस'}
-                  </div>
-                  <p className="text-xs sm:text-sm font-serif leading-relaxed" style={{ color: theme.textSecondary }}>
+ </div>
+ <p className="text-xs sm:text-sm font-serif leading-relaxed" style={{ color: theme.textSecondary }}>
                     {language === 'pb'
                       ? 'ਅੱਜ ਦੇ ਦਿਨ ਪ੍ਰਭਾਤ-ਸੰਧਿਆ ਨਿਤਨੇਮ ਪਾਠ, ਇੱਕ ਸਾਖੀ ਦਾ ਮਨਨ ਅਤੇ ਸਾਤਵਿਕ ਆਚਰਣ ਦਾ ਸੰਕਲਪ ਨਿਭਾਓ।'
                       : language === 'en'
                       ? 'Maintain steady morning and evening Nitnem Path, reflect on one sacred Sakhi, and practice Satvik conduct.'
                       : 'प्रातः-संध्या नितनेम पाठ, सतगुरु कबीर साहेब की एक साखी का मनन तथा सात्विक आचरण का नित्य अभ्यास करें।'}
-                  </p>
-                </div>
+ </p>
+ </div>
               )}
-            </div>
+ </div>
 
             {selectedDateIsPurnima && (
-              <div className="p-3.5 rounded-xl border-2 border-amber-500/60 bg-amber-500/15 space-y-2.5">
-                <div className="flex items-center gap-2 text-xs sm:text-sm font-black font-serif text-amber-950 dark:text-amber-200">
-                  <FullMoonIcon className="w-5 h-5 shrink-0" />
-                  <span>
+ <div className="p-3.5 rounded-xl border-2 border-amber-500/60 bg-amber-500/15 space-y-2.5">
+ <div className="flex items-center gap-2 text-xs sm:text-sm font-black font-serif text-amber-950 dark:text-amber-200">
+ <FullMoonIcon className="w-5 h-5 shrink-0" />
+ <span>
                     {language === 'pb'
                       ? 'ਅੱਜ ਪਵਿੱਤਰ ਪੂਰਨਮਾਸ਼ੀ (ਪੂਨੋ) ਹੈ — ਵਿਸ਼ੇਸ਼ ਚੌਕਾ-ਆਰਤੀ ਤੇ ਪੂਨੋ ਮਹਾਤਮਯ ਪਾਠ ਕਰੋ।'
                       : language === 'en'
                       ? 'Sacred Full Moon (Purnima) — Open Slot #1 Section 4 for Poono Mahatmya Path.'
                       : 'पावन पूर्णिमा (पूनो) दिवस — नितनेम गुटका साहेब खण्ड ४ से पूनो महात्म्य पाठ करें।'}
-                  </span>
-                </div>
-                <button
+ </span>
+ </div>
+ <button
                   type="button"
                   onClick={openPoonoMahatmyaPath}
                   className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-black font-serif transition cursor-pointer flex items-center justify-center gap-2 shadow-sm"
                 >
-                  <BookOpen className="w-4 h-4 shrink-0" />
-                  <span>
+ <BookOpen className="w-4 h-4 shrink-0" />
+ <span>
                     {language === 'pb'
                       ? 'ਪੂਨੋ ਮਹਾਤਮਯ ਪਾਠ ਖੋਲ੍ਹੋ'
                       : language === 'en'
                       ? 'Open Poono Mahatmya Path'
                       : 'पूनो महात्म्य पाठ खोलें'}
-                  </span>
-                </button>
-              </div>
+ </span>
+ </button>
+ </div>
             )}
-          </div>
+ </div>
 
           {/* Right Column: Offline Nitya-Path & Daily Sadhna Check-In */}
-          <div
+ <div
             style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
             className="p-4 sm:p-5 rounded-2xl border space-y-3.5"
           >
-            <div className="flex items-center justify-between gap-2">
-              <h4 className="text-sm sm:text-base font-black font-serif flex items-center gap-2" style={{ color: theme.sacredMaroon }}>
-                <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>
+ <div className="flex items-center justify-between gap-2">
+ <h4 className="text-sm sm:text-base font-black font-serif flex items-center gap-2" style={{ color: theme.sacredMaroon }}>
+ <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+ <span>
                   {language === 'pb'
                     ? 'ਦੈਨਿਕ ਸਾਧਨਾ ਸੰਕਲਪ ਤੇ ਨਿੱਤ-ਪਾਠ'
                     : language === 'en'
                     ? 'Daily Sadhna Sankalp & Nitya-Path'
                     : 'दैनिक साधना संकल्प एवं नित्य-पाठ चेक-इन'}
-                </span>
-              </h4>
-              <span className="text-[11px] font-serif font-bold opacity-75" style={{ color: theme.textSecondary }}>
+ </span>
+ </h4>
+ <span className="text-[11px] font-serif font-bold opacity-75" style={{ color: theme.textSecondary }}>
                 {language === 'pb' ? 'ਆਫ਼ਲਾਈਨ ਸੁਰੱਖਿਅਤ' : language === 'en' ? 'Saved Offline' : 'ऑफ़लाइन सहेजा गया'}
-              </span>
-            </div>
+ </span>
+ </div>
 
-            <div className="space-y-2.5">
+ <div className="space-y-2.5">
               {[
                 {
                   key: 'prabhat' as const,
@@ -1234,7 +1234,7 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
                   checked: selectedCheckIn.chaukaSumiran,
                 },
               ].map((item) => (
-                <button
+ <button
                   key={item.key}
                   type="button"
                   role="checkbox"
@@ -1250,7 +1250,7 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
                   }}
                   className="w-full min-h-[54px] p-3 rounded-xl border text-left flex items-center gap-3 transition cursor-pointer hover:brightness-98"
                 >
-                  <span
+ <span
                     className={`w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition ${
                       item.checked
                         ? 'bg-emerald-600 border-emerald-600 text-white'
@@ -1258,24 +1258,24 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
                     }`}
                   >
                     {item.checked && <Check className="w-4 h-4 stroke-[3]" />}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div
+ </span>
+ <div className="min-w-0 flex-1">
+ <div
                       className="text-xs sm:text-sm font-black font-serif leading-snug"
                       style={{ color: item.checked ? (isDarkMode ? '#A7F3D0' : '#065F46') : theme.textPrimary }}
                     >
                       {item.title}
-                    </div>
-                    <div className="text-[11px] font-serif opacity-80 leading-snug" style={{ color: theme.textSecondary }}>
+ </div>
+ <div className="text-[11px] font-serif opacity-80 leading-snug" style={{ color: theme.textSecondary }}>
                       {item.sub}
-                    </div>
-                  </div>
-                </button>
+ </div>
+ </div>
+ </button>
               ))}
-            </div>
+ </div>
 
-            <div className="pt-1 space-y-1.5">
-              <label
+ <div className="pt-1 space-y-1.5">
+ <label
                 htmlFor="jantri-sankalp-note"
                 className="block text-[11px] font-bold font-serif"
                 style={{ color: theme.textSecondary }}
@@ -1285,8 +1285,8 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
                   : language === 'en'
                   ? 'Daily Sadhna Note / Sankalp (optional):'
                   : 'आज का संक्षिप्त साधना संकल्प / भाव (वैकल्पिक):'}
-              </label>
-              <input
+ </label>
+ <input
                 id="jantri-sankalp-note"
                 type="text"
                 value={selectedCheckIn.note || ''}
@@ -1305,76 +1305,76 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
                 }}
                 className="w-full min-h-[44px] px-3 py-2 rounded-xl border text-xs sm:text-sm font-serif outline-none focus:ring-2 focus:ring-amber-500"
               />
-            </div>
-          </div>
-        </div>
-      </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
       {/* Annual Matrix Table (Clicking any date jumps to it cleanly) */}
-      <div
+ <div
         className="rounded-3xl shadow-xl overflow-hidden border-2 backdrop-blur-md"
         style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
       >
-        <div className="p-4 sm:p-5 border-b" style={{ borderColor: theme.cardBorder, backgroundColor: theme.stepActiveBg }}>
-          <h3 className="text-center text-base sm:text-lg font-black font-serif tabular-nums" style={{ color: theme.sacredMaroon }}>
+ <div className="p-4 sm:p-5 border-b" style={{ borderColor: theme.cardBorder, backgroundColor: theme.stepActiveBg }}>
+ <h3 className="text-center text-base sm:text-lg font-black font-serif tabular-nums" style={{ color: theme.sacredMaroon }}>
             {language === 'pb'
               ? `ਸਾਹੇਬ ਸਾਲਾਨਾ ਜੰਤਰੀ ${matrixYear}`
               : language === 'en'
               ? `Annual Saheb Jantri ${matrixYear}`
               : `साहेब वार्षिक जंत्री ${matrixYear}`}
-          </h3>
-          <p className="text-center text-xs opacity-75 italic font-serif mt-0.5">
+ </h3>
+ <p className="text-center text-xs opacity-75 italic font-serif mt-0.5">
             {language === 'pb'
               ? 'ਸੰਗਰਾਂਦ, ਪੂਰਨਮਾਸ਼ੀ, ਮੱਸਿਆ, ਏਕਾਦਸ਼ੀ ਅਤੇ ਪ੍ਰਮੁੱਖ ਕਬੀਰ ਪੁਰਬਾਂ ਦੀ ਸਾਲਾਨਾ ਸਾਰਣੀ (ਤਿਥੀ ਤੇ ਕਲਿੱਕ ਕਰੋ)'
               : language === 'en'
               ? 'Annual Matrix of Sangrand, Purnima, Amavasya, Ekadashi & Major Kabir Festivals (tap any date)'
               : 'संग्रांद, पूर्णिमा, अमावस्या, एकादशी एवं प्रमुख कबीर पर्वों की वार्षिक सारणी (तिथि पर टैप करें)'}
-          </p>
-        </div>
+ </p>
+ </div>
 
-        <div className="w-full overflow-x-auto">
-          <table className="w-full min-w-[540px] table-fixed text-center border-collapse" style={{ fontSize: '12px' }}>
-            <colgroup>
-              <col className="w-[15%]" />
-              <col className="w-[12%]" />
-              <col className="w-[12%]" />
-              <col className="w-[12%]" />
-              <col className="w-[16%]" />
-              <col className="w-[33%]" />
-            </colgroup>
-            <thead>
-              <tr
+ <div className="w-full overflow-x-auto">
+ <table className="w-full min-w-[540px] table-fixed text-center border-collapse" style={{ fontSize: '12px' }}>
+ <colgroup>
+ <col className="w-[15%]" />
+ <col className="w-[12%]" />
+ <col className="w-[12%]" />
+ <col className="w-[12%]" />
+ <col className="w-[16%]" />
+ <col className="w-[33%]" />
+ </colgroup>
+ <thead>
+ <tr
                 className="bg-black/5 dark:bg-white/5 text-[10px] sm:text-xs font-black border-b"
                 style={{ borderColor: theme.cardBorder }}
               >
-                <th className="px-1.5 py-2.5 border-r" style={{ borderColor: theme.cardBorder }}>
+ <th className="px-1.5 py-2.5 border-r" style={{ borderColor: theme.cardBorder }}>
                   {language === 'hi' ? 'माह' : language === 'pb' ? 'ਮਹੀਨਾ' : 'Month'}
-                </th>
-                <th className="px-1.5 py-2.5 border-r text-orange-700 dark:text-orange-300" style={{ borderColor: theme.cardBorder }}>
+ </th>
+ <th className="px-1.5 py-2.5 border-r text-orange-700 dark:text-orange-300" style={{ borderColor: theme.cardBorder }}>
                   {t.sangrandLabel}
-                </th>
-                <th className="px-1.5 py-2.5 border-r text-amber-700 dark:text-amber-300" style={{ borderColor: theme.cardBorder }}>
+ </th>
+ <th className="px-1.5 py-2.5 border-r text-amber-700 dark:text-amber-300" style={{ borderColor: theme.cardBorder }}>
                   {t.purnimaLabel}
-                </th>
-                <th className="px-1.5 py-2.5 border-r text-slate-700 dark:text-slate-300" style={{ borderColor: theme.cardBorder }}>
+ </th>
+ <th className="px-1.5 py-2.5 border-r text-slate-700 dark:text-slate-300" style={{ borderColor: theme.cardBorder }}>
                   {t.amavasyaLabel}
-                </th>
-                <th className="px-1.5 py-2.5 border-r text-teal-700 dark:text-teal-300" style={{ borderColor: theme.cardBorder }}>
+ </th>
+ <th className="px-1.5 py-2.5 border-r text-teal-700 dark:text-teal-300" style={{ borderColor: theme.cardBorder }}>
                   {language === 'pb' ? 'ਏਕਾਦਸ਼ੀ' : language === 'en' ? 'Ekadashi' : 'एकादशी'}
-                </th>
-                <th className="px-1.5 py-2.5 text-red-700 dark:text-red-300" style={{ borderColor: theme.cardBorder }}>
+ </th>
+ <th className="px-1.5 py-2.5 text-red-700 dark:text-red-300" style={{ borderColor: theme.cardBorder }}>
                   {language === 'pb' ? 'ਵਿਸ਼ੇਸ਼ ਪੁਰਬ' : language === 'en' ? 'Special Parva' : 'विशेष पर्व'}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
+ </th>
+ </tr>
+ </thead>
+ <tbody>
               {monthlyGridData.map((row, idx) => (
-                <tr key={idx} className="border-b last:border-0 hover:bg-black/5 dark:hover:bg-white/5 transition-colors" style={{ borderColor: theme.cardBorder }}>
-                  <td
+ <tr key={idx} className="border-b last:border-0 hover:bg-black/5 dark:hover:bg-white/5 transition-colors" style={{ borderColor: theme.cardBorder }}>
+ <td
                     className="px-1.5 py-2 border-r font-black text-[11px] sm:text-xs break-words"
                     style={{ borderColor: theme.cardBorder }}
                   >
-                    <button
+ <button
                       type="button"
                       onClick={() => {
                         sacredHaptics.lightTap();
@@ -1383,77 +1383,77 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
                       className="hover:underline cursor-pointer"
                     >
                       {row.monthName}
-                    </button>
-                  </td>
-                  <td className="px-1 py-1.5 border-r" style={{ borderColor: theme.cardBorder }}>
+ </button>
+ </td>
+ <td className="px-1 py-1.5 border-r" style={{ borderColor: theme.cardBorder }}>
                     {formatGridDate(row.sangrand?.date)}
-                  </td>
-                  <td className="px-1 py-1.5 border-r bg-amber-500/5" style={{ borderColor: theme.cardBorder }}>
+ </td>
+ <td className="px-1 py-1.5 border-r bg-amber-500/5" style={{ borderColor: theme.cardBorder }}>
                     {formatGridDate(row.purnima?.date)}
-                  </td>
-                  <td className="px-1 py-1.5 border-r" style={{ borderColor: theme.cardBorder }}>
+ </td>
+ <td className="px-1 py-1.5 border-r" style={{ borderColor: theme.cardBorder }}>
                     {formatGridDate(row.amavasya?.date)}
-                  </td>
-                  <td className="px-1 py-1.5 border-r tabular-nums" style={{ borderColor: theme.cardBorder }}>
+ </td>
+ <td className="px-1 py-1.5 border-r tabular-nums" style={{ borderColor: theme.cardBorder }}>
                     {row.ekadashiList.length > 0 ? (
-                      <div className="flex items-center justify-center gap-1 flex-wrap">
+ <div className="flex items-center justify-center gap-1 flex-wrap">
                         {row.ekadashiList.map((ek) => (
-                          <button
+ <button
                             key={ek.date}
                             type="button"
                             onClick={() => jumpToDate(ek.date)}
                             className="px-1.5 py-0.5 rounded bg-teal-500/15 text-teal-900 dark:text-teal-200 text-[10px] font-bold hover:bg-teal-500/30 cursor-pointer"
                           >
                             {parseDateKey(ek.date).getDate()}
-                          </button>
+ </button>
                         ))}
-                      </div>
+ </div>
                     ) : (
-                      <span className="opacity-40 text-xs">-</span>
+ <span className="opacity-40 text-xs">-</span>
                     )}
-                  </td>
-                  <td className="px-1.5 py-1.5 font-serif text-[10px] sm:text-xs font-bold" style={{ borderColor: theme.cardBorder }}>
+ </td>
+ <td className="px-1.5 py-1.5 font-serif text-[10px] sm:text-xs font-bold" style={{ borderColor: theme.cardBorder }}>
                     {row.parva ? (
-                      <button
+ <button
                         type="button"
                         onClick={() => jumpToDate(row.parva!.date)}
                         className="inline-block w-full px-2 py-1 rounded-md bg-red-500/10 hover:bg-red-500/20 text-red-900 dark:text-red-200 border border-red-500/30 whitespace-normal break-words leading-snug cursor-pointer"
                       >
                         ⭐ {row.parva.title[language]}
-                      </button>
+ </button>
                     ) : (
-                      <span className="opacity-40">-</span>
+ <span className="opacity-40">-</span>
                     )}
-                  </td>
-                </tr>
+ </td>
+ </tr>
               ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+ </tbody>
+ </table>
+ </div>
+ </div>
 
       {/* Major Satguru Kabir & Sant Parampara Directory */}
-      <div
+ <div
         className="rounded-3xl shadow-xl overflow-hidden border-2 backdrop-blur-md p-4 sm:p-6 space-y-4"
         style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3" style={{ borderColor: theme.cardBorder }}>
-          <div className="flex items-center gap-2">
-            <CalendarDays className="w-5 h-5 text-amber-600 shrink-0" />
-            <h3 className="text-lg sm:text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3" style={{ borderColor: theme.cardBorder }}>
+ <div className="flex items-center gap-2">
+ <CalendarDays className="w-5 h-5 text-amber-600 shrink-0" />
+ <h3 className="text-lg sm:text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
               {language === 'pb'
                 ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਤੇ ਸੰਤ ਪਰੰਪਰਾ ਪੁਰਬ ਸੂਚੀ'
                 : language === 'en'
                 ? 'Satguru Kabir & Sant Parampara Parvs'
                 : 'सतगुरु कबीर एवं संत परंपरा पर्व सूची'}
-            </h3>
-          </div>
-          <span className="text-xs font-bold font-serif opacity-80" style={{ color: theme.textSecondary }}>
+ </h3>
+ </div>
+ <span className="text-xs font-bold font-serif opacity-80" style={{ color: theme.textSecondary }}>
             {language === 'pb' ? 'ਸਾਲਾਨਾ ਸਾਤਵਿਕ ਮਰਯਾਦਾ' : language === 'en' ? 'Annual Sacred Observances' : 'वार्षिक सात्विक मर्यादा'}
-          </span>
-        </div>
+ </span>
+ </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+ <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {allFestivalsList.map((item) => {
             const badgeTone =
               item.accent === 'indigo'
@@ -1465,27 +1465,27 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
                 : 'text-amber-700 dark:text-amber-300';
 
             const content = (
-              <>
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className={`font-black font-serif ${badgeTone}`}>
+ <>
+ <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+ <span className={`font-black font-serif ${badgeTone}`}>
                     {item.badge[language]}
-                  </span>
-                  <span className="font-mono font-bold opacity-80 tabular-nums" style={{ color: theme.textSecondary }}>
+ </span>
+ <span className="font-mono font-bold opacity-80 tabular-nums" style={{ color: theme.textSecondary }}>
                     {item.dateLabel[language]}
-                  </span>
-                </div>
-                <h4 className="text-sm sm:text-base font-black font-serif flex items-center gap-1.5" style={{ color: theme.sacredMaroon }}>
-                  <Sparkles className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                  <span>{item.title[language]}</span>
-                </h4>
-                <p className="text-xs leading-relaxed font-serif" style={{ color: theme.textSecondary }}>
+ </span>
+ </div>
+ <h4 className="text-sm sm:text-base font-black font-serif flex items-center gap-1.5" style={{ color: theme.sacredMaroon }}>
+ <Sparkles className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+ <span>{item.title[language]}</span>
+ </h4>
+ <p className="text-xs leading-relaxed font-serif" style={{ color: theme.textSecondary }}>
                   {item.significance[language]}
-                </p>
-              </>
+ </p>
+ </>
             );
 
             return item.date ? (
-              <button
+ <button
                 key={item.id}
                 type="button"
                 onClick={() => jumpToDate(item.date!)}
@@ -1493,19 +1493,19 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
                 style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
               >
                 {content}
-              </button>
+ </button>
             ) : (
-              <div
+ <div
                 key={item.id}
                 className="p-4 rounded-2xl border space-y-2 shadow-2xs"
                 style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
               >
                 {content}
-              </div>
+ </div>
             );
           })}
-        </div>
-      </div>
-    </motion.div>
+ </div>
+ </div>
+ </motion.div>
   );
 };

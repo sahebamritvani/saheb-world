@@ -220,8 +220,8 @@ export const SacredMaryadaModal: React.FC<SacredMaryadaModalProps> = ({
   ];
 
   const modalContent = (
-    <AnimatePresence>
-      <div
+ <AnimatePresence>
+ <div
         id="sacred-maryada-overlay"
         onClick={(e) => {
           if ((e.target as HTMLElement).id === 'sacred-maryada-overlay') {
@@ -230,7 +230,7 @@ export const SacredMaryadaModal: React.FC<SacredMaryadaModalProps> = ({
         }}
         className="saheb-modal-backdrop"
       >
-        <motion.div
+ <motion.div
           ref={modalRef}
           initial={{ opacity: 0, scale: 0.9, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -244,31 +244,31 @@ export const SacredMaryadaModal: React.FC<SacredMaryadaModalProps> = ({
           className="saheb-modal-dialog relative border-2 shadow-2xl"
         >
           {/* Header Banner */}
-          <div
+ <div
             style={{
               backgroundColor: theme.stepActiveBg,
               borderColor: theme.accentGold,
             }}
             className="px-4 py-3.5 sm:px-5 sm:py-4 border-b flex items-start justify-between gap-3 shrink-0"
           >
-            <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-600 to-amber-500 text-white flex items-center justify-center shadow-md shrink-0">
-                <BandagiLotusHandsIcon size={26} />
-              </div>
-              <div>
-                <div className="pb-0.5">
-                  <SatyanaamBanner language={language} size="sm" />
-                </div>
-                <h3
+ <div className="flex items-center gap-3">
+ <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-600 to-amber-500 text-white flex items-center justify-center shadow-md shrink-0">
+ <BandagiLotusHandsIcon size={26} />
+ </div>
+ <div>
+ <div className="pb-0.5">
+ <SatyanaamBanner language={language} size="sm" />
+ </div>
+ <h3
                   style={{ color: theme.sacredMaroon }}
                   className="text-base sm:text-lg font-black font-serif tracking-wide"
                 >
                   {title}
-                </h3>
-              </div>
-            </div>
+ </h3>
+ </div>
+ </div>
 
-            <button
+ <button
               type="button"
               onClick={handleAcknowledge}
               style={{
@@ -279,49 +279,51 @@ export const SacredMaryadaModal: React.FC<SacredMaryadaModalProps> = ({
               className="min-h-[40px] px-3 py-1.5 rounded-xl border hover:opacity-90 transition-colors cursor-pointer shrink-0 flex items-center gap-1.5 text-xs sm:text-sm font-bold font-serif whitespace-nowrap"
               aria-label={language === 'pb' ? 'ਵਾਪਸ ਜਾਓ' : language === 'en' ? 'Back' : 'वापस जाएं'}
             >
-              <ArrowLeft className="w-4 h-4 shrink-0" style={{ color: theme.sacredMaroon }} />
-              <span>{language === 'pb' ? 'ਵਾਪਸ ਜਾਓ' : language === 'en' ? 'Back' : 'वापस जाएं'}</span>
-            </button>
-          </div>
+ <ArrowLeft className="w-4 h-4 shrink-0" style={{ color: theme.sacredMaroon }} />
+ <span>{language === 'pb' ? 'ਵਾਪਸ ਜਾਓ' : language === 'en' ? 'Back' : 'वापस जाएं'}</span>
+ </button>
+ </div>
 
           {/* Modal Body */}
-          <div className="saheb-modal-body space-y-4">
-            <p className="text-xs sm:text-sm font-serif opacity-85 leading-relaxed text-center">
+ <div className="saheb-modal-body space-y-4">
+ <p className="text-xs sm:text-sm font-serif opacity-85 leading-relaxed text-center">
               {subtitle}
-            </p>
+ </p>
 
             {/* Respectful Core Disclaimer Callout Box */}
-            <div className="p-4 rounded-2xl bg-amber-500/10 dark:bg-amber-500/5 border-2 border-amber-500/40 text-center space-y-2">
-              <span className="text-xl">🙇‍♂️ ✨ 🙇‍♀️</span>
-              <p className="font-serif font-black text-sm sm:text-base text-amber-900 dark:text-amber-200 leading-relaxed">
+ <div className="p-4 rounded-2xl bg-amber-500/10 dark:bg-amber-500/5 border-2 border-amber-500/40 text-center space-y-2">
+ <div className="flex justify-center">
+   <BookOpen className="w-6 h-6 text-amber-700 dark:text-amber-300" />
+ </div>
+ <p className="font-serif font-black text-sm sm:text-base text-amber-900 dark:text-amber-200 leading-relaxed">
                 {language === 'pb' 
                   ? '"ਕਿਰਪਾ ਕਰਕੇ ਸਿਰ ਢੱਕ ਕੇ, ਚਰਨ ਧੋ ਕੇ ਅਤੇ ਪਵਿੱਤਰ ਮਨ ਨਾਲ ਪਾਠ ਸ਼ੁਰੂ ਕਰੋ।"'
                   : language === 'en'
                   ? '"Kindly cover your head, wash your feet, and begin recitation with a pure mind."'
                   : '"कृपया सिर ढक कर, चरण धोकर और पवित्र मन से पाठ शुरू करें।"'}
-              </p>
-              <p className="text-[10px] uppercase tracking-wider font-mono text-amber-700 dark:text-amber-400 font-bold">
+ </p>
+ <p className="text-[10px] uppercase tracking-wider font-mono text-amber-700 dark:text-amber-400 font-bold">
                 साहेब बंदगी साहेब (Saheb Bandagi Saheb)
-              </p>
-            </div>
+ </p>
+ </div>
 
             {/* Live Slot #1 (1_vani_0_1) Bandichhod Satguru Kabir Saheb Vandana */}
-            <div
+ <div
               style={{
                 backgroundColor: theme.bgSecondary,
                 borderColor: theme.accentGold,
               }}
               className="p-4 rounded-2xl border-2 space-y-3 shadow-xs"
             >
-              <div className="flex items-start gap-3">
-                <div
+ <div className="flex items-start gap-3">
+ <div
                   style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold, color: theme.sacredMaroon }}
                   className="w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 mt-0.5"
                 >
-                  <BookOpen className="w-4 h-4" />
-                </div>
-                <div className="flex-1 min-w-0 space-y-0.5">
-                  <span
+ <BookOpen className="w-4 h-4" />
+ </div>
+ <div className="flex-1 min-w-0 space-y-0.5">
+ <span
                     style={{ color: theme.accentGold }}
                     className="text-[11px] font-bold uppercase tracking-wider block"
                   >
@@ -330,17 +332,17 @@ export const SacredMaryadaModal: React.FC<SacredMaryadaModalProps> = ({
                       : language === 'en'
                       ? `Nitnem Invocation · ${vandanaData.totalStanzas} Stanzas (Slot #1)`
                       : `नित्य पाठ मंगलाचरण · ${vandanaData.totalStanzas} पद (Slot #1)`}
-                  </span>
-                  <h4
+ </span>
+ <h4
                     style={{ color: theme.sacredMaroon }}
                     className="font-serif font-black text-sm sm:text-base leading-snug"
                   >
                     {vandanaData.title[language] || vandanaData.title.hi}
-                  </h4>
-                </div>
-              </div>
+ </h4>
+ </div>
+ </div>
 
-              <div
+ <div
                 style={{ borderColor: theme.borderOrnament }}
                 className="pt-2.5 border-t space-y-3 text-center"
               >
@@ -348,35 +350,35 @@ export const SacredMaryadaModal: React.FC<SacredMaryadaModalProps> = ({
                   const stLines = stanza.lines[language] || stanza.lines.hi;
                   const stBh = stanza.bhavarth[language] || stanza.bhavarth.hi;
                   return (
-                    <div
+ <div
                       key={stanza.id}
                       className={idx > 0 ? 'pt-2.5 border-t' : ''}
                       style={idx > 0 ? { borderColor: theme.borderOrnament } : undefined}
                     >
-                      <div
+ <div
                         lang={language === 'pb' ? 'pa' : language}
                         style={{ color: theme.sacredMaroon, textAlign: 'center' }}
                         className="font-serif font-bold text-xs sm:text-sm leading-relaxed space-y-0.5 !text-center select-text"
                       >
                         {stLines.map((lineText, lIdx) => (
-                          <p key={lIdx} className="!text-center">{lineText}</p>
+ <p key={lIdx} className="!text-center">{lineText}</p>
                         ))}
-                      </div>
+ </div>
                       {isVandanaExpanded && stBh && (
-                        <p
+ <p
                           style={{ color: theme.textSecondary }}
                           className="mt-1.5 text-[11px] sm:text-xs font-serif leading-relaxed opacity-90"
                         >
                           {stBh}
-                        </p>
+ </p>
                       )}
-                    </div>
+ </div>
                   );
                 })}
-              </div>
+ </div>
 
-              <div className="flex flex-wrap items-center gap-2 pt-1">
-                <button
+ <div className="flex flex-wrap items-center gap-2 pt-1">
+ <button
                   type="button"
                   aria-expanded={isVandanaExpanded}
                   onClick={() => setIsVandanaExpanded((prev) => !prev)}
@@ -388,11 +390,11 @@ export const SacredMaryadaModal: React.FC<SacredMaryadaModalProps> = ({
                   className="min-h-[44px] px-3.5 py-2 rounded-xl border text-xs font-bold font-serif flex items-center gap-1.5 hover:opacity-90 transition cursor-pointer whitespace-nowrap shrink-0"
                 >
                   {isVandanaExpanded ? (
-                    <ChevronUp className="w-4 h-4 shrink-0" />
+ <ChevronUp className="w-4 h-4 shrink-0" />
                   ) : (
-                    <ChevronDown className="w-4 h-4 shrink-0" />
+ <ChevronDown className="w-4 h-4 shrink-0" />
                   )}
-                  <span>
+ <span>
                     {isVandanaExpanded
                       ? language === 'pb'
                         ? 'ਸਮੇਟੋ'
@@ -404,10 +406,10 @@ export const SacredMaryadaModal: React.FC<SacredMaryadaModalProps> = ({
                       : language === 'en'
                       ? 'Read Full Here'
                       : 'पूरा पाठ यहीं खोलें'}
-                  </span>
-                </button>
+ </span>
+ </button>
 
-                <button
+ <button
                   type="button"
                   onClick={handleOpenVandanaSlot1}
                   style={{
@@ -416,25 +418,25 @@ export const SacredMaryadaModal: React.FC<SacredMaryadaModalProps> = ({
                   }}
                   className="min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold font-serif flex items-center gap-1.5 shadow-sm hover:opacity-95 transition cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  <BookOpen className="w-3.5 h-3.5 shrink-0" />
-                  <span>
+ <BookOpen className="w-3.5 h-3.5 shrink-0" />
+ <span>
                     {language === 'pb'
                       ? 'Slot #1 ਖੋਲ੍ਹੋ'
                       : language === 'en'
                       ? 'Open Slot #1'
                       : 'Slot #1 खोलें'}
-                  </span>
-                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                </button>
-              </div>
-            </div>
+ </span>
+ <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+ </button>
+ </div>
+ </div>
 
             {/* Maryada Cards */}
-            <div className="space-y-3">
+ <div className="space-y-3">
               {rules.map((rule) => {
                 const isBhalTilakCard = rule.id === 'bhal-urdhva-tilak';
                 return (
-                  <div
+ <div
                     key={rule.id}
                     style={{
                       backgroundColor: theme.bgSecondary,
@@ -442,19 +444,19 @@ export const SacredMaryadaModal: React.FC<SacredMaryadaModalProps> = ({
                     }}
                     className="p-3.5 rounded-2xl border flex items-start gap-3.5 shadow-xs transition-colors"
                   >
-                    <span className="text-2xl shrink-0 mt-0.5">{rule.icon}</span>
-                    <div className="space-y-1.5 flex-1 min-w-0">
-                      <h4 className="font-serif font-bold text-sm text-gray-900 dark:text-gray-100">
+ <span className="text-2xl shrink-0 mt-0.5">{rule.icon}</span>
+ <div className="space-y-1.5 flex-1 min-w-0">
+ <h4 className="font-serif font-bold text-sm text-gray-900 dark:text-gray-100">
                         {rule.title}
-                      </h4>
-                      <p className="text-xs font-serif text-gray-600 dark:text-gray-300 leading-relaxed">
+ </h4>
+ <p className="text-xs font-serif text-gray-600 dark:text-gray-300 leading-relaxed">
                         {rule.desc}
-                      </p>
+ </p>
 
                       {isBhalTilakCard && (
-                        <>
-                          <div className="flex flex-wrap items-center gap-2 pt-1.5">
-                            <button
+ <>
+ <div className="flex flex-wrap items-center gap-2 pt-1.5">
+ <button
                               type="button"
                               aria-expanded={isTilakExpanded}
                               onClick={() => setIsTilakExpanded((prev) => !prev)}
@@ -466,11 +468,11 @@ export const SacredMaryadaModal: React.FC<SacredMaryadaModalProps> = ({
                               className="min-h-[44px] px-3.5 py-2 rounded-xl border text-xs font-bold font-serif flex items-center gap-1.5 hover:opacity-90 transition cursor-pointer whitespace-nowrap shrink-0"
                             >
                               {isTilakExpanded ? (
-                                <ChevronUp className="w-4 h-4 shrink-0" />
+ <ChevronUp className="w-4 h-4 shrink-0" />
                               ) : (
-                                <ChevronDown className="w-4 h-4 shrink-0" />
+ <ChevronDown className="w-4 h-4 shrink-0" />
                               )}
-                              <span>
+ <span>
                                 {isTilakExpanded
                                   ? language === 'pb'
                                     ? 'ਸਮੇਟੋ'
@@ -482,10 +484,10 @@ export const SacredMaryadaModal: React.FC<SacredMaryadaModalProps> = ({
                                   : language === 'en'
                                   ? 'Open Here'
                                   : 'यहीं खोलें'}
-                              </span>
-                            </button>
+ </span>
+ </button>
 
-                            <button
+ <button
                               type="button"
                               onClick={handleOpenBhalTilakSlot14}
                               style={{
@@ -494,21 +496,21 @@ export const SacredMaryadaModal: React.FC<SacredMaryadaModalProps> = ({
                               }}
                               className="min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold font-serif flex items-center gap-1.5 shadow-sm hover:opacity-95 transition cursor-pointer whitespace-nowrap shrink-0"
                             >
-                              <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                              <span>
+ <Sparkles className="w-3.5 h-3.5 shrink-0" />
+ <span>
                                 {language === 'pb'
                                   ? 'Slot #14 ਖੋਲ੍ਹੋ'
                                   : language === 'en'
                                   ? 'Open Slot #14'
                                   : 'Slot #14 खोलें'}
-                              </span>
-                              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                            </button>
-                          </div>
+ </span>
+ <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+ </button>
+ </div>
 
-                          <AnimatePresence initial={false}>
+ <AnimatePresence initial={false}>
                             {isTilakExpanded && (
-                              <motion.div
+ <motion.div
                                 initial={{ opacity: 0, y: -4 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, y: -4 }}
@@ -516,62 +518,62 @@ export const SacredMaryadaModal: React.FC<SacredMaryadaModalProps> = ({
                                 style={{ borderColor: theme.borderOrnament }}
                                 className="mt-2 pt-3 border-t space-y-2 text-left"
                               >
-                                <p
+ <p
                                   style={{ color: theme.sacredMaroon }}
                                   className="text-xs font-serif font-bold whitespace-pre-line leading-relaxed"
                                 >
                                   {SHLOKA_DHYANAM_TEXT[language]}
-                                </p>
-                                <p className="text-[11px] font-serif text-gray-600 dark:text-gray-300 leading-relaxed">
+ </p>
+ <p className="text-[11px] font-serif text-gray-600 dark:text-gray-300 leading-relaxed">
                                   {language === 'pb'
                                     ? 'ਮੱਥੇ ਉੱਤੇ ਉੱਪਰ ਵੱਲ ਜਾਂਦਾ ਸ਼ਵੇਤ ਊਰਧਵ ਤਿਲਕ ਸੁਰਤ ਨੂੰ ਸੰਸਾਰ ਤੋਂ ਉਠਾ ਕੇ ਸਤਯਨਾਮ ਵੱਲ ਲਿਜਾਣ ਦਾ ਸੰਕੇਤ ਹੈ। ਪੂਰੇ ਭਾਵਾਰਥ ਤੇ ਆਡੀਓ ਧਿਆਨ ਲਈ Slot #14 ਖੋਲ੍ਹੋ।'
                                     : language === 'en'
                                     ? 'The upward vertical Urdhva Tilak symbolizes elevating awareness toward Satyanaam. Open Slot #14 for audio recitation and deep spiritual meaning.'
                                     : 'मस्तक पर ऊपर की ओर सुशोभित भाल ऊर्ध्व तिलक चेतना (सुरति) को सत्यनाम की ऊर्ध्वगति की ओर ले जाने का पावन संकेत है। पूर्ण भावार्थ व श्रवण हेतु Slot #14 खोलें।'}
-                                </p>
-                              </motion.div>
+ </p>
+ </motion.div>
                             )}
-                          </AnimatePresence>
-                        </>
+ </AnimatePresence>
+ </>
                       )}
-                    </div>
-                  </div>
+ </div>
+ </div>
                 );
               })}
-            </div>
+ </div>
 
             {/* Purity & Ads-Free / Offline Guarantees */}
-            <div className="grid grid-cols-2 gap-2 pt-1 text-[11px] font-serif">
-              <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
-                <ShieldCheck size={16} className="shrink-0 text-emerald-600" />
-                <span className="font-bold">100% विज्ञापन-मुक्त (Strictly Ads-Free)</span>
-              </div>
-              <div className="p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-800 dark:text-blue-300 flex items-center gap-2">
-                <WifiOff size={16} className="shrink-0 text-blue-600" />
-                <span className="font-bold">पूर्णतः ऑफलाइन (100% Offline)</span>
-              </div>
-            </div>
-          </div>
+ <div className="grid grid-cols-2 gap-2 pt-1 text-[11px] font-serif">
+ <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
+ <ShieldCheck size={16} className="shrink-0 text-emerald-600" />
+ <span className="font-bold">100% विज्ञापन-मुक्त (Strictly Ads-Free)</span>
+ </div>
+ <div className="p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-800 dark:text-blue-300 flex items-center gap-2">
+ <WifiOff size={16} className="shrink-0 text-blue-600" />
+ <span className="font-bold">पूर्णतः ऑफलाइन (100% Offline)</span>
+ </div>
+ </div>
+ </div>
 
           {/* Modal Footer */}
-          <div
+ <div
             style={{
               backgroundColor: theme.stepActiveBg,
               borderColor: theme.cardBorder,
             }}
             className="p-4 border-t flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0"
           >
-            <label className="flex items-center gap-2 text-xs font-serif text-gray-600 dark:text-gray-300 cursor-pointer select-none">
-              <input
+ <label className="flex items-center gap-2 text-xs font-serif text-gray-600 dark:text-gray-300 cursor-pointer select-none">
+ <input
                 type="checkbox"
                 checked={dontShowToday}
                 onChange={(e) => setDontShowToday(e.target.checked)}
                 className="rounded border-amber-400 text-amber-600 focus:ring-amber-500 w-4 h-4 cursor-pointer"
               />
-              <span>{language === 'pb' ? 'ਅੱਜ ਦੁਬਾਰਾ ਨਾ ਦਿਖਾਓ' : language === 'en' ? "Don't show again today" : 'आज के लिए पुनः न दिखाएं'}</span>
-            </label>
+ <span>{language === 'pb' ? 'ਅੱਜ ਦੁਬਾਰਾ ਨਾ ਦਿਖਾਓ' : language === 'en' ? "Don't show again today" : 'आज के लिए पुनः न दिखाएं'}</span>
+ </label>
 
-            <button
+ <button
               type="button"
               onClick={handleAcknowledge}
               style={{
@@ -580,13 +582,13 @@ export const SacredMaryadaModal: React.FC<SacredMaryadaModalProps> = ({
               }}
               className="w-full sm:w-auto px-6 py-2.5 rounded-2xl font-bold text-xs sm:text-sm shadow-md hover:scale-105 transition-all cursor-pointer flex items-center justify-center gap-1.5"
             >
-              <Check size={16} />
-              <span>{language === 'pb' ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ (ਮਰਯਾਦਾ ਸਵੀਕਾਰ ਹੈ) ।।' : language === 'en' ? '।। Saheb Bandagi Saheb (Acknowledge) ।।' : '।। साहेब बंदगी साहेब (मर्यादा स्वीकार है) ।।'}</span>
-            </button>
-          </div>
-        </motion.div>
-      </div>
-    </AnimatePresence>
+ <Check size={16} />
+ <span>{language === 'pb' ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ (ਮਰਯਾਦਾ ਸਵੀਕਾਰ ਹੈ) ।।' : language === 'en' ? '।। Saheb Bandagi Saheb (Acknowledge) ।।' : '।। साहेब बंदगी साहेब (मर्यादा स्वीकार है) ।।'}</span>
+ </button>
+ </div>
+ </motion.div>
+ </div>
+ </AnimatePresence>
   );
 
   if (typeof document !== 'undefined' && document.body) {

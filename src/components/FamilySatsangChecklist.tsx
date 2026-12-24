@@ -74,34 +74,34 @@ export const FamilySatsangChecklist: React.FC<FamilySatsangChecklistProps> = ({ 
   };
 
   return (
-    <div className="max-w-3xl mx-auto p-4 sm:p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-700 dark:text-amber-300">
-            <Users className="w-5 h-5" />
-          </div>
-          <div>
-            <h1 className="text-lg sm:text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="max-w-3xl mx-auto p-4 sm:p-6 space-y-6">
+ <div className="flex items-center justify-between">
+ <div className="flex items-center gap-3">
+ <div className="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-700 dark:text-amber-300">
+ <Users className="w-5 h-5" />
+ </div>
+ <div>
+ <h1 className="text-lg sm:text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
               {language === 'pb' ? 'ਸਤਿਸੰਗ ਮੰਡਲ ਤੇ ਪਰਿਵਾਰ ਸਵਾਧਿਆਏ ਸਮੂਹ' : language === 'en' ? 'Family & Satsang Study Checklist' : 'सत्संग मंडल एवं परिवार स्वाध्याय समूह'}
-            </h1>
-            <p className="text-xs font-serif opacity-80">
+ </h1>
+ <p className="text-xs font-serif opacity-80">
               {language === 'pb' ? 'ਪਰਿਵਾਰਕ ਮੈਂਬਰਾਂ ਲਈ ਸਾਂਝਾ ਸਵਾਧਿਆਏ ਤੇ ਸਟ੍ਰੀਕ ਟਰੈਕਰ' : language === 'en' ? 'Shared family and group study checklist with collective streak tracker' : 'परिवार व सत्संग समूह के सदस्यों का साझा स्वाध्याय चेकलिस्ट एवं स्ट्रीक ट्रैकर'}
-            </p>
-          </div>
-        </div>
+ </p>
+ </div>
+ </div>
         {onClose && (
-          <button
+ <button
             onClick={onClose}
             className="px-3 py-1.5 rounded-xl border text-xs font-bold font-serif flex items-center gap-1.5 hover:bg-amber-500/10 cursor-pointer"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>वापस</span>
-          </button>
+ <ArrowLeft className="w-4 h-4" />
+ <span>वापस</span>
+ </button>
         )}
-      </div>
+ </div>
 
-      <form onSubmit={handleAdd} className="p-4 rounded-2xl border-2 flex gap-2" style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}>
-        <input
+ <form onSubmit={handleAdd} className="p-4 rounded-2xl border-2 flex gap-2" style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}>
+ <input
           type="text"
           required
           value={newName}
@@ -110,50 +110,50 @@ export const FamilySatsangChecklist: React.FC<FamilySatsangChecklistProps> = ({ 
           className="flex-1 px-3 py-2 rounded-xl border text-xs font-serif outline-none"
           style={{ backgroundColor: isDarkMode ? '#1E293B' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
         />
-        <button
+ <button
           type="submit"
           className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold font-serif shadow-xs transition cursor-pointer flex items-center gap-1"
         >
-          <Plus className="w-4 h-4" />
-          <span>जोड़ें</span>
-        </button>
-      </form>
+ <Plus className="w-4 h-4" />
+ <span>जोड़ें</span>
+ </button>
+ </form>
 
-      <div className="space-y-2.5">
+ <div className="space-y-2.5">
         {members.map((m) => (
-          <div
+ <div
             key={m.id}
             className={`p-4 rounded-2xl border-2 flex items-center justify-between gap-3 transition shadow-2xs ${
               m.completedToday ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-white dark:bg-zinc-900 border-stone-200 dark:border-zinc-800'
             }`}
           >
-            <div className="flex items-center gap-3">
-              <button
+ <div className="flex items-center gap-3">
+ <button
                 onClick={() => toggleComplete(m.id)}
                 className={`w-7 h-7 rounded-full flex items-center justify-center border transition cursor-pointer ${
                   m.completedToday ? 'bg-emerald-600 text-white border-emerald-600' : 'border-stone-400 hover:border-amber-600'
                 }`}
               >
                 {m.completedToday && <CheckCircle2 className="w-4 h-4" />}
-              </button>
-              <div>
-                <p className="text-sm font-black font-serif" style={{ color: theme.textPrimary }}>
+ </button>
+ <div>
+ <p className="text-sm font-black font-serif" style={{ color: theme.textPrimary }}>
                   {m.name}
-                </p>
-                <p className="text-[11px] font-mono opacity-80 text-amber-700 dark:text-amber-300">
+ </p>
+ <p className="text-[11px] font-mono opacity-80 text-amber-700 dark:text-amber-300">
                   🔥 {m.streak} दिन का निरंतर सत्संग अभ्यास (Streak)
-                </p>
-              </div>
-            </div>
-            <button
+ </p>
+ </div>
+ </div>
+ <button
               onClick={() => handleDelete(m.id)}
               className="p-2 rounded-lg text-rose-600 hover:bg-rose-500/10 cursor-pointer"
             >
-              <Trash2 className="w-4 h-4" />
-            </button>
-          </div>
+ <Trash2 className="w-4 h-4" />
+ </button>
+ </div>
         ))}
-      </div>
-    </div>
+ </div>
+ </div>
   );
 };

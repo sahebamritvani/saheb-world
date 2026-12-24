@@ -142,10 +142,10 @@ if (typeof window !== 'undefined') {
 const rootElement = document.getElementById('root');
 if (rootElement) {
   createRoot(rootElement).render(
-    <StrictMode>
-      <ErrorBoundary>
-        <App />
-      </ErrorBoundary>
-    </StrictMode>,
+ <StrictMode>
+ <ErrorBoundary>
+ <App />
+ </ErrorBoundary>
+ </StrictMode>,
   );
 }

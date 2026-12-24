@@ -183,16 +183,16 @@ export const BIJAK_MAHIMA_VERSE: GranthVerse = {
   type: 'mangal',
   lines: {
     hi: [
-      'बीजक बतावै वित्त को, जो बित्त गुप्त होय।',
-      'ऐसो बचन कबीर को, बूझै बिरला कोय॥',
+ 'बीजक बतावै वित्त को, जो बित्त गुप्त होय।',
+ 'ऐसो बचन कबीर को, बूझै बिरला कोय॥',
     ],
     pb: [
-      'ਬੀਜਕ ਬਤਾਵੈ ਵਿੱਤ ਕੋ, ਜੋ ਵਿੱਤ ਗੁਪਤ ਹੋਇ।',
-      'ਐਸੋ ਬਚਨ ਕਬੀਰ ਕੋ, ਬੂਝੈ ਬਿਰਲਾ ਕੋਇ॥',
+ 'ਬੀਜਕ ਬਤਾਵੈ ਵਿੱਤ ਕੋ, ਜੋ ਵਿੱਤ ਗੁਪਤ ਹੋਇ।',
+ 'ਐਸੋ ਬਚਨ ਕਬੀਰ ਕੋ, ਬੂਝੈ ਬਿਰਲਾ ਕੋਇ॥',
     ],
     en: [
-      'The Bijak points directly to the hidden spiritual treasure of the Self.',
-      'Only a rare awakened seeker fathoms these living words of Satguru Kabir Saheb.',
+ 'The Bijak points directly to the hidden spiritual treasure of the Self.',
+ 'Only a rare awakened seeker fathoms these living words of Satguru Kabir Saheb.',
     ],
   },
   shabdarth: {
@@ -233,23 +233,23 @@ export const BIJAK_MAHIMA_VERSE: GranthVerse = {
 };
 
 const BIJAK_SECTION_VERSES: Record<string, GranthVerse[]> = {
-  'रमैनी': [
+ 'रमैनी': [
     BIJAK_MAHIMA_VERSE,
     {
       id: 'bijak-ramaini-1',
       type: 'ramaini',
       lines: {
         hi: [
-          'आदि रमैनी आत्म बोध, बूझै कोई संत।',
-          'बिन बुझे भटकत फिरे, पावै नहीं अंत॥',
+ 'आदि रमैनी आत्म बोध, बूझै कोई संत।',
+ 'बिन बुझे भटकत फिरे, पावै नहीं अंत॥',
         ],
         pb: [
-          'ਆਦਿ ਰਮੈਨੀ ਆਤਮ ਬੋਧ, ਬੂਝੈ ਕੋਈ ਸੰਤ।',
-          'ਬਿਨ ਬੁਝੇ ਭਟਕਤ ਫਿਰੇ, ਪਾਵੈ ਨਹੀਂ ਅੰਤ॥',
+ 'ਆਦਿ ਰਮੈਨੀ ਆਤਮ ਬੋਧ, ਬੂਝੈ ਕੋਈ ਸੰਤ।',
+ 'ਬਿਨ ਬੁਝੇ ਭਟਕਤ ਫਿਰੇ, ਪਾਵੈ ਨਹੀਂ ਅੰਤ॥',
         ],
         en: [
-          'The primordial Ramaini is Self-realization, fathomed by rare saints.',
-          'Without inner understanding, souls wander endlessly without finding peace.',
+ 'The primordial Ramaini is Self-realization, fathomed by rare saints.',
+ 'Without inner understanding, souls wander endlessly without finding peace.',
         ],
       },
       shabdarth: {
@@ -291,16 +291,16 @@ const BIJAK_SECTION_VERSES: Record<string, GranthVerse[]> = {
       type: 'ramaini',
       lines: {
         hi: [
-          'गुरु कुम्हार सिष कुंभ है, गढ़ि गढ़ि काढ़ै खोट।',
-          'अंतर हाथ सहार दै, बाहर बाहै चोट॥',
+ 'गुरु कुम्हार सिष कुंभ है, गढ़ि गढ़ि काढ़ै खोट।',
+ 'अंतर हाथ सहार दै, बाहर बाहै चोट॥',
         ],
         pb: [
-          'ਗੁਰੂ ਕੁਮ੍ਹਾਰ ਸਿਖ ਕੁੰਭ ਹੈ, ਗੜ੍ਹਿ ਗੜ੍ਹਿ ਕਾਢੈ ਖੋਟ।',
-          'ਅੰਤਰ ਹਾਥ ਸਹਾਰ ਦੈ, ਬਾਹਰ ਬਾਹੈ ਚੋਟ॥',
+ 'ਗੁਰੂ ਕੁਮ੍ਹਾਰ ਸਿਖ ਕੁੰਭ ਹੈ, ਗੜ੍ਹਿ ਗੜ੍ਹਿ ਕਾਢੈ ਖੋਟ।',
+ 'ਅੰਤਰ ਹਾਥ ਸਹਾਰ ਦੈ, ਬਾਹਰ ਬਾਹੈ ਚੋਟ॥',
         ],
         en: [
-          'The Satguru is the master potter and the seeker is the earthen vessel being shaped;',
-          'Supporting gently from within with one hand while tapping away flaws from outside.',
+ 'The Satguru is the master potter and the seeker is the earthen vessel being shaped;',
+ 'Supporting gently from within with one hand while tapping away flaws from outside.',
         ],
       },
       shabdarth: {
@@ -340,22 +340,22 @@ const BIJAK_SECTION_VERSES: Record<string, GranthVerse[]> = {
       },
     },
   ],
-  'शबद': [
+ 'शबद': [
     {
       id: 'bijak-shabad-1',
       type: 'shabad',
       lines: {
         hi: [
-          'मोको कहाँ ढूँढे रे बन्दे, मैं तो तेरे पास में।',
-          'ना मैं देवल ना मैं मसजिद, ना काबे कैलास में॥',
+ 'मोको कहाँ ढूँढे रे बन्दे, मैं तो तेरे पास में।',
+ 'ना मैं देवल ना मैं मसजिद, ना काबे कैलास में॥',
         ],
         pb: [
-          'ਮੋਕੋ ਕਹਾਂ ਢੂੰਢੇ ਰੇ ਬੰਦੇ, ਮੈਂ ਤੋ ਤੇਰੇ ਪਾਸ ਮੇਂ।',
-          'ਨਾ ਮੈਂ ਦੇਵਲ ਨਾ ਮੈਂ ਮਸਜਿਦ, ਨਾ ਕਾਬੇ ਕੈਲਾਸ ਮੇਂ॥',
+ 'ਮੋਕੋ ਕਹਾਂ ਢੂੰਢੇ ਰੇ ਬੰਦੇ, ਮੈਂ ਤੋ ਤੇਰੇ ਪਾਸ ਮੇਂ।',
+ 'ਨਾ ਮੈਂ ਦੇਵਲ ਨਾ ਮੈਂ ਮਸਜਿਦ, ਨਾ ਕਾਬੇ ਕੈਲਾਸ ਮੇਂ॥',
         ],
         en: [
-          'Where do you search for Me, O seeker? I am right beside you within.',
-          'Neither in temple nor mosque, neither in Kaaba nor Kailash.',
+ 'Where do you search for Me, O seeker? I am right beside you within.',
+ 'Neither in temple nor mosque, neither in Kaaba nor Kailash.',
         ],
       },
       shabdarth: {
@@ -397,16 +397,16 @@ const BIJAK_SECTION_VERSES: Record<string, GranthVerse[]> = {
       type: 'shabad',
       lines: {
         hi: [
-          'माया महा ठगिनी हम जानी।',
-          'तिरगुन फाँस लिए कर डोलै, बोलै मधुरी बानी॥',
+ 'माया महा ठगिनी हम जानी।',
+ 'तिरगुन फाँस लिए कर डोलै, बोलै मधुरी बानी॥',
         ],
         pb: [
-          'ਮਾਇਆ ਮਹਾ ਠਗਿਨੀ ਹਮ ਜਾਨੀ।',
-          'ਤਿਰਗੁਨ ਫਾਂਸ ਲੀਏ ਕਰ ਡੋਲੈ, ਬੋਲੈ ਮਧੁਰੀ ਬਾਣੀ॥',
+ 'ਮਾਇਆ ਮਹਾ ਠਗਿਨੀ ਹਮ ਜਾਨੀ।',
+ 'ਤਿਰਗੁਨ ਫਾਂਸ ਲੀਏ ਕਰ ਡੋਲੈ, ਬੋਲੈ ਮਧੁਰੀ ਬਾਣੀ॥',
         ],
         en: [
-          'Now I recognize Maya, the master deceiver of the world;',
-          'Holding the snare of the three gunas, she speaks enticingly sweet words.',
+ 'Now I recognize Maya, the master deceiver of the world;',
+ 'Holding the snare of the three gunas, she speaks enticingly sweet words.',
         ],
       },
       bhavarth: {
@@ -431,22 +431,22 @@ const BIJAK_SECTION_VERSES: Record<string, GranthVerse[]> = {
       },
     },
   ],
-  'ज्ञान चौंतीसा': [
+ 'ज्ञान चौंतीसा': [
     {
       id: 'bijak-chautisa-1',
       type: 'pada',
       lines: {
         hi: [
-          'कक्का किरन कमल मँह पावै, खख्खा खोजि खोजि लय लावै।',
-          'गग्गा गुरु की बानी चीन्है, घघ्घा घट भीतर रस भीनै॥',
+ 'कक्का किरन कमल मँह पावै, खख्खा खोजि खोजि लय लावै।',
+ 'गग्गा गुरु की बानी चीन्है, घघ्घा घट भीतर रस भीनै॥',
         ],
         pb: [
-          'ਕੱਕਾ ਕਿਰਨ ਕਮਲ ਮਹਿ ਪਾਵੈ, ਖੱਖਾ ਖੋਜਿ ਖੋਜਿ ਲਯ ਲਾਵੈ।',
-          'ਗੱਗਾ ਗੁਰੂ ਕੀ ਬਾਣੀ ਚੀਨ੍ਹੈ, ਘੱਘਾ ਘਟ ਭੀਤਰ ਰਸ ਭੀਨੈ॥',
+ 'ਕੱਕਾ ਕਿਰਨ ਕਮਲ ਮਹਿ ਪਾਵੈ, ਖੱਖਾ ਖੋਜਿ ਖੋਜਿ ਲਯ ਲਾਵੈ।',
+ 'ਗੱਗਾ ਗੁਰੂ ਕੀ ਬਾਣੀ ਚੀਨ੍ਹੈ, ਘੱਘਾ ਘਟ ਭੀਤਰ ਰਸ ਭੀਨੈ॥',
         ],
         en: [
-          'Discover the radiant ray inside the heart-lotus and anchor focus through sincere search;',
-          'Recognize the Satguru’s living Word and drink the nectar flowing within.',
+ 'Discover the radiant ray inside the heart-lotus and anchor focus through sincere search;',
+ 'Recognize the Satguru’s living Word and drink the nectar flowing within.',
         ],
       },
       bhavarth: {
@@ -471,22 +471,22 @@ const BIJAK_SECTION_VERSES: Record<string, GranthVerse[]> = {
       },
     },
   ],
-  'विप्रमतीसी': [
+ 'विप्रमतीसी': [
     {
       id: 'bijak-vipramatisi-1',
       type: 'pada',
       lines: {
         hi: [
-          'पढ़ि पढ़ि पण्डित करै चतुराई, बिन सत्यनाम न सूझै भाई।',
-          'दया, शील और सांच न होई, थोथी कथनी मुए सब लोई॥',
+ 'पढ़ि पढ़ि पण्डित करै चतुराई, बिन सत्यनाम न सूझै भाई।',
+ 'दया, शील और सांच न होई, थोथी कथनी मुए सब लोई॥',
         ],
         pb: [
-          'ਪੜ੍ਹਿ ਪੜ੍ਹਿ ਪੰਡਿਤ ਕਰੈ ਚਤੁਰਾਈ, ਬਿਨ ਸਤਯਨਾਮ ਨ ਸੂਝੈ ਭਾਈ।',
-          'ਦਇਆ, ਸ਼ੀਲ ਅਰੁ ਸਾਂਚ ਨ ਹੋਈ, ਥੋਥੀ ਕਥਨੀ ਮੁਏ ਸਭ ਲੋਈ॥',
+ 'ਪੜ੍ਹਿ ਪੜ੍ਹਿ ਪੰਡਿਤ ਕਰੈ ਚਤੁਰਾਈ, ਬਿਨ ਸਤਯਨਾਮ ਨ ਸੂਝੈ ਭਾਈ।',
+ 'ਦਇਆ, ਸ਼ੀਲ ਅਰੁ ਸਾਂਚ ਨ ਹੋਈ, ਥੋਥੀ ਕਥਨੀ ਮੁਏ ਸਭ ਲੋਈ॥',
         ],
         en: [
-          'Mere cleverness with books cannot awaken true wisdom without Satyanaam;',
-          'Without compassion, humility, and truth, empty discourse leads nowhere.',
+ 'Mere cleverness with books cannot awaken true wisdom without Satyanaam;',
+ 'Without compassion, humility, and truth, empty discourse leads nowhere.',
         ],
       },
       bhavarth: {
@@ -511,22 +511,22 @@ const BIJAK_SECTION_VERSES: Record<string, GranthVerse[]> = {
       },
     },
   ],
-  'कहरा': [
+ 'कहरा': [
     {
       id: 'bijak-kahara-1',
       type: 'pada',
       lines: {
         hi: [
-          'काहे को रोवै बावरे, अपनो मन समुझाय।',
-          'सतगुरु के उपदेश बिन, हीरा जनम बिलाय॥',
+ 'काहे को रोवै बावरे, अपनो मन समुझाय।',
+ 'सतगुरु के उपदेश बिन, हीरा जनम बिलाय॥',
         ],
         pb: [
-          'ਕਾਹੇ ਕੋ ਰੋਵੈ ਬਾਵਰੇ, ਅਪਨੋ ਮਨ ਸਮੁਝਾਇ।',
-          'ਸਤਗੁਰੂ ਕੇ ਉਪਦੇਸ਼ ਬਿਨ, ਹੀਰਾ ਜਨਮ ਬਿਲਾਇ॥',
+ 'ਕਾਹੇ ਕੋ ਰੋਵੈ ਬਾਵਰੇ, ਅਪਨੋ ਮਨ ਸਮੁਝਾਇ।',
+ 'ਸਤਗੁਰੂ ਕੇ ਉਪਦੇਸ਼ ਬਿਨ, ਹੀਰਾ ਜਨਮ ਬਿਲਾਇ॥',
         ],
         en: [
-          'Why grieve in delusion, O mind? Counsel and steady yourself;',
-          'Without the Satguru’s guidance, this diamond of human birth slips away.',
+ 'Why grieve in delusion, O mind? Counsel and steady yourself;',
+ 'Without the Satguru’s guidance, this diamond of human birth slips away.',
         ],
       },
       bhavarth: {
@@ -551,22 +551,22 @@ const BIJAK_SECTION_VERSES: Record<string, GranthVerse[]> = {
       },
     },
   ],
-  'बसंत': [
+ 'बसंत': [
     {
       id: 'bijak-basant-1',
       type: 'pada',
       lines: {
         hi: [
-          'मन मतिवारे भइले बसन्त, फूल्यो अम्बर गगन अनन्त।',
-          'सत्यनाम रंग लागो भारी, खिली सुरति फुलवारी प्यारी॥',
+ 'मन मतिवारे भइले बसन्त, फूल्यो अम्बर गगन अनन्त।',
+ 'सत्यनाम रंग लागो भारी, खिली सुरति फुलवारी प्यारी॥',
         ],
         pb: [
-          'ਮਨ ਮਤਿਵਾਰੇ ਭਇਲੇ ਬਸੰਤ, ਫੂਲ੍ਯੋ ਅੰਬਰ ਗਗਨ ਅਨੰਤ।',
-          'ਸਤਯਨਾਮ ਰੰਗ ਲਾਗੋ ਭਾਰੀ, ਖਿਲੀ ਸੁਰਤਿ ਫੁਲਵਾਰੀ ਪਿਆਰੀ॥',
+ 'ਮਨ ਮਤਿਵਾਰੇ ਭਇਲੇ ਬਸੰਤ, ਫੂਲ੍ਯੋ ਅੰਬਰ ਗਗਨ ਅਨੰਤ।',
+ 'ਸਤਯਨਾਮ ਰੰਗ ਲਾਗੋ ਭਾਰੀ, ਖਿਲੀ ਸੁਰਤਿ ਫੁਲਵਾਰੀ ਪਿਆਰੀ॥',
         ],
         en: [
-          'Inner spring has blossomed in the awakened heart, filling the infinite sky with fragrance;',
-          'Dyed deep in the hue of Satyanaam, the garden of consciousness blooms forever.',
+ 'Inner spring has blossomed in the awakened heart, filling the infinite sky with fragrance;',
+ 'Dyed deep in the hue of Satyanaam, the garden of consciousness blooms forever.',
         ],
       },
       bhavarth: {
@@ -591,22 +591,22 @@ const BIJAK_SECTION_VERSES: Record<string, GranthVerse[]> = {
       },
     },
   ],
-  'चाँचर': [
+ 'चाँचर': [
     {
       id: 'bijak-chanchar-1',
       type: 'pada',
       lines: {
         hi: [
-          'सतसंग खेलौ रंग भरी, मेटि सकल भ्रम जाल।',
-          'सतगुरु शब्द पियारिया, बिनसै दुविधा काल॥',
+ 'सतसंग खेलौ रंग भरी, मेटि सकल भ्रम जाल।',
+ 'सतगुरु शब्द पियारिया, बिनसै दुविधा काल॥',
         ],
         pb: [
-          'ਸਤਿਸੰਗ ਖੇਲੌ ਰੰਗ ਭਰੀ, ਮੇਟਿ ਸਕਲ ਭ੍ਰਮ ਜਾਲ।',
-          'ਸਤਗੁਰੂ ਸ਼ਬਦ ਪਿਆਰਿਆ, ਬਿਨਸੈ ਦੁਬਿਧਾ ਕਾਲ॥',
+ 'ਸਤਿਸੰਗ ਖੇਲੌ ਰੰਗ ਭਰੀ, ਮੇਟਿ ਸਕਲ ਭ੍ਰਮ ਜਾਲ।',
+ 'ਸਤਗੁਰੂ ਸ਼ਬਦ ਪਿਆਰਿਆ, ਬਿਨਸੈ ਦੁਬਿਧਾ ਕਾਲ॥',
         ],
         en: [
-          'Rejoice in holy Satsang, dissolving every net of illusion;',
-          'Embracing the Satguru’s Word destroys all duality and fear.',
+ 'Rejoice in holy Satsang, dissolving every net of illusion;',
+ 'Embracing the Satguru’s Word destroys all duality and fear.',
         ],
       },
       bhavarth: {
@@ -631,22 +631,22 @@ const BIJAK_SECTION_VERSES: Record<string, GranthVerse[]> = {
       },
     },
   ],
-  'बेलि': [
+ 'बेलि': [
     {
       id: 'bijak-beli-1',
       type: 'pada',
       lines: {
         hi: [
-          'भक्ति बेलि बड़ि अद्भुत भाँती, सींची प्रेम सरोवर पाँती।',
-          'सत्यनाम फल लाग्यो अमापा, मिटि गए जन्म-मरण संतापा॥',
+ 'भक्ति बेलि बड़ि अद्भुत भाँती, सींची प्रेम सरोवर पाँती।',
+ 'सत्यनाम फल लाग्यो अमापा, मिटि गए जन्म-मरण संतापा॥',
         ],
         pb: [
-          'ਭਗਤੀ ਬੇਲਿ ਬੜਿ ਅਦਭੁਤ ਭਾਂਤੀ, ਸਿੰਚੀ ਪ੍ਰੇਮ ਸਰੋਵਰ ਪਾਂਤੀ।',
-          'ਸਤਯਨਾਮ ਫਲ ਲਾਗ੍ਯੋ ਅਮਾਪਾ, ਮਿਟਿ ਗਏ ਜਨਮ-ਮਰਣ ਸੰਤਾਪਾ॥',
+ 'ਭਗਤੀ ਬੇਲਿ ਬੜਿ ਅਦਭੁਤ ਭਾਂਤੀ, ਸਿੰਚੀ ਪ੍ਰੇਮ ਸਰੋਵਰ ਪਾਂਤੀ।',
+ 'ਸਤਯਨਾਮ ਫਲ ਲਾਗ੍ਯੋ ਅਮਾਪਾ, ਮਿਟਿ ਗਏ ਜਨਮ-ਮਰਣ ਸੰਤਾਪਾ॥',
         ],
         en: [
-          'Wondrous is the creeper of pure devotion, nourished by the waters of love;',
-          'Bearing the limitless fruit of Satyanaam, it ends all sorrow of birth and death.',
+ 'Wondrous is the creeper of pure devotion, nourished by the waters of love;',
+ 'Bearing the limitless fruit of Satyanaam, it ends all sorrow of birth and death.',
         ],
       },
       bhavarth: {
@@ -671,22 +671,22 @@ const BIJAK_SECTION_VERSES: Record<string, GranthVerse[]> = {
       },
     },
   ],
-  'बिरहुली': [
+ 'बिरहुली': [
     {
       id: 'bijak-birahuli-1',
       type: 'pada',
       lines: {
         hi: [
-          'विरह भुवंगम पैसि के, कियो करेजे घाव।',
-          'बिन सतगुरु के दरस बिन, जियत न कोई उपाव॥',
+ 'विरह भुवंगम पैसि के, कियो करेजे घाव।',
+ 'बिन सतगुरु के दरस बिन, जियत न कोई उपाव॥',
         ],
         pb: [
-          'ਬਿਰਹੁ ਭੁਵੰਗਮ ਪੈਸਿ ਕੇ, ਕੀਓ ਕਰੇਜੇ ਘਾਵ।',
-          'ਬਿਨ ਸਤਗੁਰੂ ਕੇ ਦਰਸ ਬਿਨ, ਜੀਅਤ ਨ ਕੋਈ ਉਪਾਵ॥',
+ 'ਬਿਰਹੁ ਭੁਵੰਗਮ ਪੈਸਿ ਕੇ, ਕੀਓ ਕਰੇਜੇ ਘਾਵ।',
+ 'ਬਿਨ ਸਤਗੁਰੂ ਕੇ ਦਰਸ ਬਿਨ, ਜੀਅਤ ਨ ਕੋਈ ਉਪਾਵ॥',
         ],
         en: [
-          'Sacred longing pierces the heart deeply for reunion with Truth;',
-          'Without beholding the Satguru’s grace, nothing else can soothe the soul.',
+ 'Sacred longing pierces the heart deeply for reunion with Truth;',
+ 'Without beholding the Satguru’s grace, nothing else can soothe the soul.',
         ],
       },
       bhavarth: {
@@ -711,22 +711,22 @@ const BIJAK_SECTION_VERSES: Record<string, GranthVerse[]> = {
       },
     },
   ],
-  'हिंडोला': [
+ 'हिंडोला': [
     {
       id: 'bijak-hindola-1',
       type: 'pada',
       lines: {
         hi: [
-          'सुरति हिण्डोले झूलत हंसा, गगन मण्डल उजियारा।',
-          'अमर लोक की पवन चलै तहँ, सत्यनाम अधारा॥',
+ 'सुरति हिण्डोले झूलत हंसा, गगन मण्डल उजियारा।',
+ 'अमर लोक की पवन चलै तहँ, सत्यनाम अधारा॥',
         ],
         pb: [
-          'ਸੁਰਤਿ ਹਿੰਡੋਲੇ ਝੂਲਤ ਹੰਸਾ, ਗਗਨ ਮੰਡਲ ਉਜਿਆਰਾ।',
-          'ਅਮਰ ਲੋਕ ਕੀ ਪਵਨ ਚਲੈ ਤਹਾਂ, ਸਤਯਨਾਮ ਅਧਾਰਾ॥',
+ 'ਸੁਰਤਿ ਹਿੰਡੋਲੇ ਝੂਲਤ ਹੰਸਾ, ਗਗਨ ਮੰਡਲ ਉਜਿਆਰਾ।',
+ 'ਅਮਰ ਲੋਕ ਕੀ ਪਵਨ ਚਲੈ ਤਹਾਂ, ਸਤਯਨਾਮ ਅਧਾਰਾ॥',
         ],
         en: [
-          'The awakened soul swings in bliss upon the inner cradle of radiant light;',
-          'Fanned by the gentle breeze of Amar Lok, anchored in Satyanaam.',
+ 'The awakened soul swings in bliss upon the inner cradle of radiant light;',
+ 'Fanned by the gentle breeze of Amar Lok, anchored in Satyanaam.',
         ],
       },
       bhavarth: {
@@ -751,7 +751,7 @@ const BIJAK_SECTION_VERSES: Record<string, GranthVerse[]> = {
       },
     },
   ],
-  'साखी': [
+ 'साखी': [
     {
       id: 'bijak-sakhi-1',
       type: 'sakhi',

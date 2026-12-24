@@ -50,7 +50,7 @@ export const UprightRoseFiligreeSvg: React.FC<{
   });
 
   return (
-    <span
+ <span
       data-saheb-badge="icon-rose"
       aria-hidden="true"
       className={`inline-flex items-center justify-center shrink-0 select-none ${className}`}
@@ -77,7 +77,7 @@ export const BandagiHandsRoseIcon: React.FC<{
   });
 
   return (
-    <span
+ <span
       data-saheb-badge="icon-bandagi"
       aria-hidden="true"
       className={`inline-flex items-center justify-center shrink-0 select-none ${className}`}
@@ -112,7 +112,6 @@ export const SatyanaamBanner: React.FC<{
   const isSm = size === 'sm';
   const isLg = size === 'lg';
 
-  const iconSize = isXs ? 20 : isSm ? 24 : isLg ? 36 : 30;
   const textSizeClass = isXs
     ? 'text-xs sm:text-sm'
     : isSm
@@ -130,16 +129,22 @@ export const SatyanaamBanner: React.FC<{
     >
       <span
         data-saheb-badge="satyanaam"
-        className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 font-serif font-bold tracking-wide whitespace-nowrap ${
+        className={`inline-flex items-center justify-center gap-2 sm:gap-3 font-serif font-bold tracking-wide whitespace-nowrap ${
           customBrightColor ? '' : 'text-[#8b6508] dark:text-[#f6d365]'
         } ${textSizeClass}`}
         style={customBrightColor ? { color: customBrightColor } : undefined}
       >
-        <GoldenRoseFiligreeIcon size={iconSize} flip={false} />
-        <span className="leading-tight drop-shadow-[0_1px_1px_rgba(255,243,176,0.45)]">
+        <span
+          aria-hidden="true"
+          className="h-[1.5px] w-5 sm:w-8 rounded-full bg-gradient-to-r from-transparent via-amber-500/75 to-amber-600/90 dark:via-amber-400/70 dark:to-amber-300/90"
+        />
+        <span className="leading-[1.7] py-0.5 drop-shadow-[0_1px_1px_rgba(255,243,176,0.45)]">
           {displayText}
         </span>
-        <GoldenRoseFiligreeIcon size={iconSize} flip={true} />
+        <span
+          aria-hidden="true"
+          className="h-[1.5px] w-5 sm:w-8 rounded-full bg-gradient-to-l from-transparent via-amber-500/75 to-amber-600/90 dark:via-amber-400/70 dark:to-amber-300/90"
+        />
       </span>
     </div>
   );
@@ -168,7 +173,6 @@ export const SahebBandagiFooter: React.FC<{
   const isSm = size === 'sm';
   const isLg = size === 'lg';
 
-  const iconSize = isXs ? 20 : isSm ? 24 : isLg ? 34 : 28;
   const textSizeClass = isXs
     ? 'text-[11px] sm:text-xs'
     : isSm
@@ -186,16 +190,22 @@ export const SahebBandagiFooter: React.FC<{
     >
       <span
         data-saheb-badge="bandagi"
-        className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 font-serif font-bold tracking-wide whitespace-nowrap ${
+        className={`inline-flex items-center justify-center gap-2 sm:gap-3 font-serif font-bold tracking-wide whitespace-nowrap ${
           customBrightColor ? '' : 'text-[#8b6508] dark:text-[#f6d365]'
         } ${textSizeClass}`}
         style={customBrightColor ? { color: customBrightColor } : undefined}
       >
-        <BandagiHandsRoseIcon size={iconSize} flip={false} />
-        <span className="leading-tight drop-shadow-[0_1px_1px_rgba(255,243,176,0.45)]">
+        <span
+          aria-hidden="true"
+          className="h-[1.5px] w-4 sm:w-7 rounded-full bg-gradient-to-r from-transparent via-amber-500/75 to-amber-600/90 dark:via-amber-400/70 dark:to-amber-300/90"
+        />
+        <span className="leading-[1.7] py-0.5 drop-shadow-[0_1px_1px_rgba(255,243,176,0.45)]">
           {displayText}
         </span>
-        <BandagiHandsRoseIcon size={iconSize} flip={true} />
+        <span
+          aria-hidden="true"
+          className="h-[1.5px] w-4 sm:w-7 rounded-full bg-gradient-to-l from-transparent via-amber-500/75 to-amber-600/90 dark:via-amber-400/70 dark:to-amber-300/90"
+        />
       </span>
     </div>
   );

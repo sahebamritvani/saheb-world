@@ -74,22 +74,22 @@ export const SpiritualQuiz: React.FC<SpiritualQuizProps> = ({
   // If in Ulatvasi Mode, render the full 3D Ulatvasi Gaming Quiz with Leaderboard!
   if (activeQuizMode === 'ulatvasi') {
     return (
-      <div className="space-y-4">
+ <div className="space-y-4">
         {/* Mode Switcher Bar */}
-        <div
+ <div
           style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
           className="p-2 rounded-2xl border flex items-center justify-between gap-2 shadow-sm"
         >
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10">
-            <button
+ <div className="flex items-center gap-1.5 p-1 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10">
+ <button
               type="button"
               onClick={() => setActiveQuizMode('sakhi')}
               className="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer text-stone-600 dark:text-stone-300 hover:text-amber-600"
             >
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>{language === 'hi' ? 'दैनिक साखी प्रश्नोत्तरी' : language === 'pb' ? 'ਰੋਜ਼ਾਨਾ ਸਾਖੀ ਪ੍ਰਸ਼ਨੋਤਰੀ' : 'Daily Sakhi Quiz'}</span>
-            </button>
-            <button
+ <BookOpen className="w-3.5 h-3.5" />
+ <span>{language === 'hi' ? 'दैनिक साखी प्रश्नोत्तरी' : language === 'pb' ? 'ਰੋਜ਼ਾਨਾ ਸਾਖੀ ਪ੍ਰਸ਼ਨੋਤਰੀ' : 'Daily Sakhi Quiz'}</span>
+ </button>
+ <button
               type="button"
               onClick={() => setActiveQuizMode('ulatvasi')}
               style={{
@@ -98,18 +98,18 @@ export const SpiritualQuiz: React.FC<SpiritualQuizProps> = ({
               }}
               className="px-3 py-1.5 rounded-lg text-xs font-black shadow-xs flex items-center gap-1.5 cursor-pointer"
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>{language === 'hi' ? '⚡ उलटबांसी 3D गेमिंग' : language === 'pb' ? '⚡ ਉਲਟਬਾਂਸੀ 3D ਗੇਮਿੰਗ' : '⚡ Ulatvasi 3D Quest'}</span>
-            </button>
-          </div>
-        </div>
+ <Sparkles className="w-3.5 h-3.5" />
+ <span>{language === 'hi' ? '⚡ उलटबांसी 3D गेमिंग' : language === 'pb' ? '⚡ ਉਲਟਬਾਂਸੀ 3D ਗੇਮਿੰਗ' : '⚡ Ulatvasi 3D Quest'}</span>
+ </button>
+ </div>
+ </div>
 
-        <UlatvasiQuiz
+ <UlatvasiQuiz
           language={language}
           onClose={onClose}
           onOpenBlessing={onOpenBlessing}
         />
-      </div>
+ </div>
     );
   }
 
@@ -173,7 +173,7 @@ export const SpiritualQuiz: React.FC<SpiritualQuizProps> = ({
   const rank = evaluateSpiritualRank(score);
 
   return (
-    <div
+ <div
       id="spiritual-quiz-container"
       style={{
         backgroundColor: theme.cardBg,
@@ -183,41 +183,41 @@ export const SpiritualQuiz: React.FC<SpiritualQuizProps> = ({
       className="rounded-2xl border shadow-lg overflow-hidden flex flex-col transition-all max-w-2xl mx-auto"
     >
       {/* Standardized Sacred Top Bar */}
-      <div
+ <div
         style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.cardBorder }}
         className="border-b py-2 px-3 sm:px-4 select-none flex items-center justify-center min-h-[42px]"
       >
-        <span
+ <span
           style={{ color: theme.sacredMaroon }}
           className="text-base sm:text-lg font-black tracking-wide font-serif block whitespace-nowrap text-center"
         >
           {exactTop}
-        </span>
-      </div>
+ </span>
+ </div>
 
-      <div className="p-4 sm:p-6 space-y-6">
+ <div className="p-4 sm:p-6 space-y-6">
         {/* Header with Title & Gamified Score */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-4" style={{ borderColor: theme.cardBorder }}>
-          <div className="flex-1 min-w-[200px]">
-            <div className="flex items-center gap-2">
-              <span
+ <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-4" style={{ borderColor: theme.cardBorder }}>
+ <div className="flex-1 min-w-[200px]">
+ <div className="flex items-center gap-2">
+ <span
                 style={{ backgroundColor: theme.accentGoldLight, color: theme.sacredMaroon }}
                 className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider"
               >
                 {sakhi.categoryTitle[language]} #{sakhi.number}
-              </span>
-              <span style={{ color: theme.textMuted }} className="text-xs">
+ </span>
+ <span style={{ color: theme.textMuted }} className="text-xs">
                 {t.quizTitle}
-              </span>
-            </div>
-            <h3 className="text-lg sm:text-xl font-bold font-serif mt-1">
+ </span>
+ </div>
+ <h3 className="text-lg sm:text-xl font-bold font-serif mt-1">
               {t.quizSubtitle}
-            </h3>
-          </div>
+ </h3>
+ </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+ <div className="flex items-center gap-2 shrink-0">
             {onClose && (
-              <button
+ <button
                 type="button"
                 onClick={onClose}
                 style={{
@@ -228,16 +228,16 @@ export const SpiritualQuiz: React.FC<SpiritualQuizProps> = ({
                 className="px-2.5 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 hover:bg-red-500 hover:text-white transition-all duration-200 cursor-pointer shadow-xs active:scale-95 group"
                 title={language === 'pb' ? 'ਬੰਦ ਕਰੋ (Close)' : language === 'en' ? 'Close' : 'बंद करें (Close)'}
               >
-                <X size={14} className="group-hover:rotate-90 transition-transform duration-200" />
-                <span className="hidden sm:inline font-serif font-bold">{language === 'pb' ? 'ਬੰਦ ਕਰੋ' : language === 'en' ? 'Close' : 'बंद करें'}</span>
-              </button>
+ <X size={14} className="group-hover:rotate-90 transition-transform duration-200" />
+ <span className="hidden sm:inline font-serif font-bold">{language === 'pb' ? 'ਬੰਦ ਕਰੋ' : language === 'en' ? 'Close' : 'बंद करें'}</span>
+ </button>
             )}
-          </div>
-        </div>
+ </div>
+ </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+ <div className="flex flex-wrap items-center gap-2">
           {/* Mode Switcher to Ulatvasi */}
-          <button
+ <button
             type="button"
             onClick={() => setActiveQuizMode('ulatvasi')}
             style={{
@@ -248,68 +248,68 @@ export const SpiritualQuiz: React.FC<SpiritualQuizProps> = ({
             className="px-3 py-1.5 rounded-xl border text-xs font-black flex items-center gap-1.5 hover:bg-amber-500 hover:text-stone-950 transition cursor-pointer shadow-xs"
             title="Switch to Ulatvasi 3D Gaming Mode"
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-            <span>{language === 'hi' ? '⚡ उलटबांसी 3D मोड' : language === 'pb' ? '⚡ ਉਲਟਬਾਂਸੀ 3D ਮੋਡ' : '⚡ Ulatvasi 3D Mode'}</span>
-          </button>
+ <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+ <span>{language === 'hi' ? '⚡ उलटबांसी 3D मोड' : language === 'pb' ? '⚡ ਉਲਟਬਾਂਸੀ 3D ਮੋਡ' : '⚡ Ulatvasi 3D Mode'}</span>
+ </button>
 
           {!isFinished && (
-            <div
+ <div
               style={{
                 backgroundColor: theme.bgSecondary,
                 borderColor: theme.borderOrnament,
               }}
               className="flex items-center gap-3 px-3.5 py-1.5 rounded-xl border text-sm font-semibold"
             >
-              <Award style={{ color: theme.accentGold }} className="w-4 h-4" />
-              <span>
+ <Award style={{ color: theme.accentGold }} className="w-4 h-4" />
+ <span>
                 {t.scoreLabel}: <strong style={{ color: theme.sacredMaroon }}>{score}</strong> / {shuffledQuestions.length}
-              </span>
-            </div>
+ </span>
+ </div>
           )}
-        </div>
+ </div>
 
         {/* Finished Screen */}
         {isFinished ? (
-          <div
+ <div
             id="quiz-results-card"
             style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
             className="rounded-xl border p-6 text-center space-y-5"
           >
-            <div className="text-5xl">{rank.badge}</div>
+ <div className="text-5xl">{rank.badge}</div>
 
-            <div className="space-y-1">
-              <div
+ <div className="space-y-1">
+ <div
                 style={{ color: theme.accentGold }}
                 className="text-xs uppercase font-bold tracking-widest"
               >
                 {t.quizCompletedTitle}
-              </div>
-              <h4 style={{ color: theme.sacredMaroon }} className="text-2xl font-bold font-serif">
+ </div>
+ <h4 style={{ color: theme.sacredMaroon }} className="text-2xl font-bold font-serif">
                 {rank.title[language]}
-              </h4>
-              <p style={{ color: theme.textSecondary }} className="text-sm max-w-md mx-auto leading-relaxed">
+ </h4>
+ <p style={{ color: theme.textSecondary }} className="text-sm max-w-md mx-auto leading-relaxed">
                 {rank.description[language]}
-              </p>
-            </div>
+ </p>
+ </div>
 
             {/* Score Ring Display */}
-            <div
+ <div
               style={{
                 backgroundColor: theme.cardBg,
                 borderColor: theme.accentGold,
               }}
               className="w-24 h-24 mx-auto rounded-full border-2 flex flex-col items-center justify-center shadow-inner"
             >
-              <span style={{ color: theme.sacredMaroon }} className="text-3xl font-black font-serif">
+ <span style={{ color: theme.sacredMaroon }} className="text-3xl font-black font-serif">
                 {score}/{shuffledQuestions.length}
-              </span>
-              <span style={{ color: theme.textMuted }} className="text-[10px] uppercase font-semibold">
+ </span>
+ <span style={{ color: theme.textMuted }} className="text-[10px] uppercase font-semibold">
                 {t.scoreLabel}
-              </span>
-            </div>
+ </span>
+ </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-              <button
+ <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+ <button
                 id="claim-blessing-btn"
                 onClick={onOpenBlessing}
                 style={{
@@ -318,11 +318,11 @@ export const SpiritualQuiz: React.FC<SpiritualQuizProps> = ({
                 }}
                 className="w-full sm:w-auto px-6 py-3 rounded-xl font-semibold text-sm shadow-md hover:opacity-95 transition flex items-center justify-center gap-2 cursor-pointer active:scale-95"
               >
-                <Sparkles className="w-4 h-4" />
-                <span>{t.claimBlessingBtn}</span>
-              </button>
+ <Sparkles className="w-4 h-4" />
+ <span>{t.claimBlessingBtn}</span>
+ </button>
 
-              <button
+ <button
                 id="retake-quiz-btn"
                 onClick={resetQuiz}
                 style={{
@@ -332,54 +332,54 @@ export const SpiritualQuiz: React.FC<SpiritualQuizProps> = ({
                 }}
                 className="w-full sm:w-auto px-5 py-3 rounded-xl border font-medium text-sm hover:opacity-90 transition flex items-center justify-center gap-2 cursor-pointer"
               >
-                <RotateCcw className="w-4 h-4" />
-                <span>{t.retakeQuizBtn}</span>
-              </button>
-            </div>
-          </div>
+ <RotateCcw className="w-4 h-4" />
+ <span>{t.retakeQuizBtn}</span>
+ </button>
+ </div>
+ </div>
         ) : (
           /* Active Question View */
-          <div className="space-y-5">
+ <div className="space-y-5">
             {/* Progress indicator */}
-            <div className="space-y-1.5">
-              <div className="flex justify-between text-xs font-medium" style={{ color: theme.textSecondary }}>
-                <span>
+ <div className="space-y-1.5">
+ <div className="flex justify-between text-xs font-medium" style={{ color: theme.textSecondary }}>
+ <span>
                   {t.questionNumber} {currentIndex + 1} {t.ofTotal} {shuffledQuestions.length}
-                </span>
-                <span>{Math.round(((currentIndex + 1) / shuffledQuestions.length) * 100)}%</span>
-              </div>
-              <div
+ </span>
+ <span>{Math.round(((currentIndex + 1) / shuffledQuestions.length) * 100)}%</span>
+ </div>
+ <div
                 style={{ backgroundColor: theme.bgSecondary }}
                 className="h-2 w-full rounded-full overflow-hidden"
               >
-                <div
+ <div
                   style={{
                     backgroundColor: theme.accentGold,
                     width: `${((currentIndex + 1) / shuffledQuestions.length) * 100}%`,
                   }}
                   className="h-full transition-all duration-300 rounded-full"
                 />
-              </div>
-            </div>
+ </div>
+ </div>
 
             {/* Question Text */}
-            <div
+ <div
               style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
               className="p-4 rounded-xl border flex items-start gap-3"
             >
-              <div
+ <div
                 style={{ backgroundColor: theme.accentGoldLight, color: theme.sacredMaroon }}
                 className="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm shrink-0 mt-0.5"
               >
                 Q{currentIndex + 1}
-              </div>
-              <p className="text-base sm:text-lg font-serif font-semibold leading-relaxed">
+ </div>
+ <p className="text-base sm:text-lg font-serif font-semibold leading-relaxed">
                 {currentQ.questionText}
-              </p>
-            </div>
+ </p>
+ </div>
 
             {/* 4 Options Grid */}
-            <div className="space-y-2.5">
+ <div className="space-y-2.5">
               {currentQ.options.map((option, idx) => {
                 const isSelected = selectedOption === idx;
                 const isCorrect = option === currentQ.correctAnswerText;
@@ -404,7 +404,7 @@ export const SpiritualQuiz: React.FC<SpiritualQuizProps> = ({
                 }
 
                 return (
-                  <button
+ <button
                     key={idx}
                     id={`quiz-option-${currentIndex}-${idx}`}
                     disabled={isAnswerChecked}
@@ -418,8 +418,8 @@ export const SpiritualQuiz: React.FC<SpiritualQuizProps> = ({
                       !isAnswerChecked ? 'hover:scale-[1.01] active:scale-[0.99]' : ''
                     }`}
                   >
-                    <div className="flex items-center gap-3">
-                      <span
+ <div className="flex items-center gap-3">
+ <span
                         style={{
                           backgroundColor: isSelected ? theme.buttonPrimaryBg : theme.bgSecondary,
                           color: isSelected ? theme.buttonPrimaryText : theme.textSecondary,
@@ -427,44 +427,44 @@ export const SpiritualQuiz: React.FC<SpiritualQuizProps> = ({
                         className="w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 border"
                       >
                         {String.fromCharCode(65 + idx)}
-                      </span>
-                      <span>{option}</span>
-                    </div>
+ </span>
+ <span>{option}</span>
+ </div>
 
                     {isAnswerChecked && isCorrect && (
-                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+ <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
                     )}
                     {isAnswerChecked && isSelected && !isCorrect && (
-                      <XCircle className="w-5 h-5 text-red-600 shrink-0" />
+ <XCircle className="w-5 h-5 text-red-600 shrink-0" />
                     )}
-                  </button>
+ </button>
                 );
               })}
-            </div>
+ </div>
 
             {/* Answer Explanation Display */}
             {isAnswerChecked && (
-              <div
+ <div
                 style={{
                   backgroundColor: theme.bgSecondary,
                   borderColor: theme.borderOrnament,
                 }}
                 className="p-4 rounded-xl border space-y-1.5 animate-fadeIn"
               >
-                <div className="flex items-center gap-1.5 text-xs font-bold" style={{ color: theme.accentGold }}>
-                  <HelpCircle className="w-4 h-4" />
-                  <span>{t.explanationTitle}</span>
-                </div>
-                <p style={{ color: theme.textSecondary }} className="text-sm leading-relaxed">
+ <div className="flex items-center gap-1.5 text-xs font-bold" style={{ color: theme.accentGold }}>
+ <HelpCircle className="w-4 h-4" />
+ <span>{t.explanationTitle}</span>
+ </div>
+ <p style={{ color: theme.textSecondary }} className="text-sm leading-relaxed">
                   {currentQ.explanation}
-                </p>
-              </div>
+ </p>
+ </div>
             )}
 
             {/* Action Bar */}
-            <div className="flex items-center justify-end gap-3 pt-2">
+ <div className="flex items-center justify-end gap-3 pt-2">
               {!isAnswerChecked ? (
-                <button
+ <button
                   id="submit-answer-btn"
                   disabled={selectedOption === null}
                   onClick={handleCheckAnswer}
@@ -475,9 +475,9 @@ export const SpiritualQuiz: React.FC<SpiritualQuizProps> = ({
                   className="px-6 py-2.5 rounded-xl font-semibold text-sm transition shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {t.submitAnswerBtn}
-                </button>
+ </button>
               ) : (
-                <button
+ <button
                   id="next-question-btn"
                   onClick={handleNextQuestion}
                   style={{
@@ -486,29 +486,29 @@ export const SpiritualQuiz: React.FC<SpiritualQuizProps> = ({
                   }}
                   className="px-6 py-2.5 rounded-xl font-semibold text-sm transition shadow-md flex items-center gap-2 cursor-pointer active:scale-95"
                 >
-                  <span>
+ <span>
                     {currentIndex < shuffledQuestions.length - 1 ? t.nextQuestionBtn : t.completeSwadhyayBtn}
-                  </span>
-                  <ChevronRight className="w-4 h-4" />
-                </button>
+ </span>
+ <ChevronRight className="w-4 h-4" />
+ </button>
               )}
-            </div>
-          </div>
+ </div>
+ </div>
         )}
-      </div>
+ </div>
 
       {/* Strict Sacred Footer Spelling */}
-      <div
+ <div
         style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.cardBorder }}
         className="border-t py-2 px-4 text-center select-none"
       >
-        <span
+ <span
           style={{ color: theme.sacredMaroon }}
           className="text-xs sm:text-sm font-semibold tracking-wider font-serif block"
         >
           {exactBottom}
-        </span>
-      </div>
-    </div>
+ </span>
+ </div>
+ </div>
   );
 };

@@ -57,9 +57,9 @@ export const FlowerBloomAnimation: React.FC<FlowerBloomAnimationProps> = ({
   if (typeof document === 'undefined') return null;
 
   return createPortal(
-    <AnimatePresence>
-      <div className="saheb-modal-backdrop saheb-modal-top bg-black/60 backdrop-blur-sm animate-fadeIn">
-        <motion.div
+ <AnimatePresence>
+ <div className="saheb-modal-backdrop saheb-modal-top bg-black/60 backdrop-blur-sm animate-fadeIn">
+ <motion.div
           initial={{ scale: 0.8, opacity: 0, y: 20 }}
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.8, opacity: 0, y: 20 }}
@@ -71,19 +71,19 @@ export const FlowerBloomAnimation: React.FC<FlowerBloomAnimationProps> = ({
           className="relative max-w-sm w-full rounded-3xl border-2 p-6 text-center shadow-2xl overflow-hidden select-none"
         >
           {/* Top Close Button */}
-          <button
+ <button
             onClick={onClose}
             className="absolute top-3 right-3 p-1.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition cursor-pointer text-gray-500"
             title="बंद करें"
           >
-            <X className="w-5 h-5" />
-          </button>
+ <X className="w-5 h-5" />
+ </button>
 
           {/* Animated Blooming Flower Container */}
-          <div className="relative w-32 h-32 mx-auto my-3 flex items-center justify-center">
+ <div className="relative w-32 h-32 mx-auto my-3 flex items-center justify-center">
             {/* Exploding floating petals */}
             {petals.map((p) => (
-              <motion.div
+ <motion.div
                 key={p.id}
                 initial={{ x: 0, y: 0, opacity: 1, scale: 0 }}
                 animate={{ x: p.x, y: p.y, opacity: 0, scale: p.scale }}
@@ -91,47 +91,47 @@ export const FlowerBloomAnimation: React.FC<FlowerBloomAnimationProps> = ({
                 className="absolute text-xl pointer-events-none"
               >
                 🌸
-              </motion.div>
+ </motion.div>
             ))}
 
             {/* Glowing Golden Pulse */}
-            <motion.div
+ <motion.div
               animate={{ scale: [1, 1.25, 1], opacity: [0.3, 0.7, 0.3] }}
               transition={{ repeat: Infinity, duration: 2.5 }}
               className="absolute inset-0 rounded-full bg-amber-400/20 blur-md pointer-events-none"
             />
 
             {/* Central Bloom Flower */}
-            <motion.div
+ <motion.div
               initial={{ rotate: -90, scale: 0.2 }}
               animate={{ rotate: 0, scale: 1 }}
               transition={{ type: 'spring', damping: 12, stiffness: 100 }}
               className="w-20 h-20 rounded-full border-2 border-amber-500/40 bg-gradient-to-tr from-amber-500/20 to-rose-400/20 flex items-center justify-center shadow-lg"
             >
-              <Flower2 className="w-12 h-12 text-rose-500 animate-pulse" />
-            </motion.div>
-          </div>
+ <Flower2 className="w-12 h-12 text-rose-500 animate-pulse" />
+ </motion.div>
+ </div>
 
           {/* Title & Sacred Header */}
-          <div className="space-y-1">
-            <span className="text-sm sm:text-base font-black text-amber-700 dark:text-amber-300 tracking-wide font-serif block text-center whitespace-nowrap">
+ <div className="space-y-1">
+ <span className="text-sm sm:text-base font-black text-amber-700 dark:text-amber-300 tracking-wide font-serif block text-center whitespace-nowrap">
               {SACRED_BRANDING.header[language]}
-            </span>
-            <h3 
+ </span>
+ <h3 
               className="text-lg font-black font-serif"
               style={{ color: theme.sacredMaroon }}
             >
               {title || defaultTitle}
-            </h3>
-          </div>
+ </h3>
+ </div>
 
           {/* Message */}
-          <p className="text-xs sm:text-sm font-serif leading-relaxed mt-2 opacity-85 px-2">
+ <p className="text-xs sm:text-sm font-serif leading-relaxed mt-2 opacity-85 px-2">
             {message || defaultMessage}
-          </p>
+ </p>
 
           {/* Action Button */}
-          <button
+ <button
             onClick={onClose}
             style={{
               backgroundColor: theme.buttonPrimaryBg,
@@ -140,10 +140,10 @@ export const FlowerBloomAnimation: React.FC<FlowerBloomAnimationProps> = ({
             className="mt-5 w-full py-2.5 px-4 rounded-xl font-bold font-serif text-xs sm:text-sm shadow-md hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer"
           >
             {language === 'pb' ? 'ਪ੍ਰਣਾਮ (ਸਵੀਕਾਰ ਕਰੋ)' : language === 'en' ? 'Accept Blessing' : 'प्रणाम (स्वीकार करें)'}
-          </button>
-        </motion.div>
-      </div>
-    </AnimatePresence>,
+ </button>
+ </motion.div>
+ </div>
+ </AnimatePresence>,
     document.body
   );
 };

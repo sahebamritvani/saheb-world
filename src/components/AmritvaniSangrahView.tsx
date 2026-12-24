@@ -277,9 +277,9 @@ export const AmritvaniSangrahView: React.FC<AmritvaniSangrahViewProps> = ({ lang
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto space-y-5 pb-10 animate-fadeIn">
+ <div className="w-full max-w-5xl mx-auto space-y-5 pb-10 animate-fadeIn">
       {/* Sacred Banner */}
-      <div
+ <div
         style={{
           background: isDarkMode
             ? 'linear-gradient(135deg, rgba(139,37,0,0.28), rgba(217,119,6,0.14))'
@@ -289,13 +289,13 @@ export const AmritvaniSangrahView: React.FC<AmritvaniSangrahViewProps> = ({ lang
         }}
         className="rounded-3xl border-2 p-5 sm:p-7 shadow-lg space-y-3 text-center"
       >
-        <div
+ <div
           style={{ color: theme.sacredMaroon }}
           className="text-xs sm:text-sm font-black font-serif tracking-wide"
         >
-          {language === 'pb' ? '🌹 ।। ਸਤਯਨਾਮ ।। 🌹' : language === 'en' ? '🌹 || Satyanaam || 🌹' : '🌹 ।। सत्यनाम ।। 🌹'}
-        </div>
-        <h2
+          {language === 'pb' ? '॥ ਸਤਯਨਾਮ ॥' : language === 'en' ? '॥ Satyanaam ॥' : '॥ सत्यनाम ॥'}
+ </div>
+ <h2
           style={{ color: theme.sacredMaroon }}
           className="text-xl sm:text-3xl font-black font-serif leading-tight"
         >
@@ -304,19 +304,19 @@ export const AmritvaniSangrahView: React.FC<AmritvaniSangrahViewProps> = ({ lang
             : language === 'en'
             ? 'Satguru Kabir Amritvani Sangrah'
             : 'सतगुरु कबीर अमृतवाणी संग्रह'}
-        </h2>
-        <p className="text-xs sm:text-sm font-serif opacity-90 max-w-2xl mx-auto leading-relaxed">
+ </h2>
+ <p className="text-xs sm:text-sm font-serif opacity-90 max-w-2xl mx-auto leading-relaxed">
           {language === 'pb'
             ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀਆਂ ਅਮਰ ਅੰਮ੍ਰਿਤ ਬਾਣੀਆਂ — ੫-ਪੜਾਵੀ ਵਿਆਖਿਆ (ਸ਼ਬਦਾਰਥ, ਭਾਵਾਰਥ, ਚਿੰਤਨ, ਆਚਰਣ, ਸਮਰਪਣ) ਅਤੇ ਪਾਵਨ ਆਡੀਓ ਪਾਠ ਸਹਿਤ।'
             : language === 'en'
             ? 'Sacred collection of Satguru Kabir Saheb’s nectar verses with 5-stage commentary (Word Meanings, Bhavarth, Contemplation, Practice, Prayer) and audio recitation.'
             : 'सतगुरु कबीर साहेब की पावन अमृतवाणियाँ — ५-चरणीय पावन व्याख्या (शब्दार्थ, भावार्थ, चिंतन, आचरण, समर्पण प्रार्थना) एवं मधुर श्रवण पाठ सहित।'}
-        </p>
+ </p>
 
         {/* Search Filter */}
-        <div className="max-w-xl mx-auto pt-2 relative">
-          <Search className="w-4 h-4 opacity-60 absolute left-3.5 top-1/2 -translate-y-1/2 mt-1 pointer-events-none" />
-          <input
+ <div className="max-w-xl mx-auto pt-2 relative">
+ <Search className="w-4 h-4 opacity-60 absolute left-3.5 top-1/2 -translate-y-1/2 mt-1 pointer-events-none" />
+ <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -334,11 +334,11 @@ export const AmritvaniSangrahView: React.FC<AmritvaniSangrahViewProps> = ({ lang
             }}
             className="w-full pl-10 pr-4 py-2.5 rounded-2xl border text-xs sm:text-sm font-serif outline-none focus:ring-2 focus:ring-amber-500/40"
           />
-        </div>
-      </div>
+ </div>
+ </div>
 
       {/* Verses List */}
-      <div className="space-y-5">
+ <div className="space-y-5">
         {filteredEntries.map((entry, idx) => {
           const isSpeaking = speakingId === entry.id;
           const isCopied = copiedId === entry.id;
@@ -346,7 +346,7 @@ export const AmritvaniSangrahView: React.FC<AmritvaniSangrahViewProps> = ({ lang
           const verseLines = entry.lines[language]?.length ? entry.lines[language] : entry.lines.hi;
 
           return (
-            <article
+ <article
               key={entry.id}
               style={{
                 backgroundColor: theme.cardBg,
@@ -356,30 +356,30 @@ export const AmritvaniSangrahView: React.FC<AmritvaniSangrahViewProps> = ({ lang
               className="rounded-3xl border-2 p-5 sm:p-7 shadow-md space-y-4"
             >
               {/* Title Row */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3" style={{ borderColor: theme.cardBorder }}>
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span
+ <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3" style={{ borderColor: theme.cardBorder }}>
+ <div className="flex items-center gap-2.5 min-w-0">
+ <span
                     style={{ backgroundColor: theme.accentGoldLight, color: theme.sacredMaroon }}
                     className="px-2.5 py-1 rounded-xl text-xs font-mono font-bold shrink-0"
                   >
                     #{String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <h3
+ </span>
+ <h3
                     style={{ color: theme.sacredMaroon }}
                     className="text-base sm:text-lg font-black font-serif leading-snug"
                   >
                     {entry.title[language] || entry.title.hi}
-                  </h3>
+ </h3>
                   {entry.isInjected && (
-                    <span className="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 shrink-0">
-                      <Sparkles className="w-3 h-3 inline mr-0.5" />
+ <span className="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 shrink-0">
+ <Sparkles className="w-3 h-3 inline mr-0.5" />
                       {language === 'pb' ? 'ਨਵੀਂ ਬਾਣੀ' : language === 'en' ? 'Added Vani' : 'नई प्रविष्टि'}
-                    </span>
+ </span>
                   )}
-                </div>
+ </div>
 
-                <div className="flex items-center gap-2 shrink-0">
-                  <button
+ <div className="flex items-center gap-2 shrink-0">
+ <button
                     type="button"
                     onClick={() => handleToggleAudio(entry)}
                     style={{
@@ -390,7 +390,7 @@ export const AmritvaniSangrahView: React.FC<AmritvaniSangrahViewProps> = ({ lang
                     className="min-h-[36px] px-3 py-1.5 rounded-xl border text-xs font-bold font-serif inline-flex items-center gap-1.5 cursor-pointer transition hover:opacity-90"
                   >
                     {isSpeaking ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-                    <span>
+ <span>
                       {isSpeaking
                         ? language === 'pb'
                           ? 'ਰੋਕੋ'
@@ -402,10 +402,10 @@ export const AmritvaniSangrahView: React.FC<AmritvaniSangrahViewProps> = ({ lang
                         : language === 'en'
                         ? 'Listen'
                         : 'सुनें'}
-                    </span>
-                  </button>
+ </span>
+ </button>
 
-                  <button
+ <button
                     type="button"
                     onClick={() => handleCopyEntry(entry)}
                     style={{
@@ -416,7 +416,7 @@ export const AmritvaniSangrahView: React.FC<AmritvaniSangrahViewProps> = ({ lang
                     className="min-h-[36px] px-3 py-1.5 rounded-xl border text-xs font-bold font-serif inline-flex items-center gap-1.5 cursor-pointer transition hover:opacity-90"
                   >
                     {isCopied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                    <span>
+ <span>
                       {isCopied
                         ? language === 'pb'
                           ? 'ਕਾਪੀ ਹੋਇਆ'
@@ -428,13 +428,13 @@ export const AmritvaniSangrahView: React.FC<AmritvaniSangrahViewProps> = ({ lang
                         : language === 'en'
                         ? 'Copy'
                         : 'कॉपी'}
-                    </span>
-                  </button>
-                </div>
-              </div>
+ </span>
+ </button>
+ </div>
+ </div>
 
               {/* Sacred Verse Box */}
-              <div
+ <div
                 style={{
                   backgroundColor: isDarkMode ? 'rgba(217,119,6,0.08)' : '#FFFDF5',
                   borderColor: theme.accentGold,
@@ -442,117 +442,117 @@ export const AmritvaniSangrahView: React.FC<AmritvaniSangrahViewProps> = ({ lang
                 className="p-4 sm:p-5 rounded-2xl border text-center space-y-1.5"
               >
                 {verseLines.map((line, lIdx) => (
-                  <p
+ <p
                     key={lIdx}
                     style={{ color: theme.sacredMaroon }}
                     className="text-base sm:text-xl font-bold font-serif leading-relaxed"
                   >
                     {line}
-                  </p>
+ </p>
                 ))}
-              </div>
+ </div>
 
               {/* Toggle 5-Step Explanation */}
-              <button
+ <button
                 type="button"
                 onClick={() => toggleFiveStep(entry.id)}
                 className="flex items-center gap-1.5 text-xs font-bold font-serif text-amber-800 dark:text-amber-300 cursor-pointer"
               >
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>
+ <BookOpen className="w-3.5 h-3.5" />
+ <span>
                   {language === 'pb'
                     ? '੫-ਪੜਾਵੀ ਪਾਵਨ ਵਿਆਖਿਆ'
                     : language === 'en'
                     ? '5-Stage Sacred Commentary'
                     : '५-चरणीय पावन व्याख्या'}
-                </span>
+ </span>
                 {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-              </button>
+ </button>
 
               {isExpanded && (
-                <div className="grid grid-cols-1 gap-3 pt-1">
+ <div className="grid grid-cols-1 gap-3 pt-1">
                   {entry.shabdarth.length > 0 && (
-                    <div
+ <div
                       style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
                       className="p-3.5 rounded-2xl border space-y-1.5"
                     >
-                      <h4 className="text-xs font-black font-serif text-amber-800 dark:text-amber-300">
+ <h4 className="text-xs font-black font-serif text-amber-800 dark:text-amber-300">
                         {language === 'pb' ? '१. ਸ਼ਬਦਾਰਥ' : language === 'en' ? '1. Word Meanings (Shabdarth)' : '१. शब्दार्थ'}
-                      </h4>
-                      <div className="flex flex-wrap gap-2">
+ </h4>
+ <div className="flex flex-wrap gap-2">
                         {entry.shabdarth.map((item, sIdx) => (
-                          <span
+ <span
                             key={sIdx}
                             style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
                             className="px-2.5 py-1 rounded-xl border text-xs font-serif"
                           >
-                            <b style={{ color: theme.sacredMaroon }}>{item.word}:</b>{' '}
+ <b style={{ color: theme.sacredMaroon }}>{item.word}:</b>{' '}
                             {item.meaning[language] || item.meaning.hi}
-                          </span>
+ </span>
                         ))}
-                      </div>
-                    </div>
+ </div>
+ </div>
                   )}
 
                   {Boolean(entry.bhavarth[language] || entry.bhavarth.hi) && (
-                    <div
+ <div
                       style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
                       className="p-3.5 rounded-2xl border space-y-1"
                     >
-                      <h4 className="text-xs font-black font-serif text-amber-800 dark:text-amber-300">
+ <h4 className="text-xs font-black font-serif text-amber-800 dark:text-amber-300">
                         {language === 'pb' ? '२. ਸਰਲ ਭਾਵਾਰਥ' : language === 'en' ? '2. Spiritual Meaning (Bhavarth)' : '२. सरल भावार्थ'}
-                      </h4>
-                      <p className="text-xs sm:text-sm font-serif leading-relaxed">
+ </h4>
+ <p className="text-xs sm:text-sm font-serif leading-relaxed">
                         {entry.bhavarth[language] || entry.bhavarth.hi}
-                      </p>
-                    </div>
+ </p>
+ </div>
                   )}
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <div
+ <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+ <div
                       style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
                       className="p-3.5 rounded-2xl border space-y-1"
                     >
-                      <h4 className="text-xs font-black font-serif text-amber-800 dark:text-amber-300">
+ <h4 className="text-xs font-black font-serif text-amber-800 dark:text-amber-300">
                         {language === 'pb' ? '३. ਦੈਨਿਕ ਚਿੰਤਨ' : language === 'en' ? '3. Daily Contemplation' : '३. दैनिक चिंतन'}
-                      </h4>
-                      <p className="text-xs font-serif leading-relaxed opacity-90">
+ </h4>
+ <p className="text-xs font-serif leading-relaxed opacity-90">
                         {entry.chintan[language] || entry.chintan.hi}
-                      </p>
-                    </div>
+ </p>
+ </div>
 
-                    <div
+ <div
                       style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
                       className="p-3.5 rounded-2xl border space-y-1"
                     >
-                      <h4 className="text-xs font-black font-serif text-amber-800 dark:text-amber-300">
+ <h4 className="text-xs font-black font-serif text-amber-800 dark:text-amber-300">
                         {language === 'pb' ? '४. ਵਿਵਹਾਰਿਕ ਆਚਰਣ' : language === 'en' ? '4. Practical Conduct' : '४. व्यावहारिक आचरण'}
-                      </h4>
-                      <p className="text-xs font-serif leading-relaxed opacity-90">
+ </h4>
+ <p className="text-xs font-serif leading-relaxed opacity-90">
                         {entry.acharana[language] || entry.acharana.hi}
-                      </p>
-                    </div>
+ </p>
+ </div>
 
-                    <div
+ <div
                       style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
                       className="p-3.5 rounded-2xl border space-y-1"
                     >
-                      <h4 className="text-xs font-black font-serif text-amber-800 dark:text-amber-300">
+ <h4 className="text-xs font-black font-serif text-amber-800 dark:text-amber-300">
                         {language === 'pb' ? '५. ਸਮਰਪਣ ਪ੍ਰਾਰਥਨਾ' : language === 'en' ? '5. Surrender Prayer' : '५. समर्पण प्रार्थना'}
-                      </h4>
-                      <p className="text-xs font-serif leading-relaxed opacity-90">
+ </h4>
+ <p className="text-xs font-serif leading-relaxed opacity-90">
                         {entry.samarpan[language] || entry.samarpan.hi}
-                      </p>
-                    </div>
-                  </div>
-                </div>
+ </p>
+ </div>
+ </div>
+ </div>
               )}
-            </article>
+ </article>
           );
         })}
 
         {filteredEntries.length === 0 && (
-          <div
+ <div
             style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
             className="p-8 rounded-3xl border text-center font-serif text-sm opacity-80"
           >
@@ -561,14 +561,14 @@ export const AmritvaniSangrahView: React.FC<AmritvaniSangrahViewProps> = ({ lang
               : language === 'en'
               ? 'No matching Amritvani verses found.'
               : 'कोई मेल खाती अमृतवाणी नहीं मिली।'}
-          </div>
+ </div>
         )}
-      </div>
+ </div>
 
       {/* Bottom Sacred Bandagi Footer */}
-      <div className="text-center pt-2 text-xs sm:text-sm font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="text-center pt-2 text-xs sm:text-sm font-black font-serif" style={{ color: theme.sacredMaroon }}>
         {language === 'pb' ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।' : language === 'en' ? '|| Saheb Bandagi Saheb ||' : '।। साहेब बंदगी साहेब ।।'}
-      </div>
-    </div>
+ </div>
+ </div>
   );
 };

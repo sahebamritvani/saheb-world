@@ -104,15 +104,15 @@ export const AppHealthDiagnostic: React.FC<HealthDiagnosticProps> = ({ language,
       if ('caches' in window) {
         const cache = await caches.open('sahebworld-offline-v2');
         const urlsToCache = [
-          '/',
-          '/index.html',
-          '/manifest.webmanifest',
-          '/pwa-192x192.png',
-          '/pwa-512x512.png',
-          '/pwa-maskable-192x192.png',
-          '/pwa-maskable-512x512.png',
-          '/apple-touch-icon.png',
-          '/images/saheb_world_logo_main.webp'
+ '/',
+ '/index.html',
+ '/manifest.webmanifest',
+ '/pwa-192x192.png',
+ '/pwa-512x512.png',
+ '/pwa-maskable-192x192.png',
+ '/pwa-maskable-512x512.png',
+ '/apple-touch-icon.png',
+ '/images/saheb_world_logo_main.webp'
         ];
         await Promise.allSettled(urlsToCache.map((u) => cache.add(u)));
         await checkPwaStatus();
@@ -232,42 +232,42 @@ export const AppHealthDiagnostic: React.FC<HealthDiagnosticProps> = ({ language,
   ];
 
   return (
-    <div className="space-y-6 pb-10">
-      <div className="text-center space-y-3">
-        <motion.div
+ <div className="space-y-6 pb-10">
+ <div className="text-center space-y-3">
+ <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           className="inline-flex items-center gap-2 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest border shadow-2xs"
           style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold, color: theme.sacredMaroon }}
         >
-          <Activity className="w-4 h-4" />
+ <Activity className="w-4 h-4" />
           {t.tabHealthDiagnostic}
-        </motion.div>
+ </motion.div>
         
-        <h2 className="text-3xl font-black font-serif tracking-tight" style={{ color: theme.textPrimary }}>
+ <h2 className="text-3xl font-black font-serif tracking-tight" style={{ color: theme.textPrimary }}>
           {t.healthDiagnosticTitle}
-        </h2>
+ </h2>
         
-        <p className="text-sm max-w-xl mx-auto" style={{ color: theme.textSecondary }}>
+ <p className="text-sm max-w-xl mx-auto" style={{ color: theme.textSecondary }}>
           {t.healthDiagnosticSubtitle}
-        </p>
+ </p>
 
-        <button
+ <button
           onClick={handleRefresh}
           disabled={isRefreshing}
           style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
           className="inline-flex items-center gap-2 px-6 py-2 rounded-full font-bold text-sm shadow-md hover:opacity-90 active:scale-95 transition-all disabled:opacity-50 cursor-pointer"
         >
-          <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin' : ''}`} />
+ <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin' : ''}`} />
           {isRefreshing ? `${language === 'hi' ? 'जाँच हो रही है...' : language === 'pb' ? 'ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ...' : 'Checking...'}` : t.refreshBtn}
-        </button>
-      </div>
+ </button>
+ </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {stats.map((stat, i) => {
           const Icon = stat.icon;
           return (
-            <motion.div
+ <motion.div
               key={i}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -275,93 +275,93 @@ export const AppHealthDiagnostic: React.FC<HealthDiagnosticProps> = ({ language,
               className="p-6 rounded-3xl border-2 space-y-4 shadow-sm hover:shadow-md transition-all group backdrop-blur-md"
               style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
             >
-              <div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${stat.bg} ${stat.color} transition-transform group-hover:scale-110 duration-300`}>
-                <Icon className="w-6 h-6" />
-              </div>
-              <div className="space-y-1">
-                <p className="text-xs font-bold uppercase tracking-wider opacity-60" style={{ color: theme.textSecondary }}>
+ <div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${stat.bg} ${stat.color} transition-transform group-hover:scale-110 duration-300`}>
+ <Icon className="w-6 h-6" />
+ </div>
+ <div className="space-y-1">
+ <p className="text-xs font-bold uppercase tracking-wider opacity-60" style={{ color: theme.textSecondary }}>
                   {stat.label}
-                </p>
-                <p className="text-lg font-bold font-serif" style={{ color: theme.textPrimary }}>
+ </p>
+ <p className="text-lg font-bold font-serif" style={{ color: theme.textPrimary }}>
                   {stat.value}
-                </p>
-              </div>
-            </motion.div>
+ </p>
+ </div>
+ </motion.div>
           );
         })}
-      </div>
+ </div>
 
       {/* Hardware / Environment Insights & Offline Caching */}
-      <motion.div
+ <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.7 }}
         className="p-8 rounded-3xl border-2 flex flex-col md:flex-row items-center justify-between gap-8"
         style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
       >
-        <div className="flex flex-col md:flex-row items-center gap-6 text-center md:text-left flex-1">
-          <div className="w-16 h-16 rounded-2xl bg-amber-100/80 text-amber-700 flex items-center justify-center shadow-inner shrink-0">
-            <HardDrive className="w-8 h-8" />
-          </div>
-          <div className="space-y-2">
-            <h3 className="text-xl font-bold font-serif" style={{ color: theme.textPrimary }}>
+ <div className="flex flex-col md:flex-row items-center gap-6 text-center md:text-left flex-1">
+ <div className="w-16 h-16 rounded-2xl bg-amber-100/80 text-amber-700 flex items-center justify-center shadow-inner shrink-0">
+ <HardDrive className="w-8 h-8" />
+ </div>
+ <div className="space-y-2">
+ <h3 className="text-xl font-bold font-serif" style={{ color: theme.textPrimary }}>
               {t.localEnvTitle}
-            </h3>
-            <p className="text-xs sm:text-sm leading-relaxed max-w-lg" style={{ color: theme.textSecondary }}>
+ </h3>
+ <p className="text-xs sm:text-sm leading-relaxed max-w-lg" style={{ color: theme.textSecondary }}>
               {t.localEnvDesc}
-            </p>
-            <div className="flex flex-wrap justify-center md:justify-start gap-2 pt-1 text-xs font-bold">
-              <span style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder, color: theme.textPrimary }} className="px-3 py-1 rounded-full border shadow-2xs backdrop-blur-md">{t.platformLabel}: {typeof navigator !== 'undefined' ? navigator.platform : 'Web'}</span>
-              <span style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder, color: theme.textPrimary }} className="px-3 py-1 rounded-full border shadow-2xs backdrop-blur-md">{t.themeLabel}: {theme.mode.toUpperCase()}</span>
-              <span style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder, color: theme.textPrimary }} className="px-3 py-1 rounded-full border shadow-2xs backdrop-blur-md">{t.languageLabel}: {language.toUpperCase()}</span>
-            </div>
-          </div>
-        </div>
+ </p>
+ <div className="flex flex-wrap justify-center md:justify-start gap-2 pt-1 text-xs font-bold">
+ <span style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder, color: theme.textPrimary }} className="px-3 py-1 rounded-full border shadow-2xs backdrop-blur-md">{t.platformLabel}: {typeof navigator !== 'undefined' ? navigator.platform : 'Web'}</span>
+ <span style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder, color: theme.textPrimary }} className="px-3 py-1 rounded-full border shadow-2xs backdrop-blur-md">{t.themeLabel}: {theme.mode.toUpperCase()}</span>
+ <span style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder, color: theme.textPrimary }} className="px-3 py-1 rounded-full border shadow-2xs backdrop-blur-md">{t.languageLabel}: {language.toUpperCase()}</span>
+ </div>
+ </div>
+ </div>
 
-        <button
+ <button
           onClick={cacheOfflineContent}
           disabled={isCaching}
           style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
           className="px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2.5 shadow-md hover:scale-105 active:scale-95 transition-all disabled:opacity-50 shrink-0 cursor-pointer"
         >
           {isCaching ? (
-            <RefreshCw className="w-4 h-4 animate-spin" />
+ <RefreshCw className="w-4 h-4 animate-spin" />
           ) : (
-            <Download className="w-4 h-4 text-amber-300" />
+ <Download className="w-4 h-4 text-amber-300" />
           )}
-          <span>
+ <span>
             {isCaching
               ? (language === 'pb' ? 'ਕੈਸ਼ਿੰਗ ਹੋ ਰਹੀ ਹੈ...' : language === 'en' ? 'Caching...' : 'कैशे हो रहा है...')
               : (language === 'pb' ? 'ਔਫਲਾਈਨ ਵਰਤੋਂ ਲਈ ਕੈਸ਼ ਕਰੋ' : language === 'en' ? 'Cache for Offline Use' : 'ऑफ़लाइन उपयोग हेतु कैशे करें')
             }
-          </span>
-        </button>
-      </motion.div>
+ </span>
+ </button>
+ </motion.div>
 
       {/* Toast Notification Floating Banner */}
-      <AnimatePresence>
+ <AnimatePresence>
         {toast?.show && (
-          <motion.div
+ <motion.div
             initial={{ opacity: 0, y: 50, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[9999] max-w-md w-[92%] p-4 rounded-2xl shadow-2xl border-2 flex items-center gap-3 bg-gradient-to-r from-amber-950 via-amber-900 to-amber-950 text-amber-100 border-amber-500/40 backdrop-blur-md"
           >
-            <div className="w-9 h-9 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0 border border-amber-400/30">
-              <CheckCircle2 className="w-5 h-5 animate-pulse" />
-            </div>
-            <div className="flex-1 text-xs sm:text-sm font-medium font-serif leading-snug">
+ <div className="w-9 h-9 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0 border border-amber-400/30">
+ <CheckCircle2 className="w-5 h-5 animate-pulse" />
+ </div>
+ <div className="flex-1 text-xs sm:text-sm font-medium font-serif leading-snug">
               {toast.message}
-            </div>
-            <button
+ </div>
+ <button
               onClick={() => setToast(null)}
               className="p-1.5 rounded-lg hover:bg-amber-800/60 text-amber-300 transition-colors cursor-pointer"
             >
-              <X className="w-4 h-4" />
-            </button>
-          </motion.div>
+ <X className="w-4 h-4" />
+ </button>
+ </motion.div>
         )}
-      </AnimatePresence>
-    </div>
+ </AnimatePresence>
+ </div>
   );
 };

@@ -106,31 +106,31 @@ const FOUR_YUGAS_DATA: YugaData[] = [
     },
     fullBiography: {
       hi: [
-        'सतगुरु कबीर साहेब भारत के प्रसिद्ध संतों एवं भक्तों में से एक हुए हैं। आपका प्राकट्य संवत १४५५ को बनारस में ज्येष्ठ सुदी १५ को हुआ। बनारस के पास लहरतारा तालाब में कमल पुष्प से नीरू नामक जुलाहे ने नवजात बालक को उठा लिया और अपने घर ले आया। नीरू की पत्नी (नीमा) ने इसे अपने पुत्र के समान ही देख-भाल कर पाला।',
-        'उपरांत समय के अनुसार इनका नाम कबीर रखा गया। जब जवान हुए तो इनका विवाह लोई नाम की स्त्री से हुआ। जिससे इनके घर एक पुत्र ने जन्म लिया, जिसका नाम कमाल रखा गया।',
-        'सतगुरु कबीर साहेब ने उस समय के बनारस में प्रसिद्ध भक्त रामानंद जी से गुरु-दीक्षा की लीला की और राम नाम का उपदेश प्रकट किया। उस समय काशी विद्वानों का केंद्र होने के कारण सतगुरु कबीर साहेब ने सभी मत-मतांतरों के पाखंड का खंडन कर सत्यनाम का ज्ञान मार्ग दिखाया।',
-        'बादशाह सिकंदर लोदी जब संवत १५४७ में बनारस आया तो सतगुरु कबीर साहेब को ईर्ष्यालु विरोधियों ने बहुत कष्ट पहुँचाया। जिसका कुछ वर्णन आपने अपने इस शब्द द्वारा किया है- "भुजा बांधि भिला करि डारिओ" (राग गोंड कबीर जी)।',
-        'सतगुरु कबीर साहेब ने अपने अंतिम दिन मगहर (जिला गोरखपुर) में बिताए। वहीं आपका निर्वाण संवत १५७५ में हुआ।',
-        'सतगुरु कबीर साहेब की वाणी का संग्रह इनके शिष्यों ने किया, इस संग्रह पोथी का नाम \'कबीर बीजक\' है, जिसे इनके शिष्य धनी धर्मदास साहेब ने संवत १५२१ में लिखा था और रियासत रीवा में रखा हुआ है।',
-        'सतगुरु कबीर साहेब की बहुत सारी वाणी शब्दों और श्लोकों में श्री गुरु ग्रंथ साहिब में दर्ज है, जिनकी कुल गिनती ५३४ है। ये श्लोक श्री गुरु ग्रंथ साहिब जी के पन्ना १३६४ से आरंभ होते हैं।'
+ 'सतगुरु कबीर साहेब भारत के प्रसिद्ध संतों एवं भक्तों में से एक हुए हैं। आपका प्राकट्य संवत १४५५ को बनारस में ज्येष्ठ सुदी १५ को हुआ। बनारस के पास लहरतारा तालाब में कमल पुष्प से नीरू नामक जुलाहे ने नवजात बालक को उठा लिया और अपने घर ले आया। नीरू की पत्नी (नीमा) ने इसे अपने पुत्र के समान ही देख-भाल कर पाला।',
+ 'उपरांत समय के अनुसार इनका नाम कबीर रखा गया। जब जवान हुए तो इनका विवाह लोई नाम की स्त्री से हुआ। जिससे इनके घर एक पुत्र ने जन्म लिया, जिसका नाम कमाल रखा गया।',
+ 'सतगुरु कबीर साहेब ने उस समय के बनारस में प्रसिद्ध भक्त रामानंद जी से गुरु-दीक्षा की लीला की और राम नाम का उपदेश प्रकट किया। उस समय काशी विद्वानों का केंद्र होने के कारण सतगुरु कबीर साहेब ने सभी मत-मतांतरों के पाखंड का खंडन कर सत्यनाम का ज्ञान मार्ग दिखाया।',
+ 'बादशाह सिकंदर लोदी जब संवत १५४७ में बनारस आया तो सतगुरु कबीर साहेब को ईर्ष्यालु विरोधियों ने बहुत कष्ट पहुँचाया। जिसका कुछ वर्णन आपने अपने इस शब्द द्वारा किया है- "भुजा बांधि भिला करि डारिओ" (राग गोंड कबीर जी)।',
+ 'सतगुरु कबीर साहेब ने अपने अंतिम दिन मगहर (जिला गोरखपुर) में बिताए। वहीं आपका निर्वाण संवत १५७५ में हुआ।',
+ 'सतगुरु कबीर साहेब की वाणी का संग्रह इनके शिष्यों ने किया, इस संग्रह पोथी का नाम \'कबीर बीजक\' है, जिसे इनके शिष्य धनी धर्मदास साहेब ने संवत १५२१ में लिखा था और रियासत रीवा में रखा हुआ है।',
+ 'सतगुरु कबीर साहेब की बहुत सारी वाणी शब्दों और श्लोकों में श्री गुरु ग्रंथ साहिब में दर्ज है, जिनकी कुल गिनती ५३४ है। ये श्लोक श्री गुरु ग्रंथ साहिब जी के पन्ना १३६४ से आरंभ होते हैं।'
       ],
       pb: [
-        'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਭਾਰਤ ਦੇ ਪ੍ਰਸਿੱਧ ਸੰਤਾਂ ਤੇ ਭਗਤਾਂ ਵਿਚੋਂ ਇਕ ਹੋਏ ਹਨ। ਆਪ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਜੇਠ ਸੁਦੀ ੧੫ ਸੰਮਤ ੧੪੫੫ ਨੂੰ ਬਨਾਰਸ ਵਿਚ ਹੋਇਆ। ਲਹਰਤਾਰਾ ਤਲਾਬ ਪਾਸੋਂ ਇਕ ਨੀਰੂ ਜੁਲਾਹੇ ਨੇ ਨਵ-ਜੰਮੇ ਬਾਲਕ ਨੂੰ ਚੁੱਕ ਕੇ ਆਪਣੇ ਘਰ ਲੈ ਆਂਦਾ। ਨੀਰੂ ਦੀ ਇਸਤ੍ਰੀ (ਨੀਮਾ) ਨੇ ਇਸ ਨੂੰ ਆਪਣੇ ਪੁੱਤਰ ਸਮਾਨ ਹੀ ਦੇਖ ਭਾਲ ਕਰ ਕੇ ਪਾਲਿਆ।',
-        'ਉਪਰੰਤ ਸਮੇਂ ਅਨੁਸਾਰ ਆਪ ਜੀ ਦਾ ਕਬੀਰ ਨਾਮ ਰਖਿਆ ਗਿਆ। ਜਦ ਜਵਾਨ ਹੋਏ ਤਾਂ ਇਹਨਾਂ ਦਾ ਵਿਆਹ ਲੋਈ ਨਾਮ ਦੀ ਇਸਤ੍ਰੀ ਨਾਲ ਹੋਇਆ। ਜਿਸ ਤੋਂ ਇਹਨਾਂ ਦੇ ਘਰ ਇਕ ਪੁੱਤਰ ਹੋਇਆ, ਜਿਸ ਦਾ ਨਾਮ ਕਮਾਲ ਰਖਿਆ ਗਿਆ।',
-        'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਉਸ ਸਮੇਂ ਦੇ ਬਨਾਰਸ ਵਿਚ ਪ੍ਰਸਿੱਧ ਭਗਤ ਰਾਮਾਨੰਦ ਜੀ ਨਾਲ ਗੁਰੂ-ਦੀਖਿਆ ਦੀ ਲੀਲ੍ਹਾ ਰਚੀ। ਉਸ ਸਮੇਂ ਕਾਂਸ਼ੀ ਵਿਦਵਾਨਾਂ ਦਾ ਕੇਂਦਰ ਹੋਣ ਕਰਕੇ ਆਪ ਜੀ ਨੇ ਸਾਰੇ ਮਤ ਮਤਾਂਤਰਾਂ ਦੇ ਪਾਖੰਡ ਦਾ ਖੰਡਨ ਕਰ ਕੇ ਸਤਯਨਾਮ ਦਾ ਸੱਚਾ ਗਿਆਨ ਮਾਰਗ ਦਰਸਾਇਆ।',
-        'ਬਾਦਸ਼ਾਹ ਸਿਕੰਦਰ ਲੋਧੀ ਜਦ ਸੰਮਤ ੧੫੪੭ ਵਿਚ ਬਨਾਰਸ ਆਇਆ ਤਾਂ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੂੰ ਈਰਖਾਵਾਦੀਆਂ ਨੇ ਬਹੁਤ ਕਸ਼ਟ ਪਹੁੰਚਾਇਆ। ਜਿਸ ਦਾ ਕੁਝ ਵਰਣਨ ਆਪ ਜੀ ਨੇ ਆਪਣੇ ਇਸ ਸ਼ਬਦ ਦੁਆਰਾ ਕੀਤਾ ਹੈ- ਭੁਜਾ ਬਾਂਧਿ ਭਿਲਾ ਕਰਿ ਡਾਰਿਓ॥ (ਰਾਗ ਗੋਂਡ ਕਬੀਰ ਜੀ)',
-        'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਆਪਣੇ ਅੰਤਲੇ ਦਿਨ ਮਗਹਰ ਜ਼ਿਲਾ ਗੋਰਖ ਪੁਰ ਜਾ ਬਤੀਤ ਕੀਤੇ। ਉਥੇ ਹੀ ਆਪ ਜੀ ਦਾ ਨਿਰਵਾਣ ਸੰਮਤ ੧੫੭੫ ਵਿਚ ਹੋਇਆ।',
-        'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਾਣੀ ਦਾ ਸੰਗ੍ਰਹਿ ਇਹਨਾਂ ਦੇ ਚੇਲਿਆਂ ਨੇ ਕੀਤਾ, ਇਸ ਸੰਗ੍ਰਹਿ ਪੋਥੀ ਦਾ ਨਾਮ \'ਕਬੀਰ ਬੀਜਕ\' ਹੈ, ਜੋ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਨੇ ਸੰਮਤ ੧੫੨੧ ਵਿਚ ਲਿਖਿਆ ਸੀ ਅਤੇ ਰਿਆਸਤ ਰੀਵਾ ਵਿਚ ਰਖਿਆ ਹੋਇਆ ਹੈ।',
-        'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਹੁਤ ਸਾਰੀ ਬਾਣੀ ਸ਼ਬਦਾਂ ਤੇ ਸਲੋਕਾਂ ਵਿਚ ਉਚਾਰਨ ਕੀਤੀ ਹੋਈ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਵਿਚ ਦਰਜ ਹੈ, ਜਿਨ੍ਹਾਂ ਦੀ ਕੁਲ ਗਿਣਤੀ ੫੩੪ ਹੈ। ਇਹ ਸਲੋਕ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦੇ ਪੰਨਾ ੧੩੬੪ ਤੋਂ ਆਰੰਭ ਹੁੰਦੇ ਹਨ।'
+ 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਭਾਰਤ ਦੇ ਪ੍ਰਸਿੱਧ ਸੰਤਾਂ ਤੇ ਭਗਤਾਂ ਵਿਚੋਂ ਇਕ ਹੋਏ ਹਨ। ਆਪ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਜੇਠ ਸੁਦੀ ੧੫ ਸੰਮਤ ੧੪੫੫ ਨੂੰ ਬਨਾਰਸ ਵਿਚ ਹੋਇਆ। ਲਹਰਤਾਰਾ ਤਲਾਬ ਪਾਸੋਂ ਇਕ ਨੀਰੂ ਜੁਲਾਹੇ ਨੇ ਨਵ-ਜੰਮੇ ਬਾਲਕ ਨੂੰ ਚੁੱਕ ਕੇ ਆਪਣੇ ਘਰ ਲੈ ਆਂਦਾ। ਨੀਰੂ ਦੀ ਇਸਤ੍ਰੀ (ਨੀਮਾ) ਨੇ ਇਸ ਨੂੰ ਆਪਣੇ ਪੁੱਤਰ ਸਮਾਨ ਹੀ ਦੇਖ ਭਾਲ ਕਰ ਕੇ ਪਾਲਿਆ।',
+ 'ਉਪਰੰਤ ਸਮੇਂ ਅਨੁਸਾਰ ਆਪ ਜੀ ਦਾ ਕਬੀਰ ਨਾਮ ਰਖਿਆ ਗਿਆ। ਜਦ ਜਵਾਨ ਹੋਏ ਤਾਂ ਇਹਨਾਂ ਦਾ ਵਿਆਹ ਲੋਈ ਨਾਮ ਦੀ ਇਸਤ੍ਰੀ ਨਾਲ ਹੋਇਆ। ਜਿਸ ਤੋਂ ਇਹਨਾਂ ਦੇ ਘਰ ਇਕ ਪੁੱਤਰ ਹੋਇਆ, ਜਿਸ ਦਾ ਨਾਮ ਕਮਾਲ ਰਖਿਆ ਗਿਆ।',
+ 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਉਸ ਸਮੇਂ ਦੇ ਬਨਾਰਸ ਵਿਚ ਪ੍ਰਸਿੱਧ ਭਗਤ ਰਾਮਾਨੰਦ ਜੀ ਨਾਲ ਗੁਰੂ-ਦੀਖਿਆ ਦੀ ਲੀਲ੍ਹਾ ਰਚੀ। ਉਸ ਸਮੇਂ ਕਾਂਸ਼ੀ ਵਿਦਵਾਨਾਂ ਦਾ ਕੇਂਦਰ ਹੋਣ ਕਰਕੇ ਆਪ ਜੀ ਨੇ ਸਾਰੇ ਮਤ ਮਤਾਂਤਰਾਂ ਦੇ ਪਾਖੰਡ ਦਾ ਖੰਡਨ ਕਰ ਕੇ ਸਤਯਨਾਮ ਦਾ ਸੱਚਾ ਗਿਆਨ ਮਾਰਗ ਦਰਸਾਇਆ।',
+ 'ਬਾਦਸ਼ਾਹ ਸਿਕੰਦਰ ਲੋਧੀ ਜਦ ਸੰਮਤ ੧੫੪੭ ਵਿਚ ਬਨਾਰਸ ਆਇਆ ਤਾਂ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੂੰ ਈਰਖਾਵਾਦੀਆਂ ਨੇ ਬਹੁਤ ਕਸ਼ਟ ਪਹੁੰਚਾਇਆ। ਜਿਸ ਦਾ ਕੁਝ ਵਰਣਨ ਆਪ ਜੀ ਨੇ ਆਪਣੇ ਇਸ ਸ਼ਬਦ ਦੁਆਰਾ ਕੀਤਾ ਹੈ- ਭੁਜਾ ਬਾਂਧਿ ਭਿਲਾ ਕਰਿ ਡਾਰਿਓ॥ (ਰਾਗ ਗੋਂਡ ਕਬੀਰ ਜੀ)',
+ 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨੇ ਆਪਣੇ ਅੰਤਲੇ ਦਿਨ ਮਗਹਰ ਜ਼ਿਲਾ ਗੋਰਖ ਪੁਰ ਜਾ ਬਤੀਤ ਕੀਤੇ। ਉਥੇ ਹੀ ਆਪ ਜੀ ਦਾ ਨਿਰਵਾਣ ਸੰਮਤ ੧੫੭੫ ਵਿਚ ਹੋਇਆ।',
+ 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਾਣੀ ਦਾ ਸੰਗ੍ਰਹਿ ਇਹਨਾਂ ਦੇ ਚੇਲਿਆਂ ਨੇ ਕੀਤਾ, ਇਸ ਸੰਗ੍ਰਹਿ ਪੋਥੀ ਦਾ ਨਾਮ \'ਕਬੀਰ ਬੀਜਕ\' ਹੈ, ਜੋ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਨੇ ਸੰਮਤ ੧੫੨੧ ਵਿਚ ਲਿਖਿਆ ਸੀ ਅਤੇ ਰਿਆਸਤ ਰੀਵਾ ਵਿਚ ਰਖਿਆ ਹੋਇਆ ਹੈ।',
+ 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਹੁਤ ਸਾਰੀ ਬਾਣੀ ਸ਼ਬਦਾਂ ਤੇ ਸਲੋਕਾਂ ਵਿਚ ਉਚਾਰਨ ਕੀਤੀ ਹੋਈ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਵਿਚ ਦਰਜ ਹੈ, ਜਿਨ੍ਹਾਂ ਦੀ ਕੁਲ ਗਿਣਤੀ ੫੩੪ ਹੈ। ਇਹ ਸਲੋਕ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦੇ ਪੰਨਾ ੧੩੬੪ ਤੋਂ ਆਰੰਭ ਹੁੰਦੇ ਹਨ।'
       ],
       en: [
-        'Satguru Kabir Saheb is one of the most renowned spiritual masters of India. He manifested on Jyeshtha Sudi 15, Samvat 1455 in Banaras near the Lahartara pond. A weaver named Neeru picked up the newborn and brought him home, where Neeru\'s wife (Neema) raised him with loving care.',
-        'Subsequently, he was named Kabir. When he grew up, he was married to Mata Loi, and a son named Kamal was raised in their household.',
-        'Satguru Kabir Saheb enacted the sacred Guru-Diksha leela with the renowned devotee Swami Ramanand Ji of Banaras. Since Kashi was a center of scholars at that time, Satguru Kabir Saheb engaged with scholars of all sects and revealed the supreme path of Satyanaam.',
-        'When Emperor Sikandar Lodi came to Banaras in Samvat 1547, jealous opponents caused great suffering. Satguru Kabir Saheb described this episode in his hymn: "Bhujā bāndhi bhilā kari dārio" (Raag Gond Satguru Kabir Saheb).',
-        'Satguru Kabir Saheb spent his final days in Maghar, district Gorakhpur, and departed from the mortal world there in Samvat 1575.',
-        'The collection of Satguru Kabir Saheb\'s words (Bani) is known as \'Kabir Bijak\', compiled by his foremost disciple Dhani Dharmadas Saheb in Samvat 1521 and preserved in Rewa.',
-        'A vast portion of Satguru Kabir Saheb\'s Bani is recorded as Shabads and Saloks in Sri Guru Granth Sahib, totaling 534 entries, with Saloks beginning on page 1364.'
+ 'Satguru Kabir Saheb is one of the most renowned spiritual masters of India. He manifested on Jyeshtha Sudi 15, Samvat 1455 in Banaras near the Lahartara pond. A weaver named Neeru picked up the newborn and brought him home, where Neeru\'s wife (Neema) raised him with loving care.',
+ 'Subsequently, he was named Kabir. When he grew up, he was married to Mata Loi, and a son named Kamal was raised in their household.',
+ 'Satguru Kabir Saheb enacted the sacred Guru-Diksha leela with the renowned devotee Swami Ramanand Ji of Banaras. Since Kashi was a center of scholars at that time, Satguru Kabir Saheb engaged with scholars of all sects and revealed the supreme path of Satyanaam.',
+ 'When Emperor Sikandar Lodi came to Banaras in Samvat 1547, jealous opponents caused great suffering. Satguru Kabir Saheb described this episode in his hymn: "Bhujā bāndhi bhilā kari dārio" (Raag Gond Satguru Kabir Saheb).',
+ 'Satguru Kabir Saheb spent his final days in Maghar, district Gorakhpur, and departed from the mortal world there in Samvat 1575.',
+ 'The collection of Satguru Kabir Saheb\'s words (Bani) is known as \'Kabir Bijak\', compiled by his foremost disciple Dhani Dharmadas Saheb in Samvat 1521 and preserved in Rewa.',
+ 'A vast portion of Satguru Kabir Saheb\'s Bani is recorded as Shabads and Saloks in Sri Guru Granth Sahib, totaling 534 entries, with Saloks beginning on page 1364.'
       ]
     },
     keyEpisodes: [],
@@ -524,31 +524,31 @@ export const KabirParichayFourYugas: React.FC<KabirParichayFourYugasProps> = ({
   };
 
   return (
-    <motion.div
+ <motion.div
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 15 }}
       className="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-8 space-y-6 pb-20 select-none"
     >
       {/* Header Container */}
-      <div 
+ <div 
         style={{ 
           backgroundColor: theme.cardBg,
           borderColor: theme.accentGold 
         }}
         className="rounded-3xl border-2 shadow-xl p-5 sm:p-7 relative overflow-hidden"
       >
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div className="space-y-1.5 max-w-2xl">
-            <div className="flex items-center gap-2">
-              <span className="px-3 py-0.5 rounded-full text-xs font-black bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30">
+ <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+ <div className="space-y-1.5 max-w-2xl">
+ <div className="flex items-center gap-2">
+ <span className="px-3 py-0.5 rounded-full text-xs font-black bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30">
                 {language === 'pb' ? '।। ਅਖੰਡ ਸਤਿਪੁਰੁਸ਼ ਲੀਲਾ ।।' : language === 'en' ? '।। Eternal Sat Purush Manifestations ।।' : '।। अखंड आदि पुरुष लीला ।।'}
-              </span>
-              <span className="text-xs font-bold text-gray-500 font-mono">
+ </span>
+ <span className="text-xs font-bold text-gray-500 font-mono">
                 कबीर सागर प्रमाण
-              </span>
-            </div>
-            <h1 
+ </span>
+ </div>
+ <h1 
               style={{ color: theme.sacredMaroon }}
               className="text-2xl sm:text-4xl font-black font-serif tracking-tight"
             >
@@ -557,29 +557,29 @@ export const KabirParichayFourYugas: React.FC<KabirParichayFourYugasProps> = ({
                 : language === 'en' 
                 ? 'Satguru Kabir Saheb: The Four Cosmic Yugas of Grace' 
                 : 'सतगुरु कबीर साहेब परिचय: चारों युगों की पावन लीलाएँ'}
-            </h1>
-            <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-serif leading-relaxed">
+ </h1>
+ <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-serif leading-relaxed">
               {language === 'pb'
                 ? 'ਸਤਿਯੁਗ (ਸਤ ਸੁਕ੍ਰਿਤ), ਤ੍ਰੇਤਾ (ਮੁਨੀਂਦਰ ਜੀ), ਦਵਾਪਰ (ਕਰੁਣਾਮਯ ਜੀ) ਅਤੇ ਕਲਿਯੁਗ (ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ) ਦੇ ਅਮਰ ਅਵਤਾਰਾਂ ਦਾ ਪ੍ਰਮਾਣਿਕ ਦਰਸ਼ਨ।'
                 : language === 'en'
                 ? 'The timeless journey of the Supreme Sat Purush descending in Satya, Treta, Dvapara, and Kali Yuga to liberate souls.'
                 : 'सत्ययुग (सत सुकृत), त्रेतायुग (मुनीन्द्र जी), द्वापरयुग (करुणामय जी) और कलियुग (सतगुरु कबीर साहेब) के अमर स्वरूपों का प्रामाणिक दर्शन।'}
-            </p>
+ </p>
 
             {/* Sacred Identity Couplet Requested by User */}
-            <div className="mt-4 p-3 rounded-2xl bg-amber-500/10 border-l-4 border-amber-600 italic">
-              <p className="text-sm sm:text-base font-black font-serif text-amber-950 dark:text-amber-200">
+ <div className="mt-4 p-3 rounded-2xl bg-amber-500/10 border-l-4 border-amber-600 italic">
+ <p className="text-sm sm:text-base font-black font-serif text-amber-950 dark:text-amber-200">
                 जाति हमारी आत्मा, प्राण हमारा नाम ।<br />
                 अलख हमारा इष्ट, गगन हमारा ग्राम ।।
-              </p>
-              <p className="text-[10px] mt-1 font-bold text-amber-800 uppercase tracking-tighter">
+ </p>
+ <p className="text-[10px] mt-1 font-bold text-amber-800 uppercase tracking-tighter">
                 — {language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ' : language === 'en' ? 'Satguru Kabir Saheb' : 'सतगुरु कबीर साहेब'}
-              </p>
-            </div>
+ </p>
+ </div>
 
             {/* Four Yugas Offline Sacred Banner */}
-            <div className="mt-4 w-full rounded-2xl border-2 border-amber-500/35 overflow-hidden bg-gradient-to-b from-amber-50/60 to-amber-100/40 dark:from-stone-900/80 dark:to-stone-950 p-2 sm:p-3 shadow-xs flex flex-col items-center">
-              <img
+ <div className="mt-4 w-full rounded-2xl border-2 border-amber-500/35 overflow-hidden bg-gradient-to-b from-amber-50/60 to-amber-100/40 dark:from-stone-900/80 dark:to-stone-950 p-2 sm:p-3 shadow-xs flex flex-col items-center">
+ <img
                 src="/assets/aistudio/Charoyug_05_13924185.jpg"
                 alt={
                   language === 'pb'
@@ -592,59 +592,59 @@ export const KabirParichayFourYugas: React.FC<KabirParichayFourYugasProps> = ({
                 decoding="async"
                 className="w-full h-auto max-h-[380px] object-contain rounded-xl shadow-xs"
               />
-            </div>
+ </div>
 
             {/* Pragat Leela Mahima (Invocation Verses) */}
-            <div 
+ <div 
               style={{ backgroundColor: theme.bgSecondary, borderColor: theme.accentGold }}
               className="mt-6 p-5 sm:p-6 rounded-3xl border-2 border-dashed relative overflow-hidden shadow-inner"
             >
-              <div className="absolute -right-6 -bottom-6 opacity-5 pointer-events-none">
-                <Flower2 className="w-24 h-24" />
-              </div>
-              <h3 
+ <div className="absolute -right-6 -bottom-6 opacity-5 pointer-events-none">
+ <Flower2 className="w-24 h-24" />
+ </div>
+ <h3 
                 style={{ color: theme.sacredMaroon }}
                 className="text-sm sm:text-base font-black font-serif mb-4 flex items-center gap-2 border-b pb-2"
               >
-                <Sparkles className="w-5 h-5 text-amber-600" />
+ <Sparkles className="w-5 h-5 text-amber-600" />
                 {language === 'pb' ? '।। ਪ੍ਰਗਟ ਲੀਲ੍ਹਾ ਮਹਿਮਾ ਤੇ ਸਤਗੁਰੂ ਵੰਦਨਾ ।।' : language === 'en' ? '।। Glory of Manifestation & Adoration ।।' : '।। प्रकट लीला महिमा एवं सतगुरु वन्दना ।।'}
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
-                <div className="space-y-4">
-                  <p className="text-sm sm:text-base font-serif font-black leading-relaxed" style={{ color: theme.textPrimary }}>
+ </h3>
+ <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+ <div className="space-y-4">
+ <p className="text-sm sm:text-base font-serif font-black leading-relaxed" style={{ color: theme.textPrimary }}>
                     {language === 'pb' ? 'ਗਗਨ ਮੰਡਲ ਸੇ ਉਤਰੇ, ਸਤਗੁਰੂ ਸਤਯ ਕਬੀਰ।' : language === 'en' ? 'Gagan mandal se utare, Satguru Satya Kabir.' : 'गगन मंडल से उतरे, सतगुरु सत्य कबीर।'}<br />
                     {language === 'pb' ? 'ਜਲਜ ਮਾਂਹੀ ਪੌਢਨ ਕੀਏ, ਦੋਊ ਦਿਨਨ ਕੇ ਪੀਰ।।' : language === 'en' ? 'Jalaj manhi paudhan kiye, dou dinan ke peer..' : 'जलज मांही पौढन किये, दोउ दिनन के पीर।।'}
-                  </p>
-                  <p className="text-sm sm:text-base font-serif font-black leading-relaxed" style={{ color: theme.textPrimary }}>
+ </p>
+ <p className="text-sm sm:text-base font-serif font-black leading-relaxed" style={{ color: theme.textPrimary }}>
                     {language === 'pb' ? 'ਕੈਸੇ ਚਮਕੇ ਦਾਮਿਨੀ, ਗਗਨ ਬੀਚ ਲਹਰਾਏ।' : language === 'en' ? 'Kaise chamke damini, gagan beech lahraye.' : 'कैसे चमके दामिनी, गगन बीच लहराए।'}<br />
                     {language === 'pb' ? 'ਐਸੇ ਹੀ ਸਤਗੁਰੂ ਨਜਰ, ਮੇਰੇ ਮਨ ਮੇਂ ਸਮਾਏ।।' : language === 'en' ? 'Aise hi Satguru nazar, mere man mein samaye..' : 'ऐसे ही सतगुरु नजर, मेरे मन में समाए।।'}
-                  </p>
-                  <p className="text-sm sm:text-base font-serif font-black leading-relaxed" style={{ color: theme.textPrimary }}>
+ </p>
+ <p className="text-sm sm:text-base font-serif font-black leading-relaxed" style={{ color: theme.textPrimary }}>
                     {language === 'pb' ? 'ਨੀਮਾ ਜਲ ਪੀਨੇ ਗਈ, ਵਹਾਂ ਮਿਲੇ ਕਬੀਰ।' : language === 'en' ? 'Neema jal peene gayi, wahan mile Kabir.' : 'नीमा जल पीने गई, वहां मिले कबीर।'}<br />
                     {language === 'pb' ? 'ਅਚਰਜ ਦੇਖਿ ਡਰੀ ਮਹਾ, ਨੀਰੂ ਭਏ ਮਤਿਧੀਰ।।' : language === 'en' ? 'Achraj dekhi dari maha, Neeru bhaye matidheer..' : 'अचरज देखि डरी महा, नीरू भये मतिधीर।।'}
-                  </p>
-                </div>
-                <div className="space-y-4">
-                  <p className="text-sm sm:text-base font-serif font-black leading-relaxed" style={{ color: theme.textPrimary }}>
+ </p>
+ </div>
+ <div className="space-y-4">
+ <p className="text-sm sm:text-base font-serif font-black leading-relaxed" style={{ color: theme.textPrimary }}>
                     {language === 'pb' ? 'ਮੁਲਕਾਈ ਅਗਮ ਲੋਕ ਕੀ, ਗਮ ਨਹੀਂ ਮੁਝਕੋ ਭਾਈ।' : language === 'en' ? 'Mulkai Agam Lok ki, gam nahin mujhko bhai.' : 'मुलकाई अगम लोक की, गम नहीं मुझको भाई।'}<br />
                     {language === 'pb' ? 'ਗੂਂਗੇ ਨੇ ਮਿਸ਼ਰੀ ਖਾਈ, ਪਰਮਾਨੰਦ ਗੁਰੂ ਚਰਣੋਂ ਮੇਂ ਕੋਟਿ-ਕੋਟਿ ਬਲ ਜਾਈ।।' : language === 'en' ? 'Gunge ne mishri khai, parmanand Guru charnon mein koti-koti bal jai..' : 'गूंगे ने मिश्री खाई, परमानंद गुरु चरणों में कोटि-कोटि बल जाई।।'}
-                  </p>
-                  <p className="text-sm sm:text-base font-serif font-black leading-relaxed" style={{ color: theme.textPrimary }}>
+ </p>
+ <p className="text-sm sm:text-base font-serif font-black leading-relaxed" style={{ color: theme.textPrimary }}>
                     {language === 'pb' ? 'ਆਪਾ ਮੇਟ ਗੁਰੂ ਮੇਂ ਮਿਲਾ, ਸੂਰਤ ਸ਼ਬਦ ਮੇਂ ਮਗਨ।' : language === 'en' ? 'Aapa met Guru mein mila, surat shabd mein magan.' : 'आपा मेट गुरु में मिला, सूरत शब्द में मगन।'}<br />
                     {language === 'pb' ? 'ਗਗਨ ਮੰਡਲ ਮੇਂ ਜਾਕੇ ਸੁਨੋ, ਅਨਹਦ ਬਾਣੀ ਕੀ ਧੁਨ।।' : language === 'en' ? 'Gagan mandal mein jaake suno, anhad bani ki dhun..' : 'गगन मंडल में जाके सुनो, अनहद बाणी की धुन।।'}
-                  </p>
-                  <p className="text-sm sm:text-base font-serif font-black leading-relaxed" style={{ color: theme.textPrimary }}>
+ </p>
+ <p className="text-sm sm:text-base font-serif font-black leading-relaxed" style={{ color: theme.textPrimary }}>
                     {language === 'pb' ? 'ਸਾਧੂ ਸੰਤ ਸਬ ਮਿਲ ਕਹੈਂ, ਸੁਨੋ ਕਬੀਰ ਕੀ ਬਾਨੀ।' : language === 'en' ? 'Sadhu sant sab mil kahein, suno Kabir ki bani.' : 'साधु संत सब मिल कहैं, सुनो कबीर की बानी।'}<br />
                     {language === 'pb' ? 'ਜੋ ਕੋਈ ਇਸ ਪਦ ਕੋ ਭਜੈ, ਸੋਈ ਪੂਰਣ ਗਿਆਨੀ।।' : language === 'en' ? 'Jo koi is pad ko bhajaye, soi purna gyani..' : 'जो कोई इस पद को भजै, सोई पूर्ण ज्ञानी।।'}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+ </p>
+ </div>
+ </div>
+ </div>
+ </div>
 
           {/* Action Buttons */}
-          <div className="flex items-center gap-2 self-end md:self-auto">
-            <button
+ <div className="flex items-center gap-2 self-end md:self-auto">
+ <button
               type="button"
               onClick={handleToggleSpeech}
               style={{
@@ -656,17 +656,17 @@ export const KabirParichayFourYugas: React.FC<KabirParichayFourYugasProps> = ({
               title="युग गाथा सुनें (Listen Yuga Narration)"
             >
               {isSpeaking ? <VolumeX className="w-4 h-4 animate-pulse" /> : <Volume2 className="w-4 h-4" />}
-              <span>{isSpeaking ? (language === 'pb' ? 'ਰੋਕੋ' : language === 'en' ? 'Stop' : 'रोकें') : (language === 'pb' ? 'ਸੁਣੋ' : language === 'en' ? 'Listen' : 'गाथा सुनें')}</span>
-            </button>
-          </div>
-        </div>
+ <span>{isSpeaking ? (language === 'pb' ? 'ਰੋਕੋ' : language === 'en' ? 'Stop' : 'रोकें') : (language === 'pb' ? 'ਸੁਣੋ' : language === 'en' ? 'Listen' : 'गाथा सुनें')}</span>
+ </button>
+ </div>
+ </div>
 
         {/* 5 Tabs Navigation */}
-        <div className="mt-6 pt-4 border-t grid grid-cols-3 sm:grid-cols-5 gap-2" style={{ borderColor: theme.cardBorder }}>
+ <div className="mt-6 pt-4 border-t grid grid-cols-3 sm:grid-cols-5 gap-2" style={{ borderColor: theme.cardBorder }}>
           {FOUR_YUGAS_DATA.map((y) => {
             const isSelected = selectedYugaKey === y.key;
             return (
-              <button
+ <button
                 key={y.key}
                 type="button"
                 onClick={() => handleYugaChange(y.key)}
@@ -678,32 +678,32 @@ export const KabirParichayFourYugas: React.FC<KabirParichayFourYugasProps> = ({
                   isSelected ? 'ring-2 ring-amber-500/40 scale-[1.02]' : 'hover:scale-[1.01] opacity-75 hover:opacity-100'
                 }`}
               >
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-[9px] sm:text-[10px] uppercase font-bold text-gray-500 font-mono truncate">
+ <div className="flex items-center justify-between mb-1">
+ <span className="text-[9px] sm:text-[10px] uppercase font-bold text-gray-500 font-mono truncate">
                     {y.key === 'biography' ? 'INTRO' : y.key.toUpperCase()}
-                  </span>
+ </span>
                   {isSelected && (
-                    <span className="w-2 h-2 rounded-full bg-amber-600 animate-ping shrink-0" />
+ <span className="w-2 h-2 rounded-full bg-amber-600 animate-ping shrink-0" />
                   )}
-                </div>
-                <div 
+ </div>
+ <div 
                   style={{ color: isSelected ? theme.sacredMaroon : theme.textPrimary }}
                   className="font-black text-[10px] sm:text-xs font-serif line-clamp-1"
                 >
                   {y.manifestationName[language]}
-                </div>
-                <div className="text-[9px] sm:text-[10px] text-gray-500 dark:text-gray-400 truncate">
+ </div>
+ <div className="text-[9px] sm:text-[10px] text-gray-500 dark:text-gray-400 truncate">
                   {y.yugaName[language]}
-                </div>
-              </button>
+ </div>
+ </button>
             );
           })}
-        </div>
-      </div>
+ </div>
+ </div>
 
       {/* Selected Yuga Master Detail Card */}
-      <AnimatePresence mode="wait">
-        <motion.div
+ <AnimatePresence mode="wait">
+ <motion.div
           key={currentYuga.key}
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
@@ -716,70 +716,70 @@ export const KabirParichayFourYugas: React.FC<KabirParichayFourYugasProps> = ({
           className="rounded-3xl border-2 shadow-xl p-5 sm:p-8 space-y-6"
         >
           {/* Avatar Hero Banner */}
-          <div 
+ <div 
             className={`p-5 sm:p-6 rounded-2xl bg-gradient-to-r ${currentYuga.avatarColor} text-white shadow-lg space-y-3 relative overflow-hidden`}
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="px-3 py-1 rounded-full bg-black/25 backdrop-blur-md border border-white/20 font-bold uppercase tracking-wider">
+ <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+ <span className="px-3 py-1 rounded-full bg-black/25 backdrop-blur-md border border-white/20 font-bold uppercase tracking-wider">
                 {currentYuga.yugaName[language]}
-              </span>
-              <span className="font-mono text-white/90 font-semibold text-[11px]">
+ </span>
+ <span className="font-mono text-white/90 font-semibold text-[11px]">
                 {currentYuga.yearsSpan[language]}
-              </span>
-            </div>
+ </span>
+ </div>
 
-            <div>
-              <span className="text-xs uppercase tracking-widest text-white/80 font-serif">
+ <div>
+ <span className="text-xs uppercase tracking-widest text-white/80 font-serif">
                 {language === 'pb' ? 'ਪਾਵਨ ਪ੍ਰਗਟ ਰੂਪ' : language === 'en' ? 'Divine Incarnation' : 'पावन प्रकट स्वरूप'}
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-black font-serif tracking-wide text-white drop-shadow-md">
+ </span>
+ <h2 className="text-2xl sm:text-3xl font-black font-serif tracking-wide text-white drop-shadow-md">
                 {currentYuga.manifestationName[language]}
-              </h2>
-            </div>
+ </h2>
+ </div>
 
-            <p className="text-xs sm:text-sm leading-relaxed text-white/95 max-w-3xl font-serif">
+ <p className="text-xs sm:text-sm leading-relaxed text-white/95 max-w-3xl font-serif">
               {currentYuga.appearanceSummary[language]}
-            </p>
-          </div>
+ </p>
+ </div>
 
           {/* Biography Detailed Content if available */}
           {currentYuga.fullBiography && (
-            <div className="space-y-4">
-              <h3 
+ <div className="space-y-4">
+ <h3 
                 style={{ color: theme.sacredMaroon }}
                 className="text-base sm:text-lg font-black font-serif flex items-center gap-2"
               >
-                <BookOpen className="w-5 h-5 text-amber-600" />
-                <span>
+ <BookOpen className="w-5 h-5 text-amber-600" />
+ <span>
                   {language === 'pb' ? 'ਵਿਸਥਾਰਪੂਰਵਕ ਜੀਵਨ ਪਰਿਚੈ' : language === 'en' ? 'Detailed Life Introduction' : 'विस्तृत जीवन परिचय'}
-                </span>
-              </h3>
-              <div className="space-y-4 text-sm sm:text-base leading-relaxed font-serif text-gray-800 dark:text-gray-200">
+ </span>
+ </h3>
+ <div className="space-y-4 text-sm sm:text-base leading-relaxed font-serif text-gray-800 dark:text-gray-200">
                 {currentYuga.fullBiography[language].map((para, i) => (
-                  <p key={i} className="first-letter:text-3xl first-letter:font-bold first-letter:mr-1 first-letter:float-left">
+ <p key={i} className="first-letter:text-3xl first-letter:font-bold first-letter:mr-1 first-letter:float-left">
                     {para}
-                  </p>
+ </p>
                 ))}
-              </div>
-            </div>
+ </div>
+ </div>
           )}
 
           {/* Key Episodes Grid */}
           {currentYuga.keyEpisodes.length > 0 && (
-            <div className="space-y-3">
-              <h3 
+ <div className="space-y-3">
+ <h3 
                 style={{ color: theme.sacredMaroon }}
                 className="text-base sm:text-lg font-black font-serif flex items-center gap-2"
               >
-                <Crown className="w-5 h-5 text-amber-600" />
-                <span>
+ <Crown className="w-5 h-5 text-amber-600" />
+ <span>
                   {language === 'pb' ? 'ਪ੍ਰਮੁੱਖ ਪਾਵਨ ਲੀਲ੍ਹਾਵਾਂ ਤੇ ਪ੍ਰਸੰਗ' : language === 'en' ? 'Sacred Leelas & Significant Episodes' : 'प्रमुख पावन लीलाएँ एवं प्रसंग'}
-                </span>
-              </h3>
+ </span>
+ </h3>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+ <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {currentYuga.keyEpisodes.map((ep, idx) => (
-                  <div
+ <div
                     key={idx}
                     style={{
                       backgroundColor: theme.bgSecondary,
@@ -787,140 +787,140 @@ export const KabirParichayFourYugas: React.FC<KabirParichayFourYugasProps> = ({
                     }}
                     className="p-4 sm:p-5 rounded-2xl border space-y-2 hover:border-amber-500/50 transition-colors shadow-2xs"
                   >
-                    <div className="flex items-center gap-2">
-                      <span className="w-6 h-6 rounded-full bg-amber-500/20 text-amber-800 text-xs font-black flex items-center justify-center shrink-0">
+ <div className="flex items-center gap-2">
+ <span className="w-6 h-6 rounded-full bg-amber-500/20 text-amber-800 text-xs font-black flex items-center justify-center shrink-0">
                         {idx + 1}
-                      </span>
-                      <h4 
+ </span>
+ <h4 
                         style={{ color: theme.sacredMaroon }}
                         className="font-bold text-sm sm:text-base font-serif"
                       >
                         {ep.title[language]}
-                      </h4>
-                    </div>
-                    <p className="text-xs text-gray-700 dark:text-gray-300 leading-relaxed font-sans pl-8">
+ </h4>
+ </div>
+ <p className="text-xs text-gray-700 dark:text-gray-300 leading-relaxed font-sans pl-8">
                       {ep.detail[language]}
-                    </p>
-                    <div className="pl-8 pt-1 text-[11px] font-semibold text-amber-800 dark:text-amber-400 italic">
+ </p>
+ <div className="pl-8 pt-1 text-[11px] font-semibold text-amber-800 dark:text-amber-400 italic">
                       💡 {ep.significance[language]}
-                    </div>
-                  </div>
+ </div>
+ </div>
                 ))}
-              </div>
-            </div>
+ </div>
+ </div>
           )}
 
           {/* Scriptural Evidence & Core Teaching */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+ <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
             {/* Sacred Verse Evidence */}
-            <div 
+ <div 
               style={{ 
                 backgroundColor: theme.stepActiveBg,
                 borderColor: theme.accentGold 
               }}
               className="p-5 rounded-2xl border-2 space-y-2 relative"
             >
-              <div className="flex items-center justify-between text-xs font-bold text-amber-800 dark:text-amber-300">
-                <span className="flex items-center gap-1.5 font-serif">
-                  <Quote className="w-4 h-4" />
-                  <span>{language === 'pb' ? 'ਪਾਵਨ ਪ੍ਰਮਾਣ ਬਾਣੀ' : language === 'en' ? 'Scriptural Evidence' : 'पावन प्रमाण साखी'}</span>
-                </span>
-                <span className="text-[10px] px-2 py-0.5 rounded bg-black/10 font-mono">
+ <div className="flex items-center justify-between text-xs font-bold text-amber-800 dark:text-amber-300">
+ <span className="flex items-center gap-1.5 font-serif">
+ <Quote className="w-4 h-4" />
+ <span>{language === 'pb' ? 'ਪਾਵਨ ਪ੍ਰਮਾਣ ਬਾਣੀ' : language === 'en' ? 'Scriptural Evidence' : 'पावन प्रमाण साखी'}</span>
+ </span>
+ <span className="text-[10px] px-2 py-0.5 rounded bg-black/10 font-mono">
                   {currentYuga.scripturalEvidence.source}
-                </span>
-              </div>
-              <p 
+ </span>
+ </div>
+ <p 
                 style={{ color: theme.sacredMaroon }}
                 className="text-sm sm:text-base font-serif font-black italic tracking-wide whitespace-pre-line"
               >
-                "{formatCoupletString(currentYuga.scripturalEvidence.verse)}"
-              </p>
-              <p className="text-xs text-gray-700 dark:text-gray-300 leading-snug">
+ "{formatCoupletString(currentYuga.scripturalEvidence.verse)}"
+ </p>
+ <p className="text-xs text-gray-700 dark:text-gray-300 leading-snug">
                 {currentYuga.scripturalEvidence.meaning[language]}
-              </p>
-            </div>
+ </p>
+ </div>
 
             {/* Core Teaching Summary */}
-            <div 
+ <div 
               style={{ 
                 backgroundColor: theme.bgSecondary,
                 borderColor: theme.cardBorder 
               }}
               className="p-5 rounded-2xl border space-y-2"
             >
-              <div className="flex items-center gap-2 text-xs font-bold text-amber-700 uppercase tracking-wider font-serif">
-                <Sparkles className="w-4 h-4" />
-                <span>
+ <div className="flex items-center gap-2 text-xs font-bold text-amber-700 uppercase tracking-wider font-serif">
+ <Sparkles className="w-4 h-4" />
+ <span>
                   {language === 'pb' ? 'ਯੁਗ ਦਾ ਮੂਲ ਉਪਦੇਸ਼' : language === 'en' ? 'Core Spiritual Essence' : 'युग का मूल अमर संदेश'}
-                </span>
-              </div>
-              <p className="text-sm sm:text-base font-serif font-bold text-gray-900 dark:text-gray-100 leading-relaxed">
+ </span>
+ </div>
+ <p className="text-sm sm:text-base font-serif font-bold text-gray-900 dark:text-gray-100 leading-relaxed">
                 {currentYuga.coreTeaching[language]}
-              </p>
-              <div className="pt-2">
-                <span className="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-800 text-[11px] font-bold border border-emerald-500/30">
+ </p>
+ <div className="pt-2">
+ <span className="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-800 text-[11px] font-bold border border-emerald-500/30">
                   {language === 'pb' ? '✓ ਅਮਰਲੋਕ ਦਾ ਸਤਯਨਾਮ ਮਾਰਗ' : language === 'en' ? '✓ The Way to Amar Lok' : '✓ अमरलोक का सत्यनाम मार्ग'}
-                </span>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-      </AnimatePresence>
+ </span>
+ </div>
+ </div>
+ </div>
+ </motion.div>
+ </AnimatePresence>
 
       {/* Comparative Four Yugas Matrix Table */}
-      <div 
+ <div 
         style={{ 
           backgroundColor: theme.cardBg,
           borderColor: theme.cardBorder 
         }}
         className="rounded-3xl border shadow-xl p-5 sm:p-6 overflow-hidden space-y-4"
       >
-        <h3 
+ <h3 
           style={{ color: theme.sacredMaroon }}
           className="text-base sm:text-lg font-black font-serif flex items-center gap-2"
         >
-          <Layers className="w-5 h-5 text-amber-600" />
-          <span>
+ <Layers className="w-5 h-5 text-amber-600" />
+ <span>
             {language === 'pb' ? 'ਚਾਰੇ ਯੁਗਾਂ ਦਾ ਤੁਲਨਾਤਮਿਕ ਸੰਖੇਪ' : language === 'en' ? 'Four Yugas Comparative Matrix' : 'चारों युगों का तुलनात्मक संक्षिप्त सार'}
-          </span>
-        </h3>
+ </span>
+ </h3>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs border-collapse">
-            <thead>
-              <tr 
+ <div className="overflow-x-auto">
+ <table className="w-full text-left text-xs border-collapse">
+ <thead>
+ <tr 
                 style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.cardBorder }}
                 className="border-b text-[11px] font-serif font-black uppercase text-amber-900 dark:text-amber-300"
               >
-                <th className="p-3">{language === 'pb' ? 'ਯੁਗ (Yuga)' : language === 'en' ? 'Yuga / Age' : 'युग (Yuga)'}</th>
-                <th className="p-3">{language === 'pb' ? 'ਪ੍ਰਗਟ ਰੂਪ (Manifestation)' : language === 'en' ? 'Manifestation' : 'अवतार रूप (Manifestation)'}</th>
-                <th className="p-3">{language === 'pb' ? 'ਮੁੱਖ ਪ੍ਰਸੰਗ / ਸ਼ਿਸ਼' : language === 'en' ? 'Key Episode / Disciple' : 'प्रमुख शिष्य / प्रसंग'}</th>
-                <th className="p-3">{language === 'pb' ? 'ਪ੍ਰਮਾਣਿਕ ਸਾਖੀ' : language === 'en' ? 'Scriptural Verse' : 'अमर साक्ष्य'}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y" style={{ borderColor: theme.cardBorder }}>
+ <th className="p-3">{language === 'pb' ? 'ਯੁਗ (Yuga)' : language === 'en' ? 'Yuga / Age' : 'युग (Yuga)'}</th>
+ <th className="p-3">{language === 'pb' ? 'ਪ੍ਰਗਟ ਰੂਪ (Manifestation)' : language === 'en' ? 'Manifestation' : 'अवतार रूप (Manifestation)'}</th>
+ <th className="p-3">{language === 'pb' ? 'ਮੁੱਖ ਪ੍ਰਸੰਗ / ਸ਼ਿਸ਼' : language === 'en' ? 'Key Episode / Disciple' : 'प्रमुख शिष्य / प्रसंग'}</th>
+ <th className="p-3">{language === 'pb' ? 'ਪ੍ਰਮਾਣਿਕ ਸਾਖੀ' : language === 'en' ? 'Scriptural Verse' : 'अमर साक्ष्य'}</th>
+ </tr>
+ </thead>
+ <tbody className="divide-y" style={{ borderColor: theme.cardBorder }}>
               {FOUR_YUGAS_DATA.map((y) => (
-                <tr 
+ <tr 
                   key={y.key}
                   onClick={() => handleYugaChange(y.key)}
                   className={`hover:bg-amber-500/5 transition cursor-pointer ${
                     selectedYugaKey === y.key ? 'bg-amber-500/10 font-semibold' : ''
                   }`}
                 >
-                  <td className="p-3 font-bold">{y.yugaName[language]}</td>
-                  <td className="p-3 text-amber-800 dark:text-amber-300 font-bold font-serif">{y.manifestationName[language]}</td>
-                  <td className="p-3 text-gray-600 dark:text-gray-400">
+ <td className="p-3 font-bold">{y.yugaName[language]}</td>
+ <td className="p-3 text-amber-800 dark:text-amber-300 font-bold font-serif">{y.manifestationName[language]}</td>
+ <td className="p-3 text-gray-600 dark:text-gray-400">
                     {y.keyEpisodes.length > 0 
                       ? y.keyEpisodes[0].title[language] 
                       : (language === 'pb' ? 'ਇਤਿਹਾਸਿਕ ਵੇਰਵਾ' : language === 'en' ? 'Historical Overview' : 'ऐतिहासिक विवरण')}
-                  </td>
-                  <td className="p-3 italic text-gray-500 font-serif">"{y.scripturalEvidence.verse.slice(0, 32)}..."</td>
-                </tr>
+ </td>
+ <td className="p-3 italic text-gray-500 font-serif">"{y.scripturalEvidence.verse.slice(0, 32)}..."</td>
+ </tr>
               ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </motion.div>
+ </tbody>
+ </table>
+ </div>
+ </div>
+ </motion.div>
   );
 };

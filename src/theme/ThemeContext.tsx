@@ -3,13 +3,13 @@ import styled, { ThemeProvider, createGlobalStyle } from 'styled-components';
 import { AppView, ThemeMode } from '../types';
 
 export const SAHAJ_CORE_VIEWS: AppView[] = [
-  'daily',
-  'nitnem-gutka',
-  'grantha',
-  'akhand-path',
-  'aarti-sanctuary',
-  'mantra-tracker',
-  'meditation-timer',
+ 'daily',
+ 'nitnem-gutka',
+ 'grantha',
+ 'akhand-path',
+ 'aarti-sanctuary',
+ 'mantra-tracker',
+ 'meditation-timer',
 ];
 
 export type LineHeightOption =
@@ -170,7 +170,7 @@ export const FONT_STYLE_OPTIONS: FontStyleOption[] = [
   {
     id: 'bhakti',
     family: 'serif',
-    icon: '🪷',
+    icon: '✦',
     previewClass: 'font-opt-bhakti',
     label: { hi: 'भक्ति ललित (Amita)', pb: 'ਭਗਤੀ ਲਲਿਤ (Amita)', en: 'Devotional Lyrical (Amita)' },
     sub: { hi: 'अमिता / मारटेल सुलेख लिपि', pb: 'ਅਮਿਤਾ ਸੁੰਦਰ ਸੁਲੇਖ', en: 'Warm Calligraphic Script' },
@@ -635,7 +635,7 @@ export const StyledAppContainer = styled.div<{ theme: SpiritualTheme; $wallpaper
       position: relative;
       z-index: 1;
     }
-  `}
+ `}
 `;
 
 export const SacredHeaderContainer = styled.header<{ theme: SpiritualTheme; $translucent?: boolean }>`
@@ -1681,11 +1681,11 @@ export const SpiritualThemeProvider: React.FC<{ children: React.ReactNode }> = (
   ]);
 
   return (
-    <ThemeContext.Provider value={contextValue}>
-      <ThemeProvider theme={activeTheme}>
-        <GlobalSpiritualStyles theme={activeTheme} $hasWallpaper={!!activeWallpaperCss} />
+ <ThemeContext.Provider value={contextValue}>
+ <ThemeProvider theme={activeTheme}>
+ <GlobalSpiritualStyles theme={activeTheme} $hasWallpaper={!!activeWallpaperCss} />
         {activeWallpaperCss && (
-          <div
+ <div
             id="sahebworld-global-nature-backdrop"
             aria-hidden="true"
             style={{
@@ -1699,15 +1699,15 @@ export const SpiritualThemeProvider: React.FC<{ children: React.ReactNode }> = (
               backgroundRepeat: 'no-repeat',
             }}
           >
-            <div
+ <div
               style={{
                 position: 'absolute',
                 inset: 0,
                 background: activeWallpaperCss.overlay,
               }}
             />
-            {/* Low-opacity (0.12) Satguru Kabir Saheb Background Watermark so it never collides with top 🌹 ।। सत्यनाम ।। 🌹 header */}
-            <div
+            {/* Low-opacity (0.12) Satguru Kabir Saheb Background Watermark so it never collides with top ॥ सत्यनाम ॥ header */}
+ <div
               style={{
                 position: 'absolute',
                 inset: 0,
@@ -1719,7 +1719,7 @@ export const SpiritualThemeProvider: React.FC<{ children: React.ReactNode }> = (
                 overflow: 'hidden',
               }}
             >
-              <img
+ <img
                 src="/images/saheb_world_logo_main.webp"
                 alt=""
                 style={{
@@ -1730,14 +1730,14 @@ export const SpiritualThemeProvider: React.FC<{ children: React.ReactNode }> = (
                   filter: 'contrast(115%)',
                 }}
               />
-            </div>
-          </div>
+ </div>
+ </div>
         )}
-        <StyledAppContainer theme={activeTheme} $transparentBg={!!activeWallpaperCss}>
+ <StyledAppContainer theme={activeTheme} $transparentBg={!!activeWallpaperCss}>
           {children}
-        </StyledAppContainer>
-      </ThemeProvider>
-    </ThemeContext.Provider>
+ </StyledAppContainer>
+ </ThemeProvider>
+ </ThemeContext.Provider>
   );
 };
 

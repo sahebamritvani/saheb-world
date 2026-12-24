@@ -236,11 +236,11 @@ export const CoreModulesDashboard: React.FC<CoreModulesDashboardProps> = ({
   };
 
   return (
-    <div className="w-full max-w-7xl mx-auto space-y-6 relative">
+ <div className="w-full max-w-7xl mx-auto space-y-6 relative">
       {/* Falling Flower Petals Shower Effect */}
-      <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden">
+ <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden">
         {fallingPetals.map((petal) => (
-          <motion.div
+ <motion.div
             key={petal.id}
             initial={{ y: -40, opacity: 1, rotate: 0 }}
             animate={{ y: '100vh', opacity: [1, 0.9, 0], rotate: 360 }}
@@ -249,12 +249,12 @@ export const CoreModulesDashboard: React.FC<CoreModulesDashboardProps> = ({
             className="absolute text-xl sm:text-2xl"
           >
             🌸
-          </motion.div>
+ </motion.div>
         ))}
-      </div>
+ </div>
 
       {/* Spacious Core Vaults Dashboard Container Header */}
-      <div
+ <div
         style={{
           backgroundColor: theme.cardBg,
           borderColor: theme.cardBorder,
@@ -262,18 +262,18 @@ export const CoreModulesDashboard: React.FC<CoreModulesDashboardProps> = ({
         className="rounded-3xl border-2 p-4 sm:p-7 shadow-xl space-y-6"
       >
         {/* Top Header Row with Sacred Title & Navigation */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b pb-5" style={{ borderColor: theme.cardBorder }}>
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full text-xs font-black bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-amber-600 animate-spin" style={{ animationDuration: '8s' }} />
-                <span>{language === 'pb' ? 'ਮੁੱਖ ਆਧਾਰ ਸਤੰਭ' : language === 'en' ? 'Core Sacred Vaults' : 'परम पावन आधार स्तम्भ'}</span>
-              </span>
-              <span className="text-xs font-bold font-mono uppercase tracking-wider text-amber-700/80">
+ <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b pb-5" style={{ borderColor: theme.cardBorder }}>
+ <div className="space-y-1.5">
+ <div className="flex items-center gap-2">
+ <span className="px-3 py-1 rounded-full text-xs font-black bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 flex items-center gap-1.5">
+ <Sparkles className="w-3.5 h-3.5 text-amber-600 animate-spin" style={{ animationDuration: '8s' }} />
+ <span>{language === 'pb' ? 'ਮੁੱਖ ਆਧਾਰ ਸਤੰਭ' : language === 'en' ? 'Core Sacred Vaults' : 'परम पावन आधार स्तम्भ'}</span>
+ </span>
+ <span className="text-xs font-bold font-mono uppercase tracking-wider text-amber-700/80">
                 Kabir Panth Wisdom
-              </span>
-            </div>
-            <h1
+ </span>
+ </div>
+ <h1
               style={{ color: theme.sacredMaroon }}
               className="text-2xl sm:text-3xl md:text-4xl font-black font-serif tracking-wide"
             >
@@ -282,19 +282,19 @@ export const CoreModulesDashboard: React.FC<CoreModulesDashboardProps> = ({
                 : language === 'en'
                 ? 'Core Sacred Granth Vaults & Cosmological Sanctum'
                 : 'पावन ग्रन्थालय, साहेब परिचय, जंत्री एवं ब्रह्मांड दर्शन'}
-            </h1>
-            <p className="text-xs sm:text-sm font-serif opacity-85 max-w-3xl">
+ </h1>
+ <p className="text-xs sm:text-sm font-serif opacity-85 max-w-3xl">
               {language === 'pb'
                 ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਮਹਾਨ ਗ੍ਰੰਥਾਂ, ਚਾਰਾਂ ਯੁਗਾਂ ਦੀਆਂ ਅਮਰ ਲੀਲ੍ਹਾਵਾਂ, ਪਾਵਨ ਜੰਤਰੀ ਅਤੇ ਅਮਰਲੋਕ ਦੀ ਬ੍ਰਹਮੰਡੀ ਯਾਤਰਾ ਦਾ ਏਕੀਕ੍ਰਿਤ ਪਾਵਨ ਮੰਚ।'
                 : language === 'en'
                 ? 'Integrated sacred portals for Holy Scriptures, 4 Yuga Leelas, Spiritual Almanac, and the Soul’s Ascent to Satyaloka.'
                 : 'सतगुरु कबीर साहेब के मूल प्रामाणिक ग्रन्थ, चारों युगों का प्राकट्य, साहेब जंत्री और काल निरंजन के २१ ब्रह्मांडों से सत्यलोक आरोहण का संपूर्ण संकलन।'}
-            </p>
-          </div>
+ </p>
+ </div>
 
           {/* Quick Language Switcher */}
           {onSelectLanguage && (
-            <div 
+ <div 
               className="flex items-center gap-1 self-start md:self-auto p-1 rounded-xl shrink-0 border"
               style={{
                 backgroundColor: theme.mode === 'mystic_dark' ? '#2A2016' : theme.stepActiveBg,
@@ -304,7 +304,7 @@ export const CoreModulesDashboard: React.FC<CoreModulesDashboardProps> = ({
               {(['hi', 'pb', 'en'] as Language[]).map((lng) => {
                 const isSelected = language === lng;
                 return (
-                  <button
+ <button
                     key={lng}
                     type="button"
                     onClick={() => onSelectLanguage(lng)}
@@ -317,21 +317,21 @@ export const CoreModulesDashboard: React.FC<CoreModulesDashboardProps> = ({
                     }`}
                   >
                     {lng === 'hi' ? 'हिंदी' : lng === 'pb' ? 'ਪੰਜਾਬੀ' : 'English'}
-                  </button>
+ </button>
                 );
               })}
-            </div>
+ </div>
           )}
-        </div>
+ </div>
 
         {/* 5 Spacious Interactive Tab Cards Matrix */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
           {tabsConfig.map((tab) => {
             const isSelected = activeTab === tab.id;
             const Icon = tab.icon;
 
             return (
-              <button
+ <button
                 key={tab.id}
                 id={`core-module-tab-${tab.id}`}
                 onClick={() => handleTabChange(tab.id)}
@@ -346,24 +346,24 @@ export const CoreModulesDashboard: React.FC<CoreModulesDashboardProps> = ({
               >
                 {/* Active Top Glow Bar */}
                 {isSelected && (
-                  <div
+ <div
                     style={{ backgroundColor: tab.activeColor }}
                     className="absolute top-0 left-0 right-0 h-1.5"
                   />
                 )}
 
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div
+ <div className="space-y-3">
+ <div className="flex items-center justify-between">
+ <div
                       style={{
                         backgroundColor: isSelected ? tab.activeColor : `${tab.activeColor}15`,
                         color: isSelected ? '#ffffff' : tab.activeColor,
                       }}
                       className="w-10 h-10 rounded-2xl flex items-center justify-center transition-colors shadow-xs"
                     >
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <span
+ <Icon className="w-5 h-5" />
+ </div>
+ <span
                       style={{
                         backgroundColor: `${tab.activeColor}20`,
                         color: tab.activeColor,
@@ -372,41 +372,41 @@ export const CoreModulesDashboard: React.FC<CoreModulesDashboardProps> = ({
                       className="px-2 py-0.5 rounded-full text-[10px] font-black border font-mono tracking-wider"
                     >
                       {tab.badge[language]}
-                    </span>
-                  </div>
+ </span>
+ </div>
 
-                  <div>
-                    <h3
+ <div>
+ <h3
                       style={{ color: isSelected ? tab.activeColor : theme.textPrimary }}
                       className="font-serif font-black text-base sm:text-lg tracking-wide group-hover:text-amber-800 dark:group-hover:text-amber-300 transition-colors"
                     >
                       {tab.title[language]}
-                    </h3>
-                    <p className="text-[11px] sm:text-xs mt-1.5 opacity-80 leading-relaxed font-serif line-clamp-2">
+ </h3>
+ <p className="text-[11px] sm:text-xs mt-1.5 opacity-80 leading-relaxed font-serif line-clamp-2">
                       {tab.subtitle[language]}
-                    </p>
-                  </div>
-                </div>
+ </p>
+ </div>
+ </div>
 
-                <div
+ <div
                   style={{ color: isSelected ? tab.activeColor : theme.textSecondary }}
                   className="mt-4 pt-3 border-t flex items-center justify-between text-xs font-bold font-serif"
                 >
-                  <span>{isSelected ? (language === 'pb' ? '● ਖੁੱਲ੍ਹਾ ਹੈ' : language === 'en' ? '● Active' : '● वर्तमान दर्शन') : (language === 'pb' ? 'ਵੇਖੋ' : language === 'en' ? 'Explore' : 'दर्शन करें')}</span>
-                  <ChevronRight
+ <span>{isSelected ? (language === 'pb' ? '● ਖੁੱਲ੍ਹਾ ਹੈ' : language === 'en' ? '● Active' : '● वर्तमान दर्शन') : (language === 'pb' ? 'ਵੇਖੋ' : language === 'en' ? 'Explore' : 'दर्शन करें')}</span>
+ <ChevronRight
                     className={`w-4 h-4 transition-transform duration-200 ${
                       isSelected ? 'translate-x-1' : 'group-hover:translate-x-1'
                     }`}
                   />
-                </div>
-              </button>
+ </div>
+ </button>
             );
           })}
-        </div>
-      </div>
+ </div>
+ </div>
 
       {/* Sacred Wisdom Widget */}
-      <SacredWisdomWidget
+ <SacredWisdomWidget
         language={language}
         onOpenSwadhyay={(s) => {
           if (onOpenSwadhyay) onOpenSwadhyay(s ? s.text[language] : undefined);
@@ -417,18 +417,18 @@ export const CoreModulesDashboard: React.FC<CoreModulesDashboardProps> = ({
       />
 
       {/* Dynamic Tab Content Area */}
-      <div className="w-full">
-        <Suspense fallback={<SacredLoader language={language} />}>
-        <AnimatePresence mode="wait">
+ <div className="w-full">
+ <Suspense fallback={<SacredLoader language={language} />}>
+ <AnimatePresence mode="wait">
           {activeTab === 'granth-library' && (
-            <motion.div
+ <motion.div
               key="tab-granth-library"
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.25 }}
             >
-              <MasterGranthLibrary
+ <MasterGranthLibrary
                 language={language}
                 onSelectLanguage={onSelectLanguage}
                 onOpenSwadhyay={onOpenSwadhyay}
@@ -436,34 +436,34 @@ export const CoreModulesDashboard: React.FC<CoreModulesDashboardProps> = ({
                 onClose={onClose}
                 onSelectView={onNavigateView}
               />
-            </motion.div>
+ </motion.div>
           )}
 
           {activeTab === 'kabir-parichay' && (
-            <motion.div
+ <motion.div
               key="tab-kabir-parichay"
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.25 }}
             >
-              <KabirParichayFourYugas
+ <KabirParichayFourYugas
                 language={language}
                 onClose={onClose}
                 onOpenSwadhyay={() => onOpenSwadhyay && onOpenSwadhyay()}
               />
-            </motion.div>
+ </motion.div>
           )}
 
           {activeTab === 'saheb-jantri' && (
-            <motion.div
+ <motion.div
               key="tab-saheb-jantri"
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.25 }}
             >
-              <SpiritualCalendar
+ <SpiritualCalendar
                 language={language}
                 onClose={onClose}
                 onOpenNitnem={() => {
@@ -474,75 +474,75 @@ export const CoreModulesDashboard: React.FC<CoreModulesDashboardProps> = ({
                   );
                 }}
               />
-            </motion.div>
+ </motion.div>
           )}
 
           {activeTab === 'brahmand-darshan' && (
-            <motion.div
+ <motion.div
               key="tab-brahmand-darshan"
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.25 }}
             >
-              <UniverseMap
+ <UniverseMap
                 language={language}
                 onClose={onClose}
               />
-            </motion.div>
+ </motion.div>
           )}
 
           {activeTab === 'sacred-ashrams' && (
-            <motion.div
+ <motion.div
               key="tab-sacred-ashrams"
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.25 }}
             >
-              <SacredAshrams
+ <SacredAshrams
                 language={language}
                 onClose={onClose}
               />
-            </motion.div>
+ </motion.div>
           )}
 
           {activeTab === 'satya-naam' && (
-            <motion.div
+ <motion.div
               key="tab-satya-naam"
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.25 }}
             >
-              <SatyaNaamMahaMargdarshika language={language} onClose={onClose} />
-            </motion.div>
+ <SatyaNaamMahaMargdarshika language={language} onClose={onClose} />
+ </motion.div>
           )}
 
           {activeTab === 'aatma-bhushan' && (
-            <motion.div
+ <motion.div
               key="tab-aatma-bhushan"
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.25 }}
             >
-              <AatmaBhushanModule language={language} onClose={onClose} />
-            </motion.div>
+ <AatmaBhushanModule language={language} onClose={onClose} />
+ </motion.div>
           )}
-        </AnimatePresence>
-        </Suspense>
-      </div>
+ </AnimatePresence>
+ </Suspense>
+ </div>
 
       {/* Specialized Panthic Vaults: Acharya Parampara & Prashnottari (Sawal-Jawab) */}
-      <div className="pt-6 border-t space-y-4" style={{ borderColor: theme.cardBorder }}>
-        <h3 style={{ color: theme.sacredMaroon }} className="text-lg font-serif font-black flex items-center gap-2">
-          <Crown className="w-5 h-5" />
+ <div className="pt-6 border-t space-y-4" style={{ borderColor: theme.cardBorder }}>
+ <h3 style={{ color: theme.sacredMaroon }} className="text-lg font-serif font-black flex items-center gap-2">
+ <Crown className="w-5 h-5" />
           {language === 'pb' ? 'ਪੰਥਕ ਗਿਆਨ ਭੰਡਾਰ' : language === 'en' ? 'Panthic Wisdom Vaults' : 'पंथिक ज्ञान भंडार'}
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+ </h3>
+ <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Acharya Parampara Itihas Card */}
-          <div
+ <div
             onClick={() => setShowAcharyaModal(true)}
             style={{
               backgroundColor: theme.cardBg,
@@ -551,31 +551,31 @@ export const CoreModulesDashboard: React.FC<CoreModulesDashboardProps> = ({
             }}
             className="border-2 rounded-3xl p-5 flex items-center justify-between cursor-pointer hover:scale-[1.01] transition shadow-md group backdrop-blur-md"
           >
-            <div className="flex items-center gap-4">
-              <div
+ <div className="flex items-center gap-4">
+ <div
                 style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
                 className="w-12 h-12 rounded-2xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform"
               >
-                <Crown className="w-6 h-6" />
-              </div>
-              <div>
-                <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-base">
+ <Crown className="w-6 h-6" />
+ </div>
+ <div>
+ <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-base">
                   {language === 'pb' ? 'ਆਚਾਰੀਆ ਪਰੰਪਰਾ ਇਤਿਹਾਸ' : language === 'en' ? 'Acharya Parampara History' : 'आचार्य परंपरा इतिहास'}
-                </h4>
-                <p style={{ color: theme.textSecondary }} className="text-xs font-serif font-medium mt-0.5">
+ </h4>
+ <p style={{ color: theme.textSecondary }} className="text-xs font-serif font-medium mt-0.5">
                   {language === 'pb'
                     ? 'ਦਾਮਾਖੇੜਾ ਪਾਵਨ ਗੱਦੀ ਦੀ ਆਚਾਰੀਆ ਪਰੰਪਰਾ'
                     : language === 'en'
                     ? 'Lineage of Damakheda Gaddi Acharyas'
                     : 'दामाखेड़ा पावन गद्दी की आचार्य परंपरा'}
-                </p>
-              </div>
-            </div>
-            <ChevronRight style={{ color: theme.sacredMaroon }} className="group-hover:translate-x-1 transition-transform" />
-          </div>
+ </p>
+ </div>
+ </div>
+ <ChevronRight style={{ color: theme.sacredMaroon }} className="group-hover:translate-x-1 transition-transform" />
+ </div>
 
           {/* Chouka-Aarti & Panthic Prashnottari Card */}
-          <div
+ <div
             onClick={() => setShowQAtaModal(true)}
             style={{
               backgroundColor: theme.cardBg,
@@ -584,37 +584,37 @@ export const CoreModulesDashboard: React.FC<CoreModulesDashboardProps> = ({
             }}
             className="border-2 rounded-3xl p-5 flex items-center justify-between cursor-pointer hover:scale-[1.01] transition shadow-md group backdrop-blur-md"
           >
-            <div className="flex items-center gap-4">
-              <div
+ <div className="flex items-center gap-4">
+ <div
                 style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
                 className="w-12 h-12 rounded-2xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform"
               >
-                <Heart className="w-6 h-6" />
-              </div>
-              <div>
-                <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-base">
+ <Heart className="w-6 h-6" />
+ </div>
+ <div>
+ <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-base">
                   {language === 'pb'
                     ? 'ਚੌਕਾ-ਆਰਤੀ: ਪਾਵਨ ਵਿਧੀ ਅਤੇ ਸਾਤਵਿਕ ਨਿਯਮ'
                     : language === 'en'
                     ? 'Chouka Aarti: Sacred Vidhi & Holy Rules'
                     : 'चौका-आरती: पावन विधि एवं सात्विक नियम'}
-                </h4>
-                <p style={{ color: theme.textSecondary }} className="text-xs font-serif font-medium mt-0.5">
+ </h4>
+ <p style={{ color: theme.textSecondary }} className="text-xs font-serif font-medium mt-0.5">
                   {language === 'pb'
                     ? 'ਪੰਥਕ ਮਰਿਆਦਾ, ਚੌਕਾ ਆਰਤੀ ਤੇ ਰੂਹਾਨੀ ਜਿਗਿਆਸਾ ਸਮਾਧਾਨ'
                     : language === 'en'
                     ? 'Panthic Q&A regarding rituals and Chouka Vidhi'
                     : 'पंथिक मर्यादा, चौका आरती एवं आध्यात्मिक जिज्ञासा समाधान'}
-                </p>
-              </div>
-            </div>
-            <ChevronRight style={{ color: theme.sacredMaroon }} className="group-hover:translate-x-1 transition-transform" />
-          </div>
-        </div>
-      </div>
+ </p>
+ </div>
+ </div>
+ <ChevronRight style={{ color: theme.sacredMaroon }} className="group-hover:translate-x-1 transition-transform" />
+ </div>
+ </div>
+ </div>
 
       {/* Modals */}
-      <AcharyaParamparaModal 
+ <AcharyaParamparaModal 
         isOpen={showAcharyaModal} 
         onClose={() => setShowAcharyaModal(false)} 
         language={language}
@@ -627,7 +627,7 @@ export const CoreModulesDashboard: React.FC<CoreModulesDashboardProps> = ({
           }
         }}
       />
-      <ChoukaAartiVidhiModal 
+ <ChoukaAartiVidhiModal 
         isOpen={showQAtaModal} 
         onClose={() => setShowQAtaModal(false)} 
         language={language}
@@ -640,6 +640,6 @@ export const CoreModulesDashboard: React.FC<CoreModulesDashboardProps> = ({
           }
         }}
       />
-    </div>
+ </div>
   );
 };

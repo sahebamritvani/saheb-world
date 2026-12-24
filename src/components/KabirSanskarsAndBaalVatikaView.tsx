@@ -64,33 +64,33 @@ const KABIR_SANSKARS_DATA: SanskarItem[] = [
     icon: '👶',
     ritualSteps: {
       hi: [
-        'नवजात शिशु के जन्म के उपरांत पारिवारिक शुद्धि एवं सतगुरु वंदना के साथ पावन दिवस का चयन।',
-        'सतगुरु कबीर साहेब के पावन चित्र के समक्ष धूप-दीप प्रज्वलित कर चौका आरती एवं मंगलाचरण।',
-        'सतगुरु के चरणों में अर्पण कर बालक को पावन आशीर्वाद, सार्थक नाम एवं प्रथम "सत्यनाम" सुमिरन संस्कार प्रदान करना।',
+ 'नवजात शिशु के जन्म के उपरांत पारिवारिक शुद्धि एवं सतगुरु वंदना के साथ पावन दिवस का चयन।',
+ 'सतगुरु कबीर साहेब के पावन चित्र के समक्ष धूप-दीप प्रज्वलित कर चौका आरती एवं मंगलाचरण।',
+ 'सतगुरु के चरणों में अर्पण कर बालक को पावन आशीर्वाद, सार्थक नाम एवं प्रथम "सत्यनाम" सुमिरन संस्कार प्रदान करना।',
       ],
       pb: [
-        'ਨਵਜੰਮੇ ਬੱਚੇ ਦੇ ਜਨਮ ਉਪਰੰਤ ਪਰਿਵਾਰਕ ਸ਼ੁੱਧੀ ਅਤੇ ਸਤਗੁਰੂ ਵੰਦਨਾ ਨਾਲ ਪਾਵਨ ਦਿਨ ਦੀ ਚੋਣ।',
-        'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਪਾਵਨ ਚਿੱਤਰ ਅੱਗੇ ਧੂਪ-ਦੀਪ ਜਗਾ ਕੇ ਚੌਕਾ ਆਰਤੀ ਅਤੇ ਮੰਗਲਾਚਰਣ।',
-        'ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਣ ਕਰਕੇ ਬੱਚੇ ਨੂੰ ਪਾਵਨ ਆਸ਼ੀਰਵਾਦ, ਸਾਰਥਕ ਨਾਮ ਅਤੇ ਪਹਿਲਾ "ਸਤਯਨਾਮ" ਸਿਮਰਨ ਸੰਸਕਾਰ ਦੇਣਾ।',
+ 'ਨਵਜੰਮੇ ਬੱਚੇ ਦੇ ਜਨਮ ਉਪਰੰਤ ਪਰਿਵਾਰਕ ਸ਼ੁੱਧੀ ਅਤੇ ਸਤਗੁਰੂ ਵੰਦਨਾ ਨਾਲ ਪਾਵਨ ਦਿਨ ਦੀ ਚੋਣ।',
+ 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਪਾਵਨ ਚਿੱਤਰ ਅੱਗੇ ਧੂਪ-ਦੀਪ ਜਗਾ ਕੇ ਚੌਕਾ ਆਰਤੀ ਅਤੇ ਮੰਗਲਾਚਰਣ।',
+ 'ਸਤਗੁਰੂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਣ ਕਰਕੇ ਬੱਚੇ ਨੂੰ ਪਾਵਨ ਆਸ਼ੀਰਵਾਦ, ਸਾਰਥਕ ਨਾਮ ਅਤੇ ਪਹਿਲਾ "ਸਤਯਨਾਮ" ਸਿਮਰਨ ਸੰਸਕਾਰ ਦੇਣਾ।',
       ],
       en: [
-        'Selecting an auspicious day after childbirth with family purification and Satguru Vandana.',
-        'Lighting incense and lamp before the sacred portrait of Satguru Kabir Saheb with Chouka Aarti.',
-        'Dedicated prayer at Satguru lotus feet, bestowing a meaningful name and first Satyanaam blessing.',
+ 'Selecting an auspicious day after childbirth with family purification and Satguru Vandana.',
+ 'Lighting incense and lamp before the sacred portrait of Satguru Kabir Saheb with Chouka Aarti.',
+ 'Dedicated prayer at Satguru lotus feet, bestowing a meaningful name and first Satyanaam blessing.',
       ],
     },
     doha: {
       hi: [
-        'बालक उपजै भगत घर, सतगुरु चरण चित्त लाय।',
-        'कहैं कबीर ता दास की, महिमा बरनी न जाय॥',
+ 'बालक उपजै भगत घर, सतगुरु चरण चित्त लाय।',
+ 'कहैं कबीर ता दास की, महिमा बरनी न जाय॥',
       ],
       pb: [
-        'ਬਾਲਕ ਉਪਜੈ ਭਗਤ ਘਰ, ਸਤਗੁਰੂ ਚਰਣ ਚਿੱਤ ਲਾਇ।',
-        'ਕਹੈ ਕਬੀਰ ਤਾ ਦਾਸ ਕੀ, ਮਹਿਮਾ ਬਰਨੀ ਨ ਜਾਇ॥',
+ 'ਬਾਲਕ ਉਪਜੈ ਭਗਤ ਘਰ, ਸਤਗੁਰੂ ਚਰਣ ਚਿੱਤ ਲਾਇ।',
+ 'ਕਹੈ ਕਬੀਰ ਤਾ ਦਾਸ ਕੀ, ਮਹਿਮਾ ਬਰਨੀ ਨ ਜਾਇ॥',
       ],
       en: [
-        'A child raised in a devout home learns to anchor the mind at Satguru lotus feet.',
-        'Kabir proclaims, the grace and nobility of such a family cannot be measured.',
+ 'A child raised in a devout home learns to anchor the mind at Satguru lotus feet.',
+ 'Kabir proclaims, the grace and nobility of such a family cannot be measured.',
       ],
     },
     meaning: {
@@ -117,36 +117,36 @@ const KABIR_SANSKARS_DATA: SanskarItem[] = [
       pb: 'ਗ੍ਰਿਹਸਥ ਸੰਸਕਾਰ',
       en: 'Household Sanskar',
     },
-    icon: '📿',
+    icon: '✦',
     ritualSteps: {
       hi: [
-        'जिज्ञासु साधक द्वारा सतगुरु कबीर साहेब की पंथक मर्यादा व पावन कंठी-सेली धारण करने का दृढ़ संकल्प।',
-        'प्रतिदिन सत्यनाम सुमिरन, शुद्ध शाकाहारी जीवन, अहिंसा और पूर्ण नशामुक्ति की प्रतिज्ञा।',
-        'सतगुरु चरणों में आत्म-समर्पण तथा संत समागम व सत्संग संगति का आजीवन नियम।',
+ 'जिज्ञासु साधक द्वारा सतगुरु कबीर साहेब की पंथक मर्यादा व पावन कंठी-सेली धारण करने का दृढ़ संकल्प।',
+ 'प्रतिदिन सत्यनाम सुमिरन, शुद्ध शाकाहारी जीवन, अहिंसा और पूर्ण नशामुक्ति की प्रतिज्ञा।',
+ 'सतगुरु चरणों में आत्म-समर्पण तथा संत समागम व सत्संग संगति का आजीवन नियम।',
       ],
       pb: [
-        'ਜਿਗਿਆਸੂ ਸਾਧਕ ਵੱਲੋਂ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਪੰਥਕ ਮਰਯਾਦਾ ਅਤੇ ਪਾਵਨ ਕੰਠੀ-ਸੇਲੀ ਧਾਰਣ ਕਰਨ ਦਾ ਦ੍ਰਿੜ੍ਹ ਸੰਕਲਪ।',
-        'ਰੋਜ਼ਾਨਾ ਸਤਯਨਾਮ ਸਿਮਰਨ, ਸ਼ੁੱਧ ਸ਼ਾਕਾਹਾਰੀ ਜੀਵਨ, ਅਹਿੰਸਾ ਅਤੇ ਪੂਰਨ ਨਸ਼ਾਮੁਕਤੀ ਦੀ ਪ੍ਰਤਿਗਿਆ।',
-        'ਸਤਗੁਰੂ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਣ ਅਤੇ ਸੰਤ ਸਮਾਗਮ ਤੇ ਸਤਿਸੰਗ ਸੰਗਤੀ ਦਾ ਜੀਵਨ ਭਰ ਦਾ ਨਿਯਮ।',
+ 'ਜਿਗਿਆਸੂ ਸਾਧਕ ਵੱਲੋਂ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਪੰਥਕ ਮਰਯਾਦਾ ਅਤੇ ਪਾਵਨ ਕੰਠੀ-ਸੇਲੀ ਧਾਰਣ ਕਰਨ ਦਾ ਦ੍ਰਿੜ੍ਹ ਸੰਕਲਪ।',
+ 'ਰੋਜ਼ਾਨਾ ਸਤਯਨਾਮ ਸਿਮਰਨ, ਸ਼ੁੱਧ ਸ਼ਾਕਾਹਾਰੀ ਜੀਵਨ, ਅਹਿੰਸਾ ਅਤੇ ਪੂਰਨ ਨਸ਼ਾਮੁਕਤੀ ਦੀ ਪ੍ਰਤਿਗਿਆ।',
+ 'ਸਤਗੁਰੂ ਚਰਨਾਂ ਵਿੱਚ ਅਰਪਣ ਅਤੇ ਸੰਤ ਸਮਾਗਮ ਤੇ ਸਤਿਸੰਗ ਸੰਗਤੀ ਦਾ ਜੀਵਨ ਭਰ ਦਾ ਨਿਯਮ।',
       ],
       en: [
-        'A sincere seeker resolves to uphold Kabir Panth discipline and sacred Kanthi-Seli.',
-        'Vow of daily Satyanaam remembrance, pure vegetarian living, compassion, and complete de-addiction.',
-        'Humble surrender at Satguru lotus feet and lifelong commitment to Satsang.',
+ 'A sincere seeker resolves to uphold Kabir Panth discipline and sacred Kanthi-Seli.',
+ 'Vow of daily Satyanaam remembrance, pure vegetarian living, compassion, and complete de-addiction.',
+ 'Humble surrender at Satguru lotus feet and lifelong commitment to Satsang.',
       ],
     },
     doha: {
       hi: [
-        'गुरु दीक्षा जो दृढ़ गहै, छूटे सब जम त्रास।',
-        'कहैं कबीर अमर लोक में, बास करै सुख पास॥',
+ 'गुरु दीक्षा जो दृढ़ गहै, छूटे सब जम त्रास।',
+ 'कहैं कबीर अमर लोक में, बास करै सुख पास॥',
       ],
       pb: [
-        'ਗੁਰੂ ਦੀਖਿਆ ਜੋ ਦ੍ਰਿੜ੍ਹ ਗਹੈ, ਛੂਟੈ ਸਭ ਜਮ ਤ੍ਰਾਸ।',
-        'ਕਹੈ ਕਬੀਰ ਅਮਰ ਲੋਕ ਮੈਂ, ਬਾਸ ਕਰੈ ਸੁਖ ਪਾਸ॥',
+ 'ਗੁਰੂ ਦੀਖਿਆ ਜੋ ਦ੍ਰਿੜ੍ਹ ਗਹੈ, ਛੂਟੈ ਸਭ ਜਮ ਤ੍ਰਾਸ।',
+ 'ਕਹੈ ਕਬੀਰ ਅਮਰ ਲੋਕ ਮੈਂ, ਬਾਸ ਕਰੈ ਸੁਖ ਪਾਸ॥',
       ],
       en: [
-        'Whoever firmly upholds Satguru Diksha is freed from illusion and fear.',
-        'Kabir proclaims, they abide forever in peaceful Amaralok.',
+ 'Whoever firmly upholds Satguru Diksha is freed from illusion and fear.',
+ 'Kabir proclaims, they abide forever in peaceful Amaralok.',
       ],
     },
     meaning: {
@@ -176,33 +176,33 @@ const KABIR_SANSKARS_DATA: SanskarItem[] = [
     icon: '💍',
     ritualSteps: {
       hi: [
-        'दाम्पत्य जीवन का शुभारंभ सतगुरु कबीर साहेब की पावन साक्षी और चौका आरती के साथ।',
-        'आडंबररहित रीति से सतगुरु वाणी, बीजक शबद, गुरु महिमा और सत्यनाम सुमिरन के साथ पावन परिक्रमा।',
-        'वर-वधू द्वारा आजीवन शाकाहारी, सात्विक, परस्पर सम्मान व सेवाभावी गृहस्थ जीवन निभाने का वचन।',
+ 'दाम्पत्य जीवन का शुभारंभ सतगुरु कबीर साहेब की पावन साक्षी और चौका आरती के साथ।',
+ 'आडंबररहित रीति से सतगुरु वाणी, बीजक शबद, गुरु महिमा और सत्यनाम सुमिरन के साथ पावन परिक्रमा।',
+ 'वर-वधू द्वारा आजीवन शाकाहारी, सात्विक, परस्पर सम्मान व सेवाभावी गृहस्थ जीवन निभाने का वचन।',
       ],
       pb: [
-        'ਗ੍ਰਿਹਸਥ ਜੀਵਨ ਦੀ ਸ਼ੁਰੂਆਤ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਪਾਵਨ ਸਾਖੀ ਅਤੇ ਚੌਕਾ ਆਰਤੀ ਨਾਲ।',
-        'ਆਡੰਬਰ-ਰਹਿਤ ਰੀਤ ਨਾਲ ਸਤਗੁਰੂ ਬਾਣੀ, ਬੀਜਕ ਸ਼ਬਦ, ਗੁਰੂ ਮਹਿਮਾ ਅਤੇ ਸਤਯਨਾਮ ਸਿਮਰਨ ਸਹਿਤ ਪਾਵਨ ਪਰਿਕਰਮਾ।',
-        'ਵਰ-ਵਧੂ ਵੱਲੋਂ ਜੀਵਨ ਭਰ ਸ਼ਾਕਾਹਾਰੀ, ਸਾਤਵਿਕ, ਆਪਸੀ ਸਤਿਕਾਰ ਤੇ ਸੇਵਾਭਾਵੀ ਰਹਿਣ ਦਾ ਬਚਨ।',
+ 'ਗ੍ਰਿਹਸਥ ਜੀਵਨ ਦੀ ਸ਼ੁਰੂਆਤ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਪਾਵਨ ਸਾਖੀ ਅਤੇ ਚੌਕਾ ਆਰਤੀ ਨਾਲ।',
+ 'ਆਡੰਬਰ-ਰਹਿਤ ਰੀਤ ਨਾਲ ਸਤਗੁਰੂ ਬਾਣੀ, ਬੀਜਕ ਸ਼ਬਦ, ਗੁਰੂ ਮਹਿਮਾ ਅਤੇ ਸਤਯਨਾਮ ਸਿਮਰਨ ਸਹਿਤ ਪਾਵਨ ਪਰਿਕਰਮਾ।',
+ 'ਵਰ-ਵਧੂ ਵੱਲੋਂ ਜੀਵਨ ਭਰ ਸ਼ਾਕਾਹਾਰੀ, ਸਾਤਵਿਕ, ਆਪਸੀ ਸਤਿਕਾਰ ਤੇ ਸੇਵਾਭਾਵੀ ਰਹਿਣ ਦਾ ਬਚਨ।',
       ],
       en: [
-        'Commencing married life under the sacred witness of Satguru Kabir Saheb and Chouka Aarti.',
-        'Simple, ostentation-free ceremony centered on sacred Vani, Bijak verses, and Satyanaam remembrance.',
-        'Mutual vow by the couple to uphold pure vegetarian, respectful, and service-minded household living.',
+ 'Commencing married life under the sacred witness of Satguru Kabir Saheb and Chouka Aarti.',
+ 'Simple, ostentation-free ceremony centered on sacred Vani, Bijak verses, and Satyanaam remembrance.',
+ 'Mutual vow by the couple to uphold pure vegetarian, respectful, and service-minded household living.',
       ],
     },
     doha: {
       hi: [
-        'नारी पुरुष एक मन होई, भजन करै सत्यनाम संजोई।',
-        'कहैं कबीर भवसागर तरै, अमर लोक में आनंद करै॥',
+ 'नारी पुरुष एक मन होई, भजन करै सत्यनाम संजोई।',
+ 'कहैं कबीर भवसागर तरै, अमर लोक में आनंद करै॥',
       ],
       pb: [
-        'ਨਾਰੀ ਪੁਰਸ਼ ਇਕ ਮਨ ਹੋਈ, ਭਜਨ ਕਰੈ ਸਤਯਨਾਮ ਸੰਜੋਈ।',
-        'ਕਹੈ ਕਬੀਰ ਭਵਸਾਗਰ ਤਰੈ, ਅਮਰ ਲੋਕ ਮੈਂ ਆਨੰਦ ਕਰੈ॥',
+ 'ਨਾਰੀ ਪੁਰਸ਼ ਇਕ ਮਨ ਹੋਈ, ਭਜਨ ਕਰੈ ਸਤਯਨਾਮ ਸੰਜੋਈ।',
+ 'ਕਹੈ ਕਬੀਰ ਭਵਸਾਗਰ ਤਰੈ, ਅਮਰ ਲੋਕ ਮੈਂ ਆਨੰਦ ਕਰੈ॥',
       ],
       en: [
-        'When partners unite in pure mind and cherish Satyanaam devotion together,',
-        'Kabir says, they cross the ocean of rebirth and rejoice in Amaralok.',
+ 'When partners unite in pure mind and cherish Satyanaam devotion together,',
+ 'Kabir says, they cross the ocean of rebirth and rejoice in Amaralok.',
       ],
     },
     meaning: {
@@ -232,33 +232,33 @@ const KABIR_SANSKARS_DATA: SanskarItem[] = [
     icon: '🏡',
     ritualSteps: {
       hi: [
-        'नए निवास स्थान की शुद्धि एवं सतगुरु कबीर साहेब के पावन चित्र व ग्रंथ की सम्मानपूर्वक स्थापना।',
-        'सपरिवार मंगलाचरण, नितनेम पाठ तथा चौका आरती के साथ घर में सत्यनाम ध्वनि का आह्वान।',
-        'गृह-स्वामियों द्वारा घर में सदा अहिंसा, सात्विक भोजन, अतिथि सेवा और प्रेम रखने का संकल्प।',
+ 'नए निवास स्थान की शुद्धि एवं सतगुरु कबीर साहेब के पावन चित्र व ग्रंथ की सम्मानपूर्वक स्थापना।',
+ 'सपरिवार मंगलाचरण, नितनेम पाठ तथा चौका आरती के साथ घर में सत्यनाम ध्वनि का आह्वान।',
+ 'गृह-स्वामियों द्वारा घर में सदा अहिंसा, सात्विक भोजन, अतिथि सेवा और प्रेम रखने का संकल्प।',
       ],
       pb: [
-        'ਨਵੇਂ ਘਰ ਦੀ ਸ਼ੁੱਧੀ ਅਤੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਪਾਵਨ ਚਿੱਤਰ ਤੇ ਗ੍ਰੰਥ ਦੀ ਸਤਿਕਾਰ ਸਹਿਤ ਸਥਾਪਨਾ।',
-        'ਪਰਿਵਾਰ ਸਮੇਤ ਮੰਗਲਾਚਰਣ, ਨਿਤਨੇਮ ਪਾਠ ਅਤੇ ਚੌਕਾ ਆਰਤੀ ਨਾਲ ਘਰ ਵਿੱਚ ਸਤਯਨਾਮ ਧੁਨ ਦਾ ਉਚਾਰਣ।',
-        'ਘਰ ਦੇ ਮੁਖੀਆਂ ਵੱਲੋਂ ਸਦਾ ਅਹਿੰਸਾ, ਸਾਤਵਿਕ ਭੋਜਨ, ਅਤਿਥੀ ਸੇਵਾ ਅਤੇ ਪ੍ਰੇਮ ਬਣਾਈ ਰੱਖਣ ਦਾ ਸੰਕਲਪ।',
+ 'ਨਵੇਂ ਘਰ ਦੀ ਸ਼ੁੱਧੀ ਅਤੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਪਾਵਨ ਚਿੱਤਰ ਤੇ ਗ੍ਰੰਥ ਦੀ ਸਤਿਕਾਰ ਸਹਿਤ ਸਥਾਪਨਾ।',
+ 'ਪਰਿਵਾਰ ਸਮੇਤ ਮੰਗਲਾਚਰਣ, ਨਿਤਨੇਮ ਪਾਠ ਅਤੇ ਚੌਕਾ ਆਰਤੀ ਨਾਲ ਘਰ ਵਿੱਚ ਸਤਯਨਾਮ ਧੁਨ ਦਾ ਉਚਾਰਣ।',
+ 'ਘਰ ਦੇ ਮੁਖੀਆਂ ਵੱਲੋਂ ਸਦਾ ਅਹਿੰਸਾ, ਸਾਤਵਿਕ ਭੋਜਨ, ਅਤਿਥੀ ਸੇਵਾ ਅਤੇ ਪ੍ਰੇਮ ਬਣਾਈ ਰੱਖਣ ਦਾ ਸੰਕਲਪ।',
       ],
       en: [
-        'Purifying the new dwelling and respectfully installing the sacred image and scripture of Satguru Kabir Saheb.',
-        'Performing family Mangalcharan, Nitnem recitation, and Chouka Aarti to infuse the home with Satyanaam.',
-        'Pledging non-violence, pure vegetarian nourishment, hospitality, and harmony within the household.',
+ 'Purifying the new dwelling and respectfully installing the sacred image and scripture of Satguru Kabir Saheb.',
+ 'Performing family Mangalcharan, Nitnem recitation, and Chouka Aarti to infuse the home with Satyanaam.',
+ 'Pledging non-violence, pure vegetarian nourishment, hospitality, and harmony within the household.',
       ],
     },
     doha: {
       hi: [
-        'ता घर सतगुरु बसत हैं, जा घर सांचा ज्ञान।',
-        'कहैं कबीर तिहुँ लोक में, सो घर परम निधान॥',
+ 'ता घर सतगुरु बसत हैं, जा घर सांचा ज्ञान।',
+ 'कहैं कबीर तिहुँ लोक में, सो घर परम निधान॥',
       ],
       pb: [
-        'ਤਾ ਘਰ ਸਤਗੁਰੂ ਬਸਤ ਹੈਂ, ਜਾ ਘਰ ਸਾਂਚਾ ਗਿਆਨ।',
-        'ਕਹੈ ਕਬੀਰ ਤਿਹੂੰ ਲੋਕ ਮੈਂ, ਸੋ ਘਰ ਪਰਮ ਨਿਧਾਨ॥',
+ 'ਤਾ ਘਰ ਸਤਗੁਰੂ ਬਸਤ ਹੈਂ, ਜਾ ਘਰ ਸਾਂਚਾ ਗਿਆਨ।',
+ 'ਕਹੈ ਕਬੀਰ ਤਿਹੂੰ ਲੋਕ ਮੈਂ, ਸੋ ਘਰ ਪਰਮ ਨਿਧਾਨ॥',
       ],
       en: [
-        'Satguru abides in that dwelling where true wisdom and devotion reside.',
-        'Kabir proclaims, across all realms such a home is a supreme sanctuary.',
+ 'Satguru abides in that dwelling where true wisdom and devotion reside.',
+ 'Kabir proclaims, across all realms such a home is a supreme sanctuary.',
       ],
     },
     meaning: {
@@ -288,33 +288,33 @@ const KABIR_SANSKARS_DATA: SanskarItem[] = [
     icon: '🪔',
     ritualSteps: {
       hi: [
-        'चौका हेतु स्थान की सात्विक स्वच्छता, श्वेत आसन, कलश एवं पावन दीप-धूप की विधिपूर्वक तैयारी।',
-        'संत महात्माओं व संगत की उपस्थिति में पावन चौका आरती, आरदास तथा साहेब वाणी का सामूहिक गायन।',
-        'संतों, साधकों और जरूरतमंदों को प्रेम व विनम्रता से शुद्ध सात्विक परसाद व भंडारा सेवा।',
+ 'चौका हेतु स्थान की सात्विक स्वच्छता, श्वेत आसन, कलश एवं पावन दीप-धूप की विधिपूर्वक तैयारी।',
+ 'संत महात्माओं व संगत की उपस्थिति में पावन चौका आरती, आरदास तथा साहेब वाणी का सामूहिक गायन।',
+ 'संतों, साधकों और जरूरतमंदों को प्रेम व विनम्रता से शुद्ध सात्विक परसाद व भंडारा सेवा।',
       ],
       pb: [
-        'ਚੌਕਾ ਲਈ ਸਥਾਨ ਦੀ ਸਾਤਵਿਕ ਸਫ਼ਾਈ, ਸਫ਼ੈਦ ਆਸਣ, ਕਲਸ਼ ਅਤੇ ਪਾਵਨ ਧੂਪ-ਦੀਪ ਦੀ ਵਿਧੀਪੂਰਵਕ ਤਿਆਰੀ।',
-        'ਸੰਤ ਮਹਾਤਮਾਵਾਂ ਅਤੇ ਸੰਗਤ ਦੀ ਹਾਜ਼ਰੀ ਵਿੱਚ ਪਾਵਨ ਚੌਕਾ ਆਰਤੀ, ਅਰਦਾਸ ਅਤੇ ਸਾਹੇਬ ਬਾਣੀ ਦਾ ਸਮੂਹਿਕ ਗਾਇਨ।',
-        'ਸੰਤਾਂ, ਸਾਧਕਾਂ ਅਤੇ ਲੋੜਵੰਦਾਂ ਨੂੰ ਪ੍ਰੇਮ ਤੇ ਨਿਮਰਤਾ ਨਾਲ ਸ਼ੁੱਧ ਸਾਤਵਿਕ ਪ੍ਰਸ਼ਾਦ ਅਤੇ ਭੰਡਾਰਾ ਸੇਵਾ।',
+ 'ਚੌਕਾ ਲਈ ਸਥਾਨ ਦੀ ਸਾਤਵਿਕ ਸਫ਼ਾਈ, ਸਫ਼ੈਦ ਆਸਣ, ਕਲਸ਼ ਅਤੇ ਪਾਵਨ ਧੂਪ-ਦੀਪ ਦੀ ਵਿਧੀਪੂਰਵਕ ਤਿਆਰੀ।',
+ 'ਸੰਤ ਮਹਾਤਮਾਵਾਂ ਅਤੇ ਸੰਗਤ ਦੀ ਹਾਜ਼ਰੀ ਵਿੱਚ ਪਾਵਨ ਚੌਕਾ ਆਰਤੀ, ਅਰਦਾਸ ਅਤੇ ਸਾਹੇਬ ਬਾਣੀ ਦਾ ਸਮੂਹਿਕ ਗਾਇਨ।',
+ 'ਸੰਤਾਂ, ਸਾਧਕਾਂ ਅਤੇ ਲੋੜਵੰਦਾਂ ਨੂੰ ਪ੍ਰੇਮ ਤੇ ਨਿਮਰਤਾ ਨਾਲ ਸ਼ੁੱਧ ਸਾਤਵਿਕ ਪ੍ਰਸ਼ਾਦ ਅਤੇ ਭੰਡਾਰਾ ਸੇਵਾ।',
       ],
       en: [
-        'Preparing a clean satvik Chouka space with white cloth, sacred vessel, lamp, and incense.',
-        'Conducting Chouka Aarti, Ardas prayer, and collective Vani recitation with saints and Sangat.',
-        'Humbly serving pure satvik Prashad and Bhandara meals to saints, seekers, and the needy.',
+ 'Preparing a clean satvik Chouka space with white cloth, sacred vessel, lamp, and incense.',
+ 'Conducting Chouka Aarti, Ardas prayer, and collective Vani recitation with saints and Sangat.',
+ 'Humbly serving pure satvik Prashad and Bhandara meals to saints, seekers, and the needy.',
       ],
     },
     doha: {
       hi: [
-        'जहाँ संत भोजन करै, सतगुरु चरनन ध्यान।',
-        'कहैं कबीर ता घर सदा, बरसै अमृत ज्ञान॥',
+ 'जहाँ संत भोजन करै, सतगुरु चरनन ध्यान।',
+ 'कहैं कबीर ता घर सदा, बरसै अमृत ज्ञान॥',
       ],
       pb: [
-        'ਜਹਾਂ ਸੰਤ ਭੋਜਨ ਕਰੈ, ਸਤਗੁਰੂ ਚਰਨਨ ਧਿਆਨ।',
-        'ਕਹੈ ਕਬੀਰ ਤਾ ਘਰ ਸਦਾ, ਬਰਸੈ ਅੰਮ੍ਰਿਤ ਗਿਆਨ॥',
+ 'ਜਹਾਂ ਸੰਤ ਭੋਜਨ ਕਰੈ, ਸਤਗੁਰੂ ਚਰਨਨ ਧਿਆਨ।',
+ 'ਕਹੈ ਕਬੀਰ ਤਾ ਘਰ ਸਦਾ, ਬਰਸੈ ਅੰਮ੍ਰਿਤ ਗਿਆਨ॥',
       ],
       en: [
-        'Wherever holy souls partake in simple meals with minds on Satguru feet,',
-        'Kabir says, nectarian wisdom showers eternally upon that home.',
+ 'Wherever holy souls partake in simple meals with minds on Satguru feet,',
+ 'Kabir says, nectarian wisdom showers eternally upon that home.',
       ],
     },
     meaning: {
@@ -344,33 +344,33 @@ const KABIR_SANSKARS_DATA: SanskarItem[] = [
     icon: '🕊️',
     ritualSteps: {
       hi: [
-        'देह त्याग व अंतिम यात्रा के समय विलाप के स्थान पर शांत भाव से सतगुरु वाणी व सत्यनाम सुमिरन।',
-        'अंतिम विदाई में "साहेब बंदगी साहेब" और सतगुरु की अमर भक्ति साखियों का उच्चारण।',
-        'दिवंगत आत्मा की अमरलोक यात्रा, शांति और सतगुरु चरणों में निवास हेतु सात्विक चौका व अरदास।',
+ 'देह त्याग व अंतिम यात्रा के समय विलाप के स्थान पर शांत भाव से सतगुरु वाणी व सत्यनाम सुमिरन।',
+ 'अंतिम विदाई में "साहेब बंदगी साहेब" और सतगुरु की अमर भक्ति साखियों का उच्चारण।',
+ 'दिवंगत आत्मा की अमरलोक यात्रा, शांति और सतगुरु चरणों में निवास हेतु सात्विक चौका व अरदास।',
       ],
       pb: [
-        'ਦੇਹ ਤਿਆਗ ਅਤੇ ਅੰਤਿਮ ਯਾਤਰਾ ਸਮੇਂ ਵਿਰਲਾਪ ਦੀ ਥਾਂ ਸ਼ਾਂਤ ਭਾਵ ਨਾਲ ਸਤਗੁਰੂ ਬਾਣੀ ਅਤੇ ਸਤਯਨਾਮ ਸਿਮਰਨ।',
-        'ਅੰਤਿਮ ਵਿਦਾਈ ਸਮੇਂ "ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ" ਅਤੇ ਸਤਗੁਰੂ ਦੀਆਂ ਅਮਰ ਭਗਤੀ ਸਾਖੀਆਂ ਦਾ ਉਚਾਰਣ।',
-        'ਵਿਛੜੀ ਆਤਮਾ ਦੀ ਅਮਰਲੋਕ ਯਾਤਰਾ, ਸ਼ਾਂਤੀ ਅਤੇ ਸਤਗੁਰੂ ਚਰਨਾਂ ਵਿੱਚ ਨਿਵਾਸ ਲਈ ਸਾਤਵਿਕ ਚੌਕਾ ਤੇ ਅਰਦਾਸ।',
+ 'ਦੇਹ ਤਿਆਗ ਅਤੇ ਅੰਤਿਮ ਯਾਤਰਾ ਸਮੇਂ ਵਿਰਲਾਪ ਦੀ ਥਾਂ ਸ਼ਾਂਤ ਭਾਵ ਨਾਲ ਸਤਗੁਰੂ ਬਾਣੀ ਅਤੇ ਸਤਯਨਾਮ ਸਿਮਰਨ।',
+ 'ਅੰਤਿਮ ਵਿਦਾਈ ਸਮੇਂ "ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ" ਅਤੇ ਸਤਗੁਰੂ ਦੀਆਂ ਅਮਰ ਭਗਤੀ ਸਾਖੀਆਂ ਦਾ ਉਚਾਰਣ।',
+ 'ਵਿਛੜੀ ਆਤਮਾ ਦੀ ਅਮਰਲੋਕ ਯਾਤਰਾ, ਸ਼ਾਂਤੀ ਅਤੇ ਸਤਗੁਰੂ ਚਰਨਾਂ ਵਿੱਚ ਨਿਵਾਸ ਲਈ ਸਾਤਵਿਕ ਚੌਕਾ ਤੇ ਅਰਦਾਸ।',
       ],
       en: [
-        'Replacing excessive lamentation with calm Satguru Vani chanting and Satyanaam remembrance.',
-        'Resonating "Saheb Bandagi Saheb" and detached Kabir verses during the final journey.',
-        'Offering peaceful Chouka Ardas and Satsang for the soul’s onward journey to Amaralok.',
+ 'Replacing excessive lamentation with calm Satguru Vani chanting and Satyanaam remembrance.',
+ 'Resonating "Saheb Bandagi Saheb" and detached Kabir verses during the final journey.',
+ 'Offering peaceful Chouka Ardas and Satsang for the soul’s onward journey to Amaralok.',
       ],
     },
     doha: {
       hi: [
-        'हंसा चल्या अमर घर, छोड़्या देह निवास।',
-        'कहैं कबीर सुख पाइया, सतगुरु चरनन पास॥',
+ 'हंसा चल्या अमर घर, छोड़्या देह निवास।',
+ 'कहैं कबीर सुख पाइया, सतगुरु चरनन पास॥',
       ],
       pb: [
-        'ਹੰਸਾ ਚਲਿਆ ਅਮਰ ਘਰ, ਛੋਡਿਆ ਦੇਹ ਨਿਵਾਸ।',
-        'ਕਹੈ ਕਬੀਰ ਸੁਖ ਪਾਇਆ, ਸਤਗੁਰੂ ਚਰਨਨ ਪਾਸ॥',
+ 'ਹੰਸਾ ਚਲਿਆ ਅਮਰ ਘਰ, ਛੋਡਿਆ ਦੇਹ ਨਿਵਾਸ।',
+ 'ਕਹੈ ਕਬੀਰ ਸੁਖ ਪਾਇਆ, ਸਤਗੁਰੂ ਚਰਨਨ ਪਾਸ॥',
       ],
       en: [
-        'Leaving behind this mortal frame, the swan-soul journeys toward the eternal abode.',
-        'Kabir proclaims, true peace is attained in the shelter of Satguru lotus feet.',
+ 'Leaving behind this mortal frame, the swan-soul journeys toward the eternal abode.',
+ 'Kabir proclaims, true peace is attained in the shelter of Satguru lotus feet.',
       ],
     },
     meaning: {
@@ -398,16 +398,16 @@ const BAAL_VATIKA_DATA: BaalVatikaItem[] = [
     ageGroup: { hi: '५–१२ वर्ष', pb: '੫–੧੨ ਸਾਲ', en: 'Ages 5–12' },
     sakhi: {
       hi: [
-        'ऐसी वाणी बोलिए, मन का आपा खोइ।',
-        'औरन को शीतल करै, आपहु शीतल होइ॥',
+ 'ऐसी वाणी बोलिए, मन का आपा खोइ।',
+ 'औरन को शीतल करै, आपहु शीतल होइ॥',
       ],
       pb: [
-        'ਐਸੀ ਬਾਣੀ ਬੋਲੀਏ, ਮਨ ਕਾ ਆਪਾ ਖੋਇ।',
-        'ਔਰਨ ਕੋ ਸ਼ੀਤਲ ਕਰੈ, ਆਪਹੁ ਸ਼ੀਤਲ ਹੋਇ॥',
+ 'ਐਸੀ ਬਾਣੀ ਬੋਲੀਏ, ਮਨ ਕਾ ਆਪਾ ਖੋਇ।',
+ 'ਔਰਨ ਕੋ ਸ਼ੀਤਲ ਕਰੈ, ਆਪਹੁ ਸ਼ੀਤਲ ਹੋਇ॥',
       ],
       en: [
-        'Speak such gentle words that pride fades from the mind;',
-        'Cooling the hearts of others, while keeping calm inside.',
+ 'Speak such gentle words that pride fades from the mind;',
+ 'Cooling the hearts of others, while keeping calm inside.',
       ],
     },
     katha: {
@@ -432,16 +432,16 @@ const BAAL_VATIKA_DATA: BaalVatikaItem[] = [
     ageGroup: { hi: '५–१२ वर्ष', pb: '੫–੧੨ ਸਾਲ', en: 'Ages 5–12' },
     sakhi: {
       hi: [
-        'रात गँवाई सोय के, दिवस गँवाया खाय।',
-        'हीरा जनम अमोल था, कौड़ी बदले जाय॥',
+ 'रात गँवाई सोय के, दिवस गँवाया खाय।',
+ 'हीरा जनम अमोल था, कौड़ी बदले जाय॥',
       ],
       pb: [
-        'ਰਾਤ ਗੰਵਾਈ ਸੋਇ ਕੇ, ਦਿਵਸ ਗੰਵਾਇਆ ਖਾਇ।',
-        'ਹੀਰਾ ਜਨਮ ਅਮੋਲ ਥਾ, ਕੌਡੀ ਬਦਲੇ ਜਾਇ॥',
+ 'ਰਾਤ ਗੰਵਾਈ ਸੋਇ ਕੇ, ਦਿਵਸ ਗੰਵਾਇਆ ਖਾਇ।',
+ 'ਹੀਰਾ ਜਨਮ ਅਮੋਲ ਥਾ, ਕੌਡੀ ਬਦਲੇ ਜਾਇ॥',
       ],
       en: [
-        'Wasting nights in slumber and days in idle distraction;',
-        'This priceless diamond of human life slips away forgotten.',
+ 'Wasting nights in slumber and days in idle distraction;',
+ 'This priceless diamond of human life slips away forgotten.',
       ],
     },
     katha: {
@@ -466,16 +466,16 @@ const BAAL_VATIKA_DATA: BaalVatikaItem[] = [
     ageGroup: { hi: '५–१२ वर्ष', pb: '੫–੧੨ ਸਾਲ', en: 'Ages 5–12' },
     sakhi: {
       hi: [
-        'दया भाव हिरदै बसै, बोले अमृत बैन।',
-        'कहैं कबीर ता दास को, आठों पहर सुचैन॥',
+ 'दया भाव हिरदै बसै, बोले अमृत बैन।',
+ 'कहैं कबीर ता दास को, आठों पहर सुचैन॥',
       ],
       pb: [
-        'ਦਇਆ ਭਾਵ ਹਿਰਦੈ ਬਸੈ, ਬੋਲੇ ਅੰਮ੍ਰਿਤ ਬੈਨ।',
-        'ਕਹੈਂ ਕਬੀਰ ਤਾ ਦਾਸ ਕੋ, ਆਠੋਂ ਪਹਿਰ ਸੁਚੈਨ॥',
+ 'ਦਇਆ ਭਾਵ ਹਿਰਦੈ ਬਸੈ, ਬੋਲੇ ਅੰਮ੍ਰਿਤ ਬੈਨ।',
+ 'ਕਹੈਂ ਕਬੀਰ ਤਾ ਦਾਸ ਕੋ, ਆਠੋਂ ਪਹਿਰ ਸੁਚੈਨ॥',
       ],
       en: [
-        'When compassion dwells in the heart and words carry nectar,',
-        'Kabir says, such a gentle soul enjoys peace every hour of the day.',
+ 'When compassion dwells in the heart and words carry nectar,',
+ 'Kabir says, such a gentle soul enjoys peace every hour of the day.',
       ],
     },
     katha: {
@@ -678,19 +678,19 @@ export const KabirSanskarsAndBaalVatikaView: React.FC<KabirSanskarsAndBaalVatika
   const lk = getLangKey(language);
 
   return (
-    <div className="space-y-6 pb-12 animate-fadeIn max-w-5xl mx-auto px-3 sm:px-6">
+ <div className="space-y-6 pb-12 animate-fadeIn max-w-5xl mx-auto px-3 sm:px-6">
       {/* Header Banner */}
-      <div
+ <div
         style={{
           backgroundColor: theme.stepActiveBg,
           borderColor: theme.accentGold,
         }}
         className="rounded-3xl border-2 p-6 sm:p-8 text-center space-y-3 shadow-xl relative overflow-hidden"
       >
-        <div className="absolute top-3 right-4 opacity-15 text-6xl select-none pointer-events-none">
+ <div className="absolute top-3 right-4 opacity-15 text-6xl select-none pointer-events-none">
           🏡
-        </div>
-        <span
+ </div>
+ <span
           style={{ color: theme.accentGold }}
           className="text-xs font-mono font-bold uppercase tracking-widest block"
         >
@@ -699,8 +699,8 @@ export const KabirSanskarsAndBaalVatikaView: React.FC<KabirSanskarsAndBaalVatika
             : language === 'en'
             ? 'Kabir Panthic Household Discipline & Family Guidance'
             : 'कबीर पंथिक मर्यादा एवं पारिवारिक शिक्षा'}
-        </span>
-        <h1
+ </span>
+ <h1
           style={{ color: theme.sacredMaroon }}
           className="text-2xl sm:text-3xl font-black font-serif tracking-wide"
         >
@@ -709,8 +709,8 @@ export const KabirSanskarsAndBaalVatikaView: React.FC<KabirSanskarsAndBaalVatika
             : language === 'en'
             ? 'Kabir Panthic Household Sanskars & Baal Vatika'
             : 'कबीर पंथिक गृहस्थ संस्कार एवं बाल वाटिका'}
-        </h1>
-        <p
+ </h1>
+ <p
           style={{ color: theme.textSecondary }}
           className="text-xs sm:text-sm font-serif max-w-2xl mx-auto leading-relaxed"
         >
@@ -719,11 +719,11 @@ export const KabirSanskarsAndBaalVatikaView: React.FC<KabirSanskarsAndBaalVatika
             : language === 'en'
             ? 'Step-by-step household rituals (Naamkaran, Guru Diksha, Vivah, Grih-Pravesh, Bhandara-Chouka, Antim Sanskar), Satguru Sakhis, children stories, and daily habits.'
             : 'नामकरण, गुरु दीक्षा, विवाह, गृह-प्रवेश, भंडारा-चौका, अंतिम संस्कार तथा बच्चों के लिए पावन साखी, नैतिक कथाएं एवं सत्यनाम संकल्प।'}
-        </p>
+ </p>
 
         {/* 2 Main Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <button
+ <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+ <button
             type="button"
             onClick={() => {
               sacredHaptics.lightTap();
@@ -736,17 +736,17 @@ export const KabirSanskarsAndBaalVatikaView: React.FC<KabirSanskarsAndBaalVatika
             }}
             className="min-h-[44px] px-5 py-2.5 rounded-2xl border-2 text-xs sm:text-sm font-bold font-serif shadow-sm hover:opacity-95 transition cursor-pointer flex items-center gap-2"
           >
-            <Home className="w-4 h-4 shrink-0" />
-            <span>
+ <Home className="w-4 h-4 shrink-0" />
+ <span>
               {language === 'pb'
                 ? 'ਗ੍ਰਿਹਸਥ ਸੰਸਕਾਰ ਵਿਧੀ'
                 : language === 'en'
                 ? 'Household Sanskar Vidhi'
                 : 'गृहस्थ संस्कार विधि'}
-            </span>
-          </button>
+ </span>
+ </button>
 
-          <button
+ <button
             type="button"
             onClick={() => {
               sacredHaptics.lightTap();
@@ -759,24 +759,24 @@ export const KabirSanskarsAndBaalVatikaView: React.FC<KabirSanskarsAndBaalVatika
             }}
             className="min-h-[44px] px-5 py-2.5 rounded-2xl border-2 text-xs sm:text-sm font-bold font-serif shadow-sm hover:opacity-95 transition cursor-pointer flex items-center gap-2"
           >
-            <Baby className="w-4 h-4 shrink-0" />
-            <span>
+ <Baby className="w-4 h-4 shrink-0" />
+ <span>
               {language === 'pb'
                 ? 'ਬਾਲ ਕਬੀਰ ਬਾਟਿਕਾ'
                 : language === 'en'
                 ? 'Baal Kabir Vatika'
                 : 'बाल कबीर वाटिका'}
-            </span>
-          </button>
-        </div>
-      </div>
+ </span>
+ </button>
+ </div>
+ </div>
 
       {/* Tab 1: गृहस्थ संस्कार विधि */}
       {activeTab === 'sanskar' && activeSanskar && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+ <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left List of Sanskars */}
-          <div className="lg:col-span-5 space-y-2.5">
-            <h3
+ <div className="lg:col-span-5 space-y-2.5">
+ <h3
               style={{ color: theme.sacredMaroon }}
               className="text-xs font-mono font-bold uppercase tracking-wider px-1"
             >
@@ -785,11 +785,11 @@ export const KabirSanskarsAndBaalVatikaView: React.FC<KabirSanskarsAndBaalVatika
                 : language === 'en'
                 ? 'Panthic Sanskar Rituals (6 Ceremonies)'
                 : 'पंथिक संस्कार सूची (६ विधियाँ)'}
-            </h3>
+ </h3>
             {sanskarItems.map((item) => {
               const isSelected = item.id === activeSanskar.id;
               return (
-                <button
+ <button
                   key={item.id}
                   type="button"
                   onClick={() => {
@@ -804,75 +804,75 @@ export const KabirSanskarsAndBaalVatikaView: React.FC<KabirSanskarsAndBaalVatika
                     isSelected ? 'ring-2 ring-amber-500/30' : 'hover:opacity-90'
                   }`}
                 >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="text-2xl shrink-0">{item.icon}</span>
-                    <span
+ <div className="flex items-center gap-3 min-w-0">
+ <span className="text-2xl shrink-0">{item.icon}</span>
+ <span
                       className="font-serif font-bold text-sm sm:text-base truncate"
                       style={{ color: theme.textPrimary }}
                     >
                       {item.title[lk] || item.title.hi}
-                    </span>
-                  </div>
-                  <ChevronRight
+ </span>
+ </div>
+ <ChevronRight
                     className={`w-4 h-4 shrink-0 transition-transform ${
                       isSelected ? 'translate-x-0.5 text-amber-600' : 'text-stone-400'
                     }`}
                   />
-                </button>
+ </button>
               );
             })}
-          </div>
+ </div>
 
           {/* Right Selected Sanskar Details */}
-          <div
+ <div
             style={{
               backgroundColor: theme.cardBg,
               borderColor: theme.accentGold,
             }}
             className="lg:col-span-7 rounded-3xl border-2 p-5 sm:p-7 space-y-5 shadow-lg"
           >
-            <div
+ <div
               className="flex items-center gap-3 border-b pb-4"
               style={{ borderColor: theme.borderOrnament }}
             >
-              <span className="text-3xl shrink-0">{activeSanskar.icon}</span>
-              <div>
-                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-800 dark:text-amber-400 block">
+ <span className="text-3xl shrink-0">{activeSanskar.icon}</span>
+ <div>
+ <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-800 dark:text-amber-400 block">
                   {activeSanskar.category[lk] || activeSanskar.category.hi}
-                </span>
-                <h2
+ </span>
+ <h2
                   style={{ color: theme.sacredMaroon }}
                   className="text-lg sm:text-xl font-black font-serif tracking-wide"
                 >
                   {activeSanskar.title[lk] || activeSanskar.title.hi}
-                </h2>
-              </div>
-            </div>
+ </h2>
+ </div>
+ </div>
 
             {/* Ritual Steps */}
             {(activeSanskar.ritualSteps[lk] || activeSanskar.ritualSteps.hi).length > 0 && (
-              <div className="space-y-3">
-                <h4
+ <div className="space-y-3">
+ <h4
                   style={{ color: theme.sacredMaroon }}
                   className="text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1.5"
                 >
-                  <Flame className="w-4 h-4 text-amber-600 shrink-0" />
-                  <span>
+ <Flame className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>
                     {language === 'pb'
                       ? 'ਸੰਸਕਾਰ ਵਿਧੀ ਦੇ ਪੜਾਅ'
                       : language === 'en'
                       ? 'Step-by-Step Ritual Process'
                       : 'संस्कार विधि के चरण'}
-                  </span>
-                </h4>
-                <ul className="space-y-2">
+ </span>
+ </h4>
+ <ul className="space-y-2">
                   {(activeSanskar.ritualSteps[lk] || activeSanskar.ritualSteps.hi).map((step, idx) => (
-                    <li
+ <li
                       key={idx}
                       style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
                       className="p-3 rounded-xl border text-xs sm:text-sm font-serif leading-relaxed flex items-start gap-2.5"
                     >
-                      <span
+ <span
                         style={{
                           backgroundColor: theme.buttonPrimaryBg,
                           color: theme.buttonPrimaryText,
@@ -880,101 +880,101 @@ export const KabirSanskarsAndBaalVatikaView: React.FC<KabirSanskarsAndBaalVatika
                         className="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5"
                       >
                         {idx + 1}
-                      </span>
-                      <span style={{ color: theme.textPrimary }}>{step}</span>
-                    </li>
+ </span>
+ <span style={{ color: theme.textPrimary }}>{step}</span>
+ </li>
                   ))}
-                </ul>
-              </div>
+ </ul>
+ </div>
             )}
 
             {/* Sacred Doha Box */}
             {(activeSanskar.doha[lk] || activeSanskar.doha.hi).length > 0 && (
-              <div
+ <div
                 style={{
                   backgroundColor: theme.stepActiveBg,
                   borderColor: theme.accentGold,
                 }}
                 className="p-4 rounded-2xl border text-center space-y-2 shadow-xs"
               >
-                <span className="text-xs font-mono font-bold text-amber-800 dark:text-amber-300 block uppercase tracking-wider">
+ <span className="text-xs font-mono font-bold text-amber-800 dark:text-amber-300 block uppercase tracking-wider">
                   {language === 'pb'
                     ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਸਾਖੀ'
                     : language === 'en'
                     ? 'Satguru Kabir Saheb Sacred Sakhi'
                     : 'सतगुरु कबीर साहेब पावन साखी'}
-                </span>
-                <div
+ </span>
+ <div
                   lang={language === 'pb' ? 'pa' : language}
                   style={{ color: theme.sacredMaroon }}
                   className="font-serif font-black text-sm sm:text-base leading-relaxed space-y-0.5 select-text"
                 >
                   {(activeSanskar.doha[lk] || activeSanskar.doha.hi).map((line, i) => (
-                    <p key={i}>{line}</p>
+ <p key={i}>{line}</p>
                   ))}
-                </div>
-              </div>
+ </div>
+ </div>
             )}
 
             {/* Meaning & Practical Guidance */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+ <div
                 style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
                 className="p-4 rounded-2xl border space-y-1.5"
               >
-                <h5 className="font-serif font-bold text-xs uppercase tracking-wider text-amber-800 dark:text-amber-400 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                  <span>
+ <h5 className="font-serif font-bold text-xs uppercase tracking-wider text-amber-800 dark:text-amber-400 flex items-center gap-1.5">
+ <Sparkles className="w-3.5 h-3.5 shrink-0" />
+ <span>
                     {language === 'pb'
                       ? 'ਆਧਿਆਤਮਿਕ ਮਰਯਾਦਾ'
                       : language === 'en'
                       ? 'Practical Meaning'
                       : 'आध्यात्मिक मर्म एवं अर्थ'}
-                  </span>
-                </h5>
-                <p
+ </span>
+ </h5>
+ <p
                   className="text-xs sm:text-sm font-serif leading-relaxed"
                   style={{ color: theme.textSecondary }}
                 >
                   {activeSanskar.meaning[lk] || activeSanskar.meaning.hi}
-                </p>
-              </div>
+ </p>
+ </div>
 
-              <div
+ <div
                 style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
                 className="p-4 rounded-2xl border space-y-1.5"
               >
-                <h5 className="font-serif font-bold text-xs uppercase tracking-wider text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-                  <span>
+ <h5 className="font-serif font-bold text-xs uppercase tracking-wider text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
+ <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+ <span>
                     {language === 'pb'
                       ? 'ਵਿਵਹਾਰਕ ਸੇਧ'
                       : language === 'en'
                       ? 'Practical Conduct'
                       : 'व्यावहारिक आचरण'}
-                  </span>
-                </h5>
-                <p
+ </span>
+ </h5>
+ <p
                   className="text-xs sm:text-sm font-serif leading-relaxed"
                   style={{ color: theme.textSecondary }}
                 >
                   {activeSanskar.practicalGuidance[lk] || activeSanskar.practicalGuidance.hi}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+ </p>
+ </div>
+ </div>
+ </div>
+ </div>
       )}
 
       {/* Tab 2: बाल कबीर वाटिका */}
       {activeTab === 'baal_vatika' && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+ <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {baalVatikaItems.map((item) => {
             const sakhiLines = item.sakhi[lk]?.length ? item.sakhi[lk] : item.sakhi.hi;
             const kathaText = item.katha[lk] || item.katha.hi;
             const sankalpText = item.balSankalp[lk] || item.balSankalp.hi;
             return (
-              <div
+ <div
                 key={item.id}
                 style={{
                   backgroundColor: theme.cardBg,
@@ -982,27 +982,27 @@ export const KabirSanskarsAndBaalVatikaView: React.FC<KabirSanskarsAndBaalVatika
                 }}
                 className="rounded-3xl border-2 p-5 sm:p-6 space-y-4 shadow-lg flex flex-col justify-between"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span
+ <div className="space-y-3">
+ <div className="flex items-center justify-between gap-2">
+ <span
                       style={{ backgroundColor: theme.stepActiveBg, color: theme.sacredMaroon }}
                       className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold border border-amber-400/40"
                     >
                       👶 {item.ageGroup[lk] || item.ageGroup.hi}
-                    </span>
-                    <Smile className="w-5 h-5 text-amber-600 shrink-0" />
-                  </div>
+ </span>
+ <Smile className="w-5 h-5 text-amber-600 shrink-0" />
+ </div>
 
-                  <h3
+ <h3
                     style={{ color: theme.sacredMaroon }}
                     className="text-base sm:text-lg font-black font-serif tracking-wide"
                   >
                     {item.title[lk] || item.title.hi}
-                  </h3>
+ </h3>
 
                   {/* Sakhi Box */}
                   {sakhiLines.length > 0 && (
-                    <div
+ <div
                       style={{
                         backgroundColor: theme.stepActiveBg,
                         borderColor: theme.cardBorder,
@@ -1011,62 +1011,62 @@ export const KabirSanskarsAndBaalVatikaView: React.FC<KabirSanskarsAndBaalVatika
                       className="p-3 rounded-xl border text-center font-serif font-bold text-xs sm:text-sm leading-relaxed space-y-0.5"
                     >
                       {sakhiLines.map((line, i) => (
-                        <p key={i}>{line}</p>
+ <p key={i}>{line}</p>
                       ))}
-                    </div>
+ </div>
                   )}
 
                   {/* Katha */}
                   {kathaText && (
-                    <p
+ <p
                       className="text-xs sm:text-sm font-serif leading-relaxed"
                       style={{ color: theme.textSecondary }}
                     >
                       {kathaText}
-                    </p>
+ </p>
                   )}
-                </div>
+ </div>
 
                 {/* Bal Sankalp */}
                 {sankalpText && (
-                  <div
+ <div
                     style={{
                       backgroundColor: 'rgba(217, 119, 6, 0.08)',
                       borderColor: theme.accentGold,
                     }}
                     className="p-3.5 rounded-2xl border border-dashed space-y-1 mt-3"
                   >
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900 dark:text-amber-200 font-serif">
-                      <Award className="w-4 h-4 text-amber-600 shrink-0" />
-                      <span>
+ <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900 dark:text-amber-200 font-serif">
+ <Award className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>
                         {language === 'pb'
                           ? 'ਅੱਜ ਦਾ ਪਾਵਨ ਸੰਕਲਪ:'
                           : language === 'en'
                           ? "Today's Sacred Habit:"
                           : 'आज का पावन संकल्प:'}
-                      </span>
-                    </div>
-                    <p className="text-xs font-serif font-semibold text-gray-800 dark:text-gray-200 leading-relaxed">
+ </span>
+ </div>
+ <p className="text-xs font-serif font-semibold text-gray-800 dark:text-gray-200 leading-relaxed">
                       &ldquo;{sankalpText}&rdquo;
-                    </p>
-                  </div>
+ </p>
+ </div>
                 )}
-              </div>
+ </div>
             );
           })}
-        </div>
+ </div>
       )}
 
       {/* Footer Branding */}
-      <div className="text-center pt-4 border-t" style={{ borderColor: theme.borderOrnament }}>
-        <p style={{ color: theme.sacredMaroon }} className="text-xs font-serif font-bold">
+ <div className="text-center pt-4 border-t" style={{ borderColor: theme.borderOrnament }}>
+ <p style={{ color: theme.sacredMaroon }} className="text-xs font-serif font-bold">
           {language === 'pb'
-            ? '🌹।। ਸਤਯਨਾਮ ।।🌹 • ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ • 🙏'
+            ? '॥ ਸਤਯਨਾਮ ॥ • ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ • '
             : language === 'en'
-            ? '🌹 || Satyanaam || 🌹 • Saheb Bandagi Saheb • 🙏'
-            : '🌹।। सत्यनाम ।।🌹 • साहेब बंदगी साहेब • 🙏'}
-        </p>
-      </div>
-    </div>
+            ? '॥ Satyanaam ॥ • Saheb Bandagi Saheb • '
+            : '॥ सत्यनाम ॥ • साहेब बंदगी साहेब • '}
+ </p>
+ </div>
+ </div>
   );
 };

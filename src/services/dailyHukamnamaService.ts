@@ -80,7 +80,7 @@ export async function getDailyHukamnamaAsync(date: Date = new Date()): Promise<S
     isRawItemDeleted(
       { id: v.id, title: v.title?.hi || v.moolDevanagari?.[0] || '' },
       deletedSet8,
-      'slot-8-sggs',
+ 'slot-8-sggs',
       idx
     );
 

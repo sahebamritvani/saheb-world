@@ -191,13 +191,13 @@ export const D3UniverseVisualizer: React.FC = () => {
   }, [dimensions, language, theme]);
 
   return (
-    <div ref={containerRef} className="w-full overflow-x-auto flex justify-center py-2">
-      <svg 
+ <div ref={containerRef} className="w-full overflow-x-auto flex justify-center py-2">
+ <svg 
         ref={d3Container} 
         width={dimensions.width} 
         height={dimensions.height}
         className="max-w-full"
       />
-    </div>
+ </div>
   );
 };

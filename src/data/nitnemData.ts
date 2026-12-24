@@ -117,15 +117,15 @@ interface CleanJsonDocument {
  * defined in src/data/nitnem_master_index.json.
  */
 const MULTI_PART_CLEAN_ID_MAP: Record<string, string[]> = {
-  'poono-2': ['poono-2', 'poono-3', 'poono-4', 'poono-5', 'poono-6'],
-  'poono-3': ['poono-7'],
-  'poono-4': ['poono-8'],
-  'poono-5': ['laghu-poono-1', 'laghu-poono-2', 'laghu-poono-3', 'laghu-poono-4', 'laghu-poono-5'],
-  'poono-6': ['laghu-poono-7'],
-  'poono-7': ['laghu-poono-6'],
-  'poono-8': ['barsait-1', 'barsait-2', 'barsait-3'],
-  'chalisa-2': ['chalisa-2', 'chalisa-3'],
-  'teesa-1': ['tisa-yantra-1'],
+ 'poono-2': ['poono-2', 'poono-3', 'poono-4', 'poono-5', 'poono-6'],
+ 'poono-3': ['poono-7'],
+ 'poono-4': ['poono-8'],
+ 'poono-5': ['laghu-poono-1', 'laghu-poono-2', 'laghu-poono-3', 'laghu-poono-4', 'laghu-poono-5'],
+ 'poono-6': ['laghu-poono-7'],
+ 'poono-7': ['laghu-poono-6'],
+ 'poono-8': ['barsait-1', 'barsait-2', 'barsait-3'],
+ 'chalisa-2': ['chalisa-2', 'chalisa-3'],
+ 'teesa-1': ['tisa-yantra-1'],
 };
 
 const CLEAN_CHAPTER_BY_ID: Map<string, CleanChapterInput> = (() => {

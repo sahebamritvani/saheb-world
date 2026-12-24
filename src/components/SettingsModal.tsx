@@ -830,7 +830,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const currentFontIndex = Math.max(0, FONT_SIZE_PRESETS.findIndex((f) => f.id === fontSize));
 
   const modalContent = (
-    <div
+ <div
       id="settings-modal-overlay"
       onClick={(e) => {
         if ((e.target as HTMLElement).id === 'settings-modal-overlay') {
@@ -839,7 +839,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       }}
       className="saheb-modal-backdrop transition-opacity"
     >
-      <div
+ <div
         id="settings-drawer-card"
         ref={modalRef}
         style={{
@@ -850,38 +850,38 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         className="saheb-modal-dialog sm:max-w-2xl relative z-20 border-2 shadow-2xl transition-all"
       >
         {/* Strict Top Center Sacred Branding */}
-        <div
+ <div
           style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.cardBorder }}
           className="border-b py-2 px-3 sm:px-4 text-center select-none flex items-center justify-between gap-2 shrink-0"
         >
-          <div className="hidden sm:block w-8 shrink-0" />
-          <div className="min-w-0 flex-1 text-left sm:text-center">
-            <span
+ <div className="hidden sm:block w-8 shrink-0" />
+ <div className="min-w-0 flex-1 text-left sm:text-center">
+ <span
               style={{ color: theme.sacredMaroon }}
               className="text-sm sm:text-base font-bold tracking-wider font-serif drop-shadow-xs block truncate"
             >
               {exactTop}
-            </span>
-            <span
+ </span>
+ <span
               style={{ color: theme.textSecondary }}
               className="text-[11px] font-serif font-semibold block truncate opacity-85"
             >
               {isPb ? 'ਏਕੀਕ੍ਰਿਤ ਪਾਠ ਤੇ ਐਪ ਸੈਟਿੰਗਜ਼' : isHi ? 'एकीकृत पठन एवं ऐप सेटिंग्स' : 'Unified Reading & App Settings'}
-            </span>
-          </div>
-          <button
+ </span>
+ </div>
+ <button
             id="close-settings-modal-back"
             onClick={handleCloseModal}
             className="px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-900 dark:text-amber-200 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shrink-0 whitespace-nowrap"
             title={activeLang === 'pb' ? 'ਵਾਪਸ ਜਾਓ' : activeLang === 'en' ? 'Go Back' : 'वापस जाएं'}
           >
-            <ArrowLeft size={16} className="shrink-0" />
-            <span>{activeLang === 'pb' ? 'ਵਾਪਸ ਜਾਓ' : activeLang === 'en' ? 'Back' : 'वापस जाएं'}</span>
-          </button>
-        </div>
+ <ArrowLeft size={16} className="shrink-0" />
+ <span>{activeLang === 'pb' ? 'ਵਾਪਸ ਜਾਓ' : activeLang === 'en' ? 'Back' : 'वापस जाएं'}</span>
+ </button>
+ </div>
 
         {/* Unified 3-Tab Navigation Bar */}
-        <div
+ <div
           role="tablist"
           aria-label="Unified Settings Tabs"
           style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
@@ -906,7 +906,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           ].map((tab) => {
             const isTabActive = activeTab === tab.id;
             return (
-              <button
+ <button
                 key={tab.id}
                 type="button"
                 role="tab"
@@ -926,33 +926,33 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 }`}
               >
                 {tab.icon}
-                <span className="whitespace-nowrap leading-none text-center">{tab.label}</span>
-              </button>
+ <span className="whitespace-nowrap leading-none text-center">{tab.label}</span>
+ </button>
             );
           })}
-        </div>
+ </div>
 
         {/* Success Toast Notice */}
         {suiteToast && (
-          <div className="bg-[#8B2500] text-white px-3 py-1.5 text-xs font-bold font-serif text-center flex items-center justify-center gap-1.5 animate-fadeIn shrink-0">
-            <Check className="w-3.5 h-3.5" />
-            <span>{suiteToast}</span>
-          </div>
+ <div className="bg-[#8B2500] text-white px-3 py-1.5 text-xs font-bold font-serif text-center flex items-center justify-center gap-1.5 animate-fadeIn shrink-0">
+ <Check className="w-3.5 h-3.5" />
+ <span>{suiteToast}</span>
+ </div>
         )}
 
         {/* Vertically Scrollable Content */}
-        <div className="saheb-modal-body overflow-x-hidden sm:px-6 sm:py-5 space-y-5 sm:space-y-6 overscroll-contain custom-scrollbar">
+ <div className="saheb-modal-body overflow-x-hidden sm:px-6 sm:py-5 space-y-5 sm:space-y-6 overscroll-contain custom-scrollbar">
           {activeTab === 'general' && (
-            <>
+ <>
 
           {/* Section 1: Multi-Language Selector */}
-          <div className="space-y-3">
-            <h3 style={{ color: theme.accentGold }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2">
-              <Languages className="w-4 h-4" />
-              <span>{t.chooseLanguageTitle}</span>
-            </h3>
+ <div className="space-y-3">
+ <h3 style={{ color: theme.accentGold }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+ <Languages className="w-4 h-4" />
+ <span>{t.chooseLanguageTitle}</span>
+ </h3>
 
-            <div className="grid grid-cols-3 gap-2">
+ <div className="grid grid-cols-3 gap-2">
               {[
                 { code: 'hi' as Language, label: 'हिन्दी', sub: 'Hindi' },
                 { code: 'pb' as Language, label: 'ਪੰਜਾਬੀ', sub: 'Gurmukhi' },
@@ -960,7 +960,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               ].map((lang) => {
                 const isSelected = language === lang.code;
                 return (
-                  <button
+ <button
                     key={lang.code}
                     id={`select-lang-${lang.code}`}
                     onClick={() => {
@@ -976,24 +976,24 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       isSelected ? 'font-bold shadow-sm ring-1 ring-amber-400' : 'hover:opacity-90'
                     }`}
                   >
-                    <span className="text-sm font-semibold">{lang.label}</span>
-                    <span style={{ color: theme.textMuted }} className="text-[10px]">
+ <span className="text-sm font-semibold">{lang.label}</span>
+ <span style={{ color: theme.textMuted }} className="text-[10px]">
                       {lang.sub}
-                    </span>
-                  </button>
+ </span>
+ </button>
                 );
               })}
-            </div>
-          </div>
+ </div>
+ </div>
 
           {/* Section: Visual Themes & Reading Palettes (Including Flow State) */}
-          <div className="space-y-3">
-            <h3 style={{ color: theme.accentGold }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2">
-              <Sparkles className="w-4 h-4" />
-              <span>{language === 'pb' ? 'ਦ੍ਰਿਸ਼ਟੀਗਤ ਥੀਮ ਅਤੇ ਰੰਗ-ਯੋਜਨਾ' : language === 'en' ? 'Visual Themes & Reading Palettes' : 'दृश्य थीम एवं पठन रंग-योजना'}</span>
-            </h3>
+ <div className="space-y-3">
+ <h3 style={{ color: theme.accentGold }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+ <Sparkles className="w-4 h-4" />
+ <span>{language === 'pb' ? 'ਦ੍ਰਿਸ਼ਟੀਗਤ ਥੀਮ ਅਤੇ ਰੰਗ-ਯੋਜਨਾ' : language === 'en' ? 'Visual Themes & Reading Palettes' : 'दृश्य थीम एवं पठन रंग-योजना'}</span>
+ </h3>
 
-            <div className="grid grid-cols-2 gap-2.5">
+ <div className="grid grid-cols-2 gap-2.5">
               {[
                 {
                   id: 'flow_state' as ThemeMode,
@@ -1038,7 +1038,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               ].map((thm) => {
                 const isSelected = themeMode === thm.id;
                 return (
-                  <button
+ <button
                     key={thm.id}
                     type="button"
                     aria-label={`Select ${thm.badge} theme`}
@@ -1054,26 +1054,26 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       isSelected ? 'ring-2 ring-amber-400 shadow-md' : 'opacity-85 hover:opacity-100'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-1">
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-md font-bold" style={{ backgroundColor: `${thm.previewAccent}25`, color: thm.previewAccent }}>
+ <div className="flex items-center justify-between gap-1">
+ <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-md font-bold" style={{ backgroundColor: `${thm.previewAccent}25`, color: thm.previewAccent }}>
                         {thm.badge}
-                      </span>
+ </span>
                       {isSelected && (
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+ <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
                       )}
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold font-serif line-clamp-1">{thm.name[language] || thm.name.hi}</div>
-                      <div className="text-[10px] opacity-75 line-clamp-1 font-sans mt-0.5">{thm.desc[language] || thm.desc.hi}</div>
-                    </div>
-                  </button>
+ </div>
+ <div>
+ <div className="text-xs font-bold font-serif line-clamp-1">{thm.name[language] || thm.name.hi}</div>
+ <div className="text-[10px] opacity-75 line-clamp-1 font-sans mt-0.5">{thm.desc[language] || thm.desc.hi}</div>
+ </div>
+ </button>
                 );
               })}
-            </div>
-          </div>
+ </div>
+ </div>
 
           {/* Section: Global Nature Background Theme (कुदरती थीम) */}
-          <div
+ <div
             id="global-nature-theme-setting-card"
             style={{
               backgroundColor: globalWallpaper
@@ -1083,32 +1083,32 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             }}
             className="p-4 sm:p-5 rounded-2xl border-2 transition-all duration-300 space-y-3.5 relative shadow-xs"
           >
-            <div className="flex items-start justify-between gap-3">
-              <div className="space-y-1 text-left font-serif min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <h3 style={{ color: isDarkMode ? '#6EE7B7' : '#065F46' }} className="text-sm sm:text-base font-bold">
+ <div className="flex items-start justify-between gap-3">
+ <div className="space-y-1 text-left font-serif min-w-0">
+ <div className="flex items-center gap-2 flex-wrap">
+ <h3 style={{ color: isDarkMode ? '#6EE7B7' : '#065F46' }} className="text-sm sm:text-base font-bold">
                     {language === 'pb'
                       ? 'ਕੁਦਰਤੀ ਥੀਮ (Global Nature)'
                       : language === 'en'
                       ? 'Global Nature Theme'
                       : 'कुदरती थीम (Global Nature)'}
-                  </h3>
+ </h3>
                   {globalWallpaper && (
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black uppercase tracking-wider">
+ <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black uppercase tracking-wider">
                       {language === 'pb' ? '✓ ਚਾਲੂ' : language === 'en' ? '✓ Active' : '✓ सक्रिय'}
-                    </span>
+ </span>
                   )}
-                </div>
-                <p style={{ color: theme.textSecondary }} className="text-xs leading-relaxed font-sans">
+ </div>
+ <p style={{ color: theme.textSecondary }} className="text-xs leading-relaxed font-sans">
                   {language === 'pb'
                     ? 'ਇਸ ਨੂੰ ਚਾਲੂ ਕਰਨ ‘ਤੇ ਪੂਰੇ ਐਪ ਵਿੱਚ ਕੁਦਰਤੀ ਬੈਕਗ੍ਰਾਊਂਡ ਲਾਗੂ ਹੋ ਜਾਵੇਗਾ।'
                     : language === 'en'
                     ? 'Applies a scenic nature background across the entire application.'
                     : 'इसे चालू करने पर पूरे ऐप में कुदरती बैकग्राउंड लागू हो जाएगा।'}
-                </p>
-              </div>
+ </p>
+ </div>
 
-              <button
+ <button
                 type="button"
                 id="settings-toggle-global-nature-switch"
                 role="switch"
@@ -1120,17 +1120,17 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 }}
                 className="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-emerald-500 mt-0.5"
               >
-                <span
+ <span
                   aria-hidden="true"
                   className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
                     globalWallpaper ? 'translate-x-5' : 'translate-x-0'
                   }`}
                 />
-              </button>
-            </div>
+ </button>
+ </div>
 
             {/* Hidden Photo Upload Input */}
-            <input
+ <input
               ref={naturePhotoInputRef}
               type="file"
               accept="image/*"
@@ -1139,26 +1139,26 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             />
 
             {/* Gallery Upload & Custom Photo Pill */}
-            <div className="flex flex-wrap items-center gap-2">
-              <button
+ <div className="flex flex-wrap items-center gap-2">
+ <button
                 type="button"
                 onClick={() => naturePhotoInputRef.current?.click()}
                 style={{ borderColor: theme.borderOrnament }}
                 className="flex-1 py-2 px-3 rounded-xl border border-dashed border-emerald-600/50 hover:border-emerald-600 bg-emerald-500/10 hover:bg-emerald-500/20 text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer"
               >
-                <Camera className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span className="truncate" style={{ color: theme.textPrimary }}>
+ <Camera className="w-4 h-4 text-emerald-600 shrink-0" />
+ <span className="truncate" style={{ color: theme.textPrimary }}>
                   {language === 'pb'
                     ? '📸 ਆਪਣੀ ਗੈਲਰੀ ਚੋਂ ਧਾਮ/ਚਿੱਤਰ ਚੁਣੋ'
                     : language === 'en'
                     ? '📸 Upload Dham/Photo from Gallery'
                     : '📸 अपनी गैलरी से धाम/चित्र अपलोड करें'}
-                </span>
-              </button>
+ </span>
+ </button>
 
               {customWallpaperSrc && (
-                <div className="flex items-center gap-1.5">
-                  <button
+ <div className="flex items-center gap-1.5">
+ <button
                     type="button"
                     onClick={() => {
                       setGlobalWallpaper(globalWallpaper === customWallpaperSrc ? null : customWallpaperSrc);
@@ -1170,10 +1170,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         : 'border-emerald-500/40 text-emerald-800 dark:text-emerald-200 hover:bg-emerald-500/10'
                     }`}
                   >
-                    <Check className="w-3.5 h-3.5" />
-                    <span>{language === 'pb' ? 'ਮੇਰੀ ਫੋਟੋ' : language === 'en' ? 'My Photo' : 'कस्टम चित्र'}</span>
-                  </button>
-                  <button
+ <Check className="w-3.5 h-3.5" />
+ <span>{language === 'pb' ? 'ਮੇਰੀ ਫੋਟੋ' : language === 'en' ? 'My Photo' : 'कस्टम चित्र'}</span>
+ </button>
+ <button
                     type="button"
                     title="कस्टम फ़ोटो हटाएं"
                     onClick={() => {
@@ -1188,14 +1188,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     }}
                     className="p-1.5 rounded-xl border border-red-500/30 text-red-500 hover:bg-red-500/10 transition cursor-pointer"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
-                </div>
+ <Trash2 className="w-3.5 h-3.5" />
+ </button>
+ </div>
               )}
-            </div>
+ </div>
 
             {/* 4 Category Filter Pills */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-1">
+ <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-1">
               {[
                 { id: 'dhams', icon: '🏛️', hi: 'पावन धाम', pb: 'ਪਾਵਨ ਧਾਮ', en: 'Dhams' },
                 { id: 'gardens', icon: '🌸', hi: 'पुष्प उद्यान', pb: 'ਫੁੱਲ ਬਗ਼ੀਚਾ', en: 'Gardens' },
@@ -1204,7 +1204,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               ].map((cat) => {
                 const isCatActive = natureCategoryTab === cat.id;
                 return (
-                  <button
+ <button
                     key={cat.id}
                     type="button"
                     onClick={() => {
@@ -1217,21 +1217,21 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         : 'border-black/10 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/5 opacity-80'
                     }`}
                   >
-                    <span>{cat.icon}</span>
-                    <span className="truncate">{cat[language as 'hi' | 'pb' | 'en'] || cat.hi}</span>
-                  </button>
+ <span>{cat.icon}</span>
+ <span className="truncate">{cat[language as 'hi' | 'pb' | 'en'] || cat.hi}</span>
+ </button>
                 );
               })}
-            </div>
+ </div>
 
             {/* Curated Presets Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-2 gap-2 pt-1">
+ <div className="grid grid-cols-2 sm:grid-cols-2 gap-2 pt-1">
               {GLOBAL_NATURE_PRESETS
                 .filter((p) => p.category === natureCategoryTab)
                 .map((preset) => {
                   const isSelected = globalWallpaper === preset.id;
                   return (
-                    <button
+ <button
                       key={preset.id}
                       type="button"
                       onClick={() => {
@@ -1248,7 +1248,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         isSelected ? 'ring-2 ring-emerald-500 shadow-sm font-bold' : 'hover:opacity-95'
                       }`}
                     >
-                      <span
+ <span
                         className="w-10 h-10 rounded-lg shrink-0 border border-white/40 shadow-xs"
                         style={{
                           backgroundImage: preset.previewBg,
@@ -1256,35 +1256,35 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                           backgroundPosition: 'center',
                         }}
                       />
-                      <span className="min-w-0 flex-1 pr-4">
-                        <span
+ <span className="min-w-0 flex-1 pr-4">
+ <span
                           className="block text-[11px] font-serif font-bold truncate"
                           style={{ color: theme.textPrimary }}
                         >
                           {preset.name[language] || preset.name.hi}
-                        </span>
-                        <span
+ </span>
+ <span
                           className="block text-[9px] truncate opacity-75 leading-tight"
                           style={{ color: theme.textSecondary }}
                         >
                           {preset.sub[language] || preset.sub.hi}
-                        </span>
-                      </span>
+ </span>
+ </span>
                       {isSelected && (
-                        <span className="absolute top-1.5 right-1.5 p-0.5 rounded-full bg-emerald-600 text-white">
-                          <Check className="w-2.5 h-2.5" />
-                        </span>
+ <span className="absolute top-1.5 right-1.5 p-0.5 rounded-full bg-emerald-600 text-white">
+ <Check className="w-2.5 h-2.5" />
+ </span>
                       )}
-                    </button>
+ </button>
                   );
                 })}
-            </div>
-          </div>
+ </div>
+ </div>
 
           {/* Quick Reading Suite & Accessibility Moved Cleanly Into Dedicated Tabs */}
 
           {/* Section: Global High-Contrast Night Mode Toggle */}
-          <div
+ <div
             id="global-night-mode-setting-card"
             style={{
               backgroundColor: isDarkMode ? theme.accentGoldLight : theme.bgSecondary,
@@ -1292,9 +1292,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             }}
             className="p-4 sm:p-5 rounded-2xl border-2 transition-all duration-300 space-y-3 relative shadow-xs"
           >
-            <div className="flex items-start justify-between gap-2.5 sm:gap-3">
-              <div className="flex items-start gap-2.5 sm:gap-3 text-left font-serif min-w-0 flex-1">
-                <div 
+ <div className="flex items-start justify-between gap-2.5 sm:gap-3">
+ <div className="flex items-start gap-2.5 sm:gap-3 text-left font-serif min-w-0 flex-1">
+ <div 
                   style={{
                     backgroundColor: isDarkMode ? theme.buttonPrimaryBg : theme.cardBg,
                     color: isDarkMode ? theme.buttonPrimaryText : theme.accentGold,
@@ -1303,36 +1303,36 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   className="w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 shadow-xs transition-colors"
                 >
                   {isDarkMode ? <Moon className="w-5 h-5 animate-pulse" /> : <Sun className="w-5 h-5" />}
-                </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <h3 
+ </div>
+ <div className="space-y-1">
+ <div className="flex items-center gap-2 flex-wrap">
+ <h3 
                       style={{ color: theme.sacredMaroon }} 
                       className="text-sm sm:text-base font-bold"
                     >
                       {language === 'pb' ? 'ਉੱਚ-ਵਿਰੋਧ ਰਾਤਰੀ ਪਠਨ ਮੋਡ' : language === 'en' ? 'High-Contrast Night Mode' : 'उच्च-विपर्यास रात्रि मोड (Night Mode)'}
-                    </h3>
+ </h3>
                     {isDarkMode && (
-                      <span 
+ <span 
                         style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
                         className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full tracking-wider animate-pulse"
                       >
                         {language === 'pb' ? 'ਚਾਲੂ' : language === 'en' ? 'Active' : 'सक्रिय'}
-                      </span>
+ </span>
                     )}
-                  </div>
-                  <p style={{ color: theme.textSecondary }} className="text-xs leading-relaxed font-sans">
+ </div>
+ <p style={{ color: theme.textSecondary }} className="text-xs leading-relaxed font-sans">
                     {language === 'pb' 
                       ? 'ਸਾਰੇ ਅੰਗਾਂ ਵਿੱਚ ਉੱਚ-ਵਿਰੋਧੀ ਕਾਲਾ ਪਿਛੋਕੜ ਅਤੇ ਸੁਨਹਿਰੀ ਅੱਖਰ ਲਾਗੂ ਕਰੋ।' 
                       : language === 'en' 
                       ? 'Apply a pitch-black background with glowing warm gold text across all components.' 
                       : 'समस्त घटकों में गहरा काला धरातल व सुहावने स्वर्णिम अक्षरों का विन्यास लागू करें।'}
-                  </p>
-                </div>
-              </div>
+ </p>
+ </div>
+ </div>
 
               {/* Toggle Switch */}
-              <button
+ <button
                 type="button"
                 id="toggle-global-night-mode-switch"
                 onClick={toggleDarkMode}
@@ -1344,18 +1344,18 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 aria-checked={isDarkMode}
                 title={isDarkMode ? 'रात्रि मोड बंद करें' : 'रात्रि मोड चालू करें'}
               >
-                <span
+ <span
                   aria-hidden="true"
                   className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
                     isDarkMode ? 'translate-x-5' : 'translate-x-0'
                   }`}
                 />
-              </button>
-            </div>
-          </div>
+ </button>
+ </div>
+ </div>
 
           {/* Section: Sun-Aware Auto-Night Mode (सूर्यास्त/सूर्योदय स्वतः रात्रि मोड) */}
-          <div
+ <div
             id="sun-aware-auto-night-mode-card"
             style={{
               backgroundColor: isAutoNightMode ? (isDarkMode ? '#2A2016' : theme.accentGoldLight) : theme.bgSecondary,
@@ -1363,9 +1363,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             }}
             className="p-4 sm:p-5 rounded-2xl border-2 transition-all duration-300 space-y-3 relative shadow-xs"
           >
-            <div className="flex items-start justify-between gap-2.5 sm:gap-3">
-              <div className="flex items-start gap-2.5 sm:gap-3 text-left font-serif min-w-0 flex-1">
-                <div 
+ <div className="flex items-start justify-between gap-2.5 sm:gap-3">
+ <div className="flex items-start gap-2.5 sm:gap-3 text-left font-serif min-w-0 flex-1">
+ <div 
                   style={{
                     backgroundColor: isAutoNightMode ? theme.buttonPrimaryBg : theme.cardBg,
                     color: isAutoNightMode ? theme.buttonPrimaryText : theme.accentGold,
@@ -1373,37 +1373,37 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   }}
                   className="w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 shadow-xs transition-colors"
                 >
-                  <Sun className="w-5 h-5 animate-spin-slow" />
-                </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <h3 
+ <Sun className="w-5 h-5 animate-spin-slow" />
+ </div>
+ <div className="space-y-1">
+ <div className="flex items-center gap-2 flex-wrap">
+ <h3 
                       style={{ color: theme.sacredMaroon }} 
                       className="text-sm sm:text-base font-bold"
                     >
                       {language === 'pb' ? 'ਸੂਰਜ-ਅਧਾਰਿਤ ਆਟੋ ਰਾਤਰੀ ਮੋਡ (Sun-Aware)' : language === 'en' ? 'Sun-Aware Auto-Night Mode' : 'सूर्य-अनुसार स्वतः रात्रि मोड (Auto-Night Mode)'}
-                    </h3>
+ </h3>
                     {isAutoNightMode && (
-                      <span 
+ <span 
                         style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
                         className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full tracking-wider animate-pulse"
                       >
                         {language === 'pb' ? 'ਸੂਰਜ ਸਿੰਕ' : language === 'en' ? 'Sun-Sync Active' : 'सूर्य-सिंक सक्रिय'}
-                      </span>
+ </span>
                     )}
-                  </div>
-                  <p style={{ color: theme.textSecondary }} className="text-xs leading-relaxed font-sans">
+ </div>
+ <p style={{ color: theme.textSecondary }} className="text-xs leading-relaxed font-sans">
                     {language === 'pb' 
                       ? 'ਸਥਾਨਕ ਸੂਰਜ ਛਿਪਣ (~੬:੩੦ ਸ਼ਾਮ) ਅਤੇ ਸੂਰਜ ਚੜ੍ਹਨ (~੬:੦੦ ਸਵੇਰ) ਅਨੁਸਾਰ ਡੇਅ ਅਤੇ ਨਾਈਟ ਮੋਡ ਆਪੇ ਬਦਲੋ।' 
                       : language === 'en' 
                       ? 'Automatically activates Mystic Dark at local sunset (~6:30 PM) and restores Bhojpatra at sunrise (~6:00 AM).' 
                       : 'स्थानीय सूर्यास्त (~६:३० सायं) पर स्वतः रात्रि मोड तथा सूर्योदय (~६:०० प्रातः) पर भोजपत्र मोड सक्रिय करता है।'}
-                  </p>
-                </div>
-              </div>
+ </p>
+ </div>
+ </div>
 
               {/* Toggle Switch */}
-              <button
+ <button
                 type="button"
                 id="toggle-sun-aware-night-mode-switch"
                 onClick={() => setIsAutoNightMode(!isAutoNightMode)}
@@ -1415,18 +1415,18 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 aria-checked={isAutoNightMode}
                 title={isAutoNightMode ? 'स्वतः सूर्य सिंक बंद करें' : 'स्वतः सूर्य सिंक चालू करें'}
               >
-                <span
+ <span
                   aria-hidden="true"
                   className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
                     isAutoNightMode ? 'translate-x-5' : 'translate-x-0'
                   }`}
                 />
-              </button>
-            </div>
-          </div>
+ </button>
+ </div>
+ </div>
 
           {/* Section: Sahaj Mode (सहज मोड / Tranquil Simplicity Mode) */}
-          <div
+ <div
             id="sahaj-mode-setting-card"
             style={{
               backgroundColor: isSahajMode ? theme.accentGoldLight : theme.bgSecondary,
@@ -1434,9 +1434,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             }}
             className="p-4 sm:p-5 rounded-2xl border-2 transition-all duration-300 space-y-3 relative shadow-xs"
           >
-            <div className="flex items-start justify-between gap-2.5 sm:gap-3">
-              <div className="flex items-start gap-2.5 sm:gap-3 min-w-0 flex-1">
-                <div 
+ <div className="flex items-start justify-between gap-2.5 sm:gap-3">
+ <div className="flex items-start gap-2.5 sm:gap-3 min-w-0 flex-1">
+ <div 
                   style={{
                     backgroundColor: isSahajMode ? theme.buttonPrimaryBg : theme.cardBg,
                     color: isSahajMode ? theme.buttonPrimaryText : theme.accentGold,
@@ -1444,33 +1444,33 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   }}
                   className="w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 shadow-xs transition-colors"
                 >
-                  <Sparkles className={`w-5 h-5 ${isSahajMode ? 'animate-pulse' : ''}`} />
-                </div>
-                <div className="space-y-1 text-left">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <h3 
+ <Sparkles className={`w-5 h-5 ${isSahajMode ? 'animate-pulse' : ''}`} />
+ </div>
+ <div className="space-y-1 text-left">
+ <div className="flex items-center gap-2 flex-wrap">
+ <h3 
                       style={{ color: theme.sacredMaroon }} 
                       className="text-sm sm:text-base font-bold font-serif"
                     >
                       {t.sahajModeTitle}
-                    </h3>
+ </h3>
                     {isSahajMode && (
-                      <span 
+ <span 
                         style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
                         className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full tracking-wider animate-pulse"
                       >
                         {t.sahajModeActive}
-                      </span>
+ </span>
                     )}
-                  </div>
-                  <p style={{ color: theme.textSecondary }} className="text-xs leading-relaxed">
+ </div>
+ <p style={{ color: theme.textSecondary }} className="text-xs leading-relaxed">
                     {isSahajMode ? t.sahajModeEnabledDesc : t.sahajModeDisabledDesc}
-                  </p>
-                </div>
-              </div>
+ </p>
+ </div>
+ </div>
 
               {/* Toggle Switch */}
-              <button
+ <button
                 type="button"
                 id="toggle-sahaj-mode-switch"
                 onClick={() => setIsSahajMode(!isSahajMode)}
@@ -1482,45 +1482,45 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 aria-checked={isSahajMode}
                 title={isSahajMode ? 'सहज मोड बंद करें' : 'सहज मोड चालू करें'}
               >
-                <span
+ <span
                   aria-hidden="true"
                   className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
                     isSahajMode ? 'translate-x-5' : 'translate-x-0'
                   }`}
                 />
-              </button>
-            </div>
+ </button>
+ </div>
 
             {/* Visual Notice when Sahaj Mode is Active */}
             {isSahajMode && (
-              <div 
+ <div 
                 style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
                 className="p-3 rounded-xl border flex items-center justify-between text-xs font-serif"
               >
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                  <span style={{ color: theme.textPrimary }} className="font-bold text-[11px] sm:text-xs">
+ <div className="flex items-center gap-2">
+ <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+ <span style={{ color: theme.textPrimary }} className="font-bold text-[11px] sm:text-xs">
                     {t.sahajModeFocusNotice}
-                  </span>
-                </div>
-              </div>
+ </span>
+ </div>
+ </div>
             )}
-          </div>
+ </div>
 
           {/* Typography (Font Size, Line Spacing, Width) & Speech moved to Tab 2 (Accessibility & Vani) */}
 
           {/* Section 4: Satyanaam Dhun Audio Synthesizer */}
-          <div
+ <div
             style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
             className="p-4 rounded-xl border space-y-3"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 style={{ color: theme.sacredMaroon }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2 min-w-0">
-                <Volume2 className="w-4 h-4 shrink-0" />
-                <span>{t.dhunPlayerTitle}</span>
-              </h3>
+ <div className="flex flex-wrap items-center justify-between gap-2">
+ <h3 style={{ color: theme.sacredMaroon }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2 min-w-0">
+ <Volume2 className="w-4 h-4 shrink-0" />
+ <span>{t.dhunPlayerTitle}</span>
+ </h3>
 
-              <button
+ <button
                 id="modal-toggle-dhun-btn"
                 onClick={onToggleDhun}
                 style={{
@@ -1530,17 +1530,17 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 className="px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-sm flex items-center gap-1.5 cursor-pointer"
               >
                 {isDhunPlaying ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-                <span>{isDhunPlaying ? t.dhunPause : t.dhunPlay}</span>
-              </button>
-            </div>
+ <span>{isDhunPlaying ? t.dhunPause : t.dhunPlay}</span>
+ </button>
+ </div>
 
-            <p style={{ color: theme.textSecondary }} className="text-xs">
+ <p style={{ color: theme.textSecondary }} className="text-xs">
               {t.dhunDescription}
-            </p>
+ </p>
 
-            <div className="flex items-center gap-3">
-              <span style={{ color: theme.textMuted }} className="text-xs">{t.lowLabel}</span>
-              <input
+ <div className="flex items-center gap-3">
+ <span style={{ color: theme.textMuted }} className="text-xs">{t.lowLabel}</span>
+ <input
                 type="range"
                 min="0"
                 max="1"
@@ -1549,20 +1549,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 onChange={(e) => handleVolumeChange(parseFloat(e.target.value))}
                 className="w-full accent-amber-600 cursor-pointer"
               />
-              <span style={{ color: theme.textMuted }} className="text-xs">{t.highLabel}</span>
-            </div>
+ <span style={{ color: theme.textMuted }} className="text-xs">{t.highLabel}</span>
+ </div>
 
             {/* Vocal Simran Toggle */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-amber-900/10 dark:border-amber-100/10">
-              <div className="min-w-0 flex-1">
-                <p style={{ color: theme.textPrimary }} className="text-xs font-bold">
+ <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-amber-900/10 dark:border-amber-100/10">
+ <div className="min-w-0 flex-1">
+ <p style={{ color: theme.textPrimary }} className="text-xs font-bold">
                   {t.vocalChantTitle}
-                </p>
-                <p style={{ color: theme.textMuted }} className="text-[11px]">
+ </p>
+ <p style={{ color: theme.textMuted }} className="text-[11px]">
                   {t.vocalChantDesc}
-                </p>
-              </div>
-              <button
+ </p>
+ </div>
+ <button
                 type="button"
                 onClick={handleToggleVocalChant}
                 style={{
@@ -1573,42 +1573,42 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 className="px-2.5 py-1 rounded-md text-xs font-semibold border transition cursor-pointer shrink-0"
               >
                 {vocalChantEnabled ? t.onStatus : t.offStatus}
-              </button>
-            </div>
+ </button>
+ </div>
 
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3 pt-1">
-              <button
+ <div className="flex flex-wrap items-center gap-2 sm:gap-3 pt-1">
+ <button
                 onClick={handleRingTripleChime}
                 style={{ color: theme.accentGold }}
                 className="text-xs font-semibold hover:underline flex items-center gap-1 cursor-pointer"
               >
                 {t.tripleChimeLabel}
-              </button>
-              <span style={{ color: theme.textMuted }}>•</span>
-              <button
+ </button>
+ <span style={{ color: theme.textMuted }}>•</span>
+ <button
                 onClick={handleRingBell}
                 style={{ color: theme.accentGold }}
                 className="text-xs font-semibold hover:underline flex items-center gap-1 cursor-pointer"
               >
                 {t.sacredBellLabel}
-              </button>
-            </div>
-          </div>
+ </button>
+ </div>
+ </div>
 
           {/* Voice Recitation Speed & Pitch consolidated into Tab 2 (Accessibility & Vani) */}
 
           {/* Section: Smart Offline Library Availability Status Indicator */}
-          <div 
+ <div 
             style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
             className="p-4 rounded-2xl border space-y-2.5 shadow-xs"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 style={{ color: theme.sacredMaroon }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2 min-w-0">
-                <Sparkles className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>{language === 'pb' ? 'ਔਫਲਾਈਨ ਲਾਇਬ੍ਰੇਰੀ ਉਪਲਬਧਤਾ' : language === 'en' ? 'Offline Library Status' : 'ऑफ़लाइन ग्रंथालय उपलब्धता (Offline Ready)'}</span>
-              </h3>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 flex items-center gap-1 shrink-0">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
+ <div className="flex flex-wrap items-center justify-between gap-2">
+ <h3 style={{ color: theme.sacredMaroon }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2 min-w-0">
+ <Sparkles className="w-4 h-4 text-emerald-600 shrink-0" />
+ <span>{language === 'pb' ? 'ਔਫਲਾਈਨ ਲਾਇਬ੍ਰੇਰੀ ਉਪਲਬਧਤਾ' : language === 'en' ? 'Offline Library Status' : 'ऑफ़लाइन ग्रंथालय उपलब्धता (Offline Ready)'}</span>
+ </h3>
+ <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 flex items-center gap-1 shrink-0">
+ <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
                 {navigator.onLine
                   ? language === 'pb'
                     ? 'ਔਫਲਾਈਨ ਲਈ ਤਿਆਰ (100% Caching Active)'
@@ -1620,61 +1620,61 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   : language === 'en'
                   ? 'Offline Mode Active'
                   : 'ऑफ़लाइन मोड सक्रिय'}
-              </span>
-            </div>
+ </span>
+ </div>
 
-            <p style={{ color: theme.textSecondary }} className="text-xs leading-snug">
+ <p style={{ color: theme.textSecondary }} className="text-xs leading-snug">
               {language === 'pb' 
                 ? 'ਸਾਰੀਆਂ ਸਾਖੀਆਂ, ਨਿਤਨੇਮ ਗੁਟਕਾ, ਅਖੰਡ ਪਾਠ ਅਤੇ ਗ੍ਰੰਥ ਆਪ ਜੀ ਦੇ ਫ਼ੋਨ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹਨ। ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ ਦੇ ਪੜ੍ਹੋ।'
                 : language === 'en'
                 ? 'All Sakhis, Nitnem Gutka, Akhand Path and Granths are precached and fully available offline.'
                 : 'समस्त साखियाँ, नितनेम गुटका, अखंड पाठ एवं पावन ग्रंथ आपके डिवाइस में कैश्ड हैं। बिना इंटरनेट के भी निर्बाध पठन संभव है।'}
-            </p>
+ </p>
 
-            <div className="pt-1 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono opacity-80" style={{ color: theme.textMuted }}>
-              <span>ServiceWorker: Active</span>
-              <span>Cache: 100% Synced</span>
-            </div>
+ <div className="pt-1 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono opacity-80" style={{ color: theme.textMuted }}>
+ <span>ServiceWorker: Active</span>
+ <span>Cache: 100% Synced</span>
+ </div>
 
             {/* Pinned Offline Audio Summary */}
-            <div className="pt-2 border-t border-dashed flex flex-wrap items-center justify-between gap-2 text-xs" style={{ borderColor: theme.cardBorder }}>
-              <div className="flex items-center gap-1.5 font-bold min-w-0" style={{ color: theme.textPrimary }}>
-                <Pin className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                <span>
+ <div className="pt-2 border-t border-dashed flex flex-wrap items-center justify-between gap-2 text-xs" style={{ borderColor: theme.cardBorder }}>
+ <div className="flex items-center gap-1.5 font-bold min-w-0" style={{ color: theme.textPrimary }}>
+ <Pin className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+ <span>
                   {language === 'pb'
                     ? `ਆਫ਼ਲਾਈਨ ਸੇਵ ਭਜਨ/ਧੁਨ: ${pinnedStats.count}`
                     : language === 'en'
                     ? `Pinned Offline Audio: ${pinnedStats.count} track(s)`
                     : `ऑफ़लाइन पिन किए गए भजन/धुन: ${pinnedStats.count}`}
                   {pinnedStats.count > 0 && ` (${formatAudioSize(pinnedStats.totalBytes)})`}
-                </span>
-              </div>
+ </span>
+ </div>
               {pinnedStats.count > 0 && (
-                <button
+ <button
                   type="button"
                   onClick={() => clearAllPinnedAudio()}
                   className="px-2.5 py-1 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-600 text-[11px] font-bold transition cursor-pointer shrink-0"
                 >
                   {language === 'pb' ? 'ਸਾਫ਼ ਕਰੋ' : language === 'en' ? 'Clear' : 'साफ़ करें'}
-                </button>
+ </button>
               )}
-            </div>
-          </div>
+ </div>
+ </div>
 
           {/* Section 5: Daily Nitya Vani Notification */}
-          <div className="space-y-4">
-            <h3 style={{ color: theme.accentGold }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2">
-              <Bell className="w-4 h-4" />
-              <span>{t.notificationReminderTitle}</span>
-            </h3>
-            <NityaVaniSettings language={language} />
-          </div>
+ <div className="space-y-4">
+ <h3 style={{ color: theme.accentGold }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+ <Bell className="w-4 h-4" />
+ <span>{t.notificationReminderTitle}</span>
+ </h3>
+ <NityaVaniSettings language={language} />
+ </div>
 
           {/* Section 6: Updates & Splash Preview */}
-          <div className="p-3.5 rounded-xl border border-dashed text-center space-y-2.5" style={{ borderColor: theme.borderOrnament }}>
-            <div className="flex flex-wrap items-center justify-center gap-2">
+ <div className="p-3.5 rounded-xl border border-dashed text-center space-y-2.5" style={{ borderColor: theme.borderOrnament }}>
+ <div className="flex flex-wrap items-center justify-center gap-2">
               {onPreviewSplash && (
-                <button
+ <button
                   type="button"
                   onClick={() => {
                     onClose();
@@ -1682,20 +1682,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   }}
                   className="min-h-[44px] py-1.5 px-3 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-800 dark:text-amber-200 text-xs font-bold font-serif transition flex items-center justify-center gap-1.5 cursor-pointer whitespace-normal text-center"
                 >
-                  <span className="w-4 h-4 rounded-full bg-[#8B2500] text-white font-serif font-black text-[9px] flex items-center justify-center shrink-0">स</span>
-                  <span>{language === 'pb' ? 'ਪਾਵਨ ਪ੍ਰਤੀਕ ਤੇ ਸਪਲੈਸ਼ ਦਰਸ਼ਨ' : language === 'en' ? 'Preview Emblem & Splash' : 'दिव्य प्रतीक व स्प्लैश दर्शन'}</span>
-                </button>
+ <span className="w-4 h-4 rounded-full bg-[#8B2500] text-white font-serif font-black text-[9px] flex items-center justify-center shrink-0">स</span>
+ <span>{language === 'pb' ? 'ਪਾਵਨ ਪ੍ਰਤੀਕ ਤੇ ਸਪਲੈਸ਼ ਦਰਸ਼ਨ' : language === 'en' ? 'Preview Emblem & Splash' : 'दिव्य प्रतीक व स्प्लैश दर्शन'}</span>
+ </button>
               )}
 
-              <button
+ <button
                 type="button"
                 id="settings-check-for-updates-btn"
                 disabled={isReloadingApp}
                 onClick={handleCheckForUpdates}
                 className="min-h-[44px] py-1.5 px-3 rounded-xl border border-emerald-600/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-900 dark:text-emerald-200 text-xs font-bold font-serif transition flex items-center justify-center gap-1.5 cursor-pointer whitespace-normal text-center disabled:opacity-60"
               >
-                <RefreshCw className={`w-3.5 h-3.5 shrink-0 ${isReloadingApp ? 'animate-spin' : ''}`} />
-                <span>
+ <RefreshCw className={`w-3.5 h-3.5 shrink-0 ${isReloadingApp ? 'animate-spin' : ''}`} />
+ <span>
                   {isReloadingApp
                     ? language === 'pb'
                       ? 'ਅੱਪਡੇਟ ਜਾਂਚਿਆ ਜਾ ਰਿਹਾ ਹੈ...'
@@ -1707,35 +1707,35 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     : language === 'en'
                     ? 'Check for Updates'
                     : 'नया ज्ञान अपडेट जांचें'}
-                </span>
-              </button>
-            </div>
+ </span>
+ </button>
+ </div>
 
             {updateCheckNotice && (
-              <p className="text-[11px] font-serif text-amber-800 dark:text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2.5 py-1.5">
+ <p className="text-[11px] font-serif text-amber-800 dark:text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2.5 py-1.5">
                 {updateCheckNotice}
-              </p>
+ </p>
             )}
 
             {/* Persistent Auto Splash Screen Toggle on App Open */}
-            <div className="pt-2 border-t border-dashed flex items-center justify-between gap-2.5 sm:gap-3 text-left" style={{ borderColor: theme.borderOrnament }}>
-              <div className="min-w-0 flex-1">
-                <div className="text-xs font-bold font-serif" style={{ color: theme.textPrimary }}>
+ <div className="pt-2 border-t border-dashed flex items-center justify-between gap-2.5 sm:gap-3 text-left" style={{ borderColor: theme.borderOrnament }}>
+ <div className="min-w-0 flex-1">
+ <div className="text-xs font-bold font-serif" style={{ color: theme.textPrimary }}>
                   {language === 'pb'
                     ? 'ਐਪ ਖੋਲ੍ਹਣ ਤੇ ਦਿਵਯ ਸਪਲੈਸ਼ ਸਕ੍ਰੀਨ ਦਿਖਾਓ'
                     : language === 'en'
                     ? 'Show Sacred Splash Screen on App Launch'
                     : 'ऐप खोलने पर दिव्य स्प्लैश स्क्रीन दिखाएँ'}
-                </div>
-                <div className="text-[10px]" style={{ color: theme.textMuted }}>
+ </div>
+ <div className="text-[10px]" style={{ color: theme.textMuted }}>
                   {language === 'pb'
                     ? 'ਹਰ ਵਾਰ ਐਪ ਖੁੱਲ੍ਹਣ ਤੇ ਸਤਯਨਾਮ ਚੱਕਰ ਅਤੇ ਪਾਵਨ ਪ੍ਰਤੀਕ ਦਰਸ਼ਨ ਆਪਣੇ ਆਪ ਸ਼ੁਰੂ ਹੋਵੇਗਾ'
                     : language === 'en'
                     ? 'Auto-display Satyanaam emblem splash when launching the app'
                     : 'हर बार ऐप खुलने पर सत्यनाम चक्र व पावन प्रतीक दर्शन स्वतः प्रारंभ होगा'}
-                </div>
-              </div>
-              <button
+ </div>
+ </div>
+ <button
                 type="button"
                 onClick={handleToggleSplashOnLaunch}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer shrink-0 ${
@@ -1755,20 +1755,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   : language === 'en'
                   ? 'OFF'
                   : 'बंद (OFF)'}
-              </button>
-            </div>
-          </div>
+ </button>
+ </div>
+ </div>
 
           {/* Section: Advanced & Swadhyay Tools */}
-          <div className="space-y-3 pt-4 border-t border-amber-500/20">
-            <h3 style={{ color: theme.accentGold }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4" />
-              <span>
+ <div className="space-y-3 pt-4 border-t border-amber-500/20">
+ <h3 style={{ color: theme.accentGold }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+ <ShieldCheck className="w-4 h-4" />
+ <span>
                 {language === 'pb' ? 'ਉੱਨਤ ਤੇ ਸਵਾਧਿਆਏ ਟੂਲਸ' : language === 'en' ? 'Advanced & Swadhyay Tools' : 'उन्नत एवं स्वाध्याय टूल्स'}
-              </span>
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <button
+ </span>
+ </h3>
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+ <button
                 type="button"
                 onClick={() => {
                   handleCloseModal();
@@ -1777,11 +1777,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 }}
                 className="py-2.5 px-3 rounded-xl border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 text-amber-900 dark:text-amber-200 text-xs font-bold font-serif transition flex items-center gap-2 cursor-pointer"
               >
-                <Activity className="w-4 h-4 text-amber-600 shrink-0" />
-                <span>{language === 'pb' ? 'ਐਪ ਸਿਹਤ ਤੇ ਡਾਇਗਨੋਸਟਿਕ' : language === 'en' ? 'App Health Diagnostic' : 'ऐप सेहत एवं डायग्नोस्टिक'}</span>
-              </button>
+ <Activity className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>{language === 'pb' ? 'ਐਪ ਸਿਹਤ ਤੇ ਡਾਇਗਨੋਸਟਿਕ' : language === 'en' ? 'App Health Diagnostic' : 'ऐप सेहत एवं डायग्नोस्टिक'}</span>
+ </button>
 
-              <button
+ <button
                 type="button"
                 onClick={() => {
                   handleCloseModal();
@@ -1790,14 +1790,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 }}
                 className="py-2.5 px-3 rounded-xl border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 text-amber-900 dark:text-amber-200 text-xs font-bold font-serif transition flex items-center gap-2 cursor-pointer"
               >
-                <SpellCheck className="w-4 h-4 text-amber-600 shrink-0" />
-                <span>{language === 'pb' ? 'ਬਾਣੀ ਸੋਧ ਤੇ ਮਾਨਕੀਕਰਨ' : language === 'en' ? 'Vani Auto-Correct & Harmonization' : 'वाणी वर्तनी शोधन एवं मानकीकरण'}</span>
-              </button>
-            </div>
-          </div>
+ <SpellCheck className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>{language === 'pb' ? 'ਬਾਣੀ ਸੋਧ ਤੇ ਮਾਨਕੀਕਰਨ' : language === 'en' ? 'Vani Auto-Correct & Harmonization' : 'वाणी वर्तनी शोधन एवं मानकीकरण'}</span>
+ </button>
+ </div>
+ </div>
 
           {/* Quick Close Settings Button */}
-          <button
+ <button
             onClick={handleCloseModal}
             style={{
               backgroundColor: theme.buttonPrimaryBg,
@@ -1805,25 +1805,25 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             }}
             className="w-full py-2.5 rounded-xl font-bold font-serif text-sm shadow-md hover:opacity-90 transition active:scale-98 cursor-pointer flex items-center justify-center gap-1.5"
           >
-            <span>{language === 'pb' ? 'ਬੰਦ ਕਰੋ (Close)' : language === 'en' ? 'Close Settings' : 'सेटिंग्स बंद करें (Close)'}</span>
-          </button>
-            </>
+ <span>{language === 'pb' ? 'ਬੰਦ ਕਰੋ (Close)' : language === 'en' ? 'Close Settings' : 'सेटिंग्स बंद करें (Close)'}</span>
+ </button>
+ </>
           )}
 
           {/* TAB 2: ACCESSIBILITY & VANI (सुगमता एवं वाणी) */}
           {activeTab === 'accessibility' && (
-            <div className="space-y-5">
+ <div className="space-y-5">
               {/* Keep Screen Awake Toggle */}
-              <div
+ <div
                 style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
                 className="p-4 rounded-2xl border flex items-center justify-between gap-3 shadow-xs"
               >
-                <div>
-                  <h3 style={{ color: theme.sacredMaroon }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2">
-                    <span>🔆</span>
-                    <span>{isPb ? 'ਪਾਠ ਸਮੇਂ ਸਕ੍ਰੀਨ ਚਾਲੂ ਰੱਖੋ (Keep Awake)' : isHi ? 'पाठ के समय स्क्रीन चालू रखें (Keep Awake)' : 'Keep Screen Awake During Path'}</span>
-                  </h3>
-                  <p className="text-[11px] opacity-80 mt-0.5" style={{ color: theme.textSecondary }}>
+ <div>
+ <h3 style={{ color: theme.sacredMaroon }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+ <span>🔆</span>
+ <span>{isPb ? 'ਪਾਠ ਸਮੇਂ ਸਕ੍ਰੀਨ ਚਾਲੂ ਰੱਖੋ (Keep Awake)' : isHi ? 'पाठ के समय स्क्रीन चालू रखें (Keep Awake)' : 'Keep Screen Awake During Path'}</span>
+ </h3>
+ <p className="text-[11px] opacity-80 mt-0.5" style={{ color: theme.textSecondary }}>
                     {isWakeLockHeldByMode7
                       ? (isPb
                           ? 'ਮੋਡ ੭ (ਸਵੈ-ਸਕ੍ਰੋਲ) ਸਰਗਰਮ ਹੋਣ ਕਰਕੇ ਸਕ੍ਰੀਨ ਆਪਣੇ-ਆਪ ਚਾਲੂ ਰੱਖੀ ਗਈ ਹੈ।'
@@ -1835,9 +1835,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                           : isHi
                           ? 'नितनेम या अखंड पाठ पढ़ते समय मोबाइल की स्क्रीन अपने आप स्लीप मोड में नहीं जाएगी।'
                           : 'Prevents the phone screen from sleeping while reading sacred Nitnem or Akhand Path.')}
-                  </p>
-                </div>
-                <button
+ </p>
+ </div>
+ <button
                   type="button"
                   onClick={() => {
                     sacredHaptics.lightTap();
@@ -1848,21 +1848,21 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   }`}
                 >
                   {keepScreenAwake ? (isPb ? '✓ ਚਾਲੂ' : isHi ? '✓ चालू (ON)' : '✓ ON') : (isPb ? '✕ ਬੰਦ' : isHi ? '✕ बंद (OFF)' : '✕ OFF')}
-                </button>
-              </div>
+ </button>
+ </div>
 
               {/* Show / Hide Bhavarth Meaning, Moolvani, Temple Bell & Focus Line Guide */}
-              <div
+ <div
                 style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
                 className="p-4 rounded-2xl border space-y-3 shadow-xs"
               >
-                <h3 style={{ color: theme.sacredMaroon }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-amber-600 shrink-0" />
-                  <span>{isPb ? 'ਪਾਠ ਸਹਾਇਤਾ ਤੇ ਭਗਤੀ ਵਿਕਲਪ' : isHi ? 'पाठ दृश्यता एवं भक्ति विकल्प (Reader Toggles)' : 'Scripture Visibility & Reader Toggles'}</span>
-                </h3>
+ <h3 style={{ color: theme.sacredMaroon }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+ <BookOpen className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>{isPb ? 'ਪਾਠ ਸਹਾਇਤਾ ਤੇ ਭਗਤੀ ਵਿਕਲਪ' : isHi ? 'पाठ दृश्यता एवं भक्ति विकल्प (Reader Toggles)' : 'Scripture Visibility & Reader Toggles'}</span>
+ </h3>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <button
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+ <button
                     type="button"
                     onClick={toggleShowBhavarthSetting}
                     style={{
@@ -1872,18 +1872,18 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     }}
                     className="p-3 rounded-xl border text-left transition cursor-pointer flex items-center justify-between gap-2"
                   >
-                    <div className="min-w-0">
-                      <div className="text-xs font-bold font-serif truncate">
+ <div className="min-w-0">
+ <div className="text-xs font-bold font-serif truncate">
                         {isPb ? '📖 ਅਰਥ ਦਿਖਾਓ / ਛੁਪਾਓ' : isHi ? '📖 अर्थ दिखाएं / छुपाएं (भावार्थ)' : '📖 Show / Hide Bhavarth Meaning'}
-                      </div>
-                      <div className="text-[10px] opacity-75 truncate">
+ </div>
+ <div className="text-[10px] opacity-75 truncate">
                         {showBhavarthSetting ? (isPb ? 'ਅਰਥ ਚਾਲੂ ਹਨ' : isHi ? 'अर्थ व व्याख्या दृश्य' : 'Meaning visible') : (isPb ? 'ਕੇਵਲ ਮੂਲ ਬਾਣੀ' : isHi ? 'अर्थ छुपे हैं (केवल वाणी)' : 'Meaning hidden')}
-                      </div>
-                    </div>
-                    <span className="text-[11px] font-black shrink-0">{showBhavarthSetting ? 'ON' : 'OFF'}</span>
-                  </button>
+ </div>
+ </div>
+ <span className="text-[11px] font-black shrink-0">{showBhavarthSetting ? 'ON' : 'OFF'}</span>
+ </button>
 
-                  <button
+ <button
                     type="button"
                     onClick={toggleShowMoolvaniSetting}
                     style={{
@@ -1893,18 +1893,18 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     }}
                     className="p-3 rounded-xl border text-left transition cursor-pointer flex items-center justify-between gap-2"
                   >
-                    <div className="min-w-0">
-                      <div className="text-xs font-bold font-serif truncate">
+ <div className="min-w-0">
+ <div className="text-xs font-bold font-serif truncate">
                         {isPb ? '📜 ਮੂਲ ਬਾਣੀ ਦਿਖਾਓ' : isHi ? '📜 मूलवाणी दिखाएं / छुपाएं' : '📜 Show / Hide Moolvani'}
-                      </div>
-                      <div className="text-[10px] opacity-75 truncate">
+ </div>
+ <div className="text-[10px] opacity-75 truncate">
                         {showMoolvaniSetting ? (isPb ? 'ਮੂਲ ਦੋਹਾ ਚਾਲੂ' : isHi ? 'स्वाध्याय में मूल दोहा दृश्य' : 'Original verse visible') : (isPb ? 'ਮੂਲ ਬਾਣੀ ਛੁਪੀ' : isHi ? 'मूल दोहा छुपा' : 'Original verse hidden')}
-                      </div>
-                    </div>
-                    <span className="text-[11px] font-black shrink-0">{showMoolvaniSetting ? 'ON' : 'OFF'}</span>
-                  </button>
+ </div>
+ </div>
+ <span className="text-[11px] font-black shrink-0">{showMoolvaniSetting ? 'ON' : 'OFF'}</span>
+ </button>
 
-                  <button
+ <button
                     type="button"
                     onClick={toggleBellEnabledSetting}
                     style={{
@@ -1914,18 +1914,18 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     }}
                     className="p-3 rounded-xl border text-left transition cursor-pointer flex items-center justify-between gap-2"
                   >
-                    <div className="min-w-0">
-                      <div className="text-xs font-bold font-serif truncate">
+ <div className="min-w-0">
+ <div className="text-xs font-bold font-serif truncate">
                         {isPb ? '🔔 ਮੰਦਿਰ ਘੰਟੀ ਨਾਦ' : isHi ? '🔔 मंदिर घंटी ध्वनि' : '🔔 Sacred Temple Bell'}
-                      </div>
-                      <div className="text-[10px] opacity-75 truncate">
+ </div>
+ <div className="text-[10px] opacity-75 truncate">
                         {bellEnabledSetting ? (isPb ? 'ਚਰਨ ਪੂਰੇ ਤੇ ਘੰਟੀ' : isHi ? 'चरण पूर्ण होने पर घंटी' : 'Chimes on completion') : (isPb ? 'ਘੰਟੀ ਬੰਦ' : isHi ? 'घंटी मौन' : 'Bell muted')}
-                      </div>
-                    </div>
-                    <span className="text-[11px] font-black shrink-0">{bellEnabledSetting ? 'ON' : 'OFF'}</span>
-                  </button>
+ </div>
+ </div>
+ <span className="text-[11px] font-black shrink-0">{bellEnabledSetting ? 'ON' : 'OFF'}</span>
+ </button>
 
-                  <button
+ <button
                     type="button"
                     onClick={toggleFocusRulerSetting}
                     style={{
@@ -1935,28 +1935,28 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     }}
                     className="p-3 rounded-xl border text-left transition cursor-pointer flex items-center justify-between gap-2"
                   >
-                    <div className="min-w-0">
-                      <div className="text-xs font-bold font-serif truncate">
+ <div className="min-w-0">
+ <div className="text-xs font-bold font-serif truncate">
                         {isPb ? '🎯 ਪੰਕਤੀ ਗਾਈਡ' : isHi ? '🎯 पठन पंक्ति गाइड' : '🎯 Focus Reading Line Guide'}
-                      </div>
-                      <div className="text-[10px] opacity-75 truncate">
+ </div>
+ <div className="text-[10px] opacity-75 truncate">
                         {focusRulerSetting ? (isPb ? 'ਪੰਕਤੀ ਹਾਈਲਾਈਟ ਚਾਲੂ' : isHi ? 'सक्रिय पंक्ति मार्गदर्शक चालू' : 'Line guide active') : (isPb ? 'ਪੰਕਤੀ ਗਾਈਡ ਬੰਦ' : isHi ? 'मार्गदर्शक बंद' : 'Line guide off')}
-                      </div>
-                    </div>
-                    <span className="text-[11px] font-black shrink-0">{focusRulerSetting ? 'ON' : 'OFF'}</span>
-                  </button>
-                </div>
+ </div>
+ </div>
+ <span className="text-[11px] font-black shrink-0">{focusRulerSetting ? 'ON' : 'OFF'}</span>
+ </button>
+ </div>
 
                 {/* Quick Reader & Swadhyay Actions moved cleanly out of scrollable pages */}
-                <div className="pt-3 border-t border-amber-500/20 space-y-2.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5" style={{ color: theme.sacredMaroon }}>
-                      <Timer className="w-3.5 h-3.5 text-amber-600" />
-                      <span>{isPb ? 'ਸਵਾਧਿਆਏ ਸਮਾਂ ਟੀਚਾ' : isHi ? 'स्वाध्याय समय लक्ष्य (Timer)' : 'Swadhyay Study Timer'}</span>
-                    </span>
-                    <div className="flex flex-wrap items-center gap-1">
+ <div className="pt-3 border-t border-amber-500/20 space-y-2.5">
+ <div className="flex flex-wrap items-center justify-between gap-2">
+ <span className="text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5" style={{ color: theme.sacredMaroon }}>
+ <Timer className="w-3.5 h-3.5 text-amber-600" />
+ <span>{isPb ? 'ਸਵਾਧਿਆਏ ਸਮਾਂ ਟੀਚਾ' : isHi ? 'स्वाध्याय समय लक्ष्य (Timer)' : 'Swadhyay Study Timer'}</span>
+ </span>
+ <div className="flex flex-wrap items-center gap-1">
                       {[0, 1, 5, 15, 30].map((mins) => (
-                        <button
+ <button
                           key={mins}
                           type="button"
                           onClick={() => handleChangeSwadhyayGoalMins(mins)}
@@ -1968,13 +1968,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                           className="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition cursor-pointer"
                         >
                           {mins === 0 ? (isPb ? 'ਬੰਦ' : isHi ? 'बंद' : 'Off') : `${mins} ${isPb ? 'ਮਿੰ' : isHi ? 'मि.' : 'm'}`}
-                        </button>
+ </button>
                       ))}
-                    </div>
-                  </div>
+ </div>
+ </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                    <button
+ <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+ <button
                       type="button"
                       onClick={() => {
                         sacredHaptics.lightTap();
@@ -1984,11 +1984,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder, color: theme.textPrimary }}
                       className="p-2.5 rounded-xl border text-xs font-bold font-serif flex items-center gap-2 hover:border-amber-500 transition cursor-pointer"
                     >
-                      <Sparkles className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                      <span className="truncate">{isPb ? 'ਸ਼ਬਦਾਰਥ' : isHi ? 'शब्दावली' : 'Glossary'}</span>
-                    </button>
+ <Sparkles className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+ <span className="truncate">{isPb ? 'ਸ਼ਬਦਾਰਥ' : isHi ? 'शब्दावली' : 'Glossary'}</span>
+ </button>
 
-                    <button
+ <button
                       type="button"
                       onClick={() => {
                         sacredHaptics.lightTap();
@@ -1998,11 +1998,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder, color: theme.textPrimary }}
                       className="p-2.5 rounded-xl border text-xs font-bold font-serif flex items-center gap-2 hover:border-amber-500 transition cursor-pointer"
                     >
-                      <Copy className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                      <span className="truncate">{isPb ? 'ਕਾਪੀ ਪਾਠ' : isHi ? 'कॉपी पाठ/साखी' : 'Copy Verse'}</span>
-                    </button>
+ <Copy className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+ <span className="truncate">{isPb ? 'ਕਾਪੀ ਪਾਠ' : isHi ? 'कॉपी पाठ/साखी' : 'Copy Verse'}</span>
+ </button>
 
-                    <button
+ <button
                       type="button"
                       onClick={() => {
                         sacredHaptics.lightTap();
@@ -2012,11 +2012,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder, color: theme.textPrimary }}
                       className="p-2.5 rounded-xl border text-xs font-bold font-serif flex items-center gap-2 hover:border-amber-500 transition cursor-pointer"
                     >
-                      <RotateCcw className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                      <span className="truncate">{isPb ? 'ਅੱਜ ਦੀ ਸਾਖੀ' : isHi ? 'आज की साखी' : "Today's Sakhi"}</span>
-                    </button>
+ <RotateCcw className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+ <span className="truncate">{isPb ? 'ਅੱਜ ਦੀ ਸਾਖੀ' : isHi ? 'आज की साखी' : "Today's Sakhi"}</span>
+ </button>
 
-                    <button
+ <button
                       type="button"
                       onClick={() => {
                         sacredHaptics.lightTap();
@@ -2030,11 +2030,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       }}
                       className="p-2.5 rounded-xl border text-xs font-bold font-serif flex items-center gap-2 hover:border-amber-500 transition cursor-pointer"
                     >
-                      <Music className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                      <span className="truncate">{isPb ? 'ਪਿਛੋਕੜ ਧੁਨ' : isHi ? 'पृष्ठभूमि धुन' : 'Ambient Dhun'}</span>
-                    </button>
+ <Music className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+ <span className="truncate">{isPb ? 'ਪਿਛੋਕੜ ਧੁਨ' : isHi ? 'पृष्ठभूमि धुन' : 'Ambient Dhun'}</span>
+ </button>
 
-                    <button
+ <button
                       type="button"
                       onClick={() => {
                         sacredHaptics.lightTap();
@@ -2048,32 +2048,32 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder, color: theme.textPrimary }}
                       className="p-2.5 rounded-xl border text-xs font-bold font-serif flex items-center gap-2 hover:border-amber-500 transition cursor-pointer col-span-2 sm:col-span-2"
                     >
-                      <Maximize2 className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                      <span className="truncate">{isPb ? 'ਜ਼ੇਨ ਇਕਾਗਰਤਾ ਮੋਡ' : isHi ? 'ज़ेन एकाग्रता (Zen Focus)' : 'Zen Focus Mode'}</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
+ <Maximize2 className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+ <span className="truncate">{isPb ? 'ਜ਼ੇਨ ਇਕਾਗਰਤਾ ਮੋਡ' : isHi ? 'ज़ेन एकाग्रता (Zen Focus)' : 'Zen Focus Mode'}</span>
+ </button>
+ </div>
+ </div>
+ </div>
 
               {/* Unified Font Size & Elderly Support */}
-              <div
+ <div
                 style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
                 className="p-4 rounded-2xl border space-y-3.5 shadow-xs"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 style={{ color: theme.sacredMaroon }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2">
-                    <Type className="w-4 h-4 text-amber-600 shrink-0" />
-                    <span>{t.fontSizeTitle || 'अक्षर आकार (Font Size)'}</span>
-                  </h3>
-                  <span
+ <div className="flex flex-wrap items-center justify-between gap-2">
+ <h3 style={{ color: theme.sacredMaroon }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+ <Type className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>{t.fontSizeTitle || 'अक्षर आकार (Font Size)'}</span>
+ </h3>
+ <span
                     style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
                     className="text-[11px] font-black px-2.5 py-0.5 rounded-full"
                   >
                     {FONT_SIZE_PRESETS[currentFontIndex]?.label || 'A+'} ({FONT_SIZE_PRESETS[currentFontIndex]?.sub})
-                  </span>
-                </div>
+ </span>
+ </div>
 
-                <input
+ <input
                   type="range"
                   min={0}
                   max={FONT_SIZE_PRESETS.length - 1}
@@ -2087,11 +2087,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   className="w-full accent-amber-600 cursor-pointer h-2 bg-amber-200/40 dark:bg-amber-900/40 rounded-lg"
                 />
 
-                <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+ <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
                   {FONT_SIZE_PRESETS.map((fObj) => {
                     const isSelected = fontSize === fObj.id;
                     return (
-                      <button
+ <button
                         key={fObj.id}
                         type="button"
                         onClick={() => {
@@ -2107,46 +2107,46 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                           isSelected ? 'shadow-md ring-1 ring-amber-400' : 'hover:opacity-90'
                         }`}
                       >
-                        <span>{fObj.label}</span>
-                        <span className="text-[9px] opacity-75 font-normal">{fObj.sub}</span>
-                      </button>
+ <span>{fObj.label}</span>
+ <span className="text-[9px] opacity-75 font-normal">{fObj.sub}</span>
+ </button>
                     );
                   })}
-                </div>
+ </div>
 
-                <p className="text-[11px] text-center opacity-75 italic" style={{ color: theme.textSecondary }}>
+ <p className="text-[11px] text-center opacity-75 italic" style={{ color: theme.textSecondary }}>
                   {isPb
                     ? 'ਇਹ ਸੈਟਿੰਗ ਸਾਰੇ ਸਵਾਧਿਆਏ, ਗੁਟਕਾ ਅਤੇ ਗ੍ਰੰਥ ਪਾਠਾਂ ‘ਤੇ ਲਾਗੂ ਹੋਵੇਗੀ।'
                     : isHi
                     ? 'यह सेटिंग समस्त स्वाध्याय, गुटका एवं ग्रंथ पाठों पर समान रूप से लागू होगी।'
                     : 'Applies consistently across all Swadhyay, Nitnem Gutka, and Granth readers.'}
-                </p>
-              </div>
+ </p>
+ </div>
 
               {/* Sacred Font Style Selector: 7 Traditional & Modern Script Styles */}
-              <div
+ <div
                 style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
                 className="p-4 rounded-2xl border space-y-3.5 shadow-xs"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 style={{ color: theme.sacredMaroon }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2">
-                    <Type className="w-4 h-4 text-amber-600 shrink-0" />
-                    <span>{isPb ? 'ਲਿਪੀ ਤੇ ਫੌਂਟ ਸ਼ੈਲੀ (7 Font Styles)' : isHi ? 'लिपि एवं फॉन्ट शैली (7 Font Styles)' : 'Script & Font Style (7 Options)'}</span>
-                  </h3>
-                  <span
+ <div className="flex flex-wrap items-center justify-between gap-2">
+ <h3 style={{ color: theme.sacredMaroon }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+ <Type className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>{isPb ? 'ਲਿਪੀ ਤੇ ਫੌਂਟ ਸ਼ੈਲੀ (7 Font Styles)' : isHi ? 'लिपि एवं फॉन्ट शैली (7 Font Styles)' : 'Script & Font Style (7 Options)'}</span>
+ </h3>
+ <span
                     style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
                     className="text-[11px] font-black px-2.5 py-0.5 rounded-full"
                   >
                     {getFontStyleOption(fontStyle).icon} {getFontStyleOption(fontStyle).label[isPb ? 'pb' : isHi ? 'hi' : 'en']}
-                  </span>
-                </div>
+ </span>
+ </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {FONT_STYLE_OPTIONS.map((f) => {
                     const isSelected = fontStyle === f.id;
                     const langKey = isPb ? 'pb' : isHi ? 'hi' : 'en';
                     return (
-                      <button
+ <button
                         key={f.id}
                         type="button"
                         onClick={() => {
@@ -2162,28 +2162,28 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                           isSelected ? 'shadow-md ring-2 ring-amber-400' : 'hover:opacity-90'
                         }`}
                       >
-                        <div className="flex items-center justify-between gap-1.5">
-                          <span className="font-bold text-xs flex items-center gap-1">
-                            <span>{f.icon}</span>
-                            <span>{f.label[langKey]}</span>
-                          </span>
+ <div className="flex items-center justify-between gap-1.5">
+ <span className="font-bold text-xs flex items-center gap-1">
+ <span>{f.icon}</span>
+ <span>{f.label[langKey]}</span>
+ </span>
                           {isSelected && <span className="text-[10px] font-black">✓</span>}
-                        </div>
-                        <span className="text-[10px] opacity-75">{f.sub[langKey]}</span>
-                        <span className={`text-sm mt-1 font-bold ${f.previewClass}`}>{f.sample[langKey]}</span>
-                      </button>
+ </div>
+ <span className="text-[10px] opacity-75">{f.sub[langKey]}</span>
+ <span className={`text-sm mt-1 font-bold ${f.previewClass}`}>{f.sample[langKey]}</span>
+ </button>
                     );
                   })}
-                </div>
-              </div>
+ </div>
+ </div>
 
               {/* Line Spacing (1x to 2x) */}
-              <div className="space-y-2.5">
-                <h3 style={{ color: theme.accentGold }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2">
-                  <Sliders className="w-4 h-4" />
-                  <span>{t.lineSpacingTitle || 'Line Spacing'}</span>
-                </h3>
-                <ul className="list-none m-0 p-0 grid grid-cols-5 gap-1.5">
+ <div className="space-y-2.5">
+ <h3 style={{ color: theme.accentGold }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+ <Sliders className="w-4 h-4" />
+ <span>{t.lineSpacingTitle || 'Line Spacing'}</span>
+ </h3>
+ <ul className="list-none m-0 p-0 grid grid-cols-5 gap-1.5">
                   {LINE_HEIGHT_PRESETS.map((preset) => {
                     const isSelected =
                       lineHeight === preset.id ||
@@ -2191,8 +2191,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       (preset.id === '1.5x' && lineHeight === 'medium') ||
                       (preset.id === '2x' && lineHeight === 'large');
                     return (
-                      <li key={preset.id} className="list-none">
-                        <button
+ <li key={preset.id} className="list-none">
+ <button
                           type="button"
                           onClick={() => setLineHeight(preset.id)}
                           style={{
@@ -2203,26 +2203,26 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                           className="w-full py-2.5 px-1.5 rounded-xl border text-xs font-mono font-bold transition text-center cursor-pointer"
                         >
                           {preset.label}
-                        </button>
-                      </li>
+ </button>
+ </li>
                     );
                   })}
-                </ul>
-              </div>
+ </ul>
+ </div>
 
               {/* Content Width */}
-              <div className="space-y-2.5">
-                <h3 style={{ color: theme.accentGold }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2">
-                  <Sliders className="w-4 h-4" />
-                  <span>{t.widthModeTitle || 'Content Width'}</span>
-                </h3>
-                <div className="grid grid-cols-3 gap-2">
+ <div className="space-y-2.5">
+ <h3 style={{ color: theme.accentGold }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+ <Sliders className="w-4 h-4" />
+ <span>{t.widthModeTitle || 'Content Width'}</span>
+ </h3>
+ <div className="grid grid-cols-3 gap-2">
                   {[
                     { mode: 'narrow' as const, label: t.widthNarrow || 'Narrow' },
                     { mode: 'medium' as const, label: t.widthMedium || 'Medium' },
                     { mode: 'wide' as const, label: t.widthWide || 'Wide' },
                   ].map((m) => (
-                    <button
+ <button
                       key={m.mode}
                       type="button"
                       onClick={() => setWidthMode(m.mode)}
@@ -2234,29 +2234,29 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       className="py-2.5 px-3 rounded-xl border text-xs font-semibold transition text-center cursor-pointer"
                     >
                       {m.label}
-                    </button>
+ </button>
                   ))}
-                </div>
-              </div>
+ </div>
+ </div>
 
               {/* Voice Recitation Speed & Pitch Settings */}
-              <div
+ <div
                 style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
                 className="p-4 rounded-2xl border space-y-4 shadow-xs"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 style={{ color: theme.sacredMaroon }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2 min-w-0 flex-1">
-                    <SpeechVolumeIcon className="w-4 h-4 text-amber-600 shrink-0" />
-                    <span>
+ <div className="flex flex-wrap items-center justify-between gap-2">
+ <h3 style={{ color: theme.sacredMaroon }} className="text-xs font-bold uppercase tracking-wider flex items-center gap-2 min-w-0 flex-1">
+ <SpeechVolumeIcon className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>
                       {isPb
                         ? 'ਵਾਕ ਪਾਠ ਆਵਾਜ਼ ਸੈਟਿੰਗਾਂ (Speech Vani)'
                         : isHi
                         ? 'वाणी वाचन स्वर सेटिंग्स (Speech & Vani)'
                         : 'Voice Recitation Settings (Speed & Pitch)'}
-                    </span>
-                  </h3>
+ </span>
+ </h3>
 
-                  <button
+ <button
                     type="button"
                     onClick={handleTestVoiceRecitation}
                     style={{
@@ -2266,20 +2266,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     className="px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs flex items-center gap-1.5 cursor-pointer hover:opacity-90 active:scale-95 shrink-0"
                   >
                     {isVoiceTesting ? <Square className="w-3.5 h-3.5 animate-pulse" /> : <Play className="w-3.5 h-3.5" />}
-                    <span>
+ <span>
                       {isVoiceTesting
                         ? (isPb ? 'ਵਾਣੀ ਰੋਕੋ' : isHi ? 'रोकें' : 'Stop')
                         : (isPb ? 'ਬਾਣੀ ਟੈਸਟ ਸੁਣੋ' : isHi ? 'वाणी परीक्षण सुनें' : 'Test Voice')}
-                    </span>
-                  </button>
-                </div>
+ </span>
+ </button>
+ </div>
 
                 {/* Quick Rate Chips */}
-                <div className="grid grid-cols-4 gap-2">
+ <div className="grid grid-cols-4 gap-2">
                   {[0.75, 1.0, 1.25, 1.5].map((rate) => {
                     const isSelected = Math.abs(speechRate - rate) < 0.03;
                     return (
-                      <button
+ <button
                         key={rate}
                         type="button"
                         onClick={() => handleSpeechRateChange(rate)}
@@ -2291,27 +2291,27 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         className="py-1.5 rounded-xl border text-xs font-mono font-bold transition cursor-pointer"
                       >
                         {rate}x
-                      </button>
+ </button>
                     );
                   })}
-                </div>
+ </div>
 
                 {/* Voice Speed (Rate) Fine Slider */}
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-xs font-bold">
-                    <span style={{ color: theme.textPrimary }} className="flex items-center gap-1">
-                      <span>{isPb ? 'ਗਤੀ (Speed / Rate):' : isHi ? 'वाणी गति (Rate):' : 'Voice Speed:'}</span>
-                      <span className="font-mono text-amber-600 dark:text-amber-400">{speechRate.toFixed(2)}x</span>
-                    </span>
-                    <span className="text-[10px] opacity-70 font-mono" style={{ color: theme.textSecondary }}>
+ <div className="space-y-1.5">
+ <div className="flex items-center justify-between text-xs font-bold">
+ <span style={{ color: theme.textPrimary }} className="flex items-center gap-1">
+ <span>{isPb ? 'ਗਤੀ (Speed / Rate):' : isHi ? 'वाणी गति (Rate):' : 'Voice Speed:'}</span>
+ <span className="font-mono text-amber-600 dark:text-amber-400">{speechRate.toFixed(2)}x</span>
+ </span>
+ <span className="text-[10px] opacity-70 font-mono" style={{ color: theme.textSecondary }}>
                       {speechRate <= 0.8
                         ? (isPb ? 'ਸ਼ਾਂਤ (ਧੀਮੀ)' : isHi ? 'शांत / धीमी' : 'Slow')
                         : speechRate >= 1.2
                         ? (isPb ? 'ਤੇਜ਼' : isHi ? 'शीघ्र' : 'Fast')
                         : (isPb ? 'ਸਾਧਾਰਣ' : isHi ? 'सामान्य' : 'Normal')}
-                    </span>
-                  </div>
-                  <input
+ </span>
+ </div>
+ <input
                     type="range"
                     min="0.6"
                     max="1.5"
@@ -2320,24 +2320,24 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     onChange={(e) => handleSpeechRateChange(parseFloat(e.target.value))}
                     className="w-full accent-amber-600 cursor-pointer h-2 bg-amber-200/40 dark:bg-amber-900/40 rounded-lg"
                   />
-                </div>
+ </div>
 
                 {/* Voice Pitch Control */}
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-xs font-bold">
-                    <span style={{ color: theme.textPrimary }} className="flex items-center gap-1">
-                      <span>{isPb ? 'ਸੁਰ (Pitch):' : isHi ? 'वाणी स्वर (Pitch):' : 'Voice Pitch:'}</span>
-                      <span className="font-mono text-amber-600 dark:text-amber-400">{speechPitch.toFixed(2)}</span>
-                    </span>
-                    <span className="text-[10px] opacity-70 font-mono" style={{ color: theme.textSecondary }}>
+ <div className="space-y-1.5">
+ <div className="flex items-center justify-between text-xs font-bold">
+ <span style={{ color: theme.textPrimary }} className="flex items-center gap-1">
+ <span>{isPb ? 'ਸੁਰ (Pitch):' : isHi ? 'वाणी स्वर (Pitch):' : 'Voice Pitch:'}</span>
+ <span className="font-mono text-amber-600 dark:text-amber-400">{speechPitch.toFixed(2)}</span>
+ </span>
+ <span className="text-[10px] opacity-70 font-mono" style={{ color: theme.textSecondary }}>
                       {speechPitch <= 0.8
                         ? (isPb ? 'ਗੰਭੀਰ' : isHi ? 'गंभीर' : 'Deep')
                         : speechPitch >= 1.2
                         ? (isPb ? 'ਸੁਕੋਮਲ' : isHi ? 'सुकोमल' : 'High')
                         : (isPb ? 'ਸੁਭਾਵਿਕ' : isHi ? 'स्वाभाविक' : 'Natural')}
-                    </span>
-                  </div>
-                  <input
+ </span>
+ </div>
+ <input
                     type="range"
                     min="0.5"
                     max="1.5"
@@ -2346,15 +2346,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     onChange={(e) => handleSpeechPitchChange(parseFloat(e.target.value))}
                     className="w-full accent-amber-600 cursor-pointer h-2 bg-amber-200/40 dark:bg-amber-900/40 rounded-lg"
                   />
-                </div>
+ </div>
 
                 {/* Global Audio Mute Toggle */}
-                <div className="pt-2 border-t flex items-center justify-between gap-2" style={{ borderColor: theme.cardBorder }}>
-                  <span style={{ color: theme.textPrimary }} className="text-xs font-bold flex items-center gap-1.5">
+ <div className="pt-2 border-t flex items-center justify-between gap-2" style={{ borderColor: theme.cardBorder }}>
+ <span style={{ color: theme.textPrimary }} className="text-xs font-bold flex items-center gap-1.5">
                     {isMuted ? <VolumeX className="w-4 h-4 text-red-500" /> : <Volume2 className="w-4 h-4 text-amber-600" />}
-                    <span>{isPb ? 'ਸਮੁੱਚੀ ਆਵਾਜ਼ ਮਿਊਟ ਕਰੋ' : isHi ? 'समस्त पठन ध्वनि म्यूट करें' : 'Mute Global Audio'}</span>
-                  </span>
-                  <button
+ <span>{isPb ? 'ਸਮੁੱਚੀ ਆਵਾਜ਼ ਮਿਊਟ ਕਰੋ' : isHi ? 'समस्त पठन ध्वनि म्यूट करें' : 'Mute Global Audio'}</span>
+ </span>
+ <button
                     type="button"
                     onClick={() => {
                       sacredHaptics.lightTap();
@@ -2367,67 +2367,67 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     }`}
                   >
                     {isMuted ? (isPb ? 'ਮਿਊਟ (ON)' : isHi ? 'म्यूट (ON)' : 'Muted') : (isPb ? 'ਚਾਲੂ (Sound)' : isHi ? 'ध्वनि सक्रिय' : 'Active')}
-                  </button>
-                </div>
-              </div>
+ </button>
+ </div>
+ </div>
 
               {/* Reset to Default Settings Button & Confirmation */}
-              <div className="pt-2">
+ <div className="pt-2">
                 {!showResetConfirm ? (
-                  <button
+ <button
                     type="button"
                     onClick={() => setShowResetConfirm(true)}
                     className="w-full min-h-[40px] py-2 px-3 rounded-xl border border-red-500/40 bg-red-500/10 hover:bg-red-500/20 text-red-900 dark:text-red-200 text-xs font-bold font-serif transition cursor-pointer flex items-center justify-center gap-1.5"
                   >
-                    <RotateCcw className="w-3.5 h-3.5 text-red-600" />
-                    <span>{isPb ? 'ਡਿਫਾਲਟ ਸੈਟਿੰਗਜ਼ ਤੇ ਰੀਸੈਟ ਕਰੋ' : isHi ? 'डिफ़ॉल्ट सेटिंग्स पर रीसेट करें (Reset to Default)' : 'Reset to Default Settings'}</span>
-                  </button>
+ <RotateCcw className="w-3.5 h-3.5 text-red-600" />
+ <span>{isPb ? 'ਡਿਫਾਲਟ ਸੈਟਿੰਗਜ਼ ਤੇ ਰੀਸੈਟ ਕਰੋ' : isHi ? 'डिफ़ॉल्ट सेटिंग्स पर रीसेट करें (Reset to Default)' : 'Reset to Default Settings'}</span>
+ </button>
                 ) : (
-                  <div className="p-3 rounded-2xl border border-red-500/60 bg-red-500/15 space-y-2 text-center">
-                    <p className="text-xs font-serif font-bold text-red-900 dark:text-red-200">
+ <div className="p-3 rounded-2xl border border-red-500/60 bg-red-500/15 space-y-2 text-center">
+ <p className="text-xs font-serif font-bold text-red-900 dark:text-red-200">
                       {isPb ? 'ਕੀ ਤੁਸੀਂ ਸੈਟਿੰਗਜ਼ ਡਿਫਾਲਟ (ਭੋਜਪੱਤਰ ਤੇ ਸਟੈਂਡਰਡ ਫੋਂট) ਤੇ ਰੀਸੈਟ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?' : isHi ? 'क्या आप डिफ़ॉल्ट सेटिंग्स (Classic Bhojpatra थीम व Standard A+ फोंट) पर रीसेट करना चाहते हैं?' : 'Reset to default settings (keeps your saved scripture data)?'}
-                    </p>
-                    <div className="flex items-center justify-center gap-2">
-                      <button
+ </p>
+ <div className="flex items-center justify-center gap-2">
+ <button
                         type="button"
                         onClick={handleResetToDefault}
                         className="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold font-serif cursor-pointer"
                       >
                         {isPb ? 'ਹਾਂ, ਰੀਸੈਟ ਕਰੋ' : isHi ? 'हाँ, रीसेट करें' : 'Yes, Reset'}
-                      </button>
-                      <button
+ </button>
+ <button
                         type="button"
                         onClick={() => setShowResetConfirm(false)}
                         className="px-3 py-1.5 rounded-xl border border-stone-400/50 text-xs font-bold font-serif cursor-pointer"
                       >
                         {isPb ? 'ਰੱਦ ਕਰੋ' : isHi ? 'रद्द करें' : 'Cancel'}
-                      </button>
-                    </div>
-                  </div>
+ </button>
+ </div>
+ </div>
                 )}
-              </div>
+ </div>
 
-              <button
+ <button
                 type="button"
                 onClick={handleCloseModal}
                 style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
                 className="w-full py-2.5 rounded-xl font-bold font-serif text-sm shadow-md hover:opacity-90 transition cursor-pointer flex items-center justify-center gap-1.5"
               >
-                <Check className="w-4 h-4" />
-                <span>{isPb ? 'ਸੈਟਿੰਗਜ਼ ਸੁਰੱਖਿਅਤ ਕਰੋ' : isHi ? 'सेटिंग्स सहेजें एवं बंद करें' : 'Save & Close'}</span>
-              </button>
-            </div>
+ <Check className="w-4 h-4" />
+ <span>{isPb ? 'ਸੈਟਿੰਗਜ਼ ਸੁਰੱਖਿਅਤ ਕਰੋ' : isHi ? 'सेटिंग्स सहेजें एवं बंद करें' : 'Save & Close'}</span>
+ </button>
+ </div>
           )}
 
           {/* TAB 3: ADVANCED READING SUITE & HISTORY (उन्नत पाठ साधन व इतिहास) */}
           {activeTab === 'reading' && (
-            <div className="space-y-5">
+ <div className="space-y-5">
               {/* Sub-tab Switcher: Controls vs Reading History vs Highlights */}
-              <div
+ <div
                 className="flex items-center p-1 rounded-2xl border gap-1"
                 style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
               >
-                <button
+ <button
                   type="button"
                   onClick={() => {
                     sacredHaptics.lightTap();
@@ -2440,11 +2440,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   }}
                   className="flex-1 py-1.5 px-2 rounded-xl border font-serif font-bold text-xs transition flex items-center justify-center gap-1 cursor-pointer shadow-2xs min-w-0"
                 >
-                  <Sliders className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate">{isHi ? 'पठन साधन' : isPb ? 'ਪਠਨ ਸਾਧਨ' : 'Controls'}</span>
-                </button>
+ <Sliders className="w-3.5 h-3.5 shrink-0" />
+ <span className="truncate">{isHi ? 'पठन साधन' : isPb ? 'ਪਠਨ ਸਾਧਨ' : 'Controls'}</span>
+ </button>
 
-                <button
+ <button
                   type="button"
                   onClick={() => {
                     sacredHaptics.lightTap();
@@ -2457,16 +2457,16 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   }}
                   className="flex-1 py-1.5 px-2 rounded-xl border font-serif font-bold text-xs transition flex items-center justify-center gap-1 cursor-pointer shadow-2xs min-w-0"
                 >
-                  <History className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate">{isHi ? 'इतिहास' : isPb ? 'ਇਤਿਹਾਸ' : 'History'}</span>
+ <History className="w-3.5 h-3.5 shrink-0" />
+ <span className="truncate">{isHi ? 'इतिहास' : isPb ? 'ਇਤਿਹਾਸ' : 'History'}</span>
                   {historyItems.length > 0 && (
-                    <span className="w-4 h-4 rounded-full bg-[#8B2500] text-white text-[9px] font-mono flex items-center justify-center font-bold shrink-0">
+ <span className="w-4 h-4 rounded-full bg-[#8B2500] text-white text-[9px] font-mono flex items-center justify-center font-bold shrink-0">
                       {historyItems.length}
-                    </span>
+ </span>
                   )}
-                </button>
+ </button>
 
-                <button
+ <button
                   type="button"
                   onClick={() => {
                     sacredHaptics.lightTap();
@@ -2480,49 +2480,49 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   }}
                   className="flex-1 py-1.5 px-2 rounded-xl border font-serif font-bold text-xs transition flex items-center justify-center gap-1 cursor-pointer shadow-2xs min-w-0"
                 >
-                  <Highlighter className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate">{isHi ? 'हाइलाइट्स' : isPb ? 'ਹਾਈਲਾਈਟਸ' : 'Highlights'}</span>
+ <Highlighter className="w-3.5 h-3.5 shrink-0" />
+ <span className="truncate">{isHi ? 'हाइलाइट्स' : isPb ? 'ਹਾਈਲਾਈਟਸ' : 'Highlights'}</span>
                   {savedHighlights.length > 0 && (
-                    <span className="w-4 h-4 rounded-full bg-amber-600 text-white text-[9px] font-mono flex items-center justify-center font-bold shrink-0">
+ <span className="w-4 h-4 rounded-full bg-amber-600 text-white text-[9px] font-mono flex items-center justify-center font-bold shrink-0">
                       {savedHighlights.length}
-                    </span>
+ </span>
                   )}
-                </button>
-              </div>
+ </button>
+ </div>
 
               {suiteSubTab === 'controls' ? (
-                <div className="space-y-5">
+ <div className="space-y-5">
                   {currentReadingTitle && (
-                    <div
+ <div
                       style={{ backgroundColor: theme.accentGoldLight, borderColor: theme.accentGold }}
                       className="p-3 rounded-2xl border flex items-center justify-between gap-2 text-xs font-serif"
                     >
-                      <div className="min-w-0">
-                        <span style={{ color: theme.sacredMaroon }} className="font-bold block truncate">
+ <div className="min-w-0">
+ <span style={{ color: theme.sacredMaroon }} className="font-bold block truncate">
                           📖 {currentReadingTitle}
-                        </span>
-                        <span style={{ color: theme.textSecondary }} className="text-[11px]">
+ </span>
+ <span style={{ color: theme.textSecondary }} className="text-[11px]">
                           {currentReadingProgress}% • ~{calculatedRemainingMins} {isHi ? 'मिनट शेष' : isPb ? 'ਮਿੰਟ ਬਾਕੀ' : 'min left'} ({readingWpm} WPM)
-                        </span>
-                      </div>
-                    </div>
+ </span>
+ </div>
+ </div>
                   )}
 
                   {/* 9 Sacred Reading Modes */}
-                  <div className="p-3.5 rounded-2xl bg-amber-500/10 dark:bg-amber-950/30 border-2 border-amber-500/30 space-y-3">
-                    <div className="flex items-center justify-between border-b border-amber-500/20 pb-2 gap-2">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span className="text-base shrink-0">🔱</span>
-                        <h4 className="font-serif font-black text-xs sm:text-sm text-amber-950 dark:text-amber-200 truncate">
+ <div className="p-3.5 rounded-2xl bg-amber-500/10 dark:bg-amber-950/30 border-2 border-amber-500/30 space-y-3">
+ <div className="flex items-center justify-between border-b border-amber-500/20 pb-2 gap-2">
+ <div className="flex items-center gap-2 min-w-0">
+ <span className="text-base shrink-0">✦</span>
+ <h4 className="font-serif font-black text-xs sm:text-sm text-amber-950 dark:text-amber-200 truncate">
                           {isPb ? '੯ ਪਾਵਨ ਪਾਠ ਮੋਡ' : isHi ? '९ प्रकार के पावन पाठ मोड' : '9 Sacred Reading Modes'}
-                        </h4>
-                      </div>
-                      <span className="px-2 py-0.5 rounded-full bg-[#8B2500] text-white text-[10px] font-bold font-mono shrink-0">
+ </h4>
+ </div>
+ <span className="px-2 py-0.5 rounded-full bg-[#8B2500] text-white text-[10px] font-bold font-mono shrink-0">
                         9 MODES
-                      </span>
-                    </div>
+ </span>
+ </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {[
                         {
                           id: 'scroll',
@@ -2574,7 +2574,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         },
                         {
                           id: 'larivaar',
-                          icon: '🪷',
+                          icon: '✦',
                           titleHi: '५. लारीवार अखंड पाठ',
                           titlePb: '੫. ਲਾਰੀਵਾਰ ਅਖੰਡ ਮੋਡ',
                           titleEn: '5. Larivaar Akhand',
@@ -2622,7 +2622,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         },
                         {
                           id: 'akhand-path',
-                          icon: '🔱',
+                          icon: '✦',
                           titleHi: '९. अखंड पाठ मोड',
                           titlePb: '੯. ਅਖੰਡ ਪਾਠ ਮੋਡ',
                           titleEn: '9. Akhand Sakhi Path',
@@ -2633,7 +2633,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                           action: () => handleSelectReadingMode('akhand-path'),
                         },
                       ].map((mode) => (
-                        <button
+ <button
                           key={mode.id}
                           type="button"
                           onClick={mode.action}
@@ -2643,34 +2643,34 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                               : 'bg-white dark:bg-zinc-800 border-gray-200 dark:border-zinc-700 text-gray-800 dark:text-gray-200 hover:border-amber-400'
                           }`}
                         >
-                          <span className="text-xl shrink-0 leading-none pt-0.5">{mode.icon}</span>
-                          <div className="min-w-0 flex-1">
-                            <span className="font-serif font-black text-xs block leading-snug">
+ <span className="text-xl shrink-0 leading-none pt-0.5">{mode.icon}</span>
+ <div className="min-w-0 flex-1">
+ <span className="font-serif font-black text-xs block leading-snug">
                               {isPb ? mode.titlePb : isHi ? mode.titleHi : mode.titleEn}
-                            </span>
-                            <span className={`text-[10px] font-serif block mt-0.5 truncate ${mode.active ? 'text-amber-100' : 'text-gray-500 dark:text-gray-400'}`}>
+ </span>
+ <span className={`text-[10px] font-serif block mt-0.5 truncate ${mode.active ? 'text-amber-100' : 'text-gray-500 dark:text-gray-400'}`}>
                               {isPb ? mode.descPb : isHi ? mode.descHi : mode.descEn}
-                            </span>
-                          </div>
-                        </button>
+ </span>
+ </div>
+ </button>
                       ))}
-                    </div>
-                  </div>
+ </div>
+ </div>
 
                   {/* Unified 3D Page-Flip Mode, Flip Sound & Quick Typography */}
-                  <div
+ <div
                     className="p-3.5 rounded-2xl border space-y-3"
                     style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-bold text-xs uppercase tracking-wider flex items-center gap-1.5">
-                        <BookOpen className="w-4 h-4 text-amber-600 shrink-0" />
-                        <span>{isPb ? '੩D ਪੰਨਾ ਪਲਟਣ ਤੇ ਫੌਂਟ ਕੰਟਰੋਲ' : isHi ? '३D पन्ना पलट, ध्वनि एवं अक्षर नियंत्रण' : '3D Page-Flip, Sound & Typography'}</span>
-                      </h4>
-                    </div>
+ <div className="flex items-center justify-between gap-2">
+ <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-bold text-xs uppercase tracking-wider flex items-center gap-1.5">
+ <BookOpen className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>{isPb ? '੩D ਪੰਨਾ ਪਲਟਣ ਤੇ ਫੌਂਟ ਕੰਟਰੋਲ' : isHi ? '३D पन्ना पलट, ध्वनि एवं अक्षर नियंत्रण' : '3D Page-Flip, Sound & Typography'}</span>
+ </h4>
+ </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      <button
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+ <button
                         type="button"
                         onClick={() => handleSelectReadingMode(readingFramework === 'flip' ? 'scroll' : 'flip')}
                         className={`min-h-[44px] px-3 py-2 rounded-xl border text-xs font-serif font-bold flex items-center justify-between gap-2 transition cursor-pointer ${
@@ -2679,15 +2679,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                             : 'bg-white dark:bg-zinc-800 text-stone-800 dark:text-stone-200 border-stone-200 dark:border-zinc-700'
                         }`}
                       >
-                        <span className="truncate">
+ <span className="truncate">
                           {isPb ? '📖 ੩D ਪੋਥੀ ਪੰਨਾ ਮੋਡ' : isHi ? '📖 ३D पोथी पन्ना मोड' : '📖 3D Page-Flip Mode'}
-                        </span>
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-black/15">
+ </span>
+ <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-black/15">
                           {readingFramework === 'flip' ? (isHi ? 'चालू' : isPb ? 'ਚਾਲੂ' : 'ON') : (isHi ? 'बंद' : isPb ? 'ਬੰਦ' : 'OFF')}
-                        </span>
-                      </button>
+ </span>
+ </button>
 
-                      <button
+ <button
                         type="button"
                         onClick={handleToggleFlipSound}
                         className={`min-h-[44px] px-3 py-2 rounded-xl border text-xs font-serif font-bold flex items-center justify-between gap-2 transition cursor-pointer ${
@@ -2696,22 +2696,22 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                             : 'bg-white dark:bg-zinc-800 text-stone-800 dark:text-stone-200 border-stone-200 dark:border-zinc-700'
                         }`}
                       >
-                        <span className="truncate">
+ <span className="truncate">
                           {isPb ? '🔊 ਪੰਨਾ ਪਲਟਣ ਦੀ ਆਵਾਜ਼' : isHi ? '🔊 पन्ना पलटने की ध्वनि' : '🔊 Page-Flip Sound'}
-                        </span>
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-black/15">
+ </span>
+ <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-black/15">
                           {flipSoundEnabled ? (isHi ? 'चालू' : isPb ? 'ਚਾਲੂ' : 'ON') : (isHi ? 'बंद' : isPb ? 'ਬੰਦ' : 'OFF')}
-                        </span>
-                      </button>
-                    </div>
+ </span>
+ </button>
+ </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                      <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/70 dark:bg-zinc-900/60 border border-amber-500/20">
-                        <span className="text-[11px] font-serif font-bold truncate" style={{ color: theme.textPrimary }}>
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+ <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/70 dark:bg-zinc-900/60 border border-amber-500/20">
+ <span className="text-[11px] font-serif font-bold truncate" style={{ color: theme.textPrimary }}>
                           {isPb ? 'ਅੱਖਰ ਆਕਾਰ' : isHi ? 'अक्षर आकार' : 'Font Size'}
-                        </span>
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          <button
+ </span>
+ <div className="flex items-center gap-1.5 shrink-0">
+ <button
                             type="button"
                             onClick={() => {
                               const nextIdx = Math.max(0, currentFontIndex - 1);
@@ -2722,11 +2722,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                             aria-label="Decrease font size"
                           >
                             A-
-                          </button>
-                          <span className="text-[11px] font-mono font-bold px-1.5 min-w-[42px] text-center">
+ </button>
+ <span className="text-[11px] font-mono font-bold px-1.5 min-w-[42px] text-center">
                             {FONT_SIZE_PRESETS[currentFontIndex]?.label || 'A'}
-                          </span>
-                          <button
+ </span>
+ <button
                             type="button"
                             onClick={() => {
                               const nextIdx = Math.min(FONT_SIZE_PRESETS.length - 1, currentFontIndex + 1);
@@ -2737,20 +2737,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                             aria-label="Increase font size"
                           >
                             A+
-                          </button>
-                        </div>
-                      </div>
+ </button>
+ </div>
+ </div>
 
-                      <div className="sm:col-span-2 flex flex-col gap-2 p-2.5 rounded-xl bg-white/70 dark:bg-zinc-900/60 border border-amber-500/20">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-[11px] font-serif font-bold truncate" style={{ color: theme.textPrimary }}>
+ <div className="sm:col-span-2 flex flex-col gap-2 p-2.5 rounded-xl bg-white/70 dark:bg-zinc-900/60 border border-amber-500/20">
+ <div className="flex items-center justify-between gap-2">
+ <span className="text-[11px] font-serif font-bold truncate" style={{ color: theme.textPrimary }}>
                             {isPb ? 'ਲਾਈਨ ਦੂਰੀ (पंक्ति दूरी)' : isHi ? 'पंक्ति दूरी (Line Spacing)' : 'Line Spacing'}
-                          </span>
-                          <span className="text-[11px] font-mono font-black text-[#8B2500] dark:text-amber-300 px-1.5 py-0.5 rounded bg-amber-500/15">
+ </span>
+ <span className="text-[11px] font-mono font-black text-[#8B2500] dark:text-amber-300 px-1.5 py-0.5 rounded bg-amber-500/15">
                             {lineHeight === 'small' ? '1x' : lineHeight === 'medium' ? '1.5x' : lineHeight === 'large' ? '2x' : lineHeight}
-                          </span>
-                        </div>
-                        <ul className="list-none m-0 p-0 grid grid-cols-5 gap-1.5">
+ </span>
+ </div>
+ <ul className="list-none m-0 p-0 grid grid-cols-5 gap-1.5">
                           {LINE_HEIGHT_PRESETS.map((preset) => {
                             const isSelected =
                               lineHeight === preset.id ||
@@ -2758,8 +2758,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                               (preset.id === '1.5x' && lineHeight === 'medium') ||
                               (preset.id === '2x' && lineHeight === 'large');
                             return (
-                              <li key={preset.id} className="list-none">
-                                <button
+ <li key={preset.id} className="list-none">
+ <button
                                   type="button"
                                   onClick={() => {
                                     sacredHaptics.lightTap();
@@ -2772,12 +2772,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                                   }`}
                                 >
                                   {preset.label}
-                                </button>
-                              </li>
+ </button>
+ </li>
                             );
                           })}
-                        </ul>
-                        <p
+ </ul>
+ <p
                           style={{
                             color: theme.textSecondary,
                             lineHeight: resolveLineHeightNumeric(lineHeight),
@@ -2789,23 +2789,23 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                             : isHi
                             ? 'सतगुरु कबीर साहेब सुखदाई।\nसत्यनाम सुमिरो मन लाई॥'
                             : 'Satguru Kabir Saheb Sukhdayi.\nSatyanaam Simaro Man Layi.'}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
+ </p>
+ </div>
+ </div>
+ </div>
 
                   {/* Auto-Scroll Speed Selector */}
-                  <div className="p-3.5 rounded-2xl border space-y-2.5" style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}>
-                    <div className="flex items-center justify-between gap-2">
-                      <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-bold text-xs uppercase tracking-wider flex items-center gap-1.5">
-                        <Zap className="w-4 h-4 text-amber-600 shrink-0" />
-                        <span>{isHi ? 'स्वतः स्क्रॉल गति (0.2x - 5x)' : isPb ? 'ਸਵੈ-ਸਕ੍ਰੋਲ ਗਤੀ (0.2x - 5x)' : 'Auto-Scroll Speed'}</span>
-                      </h4>
-                      <span className="text-xs font-mono font-black text-amber-700 dark:text-amber-300">{autoScrollSpeed}x</span>
-                    </div>
-                    <div className="grid grid-cols-4 gap-2">
+ <div className="p-3.5 rounded-2xl border space-y-2.5" style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}>
+ <div className="flex items-center justify-between gap-2">
+ <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-bold text-xs uppercase tracking-wider flex items-center gap-1.5">
+ <Zap className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>{isHi ? 'स्वतः स्क्रॉल गति (0.2x - 5x)' : isPb ? 'ਸਵੈ-ਸਕ੍ਰੋਲ ਗਤੀ (0.2x - 5x)' : 'Auto-Scroll Speed'}</span>
+ </h4>
+ <span className="text-xs font-mono font-black text-amber-700 dark:text-amber-300">{autoScrollSpeed}x</span>
+ </div>
+ <div className="grid grid-cols-4 gap-2">
                       {AUTO_SCROLL_SPEED_PRESETS.map((spd) => (
-                        <button
+ <button
                           key={spd}
                           type="button"
                           onClick={() => handleSpeedChange(spd)}
@@ -2816,20 +2816,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                           }`}
                         >
                           {spd}x
-                        </button>
+ </button>
                       ))}
-                    </div>
-                  </div>
+ </div>
+ </div>
 
                   {/* Daily Reading Goal */}
-                  <div className="p-3.5 rounded-2xl border space-y-2.5" style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}>
-                    <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-bold text-xs uppercase tracking-wider flex items-center gap-1.5">
-                      <Target className="w-4 h-4 text-amber-600 shrink-0" />
-                      <span>{isHi ? 'दैनिक पठन लक्ष्य (Daily Verses Goal)' : isPb ? 'ਦੈਨਿਕ ਪਠਨ ਟੀਚਾ' : 'Daily Reading Goal'}</span>
-                    </h4>
-                    <div className="grid grid-cols-4 gap-2">
+ <div className="p-3.5 rounded-2xl border space-y-2.5" style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}>
+ <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-bold text-xs uppercase tracking-wider flex items-center gap-1.5">
+ <Target className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>{isHi ? 'दैनिक पठन लक्ष्य (Daily Verses Goal)' : isPb ? 'ਦੈਨਿਕ ਪਠਨ ਟੀਚਾ' : 'Daily Reading Goal'}</span>
+ </h4>
+ <div className="grid grid-cols-4 gap-2">
                       {([11, 21, 51, 108] as ReaderTarget[]).map((tgt) => (
-                        <button
+ <button
                           key={tgt}
                           type="button"
                           onClick={() => handleTargetChange(tgt)}
@@ -2840,18 +2840,18 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                           }`}
                         >
                           {tgt}
-                        </button>
+ </button>
                       ))}
-                    </div>
-                  </div>
+ </div>
+ </div>
 
                   {/* Reader Palettes & Highlighter Colors */}
-                  <div className="p-3.5 rounded-2xl border space-y-3" style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}>
-                    <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-bold text-xs uppercase tracking-wider flex items-center gap-1.5">
-                      <Palette className="w-4 h-4 text-amber-600 shrink-0" />
-                      <span>{isHi ? 'ग्रन्थ पठन रंग एवं हाइलाइटर' : isPb ? 'ਪਾਠ ਰੰਗ ਤੇ ਹਾਈਲਾਈਟਰ' : 'Reader Palettes & Highlighter'}</span>
-                    </h4>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+ <div className="p-3.5 rounded-2xl border space-y-3" style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}>
+ <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-bold text-xs uppercase tracking-wider flex items-center gap-1.5">
+ <Palette className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>{isHi ? 'ग्रन्थ पठन रंग एवं हाइलाइटर' : isPb ? 'ਪਾਠ ਰੰਗ ਤੇ ਹਾਈਲਾਈਟਰ' : 'Reader Palettes & Highlighter'}</span>
+ </h4>
+ <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                       {[
                         { id: 'mool', labelHi: '📜 मूल भोजपत्र', labelPb: '📜 ਮੂਲ ਭੋਜਪੱਤਰ', labelEn: '📜 Mool' },
                         { id: 'comfort', labelHi: '🍃 सुखद पठन', labelPb: '🍃 ਸੁਖਦ ਪਠਨ', labelEn: '🍃 Comfort' },
@@ -2859,7 +2859,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         { id: 'deep_sepia', labelHi: '🤎 गहरा सेपिया', labelPb: '🤎 ਗਹਿਰਾ ਸੇਪੀਆ', labelEn: '🤎 Sepia' },
                         { id: 'black', labelHi: '🖤 ब्लैक नाइट', labelPb: '🖤 ਬਲੈਕ ਨਾਈਟ', labelEn: '🖤 Black' },
                       ].map((nt) => (
-                        <button
+ <button
                           key={nt.id}
                           type="button"
                           onClick={() => handleReaderPaletteChange(nt.id as ReaderCustomTheme)}
@@ -2870,19 +2870,19 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                           }`}
                         >
                           {isPb ? nt.labelPb : isHi ? nt.labelHi : nt.labelEn}
-                        </button>
+ </button>
                       ))}
-                    </div>
+ </div>
 
-                    <div className="flex flex-wrap items-center gap-2 pt-1 border-t" style={{ borderColor: theme.cardBorder }}>
-                      <Highlighter className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+ <div className="flex flex-wrap items-center gap-2 pt-1 border-t" style={{ borderColor: theme.cardBorder }}>
+ <Highlighter className="w-3.5 h-3.5 text-amber-600 shrink-0" />
                       {[
                         { id: 'saffron', color: '#F59E0B', labelHi: 'केसरिया', labelPb: 'ਕੇਸਰੀ', labelEn: 'Saffron' },
                         { id: 'green', color: '#10B981', labelHi: 'हरा', labelPb: 'ਹਰਾ', labelEn: 'Green' },
                         { id: 'yellow', color: '#FDE047', labelHi: 'पीला', labelPb: 'ਪੀਲਾ', labelEn: 'Yellow' },
                         { id: 'none', color: '#9CA3AF', labelHi: 'बंद', labelPb: 'ਬੰਦ', labelEn: 'Off' },
                       ].map((hl) => (
-                        <button
+ <button
                           key={hl.id}
                           type="button"
                           onClick={() => handleHighlighterChange(hl.id as any)}
@@ -2890,113 +2890,113 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                             activeHighlighter === hl.id ? 'border-amber-600 bg-amber-600/15' : 'border-transparent bg-black/5 dark:bg-white/5'
                           }`}
                         >
-                          <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: hl.color }} />
-                          <span>{isPb ? hl.labelPb : isHi ? hl.labelHi : hl.labelEn}</span>
-                        </button>
+ <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: hl.color }} />
+ <span>{isPb ? hl.labelPb : isHi ? hl.labelHi : hl.labelEn}</span>
+ </button>
                       ))}
-                    </div>
-                  </div>
-                </div>
+ </div>
+ </div>
+ </div>
               ) : suiteSubTab === 'history' ? (
                 /* Reading History Sub-view */
-                <div className="space-y-3.5 pb-24">
-                  <div className="flex items-center justify-between border-b pb-2.5" style={{ borderColor: theme.borderOrnament }}>
-                    <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-bold text-xs uppercase tracking-wider flex items-center gap-1.5">
-                      <History className="w-4 h-4 text-amber-600" />
-                      <span>{isHi ? 'अन्तिम १० पठन इतिहास' : isPb ? 'ਅਖੀਰੀ ੧੦ ਪਠਨ ਇਤਿਹਾਸ' : 'Last 10 Recently Read'}</span>
-                    </h4>
+ <div className="space-y-3.5 pb-24">
+ <div className="flex items-center justify-between border-b pb-2.5" style={{ borderColor: theme.borderOrnament }}>
+ <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-bold text-xs uppercase tracking-wider flex items-center gap-1.5">
+ <History className="w-4 h-4 text-amber-600" />
+ <span>{isHi ? 'अन्तिम १० पठन इतिहास' : isPb ? 'ਅਖੀਰੀ ੧੦ ਪਠਨ ਇਤਿਹਾਸ' : 'Last 10 Recently Read'}</span>
+ </h4>
                     {historyItems.length > 0 && (
-                      <button
+ <button
                         type="button"
                         onClick={handleClearHistory}
                         className="px-2.5 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-700 dark:text-red-300 border border-red-500/30 text-[11px] font-serif font-bold flex items-center gap-1 transition cursor-pointer"
                       >
-                        <Trash2 className="w-3 h-3" />
-                        <span>{isHi ? 'साफ़ करें' : isPb ? 'ਸਾਫ਼ ਕਰੋ' : 'Clear All'}</span>
-                      </button>
+ <Trash2 className="w-3 h-3" />
+ <span>{isHi ? 'साफ़ करें' : isPb ? 'ਸਾਫ਼ ਕਰੋ' : 'Clear All'}</span>
+ </button>
                     )}
-                  </div>
+ </div>
 
                   {historyItems.length === 0 ? (
-                    <div className="p-6 text-center space-y-2 border-2 border-dashed rounded-2xl" style={{ borderColor: theme.borderOrnament }}>
-                      <Clock className="w-7 h-7 mx-auto text-amber-500/50" />
-                      <p className="font-serif text-xs opacity-75">
+ <div className="p-6 text-center space-y-2 border-2 border-dashed rounded-2xl" style={{ borderColor: theme.borderOrnament }}>
+ <Clock className="w-7 h-7 mx-auto text-amber-500/50" />
+ <p className="font-serif text-xs opacity-75">
                         {isHi
                           ? 'कोई हालिया पठन इतिहास उपलब्ध नहीं है। जब आप साखियों या ग्रंथों का स्वाध्याय करते हैं, तो वे यहाँ स्वतः सुरक्षित हो जाएंगे।'
                           : isPb
                           ? 'ਕੋਈ ਪਠਨ ਇਤਿਹਾਸ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।'
                           : 'No recent reading history. Your last 10 read items will appear here.'}
-                      </p>
-                    </div>
+ </p>
+ </div>
                   ) : (
-                    <div className="space-y-2">
+ <div className="space-y-2">
                       {historyItems.map((item, idx) => (
-                        <div
+ <div
                           key={item.id}
                           onClick={() => handleResumeHistoryItem(item)}
                           className="p-3 rounded-2xl border transition-all cursor-pointer hover:scale-[1.01] flex items-center justify-between gap-2.5 shadow-xs"
                           style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
                         >
-                          <div className="space-y-0.5 flex-1 min-w-0">
-                            <div className="flex items-center gap-1.5">
-                              <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-200 text-[10px] font-mono font-bold flex items-center justify-center shrink-0">
+ <div className="space-y-0.5 flex-1 min-w-0">
+ <div className="flex items-center gap-1.5">
+ <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-200 text-[10px] font-mono font-bold flex items-center justify-center shrink-0">
                                 #{idx + 1}
-                              </span>
-                              <span className="text-[10px] font-serif opacity-65 flex items-center gap-1 ml-auto shrink-0">
-                                <Clock className="w-3 h-3 text-amber-600" />
-                                <span>{formatTimeAgo(item.timestamp)}</span>
-                              </span>
-                            </div>
-                            <h5 className="font-serif font-black text-xs text-amber-900 dark:text-amber-200 truncate">
+ </span>
+ <span className="text-[10px] font-serif opacity-65 flex items-center gap-1 ml-auto shrink-0">
+ <Clock className="w-3 h-3 text-amber-600" />
+ <span>{formatTimeAgo(item.timestamp)}</span>
+ </span>
+ </div>
+ <h5 className="font-serif font-black text-xs text-amber-900 dark:text-amber-200 truncate">
                               {item.title}
-                            </h5>
+ </h5>
                             {item.snippet && (
-                              <p className="text-[11px] font-serif opacity-80 truncate italic">{item.snippet}</p>
+ <p className="text-[11px] font-serif opacity-80 truncate italic">{item.snippet}</p>
                             )}
-                          </div>
-                          <span className="px-2.5 py-1 rounded-xl bg-[#8B2500] text-white font-serif font-bold text-[11px] flex items-center gap-1 shrink-0">
-                            <RotateCcw className="w-3 h-3" />
-                            <span>{isHi ? 'पुनः पढ़ें' : isPb ? 'ਪੜ੍ਹੋ' : 'Resume'}</span>
-                          </span>
-                        </div>
+ </div>
+ <span className="px-2.5 py-1 rounded-xl bg-[#8B2500] text-white font-serif font-bold text-[11px] flex items-center gap-1 shrink-0">
+ <RotateCcw className="w-3 h-3" />
+ <span>{isHi ? 'पुनः पढ़ें' : isPb ? 'ਪੜ੍ਹੋ' : 'Resume'}</span>
+ </span>
+ </div>
                       ))}
-                    </div>
+ </div>
                   )}
-                </div>
+ </div>
               ) : (
                 /* My Sacred Highlights Sub-view */
-                <div className="space-y-3.5 pb-24">
-                  <div className="flex items-center justify-between border-b pb-2.5" style={{ borderColor: theme.borderOrnament }}>
-                    <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-bold text-xs uppercase tracking-wider flex items-center gap-1.5">
-                      <Highlighter className="w-4 h-4 text-amber-600" />
-                      <span>{isHi ? 'मेरे पावन हाइलाइट्स' : isPb ? 'ਮੇਰੇ ਪਾਵਨ ਹਾਈਲਾਈਟਸ' : 'My Sacred Highlights'}</span>
-                    </h4>
-                    <span className="text-[11px] font-mono opacity-70">{savedHighlights.length}</span>
-                  </div>
+ <div className="space-y-3.5 pb-24">
+ <div className="flex items-center justify-between border-b pb-2.5" style={{ borderColor: theme.borderOrnament }}>
+ <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-bold text-xs uppercase tracking-wider flex items-center gap-1.5">
+ <Highlighter className="w-4 h-4 text-amber-600" />
+ <span>{isHi ? 'मेरे पावन हाइलाइट्स' : isPb ? 'ਮੇਰੇ ਪਾਵਨ ਹਾਈਲਾਈਟਸ' : 'My Sacred Highlights'}</span>
+ </h4>
+ <span className="text-[11px] font-mono opacity-70">{savedHighlights.length}</span>
+ </div>
 
                   {savedHighlights.length === 0 ? (
-                    <div className="p-6 text-center space-y-2 border-2 border-dashed rounded-2xl" style={{ borderColor: theme.borderOrnament }}>
-                      <Highlighter className="w-7 h-7 mx-auto text-amber-500/50" />
-                      <p className="font-serif text-xs opacity-75">
+ <div className="p-6 text-center space-y-2 border-2 border-dashed rounded-2xl" style={{ borderColor: theme.borderOrnament }}>
+ <Highlighter className="w-7 h-7 mx-auto text-amber-500/50" />
+ <p className="font-serif text-xs opacity-75">
                         {isHi
                           ? 'अभी कोई हाइलाइट सहेजा नहीं गया है। स्वाध्याय, नितनेम या ग्रंथ पढ़ते समय पद्य को हाइलाइट करने पर वे यहाँ दिखाई देंगे।'
                           : isPb
                           ? 'ਹਾਲੇ ਕੋਈ ਹਾਈਲਾਈਟ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਹੈ। ਗ੍ਰੰਥ ਜਾਂ ਨਿਤਨੇਮ ਪੜ੍ਹਦੇ ਸਮੇਂ ਹਾਈਲਾਈਟ ਕਰੋ।'
                           : 'No saved highlights yet. Highlight verses while reading Nitnem, Swadhyay, or Granths to view them here.'}
-                      </p>
-                    </div>
+ </p>
+ </div>
                   ) : (
-                    <div className="space-y-2">
+ <div className="space-y-2">
                       {savedHighlights.map((hl) => {
                         const swatch =
                           hl.color === 'green' ? '#10B981' : hl.color === 'yellow' ? '#FDE047' : '#F59E0B';
                         return (
-                          <div
+ <div
                             key={`${hl.granthSlug}:${hl.verseId}`}
                             className="p-3 rounded-2xl border flex items-start justify-between gap-2.5 shadow-xs"
                             style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
                           >
-                            <div
+ <div
                               onClick={() => {
                                 sacredHaptics.lightTap();
                                 if (hl.granthSlug === 'nitnem') {
@@ -3012,22 +3012,22 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                               }}
                               className="flex-1 min-w-0 cursor-pointer space-y-1"
                             >
-                              <div className="flex items-center gap-2">
-                                <span
+ <div className="flex items-center gap-2">
+ <span
                                   className="w-3 h-3 rounded-full shrink-0 border border-black/15"
                                   style={{ backgroundColor: swatch }}
                                 />
-                                <span className="font-serif font-bold text-xs truncate" style={{ color: theme.sacredMaroon }}>
+ <span className="font-serif font-bold text-xs truncate" style={{ color: theme.sacredMaroon }}>
                                   {hl.title || `${hl.granthSlug} · #${hl.verseId}`}
-                                </span>
-                              </div>
+ </span>
+ </div>
                               {hl.snippet && (
-                                <p className="text-[11px] font-serif opacity-85 line-clamp-2 italic">
-                                  "{hl.snippet}"
-                                </p>
+ <p className="text-[11px] font-serif opacity-85 line-clamp-2 italic">
+ "{hl.snippet}"
+ </p>
                               )}
-                            </div>
-                            <button
+ </div>
+ <button
                               type="button"
                               onClick={() => {
                                 sacredHaptics.lightTap();
@@ -3043,42 +3043,42 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                               title={isHi ? 'हाइलाइट हटाएं' : isPb ? 'ਹਟਾਓ' : 'Remove'}
                               aria-label="Remove highlight"
                             >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
+ <Trash2 className="w-3.5 h-3.5" />
+ </button>
+ </div>
                         );
                       })}
-                    </div>
+ </div>
                   )}
-                </div>
+ </div>
               )}
 
-            </div>
+ </div>
           )}
-        </div>
+ </div>
 
         {/* Strict Bottom Center Sacred Branding + Pinned Close Button */}
-        <div
+ <div
           style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.cardBorder }}
           className="border-t py-2.5 px-4 select-none shrink-0 flex items-center justify-between gap-3"
         >
-          <span
+ <span
             style={{ color: theme.sacredMaroon }}
             className="text-xs sm:text-sm font-semibold tracking-wider font-serif truncate"
           >
             {exactBottom}
-          </span>
-          <button
+ </span>
+ <button
             type="button"
             onClick={handleCloseModal}
             style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
             className="px-4 py-1.5 rounded-xl font-bold font-serif text-xs shadow-sm hover:opacity-90 transition cursor-pointer shrink-0"
           >
             {isPb ? 'ਬੰਦ ਕਰੋ' : isHi ? 'बंद करें' : 'Close'}
-          </button>
-        </div>
-      </div>
-    </div>
+ </button>
+ </div>
+ </div>
+ </div>
   );
 
   if (typeof document !== 'undefined' && (fullscreenTarget || document.body)) {

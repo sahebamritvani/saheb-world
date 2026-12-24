@@ -286,68 +286,68 @@ export const SatvikSankalpTracker: React.FC<SatvikSankalpTrackerProps> = ({
   const currentSakhi = MOTIVATIONAL_SAKHIS[sakhiIndex];
 
   return (
-    <div className="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 animate-fadeIn">
+ <div className="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 animate-fadeIn">
 
 
       {/* Hero Title */}
-      <div
+ <div
         style={{
           backgroundColor: isDarkMode ? '#231812' : '#FDF8EE',
           borderColor: '#D97706',
         }}
         className="rounded-3xl border-2 p-5 sm:p-7 shadow-md space-y-2"
       >
-        <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-[#6B1D1D] text-amber-300 flex items-center justify-center shrink-0">
-            <ShieldCheck className="w-6 h-6" />
-          </div>
-          <div>
-            <h1
+ <div className="flex items-center gap-3">
+ <div className="w-11 h-11 rounded-2xl bg-[#6B1D1D] text-amber-300 flex items-center justify-center shrink-0">
+ <ShieldCheck className="w-6 h-6" />
+ </div>
+ <div>
+ <h1
               style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
               className="text-xl sm:text-3xl font-serif font-black tracking-tight"
             >
               {ui.title}
-            </h1>
-            <p style={{ color: theme.textSecondary }} className="text-xs sm:text-sm font-serif mt-1 leading-relaxed">
+ </h1>
+ <p style={{ color: theme.textSecondary }} className="text-xs sm:text-sm font-serif mt-1 leading-relaxed">
               {ui.subtitle}
-            </p>
-          </div>
-        </div>
-      </div>
+ </p>
+ </div>
+ </div>
+ </div>
 
       {/* Live Day Counter + Vow Selector */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+ <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         {/* Live Counter Card */}
-        <div
+ <div
           className="lg:col-span-5 rounded-3xl p-6 shadow-md text-white flex flex-col justify-between space-y-5"
           style={{
             background: 'linear-gradient(135deg, #6B1D1D 0%, #8B2500 55%, #B45309 100%)',
           }}
         >
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-xs sm:text-sm font-serif font-bold text-amber-200 flex items-center gap-1.5">
-              <Flame className="w-4 h-4 text-amber-300" />
-              <span>{ui.liveCounterTitle}</span>
-            </span>
-            <span className="text-xs font-serif text-amber-100 tabular-nums">
+ <div className="flex items-center justify-between gap-2">
+ <span className="text-xs sm:text-sm font-serif font-bold text-amber-200 flex items-center gap-1.5">
+ <Flame className="w-4 h-4 text-amber-300" />
+ <span>{ui.liveCounterTitle}</span>
+ </span>
+ <span className="text-xs font-serif text-amber-100 tabular-nums">
               {ui.checkInsCount} {state.checkInDates.length}
-            </span>
-          </div>
+ </span>
+ </div>
 
-          <div className="text-center py-4 space-y-2">
-            <div className="text-6xl sm:text-7xl font-serif font-black tabular-nums tracking-tight text-amber-200">
+ <div className="text-center py-4 space-y-2">
+ <div className="text-6xl sm:text-7xl font-serif font-black tabular-nums tracking-tight text-amber-200">
               {daysCompleted}
-            </div>
-            <p className="text-base sm:text-lg font-serif font-bold text-white">
+ </div>
+ <p className="text-base sm:text-lg font-serif font-bold text-white">
               {ui.daysUnit}
-            </p>
-            <p className="text-xs font-serif text-amber-100/90">
+ </p>
+ <p className="text-xs font-serif text-amber-100/90">
               {VOW_OPTIONS.find((v) => v.id === state.selectedVow)?.title[language]}
-            </p>
-          </div>
+ </p>
+ </div>
 
-          <div className="space-y-2.5">
-            <button
+ <div className="space-y-2.5">
+ <button
               type="button"
               onClick={handleToggleTodayCheckIn}
               disabled={isCheckedInToday}
@@ -357,11 +357,11 @@ export const SatvikSankalpTracker: React.FC<SatvikSankalpTrackerProps> = ({
                   : 'bg-amber-400 hover:bg-amber-300 text-[#451A03] shadow-sm'
               }`}
             >
-              <CheckCircle2 className="w-4 h-4 shrink-0" />
-              <span>{isCheckedInToday ? ui.checkedInBtn : ui.checkInBtn}</span>
-            </button>
+ <CheckCircle2 className="w-4 h-4 shrink-0" />
+ <span>{isCheckedInToday ? ui.checkedInBtn : ui.checkInBtn}</span>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.lightTap();
@@ -372,32 +372,32 @@ export const SatvikSankalpTracker: React.FC<SatvikSankalpTrackerProps> = ({
               }}
               className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-black/20 hover:bg-black/30 text-amber-100 text-xs font-serif font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>{ui.resetStreak}</span>
-            </button>
-          </div>
-        </div>
+ <RotateCcw className="w-3.5 h-3.5" />
+ <span>{ui.resetStreak}</span>
+ </button>
+ </div>
+ </div>
 
         {/* Vow Selection & Date Picker */}
-        <div
+ <div
           style={{
             backgroundColor: isDarkMode ? '#1C1612' : '#FFFFFF',
             borderColor: theme.cardBorder,
           }}
           className="lg:col-span-7 rounded-3xl border p-5 sm:p-6 shadow-sm space-y-5 flex flex-col justify-between"
         >
-          <div className="space-y-3">
-            <h2
+ <div className="space-y-3">
+ <h2
               style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
               className="text-sm sm:text-base font-serif font-black"
             >
               {ui.chooseVow}
-            </h2>
-            <div className="space-y-2.5">
+ </h2>
+ <div className="space-y-2.5">
               {VOW_OPTIONS.map((vow) => {
                 const selected = state.selectedVow === vow.id;
                 return (
-                  <button
+ <button
                     key={vow.id}
                     type="button"
                     onClick={() => {
@@ -415,33 +415,33 @@ export const SatvikSankalpTracker: React.FC<SatvikSankalpTrackerProps> = ({
                     }}
                     className="w-full text-left p-3.5 rounded-2xl border-2 transition cursor-pointer flex items-start justify-between gap-3"
                   >
-                    <div className="space-y-1">
-                      <div className="text-sm font-serif font-black" style={{ color: selected ? (isDarkMode ? '#FDE68A' : '#6B1D1D') : theme.textPrimary }}>
+ <div className="space-y-1">
+ <div className="text-sm font-serif font-black" style={{ color: selected ? (isDarkMode ? '#FDE68A' : '#6B1D1D') : theme.textPrimary }}>
                         {vow.title[language]}
-                      </div>
-                      <p className="text-xs font-serif opacity-85" style={{ color: theme.textSecondary }}>
+ </div>
+ <p className="text-xs font-serif opacity-85" style={{ color: theme.textSecondary }}>
                         {vow.desc[language]}
-                      </p>
-                    </div>
+ </p>
+ </div>
                     {selected && <CheckCircle2 className="w-5 h-5 text-[#D97706] shrink-0 mt-0.5" />}
-                  </button>
+ </button>
                 );
               })}
-            </div>
-          </div>
+ </div>
+ </div>
 
           {/* Start Date Selector */}
-          <div className="space-y-2.5 pt-3 border-t" style={{ borderColor: theme.cardBorder }}>
-            <label
+ <div className="space-y-2.5 pt-3 border-t" style={{ borderColor: theme.cardBorder }}>
+ <label
               htmlFor="sankalp-start-date"
               style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
               className="text-sm font-serif font-black flex items-center gap-2"
             >
-              <Calendar className="w-4 h-4 text-[#D97706]" />
-              <span>{ui.startDateLabel}</span>
-            </label>
-            <div className="flex flex-col sm:flex-row gap-2.5">
-              <input
+ <Calendar className="w-4 h-4 text-[#D97706]" />
+ <span>{ui.startDateLabel}</span>
+ </label>
+ <div className="flex flex-col sm:flex-row gap-2.5">
+ <input
                 id="sankalp-start-date"
                 type="date"
                 max={todayIso}
@@ -458,7 +458,7 @@ export const SatvikSankalpTracker: React.FC<SatvikSankalpTrackerProps> = ({
                 }}
                 className="flex-1 min-h-[44px] px-3.5 py-2 rounded-xl border text-sm font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500/50"
               />
-              <button
+ <button
                 type="button"
                 onClick={() => {
                   sacredHaptics.mediumTap();
@@ -467,35 +467,35 @@ export const SatvikSankalpTracker: React.FC<SatvikSankalpTrackerProps> = ({
                 className="min-h-[44px] px-5 py-2 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white text-xs sm:text-sm font-serif font-bold transition cursor-pointer whitespace-nowrap"
               >
                 {ui.startToday}
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
+ </button>
+ </div>
+ </div>
+ </div>
+ </div>
 
       {/* Milestone Badges */}
-      <div
+ <div
         style={{
           backgroundColor: isDarkMode ? '#1C1612' : '#FFFFFF',
           borderColor: theme.cardBorder,
         }}
         className="rounded-3xl border p-5 sm:p-6 shadow-sm space-y-4"
       >
-        <div className="flex items-center gap-2">
-          <Award className="w-5 h-5 text-[#D97706]" />
-          <h2
+ <div className="flex items-center gap-2">
+ <Award className="w-5 h-5 text-[#D97706]" />
+ <h2
             style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
             className="text-base sm:text-lg font-serif font-black"
           >
             {ui.milestonesTitle}
-          </h2>
-        </div>
+ </h2>
+ </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+ <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {MILESTONES.map((m) => {
             const isUnlocked = daysCompleted >= m.days;
             return (
-              <div
+ <div
                 key={m.days}
                 style={{
                   backgroundColor: isUnlocked
@@ -507,49 +507,49 @@ export const SatvikSankalpTracker: React.FC<SatvikSankalpTrackerProps> = ({
                 }}
                 className="p-4 rounded-2xl border text-center space-y-2 flex flex-col justify-between"
               >
-                <div className="flex items-center justify-center">
+ <div className="flex items-center justify-center">
                   {isUnlocked ? (
-                    <Award className="w-7 h-7 text-[#D97706]" />
+ <Award className="w-7 h-7 text-[#D97706]" />
                   ) : (
-                    <Lock className="w-6 h-6 opacity-40" style={{ color: theme.textSecondary }} />
+ <Lock className="w-6 h-6 opacity-40" style={{ color: theme.textSecondary }} />
                   )}
-                </div>
-                <div className="space-y-1">
-                  <div
+ </div>
+ <div className="space-y-1">
+ <div
                     style={{ color: isUnlocked ? (isDarkMode ? '#FDE68A' : '#6B1D1D') : theme.textPrimary }}
                     className="text-base font-serif font-black tabular-nums"
                   >
                     {m.label[language]}
-                  </div>
-                  <div
+ </div>
+ <div
                     style={{ color: theme.textSecondary }}
                     className="text-xs font-serif leading-snug"
                   >
                     {m.title[language]}
-                  </div>
-                </div>
-                <div
+ </div>
+ </div>
+ <div
                   className={`text-[11px] font-serif font-bold ${
                     isUnlocked ? 'text-emerald-700 dark:text-emerald-300' : 'opacity-65'
                   }`}
                 >
                   {isUnlocked ? `✓ ${ui.unlocked}` : ui.locked}
-                </div>
-              </div>
+ </div>
+ </div>
             );
           })}
-        </div>
-      </div>
+ </div>
+ </div>
 
       {/* Daily Motivational Kabir Sakhi */}
-      <UnifiedDohaCard
+ <UnifiedDohaCard
         id={`satvik-sakhi-${sakhiIndex}`}
         badgeLabel={ui.dailySakhiTitle}
         text={currentSakhi.verse}
         meaning={currentSakhi.meaning}
         language={language}
         footerExtra={
-          <button
+ <button
             type="button"
             onClick={() => {
               sacredHaptics.lightTap();
@@ -562,11 +562,11 @@ export const SatvikSankalpTracker: React.FC<SatvikSankalpTrackerProps> = ({
             }}
             className="ml-auto px-3 py-1.5 rounded-xl border text-xs font-serif font-bold flex items-center gap-1 cursor-pointer hover:brightness-95"
           >
-            <span>{ui.nextSakhi}</span>
-            <ChevronRight className="w-3.5 h-3.5" />
-          </button>
+ <span>{ui.nextSakhi}</span>
+ <ChevronRight className="w-3.5 h-3.5" />
+ </button>
         }
       />
-    </div>
+ </div>
   );
 };

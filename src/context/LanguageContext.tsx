@@ -236,7 +236,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode; initialLang
   }, [language, isInspectKeyOverlayActive]);
 
   return (
-    <LanguageContext.Provider 
+ <LanguageContext.Provider 
       value={{ 
         language, 
         setLanguage, 
@@ -248,7 +248,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode; initialLang
       }}
     >
       {children}
-    </LanguageContext.Provider>
+ </LanguageContext.Provider>
   );
 };
 

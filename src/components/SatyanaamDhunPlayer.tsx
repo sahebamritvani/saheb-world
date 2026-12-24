@@ -911,7 +911,7 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
   const isAnyPlaying = isSynthPlaying || isCustomPlaying;
 
   return (
-    <div
+ <div
       id="satyanaam-dhun-player-card"
       style={{
         backgroundColor: theme.cardBg,
@@ -921,7 +921,7 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
       className="rounded-3xl border-2 shadow-2xl p-4 sm:p-7 relative overflow-hidden transition-all duration-300"
     >
       {isAdmin && (
-        <input
+ <input
           ref={fileInputRef}
           type="file"
           accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.webm"
@@ -932,7 +932,7 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
 
       {/* Radiant Glow in Background during Playback */}
       {isAnyPlaying && (
-        <div
+ <div
           style={{ backgroundColor: theme.accentGoldLight }}
           className="absolute -inset-10 blur-3xl opacity-35 pointer-events-none animate-pulse duration-1000"
         />
@@ -940,34 +940,34 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
 
       {/* Toast Notification */}
       {toastMessage && (
-        <div
+ <div
           style={{ backgroundColor: theme.stepActiveBg, color: theme.sacredMaroon }}
           className="absolute top-3 left-1/2 -translate-x-1/2 z-30 py-1.5 px-4 rounded-full text-xs font-bold border border-amber-400/40 shadow-lg flex items-center gap-2 animate-fadeIn"
         >
-          <Sparkles className="w-3.5 h-3.5 text-amber-600 animate-spin" />
-          <span>{toastMessage}</span>
-        </div>
+ <Sparkles className="w-3.5 h-3.5 text-amber-600 animate-spin" />
+ <span>{toastMessage}</span>
+ </div>
       )}
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pb-4 border-b border-amber-400/20">
-        <div className="text-center sm:text-left">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 mb-1">
-            <Radio className={`w-3.5 h-3.5 ${isAnyPlaying ? 'text-amber-600 animate-pulse' : 'text-stone-400'}`} />
-            <span>{isAnyPlaying ? t.playingBadge : t.pausedBadge}</span>
-          </div>
-          <h2 className="text-xl sm:text-2xl font-bold font-serif tracking-wide" style={{ color: theme.sacredMaroon }}>
+ <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pb-4 border-b border-amber-400/20">
+ <div className="text-center sm:text-left">
+ <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 mb-1">
+ <Radio className={`w-3.5 h-3.5 ${isAnyPlaying ? 'text-amber-600 animate-pulse' : 'text-stone-400'}`} />
+ <span>{isAnyPlaying ? t.playingBadge : t.pausedBadge}</span>
+ </div>
+ <h2 className="text-xl sm:text-2xl font-bold font-serif tracking-wide" style={{ color: theme.sacredMaroon }}>
             {t.title}
-          </h2>
-          <p className="text-xs sm:text-sm mt-0.5" style={{ color: theme.textSecondary }}>
+ </h2>
+ <p className="text-xs sm:text-sm mt-0.5" style={{ color: theme.textSecondary }}>
             {t.subtitle}
-          </p>
-        </div>
+ </p>
+ </div>
 
         {/* Header Actions (Admin-Only Upload & Close) */}
-        <div className="flex items-center gap-2">
+ <div className="flex items-center gap-2">
           {isAdmin && (
-            <button
+ <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={isUploading}
@@ -977,17 +977,17 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
               }}
               className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-md flex items-center gap-2 hover:opacity-90 active:scale-95 transition cursor-pointer"
             >
-              <Upload className={`w-4 h-4 ${isUploading ? 'animate-spin' : ''}`} />
-              <span>{isUploading ? t.uploading : t.uploadBtn}</span>
-            </button>
+ <Upload className={`w-4 h-4 ${isUploading ? 'animate-spin' : ''}`} />
+ <span>{isUploading ? t.uploading : t.uploadBtn}</span>
+ </button>
           )}
 
-        </div>
-      </div>
+ </div>
+ </div>
 
       {/* Mode Switcher Tabs (3 Distinct Modes: Synth, Tracks, Playlist) */}
-      <div className="flex items-center justify-center p-1.5 rounded-2xl bg-black/5 dark:bg-white/5 my-5 max-w-xl mx-auto border border-amber-400/20 gap-1">
-        <button
+ <div className="flex items-center justify-center p-1.5 rounded-2xl bg-black/5 dark:bg-white/5 my-5 max-w-xl mx-auto border border-amber-400/20 gap-1">
+ <button
           type="button"
           onClick={() => {
             sacredHaptics.lightTap();
@@ -999,11 +999,11 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
               : 'text-stone-600 dark:text-stone-300 hover:text-amber-600'
           }`}
         >
-          <Sparkles className="w-4 h-4 shrink-0" />
-          <span className="truncate">{t.synthTab}</span>
-        </button>
+ <Sparkles className="w-4 h-4 shrink-0" />
+ <span className="truncate">{t.synthTab}</span>
+ </button>
 
-        <button
+ <button
           type="button"
           onClick={() => {
             sacredHaptics.lightTap();
@@ -1015,16 +1015,16 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
               : 'text-stone-600 dark:text-stone-300 hover:text-amber-600'
           }`}
         >
-          <Music className="w-4 h-4 shrink-0" />
-          <span className="truncate">{t.customTab}</span>
+ <Music className="w-4 h-4 shrink-0" />
+ <span className="truncate">{t.customTab}</span>
           {allDhunTracks.length > 0 && (
-            <span className="px-1.5 py-0.2 text-[10px] bg-stone-950 text-amber-200 rounded-full font-black shrink-0">
+ <span className="px-1.5 py-0.2 text-[10px] bg-stone-950 text-amber-200 rounded-full font-black shrink-0">
               {allDhunTracks.length}
-            </span>
+ </span>
           )}
-        </button>
+ </button>
 
-        <button
+ <button
           type="button"
           onClick={() => {
             sacredHaptics.lightTap();
@@ -1036,35 +1036,35 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
               : 'text-stone-600 dark:text-stone-300 hover:text-amber-600'
           }`}
         >
-          <ListMusic className="w-4 h-4 shrink-0" />
-          <span className="truncate">{t.playlistTab}</span>
+ <ListMusic className="w-4 h-4 shrink-0" />
+ <span className="truncate">{t.playlistTab}</span>
           {playlists.length > 0 && (
-            <span className="px-1.5 py-0.2 text-[10px] bg-amber-700 text-white rounded-full font-black shrink-0">
+ <span className="px-1.5 py-0.2 text-[10px] bg-amber-700 text-white rounded-full font-black shrink-0">
               {playlists.length}
-            </span>
+ </span>
           )}
-        </button>
-      </div>
+ </button>
+ </div>
 
       {/* Main Controls Body */}
       {activeMode === 'synth' && (
         /* --- MODE 1: Synthesized Web Audio API Satyanaam Resonance --- */
-        <div className="space-y-6 py-2 text-center">
+ <div className="space-y-6 py-2 text-center">
           {/* Animated Mandala Visualizer */}
-          <div className="relative w-36 h-36 sm:w-44 sm:h-44 mx-auto flex items-center justify-center">
-            <div
+ <div className="relative w-36 h-36 sm:w-44 sm:h-44 mx-auto flex items-center justify-center">
+ <div
               className={`absolute inset-0 rounded-full border-2 border-amber-400/40 transition-all duration-1000 ${
                 isSynthPlaying ? 'scale-110 border-amber-500 animate-ping opacity-30' : ''
               }`}
             />
-            <div
+ <div
               className={`absolute inset-2 rounded-full border border-dashed border-amber-500/50 ${
                 isSynthPlaying ? 'animate-spin' : ''
               }`}
               style={{ animationDuration: '20s' }}
             />
             
-            <button
+ <button
               type="button"
               onClick={handleToggleSynth}
               style={{
@@ -1075,27 +1075,27 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
               aria-label={isSynthPlaying ? 'Pause Dhun' : 'Play Dhun'}
             >
               {isSynthPlaying ? (
-                <Pause className="w-10 h-10 sm:w-12 sm:h-12 drop-shadow-md" />
+ <Pause className="w-10 h-10 sm:w-12 sm:h-12 drop-shadow-md" />
               ) : (
-                <Play className="w-10 h-10 sm:w-12 sm:h-12 translate-x-1 drop-shadow-md" />
+ <Play className="w-10 h-10 sm:w-12 sm:h-12 translate-x-1 drop-shadow-md" />
               )}
-            </button>
-          </div>
+ </button>
+ </div>
 
-          <div className="space-y-1">
-            <h3 className="text-base sm:text-lg font-bold font-serif whitespace-nowrap overflow-hidden text-ellipsis px-1" style={{ color: theme.sacredMaroon }}>
+ <div className="space-y-1">
+ <h3 className="text-base sm:text-lg font-bold font-serif whitespace-nowrap overflow-hidden text-ellipsis px-1" style={{ color: theme.sacredMaroon }}>
               {t.synthSimranTitle}
-            </h3>
-            <p className="text-xs sm:text-sm max-w-md mx-auto" style={{ color: theme.textSecondary }}>
+ </h3>
+ <p className="text-xs sm:text-sm max-w-md mx-auto" style={{ color: theme.textSecondary }}>
               {t.synthDesc}
-            </p>
-          </div>
+ </p>
+ </div>
 
           {/* Controls Panel */}
-          <div className="max-w-md mx-auto p-4 rounded-2xl border border-amber-400/20 bg-black/5 dark:bg-white/5 space-y-4 text-left">
+ <div className="max-w-md mx-auto p-4 rounded-2xl border border-amber-400/20 bg-black/5 dark:bg-white/5 space-y-4 text-left">
             {/* Master Volume */}
-            <div className="flex items-center gap-3">
-              <button
+ <div className="flex items-center gap-3">
+ <button
                 type="button"
                 onClick={() => {
                   const newVol = synthVolume > 0 ? 0 : 0.6;
@@ -1105,8 +1105,8 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                 className="text-amber-600 dark:text-amber-400 cursor-pointer"
               >
                 {synthVolume === 0 ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
-              </button>
-              <input
+ </button>
+ <input
                 type="range"
                 min="0"
                 max="1"
@@ -1119,17 +1119,17 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                 }}
                 className="w-full accent-amber-500 cursor-pointer h-2 bg-stone-200 dark:bg-stone-700 rounded-lg"
               />
-              <span className="text-xs font-bold w-10 text-right font-mono" style={{ color: theme.textMuted }}>
+ <span className="text-xs font-bold w-10 text-right font-mono" style={{ color: theme.textMuted }}>
                 {Math.round(synthVolume * 100)}%
-              </span>
-            </div>
+ </span>
+ </div>
 
             {/* Vocal Chant Toggle */}
-            <div className="flex items-center justify-between pt-1 border-t border-amber-400/20">
-              <span className="text-xs font-bold" style={{ color: theme.textPrimary }}>
+ <div className="flex items-center justify-between pt-1 border-t border-amber-400/20">
+ <span className="text-xs font-bold" style={{ color: theme.textPrimary }}>
                 {t.vocalToggle}
-              </span>
-              <button
+ </span>
+ <button
                 type="button"
                 onClick={() => {
                   const newState = satyanaamAudio.toggleVocalChant();
@@ -1142,32 +1142,32 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                 }`}
               >
                 {vocalEnabled ? t.vocalOn : t.vocalOff}
-              </button>
-            </div>
+ </button>
+ </div>
 
             {/* Sound Layer Mixer Toggle */}
-            <div className="pt-2 border-t border-amber-400/20">
-              <button
+ <div className="pt-2 border-t border-amber-400/20">
+ <button
                 type="button"
                 onClick={() => setShowMixer(!showMixer)}
                 className="w-full py-2 px-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/30 flex items-center justify-between text-xs font-bold transition cursor-pointer"
               >
-                <div className="flex items-center gap-2">
-                  <Sliders className="w-3.5 h-3.5 text-amber-600" />
-                  <span>{t.mixerTitle}</span>
-                </div>
-                <span>{showMixer ? '▲' : '▼'}</span>
-              </button>
+ <div className="flex items-center gap-2">
+ <Sliders className="w-3.5 h-3.5 text-amber-600" />
+ <span>{t.mixerTitle}</span>
+ </div>
+ <span>{showMixer ? '▲' : '▼'}</span>
+ </button>
 
               {showMixer && (
-                <div className="mt-3 space-y-3 p-3 rounded-xl bg-black/10 dark:bg-white/5 border border-amber-500/20 text-xs">
+ <div className="mt-3 space-y-3 p-3 rounded-xl bg-black/10 dark:bg-white/5 border border-amber-500/20 text-xs">
                   {/* Swarmandal */}
-                  <div className="space-y-1">
-                    <div className="flex justify-between font-medium">
-                      <span>{t.swarmandal}</span>
-                      <span className="font-mono text-amber-600">{soundMix.swarmandal}%</span>
-                    </div>
-                    <input
+ <div className="space-y-1">
+ <div className="flex justify-between font-medium">
+ <span>{t.swarmandal}</span>
+ <span className="font-mono text-amber-600">{soundMix.swarmandal}%</span>
+ </div>
+ <input
                       type="range"
                       min="0"
                       max="100"
@@ -1175,15 +1175,15 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                       onChange={(e) => handleSoundMixChange('swarmandal', parseInt(e.target.value))}
                       className="w-full accent-amber-500 h-1.5 bg-stone-300 dark:bg-stone-700 rounded-lg cursor-pointer"
                     />
-                  </div>
+ </div>
 
                   {/* Veena */}
-                  <div className="space-y-1">
-                    <div className="flex justify-between font-medium">
-                      <span>{t.veena}</span>
-                      <span className="font-mono text-amber-600">{soundMix.veena}%</span>
-                    </div>
-                    <input
+ <div className="space-y-1">
+ <div className="flex justify-between font-medium">
+ <span>{t.veena}</span>
+ <span className="font-mono text-amber-600">{soundMix.veena}%</span>
+ </div>
+ <input
                       type="range"
                       min="0"
                       max="100"
@@ -1191,15 +1191,15 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                       onChange={(e) => handleSoundMixChange('veena', parseInt(e.target.value))}
                       className="w-full accent-amber-500 h-1.5 bg-stone-300 dark:bg-stone-700 rounded-lg cursor-pointer"
                     />
-                  </div>
+ </div>
 
                   {/* Vocal */}
-                  <div className="space-y-1">
-                    <div className="flex justify-between font-medium">
-                      <span>{t.vocalMix}</span>
-                      <span className="font-mono text-amber-600">{soundMix.vocal}%</span>
-                    </div>
-                    <input
+ <div className="space-y-1">
+ <div className="flex justify-between font-medium">
+ <span>{t.vocalMix}</span>
+ <span className="font-mono text-amber-600">{soundMix.vocal}%</span>
+ </div>
+ <input
                       type="range"
                       min="0"
                       max="100"
@@ -1207,15 +1207,15 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                       onChange={(e) => handleSoundMixChange('vocal', parseInt(e.target.value))}
                       className="w-full accent-amber-500 h-1.5 bg-stone-300 dark:bg-stone-700 rounded-lg cursor-pointer"
                     />
-                  </div>
+ </div>
 
                   {/* Chime */}
-                  <div className="space-y-1">
-                    <div className="flex justify-between font-medium">
-                      <span>{t.chime}</span>
-                      <span className="font-mono text-amber-600">{soundMix.chime}%</span>
-                    </div>
-                    <input
+ <div className="space-y-1">
+ <div className="flex justify-between font-medium">
+ <span>{t.chime}</span>
+ <span className="font-mono text-amber-600">{soundMix.chime}%</span>
+ </div>
+ <input
                       type="range"
                       min="0"
                       max="100"
@@ -1223,15 +1223,15 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                       onChange={(e) => handleSoundMixChange('chime', parseInt(e.target.value))}
                       className="w-full accent-amber-500 h-1.5 bg-stone-300 dark:bg-stone-700 rounded-lg cursor-pointer"
                     />
-                  </div>
+ </div>
 
                   {/* Flute */}
-                  <div className="space-y-1">
-                    <div className="flex justify-between font-medium">
-                      <span>{t.flute}</span>
-                      <span className="font-mono text-amber-600">{soundMix.flute}%</span>
-                    </div>
-                    <input
+ <div className="space-y-1">
+ <div className="flex justify-between font-medium">
+ <span>{t.flute}</span>
+ <span className="font-mono text-amber-600">{soundMix.flute}%</span>
+ </div>
+ <input
                       type="range"
                       min="0"
                       max="100"
@@ -1239,15 +1239,15 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                       onChange={(e) => handleSoundMixChange('flute', parseInt(e.target.value))}
                       className="w-full accent-amber-500 h-1.5 bg-stone-300 dark:bg-stone-700 rounded-lg cursor-pointer"
                     />
-                  </div>
+ </div>
 
                   {/* Nature */}
-                  <div className="space-y-1">
-                    <div className="flex justify-between font-medium">
-                      <span>{t.nature}</span>
-                      <span className="font-mono text-amber-600">{soundMix.nature}%</span>
-                    </div>
-                    <input
+ <div className="space-y-1">
+ <div className="flex justify-between font-medium">
+ <span>{t.nature}</span>
+ <span className="font-mono text-amber-600">{soundMix.nature}%</span>
+ </div>
+ <input
                       type="range"
                       min="0"
                       max="100"
@@ -1255,31 +1255,31 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                       onChange={(e) => handleSoundMixChange('nature', parseInt(e.target.value))}
                       className="w-full accent-amber-500 h-1.5 bg-stone-300 dark:bg-stone-700 rounded-lg cursor-pointer"
                     />
-                  </div>
-                </div>
+ </div>
+ </div>
               )}
-            </div>
-          </div>
-        </div>
+ </div>
+ </div>
+ </div>
       )}
 
       {/* MODE 2: Custom Tracks Library */}
       {activeMode === 'custom' && (
-        <div className="space-y-6 py-2">
+ <div className="space-y-6 py-2">
           {allDhunTracks.length === 0 ? (
             /* Empty state for custom uploads (Admin-Only upload trigger) */
-            <div 
+ <div 
               onClick={isAdmin ? () => fileInputRef.current?.click() : undefined}
               className={`text-center p-8 rounded-2xl border-2 border-dashed border-amber-400/40 bg-black/5 dark:bg-white/5 transition space-y-3 ${isAdmin ? 'cursor-pointer hover:border-amber-500' : ''}`}
             >
-              <div className="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center mx-auto text-amber-600">
-                <Disc className={`w-8 h-8 ${isAdmin ? 'animate-spin duration-3000' : ''}`} />
-              </div>
-              <div className="space-y-1">
-                <h3 className="text-base font-bold font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center mx-auto text-amber-600">
+ <Disc className={`w-8 h-8 ${isAdmin ? 'animate-spin duration-3000' : ''}`} />
+ </div>
+ <div className="space-y-1">
+ <h3 className="text-base font-bold font-serif" style={{ color: theme.sacredMaroon }}>
                   {t.noCustomTitle}
-                </h3>
-                <p className="text-xs max-w-sm mx-auto" style={{ color: theme.textSecondary }}>
+ </h3>
+ <p className="text-xs max-w-sm mx-auto" style={{ color: theme.textSecondary }}>
                   {isAdmin
                     ? t.noCustomSubtitle
                     : (language === 'pb'
@@ -1287,45 +1287,45 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                         : language === 'en'
                         ? 'Sacred Satyanaam Dhun tracks will appear here.'
                         : 'यहाँ पावन सत्यनाम धुन संग्रह उपलब्ध होगा। मुख्य धुन प्लेयर से आनंद लें।')}
-                </p>
-              </div>
+ </p>
+ </div>
               {isAdmin && (
-                <button
+ <button
                   type="button"
                   className="px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-stone-950 shadow-md inline-flex items-center gap-2 cursor-pointer"
                 >
-                  <Upload className="w-4 h-4" />
-                  <span>{t.uploadBtn}</span>
-                </button>
+ <Upload className="w-4 h-4" />
+ <span>{t.uploadBtn}</span>
+ </button>
               )}
-            </div>
+ </div>
           ) : (
             /* Active Custom Track Player UI */
-            <div className="space-y-5">
+ <div className="space-y-5">
               {/* Active Playing Track Banner */}
-              <div className="p-4 rounded-2xl border-2 border-amber-400/30 bg-amber-500/5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-inner">
-                <div className="flex items-center gap-3 text-center sm:text-left">
-                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-amber-600 bg-amber-500/20 border border-amber-500/40 ${isCustomPlaying ? 'animate-bounce' : ''}`}>
-                    <Music className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-widest flex items-center justify-center sm:justify-start gap-2">
-                      <span>{t.selectedDhun}</span>
+ <div className="p-4 rounded-2xl border-2 border-amber-400/30 bg-amber-500/5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-inner">
+ <div className="flex items-center gap-3 text-center sm:text-left">
+ <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-amber-600 bg-amber-500/20 border border-amber-500/40 ${isCustomPlaying ? 'animate-bounce' : ''}`}>
+ <Music className="w-6 h-6" />
+ </div>
+ <div>
+ <div className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-widest flex items-center justify-center sm:justify-start gap-2">
+ <span>{t.selectedDhun}</span>
                       {selectedTrack && pinnedMap[selectedTrack.id] && (
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold normal-case tracking-normal inline-flex items-center gap-1">
-                          <CheckCircle2 className="w-3 h-3" /> ऑफ़लाइन उपलब्ध ({formatAudioSize(pinnedMap[selectedTrack.id].sizeBytes)})
-                        </span>
+ <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold normal-case tracking-normal inline-flex items-center gap-1">
+ <CheckCircle2 className="w-3 h-3" /> ऑफ़लाइन उपलब्ध ({formatAudioSize(pinnedMap[selectedTrack.id].sizeBytes)})
+ </span>
                       )}
-                    </div>
-                    <div className="text-base font-bold font-serif line-clamp-1" style={{ color: theme.sacredMaroon }}>
+ </div>
+ <div className="text-base font-bold font-serif line-clamp-1" style={{ color: theme.sacredMaroon }}>
                       {selectedTrack?.title || t.selectedDhun}
-                    </div>
-                  </div>
-                </div>
+ </div>
+ </div>
+ </div>
 
-                <div className="flex items-center gap-2.5 flex-shrink-0">
+ <div className="flex items-center gap-2.5 flex-shrink-0">
                   {selectedTrack && (selectedTrack as DhunTrack & { isCloud?: boolean }).isCloud && selectedTrack.dataUrl && (
-                    <button
+ <button
                       type="button"
                       onClick={(e) => handleTogglePinOffline(e, selectedTrack)}
                       disabled={pinProgress[selectedTrack.id] !== undefined}
@@ -1336,26 +1336,26 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                       }`}
                     >
                       {pinProgress[selectedTrack.id] !== undefined ? (
-                        <>
-                          <Loader2 className="w-4 h-4 animate-spin" />
-                          <span>{pinProgress[selectedTrack.id]}%</span>
-                        </>
+ <>
+ <Loader2 className="w-4 h-4 animate-spin" />
+ <span>{pinProgress[selectedTrack.id]}%</span>
+ </>
                       ) : pinnedMap[selectedTrack.id] ? (
-                        <>
-                          <Pin className="w-4 h-4" />
-                          <span>ऑफ़लाइन सेव</span>
-                        </>
+ <>
+ <Pin className="w-4 h-4" />
+ <span>ऑफ़लाइन सेव</span>
+ </>
                       ) : (
-                        <>
-                          <Download className="w-4 h-4" />
-                          <span>ऑफ़लाइन डाउनलोड</span>
-                        </>
+ <>
+ <Download className="w-4 h-4" />
+ <span>ऑफ़लाइन डाउनलोड</span>
+ </>
                       )}
-                    </button>
+ </button>
                   )}
 
                   {/* Main Play/Pause Button */}
-                  <button
+ <button
                     type="button"
                     onClick={handleToggleCustom}
                     style={{
@@ -1365,17 +1365,17 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                     className="w-14 h-14 rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition cursor-pointer flex-shrink-0"
                   >
                     {isCustomPlaying ? (
-                      <Pause className="w-7 h-7" />
+ <Pause className="w-7 h-7" />
                     ) : (
-                      <Play className="w-7 h-7 translate-x-0.5" />
+ <Play className="w-7 h-7 translate-x-0.5" />
                     )}
-                  </button>
-                </div>
-              </div>
+ </button>
+ </div>
+ </div>
 
               {/* Progress Seeker Bar */}
-              <div className="space-y-1">
-                <input
+ <div className="space-y-1">
+ <input
                   type="range"
                   min="0"
                   max={customDuration || 100}
@@ -1383,18 +1383,18 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                   onChange={handleSeek}
                   className="w-full accent-amber-500 h-2 rounded-lg bg-stone-200 dark:bg-stone-700 cursor-pointer"
                 />
-                <div className="flex justify-between text-xs font-mono" style={{ color: theme.textMuted }}>
-                  <span>{formatTime(customCurrentTime)}</span>
-                  <span>{formatTime(customDuration)}</span>
-                </div>
-              </div>
+ <div className="flex justify-between text-xs font-mono" style={{ color: theme.textMuted }}>
+ <span>{formatTime(customCurrentTime)}</span>
+ <span>{formatTime(customDuration)}</span>
+ </div>
+ </div>
 
               {/* Volume & Loop Controls */}
-              <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl border border-amber-400/20 bg-black/5 dark:bg-white/5">
+ <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl border border-amber-400/20 bg-black/5 dark:bg-white/5">
                 {/* Volume Slider */}
-                <div className="flex items-center gap-2 flex-1 min-w-[140px]">
-                  <Volume2 className="w-4 h-4 text-amber-600" />
-                  <input
+ <div className="flex items-center gap-2 flex-1 min-w-[140px]">
+ <Volume2 className="w-4 h-4 text-amber-600" />
+ <input
                     type="range"
                     min="0"
                     max="1"
@@ -1403,11 +1403,11 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                     onChange={(e) => setCustomVolume(parseFloat(e.target.value))}
                     className="w-full accent-amber-500 h-1.5 rounded-lg bg-stone-300 dark:bg-stone-700 cursor-pointer"
                   />
-                  <span className="text-xs font-mono font-bold">{Math.round(customVolume * 100)}%</span>
-                </div>
+ <span className="text-xs font-mono font-bold">{Math.round(customVolume * 100)}%</span>
+ </div>
 
                 {/* Loop Toggle */}
-                <button
+ <button
                   type="button"
                   onClick={() => setIsLooping(!isLooping)}
                   className={`px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
@@ -1416,23 +1416,23 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                       : 'bg-stone-200 dark:bg-stone-800 text-stone-600 dark:text-stone-300'
                   }`}
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  <span>{t.loop}</span>
-                </button>
-              </div>
+ <RotateCcw className="w-3.5 h-3.5" />
+ <span>{t.loop}</span>
+ </button>
+ </div>
 
               {/* Custom Track List with Track-level gain slider */}
-              <div className="space-y-2">
-                <div className="text-xs font-bold uppercase tracking-wider px-1 flex items-center justify-between" style={{ color: theme.textMuted }}>
-                  <span>{t.savedList} ({allDhunTracks.length})</span>
-                  <span>{t.trackGain}</span>
-                </div>
-                <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1">
+ <div className="space-y-2">
+ <div className="text-xs font-bold uppercase tracking-wider px-1 flex items-center justify-between" style={{ color: theme.textMuted }}>
+ <span>{t.savedList} ({allDhunTracks.length})</span>
+ <span>{t.trackGain}</span>
+ </div>
+ <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1">
                   {allDhunTracks.map((tr) => {
                     const isSelected = selectedTrack?.id === tr.id;
                     const gainVal = tr.customGain !== undefined ? tr.customGain : 1;
                     return (
-                      <div
+ <div
                         key={tr.id}
                         onClick={() => {
                           setSelectedTrack(tr);
@@ -1444,16 +1444,16 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                             : 'bg-black/5 dark:bg-white/5 border-transparent hover:border-amber-400/40'
                         }`}
                       >
-                        <div className="flex items-center gap-2.5 min-w-0 flex-1">
+ <div className="flex items-center gap-2.5 min-w-0 flex-1">
                           {tr.isCloud ? (
-                            <Cloud className={`w-4 h-4 flex-shrink-0 ${isSelected ? 'text-emerald-600' : 'text-emerald-500/70'}`} />
+ <Cloud className={`w-4 h-4 flex-shrink-0 ${isSelected ? 'text-emerald-600' : 'text-emerald-500/70'}`} />
                           ) : (
-                            <Music className={`w-4 h-4 flex-shrink-0 ${isSelected ? 'text-amber-600' : 'text-stone-400'}`} />
+ <Music className={`w-4 h-4 flex-shrink-0 ${isSelected ? 'text-amber-600' : 'text-stone-400'}`} />
                           )}
                           
                           {isAdmin && editingTrackId === tr.id && !tr.isCloud ? (
-                            <div className="flex items-center gap-1.5 flex-1" onClick={(e) => e.stopPropagation()}>
-                              <input
+ <div className="flex items-center gap-1.5 flex-1" onClick={(e) => e.stopPropagation()}>
+ <input
                                 type="text"
                                 value={editingTitle}
                                 onChange={(e) => setEditingTitle(e.target.value)}
@@ -1464,15 +1464,15 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                                 }}
                                 className="w-full text-xs font-bold px-2 py-1 rounded-md border border-amber-500 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 outline-none"
                               />
-                              <button
+ <button
                                 type="button"
                                 onClick={(e) => handleSaveRename(e, tr.id)}
                                 className="p-1 rounded bg-amber-500 text-stone-950 hover:bg-amber-600 transition"
                                 title="Save Title"
                               >
-                                <Check className="w-3.5 h-3.5" />
-                              </button>
-                              <button
+ <Check className="w-3.5 h-3.5" />
+ </button>
+ <button
                                 type="button"
                                 onClick={(e) => {
                                   e.stopPropagation();
@@ -1481,21 +1481,21 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                                 className="p-1 rounded text-stone-400 hover:text-stone-600"
                                 title="Cancel"
                               >
-                                <X className="w-3.5 h-3.5" />
-                              </button>
-                            </div>
+ <X className="w-3.5 h-3.5" />
+ </button>
+ </div>
                           ) : (
-                            <span className="text-xs font-bold truncate" style={{ color: theme.textPrimary }}>
+ <span className="text-xs font-bold truncate" style={{ color: theme.textPrimary }}>
                               {tr.title}
-                            </span>
+ </span>
                           )}
-                        </div>
+ </div>
 
                         {/* Individual Track Gain Slider & Admin-Only Actions */}
-                        <div className="flex items-center gap-2 flex-shrink-0 self-end sm:self-auto" onClick={(e) => e.stopPropagation()}>
-                          <div className="flex items-center gap-1 bg-black/5 dark:bg-white/5 px-2 py-0.5 rounded-lg border border-amber-500/20">
-                            <span className="text-[10px] font-mono text-amber-600">Vol:</span>
-                            <input
+ <div className="flex items-center gap-2 flex-shrink-0 self-end sm:self-auto" onClick={(e) => e.stopPropagation()}>
+ <div className="flex items-center gap-1 bg-black/5 dark:bg-white/5 px-2 py-0.5 rounded-lg border border-amber-500/20">
+ <span className="text-[10px] font-mono text-amber-600">Vol:</span>
+ <input
                               type="range"
                               min="0"
                               max="1"
@@ -1505,13 +1505,13 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                               className="w-16 accent-amber-500 h-1 bg-stone-300 dark:bg-stone-700 rounded-lg cursor-pointer"
                               title="Track Specific Volume"
                             />
-                            <span className="text-[10px] font-mono w-6 text-right">{Math.round(gainVal * 100)}%</span>
-                          </div>
+ <span className="text-[10px] font-mono w-6 text-right">{Math.round(gainVal * 100)}%</span>
+ </div>
 
                           {editingTrackId !== tr.id && (
-                            <div className="flex items-center gap-1 flex-shrink-0">
+ <div className="flex items-center gap-1 flex-shrink-0">
                               {tr.isCloud && tr.dataUrl && (
-                                <button
+ <button
                                   type="button"
                                   onClick={(e) => handleTogglePinOffline(e, tr)}
                                   disabled={pinProgress[tr.id] !== undefined}
@@ -1523,147 +1523,147 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                                   title={pinnedMap[tr.id] ? 'ऑफ़लाइन कैश हटाएँ' : 'बिना इंटरनेट सुनने हेतु डाउनलोड करें'}
                                 >
                                   {pinProgress[tr.id] !== undefined ? (
-                                    <>
-                                      <Loader2 className="w-3 h-3 animate-spin" />
-                                      <span>{pinProgress[tr.id]}%</span>
-                                    </>
+ <>
+ <Loader2 className="w-3 h-3 animate-spin" />
+ <span>{pinProgress[tr.id]}%</span>
+ </>
                                   ) : pinnedMap[tr.id] ? (
-                                    <>
-                                      <Pin className="w-3 h-3" />
-                                      <span>✓ ऑफ़लाइन</span>
-                                    </>
+ <>
+ <Pin className="w-3 h-3" />
+ <span>✓ ऑफ़लाइन</span>
+ </>
                                   ) : (
-                                    <>
-                                      <Download className="w-3 h-3" />
-                                      <span>सेव</span>
-                                    </>
+ <>
+ <Download className="w-3 h-3" />
+ <span>सेव</span>
+ </>
                                   )}
-                                </button>
+ </button>
                               )}
                               {isSelected && isCustomPlaying && (
-                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500 text-stone-950 animate-pulse">
+ <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500 text-stone-950 animate-pulse">
                                   {t.playingText}
-                                </span>
+ </span>
                               )}
                               {isAdmin && !tr.isCloud && (
-                                <button
+ <button
                                   type="button"
                                   onClick={(e) => handleStartRename(e, tr)}
                                   className="p-1 rounded-lg hover:text-amber-600 text-stone-400 transition cursor-pointer"
                                   title="नाम बदलें (Rename)"
                                 >
-                                  <Edit2 className="w-3.5 h-3.5" />
-                                </button>
+ <Edit2 className="w-3.5 h-3.5" />
+ </button>
                               )}
                               {isAdmin && (
-                                <button
+ <button
                                   type="button"
                                   onClick={(e) => handleDeleteTrack(e, tr.id)}
                                   className="p-1 rounded-lg hover:text-red-600 text-stone-400 transition cursor-pointer"
                                   title={t.deleteTitle}
                                 >
-                                  <Trash2 className="w-3.5 h-3.5" />
-                                </button>
+ <Trash2 className="w-3.5 h-3.5" />
+ </button>
                               )}
-                            </div>
+ </div>
                           )}
-                        </div>
-                      </div>
+ </div>
+ </div>
                     );
                   })}
-                </div>
-              </div>
-            </div>
+ </div>
+ </div>
+ </div>
           )}
-        </div>
+ </div>
       )}
 
       {/* MODE 3: Custom Dhun Playlist Sequencer */}
       {activeMode === 'playlist' && (
-        <div className="space-y-5 py-2">
+ <div className="space-y-5 py-2">
           {/* Playlist Header Banner */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30">
-            <div>
-              <div className="flex items-center gap-2">
-                <ListMusic className="w-5 h-5 text-amber-600" />
-                <h3 className="text-base font-bold font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30">
+ <div>
+ <div className="flex items-center gap-2">
+ <ListMusic className="w-5 h-5 text-amber-600" />
+ <h3 className="text-base font-bold font-serif" style={{ color: theme.sacredMaroon }}>
                   {activePlaylist ? activePlaylist.name : t.playlistTab}
-                </h3>
-              </div>
-              <p className="text-xs mt-0.5" style={{ color: theme.textSecondary }}>
+ </h3>
+ </div>
+ <p className="text-xs mt-0.5" style={{ color: theme.textSecondary }}>
                 {activePlaylist?.description || t.playlistDesc}
-              </p>
-            </div>
+ </p>
+ </div>
 
             {isAdmin && (
-              <div className="flex items-center gap-2 flex-wrap">
-                <button
+ <div className="flex items-center gap-2 flex-wrap">
+ <button
                   type="button"
                   onClick={() => setIsCreatingPlaylist(!isCreatingPlaylist)}
                   className="px-3 py-1.5 rounded-xl bg-[#8B2500] text-white hover:bg-amber-700 text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer active:scale-95"
                 >
-                  <Plus className="w-3.5 h-3.5" />
-                  <span>{t.createPlaylist}</span>
-                </button>
+ <Plus className="w-3.5 h-3.5" />
+ <span>{t.createPlaylist}</span>
+ </button>
 
                 {activePlaylist && (
-                  <button
+ <button
                     type="button"
                     onClick={(e) => handleDeletePlaylist(e, activePlaylist.id)}
                     className="px-2.5 py-1.5 rounded-xl bg-red-500/10 text-red-600 hover:bg-red-500/20 text-xs font-bold border border-red-500/20 cursor-pointer"
                     title="Delete Playlist"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
+ <Trash2 className="w-3.5 h-3.5" />
+ </button>
                 )}
-              </div>
+ </div>
             )}
-          </div>
+ </div>
 
           {/* New Playlist Form Modal / Drawer (Admin-Only) */}
           {isAdmin && isCreatingPlaylist && (
-            <div className="p-4 rounded-2xl border-2 border-amber-500/40 bg-black/5 dark:bg-white/5 space-y-3 animate-fadeIn">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+ <div className="p-4 rounded-2xl border-2 border-amber-500/40 bg-black/5 dark:bg-white/5 space-y-3 animate-fadeIn">
+ <h4 className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
                 {t.createPlaylist}
-              </h4>
-              <input
+ </h4>
+ <input
                 type="text"
                 placeholder={t.playlistNamePlaceholder}
                 value={newPlaylistName}
                 onChange={(e) => setNewPlaylistName(e.target.value)}
                 className="w-full text-xs font-bold p-2 rounded-xl border border-amber-500/40 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 outline-none"
               />
-              <input
+ <input
                 type="text"
                 placeholder={t.playlistDescPlaceholder}
                 value={newPlaylistDesc}
                 onChange={(e) => setNewPlaylistDesc(e.target.value)}
                 className="w-full text-xs p-2 rounded-xl border border-amber-500/30 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 outline-none"
               />
-              <div className="flex justify-end gap-2">
-                <button
+ <div className="flex justify-end gap-2">
+ <button
                   type="button"
                   onClick={() => setIsCreatingPlaylist(false)}
                   className="px-3 py-1.5 rounded-xl text-xs font-bold text-stone-500 hover:bg-stone-200 dark:hover:bg-stone-700"
                 >
                   Cancel
-                </button>
-                <button
+ </button>
+ <button
                   type="button"
                   onClick={handleCreatePlaylist}
                   className="px-4 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-stone-950 shadow-md hover:bg-amber-600"
                 >
                   {t.savePlBtn}
-                </button>
-              </div>
-            </div>
+ </button>
+ </div>
+ </div>
           )}
 
           {/* Playlist Selector Tabs (if multiple) */}
           {playlists.length > 1 && (
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5">
+ <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5">
               {playlists.map((pl) => (
-                <button
+ <button
                   key={pl.id}
                   type="button"
                   onClick={() => {
@@ -1676,21 +1676,21 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                       : 'bg-black/5 dark:bg-white/5 text-stone-700 dark:text-stone-300 border-amber-400/20 hover:border-amber-500'
                   }`}
                 >
-                  <ListMusic className="w-3.5 h-3.5" />
-                  <span>{pl.name}</span>
-                  <span className="text-[10px] opacity-75">({pl.trackIds.length})</span>
-                </button>
+ <ListMusic className="w-3.5 h-3.5" />
+ <span>{pl.name}</span>
+ <span className="text-[10px] opacity-75">({pl.trackIds.length})</span>
+ </button>
               ))}
-            </div>
+ </div>
           )}
 
           {/* Playlist Controls & Playback Bar */}
           {activePlaylist && (
-            <div className="space-y-4">
+ <div className="space-y-4">
               {/* Playback & Controls Strip */}
-              <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-2xl border border-amber-500/20 bg-amber-500/5">
-                <div className="flex items-center gap-2">
-                  <button
+ <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-2xl border border-amber-500/20 bg-amber-500/5">
+ <div className="flex items-center gap-2">
+ <button
                     type="button"
                     onClick={() => {
                       if (activePlaylistTracks.length > 0) {
@@ -1700,23 +1700,23 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                     className="w-10 h-10 rounded-xl bg-[#8B2500] text-white flex items-center justify-center hover:scale-105 active:scale-95 shadow-md cursor-pointer"
                   >
                     {isCustomPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 translate-x-0.5" />}
-                  </button>
+ </button>
 
-                  <div>
-                    <span className="text-[11px] font-mono text-amber-700 dark:text-amber-300">
+ <div>
+ <span className="text-[11px] font-mono text-amber-700 dark:text-amber-300">
                       {activePlaylistTracks.length > 0
                         ? `Track ${playlistTrackIndex + 1} of ${activePlaylistTracks.length}`
                         : 'No tracks'}
-                    </span>
-                    <div className="text-xs font-bold truncate max-w-[200px]" style={{ color: theme.sacredMaroon }}>
+ </span>
+ <div className="text-xs font-bold truncate max-w-[200px]" style={{ color: theme.sacredMaroon }}>
                       {activePlaylistTracks[playlistTrackIndex]?.title || 'Select Track'}
-                    </div>
-                  </div>
-                </div>
+ </div>
+ </div>
+ </div>
 
                 {/* Playlist Modes: Repeat All, Shuffle */}
-                <div className="flex items-center gap-1.5">
-                  <button
+ <div className="flex items-center gap-1.5">
+ <button
                     type="button"
                     onClick={() => {
                       sacredHaptics.lightTap();
@@ -1729,11 +1729,11 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                     }`}
                     title={t.repeatAll}
                   >
-                    <Repeat className="w-3.5 h-3.5" />
-                    <span className="hidden sm:inline text-[11px]">{t.repeatAll}</span>
-                  </button>
+ <Repeat className="w-3.5 h-3.5" />
+ <span className="hidden sm:inline text-[11px]">{t.repeatAll}</span>
+ </button>
 
-                  <button
+ <button
                     type="button"
                     onClick={() => {
                       sacredHaptics.lightTap();
@@ -1746,29 +1746,29 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                     }`}
                     title={t.shuffle}
                   >
-                    <Shuffle className="w-3.5 h-3.5" />
-                    <span className="hidden sm:inline text-[11px]">{t.shuffle}</span>
-                  </button>
-                </div>
-              </div>
+ <Shuffle className="w-3.5 h-3.5" />
+ <span className="hidden sm:inline text-[11px]">{t.shuffle}</span>
+ </button>
+ </div>
+ </div>
 
               {/* Playlist Ordered Track List */}
-              <div className="space-y-1.5">
-                <div className="text-xs font-bold uppercase tracking-wider px-1 text-amber-700 dark:text-amber-300">
+ <div className="space-y-1.5">
+ <div className="text-xs font-bold uppercase tracking-wider px-1 text-amber-700 dark:text-amber-300">
                   || {language === 'hi' ? 'प्लेलिस्ट ट्रैक क्रम (Sequenced Tracks)' : language === 'pb' ? 'ਪਲੇਲਿਸਟ ਟਰੈਕ ਲੜੀ' : 'Playlist Sequence'} ||
-                </div>
+ </div>
 
                 {activePlaylistTracks.length === 0 ? (
-                  <div className="p-4 rounded-xl border border-dashed border-amber-400/40 text-center text-xs text-stone-500">
+ <div className="p-4 rounded-xl border border-dashed border-amber-400/40 text-center text-xs text-stone-500">
                     {t.emptyPlaylistMsg}
-                  </div>
+ </div>
                 ) : (
-                  <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1">
+ <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1">
                     {activePlaylistTracks.map((tr, idx) => {
                       const isCurrent = playlistTrackIndex === idx;
                       const gainVal = tr.customGain !== undefined ? tr.customGain : 1;
                       return (
-                        <div
+ <div
                           key={`${tr.id}_${idx}`}
                           onClick={() => handlePlayPlaylistTrack(idx)}
                           className={`p-2 rounded-xl border flex items-center justify-between gap-2 transition cursor-pointer ${
@@ -1777,22 +1777,22 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                               : 'bg-black/5 dark:bg-white/5 border-transparent hover:border-amber-400/30'
                           }`}
                         >
-                          <div className="flex items-center gap-2 min-w-0 flex-1">
-                            <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-300 text-[10px] font-bold flex items-center justify-center shrink-0">
+ <div className="flex items-center gap-2 min-w-0 flex-1">
+ <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-300 text-[10px] font-bold flex items-center justify-center shrink-0">
                               {idx + 1}
-                            </span>
-                            <Music className={`w-3.5 h-3.5 shrink-0 ${isCurrent ? 'text-amber-600' : 'text-stone-400'}`} />
-                            <span className="text-xs font-bold truncate" style={{ color: theme.textPrimary }}>
+ </span>
+ <Music className={`w-3.5 h-3.5 shrink-0 ${isCurrent ? 'text-amber-600' : 'text-stone-400'}`} />
+ <span className="text-xs font-bold truncate" style={{ color: theme.textPrimary }}>
                               {tr.title}
-                            </span>
-                          </div>
+ </span>
+ </div>
 
                           {/* Sequencer Controls: Move Up, Move Down, Volume slider, Remove */}
-                          <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
+ <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
                             {/* Track Gain Slider */}
-                            <div className="flex items-center gap-1 bg-black/5 dark:bg-white/5 px-1.5 py-0.5 rounded border border-amber-500/20">
-                              <span className="text-[9px] font-mono text-amber-600">Vol:</span>
-                              <input
+ <div className="flex items-center gap-1 bg-black/5 dark:bg-white/5 px-1.5 py-0.5 rounded border border-amber-500/20">
+ <span className="text-[9px] font-mono text-amber-600">Vol:</span>
+ <input
                                 type="range"
                                 min="0"
                                 max="1"
@@ -1801,60 +1801,60 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                                 onChange={(e) => handleTrackGainChange(tr.id, parseFloat(e.target.value))}
                                 className="w-12 accent-amber-500 h-1 bg-stone-300 dark:bg-stone-700 rounded cursor-pointer"
                               />
-                            </div>
+ </div>
 
                             {/* Move Up, Move Down, Remove (Admin-Only) */}
                             {isAdmin && (
-                              <>
-                                <button
+ <>
+ <button
                                   type="button"
                                   disabled={idx === 0}
                                   onClick={() => handleMoveTrackOrder(activePlaylist.id, idx, idx - 1)}
                                   className="p-1 rounded hover:bg-amber-500/20 text-stone-400 disabled:opacity-30 cursor-pointer"
                                   title="Move Up"
                                 >
-                                  <ArrowUp className="w-3.5 h-3.5" />
-                                </button>
+ <ArrowUp className="w-3.5 h-3.5" />
+ </button>
 
-                                <button
+ <button
                                   type="button"
                                   disabled={idx === activePlaylistTracks.length - 1}
                                   onClick={() => handleMoveTrackOrder(activePlaylist.id, idx, idx + 1)}
                                   className="p-1 rounded hover:bg-amber-500/20 text-stone-400 disabled:opacity-30 cursor-pointer"
                                   title="Move Down"
                                 >
-                                  <ArrowDown className="w-3.5 h-3.5" />
-                                </button>
+ <ArrowDown className="w-3.5 h-3.5" />
+ </button>
 
-                                <button
+ <button
                                   type="button"
                                   onClick={() => handleRemoveTrackFromPlaylist(activePlaylist.id, tr.id)}
                                   className="p-1 rounded hover:text-red-600 text-stone-400 cursor-pointer"
                                   title="Remove"
                                 >
-                                  <X className="w-3.5 h-3.5" />
-                                </button>
-                              </>
+ <X className="w-3.5 h-3.5" />
+ </button>
+ </>
                             )}
-                          </div>
-                        </div>
+ </div>
+ </div>
                       );
                     })}
-                  </div>
+ </div>
                 )}
-              </div>
+ </div>
 
               {/* Add Tracks into Active Playlist from Library (Admin-Only) */}
               {isAdmin && (
-                <div className="mt-4 pt-3 border-t border-amber-500/20 space-y-2">
-                  <div className="text-xs font-bold uppercase tracking-wider px-1 text-stone-500">
+ <div className="mt-4 pt-3 border-t border-amber-500/20 space-y-2">
+ <div className="text-xs font-bold uppercase tracking-wider px-1 text-stone-500">
                     + {language === 'hi' ? 'लाइब्रेरी से ट्रैक जोड़ें' : language === 'pb' ? 'ਲਾਇਬ੍ਰੇਰੀ ਤੋਂ ਟਰੈਕ ਜੋੜੋ' : 'Add Available Tracks to Playlist'}
-                  </div>
-                  <div className="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto">
+ </div>
+ <div className="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto">
                     {allDhunTracks.map((tr) => {
                       const isAlreadyIn = activePlaylist.trackIds.includes(tr.id);
                       return (
-                        <button
+ <button
                           key={`avail_${tr.id}`}
                           type="button"
                           disabled={isAlreadyIn}
@@ -1865,76 +1865,76 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                               : 'bg-black/5 dark:bg-white/5 border-amber-500/30 text-stone-800 dark:text-stone-200 hover:bg-amber-500 hover:text-stone-950 cursor-pointer'
                           }`}
                         >
-                          <Plus className="w-3 h-3" />
-                          <span className="truncate max-w-[150px]">{tr.title}</span>
+ <Plus className="w-3 h-3" />
+ <span className="truncate max-w-[150px]">{tr.title}</span>
                           {isAlreadyIn && <Check className="w-3 h-3 text-amber-600" />}
-                        </button>
+ </button>
                       );
                     })}
-                  </div>
-                </div>
+ </div>
+ </div>
               )}
-            </div>
+ </div>
           )}
 
           {playlists.length === 0 && (
-            <div className="p-6 rounded-2xl border-2 border-dashed border-amber-400/40 text-center space-y-3">
-              <ListMusic className="w-8 h-8 mx-auto text-amber-600" />
-              <p className="text-xs text-stone-500">
+ <div className="p-6 rounded-2xl border-2 border-dashed border-amber-400/40 text-center space-y-3">
+ <ListMusic className="w-8 h-8 mx-auto text-amber-600" />
+ <p className="text-xs text-stone-500">
                 {t.noPlaylistsMsg}
-              </p>
+ </p>
               {isAdmin && (
-                <button
+ <button
                   type="button"
                   onClick={() => setIsCreatingPlaylist(true)}
                   className="px-4 py-2 rounded-xl bg-amber-500 text-stone-950 font-bold text-xs shadow-md cursor-pointer"
                 >
                   {t.createPlaylist}
-                </button>
+ </button>
               )}
-            </div>
+ </div>
           )}
-        </div>
+ </div>
       )}
 
       {/* Meditation Timer Footer */}
-      <div 
+ <div 
         className="mt-5 pt-4 border-t border-amber-400/20 flex flex-col gap-3.5"
         style={{ borderColor: theme.cardBorder }}
       >
         {/* Daily Affirmation */}
-        <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-center">
-          <p className="text-xs font-bold font-serif italic text-amber-900 dark:text-amber-200">
-            "{affirmation.text[language]}"
-          </p>
-        </div>
+ <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-center">
+ <p className="text-xs font-bold font-serif italic text-amber-900 dark:text-amber-200">
+ "{affirmation.text[language]}"
+ </p>
+ </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
-          <div className="flex items-center gap-2 flex-wrap">
-          <div className="flex items-center gap-1.5 text-xs font-bold font-serif" style={{ color: theme.sacredMaroon }}>
-            <Clock className="w-4 h-4 text-amber-600 shrink-0" />
-            <span>{language === 'pb' ? 'ਧਿਆਨ ਸਮਾਂ (Timer):' : language === 'en' ? 'Meditation Timer:' : 'ध्यान समय (Timer):'}</span>
-          </div>
+ <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+ <div className="flex items-center gap-2 flex-wrap">
+ <div className="flex items-center gap-1.5 text-xs font-bold font-serif" style={{ color: theme.sacredMaroon }}>
+ <Clock className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>{language === 'pb' ? 'ਧਿਆਨ ਸਮਾਂ (Timer):' : language === 'en' ? 'Meditation Timer:' : 'ध्यान समय (Timer):'}</span>
+ </div>
 
           {remainingSeconds > 0 ? (
-            <span className="px-2.5 py-0.5 rounded-full bg-amber-500 text-stone-950 font-mono font-black text-xs shadow-xs animate-pulse">
+ <span className="px-2.5 py-0.5 rounded-full bg-amber-500 text-stone-950 font-mono font-black text-xs shadow-xs animate-pulse">
               ⏱️ {formatTime(remainingSeconds)} {language === 'pb' ? 'ਬਾਕੀ' : language === 'en' ? 'left' : 'शेष'}
-            </span>
+ </span>
           ) : (
-            <span className="text-[11px] font-medium text-stone-500 dark:text-stone-400 font-serif">
+ <span className="text-[11px] font-medium text-stone-500 dark:text-stone-400 font-serif">
               {timerMinutes === 0 
                 ? (language === 'pb' ? '(ਨਿਰੰਤਰ ਚੱਲੇਗਾ)' : language === 'en' ? '(Continuous Play)' : '(निरंतर प्रवाह)') 
                 : ''}
-            </span>
+ </span>
           )}
-        </div>
+ </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+ <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           {/* Requested Timer Presets: Off, 10m, 15m, 20m, 30m, 45m, 60m */}
           {[0, 10, 15, 20, 30, 45, 60].map((mins) => {
             const isSelected = timerMinutes === mins;
             return (
-              <button
+ <button
                 key={mins}
                 type="button"
                 onClick={() => setTimerMinutes(mins)}
@@ -1952,13 +1952,13 @@ export const SatyanaamDhunPlayer: React.FC<SatyanaamDhunPlayerProps> = ({ langua
                 {mins === 0 
                   ? (language === 'pb' ? 'ਬੰਦ (Off)' : language === 'en' ? 'Off' : 'ऑफ (Off)') 
                   : `${mins}m`}
-              </button>
+ </button>
             );
           })}
 
-        </div>
-      </div>
-      </div>
-    </div>
+ </div>
+ </div>
+ </div>
+ </div>
   );
 };

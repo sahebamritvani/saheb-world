@@ -6,14 +6,16 @@ import {
   Copy,
   Download,
   Eye,
+  Feather,
   FileJson,
   Loader2,
   PenSquare,
   Plus,
   RotateCcw,
   Save,
+  Scroll,
+  ScrollText,
   Search,
-  Sparkles,
   Trash2,
   Upload,
   X,
@@ -172,6 +174,7 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
   const importFileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [activeSlotId, setActiveSlotId] = useState<AdminGranthSlotId>(initialSlotId);
+  const [slotLayoutMode, setSlotLayoutMode] = useState<'order' | 'categories'>('order');
   const [slotCategoryFilter, setSlotCategoryFilter] = useState<'all' | AdminSlotCategoryId>('all');
   const [slotSearch, setSlotSearch] = useState('');
   const [slotCounts, setSlotCounts] = useState<Record<number, number>>({});
@@ -558,9 +561,9 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
   const handleCopySlotJson = () => {
     const json = JSON.stringify(serializeSlotItemsForExport(items), null, 2);
     copyTextWithFeedback(
-      'copy-slot',
+ 'copy-slot',
       json,
-      `Slot #${activeSlotMeta.slotNumber} JSON copied (${items.length} items)!`
+ `Slot #${activeSlotMeta.slotNumber} JSON copied (${items.length} items)!`
     );
   };
 
@@ -574,9 +577,9 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
   const handleCopyOverridesJson = () => {
     const json = exportAllAdminOverridesJsonString();
     copyTextWithFeedback(
-      'copy-overrides',
+ 'copy-overrides',
       json,
-      'Updated overrides JSON copied — commit to src/data/saheb-world-backup.json!'
+ 'Updated overrides JSON copied — commit to src/data/saheb-world-backup.json!'
     );
   };
 
@@ -586,7 +589,7 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
     try {
       const stats = await downloadFullSahebWorldBackup();
       emitBanner(
-        `✓ saheb-world-backup.json downloaded (${stats.slotsCount} slots, ${stats.nitnemChaptersCount} Nitnem chapters, ${stats.imagesCount} images)`
+ `✓ saheb-world-backup.json downloaded (${stats.slotsCount} slots, ${stats.nitnemChaptersCount} Nitnem chapters, ${stats.imagesCount} images)`
       );
     } catch {
       emitBanner('फुल बैकअप JSON डाउनलोड करने में त्रुटि हुई।', true);
@@ -645,40 +648,153 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
   const previewLinesPb = draft?.linesPb.split('\n').filter((l) => l.trim()) || [];
   const previewLinesEn = draft?.linesEn.split('\n').filter((l) => l.trim()) || [];
 
+  const renderMiniSlotIcon = (slotNumber: number) => {
+    const mod = slotNumber % 4;
+    if (mod === 1) return BookOpen;
+    if (mod === 2) return Scroll;
+    if (mod === 3) return ScrollText;
+    return Feather;
+  };
+
+  const renderSlotCardButton = (slot: AdminGranthSlotDefinition) => {
+    const isSelected = slot.id === activeSlotId;
+    const count = slotCounts[slot.slotNumber] ?? 0;
+    const ovCount = slotOverrideCounts[slot.slotNumber] ?? 0;
+    const Icon = renderMiniSlotIcon(slot.slotNumber);
+    return (
+      <button
+        key={slot.id}
+        type="button"
+        onClick={() => setActiveSlotId(slot.id)}
+        className={`relative px-3 py-2.5 rounded-2xl border-[1.5px] text-left cursor-pointer transition overflow-hidden ${
+          isSelected ? 'shadow-md ring-2 ring-amber-400/70' : 'hover:brightness-[0.98] shadow-2xs'
+        }`}
+        style={
+          isSelected
+            ? {
+                background: isDarkMode
+                  ? 'linear-gradient(135deg, #6B1D1D 0%, #8B2500 100%)'
+                  : 'linear-gradient(135deg, #7C1D00 0%, #9A3412 100%)',
+                borderColor: '#F59E0B',
+                color: '#FFFBEB',
+              }
+            : {
+                background: isDarkMode
+                  ? 'linear-gradient(160deg, #271B12 0%, #1E140D 100%)'
+                  : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 100%)',
+                borderColor: isDarkMode ? 'rgba(194, 138, 43, 0.35)' : 'rgba(180, 123, 27, 0.35)',
+                color: theme.textPrimary,
+              }
+        }
+      >
+        <div className="flex items-start justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <div
+              className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border ${
+                isSelected
+                  ? 'bg-amber-300/20 border-amber-300/50 text-amber-100'
+                  : 'bg-amber-500/12 border-amber-600/25 text-amber-800 dark:text-amber-300'
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5 shrink-0" />
+            </div>
+            <div className="min-w-0">
+              <span
+                className={`text-[10px] font-mono font-bold block leading-[1.4] ${
+                  isSelected ? 'text-amber-200' : 'text-amber-800 dark:text-amber-300'
+                }`}
+              >
+                Slot #{slot.slotNumber}
+              </span>
+              <span className="text-xs font-bold font-serif leading-[1.65] py-0.5 block truncate">
+                {language === 'pb' ? slot.title.pb : language === 'en' ? slot.title.en : slot.title.hi}
+              </span>
+            </div>
+          </div>
+          <span
+            className={`px-1.5 py-0.5 rounded-full text-[9px] font-bold shrink-0 leading-[1.5] ${
+              isSelected
+                ? 'bg-white/20 text-white'
+                : count > 0
+                ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-200'
+                : 'bg-stone-500/15 text-stone-600 dark:text-stone-300'
+            }`}
+          >
+            {count}
+          </span>
+        </div>
+        {ovCount > 0 && (
+          <p className={`text-[10px] mt-1 font-serif leading-[1.5] ${isSelected ? 'text-amber-200' : 'text-amber-800 dark:text-amber-300'}`}>
+            {ovCount} edited
+          </p>
+        )}
+      </button>
+    );
+  };
+
   return (
     <div className="space-y-3">
-      {/* Mini Duplicate Editor Hero Header & 1-Click JSON Toolbar */}
+      {/* Mini Saheb World Decorated Sanctuary Header & 1-Click JSON Toolbar */}
       <div
         style={{
-          backgroundColor: isDarkMode ? '#1F1812' : '#FFF9EB',
-          borderColor: theme.accentGold,
+          background: isDarkMode
+            ? 'linear-gradient(155deg, #271A11 0%, #1C130C 52%, #24180F 100%)'
+            : 'linear-gradient(155deg, #FFFDF7 0%, #FAF0D8 55%, #F6E6BF 100%)',
+          borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
         }}
-        className="rounded-2xl border-2 p-3 sm:p-4 space-y-3 shadow-xs"
+        className="relative rounded-3xl border-[1.5px] p-4 sm:p-5 space-y-3.5 shadow-md overflow-hidden"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        {/* 4 Royal Gold Corner Flourishes */}
+        <span aria-hidden="true" className="pointer-events-none absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-amber-500/75 rounded-tl-md" />
+        <span aria-hidden="true" className="pointer-events-none absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-amber-500/75 rounded-tr-md" />
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 border-amber-500/75 rounded-bl-md" />
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-amber-500/75 rounded-br-md" />
+
+        {/* Sanctuary Identity: Title cleanly ABOVE /Saheb_World_icon.jpg with ZERO text overlap */}
+        <div className="flex flex-col items-center text-center gap-2.5">
+          <p
+            style={{ color: theme.sacredMaroon }}
+            className="text-xs sm:text-sm font-black font-serif tracking-wide leading-[1.7] py-0.5"
+          >
+            {language === 'pb'
+              ? 'ਸਾਹੇਬ ਵਰਲਡ (ਮੁੱਖ ਧਾਮ) • ਸਾਤਵਿਕ ਸਵਾਧਿਆਏ'
+              : language === 'en'
+              ? 'Saheb World (Main Sanctuary) • Pure Swadhyay'
+              : 'साहेब वर्ल्ड (मुख्य धाम) • सात्विक स्वाध्याय'}
+          </p>
+          <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-amber-500/70 shadow-md bg-[#FAF0D7] shrink-0">
+            <img
+              src="/Saheb_World_icon.jpg"
+              alt="Saheb World"
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t" style={{ borderColor: 'rgba(180, 123, 27, 0.25)' }}>
           <div className="min-w-0">
             <h3
               style={{ color: theme.sacredMaroon }}
-              className="text-sm sm:text-base font-black font-serif flex items-center gap-2"
+              className="text-sm sm:text-base font-black font-serif flex items-center gap-2 leading-[1.7] py-0.5"
             >
-              <BookOpen className="w-4 h-4 text-amber-600 shrink-0" />
+              <BookOpen className="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0" />
               <span>
                 {language === 'pb'
-                  ? 'ਮਿੰਨੀ ਡੁਪਲੀਕੇਟ ਸਾਹੇਬ ਵਰਲਡ ਐਡੀਟਰ (ਪ੍ਰੀ-ਲੋਡਡ)'
+                  ? 'ਮਿੰਨੀ ਸਾਹੇਬ ਵਰਲਡ • ਐਡਮਿਨ ਡਾਟਾ ਇੰਜੈਕਟਰ (੧–੬੦)'
                   : language === 'en'
-                  ? 'Mini Duplicate Saheb World Editor (Pre-Loaded)'
-                  : 'मिनी डुप्लिकेट साहेब वर्ल्ड एडिटर (प्री-लोडेड)'}
+                  ? 'Mini Saheb World • Admin Data Injector (Slots 1–60)'
+                  : 'मिनी साहेब वर्ल्ड • एडमिन डेटा इंजेक्टर (क्रम १–६०)'}
               </span>
             </h3>
-            <p className="text-[11px] font-serif opacity-80">
+            <p className="text-[11px] font-serif opacity-85 leading-[1.65] py-0.5">
               {language === 'pb'
-                ? 'ਸਾਰੇ ਗ੍ਰੰਥ, ਨਿਤਨੇਮ ਗੁਟਕਾ (ਸਲੋਟ 1), ਸਾਖੀਆਂ ਤੇ ਵਾਲਪੇਪਰ ਸਿੱਧੇ ਸੰਪਾਦਿਤ ਕਰੋ ਤੇ JSON ਐਕਸਪੋਰਟ ਕਰੋ।'
+                ? 'ਸਾਰੇ ੬੦ ਸਲੋਟ, ਨਿਤਨੇਮ ਗੁਟਕਾ (ਸਲੋਟ ੧), ਸਾਖੀਆਂ ਤੇ ਬਾਣੀ ਸਿੱਧੇ ਸੰਪਾਦਿਤ ਕਰੋ ਅਤੇ JSON ਐਕਸਪੋਰਟ ਕਰੋ।'
                 : language === 'en'
-                ? 'Pre-loads built-in Granths, complete Nitnem Gutka (Slot 1), Sakhis & Wallpapers for live editing and 1-click JSON export.'
-                : 'सभी ग्रंथ, संपूर्ण नितनेम गुटका (स्लॉट 1), साखियाँ व वॉलपेपर सीधे संपादित करें और 1-Click JSON Export से src/data/ में सुरक्षित करें।'}
+                ? 'Pre-loads Slots 1–60 including Nitnem Gutka, SGGS Vani, Sakhis & Granths for live editing and 1-click JSON export.'
+                : 'सभी ६० स्लॉट, संपूर्ण नितनेम गुटका (स्लॉट १), सद्ग्रंथ व साखियाँ सीधे संपादित करें और 1-Click JSON Export से सहेजें।'}
             </p>
           </div>
-          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-600/15 text-amber-900 dark:text-amber-200 border border-amber-600/30 shrink-0">
+          <span className="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-amber-600/15 text-amber-900 dark:text-amber-200 border border-amber-600/35 shrink-0 leading-[1.6]">
             {items.length} items pre-loaded
           </span>
         </div>
@@ -688,7 +804,7 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
           <button
             type="button"
             onClick={handleCopySlotJson}
-            className="min-h-[34px] px-2.5 py-1 rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer transition"
+            className="min-h-[34px] px-2.5 py-1 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-[11px] font-bold font-serif leading-[1.65] flex items-center gap-1 cursor-pointer transition"
           >
             {copiedKey === 'copy-slot' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
             <span>Copy Slot #{activeSlotMeta.slotNumber} JSON</span>
@@ -697,7 +813,7 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
           <button
             type="button"
             onClick={handleDownloadSlotJson}
-            className="min-h-[34px] px-2.5 py-1 rounded-lg bg-[#8B2500] hover:opacity-90 text-white text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer transition"
+            className="min-h-[34px] px-2.5 py-1 rounded-xl bg-[#8B2500] hover:opacity-90 text-white text-[11px] font-bold font-serif leading-[1.65] flex items-center gap-1 cursor-pointer transition"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export Updated JSON</span>
@@ -706,7 +822,7 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
           <button
             type="button"
             onClick={handleCopyOverridesJson}
-            className="min-h-[34px] px-2.5 py-1 rounded-lg border border-amber-600/40 bg-amber-500/10 hover:bg-amber-500/20 text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer transition"
+            className="min-h-[34px] px-2.5 py-1 rounded-xl border border-amber-600/40 bg-amber-500/10 hover:bg-amber-500/20 text-[11px] font-bold font-serif leading-[1.65] flex items-center gap-1 cursor-pointer transition"
             style={{ color: theme.textPrimary }}
           >
             {copiedKey === 'copy-overrides' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <FileJson className="w-3.5 h-3.5 text-amber-600" />}
@@ -717,7 +833,7 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
             type="button"
             disabled={isExporting}
             onClick={handleDownloadFullBackup}
-            className="min-h-[34px] px-2.5 py-1 rounded-lg border border-emerald-600/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-900 dark:text-emerald-200 text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer transition disabled:opacity-60"
+            className="min-h-[34px] px-2.5 py-1 rounded-xl border border-emerald-600/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-900 dark:text-emerald-200 text-[11px] font-bold font-serif leading-[1.65] flex items-center gap-1 cursor-pointer transition disabled:opacity-60"
           >
             {isExporting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
             <span>Full Backup .json</span>
@@ -726,7 +842,7 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
           <button
             type="button"
             onClick={() => importFileInputRef.current?.click()}
-            className="min-h-[34px] px-2.5 py-1 rounded-lg border border-sky-600/40 bg-sky-500/10 hover:bg-sky-500/20 text-sky-900 dark:text-sky-200 text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer transition"
+            className="min-h-[34px] px-2.5 py-1 rounded-xl border border-sky-600/40 bg-sky-500/10 hover:bg-sky-500/20 text-sky-900 dark:text-sky-200 text-[11px] font-bold font-serif leading-[1.65] flex items-center gap-1 cursor-pointer transition"
           >
             <Upload className="w-3.5 h-3.5" />
             <span>Import .json</span>
@@ -735,7 +851,7 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
           <button
             type="button"
             onClick={() => setShowPasteImport((v) => !v)}
-            className="min-h-[34px] px-2.5 py-1 rounded-lg border text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer transition"
+            className="min-h-[34px] px-2.5 py-1 rounded-xl border text-[11px] font-bold font-serif leading-[1.65] flex items-center gap-1 cursor-pointer transition"
             style={{ borderColor: theme.cardBorder, color: theme.textPrimary, backgroundColor: theme.cardBg }}
           >
             <FileJson className="w-3.5 h-3.5" />
@@ -772,7 +888,7 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
                   setShowPasteImport(false);
                   setPasteImportText('');
                 }}
-                className="px-3 py-1.5 rounded-lg border text-xs font-serif cursor-pointer"
+                className="min-h-[34px] px-3 py-1 rounded-xl border text-xs font-serif cursor-pointer"
                 style={{ borderColor: theme.cardBorder, color: theme.textPrimary }}
               >
                 Cancel
@@ -780,7 +896,7 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
               <button
                 type="button"
                 onClick={() => applyImportedJsonText(pasteImportText)}
-                className="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold font-serif cursor-pointer"
+                className="min-h-[34px] px-3 py-1 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold font-serif cursor-pointer"
               >
                 Apply JSON Live
               </button>
@@ -790,7 +906,7 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
 
         {localBanner && (
           <div
-            className={`px-3 py-2 rounded-xl border text-xs font-bold font-serif flex items-center gap-2 ${
+            className={`px-3 py-2 rounded-xl border text-xs font-bold font-serif leading-[1.65] flex items-center gap-2 ${
               localBanner.isError
                 ? 'bg-red-500/12 border-red-500/40 text-red-800 dark:text-red-200'
                 : 'bg-emerald-500/12 border-emerald-500/40 text-emerald-900 dark:text-emerald-200'
@@ -802,13 +918,85 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
         )}
       </div>
 
-      {/* Slot Selector Strip */}
-      <div
-        style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
-        className="rounded-2xl border p-3 space-y-2.5"
+      {/* Mirrored Pinned Core Principle Card ("केन्द्रीय मूल सिद्धांत — मूल सिद्धांत: एक सत्यनाम से सब सधै") */}
+      <button
+        type="button"
+        onClick={() => setActiveSlotId('slot-11-satyanaam-sutra')}
+        style={{
+          background:
+            activeSlotId === 'slot-11-satyanaam-sutra'
+              ? isDarkMode
+                ? 'linear-gradient(135deg, #6B1D1D 0%, #8B2500 100%)'
+                : 'linear-gradient(135deg, #7C1D00 0%, #9A3412 100%)'
+              : isDarkMode
+              ? 'linear-gradient(155deg, #271B12 0%, #1C130C 100%)'
+              : 'linear-gradient(155deg, #FFFDF6 0%, #F7E8C3 100%)',
+          borderColor: activeSlotId === 'slot-11-satyanaam-sutra' ? '#F59E0B' : isDarkMode ? '#C28A2B' : '#B47B1B',
+          color: activeSlotId === 'slot-11-satyanaam-sutra' ? '#FFFBEB' : theme.sacredMaroon,
+        }}
+        className="relative w-full text-left rounded-2xl border-[1.5px] p-3.5 sm:p-4 shadow-sm hover:brightness-[0.99] transition cursor-pointer overflow-hidden"
       >
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative flex-1 min-w-[180px]">
+        <span aria-hidden="true" className="pointer-events-none absolute top-1.5 left-1.5 w-3 h-3 border-t border-l border-amber-500/70 rounded-tl-sm" />
+        <span aria-hidden="true" className="pointer-events-none absolute top-1.5 right-1.5 w-3 h-3 border-t border-r border-amber-500/70 rounded-tr-sm" />
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-1.5 left-1.5 w-3 h-3 border-b border-l border-amber-500/70 rounded-bl-sm" />
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-1.5 right-1.5 w-3 h-3 border-b border-r border-amber-500/70 rounded-br-sm" />
+
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div
+              className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border ${
+                activeSlotId === 'slot-11-satyanaam-sutra'
+                  ? 'bg-amber-300/20 border-amber-300/50 text-amber-100'
+                  : 'bg-amber-500/15 border-amber-600/35 text-amber-800 dark:text-amber-300'
+              }`}
+            >
+              <ScrollText className="w-4 h-4 shrink-0" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs sm:text-sm font-black font-serif leading-[1.7] py-0.5 truncate">
+                {language === 'pb'
+                  ? 'ਕੇਂਦਰੀ ਮੂਲ ਸਿਧਾਂਤ — ਮੂਲ ਸਿਧਾਂਤ: ਏਕ ਸਤਯਨਾਮ ਸੇ ਸਬ ਸਧੈ'
+                  : language === 'en'
+                  ? 'Central Core Principle — One Satyanaam Sustains All'
+                  : 'केन्द्रीय मूल सिद्धांत — मूल सिद्धांत: एक सत्यनाम से सब सधै'}
+              </p>
+              <p
+                className={`text-[11px] font-serif leading-[1.6] ${
+                  activeSlotId === 'slot-11-satyanaam-sutra' ? 'text-amber-100/90' : 'opacity-80'
+                }`}
+              >
+                {language === 'pb'
+                  ? 'ਸਲੋਟ #11 (ਸਤਯਨਾਮ ਅਤੇ ਸਾਰਸ਼ਬਦ) ਖੋਲ੍ਹ ਕੇ ਸੰਪਾਦਿਤ ਕਰੋ'
+                  : language === 'en'
+                  ? 'Tap to open & edit Slot #11 (Satyanaam & Saarshabd)'
+                  : 'स्लॉट #11 (सत्यनाम एवं सारशब्द) संपादित करने हेतु टैप करें'}
+              </p>
+            </div>
+          </div>
+          <span
+            className={`px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold border shrink-0 ${
+              activeSlotId === 'slot-11-satyanaam-sutra'
+                ? 'bg-white/15 border-amber-300/40 text-amber-100'
+                : 'bg-amber-500/12 border-amber-600/30 text-amber-900 dark:text-amber-200'
+            }`}
+          >
+            Slot #11
+          </span>
+        </div>
+      </button>
+
+      {/* Mirrored Slots 1–60 Directory ("क्रम १–६० • ६ श्रेणियाँ") */}
+      <div
+        style={{
+          background: isDarkMode
+            ? 'linear-gradient(160deg, #21160F 0%, #19110B 100%)'
+            : 'linear-gradient(160deg, #FFFDF7 0%, #FBF3DF 100%)',
+          borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
+        }}
+        className="rounded-2xl border-[1.5px] p-3.5 space-y-3 shadow-xs"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="relative flex-1 min-w-[200px]">
             <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 opacity-50" />
             <input
               type="text"
@@ -816,116 +1004,128 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
               onChange={(e) => setSlotSearch(e.target.value)}
               placeholder="Search any Granth slot (#1 Nitnem, #2 Sakhi, #60 Themes...)"
               style={{
-                backgroundColor: isDarkMode ? '#14110E' : '#FBF8F1',
+                backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF',
                 borderColor: theme.cardBorder,
                 color: theme.textPrimary,
               }}
-              className="w-full pl-8 pr-3 py-1.5 rounded-xl border text-xs font-serif outline-none"
+              className="w-full min-h-[36px] pl-8 pr-3 py-1.5 rounded-xl border text-xs font-serif outline-none"
             />
           </div>
-          <div className="flex flex-wrap items-center gap-1">
+
+          {/* Mirrored Order 1-60 / 6 Categories View Toggle */}
+          <div
+            className="flex items-center gap-1 p-0.5 rounded-xl border shrink-0"
+            style={{
+              backgroundColor: isDarkMode ? '#17110C' : '#F6E8C6',
+              borderColor: isDarkMode ? 'rgba(194,138,43,0.4)' : 'rgba(180,123,27,0.35)',
+            }}
+          >
             <button
               type="button"
-              onClick={() => setSlotCategoryFilter('all')}
-              className={`px-2 py-1 rounded-lg text-[11px] font-bold font-serif cursor-pointer border ${
-                slotCategoryFilter === 'all' ? 'bg-amber-700 text-white border-amber-700' : ''
+              onClick={() => setSlotLayoutMode('order')}
+              className={`min-h-[32px] px-2.5 py-1 rounded-lg text-[11px] font-bold font-serif leading-[1.65] cursor-pointer transition ${
+                slotLayoutMode === 'order' ? 'bg-[#8B2500] text-white shadow-xs' : 'hover:opacity-85'
               }`}
-              style={slotCategoryFilter === 'all' ? undefined : { borderColor: theme.cardBorder, color: theme.textPrimary }}
+              style={slotLayoutMode === 'order' ? undefined : { color: theme.sacredMaroon }}
             >
-              All ({ADMIN_GRANTH_SLOTS.length})
+              {language === 'pb' ? 'ਕ੍ਰਮ ੧–੬੦' : language === 'en' ? 'Order 1–60' : 'क्रम १–६०'}
             </button>
-            {ADMIN_SLOT_CATEGORIES.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setSlotCategoryFilter(cat.id)}
-                className={`px-2 py-1 rounded-lg text-[11px] font-bold font-serif cursor-pointer border ${
-                  slotCategoryFilter === cat.id ? 'bg-amber-700 text-white border-amber-700' : ''
-                }`}
-                style={slotCategoryFilter === cat.id ? undefined : { borderColor: theme.cardBorder, color: theme.textPrimary }}
-              >
-                {language === 'pb'
-                  ? cat.shortTitle.pb
-                  : language === 'en'
-                  ? cat.shortTitle.en
-                  : cat.shortTitle.hi}
-              </button>
-            ))}
+            <button
+              type="button"
+              onClick={() => setSlotLayoutMode('categories')}
+              className={`min-h-[32px] px-2.5 py-1 rounded-lg text-[11px] font-bold font-serif leading-[1.65] cursor-pointer transition ${
+                slotLayoutMode === 'categories' ? 'bg-[#8B2500] text-white shadow-xs' : 'hover:opacity-85'
+              }`}
+              style={slotLayoutMode === 'categories' ? undefined : { color: theme.sacredMaroon }}
+            >
+              {language === 'pb' ? '੬ ਸ਼੍ਰੇਣੀਆਂ' : language === 'en' ? '6 Categories' : '६ श्रेणियाँ'}
+            </button>
           </div>
         </div>
 
-        <div className="flex gap-1.5 overflow-x-auto pb-1 custom-scrollbar">
-          {filteredSlots.map((slot) => {
-            const isSelected = slot.id === activeSlotId;
-            const count = slotCounts[slot.slotNumber] ?? 0;
-            const ovCount = slotOverrideCounts[slot.slotNumber] ?? 0;
-            return (
-              <button
-                key={slot.id}
-                type="button"
-                onClick={() => setActiveSlotId(slot.id)}
-                className={`px-2.5 py-1.5 rounded-xl border text-left shrink-0 cursor-pointer transition max-w-[230px] ${
-                  isSelected
-                    ? 'bg-[#8B2500] text-white border-[#8B2500] shadow-xs'
-                    : 'hover:bg-amber-500/10'
-                }`}
-                style={
-                  isSelected
-                    ? undefined
-                    : { borderColor: theme.cardBorder, backgroundColor: isDarkMode ? '#181410' : '#FFFDF8', color: theme.textPrimary }
-                }
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold font-serif truncate">
-                    {language === 'pb' ? slot.title.pb : language === 'en' ? slot.title.en : slot.title.hi}
-                  </span>
-                  <span
-                    className={`px-1.5 py-0.5 rounded-full text-[9px] font-bold shrink-0 ${
-                      isSelected
-                        ? 'bg-white/20 text-white'
-                        : count > 0
-                        ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-200'
-                        : 'bg-stone-500/15 text-stone-600 dark:text-stone-300'
-                    }`}
+        {/* Category Filter Chips */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setSlotCategoryFilter('all')}
+            className={`min-h-[32px] px-2.5 py-1 rounded-xl text-[11px] font-bold font-serif leading-[1.65] cursor-pointer border ${
+              slotCategoryFilter === 'all' ? 'bg-amber-700 text-white border-amber-700' : ''
+            }`}
+            style={slotCategoryFilter === 'all' ? undefined : { borderColor: theme.cardBorder, color: theme.textPrimary, backgroundColor: isDarkMode ? '#181410' : '#FFFFFF' }}
+          >
+            All ({ADMIN_GRANTH_SLOTS.length})
+          </button>
+          {ADMIN_SLOT_CATEGORIES.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => setSlotCategoryFilter(cat.id)}
+              className={`min-h-[32px] px-2.5 py-1 rounded-xl text-[11px] font-bold font-serif leading-[1.65] cursor-pointer border ${
+                slotCategoryFilter === cat.id ? 'bg-amber-700 text-white border-amber-700' : ''
+              }`}
+              style={slotCategoryFilter === cat.id ? undefined : { borderColor: theme.cardBorder, color: theme.textPrimary, backgroundColor: isDarkMode ? '#181410' : '#FFFFFF' }}
+            >
+              {language === 'pb'
+                ? cat.shortTitle.pb
+                : language === 'en'
+                ? cat.shortTitle.en
+                : cat.shortTitle.hi}
+            </button>
+          ))}
+        </div>
+
+        {/* Slots Grid (Order 1–60 OR Grouped by 6 Categories) */}
+        <div className="max-h-[250px] overflow-y-auto pr-1 custom-scrollbar space-y-3">
+          {slotLayoutMode === 'order' ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+              {filteredSlots.map((slot) => renderSlotCardButton(slot))}
+            </div>
+          ) : (
+            ADMIN_SLOT_CATEGORIES.map((cat) => {
+              const catSlots = filteredSlots.filter((s) => s.category === cat.id);
+              if (catSlots.length === 0) return null;
+              return (
+                <div key={cat.id} className="space-y-1.5">
+                  <h4
+                    style={{ color: theme.sacredMaroon }}
+                    className="text-xs font-black font-serif leading-[1.65] py-0.5 px-1 border-b border-amber-500/25"
                   >
-                    {count}
-                  </span>
+                    {language === 'pb' ? cat.title.pb : language === 'en' ? cat.title.en : cat.title.hi}
+                  </h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                    {catSlots.map((slot) => renderSlotCardButton(slot))}
+                  </div>
                 </div>
-                {ovCount > 0 && (
-                  <p className={`text-[9px] mt-0.5 ${isSelected ? 'text-amber-200' : 'text-blue-700 dark:text-blue-300'}`}>
-                    {ovCount} edited
-                  </p>
-                )}
-              </button>
-            );
-          })}
+              );
+            })
+          )}
         </div>
       </div>
 
       {/* Main Split Editor: Left Entry List + Right Trilingual Live Editor & Preview */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+ <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
         {/* Entry Browser */}
-        <div
+ <div
           style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
           className="lg:col-span-4 rounded-2xl border p-3 space-y-2.5"
         >
-          <div className="flex items-center justify-between gap-2">
-            <h4 className="text-xs font-black font-serif truncate" style={{ color: theme.sacredMaroon }}>
+ <div className="flex items-center justify-between gap-2">
+ <h4 className="text-xs font-black font-serif truncate" style={{ color: theme.sacredMaroon }}>
               #{activeSlotMeta.slotNumber} · {filteredItems.length} Entries
-            </h4>
-            <button
+ </h4>
+ <button
               type="button"
               onClick={handleCreateNew}
               className="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer shrink-0"
             >
-              <Plus className="w-3.5 h-3.5" />
-              <span>Add New</span>
-            </button>
-          </div>
+ <Plus className="w-3.5 h-3.5" />
+ <span>Add New</span>
+ </button>
+ </div>
 
-          <div className="relative">
-            <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 opacity-50" />
-            <input
+ <div className="relative">
+ <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 opacity-50" />
+ <input
               type="text"
               value={itemSearch}
               onChange={(e) => setItemSearch(e.target.value)}
@@ -937,11 +1137,11 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
               }}
               className="w-full pl-8 pr-3 py-1.5 rounded-xl border text-xs font-serif outline-none"
             />
-          </div>
+ </div>
 
           {availableSections.length > 1 && (
-            <div className="flex flex-wrap gap-1 max-h-24 overflow-y-auto custom-scrollbar">
-              <button
+ <div className="flex flex-wrap gap-1 max-h-24 overflow-y-auto custom-scrollbar">
+ <button
                 type="button"
                 onClick={() => setSectionFilter('all')}
                 className={`px-2 py-0.5 rounded-full text-[10px] font-bold font-serif border cursor-pointer ${
@@ -950,9 +1150,9 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
                 style={sectionFilter === 'all' ? undefined : { borderColor: theme.cardBorder, color: theme.textPrimary }}
               >
                 All ({items.length})
-              </button>
+ </button>
               {availableSections.map((sec) => (
-                <button
+ <button
                   key={sec.id}
                   type="button"
                   onClick={() => setSectionFilter(sec.id)}
@@ -962,29 +1162,29 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
                   style={sectionFilter === sec.id ? undefined : { borderColor: theme.cardBorder, color: theme.textPrimary }}
                 >
                   {sec.label}
-                </button>
+ </button>
               ))}
-            </div>
+ </div>
           )}
 
           {isLoadingSlot ? (
-            <div className="py-10 flex flex-col items-center justify-center gap-2 text-xs font-serif opacity-75">
-              <Loader2 className="w-5 h-5 animate-spin text-amber-600" />
-              <span>Pre-loading built-in slot data...</span>
-            </div>
+ <div className="py-10 flex flex-col items-center justify-center gap-2 text-xs font-serif opacity-75">
+ <Loader2 className="w-5 h-5 animate-spin text-amber-600" />
+ <span>Pre-loading built-in slot data...</span>
+ </div>
           ) : filteredItems.length === 0 ? (
-            <div className="py-8 text-center space-y-2 text-xs font-serif opacity-75">
-              <p>No built-in entries match this slot/filter yet.</p>
-              <button
+ <div className="py-8 text-center space-y-2 text-xs font-serif opacity-75">
+ <p>No built-in entries match this slot/filter yet.</p>
+ <button
                 type="button"
                 onClick={handleCreateNew}
                 className="px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-bold font-serif cursor-pointer"
               >
                 + Add First Entry
-              </button>
-            </div>
+ </button>
+ </div>
           ) : (
-            <div className="space-y-1.5 max-h-[520px] overflow-y-auto pr-1 custom-scrollbar">
+ <div className="space-y-1.5 max-h-[520px] overflow-y-auto pr-1 custom-scrollbar">
               {filteredItems.slice(0, visibleItemLimit).map((item) => {
                 const isSelected = selectedItemId === item.id;
                 const displayTitle =
@@ -1000,7 +1200,7 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
                     ? item.lines.en?.[0] || item.lines.hi?.[0] || ''
                     : item.lines.hi?.[0] || '';
                 return (
-                  <button
+ <button
                     key={item.id}
                     type="button"
                     onClick={() => handleSelectItem(item)}
@@ -1018,9 +1218,9 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
                       borderColor: isSelected ? theme.accentGold : theme.cardBorder,
                     }}
                   >
-                    <div className="flex items-center justify-between gap-1.5">
-                      <span className="text-[10px] font-mono opacity-60">#{item.order}</span>
-                      <span
+ <div className="flex items-center justify-between gap-1.5">
+ <span className="text-[10px] font-mono opacity-60">#{item.order}</span>
+ <span
                         className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
                           item.source === 'edited'
                             ? 'bg-blue-500/15 text-blue-700 dark:text-blue-300'
@@ -1030,52 +1230,52 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
                         }`}
                       >
                         {item.source === 'edited' ? 'Edited' : item.source === 'injected' ? 'Custom' : 'Built-in'}
-                      </span>
-                    </div>
-                    <p className="text-xs font-bold font-serif truncate">{displayTitle}</p>
+ </span>
+ </div>
+ <p className="text-xs font-bold font-serif truncate">{displayTitle}</p>
                     {previewLine && (
-                      <p className="text-[11px] font-serif opacity-70 truncate">{previewLine}</p>
+ <p className="text-[11px] font-serif opacity-70 truncate">{previewLine}</p>
                     )}
-                  </button>
+ </button>
                 );
               })}
               {filteredItems.length > visibleItemLimit && (
-                <button
+ <button
                   type="button"
                   onClick={() => setVisibleItemLimit((n) => n + 100)}
                   className="w-full py-2 rounded-xl border text-xs font-bold font-serif hover:bg-amber-500/10 cursor-pointer"
                   style={{ borderColor: theme.cardBorder, color: theme.sacredMaroon }}
                 >
                   Load more ({filteredItems.length - visibleItemLimit} remaining)
-                </button>
+ </button>
               )}
-            </div>
+ </div>
           )}
-        </div>
+ </div>
 
         {/* Trilingual Editor & Live Reader Preview */}
-        <div
+ <div
           style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
           className="lg:col-span-8 rounded-2xl border p-3 sm:p-4 space-y-3"
         >
           {!draft ? (
-            <div className="py-16 text-center space-y-3">
-              <BookOpen className="w-8 h-8 mx-auto text-amber-600/60" />
-              <p className="text-sm font-serif opacity-75">
+ <div className="py-16 text-center space-y-3">
+ <BookOpen className="w-8 h-8 mx-auto text-amber-600/60" />
+ <p className="text-sm font-serif opacity-75">
                 Select any entry on the left or click &ldquo;+ Add New&rdquo; to begin editing.
-              </p>
-            </div>
+ </p>
+ </div>
           ) : (
-            <>
+ <>
               {/* Editor Toolbar */}
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b" style={{ borderColor: theme.cardBorder }}>
-                <div className="flex items-center gap-1 rounded-xl border p-0.5" style={{ borderColor: theme.cardBorder }}>
+ <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b" style={{ borderColor: theme.cardBorder }}>
+ <div className="flex items-center gap-1 rounded-xl border p-0.5" style={{ borderColor: theme.cardBorder }}>
                   {([
                     { id: 'edit', label: 'Edit', Icon: PenSquare },
                     { id: 'split', label: 'Split', Icon: BookOpen },
                     { id: 'preview', label: 'Preview', Icon: Eye },
                   ] as const).map(({ id, label, Icon }) => (
-                    <button
+ <button
                       key={id}
                       type="button"
                       onClick={() => setEditorViewMode(id)}
@@ -1084,15 +1284,15 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
                       }`}
                       style={editorViewMode === id ? undefined : { color: theme.textPrimary }}
                     >
-                      <Icon className="w-3 h-3" />
-                      <span>{label}</span>
-                    </button>
+ <Icon className="w-3 h-3" />
+ <span>{label}</span>
+ </button>
                   ))}
-                </div>
+ </div>
 
-                <div className="flex items-center gap-1">
+ <div className="flex items-center gap-1">
                   {(['all', 'hi', 'pb', 'en'] as const).map((lf) => (
-                    <button
+ <button
                       key={lf}
                       type="button"
                       onClick={() => setLangFocus(lf)}
@@ -1102,89 +1302,89 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
                       style={langFocus === lf ? undefined : { borderColor: theme.cardBorder, color: theme.textPrimary }}
                     >
                       {lf === 'all' ? 'HI+PB+EN' : lf === 'pb' ? 'ਪੰ' : lf.toUpperCase()}
-                    </button>
+ </button>
                   ))}
-                </div>
+ </div>
 
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <button
+ <div className="flex flex-wrap items-center gap-1.5">
+ <button
                     type="button"
                     onClick={handlePurifyDraftSpelling}
-                    className="px-2.5 py-1 rounded-lg border border-amber-600/40 bg-amber-500/10 hover:bg-amber-500/20 text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer"
+                    className="min-h-[34px] px-2.5 py-1 rounded-xl border border-amber-600/40 bg-amber-500/10 hover:bg-amber-500/20 text-[11px] font-bold font-serif leading-[1.65] flex items-center gap-1 cursor-pointer"
                     style={{ color: theme.textPrimary }}
                     title="Verify Satguru, Satyanaam, Saheb sacred spellings"
                   >
-                    <Sparkles className="w-3 h-3 text-amber-600" />
-                    <span>Sacred Spelling</span>
-                  </button>
+ <Feather className="w-3 h-3 text-amber-700 dark:text-amber-300" />
+ <span>Sacred Spelling</span>
+ </button>
 
                   {draft.source === 'edited' && !draft.isNew && (
-                    <button
+ <button
                       type="button"
                       onClick={handleRestoreOriginal}
                       disabled={isSaving}
                       className="px-2.5 py-1 rounded-lg border border-stone-500/35 text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer hover:bg-stone-500/10"
                       style={{ color: theme.textPrimary }}
                     >
-                      <RotateCcw className="w-3 h-3" />
-                      <span>Restore Original</span>
-                    </button>
+ <RotateCcw className="w-3 h-3" />
+ <span>Restore Original</span>
+ </button>
                   )}
 
                   {!draft.isNew && (
                     confirmDeleteId === draft.id ? (
-                      <div className="flex items-center gap-1">
-                        <button
+ <div className="flex items-center gap-1">
+ <button
                           type="button"
                           onClick={() => handleConfirmDelete(draft.id)}
                           disabled={isSaving}
                           className="px-2 py-1 rounded-lg bg-red-600 text-white text-[11px] font-bold font-serif cursor-pointer"
                         >
                           Confirm Delete
-                        </button>
-                        <button
+ </button>
+ <button
                           type="button"
                           onClick={() => setConfirmDeleteId(null)}
                           className="px-2 py-1 rounded-lg border text-[11px] font-serif cursor-pointer"
                           style={{ borderColor: theme.cardBorder }}
                         >
                           Cancel
-                        </button>
-                      </div>
+ </button>
+ </div>
                     ) : (
-                      <button
+ <button
                         type="button"
                         onClick={() => setConfirmDeleteId(draft.id)}
                         className="px-2 py-1 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/35 text-red-700 dark:text-red-300 text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer"
                       >
-                        <Trash2 className="w-3 h-3" />
-                        <span>Delete</span>
-                      </button>
+ <Trash2 className="w-3 h-3" />
+ <span>Delete</span>
+ </button>
                     )
                   )}
 
-                  <button
+ <button
                     type="button"
                     onClick={handleSaveDraft}
                     disabled={isSaving}
                     className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold font-serif flex items-center gap-1.5 cursor-pointer shadow-xs disabled:opacity-60"
                   >
                     {isSaving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
-                    <span>Save Live</span>
-                  </button>
-                </div>
-              </div>
+ <span>Save Live</span>
+ </button>
+ </div>
+ </div>
 
-              <div className={`grid gap-3 ${editorViewMode === 'split' ? 'grid-cols-1 xl:grid-cols-2' : 'grid-cols-1'}`}>
+ <div className={`grid gap-3 ${editorViewMode === 'split' ? 'grid-cols-1 xl:grid-cols-2' : 'grid-cols-1'}`}>
                 {/* Edit Form Column */}
                 {editorViewMode !== 'preview' && (
-                  <div className="space-y-2.5">
-                    <div className="grid grid-cols-3 gap-2">
-                      <div className="col-span-2">
-                        <label className="block text-[10px] font-bold font-serif opacity-75 mb-0.5">
+ <div className="space-y-2.5">
+ <div className="grid grid-cols-3 gap-2">
+ <div className="col-span-2">
+ <label className="block text-[10px] font-bold font-serif opacity-75 mb-0.5">
                           Section / Chapter ID
-                        </label>
-                        <input
+ </label>
+ <input
                           type="text"
                           value={draft.sectionId}
                           onChange={(e) => setDraft({ ...draft, sectionId: e.target.value })}
@@ -1195,12 +1395,12 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
                           }}
                           className="w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono outline-none"
                         />
-                      </div>
-                      <div>
-                        <label className="block text-[10px] font-bold font-serif opacity-75 mb-0.5">
+ </div>
+ <div>
+ <label className="block text-[10px] font-bold font-serif opacity-75 mb-0.5">
                           Order #
-                        </label>
-                        <input
+ </label>
+ <input
                           type="number"
                           value={draft.order}
                           onChange={(e) => setDraft({ ...draft, order: Number(e.target.value) })}
@@ -1211,256 +1411,256 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
                           }}
                           className="w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono outline-none"
                         />
-                      </div>
-                    </div>
+ </div>
+ </div>
 
                     {/* Titles */}
-                    <div className="space-y-1.5">
+ <div className="space-y-1.5">
                       {(langFocus === 'all' || langFocus === 'hi') && (
-                        <div>
-                          <label className="block text-[10px] font-bold font-serif opacity-75">Title (हिन्दी)</label>
-                          <input
+ <div>
+ <label className="block text-[10px] font-bold font-serif opacity-75">Title (हिन्दी)</label>
+ <input
                             type="text"
                             value={draft.titleHi}
                             onChange={(e) => setDraft({ ...draft, titleHi: e.target.value })}
                             style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                             className="w-full px-2.5 py-1.5 rounded-lg border text-xs font-serif font-bold outline-none"
                           />
-                        </div>
+ </div>
                       )}
                       {(langFocus === 'all' || langFocus === 'pb') && (
-                        <div>
-                          <label className="block text-[10px] font-bold font-serif opacity-75">Title (ਪੰਜਾਬੀ)</label>
-                          <input
+ <div>
+ <label className="block text-[10px] font-bold font-serif opacity-75">Title (ਪੰਜਾਬੀ)</label>
+ <input
                             type="text"
                             value={draft.titlePb}
                             onChange={(e) => setDraft({ ...draft, titlePb: e.target.value })}
                             style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                             className="w-full px-2.5 py-1.5 rounded-lg border text-xs font-serif font-bold outline-none"
                           />
-                        </div>
+ </div>
                       )}
                       {(langFocus === 'all' || langFocus === 'en') && (
-                        <div>
-                          <label className="block text-[10px] font-bold font-serif opacity-75">Title (English)</label>
-                          <input
+ <div>
+ <label className="block text-[10px] font-bold font-serif opacity-75">Title (English)</label>
+ <input
                             type="text"
                             value={draft.titleEn}
                             onChange={(e) => setDraft({ ...draft, titleEn: e.target.value })}
                             style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                             className="w-full px-2.5 py-1.5 rounded-lg border text-xs font-serif font-bold outline-none"
                           />
-                        </div>
+ </div>
                       )}
-                    </div>
+ </div>
 
                     {/* Mul Vani Lines */}
-                    <div className="space-y-1.5">
+ <div className="space-y-1.5">
                       {(langFocus === 'all' || langFocus === 'hi') && (
-                        <div>
-                          <label className="block text-[10px] font-bold font-serif opacity-75">Mul Vani / Lines (हिन्दी)</label>
-                          <textarea
+ <div>
+ <label className="block text-[10px] font-bold font-serif opacity-75">Mul Vani / Lines (हिन्दी)</label>
+ <textarea
                             rows={4}
                             value={draft.linesHi}
                             onChange={(e) => setDraft({ ...draft, linesHi: e.target.value })}
                             style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                             className="w-full p-2.5 rounded-lg border text-xs font-serif leading-relaxed outline-none"
                           />
-                        </div>
+ </div>
                       )}
                       {(langFocus === 'all' || langFocus === 'pb') && (
-                        <div>
-                          <label className="block text-[10px] font-bold font-serif opacity-75">Mul Vani / Lines (ਪੰਜਾਬੀ)</label>
-                          <textarea
+ <div>
+ <label className="block text-[10px] font-bold font-serif opacity-75">Mul Vani / Lines (ਪੰਜਾਬੀ)</label>
+ <textarea
                             rows={4}
                             value={draft.linesPb}
                             onChange={(e) => setDraft({ ...draft, linesPb: e.target.value })}
                             style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                             className="w-full p-2.5 rounded-lg border text-xs font-serif leading-relaxed outline-none"
                           />
-                        </div>
+ </div>
                       )}
                       {(langFocus === 'all' || langFocus === 'en') && (
-                        <div>
-                          <label className="block text-[10px] font-bold font-serif opacity-75">Mul Vani / Lines (English)</label>
-                          <textarea
+ <div>
+ <label className="block text-[10px] font-bold font-serif opacity-75">Mul Vani / Lines (English)</label>
+ <textarea
                             rows={3}
                             value={draft.linesEn}
                             onChange={(e) => setDraft({ ...draft, linesEn: e.target.value })}
                             style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                             className="w-full p-2.5 rounded-lg border text-xs font-serif leading-relaxed outline-none"
                           />
-                        </div>
+ </div>
                       )}
-                    </div>
+ </div>
 
                     {/* Bhavarth */}
-                    <div className="space-y-1.5">
+ <div className="space-y-1.5">
                       {(langFocus === 'all' || langFocus === 'hi') && (
-                        <div>
-                          <label className="block text-[10px] font-bold font-serif opacity-75">Bhavarth / Meaning (हिन्दी)</label>
-                          <textarea
+ <div>
+ <label className="block text-[10px] font-bold font-serif opacity-75">Bhavarth / Meaning (हिन्दी)</label>
+ <textarea
                             rows={3}
                             value={draft.bhavarthHi}
                             onChange={(e) => setDraft({ ...draft, bhavarthHi: e.target.value })}
                             style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                             className="w-full p-2.5 rounded-lg border text-xs font-serif leading-relaxed outline-none"
                           />
-                        </div>
+ </div>
                       )}
                       {(langFocus === 'all' || langFocus === 'pb') && (
-                        <div>
-                          <label className="block text-[10px] font-bold font-serif opacity-75">Bhavarth / Meaning (ਪੰਜਾਬੀ)</label>
-                          <textarea
+ <div>
+ <label className="block text-[10px] font-bold font-serif opacity-75">Bhavarth / Meaning (ਪੰਜਾਬੀ)</label>
+ <textarea
                             rows={3}
                             value={draft.bhavarthPb}
                             onChange={(e) => setDraft({ ...draft, bhavarthPb: e.target.value })}
                             style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                             className="w-full p-2.5 rounded-lg border text-xs font-serif leading-relaxed outline-none"
                           />
-                        </div>
+ </div>
                       )}
                       {(langFocus === 'all' || langFocus === 'en') && (
-                        <div>
-                          <label className="block text-[10px] font-bold font-serif opacity-75">Bhavarth / Meaning (English)</label>
-                          <textarea
+ <div>
+ <label className="block text-[10px] font-bold font-serif opacity-75">Bhavarth / Meaning (English)</label>
+ <textarea
                             rows={3}
                             value={draft.bhavarthEn}
                             onChange={(e) => setDraft({ ...draft, bhavarthEn: e.target.value })}
                             style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                             className="w-full p-2.5 rounded-lg border text-xs font-serif leading-relaxed outline-none"
                           />
-                        </div>
+ </div>
                       )}
-                    </div>
+ </div>
 
                     {/* Media / Wallpaper Fields */}
                     {isMediaSlot && (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                        <div>
-                          <label className="block text-[10px] font-bold font-serif opacity-75">Image Path / URL</label>
-                          <input
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+ <div>
+ <label className="block text-[10px] font-bold font-serif opacity-75">Image Path / URL</label>
+ <input
                             type="text"
                             value={draft.imageUrl}
                             onChange={(e) => setDraft({ ...draft, imageUrl: e.target.value })}
                             style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                             className="w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono outline-none"
                           />
-                        </div>
-                        <div>
-                          <label className="block text-[10px] font-bold font-serif opacity-75">Tags (comma separated)</label>
-                          <input
+ </div>
+ <div>
+ <label className="block text-[10px] font-bold font-serif opacity-75">Tags (comma separated)</label>
+ <input
                             type="text"
                             value={draft.tags}
                             onChange={(e) => setDraft({ ...draft, tags: e.target.value })}
                             style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                             className="w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono outline-none"
                           />
-                        </div>
-                      </div>
+ </div>
+ </div>
                     )}
-                  </div>
+ </div>
                 )}
 
                 {/* Instant Live Reader Preview Column */}
                 {editorViewMode !== 'edit' && (
-                  <div
+ <div
                     style={{
                       backgroundColor: isDarkMode ? '#16110D' : '#FFFDF6',
                       borderColor: theme.accentGold,
                     }}
                     className="rounded-2xl border-2 p-4 space-y-3 shadow-inner"
                   >
-                    <div className="flex items-center justify-between gap-2 pb-1.5 border-b" style={{ borderColor: 'rgba(217,119,6,0.28)' }}>
-                      <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-300">
+ <div className="flex items-center justify-between gap-2 pb-1.5 border-b" style={{ borderColor: 'rgba(217,119,6,0.28)' }}>
+ <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-300">
                         Live Reader Preview
-                      </span>
-                      <span className="text-[10px] font-mono opacity-60">{draft.id}</span>
-                    </div>
+ </span>
+ <span className="text-[10px] font-mono opacity-60">{draft.id}</span>
+ </div>
 
-                    <div className="text-center space-y-1">
-                      <p className="text-[11px] font-bold tracking-widest text-amber-700 dark:text-amber-300">
+ <div className="text-center space-y-1">
+ <p className="text-[11px] font-bold tracking-widest text-amber-700 dark:text-amber-300">
                         ॥ सत्यनाम ॥
-                      </p>
-                      <h4 className="text-sm sm:text-base font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ </p>
+ <h4 className="text-sm sm:text-base font-black font-serif" style={{ color: theme.sacredMaroon }}>
                         {draft.titleHi || 'शीर्षक'}
-                      </h4>
+ </h4>
                       {draft.titlePb && (
-                        <p className="text-xs font-bold font-serif opacity-85">{draft.titlePb}</p>
+ <p className="text-xs font-bold font-serif opacity-85">{draft.titlePb}</p>
                       )}
                       {draft.titleEn && (
-                        <p className="text-[11px] font-serif italic opacity-75">{draft.titleEn}</p>
+ <p className="text-[11px] font-serif italic opacity-75">{draft.titleEn}</p>
                       )}
-                    </div>
+ </div>
 
                     {draft.imageUrl && (
-                      <div className="rounded-xl overflow-hidden border border-amber-500/30 bg-black/5">
-                        <img
+ <div className="rounded-xl overflow-hidden border border-amber-500/30 bg-black/5">
+ <img
                           src={draft.imageUrl}
                           alt={draft.titleEn || draft.titleHi}
                           className="w-full max-h-56 object-contain mx-auto"
                         />
-                      </div>
+ </div>
                     )}
 
                     {(langFocus === 'all' || langFocus === 'hi') && previewLinesHi.length > 0 && (
-                      <div className="p-3 rounded-xl border border-amber-500/25 bg-amber-500/6 space-y-1 text-center">
+ <div className="p-3 rounded-xl border border-amber-500/25 bg-amber-500/6 space-y-1 text-center">
                         {previewLinesHi.slice(0, 12).map((line, i) => (
-                          <p key={i} className="text-xs sm:text-sm font-serif font-bold leading-relaxed">
+ <p key={i} className="text-xs sm:text-sm font-serif font-bold leading-relaxed">
                             {line}
-                          </p>
+ </p>
                         ))}
                         {previewLinesHi.length > 12 && (
-                          <p className="text-[10px] opacity-60 italic">+{previewLinesHi.length - 12} more lines...</p>
+ <p className="text-[10px] opacity-60 italic">+{previewLinesHi.length - 12} more lines...</p>
                         )}
-                      </div>
+ </div>
                     )}
 
                     {(langFocus === 'all' || langFocus === 'pb') && previewLinesPb.length > 0 && (
-                      <div className="p-2.5 rounded-xl border border-amber-500/20 space-y-0.5 text-center">
-                        <p className="text-[9px] font-bold uppercase opacity-60">ਪੰਜਾਬੀ</p>
+ <div className="p-2.5 rounded-xl border border-amber-500/20 space-y-0.5 text-center">
+ <p className="text-[9px] font-bold uppercase opacity-60">ਪੰਜਾਬੀ</p>
                         {previewLinesPb.slice(0, 6).map((line, i) => (
-                          <p key={i} className="text-xs font-serif leading-relaxed">{line}</p>
+ <p key={i} className="text-xs font-serif leading-relaxed">{line}</p>
                         ))}
-                      </div>
+ </div>
                     )}
 
                     {(langFocus === 'all' || langFocus === 'en') && previewLinesEn.length > 0 && (
-                      <div className="p-2.5 rounded-xl border border-amber-500/20 space-y-0.5 text-center">
-                        <p className="text-[9px] font-bold uppercase opacity-60">English</p>
+ <div className="p-2.5 rounded-xl border border-amber-500/20 space-y-0.5 text-center">
+ <p className="text-[9px] font-bold uppercase opacity-60">English</p>
                         {previewLinesEn.slice(0, 6).map((line, i) => (
-                          <p key={i} className="text-xs font-serif italic leading-relaxed">{line}</p>
+ <p key={i} className="text-xs font-serif italic leading-relaxed">{line}</p>
                         ))}
-                      </div>
+ </div>
                     )}
 
                     {(draft.bhavarthHi || draft.bhavarthPb || draft.bhavarthEn) && (
-                      <div className="p-3 rounded-xl border border-emerald-600/25 bg-emerald-500/6 space-y-1.5 text-xs font-serif leading-relaxed">
-                        <p className="text-[10px] font-black text-emerald-800 dark:text-emerald-300">
+ <div className="p-3 rounded-xl border border-emerald-600/25 bg-emerald-500/6 space-y-1.5 text-xs font-serif leading-relaxed">
+ <p className="text-[10px] font-black text-emerald-800 dark:text-emerald-300">
                           भावार्थ / Meaning
-                        </p>
+ </p>
                         {draft.bhavarthHi && (langFocus === 'all' || langFocus === 'hi') && (
-                          <p className="whitespace-pre-line">{draft.bhavarthHi.slice(0, 600)}</p>
+ <p className="whitespace-pre-line">{draft.bhavarthHi.slice(0, 600)}</p>
                         )}
                         {draft.bhavarthPb && (langFocus === 'all' || langFocus === 'pb') && (
-                          <p className="whitespace-pre-line opacity-90">{draft.bhavarthPb.slice(0, 400)}</p>
+ <p className="whitespace-pre-line opacity-90">{draft.bhavarthPb.slice(0, 400)}</p>
                         )}
                         {draft.bhavarthEn && (langFocus === 'all' || langFocus === 'en') && (
-                          <p className="whitespace-pre-line italic opacity-85">{draft.bhavarthEn.slice(0, 400)}</p>
+ <p className="whitespace-pre-line italic opacity-85">{draft.bhavarthEn.slice(0, 400)}</p>
                         )}
-                      </div>
+ </div>
                     )}
 
-                    <p className="text-center text-[10px] font-bold tracking-widest opacity-60 pt-1">
+ <p className="text-center text-[10px] font-bold tracking-widest opacity-60 pt-1">
                       ॥ साहेब बंदगी साहेब ॥
-                    </p>
-                  </div>
+ </p>
+ </div>
                 )}
-              </div>
-            </>
+ </div>
+ </>
           )}
-        </div>
-      </div>
-    </div>
+ </div>
+ </div>
+ </div>
   );
 };

@@ -46,28 +46,28 @@ const MODAL_CONTENT = {
       {
         heading: '१. हम कौन सी जानकारी एकत्र करते हैं? (Information We Collect)',
         bullets: [
-          'व्यक्तिगत जानकारी (नाम व शहर): यदि आप स्वेच्छा से अपनी प्रोफाइल में अपना नाम या शहर दर्ज करते हैं, तो उसका उपयोग केवल आपके \'स्वाध्याय सिद्धि प्रमाण-पत्र\' (Completion Certificate) पर आपका नाम प्रिंट करने के लिए किया जाता है।',
-          'स्वाध्याय प्रगति व जर्नल: आपकी ११-चरणीय स्वाध्याय प्रगति, क्विज़ के परिणाम और डायरी (चिंतन) के नोट्स केवल आपके अपने डिवाइस (ब्राउज़र/फोन की लोकल स्टोरेज) में सुरक्षित रहते हैं।'
+ 'व्यक्तिगत जानकारी (नाम व शहर): यदि आप स्वेच्छा से अपनी प्रोफाइल में अपना नाम या शहर दर्ज करते हैं, तो उसका उपयोग केवल आपके \'स्वाध्याय सिद्धि प्रमाण-पत्र\' (Completion Certificate) पर आपका नाम प्रिंट करने के लिए किया जाता है।',
+ 'स्वाध्याय प्रगति व जर्नल: आपकी ११-चरणीय स्वाध्याय प्रगति, क्विज़ के परिणाम और डायरी (चिंतन) के नोट्स केवल आपके अपने डिवाइस (ब्राउज़र/फोन की लोकल स्टोरेज) में सुरक्षित रहते हैं।'
         ]
       },
       {
         heading: '२. डेटा का उपयोग और सुरक्षा (Data Usage & Security)',
         bullets: [
-          'हम आपका कोई भी व्यक्तिगत डेटा, ईमेल या मोबाइल नंबर किसी बाहरी सर्वर पर नहीं बेचते और न ही किसी थर्ड-पार्टी (विज्ञापन कंपनियों) के साथ साझा करते हैं।',
-          'ऐप का मुख्य उद्देश्य केवल निःस्वार्थ आध्यात्मिक ज्ञान और स्वाध्याय की सुविधा प्रदान करना है।'
+ 'हम आपका कोई भी व्यक्तिगत डेटा, ईमेल या मोबाइल नंबर किसी बाहरी सर्वर पर नहीं बेचते और न ही किसी थर्ड-पार्टी (विज्ञापन कंपनियों) के साथ साझा करते हैं।',
+ 'ऐप का मुख्य उद्देश्य केवल निःस्वार्थ आध्यात्मिक ज्ञान और स्वाध्याय की सुविधा प्रदान करना है।'
         ]
       },
       {
         heading: '३. डिवाइस अनुमतियाँ (App Permissions)',
         bullets: [
-          'नोटिफिकेशन (Notifications): यदि आप \'दैनिक स्वाध्याय रिमाइंडर\' चालू करते हैं, तो ऐप केवल आपके द्वारा चुने गए समय पर आपको दैनिक साखी पढ़ने की याद दिलाने के लिए नोटिफिकेशन भेजता है। आप इसे कभी भी बंद कर सकते हैं।',
-          'स्टोरेज / गैलरी (Storage): जब आप अपना प्रमाण-पत्र (Certificate) डाउनलोड करते हैं, तो ऐप केवल उस इमेज फाइल को आपके फोन की गैलरी में सेव करने की अनुमति लेता है।'
+ 'नोटिफिकेशन (Notifications): यदि आप \'दैनिक स्वाध्याय रिमाइंडर\' चालू करते हैं, तो ऐप केवल आपके द्वारा चुने गए समय पर आपको दैनिक साखी पढ़ने की याद दिलाने के लिए नोटिफिकेशन भेजता है। आप इसे कभी भी बंद कर सकते हैं।',
+ 'स्टोरेज / गैलरी (Storage): जब आप अपना प्रमाण-पत्र (Certificate) डाउनलोड करते हैं, तो ऐप केवल उस इमेज फाइल को आपके फोन की गैलरी में सेव करने की अनुमति लेता है।'
         ]
       },
       {
         heading: '४. बच्चों की गोपनीयता (Children\'s Privacy)',
         bullets: [
-          'यह ऐप सभी आयु वर्ग के साधकों और परिवारों के लिए पूर्णतः सुरक्षित और ज्ञानवर्धक है। इसमें किसी भी प्रकार की आपत्तिजनक सामग्री नहीं है।'
+ 'यह ऐप सभी आयु वर्ग के साधकों और परिवारों के लिए पूर्णतः सुरक्षित और ज्ञानवर्धक है। इसमें किसी भी प्रकार की आपत्तिजनक सामग्री नहीं है।'
         ]
       }
     ],
@@ -95,28 +95,28 @@ const MODAL_CONTENT = {
       {
         heading: '੧. ਅਸੀਂ ਕਿਹੜੀ ਜਾਣਕਾਰੀ ਇਕੱਠੀ ਕਰਦੇ ਹਾਂ? (Information We Collect)',
         bullets: [
-          'ਨਿੱਜੀ ਜਾਣਕਾਰੀ (ਨਾਮ ਅਤੇ ਸ਼ਹਿਰ): ਜੇਕਰ ਤੁਸੀਂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਪ੍ਰੋਫਾਈਲ ਵਿੱਚ ਆਪਣਾ ਨਾਮ ਜਾਂ ਸ਼ਹਿਰ ਦਰਜ ਕਰਦੇ ਹੋ, ਤਾਂ ਇਸ ਦੀ ਵਰਤੋਂ ਕੇਵਲ ਤੁਹਾਡੇ \'ਸਵਾਧਿਆਏ ਸਿੱਧੀ ਪ੍ਰਮਾਣ-ਪੱਤਰ\' (Completion Certificate) ਉੱਤੇ ਤੁਹਾਡਾ ਨਾਮ ਪ੍ਰਿੰਟ ਕਰਨ ਲਈ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।',
-          'ਸਵਾਧਿਆਏ ਪ੍ਰਗਤੀ ਤੇ ਜਰਨਲ: ਤੁਹਾਡੀ ੧੧-ਪੜਾਵੀ ਸਵਾਧਿਆਏ ਪ੍ਰਗਤੀ, ਕੁਇਜ਼ ਦੇ ਨਤੀਜੇ ਅਤੇ ਡਾਇਰੀ (ਚਿੰਤਨ) ਦੇ ਨੋਟਸ ਕੇਵਲ ਤੁਹਾਡੇ ਆਪਣੇ ਡਿਵਾਈਸ (ਬ੍ਰਾਊਜ਼ਰ/ਫੋਨ ਦੀ ਲੋਕਲ ਸਟੋਰੇਜ) ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਰਹਿੰਦੇ ਹਨ।'
+ 'ਨਿੱਜੀ ਜਾਣਕਾਰੀ (ਨਾਮ ਅਤੇ ਸ਼ਹਿਰ): ਜੇਕਰ ਤੁਸੀਂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਪ੍ਰੋਫਾਈਲ ਵਿੱਚ ਆਪਣਾ ਨਾਮ ਜਾਂ ਸ਼ਹਿਰ ਦਰਜ ਕਰਦੇ ਹੋ, ਤਾਂ ਇਸ ਦੀ ਵਰਤੋਂ ਕੇਵਲ ਤੁਹਾਡੇ \'ਸਵਾਧਿਆਏ ਸਿੱਧੀ ਪ੍ਰਮਾਣ-ਪੱਤਰ\' (Completion Certificate) ਉੱਤੇ ਤੁਹਾਡਾ ਨਾਮ ਪ੍ਰਿੰਟ ਕਰਨ ਲਈ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।',
+ 'ਸਵਾਧਿਆਏ ਪ੍ਰਗਤੀ ਤੇ ਜਰਨਲ: ਤੁਹਾਡੀ ੧੧-ਪੜਾਵੀ ਸਵਾਧਿਆਏ ਪ੍ਰਗਤੀ, ਕੁਇਜ਼ ਦੇ ਨਤੀਜੇ ਅਤੇ ਡਾਇਰੀ (ਚਿੰਤਨ) ਦੇ ਨੋਟਸ ਕੇਵਲ ਤੁਹਾਡੇ ਆਪਣੇ ਡਿਵਾਈਸ (ਬ੍ਰਾਊਜ਼ਰ/ਫੋਨ ਦੀ ਲੋਕਲ ਸਟੋਰੇਜ) ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਰਹਿੰਦੇ ਹਨ।'
         ]
       },
       {
         heading: '੨. ਡੇਟਾ ਦੀ ਵਰਤੋਂ ਅਤੇ ਸੁਰੱਖਿਆ (Data Usage & Security)',
         bullets: [
-          'ਅਸੀਂ ਤੁਹਾਡਾ ਕੋਈ ਵੀ ਨਿੱਜੀ ਡੇਟਾ, ਈਮੇਲ ਜਾਂ ਮੋਬਾਈਲ ਨੰਬਰ ਕਿਸੇ ਬਾਹਰੀ ਸਰਵਰ \'ਤੇ ਨਹੀਂ ਵੇਚਦੇ ਅਤੇ ਨਾ ਹੀ ਕਿਸੇ ਥਰਡ-ਪਾਰਟੀ (ਇਸ਼ਤਿਹਾਰ ਕੰਪਨੀਆਂ) ਨਾਲ ਸਾਂਝਾ ਕਰਦੇ ਹਾਂ।',
-          'ਐਪ ਦਾ ਮੁੱਖ ਉਦੇਸ਼ ਕੇਵਲ ਨਿਰਸਵਾਰਥ ਅਧਿਆਤਮਿਕ ਗਿਆਨ ਅਤੇ ਸਵਾਧਿਆਏ ਦੀ ਸਹੂਲਤ ਪ੍ਰਦਾਨ ਕਰਨਾ ਹੈ।'
+ 'ਅਸੀਂ ਤੁਹਾਡਾ ਕੋਈ ਵੀ ਨਿੱਜੀ ਡੇਟਾ, ਈਮੇਲ ਜਾਂ ਮੋਬਾਈਲ ਨੰਬਰ ਕਿਸੇ ਬਾਹਰੀ ਸਰਵਰ \'ਤੇ ਨਹੀਂ ਵੇਚਦੇ ਅਤੇ ਨਾ ਹੀ ਕਿਸੇ ਥਰਡ-ਪਾਰਟੀ (ਇਸ਼ਤਿਹਾਰ ਕੰਪਨੀਆਂ) ਨਾਲ ਸਾਂਝਾ ਕਰਦੇ ਹਾਂ।',
+ 'ਐਪ ਦਾ ਮੁੱਖ ਉਦੇਸ਼ ਕੇਵਲ ਨਿਰਸਵਾਰਥ ਅਧਿਆਤਮਿਕ ਗਿਆਨ ਅਤੇ ਸਵਾਧਿਆਏ ਦੀ ਸਹੂਲਤ ਪ੍ਰਦਾਨ ਕਰਨਾ ਹੈ।'
         ]
       },
       {
         heading: '੩. ਡਿਵਾਈਸ ਅਨੁਮਤੀਆਂ (App Permissions)',
         bullets: [
-          'ਨੋਟੀਫਿਕੇਸ਼ਨ (Notifications): ਜੇਕਰ ਤੁਸੀਂ \'ਦੈਨਿਕ ਸਵਾਧਿਆਏ ਰਿਮਾਈਂਡਰ\' ਚਾਲੂ ਕਰਦੇ ਹੋ, ਤਾਂ ਐਪ ਕੇਵਲ ਤੁਹਾਡੇ ਚੁਣੇ ਸਮੇਂ \'ਤੇ ਤੁਹਾਨੂੰ ਰੋਜ਼ਾਨਾ ਸਾਖੀ ਪੜ੍ਹਨ ਦੀ ਯਾਦ ਦਿਵਾਉਣ ਲਈ ਨੋਟੀਫਿਕੇਸ਼ਨ ਭੇਜਦੀ ਹੈ। ਤੁਸੀਂ ਇਸ ਨੂੰ ਕਦੇ ਵੀ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ।',
-          'ਸਟੋਰੇਜ / ਗੈਲਰੀ (Storage): ਜਦੋਂ ਤੁਸੀਂ ਆਪਣਾ ਪ੍ਰਮਾਣ-ਪੱਤਰ (Certificate) ਡਾਊਨਲੋਡ ਕਰਦੇ ਹੋ, ਤਾਂ ਐਪ ਕੇਵਲ ਉਸ ਇਮੇਜ ਫਾਈਲ ਨੂੰ ਤੁਹਾਡੇ ਫੋਨ ਦੀ ਗੈਲਰੀ ਵਿੱਚ ਸੇਵ ਕਰਨ ਦੀ ਅਨੁਮਤੀ ਲੈਂਦੀ ਹੈ।'
+ 'ਨੋਟੀਫਿਕੇਸ਼ਨ (Notifications): ਜੇਕਰ ਤੁਸੀਂ \'ਦੈਨਿਕ ਸਵਾਧਿਆਏ ਰਿਮਾਈਂਡਰ\' ਚਾਲੂ ਕਰਦੇ ਹੋ, ਤਾਂ ਐਪ ਕੇਵਲ ਤੁਹਾਡੇ ਚੁਣੇ ਸਮੇਂ \'ਤੇ ਤੁਹਾਨੂੰ ਰੋਜ਼ਾਨਾ ਸਾਖੀ ਪੜ੍ਹਨ ਦੀ ਯਾਦ ਦਿਵਾਉਣ ਲਈ ਨੋਟੀਫਿਕੇਸ਼ਨ ਭੇਜਦੀ ਹੈ। ਤੁਸੀਂ ਇਸ ਨੂੰ ਕਦੇ ਵੀ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ।',
+ 'ਸਟੋਰੇਜ / ਗੈਲਰੀ (Storage): ਜਦੋਂ ਤੁਸੀਂ ਆਪਣਾ ਪ੍ਰਮਾਣ-ਪੱਤਰ (Certificate) ਡਾਊਨਲੋਡ ਕਰਦੇ ਹੋ, ਤਾਂ ਐਪ ਕੇਵਲ ਉਸ ਇਮੇਜ ਫਾਈਲ ਨੂੰ ਤੁਹਾਡੇ ਫੋਨ ਦੀ ਗੈਲਰੀ ਵਿੱਚ ਸੇਵ ਕਰਨ ਦੀ ਅਨੁਮਤੀ ਲੈਂਦੀ ਹੈ।'
         ]
       },
       {
         heading: '੪. ਬੱਚਿਆਂ ਦੀ ਗੋਪਨੀਯਤਾ (Children\'s Privacy)',
         bullets: [
-          'ਇਹ ਐਪ ਹਰ ਉਮਰ ਵਰਗ ਦੇ ਸਾਧਕਾਂ ਅਤੇ ਪਰਿਵਾਰਾਂ ਲਈ ਪੂਰੀ ਤਰ੍ਹਾਂ ਸੁਰੱਖਿਅਤ ਅਤੇ ਗਿਆਨਵਰਧਕ ਹੈ। ਇਸ ਵਿੱਚ ਕਿਸੇ ਵੀ ਤਰ੍ਹਾਂ ਦੀ ਇਤਰਾਜ਼ਯੋਗ ਸਮੱਗਰੀ ਨਹੀਂ ਹੈ।'
+ 'ਇਹ ਐਪ ਹਰ ਉਮਰ ਵਰਗ ਦੇ ਸਾਧਕਾਂ ਅਤੇ ਪਰਿਵਾਰਾਂ ਲਈ ਪੂਰੀ ਤਰ੍ਹਾਂ ਸੁਰੱਖਿਅਤ ਅਤੇ ਗਿਆਨਵਰਧਕ ਹੈ। ਇਸ ਵਿੱਚ ਕਿਸੇ ਵੀ ਤਰ੍ਹਾਂ ਦੀ ਇਤਰਾਜ਼ਯੋਗ ਸਮੱਗਰੀ ਨਹੀਂ ਹੈ।'
         ]
       }
     ],
@@ -144,28 +144,28 @@ const MODAL_CONTENT = {
       {
         heading: '1. Information We Collect',
         bullets: [
-          'Personal Information (Name & City): If you voluntarily enter your name or city in your profile, it is used solely to print your name on your personalized \'Swadhyay Completion Certificate\'.',
-          'Swadhyay Progress & Journal: Your 11-step Swadhyay progress, Quiz results, and Diary (Chintan) notes stay stored strictly on your own device (browser/phone localStorage).'
+ 'Personal Information (Name & City): If you voluntarily enter your name or city in your profile, it is used solely to print your name on your personalized \'Swadhyay Completion Certificate\'.',
+ 'Swadhyay Progress & Journal: Your 11-step Swadhyay progress, Quiz results, and Diary (Chintan) notes stay stored strictly on your own device (browser/phone localStorage).'
         ]
       },
       {
         heading: '2. Data Usage & Security',
         bullets: [
-          'We never sell your personal data, email address, or phone number to any external server, nor do we share it with any third-party or advertising networks.',
-          'The sole objective of the app is to provide selfless spiritual wisdom and a serene Swadhyay experience.'
+ 'We never sell your personal data, email address, or phone number to any external server, nor do we share it with any third-party or advertising networks.',
+ 'The sole objective of the app is to provide selfless spiritual wisdom and a serene Swadhyay experience.'
         ]
       },
       {
         heading: '3. App Permissions',
         bullets: [
-          'Notifications: If you enable \'Daily Swadhyay Reminder\', the app only sends notifications at the time selected by you to remind you to read the Daily Sakhi. You can turn this off anytime.',
-          'Storage / Gallery: When you download your Completion Certificate, the app only requests permission to save that PNG image file directly to your device gallery.'
+ 'Notifications: If you enable \'Daily Swadhyay Reminder\', the app only sends notifications at the time selected by you to remind you to read the Daily Sakhi. You can turn this off anytime.',
+ 'Storage / Gallery: When you download your Completion Certificate, the app only requests permission to save that PNG image file directly to your device gallery.'
         ]
       },
       {
         heading: '4. Children\'s Privacy',
         bullets: [
-          'This app is completely safe, ad-free, and educational for seekers and families of all age groups. It contains no objectionable content of any kind.'
+ 'This app is completely safe, ad-free, and educational for seekers and families of all age groups. It contains no objectionable content of any kind.'
         ]
       }
     ],
@@ -245,7 +245,7 @@ export const AboutDisclaimerModal: React.FC<AboutDisclaimerModalProps> = ({
   if (typeof document === 'undefined') return null;
 
   return createPortal(
-    <div
+ <div
       id="about-disclaimer-modal-overlay"
       onClick={(e) => {
         if ((e.target as HTMLElement).id === 'about-disclaimer-modal-overlay') {
@@ -254,7 +254,7 @@ export const AboutDisclaimerModal: React.FC<AboutDisclaimerModalProps> = ({
       }}
       className="saheb-modal-backdrop bg-black/60 backdrop-blur-sm transition-opacity"
     >
-      <div
+ <div
         id="about-disclaimer-modal-card"
         style={{
           backgroundColor: theme.cardBg,
@@ -264,48 +264,48 @@ export const AboutDisclaimerModal: React.FC<AboutDisclaimerModalProps> = ({
         className="saheb-modal-dialog relative z-20 border-2 shadow-2xl transition-all"
       >
         {/* Top Sacred Branding */}
-        <div
+ <div
           style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.cardBorder }}
           className="border-b py-2.5 px-4 text-center select-none flex items-center justify-between shrink-0"
         >
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <Sparkles className="w-4 h-4 text-amber-600 animate-pulse" />
-            <span
+ <div className="flex items-center gap-1.5 flex-wrap">
+ <Sparkles className="w-4 h-4 text-amber-600 animate-pulse" />
+ <span
               style={{ color: theme.sacredMaroon }}
               className="text-sm sm:text-base font-bold tracking-wider font-serif"
             >
               {exactTop}
-            </span>
-            <span className="text-[10px] font-black font-serif px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/35">
+ </span>
+ <span className="text-[10px] font-black font-serif px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/35">
               Slot #{currentTab === 'guide' ? 51 : currentTab === 'about' ? 52 : currentTab === 'disclaimer' ? 53 : 54}
-            </span>
-          </div>
-          <button
+ </span>
+ </div>
+ <button
             id="close-about-modal-btn"
             onClick={onClose}
             style={{ color: theme.textSecondary }}
             className="p-1 hover:text-black dark:hover:text-white transition cursor-pointer"
             title="Close"
           >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
+ <X className="w-5 h-5" />
+ </button>
+ </div>
 
         {/* Dynamic Language Switcher Option Inside Modal */}
-        <div 
+ <div 
           className="flex flex-wrap items-center justify-between px-4 py-2.5 border-b gap-2 select-none shrink-0" 
           style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
         >
-          <div className="text-xs sm:text-sm font-black flex items-center gap-2" style={{ color: theme.sacredMaroon }}>
-            <Languages className="w-4 h-4 text-amber-600 animate-spin-slow" />
-            <span>{language === 'pb' ? 'ਭਾਸ਼ਾ ਬਦਲੋ' : language === 'en' ? 'Change Language' : 'भाषा का चुनाव करें'}</span>
-          </div>
-          <div className="flex border rounded-xl p-0.5 overflow-hidden" style={{ borderColor: theme.accentGold, backgroundColor: theme.cardBg }}>
+ <div className="text-xs sm:text-sm font-black flex items-center gap-2" style={{ color: theme.sacredMaroon }}>
+ <Languages className="w-4 h-4 text-amber-600 animate-spin-slow" />
+ <span>{language === 'pb' ? 'ਭਾਸ਼ਾ ਬਦਲੋ' : language === 'en' ? 'Change Language' : 'भाषा का चुनाव करें'}</span>
+ </div>
+ <div className="flex border rounded-xl p-0.5 overflow-hidden" style={{ borderColor: theme.accentGold, backgroundColor: theme.cardBg }}>
             {(['hi', 'pb', 'en'] as Language[]).map((lng) => {
               const isSelected = language === lng;
               const label = lng === 'hi' ? 'हिंदी' : lng === 'pb' ? 'ਪੰਜਾਬੀ' : 'English';
               return (
-                <button
+ <button
                   key={lng}
                   onClick={() => onSelectLanguage(lng)}
                   className="text-xs font-bold px-3 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap"
@@ -315,14 +315,14 @@ export const AboutDisclaimerModal: React.FC<AboutDisclaimerModalProps> = ({
                   }}
                 >
                   {label}
-                </button>
+ </button>
               );
             })}
-          </div>
-        </div>
+ </div>
+ </div>
 
         {/* Navigation Tabs for Guide, About, Disclaimer, Privacy */}
-        <div 
+ <div 
           className="flex items-center gap-1.5 px-4 sm:px-8 py-2.5 border-b overflow-x-auto [scrollbar-width:none] select-none shrink-0" 
           style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
         >
@@ -334,7 +334,7 @@ export const AboutDisclaimerModal: React.FC<AboutDisclaimerModalProps> = ({
           ].map((tab) => {
             const isCur = currentTab === tab.id;
             return (
-              <button
+ <button
                 key={tab.id}
                 type="button"
                 onClick={() => {
@@ -352,135 +352,135 @@ export const AboutDisclaimerModal: React.FC<AboutDisclaimerModalProps> = ({
                 }`}
               >
                 {tab.label}
-              </button>
+ </button>
             );
           })}
-        </div>
+ </div>
 
         {/* Scrollable Body — Strictly Separated Sections */}
-        <div className="saheb-modal-body space-y-6 overscroll-contain">
+ <div className="saheb-modal-body space-y-6 overscroll-contain">
           {currentTab === 'guide' && (
-            <div id="user-guide-section" className="animate-fadeIn">
-              <UserGuideView language={language} onClose={onClose} />
-            </div>
+ <div id="user-guide-section" className="animate-fadeIn">
+ <UserGuideView language={language} onClose={onClose} />
+ </div>
           )}
 
           {currentTab === 'about' && (
-            <div id="about-us-section" className="space-y-3">
-              <div className="flex items-center gap-2 pb-2 border-b" style={{ borderColor: theme.cardBorder }}>
-                <BookOpen className="w-5 h-5 text-amber-600" />
-                <h2 className="text-lg sm:text-xl font-bold font-serif" style={{ color: theme.sacredMaroon }}>
+ <div id="about-us-section" className="space-y-3">
+ <div className="flex items-center gap-2 pb-2 border-b" style={{ borderColor: theme.cardBorder }}>
+ <BookOpen className="w-5 h-5 text-amber-600" />
+ <h2 className="text-lg sm:text-xl font-bold font-serif" style={{ color: theme.sacredMaroon }}>
                   {content.aboutTitle}
-                </h2>
-              </div>
-              <div className="space-y-3 text-sm sm:text-base leading-relaxed opacity-95">
-                <p className="font-bold text-amber-700 dark:text-amber-400">
+ </h2>
+ </div>
+ <div className="space-y-3 text-sm sm:text-base leading-relaxed opacity-95">
+ <p className="font-bold text-amber-700 dark:text-amber-400">
                   {content.aboutHeader}
-                </p>
-                <p>{content.aboutPara1}</p>
-                <p>{content.aboutPara2}</p>
-              </div>
-              <SacredDedicationCard language={language} variant="modal" />
-            </div>
+ </p>
+ <p>{content.aboutPara1}</p>
+ <p>{content.aboutPara2}</p>
+ </div>
+ <SacredDedicationCard language={language} variant="modal" />
+ </div>
           )}
 
           {currentTab === 'disclaimer' && (
-            <div id="disclaimer-section" className="space-y-3">
-              <div className="flex items-center gap-2 pb-2 border-b" style={{ borderColor: theme.cardBorder }}>
-                <ShieldCheck className="w-5 h-5 text-amber-600" />
-                <h2 className="text-lg sm:text-xl font-bold font-serif" style={{ color: theme.sacredMaroon }}>
+ <div id="disclaimer-section" className="space-y-3">
+ <div className="flex items-center gap-2 pb-2 border-b" style={{ borderColor: theme.cardBorder }}>
+ <ShieldCheck className="w-5 h-5 text-amber-600" />
+ <h2 className="text-lg sm:text-xl font-bold font-serif" style={{ color: theme.sacredMaroon }}>
                   {content.disclaimerTitle}
-                </h2>
-              </div>
-              <div className="space-y-3 text-sm sm:text-base leading-relaxed opacity-95">
-                <p>{content.disclaimerPara1}</p>
-                <p>{content.disclaimerPara2}</p>
-                <div 
+ </h2>
+ </div>
+ <div className="space-y-3 text-sm sm:text-base leading-relaxed opacity-95">
+ <p>{content.disclaimerPara1}</p>
+ <p>{content.disclaimerPara2}</p>
+ <div 
                   style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold }}
                   className="p-3.5 rounded-xl border text-xs sm:text-sm font-medium space-y-1"
                 >
-                  <p className="font-bold text-amber-800 dark:text-amber-400">
+ <p className="font-bold text-amber-800 dark:text-amber-400">
                     ⚠️ {content.warningLabel}
-                  </p>
-                  <p className="opacity-95 leading-relaxed">
+ </p>
+ <p className="opacity-95 leading-relaxed">
                     {content.warningText}
-                  </p>
-                </div>
-              </div>
-            </div>
+ </p>
+ </div>
+ </div>
+ </div>
           )}
 
           {currentTab === 'privacy' && (
-            <div id="privacy-policy-section" className="space-y-4">
-              <div className="flex items-center gap-2 pb-2 border-b" style={{ borderColor: theme.cardBorder }}>
-                <Lock className="w-5 h-5 text-amber-600 shrink-0" />
-                <div>
-                  <h2 className="text-lg sm:text-xl font-bold font-serif" style={{ color: theme.sacredMaroon }}>
+ <div id="privacy-policy-section" className="space-y-4">
+ <div className="flex items-center gap-2 pb-2 border-b" style={{ borderColor: theme.cardBorder }}>
+ <Lock className="w-5 h-5 text-amber-600 shrink-0" />
+ <div>
+ <h2 className="text-lg sm:text-xl font-bold font-serif" style={{ color: theme.sacredMaroon }}>
                     {content.privacyTitle}
-                  </h2>
-                  <p className="text-xs font-semibold opacity-75" style={{ color: theme.textSecondary }}>
+ </h2>
+ <p className="text-xs font-semibold opacity-75" style={{ color: theme.textSecondary }}>
                     {content.privacyUpdated}
-                  </p>
-                </div>
-              </div>
+ </p>
+ </div>
+ </div>
 
-              <p className="text-sm sm:text-base leading-relaxed opacity-95 font-serif">
+ <p className="text-sm sm:text-base leading-relaxed opacity-95 font-serif">
                 {content.privacyIntro}
-              </p>
+ </p>
 
-              <div className="space-y-4">
+ <div className="space-y-4">
                 {content.privacySections.map((sec, idx) => (
-                  <div
+ <div
                     key={idx}
                     style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
                     className="p-3.5 sm:p-4 rounded-xl border space-y-2"
                   >
-                    <h3 className="text-sm sm:text-base font-bold font-serif" style={{ color: theme.sacredMaroon }}>
+ <h3 className="text-sm sm:text-base font-bold font-serif" style={{ color: theme.sacredMaroon }}>
                       {sec.heading}
-                    </h3>
-                    <ul className="space-y-1.5 text-xs sm:text-sm leading-relaxed opacity-95 list-disc pl-5 font-serif">
+ </h3>
+ <ul className="space-y-1.5 text-xs sm:text-sm leading-relaxed opacity-95 list-disc pl-5 font-serif">
                       {sec.bullets.map((bullet, bIdx) => (
-                        <li key={bIdx}>{bullet}</li>
+ <li key={bIdx}>{bullet}</li>
                       ))}
-                    </ul>
-                  </div>
+ </ul>
+ </div>
                 ))}
 
-                <div
+ <div
                   style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold }}
                   className="p-3.5 sm:p-4 rounded-xl border space-y-2.5"
                 >
-                  <h3 className="text-sm sm:text-base font-bold font-serif" style={{ color: theme.sacredMaroon }}>
+ <h3 className="text-sm sm:text-base font-bold font-serif" style={{ color: theme.sacredMaroon }}>
                     {content.privacyContactHeading}
-                  </h3>
-                  <p className="text-xs sm:text-sm leading-relaxed opacity-95 font-serif">
+ </h3>
+ <p className="text-xs sm:text-sm leading-relaxed opacity-95 font-serif">
                     {content.privacyContactText}
-                  </p>
+ </p>
 
                   {/* Clean readable support contact box for Google Play Store compliance */}
-                  <div
+ <div
                     style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
                     className="mt-2.5 p-3 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs"
                   >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="p-2 rounded-lg bg-amber-600 text-white shrink-0 shadow-2xs">
-                        <Mail className="w-4 h-4" />
-                      </span>
-                      <div className="min-w-0">
-                        <span className="text-[10px] font-bold uppercase tracking-wider block opacity-75 font-sans" style={{ color: theme.textSecondary }}>
+ <div className="flex items-center gap-2.5 min-w-0">
+ <span className="p-2 rounded-lg bg-amber-600 text-white shrink-0 shadow-2xs">
+ <Mail className="w-4 h-4" />
+ </span>
+ <div className="min-w-0">
+ <span className="text-[10px] font-bold uppercase tracking-wider block opacity-75 font-sans" style={{ color: theme.textSecondary }}>
                           {content.privacyEmailLabel || 'ईमेल / Support Email:'}
-                        </span>
-                        <a
+ </span>
+ <a
                           href="mailto:sahebworld.swadhyay@gmail.com"
                           className="font-mono font-bold text-xs sm:text-sm hover:underline select-all truncate block"
                           style={{ color: theme.sacredMaroon }}
                         >
                           sahebworld.swadhyay@gmail.com
-                        </a>
-                      </div>
-                    </div>
+ </a>
+ </div>
+ </div>
 
-                    <button
+ <button
                       type="button"
                       onClick={() => handleCopyEmail('sahebworld.swadhyay@gmail.com')}
                       style={{
@@ -491,81 +491,81 @@ export const AboutDisclaimerModal: React.FC<AboutDisclaimerModalProps> = ({
                       className="px-3 py-1.5 rounded-lg border text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs self-start sm:self-auto shrink-0 hover:bg-black/5 dark:hover:bg-white/5 active:scale-95"
                     >
                       {copiedEmail ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-amber-600" />}
-                      <span>
+ <span>
                         {copiedEmail
                           ? (language === 'pb' ? 'ਕਾਪੀ ਹੋਇਆ!' : language === 'en' ? 'Copied!' : 'कॉपी हुआ!')
                           : (language === 'pb' ? 'ਈਮੇਲ ਕਾਪੀ ਕਰੋ' : language === 'en' ? 'Copy Email' : 'ईमेल कॉपी करें')}
-                      </span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
+ </span>
+ </button>
+ </div>
+ </div>
+ </div>
+ </div>
           )}
 
           {activeSlotChapters && activeSlotChapters.length > 0 && (
-            <div
+ <div
               style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold }}
               className="p-4 rounded-2xl border space-y-3"
             >
-              <h3 className="text-sm font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ <h3 className="text-sm font-black font-serif" style={{ color: theme.sacredMaroon }}>
                 {language === 'pb'
                   ? 'ਅਤਿਰਿਕਤ ਜਾਣਕਾਰੀ'
                   : language === 'en'
                   ? 'Additional Notes'
                   : 'अतिरिक्त अद्यतन जानकारी'}
-              </h3>
-              <div className="space-y-2.5">
+ </h3>
+ <div className="space-y-2.5">
                 {activeSlotChapters.map((ch) => (
-                  <div
+ <div
                     key={ch.id}
                     style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
                     className="p-3 rounded-xl border space-y-1.5"
                   >
-                    <p className="text-xs sm:text-sm font-bold font-serif" style={{ color: theme.sacredMaroon }}>
+ <p className="text-xs sm:text-sm font-bold font-serif" style={{ color: theme.sacredMaroon }}>
                       {ch.title[language] || ch.title.hi}
-                    </p>
+ </p>
                     {ch.verses.map((v) => (
-                      <div key={String(v.id)} className="text-xs sm:text-sm font-serif space-y-1">
+ <div key={String(v.id)} className="text-xs sm:text-sm font-serif space-y-1">
                         {(v.lines[language] || v.lines.hi).map((line, lIdx) => (
-                          <p key={lIdx}>{line}</p>
+ <p key={lIdx}>{line}</p>
                         ))}
                         {v.bhavarth && (
-                          <p className="text-xs opacity-80" style={{ color: theme.textSecondary }}>
+ <p className="text-xs opacity-80" style={{ color: theme.textSecondary }}>
                             {v.bhavarth[language] || v.bhavarth.hi}
-                          </p>
+ </p>
                         )}
-                      </div>
+ </div>
                     ))}
-                  </div>
+ </div>
                 ))}
-              </div>
-            </div>
+ </div>
+ </div>
           )}
-        </div>
+ </div>
 
         {/* Pinned Bottom Sacred Footer + Close Button */}
-        <div
+ <div
           style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.cardBorder }}
           className="border-t py-2.5 px-4 select-none shrink-0 flex items-center justify-between gap-3"
         >
-          <span
+ <span
             style={{ color: theme.sacredMaroon }}
             className="text-xs sm:text-sm font-semibold tracking-wider font-serif truncate"
           >
             {exactBottom}
-          </span>
-          <button
+ </span>
+ <button
             type="button"
             onClick={onClose}
             style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
             className="px-4 py-1.5 rounded-xl font-bold font-serif text-xs shadow-sm hover:opacity-90 transition cursor-pointer shrink-0"
           >
             {language === 'pb' ? 'ਬੰਦ ਕਰੋ' : language === 'en' ? 'Close' : 'बंद करें'}
-          </button>
-        </div>
-      </div>
-    </div>,
+ </button>
+ </div>
+ </div>
+ </div>,
     document.body
   );
 };

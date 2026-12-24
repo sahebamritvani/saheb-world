@@ -127,7 +127,7 @@ export const getUlatvasiRank = (score: number, _language: Language = 'hi') => {
   if (score >= 1000) {
     return {
       title: { hi: 'साहेब कृपा पात्र', pb: 'ਸਾਹੇਬ ਕਿਰਪਾ ਪਾਤਰ', en: 'Beloved Disciple' },
-      badge: '🪷',
+      badge: '✦',
       auraColor: '#EC4899',
       description: {
         hi: 'आपकी सुरति आंतरिक योग और अनहद रहस्यों को भेदने में सक्षम हो चुकी है। साहेब की कृपा आप पर बरस रही है।',

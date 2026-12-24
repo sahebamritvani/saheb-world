@@ -97,22 +97,22 @@ const KAAL_KO_ANG_RECALL_CHALLENGES: KaalRecallChallengeItem[] = [
     },
     options: {
       hi: [
-        'परबल काल व वीरों का व्यर्थ अहंकार (काल की सर्वोपरिता)',
-        'साधु संगति का अमर फल व सत्संग की महिमा',
-        'कर्मकांड, दान-पुण्य व तीर्थ स्नान की विधि',
-        'मन की चंचलता व हठयोग का प्राणायाम'
+ 'परबल काल व वीरों का व्यर्थ अहंकार (काल की सर्वोपरिता)',
+ 'साधु संगति का अमर फल व सत्संग की महिमा',
+ 'कर्मकांड, दान-पुण्य व तीर्थ स्नान की विधि',
+ 'मन की चंचलता व हठयोग का प्राणायाम'
       ],
       pb: [
-        'ਪਰਬਲ ਕਾਲ ਤੇ ਸੂਰਮਿਆਂ ਦਾ ਵਿਅਰਥ ਹੰਕਾਰ',
-        'ਸਾਧ ਸੰਗਤ ਦਾ ਅਮਰ ਫਲ ਤੇ ਸਤਿਸੰਗ ਮਹਿਮਾ',
-        'ਕਰਮਕਾਂਡ ਤੇ ਤੀਰਥ ਇਸ਼ਨਾਨ ਦੀ ਵਿਧੀ',
-        'ਮਨ ਦੀ ਚੰਚਲਤਾ ਤੇ ਹਠਯੋਗ ਦਾ ਪ੍ਰਾਣਾਯਾਮ'
+ 'ਪਰਬਲ ਕਾਲ ਤੇ ਸੂਰਮਿਆਂ ਦਾ ਵਿਅਰਥ ਹੰਕਾਰ',
+ 'ਸਾਧ ਸੰਗਤ ਦਾ ਅਮਰ ਫਲ ਤੇ ਸਤਿਸੰਗ ਮਹਿਮਾ',
+ 'ਕਰਮਕਾਂਡ ਤੇ ਤੀਰਥ ਇਸ਼ਨਾਨ ਦੀ ਵਿਧੀ',
+ 'ਮਨ ਦੀ ਚੰਚਲਤਾ ਤੇ ਹਠਯੋਗ ਦਾ ਪ੍ਰਾਣਾਯਾਮ'
       ],
       en: [
-        'Invincible Kal & Futility of Pride (Supremacy of Time)',
-        'Immortal Fruits of Holy Satsang',
-        'Outer Rituals and Pilgrim Bathing',
-        'Restraint of Mind through Hatha Yoga'
+ 'Invincible Kal & Futility of Pride (Supremacy of Time)',
+ 'Immortal Fruits of Holy Satsang',
+ 'Outer Rituals and Pilgrim Bathing',
+ 'Restraint of Mind through Hatha Yoga'
       ]
     },
     correctIndex: 0,
@@ -145,22 +145,22 @@ const KAAL_KO_ANG_RECALL_CHALLENGES: KaalRecallChallengeItem[] = [
     },
     options: {
       hi: [
-        'जरा (बुढ़ापा), यौवन और काल अहेरी (शिकारी)',
-        'इड़ा, पिंगला व सुखमना नाड़ी का योग',
-        'हंस और बगुले का आध्यात्मिक भेद',
-        'गुरु-शिष्य का पावन आत्म-समर्पण'
+ 'जरा (बुढ़ापा), यौवन और काल अहेरी (शिकारी)',
+ 'इड़ा, पिंगला व सुखमना नाड़ी का योग',
+ 'हंस और बगुले का आध्यात्मिक भेद',
+ 'गुरु-शिष्य का पावन आत्म-समर्पण'
       ],
       pb: [
-        'ਬੁਢਾਪਾ ਕੁੱਤਾ, ਜਵਾਨੀ ਖ਼ਰਗੋਸ਼ ਤੇ ਕਾਲ ਸ਼ਿਕਾਰੀ',
-        'ਇੜਾ, ਪਿੰਗਲਾ ਤੇ ਸੁਖਮਨਾ ਨਾੜੀ ਦਾ ਯੋਗ',
-        'ਹੰਸ ਤੇ ਬਗੁਲੇ ਦਾ ਅਧਿਆਤਮਿਕ ਭੇਦ',
-        'ਗੁਰੂ-ਸਿੱਖ ਦਾ ਪਾਵਨ ਸਮਰਪਣ'
+ 'ਬੁਢਾਪਾ ਕੁੱਤਾ, ਜਵਾਨੀ ਖ਼ਰਗੋਸ਼ ਤੇ ਕਾਲ ਸ਼ਿਕਾਰੀ',
+ 'ਇੜਾ, ਪਿੰਗਲਾ ਤੇ ਸੁਖਮਨਾ ਨਾੜੀ ਦਾ ਯੋਗ',
+ 'ਹੰਸ ਤੇ ਬਗੁਲੇ ਦਾ ਅਧਿਆਤਮਿਕ ਭੇਦ',
+ 'ਗੁਰੂ-ਸਿੱਖ ਦਾ ਪਾਵਨ ਸਮਰਪਣ'
       ],
       en: [
-        'Jara (Old Age), Youth & Kal Aheri (The Hunter)',
-        'Yogic Confluence of Subtle Nadis',
-        'Spiritual Distinction of Swan and Heron',
-        'Humble Surrender to the Satguru'
+ 'Jara (Old Age), Youth & Kal Aheri (The Hunter)',
+ 'Yogic Confluence of Subtle Nadis',
+ 'Spiritual Distinction of Swan and Heron',
+ 'Humble Surrender to the Satguru'
       ]
     },
     correctIndex: 0,
@@ -193,22 +193,22 @@ const KAAL_KO_ANG_RECALL_CHALLENGES: KaalRecallChallengeItem[] = [
     },
     options: {
       hi: [
-        'पात व कूपलियां (संसार की क्षणभंगुरता व काल-प्रवाह)',
-        'अनहद नाद व दसवें द्वार की ध्वनि',
-        'वैराग्य व भिक्षाटन का संन्यास धर्म',
-        'पूजा-अर्चन व आरती की विधि'
+ 'पात व कूपलियां (संसार की क्षणभंगुरता व काल-प्रवाह)',
+ 'अनहद नाद व दसवें द्वार की ध्वनि',
+ 'वैराग्य व भिक्षाटन का संन्यास धर्म',
+ 'पूजा-अर्चन व आरती की विधि'
       ],
       pb: [
-        'ਝੜਦੇ ਪੱਤੇ ਤੇ ਨਵੀਆਂ ਕਰੂੰਬਲਾਂ (ਨਾਸ਼ਵਾਨਤਾ ਦਾ ਬੋਧ)',
-        'ਅਨਹਦ ਨਾਦ ਤੇ ਦਸਵੇਂ ਦੁਆਰ ਦੀ ਧੁਨੀ',
-        'ਵੈਰਾਗ ਤੇ ਭਿੱਖਿਆ ਦਾ ਸੰਨਿਆਸ ਧਰਮ',
-        'ਪੂਜਾ-ਅਰਚਨਾ ਤੇ ਆਰਤੀ ਦੀ ਵਿਧੀ'
+ 'ਝੜਦੇ ਪੱਤੇ ਤੇ ਨਵੀਆਂ ਕਰੂੰਬਲਾਂ (ਨਾਸ਼ਵਾਨਤਾ ਦਾ ਬੋਧ)',
+ 'ਅਨਹਦ ਨਾਦ ਤੇ ਦਸਵੇਂ ਦੁਆਰ ਦੀ ਧੁਨੀ',
+ 'ਵੈਰਾਗ ਤੇ ਭਿੱਖਿਆ ਦਾ ਸੰਨਿਆਸ ਧਰਮ',
+ 'ਪੂਜਾ-ਅਰਚਨਾ ਤੇ ਆਰਤੀ ਦੀ ਵਿਧੀ'
       ],
       en: [
-        'Paat & Kupaliyan (Transience of Mortal Existence)',
-        'Anhad Naad in the Tenth Gate',
-        'Renunciation and Wandering Mendicancy',
-        'Ritual Aarti and Outer Worship'
+ 'Paat & Kupaliyan (Transience of Mortal Existence)',
+ 'Anhad Naad in the Tenth Gate',
+ 'Renunciation and Wandering Mendicancy',
+ 'Ritual Aarti and Outer Worship'
       ]
     },
     correctIndex: 0,
@@ -241,22 +241,22 @@ const KAAL_KO_ANG_RECALL_CHALLENGES: KaalRecallChallengeItem[] = [
     },
     options: {
       hi: [
-        'काल-चक्र: उत्पत्ति, प्रलय व काल का भक्षण',
-        'नवधा भक्ति व प्रेम रस का आस्वादन',
-        'अष्टांग योग व षट्कर्म शुद्धि',
-        'स्वर्ग-नरक के दंड व पुरस्कार'
+ 'काल-चक्र: उत्पत्ति, प्रलय व काल का भक्षण',
+ 'नवधा भक्ति व प्रेम रस का आस्वादन',
+ 'अष्टांग योग व षट्कर्म शुद्धि',
+ 'स्वर्ग-नरक के दंड व पुरस्कार'
       ],
       pb: [
-        'ਕਾਲ ਚੱਕਰ: ਉਤਪਤੀ, ਪ੍ਰਲੋ ਤੇ ਕਾਲ ਦਾ ਗ੍ਰਾਸ',
-        'ਨਵਧਾ ਭਗਤੀ ਤੇ ਪ੍ਰੇਮ ਰਸ ਦਾ ਅਨੰਦ',
-        'ਅਸ਼ਟਾਂਗ ਯੋਗ ਤੇ ਸ਼ਟਕਰਮ ਸ਼ੁੱਧੀ',
-        'ਸਵਰਗ-ਨਰਕ ਦੇ ਦੰਡ ਤੇ ਇਨਾਮ'
+ 'ਕਾਲ ਚੱਕਰ: ਉਤਪਤੀ, ਪ੍ਰਲੋ ਤੇ ਕਾਲ ਦਾ ਗ੍ਰਾਸ',
+ 'ਨਵਧਾ ਭਗਤੀ ਤੇ ਪ੍ਰੇਮ ਰਸ ਦਾ ਅਨੰਦ',
+ 'ਅਸ਼ਟਾਂਗ ਯੋਗ ਤੇ ਸ਼ਟਕਰਮ ਸ਼ੁੱਧੀ',
+ 'ਸਵਰਗ-ਨਰਕ ਦੇ ਦੰਡ ਤੇ ਇਨਾਮ'
       ],
       en: [
-        'Cosmic Wheel of Kal: Genesis & Universal Dissolution',
-        'Ninefold Devotion & Nectar of Love',
-        'Ashtanga Yogic Purification',
-        'Heaven and Hell Moral Reckoning'
+ 'Cosmic Wheel of Kal: Genesis & Universal Dissolution',
+ 'Ninefold Devotion & Nectar of Love',
+ 'Ashtanga Yogic Purification',
+ 'Heaven and Hell Moral Reckoning'
       ]
     },
     correctIndex: 0,
@@ -289,22 +289,22 @@ const KAAL_KO_ANG_RECALL_CHALLENGES: KaalRecallChallengeItem[] = [
     },
     options: {
       hi: [
-        'अकेला जीव और दो बैरी: यमराज व जरा (बुढ़ापा)',
-        'त्रिकुटी संगम पर अमृत स्नान',
-        'कस्तूरी मृग व अंतर-खोज का रूपक',
-        'गुरु की महिमा व चरण रज का महत्व'
+ 'अकेला जीव और दो बैरी: यमराज व जरा (बुढ़ापा)',
+ 'त्रिकुटी संगम पर अमृत स्नान',
+ 'कस्तूरी मृग व अंतर-खोज का रूपक',
+ 'गुरु की महिमा व चरण रज का महत्व'
       ],
       pb: [
-        'ਇਕੱਲਾ ਜੀਵ ਤੇ ਦੋ ਵੈਰੀ: ਜਮਰਾਜ ਤੇ ਬੁਢਾਪਾ',
-        'ਤ੍ਰਿਕੁਟੀ ਸੰਗਮ \'ਤੇ ਅੰਮ੍ਰਿਤ ਇਸ਼ਨਾਨ',
-        'ਕਸਤੂਰੀ ਮ੍ਰਿਗ ਤੇ ਅੰਦਰੂਨੀ ਖੋਜ ਦਾ ਰੂਪਕ',
-        'ਗੁਰੂ ਦੀ ਮਹਿਮਾ ਤੇ ਚਰਨ ਧੂੜ ਦਾ ਮਹੱਤਵ'
+ 'ਇਕੱਲਾ ਜੀਵ ਤੇ ਦੋ ਵੈਰੀ: ਜਮਰਾਜ ਤੇ ਬੁਢਾਪਾ',
+ 'ਤ੍ਰਿਕੁਟੀ ਸੰਗਮ \'ਤੇ ਅੰਮ੍ਰਿਤ ਇਸ਼ਨਾਨ',
+ 'ਕਸਤੂਰੀ ਮ੍ਰਿਗ ਤੇ ਅੰਦਰੂਨੀ ਖੋਜ ਦਾ ਰੂਪਕ',
+ 'ਗੁਰੂ ਦੀ ਮਹਿਮਾ ਤੇ ਚਰਨ ਧੂੜ ਦਾ ਮਹੱਤਵ'
       ],
       en: [
-        'Solitary Soul between Two Foes: Yama & Jara',
-        'Amrit Bath at the Trikuti Tri-Junction',
-        'Musk Deer and Inner Seeking Metaphor',
-        'Glory of the Guru and Holy Dust'
+ 'Solitary Soul between Two Foes: Yama & Jara',
+ 'Amrit Bath at the Trikuti Tri-Junction',
+ 'Musk Deer and Inner Seeking Metaphor',
+ 'Glory of the Guru and Holy Dust'
       ]
     },
     correctIndex: 0,
@@ -337,22 +337,22 @@ const KAAL_KO_ANG_RECALL_CHALLENGES: KaalRecallChallengeItem[] = [
     },
     options: {
       hi: [
-        'अचेत निद्रा का त्याग व गोर (कब्र) का स्मरण',
-        'षटचक्र भेदन व कुण्डलिनी उत्थान',
-        'वर्णाश्रम धर्म व वैदिक यज्ञानुष्ठान',
-        'माला फेरने व तिलक धारण का विधान'
+ 'अचेत निद्रा का त्याग व गोर (कब्र) का स्मरण',
+ 'षटचक्र भेदन व कुण्डलिनी उत्थान',
+ 'वर्णाश्रम धर्म व वैदिक यज्ञानुष्ठान',
+ 'माला फेरने व तिलक धारण का विधान'
       ],
       pb: [
-        'ਗ਼ਫ਼ਲਤ ਦੀ ਨੀਂਦ ਦਾ ਤਿਆਗ ਤੇ ਗੋਰ ਦਾ ਚੇਤਾ',
-        'ਸ਼ਟਚੱਕਰ ਭੇਦਨ ਤੇ ਕੁੰਡਲਿਨੀ ਜਾਗਰਣ',
-        'ਵਰਣ-ਆਸ਼ਰਮ ਧਰਮ ਤੇ ਵੈਦਿਕ ਯੱਗ',
-        'ਮਾਲਾ ਫੇਰਨ ਤੇ ਤਿਲਕ ਲਗਾਉਣ ਦਾ ਵਿਧਾਨ'
+ 'ਗ਼ਫ਼ਲਤ ਦੀ ਨੀਂਦ ਦਾ ਤਿਆਗ ਤੇ ਗੋਰ ਦਾ ਚੇਤਾ',
+ 'ਸ਼ਟਚੱਕਰ ਭੇਦਨ ਤੇ ਕੁੰਡਲਿਨੀ ਜਾਗਰਣ',
+ 'ਵਰਣ-ਆਸ਼ਰਮ ਧਰਮ ਤੇ ਵੈਦਿਕ ਯੱਗ',
+ 'ਮਾਲਾ ਫੇਰਨ ਤੇ ਤਿਲਕ ਲਗਾਉਣ ਦਾ ਵਿਧਾਨ'
       ],
       en: [
-        'Abandoning Heedless Slumber & Awareness of the Grave',
-        'Piercing the Six Chakras and Kundalini Rise',
-        'Caste Duties and Vedic Sacrifices',
-        'Telling Beads and Forehead Markings'
+ 'Abandoning Heedless Slumber & Awareness of the Grave',
+ 'Piercing the Six Chakras and Kundalini Rise',
+ 'Caste Duties and Vedic Sacrifices',
+ 'Telling Beads and Forehead Markings'
       ]
     },
     correctIndex: 0,
@@ -385,22 +385,22 @@ const KAAL_KO_ANG_RECALL_CHALLENGES: KaalRecallChallengeItem[] = [
     },
     options: {
       hi: [
-        'सत्यनाम की नाव व काल पर पूर्ण विजय',
-        'तीनों गुणों में संतुलन व कर्मयोग',
-        'द्वादश तिलक व कंठी माला की मर्यादा',
-        'पंचभूतों का भौतिक विश्लेषण'
+ 'सत्यनाम की नाव व काल पर पूर्ण विजय',
+ 'तीनों गुणों में संतुलन व कर्मयोग',
+ 'द्वादश तिलक व कंठी माला की मर्यादा',
+ 'पंचभूतों का भौतिक विश्लेषण'
       ],
       pb: [
-        'ਸਤਯਨਾਮ ਦੀ ਬੇੜੀ ਤੇ ਕਾਲ ਉੱਤੇ ਪੂਰਨ ਜਿੱਤ',
-        'ਤਿੰਨਾਂ ਗੁਣਾਂ ਵਿੱਚ ਸੰਤੁਲਨ ਤੇ ਕਰਮਯੋਗ',
-        'ਬਾਰਾਂ ਤਿਲਕ ਤੇ ਕੰਠੀ ਮਾਲਾ ਦੀ ਮਰਯਾਦਾ',
-        'ਪੰਜ ਤੱਤਾਂ ਦਾ ਭੌਤਿਕ ਵਿਸ਼ਲੇਸ਼ਣ'
+ 'ਸਤਯਨਾਮ ਦੀ ਬੇੜੀ ਤੇ ਕਾਲ ਉੱਤੇ ਪੂਰਨ ਜਿੱਤ',
+ 'ਤਿੰਨਾਂ ਗੁਣਾਂ ਵਿੱਚ ਸੰਤੁਲਨ ਤੇ ਕਰਮਯੋਗ',
+ 'ਬਾਰਾਂ ਤਿਲਕ ਤੇ ਕੰਠੀ ਮਾਲਾ ਦੀ ਮਰਯਾਦਾ',
+ 'ਪੰਜ ਤੱਤਾਂ ਦਾ ਭੌਤਿਕ ਵਿਸ਼ਲੇਸ਼ਣ'
       ],
       en: [
-        'Ark of Satyanaam & Complete Victory Over Kal',
-        'Equilibrium of Three Gunas in Karma Yoga',
-        'Wearing Twelve Sacred Forehead Marks & Rosary',
-        'Physical Analysis of the Five Elements'
+ 'Ark of Satyanaam & Complete Victory Over Kal',
+ 'Equilibrium of Three Gunas in Karma Yoga',
+ 'Wearing Twelve Sacred Forehead Marks & Rosary',
+ 'Physical Analysis of the Five Elements'
       ]
     },
     correctIndex: 0,
@@ -1176,7 +1176,7 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
   };
 
   return (
-    <div
+ <div
       id="ulatvasi-gaming-quiz"
       style={{
         backgroundColor: theme.cardBg,
@@ -1186,47 +1186,47 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
       className="rounded-3xl border shadow-2xl overflow-hidden flex flex-col transition-all duration-300"
     >
       {/* Main Header & Tab Controls */}
-      <div className="p-4 sm:p-6 border-b space-y-4" style={{ borderColor: theme.cardBorder }}>
+ <div className="p-4 sm:p-6 border-b space-y-4" style={{ borderColor: theme.cardBorder }}>
 
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div
+ <div className="flex flex-wrap items-center justify-between gap-3">
+ <div className="flex items-center gap-3">
+ <div
               style={{
                 backgroundColor: 'rgba(245, 158, 11, 0.15)',
                 borderColor: '#F59E0B',
               }}
               className="w-12 h-12 rounded-2xl border-2 flex items-center justify-center shadow-inner shrink-0"
             >
-              <Sparkles className="w-6 h-6 text-amber-500 animate-pulse" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <span
+ <Sparkles className="w-6 h-6 text-amber-500 animate-pulse" />
+ </div>
+ <div>
+ <div className="flex items-center gap-2 flex-wrap">
+ <span
                   style={{ color: theme.accentGold }}
                   className="text-xs font-extrabold font-serif"
                 >
                   {language === 'hi' ? '3D दर्शन एवं गेम' : language === 'pb' ? '3D ਦਰਸ਼ਨ ਤੇ ਗੇਮ' : '3D Paradox Quest'}
-                </span>
-                <span aria-hidden="true" style={{ color: theme.textSecondary }}>·</span>
-                <span className="text-xs font-semibold" style={{ color: theme.textSecondary }}>
+ </span>
+ <span aria-hidden="true" style={{ color: theme.textSecondary }}>·</span>
+ <span className="text-xs font-semibold" style={{ color: theme.textSecondary }}>
                   {currentQ.realmTitle[language]}
-                </span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-black font-serif tracking-tight mt-0.5" style={{ color: theme.sacredMaroon }}>
+ </span>
+ </div>
+ <h2 className="text-xl sm:text-2xl font-black font-serif tracking-tight mt-0.5" style={{ color: theme.sacredMaroon }}>
                 {tr.title}
-              </h2>
-            </div>
-          </div>
+ </h2>
+ </div>
+ </div>
 
           {/* Gamified Header Stats & Action Buttons */}
-          <div className="flex items-center gap-2 sm:gap-3">
+ <div className="flex items-center gap-2 sm:gap-3">
             {/* Language Selector in Ulatvasi */}
-            <div 
+ <div 
               style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
               className="flex items-center p-0.5 rounded-xl border shadow-inner gap-0.5"
             >
               {(['hi', 'pb', 'en'] as Language[]).map((l) => (
-                <button
+ <button
                   key={l}
                   type="button"
                   onClick={() => handleLanguageChange(l)}
@@ -1237,26 +1237,26 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                   }`}
                 >
                   {l === 'hi' ? 'हिंदी' : l === 'pb' ? 'ਪੰਜਾਬੀ' : 'EN'}
-                </button>
+ </button>
               ))}
-            </div>
+ </div>
 
             {/* Sadhak Wisdom Score Badge */}
-            <div
+ <div
               style={{
                 backgroundColor: theme.bgSecondary,
                 borderColor: theme.borderOrnament,
               }}
               className="flex items-center gap-2 px-3 py-1.5 rounded-2xl border shadow-xs text-xs font-bold"
             >
-              <Trophy className="w-4 h-4 text-amber-500" />
-              <span>
+ <Trophy className="w-4 h-4 text-amber-500" />
+ <span>
                 {sadhakProfile.totalScore} <span className="text-[10px] opacity-75 font-normal">pts</span>
-              </span>
-            </div>
+ </span>
+ </div>
 
             {/* Streak Flame */}
-            <div
+ <div
               style={{
                 backgroundColor: 'rgba(239, 68, 68, 0.1)',
                 borderColor: '#EF4444',
@@ -1265,12 +1265,12 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
               className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl border text-xs font-bold shadow-xs"
               title="Current Wisdom Streak"
             >
-              <Flame className="w-4 h-4 text-orange-500 animate-bounce" />
-              <span>{sadhakProfile.currentStreak} 🔥</span>
-            </div>
+ <Flame className="w-4 h-4 text-orange-500 animate-bounce" />
+ <span>{sadhakProfile.currentStreak} 🔥</span>
+ </div>
 
             {/* Daily Sadhana Streak */}
-            <div
+ <div
               style={{
                 backgroundColor: 'rgba(245, 158, 11, 0.1)',
                 borderColor: '#F59E0B',
@@ -1279,13 +1279,13 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
               className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl border text-xs font-bold shadow-xs"
               title="Daily Sadhana Streak (Consecutive Days)"
             >
-              <Flame className="w-4 h-4 text-amber-500 animate-pulse" />
-              <span>{sadhanaStreak} {language === 'hi' ? 'दिवसीय साधना प्रवाह' : language === 'pb' ? 'ਦਿਨ ਸਾਧਨਾ ਪ੍ਰਵਾਹ' : 'Sadhana Streak'} 🗓️</span>
-            </div>
+ <Flame className="w-4 h-4 text-amber-500 animate-pulse" />
+ <span>{sadhanaStreak} {language === 'hi' ? 'दिवसीय साधना प्रवाह' : language === 'pb' ? 'ਦਿਨ ਸਾਧਨਾ ਪ੍ਰਵਾਹ' : 'Sadhana Streak'} 🗓️</span>
+ </div>
 
             {/* Close Button */}
             {onClose && (
-              <button
+ <button
                 id="ulatvasi-close-btn"
                 type="button"
                 onClick={onClose}
@@ -1297,17 +1297,17 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                 className="p-2 sm:px-3 sm:py-1.5 rounded-2xl border text-xs font-bold flex items-center gap-1.5 hover:bg-red-500 hover:text-white transition cursor-pointer shadow-2xs"
                 title={tr.closeBtn}
               >
-                <X className="w-4 h-4 text-red-500 hover:text-white" />
-                <span className="hidden sm:inline">{tr.closeBtn}</span>
-              </button>
+ <X className="w-4 h-4 text-red-500 hover:text-white" />
+ <span className="hidden sm:inline">{tr.closeBtn}</span>
+ </button>
             )}
-          </div>
-        </div>
+ </div>
+ </div>
 
         {/* Navigation Mode Switcher Pills */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <div className="flex items-center gap-1.5 p-1 rounded-2xl border bg-black/5 dark:bg-white/5 overflow-x-auto" style={{ borderColor: theme.cardBorder }}>
-            <button
+ <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+ <div className="flex items-center gap-1.5 p-1 rounded-2xl border bg-black/5 dark:bg-white/5 overflow-x-auto" style={{ borderColor: theme.cardBorder }}>
+ <button
               type="button"
               onClick={() => setActiveTab('sakhi-5q-quiz')}
               style={{
@@ -1316,11 +1316,11 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
               }}
               className="px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs whitespace-nowrap"
             >
-              <Award className="w-3.5 h-3.5 text-amber-500" />
-              <span>{tr.tabSakhi5Q}</span>
-            </button>
+ <Award className="w-3.5 h-3.5 text-amber-500" />
+ <span>{tr.tabSakhi5Q}</span>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={() => setActiveTab('paradox-quest')}
               style={{
@@ -1329,11 +1329,11 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
               }}
               className="px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs whitespace-nowrap"
             >
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>{tr.tabQuest}</span>
-            </button>
+ <BookOpen className="w-3.5 h-3.5" />
+ <span>{tr.tabQuest}</span>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={() => setActiveTab('library')}
               style={{
@@ -1342,11 +1342,11 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
               }}
               className="px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs"
             >
-              <Layers className="w-3.5 h-3.5" />
-              <span>{tr.tabLibrary}</span>
-            </button>
+ <Layers className="w-3.5 h-3.5" />
+ <span>{tr.tabLibrary}</span>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={() => setActiveTab('leaderboard')}
               style={{
@@ -1355,11 +1355,11 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
               }}
               className="px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs"
             >
-              <Trophy className="w-3.5 h-3.5" />
-              <span>{tr.tabLeaderboard}</span>
-            </button>
+ <Trophy className="w-3.5 h-3.5" />
+ <span>{tr.tabLeaderboard}</span>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={() => setActiveTab('realms')}
               style={{
@@ -1368,11 +1368,11 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
               }}
               className="px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs"
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>{tr.tabRealms}</span>
-            </button>
+ <Sparkles className="w-3.5 h-3.5" />
+ <span>{tr.tabRealms}</span>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={() => setActiveTab('memory-recall')}
               style={{
@@ -1381,14 +1381,14 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
               }}
               className="px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs"
             >
-              <HistoryIcon className="w-3.5 h-3.5" />
-              <span>{tr.tabMemoryRecall}</span>
-            </button>
-          </div>
+ <HistoryIcon className="w-3.5 h-3.5" />
+ <span>{tr.tabMemoryRecall}</span>
+ </button>
+ </div>
 
           {/* Quick Realm Filter */}
           {activeTab === 'paradox-quest' && (
-            <div className="flex items-center gap-1.5 overflow-x-auto py-1">
+ <div className="flex items-center gap-1.5 overflow-x-auto py-1">
               {[
                 { id: 'all', label: language === 'hi' ? 'सभी पहेलियाँ' : language === 'pb' ? 'ਸਾਰੀਆਂ ਉਲਟਬਾਂਸੀਆਂ' : 'All Paradoxes' },
                 { id: 'kautuhal', label: language === 'hi' ? '१. कौतूहल (Curiosity)' : language === 'pb' ? '੧. ਕੌਤਕ (Curiosity)' : '1. Curiosity' },
@@ -1397,7 +1397,7 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
               ].map((r) => {
                 const isSelected = selectedRealm === r.id;
                 return (
-                  <button
+ <button
                     key={r.id}
                     type="button"
                     onClick={() => {
@@ -1420,22 +1420,22 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                     }`}
                   >
                     {r.label}
-                  </button>
+ </button>
                 );
               })}
-            </div>
+ </div>
           )}
-        </div>
-      </div>
+ </div>
+ </div>
 
       {/* TAB CONTENT 1: 3D CARD-FLIP PARADOX QUEST */}
       {activeTab === 'paradox-quest' && (
-        <div className="p-4 sm:p-6 space-y-6 relative">
+ <div className="p-4 sm:p-6 space-y-6 relative">
           {/* Confetti Animation Layer */}
           {confettiParticles.length > 0 && (
-            <div className="absolute inset-0 pointer-events-none overflow-hidden z-50">
+ <div className="absolute inset-0 pointer-events-none overflow-hidden z-50">
               {confettiParticles.map((p) => (
-                <motion.div
+ <motion.div
                   key={p.id}
                   initial={{ 
                     x: `${p.x}%`, 
@@ -1464,11 +1464,11 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                   }}
                 />
               ))}
-            </div>
+ </div>
           )}
 
           {/* DAILY CHALLENGE CARD */}
-          <div 
+ <div 
             style={{
               backgroundColor: theme.bgSecondary,
               borderColor: '#F59E0B',
@@ -1476,65 +1476,65 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
             className="rounded-3xl border-2 p-4 sm:p-5 shadow-lg space-y-3 relative overflow-hidden"
           >
             {/* Double Points Glow Effect */}
-            <div className="absolute top-0 right-0 bg-gradient-to-l from-amber-500 to-orange-500 text-stone-950 font-black text-[9px] sm:text-[10px] px-3 py-1 rounded-bl-xl tracking-wider uppercase">
+ <div className="absolute top-0 right-0 bg-gradient-to-l from-amber-500 to-orange-500 text-stone-950 font-black text-[9px] sm:text-[10px] px-3 py-1 rounded-bl-xl tracking-wider uppercase">
               {language === 'hi' ? 'दोहरे अंक' : language === 'pb' ? 'ਦੁੱਗਣੇ ਅੰਕ' : 'Double Points'} ⚡
-            </div>
+ </div>
 
-            <div className="flex items-start gap-2.5">
-              <span className="text-xl sm:text-2xl pt-0.5">🏆</span>
-              <div>
-                <h3 className="text-sm sm:text-base font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="flex items-start gap-2.5">
+ <span className="text-xl sm:text-2xl pt-0.5">🏆</span>
+ <div>
+ <h3 className="text-sm sm:text-base font-black font-serif" style={{ color: theme.sacredMaroon }}>
                   {language === 'hi' 
                     ? 'दैनिक उलटबांसी साधना चुनौती' 
                     : language === 'pb' 
                       ? 'ਦੈਨਿਕ ਉਲਟਬਾਂਸੀ ਸਾਧਨਾ ਚੁਣੌਤੀ' 
                       : 'Daily Ulatvasi Sadhana Challenge'}
-                </h3>
-                <p className="text-[11px] sm:text-xs" style={{ color: theme.textSecondary }}>
+ </h3>
+ <p className="text-[11px] sm:text-xs" style={{ color: theme.textSecondary }}>
                   {language === 'hi'
                     ? 'आज की इस विशेष पहेली को सुलझाकर दोहरे अंक प्राप्त करें और अपनी साधना स्ट्रीक बनाए रखें!'
                     : language === 'pb'
                       ? 'ਅੱਜ ਦੀ ਇਸ ਵਿਸ਼ੇਸ਼ ਬੁਝਾਰਤ ਨੂੰ ਸੁਲਝਾ ਕੇ ਦੁੱਗਣੇ ਅੰਕ ਪ੍ਰਾਪਤ ਕਰੋ ਅਤੇ ਆਪਣੀ ਸਾਧਨਾ ਸਟ੍ਰੀਕ ਬਣਾਈ ਰੱਖੋ!'
                       : 'Solve this daily riddle for double points and keep your Daily Sadhana Streak alive!'}
-                </p>
-              </div>
-            </div>
+ </p>
+ </div>
+ </div>
 
             {dailyChallengeSolvedToday ? (
-              <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4 text-center space-y-2 animate-fadeIn">
-                <span className="text-3xl block">🎉</span>
-                <p className="font-serif font-bold text-sm sm:text-base text-emerald-600 dark:text-emerald-400">
+ <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4 text-center space-y-2 animate-fadeIn">
+ <span className="text-3xl block">🎉</span>
+ <p className="font-serif font-bold text-sm sm:text-base text-emerald-600 dark:text-emerald-400">
                   {language === 'hi'
                     ? 'बधाई हो! आपने आज की चुनौती सफलतापूर्वक सुलझा ली है।'
                     : language === 'pb'
                       ? 'ਵਧਾਈ ਹੋਵੇ! ਤੁਸੀਂ ਅੱਜ ਦੀ ਚੁਣੌਤੀ ਸਫਲਤਾਪੂਰਵਕ ਸੁਲਝਾ ਲਈ ਹੈ।'
                       : 'Congratulations! You have successfully solved today\'s challenge.'}
-                </p>
-                <div className="text-xs text-stone-500 dark:text-stone-400 font-medium">
+ </p>
+ <div className="text-xs text-stone-500 dark:text-stone-400 font-medium">
                   {language === 'hi'
                     ? `आज का श्लोक: "${dailyChallengeItem.title.hi}"`
                     : language === 'pb'
                       ? `ਅੱਜ ਦਾ ਸ਼ਲੋਕ: "${dailyChallengeItem.title.pb}"`
                       : `Today's Verse: "${dailyChallengeItem.title.en}"`}
-                </div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-bold border border-emerald-500/20">
+ </div>
+ <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-bold border border-emerald-500/20">
                   +{(dailyChallengeItem.wisdomPoints || 15) * 2} {tr.pts} Gained ⚡
-                </div>
-              </div>
+ </div>
+ </div>
             ) : (
-              <div className="space-y-3 pt-1 border-t border-dashed border-amber-500/20">
+ <div className="space-y-3 pt-1 border-t border-dashed border-amber-500/20">
                 {/* Challenge Verse */}
-                <div 
+ <div 
                   style={{ backgroundColor: theme.cardBg, borderColor: theme.borderOrnament }}
                   className="p-3.5 sm:p-4 rounded-2xl border text-center font-serif text-sm sm:text-base font-bold leading-relaxed whitespace-pre-line text-amber-700 dark:text-amber-300 relative"
                 >
-                  <p className="tracking-wide">
+ <p className="tracking-wide">
                     {dailyChallengeItem.verse[language]}
-                  </p>
-                </div>
+ </p>
+ </div>
 
                 {/* Choices */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {dailyChallengeItem.options[language].map((opt, idx) => {
                     const isSelected = selectedDailyChallengeOption === idx;
                     const isCorrect = idx === dailyChallengeItem.correctIndex;
@@ -1559,7 +1559,7 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                     }
 
                     return (
-                      <button
+ <button
                         key={idx}
                         type="button"
                         disabled={isDailyChallengeChecked}
@@ -1573,8 +1573,8 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                           !isDailyChallengeChecked ? 'hover:scale-[1.01] active:scale-[0.99] hover:border-amber-400' : ''
                         }`}
                       >
-                        <div className="flex items-center gap-2">
-                          <span
+ <div className="flex items-center gap-2">
+ <span
                             style={{
                               backgroundColor: isSelected ? '#F59E0B' : theme.bgSecondary,
                               color: isSelected ? '#1C1917' : theme.textSecondary,
@@ -1582,28 +1582,28 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                             className="w-5 h-5 rounded-md text-[10px] font-black flex items-center justify-center shrink-0 border"
                           >
                             {String.fromCharCode(65 + idx)}
-                          </span>
-                          <span className="leading-tight text-[11px] sm:text-xs">{opt}</span>
-                        </div>
+ </span>
+ <span className="leading-tight text-[11px] sm:text-xs">{opt}</span>
+ </div>
                         {isDailyChallengeChecked && isCorrect && (
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+ <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                         )}
                         {isDailyChallengeChecked && isSelected && !isCorrect && (
-                          <XCircle className="w-4 h-4 text-red-600 shrink-0" />
+ <XCircle className="w-4 h-4 text-red-600 shrink-0" />
                         )}
-                      </button>
+ </button>
                     );
                   })}
-                </div>
+ </div>
 
                 {/* Action button */}
-                <div className="flex justify-between items-center pt-1 gap-2">
-                  <p className="text-[10px] sm:text-xs italic" style={{ color: theme.textSecondary }}>
+ <div className="flex justify-between items-center pt-1 gap-2">
+ <p className="text-[10px] sm:text-xs italic" style={{ color: theme.textSecondary }}>
                     💡 Tip: {dailyChallengeItem.clueHint[language].substring(0, 50)}...
-                  </p>
+ </p>
                   
                   {!isDailyChallengeChecked && (
-                    <button
+ <button
                       type="button"
                       onClick={async () => {
                         if (selectedDailyChallengeOption === null) return;
@@ -1641,40 +1641,40 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                       }}
                       className="px-4 py-2 rounded-xl border text-xs font-bold transition hover:opacity-90 disabled:opacity-50 cursor-pointer shadow-xs flex items-center gap-1 shrink-0"
                     >
-                      <span>{tr.unveilBtn}</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </button>
+ <span>{tr.unveilBtn}</span>
+ <ChevronRight className="w-3.5 h-3.5" />
+ </button>
                   )}
-                </div>
-              </div>
+ </div>
+ </div>
             )}
-          </div>
+ </div>
 
           {/* Visual Progress Bar */}
-          <div className="space-y-1.5">
-            <div className="w-full bg-black/10 dark:bg-white/10 h-2 sm:h-2.5 rounded-full overflow-hidden relative shadow-inner">
-              <motion.div
+ <div className="space-y-1.5">
+ <div className="w-full bg-black/10 dark:bg-white/10 h-2 sm:h-2.5 rounded-full overflow-hidden relative shadow-inner">
+ <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: `${((currentIndex + 1) / filteredQuestions.length) * 100}%` }}
                 transition={{ duration: 0.4, ease: 'easeOut' }}
                 className="h-full rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 shadow-[0_0_8px_rgba(245,158,11,0.5)]"
               />
-            </div>
-          </div>
+ </div>
+ </div>
 
           {/* Progress & Mystery Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs" style={{ color: theme.textSecondary }}>
-            <div className="flex items-center gap-2 font-bold">
-              <span style={{ color: theme.accentGold }}>
+ <div className="flex flex-wrap items-center justify-between gap-2 text-xs" style={{ color: theme.textSecondary }}>
+ <div className="flex items-center gap-2 font-bold">
+ <span style={{ color: theme.accentGold }}>
                 भेद #{currentQ.number} / {filteredQuestions.length}
-              </span>
-              <span>•</span>
-              <span style={{ color: theme.sacredMaroon }}>{currentQ.title[language]}</span>
-            </div>
+ </span>
+ <span>•</span>
+ <span style={{ color: theme.sacredMaroon }}>{currentQ.title[language]}</span>
+ </div>
 
             {/* Flip Card Manual Toggle Button */}
-            <div className="flex items-center gap-2">
-              <button
+ <div className="flex items-center gap-2">
+ <button
                 type="button"
                 onClick={() => setIsFlipped(!isFlipped)}
                 style={{
@@ -1684,15 +1684,15 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                 className="px-3 py-1.5 rounded-xl border font-bold text-xs flex items-center gap-1.5 hover:border-amber-500 transition cursor-pointer shadow-xs"
                 title="Flip between Paradox and Unveiled Wisdom"
               >
-                <RotateCw className={`w-3.5 h-3.5 text-amber-500 transition-transform duration-500 ${isFlipped ? 'rotate-180' : ''}`} />
-                <span>{isFlipped ? tr.flipBackBtn : tr.flipWisdomBtn}</span>
-              </button>
-            </div>
-          </div>
+ <RotateCw className={`w-3.5 h-3.5 text-amber-500 transition-transform duration-500 ${isFlipped ? 'rotate-180' : ''}`} />
+ <span>{isFlipped ? tr.flipBackBtn : tr.flipWisdomBtn}</span>
+ </button>
+ </div>
+ </div>
 
           {/* 3D PERSPECTIVE FLIP CARD CONTAINER */}
-          <div id="ulatvasi-3d-quest-card" className="perspective-1200 w-full">
-            <div
+ <div id="ulatvasi-3d-quest-card" className="perspective-1200 w-full">
+ <div
               className={`grid w-full transition-transform duration-700 ease-in-out transform-style-3d ${
                 isFlipped ? 'rotate-y-180' : ''
               } ${isRevealing ? 'animate-pulse scale-[0.98]' : ''}`}
@@ -1700,7 +1700,7 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
               {/* ============================================================ */}
               {/* CARD FRONT: THE MYSTICAL PARADOX / पहेली द्वार */}
               {/* ============================================================ */}
-              <div
+ <div
                 style={{
                   backgroundColor: theme.bgSecondary,
                   borderColor: isAnswerChecked ? (selectedOption === currentQ.correctIndex ? '#22C55E' : '#EF4444') : theme.borderOrnament,
@@ -1711,7 +1711,7 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
               >
                 {/* Shimmer Effect on Correct Answer */}
                 {isAnswerChecked && selectedOption === currentQ.correctIndex && (
-                  <motion.div
+ <motion.div
                     initial={{ x: '-100%', opacity: 0 }}
                     animate={{ x: '100%', opacity: [0, 0.15, 0.15, 0] }}
                     transition={{ repeat: Infinity, duration: 2.2, ease: "linear" }}
@@ -1719,53 +1719,53 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                   />
                 )}
                 {/* Decorative Mystical Seal */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="text-2xl">📜</span>
-                    <div>
-                      <span className="text-[10px] font-extrabold uppercase tracking-widest text-amber-600 dark:text-amber-400">
+ <div className="flex items-center justify-between">
+ <div className="flex items-center gap-2">
+ <span className="text-2xl">📜</span>
+ <div>
+ <span className="text-[10px] font-extrabold uppercase tracking-widest text-amber-600 dark:text-amber-400">
                         {tr.mysticParadoxLabel}{currentQ.number}
-                      </span>
-                      <h3 className="text-lg sm:text-xl font-bold font-serif" style={{ color: theme.sacredMaroon }}>
+ </span>
+ <h3 className="text-lg sm:text-xl font-bold font-serif" style={{ color: theme.sacredMaroon }}>
                         {currentQ.title[language]}
-                      </h3>
-                    </div>
-                  </div>
+ </h3>
+ </div>
+ </div>
 
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-black px-3 py-1 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/30">
+ <div className="flex items-center gap-2">
+ <span className="text-xs font-black px-3 py-1 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/30">
                       +{currentQ.wisdomPoints} {tr.pts}
-                    </span>
-                  </div>
-                </div>
+ </span>
+ </div>
+ </div>
 
                 {/* THE SACRED PARADOX COUPLET (POETIC PARCHMENT) */}
-                <div
+ <div
                   style={{
                     backgroundColor: theme.cardBg,
                     borderColor: theme.accentGold,
                   }}
                   className="p-5 sm:p-6 rounded-2xl border-2 shadow-md relative overflow-hidden text-center space-y-3"
                 >
-                  <div className="text-amber-500 font-serif text-3xl opacity-20 absolute top-2 left-3 select-none">❝</div>
-                  <div className="text-amber-500 font-serif text-3xl opacity-20 absolute bottom-2 right-3 select-none">❞</div>
+ <div className="text-amber-500 font-serif text-3xl opacity-20 absolute top-2 left-3 select-none">❝</div>
+ <div className="text-amber-500 font-serif text-3xl opacity-20 absolute bottom-2 right-3 select-none">❞</div>
 
-                  <p
+ <p
                     style={{ color: theme.sacredMaroon }}
                     className="font-serif text-lg sm:text-2xl font-bold leading-relaxed whitespace-pre-line tracking-wide"
                   >
                     {currentQ.verse[language]}
-                  </p>
+ </p>
 
-                  <div className="pt-2 border-t border-amber-500/20 text-xs sm:text-sm font-medium" style={{ color: theme.textSecondary }}>
-                    <span className="font-bold text-amber-600 dark:text-amber-400">{tr.literalParadoxLabel}</span>
+ <div className="pt-2 border-t border-amber-500/20 text-xs sm:text-sm font-medium" style={{ color: theme.textSecondary }}>
+ <span className="font-bold text-amber-600 dark:text-amber-400">{tr.literalParadoxLabel}</span>
                     {currentQ.literalParadox[language]}
-                  </div>
-                </div>
+ </div>
+ </div>
 
                 {/* CLUE / HINT ACCORDION DRAWER */}
-                <div>
-                  <button
+ <div>
+ <button
                     type="button"
                     onClick={() => {
                       sacredHaptics.clueReveal();
@@ -1778,52 +1778,52 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                     }}
                     className="w-full px-4 py-2.5 rounded-xl border flex items-center justify-between text-xs sm:text-sm font-bold transition hover:opacity-90 cursor-pointer shadow-xs"
                   >
-                    <div className="flex items-center gap-2">
-                      <Lightbulb className="w-4 h-4 text-amber-500" />
-                      <span>{tr.clueBtn}</span>
-                    </div>
-                    <span className="text-[10px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded-md bg-black/10 dark:bg-white/10">
+ <div className="flex items-center gap-2">
+ <Lightbulb className="w-4 h-4 text-amber-500" />
+ <span>{tr.clueBtn}</span>
+ </div>
+ <span className="text-[10px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded-md bg-black/10 dark:bg-white/10">
                       {showClue ? tr.hideLabel : tr.showLabel}
-                    </span>
-                  </button>
+ </span>
+ </button>
 
                   {showClue && (
-                    <div
+ <div
                       style={{ backgroundColor: theme.cardBg, borderColor: theme.borderOrnament }}
                       className="mt-2 p-3.5 rounded-xl border text-xs sm:text-sm space-y-2 animate-fadeIn"
                     >
-                      <p className="font-medium italic" style={{ color: theme.textPrimary }}>
+ <p className="font-medium italic" style={{ color: theme.textPrimary }}>
                         💡 {currentQ.clueHint[language]}
-                      </p>
+ </p>
                       {/* Decoded Symbol Badges */}
-                      <div className="flex flex-wrap gap-1.5 pt-1">
+ <div className="flex flex-wrap gap-1.5 pt-1">
                         {currentQ.symbols.map((s, sIdx) => (
-                          <span
+ <span
                             key={sIdx}
                             className="px-2 py-0.5 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20 text-[11px] font-semibold"
                           >
                             {s.symbol}: {s.meaning[language]}
-                          </span>
+ </span>
                         ))}
-                      </div>
-                    </div>
+ </div>
+ </div>
                   )}
-                </div>
+ </div>
 
                 {/* THE MYSTERY QUESTION & 4 ESOTERIC OPTIONS */}
-                <div className="space-y-3 pt-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="w-6 h-6 rounded-full bg-amber-500 text-stone-950 font-black text-xs flex items-center justify-center">
+ <div className="space-y-3 pt-1">
+ <div className="flex items-center justify-between gap-2">
+ <div className="flex items-center gap-2">
+ <span className="w-6 h-6 rounded-full bg-amber-500 text-stone-950 font-black text-xs flex items-center justify-center">
                         ?
-                      </span>
-                      <h4 className="text-sm sm:text-base font-bold font-serif leading-snug">
+ </span>
+ <h4 className="text-sm sm:text-base font-bold font-serif leading-snug">
                         {currentQ.question[language]}
-                      </h4>
-                    </div>
+ </h4>
+ </div>
 
                     {!isAnswerChecked && (
-                      <button
+ <button
                         type="button"
                         onClick={() => {
                           sacredHaptics.lightTap();
@@ -1834,15 +1834,15 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                         style={{ borderColor: theme.cardBorder }}
                         title={language === 'hi' ? 'विकल्प शफ़ल करें' : language === 'pb' ? 'ਵਿਕਲਪ ਸ਼ਫਲ ਕਰੋ' : 'Shuffle options'}
                       >
-                        <RotateCw className="w-3 h-3 text-amber-600" />
-                        <span className="hidden xs:inline text-[10px]">
+ <RotateCw className="w-3 h-3 text-amber-600" />
+ <span className="hidden xs:inline text-[10px]">
                           {language === 'hi' ? 'शफ़ल' : language === 'pb' ? 'ਸ਼ਫਲ' : 'Shuffle'}
-                        </span>
-                      </button>
+ </span>
+ </button>
                     )}
-                  </div>
+ </div>
 
-                  <div className="space-y-2.5">
+ <div className="space-y-2.5">
                     {currentQ.options[language].map((opt, idx) => {
                       const isSelected = selectedOption === idx;
                       const isCorrect = idx === currentQ.correctIndex;
@@ -1867,7 +1867,7 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                       }
 
                       return (
-                        <motion.button
+ <motion.button
                           key={idx}
                           type="button"
                           disabled={isAnswerChecked}
@@ -1887,8 +1887,8 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                             !isAnswerChecked ? 'hover:scale-[1.01] active:scale-[0.99] hover:border-amber-400' : ''
                           }`}
                         >
-                          <div className="flex items-center gap-3">
-                            <span
+ <div className="flex items-center gap-3">
+ <span
                               style={{
                                 backgroundColor: isSelected ? '#F59E0B' : theme.bgSecondary,
                                 color: isSelected ? '#1C1917' : theme.textSecondary,
@@ -1896,49 +1896,49 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                               className="w-7 h-7 rounded-xl text-xs font-black flex items-center justify-center shrink-0 border"
                             >
                               {String.fromCharCode(65 + idx)}
-                            </span>
-                            <span className="leading-snug">{opt}</span>
-                          </div>
+ </span>
+ <span className="leading-snug">{opt}</span>
+ </div>
 
                           {isAnswerChecked && isCorrect && (
-                            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+ <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
                           )}
                           {isAnswerChecked && isSelected && !isCorrect && (
-                            <XCircle className="w-5 h-5 text-red-600 shrink-0" />
+ <XCircle className="w-5 h-5 text-red-600 shrink-0" />
                           )}
-                        </motion.button>
+ </motion.button>
                       );
                     })}
-                  </div>
-                </div>
+ </div>
+ </div>
 
                 {/* BOTTOM ACTION BAR */}
-                <div className="flex items-center justify-between pt-2">
-                  <div className="flex items-center gap-2">
-                    <button
+ <div className="flex items-center justify-between pt-2">
+ <div className="flex items-center gap-2">
+ <button
                       type="button"
                       disabled={currentIndex === 0}
                       onClick={handlePrevParadox}
                       className="px-3 py-2 rounded-xl border text-xs font-bold transition flex items-center gap-1 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
                       style={{ borderColor: theme.cardBorder }}
                     >
-                      <ChevronLeft className="w-4 h-4" />
-                      <span className="hidden sm:inline">{tr.prevBtn}</span>
-                    </button>
+ <ChevronLeft className="w-4 h-4" />
+ <span className="hidden sm:inline">{tr.prevBtn}</span>
+ </button>
 
-                    <button
+ <button
                       type="button"
                       onClick={handleNextParadox}
                       className="px-3 py-2 rounded-xl border text-xs font-bold transition flex items-center gap-1 cursor-pointer"
                       style={{ borderColor: theme.cardBorder }}
                     >
-                      <span className="hidden sm:inline">{tr.nextBtn}</span>
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
+ <span className="hidden sm:inline">{tr.nextBtn}</span>
+ <ChevronRight className="w-4 h-4" />
+ </button>
+ </div>
 
                   {!isAnswerChecked ? (
-                    <button
+ <button
                       type="button"
                       disabled={selectedOption === null}
                       onClick={() => handleCheckAnswer(false)}
@@ -1948,11 +1948,11 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                       }}
                       className="px-6 py-3 rounded-2xl font-black text-sm transition shadow-lg flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed active:scale-95 animate-mystic-glow"
                     >
-                      <Sparkles className="w-4 h-4" />
-                      <span>{tr.unveilBtn}</span>
-                    </button>
+ <Sparkles className="w-4 h-4" />
+ <span>{tr.unveilBtn}</span>
+ </button>
                   ) : (
-                    <button
+ <button
                       type="button"
                       onClick={() => {
                         sacredHaptics.mysticFlip();
@@ -1964,17 +1964,17 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                       }}
                       className="px-6 py-3 rounded-2xl font-black text-sm transition shadow-lg flex items-center gap-2 cursor-pointer active:scale-95"
                     >
-                      <RotateCw className="w-4 h-4" />
-                      <span>{tr.flipWisdomBtn}</span>
-                    </button>
+ <RotateCw className="w-4 h-4" />
+ <span>{tr.flipWisdomBtn}</span>
+ </button>
                   )}
-                </div>
-              </div>
+ </div>
+ </div>
 
               {/* ============================================================ */}
               {/* CARD BACK: THE UNVEILED MYSTICAL WISDOM / रहस्योद्घाटन */}
               {/* ============================================================ */}
-              <div
+ <div
                 style={{
                   backgroundColor: theme.cardBg,
                   borderColor: theme.accentGold,
@@ -1984,20 +1984,20 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                 }`}
               >
                 {/* Header of Wisdom Unveiling */}
-                <div className="flex items-center justify-between border-b pb-4" style={{ borderColor: theme.cardBorder }}>
-                  <div className="flex items-center gap-2.5">
-                    <span className="text-3xl">🪷</span>
-                    <div>
-                      <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+ <div className="flex items-center justify-between border-b pb-4" style={{ borderColor: theme.cardBorder }}>
+ <div className="flex items-center gap-2.5">
+ <span className="text-3xl">✦</span>
+ <div>
+ <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
                         {tr.divineRevelation}
-                      </span>
-                      <h3 className="text-base sm:text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ </span>
+ <h3 className="text-base sm:text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
                         {currentQ.mysticalUnveiling.headline[language]}
-                      </h3>
-                    </div>
-                  </div>
+ </h3>
+ </div>
+ </div>
 
-                  <button
+ <button
                     type="button"
                     onClick={() => {
                       sacredHaptics.mysticFlip();
@@ -2009,34 +2009,34 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                     }}
                     className="px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1 hover:border-amber-500 transition cursor-pointer shadow-xs"
                   >
-                    <RotateCw className="w-3.5 h-3.5 text-amber-500" />
-                    <span>{tr.flipBackBtn}</span>
-                  </button>
-                </div>
+ <RotateCw className="w-3.5 h-3.5 text-amber-500" />
+ <span>{tr.flipBackBtn}</span>
+ </button>
+ </div>
 
                 {/* Score & Sacred Bell Resonance Card */}
-                <div
+ <div
                   style={{
                     backgroundColor: selectedOption === currentQ.correctIndex ? 'rgba(34, 197, 94, 0.1)' : 'rgba(245, 158, 11, 0.1)',
                     borderColor: selectedOption === currentQ.correctIndex ? '#22C55E' : '#F59E0B',
                   }}
                   className="p-4 rounded-2xl border flex items-center justify-between gap-3 shadow-inner"
                 >
-                  <div className="flex items-center gap-3">
-                    <div className="text-3xl">
+ <div className="flex items-center gap-3">
+ <div className="text-3xl">
                       {selectedOption === currentQ.correctIndex ? '👑' : '💡'}
-                    </div>
-                    <div>
-                      <div className="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+ </div>
+ <div>
+ <div className="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                         {selectedOption === currentQ.correctIndex ? tr.paradoxSolved : tr.esotericWisdom}
-                      </div>
-                      <div className="text-sm font-bold" style={{ color: theme.sacredMaroon }}>
+ </div>
+ <div className="text-sm font-bold" style={{ color: theme.sacredMaroon }}>
                         {selectedOption === currentQ.correctIndex ? `+${currentQ.wisdomPoints} ${tr.wisdomPointsReceived}` : tr.experienceRevelation}
-                      </div>
-                    </div>
-                  </div>
+ </div>
+ </div>
+ </div>
 
-                  <button
+ <button
                     type="button"
                     onClick={() => {
                       try {
@@ -2046,69 +2046,69 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                     className="p-2.5 rounded-xl bg-amber-500 text-stone-950 font-bold text-xs flex items-center gap-1.5 hover:opacity-90 transition cursor-pointer shadow-xs"
                     title="Play Sacred Resonance Chime"
                   >
-                    <Volume2 className="w-4 h-4" />
-                    <span className="hidden sm:inline">{tr.bellSound}</span>
-                  </button>
-                </div>
+ <Volume2 className="w-4 h-4" />
+ <span className="hidden sm:inline">{tr.bellSound}</span>
+ </button>
+ </div>
 
                 {/* DEEP SPIRITUAL MEANING */}
-                <div
+ <div
                   style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
                   className="p-5 rounded-2xl border space-y-2.5"
                 >
-                  <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-                    <BookOpen className="w-4 h-4" />
-                    <span>{tr.spiritualMeaningLabel}</span>
-                  </div>
-                  <p className="text-sm sm:text-base font-serif leading-relaxed" style={{ color: theme.textPrimary }}>
+ <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+ <BookOpen className="w-4 h-4" />
+ <span>{tr.spiritualMeaningLabel}</span>
+ </div>
+ <p className="text-sm sm:text-base font-serif leading-relaxed" style={{ color: theme.textPrimary }}>
                     {currentQ.mysticalUnveiling.deepMeaning[language]}
-                  </p>
-                </div>
+ </p>
+ </div>
 
                 {/* SYMBOLS DECODED GRID */}
-                <div className="space-y-2">
-                  <div className="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+ <div className="space-y-2">
+ <div className="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">
                     {tr.symbolsDecoded}
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+ </div>
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {currentQ.symbols.map((sym, sIdx) => (
-                      <div
+ <div
                         key={sIdx}
                         style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
                         className="p-3 rounded-xl border flex items-start gap-2.5 text-xs font-medium"
                       >
-                        <span className="text-base shrink-0">{sym.symbol.split(' ')[0]}</span>
-                        <div>
-                          <strong style={{ color: theme.sacredMaroon }}>{sym.symbol}</strong>
-                          <p style={{ color: theme.textSecondary }} className="mt-0.5 leading-tight">
+ <span className="text-base shrink-0">{sym.symbol.split(' ')[0]}</span>
+ <div>
+ <strong style={{ color: theme.sacredMaroon }}>{sym.symbol}</strong>
+ <p style={{ color: theme.textSecondary }} className="mt-0.5 leading-tight">
                             {sym.meaning[language]}
-                          </p>
-                        </div>
-                      </div>
+ </p>
+ </div>
+ </div>
                     ))}
-                  </div>
-                </div>
+ </div>
+ </div>
 
                 {/* PARAKHI SADHAK INSIGHT */}
-                <div
+ <div
                   style={{
                     backgroundColor: 'rgba(245, 158, 11, 0.08)',
                     borderColor: '#F59E0B',
                   }}
                   className="p-4 rounded-2xl border space-y-1.5"
                 >
-                  <div className="flex items-center gap-1.5 text-xs font-black text-amber-600 dark:text-amber-400">
-                    <Sparkles className="w-4 h-4" />
-                    <span>{tr.parakhiNote}</span>
-                  </div>
-                  <p className="text-xs sm:text-sm italic font-medium leading-relaxed" style={{ color: theme.textPrimary }}>
-                    "{currentQ.mysticalUnveiling.parakhiInsight[language]}"
-                  </p>
-                </div>
+ <div className="flex items-center gap-1.5 text-xs font-black text-amber-600 dark:text-amber-400">
+ <Sparkles className="w-4 h-4" />
+ <span>{tr.parakhiNote}</span>
+ </div>
+ <p className="text-xs sm:text-sm italic font-medium leading-relaxed" style={{ color: theme.textPrimary }}>
+ "{currentQ.mysticalUnveiling.parakhiInsight[language]}"
+ </p>
+ </div>
 
                 {/* WISDOM CARD ACTIONS */}
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-                  <button
+ <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+ <button
                     type="button"
                     onClick={() => {
                       sacredHaptics.lightTap();
@@ -2120,11 +2120,11 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                     className="w-full sm:w-auto px-4 py-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer hover:bg-black/5"
                     style={{ borderColor: theme.cardBorder }}
                   >
-                    <RefreshCcw className="w-3.5 h-3.5" />
-                    <span>{tr.practiceAgain}</span>
-                  </button>
+ <RefreshCcw className="w-3.5 h-3.5" />
+ <span>{tr.practiceAgain}</span>
+ </button>
 
-                  <button
+ <button
                     type="button"
                     onClick={handleNextParadox}
                     style={{
@@ -2133,137 +2133,137 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                     }}
                     className="w-full sm:w-auto px-6 py-3 rounded-2xl font-black text-sm flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-95"
                   >
-                    <span>{tr.nextBtn}</span>
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+ <span>{tr.nextBtn}</span>
+ <ChevronRight className="w-4 h-4" />
+ </button>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
       )}
 
       {/* TAB CONTENT 2: PARAKHI SADHAK LEADERBOARD */}
       {activeTab === 'leaderboard' && (
-        <div className="p-4 sm:p-6 space-y-6">
+ <div className="p-4 sm:p-6 space-y-6">
           {/* User Sadhana Profile Card */}
-          <div
+ <div
             style={{
               backgroundColor: theme.bgSecondary,
               borderColor: '#F59E0B',
             }}
             className="rounded-3xl border-2 p-5 sm:p-6 space-y-4 shadow-md relative overflow-hidden"
           >
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3.5">
-                <div className="w-14 h-14 rounded-2xl bg-amber-500/20 border-2 border-amber-500 flex items-center justify-center text-3xl shadow-inner">
+ <div className="flex flex-wrap items-center justify-between gap-4">
+ <div className="flex items-center gap-3.5">
+ <div className="w-14 h-14 rounded-2xl bg-amber-500/20 border-2 border-amber-500 flex items-center justify-center text-3xl shadow-inner">
                   {currentRank.badge}
-                </div>
+ </div>
 
-                <div>
-                  <div className="flex items-center gap-2">
+ <div>
+ <div className="flex items-center gap-2">
                     {isEditingName ? (
-                      <div className="flex items-center gap-2">
-                        <input
+ <div className="flex items-center gap-2">
+ <input
                           type="text"
                           value={customNameInput}
                           onChange={(e) => setCustomNameInput(e.target.value)}
                           maxLength={30}
                           className="px-2.5 py-1 rounded-lg border text-sm font-bold bg-white dark:bg-stone-900"
                         />
-                        <button
+ <button
                           type="button"
                           onClick={handleSaveName}
                           className="p-1.5 rounded-lg bg-emerald-600 text-white cursor-pointer"
                         >
-                          <Check className="w-4 h-4" />
-                        </button>
-                      </div>
+ <Check className="w-4 h-4" />
+ </button>
+ </div>
                     ) : (
-                      <>
-                        <h3 className="text-lg font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ <>
+ <h3 className="text-lg font-black font-serif" style={{ color: theme.sacredMaroon }}>
                           {sadhakProfile.name}
-                        </h3>
-                        <button
+ </h3>
+ <button
                           type="button"
                           onClick={() => setIsEditingName(true)}
                           className="p-1 rounded text-stone-500 hover:text-amber-500 cursor-pointer"
                           title="Edit Seeker Name"
                         >
-                          <Edit3 className="w-3.5 h-3.5" />
-                        </button>
-                      </>
+ <Edit3 className="w-3.5 h-3.5" />
+ </button>
+ </>
                     )}
-                  </div>
+ </div>
 
-                  <div className="flex items-center gap-2 mt-0.5">
-                    <span
+ <div className="flex items-center gap-2 mt-0.5">
+ <span
                       style={{ backgroundColor: theme.accentGoldLight, color: theme.sacredMaroon }}
                       className="px-2.5 py-0.5 rounded-full text-xs font-black"
                     >
                       {currentRank.title[language]}
-                    </span>
-                    <span className="text-xs" style={{ color: theme.textSecondary }}>
+ </span>
+ <span className="text-xs" style={{ color: theme.textSecondary }}>
                       {sadhakProfile.totalSolved} {tr.bhed} {tr.solved}
-                    </span>
-                  </div>
-                </div>
-              </div>
+ </span>
+ </div>
+ </div>
+ </div>
 
               {/* Profile Metrics Grid */}
-              <div className="flex items-center gap-4 text-center">
-                <div className="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10">
-                  <div className="text-xs font-bold text-amber-600">{tr.totalScore}</div>
-                  <div className="text-lg font-black">{sadhakProfile.totalScore}</div>
-                </div>
-                <div className="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10">
-                  <div className="text-xs font-bold text-orange-600">{tr.bestStreak}</div>
-                  <div className="text-lg font-black">{sadhakProfile.bestStreak} 🔥</div>
-                </div>
-                <div className="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10">
-                  <div className="text-xs font-bold text-emerald-600">{tr.accuracy}</div>
-                  <div className="text-lg font-black">
+ <div className="flex items-center gap-4 text-center">
+ <div className="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10">
+ <div className="text-xs font-bold text-amber-600">{tr.totalScore}</div>
+ <div className="text-lg font-black">{sadhakProfile.totalScore}</div>
+ </div>
+ <div className="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10">
+ <div className="text-xs font-bold text-orange-600">{tr.bestStreak}</div>
+ <div className="text-lg font-black">{sadhakProfile.bestStreak} 🔥</div>
+ </div>
+ <div className="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10">
+ <div className="text-xs font-bold text-emerald-600">{tr.accuracy}</div>
+ <div className="text-lg font-black">
                     {sadhakProfile.totalAttempts > 0
                       ? `${Math.round((sadhakProfile.correctAttempts / sadhakProfile.totalAttempts) * 100)}%`
                       : '100%'}
-                  </div>
-                </div>
-              </div>
-            </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-            <p className="text-xs italic" style={{ color: theme.textSecondary }}>
+ <p className="text-xs italic" style={{ color: theme.textSecondary }}>
               {currentRank.description[language]}
-            </p>
-          </div>
+ </p>
+ </div>
 
           {/* LEADERBOARD PODIUM / TABLE */}
-          <div className="space-y-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Crown className="w-5 h-5 text-amber-500" />
-                <h3 className="text-base sm:text-lg font-bold font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="space-y-3">
+ <div className="flex items-center justify-between">
+ <div className="flex items-center gap-2">
+ <Crown className="w-5 h-5 text-amber-500" />
+ <h3 className="text-base sm:text-lg font-bold font-serif" style={{ color: theme.sacredMaroon }}>
                   {tr.topSeekers}
-                </h3>
-              </div>
+ </h3>
+ </div>
 
-              <button
+ <button
                 type="button"
                 onClick={loadLeaderboard}
                 className="px-3 py-1 rounded-xl border text-xs font-semibold flex items-center gap-1.5 hover:bg-black/5 cursor-pointer"
                 style={{ borderColor: theme.cardBorder }}
               >
-                <RefreshCcw className={`w-3.5 h-3.5 ${isLoadingLeaderboard ? 'animate-spin' : ''}`} />
-                <span>{language === 'hi' ? 'रीफ्रेश' : language === 'pb' ? 'ਤਾਜ਼ਾ ਕਰੋ' : 'Refresh'}</span>
-              </button>
-            </div>
+ <RefreshCcw className={`w-3.5 h-3.5 ${isLoadingLeaderboard ? 'animate-spin' : ''}`} />
+ <span>{language === 'hi' ? 'रीफ्रेश' : language === 'pb' ? 'ਤਾਜ਼ਾ ਕਰੋ' : 'Refresh'}</span>
+ </button>
+ </div>
 
-            <div className="space-y-2">
+ <div className="space-y-2">
               {leaderboardList.map((entry, index) => {
                 const isTop3 = index < 3;
                 const medalIcon = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `#${index + 1}`;
 
                 return (
-                  <div
+ <div
                     key={entry.id || index}
                     style={{
                       backgroundColor: entry.isCurrentUser ? 'rgba(245, 158, 11, 0.12)' : theme.bgSecondary,
@@ -2273,64 +2273,64 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                       entry.isCurrentUser ? 'ring-2 ring-amber-500/40' : ''
                     }`}
                   >
-                    <div className="flex items-center gap-3">
-                      <span className="w-8 h-8 rounded-xl bg-black/5 dark:bg-white/5 font-black text-sm flex items-center justify-center shrink-0 border">
+ <div className="flex items-center gap-3">
+ <span className="w-8 h-8 rounded-xl bg-black/5 dark:bg-white/5 font-black text-sm flex items-center justify-center shrink-0 border">
                         {medalIcon}
-                      </span>
+ </span>
 
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <strong className="text-sm sm:text-base font-bold" style={{ color: theme.sacredMaroon }}>
+ <div>
+ <div className="flex items-center gap-2">
+ <strong className="text-sm sm:text-base font-bold" style={{ color: theme.sacredMaroon }}>
                             {entry.name}
-                          </strong>
+ </strong>
                           {entry.isCurrentUser && (
-                            <span className="px-2 py-0.5 rounded-md bg-amber-500 text-stone-950 text-[10px] font-black">
+ <span className="px-2 py-0.5 rounded-md bg-amber-500 text-stone-950 text-[10px] font-black">
                               YOU
-                            </span>
+ </span>
                           )}
-                        </div>
+ </div>
 
-                        <div className="flex items-center gap-2 text-xs" style={{ color: theme.textSecondary }}>
-                          <span>{entry.badge} {entry.title}</span>
-                          <span>•</span>
-                          <span>{entry.solvedCount} {tr.bhed} {tr.solved}</span>
-                        </div>
-                      </div>
-                    </div>
+ <div className="flex items-center gap-2 text-xs" style={{ color: theme.textSecondary }}>
+ <span>{entry.badge} {entry.title}</span>
+ <span>•</span>
+ <span>{entry.solvedCount} {tr.bhed} {tr.solved}</span>
+ </div>
+ </div>
+ </div>
 
-                    <div className="text-right">
-                      <div className="text-base sm:text-lg font-black text-amber-600 dark:text-amber-400">
+ <div className="text-right">
+ <div className="text-base sm:text-lg font-black text-amber-600 dark:text-amber-400">
                         {entry.score} pts
-                      </div>
-                      <div className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+ </div>
+ <div className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
                         {entry.accuracy}% {tr.accuracy}
-                      </div>
-                    </div>
-                  </div>
+ </div>
+ </div>
+ </div>
                 );
               })}
-            </div>
-          </div>
-        </div>
+ </div>
+ </div>
+ </div>
       )}
 
       {/* TAB CONTENT: 250 ULATVASI LIBRARY */}
       {activeTab === 'library' && (
-        <div className="p-4 sm:p-6 space-y-6">
-          <div className="text-center space-y-1">
-            <h3 className="text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="p-4 sm:p-6 space-y-6">
+ <div className="text-center space-y-1">
+ <h3 className="text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
               {language === 'hi' ? `${ulatvasiPool.length} उलटबांसी रहस्य मंजूषा` : language === 'pb' ? `${ulatvasiPool.length} ਉਲਟਬਾਂਸੀ ਰਹੱਸ ਮੰਜ਼ੂਸ਼ਾ` : `${ulatvasiPool.length} Ulatvasi Sacred Library`}
-            </h3>
-            <p className="text-xs sm:text-sm" style={{ color: theme.textSecondary }}>
+ </h3>
+ <p className="text-xs sm:text-sm" style={{ color: theme.textSecondary }}>
               {language === 'hi' ? 'सतगुरु कबीर साहेब की गुप्त अनुभूतियों का सम्पूर्ण प्रामाणिक संकलन' : language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀਆਂ ਗੁਪਤ ਅਨੁਭੂਤੀਆਂ ਦਾ ਸੰਪੂਰਨ ਪ੍ਰਮਾਣਿਕ ਸੰਗ੍ਰਹਿ' : 'Complete authentic compilation of Saheb\'s esoteric revelations'}
-            </p>
-          </div>
+ </p>
+ </div>
 
           {/* Search & Sub-Realm Filter Bar */}
-          <div className="space-y-4">
-            <div className="relative group">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-amber-600 opacity-50 group-focus-within:opacity-100" />
-              <input
+ <div className="space-y-4">
+ <div className="relative group">
+ <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-amber-600 opacity-50 group-focus-within:opacity-100" />
+ <input
                 type="text"
                 value={librarySearchQuery}
                 onChange={(e) => setLibrarySearchQuery(e.target.value)}
@@ -2342,9 +2342,9 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                   color: theme.textPrimary
                 }}
               />
-            </div>
+ </div>
 
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+ <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
               {[
                 { id: 'all', title: { hi: 'सभी पहेलियाँ', pb: 'ਸਾਰੀਆਂ ਉਲਟਬਾਂਸੀਆਂ', en: 'All Paradoxes' } },
                 { id: 'kautuhal', title: { hi: 'कौतूहल (Level 1)', pb: 'ਕੌਤਕ (Level 1)', en: 'Curiosity (Level 1)' } },
@@ -2353,7 +2353,7 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
               ].map(realm => {
                 const isSelected = librarySelectedRealm === realm.id;
                 return (
-                  <button
+ <button
                     key={realm.id}
                     type="button"
                     onClick={() => setLibrarySelectedRealm(realm.id)}
@@ -2373,19 +2373,19 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                     }`}
                   >
                     {realm.title[language]}
-                  </button>
+ </button>
                 );
               })}
-            </div>
-          </div>
+ </div>
+ </div>
 
           {/* Grid List */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {filteredLibraryItems.map((item) => {
               const dbIndex = ulatvasiPool.findIndex(q => q.id === item.id);
               
               return (
-                <div
+ <div
                   key={item.id}
                   onClick={() => {
                     if (dbIndex !== -1) {
@@ -2401,70 +2401,70 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                   }}
                   className="p-4 rounded-3xl border shadow-sm hover:shadow-md hover:border-amber-500 transition-all cursor-pointer group relative overflow-hidden flex flex-col justify-between"
                 >
-                  <div className="space-y-3">
-                    <div className="flex items-start gap-3">
-                      <div 
+ <div className="space-y-3">
+ <div className="flex items-start gap-3">
+ <div 
                         style={{ backgroundColor: theme.accentGoldLight, color: theme.sacredMaroon }}
                         className="w-8 h-8 rounded-lg flex items-center justify-center font-black text-xs shrink-0 border border-amber-500/20 shadow-inner"
                       >
                         {item.number}
-                      </div>
-                      <div className="space-y-0.5">
-                        <span className="text-[9px] font-black uppercase tracking-widest text-amber-600">
+ </div>
+ <div className="space-y-0.5">
+ <span className="text-[9px] font-black uppercase tracking-widest text-amber-600">
                           {item.realmTitle[language]}
-                        </span>
-                        <h4 className="text-sm sm:text-base font-bold font-serif leading-tight group-hover:text-amber-700 transition-colors">
+ </span>
+ <h4 className="text-sm sm:text-base font-bold font-serif leading-tight group-hover:text-amber-700 transition-colors">
                           {item.title[language]}
-                        </h4>
-                      </div>
-                    </div>
+ </h4>
+ </div>
+ </div>
 
-                    <p className="text-xs sm:text-sm font-serif italic line-clamp-2 opacity-80 pl-1" style={{ color: theme.textSecondary }}>
-                      "{item.verse[language]}"
-                    </p>
-                  </div>
+ <p className="text-xs sm:text-sm font-serif italic line-clamp-2 opacity-80 pl-1" style={{ color: theme.textSecondary }}>
+ "{item.verse[language]}"
+ </p>
+ </div>
 
-                  <div className="mt-3 pt-3 border-t border-dashed border-amber-500/10 flex items-center justify-between">
-                    <span className="text-[10px] font-bold opacity-60">
+ <div className="mt-3 pt-3 border-t border-dashed border-amber-500/10 flex items-center justify-between">
+ <span className="text-[10px] font-bold opacity-60">
                       ✨ {item.wisdomPoints} XP
-                    </span>
-                    <span 
+ </span>
+ <span 
                       style={{ color: theme.sacredMaroon }}
                       className="text-[10px] font-black flex items-center gap-1 group-hover:translate-x-1 transition-transform animate-pulse"
                     >
                       {language === 'hi' ? '3D गेमिंग में खेलें' : language === 'pb' ? '3D ਗੇਮਿੰਗ ਵਿੱਚ ਖੇਡੋ' : 'Play in 3D Mode'}
-                      <ChevronRight className="w-3 h-3" />
-                    </span>
-                  </div>
-                </div>
+ <ChevronRight className="w-3 h-3" />
+ </span>
+ </div>
+ </div>
               );
             })}
-          </div>
+ </div>
 
           {filteredLibraryItems.length === 0 && (
-            <div className="text-center py-12 space-y-3">
-              <Search className="w-12 h-12 mx-auto opacity-10" />
-              <p className="text-sm font-bold opacity-40">
+ <div className="text-center py-12 space-y-3">
+ <Search className="w-12 h-12 mx-auto opacity-10" />
+ <p className="text-sm font-bold opacity-40">
                 {language === 'hi' ? 'कोई रहस्य नहीं मिला' : language === 'pb' ? 'ਕੋਈ ਰਹੱਸ ਨਹੀਂ ਮਿਲਿਆ' : 'No paradox found'}
-              </p>
-            </div>
+ </p>
+ </div>
           )}
-        </div>
+ </div>
       )}
 
       {/* TAB CONTENT 3: SACRED REALMS SELECTOR */}
       {activeTab === 'realms' && (
-        <div className="p-4 sm:p-6 space-y-6">
-          <div className="text-center space-y-1">
-            <h3 className="text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="p-4 sm:p-6 space-y-6">
+ <div className="text-center space-y-1">
+ <h3 className="text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
               {language === 'hi' ? 'साधना मंडल एवं ज्ञान सोपान' : language === 'pb' ? 'ਸਾਧਨਾ ਮੰਡਲ ਅਤੇ ਗਿਆਨ ਸੋਪਾਨ' : 'Sadhana Realms & Steps of Wisdom'}
-            </h3>
-            <p className="text-xs sm:text-sm" style={{ color: theme.textSecondary }}>
+ </h3>
+ <p className="text-xs sm:text-sm" style={{ color: theme.textSecondary }}>
               {language === 'hi' ? 'सतगुरु कबीर साहेब की उलटबांसियों के तीन आध्यात्मिक स्तर' : language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀਆਂ ਉਲਟਬਾਂਸੀਆਂ ਦੇ ਤਿੰਨ ਰੂਹਾਨੀ ਪੱਧਰ' : 'Three spiritual levels of Satguru Kabir Saheb’s Ulatvasi paradoxes'}
-            </p>
-          </div>
+ </p>
+ </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+ <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {[
               {
                 id: 'kautuhal' as UlatvasiRealm,
@@ -2506,30 +2506,30 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                 enterLabel: language === 'hi' ? 'इस मंडल में प्रवेश करें' : language === 'pb' ? 'ਇਸ ਮੰਡਲ ਵਿੱਚ ਪ੍ਰਵੇਸ਼ ਕਰੋ' : 'Enter this Realm'
               },
             ].map((realm) => (
-              <div
+ <div
                 key={realm.id}
                 style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
                 className="p-5 rounded-3xl border-2 space-y-3 flex flex-col justify-between hover:border-amber-500 transition shadow-sm"
               >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-black/10 dark:bg-white/10">
+ <div className="space-y-2">
+ <div className="flex items-center justify-between">
+ <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-black/10 dark:bg-white/10">
                       {realm.badge}
-                    </span>
-                    <span className="text-xs font-bold text-amber-600">
+ </span>
+ <span className="text-xs font-bold text-amber-600">
                       {realm.count} {realm.countLabel}
-                    </span>
-                  </div>
+ </span>
+ </div>
 
-                  <h4 className="text-lg font-bold font-serif" style={{ color: theme.sacredMaroon }}>
+ <h4 className="text-lg font-bold font-serif" style={{ color: theme.sacredMaroon }}>
                     {realm.title}
-                  </h4>
-                  <p className="text-xs leading-relaxed" style={{ color: theme.textSecondary }}>
+ </h4>
+ <p className="text-xs leading-relaxed" style={{ color: theme.textSecondary }}>
                     {realm.desc}
-                  </p>
-                </div>
+ </p>
+ </div>
 
-                <button
+ <button
                   type="button"
                   onClick={() => {
                     setSelectedRealm(realm.id);
@@ -2542,21 +2542,21 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                   }}
                   className="w-full py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer hover:opacity-90 transition shadow-xs"
                 >
-                  <span>{realm.enterLabel}</span>
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
+ <span>{realm.enterLabel}</span>
+ <ChevronRight className="w-4 h-4" />
+ </button>
+ </div>
             ))}
-          </div>
-        </div>
+ </div>
+ </div>
       )}
 
       {/* TAB CONTENT 5: RECALL MODE / काल को अंग आध्यात्मिक स्मरण */}
       {activeTab === 'memory-recall' && (
-        <div className="p-4 sm:p-8 space-y-6 animate-fadeIn text-center max-w-4xl mx-auto">
+ <div className="p-4 sm:p-8 space-y-6 animate-fadeIn text-center max-w-4xl mx-auto">
           {/* Sub-mode Switcher */}
-          <div className="flex items-center justify-center gap-2 p-1.5 rounded-2xl bg-amber-50/80 dark:bg-stone-900/60 border border-amber-200/50 max-w-md mx-auto">
-            <button
+ <div className="flex items-center justify-center gap-2 p-1.5 rounded-2xl bg-amber-50/80 dark:bg-stone-900/60 border border-amber-200/50 max-w-md mx-auto">
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.lightTap();
@@ -2568,11 +2568,11 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                   : 'text-stone-700 dark:text-stone-300 hover:bg-amber-100/60'
               }`}
             >
-              <Scroll className="w-3.5 h-3.5" />
-              <span>{language === 'pb' ? 'ਕਾਲ ਕੋ ਅੰਗ (ਸਮ੍ਰਿਤੀ)' : language === 'en' ? 'Kaal Ko Ang Recall' : 'काल को अंग: थीम संचय'}</span>
-            </button>
+ <Scroll className="w-3.5 h-3.5" />
+ <span>{language === 'pb' ? 'ਕਾਲ ਕੋ ਅੰਗ (ਸਮ੍ਰਿਤੀ)' : language === 'en' ? 'Kaal Ko Ang Recall' : 'काल को अंग: थीम संचय'}</span>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.lightTap();
@@ -2584,101 +2584,101 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                   : 'text-stone-700 dark:text-stone-300 hover:bg-amber-100/60'
               }`}
             >
-              <HistoryIcon className="w-3.5 h-3.5" />
-              <span>{language === 'pb' ? 'ਅੰਗ ਪਛਾਣ' : language === 'en' ? 'Identify Ang' : 'अंग पहचान'}</span>
-            </button>
-          </div>
+ <HistoryIcon className="w-3.5 h-3.5" />
+ <span>{language === 'pb' ? 'ਅੰਗ ਪਛਾਣ' : language === 'en' ? 'Identify Ang' : 'अंग पहचान'}</span>
+ </button>
+ </div>
 
           {/* Stats Bar */}
-          <div className="flex items-center justify-center gap-6 py-2 px-4 rounded-2xl bg-white/60 dark:bg-stone-900/40 border border-amber-200/40 w-fit mx-auto text-xs font-bold">
-            <div className="flex items-center gap-1.5 text-amber-700 dark:text-amber-300">
-              <Trophy className="w-4 h-4 text-amber-600" />
-              <span>{language === 'pb' ? 'ਅੰਕ:' : language === 'en' ? 'Score:' : 'स्मृति अंक:'}</span>
-              <span className="text-base font-black">{memoryPoints}</span>
-            </div>
+ <div className="flex items-center justify-center gap-6 py-2 px-4 rounded-2xl bg-white/60 dark:bg-stone-900/40 border border-amber-200/40 w-fit mx-auto text-xs font-bold">
+ <div className="flex items-center gap-1.5 text-amber-700 dark:text-amber-300">
+ <Trophy className="w-4 h-4 text-amber-600" />
+ <span>{language === 'pb' ? 'ਅੰਕ:' : language === 'en' ? 'Score:' : 'स्मृति अंक:'}</span>
+ <span className="text-base font-black">{memoryPoints}</span>
+ </div>
 
             {recallSubMode === 'kaal-themes' && (
-              <div className="flex items-center gap-1.5 text-rose-600 dark:text-rose-400 border-l pl-4 border-stone-200 dark:border-stone-700">
-                <Flame className="w-4 h-4" />
-                <span>{language === 'pb' ? 'ਧਾਰਣਾ ਲੜੀ:' : language === 'en' ? 'Retention Streak:' : 'धारणा लड़ी:'}</span>
-                <span className="text-base font-black">{kaalRetentionStreak}</span>
-              </div>
+ <div className="flex items-center gap-1.5 text-rose-600 dark:text-rose-400 border-l pl-4 border-stone-200 dark:border-stone-700">
+ <Flame className="w-4 h-4" />
+ <span>{language === 'pb' ? 'ਧਾਰਣਾ ਲੜੀ:' : language === 'en' ? 'Retention Streak:' : 'धारणा लड़ी:'}</span>
+ <span className="text-base font-black">{kaalRetentionStreak}</span>
+ </div>
             )}
-          </div>
+ </div>
 
           {/* SUB-MODE 1: KAAL KO ANG THEME RECALL */}
           {recallSubMode === 'kaal-themes' && (
-            <div className="space-y-6">
-              <div className="space-y-1.5">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-serif font-black bg-rose-500/15 text-rose-900 dark:text-rose-200 border border-rose-500/30">
-                  <ShieldCheck className="w-3.5 h-3.5 text-rose-600" />
-                  <span>{language === 'pb' ? 'ਕਾਲ ਕੋ ਅੰਗ · ਸ਼ਬਦਕੋਸ਼ ਥੀਮ ਸੁਮੇਲਨ' : language === 'en' ? 'Kaal Ko Ang · Spiritual Retention' : 'काल को अंग · शब्दकोश थीम संचय'}</span>
-                </div>
-                <h3 className="text-xl sm:text-2xl font-serif font-black" style={{ color: theme.sacredMaroon }}>
+ <div className="space-y-6">
+ <div className="space-y-1.5">
+ <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-serif font-black bg-rose-500/15 text-rose-900 dark:text-rose-200 border border-rose-500/30">
+ <ShieldCheck className="w-3.5 h-3.5 text-rose-600" />
+ <span>{language === 'pb' ? 'ਕਾਲ ਕੋ ਅੰਗ · ਸ਼ਬਦਕੋਸ਼ ਥੀਮ ਸੁਮੇਲਨ' : language === 'en' ? 'Kaal Ko Ang · Spiritual Retention' : 'काल को अंग · शब्दकोश थीम संचय'}</span>
+ </div>
+ <h3 className="text-xl sm:text-2xl font-serif font-black" style={{ color: theme.sacredMaroon }}>
                   {language === 'pb' 
                     ? 'ਸਾਖੀ ਪੜ੍ਹੋ ਅਤੇ ਸ਼ਬਦਕੋਸ਼ ਦੀ ਮੂਲ ਧਾਰਣਾ ਪਛਾਣੋ' 
                     : language === 'en' 
                     ? 'Match the Verse from Kaal Ko Ang to its Core Glossary Theme' 
                     : 'साखी पढ़ें और शब्दकोश की मूल आध्यात्मिक थीम पहचानें'}
-                </h3>
-                <p className="text-xs sm:text-sm opacity-80 max-w-xl mx-auto leading-relaxed">
+ </h3>
+ <p className="text-xs sm:text-sm opacity-80 max-w-xl mx-auto leading-relaxed">
                   {language === 'pb'
                     ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ \'ਕਾਲ ਕੋ ਅੰਗ\' ਦੇ ਪਾਵਨ ਦੋਹੇ ਪੜ੍ਹ ਕੇ ਗੂੜ੍ਹ ਸੰਧੁੱਕੜੀ ਸ਼ਬਦਾਰਥ ਅਤੇ ਆਤਮਿਕ ਬੋਧ ਨੂੰ ਦ੍ਰਿੜ੍ਹ ਕਰੋ।'
                     : language === 'en'
                     ? 'Strengthen your spiritual retention by correlating authentic verses from Kaal Ko Ang with key concepts in the sacred lexicon.'
                     : 'सतगुरु कबीर साहेब के \'काल को अंग\' के पावन दोहों का स्वाध्याय कर संधुक्कड़ी शब्दकोश के गूढ़ भावों को अंतर्मन में धारण करें।'}
-                </p>
-              </div>
+ </p>
+ </div>
 
               {/* Verse Display Card */}
-              <div 
+ <div 
                 style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
                 className="p-6 sm:p-8 rounded-3xl border-2 shadow-md relative overflow-hidden text-center space-y-4"
               >
                 {/* Header */}
-                <div className="flex items-center justify-between text-xs font-serif font-bold text-amber-800 dark:text-amber-300 border-b pb-2.5 border-amber-200/40">
-                  <span className="flex items-center gap-1.5">
-                    <Scroll className="w-4 h-4 text-amber-600" />
-                    <span>{language === 'pb' ? `ਸਾਖੀ ਸੰਗ੍ਰਹਿ · ਕਾਲ ਕੋ ਅੰਗ #${currentKaalChallenge.sakhiNumber}` : `साखी संग्रह · काल को अंग #${currentKaalChallenge.sakhiNumber}`}</span>
-                  </span>
+ <div className="flex items-center justify-between text-xs font-serif font-bold text-amber-800 dark:text-amber-300 border-b pb-2.5 border-amber-200/40">
+ <span className="flex items-center gap-1.5">
+ <Scroll className="w-4 h-4 text-amber-600" />
+ <span>{language === 'pb' ? `ਸਾਖੀ ਸੰਗ੍ਰਹਿ · ਕਾਲ ਕੋ ਅੰਗ #${currentKaalChallenge.sakhiNumber}` : `साखी संग्रह · काल को अंग #${currentKaalChallenge.sakhiNumber}`}</span>
+ </span>
 
-                  <button
+ <button
                     type="button"
                     onClick={() => handleReciteKaalVerse(currentKaalChallenge.verseText[language] || currentKaalChallenge.verseText.hi)}
                     className="p-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 transition flex items-center gap-1 cursor-pointer"
                     title="साखी पाठ श्रवण करें"
                   >
-                    <Volume2 className="w-4 h-4" />
-                    <span className="text-[11px] font-sans">{language === 'pb' ? 'ਸੁਣੋ' : language === 'en' ? 'Listen' : 'श्रवण'}</span>
-                  </button>
-                </div>
+ <Volume2 className="w-4 h-4" />
+ <span className="text-[11px] font-sans">{language === 'pb' ? 'ਸੁਣੋ' : language === 'en' ? 'Listen' : 'श्रवण'}</span>
+ </button>
+ </div>
 
                 {/* Couplet Lines */}
-                <p 
+ <p 
                   style={{ color: theme.textPrimary }}
                   className="text-lg sm:text-2xl font-serif font-black leading-relaxed whitespace-pre-line text-center italic"
                 >
-                  "{currentKaalChallenge.verseText[language] || currentKaalChallenge.verseText.hi}"
-                </p>
+ "{currentKaalChallenge.verseText[language] || currentKaalChallenge.verseText.hi}"
+ </p>
 
                 {language === 'en' && currentKaalChallenge.transliteration && (
-                  <p className="text-xs text-stone-500 font-sans italic text-center">
+ <p className="text-xs text-stone-500 font-sans italic text-center">
                     {currentKaalChallenge.transliteration}
-                  </p>
+ </p>
                 )}
 
                 {/* Retention Clue */}
-                <div className="p-3 rounded-2xl bg-amber-50/70 dark:bg-stone-900/50 border border-amber-200/40 text-xs font-serif text-amber-900 dark:text-amber-200 flex items-start sm:items-center justify-center gap-2">
-                  <Sparkles className="w-4 h-4 text-amber-600 shrink-0 mt-0.5 sm:mt-0" />
-                  <span>
-                    <strong>{language === 'pb' ? 'ਰਹੱਸ ਸੰਕੇਤ: ' : language === 'en' ? 'Spiritual Clue: ' : 'रहस्य संकेत: '}</strong>
+ <div className="p-3 rounded-2xl bg-amber-50/70 dark:bg-stone-900/50 border border-amber-200/40 text-xs font-serif text-amber-900 dark:text-amber-200 flex items-start sm:items-center justify-center gap-2">
+ <Sparkles className="w-4 h-4 text-amber-600 shrink-0 mt-0.5 sm:mt-0" />
+ <span>
+ <strong>{language === 'pb' ? 'ਰਹੱਸ ਸੰਕੇਤ: ' : language === 'en' ? 'Spiritual Clue: ' : 'रहस्य संकेत: '}</strong>
                     {currentKaalChallenge.clue[language] || currentKaalChallenge.clue.hi}
-                  </span>
-                </div>
-              </div>
+ </span>
+ </div>
+ </div>
 
               {/* Options Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-3xl mx-auto text-left">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-3xl mx-auto text-left">
                 {currentKaalChallenge.options[language].map((opt, idx) => {
                   const isSelected = kaalSelectedChoice === idx;
                   const isCorrectOption = idx === currentKaalChallenge.correctIndex;
@@ -2701,7 +2701,7 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                   }
 
                   return (
-                    <button
+ <button
                       key={idx}
                       type="button"
                       disabled={isAnswered}
@@ -2713,90 +2713,90 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                       }}
                       className="p-4 sm:p-5 rounded-2xl border-2 font-serif font-bold text-sm sm:text-base transition-all hover:scale-[1.01] active:scale-[0.99] cursor-pointer shadow-xs flex items-center justify-between gap-3 text-left"
                     >
-                      <div className="flex items-center gap-3">
-                        <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-sans font-black shrink-0 ${
+ <div className="flex items-center gap-3">
+ <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-sans font-black shrink-0 ${
                           isAnswered && (isCorrectOption || isSelected)
                             ? 'bg-white text-stone-900'
                             : 'bg-amber-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300'
                         }`}>
                           {String.fromCharCode(65 + idx)}
-                        </span>
-                        <span className="leading-snug">{opt}</span>
-                      </div>
+ </span>
+ <span className="leading-snug">{opt}</span>
+ </div>
 
                       {isAnswered && isCorrectOption && (
-                        <CheckCircle2 className="w-5 h-5 text-white shrink-0" />
+ <CheckCircle2 className="w-5 h-5 text-white shrink-0" />
                       )}
                       {isAnswered && isSelected && !isCorrectOption && (
-                        <XCircle className="w-5 h-5 text-white shrink-0" />
+ <XCircle className="w-5 h-5 text-white shrink-0" />
                       )}
-                    </button>
+ </button>
                   );
                 })}
-              </div>
+ </div>
 
               {/* Feedback & Next Challenge Button */}
               {kaalAnswerState !== 'idle' && (
-                <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="space-y-4 max-w-2xl mx-auto">
-                  <div className={`p-4 rounded-2xl border-2 font-serif text-sm ${
+ <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="space-y-4 max-w-2xl mx-auto">
+ <div className={`p-4 rounded-2xl border-2 font-serif text-sm ${
                     kaalAnswerState === 'correct' 
                       ? 'bg-emerald-500/10 border-emerald-500 text-emerald-800 dark:text-emerald-200' 
                       : 'bg-red-500/10 border-red-500 text-red-800 dark:text-red-200'
                   }`}>
-                    <div className="font-bold text-base mb-1">
+ <div className="font-bold text-base mb-1">
                       {kaalAnswerState === 'correct' 
                         ? (language === 'pb' ? '✓ ਅਦਭੁਤ ਸਮ੍ਰਿਤੀ! ਬਿਲਕੁਲ ਸਹੀ ਉੱਤਰ (+੧੫ ਅੰਕ)' : language === 'en' ? '✓ Splendid Retention! Correct Answer (+15 Points)' : '✓ अद्भुत आध्यात्मिक स्मरण! बिल्कुल सही उत्तर (+15 अंक)')
                         : (language === 'pb' ? '✗ ਇਹ ਉੱਤਰ ਸਹੀ ਨਹੀਂ ਹੈ।' : language === 'en' ? '✗ That is not the matching theme.' : '✗ क्षमा करें, यह उत्तर सही नहीं है।')}
-                    </div>
-                    <p className="opacity-90 leading-relaxed text-xs sm:text-sm">
-                      <strong>{language === 'pb' ? 'ਸੰਧੁੱਕੜੀ ਅਰਥ ਤੇ ਭਾਵਾਰਥ: ' : language === 'en' ? 'Lexicon Exposition: ' : 'संधुक्कड़ी शब्दार्थ व भावार्थ: '}</strong>
+ </div>
+ <p className="opacity-90 leading-relaxed text-xs sm:text-sm">
+ <strong>{language === 'pb' ? 'ਸੰਧੁੱਕੜੀ ਅਰਥ ਤੇ ਭਾਵਾਰਥ: ' : language === 'en' ? 'Lexicon Exposition: ' : 'संधुक्कड़ी शब्दार्थ व भावार्थ: '}</strong>
                       {currentKaalChallenge.explanation[language] || currentKaalChallenge.explanation.hi}
-                    </p>
-                  </div>
+ </p>
+ </div>
 
-                  <button
+ <button
                     type="button"
                     onClick={handleNextKaalChallenge}
                     style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
                     className="px-8 py-3 rounded-2xl font-serif font-black shadow-lg hover:scale-105 transition cursor-pointer flex items-center gap-2 mx-auto"
                   >
-                    <RotateCw className="w-4 h-4" />
-                    <span>{language === 'pb' ? 'ਅਗਲੀ ਸਾਖੀ ਦਾ ਸਿਮਰਨ ਕਰੋ' : language === 'en' ? 'Next Kaal Verse Challenge' : 'अगली साखी का स्मरण करें'}</span>
-                  </button>
-                </motion.div>
+ <RotateCw className="w-4 h-4" />
+ <span>{language === 'pb' ? 'ਅਗਲੀ ਸਾਖੀ ਦਾ ਸਿਮਰਨ ਕਰੋ' : language === 'en' ? 'Next Kaal Verse Challenge' : 'अगली साखी का स्मरण करें'}</span>
+ </button>
+ </motion.div>
               )}
-            </div>
+ </div>
           )}
 
           {/* SUB-MODE 2: BROAD ANG RECALL */}
           {recallSubMode === 'ang-identify' && (
-            <div className="space-y-6">
-              <div className="space-y-2">
-                <h3 className="text-2xl font-serif font-black" style={{ color: theme.sacredMaroon }}>
+ <div className="space-y-6">
+ <div className="space-y-2">
+ <h3 className="text-2xl font-serif font-black" style={{ color: theme.sacredMaroon }}>
                   {language === 'hi' ? 'स्मृति संचय: अंग पहचान' : language === 'pb' ? 'ਸਮ੍ਰਿਤੀ ਸੰਚਯ: ਅੰਗ ਪਛਾਣ' : 'Memory Recall: Identify the Ang'}
-                </h3>
-                <p className="text-sm opacity-80 max-w-lg mx-auto leading-relaxed">
+ </h3>
+ <p className="text-sm opacity-80 max-w-lg mx-auto leading-relaxed">
                   {language === 'hi' 
                     ? 'नीचे दी गई साखी को ध्यान से पढ़ें और पहचानें कि यह किस "अंग" से संबंधित है।' 
                     : 'Read the verse below carefully and identify which "Ang" it belongs to.'}
-                </p>
-              </div>
+ </p>
+ </div>
 
-              <div 
+ <div 
                 style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
                 className="p-6 sm:p-10 rounded-3xl border-2 shadow-inner relative overflow-hidden"
               >
-                <div className="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none flex items-center justify-center">
-                  <HistoryIcon className="w-64 h-64" />
-                </div>
+ <div className="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none flex items-center justify-center">
+ <HistoryIcon className="w-64 h-64" />
+ </div>
                 
-                <p className="text-xl sm:text-2xl font-serif font-black leading-relaxed relative z-10" style={{ color: theme.textPrimary }}>
+ <p className="text-xl sm:text-2xl font-serif font-black leading-relaxed relative z-10" style={{ color: theme.textPrimary }}>
                   {memoryVerse?.text}
-                </p>
-              </div>
+ </p>
+ </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
-                <button
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+ <button
                   type="button"
                   onClick={() => handleMemoryChoice('ang-14')}
                   disabled={memoryAnswerState !== 'idle'}
@@ -2809,9 +2809,9 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                   className="p-5 rounded-2xl border-2 font-black font-serif text-lg transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer shadow-sm"
                 >
                   {language === 'hi' ? 'प्रेम को अंग' : language === 'pb' ? 'ਪ੍ਰੇਮ ਕੋ ਅੰਗ' : 'Prem ko Ang'}
-                </button>
+ </button>
 
-                <button
+ <button
                   type="button"
                   onClick={() => handleMemoryChoice('ang-15')}
                   disabled={memoryAnswerState !== 'idle'}
@@ -2824,32 +2824,32 @@ export const UlatvasiQuiz: React.FC<UlatvasiQuizProps> = ({
                   className="p-5 rounded-2xl border-2 font-black font-serif text-lg transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer shadow-sm"
                 >
                   {language === 'hi' ? 'चेतावनी को अंग' : language === 'pb' ? 'ਚੇਤਾਵਨੀ ਕੋ ਅੰਗ' : 'Chetawani ko Ang'}
-                </button>
-              </div>
+ </button>
+ </div>
 
               {memoryAnswerState !== 'idle' && (
-                <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="space-y-4">
-                  <div className={`p-4 rounded-2xl border-2 font-bold ${memoryAnswerState === 'correct' ? 'bg-emerald-500/10 border-emerald-500 text-emerald-700' : 'bg-red-500/10 border-red-500 text-red-700'}`}>
+ <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="space-y-4">
+ <div className={`p-4 rounded-2xl border-2 font-bold ${memoryAnswerState === 'correct' ? 'bg-emerald-500/10 border-emerald-500 text-emerald-700' : 'bg-red-500/10 border-red-500 text-red-700'}`}>
                     {memoryAnswerState === 'correct' 
                       ? (language === 'pb' ? '✓ ਅਦਭੁਤ ਸਿਮਰਤੀ! ਬਿਲਕੁਲ ਸਹੀ ਉੱਤਰ।' : language === 'en' ? '✓ Incredible Memory! Correct Answer.' : '✓ अद्भुत स्मृति! बिल्कुल सही उत्तर।') 
                       : (language === 'pb' ? '✗ ਮਾਫ਼ ਕਰਨਾ, ਇਹ ਉੱਤਰ ਸਹੀ ਨਹੀਂ ਹੈ।' : language === 'en' ? '✗ Sorry, that is not correct.' : '✗ क्षमा करें, यह उत्तर सही नहीं है।')}
-                  </div>
-                  <button
+ </div>
+ <button
                     type="button"
                     onClick={initMemoryRecall}
                     style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
                     className="px-8 py-3 rounded-2xl font-black shadow-lg hover:scale-105 transition cursor-pointer flex items-center gap-2 mx-auto"
                   >
-                    <RotateCw className="w-5 h-5" />
-                    <span>{language === 'pb' ? 'ਅਗਲੀ ਸਾਖੀ ਪਛਾਣੋ' : language === 'en' ? 'Next Verse' : 'अगली साखी पहचानें'}</span>
-                  </button>
-                </motion.div>
+ <RotateCw className="w-5 h-5" />
+ <span>{language === 'pb' ? 'ਅਗਲੀ ਸਾਖੀ ਪਛਾਣੋ' : language === 'en' ? 'Next Verse' : 'अगली साखी पहचानें'}</span>
+ </button>
+ </motion.div>
               )}
-            </div>
+ </div>
           )}
-        </div>
+ </div>
       )}
 
-    </div>
+ </div>
   );
 };

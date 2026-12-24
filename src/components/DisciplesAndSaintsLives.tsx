@@ -68,56 +68,56 @@ export const DisciplesAndSaintsLives: React.FC<DisciplesAndSaintsLivesProps> = (
   const { theme } = useAppTheme();
 
   return (
-    <div className="max-w-4xl mx-auto p-4 sm:p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-700 dark:text-amber-300">
-            <Crown className="w-5 h-5" />
-          </div>
-          <div>
-            <h1 className="text-lg sm:text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="max-w-4xl mx-auto p-4 sm:p-6 space-y-6">
+ <div className="flex items-center justify-between">
+ <div className="flex items-center gap-3">
+ <div className="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-700 dark:text-amber-300">
+ <Crown className="w-5 h-5" />
+ </div>
+ <div>
+ <h1 className="text-lg sm:text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
               {language === 'pb' ? 'ਪ੍ਰਮੁੱਖ ਸ਼ਿੱਖ ਤੇ ਸੰਤ ਚਰਿੱਤਰ' : language === 'en' ? 'Lives of Principal Disciples & Saints' : 'प्रमुख शिष्य एवं संत चरित्र'}
-            </h1>
-            <p className="text-xs font-serif opacity-80">
+ </h1>
+ <p className="text-xs font-serif opacity-80">
               {language === 'pb' ? 'ਧਨੀ ਧਰਮਦਾਸ, ਕਮਾਲ-ਕਮਾਲੀ ਤੇ ਮੁੱਖ ਸੰਤਾਂ ਦੇ ਜੀਵਨ ਪ੍ਰਸੰਗ' : language === 'en' ? 'Biographical episodes of revered disciples and saints of the tradition' : 'धनी धर्मदास साहेब, कमाल-कमाली एवं परंपरा के प्रमुख संतों के प्रेरक जीवन प्रसंग'}
-            </p>
-          </div>
-        </div>
+ </p>
+ </div>
+ </div>
         {onClose && (
-          <button
+ <button
             onClick={onClose}
             className="px-3 py-1.5 rounded-xl border text-xs font-bold font-serif flex items-center gap-1.5 hover:bg-amber-500/10 cursor-pointer"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>वापस</span>
-          </button>
+ <ArrowLeft className="w-4 h-4" />
+ <span>वापस</span>
+ </button>
         )}
-      </div>
+ </div>
 
-      <div className="grid grid-cols-1 gap-4">
+ <div className="grid grid-cols-1 gap-4">
         {DISCIPLES_DATA.map((d) => (
-          <div
+ <div
             key={d.id}
             className="p-6 rounded-3xl border-2 space-y-3 shadow-sm"
             style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
           >
-            <div className="flex items-center justify-between gap-2 flex-wrap">
-              <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/20 text-amber-900 dark:text-amber-200">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/20 text-amber-900 dark:text-amber-200">
                 {d.role[language] || d.role.hi}
-              </span>
-            </div>
-            <h2 className="text-base sm:text-lg font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ </span>
+ </div>
+ <h2 className="text-base sm:text-lg font-black font-serif" style={{ color: theme.sacredMaroon }}>
               {d.name[language] || d.name.hi}
-            </h2>
-            <p className="text-xs sm:text-sm font-serif leading-relaxed" style={{ color: theme.textPrimary }}>
-              <b>जीवन प्रसंग:</b> {d.episode[language] || d.episode.hi}
-            </p>
-            <p className="text-xs font-serif leading-relaxed text-emerald-800 dark:text-emerald-300 font-bold">
-              <b>मुख्य संदेश:</b> {d.teaching[language] || d.teaching.hi}
-            </p>
-          </div>
+ </h2>
+ <p className="text-xs sm:text-sm font-serif leading-relaxed" style={{ color: theme.textPrimary }}>
+ <b>जीवन प्रसंग:</b> {d.episode[language] || d.episode.hi}
+ </p>
+ <p className="text-xs font-serif leading-relaxed text-emerald-800 dark:text-emerald-300 font-bold">
+ <b>मुख्य संदेश:</b> {d.teaching[language] || d.teaching.hi}
+ </p>
+ </div>
         ))}
-      </div>
-    </div>
+ </div>
+ </div>
   );
 };

@@ -592,7 +592,7 @@ function applyAngOverridesAndDeletes(verses: GranthVerse[], angId: string): Gran
             title: v.lines?.hi?.[0] || v.lines?.en?.[0] || '',
           },
           deletedSet,
-          'slot-2-sakhi',
+ 'slot-2-sakhi',
           vIdx
         )
     )

@@ -8,9 +8,9 @@ export const AnhadNaadVisualizer: React.FC<{ isActive: boolean }> = ({ isActive 
   if (!isActive) return null;
 
   return (
-    <div className="flex items-center justify-center gap-2 py-8">
+ <div className="flex items-center justify-center gap-2 py-8">
       {[1, 2, 3, 4, 5].map((i) => (
-        <motion.div
+ <motion.div
           key={i}
           animate={{ height: [20, 60 + Math.random() * 40, 20] }}
           transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.1 }}
@@ -18,6 +18,6 @@ export const AnhadNaadVisualizer: React.FC<{ isActive: boolean }> = ({ isActive 
           className="w-2 rounded-full"
         />
       ))}
-    </div>
+ </div>
   );
 };

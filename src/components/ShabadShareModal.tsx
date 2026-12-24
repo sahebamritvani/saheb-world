@@ -34,11 +34,11 @@ export const ShabadShareModal: React.FC<ShabadShareModalProps> = ({
   const handleCopyCard = async () => {
     const footer =
       language === 'pb'
-        ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏'
+        ? '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥'
         : language === 'en'
-        ? '|| Saheb Bandagi Saheb || 🙏'
-        : '।। साहेब बंदगी साहेब ।। 🙏';
-    const text = `🌹 ।। सत्यनाम ।। 🌹\n${sectionTitle}\n\n${lines.join('\n')}\n\n${bhavarth ? `भावार्थ:\n${bhavarth}\n\n` : ''}${footer}`;
+        ? '॥ Saheb Bandagi Saheb ॥'
+        : '॥ साहेब बंदगी साहेब ॥';
+    const text = `॥ सत्यनाम ॥\n${sectionTitle}\n\n${lines.join('\n')}\n\n${bhavarth ? `भावार्थ:\n${bhavarth}\n\n` : ''}${footer}`;
     try {
       if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
         await navigator.clipboard.writeText(text);
@@ -64,11 +64,11 @@ export const ShabadShareModal: React.FC<ShabadShareModalProps> = ({
   const handleWebShare = async () => {
     const footer =
       language === 'pb'
-        ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏'
+        ? '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥'
         : language === 'en'
-        ? '|| Saheb Bandagi Saheb || 🙏'
-        : '।। साहेब बंदगी साहेब ।। 🙏';
-    const text = `🌹 ।। सत्यनाम ।। 🌹\n${sectionTitle}\n\n${lines.join('\n')}\n\n${bhavarth ? `भावार्थ:\n${bhavarth}\n\n` : ''}${footer}`;
+        ? '॥ Saheb Bandagi Saheb ॥'
+        : '॥ साहेब बंदगी साहेब ॥';
+    const text = `॥ सत्यनाम ॥\n${sectionTitle}\n\n${lines.join('\n')}\n\n${bhavarth ? `भावार्थ:\n${bhavarth}\n\n` : ''}${footer}`;
     if (navigator.share) {
       try {
         await navigator.share({
@@ -89,9 +89,9 @@ export const ShabadShareModal: React.FC<ShabadShareModalProps> = ({
   }[cardTheme];
 
   const modalTree = (
-    <AnimatePresence>
-      <div className="saheb-modal-backdrop" onClick={onClose}>
-        <motion.div
+ <AnimatePresence>
+ <div className="saheb-modal-backdrop" onClick={onClose}>
+ <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 12 }}
@@ -99,28 +99,28 @@ export const ShabadShareModal: React.FC<ShabadShareModalProps> = ({
           className="saheb-modal-dialog bg-white dark:bg-zinc-900 shadow-2xl border border-amber-500/30"
         >
           {/* Modal Header */}
-          <div className="p-4 border-b border-gray-100 dark:border-zinc-800 bg-amber-50/50 dark:bg-zinc-900 flex items-center justify-between shrink-0">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-              <h3 className="font-serif font-bold text-sm sm:text-base text-amber-900 dark:text-amber-200">
+ <div className="p-4 border-b border-gray-100 dark:border-zinc-800 bg-amber-50/50 dark:bg-zinc-900 flex items-center justify-between shrink-0">
+ <div className="flex items-center gap-2">
+ <Sparkles className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+ <h3 className="font-serif font-bold text-sm sm:text-base text-amber-900 dark:text-amber-200">
                 {language === 'pb' ? 'ਸ਼ਬਦ / ਸਾਖੀ ਸਾਂਝੀ ਕਰੋ' : language === 'en' ? 'Share Sacred Verse' : 'पावन वाणी / श्लोक साझा करें'}
-              </h3>
-            </div>
-            <button
+ </h3>
+ </div>
+ <button
               type="button"
               onClick={onClose}
               className="p-1.5 rounded-full hover:bg-gray-200 dark:hover:bg-zinc-800 text-gray-500 transition cursor-pointer"
               aria-label="Close"
             >
-              <X size={18} />
-            </button>
-          </div>
+ <X size={18} />
+ </button>
+ </div>
 
           {/* Theme Selector Bar */}
-          <div className="px-4 py-2 bg-amber-100/40 dark:bg-zinc-950 border-b border-amber-200/50 dark:border-zinc-800 flex items-center justify-center gap-2 shrink-0">
-            <span className="text-xs font-serif text-amber-900 dark:text-amber-300 font-bold mr-1">थीम:</span>
+ <div className="px-4 py-2 bg-amber-100/40 dark:bg-zinc-950 border-b border-amber-200/50 dark:border-zinc-800 flex items-center justify-center gap-2 shrink-0">
+ <span className="text-xs font-serif text-amber-900 dark:text-amber-300 font-bold mr-1">थीम:</span>
             {(['amber', 'emerald', 'maroon', 'midnight'] as const).map((t) => (
-              <button
+ <button
                 key={t}
                 type="button"
                 onClick={() => setCardTheme(t)}
@@ -131,61 +131,61 @@ export const ShabadShareModal: React.FC<ShabadShareModalProps> = ({
                 }`}
               >
                 {t === 'amber' ? 'स्वर्ण' : t === 'emerald' ? 'हरित' : t === 'maroon' ? 'मारून' : 'रात्रि'}
-              </button>
+ </button>
             ))}
-          </div>
+ </div>
 
           {/* Scrollable Card Preview Body */}
-          <div className="saheb-modal-body">
-            <div className={`p-4 rounded-2xl border-2 shadow-lg transition-all ${themeClasses}`}>
-              <div className="text-center font-serif font-bold text-xs uppercase tracking-widest opacity-80 mb-2">
-                🌹 ।। सत्यनाम ।। 🌹
-              </div>
-              <div className="text-center font-serif font-bold text-sm sm:text-base text-amber-800 dark:text-amber-300 mb-4 border-b border-current/20 pb-2">
+ <div className="saheb-modal-body">
+ <div className={`p-4 rounded-2xl border-2 shadow-lg transition-all ${themeClasses}`}>
+ <div className="text-center font-serif font-bold text-xs uppercase tracking-widest opacity-80 mb-2">
+                ॥ सत्यनाम ॥
+ </div>
+ <div className="text-center font-serif font-bold text-sm sm:text-base text-amber-800 dark:text-amber-300 mb-4 border-b border-current/20 pb-2">
                 {sectionTitle}
-              </div>
+ </div>
 
-              <div className="space-y-2 text-center font-serif text-sm sm:text-base leading-relaxed mb-4">
+ <div className="space-y-2 text-center font-serif text-sm sm:text-base leading-relaxed mb-4">
                 {lines.map((l: string, i: number) => (
-                  <p key={i} className="font-semibold">{l}</p>
+ <p key={i} className="font-semibold">{l}</p>
                 ))}
-              </div>
+ </div>
 
               {bhavarth && (
-                <div className="mt-3 pt-3 border-t border-current/20 text-xs sm:text-sm font-sans opacity-90">
-                  <span className="font-bold underline">भावार्थ / सार:</span> {bhavarth}
-                </div>
+ <div className="mt-3 pt-3 border-t border-current/20 text-xs sm:text-sm font-sans opacity-90">
+ <span className="font-bold underline">भावार्थ / सार:</span> {bhavarth}
+ </div>
               )}
 
-              <div className="mt-4 pt-3 border-t border-current/20 text-center font-serif text-xs font-bold tracking-wider opacity-90">
+ <div className="mt-4 pt-3 border-t border-current/20 text-center font-serif text-xs font-bold tracking-wider opacity-90">
                 {SACRED_BRANDING.footer[language]}
-              </div>
-            </div>
-          </div>
+ </div>
+ </div>
+ </div>
 
           {/* Footer Actions */}
-          <div className="p-4 border-t border-gray-100 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-950 flex items-center justify-between gap-3 shrink-0">
-            <button
+ <div className="p-4 border-t border-gray-100 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-950 flex items-center justify-between gap-3 shrink-0">
+ <button
               type="button"
               onClick={handleCopyCard}
               className="flex-1 px-4 py-2.5 rounded-2xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
             >
               {copied ? <Check size={16} /> : <Copy size={16} />}
-              <span>{copied ? 'कॉपी हो गया!' : 'टेक्स्ट कॉपी करें'}</span>
-            </button>
+ <span>{copied ? 'कॉपी हो गया!' : 'टेक्स्ट कॉपी करें'}</span>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={handleWebShare}
               className="flex-1 px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
             >
-              <Share2 size={16} />
-              <span>WhatsApp / Share</span>
-            </button>
-          </div>
-        </motion.div>
-      </div>
-    </AnimatePresence>
+ <Share2 size={16} />
+ <span>WhatsApp / Share</span>
+ </button>
+ </div>
+ </motion.div>
+ </div>
+ </AnimatePresence>
   );
 
   if (typeof document !== 'undefined' && document.body) {

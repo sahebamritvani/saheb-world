@@ -24,7 +24,7 @@ export const OfflineMediaImage: React.FC<OfflineMediaImageProps> = ({
   // avoid flashing fallbackSrc or firing premature onError events that hide newly uploaded slides.
   if (isAsyncOfflineUri && !resolvedSrc) {
     return (
-      <div
+ <div
         aria-label={alt}
         className={`${rest.className || ''} bg-amber-950/20 animate-pulse`}
       />
@@ -32,7 +32,7 @@ export const OfflineMediaImage: React.FC<OfflineMediaImageProps> = ({
   }
 
   return (
-    <img
+ <img
       {...rest}
       src={resolvedSrc || fallbackSrc}
       alt={alt}

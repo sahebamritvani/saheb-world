@@ -157,13 +157,13 @@ export const SahebAssistantModal: React.FC<SahebAssistantModalProps> = ({
   const showGlossary = activeTab === 'all' || activeTab === 'glossary';
 
   const modalNode = (
-    <AnimatePresence>
-      <div
+ <AnimatePresence>
+ <div
         id="saheb-assistant-modal-backdrop"
         onClick={onClose}
         className="saheb-modal-backdrop z-[130] bg-black/75 backdrop-blur-md"
       >
-        <motion.div
+ <motion.div
           id="saheb-assistant-modal-card"
           initial={{ opacity: 0, scale: 0.95, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -178,61 +178,61 @@ export const SahebAssistantModal: React.FC<SahebAssistantModalProps> = ({
           className="saheb-modal-dialog border-2 shadow-2xl"
         >
           {/* Header */}
-          <div className="px-4 sm:px-5 py-3.5 bg-gradient-to-r from-[#6B1D1D] via-[#8B2500] to-[#9A3412] text-white border-b border-amber-400/40 flex items-center justify-between gap-3 shrink-0">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-lg sm:text-xl shrink-0">
-                🪷
-              </div>
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <h3 className="text-sm sm:text-base font-black font-serif tracking-wide truncate">
+ <div className="px-4 sm:px-5 py-3.5 bg-gradient-to-r from-[#6B1D1D] via-[#8B2500] to-[#9A3412] text-white border-b border-amber-400/40 flex items-center justify-between gap-3 shrink-0">
+ <div className="flex items-center gap-2.5 min-w-0">
+ <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-lg sm:text-xl shrink-0">
+                
+ </div>
+ <div className="min-w-0">
+ <div className="flex flex-wrap items-center gap-1.5">
+ <h3 className="text-sm sm:text-base font-black font-serif tracking-wide truncate">
                     {language === 'pb'
                       ? 'ਸਾਹੇਬ ਸਵਾਧਿਆਏ ਸਹਾਇਕ'
                       : language === 'en'
                       ? 'Saheb Swadhyay Assistant'
                       : 'साहेब स्वाध्याय सहायक'}
-                  </h3>
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-300/40 text-[10px] font-bold text-emerald-100 whitespace-nowrap flex items-center gap-1">
-                    <ShieldCheck className="w-3 h-3" />
+ </h3>
+ <span className="px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-300/40 text-[10px] font-bold text-emerald-100 whitespace-nowrap flex items-center gap-1">
+ <ShieldCheck className="w-3 h-3" />
                     {language === 'pb'
                       ? '100% ਆਫ਼ਲਾਈਨ'
                       : language === 'en'
                       ? '100% Offline'
                       : '100% ऑफ़लाइन'}
-                  </span>
-                </div>
-                <p className="text-[11px] font-serif text-amber-100/90 truncate">
+ </span>
+ </div>
+ <p className="text-[11px] font-serif text-amber-100/90 truncate">
                   {language === 'pb'
                     ? 'ਸਾਖੀਆਂ, SGGS ਬਾਣੀ, ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ, ਚੌਕਾ-ਆਰਤੀ ਤੇ ਸ਼ਬਦਕੋਸ਼ ਖੋਜ'
                     : language === 'en'
                     ? 'Instant Local Search: Sakhis, SGGS, Nitnem, Chouka-Aarti & Glossary'
                     : 'साखियाँ, SGGS वाणी, नितनेम गुटका साहेब, चौका-आरती एवं शब्दकोश खोज इंजन'}
-                </p>
-              </div>
-            </div>
+ </p>
+ </div>
+ </div>
 
-            <button
+ <button
               type="button"
               onClick={onClose}
               aria-label="Close assistant"
               className="p-2 rounded-xl bg-black/25 hover:bg-black/40 text-white transition cursor-pointer shrink-0"
             >
-              <X className="w-4 h-4 sm:w-5 sm:h-5" />
-            </button>
-          </div>
+ <X className="w-4 h-4 sm:w-5 sm:h-5" />
+ </button>
+ </div>
 
           {/* Search Input & Quick Topic Chips */}
-          <div
+ <div
             style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
             className="px-4 sm:px-5 py-3 border-b space-y-2.5 shrink-0"
           >
             {/* Search Box */}
-            <div className="relative flex items-center">
-              <Search
+ <div className="relative flex items-center">
+ <Search
                 className="w-4 h-4 absolute left-3.5 pointer-events-none"
                 style={{ color: theme.accentGold }}
               />
-              <input
+ <input
                 ref={inputRef}
                 id="saheb-assistant-search-input"
                 type="text"
@@ -256,24 +256,24 @@ export const SahebAssistantModal: React.FC<SahebAssistantModalProps> = ({
                 className="w-full pl-10 pr-9 py-2.5 rounded-xl border text-xs sm:text-sm font-serif focus:outline-none focus:ring-2 focus:ring-amber-500/40 shadow-2xs"
               />
               {query && (
-                <button
+ <button
                   type="button"
                   onClick={handleClear}
                   title={language === 'pb' ? 'ਸਾਫ਼ ਕਰੋ' : language === 'en' ? 'Clear' : 'साफ़ करें'}
                   className="absolute right-2.5 p-1 rounded-lg hover:bg-amber-500/15 cursor-pointer"
                   style={{ color: theme.textMuted }}
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                </button>
+ <RotateCcw className="w-3.5 h-3.5" />
+ </button>
               )}
-            </div>
+ </div>
 
             {/* Quick Topic Chips */}
-            <div className="flex flex-wrap items-center gap-1.5">
+ <div className="flex flex-wrap items-center gap-1.5">
               {QUICK_ASSISTANT_TOPICS.map((topic) => {
                 const isSelected = selectedTopicId === topic.id;
                 return (
-                  <button
+ <button
                     key={topic.id}
                     type="button"
                     onClick={() => handleSelectTopic(topic.id, topic.query[language] || topic.query.hi)}
@@ -285,14 +285,14 @@ export const SahebAssistantModal: React.FC<SahebAssistantModalProps> = ({
                     className="px-2.5 py-1 rounded-full border text-[11px] font-bold font-serif transition cursor-pointer hover:scale-[1.03] active:scale-95 shadow-2xs"
                   >
                     {topic.label[language] || topic.label.hi}
-                  </button>
+ </button>
                 );
               })}
-            </div>
+ </div>
 
             {/* Category Filter Tabs */}
             {results && (
-              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+ <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                 {(
                   [
                     {
@@ -348,7 +348,7 @@ export const SahebAssistantModal: React.FC<SahebAssistantModalProps> = ({
                 ).map((tab) => {
                   const active = activeTab === tab.id;
                   return (
-                    <button
+ <button
                       key={tab.id}
                       type="button"
                       onClick={() => setActiveTab(tab.id)}
@@ -360,63 +360,63 @@ export const SahebAssistantModal: React.FC<SahebAssistantModalProps> = ({
                       className="px-2.5 py-1 rounded-lg border text-[11px] font-bold font-serif whitespace-nowrap transition cursor-pointer shrink-0"
                     >
                       {tab.label}
-                    </button>
+ </button>
                   );
                 })}
-              </div>
+ </div>
             )}
-          </div>
+ </div>
 
           {/* Scrollable Body */}
-          <div className="saheb-modal-body space-y-4">
+ <div className="saheb-modal-body space-y-4">
             {/* Offline Guidance Summary Card */}
             {results && (
-              <div
+ <div
                 style={{
                   backgroundColor: isDarkMode ? 'rgba(217,119,6,0.12)' : '#FFFBEB',
                   borderColor: theme.accentGold,
                 }}
                 className="p-3 sm:p-3.5 rounded-2xl border flex items-start gap-2.5"
               >
-                <Sparkles className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                <p
+ <Sparkles className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+ <p
                   className="text-xs sm:text-sm font-serif leading-relaxed"
                   style={{ color: theme.textPrimary }}
                 >
                   {results.guidanceSummary}
-                </p>
-              </div>
+ </p>
+ </div>
             )}
 
             {isSearching && (
-              <p className="text-center py-6 text-xs font-serif opacity-75">
+ <p className="text-center py-6 text-xs font-serif opacity-75">
                 {language === 'pb'
                   ? 'ਪਾਵਨ ਗ੍ਰੰਥਾਂ ਵਿੱਚ ਖੋਜ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ...'
                   : language === 'en'
                   ? 'Searching local scriptures...'
                   : 'पावन ग्रन्थों में खोज की जा रही है...'}
-              </p>
+ </p>
             )}
 
             {!isSearching && results && results.totalCount === 0 && (
-              <div className="text-center py-8 space-y-2 opacity-80">
-                <p className="text-2xl">🪷</p>
-                <p className="text-sm font-serif font-bold" style={{ color: theme.sacredMaroon }}>
+ <div className="text-center py-8 space-y-2 opacity-80">
+ <p className="text-2xl">✦</p>
+ <p className="text-sm font-serif font-bold" style={{ color: theme.sacredMaroon }}>
                   {language === 'pb'
                     ? 'ਕੋਈ ਸਿੱਧਾ ਨਤੀਜਾ ਨਹੀਂ ਮਿਲਿਆ'
                     : language === 'en'
                     ? 'No matching verses found'
                     : 'कोई सीधा मिलान नहीं मिला'}
-                </p>
-              </div>
+ </p>
+ </div>
             )}
 
             {/* 1. AUTHENTIC SAKHIS SECTION */}
             {!isSearching && results && showSakhis && results.sakhis.length > 0 && (
-              <div className="space-y-2.5">
-                <div className="flex items-center gap-1.5">
-                  <BookOpen className="w-4 h-4 text-amber-700" />
-                  <h4
+ <div className="space-y-2.5">
+ <div className="flex items-center gap-1.5">
+ <BookOpen className="w-4 h-4 text-amber-700" />
+ <h4
                     style={{ color: theme.sacredMaroon }}
                     className="text-xs sm:text-sm font-black font-serif uppercase tracking-wide"
                   >
@@ -425,15 +425,15 @@ export const SahebAssistantModal: React.FC<SahebAssistantModalProps> = ({
                       : language === 'en'
                       ? 'Authentic Sakhis'
                       : 'प्रामाणिक साखियाँ'}
-                  </h4>
-                </div>
+ </h4>
+ </div>
 
-                <div className="space-y-2.5">
+ <div className="space-y-2.5">
                   {results.sakhis.map(({ sakhi }) => {
                     const verseText = formatCoupletString(sakhi.text[language] || sakhi.text.hi, language);
                     const bhavarthText = sakhi.bhavarth[language] || sakhi.bhavarth.hi;
                     return (
-                      <div
+ <div
                         key={sakhi.id}
                         style={{
                           backgroundColor: theme.bgSecondary,
@@ -441,8 +441,8 @@ export const SahebAssistantModal: React.FC<SahebAssistantModalProps> = ({
                         }}
                         className="p-3.5 rounded-2xl border space-y-2 shadow-2xs"
                       >
-                        <div className="flex items-center justify-between gap-2">
-                          <span
+ <div className="flex items-center justify-between gap-2">
+ <span
                             className="px-2 py-0.5 rounded-md text-[10px] font-bold font-serif"
                             style={{
                               backgroundColor: theme.accentGoldLight,
@@ -450,9 +450,9 @@ export const SahebAssistantModal: React.FC<SahebAssistantModalProps> = ({
                             }}
                           >
                             #{sakhi.number} • {sakhi.categoryTitle[language] || sakhi.categoryTitle.hi}
-                          </span>
+ </span>
 
-                          <button
+ <button
                             type="button"
                             onClick={() => handleOpenSwadhyay(sakhi)}
                             style={{
@@ -461,50 +461,50 @@ export const SahebAssistantModal: React.FC<SahebAssistantModalProps> = ({
                             }}
                             className="px-2.5 py-1 rounded-lg text-[11px] font-bold font-serif flex items-center gap-1 transition hover:opacity-90 active:scale-95 cursor-pointer shrink-0 shadow-xs"
                           >
-                            <span>
+ <span>
                               {language === 'pb'
                                 ? 'ਸਵਾਧਿਆਏ ਖੋਲ੍ਹੋ →'
                                 : language === 'en'
                                 ? 'Open Swadhyay →'
                                 : 'स्वाध्याय खोलें →'}
-                            </span>
-                          </button>
-                        </div>
+ </span>
+ </button>
+ </div>
 
-                        <p
+ <p
                           style={{ color: theme.sacredMaroon }}
                           className="text-sm sm:text-base font-black font-serif whitespace-pre-line leading-relaxed"
                         >
                           {verseText}
-                        </p>
+ </p>
 
-                        <p
+ <p
                           style={{ color: theme.textSecondary }}
                           className="text-xs font-serif leading-relaxed"
                         >
-                          <strong style={{ color: theme.textPrimary }}>
+ <strong style={{ color: theme.textPrimary }}>
                             {language === 'pb'
                               ? 'ਭਾਵਾਰਥ: '
                               : language === 'en'
                               ? 'Bhavarth: '
                               : 'भावार्थ: '}
-                          </strong>
+ </strong>
                           {bhavarthText}
-                        </p>
-                      </div>
+ </p>
+ </div>
                     );
                   })}
-                </div>
-              </div>
+ </div>
+ </div>
             )}
 
             {/* 2. SGGS KABIR BANI SECTION */}
             {!isSearching && results && showSggs && results.sggs.length > 0 && (
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
-                    <Scroll className="w-4 h-4 text-amber-700" />
-                    <h4
+ <div className="space-y-2.5">
+ <div className="flex items-center justify-between gap-2">
+ <div className="flex items-center gap-1.5">
+ <Scroll className="w-4 h-4 text-amber-700" />
+ <h4
                       style={{ color: theme.sacredMaroon }}
                       className="text-xs sm:text-sm font-black font-serif uppercase tracking-wide"
                     >
@@ -513,26 +513,26 @@ export const SahebAssistantModal: React.FC<SahebAssistantModalProps> = ({
                         : language === 'en'
                         ? 'SGGS Kabir Saloks & Shabads'
                         : 'SGGS कबीर साहेब सलोक व शबद'}
-                    </h4>
-                  </div>
-                  <button
+ </h4>
+ </div>
+ <button
                     type="button"
                     onClick={() => handleJumpToView('sggs-kabir-bani')}
                     className="text-[11px] font-bold font-serif underline cursor-pointer flex items-center gap-0.5"
                     style={{ color: theme.sacredMaroon }}
                   >
-                    <span>
+ <span>
                       {language === 'pb'
                         ? 'SGGS ਖੋਲ੍ਹੋ'
                         : language === 'en'
                         ? 'Open SGGS'
                         : 'SGGS खोलें'}
-                    </span>
-                    <ArrowRight className="w-3 h-3" />
-                  </button>
-                </div>
+ </span>
+ <ArrowRight className="w-3 h-3" />
+ </button>
+ </div>
 
-                <div className="space-y-2">
+ <div className="space-y-2">
                   {results.sggs.map(({ verse }) => {
                     const lines =
                       language === 'pb'
@@ -542,7 +542,7 @@ export const SahebAssistantModal: React.FC<SahebAssistantModalProps> = ({
                         : verse.moolDevanagari;
                     const bhavarthText = verse.bhavarth[language] || verse.bhavarth.hi;
                     return (
-                      <div
+ <div
                         key={verse.id}
                         style={{
                           backgroundColor: theme.bgSecondary,
@@ -550,35 +550,35 @@ export const SahebAssistantModal: React.FC<SahebAssistantModalProps> = ({
                         }}
                         className="p-3.5 rounded-2xl border space-y-1.5"
                       >
-                        <div className="flex items-center justify-between gap-2 text-[10px] font-bold">
-                          <span style={{ color: theme.accentGold }}>
+ <div className="flex items-center justify-between gap-2 text-[10px] font-bold">
+ <span style={{ color: theme.accentGold }}>
                             {verse.title[language] || verse.title.hi} • Ang {verse.ang}
-                          </span>
-                          <span className="opacity-70">{verse.sggsReference}</span>
-                        </div>
-                        <p
+ </span>
+ <span className="opacity-70">{verse.sggsReference}</span>
+ </div>
+ <p
                           style={{ color: theme.sacredMaroon }}
                           className="text-xs sm:text-sm font-bold font-serif whitespace-pre-line leading-relaxed"
                         >
                           {formatAssistantLines(lines, language)}
-                        </p>
-                        <p style={{ color: theme.textSecondary }} className="text-xs font-serif leading-relaxed">
+ </p>
+ <p style={{ color: theme.textSecondary }} className="text-xs font-serif leading-relaxed">
                           {bhavarthText}
-                        </p>
-                      </div>
+ </p>
+ </div>
                     );
                   })}
-                </div>
-              </div>
+ </div>
+ </div>
             )}
 
             {/* 3. NITNEM GUTKA SAHEB SECTION */}
             {!isSearching && results && showNitnem && results.nitnem.length > 0 && (
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
-                    <BookMarked className="w-4 h-4 text-amber-700" />
-                    <h4
+ <div className="space-y-2.5">
+ <div className="flex items-center justify-between gap-2">
+ <div className="flex items-center gap-1.5">
+ <BookMarked className="w-4 h-4 text-amber-700" />
+ <h4
                       style={{ color: theme.sacredMaroon }}
                       className="text-xs sm:text-sm font-black font-serif uppercase tracking-wide"
                     >
@@ -587,26 +587,26 @@ export const SahebAssistantModal: React.FC<SahebAssistantModalProps> = ({
                         : language === 'en'
                         ? 'Nitnem Gutka Saheb'
                         : 'नितनेम गुटका साहेब'}
-                    </h4>
-                  </div>
-                  <button
+ </h4>
+ </div>
+ <button
                     type="button"
                     onClick={() => handleJumpToView('nitnem-gutka')}
                     className="text-[11px] font-bold font-serif underline cursor-pointer flex items-center gap-0.5"
                     style={{ color: theme.sacredMaroon }}
                   >
-                    <span>
+ <span>
                       {language === 'pb'
                         ? 'ਨਿਤਨੇਮ ਖੋਲ੍ਹੋ'
                         : language === 'en'
                         ? 'Open Nitnem'
                         : 'नितनेम खोलें'}
-                    </span>
-                    <ArrowRight className="w-3 h-3" />
-                  </button>
-                </div>
+ </span>
+ <ArrowRight className="w-3 h-3" />
+ </button>
+ </div>
 
-                <div className="space-y-2">
+ <div className="space-y-2">
                   {results.nitnem.map((hit) => {
                     const lines =
                       (language === 'pb' ? hit.lines.pb : language === 'en' ? hit.lines.en : hit.lines.hi) ||
@@ -615,7 +615,7 @@ export const SahebAssistantModal: React.FC<SahebAssistantModalProps> = ({
                       ? hit.bhavarth[language] || hit.bhavarth.hi
                       : '';
                     return (
-                      <div
+ <div
                         key={hit.id}
                         style={{
                           backgroundColor: theme.bgSecondary,
@@ -623,34 +623,34 @@ export const SahebAssistantModal: React.FC<SahebAssistantModalProps> = ({
                         }}
                         className="p-3.5 rounded-2xl border space-y-1.5"
                       >
-                        <span className="text-[10px] font-bold" style={{ color: theme.accentGold }}>
+ <span className="text-[10px] font-bold" style={{ color: theme.accentGold }}>
                           {hit.sectionTitle[language] || hit.sectionTitle.hi}
-                        </span>
-                        <p
+ </span>
+ <p
                           style={{ color: theme.sacredMaroon }}
                           className="text-xs sm:text-sm font-bold font-serif whitespace-pre-line leading-relaxed"
                         >
                           {formatAssistantLines(lines, language)}
-                        </p>
+ </p>
                         {bhavarthText && (
-                          <p style={{ color: theme.textSecondary }} className="text-xs font-serif leading-relaxed">
+ <p style={{ color: theme.textSecondary }} className="text-xs font-serif leading-relaxed">
                             {bhavarthText}
-                          </p>
+ </p>
                         )}
-                      </div>
+ </div>
                     );
                   })}
-                </div>
-              </div>
+ </div>
+ </div>
             )}
 
             {/* 4. CHOUKA-AARTI VIDHI & PANTHIC Q&A */}
             {!isSearching && results && showChouka && results.choukaQa.length > 0 && (
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
-                    <Flame className="w-4 h-4 text-amber-700" />
-                    <h4
+ <div className="space-y-2.5">
+ <div className="flex items-center justify-between gap-2">
+ <div className="flex items-center gap-1.5">
+ <Flame className="w-4 h-4 text-amber-700" />
+ <h4
                       style={{ color: theme.sacredMaroon }}
                       className="text-xs sm:text-sm font-black font-serif uppercase tracking-wide"
                     >
@@ -659,28 +659,28 @@ export const SahebAssistantModal: React.FC<SahebAssistantModalProps> = ({
                         : language === 'en'
                         ? 'Chouka-Aarti Vidhi & Panthic Q&A'
                         : 'चौका-आरती विधि एवं पंथिक प्रश्नोत्तर'}
-                    </h4>
-                  </div>
-                  <button
+ </h4>
+ </div>
+ <button
                     type="button"
                     onClick={() => handleJumpToView('aarti-sanctuary')}
                     className="text-[11px] font-bold font-serif underline cursor-pointer flex items-center gap-0.5"
                     style={{ color: theme.sacredMaroon }}
                   >
-                    <span>
+ <span>
                       {language === 'pb'
                         ? 'ਆਰਤੀ ਭਵਨ'
                         : language === 'en'
                         ? 'Aarti Sanctuary'
                         : 'आरती व चौका खोलें'}
-                    </span>
-                    <ArrowRight className="w-3 h-3" />
-                  </button>
-                </div>
+ </span>
+ <ArrowRight className="w-3 h-3" />
+ </button>
+ </div>
 
-                <div className="space-y-2">
+ <div className="space-y-2">
                   {results.choukaQa.map((item) => (
-                    <div
+ <div
                       key={item.id}
                       style={{
                         backgroundColor: theme.bgSecondary,
@@ -688,31 +688,31 @@ export const SahebAssistantModal: React.FC<SahebAssistantModalProps> = ({
                       }}
                       className="p-3.5 rounded-2xl border space-y-1.5"
                     >
-                      <p
+ <p
                         style={{ color: theme.sacredMaroon }}
                         className="text-xs sm:text-sm font-black font-serif"
                       >
                         {item.title[language] || item.title.hi}
-                      </p>
-                      <p
+ </p>
+ <p
                         style={{ color: theme.textSecondary }}
                         className="text-xs font-serif leading-relaxed"
                       >
                         {item.body[language] || item.body.hi}
-                      </p>
-                    </div>
+ </p>
+ </div>
                   ))}
-                </div>
-              </div>
+ </div>
+ </div>
             )}
 
             {/* 5. GLOSSARY / SHABD KOSHA */}
             {!isSearching && results && showGlossary && results.glossary.length > 0 && (
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
-                    <BookOpen className="w-4 h-4 text-amber-700" />
-                    <h4
+ <div className="space-y-2.5">
+ <div className="flex items-center justify-between gap-2">
+ <div className="flex items-center gap-1.5">
+ <BookOpen className="w-4 h-4 text-amber-700" />
+ <h4
                       style={{ color: theme.sacredMaroon }}
                       className="text-xs sm:text-sm font-black font-serif uppercase tracking-wide"
                     >
@@ -721,28 +721,28 @@ export const SahebAssistantModal: React.FC<SahebAssistantModalProps> = ({
                         : language === 'en'
                         ? 'Shabd Kosha (Glossary)'
                         : 'कबीर पंथ शब्दकोश'}
-                    </h4>
-                  </div>
-                  <button
+ </h4>
+ </div>
+ <button
                     type="button"
                     onClick={() => handleJumpToView('shabd-kosha')}
                     className="text-[11px] font-bold font-serif underline cursor-pointer flex items-center gap-0.5"
                     style={{ color: theme.sacredMaroon }}
                   >
-                    <span>
+ <span>
                       {language === 'pb'
                         ? 'ਸ਼ਬਦਕੋਸ਼ ਖੋਲ੍ਹੋ'
                         : language === 'en'
                         ? 'Open Glossary'
                         : 'शब्दकोश खोलें'}
-                    </span>
-                    <ArrowRight className="w-3 h-3" />
-                  </button>
-                </div>
+ </span>
+ <ArrowRight className="w-3 h-3" />
+ </button>
+ </div>
 
-                <div className="space-y-2">
+ <div className="space-y-2">
                   {results.glossary.map(({ entry }) => (
-                    <div
+ <div
                       key={entry.id}
                       style={{
                         backgroundColor: theme.bgSecondary,
@@ -750,48 +750,48 @@ export const SahebAssistantModal: React.FC<SahebAssistantModalProps> = ({
                       }}
                       className="p-3.5 rounded-2xl border space-y-1.5"
                     >
-                      <p
+ <p
                         style={{ color: theme.sacredMaroon }}
                         className="text-xs sm:text-sm font-black font-serif"
                       >
                         {entry.term[language] || entry.term.hi}
-                      </p>
-                      <p style={{ color: theme.textPrimary }} className="text-xs font-serif font-medium">
+ </p>
+ <p style={{ color: theme.textPrimary }} className="text-xs font-serif font-medium">
                         {entry.literalMeaning[language] || entry.literalMeaning.hi}
-                      </p>
-                      <p style={{ color: theme.textSecondary }} className="text-xs font-serif leading-relaxed">
+ </p>
+ <p style={{ color: theme.textSecondary }} className="text-xs font-serif leading-relaxed">
                         {entry.mysticalMeaning[language] || entry.mysticalMeaning.hi}
-                      </p>
-                    </div>
+ </p>
+ </div>
                   ))}
-                </div>
-              </div>
+ </div>
+ </div>
             )}
-          </div>
+ </div>
 
           {/* Footer */}
-          <div
+ <div
             style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
             className="px-4 py-2.5 border-t flex items-center justify-between gap-2 shrink-0"
           >
-            <span
+ <span
               className="text-[11px] font-serif font-bold"
               style={{ color: theme.sacredMaroon }}
             >
               {SACRED_BRANDING.footer[language]}
-            </span>
-            <button
+ </span>
+ <button
               type="button"
               onClick={onClose}
               className="px-4 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-xs font-bold font-serif transition cursor-pointer"
               style={{ color: theme.sacredMaroon }}
             >
               {language === 'pb' ? 'ਬੰਦ ਕਰੋ' : language === 'en' ? 'Close' : 'बंद करें'}
-            </button>
-          </div>
-        </motion.div>
-      </div>
-    </AnimatePresence>
+ </button>
+ </div>
+ </motion.div>
+ </div>
+ </AnimatePresence>
   );
 
   return createPortal(modalNode, document.body);

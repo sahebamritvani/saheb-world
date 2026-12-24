@@ -336,12 +336,12 @@ export const MoolSiddhantModule: React.FC<MoolSiddhantModuleProps> = ({
   ];
 
   return (
-    <div className="w-full space-y-7">
+ <div className="w-full space-y-7">
         
         {/* ========================================================================= */}
         {/* SECTION A — TOP CORE MOTTO CARD (Verbatim Title & Doha)                   */}
         {/* ========================================================================= */}
-        <section 
+ <section 
           style={{
             backgroundColor: isDarkMode ? '#241A14' : '#FFFDF9',
             borderColor: '#D97706',
@@ -349,76 +349,76 @@ export const MoolSiddhantModule: React.FC<MoolSiddhantModuleProps> = ({
           className="rounded-3xl border-2 p-5 sm:p-7 shadow-lg relative overflow-hidden text-center"
         >
           {/* Subtle Golden Background Glow */}
-          <div className="absolute -top-12 -left-12 w-40 h-40 bg-amber-400/10 rounded-full blur-2xl pointer-events-none" />
-          <div className="absolute -bottom-12 -right-12 w-40 h-40 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
+ <div className="absolute -top-12 -left-12 w-40 h-40 bg-amber-400/10 rounded-full blur-2xl pointer-events-none" />
+ <div className="absolute -bottom-12 -right-12 w-40 h-40 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-[#D97706] text-xs font-serif font-black uppercase mb-3">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>
+ <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-[#D97706] text-xs font-serif font-black uppercase mb-3">
+ <Sparkles className="w-3.5 h-3.5" />
+ <span>
               {activeLang === 'pb'
                 ? '॥ ਸਤਯਨਾਮ ਪਰਮ ਮੂਲ ॥'
                 : activeLang === 'en'
                 ? '|| SATYANAAM · THE ETERNAL ROOT ||'
                 : '॥ सत्यनाम परम मूल ॥'}
-            </span>
-          </div>
+ </span>
+ </div>
 
-          <h2 
+ <h2 
             style={{ color: '#6B1D1D' }} 
             className="text-xl sm:text-2xl md:text-3xl font-serif font-black dark:text-amber-300 leading-snug tracking-tight max-w-2xl mx-auto"
           >
             {activeLang === 'pb' && (
-              <>ਸਤਯਨਾਮ ਨੂੰ ਸਾਧ ਲੈ, ਸਭ ਕੁਝ ਸਧਦਾ ਜਾਇ।<br />ਕਹੈਂ ਕਬੀਰ ਇਸ ਮੂਲ ਬਿਨ, ਸਾਰਾ ਜੀਵਨ ਜਾਇ॥</>
+ <>ਸਤਯਨਾਮ ਨੂੰ ਸਾਧ ਲੈ, ਸਭ ਕੁਝ ਸਧਦਾ ਜਾਇ।<br />ਕਹੈਂ ਕਬੀਰ ਇਸ ਮੂਲ ਬਿਨ, ਸਾਰਾ ਜੀਵਨ ਜਾਇ॥</>
             )}
             {activeLang === 'en' && (
-              <>Master the One Satyanaam, and everything in life falls into place;<br />Satguru Kabir Saheb proclaims, without this One Root, the entire life goes in vain.</>
+ <>Master the One Satyanaam, and everything in life falls into place;<br />Satguru Kabir Saheb proclaims, without this One Root, the entire life goes in vain.</>
             )}
             {activeLang === 'hi' && (
-              <>सत्यनाम को साध ले, सब कुछ सधता जाय।<br />कहैं कबीर इस मूल बिन, सारा जीवन जाय॥</>
+ <>सत्यनाम को साध ले, सब कुछ सधता जाय।<br />कहैं कबीर इस मूल बिन, सारा जीवन जाय॥</>
             )}
-          </h2>
+ </h2>
 
-          <p className="text-xs sm:text-sm font-serif mt-3 text-stone-600 dark:text-stone-300 max-w-xl mx-auto leading-relaxed">
+ <p className="text-xs sm:text-sm font-serif mt-3 text-stone-600 dark:text-stone-300 max-w-xl mx-auto leading-relaxed">
             {activeLang === 'pb'
               ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਅਟੱਲ ਰੂਹਾਨੀ ਸਿਧਾਂਤ: ਮੂਲ ਰੂਪੀ ਸਤਯਨਾਮ ਨੂੰ ਸਿੰਜਣ ਨਾਲ ਜੀਵਨ ਦੇ ਸਾਰੇ ਫਲ-ਫੁੱਲ ਸਹਿਜੇ ਹੀ ਖਿੜ ਉੱਠਦੇ ਹਨ।'
               : activeLang === 'en'
               ? 'The eternal core principle of Satguru Kabir Saheb: Nourishing the Root (Satyanaam) naturally causes every branch of peace, joy, and liberation to flourish.'
               : 'सतगुरु कबीर साहेब का अटल आध्यात्मिक सिद्धांत: मूल रूपी सत्यनाम को सींचने से जीवन के समस्त फल-फूल (भक्ति, सुख, मुक्ति, शांति) स्वतः खिल उठते हैं।'}
-          </p>
-        </section>
+ </p>
+ </section>
 
         {/* ========================================================================= */}
         {/* SECTION B — INTERACTIVE INVERTED TREE (ऊर्ध्व मूल वृक्ष)                    */}
         {/* ========================================================================= */}
-        <section 
+ <section 
           style={{
             backgroundColor: isDarkMode ? '#221812' : '#FFFDF9',
             borderColor: '#D97706',
           }}
           className="rounded-3xl border-2 p-5 sm:p-7 shadow-lg space-y-4"
         >
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-b border-amber-500/20 pb-4">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-lg">🌳</span>
-                <h3 
+ <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-b border-amber-500/20 pb-4">
+ <div>
+ <div className="flex items-center gap-2">
+ <span className="text-lg">🌳</span>
+ <h3 
                   style={{ color: '#6B1D1D' }} 
                   className="font-serif font-black text-lg sm:text-xl dark:text-amber-300"
                 >
                   {activeLang === 'pb' ? 'ਊਰਧਵ ਮੂਲ ਰੁੱਖ (ਅਲੌਕਿਕ ਦਰਸ਼ਨ)' : activeLang === 'en' ? 'The Inverted Cosmic Tree (Urdhva Moola)' : 'ऊर्ध्व मूल वृक्ष (अलौकिक दर्शन)'}
-                </h3>
-              </div>
-              <p className="text-xs font-serif text-stone-600 dark:text-stone-400 mt-0.5">
+ </h3>
+ </div>
+ <p className="text-xs font-serif text-stone-600 dark:text-stone-400 mt-0.5">
                 {activeLang === 'pb'
                   ? 'ਜੜ੍ਹਾਂ ਉੱਪਰ (ਸਤਯਨਾਮ ਮੂਲ) ਅਤੇ ਸ਼ਾਖਾਵਾਂ ਹੇਠਾਂ (ਸੰਸਾਰ ਵਿਸਤਾਰ)'
                   : activeLang === 'en'
                   ? 'Roots at the supreme top (Satyanaam), branches extending downward into life'
                   : 'जड़ें ऊपर (सत्यनाम मूल) और शाखाएँ नीचे (संसार विस्तार)'}
-              </p>
-            </div>
+ </p>
+ </div>
 
             {/* Interactive Water the Root Button */}
-            <button
+ <button
               type="button"
               onClick={handleToggleWater}
               className={`px-4 py-2.5 rounded-2xl font-serif font-black text-xs sm:text-sm flex items-center gap-2 transition-all cursor-pointer shadow-md active:scale-95 border ${
@@ -427,17 +427,17 @@ export const MoolSiddhantModule: React.FC<MoolSiddhantModuleProps> = ({
                   : 'bg-gradient-to-r from-amber-600 via-amber-700 to-amber-800 text-amber-50 border-amber-400/40 hover:scale-105'
               }`}
             >
-              <Droplets className={`w-4 h-4 ${isWatered ? 'animate-bounce text-emerald-200' : 'text-amber-300'}`} />
-              <span>
+ <Droplets className={`w-4 h-4 ${isWatered ? 'animate-bounce text-emerald-200' : 'text-amber-300'}`} />
+ <span>
                 {isWatered 
                   ? (activeLang === 'pb' ? 'ਮੂਲ ਸਿੰਜਿਆ ਗਿਆ (ਪਾਵਨ ਪ੍ਰਕਾਸ਼)' : activeLang === 'en' ? 'Root Watered (Divine Glow)' : 'मूल सिंचित है (पावन प्रकाश)')
                   : (activeLang === 'pb' ? 'ਮੂਲ (ਸਤਯਨਾਮ) ਨੂੰ ਸਿੰਜੋ' : activeLang === 'en' ? 'Water the Root (Satyanaam)' : 'मूल (सत्यनाम) को सींचें')}
-              </span>
-            </button>
-          </div>
+ </span>
+ </button>
+ </div>
 
           {/* SVG Inverted Tree Canvas: Warm High-Contrast Cream Container (#FDF8EE) */}
-          <div
+ <div
             style={{
               backgroundColor: isDarkMode ? '#1D1510' : '#FDF8EE',
               borderColor: '#D97706',
@@ -445,7 +445,7 @@ export const MoolSiddhantModule: React.FC<MoolSiddhantModuleProps> = ({
             className="rounded-2xl border p-3 sm:p-5 flex flex-col items-center justify-center shadow-inner relative overflow-hidden"
           >
             {/* Soft ambient luminous white-gold radiance behind top roots */}
-            <div
+ <div
               className="absolute top-0 left-1/2 -translate-x-1/2 w-[92%] h-36 pointer-events-none transition-opacity duration-700"
               style={{
                 background: isDarkMode
@@ -455,9 +455,9 @@ export const MoolSiddhantModule: React.FC<MoolSiddhantModuleProps> = ({
               }}
             />
 
-             <div className="relative w-full flex justify-center py-2">
+ <div className="relative w-full flex justify-center py-2">
                {/* Soft ambient luminous white-gold radiance behind image when watered */}
-               <div
+ <div
                  className="absolute inset-0 pointer-events-none transition-opacity duration-700 rounded-xl"
                  style={{
                    background: isDarkMode
@@ -466,7 +466,7 @@ export const MoolSiddhantModule: React.FC<MoolSiddhantModuleProps> = ({
                    opacity: isWatered ? 1 : 0.4,
                  }}
                />
-               <img
+ <img
                  src="/images/Ulta_variksh.webp"
                  alt={activeLang === 'pb' ? 'ਊਰਧਵ ਮੂਲ ਰੁੱਖ — ਸਤਯਨਾਮ ਮੂਲ' : activeLang === 'en' ? 'The Inverted Cosmic Tree (Urdhva Moola)' : 'ऊर्ध्व मूल वृक्ष — सत्यनाम मूल'}
                  className={`w-full max-w-2xl mx-auto h-auto max-h-[480px] object-contain rounded-xl block relative z-10 transition-all duration-700 ${
@@ -475,10 +475,10 @@ export const MoolSiddhantModule: React.FC<MoolSiddhantModuleProps> = ({
                      : 'drop-shadow-md'
                  }`}
                />
-             </div>
+ </div>
 
             {/* High-Contrast Cream Philosophy Footer Box (Zero dark-on-dark bug) */}
-            <div
+ <div
               style={{
                 backgroundColor: isDarkMode ? '#261B14' : '#FDF8EE',
                 borderColor: '#D97706',
@@ -486,19 +486,19 @@ export const MoolSiddhantModule: React.FC<MoolSiddhantModuleProps> = ({
               className="mt-4 p-5 rounded-2xl border text-center max-w-2xl space-y-3 shadow-sm"
             >
               {isWatered && (
-                <div className="p-2.5 rounded-xl bg-emerald-600/15 border border-emerald-500/35 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm font-serif font-black animate-pulse">
+ <div className="p-2.5 rounded-xl bg-emerald-600/15 border border-emerald-500/35 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm font-serif font-black animate-pulse">
                   ✨ {activeLang === 'pb' ? 'ਇੱਕ ਸਤਯਨਾਮ ਨੂੰ ਸਾਧਣ ਨਾਲ ਭਗਤੀ, ਸੁੱਖ, ਮੁਕਤੀ ਅਤੇ ਸ਼ਾਂਤੀ ਆਪਣੇ ਆਪ ਪ੍ਰਾਪਤ ਹੁੰਦੇ ਹਨ।' : activeLang === 'en' ? 'By mastering the One Satyanaam, devotion, happiness, liberation, and peace are effortlessly attained.' : 'एक सत्यनाम को साधने से भक्ति, सुख, मुक्ति और शांति स्वतः प्राप्त होते हैं।'}
-                </div>
+ </div>
               )}
               
-              <div className="space-y-2">
-                <h4
+ <div className="space-y-2">
+ <h4
                   style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
                   className="font-serif font-black text-sm sm:text-base"
                 >
                   {activeLang === 'pb' ? '✦ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਮੂਲ-ਦਰਸ਼ਨ (ਕਬੀਰ ਸਾਗਰ) ✦' : activeLang === 'en' ? '✦ Satguru Kabir Saheb\'s Core Philosophy (Kabir Sagar) ✦' : '✦ सतगुरु कबीर साहेब का मूल-दर्शन (कबीर सागर) ✦'}
-                </h4>
-                <p
+ </h4>
+ <p
                   style={{ color: isDarkMode ? '#FEF3C7' : '#451A03' }}
                   className="font-serif font-bold text-xs sm:text-sm whitespace-pre-line leading-relaxed"
                 >
@@ -507,8 +507,8 @@ export const MoolSiddhantModule: React.FC<MoolSiddhantModuleProps> = ({
                     : activeLang === 'en'
                     ? 'Mool gahe te sab gahe, daar gahe te jaay.\nKah Kabir te nar bhaye, jo rahe mool laptaay.'
                     : 'मूल गहे ते सब गहे, डार गहे ते जाय।\nकह कबीर ते नर भये, जो रहे मूल लपटाय॥'}
-                </p>
-                <p
+ </p>
+ <p
                   style={{ color: isDarkMode ? '#E7E5E4' : '#3F2312', borderColor: 'rgba(217, 119, 6, 0.28)' }}
                   className="text-xs sm:text-[13px] font-serif leading-relaxed pt-2 border-t"
                 >
@@ -517,50 +517,50 @@ export const MoolSiddhantModule: React.FC<MoolSiddhantModuleProps> = ({
                     : activeLang === 'en'
                     ? 'The roots of this inverted cosmic tree dwell above in the Supreme Truth \'Satyanaam\' (the Root). Nourishing this sole Root of Satyanaam naturally yields all four divine fruits: Devotion, Happiness, Liberation, and Peace.'
                     : 'इस सृष्टि रूपी उल्टे वृक्ष की जड़ें ऊपर परम तत्व \'सत्यनाम\' (मूल) में स्थित हैं। केवल एक सत्यनाम रूपी जड़ को सींचने से भक्ति, सुख, मुक्ति और शांति के चारों पावन फल स्वतः प्राप्त होते हैं।'}
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+ </p>
+ </div>
+ </div>
+ </div>
+ </section>
 
         {/* ========================================================================= */}
         {/* SECTION C — BRIEF FOUR-YUGA SUMMARY + SLOT #40 LINK                       */}
         {/* ========================================================================= */}
-        <section 
+ <section 
           style={{
             backgroundColor: isDarkMode ? '#221812' : '#FFFDF9',
             borderColor: '#D97706',
           }}
           className="rounded-3xl border-2 p-5 sm:p-7 shadow-lg space-y-4"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-500/20 pb-3.5">
-            <div>
-              <div className="flex items-center gap-2">
-                <Sun className="w-5 h-5 text-amber-600" />
-                <h3 
+ <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-500/20 pb-3.5">
+ <div>
+ <div className="flex items-center gap-2">
+ <Sun className="w-5 h-5 text-amber-600" />
+ <h3 
                   style={{ color: '#6B1D1D' }} 
                   className="font-serif font-black text-lg sm:text-xl dark:text-amber-300"
                 >
                   {activeLang === 'pb' ? 'ਚਾਰਾਂ ਯੁਗਾਂ ਦਾ ਸੰਖੇਪ ਸਾਰ' : activeLang === 'en' ? 'Brief Four-Yuga Summary' : 'चारों युगों का संक्षिप्त सार'}
-                </h3>
-              </div>
-              <p className="text-xs font-serif text-stone-600 dark:text-stone-400 mt-0.5">
+ </h3>
+ </div>
+ <p className="text-xs font-serif text-stone-600 dark:text-stone-400 mt-0.5">
                 {activeLang === 'pb'
                   ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਚਾਰੇ ਯੁਗਾਂ ਦੇ ਪਾਵਨ ਨਾਮ ਤੇ ਇੱਕ ਸਤਯਨਾਮ ਦਾ ਸਾਰ'
                   : activeLang === 'en'
                   ? 'Concise summary of Satguru Kabir Saheb’s manifestations across the four Yugas'
                   : 'सतगुरु कबीर साहेब के चारों युगों के पावन नाम एवं एक सत्यनाम का संक्षिप्त सार'}
-              </p>
-            </div>
-            <span className="text-xs font-mono font-bold text-amber-700 dark:text-amber-300 self-start sm:self-center">
+ </p>
+ </div>
+ <span className="text-xs font-mono font-bold text-amber-700 dark:text-amber-300 self-start sm:self-center">
               {activeLang === 'pb' ? '੪ ਯੁਗ' : activeLang === 'en' ? '4 Yugas' : '४ युग'}
-            </span>
-          </div>
+ </span>
+ </div>
 
           {/* Concise 4-Yuga Summary Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
             {yugasSummary.map((yugaItem, index) => (
-              <div
+ <div
                 key={index}
                 style={{
                   backgroundColor: isDarkMode ? '#1B130E' : '#FAF4E8',
@@ -568,25 +568,25 @@ export const MoolSiddhantModule: React.FC<MoolSiddhantModuleProps> = ({
                 }}
                 className="p-3.5 rounded-2xl border space-y-1.5"
               >
-                <span className="inline-block text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#6B1D1D] text-amber-50">
+ <span className="inline-block text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#6B1D1D] text-amber-50">
                   {yugaItem.badge[activeLang] || yugaItem.badge.hi}
-                </span>
-                <h4
+ </span>
+ <h4
                   style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
                   className="font-serif font-black text-xs sm:text-sm leading-snug"
                 >
                   {yugaItem.yuga[activeLang] || yugaItem.yuga.hi}
-                </h4>
-                <p className="text-[11px] sm:text-xs font-serif leading-relaxed text-stone-700 dark:text-stone-300">
+ </h4>
+ <p className="text-[11px] sm:text-xs font-serif leading-relaxed text-stone-700 dark:text-stone-300">
                   {yugaItem.essence[activeLang] || yugaItem.essence.hi}
-                </p>
-              </div>
+ </p>
+ </div>
             ))}
-          </div>
+ </div>
 
           {onNavigateView && (
-            <div className="flex justify-end pt-1">
-              <button
+ <div className="flex justify-end pt-1">
+ <button
                 type="button"
                 onClick={() => {
                   sacredHaptics.mediumTap();
@@ -594,72 +594,72 @@ export const MoolSiddhantModule: React.FC<MoolSiddhantModuleProps> = ({
                 }}
                 className="min-h-[40px] px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-xs sm:text-sm font-serif font-black text-[#6B1D1D] dark:text-amber-300 inline-flex items-center gap-2 transition cursor-pointer active:scale-95"
               >
-                <span>
+ <span>
                   {activeLang === 'pb'
                     ? 'Slot #40 · ਪੂਰਾ ਵੰਸ਼ ਵੇਰਵਾ (ਆਚਾਰਯ ਪਰੰਪਰਾ ਤੇ ਵੰਸ਼ ਬਿਆਲੀਸ ਮਹਿਮਾ) ਖੋਲ੍ਹੋ'
                     : activeLang === 'en'
                     ? 'Open Slot #40 · Full Acharya Parampara & Vansh Bayalis Lineage'
                     : 'Slot #40 · पूरा वंश विवरण (आचार्य परंपरा व वंश बयालीस महिमा) खोलें'}
-                </span>
-                <ChevronRight className="w-4 h-4 shrink-0" />
-              </button>
-            </div>
+ </span>
+ <ChevronRight className="w-4 h-4 shrink-0" />
+ </button>
+ </div>
           )}
-        </section>
+ </section>
 
         {/* ========================================================================= */}
         {/* SECTION D — SLOT #2 CANONICAL VANI REFERENCES                             */}
         {/* ========================================================================= */}
-        <section className="space-y-4">
-          <div className="flex items-center justify-between gap-3 border-b border-amber-500/20 pb-3">
-            <div>
-              <div className="flex items-center gap-2">
-                <BookOpen className="w-5 h-5 text-amber-600" />
-                <h3 
+ <section className="space-y-4">
+ <div className="flex items-center justify-between gap-3 border-b border-amber-500/20 pb-3">
+ <div>
+ <div className="flex items-center gap-2">
+ <BookOpen className="w-5 h-5 text-amber-600" />
+ <h3 
                   style={{ color: '#6B1D1D' }} 
                   className="font-serif font-black text-lg sm:text-xl dark:text-amber-300"
                 >
                   {activeLang === 'pb' ? 'ਪ੍ਰਮਾਣਿਕ ਬਾਣੀ ਸੰਦਰਭ (Slot #2)' : activeLang === 'en' ? 'Canonical Vani References (Slot #2)' : 'प्रमाणिक वाणी संदर्भ (Slot #2)'}
-                </h3>
-              </div>
-              <p className="text-xs font-serif text-stone-600 dark:text-stone-400 mt-0.5">
+ </h3>
+ </div>
+ <p className="text-xs font-serif text-stone-600 dark:text-stone-400 mt-0.5">
                 {activeLang === 'pb'
                   ? 'Slot #2 (ਕਬੀਰ ਸਾਖੀ ਸੰਗ੍ਰਹਿ) ਤੋਂ ਸਿੱਧੇ ਜੁੜੇ ਅਟੱਲ ਦੋਹੇ ਤੇ ਭਾਵਾਰਥ'
                   : activeLang === 'en'
                   ? 'Canonical Sakhi verses resolved live from Slot #2 (Kabir Sakhi Sangrah)'
                   : 'Slot #2 (कबीर साखी संग्रह) से सीधे जुड़े अटल दोहे एवं भावार्थ'}
-              </p>
-            </div>
-            <span className="text-xs font-mono font-bold text-amber-700 dark:text-amber-300 bg-amber-500/15 px-2.5 py-1 rounded-lg border border-amber-500/20 tabular-nums">
+ </p>
+ </div>
+ <span className="text-xs font-mono font-bold text-amber-700 dark:text-amber-300 bg-amber-500/15 px-2.5 py-1 rounded-lg border border-amber-500/20 tabular-nums">
               {activeLang === 'pb'
                 ? `${resolvedDohas.length} ਦੋਹੇ`
                 : activeLang === 'en'
                 ? `${resolvedDohas.length} Verses`
                 : `${resolvedDohas.length} दोहे`}
-            </span>
-          </div>
+ </span>
+ </div>
 
           {isLoadingDohas ? (
-            <div className="p-6 rounded-2xl border border-amber-500/25 bg-amber-500/5 text-center text-xs sm:text-sm font-serif text-stone-600 dark:text-stone-300">
+ <div className="p-6 rounded-2xl border border-amber-500/25 bg-amber-500/5 text-center text-xs sm:text-sm font-serif text-stone-600 dark:text-stone-300">
               {activeLang === 'pb'
                 ? 'Slot #2 ਤੋਂ ਪਾਵਨ ਸਾਖੀਆਂ ਲੋਡ ਹੋ ਰਹੀਆਂ ਹਨ...'
                 : activeLang === 'en'
                 ? 'Loading canonical verses from Slot #2...'
                 : 'Slot #2 से पावन साखियाँ लोड हो रही हैं...'}
-            </div>
+ </div>
           ) : resolvedDohas.length === 0 ? (
-            <div className="p-6 rounded-2xl border border-amber-500/25 bg-amber-500/5 text-center text-xs sm:text-sm font-serif text-stone-600 dark:text-stone-300">
+ <div className="p-6 rounded-2xl border border-amber-500/25 bg-amber-500/5 text-center text-xs sm:text-sm font-serif text-stone-600 dark:text-stone-300">
               {activeLang === 'pb'
                 ? 'ਵਰਤਮਾਨ ਵਿੱਚ ਇਸ ਭਾਗ ਲਈ ਕੋਈ ਉਪਲਬਧ ਸਾਖੀ ਸੰਦਰਭ ਨਹੀਂ ਹੈ।'
                 : activeLang === 'en'
                 ? 'No active Sakhi references are currently available in Slot #2.'
                 : 'वर्तमान में इस भाग के लिए कोई सक्रिय साखी संदर्भ उपलब्ध नहीं है।'}
-            </div>
+ </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+ <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {resolvedDohas.map((item, idx) => (
-                <div key={item.sourceRef.verseId} className="space-y-2">
-                  <UnifiedDohaCard
+ <div key={item.sourceRef.verseId} className="space-y-2">
+ <UnifiedDohaCard
                     id={`mool-doha-${item.sourceRef.verseId}`}
                     verseNumber={idx + 1}
                     source={item.source[activeLang] || item.source.hi}
@@ -669,8 +669,8 @@ export const MoolSiddhantModule: React.FC<MoolSiddhantModuleProps> = ({
                     defaultExpandedMeaning={true}
                   />
                   {item.id === 4 && (
-                    <div className="pt-1">
-                      <button
+ <div className="pt-1">
+ <button
                         type="button"
                         onClick={() => {
                           sacredHaptics.mediumTap();
@@ -678,48 +678,48 @@ export const MoolSiddhantModule: React.FC<MoolSiddhantModuleProps> = ({
                         }}
                         className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-amber-600 via-amber-700 to-amber-800 text-amber-50 font-serif font-black text-xs sm:text-sm shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer border border-amber-400/40 flex items-center justify-center gap-2"
                       >
-                        <Sparkles className="w-4 h-4 text-amber-300 animate-pulse" />
-                        <span>
+ <Sparkles className="w-4 h-4 text-amber-300 animate-pulse" />
+ <span>
                           {activeLang === 'pb' ? 'ਦਿਵਯ ਪ੍ਰਕਾਸ਼ ਅਨੁਭਵ ਕਰੋ (ਸਰਬ ਰੋਗ ਨਿਵਾਰਕ ਔਸ਼ਧੀ)' : activeLang === 'en' ? 'Experience Divine White Light (Supreme Panacea)' : 'दिव्य प्रकाश अनुभव करें (सर्व रोग निवारक औषधि)'}
-                        </span>
-                      </button>
-                    </div>
+ </span>
+ </button>
+ </div>
                   )}
-                </div>
+ </div>
               ))}
-            </div>
+ </div>
           )}
-        </section>
+ </section>
 
         {/* ========================================================================= */}
         {/* SECTION E — BOTTOM QUICK ACTION BUTTONS (3 Modules)                       */}
         {/* ========================================================================= */}
-        <section 
+ <section 
           style={{
             backgroundColor: isDarkMode ? '#221812' : '#FFFDF9',
             borderColor: '#D97706',
           }}
           className="rounded-3xl border-2 p-5 sm:p-6 shadow-lg space-y-4 text-center"
         >
-          <div className="space-y-1">
-            <h4 
+ <div className="space-y-1">
+ <h4 
               style={{ color: '#6B1D1D' }} 
               className="font-serif font-black text-base sm:text-lg dark:text-amber-300"
             >
               {activeLang === 'pb' ? 'ਪਾਵਨ ਸਾਧਨਾ ਤੇ ਅਮਰਲੋਕ ਮਾਰਗ' : activeLang === 'en' ? 'Sacred Sadhana & Amar Lok Pathways' : 'पावन साधना एवं अमरलोक मार्ग'}
-            </h4>
-            <p className="text-xs font-serif text-stone-600 dark:text-stone-400">
+ </h4>
+ <p className="text-xs font-serif text-stone-600 dark:text-stone-400">
               {activeLang === 'pb'
                 ? 'ਇੱਕ ਸਤਯਨਾਮ ਦੇ ਸੁਮਿਰਨ ਨਾਲ ਸਿੱਧੇ ਜੁੜੇ ਸਾਹੇਬ ਵਰਲਡ ਦੇ ਪਾਵਨ ਮਾਡਿਊਲ'
                 : activeLang === 'en'
                 ? 'Directly explore Saheb World modules connected to the One Satyanaam'
                 : 'एक सत्यनाम के सुमिरन से सीधे जुड़े साहेब वर्ल्ड के पावन मॉड्यूल्स'}
-            </p>
-          </div>
+ </p>
+ </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+ <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {/* Button 1: सत्यनाम पावन धुन सुनें */}
-            <button
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.mediumTap();
@@ -727,14 +727,14 @@ export const MoolSiddhantModule: React.FC<MoolSiddhantModuleProps> = ({
               }}
               className="p-3.5 rounded-2xl bg-gradient-to-r from-amber-700 via-amber-800 to-amber-900 text-amber-50 font-serif font-black text-xs sm:text-sm shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer border border-amber-400/40 flex items-center justify-center gap-2 group"
             >
-              <Radio className="w-4 h-4 text-amber-300 group-hover:animate-pulse" />
-              <span>
+ <Radio className="w-4 h-4 text-amber-300 group-hover:animate-pulse" />
+ <span>
                 {activeLang === 'pb' ? 'ਸਤਯਨਾਮ ਪਾਵਨ ਧੁਨ ਸੁਣੋ' : activeLang === 'en' ? 'Listen Satyanaam Dhun' : 'सत्यनाम पावन धुन सुनें'}
-              </span>
-            </button>
+ </span>
+ </button>
 
             {/* Button 2: १०८ मनकों की जप माला */}
-            <button
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.mediumTap();
@@ -742,14 +742,14 @@ export const MoolSiddhantModule: React.FC<MoolSiddhantModuleProps> = ({
               }}
               className="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-700 to-teal-800 text-emerald-50 font-serif font-black text-xs sm:text-sm shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer border border-emerald-400/40 flex items-center justify-center gap-2 group"
             >
-              <Compass className="w-4 h-4 text-emerald-300 group-hover:rotate-45 transition-transform" />
-              <span>
+ <Compass className="w-4 h-4 text-emerald-300 group-hover:rotate-45 transition-transform" />
+ <span>
                 {activeLang === 'pb' ? '੧੦੮ ਮਣਕਿਆਂ ਦੀ ਜਪ ਮਾਲਾ' : activeLang === 'en' ? '108 Beads Jaap Mala' : '१०८ मनकों की जप माला'}
-              </span>
-            </button>
+ </span>
+ </button>
 
             {/* Button 3: सत्यनाम व अमरलोक बोध */}
-            <button
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.mediumTap();
@@ -757,14 +757,14 @@ export const MoolSiddhantModule: React.FC<MoolSiddhantModuleProps> = ({
               }}
               className="p-3.5 rounded-2xl bg-gradient-to-r from-purple-800 to-indigo-900 text-purple-50 font-serif font-black text-xs sm:text-sm shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer border border-purple-400/40 flex items-center justify-center gap-2 group"
             >
-              <Sparkles className="w-4 h-4 text-purple-300 group-hover:scale-110 transition-transform" />
-              <span>
+ <Sparkles className="w-4 h-4 text-purple-300 group-hover:scale-110 transition-transform" />
+ <span>
                 {activeLang === 'pb' ? 'ਸਤਯਨਾਮ ਤੇ ਅਮਰਲੋਕ ਬੋਧ' : activeLang === 'en' ? 'Satyanaam & Amar Lok' : 'सत्यनाम व अमरलोक बोध'}
-              </span>
-            </button>
-          </div>
-        </section>
+ </span>
+ </button>
+ </div>
+ </section>
 
-    </div>
+ </div>
   );
 };

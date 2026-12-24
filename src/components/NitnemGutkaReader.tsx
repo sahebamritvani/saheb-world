@@ -77,7 +77,6 @@ import { ensureSlotBuiltinsLoaded, getSlotItems, SAHEB_SLOT_UPDATED_EVENT } from
 import { devanagariToRoman } from '../utils/textSanitizer';
 import { SacredLoader } from './SacredLoader';
 import { triggerSacredFlowerShower } from '../services/flowerShower';
-import { UnifiedReadingTopBar } from './UnifiedReadingTopBar';
 import {
   getHaziriState,
   getTodayDateKey,
@@ -2521,7 +2520,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
         verse,
         selectedSectionId,
         currentSection.title.en || currentSection.title.hi,
-        'en'
+ 'en'
       );
       return steekFallback.englishTranslation || '';
     }
@@ -2533,13 +2532,13 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
 
   const buildFullChapterShareText = (): string => {
     const header =
-      language === 'pb' ? '🌹 ।। ਸਤਯਨਾਮ ।। 🌹' : language === 'en' ? '🌹 || Satyanaam || 🌹' : '🌹 ।। सत्यनाम ।। 🌹';
+      language === 'pb' ? '॥ ਸਤਯਨਾਮ ॥' : language === 'en' ? '॥ Satyanaam ॥' : '॥ सत्यनाम ॥';
     const footer =
       language === 'pb'
-        ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏'
+        ? '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥'
         : language === 'en'
-        ? '|| Saheb Bandagi Saheb || 🙏'
-        : '।। साहेब बंदगी साहेब ।। 🙏';
+        ? '॥ Saheb Bandagi Saheb ॥'
+        : '॥ साहेब बंदगी साहेब ॥';
     const titleText = currentSection.title[language] || currentSection.title.hi;
 
     if (versesList.length > 0) {
@@ -2564,7 +2563,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
       currentSection.bodyHi ||
       currentSection.moolVani ||
       currentSection.content ||
-      '';
+ '';
     return `${header}\n\n${titleText}\n\n${bodyText.trim()}\n\n${footer}`;
   };
 
@@ -2600,13 +2599,13 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
     const lines = (verse.lines[language] || verse.lines.hi).join('\n');
     const bhav = resolveLocalizedVerseBhavarth(verse);
     const header =
-      language === 'pb' ? '🌹 ।। ਸਤਯਨਾਮ ।। 🌹' : language === 'en' ? '🌹 || Satyanaam || 🌹' : '🌹 ।। सत्यनाम ।। 🌹';
+      language === 'pb' ? '॥ ਸਤਯਨਾਮ ॥' : language === 'en' ? '॥ Satyanaam ॥' : '॥ सत्यनाम ॥';
     const footer =
       language === 'pb'
-        ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏'
+        ? '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥'
         : language === 'en'
-        ? '|| Saheb Bandagi Saheb || 🙏'
-        : '।। साहेब बंदगी साहेब ।। 🙏';
+        ? '॥ Saheb Bandagi Saheb ॥'
+        : '॥ साहेब बंदगी साहेब ॥';
     const shareText = `${header}\n\n${currentSection.title[language] || currentSection.title.hi}\n\n${lines}${bhav ? `\n\n${language === 'pb' ? 'ਭਾਵਾਰਥ' : language === 'en' ? 'Meaning' : 'भावार्थ'}:\n${bhav}` : ''}\n\n${footer}`;
 
     if (navigator.clipboard) {
@@ -2620,13 +2619,13 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
     const lines = (verse.lines[language] || verse.lines.hi).join('\n');
     const bhav = resolveLocalizedVerseBhavarth(verse);
     const header =
-      language === 'pb' ? '🌹 ।। ਸਤਯਨਾਮ ।। 🌹' : language === 'en' ? '🌹 || Satyanaam || 🌹' : '🌹 ।। सत्यनाम ।। 🌹';
+      language === 'pb' ? '॥ ਸਤਯਨਾਮ ॥' : language === 'en' ? '॥ Satyanaam ॥' : '॥ सत्यनाम ॥';
     const footer =
       language === 'pb'
-        ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏'
+        ? '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥'
         : language === 'en'
-        ? '|| Saheb Bandagi Saheb || 🙏'
-        : '।। साहेब बंदगी साहेब ।। 🙏';
+        ? '॥ Saheb Bandagi Saheb ॥'
+        : '॥ साहेब बंदगी साहेब ॥';
     const shareText = `${header}\n\n${currentSection.title[language] || currentSection.title.hi}\n\n${lines}${bhav ? `\n\n${language === 'pb' ? 'ਭਾਵਾਰਥ' : language === 'en' ? 'Meaning' : 'भावार्थ'}:\n${bhav}` : ''}\n\n${footer}`;
 
     if (navigator.share) {
@@ -2780,7 +2779,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
   pothiPagesCountRef.current = pothiPages.length;
 
   return (
-    <div
+ <div
       ref={containerRef}
       id="nitnem-gutka-reader-root"
       style={{ overflowAnchor: 'none' }}
@@ -2796,10 +2795,10 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
     >
       {/* Compact quick actions inside fixed top bar */}
       {!isZenMode && !isFullscreen && (
-        <MasterTopbarPortal>
+ <MasterTopbarPortal>
           {viewMode === 'reading' && (
-            <>
-              <button
+ <>
+ <button
                 type="button"
                 onClick={() => {
                   if (isPureVaniMode) {
@@ -2810,26 +2809,26 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                   setViewMode('selection');
                   stopMode7AutoScroll(false);
                 }}
-                className="min-h-[30px] px-2 py-0.5 rounded-lg border border-amber-500/35 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
+                className="min-h-[34px] px-2.5 py-1 rounded-xl border border-amber-500/35 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-[11px] font-bold font-serif leading-[1.65] flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
               >
-                <ArrowLeft size={12} />
-                <span>{language === 'pb' ? 'ਅਨੁਕ੍ਰਮਣਿਕਾ' : language === 'en' ? 'Index' : 'अनुक्रमणिका'}</span>
-              </button>
+ <ArrowLeft size={12} />
+ <span>{language === 'pb' ? 'ਅਨੁਕ੍ਰਮਣਿਕਾ' : language === 'en' ? 'Index' : 'अनुक्रमणिका'}</span>
+ </button>
 
-              <button
+ <button
                 type="button"
                 onClick={handleTogglePureVaniMode}
-                className={`min-h-[30px] px-2 py-0.5 rounded-lg border text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition ${
+                className={`min-h-[34px] px-2.5 py-1 rounded-xl border text-[11px] font-bold font-serif leading-[1.65] flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition ${
                   isPureVaniMode
                     ? 'bg-[#8B2500] text-white border-[#8B2500]'
                     : 'bg-amber-500/10 border-amber-500/35 text-amber-900 dark:text-amber-200'
                 }`}
               >
-                <Volume2 size={12} />
-                <span>{language === 'pb' ? 'ਸਿਰਫ਼ ਬਾਣੀ' : language === 'en' ? 'Pure Vani' : 'सिर्फ वाणी'}</span>
-              </button>
+ <Volume2 size={12} />
+ <span>{language === 'pb' ? 'ਸਿਰਫ਼ ਬਾਣੀ' : language === 'en' ? 'Pure Vani' : 'सिर्फ वाणी'}</span>
+ </button>
 
-              <button
+ <button
                 type="button"
                 onClick={() => {
                   sacredHaptics.lightTap();
@@ -2841,70 +2840,70 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                     startMode7AutoScroll();
                   }
                 }}
-                className={`min-h-[30px] px-2 py-0.5 rounded-lg border text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition ${
+                className={`min-h-[34px] px-2.5 py-1 rounded-xl border text-[11px] font-bold font-serif leading-[1.65] flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition ${
                   isAutoPlaying
                     ? 'bg-[#8B2500] text-white border-[#8B2500]'
                     : 'bg-amber-500/10 border-amber-500/35 text-amber-900 dark:text-amber-200'
                 }`}
               >
-                <ScrollText size={12} />
-                <span>{language === 'pb' ? 'ਆਟੋ-ਸਕ੍ਰੌਲ' : language === 'en' ? 'Auto-Scroll' : 'ऑटो-स्क्रॉल'}</span>
-              </button>
+ <ScrollText size={12} />
+ <span>{language === 'pb' ? 'ਆਟੋ-ਸਕ੍ਰੌਲ' : language === 'en' ? 'Auto-Scroll' : 'ऑटो-स्क्रॉल'}</span>
+ </button>
 
-              <button
+ <button
                 type="button"
                 onClick={() => {
                   sacredHaptics.lightTap();
                   setIsPageFlipMode((prev) => !prev);
                 }}
-                className={`min-h-[30px] px-2 py-0.5 rounded-lg border text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition ${
+                className={`min-h-[34px] px-2.5 py-1 rounded-xl border text-[11px] font-bold font-serif leading-[1.65] flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition ${
                   isPageFlipMode
                     ? 'bg-[#8B2500] text-white border-[#8B2500]'
                     : 'bg-amber-500/10 border-amber-500/35 text-amber-900 dark:text-amber-200'
                 }`}
               >
-                <BookOpen size={12} />
-                <span>{language === 'pb' ? '3D ਪੋਥੀ' : language === 'en' ? '3D Pothi' : '3D पोथी'}</span>
-              </button>
-            </>
+ <BookOpen size={12} />
+ <span>{language === 'pb' ? '3D ਪੋਥੀ' : language === 'en' ? '3D Pothi' : '3D पोथी'}</span>
+ </button>
+ </>
           )}
 
-          <button
+ <button
             type="button"
             onClick={() => handleToggleBackgroundDhun()}
-            className={`min-h-[30px] px-2 py-0.5 rounded-lg border text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition ${
+            className={`min-h-[34px] px-2.5 py-1 rounded-xl border text-[11px] font-bold font-serif leading-[1.65] flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition ${
               isBackgroundDhunPlaying
                 ? 'bg-[#8B2500] text-white border-[#8B2500]'
                 : 'bg-amber-500/10 border-amber-500/35 text-amber-900 dark:text-amber-200'
             }`}
           >
             {isBackgroundDhunPlaying ? <Music size={12} /> : <VolumeX size={12} />}
-            <span>{rt.bgDhun}</span>
-          </button>
+ <span>{rt.bgDhun}</span>
+ </button>
 
-          <button
+ <button
             type="button"
             onClick={() => setShowAllGlossaryModal(true)}
-            className="min-h-[30px] px-2 py-0.5 rounded-lg border border-amber-500/35 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
+            className="min-h-[34px] px-2.5 py-1 rounded-xl border border-amber-500/35 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-[11px] font-bold font-serif leading-[1.65] flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
           >
-            <Sparkles size={12} />
-            <span>{language === 'pb' ? 'ਸ਼ਬਦਾਰਥ' : language === 'en' ? 'Glossary' : 'शब्दावली'}</span>
-          </button>
+ <BookOpen size={12} />
+ <span>{language === 'pb' ? 'ਸ਼ਬਦਾਰਥ' : language === 'en' ? 'Glossary' : 'शब्दावली'}</span>
+ </button>
 
-          <button
+ <button
             type="button"
             onClick={toggleFullscreen}
-            className="min-h-[30px] px-2 py-0.5 rounded-lg border border-amber-500/35 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
+            className="min-h-[34px] px-2.5 py-1 rounded-xl border border-amber-500/35 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-[11px] font-bold font-serif leading-[1.65] flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
           >
-            <Maximize2 size={12} />
-            <span>{language === 'pb' ? 'ਪੂਰੀ ਸਕਰੀਨ' : language === 'en' ? 'Fullscreen' : 'पूर्ण स्क्रीन'}</span>
-          </button>
-        </MasterTopbarPortal>
+ <Maximize2 size={12} />
+ <span>{language === 'pb' ? 'ਪੂਰੀ ਸਕਰੀਨ' : language === 'en' ? 'Fullscreen' : 'पूर्ण स्क्रीन'}</span>
+ </button>
+ </MasterTopbarPortal>
       )}
       {/* Zen Mode Exit Action portaled straight into the Global Movable Settings Top Bar (no duplicate Satyanaam / hidden settings) */}
       {isZenMode && viewMode === 'reading' && (
-        <MasterTopbarPortal>
-          <button
+ <MasterTopbarPortal>
+ <button
             type="button"
             id="nitnem-exit-zen-topbar-btn"
             onClick={() => {
@@ -2920,7 +2919,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                 document.exitFullscreen().catch(() => {});
               }
             }}
-            className="h-7 px-2.5 rounded-xl bg-[#8B2500] hover:bg-[#701D00] text-white text-[11px] font-bold font-serif transition cursor-pointer flex items-center gap-1 active:scale-95 whitespace-nowrap shrink-0 shadow-xs"
+            className="min-h-[34px] px-2.5 py-1 rounded-xl bg-[#8B2500] hover:bg-[#701D00] text-white text-[11px] font-bold font-serif leading-[1.65] transition cursor-pointer flex items-center gap-1 active:scale-95 whitespace-nowrap shrink-0 shadow-xs"
             title={
               language === 'pb'
                 ? 'ਆਮ ਸਕ੍ਰੀਨ (ਵਾਪਸ ਆਓ)'
@@ -2929,27 +2928,27 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                 : 'सामान्य स्क्रीन'
             }
           >
-            <X size={13} className="shrink-0" />
-            <span>
+ <X size={13} className="shrink-0" />
+ <span>
               {language === 'pb'
                 ? 'ਆਮ ਸਕ੍ਰੀਨ'
                 : language === 'en'
                 ? 'Exit Zen'
                 : 'सामान्य स्क्रीन'}
-            </span>
-          </button>
-        </MasterTopbarPortal>
+ </span>
+ </button>
+ </MasterTopbarPortal>
       )}
       {/* High-Contrast Sacred Header: Shown in Fullscreen Mode Only (Hidden during Zen Mode) */}
       {(isFullscreen && !isZenMode) && (
-      <div
+ <div
         id="nitnem-fullscreen-topbar"
         className="bg-gradient-to-r from-[#7C1D00]/95 via-[#8B2500]/95 to-[#9A3412]/95 backdrop-blur-md text-white px-2.5 py-2.5 sm:px-4 sm:py-2.5 flex flex-col sm:flex-row sm:flex-nowrap sm:items-center sm:justify-between gap-2 sm:gap-3 shadow-md sticky top-0 z-30 border-b border-amber-300/25 w-full overflow-hidden"
       >
-        <div className="flex items-center justify-between gap-2 min-w-0 w-full sm:w-auto sm:flex-1">
-          <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 flex-1">
+ <div className="flex items-center justify-between gap-2 min-w-0 w-full sm:w-auto sm:flex-1">
+ <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 flex-1">
             {viewMode === 'reading' ? (
-              <button
+ <button
                 type="button"
                 onClick={() => {
                   if (isPureVaniMode) {
@@ -2965,34 +2964,34 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                 aria-label={language === 'pb' ? 'ਵਾਪਸ' : language === 'en' ? 'Back' : 'वापस'}
                 title={language === 'pb' ? 'ਵਾਪਸ' : language === 'en' ? 'Back' : 'वापस'}
               >
-                <ArrowLeft size={17} className="shrink-0" />
-                <span className="hidden sm:inline">{language === 'pb' ? 'ਵਾਪਸ' : language === 'en' ? 'Back' : 'वापस'}</span>
-              </button>
+ <ArrowLeft size={17} className="shrink-0" />
+ <span className="hidden sm:inline">{language === 'pb' ? 'ਵਾਪਸ' : language === 'en' ? 'Back' : 'वापस'}</span>
+ </button>
             ) : null}
-            <div 
+ <div 
               onClick={viewMode === 'reading' ? scrollToContainerTop : undefined}
               className={`min-w-0 flex-1 overflow-hidden ${viewMode === 'reading' ? 'cursor-pointer select-none' : ''}`}
             >
-              <h1 className="text-sm sm:text-base md:text-xl font-bold font-serif leading-snug line-clamp-2 sm:line-clamp-none sm:truncate">
+ <h1 className="text-sm sm:text-base md:text-xl font-bold font-serif leading-snug line-clamp-2 sm:line-clamp-none sm:truncate">
                 {viewMode === 'reading' 
                   ? (currentSection.title[language] || currentSection.title.hi) 
                   : localizedBookTitle
                 }
-              </h1>
+ </h1>
               {viewMode === 'selection' && (
-                <p className="hidden md:block text-[0.6875rem] opacity-90 font-serif mt-0.5 truncate">
+ <p className="hidden md:block text-[0.6875rem] opacity-90 font-serif mt-0.5 truncate">
                   {language === 'pb' 
                     ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿੱਤ ਪਾਠ, ਅਸਤੁਤੀ, ਆਰਤੀ ਅਤੇ ਗ੍ਰੰਥ ਸੰਗ੍ਰਹਿ' 
                     : language === 'en' 
                     ? 'Satguru Kabir Saheb Daily Prayers, Praises, Aarti & Sacred Texts' 
                     : 'सतगुरु कबीर साहेब नित्य पाठ, अस्तुति, आरती एवं ग्रन्थ संग्रह'}
-                </p>
+ </p>
               )}
-            </div>
-          </div>
+ </div>
+ </div>
 
           {/* Mobile-only prominent Settings quick button right beside title so it is always visible */}
-          <button
+ <button
             type="button"
             onClick={() => {
               if (onOpenSettings) {
@@ -3005,14 +3004,14 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
             title={language === 'pb' ? 'ਏਕੀਕ੍ਰਿਤ ਪਾਠ ਤੇ ਐਪ ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'Unified Reading & App Settings' : 'एकीकृत पठन एवं ऐप सेटिंग्स'}
             aria-label={language === 'pb' ? 'ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'Settings' : 'सेटिंग्स'}
           >
-            <Settings size={17} />
-          </button>
-        </div>
+ <Settings size={17} />
+ </button>
+ </div>
 
-        <div className="flex flex-wrap items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto shrink-0">
-          <div className="flex items-center gap-1.5 flex-wrap">
+ <div className="flex flex-wrap items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto shrink-0">
+ <div className="flex items-center gap-1.5 flex-wrap">
             {/* Index Quick Jump Button (replaces duplicate language switcher) */}
-            <button
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.lightTap();
@@ -3027,12 +3026,12 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
               className="min-h-[36px] sm:min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/18 hover:bg-white/28 text-white border border-white/25 transition-all cursor-pointer flex items-center gap-1 text-[11px] sm:text-xs font-bold font-serif active:scale-95 whitespace-nowrap shrink-0"
               title={language === 'pb' ? '੭-ਭਾਗ ਅਨੁਕ੍ਰਮਣਿਕਾ ਖੋਲ੍ਹੋ' : language === 'en' ? 'Open Nitnem Index' : 'नितनेम अनुक्रमणिका खोलें'}
             >
-              <Layers size={14} className="shrink-0" />
-              <span>{language === 'pb' ? 'ਅਨੁਕ੍ਰਮਣਿਕਾ' : language === 'en' ? 'Index' : 'अनुक्रमणिका'}</span>
-            </button>
+ <Layers size={14} className="shrink-0" />
+ <span>{language === 'pb' ? 'ਅਨੁਕ੍ਰਮਣਿਕਾ' : language === 'en' ? 'Index' : 'अनुक्रमणिका'}</span>
+ </button>
 
             {/* Sirf Vani (Auto-Scroll + Audio) Mode */}
-            <button
+ <button
               type="button"
               onClick={handleTogglePureVaniMode}
               className={`min-h-[36px] sm:min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1 text-[11px] sm:text-xs font-bold font-serif active:scale-95 whitespace-nowrap shrink-0 ${
@@ -3049,19 +3048,19 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
               }
               aria-pressed={isPureVaniMode}
             >
-              <Volume2 size={15} className="shrink-0" />
-              <span>
+ <Volume2 size={15} className="shrink-0" />
+ <span>
                 {language === 'pb'
                   ? (isPureVaniMode ? 'ਸਿਰਫ਼ ਬਾਣੀ ✓' : 'ਸਿਰਫ਼ ਬਾਣੀ')
                   : language === 'en'
                   ? (isPureVaniMode ? 'Pure Vani ✓' : 'Pure Vani')
                   : (isPureVaniMode ? 'सिर्फ वाणी ✓' : 'सिर्फ वाणी')}
-              </span>
-            </button>
+ </span>
+ </button>
 
             {/* Mode #7 Auto-Scroll Quick Toggle inside Full-Screen Bar */}
             {viewMode === 'reading' && (
-              <button
+ <button
                 type="button"
                 onClick={() => {
                   sacredHaptics.lightTap();
@@ -3087,21 +3086,21 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                 }
                 aria-pressed={isAutoPlaying}
               >
-                <ScrollText size={14} className="shrink-0" />
-                <span>
+ <ScrollText size={14} className="shrink-0" />
+ <span>
                   {language === 'pb'
                     ? (isAutoPlaying ? 'ਆਟੋ-ਸਕ੍ਰੌਲ ✓' : 'ਆਟੋ-ਸਕ੍ਰੌਲ')
                     : language === 'en'
                     ? (isAutoPlaying ? 'Auto-Scroll ✓' : 'Auto-Scroll')
                     : (isAutoPlaying ? 'ऑटो-स्क्रॉल ✓' : 'ऑटो-स्क्रॉल')}
-                </span>
-              </button>
+ </span>
+ </button>
             )}
-          </div>
+ </div>
 
-          <div className="flex items-center gap-1.5 shrink-0 ml-auto sm:ml-0">
+ <div className="flex items-center gap-1.5 shrink-0 ml-auto sm:ml-0">
             {/* Full-Screen Toggle Button */}
-            <button
+ <button
               type="button"
               onClick={toggleFullscreen}
               className={`min-h-[36px] min-w-[36px] sm:min-h-[40px] sm:min-w-0 px-2 sm:px-2.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1 text-xs font-bold font-serif active:scale-95 whitespace-nowrap shrink-0 ${
@@ -3117,16 +3116,16 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
               aria-label="Toggle Full-Screen"
             >
               {isFullscreen ? <Minimize2 size={16} className="shrink-0" /> : <Maximize2 size={16} className="shrink-0" />}
-              <span className="hidden lg:inline">
+ <span className="hidden lg:inline">
                 {isFullscreen
                   ? (language === 'pb' ? 'ਆਮ ਸਕ੍ਰੀਨ' : language === 'en' ? 'Exit Full' : 'सामान्य स्क्रीन')
                   : (language === 'pb' ? 'ਪੂਰੀ ਸਕਰੀਨ' : language === 'en' ? 'Full Screen' : 'पूर्ण स्क्रीन')
                 }
-              </span>
-            </button>
+ </span>
+ </button>
 
             {/* Audio Resonance Toggle */}
-            <button
+ <button
               type="button"
               onClick={() => handleToggleBackgroundDhun()}
               className={`min-w-[36px] min-h-[36px] sm:min-w-[40px] sm:min-h-[40px] flex items-center justify-center rounded-xl transition cursor-pointer shrink-0 ${isBackgroundDhunPlaying ? 'bg-white text-amber-700' : 'bg-white/15 hover:bg-white/25 text-white border border-white/20'}`}
@@ -3134,22 +3133,22 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
               aria-label="Toggle Background Dhun"
             >
               {isBackgroundDhunPlaying ? <Music size={17} /> : <VolumeX size={17} />}
-            </button>
+ </button>
 
             {/* Smart Glossing Tool Button */}
             {!isPureVaniMode && (
-              <button
+ <button
                 type="button"
                 onClick={() => setShowAllGlossaryModal(true)}
                 className="hidden sm:flex min-w-[40px] min-h-[40px] rounded-xl transition cursor-pointer hover:bg-white/20 text-white items-center justify-center shrink-0"
                 title={language === 'pb' ? 'ਸਮਾਰਟ ਸ਼ਬਦਾਵਲੀ ਟੂਲ (Smart Glossing Tool)' : language === 'en' ? 'Smart Glossing Tool' : 'स्मार्ट शब्दावली टूल (Smart Glossing Tool)'}
               >
-                <Sparkles size={18} className="text-amber-200" />
-              </button>
+ <Sparkles size={18} className="text-amber-200" />
+ </button>
             )}
 
             {/* Unified Settings Modal Button (Desktop / Tablet inline slot; mobile button is pinned at top-right beside title) */}
-            <button
+ <button
               type="button"
               onClick={() => {
                 if (onOpenSettings) {
@@ -3162,23 +3161,23 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
               title={language === 'pb' ? 'ਏਕੀਕ੍ਰਿਤ ਪਾਠ ਤੇ ਐਪ ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'Unified Reading & App Settings' : 'एकीकृत पठन एवं ऐप सेटिंग्स'}
               aria-label={language === 'pb' ? 'ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'Settings' : 'सेटिंग्स'}
             >
-              <Settings size={17} />
-            </button>
-          </div>
-        </div>
-      </div>
+ <Settings size={17} />
+ </button>
+ </div>
+ </div>
+ </div>
       )}
 
       {/* Main Content Area */}
-      <div className={`transition-all duration-300 ${viewMode === 'selection' ? 'p-4 sm:p-6' : 'p-0'}`}>
+ <div className={`transition-all duration-300 ${viewMode === 'selection' ? 'p-4 sm:p-6' : 'p-0'}`}>
         {viewMode === 'selection' ? (
           /* ========================================================================= */
           /* SELECTION VIEW: Index First with V-shape Collapsible Controls             */
           /* ========================================================================= */
-          <div className="w-full mx-auto space-y-6">
+ <div className="w-full mx-auto space-y-6">
 
             {/* COLLAPSIBLE OVERVIEW CARD ("ग्रंथ परिचय एवं नित्य पाठ महत्व") */}
-            <div
+ <div
               style={{
                 backgroundColor: theme.cardBg,
                 borderColor: theme.accentGold,
@@ -3186,21 +3185,21 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
               }}
               className="border-2 rounded-3xl p-4 sm:p-5 shadow-sm backdrop-blur-md transition-all space-y-3"
             >
-              <div className="flex items-center justify-between gap-3 cursor-pointer" onClick={() => setShowNitnemOverview(!showNitnemOverview)}>
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-700 dark:text-amber-300 font-bold shrink-0">
+ <div className="flex items-center justify-between gap-3 cursor-pointer" onClick={() => setShowNitnemOverview(!showNitnemOverview)}>
+ <div className="flex items-center gap-2.5">
+ <div className="w-9 h-9 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-700 dark:text-amber-300 font-bold shrink-0">
                     📜
-                  </div>
-                  <div>
-                    <h3 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-sm sm:text-base">
+ </div>
+ <div>
+ <h3 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-sm sm:text-base">
                       {language === 'pb' ? 'ਗ੍ਰੰਥ ਪਰਿਚਯ ਅਤੇ ਨਿੱਤ ਪਾਠ ਮਹੱਤਵ' : language === 'en' ? 'Scripture Overview & Daily Path Importance' : 'ग्रंथ परिचय एवं नित्य पाठ महत्व'}
-                    </h3>
-                    <p style={{ color: theme.textSecondary }} className="text-xs font-serif">
+ </h3>
+ <p style={{ color: theme.textSecondary }} className="text-xs font-serif">
                       {language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ ਦਾ ਰੂਹਾਨੀ ਸਰੂਪ' : language === 'en' ? 'Spiritual essence of Nitnem Gutka Saheb' : 'सतगुरु कबीर साहेब नितनेम गुटका साहेब का पावन परिचय'}
-                    </p>
-                  </div>
-                </div>
-                <button
+ </p>
+ </div>
+ </div>
+ <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
@@ -3214,62 +3213,62 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                   }}
                   className="px-3.5 py-1.5 rounded-xl border text-xs font-serif font-black flex items-center gap-1.5 transition cursor-pointer shrink-0"
                 >
-                  <span>
+ <span>
                     {showNitnemOverview
                       ? (language === 'pb' ? 'ਛੁਪਾਓ' : language === 'en' ? 'Hide' : 'छुपाएं')
                       : (language === 'pb' ? 'ਵੇਖੋ' : language === 'en' ? 'Show' : 'देखें')}
-                  </span>
+ </span>
                   {showNitnemOverview ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-                </button>
-              </div>
+ </button>
+ </div>
 
               {showNitnemOverview && (
-                <div className="space-y-3 pt-3 border-t border-amber-500/20 text-xs sm:text-sm font-serif leading-relaxed animate-fadeIn">
-                  <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 space-y-1">
-                    <strong className="text-amber-900 dark:text-amber-300 font-bold block">
+ <div className="space-y-3 pt-3 border-t border-amber-500/20 text-xs sm:text-sm font-serif leading-relaxed animate-fadeIn">
+ <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 space-y-1">
+ <strong className="text-amber-900 dark:text-amber-300 font-bold block">
                       {language === 'pb' ? '੧. ਪਾਵਨ ਗ੍ਰੰਥ ਪਰਿਚਯ:' : language === 'en' ? '1. Sacred Granth Introduction:' : '१. पावन ग्रंथ परिचय:'}
-                    </strong>
-                    <p className="opacity-95">
+ </strong>
+ <p className="opacity-95">
                       {language === 'pb'
                         ? "'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ' ਸਾਧਕਾਂ ਦੇ ਰੋਜ਼ਾਨਾ ਰੂਹਾਨੀ ਅਨੁਸ਼ਾਸਨ (ਨਿੱਤ ਨੇਮ) ਅਤੇ ਵਿਸ਼ੇਸ਼ ਤਿਉਹਾਰਾਂ ਦੇ ਸਵਾਧਿਆਏ ਲਈ ਸੰਕਲਪਿਤ ਇੱਕ ਬੇਹੱਦ ਪਵਿੱਤਰ ਅਤੇ ਪ੍ਰਮਾਣਿਕ ਪਾਠ-ਸੰਗ੍ਰਹਿ ਹੈ।"
                         : language === 'en'
                         ? "'Satguru Kabir Saheb Nitnem Gutka Saheb' is a sacred, authentic scripture anthology compiled for practitioners' daily spiritual discipline (Nitya Niyam) and auspicious scriptural study."
                         : "'सतगुरु कबीर साहेब नितनेम गुटका साहेब' साधकों के दैनिक आध्यात्मिक अनुशासन (नित्य नियम) और विशेष पर्वों के स्वाध्याय के लिए संकलित एक अत्यंत पावन और प्रमाणिक पाठ-संग्रह है।"}
-                    </p>
-                  </div>
+ </p>
+ </div>
 
-                  <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 space-y-1">
-                    <strong className="text-amber-900 dark:text-amber-300 font-bold block">
+ <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 space-y-1">
+ <strong className="text-amber-900 dark:text-amber-300 font-bold block">
                       {language === 'pb' ? '੨. ਆਤਮਿਕ ਮਹੱਤਵ (ਇੱਕ ਸਤਯਨਾਮ):' : language === 'en' ? '2. Spiritual Significance (One Satyanaam):' : '२. आध्यात्मिक महत्व (एक सत्यनाम):'}
-                    </strong>
-                    <p className="opacity-95">
+ </strong>
+ <p className="opacity-95">
                       {language === 'pb'
                         ? "ਜਿਸ ਤਰ੍ਹਾਂ ਸਰੀਰ ਲਈ ਰੋਜ਼ਾਨਾ ਭੋਜਨ ਜ਼ਰੂਰੀ ਹੈ, ਉਸੇ ਤਰ੍ਹਾਂ ਆਤਮਾ ਦੀ ਸ਼ੁੱਧੀ, ਮਾਨਸਿਕ ਸ਼ਾਂਤੀ ਅਤੇ ਦਿਨ ਭਰ 'ਸਤਯਨਾਮ' ਨਾਲ ਜੁੜੇ ਰਹਿਣ ਲਈ ਪ੍ਰਭਾਤ, ਸੰਧਿਆ ਤੇ ਨਿੱਤ ਗਾਇਤਰੀ ਪਾਠ ਲਾਜ਼ਮੀ ਹਨ।"
                         : language === 'en'
                         ? "Just as daily food is essential for the physical body, morning, evening, and regular Gayatri recitations are indispensable for soul purification, inner peace, and constant remembrance of 'Satyanaam'."
                         : "जिस प्रकार शरीर के लिए प्रतिदिन भोजन आवश्यक है, उसी प्रकार आत्मा की शुद्धि, मानसिक शांति और दिन भर 'सत्यनाम' से जुड़े रहने के लिए प्रातः, संध्या व नित्य गायत्री पाठ अनिवार्य है।"}
-                    </p>
-                  </div>
+ </p>
+ </div>
 
-                  <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 space-y-1">
-                    <strong className="text-amber-900 dark:text-amber-300 font-bold block">
+ <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 space-y-1">
+ <strong className="text-amber-900 dark:text-amber-300 font-bold block">
                       {language === 'pb' ? '੩. ਸੰਪੂਰਨ ੭-ਖੰਡੀਏ ਵਿਵਸਥਾ:' : language === 'en' ? '3. Complete 7-Section Architecture:' : '३. संपूर्ण ७-खंडीय व्यवस्था:'}
-                    </strong>
-                    <p className="opacity-95">
+ </strong>
+ <p className="opacity-95">
                       {language === 'pb'
                         ? "ਇਸ ਵਿੱਚ ਪ੍ਰਭਾਤ ਅਤੇ ਸੰਧਿਆ ਦੇ ਨਿੱਤ ਪਾਠਾਂ ਦੇ ਨਾਲ-ਨਾਲ ਪੰਜੇ ਗਾਇਤਰੀਆਂ, ਪੂਨੋ ਮਹਾਤਮਯ, ਸਤਗੁਰੂ ਕਬੀਰ ਚਾਲੀਸਾ, ਬਾਰਹਮਾਸੀ ਅਤੇ ਤੀਸਾ ਯੰਤਰ ਇੱਕੋ ਪ੍ਰਮਾਣਿਕ ਕ੍ਰਮ ਵਿੱਚ ਵਿਵਸਥਿਤ ਹਨ।"
                         : language === 'en'
                         ? "It features morning and evening daily paths alongside all five Gayatris, Poono Mahatmya, Satguru Kabir Chalisa, Baramasi, and Teesa Yantra in one authentic sequential order."
                         : "इसमें प्रातः और संध्या के नित्य पाठों के साथ-साथ पाँचों गायत्री, पूनो महात्म्य, सतगुरु कबीर चालीसा, बारहमासी और तीसा यंत्र एक ही प्रमाणिक क्रम में व्यवस्थित हैं।"}
-                    </p>
-                  </div>
-                </div>
+ </p>
+ </div>
+ </div>
               )}
-            </div>
+ </div>
 
             {/* 1. SMART TIME & PURNIMA RECOMMENDATION + DAILY HAZIRI STATUS */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
-              <div
+ <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+ <div
                 style={{
                   backgroundColor: theme.cardBg,
                   borderColor: theme.accentGold,
@@ -3277,38 +3276,38 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                 }}
                 className="lg:col-span-2 border-2 rounded-3xl p-4 sm:p-5 shadow-md backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
-                <div className="space-y-1.5 min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span
+ <div className="space-y-1.5 min-w-0">
+ <div className="flex flex-wrap items-center gap-2">
+ <span
                       style={{
                         backgroundColor: theme.buttonPrimaryBg,
                         color: theme.buttonPrimaryText,
                       }}
                       className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[0.6875rem] font-bold font-serif whitespace-nowrap shadow-2xs"
                     >
-                      <Sparkles size={12} />
+ <Sparkles size={12} />
                       {smartRecommendation.badge[language] || smartRecommendation.badge.hi}
-                    </span>
+ </span>
                     {haziriMarkedToday && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35 text-[0.6875rem] font-bold font-serif whitespace-nowrap">
-                        <CheckCircle2 size={12} />
+ <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35 text-[0.6875rem] font-bold font-serif whitespace-nowrap">
+ <CheckCircle2 size={12} />
                         {language === 'pb'
                           ? `ਅੱਜ ਦੀ ਹਾਜ਼ਰੀ ਪੂਰੀ (${haziriStreak} ਦਿਨ)`
                           : language === 'en'
                           ? `Today's Haziri Done (${haziriStreak}d Streak)`
                           : `आज की हाज़िरी पूर्ण (${haziriStreak} दिन)`}
-                      </span>
+ </span>
                     )}
-                  </div>
-                  <h3 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-base sm:text-xl leading-snug">
+ </div>
+ <h3 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-base sm:text-xl leading-snug">
                     {smartRecommendation.title[language] || smartRecommendation.title.hi}
-                  </h3>
-                  <p style={{ color: theme.textSecondary }} className="text-xs sm:text-sm font-serif leading-relaxed">
+ </h3>
+ <p style={{ color: theme.textSecondary }} className="text-xs sm:text-sm font-serif leading-relaxed">
                     {smartRecommendation.subtitle[language] || smartRecommendation.subtitle.hi}
-                  </p>
-                </div>
+ </p>
+ </div>
 
-                <button
+ <button
                   type="button"
                   onClick={() => {
                     sacredHaptics.lightTap();
@@ -3322,28 +3321,28 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                   }}
                   className="min-h-[44px] px-4 py-2.5 rounded-2xl font-serif font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-md hover:opacity-95 transition active:scale-95 cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  <BookOpen size={16} />
-                  <span>
+ <BookOpen size={16} />
+ <span>
                     {language === 'pb' ? 'ਹੁਣੇ ਪਾਠ ਕਰੋ' : language === 'en' ? 'Start Suggested Path' : 'अभी पाठ आरंभ करें'}
-                  </span>
-                  <ChevronRight size={16} />
-                </button>
-              </div>
+ </span>
+ <ChevronRight size={16} />
+ </button>
+ </div>
 
               {smartRecommendation.isPurnimaToday ? (
-                <div className="bg-gradient-to-br from-indigo-950/92 via-amber-950/90 to-amber-900/90 backdrop-blur-md text-amber-50 border-2 border-amber-400/70 rounded-3xl p-4 sm:p-5 shadow-md flex flex-col justify-between gap-3">
-                  <div className="space-y-1">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[0.6875rem] font-black font-serif whitespace-nowrap">
+ <div className="bg-gradient-to-br from-indigo-950/92 via-amber-950/90 to-amber-900/90 backdrop-blur-md text-amber-50 border-2 border-amber-400/70 rounded-3xl p-4 sm:p-5 shadow-md flex flex-col justify-between gap-3">
+ <div className="space-y-1">
+ <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[0.6875rem] font-black font-serif whitespace-nowrap">
                       🌕 {language === 'pb' ? 'ਪੂਰਨਮਾਸ਼ੀ ਵਿਸ਼ੇਸ਼' : language === 'en' ? 'Purnima Special' : 'पूर्णिमा विशेष'}
-                    </span>
-                    <h4 className="font-serif font-black text-base text-amber-100">
+ </span>
+ <h4 className="font-serif font-black text-base text-amber-100">
                       {language === 'pb' ? '੪. ਪੂਨੋ ਮਹਾਤਮਯ ਪਾਠ' : language === 'en' ? '4. Poono Mahatmya Path' : '४. पूनो महात्म्य पाठ'}
-                    </h4>
-                    <p className="text-xs font-serif text-amber-100/90">
+ </h4>
+ <p className="text-xs font-serif text-amber-100/90">
                       {smartRecommendation.purnimaTitle?.[language] || smartRecommendation.purnimaTitle?.hi}
-                    </p>
-                  </div>
-                  <button
+ </p>
+ </div>
+ <button
                     type="button"
                     onClick={() => {
                       sacredHaptics.lightTap();
@@ -3353,12 +3352,12 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                     }}
                     className="min-h-[44px] w-full px-4 py-2 rounded-2xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-serif font-black text-xs flex items-center justify-center gap-1.5 shadow-sm transition cursor-pointer whitespace-nowrap"
                   >
-                    <span>{language === 'pb' ? 'ਪੂਨੋ ਪਾਠ ਖੋਲ੍ਹੋ' : language === 'en' ? 'Open Poono Mahatmya' : 'पूनो महात्म्य खोलें'}</span>
-                    <ChevronRight size={15} />
-                  </button>
-                </div>
+ <span>{language === 'pb' ? 'ਪੂਨੋ ਪਾਠ ਖੋਲ੍ਹੋ' : language === 'en' ? 'Open Poono Mahatmya' : 'पूनो महात्म्य खोलें'}</span>
+ <ChevronRight size={15} />
+ </button>
+ </div>
               ) : (
-                <button
+ <button
                   type="button"
                   id="nitnem-haziri-sankalp-card"
                   onClick={() => {
@@ -3373,80 +3372,80 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                   }}
                   className="border-2 rounded-3xl p-4 sm:p-5 shadow-sm backdrop-blur-md flex flex-col justify-between gap-3 text-left cursor-pointer hover:border-amber-500/70 hover:shadow-md active:scale-[0.99] transition-all w-full"
                 >
-                  <div className="space-y-1">
-                    <span style={{ color: theme.accentGold }} className="text-[0.6875rem] font-mono font-bold uppercase tracking-wider block">
+ <div className="space-y-1">
+ <span style={{ color: theme.accentGold }} className="text-[0.6875rem] font-mono font-bold uppercase tracking-wider block">
                       {language === 'pb' ? 'ਸਤਗੁਰੂ ਨਿਤਨੇਮ ਗੁਟਕਾ' : language === 'en' ? 'Complete 7-Section Gutka' : 'सम्पूर्ण ७ खंड गुटका साहेब'}
-                    </span>
-                    <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-sm sm:text-base">
+ </span>
+ <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-sm sm:text-base">
                       {haziriMarkedToday
                         ? (language === 'pb' ? 'ਅੱਜ ਦਾ ਨਿਤਨੇਮ ਸੰਪੰਨ' : language === 'en' ? 'Daily Swadhyay Marked' : 'आज का नित्य नियम पूर्ण')
                         : (language === 'pb' ? 'ਨਿਤਨੇਮ ਹਾਜ਼ਰੀ ਬਾਕੀ' : language === 'en' ? 'Daily Nitnem Pending' : 'नितनेम हाज़िरी संकल्प')}
-                    </h4>
-                    <p style={{ color: theme.textSecondary }} className="text-xs font-serif leading-relaxed">
+ </h4>
+ <p style={{ color: theme.textSecondary }} className="text-xs font-serif leading-relaxed">
                       {language === 'pb'
                         ? 'ਪਾਠ ਦੇ ਅੰਤ ਵਿਚ ਆਪਣੀ ਨਿਤਨੇਮ ਹਾਜ਼ਰੀ ਦਰਜ ਕਰੋ।'
                         : language === 'en'
                         ? 'Complete any path to record your daily Haziri & petal blessing.'
                         : 'किसी भी प्रमुख पाठ की समाप्ति पर पावन हाज़िरी दर्ज करें।'}
-                    </p>
-                  </div>
-                  <div style={{ color: theme.accentGold, borderColor: theme.cardBorder }} className="flex items-center justify-between gap-2 text-xs font-serif font-bold pt-2 border-t w-full">
-                    <span className="min-w-0 truncate">🔥 {haziriStreak} {language === 'pb' ? 'ਦਿਨ ਲੜੀ' : language === 'en' ? 'Day Streak' : 'दिन निरंतर'}</span>
-                    <span className="inline-flex items-center gap-1 underline decoration-dotted shrink-0 whitespace-nowrap">
+ </p>
+ </div>
+ <div style={{ color: theme.accentGold, borderColor: theme.cardBorder }} className="flex items-center justify-between gap-2 text-xs font-serif font-bold pt-2 border-t w-full">
+ <span className="min-w-0 truncate">🔥 {haziriStreak} {language === 'pb' ? 'ਦਿਨ ਲੜੀ' : language === 'en' ? 'Day Streak' : 'दिन निरंतर'}</span>
+ <span className="inline-flex items-center gap-1 underline decoration-dotted shrink-0 whitespace-nowrap">
                       {haziriMarkedToday ? (
-                        <span className="inline-flex items-center gap-1">
-                          <BandagiHandsRoseIcon size={15} />
-                          <span>✓</span>
-                        </span>
+ <span className="inline-flex items-center gap-1">
+ <BandagiHandsRoseIcon size={15} />
+ <span>✓</span>
+ </span>
                       ) : (
                         language === 'pb' ? 'ਖੋਲ੍ਹੋ' : language === 'en' ? 'Open' : 'खोलें'
                       )}{' '}
                       →
-                    </span>
-                  </div>
-                </button>
+ </span>
+ </div>
+ </button>
               )}
-            </div>
+ </div>
 
             {/* 2. MASTER INDEX HEADER BAR (पावन अनुक्रमणिका व सूची) WITH V-SHAPE TOGGLE */}
-            <div
+ <div
               id="nitnem-master-index-section"
               className="bg-gradient-to-r from-[#7C1D00]/95 via-[#8B2500]/95 to-[#9A3412]/95 backdrop-blur-md text-white rounded-3xl p-4 sm:p-5 shadow-lg space-y-3 border border-amber-300/25 scroll-mt-20"
             >
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-xs flex items-center justify-center font-serif font-black text-lg text-amber-100 shadow-inner">
+ <div className="flex flex-wrap items-center justify-between gap-3">
+ <div className="flex items-center gap-3">
+ <div className="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-xs flex items-center justify-center font-serif font-black text-lg text-amber-100 shadow-inner">
                     📖
-                  </div>
-                  <div>
-                    <h2 className="font-serif font-black text-base sm:text-2xl text-white leading-tight">
+ </div>
+ <div>
+ <h2 className="font-serif font-black text-base sm:text-2xl text-white leading-tight">
                       {language === 'pb' ? 'ਪਾਵਨ ਨਿਤਨੇਮ ਅਨੁਕ੍ਰਮਣਿਕਾ ਤੇ ਸੂਚੀ' : language === 'en' ? 'Sacred Nitnem Index & Chapters' : 'पावन नितनेम अनुक्रमणिका व सूची'}
-                    </h2>
-                    <p className="text-xs text-amber-100 font-serif">
+ </h2>
+ <p className="text-xs text-amber-100 font-serif">
                       {language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ (੭ ਭਾਗ)' : language === 'en' ? 'Satguru Kabir Saheb Nitnem Gutka Saheb (7 Sacred Sections)' : 'सतगुरु कबीर साहेब नितनेम गुटका साहेब (७ पावन खंड)'}
-                    </p>
-                  </div>
-                </div>
+ </p>
+ </div>
+ </div>
 
-                <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
+ <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
                   {/* Collapse / Expand All Button */}
                   {!isIndexSectionCollapsed && (
-                    <button
+ <button
                       type="button"
                       onClick={toggleAllIndexSections}
                       className="min-h-[40px] sm:min-h-[44px] px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white border border-white/30 text-xs font-bold font-serif transition cursor-pointer shadow-2xs flex items-center gap-1.5 whitespace-nowrap"
                       title={language === 'pb' ? 'ਸਾਰੇ ਅਧਿਆਇ ਖੋਲ੍ਹੋ/ਸਮੇਟੋ' : language === 'en' ? 'Toggle All Chapters' : 'सभी अध्याय खोलें/समेटें'}
                     >
-                      <span>
+ <span>
                         {filteredGranthSuchi.every((s) => collapsedIndexSections[s.sectionId])
                           ? (language === 'pb' ? 'ਸਾਰੇ ਖੋਲ੍ਹੋ' : language === 'en' ? 'Expand All' : 'सभी खोलें')
                           : (language === 'pb' ? 'ਸਾਰੇ ਸਮੇਟੋ' : language === 'en' ? 'Collapse All' : 'सभी समेटें')}
-                      </span>
-                    </button>
+ </span>
+ </button>
                   )}
 
                   {/* V-Shape Master Index Section Toggle (अनुक्रमणिका बंद करें / खोलें) */}
-                  <button
+ <button
                     type="button"
                     onClick={() => {
                       sacredHaptics.lightTap();
@@ -3460,29 +3459,29 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                     }
                   >
                     {isIndexSectionCollapsed ? (
-                      <>
-                        <ChevronDown className="w-4 h-4 text-[#8B2500] animate-bounce shrink-0" />
-                        <span>{language === 'pb' ? 'ਅਨੁਕ੍ਰਮਣਿਕਾ ਖੋਲ੍ਹੋ' : language === 'en' ? 'Show Index' : 'अनुक्रमणिका खोलें'}</span>
-                      </>
+ <>
+ <ChevronDown className="w-4 h-4 text-[#8B2500] animate-bounce shrink-0" />
+ <span>{language === 'pb' ? 'ਅਨੁਕ੍ਰਮਣਿਕਾ ਖੋਲ੍ਹੋ' : language === 'en' ? 'Show Index' : 'अनुक्रमणिका खोलें'}</span>
+ </>
                     ) : (
-                      <>
-                        <ChevronUp className="w-4 h-4 text-[#8B2500] shrink-0" />
-                        <span>{language === 'pb' ? 'ਅਨੁਕ੍ਰਮਣਿਕਾ ਬੰਦ ਕਰੋ' : language === 'en' ? 'Hide Index' : 'अनुक्रमणिका बंद करें'}</span>
-                      </>
+ <>
+ <ChevronUp className="w-4 h-4 text-[#8B2500] shrink-0" />
+ <span>{language === 'pb' ? 'ਅਨੁਕ੍ਰਮਣਿਕਾ ਬੰਦ ਕਰੋ' : language === 'en' ? 'Hide Index' : 'अनुक्रमणिका बंद करें'}</span>
+ </>
                     )}
-                  </button>
-                </div>
-              </div>
+ </button>
+ </div>
+ </div>
 
               {/* Category Tabs in Selection View (Visible when Index is open) */}
               {!isIndexSectionCollapsed && (
-                <div className="flex items-center gap-1.5 overflow-x-auto pt-2 pb-1 scrollbar-hide border-t border-white/20">
+ <div className="flex items-center gap-1.5 overflow-x-auto pt-2 pb-1 scrollbar-hide border-t border-white/20">
                   {MAJOR_GRANTH_CATEGORIES.map((cat) => {
                     const isSmartSuggestedCat =
                       cat.id === smartRecommendation.primaryCategoryId ||
                       (smartRecommendation.isPurnimaToday && cat.id === 'poonam-mahatmya');
                     return (
-                      <button
+ <button
                         key={cat.id}
                         type="button"
                         onClick={() => handleSelectCategory(cat.id)}
@@ -3495,17 +3494,17 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                         }`}
                       >
                         {isSmartSuggestedCat && <span>{cat.id === 'poonam-mahatmya' ? '🌕' : '✨'}</span>}
-                        <span>{cat.title[language] || cat.title.hi}</span>
-                      </button>
+ <span>{cat.title[language] || cat.title.hi}</span>
+ </button>
                     );
                   })}
-                </div>
+ </div>
               )}
-            </div>
+ </div>
 
             {/* 3. STRICT 7-SECTION INDEX FROM src/data/nitnem_master_index.json */}
             {!isIndexSectionCollapsed && (
-              <div className="space-y-4">
+ <div className="space-y-4">
                 {filteredGranthSuchi.map((section: CanonicalMasterSection) => {
                   const sectionTitle = section.title[language] || section.title.hi;
                   const majorCatId = MASTER_SECTION_TO_CAT_ID[section.sectionId] || 'prabhat-path';
@@ -3528,7 +3527,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                   };
 
                   return (
-                    <div
+ <div
                       key={section.sectionId}
                       style={{
                         backgroundColor: theme.cardBg,
@@ -3540,12 +3539,12 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                       }`}
                     >
                       {/* Section Main Header with V-Shape Chevron Toggle */}
-                      <div style={{ borderColor: theme.cardBorder }} className="flex items-center justify-between gap-2 border-b pb-2.5">
-                        <div
+ <div style={{ borderColor: theme.cardBorder }} className="flex items-center justify-between gap-2 border-b pb-2.5">
+ <div
                           onClick={() => toggleSingleIndexSection(section.sectionId)}
                           className="flex items-center gap-3 cursor-pointer group min-w-0 flex-1 pr-2"
                         >
-                          <div
+ <div
                             style={{
                               backgroundColor: theme.buttonPrimaryBg,
                               color: theme.buttonPrimaryText,
@@ -3553,30 +3552,30 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                             className="w-10 h-10 rounded-2xl flex items-center justify-center font-serif font-black text-sm shadow-xs shrink-0 group-hover:scale-105 transition-transform"
                           >
                             {section.sectionNumber}
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <h3 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-base sm:text-lg leading-snug line-clamp-2 transition-colors">
+ </div>
+ <div className="min-w-0 flex-1">
+ <div className="flex items-center gap-2 flex-wrap">
+ <h3 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-base sm:text-lg leading-snug line-clamp-2 transition-colors">
                                 {sectionTitle}
-                              </h3>
+ </h3>
                               {isRecommendedSec && (
-                                <span
+ <span
                                   style={{ backgroundColor: theme.stepActiveBg, color: theme.sacredMaroon, borderColor: theme.accentGold }}
                                   className="px-2 py-0.5 rounded-full border text-[0.625rem] font-bold font-serif whitespace-nowrap"
                                 >
                                   ✨ {language === 'pb' ? 'ਨਿਰਧਾਰਤ ਪਾਠ' : language === 'en' ? 'Recommended Now' : 'अभी निर्धारित'}
-                                </span>
+ </span>
                               )}
                               {isPurnimaSec && (
-                                <span
+ <span
                                   style={{ backgroundColor: theme.accentGoldLight, color: theme.sacredMaroon, borderColor: theme.accentGold }}
                                   className="px-2 py-0.5 rounded-full border text-[0.625rem] font-bold font-serif whitespace-nowrap"
                                 >
                                   🌕 {language === 'pb' ? 'ਪੂਰਨਮਾਸ਼ੀ' : language === 'en' ? 'Purnima Today' : 'पूर्णिमा विशेष'}
-                                </span>
+ </span>
                               )}
-                            </div>
-                            <span style={{ color: theme.textSecondary }} className="text-[0.6875rem] font-mono block truncate">
+ </div>
+ <span style={{ color: theme.textSecondary }} className="text-[0.6875rem] font-mono block truncate">
                               {totalChaptersCount > 1
                                 ? (language === 'pb'
                                     ? `${totalChaptersCount} ਅਧਿਆਇ / ਪਾਠ`
@@ -3584,12 +3583,12 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                     ? `${totalChaptersCount} Chapters`
                                     : `${totalChaptersCount} अध्याय / पाठ`)
                                 : (language === 'pb' ? 'ਸੰਪੂਰਨ ਪਾਠ' : language === 'en' ? 'Complete Recitation' : 'सम्पूर्ण पाठ')}
-                            </span>
-                          </div>
-                        </div>
+ </span>
+ </div>
+ </div>
 
-                        <div className="flex items-center gap-2 shrink-0">
-                          <button
+ <div className="flex items-center gap-2 shrink-0">
+ <button
                             type="button"
                             onClick={() => {
                               const firstTarget = getFirstLeafId(section.chapters[0]);
@@ -3604,14 +3603,14 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                             }}
                             className="min-h-[44px] px-3 py-1.5 rounded-xl font-serif font-bold text-xs flex items-center gap-1.5 shadow-sm hover:opacity-95 transition cursor-pointer whitespace-nowrap"
                           >
-                            <BookOpen size={14} />
-                            <span className="hidden sm:inline">
+ <BookOpen size={14} />
+ <span className="hidden sm:inline">
                               {language === 'pb' ? 'ਪਾਠ ਸ਼ੁਰੂ ਕਰੋ' : language === 'en' ? 'Start Path' : 'पाठ आरंभ'}
-                            </span>
-                          </button>
+ </span>
+ </button>
 
                           {/* V-Shape Individual Section Collapse Button */}
-                          <button
+ <button
                             type="button"
                             onClick={() => toggleSingleIndexSection(section.sectionId)}
                             style={{
@@ -3624,24 +3623,24 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                             aria-label="Toggle Section"
                           >
                             {isSecCollapsed ? (
-                              <ChevronDown size={18} />
+ <ChevronDown size={18} />
                             ) : (
-                              <ChevronUp size={18} />
+ <ChevronUp size={18} />
                             )}
-                          </button>
-                        </div>
-                      </div>
+ </button>
+ </div>
+ </div>
 
                       {/* Strict Master Index Chapters & Grouped Sub-Chapters */}
                       {!isSecCollapsed && (
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1">
+ <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1">
                           {section.chapters.map((ch: CanonicalMasterChapter) => {
                             const chapterTitle = ch.title[language] || ch.title.hi;
                             const hasSubs = Boolean(ch.subChapters && ch.subChapters.length > 0);
 
                             if (hasSubs && ch.subChapters) {
                               return (
-                                <div
+ <div
                                   key={`${section.sectionId}-${ch.id}`}
                                   style={{
                                     backgroundColor: theme.bgSecondary,
@@ -3650,9 +3649,9 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                   }}
                                   className="rounded-2xl p-3 flex flex-col gap-2 border backdrop-blur-sm shadow-2xs md:col-span-2 lg:col-span-3"
                                 >
-                                  <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-amber-500/15">
-                                    <div className="flex items-center gap-2.5 min-w-0">
-                                      <span
+ <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-amber-500/15">
+ <div className="flex items-center gap-2.5 min-w-0">
+ <span
                                         style={{
                                           backgroundColor: theme.stepActiveBg,
                                           color: theme.sacredMaroon,
@@ -3661,23 +3660,23 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                         className="text-[0.6875rem] font-mono font-bold px-2 py-0.5 rounded-lg border shrink-0"
                                       >
                                         {ch.order}
-                                      </span>
-                                      <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-xs sm:text-sm leading-snug truncate">
+ </span>
+ <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-xs sm:text-sm leading-snug truncate">
                                         {chapterTitle}
-                                      </h4>
-                                    </div>
-                                    <span style={{ color: theme.textSecondary }} className="text-[0.625rem] font-mono font-bold shrink-0">
+ </h4>
+ </div>
+ <span style={{ color: theme.textSecondary }} className="text-[0.625rem] font-mono font-bold shrink-0">
                                       {ch.subChapters.length} {language === 'pb' ? 'ਉਪ-ਪਾਠ' : language === 'en' ? 'Parts' : 'भाग'}
-                                    </span>
-                                  </div>
+ </span>
+ </div>
 
-                                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                                     {ch.subChapters.map((sub: CanonicalMasterSubChapter) => {
                                       const subLive = liveById.get(sub.id);
                                       const subTitle = sub.title[language] || sub.title.hi;
                                       const subVerseCount = subLive?.verses?.length || 0;
                                       return (
-                                        <div
+ <div
                                           key={sub.id}
                                           onClick={() => {
                                             handleSelectSection(sub.id);
@@ -3690,18 +3689,18 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                           }}
                                           className="rounded-xl p-2.5 flex items-center justify-between gap-2 transition-all group cursor-pointer border hover:border-amber-500/60 shadow-2xs"
                                         >
-                                          <div className="min-w-0 flex-1">
-                                            <h5 style={{ color: theme.textPrimary }} className="font-serif font-bold text-xs leading-snug line-clamp-2">
+ <div className="min-w-0 flex-1">
+ <h5 style={{ color: theme.textPrimary }} className="font-serif font-bold text-xs leading-snug line-clamp-2">
                                               {subTitle}
-                                            </h5>
+ </h5>
                                             {subVerseCount > 0 && (
-                                              <p style={{ color: theme.accentGold }} className="text-[0.625rem] font-mono font-bold truncate mt-0.5">
+ <p style={{ color: theme.accentGold }} className="text-[0.625rem] font-mono font-bold truncate mt-0.5">
                                                 ✓ {subVerseCount} {rt.pad}
-                                              </p>
+ </p>
                                             )}
-                                          </div>
-                                          <div className="flex items-center gap-1 shrink-0">
-                                            <button
+ </div>
+ <div className="flex items-center gap-1 shrink-0">
+ <button
                                               type="button"
                                               onClick={async (e) => {
                                                 e.stopPropagation();
@@ -3720,15 +3719,15 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                               title={language === 'pb' ? 'ਸੁਣੋ' : language === 'en' ? 'Listen' : 'श्रवण'}
                                               aria-label={`Play ${subTitle}`}
                                             >
-                                              <Play size={12} className="ml-0.5" />
-                                            </button>
-                                            <ChevronRight size={14} style={{ color: theme.accentGold }} className="group-hover:translate-x-0.5 transition-transform" />
-                                          </div>
-                                        </div>
+ <Play size={12} className="ml-0.5" />
+ </button>
+ <ChevronRight size={14} style={{ color: theme.accentGold }} className="group-hover:translate-x-0.5 transition-transform" />
+ </div>
+ </div>
                                       );
                                     })}
-                                  </div>
-                                </div>
+ </div>
+ </div>
                               );
                             }
 
@@ -3738,7 +3737,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                               smartRecommendation.prahar === 'noon' && ch.id === 'gayatri-3';
 
                             return (
-                              <div
+ <div
                                 key={`${section.sectionId}-${ch.id}`}
                                 onClick={() => {
                                   handleSelectSection(ch.id);
@@ -3751,9 +3750,9 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                 }}
                                 className="rounded-2xl p-3 flex flex-col justify-between gap-2.5 transition-all group cursor-pointer border backdrop-blur-sm shadow-2xs hover:shadow-sm"
                               >
-                                <div className="flex items-center justify-between gap-2">
-                                  <div className="flex items-center gap-2.5 min-w-0 pr-1">
-                                    <span
+ <div className="flex items-center justify-between gap-2">
+ <div className="flex items-center gap-2.5 min-w-0 pr-1">
+ <span
                                       style={{
                                         backgroundColor: theme.stepActiveBg,
                                         color: theme.sacredMaroon,
@@ -3762,21 +3761,21 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                       className="text-[0.6875rem] font-mono font-bold px-2 py-0.5 rounded-lg border shrink-0"
                                     >
                                       {ch.order}
-                                    </span>
-                                    <div className="min-w-0">
-                                      <h4 style={{ color: theme.textPrimary }} className="font-serif font-bold text-xs sm:text-sm leading-snug line-clamp-2">
+ </span>
+ <div className="min-w-0">
+ <h4 style={{ color: theme.textPrimary }} className="font-serif font-bold text-xs sm:text-sm leading-snug line-clamp-2">
                                         {chapterTitle}
-                                      </h4>
+ </h4>
                                       {verseCount > 0 && (
-                                        <p style={{ color: theme.accentGold }} className="text-[0.625rem] font-mono font-bold truncate mt-0.5">
+ <p style={{ color: theme.accentGold }} className="text-[0.625rem] font-mono font-bold truncate mt-0.5">
                                           ✓ {verseCount} {rt.pad}
-                                        </p>
+ </p>
                                       )}
-                                    </div>
-                                  </div>
+ </div>
+ </div>
 
-                                  <div className="flex items-center gap-1 shrink-0">
-                                    <button
+ <div className="flex items-center gap-1 shrink-0">
+ <button
                                       type="button"
                                       onClick={async (e) => {
                                         e.stopPropagation();
@@ -3795,36 +3794,36 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                       title={language === 'pb' ? 'ਸੁਣੋ' : language === 'en' ? 'Listen' : 'श्रवण'}
                                       aria-label={`Play ${chapterTitle}`}
                                     >
-                                      <Play size={13} className="ml-0.5" />
-                                    </button>
-                                    <ChevronRight size={15} style={{ color: theme.accentGold }} className="group-hover:translate-x-0.5 transition-transform" />
-                                  </div>
-                                </div>
-                              </div>
+ <Play size={13} className="ml-0.5" />
+ </button>
+ <ChevronRight size={15} style={{ color: theme.accentGold }} className="group-hover:translate-x-0.5 transition-transform" />
+ </div>
+ </div>
+ </div>
                             );
                           })}
-                        </div>
+ </div>
                       )}
-                    </div>
+ </div>
                   );
                 })}
-              </div>
+ </div>
             )}
 
             {/* 3. QUICK SADHANA & SPECIAL PANTHIC VAULTS (PLACED BELOW INDEX) */}
-            <div style={{ borderColor: theme.cardBorder }} className="pt-3 border-t space-y-4">
-              <div className="flex items-center justify-between">
-                <h3 style={{ color: theme.sacredMaroon }} className="font-serif font-bold text-sm flex items-center gap-1.5">
-                  <Sparkles size={16} style={{ color: theme.accentGold }} />
-                  <span>{language === 'pb' ? 'ਤਵਰਿਤ ਸਾਧਨਾ ਤੇ ਪੰਥਕ ਸੇਵਾਵਾਂ' : language === 'en' ? 'Quick Sadhana & Panthic Vaults' : 'त्वरित साधना एवं पंथिक सेवाएं'}</span>
-                </h3>
-              </div>
+ <div style={{ borderColor: theme.cardBorder }} className="pt-3 border-t space-y-4">
+ <div className="flex items-center justify-between">
+ <h3 style={{ color: theme.sacredMaroon }} className="font-serif font-bold text-sm flex items-center gap-1.5">
+ <Sparkles size={16} style={{ color: theme.accentGold }} />
+ <span>{language === 'pb' ? 'ਤਵਰਿਤ ਸਾਧਨਾ ਤੇ ਪੰਥਕ ਸੇਵਾਵਾਂ' : language === 'en' ? 'Quick Sadhana & Panthic Vaults' : 'त्वरित साधना एवं पंथिक सेवाएं'}</span>
+ </h3>
+ </div>
 
               {/* Quick Sadhana Bar: Resume Last Read & Mala Counter */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {/* Last Read Resume Card */}
                 {lastReadPosition ? (
-                  <div
+ <div
                     onClick={handleResumeLastRead}
                     style={{
                       backgroundColor: theme.cardBg,
@@ -3833,29 +3832,29 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                     }}
                     className="border-2 rounded-3xl p-4 flex items-center justify-between cursor-pointer hover:shadow-md backdrop-blur-md transition shadow-xs group"
                   >
-                    <div className="flex items-center gap-3">
-                      <div
+ <div className="flex items-center gap-3">
+ <div
                         style={{
                           backgroundColor: theme.buttonPrimaryBg,
                           color: theme.buttonPrimaryText,
                         }}
                         className="w-10 h-10 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform"
                       >
-                        <BookmarkCheck size={20} />
-                      </div>
-                      <div>
-                        <span style={{ color: theme.accentGold }} className="text-[0.625rem] font-bold uppercase tracking-wider block">
+ <BookmarkCheck size={20} />
+ </div>
+ <div>
+ <span style={{ color: theme.accentGold }} className="text-[0.625rem] font-bold uppercase tracking-wider block">
                           {language === 'pb' ? 'ਪਿਛਲਾ ਪਾਠ ਜਾਰੀ ਰੱਖੋ' : language === 'en' ? 'Resume Last Read' : 'पिछला पाठ जारी रखें'}
-                        </span>
-                        <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-sm leading-snug line-clamp-2">
+ </span>
+ <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-sm leading-snug line-clamp-2">
                           {lastReadPosition.title} • {language === 'pb' ? `ਪੰਨਾ ${lastReadPosition.verseIndex + 1}` : language === 'en' ? `Page ${lastReadPosition.verseIndex + 1}` : `पृष्ठ ${lastReadPosition.verseIndex + 1}`}
-                        </h4>
-                      </div>
-                    </div>
-                    <ChevronRight size={18} style={{ color: theme.sacredMaroon }} className="group-hover:translate-x-1 transition-transform shrink-0" />
-                  </div>
+ </h4>
+ </div>
+ </div>
+ <ChevronRight size={18} style={{ color: theme.sacredMaroon }} className="group-hover:translate-x-1 transition-transform shrink-0" />
+ </div>
                 ) : (
-                  <div
+ <div
                     onClick={() => {
                       if (canonicalSections[0]?.id) {
                         handleSelectSection(canonicalSections[0].id);
@@ -3869,31 +3868,31 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                     }}
                     className="border-2 rounded-3xl p-4 flex items-center justify-between cursor-pointer hover:shadow-md backdrop-blur-md transition shadow-xs"
                   >
-                    <div className="flex items-center gap-3">
-                      <div
+ <div className="flex items-center gap-3">
+ <div
                         style={{
                           backgroundColor: theme.buttonPrimaryBg,
                           color: theme.buttonPrimaryText,
                         }}
                         className="w-10 h-10 rounded-2xl flex items-center justify-center"
                       >
-                        <BookOpen size={20} />
-                      </div>
-                      <div>
-                        <span style={{ color: theme.accentGold }} className="text-[0.625rem] font-bold uppercase tracking-wider block">
+ <BookOpen size={20} />
+ </div>
+ <div>
+ <span style={{ color: theme.accentGold }} className="text-[0.625rem] font-bold uppercase tracking-wider block">
                           {language === 'pb' ? 'ਅੰਮ੍ਰਿਤਵੇਲਾ ਨਿਤਨੇਮ' : language === 'en' ? 'Daily Nitnem' : 'अमृतवेला नितनेम'}
-                        </span>
-                        <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-sm">
+ </span>
+ <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-sm">
                           {canonicalSections[0]?.title[language] || canonicalSections[0]?.title.hi || localizedBookTitle}
-                        </h4>
-                      </div>
-                    </div>
-                    <ChevronRight size={18} style={{ color: theme.sacredMaroon }} className="shrink-0" />
-                  </div>
+ </h4>
+ </div>
+ </div>
+ <ChevronRight size={18} style={{ color: theme.sacredMaroon }} className="shrink-0" />
+ </div>
                 )}
 
                 {/* Digital Jaap Mala Quick Button */}
-                <div
+ <div
                   onClick={() => setShowMalaModal(true)}
                   style={{
                     backgroundColor: theme.cardBg,
@@ -3902,27 +3901,27 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                   }}
                   className="border-2 rounded-3xl p-4 flex items-center justify-between cursor-pointer hover:border-emerald-500 backdrop-blur-md transition shadow-xs group"
                 >
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-2xl bg-emerald-700 text-white flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
-                      <span className="text-xl">📿</span>
-                    </div>
-                    <div>
-                      <span className="text-[0.625rem] font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider block">
+ <div className="flex items-center gap-3">
+ <div className="w-10 h-10 rounded-2xl bg-emerald-700 text-white flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+ <span className="text-xl">✦</span>
+ </div>
+ <div>
+ <span className="text-[0.625rem] font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider block">
                         {language === 'pb' ? 'ਸਿਮਰਨ ਸਾਧਨਾ' : language === 'en' ? 'Simran Sadhana' : 'सिमरन साधना'}
-                      </span>
-                      <h4 style={{ color: theme.textPrimary }} className="font-serif font-black text-sm">
+ </span>
+ <h4 style={{ color: theme.textPrimary }} className="font-serif font-black text-sm">
                         {language === 'pb' ? 'ਜਾਪ ਮਾਲਾ ਕਾਊਂਟਰ (੧੦੮ ਮਣਕੇ)' : language === 'en' ? 'Jaap Mala Counter (108 Beads)' : 'जाप माला काउंटर (१०८ मनके)'}
-                      </h4>
-                    </div>
-                  </div>
-                  <ChevronRight size={18} className="text-emerald-700 dark:text-emerald-300 group-hover:translate-x-1 transition-transform shrink-0" />
-                </div>
-              </div>
+ </h4>
+ </div>
+ </div>
+ <ChevronRight size={18} className="text-emerald-700 dark:text-emerald-300 group-hover:translate-x-1 transition-transform shrink-0" />
+ </div>
+ </div>
 
               {/* Specialized Panthic Live Shortcuts: Acharya Parampara (Slot #40), Rehatnama (Slot #58) & Chouka-Aarti (Slot #22/#42) */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+ <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 {/* Slot #40 Shortcut: Acharya Parampara & Vansh Bayalis */}
-                <button
+ <button
                   type="button"
                   id="nitnem-acharya-parampara-shortcut"
                   onClick={() => {
@@ -3936,43 +3935,43 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                   }}
                   className="border-2 rounded-3xl p-4 flex items-center justify-between gap-3 cursor-pointer hover:border-amber-500/70 hover:shadow-md active:scale-[0.99] backdrop-blur-md transition-all shadow-xs group text-left w-full"
                 >
-                  <div className="flex items-center gap-3 min-w-0 flex-1">
-                    <div
+ <div className="flex items-center gap-3 min-w-0 flex-1">
+ <div
                       style={{
                         backgroundColor: theme.buttonPrimaryBg,
                         color: theme.buttonPrimaryText,
                       }}
                       className="w-10 h-10 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0"
                     >
-                      <span className="text-lg">👑</span>
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-sm leading-snug line-clamp-2">
+ <span className="text-lg">👑</span>
+ </div>
+ <div className="min-w-0 flex-1">
+ <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-sm leading-snug line-clamp-2">
                         {language === 'pb'
                           ? 'ਆਚਾਰੀਆ ਪਰੰਪਰਾ ਤੇ ਵੰਸ਼ ਬਿਆਲੀਸ'
                           : language === 'en'
                           ? 'Acharya Parampara & Vansh Bayalis'
                           : 'आचार्य परंपरा व वंश बयालीस'}
-                      </h4>
-                      <p style={{ color: theme.textSecondary }} className="text-xs font-serif font-semibold line-clamp-2 mt-0.5">
+ </h4>
+ <p style={{ color: theme.textSecondary }} className="text-xs font-serif font-semibold line-clamp-2 mt-0.5">
                         {language === 'pb'
                           ? `ਦਾਮਾਖੇੜਾ ਪਾਵਨ ਗੱਦੀ • ${liveVaultCounts.vansh} ਵੰਸ਼ (Slot #40)`
                           : language === 'en'
                           ? `Damakheda Gaddi • ${liveVaultCounts.vansh} Vansh (Slot #40)`
                           : `दामाखेड़ा पावन गद्दी • ${liveVaultCounts.vansh} वंश (Slot #40)`}
-                      </p>
-                    </div>
-                  </div>
-                  <span
+ </p>
+ </div>
+ </div>
+ <span
                     style={{ color: theme.accentGold }}
                     className="text-xs font-serif font-bold whitespace-nowrap underline decoration-dotted shrink-0"
                   >
                     {language === 'pb' ? 'ਖੋਲ੍ਹੋ' : language === 'en' ? 'Open' : 'खोलें'} →
-                  </span>
-                </button>
+ </span>
+ </button>
 
                 {/* Slot #58 Shortcut: Rehatnama (50 Rules) */}
-                <button
+ <button
                   type="button"
                   id="nitnem-rehatnama-shortcut"
                   onClick={() => {
@@ -3986,43 +3985,43 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                   }}
                   className="border-2 rounded-3xl p-4 flex items-center justify-between gap-3 cursor-pointer hover:border-amber-500/70 hover:shadow-md active:scale-[0.99] backdrop-blur-md transition-all shadow-xs group text-left w-full"
                 >
-                  <div className="flex items-center gap-3 min-w-0 flex-1">
-                    <div
+ <div className="flex items-center gap-3 min-w-0 flex-1">
+ <div
                       style={{
                         backgroundColor: theme.buttonPrimaryBg,
                         color: theme.buttonPrimaryText,
                       }}
                       className="w-10 h-10 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0"
                     >
-                      <span className="text-lg">📜</span>
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-sm leading-snug line-clamp-2">
+ <span className="text-lg">📜</span>
+ </div>
+ <div className="min-w-0 flex-1">
+ <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-sm leading-snug line-clamp-2">
                         {language === 'pb'
                           ? 'ਰਹਤਨਾਮਾ (੫੦ ਧਾਰਮਿਕ ਨਿਯਮ)'
                           : language === 'en'
                           ? 'Rehatnama (50 Religious Rules)'
                           : 'रहतनामा (50 धार्मिक नियम)'}
-                      </h4>
-                      <p style={{ color: theme.textSecondary }} className="text-xs font-serif font-semibold line-clamp-2 mt-0.5">
+ </h4>
+ <p style={{ color: theme.textSecondary }} className="text-xs font-serif font-semibold line-clamp-2 mt-0.5">
                         {language === 'pb'
                           ? `ਕਬੀਰ ਪੰਥ ਰਹਤ ਮਰਿਆਦਾ • ${liveVaultCounts.rehatnama} ਨਿਯਮ (Slot #58)`
                           : language === 'en'
                           ? `Kabir Panth Code • ${liveVaultCounts.rehatnama} Rules (Slot #58)`
                           : `कबीर पंथ रहत मर्यादा • ${liveVaultCounts.rehatnama} नियम (Slot #58)`}
-                      </p>
-                    </div>
-                  </div>
-                  <span
+ </p>
+ </div>
+ </div>
+ <span
                     style={{ color: theme.accentGold }}
                     className="text-xs font-serif font-bold whitespace-nowrap underline decoration-dotted shrink-0"
                   >
                     {language === 'pb' ? 'ਖੋਲ੍ਹੋ' : language === 'en' ? 'Open' : 'खोलें'} →
-                  </span>
-                </button>
+ </span>
+ </button>
 
                 {/* Slot #22/#42 Shortcut: Chouka-Aarti Vidhi & Satvik Niyam */}
-                <button
+ <button
                   type="button"
                   id="nitnem-chouka-aarti-card"
                   onClick={() => {
@@ -4036,63 +4035,63 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                   }}
                   className="border-2 rounded-3xl p-4 flex items-center justify-between gap-3 cursor-pointer hover:border-amber-500/70 hover:shadow-md active:scale-[0.99] backdrop-blur-md transition-all shadow-xs group text-left w-full"
                 >
-                  <div className="flex items-center gap-3 min-w-0 flex-1">
-                    <div
+ <div className="flex items-center gap-3 min-w-0 flex-1">
+ <div
                       style={{
                         backgroundColor: theme.buttonPrimaryBg,
                         color: theme.buttonPrimaryText,
                       }}
                       className="w-10 h-10 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0"
                     >
-                      <span className="text-lg">🪷</span>
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-sm leading-snug line-clamp-2">
+ <span className="text-lg">✦</span>
+ </div>
+ <div className="min-w-0 flex-1">
+ <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-sm leading-snug line-clamp-2">
                         {language === 'pb'
                           ? 'ਚੌਕਾ-ਆਰਤੀ: ਪਾਵਨ ਵਿਧੀ ਅਤੇ ਸਾਤਵਿਕ ਨਿਯਮ'
                           : language === 'en'
                           ? 'Chouka Aarti: Sacred Vidhi & Holy Rules'
                           : 'चौका-आरती: पावन विधि एवं सात्विक नियम'}
-                      </h4>
-                      <p style={{ color: theme.textSecondary }} className="text-xs font-serif font-semibold line-clamp-2 mt-0.5">
+ </h4>
+ <p style={{ color: theme.textSecondary }} className="text-xs font-serif font-semibold line-clamp-2 mt-0.5">
                         {language === 'pb'
                           ? 'ਪੰਥਕ ਮਰਿਆਦਾ ਤੇ ਚੌਕਾ-ਆਰਤੀ (Slot #22/#42)'
                           : language === 'en'
                           ? 'Panthic Maryada & Chouka Vidhi (Slot #22/#42)'
                           : 'पंथिक मर्यादा व चौका-आरती (Slot #22/#42)'}
-                      </p>
-                    </div>
-                  </div>
-                  <span
+ </p>
+ </div>
+ </div>
+ <span
                     style={{ color: theme.accentGold }}
                     className="text-xs font-serif font-bold whitespace-nowrap underline decoration-dotted shrink-0"
                   >
                     {language === 'pb' ? 'ਖੋਲ੍ਹੋ' : language === 'en' ? 'Open' : 'खोलें'} →
-                  </span>
-                </button>
-              </div>
-            </div>
-          </div>
+ </span>
+ </button>
+ </div>
+ </div>
+ </div>
         ) : (
           /* ========================================================================= */
           /* READING VIEW: Actual Text Content (100% Full Mobile Responsive Layout)    */
           /* ========================================================================= */
-          <div className="w-full max-w-6xl mx-auto px-1 sm:px-4 relative flex flex-col">
+ <div className="w-full max-w-6xl mx-auto px-1 sm:px-4 relative flex flex-col">
             
             {/* Divya Shvas Chakra overlay when active (Hidden in Zen Mode) */}
             {showBreathingGuide && !isZenMode && (
-              <div className="my-2 p-3 bg-amber-500/10 dark:bg-amber-500/5 rounded-3xl border-2 border-amber-400/50 flex flex-col items-center justify-center gap-2 animate-pulse shadow-sm shrink-0">
-                <h4 className="font-serif font-black text-xs text-amber-950 dark:text-amber-200">
+ <div className="my-2 p-3 bg-amber-500/10 dark:bg-amber-500/5 rounded-3xl border-2 border-amber-400/50 flex flex-col items-center justify-center gap-2 animate-pulse shadow-sm shrink-0">
+ <h4 className="font-serif font-black text-xs text-amber-950 dark:text-amber-200">
                   🌀 {language === 'pb' ? 'ਦਿਵਯ ਸ਼ਵਾਸ ਚੱਕਰ (ਪ੍ਰਾਣਾਯਾਮ ਸਾਧਨਾ)' : language === 'en' ? 'Divine Breathing Cycle' : 'दिव्य श्वास चक्र (प्राणायाम साधना)'}
-                </h4>
-                <div className="flex items-center gap-4">
+ </h4>
+ <div className="flex items-center gap-4">
                   {/* Outer circle */}
-                  <div className={`w-14 h-14 rounded-full border-4 border-amber-500 flex items-center justify-center transition-all duration-1000 ${
+ <div className={`w-14 h-14 rounded-full border-4 border-amber-500 flex items-center justify-center transition-all duration-1000 ${
                     breathPhase === 'inhale' ? 'scale-110 bg-amber-500/20' : 
                     breathPhase === 'hold' ? 'scale-110 bg-amber-500/40' : 
                     breathPhase === 'exhale' ? 'scale-95 bg-transparent' : 'scale-90 bg-black/10'
                   }`}>
-                    <span className="text-[0.5625rem] font-black uppercase text-amber-950 dark:text-amber-200">
+ <span className="text-[0.5625rem] font-black uppercase text-amber-950 dark:text-amber-200">
                       {breathPhase === 'inhale'
                         ? (language === 'pb' ? 'ਸੁਆਸ ਭਰੋ' : language === 'en' ? 'Inhale' : 'श्वास भरें')
                         : breathPhase === 'hold'
@@ -4100,9 +4099,9 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                         : breathPhase === 'exhale'
                         ? (language === 'pb' ? 'ਛੱਡੋ' : language === 'en' ? 'Exhale' : 'छोड़ें')
                         : (language === 'pb' ? 'ਬਾਹਰ ਰੋਕੋ' : language === 'en' ? 'Hold Out' : 'बाहर रोकें')}
-                    </span>
-                  </div>
-                  <p className="text-[0.6875rem] font-serif font-bold text-gray-700 dark:text-gray-300 max-w-md leading-relaxed text-left">
+ </span>
+ </div>
+ <p className="text-[0.6875rem] font-serif font-bold text-gray-700 dark:text-gray-300 max-w-md leading-relaxed text-left">
                     {breathPhase === 'inhale'
                       ? (language === 'pb' ? 'ਨਾਸਕਾ ਰਾਹੀਂ ਪਾਵਨ ਸੁਆਸ ਅੰਦਰ ਭਰੋ।' : language === 'en' ? 'Slowly inhale sacred breath.' : 'नासिका द्वारा पावन श्वास धीरे-धीरे अंदर भरें।')
                       : breathPhase === 'hold'
@@ -4110,14 +4109,14 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                       : breathPhase === 'exhale'
                       ? (language === 'pb' ? 'ਸੁਆਸ ਹੌਲੀ-ਹੌਲੀ ਬਾਹਰ ਛੱਡੋ।' : language === 'en' ? 'Slowly exhale breath.' : 'श्वास धीरे-धीरे बाहर छोड़ें।')
                       : (language === 'pb' ? 'ਸੁਆਸ ਬਾਹਰ ਰੋਕ ਕੇ ਸ਼ਾਂਤ ਚਿੱਤ ਹੋਵੋ।' : language === 'en' ? 'Hold breath out, tranquil mind.' : 'श्वास बाहर रोककर शांत चित्त हो जाएं।')}
-                  </p>
-                </div>
-              </div>
+ </p>
+ </div>
+ </div>
             )}
 
             {/* Scroll Area Start: Dedicated Smooth-Scroll Container with Gesture Support */}
             {!isPageFlipMode ? (
-              <motion.div 
+ <motion.div 
                 drag="x"
                 dragConstraints={{ left: 0, right: 0 }}
                 dragElastic={0.2}
@@ -4125,7 +4124,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                 className="flex flex-col w-full touch-pan-y"
               >
                 {/* The Smooth-Scroll Viewport */}
-                <div
+ <div
                   ref={smoothScrollRef}
                   id="nitnem-smooth-scroll-container"
                   onScroll={handleContainerScroll}
@@ -4139,7 +4138,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                     scrollSnapType: 'none',
                   }}
                 >
-                  <div className={`${
+ <div className={`${
                     isZenMode
                       ? 'max-w-3xl mx-auto space-y-4 pb-6 pt-3 sm:pt-4 px-3 sm:px-6'
                       : isPureVaniMode
@@ -4148,37 +4147,37 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                   }`}>
                     {/* Top Sacred Section Header Card */}
                     {isZenMode ? (
-                      <div
+ <div
                         id="nitnem-reading-top-header"
                         className="py-2 px-3 text-center"
                       >
-                        <h2 style={{ color: theme.sacredMaroon }} className="text-lg sm:text-2xl font-black font-serif">
+ <h2 style={{ color: theme.sacredMaroon }} className="text-lg sm:text-2xl font-black font-serif">
                           {currentSection.title[language] || currentSection.title.hi}
-                        </h2>
-                      </div>
+ </h2>
+ </div>
                     ) : isPureVaniMode ? (
-                      <div
+ <div
                         id="nitnem-reading-top-header"
                         className="py-3 px-4 border-b border-amber-500/25 text-center space-y-1"
                       >
-                        <p className="text-xs font-serif text-amber-800 dark:text-amber-300">
-                          <span>
+ <p className="text-xs font-serif text-amber-800 dark:text-amber-300">
+ <span>
                             {language === 'pb' ? 'ਸਿਰਫ਼ ਬਾਣੀ' : language === 'en' ? 'Pure Vani' : 'सिर्फ वाणी'}
-                          </span>
-                          <span aria-hidden="true"> · </span>
-                          <span className="tabular-nums">
+ </span>
+ <span aria-hidden="true"> · </span>
+ <span className="tabular-nums">
                             {language === 'pb'
                               ? `ਅਧਿਆਇ ${granthContext.currentIndex + 1}/${granthContext.totalCount}`
                               : language === 'en'
                               ? `Ch ${granthContext.currentIndex + 1}/${granthContext.totalCount}`
                               : `अध्याय ${granthContext.currentIndex + 1}/${granthContext.totalCount}`}
-                          </span>
-                          <span aria-hidden="true"> · </span>
-                          <span className="tabular-nums">
+ </span>
+ <span aria-hidden="true"> · </span>
+ <span className="tabular-nums">
                             {versesList.length} {language === 'pb' ? 'ਪਦ' : language === 'en' ? 'Verses' : 'पद'}
-                          </span>
-                          <span aria-hidden="true"> · </span>
-                          <span>
+ </span>
+ <span aria-hidden="true"> · </span>
+ <span>
                             {!isBackgroundDhunPlaying
                               ? (language === 'pb' ? 'ਧੁਨ ਬੰਦ' : language === 'en' ? 'Dhun Off' : 'धुन बंद')
                               : dhunSound === 'satyanaam'
@@ -4186,14 +4185,14 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                               : dhunSound === 'tanpura'
                               ? (language === 'pb' ? 'ਤਾਨਪੁਰਾ' : language === 'en' ? 'Tanpura' : 'तानपुरा')
                               : (language === 'pb' ? 'ਬੰਸਰੀ' : language === 'en' ? 'Flute' : 'बांसुरी')}
-                          </span>
-                        </p>
-                        <h2 className="text-xl sm:text-2xl font-black font-serif text-amber-950 dark:text-amber-100">
+ </span>
+ </p>
+ <h2 className="text-xl sm:text-2xl font-black font-serif text-amber-950 dark:text-amber-100">
                           {currentSection.title[language] || currentSection.title.hi}
-                        </h2>
-                      </div>
+ </h2>
+ </div>
                     ) : (
-                      <div 
+ <div 
                         id="nitnem-reading-top-header"
                         style={{
                           scrollSnapAlign: 'start',
@@ -4203,31 +4202,31 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                         className="nitnem-verse-snap-item snap-start py-3 sm:py-4 px-2 border-b text-center space-y-1.5"
                       >
 
-                        <div className="space-y-1">
-                          <span style={{ color: theme.accentGold }} className="text-[0.625rem] sm:text-xs font-mono font-bold uppercase tracking-wider block">
+ <div className="space-y-1">
+ <span style={{ color: theme.accentGold }} className="text-[0.625rem] sm:text-xs font-mono font-bold uppercase tracking-wider block">
                             {language === 'pb' ? 'ਪਾਵਨ ਨਿਤਨੇਮ ਪਾਠ' : language === 'en' ? 'Sacred Nitnem Recitation' : 'पावन नितनेम पाठ'} · {granthContext.currentIndex + 1}/{granthContext.totalCount} · {versesList.length} {language === 'pb' ? 'ਪਦ' : language === 'en' ? 'Verses' : 'पद'}
-                          </span>
-                          <h2 style={{ color: theme.sacredMaroon }} className="text-lg sm:text-2xl font-black font-serif">
+ </span>
+ <h2 style={{ color: theme.sacredMaroon }} className="text-lg sm:text-2xl font-black font-serif">
                             {currentSection.title[language] || currentSection.title.hi}
-                          </h2>
+ </h2>
                           {currentSection.subtitle && (
-                            <p style={{ color: theme.textSecondary }} className="text-xs sm:text-sm font-serif max-w-xl mx-auto">
+ <p style={{ color: theme.textSecondary }} className="text-xs sm:text-sm font-serif max-w-xl mx-auto">
                               {currentSection.subtitle[language] || currentSection.subtitle.hi}
-                            </p>
+ </p>
                           )}
-                        </div>
-                      </div>
+ </div>
+ </div>
                     )}
 
                     {/* Pinned Focused Study Card */}
                     {pinnedVerse && (
-                      <div className="sticky top-0 z-20 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-amber-600/20 dark:from-amber-950/80 dark:to-zinc-900/90 border-2 border-amber-500/60 backdrop-blur-md shadow-lg space-y-2.5 animate-fadeIn">
-                        <div className="flex items-center justify-between gap-2 border-b border-amber-500/30 pb-2">
-                          <div className="flex items-center gap-1.5 font-black font-serif text-xs text-amber-950 dark:text-amber-200">
-                            <Pin size={14} className="text-amber-600 dark:text-amber-400 rotate-45" />
-                            <span>{language === 'pb' ? 'ਪਿਨ ਕੀਤਾ ਧਿਆਨ ਪਦ (Focused Verse)' : language === 'en' ? '📌 Pinned Focused Verse' : '📌 पिन किया गया पद (विशेष ध्यान)'}</span>
-                          </div>
-                          <button
+ <div className="sticky top-0 z-20 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-amber-600/20 dark:from-amber-950/80 dark:to-zinc-900/90 border-2 border-amber-500/60 backdrop-blur-md shadow-lg space-y-2.5 animate-fadeIn">
+ <div className="flex items-center justify-between gap-2 border-b border-amber-500/30 pb-2">
+ <div className="flex items-center gap-1.5 font-black font-serif text-xs text-amber-950 dark:text-amber-200">
+ <Pin size={14} className="text-amber-600 dark:text-amber-400 rotate-45" />
+ <span>{language === 'pb' ? 'ਪਿਨ ਕੀਤਾ ਧਿਆਨ ਪਦ (Focused Verse)' : language === 'en' ? '📌 Pinned Focused Verse' : '📌 पिन किया गया पद (विशेष ध्यान)'}</span>
+ </div>
+ <button
                             type="button"
                             onClick={() => {
                               setPinnedVerseId(null);
@@ -4236,26 +4235,26 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                             className="px-2.5 py-1 rounded-lg text-xs font-bold text-amber-900 dark:text-amber-200 bg-amber-500/20 hover:bg-amber-500/40 transition cursor-pointer"
                           >
                             ✕ {language === 'pb' ? 'ਹਟਾਓ (Unpin)' : language === 'en' ? 'Unpin' : 'हटाएं (Unpin)'}
-                          </button>
-                        </div>
-                        <div className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} font-black text-center text-sm sm:text-base leading-relaxed text-amber-950 dark:text-amber-100`}>
+ </button>
+ </div>
+ <div className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} font-black text-center text-sm sm:text-base leading-relaxed text-amber-950 dark:text-amber-100`}>
                           {(pinnedVerse.lines[language] || pinnedVerse.lines.hi).map((l, idx) => (
-                            <div key={idx} className="my-0.5">{l}</div>
+ <div key={idx} className="my-0.5">{l}</div>
                           ))}
-                        </div>
+ </div>
                         {pinnedVerse.bhavarth && (
-                          <div className="p-2.5 rounded-xl bg-amber-500/10 dark:bg-amber-900/40 text-xs font-serif text-amber-900 dark:text-amber-200 leading-relaxed border border-amber-400/40">
-                            <span className="font-bold">
+ <div className="p-2.5 rounded-xl bg-amber-500/10 dark:bg-amber-900/40 text-xs font-serif text-amber-900 dark:text-amber-200 leading-relaxed border border-amber-400/40">
+ <span className="font-bold">
                               {language === 'pb' ? '।। ਭਾਵਾਰਥ ।।: ' : language === 'en' ? '|| Meaning ||: ' : '।। भावार्थ ।।: '}
-                            </span>
+ </span>
                             {pinnedVerse.bhavarth[language] || pinnedVerse.bhavarth.hi}
-                          </div>
+ </div>
                         )}
-                      </div>
+ </div>
                     )}
 
                     {(isLoadingCategoryData || String(versesList[0]?.id ?? '').includes('-placeholder-')) ? (
-                      <SacredLoader language={language} compact />
+ <SacredLoader language={language} compact />
                     ) : (() => {
                       const rawBodyObj =
                         currentSection.body && typeof currentSection.body === 'object'
@@ -4270,7 +4269,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                         currentSection.bodyHi ||
                         currentSection.moolVani ||
                         currentSection.content ||
-                        '';
+ '';
                       const rawBodyLines = rawBodyCandidate
                         .split(/\r?\n/)
                         .map((l) => l.trim())
@@ -4287,7 +4286,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
 
                       if (!hasRenderableVerses && !hasRenderableLegacyBody) {
                         return (
-                          <section
+ <section
                             aria-label={language === 'pb' ? 'ਖਾਲੀ ਪਾਠ ਸਥਾਨ' : language === 'en' ? 'Empty Path Space' : 'रिक्त पाठ स्थान'}
                             style={{
                               backgroundColor: theme.cardBg,
@@ -4296,37 +4295,37 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                             }}
                             className="max-w-2xl mx-auto my-6 rounded-2xl border backdrop-blur-md px-6 py-10 sm:px-10 sm:py-14 text-center space-y-5 shadow-sm"
                           >
-                            <p className="text-xs uppercase tracking-widest font-sans text-stone-500 dark:text-amber-300/75">
-                              <span>
+ <p className="text-xs uppercase tracking-widest font-sans text-stone-500 dark:text-amber-300/75">
+ <span>
                                 {MAJOR_GRANTH_CATEGORIES.find((c) => c.id === currentSection.majorCategoryId)?.title[language] ||
                                   MAJOR_GRANTH_CATEGORIES.find((c) => c.id === currentSection.majorCategoryId)?.title.hi ||
                                   localizedBookTitle}
-                              </span>
-                              <span aria-hidden="true"> · </span>
-                              <span className="tabular-nums">
+ </span>
+ <span aria-hidden="true"> · </span>
+ <span className="tabular-nums">
                                 {language === 'pb'
                                   ? `ਅਧਿਆਇ ${granthContext.currentIndex + 1}/${Math.max(1, granthContext.totalCount)}`
                                   : language === 'en'
                                   ? `Chapter ${granthContext.currentIndex + 1}/${Math.max(1, granthContext.totalCount)}`
                                   : `अध्याय ${granthContext.currentIndex + 1}/${Math.max(1, granthContext.totalCount)}`}
-                              </span>
-                            </p>
+ </span>
+ </p>
 
-                            <div className="border-t border-b border-stone-200/90 dark:border-amber-900/35 py-6 space-y-3">
-                              <h3 className="text-2xl sm:text-3xl font-serif font-semibold text-stone-900 dark:text-amber-100 leading-snug">
+ <div className="border-t border-b border-stone-200/90 dark:border-amber-900/35 py-6 space-y-3">
+ <h3 className="text-2xl sm:text-3xl font-serif font-semibold text-stone-900 dark:text-amber-100 leading-snug">
                                 {currentSection.title[language] || currentSection.title.hi}
-                              </h3>
-                              <p className="max-w-prose mx-auto text-sm sm:text-base font-serif text-stone-600 dark:text-stone-300 leading-relaxed">
+ </h3>
+ <p className="max-w-prose mx-auto text-sm sm:text-base font-serif text-stone-600 dark:text-stone-300 leading-relaxed">
                                 {language === 'pb'
                                   ? 'ਇਸ ਅਧਿਆਇ ਦਾ ਪਾਵਨ ਪਾਠ ਜੋੜੇ ਜਾਣ ਲਈ ਇਹ ਸਥਾਨ ਪੂਰੀ ਤਰ੍ਹਾਂ ਸਾਫ਼ ਅਤੇ ਤਿਆਰ ਹੈ।'
                                   : language === 'en'
                                   ? 'This chapter space is clean and ready for the upcoming authentic Path text.'
                                   : 'इस अध्याय का पावन पाठ संकलित किए जाने हेतु यह स्थान पूर्णतः रिक्त एवं तैयार है।'}
-                              </p>
-                            </div>
+ </p>
+ </div>
 
-                            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-                              <button
+ <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+ <button
                                 type="button"
                                 onClick={() => {
                                   sacredHaptics.lightTap();
@@ -4337,18 +4336,18 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                 }}
                                 className="min-h-[44px] px-5 py-2.5 rounded-xl border border-stone-300 dark:border-amber-800/60 bg-white dark:bg-zinc-900 text-stone-800 dark:text-amber-200 hover:bg-stone-100 dark:hover:bg-zinc-800 font-serif font-bold text-xs sm:text-sm transition cursor-pointer inline-flex items-center gap-2"
                               >
-                                <ArrowLeft size={16} />
-                                <span>
+ <ArrowLeft size={16} />
+ <span>
                                   {language === 'pb'
                                     ? '੭-ਭਾਗ ਸੂਚੀ ਤੇ ਵਾਪਸ ਜਾਓ'
                                     : language === 'en'
                                     ? 'Back to 7-Section Index'
                                     : '७-खंड अनुक्रमणिका पर लौटें'}
-                                </span>
-                              </button>
+ </span>
+ </button>
 
                               {granthContext.nextSection && (
-                                <button
+ <button
                                   type="button"
                                   onClick={() => {
                                     sacredHaptics.lightTap();
@@ -4356,18 +4355,18 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                   }}
                                   className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#8B4513] hover:bg-[#72380f] text-white font-serif font-bold text-xs sm:text-sm transition cursor-pointer inline-flex items-center gap-1.5"
                                 >
-                                  <span>
+ <span>
                                     {language === 'pb'
                                       ? `ਅਗਲਾ: ${granthContext.nextSection.title.pb || granthContext.nextSection.title.hi}`
                                       : language === 'en'
                                       ? `Next: ${granthContext.nextSection.title.en || granthContext.nextSection.title.hi}`
                                       : `अगला: ${granthContext.nextSection.title.hi}`}
-                                  </span>
-                                  <ChevronRight size={16} />
-                                </button>
+ </span>
+ <ChevronRight size={16} />
+ </button>
                               )}
-                            </div>
-                          </section>
+ </div>
+ </section>
                         );
                       }
 
@@ -4420,23 +4419,23 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
 
                         if (isChhandHeader) {
                           return (
-                            <div className="text-center my-2">
-                              <span className="inline-block px-3.5 py-0.5 rounded-full bg-amber-500/15 text-amber-950 dark:text-amber-200 border border-amber-400/45 text-xs sm:text-sm font-black font-serif tracking-wider">
+ <div className="text-center my-2">
+ <span className="inline-block px-3.5 py-0.5 rounded-full bg-amber-500/15 text-amber-950 dark:text-amber-200 border border-amber-400/45 text-xs sm:text-sm font-black font-serif tracking-wider">
                                 ✨ {line.trim()} ✨
-                              </span>
-                            </div>
+ </span>
+ </div>
                           );
                         }
 
                         if (isSanthiyaMode) {
                           const words = line.split(/(\s+)/);
                           return (
-                            <span className="break-words [overflow-wrap:break-word] max-w-full inline-block">
+ <span className="break-words [overflow-wrap:break-word] max-w-full inline-block">
                               {words.map((word, wIdx) => {
                                 if (!word.trim()) return <span key={wIdx}>{word}</span>;
                                 const isSpeakingThisWord = santhiyaActiveWord === word.replace(/[।,!?;:'"॥()]/g, '').trim();
                                 return (
-                                  <span
+ <span
                                     key={wIdx}
                                     onClick={(e) => {
                                       e.stopPropagation();
@@ -4450,17 +4449,17 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                     title={`उच्चारण सुनें: ${word}`}
                                   >
                                     {word}
-                                    <Volume2 size={10} className="inline -mt-2 ml-0.5 opacity-60 text-emerald-700 dark:text-emerald-300" />
-                                  </span>
+ <Volume2 size={10} className="inline -mt-2 ml-0.5 opacity-60 text-emerald-700 dark:text-emerald-300" />
+ </span>
                                 );
                               })}
-                            </span>
+ </span>
                           );
                         }
 
                         const tokens = tokenizeVerseLine(line, langCode);
                         return (
-                          <span className="break-words [overflow-wrap:break-word] max-w-full inline-block">
+ <span className="break-words [overflow-wrap:break-word] max-w-full inline-block">
                             {tokens.map((tok, tIdx) => {
                               const isVisraamWord =
                                 isVisraamHighlightEnabled &&
@@ -4470,7 +4469,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
 
                               if (tok.isSandhukkari && tok.term) {
                                 return (
-                                  <span
+ <span
                                     key={tIdx}
                                     onClick={(e) => {
                                       e.stopPropagation();
@@ -4483,21 +4482,21 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                     title={`साधुक्कड़ी शब्दार्थ: ${tok.term.word}`}
                                   >
                                     {tok.text}
-                                    <Sparkles size={11} className="inline -mt-2 ml-0.5 opacity-75 text-amber-600 dark:text-amber-400" />
-                                  </span>
+ <Sparkles size={11} className="inline -mt-2 ml-0.5 opacity-75 text-amber-600 dark:text-amber-400" />
+ </span>
                                 );
                               }
                               return (
-                                <span
+ <span
                                   key={tIdx}
                                   className={`break-words ${isVisraamWord ? 'text-orange-600 dark:text-orange-400 font-extrabold underline decoration-orange-500/40 underline-offset-4' : ''}`}
                                   title={isVisraamWord ? 'विश्राम (Pause Point)' : ''}
                                 >
                                   {tok.text}
-                                </span>
+ </span>
                               );
                             })}
-                          </span>
+ </span>
                         );
                       };
 
@@ -4508,13 +4507,13 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                         langCode: Language,
                         badgeLabel?: string
                       ) => (
-                        <div className="relative w-full max-w-full overflow-x-hidden nitnem-reader-container reader-container-root select-none">
+ <div className="relative w-full max-w-full overflow-x-hidden nitnem-reader-container reader-container-root select-none">
                           {badgeLabel && (
-                            <span className="text-[0.625rem] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/20 mb-1 inline-block">
+ <span className="text-[0.625rem] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/20 mb-1 inline-block">
                               {badgeLabel}
-                            </span>
+ </span>
                           )}
-                          <div
+ <div
                             style={{
                               direction: 'ltr',
                               textAlign: 'center',
@@ -4542,7 +4541,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                 isFullBaniAudioPlaying && activeRecitingVerseIdx === vIdx && activeRecitingLineIdx === lIdx;
 
                               return (
-                                <div
+ <div
                                   key={lIdx}
                                   id={lineId}
                                   style={{ lineHeight: lineSpacingNum }}
@@ -4565,27 +4564,27 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                   }`}
                                 >
                                   {renderInteractiveLine(line, langCode)}
-                                </div>
+ </div>
                               );
                             })}
-                          </div>
-                        </div>
+ </div>
+ </div>
                       );
 
                       return (
-                        <div className="space-y-3">
+ <div className="space-y-3">
 
 
-                          <article
+ <article
                             id="nitnem-unified-chapter-card"
                             className={`rounded-3xl border-2 backdrop-blur-md shadow-md overflow-hidden transition-colors duration-200 ${currentThemeStyle.cardBg} ${currentThemeStyle.cardBorder}`}
                           >
                             {/* UNIFIED PARCHMENT BODY (100% clean — zero action-button rows inside card) */}
-                            <div className="px-3.5 sm:px-8 py-4 sm:py-6 space-y-4">
+ <div className="px-3.5 sm:px-8 py-4 sm:py-6 space-y-4">
 
                             {hasRenderableLegacyBody ? (
-                              <div className="space-y-4">
-                                <div
+ <div className="space-y-4">
+ <div
                                   style={{ lineHeight: lineSpacingNum }}
                                   className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} text-center font-bold sm:font-black sacred-verse-typography ${getFontSizeClass(fontSizeLevel)} ${getLineHeightClass(lineHeight)} ${currentThemeStyle.textColor} space-y-2`}
                                 >
@@ -4602,16 +4601,16 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                     }
                                     return <div key={`raw-body-${idx}`}>{renderInteractiveLine(lineText, language)}</div>;
                                   })}
-                                </div>
+ </div>
 
                                 {!isPureVaniMode && showBhavarthGlobal && sharedBottomBhavarth && (
-                                  <div className="mt-3 mx-auto max-w-2xl border-l-2 border-amber-500/60 bg-amber-50/60 dark:bg-amber-950/35 px-3 py-1.5 text-sm rounded-r-lg text-amber-950 dark:text-amber-100 font-serif leading-relaxed">
-                                    <SmartGlossaryText text={sharedBottomBhavarth} language={language} />
-                                  </div>
+ <div className="mt-3 mx-auto max-w-2xl border-l-2 border-amber-500/60 bg-amber-50/60 dark:bg-amber-950/35 px-3 py-1.5 text-sm rounded-r-lg text-amber-950 dark:text-amber-100 font-serif leading-relaxed">
+ <SmartGlossaryText text={sharedBottomBhavarth} language={language} />
+ </div>
                                 )}
-                              </div>
+ </div>
                             ) : (
-                              <div className="space-y-2.5">
+ <div className="space-y-2.5">
                                 {versesList.map((verse, vIdx) => {
                                   const hindiLines = verse.lines.hi || [];
                                   const punjabiLines = verse.lines.pb || [];
@@ -4633,7 +4632,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                   const isSpeakingThisVerse = isFullBaniAudioPlaying && activeRecitingVerseIdx === vIdx;
 
                                   return (
-                                    <div
+ <div
                                       key={verse.id}
                                       id={`verse-card-${verse.id}`}
                                       data-verse-card="true"
@@ -4646,14 +4645,14 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                       }`}
                                     >
                                       {currentReadingMode === 'parallel' && !isPureVaniMode && shouldShowInlineBhav ? (
-                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
-                                          <div>
+ <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
+ <div>
                                             {currentScript === 'tri' ? (
-                                              <div className="space-y-2">
+ <div className="space-y-2">
                                                 {renderStanzaLines(verse, vIdx, hindiLines, 'hi', 'देवनागरी')}
                                                 {punjabiLines.length > 0 && renderStanzaLines(verse, vIdx, punjabiLines, 'pb', 'ਗੁਰਮੁਖੀ')}
                                                 {englishLines.length > 0 && renderStanzaLines(verse, vIdx, englishLines, 'en', 'Roman')}
-                                              </div>
+ </div>
                                             ) : currentScript === 'pb' ? (
                                               renderStanzaLines(verse, vIdx, punjabiLines.length > 0 ? punjabiLines : hindiLines, 'pb')
                                             ) : currentScript === 'en' ? (
@@ -4661,59 +4660,59 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                             ) : (
                                               renderStanzaLines(verse, vIdx, hindiLines, 'hi')
                                             )}
-                                          </div>
-                                          <div className="border-l-2 border-amber-500/60 bg-amber-50/60 dark:bg-amber-950/35 px-3 py-1.5 text-sm rounded-r-lg text-amber-950 dark:text-amber-100 font-serif leading-relaxed text-left">
-                                            <SmartGlossaryText text={localizedBhav} language={language} />
-                                          </div>
-                                        </div>
+ </div>
+ <div className="border-l-2 border-amber-500/60 bg-amber-50/60 dark:bg-amber-950/35 px-3 py-1.5 text-sm rounded-r-lg text-amber-950 dark:text-amber-100 font-serif leading-relaxed text-left">
+ <SmartGlossaryText text={localizedBhav} language={language} />
+ </div>
+ </div>
                                       ) : (
-                                        <>
+ <>
                                           {currentScript === 'tri' ? (
-                                            <div className="space-y-2">
+ <div className="space-y-2">
                                               {renderStanzaLines(verse, vIdx, hindiLines, 'hi', 'देवनागरी (Hindi)')}
                                               {punjabiLines.length > 0 && renderStanzaLines(verse, vIdx, punjabiLines, 'pb', 'ਗੁਰਮੁਖੀ (Gurmukhi)')}
                                               {englishLines.length > 0 && renderStanzaLines(verse, vIdx, englishLines, 'en', 'Roman Phonetic')}
-                                            </div>
+ </div>
                                           ) : currentScript === 'pb' ? (
                                             renderStanzaLines(verse, vIdx, punjabiLines.length > 0 ? punjabiLines : hindiLines, 'pb')
                                           ) : currentScript === 'en' ? (
-                                            <div className="space-y-1.5">
+ <div className="space-y-1.5">
                                               {englishLines.length > 0 && renderStanzaLines(verse, vIdx, englishLines, 'en', 'Roman Phonetic')}
                                               {hindiLines.length > 0 && renderStanzaLines(verse, vIdx, hindiLines, 'hi', 'Devanagari')}
-                                            </div>
+ </div>
                                           ) : (
                                             renderStanzaLines(verse, vIdx, hindiLines, 'hi')
                                           )}
 
                                           {shouldShowInlineBhav && (
-                                            <div className="mt-1.5 mb-2.5 mx-auto max-w-2xl border-l-2 border-amber-500/60 bg-amber-50/60 dark:bg-amber-950/35 px-3 py-1.5 text-sm rounded-r-lg text-amber-950 dark:text-amber-100 font-serif leading-relaxed text-left">
-                                              <SmartGlossaryText text={localizedBhav} language={language} />
-                                            </div>
+ <div className="mt-1.5 mb-2.5 mx-auto max-w-2xl border-l-2 border-amber-500/60 bg-amber-50/60 dark:bg-amber-950/35 px-3 py-1.5 text-sm rounded-r-lg text-amber-950 dark:text-amber-100 font-serif leading-relaxed text-left">
+ <SmartGlossaryText text={localizedBhav} language={language} />
+ </div>
                                           )}
-                                        </>
+ </>
                                       )}
-                                    </div>
+ </div>
                                   );
                                 })}
 
                                 {/* Combined single Bhavarth strip at bottom for legacy chapters sharing one Bhavarth */}
                                 {!isPureVaniMode && showBhavarthGlobal && useSingleBottomBhavarth && sharedBottomBhavarth && (
-                                  <div className="mt-4 mx-auto max-w-2xl border-l-2 border-amber-500/60 bg-amber-50/60 dark:bg-amber-950/35 px-3 py-1.5 text-sm rounded-r-lg text-amber-950 dark:text-amber-100 font-serif leading-relaxed text-left">
-                                    <SmartGlossaryText text={sharedBottomBhavarth} language={language} />
-                                  </div>
+ <div className="mt-4 mx-auto max-w-2xl border-l-2 border-amber-500/60 bg-amber-50/60 dark:bg-amber-950/35 px-3 py-1.5 text-sm rounded-r-lg text-amber-950 dark:text-amber-100 font-serif leading-relaxed text-left">
+ <SmartGlossaryText text={sharedBottomBhavarth} language={language} />
+ </div>
                                 )}
-                              </div>
+ </div>
                             )}
 
-                          </div>
-                          </article>
-                        </div>
+ </div>
+ </article>
+ </div>
                       );
                     })()}
 
                     {/* Section Life Message / Jeevan Sandesh Card */}
                     {!isPureVaniMode && !isZenMode && versesList.length > 0 && currentSection.lifeMessage && (
-                      <div
+ <div
                         style={{
                           backgroundColor: theme.cardBg,
                           borderColor: theme.accentGold,
@@ -4721,21 +4720,21 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                         }}
                         className="my-6 p-5 sm:p-6 rounded-3xl border-2 backdrop-blur-md shadow-md space-y-2.5"
                       >
-                        <div className="flex items-center gap-2">
-                          <Sparkles size={16} style={{ color: theme.accentGold }} />
-                          <span style={{ color: theme.sacredMaroon }} className="text-xs font-black font-serif uppercase tracking-wider">
+ <div className="flex items-center gap-2">
+ <Sparkles size={16} style={{ color: theme.accentGold }} />
+ <span style={{ color: theme.sacredMaroon }} className="text-xs font-black font-serif uppercase tracking-wider">
                             {language === 'pb' ? '॥ ਜੀਵਨ ਸੰਦੇਸ਼ ॥' : language === 'en' ? '|| Life Message ||' : '।। जीवन संदेश ।।'}
-                          </span>
-                        </div>
-                        <p style={{ color: theme.textPrimary }} className="text-sm sm:text-base font-serif font-bold leading-relaxed">
+ </span>
+ </div>
+ <p style={{ color: theme.textPrimary }} className="text-sm sm:text-base font-serif font-bold leading-relaxed">
                           {currentSection.lifeMessage[language] || currentSection.lifeMessage.hi}
-                        </p>
-                      </div>
+ </p>
+ </div>
                     )}
 
                     {/* Compact Inline Page Number + Prev/Next Path Switcher directly ABOVE "अगला उप-अध्याय" */}
                     {!isPureVaniMode && versesList.length > 0 && (
-                      <div
+ <div
                         id="nitnem-inline-page-path-nav"
                         style={{
                           backgroundColor: theme.cardBg,
@@ -4744,7 +4743,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                         }}
                         className="mt-4 mb-3 p-2.5 sm:p-3 rounded-2xl border shadow-sm flex items-center justify-between gap-2"
                       >
-                        <button
+ <button
                           type="button"
                           onClick={handlePrevSection}
                           disabled={currentOverallIndex <= 0}
@@ -4763,12 +4762,12 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                               : 'border hover:opacity-90 active:scale-95 shadow-2xs'
                           }`}
                         >
-                          <ChevronLeft size={15} />
-                          <span>{rt.prevPath || 'पिछला पाठ'}</span>
-                        </button>
+ <ChevronLeft size={15} />
+ <span>{rt.prevPath || 'पिछला पाठ'}</span>
+ </button>
 
-                        <div className="text-center min-w-0 flex-1 px-1">
-                          <span
+ <div className="text-center min-w-0 flex-1 px-1">
+ <span
                             style={{ color: theme.accentGold }}
                             className="text-[11px] font-mono font-black tracking-wide block truncate"
                           >
@@ -4777,16 +4776,16 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                               : language === 'en'
                               ? `Page ${Math.max(0, currentOverallIndex) + 1} / ${canonicalSections.length}`
                               : `पन्ना ${Math.max(0, currentOverallIndex) + 1} / ${canonicalSections.length}`}
-                          </span>
-                          <p
+ </span>
+ <p
                             style={{ color: theme.textPrimary }}
                             className="text-[11px] sm:text-xs font-serif font-bold truncate"
                           >
                             {currentSection?.title?.[language] || currentSection?.title?.hi || ''}
-                          </p>
-                        </div>
+ </p>
+ </div>
 
-                        <button
+ <button
                           type="button"
                           onClick={handleNextSection}
                           disabled={currentOverallIndex >= canonicalSections.length - 1}
@@ -4804,16 +4803,16 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                               : 'hover:opacity-95 active:scale-95 shadow-xs'
                           }`}
                         >
-                          <span>{rt?.nextPath || 'अगला पाठ'}</span>
-                          <ChevronRight size={15} />
-                        </button>
-                      </div>
+ <span>{rt?.nextPath || 'अगला पाठ'}</span>
+ <ChevronRight size={15} />
+ </button>
+ </div>
                     )}
 
                     {/* Seamless Flow Next Sub-Chapter Card OR Peaceful End-of-Path Flower Blessing & Daily Haziri (only when verses exist) */}
                     {!isPureVaniMode && !isZenMode && versesList.length > 0 && (
                       granthContext.nextSection ? (
-                        <div
+ <div
                           style={{
                             backgroundColor: theme.cardBg,
                             borderColor: theme.accentGold,
@@ -4821,23 +4820,23 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                           }}
                           className="my-6 p-4 sm:p-6 rounded-3xl border-2 backdrop-blur-md shadow-md text-center space-y-3"
                         >
-                          <span style={{ color: theme.accentGold }} className="text-[0.6875rem] font-mono font-bold uppercase tracking-wider block">
+ <span style={{ color: theme.accentGold }} className="text-[0.6875rem] font-mono font-bold uppercase tracking-wider block">
                             {language === 'pb'
                               ? `ਅਗਲਾ ਉਪ-ਅਧਿਆਇ (${granthContext.currentIndex + 2}/${granthContext.totalCount})`
                               : language === 'en'
                               ? `Next Sub-Chapter (${granthContext.currentIndex + 2}/${granthContext.totalCount})`
                               : `अगला उप-अध्याय (${granthContext.currentIndex + 2}/${granthContext.totalCount})`}
-                          </span>
-                          <h3 style={{ color: theme.sacredMaroon }} className="text-base sm:text-xl font-serif font-black">
+ </span>
+ <h3 style={{ color: theme.sacredMaroon }} className="text-base sm:text-xl font-serif font-black">
                             {granthContext.nextSection.title[language] || granthContext.nextSection.title.hi}
-                          </h3>
+ </h3>
                           {granthContext.nextSection.subtitle && (
-                            <p style={{ color: theme.textSecondary }} className="text-xs sm:text-sm font-serif max-w-xl mx-auto leading-relaxed">
+ <p style={{ color: theme.textSecondary }} className="text-xs sm:text-sm font-serif max-w-xl mx-auto leading-relaxed">
                               {granthContext.nextSection.subtitle[language] || granthContext.nextSection.subtitle.hi}
-                            </p>
+ </p>
                           )}
-                          <div>
-                            <button
+ <div>
+ <button
                               type="button"
                               onClick={() => {
                                 sacredHaptics.lightTap();
@@ -4849,19 +4848,19 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                               }}
                               className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl font-serif font-black text-xs sm:text-sm shadow-md transition-all hover:opacity-95 active:scale-95 cursor-pointer whitespace-nowrap"
                             >
-                              <span>
+ <span>
                                 {language === 'pb'
                                   ? `ਅਗਲਾ ਉਪ-ਅਧਿਆਇ: ${granthContext.nextSection.title.pb || granthContext.nextSection.title.hi}`
                                   : language === 'en'
                                   ? `Next Sub-Chapter: ${granthContext.nextSection.title.en || granthContext.nextSection.title.hi}`
                                   : `अगला उप-अध्याय: ${granthContext.nextSection.title.hi}`}
-                              </span>
-                              <ChevronRight size={16} />
-                            </button>
-                          </div>
-                        </div>
+ </span>
+ <ChevronRight size={16} />
+ </button>
+ </div>
+ </div>
                       ) : (
-                        <div
+ <div
                           style={{
                             backgroundColor: theme.cardBg,
                             borderColor: theme.accentGold,
@@ -4869,30 +4868,30 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                           }}
                           className="my-6 p-5 sm:p-7 rounded-3xl border-2 backdrop-blur-md shadow-lg text-center space-y-4"
                         >
-                          <div
+ <div
                             style={{ backgroundColor: theme.stepActiveBg, color: theme.sacredMaroon, borderColor: theme.accentGold }}
                             className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-xs font-bold font-serif"
                           >
-                            <Flower2 size={15} />
-                            <span>
+ <Flower2 size={15} />
+ <span>
                               {language === 'pb'
                                 ? 'ਪਾਵਨ ਨਿਤਨੇਮ ਪਾਠ ਸੰਪੰਨ'
                                 : language === 'en'
                                 ? 'Sacred Nitnem Section Completed'
                                 : 'पावन नितनेम पाठ सम्पन्न'}
-                            </span>
-                          </div>
+ </span>
+ </div>
 
-                          <p style={{ color: theme.textPrimary }} className="text-base sm:text-xl font-serif font-black max-w-2xl mx-auto leading-relaxed">
+ <p style={{ color: theme.textPrimary }} className="text-base sm:text-xl font-serif font-black max-w-2xl mx-auto leading-relaxed">
                             {language === 'pb'
-                              ? 'ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ! ਅੱਜ ਤੁਸੀਂ ਜੀਵਨ ਦੇ ਇੱਕ ਨਵੇਂ ਸੱਤ ਦਾ ਸਵਾਧਿਆਇ ਪੂਰਾ ਕੀਤਾ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ 🙏'
+                              ? 'ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ! ਅੱਜ ਤੁਸੀਂ ਜੀਵਨ ਦੇ ਇੱਕ ਨਵੇਂ ਸੱਤ ਦਾ ਸਵਾਧਿਆਇ ਪੂਰਾ ਕੀਤਾ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ '
                               : language === 'en'
-                              ? 'Saheb Bandagi Saheb! Today you have completed the sacred Swadhyay of a new truth of life. Saheb Bandagi Saheb 🙏'
-                              : 'साहेब बंदगी साहेब! आज आपने जीवन के एक नए सत्य का स्वाध्याय पूरा किया। साहेब बंदगी साहेब 🙏'}
-                          </p>
+                              ? 'Saheb Bandagi Saheb! Today you have completed the sacred Swadhyay of a new truth of life. Saheb Bandagi Saheb '
+                              : 'साहेब बंदगी साहेब! आज आपने जीवन के एक नए सत्य का स्वाध्याय पूरा किया। साहेब बंदगी साहेब '}
+ </p>
 
-                          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-                            <button
+ <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+ <button
                               type="button"
                               onClick={handleMarkNitnemPathHaziri}
                               style={!haziriMarkedToday ? { backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText } : undefined}
@@ -4903,7 +4902,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                               }`}
                             >
                               {haziriMarkedToday ? <CheckCircle2 size={18} /> : <Flower2 size={18} />}
-                              <span>
+ <span>
                                 {haziriMarkedToday
                                   ? (language === 'pb'
                                       ? (justCompletedHaziriPath ? 'ਅੱਜ ਦੀ ਨਿਤਨੇਮ ਹਾਜ਼ਰੀ ਦਰਜ ਹੋ ਗਈ ✓' : 'ਅੱਜ ਦੀ ਨਿਤਨੇਮ ਹਾਜ਼ਰੀ ਦਰਜ ਹੈ ✓')
@@ -4915,11 +4914,11 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                       : language === 'en'
                                       ? "Mark Today's Nitnem Haziri"
                                       : 'नितनेम हाज़िरी दर्ज करें')}
-                              </span>
-                            </button>
+ </span>
+ </button>
 
                             {currentOverallIndex < canonicalSections.length - 1 && (
-                              <button
+ <button
                                 type="button"
                                 onClick={handleNextSection}
                                 style={{
@@ -4929,36 +4928,36 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                 }}
                                 className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl border font-serif font-bold text-xs sm:text-sm hover:opacity-90 transition cursor-pointer whitespace-nowrap"
                               >
-                                <span>
+ <span>
                                   {language === 'pb'
                                     ? 'ਅਗਲਾ ਗ੍ਰੰਥ ਭਾਗ ਖੋਲ੍ਹੋ'
                                     : language === 'en'
                                     ? 'Continue to Next Granth'
                                     : 'अगला ग्रन्थ खंड आरंभ करें'}
-                                </span>
-                                <ChevronRight size={15} />
-                              </button>
+ </span>
+ <ChevronRight size={15} />
+ </button>
                             )}
-                          </div>
-                        </div>
+ </div>
+ </div>
                       )
                     )}
 
-                </div>
-              </div>
+ </div>
+ </div>
 
                     
-                  </motion.div>
+ </motion.div>
             ) : (
-              <div className="space-y-4 touch-pan-y">
-                <div className="text-center py-2 px-4 bg-amber-500/10 border border-amber-500/20 rounded-2xl text-xs font-serif font-bold text-amber-900 dark:text-amber-300">
+ <div className="space-y-4 touch-pan-y">
+ <div className="text-center py-2 px-4 bg-amber-500/10 border border-amber-500/20 rounded-2xl text-xs font-serif font-bold text-amber-900 dark:text-amber-300">
                   {language === 'pb'
                     ? '📖 ਅਸਲੀ 3D ਪੋਥੀ ਪਾਠ: ਹੱਥ ਨਾਲ ਪੰਨਾ ਖਿੱਚ ਕੇ ਜਾਂ ਸਵਾਈਪ (Swipe) ਕਰਕੇ ਪਲਟੋ'
                     : language === 'en'
                     ? '📖 Realistic 3D Pothi Reading: Drag or swipe the page to turn'
                     : '📖 वास्तविक 3D पोथी पठन: हाथ से पन्ना खींचकर या स्वाइप (Swipe) करके पलटें'}
-                </div>
-                  <PothiFlipBook
+ </div>
+ <PothiFlipBook
                     pages={pothiPages}
                     initialPage={pageFlipIndex}
                     granthName={currentSection.title[language] || currentSection.title.hi}
@@ -4988,13 +4987,13 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                       }
                     }}
                   />
-              </div>
+ </div>
             )}
-          </div>
+ </div>
         )}
 
         {/* Generous clearance for fixed bottom bar & floating emblem */}
-        <div className="h-28" />
+        <div className="h-44" />
       </div>
 
       {/* FIXED FOOTER NAVIGATION PANEL ("पिछला पाठ / अगला पाठ") - Hidden in Pure Vani Audio Mode & Zen Mode */}
@@ -5005,11 +5004,11 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
             borderColor: theme.cardBorder,
             color: theme.textPrimary,
           }}
-          className="fixed bottom-[36px] left-0 right-0 z-40 backdrop-blur-md border-t shadow-lg px-3 sm:px-4 py-1.5 print:hidden"
+          className="fixed bottom-[36px] left-0 right-0 z-40 backdrop-blur-md border-t shadow-lg px-3 sm:px-5 py-2 print:hidden"
         >
-          <div className="w-full max-w-6xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
+ <div className="w-full max-w-6xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
             {/* Previous Paath */}
-            <button
+ <button
               type="button"
               onClick={handlePrevSection}
               disabled={currentOverallIndex <= 0}
@@ -5024,22 +5023,22 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                   : 'border hover:opacity-90 active:scale-95 shadow-xs'
               }`}
             >
-              <ChevronLeft size={16} />
-              <span>{rt.prevPath || 'पिछला पाठ'}</span>
-            </button>
+ <ChevronLeft size={16} />
+ <span>{rt.prevPath || 'पिछला पाठ'}</span>
+ </button>
 
             {/* Center Paath Progress / Title */}
-            <div className="text-center px-1 flex-1 min-w-0">
-              <span style={{ color: theme.accentGold }} className="text-[0.625rem] sm:text-[0.6875rem] font-mono font-black uppercase tracking-wider block truncate">
+ <div className="text-center px-1 flex-1 min-w-0">
+ <span style={{ color: theme.accentGold }} className="text-[0.625rem] sm:text-[0.6875rem] font-mono font-black uppercase tracking-wider block truncate">
                 {`${rt?.textSwaroop || 'पाठ'} ${Math.max(0, currentOverallIndex) + 1} / ${canonicalSections.length}`}
-              </span>
-              <p style={{ color: theme.textPrimary }} className="text-xs sm:text-sm font-serif font-black truncate mt-0.5">
+ </span>
+ <p style={{ color: theme.textPrimary }} className="text-xs sm:text-sm font-serif font-black truncate mt-0.5">
                 {currentSection?.title?.[language] || currentSection?.title?.hi || ''}
-              </p>
-            </div>
+ </p>
+ </div>
 
             {/* Next Paath */}
-            <button
+ <button
               type="button"
               onClick={handleNextSection}
               disabled={currentOverallIndex >= canonicalSections.length - 1}
@@ -5053,27 +5052,27 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                   : 'hover:opacity-95 shadow-md active:scale-95'
               }`}
             >
-              <span>{rt?.nextPath || 'अगला पाठ'}</span>
-              <ChevronRight size={16} />
-            </button>
-          </div>
-        </footer>
+ <span>{rt?.nextPath || 'अगला पाठ'}</span>
+ <ChevronRight size={16} />
+ </button>
+ </div>
+ </footer>
       )}
 
       {/* Floating Audio-Synced Controller Bar (Pure Vani Mode + Full Bani Narration) */}
       {(isFullBaniAudioPlaying || isPureVaniMode || completedNextSectionInfo) && (
-        <div
+ <div
           className={`fixed left-1/2 -translate-x-1/2 z-[130] w-[96%] max-w-xl animate-in slide-in-from-bottom-5 duration-200 print:hidden ${
             isPureVaniMode ? 'bottom-[44px]' : 'bottom-[98px]'
           }`}
         >
-          <div className="px-2.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl bg-zinc-950/95 text-white border border-amber-500/60 shadow-2xl backdrop-blur-md">
-            <div className="flex flex-col gap-1.5">
+ <div className="px-2.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl bg-zinc-950/95 text-white border border-amber-500/60 shadow-2xl backdrop-blur-md">
+ <div className="flex flex-col gap-1.5">
               {/* Row 1: Status + Chapter/Verse Counter + Continuity Mode / 1-Tap Next Chapter */}
-              <div className="min-w-0 flex items-center justify-between gap-2">
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5 text-[0.6875rem] font-serif text-amber-300 truncate">
-                    <span>
+ <div className="min-w-0 flex items-center justify-between gap-2">
+ <div className="min-w-0 flex-1">
+ <div className="flex items-center gap-1.5 text-[0.6875rem] font-serif text-amber-300 truncate">
+ <span>
                       {language === 'pb'
                         ? (isAudioPaused
                             ? 'ਵਿਰਾਮ (Paused)'
@@ -5097,49 +5096,49 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                             : completedNextSectionInfo
                             ? 'उप-अध्याय पूर्ण'
                             : 'पूर्ण पाठ सम्पन्न')}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span className="font-mono tabular-nums text-amber-200">
+ </span>
+ <span aria-hidden="true">·</span>
+ <span className="font-mono tabular-nums text-amber-200">
                       {language === 'pb'
                         ? `ਅਧਿਆਇ ${granthContext.currentIndex + 1}/${granthContext.totalCount}`
                         : language === 'en'
                         ? `Ch ${granthContext.currentIndex + 1}/${granthContext.totalCount}`
                         : `अध्याय ${granthContext.currentIndex + 1}/${granthContext.totalCount}`}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span className="font-mono tabular-nums text-amber-200">
+ </span>
+ <span aria-hidden="true">·</span>
+ <span className="font-mono tabular-nums text-amber-200">
                       {versesList.length === 0
                         ? '0/0'
                         : activeRecitingVerseIdx !== null
                         ? `${activeRecitingVerseIdx + 1}/${versesList.length}`
                         : `${activeVerseIndex + 1}/${versesList.length}`}
-                    </span>
-                  </div>
-                  <p className="text-xs sm:text-sm font-serif font-bold truncate text-white">
+ </span>
+ </div>
+ <p className="text-xs sm:text-sm font-serif font-bold truncate text-white">
                     {currentSection.title[language] || currentSection.title.hi}
-                  </p>
-                </div>
+ </p>
+ </div>
 
                 {/* Single-Chapter Completion CTA OR Continuity Mode Toggle */}
                 {completedNextSectionInfo ? (
-                  <button
+ <button
                     type="button"
                     onClick={() => handleSelectSection(completedNextSectionInfo.id, { autoPlayAudio: true })}
                     className="min-h-[44px] sm:min-h-[38px] px-3 flex items-center justify-center gap-1 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-serif font-bold text-xs shadow-md transition cursor-pointer whitespace-nowrap shrink-0"
                     title={completedNextSectionInfo.title[language] || completedNextSectionInfo.title.hi}
                     aria-label="Play Next Sub-Chapter"
                   >
-                    <span>
+ <span>
                       {language === 'pb'
                         ? 'ਅਗਲਾ ਪਾਠ ਸੁਣੋ'
                         : language === 'en'
                         ? `Next (${completedNextSectionInfo.chapterNumber}/${completedNextSectionInfo.totalInGranth})`
                         : 'अगला पाठ सुनें'}
-                    </span>
-                    <ChevronRight size={15} />
-                  </button>
+ </span>
+ <ChevronRight size={15} />
+ </button>
                 ) : (
-                  <button
+ <button
                     type="button"
                     onClick={handleTogglePathContinuity}
                     className={`min-h-[44px] sm:min-h-[38px] px-2.5 flex items-center justify-center rounded-xl text-[0.6875rem] font-serif font-bold transition cursor-pointer whitespace-nowrap shrink-0 ${
@@ -5167,13 +5166,13 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                           : language === 'en'
                           ? 'Single Ch Stop'
                           : '१ पाठ विराम')}
-                  </button>
+ </button>
                 )}
-              </div>
+ </div>
 
               {/* Row 2: Compact Action Controls (Prev | Play/Pause | Next | Speed | Dhun Cycle | Close) */}
-              <div className="flex items-center justify-between gap-1 shrink-0">
-                <button
+ <div className="flex items-center justify-between gap-1 shrink-0">
+ <button
                   type="button"
                   onClick={() => {
                     const base = activeRecitingVerseIdx ?? activeVerseIndex;
@@ -5186,10 +5185,10 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                   title={language === 'pb' ? 'ਪਿਛਲਾ ਪਦ' : language === 'en' ? 'Previous Verse' : 'पिछला पद'}
                   aria-label="Previous Verse"
                 >
-                  <ChevronLeft size={18} />
-                </button>
+ <ChevronLeft size={18} />
+ </button>
 
-                <button
+ <button
                   type="button"
                   onClick={handlePauseOrResumeAudio}
                   className="min-w-[44px] min-h-[44px] sm:min-w-[44px] sm:min-h-[40px] px-3 flex items-center justify-center gap-1 rounded-xl bg-[#8B2500] hover:bg-[#7C1D00] text-white shadow-md transition cursor-pointer font-serif font-bold text-xs whitespace-nowrap"
@@ -5197,9 +5196,9 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                   aria-label={isAudioPaused || !isFullBaniAudioPlaying ? 'Play or Resume Audio' : 'Pause Audio'}
                 >
                   {isAudioPaused || !isFullBaniAudioPlaying ? <Play size={17} /> : <Pause size={17} />}
-                </button>
+ </button>
 
-                <button
+ <button
                   type="button"
                   onClick={() => {
                     const base = activeRecitingVerseIdx ?? activeVerseIndex;
@@ -5212,11 +5211,11 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                   title={language === 'pb' ? 'ਅਗਲਾ ਪਦ' : language === 'en' ? 'Next Verse' : 'अगला पद'}
                   aria-label="Next Verse"
                 >
-                  <ChevronRight size={18} />
-                </button>
+ <ChevronRight size={18} />
+ </button>
 
                 {/* Speed Cycle Control */}
-                <button
+ <button
                   type="button"
                   onClick={() => {
                     const presets = [0.75, 0.9, 1.0, 1.25, 1.5];
@@ -5229,10 +5228,10 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                   aria-label="Change Playback Speed"
                 >
                   {audioSpeedLevel}x
-                </button>
+ </button>
 
                 {/* Dhun Cycle Control: Satyanaam Dhun -> Tanpura -> Off */}
-                <button
+ <button
                   type="button"
                   onClick={handleCycleDhunInPureVani}
                   className={`min-w-[44px] min-h-[44px] sm:min-h-[40px] px-2.5 flex items-center justify-center gap-1 rounded-xl text-xs font-serif font-bold transition cursor-pointer whitespace-nowrap ${
@@ -5249,8 +5248,8 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                   }
                   aria-label="Cycle Background Dhun"
                 >
-                  <Music size={15} />
-                  <span>
+ <Music size={15} />
+ <span>
                     {!isBackgroundDhunPlaying
                       ? (language === 'pb' ? 'ਧੁਨ ਬੰਦ' : language === 'en' ? 'Off' : 'धुन बंद')
                       : dhunSound === 'satyanaam'
@@ -5258,11 +5257,11 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                       : dhunSound === 'tanpura'
                       ? (language === 'pb' ? 'ਤਾਨਪੁਰਾ' : language === 'en' ? 'Tanpura' : 'तानपुरा')
                       : (language === 'pb' ? 'ਬੰਸਰੀ' : language === 'en' ? 'Flute' : 'बांसुरी')}
-                  </span>
-                </button>
+ </span>
+ </button>
 
                 {/* Close / Exit */}
-                <button
+ <button
                   type="button"
                   onClick={() => {
                     if (isPureVaniMode) {
@@ -5275,39 +5274,39 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                   title={language === 'pb' ? 'ਬੰਦ ਕਰੋ' : language === 'en' ? 'Exit Pure Vani' : 'बंद करें'}
                   aria-label="Exit Pure Vani Audio Mode"
                 >
-                  <X size={17} />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+ <X size={17} />
+ </button>
+ </div>
+ </div>
+ </div>
+ </div>
       )}
 
       {/* Digital Jaap Mala Modal Dialog (Portaled to body above sticky headers) */}
       {showMalaModal && typeof document !== 'undefined' &&
         createPortal(
-          <div
+ <div
             className="saheb-modal-backdrop saheb-modal-top bg-black/75 backdrop-blur-sm"
             onClick={() => setShowMalaModal(false)}
           >
-            <div
+ <div
               onClick={(e) => e.stopPropagation()}
               className="saheb-modal-dialog animate-in fade-in zoom-in-95 duration-200 shadow-2xl"
             >
-              <div className="saheb-modal-body !p-0">
-                <JaapMalaCounter
+ <div className="saheb-modal-body !p-0">
+ <JaapMalaCounter
                   language={language}
                   onClose={() => setShowMalaModal(false)}
                 />
-              </div>
-            </div>
-          </div>,
+ </div>
+ </div>
+ </div>,
           document.body
         )}
 
       {/* Tap-to-Mean Sandhukkari Non-Intrusive Tooltip */}
       {selectedGlossaryTerm && (
-        <SmartGlossaryTooltip
+ <SmartGlossaryTooltip
           term={selectedGlossaryTerm}
           targetRect={glossaryTargetRect}
           onClose={() => {
@@ -5324,7 +5323,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
 
       {/* Full Sandhukkari Word Detail Modal (when user clicks 'View Details' in the tooltip) */}
       {fullDetailGlossaryTerm && (
-        <SandhukkariGlossaryModal
+ <SandhukkariGlossaryModal
           term={fullDetailGlossaryTerm}
           isOpen={Boolean(fullDetailGlossaryTerm)}
           onClose={() => setFullDetailGlossaryTerm(null)}
@@ -5334,53 +5333,53 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
 
       {/* Full Sandhukkari Vocabulary Explorer Modal */}
       {showAllGlossaryModal && (
-        <div
+ <div
           className="saheb-modal-backdrop z-[190] bg-black/75 backdrop-blur-sm"
           onClick={() => setShowAllGlossaryModal(false)}
         >
-          <div
+ <div
             onClick={(e) => e.stopPropagation()}
             style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold, color: theme.textPrimary }}
             className="saheb-modal-dialog border-2 backdrop-blur-xl shadow-2xl animate-in fade-in zoom-in-95"
           >
             {/* Header */}
-            <div style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.cardBorder }} className="px-4 py-3 border-b flex items-center justify-between gap-2 shrink-0">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }} className="w-9 h-9 rounded-xl flex items-center justify-center text-base shadow-sm shrink-0">
+ <div style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.cardBorder }} className="px-4 py-3 border-b flex items-center justify-between gap-2 shrink-0">
+ <div className="flex items-center gap-2.5 min-w-0">
+ <div style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }} className="w-9 h-9 rounded-xl flex items-center justify-center text-base shadow-sm shrink-0">
                   📚
-                </div>
-                <div className="min-w-0">
-                  <h3 className="text-sm sm:text-base font-black font-serif text-gray-900 dark:text-gray-100 truncate">
+ </div>
+ <div className="min-w-0">
+ <h3 className="text-sm sm:text-base font-black font-serif text-gray-900 dark:text-gray-100 truncate">
                     {language === 'pb' ? 'ਸਾਧੁੱਕੜੀ ਸ਼ਬਦਕੋਸ਼ (ਖਿਚੜੀ ਭਾਸ਼ਾ)' : language === 'en' ? 'Sandhukkari Spiritual Glossary' : 'साधुक्कड़ी शब्दकोश (संत / खिचड़ी भाषा)'}
-                  </h3>
-                  <p className="text-[0.6875rem] text-amber-800 dark:text-amber-400 font-serif truncate">
+ </h3>
+ <p className="text-[0.6875rem] text-amber-800 dark:text-amber-400 font-serif truncate">
                     {language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਾਣੀ ਦੇ ਗੂੜ੍ਹ ਸ਼ਬਦਾਰਥ ਤੇ ਆਤਮਿਕ ਰਹੱਸ' : language === 'en' ? 'Deep meanings, etymology & spiritual essence of Satguru Kabir Saheb Bani' : 'सतगुरु कबीर साहेब की वाणी के गूढ़ शब्दार्थ, व्युत्पत्ति एवं आत्मिक रहस्य'}
-                  </p>
-                </div>
-              </div>
-              <button
+ </p>
+ </div>
+ </div>
+ <button
                 type="button"
                 onClick={() => setShowAllGlossaryModal(false)}
                 className="p-2 rounded-xl bg-black/5 hover:bg-black/10 dark:hover:bg-white/10 text-gray-600 dark:text-gray-300 transition cursor-pointer shrink-0"
               >
-                <X size={18} />
-              </button>
-            </div>
+ <X size={18} />
+ </button>
+ </div>
 
             {/* Search Filter */}
-            <div className="px-4 py-2.5 border-b border-gray-100 dark:border-zinc-800 bg-amber-50/40 dark:bg-zinc-900/60 shrink-0">
-              <input
+ <div className="px-4 py-2.5 border-b border-gray-100 dark:border-zinc-800 bg-amber-50/40 dark:bg-zinc-900/60 shrink-0">
+ <input
                 type="text"
                 value={glossarySearchQuery}
                 onChange={(e) => setGlossarySearchQuery(e.target.value)}
                 placeholder={language === 'pb' ? 'ਕੋਈ ਵੀ ਸਾਧੁੱਕੜੀ ਸ਼ਬਦ ਖੋਜੋ...' : language === 'en' ? 'Search any Sandhukkari term...' : 'कोई भी साधुक्कड़ी शब्द खोजें (उदा. अनहद, सुरति, हंस)...'}
                 className="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-zinc-800 border border-amber-300/60 dark:border-zinc-700 text-xs sm:text-sm font-serif focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
-            </div>
+ </div>
 
             {/* Terms List Grid */}
-            <div className="saheb-modal-body space-y-3">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+ <div className="saheb-modal-body space-y-3">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {Object.values(SANDHUKKARI_GLOSSARY)
                   .filter(term => {
                     if (!glossarySearchQuery.trim()) return true;
@@ -5394,54 +5393,54 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                     );
                   })
                   .map((term, idx) => (
-                    <div
+ <div
                       key={idx}
                       onClick={() => setSelectedGlossaryTerm(term)}
                       className="p-3.5 rounded-2xl bg-amber-50/50 dark:bg-zinc-800/60 border border-amber-200/70 dark:border-zinc-700/80 hover:border-amber-500 hover:scale-[1.02] transition cursor-pointer shadow-xs group flex flex-col justify-between"
                     >
-                      <div>
-                        <div className="flex items-center justify-between gap-1 mb-1">
-                          <h4 className="font-serif font-black text-sm text-amber-900 dark:text-amber-200 group-hover:text-amber-600">
+ <div>
+ <div className="flex items-center justify-between gap-1 mb-1">
+ <h4 className="font-serif font-black text-sm text-amber-900 dark:text-amber-200 group-hover:text-amber-600">
                             {language === 'pb' ? term.punjabi : language === 'en' ? term.transliteration : term.word}
-                          </h4>
-                          <span className="text-[0.625rem] font-mono text-gray-500 font-bold">
+ </h4>
+ <span className="text-[0.625rem] font-mono text-gray-500 font-bold">
                             {language === 'en' ? term.word : term.transliteration}
-                          </span>
-                        </div>
-                        <p className="text-[0.6875rem] font-serif text-gray-600 dark:text-gray-300 line-clamp-2 leading-relaxed">
+ </span>
+ </div>
+ <p className="text-[0.6875rem] font-serif text-gray-600 dark:text-gray-300 line-clamp-2 leading-relaxed">
                           {term.literalMeaning[language] || term.literalMeaning.hi}
-                        </p>
-                      </div>
+ </p>
+ </div>
 
-                      <div className="pt-2 mt-2 border-t border-amber-200/40 dark:border-zinc-700/40 flex items-center justify-between text-[0.625rem] font-serif text-amber-700 dark:text-amber-400 font-bold">
-                        <span>✨ {language === 'pb' ? 'ਗੂੜ੍ਹ ਰਹੱਸ ਦੇਖੋ' : language === 'en' ? 'View Deep Essence' : 'गूढ़ रहस्य देखें'}</span>
-                        <ChevronRight size={13} className="group-hover:translate-x-1 transition-transform" />
-                      </div>
-                    </div>
+ <div className="pt-2 mt-2 border-t border-amber-200/40 dark:border-zinc-700/40 flex items-center justify-between text-[0.625rem] font-serif text-amber-700 dark:text-amber-400 font-bold">
+ <span>✨ {language === 'pb' ? 'ਗੂੜ੍ਹ ਰਹੱਸ ਦੇਖੋ' : language === 'en' ? 'View Deep Essence' : 'गूढ़ रहस्य देखें'}</span>
+ <ChevronRight size={13} className="group-hover:translate-x-1 transition-transform" />
+ </div>
+ </div>
                   ))}
-              </div>
-            </div>
+ </div>
+ </div>
 
             {/* Footer */}
-            <div className="px-4 py-3 border-t border-gray-100 dark:border-zinc-800 bg-amber-50/50 dark:bg-zinc-950 flex items-center justify-between text-xs shrink-0">
-              <span className="font-serif opacity-75 text-[0.6875rem]">
+ <div className="px-4 py-3 border-t border-gray-100 dark:border-zinc-800 bg-amber-50/50 dark:bg-zinc-950 flex items-center justify-between text-xs shrink-0">
+ <span className="font-serif opacity-75 text-[0.6875rem]">
                 {Object.keys(SANDHUKKARI_GLOSSARY).length} {language === 'pb' ? 'ਪਵਿੱਤਰ ਸ਼ਬਦ ਉਪਲਬਧ ਹਨ' : language === 'en' ? 'Sacred Sandhukkari Terms Available' : 'पवित्र साधुक्कड़ी शब्द उपलब्ध'}
-              </span>
-              <button
+ </span>
+ <button
                 type="button"
                 onClick={() => setShowAllGlossaryModal(false)}
                 className="px-4 py-1.5 rounded-xl bg-[#8B2500] text-white font-bold text-xs hover:bg-[#7C1D00] transition cursor-pointer"
               >
                 {language === 'pb' ? 'ਬੰਦ ਕਰੋ' : language === 'en' ? 'Close' : 'बंद करें'}
-              </button>
-            </div>
-          </div>
-        </div>
+ </button>
+ </div>
+ </div>
+ </div>
       )}
 
       {/* Sacred Maryada & Protocol Modal */}
       {showMaryadaModal && (
-        <SacredMaryadaModal
+ <SacredMaryadaModal
           isOpen={showMaryadaModal}
           onClose={() => setShowMaryadaModal(false)}
           language={language}
@@ -5450,7 +5449,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
 
       {/* Shabad Graphic Share Card Modal */}
       {sharingVerse && (
-        <ShabadShareModal
+ <ShabadShareModal
           verse={sharingVerse}
           sectionTitle={currentSection.title[language] || currentSection.title.hi}
           isOpen={Boolean(sharingVerse)}
@@ -5461,7 +5460,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
 
       {/* Acharya Parampara Modal */}
       {showAcharyaModal && (
-        <AcharyaParamparaModal
+ <AcharyaParamparaModal
           isOpen={showAcharyaModal}
           onClose={() => setShowAcharyaModal(false)}
           language={language}
@@ -5474,7 +5473,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
 
       {/* Rehatnama Live Preview Modal */}
       {showRehatnamaModal && (
-        <RehatnamaPreviewModal
+ <RehatnamaPreviewModal
           isOpen={showRehatnamaModal}
           onClose={() => setShowRehatnamaModal(false)}
           language={language}
@@ -5487,7 +5486,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
 
       {/* Chouka Aarti Vidhi Guide Modal */}
       {showChoukaVidhiModal && (
-        <ChoukaAartiVidhiModal
+ <ChoukaAartiVidhiModal
           isOpen={showChoukaVidhiModal}
           onClose={() => setShowChoukaVidhiModal(false)}
           language={language}
@@ -5500,7 +5499,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
 
       {/* Damakheda Ashram Route & Stay Guide Modal */}
       {showRouteModal && (
-        <DamakhedaRouteModal
+ <DamakhedaRouteModal
           isOpen={showRouteModal}
           onClose={() => setShowRouteModal(false)}
           language={language}
@@ -5509,7 +5508,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
 
       {/* Local Cloud Backup & Restore Modal */}
       {showBackupModal && (
-        <BackupRestoreModal
+ <BackupRestoreModal
           isOpen={showBackupModal}
           onClose={() => setShowBackupModal(false)}
           language={language}
@@ -5518,7 +5517,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
 
       {/* Text Correction Reporting Modal */}
       {showCorrectionModal && (
-        <TextCorrectionModal
+ <TextCorrectionModal
           isOpen={showCorrectionModal}
           onClose={() => setShowCorrectionModal(false)}
           language={language}
@@ -5528,7 +5527,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
       )}
 
       {/* Nitnem Haziri Sankalp Modal */}
-      <HaziriModal
+ <HaziriModal
         isOpen={showNitnemHaziriModal}
         onClose={() => setShowNitnemHaziriModal(false)}
         language={language}
@@ -5537,6 +5536,6 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
         onMarkNitnemHaziri={handleMarkNitnemPathHaziri}
         onTriggerFlowerShower={() => triggerSacredFlowerShower()}
       />
-    </div>
+ </div>
   );
 };

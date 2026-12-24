@@ -50,7 +50,7 @@ import {
   ChevronDown,
   ChevronUp
 } from 'lucide-react';
-import { UnifiedReadingTopBar, setGlobalBhavarthVisible } from './UnifiedReadingTopBar';
+import { setGlobalBhavarthVisible } from './UnifiedReadingTopBar';
 import { motion, AnimatePresence } from 'motion/react';
 import { Language, SACRED_BRANDING, ReaderCustomTheme, ReaderFontSize, ReaderTarget, AppView } from '../types';
 import { translations, getVerseTypeLabel } from '../data/translations';
@@ -105,13 +105,13 @@ export interface ReadingHistoryItem {
 
 const getFontSizeIndex = (fs: ReaderFontSize): number => {
   const mapping: Record<ReaderFontSize, number> = {
-    'small': 0,
-    'normal': 1,
-    'medium': 2,
-    'large': 3,
-    'xlarge': 4,
-    'xl': 5,
-    'elderly': 6
+ 'small': 0,
+ 'normal': 1,
+ 'medium': 2,
+ 'large': 3,
+ 'xlarge': 4,
+ 'xl': 5,
+ 'elderly': 6
   };
   return mapping[fs] ?? 1;
 };
@@ -555,19 +555,19 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
       const pauseWords = ['कहै', 'कबीर', 'सुन', 'मन', 'भाई', 'साहेब', 'सतगुरु', 'नाम', 'ज्ञान', 'जीव', 'काल', 'माया', 'सुनि', 'Kबीर', 'Kabir', 'Saheb', 'Satguru', 'Naam'];
       const parts = segment.split(/(\s+)/);
       return (
-        <React.Fragment key={keyPrefix}>
+ <React.Fragment key={keyPrefix}>
           {parts.map((w, wIdx) => {
             const isVisraam = pauseWords.some((p) => w.includes(p));
             return (
-              <span
+ <span
                 key={`${keyPrefix}-${wIdx}`}
                 className={isVisraam ? 'text-orange-600 dark:text-orange-400 font-extrabold underline decoration-orange-500/40 underline-offset-4' : ''}
               >
                 {w}
-              </span>
+ </span>
             );
           })}
-        </React.Fragment>
+ </React.Fragment>
       );
     };
 
@@ -580,12 +580,12 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
     const parts = processedText.split(regex);
 
     return (
-      <>
+ <>
         {parts.map((part, idx) => {
           const matchedTerm = terms.find(t => t.word === part || t.punjabi === part);
           if (matchedTerm) {
             return (
-              <span
+ <span
                 key={idx}
                 onClick={(e) => {
                   e.stopPropagation();
@@ -596,12 +596,12 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 title={`गूढ़ शब्दार्थ: ${matchedTerm.word} (क्लिक कर अर्थ देखें)`}
               >
                 {part}
-              </span>
+ </span>
             );
           }
           return renderVisraamText(part, `seg-${idx}`);
         })}
-      </>
+ </>
     );
   };
 
@@ -880,7 +880,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
       currentChapter.bodyHi ||
       currentChapter.moolVani ||
       currentChapter.content ||
-      '';
+ '';
     return rawCandidate
       .split(/\r?\n/)
       .map((l) => l.trim())
@@ -1303,11 +1303,11 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
     const shabdarthList = verse.shabdarth?.[language] || verse.shabdarth?.hi || [];
 
     return (
-      <div className="mt-3 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-3 text-xs sm:text-sm font-serif">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-2.5 border-amber-500/20">
-          <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
-            <span className="font-bold text-amber-800 dark:text-amber-200 tracking-wide text-xs">
+ <div className="mt-3 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-3 text-xs sm:text-sm font-serif">
+ <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-2.5 border-amber-500/20">
+ <div className="flex items-center gap-2">
+ <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
+ <span className="font-bold text-amber-800 dark:text-amber-200 tracking-wide text-xs">
               {isRevealed
                 ? language === 'pb'
                   ? '🔮 ਉਲਟਬਾਂਸੀ ਰਹੱਸ: ਅਧਿਆਤਮਕ ਕੁੰਜੀ'
@@ -1319,10 +1319,10 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 : language === 'en'
                 ? '🧩 First Ponder the Paradox, Then Reveal the Inner Key'
                 : '🧩 पहले पहेली विचारें, फिर अंतर्मुखी रहस्य खोलें'}
-            </span>
-          </div>
+ </span>
+ </div>
 
-          <button
+ <button
             type="button"
             onClick={(e) => {
               e.stopPropagation();
@@ -1335,7 +1335,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
             }`}
           >
             {isRevealed ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-            <span>
+ <span>
               {isRevealed
                 ? language === 'pb'
                   ? 'ਰਹੱਸ ਲੁਕਾਓ'
@@ -1347,89 +1347,89 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 : language === 'en'
                 ? 'Reveal Inner Key'
                 : 'रहस्य खोलें (Reveal Key)'}
-            </span>
-          </button>
-        </div>
+ </span>
+ </button>
+ </div>
 
         {!isRevealed ? (
-          <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 space-y-1.5">
-            <span className="font-bold text-rose-700 dark:text-rose-300 text-[0.6875rem] block">
+ <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 space-y-1.5">
+ <span className="font-bold text-rose-700 dark:text-rose-300 text-[0.6875rem] block">
               {language === 'pb'
                 ? '👁️ ਬਾਹਰੀ ਉਲਟਾ ਦ੍ਰਿਸ਼ (ਚਿੰਤਨ ਸੰਕੇਤ):'
                 : language === 'en'
                 ? '👁️ Outer Paradox Clue (Contemplate First):'
                 : '👁️ बाह्य उल्टा दृश्य (पहले चिंतन करें):'}
-            </span>
-            <p className="leading-relaxed opacity-90 text-xs">{analysis.outerParadoxDeconstruction}</p>
-          </div>
+ </span>
+ <p className="leading-relaxed opacity-90 text-xs">{analysis.outerParadoxDeconstruction}</p>
+ </div>
         ) : (
-          <div className="space-y-3 animate-fadeIn">
-            <div className="p-3 rounded-xl bg-amber-500/20 border border-amber-500/40 text-center">
-              <span className="text-[0.625rem] font-black uppercase tracking-wider text-amber-800 dark:text-amber-300 block mb-1">
+ <div className="space-y-3 animate-fadeIn">
+ <div className="p-3 rounded-xl bg-amber-500/20 border border-amber-500/40 text-center">
+ <span className="text-[0.625rem] font-black uppercase tracking-wider text-amber-800 dark:text-amber-300 block mb-1">
                 ⚡ {language === 'pb' ? 'ਮੁੱਖ ਅਧਿਆਤਮਕ ਸੂਤਰ' : language === 'en' ? 'Core Reversal Formula' : 'मुख्य आध्यात्मिक सूत्र'}
-              </span>
-              <strong className="text-xs sm:text-sm font-black text-amber-900 dark:text-amber-100">
+ </span>
+ <strong className="text-xs sm:text-sm font-black text-amber-900 dark:text-amber-100">
                 {analysis.mysticalReversalFormula}
-              </strong>
-            </div>
+ </strong>
+ </div>
 
             {shabdarthList.length > 0 && (
-              <div className="p-3 rounded-xl bg-white/60 dark:bg-black/25 border border-amber-500/25 space-y-1.5">
-                <span className="text-[0.6875rem] font-bold text-amber-800 dark:text-amber-300 block">
+ <div className="p-3 rounded-xl bg-white/60 dark:bg-black/25 border border-amber-500/25 space-y-1.5">
+ <span className="text-[0.6875rem] font-bold text-amber-800 dark:text-amber-300 block">
                   🗝️ {language === 'pb' ? 'ਪ੍ਰਤੀਕ ਅਰਥ-ਕੋਸ਼:' : language === 'en' ? 'Symbolic Word Decoder:' : 'प्रतीकात्मक शब्दार्थ कुंजी:'}
-                </span>
-                <div className="flex flex-wrap gap-1.5">
+ </span>
+ <div className="flex flex-wrap gap-1.5">
                   {shabdarthList.map((sh, sIdx) => (
-                    <span
+ <span
                       key={sIdx}
                       className="px-2 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-[11px]"
                     >
-                      <strong className="text-amber-900 dark:text-amber-200">
+ <strong className="text-amber-900 dark:text-amber-200">
                         {language === 'pb' ? ((sh as any).wordPb || sh.word) : language === 'en' ? ((sh as any).wordEn || sh.word) : sh.word}:
-                      </strong>{' '}
+ </strong>{' '}
                       {sh.meaning}
-                    </span>
+ </span>
                   ))}
-                </div>
-              </div>
+ </div>
+ </div>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 space-y-1">
-                <span className="font-bold text-rose-700 dark:text-rose-300 text-[0.6875rem] block">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+ <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 space-y-1">
+ <span className="font-bold text-rose-700 dark:text-rose-300 text-[0.6875rem] block">
                   {language === 'pb' ? '1. ਬਾਹਰੀ ਉਲਟਾ ਦ੍ਰਿਸ਼' : language === 'en' ? '1. Outer Paradox' : '१. बाह्य उल्टा दृश्य'}
-                </span>
-                <p className="leading-relaxed opacity-90 text-xs">{analysis.outerParadoxDeconstruction}</p>
-              </div>
-              <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 space-y-1">
-                <span className="font-bold text-emerald-700 dark:text-emerald-300 text-[0.6875rem] block">
+ </span>
+ <p className="leading-relaxed opacity-90 text-xs">{analysis.outerParadoxDeconstruction}</p>
+ </div>
+ <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 space-y-1">
+ <span className="font-bold text-emerald-700 dark:text-emerald-300 text-[0.6875rem] block">
                   {language === 'pb' ? '2. ਅੰਤਰਮੁਖੀ ਰਹੱਸ' : language === 'en' ? '2. Esoteric Reversal' : '२. अंतर्मुखी आध्यात्मिक रहस्य'}
-                </span>
-                <p className="leading-relaxed opacity-90 text-xs">{analysis.esotericReversalAnalysis}</p>
-              </div>
-            </div>
+ </span>
+ <p className="leading-relaxed opacity-90 text-xs">{analysis.esotericReversalAnalysis}</p>
+ </div>
+ </div>
 
             {verse.bhavarth && (verse.bhavarth[language] || verse.bhavarth.hi) && (
-              <div className="p-3.5 rounded-xl bg-purple-500/10 border border-purple-500/30 space-y-1">
-                <div className="flex items-center gap-1.5 text-purple-800 dark:text-purple-300 font-bold text-xs">
-                  <Crown className="w-3.5 h-3.5" />
-                  <span>{language === 'pb' ? '🔮 ਗੂੜ੍ਹ ਭਾਵਾਰਥ (Inner Meaning):' : language === 'en' ? '🔮 Deep Spiritual Meaning:' : '🔮 गहन दार्शनिक एवं आंतरिक अर्थ:'}</span>
-                </div>
-                <p className="leading-relaxed opacity-95 text-xs sm:text-sm font-serif" style={{ color: themeStyle.text }}>
+ <div className="p-3.5 rounded-xl bg-purple-500/10 border border-purple-500/30 space-y-1">
+ <div className="flex items-center gap-1.5 text-purple-800 dark:text-purple-300 font-bold text-xs">
+ <Crown className="w-3.5 h-3.5" />
+ <span>{language === 'pb' ? '🔮 ਗੂੜ੍ਹ ਭਾਵਾਰਥ (Inner Meaning):' : language === 'en' ? '🔮 Deep Spiritual Meaning:' : '🔮 गहन दार्शनिक एवं आंतरिक अर्थ:'}</span>
+ </div>
+ <p className="leading-relaxed opacity-95 text-xs sm:text-sm font-serif" style={{ color: themeStyle.text }}>
                   {verse.bhavarth[language] || verse.bhavarth.hi}
-                </p>
-              </div>
+ </p>
+ </div>
             )}
 
-            <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 space-y-1">
-              <span className="font-bold text-blue-700 dark:text-blue-300 text-[0.6875rem] block">
+ <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 space-y-1">
+ <span className="font-bold text-blue-700 dark:text-blue-300 text-[0.6875rem] block">
                 🧭 {language === 'pb' ? 'ਸਾਧਕ ਲਈ ਮਾਰਗਦਰਸ਼ਨ' : language === 'en' ? 'Practical Sadhana Guidance' : 'साधक हेतु व्यावहारिक मार्गदर्शन'}
-              </span>
-              <p className="leading-relaxed opacity-90 text-xs">{analysis.practicalSadhanaGuidance}</p>
-            </div>
-          </div>
+ </span>
+ <p className="leading-relaxed opacity-90 text-xs">{analysis.practicalSadhanaGuidance}</p>
+ </div>
+ </div>
         )}
-      </div>
+ </div>
     );
   };
 
@@ -1453,23 +1453,23 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
     const isFullSamvadPlaying = speakingVerseId === verse.id;
 
     return (
-      <div className="space-y-4 text-left">
+ <div className="space-y-4 text-left">
         {showDialoguePart && (
-          <>
+ <>
             {/* Continuous Samvad Listen Control */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#8B2500]/10 text-[#8B2500] dark:bg-amber-500/20 dark:text-amber-200 text-xs font-serif font-bold border border-[#8B2500]/20">
-                <MessageCircle className="w-3.5 h-3.5" />
-                <span>
+ <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
+ <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#8B2500]/10 text-[#8B2500] dark:bg-amber-500/20 dark:text-amber-200 text-xs font-serif font-bold border border-[#8B2500]/20">
+ <MessageCircle className="w-3.5 h-3.5" />
+ <span>
                   {language === 'pb'
                     ? 'ਸਤਿਸੰਗ ਸੰਵਾਦ (ਜਿਗਿਆਸਾ ਅਤੇ ਸਮਾਧਾਨ)'
                     : language === 'en'
                     ? 'Satsang Samvad (Sacred Dialogue)'
                     : 'सत्संग संवाद (जिज्ञासा एवं समाधान)'}
-                </span>
-              </span>
+ </span>
+ </span>
 
-              <button
+ <button
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
@@ -1482,35 +1482,35 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 }`}
               >
                 {isFullSamvadPlaying ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-                <span>
+ <span>
                   {isFullSamvadPlaying
                     ? (language === 'pb' ? 'ਸੰਵਾਦ ਰੋਕੋ' : language === 'en' ? 'Stop Audio' : 'संवाद रोकें')
                     : (language === 'pb' ? 'ਸੰਵਾਦ ਸੁਣੋ' : language === 'en' ? 'Listen Samvad' : 'संवाद सुनें')}
-                </span>
-              </button>
-            </div>
+ </span>
+ </button>
+ </div>
 
             {/* 1. प्रसंग पृष्ठभूमि (Context Note) */}
             {verse.prasangPrishthabhumi && (verse.prasangPrishthabhumi[language] || verse.prasangPrishthabhumi.hi) && (
-              <div
+ <div
                 style={{ borderColor: themeStyle.border }}
                 className="p-3.5 rounded-2xl border bg-[#FBF4E4]/90 dark:bg-amber-950/30 space-y-1"
               >
-                <span className="text-[0.6875rem] font-black uppercase tracking-wider text-[#8B2500] dark:text-amber-300 font-serif block">
-                  🪷 {language === 'pb' ? 'ਪ੍ਰਸੰਗ ਪਿਛੋਕੜ (Context)' : language === 'en' ? 'Context Background' : 'प्रसंग पृष्ठभूमि'}
-                </span>
-                <p
+ <span className="text-[0.6875rem] font-black uppercase tracking-wider text-[#8B2500] dark:text-amber-300 font-serif block">
+                  {language === 'pb' ? 'ਪ੍ਰਸੰਗ ਪਿਛੋਕੜ (Context)' : language === 'en' ? 'Context Background' : 'प्रसंग पृष्ठभूमि'}
+ </span>
+ <p
                   style={{ color: themeStyle.text }}
                   className={`text-xs sm:text-sm leading-relaxed ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} opacity-95`}
                 >
                   {verse.prasangPrishthabhumi[language] || verse.prasangPrishthabhumi.hi}
-                </p>
-              </div>
+ </p>
+ </div>
             )}
 
             {/* 2. Turn-by-Turn Dialogue Cards */}
             {verse.dialogues && verse.dialogues.length > 0 && (
-              <div className="space-y-3">
+ <div className="space-y-3">
                 {verse.dialogues.map((dlg, dIdx) => {
                   const isSatguru =
                     dlg.role === 'satguru' ||
@@ -1526,11 +1526,11 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                   const turnSpeechPayload = [dlgSpeaker, dlgText, ...embeddedLines].filter(Boolean).join('. ');
 
                   return (
-                    <div
+ <div
                       key={turnKey}
                       className={`flex flex-col ${isSatguru ? 'items-end' : 'items-start'}`}
                     >
-                      <div
+ <div
                         className={`w-full sm:w-[92%] rounded-2xl border p-3.5 sm:p-4 shadow-xs space-y-2.5 ${
                           isSatguru
                             ? 'bg-[#FFF5D6] dark:bg-amber-900/35 border-amber-500/50'
@@ -1538,9 +1538,9 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                         }`}
                       >
                         {/* Turn Speaker Header + Per-Turn Audio */}
-                        <div className="flex items-center justify-between gap-2 flex-wrap">
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <span
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <div className="flex items-center gap-2 flex-wrap">
+ <span
                               className={`px-2 py-0.5 rounded-md text-[0.65rem] font-black font-serif ${
                                 isSatguru
                                   ? 'bg-[#8B2500] text-white'
@@ -1550,13 +1550,13 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                               {isSatguru
                                 ? (language === 'pb' ? 'ਸਤਗੁਰੂ ਬਾਣੀ' : language === 'en' ? 'Satguru Vani' : 'सतगुरु वाणी')
                                 : (language === 'pb' ? 'ਜਿਗਿਆਸਾ' : language === 'en' ? 'Jigyasa (Inquiry)' : 'जिज्ञासा')}
-                            </span>
-                            <span className="text-xs font-bold font-serif text-[#8B2500] dark:text-amber-200">
+ </span>
+ <span className="text-xs font-bold font-serif text-[#8B2500] dark:text-amber-200">
                               {dlgSpeaker}
-                            </span>
-                          </div>
+ </span>
+ </div>
 
-                          <button
+ <button
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
@@ -1570,113 +1570,113 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                             title={language === 'pb' ? 'ਇਹ ਅੰਸ਼ ਸੁਣੋ' : language === 'en' ? 'Listen Turn' : 'यह संवाद सुनें'}
                           >
                             {isTurnSpeaking ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-                          </button>
-                        </div>
+ </button>
+ </div>
 
                         {/* Dialogue Spoken Prose */}
                         {dlgText && (
-                          <p
+ <p
                             style={{ color: isSatguru ? undefined : themeStyle.text }}
                             className={`text-xs sm:text-sm leading-relaxed ${
                               fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'
                             } ${isSatguru ? 'text-stone-900 dark:text-amber-50' : ''}`}
                           >
                             {dlgText}
-                          </p>
+ </p>
                         )}
 
                         {/* Highlighted Embedded Verse / Doha */}
                         {embeddedLines.length > 0 && (
-                          <div className="p-3.5 rounded-xl bg-white/85 dark:bg-zinc-950/70 border-2 border-amber-500/45 text-center space-y-1.5 shadow-inner">
+ <div className="p-3.5 rounded-xl bg-white/85 dark:bg-zinc-950/70 border-2 border-amber-500/45 text-center space-y-1.5 shadow-inner">
                             {embeddedLines.map((evLine, evIdx) => (
-                              <p
+ <p
                                 key={evIdx}
                                 className={`${
                                   fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'
                                 } font-black ${fontStyle.verse} text-[#8B2500] dark:text-amber-300 leading-relaxed`}
                               >
                                 {renderInteractiveLine(evLine)}
-                              </p>
+ </p>
                             ))}
-                          </div>
+ </div>
                         )}
-                      </div>
-                    </div>
+ </div>
+ </div>
                   );
                 })}
-              </div>
+ </div>
             )}
-          </>
+ </>
         )}
 
         {showCommentaryPart && isMeaningVisible(verse.id) && (
-          <div className="space-y-3 pt-1">
+ <div className="space-y-3 pt-1">
             {/* 3. सरल भावार्थ */}
             {(verse.saralBhavarth || verse.bhavarth) && (
-              <div
+ <div
                 style={{ backgroundColor: themeStyle.highlight, borderColor: themeStyle.border }}
                 className="p-3.5 rounded-2xl border space-y-1.5"
               >
-                <span className="text-xs font-black font-serif text-[#8B2500] dark:text-amber-300 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                  <span>
+ <span className="text-xs font-black font-serif text-[#8B2500] dark:text-amber-300 flex items-center gap-1.5">
+ <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+ <span>
                     {language === 'pb' ? 'ਸਰਲ ਭਾਵਾਰਥ (Meaning)' : language === 'en' ? 'Simple Essence (Saral Bhavarth)' : 'सरल भावार्थ'}
-                  </span>
-                </span>
-                <p
+ </span>
+ </span>
+ <p
                   style={{ color: themeStyle.text }}
                   className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} text-xs sm:text-sm leading-relaxed opacity-95`}
                 >
                   {(verse.saralBhavarth?.[language] || verse.saralBhavarth?.hi) ||
                     (verse.bhavarth?.[language] || verse.bhavarth?.hi)}
-                </p>
-              </div>
+ </p>
+ </div>
             )}
 
             {/* 4. गूढ़ रहस्य एवं दृष्टांत */}
             {verse.deepInsight && (verse.deepInsight[language] || verse.deepInsight.hi) && (
-              <div className="p-3.5 rounded-2xl border border-amber-500/35 bg-amber-500/10 space-y-1.5">
-                <span className="text-xs font-black font-serif text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
-                  <Compass className="w-3.5 h-3.5 text-amber-600" />
-                  <span>
+ <div className="p-3.5 rounded-2xl border border-amber-500/35 bg-amber-500/10 space-y-1.5">
+ <span className="text-xs font-black font-serif text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
+ <Compass className="w-3.5 h-3.5 text-amber-600" />
+ <span>
                     {language === 'pb'
                       ? 'ਗੂੜ੍ਹ ਰਹੱਸ ਅਤੇ ਦ੍ਰਿਸ਼ਟਾਂਤ'
                       : language === 'en'
                       ? 'Deep Spiritual Insight & Example'
                       : 'गूढ़ रहस्य एवं दृष्टांत'}
-                  </span>
-                </span>
-                <p
+ </span>
+ </span>
+ <p
                   style={{ color: themeStyle.text }}
                   className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} text-xs sm:text-sm leading-relaxed opacity-95`}
                 >
                   {verse.deepInsight[language] || verse.deepInsight.hi}
-                </p>
-              </div>
+ </p>
+ </div>
             )}
 
             {/* 5. आज का जीवन सूत्र और अनुशासन + Interactive DailySadhanaGoal Checkbox */}
             {verse.dailyDiscipline && (verse.dailyDiscipline.actionStep[language] || verse.dailyDiscipline.actionStep.hi) && (
-              <div className="p-3.5 rounded-2xl border-2 border-emerald-600/35 bg-emerald-500/10 space-y-2.5">
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span className="text-xs font-black font-serif text-emerald-900 dark:text-emerald-200 flex items-center gap-1.5">
-                    <Target className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>
+ <div className="p-3.5 rounded-2xl border-2 border-emerald-600/35 bg-emerald-500/10 space-y-2.5">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <span className="text-xs font-black font-serif text-emerald-900 dark:text-emerald-200 flex items-center gap-1.5">
+ <Target className="w-3.5 h-3.5 text-emerald-600" />
+ <span>
                       {language === 'pb'
                         ? 'ਅੱਜ ਦਾ ਜੀਵਨ ਸੂਤਰ ਅਤੇ ਅਨੁਸ਼ਾਸਨ'
                         : language === 'en'
                         ? 'Daily Life Principle & Discipline'
                         : 'आज का जीवन सूत्र और अनुशासन'}
-                    </span>
-                  </span>
-                </div>
-                <p
+ </span>
+ </span>
+ </div>
+ <p
                   style={{ color: themeStyle.text }}
                   className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} text-xs sm:text-sm leading-relaxed`}
                 >
                   {verse.dailyDiscipline.actionStep[language] || verse.dailyDiscipline.actionStep.hi}
-                </p>
-                <label
+ </p>
+ <label
                   onClick={(e) => e.stopPropagation()}
                   className={`flex items-center gap-2.5 p-2.5 rounded-xl border cursor-pointer transition ${
                     isSankalpChecked
@@ -1684,26 +1684,26 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                       : 'bg-white/80 dark:bg-zinc-900/80 border-emerald-600/35 hover:bg-emerald-500/15'
                   }`}
                 >
-                  <input
+ <input
                     type="checkbox"
                     checked={isSankalpChecked}
                     onChange={() => handleToggleKabirSagarSankalp(sankalpKey)}
                     className="w-4 h-4 accent-emerald-700 cursor-pointer shrink-0"
                   />
-                  <span className="text-xs font-bold font-serif">
+ <span className="text-xs font-bold font-serif">
                     {language === 'pb'
                       ? 'ਸਾਡਾ ਅੱਜ ਦਾ ਸੰਕਲਪ (दैनिक साधना में जोड़ें)'
                       : language === 'en'
                       ? 'Our Daily Resolution (Sync to Daily Sadhana Goal)'
                       : 'हमारा आज का संकल्प (दैनिक साधना लक्ष्य में जोड़ें)'}
-                  </span>
+ </span>
                   {isSankalpChecked && <CheckCircle2 className="w-4 h-4 ml-auto shrink-0" />}
-                </label>
-              </div>
+ </label>
+ </div>
             )}
-          </div>
+ </div>
         )}
-      </div>
+ </div>
     );
   };
 
@@ -1712,10 +1712,10 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
     const bhav = verse.bhavarth ? (verse.bhavarth[language] || verse.bhavarth.hi) : '';
     const header =
       language === 'pb'
-        ? '🌹 ।। ਸਤਯਨਾਮ ।। 🌹'
+        ? '॥ ਸਤਯਨਾਮ ॥'
         : language === 'en'
-        ? '🌹 || Satyanaam || 🌹'
-        : '🌹 ।। सत्यनाम ।। 🌹';
+        ? '॥ Satyanaam ॥'
+        : '॥ सत्यनाम ॥';
     const bhavLabel =
       language === 'pb'
         ? 'ਭਾਵਾਰਥ:'
@@ -1724,10 +1724,10 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
         : 'भावार्थ:';
     const footer =
       language === 'pb'
-        ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏'
+        ? '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥'
         : language === 'en'
-        ? '|| Saheb Bandagi Saheb || 🙏'
-        : '।। साहेब बंदगी साहेब ।। 🙏';
+        ? '॥ Saheb Bandagi Saheb ॥'
+        : '॥ साहेब बंदगी साहेब ॥';
     const verseText = verse.lines[language]?.join('\n') || verse.lines.hi.join('\n');
     const textToCopy = `${header}\n\n${verseText}${bhav ? `\n\n${bhavLabel}\n${bhav}` : ''}\n\n${footer}`;
     try {
@@ -1843,7 +1843,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
   };
 
   return (
-    <div
+ <div
       id="master-granth-library"
       style={{
         backgroundColor: themeStyle.bg,
@@ -1853,29 +1853,29 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
     >
       {/* Floating Exit Button for Zen Mode */}
       {zenMode && (
-        <button
+ <button
           type="button"
           onClick={() => setZenMode(false)}
           className="fixed top-4 right-4 z-[100] min-h-[44px] px-4 py-2 rounded-full bg-[#8B2500] hover:bg-[#7C1D00] text-white text-xs font-bold font-serif shadow-2xl transition-all cursor-pointer flex items-center gap-1.5 active:scale-95 border border-white/30"
           title={language === 'pb' ? 'ਜੇਨ ਮੋਡ ਬੰਦ ਕਰੋ' : language === 'en' ? 'Exit Zen Mode' : 'ज़ेन एकाग्रता बंद करें'}
         >
-          <EyeOff size={15} />
-          <span>{language === 'pb' ? 'ਜੇਨ ਮੋਡ ਬੰਦ ਕਰੋ' : language === 'en' ? 'Exit Zen Mode' : 'ज़ेन मोड बंद करें'}</span>
-        </button>
+ <EyeOff size={15} />
+ <span>{language === 'pb' ? 'ਜੇਨ ਮੋਡ ਬੰਦ ਕਰੋ' : language === 'en' ? 'Exit Zen Mode' : 'ज़ेन मोड बंद करें'}</span>
+ </button>
       )}
 
       {/* Top Main Heading: Saheb World Sacred Granths & Features */}
       {!zenMode && !selectedGranthSlug && (
-        <div 
+ <div 
           style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold }}
           className="p-4 sm:p-5 rounded-3xl border shadow-sm relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3"
         >
-          <div className="space-y-1">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-800 dark:text-amber-300">
-              <Sparkles className="w-4 h-4 text-amber-600" />
-              <span>{language === 'pb' ? 'ਪਾਵਨ ਗ੍ਰੰਥਾਵਲੀ ਤੇ ਸਾਧਨਾ ਪੋਰਟਲ' : language === 'en' ? 'Sacred Scriptures & Sadhana Portals' : 'पावन ग्रंथावली एवं साधना पोर्टल'}</span>
-            </div>
-            <h1 
+ <div className="space-y-1">
+ <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-800 dark:text-amber-300">
+ <Sparkles className="w-4 h-4 text-amber-600" />
+ <span>{language === 'pb' ? 'ਪਾਵਨ ਗ੍ਰੰਥਾਵਲੀ ਤੇ ਸਾਧਨਾ ਪੋਰਟਲ' : language === 'en' ? 'Sacred Scriptures & Sadhana Portals' : 'पावन ग्रंथावली एवं साधना पोर्टल'}</span>
+ </div>
+ <h1 
               style={{ color: theme.sacredMaroon }}
               className="text-xl sm:text-2xl font-black font-serif tracking-tight"
             >
@@ -1884,57 +1884,57 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 : language === 'en' 
                 ? 'Saheb World Sacred Granths & Features' 
                 : 'साहेब वर्ल्ड पावन ग्रन्थ एवं समस्त साधना फीचर्स'}
-            </h1>
-            <p className="text-xs sm:text-sm text-stone-700 dark:text-stone-300 max-w-2xl font-medium font-serif">
+ </h1>
+ <p className="text-xs sm:text-sm text-stone-700 dark:text-stone-300 max-w-2xl font-medium font-serif">
               {language === 'pb'
                 ? '੬ ਮੁੱਖ ਪ੍ਰਮਾਣਿਕ ਧਰਮ ਗ੍ਰੰਥ, ਸੰਧਿਆ ਆਰਤੀ, ਨਿਤਨੇਮ, ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਰਿਚਯ ਤੇ ਚਾਰੇ ਜੁੱਗ ਲੀਲਾਵਾਂ ਸਮੇਤ ਸਮੁੱਚਾ ਅਧਿਆਤਮਿਕ ਸੰਗ੍ਰਹਿ।'
                 : language === 'en'
                 ? '6 Authentic Holy Scriptures, Sandhya Aarti, Nitnem, Satguru Kabir Saheb Biography & Four Yugas Leelas, and all sacred features.'
                 : '६ मुख्य प्रामाणिक धर्मग्रन्थ, संध्या आरती, नितनेम, सतगुरु कबीर साहेब परिचय एवं चारों युग लीलाएं सहित सम्पूर्ण आध्यात्मिक साधना संग्रह।'}
-            </p>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="text-xs font-bold font-serif px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/40 shadow-2xs">
+ </p>
+ </div>
+ <div className="flex items-center gap-2 shrink-0">
+ <span className="text-xs font-bold font-serif px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/40 shadow-2xs">
               {language === 'pb'
                 ? `${MASTER_GRANTH_CATALOG.length} ਪਵਿੱਤਰ ਗ੍ਰੰਥ • ੬ ਮੁੱਖ ਸਾਧਨਾ ਦੁਆਰ`
                 : language === 'en'
                 ? `${MASTER_GRANTH_CATALOG.length} Sacred Granths • 6 Main Sadhana Portals`
                 : `${MASTER_GRANTH_CATALOG.length} पवित्र ग्रन्थ • ६ मुख्य साधना द्वार`}
-            </span>
-          </div>
-        </div>
+ </span>
+ </div>
+ </div>
       )}
 
       {/* Spacious Granth Library Interface: Grid containers for holy texts */}
       {!zenMode && !selectedGranthSlug && (
-        <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-3" style={{ borderColor: themeStyle.border }}>
-            <div className="space-y-1">
-              <h2 className="text-xl sm:text-2xl font-black font-serif flex items-center gap-2" style={{ color: theme.sacredMaroon }}>
-                <Library className="w-6 h-6 text-amber-600 shrink-0" />
-                <span>{language === 'pb' ? 'ਪਾਵਨ ਗ੍ਰੰਥਾਵਲੀ ਮੁੱਖ ਦੁਆਰ (੬ ਪਵਿੱਤਰ ਧਰਮ ਗ੍ਰੰਥ)' : language === 'en' ? 'Sacred Granth Bookshelf Hub (6 Holy Scriptures)' : 'पावन ग्रन्थालय मुख्य द्वार (६ पवित्र धर्मग्रंथ)'}</span>
-              </h2>
-              <p className="text-xs font-serif opacity-80">
+ <div className="space-y-4">
+ <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-3" style={{ borderColor: themeStyle.border }}>
+ <div className="space-y-1">
+ <h2 className="text-xl sm:text-2xl font-black font-serif flex items-center gap-2" style={{ color: theme.sacredMaroon }}>
+ <Library className="w-6 h-6 text-amber-600 shrink-0" />
+ <span>{language === 'pb' ? 'ਪਾਵਨ ਗ੍ਰੰਥਾਵਲੀ ਮੁੱਖ ਦੁਆਰ (੬ ਪਵਿੱਤਰ ਧਰਮ ਗ੍ਰੰਥ)' : language === 'en' ? 'Sacred Granth Bookshelf Hub (6 Holy Scriptures)' : 'पावन ग्रन्थालय मुख्य द्वार (६ पवित्र धर्मग्रंथ)'}</span>
+ </h2>
+ <p className="text-xs font-serif opacity-80">
                 {language === 'pb'
                   ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਖੀ ਸੰਗ੍ਰਹਿ, ਸ਼੍ਰੀ ਕਬੀਰ ਬੀਜਕ, ਸ਼੍ਰੀ ਕਬੀਰ ਸਾਗਰ, ਸਤਗੁਰੂ ਕਬੀਰ ਸ਼ਬਦਾਵਲੀ, ਸਤਗੁਰੂ ਕਬੀਰ ਗ੍ਰੰਥਾਵਲੀ ਤੇ ਸਤਗੁਰੂ ਕਬੀਰ ਉਲਟਬਾਂਸੀ ਦਾ ਪ੍ਰਮਾਣਿਕ ਸੰਗ੍ਰਹਿ।'
                   : language === 'en'
                   ? 'Canonical digital vaults for Satguru Kabir Sakhi Sangrah, Sri Kabir Beejak, Sri Kabir Sagar, Satguru Kabir Shabdavali, Satguru Kabir Granthavali, and Satguru Kabir Ulatbaasi.'
                   : 'सतगुरु कबीर साखी संग्रह, श्री कबीर बीजक, श्री कबीर सागर, सतगुरु कबीर शब्दावली, सतगुरु कबीर ग्रंथावली एवं सतगुरु कबीर उलटबांसी का सम्पूर्ण प्रामाणिक ग्रन्थालय।'}
-              </p>
-            </div>
-            <div className="text-xs font-bold font-mono px-3 py-1 rounded-xl bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 shrink-0 self-start sm:self-auto">
+ </p>
+ </div>
+ <div className="text-xs font-bold font-mono px-3 py-1 rounded-xl bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 shrink-0 self-start sm:self-auto">
               {language === 'pb'
                 ? `੬ ਮੁੱਖ ਗ੍ਰੰਥ • ${MASTER_GRANTH_CATALOG.reduce((acc, g) => acc + (g.chapters.length || g.totalChapters || 0), 0)}+ ਅੰਗ/ਅਧਿਆਇ`
                 : language === 'en'
                 ? 'Master Scripture Sanctuary • 7 Core Scriptures'
                 : 'समस्त पावन ग्रन्थालय • ७ मुख्य ग्रन्थ'}
-            </div>
-          </div>
+ </div>
+ </div>
 
           {/* Granth Grid Containers: Slot #1 Nitnem + 6 Core Scriptures */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {/* Slot #1: Nitnem Gutka Saheb Card inside Master Bookshelf */}
-            <div
+ <div
               id="granth-card-nitnem-gutka"
               role="button"
               tabIndex={0}
@@ -1956,33 +1956,33 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
               }}
               className="p-4 sm:p-5 rounded-2xl border-2 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex flex-col justify-between h-full group relative overflow-hidden shadow-sm hover:shadow-md hover:border-amber-600"
             >
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full text-[0.625rem] sm:text-[0.6875rem] font-black border font-serif bg-amber-500/20 text-amber-800 border-amber-500/40">
+ <div className="space-y-2.5">
+ <div className="flex items-center justify-between gap-2">
+ <span className="px-2.5 py-0.5 rounded-full text-[0.625rem] sm:text-[0.6875rem] font-black border font-serif bg-amber-500/20 text-amber-800 border-amber-500/40">
                     {language === 'pb' ? 'ਨਿੱਤ ਪਾਠ · Slot #1' : language === 'en' ? 'Daily Path · Slot #1' : 'नित्य पाठ · Slot #1'}
-                  </span>
-                  <BookOpen className="w-5 h-5 text-amber-600 group-hover:scale-110 transition-transform" aria-hidden="true" />
-                </div>
-                <div>
-                  <h3 style={{ color: theme.sacredMaroon }} className="text-base sm:text-lg font-black font-serif tracking-wide group-hover:text-amber-700 transition">
+ </span>
+ <BookOpen className="w-5 h-5 text-amber-600 group-hover:scale-110 transition-transform" aria-hidden="true" />
+ </div>
+ <div>
+ <h3 style={{ color: theme.sacredMaroon }} className="text-base sm:text-lg font-black font-serif tracking-wide group-hover:text-amber-700 transition">
                     {language === 'pb' ? 'ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ' : language === 'en' ? 'Nitnem Gutka Saheb' : 'नितनेम गुटका साहेब'}
-                  </h3>
-                  <p className="text-[0.6875rem] sm:text-xs opacity-80 mt-1 line-clamp-2 font-serif leading-relaxed">
+ </h3>
+ <p className="text-[0.6875rem] sm:text-xs opacity-80 mt-1 line-clamp-2 font-serif leading-relaxed">
                     {language === 'pb'
                       ? 'ਪ੍ਰਭਾਤ, ਸੰਧਿਆ, ਗਾਇਤਰੀ, ਪੂਨੋ ਮਹਾਤਮਯ, ਚਾਲੀਸਾ, ਬਾਰਹਮਾਸੀ ਤੇ ਤੀਸਾ ਯੰਤਰ ਦਾ ਪਾਵਨ ਸੰਗ੍ਰਹਿ।'
                       : language === 'en'
                       ? 'Sacred 7-section daily prayer Gutka with Pothi reader & audio.'
                       : 'प्रभात, संध्या, गायत्री, पूनो महात्म्य, चालीसा, बारहमासी एवं तीसा यंत्र का नित्य पाठ।'}
-                  </p>
-                </div>
-              </div>
-              <div style={{ borderColor: themeStyle.border }} className="mt-3.5 pt-2.5 border-t flex items-center justify-between text-[0.6875rem] font-bold">
-                <span className="text-amber-700 font-serif">
+ </p>
+ </div>
+ </div>
+ <div style={{ borderColor: themeStyle.border }} className="mt-3.5 pt-2.5 border-t flex items-center justify-between text-[0.6875rem] font-bold">
+ <span className="text-amber-700 font-serif">
                   {language === 'pb' ? 'ਨਿਤਨੇਮ ਖੋਲ੍ਹੋ' : language === 'en' ? 'Open Nitnem Vault' : 'नितनेम गुटका खोलें'}
-                </span>
-                <ChevronRight size={14} className="text-amber-700 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
-              </div>
-            </div>
+ </span>
+ <ChevronRight size={14} className="text-amber-700 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+ </div>
+ </div>
 
             {MASTER_GRANTH_CATALOG.map((granth) => {
               const isSelected = granth.slug === selectedGranthSlug;
@@ -2012,7 +2012,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
               const tag = getGranthTag();
 
               return (
-                <div
+ <div
                   key={granth.id}
                   id={`granth-card-${granth.slug}`}
                   role="button"
@@ -2039,25 +2039,25 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                     isSelected ? 'border-amber-600 hover:border-amber-600' : 'border-gray-200 dark:border-zinc-700 hover:border-amber-600'
                   }`}
                 >
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className={`px-2.5 py-0.5 rounded-full text-[0.625rem] sm:text-[0.6875rem] font-black border font-serif ${tag.color}`}>
+ <div className="space-y-2.5">
+ <div className="flex items-center justify-between gap-2">
+ <span className={`px-2.5 py-0.5 rounded-full text-[0.625rem] sm:text-[0.6875rem] font-black border font-serif ${tag.color}`}>
                         {tag.text}
-                      </span>
-                      <Scroll className="w-5 h-5 text-amber-600 group-hover:scale-110 transition-transform" aria-hidden="true" />
-                    </div>
+ </span>
+ <Scroll className="w-5 h-5 text-amber-600 group-hover:scale-110 transition-transform" aria-hidden="true" />
+ </div>
 
-                    <div>
-                      <h3 
+ <div>
+ <h3 
                         style={{ color: theme.sacredMaroon }}
                         className="text-base sm:text-lg font-black font-serif tracking-wide group-hover:text-amber-700 transition"
                       >
                         {granth.title[language] || granth.title.hi}
-                      </h3>
-                      <p className="text-[0.6875rem] sm:text-xs opacity-80 mt-1 line-clamp-2 font-serif leading-relaxed">
+ </h3>
+ <p className="text-[0.6875rem] sm:text-xs opacity-80 mt-1 line-clamp-2 font-serif leading-relaxed">
                         {granth.subtitle[language] || granth.subtitle.hi}
-                      </p>
-                    </div>
+ </p>
+ </div>
 
                     {/* Persistent Progress Tracker Indicator */}
                     {(() => {
@@ -2065,76 +2065,76 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                       if (!progress) return null;
                       const chapterName = granth.chapters.find(c => c.id === progress.chapterId)?.title[language] || progress.chapterId;
                       return (
-                        <div className="pt-1.5 space-y-1">
-                          <div className="flex items-center justify-between text-[0.625rem] font-bold font-mono text-amber-800 dark:text-amber-300">
-                            <span className="truncate max-w-[150px]">📖 {chapterName}</span>
-                            <span>{progress.progressPercent || 1}%</span>
-                          </div>
-                          <div className="w-full bg-amber-500/20 rounded-full h-1.5 overflow-hidden">
-                            <div 
+ <div className="pt-1.5 space-y-1">
+ <div className="flex items-center justify-between text-[0.625rem] font-bold font-mono text-amber-800 dark:text-amber-300">
+ <span className="truncate max-w-[150px]">📖 {chapterName}</span>
+ <span>{progress.progressPercent || 1}%</span>
+ </div>
+ <div className="w-full bg-amber-500/20 rounded-full h-1.5 overflow-hidden">
+ <div 
                               className="bg-amber-600 h-full rounded-full transition-all duration-500"
                               style={{ width: `${Math.max(5, progress.progressPercent || 1)}%` }}
                             />
-                          </div>
-                        </div>
+ </div>
+ </div>
                       );
                     })()}
-                  </div>
+ </div>
 
-                  <div 
+ <div 
                     style={{ borderColor: themeStyle.border }}
                     className="mt-3.5 pt-2.5 border-t flex items-center justify-between text-[0.6875rem] font-bold"
                   >
-                    <span className="text-amber-700 font-serif flex items-center gap-1">
+ <span className="text-amber-700 font-serif flex items-center gap-1">
                       {backgroundSync.getBookProgress(granth.slug) ? (
-                        <>
-                          <BookMarked size={12} className="text-amber-600 animate-pulse" />
-                          <span>{language === 'pb' ? 'ਪੜ੍ਹਾਈ ਜਾਰੀ ਰੱਖੋ (Resume)' : language === 'en' ? 'Resume Reading' : 'आगे पढ़ें (Resume)'}</span>
-                        </>
+ <>
+ <BookMarked size={12} className="text-amber-600 animate-pulse" />
+ <span>{language === 'pb' ? 'ਪੜ੍ਹਾਈ ਜਾਰੀ ਰੱਖੋ (Resume)' : language === 'en' ? 'Resume Reading' : 'आगे पढ़ें (Resume)'}</span>
+ </>
                       ) : (
                         language === 'pb' ? 'ਪਾਵਨ ਗ੍ਰੰਥ ਖੋਲ੍ਹੋ' : language === 'en' ? 'Open Granth Vault' : 'पावन ग्रन्थ खोलें'
                       )}
-                    </span>
-                    <ChevronRight size={14} className="text-amber-700 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
-                  </div>
-                </div>
+ </span>
+ <ChevronRight size={14} className="text-amber-700 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+ </div>
+ </div>
               );
             })}
-          </div>
+ </div>
 
           {/* ========================================================================= */}
           {/* SAMAST FEATURES & SPIRITUAL PORTALS (समस्त पावन फीचर्स एवं साधना द्वार) */}
           {/* ========================================================================= */}
-          <div className="pt-6 border-t space-y-4" style={{ borderColor: themeStyle.border }}>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div className="space-y-1">
-                <h3 className="text-lg sm:text-xl font-black font-serif flex items-center gap-2" style={{ color: theme.sacredMaroon }}>
-                  <Sparkles className="w-5 h-5 text-amber-600 shrink-0" />
-                  <span>
+ <div className="pt-6 border-t space-y-4" style={{ borderColor: themeStyle.border }}>
+ <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+ <div className="space-y-1">
+ <h3 className="text-lg sm:text-xl font-black font-serif flex items-center gap-2" style={{ color: theme.sacredMaroon }}>
+ <Sparkles className="w-5 h-5 text-amber-600 shrink-0" />
+ <span>
                     {language === 'pb' 
                       ? 'ਸਾਹੇਬ ਵਰਲਡ ਸਮਸਤ ਫੀਚਰਸ ਤੇ ਸਾਧਨਾ ਦੁਆਰ' 
                       : language === 'en' 
                       ? 'Saheb World All Spiritual Features & Portals' 
                       : 'साहेब वर्ल्ड समस्त फीचर्स एवं साधना द्वार'}
-                  </span>
-                </h3>
-                <p className="text-xs font-serif opacity-80">
+ </span>
+ </h3>
+ <p className="text-xs font-serif opacity-80">
                   {language === 'pb'
                     ? 'ਸੰਧਿਆ ਆਰਤੀ, ਪ੍ਰਭਾਤ ਮੰਗਲ ਗਾਨ, ਸਤਗੁਰੂ ਦਿਵਯ ਆਦੇਸ਼ ਮਾਰਗਦਰਸ਼ਨ, ਪੰਚਾਮ੍ਰਿਤ ਨੇਮ ਤੇ ਸਾਧਨਾ ਟਰੈਕਰ ਸਮੇਤ ਸਮੁੱਚੇ ਪਵਿੱਤਰ ਸਾਧਨ।'
                     : language === 'en'
                     ? 'Direct access to Sandhya Aarti & Prabhat Gaan, Satguru Divine Guidance, Panchamrit Vows & Sadhana Tracker, and all core features.'
                     : 'संध्या आरती एवं प्रभात गान, सतगुरु दिव्य आदेश (मार्गदर्शन), पंचामृत नेम एवं साधना ट्रैकर सहित समस्त पावन आध्यात्मिक साधन।'}
-                </p>
-              </div>
-              <span className="text-xs font-bold font-serif px-3 py-1 rounded-xl bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 shrink-0 self-start sm:self-auto">
+ </p>
+ </div>
+ <span className="text-xs font-bold font-serif px-3 py-1 rounded-xl bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 shrink-0 self-start sm:self-auto">
                 {language === 'pb' ? 'ਸਮਸਤ ਸਾਧਨਾ ਕੇਂਦਰ' : language === 'en' ? 'Complete Sadhana Hub' : 'समस्त साधना केंद्र'}
-              </span>
-            </div>
+ </span>
+ </div>
 
             {/* Featured Portals Cards Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
               {/* 0. Prabhat-Sandhya Sakhi (Direct Shortcut) */}
-              <div
+ <div
                 onClick={() => {
                   sacredHaptics.lightTap();
                   if (onSelectView) {
@@ -2149,44 +2149,44 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 }}
                 className="p-4 sm:p-5 rounded-2xl border-2 hover:border-amber-600 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex flex-col justify-between group relative overflow-hidden shadow-sm hover:shadow-md"
               >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[0.625rem] sm:text-[0.6875rem] font-black border font-serif bg-amber-500/20 text-amber-800 border-amber-500/40">
+ <div className="space-y-2.5">
+ <div className="flex items-center justify-between gap-2">
+ <span className="px-2.5 py-0.5 rounded-full text-[0.625rem] sm:text-[0.6875rem] font-black border font-serif bg-amber-500/20 text-amber-800 border-amber-500/40">
                       {language === 'pb' ? 'ਨਿਤਨੇਮ ਪਾਠ' : language === 'en' ? 'Daily Prayer' : 'नितनेम पाठ'}
-                    </span>
-                    <Sun className="w-5 h-5 text-amber-600 group-hover:scale-110 transition-transform" />
-                  </div>
+ </span>
+ <Sun className="w-5 h-5 text-amber-600 group-hover:scale-110 transition-transform" />
+ </div>
 
-                  <div>
-                    <h4 
+ <div>
+ <h4 
                       style={{ color: theme.sacredMaroon }}
                       className="text-base sm:text-lg font-black font-serif tracking-wide group-hover:text-amber-700 transition"
                     >
                       {language === 'pb' ? 'ਪ੍ਰਭਾਤ-ਸੰਧਿਆ ਸਾਖੀ ਪਾਠ' : language === 'en' ? 'Prabhat Sandhya Sakhi Path' : 'प्रभात-सन्ध्या साखी पाठ'}
-                    </h4>
-                    <p className="text-[0.6875rem] sm:text-xs opacity-80 mt-1 line-clamp-2 font-serif leading-relaxed">
+ </h4>
+ <p className="text-[0.6875rem] sm:text-xs opacity-80 mt-1 line-clamp-2 font-serif leading-relaxed">
                       {language === 'pb'
                         ? 'ਪਾਵਨ ਪ੍ਰਭਾਤ ਸਾਖੀਆਂ, ਗਿਆਨ ਗੁਦੜੀ, ਅਰਜ਼ੀਨਾਮਾ, ਵਿਨਤੀ ਤੇ ਪ੍ਰਭਾਤ ਮੰਗਲ ਪਾਠ ਦਾ ਸੰਗ੍ਰਹਿ।'
                         : language === 'en'
                         ? 'Collection of Prabhat Sakhis, Gyaan Gudadi, Arjinama, Vinti and Morning Prayers.'
                         : 'पावन प्रभात साखियाँ, ज्ञान गुदड़ी, अर्जीनामा, विनती एवं प्रभात मंगल पाठ का संकलन।'}
-                    </p>
-                  </div>
-                </div>
+ </p>
+ </div>
+ </div>
 
-                <div 
+ <div 
                   style={{ borderColor: themeStyle.border }}
                   className="mt-3.5 pt-2.5 border-t flex items-center justify-between text-[0.6875rem] font-bold"
                 >
-                  <span className="text-amber-700 font-serif">
+ <span className="text-amber-700 font-serif">
                     {language === 'pb' ? 'ਪਾਠ ਸ਼ੁਰੂ ਕਰੋ' : language === 'en' ? 'Begin Recitation' : 'पाठ प्रारंभ करें'}
-                  </span>
-                  <ChevronRight size={14} className="text-amber-700 group-hover:translate-x-0.5 transition-transform" />
-                </div>
-              </div>
+ </span>
+ <ChevronRight size={14} className="text-amber-700 group-hover:translate-x-0.5 transition-transform" />
+ </div>
+ </div>
 
               {/* 1. Sandhya Aarti & Prabhat Gaan */}
-              <div
+ <div
                 onClick={() => {
                   sacredHaptics.lightTap();
                   if (onSelectView) {
@@ -2199,44 +2199,44 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 }}
                 className="p-4 sm:p-5 rounded-2xl border-2 hover:border-amber-600 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex flex-col justify-between group relative overflow-hidden shadow-sm hover:shadow-md"
               >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[0.625rem] sm:text-[0.6875rem] font-black border font-serif bg-amber-500/20 text-amber-800 border-amber-500/40">
+ <div className="space-y-2.5">
+ <div className="flex items-center justify-between gap-2">
+ <span className="px-2.5 py-0.5 rounded-full text-[0.625rem] sm:text-[0.6875rem] font-black border font-serif bg-amber-500/20 text-amber-800 border-amber-500/40">
                       {language === 'pb' ? 'ਨਿਤਨੇਮ ਅਰਚਨਾ' : language === 'en' ? 'Daily Liturgy' : 'नितनेम अर्चना'}
-                    </span>
-                    <Flame className="w-5 h-5 text-amber-600 group-hover:scale-110 transition-transform" />
-                  </div>
+ </span>
+ <Flame className="w-5 h-5 text-amber-600 group-hover:scale-110 transition-transform" />
+ </div>
 
-                  <div>
-                    <h4 
+ <div>
+ <h4 
                       style={{ color: theme.sacredMaroon }}
                       className="text-base sm:text-lg font-black font-serif tracking-wide group-hover:text-amber-700 transition"
                     >
                       {language === 'pb' ? 'ਅਲੌਕਿਕ ਸੰਧਿਆ ਆਰਤੀ ਤੇ ਪ੍ਰਭਾਤ ਗਾਨ' : language === 'en' ? 'Alaukik Sandhya Aarti & Prayers' : 'अलौकिक संध्या आरती एवं प्रभात गान'}
-                    </h4>
-                    <p className="text-[0.6875rem] sm:text-xs opacity-80 mt-1 line-clamp-2 font-serif leading-relaxed">
+ </h4>
+ <p className="text-[0.6875rem] sm:text-xs opacity-80 mt-1 line-clamp-2 font-serif leading-relaxed">
                       {language === 'pb'
                         ? '੪ ਪਾਵਨ ਆਰਤੀਆਂ (ਜੈ ਜੈ ਸਤਯ ਕਬੀਰ, ਗ਼ਰੀਬ ਨਿਵਾਜ਼, ਸ਼੍ਰੀ ਗੁਰੂਦੇਵ, ਸਤਯਨਾਮ ਕੀਜੈ), ਪ੍ਰਭਾਤ ਮੰਗਲ ਗਾਨ ਤੇ ਆਰਤੀ ਗਾਨ ਆਡੀਓ।'
                         : language === 'en'
                         ? '4 authentic Aartis (Jai Jai Satya Kabir, Gareeb Niwaj, Shri Gurudev, Satyanaam Keejai), Prabhat Gaan & audio recitation.'
                         : '४ पावन आरतियां (जय जय सत्य कबीर, गरीब निवाज, श्री गुरुदेव, सत्यनाम कीजै), प्रभात मंगल गान एवं आरती गान ऑडियो।'}
-                    </p>
-                  </div>
-                </div>
+ </p>
+ </div>
+ </div>
 
-                <div 
+ <div 
                   style={{ borderColor: themeStyle.border }}
                   className="mt-3.5 pt-2.5 border-t flex items-center justify-between text-[0.6875rem] font-bold"
                 >
-                  <span className="text-amber-700 font-serif">
+ <span className="text-amber-700 font-serif">
                     {language === 'pb' ? 'ਆਰਤੀ ਧਾਮ ਖੋਲ੍ਹੋ' : language === 'en' ? 'Open Sanctuary' : 'आरती धाम खोलें'}
-                  </span>
-                  <ChevronRight size={14} className="text-amber-700 group-hover:translate-x-0.5 transition-transform" />
-                </div>
-              </div>
+ </span>
+ <ChevronRight size={14} className="text-amber-700 group-hover:translate-x-0.5 transition-transform" />
+ </div>
+ </div>
 
               {/* 2. Satguru Divine Guidance */}
-              <div
+ <div
                 onClick={() => {
                   sacredHaptics.lightTap();
                   if (onSelectView) {
@@ -2249,44 +2249,44 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 }}
                 className="p-4 sm:p-5 rounded-2xl border-2 hover:border-purple-600 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex flex-col justify-between group relative overflow-hidden shadow-sm hover:shadow-md"
               >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[0.625rem] sm:text-[0.6875rem] font-black border font-serif bg-purple-500/20 text-purple-800 border-purple-500/40">
+ <div className="space-y-2.5">
+ <div className="flex items-center justify-between gap-2">
+ <span className="px-2.5 py-0.5 rounded-full text-[0.625rem] sm:text-[0.6875rem] font-black border font-serif bg-purple-500/20 text-purple-800 border-purple-500/40">
                       {language === 'pb' ? 'ਦਿਵਯ ਮਾਰਗਦਰਸ਼ਨ' : language === 'en' ? 'Divine Oracle' : 'दिव्य मार्गदर्शन'}
-                    </span>
-                    <Compass className="w-5 h-5 text-purple-600 group-hover:scale-110 transition-transform" />
-                  </div>
+ </span>
+ <Compass className="w-5 h-5 text-purple-600 group-hover:scale-110 transition-transform" />
+ </div>
 
-                  <div>
-                    <h4 
+ <div>
+ <h4 
                       style={{ color: theme.sacredMaroon }}
                       className="text-base sm:text-lg font-black font-serif tracking-wide group-hover:text-purple-700 transition"
                     >
                       {language === 'pb' ? 'ਸਤਗੁਰੂ ਦਿਵਯ ਆਦੇਸ਼ (ਮਾਰਗਦਰਸ਼ਨ)' : language === 'en' ? 'Satguru Divine Guidance (Aadesh)' : 'सतगुरु दिव्य आदेश (मार्गदर्शन)'}
-                    </h4>
-                    <p className="text-[0.6875rem] sm:text-xs opacity-80 mt-1 line-clamp-2 font-serif leading-relaxed">
+ </h4>
+ <p className="text-[0.6875rem] sm:text-xs opacity-80 mt-1 line-clamp-2 font-serif leading-relaxed">
                       {language === 'pb'
                         ? 'ਜੀਵਨ ਦੀਆਂ ਉਲਝਣਾਂ, ਕਰਮ ਤੇ ਭਗਤੀ ਦੇ ਪ੍ਰਸ਼ਨਾਂ ਦਾ ਸਾਹੇਬ ਜੀ ਦੀ ਪਾਵਨ ਬਾਣੀ ਰਾਹੀਂ ਅਧਿਆਤਮਿਕ ਸਮਾਧਾਨ।'
                         : language === 'en'
                         ? 'Spiritual resolution to life questions, dilemmas, and karma guided by Satguru Kabir’s eternal verses.'
                         : 'जीवन की उलझनों, कर्म एवं भक्ति के प्रश्नों का साहेब जी की पावन वाणी द्वारा आध्यात्मिक समाधान व दिव्य संदेश।'}
-                    </p>
-                  </div>
-                </div>
+ </p>
+ </div>
+ </div>
 
-                <div 
+ <div 
                   style={{ borderColor: themeStyle.border }}
                   className="mt-3.5 pt-2.5 border-t flex items-center justify-between text-[0.6875rem] font-bold"
                 >
-                  <span className="text-purple-700 font-serif">
+ <span className="text-purple-700 font-serif">
                     {language === 'pb' ? 'ਆਦੇਸ਼ ਪ੍ਰਾਪਤ ਕਰੋ' : language === 'en' ? 'Seek Guidance' : 'दिव्य आदेश प्राप्त करें'}
-                  </span>
-                  <ChevronRight size={14} className="text-purple-700 group-hover:translate-x-0.5 transition-transform" />
-                </div>
-              </div>
+ </span>
+ <ChevronRight size={14} className="text-purple-700 group-hover:translate-x-0.5 transition-transform" />
+ </div>
+ </div>
 
               {/* 3. Panchamrit Niyam & Sadhana Tracker */}
-              <div
+ <div
                 onClick={() => {
                   sacredHaptics.lightTap();
                   if (onSelectView) {
@@ -2299,44 +2299,44 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 }}
                 className="p-4 sm:p-5 rounded-2xl border-2 hover:border-emerald-600 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex flex-col justify-between group relative overflow-hidden shadow-sm hover:shadow-md"
               >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[0.625rem] sm:text-[0.6875rem] font-black border font-serif bg-emerald-500/20 text-emerald-800 border-emerald-500/40">
+ <div className="space-y-2.5">
+ <div className="flex items-center justify-between gap-2">
+ <span className="px-2.5 py-0.5 rounded-full text-[0.625rem] sm:text-[0.6875rem] font-black border font-serif bg-emerald-500/20 text-emerald-800 border-emerald-500/40">
                       {language === 'pb' ? 'ਸਾਧਨਾ ਨੇਮ' : language === 'en' ? 'Spiritual Vows' : 'साधना नियम'}
-                    </span>
-                    <ShieldCheck className="w-5 h-5 text-emerald-600 group-hover:scale-110 transition-transform" />
-                  </div>
+ </span>
+ <ShieldCheck className="w-5 h-5 text-emerald-600 group-hover:scale-110 transition-transform" />
+ </div>
 
-                  <div>
-                    <h4 
+ <div>
+ <h4 
                       style={{ color: theme.sacredMaroon }}
                       className="text-base sm:text-lg font-black font-serif tracking-wide group-hover:text-emerald-700 transition"
                     >
                       {language === 'pb' ? 'ਪੰਚਾਮ੍ਰਿਤ ਨੇਮ ਤੇ ਸਾਧਨਾ ਟਰੈਕਰ' : language === 'en' ? 'Panchamrit Vows & Sadhana Tracker' : 'पंचामृत नेम एवं साधना ट्रैकर'}
-                    </h4>
-                    <p className="text-[0.6875rem] sm:text-xs opacity-80 mt-1 line-clamp-2 font-serif leading-relaxed">
+ </h4>
+ <p className="text-[0.6875rem] sm:text-xs opacity-80 mt-1 line-clamp-2 font-serif leading-relaxed">
                       {language === 'pb'
                         ? '੫ ਪਵਿੱਤਰ ਨੇਮ (ਸਤਿ, ਦਯਾ, ਸ਼ੀਲ, ਖਿਮਾ, ਸੰਤੋਖ), ਦੈਨਿਕ ਅਧਿਆਤਮਿਕ ਰੁਟੀਨ ਤੇ ਨਾਮ-ਸਿਮਰਨ ਮਾਲਾ ਟਰੈਕਰ।'
                         : language === 'en'
                         ? '5 sacred Panchamrit virtues (Satya, Daya, Sheel, Kshama, Santosh) and daily sadhana tracker.'
                         : '५ पावन पंचामृत नियम (सत्य, दया, शील, क्षमा, संतोष), दैनिक आध्यात्मिक दिनचर्या एवं नाम-सुमिरन माला ट्रैकर।'}
-                    </p>
-                  </div>
-                </div>
+ </p>
+ </div>
+ </div>
 
-                <div 
+ <div 
                   style={{ borderColor: themeStyle.border }}
                   className="mt-3.5 pt-2.5 border-t flex items-center justify-between text-[0.6875rem] font-bold"
                 >
-                  <span className="text-emerald-700 font-serif">
+ <span className="text-emerald-700 font-serif">
                     {language === 'pb' ? 'ਨੇਮ ਟਰੈਕਰ ਖੋਲ੍ਹੋ' : language === 'en' ? 'Open Tracker' : 'साधना ट्रैकर खोलें'}
-                  </span>
-                  <ChevronRight size={14} className="text-emerald-700 group-hover:translate-x-0.5 transition-transform" />
-                </div>
-              </div>
+ </span>
+ <ChevronRight size={14} className="text-emerald-700 group-hover:translate-x-0.5 transition-transform" />
+ </div>
+ </div>
 
               {/* 4. Kabir Shabd-Amrit Kosha */}
-              <div
+ <div
                 onClick={() => {
                   sacredHaptics.lightTap();
                   if (onSelectView) {
@@ -2349,44 +2349,44 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 }}
                 className="p-4 sm:p-5 rounded-2xl border-2 hover:border-pink-600 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex flex-col justify-between group relative overflow-hidden shadow-sm hover:shadow-md"
               >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[0.625rem] sm:text-[0.6875rem] font-black border font-serif bg-pink-500/20 text-pink-800 border-pink-500/40">
+ <div className="space-y-2.5">
+ <div className="flex items-center justify-between gap-2">
+ <span className="px-2.5 py-0.5 rounded-full text-[0.625rem] sm:text-[0.6875rem] font-black border font-serif bg-pink-500/20 text-pink-800 border-pink-500/40">
                       {language === 'pb' ? 'ਗੂੜ੍ਹ ਕੋਸ਼' : language === 'en' ? 'Glossary' : 'गूढ़ शब्द-कोश'}
-                    </span>
-                    <BookMarked className="w-5 h-5 text-pink-600 group-hover:scale-110 transition-transform" />
-                  </div>
+ </span>
+ <BookMarked className="w-5 h-5 text-pink-600 group-hover:scale-110 transition-transform" />
+ </div>
 
-                  <div>
-                    <h4 
+ <div>
+ <h4 
                       style={{ color: theme.sacredMaroon }}
                       className="text-base sm:text-lg font-black font-serif tracking-wide group-hover:text-pink-700 transition"
                     >
                       {language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸ਼ਬਦ-ਅੰਮ੍ਰਿਤ ਕੋਸ਼ (ਸ਼ਬਦਾਵਲੀ)' : language === 'en' ? 'Satguru Kabir Shabd-Amrit Kosha' : 'सतगुरु कबीर शब्द-अमृत कोश (शब्दावली)'}
-                    </h4>
-                    <p className="text-[0.6875rem] sm:text-xs opacity-80 mt-1 line-clamp-2 font-serif leading-relaxed">
+ </h4>
+ <p className="text-[0.6875rem] sm:text-xs opacity-80 mt-1 line-clamp-2 font-serif leading-relaxed">
                       {language === 'pb'
                         ? 'ਬੀਜਕ ਤੇ ਬਾਣੀ ਦੇ ੨੫੦+ ਸੰਧੁੱਕੜੀ, ਯੋਗ ਤੇ ਰੂਹਾਨੀ ਪਦਾਂ ਦਾ ਪ੍ਰਮਾਣਿਕ ਅਰਥ ਸੰਗ੍ਰਹਿ।'
                         : language === 'en'
                         ? 'Authentic dictionary for 250+ Sandhukkari, Yogic, and esoteric terms from Kabir Beejak.'
                         : 'बीजक एवं वाणियों के २५०+ संधुक्कड़ी, योग एवं आध्यात्मिक शब्दों का विशद प्रामाणिक कोश।'}
-                    </p>
-                  </div>
-                </div>
+ </p>
+ </div>
+ </div>
 
-                <div 
+ <div 
                   style={{ borderColor: themeStyle.border }}
                   className="mt-3.5 pt-2.5 border-t flex items-center justify-between text-[0.6875rem] font-bold"
                 >
-                  <span className="text-pink-700 font-serif">
+ <span className="text-pink-700 font-serif">
                     {language === 'pb' ? 'ਕੋਸ਼ ਖੋਲ੍ਹੋ' : language === 'en' ? 'Explore Kosha' : 'शब्द-कोश खोलें'}
-                  </span>
-                  <ChevronRight size={14} className="text-pink-700 group-hover:translate-x-0.5 transition-transform" />
-                </div>
-              </div>
+ </span>
+ <ChevronRight size={14} className="text-pink-700 group-hover:translate-x-0.5 transition-transform" />
+ </div>
+ </div>
 
               {/* 5. Kabir Parichay & Four Yugas Leelas */}
-              <div
+ <div
                 onClick={() => {
                   sacredHaptics.lightTap();
                   if (onSelectView) {
@@ -2399,44 +2399,44 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 }}
                 className="p-4 sm:p-5 rounded-2xl border-2 hover:border-amber-700 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex flex-col justify-between group relative overflow-hidden shadow-sm hover:shadow-md"
               >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[0.625rem] sm:text-[0.6875rem] font-black border font-serif bg-amber-500/20 text-amber-800 border-amber-500/40">
+ <div className="space-y-2.5">
+ <div className="flex items-center justify-between gap-2">
+ <span className="px-2.5 py-0.5 rounded-full text-[0.625rem] sm:text-[0.6875rem] font-black border font-serif bg-amber-500/20 text-amber-800 border-amber-500/40">
                       {language === 'pb' ? 'ਚਾਰੇ ਜੁੱਗ ਤੇ ਲੀਲਾਵਾਂ' : language === 'en' ? '4 Yugas & Leelas' : 'चारों युग एवं लीलाएं'}
-                    </span>
-                    <Crown className="w-5 h-5 text-amber-600 group-hover:scale-110 transition-transform" />
-                  </div>
+ </span>
+ <Crown className="w-5 h-5 text-amber-600 group-hover:scale-110 transition-transform" />
+ </div>
 
-                  <div>
-                    <h4 
+ <div>
+ <h4 
                       style={{ color: theme.sacredMaroon }}
                       className="text-base sm:text-lg font-black font-serif tracking-wide group-hover:text-amber-800 transition"
                     >
                       {language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਰਿਚਯ ਤੇ ਚਾਰੇ ਜੁੱਗ ਲੀਲਾਵਾਂ' : language === 'en' ? 'Satguru Kabir Saheb Biography & 4 Yugas Leelas' : 'सतगुरु कबीर साहेब परिचय एवं चारों युग लीलाएं'}
-                    </h4>
-                    <p className="text-[0.6875rem] sm:text-xs opacity-80 mt-1 line-clamp-2 font-serif leading-relaxed">
+ </h4>
+ <p className="text-[0.6875rem] sm:text-xs opacity-80 mt-1 line-clamp-2 font-serif leading-relaxed">
                       {language === 'pb'
                         ? 'ਸਤਿਯੁਗ (ਸਤਯ ਸੁਕ੍ਰਿਤ), ਤ੍ਰੇਤਾ (ਮੁਨੀਂਦ੍ਰ), ਦ੍ਵਾਪਰ (ਕਰੁਣਾਮਯ) ਤੇ ਕਲਿਯੁਗ (ਕਬੀਰ) ਦੇ ਪਾਵਨ ਪ੍ਰਕਾਸ਼ ਅਤੇ ੨੫ ਲੀਲਾ-ਕਥਾਵਾਂ।'
                         : language === 'en'
                         ? 'Divine manifestations in Satya Yug (Sat Sukrit), Treta (Munindra), Dwapar (Karunamay), & Kali Yug (Kabir) with 25 sacred parables.'
                         : 'सत्ययुग (सत्य सुकृत), त्रेता (मुनींद्र), द्वापर (करुणामय) तथा कलयुग (सतगुरु कबीर साहेब) के प्राकट्य एवं २५ पावन लीला-कथाओं का दर्शन।'}
-                    </p>
-                  </div>
-                </div>
+ </p>
+ </div>
+ </div>
 
-                <div 
+ <div 
                   style={{ borderColor: themeStyle.border }}
                   className="mt-3.5 pt-2.5 border-t flex items-center justify-between text-[0.6875rem] font-bold"
                 >
-                  <span className="text-amber-800 font-serif">
+ <span className="text-amber-800 font-serif">
                     {language === 'pb' ? 'ਪਰਿਚਯ ਤੇ ਲੀਲਾ ਦਰਸ਼ਨ' : language === 'en' ? 'Explore Biography & Leelas' : 'परिचय एवं लीला दर्शन खोलें'}
-                  </span>
-                  <ChevronRight size={14} className="text-amber-800 group-hover:translate-x-0.5 transition-transform" />
-                </div>
-              </div>
+ </span>
+ <ChevronRight size={14} className="text-amber-800 group-hover:translate-x-0.5 transition-transform" />
+ </div>
+ </div>
 
               {/* 6. Akhand Sakhi Path */}
-              <div
+ <div
                 onClick={() => {
                   sacredHaptics.lightTap();
                   if (onSelectView) {
@@ -2449,63 +2449,63 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 }}
                 className="p-4 sm:p-5 rounded-2xl border-2 hover:border-sky-600 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex flex-col justify-between group relative overflow-hidden shadow-sm hover:shadow-md"
               >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[0.625rem] sm:text-[0.6875rem] font-black border font-serif bg-sky-500/20 text-sky-800 border-sky-500/40">
+ <div className="space-y-2.5">
+ <div className="flex items-center justify-between gap-2">
+ <span className="px-2.5 py-0.5 rounded-full text-[0.625rem] sm:text-[0.6875rem] font-black border font-serif bg-sky-500/20 text-sky-800 border-sky-500/40">
                       {language === 'pb' ? 'ਅਖੰਡ ਪਾਠ' : language === 'en' ? 'Akhand Path' : 'अखंड पाठ'}
-                    </span>
-                    <BookOpen className="w-5 h-5 text-sky-600 group-hover:scale-110 transition-transform" />
-                  </div>
+ </span>
+ <BookOpen className="w-5 h-5 text-sky-600 group-hover:scale-110 transition-transform" />
+ </div>
 
-                  <div>
-                    <h4 
+ <div>
+ <h4 
                       style={{ color: theme.sacredMaroon }}
                       className="text-base sm:text-lg font-black font-serif tracking-wide group-hover:text-sky-700 transition"
                     >
                       {language === 'pb' ? 'ਅਖੰਡ ਸਾਖੀ ਪਾਠ' : language === 'en' ? 'Akhand Sakhi Path' : 'अखंड साखी पाठ'}
-                    </h4>
-                    <p className="text-[0.6875rem] sm:text-xs opacity-80 mt-1 line-clamp-2 font-serif leading-relaxed">
+ </h4>
+ <p className="text-[0.6875rem] sm:text-xs opacity-80 mt-1 line-clamp-2 font-serif leading-relaxed">
                       {language === 'pb'
                         ? 'ਸਮਸਤ ਪਾਵਨ ਸਾਖੀਆਂ ਦਾ ਅਨਵਰਤ ਨਿਰੰਤਰ ਪਾਠ, ਆਟੋ-ਸਕ੍ਰੌਲ ਤੇ ਅਧਿਆਤਮਿਕ ਸਵਾਧਿਆਏ।'
                         : language === 'en'
                         ? 'Continuous seamless recitation of all Sakhis with auto-scroll and ambient chanting.'
                         : 'समस्त पावन साखियों का अनवरत निरंतर पाठ, ऑटो-एडवांस एवं ध्यानमय अखंड स्वाध्याय।'}
-                    </p>
-                  </div>
-                </div>
+ </p>
+ </div>
+ </div>
 
-                <div 
+ <div 
                   style={{ borderColor: themeStyle.border }}
                   className="mt-3.5 pt-2.5 border-t flex items-center justify-between text-[0.6875rem] font-bold"
                 >
-                  <span className="text-sky-700 font-serif">
+ <span className="text-sky-700 font-serif">
                     {language === 'pb' ? 'ਪਾਠ ਆਰੰਭ ਕਰੋ' : language === 'en' ? 'Start Akhand Path' : 'अखंड पाठ आरंभ करें'}
-                  </span>
-                  <ChevronRight size={14} className="text-sky-700 group-hover:translate-x-0.5 transition-transform" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+ </span>
+ <ChevronRight size={14} className="text-sky-700 group-hover:translate-x-0.5 transition-transform" />
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
       )}
 
       {selectedGranthSlug === 'nitnem-gutka' ? (
-        <Suspense fallback={<SacredLoader language={language} />}>
-          <NitnemGutkaReader 
+ <Suspense fallback={<SacredLoader language={language} />}>
+ <NitnemGutkaReader 
             language={language} 
             onSelectLanguage={onSelectLanguage} 
             onClose={() => setSelectedGranthSlug('')}
             onOpenSettings={onOpenSettings}
             onNavigateView={onSelectView}
           />
-        </Suspense>
+ </Suspense>
       ) : (
         selectedGranthSlug && (
-          <>
+ <>
           {/* Fixed Moveable Top Bar Controls for Master Granth Reader */}
           {!zenMode && (
-            <MasterTopbarPortal>
-              <button
+ <MasterTopbarPortal>
+ <button
                 type="button"
                 onClick={() => {
                   sacredHaptics.lightTap();
@@ -2516,12 +2516,12 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 }}
                 className="px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border border-amber-500/35 bg-amber-500/15 text-amber-900 dark:text-amber-100 hover:bg-amber-500/25 transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1"
               >
-                <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
-                <span>{language === 'pb' ? 'ਗ੍ਰੰਥਾਵਲੀ' : language === 'en' ? 'Bookshelf' : 'ग्रन्थालय'}</span>
-              </button>
+ <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
+ <span>{language === 'pb' ? 'ਗ੍ਰੰਥਾਵਲੀ' : language === 'en' ? 'Bookshelf' : 'ग्रन्थालय'}</span>
+ </button>
 
               {filteredChapters.length > 0 && (
-                <select
+ <select
                   aria-label={t.selectChapterLabel}
                   value={selectedChapterId}
                   onChange={(e) => {
@@ -2532,14 +2532,14 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                   className="px-2 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border border-amber-500/35 bg-white/95 dark:bg-stone-900 text-amber-950 dark:text-amber-100 max-w-[155px] sm:max-w-[205px] truncate shrink-0 cursor-pointer"
                 >
                   {filteredChapters.map((ch) => (
-                    <option key={ch.id} value={ch.id}>
+ <option key={ch.id} value={ch.id}>
                       {ch.title[language]}
-                    </option>
+ </option>
                   ))}
-                </select>
+ </select>
               )}
 
-              <select
+ <select
                 aria-label="Reader View Mode"
                 value={isPageFlipMode ? 'flip' : isParallelView ? 'parallel' : isInterlinearView ? 'interlinear' : 'scroll'}
                 onChange={(e) => {
@@ -2551,15 +2551,15 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 }}
                 className="px-2 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border border-amber-500/35 bg-white/95 dark:bg-stone-900 text-amber-950 dark:text-amber-100 shrink-0 cursor-pointer"
               >
-                <option value="scroll">{language === 'pb' ? 'ਨਿਰੰਤਰ' : language === 'en' ? 'Scroll' : 'निरंतर'}</option>
-                <option value="parallel">{language === 'pb' ? 'ਸਮਾਨਾਂਤਰ' : language === 'en' ? 'Parallel' : 'समानांतर'}</option>
-                <option value="flip">{language === 'pb' ? '੩D ਪੋਥੀ' : language === 'en' ? '3D Flip' : '३D पोथी'}</option>
-                <option value="interlinear">{language === 'pb' ? 'ਇੰਟਰਲੀਨੀਅਰ' : language === 'en' ? '3-Script' : '३-लिपि'}</option>
-              </select>
+ <option value="scroll">{language === 'pb' ? 'ਨਿਰੰਤਰ' : language === 'en' ? 'Scroll' : 'निरंतर'}</option>
+ <option value="parallel">{language === 'pb' ? 'ਸਮਾਨਾਂਤਰ' : language === 'en' ? 'Parallel' : 'समानांतर'}</option>
+ <option value="flip">{language === 'pb' ? '੩D ਪੋਥੀ' : language === 'en' ? '3D Flip' : '३D पोथी'}</option>
+ <option value="interlinear">{language === 'pb' ? 'ਇੰਟਰਲੀਨੀਅਰ' : language === 'en' ? '3-Script' : '३-लिपि'}</option>
+ </select>
 
 
 
-              <button
+ <button
                 type="button"
                 onClick={handleToggleFullRecitation}
                 className={`px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1 ${
@@ -2569,10 +2569,10 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 }`}
               >
                 {isSpeaking || isFullRecitationActive ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-amber-600" />}
-                <span>{isSpeaking || isFullRecitationActive ? (language === 'pb' ? 'ਰੋਕੋ' : language === 'en' ? 'Stop' : 'रोकें') : (language === 'pb' ? 'ਸੁਣੋ' : language === 'en' ? 'Audio' : 'सुनें')}</span>
-              </button>
+ <span>{isSpeaking || isFullRecitationActive ? (language === 'pb' ? 'ਰੋਕੋ' : language === 'en' ? 'Stop' : 'रोकें') : (language === 'pb' ? 'ਸੁਣੋ' : language === 'en' ? 'Audio' : 'सुनें')}</span>
+ </button>
 
-              <button
+ <button
                 type="button"
                 onClick={() => {
                   sacredHaptics.lightTap();
@@ -2584,11 +2584,11 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                     : 'bg-white/80 dark:bg-stone-900/70 text-amber-950 dark:text-amber-100 border-amber-500/30'
                 }`}
               >
-                <Music className="w-3.5 h-3.5" />
-                <span>{language === 'pb' ? 'ਧੁਨ' : language === 'en' ? 'Dhun' : 'धुन'}</span>
-              </button>
+ <Music className="w-3.5 h-3.5" />
+ <span>{language === 'pb' ? 'ਧੁਨ' : language === 'en' ? 'Dhun' : 'धुन'}</span>
+ </button>
 
-              <button
+ <button
                 type="button"
                 onClick={() => {
                   sacredHaptics.lightTap();
@@ -2596,11 +2596,11 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 }}
                 className="px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border border-amber-500/30 bg-white/80 dark:bg-stone-900/70 text-amber-950 dark:text-amber-100 hover:bg-amber-500/15 transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1"
               >
-                <Maximize2 className="w-3.5 h-3.5 text-amber-600" />
-                <span>{language === 'pb' ? 'ਜ਼ੇਨ' : language === 'en' ? 'Zen' : 'ज़ेन'}</span>
-              </button>
+ <Maximize2 className="w-3.5 h-3.5 text-amber-600" />
+ <span>{language === 'pb' ? 'ਜ਼ੇਨ' : language === 'en' ? 'Zen' : 'ज़ेन'}</span>
+ </button>
 
-              <button
+ <button
                 type="button"
                 onClick={() => {
                   sacredHaptics.lightTap();
@@ -2608,51 +2608,51 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 }}
                 className="px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border border-amber-500/40 bg-amber-500/15 text-amber-900 dark:text-amber-200 hover:bg-amber-500/25 transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1"
               >
-                <Settings className="w-3.5 h-3.5 text-amber-600" />
-                <span>{language === 'pb' ? 'ਉੱਨਤ' : language === 'en' ? 'Suite' : 'उन्नत'}</span>
-              </button>
-            </MasterTopbarPortal>
+ <Settings className="w-3.5 h-3.5 text-amber-600" />
+ <span>{language === 'pb' ? 'ਉੱਨਤ' : language === 'en' ? 'Suite' : 'उन्नत'}</span>
+ </button>
+ </MasterTopbarPortal>
           )}
 
           {/* Selected Granth Banner Card (Pure Reading Title & Overview) */}
           {!zenMode && (
-        <div
+ <div
           style={{
             backgroundColor: themeStyle.card,
             borderColor: themeStyle.border,
           }}
           className="p-4 sm:p-5 rounded-2xl border shadow-sm space-y-3"
         >
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b pb-3" style={{ borderColor: themeStyle.border }}>
-            <div className="space-y-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-800 dark:text-amber-200 border border-amber-500/30 font-mono">
+ <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b pb-3" style={{ borderColor: themeStyle.border }}>
+ <div className="space-y-1">
+ <div className="flex flex-wrap items-center gap-2">
+ <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-800 dark:text-amber-200 border border-amber-500/30 font-mono">
                   Slot #{getSlotNumberForGranthSlug(currentGranth.slug)}
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/10 text-amber-700 border border-amber-500/20">
+ </span>
+ <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/10 text-amber-700 border border-amber-500/20">
                   {currentGranth.shortTitle[language]}
-                </span>
-                <span className="text-xs opacity-75">
+ </span>
+ <span className="text-xs opacity-75">
                   {currentGranth.chapters.length} {t.chaptersCountLabel}
-                </span>
-              </div>
-              <h3 className="text-xl sm:text-2xl font-black font-serif tracking-wide text-amber-600">
+ </span>
+ </div>
+ <h3 className="text-xl sm:text-2xl font-black font-serif tracking-wide text-amber-600">
                 {currentGranth.title[language]}
-              </h3>
-              <p className="text-xs sm:text-sm opacity-85 font-serif">
+ </h3>
+ <p className="text-xs sm:text-sm opacity-85 font-serif">
                 {currentGranth.subtitle[language]}
-              </p>
-            </div>
-          </div>
+ </p>
+ </div>
+ </div>
 
-          <p className="text-xs sm:text-sm leading-relaxed opacity-90 italic">
+ <p className="text-xs sm:text-sm leading-relaxed opacity-90 italic">
             {currentGranth.description[language]}
-          </p>
+ </p>
 
           {/* Slot #9: Kar Nainon Deedar 19-Stage Chakra Map */}
           {selectedGranthSlug === 'kar-nainon-deedar' && (
-            <div className="pt-3 border-t border-dashed space-y-3" style={{ borderColor: themeStyle.border }}>
-              <button
+ <div className="pt-3 border-t border-dashed space-y-3" style={{ borderColor: themeStyle.border }}>
+ <button
                 type="button"
                 onClick={() => {
                   sacredHaptics.lightTap();
@@ -2660,54 +2660,54 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 }}
                 className="w-full flex items-center justify-between cursor-pointer p-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition text-left"
               >
-                <div className="flex items-center gap-2">
-                  <Flower2 className="w-5 h-5 text-amber-700 dark:text-amber-300 shrink-0" />
-                  <span className="font-serif font-black text-sm sm:text-base text-amber-900 dark:text-amber-200">
+ <div className="flex items-center gap-2">
+ <Flower2 className="w-5 h-5 text-amber-700 dark:text-amber-300 shrink-0" />
+ <span className="font-serif font-black text-sm sm:text-base text-amber-900 dark:text-amber-200">
                     {language === 'pb'
-                      ? '🪷 ਮੂਲਾਧਾਰ ਤੋਂ ਅਨਾਮੀ ਧਾਮ: ੧੯ ਅਧਿਆਤਮਕ ਪੜਾਅ ਸਾਰਣੀ'
+                      ? 'ਮੂਲਾਧਾਰ ਤੋਂ ਅਨਾਮੀ ਧਾਮ: ੧੯ ਅਧਿਆਤਮਕ ਪੜਾਅ ਸਾਰਣੀ'
                       : language === 'en'
-                      ? '🪷 Inner Ascension Chakra Map (19 Spiritual Levels: Mooladhara to Anami Dham)'
-                      : '🪷 मूलाधार से अनामी धाम तक: १९ आध्यात्मिक कमल व मण्डल मानचित्र'}
-                  </span>
-                </div>
+                      ? 'Inner Ascension Chakra Map (19 Spiritual Levels: Mooladhara to Anami Dham)'
+                      : 'मूलाधार से अनामी धाम तक: १९ आध्यात्मिक कमल व मण्डल मानचित्र'}
+ </span>
+ </div>
                 {showKarNainonOverview ? (
-                  <ChevronUp className="w-4 h-4 text-amber-700 shrink-0" />
+ <ChevronUp className="w-4 h-4 text-amber-700 shrink-0" />
                 ) : (
-                  <ChevronDown className="w-4 h-4 text-amber-700 shrink-0" />
+ <ChevronDown className="w-4 h-4 text-amber-700 shrink-0" />
                 )}
-              </button>
+ </button>
 
               {showKarNainonOverview && (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+ <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
                   {KAMAL_STAGES_SUMMARY.map((stage, sIdx) => (
-                    <div
+ <div
                       key={sIdx}
                       style={{ backgroundColor: themeStyle.highlight, borderColor: themeStyle.border }}
                       className="p-3 rounded-xl border space-y-1 text-xs font-serif"
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-black text-amber-800 dark:text-amber-300">
+ <div className="flex items-center justify-between gap-2">
+ <span className="font-black text-amber-800 dark:text-amber-300">
                           {sIdx + 1}. {stage.name}
-                        </span>
-                        <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-200 font-mono text-[10px]">
+ </span>
+ <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-200 font-mono text-[10px]">
                           पद्य #{stage.verseNo}
-                        </span>
-                      </div>
-                      <p className="opacity-85"><strong>{language === 'en' ? 'Stage:' : 'स्वरूप:'}</strong> {stage.petalsOrStage}</p>
-                      <p className="opacity-85"><strong>{language === 'en' ? 'Sound / Deity:' : 'नाद / देव:'}</strong> {stage.deityOrSound}</p>
-                      <p className="opacity-85"><strong>{language === 'en' ? 'Mantra:' : 'मंत्र / शब्द:'}</strong> {stage.mantraOrWord}</p>
-                      <p className="text-amber-700 dark:text-amber-300 italic">{stage.spiritualMeaning}</p>
-                    </div>
+ </span>
+ </div>
+ <p className="opacity-85"><strong>{language === 'en' ? 'Stage:' : 'स्वरूप:'}</strong> {stage.petalsOrStage}</p>
+ <p className="opacity-85"><strong>{language === 'en' ? 'Sound / Deity:' : 'नाद / देव:'}</strong> {stage.deityOrSound}</p>
+ <p className="opacity-85"><strong>{language === 'en' ? 'Mantra:' : 'मंत्र / शब्द:'}</strong> {stage.mantraOrWord}</p>
+ <p className="text-amber-700 dark:text-amber-300 italic">{stage.spiritualMeaning}</p>
+ </div>
                   ))}
-                </div>
+ </div>
               )}
-            </div>
+ </div>
           )}
 
           {/* Slot #10: Santo Shabdai Shabd 5 Sounds & 5 Mudras Reference Matrix */}
           {selectedGranthSlug === 'santo-shabdai-shabd' && (
-            <div className="pt-3 border-t border-dashed space-y-3" style={{ borderColor: themeStyle.border }}>
-              <button
+ <div className="pt-3 border-t border-dashed space-y-3" style={{ borderColor: themeStyle.border }}>
+ <button
                 type="button"
                 onClick={() => {
                   sacredHaptics.lightTap();
@@ -2715,124 +2715,124 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 }}
                 className="w-full flex items-center justify-between cursor-pointer p-3 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 transition text-left"
               >
-                <div className="flex items-center gap-2">
-                  <Atom className="w-5 h-5 text-indigo-700 dark:text-indigo-300 shrink-0" />
-                  <span className="font-serif font-black text-sm sm:text-base text-indigo-900 dark:text-indigo-200">
+ <div className="flex items-center gap-2">
+ <Atom className="w-5 h-5 text-indigo-700 dark:text-indigo-300 shrink-0" />
+ <span className="font-serif font-black text-sm sm:text-base text-indigo-900 dark:text-indigo-200">
                     {language === 'pb'
                       ? '⚛️ ੫ ਸ਼ਬਦ · ੫ ਮੁਦ੍ਰਾ ਤੱਤ-ਬੋਧ ਸਾਰਣੀ (ਕਾਲ-ਜਾਲ ਬਨਾਮ ਸਤਯਨਾਮ)'
                       : language === 'en'
                       ? '⚛️ 5 Shabads & 5 Mudras Matrix (Kaal Bounds vs. Nih-Akshar Satyanaam)'
                       : '⚛️ ५ शब्द · ५ मुद्रा तत्व-बोध सारणी (अक्षर सीमा बनाम निःअक्षर सत्यनाम)'}
-                  </span>
-                </div>
+ </span>
+ </div>
                 {showSantoShabdaiOverview ? (
-                  <ChevronUp className="w-4 h-4 text-indigo-700 shrink-0" />
+ <ChevronUp className="w-4 h-4 text-indigo-700 shrink-0" />
                 ) : (
-                  <ChevronDown className="w-4 h-4 text-indigo-700 shrink-0" />
+ <ChevronDown className="w-4 h-4 text-indigo-700 shrink-0" />
                 )}
-              </button>
+ </button>
 
               {showSantoShabdaiOverview && (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+ <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
                   {MUDRA_SOUND_SUMMARY.map((item, mIdx) => {
                     const pick = (val: { hi: string; pb: string; en: string } | string) =>
                       typeof val === 'string' ? val : val[language] || val.hi;
                     return (
-                      <div
+ <div
                         key={mIdx}
                         style={{ backgroundColor: themeStyle.highlight, borderColor: themeStyle.border }}
                         className="p-3 rounded-xl border space-y-1 text-xs font-serif"
                       >
-                        <div className="font-black text-indigo-800 dark:text-indigo-300">
+ <div className="font-black text-indigo-800 dark:text-indigo-300">
                           {mIdx + 1}. {pick(item.shabdName)}
-                        </div>
-                        <p className="opacity-85"><strong>{language === 'en' ? 'Mudra:' : 'मुद्रा:'}</strong> {pick(item.mudraName)}</p>
-                        <p className="opacity-85"><strong>{language === 'en' ? 'Location:' : 'स्थान:'}</strong> {pick(item.bodyLocation)}</p>
-                        <p className="opacity-85"><strong>{language === 'en' ? 'Rishi / Deity:' : 'ऋषि / देव:'}</strong> {pick(item.associatedRishiDeity)}</p>
-                        <p className="text-indigo-700 dark:text-indigo-300 italic">{pick(item.spiritualLevelAndTrap)}</p>
-                      </div>
+ </div>
+ <p className="opacity-85"><strong>{language === 'en' ? 'Mudra:' : 'मुद्रा:'}</strong> {pick(item.mudraName)}</p>
+ <p className="opacity-85"><strong>{language === 'en' ? 'Location:' : 'स्थान:'}</strong> {pick(item.bodyLocation)}</p>
+ <p className="opacity-85"><strong>{language === 'en' ? 'Rishi / Deity:' : 'ऋषि / देव:'}</strong> {pick(item.associatedRishiDeity)}</p>
+ <p className="text-indigo-700 dark:text-indigo-300 italic">{pick(item.spiritualLevelAndTrap)}</p>
+ </div>
                     );
                   })}
-                </div>
+ </div>
               )}
-            </div>
+ </div>
           )}
 
           {/* Unified Ulatvasi Granth link to 3D Quest & Quiz */}
           {selectedGranthSlug === 'ulatbaasi' && (
-            <div className="pt-3 border-t border-dashed flex flex-wrap items-center justify-between gap-3" style={{ borderColor: themeStyle.border }}>
-              <div className="flex items-center gap-2 text-xs font-serif font-bold text-amber-700 dark:text-amber-300">
-                <Sparkles className="w-4 h-4 text-amber-500 animate-spin" />
-                <span>{language === 'hi' ? '✨ समस्त उलटबांसियों का 3D गेमिंग प्रश्नोत्तरी अनुभव उपलब्ध है' : language === 'en' ? '✨ Interactive 3D Gaming Quiz & Quest Available' : '✨ ਸਾਰੀਆਂ ਉਲਟਬਾਂਸੀਆਂ ਦੀ 3D ਗੇਮਿੰਗ ਪ੍ਰਸ਼ਨਾਵਲੀ ਉਪਲਬਧ ਹੈ'}</span>
-              </div>
+ <div className="pt-3 border-t border-dashed flex flex-wrap items-center justify-between gap-3" style={{ borderColor: themeStyle.border }}>
+ <div className="flex items-center gap-2 text-xs font-serif font-bold text-amber-700 dark:text-amber-300">
+ <BookOpen className="w-4 h-4 text-amber-500" />
+ <span>{language === 'hi' ? 'समस्त उलटबांसियों का 3D गेमिंग प्रश्नोत्तरी अनुभव उपलब्ध है' : language === 'en' ? 'Interactive 3D Gaming Quiz & Quest Available' : 'ਸਾਰੀਆਂ ਉਲਟਬਾਂਸੀਆਂ ਦੀ 3D ਗੇਮਿੰਗ ਪ੍ਰਸ਼ਨਾਵਲੀ ਉਪਲਬਧ ਹੈ'}</span>
+ </div>
               {onSelectView && (
-                <button
+ <button
                   type="button"
                   onClick={() => onSelectView('ulatvasi-library')}
                   className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 text-white text-xs font-bold font-serif flex items-center gap-1.5 shadow-md hover:opacity-95 transition cursor-pointer active:scale-95"
                 >
-                  <Trophy className="w-4 h-4" />
-                  <span>{language === 'hi' ? '⚡ उलटबांसी 3D गेमिंग खेलें' : language === 'en' ? 'Play Ulatvasi 3D Quest' : '⚡ ਉਲਟਬਾਂਸੀ 3D ਗੇਮਿੰਗ'}</span>
-                </button>
+ <Trophy className="w-4 h-4" />
+ <span>{language === 'hi' ? '⚡ उलटबांसी 3D गेमिंग खेलें' : language === 'en' ? 'Play Ulatvasi 3D Quest' : '⚡ ਉਲਟਬਾਂਸੀ 3D ਗੇਮਿੰਗ'}</span>
+ </button>
               )}
-            </div>
+ </div>
                     )}
 
           {/* Sakhi Sangrah Scripture Overview & 60 Angas Directory */}
           {selectedGranthSlug === 'sakhi-sangrah' && (
-            <div className="pt-4 border-t border-dashed space-y-4" style={{ borderColor: themeStyle.border }}>
-              <div 
+ <div className="pt-4 border-t border-dashed space-y-4" style={{ borderColor: themeStyle.border }}>
+ <div 
                 onClick={() => setShowSakhiOverview(!showSakhiOverview)}
                 className="flex items-center justify-between cursor-pointer p-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition"
               >
-                <div className="flex items-center gap-2">
-                  <BookOpen className="w-5 h-5 text-amber-700" />
-                  <span className="font-serif font-black text-sm sm:text-base text-amber-900 dark:text-amber-200">
+ <div className="flex items-center gap-2">
+ <BookOpen className="w-5 h-5 text-amber-700" />
+ <span className="font-serif font-black text-sm sm:text-base text-amber-900 dark:text-amber-200">
                     {language === 'pb' ? '📚 ਗ੍ਰੰਥ ਪਰਿਚਯ ਅਤੇ ੬੦ ਅੰਗ ਸੂਚੀ (Scripture Overview & 60 Angas)' : language === 'en' ? '📚 Scripture Overview & 60 Angas Directory' : '📚 ग्रंथ परिचय एवं ६० अंग सूची (Scripture Overview & 60 Angas)'}
-                  </span>
-                </div>
-                <span className="text-xs font-bold font-serif px-2.5 py-1 rounded-lg bg-amber-600 text-white">
+ </span>
+ </div>
+ <span className="text-xs font-bold font-serif px-2.5 py-1 rounded-lg bg-amber-600 text-white">
                   {showSakhiOverview ? (language === 'pb' ? 'ਛੁਪਾਓ (Hide)' : language === 'en' ? 'Hide' : 'संक्षेप में छुपाएं') : (language === 'pb' ? 'ਵੇਖੋ (Show)' : language === 'en' ? 'View Directory' : '६० अंग सूची देखें')}
-                </span>
-              </div>
+ </span>
+ </div>
 
               {showSakhiOverview && (
-                <div className="space-y-4 animate-fadeIn">
+ <div className="space-y-4 animate-fadeIn">
                   {/* 1. Sub-Block: पावन ग्रंथ परिचय */}
-                  <div className="p-4 rounded-xl border bg-amber-500/5 space-y-2" style={{ borderColor: themeStyle.border }}>
-                    <h4 className="font-serif font-black text-sm sm:text-base text-amber-800 dark:text-amber-300 flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-amber-600" />
-                      <span>{language === 'pb' ? '੧. ਪਾਵਨ ਗ੍ਰੰਥ ਪਰਿਚਯ' : language === 'en' ? '1. Sacred Granth Introduction' : '१. पावन ग्रंथ परिचय'}</span>
-                    </h4>
-                    <p className="text-xs sm:text-sm leading-relaxed font-serif opacity-90">
+ <div className="p-4 rounded-xl border bg-amber-500/5 space-y-2" style={{ borderColor: themeStyle.border }}>
+ <h4 className="font-serif font-black text-sm sm:text-base text-amber-800 dark:text-amber-300 flex items-center gap-2">
+ <Sparkles className="w-4 h-4 text-amber-600" />
+ <span>{language === 'pb' ? '੧. ਪਾਵਨ ਗ੍ਰੰਥ ਪਰਿਚਯ' : language === 'en' ? '1. Sacred Granth Introduction' : '१. पावन ग्रंथ परिचय'}</span>
+ </h4>
+ <p className="text-xs sm:text-sm leading-relaxed font-serif opacity-90">
                       {language === 'pb'
                         ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਸਾਖੀ ਸੰਗ੍ਰਹਿ ੬੦ ਪਾਵਨ ਅੰਗਾਂ ਵਿੱਚ ਵੰਡਿਆ ਹੋਇਆ ਸਭ ਤੋਂ ਵੱਡਾ ਤੇ ਪ੍ਰਮਾਣਿਕ ਆਤਮਿਕ ਗ੍ਰੰਥ ਹੈ। ਇਸ ਵਿੱਚ ਅਸੀਂ ਗੁਰੂ ਭਗਤੀ, ਸਤਯ, ਸੰਤੋਖ, ਵਿਵੇਕ ਅਤੇ ਕਾਲ-ਮਾਇਆ ਤੋਂ ਮੁਕਤੀ ਦੇ ਅਨਮੋਲ ਪ੍ਰਵਚਨ ਪੜ੍ਹਦੇ ਤੇ ਵਿਚਾਰਦੇ ਹਾਂ।'
                         : language === 'en'
                         ? 'Satguru Kabir Sakhi Sangrah is the most authoritative spiritual anthology spanning 60 sacred Angas. Through these divine couplets, we explore the eternal principles of Guru Bhakti, Truth, Contentment, Discrimination, and liberation from Illusion.'
                         : 'सतगुरु कबीर साहेब का साखी संग्रह ६० पावन अंगों में विभाजित सबसे बड़ा व प्रामाणिक आध्यात्मिक ग्रंथ है। इन पावन पदों व दोहों के माध्यम से हम गुरु भक्ति, सत्य, संतोष, विवेक और काल-माया से मुक्ति के गूढ़ रहस्यों का अध्ययन करते हैं।'}
-                    </p>
-                  </div>
+ </p>
+ </div>
 
                   {/* 2. Sub-Block: ६० अंग सूची & Search */}
-                  <div className="p-4 rounded-xl border bg-white/50 dark:bg-zinc-900/50 space-y-3" style={{ borderColor: themeStyle.border }}>
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                      <h4 className="font-serif font-black text-sm sm:text-base text-amber-800 dark:text-amber-300 flex items-center gap-2">
-                        <Scroll className="w-4 h-4 text-amber-600" />
-                        <span>{language === 'pb' ? '੨. ੬੦ ਪਾਵਨ ਅੰਗਾਂ ਦੀ ਖੋਜ ਸੂਚੀ' : language === 'en' ? '2. Searchable 60 Angas Directory' : '२. ६० पावन अंगों की खोज सूची'}</span>
-                      </h4>
-                      <div className="relative w-full sm:w-64">
-                        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 opacity-50" />
-                        <input
+ <div className="p-4 rounded-xl border bg-white/50 dark:bg-zinc-900/50 space-y-3" style={{ borderColor: themeStyle.border }}>
+ <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+ <h4 className="font-serif font-black text-sm sm:text-base text-amber-800 dark:text-amber-300 flex items-center gap-2">
+ <Scroll className="w-4 h-4 text-amber-600" />
+ <span>{language === 'pb' ? '੨. ੬੦ ਪਾਵਨ ਅੰਗਾਂ ਦੀ ਖੋਜ ਸੂਚੀ' : language === 'en' ? '2. Searchable 60 Angas Directory' : '२. ६० पावन अंगों की खोज सूची'}</span>
+ </h4>
+ <div className="relative w-full sm:w-64">
+ <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 opacity-50" />
+ <input
                           type="text"
                           value={sakhiAngSearchQuery}
                           onChange={(e) => setSakhiAngSearchQuery(e.target.value)}
                           placeholder={language === 'pb' ? 'ਅੰਗ ਖੋਜੋ / Search Anga...' : language === 'en' ? 'Search Anga...' : 'अंग खोजें / Search Anga...'}
                           className="w-full pl-9 pr-3 py-1.5 rounded-lg border text-xs font-serif focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white dark:bg-zinc-800"
                         />
-                      </div>
-                    </div>
+ </div>
+ </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-72 overflow-y-auto p-1 custom-scrollbar">
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-72 overflow-y-auto p-1 custom-scrollbar">
                       {SAKHI_SANGRAH_ANG_METADATA.filter(ang => {
                         if (!sakhiAngSearchQuery.trim()) return true;
                         const q = sakhiAngSearchQuery.toLowerCase();
@@ -2840,7 +2840,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                       }).map((ang, idx) => {
                         const isSelectedAng = selectedChapterId === ang.id;
                         return (
-                          <button
+ <button
                             key={ang.id}
                             onClick={() => {
                               sacredHaptics.lightTap();
@@ -2855,150 +2855,150 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                               isSelectedAng ? 'ring-2 ring-amber-500 shadow-sm' : ''
                             }`}
                           >
-                            <div className="truncate">
-                              <span className="font-mono font-bold text-[0.6875rem] text-amber-700 mr-1.5">#{idx + 1}</span>
-                              <span className="font-serif font-bold text-xs truncate">{ang.title[language] || ang.title.hi}</span>
-                            </div>
-                            <ChevronRight size={13} className="text-amber-600 shrink-0" />
-                          </button>
+ <div className="truncate">
+ <span className="font-mono font-bold text-[0.6875rem] text-amber-700 mr-1.5">#{idx + 1}</span>
+ <span className="font-serif font-bold text-xs truncate">{ang.title[language] || ang.title.hi}</span>
+ </div>
+ <ChevronRight size={13} className="text-amber-600 shrink-0" />
+ </button>
                         );
                       })}
-                    </div>
-                  </div>
+ </div>
+ </div>
 
                   {/* 3. Sub-Block: स्वाध्याय निर्देश */}
-                  <div className="p-4 rounded-xl border bg-amber-500/5 space-y-1.5" style={{ borderColor: themeStyle.border }}>
-                    <h4 className="font-serif font-black text-sm text-amber-800 dark:text-amber-300 flex items-center gap-2">
-                      <Target className="w-4 h-4 text-amber-600" />
-                      <span>{language === 'pb' ? '੩. ਰੂਹਾਨੀ ਸਵਾਧਿਆਏ ਨਿਰਦੇਸ਼' : language === 'en' ? '3. Spiritual Swadhyay Guidelines' : '३. आध्यात्मिक स्वाध्याय निर्देश'}</span>
-                    </h4>
-                    <p className="text-xs leading-relaxed font-serif opacity-85">
+ <div className="p-4 rounded-xl border bg-amber-500/5 space-y-1.5" style={{ borderColor: themeStyle.border }}>
+ <h4 className="font-serif font-black text-sm text-amber-800 dark:text-amber-300 flex items-center gap-2">
+ <Target className="w-4 h-4 text-amber-600" />
+ <span>{language === 'pb' ? '੩. ਰੂਹਾਨੀ ਸਵਾਧਿਆਏ ਨਿਰਦੇਸ਼' : language === 'en' ? '3. Spiritual Swadhyay Guidelines' : '३. आध्यात्मिक स्वाध्याय निर्देश'}</span>
+ </h4>
+ <p className="text-xs leading-relaxed font-serif opacity-85">
                       {language === 'pb'
                         ? 'ਹਰ ਰੋਜ਼ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅੰਗ ਦਾ ਪਾਠ ਕਰੋ ਅਤੇ ਉਸ ਵਿੱਚੋਂ ਇੱਕ ਪਾਵਨ ਸਾਖੀ ਨੂੰ ਚੁਣ ਕੇ ਉਸਦਾ ੫-ਚਰਣੀ ਵਿਸ਼ਲੇਸ਼ਣ ਅਤੇ ਨਿੱਜੀ ਚਿੰਤਨ ਸਾਡੀ ਆਤਮਿਕ ਡਾਇਰੀ ਵਿੱਚ ਦਰਜ ਕਰੋ।'
                         : language === 'en'
                         ? 'Recite at least one Ang daily, select a core verse for deep 5-stage contemplation, and record personal reflections in your spiritual diary.'
                         : 'नित्य प्रति कम से कम एक अंग का स्वाध्याय करें, किसी पावन साखी का चयन कर ५-चरणीय व्याख्या का मनन करें तथा अपनी आत्मकेंद्रित डायरी में अपने विचार दर्ज करें।'}
-                    </p>
-                  </div>
-                </div>
+ </p>
+ </div>
+ </div>
               )}
-            </div>
+ </div>
           )}
 
           {/* Bijak Scripture Overview & Interactive 11 Canonical Sections Directory */}
           {selectedGranthSlug === 'bijak' && (
-            <div className="pt-4 border-t border-dashed space-y-4" style={{ borderColor: themeStyle.border }}>
-              <div
+ <div className="pt-4 border-t border-dashed space-y-4" style={{ borderColor: themeStyle.border }}>
+ <div
                 onClick={() => setShowBijakOverview(!showBijakOverview)}
                 className="flex items-center justify-between cursor-pointer p-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition"
               >
-                <div className="flex items-center gap-2">
-                  <BookOpen className="w-5 h-5 text-[#8B2500] dark:text-amber-300" />
-                  <span className="font-serif font-black text-sm sm:text-base text-[#8B2500] dark:text-amber-200">
+ <div className="flex items-center gap-2">
+ <BookOpen className="w-5 h-5 text-[#8B2500] dark:text-amber-300" />
+ <span className="font-serif font-black text-sm sm:text-base text-[#8B2500] dark:text-amber-200">
                     {language === 'pb'
                       ? '📚 ਸ਼੍ਰੀ ਕਬੀਰ ਬੀਜਕ ਪਰਿਚਯ ਅਤੇ ੧੧ ਮੁੱਖ ਅੰਗ (Overview & 11 Sections)'
                       : language === 'en'
                       ? '📚 Sri Kabir Bijak Overview & 11 Canonical Sections'
                       : '📚 श्री कबीर बीजक ग्रंथ परिचय एवं ११ मुख्य अंग (Overview & 11 Sections)'}
-                  </span>
-                </div>
-                <span className="text-xs font-bold font-serif px-2.5 py-1 rounded-lg bg-[#8B2500] text-white shrink-0">
+ </span>
+ </div>
+ <span className="text-xs font-bold font-serif px-2.5 py-1 rounded-lg bg-[#8B2500] text-white shrink-0">
                   {showBijakOverview
                     ? (language === 'pb' ? 'ਛੁਪਾਓ' : language === 'en' ? 'Hide' : 'संक्षेप में छुपाएं')
                     : (language === 'pb' ? '੧੧ ਅੰਗ ਵੇਖੋ' : language === 'en' ? 'View 11 Sections' : '११ मुख्य अंग देखें')}
-                </span>
-              </div>
+ </span>
+ </div>
 
               {showBijakOverview && (
-                <div className="space-y-4 animate-fadeIn">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+ <div className="space-y-4 animate-fadeIn">
+ <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {/* 1. पावन ग्रंथ परिचय */}
-                    <div className="p-3.5 rounded-xl border bg-[#FFFBF2] dark:bg-amber-950/20 space-y-1.5" style={{ borderColor: themeStyle.border }}>
-                      <h4 className="font-serif font-black text-xs sm:text-sm text-[#8B2500] dark:text-amber-300 flex items-center gap-1.5">
-                        <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
-                        <span>{language === 'pb' ? '੧. ਪਾਵਨ ਗ੍ਰੰਥ ਪਰਿਚਯ' : language === 'en' ? '1. Sacred Scripture Overview' : '१. पावन ग्रंथ परिचय'}</span>
-                      </h4>
-                      <p className="text-xs leading-relaxed font-serif opacity-90">
+ <div className="p-3.5 rounded-xl border bg-[#FFFBF2] dark:bg-amber-950/20 space-y-1.5" style={{ borderColor: themeStyle.border }}>
+ <h4 className="font-serif font-black text-xs sm:text-sm text-[#8B2500] dark:text-amber-300 flex items-center gap-1.5">
+ <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>{language === 'pb' ? '੧. ਪਾਵਨ ਗ੍ਰੰਥ ਪਰਿਚਯ' : language === 'en' ? '1. Sacred Scripture Overview' : '१. पावन ग्रंथ परिचय'}</span>
+ </h4>
+ <p className="text-xs leading-relaxed font-serif opacity-90">
                         {language === 'pb'
                           ? 'ਸ਼੍ਰੀ ਕਬੀਰ ਬੀਜਕ ਕਬੀਰ ਪੰਥ ਦਾ ਸਭ ਤੋਂ ਪ੍ਰਮਾਣਿਕ ਮੂਲ ਗ੍ਰੰਥ ਹੈ, ਜੋ ਆਤਮਾ ਅੰਦਰ ਲੁਕੇ ਸੱਚ ਦੇ ਗੁਪਤ ਭੰਡਾਰ (ਬੀਜਕ) ਨੂੰ ਪ੍ਰਗਟ ਕਰਦਾ ਹੈ।'
                           : language === 'en'
                           ? 'Sri Kabir Bijak is the foremost foundational scripture of the Kabir Panth, acting as a spiritual treasury key revealing the eternal truth hidden within the soul.'
                           : 'श्री कबीर बीजक कबीर पंथ का सबसे मौलिक और प्रामाणिक ग्रंथ है, जो आत्मा के भीतर छिपे सत्यनाम के परम खजाने का मार्गदर्शन करता है।'}
-                      </p>
-                    </div>
+ </p>
+ </div>
 
                     {/* 2. संकलन एवं इतिहास */}
-                    <div className="p-3.5 rounded-xl border bg-[#FFFBF2] dark:bg-amber-950/20 space-y-1.5" style={{ borderColor: themeStyle.border }}>
-                      <h4 className="font-serif font-black text-xs sm:text-sm text-[#8B2500] dark:text-amber-300 flex items-center gap-1.5">
-                        <Scroll className="w-4 h-4 text-amber-600 shrink-0" />
-                        <span>{language === 'pb' ? '੨. ਸੰਕਲਨ ਅਤੇ ਇਤਿਹਾਸ' : language === 'en' ? '2. Compilation & Heritage' : '२. संकलन एवं इतिहास'}</span>
-                      </h4>
-                      <p className="text-xs leading-relaxed font-serif opacity-90">
+ <div className="p-3.5 rounded-xl border bg-[#FFFBF2] dark:bg-amber-950/20 space-y-1.5" style={{ borderColor: themeStyle.border }}>
+ <h4 className="font-serif font-black text-xs sm:text-sm text-[#8B2500] dark:text-amber-300 flex items-center gap-1.5">
+ <Scroll className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>{language === 'pb' ? '੨. ਸੰਕਲਨ ਅਤੇ ਇਤਿਹਾਸ' : language === 'en' ? '2. Compilation & Heritage' : '२. संकलन एवं इतिहास'}</span>
+ </h4>
+ <p className="text-xs leading-relaxed font-serif opacity-90">
                         {language === 'pb'
                           ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਮੁੱਖ ਸ਼ਿਸ਼ਾਂ ਦੁਆਰਾ ਕਾਸ਼ੀ ਅਤੇ ਕਬੀਰ ਚੌਰਾ ਪਰੰਪਰਾ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਅਟੁੱਟ ਅਧਿਆਤਮਕ ਧਰੋਹਰ।'
                           : language === 'en'
                           ? 'Preserved directly by Satguru Kabir Saheb’s chief disciples through the Kashi and Kabir Choura lineage, keeping every verse unadulterated.'
                           : 'सतगुरु कबीर साहेब के प्रमुख शिष्यों द्वारा संकलित एवं काशी व कबीर चौरा परंपरा में सुरक्षित यह ११ अंगों की अमूल्य आध्यात्मिक धरोहर है।'}
-                      </p>
-                    </div>
+ </p>
+ </div>
 
                     {/* 3. मुख्य तत्वज्ञान */}
-                    <div className="p-3.5 rounded-xl border bg-[#FFFBF2] dark:bg-amber-950/20 space-y-1.5" style={{ borderColor: themeStyle.border }}>
-                      <h4 className="font-serif font-black text-xs sm:text-sm text-[#8B2500] dark:text-amber-300 flex items-center gap-1.5">
-                        <Target className="w-4 h-4 text-amber-600 shrink-0" />
-                        <span>{language === 'pb' ? '੩. ਮੁੱਖ ਤੱਤ-ਗਿਆਨ (ਇੱਕ ਸਤਯਨਾਮ)' : language === 'en' ? '3. Core Philosophy (One Satyanaam)' : '३. मुख्य तत्वज्ञान (एक सत्यनाम)'}</span>
-                      </h4>
-                      <p className="text-xs leading-relaxed font-serif opacity-90">
+ <div className="p-3.5 rounded-xl border bg-[#FFFBF2] dark:bg-amber-950/20 space-y-1.5" style={{ borderColor: themeStyle.border }}>
+ <h4 className="font-serif font-black text-xs sm:text-sm text-[#8B2500] dark:text-amber-300 flex items-center gap-1.5">
+ <Target className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>{language === 'pb' ? '੩. ਮੁੱਖ ਤੱਤ-ਗਿਆਨ (ਇੱਕ ਸਤਯਨਾਮ)' : language === 'en' ? '3. Core Philosophy (One Satyanaam)' : '३. मुख्य तत्वज्ञान (एक सत्यनाम)'}</span>
+ </h4>
+ <p className="text-xs leading-relaxed font-serif opacity-90">
                         {language === 'pb'
                           ? 'ਬਾਹਰੀ ਪਾਖੰਡਾਂ, ਕਰਮਕਾਂਡਾਂ ਅਤੇ ਭਰਮਾਂ ਤੋਂ ਉੱਪਰ ਉੱਠ ਕੇ ਇੱਕ ਸਤਯਨਾਮ, ਸਤਗੁਰੂ ਭਗਤੀ ਅਤੇ ਨਿਰਮਲ ਆਚਰਨ ਦਾ ਪਾਵਨ ਉਪਦੇਸ਼।'
                           : language === 'en'
                           ? 'Rises above outward dogma and sectarian division to establish One Satyanaam, unwavering devotion to the Satguru, and compassionate living.'
                           : 'यह ग्रंथ हमें बाह्य आडंबर, भेदभाव और अज्ञान से मुक्त होकर एक सत्यनाम, सतगुरु की शरणागति एवं निष्कपट आत्म-चिंतन का मार्ग दिखाता है।'}
-                      </p>
-                    </div>
+ </p>
+ </div>
 
                     {/* 4. भाषा एवं शैली */}
-                    <div className="p-3.5 rounded-xl border bg-[#FFFBF2] dark:bg-amber-950/20 space-y-1.5" style={{ borderColor: themeStyle.border }}>
-                      <h4 className="font-serif font-black text-xs sm:text-sm text-[#8B2500] dark:text-amber-300 flex items-center gap-1.5">
-                        <Music className="w-4 h-4 text-amber-600 shrink-0" />
-                        <span>{language === 'pb' ? '੪. ਭਾਸ਼ਾ ਅਤੇ ਸ਼ੈਲੀ' : language === 'en' ? '4. Language & Poetic Form' : '४. भाषा एवं शैली'}</span>
-                      </h4>
-                      <p className="text-xs leading-relaxed font-serif opacity-90">
+ <div className="p-3.5 rounded-xl border bg-[#FFFBF2] dark:bg-amber-950/20 space-y-1.5" style={{ borderColor: themeStyle.border }}>
+ <h4 className="font-serif font-black text-xs sm:text-sm text-[#8B2500] dark:text-amber-300 flex items-center gap-1.5">
+ <Music className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>{language === 'pb' ? '੪. ਭਾਸ਼ਾ ਅਤੇ ਸ਼ੈਲੀ' : language === 'en' ? '4. Language & Poetic Form' : '४. भाषा एवं शैली'}</span>
+ </h4>
+ <p className="text-xs leading-relaxed font-serif opacity-90">
                         {language === 'pb'
                           ? 'ਸਧੁੱਕੜੀ / ਪੰਚਮੇਲ ਖਿਚੜੀ ਵਿੱਚ ਰਚਿਤ ਰਮੈਣੀ, ਸ਼ਬਦ, ਗਿਆਨ ਚੌਂਤੀਸਾ, ਕਹਰਾ, ਬਸੰਤ ਅਤੇ ਸਾਖੀ ਦੋਹਿਆਂ ਦਾ ਅਦਭੁਤ ਸੰਗ੍ਰਹਿ।'
                           : language === 'en'
                           ? 'Composed in vivid Sadhukkadi vernacular blending direct prose-verses, Ramainis, rhythmic folk meters (Kahra, Basant), and immortal Sakhis.'
                           : 'सधुक्कड़ी / पंचमेल खिचड़ी भाषा में रमैनी, शबद, ज्ञान चौंतीसा, कहरा, हिंडोला, बसंत और साखी आदि ११ काव्य विधाओं का सजीव संगम।'}
-                      </p>
-                    </div>
-                  </div>
+ </p>
+ </div>
+ </div>
 
                   {/* Interactive 11 Canonical Sections Directory */}
-                  <div className="p-4 rounded-xl border bg-white/60 dark:bg-zinc-900/50 space-y-3" style={{ borderColor: themeStyle.border }}>
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                      <h4 className="font-serif font-black text-sm sm:text-base text-[#8B2500] dark:text-amber-300 flex items-center gap-2">
-                        <Library className="w-4 h-4 text-amber-600" />
-                        <span>
+ <div className="p-4 rounded-xl border bg-white/60 dark:bg-zinc-900/50 space-y-3" style={{ borderColor: themeStyle.border }}>
+ <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+ <h4 className="font-serif font-black text-sm sm:text-base text-[#8B2500] dark:text-amber-300 flex items-center gap-2">
+ <Library className="w-4 h-4 text-amber-600" />
+ <span>
                           {language === 'pb'
                             ? 'ਬੀਜਕ ਦੇ ਪ੍ਰਮੁੱਖ ੧੧ ਅੰਗ (Canonical 11 Sections)'
                             : language === 'en'
                             ? '11 Canonical Sections of Bijak'
                             : 'बीजक के प्रमुख ११ अंग'}
-                        </span>
-                      </h4>
-                      <div className="relative w-full sm:w-64">
-                        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 opacity-50" />
-                        <input
+ </span>
+ </h4>
+ <div className="relative w-full sm:w-64">
+ <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 opacity-50" />
+ <input
                           type="text"
                           value={bijakSearchQuery}
                           onChange={(e) => setBijakSearchQuery(e.target.value)}
                           placeholder={language === 'pb' ? 'ਅੰਗ ਖੋਜੋ...' : language === 'en' ? 'Search Bijak section...' : 'बीजक अंग खोजें...'}
                           className="w-full pl-9 pr-3 py-1.5 rounded-lg border text-xs font-serif focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white dark:bg-zinc-800"
                         />
-                      </div>
-                    </div>
+ </div>
+ </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-80 overflow-y-auto p-1 custom-scrollbar">
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-80 overflow-y-auto p-1 custom-scrollbar">
                       {BIJAK_11_SECTIONS.filter((sec) => {
                         if (!bijakSearchQuery.trim()) return true;
                         const q = bijakSearchQuery.toLowerCase();
@@ -3013,7 +3013,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                         const isSelected = selectedChapterId === sec.id;
                         const secTitle = language === 'pb' ? sec.pbTitle : language === 'en' ? sec.enTitle : sec.title;
                         return (
-                          <button
+ <button
                             key={sec.id}
                             type="button"
                             onClick={() => {
@@ -3029,141 +3029,141 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                               isSelected ? 'ring-2 ring-amber-500 shadow-sm' : ''
                             }`}
                           >
-                            <div className="flex items-center justify-between gap-2 w-full">
-                              <span className="font-serif font-black text-xs text-[#8B2500] dark:text-amber-200 truncate">
+ <div className="flex items-center justify-between gap-2 w-full">
+ <span className="font-serif font-black text-xs text-[#8B2500] dark:text-amber-200 truncate">
                                 #{sec.chapterNumber}. {secTitle}
-                              </span>
-                              <span className="px-2 py-0.5 rounded-md text-[0.625rem] font-bold bg-amber-500/20 text-amber-900 dark:text-amber-200 shrink-0">
+ </span>
+ <span className="px-2 py-0.5 rounded-md text-[0.625rem] font-bold bg-amber-500/20 text-amber-900 dark:text-amber-200 shrink-0">
                                 {sec.canonicalCountLabel[language]}
-                              </span>
-                            </div>
-                            <p className="text-[0.6875rem] font-serif opacity-80 line-clamp-2 leading-snug">
+ </span>
+ </div>
+ <p className="text-[0.6875rem] font-serif opacity-80 line-clamp-2 leading-snug">
                               {sec.summary[language]}
-                            </p>
-                          </button>
+ </p>
+ </button>
                         );
                       })}
-                    </div>
-                  </div>
-                </div>
+ </div>
+ </div>
+ </div>
               )}
-            </div>
+ </div>
           )}
 
           {/* Kabir Sagar Scripture Overview & Searchable 42 Bodh Chapters Directory (Zero Page Counts) */}
           {selectedGranthSlug === 'kabir-sagar' && (
-            <div className="pt-4 border-t border-dashed space-y-4" style={{ borderColor: themeStyle.border }}>
-              <div
+ <div className="pt-4 border-t border-dashed space-y-4" style={{ borderColor: themeStyle.border }}>
+ <div
                 onClick={() => setShowKabirSagarOverview(!showKabirSagarOverview)}
                 className="flex items-center justify-between cursor-pointer p-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition"
               >
-                <div className="flex items-center gap-2">
-                  <Compass className="w-5 h-5 text-[#8B2500] dark:text-amber-300" />
-                  <span className="font-serif font-black text-sm sm:text-base text-[#8B2500] dark:text-amber-200">
+ <div className="flex items-center gap-2">
+ <Compass className="w-5 h-5 text-[#8B2500] dark:text-amber-300" />
+ <span className="font-serif font-black text-sm sm:text-base text-[#8B2500] dark:text-amber-200">
                     {language === 'pb'
                       ? '🌊 ਸ਼੍ਰੀ ਕਬੀਰ ਸਾਗਰ ਪਰਿਚਯ ਅਤੇ ੪੨ ਸਾਗਰ-ਬੋਧ ਸੂਚੀ (Overview & 42 Chapters)'
                       : language === 'en'
                       ? '🌊 Sri Kabir Sagar Overview & 42 Bodh Chapters Directory'
                       : '🌊 श्री कबीर सागर ग्रंथ परिचय एवं ४२ सागर-बोध सूची (Overview & 42 Chapters)'}
-                  </span>
-                </div>
-                <span className="text-xs font-bold font-serif px-2.5 py-1 rounded-lg bg-[#8B2500] text-white shrink-0">
+ </span>
+ </div>
+ <span className="text-xs font-bold font-serif px-2.5 py-1 rounded-lg bg-[#8B2500] text-white shrink-0">
                   {showKabirSagarOverview
                     ? (language === 'pb' ? 'ਛੁਪਾਓ' : language === 'en' ? 'Hide' : 'संक्षेप में छुपाएं')
                     : (language === 'pb' ? '੪੨ ਅਧਿਆਇ ਵੇਖੋ' : language === 'en' ? 'View 42 Chapters' : '४२ सागर-बोध सूची देखें')}
-                </span>
-              </div>
+ </span>
+ </div>
 
               {showKabirSagarOverview && (
-                <div className="space-y-4 animate-fadeIn">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+ <div className="space-y-4 animate-fadeIn">
+ <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {/* 1. पावन ग्रंथ परिचय */}
-                    <div className="p-3.5 rounded-xl border bg-[#FFFBF2] dark:bg-amber-950/20 space-y-1.5" style={{ borderColor: themeStyle.border }}>
-                      <h4 className="font-serif font-black text-xs sm:text-sm text-[#8B2500] dark:text-amber-300 flex items-center gap-1.5">
-                        <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
-                        <span>{language === 'pb' ? '੧. ਪਾਵਨ ਗ੍ਰੰਥ ਪਰਿਚਯ' : language === 'en' ? '1. Sacred Granth Overview' : '१. पावन ग्रंथ परिचय'}</span>
-                      </h4>
-                      <p className="text-xs leading-relaxed font-serif opacity-90">
+ <div className="p-3.5 rounded-xl border bg-[#FFFBF2] dark:bg-amber-950/20 space-y-1.5" style={{ borderColor: themeStyle.border }}>
+ <h4 className="font-serif font-black text-xs sm:text-sm text-[#8B2500] dark:text-amber-300 flex items-center gap-1.5">
+ <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>{language === 'pb' ? '੧. ਪਾਵਨ ਗ੍ਰੰਥ ਪਰਿਚਯ' : language === 'en' ? '1. Sacred Granth Overview' : '१. पावन ग्रंथ परिचय'}</span>
+ </h4>
+ <p className="text-xs leading-relaxed font-serif opacity-90">
                         {language === 'pb'
                           ? '‘ਸ਼੍ਰੀ ਕਬੀਰ ਸਾਗਰ’ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਤੇ ਉਹਨਾਂ ਦੇ ਪਰਮ ਸ਼ਿਸ਼ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਦੇ ਵਿਚਕਾਰ ਹੋਏ ੪੨ ਅਧਿਆਇਆਂ ਦੇ ਦਿਵਯ ਅਧਿਆਤਮਕ ਸੰਵਾਦਾਂ ਦਾ ਪਾਵਨ ਗ੍ਰੰਥ ਹੈ।'
                           : language === 'en'
                           ? '‘Sri Kabir Sagar’ is the 42-part sacred compendium of sublime spiritual dialogues between Satguru Kabir Saheb and His foremost disciple Dhani Dharmadas Saheb.'
                           : '‘श्री कबीर सागर’ सतगुरु कबीर साहेब एवं उनके परम शिष्य धनी धर्मदास साहेब के मध्य हुए दिव्य आध्यात्मिक संवादों का ४२ भागों का विशाल व पावन संग्रह है।'}
-                      </p>
-                    </div>
+ </p>
+ </div>
 
                     {/* 2. सृष्टि रचना एवं हंस उद्धार */}
-                    <div className="p-3.5 rounded-xl border bg-[#FFFBF2] dark:bg-amber-950/20 space-y-1.5" style={{ borderColor: themeStyle.border }}>
-                      <h4 className="font-serif font-black text-xs sm:text-sm text-[#8B2500] dark:text-amber-300 flex items-center gap-1.5">
-                        <Compass className="w-4 h-4 text-amber-600 shrink-0" />
-                        <span>{language === 'pb' ? '੨. ਸ੍ਰਿਸ਼ਟੀ ਰਚਨਾ ਅਤੇ ਹੰਸ ਉਧਾਰ' : language === 'en' ? '2. Creation & Soul Liberation' : '२. सृष्टि रचना एवं हंस उद्धार'}</span>
-                      </h4>
-                      <p className="text-xs leading-relaxed font-serif opacity-90">
+ <div className="p-3.5 rounded-xl border bg-[#FFFBF2] dark:bg-amber-950/20 space-y-1.5" style={{ borderColor: themeStyle.border }}>
+ <h4 className="font-serif font-black text-xs sm:text-sm text-[#8B2500] dark:text-amber-300 flex items-center gap-1.5">
+ <Compass className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>{language === 'pb' ? '੨. ਸ੍ਰਿਸ਼ਟੀ ਰਚਨਾ ਅਤੇ ਹੰਸ ਉਧਾਰ' : language === 'en' ? '2. Creation & Soul Liberation' : '२. सृष्टि रचना एवं हंस उद्धार'}</span>
+ </h4>
+ <p className="text-xs leading-relaxed font-serif opacity-90">
                         {language === 'pb'
                           ? 'ਇਸ ਵਿੱਚ ਅਨਾਦਿ ਸਤਯਲੋਕ, ਸ੍ਰਿਸ਼ਟੀ ਦੀ ਉਤਪਤੀ, ਮਨ ਤੇ ਮਾਇਆ ਦੇ ਜਾਲ ਅਤੇ ਹੰਸ (ਆਤਮਾ) ਦੇ ਅਮਰਲੋਕ ਗਮਨ ਦਾ ਸਪਸ਼ਟ ਰਹੱਸ ਪ੍ਰਗਟ ਕੀਤਾ ਗਿਆ ਹੈ।'
                           : language === 'en'
                           ? 'Reveals the timeless origin in Satyalok, cosmic creation, the veil of Maya and mind, and the gentle path of soul liberation to Amar Lok.'
                           : 'इसमें अनादि सत्यलोक, सृष्टि रचना, मन व माया के बंधन तथा जीवात्मा (हंस) के अमरलोक उद्धार का अत्यंत सरल और स्पष्ट वर्णन प्राप्त होता है।'}
-                      </p>
-                    </div>
+ </p>
+ </div>
 
                     {/* 3. मुख्य तत्वज्ञान */}
-                    <div className="p-3.5 rounded-xl border bg-[#FFFBF2] dark:bg-amber-950/20 space-y-1.5" style={{ borderColor: themeStyle.border }}>
-                      <h4 className="font-serif font-black text-xs sm:text-sm text-[#8B2500] dark:text-amber-300 flex items-center gap-1.5">
-                        <Target className="w-4 h-4 text-amber-600 shrink-0" />
-                        <span>{language === 'pb' ? '੩. ਮੁੱਖ ਤੱਤ-ਗਿਆਨ (ਇੱਕ ਸਤਯਨਾਮ)' : language === 'en' ? '3. Core Philosophy (One Satyanaam)' : '३. मुख्य तत्वज्ञान (एक सत्यनाम)'}</span>
-                      </h4>
-                      <p className="text-xs leading-relaxed font-serif opacity-90">
+ <div className="p-3.5 rounded-xl border bg-[#FFFBF2] dark:bg-amber-950/20 space-y-1.5" style={{ borderColor: themeStyle.border }}>
+ <h4 className="font-serif font-black text-xs sm:text-sm text-[#8B2500] dark:text-amber-300 flex items-center gap-1.5">
+ <Target className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>{language === 'pb' ? '੩. ਮੁੱਖ ਤੱਤ-ਗਿਆਨ (ਇੱਕ ਸਤਯਨਾਮ)' : language === 'en' ? '3. Core Philosophy (One Satyanaam)' : '३. मुख्य तत्वज्ञान (एक सत्यनाम)'}</span>
+ </h4>
+ <p className="text-xs leading-relaxed font-serif opacity-90">
                         {language === 'pb'
                           ? 'ਇੱਕ ਅਵਿਨਾਸ਼ੀ ਸਤਯਨਾਮ ਦਾ ਸਿਮਰਨ, ਸਤਗੁਰੂ ਦੀ ਸ਼ਰਨ, ਦਇਆ, ਸੱਚਾਈ ਅਤੇ ਨਿਮਰਤਾ ਨੂੰ ਹੀ ਪਰਮ ਕਲਿਆਣ ਦਾ ਸਰਲ ਆਧਾਰ ਦੱਸਿਆ ਗਿਆ ਹੈ।'
                           : language === 'en'
                           ? 'Establishes devotion to the One Imperishable Satyanaam, refuge in the Satguru, compassion, truthfulness, and humility as our royal path.'
                           : 'हम सभी को एक अविनाशी सत्यनाम के सुमिरन, सतगुरु भक्ति, जीव दया, सत्य व विनम्र आचरण के माध्यम से आत्म-कल्याण का पावन संदेश प्राप्त होता है।'}
-                      </p>
-                    </div>
+ </p>
+ </div>
 
                     {/* 4. संवाद शैली */}
-                    <div className="p-3.5 rounded-xl border bg-[#FFFBF2] dark:bg-amber-950/20 space-y-1.5" style={{ borderColor: themeStyle.border }}>
-                      <h4 className="font-serif font-black text-xs sm:text-sm text-[#8B2500] dark:text-amber-300 flex items-center gap-1.5">
-                        <MessageCircle className="w-4 h-4 text-amber-600 shrink-0" />
-                        <span>{language === 'pb' ? '੪. ਸੰਵਾਦ ਸ਼ੈਲੀ (ਜਿਗਿਆਸਾ ਤੇ ਸਮਾਧਾਨ)' : language === 'en' ? '4. Satsang Samvad Dialogue Style' : '४. संवाद शैली (जिज्ञासा एवं समाधान)'}</span>
-                      </h4>
-                      <p className="text-xs leading-relaxed font-serif opacity-90">
+ <div className="p-3.5 rounded-xl border bg-[#FFFBF2] dark:bg-amber-950/20 space-y-1.5" style={{ borderColor: themeStyle.border }}>
+ <h4 className="font-serif font-black text-xs sm:text-sm text-[#8B2500] dark:text-amber-300 flex items-center gap-1.5">
+ <MessageCircle className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>{language === 'pb' ? '੪. ਸੰਵਾਦ ਸ਼ੈਲੀ (ਜਿਗਿਆਸਾ ਤੇ ਸਮਾਧਾਨ)' : language === 'en' ? '4. Satsang Samvad Dialogue Style' : '४. संवाद शैली (जिज्ञासा एवं समाधान)'}</span>
+ </h4>
+ <p className="text-xs leading-relaxed font-serif opacity-90">
                         {language === 'pb'
                           ? 'ਪ੍ਰਸ਼ਨ-ਉੱਤਰ ਅਤੇ ਦ੍ਰਿਸ਼ਟਾਂਤਾਂ ਦੀ ਸਰਲ ਸੰਵਾਦ ਸ਼ੈਲੀ ਵਿੱਚ ਸਾਧਕ ਦੀ ਹਰ ਸ਼ੰਕਾ ਦਾ ਪਿਆਰ ਭਰਪੂਰ ਸਮਾਧਾਨ ਕੀਤਾ ਗਿਆ ਹੈ।'
                           : language === 'en'
                           ? 'Every spiritual doubt of the seeker is tenderly resolved through clear question-and-answer dialogues and relatable everyday parables.'
                           : 'प्रश्नोत्तर और जीवन के सरल दृष्टांतों की आत्मीय संवाद शैली में साधक की प्रत्येक शंका का मधुर एवं प्रामाणिक समाधान प्रस्तुत है।'}
-                      </p>
-                    </div>
-                  </div>
+ </p>
+ </div>
+ </div>
 
                   {/* Searchable 42 Bodh Chapters Directory */}
-                  <div className="p-4 rounded-xl border bg-white/60 dark:bg-zinc-900/50 space-y-3" style={{ borderColor: themeStyle.border }}>
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                      <h4 className="font-serif font-black text-sm sm:text-base text-[#8B2500] dark:text-amber-300 flex items-center gap-2">
-                        <Scroll className="w-4 h-4 text-amber-600" />
-                        <span>
+ <div className="p-4 rounded-xl border bg-white/60 dark:bg-zinc-900/50 space-y-3" style={{ borderColor: themeStyle.border }}>
+ <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+ <h4 className="font-serif font-black text-sm sm:text-base text-[#8B2500] dark:text-amber-300 flex items-center gap-2">
+ <Scroll className="w-4 h-4 text-amber-600" />
+ <span>
                           {language === 'pb'
                             ? '੪੨ ਪਾਵਨ ਸਾਗਰ ਅਤੇ ਬੋਧ ਅਧਿਆਇ'
                             : language === 'en'
                             ? 'Sacred Sagar & Bodh Chapters'
                             : '४२ पावन सागर एवं बोध निर्देशिका'}
-                        </span>
-                      </h4>
-                      <div className="relative w-full sm:w-72">
-                        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 opacity-50" />
-                        <input
+ </span>
+ </h4>
+ <div className="relative w-full sm:w-72">
+ <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 opacity-50" />
+ <input
                           type="text"
                           value={kabirSagarSearchQuery}
                           onChange={(e) => setKabirSagarSearchQuery(e.target.value)}
                           placeholder={language === 'pb' ? 'ਸਾਗਰ ਜਾਂ ਬੋਧ ਖੋਜੋ / Search Chapter...' : language === 'en' ? 'Search Sagar or Bodh chapter...' : 'सागर या बोध खोजें / Search Chapter...'}
                           className="w-full pl-9 pr-3 py-1.5 rounded-lg border text-xs font-serif focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white dark:bg-zinc-800"
                         />
-                      </div>
-                    </div>
+ </div>
+ </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-80 overflow-y-auto p-1 custom-scrollbar">
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-80 overflow-y-auto p-1 custom-scrollbar">
                       {KABIR_SAGAR_BODHS.filter((bodh) => {
                         if (!kabirSagarSearchQuery.trim()) return true;
                         const q = kabirSagarSearchQuery.toLowerCase();
@@ -3178,7 +3178,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                         const isSelected = selectedChapterId === bodh.id;
                         const bTitle = language === 'pb' ? bodh.pbTitle : language === 'en' ? bodh.enTitle : bodh.title;
                         return (
-                          <button
+ <button
                             key={bodh.id}
                             type="button"
                             onClick={() => {
@@ -3194,110 +3194,110 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                               isSelected ? 'ring-2 ring-amber-500 shadow-sm' : ''
                             }`}
                           >
-                            <div className="flex items-center justify-between gap-1.5 w-full">
-                              <span className="font-serif font-black text-xs text-[#8B2500] dark:text-amber-200 truncate">
+ <div className="flex items-center justify-between gap-1.5 w-full">
+ <span className="font-serif font-black text-xs text-[#8B2500] dark:text-amber-200 truncate">
                                 #{bodh.chapterNumber}. {bTitle}
-                              </span>
-                              <ChevronRight size={13} className="text-amber-600 shrink-0" />
-                            </div>
-                            <p className="text-[0.6875rem] font-serif opacity-80 line-clamp-2 leading-snug">
+ </span>
+ <ChevronRight size={13} className="text-amber-600 shrink-0" />
+ </div>
+ <p className="text-[0.6875rem] font-serif opacity-80 line-clamp-2 leading-snug">
                               {bodh.summary[language]}
-                            </p>
-                          </button>
+ </p>
+ </button>
                         );
                       })}
-                    </div>
-                  </div>
-                </div>
+ </div>
+ </div>
+ </div>
               )}
-            </div>
+ </div>
           )}
 
           {/* Shabdavali Scripture Overview & 10 Thematic Sections Directory */}
           {selectedGranthSlug === 'shabdawali' && (
-            <div className="pt-4 border-t border-dashed space-y-4" style={{ borderColor: themeStyle.border }}>
-              <div 
+ <div className="pt-4 border-t border-dashed space-y-4" style={{ borderColor: themeStyle.border }}>
+ <div 
                 onClick={() => setShowShabdawaliOverview(!showShabdawaliOverview)}
                 className="flex items-center justify-between cursor-pointer p-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition"
               >
-                <div className="flex items-center gap-2">
-                  <Music className="w-5 h-5 text-amber-700" />
-                  <span className="font-serif font-black text-sm sm:text-base text-amber-900 dark:text-amber-200">
+ <div className="flex items-center gap-2">
+ <Music className="w-5 h-5 text-amber-700" />
+ <span className="font-serif font-black text-sm sm:text-base text-amber-900 dark:text-amber-200">
                     {language === 'pb' ? '📚 ਸ਼ਬਦਾਵਲੀ ਪਰਿਚਯ ਅਤੇ ੧੦ ਮੁੱਖ ਪ੍ਰਕਰਣ (Overview & 10 Sections)' : language === 'en' ? '📚 Shabdavali Overview & 10 Thematic Sections' : '📚 सतगुरु कबीर शब्दावली परिचय एवं १० मुख्य प्रकरण (Overview & 10 Sections)'}
-                  </span>
-                </div>
-                <span className="text-xs font-bold font-serif px-2.5 py-1 rounded-lg bg-amber-600 text-white">
+ </span>
+ </div>
+ <span className="text-xs font-bold font-serif px-2.5 py-1 rounded-lg bg-amber-600 text-white">
                   {showShabdawaliOverview ? (language === 'pb' ? 'ਛੁਪਾਓ (Hide)' : language === 'en' ? 'Hide' : 'संक्षेप में छुपाएं') : (language === 'pb' ? 'ਵੇਖੋ (Show)' : language === 'en' ? 'View 10 Sections' : '१० प्रकरण सूची देखें')}
-                </span>
-              </div>
+ </span>
+ </div>
 
               {showShabdawaliOverview && (
-                <div className="space-y-4 animate-fadeIn">
+ <div className="space-y-4 animate-fadeIn">
                   {/* 1. Sub-Block: पावन ग्रंथ परिचय */}
-                  <div className="p-4 rounded-xl border bg-amber-500/5 space-y-2" style={{ borderColor: themeStyle.border }}>
-                    <h4 className="font-serif font-black text-sm sm:text-base text-amber-800 dark:text-amber-300 flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-amber-600" />
-                      <span>{language === 'pb' ? '੧. ਪਾਵਨ ਗ੍ਰੰਥ ਪਰਿਚਯ' : language === 'en' ? '1. Sacred Granth Overview' : '१. पावन ग्रंथ परिचय'}</span>
-                    </h4>
-                    <p className="text-xs sm:text-sm leading-relaxed font-serif opacity-90">
+ <div className="p-4 rounded-xl border bg-amber-500/5 space-y-2" style={{ borderColor: themeStyle.border }}>
+ <h4 className="font-serif font-black text-sm sm:text-base text-amber-800 dark:text-amber-300 flex items-center gap-2">
+ <Sparkles className="w-4 h-4 text-amber-600" />
+ <span>{language === 'pb' ? '੧. ਪਾਵਨ ਗ੍ਰੰਥ ਪਰਿਚਯ' : language === 'en' ? '1. Sacred Granth Overview' : '१. पावन ग्रंथ परिचय'}</span>
+ </h4>
+ <p className="text-xs sm:text-sm leading-relaxed font-serif opacity-90">
                       {language === 'pb'
                         ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸ਼ਬਦਾਵਲੀ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਰਾਗ-ਬੱਧ ਬਾਣੀ ਅਤੇ ਭਗਤੀ ਪਦਾਂ ਦਾ ਅਲੌਕਿਕ ਭੰਡਾਰ ਹੈ। ਇਸ ਵਿੱਚ ਸੰਸਾਰਕ ਮੋਹ ਨੂੰ ਤੋੜਨ ਵਾਲੀ ਚੇਤਾਵਨੀ, ਅਟੁੱਟ ਗੁਰੂ ਭਗਤੀ, ਸਤਯਨਾਮ ਮਹਿਮਾ, ਪ੍ਰੇਮ-ਬਿਰਹਾ ਅਤੇ ਅਮਰਲੋਕ ਦੇ ਗੂੜ੍ਹ ਰਹੱਸ ਸ਼ਾਮਲ ਹਨ।'
                         : language === 'en'
                         ? 'Satguru Kabir Shabdavali is the sublime canonical anthology of lyrical hymns composed in classical ragas. Through these melodious verses, we explore profound spiritual themes of awakening, unshakeable devotion to the Satguru, the eternal power of Satyanaam, inner longing, and liberation in Amar Lok.'
                         : 'सतगुरु कबीर शब्दावली सतगुरु कबीर साहेब की रागबद्ध वाणी एवं भक्ति पदों का अलौकिक भंडार है। इसमें संसार की नश्वरता को उजागर करने वाले चेतावनी पद, सतगुरु शरणागति, सत्यनाम महिमा, मन-प्रबोध, वैराग्य, प्रेम-विरह, पाखंड खंडन, सुरति-शब्द योग, संत संगति एवं अमरलोक के १० विशद आध्यात्मिक प्रकरण संगृहीत हैं।'}
-                    </p>
-                  </div>
+ </p>
+ </div>
 
                   {/* 2. Sub-Block: मुख्य तत्वज्ञान */}
-                  <div className="p-4 rounded-xl border bg-amber-500/5 space-y-2" style={{ borderColor: themeStyle.border }}>
-                    <h4 className="font-serif font-black text-sm sm:text-base text-amber-800 dark:text-amber-300 flex items-center gap-2">
-                      <Target className="w-4 h-4 text-amber-600" />
-                      <span>{language === 'pb' ? '੨. ਮੁੱਖ ਤੱਤ-ਗਿਆਨ (ਇੱਕ ਸਤਯਨਾਮ)' : language === 'en' ? '2. Core Philosophy (One Satyanaam)' : '२. मुख्य तत्वज्ञान (एक सत्यनाम)'}</span>
-                    </h4>
-                    <p className="text-xs sm:text-sm leading-relaxed font-serif opacity-90">
+ <div className="p-4 rounded-xl border bg-amber-500/5 space-y-2" style={{ borderColor: themeStyle.border }}>
+ <h4 className="font-serif font-black text-sm sm:text-base text-amber-800 dark:text-amber-300 flex items-center gap-2">
+ <Target className="w-4 h-4 text-amber-600" />
+ <span>{language === 'pb' ? '੨. ਮੁੱਖ ਤੱਤ-ਗਿਆਨ (ਇੱਕ ਸਤਯਨਾਮ)' : language === 'en' ? '2. Core Philosophy (One Satyanaam)' : '२. मुख्य तत्वज्ञान (एक सत्यनाम)'}</span>
+ </h4>
+ <p className="text-xs sm:text-sm leading-relaxed font-serif opacity-90">
                       {language === 'pb'
                         ? 'ਇਸ ਪਾਵਨ ਗ੍ਰੰਥ ਦਾ ਕੇਂਦਰੀ ਧੁਰਾ ਨਿਰਗੁਣ ਨਿਰਾਕਾਰ ਅਖੰਡ ਸਤਯਨਾਮ ਹੈ। ਬਾਹਰੀ ਪਾਖੰਡਾਂ, ਜਾਤ-ਪਾਤ ਅਤੇ ਮਿਥਿਆ ਭੇਖਾਂ ਦਾ ਖੰਡਨ ਕਰਦੇ ਹੋਏ ਸੁਰਤ-ਸ਼ਬਦ ਦੇ ਮੇਲ ਅਤੇ ਹਿਰਦੇ ਦੀ ਸ਼ੁੱਧਤਾ ਨੂੰ ਹੀ ਮੁਕਤੀ ਦਾ ਇਕੋ-ਇਕ ਮਾਰਗ ਦੱਸਿਆ ਗਿਆ ਹੈ।'
                         : language === 'en'
                         ? 'The foundational bedrock of Shabdavali is the unbroken remembrance of the unstruck Satyanaam. Transcending ritualism and dogma, it establishes the union of consciousness (Surati) with the eternal Word (Shabd) within the heart as the true royal path to liberation.'
                         : 'शब्दावली का मूल केंद्र अखंड निःअक्षर सत्यनाम है। इसमें बाह्य पाखंडों, कर्मकांडों और जाति-भेद का खंडन करते हुए सुरति-शब्द योग, श्वास-श्वास सुमिरन और घट के भीतर दिव्य प्रकाश के साक्षात्कार को ही परम कल्याणकारी स्वीकार किया गया है।'}
-                    </p>
-                  </div>
+ </p>
+ </div>
 
                   {/* 3. Sub-Block: पठन एवं गायन शैली */}
-                  <div className="p-4 rounded-xl border bg-amber-500/5 space-y-2" style={{ borderColor: themeStyle.border }}>
-                    <h4 className="font-serif font-black text-sm sm:text-base text-amber-800 dark:text-amber-300 flex items-center gap-2">
-                      <Music className="w-4 h-4 text-amber-600" />
-                      <span>{language === 'pb' ? '੩. ਪਠਨ ਅਤੇ ਗਾਇਨ ਸ਼ੈਲੀ' : language === 'en' ? '3. Chanting & Musical Recitation Style' : '३. पठन एवं गायन शैली'}</span>
-                    </h4>
-                    <p className="text-xs sm:text-sm leading-relaxed font-serif opacity-90">
+ <div className="p-4 rounded-xl border bg-amber-500/5 space-y-2" style={{ borderColor: themeStyle.border }}>
+ <h4 className="font-serif font-black text-sm sm:text-base text-amber-800 dark:text-amber-300 flex items-center gap-2">
+ <Music className="w-4 h-4 text-amber-600" />
+ <span>{language === 'pb' ? '੩. ਪਠਨ ਅਤੇ ਗਾਇਨ ਸ਼ੈਲੀ' : language === 'en' ? '3. Chanting & Musical Recitation Style' : '३. पठन एवं गायन शैली'}</span>
+ </h4>
+ <p className="text-xs sm:text-sm leading-relaxed font-serif opacity-90">
                       {language === 'pb'
                         ? 'ਇਹ ਪਦ ਸ਼ਾਸਤਰੀ ਅਤੇ ਲੋਕ ਰਾਗਾਂ ਵਿੱਚ ਗਾਏ ਜਾਂਦੇ ਹਨ। ਇਹਨਾਂ ਦਾ ਗਾਇਨ ਅੰਮ੍ਰਿਤ ਵੇਲੇ ਤੇ ਸੰਧਿਆ ਸਤਿਸੰਗ ਸਮੇਂ ਹਿਰਦੇ ਵਿੱਚ ਅਥਾਹ ਸ਼ਾਂਤੀ, ਵੈਰਾਗ ਅਤੇ ਭਗਤੀ-ਰੰਗ ਪੈਦਾ ਕਰਦਾ ਹੈ।'
                         : language === 'en'
                         ? 'Composed in rhythmic musical meters suitable for morning and evening satsang, these sacred hymns elevate the listener into stillness, devotion, and soulful reflection.'
                         : 'ये पावन पद शास्त्रीय एवं लोक रागों (गौड़ी, रामकली, आसावरी, भैरवी, सोरठ आदि) में गेय हैं। प्रातःकालीन व संध्याकालीन सत्संग में इनका भावपूर्ण गायन अंतःकरण को शांत, एकाग्र और भक्तिरस से परिपूर्ण करता है।'}
-                    </p>
-                  </div>
+ </p>
+ </div>
 
                   {/* 4. Sub-Block: १० मुख्य प्रकरण खोज सूची */}
-                  <div className="p-4 rounded-xl border bg-white/50 dark:bg-zinc-900/50 space-y-3" style={{ borderColor: themeStyle.border }}>
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                      <h4 className="font-serif font-black text-sm sm:text-base text-amber-800 dark:text-amber-300 flex items-center gap-2">
-                        <Scroll className="w-4 h-4 text-amber-600" />
-                        <span>{language === 'pb' ? '੪. ੧੦ ਮੁੱਖ ਪ੍ਰਕਰਣਾਂ ਦੀ ਖੋਜ ਸੂਚੀ' : language === 'en' ? '4. 10 Thematic Sections Directory' : '४. १० मुख्य प्रकरणों की खोज सूची'}</span>
-                      </h4>
-                      <div className="relative w-full sm:w-64">
-                        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 opacity-50" />
-                        <input
+ <div className="p-4 rounded-xl border bg-white/50 dark:bg-zinc-900/50 space-y-3" style={{ borderColor: themeStyle.border }}>
+ <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+ <h4 className="font-serif font-black text-sm sm:text-base text-amber-800 dark:text-amber-300 flex items-center gap-2">
+ <Scroll className="w-4 h-4 text-amber-600" />
+ <span>{language === 'pb' ? '੪. ੧੦ ਮੁੱਖ ਪ੍ਰਕਰਣਾਂ ਦੀ ਖੋਜ ਸੂਚੀ' : language === 'en' ? '4. 10 Thematic Sections Directory' : '४. १० मुख्य प्रकरणों की खोज सूची'}</span>
+ </h4>
+ <div className="relative w-full sm:w-64">
+ <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 opacity-50" />
+ <input
                           type="text"
                           value={shabdawaliSearchQuery}
                           onChange={(e) => setShabdawaliSearchQuery(e.target.value)}
                           placeholder={language === 'pb' ? 'ਪ੍ਰਕਰਣ ਖੋਜੋ...' : language === 'en' ? 'Search section...' : 'प्रकरण खोजें...'}
                           className="w-full pl-9 pr-3 py-1.5 rounded-lg border text-xs font-serif focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white dark:bg-zinc-800"
                         />
-                      </div>
-                    </div>
+ </div>
+ </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-72 overflow-y-auto p-1 custom-scrollbar">
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-72 overflow-y-auto p-1 custom-scrollbar">
                       {currentGranth.chapters.filter(ch => {
                         if (!shabdawaliSearchQuery.trim()) return true;
                         const q = shabdawaliSearchQuery.toLowerCase();
@@ -3305,7 +3305,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                       }).map((ch, idx) => {
                         const isSelectedCh = selectedChapterId === ch.id;
                         return (
-                          <button
+ <button
                             key={ch.id}
                             onClick={() => {
                               sacredHaptics.lightTap();
@@ -3320,121 +3320,121 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                               isSelectedCh ? 'ring-2 ring-amber-500 shadow-sm' : ''
                             }`}
                           >
-                            <div className="truncate">
-                              <span className="font-mono font-bold text-[0.6875rem] text-amber-700 mr-1.5">#{idx + 1}</span>
-                              <span className="font-serif font-bold text-xs truncate">{ch.title[language] || ch.title.hi}</span>
-                            </div>
-                            <ChevronRight size={13} className="text-amber-600 shrink-0" />
-                          </button>
+ <div className="truncate">
+ <span className="font-mono font-bold text-[0.6875rem] text-amber-700 mr-1.5">#{idx + 1}</span>
+ <span className="font-serif font-bold text-xs truncate">{ch.title[language] || ch.title.hi}</span>
+ </div>
+ <ChevronRight size={13} className="text-amber-600 shrink-0" />
+ </button>
                         );
                       })}
-                    </div>
-                  </div>
+ </div>
+ </div>
 
                   {/* 5. Sub-Block: स्वाध्याय निर्देश */}
-                  <div className="p-4 rounded-xl border bg-amber-500/5 space-y-1.5" style={{ borderColor: themeStyle.border }}>
-                    <h4 className="font-serif font-black text-sm text-amber-800 dark:text-amber-300 flex items-center gap-2">
-                      <Target className="w-4 h-4 text-amber-600" />
-                      <span>{language === 'pb' ? '੫. ਰੂਹਾਨੀ ਸਵਾਧਿਆਏ ਨਿਰਦੇਸ਼' : language === 'en' ? '5. Spiritual Swadhyay Guidelines' : '५. आध्यात्मिक स्वाध्याय निर्देश'}</span>
-                    </h4>
-                    <p className="text-xs leading-relaxed font-serif opacity-85">
+ <div className="p-4 rounded-xl border bg-amber-500/5 space-y-1.5" style={{ borderColor: themeStyle.border }}>
+ <h4 className="font-serif font-black text-sm text-amber-800 dark:text-amber-300 flex items-center gap-2">
+ <Target className="w-4 h-4 text-amber-600" />
+ <span>{language === 'pb' ? '੫. ਰੂਹਾਨੀ ਸਵਾਧਿਆਏ ਨਿਰਦੇਸ਼' : language === 'en' ? '5. Spiritual Swadhyay Guidelines' : '५. आध्यात्मिक स्वाध्याय निर्देश'}</span>
+ </h4>
+ <p className="text-xs leading-relaxed font-serif opacity-85">
                       {language === 'pb'
                         ? 'ਹਰ ਰੋਜ਼ ਇੱਕ ਸ਼ਬਦ ਦਾ ਪਾਠ ਕਰੋ, ਉਸਦੇ ਗੂੜ੍ਹ ਭਾਵਾਰਥ ਤੇ ਦੈਨਿਕ ਚਿੰਤਨ ਦਾ ਮਨਨ ਕਰੋ ਅਤੇ ਆਪਣੀ ਸਾਧਨਾ ਡਾਇਰੀ ਵਿੱਚ ਨਿੱਜੀ ਵਿਚਾਰ ਦਰਜ ਕਰੋ।'
                         : language === 'en'
                         ? 'Recite one Shabad daily, contemplate its 5-stage meaning and daily reflection, and record personal spiritual insights in your diary.'
                         : 'नित्य प्रति एक शबद का पाठ करें, उसके ५-चरणीय शब्दार्थ, भावार्थ व दैनिक चिंतन का मनन करें तथा अपनी साधना डायरी में अपने विचार दर्ज करें।'}
-                    </p>
-                  </div>
-                </div>
+ </p>
+ </div>
+ </div>
               )}
-            </div>
+ </div>
           )}
 
           {/* Granthavali Scripture Overview & 12 Key Ragas & Sections Directory */}
           {selectedGranthSlug === 'granthavali' && (
-            <div className="pt-4 border-t border-dashed space-y-4" style={{ borderColor: themeStyle.border }}>
-              <div 
+ <div className="pt-4 border-t border-dashed space-y-4" style={{ borderColor: themeStyle.border }}>
+ <div 
                 onClick={() => setShowGranthavaliOverview(!showGranthavaliOverview)}
                 className="flex items-center justify-between cursor-pointer p-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition"
               >
-                <div className="flex items-center gap-2">
-                  <Scroll className="w-5 h-5 text-amber-700" />
-                  <span className="font-serif font-black text-sm sm:text-base text-amber-900 dark:text-amber-200">
+ <div className="flex items-center gap-2">
+ <Scroll className="w-5 h-5 text-amber-700" />
+ <span className="font-serif font-black text-sm sm:text-base text-amber-900 dark:text-amber-200">
                     {language === 'pb' ? '📚 ਕਬੀਰ ਗ੍ਰੰਥਾਵਲੀ ਪਰਿਚਯ ਅਤੇ ੧੨ ਮੁੱਖ ਰਾਗ ਤੇ ਅੰਗ (Overview & 12 Chapters)' : language === 'en' ? '📚 Granthavali Overview & 12 Key Ragas/Sections' : '📚 सतगुरु कबीर ग्रंथावली परिचय एवं १२ मुख्य राग व अंग (Overview & 12 Chapters)'}
-                  </span>
-                </div>
-                <span className="text-xs font-bold font-serif px-2.5 py-1 rounded-lg bg-amber-600 text-white">
+ </span>
+ </div>
+ <span className="text-xs font-bold font-serif px-2.5 py-1 rounded-lg bg-amber-600 text-white">
                   {showGranthavaliOverview ? (language === 'pb' ? 'ਛੁਪਾਓ (Hide)' : language === 'en' ? 'Hide' : 'संक्षेप में छुपाएं') : (language === 'pb' ? 'ਵੇਖੋ (Show)' : language === 'en' ? 'View 12 Sections' : '१२ अध्याय सूची देखें')}
-                </span>
-              </div>
+ </span>
+ </div>
 
               {showGranthavaliOverview && (
-                <div className="space-y-4 animate-fadeIn">
+ <div className="space-y-4 animate-fadeIn">
                   {/* 1. Sub-Block: पावन ग्रंथ परिचय */}
-                  <div className="p-4 rounded-xl border bg-amber-500/5 space-y-2" style={{ borderColor: themeStyle.border }}>
-                    <h4 className="font-serif font-black text-sm sm:text-base text-amber-800 dark:text-amber-300 flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-amber-600" />
-                      <span>{language === 'pb' ? '੧. ਪਾਵਨ ਗ੍ਰੰਥ ਪਰਿਚਯ' : language === 'en' ? '1. Sacred Granth Overview' : '१. पावन ग्रंथ परिचय'}</span>
-                    </h4>
-                    <p className="text-xs sm:text-sm leading-relaxed font-serif opacity-90">
+ <div className="p-4 rounded-xl border bg-amber-500/5 space-y-2" style={{ borderColor: themeStyle.border }}>
+ <h4 className="font-serif font-black text-sm sm:text-base text-amber-800 dark:text-amber-300 flex items-center gap-2">
+ <Sparkles className="w-4 h-4 text-amber-600" />
+ <span>{language === 'pb' ? '੧. ਪਾਵਨ ਗ੍ਰੰਥ ਪਰਿਚਯ' : language === 'en' ? '1. Sacred Granth Overview' : '१. पावन ग्रंथ परिचय'}</span>
+ </h4>
+ <p className="text-xs sm:text-sm leading-relaxed font-serif opacity-90">
                       {language === 'pb'
                         ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਗ੍ਰੰਥਾਵਲੀ ਬਾਬੂ ਸ਼ਿਆਮਸੁੰਦਰ ਦਾਸ ਜੀ ਦੁਆਰਾ ਸੰਪਾਦਿਤ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਬਾਣੀ ਦਾ ਸਭ ਤੋਂ ਵੱਡਾ ਇਤਿਹਾਸਕ ਤੇ ਪ੍ਰਮਾਣਿਕ ਖੋਜ ਸੰਗ੍ਰਹਿ ਹੈ। ਇਸ ਵਿੱਚ ਰਾਗ-ਬੱਧ ਪਦਾਵਲੀ, ਪ੍ਰਮਾਣਿਕ ਸਾਖੀਆਂ ਅਤੇ ਰਮੈਣੀਆਂ ਦਾ ਅਮੋਲ ਖ਼ਜ਼ਾਨਾ ਦਰਜ ਹੈ।'
                         : language === 'en'
                         ? 'Satguru Kabir Granthavali is the acclaimed critical edition edited by Babu Shyamsundar Das from ancient manuscripts preserved at Kashi Nagari Pracharini Sabha. It enshrines authentic devotional hymns set to classical ragas, foundational Sakhis, and metaphysical Ramainis.'
                         : 'सतगुरु कबीर ग्रंथावली बाबू श्यामसुंदर दास द्वारा काशी नागरी प्रचारिणी सभा की प्राचीन हस्तलिखित प्रतियों के आधार पर संपादित सतगुरु कबीर साहेब की वाणी का सर्वाधिक प्रामाणिक शोध संकलन है। इसमें राग-बद्ध पदों, साखियों और रमैनियों का त्रिवेणी संगम है।'}
-                    </p>
-                  </div>
+ </p>
+ </div>
 
                   {/* 2. Sub-Block: संरचना एवं स्वरूप */}
-                  <div className="p-4 rounded-xl border bg-amber-500/5 space-y-2" style={{ borderColor: themeStyle.border }}>
-                    <h4 className="font-serif font-black text-sm sm:text-base text-amber-800 dark:text-amber-300 flex items-center gap-2">
-                      <Target className="w-4 h-4 text-amber-600" />
-                      <span>{language === 'pb' ? '੨. ਸੰਰਚਨਾ ਅਤੇ ਸਰੂਪ (੧੨ ਅਧਿਆਏ)' : language === 'en' ? '2. Structure & Form (12 Sections)' : '२. संरचना एवं स्वरूप (१२ अध्याय)'}</span>
-                    </h4>
-                    <p className="text-xs sm:text-sm leading-relaxed font-serif opacity-90">
+ <div className="p-4 rounded-xl border bg-amber-500/5 space-y-2" style={{ borderColor: themeStyle.border }}>
+ <h4 className="font-serif font-black text-sm sm:text-base text-amber-800 dark:text-amber-300 flex items-center gap-2">
+ <Target className="w-4 h-4 text-amber-600" />
+ <span>{language === 'pb' ? '੨. ਸੰਰਚਨਾ ਅਤੇ ਸਰੂਪ (੧੨ ਅਧਿਆਏ)' : language === 'en' ? '2. Structure & Form (12 Sections)' : '२. संरचना एवं स्वरूप (१२ अध्याय)'}</span>
+ </h4>
+ <p className="text-xs sm:text-sm leading-relaxed font-serif opacity-90">
                       {language === 'pb'
                         ? 'ਇਸ ਸੰਗ੍ਰਹਿ ਵਿੱਚ ੧੦ ਪ੍ਰਮੁੱਖ ਰਾਗ (ਗੌੜੀ, ਰਾਮਕਲੀ, ਆਸਾ, ਸੋਰਠਿ, ਭੈਰਵ, ਬਿਲਾਵਲ, ਧਨਾਸਰੀ, ਮਾਰੂ, ਕੇਦਾਰਾ-ਸਾਰੰਗ, ਪ੍ਰਭਾਤੀ-ਬਸੰਤ) ਅਤੇ ੨ ਵਿਸ਼ੇਸ਼ ਅੰਗ—ਗ੍ਰੰਥਾਵਲੀ ਸੰਕਲਿਤ ਸਾਖੀਆਂ ਤੇ ਰਮੈਣੀਆਂ ਸ਼ਾਮਲ ਹਨ।'
                         : language === 'en'
                         ? 'The Granthavali is structured into 10 key musical ragas (Gaudi, Ramkali, Asa, Sorathi, Bhairav, Bilawal, Dhanasari, Maru, Kedara/Sarang, Prabhati/Basant) alongside canonical Sakhis and Ramainis, completing 12 master sections.'
                         : 'ग्रंथावली मुख्य रूप से १० शास्त्रीय रागों (गौड़ी, रामकली, आसा, सोरठि, भैरव, बिलावल, धनासरी, मारू, केदारा-सारंग, प्रभाती-बसंत) तथा २ विशिष्ट अध्यायों—ग्रंथावली संकलित साखियों एवं रमैनियों में विभक्त है।'}
-                    </p>
-                  </div>
+ </p>
+ </div>
 
                   {/* 3. Sub-Block: मुख्य तत्वज्ञान */}
-                  <div className="p-4 rounded-xl border bg-amber-500/5 space-y-2" style={{ borderColor: themeStyle.border }}>
-                    <h4 className="font-serif font-black text-sm sm:text-base text-amber-800 dark:text-amber-300 flex items-center gap-2">
-                      <Compass className="w-4 h-4 text-amber-600" />
-                      <span>{language === 'pb' ? '੩. ਮੁੱਖ ਤੱਤ-ਗਿਆਨ (ਇੱਕ ਸਤਯਨਾਮ)' : language === 'en' ? '3. Core Philosophy (One Satyanaam)' : '३. मुख्य तत्वज्ञान (एक सत्यनाम)'}</span>
-                    </h4>
-                    <p className="text-xs sm:text-sm leading-relaxed font-serif opacity-90">
+ <div className="p-4 rounded-xl border bg-amber-500/5 space-y-2" style={{ borderColor: themeStyle.border }}>
+ <h4 className="font-serif font-black text-sm sm:text-base text-amber-800 dark:text-amber-300 flex items-center gap-2">
+ <Compass className="w-4 h-4 text-amber-600" />
+ <span>{language === 'pb' ? '੩. ਮੁੱਖ ਤੱਤ-ਗਿਆਨ (ਇੱਕ ਸਤਯਨਾਮ)' : language === 'en' ? '3. Core Philosophy (One Satyanaam)' : '३. मुख्य तत्वज्ञान (एक सत्यनाम)'}</span>
+ </h4>
+ <p className="text-xs sm:text-sm leading-relaxed font-serif opacity-90">
                       {language === 'pb'
                         ? 'ਇਸਦਾ ਕੇਂਦਰੀ ਸੰਦੇਸ਼ ਇੱਕ ਸਤਯਨਾਮ ਦਾ ਸਿਮਰਨ, ਸਹਿਜ ਸਮਾਧੀ, ਦਇਆ, ਨਿਮਰਤਾ ਅਤੇ ਮਨ ਦੇ ਵਿਕਾਰਾਂ ਨੂੰ ਜਿੱਤਣਾ ਹੈ। ਇਹ ਸਾਨੂੰ ਸਿਖਾਉਂਦਾ ਹੈ ਕਿ ਪ੍ਰਭੂ ਸਾਡੇ ਹਿਰਦੇ ਅੰਦਰ ਹੈ, ਬਾਹਰੀ ਕਰਮਕਾਂਡਾਂ ਵਿੱਚ ਨਹੀਂ।'
                         : language === 'en'
                         ? 'Granthavali preaches that the supreme Reality is accessed through one Satyanaam, inner vigilance, egoless humility, and fearless discernment, dismissing outward displays in favor of heart-centered purity.'
                         : 'ग्रंथावली का परम संदेश एक सत्यनाम का श्वास-श्वास सुमिरन, सहज समाधि, आत्म-निरीक्षण और अहंकार का विसर्जन है। यह हमें सिखाता है कि परमात्मा घट-घट में रमण कर रहा है और उसकी प्राप्ति अंतरंग शुद्धि से ही संभव है।'}
-                    </p>
-                  </div>
+ </p>
+ </div>
 
                   {/* 4. Sub-Block: १२ मुख्य राग व अंग खोज सूची */}
-                  <div className="p-4 rounded-xl border bg-white/50 dark:bg-zinc-900/50 space-y-3" style={{ borderColor: themeStyle.border }}>
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                      <h4 className="font-serif font-black text-sm sm:text-base text-amber-800 dark:text-amber-300 flex items-center gap-2">
-                        <Scroll className="w-4 h-4 text-amber-600" />
-                        <span>{language === 'pb' ? '੪. ੧੨ ਮੁੱਖ ਰਾਗਾਂ ਤੇ ਅੰਗਾਂ ਦੀ ਖੋਜ ਸੂਚੀ' : language === 'en' ? '4. 12 Key Ragas & Sections Directory' : '४. १२ मुख्य राग व अंग खोज सूची'}</span>
-                      </h4>
-                      <div className="relative w-full sm:w-64">
-                        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 opacity-50" />
-                        <input
+ <div className="p-4 rounded-xl border bg-white/50 dark:bg-zinc-900/50 space-y-3" style={{ borderColor: themeStyle.border }}>
+ <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+ <h4 className="font-serif font-black text-sm sm:text-base text-amber-800 dark:text-amber-300 flex items-center gap-2">
+ <Scroll className="w-4 h-4 text-amber-600" />
+ <span>{language === 'pb' ? '੪. ੧੨ ਮੁੱਖ ਰਾਗਾਂ ਤੇ ਅੰਗਾਂ ਦੀ ਖੋਜ ਸੂਚੀ' : language === 'en' ? '4. 12 Key Ragas & Sections Directory' : '४. १२ मुख्य राग व अंग खोज सूची'}</span>
+ </h4>
+ <div className="relative w-full sm:w-64">
+ <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 opacity-50" />
+ <input
                           type="text"
                           value={granthavaliSearchQuery}
                           onChange={(e) => setGranthavaliSearchQuery(e.target.value)}
                           placeholder={language === 'pb' ? 'ਅਧਿਆਇ ਖੋਜੋ...' : language === 'en' ? 'Search chapter...' : 'अध्याय खोजें...'}
                           className="w-full pl-9 pr-3 py-1.5 rounded-lg border text-xs font-serif focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white dark:bg-zinc-800"
                         />
-                      </div>
-                    </div>
+ </div>
+ </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-72 overflow-y-auto p-1 custom-scrollbar">
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-72 overflow-y-auto p-1 custom-scrollbar">
                       {currentGranth.chapters.filter(ch => {
                         if (!granthavaliSearchQuery.trim()) return true;
                         const q = granthavaliSearchQuery.toLowerCase();
@@ -3442,7 +3442,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                       }).map((ch, idx) => {
                         const isSelectedCh = selectedChapterId === ch.id;
                         return (
-                          <button
+ <button
                             key={ch.id}
                             onClick={() => {
                               sacredHaptics.lightTap();
@@ -3457,80 +3457,80 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                               isSelectedCh ? 'ring-2 ring-amber-500 shadow-sm' : ''
                             }`}
                           >
-                            <div className="truncate">
-                              <span className="font-mono font-bold text-[0.6875rem] text-amber-700 mr-1.5">#{idx + 1}</span>
-                              <span className="font-serif font-bold text-xs truncate">{ch.title[language] || ch.title.hi}</span>
-                            </div>
-                            <ChevronRight size={13} className="text-amber-600 shrink-0" />
-                          </button>
+ <div className="truncate">
+ <span className="font-mono font-bold text-[0.6875rem] text-amber-700 mr-1.5">#{idx + 1}</span>
+ <span className="font-serif font-bold text-xs truncate">{ch.title[language] || ch.title.hi}</span>
+ </div>
+ <ChevronRight size={13} className="text-amber-600 shrink-0" />
+ </button>
                         );
                       })}
-                    </div>
-                  </div>
+ </div>
+ </div>
 
                   {/* 5. Sub-Block: स्वाध्याय निर्देश */}
-                  <div className="p-4 rounded-xl border bg-amber-500/5 space-y-1.5" style={{ borderColor: themeStyle.border }}>
-                    <h4 className="font-serif font-black text-sm text-amber-800 dark:text-amber-300 flex items-center gap-2">
-                      <Target className="w-4 h-4 text-amber-600" />
-                      <span>{language === 'pb' ? '੫. ਰੂਹਾਨੀ ਸਵਾਧਿਆਏ ਨਿਰਦੇਸ਼' : language === 'en' ? '5. Spiritual Swadhyay Guidelines' : '५. आध्यात्मिक स्वाध्याय निर्देश'}</span>
-                    </h4>
-                    <p className="text-xs leading-relaxed font-serif opacity-85">
+ <div className="p-4 rounded-xl border bg-amber-500/5 space-y-1.5" style={{ borderColor: themeStyle.border }}>
+ <h4 className="font-serif font-black text-sm text-amber-800 dark:text-amber-300 flex items-center gap-2">
+ <Target className="w-4 h-4 text-amber-600" />
+ <span>{language === 'pb' ? '੫. ਰੂਹਾਨੀ ਸਵਾਧਿਆਏ ਨਿਰਦੇਸ਼' : language === 'en' ? '5. Spiritual Swadhyay Guidelines' : '५. आध्यात्मिक स्वाध्याय निर्देश'}</span>
+ </h4>
+ <p className="text-xs leading-relaxed font-serif opacity-85">
                       {language === 'pb'
                         ? 'ਹਰ ਰੋਜ਼ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਰਾਗ ਪਦਾਵਲੀ ਜਾਂ ਸਾਖੀ ਦਾ ਅਧਿਐਨ ਕਰੋ, ਉਸਦਾ ੫-ਚਰਣੀ ਵਿਸ਼ਲੇਸ਼ਣ ਵਿਚਾਰੋ ਅਤੇ ਸਤਗੁਰੂ ਦੀ ਰਜ਼ਾ ਵਿੱਚ ਜੀਵਨ ਬਤੀਤ ਕਰੋ।'
                         : language === 'en'
                         ? 'Study at least one raga padavali or sakhi daily, contemplate its 5-stage spiritual breakdown, and align daily actions with the grace of the Satguru.'
                         : 'नित्य प्रति कम से कम एक राग पदावली या साखी का स्वाध्याय करें, उसके ५-चरणीय विवेचन का चिंतन करें तथा सतगुरु की पावन स्मृति में जीवन व्यतीत करें।'}
-                    </p>
-                  </div>
-                </div>
+ </p>
+ </div>
+ </div>
               )}
-            </div>
+ </div>
           )}
-        </div>
+ </div>
       )}
 
       {/* Controls moved cleanly into fixed top bar & Advanced Reading Suite modal */}
 
       {/* Advanced Reading Suite Modal (उन्नत पठन साधन) */}
       {showAdvancedSuiteModal && typeof document !== 'undefined' && createPortal(
-        <div
+ <div
           onClick={() => setShowAdvancedSuiteModal(false)}
           className="saheb-modal-backdrop bg-black/60 backdrop-blur-sm animate-fadeIn"
         >
-          <div
+ <div
             onClick={(e) => e.stopPropagation()}
             style={{ backgroundColor: themeStyle.card, borderColor: themeStyle.border, color: themeStyle.text }}
             className="saheb-modal-dialog border-2 shadow-2xl backdrop-blur-xl"
           >
             {/* Pinned Header */}
-            <div className="flex flex-wrap items-center justify-between border-b px-4 py-3 gap-2 shrink-0" style={{ borderColor: themeStyle.border }}>
-              <div className="flex items-center gap-2 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-600 shrink-0">
-                  <Settings size={20} />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="font-serif font-black text-base sm:text-lg text-amber-900 dark:text-amber-200 truncate">
+ <div className="flex flex-wrap items-center justify-between border-b px-4 py-3 gap-2 shrink-0" style={{ borderColor: themeStyle.border }}>
+ <div className="flex items-center gap-2 min-w-0">
+ <div className="w-9 h-9 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-600 shrink-0">
+ <Settings size={20} />
+ </div>
+ <div className="min-w-0">
+ <h3 className="font-serif font-black text-base sm:text-lg text-amber-900 dark:text-amber-200 truncate">
                     {language === 'pb' ? 'ਉੱਨਤ ਪਠਨ ਸਾਧਨ' : language === 'en' ? 'Advanced Reading Suite' : 'उन्नत पठन साधन'}
-                  </h3>
-                  <p className="text-[0.6875rem] opacity-75 font-serif truncate">
+ </h3>
+ <p className="text-[0.6875rem] opacity-75 font-serif truncate">
                     {language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਗ੍ਰੰਥਾਵਲੀ ਅਧਿਐਨ ਕੰਟਰੋਲ' : language === 'en' ? 'Satguru Kabir Saheb Granthavali Study Controls' : 'सतगुरु कबीर साहेब ग्रन्थावली समग्र स्वाध्याय नियंत्रण'}
-                  </p>
-                </div>
-              </div>
-              <button
+ </p>
+ </div>
+ </div>
+ <button
                 type="button"
                 onClick={() => setShowAdvancedSuiteModal(false)}
                 className="min-h-[38px] px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-900 dark:text-amber-200 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shrink-0"
               >
-                <ArrowLeft size={16} />
-                <span>{language === 'pb' ? 'ਵਾਪਸ ਜਾਓ' : language === 'en' ? 'Back' : 'वापस जाएं'}</span>
-              </button>
-            </div>
+ <ArrowLeft size={16} />
+ <span>{language === 'pb' ? 'ਵਾਪਸ ਜਾਓ' : language === 'en' ? 'Back' : 'वापस जाएं'}</span>
+ </button>
+ </div>
 
             {/* Pinned Modal Tabs Navigation */}
-            <div className="px-4 pt-3 pb-2 border-b shrink-0" style={{ borderColor: themeStyle.border }}>
-              <div className="flex items-center gap-2 p-1 rounded-2xl bg-black/5 dark:bg-white/5 border" style={{ borderColor: themeStyle.border }}>
-                <button
+ <div className="px-4 pt-3 pb-2 border-b shrink-0" style={{ borderColor: themeStyle.border }}>
+ <div className="flex items-center gap-2 p-1 rounded-2xl bg-black/5 dark:bg-white/5 border" style={{ borderColor: themeStyle.border }}>
+ <button
                   type="button"
                   onClick={() => {
                     sacredHaptics.lightTap();
@@ -3542,11 +3542,11 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                       : 'hover:bg-black/5 text-amber-900 dark:text-amber-200'
                   }`}
                 >
-                  <Sliders size={15} />
-                  <span>{language === 'pb' ? 'ਪਠਨ ਸਾਧਨ' : language === 'en' ? 'Controls' : 'पठन साधन'}</span>
-                </button>
+ <Sliders size={15} />
+ <span>{language === 'pb' ? 'ਪਠਨ ਸਾਧਨ' : language === 'en' ? 'Controls' : 'पठन साधन'}</span>
+ </button>
 
-                <button
+ <button
                   type="button"
                   onClick={() => {
                     sacredHaptics.lightTap();
@@ -3558,40 +3558,40 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                       : 'hover:bg-black/5 text-amber-900 dark:text-amber-200'
                   }`}
                 >
-                  <RotateCcw size={15} />
-                  <span>{language === 'pb' ? 'ਪਠਨ ਇਤਿਹਾਸ' : language === 'en' ? 'History' : 'पठन इतिहास'}</span>
+ <RotateCcw size={15} />
+ <span>{language === 'pb' ? 'ਪਠਨ ਇਤਿਹਾਸ' : language === 'en' ? 'History' : 'पठन इतिहास'}</span>
                   {readingHistory.length > 0 && (
-                    <span className={`px-1.5 py-0.5 text-[0.625rem] rounded-full font-bold ${
+ <span className={`px-1.5 py-0.5 text-[0.625rem] rounded-full font-bold ${
                       suiteActiveTab === 'history' ? 'bg-white text-amber-900' : 'bg-[#8B2500] text-white'
                     }`}>
                       {readingHistory.length}
-                    </span>
+ </span>
                   )}
-                </button>
-              </div>
-            </div>
+ </button>
+ </div>
+ </div>
 
             {/* Scrollable Body */}
-            <div className="saheb-modal-body space-y-6 overscroll-contain custom-scrollbar">
+ <div className="saheb-modal-body space-y-6 overscroll-contain custom-scrollbar">
             {/* TAB 1: READING CONTROLS & 9 SACRED READING MODES */}
             {suiteActiveTab === 'controls' && (
-              <div className="space-y-6">
+ <div className="space-y-6">
                 
                 {/* 👑 9 SACRED READING MODES SELECTOR */}
-                <div className="p-4 rounded-3xl border-2 border-amber-500/30 bg-amber-500/10 space-y-3">
-                  <div className="flex items-center justify-between border-b border-amber-500/20 pb-2">
-                    <div className="flex items-center gap-2">
-                      <span className="text-lg">📖</span>
-                      <h4 className="font-serif font-black text-xs sm:text-sm text-amber-950 dark:text-amber-200 uppercase tracking-wider">
+ <div className="p-4 rounded-3xl border-2 border-amber-500/30 bg-amber-500/10 space-y-3">
+ <div className="flex items-center justify-between border-b border-amber-500/20 pb-2">
+ <div className="flex items-center gap-2">
+ <span className="text-lg">📖</span>
+ <h4 className="font-serif font-black text-xs sm:text-sm text-amber-950 dark:text-amber-200 uppercase tracking-wider">
                         {language === 'pb' ? '੯ ਪਾਵਨ ਪਾਠ ਮੋਡ' : language === 'en' ? '9 Sacred Reading Modes' : '९ प्रकार के पावन पाठ मोड'}
-                      </h4>
-                    </div>
-                    <span className="px-2 py-0.5 rounded-full bg-[#8B2500] text-white text-[0.625rem] font-bold font-mono">
+ </h4>
+ </div>
+ <span className="px-2 py-0.5 rounded-full bg-[#8B2500] text-white text-[0.625rem] font-bold font-mono">
                       9 MODES
-                    </span>
-                  </div>
+ </span>
+ </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {[
                       {
                         id: 'scroll',
@@ -3644,7 +3644,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                       },
                       {
                         id: 'zen',
-                        icon: '🧘',
+                        icon: '•',
                         titleHi: '४. सहज पाठ (ज़ेन मोड)',
                         titlePb: '੪. ਜੇਨ ਇਕਾਗਰਤਾ ਮੋਡ',
                         titleEn: '4. Zen Focus Mode',
@@ -3657,7 +3657,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                       },
                       {
                         id: 'larivaar',
-                        icon: '🪷',
+                        icon: '✦',
                         titleHi: '५. लारीवार अखंड पाठ',
                         titlePb: '੫. ਲਾਰੀਵਾਰ ਅਖੰਡ ਪਾਠ',
                         titleEn: '5. Larivaar Akhand Mode',
@@ -3713,7 +3713,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                       },
                       {
                         id: 'akhand-path',
-                        icon: '🔱',
+                        icon: '✦',
                         titleHi: '९. अखंड साखी पाठ मोड',
                         titlePb: '੯. ਅਖੰਡ ਸਾਖੀ ਪਾਠ ਮੋਡ',
                         titleEn: '9. Akhand Sakhi Path',
@@ -3724,7 +3724,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                         },
                       },
                     ].map((mode) => (
-                      <button
+ <button
                         key={mode.id}
                         type="button"
                         onClick={() => {
@@ -3737,33 +3737,33 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                             : 'bg-white/80 dark:bg-zinc-800/80 border-gray-200 dark:border-zinc-700 text-gray-800 dark:text-gray-200 hover:border-amber-400'
                         }`}
                       >
-                        <span className="text-xl shrink-0">{mode.icon}</span>
-                        <span className="font-serif font-black text-xs block truncate">
+ <span className="text-xl shrink-0">{mode.icon}</span>
+ <span className="font-serif font-black text-xs block truncate">
                           {language === 'pb' ? mode.titlePb : language === 'en' ? mode.titleEn : mode.titleHi}
-                        </span>
-                      </button>
+ </span>
+ </button>
                     ))}
-                  </div>
-                </div>
+ </div>
+ </div>
 
                 {/* 🌙 Night Mode Toggle Card */}
-                <div className="p-4 rounded-2xl border space-y-3" style={{ backgroundColor: themeStyle.highlight, borderColor: themeStyle.border }}>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-xl bg-[#8B2500] text-white flex items-center justify-center shadow-xs">
-                        <Moon className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <h4 className="font-serif font-black text-xs sm:text-sm text-amber-900 dark:text-amber-200 uppercase tracking-wider">
+ <div className="p-4 rounded-2xl border space-y-3" style={{ backgroundColor: themeStyle.highlight, borderColor: themeStyle.border }}>
+ <div className="flex items-center justify-between">
+ <div className="flex items-center gap-2">
+ <div className="w-8 h-8 rounded-xl bg-[#8B2500] text-white flex items-center justify-center shadow-xs">
+ <Moon className="w-4 h-4" />
+ </div>
+ <div>
+ <h4 className="font-serif font-black text-xs sm:text-sm text-amber-900 dark:text-amber-200 uppercase tracking-wider">
                           {language === 'pb' ? 'ਰਾਤਰੀ ਪਠਨ ਮੋਡ' : language === 'en' ? 'Night Study Mode' : 'रात्रि पठन मोड'}
-                        </h4>
-                        <p className="text-[0.6875rem] opacity-75 font-serif">
+ </h4>
+ <p className="text-[0.6875rem] opacity-75 font-serif">
                           {language === 'pb' ? 'ਗਹਿਰਾ ਸੇਪੀਆ ਤੇ ਨੇਤਰ ਸੁਰੱਖਿਆ ਨਾਈਟ ਥੀਮ' : language === 'en' ? 'Deep Sepia & Eye-Comfort dark themes for night reading' : 'अंधेरे में पठन हेतु गहरा सेपिया व नेत्र-सुरक्षा डार्क थीम'}
-                        </p>
-                      </div>
-                    </div>
+ </p>
+ </div>
+ </div>
 
-                    <button
+ <button
                       type="button"
                       onClick={() => handleToggleNightMode()}
                       className={`px-3.5 py-1.5 rounded-xl font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shadow-sm ${
@@ -3773,25 +3773,25 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                       }`}
                     >
                       {isNightMode || readerTheme === 'deep_sepia' || readerTheme === 'midnight' ? <Moon size={15} /> : <Sun size={15} />}
-                      <span>
+ <span>
                         {isNightMode || readerTheme === 'deep_sepia' || readerTheme === 'midnight'
                           ? (language === 'pb' ? '🌙 ਰਾਤਰੀ ਮੋਡ ਚਾਲੂ' : language === 'en' ? '🌙 Night Active' : '🌙 रात्रि मोड चालू')
                           : (language === 'pb' ? '☀️ ਦਿਨ ਮੋਡ ਚਾਲੂ' : language === 'en' ? '☀️ Day Active' : '☀️ दिन मोड चालू')}
-                      </span>
-                    </button>
-                  </div>
+ </span>
+ </button>
+ </div>
 
                   {/* Night Theme Presets */}
-                  <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-black/5 dark:border-white/5">
-                    <span className="text-xs font-serif font-bold text-amber-800 dark:text-amber-300">
+ <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-black/5 dark:border-white/5">
+ <span className="text-xs font-serif font-bold text-amber-800 dark:text-amber-300">
                       {language === 'pb' ? 'ਨਾਈਟ ਰੰਗ ਰੂਪ:' : language === 'en' ? 'Night Theme Preset:' : 'रात्रि रंग स्वरूप:'}
-                    </span>
+ </span>
                     {[
                       { id: 'deep_sepia', label: language === 'pb' ? '🤎 ਗਹਿਰਾ ਸੇਪੀਆ' : language === 'en' ? '🤎 Deep Sepia' : '🤎 गहरा सेपिया' },
                       { id: 'midnight', label: language === 'pb' ? '🌑 ਮਿਡਨਾਈਟ ਡਾਰਕ' : language === 'en' ? '🌑 Midnight Dark' : '🌑 मिडनाइट' },
                       { id: 'black', label: language === 'pb' ? '🖤 ਬਲੈਕ' : language === 'en' ? '🖤 Pure Black' : '🖤 ब्लैक' },
                     ].map((nt) => (
-                      <button
+ <button
                         key={nt.id}
                         type="button"
                         onClick={() => {
@@ -3803,58 +3803,58 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                         }`}
                       >
                         {nt.label}
-                      </button>
+ </button>
                     ))}
-                  </div>
-                </div>
+ </div>
+ </div>
                 {/* ⏱️ Reading Time Remaining Indicator Card */}
-                <div className="p-4 rounded-2xl border space-y-3" style={{ backgroundColor: themeStyle.highlight, borderColor: themeStyle.border }}>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-xl bg-[#8B2500] text-white flex items-center justify-center shadow-xs">
-                        <Timer className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <h4 className="font-serif font-black text-xs sm:text-sm text-amber-900 dark:text-amber-200 uppercase tracking-wider">
+ <div className="p-4 rounded-2xl border space-y-3" style={{ backgroundColor: themeStyle.highlight, borderColor: themeStyle.border }}>
+ <div className="flex items-center justify-between">
+ <div className="flex items-center gap-2">
+ <div className="w-8 h-8 rounded-xl bg-[#8B2500] text-white flex items-center justify-center shadow-xs">
+ <Timer className="w-4 h-4" />
+ </div>
+ <div>
+ <h4 className="font-serif font-black text-xs sm:text-sm text-amber-900 dark:text-amber-200 uppercase tracking-wider">
                           {language === 'pb' ? 'ਅਨੁਮਾਨਿਤ ਬਾਕੀ ਪਠਨ ਸਮਾਂ' : language === 'en' ? 'Estimated Reading Time Left' : 'शेष पठन समय इंडिकेटर'}
-                        </h4>
-                        <p className="text-[0.6875rem] opacity-75 font-serif">
+ </h4>
+ <p className="text-[0.6875rem] opacity-75 font-serif">
                           {language === 'pb' ? 'ਤੁਹਾਡੀ ਪਠਨ ਗਤੀ ਦੇ ਆਧਾਰ ਤੇ ਗਣਨਾ ਕੀਤਾ ਗਿਆ' : language === 'en' ? 'Calculated dynamically from verse count and your pace' : 'आपकी औसत पठन गति व साखी की लम्बाई पर आधारित'}
-                        </p>
-                      </div>
-                    </div>
+ </p>
+ </div>
+ </div>
 
-                    <span className="px-3 py-1 rounded-xl bg-[#8B2500] text-white font-black text-xs shadow-xs font-mono">
+ <span className="px-3 py-1 rounded-xl bg-[#8B2500] text-white font-black text-xs shadow-xs font-mono">
                       ~{estimatedReadingMinsRemaining} {language === 'pb' ? 'ਮਿੰਟ ਬਾਕੀ' : language === 'en' ? 'min left' : 'मिनट शेष'}
-                    </span>
-                  </div>
+ </span>
+ </div>
 
                   {/* Progress Bar & Details */}
-                  <div className="space-y-1.5 pt-1">
-                    <div className="flex items-center justify-between text-[0.6875rem] font-serif font-bold text-amber-900 dark:text-amber-200">
-                      <span>📖 {currentChapter?.title[language] || currentChapter?.title.hi}</span>
-                      <span>{activeVerseIndex + 1} / {filteredVerses.length} {language === 'pb' ? 'ਪਦ' : language === 'en' ? 'Verses' : 'पद्य'} ({chapterReadingProgressPercent}%)</span>
-                    </div>
-                    <div className="w-full h-2.5 bg-black/10 dark:bg-white/10 rounded-full overflow-hidden">
-                      <div
+ <div className="space-y-1.5 pt-1">
+ <div className="flex items-center justify-between text-[0.6875rem] font-serif font-bold text-amber-900 dark:text-amber-200">
+ <span>📖 {currentChapter?.title[language] || currentChapter?.title.hi}</span>
+ <span>{activeVerseIndex + 1} / {filteredVerses.length} {language === 'pb' ? 'ਪਦ' : language === 'en' ? 'Verses' : 'पद्य'} ({chapterReadingProgressPercent}%)</span>
+ </div>
+ <div className="w-full h-2.5 bg-black/10 dark:bg-white/10 rounded-full overflow-hidden">
+ <div
                         className="h-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 transition-all duration-300 rounded-full"
                         style={{ width: `${chapterReadingProgressPercent}%` }}
                       />
-                    </div>
-                  </div>
+ </div>
+ </div>
 
                   {/* Adjustable WPM Speed Setting */}
-                  <div className="flex items-center justify-between pt-2 border-t border-black/5 dark:border-white/5 text-xs">
-                    <span className="font-serif font-bold text-amber-800 dark:text-amber-300">
+ <div className="flex items-center justify-between pt-2 border-t border-black/5 dark:border-white/5 text-xs">
+ <span className="font-serif font-bold text-amber-800 dark:text-amber-300">
                       {language === 'pb' ? 'ਪਠਨ ਗਤੀ:' : language === 'en' ? 'Reading Speed:' : 'पठन गति:'}
-                    </span>
-                    <div className="flex items-center gap-1.5">
+ </span>
+ <div className="flex items-center gap-1.5">
                       {[
                         { wpm: 100, label: language === 'pb' ? 'ਧੀਮੀ (100 wpm)' : language === 'en' ? 'Slow (100 wpm)' : 'धीमी (100 wpm)' },
                         { wpm: 140, label: language === 'pb' ? 'ਮੱਧਮ (140 wpm)' : language === 'en' ? 'Medium (140 wpm)' : 'मध्यम (140 wpm)' },
                         { wpm: 180, label: language === 'pb' ? 'ਤੇਜ਼ (180 wpm)' : language === 'en' ? 'Fast (180 wpm)' : 'तीव्र (180 wpm)' },
                       ].map((s) => (
-                        <button
+ <button
                           key={s.wpm}
                           type="button"
                           onClick={() => {
@@ -3871,30 +3871,30 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                           }`}
                         >
                           {s.label}
-                        </button>
+ </button>
                       ))}
-                    </div>
-                  </div>
-                </div>
+ </div>
+ </div>
+ </div>
 
                 {/* 🔊 Text-to-Speech (TTS) Card */}
-                <div className="p-4 rounded-2xl border space-y-3" style={{ backgroundColor: themeStyle.highlight, borderColor: themeStyle.border }}>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-xl bg-[#8B2500] text-white flex items-center justify-center shadow-xs">
-                        <Volume2 className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <h4 className="font-serif font-black text-xs sm:text-sm text-amber-900 dark:text-amber-200 uppercase tracking-wider">
+ <div className="p-4 rounded-2xl border space-y-3" style={{ backgroundColor: themeStyle.highlight, borderColor: themeStyle.border }}>
+ <div className="flex items-center justify-between">
+ <div className="flex items-center gap-2">
+ <div className="w-8 h-8 rounded-xl bg-[#8B2500] text-white flex items-center justify-center shadow-xs">
+ <Volume2 className="w-4 h-4" />
+ </div>
+ <div>
+ <h4 className="font-serif font-black text-xs sm:text-sm text-amber-900 dark:text-amber-200 uppercase tracking-wider">
                           {language === 'pb' ? 'ਟੈਕਸਟ ਟੂ ਸਪੀਚ (TTS)' : language === 'en' ? 'Text-to-Speech Audio (TTS)' : 'पाठ वाणी वाचन (TTS)'}
-                        </h4>
-                        <p className="text-[0.6875rem] opacity-75 font-serif">
+ </h4>
+ <p className="text-[0.6875rem] opacity-75 font-serif">
                           {language === 'pb' ? 'ਸਤਗੁਰੂ ਬਾਣੀ ਦਾ ਸ਼ੁੱਧ ਉਚਾਰਨ ਸ਼੍ਰਵਣ ਕਰੋ' : language === 'en' ? 'Listen to clear audio recitation of Satguru Kabir Bani' : 'सतगुरु कबीर साहेब पावन वाणी का वाचन श्रवण करें'}
-                        </p>
-                      </div>
-                    </div>
+ </p>
+ </div>
+ </div>
 
-                    <button
+ <button
                       type="button"
                       onClick={handleToggleFullRecitation}
                       className={`px-3.5 py-1.5 rounded-xl font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shadow-sm ${
@@ -3904,55 +3904,55 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                       }`}
                     >
                       {isSpeaking || isFullRecitationActive ? <VolumeX size={15} /> : <Volume2 size={15} />}
-                      <span>
+ <span>
                         {isSpeaking || isFullRecitationActive
                           ? (language === 'pb' ? 'ਵਾਚਣ ਰੋਕੋ' : language === 'en' ? 'Stop Audio' : 'वाचन रोकें')
                           : (language === 'pb' ? 'ਬਾਣੀ ਸੁਣੋ' : language === 'en' ? 'Listen Bani' : 'वाणी श्रवण करें')}
-                      </span>
-                    </button>
-                  </div>
+ </span>
+ </button>
+ </div>
 
                   {(isSpeaking || isFullRecitationActive) && (
-                    <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-900 dark:text-amber-200 text-xs font-serif font-bold flex items-center gap-2 animate-fadeIn">
-                      <Sparkles className="w-4 h-4 text-amber-600 animate-spin" />
-                      <span>
+ <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-900 dark:text-amber-200 text-xs font-serif font-bold flex items-center gap-2 animate-fadeIn">
+ <Sparkles className="w-4 h-4 text-amber-600 animate-spin" />
+ <span>
                         {language === 'pb'
                           ? `🔊 ਪਾਵਨ ਬਾਣੀ ਵਾਚਣ ਚੱਲ ਰਿਹਾ ਹੈ... (ਪਦ #${activeVerseIndex + 1})`
                           : language === 'en'
                           ? `🔊 Sacred audio recitation active... (Verse #${activeVerseIndex + 1})`
                           : `🔊 पावन वाणी वाचन जारी है... (पद्य #${activeVerseIndex + 1})`}
-                      </span>
-                    </div>
+ </span>
+ </div>
                   )}
-                </div>
+ </div>
 
                 {/* 🖍️ Highlighting Feature Card */}
-                <div className="p-4 rounded-2xl border space-y-3" style={{ backgroundColor: themeStyle.highlight, borderColor: themeStyle.border }}>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-xl bg-[#8B2500] text-white flex items-center justify-center shadow-xs">
-                        <Highlighter className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <h4 className="font-serif font-black text-xs sm:text-sm text-amber-900 dark:text-amber-200 uppercase tracking-wider">
+ <div className="p-4 rounded-2xl border space-y-3" style={{ backgroundColor: themeStyle.highlight, borderColor: themeStyle.border }}>
+ <div className="flex items-center justify-between">
+ <div className="flex items-center gap-2">
+ <div className="w-8 h-8 rounded-xl bg-[#8B2500] text-white flex items-center justify-center shadow-xs">
+ <Highlighter className="w-4 h-4" />
+ </div>
+ <div>
+ <h4 className="font-serif font-black text-xs sm:text-sm text-amber-900 dark:text-amber-200 uppercase tracking-wider">
                           {language === 'pb' ? 'ਹਾਈਲਾਈਟਰ ਸਾਧਨ' : language === 'en' ? 'Verse Highlighter Tool' : 'हाइलाइटर साधन'}
-                        </h4>
-                        <p className="text-[0.6875rem] opacity-75 font-serif">
+ </h4>
+ <p className="text-[0.6875rem] opacity-75 font-serif">
                           {language === 'pb' ? 'ਮਨਪਸੰਦ ਪਦਾਂ ਨੂੰ ਵੱਖ-ਵੱਖ ਰੰਗਾਂ ਨਾਲ ਸੁਰੱਖਿਅਤ ਕਰੋ' : language === 'en' ? 'Highlight and save favorite verses in custom sacred colors' : 'साखियों व पदों को अपनी पसंद के पावन रंगों में हाइलाइट करें'}
-                        </p>
-                      </div>
-                    </div>
+ </p>
+ </div>
+ </div>
 
                     {totalGranthHighlightsCount > 0 && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-900 dark:text-amber-200 text-[0.625rem] font-bold border border-amber-500/30">
+ <span className="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-900 dark:text-amber-200 text-[0.625rem] font-bold border border-amber-500/30">
                         {totalGranthHighlightsCount} {language === 'pb' ? 'ਸੁਰੱਖਿਅਤ' : language === 'en' ? 'Saved' : 'सहेजे गए'}
-                      </span>
+ </span>
                     )}
-                  </div>
+ </div>
 
-                  <div className="flex flex-wrap items-center gap-2">
+ <div className="flex flex-wrap items-center gap-2">
                     {(['saffron', 'green', 'yellow'] as HighlightColor[]).map((clr) => (
-                      <button
+ <button
                         key={clr}
                         type="button"
                         onClick={() => {
@@ -3966,19 +3966,19 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                           activeHighlightColor === clr ? 'ring-2 ring-amber-600 scale-105' : 'opacity-85 hover:opacity-100'
                         }`}
                       >
-                        <span>●</span>
-                        <span>
+ <span>●</span>
+ <span>
                           {clr === 'saffron'
                             ? (language === 'pb' ? 'ਕੇਸਰੀ' : language === 'en' ? 'Saffron' : 'केसरिया')
                             : clr === 'green'
                             ? (language === 'pb' ? 'ਹਰਾ' : language === 'en' ? 'Green' : 'हरा')
                             : (language === 'pb' ? 'ਪੀਲਾ' : language === 'en' ? 'Yellow' : 'पीला')}
-                        </span>
-                      </button>
+ </span>
+ </button>
                     ))}
 
                     {activeHighlightColor && (
-                      <button
+ <button
                         type="button"
                         onClick={() => {
                           sacredHaptics.lightTap();
@@ -3987,33 +3987,33 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                         className="px-3 py-1.5 rounded-xl bg-black/10 hover:bg-black/20 text-xs font-bold font-serif cursor-pointer"
                       >
                         {language === 'pb' ? 'ਰੱਦ ਕਰੋ' : language === 'en' ? 'Turn Off' : 'हाइलाइटर बंद करें'}
-                      </button>
+ </button>
                     )}
-                  </div>
+ </div>
 
-                  <p className="text-[0.6875rem] opacity-75 font-serif italic">
+ <p className="text-[0.6875rem] opacity-75 font-serif italic">
                     {language === 'pb'
                       ? '💡 ਰੰਗ ਚੁਣ ਕੇ ਕਿਸੇ ਵੀ ਪਦ ਤੇ ਟੈਪ ਕਰਨ ਨਾਲ ਉਹ ਰੰਗੀਨ ਹੋ ਜਾਵੇਗਾ।'
                       : language === 'en'
                       ? '💡 Select a color above and tap any verse to highlight it.'
                       : '💡 रंग चुनकर स्क्रीन पर किसी भी साखी/पद्य पर टैप करने से वह तुरंत हाइलाइट हो जाएगा।'}
-                  </p>
-                </div>
+ </p>
+ </div>
 
                 {/* Fast Jump to Nitnem Gutka Saheb Banner */}
-                <div className="p-4 rounded-2xl bg-gradient-to-r from-[#7C1D00] via-[#8B2500] to-[#9A3412] text-white space-y-2 shadow-md">
-                  <div className="flex items-center gap-2 font-serif font-black text-sm sm:text-base">
-                    <span>🌹</span>
-                    <span>{language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ' : language === 'en' ? 'Satguru Kabir Saheb Nitnem Gutka Saheb' : 'सतगुरु कबीर साहेब नितनेम गुटका साहेब'}</span>
-                  </div>
-                  <p className="text-xs text-amber-100 leading-relaxed font-serif">
+ <div className="p-4 rounded-2xl bg-gradient-to-r from-[#7C1D00] via-[#8B2500] to-[#9A3412] text-white space-y-2 shadow-md">
+ <div className="flex items-center gap-2 font-serif font-black text-sm sm:text-base">
+ <span>✦</span>
+ <span>{language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ' : language === 'en' ? 'Satguru Kabir Saheb Nitnem Gutka Saheb' : 'सतगुरु कबीर साहेब नितनेम गुटका साहेब'}</span>
+ </div>
+ <p className="text-xs text-amber-100 leading-relaxed font-serif">
                     {language === 'pb'
                       ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿਤਯ ਪਾਠ, ਅਸਤੁਤੀ, ਆਰਤੀ, ਚਾਲੀਸਾ ਤੇ ਸੰਪੂਰਨ ਗ੍ਰੰਥ ਸੰਗ੍ਰਹਿ।'
                       : language === 'en'
                       ? 'Daily liturgy, Astuti prayers, Aarti, Chalisa & complete Granth collection.'
                       : 'सतगुरु कबीर साहेब नित्य पाठ, अस्तुति, आरती, चालीसा एवं समग्र पावन ग्रन्थ संग्रह।'}
-                  </p>
-                  <button
+ </p>
+ <button
                     type="button"
                     onClick={() => {
                       setShowAdvancedSuiteModal(false);
@@ -4026,27 +4026,27 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                     className="px-4 py-2 bg-white text-amber-900 rounded-xl font-bold text-xs hover:bg-amber-50 transition shadow cursor-pointer active:scale-95"
                   >
                     {language === 'pb' ? 'ਗੁਟਕਾ ਸਾਹੇਬ ਖੋਲ੍ਹੋ →' : language === 'en' ? 'Open Nitnem Gutka →' : 'नितनेम गुटका साहेब खोलें →'}
-                  </button>
-                </div>
+ </button>
+ </div>
 
                 {/* Font Size Slider (Font Akaar Slider) */}
-                <div className="p-4 rounded-2xl border space-y-3" style={{ backgroundColor: themeStyle.highlight, borderColor: themeStyle.border }}>
-                  <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold text-amber-800 dark:text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
-                      <Sliders size={15} />
-                      <span>{language === 'pb' ? 'ਅੱਖਰ ਆਕਾਰ ਸਲਾਈਡਰ:' : language === 'en' ? 'Font Size Slider:' : 'फ़ॉन्ट आकार स्लाइडर:'}</span>
-                    </label>
-                    <span className="text-xs font-black px-2 py-0.5 rounded bg-[#8B2500] text-white">
+ <div className="p-4 rounded-2xl border space-y-3" style={{ backgroundColor: themeStyle.highlight, borderColor: themeStyle.border }}>
+ <div className="flex items-center justify-between">
+ <label className="text-xs font-bold text-amber-800 dark:text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
+ <Sliders size={15} />
+ <span>{language === 'pb' ? 'ਅੱਖਰ ਆਕਾਰ ਸਲਾਈਡਰ:' : language === 'en' ? 'Font Size Slider:' : 'फ़ॉन्ट आकार स्लाइडर:'}</span>
+ </label>
+ <span className="text-xs font-black px-2 py-0.5 rounded bg-[#8B2500] text-white">
                       {fontSize === 'small' && (language === 'pb' ? 'A- (ਛੋਟਾ 14px)' : language === 'en' ? 'A- (Small 14px)' : 'A- (छोटा 14px)')}
                       {fontSize === 'normal' && (language === 'pb' ? 'A (ਮੱਧਮ 16px)' : language === 'en' ? 'A (Medium 16px)' : 'A (मध्यम 16px)')}
                       {fontSize === 'large' && (language === 'pb' ? 'A+ (ਵੱਡਾ 18px)' : language === 'en' ? 'A+ (Large 18px)' : 'A+ (बड़ा 18px)')}
                       {fontSize === 'xlarge' && (language === 'pb' ? 'A++ (ਵਿਸ਼ਾਲ 22px)' : language === 'en' ? 'A++ (Extra Large 22px)' : 'A++ (विशाल 22px)')}
-                    </span>
-                  </div>
+ </span>
+ </div>
 
-                  <div className="flex items-center gap-3">
-                    <span className="text-xs font-bold text-amber-800 dark:text-amber-300">A-</span>
-                    <input
+ <div className="flex items-center gap-3">
+ <span className="text-xs font-bold text-amber-800 dark:text-amber-300">A-</span>
+ <input
                       type="range"
                       min={0}
                       max={3}
@@ -4059,33 +4059,33 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                       }}
                       className="w-full h-2 bg-amber-200 dark:bg-amber-900 rounded-lg appearance-none cursor-pointer accent-amber-600"
                     />
-                    <span className="text-base font-bold text-amber-800 dark:text-amber-300">A++</span>
-                  </div>
+ <span className="text-base font-bold text-amber-800 dark:text-amber-300">A++</span>
+ </div>
 
                   {/* Live Sample Text Preview */}
-                  <div className="p-2.5 rounded-xl border text-center font-serif transition-all" style={{ backgroundColor: themeStyle.card, borderColor: themeStyle.border }}>
-                    <p className={`font-bold text-amber-900 dark:text-amber-100 ${
+ <div className="p-2.5 rounded-xl border text-center font-serif transition-all" style={{ backgroundColor: themeStyle.card, borderColor: themeStyle.border }}>
+ <p className={`font-bold text-amber-900 dark:text-amber-100 ${
                       fontSize === 'small' ? 'text-xs sm:text-sm' :
                       fontSize === 'normal' ? 'text-sm sm:text-base' :
                       fontSize === 'large' ? 'text-base sm:text-lg' : 'text-lg sm:text-xl'
                     }`}>
                       {language === 'pb' ? '॥ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਅਮਰ ਬਾਣੀ ॥' : language === 'en' ? '|| Satguru Kabir Saheb Sacred Eternal Bani ||' : '॥ सतगुरु कबीर साहेब पावन अमर वाणी ॥'}
-                    </p>
-                  </div>
-                </div>
+ </p>
+ </div>
+ </div>
 
                 {/* Reading Modes Summary */}
-                <div className="space-y-2">
-                  <label className="text-xs font-bold text-amber-800 dark:text-amber-300 uppercase tracking-wider block">
+ <div className="space-y-2">
+ <label className="text-xs font-bold text-amber-800 dark:text-amber-300 uppercase tracking-wider block">
                     {language === 'pb' ? 'ਪਠਨ ਵਿਧਾ:' : language === 'en' ? 'Reading Mode:' : 'पठन विधा:'}
-                  </label>
-                  <div className="grid grid-cols-3 gap-2">
+ </label>
+ <div className="grid grid-cols-3 gap-2">
                     {[
                       { id: 'scroll', label: language === 'pb' ? '📜 ਨਿਰੰਤਰ' : language === 'en' ? '📜 Continuous' : '📜 निरंतर' },
                       { id: 'parallel', label: language === 'pb' ? '📖 ਸਮਾਨਾਂਤਰ' : language === 'en' ? '📖 Parallel' : '📖 समानांतर' },
                       { id: 'flip', label: language === 'pb' ? '🪞 ੩D ਪੋਥੀ' : language === 'en' ? '🪞 3D Pothi' : '🪞 ३D पोथी' },
                     ].map((m) => (
-                      <button
+ <button
                         key={m.id}
                         type="button"
                         onClick={() => {
@@ -4112,18 +4112,18 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                         }`}
                       >
                         {m.label}
-                      </button>
+ </button>
                     ))}
-                  </div>
-                </div>
+ </div>
+ </div>
 
                 {/* Theme & Canvas Width */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <label className="text-xs font-bold text-amber-800 dark:text-amber-300 block">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+ <div className="space-y-2">
+ <label className="text-xs font-bold text-amber-800 dark:text-amber-300 block">
                       {language === 'pb' ? 'ਥੀਮ ਰੰਗ:' : language === 'en' ? 'Theme Color:' : 'थीम रंग:'}
-                    </label>
-                    <div className="flex flex-wrap gap-1.5">
+ </label>
+ <div className="flex flex-wrap gap-1.5">
                       {([
                         { id: 'mool', pb: 'ਮੂਲ', en: 'Original', hi: 'मूल' },
                         { id: 'comfort', pb: 'ਆਰਾਮਦਾਇਕ', en: 'Comfort', hi: 'आरामदायक' },
@@ -4131,7 +4131,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                         { id: 'black', pb: 'ਕਾਲਾ', en: 'Dark', hi: 'गहरा' },
                         { id: 'netra', pb: 'ਨੇਤਰ ਸੁਰੱਖਿਆ', en: 'Eye Care', hi: 'नेत्र रक्षा' },
                       ] as { id: ReaderCustomTheme; pb: string; en: string; hi: string }[]).map((thm) => (
-                        <button
+ <button
                           key={thm.id}
                           onClick={() => changeReaderTheme(thm.id)}
                           className={`px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
@@ -4139,17 +4139,17 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                           }`}
                         >
                           {thm[language]}
-                        </button>
+ </button>
                       ))}
-                    </div>
-                  </div>
+ </div>
+ </div>
 
-                  <div className="space-y-2">
-                    <label className="text-xs font-bold text-amber-800 dark:text-amber-300 block">
+ <div className="space-y-2">
+ <label className="text-xs font-bold text-amber-800 dark:text-amber-300 block">
                       {language === 'pb' ? 'ਕੈਨਵਸ ਵਿਸਤਾਰ:' : language === 'en' ? 'Canvas Width:' : 'कैनवास विस्तार:'}
-                    </label>
-                    <div className="flex gap-2">
-                      <button
+ </label>
+ <div className="flex gap-2">
+ <button
                         type="button"
                         onClick={() => setWidthMode('wide')}
                         className={`flex-1 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer ${
@@ -4157,8 +4157,8 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                         }`}
                       >
                         {language === 'pb' ? 'ਵਿਸ਼ਾਲ 7XL' : language === 'en' ? 'Wide 7XL' : 'विशाल 7XL'}
-                      </button>
-                      <button
+ </button>
+ <button
                         type="button"
                         onClick={() => setWidthMode('medium')}
                         className={`flex-1 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer ${
@@ -4166,29 +4166,29 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                         }`}
                       >
                         {language === 'pb' ? 'ਮੱਧਮ 5XL' : language === 'en' ? 'Medium 5XL' : 'मध्यम 5XL'}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
+ </button>
+ </div>
+ </div>
+ </div>
+ </div>
             )}
 
             {/* TAB 2: READING HISTORY (LAST 10 SAKHIS / GRANTHA SEGMENTS) */}
             {suiteActiveTab === 'history' && (
-              <div className="space-y-4">
-                <div className="flex items-center justify-between border-b pb-2" style={{ borderColor: themeStyle.border }}>
-                  <div>
-                    <h4 className="font-serif font-bold text-sm sm:text-base text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
-                      <BookMarked className="w-4 h-4 text-amber-600" />
-                      <span>{language === 'pb' ? 'ਹਾਲ ਹੀ ਵਿੱਚ ਪੜ੍ਹੇ ਗਏ ੧੦ ਪਾਵਨ ਅੰਗ' : language === 'en' ? 'Last 10 Sacred Readings' : 'हाल ही में पढ़े गए १० पावन साखी व ग्रन्थ खंड'}</span>
-                    </h4>
-                    <p className="text-[0.6875rem] opacity-75 font-serif">
+ <div className="space-y-4">
+ <div className="flex items-center justify-between border-b pb-2" style={{ borderColor: themeStyle.border }}>
+ <div>
+ <h4 className="font-serif font-bold text-sm sm:text-base text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
+ <BookMarked className="w-4 h-4 text-amber-600" />
+ <span>{language === 'pb' ? 'ਹਾਲ ਹੀ ਵਿੱਚ ਪੜ੍ਹੇ ਗਏ ੧੦ ਪਾਵਨ ਅੰਗ' : language === 'en' ? 'Last 10 Sacred Readings' : 'हाल ही में पढ़े गए १० पावन साखी व ग्रन्थ खंड'}</span>
+ </h4>
+ <p className="text-[0.6875rem] opacity-75 font-serif">
                       {language === 'pb' ? 'ਤੁਰੰਤ ਮੁੜ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਕਿਸੇ ਵੀ ਖੰਡ ਤੇ ਕਲਿੱਕ ਕਰੋ' : language === 'en' ? 'Tap any section for quick resumption' : 'त्वरित पुनरारंभ के लिए किसी भी खंड पर टैप करें'}
-                    </p>
-                  </div>
+ </p>
+ </div>
 
                   {readingHistory.length > 0 && (
-                    <button
+ <button
                       type="button"
                       onClick={() => {
                         sacredHaptics.lightTap();
@@ -4202,23 +4202,23 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                       className="text-[0.6875rem] font-bold text-red-600 hover:text-red-700 underline cursor-pointer"
                     >
                       {language === 'pb' ? 'ਇਤਿਹਾਸ ਮਿਟਾਓ' : language === 'en' ? 'Clear History' : 'इतिहास साफ़ करें'}
-                    </button>
+ </button>
                   )}
-                </div>
+ </div>
 
                 {readingHistory.length === 0 ? (
-                  <div className="p-8 text-center rounded-2xl border space-y-3" style={{ backgroundColor: themeStyle.highlight, borderColor: themeStyle.border }}>
-                    <BookOpen className="w-10 h-10 mx-auto opacity-40 text-amber-600" />
-                    <p className="text-xs sm:text-sm font-serif font-semibold opacity-75">
+ <div className="p-8 text-center rounded-2xl border space-y-3" style={{ backgroundColor: themeStyle.highlight, borderColor: themeStyle.border }}>
+ <BookOpen className="w-10 h-10 mx-auto opacity-40 text-amber-600" />
+ <p className="text-xs sm:text-sm font-serif font-semibold opacity-75">
                       {language === 'pb'
                         ? 'ਅਜੇ ਤੱਕ ਕੋਈ ਪਠਨ ਇਤਿਹਾਸ ਦਰਜ ਨਹੀਂ ਹੈ। ਗ੍ਰੰਥ ਪਾਠ ਸ਼ੁਰੂ ਕਰੋ!'
                         : language === 'en'
                         ? 'No reading history yet. Start studying a sacred Granth!'
                         : 'अभी तक कोई पठन इतिहास दर्ज नहीं है। पावन ग्रन्थ स्वाध्याय आरंभ करें!'}
-                    </p>
-                  </div>
+ </p>
+ </div>
                 ) : (
-                  <div className="space-y-2.5 max-h-[50vh] overflow-y-auto pr-1">
+ <div className="space-y-2.5 max-h-[50vh] overflow-y-auto pr-1">
                     {readingHistory.map((item, idx) => {
                       const formattedTime = new Date(item.accessedAt).toLocaleString(
                         language === 'pb' ? 'pa-IN' : language === 'en' ? 'en-US' : 'hi-IN',
@@ -4228,7 +4228,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                       const isCurrent = item.granthSlug === selectedGranthSlug && item.chapterId === selectedChapterId;
 
                       return (
-                        <div
+ <div
                           key={`${item.id}-${idx}`}
                           onClick={() => {
                             sacredHaptics.lightTap();
@@ -4244,91 +4244,91 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                             isCurrent ? 'ring-2 ring-amber-500/40' : ''
                           }`}
                         >
-                          <div className="space-y-1 min-w-0 flex-1">
-                            <div className="flex items-center gap-2">
-                              <span className="px-2 py-0.5 rounded text-[0.625rem] font-black bg-[#8B2500] text-white shrink-0">
+ <div className="space-y-1 min-w-0 flex-1">
+ <div className="flex items-center gap-2">
+ <span className="px-2 py-0.5 rounded text-[0.625rem] font-black bg-[#8B2500] text-white shrink-0">
                                 #{idx + 1}
-                              </span>
-                              <span className="text-xs font-serif font-black text-amber-700 dark:text-amber-300 truncate">
+ </span>
+ <span className="text-xs font-serif font-black text-amber-700 dark:text-amber-300 truncate">
                                 {item.granthTitle[language] || item.granthTitle.hi}
-                              </span>
+ </span>
                               {isCurrent && (
-                                <span className="px-2 py-0.5 rounded-full text-[0.625rem] font-bold bg-green-600 text-white shrink-0">
+ <span className="px-2 py-0.5 rounded-full text-[0.625rem] font-bold bg-green-600 text-white shrink-0">
                                   {language === 'pb' ? 'ਮੌਜੂਦਾ' : language === 'en' ? 'Current' : 'वर्तमान'}
-                                </span>
+ </span>
                               )}
-                            </div>
+ </div>
 
-                            <h5 className="font-serif font-bold text-xs sm:text-sm text-amber-900 dark:text-amber-100 truncate">
+ <h5 className="font-serif font-bold text-xs sm:text-sm text-amber-900 dark:text-amber-100 truncate">
                               📖 {item.chapterTitle[language] || item.chapterTitle.hi}
-                            </h5>
+ </h5>
 
-                            <span className="text-[0.625rem] font-mono opacity-60 block">
+ <span className="text-[0.625rem] font-mono opacity-60 block">
                               🕒 {formattedTime}
-                            </span>
-                          </div>
+ </span>
+ </div>
 
-                          <button
+ <button
                             type="button"
                             className="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-serif font-bold shrink-0 transition flex items-center gap-1 shadow-xs"
                           >
-                            <span>{language === 'pb' ? 'ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ' : language === 'en' ? 'Resume' : 'पुनः पढ़ें'}</span>
-                            <ChevronRight size={14} />
-                          </button>
-                        </div>
+ <span>{language === 'pb' ? 'ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ' : language === 'en' ? 'Resume' : 'पुनः पढ़ें'}</span>
+ <ChevronRight size={14} />
+ </button>
+ </div>
                       );
                     })}
-                  </div>
+ </div>
                 )}
-              </div>
+ </div>
             )}
-            </div>
+ </div>
 
             {/* Pinned Footer */}
-            <div className="px-4 py-3 border-t flex justify-end shrink-0" style={{ borderColor: themeStyle.border }}>
-              <button
+ <div className="px-4 py-3 border-t flex justify-end shrink-0" style={{ borderColor: themeStyle.border }}>
+ <button
                 type="button"
                 onClick={() => setShowAdvancedSuiteModal(false)}
                 className="px-5 py-2 rounded-xl bg-[#8B2500] text-white font-bold text-xs hover:bg-amber-700 transition cursor-pointer shadow flex items-center gap-1.5"
               >
-                <ArrowLeft size={16} />
-                <span>{language === 'pb' ? 'ਵਾਪਸ ਜਾਓ' : language === 'en' ? 'Go Back' : 'वापस जाएं'}</span>
-              </button>
-            </div>
-          </div>
-        </div>,
+ <ArrowLeft size={16} />
+ <span>{language === 'pb' ? 'ਵਾਪਸ ਜਾਓ' : language === 'en' ? 'Go Back' : 'वापस जाएं'}</span>
+ </button>
+ </div>
+ </div>
+ </div>,
         document.body
       )}
 
       {/* AI Divine Tranquility Breathing Circle */}
       {showBreathingGuide && (
-        <div
+ <div
           style={{ backgroundColor: themeStyle.card, borderColor: themeStyle.border }}
           className="p-5 rounded-2xl border flex flex-col md:flex-row items-center justify-between gap-6 animate-fadeIn relative overflow-hidden shadow-md"
         >
           {/* Top light gradient aura strip */}
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 via-orange-500 to-red-600 opacity-80" />
+ <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 via-orange-500 to-red-600 opacity-80" />
 
-          <div className="flex-1 space-y-2 text-center md:text-left">
-            <span style={{ color: theme.sacredMaroon }} className="text-xs font-black uppercase tracking-widest flex items-center justify-center md:justify-start gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 animate-pulse" />
-              <span>{breathingLabels.title}</span>
-            </span>
-            <p style={{ color: themeStyle.text }} className="text-xs sm:text-sm max-w-xl leading-relaxed opacity-75">
+ <div className="flex-1 space-y-2 text-center md:text-left">
+ <span style={{ color: theme.sacredMaroon }} className="text-xs font-black uppercase tracking-widest flex items-center justify-center md:justify-start gap-1.5">
+ <Sparkles className="w-3.5 h-3.5 animate-pulse" />
+ <span>{breathingLabels.title}</span>
+ </span>
+ <p style={{ color: themeStyle.text }} className="text-xs sm:text-sm max-w-xl leading-relaxed opacity-75">
               {breathingLabels.subtitle}
-            </p>
+ </p>
             
             {/* Ambient Info indicator */}
-            <div className="inline-flex items-center gap-1.5 text-[0.625rem] sm:text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/10 mt-1" style={{ color: theme.sacredMaroon }}>
-              <Timer className="w-3.5 h-3.5 animate-spin" style={{ animationDuration: '12s' }} />
-              <span>{breathingLabels.footer}</span>
-            </div>
-          </div>
+ <div className="inline-flex items-center gap-1.5 text-[0.625rem] sm:text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/10 mt-1" style={{ color: theme.sacredMaroon }}>
+ <Timer className="w-3.5 h-3.5 animate-spin" style={{ animationDuration: '12s' }} />
+ <span>{breathingLabels.footer}</span>
+ </div>
+ </div>
 
           {/* Breathing Circle Column */}
-          <div className="flex flex-col items-center justify-center shrink-0 w-full md:w-auto relative min-h-[140px] px-4">
+ <div className="flex flex-col items-center justify-center shrink-0 w-full md:w-auto relative min-h-[140px] px-4">
             {/* Glowing background halo */}
-            <div 
+ <div 
               className="absolute rounded-full blur-2xl opacity-15 transition-all duration-[4000ms] ease-in-out bg-amber-500"
               style={{
                 width: breathPhase === 'inhale' || breathPhase === 'hold' ? '160px' : '80px',
@@ -4337,7 +4337,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
             />
 
             {/* Interactive breathing circle */}
-            <div
+ <div
               className="rounded-full flex flex-col items-center justify-center transition-all duration-[4000ms] ease-in-out shadow-lg relative border border-amber-300/30"
               style={{
                 width: breathPhase === 'inhale' || breathPhase === 'hold' ? '130px' : '95px',
@@ -4349,7 +4349,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
               }}
             >
               {/* Breath phase labels */}
-              <span 
+ <span 
                 style={{ color: theme.sacredMaroon }} 
                 className="text-xs sm:text-sm font-bold tracking-wider font-serif transition-opacity duration-500 text-center px-1"
               >
@@ -4357,41 +4357,41 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 {breathPhase === 'hold' && breathingLabels.hold}
                 {breathPhase === 'exhale' && breathingLabels.exhale}
                 {breathPhase === 'hold-out' && breathingLabels.holdOut}
-              </span>
+ </span>
               
-              <span 
+ <span 
                 className="text-[0.5625rem] font-black tracking-widest mt-1 block uppercase text-amber-600"
               >
                 {language === 'pb' ? 'ਸਤਯਨਾਮ' : language === 'hi' ? 'सत्यनाम' : 'Satyanaam'}
-              </span>
-            </div>
-          </div>
-        </div>
+ </span>
+ </div>
+ </div>
+ </div>
       )}
 
       {/* Active Chapter Details & Search */}
       {currentChapter && (
-        <div
+ <div
           style={{
             backgroundColor: themeStyle.card,
             borderColor: themeStyle.border,
           }}
           className="p-4 sm:p-5 rounded-2xl border shadow-md space-y-3"
         >
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div>
-              <h4 className="text-lg sm:text-xl font-bold font-serif text-amber-600 break-words leading-tight">
+ <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+ <div>
+ <h4 className="text-lg sm:text-xl font-bold font-serif text-amber-600 break-words leading-tight">
                 {currentChapter.title[language]}
-              </h4>
-              <p className="text-xs opacity-75 font-serif break-words">
+ </h4>
+ <p className="text-xs opacity-75 font-serif break-words">
                 {currentChapter.subtitle[language]}
-              </p>
-            </div>
+ </p>
+ </div>
 
             {/* Quick In-Chapter Search */}
-            <div className="relative w-full sm:w-64">
-              <Search className="w-4 h-4 absolute left-3 top-2.5 opacity-50" />
-              <input
+ <div className="relative w-full sm:w-64">
+ <Search className="w-4 h-4 absolute left-3 top-2.5 opacity-50" />
+ <input
                 id="granth-verse-search"
                 type="text"
                 placeholder={t.searchVersePlaceholder}
@@ -4404,9 +4404,9 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 }}
                 className="w-full pl-9 pr-3 py-1.5 rounded-lg border text-xs focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
-            </div>
-          </div>
-        </div>
+ </div>
+ </div>
+ </div>
       )}
 
 
@@ -4414,13 +4414,13 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
       {/* Main Verses Reading View: 3D Page Flip vs Parallel View vs Continuous Scroll */}
       {isPageFlipMode ? (
         /* SKEUOMORPHIC 3D PAGE FLIP STYLE MODE */
-        <div className={`mx-auto w-full transition-all duration-300 ${getWidthClass(widthMode)} space-y-6 sm:space-y-8`}>
+ <div className={`mx-auto w-full transition-all duration-300 ${getWidthClass(widthMode)} space-y-6 sm:space-y-8`}>
           {/* Top Page Flip Controls Bar */}
-          <div
+ <div
             style={{ backgroundColor: themeStyle.card, borderColor: themeStyle.border }}
             className="p-3 sm:p-4 rounded-2xl border shadow-sm flex items-center justify-between gap-3"
           >
-            <button
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.mysticFlip();
@@ -4433,20 +4433,20 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                   : 'bg-[#8B2500] text-white border-amber-500 hover:scale-105 active:scale-95 shadow-sm'
               }`}
             >
-              <ChevronLeft size={16} />
-              <span>{language === 'pb' ? 'ਪਿਛਲਾ ਪੰਨਾ' : language === 'en' ? 'Prev Page' : 'पिछला पन्ना'}</span>
-            </button>
+ <ChevronLeft size={16} />
+ <span>{language === 'pb' ? 'ਪਿਛਲਾ ਪੰਨਾ' : language === 'en' ? 'Prev Page' : 'पिछला पन्ना'}</span>
+ </button>
 
-            <div className="text-center font-serif">
-              <span className="text-xs sm:text-base font-black text-amber-600 tracking-wide block">
+ <div className="text-center font-serif">
+ <span className="text-xs sm:text-base font-black text-amber-600 tracking-wide block">
                 📖 {language === 'pb' ? 'ਪਾਵਨ ਪੋਥੀ ਪੰਨਾ' : language === 'en' ? 'Sacred Pothi Page' : 'पावन पोथी पन्ना'} {pageFlipIndex + 1} / {filteredVerses.length}
-              </span>
-              <span className="text-[0.625rem] sm:text-xs opacity-75 font-serif">
+ </span>
+ <span className="text-[0.625rem] sm:text-xs opacity-75 font-serif">
                 {currentChapter?.title[language]}
-              </span>
-            </div>
+ </span>
+ </div>
 
-            <button
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.mysticFlip();
@@ -4459,10 +4459,10 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                   : 'bg-[#8B2500] text-white border-amber-500 hover:scale-105 active:scale-95 shadow-sm'
               }`}
             >
-              <span>{language === 'pb' ? 'ਅਗਲਾ ਪੰਨਾ' : language === 'en' ? 'Next Page' : 'अगला पन्ना'}</span>
-              <ChevronRight size={16} />
-            </button>
-          </div>
+ <span>{language === 'pb' ? 'ਅਗਲਾ ਪੰਨਾ' : language === 'en' ? 'Next Page' : 'अगला पन्ना'}</span>
+ <ChevronRight size={16} />
+ </button>
+ </div>
 
           {/* Skeuomorphic 3D Pothi Open Book Layout */}
           {(() => {
@@ -4470,22 +4470,22 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
             if (!verse) {
               if (!searchQuery.trim() && rawChapterBodyLines.length > 0) {
                 return (
-                  <div
+ <div
                     style={{ backgroundColor: themeStyle.card, borderColor: themeStyle.border }}
                     className="p-6 sm:p-10 rounded-3xl border shadow-md space-y-3 text-center"
                   >
-                    <h4 className="text-lg sm:text-xl font-bold font-serif text-amber-700 dark:text-amber-300">
+ <h4 className="text-lg sm:text-xl font-bold font-serif text-amber-700 dark:text-amber-300">
                       {currentChapter?.title[language] || currentChapter?.title.hi}
-                    </h4>
-                    <div
+ </h4>
+ <div
                       style={{ color: themeStyle.text }}
                       className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} space-y-2.5 ${fontStyle.verse} font-bold`}
                     >
                       {rawChapterBodyLines.map((line, lIdx) => (
-                        <p key={`pf-raw-${lIdx}`}>{line}</p>
+ <p key={`pf-raw-${lIdx}`}>{line}</p>
                       ))}
-                    </div>
-                  </div>
+ </div>
+ </div>
                 );
               }
               return null;
@@ -4502,11 +4502,11 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
               : undefined;
 
             return (
-              <div 
+ <div 
                 style={{ perspective: '1600px' }}
                 className="w-full py-2"
               >
-                <motion.div
+ <motion.div
                   key={`pothi-3d-${verse.id}-${pageFlipIndex}`}
                   initial={{ rotateY: 15, opacity: 0.88, scale: 0.98 }}
                   animate={{ rotateY: 0, opacity: 1, scale: 1 }}
@@ -4520,112 +4520,112 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                   className="rounded-3xl border-2 shadow-2xl relative overflow-hidden grid grid-cols-1 md:grid-cols-12 min-h-[460px]"
                 >
                   {/* Skeuomorphic Book Spine Gutter & Sacred Red Binding Thread */}
-                  <div className="hidden md:block absolute left-1/2 top-0 bottom-0 -translate-x-1/2 w-6 z-20 pointer-events-none">
+ <div className="hidden md:block absolute left-1/2 top-0 bottom-0 -translate-x-1/2 w-6 z-20 pointer-events-none">
                     {/* Spine Shadow Gradient */}
-                    <div className="w-full h-full bg-gradient-to-r from-black/15 via-black/30 to-black/15 dark:from-white/5 dark:via-white/10 dark:to-white/5" />
+ <div className="w-full h-full bg-gradient-to-r from-black/15 via-black/30 to-black/15 dark:from-white/5 dark:via-white/10 dark:to-white/5" />
                     {/* Red Sacred Thread */}
-                    <div className="absolute left-1/2 top-0 bottom-0 -translate-x-1/2 w-[3px] bg-red-600/60 shadow-sm" />
+ <div className="absolute left-1/2 top-0 bottom-0 -translate-x-1/2 w-[3px] bg-red-600/60 shadow-sm" />
                     {/* Golden Stitches */}
-                    <div className="absolute top-4 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-amber-400 border border-amber-600 shadow-xs" />
-                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-amber-400 border border-amber-600 shadow-xs" />
-                  </div>
+ <div className="absolute top-4 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-amber-400 border border-amber-600 shadow-xs" />
+ <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-amber-400 border border-amber-600 shadow-xs" />
+ </div>
 
                   {/* Curled Paper Corner Accent (Top Right) */}
-                  <div className="absolute top-0 right-0 w-12 h-12 pointer-events-none z-10 overflow-hidden">
-                    <div className="w-16 h-16 bg-gradient-to-bl from-amber-400/40 via-amber-200/20 to-transparent transform rotate-45 translate-x-8 -translate-y-8 border-b border-l border-amber-500/40 shadow-sm" />
-                  </div>
+ <div className="absolute top-0 right-0 w-12 h-12 pointer-events-none z-10 overflow-hidden">
+ <div className="w-16 h-16 bg-gradient-to-bl from-amber-400/40 via-amber-200/20 to-transparent transform rotate-45 translate-x-8 -translate-y-8 border-b border-l border-amber-500/40 shadow-sm" />
+ </div>
 
                   {/* LEFT PAGE: Invocation, Chapter Title & Sacred Wisdom */}
-                  <div
+ <div
                     style={{ backgroundColor: themeStyle.highlight }}
                     className="md:col-span-5 p-6 sm:p-8 border-b md:border-b-0 md:border-r border-amber-900/10 dark:border-amber-100/10 flex flex-col justify-between relative"
                   >
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between border-b pb-3" style={{ borderColor: themeStyle.border }}>
-                        <span className="text-xs font-black font-serif text-amber-700 uppercase tracking-widest">
+ <div className="space-y-4">
+ <div className="flex items-center justify-between border-b pb-3" style={{ borderColor: themeStyle.border }}>
+ <span className="text-xs font-black font-serif text-amber-700 uppercase tracking-widest">
                           {currentGranth.shortTitle[language]}
-                        </span>
-                        <span className="text-[0.6875rem] font-mono opacity-70">
+ </span>
+ <span className="text-[0.6875rem] font-mono opacity-70">
                           {language === 'pb' ? 'ਪੰਨਾ' : language === 'en' ? 'Page' : 'पन्ना'} {pageFlipIndex + 1}
-                        </span>
-                      </div>
+ </span>
+ </div>
 
-                      <div className="pt-2 text-center space-y-2">
-                        <div className="w-14 h-14 mx-auto rounded-full bg-amber-500/15 border-2 border-amber-500/40 flex items-center justify-center shadow-inner">
-                          <Crown className="w-7 h-7 text-amber-600" />
-                        </div>
-                        <h4 className="font-serif font-black text-lg text-amber-800 dark:text-amber-300">
+ <div className="pt-2 text-center space-y-2">
+ <div className="w-14 h-14 mx-auto rounded-full bg-amber-500/15 border-2 border-amber-500/40 flex items-center justify-center shadow-inner">
+ <Crown className="w-7 h-7 text-amber-600" />
+ </div>
+ <h4 className="font-serif font-black text-lg text-amber-800 dark:text-amber-300">
                           {currentChapter?.title[language]}
-                        </h4>
-                        <p className="text-xs font-serif opacity-80 italic">
+ </h4>
+ <p className="text-xs font-serif opacity-80 italic">
                           {currentChapter?.subtitle[language]}
-                        </p>
-                      </div>
+ </p>
+ </div>
 
-                      <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs font-serif text-center space-y-1">
-                        <p className="opacity-85 text-[0.6875rem]">
+ <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs font-serif text-center space-y-1">
+ <p className="opacity-85 text-[0.6875rem]">
                           {language === 'pb' 
                             ? 'ਸੁਰਤਿ ਨੂੰ ਸ਼ਬਦ ਵਿੱਚ ਲੀਨ ਕਰੋ। ਪਦ ਦੇ ਗੂੜ੍ਹ ਸ਼ਬਦਾਂ ਤੇ ਕਲਿੱਕ ਕਰਕੇ ਅਧਿਆਤਮਕ ਰਹੱਸ ਜਾਣੋ।' 
                             : language === 'en' 
                             ? 'Merge attention in the Word. Click on words to reveal deeper spiritual essence.' 
                             : 'सुरति को शब्द में लीन करें। पद्य के गूढ़ शब्दों पर क्लिक कर उनका आध्यात्मिक रहस्य जानें।'}
-                        </p>
-                      </div>
-                    </div>
+ </p>
+ </div>
+ </div>
 
-                    <div className="pt-4 border-t border-amber-500/20 flex items-center justify-between text-xs font-serif">
-                      <span className="text-amber-700 font-bold">
+ <div className="pt-4 border-t border-amber-500/20 flex items-center justify-between text-xs font-serif">
+ <span className="text-amber-700 font-bold">
                         {language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਬਾਣੀ' : language === 'en' ? 'Satguru Kabir Bani' : 'सतगुरु कबीर वाणी'}
-                      </span>
-                      <span className="opacity-70">
+ </span>
+ <span className="opacity-70">
                         {language === 'pb' ? 'ਸਤਯਲੋਕ ਪ੍ਰਕਾਸ਼ਨ' : language === 'en' ? 'Satyalok Publication' : 'सत्यलोक प्रकाशन'}
-                      </span>
-                    </div>
-                  </div>
+ </span>
+ </div>
+ </div>
 
                   {/* RIGHT PAGE: The Sacred Verse, Calligraphy & Tika */}
-                  <div
+ <div
                     style={{ backgroundColor: highlightBg || themeStyle.card }}
                     className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-6 relative"
                   >
-                    <div className="space-y-4">
+ <div className="space-y-4">
                       {/* Clean Verse Header Badge — Zero inline action-button rows inside card */}
-                      <div className="flex items-center justify-center md:justify-start border-b pb-3" style={{ borderColor: themeStyle.border }}>
-                        <span
+ <div className="flex items-center justify-center md:justify-start border-b pb-3" style={{ borderColor: themeStyle.border }}>
+ <span
                           style={{ backgroundColor: themeStyle.badgeBg }}
                           className="px-3 py-1 rounded-lg text-xs font-black font-serif text-amber-800 dark:text-amber-200 border border-amber-500/30"
                         >
                           {getVerseTypeLabel(verse.type, verse.id, language)} #{pageFlipIndex + 1}
-                        </span>
-                      </div>
+ </span>
+ </div>
 
                       {verse.dialogues && verse.dialogues.length > 0 ? (
                         renderKabirSagarSamvad(verse, { columnMode: 'full' })
                       ) : (
-                        <>
+ <>
                           {/* Main Sacred Verse Lines (Interactive Sandhukkari Words) */}
                           {(() => {
                             const primaryLines = getEffectiveVerseLines(verse, language);
                             const hiLines = verse.lines.hi || [];
                             return (
-                              <div className={`space-y-3 py-2 text-center md:text-left ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} font-black ${fontStyle.verse}`} style={{ color: themeStyle.text }}>
+ <div className={`space-y-3 py-2 text-center md:text-left ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} font-black ${fontStyle.verse}`} style={{ color: themeStyle.text }}>
                                 {primaryLines.map((line, lIdx) => (
-                                  <p key={lIdx} className="leading-relaxed drop-shadow-2xs">
+ <p key={lIdx} className="leading-relaxed drop-shadow-2xs">
                                     {renderInteractiveLine(line)}
-                                  </p>
+ </p>
                                 ))}
                                 {language === 'en' &&
                                   hiLines.length > 0 &&
                                   hiLines.join('\n') !== primaryLines.join('\n') && (
-                                    <div className="pt-2 mt-2 border-t border-amber-500/15 space-y-1.5 opacity-90">
+ <div className="pt-2 mt-2 border-t border-amber-500/15 space-y-1.5 opacity-90">
                                       {hiLines.map((line, lIdx) => (
-                                        <p key={`en-dev-${lIdx}`} className="leading-relaxed text-[0.92em]">
+ <p key={`en-dev-${lIdx}`} className="leading-relaxed text-[0.92em]">
                                           {renderInteractiveLine(line)}
-                                        </p>
+ </p>
                                       ))}
-                                    </div>
+ </div>
                                   )}
-                              </div>
+ </div>
                             );
                           })()}
 
@@ -4635,14 +4635,14 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                               (verse.shabdarth?.[language]?.length ? verse.shabdarth[language] : verse.shabdarth?.hi) || [];
                             if (!shabdarthList || shabdarthList.length === 0) return null;
                             return (
-                              <div
+ <div
                                 style={{ backgroundColor: themeStyle.badgeBg, borderColor: themeStyle.border }}
                                 className={`p-3.5 rounded-2xl border text-xs space-y-1.5 ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'}`}
                               >
-                                <span className="font-bold text-amber-700 block text-[0.6875rem] uppercase tracking-wider">
+ <span className="font-bold text-amber-700 block text-[0.6875rem] uppercase tracking-wider">
                                   {language === 'pb' ? 'ਅੱਖਰੀ ਅਰਥ (ਸ਼ਬਦਾਰਥ):' : language === 'en' ? 'Glossary (Word Meanings):' : t.shabdarthLabel}
-                                </span>
-                                <div className="flex flex-wrap gap-2">
+ </span>
+ <div className="flex flex-wrap gap-2">
                                   {shabdarthList.map((sh, sIdx) => {
                                     const displayWord =
                                       language === 'pb'
@@ -4652,46 +4652,46 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                                         : sh.word;
                                     const displayMeaning = sh.meaning;
                                     return (
-                                      <span key={sIdx} className="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/10 text-[0.6875rem]">
-                                        <strong className="text-amber-800 dark:text-amber-200">{displayWord}:</strong> {displayMeaning}
-                                      </span>
+ <span key={sIdx} className="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/10 text-[0.6875rem]">
+ <strong className="text-amber-800 dark:text-amber-200">{displayWord}:</strong> {displayMeaning}
+ </span>
                                     );
                                   })}
-                                </div>
-                              </div>
+ </div>
+ </div>
                             );
                           })()}
 
                           {/* Detailed Bhavarth Box */}
                           {verse.bhavarth && (verse.bhavarth[language] || verse.bhavarth.hi) && (
-                            <div
+ <div
                               style={{ backgroundColor: themeStyle.highlight, borderColor: themeStyle.border }}
                               className={`p-4 rounded-2xl border text-xs sm:text-sm ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} leading-relaxed`}
                             >
-                              <div className="font-bold text-amber-600 mb-1 flex items-center gap-1.5">
-                                <Sparkles className="w-3.5 h-3.5" />
-                                <span>{language === 'pb' ? 'ਪਾਵਨ ਭਾਵਾਰਥ:' : language === 'en' ? 'Divine Exegesis:' : 'पावन भावार्थ:'}</span>
-                              </div>
-                              <p style={{ color: themeStyle.text }} className="opacity-95">
+ <div className="font-bold text-amber-600 mb-1 flex items-center gap-1.5">
+ <Sparkles className="w-3.5 h-3.5" />
+ <span>{language === 'pb' ? 'ਪਾਵਨ ਭਾਵਾਰਥ:' : language === 'en' ? 'Divine Exegesis:' : 'पावन भावार्थ:'}</span>
+ </div>
+ <p style={{ color: themeStyle.text }} className="opacity-95">
                                 {verse.bhavarth[language] || verse.bhavarth.hi}
-                              </p>
-                            </div>
+ </p>
+ </div>
                           )}
-                        </>
+ </>
                       )}
 
                       {/* Dynamic Ulatvasi Esoteric Essence Analysis (Riddle First -> Tap to Reveal) */}
                       {selectedGranthSlug === 'ulatbaasi' && renderInteractiveUlatbaasiPanel(verse)}
-                    </div>
+ </div>
 
                     {/* Verse Bottom Highlights & Quick Controls */}
-                    <div className="pt-3 border-t flex flex-wrap items-center justify-between gap-3 text-xs" style={{ borderColor: themeStyle.border }}>
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-[0.6875rem] font-bold opacity-75">
+ <div className="pt-3 border-t flex flex-wrap items-center justify-between gap-3 text-xs" style={{ borderColor: themeStyle.border }}>
+ <div className="flex items-center gap-1.5">
+ <span className="text-[0.6875rem] font-bold opacity-75">
                           {language === 'pb' ? 'ਹਾਈਲਾਈਟ:' : language === 'en' ? 'Highlight:' : 'हाइलाइट:'}
-                        </span>
+ </span>
                         {(['saffron', 'green', 'yellow'] as HighlightColor[]).map((clr) => (
-                          <button
+ <button
                             key={clr}
                             type="button"
                             onClick={() => handleToggleHighlight(verse.id, clr)}
@@ -4704,28 +4704,28 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                             title={`रंग: ${clr}`}
                           />
                         ))}
-                      </div>
+ </div>
 
-                      <div className="text-[0.6875rem] opacity-75 font-serif">
+ <div className="text-[0.6875rem] opacity-75 font-serif">
                         {language === 'pb' 
                           ? 'ਕੀਬੋਰਡ ਕੁੰਜੀ (⬅️ / ➡️) ਨਾਲ ਪੰਨਾ ਪਲਟੋ' 
                           : language === 'en' 
                           ? 'Turn pages using arrow keys (⬅️ / ➡️)' 
                           : 'कीबोर्ड कुंजी (⬅️ / ➡️) से पन्ना पलटें'}
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              </div>
+ </div>
+ </div>
+ </div>
+ </motion.div>
+ </div>
             );
           })()}
 
           {/* Bottom Flip Controls */}
-          <div
+ <div
             style={{ backgroundColor: themeStyle.card, borderColor: themeStyle.border }}
             className="p-3 rounded-2xl border shadow-sm flex items-center justify-between gap-3"
           >
-            <button
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.mysticFlip();
@@ -4738,15 +4738,15 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                   : 'bg-[#8B2500] text-white border-amber-500 hover:scale-105 active:scale-95 shadow-xs'
               }`}
             >
-              <ChevronLeft size={16} />
-              <span>{language === 'pb' ? 'ਪਿਛਲਾ ਪੰਨਾ' : language === 'en' ? 'Previous' : 'पिछला पन्ना'}</span>
-            </button>
+ <ChevronLeft size={16} />
+ <span>{language === 'pb' ? 'ਪਿਛਲਾ ਪੰਨਾ' : language === 'en' ? 'Previous' : 'पिछला पन्ना'}</span>
+ </button>
 
-            <div className="text-center font-serif text-xs font-bold opacity-80">
-              <span>{language === 'pb' ? '੩D ਪੋਥੀ ਪੰਨਾ ਬਦਲੋ' : language === 'en' ? '3D Flip Navigation' : '३D पोथी पन्ना बदलें'}</span>
-            </div>
+ <div className="text-center font-serif text-xs font-bold opacity-80">
+ <span>{language === 'pb' ? '੩D ਪੋਥੀ ਪੰਨਾ ਬਦਲੋ' : language === 'en' ? '3D Flip Navigation' : '३D पोथी पन्ना बदलें'}</span>
+ </div>
 
-            <button
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.mysticFlip();
@@ -4759,65 +4759,65 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                   : 'bg-[#8B2500] text-white border-amber-500 hover:scale-105 active:scale-95 shadow-xs'
               }`}
             >
-              <span>{language === 'pb' ? 'ਅਗਲਾ ਪੰਨਾ' : language === 'en' ? 'Next' : 'अगला पन्ना'}</span>
-              <ChevronRight size={16} />
-            </button>
-          </div>
-        </div>
+ <span>{language === 'pb' ? 'ਅਗਲਾ ਪੰਨਾ' : language === 'en' ? 'Next' : 'अगला पन्ना'}</span>
+ <ChevronRight size={16} />
+ </button>
+ </div>
+ </div>
       ) : isParallelView ? (
         /* PARALLEL VIEW: DUAL-COLUMN SPLIT FOR ORIGINAL VERSES & TIKA TRANSLATIONS */
-        <div className={`mx-auto w-full transition-all duration-300 ${getWidthClass(widthMode)} space-y-6 sm:space-y-8`}>
-          <div
+ <div className={`mx-auto w-full transition-all duration-300 ${getWidthClass(widthMode)} space-y-6 sm:space-y-8`}>
+ <div
             style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold }}
             className="p-3 rounded-2xl border flex items-center justify-between gap-3 text-xs font-serif font-bold text-amber-800 dark:text-amber-300"
           >
-            <div className="flex items-center gap-2">
-              <Columns size={16} className="text-amber-600" />
-              <span>
+ <div className="flex items-center gap-2">
+ <Columns size={16} className="text-amber-600" />
+ <span>
                 {language === 'pb'
                   ? 'ਸਮਾਨਾਂਤਰ ਟੀਕਾ ਦਰਸ਼ਨ: ਖੱਬੇ ਮੂਲ ਪਾਵਨ ਪਦ | ਸੱਜੇ ਵਿਸਤ੍ਰਿਤ ਟੀਕਾ, ਸ਼ਬਦਾਰਥ ਤੇ ਅਧਿਆਤਮਕ ਮਰਮ'
                   : language === 'en'
                   ? 'Parallel Commentary View: Left Sacred Original | Right Exegesis, Glossary & Esoteric Wisdom'
                   : 'समानांतर टीका दर्शन: बाएँ मूल पावन पद्य | दाएँ विस्तृत टीका, शब्दार्थ व आध्यात्मिक मर्म'}
-              </span>
-            </div>
-            <span className="text-[0.6875rem] font-mono opacity-80 hidden sm:inline">
+ </span>
+ </div>
+ <span className="text-[0.6875rem] font-mono opacity-80 hidden sm:inline">
               {filteredVerses.length} {language === 'pb' ? 'ਪਦ ਸਮਾਨਾਂਤਰ ਸੰਰੇਖਿਤ' : language === 'en' ? 'Verses Parallel' : 'पद्य समानांतर संरेखित'}
-            </span>
-          </div>
+ </span>
+ </div>
 
           {(isGranthLoading || isChapterLoading) && filteredVerses.length === 0 ? (
-            <SacredLoader language={language} compact />
+ <SacredLoader language={language} compact />
           ) : filteredVerses.length === 0 && !searchQuery.trim() && rawChapterBodyLines.length > 0 ? (
-            <div
+ <div
               style={{ backgroundColor: themeStyle.card, borderColor: themeStyle.border }}
               className="p-6 sm:p-10 rounded-3xl border shadow-md space-y-3 text-center"
             >
-              <h4 className="text-lg sm:text-xl font-bold font-serif text-amber-700 dark:text-amber-300">
+ <h4 className="text-lg sm:text-xl font-bold font-serif text-amber-700 dark:text-amber-300">
                 {currentChapter?.title[language] || currentChapter?.title.hi}
-              </h4>
-              <div
+ </h4>
+ <div
                 style={{ color: themeStyle.text }}
                 className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} space-y-2.5 ${fontStyle.verse} font-bold`}
               >
                 {rawChapterBodyLines.map((line, lIdx) => (
-                  <p key={`par-raw-${lIdx}`}>{line}</p>
+ <p key={`par-raw-${lIdx}`}>{line}</p>
                 ))}
-              </div>
-            </div>
+ </div>
+ </div>
           ) : filteredVerses.length === 0 ? (
-            <div
+ <div
               style={{ backgroundColor: themeStyle.card, borderColor: themeStyle.border }}
               className="p-8 text-center rounded-2xl border space-y-2"
             >
-              <BookOpen className="w-8 h-8 mx-auto text-amber-600 opacity-60" />
-              <p className="text-sm font-serif font-medium">
+ <BookOpen className="w-8 h-8 mx-auto text-amber-600 opacity-60" />
+ <p className="text-sm font-serif font-medium">
                 {language === 'pb' ? 'ਕੋਈ ਪਦ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।' : language === 'en' ? 'No verses available.' : 'कोई पद्य उपलब्ध नहीं है।'}
-              </p>
-            </div>
+ </p>
+ </div>
           ) : (
-            <>
-              <PaginationControls
+ <>
+ <PaginationControls
                 currentPage={currentPage}
                 totalPages={totalPages}
                 totalItems={filteredVerses.length}
@@ -4840,7 +4840,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                   : undefined;
 
                 return (
-                  <div
+ <div
                     key={`parallel-${verse.id}`}
                     id={`verse-card-${verse.id}`}
                     onClick={() => {
@@ -4857,72 +4857,72 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                       isGuideActive ? 'ring-2 ring-amber-500/50 shadow-md' : 'hover:border-amber-500/40'
                     }`}
                   >
-                    <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-amber-500/20 items-stretch">
+ <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-amber-500/20 items-stretch">
                       {/* LEFT COLUMN: Sacred Original Verses */}
-                      <div className="p-5 sm:p-7 flex flex-col justify-between space-y-4 relative">
+ <div className="p-5 sm:p-7 flex flex-col justify-between space-y-4 relative">
                         {/* Active Beam Indicator */}
                         {isGuideActive && (
-                          <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-amber-500 to-orange-600" />
+ <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-amber-500 to-orange-600" />
                         )}
 
-                        <div className="space-y-3">
-                        <div className="flex items-center justify-start border-b pb-2.5" style={{ borderColor: themeStyle.border }}>
-                          <span
+ <div className="space-y-3">
+ <div className="flex items-center justify-start border-b pb-2.5" style={{ borderColor: themeStyle.border }}>
+ <span
                             style={{ backgroundColor: themeStyle.badgeBg }}
                             className="px-2.5 py-0.5 rounded-md text-xs font-black font-serif text-amber-800 dark:text-amber-200"
                           >
                             {getVerseTypeLabel(verse.type, verse.id, language)} #{globalIdx + 1}
-                          </span>
-                        </div>
+ </span>
+ </div>
 
                         {/* Sacred Verse Lines OR Satsang Samvad Left Column */}
                         {verse.dialogues && verse.dialogues.length > 0 ? (
-                          <div className="py-1">
+ <div className="py-1">
                             {renderKabirSagarSamvad(verse, { columnMode: 'left' })}
-                          </div>
+ </div>
                         ) : (
                           (() => {
                             const primaryLines = getEffectiveVerseLines(verse, language);
                             const hiLines = verse.lines.hi || [];
                             return (
-                              <div className="space-y-2 py-1">
+ <div className="space-y-2 py-1">
                                 {primaryLines.map((line, lIdx) => (
-                                  <p
+ <p
                                     key={lIdx}
                                     style={{ color: themeStyle.text }}
                                     className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} font-bold sm:font-black ${fontStyle.verse}`}
                                   >
                                     {renderInteractiveLine(line)}
-                                  </p>
+ </p>
                                 ))}
                                 {language === 'en' &&
                                   hiLines.length > 0 &&
                                   hiLines.join('\n') !== primaryLines.join('\n') && (
-                                    <div className="pt-1.5 mt-1.5 border-t border-amber-500/15 space-y-1.5 opacity-90">
+ <div className="pt-1.5 mt-1.5 border-t border-amber-500/15 space-y-1.5 opacity-90">
                                       {hiLines.map((line, lIdx) => (
-                                        <p
+ <p
                                           key={`p-en-dev-${lIdx}`}
                                           style={{ color: themeStyle.text }}
                                           className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} font-bold ${fontStyle.verse}`}
                                         >
                                           {renderInteractiveLine(line)}
-                                        </p>
+ </p>
                                       ))}
-                                    </div>
+ </div>
                                   )}
-                              </div>
+ </div>
                             );
                           })()
                         )}
-                      </div>
+ </div>
 
                       {/* Left Column Bottom: Text Highlighter Buttons */}
-                      <div className="pt-2 border-t flex items-center justify-between text-xs" style={{ borderColor: themeStyle.border }}>
-                        <div className="flex items-center gap-1.5">
-                          <Highlighter size={12} className="text-amber-600" />
-                          <span className="text-[0.625rem] font-bold opacity-75">हाइलाइट:</span>
+ <div className="pt-2 border-t flex items-center justify-between text-xs" style={{ borderColor: themeStyle.border }}>
+ <div className="flex items-center gap-1.5">
+ <Highlighter size={12} className="text-amber-600" />
+ <span className="text-[0.625rem] font-bold opacity-75">हाइलाइट:</span>
                           {(['saffron', 'green', 'yellow'] as HighlightColor[]).map((clr) => (
-                            <button
+ <button
                               key={clr}
                               type="button"
                               onClick={(e) => {
@@ -4939,7 +4939,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                             />
                           ))}
                           {highlight && (
-                            <button
+ <button
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
@@ -4948,28 +4948,28 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                               className="text-[0.5625rem] font-bold text-red-600 ml-1 underline cursor-pointer"
                             >
                               हटाएं
-                            </button>
+ </button>
                           )}
-                        </div>
+ </div>
 
-                        <span className="text-[0.625rem] font-mono opacity-60">
+ <span className="text-[0.625rem] font-mono opacity-60">
                           {selectedGranthSlug}
-                        </span>
-                      </div>
-                    </div>
+ </span>
+ </div>
+ </div>
 
                     {/* RIGHT COLUMN: Tika, Detailed Bhavarth & Shabdarth */}
-                    <div
+ <div
                       style={{ backgroundColor: themeStyle.highlight }}
                       className="p-5 sm:p-7 flex flex-col justify-between space-y-4"
                     >
-                      <div className="space-y-3">
-                        <div className="flex items-center justify-between border-b pb-2.5" style={{ borderColor: themeStyle.border }}>
-                          <span className="text-xs font-black font-serif text-amber-700 flex items-center gap-1.5">
-                            <Sparkles size={14} />
-                            <span>{language === 'pb' ? 'ਸਮਾਨਾਂਤਰ ਟੀਕਾ ਤੇ ਅਧਿਆਤਮਿਕ ਰਹੱਸ' : language === 'en' ? 'Parallel Exegesis & Esoteric Wisdom' : 'समानांतर टीका एवं आध्यात्मिक मर्म'}</span>
-                          </span>
-                        </div>
+ <div className="space-y-3">
+ <div className="flex items-center justify-between border-b pb-2.5" style={{ borderColor: themeStyle.border }}>
+ <span className="text-xs font-black font-serif text-amber-700 flex items-center gap-1.5">
+ <Sparkles size={14} />
+ <span>{language === 'pb' ? 'ਸਮਾਨਾਂਤਰ ਟੀਕਾ ਤੇ ਅਧਿਆਤਮਿਕ ਰਹੱਸ' : language === 'en' ? 'Parallel Exegesis & Esoteric Wisdom' : 'समानांतर टीका एवं आध्यात्मिक मर्म'}</span>
+ </span>
+ </div>
 
                         {/* Word Meanings (शब्दारथ) */}
                         {(() => {
@@ -4977,14 +4977,14 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                             (verse.shabdarth?.[language]?.length ? verse.shabdarth[language] : verse.shabdarth?.hi) || [];
                           if (!shabdarthList || shabdarthList.length === 0) return null;
                           return (
-                            <div
+ <div
                               style={{ backgroundColor: themeStyle.badgeBg, borderColor: themeStyle.border }}
                               className={`p-3 rounded-xl border text-xs space-y-1 ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'}`}
                             >
-                              <span className="font-bold text-amber-700 block text-[0.6875rem] uppercase tracking-wider">
+ <span className="font-bold text-amber-700 block text-[0.6875rem] uppercase tracking-wider">
                                 {language === 'pb' ? 'ਅੱਖਰੀ ਅਰਥ (ਸ਼ਬਦਾਰਥ):' : language === 'en' ? 'Word Meanings:' : t.shabdarthLabel}
-                              </span>
-                              <div className="flex flex-wrap gap-2">
+ </span>
+ <div className="flex flex-wrap gap-2">
                                 {shabdarthList.map((sh, sIdx) => {
                                   const displayWord =
                                     language === 'pb'
@@ -4994,13 +4994,13 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                                       : sh.word;
                                   const displayMeaning = sh.meaning;
                                   return (
-                                    <span key={sIdx} className="text-[0.6875rem] opacity-90">
-                                      <strong className="text-amber-800 dark:text-amber-200">{displayWord}:</strong> {displayMeaning}
-                                    </span>
+ <span key={sIdx} className="text-[0.6875rem] opacity-90">
+ <strong className="text-amber-800 dark:text-amber-200">{displayWord}:</strong> {displayMeaning}
+ </span>
                                   );
                                 })}
-                              </div>
-                            </div>
+ </div>
+ </div>
                           );
                         })()}
 
@@ -5009,85 +5009,85 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                           renderKabirSagarSamvad(verse, { columnMode: 'right' })
                         ) : (
                           verse.bhavarth && (verse.bhavarth[language] || verse.bhavarth.hi) && (
-                            <div className={`space-y-1.5 ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} p-3 rounded-xl bg-amber-500/5 dark:bg-amber-950/20 border border-amber-500/15`}>
-                              <span className="text-xs font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
-                                <span>📖</span>
-                                <span>{language === 'pb' ? 'ਪੜਾਅ ੨: ਭਾਵਾਰਥ' : language === 'en' ? 'Step 2: Core Meaning' : 'चरण २: शब्दार्थ एवं भावार्थ'}</span>
-                              </span>
-                              <p className={`leading-relaxed opacity-95 ${fontStyle.text}`} style={{ color: themeStyle.text }}>
+ <div className={`space-y-1.5 ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} p-3 rounded-xl bg-amber-500/5 dark:bg-amber-950/20 border border-amber-500/15`}>
+ <span className="text-xs font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
+ <span>📖</span>
+ <span>{language === 'pb' ? 'ਪੜਾਅ ੨: ਭਾਵਾਰਥ' : language === 'en' ? 'Step 2: Core Meaning' : 'चरण २: शब्दार्थ एवं भावार्थ'}</span>
+ </span>
+ <p className={`leading-relaxed opacity-95 ${fontStyle.text}`} style={{ color: themeStyle.text }}>
                                 {verse.bhavarth[language] || verse.bhavarth.hi}
-                              </p>
-                            </div>
+ </p>
+ </div>
                           )
                         )}
 
                         {/* Step 3: Contemplation */}
                         {verse.contemplation && (verse.contemplation[language] || verse.contemplation.hi) && (
-                          <div className={`space-y-1.5 ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} p-3 rounded-xl bg-blue-500/5 dark:bg-blue-950/20 border border-blue-500/15`}>
-                            <span className="text-xs font-bold text-blue-700 dark:text-blue-300 flex items-center gap-1.5">
-                              <span>💭</span>
-                              <span>{language === 'pb' ? 'ਪੜਾਅ ੩: ਦੈਨਿਕ ਚਿੰਤਨ' : language === 'en' ? 'Step 3: Contemplation' : 'चरण ३: दैनिक चिंतन एवं आत्म-मनन'}</span>
-                            </span>
-                            <p className="text-xs italic leading-relaxed opacity-95">
+ <div className={`space-y-1.5 ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} p-3 rounded-xl bg-blue-500/5 dark:bg-blue-950/20 border border-blue-500/15`}>
+ <span className="text-xs font-bold text-blue-700 dark:text-blue-300 flex items-center gap-1.5">
+ <span>💭</span>
+ <span>{language === 'pb' ? 'ਪੜਾਅ ੩: ਦੈਨਿਕ ਚਿੰਤਨ' : language === 'en' ? 'Step 3: Contemplation' : 'चरण ३: दैनिक चिंतन एवं आत्म-मनन'}</span>
+ </span>
+ <p className="text-xs italic leading-relaxed opacity-95">
                               {verse.contemplation[language] || verse.contemplation.hi}
-                            </p>
-                          </div>
+ </p>
+ </div>
                         )}
 
                         {/* Step 4: Practical Application */}
                         {verse.practicalApplication && (verse.practicalApplication[language] || verse.practicalApplication.hi) && (
-                          <div className={`space-y-1.5 ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} p-3 rounded-xl bg-emerald-500/5 dark:bg-emerald-950/20 border border-emerald-500/15`}>
-                            <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
-                              <span>🌿</span>
-                              <span>{language === 'pb' ? 'ਪੜਾਅ ੪: ਜੀਵਨ ਆਚਰਨ' : language === 'en' ? 'Step 4: Living Practice' : 'चरण ४: व्यावहारिक आचरण एवं जीवन उपयोग'}</span>
-                            </span>
-                            <p className="text-xs leading-relaxed opacity-95">
+ <div className={`space-y-1.5 ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} p-3 rounded-xl bg-emerald-500/5 dark:bg-emerald-950/20 border border-emerald-500/15`}>
+ <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
+ <span>🌿</span>
+ <span>{language === 'pb' ? 'ਪੜਾਅ ੪: ਜੀਵਨ ਆਚਰਨ' : language === 'en' ? 'Step 4: Living Practice' : 'चरण ४: व्यावहारिक आचरण एवं जीवन उपयोग'}</span>
+ </span>
+ <p className="text-xs leading-relaxed opacity-95">
                               {verse.practicalApplication[language] || verse.practicalApplication.hi}
-                            </p>
-                          </div>
+ </p>
+ </div>
                         )}
 
                         {/* Step 5: Devotional Prayer */}
                         {verse.samarpanPrayer && (verse.samarpanPrayer[language] || verse.samarpanPrayer.hi) && (
-                          <div className={`space-y-1.5 ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} p-3 rounded-xl bg-purple-500/5 dark:bg-purple-950/20 border border-purple-500/15`}>
-                            <span className="text-xs font-bold text-purple-700 dark:text-purple-300 flex items-center gap-1.5">
-                              <span>🙏</span>
-                              <span>{language === 'pb' ? 'ਪੜਾਅ ੫: ਸਮਰਪਣ ਤੇ ਅਰਦਾਸ' : language === 'en' ? 'Step 5: Prayer & Surrender' : 'चरण ५: समर्पण एवं पावन प्रार्थना'}</span>
-                            </span>
-                            <p className="text-xs italic leading-relaxed opacity-95">
+ <div className={`space-y-1.5 ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} p-3 rounded-xl bg-purple-500/5 dark:bg-purple-950/20 border border-purple-500/15`}>
+ <span className="text-xs font-bold text-purple-700 dark:text-purple-300 flex items-center gap-1.5">
+ <span>✦</span>
+ <span>{language === 'pb' ? 'ਪੜਾਅ ੫: ਸਮਰਪਣ ਤੇ ਅਰਦਾਸ' : language === 'en' ? 'Step 5: Prayer & Surrender' : 'चरण ५: समर्पण एवं पावन प्रार्थना'}</span>
+ </span>
+ <p className="text-xs italic leading-relaxed opacity-95">
                               {verse.samarpanPrayer[language] || verse.samarpanPrayer.hi}
-                            </p>
-                          </div>
+ </p>
+ </div>
                         )}
 
                         {/* Spiritual Essence / Marm Note */}
                         {verse.spiritualEssence && !verse.contemplation && (verse.spiritualEssence[language] || verse.spiritualEssence.hi) && (
-                          <div
+ <div
                             style={{ backgroundColor: themeStyle.card, borderColor: themeStyle.border }}
                             className={`p-3 rounded-xl border flex items-start gap-2 text-xs ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'}`}
                           >
-                            <Sparkles className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                            <div>
-                              <span className="font-bold text-amber-700 block text-[0.6875rem]">
+ <Sparkles className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+ <div>
+ <span className="font-bold text-amber-700 block text-[0.6875rem]">
                                 {t.spiritualEssenceLabel}
-                              </span>
-                              <p className="italic opacity-90 leading-relaxed">
+ </span>
+ <p className="italic opacity-90 leading-relaxed">
                                 {deriveDistinctSpiritualEssence(
                                   verse.lines?.hi?.join(' ') || '',
                                   verse.bhavarth?.hi || '',
                                   verse.spiritualEssence[language] || verse.spiritualEssence.hi,
                                   language
                                 )}
-                              </p>
-                            </div>
-                          </div>
+ </p>
+ </div>
+ </div>
                         )}
-                      </div>
+ </div>
 
                       {/* Swadhyay Action Link */}
                       {onOpenSwadhyay && (
-                        <div className="pt-2 border-t flex justify-end" style={{ borderColor: themeStyle.border }}>
-                          <button
+ <div className="pt-2 border-t flex justify-end" style={{ borderColor: themeStyle.border }}>
+ <button
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
@@ -5096,23 +5096,23 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                             }}
                             className="text-xs font-bold text-amber-700 hover:text-amber-800 flex items-center gap-1 font-serif cursor-pointer hover:underline"
                           >
-                            <span>
+ <span>
                               {language === 'pb' 
                                 ? 'ਇਸ ਪਦ ਦਾ ੧੧-ਪੜਾਵੀ ਸਵਾਧਿਆਏ ਖੋਲ੍ਹੋ' 
                                 : language === 'en' 
                                 ? 'Open 11-Step Swadhyay for this Verse' 
                                 : 'इस पद्य का ११-चरणीय स्वाध्याय खोलें'}
-                            </span>
-                            <ChevronRight size={12} />
-                          </button>
-                        </div>
+ </span>
+ <ChevronRight size={12} />
+ </button>
+ </div>
                       )}
-                    </div>
-                  </div>
-                </div>
+ </div>
+ </div>
+ </div>
               );
             })}
-              <PaginationControls
+ <PaginationControls
                 currentPage={currentPage}
                 totalPages={totalPages}
                 totalItems={filteredVerses.length}
@@ -5120,38 +5120,38 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 onPageChange={handleGranthPageChange}
                 language={language}
               />
-            </>
+ </>
           )}
-        </div>
+ </div>
       ) : (
         /* CONTINUOUS SCROLL VIEW */
-        <div className={`mx-auto w-full transition-all duration-300 ${getWidthClass(widthMode)} space-y-6 sm:space-y-8`}>
+ <div className={`mx-auto w-full transition-all duration-300 ${getWidthClass(widthMode)} space-y-6 sm:space-y-8`}>
         {(isGranthLoading || isChapterLoading) && filteredVerses.length === 0 ? (
-          <SacredLoader language={language} compact />
+ <SacredLoader language={language} compact />
         ) : filteredVerses.length === 0 && !searchQuery.trim() && rawChapterBodyLines.length > 0 ? (
-          <div
+ <div
             style={{ backgroundColor: themeStyle.card, borderColor: themeStyle.border }}
             className="p-6 sm:p-10 rounded-3xl border shadow-md space-y-3 text-center"
           >
-            <h4 className="text-lg sm:text-xl font-bold font-serif text-amber-700 dark:text-amber-300">
+ <h4 className="text-lg sm:text-xl font-bold font-serif text-amber-700 dark:text-amber-300">
               {currentChapter?.title[language] || currentChapter?.title.hi}
-            </h4>
-            <div
+ </h4>
+ <div
               style={{ color: themeStyle.text }}
               className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} space-y-2.5 ${fontStyle.verse} font-bold`}
             >
               {rawChapterBodyLines.map((line, lIdx) => (
-                <p key={`cont-raw-${lIdx}`}>{line}</p>
+ <p key={`cont-raw-${lIdx}`}>{line}</p>
               ))}
-            </div>
-          </div>
+ </div>
+ </div>
         ) : filteredVerses.length === 0 ? (
-          <div
+ <div
             style={{ backgroundColor: themeStyle.card, borderColor: themeStyle.border }}
             className="p-8 text-center rounded-2xl border space-y-2"
           >
-            <BookOpen className="w-8 h-8 mx-auto text-amber-600 opacity-60" />
-            <p className="text-sm font-serif font-medium">
+ <BookOpen className="w-8 h-8 mx-auto text-amber-600 opacity-60" />
+ <p className="text-sm font-serif font-medium">
               {searchQuery.trim()
                 ? (language === 'pb'
                     ? 'ਖੋਜ ਦੇ ਅਨੁਸਾਰ ਕੋਈ ਪਦ ਨਹੀਂ ਮਿਲਿਆ।'
@@ -5163,11 +5163,11 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                     : language === 'en'
                     ? 'No verses available.'
                     : 'कोई पद्य उपलब्ध नहीं है।')}
-            </p>
-          </div>
+ </p>
+ </div>
         ) : (
-          <>
-          <PaginationControls
+ <>
+ <PaginationControls
             currentPage={currentPage}
             totalPages={totalPages}
             totalItems={filteredVerses.length}
@@ -5190,7 +5190,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
               : undefined;
 
             return (
-              <div
+ <div
                 key={verse.id}
                 id={`verse-card-${verse.id}`}
                 onClick={() => {
@@ -5208,37 +5208,37 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
               >
                 {/* Active Golden Beam Marker */}
                 {isGuideActive && (
-                  <div className="absolute left-0 top-2 bottom-2 w-1 bg-gradient-to-b from-amber-500 to-orange-600 rounded-full" />
+ <div className="absolute left-0 top-2 bottom-2 w-1 bg-gradient-to-b from-amber-500 to-orange-600 rounded-full" />
                 )}
 
                 {/* Verse Header (Badge, Type, Actions) */}
-                <div className="flex items-center justify-between gap-[6px] border-b pb-2.5 mb-3" style={{ borderColor: themeStyle.border }}>
-                  <div className="flex items-center gap-[6px] flex-1 min-w-0">
-                    <span
+ <div className="flex items-center justify-between gap-[6px] border-b pb-2.5 mb-3" style={{ borderColor: themeStyle.border }}>
+ <div className="flex items-center gap-[6px] flex-1 min-w-0">
+ <span
                       style={{ backgroundColor: themeStyle.badgeBg }}
                       className="px-2.5 py-0.5 rounded-md text-xs font-black font-serif truncate"
                     >
                       {getVerseTypeLabel(verse.type, verse.id, language)} #{globalIdx + 1}
-                    </span>
+ </span>
 
                     {/* Quick Highlight Tag */}
                     {highlight && (
-                      <span className="text-[0.625rem] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-800 shrink-0">
+ <span className="text-[0.625rem] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-800 shrink-0">
                         हाइलाइट
-                      </span>
+ </span>
                     )}
-                  </div>
+ </div>
 
-                </div>
+ </div>
 
                 {verse.dialogues && verse.dialogues.length > 0 ? (
-                  <div className="my-3">
+ <div className="my-3">
                     {renderKabirSagarSamvad(verse, { columnMode: 'full' })}
-                  </div>
+ </div>
                 ) : (
-                  <>
+ <>
                     {/* Main Sacred Verse Lines (Interactive Sandhukkari Words) */}
-                    <div className="space-y-2 my-3 text-center sm:text-left">
+ <div className="space-y-2 my-3 text-center sm:text-left">
                       {isInterlinearView ? (
                         (() => {
                           const hi = verse.lines.hi || [];
@@ -5248,23 +5248,23 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                           const interlLines = [];
                           for(let i=0; i<maxLines; i++) {
                             interlLines.push(
-                              <div key={i} className="mb-4 pb-2 border-b border-black/5 dark:border-white/5 last:border-0">
+ <div key={i} className="mb-4 pb-2 border-b border-black/5 dark:border-white/5 last:border-0">
                                 {pb[i] && (
-                                  <div className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} font-bold sm:font-black mb-1 ${fontStyle.verse}`} style={{ color: themeStyle.text }}>
+ <div className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} font-bold sm:font-black mb-1 ${fontStyle.verse}`} style={{ color: themeStyle.text }}>
                                     {renderInteractiveLine(pb[i])}
-                                  </div>
+ </div>
                                 )}
                                 {hi[i] && (
-                                  <div className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} font-bold sm:font-black mb-1 opacity-90 ${fontStyle.verse}`} style={{ color: themeStyle.accent }}>
+ <div className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} font-bold sm:font-black mb-1 opacity-90 ${fontStyle.verse}`} style={{ color: themeStyle.accent }}>
                                     {renderInteractiveLine(hi[i])}
-                                  </div>
+ </div>
                                 )}
                                 {en[i] && (
-                                  <div className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} text-sm italic opacity-75 mt-1`} style={{ color: themeStyle.text }}>
+ <div className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} text-sm italic opacity-75 mt-1`} style={{ color: themeStyle.text }}>
                                     {en[i]}
-                                  </div>
+ </div>
                                 )}
-                              </div>
+ </div>
                             );
                           }
                           return <div className="space-y-1">{interlLines}</div>;
@@ -5274,57 +5274,57 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                           const primaryLines = getEffectiveVerseLines(verse, language);
                           const hiLines = verse.lines.hi || [];
                           return (
-                            <>
+ <>
                               {primaryLines.map((line, lIdx) => (
-                                <p
+ <p
                                   key={lIdx}
                                   style={{ color: themeStyle.text }}
                                   className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} font-bold ${fontStyle.verse}`}
                                 >
                                   {renderInteractiveLine(line)}
-                                </p>
+ </p>
                               ))}
                               {language === 'en' &&
                                 hiLines.length > 0 &&
                                 hiLines.join('\n') !== primaryLines.join('\n') && (
-                                  <div className="pt-1.5 mt-1.5 border-t border-amber-500/15 space-y-1 opacity-90">
+ <div className="pt-1.5 mt-1.5 border-t border-amber-500/15 space-y-1 opacity-90">
                                     {hiLines.map((line, lIdx) => (
-                                      <p
+ <p
                                         key={`l-en-dev-${lIdx}`}
                                         style={{ color: themeStyle.text }}
                                         className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} font-bold ${fontStyle.verse}`}
                                       >
                                         {renderInteractiveLine(line)}
-                                      </p>
+ </p>
                                     ))}
-                                  </div>
+ </div>
                                 )}
-                            </>
+ </>
                           );
                         })()
                       )}
-                    </div>
+ </div>
 
                     {/* Word Meanings (शब्दार्थ) & Detailed Bhavarth (भावार्थ) — hidden in Riddle-First Ulatbaasi until revealed */}
                     {isMeaningVisible(verse.id) &&
                       (selectedGranthSlug !== 'ulatbaasi' || Boolean(revealedUlatbaasiIds[String(verse.id)])) && (
-                      <div className="space-y-3 pt-1">
+ <div className="space-y-3 pt-1">
                         {(() => {
                           const shabdarthList =
                             (verse.shabdarth?.[language]?.length ? verse.shabdarth[language] : verse.shabdarth?.hi) || [];
                           if (!shabdarthList || shabdarthList.length === 0) return null;
                           return (
-                            <div
+ <div
                               style={{ 
                                 backgroundColor: themeStyle.badgeBg,
                                 borderColor: themeStyle.border 
                               }}
                               className={`p-3 rounded-xl text-xs space-y-1 my-3 ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} border`}
                             >
-                              <span className="font-bold text-amber-700 block text-[0.6875rem]">
+ <span className="font-bold text-amber-700 block text-[0.6875rem]">
                                 {language === 'pb' ? 'ਅੱਖਰੀ ਅਰਥ (ਸ਼ਬਦਾਰਥ):' : language === 'en' ? 'Word Meanings:' : t.shabdarthLabel}
-                              </span>
-                              <div className="flex flex-wrap gap-x-4 gap-y-1">
+ </span>
+ <div className="flex flex-wrap gap-x-4 gap-y-1">
                                 {shabdarthList.map((sh, sIdx) => {
                                   const displayWord =
                                     language === 'pb'
@@ -5334,109 +5334,109 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                                       : sh.word;
                                   const displayMeaning = sh.meaning;
                                   return (
-                                    <span key={sIdx} className="opacity-90">
-                                      <strong className="text-amber-800 dark:text-amber-200">{displayWord}:</strong> {displayMeaning}
-                                    </span>
+ <span key={sIdx} className="opacity-90">
+ <strong className="text-amber-800 dark:text-amber-200">{displayWord}:</strong> {displayMeaning}
+ </span>
                                   );
                                 })}
-                              </div>
-                            </div>
+ </div>
+ </div>
                           );
                         })()}
 
                         {/* Step 2: Bhavarth */}
                         {verse.bhavarth && (verse.bhavarth[language] || verse.bhavarth.hi) && (
-                          <div className="pt-2 border-t space-y-1" style={{ borderColor: themeStyle.border }}>
-                            <span className={`text-[0.6875rem] font-bold text-amber-700 dark:text-amber-300 ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} block`}>
+ <div className="pt-2 border-t space-y-1" style={{ borderColor: themeStyle.border }}>
+ <span className={`text-[0.6875rem] font-bold text-amber-700 dark:text-amber-300 ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} block`}>
                               📖 {language === 'pb' ? 'ਪੜਾਅ ੨: ਭਾਵਾਰਥ' : language === 'en' ? 'Step 2: Meaning' : 'चरण २: शब्दार्थ एवं भावार्थ'}
-                            </span>
-                            <p className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} opacity-95 ${fontStyle.text}`}>
+ </span>
+ <p className={`${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} opacity-95 ${fontStyle.text}`}>
                               {verse.bhavarth[language] || verse.bhavarth.hi}
-                            </p>
-                          </div>
+ </p>
+ </div>
                         )}
-                      </div>
+ </div>
                     )}
                     {selectedGranthSlug === 'ulatbaasi' && renderInteractiveUlatbaasiPanel(verse)}
-                  </>
+ </>
                 )}
 
                 {isMeaningVisible(verse.id) && (
-                  <div className="space-y-3 pt-1">
+ <div className="space-y-3 pt-1">
 
                     {/* Step 3: Contemplation */}
                     {verse.contemplation && (verse.contemplation[language] || verse.contemplation.hi) && (
-                      <div className="mt-2 p-2.5 rounded-xl bg-blue-500/5 dark:bg-blue-950/20 border border-blue-500/15 space-y-1">
-                        <span className="text-[0.6875rem] font-bold text-blue-700 dark:text-blue-300 font-serif block">
+ <div className="mt-2 p-2.5 rounded-xl bg-blue-500/5 dark:bg-blue-950/20 border border-blue-500/15 space-y-1">
+ <span className="text-[0.6875rem] font-bold text-blue-700 dark:text-blue-300 font-serif block">
                           💭 {language === 'pb' ? 'ਪੜਾਅ ੩: ਦੈਨਿਕ ਚਿੰਤਨ' : language === 'en' ? 'Step 3: Contemplation' : 'चरण ३: दैनिक चिंतन एवं आत्म-मनन'}
-                        </span>
-                        <p className={`text-xs ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} leading-relaxed italic opacity-95`}>
+ </span>
+ <p className={`text-xs ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} leading-relaxed italic opacity-95`}>
                           {verse.contemplation[language] || verse.contemplation.hi}
-                        </p>
-                      </div>
+ </p>
+ </div>
                     )}
 
                     {/* Step 4: Practical Application */}
                     {verse.practicalApplication && (verse.practicalApplication[language] || verse.practicalApplication.hi) && (
-                      <div className="mt-2 p-2.5 rounded-xl bg-emerald-500/5 dark:bg-emerald-950/20 border border-emerald-500/15 space-y-1">
-                        <span className="text-[0.6875rem] font-bold text-emerald-700 dark:text-emerald-300 font-serif block">
+ <div className="mt-2 p-2.5 rounded-xl bg-emerald-500/5 dark:bg-emerald-950/20 border border-emerald-500/15 space-y-1">
+ <span className="text-[0.6875rem] font-bold text-emerald-700 dark:text-emerald-300 font-serif block">
                           🌿 {language === 'pb' ? 'ਪੜਾਅ ੪: ਜੀਵਨ ਆਚਰਨ' : language === 'en' ? 'Step 4: Living Practice' : 'चरण ४: व्यावहारिक आचरण एवं जीवन उपयोग'}
-                        </span>
-                        <p className={`text-xs ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} leading-relaxed opacity-95`}>
+ </span>
+ <p className={`text-xs ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} leading-relaxed opacity-95`}>
                           {verse.practicalApplication[language] || verse.practicalApplication.hi}
-                        </p>
-                      </div>
+ </p>
+ </div>
                     )}
 
                     {/* Step 5: Devotional Prayer */}
                     {verse.samarpanPrayer && (verse.samarpanPrayer[language] || verse.samarpanPrayer.hi) && (
-                      <div className="mt-2 p-2.5 rounded-xl bg-purple-500/5 dark:bg-purple-950/20 border border-purple-500/15 space-y-1">
-                        <span className="text-[0.6875rem] font-bold text-purple-700 dark:text-purple-300 font-serif block">
-                          🙏 {language === 'pb' ? 'ਪੜਾਅ ੫: ਸਮਰਪਣ ਤੇ ਅਰਦਾਸ' : language === 'en' ? 'Step 5: Prayer & Surrender' : 'चरण ५: समर्पण एवं पावन प्रार्थना'}
-                        </span>
-                        <p className={`text-xs ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} leading-relaxed italic opacity-95`}>
+ <div className="mt-2 p-2.5 rounded-xl bg-purple-500/5 dark:bg-purple-950/20 border border-purple-500/15 space-y-1">
+ <span className="text-[0.6875rem] font-bold text-purple-700 dark:text-purple-300 font-serif block">
+                          {language === 'pb' ? 'ਪੜਾਅ ੫: ਸਮਰਪਣ ਤੇ ਅਰਦਾਸ' : language === 'en' ? 'Step 5: Prayer & Surrender' : 'चरण ५: समर्पण एवं पावन प्रार्थना'}
+ </span>
+ <p className={`text-xs ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} leading-relaxed italic opacity-95`}>
                           {verse.samarpanPrayer[language] || verse.samarpanPrayer.hi}
-                        </p>
-                      </div>
+ </p>
+ </div>
                     )}
 
                     {/* Spiritual Essence / Marm Note */}
                     {verse.spiritualEssence && !verse.contemplation && (verse.spiritualEssence[language] || verse.spiritualEssence.hi) && (
-                      <div
+ <div
                         style={{
                           backgroundColor: themeStyle.highlight,
                           borderColor: themeStyle.border,
                         }}
                         className="mt-3 p-3 rounded-xl border flex items-start gap-2"
                       >
-                        <Sparkles className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                        <div>
-                          <span className="text-[0.6875rem] font-bold text-amber-700 font-serif block">
+ <Sparkles className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+ <div>
+ <span className="text-[0.6875rem] font-bold text-amber-700 font-serif block">
                             {t.spiritualEssenceLabel}
-                          </span>
-                          <p className={`text-xs ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} leading-relaxed italic opacity-90`}>
+ </span>
+ <p className={`text-xs ${fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif'} leading-relaxed italic opacity-90`}>
                             {deriveDistinctSpiritualEssence(
                               verse.lines?.hi?.join(' ') || '',
                               verse.bhavarth?.hi || '',
                               verse.spiritualEssence[language] || verse.spiritualEssence.hi,
                               language
                             )}
-                          </p>
-                        </div>
-                      </div>
+ </p>
+ </div>
+ </div>
                     )}
-                  </div>
+ </div>
                 )}
 
                 {idx < paginatedVerses.length - 1 && (
-                  <div className="mt-4 flex items-center justify-center text-amber-600/55 text-xs select-none" aria-hidden="true">
+ <div className="mt-4 flex items-center justify-center text-amber-600/55 text-xs select-none" aria-hidden="true">
                     ✦
-                  </div>
+ </div>
                 )}
-              </div>
+ </div>
             );
           })}
-          <PaginationControls
+ <PaginationControls
             currentPage={currentPage}
             totalPages={totalPages}
             totalItems={filteredVerses.length}
@@ -5444,83 +5444,83 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
             onPageChange={handleGranthPageChange}
             language={language}
           />
-          </>
+ </>
         )}
-        </div>
+ </div>
       )}
 
       {/* Chapter Swadhyay Completion Blessing Banner Trigger */}
       {currentChapter && (
-        <div
+ <div
           style={{ backgroundColor: themeStyle.highlight, borderColor: themeStyle.border }}
           className="p-4 rounded-2xl border flex flex-col sm:flex-row items-center justify-between gap-3 mt-4 shadow-xs"
         >
-          <div className="text-center sm:text-left space-y-0.5">
-            <p className="text-xs sm:text-sm font-serif font-bold text-[#8B2500] dark:text-amber-200">
-              🌹 {language === 'pb'
+ <div className="text-center sm:text-left space-y-0.5">
+ <p className="text-xs sm:text-sm font-serif font-bold text-[#8B2500] dark:text-amber-200">
+              {language === 'pb'
                 ? 'ਕੀ ਤੁਸੀਂ ਇਸ ਅਧਿਆਏ ਦਾ ਸਵਾਧਿਆਏ ਪੂਰਾ ਕਰ ਲਿਆ ਹੈ?'
                 : language === 'en'
                 ? 'Completed today’s spiritual study of this chapter?'
                 : 'क्या आपने इस अध्याय का पावन स्वाध्याय पूरा किया?'}
-            </p>
-            <p className="text-[0.6875rem] font-serif opacity-80">
+ </p>
+ <p className="text-[0.6875rem] font-serif opacity-80">
               {language === 'pb'
-                ? 'ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ! ਆਸ਼ੀਰਵਾਦ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਬਟਨ ਦਬਾਓ 🙏'
+                ? 'ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ! ਆਸ਼ੀਰਵਾਦ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਬਟਨ ਦਬਾਓ '
                 : language === 'en'
-                ? 'Tap below to receive the chapter completion flower blessing 🙏'
-                : 'पुष्प वर्षा एवं साहेब बंदगी आशीर्वाद प्राप्त करने हेतु नीचे दबाएं 🙏'}
-            </p>
-          </div>
-          <button
+                ? 'Tap below to receive the chapter completion flower blessing '
+                : 'पुष्प वर्षा एवं साहेब बंदगी आशीर्वाद प्राप्त करने हेतु नीचे दबाएं '}
+ </p>
+ </div>
+ <button
             type="button"
             onClick={handleTriggerChapterCompletion}
             className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#8B2500] to-amber-700 hover:from-amber-700 hover:to-[#8B2500] text-white text-xs sm:text-sm font-serif font-bold shadow-sm transition hover:scale-105 active:scale-95 cursor-pointer shrink-0 flex items-center gap-1.5"
           >
-            <Sparkles className="w-4 h-4" />
-            <span>
-              {language === 'pb' ? 'ਸਵਾਧਿਆਏ ਪੂਰਾ ਕਰੋ 🙏' : language === 'en' ? 'Complete Chapter 🙏' : 'स्वाध्याय पूर्ण करें 🙏'}
-            </span>
-          </button>
-        </div>
+ <Sparkles className="w-4 h-4" />
+ <span>
+              {language === 'pb' ? 'ਸਵਾਧਿਆਏ ਪੂਰਾ ਕਰੋ ' : language === 'en' ? 'Complete Chapter ' : 'स्वाध्याय पूर्ण करें '}
+ </span>
+ </button>
+ </div>
       )}
 
       {/* Bottom Chapter Navigation Bar */}
       {currentGranth.chapters.length > 1 && (
-        <div
+ <div
           style={{ backgroundColor: themeStyle.card, borderColor: themeStyle.border }}
           className="p-4 rounded-xl border flex items-center justify-between gap-4 mt-4"
         >
-          <button
+ <button
             id="prev-chapter-btn"
             onClick={handlePrevChapter}
             style={{ borderColor: themeStyle.border }}
             className="min-h-[44px] flex items-center gap-1 px-4 py-2 rounded-xl border hover:bg-black/5 text-xs sm:text-sm font-serif font-bold transition-all cursor-pointer"
           >
-            <ChevronLeft className="w-4 h-4" />
-            <span>{t.prevChapterLabel}</span>
-          </button>
+ <ChevronLeft className="w-4 h-4" />
+ <span>{t.prevChapterLabel}</span>
+ </button>
 
-          <span className="text-xs sm:text-sm font-serif font-semibold opacity-80 text-center">
+ <span className="text-xs sm:text-sm font-serif font-semibold opacity-80 text-center">
             {currentChapter?.chapterNumber} / {currentGranth.chapters.length} {t.chaptersCountLabel}
-          </span>
+ </span>
 
-          <button
+ <button
             id="next-chapter-btn"
             onClick={handleNextChapter}
             style={{ borderColor: themeStyle.border }}
             className="min-h-[44px] flex items-center gap-1 px-4 py-2 rounded-xl border bg-[#8B2500] text-white text-xs sm:text-sm font-serif font-bold hover:bg-amber-700 transition-all shadow-sm cursor-pointer"
           >
-            <span>{t.nextChapterLabel}</span>
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        </div>
+ <span>{t.nextChapterLabel}</span>
+ <ChevronRight className="w-4 h-4" />
+ </button>
+ </div>
       )}
-          </>
+ </>
         )
       )}
 
       {/* Sacred Sandhukkari Glossary Popup Modal */}
-      <SandhukkariGlossaryModal
+ <SandhukkariGlossaryModal
         isOpen={!!selectedGlossaryTerm}
         term={selectedGlossaryTerm}
         onClose={() => setSelectedGlossaryTerm(null)}
@@ -5528,21 +5528,21 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
       />
 
       {/* Chapter Completion Celebration Modal with Flower Bloom Animation */}
-      <FlowerBloomAnimation
+ <FlowerBloomAnimation
         isOpen={showCompletionModal}
         onClose={() => setShowCompletionModal(false)}
         language={language}
         title={
           language === 'pb' ? 'ਅਧਿਆਏ ਸਵਾਧਿਆਇ ਪੂਰਾ ਹੋਇਆ' :
           language === 'en' ? 'Chapter Study Completed' :
-          'अध्याय स्वाध्याय पूर्ण'
+ 'अध्याय स्वाध्याय पूर्ण'
         }
         message={
-          language === 'pb' ? 'ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ! ਅੱਜ ਤੁਸੀਂ ਜੀਵਨ ਦੇ ਇੱਕ ਨਵੇਂ ਸੱਤ ਦਾ ਸਵਾਧਿਆਇ ਪੂਰਾ ਕੀਤਾ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ 🙏' :
-          language === 'en' ? 'Saheb Bandagi Saheb! Today you have completed the study of a new truth of life. Saheb Bandagi Saheb 🙏' :
-          'साहेब बंदगी साहेब! आज आपने जीवन के एक नए सत्य का स्वाध्याय पूरा किया। साहेब बंदगी साहेब 🙏'
+          language === 'pb' ? 'ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ! ਅੱਜ ਤੁਸੀਂ ਜੀਵਨ ਦੇ ਇੱਕ ਨਵੇਂ ਸੱਤ ਦਾ ਸਵਾਧਿਆਇ ਪੂਰਾ ਕੀਤਾ। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ' :
+          language === 'en' ? 'Saheb Bandagi Saheb! Today you have completed the study of a new truth of life. Saheb Bandagi Saheb ' :
+ 'साहेब बंदगी साहेब! आज आपने जीवन के एक नए सत्य का स्वाध्याय पूरा किया। साहेब बंदगी साहेब '
         }
       />
-    </div>
+ </div>
   );
 };

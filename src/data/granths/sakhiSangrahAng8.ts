@@ -7,16 +7,16 @@ export const SAKHI_SANGRAH_ANG_8_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'मांगन मरण समान है, तोहि दई मैं सीख।',
-        'कहैं कबीर समुझाय के, मति कोई मांगै भीख।।'
+ 'मांगन मरण समान है, तोहि दई मैं सीख।',
+ 'कहैं कबीर समुझाय के, मति कोई मांगै भीख।।'
       ],
       pb: [
         devanagariToGurmukhi('मांगन मरण समान है, तोहि दई मैं सीख।'),
         devanagariToGurmukhi('कहैं कबीर समुझाय के, मति कोई मांगै भीख।।')
       ],
       en: [
-        'Maangan maran samaan hai, tohi daee main seekh.',
-        'Kahain kabeer samujhaay ke, mati koee maangai bheekh.'
+ 'Maangan maran samaan hai, tohi daee main seekh.',
+ 'Kahain kabeer samujhaay ke, mati koee maangai bheekh.'
       ]
     },
     bhavarth: {
@@ -30,16 +30,16 @@ export const SAKHI_SANGRAH_ANG_8_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'अनमांगा उत्तम कहा, मध्यम मांगि जो लेय।।',
-        'कहैं कबीर निकृष्टि सो, पर घर धरना देय।।'
+ 'अनमांगा उत्तम कहा, मध्यम मांगि जो लेय।।',
+ 'कहैं कबीर निकृष्टि सो, पर घर धरना देय।।'
       ],
       pb: [
         devanagariToGurmukhi('अनमांगा उत्तम कहा, मध्यम मांगि जो लेय।।'),
         devanagariToGurmukhi('कहैं कबीर निकृष्टि सो, पर घर धरना देय।।')
       ],
       en: [
-        'Anamaanga uttam kaha, madhyam maangi jo ley.',
-        'Kahain kabeer nikrishti so, par ghar dharna dey.'
+ 'Anamaanga uttam kaha, madhyam maangi jo ley.',
+ 'Kahain kabeer nikrishti so, par ghar dharna dey.'
       ]
     },
     bhavarth: {
@@ -53,16 +53,16 @@ export const SAKHI_SANGRAH_ANG_8_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'सहज मिलै सो दूध है, मांगि मिलै सो पानि।',
-        'कहैं कबीर वह रक्त है, जामें ऐंचातानि।।'
+ 'सहज मिलै सो दूध है, मांगि मिलै सो पानि।',
+ 'कहैं कबीर वह रक्त है, जामें ऐंचातानि।।'
       ],
       pb: [
         devanagariToGurmukhi('सहज मिलै सो दूध है, मांगि मिलै सो पानि।'),
         devanagariToGurmukhi('कहैं कबीर वह रक्त है, जामें ऐंचातानि।।')
       ],
       en: [
-        'Sahaj milai so doodh hai, maangi milai so paani.',
-        'Kahain kabeer vah rakt hai, jaamen aainchaataani.'
+ 'Sahaj milai so doodh hai, maangi milai so paani.',
+ 'Kahain kabeer vah rakt hai, jaamen aainchaataani.'
       ]
     },
     bhavarth: {
@@ -76,16 +76,16 @@ export const SAKHI_SANGRAH_ANG_8_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'उदर समाता मांग ले, ताको नाहिं दोष।',
-        'कहैं कबीर अधिका गहै, ताकी गति न मोष।।'
+ 'उदर समाता मांग ले, ताको नाहिं दोष।',
+ 'कहैं कबीर अधिका गहै, ताकी गति न मोष।।'
       ],
       pb: [
         devanagariToGurmukhi('उदर समाता मांग ले, ताको नाहिं दोष।'),
         devanagariToGurmukhi('कहैं कबीर अधिका गहै, ताकी गति न मोष।।')
       ],
       en: [
-        'Udar samaata maang ley, taako naahin dosh.',
-        'Kahain kabeer adhika gahai, taakee gati na mosh.'
+ 'Udar samaata maang ley, taako naahin dosh.',
+ 'Kahain kabeer adhika gahai, taakee gati na mosh.'
       ]
     },
     bhavarth: {
@@ -99,16 +99,16 @@ export const SAKHI_SANGRAH_ANG_8_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'आब गया आदर गया, नैनन गया सनेह।',
-        'यह तीनों तबही गये, जबहिं कहा कछु देह ।।'
+ 'आब गया आदर गया, नैनन गया सनेह।',
+ 'यह तीनों तबही गये, जबहिं कहा कछु देह ।।'
       ],
       pb: [
         devanagariToGurmukhi('आब गया आदर गया, नैनन गया सनेह।'),
         devanagariToGurmukhi('यह तीनों तबही गये, जबहिं कहा कछु देह ।।')
       ],
       en: [
-        'Aab gaya aadar gaya, nainan gaya saneh.',
-        'Yah teenon tabhee gaye, jabahin kaha kachhu dey.'
+ 'Aab gaya aadar gaya, nainan gaya saneh.',
+ 'Yah teenon tabhee gaye, jabahin kaha kachhu dey.'
       ]
     },
     bhavarth: {
@@ -122,16 +122,16 @@ export const SAKHI_SANGRAH_ANG_8_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'उदर समाता अन्न ले, तनहि समाता चीर।',
-        'अधिकहिं संग्रह ना करै, तिसका नाम फकीर।।'
+ 'उदर समाता अन्न ले, तनहि समाता चीर।',
+ 'अधिकहिं संग्रह ना करै, तिसका नाम फकीर।।'
       ],
       pb: [
         devanagariToGurmukhi('उदर समाता अन्न ले, तनहि समाता चीर।'),
         devanagariToGurmukhi('अधिकहिं संग्रह ना करै, तिसका नाम फकीर।।')
       ],
       en: [
-        'Udar samaata ann ley, tanahi samaata cheer.',
-        'Adhikahin sangrah na karai, tisaka naam phakeer.'
+ 'Udar samaata ann ley, tanahi samaata cheer.',
+ 'Adhikahin sangrah na karai, tisaka naam phakeer.'
       ]
     },
     bhavarth: {
@@ -145,16 +145,16 @@ export const SAKHI_SANGRAH_ANG_8_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'मांगन गये सो मर रहे, मरै जु मांगन जांहि।',
-        'तिनतें पहले वे मरे, होत करत हैं नाहिं।।'
+ 'मांगन गये सो मर रहे, मरै जु मांगन जांहि।',
+ 'तिनतें पहले वे मरे, होत करत हैं नाहिं।।'
       ],
       pb: [
         devanagariToGurmukhi('मांगन गये सो मर रहे, मरै जु मांगन जांहि।'),
         devanagariToGurmukhi('तिनतें पहले वे मरे, होत करत हैं नाहिं।।')
       ],
       en: [
-        'Maangan gaye so mar rahe, marai ju maangan jaanhi.',
-        'Tinaten pahale ve mare, hot karat hain naahin.'
+ 'Maangan gaye so mar rahe, marai ju maangan jaanhi.',
+ 'Tinaten pahale ve mare, hot karat hain naahin.'
       ]
     },
     bhavarth: {
@@ -168,16 +168,16 @@ export const SAKHI_SANGRAH_ANG_8_VERSES: GranthVerse[] = [
     type: 'sakhi',
     lines: {
       hi: [
-        'अजहूं तेरा सब मिटै, जो मानै गुरु सीख।',
-        'जब लग तू घर में रहे, मति कहं मांगे भीख।।'
+ 'अजहूं तेरा सब मिटै, जो मानै गुरु सीख।',
+ 'जब लग तू घर में रहे, मति कहं मांगे भीख।।'
       ],
       pb: [
         devanagariToGurmukhi('अजहूं तेरा सब मिटै, जो मानै गुरु सीख।'),
         devanagariToGurmukhi('जब लग तू घर में रहे, मति कहं मांगे भीख।।')
       ],
       en: [
-        'Ajahoon tera sab mitai, jo maanai guru seekh.',
-        'Jab lag too ghar mein rahe, mati kahan maange bheekh.'
+ 'Ajahoon tera sab mitai, jo maanai guru seekh.',
+ 'Jab lag too ghar mein rahe, mati kahan maange bheekh.'
       ]
     },
     bhavarth: {

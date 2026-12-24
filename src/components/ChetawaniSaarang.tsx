@@ -38,44 +38,44 @@ export const ChetawaniSaarang: React.FC<ChetawaniSaarangProps> = ({ language, on
   );
 
   return (
-    <div className="space-y-6 animate-fadeIn pb-10">
+ <div className="space-y-6 animate-fadeIn pb-10">
       {/* Header */}
-      <div 
+ <div 
         style={{ background: 'linear-gradient(135deg, #6B1800 0%, #8B2500 60%, #9A3412 100%)' }}
         className="p-6 rounded-3xl text-white space-y-2 relative overflow-hidden shadow-lg border border-amber-400/25 backdrop-blur-md"
       >
-        <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 blur-3xl" />
-        <div className="flex items-center gap-3">
-          <ShieldAlert className="w-8 h-8 text-amber-400" />
-          <h2 className="text-2xl font-serif font-black tracking-wide">
+ <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 blur-3xl" />
+ <div className="flex items-center gap-3">
+ <ShieldAlert className="w-8 h-8 text-amber-400" />
+ <h2 className="text-2xl font-serif font-black tracking-wide">
             {language === 'hi' ? 'चेतावनी सारंग' : language === 'pb' ? 'ਚੇਤਾਵਨੀ ਸਾਰੰਗ' : 'Chetavani Essence'}
-          </h2>
-        </div>
-        <p className="text-sm opacity-90 font-serif leading-relaxed max-w-2xl">
+ </h2>
+ </div>
+ <p className="text-sm opacity-90 font-serif leading-relaxed max-w-2xl">
           {language === 'hi' 
             ? 'संसार की नश्वरता और काल के चक्र से सावधान करने वाले १० अति प्रभावशाली दोहों का संग्रह।' 
             : language === 'pb'
             ? 'ਸੰਸਾਰ ਦੀ ਨਾਸ਼ਵਾਨਤਾ ਤੇ ਕਾਲ ਦੇ ਚੱਕਰ ਤੋਂ ਸੁਚੇਤ ਕਰਨ ਵਾਲੇ ੧੦ ਪ੍ਰਭਾਵਸ਼ਾਲੀ ਦੋਹਿਆਂ ਦਾ ਸੰਗ੍ਰਹਿ।'
             : 'A collection of 10 most impactful verses warning against worldly illusions and the cycle of time.'}
-        </p>
-      </div>
+ </p>
+ </div>
 
       {/* Scrollable Cards Container */}
       {sarangVerses.length === 0 ? (
-        <SacredLoader language={language} compact />
+ <SacredLoader language={language} compact />
       ) : (
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+ <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {sarangVerses.map((verse, idx) => {
           const idStr = String(verse.id);
           const sakhiNum = idStr.includes('-v') ? parseInt(idStr.split('-v')[1]) : parseInt(idStr);
           return (
-            <motion.div
+ <motion.div
               key={verse.id}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: idx * 0.08 }}
             >
-              <UnifiedDohaCard
+ <UnifiedDohaCard
                 id={`chetawani-${verse.id}`}
                 verseNumber={sakhiNum}
                 source={{
@@ -91,26 +91,26 @@ export const ChetawaniSaarang: React.FC<ChetawaniSaarangProps> = ({ language, on
                 meaning={verse.bhavarth}
                 language={language}
                 footerExtra={
-                  <>
-                    <button
+ <>
+ <button
                       type="button"
                       onClick={() => onOpenSwadhyay?.(sakhiNum)}
                       style={{ color: theme.sacredMaroon }}
                       className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wider hover:opacity-80 transition-opacity cursor-pointer group/btn"
                     >
-                      <span>{language === 'hi' ? 'गहन स्वाध्याय' : language === 'pb' ? 'ਗਹਿਨ ਸਵਾਧਿਆਏ' : 'Deep Study'}</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform" />
-                    </button>
-                    <Scroll className="w-3.5 h-3.5 text-amber-500/50" />
-                  </>
+ <span>{language === 'hi' ? 'गहन स्वाध्याय' : language === 'pb' ? 'ਗਹਿਨ ਸਵਾਧਿਆਏ' : 'Deep Study'}</span>
+ <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform" />
+ </button>
+ <Scroll className="w-3.5 h-3.5 text-amber-500/50" />
+ </>
                 }
               />
-            </motion.div>
+ </motion.div>
           );
         })}
-      </div>
+ </div>
       )}
 
-    </div>
+ </div>
   );
 };

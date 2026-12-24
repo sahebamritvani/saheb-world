@@ -23,51 +23,51 @@ export const ChaukaAartiStepGuide: React.FC<ChaukaGuideProps> = ({ onClose }) =>
   ];
 
   return (
-    <div className="max-w-4xl mx-auto p-4 sm:p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-700 dark:text-amber-300">
-            <Flame className="w-5 h-5" />
-          </div>
-          <div>
-            <h1 className="text-lg sm:text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="max-w-4xl mx-auto p-4 sm:p-6 space-y-6">
+ <div className="flex items-center justify-between">
+ <div className="flex items-center gap-3">
+ <div className="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-700 dark:text-amber-300">
+ <Flame className="w-5 h-5" />
+ </div>
+ <div>
+ <h1 className="text-lg sm:text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
               {language === 'pb' ? 'ਚੌਕਾ-ਆਰਤੀ ਤੇ ਪੂਜਾ-ਵਿਧੀ ਚਰਣਬੱਧ ਪ੍ਰਸ਼ਿਕਸ਼ਕ' : language === 'en' ? 'Chauka-Aarti Step-by-Step Guide' : 'चौका-आरती एवं पूजा-विधि चरणबद्ध प्रशिक्षक'}
-            </h1>
-            <p className="text-xs font-serif opacity-80">
+ </h1>
+ <p className="text-xs font-serif opacity-80">
               {language === 'pb' ? 'ਪਾਰੰਪਰਿਕ ਚੌਕਾ ਆਰਤੀ ਦੀ ਤਿਆਰੀ, ਸਮੱਗਰੀ ਤੇ ਵਿਧੀ' : language === 'en' ? 'Traditional step-by-step instructions for Chauka Aarti preparation and execution' : 'चौका-आरती की पारंपरिक तैयारी, सामग्री सूची एवं चरणबद्ध अनुष्ठान विधि'}
-            </p>
-          </div>
-        </div>
+ </p>
+ </div>
+ </div>
         {onClose && (
-          <button
+ <button
             onClick={onClose}
             className="px-3 py-1.5 rounded-xl border text-xs font-bold font-serif flex items-center gap-1.5 hover:bg-amber-500/10 cursor-pointer"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>वापस</span>
-          </button>
+ <ArrowLeft className="w-4 h-4" />
+ <span>वापस</span>
+ </button>
         )}
-      </div>
+ </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {steps.map((st, i) => (
-          <div
+ <div
             key={i}
             className="p-5 rounded-2xl border-2 space-y-2 shadow-xs"
             style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
           >
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/20 text-amber-900 dark:text-amber-200">
+ <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/20 text-amber-900 dark:text-amber-200">
               {st.step}
-            </span>
-            <h2 className="text-sm font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ </span>
+ <h2 className="text-sm font-black font-serif" style={{ color: theme.sacredMaroon }}>
               {st.title}
-            </h2>
-            <p className="text-xs font-serif leading-relaxed opacity-90" style={{ color: theme.textPrimary }}>
+ </h2>
+ <p className="text-xs font-serif leading-relaxed opacity-90" style={{ color: theme.textPrimary }}>
               {st.desc}
-            </p>
-          </div>
+ </p>
+ </div>
         ))}
-      </div>
-    </div>
+ </div>
+ </div>
   );
 };

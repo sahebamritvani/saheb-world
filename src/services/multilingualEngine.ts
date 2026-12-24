@@ -52,55 +52,55 @@ export interface InputGranthPayload {
 // ----------------------------------------------------------------------------
 const DEV_TO_GUR_CHARS: Record<string, string> = {
   // Vowels
-  'अ': 'ਅ', 'आ': 'ਆ', 'इ': 'ਇ', 'ई': 'ਈ', 'उ': 'ਉ', 'ऊ': 'ਊ', 'ऋ': 'ਰਿ',
-  'ए': 'ਏ', 'ऐ': 'ਐ', 'ओ': 'ਓ', 'औ': 'ਔ',
+ 'अ': 'ਅ', 'आ': 'ਆ', 'इ': 'ਇ', 'ई': 'ਈ', 'उ': 'ਉ', 'ऊ': 'ਊ', 'ऋ': 'ਰਿ',
+ 'ए': 'ਏ', 'ऐ': 'ਐ', 'ओ': 'ਓ', 'औ': 'ਔ',
   
   // Consonants
-  'क': 'ਕ', 'ख': 'ਖ', 'ग': 'ਗ', 'घ': 'ਘ', 'ङ': 'ਙ',
-  'च': 'ਚ', 'छ': 'ਛ', 'ज': 'ਜ', 'ਝ': 'ਝ', 'ञ': 'ਞ',
-  'ट': 'ਟ', 'ठ': 'ਠ', 'ड': 'ਡ', 'ढ': 'ਢ', 'ण': 'ਣ',
-  'त': 'ਤ', 'थ': 'ਥ', 'द': 'ਦ', 'ध': 'ਧ', 'न': 'ਨ',
-  'प': 'ਪ', 'फ': 'ਫ', 'ब': 'ਬ', 'भ': 'ਭ', 'म': 'ਮ',
-  'य': 'ਯ', 'र': 'ਰ', 'ल': 'ਲ', 'व': 'ਵ', 'श': 'ਸ਼',
-  'ष': 'ਸ਼', 'स': 'ਸ', 'ह': 'ਹ',
-  'क़': 'ਕ਼', 'ख़': 'ਖ਼', 'ग़': 'ਗ਼', 'ज़': 'ਜ਼', 'ड़': 'ੜ', 'ढ़': 'ਢ', 'फ़': 'ਫ਼',
+ 'क': 'ਕ', 'ख': 'ਖ', 'ग': 'ਗ', 'घ': 'ਘ', 'ङ': 'ਙ',
+ 'च': 'ਚ', 'छ': 'ਛ', 'ज': 'ਜ', 'ਝ': 'ਝ', 'ञ': 'ਞ',
+ 'ट': 'ਟ', 'ठ': 'ਠ', 'ड': 'ਡ', 'ढ': 'ਢ', 'ण': 'ਣ',
+ 'त': 'ਤ', 'थ': 'ਥ', 'द': 'ਦ', 'ध': 'ਧ', 'न': 'ਨ',
+ 'प': 'ਪ', 'फ': 'ਫ', 'ब': 'ਬ', 'भ': 'ਭ', 'म': 'ਮ',
+ 'य': 'ਯ', 'र': 'ਰ', 'ल': 'ਲ', 'व': 'ਵ', 'श': 'ਸ਼',
+ 'ष': 'ਸ਼', 'स': 'ਸ', 'ह': 'ਹ',
+ 'क़': 'ਕ਼', 'ख़': 'ਖ਼', 'ग़': 'ਗ਼', 'ज़': 'ਜ਼', 'ड़': 'ੜ', 'ढ़': 'ਢ', 'फ़': 'ਫ਼',
 
   // Conjuncts
-  'क्ष': 'ਕਸ਼', 'त्र': 'ਤ੍ਰ', 'ज्ञ': 'ਗ੍ਯ', 'श्र': 'ਸ਼੍ਰ',
+ 'क्ष': 'ਕਸ਼', 'त्र': 'ਤ੍ਰ', 'ज्ञ': 'ਗ੍ਯ', 'श्र': 'ਸ਼੍ਰ',
 
   // Matras
-  'ा': 'ਾ', 'ि': 'ਿ', 'ी': 'ੀ', 'ु': 'ੁ', 'ू': 'ੂ', 'ृ': '੍ਰਿ',
-  'े': 'ੇ', 'ै': 'ੈ', 'ो': 'ੋ', 'ौ': 'ੌ', 'ॉ': 'ੌ', 'ॅ': 'ੇ',
+ 'ा': 'ਾ', 'ि': 'ਿ', 'ी': 'ੀ', 'ु': 'ੁ', 'ू': 'ੂ', 'ृ': '੍ਰਿ',
+ 'े': 'ੇ', 'ै': 'ੈ', 'ो': 'ੋ', 'ौ': 'ੌ', 'ॉ': 'ੌ', 'ॅ': 'ੇ',
 
   // Modifiers
-  'ं': 'ਂ', 'ँ': 'ਂ', 'ः': 'ਃ', '्': '', '़': '', 'ऽ': '',
+ 'ं': 'ਂ', 'ँ': 'ਂ', 'ः': 'ਃ', '्': '', '़': '', 'ऽ': '',
 
   // Numerals
-  '०': '੦', '१': '੧', '२': '੨', '३': '੩', '४': '੪',
-  '५': '੫', '६': '੬', '७': '੭', '८': '੮', '९': '੯',
+ '०': '੦', '१': '੧', '२': '੨', '३': '੩', '४': '੪',
+ '५': '੫', '६': '੬', '७': '੭', '८': '੮', '९': '੯',
 
   // Punctuation
-  '।': '।', '॥': '॥'
+ '।': '।', '॥': '॥'
 };
 
 // ----------------------------------------------------------------------------
 // 2. DEVANAGARI TO ROMAN PHONETIC TRANSLITERATION ENGINE
 // ----------------------------------------------------------------------------
 const DEV_TO_ROMAN_MAP: Record<string, string> = {
-  'अ': 'a', 'आ': 'aa', 'इ': 'i', 'ई': 'ee', 'उ': 'u', 'ऊ': 'oo', 'ऋ': 'ri',
-  'ए': 'e', 'ऐ': 'ai', 'ओ': 'o', 'औ': 'au',
-  'क': 'ka', 'ख': 'kha', 'ग': 'ga', 'घ': 'gha', 'ङ': 'nga',
-  'च': 'cha', 'छ': 'chha', 'ज': 'ja', 'झ': 'jha', 'ञ': 'nya',
-  'ट': 'ta', 'ठ': 'tha', 'ड': 'da', 'ढ': 'dha', 'ण': 'na',
-  'त': 'ta', 'थ': 'tha', 'द': 'da', 'ध': 'dha', 'न': 'na',
-  'प': 'pa', 'फ': 'pha', 'ब': 'ba', 'भ': 'bha', 'म': 'ma',
-  'य': 'ya', 'र': 'ra', 'ल': 'la', 'व': 'va', 'श': 'sha',
-  'ष': 'sha', 'स': 'sa', 'ह': 'ha', 'ड़': 'ra', 'ढ़': 'rha', 'क़': 'qa',
-  'ख़': 'kha', 'ग़': 'gha', 'ज़': 'za', 'फ़': 'fa',
+ 'अ': 'a', 'आ': 'aa', 'इ': 'i', 'ई': 'ee', 'उ': 'u', 'ऊ': 'oo', 'ऋ': 'ri',
+ 'ए': 'e', 'ऐ': 'ai', 'ओ': 'o', 'औ': 'au',
+ 'क': 'ka', 'ख': 'kha', 'ग': 'ga', 'घ': 'gha', 'ङ': 'nga',
+ 'च': 'cha', 'छ': 'chha', 'ज': 'ja', 'झ': 'jha', 'ञ': 'nya',
+ 'ट': 'ta', 'ठ': 'tha', 'ड': 'da', 'ढ': 'dha', 'ण': 'na',
+ 'त': 'ta', 'थ': 'tha', 'द': 'da', 'ध': 'dha', 'न': 'na',
+ 'प': 'pa', 'फ': 'pha', 'ब': 'ba', 'भ': 'bha', 'म': 'ma',
+ 'य': 'ya', 'र': 'ra', 'ल': 'la', 'व': 'va', 'श': 'sha',
+ 'ष': 'sha', 'स': 'sa', 'ह': 'ha', 'ड़': 'ra', 'ढ़': 'rha', 'क़': 'qa',
+ 'ख़': 'kha', 'ग़': 'gha', 'ज़': 'za', 'फ़': 'fa',
   
-  'ा': 'aa', 'ि': 'i', 'ी': 'ee', 'ु': 'u', 'ू': 'oo', 'ृ': 'ri',
-  'े': 'e', 'ै': 'ai', 'ो': 'o', 'ौ': 'au', 'ं': 'n', 'ँ': 'n', 'ः': 'h',
-  '।': ' | ', '॥': ' || '
+ 'ा': 'aa', 'ि': 'i', 'ी': 'ee', 'ु': 'u', 'ू': 'oo', 'ृ': 'ri',
+ 'े': 'e', 'ै': 'ai', 'ो': 'o', 'ौ': 'au', 'ं': 'n', 'ँ': 'n', 'ः': 'h',
+ '।': ' | ', '॥': ' || '
 };
 
 // ----------------------------------------------------------------------------
@@ -114,46 +114,46 @@ interface MysticalEntry {
 }
 
 const SPIRITUAL_LEXICON: Record<string, MysticalEntry> = {
-  'सत्यनाम': { gurmukhi: 'ਸਤਯਨਾਮ', roman: 'Satyanaam', enConcept: 'The Eternal Truth Name / Supreme Primordial Vibration', punjabiMeaning: 'ਅਕਾਲ ਪੁਰਖ ਦਾ ਸਦੀਵੀ ਤੇ ਸੱਚਾ ਨਾਮ' },
-  'सतनाम': { gurmukhi: 'ਸਤਯਨਾਮ', roman: 'Satyanaam', enConcept: 'The True Holy Name', punjabiMeaning: 'ਸਤਿ ਸਰੂਪ ਨਾਮ' },
-  'सतगुरु': { gurmukhi: 'ਸਤਗੁਰੂ', roman: 'Satguru', enConcept: 'True Spiritual Master / Divine Guide', punjabiMeaning: 'ਪੂਰਨ ਸੱਚਾ ਗੁਰੂ' },
-  'सद्गुरु': { gurmukhi: 'ਸਤਗੁਰੂ', roman: 'Satguru', enConcept: 'Supreme Divine Enlightener', punjabiMeaning: 'ਪਰਮ ਸਤਗੁਰੂ' },
-  'साहेब': { gurmukhi: 'ਸਾਹੇਬ', roman: 'Saheb', enConcept: 'The Sovereign Divine Lord', punjabiMeaning: 'ਮਾਲਕ / ਸੁਆਮੀ' },
-  'कबीर': { gurmukhi: 'ਕਬੀਰ', roman: 'Kabir', enConcept: 'The Infinite Divine Light / Satguru Kabir Saheb', punjabiMeaning: 'ਪਰਮ ਚੇਤਨਾ / ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ' },
-  'गगन': { gurmukhi: 'ਗਗਨ', roman: 'Gagan', enConcept: 'Spiritual Sky / High Consciousness Realm / Trikuti', punjabiMeaning: 'ਅੰਦਰੂਨੀ ਆਕਾਸ਼ / ਦਸਮ ਦੁਆਰ' },
-  'अनामी': { gurmukhi: 'ਅਨਾਮੀ', roman: 'Anaami', enConcept: 'The Nameless Supreme Abode / Anami Lok', punjabiMeaning: 'ਨਾਮ-ਰੂਪ ਤੋਂ ਰਹਿਤ ਪਰਮ ਧਾਮ' },
-  'सुरति': { gurmukhi: 'ਸੁਰਤਿ', roman: 'Surati', enConcept: 'Attentive Soul Consciousness / Inner Hearing', punjabiMeaning: 'ਆਤਮਿਕ ਸੁਰਤ / ਚੇਤਨਾ' },
-  'सुरत': { gurmukhi: 'ਸੁਰਤ', roman: 'Surat', enConcept: 'Soul Consciousness', punjabiMeaning: 'ਅੰਤਰਮੁਖੀ ਧਿਆਨ' },
-  'निरत': { gurmukhi: 'ਨਿਰਤ', roman: 'Nirat', enConcept: 'Discerning Inner Vision / Soul Sight', punjabiMeaning: 'ਅੰਦਰੂਨੀ ਪਰਖ / ਦ੍ਰਿਸ਼ਟੀ' },
-  'निरंजन': { gurmukhi: 'ਨਿਰੰਜਨ', roman: 'Niranjan', enConcept: 'Cosmic Illusion Matrix / Universal Mind Kaal', punjabiMeaning: 'ਮਾਇਆ ਦਾ ਪ੍ਰਧਾਨ / ਕਾਲ ਨਿਰੰਜਨ' },
-  'सुषुम्ना': { gurmukhi: 'ਸੁਖਮਨਾ', roman: 'Sushumna', enConcept: 'Central Divine Energy Channel / Sukhmana', punjabiMeaning: 'ਮੱਧ ਦਾ ਨਾੜੀ ਮਾਰਗ / ਸੁਖਮਨਾ' },
-  'इड़ा': { gurmukhi: 'ਇੰਙਲਾ', roman: 'Ida', enConcept: 'Left Subtle Energy Channel (Moon/Chandra)', punjabiMeaning: 'ਚੰਦਰ ਨਾੜੀ' },
-  'पिंगला': { gurmukhi: 'ਪਿੰਗਲਾ', roman: 'Pingala', enConcept: 'Right Subtle Energy Channel (Sun/Surya)', punjabiMeaning: 'ਸੂਰਜ ਨਾੜੀ' },
-  'त्रिवेणी': { gurmukhi: 'ਤ੍ਰਿਬੇਣੀ', roman: 'Triveni', enConcept: 'Sacred Confluence of Ida, Pingala & Sushumna in Trikuti', punjabiMeaning: 'ਤਿੰਨਾਂ ਨਾੜੀਆਂ ਦਾ ਸੰਗਮ' },
-  'हंसा': { gurmukhi: 'ਹੰਸਾ', roman: 'Hansa', enConcept: 'Pure Awakened Soul / Hans Soul', punjabiMeaning: 'ਮੁਕਤ ਪਵਿੱਤਰ ਆਤਮਾ' },
-  'हंस': { gurmukhi: 'ਹੰਸ', roman: 'Hans', enConcept: 'Pure Divine Soul', punjabiMeaning: 'ਨਿਰਮਲ ਆਤਮਾ' },
-  'अमृत': { gurmukhi: 'ਅੰਮ੍ਰਿਤ', roman: 'Amrit', enConcept: 'Divine Nectar of Immortality', punjabiMeaning: 'ਆਤਮਿਕ ਰਸ / ਅਮਰ ਨਾਮ' },
-  'शून्य': { gurmukhi: 'ਸੁੰਨ', roman: 'Shunya', enConcept: 'The Void of Absolute Silence / Sunn Samadhi', punjabiMeaning: 'ਨਿਰਵਿਕਲਪ ਸੁੰਨ ਸਮਾਧੀ' },
-  'सहज': { gurmukhi: 'ਸਹਜ', roman: 'Sahaj', enConcept: 'Spontaneous Spiritual Equilibrium', punjabiMeaning: 'ਸੁਭਾਵਿਕ ਆਤਮਿਕ ਅਵਸਥਾ' },
-  'समाधि': { gurmukhi: 'ਸਮਾਧੀ', roman: 'Samadhi', enConcept: 'Deep Meditative Union / Divine Absorption', punjabiMeaning: 'ਪਰਮ ਲੀਨਤਾ' },
-  'बीजक': { gurmukhi: 'ਬੀਜਕ', roman: 'Beejak', enConcept: 'The Sacred Seed Scripture of Truth / Secret Charter', punjabiMeaning: 'ਗੂੜ੍ਹ ਅਧਿਆਤਮਕ ਖਜ਼ਾਨਾ' },
-  'रमैनी': { gurmukhi: 'ਰਮੈਣੀ', roman: 'Ramaini', enConcept: 'Cosmic Ramaini Verses (Universal Revelations)', punjabiMeaning: 'ਬ੍ਰਹਿਮੰਡੀ ਬਾਣੀ' },
-  'सबद': { gurmukhi: 'ਸ਼ਬਦ', roman: 'Shabad', enConcept: 'The Eternal Word / Divine Melodic Vibration', punjabiMeaning: 'ਅਨਹਦ ਸ਼ਬਦ' },
-  'साखी': { gurmukhi: 'ਸਾਖੀ', roman: 'Sakhi', enConcept: 'Eyewitness Spiritual Testimony / Epigram', punjabiMeaning: 'ਸਾਖੀ / ਸਿੱਖਿਆ' },
-  'उलटबांसी': { gurmukhi: 'ਉਲਟਬਾਂਸੀ', roman: 'Ulatbansi', enConcept: 'Paradoxical Inverted Mystic Allegory', punjabiMeaning: 'ਰਹੱਸਮਈ ਉਲਟ ਬਾਣੀ' },
-  'उलटबांसियां': { gurmukhi: 'ਉਲਟਬਾਂਸੀਆਂ', roman: 'Ulatbansian', enConcept: 'Paradoxical Esoteric Mystic Poems', punjabiMeaning: 'ਉਲਟਬਾਂਸੀਆਂ / ਗੂੜ੍ਹ ਬੁਝਾਰਤਾਂ' },
-  'संसार': { gurmukhi: 'ਸੰਸਾਰ', roman: 'Sansaar', enConcept: 'Transient World / Material Realm', punjabiMeaning: 'ਜਗਤ / ਭਵਸਾਗਰ' },
-  'माया': { gurmukhi: 'ਮਾਇਆ', roman: 'Maya', enConcept: 'Cosmic Illusion / Deceptive Energy', punjabiMeaning: 'ਭਰਮਾਊ ਮਾਇਆ' },
-  'काल': { gurmukhi: 'ਕਾਲ', roman: 'Kaal', enConcept: 'Time, Death and Karmic Force', punjabiMeaning: 'ਸਮਾਂ ਤੇ ਕਾਲ ਚੱਕਰ' },
-  'मुक्ति': { gurmukhi: 'ਮੁਕਤੀ', roman: 'Mukti', enConcept: 'Liberation from Transmigration / Salvation', punjabiMeaning: 'ਮੁਕਤੀ / ਛੁਟਕਾਰਾ' },
-  'मोक्ष': { gurmukhi: 'ਮੋਖ', roman: 'Moksha', enConcept: 'Supreme Eternal Liberation', punjabiMeaning: 'ਪਰਮ ਪਦ' },
-  'सत्यलोक': { gurmukhi: 'ਸਤਿਲੋਕ', roman: 'Satlok', enConcept: 'The Imperishable Realm of Truth (Satlok)', punjabiMeaning: 'ਅਮਰ ਧਾਮ / ਸੱਚਖੰਡ' },
-  'ज्ञान': { gurmukhi: 'ਗਿਆਨ', roman: 'Gyan', enConcept: 'Divine Spiritual Knowledge & Realization', punjabiMeaning: 'ਆਤਮ ਗਿਆਨ' },
-  'भक्ति': { gurmukhi: 'ਭਗਤੀ', roman: 'Bhakti', enConcept: 'Pure Unconditional Devotion to Satguru', punjabiMeaning: 'ਪ੍ਰੇਮਾ-ਭਗਤੀ' },
-  'आरती': { gurmukhi: 'ਆਰਤੀ', roman: 'Aarti', enConcept: 'Inner Cosmic Adoration & Illumination', punjabiMeaning: 'ਅੰਦਰੂਨੀ ਆਰਤੀ' },
-  'नितनेम': { gurmukhi: 'ਨਿਤਨੇਮ', roman: 'Nitnem', enConcept: 'Daily Sacred Spiritual Practice / Liturgy', punjabiMeaning: 'ਰੋਜ਼ਾਨਾ ਪਾਠ ਤੇ ਸਿਮਰਨ' },
-  'प्रेम': { gurmukhi: 'ਪ੍ਰੇਮ', roman: 'Prem', enConcept: 'Divine Transcendent Love', punjabiMeaning: 'ਪਵਿੱਤਰ ਪ੍ਰੇਮ' },
-  'नेत्र': { gurmukhi: 'ਨੇਤਰ', roman: 'Netra', enConcept: 'Inner Spiritual Eye / Third Eye', punjabiMeaning: 'ਅੰਦਰੂਨੀ ਅੱਖ' }
+ 'सत्यनाम': { gurmukhi: 'ਸਤਯਨਾਮ', roman: 'Satyanaam', enConcept: 'The Eternal Truth Name / Supreme Primordial Vibration', punjabiMeaning: 'ਅਕਾਲ ਪੁਰਖ ਦਾ ਸਦੀਵੀ ਤੇ ਸੱਚਾ ਨਾਮ' },
+ 'सतनाम': { gurmukhi: 'ਸਤਯਨਾਮ', roman: 'Satyanaam', enConcept: 'The True Holy Name', punjabiMeaning: 'ਸਤਿ ਸਰੂਪ ਨਾਮ' },
+ 'सतगुरु': { gurmukhi: 'ਸਤਗੁਰੂ', roman: 'Satguru', enConcept: 'True Spiritual Master / Divine Guide', punjabiMeaning: 'ਪੂਰਨ ਸੱਚਾ ਗੁਰੂ' },
+ 'सद्गुरु': { gurmukhi: 'ਸਤਗੁਰੂ', roman: 'Satguru', enConcept: 'Supreme Divine Enlightener', punjabiMeaning: 'ਪਰਮ ਸਤਗੁਰੂ' },
+ 'साहेब': { gurmukhi: 'ਸਾਹੇਬ', roman: 'Saheb', enConcept: 'The Sovereign Divine Lord', punjabiMeaning: 'ਮਾਲਕ / ਸੁਆਮੀ' },
+ 'कबीर': { gurmukhi: 'ਕਬੀਰ', roman: 'Kabir', enConcept: 'The Infinite Divine Light / Satguru Kabir Saheb', punjabiMeaning: 'ਪਰਮ ਚੇਤਨਾ / ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ' },
+ 'गगन': { gurmukhi: 'ਗਗਨ', roman: 'Gagan', enConcept: 'Spiritual Sky / High Consciousness Realm / Trikuti', punjabiMeaning: 'ਅੰਦਰੂਨੀ ਆਕਾਸ਼ / ਦਸਮ ਦੁਆਰ' },
+ 'अनामी': { gurmukhi: 'ਅਨਾਮੀ', roman: 'Anaami', enConcept: 'The Nameless Supreme Abode / Anami Lok', punjabiMeaning: 'ਨਾਮ-ਰੂਪ ਤੋਂ ਰਹਿਤ ਪਰਮ ਧਾਮ' },
+ 'सुरति': { gurmukhi: 'ਸੁਰਤਿ', roman: 'Surati', enConcept: 'Attentive Soul Consciousness / Inner Hearing', punjabiMeaning: 'ਆਤਮਿਕ ਸੁਰਤ / ਚੇਤਨਾ' },
+ 'सुरत': { gurmukhi: 'ਸੁਰਤ', roman: 'Surat', enConcept: 'Soul Consciousness', punjabiMeaning: 'ਅੰਤਰਮੁਖੀ ਧਿਆਨ' },
+ 'निरत': { gurmukhi: 'ਨਿਰਤ', roman: 'Nirat', enConcept: 'Discerning Inner Vision / Soul Sight', punjabiMeaning: 'ਅੰਦਰੂਨੀ ਪਰਖ / ਦ੍ਰਿਸ਼ਟੀ' },
+ 'निरंजन': { gurmukhi: 'ਨਿਰੰਜਨ', roman: 'Niranjan', enConcept: 'Cosmic Illusion Matrix / Universal Mind Kaal', punjabiMeaning: 'ਮਾਇਆ ਦਾ ਪ੍ਰਧਾਨ / ਕਾਲ ਨਿਰੰਜਨ' },
+ 'सुषुम्ना': { gurmukhi: 'ਸੁਖਮਨਾ', roman: 'Sushumna', enConcept: 'Central Divine Energy Channel / Sukhmana', punjabiMeaning: 'ਮੱਧ ਦਾ ਨਾੜੀ ਮਾਰਗ / ਸੁਖਮਨਾ' },
+ 'इड़ा': { gurmukhi: 'ਇੰਙਲਾ', roman: 'Ida', enConcept: 'Left Subtle Energy Channel (Moon/Chandra)', punjabiMeaning: 'ਚੰਦਰ ਨਾੜੀ' },
+ 'पिंगला': { gurmukhi: 'ਪਿੰਗਲਾ', roman: 'Pingala', enConcept: 'Right Subtle Energy Channel (Sun/Surya)', punjabiMeaning: 'ਸੂਰਜ ਨਾੜੀ' },
+ 'त्रिवेणी': { gurmukhi: 'ਤ੍ਰਿਬੇਣੀ', roman: 'Triveni', enConcept: 'Sacred Confluence of Ida, Pingala & Sushumna in Trikuti', punjabiMeaning: 'ਤਿੰਨਾਂ ਨਾੜੀਆਂ ਦਾ ਸੰਗਮ' },
+ 'हंसा': { gurmukhi: 'ਹੰਸਾ', roman: 'Hansa', enConcept: 'Pure Awakened Soul / Hans Soul', punjabiMeaning: 'ਮੁਕਤ ਪਵਿੱਤਰ ਆਤਮਾ' },
+ 'हंस': { gurmukhi: 'ਹੰਸ', roman: 'Hans', enConcept: 'Pure Divine Soul', punjabiMeaning: 'ਨਿਰਮਲ ਆਤਮਾ' },
+ 'अमृत': { gurmukhi: 'ਅੰਮ੍ਰਿਤ', roman: 'Amrit', enConcept: 'Divine Nectar of Immortality', punjabiMeaning: 'ਆਤਮਿਕ ਰਸ / ਅਮਰ ਨਾਮ' },
+ 'शून्य': { gurmukhi: 'ਸੁੰਨ', roman: 'Shunya', enConcept: 'The Void of Absolute Silence / Sunn Samadhi', punjabiMeaning: 'ਨਿਰਵਿਕਲਪ ਸੁੰਨ ਸਮਾਧੀ' },
+ 'सहज': { gurmukhi: 'ਸਹਜ', roman: 'Sahaj', enConcept: 'Spontaneous Spiritual Equilibrium', punjabiMeaning: 'ਸੁਭਾਵਿਕ ਆਤਮਿਕ ਅਵਸਥਾ' },
+ 'समाधि': { gurmukhi: 'ਸਮਾਧੀ', roman: 'Samadhi', enConcept: 'Deep Meditative Union / Divine Absorption', punjabiMeaning: 'ਪਰਮ ਲੀਨਤਾ' },
+ 'बीजक': { gurmukhi: 'ਬੀਜਕ', roman: 'Beejak', enConcept: 'The Sacred Seed Scripture of Truth / Secret Charter', punjabiMeaning: 'ਗੂੜ੍ਹ ਅਧਿਆਤਮਕ ਖਜ਼ਾਨਾ' },
+ 'रमैनी': { gurmukhi: 'ਰਮੈਣੀ', roman: 'Ramaini', enConcept: 'Cosmic Ramaini Verses (Universal Revelations)', punjabiMeaning: 'ਬ੍ਰਹਿਮੰਡੀ ਬਾਣੀ' },
+ 'सबद': { gurmukhi: 'ਸ਼ਬਦ', roman: 'Shabad', enConcept: 'The Eternal Word / Divine Melodic Vibration', punjabiMeaning: 'ਅਨਹਦ ਸ਼ਬਦ' },
+ 'साखी': { gurmukhi: 'ਸਾਖੀ', roman: 'Sakhi', enConcept: 'Eyewitness Spiritual Testimony / Epigram', punjabiMeaning: 'ਸਾਖੀ / ਸਿੱਖਿਆ' },
+ 'उलटबांसी': { gurmukhi: 'ਉਲਟਬਾਂਸੀ', roman: 'Ulatbansi', enConcept: 'Paradoxical Inverted Mystic Allegory', punjabiMeaning: 'ਰਹੱਸਮਈ ਉਲਟ ਬਾਣੀ' },
+ 'उलटबांसियां': { gurmukhi: 'ਉਲਟਬਾਂਸੀਆਂ', roman: 'Ulatbansian', enConcept: 'Paradoxical Esoteric Mystic Poems', punjabiMeaning: 'ਉਲਟਬਾਂਸੀਆਂ / ਗੂੜ੍ਹ ਬੁਝਾਰਤਾਂ' },
+ 'संसार': { gurmukhi: 'ਸੰਸਾਰ', roman: 'Sansaar', enConcept: 'Transient World / Material Realm', punjabiMeaning: 'ਜਗਤ / ਭਵਸਾਗਰ' },
+ 'माया': { gurmukhi: 'ਮਾਇਆ', roman: 'Maya', enConcept: 'Cosmic Illusion / Deceptive Energy', punjabiMeaning: 'ਭਰਮਾਊ ਮਾਇਆ' },
+ 'काल': { gurmukhi: 'ਕਾਲ', roman: 'Kaal', enConcept: 'Time, Death and Karmic Force', punjabiMeaning: 'ਸਮਾਂ ਤੇ ਕਾਲ ਚੱਕਰ' },
+ 'मुक्ति': { gurmukhi: 'ਮੁਕਤੀ', roman: 'Mukti', enConcept: 'Liberation from Transmigration / Salvation', punjabiMeaning: 'ਮੁਕਤੀ / ਛੁਟਕਾਰਾ' },
+ 'मोक्ष': { gurmukhi: 'ਮੋਖ', roman: 'Moksha', enConcept: 'Supreme Eternal Liberation', punjabiMeaning: 'ਪਰਮ ਪਦ' },
+ 'सत्यलोक': { gurmukhi: 'ਸਤਿਲੋਕ', roman: 'Satlok', enConcept: 'The Imperishable Realm of Truth (Satlok)', punjabiMeaning: 'ਅਮਰ ਧਾਮ / ਸੱਚਖੰਡ' },
+ 'ज्ञान': { gurmukhi: 'ਗਿਆਨ', roman: 'Gyan', enConcept: 'Divine Spiritual Knowledge & Realization', punjabiMeaning: 'ਆਤਮ ਗਿਆਨ' },
+ 'भक्ति': { gurmukhi: 'ਭਗਤੀ', roman: 'Bhakti', enConcept: 'Pure Unconditional Devotion to Satguru', punjabiMeaning: 'ਪ੍ਰੇਮਾ-ਭਗਤੀ' },
+ 'आरती': { gurmukhi: 'ਆਰਤੀ', roman: 'Aarti', enConcept: 'Inner Cosmic Adoration & Illumination', punjabiMeaning: 'ਅੰਦਰੂਨੀ ਆਰਤੀ' },
+ 'नितनेम': { gurmukhi: 'ਨਿਤਨੇਮ', roman: 'Nitnem', enConcept: 'Daily Sacred Spiritual Practice / Liturgy', punjabiMeaning: 'ਰੋਜ਼ਾਨਾ ਪਾਠ ਤੇ ਸਿਮਰਨ' },
+ 'प्रेम': { gurmukhi: 'ਪ੍ਰੇਮ', roman: 'Prem', enConcept: 'Divine Transcendent Love', punjabiMeaning: 'ਪਵਿੱਤਰ ਪ੍ਰੇਮ' },
+ 'नेत्र': { gurmukhi: 'ਨੇਤਰ', roman: 'Netra', enConcept: 'Inner Spiritual Eye / Third Eye', punjabiMeaning: 'ਅੰਦਰੂਨੀ ਅੱਖ' }
 };
 
 // ----------------------------------------------------------------------------

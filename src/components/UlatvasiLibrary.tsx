@@ -254,10 +254,10 @@ export const UlatvasiLibrary: React.FC<UlatvasiLibraryProps> = ({
   ];
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6 pb-24 px-2 sm:px-4">
+ <div className="max-w-4xl mx-auto space-y-6 pb-24 px-2 sm:px-4">
       {/* Unified Ulatvasi Segmented Tabs */}
-      <div className="flex p-1 bg-black/5 dark:bg-white/5 rounded-2xl border" style={{ borderColor: theme.cardBorder }}>
-        <button
+ <div className="flex p-1 bg-black/5 dark:bg-white/5 rounded-2xl border" style={{ borderColor: theme.cardBorder }}>
+ <button
           onClick={() => {
             setActiveSubTab('collection');
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -268,16 +268,16 @@ export const UlatvasiLibrary: React.FC<UlatvasiLibraryProps> = ({
               : 'text-gray-700 dark:text-gray-300 hover:bg-black/5 dark:hover:bg-white/10'
           }`}
         >
-          <BookOpen className="w-4 h-4" />
-          <span>
+ <BookOpen className="w-4 h-4" />
+ <span>
             {currentLang === 'hi'
               ? '📖 पावन उलटबांसी संग्रह'
               : currentLang === 'pb'
               ? '📖 ਉਲਟਬਾਂਸੀ ਸੰਗ੍ਰਹਿ'
               : '📖 Sacred Paradoxes (Ulatbaasi)'}
-          </span>
-        </button>
-        <button
+ </span>
+ </button>
+ <button
           onClick={() => {
             setActiveSubTab('quiz');
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -288,13 +288,13 @@ export const UlatvasiLibrary: React.FC<UlatvasiLibraryProps> = ({
               : 'text-gray-700 dark:text-gray-300 hover:bg-black/5 dark:hover:bg-white/10'
           }`}
         >
-          <Sparkles className="w-4 h-4 text-amber-300 animate-pulse" />
-          <span>{currentLang === 'hi' ? '⚡ उलटबांसी 3D गेमिंग प्रश्नोत्तरी' : currentLang === 'pb' ? '⚡ ਉਲਟਬਾਂਸੀ 3D ਗੇਮਿੰਗ' : '⚡ Ulatvasi 3D Game & Quiz'}</span>
-        </button>
-      </div>
+ <Sparkles className="w-4 h-4 text-amber-300 animate-pulse" />
+ <span>{currentLang === 'hi' ? '⚡ उलटबांसी 3D गेमिंग प्रश्नोत्तरी' : currentLang === 'pb' ? '⚡ ਉਲਟਬਾਂਸੀ 3D ਗੇਮਿੰਗ' : '⚡ Ulatvasi 3D Game & Quiz'}</span>
+ </button>
+ </div>
 
       {activeSubTab === 'quiz' ? (
-        <UlatvasiQuiz
+ <UlatvasiQuiz
           language={currentLang}
           initialTab="paradox-quest"
           initialUlatvasiId={selected3DUlatvasiId}
@@ -306,10 +306,10 @@ export const UlatvasiLibrary: React.FC<UlatvasiLibraryProps> = ({
           onOpenBlessing={onOpenBlessing || (() => {})}
         />
       ) : (
-        <>
+ <>
 
       {/* Hero Section with Trilingual Intro */}
-      <motion.div
+ <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         style={{
@@ -318,71 +318,71 @@ export const UlatvasiLibrary: React.FC<UlatvasiLibraryProps> = ({
         }}
         className="p-5 sm:p-7 rounded-3xl border-2 backdrop-blur-md shadow-xl space-y-4 relative overflow-hidden"
       >
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div
+ <div className="flex items-start justify-between gap-3">
+ <div className="flex items-center gap-3">
+ <div
               style={{
                 backgroundColor: 'rgba(245, 158, 11, 0.15)',
                 borderColor: '#F59E0B',
               }}
               className="w-12 h-12 rounded-2xl border-2 flex items-center justify-center shadow-inner shrink-0"
             >
-              <Sparkles className="w-6 h-6 text-amber-500 animate-pulse" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-bold font-serif" style={{ color: theme.textSecondary }}>
+ <Sparkles className="w-6 h-6 text-amber-500 animate-pulse" />
+ </div>
+ <div>
+ <div className="flex items-center gap-2 flex-wrap">
+ <span className="text-xs font-bold font-serif" style={{ color: theme.textSecondary }}>
                   {currentLang === 'hi' ? 'उलटबांसी संग्रह' : currentLang === 'pb' ? 'ਉਲਟਬਾਂਸੀ ਸੰਗ੍ਰਹਿ' : 'Sacred Paradoxes'}
-                </span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-black font-serif tracking-tight mt-1" style={{ color: theme.sacredMaroon }}>
+ </span>
+ </div>
+ <h2 className="text-2xl sm:text-3xl font-black font-serif tracking-tight mt-1" style={{ color: theme.sacredMaroon }}>
                 {currentLang === 'hi' ? 'सतगुरु कबीर साहेब की उलटबांसियां' : currentLang === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀਆਂ ਉਲਟਬਾਂਸੀਆਂ' : "Satguru Kabir Saheb's Ulatbansian"}
-              </h2>
-            </div>
-          </div>
+ </h2>
+ </div>
+ </div>
 
-          <button
+ <button
             onClick={() => setShowIntroDescription(!showIntroDescription)}
             className="p-2 rounded-xl border border-amber-500/20 hover:bg-amber-500/10 text-xs font-bold transition flex items-center gap-1 cursor-pointer"
             style={{ color: theme.sacredMaroon }}
             title={showIntroDescription ? 'Collapse description' : 'Expand description'}
           >
-            <Info className="w-4 h-4 text-amber-600" />
-            <span className="hidden sm:inline">
+ <Info className="w-4 h-4 text-amber-600" />
+ <span className="hidden sm:inline">
               {showIntroDescription ? (currentLang === 'hi' ? 'संक्षिप्त करें' : currentLang === 'pb' ? 'ਸੰਖੇਪ ਕਰੋ' : 'Hide') : (currentLang === 'hi' ? 'विस्तार' : currentLang === 'pb' ? 'ਵੇਰਵਾ' : 'Info')}
-            </span>
-          </button>
-        </div>
+ </span>
+ </button>
+ </div>
 
         {/* Intro Description */}
-        <AnimatePresence>
+ <AnimatePresence>
           {showIntroDescription && (
-            <motion.div
+ <motion.div
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               className="overflow-hidden"
             >
-              <div
+ <div
                 style={{
                   backgroundColor: theme.bgSecondary,
                   borderColor: theme.borderOrnament,
                 }}
                 className="p-4 sm:p-5 rounded-2xl border text-xs sm:text-sm leading-relaxed font-serif space-y-3"
               >
-                <div className="flex items-center justify-between pb-2 border-b border-amber-500/20">
-                  <span className="text-[11px] font-black uppercase tracking-wider text-amber-600 flex items-center gap-1.5">
-                    <Feather className="w-3.5 h-3.5" />
+ <div className="flex items-center justify-between pb-2 border-b border-amber-500/20">
+ <span className="text-[11px] font-black uppercase tracking-wider text-amber-600 flex items-center gap-1.5">
+ <Feather className="w-3.5 h-3.5" />
                     {currentLang === 'hi' ? 'आध्यात्मिक परिचय एवं स्वरूप' : currentLang === 'pb' ? 'ਅਧਿਆਤਮਕ ਜਾਣ-ਪਛਾਣ ਅਤੇ ਸਰੂਪ' : 'Spiritual Introduction & Essence'}
-                  </span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300">
+ </span>
+ <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300">
                     {currentLang === 'hi' ? 'हिंदी' : currentLang === 'pb' ? 'ਪੰਜਾਬੀ (ਗੁਰਮੁਖੀ)' : 'English'}
-                  </span>
-                </div>
+ </span>
+ </div>
 
-                <div className="grid grid-cols-1 gap-2.5">
+ <div className="grid grid-cols-1 gap-2.5">
                   {ULATBANSI_INTRO_BLOCKS[currentLang].map((block, bIdx) => (
-                    <div
+ <div
                       key={block.id}
                       style={{
                         backgroundColor: theme.cardBg,
@@ -390,49 +390,49 @@ export const UlatvasiLibrary: React.FC<UlatvasiLibraryProps> = ({
                       }}
                       className="p-3.5 sm:p-4 rounded-xl border space-y-1 shadow-2xs"
                     >
-                      <div className="flex items-center gap-2">
-                        <span
+ <div className="flex items-center gap-2">
+ <span
                           className="w-5 h-5 rounded-md text-[11px] font-black flex items-center justify-center shrink-0 bg-amber-500/20 text-amber-800 dark:text-amber-200 border border-amber-500/35"
                         >
                           {bIdx + 1}
-                        </span>
-                        <h3
+ </span>
+ <h3
                           style={{ color: theme.sacredMaroon }}
                           className="text-xs sm:text-sm font-black font-serif"
                         >
                           {block.heading}
-                        </h3>
-                      </div>
-                      <p
+ </h3>
+ </div>
+ <p
                         style={{ color: theme.textPrimary }}
                         className="text-xs sm:text-sm font-serif leading-relaxed pl-7"
                       >
                         {block.body}
-                      </p>
-                    </div>
+ </p>
+ </div>
                   ))}
-                </div>
+ </div>
 
-                <div className="pt-2 border-t border-dashed border-amber-500/20 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold">
-                  <div className="flex items-center gap-1.5 text-amber-700 dark:text-amber-300">
-                    <Wand2 className="w-3.5 h-3.5" />
-                    <span>
+ <div className="pt-2 border-t border-dashed border-amber-500/20 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold">
+ <div className="flex items-center gap-1.5 text-amber-700 dark:text-amber-300">
+ <Wand2 className="w-3.5 h-3.5" />
+ <span>
                       {currentLang === 'hi' 
                         ? '✨ AI आध्यात्मिक सार विश्लेषण एवं वाचन सुविधा उपलब्ध है' 
                         : currentLang === 'pb' 
                         ? '✨ AI ਅਧਿਆਤਮਕ ਤੱਤ ਵਿਸ਼ਲੇਸ਼ਣ ਅਤੇ ਵਾਚਨ ਸੁਵਿਧਾ ਉਪਲਬਧ ਹੈ' 
                         : '✨ AI Spiritual Essence Analysis & Audio Narration Active'}
-                    </span>
-                  </div>
+ </span>
+ </div>
 
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] opacity-70">
+ <div className="flex items-center gap-2">
+ <span className="text-[10px] opacity-70">
                       {currentLang === 'hi' ? 'भाषा चुनें:' : currentLang === 'pb' ? 'ਭਾਸ਼ਾ ਚੁਣੋ:' : 'Switch Language:'}
-                    </span>
+ </span>
                     {(['hi', 'pb', 'en'] as Language[]).map((l) => {
                       const isSelected = currentLang === l;
                       return (
-                        <button
+ <button
                           key={l}
                           onClick={() => handleLanguageChange(l)}
                           style={{
@@ -445,22 +445,22 @@ export const UlatvasiLibrary: React.FC<UlatvasiLibraryProps> = ({
                           }`}
                         >
                           {l === 'hi' ? 'हिंदी' : l === 'pb' ? 'ਪੰਜਾਬੀ' : 'EN'}
-                        </button>
+ </button>
                       );
                     })}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+ </div>
+ </div>
+ </div>
+ </motion.div>
           )}
-        </AnimatePresence>
-      </motion.div>
+ </AnimatePresence>
+ </motion.div>
 
       {/* Search & Filter Bar */}
-      <div className="space-y-3 relative z-10 p-1" style={{ backgroundColor: theme.cardBg }}>
-        <div className="relative group">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-amber-600 opacity-50 group-focus-within:opacity-100" />
-          <input
+ <div className="space-y-3 relative z-10 p-1" style={{ backgroundColor: theme.cardBg }}>
+ <div className="relative group">
+ <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-amber-600 opacity-50 group-focus-within:opacity-100" />
+ <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -478,14 +478,14 @@ export const UlatvasiLibrary: React.FC<UlatvasiLibraryProps> = ({
               color: theme.textPrimary
             }}
           />
-        </div>
+ </div>
 
         {/* Realms Selector */}
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+ <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
           {realms.map(realm => {
             const isSelected = selectedRealm === realm.id;
             return (
-              <button
+ <button
                 key={realm.id}
                 onClick={() => setSelectedRealm(realm.id)}
                 style={{
@@ -498,14 +498,14 @@ export const UlatvasiLibrary: React.FC<UlatvasiLibraryProps> = ({
                 }`}
               >
                 {realm.title[currentLang]}
-              </button>
+ </button>
             );
           })}
-        </div>
+ </div>
 
         {/* Global Essence & Meaning Toggles */}
-        <div className="flex flex-wrap items-center gap-2 pt-1.5 border-t border-dashed border-amber-500/20">
-          <button
+ <div className="flex flex-wrap items-center gap-2 pt-1.5 border-t border-dashed border-amber-500/20">
+ <button
             onClick={() => setGlobalSpiritualEssence(!globalSpiritualEssence)}
             className={`px-3 py-1.5 rounded-xl border text-[11px] font-black flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs ${
               globalSpiritualEssence
@@ -513,17 +513,17 @@ export const UlatvasiLibrary: React.FC<UlatvasiLibraryProps> = ({
                 : 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/20 hover:bg-amber-500/20'
             }`}
           >
-            <Sparkles className={`w-3.5 h-3.5 ${globalSpiritualEssence ? 'animate-pulse text-amber-950' : ''}`} />
-            <span>
+ <Sparkles className={`w-3.5 h-3.5 ${globalSpiritualEssence ? 'animate-pulse text-amber-950' : ''}`} />
+ <span>
               {currentLang === 'hi'
                 ? '✨ सभी पदों का आध्यात्मिक सार खोलें'
                 : currentLang === 'pb'
                 ? '✨ ਸਾਰੀਆਂ ਉਲਟਬਾਂਸੀਆਂ ਦਾ ਤੱਤ ਖੋਲ੍ਹੋ'
                 : '✨ Enable Spiritual Essence (All)'}
-            </span>
-          </button>
+ </span>
+ </button>
 
-          <button
+ <button
             onClick={() => setGlobalAutoExpandMeaning(!globalAutoExpandMeaning)}
             className={`px-3 py-1.5 rounded-xl border text-[11px] font-black flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs ${
               globalAutoExpandMeaning
@@ -531,17 +531,17 @@ export const UlatvasiLibrary: React.FC<UlatvasiLibraryProps> = ({
                 : 'bg-black/5 dark:bg-white/10 text-stone-700 dark:text-stone-300 border-black/10 hover:bg-black/10'
             }`}
           >
-            <BookOpen className="w-3.5 h-3.5" />
-            <span>
+ <BookOpen className="w-3.5 h-3.5" />
+ <span>
               {currentLang === 'hi'
                 ? '📖 सभी गूढ़ अर्थ विस्तारित करें'
                 : currentLang === 'pb'
                 ? '📖 ਸਾਰੇ ਅਰਥ ਦੇਖੋ'
                 : '📖 Expand Meanings (All)'}
-            </span>
-          </button>
+ </span>
+ </button>
 
-          <button
+ <button
             onClick={() => setShowOnlyBookmarks(!showOnlyBookmarks)}
             className={`px-3 py-1.5 rounded-xl border text-[11px] font-black flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs ${
               showOnlyBookmarks
@@ -549,24 +549,24 @@ export const UlatvasiLibrary: React.FC<UlatvasiLibraryProps> = ({
                 : 'bg-black/5 dark:bg-white/10 text-stone-700 dark:text-stone-300 border-black/10 hover:bg-black/10'
             }`}
           >
-            <Bookmark className={`w-3.5 h-3.5 ${showOnlyBookmarks ? 'fill-current' : ''}`} />
-            <span>
+ <Bookmark className={`w-3.5 h-3.5 ${showOnlyBookmarks ? 'fill-current' : ''}`} />
+ <span>
               {currentLang === 'hi'
                 ? `🔖 सहेजे गए पद (${bookmarkedIds.length})`
                 : currentLang === 'pb'
                 ? `🔖 ਸਾਂਭੇ ਹੋਏ ਪਦ (${bookmarkedIds.length})`
                 : `🔖 Bookmarked (${bookmarkedIds.length})`}
-            </span>
-          </button>
-        </div>
-      </div>
+ </span>
+ </button>
+ </div>
+ </div>
 
       {/* Paradox Verses List */}
       {isLoadingUlatvasis && ulatvasiList.length <= 3 ? (
-        <SacredLoader language={currentLang} compact />
+ <SacredLoader language={currentLang} compact />
       ) : (
-        <div className="space-y-4">
-          <PaginationControls
+ <div className="space-y-4">
+ <PaginationControls
             currentPage={currentPage}
             totalPages={totalPages}
             totalItems={filteredItems.length}
@@ -575,9 +575,9 @@ export const UlatvasiLibrary: React.FC<UlatvasiLibraryProps> = ({
             language={currentLang}
             itemLabel={{ hi: 'पद', pb: 'ਪਦ', en: 'Paradoxes' }}
           />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {paginatedItems.map((item, idx) => (
-              <UlatvasiAccordionItem 
+ <UlatvasiAccordionItem 
                 key={item.id} 
                 item={item} 
                 allItems={mergedUlatvasiList}
@@ -594,21 +594,21 @@ export const UlatvasiLibrary: React.FC<UlatvasiLibraryProps> = ({
             ))}
 
             {filteredItems.length === 0 && (
-              <div 
+ <div 
                 style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
                 className="sm:col-span-2 p-12 text-center rounded-3xl border space-y-3"
               >
-                <BookOpen className="w-12 h-12 mx-auto text-amber-500 opacity-30 animate-pulse" />
-                <p className="text-base font-bold font-serif" style={{ color: theme.sacredMaroon }}>
+ <BookOpen className="w-12 h-12 mx-auto text-amber-500 opacity-30 animate-pulse" />
+ <p className="text-base font-bold font-serif" style={{ color: theme.sacredMaroon }}>
                   {currentLang === 'hi' ? 'कोई उलटबांसी नहीं मिली' : currentLang === 'pb' ? 'ਕੋਈ ਉਲਟਬਾਂਸੀ ਨਹੀਂ ਮਿਲੀ' : 'No Ulatbaasi found'}
-                </p>
-                <p className="text-xs opacity-70" style={{ color: theme.textSecondary }}>
+ </p>
+ <p className="text-xs opacity-70" style={{ color: theme.textSecondary }}>
                   {currentLang === 'hi' ? 'कृपया अन्य शब्द से खोजें।' : currentLang === 'pb' ? 'ਕਿਰਪਾ ਕਰਕੇ ਕੋਈ ਹੋਰ ਸ਼ਬਦ ਖੋਜੋ।' : 'Please try searching with another keyword.'}
-                </p>
-              </div>
+ </p>
+ </div>
             )}
-          </div>
-          <PaginationControls
+ </div>
+ <PaginationControls
             currentPage={currentPage}
             totalPages={totalPages}
             totalItems={filteredItems.length}
@@ -617,11 +617,11 @@ export const UlatvasiLibrary: React.FC<UlatvasiLibraryProps> = ({
             language={currentLang}
             itemLabel={{ hi: 'पद', pb: 'ਪਦ', en: 'Paradoxes' }}
           />
-        </div>
+ </div>
       )}
-      </>
+ </>
       )}
-    </div>
+ </div>
   );
 };
 
@@ -666,7 +666,7 @@ const UlatvasiAccordionItem: React.FC<UlatvasiAccordionItemProps> = ({
 
   const handleCopyLink = async (e: React.MouseEvent) => {
     e.stopPropagation();
-    const text = `${item.title || 'उलटबासी वाणी'}\n\n${item.verse}\n\n🌹 ।। सत्यनाम ।। 🌹 — Saheb World (सतगुरु कबीर स्वाध्याय)\n।। साहेब बंदगी साहेब ।। 🙏`;
+    const text = `${item.title || 'उलटबासी वाणी'}\n\n${item.verse}\n\n॥ सत्यनाम ॥ — Saheb World (सतगुरु कबीर स्वाध्याय)\n॥ साहेब बंदगी साहेब ॥`;
     try {
       await navigator.clipboard.writeText(text);
       setIsPathCopied(true);
@@ -931,18 +931,18 @@ const UlatvasiAccordionItem: React.FC<UlatvasiAccordionItemProps> = ({
     e.stopPropagation();
     const footer =
       language === 'pb'
-        ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏'
+        ? '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥'
         : language === 'en'
-        ? '|| Saheb Bandagi Saheb || 🙏'
-        : '।। साहेब बंदगी साहेब ।। 🙏';
-    const copyText = `🌹 ।। ${language === 'pb' ? 'ਸਤਯਨਾਮ' : language === 'en' ? 'Satyanaam' : 'सत्यनाम'} ।। 🌹\n\n${displayTitle}\n\n${displayVerse}\n\n${language === 'hi' ? 'भावार्थ:' : language === 'pb' ? 'ਭਾਵਾਰਥ:' : 'Meaning:'}\n${displayDeepMeaning}\n\n${footer}`;
+        ? '॥ Saheb Bandagi Saheb ॥'
+        : '॥ साहेब बंदगी साहेब ॥';
+    const copyText = `।। ${language === 'pb' ? 'ਸਤਯਨਾਮ' : language === 'en' ? 'Satyanaam' : 'सत्यनाम'} ।। \n\n${displayTitle}\n\n${displayVerse}\n\n${language === 'hi' ? 'भावार्थ:' : language === 'pb' ? 'ਭਾਵਾਰਥ:' : 'Meaning:'}\n${displayDeepMeaning}\n\n${footer}`;
     navigator.clipboard.writeText(copyText);
     setIsCopied(true);
     setTimeout(() => setIsCopied(false), 2000);
   };
 
   return (
-    <motion.div
+ <motion.div
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ scale: 1.005 }}
@@ -957,42 +957,42 @@ const UlatvasiAccordionItem: React.FC<UlatvasiAccordionItemProps> = ({
     >
       {/* Background Spiritual Glow Effect when Active */}
       {showSpiritualEssence && (
-        <div className="absolute -right-16 -top-16 w-48 h-48 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
+ <div className="absolute -right-16 -top-16 w-48 h-48 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
       )}
 
       {/* Header Row */}
-      <div className="flex items-start justify-between gap-3 relative z-10">
-        <div className="flex items-start gap-3 flex-1 cursor-pointer" onClick={() => onSelectUlatvasi(item.id)}>
-          <div 
+ <div className="flex items-start justify-between gap-3 relative z-10">
+ <div className="flex items-start gap-3 flex-1 cursor-pointer" onClick={() => onSelectUlatvasi(item.id)}>
+ <div 
             style={{ backgroundColor: theme.accentGoldLight, color: theme.sacredMaroon }}
             className="w-10 h-10 rounded-2xl flex items-center justify-center font-black text-sm shrink-0 border border-amber-500/20 shadow-inner group-hover:scale-105 transition-transform"
           >
             {item.number}
-          </div>
-          <div className="space-y-1 flex-1">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-600">
+ </div>
+ <div className="space-y-1 flex-1">
+ <div className="flex items-center gap-2 flex-wrap">
+ <span className="text-[10px] font-black uppercase tracking-wider text-amber-600">
                 {item.realmTitle[language]}
-              </span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 font-bold">
+ </span>
+ <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 font-bold">
                 +{item.wisdomPoints} XP
-              </span>
+ </span>
               {showSpiritualEssence && (
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500 text-stone-950 font-black animate-pulse flex items-center gap-1">
-                  <Sparkles className="w-2.5 h-2.5" />
+ <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500 text-stone-950 font-black animate-pulse flex items-center gap-1">
+ <Sparkles className="w-2.5 h-2.5" />
                   {language === 'hi' ? 'सार विश्लेषण सक्रिय' : language === 'pb' ? 'ਤੱਤ ਵਿਸ਼ਲੇਸ਼ਣ ' : 'Essence Active'}
-                </span>
+ </span>
               )}
-            </div>
-            <h3 className="text-base sm:text-lg font-bold font-serif leading-snug group-hover:text-amber-700 transition-colors" style={{ color: theme.sacredMaroon }}>
+ </div>
+ <h3 className="text-base sm:text-lg font-bold font-serif leading-snug group-hover:text-amber-700 transition-colors" style={{ color: theme.sacredMaroon }}>
               {displayTitle}
-            </h3>
-          </div>
-        </div>
+ </h3>
+ </div>
+ </div>
 
         {/* Quick Actions Header: Copy & Audio Narration */}
-        <div className="flex items-center gap-1.5">
-          <button
+ <div className="flex items-center gap-1.5">
+ <button
             onClick={(e) => handleAudioNarration('verse', `${displayTitle}. ${displayVerse}`, e)}
             className={`p-2 rounded-xl border transition cursor-pointer flex items-center gap-1 ${
               isPlayingAudio && audioTarget === 'verse'
@@ -1002,29 +1002,29 @@ const UlatvasiAccordionItem: React.FC<UlatvasiAccordionItemProps> = ({
             title={language === 'hi' ? 'वाणी वाचन (Audio Narration)' : language === 'pb' ? 'ਵਾਣੀ ਵਾਚਨ' : 'Audio Narration'}
           >
             {isPlayingAudio && audioTarget === 'verse' ? (
-              <>
-                <VolumeX className="w-4 h-4 text-stone-950" />
+ <>
+ <VolumeX className="w-4 h-4 text-stone-950" />
                 {/* Audio Waves Visualizer */}
-                <div className="flex items-end gap-0.5 h-3 px-0.5">
-                  <motion.span animate={{ height: ['20%', '100%', '30%'] }} transition={{ repeat: Infinity, duration: 0.4 }} className="w-0.5 bg-stone-950 rounded-full" />
-                  <motion.span animate={{ height: ['80%', '20%', '90%'] }} transition={{ repeat: Infinity, duration: 0.5 }} className="w-0.5 bg-stone-950 rounded-full" />
-                  <motion.span animate={{ height: ['40%', '90%', '20%'] }} transition={{ repeat: Infinity, duration: 0.3 }} className="w-0.5 bg-stone-950 rounded-full" />
-                </div>
-              </>
+ <div className="flex items-end gap-0.5 h-3 px-0.5">
+ <motion.span animate={{ height: ['20%', '100%', '30%'] }} transition={{ repeat: Infinity, duration: 0.4 }} className="w-0.5 bg-stone-950 rounded-full" />
+ <motion.span animate={{ height: ['80%', '20%', '90%'] }} transition={{ repeat: Infinity, duration: 0.5 }} className="w-0.5 bg-stone-950 rounded-full" />
+ <motion.span animate={{ height: ['40%', '90%', '20%'] }} transition={{ repeat: Infinity, duration: 0.3 }} className="w-0.5 bg-stone-950 rounded-full" />
+ </div>
+ </>
             ) : (
-              <Volume2 className="w-4 h-4 opacity-70" />
+ <Volume2 className="w-4 h-4 opacity-70" />
             )}
-          </button>
+ </button>
 
-          <button
+ <button
             onClick={handleCopy}
             className="p-2 rounded-xl border border-black/10 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/5 transition cursor-pointer"
             title={language === 'hi' ? 'पाठ कॉपी करें' : language === 'pb' ? 'ਪਾਠ ਕਾਪੀ ਕਰੋ' : 'Copy Text'}
           >
             {isCopied ? <Check className="w-4 h-4 text-green-600" /> : <Copy className="w-4 h-4 opacity-70" />}
-          </button>
+ </button>
 
-          <button
+ <button
             onClick={handleCopyLink}
             className={`p-2 rounded-xl border transition cursor-pointer flex items-center gap-1 ${
               isPathCopied
@@ -1034,9 +1034,9 @@ const UlatvasiAccordionItem: React.FC<UlatvasiAccordionItemProps> = ({
             title={language === 'hi' ? 'सीधा शेयर लिंक कॉपी करें' : language === 'pb' ? 'ਸਿੱਧਾ ਸਾਂਝਾ ਲਿੰਕ ਕਾਪੀ ਕਰੋ' : 'Copy Link'}
           >
             {isPathCopied ? <Check className="w-4 h-4 text-green-600" /> : <Copy className="w-4 h-4 text-amber-600" />}
-          </button>
+ </button>
 
-          <button
+ <button
             onClick={(e) => onToggleBookmark?.(item.id, e)}
             className={`p-2 rounded-xl border transition cursor-pointer flex items-center gap-1 ${
               isBookmarked
@@ -1052,9 +1052,9 @@ const UlatvasiAccordionItem: React.FC<UlatvasiAccordionItemProps> = ({
             }
           >
             {isBookmarked ? <BookmarkCheck className="w-4 h-4 text-stone-950" /> : <Bookmark className="w-4 h-4" />}
-          </button>
+ </button>
 
-          <button
+ <button
             onClick={(e) => {
               e.stopPropagation();
               setIsQuoteCardOpen(true);
@@ -1062,33 +1062,33 @@ const UlatvasiAccordionItem: React.FC<UlatvasiAccordionItemProps> = ({
             className="px-2.5 py-1.5 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-200 hover:bg-amber-500/20 transition flex items-center gap-1.5 text-xs font-bold cursor-pointer shadow-2xs"
             title={language === 'hi' ? 'सुंदर कार्ड बनाकर सोशल मीडिया पर साझा करें' : language === 'pb' ? 'ਸੁੰਦਰ ਕਾਰਡ ਬਣਾ ਕੇ ਸਾਂਝਾ ਕਰੋ' : 'Create & Share Sacred Card'}
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-            <Share2 className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">{language === 'hi' ? 'कार्ड साझा करें' : language === 'pb' ? 'ਕਾਰਡ ਸਾਂਝਾ ਕਰੋ' : 'Share Card'}</span>
-          </button>
-        </div>
-      </div>
+ <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+ <Share2 className="w-3.5 h-3.5" />
+ <span className="hidden sm:inline">{language === 'hi' ? 'कार्ड साझा करें' : language === 'pb' ? 'ਕਾਰਡ ਸਾਂਝਾ ਕਰੋ' : 'Share Card'}</span>
+ </button>
+ </div>
+ </div>
 
       {/* Main Verse Box */}
-      <div
+ <div
         style={{
           backgroundColor: theme.bgSecondary,
           borderColor: theme.borderOrnament,
         }}
         className="p-4 sm:p-5 rounded-2xl border text-center space-y-2 relative overflow-hidden"
       >
-        <p 
+ <p 
           style={{ color: theme.sacredMaroon }}
           className="font-serif text-base sm:text-lg font-bold leading-relaxed whitespace-pre-line tracking-wide"
         >
           {displayVerse}
-        </p>
-      </div>
+ </p>
+ </div>
 
       {/* Action Row: 1. Spiritual Essence Toggle, 2. Meaning Accordion, 3. 3D Game Play */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+ <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
         {/* Toggle for 'Spiritual Essence Analysis' */}
-        <button
+ <button
           onClick={handleToggleSpiritualEssence}
           className={`py-2.5 px-3 rounded-xl border font-black text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-xs ${
             showSpiritualEssence
@@ -1096,78 +1096,78 @@ const UlatvasiAccordionItem: React.FC<UlatvasiAccordionItemProps> = ({
               : 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30 hover:bg-amber-500/20'
           }`}
         >
-          <Sparkles className={`w-4 h-4 ${showSpiritualEssence ? 'animate-spin' : ''}`} />
-          <span>
+ <Sparkles className={`w-4 h-4 ${showSpiritualEssence ? 'animate-spin' : ''}`} />
+ <span>
             {language === 'hi'
               ? 'आध्यात्मिक सार विश्लेषण'
               : language === 'pb'
               ? 'ਅਧਿਆਤਮਕ ਤੱਤ ਵਿਸ਼ਲੇਸ਼ਣ'
               : 'Spiritual Essence Analysis'}
-          </span>
-        </button>
+ </span>
+ </button>
 
         {/* Meaning & Symbols Accordion Toggle */}
-        <button 
+ <button 
           onClick={() => setIsOpen(!isOpen)}
           className="py-2.5 px-3 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
           style={{ color: theme.sacredMaroon }}
         >
-          <span>
+ <span>
             {isOpen 
               ? (language === 'hi' ? 'अर्थ छिपाएं' : language === 'pb' ? 'ਅਰਥ ਛੁਪਾਓ' : 'Hide Meaning') 
               : (language === 'hi' ? 'गूढ़ अर्थ व प्रतीक देखें' : language === 'pb' ? 'ਗੂੜ੍ਹ ਅਰਥ ਤੇ ਪ੍ਰਤੀਕ ਦੇਖੋ' : 'View Meaning & Symbols')}
-          </span>
-          <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
-        </button>
+ </span>
+ <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+ </button>
 
         {/* 3D Mode Play */}
-        <button
+ <button
           onClick={() => onSelectUlatvasi(item.id)}
           className="py-2.5 px-3 rounded-xl bg-stone-900 dark:bg-amber-600 hover:bg-black text-white dark:text-stone-950 font-black text-xs flex items-center justify-center gap-1.5 transition shadow-xs cursor-pointer"
           title="Play in 3D Mode"
         >
-          <Compass className="w-3.5 h-3.5" />
-          <span>
+ <Compass className="w-3.5 h-3.5" />
+ <span>
             {language === 'hi' ? '3D दर्शन एवं गेम' : language === 'pb' ? '3D ਦਰਸ਼ਨ ਤੇ ਗੇਮ' : '3D Play Experience'}
-          </span>
-        </button>
-      </div>
+ </span>
+ </button>
+ </div>
 
       {/* Dynamic AI Spiritual Essence Analysis Panel */}
-      <AnimatePresence>
+ <AnimatePresence>
         {showSpiritualEssence && (
-          <motion.div
+ <motion.div
             initial={{ height: 0, opacity: 0, scale: 0.98 }}
             animate={{ height: 'auto', opacity: 1, scale: 1 }}
             exit={{ height: 0, opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.25 }}
             className="overflow-hidden"
           >
-            <div 
+ <div 
               style={{
                 backgroundColor: theme.bgSecondary,
                 borderColor: '#F59E0B',
               }}
               className="p-5 rounded-2xl border-2 space-y-4 relative shadow-inner mt-2"
             >
-              <div className="flex items-center justify-between pb-3 border-b border-amber-500/20">
-                <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-lg bg-amber-500 text-stone-950 flex items-center justify-center font-black">
-                    <Wand2 className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs sm:text-sm font-black font-serif uppercase tracking-wider text-amber-700 dark:text-amber-300">
+ <div className="flex items-center justify-between pb-3 border-b border-amber-500/20">
+ <div className="flex items-center gap-2">
+ <div className="w-7 h-7 rounded-lg bg-amber-500 text-stone-950 flex items-center justify-center font-black">
+ <Wand2 className="w-4 h-4" />
+ </div>
+ <div>
+ <h4 className="text-xs sm:text-sm font-black font-serif uppercase tracking-wider text-amber-700 dark:text-amber-300">
                       🔮 {language === 'hi' ? 'रहस्यमयी उलटबांसी: आध्यात्मिक सार विश्लेषण' : language === 'pb' ? 'ਰਹੱਸਮਈ ਉਲਟਬਾਂਸੀ: ਅਧਿਆਤਮਕ ਤੱਤ ਵਿਸ਼ਲੇਸ਼ਣ' : 'Mystical Reversal: Spiritual Essence Analysis'}
-                    </h4>
-                    <p className="text-[10px] opacity-70">
+ </h4>
+ <p className="text-[10px] opacity-70">
                       {language === 'hi' ? 'संतमत एवं कबीर वाणी ज्ञान द्वारा आलोकित' : language === 'pb' ? 'ਸੰਤਮਤ ਅਤੇ ਕਬੀਰ ਬਾਣੀ ਗਿਆਨ ਦੁਆਰਾ ਆਲੋਕਿਤ' : 'Illuminated by Sant Mat & Kabir Vani Wisdom'}
-                    </p>
-                  </div>
-                </div>
+ </p>
+ </div>
+ </div>
 
                 {/* Audio Narration for Spiritual Essence Analysis */}
                 {analysis && (
-                  <button
+ <button
                     onClick={(e) => {
                       const analysisSpeechText = `${analysis.mysticalReversalFormula}. ${analysis.outerParadoxDeconstruction}. ${analysis.esotericReversalAnalysis}. ${analysis.practicalSadhanaGuidance}. ${analysis.coreTeachingQuote}`;
                       handleAudioNarration('analysis', analysisSpeechText, e);
@@ -1179,162 +1179,162 @@ const UlatvasiAccordionItem: React.FC<UlatvasiAccordionItemProps> = ({
                     }`}
                   >
                     {isPlayingAudio && audioTarget === 'analysis' ? (
-                      <>
-                        <VolumeX className="w-3.5 h-3.5" />
-                        <span>{language === 'hi' ? 'रोकें' : language === 'pb' ? 'ਰੋਕੋ' : 'Stop'}</span>
-                        <div className="flex items-end gap-0.5 h-3 px-0.5">
-                          <motion.span animate={{ height: ['20%', '100%', '30%'] }} transition={{ repeat: Infinity, duration: 0.3 }} className="w-0.5 bg-stone-950 rounded-full" />
-                          <motion.span animate={{ height: ['80%', '20%', '90%'] }} transition={{ repeat: Infinity, duration: 0.4 }} className="w-0.5 bg-stone-950 rounded-full" />
-                        </div>
-                      </>
+ <>
+ <VolumeX className="w-3.5 h-3.5" />
+ <span>{language === 'hi' ? 'रोकें' : language === 'pb' ? 'ਰੋਕੋ' : 'Stop'}</span>
+ <div className="flex items-end gap-0.5 h-3 px-0.5">
+ <motion.span animate={{ height: ['20%', '100%', '30%'] }} transition={{ repeat: Infinity, duration: 0.3 }} className="w-0.5 bg-stone-950 rounded-full" />
+ <motion.span animate={{ height: ['80%', '20%', '90%'] }} transition={{ repeat: Infinity, duration: 0.4 }} className="w-0.5 bg-stone-950 rounded-full" />
+ </div>
+ </>
                     ) : (
-                      <>
-                        <Volume2 className="w-3.5 h-3.5 text-amber-600" />
-                        <span>{language === 'hi' ? 'सार वाचन सुनें' : language === 'pb' ? 'ਤੱਤ ਵਾਚਨ ਸੁਣੋ' : 'Listen Analysis'}</span>
-                      </>
+ <>
+ <Volume2 className="w-3.5 h-3.5 text-amber-600" />
+ <span>{language === 'hi' ? 'सार वाचन सुनें' : language === 'pb' ? 'ਤੱਤ ਵਾਚਨ ਸੁਣੋ' : 'Listen Analysis'}</span>
+ </>
                     )}
-                  </button>
+ </button>
                 )}
-              </div>
+ </div>
 
               {/* Loading Spinner */}
               {isAnalyzing && (
-                <div className="py-8 text-center space-y-3">
-                  <RefreshCw className="w-8 h-8 mx-auto text-amber-500 animate-spin" />
-                  <p className="text-xs font-serif font-bold text-amber-700 dark:text-amber-300">
+ <div className="py-8 text-center space-y-3">
+ <RefreshCw className="w-8 h-8 mx-auto text-amber-500 animate-spin" />
+ <p className="text-xs font-serif font-bold text-amber-700 dark:text-amber-300">
                     {language === 'hi' 
                       ? 'सतगुरु कबीर वाणी का गूढ़ आध्यात्मिक रहस्य विश्लेषित किया जा रहा है...' 
                       : language === 'pb' 
                       ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਬਾਣੀ ਦਾ ਗੂੜ੍ਹ ਅਧਿਆਤਮਕ ਰਹੱਸ ਵਿਸ਼ਲੇਸ਼ਿਤ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ...' 
                       : 'Decoding mystical reversal essence...'}
-                  </p>
-                </div>
+ </p>
+ </div>
               )}
 
               {/* Analysis Content */}
               {!isAnalyzing && analysis && (
-                <div className="space-y-4 text-xs sm:text-sm font-serif">
+ <div className="space-y-4 text-xs sm:text-sm font-serif">
                   {/* Formula Bar */}
-                  <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-500/30 text-center">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-300 block mb-1">
+ <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-500/30 text-center">
+ <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-300 block mb-1">
                       ⚡ {language === 'hi' ? 'उलटबांसी का मुख्य आध्यात्मिक सूत्र' : language === 'pb' ? 'ਉਲਟਬਾਂਸੀ ਦਾ ਮੁੱਖ ਅਧਿਆਤਮਕ ਸੂਤਰ' : 'Core Mystical Reversal Formula'}
-                    </span>
-                    <strong className="text-sm sm:text-base font-black text-amber-800 dark:text-amber-200">
+ </span>
+ <strong className="text-sm sm:text-base font-black text-amber-800 dark:text-amber-200">
                       {analysis.mysticalReversalFormula}
-                    </strong>
-                  </div>
+ </strong>
+ </div>
 
                   {/* Outer Paradox vs Esoteric Reversal Grid */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 space-y-1">
-                      <div className="flex items-center gap-1.5 text-rose-700 dark:text-rose-300 font-bold text-xs">
-                        <Flame className="w-3.5 h-3.5" />
-                        <span>{language === 'hi' ? '1. बाह्य उल्टा दृश्य (इंद्रिय भ्रम)' : language === 'pb' ? '1. ਬਾਹਰੀ ਉਲਟਾ ਦ੍ਰਿਸ਼ (ਇੰਦਰੀ ਭਰਮ)' : '1. Outer Paradox (Sensory Illusion)'}</span>
-                      </div>
-                      <p className="leading-relaxed opacity-90 text-xs sm:text-sm" style={{ color: theme.textPrimary }}>
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+ <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 space-y-1">
+ <div className="flex items-center gap-1.5 text-rose-700 dark:text-rose-300 font-bold text-xs">
+ <Flame className="w-3.5 h-3.5" />
+ <span>{language === 'hi' ? '1. बाह्य उल्टा दृश्य (इंद्रिय भ्रम)' : language === 'pb' ? '1. ਬਾਹਰੀ ਉਲਟਾ ਦ੍ਰਿਸ਼ (ਇੰਦਰੀ ਭਰਮ)' : '1. Outer Paradox (Sensory Illusion)'}</span>
+ </div>
+ <p className="leading-relaxed opacity-90 text-xs sm:text-sm" style={{ color: theme.textPrimary }}>
                         {analysis.outerParadoxDeconstruction}
-                      </p>
-                    </div>
+ </p>
+ </div>
 
-                    <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 space-y-1">
-                      <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300 font-bold text-xs">
-                        <Cpu className="w-3.5 h-3.5" />
-                        <span>{language === 'hi' ? '2. अंतर्मुखी उलटबांसी रहस्य (आत्मज्ञान)' : language === 'pb' ? '2. ਅੰਤਰਮੁਖੀ ਉਲਟਬਾਂਸੀ ਰਹੱਸ (ਆਤਮ ਗਿਆਨ)' : '2. Esoteric Reversal (Inner Awakening)'}</span>
-                      </div>
-                      <p className="leading-relaxed opacity-90 text-xs sm:text-sm" style={{ color: theme.textPrimary }}>
+ <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 space-y-1">
+ <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300 font-bold text-xs">
+ <Cpu className="w-3.5 h-3.5" />
+ <span>{language === 'hi' ? '2. अंतर्मुखी उलटबांसी रहस्य (आत्मज्ञान)' : language === 'pb' ? '2. ਅੰਤਰਮੁਖੀ ਉਲਟਬਾਂਸੀ ਰਹੱਸ (ਆਤਮ ਗਿਆਨ)' : '2. Esoteric Reversal (Inner Awakening)'}</span>
+ </div>
+ <p className="leading-relaxed opacity-90 text-xs sm:text-sm" style={{ color: theme.textPrimary }}>
                         {analysis.esotericReversalAnalysis}
-                      </p>
-                    </div>
-                  </div>
+ </p>
+ </div>
+ </div>
 
                   {/* Practical Sadhana Guidance */}
-                  <div className="p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/20 space-y-1">
-                    <div className="flex items-center gap-1.5 text-blue-700 dark:text-blue-300 font-bold text-xs">
-                      <Compass className="w-3.5 h-3.5" />
-                      <span>{language === 'hi' ? '3. साधक हेतु व्यावहारिक साधना सूत्र' : language === 'pb' ? '3. ਸਾਧਕ ਲਈ ਵਿਵਹਾਰਕ ਸਾਧਨਾ ਸੂਤਰ' : '3. Practical Sadhana Guidance'}</span>
-                    </div>
-                    <p className="leading-relaxed opacity-90 text-xs sm:text-sm" style={{ color: theme.textPrimary }}>
+ <div className="p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/20 space-y-1">
+ <div className="flex items-center gap-1.5 text-blue-700 dark:text-blue-300 font-bold text-xs">
+ <Compass className="w-3.5 h-3.5" />
+ <span>{language === 'hi' ? '3. साधक हेतु व्यावहारिक साधना सूत्र' : language === 'pb' ? '3. ਸਾਧਕ ਲਈ ਵਿਵਹਾਰਕ ਸਾਧਨਾ ਸੂਤਰ' : '3. Practical Sadhana Guidance'}</span>
+ </div>
+ <p className="leading-relaxed opacity-90 text-xs sm:text-sm" style={{ color: theme.textPrimary }}>
                       {analysis.practicalSadhanaGuidance}
-                    </p>
-                  </div>
+ </p>
+ </div>
 
                   {/* Golden Quote */}
                   {analysis.coreTeachingQuote && (
-                    <div className="p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-amber-500/30 text-center italic font-serif text-xs sm:text-sm text-amber-700 dark:text-amber-300">
+ <div className="p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-amber-500/30 text-center italic font-serif text-xs sm:text-sm text-amber-700 dark:text-amber-300">
                       {analysis.coreTeachingQuote}
-                    </div>
+ </div>
                   )}
-                </div>
+ </div>
               )}
-            </div>
-          </motion.div>
+ </div>
+ </motion.div>
         )}
-      </AnimatePresence>
+ </AnimatePresence>
 
       {/* Accordion Content for Meaning & Symbols */}
-      <AnimatePresence>
+ <AnimatePresence>
         {isOpen && (
-          <motion.div
+ <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: 'easeInOut' }}
             className="overflow-hidden"
           >
-            <motion.div
+ <motion.div
               initial={{ y: 12, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.3, delay: 0.08 }}
               className="pt-3 border-t border-dashed border-amber-500/20 space-y-4 text-xs sm:text-sm"
             >
               {/* Outer Paradox vs Spiritual Reality */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div 
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+ <div 
                   style={{ backgroundColor: 'rgba(239, 68, 68, 0.06)', borderColor: 'rgba(239, 68, 68, 0.2)' }}
                   className="p-3.5 rounded-2xl border space-y-1 transition hover:shadow-sm"
                 >
-                  <p className="text-[10px] font-black uppercase tracking-wider text-rose-600 dark:text-rose-400">
+ <p className="text-[10px] font-black uppercase tracking-wider text-rose-600 dark:text-rose-400">
                     🌪️ {language === 'hi' ? 'बाह्य कौतूहल (उल्टा अर्थ)' : language === 'pb' ? 'ਬਾਹਰੀ ਕੌਤਕ (ਉਲਟਾ ਅਰਥ)' : 'Literal Paradox'}
-                  </p>
-                  <p className="leading-relaxed opacity-90">{displayLiteral}</p>
-                </div>
+ </p>
+ <p className="leading-relaxed opacity-90">{displayLiteral}</p>
+ </div>
 
-                <div 
+ <div 
                   style={{ backgroundColor: 'rgba(34, 197, 94, 0.06)', borderColor: 'rgba(34, 197, 94, 0.2)' }}
                   className="p-3.5 rounded-2xl border space-y-1 transition hover:shadow-sm"
                 >
-                  <p className="text-[10px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+ <p className="text-[10px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
                     💡 {language === 'hi' ? 'आंतरिक योग संकेत (सीधा भेद)' : language === 'pb' ? 'ਅੰਦਰੂਨੀ ਯੋਗ ਸੰਕੇਤ (ਸਿੱਧਾ ਭੇਦ)' : 'Inner Yogic Clue'}
-                  </p>
-                  <p className="leading-relaxed opacity-90">{displaySpiritual}</p>
-                </div>
-              </div>
+ </p>
+ <p className="leading-relaxed opacity-90">{displaySpiritual}</p>
+ </div>
+ </div>
 
               {/* Deep Meaning Section Sourced from Ulatvasi Database */}
               {item.mysticalUnveiling && item.mysticalUnveiling.deepMeaning && (
-                <motion.div 
+ <motion.div 
                   initial={{ scale: 0.99, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ duration: 0.25, delay: 0.12 }}
                   style={{ backgroundColor: theme.bgSecondary, borderColor: 'rgba(245, 158, 11, 0.35)' }}
                   className="p-4 rounded-2xl border-2 space-y-2 shadow-inner"
                 >
-                  <div className="flex items-center gap-2 text-amber-800 dark:text-amber-200 font-black text-xs uppercase tracking-wider border-b pb-2 border-amber-500/25">
-                    <Sparkles className="w-4 h-4 text-amber-600 animate-pulse" />
-                    <span>
+ <div className="flex items-center gap-2 text-amber-800 dark:text-amber-200 font-black text-xs uppercase tracking-wider border-b pb-2 border-amber-500/25">
+ <Sparkles className="w-4 h-4 text-amber-600 animate-pulse" />
+ <span>
                       {language === 'hi' 
                         ? '🔮 गहन आध्यात्मिक एवं योगार्थ रहस्य (Deep Meaning):' 
                         : language === 'pb' 
                         ? '🔮 ਗੂੜ੍ਹ ਅਧਿਆਤਮਕ ਅਤੇ ਯੋਗ ਅਰਥ (Deep Meaning):' 
                         : '🔮 Deep Spiritual & Yogic Philosophy (Deep Meaning):'}
-                    </span>
-                  </div>
-                  <p className="leading-relaxed opacity-95 text-xs sm:text-sm font-serif italic" style={{ color: theme.textPrimary }}>
-                    "{item.mysticalUnveiling.deepMeaning[language as keyof typeof item.mysticalUnveiling.deepMeaning] || item.mysticalUnveiling.deepMeaning.hi}"
-                  </p>
+ </span>
+ </div>
+ <p className="leading-relaxed opacity-95 text-xs sm:text-sm font-serif italic" style={{ color: theme.textPrimary }}>
+ "{item.mysticalUnveiling.deepMeaning[language as keyof typeof item.mysticalUnveiling.deepMeaning] || item.mysticalUnveiling.deepMeaning.hi}"
+ </p>
                   {(item.practicalSadhana || item.mysticalUnveiling.kabirPhilosophy) && (
-                    <div className="pt-2 border-t border-amber-500/20 text-[11px] opacity-85 font-serif space-y-0.5">
-                      <strong className="text-amber-700 dark:text-amber-300">
+ <div className="pt-2 border-t border-amber-500/20 text-[11px] opacity-85 font-serif space-y-0.5">
+ <strong className="text-amber-700 dark:text-amber-300">
                         {item.practicalSadhana
                           ? language === 'hi'
                             ? '३. साधक हेतु व्यावहारिक साधना सूत्र:'
@@ -1346,63 +1346,63 @@ const UlatvasiAccordionItem: React.FC<UlatvasiAccordionItemProps> = ({
                           : language === 'pb'
                           ? 'ਸੰਤਮਤ ਦਰਸ਼ਨ:'
                           : 'Kabir Philosophy:'}
-                      </strong>
-                      <p className="opacity-90">
+ </strong>
+ <p className="opacity-90">
                         {item.practicalSadhana?.[language] ||
                           item.mysticalUnveiling.kabirPhilosophy?.[
                             language as keyof typeof item.mysticalUnveiling.kabirPhilosophy
                           ] ||
                           item.practicalSadhana?.hi ||
                           item.mysticalUnveiling.kabirPhilosophy?.hi}
-                      </p>
-                    </div>
+ </p>
+ </div>
                   )}
-                </motion.div>
+ </motion.div>
               )}
 
               {/* Decoded Symbols */}
               {item.symbols && item.symbols.length > 0 && (
-                <div className="space-y-2">
-                  <p className="text-[10px] font-black uppercase tracking-wider text-amber-600">
+ <div className="space-y-2">
+ <p className="text-[10px] font-black uppercase tracking-wider text-amber-600">
                     🔍 {language === 'hi' ? 'शब्द-दर-शब्द प्रतीक व्याख्या' : language === 'pb' ? 'ਸ਼ਬਦ-ਦਰ-ਸ਼ਬਦ ਪ੍ਰਤੀਕ ਵਿਆਖਿਆ' : 'Word-by-Word Decoded Symbols'}
-                  </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+ </p>
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {item.symbols.map((sym, sIdx) => {
                       const symMeaning = sym.meaning[language] || sym.meaning.hi;
                       return (
-                        <div
+ <div
                           key={sIdx}
                           style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
                           className="p-2.5 rounded-xl border flex items-start gap-2 text-xs"
                         >
-                          <span className="text-sm shrink-0">{sym.symbol.split(' ')[0]}</span>
-                          <div>
-                            <strong style={{ color: theme.sacredMaroon }}>{sym.symbol}</strong>
-                            <p style={{ color: theme.textSecondary }} className="text-[11px] mt-0.5 leading-tight">
+ <span className="text-sm shrink-0">{sym.symbol.split(' ')[0]}</span>
+ <div>
+ <strong style={{ color: theme.sacredMaroon }}>{sym.symbol}</strong>
+ <p style={{ color: theme.textSecondary }} className="text-[11px] mt-0.5 leading-tight">
                               {symMeaning}
-                            </p>
-                          </div>
-                        </div>
+ </p>
+ </div>
+ </div>
                       );
                     })}
-                  </div>
-                </div>
+ </div>
+ </div>
               )}
 
               {/* Deep Spiritual Unveiling */}
               {displayDeepMeaning && (
-                <div 
+ <div 
                   style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
                   className="p-4 rounded-2xl border space-y-1.5"
                 >
-                  <div className="flex items-center gap-1.5 text-xs font-black text-amber-600">
-                    <BookOpen className="w-3.5 h-3.5" />
-                    <span>{language === 'hi' ? 'विस्तृत आध्यात्मिक भावार्थ' : language === 'pb' ? 'ਵਿਸਤ੍ਰਿਤ ਅਧਿਆਤਮਕ ਭਾਵਾਰਥ' : 'Detailed Spiritual Meaning'}</span>
-                  </div>
-                  <p className="font-serif leading-relaxed text-xs sm:text-sm" style={{ color: theme.textPrimary }}>
+ <div className="flex items-center gap-1.5 text-xs font-black text-amber-600">
+ <BookOpen className="w-3.5 h-3.5" />
+ <span>{language === 'hi' ? 'विस्तृत आध्यात्मिक भावार्थ' : language === 'pb' ? 'ਵਿਸਤ੍ਰਿਤ ਅਧਿਆਤਮਕ ਭਾਵਾਰਥ' : 'Detailed Spiritual Meaning'}</span>
+ </div>
+ <p className="font-serif leading-relaxed text-xs sm:text-sm" style={{ color: theme.textPrimary }}>
                     {displayDeepMeaning}
-                  </p>
-                </div>
+ </p>
+ </div>
               )}
 
               {/* Deep Connection: Thematically Similar Pads */}
@@ -1414,55 +1414,55 @@ const UlatvasiAccordionItem: React.FC<UlatvasiAccordionItemProps> = ({
                 if (similarPads.length === 0) return null;
 
                 return (
-                  <div className="pt-3 border-t border-dashed border-amber-500/20 space-y-2.5">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-300">
-                      <Compass className="w-4 h-4 text-amber-600 animate-spin" />
-                      <span>
+ <div className="pt-3 border-t border-dashed border-amber-500/20 space-y-2.5">
+ <div className="flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-300">
+ <Compass className="w-4 h-4 text-amber-600 animate-spin" />
+ <span>
                         {language === 'hi' 
                           ? '🔗 गहन संबंध: अन्य समान दार्शनिक पद' 
                           : language === 'pb' 
                           ? '🔗 ਗੂੜ੍ਹ ਸੰਬੰਧ: ਹੋਰ ਸਮਾਨ ਪਦ' 
                           : '🔗 Deep Connection: Thematically Similar Pads'}
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+ </span>
+ </div>
+ <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       {similarPads.map(sim => (
-                        <button
+ <button
                           key={sim.id}
                           onClick={() => onSelectUlatvasi(sim.id)}
                           style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
                           className="p-3 rounded-xl border text-left space-y-1 hover:border-amber-500 transition cursor-pointer group shadow-2xs hover:scale-[1.02]"
                         >
-                          <div className="flex items-center justify-between text-[10px] font-bold text-amber-600">
-                            <span>{language === 'pb' ? 'ਪਦ' : language === 'en' ? 'Verse' : 'पद'} #{sim.number || sim.id}</span>
-                            <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                          </div>
-                          <p className="font-serif font-bold text-xs line-clamp-1" style={{ color: theme.sacredMaroon }}>
+ <div className="flex items-center justify-between text-[10px] font-bold text-amber-600">
+ <span>{language === 'pb' ? 'ਪਦ' : language === 'en' ? 'Verse' : 'पद'} #{sim.number || sim.id}</span>
+ <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+ </div>
+ <p className="font-serif font-bold text-xs line-clamp-1" style={{ color: theme.sacredMaroon }}>
                             {sim.title[language] || sim.title.hi}
-                          </p>
-                          <p className="text-[11px] opacity-75 line-clamp-1 font-serif" style={{ color: theme.textPrimary }}>
+ </p>
+ <p className="text-[11px] opacity-75 line-clamp-1 font-serif" style={{ color: theme.textPrimary }}>
                             {sim.verse[language] || sim.verse.hi}
-                          </p>
-                        </button>
+ </p>
+ </button>
                       ))}
-                    </div>
-                  </div>
+ </div>
+ </div>
                 );
               })()}
-            </motion.div>
-          </motion.div>
+ </motion.div>
+ </motion.div>
         )}
-      </AnimatePresence>
+ </AnimatePresence>
 
       {/* Sacred Quote Card Modal for Community Sharing */}
       {isQuoteCardOpen && (
-        <QuoteCardModal
+ <QuoteCardModal
           isOpen={isQuoteCardOpen}
           onClose={() => setIsQuoteCardOpen(false)}
           sakhi={ulatvasiSakhi}
           initialLanguage={language}
         />
       )}
-    </motion.div>
+ </motion.div>
   );
 };

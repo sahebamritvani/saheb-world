@@ -334,15 +334,15 @@ export const FloatingActionMenu: React.FC<FloatingActionMenuProps> = ({
   const positionClasses = `${expandVertical === 'up' ? 'bottom-14 sm:bottom-16 mb-2' : 'top-14 sm:top-16 mt-2'} ${expandHorizontal === 'left' ? 'right-0' : 'left-0'}`;
 
   return (
-    <nav 
+ <nav 
       aria-label={labels.title} 
       ref={menuRef} 
       className={`fixed bottom-20 sm:bottom-6 right-4 sm:right-7 z-[40] print:hidden touch-manipulation select-none transition-opacity duration-300 ${isScrolling && !isOpen ? 'opacity-30 pointer-events-none' : 'opacity-100 pointer-events-auto'}`}
     >
       {/* Dim Backdrop Overlay when open */}
-      <AnimatePresence>
+ <AnimatePresence>
         {isOpen && (
-          <motion.div
+ <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -351,12 +351,12 @@ export const FloatingActionMenu: React.FC<FloatingActionMenuProps> = ({
             className="fixed inset-0 z-[-1] bg-black/30 dark:bg-black/60 backdrop-blur-[2px]"
           />
         )}
-      </AnimatePresence>
+ </AnimatePresence>
 
       {/* Action Menu List with Boundary-Aware Dynamic Positioning & ARIA Menu Role */}
-      <AnimatePresence>
+ <AnimatePresence>
         {isOpen && (
-          <motion.div
+ <motion.div
             id="floating-action-menu-dropdown"
             role="menu"
             aria-orientation="vertical"
@@ -373,20 +373,20 @@ export const FloatingActionMenu: React.FC<FloatingActionMenuProps> = ({
             }}
           >
             {/* Header Title inside Menu */}
-            <div className="w-full px-2.5 py-1.5 border-b flex items-center justify-between gap-2 shrink-0 min-h-[36px]" style={{ borderColor: theme.cardBorder }}>
-              <span className="text-[11px] font-black uppercase tracking-wider font-serif flex items-center gap-1.5" style={{ color: theme.sacredMaroon }}>
-                <Compass className="w-3.5 h-3.5 text-amber-600 animate-spin-slow" aria-hidden="true" />
-                <span>{labels.title}</span>
-              </span>
-              <span className="text-[10px] font-mono opacity-70" style={{ color: theme.textMuted }}>
+ <div className="w-full px-2.5 py-1.5 border-b flex items-center justify-between gap-2 shrink-0 min-h-[36px]" style={{ borderColor: theme.cardBorder }}>
+ <span className="text-[11px] font-black uppercase tracking-wider font-serif flex items-center gap-1.5" style={{ color: theme.sacredMaroon }}>
+ <Compass className="w-3.5 h-3.5 text-amber-600 animate-spin-slow" aria-hidden="true" />
+ <span>{labels.title}</span>
+ </span>
+ <span className="text-[10px] font-mono opacity-70" style={{ color: theme.textMuted }}>
                 ।। साहेब ।।
-              </span>
-            </div>
+ </span>
+ </div>
 
             {/* Menu Buttons List - Height-constrained to 48vh to strictly fit viewport with minimum 48px touch targets */}
-            <div className="w-full space-y-1.5 max-h-[48vh] sm:max-h-[60vh] overflow-y-auto pr-1">
+ <div className="w-full space-y-1.5 max-h-[48vh] sm:max-h-[60vh] overflow-y-auto pr-1">
               {menuActions.map((act, index) => (
-                <motion.button
+ <motion.button
                   key={act.id}
                   ref={(el) => { actionButtonsRef.current[index] = el; }}
                   role="menuitem"
@@ -406,19 +406,19 @@ export const FloatingActionMenu: React.FC<FloatingActionMenuProps> = ({
                   className={`w-full min-h-[48px] px-3.5 py-2.5 rounded-xl sm:rounded-2xl border flex items-center justify-between gap-3 text-xs sm:text-sm font-serif font-bold transition-all transform active:scale-95 cursor-pointer shadow-xs focus:outline-hidden touch-manipulation ${act.color}`}
                   title={act.label}
                 >
-                  <span className="flex items-center gap-2.5 leading-tight">
+ <span className="flex items-center gap-2.5 leading-tight">
                     {act.icon}
-                    <span>{act.label}</span>
-                  </span>
-                </motion.button>
+ <span>{act.label}</span>
+ </span>
+ </motion.button>
               ))}
-            </div>
-          </motion.div>
+ </div>
+ </motion.div>
         )}
-      </AnimatePresence>
+ </AnimatePresence>
 
       {/* Main Unified Floating Action Button (FAB) with Minimum 48x48px Touch Target */}
-      <motion.button
+ <motion.button
         id="unified-floating-action-menu-btn"
         type="button"
         aria-expanded={isOpen}
@@ -439,12 +439,12 @@ export const FloatingActionMenu: React.FC<FloatingActionMenuProps> = ({
         }}
       >
         {/* Subtle glowing ring effect */}
-        <span className="absolute inset-0 rounded-full bg-amber-400/20 animate-ping pointer-events-none opacity-40 group-hover:opacity-75" aria-hidden="true" />
+ <span className="absolute inset-0 rounded-full bg-amber-400/20 animate-ping pointer-events-none opacity-40 group-hover:opacity-75" aria-hidden="true" />
 
         {/* Icon transition between Compass/Flower and Close X */}
-        <AnimatePresence mode="wait">
+ <AnimatePresence mode="wait">
           {isOpen ? (
-            <motion.div
+ <motion.div
               key="close-icon"
               initial={{ rotate: -90, scale: 0 }}
               animate={{ rotate: 0, scale: 1 }}
@@ -452,10 +452,10 @@ export const FloatingActionMenu: React.FC<FloatingActionMenuProps> = ({
               transition={{ duration: 0.18 }}
               className="text-amber-100 flex items-center justify-center min-w-[24px] min-h-[24px]"
             >
-              <X className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.5]" aria-hidden="true" />
-            </motion.div>
+ <X className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.5]" aria-hidden="true" />
+ </motion.div>
           ) : (
-            <motion.div
+ <motion.div
               key="open-icon"
               initial={{ rotate: 90, scale: 0 }}
               animate={{ rotate: 0, scale: 1 }}
@@ -463,19 +463,19 @@ export const FloatingActionMenu: React.FC<FloatingActionMenuProps> = ({
               transition={{ duration: 0.18 }}
               className="flex items-center justify-center text-amber-200 min-w-[24px] min-h-[24px]"
             >
-              <Flower2 className="w-6 h-6 sm:w-7 sm:h-7 animate-pulse group-hover:rotate-12 transition-transform drop-shadow-md" aria-hidden="true" />
-            </motion.div>
+ <Flower2 className="w-6 h-6 sm:w-7 sm:h-7 animate-pulse group-hover:rotate-12 transition-transform drop-shadow-md" aria-hidden="true" />
+ </motion.div>
           )}
-        </AnimatePresence>
+ </AnimatePresence>
 
         {/* Active voice indicator dot if mic listening */}
         {isListeningVoice && !isOpen && (
-          <span className="absolute top-1 right-1 flex h-3.5 w-3.5" aria-label="Voice Listening Active">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-red-600 border border-white"></span>
-          </span>
+ <span className="absolute top-1 right-1 flex h-3.5 w-3.5" aria-label="Voice Listening Active">
+ <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+ <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-red-600 border border-white"></span>
+ </span>
         )}
-      </motion.button>
-    </nav>
+ </motion.button>
+ </nav>
   );
 };

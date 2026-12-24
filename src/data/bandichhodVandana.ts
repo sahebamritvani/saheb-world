@@ -41,16 +41,16 @@ export const BANDICHHOD_VANDANA_STANZAS: VandanaStanza[] = [
     type: 'vandana',
     lines: {
       hi: [
-        'शीश झुकाकर चरणन में, वंदना करें हम बारंबार॥',
-        'भवसागर से पार करो तुम, हे बंदीछोड़ सतगुरु तारणहार॥',
+ 'शीश झुकाकर चरणन में, वंदना करें हम बारंबार॥',
+ 'भवसागर से पार करो तुम, हे बंदीछोड़ सतगुरु तारणहार॥',
       ],
       pb: [
-        'ਸ਼ੀਸ਼ ਝੁਕਾਕਰ ਚਰਨਨ ਮੇਂ, ਵੰਦਨਾ ਕਰੇਂ ਹਮ ਬਾਰੰਬਾਰ॥',
-        'ਭਵਸਾਗਰ ਸੇ ਪਾਰ ਕਰੋ ਤੁਮ, ਹੇ ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਤਾਰਣਹਾਰ॥',
+ 'ਸ਼ੀਸ਼ ਝੁਕਾਕਰ ਚਰਨਨ ਮੇਂ, ਵੰਦਨਾ ਕਰੇਂ ਹਮ ਬਾਰੰਬਾਰ॥',
+ 'ਭਵਸਾਗਰ ਸੇ ਪਾਰ ਕਰੋ ਤੁਮ, ਹੇ ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਤਾਰਣਹਾਰ॥',
       ],
       en: [
-        'Sheesh jhukaakar charanan mein, vandana karein hum baarambaar.',
-        'Bhavsaagar se paar karo tum, he Bandichhod Satguru taaranhaar.',
+ 'Sheesh jhukaakar charanan mein, vandana karein hum baarambaar.',
+ 'Bhavsaagar se paar karo tum, he Bandichhod Satguru taaranhaar.',
       ],
     },
     bhavarth: {
@@ -64,16 +64,16 @@ export const BANDICHHOD_VANDANA_STANZAS: VandanaStanza[] = [
     type: 'vandana',
     lines: {
       hi: [
-        'मन का सारा भ्रम मिट जाए, ऐसी ज्ञान की ज्योति जगाओ॥',
-        'माया-मोह के इस बंधन से, हे साहेब, अब हमें छुड़ाओ॥',
+ 'मन का सारा भ्रम मिट जाए, ऐसी ज्ञान की ज्योति जगाओ॥',
+ 'माया-मोह के इस बंधन से, हे साहेब, अब हमें छुड़ाओ॥',
       ],
       pb: [
-        'ਮਨ ਕਾ ਸਾਰਾ ਭ੍ਰਮ ਮਿਟ ਜਾਏ, ਐਸੀ ਗਿਆਨ ਕੀ ਜਯੋਤੀ ਜਗਾਓ॥',
-        'ਮਾਇਆ-ਮੋਹ ਕੇ ਇਸ ਬੰਧਨ ਸੇ, ਹੇ ਸਾਹੇਬ, ਅਬ ਹਮੇਂ ਛੁਡਾਓ॥',
+ 'ਮਨ ਕਾ ਸਾਰਾ ਭ੍ਰਮ ਮਿਟ ਜਾਏ, ਐਸੀ ਗਿਆਨ ਕੀ ਜਯੋਤੀ ਜਗਾਓ॥',
+ 'ਮਾਇਆ-ਮੋਹ ਕੇ ਇਸ ਬੰਧਨ ਸੇ, ਹੇ ਸਾਹੇਬ, ਅਬ ਹਮੇਂ ਛੁਡਾਓ॥',
       ],
       en: [
-        'Man ka saara bhram mit jaaye, aisi gyaan ki jyoti jagaao.',
-        'Maaya-moh ke is bandhan se, he Saheb, ab humein chhudaao.',
+ 'Man ka saara bhram mit jaaye, aisi gyaan ki jyoti jagaao.',
+ 'Maaya-moh ke is bandhan se, he Saheb, ab humein chhudaao.',
       ],
     },
     bhavarth: {
@@ -87,16 +87,16 @@ export const BANDICHHOD_VANDANA_STANZAS: VandanaStanza[] = [
     type: 'vandana',
     lines: {
       hi: [
-        'तुम समदर्शी, परम दयालु, शांति का तुम ही आधार॥',
-        'शरण तुम्हारी आए सेवक, कर लो साहेब अब स्वीकार॥',
+ 'तुम समदर्शी, परम दयालु, शांति का तुम ही आधार॥',
+ 'शरण तुम्हारी आए सेवक, कर लो साहेब अब स्वीकार॥',
       ],
       pb: [
-        'ਤੁਮ ਸਮਦਰਸ਼ੀ, ਪਰਮ ਦਿਆਲੂ, ਸ਼ਾਂਤੀ ਕਾ ਤੁਮ ਹੀ ਆਧਾਰ॥',
-        'ਸ਼ਰਣ ਤੁਮ੍ਹਾਰੀ ਆਏ ਸੇਵਕ, ਕਰ ਲੋ ਸਾਹੇਬ ਅਬ ਸਵੀਕਾਰ॥',
+ 'ਤੁਮ ਸਮਦਰਸ਼ੀ, ਪਰਮ ਦਿਆਲੂ, ਸ਼ਾਂਤੀ ਕਾ ਤੁਮ ਹੀ ਆਧਾਰ॥',
+ 'ਸ਼ਰਣ ਤੁਮ੍ਹਾਰੀ ਆਏ ਸੇਵਕ, ਕਰ ਲੋ ਸਾਹੇਬ ਅਬ ਸਵੀਕਾਰ॥',
       ],
       en: [
-        'Tum samdarshi, param dayaalu, shaanti ka tum hi aadhaar.',
-        'Sharan tumhaari aaye sevak, kar lo Saheb ab sweekaar.',
+ 'Tum samdarshi, param dayaalu, shaanti ka tum hi aadhaar.',
+ 'Sharan tumhaari aaye sevak, kar lo Saheb ab sweekaar.',
       ],
     },
     bhavarth: {
@@ -110,16 +110,16 @@ export const BANDICHHOD_VANDANA_STANZAS: VandanaStanza[] = [
     type: 'vandana',
     lines: {
       hi: [
-        'सत्यनाम का सुमिरन देकर, घट में अमृत रस बरसाओ॥',
-        'दया तुम्हारी बनी रहे नित, हृदय में धीरज ठहराओ॥',
+ 'सत्यनाम का सुमिरन देकर, घट में अमृत रस बरसाओ॥',
+ 'दया तुम्हारी बनी रहे नित, हृदय में धीरज ठहराओ॥',
       ],
       pb: [
-        'ਸਤਯਨਾਮ ਕਾ ਸੁਮਿਰਨ ਦੇਕਰ, ਘਟ ਮੇਂ ਅੰਮ੍ਰਿਤ ਰਸ ਬਰਸਾਓ॥',
-        'ਦਇਆ ਤੁਮ੍ਹਾਰੀ ਬਨੀ ਰਹੇ ਨਿਤ, ਹਿਰਦੇ ਮੇਂ ਧੀਰਜ ਠਹਰਾਓ॥',
+ 'ਸਤਯਨਾਮ ਕਾ ਸੁਮਿਰਨ ਦੇਕਰ, ਘਟ ਮੇਂ ਅੰਮ੍ਰਿਤ ਰਸ ਬਰਸਾਓ॥',
+ 'ਦਇਆ ਤੁਮ੍ਹਾਰੀ ਬਨੀ ਰਹੇ ਨਿਤ, ਹਿਰਦੇ ਮੇਂ ਧੀਰਜ ਠਹਰਾਓ॥',
       ],
       en: [
-        'Satyanaam ka sumiran dekar, ghat mein amrit ras barsaao.',
-        'Dayaa tumhaari bani rahe nit, hriday mein dheeraj thahraao.',
+ 'Satyanaam ka sumiran dekar, ghat mein amrit ras barsaao.',
+ 'Dayaa tumhaari bani rahe nit, hriday mein dheeraj thahraao.',
       ],
     },
     bhavarth: {
@@ -133,16 +133,16 @@ export const BANDICHHOD_VANDANA_STANZAS: VandanaStanza[] = [
     type: 'vandana',
     lines: {
       hi: [
-        'निंदा, ईर्ष्या, छल-अभिमान, हमारी वृत्ति से दूर हटाओ॥',
-        'कथनी-करनी एक बने अब, ऐसा सीधा पंथ दिखाओ॥',
+ 'निंदा, ईर्ष्या, छल-अभिमान, हमारी वृत्ति से दूर हटाओ॥',
+ 'कथनी-करनी एक बने अब, ऐसा सीधा पंथ दिखाओ॥',
       ],
       pb: [
-        'ਨਿੰਦਾ, ਈਰਖਾ, ਛਲ-ਅਭਿਮਾਨ, ਹਮਾਰੀ ਬਿਰਤੀ ਸੇ ਦੂਰ ਹਟਾਓ॥',
-        'ਕਥਨੀ-ਕਰਨੀ ਏਕ ਬਨੇ ਅਬ, ਐਸਾ ਸਿੱਧਾ ਪੰਥ ਦਿਖਾਓ॥',
+ 'ਨਿੰਦਾ, ਈਰਖਾ, ਛਲ-ਅਭਿਮਾਨ, ਹਮਾਰੀ ਬਿਰਤੀ ਸੇ ਦੂਰ ਹਟਾਓ॥',
+ 'ਕਥਨੀ-ਕਰਨੀ ਏਕ ਬਨੇ ਅਬ, ਐਸਾ ਸਿੱਧਾ ਪੰਥ ਦਿਖਾਓ॥',
       ],
       en: [
-        'Ninda, eershya, chhal-abhimaan, hamaari vritti se door hataao.',
-        'Kathani-karni ek bane ab, aisa seedha panth dikhaao.',
+ 'Ninda, eershya, chhal-abhimaan, hamaari vritti se door hataao.',
+ 'Kathani-karni ek bane ab, aisa seedha panth dikhaao.',
       ],
     },
     bhavarth: {
@@ -156,16 +156,16 @@ export const BANDICHHOD_VANDANA_STANZAS: VandanaStanza[] = [
     type: 'vandana',
     lines: {
       hi: [
-        'शीश झुकाकर चरणन में, वंदना करें हम बारंबार॥',
-        'भवसागर से पार करो तुम, हे बंदीछोड़ सतगुरु तारणहार॥',
+ 'शीश झुकाकर चरणन में, वंदना करें हम बारंबार॥',
+ 'भवसागर से पार करो तुम, हे बंदीछोड़ सतगुरु तारणहार॥',
       ],
       pb: [
-        'ਸ਼ੀਸ਼ ਝੁਕਾਕਰ ਚਰਨਨ ਮੇਂ, ਵੰਦਨਾ ਕਰੇਂ ਹਮ ਬਾਰੰਬਾਰ॥',
-        'ਭਵਸਾਗਰ ਸੇ ਪਾਰ ਕਰੋ ਤੁਮ, ਹੇ ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਤਾਰਣਹਾਰ॥',
+ 'ਸ਼ੀਸ਼ ਝੁਕਾਕਰ ਚਰਨਨ ਮੇਂ, ਵੰਦਨਾ ਕਰੇਂ ਹਮ ਬਾਰੰਬਾਰ॥',
+ 'ਭਵਸਾਗਰ ਸੇ ਪਾਰ ਕਰੋ ਤੁਮ, ਹੇ ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਤਾਰਣਹਾਰ॥',
       ],
       en: [
-        'Sheesh jhukaakar charanan mein, vandana karein hum baarambaar.',
-        'Bhavsaagar se paar karo tum, he Bandichhod Satguru taaranhaar.',
+ 'Sheesh jhukaakar charanan mein, vandana karein hum baarambaar.',
+ 'Bhavsaagar se paar karo tum, he Bandichhod Satguru taaranhaar.',
       ],
     },
     bhavarth: {

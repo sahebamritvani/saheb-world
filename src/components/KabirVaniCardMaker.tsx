@@ -326,22 +326,22 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
 
 const PRELOADED_QUOTES: Record<Language, string[]> = {
   hi: [
-    'ना हम किया ना कर सके, ना करने योग सरीर।\nजो कुछ किया साहेब किया, कहत कबीर कबीर॥',
-    'गुरु गोविन्द दोऊ खड़े, काके लागू पाँय।\nबलिहारी गुरु आपने, गोविन्द दियो बताय॥',
-    'ऐसी वाणी बोलिए, मन का आपा खोय।\nऔरन को शीतल करे, आपहुं शीतल होय॥',
-    'माटी कहे कुम्हार से, तू क्या रौंदे मोहि।\nइक दिन ऐसा आएगा, मैं रौंदूंगी तोहि॥',
+ 'ना हम किया ना कर सके, ना करने योग सरीर।\nजो कुछ किया साहेब किया, कहत कबीर कबीर॥',
+ 'गुरु गोविन्द दोऊ खड़े, काके लागू पाँय।\nबलिहारी गुरु आपने, गोविन्द दियो बताय॥',
+ 'ऐसी वाणी बोलिए, मन का आपा खोय।\nऔरन को शीतल करे, आपहुं शीतल होय॥',
+ 'माटी कहे कुम्हार से, तू क्या रौंदे मोहि।\nइक दिन ऐसा आएगा, मैं रौंदूंगी तोहि॥',
   ],
   pb: [
-    'ਨਾ ਹਮ ਕੀਆ ਨਾ ਕਰ ਸਕੇ, ਨਾ ਕਰਨੇ ਯੋਗ ਸਰੀਰ।\nਜੋ ਕੁਛ ਕੀਆ ਸਾਹੇਬ ਕੀਆ, ਕਹਤ ਕਬੀਰ ਕਬੀਰ॥',
-    'ਗੁਰੂ ਗੋਵਿੰਦ ਦੋਊ ਖੜੇ, ਕਾਕੇ ਲਾਗੂ ਪਾਂਇ।\nਬਲਿਹਾਰੀ ਗੁਰੂ ਆਪਨੇ, ਗੋਵਿੰਦ ਦਿਓ ਬਤਾਇ॥',
-    'ਐਸੀ ਬਾਣੀ ਬੋਲੀਏ, ਮਨ ਕਾ ਆਪਾ ਖੋਇ।\nਔਰਨ ਕੋ ਸੀਤਲ ਕਰੇ, ਆਪਹੁਂ ਸੀਤਲ ਹੋਇ॥',
-    'ਮਾਟੀ ਕਹੇ ਕੁਮ੍ਹਾਰ ਸੇ, ਤੂ ਕਿਆ ਰੌਂਦੇ ਮੋਹਿ।\nਇਕ ਦਿਨ ਐਸਾ ਆਏਗਾ, ਮੈਂ ਰੌਂਦੂੰਗੀ ਤੋਹਿ॥',
+ 'ਨਾ ਹਮ ਕੀਆ ਨਾ ਕਰ ਸਕੇ, ਨਾ ਕਰਨੇ ਯੋਗ ਸਰੀਰ।\nਜੋ ਕੁਛ ਕੀਆ ਸਾਹੇਬ ਕੀਆ, ਕਹਤ ਕਬੀਰ ਕਬੀਰ॥',
+ 'ਗੁਰੂ ਗੋਵਿੰਦ ਦੋਊ ਖੜੇ, ਕਾਕੇ ਲਾਗੂ ਪਾਂਇ।\nਬਲਿਹਾਰੀ ਗੁਰੂ ਆਪਨੇ, ਗੋਵਿੰਦ ਦਿਓ ਬਤਾਇ॥',
+ 'ਐਸੀ ਬਾਣੀ ਬੋਲੀਏ, ਮਨ ਕਾ ਆਪਾ ਖੋਇ।\nਔਰਨ ਕੋ ਸੀਤਲ ਕਰੇ, ਆਪਹੁਂ ਸੀਤਲ ਹੋਇ॥',
+ 'ਮਾਟੀ ਕਹੇ ਕੁਮ੍ਹਾਰ ਸੇ, ਤੂ ਕਿਆ ਰੌਂਦੇ ਮੋਹਿ।\nਇਕ ਦਿਨ ਐਸਾ ਆਏਗਾ, ਮੈਂ ਰੌਂਦੂੰਗੀ ਤੋਹਿ॥',
   ],
   en: [
-    'Neither did I do it nor could I; this body has no strength to act.\nWhatever has been done, Saheb alone did it, says Kabir.',
-    'Guru and God both stand before me, to whom should I bow first?\nGlory to the Guru, who showed me the path to God.',
-    'Speak such sacred words that dissolve personal pride;\nSoothing the hearts of others while filling yourself with divine peace.',
-    'Clay says to the potter, why do you trample me?\nA day shall come, when I shall trample thee.',
+ 'Neither did I do it nor could I; this body has no strength to act.\nWhatever has been done, Saheb alone did it, says Kabir.',
+ 'Guru and God both stand before me, to whom should I bow first?\nGlory to the Guru, who showed me the path to God.',
+ 'Speak such sacred words that dissolve personal pride;\nSoothing the hearts of others while filling yourself with divine peace.',
+ 'Clay says to the potter, why do you trample me?\nA day shall come, when I shall trample thee.',
   ],
 };
 
@@ -999,26 +999,26 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 animate-fadeIn">
+ <div className="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 animate-fadeIn">
 
 
       {/* Header */}
-      <div
+ <div
         style={{
           backgroundColor: isDarkMode ? '#231812' : '#FDF8EE',
           borderColor: '#D97706',
         }}
         className="rounded-3xl border-2 p-5 sm:p-7 shadow-md space-y-2"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h1
+ <div className="flex flex-wrap items-center justify-between gap-2">
+ <h1
             style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
             className="text-xl sm:text-3xl font-serif font-black tracking-tight"
           >
             {ui.title}
-          </h1>
-          <div className="flex items-center gap-2">
-            <button
+ </h1>
+ <div className="flex items-center gap-2">
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.lightTap();
@@ -1032,71 +1032,71 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                 : language === 'en'
                 ? 'HD Wallpaper Studio →'
                 : 'HD वॉलपेपर स्टूडियो →'}
-            </button>
-            <span
+ </button>
+ <span
               style={{ color: theme.textSecondary }}
               className="text-xs font-serif font-bold tabular-nums"
             >
               {ui.createdLabel} {prefs.cardsGeneratedCount}
-            </span>
-          </div>
-        </div>
-        <p style={{ color: theme.textSecondary }} className="text-xs sm:text-sm font-serif leading-relaxed max-w-3xl">
+ </span>
+ </div>
+ </div>
+ <p style={{ color: theme.textSecondary }} className="text-xs sm:text-sm font-serif leading-relaxed max-w-3xl">
           {ui.subtitle}
-        </p>
-      </div>
+ </p>
+ </div>
 
       {/* Main 2-Column Studio */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+ <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         {/* Controls Column */}
-        <div
+ <div
           style={{
             backgroundColor: isDarkMode ? '#1C1612' : '#FFFFFF',
             borderColor: theme.cardBorder,
           }}
           className="lg:col-span-6 rounded-3xl border p-5 sm:p-6 shadow-sm space-y-5 flex flex-col justify-between"
         >
-          <div className="space-y-5">
+ <div className="space-y-5">
             {/* Studio Mode Tabs: Visual Card Designer vs Text Share/Copy */}
-            <div className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-black/5 dark:bg-black/30 border border-amber-500/20">
-              <button
+ <div className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-black/5 dark:bg-black/30 border border-amber-500/20">
+ <button
                 type="button"
                 onClick={() => setStudioTab('card')}
                 className={`py-2 px-3 rounded-xl text-xs font-serif font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
                   studioTab === 'card' ? 'bg-[#6B1D1D] text-white shadow-xs' : 'text-gray-700 dark:text-gray-300'
                 }`}
               >
-                <ImageIcon className="w-3.5 h-3.5 shrink-0" />
-                <span>
+ <ImageIcon className="w-3.5 h-3.5 shrink-0" />
+ <span>
                   {language === 'pb' ? 'ਕਾਰਡ ਡਿਜ਼ਾਈਨ' : language === 'en' ? 'Card Designer' : 'कार्ड डिज़ाइन'}
-                </span>
-              </button>
-              <button
+ </span>
+ </button>
+ <button
                 type="button"
                 onClick={() => setStudioTab('text')}
                 className={`py-2 px-3 rounded-xl text-xs font-serif font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
                   studioTab === 'text' ? 'bg-[#6B1D1D] text-white shadow-xs' : 'text-gray-700 dark:text-gray-300'
                 }`}
               >
-                <FileText className="w-3.5 h-3.5 shrink-0" />
-                <span>
+ <FileText className="w-3.5 h-3.5 shrink-0" />
+ <span>
                   {language === 'pb' ? 'ਪਾਠ ਕਾਪੀ / ਸਾਂਝਾ' : language === 'en' ? 'Text Share / Copy' : 'टेक्स्ट शेयर / कॉपी'}
-                </span>
-              </button>
-            </div>
+ </span>
+ </button>
+ </div>
 
             {/* 1. Quote / Sakhi Sangrah Selection */}
-            <div className="space-y-2.5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <label
+ <div className="space-y-2.5">
+ <div className="flex flex-wrap items-center justify-between gap-2">
+ <label
                   style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
                   className="text-sm font-serif font-black flex items-center gap-2"
                 >
-                  <Quote className="w-4 h-4 text-[#D97706]" />
-                  <span>{ui.selectQuote}</span>
-                </label>
-                <div className="flex items-center gap-1.5">
-                  <button
+ <Quote className="w-4 h-4 text-[#D97706]" />
+ <span>{ui.selectQuote}</span>
+ </label>
+ <div className="flex items-center gap-1.5">
+ <button
                     type="button"
                     onClick={() => {
                       sacredHaptics.lightTap();
@@ -1111,8 +1111,8 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                     className="px-2.5 py-1 rounded-lg border text-[11px] font-serif font-bold cursor-pointer transition whitespace-nowrap"
                   >
                     {language === 'pb' ? 'ਚੁਣੀਆਂ ਸਾਖੀਆਂ' : language === 'en' ? 'Curated' : 'चुनिंदा'}
-                  </button>
-                  <button
+ </button>
+ <button
                     type="button"
                     onClick={() => {
                       sacredHaptics.lightTap();
@@ -1127,8 +1127,8 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                     className="px-2.5 py-1 rounded-lg border text-[11px] font-serif font-bold cursor-pointer transition whitespace-nowrap"
                   >
                     {language === 'pb' ? 'ਸਾਖੀ ਸੰਗ੍ਰਹਿ' : language === 'en' ? 'Sakhi Sangrah' : 'साखी संग्रह'}
-                  </button>
-                  <button
+ </button>
+ <button
                     type="button"
                     onClick={() => {
                       sacredHaptics.lightTap();
@@ -1143,13 +1143,13 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                     className="px-2.5 py-1 rounded-lg border text-[11px] font-serif font-bold cursor-pointer transition whitespace-nowrap"
                   >
                     {ui.writeOwn}
-                  </button>
-                </div>
-              </div>
+ </button>
+ </div>
+ </div>
 
               {sourceMode === 'sakhi' ? (
-                <div className="space-y-2">
-                  <select
+ <div className="space-y-2">
+ <select
                     value={selectedSakhiId}
                     onChange={(e) => setSelectedSakhiId(e.target.value)}
                     style={{
@@ -1160,25 +1160,25 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                     className="w-full p-2.5 rounded-xl border text-xs font-serif"
                   >
                     {resolvedSakhis.map((s) => (
-                      <option key={s.id} value={s.id}>
+ <option key={s.id} value={s.id}>
                         {language === 'pb' ? 'ਸਾਖੀ' : language === 'en' ? 'Sakhi' : 'साखी'} #{s.number} —{' '}
                         {getLocalizedGranthaName(s.grantha, language)} —{' '}
                         {(s.text[language] || s.text.hi).split('\n')[0].slice(0, 42)}
-                      </option>
+ </option>
                     ))}
-                  </select>
-                  <div
+ </select>
+ <div
                     className="flex items-center justify-between p-2.5 rounded-xl border"
                     style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
                   >
-                    <span style={{ color: theme.textPrimary }} className="text-xs font-serif font-bold">
+ <span style={{ color: theme.textPrimary }} className="text-xs font-serif font-bold">
                       {language === 'pb'
                         ? 'ਕਾਰਡ ਉੱਤੇ ਭਾਵਾਰਥ ਦਿਖਾਓ'
                         : language === 'en'
                         ? 'Show Bhavarth on Card'
                         : 'कार्ड पर भावार्थ दिखाएं'}
-                    </span>
-                    <button
+ </span>
+ <button
                       type="button"
                       aria-pressed={prefs.showBhavarth}
                       onClick={() => setPrefs((prev) => ({ ...prev, showBhavarth: !prev.showBhavarth }))}
@@ -1186,20 +1186,20 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                         prefs.showBhavarth ? 'bg-[#6B1D1D]' : 'bg-gray-400 dark:bg-gray-600'
                       }`}
                     >
-                      <div
+ <div
                         className={`w-4 h-4 rounded-full bg-white transition-transform ${
                           prefs.showBhavarth ? 'translate-x-5' : 'translate-x-0'
                         }`}
                       />
-                    </button>
-                  </div>
-                </div>
+ </button>
+ </div>
+ </div>
               ) : sourceMode === 'presets' ? (
-                <div className="space-y-2">
+ <div className="space-y-2">
                   {(PRELOADED_QUOTES[language] || PRELOADED_QUOTES.hi).map((q, idx) => {
                     const selected = !isCustomMode && selectedPresetIdx === idx;
                     return (
-                      <button
+ <button
                         key={idx}
                         type="button"
                         onClick={() => {
@@ -1219,15 +1219,15 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                         }}
                         className="w-full text-left p-3 rounded-xl border text-xs sm:text-sm font-serif leading-relaxed transition cursor-pointer flex items-start justify-between gap-2"
                       >
-                        <span className="whitespace-pre-line">{q}</span>
+ <span className="whitespace-pre-line">{q}</span>
                         {selected && <Check className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />}
-                      </button>
+ </button>
                     );
                   })}
-                </div>
+ </div>
               ) : null}
 
-              <textarea
+ <textarea
                 rows={3}
                 value={quoteText}
                 onChange={(e) => {
@@ -1245,7 +1245,7 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
               />
 
               {/* Aspect Ratio Selector: 1:1 / 4:5 / 9:16 / 16:9 */}
-              <div className="grid grid-cols-4 gap-1.5 pt-1">
+ <div className="grid grid-cols-4 gap-1.5 pt-1">
                 {(['1:1', '4:5', '9:16', '16:9'] as const).map((ratioOpt) => {
                   const selected = prefs.aspectRatio === ratioOpt;
                   const subLabel =
@@ -1273,7 +1273,7 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                       ? 'Banner'
                       : 'बैनर';
                   return (
-                    <button
+ <button
                       key={ratioOpt}
                       type="button"
                       onClick={() => {
@@ -1287,25 +1287,25 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                       }}
                       className="py-1.5 px-2 rounded-xl border text-center transition cursor-pointer"
                     >
-                      <span className="text-xs font-bold block">{ratioOpt}</span>
-                      <span className="text-[10px] opacity-85 block">{subLabel}</span>
-                    </button>
+ <span className="text-xs font-bold block">{ratioOpt}</span>
+ <span className="text-[10px] opacity-85 block">{subLabel}</span>
+ </button>
                   );
                 })}
-              </div>
-            </div>
+ </div>
+ </div>
 
             {/* 2. Sender Name */}
-            <div className="space-y-2">
-              <label
+ <div className="space-y-2">
+ <label
                 htmlFor="card-maker-sender-name"
                 style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
                 className="text-sm font-serif font-black flex items-center gap-2"
               >
-                <User className="w-4 h-4 text-[#D97706]" />
-                <span>{ui.yourName}</span>
-              </label>
-              <input
+ <User className="w-4 h-4 text-[#D97706]" />
+ <span>{ui.yourName}</span>
+ </label>
+ <input
                 id="card-maker-sender-name"
                 type="text"
                 value={prefs.senderName}
@@ -1318,21 +1318,21 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                 }}
                 className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border text-sm font-serif focus:outline-none focus:ring-2 focus:ring-amber-500/50"
               />
-            </div>
+ </div>
 
             {/* Watermark Toggle ("Show Saheb World Watermark" — ON by default) */}
-            <div
+ <div
               className="flex items-center justify-between p-3.5 rounded-2xl border"
               style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
             >
-              <span style={{ color: theme.textPrimary }} className="text-xs sm:text-sm font-serif font-bold">
+ <span style={{ color: theme.textPrimary }} className="text-xs sm:text-sm font-serif font-bold">
                 {language === 'pb'
                   ? 'ਸਾਹੇਬ ਵਰਲਡ ਵਾਟਰਮਾਰਕ ਦਿਖਾਓ'
                   : language === 'en'
                   ? 'Show Saheb World Watermark'
                   : 'साहेब वर्ल्ड वाटरमार्क दिखाएं'}
-              </span>
-              <button
+ </span>
+ <button
                 type="button"
                 aria-pressed={prefs.showBranding}
                 onClick={() => {
@@ -1343,31 +1343,31 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                   prefs.showBranding ? 'bg-[#6B1D1D]' : 'bg-gray-400 dark:bg-gray-600'
                 }`}
               >
-                <div
+ <div
                   className={`w-4 h-4 rounded-full bg-white transition-transform ${
                     prefs.showBranding ? 'translate-x-6' : 'translate-x-0'
                   }`}
                 />
-              </button>
-            </div>
+ </button>
+ </div>
 
             {/* 3. Background Art, Themes & Sacred Photos */}
-            <div className="space-y-2.5">
-              <div
+ <div className="space-y-2.5">
+ <div
                 style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
                 className="text-sm font-serif font-black flex items-center justify-between gap-2"
               >
-                <div className="flex items-center gap-2">
-                  <Palette className="w-4 h-4 text-[#D97706]" />
-                  <span>
+ <div className="flex items-center gap-2">
+ <Palette className="w-4 h-4 text-[#D97706]" />
+ <span>
                     {language === 'pb' ? '੩. ਪਿੱਠਭੂਮੀ ਤੇ ਥੀਮ ਚੁਣੋ' : language === 'en' ? '3. Background & Theme' : '३. आध्यात्मिक पृष्ठभूमि एवं थीम'}
-                  </span>
-                </div>
-              </div>
+ </span>
+ </div>
+ </div>
 
               {/* Sub-tabs: 100% Offline Contextual Art vs Color Themes vs Sacred Photos */}
-              <div className="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-black/5 dark:bg-black/30 border border-amber-500/20">
-                <button
+ <div className="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-black/5 dark:bg-black/30 border border-amber-500/20">
+ <button
                   type="button"
                   onClick={() => {
                     sacredHaptics.lightTap();
@@ -1378,8 +1378,8 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                   }`}
                 >
                   {language === 'pb' ? '✨ ਪ੍ਰਸੰਗਕ ਕਲਾ' : language === 'en' ? '✨ Contextual Art' : '✨ भावानुरूप कला'}
-                </button>
-                <button
+ </button>
+ <button
                   type="button"
                   onClick={() => {
                     sacredHaptics.lightTap();
@@ -1390,8 +1390,8 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                   }`}
                 >
                   {language === 'pb' ? '🎨 ਰੰਗ ਥੀਮ' : language === 'en' ? '🎨 Color Themes' : '🎨 रंग थीम'}
-                </button>
-                <button
+ </button>
+ <button
                   type="button"
                   onClick={() => {
                     sacredHaptics.lightTap();
@@ -1406,13 +1406,13 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                     : language === 'en'
                     ? `🏛️ Photos (${SACRED_CARD_PHOTO_BACKGROUNDS.length})`
                     : `🏛️ तीर्थ (${SACRED_CARD_PHOTO_BACKGROUNDS.length})`}
-                </button>
-              </div>
+ </button>
+ </div>
 
               {prefs.bgMode === 'contextual' ? (
-                <div className="space-y-2">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <button
+ <div className="space-y-2">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+ <button
                       type="button"
                       onClick={() => {
                         sacredHaptics.lightTap();
@@ -1427,20 +1427,20 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                         prefs.contextualScene === 'auto' ? 'ring-2 ring-amber-500/30' : ''
                       }`}
                     >
-                      <span>
+ <span>
                         {language === 'pb'
                           ? 'ਆਟੋ (ਬਾਣੀ ਅਨੁਸਾਰ ਦ੍ਰਿਸ਼)'
                           : language === 'en'
                           ? 'Auto (Match Vani Keywords)'
                           : 'ऑटो (वाणी के भाव अनुसार दृश्य)'}
-                      </span>
+ </span>
                       {prefs.contextualScene === 'auto' && <Check className="w-3.5 h-3.5 text-[#D97706]" />}
-                    </button>
+ </button>
 
                     {Object.values(CONTEXTUAL_SCENES).map((scene) => {
                       const selected = prefs.contextualScene === scene.id;
                       return (
-                        <button
+ <button
                           key={scene.id}
                           type="button"
                           onClick={() => {
@@ -1456,19 +1456,19 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                             selected ? 'ring-2 ring-amber-500/30' : ''
                           }`}
                         >
-                          <span className="truncate">{scene.name[language] || scene.name.hi}</span>
+ <span className="truncate">{scene.name[language] || scene.name.hi}</span>
                           {selected && <Check className="w-3.5 h-3.5 text-[#D97706] shrink-0" />}
-                        </button>
+ </button>
                       );
                     })}
-                  </div>
-                </div>
+ </div>
+ </div>
               ) : prefs.bgMode === 'photo' ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[260px] overflow-y-auto pr-1 custom-scrollbar">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[260px] overflow-y-auto pr-1 custom-scrollbar">
                   {SACRED_CARD_PHOTO_BACKGROUNDS.map((photo) => {
                     const isSelected = prefs.selectedPhotoId === photo.id;
                     return (
-                      <button
+ <button
                         key={photo.id}
                         type="button"
                         onClick={() => {
@@ -1483,9 +1483,9 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                           isSelected ? 'ring-2 ring-amber-500/40 shadow-xs' : 'hover:border-amber-500/50'
                         }`}
                       >
-                        <div className="w-10 h-10 rounded-lg border border-amber-500/30 shrink-0 overflow-hidden" style={{ background: photo.previewBg }}>
+ <div className="w-10 h-10 rounded-lg border border-amber-500/30 shrink-0 overflow-hidden" style={{ background: photo.previewBg }}>
                           {photo.imgSrc && (
-                            <img
+ <img
                               src={photo.imgSrc}
                               alt={photo.name[language] || photo.name.hi}
                               className="w-full h-full object-cover"
@@ -1494,25 +1494,25 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                               }}
                             />
                           )}
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p style={{ color: theme.textPrimary }} className="text-xs font-serif font-bold truncate">
+ </div>
+ <div className="min-w-0 flex-1">
+ <p style={{ color: theme.textPrimary }} className="text-xs font-serif font-bold truncate">
                             {photo.name[language] || photo.name.hi}
-                          </p>
-                          <p style={{ color: theme.textSecondary }} className="text-[10px] font-serif truncate opacity-85">
+ </p>
+ <p style={{ color: theme.textSecondary }} className="text-[10px] font-serif truncate opacity-85">
                             {photo.sub[language] || photo.sub.hi}
-                          </p>
-                        </div>
-                      </button>
+ </p>
+ </div>
+ </button>
                     );
                   })}
-                </div>
+ </div>
               ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {CARD_THEMES.map((tItem) => {
                     const isSelected = prefs.selectedTheme === tItem.id;
                     return (
-                      <button
+ <button
                         key={tItem.id}
                         type="button"
                         onClick={() => {
@@ -1527,36 +1527,36 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                           isSelected ? 'ring-2 ring-amber-500/30 shadow-xs' : 'hover:border-amber-500/50'
                         }`}
                       >
-                        <span
+ <span
                           className={`w-7 h-7 rounded-lg shrink-0 border border-black/15 ${tItem.previewBgClass}`}
                         />
-                        <span
+ <span
                           style={{ color: theme.textPrimary }}
                           className="text-xs font-serif font-bold truncate"
                         >
                           {tItem.name[language] || tItem.name.hi}
-                        </span>
-                      </button>
+ </span>
+ </button>
                     );
                   })}
-                </div>
+ </div>
               )}
-            </div>
+ </div>
 
             {/* 4. One-Tap Border On / Off Toggle & Frame Style Selector */}
-            <div className="space-y-2.5">
-              <div
+ <div className="space-y-2.5">
+ <div
                 className="flex items-center justify-between p-3 rounded-2xl border"
                 style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
               >
-                <span style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }} className="text-xs sm:text-sm font-serif font-black">
+ <span style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }} className="text-xs sm:text-sm font-serif font-black">
                   {language === 'pb'
                     ? `ਬਾਰਡਰ: ${prefs.borderStyle !== 'no-border' ? 'ਚਾਲੂ' : 'ਬੰਦ'}`
                     : language === 'en'
                     ? `Border: ${prefs.borderStyle !== 'no-border' ? 'On' : 'Off'}`
                     : `बॉर्डर: ${prefs.borderStyle !== 'no-border' ? 'चालू' : 'बंद'}`}
-                </span>
-                <button
+ </span>
+ <button
                   type="button"
                   aria-pressed={prefs.borderStyle !== 'no-border'}
                   onClick={() => {
@@ -1573,19 +1573,19 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                     prefs.borderStyle !== 'no-border' ? 'bg-[#6B1D1D]' : 'bg-gray-400 dark:bg-gray-600'
                   }`}
                 >
-                  <div
+ <div
                     className={`w-4 h-4 rounded-full bg-white transition-transform ${
                       prefs.borderStyle !== 'no-border' ? 'translate-x-6' : 'translate-x-0'
                     }`}
                   />
-                </button>
-              </div>
+ </button>
+ </div>
               {prefs.borderStyle !== 'no-border' && (
-                <div className="flex flex-wrap gap-1.5">
+ <div className="flex flex-wrap gap-1.5">
                   {BORDER_STYLES.filter((b) => b.id !== 'no-border').map((b) => {
                     const selected = prefs.borderStyle === b.id;
                     return (
-                      <button
+ <button
                         key={b.id}
                         type="button"
                         onClick={() => {
@@ -1600,27 +1600,27 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                         className="px-3 py-1.5 rounded-xl border text-xs font-serif font-bold transition cursor-pointer"
                       >
                         {b.name[language] || b.name.hi}
-                      </button>
+ </button>
                     );
                   })}
-                </div>
+ </div>
               )}
-            </div>
+ </div>
 
             {/* 5. Spiritual Sticker Icon Selector (Defaults to None so no stray rose overlaps couplets) */}
-            <div className="space-y-2">
-              <div style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }} className="text-sm font-serif font-black">
+ <div className="space-y-2">
+ <div style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }} className="text-sm font-serif font-black">
                 {language === 'pb'
                   ? '੫. ਆਧਿਆਤਮਿਕ ਪ੍ਰਤੀਕ (ਵਿਕਲਪਿਕ)'
                   : language === 'en'
                   ? '5. Optional Sacred Symbol'
                   : '५. आध्यात्मिक प्रतीक चिन्ह (ऐच्छिक)'}
-              </div>
-              <div className="flex flex-wrap gap-1.5">
+ </div>
+ <div className="flex flex-wrap gap-1.5">
                 {STICKER_ICONS.map((st) => {
                   const selected = prefs.stickerIcon === st.id;
                   return (
-                    <button
+ <button
                       key={st.id}
                       type="button"
                       onClick={() => {
@@ -1635,54 +1635,54 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                       className="px-3 py-1.5 rounded-xl border text-xs font-serif font-bold transition cursor-pointer"
                     >
                       {st.name[language] || st.name.hi}
-                    </button>
+ </button>
                   );
                 })}
-              </div>
-            </div>
-          </div>
+ </div>
+ </div>
+ </div>
 
           {/* Action Buttons */}
-          <div className="pt-4 border-t space-y-2.5" style={{ borderColor: theme.cardBorder }}>
+ <div className="pt-4 border-t space-y-2.5" style={{ borderColor: theme.cardBorder }}>
             {statusMessage && (
-              <div className="p-2.5 rounded-xl bg-emerald-600/15 border border-emerald-600/30 text-emerald-800 dark:text-emerald-200 text-xs font-serif font-bold text-center">
+ <div className="p-2.5 rounded-xl bg-emerald-600/15 border border-emerald-600/30 text-emerald-800 dark:text-emerald-200 text-xs font-serif font-bold text-center">
                 {statusMessage}
-              </div>
+ </div>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <button
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+ <button
                 type="button"
                 disabled={isGenerating}
                 onClick={handleDownloadCard}
                 className="min-h-[46px] px-4 py-2.5 rounded-xl bg-[#6B1D1D] hover:bg-[#541515] text-white text-xs sm:text-sm font-serif font-bold flex items-center justify-center gap-2 shadow-sm transition cursor-pointer active:scale-[0.99] disabled:opacity-60"
               >
-                <Download className="w-4 h-4 shrink-0" />
-                <span>{ui.downloadBtn}</span>
-              </button>
+ <Download className="w-4 h-4 shrink-0" />
+ <span>{ui.downloadBtn}</span>
+ </button>
 
-              <button
+ <button
                 type="button"
                 disabled={isGenerating}
                 onClick={handleNativeShare}
                 className="min-h-[46px] px-4 py-2.5 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white text-xs sm:text-sm font-serif font-bold flex items-center justify-center gap-2 shadow-sm transition cursor-pointer active:scale-[0.99] disabled:opacity-60"
               >
-                <Share2 className="w-4 h-4 shrink-0" />
-                <span>{ui.shareBtn}</span>
-              </button>
-            </div>
+ <Share2 className="w-4 h-4 shrink-0" />
+ <span>{ui.shareBtn}</span>
+ </button>
+ </div>
 
-            <div className="flex items-center gap-2.5">
-              <button
+ <div className="flex items-center gap-2.5">
+ <button
                 type="button"
                 onClick={handleWhatsAppShare}
                 className="flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-serif font-bold flex items-center justify-center gap-2 shadow-sm transition cursor-pointer"
               >
-                <MessageCircle className="w-4 h-4 shrink-0" />
-                <span>{ui.whatsappBtn}</span>
-              </button>
+ <MessageCircle className="w-4 h-4 shrink-0" />
+ <span>{ui.whatsappBtn}</span>
+ </button>
 
-              <button
+ <button
                 type="button"
                 onClick={() => {
                   setIsCustomMode(false);
@@ -1696,88 +1696,88 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                 }}
                 className="min-h-[44px] px-3.5 py-2 rounded-xl border text-xs font-serif font-bold flex items-center gap-1.5 cursor-pointer hover:brightness-95"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>{ui.resetBtn}</span>
-              </button>
-            </div>
-          </div>
-        </div>
+ <RotateCcw className="w-3.5 h-3.5" />
+ <span>{ui.resetBtn}</span>
+ </button>
+ </div>
+ </div>
+ </div>
 
         {/* Live Preview Column */}
-        <div
+ <div
           style={{
             backgroundColor: isDarkMode ? '#1C1612' : '#FDF8EE',
             borderColor: theme.cardBorder,
           }}
           className="lg:col-span-6 rounded-3xl border p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-4"
         >
-          <div className="flex items-center justify-between">
-            <span
+ <div className="flex items-center justify-between">
+ <span
               style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
               className="text-sm font-serif font-black flex items-center gap-2"
             >
-              <Sparkles className="w-4 h-4 text-[#D97706]" />
-              <span>{ui.livePreview}</span>
-            </span>
-            <span style={{ color: theme.textSecondary }} className="text-xs font-serif truncate max-w-[220px]">
+ <Sparkles className="w-4 h-4 text-[#D97706]" />
+ <span>{ui.livePreview}</span>
+ </span>
+ <span style={{ color: theme.textSecondary }} className="text-xs font-serif truncate max-w-[220px]">
               {prefs.bgMode === 'contextual'
                 ? activeContextualMeta.name[language] || activeContextualMeta.name.hi
                 : prefs.bgMode === 'photo'
                 ? activePhoto.name[language] || activePhoto.name.hi
                 : activeTheme.name[language] || activeTheme.name.hi}
-            </span>
-          </div>
+ </span>
+ </div>
 
           {/* Card Visual Frame OR Text Share/Copy Panel */}
           {studioTab === 'text' ? (
-            <div className="flex-1 flex flex-col justify-between space-y-4">
-              <div
+ <div className="flex-1 flex flex-col justify-between space-y-4">
+ <div
                 style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
                 className="p-4 sm:p-5 rounded-2xl border space-y-3 font-serif text-left"
               >
-                <div className="flex items-center justify-between border-b border-amber-500/20 pb-2 text-xs font-bold text-amber-800 dark:text-amber-300">
-                  <span>{SACRED_SHARE_TEMPLATE.header[language]}</span>
+ <div className="flex items-center justify-between border-b border-amber-500/20 pb-2 text-xs font-bold text-amber-800 dark:text-amber-300">
+ <span>{SACRED_SHARE_TEMPLATE.header[language]}</span>
                   {sourceMode === 'sakhi' && selectedSakhi && (
-                    <span>
+ <span>
                       {language === 'pb'
                         ? `ਸਾਖੀ #${selectedSakhi.number}`
                         : language === 'en'
                         ? `Sakhi #${selectedSakhi.number}`
                         : `साखी #${selectedSakhi.number}`}
-                    </span>
+ </span>
                   )}
-                </div>
-                <p style={{ color: theme.textPrimary }} className="text-sm sm:text-base font-bold whitespace-pre-line leading-relaxed">
+ </div>
+ <p style={{ color: theme.textPrimary }} className="text-sm sm:text-base font-bold whitespace-pre-line leading-relaxed">
                   {quoteText.trim() || PRELOADED_QUOTES[language][0]}
-                </p>
-                <p style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }} className="text-xs font-bold">
+ </p>
+ <p style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }} className="text-xs font-bold">
                   {SACRED_SHARE_TEMPLATE.attribution[language]}
-                </p>
+ </p>
                 {prefs.showBhavarth && bhavarthText.trim() && (
-                  <div className="pt-2 border-t border-amber-500/15 space-y-1">
-                    <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400">
+ <div className="pt-2 border-t border-amber-500/15 space-y-1">
+ <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400">
                       {language === 'pb' ? 'ਭਾਵਾਰਥ:' : language === 'en' ? 'Essence:' : 'भावार्थ:'}
-                    </span>
-                    <p style={{ color: theme.textSecondary }} className="text-xs leading-relaxed">
+ </span>
+ <p style={{ color: theme.textSecondary }} className="text-xs leading-relaxed">
                       {bhavarthText}
-                    </p>
-                  </div>
+ </p>
+ </div>
                 )}
                 {courtesyLine && (
-                  <p style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }} className="text-xs font-bold pt-2 border-t border-dashed border-amber-500/20">
+ <p style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }} className="text-xs font-bold pt-2 border-t border-dashed border-amber-500/20">
                     {courtesyLine}
-                  </p>
+ </p>
                 )}
-              </div>
+ </div>
 
-              <div className="grid grid-cols-2 gap-2.5">
-                <button
+ <div className="grid grid-cols-2 gap-2.5">
+ <button
                   type="button"
                   onClick={async () => {
                     const txt = formatSakhiShareText(
                       quoteText.trim() || PRELOADED_QUOTES[language][0],
                       bhavarthText,
-                      '',
+ '',
                       language,
                       sourceMode === 'sakhi' ? selectedSakhi?.number : undefined
                     );
@@ -1790,14 +1790,14 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                   }}
                   className="min-h-[44px] px-3 py-2 rounded-xl bg-[#6B1D1D] hover:bg-[#541515] text-white text-xs font-serif font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  <Copy className="w-3.5 h-3.5 shrink-0" />
-                  <span>
+ <Copy className="w-3.5 h-3.5 shrink-0" />
+ <span>
                     {copiedFull
                       ? language === 'pb' ? 'ਕਾਪੀ ਹੋਇਆ!' : language === 'en' ? 'Copied!' : 'कॉपी हुआ!'
                       : language === 'pb' ? 'ਪੂਰਾ ਪਾਠ ਕਾਪੀ' : language === 'en' ? 'Copy Full Text' : 'संपूर्ण कॉपी'}
-                  </span>
-                </button>
-                <button
+ </span>
+ </button>
+ <button
                   type="button"
                   onClick={async () => {
                     try {
@@ -1809,17 +1809,17 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                   }}
                   className="min-h-[44px] px-3 py-2 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-xs font-serif font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  <Copy className="w-3.5 h-3.5 shrink-0" />
-                  <span>
+ <Copy className="w-3.5 h-3.5 shrink-0" />
+ <span>
                     {copiedVerse
                       ? language === 'pb' ? 'ਕਾਪੀ ਹੋਇਆ!' : language === 'en' ? 'Copied!' : 'कॉपी हुआ!'
                       : language === 'pb' ? 'ਕੇਵਲ ਸਾਖੀ ਕਾਪੀ' : language === 'en' ? 'Copy Verse' : 'केवल साखी कॉपी'}
-                  </span>
-                </button>
-              </div>
-            </div>
+ </span>
+ </button>
+ </div>
+ </div>
           ) : (
-            <div className="flex-1 flex items-center justify-center">
+ <div className="flex-1 flex items-center justify-center">
               {(() => {
                 const pBorderColor =
                   prefs.bgMode === 'contextual'
@@ -1866,7 +1866,7 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                 );
 
                 return (
-                  <div
+ <div
                     className={`w-full ${ratioClass} rounded-2xl shadow-xl relative overflow-hidden transition-all ${
                       prefs.bgMode === 'gradient' ? activeTheme.previewBgClass : ''
                     } ${isSplitPreview ? 'bg-[#150A06]' : ''}`}
@@ -1882,7 +1882,7 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                     }}
                   >
                     {prefs.bgMode === 'contextual' && (
-                      <canvas
+ <canvas
                         ref={previewBgCanvasRef}
                         width={540}
                         height={540}
@@ -1892,67 +1892,67 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                     )}
 
                     {prefs.bgMode === 'photo' && !isSplitPreview && (
-                      <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/32 to-black/52 pointer-events-none" />
+ <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/32 to-black/52 pointer-events-none" />
                     )}
 
                     {/* Border Style Overlay (Completely hidden when borderStyle === 'no-border') */}
                     {prefs.borderStyle !== 'no-border' && (
-                      <svg
+ <svg
                         viewBox="0 0 100 100"
                         className="absolute inset-0 w-full h-full pointer-events-none z-[5]"
                         preserveAspectRatio="none"
                         aria-hidden="true"
                       >
                         {prefs.borderStyle === 'minimal-classic' && (
-                          <rect x="4.2" y="4.2" width="91.6" height="91.6" fill="none" stroke={pBorderColor} strokeWidth="0.55" />
+ <rect x="4.2" y="4.2" width="91.6" height="91.6" fill="none" stroke={pBorderColor} strokeWidth="0.55" />
                         )}
                         {prefs.borderStyle === 'sacred-arch' && (
-                          <>
-                            <rect x="3.4" y="3.4" width="93.2" height="93.2" fill="none" stroke={pBorderColor} strokeWidth="0.85" />
-                            <path d="M 6.8 93.2 L 6.8 20 Q 6.8 8.5 50 5.8 Q 93.2 8.5 93.2 20 L 93.2 93.2 Z" fill="none" stroke={pBorderColor} strokeWidth="0.55" />
-                            <rect x="5.3" y="5.3" width="89.4" height="89.4" fill="none" stroke={pInnerBorderColor} strokeWidth="0.3" />
-                          </>
+ <>
+ <rect x="3.4" y="3.4" width="93.2" height="93.2" fill="none" stroke={pBorderColor} strokeWidth="0.85" />
+ <path d="M 6.8 93.2 L 6.8 20 Q 6.8 8.5 50 5.8 Q 93.2 8.5 93.2 20 L 93.2 93.2 Z" fill="none" stroke={pBorderColor} strokeWidth="0.55" />
+ <rect x="5.3" y="5.3" width="89.4" height="89.4" fill="none" stroke={pInnerBorderColor} strokeWidth="0.3" />
+ </>
                         )}
                         {(prefs.borderStyle === 'royal-double-gold' || prefs.borderStyle === 'ornate-lotus-corner') && (
-                          <>
-                            <rect x="3.8" y="3.8" width="92.4" height="92.4" fill="none" stroke={pBorderColor} strokeWidth="1" />
-                            <rect x="6" y="6" width="88" height="88" fill="none" stroke={pInnerBorderColor} strokeWidth="0.35" />
+ <>
+ <rect x="3.8" y="3.8" width="92.4" height="92.4" fill="none" stroke={pBorderColor} strokeWidth="1" />
+ <rect x="6" y="6" width="88" height="88" fill="none" stroke={pInnerBorderColor} strokeWidth="0.35" />
                             {prefs.borderStyle === 'royal-double-gold' ? (
-                              <>
-                                <circle cx="3.8" cy="3.8" r="0.9" fill={pAccentColor} />
-                                <circle cx="96.2" cy="3.8" r="0.9" fill={pAccentColor} />
-                                <circle cx="3.8" cy="96.2" r="0.9" fill={pAccentColor} />
-                                <circle cx="96.2" cy="96.2" r="0.9" fill={pAccentColor} />
-                                <path d="M 6 14 Q 6.5 6.5 14 6 M 86 6 Q 93.5 6.5 94 14 M 94 86 Q 93.5 93.5 86 94 M 14 94 Q 6.5 93.5 6 86" fill="none" stroke={pAccentColor} strokeWidth="0.45" />
-                              </>
+ <>
+ <circle cx="3.8" cy="3.8" r="0.9" fill={pAccentColor} />
+ <circle cx="96.2" cy="3.8" r="0.9" fill={pAccentColor} />
+ <circle cx="3.8" cy="96.2" r="0.9" fill={pAccentColor} />
+ <circle cx="96.2" cy="96.2" r="0.9" fill={pAccentColor} />
+ <path d="M 6 14 Q 6.5 6.5 14 6 M 86 6 Q 93.5 6.5 94 14 M 94 86 Q 93.5 93.5 86 94 M 14 94 Q 6.5 93.5 6 86" fill="none" stroke={pAccentColor} strokeWidth="0.45" />
+ </>
                             ) : (
-                              <>
+ <>
                                 {[
                                   [6, 6, 45],
                                   [94, 6, 135],
                                   [94, 94, -135],
                                   [6, 94, -45],
                                 ].map(([cx, cy, deg], idx) => (
-                                  <g key={idx} transform={`translate(${cx} ${cy}) rotate(${deg})`}>
-                                    <path d="M0,0 Q-1.1,2.2 0,4.1 Q1.1,2.2 0,0" fill={pBorderColor} />
-                                    <path d="M0,0 Q-1.1,2.2 0,4.1 Q1.1,2.2 0,0" fill={pBorderColor} transform="rotate(-28)" />
-                                    <path d="M0,0 Q-1.1,2.2 0,4.1 Q1.1,2.2 0,0" fill={pBorderColor} transform="rotate(28)" />
-                                  </g>
+ <g key={idx} transform={`translate(${cx} ${cy}) rotate(${deg})`}>
+ <path d="M0,0 Q-1.1,2.2 0,4.1 Q1.1,2.2 0,0" fill={pBorderColor} />
+ <path d="M0,0 Q-1.1,2.2 0,4.1 Q1.1,2.2 0,0" fill={pBorderColor} transform="rotate(-28)" />
+ <path d="M0,0 Q-1.1,2.2 0,4.1 Q1.1,2.2 0,0" fill={pBorderColor} transform="rotate(28)" />
+ </g>
                                 ))}
-                              </>
+ </>
                             )}
-                          </>
+ </>
                         )}
-                      </svg>
+ </svg>
                     )}
 
                     {/* Inner Layout: Top-center Satyanaam header + Clean unobstructed Swaroop card + Vani + Centered Footer */}
-                    <div className="relative z-10 w-full h-full flex flex-col justify-between p-5 sm:p-7 pb-6 sm:pb-8 text-center gap-2">
-                      <div className="flex flex-col items-center shrink-0 pt-0.5">
-                        <SatyanaamBanner language={language} size="sm" color={pAccentColor} />
-                      </div>
+ <div className="relative z-10 w-full h-full flex flex-col justify-between p-5 sm:p-7 pb-6 sm:pb-8 text-center gap-2">
+ <div className="flex flex-col items-center shrink-0 pt-0.5">
+ <SatyanaamBanner language={language} size="sm" color={pAccentColor} />
+ </div>
 
-                      <div
+ <div
                         className={`flex-1 min-h-0 flex ${
                           isSplitPreview
                             ? prefs.aspectRatio === '9:16'
@@ -1962,12 +1962,12 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                         }`}
                       >
                         {isSplitPreview && (
-                          <div
+ <div
                             className={`relative shrink-0 flex items-center justify-center ${
                               prefs.aspectRatio === '9:16' ? 'w-full h-[40%]' : 'w-[42%] h-full'
                             }`}
                           >
-                            <img
+ <img
                               src={activePhoto.imgSrc}
                               alt={activePhoto.name[language] || activePhoto.name.hi}
                               className="w-full h-full object-contain rounded-xl border border-amber-400/45 shadow-md"
@@ -1975,33 +1975,33 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                                 (e.currentTarget as HTMLElement).style.display = 'none';
                               }}
                             />
-                          </div>
+ </div>
                         )}
 
-                        <div className="flex-1 flex flex-col justify-center text-center min-w-0 px-1.5 space-y-2">
+ <div className="flex-1 flex flex-col justify-center text-center min-w-0 px-1.5 space-y-2">
                           {prefs.stickerIcon !== 'none' && (
-                            <div className="flex items-center justify-center py-0.5 select-none" aria-hidden="true">
+ <div className="flex items-center justify-center py-0.5 select-none" aria-hidden="true">
                               {prefs.stickerIcon === 'golden-rose' && <GoldenRoseFiligreeIcon size={24} />}
                               {prefs.stickerIcon === 'sacred-lotus' && (
-                                <svg width="26" height="24" viewBox="0 0 32 30">
-                                  <path d="M16 4 C13 12 13 18 16 22 C19 18 19 12 16 4 Z" fill={pAccentColor} />
-                                  <path d="M16 22 C10 17 8 10 10 7 C13 10 15 16 16 22 Z" fill={pAccentColor} opacity="0.82" />
-                                  <path d="M16 22 C22 17 24 10 22 7 C19 10 17 16 16 22 Z" fill={pAccentColor} opacity="0.82" />
-                                  <rect x="7" y="24" width="18" height="2" rx="1" fill={pAccentColor} />
-                                </svg>
+ <svg width="26" height="24" viewBox="0 0 32 30">
+ <path d="M16 4 C13 12 13 18 16 22 C19 18 19 12 16 4 Z" fill={pAccentColor} />
+ <path d="M16 22 C10 17 8 10 10 7 C13 10 15 16 16 22 Z" fill={pAccentColor} opacity="0.82" />
+ <path d="M16 22 C22 17 24 10 22 7 C19 10 17 16 16 22 Z" fill={pAccentColor} opacity="0.82" />
+ <rect x="7" y="24" width="18" height="2" rx="1" fill={pAccentColor} />
+ </svg>
                               )}
                               {prefs.stickerIcon === 'eternal-diya' && (
-                                <svg width="24" height="24" viewBox="0 0 32 32">
-                                  <path d="M16 3 C20 10 19 16 16 17 C13 16 12 10 16 3 Z" fill="#FDE047" />
-                                  <path d="M8 20 A8 5 0 0 0 24 20 Z" fill={pAccentColor} />
-                                </svg>
+ <svg width="24" height="24" viewBox="0 0 32 32">
+ <path d="M16 3 C20 10 19 16 16 17 C13 16 12 10 16 3 Z" fill="#FDE047" />
+ <path d="M8 20 A8 5 0 0 0 24 20 Z" fill={pAccentColor} />
+ </svg>
                               )}
                               {prefs.stickerIcon === 'celestial-chakra' && (
-                                <svg width="24" height="24" viewBox="0 0 32 32">
-                                  <circle cx="16" cy="16" r="8" fill="none" stroke={pAccentColor} strokeWidth="2" />
-                                  <circle cx="16" cy="16" r="3" fill={pAccentColor} />
+ <svg width="24" height="24" viewBox="0 0 32 32">
+ <circle cx="16" cy="16" r="8" fill="none" stroke={pAccentColor} strokeWidth="2" />
+ <circle cx="16" cy="16" r="3" fill={pAccentColor} />
                                   {[0, 30, 60, 90, 120, 150].map((deg) => (
-                                    <line
+ <line
                                       key={deg}
                                       x1="16"
                                       y1="4"
@@ -2012,70 +2012,70 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                                       transform={`rotate(${deg} 16 16)`}
                                     />
                                   ))}
-                                </svg>
+ </svg>
                               )}
-                            </div>
+ </div>
                           )}
 
-                          <div className="space-y-1">
-                            <p
+ <div className="space-y-1">
+ <p
                               style={{ color: pTextColor }}
                               className={`${
                                 isSplitPreview ? 'text-xs sm:text-sm' : 'text-sm sm:text-base md:text-lg'
                               } font-serif font-bold leading-relaxed whitespace-pre-line break-words drop-shadow-md`}
                             >
                               {l1}
-                            </p>
+ </p>
                             {l2 && (
-                              <p
+ <p
                                 style={{ color: pTextColor }}
                                 className={`${
                                   isSplitPreview ? 'text-xs sm:text-sm' : 'text-sm sm:text-base md:text-lg'
                                 } font-serif font-bold leading-relaxed whitespace-pre-line break-words drop-shadow-md`}
                               >
                                 {l2}
-                              </p>
+ </p>
                             )}
-                          </div>
-                          <p style={{ color: pAccentColor }} className="text-[11px] sm:text-xs font-serif font-bold">
+ </div>
+ <p style={{ color: pAccentColor }} className="text-[11px] sm:text-xs font-serif font-bold">
                             {SACRED_SHARE_TEMPLATE.attribution[language]}
-                          </p>
+ </p>
                           {prefs.showBhavarth && bhavarthText.trim() && (
-                            <p
+ <p
                               style={{ color: pMutedColor, borderColor: pInnerBorderColor }}
                               className="text-[10px] sm:text-[11px] font-serif italic line-clamp-3 px-2 py-1.5 rounded-lg bg-black/35 border leading-snug"
                             >
                               {bhavarthText}
-                            </p>
+ </p>
                           )}
-                        </div>
-                      </div>
+ </div>
+ </div>
 
-                      <div
+ <div
                         className="pt-2 border-t space-y-1 shrink-0"
                         style={{ borderColor: pInnerBorderColor }}
                       >
                         {courtesyLine && (
-                          <p style={{ color: pAccentColor }} className="text-[11px] sm:text-xs font-serif font-black">
+ <p style={{ color: pAccentColor }} className="text-[11px] sm:text-xs font-serif font-black">
                             {courtesyLine}
-                          </p>
+ </p>
                         )}
                         {prefs.showBranding && (
-                          <div className="flex justify-center pt-0.5">
-                            <SahebBandagiFooter language={language} size="sm" color={pMutedColor} />
-                          </div>
+ <div className="flex justify-center pt-0.5">
+ <SahebBandagiFooter language={language} size="sm" color={pMutedColor} />
+ </div>
                         )}
-                      </div>
-                    </div>
-                  </div>
+ </div>
+ </div>
+ </div>
                 );
               })()}
-            </div>
+ </div>
           )}
 
-          <canvas ref={canvasRef} className="hidden" aria-hidden="true" />
-        </div>
-      </div>
-    </div>
+ <canvas ref={canvasRef} className="hidden" aria-hidden="true" />
+ </div>
+ </div>
+ </div>
   );
 };

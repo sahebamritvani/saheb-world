@@ -36,7 +36,7 @@ export interface ContextualSceneMeta {
 }
 
 export const CONTEXTUAL_SCENES: Record<ContextualSceneId, ContextualSceneMeta> = {
-  'ocean-waves': {
+ 'ocean-waves': {
     id: 'ocean-waves',
     name: {
       hi: 'सागर तरंग व मुक्ता बूँदें',
@@ -49,7 +49,7 @@ export const CONTEXTUAL_SCENES: Record<ContextualSceneId, ContextualSceneMeta> =
     textColor: '#F8FAFC',
     mutedColor: '#E0F2FE',
   },
-  'spiritual-flame': {
+ 'spiritual-flame': {
     id: 'spiritual-flame',
     name: {
       hi: 'अखंड ज्योति व स्वर्ण रश्मि',
@@ -62,7 +62,7 @@ export const CONTEXTUAL_SCENES: Record<ContextualSceneId, ContextualSceneMeta> =
     textColor: '#FFFBEB',
     mutedColor: '#FEF3C7',
   },
-  'blooming-lotus': {
+ 'blooming-lotus': {
     id: 'blooming-lotus',
     name: {
       hi: 'प्रफुल्लित कमल व पावन दल',
@@ -75,7 +75,7 @@ export const CONTEXTUAL_SCENES: Record<ContextualSceneId, ContextualSceneMeta> =
     textColor: '#FFFDF7',
     mutedColor: '#FCE7F3',
   },
-  'cosmic-sky': {
+ 'cosmic-sky': {
     id: 'cosmic-sky',
     name: {
       hi: 'नक्षत्र गगन व स्वर्ण अरुणोदय',
@@ -88,7 +88,7 @@ export const CONTEXTUAL_SCENES: Record<ContextualSceneId, ContextualSceneMeta> =
     textColor: '#F8FAFC',
     mutedColor: '#FEF08A',
   },
-  'serene-lake-tree': {
+ 'serene-lake-tree': {
     id: 'serene-lake-tree',
     name: {
       hi: 'मानसरोवर एवं पावन तरुवर',
@@ -101,7 +101,7 @@ export const CONTEXTUAL_SCENES: Record<ContextualSceneId, ContextualSceneMeta> =
     textColor: '#FFFDF7',
     mutedColor: '#D1FAE5',
   },
-  'temple-mandala': {
+ 'temple-mandala': {
     id: 'temple-mandala',
     name: {
       hi: 'दिव्य मंदिर मेहराब व कमल मंडल',
@@ -255,10 +255,10 @@ export function drawContextualSceneOnCanvas(
 
     // Soft rhythmic ocean waves across lower half
     const waveColors = [
-      'rgba(186, 230, 253, 0.12)',
-      'rgba(253, 230, 138, 0.14)',
-      'rgba(125, 211, 252, 0.16)',
-      'rgba(14, 116, 144, 0.28)',
+ 'rgba(186, 230, 253, 0.12)',
+ 'rgba(253, 230, 138, 0.14)',
+ 'rgba(125, 211, 252, 0.16)',
+ 'rgba(14, 116, 144, 0.28)',
     ];
     for (let w = 0; w < 4; w++) {
       const baseY = size * (0.68 + w * 0.075);

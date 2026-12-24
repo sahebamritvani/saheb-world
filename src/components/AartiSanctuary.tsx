@@ -446,16 +446,16 @@ export const AARTI_BHAVARTH_MAP: Record<AartiSection, Array<{ lines: { hi: strin
     {
       lines: {
         hi: [
-          "उठ जाग मुसाफिर भोर भई, अब रैन कहाँ जो सोवत है।",
-          "जो सोवत है सो खोवत है, जो जागत है सो पावत है॥"
+ "उठ जाग मुसाफिर भोर भई, अब रैन कहाँ जो सोवत है।",
+ "जो सोवत है सो खोवत है, जो जागत है सो पावत है॥"
         ],
         pb: [
-          "ਉਠ ਜਾਗ ਮੁਸਾਫ਼ਿਰ ਭੋਰ ਭਈ, ਅਬ ਰੈਨ ਕਹਾਂ ਜੋ ਸੋਵਤ ਹੈ।",
-          "ਜੋ ਸੋਵਤ ਹੈ ਸੋ ਖੋਵਤ ਹੈ, ਜੋ ਜਾਗਤ ਹੈ ਸੋ ਪਾਵਤ ਹੈ॥"
+ "ਉਠ ਜਾਗ ਮੁਸਾਫ਼ਿਰ ਭੋਰ ਭਈ, ਅਬ ਰੈਨ ਕਹਾਂ ਜੋ ਸੋਵਤ ਹੈ।",
+ "ਜੋ ਸੋਵਤ ਹੈ ਸੋ ਖੋਵਤ ਹੈ, ਜੋ ਜਾਗਤ ਹੈ ਸੋ ਪਾਵਤ ਹੈ॥"
         ],
         en: [
-          "Wake up, seeker, the sacred dawn has arrived; why slumber away in darkness?",
-          "One who sleeps loses the golden hour; one who awakens discovers the supreme treasure."
+ "Wake up, seeker, the sacred dawn has arrived; why slumber away in darkness?",
+ "One who sleeps loses the golden hour; one who awakens discovers the supreme treasure."
         ]
       },
       bhavarth: {
@@ -467,16 +467,16 @@ export const AARTI_BHAVARTH_MAP: Record<AartiSection, Array<{ lines: { hi: strin
     {
       lines: {
         hi: [
-          "टुक नींद से अंखियां खोल जरा, अपने प्रभु के गुण गाए ले।",
-          "सतगुरु के चरणन शीश नवा, जनम पदारथ पाए ले॥"
+ "टुक नींद से अंखियां खोल जरा, अपने प्रभु के गुण गाए ले।",
+ "सतगुरु के चरणन शीश नवा, जनम पदारथ पाए ले॥"
         ],
         pb: [
-          "ਟੁਕ ਨੀਂਦ ਸੇ ਅੱਖੀਆਂ ਖੋਲ੍ਹ ਜ਼ਰਾ, ਅਪਣੇ ਪ੍ਰਭੂ ਕੇ ਗੁਣ ਗਾਏ ਲੇ।",
-          "ਸਤਗੁਰੂ ਕੇ ਚਰਨਨ ਸੀਸ ਨਿਵਾ, ਜਨਮ ਪਦਾਰਥ ਪਾਏ ਲੇ॥"
+ "ਟੁਕ ਨੀਂਦ ਸੇ ਅੱਖੀਆਂ ਖੋਲ੍ਹ ਜ਼ਰਾ, ਅਪਣੇ ਪ੍ਰਭੂ ਕੇ ਗੁਣ ਗਾਏ ਲੇ।",
+ "ਸਤਗੁਰੂ ਕੇ ਚਰਨਨ ਸੀਸ ਨਿਵਾ, ਜਨਮ ਪਦਾਰਥ ਪਾਏ ਲੇ॥"
         ],
         en: [
-          "Open your eyes from the sleep of delusion, sing the glory of the Supreme Lord.",
-          "Bow at the lotus feet of Satguru Kabir and fulfill the highest purpose of this human birth."
+ "Open your eyes from the sleep of delusion, sing the glory of the Supreme Lord.",
+ "Bow at the lotus feet of Satguru Kabir and fulfill the highest purpose of this human birth."
         ]
       },
       bhavarth: {
@@ -490,16 +490,16 @@ export const AARTI_BHAVARTH_MAP: Record<AartiSection, Array<{ lines: { hi: strin
     {
       lines: {
         hi: [
-          "आरती सतगुरु कीजै, भोग लगाइए पावन।",
-          "शीतल निर्मल भोग बनायो, प्रेम सुधा रस सावन॥"
+ "आरती सतगुरु कीजै, भोग लगाइए पावन।",
+ "शीतल निर्मल भोग बनायो, प्रेम सुधा रस सावन॥"
         ],
         pb: [
-          "ਆਰਤੀ ਸਤਗੁਰੂ ਕੀਜੈ, ਭੋਗ ਲਗਾਈਏ ਪਾਵਨ।",
-          "ਸ਼ੀਤਲ ਨਿਰਮਲ ਭੋਗ ਬਨਾਯੋ, ਪ੍ਰੇਮ ਸੁਧਾ ਰਸ ਸਾਵਨ॥"
+ "ਆਰਤੀ ਸਤਗੁਰੂ ਕੀਜੈ, ਭੋਗ ਲਗਾਈਏ ਪਾਵਨ।",
+ "ਸ਼ੀਤਲ ਨਿਰਮਲ ਭੋਗ ਬਨਾਯੋ, ਪ੍ਰੇਮ ਸੁਧਾ ਰਸ ਸਾਵਨ॥"
         ],
         en: [
-          "Offer pure devotion and sacred sanctified Bhog at the lotus feet of Satguru.",
-          "Prepared with pristine love and divine nectar of nectarine surrender."
+ "Offer pure devotion and sacred sanctified Bhog at the lotus feet of Satguru.",
+ "Prepared with pristine love and divine nectar of nectarine surrender."
         ]
       },
       bhavarth: {
@@ -511,16 +511,16 @@ export const AARTI_BHAVARTH_MAP: Record<AartiSection, Array<{ lines: { hi: strin
     {
       lines: {
         hi: [
-          "तन मन धन सब अर्पण कीन्हो, चरण शरण चित लायो।",
-          "साहेब कबीर दया के सागर, जीवन सफल करायो॥"
+ "तन मन धन सब अर्पण कीन्हो, चरण शरण चित लायो।",
+ "साहेब कबीर दया के सागर, जीवन सफल करायो॥"
         ],
         pb: [
-          "ਤਨ ਮਨ ਧਨ ਸਬ ਅਰਪਣ ਕੀਨ੍ਹੋ, ਚਰਣ ਸ਼ਰਣ ਚਿਤ ਲਾਯੋ।",
-          "ਸਾਹੇਬ ਕਬੀਰ ਦਯਾ ਕੇ ਸਾਗਰ, ਜੀਵਨ ਸਫਲ ਕਰਾਯੋ॥"
+ "ਤਨ ਮਨ ਧਨ ਸਬ ਅਰਪਣ ਕੀਨ੍ਹੋ, ਚਰਣ ਸ਼ਰਣ ਚਿਤ ਲਾਯੋ।",
+ "ਸਾਹੇਬ ਕਬੀਰ ਦਯਾ ਕੇ ਸਾਗਰ, ਜੀਵਨ ਸਫਲ ਕਰਾਯੋ॥"
         ],
         en: [
-          "Offering body, mind, and soul in surrender to Satguru Kabir, the ocean of eternal grace.",
-          "He bestows divine compassion and crowns this earthly life with fulfillment."
+ "Offering body, mind, and soul in surrender to Satguru Kabir, the ocean of eternal grace.",
+ "He bestows divine compassion and crowns this earthly life with fulfillment."
         ]
       },
       bhavarth: {
@@ -824,18 +824,18 @@ export const AartiSanctuary: React.FC<AartiSanctuaryProps> = ({
   };
 
   return (
-    <div className="max-w-4xl mx-auto p-3 sm:p-6 space-y-6">
+ <div className="max-w-4xl mx-auto p-3 sm:p-6 space-y-6">
       {/* Top Banner with Header Info */}
-      <div 
+ <div 
         className="p-5 sm:p-7 rounded-3xl border shadow-md relative overflow-hidden"
         style={{ 
           backgroundColor: theme.stepActiveBg, 
           borderColor: theme.accentGold 
         }}
       >
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <h1 
+ <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+ <div className="space-y-1">
+ <h1 
               style={{ color: theme.sacredMaroon }}
               className="text-2xl sm:text-3xl font-black font-serif tracking-tight"
             >
@@ -844,20 +844,20 @@ export const AartiSanctuary: React.FC<AartiSanctuaryProps> = ({
                 : language === 'en' 
                 ? 'Alaukik Sandhya Aarti & Sacred Prayers' 
                 : 'अलौकिक संध्या आरती एवं प्रभात मंगल गान'}
-            </h1>
-            <p className="text-xs sm:text-sm text-stone-700 dark:text-stone-300 max-w-xl font-medium">
+ </h1>
+ <p className="text-xs sm:text-sm text-stone-700 dark:text-stone-300 max-w-xl font-medium">
               {language === 'pb'
                 ? 'ਸਤਗੁਰੂ ਦੇ ਸਨਮੁਖ ਅਲੌਕਿਕ ਪਾਵਨ ਜੋਤਿ ਪ੍ਰਜਵਲਿਤ ਕਰਕੇ ਨਿਤਨੇਮ ਆਰਤੀਆਂ ਤੇ ਪ੍ਰਭਾਤ ਮੰਗਲ ਗਾਨ ਦਾ ਪਾਠ ਤੇ ਸ਼੍ਰਵਣ ਕਰੋ।'
                 : language === 'en'
                 ? 'Light the divine flame and immerse in the 4 daily sacred Aartis, morning hymns, and devotional recitation.'
                 : 'सतगुरु के सम्मुख पावन अलौकिक अखंड ज्योति प्रज्वलित कर नित्य चारों पावन आरतियों एवं प्रभात मंगल गान का पाठ व श्रवण करें।'}
-            </p>
-          </div>
+ </p>
+ </div>
 
           {/* Virtual Controls: Bell, Shankh & Audio Gayan Player */}
-          <div className="flex items-center flex-wrap gap-2 shrink-0">
+ <div className="flex items-center flex-wrap gap-2 shrink-0">
             {/* Play/Stop Aarti Audio Gayan */}
-            <button
+ <button
               onClick={toggleDevotionalAudio}
               style={{ 
                 backgroundColor: isPlayingAudio ? theme.buttonPrimaryBg : theme.cardBg, 
@@ -868,20 +868,20 @@ export const AartiSanctuary: React.FC<AartiSanctuaryProps> = ({
               title={isPlayingAudio ? 'ਆਰਤੀ ਗਾਨ ਬੰਦ ਕਰੋ (Stop Gayan Audio)' : 'ਆਰਤੀ ਗਾਨ/ਧੁਨ ਸੁਣੋ (Play Gayan Audio)'}
             >
               {isPlayingAudio ? (
-                <>
-                  <Volume2 className="w-4 h-4 text-amber-300 animate-pulse" />
-                  <span>{language === 'pb' ? 'ਗਾਨ ਚੱਲ ਰਿਹਾ ਹੈ' : language === 'en' ? 'Gayan Playing' : 'आरती गान चालू'}</span>
-                </>
+ <>
+ <Volume2 className="w-4 h-4 text-amber-300 animate-pulse" />
+ <span>{language === 'pb' ? 'ਗਾਨ ਚੱਲ ਰਿਹਾ ਹੈ' : language === 'en' ? 'Gayan Playing' : 'आरती गान चालू'}</span>
+ </>
               ) : (
-                <>
-                  <Music className="w-4 h-4 text-amber-600" />
-                  <span>{language === 'pb' ? 'ਆਰਤੀ ਗਾਨ ਆਡੀਓ' : language === 'en' ? 'Play Aarti Audio' : 'आरती गान ऑडियो'}</span>
-                </>
+ <>
+ <Music className="w-4 h-4 text-amber-600" />
+ <span>{language === 'pb' ? 'ਆਰਤੀ ਗਾਨ ਆਡੀਓ' : language === 'en' ? 'Play Aarti Audio' : 'आरती गान ऑडियो'}</span>
+ </>
               )}
-            </button>
+ </button>
 
             {/* Vocal Voice Recitation Toggle */}
-            <button
+ <button
               onClick={() => {
                 sacredHaptics.lightTap();
                 const nextState = !isVocalRecitation;
@@ -902,42 +902,42 @@ export const AartiSanctuary: React.FC<AartiSanctuaryProps> = ({
               title={isVocalRecitation ? 'ਵਾਚਨ ਆਵਾਜ਼ ਚਾਲੂ ਹੈ (Vocal Recitation ON)' : 'ਸਿਰਫ਼ ਧੁਨ (Music Only)'}
             >
               {isVocalRecitation ? <Mic className="w-4 h-4 text-amber-700 dark:text-amber-400" /> : <MicOff className="w-4 h-4 text-stone-400" />}
-              <span className="hidden sm:inline">{isVocalRecitation ? (language === 'pb' ? 'ਵਾਣੀ ਵਾਚਨ' : language === 'en' ? 'Vocal' : 'वाणी वाचन') : (language === 'pb' ? 'ਸਿਰਫ਼ ਧੁਨ' : language === 'en' ? 'Music only' : 'केवल धुन')}</span>
-            </button>
+ <span className="hidden sm:inline">{isVocalRecitation ? (language === 'pb' ? 'ਵਾਣੀ ਵਾਚਨ' : language === 'en' ? 'Vocal' : 'वाणी वाचन') : (language === 'pb' ? 'ਸਿਰਫ਼ ਧੁਨ' : language === 'en' ? 'Music only' : 'केवल धुन')}</span>
+ </button>
 
             {/* Temple Bell */}
-            <button
+ <button
               onClick={playSacredBell}
               style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
               className="px-3 py-2.5 rounded-2xl font-bold font-serif text-xs shadow-md hover:scale-105 active:scale-95 transition flex items-center gap-1.5 cursor-pointer"
               title="Ring Temple Bell"
             >
-              <Bell className="w-4 h-4 animate-bounce" />
-              <span>{language === 'pb' ? 'ਘੰਟੀ' : language === 'en' ? 'Bell' : 'घंटी'}</span>
-            </button>
+ <Bell className="w-4 h-4 animate-bounce" />
+ <span>{language === 'pb' ? 'ਘੰਟੀ' : language === 'en' ? 'Bell' : 'घंटी'}</span>
+ </button>
 
             {/* Sacred Shankh */}
-            <button
+ <button
               onClick={playSacredShankh}
               className="px-3 py-2.5 rounded-2xl border border-amber-400 bg-amber-100 dark:bg-stone-800 text-amber-950 dark:text-amber-300 font-bold font-serif text-xs shadow-md hover:scale-105 active:scale-95 transition flex items-center gap-1.5 cursor-pointer"
               title="Sacred Conch Sound"
             >
-              <Wind className="w-4 h-4 text-amber-700 dark:text-amber-400" />
-              <span>{language === 'pb' ? 'ਸ਼ੰਖ' : language === 'en' ? 'Conch' : 'शंख'}</span>
-            </button>
-          </div>
-        </div>
-      </div>
+ <Wind className="w-4 h-4 text-amber-700 dark:text-amber-400" />
+ <span>{language === 'pb' ? 'ਸ਼ੰਖ' : language === 'en' ? 'Conch' : 'शंख'}</span>
+ </button>
+ </div>
+ </div>
+ </div>
 
       {/* Section Selector Tabs (6 Sacred Tabs: Aarti 1, 2, 3, 4, Prabhat, Bhog) */}
-      <div
+ <div
         style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
         className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 p-1.5 rounded-2xl border backdrop-blur-md"
       >
         {(['aarti1', 'aarti2', 'aarti3', 'aarti4', 'prabhat', 'bhog'] as AartiSection[]).map((sectionKey) => {
           const isSelected = activeSection === sectionKey;
           return (
-            <button
+ <button
               key={sectionKey}
               onClick={() => {
                 sacredHaptics.lightTap();
@@ -955,14 +955,14 @@ export const AartiSanctuary: React.FC<AartiSanctuaryProps> = ({
               {sectionKey.startsWith('aarti') && <Flame className="w-3.5 h-3.5 shrink-0" />}
               {sectionKey === 'prabhat' && <Sun className="w-3.5 h-3.5 shrink-0" />}
               {sectionKey === 'bhog' && <Scroll className="w-3.5 h-3.5 shrink-0" />}
-              <span className="truncate">{sectionTitles[sectionKey][language]}</span>
-            </button>
+ <span className="truncate">{sectionTitles[sectionKey][language]}</span>
+ </button>
           );
         })}
-      </div>
+ </div>
 
       {/* Main Altar Card */}
-      <div 
+ <div 
         className="p-6 sm:p-10 rounded-3xl border backdrop-blur-md shadow-lg space-y-6 relative overflow-hidden"
         style={{ 
           backgroundColor: theme.cardBg, 
@@ -970,9 +970,9 @@ export const AartiSanctuary: React.FC<AartiSanctuaryProps> = ({
         }}
       >
         {/* Sacred Flame / Diya Visualizer */}
-        <div className="flex items-center justify-center pb-2">
-          <div className="flex flex-col items-center gap-2">
-            <button
+ <div className="flex items-center justify-center pb-2">
+ <div className="flex flex-col items-center gap-2">
+ <button
               onClick={() => {
                 sacredHaptics.lightTap();
                 setIsDiyaBurning(!isDiyaBurning);
@@ -980,42 +980,42 @@ export const AartiSanctuary: React.FC<AartiSanctuaryProps> = ({
               className="relative cursor-pointer transition-transform hover:scale-110 active:scale-95"
               title={isDiyaBurning ? 'ਜੋਤਿ ਪ੍ਰਜਵਲਿਤ ਹੈ (Flame burning)' : 'ਜੋਤਿ ਜਗਾਓ (Ignite Flame)'}
             >
-              <div className={`w-14 h-14 rounded-full flex items-center justify-center border-2 border-amber-400 ${
+ <div className={`w-14 h-14 rounded-full flex items-center justify-center border-2 border-amber-400 ${
                 isDiyaBurning ? 'bg-amber-500/20 shadow-[0_0_25px_rgba(245,158,11,0.5)]' : 'bg-stone-200 dark:bg-stone-800'
               }`}>
-                <Flame className={`w-8 h-8 ${
+ <Flame className={`w-8 h-8 ${
                   isDiyaBurning ? 'text-amber-500 fill-amber-400 animate-pulse' : 'text-stone-400'
                 }`} />
-              </div>
-            </button>
-            <span className="text-[11px] font-serif font-bold text-amber-900 dark:text-amber-400">
+ </div>
+ </button>
+ <span className="text-[11px] font-serif font-bold text-amber-900 dark:text-amber-400">
               {isDiyaBurning 
                 ? (language === 'hi' ? '।। अखंड पावन ज्योति प्रज्वलित ।।' : language === 'pb' ? '।। ਅਖੰਡ ਪਾਵਨ ਜੋਤਿ ਪ੍ਰਜਵਲਿਤ ।।' : '।। Sacred Eternal Flame Lit ।।')
                 : (language === 'hi' ? 'ज्योति पर टैप कर प्रज्वलित करें' : language === 'pb' ? 'ਜੋਤਿ ਤੇ ਟੈਪ ਕਰ ਪ੍ਰਜਵਲਿਤ ਕਰੋ' : 'Tap to light the flame')}
-            </span>
-          </div>
-        </div>
+ </span>
+ </div>
+ </div>
 
         {/* Top Header & Actions */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-3 border-amber-200/50">
-          <div className="space-y-1">
-            <h2 
+ <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-3 border-amber-200/50">
+ <div className="space-y-1">
+ <h2 
               style={{ color: theme.sacredMaroon }}
               className="text-lg sm:text-xl font-black font-serif tracking-wide"
             >
               {sectionTitles[activeSection][language]}
-            </h2>
-            <p className="text-sm sm:text-base font-black font-serif text-amber-900 dark:text-amber-300">
+ </h2>
+ <p className="text-sm sm:text-base font-black font-serif text-amber-900 dark:text-amber-300">
               {language === 'hi' ? 'सतगुरु कबीराय नमः' : language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰਾਯ ਨਮਃ' : 'Satguru Kabiraya Namah'}
-            </p>
-          </div>
+ </p>
+ </div>
 
           {/* Action Tools & In-Sanctuary Language Switcher */}
-          <div className="flex items-center flex-wrap gap-1.5 self-end sm:self-center">
+ <div className="flex items-center flex-wrap gap-1.5 self-end sm:self-center">
             {/* Quick Language Switcher */}
-            <div className="flex items-center bg-black/5 dark:bg-white/5 rounded-xl p-0.5 border border-amber-400/30 mr-1">
+ <div className="flex items-center bg-black/5 dark:bg-white/5 rounded-xl p-0.5 border border-amber-400/30 mr-1">
               {(['hi', 'pb', 'en'] as Language[]).map((lng) => (
-                <button
+ <button
                   key={lng}
                   onClick={() => {
                     sacredHaptics.lightTap();
@@ -1033,12 +1033,12 @@ export const AartiSanctuary: React.FC<AartiSanctuaryProps> = ({
                   title={lng === 'hi' ? 'हिंदी' : lng === 'pb' ? 'ਪੰਜਾਬੀ' : 'English'}
                 >
                   {lng === 'hi' ? 'हिंदी' : lng === 'pb' ? 'ਪੰਜਾਬੀ' : 'EN'}
-                </button>
+ </button>
               ))}
-            </div>
+ </div>
 
             {/* Couplet Bhavarth Mode Toggle Button */}
-            <button
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.lightTap();
@@ -1056,97 +1056,97 @@ export const AartiSanctuary: React.FC<AartiSanctuaryProps> = ({
               }`}
               title={viewWithBhavarth ? 'केवल मूल पाठ देखें' : 'दोहे व चौपाई का भावार्थ देखें'}
             >
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>
+ <BookOpen className="w-3.5 h-3.5" />
+ <span>
                 {viewWithBhavarth
                   ? (language === 'pb' ? 'ਭਾਵਾਰਥ: ਖੁੱਲ੍ਹਾ' : language === 'en' ? 'Meaning: ON' : 'भावार्थ: चालू')
                   : (language === 'pb' ? 'ਮੂਲ ਪਾਠ' : language === 'en' ? 'Text Only' : 'केवल पाठ')}
-              </span>
-            </button>
+ </span>
+ </button>
 
-            <button
+ <button
               onClick={() => setFontSize(fontSize === 'normal' ? 'large' : fontSize === 'large' ? 'xlarge' : 'normal')}
               className="min-h-[36px] px-2.5 py-1 rounded-xl border border-stone-300 dark:border-stone-700 text-xs font-bold text-stone-700 dark:text-stone-300 hover:bg-amber-50 cursor-pointer"
               title="Change Font Size"
             >
               {fontSize === 'normal' ? 'A' : fontSize === 'large' ? 'A+' : 'A++'}
-            </button>
+ </button>
 
             {currentText && (
-              <button
+ <button
                 onClick={handleCopy}
                 className="min-h-[36px] min-w-[36px] flex items-center justify-center p-1.5 rounded-xl border border-stone-300 dark:border-stone-700 text-stone-600 hover:bg-amber-50 cursor-pointer"
                 title={language === 'pb' ? 'ਕਾਪੀ ਕਰੋ' : language === 'en' ? 'Copy Aarti' : 'आरती कॉपी करें'}
               >
                 {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
-              </button>
+ </button>
             )}
-          </div>
-        </div>
+ </div>
+ </div>
 
         {/* Content Area */}
         {viewWithBhavarth && AARTI_BHAVARTH_MAP[activeSection] ? (
           /* Rendered Couplet-by-Couplet with Bhavarth View */
-          <div className="space-y-5">
+ <div className="space-y-5">
             {/* Couplets with Bhavarth after every stanza */}
             {AARTI_BHAVARTH_MAP[activeSection].map((verse, idx) => {
               const lines = (verse.lines as any)[language] && (verse.lines as any)[language].length > 0 
                 ? (verse.lines as any)[language] 
                 : verse.lines.hi;
               return (
-                <div 
+ <div 
                   key={idx}
                   className="p-4 sm:p-5 rounded-2xl bg-white/70 dark:bg-stone-900/70 border border-amber-200/70 dark:border-amber-900/40 shadow-xs space-y-3"
                 >
-                  <div className={`text-center font-serif font-black tracking-wide leading-relaxed text-stone-950 dark:text-stone-100 ${
+ <div className={`text-center font-serif font-black tracking-wide leading-relaxed text-stone-950 dark:text-stone-100 ${
                     fontSize === 'normal' ? 'text-base sm:text-lg' : fontSize === 'large' ? 'text-lg sm:text-xl' : 'text-xl sm:text-2xl'
                   }`}>
                     {lines.map((l: string, lIdx: number) => (
-                      <p key={lIdx} className="my-1 !text-center">{l}</p>
+ <p key={lIdx} className="my-1 !text-center">{l}</p>
                     ))}
-                  </div>
+ </div>
 
                   {/* Dedicated Bhavarth Section */}
-                  <div className="p-3.5 rounded-xl bg-amber-500/10 dark:bg-amber-950/40 border border-amber-400/40 text-xs sm:text-sm font-serif leading-relaxed text-left">
-                    <div className="flex items-center justify-between mb-1.5 text-amber-900 dark:text-amber-300 font-bold text-xs">
-                      <span className="flex items-center gap-1">
-                        <span>✨</span>
-                        <span>{language === 'pb' ? '।। ਭਾਵਾਰਥ ।।' : language === 'en' ? '|| Sacred Meaning ||' : '।। भावार्थ ।।'}</span>
-                      </span>
-                      <span className="text-[11px] font-mono tabular-nums text-amber-800 dark:text-amber-300 opacity-80">
+ <div className="p-3.5 rounded-xl bg-amber-500/10 dark:bg-amber-950/40 border border-amber-400/40 text-xs sm:text-sm font-serif leading-relaxed text-left">
+ <div className="flex items-center justify-between mb-1.5 text-amber-900 dark:text-amber-300 font-bold text-xs">
+ <span className="flex items-center gap-1">
+ <span>✨</span>
+ <span>{language === 'pb' ? '।। ਭਾਵਾਰਥ ।।' : language === 'en' ? '|| Sacred Meaning ||' : '।। भावार्थ ।।'}</span>
+ </span>
+ <span className="text-[11px] font-mono tabular-nums text-amber-800 dark:text-amber-300 opacity-80">
                         {language === 'pb' ? `ਪਦ ${idx + 1}` : language === 'en' ? `Couplet ${idx + 1}` : `चरण ${idx + 1}`}
-                      </span>
-                    </div>
-                    <p className="text-stone-800 dark:text-amber-100">
+ </span>
+ </div>
+ <p className="text-stone-800 dark:text-amber-100">
                       {(verse.bhavarth as any)[language] || verse.bhavarth.hi}
-                    </p>
+ </p>
                     {verse.bhavarth.en && language !== 'en' && (
-                      <p className="mt-2 pt-1.5 border-t border-amber-400/20 text-xs text-stone-600 dark:text-amber-200/70 italic">
-                        <span className="font-bold not-italic block text-[10px] uppercase font-mono">English Meaning:</span>
+ <p className="mt-2 pt-1.5 border-t border-amber-400/20 text-xs text-stone-600 dark:text-amber-200/70 italic">
+ <span className="font-bold not-italic block text-[10px] uppercase font-mono">English Meaning:</span>
                         {verse.bhavarth.en}
-                      </p>
+ </p>
                     )}
-                  </div>
-                </div>
+ </div>
+ </div>
               );
             })}
 
-          </div>
+ </div>
         ) : (
           /* Rendered Continuous Aarti */
-          <div className="space-y-6 text-center">
-            <div className={`font-serif whitespace-pre-line leading-loose tracking-wide text-stone-900 dark:text-stone-100 font-medium ${
+ <div className="space-y-6 text-center">
+ <div className={`font-serif whitespace-pre-line leading-loose tracking-wide text-stone-900 dark:text-stone-100 font-medium ${
               fontSize === 'normal' ? 'text-base sm:text-lg' : fontSize === 'large' ? 'text-lg sm:text-xl font-bold' : 'text-xl sm:text-2xl font-bold'
             }`}>
               {currentText}
-            </div>
-          </div>
+ </div>
+ </div>
         )}
 
         {/* Flower Offering Footer */}
         {onOpenBlessing && (
-          <div className="pt-4 flex flex-wrap items-center justify-center gap-3">
-            <button
+ <div className="pt-4 flex flex-wrap items-center justify-center gap-3">
+ <button
               onClick={() => {
                 sacredHaptics.successVibration();
                 onOpenBlessing(
@@ -1157,12 +1157,12 @@ export const AartiSanctuary: React.FC<AartiSanctuaryProps> = ({
               style={{ backgroundColor: theme.stepActiveBg, color: theme.sacredMaroon }}
               className="min-h-[44px] px-5 py-2.5 rounded-2xl border border-amber-300 font-bold text-xs hover:scale-105 transition flex items-center gap-2 cursor-pointer shadow-xs"
             >
-              <Heart className="w-4 h-4 text-rose-600 fill-rose-600" />
-              <span>{language === 'pb' ? 'ਆਰਤੀ ਅਰਪਣ ਤੇ ਪੁਸ਼ਪ ਵਰਖਾ' : language === 'en' ? 'Offer Aarti & Flower Shower' : 'आरती समर्पण एवं पुष्प वर्षा'}</span>
-            </button>
-          </div>
+ <Heart className="w-4 h-4 text-rose-600 fill-rose-600" />
+ <span>{language === 'pb' ? 'ਆਰਤੀ ਅਰਪਣ ਤੇ ਪੁਸ਼ਪ ਵਰਖਾ' : language === 'en' ? 'Offer Aarti & Flower Shower' : 'आरती समर्पण एवं पुष्प वर्षा'}</span>
+ </button>
+ </div>
         )}
-      </div>
-    </div>
+ </div>
+ </div>
   );
 };

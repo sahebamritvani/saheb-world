@@ -100,22 +100,22 @@ const QUIZ_QUESTIONS: QuizQuestionItem[] = [
     },
     options: {
       hi: [
-        '१२वें वंशाचार्य उग्र नाम साहेब जी',
-        'प्रथम वंशाचार्य चूड़ामणि नाम साहेब जी',
-        '८वें वंशाचार्य हक़ नाम साहेब जी',
-        '४थे वंशाचार्य प्रमोदगुरु साहेब जी',
+ '१२वें वंशाचार्य उग्र नाम साहेब जी',
+ 'प्रथम वंशाचार्य चूड़ामणि नाम साहेब जी',
+ '८वें वंशाचार्य हक़ नाम साहेब जी',
+ '४थे वंशाचार्य प्रमोदगुरु साहेब जी',
       ],
       pb: [
-        '੧੨ਵੇਂ ਵੰਸ਼ਾਚਾਰੀਆ ਉਗਰ ਨਾਮ ਸਾਹੇਬ ਜੀ',
-        'ਪਹਿਲੇ ਵੰਸ਼ਾਚਾਰੀਆ ਚੂੜਾਮਣੀ ਨਾਮ ਸਾਹੇਬ ਜੀ',
-        '੮ਵੇਂ ਵੰਸ਼ਾਚਾਰੀਆ ਹੱਕ ਨਾਮ ਸਾਹੇਬ ਜੀ',
-        '੪ਥੇ ਵੰਸ਼ਾਚਾਰੀਆ ਪ੍ਰਮੋਦਗੁਰੂ ਸਾਹੇਬ ਜੀ',
+ '੧੨ਵੇਂ ਵੰਸ਼ਾਚਾਰੀਆ ਉਗਰ ਨਾਮ ਸਾਹੇਬ ਜੀ',
+ 'ਪਹਿਲੇ ਵੰਸ਼ਾਚਾਰੀਆ ਚੂੜਾਮਣੀ ਨਾਮ ਸਾਹੇਬ ਜੀ',
+ '੮ਵੇਂ ਵੰਸ਼ਾਚਾਰੀਆ ਹੱਕ ਨਾਮ ਸਾਹੇਬ ਜੀ',
+ '੪ਥੇ ਵੰਸ਼ਾਚਾਰੀਆ ਪ੍ਰਮੋਦਗੁਰੂ ਸਾਹੇਬ ਜੀ',
       ],
       en: [
-        '12th Vanshacharya Ugra Naam Saheb Ji',
-        '1st Vanshacharya Chudamani Naam Saheb Ji',
-        '8th Vanshacharya Haq Naam Saheb Ji',
-        '4th Vanshacharya Pramodguru Saheb Ji',
+ '12th Vanshacharya Ugra Naam Saheb Ji',
+ '1st Vanshacharya Chudamani Naam Saheb Ji',
+ '8th Vanshacharya Haq Naam Saheb Ji',
+ '4th Vanshacharya Pramodguru Saheb Ji',
       ],
     },
     correctIndex: 0,
@@ -134,22 +134,22 @@ const QUIZ_QUESTIONS: QuizQuestionItem[] = [
     },
     options: {
       hi: [
-        'पंथ श्री हुजूर प्रकाशमुनि नाम साहेब जी',
-        'पंथ श्री हुजूर उदितमुनि नाम साहेब जी',
-        'गृन्धमुनि नाम साहेब जी',
-        'दया नाम साहेब जी',
+ 'पंथ श्री हुजूर प्रकाशमुनि नाम साहेब जी',
+ 'पंथ श्री हुजूर उदितमुनि नाम साहेब जी',
+ 'गृन्धमुनि नाम साहेब जी',
+ 'दया नाम साहेब जी',
       ],
       pb: [
-        'ਪੰਥ ਸ੍ਰੀ ਹਜ਼ੂਰ ਪ੍ਰਕਾਸ਼ਮੁਨੀ ਨਾਮ ਸਾਹੇਬ ਜੀ',
-        'ਪੰਥ ਸ੍ਰੀ ਹਜ਼ੂਰ ਉਦਿਤਮੁਨੀ ਨਾਮ ਸਾਹੇਬ ਜੀ',
-        'ਗ੍ਰਿੰਧਮੁਨੀ ਨਾਮ ਸਾਹੇਬ ਜੀ',
-        'ਦਯਾ ਨਾਮ ਸਾਹੇਬ ਜੀ',
+ 'ਪੰਥ ਸ੍ਰੀ ਹਜ਼ੂਰ ਪ੍ਰਕਾਸ਼ਮੁਨੀ ਨਾਮ ਸਾਹੇਬ ਜੀ',
+ 'ਪੰਥ ਸ੍ਰੀ ਹਜ਼ੂਰ ਉਦਿਤਮੁਨੀ ਨਾਮ ਸਾਹੇਬ ਜੀ',
+ 'ਗ੍ਰਿੰਧਮੁਨੀ ਨਾਮ ਸਾਹੇਬ ਜੀ',
+ 'ਦਯਾ ਨਾਮ ਸਾਹੇਬ ਜੀ',
       ],
       en: [
-        'Panth Shri Huzoor Prakashmuni Naam Saheb Ji',
-        'Panth Shri Huzoor Uditmuni Naam Saheb Ji',
-        'Grindhmuni Naam Saheb Ji',
-        'Daya Naam Saheb Ji',
+ 'Panth Shri Huzoor Prakashmuni Naam Saheb Ji',
+ 'Panth Shri Huzoor Uditmuni Naam Saheb Ji',
+ 'Grindhmuni Naam Saheb Ji',
+ 'Daya Naam Saheb Ji',
       ],
     },
     correctIndex: 0,
@@ -187,22 +187,22 @@ const QUIZ_QUESTIONS: QuizQuestionItem[] = [
     },
     options: {
       hi: [
-        'पंथ श्री चूड़ामणि (मुक्तामणि) नाम साहेब जी',
-        'सुदर्शन नाम साहेब जी',
-        'कुलपति नाम साहेब जी',
-        'उग्र नाम साहेब जी',
+ 'पंथ श्री चूड़ामणि (मुक्तामणि) नाम साहेब जी',
+ 'सुदर्शन नाम साहेब जी',
+ 'कुलपति नाम साहेब जी',
+ 'उग्र नाम साहेब जी',
       ],
       pb: [
-        'ਪੰਥ ਸ੍ਰੀ ਚੂੜਾਮਣੀ (ਮੁਕਤਾਮਣੀ) ਨਾਮ ਸਾਹੇਬ ਜੀ',
-        'ਸੁਦਰਸ਼ਨ ਨਾਮ ਸਾਹੇਬ ਜੀ',
-        'ਕੁਲਪਤੀ ਨਾਮ ਸਾਹੇਬ ਜੀ',
-        'ਉਗਰ ਨਾਮ ਸਾਹੇਬ ਜੀ',
+ 'ਪੰਥ ਸ੍ਰੀ ਚੂੜਾਮਣੀ (ਮੁਕਤਾਮਣੀ) ਨਾਮ ਸਾਹੇਬ ਜੀ',
+ 'ਸੁਦਰਸ਼ਨ ਨਾਮ ਸਾਹੇਬ ਜੀ',
+ 'ਕੁਲਪਤੀ ਨਾਮ ਸਾਹੇਬ ਜੀ',
+ 'ਉਗਰ ਨਾਮ ਸਾਹੇਬ ਜੀ',
       ],
       en: [
-        'Panth Shri Chudamani (Muktamani) Naam Saheb Ji',
-        'Sudarshan Naam Saheb Ji',
-        'Kulpati Naam Saheb Ji',
-        'Ugra Naam Saheb Ji',
+ 'Panth Shri Chudamani (Muktamani) Naam Saheb Ji',
+ 'Sudarshan Naam Saheb Ji',
+ 'Kulpati Naam Saheb Ji',
+ 'Ugra Naam Saheb Ji',
       ],
     },
     correctIndex: 0,
@@ -411,22 +411,22 @@ const QUIZ_QUESTIONS: QuizQuestionItem[] = [
     },
     options: {
       hi: [
-        'युवराज श्री उदितमुनि नाम साहेब जी',
-        'उग्र नाम साहेब जी',
-        'गृन्धमुनि नाम साहेब जी',
-        'चूड़ामणि नाम साहेब जी',
+ 'युवराज श्री उदितमुनि नाम साहेब जी',
+ 'उग्र नाम साहेब जी',
+ 'गृन्धमुनि नाम साहेब जी',
+ 'चूड़ामणि नाम साहेब जी',
       ],
       pb: [
-        'ਯੁਵਰਾਜ ਸ੍ਰੀ ਉਦਿਤਮੁਨੀ ਨਾਮ ਸਾਹੇਬ ਜੀ',
-        'ਉਗਰ ਨਾਮ ਸਾਹੇਬ ਜੀ',
-        'ਗ੍ਰਿੰਧਮੁਨੀ ਨਾਮ ਸਾਹੇਬ ਜੀ',
-        'ਚੂੜਾਮਣੀ ਨਾਮ ਸਾਹੇਬ ਜੀ',
+ 'ਯੁਵਰਾਜ ਸ੍ਰੀ ਉਦਿਤਮੁਨੀ ਨਾਮ ਸਾਹੇਬ ਜੀ',
+ 'ਉਗਰ ਨਾਮ ਸਾਹੇਬ ਜੀ',
+ 'ਗ੍ਰਿੰਧਮੁਨੀ ਨਾਮ ਸਾਹੇਬ ਜੀ',
+ 'ਚੂੜਾਮਣੀ ਨਾਮ ਸਾਹੇਬ ਜੀ',
       ],
       en: [
-        'Yuvraj Shri Uditmuni Naam Saheb Ji',
-        'Ugra Naam Saheb Ji',
-        'Grindhmuni Naam Saheb Ji',
-        'Chudamani Naam Saheb Ji',
+ 'Yuvraj Shri Uditmuni Naam Saheb Ji',
+ 'Ugra Naam Saheb Ji',
+ 'Grindhmuni Naam Saheb Ji',
+ 'Chudamani Naam Saheb Ji',
       ],
     },
     correctIndex: 0,
@@ -445,22 +445,22 @@ const QUIZ_QUESTIONS: QuizQuestionItem[] = [
     },
     options: {
       hi: [
-        'पूर्ण शाकाहार, नशामुक्ति, सत्य, दया एवं अहिंसा',
-        'रात्रि जागरण केवल भोज के लिए',
-        'बाहरी आडंबर एवं दिखावा',
-        'पशु बलि व तामसिक भोजन',
+ 'पूर्ण शाकाहार, नशामुक्ति, सत्य, दया एवं अहिंसा',
+ 'रात्रि जागरण केवल भोज के लिए',
+ 'बाहरी आडंबर एवं दिखावा',
+ 'पशु बलि व तामसिक भोजन',
       ],
       pb: [
-        'ਪੂਰਨ ਸ਼ਾਕਾਹਾਰ, ਨਸ਼ਾਮੁਕਤੀ, ਸੱਚ, ਦਇਆ ਤੇ ਅਹਿੰਸਾ',
-        'ਕੇਵਲ ਬਾਹਰੀ ਦਿਖਾਵਾ',
-        'ਪਸ਼ੂ ਬਲੀ',
-        'ਤਾਮਸਿਕ ਭੋਜਨ',
+ 'ਪੂਰਨ ਸ਼ਾਕਾਹਾਰ, ਨਸ਼ਾਮੁਕਤੀ, ਸੱਚ, ਦਇਆ ਤੇ ਅਹਿੰਸਾ',
+ 'ਕੇਵਲ ਬਾਹਰੀ ਦਿਖਾਵਾ',
+ 'ਪਸ਼ੂ ਬਲੀ',
+ 'ਤਾਮਸਿਕ ਭੋਜਨ',
       ],
       en: [
-        'Pure vegetarianism, de-addiction, truth, compassion & non-violence',
-        'External show without inner purity',
-        'Animal sacrifice',
-        'Tamasic habits',
+ 'Pure vegetarianism, de-addiction, truth, compassion & non-violence',
+ 'External show without inner purity',
+ 'Animal sacrifice',
+ 'Tamasic habits',
       ],
     },
     correctIndex: 0,
@@ -574,22 +574,22 @@ const QUIZ_QUESTIONS: QuizQuestionItem[] = [
     },
     options: {
       hi: [
-        'सतगुरु का स्थान सर्वोपरि है क्योंकि वे ही परमात्मा का परिचय कराते हैं',
-        'दोनों से दूरी बनाए रखना चाहिए',
-        'केवल धन संग्रह करना श्रेष्ठ है',
-        'गुरु और शास्त्र व्यर्थ हैं',
+ 'सतगुरु का स्थान सर्वोपरि है क्योंकि वे ही परमात्मा का परिचय कराते हैं',
+ 'दोनों से दूरी बनाए रखना चाहिए',
+ 'केवल धन संग्रह करना श्रेष्ठ है',
+ 'गुरु और शास्त्र व्यर्थ हैं',
       ],
       pb: [
-        'ਸਤਗੁਰੂ ਦਾ ਦਰਜਾ ਸਭ ਤੋਂ ਉੱਚਾ ਹੈ ਕਿਉਂਕਿ ਉਹੀ ਪਰਮਾਤਮਾ ਨਾਲ ਮਿਲਾਉਂਦੇ ਹਨ',
-        'ਦੋਵਾਂ ਤੋਂ ਦੂਰ ਰਹਿਣਾ ਚਾਹੀਦਾ ਹੈ',
-        'ਕੇਵਲ ਧਨ ਜੋੜਨਾ ਸ਼੍ਰੇਸ਼ਠ ਹੈ',
-        'ਗੁਰੂ ਦੀ ਲੋੜ ਨਹੀਂ',
+ 'ਸਤਗੁਰੂ ਦਾ ਦਰਜਾ ਸਭ ਤੋਂ ਉੱਚਾ ਹੈ ਕਿਉਂਕਿ ਉਹੀ ਪਰਮਾਤਮਾ ਨਾਲ ਮਿਲਾਉਂਦੇ ਹਨ',
+ 'ਦੋਵਾਂ ਤੋਂ ਦੂਰ ਰਹਿਣਾ ਚਾਹੀਦਾ ਹੈ',
+ 'ਕੇਵਲ ਧਨ ਜੋੜਨਾ ਸ਼੍ਰੇਸ਼ਠ ਹੈ',
+ 'ਗੁਰੂ ਦੀ ਲੋੜ ਨਹੀਂ',
       ],
       en: [
-        'Satguru holds the highest reverence for revealing the Divine Truth',
-        'One should avoid both',
-        'Wealth is higher than wisdom',
-        'Teachers are unnecessary',
+ 'Satguru holds the highest reverence for revealing the Divine Truth',
+ 'One should avoid both',
+ 'Wealth is higher than wisdom',
+ 'Teachers are unnecessary',
       ],
     },
     correctIndex: 0,
@@ -608,22 +608,22 @@ const QUIZ_QUESTIONS: QuizQuestionItem[] = [
     },
     options: {
       hi: [
-        'दूसरों के दोष देखने के बजाय स्वयं के मन की शुद्धि करना',
-        'संसार की निरंतर निंदा करना',
-        'केवल बाहरी यात्रा करना',
-        'क्रोध को बढ़ावा देना',
+ 'दूसरों के दोष देखने के बजाय स्वयं के मन की शुद्धि करना',
+ 'संसार की निरंतर निंदा करना',
+ 'केवल बाहरी यात्रा करना',
+ 'क्रोध को बढ़ावा देना',
       ],
       pb: [
-        'ਦੂਜਿਆਂ ਦੇ ਔਗੁਣ ਵੇਖਣ ਦੀ ਬਜਾਏ ਆਪਣੇ ਮਨ ਨੂੰ ਸ਼ੁੱਧ ਕਰਨਾ',
-        'ਸੰਸਾਰ ਦੀ ਨਿੰਦਾ ਕਰਨਾ',
-        'ਬਾਹਰੀ ਯਾਤਰਾ ਕਰਨਾ',
-        'ਕ੍ਰੋਧ ਵਧਾਉਣਾ',
+ 'ਦੂਜਿਆਂ ਦੇ ਔਗੁਣ ਵੇਖਣ ਦੀ ਬਜਾਏ ਆਪਣੇ ਮਨ ਨੂੰ ਸ਼ੁੱਧ ਕਰਨਾ',
+ 'ਸੰਸਾਰ ਦੀ ਨਿੰਦਾ ਕਰਨਾ',
+ 'ਬਾਹਰੀ ਯਾਤਰਾ ਕਰਨਾ',
+ 'ਕ੍ਰੋਧ ਵਧਾਉਣਾ',
       ],
       en: [
-        'Purify your own mind instead of judging faults in others',
-        'Constantly criticize the world',
-        'Only travel externally',
-        'Nurture anger',
+ 'Purify your own mind instead of judging faults in others',
+ 'Constantly criticize the world',
+ 'Only travel externally',
+ 'Nurture anger',
       ],
     },
     correctIndex: 0,
@@ -642,22 +642,22 @@ const QUIZ_QUESTIONS: QuizQuestionItem[] = [
     },
     options: {
       hi: [
-        'कंबल = परमात्मा की कृपा-वर्षा, पानी = शांत मन व बुद्धि',
-        'कंबल = ठंड, पानी = बाढ़',
-        'कंबल = ऊन का व्यापार, पानी = समुद्र',
-        'कोई रहस्य नहीं, केवल मौसम का वर्णन',
+ 'कंबल = परमात्मा की कृपा-वर्षा, पानी = शांत मन व बुद्धि',
+ 'कंबल = ठंड, पानी = बाढ़',
+ 'कंबल = ऊन का व्यापार, पानी = समुद्र',
+ 'कोई रहस्य नहीं, केवल मौसम का वर्णन',
       ],
       pb: [
-        'ਕੰਬਲ = ਪਰਮਾਤਮਾ ਦੀ ਕਿਰਪਾ, ਪਾਣੀ = ਸ਼ਾਂਤ ਮਨ ਤੇ ਬੁੱਧੀ',
-        'ਕੰਬਲ = ਸਰਦੀ, ਪਾਣੀ = ਹੜ੍ਹ',
-        'ਕੰਬਲ = ਵਪਾਰ, ਪਾਣੀ = ਸਮੁੰਦਰ',
-        'ਕੇਵਲ ਮੌਸਮ ਦਾ ਵਰਣਨ',
+ 'ਕੰਬਲ = ਪਰਮਾਤਮਾ ਦੀ ਕਿਰਪਾ, ਪਾਣੀ = ਸ਼ਾਂਤ ਮਨ ਤੇ ਬੁੱਧੀ',
+ 'ਕੰਬਲ = ਸਰਦੀ, ਪਾਣੀ = ਹੜ੍ਹ',
+ 'ਕੰਬਲ = ਵਪਾਰ, ਪਾਣੀ = ਸਮੁੰਦਰ',
+ 'ਕੇਵਲ ਮੌਸਮ ਦਾ ਵਰਣਨ',
       ],
       en: [
-        'Blanket = Divine Grace, Water = Calm receptive mind',
-        'Woollen garment and floodwater',
-        'Textile trade and ocean',
-        'Plain weather forecast',
+ 'Blanket = Divine Grace, Water = Calm receptive mind',
+ 'Woollen garment and floodwater',
+ 'Textile trade and ocean',
+ 'Plain weather forecast',
       ],
     },
     correctIndex: 0,
@@ -676,22 +676,22 @@ const QUIZ_QUESTIONS: QuizQuestionItem[] = [
     },
     options: {
       hi: [
-        'परमात्मा हमारे ही घट के भीतर विराजमान हैं, उन्हें बाहर खोजना व्यर्थ है',
-        'हिरण जंगल में भोजन खोजता है',
-        'वन में इत्र की खेती होती है',
-        'केवल तीर्थयात्रा ही पर्याप्त है',
+ 'परमात्मा हमारे ही घट के भीतर विराजमान हैं, उन्हें बाहर खोजना व्यर्थ है',
+ 'हिरण जंगल में भोजन खोजता है',
+ 'वन में इत्र की खेती होती है',
+ 'केवल तीर्थयात्रा ही पर्याप्त है',
       ],
       pb: [
-        'ਪਰਮਾਤਮਾ ਸਾਡੇ ਹੀ ਹਿਰਦੇ ਅੰਦਰ ਵੱਸਦਾ ਹੈ, ਬਾਹਰ ਭਟਕਣਾ ਵਿਅਰਥ ਹੈ',
-        'ਹਿਰਨ ਜੰਗਲ ਵਿੱਚ ਭੋਜਨ ਲੱਭਦਾ ਹੈ',
-        'ਜੰਗਲ ਵਿੱਚ ਖੁਸ਼ਬੂ ਉਗਦੀ ਹੈ',
-        'ਕੇਵਲ ਬਾਹਰੀ ਯਾਤਰਾ ਕਾਫ਼ੀ ਹੈ',
+ 'ਪਰਮਾਤਮਾ ਸਾਡੇ ਹੀ ਹਿਰਦੇ ਅੰਦਰ ਵੱਸਦਾ ਹੈ, ਬਾਹਰ ਭਟਕਣਾ ਵਿਅਰਥ ਹੈ',
+ 'ਹਿਰਨ ਜੰਗਲ ਵਿੱਚ ਭੋਜਨ ਲੱਭਦਾ ਹੈ',
+ 'ਜੰਗਲ ਵਿੱਚ ਖੁਸ਼ਬੂ ਉਗਦੀ ਹੈ',
+ 'ਕੇਵਲ ਬਾਹਰੀ ਯਾਤਰਾ ਕਾਫ਼ੀ ਹੈ',
       ],
       en: [
-        'The Divine resides within your own heart; outward wandering is futile',
-        'Deer search for food in forests',
-        'Perfume grows in trees',
-        'External travel alone suffices',
+ 'The Divine resides within your own heart; outward wandering is futile',
+ 'Deer search for food in forests',
+ 'Perfume grows in trees',
+ 'External travel alone suffices',
       ],
     },
     correctIndex: 0,
@@ -710,22 +710,22 @@ const QUIZ_QUESTIONS: QuizQuestionItem[] = [
     },
     options: {
       hi: [
-        'सच्चे सतगुरु की शरण, सत्यनाम-सारशब्द सुमिरन एवं सात्विक जीवन से',
-        'केवल अहंकार और धन बढ़ाने से',
-        'कर्मकांड और जीव-हिंसा से',
-        'संसार से नफरत करने से',
+ 'सच्चे सतगुरु की शरण, सत्यनाम-सारशब्द सुमिरन एवं सात्विक जीवन से',
+ 'केवल अहंकार और धन बढ़ाने से',
+ 'कर्मकांड और जीव-हिंसा से',
+ 'संसार से नफरत करने से',
       ],
       pb: [
-        'ਸੱਚੇ ਸਤਗੁਰੂ ਦੀ ਸ਼ਰਨ, ਸਤਯਨਾਮ-ਸਾਰਸ਼ਬਦ ਸਿਮਰਨ ਅਤੇ ਸਾਤਵਿਕ ਜੀਵਨ ਨਾਲ',
-        'ਕੇਵਲ ਹੰਕਾਰ ਅਤੇ ਧਨ ਵਧਾਉਣ ਨਾਲ',
-        'ਕਰਮਕਾਂਡ ਤੇ ਜੀਵ-ਹਿੰਸਾ ਨਾਲ',
-        'ਦੁਨੀਆ ਨਾਲ ਨਫ਼ਰਤ ਕਰਨ ਨਾਲ',
+ 'ਸੱਚੇ ਸਤਗੁਰੂ ਦੀ ਸ਼ਰਨ, ਸਤਯਨਾਮ-ਸਾਰਸ਼ਬਦ ਸਿਮਰਨ ਅਤੇ ਸਾਤਵਿਕ ਜੀਵਨ ਨਾਲ',
+ 'ਕੇਵਲ ਹੰਕਾਰ ਅਤੇ ਧਨ ਵਧਾਉਣ ਨਾਲ',
+ 'ਕਰਮਕਾਂਡ ਤੇ ਜੀਵ-ਹਿੰਸਾ ਨਾਲ',
+ 'ਦੁਨੀਆ ਨਾਲ ਨਫ਼ਰਤ ਕਰਨ ਨਾਲ',
       ],
       en: [
-        'Through refuge in a true Satguru, Satyanaam Simran, and pure Satvik living',
-        'By increasing ego and material wealth',
-        'Through empty rituals and harm',
-        'By hating fellow beings',
+ 'Through refuge in a true Satguru, Satyanaam Simran, and pure Satvik living',
+ 'By increasing ego and material wealth',
+ 'Through empty rituals and harm',
+ 'By hating fellow beings',
       ],
     },
     correctIndex: 0,
@@ -905,7 +905,7 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
       certSubtitle: 'श्री बंदीछोड़ सतगुरु कबीर साहेब स्वाध्याय पीठ — साहेब वर्ल्ड',
       preamble: 'सप्रेम प्रमाणित किया जाता है कि परम श्रद्धालु हंस जन:',
       certBody:
-        'ने सतगुरु कबीर साहेब के पावन ज्ञान एवं वंश बयालीस प्रश्नोत्तरी को पूर्ण श्रद्धा, विवेक एवं भक्ति-भाव के साथ संपन्न किया है।',
+ 'ने सतगुरु कबीर साहेब के पावन ज्ञान एवं वंश बयालीस प्रश्नोत्तरी को पूर्ण श्रद्धा, विवेक एवं भक्ति-भाव के साथ संपन्न किया है।',
       verseHeading: '✦ पावन आशीर्वाद ✦',
       scoreLabel: 'प्राप्तांक:',
       closingSalutation: '।। साहेब बंदगी साहेब ।।',
@@ -920,7 +920,7 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
       certSubtitle: 'ਸ਼੍ਰੀ ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸਵਾਧਿਆਇ ਪੀਠ — ਸਾਹੇਬ ਵਰਲਡ',
       preamble: 'ਸਪ੍ਰੇਮ ਪ੍ਰਮਾਣਿਤ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਕਿ ਪਰਮ ਸ਼ਰਧਾਲੂ ਹੰਸ ਜਨ:',
       certBody:
-        'ਨੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਪਾਵਨ ਗਿਆਨ ਅਤੇ ਵੰਸ਼ ਬਿਆਲੀ ਪ੍ਰਸ਼ਨੋਤਰੀ ਨੂੰ ਪੂਰਨ ਸ਼ਰਧਾ, ਵਿਵੇਕ ਅਤੇ ਭਗਤੀ-ਭਾਵ ਨਾਲ ਸੰਪੰਨ ਕੀਤਾ ਹੈ।',
+ 'ਨੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਪਾਵਨ ਗਿਆਨ ਅਤੇ ਵੰਸ਼ ਬਿਆਲੀ ਪ੍ਰਸ਼ਨੋਤਰੀ ਨੂੰ ਪੂਰਨ ਸ਼ਰਧਾ, ਵਿਵੇਕ ਅਤੇ ਭਗਤੀ-ਭਾਵ ਨਾਲ ਸੰਪੰਨ ਕੀਤਾ ਹੈ।',
       verseHeading: '✦ ਪਾਵਨ ਅਸੀਸ ✦',
       scoreLabel: 'ਪ੍ਰਾਪਤ ਅੰਕ:',
       closingSalutation: '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।',
@@ -935,7 +935,7 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
       certSubtitle: 'Shri Bandichhod Satguru Kabir Saheb Swadhyay Peeth — Saheb World',
       preamble: 'It is lovingly certified that devout seeker:',
       certBody:
-        "has successfully completed Satguru Kabir Saheb's Sacred Wisdom & Vansh Bayalis Quiz with pure devotion and spiritual insight.",
+ "has successfully completed Satguru Kabir Saheb's Sacred Wisdom & Vansh Bayalis Quiz with pure devotion and spiritual insight.",
       verseHeading: '✦ Sacred Blessing ✦',
       scoreLabel: 'Final Score:',
       closingSalutation: '।। Saheb Bandagi Saheb ।।',
@@ -1400,44 +1400,44 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 animate-fadeIn">
+ <div className="max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 animate-fadeIn">
 
 
       {/* Header */}
-      <div
+ <div
         style={{
           backgroundColor: isDarkMode ? '#231812' : '#FDF8EE',
           borderColor: '#D97706',
         }}
         className="rounded-3xl border-2 p-5 sm:p-7 shadow-md space-y-2"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h1
+ <div className="flex flex-wrap items-center justify-between gap-2">
+ <h1
             style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
             className="text-xl sm:text-3xl font-serif font-black tracking-tight"
           >
             {ui.title}
-          </h1>
-          <div
+ </h1>
+ <div
             style={{ color: theme.textSecondary }}
             className="text-xs font-serif font-bold tabular-nums flex items-center gap-3"
           >
-            <span>
+ <span>
               {ui.bestScore} {stats.bestScore}/{sessionQuestions.length}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>
+ </span>
+ <span aria-hidden="true">·</span>
+ <span>
               {ui.attempts} {stats.attempts}
-            </span>
-          </div>
-        </div>
-        <p style={{ color: theme.textSecondary }} className="text-xs sm:text-sm font-serif leading-relaxed">
+ </span>
+ </div>
+ </div>
+ <p style={{ color: theme.textSecondary }} className="text-xs sm:text-sm font-serif leading-relaxed">
           {ui.subtitle}
-        </p>
-      </div>
+ </p>
+ </div>
 
       {!isCompleted ? (
-        <div
+ <div
           style={{
             backgroundColor: isDarkMode ? '#1C1612' : '#FFFFFF',
             borderColor: theme.cardBorder,
@@ -1445,33 +1445,33 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
           className="rounded-3xl border p-5 sm:p-7 shadow-sm space-y-5"
         >
           {/* Progress */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs font-serif font-bold tabular-nums">
-              <span style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}>
+ <div className="space-y-2">
+ <div className="flex items-center justify-between text-xs font-serif font-bold tabular-nums">
+ <span style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}>
                 {ui.questionLabel} {currentIdx + 1} {ui.of} {sessionQuestions.length}
-              </span>
-              <span style={{ color: theme.textSecondary }}>
+ </span>
+ <span style={{ color: theme.textSecondary }}>
                 {score} / {sessionQuestions.length}
-              </span>
-            </div>
-            <div className="h-2 w-full rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
-              <div
+ </span>
+ </div>
+ <div className="h-2 w-full rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+ <div
                 className="h-full bg-[#D97706] rounded-full transition-all duration-300"
                 style={{ width: `${((currentIdx + 1) / sessionQuestions.length) * 100}%` }}
               />
-            </div>
-          </div>
+ </div>
+ </div>
 
           {/* Question */}
-          <h2
+ <h2
             style={{ color: isDarkMode ? '#FEF3C7' : '#3B0A0A' }}
             className="text-lg sm:text-xl font-serif font-black leading-snug"
           >
             {currentQuestion.question[language]}
-          </h2>
+ </h2>
 
           {/* Options */}
-          <div className="space-y-2.5">
+ <div className="space-y-2.5">
             {currentQuestion.options[language].map((optionText, idx) => {
               const isAnswered = selectedIdx !== null;
               const isChosen = selectedIdx === idx;
@@ -1494,7 +1494,7 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
               }
 
               return (
-                <button
+ <button
                   key={idx}
                   type="button"
                   disabled={isAnswered}
@@ -1506,74 +1506,74 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
                   }}
                   className="w-full min-h-[50px] p-3.5 rounded-2xl border-2 text-left text-sm sm:text-base font-serif font-bold flex items-center justify-between gap-3 transition cursor-pointer disabled:cursor-default hover:border-amber-500/70"
                 >
-                  <span>{optionText}</span>
+ <span>{optionText}</span>
                   {isAnswered && isCorrect && (
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+ <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                   )}
                   {isAnswered && isChosen && !isCorrect && (
-                    <XCircle className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0" />
+ <XCircle className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0" />
                   )}
-                </button>
+ </button>
               );
             })}
-          </div>
+ </div>
 
           {/* Instant Feedback & Explanation */}
           {selectedIdx !== null && (
-            <div
+ <div
               style={{
                 backgroundColor: isDarkMode ? '#231812' : '#FDF8EE',
                 borderColor: '#D97706',
               }}
               className="p-4 rounded-2xl border space-y-2 animate-fadeIn"
             >
-              <div className="flex items-center gap-2 text-sm font-serif font-black">
+ <div className="flex items-center gap-2 text-sm font-serif font-black">
                 {selectedIdx === currentQuestion.correctIndex ? (
-                  <span className="text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4" />
+ <span className="text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
+ <CheckCircle2 className="w-4 h-4" />
                     {ui.correctFeedback}
-                  </span>
+ </span>
                 ) : (
-                  <span className="text-red-700 dark:text-red-300 flex items-center gap-1.5">
-                    <XCircle className="w-4 h-4" />
+ <span className="text-red-700 dark:text-red-300 flex items-center gap-1.5">
+ <XCircle className="w-4 h-4" />
                     {ui.wrongFeedback} {currentQuestion.options[language][currentQuestion.correctIndex]}
-                  </span>
+ </span>
                 )}
-              </div>
-              <p style={{ color: theme.textSecondary }} className="text-xs sm:text-sm font-serif leading-relaxed flex items-start gap-2">
-                <BookOpen className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
-                <span>{currentQuestion.explanation[language]}</span>
-              </p>
+ </div>
+ <p style={{ color: theme.textSecondary }} className="text-xs sm:text-sm font-serif leading-relaxed flex items-start gap-2">
+ <BookOpen className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
+ <span>{currentQuestion.explanation[language]}</span>
+ </p>
 
-              <div className="pt-2 flex justify-end">
-                <button
+ <div className="pt-2 flex justify-end">
+ <button
                   type="button"
                   onClick={handleNext}
                   className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#6B1D1D] hover:bg-[#541515] text-white text-xs sm:text-sm font-serif font-bold flex items-center gap-2 shadow-sm transition cursor-pointer"
                 >
-                  <span>
+ <span>
                     {currentIdx + 1 < sessionQuestions.length ? ui.nextBtn : ui.finishBtn}
-                  </span>
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
+ </span>
+ <ChevronRight className="w-4 h-4" />
+ </button>
+ </div>
+ </div>
           )}
-        </div>
+ </div>
       ) : (
         /* Certificate of Appreciation */
-        <div className="space-y-4 animate-fadeIn">
+ <div className="space-y-4 animate-fadeIn">
           {/* Top Bar Controls: Language Switch + Aspect Ratio Toggle + Name Field */}
-          <div
+ <div
             style={{
               backgroundColor: isDarkMode ? '#1C1612' : '#FFFDF7',
               borderColor: '#D97706',
             }}
             className="rounded-2xl border-2 p-3.5 sm:p-4 space-y-3 shadow-sm"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2.5">
+ <div className="flex flex-wrap items-center justify-between gap-2.5">
               {/* Segmented Language Switcher */}
-              <div
+ <div
                 role="group"
                 aria-label="Certificate Language"
                 className="inline-flex items-center rounded-xl bg-amber-900/10 dark:bg-black/35 p-0.5 border border-amber-500/30"
@@ -1587,7 +1587,7 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
                 ).map((opt) => {
                   const active = certLang === opt.id;
                   return (
-                    <button
+ <button
                       key={opt.id}
                       type="button"
                       onClick={() => {
@@ -1601,19 +1601,19 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
                       }`}
                     >
                       {opt.label}
-                    </button>
+ </button>
                   );
                 })}
-              </div>
+ </div>
 
               {/* Format / Aspect Ratio Toggle */}
-              <div className="flex items-center gap-2 flex-wrap">
-                <div
+ <div className="flex items-center gap-2 flex-wrap">
+ <div
                   role="group"
                   aria-label="Certificate Aspect Ratio"
                   className="inline-flex items-center rounded-xl bg-amber-900/10 dark:bg-black/35 p-0.5 border border-amber-500/30"
                 >
-                  <button
+ <button
                     type="button"
                     onClick={() => {
                       sacredHaptics.lightTap();
@@ -1625,10 +1625,10 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
                         : 'text-[#78350F] dark:text-amber-200 hover:bg-amber-500/15'
                     }`}
                   >
-                    <Smartphone className="w-3.5 h-3.5 shrink-0" />
-                    <span>9:16 (Portrait)</span>
-                  </button>
-                  <button
+ <Smartphone className="w-3.5 h-3.5 shrink-0" />
+ <span>9:16 (Portrait)</span>
+ </button>
+ <button
                     type="button"
                     onClick={() => {
                       sacredHaptics.lightTap();
@@ -1640,12 +1640,12 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
                         : 'text-[#78350F] dark:text-amber-200 hover:bg-amber-500/15'
                     }`}
                   >
-                    <Monitor className="w-3.5 h-3.5 shrink-0" />
-                    <span>16:9 (Wide)</span>
-                  </button>
-                </div>
+ <Monitor className="w-3.5 h-3.5 shrink-0" />
+ <span>16:9 (Wide)</span>
+ </button>
+ </div>
 
-                <button
+ <button
                   type="button"
                   onClick={() => {
                     sacredHaptics.lightTap();
@@ -1653,23 +1653,23 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
                   }}
                   className="px-2.5 py-1 rounded-lg bg-[#6B1D1D] text-amber-100 hover:opacity-95 text-xs font-serif font-bold flex items-center gap-1 transition cursor-pointer"
                 >
-                  <Maximize2 className="w-3.5 h-3.5" />
-                  <span>{certStrings.openModalBtn}</span>
-                </button>
-              </div>
-            </div>
+ <Maximize2 className="w-3.5 h-3.5" />
+ <span>{certStrings.openModalBtn}</span>
+ </button>
+ </div>
+ </div>
 
             {/* Name Input */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-              <label
+ <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+ <label
                 htmlFor="quiz-certificate-name"
                 style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
                 className="text-xs sm:text-sm font-serif font-black flex items-center gap-2 shrink-0"
               >
-                <User className="w-4 h-4 text-[#D97706]" />
-                <span>{ui.nameLabel}</span>
-              </label>
-              <input
+ <User className="w-4 h-4 text-[#D97706]" />
+ <span>{ui.nameLabel}</span>
+ </label>
+ <input
                 id="quiz-certificate-name"
                 type="text"
                 value={stats.seekerName}
@@ -1682,8 +1682,8 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
                 }}
                 className="flex-1 min-h-[40px] px-3.5 py-1.5 rounded-xl border text-sm font-serif focus:outline-none focus:ring-2 focus:ring-amber-500/50"
               />
-            </div>
-          </div>
+ </div>
+ </div>
 
           {/* Royal Visual Certificate Preview Card */}
           {(() => {
@@ -1696,34 +1696,34 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
             ).format(new Date());
 
             const renderCertificateCard = (inModal = false) => (
-              <div
+ <div
                 style={{ backgroundColor: '#FFFDF7', color: '#2C1E11' }}
                 className={`p-2 rounded-2xl border-4 border-[#6B1D1D] bg-[#FFFDF7] text-[#2C1E11] shadow-2xl relative mx-auto transition-all duration-300 ${
                   isLandscape ? 'w-full' : inModal ? 'w-full max-w-[420px]' : 'w-full max-w-[460px]'
                 }`}
               >
-                <div
+ <div
                   className={`p-4 sm:p-6 rounded-xl border-2 border-[#D97706] text-center relative overflow-hidden bg-gradient-to-b from-[#FFFDF7] via-[#FBF5E8] to-[#FFFDF7] flex flex-col justify-between ${
                     isLandscape ? 'min-h-[360px] gap-3' : 'min-h-[560px] gap-3.5'
                   }`}
                 >
-                  <CertificateCornerFlourishes compact={isLandscape} />
+ <CertificateCornerFlourishes compact={isLandscape} />
 
                   {/* Emblem & Invocation Header */}
-                  <div className="space-y-1 pt-1 relative z-10">
-                    <div className="flex justify-center mb-1">
+ <div className="space-y-1 pt-1 relative z-10">
+ <div className="flex justify-center mb-1">
                       {!swaroopImgError ? (
-                        <div
+ <div
                           style={{ borderRadius: '50%', overflow: 'hidden' }}
                           className={`rounded-full p-0.5 bg-gradient-to-tr from-[#6B1D1D] via-[#D97706] to-amber-400 shadow-md ring-2 ring-amber-500/30 ${
                             isLandscape ? 'w-11 h-11' : 'w-14 h-14'
                           }`}
                         >
-                          <div
+ <div
                             style={{ borderRadius: '50%', overflow: 'hidden' }}
                             className="w-full h-full rounded-full overflow-hidden bg-[#FFFDF7]"
                           >
-                            <img
+ <img
                               src={logoSrc}
                               alt="Satguru Kabir Saheb Logo"
                               crossOrigin="anonymous"
@@ -1733,143 +1733,143 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
                               }}
                               className="w-full h-full object-contain"
                             />
-                          </div>
-                        </div>
+ </div>
+ </div>
                       ) : (
-                        <div className="w-12 h-12 rounded-full bg-[#6B1D1D] text-amber-300 flex items-center justify-center shadow-md border-2 border-amber-400">
-                          <Award className="w-7 h-7" />
-                        </div>
+ <div className="w-12 h-12 rounded-full bg-[#6B1D1D] text-amber-300 flex items-center justify-center shadow-md border-2 border-amber-400">
+ <Award className="w-7 h-7" />
+ </div>
                       )}
-                    </div>
+ </div>
 
-                    <p className="text-amber-800 font-serif font-black tracking-widest text-xs sm:text-sm">
+ <p className="text-amber-800 font-serif font-black tracking-widest text-xs sm:text-sm">
                       {certStrings.invocation}
-                    </p>
-                    <h2
+ </p>
+ <h2
                       className={`font-black font-serif text-[#6B1D1D] tracking-wide leading-tight ${
                         isLandscape ? 'text-lg sm:text-2xl' : 'text-lg sm:text-xl'
                       }`}
                     >
                       {certStrings.certTitle}
-                    </h2>
-                    <p className="text-[10.5px] sm:text-xs font-serif italic text-amber-900 font-semibold">
+ </h2>
+ <p className="text-[10.5px] sm:text-xs font-serif italic text-amber-900 font-semibold">
                       {certStrings.certSubtitle}
-                    </p>
-                  </div>
+ </p>
+ </div>
 
                   {/* Ornamental Divider */}
-                  <div className="flex items-center justify-center gap-2 opacity-60 relative z-10">
-                    <span className="h-px w-20 sm:w-32 bg-amber-700" />
-                    <span className="text-amber-700 text-xs">❖</span>
-                    <span className="h-px w-20 sm:w-32 bg-amber-700" />
-                  </div>
+ <div className="flex items-center justify-center gap-2 opacity-60 relative z-10">
+ <span className="h-px w-20 sm:w-32 bg-amber-700" />
+ <span className="text-amber-700 text-xs">❖</span>
+ <span className="h-px w-20 sm:w-32 bg-amber-700" />
+ </div>
 
                   {/* Seeker Recognition */}
-                  <div className="space-y-1 text-center font-serif px-2 sm:px-4 relative z-10">
-                    <p className="text-[11px] sm:text-xs font-semibold text-stone-800">
+ <div className="space-y-1 text-center font-serif px-2 sm:px-4 relative z-10">
+ <p className="text-[11px] sm:text-xs font-semibold text-stone-800">
                       {certStrings.preamble}
-                    </p>
-                    <p className="text-lg sm:text-2xl font-black font-serif text-[#6B1D1D] py-0.5">
+ </p>
+ <p className="text-lg sm:text-2xl font-black font-serif text-[#6B1D1D] py-0.5">
                       {formattedRecipient}
-                    </p>
-                    <p className="text-[11px] sm:text-xs font-serif text-stone-900 max-w-xl mx-auto leading-relaxed">
+ </p>
+ <p className="text-[11px] sm:text-xs font-serif text-stone-900 max-w-xl mx-auto leading-relaxed">
                       {certStrings.certBody}
-                    </p>
-                  </div>
+ </p>
+ </div>
 
                   {/* Golden-Bordered Score & Blessing Box (eliminates blank bottom whitespace) */}
-                  <div className="flex-1 flex flex-col justify-center items-center p-3.5 sm:p-4 rounded-2xl border-2 border-[#D97706] bg-[#FEF9EE] ring-1 ring-amber-500/20 text-center space-y-2 shadow-sm relative z-10">
-                    <div className="inline-block px-5 py-2 rounded-xl bg-[#6B1D1D] border-2 border-[#D97706] text-amber-200 font-serif font-black text-base sm:text-lg tabular-nums shadow-xs">
+ <div className="flex-1 flex flex-col justify-center items-center p-3.5 sm:p-4 rounded-2xl border-2 border-[#D97706] bg-[#FEF9EE] ring-1 ring-amber-500/20 text-center space-y-2 shadow-sm relative z-10">
+ <div className="inline-block px-5 py-2 rounded-xl bg-[#6B1D1D] border-2 border-[#D97706] text-amber-200 font-serif font-black text-base sm:text-lg tabular-nums shadow-xs">
                       {certStrings.scoreLabel} {score} / {sessionQuestions.length}
-                    </div>
-                    <p className="text-[10px] sm:text-xs font-sans font-bold tracking-wider text-amber-900 pt-0.5">
+ </div>
+ <p className="text-[10px] sm:text-xs font-sans font-bold tracking-wider text-amber-900 pt-0.5">
                       {certStrings.verseHeading}
-                    </p>
-                    <p className="font-serif font-black text-xs sm:text-sm text-[#6B1D1D] whitespace-pre-line leading-relaxed [word-break:keep-all]">
+ </p>
+ <p className="font-serif font-black text-xs sm:text-sm text-[#6B1D1D] whitespace-pre-line leading-relaxed [word-break:keep-all]">
                       {primaryDoha}
-                    </p>
-                  </div>
+ </p>
+ </div>
 
                   {/* Footer with Sacred Golden Seal — 3-col on 16:9, stacked Date -> Seal -> Salutation on 9:16 */}
                   {isLandscape ? (
-                    <div className="pt-2.5 border-t border-[#6B1D1D]/25 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 sm:gap-2 px-1 relative z-10">
-                      <div className="text-left min-w-0">
-                        <span className="font-sans font-semibold text-amber-950/85 text-[9px] sm:text-[10.5px] leading-snug block">
+ <div className="pt-2.5 border-t border-[#6B1D1D]/25 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 sm:gap-2 px-1 relative z-10">
+ <div className="text-left min-w-0">
+ <span className="font-sans font-semibold text-amber-950/85 text-[9px] sm:text-[10.5px] leading-snug block">
                           {certLang === 'pb'
                             ? `ਤਿਥੀ : ${formattedDate}`
                             : certLang === 'en'
                             ? `Date: ${formattedDate}`
                             : `दिनांक: ${formattedDate}`}
-                        </span>
-                      </div>
-                      <div className="flex justify-center shrink-0">
-                        <SacredGoldenSeal language={certLang} />
-                      </div>
-                      <div className="text-right min-w-0">
-                        <span className="font-bold font-serif text-[#6B1D1D] text-[8.5px] sm:text-[10.5px] leading-tight block break-words">
+ </span>
+ </div>
+ <div className="flex justify-center shrink-0">
+ <SacredGoldenSeal language={certLang} />
+ </div>
+ <div className="text-right min-w-0">
+ <span className="font-bold font-serif text-[#6B1D1D] text-[8.5px] sm:text-[10.5px] leading-tight block break-words">
                           {certStrings.closingSalutation}
-                        </span>
-                      </div>
-                    </div>
+ </span>
+ </div>
+ </div>
                   ) : (
-                    <div className="pt-2.5 pb-1.5 border-t border-[#6B1D1D]/25 flex flex-col items-center gap-1.5 px-4 relative z-10">
-                      <span className="font-sans font-semibold text-amber-950/85 text-[10px] leading-snug text-center">
+ <div className="pt-2.5 pb-1.5 border-t border-[#6B1D1D]/25 flex flex-col items-center gap-1.5 px-4 relative z-10">
+ <span className="font-sans font-semibold text-amber-950/85 text-[10px] leading-snug text-center">
                         {certLang === 'pb'
                           ? `ਤਿਥੀ : ${formattedDate}`
                           : certLang === 'en'
                           ? `Date: ${formattedDate}`
                           : `दिनांक: ${formattedDate}`}
-                      </span>
-                      <div className="flex items-center justify-center w-full py-0.5">
-                        <SacredGoldenSeal language={certLang} compact={true} />
-                      </div>
-                      <span className="font-bold font-serif text-[#6B1D1D] text-[10px] sm:text-[11px] leading-tight text-center break-words">
+ </span>
+ <div className="flex items-center justify-center w-full py-0.5">
+ <SacredGoldenSeal language={certLang} compact={true} />
+ </div>
+ <span className="font-bold font-serif text-[#6B1D1D] text-[10px] sm:text-[11px] leading-tight text-center break-words">
                         {certStrings.closingSalutation}
-                      </span>
-                    </div>
+ </span>
+ </div>
                   )}
-                </div>
-              </div>
+ </div>
+ </div>
             );
 
             return (
-              <>
+ <>
                 {renderCertificateCard(false)}
 
                 {/* Preview & Download Modal */}
                 {isCertModalOpen &&
                   typeof document !== 'undefined' &&
                   createPortal(
-                    <div
+ <div
                       className="saheb-modal-backdrop"
                       onClick={() => setIsCertModalOpen(false)}
                     >
-                      <div
+ <div
                         onClick={(e) => e.stopPropagation()}
                         className={`saheb-modal-dialog relative bg-[#FFFDF7] dark:bg-[#1A1510] text-[#2C1E11] dark:text-[#F7F1E3] shadow-2xl border-2 border-[#D97706] transition-all duration-300 ${
                           isLandscape ? '!max-w-[760px]' : '!max-w-[500px]'
                         }`}
                       >
-                        <div className="px-3.5 py-2.5 border-b border-amber-500/25 bg-amber-50/90 dark:bg-amber-950/45 space-y-2 shrink-0">
-                          <div className="flex items-center justify-between gap-2">
-                            <div className="flex items-center gap-2 min-w-0">
-                              <Award className="w-4 h-4 text-[#D97706] shrink-0" />
-                              <h3 className="text-xs sm:text-sm font-serif font-black text-[#6B1D1D] dark:text-amber-200 truncate">
+ <div className="px-3.5 py-2.5 border-b border-amber-500/25 bg-amber-50/90 dark:bg-amber-950/45 space-y-2 shrink-0">
+ <div className="flex items-center justify-between gap-2">
+ <div className="flex items-center gap-2 min-w-0">
+ <Award className="w-4 h-4 text-[#D97706] shrink-0" />
+ <h3 className="text-xs sm:text-sm font-serif font-black text-[#6B1D1D] dark:text-amber-200 truncate">
                                 {certStrings.certTitle}
-                              </h3>
-                            </div>
-                            <button
+ </h3>
+ </div>
+ <button
                               type="button"
                               onClick={() => setIsCertModalOpen(false)}
                               className="p-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-800 dark:text-amber-200 transition cursor-pointer shrink-0"
                               aria-label="Close Certificate Modal"
                             >
-                              <X className="w-4 h-4" />
-                            </button>
-                          </div>
+ <X className="w-4 h-4" />
+ </button>
+ </div>
 
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <div
+ <div className="flex flex-wrap items-center justify-between gap-2">
+ <div
                               role="group"
                               aria-label="Modal Certificate Language"
                               className="inline-flex items-center rounded-xl bg-amber-900/10 dark:bg-black/30 p-0.5 border border-amber-500/30"
@@ -1881,7 +1881,7 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
                                   { id: 'en', label: 'English' },
                                 ] as { id: Language; label: string }[]
                               ).map((opt) => (
-                                <button
+ <button
                                   key={opt.id}
                                   type="button"
                                   onClick={() => {
@@ -1895,16 +1895,16 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
                                   }`}
                                 >
                                   {opt.label}
-                                </button>
+ </button>
                               ))}
-                            </div>
+ </div>
 
-                            <div
+ <div
                               role="group"
                               aria-label="Modal Certificate Aspect Ratio"
                               className="inline-flex items-center rounded-xl bg-amber-900/10 dark:bg-black/30 p-0.5 border border-amber-500/30"
                             >
-                              <button
+ <button
                                 type="button"
                                 onClick={() => {
                                   sacredHaptics.lightTap();
@@ -1916,10 +1916,10 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
                                     : 'text-[#78350F] dark:text-amber-200 hover:bg-amber-500/15'
                                 }`}
                               >
-                                <Smartphone className="w-3 h-3 shrink-0" />
-                                <span>9:16 (Portrait)</span>
-                              </button>
-                              <button
+ <Smartphone className="w-3 h-3 shrink-0" />
+ <span>9:16 (Portrait)</span>
+ </button>
+ <button
                                 type="button"
                                 onClick={() => {
                                   sacredHaptics.lightTap();
@@ -1931,106 +1931,106 @@ export const KabirGyanQuiz: React.FC<KabirGyanQuizProps> = ({
                                     : 'text-[#78350F] dark:text-amber-200 hover:bg-amber-500/15'
                                 }`}
                               >
-                                <Monitor className="w-3 h-3 shrink-0" />
-                                <span>16:9 (Wide)</span>
-                              </button>
-                            </div>
-                          </div>
-                        </div>
+ <Monitor className="w-3 h-3 shrink-0" />
+ <span>16:9 (Wide)</span>
+ </button>
+ </div>
+ </div>
+ </div>
 
-                        <div className="saheb-modal-body !p-3 space-y-2.5 custom-scrollbar">
+ <div className="saheb-modal-body !p-3 space-y-2.5 custom-scrollbar">
                           {renderCertificateCard(true)}
-                        </div>
+ </div>
 
-                        <div className="px-3 py-2 border-t border-amber-500/25 bg-amber-50/85 dark:bg-amber-950/45 flex flex-wrap items-center gap-2 shrink-0">
-                          <button
+ <div className="px-3 py-2 border-t border-amber-500/25 bg-amber-50/85 dark:bg-amber-950/45 flex flex-wrap items-center gap-2 shrink-0">
+ <button
                             type="button"
                             onClick={handleDownloadCertificate}
                             disabled={isGeneratingPng || isSharingCert}
                             className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#6B1D1D] via-[#8C2818] to-[#B45309] hover:opacity-95 disabled:opacity-60 text-white font-serif font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
                           >
                             {isGeneratingPng ? (
-                              <Loader2 className="w-4 h-4 animate-spin" />
+ <Loader2 className="w-4 h-4 animate-spin" />
                             ) : (
-                              <Download className="w-4 h-4" />
+ <Download className="w-4 h-4" />
                             )}
-                            <span>
+ <span>
                               {certStrings.downloadBtn} ({aspectRatio} HD PNG)
-                            </span>
-                          </button>
+ </span>
+ </button>
 
-                          <button
+ <button
                             type="button"
                             onClick={handleShareCertificate}
                             disabled={isSharingCert || isGeneratingPng}
                             className="min-h-[38px] px-3 py-1.5 rounded-xl bg-amber-700 hover:bg-amber-800 disabled:opacity-60 text-white font-serif font-bold text-xs flex items-center justify-center gap-1 cursor-pointer"
                           >
                             {isSharingCert ? (
-                              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+ <Loader2 className="w-3.5 h-3.5 animate-spin" />
                             ) : (
-                              <Share2 className="w-3.5 h-3.5" />
+ <Share2 className="w-3.5 h-3.5" />
                             )}
-                            <span>{certStrings.shareBtn}</span>
-                          </button>
+ <span>{certStrings.shareBtn}</span>
+ </button>
 
-                          <button
+ <button
                             type="button"
                             onClick={() => setIsCertModalOpen(false)}
                             className="min-h-[38px] px-3 py-1.5 rounded-xl border border-stone-300 dark:border-stone-700 font-serif font-bold text-xs text-stone-700 dark:text-stone-300 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer"
                           >
                             {certStrings.closeBtn}
-                          </button>
-                        </div>
-                      </div>
-                    </div>,
+ </button>
+ </div>
+ </div>
+ </div>,
                     document.body
                   )}
-              </>
+ </>
             );
           })()}
 
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <button
+ <div className="flex flex-col sm:flex-row gap-3 justify-center">
+ <button
               type="button"
               onClick={handleDownloadCertificate}
               disabled={isGeneratingPng || isSharingCert}
               className="min-h-[46px] px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#6B1D1D] to-[#B45309] hover:opacity-95 disabled:opacity-60 text-white text-sm font-serif font-bold flex items-center justify-center gap-2 shadow-sm transition cursor-pointer"
             >
               {isGeneratingPng ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
+ <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
-                <Download className="w-4 h-4" />
+ <Download className="w-4 h-4" />
               )}
-              <span>
+ <span>
                 {certStrings.downloadBtn} ({aspectRatio} HD PNG)
-              </span>
-            </button>
-            <button
+ </span>
+ </button>
+ <button
               type="button"
               onClick={handleShareCertificate}
               disabled={isSharingCert || isGeneratingPng}
               className="min-h-[46px] px-5 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 disabled:opacity-60 text-white text-sm font-serif font-bold flex items-center justify-center gap-2 shadow-sm transition cursor-pointer"
             >
               {isSharingCert ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
+ <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
-                <Share2 className="w-4 h-4" />
+ <Share2 className="w-4 h-4" />
               )}
-              <span>{certStrings.shareBtn}</span>
-            </button>
-            <button
+ <span>{certStrings.shareBtn}</span>
+ </button>
+ <button
               type="button"
               onClick={handleRestart}
               className="min-h-[46px] px-6 py-2.5 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white text-sm font-serif font-bold flex items-center justify-center gap-2 shadow-sm transition cursor-pointer"
             >
-              <RotateCcw className="w-4 h-4" />
-              <span>{ui.retakeBtn}</span>
-            </button>
-          </div>
+ <RotateCcw className="w-4 h-4" />
+ <span>{ui.retakeBtn}</span>
+ </button>
+ </div>
 
-          <canvas ref={certCanvasRef} className="hidden" aria-hidden="true" />
-        </div>
+ <canvas ref={certCanvasRef} className="hidden" aria-hidden="true" />
+ </div>
       )}
-    </div>
+ </div>
   );
 };

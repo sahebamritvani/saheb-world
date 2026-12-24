@@ -58,56 +58,56 @@ export const VairagyaChetawaniReader: React.FC<VairagyaChetawaniReaderProps> = (
   const { theme } = useAppTheme();
 
   return (
-    <div className="max-w-4xl mx-auto p-4 sm:p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-700 dark:text-amber-300">
-            <ShieldAlert className="w-5 h-5" />
-          </div>
-          <div>
-            <h1 className="text-lg sm:text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="max-w-4xl mx-auto p-4 sm:p-6 space-y-6">
+ <div className="flex items-center justify-between">
+ <div className="flex items-center gap-3">
+ <div className="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-700 dark:text-amber-300">
+ <ShieldAlert className="w-5 h-5" />
+ </div>
+ <div>
+ <h1 className="text-lg sm:text-xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
               {language === 'pb' ? 'ਵੈਰਾਗ ਤੇ ਕਾਲ-ਚੇਤਾਵਨੀ ਵਿਸ਼ੇਸ਼ ਪਾਠ' : language === 'en' ? 'Vairagya & Kaal-Chetawani Anthology' : 'वैराग्य एवं काल-चेतावनी विशेष पाठ'}
-            </h1>
-            <p className="text-xs font-serif opacity-80">
+ </h1>
+ <p className="text-xs font-serif opacity-80">
               {language === 'pb' ? 'ਸੰਸਾਰੀ ਮੋਹ ਤਿਆਗਣ ਤੇ ਕਾਲ ਦੇ ਭੈ ਤੋਂ ਸੁਚੇਤ ਹੋਣ ਦੀ ਬਾਣੀ' : language === 'en' ? 'Authentic Kabir Vani on detachment and awakening before time passes' : 'संसार की असारता, वैराग्य एवं काल के प्रभाव से मुक्ति हेतु विशेष वाणी संग्रह'}
-            </p>
-          </div>
-        </div>
+ </p>
+ </div>
+ </div>
         {onClose && (
-          <button
+ <button
             onClick={onClose}
             className="px-3 py-1.5 rounded-xl border text-xs font-bold font-serif flex items-center gap-1.5 hover:bg-amber-500/10 cursor-pointer"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>वापस</span>
-          </button>
+ <ArrowLeft className="w-4 h-4" />
+ <span>वापस</span>
+ </button>
         )}
-      </div>
+ </div>
 
-      <div className="grid grid-cols-1 gap-4">
+ <div className="grid grid-cols-1 gap-4">
         {VAIRAGYA_DATA.map((item) => (
-          <div
+ <div
             key={item.id}
             className="p-6 rounded-3xl border-2 space-y-4 shadow-sm"
             style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
           >
-            <h2 className="text-sm font-black font-serif uppercase tracking-wider text-amber-800 dark:text-amber-300">
+ <h2 className="text-sm font-black font-serif uppercase tracking-wider text-amber-800 dark:text-amber-300">
               {item.title[language] || item.title.hi}
-            </h2>
-            <p className="text-base sm:text-lg font-bold font-serif leading-relaxed" style={{ color: theme.sacredMaroon }}>
-              "{item.verse[language] || item.verse.hi}"
-            </p>
-            <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-1">
-              <span className="text-xs font-black font-serif text-amber-900 dark:text-amber-200">
+ </h2>
+ <p className="text-base sm:text-lg font-bold font-serif leading-relaxed" style={{ color: theme.sacredMaroon }}>
+ "{item.verse[language] || item.verse.hi}"
+ </p>
+ <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-1">
+ <span className="text-xs font-black font-serif text-amber-900 dark:text-amber-200">
                 💡 मर्म व सार:
-              </span>
-              <p className="text-xs font-serif leading-relaxed opacity-90" style={{ color: theme.textPrimary }}>
+ </span>
+ <p className="text-xs font-serif leading-relaxed opacity-90" style={{ color: theme.textPrimary }}>
                 {item.bhavarth[language] || item.bhavarth.hi}
-              </p>
-            </div>
-          </div>
+ </p>
+ </div>
+ </div>
         ))}
-      </div>
-    </div>
+ </div>
+ </div>
   );
 };

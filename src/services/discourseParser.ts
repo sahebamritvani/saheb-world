@@ -58,37 +58,37 @@ export interface Discourse5StepData {
 
 // Sant Bhasha Vocabulary Dictionary
 const SANT_BHASHA_DICT: Record<string, { hi: string; pb: string; en: string }> = {
-  'कबीर': { hi: 'सतगुरु कबीर साहेब (परम चेतना)', pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ', en: 'Satguru Kabir Saheb (Supreme Consciousness)' },
-  'साहेब': { hi: 'परमेश्वर, सर्वोपरि स्वामी', pb: 'ਪਰਮੇਸ਼ਵਰ, ਮਾਲਕ', en: 'The Supreme Master' },
-  'साहिब': { hi: 'परमेश्वर, सर्वोपरि स्वामी', pb: 'ਪਰਮੇਸ਼ਵਰ, ਮਾਲਕ', en: 'The Supreme Master' },
-  'सत्यनाम': { hi: 'सतगुरु का अमर एवं अनादि निज नाम', pb: 'ਸਤਗੁਰੂ ਦਾ ਅਮਰ ਨਿਜ ਨਾਮ', en: 'The Eternal Uncreated True Name' },
-  'सतनाम': { hi: 'अविनाशी सत्यनाम शबद', pb: 'ਅਵਿਨਾਸ਼ੀ ਸਤਯਨਾਮ', en: 'The Imperishable True Vibration' },
-  'सबद': { hi: 'अनाहत शबद ब्रह्म, गुरु उपदेश', pb: 'ਅਨਾਹਤ ਸ਼ਬਦ, ਗੁਰੂ ਉਪਦੇਸ਼', en: 'Unstruck Divine Sound Vibration' },
-  'शब्द': { hi: 'अंतरिक्ष में गूंजता परम शबद', pb: 'ਅੰਦਰੂਨੀ ਸ਼ਬਦ ਧੁਨ', en: 'Inner Sacred Sound' },
-  'सुरति': { hi: 'आत्मा की ध्यान-वृत्ति, सजग चेतना', pb: 'ਆਤਮਾ ਦੀ ਧਿਆਨ-ਵ੍ਰਿਤੀ', en: 'Soul’s Focused Attention / Awareness' },
-  'निरति': { hi: 'सूक्ष्म दृष्टि, वैराग्य पूर्ण विवेक', pb: 'ਸੂਖਮ ਦ੍ਰਿਸ਼ਟੀ', en: 'Pure Discernment & Divine Vision' },
-  'अनहद': { hi: 'बिना चोट के गूंजने वाला अनाहत नाद', pb: 'ਬਿਨਾਂ ਚੋਟ ਗੂੰਜਣ ਵਾਲੀ ਧੁਨ', en: 'Unstruck Eternal Vibration' },
-  'हंसा': { hi: 'पवित्र जीवात्मा, विवेकशील साधक', pb: 'ਪਵਿੱਤਰ ਜੀਵਾਤਮਾ', en: 'Pure Enlightened Soul' },
-  'हंस': { hi: 'मुक्त चेतना', pb: 'ਮੁਕਤ ਆਤਮਾ', en: 'Liberated Consciousness' },
-  'गगन': { hi: 'दशम द्वार, ब्रह्मरंध्र आकाश', pb: 'ਦਸ਼ਮ ਦੁਆਰ, ਆਕਾਸ਼', en: 'Tenth Door / Higher Spiritual Realm' },
-  'पवन': { hi: 'श्वास-प्रश्वास की धारा, प्राण शक्ति', pb: 'ਸੁਆਸਾਂ ਦੀ ਧਾਰਾ', en: 'Breath / Prana Energy' },
-  'घट': { hi: 'मानव शरीर, अंतःकरण', pb: 'ਮਾਨਵ ਸਰੀਰ, ਅੰਦਰੂਨ', en: 'The Inner Vessel / Body Temple' },
-  'कवल': { hi: 'हृदय कमल, अंतः चक्र', pb: 'ਹਿਰਦਾ ਕਮਲ', en: 'The Lotus Center of Consciousness' },
-  'कमल': { hi: 'चेतना का पावन केंद्र', pb: 'ਚੇਤਨਾ ਦਾ ਕੇਂਦਰ', en: 'Lotus Center' },
-  'गुरु': { hi: 'अज्ञान तिमिर का नाश करने वाले सतगुरु', pb: 'ਸਤਗੁਰੂ, ਗਿਆਨ ਦਾ ਦਾਤਾ', en: 'Satguru, Dispeller of Darkness' },
-  'ज्ञान': { hi: 'आत्म-बोध, सत्य का प्रकाश', pb: 'ਆਤਮ-ਗਿਆਨ', en: 'Self-Realization & Truth' },
-  'काल': { hi: 'समय, मृत्यु एवं भ्रम का जाल', pb: 'ਸਮਾਂ ਤੇ ਮੌਤ ਦਾ ਜਾਲ', en: 'Time, Illusion & Mortality' },
-  'माया': { hi: 'त्रिगुणात्मक संसार का आकर्षण', pb: 'ਸੰਸਾਰੀ ਭਰਮ', en: 'Cosmic Illusion' },
-  'बिसार्या': { hi: 'भूल गया, विस्मृत किया', pb: 'ਭੁੱਲ ਗਿਆ', en: 'Forgotten' },
-  'अमर': { hi: 'मृत्यु से परे अविनाशी पद', pb: 'ਮੌਤ ਤੋਂ ਪਰੇ', en: 'Immortal Eternal Realm' },
-  'सतलोक': { hi: 'सतगुरु साहेब का पावन निज धाम', pb: 'ਸਤਗੁਰੂ ਦਾ ਨਿਜ ਧਾਮ', en: 'The Imperishable Supreme Abode' },
-  'पारस': { hi: 'लोहे को स्वर्ण बनाने वाला सतगुरु रूपी मणिरत्न', pb: 'ਪਾਰਸ ਮਣੀ', en: 'Philosopher’s Stone (Satguru Grace)' },
-  'सोहं': { hi: 'वह परमात्मा ही मैं हूँ का बोध', pb: 'ਸੋਹੰ ਭਾਵ', en: 'I Am That Supreme Reality' },
-  'अलख': { hi: 'जो चर्म चक्षुओं से न दिखे, अगम्य', pb: 'ਅਲਖ, ਅਦ੍ਰਿਸ਼ਟ', en: 'Unseen Supreme Light' },
-  'निरंजन': { hi: 'संसार का मायावी रूप', pb: 'ਮਾਇਆ ਦਾ ਰੂਪ', en: 'Cosmic Illusion Engine' },
-  'सुमिरन': { hi: 'सत्यनाम का निरंतर पावन स्मरण', pb: 'ਸਤਯਨਾਮ ਦਾ ਸਿਮਰਨ', en: 'Unceasing Remembrance of Satyanaam' },
-  'भक्ति': { hi: 'सतगुरु के प्रति निष्काम प्रेमाभक्ति', pb: 'ਪ੍ਰੇਮਾ ਭਗਤੀ', en: 'Pure Unconditional Devotion' },
-  'संग': { hi: 'सत्संग, साधु पुरुषों का साथ', pb: 'ਸਤਿਸੰਗਤਿ', en: 'Sacred Company of Truth' },
+ 'कबीर': { hi: 'सतगुरु कबीर साहेब (परम चेतना)', pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ', en: 'Satguru Kabir Saheb (Supreme Consciousness)' },
+ 'साहेब': { hi: 'परमेश्वर, सर्वोपरि स्वामी', pb: 'ਪਰਮੇਸ਼ਵਰ, ਮਾਲਕ', en: 'The Supreme Master' },
+ 'साहिब': { hi: 'परमेश्वर, सर्वोपरि स्वामी', pb: 'ਪਰਮੇਸ਼ਵਰ, ਮਾਲਕ', en: 'The Supreme Master' },
+ 'सत्यनाम': { hi: 'सतगुरु का अमर एवं अनादि निज नाम', pb: 'ਸਤਗੁਰੂ ਦਾ ਅਮਰ ਨਿਜ ਨਾਮ', en: 'The Eternal Uncreated True Name' },
+ 'सतनाम': { hi: 'अविनाशी सत्यनाम शबद', pb: 'ਅਵਿਨਾਸ਼ੀ ਸਤਯਨਾਮ', en: 'The Imperishable True Vibration' },
+ 'सबद': { hi: 'अनाहत शबद ब्रह्म, गुरु उपदेश', pb: 'ਅਨਾਹਤ ਸ਼ਬਦ, ਗੁਰੂ ਉਪਦੇਸ਼', en: 'Unstruck Divine Sound Vibration' },
+ 'शब्द': { hi: 'अंतरिक्ष में गूंजता परम शबद', pb: 'ਅੰਦਰੂਨੀ ਸ਼ਬਦ ਧੁਨ', en: 'Inner Sacred Sound' },
+ 'सुरति': { hi: 'आत्मा की ध्यान-वृत्ति, सजग चेतना', pb: 'ਆਤਮਾ ਦੀ ਧਿਆਨ-ਵ੍ਰਿਤੀ', en: 'Soul’s Focused Attention / Awareness' },
+ 'निरति': { hi: 'सूक्ष्म दृष्टि, वैराग्य पूर्ण विवेक', pb: 'ਸੂਖਮ ਦ੍ਰਿਸ਼ਟੀ', en: 'Pure Discernment & Divine Vision' },
+ 'अनहद': { hi: 'बिना चोट के गूंजने वाला अनाहत नाद', pb: 'ਬਿਨਾਂ ਚੋਟ ਗੂੰਜਣ ਵਾਲੀ ਧੁਨ', en: 'Unstruck Eternal Vibration' },
+ 'हंसा': { hi: 'पवित्र जीवात्मा, विवेकशील साधक', pb: 'ਪਵਿੱਤਰ ਜੀਵਾਤਮਾ', en: 'Pure Enlightened Soul' },
+ 'हंस': { hi: 'मुक्त चेतना', pb: 'ਮੁਕਤ ਆਤਮਾ', en: 'Liberated Consciousness' },
+ 'गगन': { hi: 'दशम द्वार, ब्रह्मरंध्र आकाश', pb: 'ਦਸ਼ਮ ਦੁਆਰ, ਆਕਾਸ਼', en: 'Tenth Door / Higher Spiritual Realm' },
+ 'पवन': { hi: 'श्वास-प्रश्वास की धारा, प्राण शक्ति', pb: 'ਸੁਆਸਾਂ ਦੀ ਧਾਰਾ', en: 'Breath / Prana Energy' },
+ 'घट': { hi: 'मानव शरीर, अंतःकरण', pb: 'ਮਾਨਵ ਸਰੀਰ, ਅੰਦਰੂਨ', en: 'The Inner Vessel / Body Temple' },
+ 'कवल': { hi: 'हृदय कमल, अंतः चक्र', pb: 'ਹਿਰਦਾ ਕਮਲ', en: 'The Lotus Center of Consciousness' },
+ 'कमल': { hi: 'चेतना का पावन केंद्र', pb: 'ਚੇਤਨਾ ਦਾ ਕੇਂਦਰ', en: 'Lotus Center' },
+ 'गुरु': { hi: 'अज्ञान तिमिर का नाश करने वाले सतगुरु', pb: 'ਸਤਗੁਰੂ, ਗਿਆਨ ਦਾ ਦਾਤਾ', en: 'Satguru, Dispeller of Darkness' },
+ 'ज्ञान': { hi: 'आत्म-बोध, सत्य का प्रकाश', pb: 'ਆਤਮ-ਗਿਆਨ', en: 'Self-Realization & Truth' },
+ 'काल': { hi: 'समय, मृत्यु एवं भ्रम का जाल', pb: 'ਸਮਾਂ ਤੇ ਮੌਤ ਦਾ ਜਾਲ', en: 'Time, Illusion & Mortality' },
+ 'माया': { hi: 'त्रिगुणात्मक संसार का आकर्षण', pb: 'ਸੰਸਾਰੀ ਭਰਮ', en: 'Cosmic Illusion' },
+ 'बिसार्या': { hi: 'भूल गया, विस्मृत किया', pb: 'ਭੁੱਲ ਗਿਆ', en: 'Forgotten' },
+ 'अमर': { hi: 'मृत्यु से परे अविनाशी पद', pb: 'ਮੌਤ ਤੋਂ ਪਰੇ', en: 'Immortal Eternal Realm' },
+ 'सतलोक': { hi: 'सतगुरु साहेब का पावन निज धाम', pb: 'ਸਤਗੁਰੂ ਦਾ ਨਿਜ ਧਾਮ', en: 'The Imperishable Supreme Abode' },
+ 'पारस': { hi: 'लोहे को स्वर्ण बनाने वाला सतगुरु रूपी मणिरत्न', pb: 'ਪਾਰਸ ਮਣੀ', en: 'Philosopher’s Stone (Satguru Grace)' },
+ 'सोहं': { hi: 'वह परमात्मा ही मैं हूँ का बोध', pb: 'ਸੋਹੰ ਭਾਵ', en: 'I Am That Supreme Reality' },
+ 'अलख': { hi: 'जो चर्म चक्षुओं से न दिखे, अगम्य', pb: 'ਅਲਖ, ਅਦ੍ਰਿਸ਼ਟ', en: 'Unseen Supreme Light' },
+ 'निरंजन': { hi: 'संसार का मायावी रूप', pb: 'ਮਾਇਆ ਦਾ ਰੂਪ', en: 'Cosmic Illusion Engine' },
+ 'सुमिरन': { hi: 'सत्यनाम का निरंतर पावन स्मरण', pb: 'ਸਤਯਨਾਮ ਦਾ ਸਿਮਰਨ', en: 'Unceasing Remembrance of Satyanaam' },
+ 'भक्ति': { hi: 'सतगुरु के प्रति निष्काम प्रेमाभक्ति', pb: 'ਪ੍ਰੇਮਾ ਭਗਤੀ', en: 'Pure Unconditional Devotion' },
+ 'संग': { hi: 'सत्संग, साधु पुरुषों का साथ', pb: 'ਸਤਿਸੰਗਤਿ', en: 'Sacred Company of Truth' },
 };
 
 /**
@@ -255,7 +255,7 @@ export function parseSakhiInto5StepDiscourse(
   const deepBhavarthData = {
     title: titles.step4,
     bhavarthSummary: ensureSatguruKabirSaheb(
-      `${satsangDepth.whyTaught}\n\n${satsangDepth.satsangWithDrishtant}`
+ `${satsangDepth.whyTaught}\n\n${satsangDepth.satsangWithDrishtant}`
     ),
     suratShabadYogaGuidance: {
       suratFocus:
@@ -278,10 +278,10 @@ export function parseSakhiInto5StepDiscourse(
           : '🕊️ अकर्ता भाव स्थिति: अहंकार का विसर्जन कर स्वयं को केवल दृष्टा भाव में स्थित रखें और चेतना को अमर शबद में लीन करें।',
       mergingGuideline:
         lang === 'pb'
-          ? 'ੴ ਅਭੇਦ ਅਵਸਥਾ: ਸੁਰਤ ਤੇ ਸ਼ਬਦ ਦਾ ਮੇਲ ਹੀ ਸੱਚਾ ਆਤਮ-ਸਾਖਿਆਤਕਾਰ ਹੈ।'
+          ? 'ਅਭੇਦ ਅਵਸਥਾ: ਸੁਰਤ ਤੇ ਸ਼ਬਦ ਦਾ ਮੇਲ ਹੀ ਸੱਚਾ ਆਤਮ-ਸਾਖਿਆਤਕਾਰ ਹੈ।'
           : lang === 'en'
-          ? 'ੴ Unitive Consciousness: The dissolution of Surat into Shabad is the supreme goal of Kabir Vani.'
-          : 'ੴ सुरति-शब्द समाधि: जब सुरति शबद में पूर्णतः समा जाती है, तब काल-माया का आवरण हटकर सतलोक निज धाम की प्राप्ति होती है।',
+          ? 'Unitive Consciousness: The dissolution of Surat into Shabad is the supreme goal of Kabir Vani.'
+          : 'सुरति-शब्द समाधि: जब सुरति शबद में पूर्णतः समा जाती है, तब काल-माया का आवरण हटकर सतलोक निज धाम की प्राप्ति होती है।',
     },
   };
 

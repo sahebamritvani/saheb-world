@@ -49,8 +49,8 @@ export const UserGuideView: React.FC<UserGuideViewProps> = ({
       searchPlaceholder: 'मार्गदर्शिका में खोजें (उदा. 11 चरण, नितनेम, प्रमाण-पत्र)...',
       allTopics: 'सभी प्रमुख विषय',
       tipsTitle: 'साधक के लिए विशेष सुझाव (Spiritual Tips)',
-      satgurHeading: '🌹।।सत्यनाम।।🌹',
-      salutation: '।। साहेब बंदगी साहेब ।। 🙏',
+      satgurHeading: '॥ सत्यनाम ॥',
+      salutation: '॥ साहेब बंदगी साहेब ॥',
       expandAll: 'सभी खोलें',
       collapseAll: 'सभी समेटें'
     },
@@ -60,8 +60,8 @@ export const UserGuideView: React.FC<UserGuideViewProps> = ({
       searchPlaceholder: 'ਮਾਰਗਦਰਸ਼ਿਕਾ ਵਿੱਚ ਖੋਜੋ (ਜਿਵੇਂ ੧੧ ਚਰਣ, ਨਿੱਤਨੇਮ, ਪ੍ਰਮਾਣ-ਪੱਤਰ)...',
       allTopics: 'ਸਾਰੇ ਪ੍ਰਮੁੱਖ ਵਿਸ਼ੇ',
       tipsTitle: 'ਸਾਧਕ ਲਈ ਵਿਸ਼ੇਸ਼ ਸੁਝਾਅ (Spiritual Tips)',
-      satgurHeading: '🌹।।ਸਤਯਨਾਮ।।🌹',
-      salutation: '।।ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ।। 🙏',
+      satgurHeading: '॥ ਸਤਯਨਾਮ ॥',
+      salutation: '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥',
       expandAll: 'ਸਾਰੇ ਖੋਲ੍ਹੋ',
       collapseAll: 'ਸਾਰੇ ਸਮੇਟੋ'
     },
@@ -71,8 +71,8 @@ export const UserGuideView: React.FC<UserGuideViewProps> = ({
       searchPlaceholder: 'Search Guide (e.g., 11 Steps, Nitnem, Certificate)...',
       allTopics: 'Key Guide Topics',
       tipsTitle: 'Helpful Seeker Tips',
-      satgurHeading: '🌹||Satyanaam||🌹',
-      salutation: '|| Saheb Bandagi Saheb || 🙏',
+      satgurHeading: '॥ Satyanaam ॥',
+      salutation: '॥ Saheb Bandagi Saheb ॥',
       expandAll: 'Expand All',
       collapseAll: 'Collapse All'
     }
@@ -575,24 +575,24 @@ export const UserGuideView: React.FC<UserGuideViewProps> = ({
   });
 
   return (
-    <div className="w-full space-y-6 font-serif" style={{ color: theme.textPrimary }}>
+ <div className="w-full space-y-6 font-serif" style={{ color: theme.textPrimary }}>
       {/* Sacred Top Banner */}
-      <div className="text-center space-y-1 pb-2 border-b" style={{ borderColor: theme.cardBorder }}>
-        <span style={{ color: theme.accentGold }} className="text-xs font-bold uppercase tracking-normal">
+ <div className="text-center space-y-1 pb-2 border-b" style={{ borderColor: theme.cardBorder }}>
+ <span style={{ color: theme.accentGold }} className="text-xs font-bold uppercase tracking-normal">
           {t.satgurHeading}
-        </span>
-        <h2 style={{ color: theme.sacredMaroon }} className="text-xl sm:text-2xl font-black">
+ </span>
+ <h2 style={{ color: theme.sacredMaroon }} className="text-xl sm:text-2xl font-black">
           {t.title}
-        </h2>
-        <p style={{ color: theme.textSecondary }} className="text-xs sm:text-sm max-w-xl mx-auto leading-relaxed">
+ </h2>
+ <p style={{ color: theme.textSecondary }} className="text-xs sm:text-sm max-w-xl mx-auto leading-relaxed">
           {t.subtitle}
-        </p>
-      </div>
+ </p>
+ </div>
 
       {/* Quick Search Bar */}
-      <div className="relative max-w-md mx-auto">
-        <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2" style={{ color: theme.accentGold }} />
-        <input
+ <div className="relative max-w-md mx-auto">
+ <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2" style={{ color: theme.accentGold }} />
+ <input
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
@@ -601,24 +601,24 @@ export const UserGuideView: React.FC<UserGuideViewProps> = ({
           className="w-full pl-10 pr-4 py-2.5 rounded-2xl border backdrop-blur-md text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition"
         />
         {searchQuery && (
-          <button
+ <button
             type="button"
             onClick={() => setSearchQuery('')}
             style={{ color: theme.textMuted }}
             className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold hover:opacity-80 cursor-pointer"
           >
             ✕
-          </button>
+ </button>
         )}
-      </div>
+ </div>
 
       {/* Topic Switcher Pills */}
-      <div className="flex items-center gap-2 overflow-x-auto [scrollbar-width:none] py-1">
+ <div className="flex items-center gap-2 overflow-x-auto [scrollbar-width:none] py-1">
         {guideTopics.map((tp) => {
           const Icon = tp.icon;
           const isAct = activeTopicId === tp.id;
           return (
-            <button
+ <button
               key={tp.id}
               type="button"
               onClick={() => {
@@ -634,22 +634,22 @@ export const UserGuideView: React.FC<UserGuideViewProps> = ({
                 isAct ? 'shadow-md scale-105' : 'hover:border-amber-400'
               }`}
             >
-              <Icon size={14} style={{ color: isAct ? theme.buttonPrimaryText : theme.accentGold }} />
-              <span>{tp.badge}</span>
-            </button>
+ <Icon size={14} style={{ color: isAct ? theme.buttonPrimaryText : theme.accentGold }} />
+ <span>{tp.badge}</span>
+ </button>
           );
         })}
-      </div>
+ </div>
 
       {/* Detailed Topics Accordion / Walkthrough Cards */}
-      <div className="space-y-4">
+ <div className="space-y-4">
         {filteredTopics.map((topic) => {
           const Icon = topic.icon;
           const isSelected = activeTopicId === topic.id;
           const contentList = topic.content[language] || topic.content.hi;
 
           return (
-            <div
+ <div
               key={topic.id}
               id={`guide-card-${topic.id}`}
               style={{
@@ -662,7 +662,7 @@ export const UserGuideView: React.FC<UserGuideViewProps> = ({
               }`}
             >
               {/* Header Accordion Bar */}
-              <button
+ <button
                 type="button"
                 onClick={() => {
                   sacredHaptics.lightTap();
@@ -670,74 +670,74 @@ export const UserGuideView: React.FC<UserGuideViewProps> = ({
                 }}
                 className="w-full p-4 sm:p-5 flex items-center justify-between gap-3 text-left cursor-pointer transition"
               >
-                <div className="flex items-start sm:items-center gap-3 min-w-0">
-                  <div
+ <div className="flex items-start sm:items-center gap-3 min-w-0">
+ <div
                     style={{ backgroundColor: theme.stepActiveBg, color: theme.accentGold, borderColor: theme.cardBorder }}
                     className="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 border shadow-2xs"
                   >
-                    <Icon size={20} />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 style={{ color: theme.sacredMaroon }} className="text-sm sm:text-base font-black">
+ <Icon size={20} />
+ </div>
+ <div className="min-w-0">
+ <h3 style={{ color: theme.sacredMaroon }} className="text-sm sm:text-base font-black">
                       {topic.title[language] || topic.title.hi}
-                    </h3>
-                    <p style={{ color: theme.textSecondary }} className="text-xs truncate mt-0.5">
+ </h3>
+ <p style={{ color: theme.textSecondary }} className="text-xs truncate mt-0.5">
                       {topic.summary[language] || topic.summary.hi}
-                    </p>
-                  </div>
-                </div>
+ </p>
+ </div>
+ </div>
 
-                <div
+ <div
                   style={{ backgroundColor: theme.bgSecondary, color: theme.accentGold }}
                   className="w-7 h-7 rounded-full flex items-center justify-center shrink-0"
                 >
-                  <ChevronDown
+ <ChevronDown
                     size={16}
                     className={`transition-transform duration-300 ${isSelected ? 'rotate-180' : ''}`}
                   />
-                </div>
-              </button>
+ </div>
+ </button>
 
               {/* Expanded Walkthrough Details */}
               {isSelected && (
-                <div className="px-4 sm:px-6 pb-6 pt-1 space-y-3.5 border-t animate-fadeIn" style={{ borderColor: theme.cardBorder }}>
-                  <div className="grid grid-cols-1 gap-3 pt-2">
+ <div className="px-4 sm:px-6 pb-6 pt-1 space-y-3.5 border-t animate-fadeIn" style={{ borderColor: theme.cardBorder }}>
+ <div className="grid grid-cols-1 gap-3 pt-2">
                     {contentList.map((step, sIdx) => (
-                      <div
+ <div
                         key={sIdx}
                         style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
                         className="p-3.5 sm:p-4 rounded-2xl border backdrop-blur-sm shadow-2xs space-y-1.5"
                       >
-                        <div className="flex items-center gap-2">
-                          <span
+ <div className="flex items-center gap-2">
+ <span
                             style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
                             className="px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-wider"
                           >
                             {step.stepNum}
-                          </span>
-                          <h4 style={{ color: theme.sacredMaroon }} className="text-xs sm:text-sm font-black">
+ </span>
+ <h4 style={{ color: theme.sacredMaroon }} className="text-xs sm:text-sm font-black">
                             {step.heading}
-                          </h4>
-                        </div>
-                        <p style={{ color: theme.textPrimary }} className="text-xs leading-relaxed whitespace-pre-line pl-1">
+ </h4>
+ </div>
+ <p style={{ color: theme.textPrimary }} className="text-xs leading-relaxed whitespace-pre-line pl-1">
                           {step.desc}
-                        </p>
-                      </div>
+ </p>
+ </div>
                     ))}
-                  </div>
-                </div>
+ </div>
+ </div>
               )}
-            </div>
+ </div>
           );
         })}
-      </div>
+ </div>
 
       {/* Devotional Salutation Footer */}
-      <div className="pt-4 text-center border-t" style={{ borderColor: theme.cardBorder }}>
-        <span style={{ color: theme.sacredMaroon }} className="text-xs sm:text-sm font-bold tracking-normal">
+ <div className="pt-4 text-center border-t" style={{ borderColor: theme.cardBorder }}>
+ <span style={{ color: theme.sacredMaroon }} className="text-xs sm:text-sm font-bold tracking-normal">
           {t.salutation}
-        </span>
-      </div>
-    </div>
+ </span>
+ </div>
+ </div>
   );
 };

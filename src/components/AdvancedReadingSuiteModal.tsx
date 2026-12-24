@@ -422,7 +422,7 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
   if (typeof document === 'undefined') return null;
 
   return createPortal(
-    <div
+ <div
       id="advanced-reading-suite-overlay"
       onClick={(e) => {
         if ((e.target as HTMLElement).id === 'advanced-reading-suite-overlay') {
@@ -431,7 +431,7 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
       }}
       className="saheb-modal-backdrop z-[130] bg-black/70 backdrop-blur-md animate-fadeIn"
     >
-      <div
+ <div
         style={{
           backgroundColor: theme.cardBg,
           borderColor: theme.accentGold,
@@ -440,25 +440,25 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
         className="saheb-modal-dialog relative z-20 border-2 shadow-2xl transition-all"
       >
         {/* Modal Top Sacred Header Bar */}
-        <div
+ <div
           style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.cardBorder }}
           className="border-b py-2.5 px-4 text-center select-none flex items-center justify-between shrink-0"
         >
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-700 dark:text-amber-300 shadow-2xs">
-              <BookOpen className="w-4 h-4" />
-            </div>
-            <div className="text-left">
-              <h3 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-sm sm:text-base leading-tight">
+ <div className="flex items-center gap-2">
+ <div className="w-8 h-8 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-700 dark:text-amber-300 shadow-2xs">
+ <BookOpen className="w-4 h-4" />
+ </div>
+ <div className="text-left">
+ <h3 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-sm sm:text-base leading-tight">
                 {isHi ? 'उन्नत पठन साधन (Advanced Reading Suite)' : isPb ? 'ਉੱਨਤ ਪਠਨ ਸਾਧਨ' : 'Advanced Reading Suite'}
-              </h3>
-              <p style={{ color: theme.textSecondary }} className="text-[10px] font-serif opacity-80">
+ </h3>
+ <p style={{ color: theme.textSecondary }} className="text-[10px] font-serif opacity-80">
                 {isHi ? '५ विशेष समूह व अन्तिम १० पठन इतिहास' : isPb ? '੫ ਵਿਸ਼ੇਸ਼ ਸਮੂਹ ਤੇ ਪਠਨ ਇਤਿਹਾਸ' : '5 Core Groups & Last 10 Reading History'}
-              </p>
-            </div>
-          </div>
+ </p>
+ </div>
+ </div>
 
-          <button
+ <button
             type="button"
             onClick={() => {
               sacredHaptics.lightTap();
@@ -472,14 +472,14 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
             className="px-3 py-1.5 rounded-xl border font-bold text-xs flex items-center gap-1.5 transition cursor-pointer hover:scale-105 active:scale-95 shrink-0 shadow-2xs"
             title={isHi ? 'वापस जाएं' : isPb ? 'ਵਾਪਸ ਜਾਓ' : 'Back'}
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span className="font-serif">{isHi ? 'वापस जाएं' : isPb ? 'ਵਾਪਸ ਜਾਓ' : 'Back'}</span>
-          </button>
-        </div>
+ <ArrowLeft className="w-4 h-4" />
+ <span className="font-serif">{isHi ? 'वापस जाएं' : isPb ? 'ਵਾਪਸ ਜਾਓ' : 'Back'}</span>
+ </button>
+ </div>
 
         {/* Tab Selector: Reading Suite vs Reading History */}
-        <div className="flex items-center border-b p-1.5 gap-1 shrink-0" style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.cardBorder }}>
-          <button
+ <div className="flex items-center border-b p-1.5 gap-1 shrink-0" style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.cardBorder }}>
+ <button
             type="button"
             onClick={() => {
               sacredHaptics.lightTap();
@@ -492,11 +492,11 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
             }}
             className="flex-1 py-1.5 px-3 rounded-xl border font-serif font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
           >
-            <Sliders className="w-3.5 h-3.5" />
-            <span>{isHi ? '🎛️ पठन साधन (Controls)' : isPb ? '🎛️ ਪਠਨ ਸਾਧਨ' : '🎛️ Controls'}</span>
-          </button>
+ <Sliders className="w-3.5 h-3.5" />
+ <span>{isHi ? '🎛️ पठन साधन (Controls)' : isPb ? '🎛️ ਪਠਨ ਸਾਧਨ' : '🎛️ Controls'}</span>
+ </button>
 
-          <button
+ <button
             type="button"
             onClick={() => {
               sacredHaptics.lightTap();
@@ -509,48 +509,48 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
             }}
             className="flex-1 py-1.5 px-3 rounded-xl border font-serif font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs relative"
           >
-            <History className="w-3.5 h-3.5" />
-            <span>{isHi ? '📜 पठन इतिहास (Last 10)' : isPb ? '📜 ਪਠਨ ਇਤਿਹਾਸ' : '📜 Reading History'}</span>
+ <History className="w-3.5 h-3.5" />
+ <span>{isHi ? '📜 पठन इतिहास (Last 10)' : isPb ? '📜 ਪਠਨ ਇਤਿਹਾਸ' : '📜 Reading History'}</span>
             {historyItems.length > 0 && (
-              <span className="w-4 h-4 rounded-full bg-[#8B2500] text-white text-[9px] font-mono flex items-center justify-center font-bold">
+ <span className="w-4 h-4 rounded-full bg-[#8B2500] text-white text-[9px] font-mono flex items-center justify-center font-bold">
                 {historyItems.length}
-              </span>
+ </span>
             )}
-          </button>
-        </div>
+ </button>
+ </div>
 
         {/* Success Toast Notice */}
         {savedSuccessNotice && (
-          <div className="bg-[#8B2500] text-white px-3 py-1.5 text-xs font-bold font-serif text-center flex items-center justify-center gap-1.5 animate-fadeIn shrink-0">
-            <Check className="w-3.5 h-3.5" />
-            <span>{savedSuccessNotice}</span>
-          </div>
+ <div className="bg-[#8B2500] text-white px-3 py-1.5 text-xs font-bold font-serif text-center flex items-center justify-center gap-1.5 animate-fadeIn shrink-0">
+ <Check className="w-3.5 h-3.5" />
+ <span>{savedSuccessNotice}</span>
+ </div>
         )}
 
         {/* Tab 1: Scrollable Body - 9 Sacred Reading Modes & Suite Controls */}
         {activeTab === 'suite' ? (
-          <div className="saheb-modal-body space-y-6 overscroll-contain">
+ <div className="saheb-modal-body space-y-6 overscroll-contain">
             
-            {/* 🔱 9 SACRED READING MODES SELECTOR (੯ ਪਾਵਨ ਪਾਠ ਮੋਡ) */}
-            <div className="p-4 rounded-3xl bg-amber-500/10 dark:bg-amber-950/30 border-2 border-amber-500/30 space-y-3 shadow-sm">
-              <div className="flex items-center justify-between border-b border-amber-500/20 pb-2">
-                <div className="flex items-center gap-2">
-                  <span className="text-lg">🔱</span>
-                  <div>
-                    <h3 className="font-serif font-black text-xs sm:text-sm text-amber-950 dark:text-amber-200">
+            {/* 9 SACRED READING MODES SELECTOR (੯ ਪਾਵਨ ਪਾਠ ਮੋਡ) */}
+ <div className="p-4 rounded-3xl bg-amber-500/10 dark:bg-amber-950/30 border-2 border-amber-500/30 space-y-3 shadow-sm">
+ <div className="flex items-center justify-between border-b border-amber-500/20 pb-2">
+ <div className="flex items-center gap-2">
+ <span className="text-lg">✦</span>
+ <div>
+ <h3 className="font-serif font-black text-xs sm:text-sm text-amber-950 dark:text-amber-200">
                       {isPb ? '੯ ਪਾਵਨ ਪਾਠ ਮੋਡ (9 Sacred Reading Modes)' : isHi ? '९ प्रकार के पावन पाठ मोड (9 Sacred Reading Modes)' : '9 Sacred Reading Modes'}
-                    </h3>
-                    <p className="text-[10px] text-amber-800/80 dark:text-amber-300/80 font-serif">
+ </h3>
+ <p className="text-[10px] text-amber-800/80 dark:text-amber-300/80 font-serif">
                       {isPb ? 'ਆਪਣੀ ਪਸੰਦ ਦਾ ਪਾਠ ਮੋਡ ਚੁਣੋ' : isHi ? 'अपनी पसंद का पाठ मोड चुनें' : 'Choose your preferred reading mode'}
-                    </p>
-                  </div>
-                </div>
-                <span className="px-2 py-0.5 rounded-full bg-[#8B2500] text-white text-[10px] font-bold font-mono">
+ </p>
+ </div>
+ </div>
+ <span className="px-2 py-0.5 rounded-full bg-[#8B2500] text-white text-[10px] font-bold font-mono">
                   9 MODES
-                </span>
-              </div>
+ </span>
+ </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {[
                   {
                     id: 'scroll',
@@ -602,7 +602,7 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
                   },
                   {
                     id: 'larivaar',
-                    icon: '🪷',
+                    icon: '✦',
                     titleHi: '५. लारीवार अखंड पाठ मोड',
                     titlePb: '੫. ਲਾਰੀਵਾਰ ਅਖੰਡ ਮੋਡ',
                     titleEn: '5. Larivaar Akhand',
@@ -650,7 +650,7 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
                   },
                   {
                     id: 'akhand-path',
-                    icon: '🔱',
+                    icon: '✦',
                     titleHi: '९. अखंड साखी पाठ मोड',
                     titlePb: '੯. ਅਖੰਡ ਸਾਖੀ ਪਾਠ ਮੋਡ',
                     titleEn: '9. Akhand Sakhi Path',
@@ -661,7 +661,7 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
                     action: () => handleSelectReadingMode('akhand-path'),
                   },
                 ].map((mode) => (
-                  <button
+ <button
                     key={mode.id}
                     type="button"
                     onClick={() => {
@@ -674,24 +674,24 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
                         : 'bg-white dark:bg-zinc-800 border-gray-200 dark:border-zinc-700 text-gray-800 dark:text-gray-200 hover:border-amber-400'
                     }`}
                   >
-                    <span className="text-2xl shrink-0 leading-none pt-0.5">{mode.icon}</span>
-                    <div className="min-w-0 flex-1">
-                      <span className="font-serif font-black text-xs block leading-snug">
+ <span className="text-2xl shrink-0 leading-none pt-0.5">{mode.icon}</span>
+ <div className="min-w-0 flex-1">
+ <span className="font-serif font-black text-xs block leading-snug">
                         {isPb ? mode.titlePb : isHi ? mode.titleHi : mode.titleEn}
-                      </span>
-                      <span className={`text-[10px] font-serif block mt-0.5 line-clamp-1 ${mode.active ? 'text-amber-100' : 'text-gray-500 dark:text-gray-400'}`}>
+ </span>
+ <span className={`text-[10px] font-serif block mt-0.5 line-clamp-1 ${mode.active ? 'text-amber-100' : 'text-gray-500 dark:text-gray-400'}`}>
                         {isPb ? mode.descPb : isHi ? mode.descHi : mode.descEn}
-                      </span>
-                    </div>
-                  </button>
+ </span>
+ </div>
+ </button>
                 ))}
-              </div>
-            </div>
+ </div>
+ </div>
 
             {/* 🚀 Mobile Optimized Quick Controls Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+ <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {/* Framework Controls */}
-              <button
+ <button
                 type="button"
                 onClick={() => handleSelectReadingMode('scroll')}
                 className={`p-3 rounded-2xl border text-center transition flex flex-col items-center justify-center gap-1.5 cursor-pointer font-serif ${
@@ -700,11 +700,11 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
                     : 'bg-black/5 dark:bg-white/5 text-stone-800 dark:text-stone-200 border-stone-200 dark:border-zinc-800'
                 }`}
               >
-                <span className="text-xl">📜</span>
-                <span className="text-[11px] leading-tight font-black">{isPb ? 'ਨਿਰੰਤਰ' : 'निरंतर'}</span>
-              </button>
+ <span className="text-xl">📜</span>
+ <span className="text-[11px] leading-tight font-black">{isPb ? 'ਨਿਰੰਤਰ' : 'निरंतर'}</span>
+ </button>
 
-              <button
+ <button
                 type="button"
                 onClick={() => handleSelectReadingMode('parallel')}
                 className={`p-3 rounded-2xl border text-center transition flex flex-col items-center justify-center gap-1.5 cursor-pointer font-serif ${
@@ -713,11 +713,11 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
                     : 'bg-black/5 dark:bg-white/5 text-stone-800 dark:text-stone-200 border-stone-200 dark:border-zinc-800'
                 }`}
               >
-                <span className="text-xl">📖</span>
-                <span className="text-[11px] leading-tight font-black">{isPb ? 'ਸਮਾਨਾਂਤਰ' : 'समानांतर'}</span>
-              </button>
+ <span className="text-xl">📖</span>
+ <span className="text-[11px] leading-tight font-black">{isPb ? 'ਸਮਾਨਾਂਤਰ' : 'समानांतर'}</span>
+ </button>
 
-              <button
+ <button
                 type="button"
                 onClick={() => handleSelectReadingMode('flip')}
                 className={`p-3 rounded-2xl border text-center transition flex flex-col items-center justify-center gap-1.5 cursor-pointer font-serif ${
@@ -726,12 +726,12 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
                     : 'bg-black/5 dark:bg-white/5 text-stone-800 dark:text-stone-200 border-stone-200 dark:border-zinc-800'
                 }`}
               >
-                <span className="text-xl">🪞</span>
-                <span className="text-[11px] leading-tight font-black">{isPb ? '੩D ਪੋਥੀ' : '३D पोथी'}</span>
-              </button>
+ <span className="text-xl">🪞</span>
+ <span className="text-[11px] leading-tight font-black">{isPb ? '੩D ਪੋਥੀ' : '३D पोथी'}</span>
+ </button>
 
               {/* Theme Control */}
-              <button
+ <button
                 type="button"
                 onClick={() => handleThemeChange('mool')}
                 className={`p-3 rounded-2xl border text-center transition flex flex-col items-center justify-center gap-1.5 cursor-pointer font-serif ${
@@ -740,17 +740,17 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
                     : 'bg-black/5 dark:bg-white/5 text-stone-800 dark:text-stone-200 border-stone-200 dark:border-zinc-800'
                 }`}
               >
-                <Palette className="w-5 h-5 text-amber-600" />
-                <span className="text-[11px] leading-tight font-black">{isPb ? 'ਮੂਲ' : 'मूल'}</span>
-              </button>
+ <Palette className="w-5 h-5 text-amber-600" />
+ <span className="text-[11px] leading-tight font-black">{isPb ? 'ਮੂਲ' : 'मूल'}</span>
+ </button>
 
               {/* Combined Typography Control (A A • 7XL) */}
-              <div
+ <div
                 style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
                 className="p-3 rounded-2xl border flex flex-col items-center justify-center gap-1"
               >
-                <div className="flex items-center gap-1.5">
-                  <button 
+ <div className="flex items-center gap-1.5">
+ <button 
                     onClick={(e) => {
                       e.stopPropagation();
                       handleSliderFontChange(Math.max(12, fontPixelSize - 2));
@@ -758,8 +758,8 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
                     className="text-sm font-bold text-amber-700 active:scale-90 px-1"
                   >
                     A
-                  </button>
-                  <button 
+ </button>
+ <button 
                     onClick={(e) => {
                       e.stopPropagation();
                       handleSliderFontChange(Math.min(32, fontPixelSize + 2));
@@ -767,21 +767,21 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
                     className="text-lg font-black text-amber-700 active:scale-90 px-1"
                   >
                     A
-                  </button>
-                </div>
-                <div className="flex items-center gap-1">
-                  <span className="w-1 h-1 rounded-full bg-amber-600" />
-                  <button
+ </button>
+ </div>
+ <div className="flex items-center gap-1">
+ <span className="w-1 h-1 rounded-full bg-amber-600" />
+ <button
                     onClick={() => setWidthMode(widthMode === 'wide' ? 'medium' : 'wide')}
                     className="text-[10px] font-black bg-[#8B2500] text-white px-2 py-0.5 rounded-md"
                   >
                     {widthMode === 'wide' ? '7XL' : '5XL'}
-                  </button>
-                </div>
-              </div>
+ </button>
+ </div>
+ </div>
 
               {/* Auto Scroll Speed (1x) */}
-              <button
+ <button
                 type="button"
                 onClick={() => {
                   const speeds = [...AUTO_SCROLL_SPEED_PRESETS];
@@ -792,12 +792,12 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
                 style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
                 className="p-3 rounded-2xl border text-center transition flex flex-col items-center justify-center gap-1.5 cursor-pointer font-mono"
               >
-                <Zap className="w-5 h-5 text-amber-600" />
-                <span className="text-xs font-black">{autoScrollSpeed}x</span>
-              </button>
+ <Zap className="w-5 h-5 text-amber-600" />
+ <span className="text-xs font-black">{autoScrollSpeed}x</span>
+ </button>
 
               {/* Daily Goal (21) */}
-              <button
+ <button
                 type="button"
                 onClick={() => {
                   const targets: ReaderTarget[] = [11, 21, 51, 108];
@@ -808,12 +808,12 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
                 style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
                 className="p-3 rounded-2xl border text-center transition flex flex-col items-center justify-center gap-1.5 cursor-pointer font-mono"
               >
-                <Target className="w-5 h-5 text-amber-600" />
-                <span className="text-xs font-black">{targetPace}</span>
-              </button>
+ <Target className="w-5 h-5 text-amber-600" />
+ <span className="text-xs font-black">{targetPace}</span>
+ </button>
 
               {/* Mute Control (म्यूट) */}
-              <button
+ <button
                 type="button"
                 onClick={() => {
                   sacredHaptics.lightTap();
@@ -826,11 +826,11 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
                 }`}
               >
                 {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5 text-amber-600" />}
-                <span className="text-[11px] leading-tight font-black">{isPb ? 'ਮਿਊਟ' : 'म्यूट'}</span>
-              </button>
+ <span className="text-[11px] leading-tight font-black">{isPb ? 'ਮਿਊਟ' : 'म्यूट'}</span>
+ </button>
 
               {/* Advanced Tools Label (उन्नत साधन) */}
-              <button
+ <button
                 type="button"
                 onClick={() => {
                   sacredHaptics.lightTap();
@@ -838,21 +838,21 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
                 }}
                 className="p-3 rounded-2xl border bg-[#8B2500] text-white border-[#7C1D00] text-center transition flex flex-col items-center justify-center gap-1.5 cursor-pointer font-serif font-bold shadow-md hover:scale-105 active:scale-95"
               >
-                <Sparkles className="w-5 h-5" />
-                <span className="text-[11px] leading-tight uppercase tracking-tighter font-black">{isPb ? 'ਉੱਨਤ ਸਾਧਨ' : 'उन्नत साधन'}</span>
-              </button>
-            </div>
+ <Sparkles className="w-5 h-5" />
+ <span className="text-[11px] leading-tight uppercase tracking-tighter font-black">{isPb ? 'ਉੱਨਤ ਸਾਧਨ' : 'उन्नत साधन'}</span>
+ </button>
+ </div>
 
-            <div className="space-y-4 pt-2">
+ <div className="space-y-4 pt-2">
               {/* ⚡ Auto-Scroll Speed Selector Card (0.2x to 5x) */}
-              <div className="p-4 rounded-2xl border space-y-3" style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}>
-                <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-bold text-xs uppercase tracking-wider flex items-center gap-2">
-                  <Zap className="w-4 h-4 text-amber-600 animate-pulse" />
-                  <span>{isHi ? 'स्वतः स्क्रॉल गति (Auto-Scroll Speed Range): 0.2x - 5x' : isPb ? 'ਸਵੈ-ਸਕ੍ਰੋਲ ਗਤੀ: 0.2x - 5x' : 'Auto-Scroll Speed: 0.2x - 5x'}</span>
-                </h4>
-                <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
+ <div className="p-4 rounded-2xl border space-y-3" style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}>
+ <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-bold text-xs uppercase tracking-wider flex items-center gap-2">
+ <Zap className="w-4 h-4 text-amber-600 animate-pulse" />
+ <span>{isHi ? 'स्वतः स्क्रॉल गति (Auto-Scroll Speed Range): 0.2x - 5x' : isPb ? 'ਸਵੈ-ਸਕ੍ਰੋਲ ਗਤੀ: 0.2x - 5x' : 'Auto-Scroll Speed: 0.2x - 5x'}</span>
+ </h4>
+ <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
                   {AUTO_SCROLL_SPEED_PRESETS.map((spd) => (
-                    <button
+ <button
                       key={spd}
                       type="button"
                       onClick={() => handleSpeedChange(spd)}
@@ -863,18 +863,18 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
                       }`}
                     >
                       {spd}x
-                    </button>
+ </button>
                   ))}
-                </div>
-              </div>
+ </div>
+ </div>
 
               {/* Line Spacing Selector (1x - 2x) */}
-              <div className="p-4 rounded-2xl border space-y-2.5" style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}>
-                <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-bold text-xs uppercase tracking-wider flex items-center gap-2">
-                  <Sliders className="w-4 h-4 text-amber-600" />
-                  <span>{isHi ? 'पंक्ति अंतराल (Line Spacing)' : isPb ? 'ਲਾਈਨ ਅੰਤਰਾਲ' : 'Line Spacing'}</span>
-                </h4>
-                <ul className="list-none m-0 p-0 grid grid-cols-5 gap-1.5">
+ <div className="p-4 rounded-2xl border space-y-2.5" style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}>
+ <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-bold text-xs uppercase tracking-wider flex items-center gap-2">
+ <Sliders className="w-4 h-4 text-amber-600" />
+ <span>{isHi ? 'पंक्ति अंतराल (Line Spacing)' : isPb ? 'ਲਾਈਨ ਅੰਤਰਾਲ' : 'Line Spacing'}</span>
+ </h4>
+ <ul className="list-none m-0 p-0 grid grid-cols-5 gap-1.5">
                   {LINE_HEIGHT_PRESETS.map((preset) => {
                     const isSelected =
                       lineHeight === preset.id ||
@@ -882,8 +882,8 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
                       (preset.id === '1.5x' && lineHeight === 'medium') ||
                       (preset.id === '2x' && lineHeight === 'large');
                     return (
-                      <li key={preset.id} className="list-none">
-                        <button
+ <li key={preset.id} className="list-none">
+ <button
                           type="button"
                           onClick={() => {
                             sacredHaptics.lightTap();
@@ -896,27 +896,27 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
                           }`}
                         >
                           {preset.label}
-                        </button>
-                      </li>
+ </button>
+ </li>
                     );
                   })}
-                </ul>
-              </div>
+ </ul>
+ </div>
 
               {/* Additional Themes & Presets (Compact) */}
-              <div className="p-4 rounded-2xl border space-y-3" style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}>
-                <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-bold text-xs uppercase tracking-wider flex items-center gap-2">
-                  <Palette className="w-4 h-4 text-amber-600" />
-                  <span>{isHi ? 'पावन थीम व रंग' : isPb ? 'ਪਾਵਨ ਥੀਮ ਤੇ ਰੰਗ' : 'Sacred Themes & Colors'}</span>
-                </h4>
-                <div className="grid grid-cols-2 gap-2">
+ <div className="p-4 rounded-2xl border space-y-3" style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}>
+ <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-bold text-xs uppercase tracking-wider flex items-center gap-2">
+ <Palette className="w-4 h-4 text-amber-600" />
+ <span>{isHi ? 'पावन थीम व रंग' : isPb ? 'ਪਾਵਨ ਥੀਮ ਤੇ ਰੰਗ' : 'Sacred Themes & Colors'}</span>
+ </h4>
+ <div className="grid grid-cols-2 gap-2">
                   {[
                     { id: 'deep_sepia', labelHi: '🤎 गहरा सेपिया', labelPb: '🤎 ਗਹਿਰਾ ਸੇਪੀਆ' },
                     { id: 'black', labelHi: '🖤 ब्लैक नाइट', labelPb: '🖤 ਬਲੈਕ ਨਾਈਟ' },
                     { id: 'comfort', labelHi: '🍃 सुखद पठन', labelPb: '🍃 ਸੁਖਦ ਪਠਨ' },
                     { id: 'pothi', labelHi: '📜 प्राचीन पोथी', labelPb: '📜 ਪ੍ਰਾਚੀਨ ਪੋਥੀ' },
                   ].map((nt) => (
-                    <button
+ <button
                       key={nt.id}
                       type="button"
                       onClick={() => handleThemeChange(nt.id as any)}
@@ -927,124 +927,124 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
                       }`}
                     >
                       {isPb ? nt.labelPb : nt.labelHi}
-                    </button>
+ </button>
                   ))}
-                </div>
-              </div>
+ </div>
+ </div>
 
               {/* Highlighters (Compact) */}
-              <div className="p-4 rounded-2xl border space-y-3" style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}>
-                <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-bold text-xs uppercase tracking-wider flex items-center gap-2">
-                  <Highlighter className="w-4 h-4 text-amber-600" />
-                  <span>{isHi ? 'हाइलाइटर साधन' : isPb ? 'ਹਾਈਲਾਈਟਰ ਸਾਧਨ' : 'Highlighter Tools'}</span>
-                </h4>
-                <div className="flex flex-wrap items-center gap-3">
+ <div className="p-4 rounded-2xl border space-y-3" style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}>
+ <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-bold text-xs uppercase tracking-wider flex items-center gap-2">
+ <Highlighter className="w-4 h-4 text-amber-600" />
+ <span>{isHi ? 'हाइलाइटर साधन' : isPb ? 'ਹਾਈਲਾਈਟਰ ਸਾਧਨ' : 'Highlighter Tools'}</span>
+ </h4>
+ <div className="flex flex-wrap items-center gap-3">
                   {[
                     { id: 'saffron', color: '#F59E0B', labelHi: 'केसरिया', labelPb: 'ਕੇਸਰੀ' },
                     { id: 'green', color: '#10B981', labelHi: 'हरा', labelPb: 'ਹਰਾ' },
                     { id: 'yellow', color: '#FDE047', labelHi: 'पीला', labelPb: 'ਪੀਲਾ' },
                   ].map((hl) => (
-                    <button
+ <button
                       key={hl.id}
                       onClick={() => handleHighlighterChange(hl.id as any)}
                       className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-[10px] font-bold border transition ${
                         activeHighlighter === hl.id ? 'border-amber-600 bg-amber-600/10' : 'border-transparent bg-black/5'
                       }`}
                     >
-                      <span className="w-3 h-3 rounded-full" style={{ backgroundColor: hl.color }} />
+ <span className="w-3 h-3 rounded-full" style={{ backgroundColor: hl.color }} />
                       {isPb ? hl.labelPb : hl.labelHi}
-                    </button>
+ </button>
                   ))}
-                </div>
-              </div>
-            </div>
-          </div>
+ </div>
+ </div>
+ </div>
+ </div>
         ) : (
           /* Tab 2: Reading History (अन्तिम १० पठन इतिहास) */
-          <div className="saheb-modal-body space-y-4 overscroll-contain pb-24">
-            <div className="flex items-center justify-between border-b pb-3" style={{ borderColor: theme.borderOrnament }}>
-              <div className="flex items-center gap-2">
-                <History className="w-4 h-4 text-amber-600" />
-                <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-bold text-xs sm:text-sm uppercase tracking-wider">
+ <div className="saheb-modal-body space-y-4 overscroll-contain pb-24">
+ <div className="flex items-center justify-between border-b pb-3" style={{ borderColor: theme.borderOrnament }}>
+ <div className="flex items-center gap-2">
+ <History className="w-4 h-4 text-amber-600" />
+ <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-bold text-xs sm:text-sm uppercase tracking-wider">
                   {isHi ? 'अन्तिम १० पठन इतिहास (Recently Accessed)' : isPb ? 'ਅਖੀਰੀ ੧੦ ਪਠਨ ਇਤਿਹਾਸ' : 'Last 10 Recently Accessed'}
-                </h4>
-              </div>
+ </h4>
+ </div>
               {historyItems.length > 0 && (
-                <button
+ <button
                   type="button"
                   onClick={handleClearHistory}
                   className="px-2.5 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-700 dark:text-red-300 border border-red-500/30 text-[11px] font-serif font-bold flex items-center gap-1 transition cursor-pointer"
                 >
-                  <Trash2 className="w-3 h-3" />
-                  <span>{isHi ? 'इतिहास साफ़ करें' : isPb ? 'ਸਾਫ਼ ਕਰੋ' : 'Clear All'}</span>
-                </button>
+ <Trash2 className="w-3 h-3" />
+ <span>{isHi ? 'इतिहास साफ़ करें' : isPb ? 'ਸਾਫ਼ ਕਰੋ' : 'Clear All'}</span>
+ </button>
               )}
-            </div>
+ </div>
 
             {historyItems.length === 0 ? (
-              <div className="p-8 text-center space-y-2 border-2 border-dashed rounded-2xl" style={{ borderColor: theme.borderOrnament }}>
-                <Clock className="w-8 h-8 mx-auto text-amber-500/50" />
-                <p className="font-serif text-xs opacity-75">
+ <div className="p-8 text-center space-y-2 border-2 border-dashed rounded-2xl" style={{ borderColor: theme.borderOrnament }}>
+ <Clock className="w-8 h-8 mx-auto text-amber-500/50" />
+ <p className="font-serif text-xs opacity-75">
                   {isHi ? 'कोई हालिया पठन इतिहास उपलब्ध नहीं है। जब आप साखियों या ग्रंथों का स्वाध्याय करते हैं, तो वे यहाँ स्वतः सुरक्षित हो जाएंगे।' : isPb ? 'ਕੋਈ ਪਠਨ ਇਤਿਹਾਸ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।' : 'No recent reading history. Your last 10 read items will automatically appear here.'}
-                </p>
-              </div>
+ </p>
+ </div>
             ) : (
-              <div className="space-y-2.5">
+ <div className="space-y-2.5">
                 {historyItems.map((item, idx) => (
-                  <div
+ <div
                     key={item.id}
                     onClick={() => handleResumeHistoryItem(item)}
                     className="p-3.5 rounded-2xl border transition-all cursor-pointer hover:scale-[1.01] active:scale-[0.99] flex items-center justify-between gap-3 shadow-xs group"
                     style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
                   >
-                    <div className="space-y-1 flex-1 min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-200 text-[10px] font-mono font-bold flex items-center justify-center shrink-0">
+ <div className="space-y-1 flex-1 min-w-0">
+ <div className="flex items-center gap-2">
+ <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-200 text-[10px] font-mono font-bold flex items-center justify-center shrink-0">
                           #{idx + 1}
-                        </span>
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold font-serif uppercase tracking-wider bg-amber-600/15 text-amber-900 dark:text-amber-200 border border-amber-600/30 shrink-0">
+ </span>
+ <span className="px-2 py-0.5 rounded-full text-[10px] font-bold font-serif uppercase tracking-wider bg-amber-600/15 text-amber-900 dark:text-amber-200 border border-amber-600/30 shrink-0">
                           {item.type === 'sakhi' ? (isHi ? 'साखी' : 'ਸਾਖੀ') : item.type === 'granth' ? (isHi ? 'ग्रन्थ' : 'ਗ੍ਰੰਥ') : (isHi ? 'स्वाध्याय' : 'ਸਵਾਧਿਆਏ')}
-                        </span>
-                        <span className="text-[10px] font-serif opacity-60 flex items-center gap-1 ml-auto shrink-0">
-                          <Clock className="w-3 h-3 text-amber-600" />
-                          <span>{formatTimeAgo(item.timestamp)}</span>
-                        </span>
-                      </div>
+ </span>
+ <span className="text-[10px] font-serif opacity-60 flex items-center gap-1 ml-auto shrink-0">
+ <Clock className="w-3 h-3 text-amber-600" />
+ <span>{formatTimeAgo(item.timestamp)}</span>
+ </span>
+ </div>
 
-                      <h5 className="font-serif font-black text-xs sm:text-sm text-amber-900 dark:text-amber-200 truncate">
+ <h5 className="font-serif font-black text-xs sm:text-sm text-amber-900 dark:text-amber-200 truncate">
                         {item.title}
-                      </h5>
+ </h5>
 
                       {item.snippet && (
-                        <p className="text-[11px] font-serif opacity-80 line-clamp-1 italic text-stone-700 dark:text-stone-300">
-                          "{item.snippet}"
-                        </p>
+ <p className="text-[11px] font-serif opacity-80 line-clamp-1 italic text-stone-700 dark:text-stone-300">
+ "{item.snippet}"
+ </p>
                       )}
-                    </div>
+ </div>
 
-                    <button
+ <button
                       type="button"
                       className="px-3 py-1.5 rounded-xl bg-[#8B2500] text-white font-serif font-bold text-xs flex items-center gap-1 shrink-0 shadow-xs group-hover:scale-105 transition"
                     >
-                      <RotateCcw className="w-3 h-3" />
-                      <span>{isHi ? 'पुनः पढ़ें' : isPb ? 'ਦੁਬਾਰਾ ਪੜ੍ਹੋ' : 'Resume'}</span>
-                    </button>
-                  </div>
+ <RotateCcw className="w-3 h-3" />
+ <span>{isHi ? 'पुनः पढ़ें' : isPb ? 'ਦੁਬਾਰਾ ਪੜ੍ਹੋ' : 'Resume'}</span>
+ </button>
+ </div>
                 ))}
-              </div>
+ </div>
             )}
-          </div>
+ </div>
         )}
 
         {/* Modal Footer */}
-        <div
+ <div
           style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.cardBorder }}
           className="border-t py-2.5 px-4 select-none shrink-0 flex items-center justify-between gap-3"
         >
-          <span style={{ color: theme.sacredMaroon }} className="text-xs sm:text-sm font-semibold tracking-wider font-serif truncate">
+ <span style={{ color: theme.sacredMaroon }} className="text-xs sm:text-sm font-semibold tracking-wider font-serif truncate">
             {exactBottom}
-          </span>
-          <button
+ </span>
+ <button
             type="button"
             onClick={() => {
               sacredHaptics.lightTap();
@@ -1054,10 +1054,10 @@ export const AdvancedReadingSuiteModal: React.FC<AdvancedReadingSuiteModalProps>
             className="px-4 py-1.5 rounded-xl font-bold font-serif text-xs shadow-sm hover:opacity-90 transition cursor-pointer shrink-0"
           >
             {isPb ? 'ਬੰਦ ਕਰੋ' : isHi ? 'बंद करें' : 'Close'}
-          </button>
-        </div>
-      </div>
-    </div>,
+ </button>
+ </div>
+ </div>
+ </div>,
     document.body
   );
 };

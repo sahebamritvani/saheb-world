@@ -4,6 +4,7 @@ import {
   BookOpen, 
   HelpCircle, 
   Scroll, 
+  ScrollText,
   Library, 
   Bookmark, 
   Music, 
@@ -11,7 +12,6 @@ import {
   Languages, 
   Volume2, 
   VolumeX,
-  Sparkles,
   Mic,
   CalendarDays,
   Target,
@@ -1262,12 +1262,12 @@ export const Layout: React.FC<LayoutProps> = ({
   const [sidebarViewMode, setSidebarViewMode] = useState<'serial' | 'grouped'>('serial');
 
   const allSidebarSectionIds = [
-    'section-granths-nitnem',
-    'section-sadhana-simran-dhun',
-    'section-gyan-bodh-charitra-quiz',
-    'section-exploration-jantri-tools',
-    'section-guide-about-policies',
-    'section-special-studios-sankalp',
+ 'section-granths-nitnem',
+ 'section-sadhana-simran-dhun',
+ 'section-gyan-bodh-charitra-quiz',
+ 'section-exploration-jantri-tools',
+ 'section-guide-about-policies',
+ 'section-special-studios-sankalp',
   ];
 
   const areAllSidebarSectionsCollapsed = allSidebarSectionIds.every((id) => Boolean(collapsedSections[id]));
@@ -1358,7 +1358,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਖੀ ਸੰਗ੍ਰਹਿ ਗ੍ਰੰਥ',
             en: 'Satguru Kabir Sakhi Sangrah',
           },
-          icon: BookMarked,
+          icon: ScrollText,
         },
         {
           keyId: 'slot-3-bijak',
@@ -1382,7 +1382,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਗ੍ਰੰਥਾਵਲੀ',
             en: 'Satguru Kabir Granthavali',
           },
-          icon: Library,
+          icon: BookOpen,
         },
         {
           keyId: 'slot-5-kabir-sagar',
@@ -1394,7 +1394,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਗਰ ਸੰਗ੍ਰਹਿ',
             en: 'Satguru Kabir Sagar Sangrah',
           },
-          icon: Compass,
+          icon: Scroll,
         },
         {
           keyId: 'slot-6-ulatbaasi',
@@ -1405,7 +1405,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਉਲਟਬਾਂਸੀ',
             en: 'Satguru Kabir Ulatbaasi',
           },
-          icon: Sparkles,
+          icon: Feather,
         },
         {
           keyId: 'slot-7-shabdawali',
@@ -1417,7 +1417,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸ਼ਬਦਾਵਲੀ ਗ੍ਰੰਥ',
             en: 'Satguru Kabir Shabdawali Granth',
           },
-          icon: Music,
+          icon: ScrollText,
         },
         {
           keyId: 'slot-8-sggs',
@@ -1428,7 +1428,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਤੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਬਾਣੀ',
             en: 'Sri Guru Granth Sahib & Satguru Kabir Saheb Bani',
           },
-          icon: Sparkles,
+          icon: BookOpen,
         },
         {
           keyId: 'slot-9-kar-nainon',
@@ -1451,7 +1451,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਭਜਨ ਤੇ ਰਾਗ-ਤਾਲੀ ਪੁस्तिका',
             en: 'Kabir Bhajan & Raag-Taali Booklet',
           },
-          icon: Music,
+          icon: ScrollText,
         },
         {
           keyId: 'slot-11-satyanaam-sutra',
@@ -1462,7 +1462,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸਤਯਨਾਮ ਅਤੇ ਸਾਰਸ਼ਬਦ',
             en: 'Satyanaam & Saar Shabd',
           },
-          icon: Atom,
+          icon: Scroll,
         },
         {
           keyId: 'slot-12-master-granth',
@@ -1473,7 +1473,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਅੰਮ੍ਰਿਤਬਾਣੀ ਸੰਗ੍ਰਹਿ',
             en: 'Satguru Kabir Amritvani Sangrah',
           },
-          icon: Library,
+          icon: BookOpen,
         },
         {
           keyId: 'slot-13-daily-sakhi',
@@ -1484,7 +1484,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸਾਖੀ ਕੰठਸਥ ਤੇ ਮਨਨ ਡਾਇਰੀ',
             en: 'Sakhi Memorization & Contemplation Diary',
           },
-          icon: BookOpen,
+          icon: Feather,
         },
         {
           keyId: 'slot-14-divine-darshan',
@@ -1495,7 +1495,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਿਵਯ ਪਾਵਨ ਦਰਸ਼ਨ',
             en: 'Satguru Kabir Saheb Divine Sacred Darshan',
           },
-          icon: Sparkles,
+          icon: Scroll,
         },
         {
           keyId: 'slot-15-akhand-path',
@@ -1506,7 +1506,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਪ੍ਰਭਾਤ ਤੇ ਸੰਧਿਆ ਅਖੰਡ ਸ਼੍ਰਵਣ ਰੇਡੀਓ',
             en: 'Continuous Prabhat & Sandhya Radio',
           },
-          icon: Radio,
+          icon: ScrollText,
         },
         {
           keyId: 'slot-17-aatma-bhushan',
@@ -1517,7 +1517,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਆਤਮਾ ਦੇ ੧੬ ਭੂਸ਼ਣ ਤੇ ਗਿਆਨ-ਚੱਕਰ',
             en: '16 Attributes of Soul & Gyan-Chakra',
           },
-          icon: Sparkles,
+          icon: Feather,
         },
         {
           keyId: 'slot-18-hukamnama',
@@ -1528,7 +1528,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸੰਕਟ ਤੇ ਦுविधा ਵਿੱਚ ਸਤਗੁਰੂ ਮਾਰਗਦਰਸ਼ਨ — ਪ੍ਰਸ਼ਨ-ਚੱਕਰ',
             en: 'Prashna-Chakra Spiritual Guidance',
           },
-          icon: Compass,
+          icon: Scroll,
         },
         {
           keyId: 'slot-19-das-sutra',
@@ -1539,7 +1539,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ੧੦ ਪਾਵਨ ਸੂਤਰ',
             en: 'Satguru Kabir Saheb 10 Sacred Sutras',
           },
-          icon: Scroll,
+          icon: ScrollText,
         },
         {
           keyId: 'slot-20-dainik-chintan',
@@ -1561,7 +1561,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਕਬੀਰ ਪੰਥਕ ਪर्व, ਮੇਲਾ ਤੇ ਉਤਸਵ ਕੈਲੰਡਰ',
             en: 'Kabir Panth Parva, Mela & Utsav Calendar',
           },
-          icon: CalendarDays,
+          icon: Scroll,
         },
         {
           keyId: 'slot-36-chetavani-saarang',
@@ -1572,7 +1572,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'বৈরাগ্য ਤੇ ਕਾਲ-ਚੇਤਾਵਨੀ ਵਿਸ਼ੇਸ਼ ਪਾਠ',
             en: 'Vairagya & Kaal-Chetawani Anthology',
           },
-          icon: ShieldAlert,
+          icon: BookOpen,
         },
         {
           keyId: 'slot-58-rehatnama',
@@ -1583,7 +1583,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਰਹਤਨਾਮਾ (੫੦ ਨਿਯਮ)',
             en: 'Rehatnama (50 Rules)',
           },
-          icon: Scroll,
+          icon: ScrollText,
         },
       ],
     },
@@ -1597,7 +1597,7 @@ export const Layout: React.FC<LayoutProps> = ({
         pb: 'ਸਾਧਨਾ ਤੇ ਧੁਨ',
         en: 'Sadhana & Dhun',
       },
-      icon: Volume2,
+      icon: Feather,
       items: [
         {
           keyId: 'slot-16-aarti-sanctuary',
@@ -1608,7 +1608,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਅਲੌਕਿਕ ਸੰਧਿਆ ਆਰਤੀ ਤੇ ਪ੍ਰਭਾਤ ਮੰਗਲ ਗਾਨ',
             en: 'Evening Aarti & Morning Chants',
           },
-          icon: Flame,
+          icon: ScrollText,
         },
         {
           keyId: 'slot-22-bhajan-repository',
@@ -1619,7 +1619,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਪਾਵਨ ਚੌਕਾ ਆਰਤੀ ਤੇ ਮੰਗਲ ਪਾਠ',
             en: 'Satguru Kabir Pawan Chouka Aarti & Mangal Path',
           },
-          icon: Music2,
+          icon: BookOpen,
         },
         {
           keyId: 'slot-24-mantra-tracker',
@@ -1630,7 +1630,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਨਾਮ-ਸਿਮਰਨ (ਮਾਲਾ ਜਾਪ ਕਾਊਂਟਰ)',
             en: 'Simran & Jaap Counter',
           },
-          icon: RotateCcw,
+          icon: Feather,
         },
         {
           keyId: 'slot-25-meditation-timer',
@@ -1641,7 +1641,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਅਜਪਾ ਜਾਪ ਤੇ ਸ਼్వਾਸ-ਸੁਰਤਿ ਅਭਿਆਸ',
             en: 'Ajapa Jaap & Breath-Awareness Rhythm',
           },
-          icon: Timer,
+          icon: Feather,
         },
         {
           keyId: 'slot-26-spiritual-discipline',
@@ -1652,7 +1652,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸਤਿਸੰਗ ਸੇਵਾ ਤੇ ਦਾਨ-ਦਸ਼ਾਂਸ਼ ਹਿਸਾਬ-ਕিতਾਬ',
             en: 'Seva & Dashansh Offline Ledger',
           },
-          icon: ShieldCheck,
+          icon: Scroll,
         },
         {
           keyId: 'slot-27-growth-dashboard',
@@ -1663,7 +1663,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸਾਧਨਾ ਪ੍ਰਗਤੀ ਡੈਸ਼ਬੋਰਡ',
             en: 'Spiritual Growth Dashboard',
           },
-          icon: TrendingUp,
+          icon: BookOpen,
         },
         {
           keyId: 'slot-28-sadhana-goals',
@@ -1674,7 +1674,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸਤਿਸੰਗ ਮੰਡਲ ਤੇ ਪਰਿਵਾਰ ਸਵਾਧਿਆਏ ਸਮੂਹ',
             en: 'Family & Satsang Study Checklist',
           },
-          icon: Users,
+          icon: ScrollText,
         },
         {
           keyId: 'slot-31-audio-library',
@@ -1685,7 +1685,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਅਮਰ ਬਾਣੀ ਆਡੀਓ ਲਾਇਬ੍ਰੇਰੀ',
             en: 'Amar Vani Audio Library',
           },
-          icon: Music2,
+          icon: Scroll,
         },
         {
           keyId: 'slot-32-satsang-video',
@@ -1696,7 +1696,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਪਾਵਨ ਸਤਿਸੰਗ ਵੀਡੀਓ ਸੰਗ੍ਰਹਿ',
             en: 'Satsang Video Discourses',
           },
-          icon: Play,
+          icon: BookOpen,
         },
         {
           keyId: 'slot-59-satyanaam-panacea',
@@ -1707,7 +1707,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਕ੍ਰੋਧ, ਭੈ, ਚਿੰਤਾ ਤੇ ਅਹੰਕਾਰ ਨਿਵਾਰਣ ਬਾਣੀ',
             en: 'Inner Peace Remedy Vani',
           },
-          icon: Heart,
+          icon: Feather,
         },
       ],
     },
@@ -1721,7 +1721,7 @@ export const Layout: React.FC<LayoutProps> = ({
         pb: 'ਗਿਆਨ ਤੇ ਜੀਵਨ ਚਰਿੱਤਰ',
         en: 'Knowledge & Life Journey',
       },
-      icon: Trophy,
+      icon: ScrollText,
       items: [
         {
           keyId: 'slot-23-shanka-samadhan',
@@ -1732,7 +1732,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਅਧਿਆਤਮਿਕ ਸ਼ੰਕਾ-ਸਮਾਧਾਨ ਤੇ ਸਤਗੁਰੂ ਬਚਨ',
             en: 'Satguru Kabir Spiritual Q&A & Satguru Vachan',
           },
-          icon: HelpCircle,
+          icon: BookOpen,
         },
         {
           keyId: 'slot-33-swadhyay',
@@ -1754,7 +1754,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਕਬੀਰ ਪੰਥਕ ਗ੍ਰਿਹਸਥ ਸੰਸਕਾਰ ਅਤੇ ਬਾਲ ਬਾਟਿਕਾ',
             en: 'Kabir Panthic Sanskars & Baal Vatika',
           },
-          icon: Home,
+          icon: ScrollText,
         },
         {
           keyId: 'slot-37-shabd-kosha',
@@ -1765,7 +1765,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸ਼ਬਦ-ਅੰਮ੍ਰਿਤ ਕੋਸ਼ (ਸ਼ਬਦਾਵਲੀ)',
             en: 'Shabd-Amrit Kosha (Sacred Glossary)',
           },
-          icon: BookMarked,
+          icon: BookOpen,
         },
         {
           keyId: 'slot-38-life-journey',
@@ -1776,7 +1776,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਰਿਚਯ ਤੇ ਚਾਰੇ ਜੁੱਗ ਲੀਲਾਵਾਂ',
             en: 'Satguru Kabir Biography & Four Yugas',
           },
-          icon: Crown,
+          icon: Scroll,
         },
         {
           keyId: 'slot-39-sacred-leelas',
@@ -1787,7 +1787,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸਤਗੁਰੂ ਅਮਰ ਲੀਲ੍ਹਾਵਾਂ ਤੇ ਕਥਾਵਾਂ',
             en: 'Sacred Leelas & Episodes',
           },
-          icon: Crown,
+          icon: ScrollText,
         },
         {
           keyId: 'slot-40-acharya-parampara',
@@ -1798,7 +1798,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਆਚਾਰਯ ਪਰੰਪਰਾ ਤੇ ਵੰਸ਼ ਬਿਆਲੀਸ ਮਹਿਮਾ',
             en: 'Acharya Parampara & Vansh Bayalis',
           },
-          icon: History,
+          icon: Scroll,
         },
         {
           keyId: 'slot-41-discourse-engine',
@@ -1820,7 +1820,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਚੌਕਾ-ਆਰਤੀ ਤੇ ਪೂਜਾ-ਵਿਧੀ ਚਰਣਬੱਧ ਪ੍ਰਸ਼ਿਕਸ਼ਕ',
             en: 'Chauka-Aarti Step-by-Step Guide',
           },
-          icon: Flame,
+          icon: BookOpen,
         },
         {
           keyId: 'slot-57-kabir-gyan-quiz',
@@ -1831,7 +1831,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਗਿਆਨ ਪ੍ਰਸ਼ਨੋਤਰੀ (ਪ੍ਰਮਾਣ-ਪੱਤਰ)',
             en: 'Satguru Kabir Gyan Quiz (Certificate)',
           },
-          icon: Trophy,
+          icon: Feather,
         },
       ],
     },
@@ -1845,7 +1845,7 @@ export const Layout: React.FC<LayoutProps> = ({
         pb: 'ਖੋਜ ਤੇ ਜੰਤਰੀ',
         en: 'Explore & Calendar',
       },
-      icon: Compass,
+      icon: Scroll,
       items: [
         {
           keyId: 'slot-30-community-board',
@@ -1856,7 +1856,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸਾਧਨਾ ਮੰਚ (ਸਤਿਸੰਗ ਸੰਵਾਦ)',
             en: 'Sadhana Community Board',
           },
-          icon: MessageSquare,
+          icon: Feather,
         },
         {
           keyId: 'slot-43-jantri',
@@ -1867,7 +1867,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸਾਹੇਬ ਜੰਤਰੀ (ਰੂਹਾਨੀ ਕੈਲੰਡਰ)',
             en: 'Spiritual Jantri Calendar',
           },
-          icon: CalendarDays,
+          icon: Scroll,
         },
         {
           keyId: 'slot-44-sacred-ashrams',
@@ -1878,7 +1878,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸਤਗੁਰੂ ਪਾਵਨ ਆਸ਼ਰਮ ਤੇ ਤੀਰਥ ਅਸਥਾਨ',
             en: 'Sacred Ashrams & Pilgrimages',
           },
-          icon: MapPin,
+          icon: ScrollText,
         },
         {
           keyId: 'slot-45-universe-map',
@@ -1889,7 +1889,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਬ੍ਰਹਮੰਡ ਦਰਸ਼ਨ (ਸ੍ਰਿਸ਼ਟੀ ਤੇ ਲੋਕ ਰਚਨਾ)',
             en: 'Universe Map (Brahmand Darshan)',
           },
-          icon: Atom,
+          icon: BookOpen,
         },
         {
           keyId: 'slot-46-deep-search',
@@ -1900,7 +1900,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਗੂੜ੍ਹ ਬਾਣੀ ਤੇ ਸ਼ਬਦ ਖੋਜ',
             en: 'Deep Vani Search',
           },
-          icon: Search,
+          icon: BookOpen,
         },
         {
           keyId: 'slot-47-diary',
@@ -1911,7 +1911,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਆਤਮ-ਚਿੰਤਨ ਨਿੱਜੀ ਡਾਇਰੀ',
             en: 'Spiritual Contemplation Diary',
           },
-          icon: Bookmark,
+          icon: Feather,
         },
         {
           keyId: 'slot-49-auto-correct',
@@ -1922,7 +1922,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਪਾਵਨ ਬਾਣੀ ਆਟੋ-ਕਰੈਕਟ ਉਪਕਰਣ',
             en: 'Sacred Text Auto-Correct Tool',
           },
-          icon: SpellCheck,
+          icon: Feather,
         },
         {
           keyId: 'slot-50-health-diagnostic',
@@ -1933,7 +1933,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਐਪ ਸਿਹਤ ਤੇ ਆਫ਼ਲਾਈਨ ਨਿਦਾਨ',
             en: 'App Health & Offline Diagnostics',
           },
-          icon: Activity,
+          icon: ScrollText,
         },
       ],
     },
@@ -1947,7 +1947,7 @@ export const Layout: React.FC<LayoutProps> = ({
         pb: 'ਮਾਰਗਦਰਸ਼ਿਕਾ ਤੇ ਨੀਤੀਆਂ',
         en: 'Guides & Policies',
       },
-      icon: Info,
+      icon: BookOpen,
       items: [
         {
           keyId: 'sidebar-user-guide-btn',
@@ -1971,7 +1971,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸਾਡੇ ਬਾਰੇ',
             en: 'About Us',
           },
-          icon: Info,
+          icon: ScrollText,
         },
         {
           keyId: 'sidebar-disclaimer-btn',
@@ -1983,7 +1983,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਅਸਵੀਕਾਰਤਾ',
             en: 'Disclaimer',
           },
-          icon: ShieldCheck,
+          icon: Scroll,
         },
         {
           keyId: 'sidebar-privacy-policy-btn',
@@ -1995,7 +1995,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਗੋਪਨੀਯਤਾ ਨੀਤੀ',
             en: 'Privacy Policy',
           },
-          icon: Lock,
+          icon: ScrollText,
         },
       ],
     },
@@ -2009,7 +2009,7 @@ export const Layout: React.FC<LayoutProps> = ({
         pb: 'ਸਟੂਡੀਓ ਤੇ ਸੰਕਲਪ',
         en: 'Studios & Sankalp',
       },
-      icon: Sparkles,
+      icon: Feather,
       items: [
         {
           keyId: 'slot-21-damakheda-index',
@@ -2020,7 +2020,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਦਿਵਯ ਦਰਸ਼ਨ ਤੇ ਪਾਵਨ ਚਿੱਤਰ ਗੈਲਰੀ',
             en: 'Satguru Kabir Divya Darshan & Sacred Gallery',
           },
-          icon: BookMarked,
+          icon: BookOpen,
         },
         {
           keyId: 'slot-35-doha-memory',
@@ -2031,7 +2031,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਦੋਹਾ ਮੈਮੋਰੀ ਟ੍ਰੇਨਰ',
             en: 'Doha Memory Trainer',
           },
-          icon: Bookmark,
+          icon: Feather,
         },
         {
           keyId: 'slot-48-vani-card-maker',
@@ -2042,7 +2042,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਕਬੀਰ ਬਾਣੀ ਕਾਰਡ ਸਟੂਡੀਓ',
             en: 'Sakhi / Vani Card Maker',
           },
-          icon: Quote,
+          icon: Feather,
         },
         {
           keyId: 'slot-55-nature-wallpaper',
@@ -2053,7 +2053,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਕੁਦਰਤ ਵਾਲਪੇਪਰ ਜਨਰੇਟਰ',
             en: 'Nature Wallpaper Engine',
           },
-          icon: ImageIcon,
+          icon: ScrollText,
         },
         {
           keyId: 'slot-56-satvik-sankalp',
@@ -2064,7 +2064,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਨਸ਼ਾਮੁਕਤੀ ਤੇ ਸਾਤਵਿਕ ਸੰਕਲਪ ਟਰੈਕਰ',
             en: 'De-addiction & Satvik Sankalp',
           },
-          icon: ShieldCheck,
+          icon: Scroll,
         },
         {
           keyId: 'slot-34-ulatvasi-quiz',
@@ -2075,7 +2075,7 @@ export const Layout: React.FC<LayoutProps> = ({
             pb: 'ਉਲਟਬਾਂਸੀ 3D ਬੁਝਾਰਤ ਕੁਇਜ਼',
             en: 'Ulatbaasi 3D Quiz',
           },
-          icon: Sparkles,
+          icon: Feather,
         },
       ],
     },
@@ -2132,10 +2132,10 @@ export const Layout: React.FC<LayoutProps> = ({
   };
 
   return (
-    <StyledAppContainer theme={theme} $transparentBg={!!globalWallpaper}>
+ <StyledAppContainer theme={theme} $transparentBg={!!globalWallpaper}>
       {/* Universal Frozen Top Sticky Bar (36px height, z-[210], Cream #FDF8EE, Gold bottom border) — ALL Slots & Zen Mode */}
       {!isFullscreen && (
-        <div
+ <div
           id="universal-sacred-sticky-top-bar"
           style={{
             backgroundColor: isDarkMode ? '#1E150F' : '#FDF8EE',
@@ -2144,24 +2144,24 @@ export const Layout: React.FC<LayoutProps> = ({
           }}
           className="fixed top-0 inset-x-0 z-[210] h-[36px] border-b flex items-center justify-center px-3 select-none print:hidden shadow-xs"
         >
-          <div className="flex items-center justify-center min-w-0">
-            <SatyanaamBanner
+ <div className="flex items-center justify-center min-w-0">
+ <SatyanaamBanner
               language={language}
               size="xs"
               color={isDarkMode ? '#FDE68A' : '#6B1D1D'}
             />
-          </div>
-        </div>
+ </div>
+ </div>
       )}
 
       {/* Global Mode #7 Auto-Scroll & Breathing Top Floating Bar */}
-      <GlobalMode7Controller
+ <GlobalMode7Controller
         language={language}
         currentView={currentView}
         isFullscreen={isFullscreen}
       />
 
-      <div
+ <div
         className={
           isFullscreen
             ? 'pt-[52px] pb-[36px] flex flex-col flex-1 w-full min-h-screen'
@@ -2170,7 +2170,7 @@ export const Layout: React.FC<LayoutProps> = ({
       >
       {/* Fullscreen Compact Top Return Bar - Solid z-[210] bar with dead-center Satyanaam */}
       {isFullscreen && (
-        <div
+ <div
           id="fullscreen-top-return-bar"
           style={{
             backgroundColor: isDarkMode ? '#1E150F' : '#FDF8EE',
@@ -2178,16 +2178,16 @@ export const Layout: React.FC<LayoutProps> = ({
           }}
           className="fixed top-0 inset-x-0 z-[210] h-[52px] border-b px-2.5 sm:px-4 flex items-center justify-center shadow-md select-none w-full overflow-hidden print:hidden"
         >
-          <div className="flex items-center justify-center min-w-0 px-16 overflow-hidden">
-            <SatyanaamBanner
+ <div className="flex items-center justify-center min-w-0 px-16 overflow-hidden">
+ <SatyanaamBanner
               language={language}
               size="xs"
               color={isDarkMode ? '#FDE68A' : '#6B1D1D'}
             />
-          </div>
+ </div>
 
-          <div className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 flex items-center gap-1 sm:gap-1.5 shrink-0">
-            <button
+ <div className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 flex items-center gap-1 sm:gap-1.5 shrink-0">
+ <button
               type="button"
               onClick={handleShareApp}
               style={{
@@ -2199,9 +2199,9 @@ export const Layout: React.FC<LayoutProps> = ({
               title={language === 'pb' ? 'ਐਪ ਸ਼ੇਅਰ ਕਰੋ' : language === 'en' ? 'Share App' : 'ऐप शेयर करें'}
               aria-label="Share App"
             >
-              <Share2 className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
-            </button>
-            <button
+ <Share2 className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
+ </button>
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.lightTap();
@@ -2216,9 +2216,9 @@ export const Layout: React.FC<LayoutProps> = ({
               title={language === 'pb' ? 'ਸਾਧਕ ਪ੍ਰੋਫ਼ਾਈਲ ਤੇ ਕਲਾਉਡ ਸਿੰਕ' : language === 'en' ? 'Seeker Profile & Cloud Sync' : 'साधक प्रोफ़ाइल व क्लाउड सिंक'}
               aria-label="Seeker Profile"
             >
-              <UserCheck className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
-            </button>
-            <button
+ <UserCheck className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
+ </button>
+ <button
               type="button"
               onClick={exitAppFullscreen}
               style={{
@@ -2228,24 +2228,24 @@ export const Layout: React.FC<LayoutProps> = ({
               className="min-h-[36px] sm:min-h-[38px] px-2.5 sm:px-3.5 py-1 rounded-xl font-bold font-serif text-[11px] sm:text-xs flex items-center gap-1.5 shadow-sm hover:opacity-95 active:scale-95 transition cursor-pointer whitespace-nowrap shrink-0"
               aria-label="Exit Full Screen and Return"
             >
-              <Minimize2 className="w-3.5 h-3.5 shrink-0" />
-              <span>
+ <Minimize2 className="w-3.5 h-3.5 shrink-0" />
+ <span>
                 {language === 'pb'
                   ? 'ਆਮ ਸਕ੍ਰੀਨ (ਵਾਪਸ ਆਓ)'
                   : language === 'en'
                   ? 'Normal Screen (Return)'
                   : 'सामान्य स्क्रीन (वापस आएँ)'}
-              </span>
-            </button>
-          </div>
-        </div>
+ </span>
+ </button>
+ </div>
+ </div>
       )}
 
       {/* Sacred Top Header - Shown on Daily Dashboard; Card Screens use unified MasterFeatureCardLayout */}
       {!isFullscreen && currentView === 'daily' && (
-        <SacredHeaderContainer id="sacred-home-header-stack" theme={theme} $translucent={!!globalWallpaper}>
+ <SacredHeaderContainer id="sacred-home-header-stack" theme={theme} $translucent={!!globalWallpaper}>
         {/* ================= BAR 1: TOP UTILITY & BRAND BAR ================= */}
-        <div
+ <div
           id="sacred-bar-1-top"
           style={{
             backgroundColor: globalWallpaper
@@ -2255,10 +2255,10 @@ export const Layout: React.FC<LayoutProps> = ({
           }}
           className={`border-b select-none ${globalWallpaper ? 'backdrop-blur-md' : ''}`}
         >
-          <div className="py-1 sm:py-1.5 px-2 xs:px-3 sm:px-5 relative flex items-center justify-between gap-1.5 sm:gap-2 min-h-[38px] sm:min-h-[42px] w-full">
+ <div className="py-1 sm:py-1.5 px-2 xs:px-3 sm:px-5 relative flex items-center justify-between gap-1.5 sm:gap-2 min-h-[38px] sm:min-h-[42px] w-full">
             {/* Left: Sidebar Toggle & App Brand */}
-            <div className="z-10 flex items-center gap-1.5 sm:gap-2 shrink-0">
-              <button
+ <div className="z-10 flex items-center gap-1.5 sm:gap-2 shrink-0">
+ <button
                 id="header-sidebar-toggle-btn"
                 onClick={() => setIsSidebarOpen(true)}
                 style={{ color: theme.sacredMaroon, borderColor: theme.accentGold, backgroundColor: theme.cardBg }}
@@ -2266,20 +2266,20 @@ export const Layout: React.FC<LayoutProps> = ({
                 title={language === 'pb' ? 'ਸਾਰੇ ਫੀਚਰਸ ਤੇ ਗ੍ਰੰਥਾਲਯ' : language === 'en' ? 'All Features & Sacred Library' : 'समस्त पावन फीचर्स एवं ग्रन्थालय'}
                 aria-label={language === 'hi' ? 'समस्त फीचर्स मेनू खोलें' : language === 'pb' ? 'ਸਾਰੇ ਫੀਚਰਸ ਮੇਨੂ ਖੋਲ੍ਹੋ' : 'Open All Features Menu'}
               >
-                <Menu className="w-3.5 h-3.5 text-amber-700 shrink-0" />
-                <span className="text-[0.6875rem] sm:text-xs font-bold font-serif hidden sm:inline">
+ <Menu className="w-3.5 h-3.5 text-amber-700 shrink-0" />
+ <span className="text-[0.6875rem] sm:text-xs font-bold font-serif hidden sm:inline">
                   {language === 'pb' ? 'ਸਾਰੇ ਫੀਚਰਸ' : language === 'en' ? 'All Features' : 'समस्त फीचर्स'}
-                </span>
-              </button>
+ </span>
+ </button>
 
-              <div
+ <div
                 id="header-brand-link"
                 className="flex items-center gap-1.5 cursor-pointer select-none group shrink-0"
                 title="Saheb World"
                 onClick={handleHeaderBrandTap}
               >
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden shrink-0 shadow-2xs border border-amber-600/45 bg-[#FFFDF8]">
-                  <img
+ <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden shrink-0 shadow-2xs border border-amber-600/45 bg-[#FFFDF8]">
+ <img
                     src="/images/saheb_world_logo_main.webp"
                     onError={(e) => {
                       const imgEl = e.currentTarget;
@@ -2291,19 +2291,18 @@ export const Layout: React.FC<LayoutProps> = ({
                     alt={t.appName}
                     className="w-full h-full object-cover scale-[1.03]"
                   />
-                </div>
-                <span
+ </div>
+ <span
                   style={{ color: theme.sacredMaroon }}
                   className="text-xs sm:text-sm font-black font-serif tracking-tight drop-shadow-xs whitespace-nowrap"
                 >
                   {t.appName}
-                </span>
-              </div>
-            </div>
+ </span>
+ </div>
+ </div>
 
-            {/* Center: Top Sacred Satyanaam Banner & Trilingual Switcher */}
-            <div className="flex-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2.5 px-1 min-w-0">
-              <SatyanaamBanner language={language} size="sm" color={theme.sacredMaroon} />
+            {/* Center: Trilingual Switcher (Top Satyanaam Banner stays uniquely in universal sticky top bar) */}
+            <div className="flex-1 flex items-center justify-center px-1 min-w-0">
               <div className="flex items-center gap-0.5 rounded-full p-0.5 border border-amber-600/35 bg-amber-500/10 shrink-0">
                 {(['hi', 'pb', 'en'] as const).map((lang) => (
                   <button
@@ -2313,7 +2312,7 @@ export const Layout: React.FC<LayoutProps> = ({
                       sacredHaptics.lightTap();
                       onSelectLanguage(lang);
                     }}
-                    className={`px-1.5 sm:px-2 py-0.5 rounded-full text-[9.5px] sm:text-[11px] font-serif font-bold transition-all cursor-pointer ${
+                    className={`px-2 sm:px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-serif font-bold leading-[1.6] transition-all cursor-pointer ${
                       language === lang
                         ? 'bg-amber-800 text-amber-50 shadow-xs'
                         : 'text-amber-900 dark:text-amber-200 hover:bg-amber-500/20'
@@ -2327,10 +2326,10 @@ export const Layout: React.FC<LayoutProps> = ({
             </div>
 
             {/* Right: Install App, Seeker Profile, Settings & Fullscreen Buttons */}
-            <div className="z-10 shrink-0 flex items-center gap-1 sm:gap-1.5 justify-end justify-self-end">
+ <div className="z-10 shrink-0 flex items-center gap-1 sm:gap-1.5 justify-end justify-self-end">
             {/* Install App Button — Hidden only in standalone display mode */}
             {!(pwaStandalone || isAppInstalled) && (
-              <button
+ <button
                 type="button"
                 id="header-install-app-btn"
                 onClick={() => {
@@ -2347,7 +2346,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 title={language === 'pb' ? 'ਐਪ ਇੰਸਟਾਲ ਕਰੋ' : language === 'en' ? 'Install App' : 'ऐप इंस्टॉल करें'}
                 aria-label={language === 'pb' ? 'ਐਪ ਇੰਸਟਾਲ ਕਰੋ' : language === 'en' ? 'Install App' : 'ऐप इंस्टॉल करें'}
               >
-                <img
+ <img
                   src="/images/saheb_world_logo_main.webp"
                   onError={(e) => {
                     e.currentTarget.src = '/pwa-maskable-512x512.webp';
@@ -2356,17 +2355,17 @@ export const Layout: React.FC<LayoutProps> = ({
                   aria-hidden="true"
                   className="w-4 h-4 rounded-[4px] object-contain shrink-0 bg-[#FAF4E6]"
                 />
-                <span className="text-[10px] sm:text-[0.6875rem] font-bold font-serif whitespace-nowrap sm:hidden">
+ <span className="text-[10px] sm:text-[0.6875rem] font-bold font-serif whitespace-nowrap sm:hidden">
                   {language === 'pb' ? 'ਇੰਸਟਾਲ' : language === 'en' ? 'Install' : 'इंस्टॉल'}
-                </span>
-                <span className="text-[10px] sm:text-[0.6875rem] font-bold font-serif whitespace-nowrap hidden sm:inline">
+ </span>
+ <span className="text-[10px] sm:text-[0.6875rem] font-bold font-serif whitespace-nowrap hidden sm:inline">
                   {language === 'pb' ? 'ਐਪ ਇੰਸਟਾਲ ਕਰੋ' : language === 'en' ? 'Install App' : 'ऐप इंस्टॉल करें'}
-                </span>
-              </button>
+ </span>
+ </button>
             )}
 
             {/* Seeker Profile Button */}
-            <button
+ <button
               type="button"
               id="header-quick-seeker-profile-btn"
               onClick={() => {
@@ -2382,11 +2381,11 @@ export const Layout: React.FC<LayoutProps> = ({
               title={language === 'pb' ? '👤 ਸਾਧਕ ਪ੍ਰੋਫ਼ਾਈਲ ਤੇ ਕਲਾਉਡ ਸਿੰਕ' : language === 'en' ? '👤 Seeker Profile & Cloud Sync' : '👤 साधक प्रोफ़ाइल व क्लाउड सिंक'}
               aria-label="Seeker Profile & Cloud Sync"
             >
-              <UserCheck className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
-            </button>
+ <UserCheck className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
+ </button>
 
             {/* Settings Button */}
-            <button
+ <button
               type="button"
               id="header-quick-settings-btn"
               onClick={() => {
@@ -2402,11 +2401,11 @@ export const Layout: React.FC<LayoutProps> = ({
               title={language === 'pb' ? '⚙️ ਸੈਟਿੰਗਜ਼' : language === 'en' ? '⚙️ Settings' : '⚙️ सेटिंग्स'}
               aria-label="Settings"
             >
-              <Settings className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
-            </button>
+ <Settings className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
+ </button>
 
             {/* Exit / Close Trigger Button */}
-            <button
+ <button
               type="button"
               id="header-exit-trigger-btn"
               onClick={() => {
@@ -2422,15 +2421,15 @@ export const Layout: React.FC<LayoutProps> = ({
               title={language === 'pb' ? 'ਬਾਹਰ ਜਾਓ (Exit App)' : language === 'en' ? 'Exit App' : 'बाहर जाएं (Exit App)'}
               aria-label="Exit App"
             >
-              <LogOut className="w-3.5 h-3.5 text-rose-700 dark:text-rose-400 shrink-0" />
-              <span className="text-[0.6875rem] font-bold font-serif whitespace-nowrap">
+ <LogOut className="w-3.5 h-3.5 text-rose-700 dark:text-rose-400 shrink-0" />
+ <span className="text-[0.6875rem] font-bold font-serif whitespace-nowrap">
                 {language === 'pb' ? 'ਬਾਹਰ' : language === 'en' ? 'Exit' : 'बाहर'}
-              </span>
-            </button>
+ </span>
+ </button>
 
             {/* Majestic Fullscreen Toggle Button - Hidden in standalone / installed PWA / Android TWA / Capacitor mode */}
             {!pwaStandalone && !isCapacitorAndroid() && (
-              <button
+ <button
                 type="button"
                 onClick={toggleAppFullscreen}
                 style={{
@@ -2447,24 +2446,24 @@ export const Layout: React.FC<LayoutProps> = ({
                 aria-label={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
               >
                 {isFullscreen ? (
-                  <Minimize2 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+ <Minimize2 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                 ) : (
-                  <Maximize2 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+ <Maximize2 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                 )}
-                <span className="text-[0.6875rem] font-bold font-serif whitespace-nowrap hidden sm:inline">
+ <span className="text-[0.6875rem] font-bold font-serif whitespace-nowrap hidden sm:inline">
                   {isFullscreen 
                     ? (language === 'pb' ? 'ਛੋਟੀ ਸਕ੍ਰੀਨ' : language === 'en' ? 'Normal Screen' : 'सामान्य स्क्रीन') 
                     : (language === 'pb' ? 'ਪੂਰੀ ਸਕ੍ਰੀਨ' : language === 'en' ? 'Full Screen' : 'पूरी स्क्रीन')
                   }
-                </span>
-              </button>
+ </span>
+ </button>
             )}
-            </div>
-          </div>
-        </div>
+ </div>
+ </div>
+ </div>
 
         {/* ================= BAR 2: AKHAND SATYANAAM & PLAY DHUN (MOVEABLE) ================= */}
-        <div 
+ <div 
           className={`relative group/bar2 select-none border-b z-30 ${globalWallpaper ? 'backdrop-blur-md' : ''}`}
           style={{ 
             borderColor: theme.accentGold, 
@@ -2474,7 +2473,7 @@ export const Layout: React.FC<LayoutProps> = ({
           }}
         >
           {/* Left Move Arrow Button */}
-          <button
+ <button
             type="button"
             onClick={() => scrollBar2('left')}
             className={`absolute left-1 top-1/2 -translate-y-1/2 z-40 h-6.5 w-6.5 sm:h-7 sm:w-7 rounded-full bg-amber-500/25 hover:bg-amber-500/45 text-amber-900 dark:text-amber-100 flex items-center justify-center transition-all cursor-pointer backdrop-blur-md border border-amber-500/50 shadow-md active:scale-90 hover:scale-110 ${
@@ -2483,11 +2482,11 @@ export const Layout: React.FC<LayoutProps> = ({
             title={language === 'pb' ? 'ਖੱਬੇ ਪਾਸੇ ਖਿਸਕਾਓ (Move Left) ◄' : language === 'en' ? 'Move Left ◄' : 'बाईं ओर खिसकाएं (Move Left) ◄'}
             aria-label="Move bar left"
           >
-            <ChevronLeft className="w-3.5 h-3.5 drop-shadow-xs" />
-          </button>
+ <ChevronLeft className="w-3.5 h-3.5 drop-shadow-xs" />
+ </button>
 
           {/* Moveable Horizontal Container */}
-          <div
+ <div
             id="persistent-akhand-satyanaam-banner"
             ref={bar2ScrollRef}
             onMouseDown={handleBar2MouseDown}
@@ -2502,61 +2501,54 @@ export const Layout: React.FC<LayoutProps> = ({
             }`}
             title={language === 'pb' ? 'ਖਿਸਕਾਉਣ ਯੋਗ ਪੱਟੀ (ਖੱਬੇ-ਸੱਜੇ ਘਸੀਟੋ ਜਾਂ ਕਲਿੱਕ ਕਰੋ)' : language === 'en' ? 'Moveable Bar (Drag, Slide, or Click Arrows to Move)' : 'खिसकाने योग्य पट्टी (बाएं-दाएं स्लाइड, ड्रैग या तीरों से खिसकाएं)'}
           >
-            {/* Left: Sacred Dove & Akhand Satyanaam Title */}
-            <div 
+            {/* Left: Sacred Feather Emblem & Akhand Satyanaam Title */}
+ <div 
               onClick={() => { if (bar2MovedDistance > 6) return; handleNavClick('dhun'); }} 
               className="flex items-center gap-1.5 cursor-pointer group shrink-0"
               title={language === 'pb' ? 'ਅਖੰਡ ਸਤ੍ਯਨਾਮ ਧੁਨ ਤੇ ਸਿਮਰਨ' : language === 'en' ? 'Akhand Satyanaam Dhun & Simran' : 'अखंड सत्यनाम धुन एवं सुमिरन'}
             >
-              <div className="relative flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-amber-500/25 border border-amber-500/50 text-xs sm:text-sm shadow-2xs group-hover:scale-105 transition-transform">
-                <motion.span 
-                  animate={{ y: [0, -3.5, 0] }}
-                  transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-                  className="select-none inline-block drop-shadow-xs"
-                  title={language === 'pb' ? 'ਪਾਵਨ ਹੰਸਾ (ਸ਼ੁੱਧ ਜੀਵ-ਆਤਮਾ)' : language === 'en' ? 'Pure Hansa Soul' : 'पावन हंसा (शुद्ध जीवात्मा)'}
-                >
-                  🕊️
-                </motion.span>
+ <div className="relative flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-amber-500/25 border border-amber-500/50 text-xs sm:text-sm shadow-2xs group-hover:scale-105 transition-transform">
+ <Feather className="w-3.5 h-3.5 text-amber-800 dark:text-amber-300" />
                 {isDhunPlaying && (
-                  <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-xs" />
+ <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-xs" />
                 )}
-              </div>
-              <div className="flex items-center gap-1">
-                <span
+ </div>
+ <div className="flex items-center gap-1">
+ <span
                   style={{ color: theme.sacredMaroon }}
                   className="text-xs sm:text-sm font-black font-serif tracking-normal sm:tracking-wider drop-shadow-xs whitespace-nowrap"
                 >
                   {language === 'pb' ? '।। ਅਖੰਡ ਸਤਯਨਾਮ ।।' : language === 'en' ? '।। Akhand Satyanaam ।।' : '।। अखंड सत्यनाम ।।'}
-                </span>
-                <span className="text-[0.53rem] sm:text-[9.5px] px-1 py-0.5 rounded-md font-black font-serif bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/40 hidden xs:inline-block shadow-2xs">
+ </span>
+ <span className="text-[0.53rem] sm:text-[9.5px] px-1 py-0.5 rounded-md font-black font-serif bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/40 hidden xs:inline-block shadow-2xs">
                   {language === 'pb' ? 'ਪਾਵਨ ਸਿਮਰਨ' : language === 'en' ? 'Sacred Chanting' : 'पावन सुमिरन'}
-                </span>
-              </div>
-            </div>
+ </span>
+ </div>
+ </div>
 
             {/* Center: Gliding Sacred Mahamantra Ticker (Static & Solid) */}
-            <div 
+ <div 
               onClick={() => { if (bar2MovedDistance > 6) return; handleNavClick('dhun'); }}
               className="flex items-center justify-center text-center overflow-hidden px-1.5 cursor-pointer shrink-0 min-w-[220px] sm:min-w-[280px] max-w-[380px]"
               title={language === 'pb' ? 'ਅਖੰਡ ਸਿਮਰਨ ਤੇ ਅਮਰ ਲੋਕ ਧਾਮ' : language === 'en' ? 'Eternal Remembrance & Amar Lok' : 'अखंड सुमिरन एवं अमर लोक धाम'}
             >
-              <div className="relative overflow-hidden w-full py-0.5 text-center">
-                <span 
+ <div className="relative overflow-hidden w-full py-0.5 text-center">
+ <span 
                   style={{ color: theme.sacredMaroon }}
                   className="text-[10.5px] sm:text-xs font-bold font-serif tracking-normal sm:tracking-wider opacity-90 hover:opacity-100 transition drop-shadow-2xs inline-block whitespace-nowrap"
                 >
                   {language === 'pb' 
-                    ? '✨ ਸਤਯ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸੁਖਦਾਈ • ਅਖੰਡ ਸਿਮਰਨ • ਅਮਰ ਲੋਕ ਧਾਮ 🕊️'
+                    ? 'ਸਤਯ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸੁਖਦਾਈ • ਅਖੰਡ ਸਿਮਰਨ • ਅਮਰ ਲੋਕ ਧਾਮ'
                     : language === 'en'
-                    ? '✨ Sat Satguru Kabir Saheb Sukhdayi • Eternal Satyanaam Remembrance • Amar Lok 🕊️'
-                    : '✨ सत्य सतगुरु कबीर साहेब सुखदाई • अखंड सुमिरन • अमर लोक धाम 🕊️'}
-                </span>
-              </div>
-            </div>
+                    ? 'Sat Satguru Kabir Saheb Sukhdayi • Eternal Satyanaam Remembrance • Amar Lok'
+                    : 'सत्य सतगुरु कबीर साहेब सुखदाई • अखंड सुमिरन • अमर लोक धाम'}
+ </span>
+ </div>
+ </div>
 
             {/* Right: Direct Play Dhun Toggle with Animated Sound Wave Visualizer & Quick Action Buttons */}
-            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-              <button
+ <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+ <button
                 id="banner-dhun-audio-visualizer-btn"
                 onClick={onToggleDhun}
                 style={{
@@ -2573,7 +2565,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 }
               >
                 {/* 5-Bar Animated Audio Equalizer Visualizer */}
-                <div 
+ <div 
                   className="flex items-end gap-[2px] h-3 sm:h-3.5 w-4 sm:w-5 justify-center" 
                   title={
                     isDhunPlaying
@@ -2581,7 +2573,7 @@ export const Layout: React.FC<LayoutProps> = ({
                       : (language === 'pb' ? 'ਆਡੀਓ ਸ਼ਾਂਤ' : language === 'en' ? 'Audio Paused' : 'ऑडियो शांत')
                   }
                 >
-                  <span 
+ <span 
                     className={`w-[2px] rounded-full transition-all duration-300 ${
                       isDhunPlaying 
                         ? 'bg-amber-600 animate-[bounce_0.6s_infinite_alternate]' 
@@ -2589,7 +2581,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     }`} 
                     style={{ height: isDhunPlaying ? '85%' : '35%', animationDelay: '0ms' }}
                   />
-                  <span 
+ <span 
                     className={`w-[2px] rounded-full transition-all duration-300 ${
                       isDhunPlaying 
                         ? 'bg-amber-700 animate-[bounce_0.8s_infinite_alternate]' 
@@ -2597,7 +2589,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     }`} 
                     style={{ height: isDhunPlaying ? '100%' : '55%', animationDelay: '150ms' }}
                   />
-                  <span 
+ <span 
                     className={`w-[2px] rounded-full transition-all duration-300 ${
                       isDhunPlaying 
                         ? 'bg-amber-500 animate-[bounce_0.5s_infinite_alternate]' 
@@ -2605,7 +2597,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     }`} 
                     style={{ height: isDhunPlaying ? '70%' : '40%', animationDelay: '300ms' }}
                   />
-                  <span 
+ <span 
                     className={`w-[2px] rounded-full transition-all duration-300 ${
                       isDhunPlaying 
                         ? 'bg-amber-700 animate-[bounce_0.7s_infinite_alternate]' 
@@ -2613,7 +2605,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     }`} 
                     style={{ height: isDhunPlaying ? '90%' : '50%', animationDelay: '200ms' }}
                   />
-                  <span 
+ <span 
                     className={`w-[2px] rounded-full transition-all duration-300 ${
                       isDhunPlaying 
                         ? 'bg-amber-600 animate-[bounce_0.9s_infinite_alternate]' 
@@ -2621,31 +2613,31 @@ export const Layout: React.FC<LayoutProps> = ({
                     }`} 
                     style={{ height: isDhunPlaying ? '75%' : '30%', animationDelay: '100ms' }}
                   />
-                </div>
+ </div>
 
-                <span 
+ <span 
                   style={{ color: theme.sacredMaroon }}
                   className="text-[0.6875rem] font-bold font-serif whitespace-nowrap flex items-center gap-1"
                 >
                   {isDhunPlaying ? (
-                    <>
-                      <Volume2 className="w-3 h-3 text-amber-700 animate-pulse" />
-                      <span>{language === 'pb' ? 'ਧੁਨ ਚਾਲੂ' : language === 'en' ? 'Live' : 'धुन चालू'}</span>
-                    </>
+ <>
+ <Volume2 className="w-3 h-3 text-amber-700 animate-pulse" />
+ <span>{language === 'pb' ? 'ਧੁਨ ਚਾਲੂ' : language === 'en' ? 'Live' : 'धुन चालू'}</span>
+ </>
                   ) : (
-                    <>
-                      <Play className="w-2.5 h-2.5 text-amber-800 fill-amber-800" />
-                      <span>{language === 'pb' ? 'ਅਖੰਡ ਧੁਨ' : language === 'en' ? 'Play Dhun' : 'सत्यनाम धुन'}</span>
-                    </>
+ <>
+ <Play className="w-2.5 h-2.5 text-amber-800 fill-amber-800" />
+ <span>{language === 'pb' ? 'ਅਖੰਡ ਧੁਨ' : language === 'en' ? 'Play Dhun' : 'सत्यनाम धुन'}</span>
+ </>
                   )}
-                </span>
-              </button>
+ </span>
+ </button>
 
-            </div>
-          </div>
+ </div>
+ </div>
 
           {/* Right Move Arrow Button */}
-          <button
+ <button
             type="button"
             onClick={() => scrollBar2('right')}
             className={`absolute right-1 top-1/2 -translate-y-1/2 z-40 h-6.5 w-6.5 sm:h-7 sm:w-7 rounded-full bg-amber-500/25 hover:bg-amber-500/45 text-amber-900 dark:text-amber-100 flex items-center justify-center transition-all cursor-pointer backdrop-blur-md border border-amber-500/50 shadow-md active:scale-90 hover:scale-110 ${
@@ -2654,16 +2646,16 @@ export const Layout: React.FC<LayoutProps> = ({
             title={language === 'pb' ? 'ਸੱਜੇ ਪਾਸੇ ਖਿਸਕਾਓ (Move Right) ►' : language === 'en' ? 'Move Right ►' : 'दायीं ओर खिसकाएं (Move Right) ►'}
             aria-label="Move bar right"
           >
-            <ChevronRight className="w-3.5 h-3.5 drop-shadow-xs" />
-          </button>
+ <ChevronRight className="w-3.5 h-3.5 drop-shadow-xs" />
+ </button>
 
           {/* Move Indicator Dots / Quick Glide Controls */}
-          <div className="flex items-center justify-center gap-1.5 pb-0.5 -mt-0.5 select-none">
-            <span className="text-[0.53rem] font-bold text-amber-800/70 dark:text-amber-200/70 tracking-wider flex items-center gap-0.5">
-              <span>⇄</span>
-              <span>{language === 'pb' ? 'ਖਿਸਕਾਓ' : language === 'en' ? 'Move' : 'खिसकाएं'}</span>
-            </span>
-            <button
+ <div className="flex items-center justify-center gap-1.5 pb-0.5 -mt-0.5 select-none">
+ <span className="text-[0.53rem] font-bold text-amber-800/70 dark:text-amber-200/70 tracking-wider flex items-center gap-0.5">
+ <span>⇄</span>
+ <span>{language === 'pb' ? 'ਖਿਸਕਾਓ' : language === 'en' ? 'Move' : 'खिसकाएं'}</span>
+ </span>
+ <button
               type="button"
               onClick={() => scrollBar2('start')}
               className={`h-1 rounded-full transition-all cursor-pointer ${
@@ -2671,7 +2663,7 @@ export const Layout: React.FC<LayoutProps> = ({
               }`}
               title={language === 'pb' ? '੧. ਅਖੰਡ ਸਤ੍ਯਨਾਮ' : language === 'en' ? '1. Akhand Satyanaam' : '१. अखंड सत्यनाम'}
             />
-            <button
+ <button
               type="button"
               onClick={() => scrollBar2('center')}
               className={`h-1 rounded-full transition-all cursor-pointer ${
@@ -2679,7 +2671,7 @@ export const Layout: React.FC<LayoutProps> = ({
               }`}
               title={language === 'pb' ? '੨. ਪਾਵਨ ਮਹਾਮੰਤਰ' : language === 'en' ? '2. Sacred Mahamantra' : '२. पावन महामंत्र'}
             />
-            <button
+ <button
               type="button"
               onClick={() => scrollBar2('end')}
               className={`h-1 rounded-full transition-all cursor-pointer ${
@@ -2687,18 +2679,18 @@ export const Layout: React.FC<LayoutProps> = ({
               }`}
               title={language === 'pb' ? '੩. ਪਾਵਨ ਧੁਨ ਤੇ ਸ਼ਬਦ' : language === 'en' ? '3. Dhun & Verses' : '३. पावन धुन एवं पद'}
             />
-          </div>
-        </div>
+ </div>
+ </div>
 
-        </SacredHeaderContainer>
+ </SacredHeaderContainer>
       )}
 
       {/* Sidebar Drawer */}
-      <AnimatePresence>
+ <AnimatePresence>
         {isSidebarOpen && (
-          <>
+ <>
             {/* Overlay (above fixed top bar z-[210]) */}
-            <motion.div
+ <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -2707,7 +2699,7 @@ export const Layout: React.FC<LayoutProps> = ({
             />
             
               {/* Sidebar Content */}
-            <motion.div
+ <motion.div
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
@@ -2715,58 +2707,62 @@ export const Layout: React.FC<LayoutProps> = ({
               className="fixed inset-y-0 left-0 w-[310px] sm:w-[360px] z-[221] shadow-2xl flex flex-col"
               style={{ backgroundColor: theme.cardBg }}
             >
-              {/* Sidebar Header with Saheb World Branding */}
+              {/* Sidebar Header with Decorated Royal Sandalwood & Gold Branding */}
               <div
-                className="px-4 pb-3.5 pt-[max(0.875rem,env(safe-area-inset-top))] border-b flex flex-col gap-2 shrink-0"
-                style={{ borderColor: theme.cardBorder, backgroundColor: theme.stepActiveBg }}
+                className="px-4 pb-3 pt-[max(0.875rem,env(safe-area-inset-top))] border-b-2 flex items-center justify-between gap-2 shrink-0"
+                style={{
+                  borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
+                  background: isDarkMode
+                    ? 'linear-gradient(160deg, #241911 0%, #1B120C 100%)'
+                    : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 60%, #F5E6C4 100%)',
+                }}
               >
-                {/* Top Center Satyanaam in Sidebar */}
-                <div className="text-center w-full flex justify-center py-0.5 min-h-[26px]">
-                  <SatyanaamBanner language={language} size="sm" color={theme.sacredMaroon} />
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <div 
-                    onClick={() => {
-                      handleNavClick('daily');
-                      setIsSidebarOpen(false);
-                    }}
-                    className="flex items-center gap-3 cursor-pointer select-none group"
+                <div
+                  onClick={() => {
+                    handleNavClick('daily');
+                    setIsSidebarOpen(false);
+                  }}
+                  className="flex items-center gap-3 cursor-pointer select-none group min-w-0"
+                >
+                  <div
+                    className="w-10 h-10 rounded-full border-2 shrink-0 group-hover:scale-105 transition shadow-sm overflow-hidden flex items-center justify-center bg-[#FFFDF8]"
+                    style={{ borderColor: isDarkMode ? '#C28A2B' : '#B47B1B' }}
                   >
-                      <div 
-                        className="w-10 h-10 rounded-full border-2 shrink-0 group-hover:scale-105 transition shadow-sm overflow-hidden flex items-center justify-center bg-[#FFFDF8]" 
-                        style={{ borderColor: theme.accentGold }}
-                      >
-                        <img
-                          src="/images/saheb_world_logo_main.webp"
-                          onError={(e) => {
-                            e.currentTarget.src = '/pwa-maskable-512x512.webp';
-                          }}
-                          alt={t.appName}
-                          className="w-full h-full object-cover scale-[1.03]"
-                        />
-                      </div>
-                    <div className="flex flex-col">
-                      <span className="font-black font-serif text-base leading-tight tracking-tight" style={{ color: theme.sacredMaroon }}>
-                        {t.appName}
-                      </span>
-                    </div>
+                    <img
+                      src="/images/saheb_world_logo_main.webp"
+                      onError={(e) => {
+                        e.currentTarget.src = '/pwa-maskable-512x512.webp';
+                      }}
+                      alt={t.appName}
+                      className="w-full h-full object-cover scale-[1.03]"
+                    />
                   </div>
-                  <button 
-                    id="sidebar-close-btn"
-                    onClick={() => setIsSidebarOpen(false)}
-                    style={{
-                      backgroundColor: theme.accentGoldLight,
-                      borderColor: theme.accentGold,
-                      color: theme.sacredMaroon,
-                    }}
-                    className="p-2 rounded-xl border flex items-center justify-center hover:scale-105 transition-all duration-200 cursor-pointer shadow-xs active:scale-95 group"
-                    title={t.closeSidebar}
-                    aria-label="Close sidebar"
-                  >
-                    <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform duration-200" />
-                  </button>
+                  <div className="flex flex-col min-w-0">
+                    <span
+                      className="font-black font-serif text-base leading-[1.6] tracking-tight truncate"
+                      style={{ color: theme.sacredMaroon }}
+                    >
+                      {t.appName}
+                    </span>
+                    <span className="text-[10px] font-serif font-bold text-amber-800/80 dark:text-amber-300/80 leading-[1.5] truncate">
+                      {language === 'pb' ? 'ਸਾਤਵਿਕ ਸਵਾਧਿਆਏ' : language === 'en' ? 'Sattvic Swadhyay' : 'सात्विक स्वाध्याय'}
+                    </span>
+                  </div>
                 </div>
+                <button
+                  id="sidebar-close-btn"
+                  onClick={() => setIsSidebarOpen(false)}
+                  style={{
+                    backgroundColor: theme.accentGoldLight,
+                    borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
+                    color: theme.sacredMaroon,
+                  }}
+                  className="p-2 rounded-xl border flex items-center justify-center hover:scale-105 transition-all duration-200 cursor-pointer shadow-xs active:scale-95 group shrink-0"
+                  title={t.closeSidebar}
+                  aria-label="Close sidebar"
+                >
+                  <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform duration-200" />
+                </button>
               </div>
 
               {/* Sidebar Nav Items */}
@@ -2774,24 +2770,34 @@ export const Layout: React.FC<LayoutProps> = ({
                 lang={language === 'pb' ? 'pa' : language}
                 data-lang={language}
                 className="flex-1 overflow-y-auto p-3.5 sm:p-4 space-y-3 custom-scrollbar"
+                style={{
+                  background: isDarkMode
+                    ? 'linear-gradient(180deg, #1B120C 0%, #150E09 100%)'
+                    : 'linear-gradient(180deg, #FFFDF7 0%, #FDF7E7 100%)',
+                }}
               >
 
                 {/* Sidebar Language Selection Control */}
-                <div 
-                  className="p-3 rounded-2xl border flex flex-col gap-2 mb-2 shadow-2xs select-none"
-                  style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold }}
+                <div
+                  className="p-3 rounded-2xl border-2 flex flex-col gap-2 mb-2 shadow-xs select-none relative overflow-hidden"
+                  style={{
+                    background: isDarkMode
+                      ? 'linear-gradient(160deg, #271B12 0%, #1E140D 100%)'
+                      : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 100%)',
+                    borderColor: isDarkMode ? 'rgba(194, 138, 43, 0.55)' : 'rgba(180, 123, 27, 0.45)',
+                  }}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-black font-serif flex items-center gap-1.5" style={{ color: theme.sacredMaroon }}>
-                      <Languages className="w-3.5 h-3.5 text-amber-700 shrink-0" />
+                    <span className="text-xs font-black font-serif flex items-center gap-1.5 leading-[1.6] py-0.5" style={{ color: theme.sacredMaroon }}>
+                      <Languages className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
                       <span>{language === 'pb' ? 'ਭਾਸ਼ਾ ਚੁਣੋ' : language === 'en' ? 'Select Language' : 'भाषा चयन'}</span>
                     </span>
                   </div>
-                  <div 
-                    className="grid grid-cols-3 gap-1 p-0.5 rounded-xl border backdrop-blur-md" 
-                    style={{ 
+                  <div
+                    className="grid grid-cols-3 gap-1 p-0.5 rounded-xl border backdrop-blur-md"
+                    style={{
                       borderColor: theme.mode === 'mystic_dark' ? '#F59E0B' : theme.accentGold,
-                      backgroundColor: theme.cardBg
+                      backgroundColor: theme.cardBg,
                     }}
                   >
                     {[
@@ -2809,7 +2815,7 @@ export const Layout: React.FC<LayoutProps> = ({
                             backgroundColor: isSelected ? theme.buttonPrimaryBg : 'transparent',
                             color: isSelected ? theme.buttonPrimaryText : theme.textPrimary,
                           }}
-                          className={`py-1.5 px-1 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer ${
+                          className={`py-1.5 px-1 rounded-lg text-xs font-bold leading-[1.6] transition-all flex items-center justify-center gap-1 cursor-pointer ${
                             isSelected ? 'shadow-xs font-black' : 'hover:bg-amber-50 dark:hover:bg-zinc-800'
                           }`}
                           title={langItem.label}
@@ -2821,32 +2827,43 @@ export const Layout: React.FC<LayoutProps> = ({
                   </div>
                 </div>
 
-                {/* Saheb World Primary Sanctuary Tab in Menu */}
+                {/* Saheb World Primary Sanctuary Card in Menu — Royal Sandalwood & Gold, Clean Image Below Text (Zero Overlap) */}
                 <button
                   id="sidebar-item-saheb-world-home"
+                  type="button"
                   onClick={() => {
                     handleNavClick('daily');
                     setIsSidebarOpen(false);
                   }}
                   style={{
-                    backgroundColor: currentView === 'daily' ? theme.stepActiveBg : theme.accentGoldLight,
-                    borderColor: theme.accentGold,
+                    background: isDarkMode
+                      ? 'linear-gradient(160deg, #2A1E14 0%, #1F150E 100%)'
+                      : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 58%, #F4E2B8 100%)',
+                    borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
                     color: theme.sacredMaroon,
                   }}
-                  className="w-full px-3.5 py-2.5 rounded-2xl flex items-center gap-3 transition-all border shadow-xs text-left cursor-pointer mb-2"
+                  className="w-full p-3 rounded-2xl border-2 shadow-sm text-center cursor-pointer mb-2 relative overflow-hidden transition-all hover:shadow-md active:scale-[0.99] space-y-2"
                 >
-                  <div className="w-7 h-7 rounded-full border border-amber-300 dark:border-amber-700 bg-amber-100 shrink-0"></div>
-                  <div className="flex flex-col min-w-0">
-                    <span className="text-xs sm:text-sm font-black font-serif leading-tight truncate">
-                      {t.appName} {language === 'pb' ? '(ਮੁੱਖ ਧਾਮ)' : language === 'en' ? '(Main Sanctuary)' : '(मुख्य धाम)'}
+                  <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C28A2B' : '#B47B1B' }} className="pointer-events-none absolute top-1.5 left-1.5 w-3 h-3 border-t-2 border-l-2 rounded-tl-xs opacity-75" />
+                  <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C28A2B' : '#B47B1B' }} className="pointer-events-none absolute top-1.5 right-1.5 w-3 h-3 border-t-2 border-r-2 rounded-tr-xs opacity-75" />
+                  <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C28A2B' : '#B47B1B' }} className="pointer-events-none absolute bottom-1.5 left-1.5 w-3 h-3 border-b-2 border-l-2 rounded-bl-xs opacity-75" />
+                  <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C28A2B' : '#B47B1B' }} className="pointer-events-none absolute bottom-1.5 right-1.5 w-3 h-3 border-b-2 border-r-2 rounded-br-xs opacity-75" />
+
+                  <div className="flex flex-col items-center min-w-0 px-1">
+                    <span className="text-xs font-black font-serif leading-[1.7] py-0.5 text-center break-words">
+                      {t.appName} ({language === 'pb' ? 'ਮੁੱਖ ਧਾਮ' : language === 'en' ? 'Main Sanctuary' : 'मुख्य धाम'}) • {t.appSubtitle}
                     </span>
-                    <span className="text-[0.625rem] font-semibold opacity-80 truncate">{t.appSubtitle}</span>
                   </div>
-                  {currentView === 'daily' && <div className="ml-auto w-2 h-2 rounded-full bg-amber-500 shrink-0" />}
+
+                  <div className="w-full rounded-xl overflow-hidden border border-amber-500/45 bg-[#FFFDF8] dark:bg-[#19110B] p-1">
+                    <img
+                      src="/Saheb_World_icon.jpg"
+                      alt="Saheb World"
+                      className="w-full h-24 object-contain mx-auto rounded-lg"
+                    />
+                  </div>
                 </button>
 
-
-                
                 {/* 1-Tap Sahaj Mode Pill Toggle in Drawer */}
                 <button
                   type="button"
@@ -2856,15 +2873,19 @@ export const Layout: React.FC<LayoutProps> = ({
                     setIsSahajMode(!isSahajMode);
                   }}
                   style={{
-                    backgroundColor: isSahajMode ? theme.buttonPrimaryBg : theme.bgSecondary,
-                    borderColor: isSahajMode ? theme.buttonPrimaryBg : theme.cardBorder,
+                    background: isSahajMode
+                      ? theme.buttonPrimaryBg
+                      : isDarkMode
+                      ? 'linear-gradient(160deg, #271B12 0%, #1E140D 100%)'
+                      : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 100%)',
+                    borderColor: isSahajMode ? theme.buttonPrimaryBg : isDarkMode ? 'rgba(194, 138, 43, 0.5)' : 'rgba(180, 123, 27, 0.45)',
                     color: isSahajMode ? theme.buttonPrimaryText : theme.sacredMaroon,
                   }}
-                  className="w-full px-3.5 py-2.5 rounded-2xl border flex items-center justify-between gap-2 mb-2.5 shadow-2xs transition cursor-pointer"
+                  className="w-full px-3.5 py-2.5 rounded-2xl border flex items-center justify-between gap-2 mb-2.5 shadow-xs transition cursor-pointer"
                 >
                   <span className="flex items-center gap-2 text-xs font-serif font-bold min-w-0">
-                    <Sparkles className={`w-4 h-4 shrink-0 ${isSahajMode ? 'animate-pulse' : 'text-amber-600'}`} />
-                    <span className="truncate">
+                    <Feather className={`w-4 h-4 shrink-0 ${isSahajMode ? '' : 'text-amber-700 dark:text-amber-400'}`} />
+                    <span className="truncate leading-[1.7] py-0.5">
                       {language === 'pb'
                         ? 'ਸਹਿਜ ਮੋਡ (੭ ਨਿੱਤ ਸਾਧਨਾ)'
                         : language === 'en'
@@ -2883,7 +2904,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     <div
                       className="grid grid-cols-2 gap-1 p-0.5 rounded-xl border"
                       style={{
-                        borderColor: theme.accentGold,
+                        borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
                         backgroundColor: theme.cardBg,
                       }}
                     >
@@ -2898,7 +2919,7 @@ export const Layout: React.FC<LayoutProps> = ({
                           backgroundColor: sidebarViewMode === 'serial' ? theme.buttonPrimaryBg : 'transparent',
                           color: sidebarViewMode === 'serial' ? theme.buttonPrimaryText : theme.textPrimary,
                         }}
-                        className="py-1.5 px-2 rounded-lg text-[11px] font-serif font-bold transition cursor-pointer"
+                        className="py-1.5 px-2 rounded-lg text-[11px] font-serif font-bold leading-[1.65] transition cursor-pointer"
                       >
                         {language === 'pb' ? 'ਕ੍ਰਮ ੧–੬੦' : language === 'en' ? 'Order 1–60' : 'क्रम १–६०'}
                       </button>
@@ -2913,7 +2934,7 @@ export const Layout: React.FC<LayoutProps> = ({
                           backgroundColor: sidebarViewMode === 'grouped' ? theme.buttonPrimaryBg : 'transparent',
                           color: sidebarViewMode === 'grouped' ? theme.buttonPrimaryText : theme.textPrimary,
                         }}
-                        className="py-1.5 px-2 rounded-lg text-[11px] font-serif font-bold transition cursor-pointer"
+                        className="py-1.5 px-2 rounded-lg text-[11px] font-serif font-bold leading-[1.65] transition cursor-pointer"
                       >
                         {language === 'pb' ? '੬ ਸ਼੍ਰੇਣੀਆਂ' : language === 'en' ? '6 Categories' : '६ श्रेणियाँ'}
                       </button>
@@ -2925,13 +2946,15 @@ export const Layout: React.FC<LayoutProps> = ({
                         id="sidebar-toggle-all-drawers-btn"
                         onClick={toggleAllSidebarSections}
                         style={{
-                          backgroundColor: theme.bgSecondary,
-                          borderColor: theme.cardBorder,
+                          background: isDarkMode
+                            ? 'linear-gradient(160deg, #271B12 0%, #1E140D 100%)'
+                            : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 100%)',
+                          borderColor: isDarkMode ? 'rgba(194, 138, 43, 0.5)' : 'rgba(180, 123, 27, 0.45)',
                           color: theme.sacredMaroon,
                         }}
                         className="w-full px-3.5 py-2 rounded-2xl border flex items-center justify-between gap-2 shadow-2xs transition cursor-pointer hover:brightness-95"
                       >
-                        <span className="text-xs font-serif font-bold">
+                        <span className="text-xs font-serif font-bold leading-[1.65] py-0.5">
                           {areAllSidebarSectionsCollapsed
                             ? language === 'pb'
                               ? 'ਸਾਰੇ ੬ ਭਾਗ ਖੋਲ੍ਹੋ'
@@ -2963,19 +2986,25 @@ export const Layout: React.FC<LayoutProps> = ({
                     handleNavClick('mool-siddhant');
                   }}
                   style={{
-                    backgroundColor: currentView === 'mool-siddhant' ? theme.stepActiveBg : theme.bgSecondary,
-                    borderColor: '#D97706',
+                    background: currentView === 'mool-siddhant'
+                      ? theme.stepActiveBg
+                      : isDarkMode
+                      ? 'linear-gradient(160deg, #2D2014 0%, #22160D 100%)'
+                      : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 60%, #F5E6C4 100%)',
+                    borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
                     color: theme.sacredMaroon,
                   }}
-                  className="w-full px-3 py-2.5 rounded-2xl border-2 flex items-center justify-between gap-2 shadow-xs transition hover:brightness-95 cursor-pointer text-left"
+                  className="w-full px-3 py-2.5 rounded-2xl border-2 flex items-center justify-between gap-2 shadow-sm transition hover:brightness-95 cursor-pointer text-left relative overflow-hidden"
                 >
+                  <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C28A2B' : '#B47B1B' }} className="pointer-events-none absolute top-1 left-1 w-2.5 h-2.5 border-t-2 border-l-2 rounded-tl-xs opacity-70" />
+                  <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C28A2B' : '#B47B1B' }} className="pointer-events-none absolute bottom-1 right-1 w-2.5 h-2.5 border-b-2 border-r-2 rounded-br-xs opacity-70" />
                   <div className="flex items-center gap-2 min-w-0">
-                    <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
+                    <ScrollText className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0" />
                     <div className="min-w-0">
-                      <span className="block text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-300">
+                      <span className="block text-[10px] font-black uppercase tracking-wider text-amber-800 dark:text-amber-300 leading-[1.6]">
                         {language === 'pb' ? 'ਕੇਂਦਰੀ ਮੂਲ ਸਿਧਾਂਤ' : language === 'en' ? 'Pinned Core Principle' : 'केन्द्रीय मूल सिद्धांत'}
                       </span>
-                      <span className="block text-xs font-serif font-bold truncate">
+                      <span className="block text-xs font-serif font-bold leading-[1.7] py-0.5 break-words">
                         {language === 'pb'
                           ? 'ਮੂਲ ਸਿਧਾਂਤ: ਇੱਕ ਸਤਯਨਾਮ ਤੋਂ ਸਭ ਸਧੈ'
                           : language === 'en'
@@ -2984,12 +3013,12 @@ export const Layout: React.FC<LayoutProps> = ({
                       </span>
                     </div>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-amber-700 shrink-0" />
+                  <ChevronRight className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0" />
                 </button>
 
                 {/* ================= SERIAL 1..60 SIDE MENU (DEFAULT) OR 6 GROUPED CATEGORIES ================= */}
                 {sidebarViewMode === 'serial' || isSahajMode ? (
-                  <div className="space-y-1 pt-1" id="sidebar-serial-1-60-list">
+                  <div className="space-y-1.5 pt-1" id="sidebar-serial-1-60-list">
                     {displayedFlatSlotItems.map((item) => {
                       const isActive =
                         !item.aboutSection &&
@@ -3030,29 +3059,35 @@ export const Layout: React.FC<LayoutProps> = ({
                           type="button"
                           onClick={activateSidebarItem}
                           style={{
-                            backgroundColor: isActive ? theme.stepActiveBg : 'transparent',
-                            borderColor: isActive ? theme.accentGold : 'transparent',
+                            background: isActive
+                              ? theme.stepActiveBg
+                              : isDarkMode
+                              ? 'linear-gradient(160deg, #241911 0%, #1C130D 100%)'
+                              : 'linear-gradient(160deg, #FFFDF7 0%, #FAF1DA 100%)',
+                            borderColor: isActive
+                              ? (isDarkMode ? '#F59E0B' : '#B47B1B')
+                              : (isDarkMode ? 'rgba(194, 138, 43, 0.32)' : 'rgba(180, 123, 27, 0.28)'),
                             color: isActive ? theme.sacredMaroon : theme.textPrimary,
                           }}
-                          className={`w-full px-3 py-2 rounded-xl flex items-center gap-2 transition-all border text-left cursor-pointer group ${
-                            isActive ? 'font-bold shadow-2xs' : 'border-transparent hover:bg-black/5 dark:hover:bg-white/5'
+                          className={`w-full px-3 py-2 rounded-xl flex items-center gap-2 transition-all border text-left cursor-pointer group shadow-2xs hover:shadow-xs ${
+                            isActive ? 'font-bold shadow-xs' : 'hover:brightness-[0.98]'
                           }`}
                         >
                           <div
-                            className={`p-1.5 rounded-lg shrink-0 transition-transform group-hover:scale-105 ${
-                              isActive ? 'bg-white/80 dark:bg-zinc-800 shadow-inner' : 'bg-black/5 dark:bg-white/5'
+                            className={`p-1.5 rounded-lg shrink-0 transition-transform group-hover:scale-105 border border-amber-500/25 ${
+                              isActive ? 'bg-amber-500/15 shadow-inner' : 'bg-amber-500/10'
                             }`}
                           >
                             <Icon className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
                           </div>
-                          <span className="text-xs sm:text-[12.5px] font-serif leading-snug py-0.5 flex-1 break-words line-clamp-2">
+                          <span className="text-xs sm:text-[12.5px] font-serif leading-[1.7] py-0.5 flex-1 break-words line-clamp-2">
                             {item.label[language] || item.label.hi}
                           </span>
                           <span
                             className="text-[0.5625rem] font-mono font-bold px-1.5 py-0.5 rounded-md border shrink-0 tabular-nums whitespace-nowrap"
                             style={{
-                              backgroundColor: isActive ? 'rgba(217, 119, 6, 0.16)' : 'rgba(180, 83, 9, 0.08)',
-                              borderColor: 'rgba(217, 119, 6, 0.28)',
+                              backgroundColor: isActive ? 'rgba(217, 119, 6, 0.18)' : 'rgba(180, 83, 9, 0.08)',
+                              borderColor: 'rgba(217, 119, 6, 0.32)',
                               color: theme.sacredMaroon,
                             }}
                           >
@@ -3073,8 +3108,10 @@ export const Layout: React.FC<LayoutProps> = ({
                           key={section.id}
                           className="rounded-2xl border p-2 shadow-2xs transition-all space-y-1.5"
                           style={{
-                            backgroundColor: 'rgba(0,0,0,0.015)',
-                            borderColor: theme.cardBorder,
+                            background: isDarkMode
+                              ? 'linear-gradient(160deg, #211710 0%, #19110B 100%)'
+                              : 'linear-gradient(160deg, #FFFDF7 0%, #FBF3DF 100%)',
+                            borderColor: isDarkMode ? 'rgba(194, 138, 43, 0.42)' : 'rgba(180, 123, 27, 0.35)',
                           }}
                         >
                           {/* Section Header Button */}
@@ -3082,17 +3119,19 @@ export const Layout: React.FC<LayoutProps> = ({
                             type="button"
                             onClick={() => toggleSectionCollapse(section.id)}
                             style={{
-                              backgroundColor: theme.stepActiveBg,
-                              borderColor: theme.accentGold,
+                              background: isDarkMode
+                                ? 'linear-gradient(160deg, #2C1E14 0%, #22160E 100%)'
+                                : 'linear-gradient(160deg, #FFF8E6 0%, #F6E6BF 100%)',
+                              borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
                               color: theme.sacredMaroon,
                             }}
                             className="w-full px-3 py-2 rounded-xl border flex items-center justify-between gap-2 shadow-2xs cursor-pointer select-none transition-all hover:brightness-95 group"
                           >
                             <div className="flex items-center gap-2 text-left min-w-0">
-                              <span className="font-serif font-black text-amber-800 dark:text-amber-300 text-xs shrink-0 leading-relaxed">
+                              <span className="font-serif font-black text-amber-800 dark:text-amber-300 text-xs shrink-0 leading-[1.7] py-0.5">
                                 {section.numberPrefix[language] || section.numberPrefix.hi}
                               </span>
-                              <span className="font-serif font-black text-xs sm:text-[0.8125rem] leading-relaxed py-0.5 break-words">
+                              <span className="font-serif font-black text-xs sm:text-[0.8125rem] leading-[1.7] py-0.5 break-words">
                                 {section.title[language] || section.title.hi}
                               </span>
                             </div>
@@ -3101,16 +3140,16 @@ export const Layout: React.FC<LayoutProps> = ({
                                 {section.items.length}
                               </span>
                               {isCollapsed ? (
-                                <ChevronDown className="w-3.5 h-3.5 text-amber-700 transition-transform group-hover:scale-110" />
+                                <ChevronDown className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300 transition-transform group-hover:scale-110" />
                               ) : (
-                                <ChevronUp className="w-3.5 h-3.5 text-amber-700 transition-transform group-hover:scale-110" />
+                                <ChevronUp className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300 transition-transform group-hover:scale-110" />
                               )}
                             </div>
                           </button>
 
                           {/* Section Items */}
                           {!isCollapsed && (
-                            <div className="space-y-1 pt-1">
+                            <div className="space-y-1.5 pt-1">
                               {section.items.map((item) => {
                                 const isActive =
                                   !item.aboutSection &&
@@ -3151,29 +3190,35 @@ export const Layout: React.FC<LayoutProps> = ({
                                     type="button"
                                     onClick={activateSidebarItem}
                                     style={{
-                                      backgroundColor: isActive ? theme.stepActiveBg : 'transparent',
-                                      borderColor: isActive ? theme.accentGold : 'transparent',
+                                      background: isActive
+                                        ? theme.stepActiveBg
+                                        : isDarkMode
+                                        ? 'rgba(36, 25, 17, 0.7)'
+                                        : 'rgba(255, 253, 246, 0.85)',
+                                      borderColor: isActive
+                                        ? (isDarkMode ? '#F59E0B' : '#B47B1B')
+                                        : (isDarkMode ? 'rgba(194, 138, 43, 0.25)' : 'rgba(180, 123, 27, 0.22)'),
                                       color: isActive ? theme.sacredMaroon : theme.textPrimary,
                                     }}
                                     className={`w-full px-3 py-2 rounded-xl flex items-center gap-2 transition-all border text-left cursor-pointer group ${
-                                      isActive ? 'font-bold shadow-2xs' : 'border-transparent hover:bg-black/5 dark:hover:bg-white/5'
+                                      isActive ? 'font-bold shadow-2xs' : 'hover:brightness-[0.98]'
                                     }`}
                                   >
                                     <div
-                                      className={`p-1.5 rounded-lg shrink-0 transition-transform group-hover:scale-105 ${
-                                        isActive ? 'bg-white/80 dark:bg-zinc-800 shadow-inner' : 'bg-black/5 dark:bg-white/5'
+                                      className={`p-1.5 rounded-lg shrink-0 transition-transform group-hover:scale-105 border border-amber-500/20 ${
+                                        isActive ? 'bg-amber-500/15 shadow-inner' : 'bg-amber-500/10'
                                       }`}
                                     >
                                       <Icon className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
                                     </div>
-                                    <span className="text-xs sm:text-[12.5px] font-serif leading-snug py-0.5 flex-1 break-words line-clamp-2">
+                                    <span className="text-xs sm:text-[12.5px] font-serif leading-[1.7] py-0.5 flex-1 break-words line-clamp-2">
                                       {item.label[language] || item.label.hi}
                                     </span>
                                     <span
                                       className="text-[0.5625rem] font-mono font-bold px-1.5 py-0.5 rounded-md border shrink-0 tabular-nums whitespace-nowrap"
                                       style={{
-                                        backgroundColor: isActive ? 'rgba(217, 119, 6, 0.16)' : 'rgba(180, 83, 9, 0.08)',
-                                        borderColor: 'rgba(217, 119, 6, 0.28)',
+                                        backgroundColor: isActive ? 'rgba(217, 119, 6, 0.18)' : 'rgba(180, 83, 9, 0.08)',
+                                        borderColor: 'rgba(217, 119, 6, 0.32)',
                                         color: theme.sacredMaroon,
                                       }}
                                     >
@@ -3199,31 +3244,33 @@ export const Layout: React.FC<LayoutProps> = ({
                       onOpenSettings();
                     }}
                     style={{
-                      backgroundColor: theme.accentGoldLight,
-                      borderColor: theme.accentGold,
+                      background: isDarkMode
+                        ? 'linear-gradient(160deg, #271B12 0%, #1E140D 100%)'
+                        : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 100%)',
+                      borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
                       color: theme.sacredMaroon,
                     }}
                     className="p-3 rounded-2xl border flex items-center gap-3 cursor-pointer mt-3 shadow-xs hover:opacity-90 transition"
                   >
-                    <Sparkles className="w-4 h-4 text-amber-600 shrink-0 animate-pulse" />
+                    <Feather className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0" />
                     <div className="text-left">
-                      <p className="text-xs font-bold font-serif">{t.sahajModeBadge}</p>
-                      <p className="text-[0.625rem] opacity-85 leading-tight">{t.sahajModeSubtitle}</p>
+                      <p className="text-xs font-bold font-serif leading-[1.6]">{t.sahajModeBadge}</p>
+                      <p className="text-[0.625rem] opacity-85 leading-[1.5]">{t.sahajModeSubtitle}</p>
                     </div>
                   </div>
                 )}
               </div>
 
               {/* Sidebar Footer */}
-              <div 
+ <div 
                 style={{ 
                   borderColor: theme.cardBorder, 
                   backgroundColor: theme.stepActiveBg 
                 }} 
                 className="px-4 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] border-t text-center space-y-2 shrink-0"
               >
-                <div className="relative flex items-center justify-center py-0.5 min-h-[24px] pl-10 pr-2">
-                  <span
+ <div className="relative flex items-center justify-center py-0.5 min-h-[24px] pl-10 pr-2">
+ <span
                     id="sidebar-version-label"
                     data-admin-version-trigger="true"
                     onClick={handleVersionFooterTap}
@@ -3232,11 +3279,11 @@ export const Layout: React.FC<LayoutProps> = ({
                     aria-label="Version 1.0.0"
                   >
                     v1.0.0
-                  </span>
-                  <SahebBandagiFooter language={language} size="xs" color={theme.sacredMaroon} />
-                </div>
-                <div className="flex flex-wrap items-center justify-center gap-3">
-                  <button
+ </span>
+ <SahebBandagiFooter language={language} size="xs" color={theme.sacredMaroon} />
+ </div>
+ <div className="flex flex-wrap items-center justify-center gap-3">
+ <button
                     type="button"
                     onClick={() => {
                       setIsSidebarOpen(false);
@@ -3246,10 +3293,10 @@ export const Layout: React.FC<LayoutProps> = ({
                     style={{ color: theme.sacredMaroon }}
                     className="inline-flex items-center justify-center gap-1 text-[11px] font-bold font-serif opacity-90 hover:opacity-100 transition cursor-pointer"
                   >
-                    <UserCheck className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
-                    <span>{language === 'pb' ? 'ਸਾਧਕ ਪ੍ਰੋਫ਼ਾਈਲ' : language === 'en' ? 'Seeker Profile' : 'साधक प्रोफ़ाइल'}</span>
-                  </button>
-                  <button
+ <UserCheck className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
+ <span>{language === 'pb' ? 'ਸਾਧਕ ਪ੍ਰੋਫ਼ਾਈਲ' : language === 'en' ? 'Seeker Profile' : 'साधक प्रोफ़ाइल'}</span>
+ </button>
+ <button
                     type="button"
                     id="sidebar-open-settings-btn"
                     onClick={() => {
@@ -3260,25 +3307,25 @@ export const Layout: React.FC<LayoutProps> = ({
                     style={{ color: theme.sacredMaroon }}
                     className="inline-flex items-center justify-center gap-1 text-[11px] font-bold font-serif opacity-90 hover:opacity-100 transition cursor-pointer"
                   >
-                    <Settings className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
-                    <span>{language === 'pb' ? 'ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'Settings' : 'सेटिंग्स'}</span>
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          </>
+ <Settings className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
+ <span>{language === 'pb' ? 'ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'Settings' : 'सेटिंग्स'}</span>
+ </button>
+ </div>
+ </div>
+ </motion.div>
+ </>
         )}
-      </AnimatePresence>
+ </AnimatePresence>
 
-      {/* Main App Body - Mobile-safe padding & horizontal clip so sticky Return headers freeze cleanly */}
-      <main className="flex-1 w-full max-w-full mx-auto px-2 xs:px-3 sm:px-4 py-2 sm:py-4 pb-12 sm:pb-14 overflow-x-clip transition-all duration-300">
+      {/* Main App Body - Generous bottom clearance so floating emblem & scroll controls never overlap footer navigation across Slots 1-60 */}
+ <main className={`flex-1 w-full max-w-full mx-auto px-2 xs:px-3 sm:px-4 py-2 sm:py-4 overflow-x-clip transition-all duration-300 ${currentView === 'daily' ? 'pb-24 sm:pb-24' : 'pb-36 sm:pb-36'}`}>
         {children}
-      </main>
+ </main>
 
       {/* Global Sacred In-App Notification Banner (visible across all views & modals) */}
-      <AnimatePresence>
+ <AnimatePresence>
         {inAppNotification && (
-          <motion.div
+ <motion.div
             key={inAppNotification.id}
             initial={{ opacity: 0, y: -24, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -3293,31 +3340,31 @@ export const Layout: React.FC<LayoutProps> = ({
             }}
             className="fixed top-[max(0.75rem,env(safe-area-inset-top))] left-1/2 -translate-x-1/2 z-[10060] w-[calc(100%-1.5rem)] max-w-md border-2 rounded-2xl shadow-2xl p-3.5 flex items-start gap-3 print:hidden"
           >
-            <div
+ <div
               className="w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0 shadow-xs mt-0.5"
               style={{ backgroundColor: theme.sacredMaroon }}
             >
-              <Bell className="w-4 h-4" />
-            </div>
-            <div className="min-w-0 flex-1 space-y-0.5">
-              <div className="flex items-center justify-between gap-2">
-                <p
+ <Bell className="w-4 h-4" />
+ </div>
+ <div className="min-w-0 flex-1 space-y-0.5">
+ <div className="flex items-center justify-between gap-2">
+ <p
                   className="text-xs font-black font-serif leading-snug truncate"
                   style={{ color: theme.sacredMaroon }}
                 >
                   {inAppNotification.title}
-                </p>
+ </p>
                 {inAppNotification.timeLabel && (
-                  <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-200 shrink-0">
+ <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-200 shrink-0">
                     {inAppNotification.timeLabel}
-                  </span>
+ </span>
                 )}
-              </div>
-              <p className="text-xs font-serif opacity-90 leading-snug">
+ </div>
+ <p className="text-xs font-serif opacity-90 leading-snug">
                 {inAppNotification.body}
-              </p>
-            </div>
-            <button
+ </p>
+ </div>
+ <button
               type="button"
               onClick={() => {
                 if (inAppNotifTimerRef.current) clearTimeout(inAppNotifTimerRef.current);
@@ -3326,43 +3373,43 @@ export const Layout: React.FC<LayoutProps> = ({
               className="p-1 rounded-lg opacity-65 hover:opacity-100 hover:bg-black/5 cursor-pointer shrink-0"
               aria-label="Close notification"
             >
-              <X className="w-4 h-4" />
-            </button>
-          </motion.div>
+ <X className="w-4 h-4" />
+ </button>
+ </motion.div>
         )}
-      </AnimatePresence>
+ </AnimatePresence>
 
       {/* Non-intrusive Clipboard Confirmation Banner after Share App click */}
       {shareFallbackBanner && (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[120] w-[calc(100%-2rem)] max-w-md bg-[#FFFDF9] dark:bg-stone-900 border-2 border-amber-600 shadow-2xl rounded-2xl p-3.5 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
-            <p className="text-xs sm:text-sm font-serif font-bold text-stone-900 dark:text-amber-100 leading-snug">
+ <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[120] w-[calc(100%-2rem)] max-w-md bg-[#FFFDF9] dark:bg-stone-900 border-2 border-amber-600 shadow-2xl rounded-2xl p-3.5 flex items-center justify-between gap-3">
+ <div className="flex items-center gap-2.5 min-w-0">
+ <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+ <p className="text-xs sm:text-sm font-serif font-bold text-stone-900 dark:text-amber-100 leading-snug">
               {language === 'pb'
                 ? 'ਸੱਦਾ ਸੁਨੇਹਾ ਤੇ ਲਿੰਕ ਕਾਪੀ ਹੋ ਗਿਆ!'
                 : language === 'en'
                 ? 'App link & message copied!'
                 : 'पावन निमंत्रण संदेश व लाइव लिंक कॉपी हो गया!'}
-            </p>
-          </div>
-          <div className="flex items-center gap-1.5 shrink-0">
-            <button
+ </p>
+ </div>
+ <div className="flex items-center gap-1.5 shrink-0">
+ <button
               type="button"
               onClick={() => setShareFallbackBanner(null)}
               className="p-1.5 rounded-lg text-stone-500 hover:bg-black/5 cursor-pointer"
               aria-label="Close notification"
             >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
+ <X className="w-4 h-4" />
+ </button>
+ </div>
+ </div>
       )}
 
 
 
       {/* Natural Bottom Sacred Footer - Hidden in Full-Screen Reading Mode (except Home) & Nitnem Gutka View */}
       {(!isFullscreen || currentView === 'daily') && !effectiveZenMode && currentView !== 'nitnem-gutka' && (
-        <footer
+ <footer
           id="sacred-foot-bar"
           style={{
             backgroundColor: globalWallpaper
@@ -3372,10 +3419,10 @@ export const Layout: React.FC<LayoutProps> = ({
           }}
           className={`w-full border-t select-none print:hidden mt-auto ${globalWallpaper ? 'backdrop-blur-md' : ''}`}
         >
-          <div className="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+ <div className="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
             {/* Left: Quick Dhun Audio ("सत्यनाम पावन धुन") directly above Bottom Sticky Bar */}
-            <div className="flex items-center gap-1.5">
-              <button
+ <div className="flex items-center gap-1.5">
+ <button
                 id="footbar-dhun-toggle"
                 type="button"
                 onClick={onToggleDhun}
@@ -3400,82 +3447,82 @@ export const Layout: React.FC<LayoutProps> = ({
                 }
               >
                 {isDhunPlaying ? <Volume2 size={13} /> : <VolumeX size={13} />}
-                <span>{t.dhunTitle}</span>
-              </button>
-            </div>
+ <span>{t.dhunTitle}</span>
+ </button>
+ </div>
 
-            <span className="text-xs sm:text-sm font-black font-serif tracking-wide opacity-80" style={{ color: theme.sacredMaroon }}>
+ <span className="text-xs sm:text-sm font-black font-serif tracking-wide opacity-80" style={{ color: theme.sacredMaroon }}>
               साहेब वर्ल्ड • Saheb World
-            </span>
-          </div>
+ </span>
+ </div>
 
         {/* Footbar Branding Details in Page Flow (No duplicate Saheb Bandagi line) */}
-        <div 
+ <div 
           style={{ color: theme.sacredMaroon, backgroundColor: 'rgba(0,0,0,0.03)' }}
           className="w-full text-center py-2.5 px-4 border-t border-black/5 dark:border-white/5"
         >
-          <p className="w-full max-w-full mx-auto px-1 text-[0.6875rem] sm:text-xs font-black tracking-normal opacity-75 font-serif whitespace-normal break-words leading-relaxed">
+ <p className="w-full max-w-full mx-auto px-1 text-[0.6875rem] sm:text-xs font-black tracking-normal opacity-75 font-serif whitespace-normal break-words leading-relaxed">
             {t?.footerDescription || ''}
-          </p>
-          <div
+ </p>
+ <div
             style={{ color: theme.textMuted }}
             className="text-[0.625rem] sm:text-xs font-serif flex items-center justify-center gap-2 pt-1.5 flex-wrap"
           >
-            <span className="font-black text-amber-900 dark:text-amber-200 tracking-wide">साहेब वर्ल्ड • Saheb World</span>
-            <span className="opacity-40 select-none">•</span>
-            <span className="font-bold tracking-tighter uppercase font-sans text-[0.5625rem] opacity-75">{t.pwaTag}</span>
-            <span className="opacity-40 select-none">•</span>
-            <button
+ <span className="font-black text-amber-900 dark:text-amber-200 tracking-wide">साहेब वर्ल्ड • Saheb World</span>
+ <span className="opacity-40 select-none">•</span>
+ <span className="font-bold tracking-tighter uppercase font-sans text-[0.5625rem] opacity-75">{t.pwaTag}</span>
+ <span className="opacity-40 select-none">•</span>
+ <button
               type="button"
               onClick={onOpenSettings}
               className="cursor-pointer hover:underline font-bold text-amber-900 dark:text-amber-400 text-[0.5625rem] font-sans"
             >
               {t.themeLanguageSettings}
-            </button>
-            <span className="opacity-40 select-none">•</span>
-            <button
+ </button>
+ <span className="opacity-40 select-none">•</span>
+ <button
               id="footer-user-guide-btn"
               type="button"
               onClick={() => setAboutModalSection('guide')}
               className="cursor-pointer hover:underline font-bold text-amber-900 dark:text-amber-400 text-[0.5625rem] font-sans"
             >
               {language === 'pb' ? 'ਮਾਰਗਦਰਸ਼ਿਕਾ (User Guide)' : language === 'en' ? 'User Guide' : 'उपयोगकर्ता मार्गदर्शिका (User Guide)'}
-            </button>
-            <span className="opacity-40 select-none">•</span>
-            <button
+ </button>
+ <span className="opacity-40 select-none">•</span>
+ <button
               id="footer-about-us-btn"
               type="button"
               onClick={() => setAboutModalSection('about')}
               className="cursor-pointer hover:underline font-bold text-amber-900 dark:text-amber-400 text-[0.5625rem] font-sans"
             >
               {language === 'pb' ? 'ਸਾਡੇ ਬਾਰੇ (About Us)' : language === 'en' ? 'About Us' : 'हमारे बारे में (About Us)'}
-            </button>
-            <span className="opacity-40 select-none">•</span>
-            <button
+ </button>
+ <span className="opacity-40 select-none">•</span>
+ <button
               id="footer-disclaimer-btn"
               type="button"
               onClick={() => setAboutModalSection('disclaimer')}
               className="cursor-pointer hover:underline font-bold text-amber-900 dark:text-amber-400 text-[0.5625rem] font-sans"
             >
               {language === 'pb' ? 'ਅਸਵੀਕਾਰਤਾ (Disclaimer)' : language === 'en' ? 'Disclaimer' : 'अस्वीकरण (Disclaimer)'}
-            </button>
-            <span className="opacity-40 select-none">•</span>
-            <button
+ </button>
+ <span className="opacity-40 select-none">•</span>
+ <button
               id="footer-privacy-policy-btn"
               type="button"
               onClick={() => setAboutModalSection('privacy')}
               className="cursor-pointer hover:underline font-bold text-amber-900 dark:text-amber-400 text-[0.5625rem] font-sans"
             >
               {language === 'pb' ? 'ਗੋਪਨੀਯਤਾ ਨੀਤੀ (Privacy Policy)' : language === 'en' ? 'Privacy Policy' : 'गोपनीयता नीति (Privacy Policy)'}
-            </button>
-          </div>
-        </div>
-      </footer>
+ </button>
+ </div>
+ </div>
+ </footer>
       )}
 
       {/* 🧭 Compact, Movable Floating Scroll Up/Down Control */}
       {showScrollControls && !effectiveZenMode && (
-        <aside
+ <aside
           id="floating-quick-scroll-pill"
           ref={(node) => {
             scrollPillDrag.elementRef.current = node;
@@ -3526,7 +3573,11 @@ export const Layout: React.FC<LayoutProps> = ({
               : {}),
           }}
           className={`fixed z-[45] flex flex-col items-center gap-0.5 p-0.5 rounded-full border-[1.5px] shadow-xl select-none print:hidden touch-none ${
-            scrollPillDrag.position ? '' : 'bottom-[108px] right-2.5 sm:right-3.5'
+            scrollPillDrag.position
+              ? ''
+              : currentView === 'nitnem-gutka'
+              ? 'bottom-[112px] sm:bottom-[116px] right-2.5 sm:right-3.5'
+              : 'bottom-14 right-2.5 sm:right-3.5'
           } ${scrollPillDrag.isDragging ? 'cursor-grabbing ring-2 ring-amber-300/80 scale-105 opacity-95' : 'cursor-grab opacity-90 hover:opacity-100'}`}
           title={
             language === 'pb'
@@ -3537,14 +3588,14 @@ export const Layout: React.FC<LayoutProps> = ({
           }
         >
           {/* Tiny visual grip dots */}
-          <div className="flex items-center justify-center gap-[2px] pt-1 pb-0.5 pointer-events-none" aria-hidden="true">
-            <span className="w-[3px] h-[3px] rounded-full bg-amber-300/80" />
-            <span className="w-[3px] h-[3px] rounded-full bg-amber-300/80" />
-            <span className="w-[3px] h-[3px] rounded-full bg-amber-300/80" />
-          </div>
+ <div className="flex items-center justify-center gap-[2px] pt-1 pb-0.5 pointer-events-none" aria-hidden="true">
+ <span className="w-[3px] h-[3px] rounded-full bg-amber-300/80" />
+ <span className="w-[3px] h-[3px] rounded-full bg-amber-300/80" />
+ <span className="w-[3px] h-[3px] rounded-full bg-amber-300/80" />
+ </div>
 
           {/* Scroll Up Button - Compact 32x32, Tap for Glide / Double-tap for Top */}
-          <button
+ <button
             type="button"
             onPointerDown={() => {
               isLongPressingRef.current = false;
@@ -3601,12 +3652,12 @@ export const Layout: React.FC<LayoutProps> = ({
             }
             aria-label="Scroll Up"
           >
-            <ChevronUp size={15} strokeWidth={2.8} className="shrink-0" />
-          </button>
+ <ChevronUp size={15} strokeWidth={2.8} className="shrink-0" />
+ </button>
 
           {/* Active Glide Center Pause Button */}
           {continuousScrollDir !== null && (
-            <button
+ <button
               type="button"
               onClick={() => {
                 if (scrollPillDrag.consumeSuppressedClick()) return;
@@ -3622,14 +3673,14 @@ export const Layout: React.FC<LayoutProps> = ({
               }
               aria-label="Pause Auto-Scroll"
             >
-              <Pause size={13} strokeWidth={3} className="fill-stone-950 text-stone-950" />
-            </button>
+ <Pause size={13} strokeWidth={3} className="fill-stone-950 text-stone-950" />
+ </button>
           )}
 
-          <div className="w-3.5 h-[1px] bg-amber-400/50 pointer-events-none" />
+ <div className="w-3.5 h-[1px] bg-amber-400/50 pointer-events-none" />
 
           {/* Scroll Down Button - Compact 32x32, Tap for Glide / Double-tap for Bottom */}
-          <button
+ <button
             type="button"
             onPointerDown={() => {
               isLongPressingRef.current = false;
@@ -3686,44 +3737,44 @@ export const Layout: React.FC<LayoutProps> = ({
             }
             aria-label="Scroll Down"
           >
-            <ChevronDown size={15} strokeWidth={2.8} className="shrink-0" />
-          </button>
-        </aside>
+ <ChevronDown size={15} strokeWidth={2.8} className="shrink-0" />
+ </button>
+ </aside>
       )}
 
       {/* 🎵 Persistent Background Mini-Player for Peaceful Navigation */}
-      <AnimatePresence>
+ <AnimatePresence>
         {(anyAudioPlaying || isDhunPlaying) && currentView !== 'dhun' && !effectiveZenMode && (
-          <motion.div
+ <motion.div
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 20, opacity: 0 }}
             className="fixed bottom-11 inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-[46] max-w-md w-[calc(100%-1.5rem)] sm:w-auto sm:min-w-[340px] px-3.5 py-2 rounded-2xl border border-amber-500/60 bg-stone-900/95 text-amber-100 shadow-2xl backdrop-blur-md flex items-center justify-between gap-3 select-none"
           >
-            <div 
+ <div 
               onClick={() => handleNavClick('dhun')}
               className="flex items-center gap-2.5 min-w-0 cursor-pointer group flex-1"
             >
-              <div className="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-400/50 flex items-center justify-center shrink-0">
-                <Volume2 className="w-4 h-4 text-amber-400 animate-pulse" />
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping shrink-0" />
-                  <p className="text-xs font-serif font-black text-amber-200 truncate">
+ <div className="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-400/50 flex items-center justify-center shrink-0">
+ <Volume2 className="w-4 h-4 text-amber-400 animate-pulse" />
+ </div>
+ <div className="min-w-0">
+ <div className="flex items-center gap-1.5">
+ <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping shrink-0" />
+ <p className="text-xs font-serif font-black text-amber-200 truncate">
                     {satyanaamDhwaniEngine.getIsPlaying()
                       ? (language === 'pb' ? 'ਸਤਯਨਾਮ ਧੁਨੀ ਤੇ ਧਿਆਨ' : language === 'en' ? 'Satyanaam Dhwani & Meditation' : 'सत्यनाम ध्वनि एवं ध्यान')
                       : (activeAudioTitle || t.dhunTitle)}
-                  </p>
-                </div>
-                <p className="text-[10px] text-amber-300/70 font-sans truncate">
+ </p>
+ </div>
+ <p className="text-[10px] text-amber-300/70 font-sans truncate">
                   {language === 'pb' ? 'ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਚੱਲ ਰਿਹਾ ਹੈ • ਟੈਪ ਕਰੋ' : language === 'en' ? 'Playing in background • Tap to open' : 'पृष्ठभूमि में पावन गुंजन • देखने हेतु टैप करें'}
-                </p>
-              </div>
-            </div>
+ </p>
+ </div>
+ </div>
 
-            <div className="flex items-center gap-1.5 shrink-0">
-              <button
+ <div className="flex items-center gap-1.5 shrink-0">
+ <button
                 type="button"
                 onClick={() => {
                   sacredHaptics.lightTap();
@@ -3741,18 +3792,18 @@ export const Layout: React.FC<LayoutProps> = ({
                 title={language === 'pb' ? 'ਰੋਕੋ' : language === 'en' ? 'Pause' : 'विश्राम दें'}
                 aria-label="Pause audio"
               >
-                <Pause className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </motion.div>
+ <Pause className="w-3.5 h-3.5" />
+ </button>
+ </div>
+ </motion.div>
         )}
-      </AnimatePresence>
+ </AnimatePresence>
 
       {/* Floating Movable Quick-Access 100% Offline Saheb Assistant Official Golden Emblem Button */}
       {!effectiveZenMode &&
         currentView !== 'nature-wallpaper' &&
         currentView !== 'vani-card-maker' && (
-        <button
+ <button
           id="floating-saheb-assistant-btn"
           ref={(node) => {
             assistantDrag.elementRef.current = node;
@@ -3808,24 +3859,8 @@ export const Layout: React.FC<LayoutProps> = ({
             assistantDrag.position
               ? ''
               : `left-3 sm:left-5 ${
-                  [
-                    'nitnem-gutka',
-                    'grantha',
-                    'sggs-kabir',
-                    'swadhyay',
-                    'ulatvasi',
-                    'bhajan',
-                    'daily-sakhi',
-                    'kabir-sagar',
-                    'bijak',
-                    'sakhi-sangrah',
-                    'granthavali',
-                    'shabdawali',
-                    'amritvani',
-                    'vairagya-chetawani',
-                    'santo-shabdai',
-                  ].includes(currentView)
-                    ? 'bottom-[104px] sm:bottom-[108px]'
+                  currentView === 'nitnem-gutka'
+                    ? 'bottom-[112px] sm:bottom-[116px]'
                     : 'bottom-14'
                 }`
           } ${assistantDrag.isDragging ? 'cursor-grabbing ring-2 ring-amber-300/80 scale-105' : 'cursor-grab hover:scale-105 active:scale-95'}`}
@@ -3838,7 +3873,7 @@ export const Layout: React.FC<LayoutProps> = ({
           }
           aria-label="Saheb Assistant"
         >
-          <img
+ <img
             src="/images/saheb_world_logo_main.webp"
             onError={(e) => {
               e.currentTarget.src = '/pwa-maskable-512x512.webp';
@@ -3847,17 +3882,17 @@ export const Layout: React.FC<LayoutProps> = ({
             draggable={false}
             className="w-full h-full object-cover scale-[1.03] pointer-events-none select-none"
           />
-        </button>
+ </button>
       )}
 
       {/* Simplified Public PWA Install App Modal */}
-      <AnimatePresence>
+ <AnimatePresence>
         {showInstallModal && !pwaStandalone && (
-          <div
+ <div
             className="saheb-modal-backdrop z-[9999] bg-black/70 backdrop-blur-md animate-fade-in"
             onClick={() => setShowInstallModal(false)}
           >
-            <motion.div
+ <motion.div
               initial={{ scale: 0.92, opacity: 0, y: 18 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.92, opacity: 0, y: 18 }}
@@ -3872,7 +3907,7 @@ export const Layout: React.FC<LayoutProps> = ({
               aria-label="Install Saheb World App"
             >
               {/* Modal Header */}
-              <div
+ <div
                 style={{
                   backgroundColor: theme.buttonPrimaryBg,
                   color: theme.buttonPrimaryText,
@@ -3880,9 +3915,9 @@ export const Layout: React.FC<LayoutProps> = ({
                 }}
                 className="px-4 py-3 flex items-center justify-between gap-3 border-b shrink-0"
               >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <Smartphone className="w-5 h-5 shrink-0" />
-                  <h3
+ <div className="flex items-center gap-2.5 min-w-0">
+ <Smartphone className="w-5 h-5 shrink-0" />
+ <h3
                     className="text-sm sm:text-base font-black font-serif tracking-wide leading-tight truncate"
                     style={{ color: theme.buttonPrimaryText }}
                   >
@@ -3891,33 +3926,33 @@ export const Layout: React.FC<LayoutProps> = ({
                       : language === 'en'
                       ? 'Install App — Saheb World'
                       : 'ऐप इंस्टॉल करें — साहेब वर्ल्ड'}
-                  </h3>
-                </div>
-                <button
+ </h3>
+ </div>
+ <button
                   type="button"
                   onClick={() => setShowInstallModal(false)}
                   className="min-w-[40px] min-h-[40px] rounded-full hover:bg-black/15 flex items-center justify-center transition cursor-pointer shrink-0"
                   aria-label="Close Install Modal"
                 >
-                  <X className="w-5 h-5" style={{ color: theme.buttonPrimaryText }} />
-                </button>
-              </div>
+ <X className="w-5 h-5" style={{ color: theme.buttonPrimaryText }} />
+ </button>
+ </div>
 
               {/* Modal Body */}
-              <div className="saheb-modal-body space-y-4 text-left">
+ <div className="saheb-modal-body space-y-4 text-left">
                 {installFeedbackToast && (
-                  <motion.div
+ <motion.div
                     initial={{ opacity: 0, y: -8 }}
                     animate={{ opacity: 1, y: 0 }}
                     className="p-3 rounded-2xl bg-emerald-500/15 border-2 border-emerald-500/40 text-emerald-950 dark:text-emerald-200 text-xs font-bold text-center flex items-center justify-center gap-2 shadow-sm"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span className="whitespace-pre-line">{installFeedbackToast}</span>
-                  </motion.div>
+ <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+ <span className="whitespace-pre-line">{installFeedbackToast}</span>
+ </motion.div>
                 )}
 
                 {/* Authentic Golden Saheb World App Card */}
-                <div
+ <div
                   style={{
                     backgroundColor: theme.mode === 'mystic_dark' ? '#18130E' : theme.stepActiveBg,
                     borderColor: theme.mode === 'mystic_dark' ? '#F59E0B' : theme.accentGold,
@@ -3925,9 +3960,9 @@ export const Layout: React.FC<LayoutProps> = ({
                   className="p-4 sm:p-5 rounded-2xl border-2 text-center shadow-sm space-y-4"
                 >
                   {/* Golden App Icon */}
-                  <div className="flex flex-col items-center justify-center gap-2">
-                    <div className="w-20 h-20 rounded-[22px] overflow-hidden border-2 border-amber-500/60 bg-[#FAF4E6] shadow-lg flex items-center justify-center">
-                      <img
+ <div className="flex flex-col items-center justify-center gap-2">
+ <div className="w-20 h-20 rounded-[22px] overflow-hidden border-2 border-amber-500/60 bg-[#FAF4E6] shadow-lg flex items-center justify-center">
+ <img
                         src="/images/saheb_world_logo_main.webp"
                         onError={(e) => {
                           e.currentTarget.src = '/pwa-maskable-512x512.webp';
@@ -3935,9 +3970,9 @@ export const Layout: React.FC<LayoutProps> = ({
                         alt="Saheb World App Icon"
                         className="w-full h-full object-cover scale-[1.03]"
                       />
-                    </div>
-                    <div className="space-y-1">
-                      <h4
+ </div>
+ <div className="space-y-1">
+ <h4
                         className="text-base sm:text-lg font-black font-serif leading-snug"
                         style={{ color: theme.mode === 'mystic_dark' ? '#FFFDF7' : theme.sacredMaroon }}
                       >
@@ -3946,19 +3981,19 @@ export const Layout: React.FC<LayoutProps> = ({
                           : language === 'en'
                           ? 'Saheb World — Satguru Kabir Swadhyay'
                           : 'साहेब वर्ल्ड — सतगुरु कबीर स्वाध्याय'}
-                      </h4>
-                      <p className="text-xs sm:text-[13px] font-serif font-semibold text-amber-800 dark:text-amber-300 leading-relaxed">
+ </h4>
+ <p className="text-xs sm:text-[13px] font-serif font-semibold text-amber-800 dark:text-amber-300 leading-relaxed">
                         {language === 'pb'
                           ? '100% ਆਫਲਾਈਨ • ਅਧਿਆਤਮਕ ਸਵਾਧਿਆਇ'
                           : language === 'en'
                           ? '100% Offline • Spiritual Swadhyay'
                           : '100% ऑफ़लाइन • आध्यात्मिक स्वाध्याय'}
-                      </p>
-                    </div>
-                  </div>
+ </p>
+ </div>
+ </div>
 
-                  <div className="pt-1 space-y-2.5">
-                    <button
+ <div className="pt-1 space-y-2.5">
+ <button
                       type="button"
                       id="modal-instant-install-btn"
                       onClick={handleModalInstantInstall}
@@ -3968,7 +4003,7 @@ export const Layout: React.FC<LayoutProps> = ({
                       }}
                       className="w-full min-h-[48px] py-3.5 px-4 rounded-xl font-black font-serif text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg hover:brightness-105 active:scale-[0.98] transition cursor-pointer"
                     >
-                      <img
+ <img
                         src="/images/saheb_world_logo_main.webp"
                         onError={(e) => {
                           e.currentTarget.src = '/pwa-maskable-512x512.webp';
@@ -3977,18 +4012,18 @@ export const Layout: React.FC<LayoutProps> = ({
                         aria-hidden="true"
                         className="w-5 h-5 rounded-full object-cover shrink-0 bg-[#FAF4E6]"
                       />
-                      <span>
+ <span>
                         {language === 'pb'
                           ? 'ਐਪ ਇੰਸਟਾਲ ਕਰੋ'
                           : language === 'en'
                           ? 'Install App'
                           : 'ऐप इंस्टॉल करें'}
-                      </span>
-                    </button>
+ </span>
+ </button>
 
                     {isIOSDevice && (
-                      <div className="p-3 rounded-xl border border-amber-500/40 bg-amber-500/10 text-left space-y-1">
-                        <p
+ <div className="p-3 rounded-xl border border-amber-500/40 bg-amber-500/10 text-left space-y-1">
+ <p
                           className="text-xs font-serif font-bold leading-relaxed"
                           style={{ color: theme.mode === 'mystic_dark' ? '#FDE68A' : theme.sacredMaroon }}
                         >
@@ -3997,8 +4032,8 @@ export const Layout: React.FC<LayoutProps> = ({
                             : language === 'en'
                             ? '2 Steps on iPhone / iPad (Safari):'
                             : 'iPhone / iPad (Safari) पर २ सरल चरण:'}
-                        </p>
-                        <p
+ </p>
+ <p
                           className="text-xs font-serif font-semibold leading-relaxed"
                           style={{ color: theme.mode === 'mystic_dark' ? '#FDE68A' : theme.textSecondary }}
                         >
@@ -4007,20 +4042,20 @@ export const Layout: React.FC<LayoutProps> = ({
                             : language === 'en'
                             ? '1. Tap the Safari Share (↑) button\n2. Choose "Add to Home Screen"'
                             : '1. Safari में नीचे Share (↑) बटन दबाएं\n2. "Add to Home Screen" चुनें'}
-                        </p>
-                      </div>
+ </p>
+ </div>
                     )}
 
                     {installGuideMessage && !isIOSDevice && (
-                      <div className="p-3 rounded-xl border border-amber-500/40 bg-amber-500/10 text-left space-y-2">
-                        <p
+ <div className="p-3 rounded-xl border border-amber-500/40 bg-amber-500/10 text-left space-y-2">
+ <p
                           className="text-xs font-serif font-semibold leading-relaxed whitespace-pre-line"
                           style={{ color: theme.mode === 'mystic_dark' ? '#FDE68A' : theme.sacredMaroon }}
                         >
                           {installGuideMessage}
-                        </p>
+ </p>
                         {isRunningInIframe && (
-                          <a
+ <a
                             href={isAndroidDevice ? getAndroidChromeIntentUrl() : getInstallHandoffUrl()}
                             target="_blank"
                             rel="noopener noreferrer"
@@ -4030,105 +4065,105 @@ export const Layout: React.FC<LayoutProps> = ({
                             }}
                             className="w-full min-h-[40px] py-2 px-3 rounded-lg font-bold font-serif text-xs flex items-center justify-center gap-1.5 shadow-sm no-underline hover:brightness-105 transition"
                           >
-                            <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                            <span>
+ <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+ <span>
                               {language === 'pb'
                                 ? 'ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਖੋਲ੍ਹ ਕੇ ਇੰਸਟਾਲ ਕਰੋ'
                                 : language === 'en'
                                 ? 'Open in Browser to Install'
                                 : 'ब्राउज़र में खोलकर इंस्टॉल करें'}
-                            </span>
-                          </a>
+ </span>
+ </a>
                         )}
-                      </div>
+ </div>
                     )}
-                  </div>
-                </div>
-              </div>
+ </div>
+ </div>
+ </div>
 
               {/* Modal Footer */}
-              <div className="p-3 bg-gray-100 dark:bg-zinc-800/80 border-t border-gray-200 dark:border-zinc-700 text-center shrink-0">
-                <button
+ <div className="p-3 bg-gray-100 dark:bg-zinc-800/80 border-t border-gray-200 dark:border-zinc-700 text-center shrink-0">
+ <button
                   type="button"
                   onClick={() => setShowInstallModal(false)}
                   className="px-6 py-2 rounded-xl bg-gray-200 dark:bg-zinc-700 hover:bg-gray-300 transition text-xs font-bold cursor-pointer"
                 >
                   {language === 'pb' ? 'ਬੰਦ ਕਰੋ' : language === 'en' ? 'Close' : 'बंद करें'}
-                </button>
-              </div>
-            </motion.div>
-          </div>
+ </button>
+ </div>
+ </motion.div>
+ </div>
         )}
-      </AnimatePresence>
+ </AnimatePresence>
 
       {/* Top-level Toast for Install Feedback outside Modal */}
       {!showInstallModal && installFeedbackToast && (
-        <div className="fixed bottom-14 left-1/2 -translate-x-1/2 z-[170] w-[calc(100%-2rem)] max-w-md bg-[#FFFDF9] dark:bg-stone-900 border-2 border-amber-600 shadow-2xl rounded-2xl p-3.5 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
-            <p className="text-xs sm:text-sm font-serif font-bold text-stone-900 dark:text-amber-100 leading-snug whitespace-pre-line">
+ <div className="fixed bottom-14 left-1/2 -translate-x-1/2 z-[170] w-[calc(100%-2rem)] max-w-md bg-[#FFFDF9] dark:bg-stone-900 border-2 border-amber-600 shadow-2xl rounded-2xl p-3.5 flex items-center justify-between gap-3">
+ <div className="flex items-center gap-2.5 min-w-0">
+ <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+ <p className="text-xs sm:text-sm font-serif font-bold text-stone-900 dark:text-amber-100 leading-snug whitespace-pre-line">
               {installFeedbackToast}
-            </p>
-          </div>
-          <button
+ </p>
+ </div>
+ <button
             type="button"
             onClick={() => setInstallFeedbackToast(null)}
             className="p-1.5 rounded-lg text-stone-500 hover:bg-black/5 cursor-pointer shrink-0"
             aria-label="Close notification"
           >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
+ <X className="w-4 h-4" />
+ </button>
+ </div>
       )}
 
       {/* Separate About Us or Disclaimer Modal */}
       {aboutModalSection !== null && (
-        <Suspense fallback={null}>
-          <AboutDisclaimerModal
+ <Suspense fallback={null}>
+ <AboutDisclaimerModal
             isOpen={true}
             onClose={() => setAboutModalSection(null)}
             language={language}
             onSelectLanguage={onSelectLanguage}
             section={aboutModalSection || 'about'}
           />
-        </Suspense>
+ </Suspense>
       )}
 
       {/* Share App & Paavan QR Code Modal */}
       {showShareAppModal && (
-        <Suspense fallback={null}>
-          <ShareAppModal
+ <Suspense fallback={null}>
+ <ShareAppModal
             isOpen={true}
             onClose={() => setShowShareAppModal(false)}
             language={language}
           />
-        </Suspense>
+ </Suspense>
       )}
 
       {/* 100% Offline Saheb Swadhyay Assistant Modal */}
       {showSahebAssistantModal && (
-        <Suspense fallback={null}>
-          <SahebAssistantModal
+ <Suspense fallback={null}>
+ <SahebAssistantModal
             isOpen={true}
             onClose={() => setShowSahebAssistantModal(false)}
             language={language}
             onOpenSakhiSwadhyay={onOpenSakhiSwadhyay}
             onNavigateView={handleNavClick}
           />
-        </Suspense>
+ </Suspense>
       )}
 
       {/* RATE SAHEB WORLD MODAL */}
-      <AnimatePresence>
+ <AnimatePresence>
         {showRateModal && (
-          <div
+ <div
             className="saheb-modal-backdrop z-[150] bg-black/60 backdrop-blur-xs animate-fadeIn"
             onClick={() => {
               setShowRateModal(false);
               setRatingGiven(false);
             }}
           >
-            <motion.div 
+ <motion.div 
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
@@ -4136,42 +4171,42 @@ export const Layout: React.FC<LayoutProps> = ({
               style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
               className="saheb-modal-dialog border-2 shadow-2xl text-center"
             >
-              <div className="saheb-modal-body space-y-4">
-                <div className="w-14 h-14 mx-auto rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-600">
-                  <Star className="w-7 h-7 fill-amber-500 text-amber-500" />
-                </div>
+ <div className="saheb-modal-body space-y-4">
+ <div className="w-14 h-14 mx-auto rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-600">
+ <Star className="w-7 h-7 fill-amber-500 text-amber-500" />
+ </div>
 
-                <div className="space-y-1">
-                  <h3 className="text-xl font-black font-serif text-amber-900 dark:text-amber-200">
+ <div className="space-y-1">
+ <h3 className="text-xl font-black font-serif text-amber-900 dark:text-amber-200">
                     {language === 'pb' ? 'ਸਾਹੇਬ ਵਰਲਡ ਨੂੰ ਰੇਟ ਕਰੋ' : language === 'en' ? 'Rate Saheb World' : 'साहेब वर्ल्ड को रेट करें'}
-                  </h3>
-                  <p className="text-xs font-serif opacity-80" style={{ color: theme.textSecondary }}>
+ </h3>
+ <p className="text-xs font-serif opacity-80" style={{ color: theme.textSecondary }}>
                     {language === 'pb' ? 'ਤੁਹਾਡਾ ਅਧਿਆਤਮਿਕ ਅਨੁਭਵ ਸਾਡੇ ਲਈ ਅਨਮੋਲ ਹੈ।' : language === 'en' ? 'Your spiritual experience matters immensely to us.' : 'सतगुरु कबीर साहेब की वाणी से ओतप्रोत इस पावन सेवा को अपनी रेटिंग दें।'}
-                  </p>
-                </div>
+ </p>
+ </div>
 
                 {ratingGiven ? (
-                  <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 font-serif font-bold flex items-center justify-center gap-2">
-                    <CheckCircle2 className="w-5 h-5" />
-                    <span>{language === 'pb' ? 'ਧੰਨਵਾਦ! ਪਾਵਨ ਰੇਟਿੰਗ ਦਰਜ ਹੋ ਗਈ।' : language === 'en' ? 'Thank you for your rating!' : 'धन्यवाद! आपकी पावन रेटिंग दर्ज हो गई।'}</span>
-                  </div>
+ <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 font-serif font-bold flex items-center justify-center gap-2">
+ <CheckCircle2 className="w-5 h-5" />
+ <span>{language === 'pb' ? 'ਧੰਨਵਾਦ! ਪਾਵਨ ਰੇਟਿੰਗ ਦਰਜ ਹੋ ਗਈ।' : language === 'en' ? 'Thank you for your rating!' : 'धन्यवाद! आपकी पावन रेटिंग दर्ज हो गई।'}</span>
+ </div>
                 ) : (
-                  <div className="flex justify-center gap-2 py-2">
+ <div className="flex justify-center gap-2 py-2">
                     {[1, 2, 3, 4, 5].map((star) => (
-                      <button
+ <button
                         key={star}
                         onClick={() => setRatingGiven(true)}
                         className="p-2 hover:scale-125 transition-transform cursor-pointer text-amber-500"
                       >
-                        <Star className="w-8 h-8 fill-amber-500" />
-                      </button>
+ <Star className="w-8 h-8 fill-amber-500" />
+ </button>
                     ))}
-                  </div>
+ </div>
                 )}
-              </div>
+ </div>
 
-              <div className="px-4 py-3 border-t shrink-0" style={{ borderColor: theme.cardBorder }}>
-                <button
+ <div className="px-4 py-3 border-t shrink-0" style={{ borderColor: theme.cardBorder }}>
+ <button
                   type="button"
                   onClick={() => {
                     setShowRateModal(false);
@@ -4181,29 +4216,29 @@ export const Layout: React.FC<LayoutProps> = ({
                   style={{ borderColor: theme.cardBorder, color: theme.textPrimary }}
                 >
                   {language === 'pb' ? 'ਬੰਦ ਕਰੋ' : language === 'en' ? 'Close' : 'बंद करें'}
-                </button>
-              </div>
-            </motion.div>
-          </div>
+ </button>
+ </div>
+ </motion.div>
+ </div>
         )}
-      </AnimatePresence>
+ </AnimatePresence>
 
       {/* Language Diagnostics & Audit Modal */}
       {showLanguageDiagnostics && (
-        <Suspense fallback={null}>
-          <LanguageDiagnostics
+ <Suspense fallback={null}>
+ <LanguageDiagnostics
             isOpen={true}
             onClose={() => setShowLanguageDiagnostics(false)}
           />
-        </Suspense>
+ </Suspense>
       )}
 
       {/* 🎙️ Voice Command Response Toast */}
       {voiceToast && (
-        <div className="fixed top-20 left-1/2 transform -translate-x-1/2 z-[150] bg-[#8B2500] text-white px-5 py-2.5 rounded-2xl shadow-2xl border border-amber-400/35 backdrop-blur-md font-serif font-bold text-xs sm:text-sm animate-bounce flex items-center gap-2">
-          <Mic className="w-4 h-4 text-white animate-pulse" />
-          <span>{voiceToast}</span>
-        </div>
+ <div className="fixed top-20 left-1/2 transform -translate-x-1/2 z-[150] bg-[#8B2500] text-white px-5 py-2.5 rounded-2xl shadow-2xl border border-amber-400/35 backdrop-blur-md font-serif font-bold text-xs sm:text-sm animate-bounce flex items-center gap-2">
+ <Mic className="w-4 h-4 text-white animate-pulse" />
+ <span>{voiceToast}</span>
+ </div>
       )}
 
 
@@ -4213,25 +4248,25 @@ export const Layout: React.FC<LayoutProps> = ({
         !isAppInstalled &&
         !dismissedBottomInstallBar &&
         (isInstallable || (hasInstallIntent && !isIOSDevice)) && (
-          <div
+ <div
             role="region"
             aria-label="Install Saheb World App"
             className="fixed bottom-11 left-1/2 -translate-x-1/2 z-[160] w-[calc(100%-1.5rem)] max-w-md rounded-2xl border border-amber-500/45 bg-[#FFFDF9]/95 dark:bg-zinc-900/95 backdrop-blur-md shadow-xl px-3 py-2 flex items-center justify-between gap-2.5"
           >
-            <div className="flex items-center gap-2.5 min-w-0">
-              <img
+ <div className="flex items-center gap-2.5 min-w-0">
+ <img
                 src="/pwa-maskable-192x192.webp"
                 alt="Saheb World"
                 className="w-10 h-10 rounded-xl border border-amber-500/35 shrink-0 bg-[#FAF4E6] object-contain"
               />
-              <div className="min-w-0 text-left">
-                <p
+ <div className="min-w-0 text-left">
+ <p
                   className="text-xs sm:text-sm font-black font-serif truncate"
                   style={{ color: theme.mode === 'mystic_dark' ? '#FFFDF7' : theme.sacredMaroon }}
                 >
                   {language === 'pb' ? 'ਸਾਹੇਬ ਵਰਲਡ ਐਪ ਤਿਆਰ ਹੈ' : language === 'en' ? 'Saheb World App Ready' : 'साहेब वर्ल्ड ऐप तैयार है'}
-                </p>
-                <p
+ </p>
+ <p
                   className="text-[11px] font-serif truncate"
                   style={{ color: theme.mode === 'mystic_dark' ? '#FDE68A' : theme.textSecondary }}
                 >
@@ -4246,17 +4281,17 @@ export const Layout: React.FC<LayoutProps> = ({
                     : language === 'en'
                     ? 'Tap ⋮ -> Install App in Chrome'
                     : 'Chrome ⋮ मेनू से Install App चुनें'}
-                </p>
-              </div>
-            </div>
+ </p>
+ </div>
+ </div>
 
-            <div className="flex items-center gap-1 shrink-0">
-              <button
+ <div className="flex items-center gap-1 shrink-0">
+ <button
                 type="button"
                 onClick={handleInstallClick}
                 className="min-h-[44px] px-3 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-serif font-bold text-xs flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
               >
-                <img
+ <img
                   src="/images/saheb_world_logo_main.webp"
                   onError={(e) => {
                     e.currentTarget.src = '/pwa-maskable-512x512.webp';
@@ -4265,9 +4300,9 @@ export const Layout: React.FC<LayoutProps> = ({
                   aria-hidden="true"
                   className="w-4 h-4 rounded-full object-cover shrink-0 bg-[#FAF4E6]"
                 />
-                <span>{language === 'pb' ? 'ਇੰਸਟਾਲ' : language === 'en' ? 'Install' : 'इनस्टॉल'}</span>
-              </button>
-              <button
+ <span>{language === 'pb' ? 'ਇੰਸਟਾਲ' : language === 'en' ? 'Install' : 'इनस्टॉल'}</span>
+ </button>
+ <button
                 type="button"
                 aria-label="Dismiss install banner"
                 onClick={() => {
@@ -4281,17 +4316,17 @@ export const Layout: React.FC<LayoutProps> = ({
                 className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
                 style={{ color: theme.textSecondary }}
               >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
+ <X className="w-4 h-4" />
+ </button>
+ </div>
+ </div>
         )}
 
       {/* Saheb World Trilingual Exit Confirmation Modal */}
-      <AnimatePresence>
+ <AnimatePresence>
         {showExitConfirmModal && (
-          <div className="saheb-modal-backdrop saheb-modal-top bg-black/60 backdrop-blur-sm animate-fadeIn">
-            <motion.div
+ <div className="saheb-modal-backdrop saheb-modal-top bg-black/60 backdrop-blur-sm animate-fadeIn">
+ <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
@@ -4301,15 +4336,15 @@ export const Layout: React.FC<LayoutProps> = ({
               }}
               className="saheb-modal-dialog max-w-sm rounded-3xl border-2 p-6 shadow-2xl text-center space-y-5 overflow-y-auto"
             >
-              <div className="w-14 h-14 mx-auto rounded-full bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-2xl shadow-sm">
-                🕊️
-              </div>
+ <div className="w-14 h-14 mx-auto rounded-full bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-700 dark:text-amber-300 shadow-sm">
+ <Feather className="w-6 h-6" />
+ </div>
 
-              <div className="space-y-2">
-                <div className="flex justify-center pb-1">
-                  <SatyanaamBanner language={language} size="sm" color={isDarkMode ? '#FDE68A' : '#B45309'} />
-                </div>
-                <h3
+ <div className="space-y-2">
+ <div className="flex justify-center pb-1">
+ <SatyanaamBanner language={language} size="sm" color={isDarkMode ? '#FDE68A' : '#B45309'} />
+ </div>
+ <h3
                   style={{ color: theme.sacredMaroon }}
                   className="text-base sm:text-lg font-serif font-black leading-snug"
                 >
@@ -4318,18 +4353,18 @@ export const Layout: React.FC<LayoutProps> = ({
                     : language === 'en'
                     ? 'Do you want to exit Saheb World?'
                     : 'क्या आप साहेब वर्ल्ड से बाहर जाना चाहते हैं?'}
-                </h3>
-                <p className="text-xs font-serif opacity-80" style={{ color: theme.textSecondary }}>
+ </h3>
+ <p className="text-xs font-serif opacity-80" style={{ color: theme.textSecondary }}>
                   {language === 'pb'
                     ? 'ਤੁਹਾਡਾ ਸਵਾਧਿਆਇ ਸੁਰੱਖਿਅਤ ਹੈ।'
                     : language === 'en'
                     ? 'Your Swadhyay progress is safely saved.'
                     : 'आपका स्वाध्याय सुरक्षित है।'}
-                </p>
-              </div>
+ </p>
+ </div>
 
-              <div className="grid grid-cols-2 gap-3 pt-2">
-                <button
+ <div className="grid grid-cols-2 gap-3 pt-2">
+ <button
                   type="button"
                   onClick={() => {
                     sacredHaptics.lightTap();
@@ -4343,8 +4378,8 @@ export const Layout: React.FC<LayoutProps> = ({
                   className="py-3 rounded-xl border font-serif font-bold text-sm hover:opacity-90 active:scale-95 transition cursor-pointer shadow-2xs"
                 >
                   {language === 'pb' ? 'ਰੁਕੋ' : language === 'en' ? 'Stay' : 'रुकें'}
-                </button>
-                <button
+ </button>
+ <button
                   type="button"
                   onClick={() => {
                     sacredHaptics.mediumTap();
@@ -4373,17 +4408,17 @@ export const Layout: React.FC<LayoutProps> = ({
                   className="py-3 rounded-xl font-serif font-black text-sm hover:bg-[#521313] active:scale-95 transition cursor-pointer shadow-md"
                 >
                   {language === 'pb' ? 'ਬਾਹਰ ਜਾਓ' : language === 'en' ? 'Exit App' : 'बाहर जाएं'}
-                </button>
-              </div>
-            </motion.div>
-          </div>
+ </button>
+ </div>
+ </motion.div>
+ </div>
         )}
-      </AnimatePresence>
+ </AnimatePresence>
 
       {/* Serene Session Closed / Sadhana Vishram Screen */}
-      <AnimatePresence>
+ <AnimatePresence>
         {showSessionClosedScreen && (
-          <motion.div
+ <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -4393,31 +4428,31 @@ export const Layout: React.FC<LayoutProps> = ({
             }}
             className="fixed inset-0 z-[300] flex flex-col items-center justify-center p-6 text-center space-y-6"
           >
-            <div className="w-20 h-20 mx-auto rounded-full bg-amber-500/15 border-2 border-amber-500/40 flex items-center justify-center text-3xl shadow-lg">
-              🕊️
-            </div>
+ <div className="w-20 h-20 mx-auto rounded-full bg-amber-500/15 border-2 border-amber-500/40 flex items-center justify-center text-amber-700 dark:text-amber-300 shadow-lg">
+ <Feather className="w-8 h-8" />
+ </div>
 
-            <div className="space-y-3 max-w-md mx-auto">
-              <div className="flex justify-center pb-1">
-                <SatyanaamBanner language={language} size="md" color={isDarkMode ? '#FDE68A' : '#B45309'} />
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-serif font-black tracking-wide">
+ <div className="space-y-3 max-w-md mx-auto">
+ <div className="flex justify-center pb-1">
+ <SatyanaamBanner language={language} size="md" color={isDarkMode ? '#FDE68A' : '#B45309'} />
+ </div>
+ <h1 className="text-2xl sm:text-3xl font-serif font-black tracking-wide">
                 {language === 'pb' ? 'ਸਾਧਨਾ ਵਿਸ਼ਰਾਮ' : language === 'en' ? 'Session Closed' : 'साधना विश्राम'}
-              </h1>
-              <p className="text-sm sm:text-base font-serif leading-relaxed opacity-90 px-4">
+ </h1>
+ <p className="text-sm sm:text-base font-serif leading-relaxed opacity-90 px-4">
                 {language === 'pb'
                   ? 'ਤੁਹਾਡਾ ਸਵਾਧਿਆਇ ਸੁਰੱਖਿਅਤ ਹੈ। ਹੁਣ ਤੁਸੀਂ ਫ਼ੋਨ ਦਾ Home ਬਟਨ ਦਬਾ ਸਕਦੇ ਹੋ।'
                   : language === 'en'
                   ? 'Your Swadhyay progress is safely saved. You may now press your phone\'s Home button.'
                   : 'आपका स्वाध्याय सुरक्षित है। अब आप फ़ोन का Home बटन दबा सकते हैं।'}
-              </p>
-              <div className="pt-2 flex justify-center">
-                <SahebBandagiFooter language={language} size="md" color={isDarkMode ? '#FDE68A' : '#92400E'} />
-              </div>
-            </div>
+ </p>
+ <div className="pt-2 flex justify-center">
+ <SahebBandagiFooter language={language} size="md" color={isDarkMode ? '#FDE68A' : '#92400E'} />
+ </div>
+ </div>
 
-            <div className="pt-6">
-              <button
+ <div className="pt-6">
+ <button
                 type="button"
                 onClick={() => {
                   sacredHaptics.mediumTap();
@@ -4430,59 +4465,59 @@ export const Layout: React.FC<LayoutProps> = ({
                 }}
                 className="px-8 py-3.5 rounded-2xl border-2 font-serif font-black text-base hover:bg-[#521313] active:scale-95 transition cursor-pointer shadow-xl flex items-center gap-2 mx-auto"
               >
-                <RefreshCw className="w-4 h-4" />
-                <span>
+ <RefreshCw className="w-4 h-4" />
+ <span>
                   {language === 'pb'
                     ? 'ਸਾਹੇਬ ਵਰਲਡ ਵਿੱਚ ਮੁੜ ਪ੍ਰਵੇਸ਼ ਕਰੋ'
                     : language === 'en'
                     ? 'Re-enter Saheb World'
                     : 'साहेब वर्ल्ड में पुनः प्रवेश करें'}
-                </span>
-              </button>
-            </div>
-          </motion.div>
+ </span>
+ </button>
+ </div>
+ </motion.div>
         )}
-      </AnimatePresence>
+ </AnimatePresence>
 
       {showAdminLoginModal && (
-        <Suspense fallback={null}>
-          <AdminLoginModal
+ <Suspense fallback={null}>
+ <AdminLoginModal
             isOpen={true}
             onClose={() => setShowAdminLoginModal(false)}
             language={language}
             onOpenSettings={onOpenSettings}
           />
-        </Suspense>
+ </Suspense>
       )}
 
       {showSeekerProfileModal && (
-        <Suspense fallback={null}>
-          <SeekerProfileModal
+ <Suspense fallback={null}>
+ <SeekerProfileModal
             isOpen={true}
             onClose={() => setShowSeekerProfileModal(false)}
             language={language}
           />
-        </Suspense>
+ </Suspense>
       )}
-      </div>
+ </div>
 
       {/* Global Install Feedback Toast Overlay */}
-      <AnimatePresence>
+ <AnimatePresence>
         {installFeedbackToast && (
-          <motion.div
+ <motion.div
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             className="fixed bottom-12 left-1/2 -translate-x-1/2 z-[250] max-w-sm w-[90%] p-3.5 rounded-2xl bg-amber-950/95 dark:bg-amber-900/95 border-2 border-amber-500 text-amber-100 text-xs sm:text-sm font-bold font-serif text-center shadow-2xl backdrop-blur-md flex items-center justify-center gap-2.5 whitespace-pre-line"
           >
-            <Smartphone className="w-5 h-5 text-amber-400 shrink-0" />
-            <span>{installFeedbackToast}</span>
-          </motion.div>
+ <Smartphone className="w-5 h-5 text-amber-400 shrink-0" />
+ <span>{installFeedbackToast}</span>
+ </motion.div>
         )}
-      </AnimatePresence>
+ </AnimatePresence>
 
       {/* Universal Frozen Bottom Sticky Bar (36px height, z-[210], Cream #FDF8EE, Gold top border) — ALL Slots #1–#60, Nitnem, Zen & Fullscreen */}
-      <div
+ <div
         id="universal-sacred-sticky-bottom-bar"
         style={{
           backgroundColor: isDarkMode ? '#1E150F' : '#FDF8EE',
@@ -4491,7 +4526,7 @@ export const Layout: React.FC<LayoutProps> = ({
         }}
         className="fixed bottom-0 inset-x-0 z-[210] h-[36px] border-t flex items-center justify-between px-3 select-none print:hidden shadow-xs"
       >
-        <span
+ <span
           id="sticky-bar-version-label"
           data-admin-version-trigger="true"
           onClick={handleVersionFooterTap}
@@ -4501,12 +4536,12 @@ export const Layout: React.FC<LayoutProps> = ({
           aria-label="Version 1.0.0"
         >
           v1.0.0
-        </span>
-        <div className="flex-1 flex justify-center">
-          <SahebBandagiFooter language={language} size="sm" color={isDarkMode ? '#FDE68A' : '#6B1D1D'} />
-        </div>
-        <div className="w-10 shrink-0" />
-      </div>
-    </StyledAppContainer>
+ </span>
+ <div className="flex-1 flex justify-center">
+ <SahebBandagiFooter language={language} size="sm" color={isDarkMode ? '#FDE68A' : '#6B1D1D'} />
+ </div>
+ <div className="w-10 shrink-0" />
+ </div>
+ </StyledAppContainer>
   );
 };

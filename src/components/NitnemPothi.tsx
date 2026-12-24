@@ -201,7 +201,7 @@ export const NitnemAngItem = forwardRef<HTMLDivElement, {
     : 'अर्थ दिखाएं';
 
   return (
-    <div
+ <div
       ref={ref}
       className="nitnem-ang-page w-full h-full select-none overflow-hidden relative shadow-2xl flex flex-col justify-between transition-colors duration-300"
       style={{
@@ -214,7 +214,7 @@ export const NitnemAngItem = forwardRef<HTMLDivElement, {
       }}
     >
       {/* Traditional Pothi Red Sacred Spine Line */}
-      <div
+ <div
         className="absolute top-0 bottom-0 pointer-events-none z-10"
         style={{
           width: '3px',
@@ -226,7 +226,7 @@ export const NitnemAngItem = forwardRef<HTMLDivElement, {
       />
 
       {/* Main Content Area */}
-      <div
+ <div
         className="p-4 sm:p-6 flex-1 flex flex-col justify-between relative z-10 h-full overflow-y-auto scrollbar-hide"
         style={{
           paddingLeft: ang.angNumber % 2 === 0 ? '2rem' : '1.25rem',
@@ -234,20 +234,20 @@ export const NitnemAngItem = forwardRef<HTMLDivElement, {
         }}
       >
         {/* HEADER: Chapter & Ang Indicator */}
-        <div className="border-b pb-2 flex items-center justify-between gap-2" style={{ borderColor: `${pothiColors.gold}50` }}>
-          <div className="flex items-center gap-1.5 min-w-0">
-            <span
+ <div className="border-b pb-2 flex items-center justify-between gap-2" style={{ borderColor: `${pothiColors.gold}50` }}>
+ <div className="flex items-center gap-1.5 min-w-0">
+ <span
               className="text-[10px] font-black px-2 py-0.5 rounded text-white tracking-wider shrink-0"
               style={{ backgroundColor: paperTheme === 'night' ? '#92400E' : pothiColors.maroon }}
             >
               {language === 'pb' ? '।।ਸਤਯਨਾਮ।।' : language === 'en' ? '|| Satyanaam ||' : '।।सत्यनाम।।'}
-            </span>
-            <span className="text-xs font-bold truncate" style={{ color: pothiColors.maroon }}>
+ </span>
+ <span className="text-xs font-bold truncate" style={{ color: pothiColors.maroon }}>
               {title}
-            </span>
-          </div>
+ </span>
+ </div>
 
-          <span
+ <span
             className="text-xs font-black px-2.5 py-0.5 rounded-full border shadow-inner shrink-0"
             style={{
               borderColor: pothiColors.gold,
@@ -256,12 +256,12 @@ export const NitnemAngItem = forwardRef<HTMLDivElement, {
             }}
           >
             {language === 'pb' ? 'ਅੰਗ' : language === 'en' ? 'Ang' : 'अंग'} {ang.angNumber} / {totalAngs}
-          </span>
-        </div>
+ </span>
+ </div>
 
         {/* PART 1: UPPER SECTION - SACRED FRAME WITH ORIGINAL TEXT */}
-        <div className="my-2.5">
-          <div
+ <div className="my-2.5">
+ <div
             className="rounded-2xl p-1 shadow-md transition-all duration-300"
             style={{
               background:
@@ -271,97 +271,97 @@ export const NitnemAngItem = forwardRef<HTMLDivElement, {
               boxShadow: '0 6px 16px rgba(92, 53, 19, 0.25)'
             }}
           >
-            <div
+ <div
               className="rounded-xl p-3.5 sm:p-5 text-center relative overflow-hidden"
               style={{
                 backgroundColor: pothiColors.cream,
                 border: `2px solid ${pothiColors.gold}`,
               }}
             >
-              <span className="absolute top-1 left-1 text-xs opacity-60" style={{ color: pothiColors.maroon }}>❖</span>
-              <span className="absolute top-1 right-1 text-xs opacity-60" style={{ color: pothiColors.maroon }}>❖</span>
-              <span className="absolute bottom-1 left-1 text-xs opacity-60" style={{ color: pothiColors.maroon }}>❖</span>
-              <span className="absolute bottom-1 right-1 text-xs opacity-60" style={{ color: pothiColors.maroon }}>❖</span>
+ <span className="absolute top-1 left-1 text-xs opacity-60" style={{ color: pothiColors.maroon }}>❖</span>
+ <span className="absolute top-1 right-1 text-xs opacity-60" style={{ color: pothiColors.maroon }}>❖</span>
+ <span className="absolute bottom-1 left-1 text-xs opacity-60" style={{ color: pothiColors.maroon }}>❖</span>
+ <span className="absolute bottom-1 right-1 text-xs opacity-60" style={{ color: pothiColors.maroon }}>❖</span>
 
               {/* Action Toolbar */}
-              <div className="mb-2 flex items-center justify-between border-b pb-1.5" style={{ borderColor: `${pothiColors.gold}40` }}>
-                <span className="text-[11px] font-bold font-serif" style={{ color: pothiColors.maroon }}>
+ <div className="mb-2 flex items-center justify-between border-b pb-1.5" style={{ borderColor: `${pothiColors.gold}40` }}>
+ <span className="text-[11px] font-bold font-serif" style={{ color: pothiColors.maroon }}>
                   {ang.verseType}
-                </span>
+ </span>
 
-                <div className="flex items-center gap-1">
-                  <button
+ <div className="flex items-center gap-1">
+ <button
                     type="button"
                     onClick={() => onSpeak(lines.join(' '))}
                     className="min-w-[36px] min-h-[36px] p-1.5 rounded-lg hover:bg-black/5 transition cursor-pointer flex items-center justify-center"
                     title={isSpeaking ? 'Pause' : 'Listen'}
                   >
                     {isSpeaking ? (
-                      <VolumeX className="w-4 h-4 text-red-600 animate-pulse" />
+ <VolumeX className="w-4 h-4 text-red-600 animate-pulse" />
                     ) : (
-                      <Volume2 className="w-4 h-4" style={{ color: pothiColors.maroon }} />
+ <Volume2 className="w-4 h-4" style={{ color: pothiColors.maroon }} />
                     )}
-                  </button>
+ </button>
 
-                  <button
+ <button
                     type="button"
                     onClick={() => onCopy(lines.join('\n') + (meaning ? '\n\n' + meaning : ''), ang.angNumber)}
                     className="min-w-[36px] min-h-[36px] p-1.5 rounded-lg hover:bg-black/5 transition cursor-pointer flex items-center justify-center"
                     title="Copy Verse"
                   >
                     {isCopied ? <Check className="w-4 h-4 text-emerald-600" /> : <Share2 className="w-4 h-4" style={{ color: pothiColors.maroon }} />}
-                  </button>
+ </button>
 
-                  <button
+ <button
                     type="button"
                     onClick={() => onBookmark(ang.angNumber)}
                     className="min-w-[36px] min-h-[36px] p-1.5 rounded-lg hover:bg-black/5 transition cursor-pointer flex items-center justify-center"
                     title="Bookmark"
                   >
                     {isBookmarked ? <CheckCircle2 className="w-4 h-4" style={{ color: pothiColors.maroon }} /> : <Bookmark className="w-4 h-4 opacity-70" style={{ color: pothiColors.maroon }} />}
-                  </button>
-                </div>
-              </div>
+ </button>
+ </div>
+ </div>
 
               {/* Sacred Original Bani */}
-              <div className="space-y-2 py-1 text-center">
+ <div className="space-y-2 py-1 text-center">
                 {lines.map((l, lIdx) => (
-                  <p
+ <p
                     key={lIdx}
                     className={`font-serif font-black leading-relaxed tracking-wide ${baniFontSizes[readerFontSize] || baniFontSizes.medium}`}
                     style={{ color: pothiColors.text }}
                   >
                     {l}
-                  </p>
+ </p>
                 ))}
-              </div>
+ </div>
 
-              <div className="mt-2 text-center text-xs opacity-60 select-none" style={{ color: pothiColors.gold }}>
-                ─── ꧁ ☬ ꧂ ───
-              </div>
-            </div>
-          </div>
-        </div>
+ <div className="mt-2 text-center text-xs opacity-60 select-none" style={{ color: pothiColors.gold }}>
+                ─── ꧁ ꧂ ───
+ </div>
+ </div>
+ </div>
+ </div>
 
         {/* PART 2: LOWER SECTION - TRANSLATED MEANING & TOGGLE */}
         {meaning && (
-          <div className="flex-1 mt-1 flex flex-col justify-end">
-            <div
+ <div className="flex-1 mt-1 flex flex-col justify-end">
+ <div
               className="rounded-xl p-3 sm:p-4 border shadow-inner"
               style={{
                 backgroundColor: pothiColors.meaningBg,
                 borderColor: `${pothiColors.gold}60`
               }}
             >
-              <div className="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b" style={{ borderColor: `${pothiColors.gold}40` }}>
-                <div className="flex items-center gap-1.5 text-xs font-bold" style={{ color: pothiColors.maroon }}>
-                  <BookOpen className="w-3.5 h-3.5 shrink-0" />
-                  <span>
+ <div className="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b" style={{ borderColor: `${pothiColors.gold}40` }}>
+ <div className="flex items-center gap-1.5 text-xs font-bold" style={{ color: pothiColors.maroon }}>
+ <BookOpen className="w-3.5 h-3.5 shrink-0" />
+ <span>
                     {language === 'hi' ? 'पावन भावार्थ एवं अर्थ' : language === 'pb' ? 'ਪਾਵਨ ਭਾਵਾਰਥ ਤੇ ਅਰਥ' : 'Spiritual Meaning'}
-                  </span>
-                </div>
+ </span>
+ </div>
 
-                <button
+ <button
                   type="button"
                   onClick={onToggleGlobalMeaning}
                   className="px-2.5 py-1 rounded-lg border text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer transition hover:opacity-90 whitespace-nowrap"
@@ -372,45 +372,45 @@ export const NitnemAngItem = forwardRef<HTMLDivElement, {
                   }}
                 >
                   {globalShowMeaning ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                  <span>{meaningBtnLabel}</span>
-                </button>
-              </div>
+ <span>{meaningBtnLabel}</span>
+ </button>
+ </div>
 
               {globalShowMeaning && shabdarthList && shabdarthList.length > 0 && (
-                <div className={`mb-2 pb-1.5 border-b border-dashed space-y-0.5 ${meaningFontSizes[readerFontSize] || meaningFontSizes.medium}`} style={{ borderColor: `${pothiColors.maroon}30` }}>
-                  <span className="font-bold" style={{ color: pothiColors.maroon }}>
+ <div className={`mb-2 pb-1.5 border-b border-dashed space-y-0.5 ${meaningFontSizes[readerFontSize] || meaningFontSizes.medium}`} style={{ borderColor: `${pothiColors.maroon}30` }}>
+ <span className="font-bold" style={{ color: pothiColors.maroon }}>
                     {language === 'hi' ? 'शब्दार्थ: ' : language === 'pb' ? 'ਸ਼ਬਦਾਰਥ: ' : 'Word Meanings: '}
-                  </span>
-                  <div className="flex flex-wrap gap-x-3 gap-y-0.5">
+ </span>
+ <div className="flex flex-wrap gap-x-3 gap-y-0.5">
                     {shabdarthList.map((sh, sIdx) => (
-                      <span key={sIdx} className="opacity-90">
-                        <strong>{sh.word}:</strong> {sh.meaning}
-                      </span>
+ <span key={sIdx} className="opacity-90">
+ <strong>{sh.word}:</strong> {sh.meaning}
+ </span>
                     ))}
-                  </div>
-                </div>
+ </div>
+ </div>
               )}
 
               {globalShowMeaning ? (
-                <p
+ <p
                   className={`font-serif leading-relaxed text-justify opacity-95 ${meaningFontSizes[readerFontSize] || meaningFontSizes.medium}`}
                   style={{ color: pothiColors.text }}
                 >
                   {meaning}
-                </p>
+ </p>
               ) : (
-                <p className="text-[11px] text-center italic opacity-70 py-1" style={{ color: pothiColors.subText }}>
+ <p className="text-[11px] text-center italic opacity-70 py-1" style={{ color: pothiColors.subText }}>
                   {language === 'pb' ? '(ਅਰਥ ਛੁਪਿਆ ਹੈ — "ਅਰਥ ਦਿਖਾਓ" ਬਟਨ ਦਬਾਓ)' : language === 'en' ? '(Meaning hidden — tap "Show Meaning" above)' : '(भावार्थ छुपा हुआ है — "अर्थ दिखाएं" पर टैप करें)'}
-                </p>
+ </p>
               )}
-            </div>
-          </div>
+ </div>
+ </div>
         )}
 
         {/* Sacred Concluding Salutation on Final Ang */}
         {ang.angNumber === totalAngs && (
-          <div className="my-2 text-center">
-            <span
+ <div className="my-2 text-center">
+ <span
               className="inline-block px-4 py-1 rounded-full text-xs font-serif font-black border shadow-2xs"
               style={{
                 backgroundColor: `${pothiColors.gold}25`,
@@ -419,20 +419,20 @@ export const NitnemAngItem = forwardRef<HTMLDivElement, {
               }}
             >
               {language === 'pb' ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।' : language === 'en' ? '|| Saheb Bandagi Saheb ||' : '।। साहेब बंदगी साहेब ।।'}
-            </span>
-          </div>
+ </span>
+ </div>
         )}
 
         {/* FOOTER */}
-        <div className="pt-2 mt-1 border-t flex items-center justify-between text-[10px] opacity-75" style={{ borderColor: `${pothiColors.gold}40`, color: pothiColors.subText }}>
-          <span>{ang.angNumber % 2 === 0 ? '👈 बायां पन्ना' : 'दायां पन्ना 👉'}</span>
-          <span className="italic">
+ <div className="pt-2 mt-1 border-t flex items-center justify-between text-[10px] opacity-75" style={{ borderColor: `${pothiColors.gold}40`, color: pothiColors.subText }}>
+ <span>{ang.angNumber % 2 === 0 ? '👈 बायां पन्ना' : 'दायां पन्ना 👉'}</span>
+ <span className="italic">
             {language === 'pb' ? 'ਸਵਾਈਪ ਕਰਕੇ ਪੰਨਾ ਪਲਟੋ 📖' : language === 'en' ? 'Swipe to turn page 📖' : 'स्वाइप करके पन्ना पलटें 📖'}
-          </span>
-          <span className="font-bold">{ang.angNumber}</span>
-        </div>
-      </div>
-    </div>
+ </span>
+ <span className="font-bold">{ang.angNumber}</span>
+ </div>
+ </div>
+ </div>
   );
 });
 
@@ -683,7 +683,7 @@ export const NitnemPothi: React.FC<{
     const pathName =
       activeSection?.majorCategoryTitle?.[currentLang] ||
       activeSection?.title?.[currentLang] ||
-      'नितनेम गुटका साहेब';
+ 'नितनेम गुटका साहेब';
     const next = markNitnemSadhanaDone(pathName);
     setHaziriMarkedToday(true);
     setHaziriStreak(next.currentStreak);
@@ -779,12 +779,12 @@ export const NitnemPothi: React.FC<{
       : { bg: '#FFFDD0', border: '#8B4513', text: '#8B4513', muted: '#6E4726' };
 
   const FallbackView = (
-    <div
+ <div
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       className="w-full max-w-xl mx-auto rounded-3xl overflow-hidden shadow-2xl"
     >
-      <NitnemAngItem
+ <NitnemAngItem
         ang={activeAngs[currentAngIdx] || activeAngs[0]}
         totalAngs={activeAngs.length}
         language={currentLang}
@@ -799,7 +799,7 @@ export const NitnemPothi: React.FC<{
         onBookmark={handleBookmark}
         isBookmarked={bookmarkedAng === currentAngIdx + 1}
       />
-    </div>
+ </div>
   );
 
   const completionBlessingText =
@@ -812,16 +812,16 @@ export const NitnemPothi: React.FC<{
   const hasEmptySlotOnly = activeAngs.length === 0;
 
   return (
-    <div
+ <div
       ref={containerRef}
       className="nitnem-pothi-wrapper w-full flex flex-col items-center justify-between rounded-3xl transition-all duration-300 relative space-y-3 my-2"
     >
 
       {/* Standalone 7-Section Category Picker when used directly */}
       {!propSections && (
-        <div className="w-full flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-hide">
+ <div className="w-full flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-hide">
           {MAJOR_GRANTH_CATEGORIES.map((cat) => (
-            <button
+ <button
               key={cat.id}
               type="button"
               onClick={() => {
@@ -835,29 +835,29 @@ export const NitnemPothi: React.FC<{
               }`}
             >
               {cat.title[currentLang] || cat.title.hi}
-            </button>
+ </button>
           ))}
-        </div>
+ </div>
       )}
 
       {/* Sacred Gutka Comfort Toolbar */}
-      <div
+ <div
         className="w-full p-3.5 sm:p-4 rounded-3xl border shadow-md flex flex-col gap-3"
         style={{
           backgroundColor: barColors.bg,
           borderColor: barColors.border
         }}
       >
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="p-2.5 rounded-2xl bg-[#8B4513] text-white shadow-xs shrink-0">
-              <BookOpen className="w-5 h-5" />
-            </div>
-            <div className="min-w-0">
-              <h3 className="font-serif font-black text-sm sm:text-base truncate" style={{ color: barColors.text }}>
+ <div className="flex flex-wrap items-center justify-between gap-3">
+ <div className="flex items-center gap-2.5 min-w-0">
+ <div className="p-2.5 rounded-2xl bg-[#8B4513] text-white shadow-xs shrink-0">
+ <BookOpen className="w-5 h-5" />
+ </div>
+ <div className="min-w-0">
+ <h3 className="font-serif font-black text-sm sm:text-base truncate" style={{ color: barColors.text }}>
                 {activeSection?.title?.[currentLang] || activeSection?.title?.hi || (currentLang === 'pb' ? 'ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ • 3D ਪੋਥੀ' : currentLang === 'en' ? 'Nitnem Gutka Saheb • 3D Pothi' : 'नितनेम गुटका साहेब • पोथी पठन')}
-              </h3>
-              <p className="text-xs font-serif truncate" style={{ color: barColors.muted }}>
+ </h3>
+ <p className="text-xs font-serif truncate" style={{ color: barColors.muted }}>
                 {hasEmptySlotOnly
                   ? currentLang === 'pb'
                     ? 'ਖਾਲੀ ਪੋਥੀ ਪੰਨਾ · ਪਾਠ ਪ੍ਰਤੀਕਸ਼ਾਰਤ'
@@ -868,33 +868,33 @@ export const NitnemPothi: React.FC<{
                 {activeCategorySections.length > 1 && activeSectionIndex >= 0
                   ? ` · ${currentLang === 'pb' ? 'ਅਧਿਆਇ' : currentLang === 'en' ? 'Ch' : 'अध्याय'} ${activeSectionIndex + 1}/${activeCategorySections.length}`
                   : ''}
-              </p>
-            </div>
-          </div>
+ </p>
+ </div>
+ </div>
 
-          <div className="flex items-center gap-2 flex-wrap">
-            <LanguageSwitcher
+ <div className="flex items-center gap-2 flex-wrap">
+ <LanguageSwitcher
               currentLang={currentLang}
               onLanguageChange={handleLangSwitch}
               variant="pothi-compact"
             />
             {onClose && (
-              <button
+ <button
                 type="button"
                 onClick={onClose}
                 className="min-h-[44px] px-3 py-1.5 rounded-xl bg-[#8B4513] text-white hover:opacity-90 transition cursor-pointer flex items-center gap-1.5 text-xs font-bold font-serif whitespace-nowrap"
               >
-                <X className="w-4 h-4 shrink-0" />
-                <span>{currentLang === 'pb' ? 'ਵਾਪਸ ਆਓ' : currentLang === 'en' ? 'Return' : 'वापस आएं'}</span>
-              </button>
+ <X className="w-4 h-4 shrink-0" />
+ <span>{currentLang === 'pb' ? 'ਵਾਪਸ ਆਓ' : currentLang === 'en' ? 'Return' : 'वापस आएं'}</span>
+ </button>
             )}
-          </div>
-        </div>
+ </div>
+ </div>
 
         {/* One-Tap Gutka Comfort Row */}
-        <div className="flex flex-wrap items-center gap-2 pt-2 border-t" style={{ borderColor: `${barColors.border}30` }}>
+ <div className="flex flex-wrap items-center gap-2 pt-2 border-t" style={{ borderColor: `${barColors.border}30` }}>
           {/* Meaning Toggle */}
-          <button
+ <button
             type="button"
             onClick={() => {
               sacredHaptics.lightTap();
@@ -908,45 +908,45 @@ export const NitnemPothi: React.FC<{
             }}
           >
             {showMeaningGlobal ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
-            <span>
+ <span>
               {showMeaningGlobal
                 ? currentLang === 'pb' ? 'ਅਰਥ ਛੁਪਾਓ' : currentLang === 'en' ? 'Hide Meaning' : 'अर्थ छुपाएं'
                 : currentLang === 'pb' ? 'ਅਰਥ ਦਿਖਾਓ' : currentLang === 'en' ? 'Show Meaning' : 'अर्थ दिखाएं'}
-            </span>
-          </button>
+ </span>
+ </button>
 
           {/* One-Tap Font Size */}
-          <button
+ <button
             type="button"
             onClick={cycleFontSize}
             className="min-h-[44px] px-3 py-1.5 rounded-xl border text-xs font-serif font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition"
             style={{ borderColor: barColors.border, color: barColors.text }}
           >
-            <Type className="w-4 h-4" />
-            <span>
+ <Type className="w-4 h-4" />
+ <span>
               {localFontSize === 'small' ? 'A-' : localFontSize === 'normal' ? 'Aa' : localFontSize === 'large' ? 'A+' : 'A++'}
-            </span>
-          </button>
+ </span>
+ </button>
 
           {/* Parchment / Cream Mode Switcher */}
-          <button
+ <button
             type="button"
             onClick={cyclePaperTheme}
             className="min-h-[44px] px-3 py-1.5 rounded-xl border text-xs font-serif font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition"
             style={{ borderColor: barColors.border, color: barColors.text }}
           >
             {paperTheme === 'night' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
-            <span>
+ <span>
               {paperTheme === 'parchment'
                 ? currentLang === 'pb' ? 'ਕਰੀਮ ਪੱਤਰਾ' : currentLang === 'en' ? 'Cream Paper' : 'क्रीम पत्र'
                 : paperTheme === 'sepia'
                 ? currentLang === 'pb' ? 'ਪੁਰਾਤਨ ਪੋਥੀ' : currentLang === 'en' ? 'Parchment' : 'पुरातन पोथी'
                 : currentLang === 'pb' ? 'ਰਾਤਰੀ ਮੋਡ' : currentLang === 'en' ? 'Night' : 'रात्रि मोड'}
-            </span>
-          </button>
+ </span>
+ </button>
 
           {/* Wake Lock Keep Screen Awake */}
-          <button
+ <button
             type="button"
             onClick={() => {
               sacredHaptics.lightTap();
@@ -959,17 +959,17 @@ export const NitnemPothi: React.FC<{
               color: keepScreenAwake ? '#065F46' : barColors.text
             }}
           >
-            <Sparkles className="w-4 h-4" />
-            <span>
+ <Sparkles className="w-4 h-4" />
+ <span>
               {keepScreenAwake
                 ? currentLang === 'pb' ? 'ਸਕ੍ਰੀਨ ਜਾਗ੍ਰਿਤ' : currentLang === 'en' ? 'Screen Awake' : 'स्क्रीन जागृत'
                 : currentLang === 'pb' ? 'ਸਕ੍ਰੀਨ ਆਮ' : currentLang === 'en' ? 'Sleep Normal' : 'स्क्रीन सामान्य'}
-            </span>
-          </button>
+ </span>
+ </button>
 
           {/* Auto-Turn + Speed Control */}
-          <div className="flex items-center gap-1">
-            <button
+ <div className="flex items-center gap-1">
+ <button
               type="button"
               onClick={() => setIsAutoTurn(!isAutoTurn)}
               className="min-h-[44px] px-3 py-1.5 rounded-xl border text-xs font-serif font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition"
@@ -980,14 +980,14 @@ export const NitnemPothi: React.FC<{
               }}
             >
               {isAutoTurn ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-              <span>
+ <span>
                 {isAutoTurn
                   ? currentLang === 'pb' ? 'ਵਿਰਾਮ' : currentLang === 'en' ? 'Pause' : 'विराम'
                   : currentLang === 'pb' ? 'ਸਵੈ-ਪਲਟ' : currentLang === 'en' ? 'Auto-Turn' : 'स्वतः पठन'}
-              </span>
-            </button>
+ </span>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={() => {
                 const speeds: Array<0.5 | 1 | 1.5 | 2> = [0.5, 1, 1.5, 2];
@@ -998,74 +998,74 @@ export const NitnemPothi: React.FC<{
               title="Auto-Turn Speed"
             >
               {autoTurnSpeed}x
-            </button>
-          </div>
-        </div>
-      </div>
+ </button>
+ </div>
+ </div>
+ </div>
 
       {/* 3D Pothi Book Stage OR Serene Empty-Folio Stage */}
       {hasEmptySlotOnly ? (
-        <div
+ <div
           className="w-full max-w-2xl mx-auto my-4 rounded-3xl border px-6 py-10 sm:px-10 sm:py-14 text-center space-y-5 shadow-lg"
           style={{ backgroundColor: barColors.bg, borderColor: `${barColors.border}55`, color: barColors.text }}
         >
-          <p className="text-xs uppercase tracking-widest font-serif opacity-75">
+ <p className="text-xs uppercase tracking-widest font-serif opacity-75">
             {currentLang === 'pb' ? '।। ਸਤਯਨਾਮ ।।' : currentLang === 'en' ? '|| Satyanaam ||' : '।। सत्यनाम ।।'}
-          </p>
-          <div className="border-t border-b py-6 space-y-2.5" style={{ borderColor: `${barColors.border}28` }}>
-            <h4 className="font-serif font-bold text-xl sm:text-2xl">
+ </p>
+ <div className="border-t border-b py-6 space-y-2.5" style={{ borderColor: `${barColors.border}28` }}>
+ <h4 className="font-serif font-bold text-xl sm:text-2xl">
               {activeSection?.title?.[currentLang] || activeSection?.title?.hi || (currentLang === 'pb' ? 'ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ' : currentLang === 'en' ? 'Nitnem Gutka Saheb' : 'नितनेम गुटका साहेब')}
-            </h4>
-            <p className="text-sm font-serif opacity-85 max-w-md mx-auto leading-relaxed">
+ </h4>
+ <p className="text-sm font-serif opacity-85 max-w-md mx-auto leading-relaxed">
               {currentLang === 'pb'
                 ? 'ਇਸ ਪੋਥੀ ਅਧਿਆਇ ਵਿੱਚ ਨਵਾਂ ਪਾਵਨ ਪਾਠ ਜੋੜੇ ਜਾਣ ਲਈ ਇਹ ਥਾਂ ਪੂਰੀ ਤਰ੍ਹਾਂ ਸਾਫ਼ ਅਤੇ ਤਿਆਰ ਹੈ।'
                 : currentLang === 'en'
                 ? 'This 3D Pothi chapter space is cleared and ready for the upcoming authentic Path.'
                 : 'इस ३D पोथी अध्याय में नया पावन पाठ संकलित किए जाने हेतु यह स्थान पूर्णतः रिक्त एवं तैयार है।'}
-            </p>
-          </div>
-          <p className="text-xs font-serif font-semibold opacity-75">
+ </p>
+ </div>
+ <p className="text-xs font-serif font-semibold opacity-75">
             {currentLang === 'pb' ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।' : currentLang === 'en' ? '|| Saheb Bandagi Saheb ||' : '।। साहेब बंदगी साहेब ।।'}
-          </p>
+ </p>
 
           {activeCategorySections.length > 0 && (
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-2.5">
-              <select
+ <div className="pt-2 flex flex-wrap items-center justify-center gap-2.5">
+ <select
                 value={activeSection?.id || ''}
                 onChange={(e) => handleSelectSubChapter(e.target.value)}
                 className="min-h-[44px] max-w-xs px-3 py-2 rounded-xl border text-xs font-bold font-serif outline-none bg-white text-[#8B4513] border-[#8B4513]/40 cursor-pointer"
                 aria-label={currentLang === 'pb' ? 'ਅਧਿਆਇ ਚੁਣੋ' : currentLang === 'en' ? 'Select Chapter' : 'अध्याय चुनें'}
               >
                 {activeCategorySections.map((sec, idx) => (
-                  <option key={sec.id} value={sec.id}>
+ <option key={sec.id} value={sec.id}>
                     {idx + 1}. {sec.title[currentLang] || sec.title.hi}
-                  </option>
+ </option>
                 ))}
-              </select>
+ </select>
 
               {nextSubChapter && (
-                <button
+ <button
                   type="button"
                   onClick={() => handleSelectSubChapter(nextSubChapter.id)}
                   className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#8B4513] text-white font-serif font-bold text-xs shadow-sm hover:opacity-95 cursor-pointer whitespace-nowrap"
                 >
-                  <span>
+ <span>
                     {currentLang === 'pb' ? 'ਅਗਲਾ ਅਧਿਆਇ' : currentLang === 'en' ? 'Next Chapter' : 'अगला अध्याय'}
-                  </span>
-                  <ChevronRight className="w-4 h-4" />
-                </button>
+ </span>
+ <ChevronRight className="w-4 h-4" />
+ </button>
               )}
-            </div>
+ </div>
           )}
-        </div>
+ </div>
       ) : (
-        <>
-          <div
+ <>
+ <div
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
             className="w-full flex items-center justify-center my-2 sm:my-4 relative min-h-[540px] sm:min-h-[600px]"
           >
-            <button
+ <button
               type="button"
               onClick={flipPrev}
               disabled={currentAngIdx === 0}
@@ -1076,13 +1076,13 @@ export const NitnemPothi: React.FC<{
               }`}
               title={currentLang === 'pb' ? 'ਪਿਛਲਾ ਪੰਨਾ' : currentLang === 'en' ? 'Previous Page' : 'पिछला पन्ना'}
             >
-              <ChevronLeft className="w-6 h-6" />
-            </button>
+ <ChevronLeft className="w-6 h-6" />
+ </button>
 
-            <NitnemErrorBoundary fallback={FallbackView}>
-              <div className="pothi-flipbook-container shadow-2xl rounded-2xl overflow-hidden flex items-center justify-center w-full max-w-3xl">
+ <NitnemErrorBoundary fallback={FallbackView}>
+ <div className="pothi-flipbook-container shadow-2xl rounded-2xl overflow-hidden flex items-center justify-center w-full max-w-3xl">
                 {FlipBookComponent ? (
-                  <FlipBookComponent
+ <FlipBookComponent
                     key={`nitnem-flip-${activeSection?.id || 'default'}-${currentLang}-${paperTheme}-${activeAngs.length}`}
                     ref={bookRef}
                     width={420}
@@ -1110,7 +1110,7 @@ export const NitnemPothi: React.FC<{
                     swipeDistance={30}
                   >
                     {activeAngs.map((angItem, idx) => (
-                      <NitnemAngItem
+ <NitnemAngItem
                         key={`${activeSection?.id || 'default'}-${idx}`}
                         ang={angItem}
                         totalAngs={activeAngs.length}
@@ -1127,14 +1127,14 @@ export const NitnemPothi: React.FC<{
                         isBookmarked={bookmarkedAng === angItem.angNumber}
                       />
                     ))}
-                  </FlipBookComponent>
+ </FlipBookComponent>
                 ) : (
                   FallbackView
                 )}
-              </div>
-            </NitnemErrorBoundary>
+ </div>
+ </NitnemErrorBoundary>
 
-            <button
+ <button
               type="button"
               onClick={flipNext}
               disabled={currentAngIdx >= activeAngs.length - 1}
@@ -1145,44 +1145,44 @@ export const NitnemPothi: React.FC<{
               }`}
               title={currentLang === 'pb' ? 'ਅਗਲਾ ਪੰਨਾ' : currentLang === 'en' ? 'Next Page' : 'अगला पन्ना'}
             >
-              <ChevronRight className="w-6 h-6" />
-            </button>
-          </div>
+ <ChevronRight className="w-6 h-6" />
+ </button>
+ </div>
 
           {/* Seamless Next Sub-Chapter Flow OR Major Path Haziri Completion */}
           {isOnFinalAng && (nextSubChapter || isFinalSubChapterOfMajorPath) && (
-            <div
+ <div
               className="w-full p-5 rounded-3xl border-2 text-center space-y-3 shadow-md"
               style={{ backgroundColor: '#FAF4E8', borderColor: '#C59A3F' }}
             >
               {nextSubChapter ? (
-                <>
-                  <p className="text-xs font-serif font-bold text-[#8B4513]">
+ <>
+ <p className="text-xs font-serif font-bold text-[#8B4513]">
                     {currentLang === 'pb' ? 'ਅਗਲਾ ਉਪ-ਅਧਿਆਇ' : currentLang === 'en' ? 'Next Sub-Chapter' : 'अगला उप-अध्याय'}
-                  </p>
-                  <h4 className="font-serif font-black text-base text-[#3D2817]">
+ </p>
+ <h4 className="font-serif font-black text-base text-[#3D2817]">
                     {nextSubChapter.title[currentLang] || nextSubChapter.title.hi}
-                  </h4>
-                  <button
+ </h4>
+ <button
                     type="button"
                     onClick={() => handleSelectSubChapter(nextSubChapter.id)}
                     className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#8B4513] text-white font-serif font-bold text-xs sm:text-sm shadow-md hover:opacity-95 cursor-pointer whitespace-nowrap"
                   >
-                    <span>
+ <span>
                       {currentLang === 'pb' ? 'ਅਗਲਾ ਉਪ-ਅਧਿਆਇ ਪੜ੍ਹੋ' : currentLang === 'en' ? 'Next Sub-Chapter' : 'अगला उप-अध्याय पढ़ें'}
-                    </span>
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </>
+ </span>
+ <ChevronRight className="w-4 h-4" />
+ </button>
+ </>
               ) : (
-                <>
-                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-[#8B4513]">
-                    <Flower2 className="w-6 h-6" />
-                  </div>
-                  <p className="text-sm sm:text-base font-serif font-black text-[#3D2817] max-w-lg mx-auto leading-relaxed">
+ <>
+ <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-[#8B4513]">
+ <Flower2 className="w-6 h-6" />
+ </div>
+ <p className="text-sm sm:text-base font-serif font-black text-[#3D2817] max-w-lg mx-auto leading-relaxed">
                     {completionBlessingText}
-                  </p>
-                  <button
+ </p>
+ <button
                     type="button"
                     onClick={handleMarkNitnemHaziri}
                     className={`min-h-[44px] inline-flex items-center gap-2 px-6 py-2.5 rounded-2xl font-serif font-bold text-xs sm:text-sm shadow-md cursor-pointer whitespace-nowrap transition ${
@@ -1191,8 +1191,8 @@ export const NitnemPothi: React.FC<{
                         : 'bg-[#8B4513] hover:opacity-95 text-white'
                     }`}
                   >
-                    <CheckCircle2 className="w-4 h-4" />
-                    <span>
+ <CheckCircle2 className="w-4 h-4" />
+ <span>
                       {haziriMarkedToday
                         ? currentLang === 'pb'
                           ? `ਨਿਤਨੇਮ ਹਾਜ਼ਰੀ ਦਰਜ ਹੈ (${haziriStreak} ਦਿਨ)`
@@ -1204,57 +1204,57 @@ export const NitnemPothi: React.FC<{
                         : currentLang === 'en'
                         ? "Mark Today's Nitnem Haziri"
                         : 'नितनेम हाज़िरी दर्ज करें'}
-                    </span>
-                  </button>
-                </>
+ </span>
+ </button>
+ </>
               )}
-            </div>
+ </div>
           )}
 
           {/* Bottom Ang & Sub-Chapter Selector Bar */}
-          <div
+ <div
             className="w-full p-3 rounded-2xl border shadow-sm flex flex-wrap items-center justify-between gap-3 text-xs"
             style={{ backgroundColor: barColors.bg, borderColor: barColors.border }}
           >
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="font-serif font-bold" style={{ color: barColors.text }}>
+ <div className="flex items-center gap-2 flex-wrap">
+ <span className="font-serif font-bold" style={{ color: barColors.text }}>
                 {currentLang === 'pb' ? 'ਅੰਗ ਚੁਣੋ:' : currentLang === 'en' ? 'Select Ang:' : 'अंग चुनें:'}
-              </span>
-              <select
+ </span>
+ <select
                 value={currentAngIdx}
                 onChange={(e) => jumpToAng(Number(e.target.value))}
                 className="min-h-[40px] px-3 py-1.5 rounded-xl border text-xs font-bold font-serif outline-none bg-white text-[#8B4513] border-[#8B4513]/40 cursor-pointer"
               >
                 {activeAngs.map((ang, idx) => (
-                  <option key={idx} value={idx}>
+ <option key={idx} value={idx}>
                     {currentLang === 'pb' ? 'ਅੰਗ' : currentLang === 'en' ? 'Ang' : 'अंग'} {ang.angNumber}: {ang.chapterTitle[currentLang] || ang.chapterTitle.hi}
-                  </option>
+ </option>
                 ))}
-              </select>
-            </div>
+ </select>
+ </div>
 
-            <div className="flex items-center gap-2">
-              <button
+ <div className="flex items-center gap-2">
+ <button
                 type="button"
                 onClick={() => jumpToAng(0)}
                 className="min-h-[40px] px-3 py-1 rounded-lg border bg-[#8B4513]/10 font-bold hover:bg-[#8B4513]/20 transition cursor-pointer whitespace-nowrap"
                 style={{ color: barColors.text, borderColor: `${barColors.border}50` }}
               >
                 {currentLang === 'pb' ? 'ਪਹਿਲਾ ਅੰਗ' : currentLang === 'en' ? 'First Ang' : 'प्रथम अंग'}
-              </button>
-              <button
+ </button>
+ <button
                 type="button"
                 onClick={() => jumpToAng(activeAngs.length - 1)}
                 className="min-h-[40px] px-3 py-1 rounded-lg border bg-[#8B4513]/10 font-bold hover:bg-[#8B4513]/20 transition cursor-pointer whitespace-nowrap"
                 style={{ color: barColors.text, borderColor: `${barColors.border}50` }}
               >
                 {currentLang === 'pb' ? 'ਆਖ਼ਰੀ ਅੰਗ' : currentLang === 'en' ? 'Last Ang' : 'अंतिम अंग'}
-              </button>
-            </div>
-          </div>
-        </>
+ </button>
+ </div>
+ </div>
+ </>
       )}
-    </div>
+ </div>
   );
 };
 

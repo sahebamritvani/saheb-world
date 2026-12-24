@@ -111,10 +111,10 @@ export const AutoCorrectTool: React.FC<AutoCorrectToolProps> = ({
   const [searchTerm, setSearchTerm] = useState('');
   const [replaceTerm, setReplaceTerm] = useState('');
   const [selectedFields, setSelectedFields] = useState<TargetField[]>([
-    'text.hi', 
-    'bhavarth.hi', 
-    'wordMeanings',
-    'contemplation.hi'
+ 'text.hi', 
+ 'bhavarth.hi', 
+ 'wordMeanings',
+ 'contemplation.hi'
   ]);
   const [matchCase, setMatchCase] = useState(false);
   const [wholeWord, setWholeWord] = useState(false);
@@ -278,32 +278,32 @@ export const AutoCorrectTool: React.FC<AutoCorrectToolProps> = ({
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto space-y-6">
+ <div className="w-full max-w-5xl mx-auto space-y-6">
       {/* Top Banner */}
-      <div 
+ <div 
         style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
         className="p-5 sm:p-6 rounded-3xl border shadow-lg space-y-4"
       >
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="p-3 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-300">
-              <Languages className="w-6 h-6 animate-pulse" />
-            </div>
-            <div>
-              <h2 className="font-serif font-black text-lg sm:text-xl text-amber-950 dark:text-amber-100 flex items-center gap-2">
+ <div className="flex flex-wrap items-center justify-between gap-4">
+ <div className="flex items-center gap-3">
+ <div className="p-3 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-300">
+ <Languages className="w-6 h-6 animate-pulse" />
+ </div>
+ <div>
+ <h2 className="font-serif font-black text-lg sm:text-xl text-amber-950 dark:text-amber-100 flex items-center gap-2">
                 {t.autoCorrectTitle || 'वाणी वर्तनी शोधन एवं सामूहिक मानकीकरण'}
-              </h2>
-              <p className="text-xs font-serif text-amber-800/80 dark:text-amber-300/80 mt-0.5">
+ </h2>
+ <p className="text-xs font-serif text-amber-800/80 dark:text-amber-300/80 mt-0.5">
                 संत भाषा, सधुक्कड़ी शब्दावली, अखंड पाठ एवं संपूर्ण साखी संग्रह शुद्धिकरण यंत्र
-              </p>
-            </div>
-          </div>
+ </p>
+ </div>
+ </div>
           
-        </div>
+ </div>
 
         {/* Tab Switcher: Single vs Bulk */}
-        <div className="flex flex-wrap gap-2 pt-2 border-t border-amber-500/20">
-          <button
+ <div className="flex flex-wrap gap-2 pt-2 border-t border-amber-500/20">
+ <button
             onClick={() => setActiveTab('single')}
             style={{
               backgroundColor: activeTab === 'single' ? '#8B4513' : 'transparent',
@@ -312,12 +312,12 @@ export const AutoCorrectTool: React.FC<AutoCorrectToolProps> = ({
             }}
             className="px-4 py-2 rounded-xl border text-xs sm:text-sm font-serif font-bold flex items-center gap-2 cursor-pointer transition shadow-xs"
           >
-            <SpellCheck className="w-4 h-4" />
-            <span>एकल वाणी शोधन (Single Verse)</span>
-          </button>
+ <SpellCheck className="w-4 h-4" />
+ <span>एकल वाणी शोधन (Single Verse)</span>
+ </button>
 
           {isAdmin && (
-            <button
+ <button
               onClick={() => setActiveTab('bulk')}
               style={{
                 backgroundColor: activeTab === 'bulk' ? '#8B4513' : 'transparent',
@@ -326,35 +326,35 @@ export const AutoCorrectTool: React.FC<AutoCorrectToolProps> = ({
               }}
               className="px-4 py-2 rounded-xl border text-xs sm:text-sm font-serif font-bold flex items-center gap-2 cursor-pointer transition shadow-xs"
             >
-              <Database className="w-4 h-4" />
-              <span>अखंड पाठ एवं साखी सामूहिक प्रतिस्थापन (Bulk Replace)</span>
+ <Database className="w-4 h-4" />
+ <span>अखंड पाठ एवं साखी सामूहिक प्रतिस्थापन (Bulk Replace)</span>
               {dbStats.customizedCount > 0 && (
-                <span className="px-2 py-0.5 text-[10px] rounded-full bg-amber-500 text-amber-950 font-black">
+ <span className="px-2 py-0.5 text-[10px] rounded-full bg-amber-500 text-amber-950 font-black">
                   {dbStats.customizedCount} संशोधित
-                </span>
+ </span>
               )}
-            </button>
+ </button>
           )}
-        </div>
-      </div>
+ </div>
+ </div>
 
       {/* ======================================================== */}
       {/* TAB 1: SINGLE VERSE CORRECTION */}
       {/* ======================================================== */}
       {activeTab === 'single' && (
-        <div className="space-y-6">
-          <div 
+ <div className="space-y-6">
+ <div 
             style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
             className="p-5 sm:p-7 rounded-3xl border shadow-lg space-y-5"
           >
             {/* Sample Presets */}
-            <div className="space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+ <div className="space-y-2">
+ <span className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
                 त्वरित उदाहरण चुनें (Select Sample Vani):
-              </span>
-              <div className="flex flex-wrap gap-2">
+ </span>
+ <div className="flex flex-wrap gap-2">
                 {SAMPLE_VANIS.map((sample, idx) => (
-                  <button
+ <button
                     key={idx}
                     onClick={() => {
                       setInputText(sample.text);
@@ -363,17 +363,17 @@ export const AutoCorrectTool: React.FC<AutoCorrectToolProps> = ({
                     className="px-3 py-1.5 rounded-xl border border-amber-500/20 hover:border-amber-500 text-xs font-serif bg-black/5 dark:bg-white/5 hover:bg-amber-500/10 transition cursor-pointer text-left"
                   >
                     {sample.title}
-                  </button>
+ </button>
                 ))}
-              </div>
-            </div>
+ </div>
+ </div>
 
             {/* Input Area */}
-            <div>
-              <label className="block text-xs font-bold text-amber-800 dark:text-amber-300 mb-1">
+ <div>
+ <label className="block text-xs font-bold text-amber-800 dark:text-amber-300 mb-1">
                 मूल वाणी पाठ (Sacred Text):
-              </label>
-              <textarea
+ </label>
+ <textarea
                 rows={4}
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
@@ -381,181 +381,181 @@ export const AutoCorrectTool: React.FC<AutoCorrectToolProps> = ({
                 style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
                 className="w-full px-4 py-3 rounded-xl border text-base font-serif font-bold outline-none focus:ring-2 focus:ring-amber-500 leading-relaxed"
               />
-            </div>
+ </div>
 
             {/* Action Button */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <button
+ <div className="flex flex-wrap items-center gap-3 pt-2">
+ <button
                 onClick={handleAIApiCorrection}
                 disabled={isProcessing || !inputText.trim()}
                 className="px-6 py-3 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-serif font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {isProcessing ? (
-                  <RotateCw className="w-4 h-4 animate-spin" />
+ <RotateCw className="w-4 h-4 animate-spin" />
                 ) : (
-                  <SpellCheck className="w-4 h-4" />
+ <SpellCheck className="w-4 h-4" />
                 )}
-                <span>
+ <span>
                   {isProcessing ? 'जांच जारी है...' : 'वाणी वर्तनी सुधारें (Check Spelling)'}
-                </span>
-              </button>
-            </div>
-          </div>
+ </span>
+ </button>
+ </div>
+ </div>
 
           {/* SINGLE CORRECTION RESULTS */}
           {resultData && (
-            <div 
+ <div 
               style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
               className="p-6 rounded-3xl border shadow-xl space-y-4"
             >
-              <div className="flex items-center justify-between border-b pb-3">
-                <h3 className="font-serif font-bold text-base text-amber-950 dark:text-amber-100 flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-green-600" />
+ <div className="flex items-center justify-between border-b pb-3">
+ <h3 className="font-serif font-bold text-base text-amber-950 dark:text-amber-100 flex items-center gap-2">
+ <CheckCircle2 className="w-5 h-5 text-green-600" />
                   शुद्ध वाणी स्वरूप:
-                </h3>
-                <button
+ </h3>
+ <button
                   onClick={() => handleCopy(resultData.correctedText, 'corrected_text')}
                   className="px-3 py-1.5 rounded-xl border text-xs font-serif font-bold flex items-center gap-1.5 cursor-pointer hover:bg-amber-500/10"
                 >
                   {copiedType === 'corrected_text' ? <Check className="w-3.5 h-3.5 text-green-600" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>कॉपी करें</span>
-                </button>
-              </div>
+ <span>कॉपी करें</span>
+ </button>
+ </div>
 
-              <p className="font-serif font-bold text-xl text-center p-4 rounded-2xl bg-amber-500/10 text-amber-950 dark:text-amber-100 leading-relaxed">
+ <p className="font-serif font-bold text-xl text-center p-4 rounded-2xl bg-amber-500/10 text-amber-950 dark:text-amber-100 leading-relaxed">
                 {resultData.correctedText}
-              </p>
+ </p>
 
               {resultData.meaning && (
-                <div className="text-sm font-serif leading-relaxed opacity-90 p-4 rounded-xl border">
-                  <strong>भावार्थ: </strong> {resultData.meaning}
-                </div>
+ <div className="text-sm font-serif leading-relaxed opacity-90 p-4 rounded-xl border">
+ <strong>भावार्थ: </strong> {resultData.meaning}
+ </div>
               )}
 
               {resultData.corrections && resultData.corrections.length > 0 && (
-                <div className="space-y-2">
-                  <span className="text-xs font-bold text-amber-800 dark:text-amber-300">
+ <div className="space-y-2">
+ <span className="text-xs font-bold text-amber-800 dark:text-amber-300">
                     सुधार विवरण (Corrections Made):
-                  </span>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+ </span>
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {resultData.corrections.map((corr, idx) => (
-                      <div key={idx} className="p-2.5 rounded-xl bg-black/5 dark:bg-white/5 border text-xs flex items-center justify-between">
-                        <span className="line-through opacity-50">{corr.original}</span>
-                        <ArrowRight className="w-3 h-3 mx-2 opacity-50" />
-                        <span className="font-bold text-green-700 dark:text-green-400">{corr.corrected}</span>
-                      </div>
+ <div key={idx} className="p-2.5 rounded-xl bg-black/5 dark:bg-white/5 border text-xs flex items-center justify-between">
+ <span className="line-through opacity-50">{corr.original}</span>
+ <ArrowRight className="w-3 h-3 mx-2 opacity-50" />
+ <span className="font-bold text-green-700 dark:text-green-400">{corr.corrected}</span>
+ </div>
                     ))}
-                  </div>
-                </div>
+ </div>
+ </div>
               )}
-            </div>
+ </div>
           )}
-        </div>
+ </div>
       )}
 
       {/* TAB 2: BULK REPLACE & AKHAND PATH HARMONIZATION (Admin Only) */}
 
       {activeTab === 'bulk' && isAdmin && (
-        <div className="space-y-6">
+ <div className="space-y-6">
           {/* Quick Actions & Status Strip */}
-          <div 
+ <div 
             style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
             className="p-4 sm:p-5 rounded-3xl border shadow-md flex flex-wrap items-center justify-between gap-4"
           >
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-800 dark:text-amber-200">
-                <BookOpen className="w-5 h-5" />
-              </div>
-              <div>
-                <div className="font-serif font-bold text-sm text-amber-950 dark:text-amber-100">
+ <div className="flex items-center gap-3">
+ <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-800 dark:text-amber-200">
+ <BookOpen className="w-5 h-5" />
+ </div>
+ <div>
+ <div className="font-serif font-bold text-sm text-amber-950 dark:text-amber-100">
                   अखंड पाठ डेटाबेस स्थिति (Active Database Status)
-                </div>
-                <div className="text-xs text-amber-800/80 dark:text-amber-300/80">
+ </div>
+ <div className="text-xs text-amber-800/80 dark:text-amber-300/80">
                   कुल साखियां: <strong>{dbStats.totalSakhis}</strong> | संशोधित: <strong>{dbStats.customizedCount}</strong> | इतिहास प्रविष्टियां: <strong>{dbStats.historyCount}</strong>
-                </div>
-              </div>
-            </div>
+ </div>
+ </div>
+ </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+ <div className="flex flex-wrap items-center gap-2">
               {dbStats.historyCount > 0 && (
-                <button
+ <button
                   onClick={handleUndo}
                   className="px-3 py-1.5 rounded-xl border border-amber-500/30 hover:bg-amber-500/10 text-xs font-serif font-bold flex items-center gap-1.5 cursor-pointer"
                   title="अंतिम प्रतिस्थापन को वापस लें"
                 >
-                  <Undo2 className="w-3.5 h-3.5" />
-                  <span>पूर्ववत (Undo)</span>
-                </button>
+ <Undo2 className="w-3.5 h-3.5" />
+ <span>पूर्ववत (Undo)</span>
+ </button>
               )}
 
-              <button
+ <button
                 onClick={() => sakhiBulkManager.exportJson()}
                 className="px-3 py-1.5 rounded-xl border border-amber-500/30 hover:bg-amber-500/10 text-xs font-serif font-bold flex items-center gap-1.5 cursor-pointer"
                 title="वर्तमान डेटाबेस को JSON रूप में डाउनलोड करें"
               >
-                <Download className="w-3.5 h-3.5" />
-                <span>JSON निर्यात</span>
-              </button>
+ <Download className="w-3.5 h-3.5" />
+ <span>JSON निर्यात</span>
+ </button>
 
-              <button
+ <button
                 onClick={handleResetDefaults}
                 className="px-3 py-1.5 rounded-xl border border-red-500/30 text-red-700 hover:bg-red-500/10 text-xs font-serif font-bold flex items-center gap-1.5 cursor-pointer"
                 title="सभी संशोधनों को हटाकर मूल प्रामाणिक साखियों को पुनर्स्थापित करें"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>मूल रूप रीसेट</span>
-              </button>
-            </div>
-          </div>
+ <RotateCcw className="w-3.5 h-3.5" />
+ <span>मूल रूप रीसेट</span>
+ </button>
+ </div>
+ </div>
 
           {/* Success / Alert Notice */}
           {executionNotice && (
-            <div className="p-4 rounded-2xl bg-green-500/10 border border-green-500/30 text-green-900 dark:text-green-200 text-sm font-serif font-bold flex items-start justify-between gap-3 animate-fadeIn">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-green-600 shrink-0" />
-                <span>{executionNotice}</span>
-              </div>
-              <button 
+ <div className="p-4 rounded-2xl bg-green-500/10 border border-green-500/30 text-green-900 dark:text-green-200 text-sm font-serif font-bold flex items-start justify-between gap-3 animate-fadeIn">
+ <div className="flex items-center gap-2">
+ <CheckCircle2 className="w-5 h-5 text-green-600 shrink-0" />
+ <span>{executionNotice}</span>
+ </div>
+ <button 
                 onClick={() => setExecutionNotice(null)}
                 className="p-1 hover:bg-green-500/20 rounded cursor-pointer"
               >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
+ <X className="w-4 h-4" />
+ </button>
+ </div>
           )}
 
           {/* ======================================================== */}
           {/* SECTION 1: 1-CLICK SACRED HARMONIZATION */}
           {/* ======================================================== */}
-          <div 
+ <div 
             style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
             className="p-5 sm:p-6 rounded-3xl border shadow-lg space-y-4"
           >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-amber-600" />
-                <h3 className="font-serif font-bold text-base text-amber-950 dark:text-amber-100">
+ <div className="flex items-center justify-between">
+ <div className="flex items-center gap-2">
+ <Sparkles className="w-5 h-5 text-amber-600" />
+ <h3 className="font-serif font-bold text-base text-amber-950 dark:text-amber-100">
                   1-क्लिक संत भाषा एवं अखंड पाठ मानकीकरण (Standard Harmonization)
-                </h3>
-              </div>
-              <button
+ </h3>
+ </div>
+ <button
                 onClick={() => setShowHarmonizationDetails(!showHarmonizationDetails)}
                 className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer"
               >
                 {showHarmonizationDetails ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-              </button>
-            </div>
+ </button>
+ </div>
 
-            <p className="text-xs font-serif text-amber-800/80 dark:text-amber-300/80 leading-relaxed">
+ <p className="text-xs font-serif text-amber-800/80 dark:text-amber-300/80 leading-relaxed">
               यह प्रक्रिया कबीर वाणी व संत मत की सर्वमान्य वर्तनी मानकों (जैसे <em>ब्रम्ह ➔ ब्रह्म, सुरती ➔ सुरति, निरती ➔ निरति, पाखण्ड ➔ पाखंड, सुमिर्न ➔ सुमिरन</em>) को संपूर्ण 310+ साखियों के डेटाबेस में एक साथ सुसंगत (Consistent) करती है।
-            </p>
+ </p>
 
             {showHarmonizationDetails && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 pt-2">
+ <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 pt-2">
                 {STANDARD_HARMONIZATION_RULES.map((rule) => {
                   const isChecked = activeRuleIds.includes(rule.id);
                   return (
-                    <div 
+ <div 
                       key={rule.id}
                       onClick={() => toggleRule(rule.id)}
                       className={`p-3 rounded-2xl border text-xs font-serif cursor-pointer transition select-none flex items-start gap-2.5 ${
@@ -564,83 +564,83 @@ export const AutoCorrectTool: React.FC<AutoCorrectToolProps> = ({
                           : 'bg-black/5 dark:bg-white/5 border-transparent opacity-60'
                       }`}
                     >
-                      <input 
+ <input 
                         type="checkbox" 
                         checked={isChecked}
                         onChange={() => {}}
                         className="mt-0.5 accent-amber-600 cursor-pointer"
                       />
-                      <div>
-                        <div className="text-sm">{rule.label}</div>
-                        <div className="text-[11px] opacity-75 font-normal">{rule.description}</div>
-                      </div>
-                    </div>
+ <div>
+ <div className="text-sm">{rule.label}</div>
+ <div className="text-[11px] opacity-75 font-normal">{rule.description}</div>
+ </div>
+ </div>
                   );
                 })}
-              </div>
+ </div>
             )}
 
-            <div className="pt-2 flex flex-wrap items-center gap-3">
-              <button
+ <div className="pt-2 flex flex-wrap items-center gap-3">
+ <button
                 onClick={handleApplyHarmonization}
                 disabled={activeRuleIds.length === 0}
                 className="px-6 py-3 rounded-2xl bg-amber-700 hover:bg-amber-800 text-white font-serif font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
               >
-                <Sparkles className="w-4 h-4" />
-                <span>
+ <Sparkles className="w-4 h-4" />
+ <span>
                   संपूर्ण अखंड पाठ डेटाबेस को मानकीकृत करें ({activeRuleIds.length} नियम लागू करें)
-                </span>
-              </button>
-            </div>
+ </span>
+ </button>
+ </div>
 
             {/* Harmonization summary breakdown */}
             {harmonizationSummary && (
-              <div className="mt-4 p-4 rounded-2xl bg-black/5 dark:bg-white/5 border text-xs space-y-2">
-                <div className="font-bold text-sm text-amber-900 dark:text-amber-200">
+ <div className="mt-4 p-4 rounded-2xl bg-black/5 dark:bg-white/5 border text-xs space-y-2">
+ <div className="font-bold text-sm text-amber-900 dark:text-amber-200">
                   सुधार का विस्तृत विवरण (Applied Harmonization Breakdown):
-                </div>
+ </div>
                 {harmonizationSummary.ruleSummaries.length === 0 ? (
-                  <div className="opacity-75">
+ <div className="opacity-75">
                     डेटाबेस पहले से ही इन सभी नियमों के अनुसार पूर्णतः शुद्ध व मानकीकृत है।
-                  </div>
+ </div>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {harmonizationSummary.ruleSummaries.map((s, idx) => (
-                      <div key={idx} className="p-2 rounded-xl bg-white/40 dark:bg-black/40 flex items-center justify-between">
-                        <span>{s.rule.label}</span>
-                        <span className="font-bold text-green-700 dark:text-green-400">
+ <div key={idx} className="p-2 rounded-xl bg-white/40 dark:bg-black/40 flex items-center justify-between">
+ <span>{s.rule.label}</span>
+ <span className="font-bold text-green-700 dark:text-green-400">
                           {s.count} बार ({s.sakhisCount} साखियां)
-                        </span>
-                      </div>
+ </span>
+ </div>
                     ))}
-                  </div>
+ </div>
                 )}
-              </div>
+ </div>
             )}
-          </div>
+ </div>
 
           {/* ======================================================== */}
           {/* SECTION 2: CUSTOM BULK FIND & REPLACE */}
           {/* ======================================================== */}
-          <div 
+ <div 
             style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
             className="p-5 sm:p-7 rounded-3xl border shadow-lg space-y-5"
           >
-            <div className="flex items-center gap-2 border-b pb-3">
-              <Replace className="w-5 h-5 text-amber-700" />
-              <h3 className="font-serif font-bold text-base text-amber-950 dark:text-amber-100">
+ <div className="flex items-center gap-2 border-b pb-3">
+ <Replace className="w-5 h-5 text-amber-700" />
+ <h3 className="font-serif font-bold text-base text-amber-950 dark:text-amber-100">
                 कस्टम सामूहिक खोज एवं प्रतिस्थापन (Custom Bulk Find & Replace)
-              </h3>
-            </div>
+ </h3>
+ </div>
 
             {/* Inputs: Search & Replace */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-bold text-amber-800 dark:text-amber-300 mb-1 flex items-center gap-1.5">
-                  <Search className="w-3.5 h-3.5" />
+ <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+ <div>
+ <label className="block text-xs font-bold text-amber-800 dark:text-amber-300 mb-1 flex items-center gap-1.5">
+ <Search className="w-3.5 h-3.5" />
                   खोजें (Find Term):
-                </label>
-                <input
+ </label>
+ <input
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -648,14 +648,14 @@ export const AutoCorrectTool: React.FC<AutoCorrectToolProps> = ({
                   style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
                   className="w-full px-4 py-2.5 rounded-xl border text-sm font-serif font-bold outline-none focus:ring-2 focus:ring-amber-500"
                 />
-              </div>
+ </div>
 
-              <div>
-                <label className="block text-xs font-bold text-amber-800 dark:text-amber-300 mb-1 flex items-center gap-1.5">
-                  <Replace className="w-3.5 h-3.5" />
+ <div>
+ <label className="block text-xs font-bold text-amber-800 dark:text-amber-300 mb-1 flex items-center gap-1.5">
+ <Replace className="w-3.5 h-3.5" />
                   बदलें (Replace With):
-                </label>
-                <input
+ </label>
+ <input
                   type="text"
                   value={replaceTerm}
                   onChange={(e) => setReplaceTerm(e.target.value)}
@@ -663,16 +663,16 @@ export const AutoCorrectTool: React.FC<AutoCorrectToolProps> = ({
                   style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
                   className="w-full px-4 py-2.5 rounded-xl border text-sm font-serif font-bold outline-none focus:ring-2 focus:ring-amber-500"
                 />
-              </div>
-            </div>
+ </div>
+ </div>
 
             {/* Target Fields Scope */}
-            <div>
-              <span className="block text-xs font-bold text-amber-800 dark:text-amber-300 mb-2 flex items-center gap-1.5">
-                <Layers className="w-3.5 h-3.5" />
+ <div>
+ <span className="block text-xs font-bold text-amber-800 dark:text-amber-300 mb-2 flex items-center gap-1.5">
+ <Layers className="w-3.5 h-3.5" />
                 प्रतिस्थापन का क्षेत्र चुनें (Target Fields):
-              </span>
-              <div className="flex flex-wrap gap-2">
+ </span>
+ <div className="flex flex-wrap gap-2">
                 {[
                   { id: 'text.hi', label: 'मूल साखी हिंदी (text.hi)' },
                   { id: 'text.pb', label: 'ਮੂਲ ਸਾਖੀ ਪੰਜਾਬੀ (text.pb)' },
@@ -685,7 +685,7 @@ export const AutoCorrectTool: React.FC<AutoCorrectToolProps> = ({
                 ].map((f) => {
                   const isChecked = selectedFields.includes(f.id as TargetField);
                   return (
-                    <button
+ <button
                       key={f.id}
                       onClick={() => toggleField(f.id as TargetField)}
                       className={`px-3 py-1.5 rounded-xl border text-xs font-serif cursor-pointer transition select-none flex items-center gap-1.5 ${
@@ -694,153 +694,153 @@ export const AutoCorrectTool: React.FC<AutoCorrectToolProps> = ({
                           : 'bg-black/5 dark:bg-white/5 border-transparent opacity-70'
                       }`}
                     >
-                      <input 
+ <input 
                         type="checkbox" 
                         checked={isChecked}
                         onChange={() => {}}
                         className="pointer-events-none accent-white"
                       />
-                      <span>{f.label}</span>
-                    </button>
+ <span>{f.label}</span>
+ </button>
                   );
                 })}
-              </div>
-            </div>
+ </div>
+ </div>
 
             {/* Additional Match Filters */}
-            <div className="flex flex-wrap items-center gap-4 text-xs font-serif">
-              <label className="flex items-center gap-1.5 cursor-pointer select-none">
-                <input 
+ <div className="flex flex-wrap items-center gap-4 text-xs font-serif">
+ <label className="flex items-center gap-1.5 cursor-pointer select-none">
+ <input 
                   type="checkbox" 
                   checked={matchCase}
                   onChange={(e) => setMatchCase(e.target.checked)}
                   className="accent-amber-600 cursor-pointer"
                 />
-                <span>केस संवेदनशील (Match Case)</span>
-              </label>
+ <span>केस संवेदनशील (Match Case)</span>
+ </label>
 
-              <label className="flex items-center gap-1.5 cursor-pointer select-none">
-                <input 
+ <label className="flex items-center gap-1.5 cursor-pointer select-none">
+ <input 
                   type="checkbox" 
                   checked={wholeWord}
                   onChange={(e) => setWholeWord(e.target.checked)}
                   className="accent-amber-600 cursor-pointer"
                 />
-                <span>पूर्ण शब्द केवल (Whole Word)</span>
-              </label>
+ <span>पूर्ण शब्द केवल (Whole Word)</span>
+ </label>
 
-              <div className="flex items-center gap-2">
-                <span className="opacity-75">ग्रंथ फिल्टर:</span>
-                <select
+ <div className="flex items-center gap-2">
+ <span className="opacity-75">ग्रंथ फिल्टर:</span>
+ <select
                   value={granthaFilter}
                   onChange={(e) => setGranthaFilter(e.target.value)}
                   style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
                   className="px-2.5 py-1 rounded-lg border text-xs font-serif font-bold outline-none"
                 >
-                  <option value="all">सभी ग्रंथ (All Granthas)</option>
-                  <option value="Sakhi Sangrah">साखी संग्रह (Sakhi Sangrah)</option>
-                  <option value="Kabir Sagar">कबीर सागर (Kabir Sagar)</option>
-                  <option value="Bijak">बीजक (Bijak)</option>
-                </select>
-              </div>
-            </div>
+ <option value="all">सभी ग्रंथ (All Granthas)</option>
+ <option value="Sakhi Sangrah">साखी संग्रह (Sakhi Sangrah)</option>
+ <option value="Kabir Sagar">कबीर सागर (Kabir Sagar)</option>
+ <option value="Bijak">बीजक (Bijak)</option>
+ </select>
+ </div>
+ </div>
 
             {/* Action Buttons: Preview & Execute */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <button
+ <div className="flex flex-wrap items-center gap-3 pt-2">
+ <button
                 onClick={handlePreviewBulk}
                 disabled={!searchTerm.trim() || selectedFields.length === 0}
                 className="px-5 py-2.5 rounded-xl border border-amber-600 text-amber-900 dark:text-amber-100 hover:bg-amber-600/10 font-serif font-bold text-xs sm:text-sm flex items-center gap-2 cursor-pointer disabled:opacity-50"
               >
-                <Search className="w-4 h-4" />
-                <span>पूर्वावलोकन करें (Preview Matches)</span>
-              </button>
+ <Search className="w-4 h-4" />
+ <span>पूर्वावलोकन करें (Preview Matches)</span>
+ </button>
 
-              <button
+ <button
                 onClick={handleExecuteBulk}
                 disabled={!searchTerm.trim() || selectedFields.length === 0}
                 className="px-6 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-serif font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
               >
-                <Replace className="w-4 h-4" />
-                <span>सामूहिक प्रतिस्थापन लागू करें (Execute Bulk Replace)</span>
-              </button>
-            </div>
-          </div>
+ <Replace className="w-4 h-4" />
+ <span>सामूहिक प्रतिस्थापन लागू करें (Execute Bulk Replace)</span>
+ </button>
+ </div>
+ </div>
 
           {/* ======================================================== */}
           {/* PREVIEW RESULTS DISPLAY */}
           {/* ======================================================== */}
           {previewResult && (
-            <div 
+ <div 
               style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
               className="p-5 sm:p-6 rounded-3xl border shadow-xl space-y-4 animate-fadeIn"
             >
-              <div className="flex items-center justify-between border-b pb-3">
-                <div>
-                  <h4 className="font-serif font-bold text-base text-amber-950 dark:text-amber-100 flex items-center gap-2">
-                    <Search className="w-4 h-4 text-amber-600" />
+ <div className="flex items-center justify-between border-b pb-3">
+ <div>
+ <h4 className="font-serif font-bold text-base text-amber-950 dark:text-amber-100 flex items-center gap-2">
+ <Search className="w-4 h-4 text-amber-600" />
                     पूर्वावलोकन परिणाम: {previewResult.affectedSakhisCount} साखियों में {previewResult.totalReplacements} मैच मिले
-                  </h4>
-                  <p className="text-xs text-amber-800/80 dark:text-amber-300/80 mt-0.5">
+ </h4>
+ <p className="text-xs text-amber-800/80 dark:text-amber-300/80 mt-0.5">
                     नीचे दिए गए परिवर्तनों की समीक्षा करें। लागू करने हेतु "सामूहिक प्रतिस्थापन लागू करें" पर क्लिक करें।
-                  </p>
-                </div>
+ </p>
+ </div>
 
                 {previewResult.totalReplacements > 0 && (
-                  <button
+ <button
                     onClick={handleExecuteBulk}
                     className="px-4 py-2 rounded-xl bg-green-700 hover:bg-green-800 text-white font-serif font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-md"
                   >
-                    <Check className="w-4 h-4" />
-                    <span>अभी प्रतिस्थापित करें</span>
-                  </button>
+ <Check className="w-4 h-4" />
+ <span>अभी प्रतिस्थापित करें</span>
+ </button>
                 )}
-              </div>
+ </div>
 
               {previewResult.snippets.length === 0 ? (
-                <div className="p-6 text-center text-sm font-serif opacity-75">
+ <div className="p-6 text-center text-sm font-serif opacity-75">
                   दिए गए खोज शब्द "{searchTerm}" के लिए कोई मैच नहीं मिला।
-                </div>
+ </div>
               ) : (
-                <div className="space-y-3 max-h-[450px] overflow-y-auto pr-1">
+ <div className="space-y-3 max-h-[450px] overflow-y-auto pr-1">
                   {previewResult.snippets.map((snip, idx) => (
-                    <div 
+ <div 
                       key={idx}
                       className="p-3.5 rounded-2xl bg-black/5 dark:bg-white/5 border text-xs font-serif space-y-2"
                     >
-                      <div className="flex items-center justify-between">
-                        <span className="font-bold text-amber-900 dark:text-amber-200">
+ <div className="flex items-center justify-between">
+ <span className="font-bold text-amber-900 dark:text-amber-200">
                           साखी #{snip.sakhiNumber} • {snip.grantha} • {snip.category}
-                        </span>
-                        <span className="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-950 dark:text-amber-100 font-bold text-[10px]">
+ </span>
+ <span className="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-950 dark:text-amber-100 font-bold text-[10px]">
                           क्षेत्र: {snip.field} ({snip.matchCount} बार)
-                        </span>
-                      </div>
+ </span>
+ </div>
 
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
-                        <div className="p-2.5 rounded-xl bg-red-500/10 border border-red-500/20">
-                          <span className="block font-bold text-red-700 dark:text-red-400 text-[10px] mb-1">
+ <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+ <div className="p-2.5 rounded-xl bg-red-500/10 border border-red-500/20">
+ <span className="block font-bold text-red-700 dark:text-red-400 text-[10px] mb-1">
                             वर्तमान (Before):
-                          </span>
-                          <p className="line-through opacity-75 leading-relaxed">{snip.originalText}</p>
-                        </div>
-                        <div className="p-2.5 rounded-xl bg-green-500/10 border border-green-500/20">
-                          <span className="block font-bold text-green-700 dark:text-green-400 text-[10px] mb-1">
+ </span>
+ <p className="line-through opacity-75 leading-relaxed">{snip.originalText}</p>
+ </div>
+ <div className="p-2.5 rounded-xl bg-green-500/10 border border-green-500/20">
+ <span className="block font-bold text-green-700 dark:text-green-400 text-[10px] mb-1">
                             संशोधित (After):
-                          </span>
-                          <p className="font-bold text-green-800 dark:text-green-200 leading-relaxed">
+ </span>
+ <p className="font-bold text-green-800 dark:text-green-200 leading-relaxed">
                             {snip.modifiedText}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
+ </p>
+ </div>
+ </div>
+ </div>
                   ))}
-                </div>
+ </div>
               )}
-            </div>
+ </div>
           )}
-        </div>
+ </div>
       )}
-    </div>
+ </div>
   );
 };

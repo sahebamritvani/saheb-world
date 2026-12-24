@@ -314,7 +314,7 @@ export const UnifiedDohaCard: React.FC<UnifiedDohaCardProps> = ({
   };
 
   return (
-    <article
+ <article
       className={`relative w-full py-5 sm:py-6 px-2 sm:px-4 transition-colors duration-200 ${
         isDarkMode
           ? 'text-[#F5F5F5]'
@@ -322,42 +322,42 @@ export const UnifiedDohaCard: React.FC<UnifiedDohaCardProps> = ({
       } ${className}`}
     >
       {/* Clean Unboxed Vani Label Only — Zero inline action-button rows inside card */}
-      <div className="flex items-center justify-center mb-3 select-none">
-        <span
+ <div className="flex items-center justify-center mb-3 select-none">
+ <span
           style={{ color: '#D97706' }}
           className="text-xs sm:text-sm font-serif font-black tracking-wide text-center"
         >
           {customBadge || (
             language === 'pb' ? '✦ ਪ੍ਰਮਾਣਿਕ ਪਾਵਨ ਬਾਣੀ' :
             language === 'en' ? '✦ Authentic Sacred Vani' :
-            '✦ प्रामाणिक पावन वाणी'
+ '✦ प्रामाणिक पावन वाणी'
           )}{verseNumber ? ` #${verseNumber}` : ''}
-        </span>
-      </div>
+ </span>
+ </div>
 
       {/* Middle: Main Doha / Vani in Bold Maroon (2 clean lines) */}
-      <div className="py-3 sm:py-4 px-1 text-center select-text">
-        <div
+ <div className="py-3 sm:py-4 px-1 text-center select-text">
+ <div
           style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
           className={`${activeFontClass} font-black whitespace-pre-line tracking-tight ${getDohaFontSizeClass()}`}
         >
           {formattedVerse}
-        </div>
+ </div>
 
         {/* Source citation */}
         {sourceText && (
-          <div className="mt-2.5 flex items-center justify-center gap-1.5">
-            <span className="text-xs sm:text-sm font-serif font-bold text-amber-800/85 dark:text-amber-300/85 italic">
+ <div className="mt-2.5 flex items-center justify-center gap-1.5">
+ <span className="text-xs sm:text-sm font-serif font-bold text-amber-800/85 dark:text-amber-300/85 italic">
               ॥ {sourceText} ॥
-            </span>
-          </div>
+ </span>
+ </div>
         )}
-      </div>
+ </div>
 
       {/* Bottom: Open Scripture Meaning (भावार्थ) & Life Message without nested heavy boxes */}
       {(meaningText || lifeMessageText) && (
-        <div className="mt-2">
-          <button
+ <div className="mt-2">
+ <button
             type="button"
             onClick={() => {
               sacredHaptics.lightTap();
@@ -365,61 +365,61 @@ export const UnifiedDohaCard: React.FC<UnifiedDohaCardProps> = ({
             }}
             className="w-full py-1.5 px-2 flex items-center justify-between text-xs font-serif font-bold text-amber-900 dark:text-amber-200 hover:opacity-80 transition-opacity cursor-pointer select-none"
           >
-            <span className="flex items-center gap-1.5">
-              <span>📖</span>
-              <span>{language === 'pb' ? 'ਸਰਲ ਭਾਵਾਰਥ ਤੇ ਜੀਵਨ ਸੰਦੇਸ਼' : language === 'en' ? 'Simple Meaning & Life Message' : 'सरल भावार्थ एवं जीवन संदेश'}</span>
-            </span>
+ <span className="flex items-center gap-1.5">
+ <span>📖</span>
+ <span>{language === 'pb' ? 'ਸਰਲ ਭਾਵਾਰਥ ਤੇ ਜੀਵਨ ਸੰਦੇਸ਼' : language === 'en' ? 'Simple Meaning & Life Message' : 'सरल भावार्थ एवं जीवन संदेश'}</span>
+ </span>
             {isMeaningExpanded ? (
-              <ChevronUp className="w-4 h-4 text-amber-700 dark:text-amber-400" />
+ <ChevronUp className="w-4 h-4 text-amber-700 dark:text-amber-400" />
             ) : (
-              <ChevronDown className="w-4 h-4 text-amber-700 dark:text-amber-400" />
+ <ChevronDown className="w-4 h-4 text-amber-700 dark:text-amber-400" />
             )}
-          </button>
+ </button>
 
-          <AnimatePresence>
+ <AnimatePresence>
             {isMeaningExpanded && (
-              <motion.div
+ <motion.div
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
                 className="pt-2 pl-3 sm:pl-4 border-l-2 border-amber-500/35 space-y-2.5 text-left"
               >
                 {meaningText && (
-                  <div className={`text-xs sm:text-sm ${activeFontClass} leading-relaxed text-stone-800 dark:text-stone-200`}>
-                    <span className="font-bold text-amber-900 dark:text-amber-300 mr-1.5">
+ <div className={`text-xs sm:text-sm ${activeFontClass} leading-relaxed text-stone-800 dark:text-stone-200`}>
+ <span className="font-bold text-amber-900 dark:text-amber-300 mr-1.5">
                       {language === 'pb' ? 'ਭਾਵਾਰਥ: ' : language === 'en' ? 'Meaning: ' : 'भावार्थ: '}
-                    </span>
+ </span>
                     {meaningText}
-                  </div>
+ </div>
                 )}
 
                 {lifeMessageText && (
-                  <div className={`text-xs sm:text-sm ${activeFontClass} leading-relaxed text-amber-950 dark:text-amber-100`}>
-                    <span className="font-bold text-amber-900 dark:text-amber-200 mr-1.5">
+ <div className={`text-xs sm:text-sm ${activeFontClass} leading-relaxed text-amber-950 dark:text-amber-100`}>
+ <span className="font-bold text-amber-900 dark:text-amber-200 mr-1.5">
                       🌟 {language === 'pb' ? 'ਜੀਵਨ ਸੰਦੇਸ਼: ' : language === 'en' ? 'Life Message: ' : 'जीवन संदेश: '}
-                    </span>
+ </span>
                     {lifeMessageText}
-                  </div>
+ </div>
                 )}
-              </motion.div>
+ </motion.div>
             )}
-          </AnimatePresence>
-        </div>
+ </AnimatePresence>
+ </div>
       )}
 
       {footerExtra && (
-        <div className="pt-3 mt-2 flex items-center justify-between gap-2">
+ <div className="pt-3 mt-2 flex items-center justify-between gap-2">
           {footerExtra}
-        </div>
+ </div>
       )}
 
       {/* Open Sacred Scripture Divider Line with Centered ✦ */}
-      <div className="relative mt-6 flex items-center justify-center select-none" aria-hidden="true">
-        <div className="w-full border-b border-[rgba(217,119,6,0.25)]" />
-        <span className="absolute px-3 text-xs font-bold text-[#D97706] bg-[#FDF8EE] dark:bg-[#1E150F]">
+ <div className="relative mt-6 flex items-center justify-center select-none" aria-hidden="true">
+ <div className="w-full border-b border-[rgba(217,119,6,0.25)]" />
+ <span className="absolute px-3 text-xs font-bold text-[#D97706] bg-[#FDF8EE] dark:bg-[#1E150F]">
           ✦
-        </span>
-      </div>
-    </article>
+ </span>
+ </div>
+ </article>
   );
 };

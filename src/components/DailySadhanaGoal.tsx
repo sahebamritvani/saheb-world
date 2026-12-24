@@ -185,278 +185,278 @@ export const DailySadhanaGoal: React.FC<DailySadhanaGoalProps> = ({
   };
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6 pb-20">
+ <div className="max-w-3xl mx-auto space-y-6 pb-20">
       {/* Main Header & Streak */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 className="text-2xl font-black font-serif flex items-center gap-2" style={{ color: theme.sacredMaroon }}>
-            <Target className="w-6 h-6 text-amber-600" />
-            <span>{isHi ? 'दैनिक साधना लक्ष्य' : isPb ? 'ਰੋਜ਼ਾਨਾ ਸਾਧਨਾ ਟੀਚੇ' : 'Daily Sadhana Goals'}</span>
-          </h2>
-          <p className="text-xs opacity-75" style={{ color: theme.textSecondary }}>
+ <div className="flex flex-wrap items-center justify-between gap-4">
+ <div>
+ <h2 className="text-2xl font-black font-serif flex items-center gap-2" style={{ color: theme.sacredMaroon }}>
+ <Target className="w-6 h-6 text-amber-600" />
+ <span>{isHi ? 'दैनिक साधना लक्ष्य' : isPb ? 'ਰੋਜ਼ਾਨਾ ਸਾਧਨਾ ਟੀਚੇ' : 'Daily Sadhana Goals'}</span>
+ </h2>
+ <p className="text-xs opacity-75" style={{ color: theme.textSecondary }}>
             {isHi
               ? 'स्वाध्याय, ध्यान, सुमिरन व नितनेम का दैनिक संकल्प एवं प्रगति'
               : isPb
               ? 'ਸਵਾਧਿਆਏ, ਧਿਆਨ, ਸਿਮਰਨ ਤੇ ਨਿਤਨੇਮ ਦਾ ਰੋਜ਼ਾਨਾ ਸੰਕਲਪ ਅਤੇ ਪ੍ਰਗਤੀ'
               : 'Track your daily devotional commitment and spiritual discipline'}
-          </p>
-        </div>
+ </p>
+ </div>
 
-        <div className="flex items-center gap-2">
+ <div className="flex items-center gap-2">
           {/* Streak Badge */}
-          <div className="px-3.5 py-1.5 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center gap-1.5 shadow-xs">
-            <Flame className="w-4 h-4 text-orange-600 animate-bounce" />
-            <span className="font-bold text-xs text-amber-900 dark:text-amber-200">
+ <div className="px-3.5 py-1.5 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center gap-1.5 shadow-xs">
+ <Flame className="w-4 h-4 text-orange-600 animate-bounce" />
+ <span className="font-bold text-xs text-amber-900 dark:text-amber-200">
               {streakDays} {isHi ? 'दिन निरंतर साधना' : isPb ? 'ਦਿਨ ਨਿਰੰਤਰ ਸਾਧਨਾ' : 'Days Streak'}
-            </span>
-          </div>
+ </span>
+ </div>
 
-        </div>
-      </div>
+ </div>
+ </div>
 
       {/* Overall Progress Hero Card */}
-      <div
+ <div
         className="p-6 rounded-3xl border shadow-xl relative overflow-hidden space-y-4"
         style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
       >
-        <div className="flex items-center justify-between">
-          <div className="space-y-1">
-            <span className="text-[11px] font-bold uppercase tracking-widest text-amber-700 dark:text-amber-300">
+ <div className="flex items-center justify-between">
+ <div className="space-y-1">
+ <span className="text-[11px] font-bold uppercase tracking-widest text-amber-700 dark:text-amber-300">
               {isHi ? 'आज की साधना पूर्णता' : isPb ? 'ਅੱਜ ਦੀ ਸਾਧਨਾ ਸੰਪੂਰਨਤਾ' : 'Today’s Sadhana Progress'}
-            </span>
-            <div className="text-3xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ </span>
+ <div className="text-3xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
               {totalPercent}% {totalPercent >= 100 ? (isHi ? '👑 पूर्णम्!' : isPb ? '👑 ਸੰਪੂਰਨ!' : '👑 Complete!') : isHi ? 'संपन्न' : isPb ? 'ਸੰਪੰਨ' : 'Complete'}
-            </div>
-          </div>
+ </div>
+ </div>
 
-          <div className="w-16 h-16 rounded-full border-4 border-amber-500/30 flex items-center justify-center font-bold font-mono text-base shadow-inner text-amber-800 dark:text-amber-200 bg-amber-500/10">
+ <div className="w-16 h-16 rounded-full border-4 border-amber-500/30 flex items-center justify-center font-bold font-mono text-base shadow-inner text-amber-800 dark:text-amber-200 bg-amber-500/10">
             {totalPercent}%
-          </div>
-        </div>
+ </div>
+ </div>
 
         {/* Multi-layered progress bar */}
-        <div className="w-full h-3 bg-black/5 dark:bg-white/10 rounded-full overflow-hidden">
-          <motion.div
+ <div className="w-full h-3 bg-black/5 dark:bg-white/10 rounded-full overflow-hidden">
+ <motion.div
             className="h-full rounded-full transition-all duration-500"
             style={{ 
               width: `${totalPercent}%`,
               backgroundColor: totalPercent >= 100 ? '#16A34A' : theme.sacredMaroon 
             }}
           />
-        </div>
+ </div>
 
         {totalPercent >= 100 && (
-          <div className="p-2.5 rounded-xl bg-green-500/15 border border-green-500/30 text-green-900 dark:text-green-200 text-xs font-bold text-center flex items-center justify-center gap-1.5 animate-fadeIn">
-            <Award className="w-4 h-4 text-green-600" />
-            <span>
+ <div className="p-2.5 rounded-xl bg-green-500/15 border border-green-500/30 text-green-900 dark:text-green-200 text-xs font-bold text-center flex items-center justify-center gap-1.5 animate-fadeIn">
+ <Award className="w-4 h-4 text-green-600" />
+ <span>
               {isHi
                 ? 'सतगुरु आशीर्वाद: आज का पावन साधना संकल्प पूर्ण हुआ!'
                 : isPb
                 ? 'ਸਤਗੁਰੂ ਅਸ਼ੀਰਵਾਦ: ਅੱਜ ਦਾ ਪਾਵਨ ਸਾਧਨਾ ਸੰਕਲਪ ਪੂਰਾ ਹੋਇਆ!'
                 : 'Satguru Blessings: Daily Sadhana goals fully achieved!'}
-            </span>
-          </div>
+ </span>
+ </div>
         )}
-      </div>
+ </div>
 
       {/* The 4 Core Sadhana Pillars */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {/* Pillar 1: Sakhis Swadhyay */}
-        <div 
+ <div 
           className="p-5 rounded-2xl border space-y-3"
           style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
         >
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-700 flex items-center justify-center">
-                <BookOpen className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="font-bold text-sm font-serif" style={{ color: theme.textPrimary }}>
+ <div className="flex items-center justify-between">
+ <div className="flex items-center gap-2.5">
+ <div className="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-700 flex items-center justify-center">
+ <BookOpen className="w-5 h-5" />
+ </div>
+ <div>
+ <h4 className="font-bold text-sm font-serif" style={{ color: theme.textPrimary }}>
                   {isHi ? 'पावन साखी स्वाध्याय' : isPb ? 'ਪਾਵਨ ਸਾਖੀ ਸਵਾਧਿਆਏ' : 'Sakhi Swadhyay'}
-                </h4>
-                <span className="text-[11px] opacity-70">
+ </h4>
+ <span className="text-[11px] opacity-70">
                   {progress.sakhisDone} / {goals.sakhisTarget} {isHi ? 'साखियाँ' : isPb ? 'ਸਾਖੀਆਂ' : 'Sakhis'}
-                </span>
-              </div>
-            </div>
-            <span className="font-bold font-mono text-xs text-amber-700">{sakhiPercent}%</span>
-          </div>
+ </span>
+ </div>
+ </div>
+ <span className="font-bold font-mono text-xs text-amber-700">{sakhiPercent}%</span>
+ </div>
 
-          <div className="flex items-center justify-between gap-2 pt-2">
-            <div className="flex items-center gap-1">
-              <button
+ <div className="flex items-center justify-between gap-2 pt-2">
+ <div className="flex items-center gap-1">
+ <button
                 type="button"
                 onClick={() => updateProgress('sakhisDone', -1)}
                 className="w-8 h-8 rounded-lg border flex items-center justify-center hover:bg-black/5 cursor-pointer text-xs"
               >
-                <Minus className="w-3.5 h-3.5" />
-              </button>
-              <button
+ <Minus className="w-3.5 h-3.5" />
+ </button>
+ <button
                 type="button"
                 onClick={() => updateProgress('sakhisDone', 1)}
                 className="w-8 h-8 rounded-lg border flex items-center justify-center hover:bg-black/5 cursor-pointer text-xs font-bold"
               >
-                <Plus className="w-3.5 h-3.5" />
-              </button>
-            </div>
+ <Plus className="w-3.5 h-3.5" />
+ </button>
+ </div>
 
             {onNavigateToSwadhyay && (
-              <button
+ <button
                 type="button"
                 onClick={onNavigateToSwadhyay}
                 className="px-3 py-1.5 rounded-lg border border-amber-500/40 text-xs font-bold text-amber-800 dark:text-amber-200 hover:bg-amber-500/10 cursor-pointer"
               >
                 {isHi ? 'स्वाध्याय करें' : isPb ? 'ਸਵਾਧਿਆਏ ਕਰੋ' : 'Study'}
-              </button>
+ </button>
             )}
-          </div>
-        </div>
+ </div>
+ </div>
 
         {/* Pillar 2: Amritvela Dhyan (Meditation) */}
-        <div 
+ <div 
           className="p-5 rounded-2xl border space-y-3"
           style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
         >
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-orange-500/15 text-orange-700 flex items-center justify-center">
-                <Clock className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="font-bold text-sm font-serif" style={{ color: theme.textPrimary }}>
+ <div className="flex items-center justify-between">
+ <div className="flex items-center gap-2.5">
+ <div className="w-10 h-10 rounded-xl bg-orange-500/15 text-orange-700 flex items-center justify-center">
+ <Clock className="w-5 h-5" />
+ </div>
+ <div>
+ <h4 className="font-bold text-sm font-serif" style={{ color: theme.textPrimary }}>
                   {isHi ? 'अमृतवेला ध्यान व मौन' : isPb ? 'ਅੰਮ੍ਰਿਤਵੇਲਾ ਧਿਆਨ ਤੇ ਮੌਨ' : 'Meditation & Dhyan'}
-                </h4>
-                <span className="text-[11px] opacity-70">
+ </h4>
+ <span className="text-[11px] opacity-70">
                   {progress.dhyanMinutesDone} / {goals.dhyanMinutesTarget} {isHi ? 'मिनट' : isPb ? 'ਮਿੰਟ' : 'Mins'}
-                </span>
-              </div>
-            </div>
-            <span className="font-bold font-mono text-xs text-orange-700">{dhyanPercent}%</span>
-          </div>
+ </span>
+ </div>
+ </div>
+ <span className="font-bold font-mono text-xs text-orange-700">{dhyanPercent}%</span>
+ </div>
 
-          <div className="flex items-center justify-between gap-2 pt-2">
-            <div className="flex items-center gap-1">
-              <button
+ <div className="flex items-center justify-between gap-2 pt-2">
+ <div className="flex items-center gap-1">
+ <button
                 type="button"
                 onClick={() => updateProgress('dhyanMinutesDone', -5)}
                 className="px-2 py-1 rounded-lg border text-xs hover:bg-black/5 cursor-pointer"
               >
                 {isHi ? '-5 मि.' : isPb ? '-5 ਮਿੰ.' : '-5m'}
-              </button>
-              <button
+ </button>
+ <button
                 type="button"
                 onClick={() => updateProgress('dhyanMinutesDone', 5)}
                 className="px-2 py-1 rounded-lg border text-xs font-bold hover:bg-black/5 cursor-pointer"
               >
                 {isHi ? '+5 मि.' : isPb ? '+5 ਮਿੰ.' : '+5m'}
-              </button>
-            </div>
+ </button>
+ </div>
 
             {onNavigateToTimer && (
-              <button
+ <button
                 type="button"
                 onClick={onNavigateToTimer}
                 className="px-3 py-1.5 rounded-lg border border-orange-500/40 text-xs font-bold text-orange-800 dark:text-orange-200 hover:bg-orange-500/10 cursor-pointer"
               >
                 {isHi ? 'टाइमर खोलें' : isPb ? 'ਟਾਈਮਰ ਖੋਲ੍ਹੋ' : 'Timer'}
-              </button>
+ </button>
             )}
-          </div>
-        </div>
+ </div>
+ </div>
 
         {/* Pillar 3: Satyanaam Mantra Japa */}
-        <div 
+ <div 
           className="p-5 rounded-2xl border space-y-3"
           style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
         >
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-700 flex items-center justify-center">
-                <Sparkles className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="font-bold text-sm font-serif" style={{ color: theme.textPrimary }}>
+ <div className="flex items-center justify-between">
+ <div className="flex items-center gap-2.5">
+ <div className="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-700 flex items-center justify-center">
+ <Sparkles className="w-5 h-5" />
+ </div>
+ <div>
+ <h4 className="font-bold text-sm font-serif" style={{ color: theme.textPrimary }}>
                   {isHi ? 'सत्यनाम जप व सुमिरन' : isPb ? 'ਸਤਯਨਾਮ ਜਪ ਤੇ ਸਿਮਰਨ' : 'Satyanaam Mantra Japa'}
-                </h4>
-                <span className="text-[11px] opacity-70">
+ </h4>
+ <span className="text-[11px] opacity-70">
                   {progress.mantraDone} / {goals.mantraTarget} {isHi ? 'बार' : isPb ? 'ਵਾਰ' : 'Reps'}
-                </span>
-              </div>
-            </div>
-            <span className="font-bold font-mono text-xs text-rose-700">{mantraPercent}%</span>
-          </div>
+ </span>
+ </div>
+ </div>
+ <span className="font-bold font-mono text-xs text-rose-700">{mantraPercent}%</span>
+ </div>
 
-          <div className="flex items-center justify-between gap-2 pt-2">
-            <div className="flex items-center gap-1">
-              <button
+ <div className="flex items-center justify-between gap-2 pt-2">
+ <div className="flex items-center gap-1">
+ <button
                 type="button"
                 onClick={() => updateProgress('mantraDone', 108)}
                 className="px-2.5 py-1 rounded-lg border text-xs font-bold hover:bg-black/5 cursor-pointer"
               >
                 +108
-              </button>
-              <button
+ </button>
+ <button
                 type="button"
                 onClick={() => updateProgress('mantraDone', -108)}
                 className="px-2 py-1 rounded-lg border text-xs hover:bg-black/5 cursor-pointer"
               >
                 -108
-              </button>
-            </div>
+ </button>
+ </div>
 
             {onNavigateToMantra && (
-              <button
+ <button
                 type="button"
                 onClick={onNavigateToMantra}
                 className="px-3 py-1.5 rounded-lg border border-rose-500/40 text-xs font-bold text-rose-800 dark:text-rose-200 hover:bg-rose-500/10 cursor-pointer"
               >
                 {isHi ? 'जाप माला' : isPb ? 'ਜਾਪ ਮਾਲਾ' : 'Counter'}
-              </button>
+ </button>
             )}
-          </div>
-        </div>
+ </div>
+ </div>
 
         {/* Pillar 4: Nitnem Gutka Recitation */}
-        <div 
+ <div 
           className="p-5 rounded-2xl border space-y-3 cursor-pointer select-none"
           onClick={() => updateProgress('nitnemDone', !progress.nitnemDone)}
           style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
         >
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-700 flex items-center justify-center">
+ <div className="flex items-center justify-between">
+ <div className="flex items-center gap-2.5">
+ <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-700 flex items-center justify-center">
                 {progress.nitnemDone ? <CheckCircle2 className="w-5 h-5 text-emerald-600" /> : <Circle className="w-5 h-5 text-emerald-600" />}
-              </div>
-              <div>
-                <h4 className="font-bold text-sm font-serif" style={{ color: theme.textPrimary }}>
+ </div>
+ <div>
+ <h4 className="font-bold text-sm font-serif" style={{ color: theme.textPrimary }}>
                   {isHi ? 'नितनेम गुटका व आरती पाठ' : isPb ? 'ਨਿਤਨੇਮ ਗੁਟਕਾ ਤੇ ਆਰਤੀ ਪਾਠ' : 'Daily Nitnem & Aarti'}
-                </h4>
-                <span className="text-[11px] opacity-70">
+ </h4>
+ <span className="text-[11px] opacity-70">
                   {progress.nitnemDone
                     ? (isHi ? 'सम्पन्न ✓' : isPb ? 'ਸੰਪੰਨ ✓' : 'Completed')
                     : (isHi ? 'लंबित' : isPb ? 'ਬਾਕੀ' : 'Pending')}
-                </span>
-              </div>
-            </div>
-            <span className="font-bold font-mono text-xs text-emerald-700">{nitnemPercent}%</span>
-          </div>
+ </span>
+ </div>
+ </div>
+ <span className="font-bold font-mono text-xs text-emerald-700">{nitnemPercent}%</span>
+ </div>
 
-          <div className="pt-2 text-xs font-bold text-emerald-700 flex items-center gap-1.5">
-            <span>
+ <div className="pt-2 text-xs font-bold text-emerald-700 flex items-center gap-1.5">
+ <span>
               {progress.nitnemDone
                 ? (isHi ? '✓ आज का पाठ सम्पन्न' : isPb ? '✓ ਅੱਜ ਦਾ ਪਾਠ ਸੰਪੰਨ' : 'Marked as read')
                 : (isHi ? 'क्लिक करके पूर्ण चिह्नित करें' : isPb ? 'ਪੂਰਾ ਕਰਨ ਲਈ ਕਲਿੱਕ ਕਰੋ' : 'Click to complete')}
-            </span>
-          </div>
-        </div>
-      </div>
+ </span>
+ </div>
+ </div>
+ </div>
 
       {/* नित्य पावन संकल्प — Moved into Slot #28 */}
-      <DailyAffirmationsWidget
+ <DailyAffirmationsWidget
         language={language}
         onOpenDiaryWithVerse={onOpenDiaryWithVerse}
       />
-    </div>
+ </div>
   );
 };

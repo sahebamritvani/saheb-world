@@ -302,44 +302,44 @@ export const GuruJiDasSutraView: React.FC<GuruJiDasSutraViewProps> = ({
     if (mode === 'all') {
       content = [
         SACRED_BRANDING.header[activeLang],
-        'सतगुरु कबीर साहेब के १० पावन सत्य वचन सूत्र (त्रिभाषी / Tri-lingual)',
-        '====================================================',
-        '',
+ 'सतगुरु कबीर साहेब के १० पावन सत्य वचन सूत्र (त्रिभाषी / Tri-lingual)',
+ '====================================================',
+ '',
         ...resolvedSutras.map((s) => {
           return [
-            `【 सूत्र ${s.num} 】`,
-            `🇮🇳 हिंदी: ${s.sutra.hi}`,
-            `   भावार्थ: ${s.bhavarth.hi}`,
-            `   जीवन संदेश: ${s.lifeMessage.hi}`,
-            `ੴ ਪੰਜਾਬੀ: ${s.sutra.pb}`,
-            `   ਭਾਵਾਰਥ: ${s.bhavarth.pb}`,
-            `   ਜੀਵਨ ਸੰਦੇਸ਼: ${s.lifeMessage.pb}`,
-            `🇬🇧 English: ${s.sutra.en}`,
-            `   Meaning: ${s.bhavarth.en}`,
-            `   Life Message: ${s.lifeMessage.en}`,
-            '',
+ `【 सूत्र ${s.num} 】`,
+ `🇮🇳 हिंदी: ${s.sutra.hi}`,
+ `   भावार्थ: ${s.bhavarth.hi}`,
+ `   जीवन संदेश: ${s.lifeMessage.hi}`,
+ `ਪੰਜਾਬੀ: ${s.sutra.pb}`,
+ `   ਭਾਵਾਰਥ: ${s.bhavarth.pb}`,
+ `   ਜੀਵਨ ਸੰਦੇਸ਼: ${s.lifeMessage.pb}`,
+ `🇬🇧 English: ${s.sutra.en}`,
+ `   Meaning: ${s.bhavarth.en}`,
+ `   Life Message: ${s.lifeMessage.en}`,
+ '',
           ].join('\n');
         }),
-        '।। साहेब बंदगी साहेब ।।',
+ '।। साहेब बंदगी साहेब ।।',
       ].join('\n');
     } else {
       content = [
         DAS_SUTRAS_METADATA.headerBadge[activeLang],
-        '',
+ '',
         DAS_SUTRAS_METADATA.title[activeLang],
         DAS_SUTRAS_METADATA.subtitle[activeLang],
-        '',
-        '====================================================',
+ '',
+ '====================================================',
         ...resolvedSutras.map(
           (s) =>
-            `${s.num}. ${s.sutra[activeLang]}\n   ${DAS_SUTRAS_METADATA.bhavarthLabel[activeLang]} ${s.bhavarth[activeLang]}\n   🌱 ${DAS_SUTRAS_METADATA.lifeMessageLabel[activeLang]} ${s.lifeMessage[activeLang]}\n`
+ `${s.num}. ${s.sutra[activeLang]}\n   ${DAS_SUTRAS_METADATA.bhavarthLabel[activeLang]} ${s.bhavarth[activeLang]}\n   🌱 ${DAS_SUTRAS_METADATA.lifeMessageLabel[activeLang]} ${s.lifeMessage[activeLang]}\n`
         ),
-        '====================================================',
+ '====================================================',
         DAS_SUTRAS_METADATA.summaryCardTitle[activeLang],
         ...DAS_SUTRAS_METADATA.summaryStages.map(
           (st) => `• ${st[activeLang] || st.hi}`
         ),
-        '',
+ '',
         DAS_SUTRAS_METADATA.salutation[activeLang],
       ].join('\n');
     }
@@ -352,10 +352,10 @@ export const GuruJiDasSutraView: React.FC<GuruJiDasSutraViewProps> = ({
   // Copy single items
   const handleCopySingle = (sutraItem: SatyaVachanSutra) => {
     const text = [
-      `${sutraItem.num}. ${sutraItem.sutra[activeLang]}`,
-      `${DAS_SUTRAS_METADATA.bhavarthLabel[activeLang]} ${sutraItem.bhavarth[activeLang]}`,
-      `🌱 ${DAS_SUTRAS_METADATA.lifeMessageLabel[activeLang]} ${sutraItem.lifeMessage[activeLang]}`,
-      '।। साहेब बंदगी साहेब ।।',
+ `${sutraItem.num}. ${sutraItem.sutra[activeLang]}`,
+ `${DAS_SUTRAS_METADATA.bhavarthLabel[activeLang]} ${sutraItem.bhavarth[activeLang]}`,
+ `🌱 ${DAS_SUTRAS_METADATA.lifeMessageLabel[activeLang]} ${sutraItem.lifeMessage[activeLang]}`,
+ '।। साहेब बंदगी साहेब ।।',
     ].join('\n');
 
     navigator.clipboard.writeText(text);
@@ -369,9 +369,9 @@ export const GuruJiDasSutraView: React.FC<GuruJiDasSutraViewProps> = ({
     const text = [
       SACRED_BRANDING.header[activeLang],
       DAS_SUTRAS_METADATA.title[activeLang],
-      '',
+ '',
       ...resolvedSutras.map((s) => `${s.num}. ${s.sutra[activeLang]}`),
-      '',
+ '',
       DAS_SUTRAS_METADATA.salutation[activeLang],
     ].join('\n');
 
@@ -447,50 +447,50 @@ export const GuruJiDasSutraView: React.FC<GuruJiDasSutraViewProps> = ({
   }[activeLang];
 
   return (
-    <div
+ <div
       id="guru-ji-das-sutra-container"
       className="w-full space-y-6"
     >
 
       {/* 3. SACRED HEADER & PROMINENT LANGUAGE CONTROLS */}
-      <div className="p-4 sm:p-6 border-b space-y-4" style={{ borderColor: theme.cardBorder }}>
-        <div className="text-center space-y-2">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-widest bg-amber-500/20 text-amber-800 dark:text-amber-200 border border-amber-500/40">
-            <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-            <span>{uiLabels.tagBadge}</span>
-          </span>
+ <div className="p-4 sm:p-6 border-b space-y-4" style={{ borderColor: theme.cardBorder }}>
+ <div className="text-center space-y-2">
+ <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-widest bg-amber-500/20 text-amber-800 dark:text-amber-200 border border-amber-500/40">
+ <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+ <span>{uiLabels.tagBadge}</span>
+ </span>
 
-          <h1
+ <h1
             className="text-2xl sm:text-3xl lg:text-4xl font-black font-serif drop-shadow-xs leading-tight"
             style={{ color: theme.sacredMaroon }}
           >
             {uiLabels.mainTitle}
-          </h1>
+ </h1>
 
-          <p
+ <p
             className="text-xs sm:text-sm font-serif max-w-2xl mx-auto leading-relaxed"
             style={{ color: theme.textSecondary }}
           >
             {uiLabels.subtitle}
-          </p>
-        </div>
+ </p>
+ </div>
 
         {/* 🌟 PROMINENT MULTI-LANGUAGE SELECTION BAR 🌟 */}
-        <div
+ <div
           style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
           className="p-3.5 rounded-2xl border-2 space-y-2.5 shadow-sm"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <Languages className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-              <span className="text-xs font-black uppercase tracking-wider font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="flex flex-wrap items-center justify-between gap-2">
+ <div className="flex items-center gap-2">
+ <Languages className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+ <span className="text-xs font-black uppercase tracking-wider font-serif" style={{ color: theme.sacredMaroon }}>
                 {uiLabels.langTitle}
-              </span>
-            </div>
+ </span>
+ </div>
 
             {/* View Mode Toggle */}
-            <div className="flex items-center gap-1 p-0.5 rounded-xl border bg-black/5 dark:bg-white/5" style={{ borderColor: theme.cardBorder }}>
-              <button
+ <div className="flex items-center gap-1 p-0.5 rounded-xl border bg-black/5 dark:bg-white/5" style={{ borderColor: theme.cardBorder }}>
+ <button
                 type="button"
                 onClick={() => setDisplayMode('single')}
                 className={`px-2.5 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 cursor-pointer ${
@@ -499,10 +499,10 @@ export const GuruJiDasSutraView: React.FC<GuruJiDasSutraViewProps> = ({
                     : 'text-stone-600 dark:text-stone-300 hover:text-amber-600'
                 }`}
               >
-                <span>{uiLabels.btnSingle}</span>
-              </button>
+ <span>{uiLabels.btnSingle}</span>
+ </button>
 
-              <button
+ <button
                 type="button"
                 onClick={() => setDisplayMode('trilingual')}
                 className={`px-2.5 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 cursor-pointer ${
@@ -511,14 +511,14 @@ export const GuruJiDasSutraView: React.FC<GuruJiDasSutraViewProps> = ({
                     : 'text-stone-600 dark:text-stone-300 hover:text-amber-600'
                 }`}
               >
-                <span>🌐 {uiLabels.btnTrilingual}</span>
-              </button>
-            </div>
-          </div>
+ <span>🌐 {uiLabels.btnTrilingual}</span>
+ </button>
+ </div>
+ </div>
 
           {/* 3 Language Buttons */}
-          <div className="grid grid-cols-3 gap-2">
-            <button
+ <div className="grid grid-cols-3 gap-2">
+ <button
               type="button"
               onClick={() => handleSelectLanguage('hi')}
               style={{
@@ -528,12 +528,12 @@ export const GuruJiDasSutraView: React.FC<GuruJiDasSutraViewProps> = ({
               }}
               className="py-2.5 px-2 rounded-xl border-2 font-bold text-xs sm:text-sm font-serif flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-xs hover:border-amber-500 active:scale-95"
             >
-              <span className="text-base">🇮🇳</span>
-              <span className="font-black">हिंदी</span>
+ <span className="text-base">🇮🇳</span>
+ <span className="font-black">हिंदी</span>
               {activeLang === 'hi' && displayMode === 'single' && <Check className="w-3.5 h-3.5 ml-1" />}
-            </button>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={() => handleSelectLanguage('pb')}
               style={{
@@ -543,12 +543,12 @@ export const GuruJiDasSutraView: React.FC<GuruJiDasSutraViewProps> = ({
               }}
               className="py-2.5 px-2 rounded-xl border-2 font-bold text-xs sm:text-sm font-serif flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-xs hover:border-amber-500 active:scale-95"
             >
-              <span className="text-base">ੴ</span>
-              <span className="font-black">ਪੰਜਾਬੀ</span>
+ <span className="text-base">✦</span>
+ <span className="font-black">ਪੰਜਾਬੀ</span>
               {activeLang === 'pb' && displayMode === 'single' && <Check className="w-3.5 h-3.5 ml-1" />}
-            </button>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={() => handleSelectLanguage('en')}
               style={{
@@ -558,16 +558,16 @@ export const GuruJiDasSutraView: React.FC<GuruJiDasSutraViewProps> = ({
               }}
               className="py-2.5 px-2 rounded-xl border-2 font-bold text-xs sm:text-sm font-serif flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-xs hover:border-amber-500 active:scale-95"
             >
-              <span className="text-base">🇬🇧</span>
-              <span className="font-black">English</span>
+ <span className="text-base">🇬🇧</span>
+ <span className="font-black">English</span>
               {activeLang === 'en' && displayMode === 'single' && <Check className="w-3.5 h-3.5 ml-1" />}
-            </button>
-          </div>
-        </div>
+ </button>
+ </div>
+ </div>
 
         {/* Action Controls: Audio Recitation & Copy Buttons */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
-          <button
+ <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+ <button
             type="button"
             onClick={playAllSutras}
             style={{
@@ -578,20 +578,20 @@ export const GuruJiDasSutraView: React.FC<GuruJiDasSutraViewProps> = ({
             className="px-4 py-2 rounded-xl border-2 text-xs font-black font-serif flex items-center gap-2 shadow-xs hover:scale-[1.02] transition-all cursor-pointer active:scale-95"
           >
             {isPlayingAll ? (
-              <>
-                <VolumeX className="w-4 h-4 text-red-600 animate-pulse" />
-                <span>{uiLabels.btnPlayAll}</span>
-              </>
+ <>
+ <VolumeX className="w-4 h-4 text-red-600 animate-pulse" />
+ <span>{uiLabels.btnPlayAll}</span>
+ </>
             ) : (
-              <>
-                <Volume2 className="w-4 h-4 text-amber-700 dark:text-amber-300" />
-                <span>{uiLabels.btnPlayAll}</span>
-              </>
+ <>
+ <Volume2 className="w-4 h-4 text-amber-700 dark:text-amber-300" />
+ <span>{uiLabels.btnPlayAll}</span>
+ </>
             )}
-          </button>
+ </button>
 
-          <div className="flex items-center gap-2">
-            <button
+ <div className="flex items-center gap-2">
+ <button
               type="button"
               onClick={() => handleCopyAll('active')}
               style={{
@@ -602,30 +602,30 @@ export const GuruJiDasSutraView: React.FC<GuruJiDasSutraViewProps> = ({
               className="px-3.5 py-2 rounded-xl border text-xs font-bold font-serif flex items-center gap-1.5 shadow-2xs hover:border-amber-500 transition-all cursor-pointer active:scale-95"
             >
               {isCopied ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-green-600" />
-                  <span className="text-green-700 dark:text-green-400 font-black">
+ <>
+ <Check className="w-3.5 h-3.5 text-green-600" />
+ <span className="text-green-700 dark:text-green-400 font-black">
                     {DAS_SUTRAS_METADATA.copiedBtn[activeLang]}
-                  </span>
-                </>
+ </span>
+ </>
               ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5 text-amber-700" />
-                  <span>{uiLabels.btnCopyActive}</span>
-                </>
+ <>
+ <Copy className="w-3.5 h-3.5 text-amber-700" />
+ <span>{uiLabels.btnCopyActive}</span>
+ </>
               )}
-            </button>
-          </div>
-        </div>
-      </div>
+ </button>
+ </div>
+ </div>
+ </div>
 
       {/* 4. CONTENT CARDS (TEN SATYA VACHAN SUTRAS) */}
-      <div className="p-4 sm:p-6 space-y-5">
+ <div className="p-4 sm:p-6 space-y-5">
         {resolvedSutras.map((item, index) => {
           const isAudioActive = currentlyPlayingIndex === index;
 
           return (
-            <motion.div
+ <motion.div
               key={item._id}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -640,19 +640,19 @@ export const GuruJiDasSutraView: React.FC<GuruJiDasSutraViewProps> = ({
               }`}
             >
               {/* Top Row: Number Badge, Voice Listen Button, Copy & Share */}
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-8 h-8 rounded-full bg-amber-500/25 text-amber-900 dark:text-amber-100 font-black text-sm flex items-center justify-center shrink-0 border border-amber-500/50 shadow-inner font-serif">
+ <div className="flex items-center justify-between gap-3">
+ <div className="flex items-center gap-2.5">
+ <span className="w-8 h-8 rounded-full bg-amber-500/25 text-amber-900 dark:text-amber-100 font-black text-sm flex items-center justify-center shrink-0 border border-amber-500/50 shadow-inner font-serif">
                     {item.num}
-                  </span>
-                  <span className="text-[11px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-400 font-serif">
+ </span>
+ <span className="text-[11px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-400 font-serif">
                     सूत्र #{item.num}
-                  </span>
-                </div>
+ </span>
+ </div>
 
-                <div className="flex items-center gap-1.5">
+ <div className="flex items-center gap-1.5">
                   {/* Audio Recitation */}
-                  <button
+ <button
                     type="button"
                     onClick={() => playSutraAudio(item, index)}
                     style={{
@@ -664,14 +664,14 @@ export const GuruJiDasSutraView: React.FC<GuruJiDasSutraViewProps> = ({
                     title={isAudioActive ? 'रोकें (Stop)' : 'इस सूत्र को सुनें (Listen)'}
                   >
                     {isAudioActive ? (
-                      <Pause className="w-3.5 h-3.5 text-stone-950 animate-pulse" />
+ <Pause className="w-3.5 h-3.5 text-stone-950 animate-pulse" />
                     ) : (
-                      <Volume2 className="w-3.5 h-3.5 text-amber-600" />
+ <Volume2 className="w-3.5 h-3.5 text-amber-600" />
                     )}
-                  </button>
+ </button>
 
                   {/* Copy */}
-                  <button
+ <button
                     type="button"
                     onClick={() => handleCopySingle(item)}
                     style={{
@@ -682,19 +682,19 @@ export const GuruJiDasSutraView: React.FC<GuruJiDasSutraViewProps> = ({
                     title="कॉपी करें"
                   >
                     {copiedIndex === item.num ? (
-                      <Check className="w-3.5 h-3.5 text-green-600" />
+ <Check className="w-3.5 h-3.5 text-green-600" />
                     ) : (
-                      <Copy className="w-3.5 h-3.5 text-stone-500 hover:text-amber-600" />
+ <Copy className="w-3.5 h-3.5 text-stone-500 hover:text-amber-600" />
                     )}
-                  </button>
+ </button>
 
                   {/* Share Individual Sutra */}
-                  <button
+ <button
                     type="button"
                     onClick={() =>
                       handleShareIndividual(
-                        `सूत्र #${item.num}: ${item.sutra[activeLang]}`,
-                        `${uiLabels.meaning} ${item.bhavarth[activeLang]}\n🌱 ${uiLabels.lifeWisdom} ${item.lifeMessage[activeLang]}`
+ `सूत्र #${item.num}: ${item.sutra[activeLang]}`,
+ `${uiLabels.meaning} ${item.bhavarth[activeLang]}\n🌱 ${uiLabels.lifeWisdom} ${item.lifeMessage[activeLang]}`
                       )
                     }
                     style={{
@@ -704,138 +704,138 @@ export const GuruJiDasSutraView: React.FC<GuruJiDasSutraViewProps> = ({
                     className="p-1.5 rounded-xl border text-xs font-bold flex items-center gap-1 hover:border-amber-500 transition cursor-pointer shadow-xs"
                     title="साझा करें (Share)"
                   >
-                    <Share2 className="w-3.5 h-3.5 text-amber-600" />
-                  </button>
-                </div>
-              </div>
+ <Share2 className="w-3.5 h-3.5 text-amber-600" />
+ </button>
+ </div>
+ </div>
 
               {/* SUTRA TEXT & MEANING / LIFE MESSAGE */}
               {displayMode === 'single' ? (
-                <div className="space-y-3">
-                  <h3
+ <div className="space-y-3">
+ <h3
                     className="text-lg sm:text-xl font-black font-serif leading-snug tracking-wide"
                     style={{ color: theme.sacredMaroon }}
                   >
-                    "{item.sutra[activeLang]}"
-                  </h3>
+ "{item.sutra[activeLang]}"
+ </h3>
 
-                  <div className="space-y-2 text-xs sm:text-sm leading-relaxed" style={{ color: theme.textPrimary }}>
-                    <div className="p-3 rounded-2xl bg-black/5 dark:bg-white/5 border border-amber-500/10">
-                      <strong className="text-amber-800 dark:text-amber-300 font-serif mr-1.5">
+ <div className="space-y-2 text-xs sm:text-sm leading-relaxed" style={{ color: theme.textPrimary }}>
+ <div className="p-3 rounded-2xl bg-black/5 dark:bg-white/5 border border-amber-500/10">
+ <strong className="text-amber-800 dark:text-amber-300 font-serif mr-1.5">
                         📖 {uiLabels.meaning}
-                      </strong>
-                      <span className="font-serif">{item.bhavarth[activeLang]}</span>
-                    </div>
+ </strong>
+ <span className="font-serif">{item.bhavarth[activeLang]}</span>
+ </div>
 
-                    <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25">
-                      <strong className="text-amber-900 dark:text-amber-200 font-serif mr-1.5">
+ <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25">
+ <strong className="text-amber-900 dark:text-amber-200 font-serif mr-1.5">
                         🌱 {uiLabels.lifeWisdom}
-                      </strong>
-                      <span className="font-serif">{item.lifeMessage[activeLang]}</span>
-                    </div>
-                  </div>
-                </div>
+ </strong>
+ <span className="font-serif">{item.lifeMessage[activeLang]}</span>
+ </div>
+ </div>
+ </div>
               ) : (
-                <div className="space-y-3.5 pt-1">
-                  <div className="p-3 rounded-2xl border border-amber-500/30 bg-amber-500/5 space-y-1.5">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-300">
-                      <span>🇮🇳</span>
-                      <span>हिंदी (Hindi):</span>
-                    </div>
-                    <h4 className="text-base sm:text-lg font-bold font-serif" style={{ color: theme.sacredMaroon }}>
-                      "{item.sutra.hi}"
-                    </h4>
-                    <p className="text-xs sm:text-[13px] leading-relaxed" style={{ color: theme.textPrimary }}>
-                      <strong className="text-amber-800 dark:text-amber-300 font-serif mr-1">भावार्थ:</strong>
+ <div className="space-y-3.5 pt-1">
+ <div className="p-3 rounded-2xl border border-amber-500/30 bg-amber-500/5 space-y-1.5">
+ <div className="flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-300">
+ <span>🇮🇳</span>
+ <span>हिंदी (Hindi):</span>
+ </div>
+ <h4 className="text-base sm:text-lg font-bold font-serif" style={{ color: theme.sacredMaroon }}>
+ "{item.sutra.hi}"
+ </h4>
+ <p className="text-xs sm:text-[13px] leading-relaxed" style={{ color: theme.textPrimary }}>
+ <strong className="text-amber-800 dark:text-amber-300 font-serif mr-1">भावार्थ:</strong>
                       {item.bhavarth.hi}
-                    </p>
-                    <p className="text-xs sm:text-[13px] leading-relaxed" style={{ color: theme.textPrimary }}>
-                      <strong className="text-amber-900 dark:text-amber-200 font-serif mr-1">जीवन संदेश:</strong>
+ </p>
+ <p className="text-xs sm:text-[13px] leading-relaxed" style={{ color: theme.textPrimary }}>
+ <strong className="text-amber-900 dark:text-amber-200 font-serif mr-1">जीवन संदेश:</strong>
                       {item.lifeMessage.hi}
-                    </p>
-                  </div>
+ </p>
+ </div>
 
-                  <div className="p-3 rounded-2xl border border-amber-500/30 bg-orange-500/5 space-y-1.5">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-300">
-                      <span>ੴ</span>
-                      <span>ਪੰਜਾਬੀ (Punjabi):</span>
-                    </div>
-                    <h4 className="text-base sm:text-lg font-bold font-serif" style={{ color: theme.sacredMaroon }}>
-                      "{item.sutra.pb}"
-                    </h4>
-                    <p className="text-xs sm:text-[13px] leading-relaxed" style={{ color: theme.textPrimary }}>
-                      <strong className="text-amber-800 dark:text-amber-300 font-serif mr-1">ਭਾਵਾਰਥ:</strong>
+ <div className="p-3 rounded-2xl border border-amber-500/30 bg-orange-500/5 space-y-1.5">
+ <div className="flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-300">
+ <span>✦</span>
+ <span>ਪੰਜਾਬੀ (Punjabi):</span>
+ </div>
+ <h4 className="text-base sm:text-lg font-bold font-serif" style={{ color: theme.sacredMaroon }}>
+ "{item.sutra.pb}"
+ </h4>
+ <p className="text-xs sm:text-[13px] leading-relaxed" style={{ color: theme.textPrimary }}>
+ <strong className="text-amber-800 dark:text-amber-300 font-serif mr-1">ਭਾਵਾਰਥ:</strong>
                       {item.bhavarth.pb}
-                    </p>
-                    <p className="text-xs sm:text-[13px] leading-relaxed" style={{ color: theme.textPrimary }}>
-                      <strong className="text-amber-900 dark:text-amber-200 font-serif mr-1">ਜੀਵਨ ਸੰਦੇਸ਼:</strong>
+ </p>
+ <p className="text-xs sm:text-[13px] leading-relaxed" style={{ color: theme.textPrimary }}>
+ <strong className="text-amber-900 dark:text-amber-200 font-serif mr-1">ਜੀਵਨ ਸੰਦੇਸ਼:</strong>
                       {item.lifeMessage.pb}
-                    </p>
-                  </div>
+ </p>
+ </div>
 
-                  <div className="p-3 rounded-2xl border border-amber-500/30 bg-stone-500/5 space-y-1.5">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-300">
-                      <span>🇬🇧</span>
-                      <span>English:</span>
-                    </div>
-                    <h4 className="text-base sm:text-lg font-bold font-serif" style={{ color: theme.sacredMaroon }}>
-                      "{item.sutra.en}"
-                    </h4>
-                    <p className="text-xs sm:text-[13px] leading-relaxed" style={{ color: theme.textPrimary }}>
-                      <strong className="text-amber-800 dark:text-amber-300 font-serif mr-1">Meaning:</strong>
+ <div className="p-3 rounded-2xl border border-amber-500/30 bg-stone-500/5 space-y-1.5">
+ <div className="flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-300">
+ <span>🇬🇧</span>
+ <span>English:</span>
+ </div>
+ <h4 className="text-base sm:text-lg font-bold font-serif" style={{ color: theme.sacredMaroon }}>
+ "{item.sutra.en}"
+ </h4>
+ <p className="text-xs sm:text-[13px] leading-relaxed" style={{ color: theme.textPrimary }}>
+ <strong className="text-amber-800 dark:text-amber-300 font-serif mr-1">Meaning:</strong>
                       {item.bhavarth.en}
-                    </p>
-                    <p className="text-xs sm:text-[13px] leading-relaxed" style={{ color: theme.textPrimary }}>
-                      <strong className="text-amber-900 dark:text-amber-200 font-serif mr-1">Life Message:</strong>
+ </p>
+ <p className="text-xs sm:text-[13px] leading-relaxed" style={{ color: theme.textPrimary }}>
+ <strong className="text-amber-900 dark:text-amber-200 font-serif mr-1">Life Message:</strong>
                       {item.lifeMessage.en}
-                    </p>
-                  </div>
-                </div>
+ </p>
+ </div>
+ </div>
               )}
-            </motion.div>
+ </motion.div>
           );
         })}
-      </div>
+ </div>
 
       {/* पावन विवेक एवं अमर सूत्र (1-10) — Moved into Slot #19 */}
-      <div className="px-4 sm:px-6">
-        <SacredWisdomWidget
+ <div className="px-4 sm:px-6">
+ <SacredWisdomWidget
           language={activeLang}
           onOpenSwadhyay={onOpenSwadhyay}
           onOpenDiaryWithVerse={onOpenDiaryWithVerse}
         />
-      </div>
+ </div>
 
       {/* 5. "समग्र समीक्षा (4-Stage Summary)" CARD AT THE BOTTOM */}
-      <div className="px-4 sm:px-6 pb-6">
-        <div
+ <div className="px-4 sm:px-6 pb-6">
+ <div
           style={{ backgroundColor: 'rgba(245, 158, 11, 0.08)', borderColor: '#F59E0B' }}
           className="p-5 sm:p-6 rounded-3xl border-2 space-y-4 shadow-sm"
         >
-          <div className="flex items-center gap-2.5">
-            <Compass className="w-5 h-5 text-amber-600 animate-spin" style={{ animationDuration: '20s' }} />
-            <h3 className="text-base sm:text-lg font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="flex items-center gap-2.5">
+ <Compass className="w-5 h-5 text-amber-600 animate-spin" style={{ animationDuration: '20s' }} />
+ <h3 className="text-base sm:text-lg font-black font-serif" style={{ color: theme.sacredMaroon }}>
               {uiLabels.spiritualSynthesis}
-            </h3>
-          </div>
+ </h3>
+ </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm leading-relaxed" style={{ color: theme.textPrimary }}>
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm leading-relaxed" style={{ color: theme.textPrimary }}>
             {DAS_SUTRAS_METADATA.summaryStages.map((stageItem, idx) => (
-              <div
+ <div
                 key={idx}
                 className="p-3.5 rounded-2xl bg-black/5 dark:bg-white/5 border border-amber-500/20 space-y-1"
               >
-                <span className="font-serif opacity-95 block font-bold text-amber-800 dark:text-amber-300">
+ <span className="font-serif opacity-95 block font-bold text-amber-800 dark:text-amber-300">
                   {stageItem[activeLang] || stageItem.hi}
-                </span>
-              </div>
+ </span>
+ </div>
             ))}
-          </div>
+ </div>
 
           {/* Accept Pledge / Blessing Button */}
           {onOpenBlessing && (
-            <div className="pt-2 text-center">
-              <button
+ <div className="pt-2 text-center">
+ <button
                 type="button"
                 onClick={() =>
                   onOpenBlessing(
@@ -853,13 +853,13 @@ export const GuruJiDasSutraView: React.FC<GuruJiDasSutraViewProps> = ({
                 }}
                 className="px-6 py-2.5 rounded-2xl font-bold font-serif text-xs sm:text-sm shadow-md hover:scale-105 transition-all cursor-pointer inline-flex items-center gap-2"
               >
-                <Heart className="w-4 h-4 text-red-400" />
-                <span>{uiLabels.blessingAccept}</span>
-              </button>
-            </div>
+ <Heart className="w-4 h-4 text-red-400" />
+ <span>{uiLabels.blessingAccept}</span>
+ </button>
+ </div>
           )}
-        </div>
-      </div>
-    </div>
+ </div>
+ </div>
+ </div>
   );
 };

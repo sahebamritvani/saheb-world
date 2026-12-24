@@ -18,27 +18,27 @@ export interface RehatnamaRule {
 }
 
 export const REHATNAMA_CATEGORIES: Record<RehatnamaCategoryId, Record<Language, string>> = {
-  'sumiran-bhakti': {
+ 'sumiran-bhakti': {
     hi: 'सत्यनाम एवं भक्ति नियम',
     pb: 'ਸਤਯਨਾਮ ਅਤੇ ਭਗਤੀ ਨਿਯਮ',
     en: 'Satyanaam & Devotion',
   },
-  'ahar-shuddhi': {
+ 'ahar-shuddhi': {
     hi: 'सात्विक आहार एवं शुद्धि',
     pb: 'ਸਾਤਵਿਕ ਆਹਾਰ ਅਤੇ ਸ਼ੁੱਧੀ',
     en: 'Satvik Diet & Purity',
   },
-  'vani-vyavahar': {
+ 'vani-vyavahar': {
     hi: 'सत्य वाणी एवं व्यवहार संयम',
     pb: 'ਸੱਚੀ ਬਾਣੀ ਅਤੇ ਵਿਵਹਾਰ ਸੰਜਮ',
     en: 'Truthful Speech & Conduct',
   },
-  'daya-ahimsa': {
+ 'daya-ahimsa': {
     hi: 'दया, अहिंसा एवं सेवा',
     pb: 'ਦਇਆ, ਅਹਿੰਸਾ ਅਤੇ ਸੇਵਾ',
     en: 'Compassion & Service',
   },
-  'guru-maryada': {
+ 'guru-maryada': {
     hi: 'गुरु मर्यादा एवं पंथ नियम',
     pb: 'ਗੁਰੂ ਮਰਿਆਦਾ ਅਤੇ ਪੰਥ ਨਿਯਮ',
     en: 'Guru Maryada & Panth Discipline',

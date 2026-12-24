@@ -459,7 +459,7 @@ function resolveScripturalCrossReferences(sakhi: Sakhi, language: Language): Ele
       source: entry.angOrSection[langKey] || entry.angOrSection.hi,
       verse: formatCoupletString(entry.verse[langKey] || entry.verse.hi, langKey),
       context: enforceCollectivePronouns(
-        `${bhavarthPrefix}${entry.bhavarth[langKey] || entry.bhavarth.hi}`,
+ `${bhavarthPrefix}${entry.bhavarth[langKey] || entry.bhavarth.hi}`,
         langKey
       ),
       connection: enforceCollectivePronouns(
@@ -516,7 +516,7 @@ export function getElevenStepSwadhyayData(sakhi: Sakhi, language: Language): Ele
   const sakhiVerse =
     (language === 'pb' ? sakhi.text?.pb : language === 'en' ? sakhi.text?.en : sakhi.text?.hi) ||
     sakhi.text?.hi ||
-    '';
+ '';
   const categoryTitle = sakhi.categoryTitle?.[language] || sakhi.categoryTitle?.hi || '';
   const contextNote = enforceCollectivePronouns(
     sakhi.contextNote?.[language] || sakhi.contextNote?.hi || '',
@@ -548,7 +548,7 @@ export function getElevenStepSwadhyayData(sakhi: Sakhi, language: Language): Ele
 
   const isCautionaryWord = (w: { word: string; meaning: string }) =>
     /बिगोय|नष्ट|काल|भटकाव|अज्ञान|दोष|पाखंड|शत्रु|दुसमन|अहं|क्रोध|लोभ|विकार|मोह|झूठ|अंध|कूप|ruin|waste|perish|enemy|delusion|ignorance|pride/.test(
-      `${w.word} ${w.meaning}`.toLowerCase()
+ `${w.word} ${w.meaning}`.toLowerCase()
     );
 
   const keyPoint1 =

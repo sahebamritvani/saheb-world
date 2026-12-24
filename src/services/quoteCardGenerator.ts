@@ -506,7 +506,7 @@ export async function generateQuoteCardCanvas(options: {
             ctx,
             width,
             height,
-            'rgba(251, 191, 36, 0.68)',
+ 'rgba(251, 191, 36, 0.68)',
             themeItem.accent || '#FDE047'
           );
         }
@@ -588,7 +588,7 @@ export async function generateQuoteCardCanvas(options: {
   const cleanVerseSource = (customText || sakhi.text[language] || sakhi.text.hi)
     .replace(
       /॥\s*(?:ਸਲੋਕ|सलोक|Salok)\s*(?:ਭਗਤ|भगत|Bhagat)\s*(?:ਕਬੀਰ|कबीर|Kabir)\s*(?:ਜੀਉ|जीउ|Jio)\s*(?:ਕੇ|के|Ke)\s*(?:ਸਮਾਪਤ|समाप्त|Samaapat)\s*॥/gi,
-      ''
+ ''
     )
     .replace(/ਸਮਾਪਤ|समाप्त/gi, '')
     .trim();
@@ -866,7 +866,7 @@ export async function generateQuoteCardCanvas(options: {
           height,
         });
       },
-      'image/png',
+ 'image/png',
       1.0
     );
   });

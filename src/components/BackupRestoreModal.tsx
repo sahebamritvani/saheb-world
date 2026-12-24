@@ -108,9 +108,9 @@ export const BackupRestoreModal: React.FC<BackupRestoreModalProps> = ({ isOpen, 
   };
 
   const modalContent = (
-    <AnimatePresence>
-      <div className="saheb-modal-backdrop saheb-modal-top" onClick={onClose}>
-        <motion.div
+ <AnimatePresence>
+ <div className="saheb-modal-backdrop saheb-modal-top" onClick={onClose}>
+ <motion.div
           initial={{ opacity: 0, scale: 0.9, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.9, y: 15 }}
@@ -118,90 +118,90 @@ export const BackupRestoreModal: React.FC<BackupRestoreModalProps> = ({ isOpen, 
           className="saheb-modal-dialog relative border-2 border-amber-400 dark:border-amber-700 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl shadow-2xl"
         >
           {/* Header */}
-          <div className="px-4 py-3 border-b border-amber-200 dark:border-zinc-800 bg-amber-50/90 dark:bg-zinc-950/90 flex items-center justify-between shrink-0">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-[#8B2500] text-white flex items-center justify-center shadow-sm shrink-0">
-                <Database size={18} />
-              </div>
-              <h3 className="text-base font-black font-serif text-amber-950 dark:text-amber-200 truncate">
+ <div className="px-4 py-3 border-b border-amber-200 dark:border-zinc-800 bg-amber-50/90 dark:bg-zinc-950/90 flex items-center justify-between shrink-0">
+ <div className="flex items-center gap-2.5 min-w-0">
+ <div className="w-9 h-9 rounded-xl bg-[#8B2500] text-white flex items-center justify-center shadow-sm shrink-0">
+ <Database size={18} />
+ </div>
+ <h3 className="text-base font-black font-serif text-amber-950 dark:text-amber-200 truncate">
                 {language === 'pb'
                   ? 'ਸਥਾਨਕ ਬੈਕਅੱਪ ਤੇ ਰੀਸਟੋਰ'
                   : language === 'en'
                   ? 'Local Backup & Restore'
                   : 'लोकल बैकअप व रिस्टोर'}
-              </h3>
-            </div>
-            <button
+ </h3>
+ </div>
+ <button
               type="button"
               onClick={onClose}
               className="p-2 rounded-xl bg-black/5 hover:bg-black/10 dark:hover:bg-white/10 text-gray-500 hover:text-gray-800 dark:text-gray-300 transition cursor-pointer shrink-0"
             >
-              <X size={18} />
-            </button>
-          </div>
+ <X size={18} />
+ </button>
+ </div>
 
-          <div className="saheb-modal-body space-y-5">
-            <div className="flex items-start gap-3 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-900 dark:text-amber-200 text-xs leading-relaxed">
-              <ShieldCheck size={20} className="shrink-0 text-amber-600 dark:text-amber-400 mt-0.5" />
-              <p>
+ <div className="saheb-modal-body space-y-5">
+ <div className="flex items-start gap-3 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-900 dark:text-amber-200 text-xs leading-relaxed">
+ <ShieldCheck size={20} className="shrink-0 text-amber-600 dark:text-amber-400 mt-0.5" />
+ <p>
                 {language === 'pb'
                   ? 'ਆਪਣੇ ਬੁੱਕਮਾਰਕ, ਡਾਇਰੀ ਨੋਟਸ ਅਤੇ ਜਾਪ ਕਾਊਂਟਰ ਦਾ ਬੈਕਅੱਪ ਸੁਰੱਖਿਅਤ ਕਰੋ ਤਾਂ ਜੋ ਫ਼ੋਨ ਬਦਲਣ ਉੱਤੇ ਵੀ ਤੁਹਾਡਾ ਡਾਟਾ ਸੁਰੱਖਿਅਤ ਰਹੇ।'
                   : language === 'en'
                   ? 'Download a safe backup of all your bookmarks, Swadhyay diary notes, and Mala counts so your spiritual progress remains safe across devices.'
                   : 'अपने सभी बुकमार्क, स्वाध्याय डायरी नोट्स, और जाप काउंटर का सुरक्षित बैकअप डाउनलोड करें ताकि फोन बदलने पर भी आपका डेटा सुरक्षित रहे।'}
-              </p>
-            </div>
+ </p>
+ </div>
 
             {errorMsg && (
-              <div className="p-3 rounded-xl bg-red-500/15 border border-red-500/30 text-red-800 dark:text-red-300 text-xs font-bold">
+ <div className="p-3 rounded-xl bg-red-500/15 border border-red-500/30 text-red-800 dark:text-red-300 text-xs font-bold">
                 {errorMsg}
-              </div>
+ </div>
             )}
 
             {successMsg && (
-              <div className="p-3 rounded-xl bg-green-500/20 border border-green-500/30 text-green-800 dark:text-green-300 text-xs font-bold flex items-center gap-2 animate-in fade-in">
-                <Check size={16} />
-                <span>{successMsg}</span>
-              </div>
+ <div className="p-3 rounded-xl bg-green-500/20 border border-green-500/30 text-green-800 dark:text-green-300 text-xs font-bold flex items-center gap-2 animate-in fade-in">
+ <Check size={16} />
+ <span>{successMsg}</span>
+ </div>
             )}
 
-            <div className="space-y-3">
-              <button
+ <div className="space-y-3">
+ <button
                 type="button"
                 onClick={handleExportBackup}
                 className="w-full py-3 px-4 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2.5 cursor-pointer"
               >
-                <Download size={18} />
-                <span>
+ <Download size={18} />
+ <span>
                   {language === 'pb'
                     ? 'ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਡਾਊਨਲੋਡ ਕਰੋ (Export)'
                     : language === 'en'
                     ? 'Download Backup File (Export)'
                     : 'बैकअप फाइल डाउनलोड करें (Export Backup)'}
-                </span>
-              </button>
+ </span>
+ </button>
 
-              <label className="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2.5 cursor-pointer">
-                <Upload size={18} />
-                <span>
+ <label className="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2.5 cursor-pointer">
+ <Upload size={18} />
+ <span>
                   {language === 'pb'
                     ? 'ਬੈਕਅੱਪ ਰੀਸਟੋਰ ਕਰੋ (Restore)'
                     : language === 'en'
                     ? 'Restore Data from Backup'
                     : 'बैकअप फाइल से डेटा रिस्टोर करें'}
-                </span>
-                <input
+ </span>
+ <input
                   type="file"
                   accept=".json,.JSON,application/json,text/json"
                   onChange={handleImportBackup}
                   className="hidden"
                 />
-              </label>
-            </div>
-          </div>
-        </motion.div>
-      </div>
-    </AnimatePresence>
+ </label>
+ </div>
+ </div>
+ </motion.div>
+ </div>
+ </AnimatePresence>
   );
 
   if (typeof document !== 'undefined' && document.body) {

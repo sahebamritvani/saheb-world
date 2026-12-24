@@ -267,7 +267,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
     const needsVerification = !isAdmin && !firebaseReady;
 
     return (
-      <form
+ <form
         onSubmit={handleSaveNewPin}
         className={`p-3 rounded-xl border space-y-2.5 ${
           isDarkMode
@@ -275,25 +275,25 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
             : 'bg-amber-50/70 border-amber-300'
         }`}
       >
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="flex items-center justify-between gap-2">
+ <span className="text-xs font-black font-serif" style={{ color: theme.sacredMaroon }}>
             🔑 नया एडमिन पिन सेट / रीसेट करें
-          </span>
-          <button
+ </span>
+ <button
             type="button"
             onClick={() => setShowPinSetup(false)}
             className="text-[11px] font-bold underline opacity-75 hover:opacity-100 cursor-pointer"
           >
             बंद करें
-          </button>
-        </div>
+ </button>
+ </div>
 
         {needsVerification && (
-          <div className="space-y-2">
-            <p className="text-[11px] font-serif leading-relaxed opacity-85" style={{ color: theme.textSecondary }}>
+ <div className="space-y-2">
+ <p className="text-[11px] font-serif leading-relaxed opacity-85" style={{ color: theme.textSecondary }}>
               पिन सेट या रीसेट करने के लिए ऊपर Google एडमिन साइन-इन करें या रिकवरी वाक्यांश दर्ज करें:
-            </p>
-            <input
+ </p>
+ <input
               type="password"
               autoComplete="off"
               value={recoveryInput}
@@ -306,11 +306,11 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
               }}
               className="w-full min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-mono focus:outline-none focus:ring-2 focus:ring-amber-500"
             />
-          </div>
+ </div>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <input
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+ <input
             type="password"
             autoComplete="new-password"
             value={newPinInput}
@@ -323,7 +323,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
             }}
             className="w-full min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-mono focus:outline-none focus:ring-2 focus:ring-amber-500"
           />
-          <input
+ <input
             type="password"
             autoComplete="new-password"
             value={confirmPinInput}
@@ -336,10 +336,10 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
             }}
             className="w-full min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-mono focus:outline-none focus:ring-2 focus:ring-amber-500"
           />
-        </div>
+ </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
+ <div className="flex flex-wrap items-center gap-2">
+ <button
             type="submit"
             style={{
               backgroundColor: theme.buttonPrimaryBg,
@@ -348,28 +348,28 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
             className="flex-1 min-h-[38px] py-1.5 px-3 rounded-lg text-xs font-bold font-serif transition cursor-pointer shadow-xs"
           >
             नया पिन सहेजें
-          </button>
+ </button>
           {customPinSaved && (
-            <button
+ <button
               type="button"
               onClick={handleResetToDefaultPin}
               className="min-h-[38px] py-1.5 px-3 rounded-lg border border-amber-600/40 text-xs font-bold font-serif hover:bg-amber-600/10 transition cursor-pointer flex items-center gap-1"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>डिफ़ॉल्ट रीसेट</span>
-            </button>
+ <RotateCcw className="w-3.5 h-3.5" />
+ <span>डिफ़ॉल्ट रीसेट</span>
+ </button>
           )}
-        </div>
-      </form>
+ </div>
+ </form>
     );
   };
 
   const modalContent = (
-    <div
+ <div
       className="saheb-modal-backdrop saheb-modal-top animate-fade-in"
       onClick={onClose}
     >
-      <div
+ <div
         role="dialog"
         aria-modal="true"
         onClick={(e) => e.stopPropagation()}
@@ -380,7 +380,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
         }}
         className="saheb-modal-dialog border-2 shadow-2xl"
       >
-        <div
+ <div
           style={{
             backgroundColor: theme.buttonPrimaryBg,
             color: theme.buttonPrimaryText,
@@ -388,29 +388,29 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
           }}
           className="px-4 py-3 border-b flex items-center justify-between gap-3 shrink-0"
         >
-          <div className="flex items-center gap-2.5 min-w-0">
-            <ShieldCheck className="w-5 h-5 shrink-0" />
-            <h2 className="font-serif font-black text-base sm:text-lg truncate">
+ <div className="flex items-center gap-2.5 min-w-0">
+ <ShieldCheck className="w-5 h-5 shrink-0" />
+ <h2 className="font-serif font-black text-base sm:text-lg truncate">
               {language === 'pb'
                 ? 'ਪ੍ਰਸ਼ਾਸਕ ਪ੍ਰਮਾਣੀਕਰਨ'
                 : language === 'en'
                 ? 'Administrator Access'
                 : 'प्रशासक प्रमाणीकरण'}
-            </h2>
-          </div>
-          <button
+ </h2>
+ </div>
+ <button
             type="button"
             onClick={onClose}
             className="min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center hover:bg-black/15 transition cursor-pointer shrink-0"
             aria-label="Close"
           >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
+ <X className="w-5 h-5" />
+ </button>
+ </div>
 
-        <div className="saheb-modal-body space-y-4">
+ <div className="saheb-modal-body space-y-4">
           {statusNotice && (
-            <div
+ <div
               className={`p-3 rounded-xl border text-xs font-bold text-center font-serif ${
                 isDarkMode
                   ? 'bg-amber-950/60 border-amber-500/40 text-amber-200'
@@ -418,45 +418,45 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
               }`}
             >
               {statusNotice}
-            </div>
+ </div>
           )}
 
           {isAdmin ? (
-            <div className="space-y-3">
-              <div
+ <div className="space-y-3">
+ <div
                 className={`p-3.5 rounded-2xl border text-xs font-serif leading-relaxed ${
                   isDarkMode
                     ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-200'
                     : 'bg-emerald-50 border-emerald-300 text-emerald-950'
                 }`}
               >
-                <div className="flex items-center gap-1.5 font-bold mb-1">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>
+ <div className="flex items-center gap-1.5 font-bold mb-1">
+ <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+ <span>
                     प्रशासक सत्र सक्रिय{auth?.currentUser?.email ? ` (${auth.currentUser.email})` : ''}
-                  </span>
-                </div>
-                <p className="opacity-90">
+ </span>
+ </div>
+ <p className="opacity-90">
                   {isFirebaseAdminVerified()
                     ? '☁️ Firebase Cloud Live Sync व एडमिन अनुमतियां पूरी तरह सक्रिय हैं।'
                     : 'स्थानीय पिन सत्र सक्रिय है। क्लाउड लाइव सिंक के लिए नीचे Google से भी लिंक कर सकते हैं।'}
-                </p>
-              </div>
+ </p>
+ </div>
 
               {!isFirebaseAdminVerified() && (
-                <button
+ <button
                   type="button"
                   disabled={isSigningIn}
                   onClick={handleGoogleSignIn}
                   className="w-full min-h-[40px] py-2 px-3 rounded-xl border border-amber-600/40 bg-amber-600/10 hover:bg-amber-600/20 text-amber-900 dark:text-amber-200 text-xs font-bold font-serif transition cursor-pointer flex items-center justify-center gap-2"
                 >
-                  <Cloud className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                  <span>{isSigningIn ? 'साइन-इन हो रहा है...' : 'Google क्लाउड एडमिन लिंक करें'}</span>
-                </button>
+ <Cloud className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+ <span>{isSigningIn ? 'साइन-इन हो रहा है...' : 'Google क्लाउड एडमिन लिंक करें'}</span>
+ </button>
               )}
 
               {isAdminInjectorBuildEnabled() && (
-                <button
+ <button
                   type="button"
                   onClick={() => {
                     onClose();
@@ -469,78 +469,78 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                   }}
                   className="w-full min-h-[44px] py-2.5 px-4 rounded-xl border text-xs sm:text-sm font-bold font-serif transition cursor-pointer flex items-center justify-center gap-2 hover:brightness-95"
                 >
-                  <Database className="w-4 h-4 text-amber-600 shrink-0" />
-                  <span>
+ <Database className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>
                     {language === 'pb'
                       ? 'ਪ੍ਰਸ਼ਾਸਕ ਟੂਲ (Authorized Admin Panel) ਖੋਲ੍ਹੋ'
                       : language === 'en'
                       ? 'Open Admin Tools & Panel'
                       : 'प्रशासक टूल (Authorized Admin Panel) खोलें'}
-                  </span>
-                </button>
+ </span>
+ </button>
               )}
 
               {showPinSetup ? (
                 renderPinSetupSection()
               ) : (
-                <button
+ <button
                   type="button"
                   onClick={() => setShowPinSetup(true)}
                   className="w-full min-h-[38px] py-2 px-3 rounded-xl border border-amber-600/30 text-xs font-bold font-serif hover:bg-amber-600/10 transition cursor-pointer flex items-center justify-center gap-1.5"
                 >
-                  <span>🔑 नया एडमिन पिन सेट / रीसेट करें</span>
-                </button>
+ <span>🔑 नया एडमिन पिन सेट / रीसेट करें</span>
+ </button>
               )}
 
-              <button
+ <button
                 type="button"
                 onClick={handleLogout}
                 className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold font-serif transition cursor-pointer flex items-center justify-center gap-2"
               >
-                <LogOut className="w-4 h-4 shrink-0" />
-                <span>
+ <LogOut className="w-4 h-4 shrink-0" />
+ <span>
                   {language === 'pb'
                     ? 'ਲੌਗ-ਆਉਟ ਕਰੋ'
                     : language === 'en'
                     ? 'Logout'
                     : 'लॉग-आउट करें'}
-                </span>
-              </button>
-            </div>
+ </span>
+ </button>
+ </div>
           ) : (
-            <div className="space-y-3.5">
-              <button
+ <div className="space-y-3.5">
+ <button
                 type="button"
                 disabled={isSigningIn}
                 onClick={handleGoogleSignIn}
                 className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold font-serif transition cursor-pointer flex items-center justify-center gap-2 shadow-xs disabled:opacity-50"
               >
-                <Cloud className="w-4 h-4 shrink-0" />
-                <span>{isSigningIn ? 'साइन-इन हो रहा है...' : 'Google से व्यवस्थापक साइन-इन करें'}</span>
-              </button>
+ <Cloud className="w-4 h-4 shrink-0" />
+ <span>{isSigningIn ? 'साइन-इन हो रहा है...' : 'Google से व्यवस्थापक साइन-इन करें'}</span>
+ </button>
 
-              <div className="flex items-center gap-2 py-1">
-                <div className="flex-1 h-px bg-amber-600/20" />
-                <span className="text-[11px] font-serif text-amber-800 dark:text-amber-300 font-bold">
+ <div className="flex items-center gap-2 py-1">
+ <div className="flex-1 h-px bg-amber-600/20" />
+ <span className="text-[11px] font-serif text-amber-800 dark:text-amber-300 font-bold">
                   {language === 'pb' ? 'ਜਾਂ ਗੁਪਤ ਪਿੰਨ ਦਰਜ ਕਰੋ' : language === 'en' ? 'Or enter secret PIN' : 'या एडमिन पिन / पासकी दर्ज करें'}
-                </span>
-                <div className="flex-1 h-px bg-amber-600/20" />
-              </div>
+ </span>
+ <div className="flex-1 h-px bg-amber-600/20" />
+ </div>
 
-              <form onSubmit={handlePasskeySubmit} className="space-y-2">
+ <form onSubmit={handlePasskeySubmit} className="space-y-2">
                 {lockRemainingSec > 0 && (
-                  <p className="text-xs font-bold font-serif text-center text-red-700 dark:text-red-300 bg-red-500/10 border border-red-500/30 rounded-xl px-3 py-2">
+ <p className="text-xs font-bold font-serif text-center text-red-700 dark:text-red-300 bg-red-500/10 border border-red-500/30 rounded-xl px-3 py-2">
                     {language === 'pb'
                       ? `🔒 3 ਗਲਤ ਕੋਸ਼ਿਸ਼ਾਂ • ${lockRemainingSec}s ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ`
                       : language === 'en'
                       ? `🔒 Locked after 3 wrong attempts • Try again in ${lockRemainingSec}s`
                       : `🔒 3 गलत प्रयासों से लॉक • ${lockRemainingSec} सेकंड बाद पुनः प्रयास करें`}
-                  </p>
+ </p>
                 )}
-                <div className="flex items-center gap-2">
-                  <div className="relative flex-1">
-                    <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-amber-600 opacity-70 pointer-events-none" />
-                    <input
+ <div className="flex items-center gap-2">
+ <div className="relative flex-1">
+ <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-amber-600 opacity-70 pointer-events-none" />
+ <input
                       type="password"
                       inputMode="text"
                       autoCapitalize="none"
@@ -563,8 +563,8 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                       }}
                       className="w-full min-h-[44px] pl-9 pr-3 py-2 rounded-xl border text-xs sm:text-sm font-mono focus:outline-none focus:ring-2 focus:ring-amber-500 disabled:opacity-50"
                     />
-                  </div>
-                  <button
+ </div>
+ <button
                     type="submit"
                     disabled={lockRemainingSec > 0}
                     style={{
@@ -580,26 +580,26 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                       : language === 'en'
                       ? 'Verify'
                       : 'सत्यापित करें'}
-                  </button>
-                </div>
-              </form>
+ </button>
+ </div>
+ </form>
 
               {showPinSetup ? (
                 renderPinSetupSection()
               ) : (
-                <button
+ <button
                   type="button"
                   onClick={() => setShowPinSetup(true)}
                   className="w-full py-1.5 text-center text-xs font-bold font-serif text-amber-800 dark:text-amber-300 hover:underline cursor-pointer"
                 >
                   🔑 नया एडमिन पिन सेट / रीसेट करें
-                </button>
+ </button>
               )}
-            </div>
+ </div>
           )}
-        </div>
-      </div>
-    </div>
+ </div>
+ </div>
+ </div>
   );
 
   if (typeof document !== 'undefined' && document.body) {

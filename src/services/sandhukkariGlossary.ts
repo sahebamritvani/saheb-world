@@ -35,7 +35,7 @@ export interface SandhukkariTerm {
 }
 
 export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
-  'हंसा': {
+ 'हंसा': {
     word: 'हंसा',
     punjabi: 'ਹੰਸਾ',
     transliteration: 'Hansa',
@@ -60,7 +60,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
       source: 'कबीर सागर',
     },
   },
-  'सुरति': {
+ 'सुरति': {
     word: 'सुरति',
     punjabi: 'ਸੁਰਤਿ',
     transliteration: 'Surati',
@@ -85,7 +85,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
       source: 'बीजक (साखी)',
     },
   },
-  'निरति': {
+ 'निरति': {
     word: 'निरति',
     punjabi: 'ਨਿਰਤਿ',
     transliteration: 'Nirati',
@@ -110,7 +110,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
       source: 'साखी संग्रह',
     },
   },
-  'अनहद': {
+ 'अनहद': {
     word: 'अनहद',
     punjabi: 'ਅਨਹਦ',
     transliteration: 'Anhad / Anaahat',
@@ -135,7 +135,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
       source: 'शब्दावली',
     },
   },
-  'त्रिकुटी': {
+ 'त्रिकुटी': {
     word: 'त्रिकुटी',
     punjabi: 'ਤ੍ਰਿਕੁਟੀ',
     transliteration: 'Trikuti',
@@ -160,7 +160,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
       source: 'कबीर बीजक',
     },
   },
-  'अमरलोक': {
+ 'अमरलोक': {
     word: 'अमरलोक',
     punjabi: 'ਅਮਰਲੋਕ',
     transliteration: 'Amar Lok',
@@ -185,7 +185,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
       source: 'अनुराग सागर',
     },
   },
-  'काल': {
+ 'काल': {
     word: 'काल',
     punjabi: 'ਕਾਲ',
     transliteration: 'Kaal Niranjan',
@@ -210,7 +210,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
       source: 'कबीर साखी',
     },
   },
-  'निरंजन': {
+ 'निरंजन': {
     word: 'निरंजन',
     punjabi: 'ਨਿਰੰਜਨ',
     transliteration: 'Niranjan',
@@ -235,7 +235,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
       source: 'कबीर सागर',
     },
   },
-  'गगन': {
+ 'गगन': {
     word: 'गगन',
     punjabi: 'ਗਗਨ',
     transliteration: 'Gagan',
@@ -260,7 +260,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
       source: 'साखी संग्रह',
     },
   },
-  'पारस': {
+ 'पारस': {
     word: 'पारस',
     punjabi: 'ਪਾਰਸ',
     transliteration: 'Paaras',
@@ -285,7 +285,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
       source: 'साखी संग्रह',
     },
   },
-  'सहज': {
+ 'सहज': {
     word: 'सहज',
     punjabi: 'ਸਹਜ',
     transliteration: 'Sahaj',
@@ -310,7 +310,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
       source: 'शब्दावली',
     },
   },
-  'शून्य': {
+ 'शून्य': {
     word: 'शून्य',
     punjabi: 'ਸੁੰਨ / ਸੁੰਨਯ',
     transliteration: 'Shunya / Sunn',
@@ -335,7 +335,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
       source: 'बीजक (साखी)',
     },
   },
-  'महाशून्य': {
+ 'महाशून्य': {
     word: 'महाशून्य',
     punjabi: 'ਮਹਾਸੁੰਨ',
     transliteration: 'Maha Shunya',
@@ -360,7 +360,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
       source: 'अनुराग सागर',
     },
   },
-  'भंवरगुफा': {
+ 'भंवरगुफा': {
     word: 'भंवरगुफा',
     punjabi: 'ਭੰਵਰ ਗੁਫ਼ਾ',
     transliteration: 'Bhanwar Gupha',
@@ -385,7 +385,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
       source: 'कबीर सागर',
     },
   },
-  'सुषुपति': {
+ 'सुषुपति': {
     word: 'सुषुपति',
     punjabi: 'ਸੁਖੋਪਤਿ',
     transliteration: 'Sushupti',
@@ -410,7 +410,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
       source: 'साखी संग्रह',
     },
   },
-  'सुमिरे': {
+ 'सुमिरे': {
     word: 'सुमिरे',
     punjabi: 'ਸੁਮਿਰੈ',
     transliteration: 'Sumire / Simran',
@@ -435,7 +435,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
       source: 'साखी संग्रह',
     },
   },
-  'अगम': {
+ 'अगम': {
     word: 'अगम',
     punjabi: 'ਅਗਮ',
     transliteration: 'Agam Lok',
@@ -460,7 +460,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
       source: 'अनुराग सागर',
     },
   },
-  'अलख': {
+ 'अलख': {
     word: 'अलख',
     punjabi: 'ਅਲਖ',
     transliteration: 'Alakh Lok',
@@ -485,7 +485,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
       source: 'कबीर साखी',
     },
   },
-  'अनामी': {
+ 'अनामी': {
     word: 'अनामी',
     punjabi: 'ਅਨਾਮੀ',
     transliteration: 'Anami Lok / Akath',
@@ -510,7 +510,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
       source: 'कबीर सागर',
     },
   },
-  'सुकृत': {
+ 'सुकृत': {
     word: 'सुकृत',
     punjabi: 'ਸੁਕ੍ਰਿਤ',
     transliteration: 'Sat Sukrit',
@@ -535,7 +535,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
       source: 'कबीर सागर',
     },
   },
-  'मुनीन्द्र': {
+ 'मुनीन्द्र': {
     word: 'मुनीन्द्र',
     punjabi: 'ਮੁਨੀਂਦਰ',
     transliteration: 'Munindra Ji',
@@ -560,7 +560,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
       source: 'कबीर सागर',
     },
   },
-  'करुणामय': {
+ 'करुणामय': {
     word: 'करुणामय',
     punjabi: 'ਕਰੁਣਾਮਯ',
     transliteration: 'Karunamaya Ji',
@@ -585,7 +585,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
       source: 'ਕਬੀਰ ਸਾਗਰ',
     },
   },
-  'बंकनाल': {
+ 'बंकनाल': {
     word: 'बंकनाल',
     punjabi: 'ਬੰਕਨਾਲ',
     transliteration: 'Banknaal',
@@ -610,7 +610,7 @@ export const SANDHUKKARI_GLOSSARY: Record<string, SandhukkariTerm> = {
       source: 'साखी संग्रह',
     },
   },
-  'मानसरोवर': {
+ 'मानसरोवर': {
     word: 'मानसरोवर',
     punjabi: 'ਮਾਨਸਰੋਵਰ',
     transliteration: 'Mansarovar',

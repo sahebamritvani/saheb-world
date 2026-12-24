@@ -133,88 +133,88 @@ export const JaapMalaCounter: React.FC<JaapMalaCounterProps> = ({
   };
 
   return (
-    <div className="bg-[#faf7ee] dark:bg-[#1a1612] w-full border-2 border-amber-500/45 rounded-2xl shadow-xl p-4 sm:p-6 select-none">
+ <div className="bg-[#faf7ee] dark:bg-[#1a1612] w-full border-2 border-amber-500/45 rounded-2xl shadow-xl p-4 sm:p-6 select-none">
       {/* Header */}
-      <div className="flex items-center justify-between pb-3 mb-3 border-b border-black/5 dark:border-white/5">
-        <div className="flex items-center gap-2">
-          <span className="text-xl">📿</span>
-          <div>
-            <h3 className="font-serif font-bold text-sm text-gray-800 dark:text-gray-100 leading-tight">
+ <div className="flex items-center justify-between pb-3 mb-3 border-b border-black/5 dark:border-white/5">
+ <div className="flex items-center gap-2">
+ <span className="text-xl">✦</span>
+ <div>
+ <h3 className="font-serif font-bold text-sm text-gray-800 dark:text-gray-100 leading-tight">
               {labels.title}
-            </h3>
-            <span className="text-[10px] text-amber-600 dark:text-amber-400 font-bold uppercase tracking-wider">
+ </h3>
+ <span className="text-[10px] text-amber-600 dark:text-amber-400 font-bold uppercase tracking-wider">
               {labels.satyanaam}
-            </span>
-          </div>
-        </div>
+ </span>
+ </div>
+ </div>
 
-        <div className="flex items-center gap-1">
-          <button
+ <div className="flex items-center gap-1">
+ <button
             type="button"
             onClick={() => setSoundFeedback(!soundFeedback)}
             className="p-1.5 rounded-lg text-gray-500 hover:bg-amber-100 dark:hover:bg-zinc-800 transition cursor-pointer"
             title="Sound Feedback"
           >
             {soundFeedback ? <Volume2 size={15} /> : <VolumeX size={15} />}
-          </button>
-          <button
+ </button>
+ <button
             type="button"
             onClick={handleReset}
             className="p-1.5 rounded-lg text-gray-500 hover:bg-amber-100 dark:hover:bg-zinc-800 transition cursor-pointer"
             title="Reset"
           >
-            <RotateCcw size={15} />
-          </button>
+ <RotateCcw size={15} />
+ </button>
           {onClose && (
-            <button
+ <button
               type="button"
               onClick={onClose}
               className="p-1.5 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-amber-100 dark:hover:bg-zinc-800 transition flex items-center justify-center cursor-pointer"
               aria-label="Close Jaap Mala Counter"
               title={language === 'pb' ? 'ਬੰਦ ਕਰੋ' : language === 'en' ? 'Close' : 'बंद करें'}
             >
-              <X size={17} />
-            </button>
+ <X size={17} />
+ </button>
           )}
-        </div>
-      </div>
+ </div>
+ </div>
 
       {confirmReset && (
-        <div className="mb-3 p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/40 flex flex-wrap items-center justify-between gap-2 text-xs font-serif">
-          <span className="font-bold text-amber-950 dark:text-amber-200">
+ <div className="mb-3 p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/40 flex flex-wrap items-center justify-between gap-2 text-xs font-serif">
+ <span className="font-bold text-amber-950 dark:text-amber-200">
             {language === 'pb'
               ? 'ਮਾਲਾ ਗਿਣਤੀ ਰੀਸੈਟ ਕਰਨੀ ਹੈ?'
               : language === 'en'
               ? 'Reset Jaap count to 0?'
               : 'क्या आप जाप गिनती 0 पर रीसेट करना चाहते हैं?'}
-          </span>
-          <div className="flex items-center gap-1.5">
-            <button
+ </span>
+ <div className="flex items-center gap-1.5">
+ <button
               type="button"
               onClick={confirmAndReset}
               className="px-2.5 py-1 rounded-lg bg-[#8B2500] text-white font-bold cursor-pointer hover:opacity-90"
             >
               {language === 'pb' ? 'ਹਾਂ' : language === 'en' ? 'Yes' : 'हाँ'}
-            </button>
-            <button
+ </button>
+ <button
               type="button"
               onClick={() => setConfirmReset(false)}
               className="px-2.5 py-1 rounded-lg bg-black/10 dark:bg-white/10 text-gray-800 dark:text-gray-200 font-bold cursor-pointer"
             >
               {language === 'pb' ? 'ਨਹੀਂ' : language === 'en' ? 'Cancel' : 'नहीं'}
-            </button>
-          </div>
-        </div>
+ </button>
+ </div>
+ </div>
       )}
 
       {/* Target Selector */}
-      <div className="flex items-center justify-between mb-4">
-        <span className="text-xs text-gray-500 dark:text-gray-400 font-serif">
+ <div className="flex items-center justify-between mb-4">
+ <span className="text-xs text-gray-500 dark:text-gray-400 font-serif">
           {labels.beadsLeft}: <strong className="text-amber-700 dark:text-amber-400">{target - count}</strong>
-        </span>
-        <div className="flex items-center gap-1 bg-gray-100 dark:bg-zinc-800 p-1 rounded-xl">
+ </span>
+ <div className="flex items-center gap-1 bg-gray-100 dark:bg-zinc-800 p-1 rounded-xl">
           {MALA_TARGETS.map((tVal) => (
-            <button
+ <button
               key={tVal}
               onClick={() => {
                 setTarget(tVal);
@@ -227,24 +227,24 @@ export const JaapMalaCounter: React.FC<JaapMalaCounterProps> = ({
               }`}
             >
               {tVal}
-            </button>
+ </button>
           ))}
-        </div>
-      </div>
+ </div>
+ </div>
 
       {/* Big Interactive Bead Bead Tap Zone */}
-      <div className="relative flex flex-col items-center justify-center my-3">
+ <div className="relative flex flex-col items-center justify-center my-3">
         {/* Outer Circular Progress Ring */}
-        <div className="relative w-36 h-36 flex items-center justify-center">
-          <svg className="w-full h-full -rotate-90">
-            <circle
+ <div className="relative w-36 h-36 flex items-center justify-center">
+ <svg className="w-full h-full -rotate-90">
+ <circle
               cx="72"
               cy="72"
               r="62"
               className="stroke-amber-100 dark:stroke-zinc-800 fill-none"
               strokeWidth="6"
             />
-            <circle
+ <circle
               cx="72"
               cy="72"
               r="62"
@@ -254,45 +254,45 @@ export const JaapMalaCounter: React.FC<JaapMalaCounterProps> = ({
               strokeDashoffset={2 * Math.PI * 62 * (1 - count / target)}
               strokeLinecap="round"
             />
-          </svg>
+ </svg>
 
           {/* Center Interactive Button */}
-          <button
+ <button
             type="button"
             onClick={handleIncrement}
             className={`absolute inset-3 rounded-full bg-gradient-to-br from-amber-500 via-amber-600 to-amber-700 text-white shadow-lg active:scale-95 transition-all flex flex-col items-center justify-center border-4 border-amber-200 dark:border-amber-800 ${
               isBeadAnimating ? 'scale-90 ring-4 ring-amber-400' : ''
             }`}
           >
-            <span className="text-3xl font-black font-mono tracking-tight leading-none drop-shadow-sm">
+ <span className="text-3xl font-black font-mono tracking-tight leading-none drop-shadow-sm">
               {count}
-            </span>
-            <span className="text-[10px] uppercase font-bold tracking-widest text-amber-100 mt-1">
+ </span>
+ <span className="text-[10px] uppercase font-bold tracking-widest text-amber-100 mt-1">
               / {target}
-            </span>
-          </button>
-        </div>
+ </span>
+ </button>
+ </div>
 
-        <p className="text-[11px] text-gray-500 dark:text-gray-400 font-serif mt-2">
+ <p className="text-[11px] text-gray-500 dark:text-gray-400 font-serif mt-2">
           {labels.tapToCount}
-        </p>
-      </div>
+ </p>
+ </div>
 
       {/* Rounds Completed & Completion Notification */}
-      <div className="mt-3 pt-3 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-xs">
-        <span className="text-gray-500 dark:text-gray-400 font-serif">
+ <div className="mt-3 pt-3 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-xs">
+ <span className="text-gray-500 dark:text-gray-400 font-serif">
           {labels.malaRound}:
-        </span>
-        <span className="font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300">
+ </span>
+ <span className="font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300">
           ✨ {totalMalas}
-        </span>
-      </div>
+ </span>
+ </div>
 
       {isCompletedToast && (
-        <div className="mt-2 p-2 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 rounded-xl text-emerald-800 dark:text-emerald-200 text-xs font-serif text-center animate-bounce">
+ <div className="mt-2 p-2 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 rounded-xl text-emerald-800 dark:text-emerald-200 text-xs font-serif text-center animate-bounce">
           🌸 {labels.roundDone}
-        </div>
+ </div>
       )}
-    </div>
+ </div>
   );
 };

@@ -527,16 +527,16 @@ export const DivineGuidance: React.FC<DivineGuidanceProps> = ({
     );
     const header =
       language === 'hi'
-        ? '🌹 ।। सत्यनाम ।। 🌹\nसतगुरु दिव्य आदेश'
+        ? '॥ सत्यनाम ॥\nसतगुरु दिव्य आदेश'
         : language === 'pb'
-        ? '🌹 ।। ਸਤਯਨਾਮ ।। 🌹\nਸਤਗੁਰੂ ਦਿਵਯ ਆਦੇਸ਼'
-        : '🌹 || Satyanaam || 🌹\nSatguru Divine Guidance';
+        ? '॥ ਸਤਯਨਾਮ ॥\nਸਤਗੁਰੂ ਦਿਵਯ ਆਦੇਸ਼'
+        : '॥ Satyanaam ॥\nSatguru Divine Guidance';
     const footer =
       language === 'hi'
-        ? '।। साहेब बंदगी साहेब ।। 🙏'
+        ? '॥ साहेब बंदगी साहेब ॥'
         : language === 'pb'
-        ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏'
-        : '|| Saheb Bandagi Saheb || 🙏';
+        ? '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥'
+        : '॥ Saheb Bandagi Saheb ॥';
     const text = `${header}\n\n${couplet}\n\n[${language === 'hi' ? 'स्रोत' : language === 'pb' ? 'ਸ੍ਰੋਤ' : 'Source'}: ${formattedSrc}]\n\n${language === 'hi' ? 'भावार्थ' : language === 'pb' ? 'ਭਾਵਾਰਥ' : 'Meaning'}: ${activeGuidance.meaning[language]}\n\n${language === 'hi' ? 'सतगुरु समाधान' : language === 'pb' ? 'ਸਤਗੁਰੂ ਹੱਲ' : 'Satguru Solution'}: ${activeGuidance.divineDirection[language]}\n\n${language === 'hi' ? 'आज का आचरण' : language === 'pb' ? 'ਅੱਜ ਦਾ ਅਮਲ' : 'Today’s Step'}: ${activeGuidance.practicalAction[language]}\n\n${language === 'hi' ? 'बीज सूत्र' : language === 'pb' ? 'ਬੀਜ ਸੂਤਰ' : 'Seed Contemplation'}: ${activeGuidance.seedMantra[language]}\n\n${footer}`;
     navigator.clipboard.writeText(text);
     setCopied(true);
@@ -563,28 +563,28 @@ export const DivineGuidance: React.FC<DivineGuidanceProps> = ({
   };
 
   return (
-    <div className="max-w-4xl mx-auto p-3 sm:p-6 space-y-6">
+ <div className="max-w-4xl mx-auto p-3 sm:p-6 space-y-6">
       {/* Top Banner & Header */}
-      <div
+ <div
         className="p-5 sm:p-7 rounded-3xl border shadow-sm relative overflow-hidden"
         style={{
           backgroundColor: theme.stepActiveBg,
           borderColor: theme.accentGold,
         }}
       >
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative z-10">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 text-xs font-semibold text-amber-800 dark:text-amber-300">
-              <Compass className="w-4 h-4 text-amber-700" />
-              <span>
+ <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative z-10">
+ <div className="space-y-1">
+ <div className="flex items-center gap-2 text-xs font-semibold text-amber-800 dark:text-amber-300">
+ <Compass className="w-4 h-4 text-amber-700" />
+ <span>
                 {language === 'pb' ? 'ਅਧਿਆਤਮਿਕ ਸੰਦੇਹ ਨਿਵਾਰਣ' : language === 'en' ? 'Spiritual Dilemma Resolution' : 'अध्यात्म संशय निवारण'}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>
+ </span>
+ <span aria-hidden="true">·</span>
+ <span>
                 {language === 'pb' ? 'ਗੁਰੂ-ਕਿਰਪਾ ਆਦੇਸ਼' : language === 'en' ? 'Divine Guidance' : 'गुरु-कृपा आदेश'}
-              </span>
-            </div>
-            <h1
+ </span>
+ </div>
+ <h1
               style={{ color: theme.sacredMaroon }}
               className="text-2xl sm:text-3xl font-black font-serif tracking-tight"
             >
@@ -593,18 +593,18 @@ export const DivineGuidance: React.FC<DivineGuidanceProps> = ({
                 : language === 'en'
                 ? 'Satguru Divine Guidance & Solution'
                 : 'सतगुरु दिव्य आदेश एवं मार्गदर्शन'}
-            </h1>
-            <p className="text-xs sm:text-sm text-stone-700 dark:text-stone-300 max-w-xl font-medium">
+ </h1>
+ <p className="text-xs sm:text-sm text-stone-700 dark:text-stone-300 max-w-xl font-medium">
               {language === 'pb'
                 ? 'ਜਦੋਂ ਵੀ ਮਨ ਵਿੱਚ ਕੋਈ ਦੁਚਿੱਤੀ, ਚਿੰਤਾ ਜਾਂ ਉਲਝਣ ਹੋਵੇ, ਤਾਂ ਸ਼ਰਧਾ ਨਾਲ ਸੀਸ ਝੁਕਾ ਕੇ ਸਤਗੁਰੂ ਦਾ ਆਦੇਸ਼ ਪ੍ਰਾਪਤ ਕਰੋ।'
                 : language === 'en'
                 ? 'When in doubt, grief, or dilemma, seek the luminous guidance of Satguru Kabir Saheb with reverence.'
                 : 'जब भी मन में कोई संशय, चिंता या दुविधा हो, तो श्रद्धापूर्वक नमन कर सतगुरु का पावन आदेश प्राप्त करें।'}
-            </p>
-          </div>
+ </p>
+ </div>
 
-          <div className="flex flex-col items-end gap-3 shrink-0">
-            <button
+ <div className="flex flex-col items-end gap-3 shrink-0">
+ <button
               onClick={() => handleSeekGuidance()}
               disabled={isMeditating}
               style={{
@@ -613,22 +613,22 @@ export const DivineGuidance: React.FC<DivineGuidanceProps> = ({
               }}
               className="px-5 py-3 rounded-2xl font-bold font-serif text-sm shadow-md hover:scale-105 active:scale-95 transition-all flex items-center gap-2.5 cursor-pointer shrink-0"
             >
-              <Sparkles className="w-4 h-4 text-amber-300 animate-spin" />
-              <span>
+ <Sparkles className="w-4 h-4 text-amber-300 animate-spin" />
+ <span>
                 {language === 'pb' ? 'ਦਿਵਯ ਆਦੇਸ਼ ਲਓ' : language === 'en' ? 'Seek Divine Guidance' : 'दिव्य आदेश प्राप्त करें'}
-              </span>
-            </button>
-          </div>
-        </div>
-      </div>
+ </span>
+ </button>
+ </div>
+ </div>
+ </div>
 
       {/* Dilemma Selector Tabs */}
-      <div className="space-y-2">
-        <label className="text-xs font-bold text-stone-600 dark:text-stone-400 block px-1">
+ <div className="space-y-2">
+ <label className="text-xs font-bold text-stone-600 dark:text-stone-400 block px-1">
           {language === 'pb' ? 'ਮਨੋਭਾਵ / ਪ੍ਰਸ਼ਨ ਚੁਣੋ:' : language === 'en' ? 'Select State of Mind / Question:' : 'मनोभाव अथवा प्रश्न चुनें:'}
-        </label>
-        <div className="flex flex-wrap gap-1.5 p-1.5 bg-amber-50/70 dark:bg-stone-900/40 rounded-2xl border border-amber-200/50 dark:border-stone-800">
-          <button
+ </label>
+ <div className="flex flex-wrap gap-1.5 p-1.5 bg-amber-50/70 dark:bg-stone-900/40 rounded-2xl border border-amber-200/50 dark:border-stone-800">
+ <button
             onClick={() => setSelectedCategory('all')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               selectedCategory === 'all'
@@ -637,10 +637,10 @@ export const DivineGuidance: React.FC<DivineGuidanceProps> = ({
             }`}
           >
             {language === 'pb' ? 'ਸਾਰੇ ਪ੍ਰਸ਼ਨ' : language === 'en' ? 'All Topics' : 'समस्त प्रश्न'}
-          </button>
+ </button>
 
           {SACRED_GUIDANCE_DB.map((item) => (
-            <button
+ <button
               key={item.id}
               onClick={() => {
                 setSelectedCategory(item.id);
@@ -653,38 +653,38 @@ export const DivineGuidance: React.FC<DivineGuidanceProps> = ({
               }`}
             >
               {item.category[language]}
-            </button>
+ </button>
           ))}
-        </div>
-      </div>
+ </div>
+ </div>
 
       {/* Meditating Animation State */}
       {isMeditating && (
-        <motion.div
+ <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
           className="p-10 rounded-3xl border text-center space-y-4 shadow-sm"
           style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
         >
-          <div className="relative inline-flex items-center justify-center">
-            <div className="w-16 h-16 rounded-full border-4 border-amber-500/20 border-t-amber-600 animate-spin" />
-            <Flame className="w-7 h-7 text-amber-600 absolute animate-pulse" />
-          </div>
-          <div className="space-y-1">
-            <p className="text-base font-bold font-serif" style={{ color: theme.sacredMaroon }}>
+ <div className="relative inline-flex items-center justify-center">
+ <div className="w-16 h-16 rounded-full border-4 border-amber-500/20 border-t-amber-600 animate-spin" />
+ <Flame className="w-7 h-7 text-amber-600 absolute animate-pulse" />
+ </div>
+ <div className="space-y-1">
+ <p className="text-base font-bold font-serif" style={{ color: theme.sacredMaroon }}>
               {language === 'pb' ? 'ਸਤਗੁਰੂ ਦੇ ਸਨਮੁਖ ਅੰਤਰ-ਧਿਆਨ ਹੋ ਰਹੇ ਹੋ...' : language === 'en' ? 'Attuning to Satguru’s Presence...' : 'सतगुरु के सम्मुख अंतर्ध्यान हो रहे हैं...'}
-            </p>
-            <p className="text-xs text-stone-500 font-medium font-serif">
+ </p>
+ <p className="text-xs text-stone-500 font-medium font-serif">
               {language === 'hi' ? '।। सत्यनाम ।। साहेब बंदगी साहेब ।।' : language === 'pb' ? '।। ਸਤਯਨਾਮ ।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।।' : '|| Satyanaam || Saheb Bandagi Saheb ||'}
-            </p>
-          </div>
-        </motion.div>
+ </p>
+ </div>
+ </motion.div>
       )}
 
       {/* Revealed Guidance Display Card */}
       {!isMeditating && activeGuidance && (
-        <motion.div
+ <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
@@ -695,45 +695,45 @@ export const DivineGuidance: React.FC<DivineGuidanceProps> = ({
           }}
         >
           {/* Top Decorative Header */}
-          <div className="flex items-center justify-between border-b pb-3 border-amber-200/50">
-            <div className="flex items-center gap-2 text-xs font-bold text-amber-800 dark:text-amber-400">
-              <Sun className="w-4 h-4 text-amber-600" />
-              <span>{activeGuidance.category[language]}</span>
-              <span aria-hidden="true">·</span>
-              <span className="opacity-80 font-serif">{formatSakhiSource(activeGuidance.source, language)}</span>
-            </div>
+ <div className="flex items-center justify-between border-b pb-3 border-amber-200/50">
+ <div className="flex items-center gap-2 text-xs font-bold text-amber-800 dark:text-amber-400">
+ <Sun className="w-4 h-4 text-amber-600" />
+ <span>{activeGuidance.category[language]}</span>
+ <span aria-hidden="true">·</span>
+ <span className="opacity-80 font-serif">{formatSakhiSource(activeGuidance.source, language)}</span>
+ </div>
 
-            <div className="flex items-center gap-1">
-              <button
+ <div className="flex items-center gap-1">
+ <button
                 onClick={handleCopy}
                 className="p-2 rounded-xl text-stone-600 hover:text-amber-800 hover:bg-amber-50 dark:hover:bg-stone-800 transition cursor-pointer"
                 title={language === 'pb' ? 'ਕਾਪੀ ਕਰੋ' : language === 'en' ? 'Copy Guidance' : 'आदेश कॉपी करें'}
               >
                 {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
-              </button>
+ </button>
 
               {onSaveToDiary && (
-                <button
+ <button
                   onClick={handleSaveDiary}
                   className="p-2 rounded-xl text-stone-600 hover:text-amber-800 hover:bg-amber-50 dark:hover:bg-stone-800 transition cursor-pointer"
                   title={language === 'pb' ? 'ਡਾਇਰੀ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਕਰੋ' : language === 'en' ? 'Save in Spiritual Diary' : 'आध्यात्मिक डायरी में सहेजें'}
                 >
                   {savedToDiary ? <Check className="w-4 h-4 text-emerald-600" /> : <BookmarkPlus className="w-4 h-4" />}
-                </button>
+ </button>
               )}
-            </div>
-          </div>
+ </div>
+ </div>
 
           {/* User Dilemma Stated */}
-          <div className="p-3 rounded-2xl bg-amber-50/80 dark:bg-stone-900/40 border border-amber-200/50 text-xs text-stone-700 dark:text-stone-300">
-            <span className="font-bold text-amber-900 dark:text-amber-300 mr-1.5">
+ <div className="p-3 rounded-2xl bg-amber-50/80 dark:bg-stone-900/40 border border-amber-200/50 text-xs text-stone-700 dark:text-stone-300">
+ <span className="font-bold text-amber-900 dark:text-amber-300 mr-1.5">
               {language === 'pb' ? 'ਸੰਦੇਹ / ਸਥਿਤੀ:' : language === 'en' ? 'Your Concern:' : 'संशय / स्थिति:'}
-            </span>
+ </span>
             {activeGuidance.dilemma[language]}
-          </div>
+ </div>
 
           {/* Sacred Verse Centerpiece */}
-          <UnifiedDohaCard
+ <UnifiedDohaCard
             id={`guidance-${activeGuidance.id}`}
             badgeLabel={activeGuidance.category}
             source={formatSakhiSource(activeGuidance.source, language)}
@@ -748,72 +748,72 @@ export const DivineGuidance: React.FC<DivineGuidanceProps> = ({
           />
 
           {/* Meaning / Bhavarth */}
-          <div className="space-y-1.5">
-            <h3 className="text-xs font-black uppercase tracking-wider text-amber-900 dark:text-amber-400 flex items-center gap-1.5">
-              <Feather className="w-3.5 h-3.5" />
-              <span>{language === 'pb' ? 'ਪਾਵਨ ਭਾਵ ਅਰਥ' : language === 'en' ? 'Sacred Meaning' : 'पावन भावार्थ'}</span>
-            </h3>
-            <p className="text-sm text-stone-800 dark:text-stone-200 leading-relaxed font-serif">
+ <div className="space-y-1.5">
+ <h3 className="text-xs font-black uppercase tracking-wider text-amber-900 dark:text-amber-400 flex items-center gap-1.5">
+ <Feather className="w-3.5 h-3.5" />
+ <span>{language === 'pb' ? 'ਪਾਵਨ ਭਾਵ ਅਰਥ' : language === 'en' ? 'Sacred Meaning' : 'पावन भावार्थ'}</span>
+ </h3>
+ <p className="text-sm text-stone-800 dark:text-stone-200 leading-relaxed font-serif">
               {activeGuidance.meaning[language]}
-            </p>
-          </div>
+ </p>
+ </div>
 
           {/* Divine Direction (सतगुरु का पावन समाधान) */}
-          <div
+ <div
             className="p-4 rounded-2xl border space-y-1.5"
             style={{
               backgroundColor: 'rgba(184, 120, 40, 0.08)',
               borderColor: theme.accentGold,
             }}
           >
-            <h3
+ <h3
               style={{ color: theme.sacredMaroon }}
               className="text-xs font-black uppercase tracking-wider flex items-center gap-1.5"
             >
-              <Compass className="w-3.5 h-3.5 text-amber-700" />
-              <span>{language === 'pb' ? 'ਸਤਗੁਰੂ ਦਾ ਪਾਵਨ ਹੱਲ ਤੇ ਦਿਸ਼ਾ' : language === 'en' ? 'Satguru’s Sacred Solution' : 'सतगुरु का पावन समाधान'}</span>
-            </h3>
-            <p className="text-sm font-semibold text-stone-900 dark:text-stone-100 leading-relaxed">
+ <Compass className="w-3.5 h-3.5 text-amber-700" />
+ <span>{language === 'pb' ? 'ਸਤਗੁਰੂ ਦਾ ਪਾਵਨ ਹੱਲ ਤੇ ਦਿਸ਼ਾ' : language === 'en' ? 'Satguru’s Sacred Solution' : 'सतगुरु का पावन समाधान'}</span>
+ </h3>
+ <p className="text-sm font-semibold text-stone-900 dark:text-stone-100 leading-relaxed">
               {activeGuidance.divineDirection[language]}
-            </p>
-          </div>
+ </p>
+ </div>
 
           {/* Actionable Today Step & Seed Mantra */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
-            <div className="p-3.5 rounded-2xl border border-amber-200/60 dark:border-stone-800 bg-white/70 dark:bg-zinc-900/50 space-y-1">
-              <span className="text-[11px] font-bold text-amber-800 dark:text-amber-400 uppercase tracking-wide flex items-center gap-1">
-                <Check className="w-3.5 h-3.5 text-emerald-600" />
+ <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+ <div className="p-3.5 rounded-2xl border border-amber-200/60 dark:border-stone-800 bg-white/70 dark:bg-zinc-900/50 space-y-1">
+ <span className="text-[11px] font-bold text-amber-800 dark:text-amber-400 uppercase tracking-wide flex items-center gap-1">
+ <Check className="w-3.5 h-3.5 text-emerald-600" />
                 {language === 'pb' ? 'ਅੱਜ ਦਾ ਅਭਿਆਸ / ਅਮਲ' : language === 'en' ? 'Today’s Practical Step' : 'आज का आचरण / साधना'}
-              </span>
-              <p className="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
+ </span>
+ <p className="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
                 {activeGuidance.practicalAction[language]}
-              </p>
-            </div>
+ </p>
+ </div>
 
-            <div className="p-3.5 rounded-2xl border border-amber-200/60 dark:border-stone-800 bg-white/70 dark:bg-zinc-900/50 space-y-1">
-              <span className="text-[11px] font-bold text-amber-800 dark:text-amber-400 uppercase tracking-wide flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+ <div className="p-3.5 rounded-2xl border border-amber-200/60 dark:border-stone-800 bg-white/70 dark:bg-zinc-900/50 space-y-1">
+ <span className="text-[11px] font-bold text-amber-800 dark:text-amber-400 uppercase tracking-wide flex items-center gap-1">
+ <Sparkles className="w-3.5 h-3.5 text-amber-600" />
                 {language === 'pb' ? 'ਅੰਤਰ-ਸਿਮਰਨ ਬੀਜ ਸੂਤਰ' : language === 'en' ? 'Seed Contemplation' : 'अंतर्-सुमिरन बीज सूत्र'}
-              </span>
-              <p className="text-xs font-bold text-amber-900 dark:text-amber-300 leading-relaxed font-serif">
-                "{activeGuidance.seedMantra[language]}"
-              </p>
-            </div>
-          </div>
+ </span>
+ <p className="text-xs font-bold text-amber-900 dark:text-amber-300 leading-relaxed font-serif">
+ "{activeGuidance.seedMantra[language]}"
+ </p>
+ </div>
+ </div>
 
           {/* Action Buttons */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-amber-200/50">
-            <button
+ <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-amber-200/50">
+ <button
               onClick={() => handleSeekGuidance()}
               className="px-4 py-2.5 rounded-xl border border-amber-400/50 hover:bg-amber-100/50 text-xs font-bold text-stone-800 dark:text-stone-200 transition flex items-center gap-2 cursor-pointer"
             >
-              <RotateCcw className="w-3.5 h-3.5 text-amber-700" />
-              <span>{language === 'pb' ? 'ਹੋਰ ਆਦੇਸ਼ ਲਓ' : language === 'en' ? 'Seek Another Guidance' : 'अन्य आदेश प्राप्त करें'}</span>
-            </button>
+ <RotateCcw className="w-3.5 h-3.5 text-amber-700" />
+ <span>{language === 'pb' ? 'ਹੋਰ ਆਦੇਸ਼ ਲਓ' : language === 'en' ? 'Seek Another Guidance' : 'अन्य आदेश प्राप्त करें'}</span>
+ </button>
 
-            <div className="flex items-center gap-2">
+ <div className="flex items-center gap-2">
               {onOpenBlessing && (
-                <button
+ <button
                   onClick={() =>
                     onOpenBlessing(
                       language === 'pb' ? 'ਪੁਸ਼ਪ ਅਰਪਣ ਤੇ ਗੁਰੂ ਕਿਰਪਾ' : language === 'en' ? 'Sacred Petal Offering & Grace' : 'पुष्प अर्पण एवं गुरु कृपा',
@@ -823,26 +823,26 @@ export const DivineGuidance: React.FC<DivineGuidanceProps> = ({
                   style={{ backgroundColor: theme.stepActiveBg, color: theme.sacredMaroon }}
                   className="px-4 py-2.5 rounded-xl border border-amber-300 font-bold text-xs hover:scale-105 transition flex items-center gap-1.5 cursor-pointer"
                 >
-                  <Heart className="w-3.5 h-3.5 text-rose-600 fill-rose-600" />
-                  <span>{language === 'pb' ? 'ਪੁਸ਼ਪ ਅਰਪਿਤ ਕਰੋ' : language === 'en' ? 'Offer Petals' : 'पुष्प अर्पित करें'}</span>
-                </button>
+ <Heart className="w-3.5 h-3.5 text-rose-600 fill-rose-600" />
+ <span>{language === 'pb' ? 'ਪੁਸ਼ਪ ਅਰਪਿਤ ਕਰੋ' : language === 'en' ? 'Offer Petals' : 'पुष्प अर्पित करें'}</span>
+ </button>
               )}
-            </div>
-          </div>
-        </motion.div>
+ </div>
+ </div>
+ </motion.div>
       )}
 
       {/* Initial Guidance Card (Prompt to tap) */}
       {!isMeditating && !activeGuidance && (
-        <div
+ <div
           className="p-8 sm:p-12 rounded-3xl border text-center space-y-4 shadow-sm"
           style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
         >
-          <div className="w-16 h-16 rounded-3xl mx-auto flex items-center justify-center bg-amber-100/80 dark:bg-stone-900 border border-amber-300">
-            <Compass className="w-8 h-8 text-amber-700" />
-          </div>
-          <div className="space-y-1.5 max-w-md mx-auto">
-            <h3
+ <div className="w-16 h-16 rounded-3xl mx-auto flex items-center justify-center bg-amber-100/80 dark:bg-stone-900 border border-amber-300">
+ <Compass className="w-8 h-8 text-amber-700" />
+ </div>
+ <div className="space-y-1.5 max-w-md mx-auto">
+ <h3
               style={{ color: theme.sacredMaroon }}
               className="text-lg font-bold font-serif"
             >
@@ -851,17 +851,17 @@ export const DivineGuidance: React.FC<DivineGuidanceProps> = ({
                 : language === 'en'
                 ? 'Receive Timeless Guidance for Life Questions'
                 : 'किसी भी जीवन-प्रश्न पर सतगुरु की पावन सलाह प्राप्त करें'}
-            </h3>
-            <p className="text-xs text-stone-600 dark:text-stone-400 font-medium">
+ </h3>
+ <p className="text-xs text-stone-600 dark:text-stone-400 font-medium">
               {language === 'pb'
                 ? 'ਕ੍ਰੋਧ, ਚਿੰਤਾ, ਅਹੰਕਾਰ, ਮੋਹ ਜਾਂ ਭਟਕਣ ਦੇ ਹੱਲ ਲਈ ਉੱਪਰ ਦਿੱਤੇ ਬਟਨ \'ਤੇ ਟੈਪ ਕਰੋ।'
                 : language === 'en'
                 ? 'Tap the button above to receive clear, direct spiritual resolution for anger, worry, ego, or attachment.'
                 : 'क्रोध, चिंता, अहंकार, मोह अथवा भटकाव के समाधान के लिए ऊपर दिए गए बटन पर टैप करें।'}
-            </p>
-          </div>
-        </div>
+ </p>
+ </div>
+ </div>
       )}
-    </div>
+ </div>
   );
 };

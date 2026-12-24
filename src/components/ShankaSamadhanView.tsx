@@ -303,9 +303,9 @@ export const ShankaSamadhanView: React.FC<ShankaSamadhanViewProps> = ({ language
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto space-y-5 pb-10 animate-fadeIn">
+ <div className="w-full max-w-5xl mx-auto space-y-5 pb-10 animate-fadeIn">
       {/* Header Banner */}
-      <div
+ <div
         style={{
           background: isDarkMode
             ? 'linear-gradient(135deg, rgba(139,37,0,0.28), rgba(217,119,6,0.14))'
@@ -315,25 +315,25 @@ export const ShankaSamadhanView: React.FC<ShankaSamadhanViewProps> = ({ language
         }}
         className="rounded-3xl border-2 p-5 sm:p-7 shadow-lg text-center space-y-3"
       >
-        <h2 style={{ color: theme.sacredMaroon }} className="text-xl sm:text-3xl font-black font-serif leading-tight">
+ <h2 style={{ color: theme.sacredMaroon }} className="text-xl sm:text-3xl font-black font-serif leading-tight">
           {language === 'pb'
             ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਅਧਿਆਤਮਿਕ ਸ਼ੰਕਾ-ਸਮਾਧਾਨ ਤੇ ਸਤਗੁਰੂ ਬਚਨ'
             : language === 'en'
             ? 'Satguru Kabir Spiritual Q&A & Satguru Vachan'
             : 'सतगुरु कबीर आध्यात्मिक शंका-समाधान एवं सतगुरु वचन'}
-        </h2>
-        <p className="text-xs sm:text-sm font-serif opacity-90 max-w-2xl mx-auto">
+ </h2>
+ <p className="text-xs sm:text-sm font-serif opacity-90 max-w-2xl mx-auto">
           {language === 'pb'
             ? 'ਮਨ ਦੀਆਂ ਸ਼ੰਕਾਵਾਂ, ਸਾਧਨਾ ਵਿਧੀ, ਚੌਕਾ-ਆਰਤੀ ਮਰਿਆਦਾ ਤੇ ਸਤਯਨਾਮ ਤੱਤ-ਗਿਆਨ ਦੇ ਪ੍ਰਮਾਣਿਕ ਉੱਤਰ।'
             : language === 'en'
             ? 'Offline answers to spiritual questions on Satyanaam, mind peace, Chouka Vidhi, and Satguru Kabir’s teachings.'
             : 'मन की शंकाओं, सुमिरन साधना, चौका-आरती मर्यादा एवं सत्यनाम तत्त्वज्ञान के प्रमाणिक उत्तर व सतगुरु वचन।'}
-        </p>
+ </p>
 
         {/* Search Input */}
-        <div className="max-w-xl mx-auto pt-1 relative">
-          <Search className="w-4 h-4 opacity-60 absolute left-3.5 top-1/2 -translate-y-1/2 mt-0.5 pointer-events-none" />
-          <input
+ <div className="max-w-xl mx-auto pt-1 relative">
+ <Search className="w-4 h-4 opacity-60 absolute left-3.5 top-1/2 -translate-y-1/2 mt-0.5 pointer-events-none" />
+ <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -351,12 +351,12 @@ export const ShankaSamadhanView: React.FC<ShankaSamadhanViewProps> = ({ language
             }}
             className="w-full pl-10 pr-4 py-2.5 rounded-2xl border text-xs sm:text-sm font-serif outline-none focus:ring-2 focus:ring-amber-500/40"
           />
-        </div>
+ </div>
 
         {/* Topic Quick Chips + Categories */}
-        <div className="flex flex-wrap items-center justify-center gap-1.5 pt-1">
+ <div className="flex flex-wrap items-center justify-center gap-1.5 pt-1">
           {QUICK_ASSISTANT_TOPICS.map((topic) => (
-            <button
+ <button
               key={topic.id}
               type="button"
               onClick={() => setQuery(topic.label[language] || topic.label.hi)}
@@ -368,13 +368,13 @@ export const ShankaSamadhanView: React.FC<ShankaSamadhanViewProps> = ({ language
               className="px-3 py-1 rounded-xl border text-[11px] font-bold font-serif hover:opacity-85 transition cursor-pointer"
             >
               {topic.label[language] || topic.label.hi}
-            </button>
+ </button>
           ))}
-        </div>
-      </div>
+ </div>
+ </div>
 
       {/* Category Filter */}
-      <div className="flex flex-wrap items-center gap-2">
+ <div className="flex flex-wrap items-center gap-2">
         {(
           [
             { id: 'all', label: { hi: 'सभी प्रश्न', pb: 'ਸਾਰੇ ਪ੍ਰਸ਼ਨ', en: 'All Questions' } },
@@ -386,7 +386,7 @@ export const ShankaSamadhanView: React.FC<ShankaSamadhanViewProps> = ({ language
         ).map((cat) => {
           const active = selectedCategory === cat.id;
           return (
-            <button
+ <button
               key={cat.id}
               type="button"
               onClick={() => setSelectedCategory(cat.id)}
@@ -398,14 +398,14 @@ export const ShankaSamadhanView: React.FC<ShankaSamadhanViewProps> = ({ language
               className="px-3.5 py-1.5 rounded-xl border text-xs font-bold font-serif cursor-pointer transition"
             >
               {cat.label[language] || cat.label.hi}
-            </button>
+ </button>
           );
         })}
-      </div>
+ </div>
 
       {/* Offline Scripture Vault Instant Guidance when searching */}
       {vaultResults && vaultResults.guidanceSummary && (
-        <div
+ <div
           style={{
             backgroundColor: isDarkMode ? 'rgba(217,119,6,0.12)' : '#FFFBEB',
             borderColor: theme.accentGold,
@@ -413,34 +413,34 @@ export const ShankaSamadhanView: React.FC<ShankaSamadhanViewProps> = ({ language
           }}
           className="rounded-2xl border p-4 space-y-2"
         >
-          <div className="flex items-center gap-2 text-xs font-black font-serif" style={{ color: theme.sacredMaroon }}>
-            <Sparkles className="w-4 h-4 text-amber-600" />
-            <span>
+ <div className="flex items-center gap-2 text-xs font-black font-serif" style={{ color: theme.sacredMaroon }}>
+ <Sparkles className="w-4 h-4 text-amber-600" />
+ <span>
               {language === 'pb'
                 ? 'ਸਤਗੁਰੂ ਵਾਣੀ ਅਨੁਸਾਰ ਸਮਾਧਾਨ:'
                 : language === 'en'
                 ? 'Guidance from Satguru Vani:'
                 : 'सतगुरु वाणी अनुसार समाधान:'}
-            </span>
-          </div>
-          <p className="text-xs sm:text-sm font-serif leading-relaxed">{vaultResults.guidanceSummary}</p>
+ </span>
+ </div>
+ <p className="text-xs sm:text-sm font-serif leading-relaxed">{vaultResults.guidanceSummary}</p>
           {vaultResults.sakhis.slice(0, 2).map((hit) => (
-            <div
+ <div
               key={hit.sakhi.id}
               style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
               className="p-3 rounded-xl border text-xs font-serif space-y-1"
             >
-              <p className="font-bold" style={{ color: theme.sacredMaroon }}>
+ <p className="font-bold" style={{ color: theme.sacredMaroon }}>
                 {hit.sakhi.text[language] || hit.sakhi.text.hi}
-              </p>
-              <p className="opacity-85">{hit.sakhi.bhavarth[language] || hit.sakhi.bhavarth.hi}</p>
-            </div>
+ </p>
+ <p className="opacity-85">{hit.sakhi.bhavarth[language] || hit.sakhi.bhavarth.hi}</p>
+ </div>
           ))}
-        </div>
+ </div>
       )}
 
       {/* Q&A Accordion List */}
-      <div className="space-y-3">
+ <div className="space-y-3">
         {filteredQa.map((item, idx) => {
           const isOpen = expandedId === item.id;
           const qText = item.question[language] || item.question.hi;
@@ -449,7 +449,7 @@ export const ShankaSamadhanView: React.FC<ShankaSamadhanViewProps> = ({ language
           const isSpeaking = speakingId === item.id;
 
           return (
-            <div
+ <div
               key={item.id}
               style={{
                 backgroundColor: theme.cardBg,
@@ -458,53 +458,53 @@ export const ShankaSamadhanView: React.FC<ShankaSamadhanViewProps> = ({ language
               }}
               className="rounded-2xl border-2 overflow-hidden shadow-xs transition"
             >
-              <button
+ <button
                 type="button"
                 onClick={() => setExpandedId(isOpen ? null : item.id)}
                 className="w-full p-4 sm:p-5 text-left flex items-start justify-between gap-3 cursor-pointer"
               >
-                <div className="flex items-start gap-2.5 min-w-0">
-                  <HelpCircle className="w-4 h-4 text-amber-600 shrink-0 mt-1" />
-                  <div className="space-y-1 min-w-0">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-[11px] font-mono opacity-65">#{idx + 1}</span>
+ <div className="flex items-start gap-2.5 min-w-0">
+ <HelpCircle className="w-4 h-4 text-amber-600 shrink-0 mt-1" />
+ <div className="space-y-1 min-w-0">
+ <div className="flex items-center gap-2 flex-wrap">
+ <span className="text-[11px] font-mono opacity-65">#{idx + 1}</span>
                       {item.isInjected && (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-300">
+ <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-300">
                           {language === 'en' ? 'Added' : 'नई प्रविष्टि'}
-                        </span>
+ </span>
                       )}
-                    </div>
-                    <h3 style={{ color: theme.sacredMaroon }} className="text-sm sm:text-base font-black font-serif leading-snug">
+ </div>
+ <h3 style={{ color: theme.sacredMaroon }} className="text-sm sm:text-base font-black font-serif leading-snug">
                       {qText}
-                    </h3>
-                  </div>
-                </div>
+ </h3>
+ </div>
+ </div>
                 {isOpen ? <ChevronUp className="w-5 h-5 shrink-0 opacity-70" /> : <ChevronDown className="w-5 h-5 shrink-0 opacity-70" />}
-              </button>
+ </button>
 
               {isOpen && (
-                <div className="px-4 sm:px-5 pb-5 pt-1 border-t space-y-3" style={{ borderColor: theme.cardBorder }}>
-                  <p className="text-xs sm:text-sm font-serif leading-relaxed pt-2">{aText}</p>
+ <div className="px-4 sm:px-5 pb-5 pt-1 border-t space-y-3" style={{ borderColor: theme.cardBorder }}>
+ <p className="text-xs sm:text-sm font-serif leading-relaxed pt-2">{aText}</p>
 
                   {vText && (
-                    <div
+ <div
                       style={{
                         backgroundColor: isDarkMode ? 'rgba(217,119,6,0.08)' : '#FFFDF5',
                         borderColor: theme.accentGold,
                       }}
                       className="p-3.5 rounded-xl border text-center space-y-1"
                     >
-                      <span className="text-[10px] font-bold font-serif uppercase tracking-wider text-amber-700 dark:text-amber-300 block">
+ <span className="text-[10px] font-bold font-serif uppercase tracking-wider text-amber-700 dark:text-amber-300 block">
                         {language === 'pb' ? '✦ ਸਤਗੁਰੂ ਬਚਨ ✦' : language === 'en' ? '✦ Satguru Vachan ✦' : '✦ सतगुरु वचन ✦'}
-                      </span>
-                      <p style={{ color: theme.sacredMaroon }} className="text-sm sm:text-base font-bold font-serif whitespace-pre-line">
+ </span>
+ <p style={{ color: theme.sacredMaroon }} className="text-sm sm:text-base font-bold font-serif whitespace-pre-line">
                         {vText}
-                      </p>
-                    </div>
+ </p>
+ </div>
                   )}
 
-                  <div className="flex justify-end">
-                    <button
+ <div className="flex justify-end">
+ <button
                       type="button"
                       onClick={() => handleToggleRecite(item.id, `${qText}\n\n${aText}${vText ? `\n\n${vText}` : ''}`)}
                       style={{
@@ -515,17 +515,17 @@ export const ShankaSamadhanView: React.FC<ShankaSamadhanViewProps> = ({ language
                       className="px-3 py-1.5 rounded-xl border text-xs font-bold font-serif inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       {isSpeaking ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-                      <span>{isSpeaking ? (language === 'en' ? 'Stop' : 'रोकें') : (language === 'en' ? 'Listen Answer' : 'समाधान सुनें')}</span>
-                    </button>
-                  </div>
-                </div>
+ <span>{isSpeaking ? (language === 'en' ? 'Stop' : 'रोकें') : (language === 'en' ? 'Listen Answer' : 'समाधान सुनें')}</span>
+ </button>
+ </div>
+ </div>
               )}
-            </div>
+ </div>
           );
         })}
 
         {filteredQa.length === 0 && (
-          <div
+ <div
             style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
             className="p-6 rounded-2xl border text-center text-xs sm:text-sm font-serif opacity-80"
           >
@@ -534,9 +534,9 @@ export const ShankaSamadhanView: React.FC<ShankaSamadhanViewProps> = ({ language
               : language === 'en'
               ? 'No matching Q&A found.'
               : 'इस खोज से संबंधित कोई शंका-समाधान नहीं मिला।'}
-          </div>
+ </div>
         )}
-      </div>
-    </div>
+ </div>
+ </div>
   );
 };

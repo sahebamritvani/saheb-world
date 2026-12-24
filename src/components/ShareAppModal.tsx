@@ -402,90 +402,90 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({
   if (typeof document === 'undefined') return null;
 
   return createPortal(
-    <div
+ <div
       id="saheb-world-share-modal-backdrop"
       className="saheb-modal-backdrop bg-black/80 backdrop-blur-md print:hidden"
       onClick={onClose}
     >
-      <div
+ <div
         id="saheb-world-share-modal-container"
         className="saheb-modal-dialog bg-[#FFFDF9] dark:bg-[#1C1712] border-2 border-amber-600/40 shadow-2xl text-stone-900 dark:text-stone-100"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Top Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-amber-600/20 bg-amber-500/10 shrink-0">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="p-2 rounded-xl bg-amber-600 text-white shadow-sm shrink-0">
-              <QrCode className="w-4 h-4" />
-            </span>
-            <div className="min-w-0">
-              <h3 className="text-sm sm:text-base font-serif font-bold text-amber-950 dark:text-amber-100 truncate">
+ <div className="flex items-center justify-between px-4 py-3 border-b border-amber-600/20 bg-amber-500/10 shrink-0">
+ <div className="flex items-center gap-2.5 min-w-0">
+ <span className="p-2 rounded-xl bg-amber-600 text-white shadow-sm shrink-0">
+ <QrCode className="w-4 h-4" />
+ </span>
+ <div className="min-w-0">
+ <h3 className="text-sm sm:text-base font-serif font-bold text-amber-950 dark:text-amber-100 truncate">
                 {t.modalTitle}
-              </h3>
-              <p className="text-[10px] text-amber-900/70 dark:text-amber-300/70 truncate">
+ </h3>
+ <p className="text-[10px] text-amber-900/70 dark:text-amber-300/70 truncate">
                 {t.modalSub}
-              </p>
-            </div>
-          </div>
-          <button
+ </p>
+ </div>
+ </div>
+ <button
             type="button"
             onClick={onClose}
             className="p-1.5 rounded-xl text-neutral-500 hover:text-neutral-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition cursor-pointer shrink-0"
             aria-label="Close"
           >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
+ <X className="w-5 h-5" />
+ </button>
+ </div>
 
         {/* Scrollable Content Body */}
-        <div className="saheb-modal-body space-y-3 custom-scrollbar">
+ <div className="saheb-modal-body space-y-3 custom-scrollbar">
           {/* Toast Notification */}
           {toastMessage && (
-            <div className="p-2.5 rounded-xl bg-emerald-600 text-white font-bold text-center text-xs shadow-md animate-fadeIn flex items-center justify-center gap-1.5">
-              <Check className="w-4 h-4" />
-              <span>{toastMessage}</span>
-            </div>
+ <div className="p-2.5 rounded-xl bg-emerald-600 text-white font-bold text-center text-xs shadow-md animate-fadeIn flex items-center justify-center gap-1.5">
+ <Check className="w-4 h-4" />
+ <span>{toastMessage}</span>
+ </div>
           )}
 
           {/* Branded Scannable QR Card */}
-          <div
+ <div
             id="saheb-world-qr-card"
             className="p-3 sm:p-4 rounded-2xl border-2 border-amber-600/30 bg-[#FAF4E6] dark:bg-[#251E17] text-center shadow-lg relative overflow-hidden"
           >
             {/* Ornate Inner Border Line */}
-            <div className="border border-amber-600/30 rounded-xl p-3 bg-white/70 dark:bg-black/25">
+ <div className="border border-amber-600/30 rounded-xl p-3 bg-white/70 dark:bg-black/25">
               {/* Header Greeting */}
-              <div className="flex justify-center pb-1">
-                <SatyanaamBanner language={language} size="xs" color="#B45309" />
-              </div>
+ <div className="flex justify-center pb-1">
+ <SatyanaamBanner language={language} size="xs" color="#B45309" />
+ </div>
 
               {/* Official 3D Trilingual Emblem Badge */}
-              <div className="flex justify-center my-2">
-                <div className="w-16 h-16 rounded-full border-2 border-amber-500/70 bg-[#FFFDF8] shadow-md overflow-hidden flex items-center justify-center">
-                  <img
+ <div className="flex justify-center my-2">
+ <div className="w-16 h-16 rounded-full border-2 border-amber-500/70 bg-[#FFFDF8] shadow-md overflow-hidden flex items-center justify-center">
+ <img
                     src="/images/saheb_world_logo_main.webp"
                     alt="Saheb World"
                     className="w-full h-full object-contain"
                   />
-                </div>
-              </div>
+ </div>
+ </div>
 
               {/* Title & Subtitle */}
-              <div className="mt-0.5">
-                <h4 className="font-serif font-bold text-sm sm:text-base text-[#701A05] dark:text-amber-200">
+ <div className="mt-0.5">
+ <h4 className="font-serif font-bold text-sm sm:text-base text-[#701A05] dark:text-amber-200">
                   {t.appTitle}
-                </h4>
-                <p className="text-[11px] font-sans text-amber-900/80 dark:text-amber-300/80 mt-0.5">
+ </h4>
+ <p className="text-[11px] font-sans text-amber-900/80 dark:text-amber-300/80 mt-0.5">
                   {t.appSubtitle}
-                </p>
-              </div>
+ </p>
+ </div>
 
               {/* Scannable QR Code Canvas (Instant Scan, Pure High Contrast, Level H) */}
-              <div
+ <div
                 ref={qrCanvasRef}
                 className="my-2.5 mx-auto p-2.5 bg-white rounded-2xl border-2 border-amber-500/40 shadow-md inline-flex items-center justify-center"
               >
-                <QRCodeCanvas
+ <QRCodeCanvas
                   value={shareMessageText}
                   size={168}
                   level="H"
@@ -493,52 +493,52 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({
                   bgColor="#FFFFFF"
                   fgColor="#000000"
                 />
-              </div>
+ </div>
 
               {/* Fast-Scan Camera Guide */}
-              <div className="text-[11px] font-semibold text-amber-900 dark:text-amber-300 flex items-center justify-center gap-1 mb-1">
-                <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                <span>{t.scanNotice}</span>
-              </div>
+ <div className="text-[11px] font-semibold text-amber-900 dark:text-amber-300 flex items-center justify-center gap-1 mb-1">
+ <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+ <span>{t.scanNotice}</span>
+ </div>
 
               {/* Sacred Tag Label */}
-              <div className="p-2 px-2.5 rounded-lg bg-amber-50 dark:bg-black/40 border border-amber-500/30 font-serif text-[11px] font-bold text-amber-900 dark:text-amber-200 text-center select-all">
+ <div className="p-2 px-2.5 rounded-lg bg-amber-50 dark:bg-black/40 border border-amber-500/30 font-serif text-[11px] font-bold text-amber-900 dark:text-amber-200 text-center select-all">
                 {BRAND_SACRED_TAG}
-              </div>
+ </div>
 
               {/* Bottom Bandagi */}
-              <div className="mt-2 flex justify-center">
-                <SahebBandagiFooter language={language} size="xs" color="#8B2500" />
-              </div>
-            </div>
-          </div>
-        </div>
+ <div className="mt-2 flex justify-center">
+ <SahebBandagiFooter language={language} size="xs" color="#8B2500" />
+ </div>
+ </div>
+ </div>
+ </div>
 
         {/* Pinned Action Buttons Footer */}
-        <div className="px-4 py-3 border-t border-amber-600/20 bg-[#FFFDF9] dark:bg-[#1C1712] space-y-2 shrink-0">
+ <div className="px-4 py-3 border-t border-amber-600/20 bg-[#FFFDF9] dark:bg-[#1C1712] space-y-2 shrink-0">
           {/* Primary: Download QR Card */}
-          <button
+ <button
             type="button"
             onClick={handleDownloadQRCard}
             disabled={isDownloading}
             className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#8B2500] to-[#B45309] text-white font-bold text-xs sm:text-sm shadow-md hover:brightness-110 active:scale-[0.99] transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
           >
-            <Download className="w-4 h-4" />
-            <span>{isDownloading ? 'सहेजा जा रहा है...' : t.downloadCardBtn}</span>
-          </button>
+ <Download className="w-4 h-4" />
+ <span>{isDownloading ? 'सहेजा जा रहा है...' : t.downloadCardBtn}</span>
+ </button>
 
           {/* Secondary Row: WhatsApp & Copy Link */}
-          <div className="grid grid-cols-2 gap-2">
-            <button
+ <div className="grid grid-cols-2 gap-2">
+ <button
               type="button"
               onClick={handleWhatsAppShare}
               className="py-2 px-3 rounded-xl bg-[#25D366] text-white font-bold text-xs shadow-sm hover:brightness-105 active:scale-[0.99] transition flex items-center justify-center gap-1.5 cursor-pointer"
             >
-              <MessageCircle className="w-4 h-4" />
-              <span>{t.whatsAppBtn}</span>
-            </button>
+ <MessageCircle className="w-4 h-4" />
+ <span>{t.whatsAppBtn}</span>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={handleCopyLink}
               className={`py-2 px-3 rounded-xl font-bold text-xs border shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer ${
@@ -548,24 +548,24 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({
               }`}
             >
               {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-              <span>{copied ? t.copiedText : t.copyLinkBtn}</span>
-            </button>
-          </div>
+ <span>{copied ? t.copiedText : t.copyLinkBtn}</span>
+ </button>
+ </div>
 
           {/* Tertiary: Native Share */}
           {typeof navigator !== 'undefined' && 'share' in navigator && (
-            <button
+ <button
               type="button"
               onClick={handleNativeShare}
               className="w-full py-2 px-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/20 font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
             >
-              <Share2 className="w-3.5 h-3.5" />
-              <span>{t.nativeShareBtn}</span>
-            </button>
+ <Share2 className="w-3.5 h-3.5" />
+ <span>{t.nativeShareBtn}</span>
+ </button>
           )}
-        </div>
-      </div>
-    </div>,
+ </div>
+ </div>
+ </div>,
     document.body
   );
 };

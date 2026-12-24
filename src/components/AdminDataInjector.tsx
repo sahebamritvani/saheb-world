@@ -16,7 +16,8 @@ import {
   PenLine,
   Save,
   RotateCcw,
-  Sparkles,
+  ScrollText,
+  Feather,
   Music,
   Link2,
   Copy,
@@ -357,25 +358,25 @@ function parseJsonToEasyItems(raw: string): EasyHindiItem[] {
         for (const [k, v] of Object.entries(item)) {
           if (
             ![
-              'id',
-              'order',
-              'sectionId',
-              'sectionScope',
-              'compositeKey',
-              'title',
-              'lines',
-              'content',
-              'moolVani',
-              'bhavarth',
-              'meaning',
-              'context',
-              'englishTranslation',
-              'translationEn',
-              'translation',
-              'englishArth',
-              'englishBhavarth',
-              'englishMeaning',
-              'arth',
+ 'id',
+ 'order',
+ 'sectionId',
+ 'sectionScope',
+ 'compositeKey',
+ 'title',
+ 'lines',
+ 'content',
+ 'moolVani',
+ 'bhavarth',
+ 'meaning',
+ 'context',
+ 'englishTranslation',
+ 'translationEn',
+ 'translation',
+ 'englishArth',
+ 'englishBhavarth',
+ 'englishMeaning',
+ 'arth',
             ].includes(k)
           ) {
             extra[k] = v;
@@ -555,21 +556,21 @@ function parseSggsJsonToItems(
         const parsedCh = Number(item.chapterNum);
         const extra: Record<string, unknown> = {};
         const handledKeys = new Set([
-          'id',
-          'chapterNum',
-          'ang',
-          'title',
-          'moolGurmukhi',
-          'moolDevanagari',
-          'moolRoman',
-          'lines',
-          'shabdarth',
-          'bhavarth',
-          'englishTranslation',
-          'chintan',
-          'acharana',
-          'samarpan',
-          'sggsReference',
+ 'id',
+ 'chapterNum',
+ 'ang',
+ 'title',
+ 'moolGurmukhi',
+ 'moolDevanagari',
+ 'moolRoman',
+ 'lines',
+ 'shabdarth',
+ 'bhavarth',
+ 'englishTranslation',
+ 'chintan',
+ 'acharana',
+ 'samarpan',
+ 'sggsReference',
         ]);
         for (const [k, v] of Object.entries(item)) {
           if (!handledKeys.has(k)) extra[k] = v;
@@ -820,7 +821,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
 
       if (publishResult.addedCount > 0) {
         setBulkSuccessMessage(
-          `✓ ${publishResult.addedCount} छवियाँ ऑफ़लाइन IndexedDB (sahebworld_offline_media_db) में सुरक्षित होकर दर्शन गैलरी में लाइव हो गईं!`
+ `✓ ${publishResult.addedCount} छवियाँ ऑफ़लाइन IndexedDB (sahebworld_offline_media_db) में सुरक्षित होकर दर्शन गैलरी में लाइव हो गईं!`
         );
         getBackupPreviewCounts().then(setBackupStats).catch(() => {});
       } else {
@@ -1055,7 +1056,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
         }
       }
       setToastMessage(
-        `✓ फ़ाइल "${file.name}" (${formatOfflineMediaSize(saved.sizeBytes)}) ऑफ़लाइन IndexedDB में सेव हुई — अब सूची में जोड़ें!`
+ `✓ फ़ाइल "${file.name}" (${formatOfflineMediaSize(saved.sizeBytes)}) ऑफ़लाइन IndexedDB में सेव हुई — अब सूची में जोड़ें!`
       );
       window.setTimeout(() => setToastMessage(null), 3500);
     } catch (err: any) {
@@ -1657,7 +1658,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
 
       const haystack = [
         String(slot.slotNumber),
-        `#${slot.slotNumber}`,
+ `#${slot.slotNumber}`,
         slot.label,
         slot.title.hi,
         slot.title.pb,
@@ -1788,7 +1789,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
       const it = entry.item;
       const hay = [
         String(entry.number),
-        `#${entry.number}`,
+ `#${entry.number}`,
         it.titleHi,
         it.titlePb,
         it.titleEn,
@@ -1951,7 +1952,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
       if (ulatbansiOverridesList.length > 0) {
         await persistUlatbansiOverrides(
           ulatbansiOverridesList,
-          `✓ स्लॉट #6 की सभी ${ulatbansiOverridesList.length} प्रविष्टियाँ शुद्ध व सहेजी गईं!`
+ `✓ स्लॉट #6 की सभी ${ulatbansiOverridesList.length} प्रविष्टियाँ शुद्ध व सहेजी गईं!`
         );
         return;
       }
@@ -2032,7 +2033,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
       setJsonInput(cleanedJson);
       await persistEasyItems(
         cleanedItems,
-        `✓ स्लॉट के सभी ${cleanedItems.length} पाठ स्वतः शुद्ध व सहेजे गए!`
+ `✓ स्लॉट के सभी ${cleanedItems.length} पाठ स्वतः शुद्ध व सहेजे गए!`
       );
       showInlineSanitizeStatus(`✓ सभी ${cleanedItems.length} पाठ शुद्ध किए गए!`);
       return;
@@ -2070,7 +2071,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
       }
       setSectionAudioUrlInput(savedMedia.mediaUrl);
       showSuccessToast(
-        `✓ फ़ाइल "${file.name}" (${formatOfflineMediaSize(savedMedia.sizeBytes)}) ऑफ़लाइन स्टोरेज (sahebworld_offline_media_db) में सेव हो गई!`
+ `✓ फ़ाइल "${file.name}" (${formatOfflineMediaSize(savedMedia.sizeBytes)}) ऑफ़लाइन स्टोरेज (sahebworld_offline_media_db) में सेव हो गई!`
       );
     } catch (err: any) {
       setActionError(err?.message || 'फ़ाइल ऑफ़लाइन सेव करने में समस्या हुई।');
@@ -2365,7 +2366,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
       const result =
         deletedTokens.length > 0
           ? await clearSlotInjectedItemsKeepingTombstones(
-              'slot-6-ulatbaasi',
+ 'slot-6-ulatbaasi',
               payload,
               nextSparseItems.length,
               deletedTokens
@@ -3675,7 +3676,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
     if (activeTemplateType === 'no_paste') {
       setActionError(
         activeNoPasteNote?.descriptionHi ||
-          `स्लॉट #${selectedSlotMeta.slotNumber} एक रीड-ओनली / इंटरैक्टिव टूल (no_paste) है; इसमें स्टैटिक डेटा नहीं सहेजा जाता।`
+ `स्लॉट #${selectedSlotMeta.slotNumber} एक रीड-ओनली / इंटरैक्टिव टूल (no_paste) है; इसमें स्टैटिक डेटा नहीं सहेजा जाता।`
       );
       return;
     }
@@ -3694,7 +3695,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
         }
         await persistUlatbansiOverrides(
           ulatbansiOverridesList,
-          `✓ स्लॉट #6 (${selectedSlotMeta.label}) ग्लोबल ऐप व 3D क्विज़ में सहेजा गया!`
+ `✓ स्लॉट #6 (${selectedSlotMeta.label}) ग्लोबल ऐप व 3D क्विज़ में सहेजा गया!`
         );
         return;
       }
@@ -3715,7 +3716,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
         }
         await persistSggsItems(
           sggsItemsList,
-          `✓ ${selectedSlotMeta.label} ग्लोबल ऐप में सहेजा व लागू किया गया!`
+ `✓ ${selectedSlotMeta.label} ग्लोबल ऐप में सहेजा व लागू किया गया!`
         );
         return;
       }
@@ -3739,7 +3740,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
       }
       await persistEasyItems(
         itemsList,
-        `✓ #${selectedSlotMeta.slotNumber} (${selectedSlotMeta.label}) शुद्ध होकर ग्लोबल ऐप में सहेजा गया!`
+ `✓ #${selectedSlotMeta.slotNumber} (${selectedSlotMeta.label}) शुद्ध होकर ग्लोबल ऐप में सहेजा गया!`
       );
       return;
     }
@@ -3940,13 +3941,13 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
   };
 
   const modalContent = (
-    <div
+ <div
       className="saheb-modal-backdrop animate-fade-in"
       role="dialog"
       aria-modal="true"
       onClick={onClose}
     >
-      <div
+ <div
         onClick={(e) => e.stopPropagation()}
         style={{
           backgroundColor: theme.cardBg,
@@ -3957,12 +3958,12 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
         className={`saheb-modal-dialog ${injectorViewMode === 'mini_editor' ? 'sm:max-w-6xl' : 'sm:max-w-3xl'} border-2 shadow-2xl`}
       >
         {/* Slim Single-Line Top Bar */}
-        <div
+ <div
           style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.cardBorder }}
           className="px-3 sm:px-5 py-2.5 border-b flex items-center justify-between gap-2 shrink-0"
         >
-          <div className="flex items-center gap-2 min-w-0">
-            <h2
+ <div className="flex items-center gap-2 min-w-0">
+ <h2
               style={{ color: theme.sacredMaroon }}
               className="text-xs sm:text-sm font-black font-serif leading-tight truncate"
             >
@@ -3971,15 +3972,15 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                 : language === 'en'
                 ? `Admin Tools — Satguru Saheb Admin Panel (${totalSlots} Slots)`
                 : `प्रशासक टूल — सतगुरु साहेब एडमिन पैनल (Authorized) (${totalSlots} स्लॉट्स)`}
-            </h2>
-            <span className="hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-300">
+ </h2>
+ <span className="hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-300">
               Live + IndexedDB
-            </span>
-          </div>
+ </span>
+ </div>
 
-          <div className="flex items-center gap-1.5 shrink-0 flex-wrap justify-end">
+ <div className="flex items-center gap-1.5 shrink-0 flex-wrap justify-end">
             {/* Live HI / PA / EN Switcher directly in Admin Injector Top Bar */}
-            <div
+ <div
               className="flex items-center rounded-lg border overflow-hidden shrink-0"
               style={{ borderColor: theme.cardBorder, backgroundColor: theme.cardBg }}
               aria-label="Admin Language Switcher"
@@ -3989,7 +3990,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                 { id: 'pb', label: 'ਪੰ' },
                 { id: 'en', label: 'EN' },
               ] as const).map((langOpt) => (
-                <button
+ <button
                   key={langOpt.id}
                   type="button"
                   onClick={() => setAppLanguage(langOpt.id)}
@@ -4002,94 +4003,121 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                   title={`Switch language to ${langOpt.id.toUpperCase()}`}
                 >
                   {langOpt.label}
-                </button>
+ </button>
               ))}
-            </div>
-            <button
+ </div>
+ <button
               type="button"
               id="admin-download-backup-btn"
               onClick={handleExportJsonBackup}
               className="min-h-[32px] px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold font-serif transition cursor-pointer flex items-center gap-1 shadow-xs"
             >
-              <Download className="w-3 h-3 shrink-0" />
-              <span className="hidden xs:inline">📥 Backup JSON</span>
-            </button>
-            <button
+ <Download className="w-3 h-3 shrink-0" />
+ <span className="hidden xs:inline">📥 Backup JSON</span>
+ </button>
+ <button
               type="button"
               onClick={handleAdminLogout}
               className="min-h-[32px] px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold font-serif transition cursor-pointer flex items-center gap-1 shadow-xs"
               title="Admin Logout"
             >
-              <LogOut className="w-3 h-3 shrink-0" />
-              <span className="hidden sm:inline">{language === 'pb' ? 'ਲੌਗ-ਆਉਟ' : language === 'en' ? 'Logout' : 'लॉग-आउट'}</span>
-            </button>
-            <button
+ <LogOut className="w-3 h-3 shrink-0" />
+ <span className="hidden sm:inline">{language === 'pb' ? 'ਲੌਗ-ਆਉਟ' : language === 'en' ? 'Logout' : 'लॉग-आउट'}</span>
+ </button>
+ <button
               type="button"
               onClick={onClose}
               style={{ borderColor: theme.cardBorder, backgroundColor: theme.cardBg, color: theme.sacredMaroon }}
               className="min-h-[34px] px-3 py-1.5 rounded-lg border text-xs font-bold font-serif flex items-center gap-1.5 hover:opacity-90 cursor-pointer whitespace-nowrap"
             >
-              <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
-              <span>{language === 'pb' ? 'ਵਾਪਸ ਜਾਓ' : language === 'en' ? 'Back' : 'वापस जाएं'}</span>
-            </button>
-          </div>
-        </div>
+ <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
+ <span>{language === 'pb' ? 'ਵਾਪਸ ਜਾਓ' : language === 'en' ? 'Back' : 'वापस जाएं'}</span>
+ </button>
+ </div>
+ </div>
 
         {/* Scrollable Content */}
-        <div className="saheb-modal-body space-y-4 custom-scrollbar">
+ <div className="saheb-modal-body space-y-4 custom-scrollbar">
           {toastMessage && (
-            <div className="space-y-1.5">
-              <div className="p-3 rounded-xl border border-emerald-600/40 bg-emerald-600/12 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm font-bold font-serif flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>{toastMessage}</span>
-              </div>
-              <div className="p-3 rounded-xl border border-amber-500/40 bg-amber-500/12 text-amber-950 dark:text-amber-200 text-xs font-serif leading-relaxed flex items-start gap-2 shadow-xs">
-                <span className="text-base shrink-0">💡</span>
-                <span>फोन पर तुरंत सेव हो गया है। इसे APK व सभी साधकों के लिए स्थायी बनाने हेतु '📥 डेटा बैकअप डाउनलोड करें' दबाकर GitHub के src/data/saheb-world-backup.json में अपलोड करें।</span>
-              </div>
-            </div>
+ <div className="space-y-1.5">
+ <div className="p-3 rounded-xl border border-emerald-600/40 bg-emerald-600/12 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm font-bold font-serif flex items-center gap-2">
+ <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+ <span>{toastMessage}</span>
+ </div>
+ <div
+            style={{
+              background: isDarkMode
+                ? 'linear-gradient(155deg, #271B12 0%, #1C130C 100%)'
+                : 'linear-gradient(155deg, #FFFDF7 0%, #FAF0D8 100%)',
+              borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
+            }}
+            className="p-3 rounded-xl border text-amber-950 dark:text-amber-200 text-xs font-serif leading-[1.7] flex items-start gap-2 shadow-xs"
+          >
+ <BookOpen className="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0 mt-0.5" />
+ <span>फोन पर तुरंत सेव हो गया है। इसे APK व सभी साधकों के लिए स्थायी बनाने हेतु &apos;डेटा बैकअप डाउनलोड करें&apos; दबाकर GitHub के src/data/saheb-world-backup.json में अपलोड करें।</span>
+ </div>
+ </div>
           )}
 
           {actionError && (
-            <div className="p-2.5 rounded-xl border border-red-600/40 bg-red-500/10 text-red-900 dark:text-red-200 text-xs font-bold font-serif flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
-              <span>{actionError}</span>
-            </div>
+ <div className="p-2.5 rounded-xl border border-red-600/40 bg-red-500/10 text-red-900 dark:text-red-200 text-xs font-bold font-serif flex items-center gap-2">
+ <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
+ <span>{actionError}</span>
+ </div>
           )}
 
-          {/* Top Mode Switcher: Mini Duplicate Editor (Pre-Loaded) vs Classic Smart Paste & Tools */}
-          <div
-            className="flex flex-wrap items-center gap-2 p-1.5 rounded-xl border"
-            style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.cardBorder }}
+          {/* Top Mode Switcher: Mini Saheb World (Slots 1–60) vs Smart Paste & Tools */}
+ <div
+            className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl border-[1.5px]"
+            style={{
+              background: isDarkMode
+                ? 'linear-gradient(155deg, #271B12 0%, #1C130C 100%)'
+                : 'linear-gradient(155deg, #FFFDF7 0%, #F7E8C3 100%)',
+              borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
+            }}
           >
-            <button
+ <button
               type="button"
               onClick={() => setInjectorViewMode('mini_editor')}
-              className={`flex-1 min-w-[200px] min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-black font-serif transition cursor-pointer flex items-center justify-center gap-1.5 ${
+              className={`flex-1 min-w-[200px] min-h-[40px] px-3 py-1.5 rounded-xl text-xs font-black font-serif leading-[1.7] transition cursor-pointer flex items-center justify-center gap-2 ${
                 injectorViewMode === 'mini_editor'
                   ? 'bg-[#8B2500] text-white shadow-xs'
                   : 'hover:bg-amber-500/10'
               }`}
-              style={{ color: injectorViewMode === 'mini_editor' ? '#FFFFFF' : theme.textPrimary }}
+              style={{ color: injectorViewMode === 'mini_editor' ? '#FFFFFF' : theme.sacredMaroon }}
             >
-              <span>📚 Mini Duplicate Editor (Pre-Loaded)</span>
-            </button>
-            <button
+ <BookOpen className="w-4 h-4 shrink-0" />
+ <span>
+                {language === 'pb'
+                  ? 'ਮਿੰਨੀ ਸਾਹੇਬ ਵਰਲਡ (ਕ੍ਰਮ ੧–੬੦)'
+                  : language === 'en'
+                  ? 'Mini Saheb World (Slots 1–60)'
+                  : 'मिनी साहेब वर्ल्ड (क्रम १–६०)'}
+ </span>
+ </button>
+ <button
               type="button"
               onClick={() => setInjectorViewMode('classic_tools')}
-              className={`flex-1 min-w-[200px] min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-black font-serif transition cursor-pointer flex items-center justify-center gap-1.5 ${
+              className={`flex-1 min-w-[200px] min-h-[40px] px-3 py-1.5 rounded-xl text-xs font-black font-serif leading-[1.7] transition cursor-pointer flex items-center justify-center gap-2 ${
                 injectorViewMode === 'classic_tools'
                   ? 'bg-[#8B2500] text-white shadow-xs'
                   : 'hover:bg-amber-500/10'
               }`}
-              style={{ color: injectorViewMode === 'classic_tools' ? '#FFFFFF' : theme.textPrimary }}
+              style={{ color: injectorViewMode === 'classic_tools' ? '#FFFFFF' : theme.sacredMaroon }}
             >
-              <span>✨ Classic Smart Paste & Tools</span>
-            </button>
-          </div>
+ <ScrollText className="w-4 h-4 shrink-0" />
+ <span>
+                {language === 'pb'
+                  ? 'ਸਮਾਰਟ ਪੇਸਟ ਅਤੇ ਬੈਕਅੱਪ ਟੂਲ'
+                  : language === 'en'
+                  ? 'Smart Paste & Backup Tools'
+                  : 'स्मार्ट पेस्ट एवं बैकअप टूल्स'}
+ </span>
+ </button>
+ </div>
 
           {injectorViewMode === 'mini_editor' && (
-            <MiniDuplicateSahebEditor
+ <MiniDuplicateSahebEditor
               language={language}
               initialSlotId={selectedSlotId}
               onSlotChanged={(slotId) => setSelectedSlotId(slotId)}
@@ -4106,9 +4134,9 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
           )}
 
           {injectorViewMode === 'classic_tools' && (
-          <>
+ <>
           {/* Collapsible Publish to GitHub (Permanent APK Sync) Panel */}
-          <div
+ <div
             id="admin-github-publish-panel"
             style={{
               backgroundColor: isDarkMode ? 'rgba(15, 23, 42, 0.85)' : '#F8FAFC',
@@ -4116,25 +4144,25 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
             }}
             className="p-3.5 sm:p-4 rounded-2xl border-2 space-y-3 shadow-xs"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <button
+ <div className="flex flex-wrap items-center justify-between gap-2">
+ <button
                 type="button"
                 onClick={() => setIsGitHubPanelExpanded((v) => !v)}
                 className="flex items-center gap-2 text-left cursor-pointer min-w-0 flex-1"
               >
-                <Github className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" />
-                <span className="text-xs sm:text-sm font-black font-serif text-sky-950 dark:text-sky-200 truncate">
+ <Github className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" />
+ <span className="text-xs sm:text-sm font-black font-serif text-sky-950 dark:text-sky-200 truncate">
                   Publish to GitHub (Permanent APK Sync)
-                </span>
+ </span>
                 {isGitHubPanelExpanded ? (
-                  <ChevronUp className="w-4 h-4 text-sky-600 shrink-0" />
+ <ChevronUp className="w-4 h-4 text-sky-600 shrink-0" />
                 ) : (
-                  <ChevronDown className="w-4 h-4 text-sky-600 shrink-0" />
+ <ChevronDown className="w-4 h-4 text-sky-600 shrink-0" />
                 )}
-              </button>
+ </button>
 
-              <div className="flex items-center gap-1.5 shrink-0 flex-wrap">
-                <span
+ <div className="flex items-center gap-1.5 shrink-0 flex-wrap">
+ <span
                   className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border ${
                     githubConfig.token.trim()
                       ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
@@ -4142,8 +4170,8 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                   }`}
                 >
                   {githubConfig.token.trim() ? 'Token Saved' : 'Token Needed'}
-                </span>
-                <button
+ </span>
+ <button
                   type="button"
                   disabled={isPublishingGitHub}
                   onClick={async () => {
@@ -4174,60 +4202,60 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                   className="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold font-serif flex items-center gap-1 shadow-xs transition cursor-pointer disabled:opacity-60"
                 >
                   {isPublishingGitHub ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
+ <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
                   ) : (
-                    <Github className="w-3.5 h-3.5 shrink-0" />
+ <Github className="w-3.5 h-3.5 shrink-0" />
                   )}
-                  <span>{isPublishingGitHub ? 'Publishing...' : 'Publish to GitHub'}</span>
-                </button>
-              </div>
-            </div>
+ <span>{isPublishingGitHub ? 'Publishing...' : 'Publish to GitHub'}</span>
+ </button>
+ </div>
+ </div>
 
             {githubPublishBanner && (
-              <div
+ <div
                 className={`p-3 rounded-xl border text-xs font-serif flex items-start justify-between gap-2 ${
                   githubPublishBanner.type === 'success'
                     ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-900 dark:text-emerald-200 font-bold'
                     : 'bg-red-500/12 border-red-500/40 text-red-900 dark:text-red-200 font-bold'
                 }`}
               >
-                <div className="flex items-start gap-2 min-w-0">
+ <div className="flex items-start gap-2 min-w-0">
                   {githubPublishBanner.type === 'success' ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+ <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   ) : (
-                    <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+ <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
                   )}
-                  <span className="leading-relaxed">{githubPublishBanner.text}</span>
-                </div>
+ <span className="leading-relaxed">{githubPublishBanner.text}</span>
+ </div>
                 {githubPublishBanner.commitUrl && (
-                  <a
+ <a
                     href={githubPublishBanner.commitUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-[11px] underline shrink-0"
                   >
-                    <span>View Commit</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
+ <span>View Commit</span>
+ <ExternalLink className="w-3 h-3" />
+ </a>
                 )}
-              </div>
+ </div>
             )}
 
             {isGitHubPanelExpanded && (
-              <div className="space-y-3 pt-2 border-t border-sky-500/25">
-                <p className="text-[11px] font-serif opacity-85 leading-relaxed">
+ <div className="space-y-3 pt-2 border-t border-sky-500/25">
+ <p className="text-[11px] font-serif opacity-85 leading-relaxed">
                   Save all local slot overrides (Slots #1–#60) directly into{' '}
-                  <code className="font-mono font-bold">src/data/admin_overrides.json</code> on GitHub so every future web & Android APK build includes your latest edits automatically.
-                </p>
+ <code className="font-mono font-bold">src/data/admin_overrides.json</code> on GitHub so every future web & Android APK build includes your latest edits automatically.
+ </p>
 
-                <div className="space-y-1.5">
-                  <label className="block text-[11px] font-bold font-serif">
+ <div className="space-y-1.5">
+ <label className="block text-[11px] font-bold font-serif">
                     GitHub Personal Access Token (PAT)
-                  </label>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <div className="relative flex-1 min-w-[200px]">
-                      <KeyRound className="w-3.5 h-3.5 text-sky-600 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <input
+ </label>
+ <div className="flex flex-wrap items-center gap-2">
+ <div className="relative flex-1 min-w-[200px]">
+ <KeyRound className="w-3.5 h-3.5 text-sky-600 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+ <input
                         type="password"
                         autoComplete="off"
                         value={githubConfig.token}
@@ -4242,8 +4270,8 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         }}
                         className="w-full min-h-[38px] pl-8 pr-3 py-1.5 rounded-xl border text-xs font-mono outline-none focus:ring-2 focus:ring-sky-500/40"
                       />
-                    </div>
-                    <button
+ </div>
+ <button
                       type="button"
                       onClick={() => {
                         const saved = saveGitHubSyncConfig(githubConfig);
@@ -4258,8 +4286,8 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       className="min-h-[38px] px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold font-serif cursor-pointer"
                     >
                       Save Token
-                    </button>
-                    <button
+ </button>
+ <button
                       type="button"
                       onClick={() => {
                         const cleared = clearGitHubToken();
@@ -4270,21 +4298,21 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       className="min-h-[38px] px-3 py-1.5 rounded-xl border border-red-500/40 bg-red-500/10 hover:bg-red-500/20 text-red-700 dark:text-red-300 text-xs font-bold font-serif cursor-pointer"
                     >
                       Clear Token
-                    </button>
-                  </div>
+ </button>
+ </div>
                   {githubTokenNotice && (
-                    <p className="text-[11px] font-bold font-serif text-emerald-700 dark:text-emerald-300">
+ <p className="text-[11px] font-bold font-serif text-emerald-700 dark:text-emerald-300">
                       {githubTokenNotice}
-                    </p>
+ </p>
                   )}
-                </div>
+ </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <div className="space-y-1">
-                    <label className="block text-[11px] font-bold font-serif">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+ <div className="space-y-1">
+ <label className="block text-[11px] font-bold font-serif">
                       Repository Owner
-                    </label>
-                    <input
+ </label>
+ <input
                       type="text"
                       value={githubConfig.owner}
                       onChange={(e) => {
@@ -4299,12 +4327,12 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       }}
                       className="w-full min-h-[36px] px-3 py-1.5 rounded-xl border text-xs font-mono outline-none"
                     />
-                  </div>
-                  <div className="space-y-1">
-                    <label className="block text-[11px] font-bold font-serif">
+ </div>
+ <div className="space-y-1">
+ <label className="block text-[11px] font-bold font-serif">
                       Repository Name
-                    </label>
-                    <input
+ </label>
+ <input
                       type="text"
                       value={githubConfig.repo}
                       onChange={(e) => {
@@ -4319,10 +4347,10 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       }}
                       className="w-full min-h-[36px] px-3 py-1.5 rounded-xl border text-xs font-mono outline-none"
                     />
-                  </div>
-                  <div className="space-y-1">
-                    <label className="block text-[11px] font-bold font-serif">Branch</label>
-                    <input
+ </div>
+ <div className="space-y-1">
+ <label className="block text-[11px] font-bold font-serif">Branch</label>
+ <input
                       type="text"
                       value={githubConfig.branch}
                       onChange={(e) => {
@@ -4337,12 +4365,12 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       }}
                       className="w-full min-h-[36px] px-3 py-1.5 rounded-xl border text-xs font-mono outline-none"
                     />
-                  </div>
-                  <div className="space-y-1">
-                    <label className="block text-[11px] font-bold font-serif">
+ </div>
+ <div className="space-y-1">
+ <label className="block text-[11px] font-bold font-serif">
                       Target File Path
-                    </label>
-                    <input
+ </label>
+ <input
                       type="text"
                       value={githubConfig.filePath}
                       onChange={(e) => {
@@ -4357,11 +4385,11 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       }}
                       className="w-full min-h-[36px] px-3 py-1.5 rounded-xl border text-xs font-mono outline-none"
                     />
-                  </div>
-                </div>
+ </div>
+ </div>
 
-                <div className="flex flex-wrap items-center gap-2 pt-1">
-                  <button
+ <div className="flex flex-wrap items-center gap-2 pt-1">
+ <button
                     type="button"
                     disabled={isPublishingGitHub}
                     onClick={async () => {
@@ -4391,14 +4419,14 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     className="flex-1 min-w-[180px] min-h-[40px] px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold font-serif flex items-center justify-center gap-2 shadow-sm transition cursor-pointer disabled:opacity-60"
                   >
                     {isPublishingGitHub ? (
-                      <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+ <Loader2 className="w-4 h-4 animate-spin shrink-0" />
                     ) : (
-                      <Github className="w-4 h-4 shrink-0" />
+ <Github className="w-4 h-4 shrink-0" />
                     )}
-                    <span>{isPublishingGitHub ? 'Publishing to GitHub...' : 'Publish to GitHub'}</span>
-                  </button>
+ <span>{isPublishingGitHub ? 'Publishing to GitHub...' : 'Publish to GitHub'}</span>
+ </button>
 
-                  <button
+ <button
                     type="button"
                     onClick={() => {
                       try {
@@ -4416,22 +4444,22 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         window.setTimeout(() => setToastMessage(null), 3000);
                       } catch (err) {
                         setActionError(
-                          `✗ डाउनलोड त्रुटि: ${err instanceof Error ? err.message : String(err)}`
+ `✗ डाउनलोड त्रुटि: ${err instanceof Error ? err.message : String(err)}`
                         );
                       }
                     }}
                     className="min-h-[40px] px-3.5 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold font-serif flex items-center justify-center gap-1.5 shadow-sm transition cursor-pointer"
                   >
-                    <Download className="w-4 h-4 shrink-0" />
-                    <span>Download admin_overrides.json</span>
-                  </button>
-                </div>
-              </div>
+ <Download className="w-4 h-4 shrink-0" />
+ <span>Download admin_overrides.json</span>
+ </button>
+ </div>
+ </div>
             )}
-          </div>
+ </div>
 
           {/* Consolidated Authorized Admin Panel (Darshan Portrait + Media Studio + Auth Controls) */}
-          <div
+ <div
             id="admin-tools-authorized-panel"
             style={{
               backgroundColor: isDarkMode ? '#1E293B' : '#ECFDF5',
@@ -4439,74 +4467,74 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
             }}
             className="p-3.5 sm:p-4 rounded-2xl border-2 space-y-3 shadow-xs"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <button
+ <div className="flex flex-wrap items-center justify-between gap-2">
+ <button
                 type="button"
                 onClick={() => setIsAuthorizedPanelExpanded((v) => !v)}
                 className="flex items-center gap-2 text-left cursor-pointer min-w-0 flex-1"
               >
-                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span style={{ color: isDarkMode ? '#6EE7B7' : '#059669' }} className="text-xs sm:text-sm font-black font-serif truncate">
+ <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+ <span style={{ color: isDarkMode ? '#6EE7B7' : '#059669' }} className="text-xs sm:text-sm font-black font-serif truncate">
                   👑 सतगुरु साहेब एडमिन पैनल (Authorized)
-                </span>
+ </span>
                 {isAuthorizedPanelExpanded ? (
-                  <ChevronUp className="w-4 h-4 text-emerald-600 shrink-0" />
+ <ChevronUp className="w-4 h-4 text-emerald-600 shrink-0" />
                 ) : (
-                  <ChevronDown className="w-4 h-4 text-emerald-600 shrink-0" />
+ <ChevronDown className="w-4 h-4 text-emerald-600 shrink-0" />
                 )}
-              </button>
+ </button>
 
-              <div className="flex items-center gap-1.5 shrink-0">
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500/30">
+ <div className="flex items-center gap-1.5 shrink-0">
+ <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500/30">
                   {isFirebaseAdminVerified() ? '☁️ Cloud Active' : '🔐 PIN Active'}
-                </span>
+ </span>
                 {!isFirebaseAdminVerified() && (
-                  <button
+ <button
                     type="button"
                     disabled={isGoogleAdminLinking}
                     onClick={handleAdminGoogleLink}
                     className="px-2 py-0.5 rounded-lg border border-amber-600/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-950 dark:text-amber-200 text-[10px] font-bold font-serif cursor-pointer flex items-center gap-1"
                   >
-                    <Cloud className="w-3 h-3 shrink-0" />
-                    <span>{isGoogleAdminLinking ? 'लिंक...' : 'Google लिंक'}</span>
-                  </button>
+ <Cloud className="w-3 h-3 shrink-0" />
+ <span>{isGoogleAdminLinking ? 'लिंक...' : 'Google लिंक'}</span>
+ </button>
                 )}
-              </div>
-            </div>
+ </div>
+ </div>
 
             {adminNotice && (
-              <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-xs font-bold text-center text-amber-950 dark:text-amber-200">
+ <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-xs font-bold text-center text-amber-950 dark:text-amber-200">
                 {adminNotice}
-              </div>
+ </div>
             )}
 
             {isAuthorizedPanelExpanded && (
-              <div className="space-y-3">
-                <p className="text-xs font-serif leading-relaxed" style={{ color: theme.textSecondary }}>
+ <div className="space-y-3">
+ <p className="text-xs font-serif leading-relaxed" style={{ color: theme.textSecondary }}>
                   {language === 'pb'
                     ? 'ਤੁਸੀਂ ਅਧਿਕਾਰਤ ਐਡਮਿਨ ਵਜੋਂ ਪ੍ਰਮਾਣਿਤ ਹੋ। ਸਲਾਟ-੧੪ ਪਾਵਨ ਦਰਸ਼ਨ ਸਰੂਪ, ਮੀਡੀਆ ਸਟੂਡੀਓ ਤੇ ਕਲਾਉਡ ਸਿੰਕ ਇੱਥੇ ਇੱਕੋ ਥਾਂ ਉਪਲਬਧ ਹਨ।'
                     : language === 'en'
                     ? 'You are authenticated as Authorized Admin. Slot 14 Darshan Portrait, Media Studio, and Cloud Controls are unified here.'
                     : 'आप अधिकृत एडमिन के रूप में प्रमाणित हैं। स्लॉट-१४ पावन दर्शन स्वरूप, पवित्र मीडिया स्टूडियो एवं संपूर्ण प्रबंधन यहाँ एक ही स्थान पर सक्रिय है।'}
-                </p>
+ </p>
 
                 {/* Admin-Only Darshan Swaroop Manager (Slot #14 Portrait) */}
-                <div className="p-3 rounded-xl border border-emerald-500/30 bg-white/75 dark:bg-zinc-900/75 space-y-2.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-black font-serif text-emerald-900 dark:text-emerald-300">
+ <div className="p-3 rounded-xl border border-emerald-500/30 bg-white/75 dark:bg-zinc-900/75 space-y-2.5">
+ <div className="flex flex-wrap items-center justify-between gap-2">
+ <span className="text-xs font-black font-serif text-emerald-900 dark:text-emerald-300">
                       🖼️ पावन दर्शन स्वरूप प्रबंधन (Slot #14 Darshan Settings)
-                    </span>
-                  </div>
+ </span>
+ </div>
 
                   {portraitState.imageData && (
-                    <div className="flex items-center gap-3">
-                      <img
+ <div className="flex items-center gap-3">
+ <img
                         src={portraitState.imageData}
                         alt="Current Darshan Portrait"
                         className={`w-14 h-16 rounded-lg border border-amber-500/40 bg-stone-900 ${portraitState.objectFit === 'cover' ? 'object-cover' : 'object-contain'}`}
                       />
-                      <div className="flex-1 flex flex-wrap gap-1.5">
-                        <button
+ <div className="flex-1 flex flex-wrap gap-1.5">
+ <button
                           type="button"
                           onClick={() => handleAdminObjectFit('contain')}
                           className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer transition ${
@@ -4516,8 +4544,8 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           }`}
                         >
                           पूर्ण चित्र (Contain)
-                        </button>
-                        <button
+ </button>
+ <button
                           type="button"
                           onClick={() => handleAdminObjectFit('cover')}
                           className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer transition ${
@@ -4527,12 +4555,12 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           }`}
                         >
                           फ़्रेम भरें (Cover)
-                        </button>
-                      </div>
-                    </div>
+ </button>
+ </div>
+ </div>
                   )}
 
-                  <input
+ <input
                     ref={darshanInputRef}
                     type="file"
                     accept="image/jpeg,image/png,image/webp,image/*"
@@ -4540,48 +4568,48 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     className="hidden"
                   />
 
-                  <div className="flex flex-wrap gap-2">
-                    <button
+ <div className="flex flex-wrap gap-2">
+ <button
                       type="button"
                       disabled={isUploadingPortrait}
                       onClick={() => darshanInputRef.current?.click()}
                       className="flex-1 min-h-[40px] py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold font-serif transition cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-60"
                     >
-                      <Upload className="w-3.5 h-3.5" />
-                      <span>{isUploadingPortrait ? 'अपलोड...' : portraitState.imageData ? 'पावन चित्र बदलें' : 'पावन चित्र अपलोड करें'}</span>
-                    </button>
+ <Upload className="w-3.5 h-3.5" />
+ <span>{isUploadingPortrait ? 'अपलोड...' : portraitState.imageData ? 'पावन चित्र बदलें' : 'पावन चित्र अपलोड करें'}</span>
+ </button>
 
                     {portraitState.imageData && (
-                      <button
+ <button
                         type="button"
                         onClick={handleAdminResetPortrait}
                         className="min-h-[40px] py-2 px-3 rounded-xl border border-stone-300 dark:border-zinc-700 text-xs font-bold font-serif hover:bg-black/5 transition cursor-pointer flex items-center gap-1"
                       >
-                        <RotateCcw className="w-3.5 h-3.5" />
-                        <span>डिफ़ॉल्ट चित्र पर लौटें</span>
-                      </button>
+ <RotateCcw className="w-3.5 h-3.5" />
+ <span>डिफ़ॉल्ट चित्र पर लौटें</span>
+ </button>
                     )}
-                  </div>
-                </div>
+ </div>
+ </div>
 
                 {/* Unified Admin Media Studio (Images, Audio & Video) */}
-                <div className="p-3 rounded-xl border border-emerald-500/30 bg-white/75 dark:bg-zinc-900/75 space-y-2.5">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <span className="text-xs font-black font-serif text-emerald-900 dark:text-emerald-300">
+ <div className="p-3 rounded-xl border border-emerald-500/30 bg-white/75 dark:bg-zinc-900/75 space-y-2.5">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <span className="text-xs font-black font-serif text-emerald-900 dark:text-emerald-300">
                       📡 पावन मीडिया अपलोड स्टूडियो (Admin-Only)
-                    </span>
-                    <span className="text-[10px] font-mono opacity-75">
+ </span>
+ <span className="text-[10px] font-mono opacity-75">
                       🖼️ {studioItems.filter((i) => i.mediaType === 'image').length} • 🎵 {studioItems.filter((i) => i.mediaType === 'audio').length} • 🎬 {studioItems.filter((i) => i.mediaType === 'video').length}
-                    </span>
-                  </div>
+ </span>
+ </div>
 
-                  <div className="grid grid-cols-3 gap-1.5">
+ <div className="grid grid-cols-3 gap-1.5">
                     {[
                       { id: 'image' as SacredMediaType, label: '🖼️ छवि (Image)', icon: ImageIcon },
                       { id: 'audio' as SacredMediaType, label: '🎵 ऑडियो', icon: Music },
                       { id: 'video' as SacredMediaType, label: '🎬 वीडियो', icon: Video },
                     ].map((tab) => (
-                      <button
+ <button
                         key={tab.id}
                         type="button"
                         onClick={() => {
@@ -4596,12 +4624,12 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         }`}
                       >
                         {tab.label}
-                      </button>
+ </button>
                     ))}
-                  </div>
+ </div>
 
-                  <form onSubmit={handleStudioPublish} className="space-y-2">
-                    <input
+ <form onSubmit={handleStudioPublish} className="space-y-2">
+ <input
                       type="text"
                       required
                       value={studioTitle}
@@ -4617,10 +4645,10 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       style={{ color: theme.textPrimary }}
                     />
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      <label className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-dashed border-emerald-600/50 text-[11px] font-bold cursor-pointer hover:bg-emerald-500/10 truncate">
-                        <Upload className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span className="truncate">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+ <label className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-dashed border-emerald-600/50 text-[11px] font-bold cursor-pointer hover:bg-emerald-500/10 truncate">
+ <Upload className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+ <span className="truncate">
                           {studioFile
                             ? studioFile.name
                             : studioTab === 'image'
@@ -4628,8 +4656,8 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                             : studioTab === 'audio'
                             ? 'MP3 चुनें'
                             : 'MP4 चुनें'}
-                        </span>
-                        <input
+ </span>
+ <input
                           type="file"
                           accept={
                             studioTab === 'image'
@@ -4641,11 +4669,11 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           onChange={(e) => setStudioFile(e.target.files?.[0] || null)}
                           className="hidden"
                         />
-                      </label>
+ </label>
 
-                      <div className="flex items-center gap-1.5 px-2 py-1 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-950">
-                        <Link2 className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                        <input
+ <div className="flex items-center gap-1.5 px-2 py-1 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-950">
+ <Link2 className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+ <input
                           type="text"
                           value={studioUrl}
                           onChange={(e) => setStudioUrl(e.target.value)}
@@ -4653,54 +4681,54 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           className="w-full text-[11px] bg-transparent outline-none"
                           style={{ color: theme.textPrimary }}
                         />
-                      </div>
-                    </div>
+ </div>
+ </div>
 
-                    <button
+ <button
                       type="submit"
                       disabled={isStudioPublishing || (!studioFile && !studioUrl.trim())}
                       className="w-full min-h-[38px] py-1.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer disabled:opacity-50"
                     >
                       {isStudioPublishing ? 'प्रकाशित हो रहा है...' : '☁️ वैश्विक क्लाउड में प्रकाशित करें'}
-                    </button>
-                  </form>
+ </button>
+ </form>
 
                   {studioItems.filter((it) => it.mediaType === studioTab).length > 0 && (
-                    <div className="space-y-1 max-h-28 overflow-y-auto pt-1 border-t border-emerald-500/20">
+ <div className="space-y-1 max-h-28 overflow-y-auto pt-1 border-t border-emerald-500/20">
                       {studioItems
                         .filter((it) => it.mediaType === studioTab)
                         .slice(0, 8)
                         .map((item) => (
-                          <div key={item.id} className="flex items-center justify-between gap-2 text-[11px] px-2 py-1 rounded-md bg-black/5 dark:bg-white/5">
-                            <span className="truncate font-semibold">{item.title}</span>
-                            <button
+ <div key={item.id} className="flex items-center justify-between gap-2 text-[11px] px-2 py-1 rounded-md bg-black/5 dark:bg-white/5">
+ <span className="truncate font-semibold">{item.title}</span>
+ <button
                               type="button"
                               onClick={() => handleStudioDelete(item.id)}
                               className="p-1 text-red-600 hover:bg-red-500/15 rounded cursor-pointer shrink-0"
                               title="हटाएं"
                             >
-                              <Trash2 className="w-3 h-3" />
-                            </button>
-                          </div>
+ <Trash2 className="w-3 h-3" />
+ </button>
+ </div>
                         ))}
-                    </div>
+ </div>
                   )}
-                </div>
+ </div>
 
-                <button
+ <button
                   type="button"
                   onClick={handleAdminLogout}
                   className="w-full py-2 px-3 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold font-serif transition cursor-pointer shadow-xs flex items-center justify-center gap-1.5"
                 >
-                  <LogOut className="w-3.5 h-3.5" />
-                  <span>{language === 'pb' ? 'ਐਡਮਿਨ ਲੌਗ-ਆਉਟ ਕਰੋ' : language === 'en' ? 'Admin Logout' : 'एडमिन लॉग-आउट करें'}</span>
-                </button>
-              </div>
+ <LogOut className="w-3.5 h-3.5" />
+ <span>{language === 'pb' ? 'ਐਡਮਿਨ ਲੌਗ-ਆਉਟ ਕਰੋ' : language === 'en' ? 'Admin Logout' : 'एडमिन लॉग-आउट करें'}</span>
+ </button>
+ </div>
             )}
-          </div>
+ </div>
 
           {/* 1-Click Full Data Backup & Restore (.JSON) Section at Top of Admin Injector */}
-          <div
+ <div
             id="admin-full-backup-restore-section"
             style={{
               backgroundColor: isDarkMode ? 'rgba(217, 119, 6, 0.08)' : 'rgba(255, 251, 235, 0.95)',
@@ -4708,55 +4736,55 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
             }}
             className="p-3.5 sm:p-4 rounded-2xl border-2 space-y-3 shadow-xs"
           >
-            <div className="flex items-start justify-between gap-2 flex-wrap">
-              <div className="space-y-0.5 min-w-0">
-                <h3
+ <div className="flex items-start justify-between gap-2 flex-wrap">
+ <div className="space-y-0.5 min-w-0">
+ <h3
                   style={{ color: theme.sacredMaroon }}
                   className="text-xs sm:text-sm font-black font-serif flex items-center gap-1.5"
                 >
-                  <Database className="w-4 h-4 text-amber-600 shrink-0" />
-                  <span>
+ <Database className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>
                     {language === 'pb'
                       ? '1-ਕਲਿੱਕ ਪੂਰਾ ਡੇਟਾ ਬੈਕਅੱਪ ਤੇ ਰੀਸਟੋਰ (.JSON)'
                       : language === 'en'
                       ? '1-Click Full Data Backup & Restore (.JSON)'
                       : '1-क्लिक पूर्ण डेटा बैकअप एवं रिस्टोर (.JSON)'}
-                  </span>
-                </h3>
-                <p className="text-[11px] font-serif opacity-85 leading-relaxed">
+ </span>
+ </h3>
+ <p className="text-[11px] font-serif opacity-85 leading-relaxed">
                   {language === 'pb'
                     ? 'ਸਾਰੇ 59 ਸਲੋਟ, ਨਿਤਨੇਮ ਅਧਿਆਏ, ਅੱਪਲੋਡ ਕੀਤੀਆਂ ਤਸਵੀਰਾਂ ਅਤੇ IndexedDB / localStorage ਡੇਟਾ ਨੂੰ saheb-world-backup.json ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਕਰੋ ਜਾਂ ਬਿਨਾਂ ਡੁਪਲੀਕੇਟ ਦੇ ਵਾਪਸ ਲਿਆਓ।'
                     : language === 'en'
                     ? 'Export all 59 saved slots, Nitnem chapters, and uploaded images from IndexedDB & localStorage into saheb-world-backup.json, or restore cleanly without duplicates.'
                     : 'सभी 59 स्लॉट्स, नितनेम अध्याय, अपलोड किए गए चित्र और IndexedDB / localStorage डेटा को saheb-world-backup.json में सहेजें या बिना डुप्लिकेट के तुरंत वापस लाएं।'}
-                </p>
-              </div>
+ </p>
+ </div>
 
               {backupStats && (
-                <div className="flex items-center gap-1.5 flex-wrap shrink-0">
-                  <span className="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-[10px] font-bold font-serif text-amber-950 dark:text-amber-200">
+ <div className="flex items-center gap-1.5 flex-wrap shrink-0">
+ <span className="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-[10px] font-bold font-serif text-amber-950 dark:text-amber-200">
                     {backupStats.slotsCount} {language === 'en' ? 'Slots' : language === 'pb' ? 'ਸਲੋਟ' : 'स्लॉट्स'}
-                  </span>
-                  <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold font-serif text-emerald-900 dark:text-emerald-200">
+ </span>
+ <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold font-serif text-emerald-900 dark:text-emerald-200">
                     {backupStats.nitnemChaptersCount} {language === 'en' ? 'Nitnem' : language === 'pb' ? 'ਨਿਤਨੇਮ' : 'नितनेम'}
-                  </span>
-                  <span className="px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-500/30 text-[10px] font-bold font-serif text-sky-900 dark:text-sky-200">
+ </span>
+ <span className="px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-500/30 text-[10px] font-bold font-serif text-sky-900 dark:text-sky-200">
                     {backupStats.imagesCount} {language === 'en' ? 'Images' : language === 'pb' ? 'ਤਸਵੀਰਾਂ' : 'चित्र'}
-                  </span>
-                </div>
+ </span>
+ </div>
               )}
-            </div>
+ </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <button
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+ <button
                 type="button"
                 id="admin-full-backup-download-btn"
                 onClick={handleExportJsonBackup}
                 disabled={isBackingUp || isRestoringBackup}
                 className="min-h-[42px] px-3.5 py-2.5 rounded-xl bg-[#8B2500] hover:bg-amber-700 text-white text-xs font-bold font-serif flex items-center justify-center gap-2 shadow-sm transition cursor-pointer disabled:opacity-60 text-center"
               >
-                <Download className="w-4 h-4 shrink-0" />
-                <span>
+ <Download className="w-4 h-4 shrink-0" />
+ <span>
                   {isBackingUp
                     ? language === 'pb'
                       ? 'ਬੈਕਅੱਪ ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ...'
@@ -4764,24 +4792,24 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       ? 'Preparing Backup...'
                       : 'बैकअप तैयार हो रहा है...'
                     : '📥 संपूर्ण डेटा बैकअप डाउनलोड करें (Download Backup .JSON)'}
-                </span>
-              </button>
+ </span>
+ </button>
 
-              <label
+ <label
                 id="admin-full-backup-restore-btn"
                 className={`min-h-[42px] px-3.5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold font-serif flex items-center justify-center gap-2 shadow-sm transition text-center ${
                   isRestoringBackup || isBackingUp ? 'opacity-60 pointer-events-none' : 'cursor-pointer'
                 }`}
               >
-                <input
+ <input
                   type="file"
                   accept=".json,.JSON,application/json,text/json"
                   onChange={handleImportJsonBackup}
                   disabled={isRestoringBackup || isBackingUp}
                   className="hidden"
                 />
-                <Upload className="w-4 h-4 shrink-0" />
-                <span>
+ <Upload className="w-4 h-4 shrink-0" />
+ <span>
                   {isRestoringBackup
                     ? language === 'pb'
                       ? 'ਡੇਟਾ ਵਾਪਸ ਲਿਆਂਦਾ ਜਾ ਰਿਹਾ ਹੈ...'
@@ -4789,137 +4817,137 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       ? 'Restoring Data...'
                       : 'डेटा वापस लाया जा रहा है...'
                     : '📤 बैकअप फ़ाइल से डेटा वापस लाएं (Restore Backup .JSON)'}
-                </span>
-              </label>
-            </div>
+ </span>
+ </label>
+ </div>
 
             {/* Secondary Action: Clear Local Drafts & Fall back cleanly to bundled JSON */}
-            <div className="pt-2 flex items-center justify-between gap-2 flex-wrap border-t border-amber-600/20 text-[11px] font-serif">
-              <span className="opacity-80">
+ <div className="pt-2 flex items-center justify-between gap-2 flex-wrap border-t border-amber-600/20 text-[11px] font-serif">
+ <span className="opacity-80">
                 {language === 'pb'
                   ? 'ਮੂਲ ਸਥਿਤੀ ਤੇ ਵਾਪਸ ਜਾਓ (ਬੰਡਲ ਡੇਟਾ):'
                   : language === 'en'
                   ? 'Reset local drafts back to bundled source:'
                   : 'स्थानीय बदलाव साफ़ कर बंडल किए गए बैकअप पर लौटें:'}
-              </span>
-              <button
+ </span>
+ <button
                 type="button"
                 id="admin-reset-to-bundled-backup-btn"
                 onClick={handleResetToBundledBackup}
                 disabled={isRestoringBackup || isBackingUp}
                 className="px-3 py-1.5 rounded-xl border border-amber-600/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-950 dark:text-amber-200 font-bold flex items-center gap-1.5 transition cursor-pointer disabled:opacity-50"
               >
-                <RotateCcw className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                <span>
+ <RotateCcw className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+ <span>
                   {language === 'pb'
                     ? '🔄 ਸਥਾਨਕ ਡਰਾਫਟ ਸਾਫ਼ ਕਰੋ (Reset to Bundled Backup)'
                     : language === 'en'
                     ? '🔄 Clear Local Drafts (Reset to Bundled Backup)'
                     : '🔄 स्थानीय ड्राफ्ट साफ़ करें (Reset to Bundled Backup)'}
-                </span>
-              </button>
-            </div>
-          </div>
+ </span>
+ </button>
+ </div>
+ </div>
 
           {/* Cloud Sync Control Card */}
-          <div
+ <div
             style={{
               backgroundColor: isDarkMode ? 'rgba(16, 185, 129, 0.08)' : 'rgba(236, 253, 245, 0.95)',
               borderColor: '#10B981',
             }}
             className="p-3.5 sm:p-4 rounded-2xl border-2 space-y-3 shadow-xs"
           >
-            <div className="flex items-start justify-between gap-2 flex-wrap">
-              <div className="space-y-0.5 min-w-0">
-                <h3
+ <div className="flex items-start justify-between gap-2 flex-wrap">
+ <div className="space-y-0.5 min-w-0">
+ <h3
                   style={{ color: '#065F46' }}
                   className="text-xs sm:text-sm font-black font-serif flex items-center gap-1.5 dark:text-emerald-300"
                 >
-                  <Database className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>
+ <Database className="w-4 h-4 text-emerald-600 shrink-0" />
+ <span>
                     {language === 'pb'
                       ? '☁️ ਕਲਾਉਡ ਸਿਂਕ ਨਿਯੰਤਰਣ (Firestore Cloud Sync)'
                       : language === 'en'
                       ? '☁️ Firestore Cloud Sync Controls'
                       : '☁️ फायरस्टोर क्लाउड सिंक नियंत्रण'}
-                  </span>
-                </h3>
-                <p className="text-[11px] font-serif opacity-85 leading-relaxed">
+ </span>
+ </h3>
+ <p className="text-[11px] font-serif opacity-85 leading-relaxed">
                   {language === 'pb'
                     ? 'ਸਾਰੇ ਸਲੋਟਾਂ ਨੂੰ ਕਲਾਉਡ ਡੇਟਾਬੇਸ ਵਿੱਚ ਪੁਸ਼ ਕਰੋ ਜਾਂ ਕਨੈਕਸ਼ਨ ਟੈਸਟ ਕਰੋ।'
                     : language === 'en'
                     ? 'Push all updated slots to Firestore or test database connectivity.'
                     : 'सभी अपडेटेड स्लॉट्स को फायरस्टोर क्लाउड पर पुश करें या कनेक्शन टेस्ट करें।'}
-                </p>
-              </div>
+ </p>
+ </div>
 
               {cloudSyncStatus && (
-                <span className="px-2.5 py-1 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-[11px] font-bold font-serif text-emerald-900 dark:text-emerald-200">
+ <span className="px-2.5 py-1 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-[11px] font-bold font-serif text-emerald-900 dark:text-emerald-200">
                   {cloudSyncStatus}
-                </span>
+ </span>
               )}
-            </div>
+ </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <button
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+ <button
                 type="button"
                 onClick={handlePushAllToCloud}
                 disabled={isPushingCloud}
                 className="min-h-[42px] px-3.5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold font-serif flex items-center justify-center gap-2 shadow-sm transition cursor-pointer disabled:opacity-60 text-center"
               >
-                <Upload className="w-4 h-4 shrink-0" />
-                <span>
+ <Upload className="w-4 h-4 shrink-0" />
+ <span>
                   {isPushingCloud
                     ? 'सिंक हो रहा है...'
                     : '🚀 सभी स्लॉट्स क्लाउड पर पुश करें (Push All to Cloud)'}
-                </span>
-              </button>
+ </span>
+ </button>
 
-              <button
+ <button
                 type="button"
                 onClick={handleTestConnection}
                 disabled={isPushingCloud}
                 className="min-h-[42px] px-3.5 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold font-serif flex items-center justify-center gap-2 shadow-sm transition cursor-pointer disabled:opacity-60 text-center"
               >
-                <Zap className="w-4 h-4 shrink-0" />
-                <span>
+ <Zap className="w-4 h-4 shrink-0" />
+ <span>
                   {isPushingCloud
                     ? 'जांच हो रही है...'
                     : '🟢 कनेक्शन परीक्षण (Test Cloud Connection)'}
-                </span>
-              </button>
-            </div>
-          </div>
+ </span>
+ </button>
+ </div>
+ </div>
 
           {/* 📦 Copy / Export All Slot Overrides JSON (GitHub Bundle) */}
-          <div
+ <div
             style={{
               backgroundColor: isDarkMode ? 'rgba(16, 185, 129, 0.08)' : 'rgba(236, 253, 245, 0.85)',
               borderColor: '#10B981',
             }}
             className="p-3.5 sm:p-4 rounded-2xl border-2 space-y-3 shadow-sm"
           >
-            <div className="flex items-start justify-between gap-2 flex-wrap">
-              <div className="space-y-0.5 min-w-0">
-                <h3
+ <div className="flex items-start justify-between gap-2 flex-wrap">
+ <div className="space-y-0.5 min-w-0">
+ <h3
                   style={{ color: '#065F46' }}
                   className="text-xs sm:text-sm font-black font-serif flex items-center gap-1.5 dark:text-emerald-300"
                 >
-                  <FileJson className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>📦 Export / Copy All Slot Overrides (for `src/data/admin_overrides.json`)</span>
-                </h3>
-                <p className="text-[11px] font-serif opacity-85 leading-relaxed text-stone-700 dark:text-stone-300">
+ <FileJson className="w-4 h-4 text-emerald-600 shrink-0" />
+ <span>📦 Export / Copy All Slot Overrides (for `src/data/admin_overrides.json`)</span>
+ </h3>
+ <p className="text-[11px] font-serif opacity-85 leading-relaxed text-stone-700 dark:text-stone-300">
                   {language === 'pb'
                     ? 'ਸਾਰੇ ਸਲੋਟਾਂ ਦੀਆਂ ਤਬਦੀਲੀਆਂ ਨੂੰ JSON ਵਜੋਂ ਕਾਪੀ ਕਰੋ ਜਾਂ ਡਾਊਨਲੋਡ ਕਰੋ ਤਾਂ ਜੋ GitHub `src/data/admin_overrides.json` ਵਿੱਚ ਸਥਾਈ ਤੌਰ ਤੇ ਜੋੜਿਆ ਜਾ ਸਕੇ।'
                     : language === 'en'
                     ? 'Copy or download all slot edits & Slot 14 offline images as a single JSON payload to commit into src/data/admin_overrides.json for permanent APK bundling.'
                     : 'सभी स्लॉट एडिट्स व स्लॉट #14 ऑफ़लाइन इमेज बदलावों को एक साथ JSON के रूप में कॉपी करें या डाउनलोड करें, ताकि सीधे `src/data/admin_overrides.json` में परमानेंट कमिट किया जा सके।'}
-                </p>
-              </div>
-            </div>
+ </p>
+ </div>
+ </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <button
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+ <button
                 type="button"
                 onClick={() => {
                   try {
@@ -4933,11 +4961,11 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                 }}
                 className="min-h-[40px] px-3.5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold font-serif flex items-center justify-center gap-2 shadow-xs transition cursor-pointer text-center"
               >
-                <Copy className="w-4 h-4 shrink-0" />
-                <span>📋 Copy Overrides JSON to Clipboard</span>
-              </button>
+ <Copy className="w-4 h-4 shrink-0" />
+ <span>📋 Copy Overrides JSON to Clipboard</span>
+ </button>
 
-              <button
+ <button
                 type="button"
                 onClick={() => {
                   try {
@@ -4959,64 +4987,64 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                 }}
                 className="min-h-[40px] px-3.5 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold font-serif flex items-center justify-center gap-2 shadow-xs transition cursor-pointer text-center"
               >
-                <Download className="w-4 h-4 shrink-0" />
-                <span>💾 Download `admin_overrides.json`</span>
-              </button>
-            </div>
-          </div>
+ <Download className="w-4 h-4 shrink-0" />
+ <span>💾 Download `admin_overrides.json`</span>
+ </button>
+ </div>
+ </div>
 
           {/* Offline Multi-Image Device Uploader & Local Gallery Card */}
-          <div
+ <div
             style={{
               backgroundColor: isDarkMode ? 'rgba(217, 119, 6, 0.08)' : 'rgba(255, 251, 235, 0.95)',
               borderColor: '#D97706',
             }}
             className="p-3.5 sm:p-4 rounded-2xl border-2 space-y-3.5 shadow-sm"
           >
-            <div className="flex items-start justify-between gap-2 flex-wrap">
-              <div className="space-y-1 min-w-0 flex-1">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <h3
+ <div className="flex items-start justify-between gap-2 flex-wrap">
+ <div className="space-y-1 min-w-0 flex-1">
+ <div className="flex items-center gap-2 flex-wrap">
+ <h3
                     style={{ color: '#92400E' }}
                     className="text-xs sm:text-sm font-black font-serif flex items-center gap-1.5 dark:text-amber-300"
                   >
-                    <UploadCloud className="w-4 h-4 text-amber-600 shrink-0" />
-                    <span>📁 ऑफ़लाइन मल्टी-इमेज अपलोडर (Offline IndexedDB & Local Gallery)</span>
-                  </h3>
-                  <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 text-[10px] font-bold font-serif border border-emerald-500/30">
+ <UploadCloud className="w-4 h-4 text-amber-600 shrink-0" />
+ <span>📁 ऑफ़लाइन मल्टी-इमेज अपलोडर (Offline IndexedDB & Local Gallery)</span>
+ </h3>
+ <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 text-[10px] font-bold font-serif border border-emerald-500/30">
                     100% ऑफ़लाइन • APK & Web तैयार
-                  </span>
-                </div>
-                <p className="text-[11px] font-serif opacity-85 leading-relaxed text-stone-700 dark:text-stone-300">
+ </span>
+ </div>
+ <p className="text-[11px] font-serif opacity-85 leading-relaxed text-stone-700 dark:text-stone-300">
                   {language === 'pb'
                     ? 'ਫ਼ੋਨ ਜਾਂ ਡਿਵਾਈਸ ਤੋਂ ਚਿੱਤਰ ਚੁਣੋ। ਚਿੱਤਰ WebP/JPEG ਵਿੱਚ ਸੰਕੁਚਿਤ ਹੋ ਕੇ IndexedDB ਵਿੱਚ 100% ਆਫ਼ਲਾਈਨ ਸੇਵ ਹੋਣਗੇ।'
                     : language === 'en'
                     ? 'Select images from your device or pick bundled /images/ assets. Uploaded images auto-compress (max 1600px WebP/JPEG) and save to offline IndexedDB.'
                     : 'फ़ोन या कंप्यूटर से एक साथ कई छवियाँ चुनें — प्रत्येक छवि स्वतः WebP/JPEG (अधिकतम 1600px) में संपीड़ित होकर IndexedDB में 100% ऑफ़लाइन सुरक्षित होगी।'}
-                </p>
-              </div>
+ </p>
+ </div>
 
-              <button
+ <button
                 type="button"
                 onClick={() => setIsBulkCardExpanded(!isBulkCardExpanded)}
                 className="px-2.5 py-1 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-900 dark:text-amber-200 text-xs font-bold font-serif flex items-center gap-1 transition cursor-pointer"
               >
-                <span>{isBulkCardExpanded ? 'छुपाएँ' : 'खोलें'}</span>
+ <span>{isBulkCardExpanded ? 'छुपाएँ' : 'खोलें'}</span>
                 {isBulkCardExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-              </button>
-            </div>
+ </button>
+ </div>
 
             {isBulkCardExpanded && (
-              <div className="space-y-3 pt-1">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <label className="min-h-[44px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-700 via-amber-800 to-amber-900 hover:from-amber-800 hover:to-amber-950 text-white font-serif font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition cursor-pointer">
-                    <Upload className="w-4 h-4 shrink-0" />
-                    <span>
+ <div className="space-y-3 pt-1">
+ <div className="flex flex-wrap items-center gap-2.5">
+ <label className="min-h-[44px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-700 via-amber-800 to-amber-900 hover:from-amber-800 hover:to-amber-950 text-white font-serif font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition cursor-pointer">
+ <Upload className="w-4 h-4 shrink-0" />
+ <span>
                       {isAnalyzingBulk
                         ? bulkAnalysisProgress || 'सहेजा जा रहा है...'
                         : '📁 फ़ोन/डिवाइस से फ़ाइल चुनें (Upload Offline Images)'}
-                    </span>
-                    <input
+ </span>
+ <input
                       type="file"
                       multiple
                       accept="image/*"
@@ -5024,31 +5052,31 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       onChange={handleOfflineMultiFilesUpload}
                       className="hidden"
                     />
-                  </label>
-                </div>
+ </label>
+ </div>
 
                 {/* Bundled /images/ Visual Selector */}
-                <div className="space-y-2 pt-1">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <span className="text-[11px] font-bold font-serif text-amber-950 dark:text-amber-200">
+ <div className="space-y-2 pt-1">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <span className="text-[11px] font-bold font-serif text-amber-950 dark:text-amber-200">
                       ऐप में पहले से बंडल की गई `/images/` छवियाँ चुनें:
-                    </span>
+ </span>
                     {selectedBulkBundledUrls.length > 0 && (
-                      <button
+ <button
                         type="button"
                         onClick={handlePublishSelectedBundledImages}
                         disabled={isAnalyzingBulk}
                         className="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold font-serif cursor-pointer"
                       >
                         ✓ चुनी हुई ({selectedBulkBundledUrls.length}) गैलरी में जोड़ें
-                      </button>
+ </button>
                     )}
-                  </div>
-                  <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+ </div>
+ <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
                     {BUNDLED_LOCAL_IMAGES.slice(0, 6).map((b) => {
                       const active = selectedBulkBundledUrls.includes(b.url);
                       return (
-                        <button
+ <button
                           key={b.id}
                           type="button"
                           onClick={() =>
@@ -5062,54 +5090,54 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                               : 'border-amber-500/30 bg-white/80 dark:bg-zinc-900 hover:border-amber-500'
                           }`}
                         >
-                          <img
+ <img
                             src={b.url}
                             alt={b.title.hi}
                             className="w-full h-12 object-cover rounded-lg mb-1 bg-stone-900"
                           />
-                          <p className="text-[10px] font-serif font-bold truncate" style={{ color: theme.textPrimary }}>
+ <p className="text-[10px] font-serif font-bold truncate" style={{ color: theme.textPrimary }}>
                             {b.title.hi}
-                          </p>
-                        </button>
+ </p>
+ </button>
                       );
                     })}
-                  </div>
-                </div>
+ </div>
+ </div>
 
                 {bulkSuccessMessage && (
-                  <div className="p-3.5 rounded-xl bg-emerald-500/15 border-2 border-emerald-500/40 text-emerald-950 dark:text-emerald-200 text-xs font-serif font-bold flex items-start gap-2.5 shadow-xs">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                    <div className="space-y-1">
-                      <p className="font-black text-sm text-emerald-900 dark:text-emerald-100">
+ <div className="p-3.5 rounded-xl bg-emerald-500/15 border-2 border-emerald-500/40 text-emerald-950 dark:text-emerald-200 text-xs font-serif font-bold flex items-start gap-2.5 shadow-xs">
+ <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+ <div className="space-y-1">
+ <p className="font-black text-sm text-emerald-900 dark:text-emerald-100">
                         {bulkSuccessMessage}
-                      </p>
-                      <p className="text-[11px] opacity-85">
+ </p>
+ <p className="text-[11px] opacity-85">
                         दर्शन गैलरी में बिना इंटरनेट के भी तुरंत उपलब्ध हैं।
-                      </p>
-                    </div>
-                  </div>
+ </p>
+ </div>
+ </div>
                 )}
 
                 {bulkErrorMessage && (
-                  <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-950 dark:text-rose-200 text-xs font-serif font-bold flex items-center gap-2 shadow-xs">
-                    <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
-                    <span>{bulkErrorMessage}</span>
-                  </div>
+ <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-950 dark:text-rose-200 text-xs font-serif font-bold flex items-center gap-2 shadow-xs">
+ <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
+ <span>{bulkErrorMessage}</span>
+ </div>
                 )}
 
                 {bulkScannedItems.length > 0 && (
-                  <div className="space-y-2 pt-2 border-t border-amber-500/20">
-                    <div className="flex items-center justify-between text-xs font-bold font-serif text-amber-950 dark:text-amber-200">
-                      <span>हाल ही में जोड़ी गई तस्वीरें ({bulkScannedItems.length}):</span>
-                      <span className="text-[11px] font-normal text-emerald-700 dark:text-emerald-300 flex items-center gap-1">
-                        <Check className="w-3 h-3 text-emerald-600" />
+ <div className="space-y-2 pt-2 border-t border-amber-500/20">
+ <div className="flex items-center justify-between text-xs font-bold font-serif text-amber-950 dark:text-amber-200">
+ <span>हाल ही में जोड़ी गई तस्वीरें ({bulkScannedItems.length}):</span>
+ <span className="text-[11px] font-normal text-emerald-700 dark:text-emerald-300 flex items-center gap-1">
+ <Check className="w-3 h-3 text-emerald-600" />
                         ऑफ़लाइन सुरक्षित
-                      </span>
-                    </div>
+ </span>
+ </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 max-h-72 overflow-y-auto pr-1">
+ <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 max-h-72 overflow-y-auto pr-1">
                       {bulkScannedItems.map((item, idx) => (
-                        <div
+ <div
                           key={`bulk_prev_${idx}`}
                           style={{
                             backgroundColor: isDarkMode ? '#1E1914' : '#FFFFFF',
@@ -5117,66 +5145,66 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           }}
                           className="p-2.5 rounded-xl border flex gap-2.5 shadow-2xs items-start"
                         >
-                          <div className="w-14 h-14 rounded-lg overflow-hidden shrink-0 border border-amber-500/30 bg-[#FFFDF8]">
-                            <OfflineMediaImage
+ <div className="w-14 h-14 rounded-lg overflow-hidden shrink-0 border border-amber-500/30 bg-[#FFFDF8]">
+ <OfflineMediaImage
                               src={item.url}
                               alt={item.titleHi}
                               className="w-full h-full object-cover"
                             />
-                          </div>
-                          <div className="space-y-1 min-w-0 flex-1 text-left">
-                            <span className="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold font-serif bg-amber-500/20 text-amber-800 dark:text-amber-300">
+ </div>
+ <div className="space-y-1 min-w-0 flex-1 text-left">
+ <span className="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold font-serif bg-amber-500/20 text-amber-800 dark:text-amber-300">
                               {item.category}
-                            </span>
-                            <h5 className="text-[11px] font-black font-serif truncate text-stone-900 dark:text-stone-100">
+ </span>
+ <h5 className="text-[11px] font-black font-serif truncate text-stone-900 dark:text-stone-100">
                               {item.titleHi}
-                            </h5>
-                            <p className="text-[10px] font-serif text-stone-600 dark:text-stone-300 line-clamp-2 leading-tight">
+ </h5>
+ <p className="text-[10px] font-serif text-stone-600 dark:text-stone-300 line-clamp-2 leading-tight">
                               {item.descriptionHi}
-                            </p>
-                          </div>
-                        </div>
+ </p>
+ </div>
+ </div>
                       ))}
-                    </div>
-                  </div>
+ </div>
+ </div>
                 )}
-              </div>
+ </div>
             )}
-          </div>
+ </div>
 
           {cmsMode !== 'video_studio' && (
-          <>
+ <>
           {/* Slot Selector Card (Preserving all 58 slots) */}
-          <div
+ <div
             style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
             className="p-3.5 rounded-2xl border space-y-2.5"
           >
-            <div className="flex items-center justify-between gap-2 flex-wrap">
-              <label
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <label
                 style={{ color: theme.sacredMaroon }}
                 className="text-xs sm:text-sm font-bold font-serif flex items-center gap-1.5"
               >
-                <BookOpen className="w-4 h-4" />
-                <span>ग्रंथ / कार्ड स्लॉट चुनें (सभी {totalSlots} स्लॉट्स):</span>
-              </label>
+ <BookOpen className="w-4 h-4" />
+ <span>ग्रंथ / कार्ड स्लॉट चुनें (सभी {totalSlots} स्लॉट्स):</span>
+ </label>
 
-              <label className="text-[11px] font-serif cursor-pointer flex items-center gap-1 text-amber-800 dark:text-amber-300 hover:underline font-bold">
-                <input
+ <label className="text-[11px] font-serif cursor-pointer flex items-center gap-1 text-amber-800 dark:text-amber-300 hover:underline font-bold">
+ <input
                   type="file"
                   accept=".json"
                   onChange={handleImportJsonBackup}
                   className="hidden"
                 />
-                <Upload className="w-3 h-3" />
-                <span>📤 Restore JSON (बैकअप अपलोड)</span>
-              </label>
-            </div>
+ <Upload className="w-3 h-3" />
+ <span>📤 Restore JSON (बैकअप अपलोड)</span>
+ </label>
+ </div>
 
             {/* Compact Search & Filter Row */}
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
-              <div className="sm:col-span-5 relative">
-                <Search className="w-3.5 h-3.5 opacity-50 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
+ <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
+ <div className="sm:col-span-5 relative">
+ <Search className="w-3.5 h-3.5 opacity-50 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+ <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
@@ -5188,8 +5216,8 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                   }}
                   className="w-full pl-8 pr-3 py-1.5 rounded-xl border text-xs font-serif outline-none"
                 />
-              </div>
-              <select
+ </div>
+ <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value as 'all' | AdminSlotCategoryId)}
                 style={{
@@ -5199,14 +5227,14 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                 }}
                 className="sm:col-span-4 px-2.5 py-1.5 rounded-xl border text-xs font-serif font-bold outline-none cursor-pointer"
               >
-                <option value="all">सभी श्रेणियाँ ({totalSlots})</option>
+ <option value="all">सभी श्रेणियाँ ({totalSlots})</option>
                 {ADMIN_SLOT_CATEGORIES.map((cat) => (
-                  <option key={cat.id} value={cat.id}>
+ <option key={cat.id} value={cat.id}>
                     {cat.title[language] || cat.title.hi}
-                  </option>
+ </option>
                 ))}
-              </select>
-              <select
+ </select>
+ <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
                 style={{
@@ -5216,13 +5244,13 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                 }}
                 className="sm:col-span-3 px-2.5 py-1.5 rounded-xl border text-xs font-serif font-bold outline-none cursor-pointer"
               >
-                <option value="all">सभी स्थिति</option>
-                <option value="loaded">लोडेड ({loadedSlotsCount})</option>
-                <option value="empty">रिक्त ({totalSlots - loadedSlotsCount})</option>
-              </select>
-            </div>
+ <option value="all">सभी स्थिति</option>
+ <option value="loaded">लोडेड ({loadedSlotsCount})</option>
+ <option value="empty">रिक्त ({totalSlots - loadedSlotsCount})</option>
+ </select>
+ </div>
 
-            <select
+ <select
               value={selectedSlotId}
               onChange={(e) => setSelectedSlotId(e.target.value as AdminGranthSlotId)}
               style={{
@@ -5236,37 +5264,37 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                 const catSlots = filteredSlots.filter((s) => s.category === cat.id);
                 if (catSlots.length === 0) return null;
                 return (
-                  <optgroup key={cat.id} label={cat.title[language] || cat.title.hi}>
+ <optgroup key={cat.id} label={cat.title[language] || cat.title.hi}>
                     {catSlots.map((slot) => {
                       const st = slotStatuses[slot.id];
                       const statusLabel = st?.loaded ? `✓ ${st.itemCount} खंड लोडेड` : 'रिक्त';
                       return (
-                        <option key={slot.id} value={slot.id}>
+ <option key={slot.id} value={slot.id}>
                           {slot.title[language] || slot.label} — [{statusLabel}]
-                        </option>
+ </option>
                       );
                     })}
-                  </optgroup>
+ </optgroup>
                 );
               })}
-            </select>
+ </select>
 
-            <p className="text-[11px] font-serif opacity-80 leading-relaxed">
+ <p className="text-[11px] font-serif opacity-80 leading-relaxed">
               {selectedSlotMeta.description[language] || selectedSlotMeta.description.hi}
-            </p>
+ </p>
 
             {/* Quick 21-Chapter Navigator for Guru Granth Sahib Kabir Bani (Slot #8) */}
             {isSggsSlot && (
-              <div className="p-3 rounded-xl border border-amber-500/35 bg-amber-500/5 space-y-2">
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span className="text-xs font-black font-serif text-amber-950 dark:text-amber-200">
-                    ☬ स्लॉट #8: गुरु ग्रंथ साहिब कबीर वाणी — २१ राग एवं अध्याय (#1–#21)
-                  </span>
-                  <span className="text-[10px] font-serif font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-500/15 px-2 py-0.5 rounded-md">
+ <div className="p-3 rounded-xl border border-amber-500/35 bg-amber-500/5 space-y-2">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <span className="text-xs font-black font-serif text-amber-950 dark:text-amber-200">
+                    स्लॉट #8: गुरु ग्रंथ साहिब कबीर वाणी — २१ राग एवं अध्याय (#1–#21)
+ </span>
+ <span className="text-[10px] font-serif font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-500/15 px-2 py-0.5 rounded-md">
                     #21 के २४३ सलोक १००% सुरक्षित हैं
-                  </span>
-                </div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-44 overflow-y-auto pr-1">
+ </span>
+ </div>
+ <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-44 overflow-y-auto pr-1">
                   {SGGS_21_CHAPTERS.map((ch) => {
                     const chInjectedCount = sggsItemsList.filter((it) => it.chapterNum === ch.number).length;
                     const chBuiltinCount = unifiedSlotItems.filter(
@@ -5275,7 +5303,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     const chTotal = chInjectedCount + chBuiltinCount;
                     const isActiveCh = selectedSggsChapterNum === ch.number;
                     return (
-                      <button
+ <button
                         key={ch.slotId}
                         type="button"
                         onClick={() => {
@@ -5291,43 +5319,43 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                             : 'bg-white/85 dark:bg-zinc-900 border-amber-500/30 hover:bg-amber-500/15'
                         }`}
                       >
-                        <div className="min-w-0">
-                          <span className="text-[11px] font-bold font-serif block truncate">
+ <div className="min-w-0">
+ <span className="text-[11px] font-bold font-serif block truncate">
                             #{ch.number}. {ch.title.hi}
-                          </span>
-                          <span className={`text-[9.5px] font-mono block ${isActiveCh ? 'text-amber-200' : 'opacity-70'}`}>
+ </span>
+ <span className={`text-[9.5px] font-mono block ${isActiveCh ? 'text-amber-200' : 'opacity-70'}`}>
                             {ch.angRange.hi}
-                          </span>
-                        </div>
+ </span>
+ </div>
                         {chTotal > 0 && (
-                          <span
+ <span
                             className={`px-1.5 py-0.5 rounded text-[9px] font-mono font-bold shrink-0 ${
                               isActiveCh ? 'bg-white/20 text-white' : 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-300'
                             }`}
                           >
                             {chTotal}
-                          </span>
+ </span>
                         )}
-                      </button>
+ </button>
                     );
                   })}
-                </div>
-              </div>
+ </div>
+ </div>
             )}
-          </div>
+ </div>
 
           {selectedSlotMeta.slotNumber === 33 && (
-            <div className="rounded-2xl border border-amber-500/40 bg-amber-500/5 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-              <div className="space-y-0.5">
-                <span className="text-xs font-black font-serif text-[#8B2500] dark:text-amber-200 block">
+ <div className="rounded-2xl border border-amber-500/40 bg-amber-500/5 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+ <div className="space-y-0.5">
+ <span className="text-xs font-black font-serif text-[#8B2500] dark:text-amber-200 block">
                   स्लॉट #33 स्वाध्याय टेम्पलेट मोड चुनें:
-                </span>
-                <span className="text-[11px] font-serif opacity-80 block">
+ </span>
+ <span className="text-[11px] font-serif opacity-80 block">
                   मुख्य `11-चरण साखी` या संबद्ध `प्रश्नोत्तरी` प्रारूप में स्विच करें
-                </span>
-              </div>
-              <div className="inline-flex rounded-xl border border-amber-600/35 bg-white/80 dark:bg-stone-900/80 p-1 gap-1">
-                <button
+ </span>
+ </div>
+ <div className="inline-flex rounded-xl border border-amber-600/35 bg-white/80 dark:bg-stone-900/80 p-1 gap-1">
+ <button
                   type="button"
                   onClick={() => {
                     setSlot33SubMode('sakhi_11step');
@@ -5340,8 +5368,8 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                   }`}
                 >
                   11-चरण साखी
-                </button>
-                <button
+ </button>
+ <button
                   type="button"
                   onClick={() => {
                     setSlot33SubMode('quiz');
@@ -5354,62 +5382,62 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                   }`}
                 >
                   प्रश्नोत्तरी
-                </button>
-              </div>
-            </div>
+ </button>
+ </div>
+ </div>
           )}
 
           {activeTemplateType === 'no_paste' && activeNoPasteNote ? (
-            <div
+ <div
               style={{
                 backgroundColor: isDarkMode ? 'rgba(217, 119, 6, 0.08)' : '#FFFDF7',
                 borderColor: theme.accentGold,
               }}
               className="p-5 rounded-2xl border-2 space-y-2.5 text-center shadow-xs"
             >
-              <span className="inline-block px-2.5 py-0.5 rounded-md bg-amber-500/15 border border-amber-600/35 text-[11px] font-bold font-serif text-[#8B2500] dark:text-amber-300">
+ <span className="inline-block px-2.5 py-0.5 rounded-md bg-amber-500/15 border border-amber-600/35 text-[11px] font-bold font-serif text-[#8B2500] dark:text-amber-300">
                 {activeNoPasteNote.badgeHi}
-              </span>
-              <p style={{ color: theme.sacredMaroon }} className="text-sm sm:text-base font-black font-serif">
+ </span>
+ <p style={{ color: theme.sacredMaroon }} className="text-sm sm:text-base font-black font-serif">
                 {activeNoPasteNote.titleHi}
-              </p>
-              <p className="text-xs sm:text-sm font-serif opacity-90 max-w-2xl mx-auto leading-relaxed">
+ </p>
+ <p className="text-xs sm:text-sm font-serif opacity-90 max-w-2xl mx-auto leading-relaxed">
                 {activeNoPasteNote.descriptionHi}
-              </p>
-              <p className="text-[11px] font-serif font-bold text-emerald-800 dark:text-emerald-300">
+ </p>
+ <p className="text-[11px] font-serif font-bold text-emerald-800 dark:text-emerald-300">
                 📌 {activeNoPasteNote.sourceRefHi}
-              </p>
-            </div>
+ </p>
+ </div>
           ) : (
-            <>
+ <>
           {[14, 21, 40, 48, 60].includes(selectedSlotMeta.slotNumber) ? (
-            <div
+ <div
               style={{
                 backgroundColor: isDarkMode ? 'rgba(16, 185, 129, 0.08)' : 'rgba(236, 253, 245, 0.85)',
                 borderColor: '#10B981',
               }}
               className="p-4 rounded-2xl border-2 space-y-3.5 shadow-sm"
             >
-              <div className="flex items-center justify-between gap-2 flex-wrap">
-                <div className="space-y-0.5 min-w-0">
-                  <h3
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <div className="space-y-0.5 min-w-0">
+ <h3
                     style={{ color: '#065F46' }}
                     className="text-xs sm:text-sm font-black font-serif flex items-center gap-1.5 dark:text-emerald-300"
                   >
-                    <ImageIcon className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>
+ <ImageIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+ <span>
                       🖼️ ऑफ़लाइन इमेज एवं मीडिया प्रबंधक (Slot #{selectedSlotMeta.slotNumber})
-                    </span>
-                  </h3>
-                  <p className="text-[11px] font-serif opacity-85 leading-relaxed text-stone-700 dark:text-stone-300">
+ </span>
+ </h3>
+ <p className="text-[11px] font-serif opacity-85 leading-relaxed text-stone-700 dark:text-stone-300">
                     {language === 'pb'
                       ? 'ਫ਼ੋਨ ਤੋਂ ਸਿੱਧੀ ਫ਼ਾਈਲ ਚੁਣੋ (WebP/JPEG IndexedDB ਵਿੱਚ ਸੇਵ) ਜਾਂ ਬੰਡਲ /images/ ਚਿੱਤਰ ਚੁਣੋ ਤੇ ਸਿਰਲੇਖ (hi/pb/en) ਲਿਖੋ।'
                       : language === 'en'
                       ? 'Upload offline files directly from your device (saved cleanly to IndexedDB) or select any bundled /images/ asset with captions (hi/pb/en).'
                       : 'फ़ोन/डिवाइस से सीधे फ़ाइल चुनें (WebP/JPEG IndexedDB में 100% ऑफ़लाइन सुरक्षित) या बंडल्ड `/images/` फ़ोल्डर से छवि चुनें व शीर्षक (hi/pb/en) सेट करें।'}
-                  </p>
-                </div>
-                <div className="flex items-center gap-1.5 flex-wrap">
+ </p>
+ </div>
+ <div className="flex items-center gap-1.5 flex-wrap">
                   {[
                     { id: 'slot-14-divine-darshan' as AdminGranthSlotId, num: 14, short: 'दर्शन #14' },
                     { id: 'slot-21-damakheda-index' as AdminGranthSlotId, num: 21, short: 'दिव्य गैलरी #21' },
@@ -5417,7 +5445,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     { id: 'slot-48-vani-card-maker' as AdminGranthSlotId, num: 48, short: 'कार्ड मेकर #48' },
                     { id: 'slot-60-teerth-darshan' as AdminGranthSlotId, num: 60, short: 'वॉलपेपर #60' },
                   ].map((s) => (
-                    <button
+ <button
                       key={s.id}
                       type="button"
                       onClick={() => setSelectedSlotId(s.id)}
@@ -5428,86 +5456,86 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       }`}
                     >
                       {s.short}
-                    </button>
+ </button>
                   ))}
-                  <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 text-[10px] font-mono font-bold">
+ <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 text-[10px] font-mono font-bold">
                     {slotMediaImages.length} Offline Images
-                  </span>
-                </div>
-              </div>
+ </span>
+ </div>
+ </div>
 
               {/* Existing images list */}
               {slotMediaImages.length > 0 && (
-                <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+ <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
                   {slotMediaImages.map((img, idx) => (
-                    <div
+ <div
                       key={`${img.id}-${idx}`}
                       className="p-2.5 rounded-xl border border-emerald-500/30 bg-white dark:bg-zinc-900 flex items-center gap-3 shadow-2xs"
                     >
-                      <OfflineMediaImage
+ <OfflineMediaImage
                         src={img.imageUrl}
                         alt={img.title.hi}
                         className="w-14 h-14 rounded-lg object-contain bg-stone-900 shrink-0 border border-amber-500/30"
                       />
-                      <div className="flex-1 min-w-0 space-y-0.5">
-                        <p className="text-xs font-black font-serif truncate" style={{ color: theme.textPrimary }}>
+ <div className="flex-1 min-w-0 space-y-0.5">
+ <p className="text-xs font-black font-serif truncate" style={{ color: theme.textPrimary }}>
                           {img.title.hi}
-                        </p>
-                        <p className="text-[10px] font-mono opacity-70 truncate" style={{ color: theme.textSecondary }}>
+ </p>
+ <p className="text-[10px] font-mono opacity-70 truncate" style={{ color: theme.textSecondary }}>
                           {img.imageUrl}
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-1 shrink-0">
-                        <button
+ </p>
+ </div>
+ <div className="flex items-center gap-1 shrink-0">
+ <button
                           type="button"
                           onClick={() => handleEditMediaImage(idx)}
                           className="p-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-800 dark:text-amber-300 cursor-pointer"
                           title="संपादित करें / बदलें"
                         >
-                          <Edit2 className="w-3.5 h-3.5" />
-                        </button>
-                        <button
+ <Edit2 className="w-3.5 h-3.5" />
+ </button>
+ <button
                           type="button"
                           onClick={() => handleMoveMediaImage(idx, 'up')}
                           disabled={idx === 0}
                           className="p-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 hover:bg-black/5 text-xs disabled:opacity-30 cursor-pointer"
                           title="ऊपर ले जाएं"
                         >
-                          <ArrowUp className="w-3.5 h-3.5" />
-                        </button>
-                        <button
+ <ArrowUp className="w-3.5 h-3.5" />
+ </button>
+ <button
                           type="button"
                           onClick={() => handleMoveMediaImage(idx, 'down')}
                           disabled={idx === slotMediaImages.length - 1}
                           className="p-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 hover:bg-black/5 text-xs disabled:opacity-30 cursor-pointer"
                           title="नीचे ले जाएं"
                         >
-                          <ArrowDown className="w-3.5 h-3.5" />
-                        </button>
-                        <button
+ <ArrowDown className="w-3.5 h-3.5" />
+ </button>
+ <button
                           type="button"
                           onClick={() => handleRemoveMediaImage(idx)}
                           className="p-1.5 rounded-lg border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 cursor-pointer"
                           title="हटाएं"
                         >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </div>
+ <Trash2 className="w-3.5 h-3.5" />
+ </button>
+ </div>
+ </div>
                   ))}
-                </div>
+ </div>
               )}
 
               {/* Add / Replace offline media form */}
-              <div className="p-3 rounded-xl border border-emerald-500/40 bg-emerald-500/5 space-y-2.5">
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span className="text-xs font-black font-serif text-emerald-900 dark:text-emerald-300">
+ <div className="p-3 rounded-xl border border-emerald-500/40 bg-emerald-500/5 space-y-2.5">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <span className="text-xs font-black font-serif text-emerald-900 dark:text-emerald-300">
                     {editingMediaIndex !== null
                       ? `✏️ छवि #${editingMediaIndex + 1} संपादित करें / बदलें`
                       : '➕ नई ऑफ़लाइन छवि जोड़ें'}
-                  </span>
+ </span>
                   {editingMediaIndex !== null && (
-                    <button
+ <button
                       type="button"
                       onClick={() => {
                         setEditingMediaIndex(null);
@@ -5520,47 +5548,47 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       className="text-[11px] font-bold text-stone-600 dark:text-stone-300 underline cursor-pointer"
                     >
                       संपादन रद्द करें
-                    </button>
+ </button>
                   )}
-                </div>
+ </div>
 
                 {/* Direct Offline Device Upload Button + Bundled Dropdown Toggle */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <label className="min-h-[44px] px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold font-serif flex items-center justify-center gap-2 cursor-pointer shadow-xs transition text-center">
-                    <Upload className="w-4 h-4 shrink-0" />
-                    <span>
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+ <label className="min-h-[44px] px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold font-serif flex items-center justify-center gap-2 cursor-pointer shadow-xs transition text-center">
+ <Upload className="w-4 h-4 shrink-0" />
+ <span>
                       {isUploadingMediaFile
                         ? 'सहेजा जा रहा है...'
                         : '📁 फ़ोन/डिवाइस से फ़ाइल चुनें (Upload Offline File)'}
-                    </span>
-                    <input
+ </span>
+ <input
                       type="file"
                       accept="image/*,audio/*,video/*"
                       disabled={isUploadingMediaFile}
                       onChange={handleUploadOfflineMediaToManager}
                       className="hidden"
                     />
-                  </label>
+ </label>
 
-                  <button
+ <button
                     type="button"
                     onClick={() => setShowBundledPicker((p) => !p)}
                     className="min-h-[44px] px-3 py-2 rounded-xl border-2 border-emerald-600/50 bg-white dark:bg-zinc-900 hover:bg-emerald-500/10 text-emerald-900 dark:text-emerald-200 text-xs font-bold font-serif flex items-center justify-center gap-2 cursor-pointer transition"
                   >
-                    <ImageIcon className="w-4 h-4 shrink-0" />
-                    <span>
+ <ImageIcon className="w-4 h-4 shrink-0" />
+ <span>
                       🖼️ बंडल्ड `/images/` चुनें ({BUNDLED_LOCAL_IMAGES.length})
-                    </span>
+ </span>
                     {showBundledPicker ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-                  </button>
-                </div>
+ </button>
+ </div>
 
                 {showBundledPicker && (
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-2.5 rounded-xl border border-emerald-500/35 bg-white/90 dark:bg-zinc-950 max-h-56 overflow-y-auto">
+ <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-2.5 rounded-xl border border-emerald-500/35 bg-white/90 dark:bg-zinc-950 max-h-56 overflow-y-auto">
                     {BUNDLED_LOCAL_IMAGES.map((item) => {
                       const isPicked = newMediaUrl === item.url;
                       return (
-                        <button
+ <button
                           key={item.id}
                           type="button"
                           onClick={() => {
@@ -5576,33 +5604,33 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                               : 'border-stone-200 dark:border-zinc-800 hover:border-emerald-500'
                           }`}
                         >
-                          <img
+ <img
                             src={item.url}
                             alt={item.title.hi}
                             className="w-full h-14 object-contain rounded bg-stone-900 mb-1"
                           />
-                          <p className="text-[10px] font-bold font-serif truncate" style={{ color: theme.textPrimary }}>
+ <p className="text-[10px] font-bold font-serif truncate" style={{ color: theme.textPrimary }}>
                             {item.title.hi}
-                          </p>
-                          <p className="text-[9px] font-mono opacity-60 truncate">{item.url}</p>
-                        </button>
+ </p>
+ <p className="text-[9px] font-mono opacity-60 truncate">{item.url}</p>
+ </button>
                       );
                     })}
-                  </div>
+ </div>
                 )}
 
                 {/* Instant live thumbnail preview + path field */}
-                <div className="flex items-center gap-2.5">
+ <div className="flex items-center gap-2.5">
                   {newMediaUrl.trim() && (
-                    <div className="w-14 h-14 rounded-lg overflow-hidden shrink-0 border border-emerald-500/40 bg-stone-900">
-                      <OfflineMediaImage
+ <div className="w-14 h-14 rounded-lg overflow-hidden shrink-0 border border-emerald-500/40 bg-stone-900">
+ <OfflineMediaImage
                         src={newMediaUrl.trim()}
                         alt={newMediaTitleHi || 'Preview'}
                         className="w-full h-full object-contain"
                       />
-                    </div>
+ </div>
                   )}
-                  <input
+ <input
                     type="text"
                     value={newMediaUrl}
                     onChange={(e) => setNewMediaUrl(e.target.value)}
@@ -5610,10 +5638,10 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     className="flex-1 min-h-[40px] px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-xs font-mono outline-none"
                     style={{ color: theme.textPrimary }}
                   />
-                </div>
+ </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  <input
+ <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+ <input
                     type="text"
                     value={newMediaTitleHi}
                     onChange={(e) => setNewMediaTitleHi(e.target.value)}
@@ -5621,7 +5649,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     className="px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-xs font-bold outline-none"
                     style={{ color: theme.textPrimary }}
                   />
-                  <input
+ <input
                     type="text"
                     value={newMediaTitlePb}
                     onChange={(e) => setNewMediaTitlePb(e.target.value)}
@@ -5629,7 +5657,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     className="px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-xs font-bold outline-none"
                     style={{ color: theme.textPrimary }}
                   />
-                  <input
+ <input
                     type="text"
                     value={newMediaTitleEn}
                     onChange={(e) => setNewMediaTitleEn(e.target.value)}
@@ -5637,9 +5665,9 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     className="px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-xs font-bold outline-none"
                     style={{ color: theme.textPrimary }}
                   />
-                </div>
+ </div>
 
-                <input
+ <input
                   type="text"
                   value={newMediaSubtitle}
                   onChange={(e) => setNewMediaSubtitle(e.target.value)}
@@ -5648,32 +5676,32 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                   style={{ color: theme.textPrimary }}
                 />
 
-                <button
+ <button
                   type="button"
                   onClick={handleSaveMediaImage}
                   disabled={!newMediaUrl.trim()}
                   className="w-full min-h-[42px] py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold font-serif shadow-xs transition cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-50"
                 >
                   {editingMediaIndex !== null ? <Save className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-                  <span>{editingMediaIndex !== null ? 'बदलाव सहेजें' : 'छवि सूची में जोड़ें व सहेजें'}</span>
-                </button>
-              </div>
-            </div>
+ <span>{editingMediaIndex !== null ? 'बदलाव सहेजें' : 'छवि सूची में जोड़ें व सहेजें'}</span>
+ </button>
+ </div>
+ </div>
           ) : (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-3 py-2">
-              <span className="text-[11px] font-serif font-bold text-emerald-900 dark:text-emerald-200">
+ <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-3 py-2">
+ <span className="text-[11px] font-serif font-bold text-emerald-900 dark:text-emerald-200">
                 {selectedSlotMeta.slotNumber === 1
                   ? '📖 Slot #1 नितनेम गुटका साहेब (पाठ) का है — इमेज/मीडिया के लिए सही विज़ुअल स्लॉट चुनें:'
                   : `🖼️ ऑफ़लाइन इमेज एवं मीडिया प्रबंधक (विज़ुअल स्लॉट):`}
-              </span>
-              <div className="flex flex-wrap items-center gap-1.5">
+ </span>
+ <div className="flex flex-wrap items-center gap-1.5">
                 {[
                   { id: 'slot-14-divine-darshan' as AdminGranthSlotId, label: 'Slot #14 दर्शन' },
                   { id: 'slot-21-damakheda-index' as AdminGranthSlotId, label: 'Slot #21 दिव्य गैलरी' },
                   { id: 'slot-48-vani-card-maker' as AdminGranthSlotId, label: 'Slot #48 कार्ड मेकर' },
                   { id: 'slot-60-teerth-darshan' as AdminGranthSlotId, label: 'Slot #60 वॉलपेपर' },
                 ].map((target) => (
-                  <button
+ <button
                     key={target.id}
                     type="button"
                     onClick={() => {
@@ -5682,29 +5710,29 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     }}
                     className="px-2.5 py-1 rounded-lg border border-emerald-600/40 bg-white dark:bg-zinc-900 hover:bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer transition"
                   >
-                    <ImageIcon className="w-3 h-3 shrink-0" />
-                    <span>{target.label}</span>
-                  </button>
+ <ImageIcon className="w-3 h-3 shrink-0" />
+ <span>{target.label}</span>
+ </button>
                 ))}
-              </div>
-            </div>
+ </div>
+ </div>
           )}
 
           {/* Collapsible Slot Format & Archetype Template Guide Card */}
-          <div className="rounded-2xl border border-amber-500/40 bg-amber-500/5 overflow-hidden">
-            <div
+ <div className="rounded-2xl border border-amber-500/40 bg-amber-500/5 overflow-hidden">
+ <div
               onClick={() => setShowSlotFormatGuide((prev) => !prev)}
               className="px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer hover:bg-amber-500/10 transition"
             >
-              <div className="flex items-center gap-2 min-w-0">
-                <span className="text-sm">📋</span>
-                <span className="text-xs font-black font-serif text-[#8B2500] dark:text-amber-200 truncate">
+ <div className="flex items-center gap-2 min-w-0">
+ <span className="text-sm">📋</span>
+ <span className="text-xs font-black font-serif text-[#8B2500] dark:text-amber-200 truncate">
                   {activeArchetypeMeta?.badgeHi || selectedSlotMeta.label} — मानक टैग फ़ॉर्मेट
-                </span>
-              </div>
-              <div className="flex items-center gap-1.5 shrink-0 flex-wrap">
+ </span>
+ </div>
+ <div className="flex items-center gap-1.5 shrink-0 flex-wrap">
                 {activeArchetypeMeta && (
-                  <button
+ <button
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
@@ -5715,11 +5743,11 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     }}
                     className="px-2.5 py-1 rounded-lg bg-[#8B2500] hover:bg-amber-700 text-white text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer"
                   >
-                    <Copy className="w-3 h-3" />
-                    <span>{blankTemplateCopiedFeedback ? '✓ रिक्त टेम्पलेट कॉपी!' : 'Copy Blank Template'}</span>
-                  </button>
+ <Copy className="w-3 h-3" />
+ <span>{blankTemplateCopiedFeedback ? '✓ रिक्त टेम्पलेट कॉपी!' : 'Copy Blank Template'}</span>
+ </button>
                 )}
-                <button
+ <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
@@ -5730,75 +5758,75 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                   }}
                   className="px-2.5 py-1 rounded-lg border border-amber-600/45 bg-white/75 dark:bg-stone-900/75 hover:bg-amber-500/15 text-[#8B2500] dark:text-amber-200 text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer"
                 >
-                  <FileJson className="w-3 h-3" />
-                  <span>{templateCopiedFeedback ? '✓ JSON कॉपी!' : 'JSON Sample'}</span>
-                </button>
+ <FileJson className="w-3 h-3" />
+ <span>{templateCopiedFeedback ? '✓ JSON कॉपी!' : 'JSON Sample'}</span>
+ </button>
                 {showSlotFormatGuide ? <ChevronUp className="w-4 h-4 text-amber-700" /> : <ChevronDown className="w-4 h-4 text-amber-700" />}
-              </div>
-            </div>
+ </div>
+ </div>
 
             {showSlotFormatGuide && (
-              <div className="px-3.5 pb-3 pt-1 border-t border-amber-500/20 space-y-2 text-[11px] font-serif">
-                <p className="font-bold text-emerald-800 dark:text-emerald-300">
+ <div className="px-3.5 pb-3 pt-1 border-t border-amber-500/20 space-y-2 text-[11px] font-serif">
+ <p className="font-bold text-emerald-800 dark:text-emerald-300">
                   ✓ मंत्र फ़्रेमिंग व वर्तनी नियम: मूल पाठ अक्षुण्ण रहता है; व्याख्या में हिंदी <b>सतगुरु, सत्यनाम, साहेब</b> · पंजाबी <b>ਸਤਗੁਰੂ, ਸਤਯਨਾਮ, ਸਾਹੇਬ</b> · अंग्रेजी <b>Satguru, Satyanaam, Saheb</b> वर्तनी स्वतः लागू होती है।
-                </p>
+ </p>
                 {activeArchetypeMeta && (
-                  <p className="opacity-90 leading-relaxed">
-                    <b>{activeArchetypeMeta.badgeHi} टैग्स:</b> {activeArchetypeMeta.tagsSummaryHi}
-                  </p>
+ <p className="opacity-90 leading-relaxed">
+ <b>{activeArchetypeMeta.badgeHi} टैग्स:</b> {activeArchetypeMeta.tagsSummaryHi}
+ </p>
                 )}
-              </div>
+ </div>
             )}
-          </div>
+ </div>
 
           {/* ⚡ 1-CLICK ARCHETYPE SMART PASTE BOX + NITNEM RECOVERY BAR */}
-          <div className="rounded-2xl border-2 border-amber-500/45 bg-gradient-to-br from-amber-500/10 to-orange-500/5 overflow-hidden shadow-xs">
-            <div className="px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-              <button
+ <div className="rounded-2xl border-2 border-amber-500/45 bg-gradient-to-br from-amber-500/10 to-orange-500/5 overflow-hidden shadow-xs">
+ <div className="px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+ <button
                 type="button"
                 onClick={() => setShowSmartPasteBox((p) => !p)}
                 className="flex items-center gap-2 text-left cursor-pointer min-w-0 flex-1"
               >
-                <Zap className="w-4 h-4 text-amber-600 shrink-0" />
-                <span className="text-xs sm:text-sm font-black font-serif text-[#8B2500] dark:text-amber-200 truncate">
+ <Zap className="w-4 h-4 text-amber-600 shrink-0" />
+ <span className="text-xs sm:text-sm font-black font-serif text-[#8B2500] dark:text-amber-200 truncate">
                   ⚡ स्मार्ट पेस्ट बॉक्स — {activeArchetypeMeta?.badgeHi || `स्लॉट #${selectedSlotMeta.slotNumber}`}
-                </span>
+ </span>
                 {showSmartPasteBox ? (
-                  <ChevronUp className="w-4 h-4 text-amber-700 shrink-0" />
+ <ChevronUp className="w-4 h-4 text-amber-700 shrink-0" />
                 ) : (
-                  <ChevronDown className="w-4 h-4 text-amber-700 shrink-0" />
+ <ChevronDown className="w-4 h-4 text-amber-700 shrink-0" />
                 )}
-              </button>
+ </button>
 
-              <div className="flex items-center gap-1.5 flex-wrap shrink-0">
-                <button
+ <div className="flex items-center gap-1.5 flex-wrap shrink-0">
+ <button
                   type="button"
                   onClick={handleLoadExistingIntoSmartPaste}
                   className="px-2.5 py-1 rounded-lg border border-amber-600/40 bg-white/80 dark:bg-stone-900/80 hover:bg-amber-500/15 text-[#8B2500] dark:text-amber-200 text-[11px] font-bold font-serif cursor-pointer flex items-center gap-1"
                 >
-                  <BookOpen className="w-3 h-3" />
-                  <span>मौजूदा डेटा लाएं</span>
-                </button>
+ <BookOpen className="w-3 h-3" />
+ <span>मौजूदा डेटा लाएं</span>
+ </button>
                 {selectedSlotId === 'slot-1-nitnem' && (
-                  <button
+ <button
                     type="button"
                     onClick={handleRecoverNitnemData}
                     disabled={isSaving}
                     className="px-2.5 py-1 rounded-lg border border-emerald-600/45 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-900 dark:text-emerald-200 text-[11px] font-bold font-serif cursor-pointer flex items-center gap-1 shrink-0"
                   >
-                    <RotateCcw className="w-3 h-3" />
-                    <span>नितनेम डेटा रिकवरी / रीसेट</span>
-                  </button>
+ <RotateCcw className="w-3 h-3" />
+ <span>नितनेम डेटा रिकवरी / रीसेट</span>
+ </button>
                 )}
-              </div>
-            </div>
+ </div>
+ </div>
 
             {showSmartPasteBox && (
-              <div className="px-3.5 pb-3.5 pt-2 border-t border-amber-500/25 space-y-2.5">
-                <p className="text-[11px] font-serif opacity-90 leading-relaxed">
+ <div className="px-3.5 pb-3.5 pt-2 border-t border-amber-500/25 space-y-2.5">
+ <p className="text-[11px] font-serif opacity-90 leading-relaxed">
                   {activeArchetypeMeta?.hintHi}
-                </p>
-                <textarea
+ </p>
+ <textarea
                   rows={7}
                   value={smartPasteInput}
                   onChange={(e) => {
@@ -5816,78 +5844,78 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                 />
 
                 {smartPasteMismatchInfo?.hasMismatch && (
-                  <div className="p-3 rounded-xl border-2 border-amber-600/60 bg-amber-500/15 space-y-2 text-xs font-serif">
-                    <div className="flex items-start gap-2">
-                      <AlertTriangle className="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0 mt-0.5" />
-                      <div className="space-y-1">
-                        <p className="font-black text-amber-950 dark:text-amber-100">
+ <div className="p-3 rounded-xl border-2 border-amber-600/60 bg-amber-500/15 space-y-2 text-xs font-serif">
+ <div className="flex items-start gap-2">
+ <AlertTriangle className="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0 mt-0.5" />
+ <div className="space-y-1">
+ <p className="font-black text-amber-950 dark:text-amber-100">
                           ⚠️ स्लॉट असंगति चेतावनी (Slot Mismatch Warning)
-                        </p>
-                        <p className="opacity-90 leading-relaxed">
+ </p>
+ <p className="opacity-90 leading-relaxed">
                           पेस्ट की गई सामग्री में{' '}
-                          <b>
+ <b>
                             {smartPasteMismatchInfo.mismatchedSlots.map((m) => `[SLOT: ${m.slotNumber}]`).join(', ')}
-                          </b>{' '}
+ </b>{' '}
                           दर्ज है, जबकि वर्तमान में <b>स्लॉट #{smartPasteMismatchInfo.selectedSlotNumber}</b> चयनित है। आप कहाँ सहेजना चाहते हैं?
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex flex-wrap items-center justify-end gap-2">
-                      <button
+ </p>
+ </div>
+ </div>
+ <div className="flex flex-wrap items-center justify-end gap-2">
+ <button
                         type="button"
                         onClick={() => setSmartPasteMismatchInfo(null)}
                         className="px-3 py-1.5 rounded-lg border border-stone-400/50 text-[11px] font-bold hover:bg-black/5 cursor-pointer"
                       >
                         रद्द करें
-                      </button>
-                      <button
+ </button>
+ <button
                         type="button"
                         onClick={() => handleRunSmartPaste('force-selected')}
                         className="px-3 py-1.5 rounded-lg border border-amber-700/50 bg-white/80 dark:bg-stone-900 text-amber-950 dark:text-amber-200 text-[11px] font-bold hover:bg-amber-500/20 cursor-pointer"
                       >
                         चयनित स्लॉट #{smartPasteMismatchInfo.selectedSlotNumber} में ही सेव करें
-                      </button>
-                      <button
+ </button>
+ <button
                         type="button"
                         onClick={() => handleRunSmartPaste('allow-switch')}
                         className="px-3 py-1.5 rounded-lg bg-[#8B2500] hover:bg-amber-700 text-white text-[11px] font-bold cursor-pointer"
                       >
                         पेस्ट किए गए {smartPasteMismatchInfo.mismatchedSlots.map((m) => `#${m.slotNumber}`).join(', ')} में सेव करें
-                      </button>
-                    </div>
-                  </div>
+ </button>
+ </div>
+ </div>
                 )}
 
                 {smartPasteConflictInfo?.hasConflicts && (
-                  <div className="p-3 rounded-xl border-2 border-amber-600/70 bg-amber-500/15 space-y-2 text-xs font-serif">
-                    <div className="flex items-start gap-2">
-                      <AlertTriangle className="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0 mt-0.5" />
-                      <div className="space-y-1">
-                        <p className="font-black text-amber-950 dark:text-amber-100">
+ <div className="p-3 rounded-xl border-2 border-amber-600/70 bg-amber-500/15 space-y-2 text-xs font-serif">
+ <div className="flex items-start gap-2">
+ <AlertTriangle className="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0 mt-0.5" />
+ <div className="space-y-1">
+ <p className="font-black text-amber-950 dark:text-amber-100">
                           {language === 'pb'
                             ? '⚠️ ਅਧਿਆਇ ਨੰਬਰ ਪਹਿਲਾਂ ਤੋਂ ਮੌਜੂਦ ਹੈ'
                             : language === 'en'
                             ? '⚠️ Chapter Number Already Exists'
                             : '⚠️ अध्याय संख्या पहले से मौजूद है'}
-                        </p>
-                        <ul className="list-disc pl-4 space-y-0.5 opacity-95">
+ </p>
+ <ul className="list-disc pl-4 space-y-0.5 opacity-95">
                           {smartPasteConflictInfo.conflicts.slice(0, 5).map((c, ci) => (
-                            <li key={`${c.slotId}-${c.chapterNumber}-${ci}`}>
+ <li key={`${c.slotId}-${c.chapterNumber}-${ci}`}>
                               Slot #{c.slotNumber} — <b>Chapter #{c.chapterNumber}</b> ({c.existingTitle}) → next available: <b>#{c.suggestedChapterNumber}</b>
-                            </li>
+ </li>
                           ))}
-                        </ul>
-                      </div>
-                    </div>
-                    <div className="flex flex-wrap items-center justify-end gap-2">
-                      <button
+ </ul>
+ </div>
+ </div>
+ <div className="flex flex-wrap items-center justify-end gap-2">
+ <button
                         type="button"
                         onClick={() => setSmartPasteConflictInfo(null)}
                         className="px-3 py-1.5 rounded-lg border border-stone-400/50 text-[11px] font-bold hover:bg-black/5 cursor-pointer"
                       >
                         {language === 'pb' ? 'ਰੱਦ ਕਰੋ' : language === 'en' ? 'Cancel' : 'रद्द करें'}
-                      </button>
-                      <button
+ </button>
+ <button
                         type="button"
                         onClick={() => handleRunSmartPaste('default', 'auto-increment')}
                         className="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold cursor-pointer"
@@ -5897,8 +5925,8 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           : language === 'en'
                           ? `Auto-increment to #${smartPasteConflictInfo.conflicts[0]?.suggestedChapterNumber}`
                           : `अगले नंबर #${smartPasteConflictInfo.conflicts[0]?.suggestedChapterNumber} पर सेव करें`}
-                      </button>
-                      <button
+ </button>
+ <button
                         type="button"
                         onClick={() => handleRunSmartPaste('default', 'overwrite')}
                         className="px-3 py-1.5 rounded-lg bg-[#8B2500] hover:bg-amber-700 text-white text-[11px] font-bold cursor-pointer"
@@ -5908,13 +5936,13 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           : language === 'en'
                           ? 'Overwrite Existing Chapter'
                           : 'मौजूदा अध्याय बदलें (Overwrite)'}
-                      </button>
-                    </div>
-                  </div>
+ </button>
+ </div>
+ </div>
                 )}
 
-                <label className="inline-flex items-center gap-2 text-[11px] font-bold font-serif cursor-pointer select-none opacity-90 hover:opacity-100">
-                  <input
+ <label className="inline-flex items-center gap-2 text-[11px] font-bold font-serif cursor-pointer select-none opacity-90 hover:opacity-100">
+ <input
                     type="checkbox"
                     checked={overwriteExistingChapter}
                     onChange={(e) => {
@@ -5923,18 +5951,18 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     }}
                     className="w-3.5 h-3.5 accent-[#8B2500] rounded cursor-pointer"
                   />
-                  <span>
+ <span>
                     {language === 'pb'
                       ? 'ਮੌਜੂਦਾ ਅਧਿਆਇ ਨੂੰ ਬਦਲੋ (Overwrite existing chapter)'
                       : language === 'en'
                       ? 'Overwrite existing chapter'
                       : 'मौजूदा अध्याय को बदलें (Overwrite existing chapter)'}
-                  </span>
-                </label>
+ </span>
+ </label>
 
-                <div className="flex flex-wrap items-center justify-between gap-2">
+ <div className="flex flex-wrap items-center justify-between gap-2">
                   {activeArchetypeMeta && (
-                    <button
+ <button
                       type="button"
                       onClick={() => {
                         setSmartPasteInput(activeArchetypeMeta.getBlankTemplate(selectedSlotMeta.slotNumber));
@@ -5944,32 +5972,32 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       className="px-3 py-1.5 rounded-xl border border-amber-600/40 bg-white/75 dark:bg-stone-900/75 hover:bg-amber-500/15 text-[#8B2500] dark:text-amber-200 text-xs font-bold font-serif cursor-pointer"
                     >
                       रिक्त टेम्पलेट भरें
-                    </button>
+ </button>
                   )}
-                  <button
+ <button
                     type="button"
                     disabled={isSmartSaving || !smartPasteInput.trim()}
                     onClick={() => handleRunSmartPaste('default')}
                     className="min-h-[42px] px-4 py-2 rounded-xl bg-[#8B2500] hover:bg-amber-700 text-white text-xs sm:text-sm font-bold font-serif flex items-center gap-1.5 shadow-sm transition cursor-pointer disabled:opacity-50 ml-auto"
                   >
-                    <Sparkles className="w-4 h-4 shrink-0" />
-                    <span>{isSmartSaving ? 'सहेजा जा रहा है...' : '✨ स्मार्ट पेस्ट सहेजें'}</span>
-                  </button>
-                </div>
-              </div>
+ <Feather className="w-4 h-4 shrink-0" />
+ <span>{isSmartSaving ? 'सहेजा जा रहा है...' : 'स्मार्ट पेस्ट सहेजें'}</span>
+ </button>
+ </div>
+ </div>
             )}
-          </div>
-          </>
+ </div>
+ </>
           )}
-          </>
+ </>
           )}
 
           {activeTemplateType !== 'no_paste' && (
-          <>
+ <>
           {/* Mode Toggle Tabs: Default = आसान हिंदी लेखन मोड */}
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 flex-wrap">
-              <button
+ <div className="flex flex-wrap items-center justify-between gap-2">
+ <div className="flex items-center gap-2 flex-wrap">
+ <button
                 type="button"
                 id="admin-mode-easy-btn"
                 onClick={() => setCmsMode('easy')}
@@ -5980,11 +6008,11 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                 }}
                 className="min-h-[38px] px-3.5 py-1.5 rounded-xl border text-xs font-bold font-serif transition cursor-pointer flex items-center gap-1.5 shadow-xs"
               >
-                <PenLine className="w-3.5 h-3.5" />
-                <span>आसान हिंदी लेखन मोड</span>
-              </button>
+ <PenLine className="w-3.5 h-3.5" />
+ <span>आसान हिंदी लेखन मोड</span>
+ </button>
 
-              <button
+ <button
                 type="button"
                 id="admin-mode-sakhi-card-btn"
                 onClick={() => setCmsMode('sakhi_card')}
@@ -5995,17 +6023,17 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                 }}
                 className="min-h-[38px] px-3.5 py-1.5 rounded-xl border text-xs font-bold font-serif transition cursor-pointer flex items-center gap-1.5 shadow-xs"
               >
-                <Wand2 className="w-3.5 h-3.5 text-amber-500" />
-                <span>
+ <Wand2 className="w-3.5 h-3.5 text-amber-500" />
+ <span>
                   {language === 'pb'
                     ? '🪄 ਸਾਖੀ ਕਾਰਡ ਮੇਕਰ'
                     : language === 'en'
                     ? '🪄 Auto Sakhi Card'
                     : '🪄 साखी कार्ड मेकर'}
-                </span>
-              </button>
+ </span>
+ </button>
 
-              <button
+ <button
                 type="button"
                 id="admin-mode-video-studio-btn"
                 onClick={() => setCmsMode('video_studio')}
@@ -6016,11 +6044,11 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                 }}
                 className="min-h-[38px] px-3.5 py-1.5 rounded-xl border text-xs font-bold font-serif transition cursor-pointer flex items-center gap-1.5 shadow-xs"
               >
-                <Film className="w-3.5 h-3.5 text-amber-500" />
-                <span>🎬 साखी वीडियो स्टूडियो</span>
-              </button>
+ <Film className="w-3.5 h-3.5 text-amber-500" />
+ <span>🎬 साखी वीडियो स्टूडियो</span>
+ </button>
 
-              <button
+ <button
                 type="button"
                 id="admin-mode-json-btn"
                 onClick={() => {
@@ -6042,13 +6070,13 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                 }}
                 className="min-h-[38px] px-3.5 py-1.5 rounded-xl border text-xs font-bold font-serif transition cursor-pointer flex items-center gap-1.5 shadow-xs"
               >
-                <FileJson className="w-3.5 h-3.5" />
-                <span>JSON कोड मोड (उन्नत)</span>
-              </button>
-            </div>
+ <FileJson className="w-3.5 h-3.5" />
+ <span>JSON कोड मोड (उन्नत)</span>
+ </button>
+ </div>
 
             {cmsMode === 'raw' && (
-              <button
+ <button
                 type="button"
                 onClick={() => {
                   const sample = getSampleJsonForSlot(selectedSlotId);
@@ -6064,12 +6092,12 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                 className="text-xs font-serif font-bold text-amber-700 dark:text-amber-300 underline cursor-pointer"
               >
                 उदाहरण JSON भरें
-              </button>
+ </button>
             )}
-          </div>
+ </div>
 
           {cmsMode === 'sakhi_card' ? (
-            <AdminSakhiCardGenerator
+ <AdminSakhiCardGenerator
               language={language}
               onLanguageChange={(nextLang) => setAppLanguage(nextLang)}
               onPublished={() => {
@@ -6084,11 +6112,11 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
               }}
             />
           ) : cmsMode === 'video_studio' ? (
-            <SakhiVideoStudio language={language} />
+ <SakhiVideoStudio language={language} />
           ) : cmsMode === 'easy' && isSggsSlot ? (
-            <div className="space-y-4">
+ <div className="space-y-4">
               {/* Dedicated SGGS 3-in-1 Moolvani & 5-Stage Commentary Form */}
-              <form
+ <form
                 ref={formCardRef as any}
                 onSubmit={handleAddOrUpdateSection}
                 style={{
@@ -6097,47 +6125,47 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                 }}
                 className="p-4 rounded-2xl border-2 space-y-3.5 shadow-xs"
               >
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <div className="space-y-0.5">
-                    <h3
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <div className="space-y-0.5">
+ <h3
                       style={{ color: theme.sacredMaroon }}
                       className="text-sm font-black font-serif flex items-center gap-1.5"
                     >
-                      <PenLine className="w-4 h-4 shrink-0" />
-                      <span>
+ <PenLine className="w-4 h-4 shrink-0" />
+ <span>
                         {editingIndex !== null
                           ? `SGGS #${activeSggsChapterMeta?.number} प्रविष्टि #${editingIndex + 1} संपादित करें`
                           : editingBuiltinSource && editingId
                           ? `SGGS #${activeSggsChapterMeta?.number} मूल वाणी संपादित करें`
                           : `SGGS #${activeSggsChapterMeta?.number}: ${activeSggsChapterMeta?.title.hi} (${activeSggsChapterMeta?.angRange.hi})`}
-                      </span>
-                    </h3>
+ </span>
+ </h3>
                     {activeSggsChapterMeta?.number === 21 && (
-                      <p className="text-[11px] font-serif text-emerald-800 dark:text-emerald-300 font-bold">
+ <p className="text-[11px] font-serif text-emerald-800 dark:text-emerald-300 font-bold">
                         ✓ सलोक १ से २४३ (अंग १३६४–१३७७) पहले से सुरक्षित हैं — किसी भी सलोक को संपादित/हटाएं या नया जोड़ें।
-                      </p>
+ </p>
                     )}
-                  </div>
+ </div>
 
                   {(editingIndex !== null || editingId) && (
-                    <button
+ <button
                       type="button"
                       onClick={handleCancelEdit}
                       className="px-2.5 py-1 rounded-lg border border-stone-400/50 text-xs font-bold font-serif hover:bg-black/5 cursor-pointer flex items-center gap-1"
                     >
-                      <RotateCcw className="w-3 h-3" />
-                      <span>नया लिखें / रद्द करें</span>
-                    </button>
+ <RotateCcw className="w-3 h-3" />
+ <span>नया लिखें / रद्द करें</span>
+ </button>
                   )}
-                </div>
+ </div>
 
                 {/* Ang + Trilingual Title */}
-                <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                  <div className="sm:col-span-3 space-y-1">
-                    <label className="block text-[11px] font-bold font-serif text-amber-950 dark:text-amber-200">
+ <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+ <div className="sm:col-span-3 space-y-1">
+ <label className="block text-[11px] font-bold font-serif text-amber-950 dark:text-amber-200">
                       अंग संख्या (Ang #) *
-                    </label>
-                    <input
+ </label>
+ <input
                       type="number"
                       min={1}
                       max={1430}
@@ -6150,12 +6178,12 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       }}
                       className="w-full min-h-[40px] px-3 py-1.5 rounded-xl border text-xs font-mono font-bold outline-none"
                     />
-                  </div>
-                  <div className="sm:col-span-9 space-y-1">
-                    <label className="block text-[11px] font-bold font-serif text-amber-950 dark:text-amber-200">
+ </div>
+ <div className="sm:col-span-9 space-y-1">
+ <label className="block text-[11px] font-bold font-serif text-amber-950 dark:text-amber-200">
                       शीर्षक — हिन्दी (Title HI) *
-                    </label>
-                    <input
+ </label>
+ <input
                       ref={titleInputRef}
                       type="text"
                       value={sectionTitleInput}
@@ -6168,11 +6196,11 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       }}
                       className="w-full min-h-[40px] px-3 py-1.5 rounded-xl border text-xs sm:text-sm font-serif font-bold outline-none"
                     />
-                  </div>
-                </div>
+ </div>
+ </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <input
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+ <input
                     type="text"
                     value={sggsTitlePbInput}
                     onChange={(e) => setSggsTitlePbInput(e.target.value)}
@@ -6184,7 +6212,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     }}
                     className="w-full min-h-[38px] px-3 py-1.5 rounded-xl border text-xs font-serif outline-none"
                   />
-                  <input
+ <input
                     type="text"
                     value={sggsTitleEnInput}
                     onChange={(e) => setSggsTitleEnInput(e.target.value)}
@@ -6196,29 +6224,29 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     }}
                     className="w-full min-h-[38px] px-3 py-1.5 rounded-xl border text-xs font-serif outline-none"
                   />
-                </div>
+ </div>
 
                 {/* 🌐 3-in-1 मूलवाणी */}
-                <div className="p-3 rounded-xl border border-amber-500/35 bg-amber-500/5 space-y-2.5">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <span className="text-xs font-black font-serif text-amber-950 dark:text-amber-200">
+ <div className="p-3 rounded-xl border border-amber-500/35 bg-amber-500/5 space-y-2.5">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <span className="text-xs font-black font-serif text-amber-950 dark:text-amber-200">
                       🌐 3-in-1 मूलवाणी (गुरमुखी, देवनागरी, Roman — मूल पाठ अक्षुण्ण रहता है)
-                    </span>
-                    <button
+ </span>
+ <button
                       type="button"
                       onClick={handleAutoFillSggsScripts}
                       className="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-600/45 text-amber-950 dark:text-amber-200 text-[11px] font-bold font-serif cursor-pointer"
                     >
-                      ✨ रिक्त लिपियाँ स्वतः भरें
-                    </button>
-                  </div>
+                      रिक्त लिपियाँ स्वतः भरें
+ </button>
+ </div>
 
-                  <div className="space-y-2">
-                    <div>
-                      <label className="block text-[11px] font-bold font-serif mb-1 text-amber-900 dark:text-amber-300">
-                        ☬ ਗੁਰਮੁਖੀ ਮੂਲ ਪਾਠ (Gurmukhi Mool)
-                      </label>
-                      <textarea
+ <div className="space-y-2">
+ <div>
+ <label className="block text-[11px] font-bold font-serif mb-1 text-amber-900 dark:text-amber-300">
+                        ਗੁਰਮੁਖੀ ਮੂਲ ਪਾਠ (Gurmukhi Mool)
+ </label>
+ <textarea
                         rows={3}
                         value={sggsGurmukhiInput}
                         onChange={(e) => setSggsGurmukhiInput(e.target.value)}
@@ -6230,12 +6258,12 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         }}
                         className="w-full p-2.5 rounded-xl border text-xs sm:text-sm font-serif leading-relaxed outline-none resize-y"
                       />
-                    </div>
-                    <div>
-                      <label className="block text-[11px] font-bold font-serif mb-1 text-amber-900 dark:text-amber-300">
-                        🪷 देवनागरी पाठ (Devanagari Mool)
-                      </label>
-                      <textarea
+ </div>
+ <div>
+ <label className="block text-[11px] font-bold font-serif mb-1 text-amber-900 dark:text-amber-300">
+                        देवनागरी पाठ (Devanagari Mool)
+ </label>
+ <textarea
                         rows={3}
                         value={sectionLinesInput}
                         onChange={(e) => setSectionLinesInput(e.target.value)}
@@ -6247,12 +6275,12 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         }}
                         className="w-full p-2.5 rounded-xl border text-xs sm:text-sm font-serif leading-relaxed outline-none resize-y"
                       />
-                    </div>
-                    <div>
-                      <label className="block text-[11px] font-bold font-serif mb-1 text-amber-900 dark:text-amber-300">
+ </div>
+ <div>
+ <label className="block text-[11px] font-bold font-serif mb-1 text-amber-900 dark:text-amber-300">
                         🔤 Roman Phonetic Transliteration
-                      </label>
-                      <textarea
+ </label>
+ <textarea
                         rows={2}
                         value={sggsRomanInput}
                         onChange={(e) => setSggsRomanInput(e.target.value)}
@@ -6264,32 +6292,32 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         }}
                         className="w-full p-2.5 rounded-xl border text-xs font-mono leading-relaxed outline-none resize-y"
                       />
-                    </div>
-                  </div>
-                </div>
+ </div>
+ </div>
+ </div>
 
                 {/* ५ चरण व्याख्या */}
-                <div className="p-3 rounded-xl border border-amber-500/35 bg-amber-500/5 space-y-3">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <span className="text-xs font-black font-serif text-amber-950 dark:text-amber-200">
+ <div className="p-3 rounded-xl border border-amber-500/35 bg-amber-500/5 space-y-3">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <span className="text-xs font-black font-serif text-amber-950 dark:text-amber-200">
                       📖 ५ चरण व्याख्या (हम / हमें / हमारी सामूहिक स्वर व सतगुरु/सत्यनाम/साहेब वर्तनी)
-                    </span>
-                    <button
+ </span>
+ <button
                       type="button"
                       onClick={handleSanitizeFormText}
                       className="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-600/45 text-amber-950 dark:text-amber-200 text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer"
                     >
-                      <Sparkles className="w-3 h-3" />
-                      <span>✨ व्याख्या शुद्ध करें</span>
-                    </button>
-                  </div>
+ <Feather className="w-3 h-3" />
+ <span>व्याख्या शुद्ध करें</span>
+ </button>
+ </div>
 
                   {/* Step 1: Shabdarth */}
-                  <div className="space-y-1">
-                    <label className="block text-[11px] font-bold font-serif text-amber-900 dark:text-amber-300">
+ <div className="space-y-1">
+ <label className="block text-[11px] font-bold font-serif text-amber-900 dark:text-amber-300">
                       📖 १. शब्दार्थ (प्रति पंक्ति प्रारूप: शब्द : हिंदी अर्थ | ਪੰਜਾਬੀ | English)
-                    </label>
-                    <textarea
+ </label>
+ <textarea
                       rows={3}
                       value={sggsShabdarthInput}
                       onChange={(e) => setSggsShabdarthInput(e.target.value)}
@@ -6301,14 +6329,14 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       }}
                       className="w-full p-2.5 rounded-xl border text-xs font-serif outline-none resize-y"
                     />
-                  </div>
+ </div>
 
                   {/* Step 2: Bhavarth */}
-                  <div className="space-y-1.5">
-                    <label className="block text-[11px] font-bold font-serif text-amber-900 dark:text-amber-300">
+ <div className="space-y-1.5">
+ <label className="block text-[11px] font-bold font-serif text-amber-900 dark:text-amber-300">
                       💡 २. भावार्थ (Hindi / ਪੰਜਾਬੀ / English)
-                    </label>
-                    <textarea
+ </label>
+ <textarea
                       rows={2}
                       value={sectionBhavarthInput}
                       onChange={(e) => setSectionBhavarthInput(e.target.value)}
@@ -6316,8 +6344,8 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                       className="w-full p-2.5 rounded-xl border text-xs font-serif outline-none resize-y"
                     />
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      <textarea
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+ <textarea
                         rows={2}
                         value={sggsBhavarthPbInput}
                         onChange={(e) => setSggsBhavarthPbInput(e.target.value)}
@@ -6325,7 +6353,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                         className="w-full p-2 rounded-xl border text-xs font-serif outline-none resize-y"
                       />
-                      <textarea
+ <textarea
                         rows={2}
                         value={sectionEnglishInput}
                         onChange={(e) => setSectionEnglishInput(e.target.value)}
@@ -6333,15 +6361,15 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                         className="w-full p-2 rounded-xl border text-xs font-serif outline-none resize-y"
                       />
-                    </div>
-                  </div>
+ </div>
+ </div>
 
                   {/* Step 3: Chintan */}
-                  <div className="space-y-1.5">
-                    <label className="block text-[11px] font-bold font-serif text-blue-900 dark:text-blue-300">
+ <div className="space-y-1.5">
+ <label className="block text-[11px] font-bold font-serif text-blue-900 dark:text-blue-300">
                       💭 ३. दैनिक चिंतन (Hindi / ਪੰਜਾਬੀ / English)
-                    </label>
-                    <textarea
+ </label>
+ <textarea
                       rows={2}
                       value={sggsChintanHiInput}
                       onChange={(e) => setSggsChintanHiInput(e.target.value)}
@@ -6349,8 +6377,8 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                       className="w-full p-2 rounded-xl border text-xs font-serif outline-none resize-y"
                     />
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      <input
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+ <input
                         type="text"
                         value={sggsChintanPbInput}
                         onChange={(e) => setSggsChintanPbInput(e.target.value)}
@@ -6358,7 +6386,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                         className="w-full px-2.5 py-2 rounded-xl border text-xs font-serif outline-none"
                       />
-                      <input
+ <input
                         type="text"
                         value={sggsChintanEnInput}
                         onChange={(e) => setSggsChintanEnInput(e.target.value)}
@@ -6366,15 +6394,15 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                         className="w-full px-2.5 py-2 rounded-xl border text-xs font-serif outline-none"
                       />
-                    </div>
-                  </div>
+ </div>
+ </div>
 
                   {/* Step 4: Acharana */}
-                  <div className="space-y-1.5">
-                    <label className="block text-[11px] font-bold font-serif text-emerald-900 dark:text-emerald-300">
+ <div className="space-y-1.5">
+ <label className="block text-[11px] font-bold font-serif text-emerald-900 dark:text-emerald-300">
                       🌿 ४. जीवन आचरण (Hindi / ਪੰਜਾਬੀ / English)
-                    </label>
-                    <textarea
+ </label>
+ <textarea
                       rows={2}
                       value={sggsAcharanaHiInput}
                       onChange={(e) => setSggsAcharanaHiInput(e.target.value)}
@@ -6382,8 +6410,8 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                       className="w-full p-2 rounded-xl border text-xs font-serif outline-none resize-y"
                     />
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      <input
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+ <input
                         type="text"
                         value={sggsAcharanaPbInput}
                         onChange={(e) => setSggsAcharanaPbInput(e.target.value)}
@@ -6391,7 +6419,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                         className="w-full px-2.5 py-2 rounded-xl border text-xs font-serif outline-none"
                       />
-                      <input
+ <input
                         type="text"
                         value={sggsAcharanaEnInput}
                         onChange={(e) => setSggsAcharanaEnInput(e.target.value)}
@@ -6399,15 +6427,15 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                         className="w-full px-2.5 py-2 rounded-xl border text-xs font-serif outline-none"
                       />
-                    </div>
-                  </div>
+ </div>
+ </div>
 
                   {/* Step 5: Samarpan */}
-                  <div className="space-y-1.5">
-                    <label className="block text-[11px] font-bold font-serif text-purple-900 dark:text-purple-300">
-                      🙏 ५. समर्पण प्रार्थना (Hindi / ਪੰਜਾਬੀ / English)
-                    </label>
-                    <textarea
+ <div className="space-y-1.5">
+ <label className="block text-[11px] font-bold font-serif text-purple-900 dark:text-purple-300">
+                      ५. समर्पण प्रार्थना (Hindi / ਪੰਜਾਬੀ / English)
+ </label>
+ <textarea
                       rows={2}
                       value={sggsSamarpanHiInput}
                       onChange={(e) => setSggsSamarpanHiInput(e.target.value)}
@@ -6415,8 +6443,8 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                       className="w-full p-2 rounded-xl border text-xs font-serif outline-none resize-y"
                     />
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      <input
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+ <input
                         type="text"
                         value={sggsSamarpanPbInput}
                         onChange={(e) => setSggsSamarpanPbInput(e.target.value)}
@@ -6424,7 +6452,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                         className="w-full px-2.5 py-2 rounded-xl border text-xs font-serif outline-none"
                       />
-                      <input
+ <input
                         type="text"
                         value={sggsSamarpanEnInput}
                         onChange={(e) => setSggsSamarpanEnInput(e.target.value)}
@@ -6432,44 +6460,44 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                         className="w-full px-2.5 py-2 rounded-xl border text-xs font-serif outline-none"
                       />
-                    </div>
-                  </div>
-                </div>
+ </div>
+ </div>
+ </div>
 
                 {sanitizeFeedback && (
-                  <p className="text-[11px] font-bold font-serif text-emerald-700 dark:text-emerald-300">
+ <p className="text-[11px] font-bold font-serif text-emerald-700 dark:text-emerald-300">
                     {sanitizeFeedback}
-                  </p>
+ </p>
                 )}
 
-                <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
-                  <button
+ <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
+ <button
                     type="submit"
                     disabled={isSaving}
                     className="min-h-[42px] px-5 py-2 rounded-xl bg-[#8B2500] hover:bg-amber-700 text-white text-xs sm:text-sm font-bold font-serif flex items-center gap-1.5 shadow-sm transition cursor-pointer disabled:opacity-50"
                   >
                     {editingIndex !== null || editingId ? (
-                      <>
-                        <Save className="w-4 h-4 shrink-0" />
-                        <span>{isSaving ? 'सहेजा जा रहा है...' : 'बदलाव सहेजें'}</span>
-                      </>
+ <>
+ <Save className="w-4 h-4 shrink-0" />
+ <span>{isSaving ? 'सहेजा जा रहा है...' : 'बदलाव सहेजें'}</span>
+ </>
                     ) : (
-                      <>
-                        <Plus className="w-4 h-4 shrink-0" />
-                        <span>{isSaving ? 'जोड़ा जा रहा है...' : '+ पावन वाणी जोड़ें'}</span>
-                      </>
+ <>
+ <Plus className="w-4 h-4 shrink-0" />
+ <span>{isSaving ? 'जोड़ा जा रहा है...' : '+ पावन वाणी जोड़ें'}</span>
+ </>
                     )}
-                  </button>
-                </div>
-              </form>
+ </button>
+ </div>
+ </form>
 
               {/* Unified Saved + Built-in SGGS Entries for Selected Chapter */}
-              <div className="space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h4 style={{ color: theme.sacredMaroon }} className="text-xs sm:text-sm font-black font-serif">
+ <div className="space-y-3">
+ <div className="flex flex-wrap items-center justify-between gap-2">
+ <h4 style={{ color: theme.sacredMaroon }} className="text-xs sm:text-sm font-black font-serif">
                     SGGS #{selectedSggsChapterNum} ({activeSggsChapterMeta?.title.hi}) — सहेजी ({displayedSggsInjectedWithIdx.length}) + मूल वाणी ({displayedSggsBuiltinItems.length})
-                  </h4>
-                  <input
+ </h4>
+ <input
                     type="text"
                     value={itemSearchQuery}
                     onChange={(e) => {
@@ -6484,33 +6512,33 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     }}
                     className="px-3 py-1.5 rounded-xl border text-xs font-serif outline-none min-w-[180px]"
                   />
-                </div>
+ </div>
 
                 {visibleDeletedIds.length > 0 && (
-                  <div className="p-2.5 rounded-xl border border-amber-500/40 bg-amber-500/10 flex flex-wrap items-center gap-1.5 text-[11px] font-serif">
-                    <span className="font-bold text-amber-900 dark:text-amber-200">
+ <div className="p-2.5 rounded-xl border border-amber-500/40 bg-amber-500/10 flex flex-wrap items-center gap-1.5 text-[11px] font-serif">
+ <span className="font-bold text-amber-900 dark:text-amber-200">
                       हटाई गई मूल वाणियाँ ({visibleDeletedIds.length}):
-                    </span>
+ </span>
                     {visibleDeletedIds.slice(0, 6).map((delId) => (
-                      <button
+ <button
                         key={delId}
                         type="button"
                         onClick={() => handleRestoreAnyBuiltinItem(delId)}
                         className="px-2 py-0.5 rounded-lg bg-white/80 dark:bg-zinc-900 border border-amber-500/40 text-amber-900 dark:text-amber-200 font-bold cursor-pointer hover:bg-amber-500/20"
                       >
                         ↺ {formatDeletionTombstoneLabel(delId)} बहाल करें
-                      </button>
+ </button>
                     ))}
-                  </div>
+ </div>
                 )}
 
                 {displayedSggsInjectedWithIdx.length > 0 && (
-                  <div className="space-y-2">
-                    <p className="text-[11px] font-bold font-serif text-emerald-800 dark:text-emerald-300">
+ <div className="space-y-2">
+ <p className="text-[11px] font-bold font-serif text-emerald-800 dark:text-emerald-300">
                       जोड़ी गई वाणियाँ ({displayedSggsInjectedWithIdx.length}):
-                    </p>
+ </p>
                     {displayedSggsInjectedWithIdx.map(({ item: sItem, idx: sIdx }) => (
-                      <div
+ <div
                         key={sItem.id || sIdx}
                         style={{
                           backgroundColor: editingIndex === sIdx ? (isDarkMode ? '#241B12' : '#FFFBEB') : theme.cardBg,
@@ -6518,72 +6546,72 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         }}
                         className="p-3.5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                       >
-                        <div className="space-y-1 min-w-0 flex-1">
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <span className="px-2 py-0.5 rounded text-[11px] font-black bg-[#8B2500] text-white">
+ <div className="space-y-1 min-w-0 flex-1">
+ <div className="flex items-center gap-2 flex-wrap">
+ <span className="px-2 py-0.5 rounded text-[11px] font-black bg-[#8B2500] text-white">
                               अंग {sItem.ang}
-                            </span>
-                            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-300">
+ </span>
+ <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-300">
                               नई प्रविष्टि
-                            </span>
-                            <h5 className="font-serif font-bold text-xs sm:text-sm text-amber-950 dark:text-amber-100">
+ </span>
+ <h5 className="font-serif font-bold text-xs sm:text-sm text-amber-950 dark:text-amber-100">
                               {sItem.titleHi}
-                            </h5>
-                          </div>
-                          <p className="text-xs font-serif opacity-80 line-clamp-2">
+ </h5>
+ </div>
+ <p className="text-xs font-serif opacity-80 line-clamp-2">
                             {sItem.moolDevanagari[0] || sItem.moolGurmukhi[0] || sItem.moolRoman[0]}
-                          </p>
-                        </div>
-                        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                          <button
+ </p>
+ </div>
+ <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+ <button
                             type="button"
                             disabled={sIdx === 0 || isSaving}
                             onClick={() => handleMoveLoadedSggsItem(sIdx, -1)}
                             title="ऊपर ले जाएं (Move Up)"
                             className="min-h-[34px] w-8 rounded-lg border border-amber-500/35 hover:bg-amber-500/15 flex items-center justify-center cursor-pointer disabled:opacity-35"
                           >
-                            <ArrowUp className="w-3.5 h-3.5" />
-                          </button>
-                          <button
+ <ArrowUp className="w-3.5 h-3.5" />
+ </button>
+ <button
                             type="button"
                             disabled={sIdx === sggsItemsList.length - 1 || isSaving}
                             onClick={() => handleMoveLoadedSggsItem(sIdx, 1)}
                             title="नीचे ले जाएं (Move Down)"
                             className="min-h-[34px] w-8 rounded-lg border border-amber-500/35 hover:bg-amber-500/15 flex items-center justify-center cursor-pointer disabled:opacity-35"
                           >
-                            <ArrowDown className="w-3.5 h-3.5" />
-                          </button>
-                          <button
+ <ArrowDown className="w-3.5 h-3.5" />
+ </button>
+ <button
                             type="button"
                             onClick={() => handleEditLoadedSggsItem(sIdx)}
                             className="min-h-[36px] px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-600/35 text-amber-950 dark:text-amber-200 text-xs font-bold font-serif cursor-pointer"
                           >
                             ✏️ संपादित करें
-                          </button>
-                          <button
+ </button>
+ <button
                             type="button"
                             onClick={() => handleDeleteLoadedSggsItem(sIdx)}
                             disabled={isSaving}
                             className="min-h-[36px] px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-600/30 text-red-700 dark:text-red-300 text-xs font-bold font-serif cursor-pointer disabled:opacity-50"
                           >
                             🗑️ हटाएं
-                          </button>
-                        </div>
-                      </div>
+ </button>
+ </div>
+ </div>
                     ))}
-                  </div>
+ </div>
                 )}
 
                 {displayedSggsBuiltinItems.length > 0 ? (
-                  <div className="space-y-2">
-                    <p className="text-[11px] font-bold font-serif text-amber-900 dark:text-amber-200">
+ <div className="space-y-2">
+ <p className="text-[11px] font-bold font-serif text-amber-900 dark:text-amber-200">
                       ऐप में पहले से लोड मूल SGGS वाणियाँ ({displayedSggsBuiltinItems.length}):
-                    </p>
+ </p>
                     {displayedSggsBuiltinItems.slice(0, visibleUnifiedCount).map((bItem) => {
                       const isOverridden = Boolean(slotOverrides[bItem.id]);
                       const isEditingThis = editingBuiltinSource && editingId === bItem.id;
                       return (
-                        <div
+ <div
                           key={bItem.id}
                           style={{
                             backgroundColor: isEditingThis ? (isDarkMode ? '#241B12' : '#FFFBEB') : theme.cardBg,
@@ -6591,14 +6619,14 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           }}
                           className="p-3 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
                         >
-                          <div className="space-y-1 min-w-0 flex-1">
-                            <div className="flex items-center gap-1.5 flex-wrap">
+ <div className="space-y-1 min-w-0 flex-1">
+ <div className="flex items-center gap-1.5 flex-wrap">
                               {bItem.ang && (
-                                <span className="px-2 py-0.5 rounded text-[10px] font-black bg-[#8B2500] text-white">
+ <span className="px-2 py-0.5 rounded text-[10px] font-black bg-[#8B2500] text-white">
                                   अंग {bItem.ang}
-                                </span>
+ </span>
                               )}
-                              <span
+ <span
                                 className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                                   isOverridden
                                     ? 'bg-blue-500/15 text-blue-800 dark:text-blue-200 border border-blue-500/30'
@@ -6606,85 +6634,85 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                                 }`}
                               >
                                 {isOverridden ? 'संपादित मूल पाठ' : 'मूल पाठ'}
-                              </span>
-                              <h5 className="font-serif font-bold text-xs sm:text-sm truncate">
+ </span>
+ <h5 className="font-serif font-bold text-xs sm:text-sm truncate">
                                 {bItem.title.hi}
-                              </h5>
-                            </div>
-                            <p className="text-xs font-serif opacity-80 line-clamp-2">
+ </h5>
+ </div>
+ <p className="text-xs font-serif opacity-80 line-clamp-2">
                               {bItem.lines.hi[0] || bItem.lines.pb[0]}
-                            </p>
-                          </div>
-                          <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                            <button
+ </p>
+ </div>
+ <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+ <button
                               type="button"
                               onClick={() => handleEditBuiltinSggsItem(bItem)}
                               className="min-h-[34px] px-2.5 py-1 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-600/35 text-amber-950 dark:text-amber-200 text-xs font-bold font-serif cursor-pointer"
                             >
                               ✏️ संपादित करें
-                            </button>
+ </button>
                             {isOverridden && (
-                              <button
+ <button
                                 type="button"
                                 onClick={() => handleRestoreAnyBuiltinItem(bItem.id)}
                                 disabled={isSaving}
                                 className="min-h-[34px] px-2.5 py-1 rounded-xl bg-stone-500/10 hover:bg-stone-500/20 border border-stone-500/30 text-xs font-bold font-serif cursor-pointer"
                               >
                                 ↺ बहाल करें
-                              </button>
+ </button>
                             )}
-                            <button
+ <button
                               type="button"
                               onClick={() => handleDeleteAnyBuiltinItem(bItem.id, bItem.title.hi)}
                               disabled={isSaving}
                               className="min-h-[34px] px-2.5 py-1 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-600/30 text-red-700 dark:text-red-300 text-xs font-bold font-serif cursor-pointer"
                             >
                               🗑️ हटाएं
-                            </button>
-                          </div>
-                        </div>
+ </button>
+ </div>
+ </div>
                       );
                     })}
                     {displayedSggsBuiltinItems.length > visibleUnifiedCount && (
-                      <div className="text-center pt-1">
-                        <button
+ <div className="text-center pt-1">
+ <button
                           type="button"
                           onClick={() => setVisibleUnifiedCount((prev) => prev + 40)}
                           className="px-4 py-1.5 rounded-xl border border-amber-600/40 bg-amber-500/15 text-xs font-bold font-serif cursor-pointer"
                         >
                           +40 और दिखाएं (शेष {displayedSggsBuiltinItems.length - visibleUnifiedCount})
-                        </button>
-                      </div>
+ </button>
+ </div>
                     )}
-                  </div>
+ </div>
                 ) : (
                   displayedSggsInjectedWithIdx.length === 0 && (
-                    <div className="p-5 text-center rounded-2xl border border-dashed border-amber-500/35 text-xs font-serif opacity-80">
+ <div className="p-5 text-center rounded-2xl border border-dashed border-amber-500/35 text-xs font-serif opacity-80">
                       इस अध्याय में अभी कोई प्रविष्टि नहीं जोड़ी गई है। ऊपर का 3-in-1 फॉर्म भरकर "+ पावन वाणी जोड़ें" दबाएं।
-                    </div>
+ </div>
                   )
                 )}
-              </div>
-            </div>
+ </div>
+ </div>
           ) : cmsMode === 'easy' && isUlatbansiSlot ? (
-            <div className="space-y-4">
+ <div className="space-y-4">
               {/* Top Preservation Banner */}
-              <div className="p-3 rounded-2xl border border-emerald-600/35 bg-emerald-500/10 flex flex-wrap items-center justify-between gap-2">
-                <div className="space-y-0.5">
-                  <p className="text-xs font-black font-serif text-emerald-900 dark:text-emerald-200">
+ <div className="p-3 rounded-2xl border border-emerald-600/35 bg-emerald-500/10 flex flex-wrap items-center justify-between gap-2">
+ <div className="space-y-0.5">
+ <p className="text-xs font-black font-serif text-emerald-900 dark:text-emerald-200">
                     ✓ सभी २५० मूल उलटबांसी पद (#1 से #250) १००% सुरक्षित हैं — बिना किसी डेटा हानि के संपादित करें या नए (#251+) जोड़ें।
-                  </p>
-                  <p className="text-[11px] font-serif opacity-85 text-emerald-950 dark:text-emerald-300">
+ </p>
+ <p className="text-[11px] font-serif opacity-85 text-emerald-950 dark:text-emerald-300">
                     सहेजे गए सभी बदलाव व नए पद तुरंत उलटबांसी संग्रह, 3D गेमिंग क्विज़ और खोज इंजन में लाइव सिंक होते हैं।
-                  </p>
-                </div>
-                <span className="px-2.5 py-1 rounded-lg bg-emerald-700 text-white text-[11px] font-bold font-mono shrink-0">
+ </p>
+ </div>
+ <span className="px-2.5 py-1 rounded-lg bg-emerald-700 text-white text-[11px] font-bold font-mono shrink-0">
                   {ulatbansiOverridesList.length} संपादित / नए
-                </span>
-              </div>
+ </span>
+ </div>
 
               {/* Dedicated Slot #6 Add / Edit Form */}
-              <form
+ <form
                 ref={formCardRef as any}
                 onSubmit={handleAddOrUpdateSection}
                 style={{
@@ -6693,38 +6721,38 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                 }}
                 className="p-4 rounded-2xl border-2 space-y-3.5 shadow-xs"
               >
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <h3
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <h3
                     style={{ color: theme.sacredMaroon }}
                     className="text-sm font-black font-serif flex items-center gap-1.5"
                   >
-                    <PenLine className="w-4 h-4 shrink-0" />
-                    <span>
+ <PenLine className="w-4 h-4 shrink-0" />
+ <span>
                       {editingId
                         ? `उलटबांसी पद #${ubNumberInput} संपादित करें`
                         : `नया उलटबांसी पद जोड़ें (#${ubNumberInput})`}
-                    </span>
-                  </h3>
+ </span>
+ </h3>
 
                   {editingId && (
-                    <button
+ <button
                       type="button"
                       onClick={handleCancelEdit}
                       className="px-2.5 py-1 rounded-lg border border-stone-400/50 text-xs font-bold font-serif hover:bg-black/5 cursor-pointer flex items-center gap-1"
                     >
-                      <RotateCcw className="w-3 h-3" />
-                      <span>नया लिखें / रद्द करें</span>
-                    </button>
+ <RotateCcw className="w-3 h-3" />
+ <span>नया लिखें / रद्द करें</span>
+ </button>
                   )}
-                </div>
+ </div>
 
                 {/* Number + Category + Title */}
-                <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                  <div className="sm:col-span-2 space-y-1">
-                    <label className="block text-[11px] font-bold font-serif text-amber-950 dark:text-amber-200">
+ <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+ <div className="sm:col-span-2 space-y-1">
+ <label className="block text-[11px] font-bold font-serif text-amber-950 dark:text-amber-200">
                       क्रम संख्या (#)
-                    </label>
-                    <input
+ </label>
+ <input
                       type="number"
                       min={1}
                       value={ubNumberInput}
@@ -6737,12 +6765,12 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       }}
                       className="w-full min-h-[40px] px-3 py-1.5 rounded-xl border text-xs font-mono font-bold outline-none disabled:opacity-65"
                     />
-                  </div>
-                  <div className="sm:col-span-4 space-y-1">
-                    <label className="block text-[11px] font-bold font-serif text-amber-950 dark:text-amber-200">
+ </div>
+ <div className="sm:col-span-4 space-y-1">
+ <label className="block text-[11px] font-bold font-serif text-amber-950 dark:text-amber-200">
                       श्रेणी (Category) *
-                    </label>
-                    <select
+ </label>
+ <select
                       value={ubRealmInput}
                       onChange={(e) => setUbRealmInput(e.target.value as UlatvasiRealm)}
                       style={{
@@ -6752,16 +6780,16 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       }}
                       className="w-full min-h-[40px] px-2.5 py-1.5 rounded-xl border text-xs font-serif font-bold outline-none cursor-pointer"
                     >
-                      <option value="kautuhal">{ULATBANSI_REALM_TITLES.kautuhal.hi}</option>
-                      <option value="antaryog">{ULATBANSI_REALM_TITLES.antaryog.hi}</option>
-                      <option value="shunya-samadhi">{ULATBANSI_REALM_TITLES['shunya-samadhi'].hi}</option>
-                    </select>
-                  </div>
-                  <div className="sm:col-span-6 space-y-1">
-                    <label className="block text-[11px] font-bold font-serif text-amber-950 dark:text-amber-200">
+ <option value="kautuhal">{ULATBANSI_REALM_TITLES.kautuhal.hi}</option>
+ <option value="antaryog">{ULATBANSI_REALM_TITLES.antaryog.hi}</option>
+ <option value="shunya-samadhi">{ULATBANSI_REALM_TITLES['shunya-samadhi'].hi}</option>
+ </select>
+ </div>
+ <div className="sm:col-span-6 space-y-1">
+ <label className="block text-[11px] font-bold font-serif text-amber-950 dark:text-amber-200">
                       शीर्षक (Title) *
-                    </label>
-                    <input
+ </label>
+ <input
                       ref={titleInputRef}
                       type="text"
                       value={sectionTitleInput}
@@ -6774,25 +6802,25 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       }}
                       className="w-full min-h-[40px] px-3 py-1.5 rounded-xl border text-xs sm:text-sm font-serif font-bold outline-none"
                     />
-                  </div>
-                </div>
+ </div>
+ </div>
 
                 {/* Original Verse */}
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <label className="block text-xs font-bold font-serif text-amber-950 dark:text-amber-200">
+ <div className="space-y-1">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <label className="block text-xs font-bold font-serif text-amber-950 dark:text-amber-200">
                       मूल उलटबांसी वाणी (Original Verse) *
-                    </label>
-                    <button
+ </label>
+ <button
                       type="button"
                       onClick={handleSanitizeFormText}
                       className="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-600/45 text-amber-950 dark:text-amber-200 text-[11px] font-bold font-serif flex items-center gap-1 transition cursor-pointer"
                     >
-                      <Sparkles className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300 shrink-0" />
-                      <span>✨ वाणी शुद्ध करें</span>
-                    </button>
-                  </div>
-                  <textarea
+ <Feather className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300 shrink-0" />
+ <span>वाणी शुद्ध करें</span>
+ </button>
+ </div>
+ <textarea
                     rows={4}
                     value={sectionLinesInput}
                     onChange={(e) => setSectionLinesInput(e.target.value)}
@@ -6804,14 +6832,14 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     }}
                     className="w-full p-3 rounded-xl border text-xs sm:text-sm font-serif leading-relaxed outline-none resize-y"
                   />
-                </div>
+ </div>
 
                 {/* 1. Outward Symbolic Imagery */}
-                <div className="space-y-1">
-                  <label className="block text-xs font-bold font-serif text-rose-900 dark:text-rose-300">
+ <div className="space-y-1">
+ <label className="block text-xs font-bold font-serif text-rose-900 dark:text-rose-300">
                     १. बाह्य उल्टा दृश्य (Outward Symbolic Imagery)
-                  </label>
-                  <textarea
+ </label>
+ <textarea
                     rows={2}
                     value={ubOutwardHiInput}
                     onChange={(e) => setUbOutwardHiInput(e.target.value)}
@@ -6823,14 +6851,14 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     }}
                     className="w-full p-2.5 rounded-xl border text-xs sm:text-sm font-serif leading-relaxed outline-none resize-y"
                   />
-                </div>
+ </div>
 
                 {/* 2. Inward Spiritual Essence */}
-                <div className="space-y-1">
-                  <label className="block text-xs font-bold font-serif text-emerald-900 dark:text-emerald-300">
+ <div className="space-y-1">
+ <label className="block text-xs font-bold font-serif text-emerald-900 dark:text-emerald-300">
                     २. अंतर्मुखी उलटबांसी रहस्य (Inward Spiritual Essence)
-                  </label>
-                  <textarea
+ </label>
+ <textarea
                     rows={3}
                     value={sectionBhavarthInput}
                     onChange={(e) => setSectionBhavarthInput(e.target.value)}
@@ -6842,14 +6870,14 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     }}
                     className="w-full p-2.5 rounded-xl border text-xs sm:text-sm font-serif leading-relaxed outline-none resize-y"
                   />
-                </div>
+ </div>
 
                 {/* 3. Practical Sadhana Guidance */}
-                <div className="space-y-1">
-                  <label className="block text-xs font-bold font-serif text-blue-900 dark:text-blue-300">
+ <div className="space-y-1">
+ <label className="block text-xs font-bold font-serif text-blue-900 dark:text-blue-300">
                     ३. साधक हेतु व्यावहारिक साधना सूत्र (Practical Sadhana Guidance)
-                  </label>
-                  <textarea
+ </label>
+ <textarea
                     rows={2}
                     value={ubSadhanaHiInput}
                     onChange={(e) => setUbSadhanaHiInput(e.target.value)}
@@ -6861,23 +6889,23 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     }}
                     className="w-full p-2.5 rounded-xl border text-xs sm:text-sm font-serif leading-relaxed outline-none resize-y"
                   />
-                </div>
+ </div>
 
                 {/* Optional Trilingual Overrides (Punjabi & English) */}
-                <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-2.5 space-y-2.5">
-                  <button
+ <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-2.5 space-y-2.5">
+ <button
                     type="button"
                     onClick={() => setUbShowTrilingual((prev) => !prev)}
                     className="w-full flex items-center justify-between text-xs font-bold font-serif text-amber-950 dark:text-amber-200 cursor-pointer"
                   >
-                    <span>🌐 ਪੰਜਾਬੀ / English अनुवाद संपादित करें (वैकल्पिक — रिक्त होने पर स्वतः बनेगा)</span>
-                    <span>{ubShowTrilingual ? '▲ छुपाएं' : '▼ खोलें'}</span>
-                  </button>
+ <span>🌐 ਪੰਜਾਬੀ / English अनुवाद संपादित करें (वैकल्पिक — रिक्त होने पर स्वतः बनेगा)</span>
+ <span>{ubShowTrilingual ? '▲ छुपाएं' : '▼ खोलें'}</span>
+ </button>
 
                   {ubShowTrilingual && (
-                    <div className="space-y-2.5 pt-2 border-t border-amber-500/20">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <input
+ <div className="space-y-2.5 pt-2 border-t border-amber-500/20">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+ <input
                           type="text"
                           value={ubTitlePbInput}
                           onChange={(e) => setUbTitlePbInput(e.target.value)}
@@ -6885,7 +6913,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                           className="w-full px-2.5 py-2 rounded-xl border text-xs font-serif outline-none"
                         />
-                        <input
+ <input
                           type="text"
                           value={ubTitleEnInput}
                           onChange={(e) => setUbTitleEnInput(e.target.value)}
@@ -6893,9 +6921,9 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                           className="w-full px-2.5 py-2 rounded-xl border text-xs font-serif outline-none"
                         />
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <textarea
+ </div>
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+ <textarea
                           rows={2}
                           value={ubVersePbInput}
                           onChange={(e) => setUbVersePbInput(e.target.value)}
@@ -6903,7 +6931,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                           className="w-full p-2 rounded-xl border text-xs font-serif outline-none"
                         />
-                        <textarea
+ <textarea
                           rows={2}
                           value={ubVerseEnInput}
                           onChange={(e) => setUbVerseEnInput(e.target.value)}
@@ -6911,9 +6939,9 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                           className="w-full p-2 rounded-xl border text-xs font-serif outline-none"
                         />
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <textarea
+ </div>
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+ <textarea
                           rows={2}
                           value={ubOutwardPbInput}
                           onChange={(e) => setUbOutwardPbInput(e.target.value)}
@@ -6921,7 +6949,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                           className="w-full p-2 rounded-xl border text-xs font-serif outline-none"
                         />
-                        <textarea
+ <textarea
                           rows={2}
                           value={ubOutwardEnInput}
                           onChange={(e) => setUbOutwardEnInput(e.target.value)}
@@ -6929,9 +6957,9 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                           className="w-full p-2 rounded-xl border text-xs font-serif outline-none"
                         />
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <textarea
+ </div>
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+ <textarea
                           rows={2}
                           value={ubInwardPbInput}
                           onChange={(e) => setUbInwardPbInput(e.target.value)}
@@ -6939,7 +6967,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                           className="w-full p-2 rounded-xl border text-xs font-serif outline-none"
                         />
-                        <textarea
+ <textarea
                           rows={2}
                           value={ubInwardEnInput}
                           onChange={(e) => setUbInwardEnInput(e.target.value)}
@@ -6947,9 +6975,9 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                           className="w-full p-2 rounded-xl border text-xs font-serif outline-none"
                         />
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <textarea
+ </div>
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+ <textarea
                           rows={2}
                           value={ubSadhanaPbInput}
                           onChange={(e) => setUbSadhanaPbInput(e.target.value)}
@@ -6957,7 +6985,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                           className="w-full p-2 rounded-xl border text-xs font-serif outline-none"
                         />
-                        <textarea
+ <textarea
                           rows={2}
                           value={ubSadhanaEnInput}
                           onChange={(e) => setUbSadhanaEnInput(e.target.value)}
@@ -6965,56 +6993,56 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                           className="w-full p-2 rounded-xl border text-xs font-serif outline-none"
                         />
-                      </div>
-                    </div>
+ </div>
+ </div>
                   )}
-                </div>
+ </div>
 
                 {sanitizeFeedback && (
-                  <p className="text-[11px] font-bold font-serif text-emerald-700 dark:text-emerald-300">
+ <p className="text-[11px] font-bold font-serif text-emerald-700 dark:text-emerald-300">
                     {sanitizeFeedback}
-                  </p>
+ </p>
                 )}
 
-                <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
-                  <button
+ <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
+ <button
                     type="submit"
                     disabled={isSaving}
                     className="min-h-[42px] px-5 py-2 rounded-xl bg-[#8B2500] hover:bg-amber-700 text-white text-xs sm:text-sm font-bold font-serif flex items-center gap-1.5 shadow-sm transition cursor-pointer disabled:opacity-50"
                   >
                     {editingId ? (
-                      <>
-                        <Save className="w-4 h-4 shrink-0" />
-                        <span>{isSaving ? 'सहेजा जा रहा है...' : 'बदलाव सहेजें'}</span>
-                      </>
+ <>
+ <Save className="w-4 h-4 shrink-0" />
+ <span>{isSaving ? 'सहेजा जा रहा है...' : 'बदलाव सहेजें'}</span>
+ </>
                     ) : (
-                      <>
-                        <Plus className="w-4 h-4 shrink-0" />
-                        <span>{isSaving ? 'जोड़ा जा रहा है...' : '+ उलटबांसी पद जोड़ें'}</span>
-                      </>
+ <>
+ <Plus className="w-4 h-4 shrink-0" />
+ <span>{isSaving ? 'जोड़ा जा रहा है...' : '+ उलटबांसी पद जोड़ें'}</span>
+ </>
                     )}
-                  </button>
-                </div>
-              </form>
+ </button>
+ </div>
+ </form>
 
               {/* Unified 250+ Ulatbansi Search, Realm Filters & Manager List */}
-              <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <h4 style={{ color: theme.sacredMaroon }} className="text-xs sm:text-sm font-black font-serif">
+ <div className="space-y-3">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <h4 style={{ color: theme.sacredMaroon }} className="text-xs sm:text-sm font-black font-serif">
                     संपूर्ण उलटबांसी संकलन ({ulatbansiUnifiedList.length} पद — #1 से #250 मूल + कस्टम)
-                  </h4>
+ </h4>
                   {isLoadingUlatbansiBase && (
-                    <span className="text-[11px] font-serif font-bold text-amber-700 dark:text-amber-300">
+ <span className="text-[11px] font-serif font-bold text-amber-700 dark:text-amber-300">
                       २५० मूल उलटबांसी पद लोड हो रहे हैं...
-                    </span>
+ </span>
                   )}
-                </div>
+ </div>
 
                 {/* Search & Category Filter Bar */}
-                <div className="p-3 rounded-2xl border border-amber-500/30 bg-amber-500/5 space-y-2.5">
-                  <div className="relative">
-                    <Search className="w-3.5 h-3.5 opacity-50 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <input
+ <div className="p-3 rounded-2xl border border-amber-500/30 bg-amber-500/5 space-y-2.5">
+ <div className="relative">
+ <Search className="w-3.5 h-3.5 opacity-50 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+ <input
                       type="text"
                       value={ulatbansiItemSearch}
                       onChange={(e) => {
@@ -7029,9 +7057,9 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       }}
                       className="w-full pl-8 pr-3 py-2 rounded-xl border text-xs font-serif outline-none"
                     />
-                  </div>
+ </div>
 
-                  <div className="flex flex-wrap gap-1.5">
+ <div className="flex flex-wrap gap-1.5">
                     {[
                       { id: 'all' as const, label: `सभी (${ulatbansiUnifiedList.length})` },
                       { id: 'kautuhal' as const, label: ULATBANSI_REALM_TITLES.kautuhal.hi },
@@ -7039,7 +7067,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       { id: 'shunya-samadhi' as const, label: ULATBANSI_REALM_TITLES['shunya-samadhi'].hi },
                       { id: 'customized' as const, label: `संपादित / नए (${ulatbansiOverridesList.length})` },
                     ].map((pill) => (
-                      <button
+ <button
                         key={pill.id}
                         type="button"
                         onClick={() => {
@@ -7053,22 +7081,22 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         }`}
                       >
                         {pill.label}
-                      </button>
+ </button>
                     ))}
-                  </div>
-                </div>
+ </div>
+ </div>
 
                 {filteredUlatbansiList.length === 0 ? (
-                  <div className="p-5 text-center rounded-2xl border border-dashed border-amber-500/35 text-xs font-serif opacity-80">
+ <div className="p-5 text-center rounded-2xl border border-dashed border-amber-500/35 text-xs font-serif opacity-80">
                     इस खोज/फ़िल्टर में कोई उलटबांसी पद नहीं मिला।
-                  </div>
+ </div>
                 ) : (
-                  <div className="space-y-2.5">
+ <div className="space-y-2.5">
                     {filteredUlatbansiList.slice(0, ulatbansiVisibleCount).map((entry) => {
                       const isActiveEdit = editingId === entry.id;
                       const realmMeta = ULATBANSI_REALM_TITLES[entry.realm];
                       return (
-                        <div
+ <div
                           key={entry.id}
                           style={{
                             backgroundColor: isActiveEdit ? (isDarkMode ? '#241B12' : '#FFFBEB') : theme.cardBg,
@@ -7076,116 +7104,116 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           }}
                           className="p-3.5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs"
                         >
-                          <div className="space-y-1 min-w-0 flex-1">
-                            <div className="flex items-center gap-1.5 flex-wrap">
-                              <span className="px-2 py-0.5 rounded text-[11px] font-black font-mono bg-[#8B2500] text-white">
+ <div className="space-y-1 min-w-0 flex-1">
+ <div className="flex items-center gap-1.5 flex-wrap">
+ <span className="px-2 py-0.5 rounded text-[11px] font-black font-mono bg-[#8B2500] text-white">
                                 #{entry.number}
-                              </span>
-                              <span className="px-2 py-0.5 rounded text-[10px] font-bold font-serif bg-amber-500/15 text-amber-900 dark:text-amber-200 border border-amber-500/30">
+ </span>
+ <span className="px-2 py-0.5 rounded text-[10px] font-bold font-serif bg-amber-500/15 text-amber-900 dark:text-amber-200 border border-amber-500/30">
                                 {realmMeta.hi}
-                              </span>
+ </span>
                               {entry.source === 'edited' && (
-                                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/15 text-blue-800 dark:text-blue-200 border border-blue-500/30">
+ <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/15 text-blue-800 dark:text-blue-200 border border-blue-500/30">
                                   संपादित
-                                </span>
+ </span>
                               )}
                               {entry.source === 'custom' && (
-                                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 border border-emerald-500/30">
+ <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 border border-emerald-500/30">
                                   नया स्लॉट
-                                </span>
+ </span>
                               )}
                               {entry.source === 'builtin' && (
-                                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-stone-500/10 text-stone-700 dark:text-stone-300">
+ <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-stone-500/10 text-stone-700 dark:text-stone-300">
                                   मूल संकलन
-                                </span>
+ </span>
                               )}
-                            </div>
-                            <h5 className="font-serif font-bold text-xs sm:text-sm text-amber-950 dark:text-amber-100">
+ </div>
+ <h5 className="font-serif font-bold text-xs sm:text-sm text-amber-950 dark:text-amber-100">
                               {entry.item.titleHi}
-                            </h5>
-                            <p className="text-xs font-serif opacity-80 line-clamp-2 leading-relaxed">
+ </h5>
+ <p className="text-xs font-serif opacity-80 line-clamp-2 leading-relaxed">
                               {entry.item.verseHi}
-                            </p>
-                          </div>
+ </p>
+ </div>
 
-                          <div className="flex items-center gap-2 shrink-0 flex-wrap">
-                            <button
+ <div className="flex items-center gap-2 shrink-0 flex-wrap">
+ <button
                               type="button"
                               onClick={() => handleEditUlatbansiEntry(entry)}
                               className="min-h-[36px] px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-600/35 text-amber-950 dark:text-amber-200 text-xs font-bold font-serif cursor-pointer"
                             >
                               ✏️ संपादित करें
-                            </button>
+ </button>
                             {entry.source === 'edited' && (
-                              <button
+ <button
                                 type="button"
                                 onClick={() => handleResetUlatbansiOverride(entry.id)}
                                 disabled={isSaving}
                                 className="min-h-[36px] px-3 py-1.5 rounded-xl bg-stone-500/10 hover:bg-stone-500/20 border border-stone-500/30 text-stone-800 dark:text-stone-200 text-xs font-bold font-serif cursor-pointer disabled:opacity-50"
                               >
                                 ↺ मूल रूप पर रीसेट
-                              </button>
+ </button>
                             )}
                             {entry.source === 'custom' ? (
-                              <button
+ <button
                                 type="button"
                                 onClick={() => handleDeleteUlatbansiCustom(entry.id)}
                                 disabled={isSaving}
                                 className="min-h-[36px] px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-600/30 text-red-700 dark:text-red-300 text-xs font-bold font-serif cursor-pointer disabled:opacity-50"
                               >
                                 🗑️ हटाएं
-                              </button>
+ </button>
                             ) : (
-                              <button
+ <button
                                 type="button"
                                 onClick={() => handleDeleteAnyBuiltinItem(entry.id, entry.item.titleHi)}
                                 disabled={isSaving}
                                 className="min-h-[36px] px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-600/30 text-red-700 dark:text-red-300 text-xs font-bold font-serif cursor-pointer disabled:opacity-50"
                               >
                                 🗑️ हटाएं
-                              </button>
+ </button>
                             )}
-                          </div>
-                        </div>
+ </div>
+ </div>
                       );
                     })}
                     {visibleDeletedIds.length > 0 && (
-                      <div className="p-2.5 rounded-xl border border-amber-500/40 bg-amber-500/10 flex flex-wrap items-center gap-1.5 text-[11px] font-serif">
-                        <span className="font-bold text-amber-900 dark:text-amber-200">
+ <div className="p-2.5 rounded-xl border border-amber-500/40 bg-amber-500/10 flex flex-wrap items-center gap-1.5 text-[11px] font-serif">
+ <span className="font-bold text-amber-900 dark:text-amber-200">
                           हटाए गए मूल पद ({visibleDeletedIds.length}):
-                        </span>
+ </span>
                         {visibleDeletedIds.slice(0, 6).map((delId) => (
-                          <button
+ <button
                             key={delId}
                             type="button"
                             onClick={() => handleRestoreAnyBuiltinItem(delId)}
                             className="px-2 py-0.5 rounded-lg bg-white/80 dark:bg-zinc-900 border border-amber-500/40 font-bold cursor-pointer"
                           >
                             ↺ {formatDeletionTombstoneLabel(delId)} बहाल करें
-                          </button>
+ </button>
                         ))}
-                      </div>
+ </div>
                     )}
 
                     {filteredUlatbansiList.length > ulatbansiVisibleCount && (
-                      <div className="pt-2 text-center">
-                        <button
+ <div className="pt-2 text-center">
+ <button
                           type="button"
                           onClick={() => setUlatbansiVisibleCount((prev) => prev + 30)}
                           className="px-4 py-2 rounded-xl border border-amber-600/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-950 dark:text-amber-200 text-xs font-bold font-serif cursor-pointer"
                         >
                           और पद दिखाएं (+30) — शेष {filteredUlatbansiList.length - ulatbansiVisibleCount}
-                        </button>
-                      </div>
+ </button>
+ </div>
                     )}
-                  </div>
+ </div>
                 )}
-              </div>
-            </div>
+ </div>
+ </div>
           ) : cmsMode === 'easy' ? (
-            <div className="space-y-4">
+ <div className="space-y-4">
               {/* Direct Easy Hindi Form Card */}
-              <form
+ <form
                 ref={formCardRef as any}
                 onSubmit={handleAddOrUpdateSection}
                 style={{
@@ -7194,49 +7222,49 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                 }}
                 className="p-4 rounded-2xl border-2 space-y-3 shadow-xs"
               >
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <h3
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <h3
                     style={{ color: theme.sacredMaroon }}
                     className="text-sm font-black font-serif flex items-center gap-1.5"
                   >
-                    <PenLine className="w-4 h-4" />
-                    <span>
+ <PenLine className="w-4 h-4" />
+ <span>
                       {editingIndex !== null
                         ? `खंड #${editingIndex + 1} संपादित करें (मात्रा / पाठ सुधार)`
                         : editingId
                         ? 'चयनित पाठ संपादित करें (मात्रा सुधार)'
                         : 'नया खंड / पाठ लिखें (आसान हिंदी फॉर्म)'}
-                    </span>
-                  </h3>
+ </span>
+ </h3>
 
                   {(editingIndex !== null || editingId) && (
-                    <button
+ <button
                       type="button"
                       onClick={handleCancelEdit}
                       className="px-2.5 py-1 rounded-lg border border-stone-400/50 text-xs font-bold font-serif hover:bg-black/5 cursor-pointer flex items-center gap-1"
                     >
-                      <RotateCcw className="w-3 h-3" />
-                      <span>नया लिखें / रद्द करें</span>
-                    </button>
+ <RotateCcw className="w-3 h-3" />
+ <span>नया लिखें / रद्द करें</span>
+ </button>
                   )}
-                </div>
+ </div>
 
                 {/* Parent Section & Exact 67-Chapter Selector for Nitnem Gutka Saheb */}
                 {selectedSlotId === 'slot-1-nitnem' && (
-                  <div className="space-y-2.5 p-3 rounded-xl border border-amber-500/35 bg-amber-500/5">
-                    <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <p className="text-[11px] font-bold font-serif text-amber-900 dark:text-amber-200">
+ <div className="space-y-2.5 p-3 rounded-xl border border-amber-500/35 bg-amber-500/5">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <p className="text-[11px] font-bold font-serif text-amber-900 dark:text-amber-200">
                         १) मूल खंड चुनें (Parent Section) * — प्रत्येक पाठ केवल अपने सही खंड में रहेगा:
-                      </p>
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-[#8B2500]/12 text-[#8B2500] dark:bg-amber-400/15 dark:text-amber-200 border border-amber-500/30">
+ </p>
+ <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-[#8B2500]/12 text-[#8B2500] dark:bg-amber-400/15 dark:text-amber-200 border border-amber-500/30">
                         Key: {getNitnemCompositeKey(nitnemFormSectionScope, sectionTitleInput.trim() || 'अध्याय_शीर्षक')}
-                      </span>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
+ </span>
+ </div>
+ <div className="flex flex-wrap gap-1.5">
                       {NITNEM_SCOPE_META.map((meta) => {
                         const isSelectedScope = nitnemFormSectionScope === meta.scope;
                         return (
-                          <button
+ <button
                             key={meta.scope}
                             type="button"
                             onClick={() => {
@@ -7251,23 +7279,23 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                             }`}
                           >
                             {meta.title.hi}
-                          </button>
+ </button>
                         );
                       })}
-                    </div>
+ </div>
 
-                    <div className="pt-1 border-t border-amber-500/20 space-y-1">
-                      <div className="flex items-center justify-between gap-2 flex-wrap">
-                        <label className="text-[11px] font-bold font-serif text-amber-900 dark:text-amber-200">
+ <div className="pt-1 border-t border-amber-500/20 space-y-1">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <label className="text-[11px] font-bold font-serif text-amber-900 dark:text-amber-200">
                           २) {NITNEM_SCOPE_META.length}-खंड व सटीक अध्याय चुनें ({NITNEM_SCOPE_META.length}-Section + Chapter Dropdown — #1 से #{NITNEM_CANONICAL_CHAPTERS.length}):
-                        </label>
+ </label>
                         {nitnemSelectedStubId && (
-                          <span className="text-[10px] font-bold font-serif text-emerald-700 dark:text-emerald-300">
+ <span className="text-[10px] font-bold font-serif text-emerald-700 dark:text-emerald-300">
                             ✓ सटीक अध्याय लिंक्ड ({nitnemSelectedStubId})
-                          </span>
+ </span>
                         )}
-                      </div>
-                      <select
+ </div>
+ <select
                         value={nitnemSelectedStubId}
                         onChange={(e) => handleSelectCanonicalNitnemChapter(e.target.value)}
                         style={{
@@ -7277,50 +7305,50 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         }}
                         className="w-full px-3 py-2 rounded-xl border text-xs font-bold font-serif outline-none focus:ring-2 focus:ring-amber-500/40 cursor-pointer"
                       >
-                        <option value="">
+ <option value="">
                           — {NITNEM_SCOPE_META.length} खंडों में से सटीक लक्ष्य अध्याय चुनें (स्वतः खंड व क्रम जुड़ जाएगा) —
-                        </option>
+ </option>
                         {NITNEM_SCOPE_META.map((meta) => {
                           const groupChapters = NITNEM_CANONICAL_CHAPTERS.filter(
                             (ch) => ch.scope === meta.scope
                           );
                           return (
-                            <optgroup
+ <optgroup
                               key={meta.scope}
                               label={`${meta.title.hi} (${groupChapters.length} अध्याय)`}
                             >
                               {groupChapters.map((ch) => {
                                 const isSaved = nitnemSavedCanonicalIndexMap.has(ch.sectionId);
                                 return (
-                                  <option key={ch.sectionId} value={ch.sectionId}>
+ <option key={ch.sectionId} value={ch.sectionId}>
                                     #{ch.globalOrder}. {ch.titleHi} {isSaved ? '✓ (सेव्ड)' : '○ (नया)'}
-                                  </option>
+ </option>
                                 );
                               })}
-                            </optgroup>
+ </optgroup>
                           );
                         })}
-                      </select>
-                    </div>
-                  </div>
+ </select>
+ </div>
+ </div>
                 )}
 
                 {/* Bijak 11 Canonical Sections Selector (#1 to #11) */}
                 {isBijakSlot && (
-                  <div className="space-y-2 p-3 rounded-xl border border-amber-500/35 bg-amber-500/5">
-                    <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <p className="text-[11px] font-bold font-serif text-[#8B2500] dark:text-amber-200">
+ <div className="space-y-2 p-3 rounded-xl border border-amber-500/35 bg-amber-500/5">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <p className="text-[11px] font-bold font-serif text-[#8B2500] dark:text-amber-200">
                         बीजक का अंग चुनें (#1 रमैनी से #11 साखी तक) * — बीजक महिमा १००% सुरक्षित रहेगी:
-                      </p>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#8B2500]/12 text-[#8B2500] dark:text-amber-200">
+ </p>
+ <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#8B2500]/12 text-[#8B2500] dark:text-amber-200">
                         {bijakSectionIdInput}
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-40 overflow-y-auto pr-1">
+ </span>
+ </div>
+ <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-40 overflow-y-auto pr-1">
                       {BIJAK_11_SECTIONS.map((sec) => {
                         const isSel = bijakSectionIdInput === sec.id;
                         return (
-                          <button
+ <button
                             key={sec.id}
                             type="button"
                             onClick={() => {
@@ -7335,31 +7363,31 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                                 : 'bg-white/85 dark:bg-zinc-900 border-amber-500/35 hover:bg-amber-500/15'
                             }`}
                           >
-                            <span className="text-[11px] font-bold font-serif block truncate">
+ <span className="text-[11px] font-bold font-serif block truncate">
                               #{sec.chapterNumber}. {sec.title}
-                            </span>
-                            <span className={`text-[9.5px] font-mono block ${isSel ? 'text-amber-200' : 'opacity-70'}`}>
+ </span>
+ <span className={`text-[9.5px] font-mono block ${isSel ? 'text-amber-200' : 'opacity-70'}`}>
                               {sec.canonicalCountLabel.hi}
-                            </span>
-                          </button>
+ </span>
+ </button>
                         );
                       })}
-                    </div>
-                  </div>
+ </div>
+ </div>
                 )}
 
                 {/* Kabir Sagar 42 Chapters Selector (#1 to #42, Zero Page Counts) */}
                 {isKabirSagarSlot && (
-                  <div className="space-y-2 p-3 rounded-xl border border-amber-500/35 bg-amber-500/5">
-                    <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <p className="text-[11px] font-bold font-serif text-[#8B2500] dark:text-amber-200">
+ <div className="space-y-2 p-3 rounded-xl border border-amber-500/35 bg-amber-500/5">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <p className="text-[11px] font-bold font-serif text-[#8B2500] dark:text-amber-200">
                         कबीर सागर अध्याय चुनें (#1 ज्ञान सागर से #42 जीव धर्म बोध) * — #1 ज्ञान सागर सुरक्षित रहेगा:
-                      </p>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#8B2500]/12 text-[#8B2500] dark:text-amber-200">
+ </p>
+ <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#8B2500]/12 text-[#8B2500] dark:text-amber-200">
                         {ksSectionIdInput}
-                      </span>
-                    </div>
-                    <input
+ </span>
+ </div>
+ <input
                       type="text"
                       value={ksSectionSearchQuery}
                       onChange={(e) => setKsSectionSearchQuery(e.target.value)}
@@ -7367,7 +7395,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                       className="w-full px-3 py-1.5 rounded-lg border text-xs font-serif outline-none"
                     />
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-44 overflow-y-auto pr-1">
+ <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-44 overflow-y-auto pr-1">
                       {KABIR_SAGAR_BODHS.filter((b) => {
                         if (!ksSectionSearchQuery.trim()) return true;
                         const q = ksSectionSearchQuery.toLowerCase();
@@ -7375,7 +7403,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       }).map((bodh) => {
                         const isSel = ksSectionIdInput === bodh.id;
                         return (
-                          <button
+ <button
                             key={bodh.id}
                             type="button"
                             onClick={() => {
@@ -7390,31 +7418,31 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                                 : 'bg-white/85 dark:bg-zinc-900 border-amber-500/35 hover:bg-amber-500/15'
                             }`}
                           >
-                            <span className="text-[11px] font-bold font-serif block truncate">
+ <span className="text-[11px] font-bold font-serif block truncate">
                               #{bodh.chapterNumber}. {bodh.title}
-                            </span>
-                            <span className={`text-[9.5px] font-serif block truncate ${isSel ? 'text-amber-200' : 'opacity-70'}`}>
+ </span>
+ <span className={`text-[9.5px] font-serif block truncate ${isSel ? 'text-amber-200' : 'opacity-70'}`}>
                               {bodh.enTitle}
-                            </span>
-                          </button>
+ </span>
+ </button>
                         );
                       })}
-                    </div>
-                  </div>
+ </div>
+ </div>
                 )}
 
                 {/* Sakhi Sangrah 60 Traditional Angas Selector (1. गुरुदेव को अंग to 60. अबिहड़ को अंग) */}
                 {isSakhiSangrahSlot && (
-                  <div className="space-y-2 p-3 rounded-xl border border-amber-500/35 bg-amber-500/5">
-                    <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <p className="text-[11px] font-bold font-serif text-[#8B2500] dark:text-amber-200">
+ <div className="space-y-2 p-3 rounded-xl border border-amber-500/35 bg-amber-500/5">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <p className="text-[11px] font-bold font-serif text-[#8B2500] dark:text-amber-200">
                         पावन अंग चुनें (1. गुरुदेव को अंग से 60. अबिहड़ को अंग तक) * — #1 गुरुदेव को अंग की सभी सुरक्षित साखियाँ अक्षुण्ण हैं:
-                      </p>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#8B2500]/12 text-[#8B2500] dark:text-amber-200">
+ </p>
+ <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#8B2500]/12 text-[#8B2500] dark:text-amber-200">
                         {sakhiAngIdInput}
-                      </span>
-                    </div>
-                    <input
+ </span>
+ </div>
+ <input
                       type="text"
                       value={sakhiAngSearchQuery}
                       onChange={(e) => setSakhiAngSearchQuery(e.target.value)}
@@ -7422,7 +7450,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                       className="w-full px-3 py-1.5 rounded-lg border text-xs font-serif outline-none"
                     />
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-44 overflow-y-auto pr-1">
+ <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-44 overflow-y-auto pr-1">
                       {SAKHI_SANGRAH_ANG_METADATA.map((ang, idx) => ({ ...ang, num: idx + 1 })).filter((ang) => {
                         if (!sakhiAngSearchQuery.trim()) return true;
                         const q = sakhiAngSearchQuery.toLowerCase();
@@ -7430,7 +7458,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       }).map((ang) => {
                         const isSel = sakhiAngIdInput === ang.id;
                         return (
-                          <button
+ <button
                             key={ang.id}
                             type="button"
                             onClick={() => {
@@ -7445,27 +7473,27 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                                 : 'bg-white/85 dark:bg-zinc-900 border-amber-500/35 hover:bg-amber-500/15'
                             }`}
                           >
-                            <span className="text-[11px] font-bold font-serif block truncate">
+ <span className="text-[11px] font-bold font-serif block truncate">
                               {ang.num}. {ang.title.hi}
-                            </span>
-                            <span className={`text-[9.5px] font-serif block truncate ${isSel ? 'text-amber-200' : 'opacity-70'}`}>
+ </span>
+ <span className={`text-[9.5px] font-serif block truncate ${isSel ? 'text-amber-200' : 'opacity-70'}`}>
                               {ang.title.en}
-                            </span>
-                          </button>
+ </span>
+ </button>
                         );
                       })}
-                    </div>
-                  </div>
+ </div>
+ </div>
                 )}
 
-                <div className="space-y-1">
-                  <label
+ <div className="space-y-1">
+ <label
                     htmlFor="easy-section-title"
                     className="block text-xs font-bold font-serif text-amber-950 dark:text-amber-200"
                   >
                     {isSakhiSangrahSlot ? 'साखी / अंग शीर्षक *' : 'खंड/अध्याय का शीर्षक *'}
-                  </label>
-                  <input
+ </label>
+ <input
                     ref={titleInputRef}
                     id="easy-section-title"
                     type="text"
@@ -7489,31 +7517,31 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     }}
                     className="w-full min-h-[42px] px-3 py-2 rounded-xl border text-xs sm:text-sm font-serif font-bold outline-none focus:ring-2 focus:ring-amber-500/40"
                   />
-                </div>
+ </div>
 
                 {/* Kabir Sagar Dedicated Satsang Samvad Dialogue Builder */}
                 {isKabirSagarSlot && (
-                  <div className="p-3 rounded-xl border border-amber-500/40 bg-amber-500/5 space-y-3">
-                    <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <span className="text-xs font-black font-serif text-[#8B2500] dark:text-amber-200 flex items-center gap-1.5">
-                        <MessageCircle className="w-4 h-4 text-amber-600" />
-                        <span>सत्संग संवाद निर्माण (जिज्ञासा एवं सतगुरु वाणी)</span>
-                      </span>
-                      <button
+ <div className="p-3 rounded-xl border border-amber-500/40 bg-amber-500/5 space-y-3">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <span className="text-xs font-black font-serif text-[#8B2500] dark:text-amber-200 flex items-center gap-1.5">
+ <MessageCircle className="w-4 h-4 text-amber-600" />
+ <span>सत्संग संवाद निर्माण (जिज्ञासा एवं सतगुरु वाणी)</span>
+ </span>
+ <button
                         type="button"
                         onClick={handleSanitizeFormText}
                         className="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-600/45 text-amber-950 dark:text-amber-200 text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer"
                       >
-                        <Sparkles className="w-3 h-3" />
-                        <span>✨ संवाद शुद्ध करें</span>
-                      </button>
-                    </div>
+ <Feather className="w-3 h-3" />
+ <span>संवाद शुद्ध करें</span>
+ </button>
+ </div>
 
-                    <div className="space-y-1">
-                      <label className="block text-[11px] font-bold font-serif text-amber-900 dark:text-amber-300">
-                        🪷 प्रसंग पृष्ठभूमि (Context Note)
-                      </label>
-                      <textarea
+ <div className="space-y-1">
+ <label className="block text-[11px] font-bold font-serif text-amber-900 dark:text-amber-300">
+                        प्रसंग पृष्ठभूमि (Context Note)
+ </label>
+ <textarea
                         rows={2}
                         value={ksPrasangInput}
                         onChange={(e) => setKsPrasangInput(e.target.value)}
@@ -7521,14 +7549,14 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                         className="w-full p-2.5 rounded-xl border text-xs font-serif outline-none resize-y"
                       />
-                    </div>
+ </div>
 
-                    <div className="space-y-2.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-bold font-serif text-amber-900 dark:text-amber-300">
+ <div className="space-y-2.5">
+ <div className="flex items-center justify-between gap-2">
+ <span className="text-[11px] font-bold font-serif text-amber-900 dark:text-amber-300">
                           💬 संवाद कड़ियाँ ({ksDialoguesInput.length})
-                        </span>
-                        <button
+ </span>
+ <button
                           type="button"
                           onClick={() =>
                             setKsDialoguesInput((prev) => [
@@ -7546,19 +7574,19 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           }
                           className="px-2.5 py-1 rounded-lg bg-[#8B2500] text-white text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer"
                         >
-                          <Plus className="w-3 h-3" />
-                          <span>संवाद कड़ी जोड़ें</span>
-                        </button>
-                      </div>
+ <Plus className="w-3 h-3" />
+ <span>संवाद कड़ी जोड़ें</span>
+ </button>
+ </div>
 
                       {ksDialoguesInput.map((turn, tIdx) => (
-                        <div
+ <div
                           key={tIdx}
                           className="p-2.5 rounded-xl border border-amber-500/35 bg-white/70 dark:bg-zinc-900/70 space-y-2"
                         >
-                          <div className="flex items-center justify-between gap-2 flex-wrap">
-                            <div className="flex items-center gap-1.5">
-                              <select
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <div className="flex items-center gap-1.5">
+ <select
                                 value={turn.role}
                                 onChange={(e) => {
                                   const nextRole = e.target.value as 'seeker' | 'satguru';
@@ -7579,10 +7607,10 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                                 }}
                                 className="px-2 py-1 rounded-lg border border-amber-500/40 text-[11px] font-bold font-serif bg-white dark:bg-zinc-800"
                               >
-                                <option value="seeker">🙋 जिज्ञासु / धनी धर्मदास साहेब</option>
-                                <option value="satguru">🪷 सतगुरु कबीर साहेब</option>
-                              </select>
-                              <input
+ <option value="seeker">🙋 जिज्ञासु / धनी धर्मदास साहेब</option>
+ <option value="satguru">सतगुरु कबीर साहेब</option>
+ </select>
+ <input
                                 type="text"
                                 value={turn.speakerHi}
                                 onChange={(e) =>
@@ -7593,9 +7621,9 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                                 placeholder="वक्ता का नाम"
                                 className="px-2 py-1 rounded-lg border border-amber-500/30 text-[11px] font-serif bg-white dark:bg-zinc-800"
                               />
-                            </div>
+ </div>
                             {ksDialoguesInput.length > 1 && (
-                              <button
+ <button
                                 type="button"
                                 onClick={() =>
                                   setKsDialoguesInput((prev) => prev.filter((_, i) => i !== tIdx))
@@ -7603,11 +7631,11 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                                 className="text-[11px] font-bold text-red-600 hover:underline cursor-pointer"
                               >
                                 हटाएं
-                              </button>
+ </button>
                             )}
-                          </div>
+ </div>
 
-                          <textarea
+ <textarea
                             rows={2}
                             value={turn.textHi}
                             onChange={(e) =>
@@ -7624,7 +7652,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                             className="w-full p-2 rounded-lg border text-xs font-serif outline-none resize-y"
                           />
 
-                          <textarea
+ <textarea
                             rows={2}
                             value={turn.embeddedVerseHi}
                             onChange={(e) =>
@@ -7636,15 +7664,15 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                             style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                             className="w-full p-2 rounded-lg border text-xs font-serif outline-none resize-y"
                           />
-                        </div>
+ </div>
                       ))}
-                    </div>
+ </div>
 
-                    <div className="space-y-1">
-                      <label className="block text-[11px] font-bold font-serif text-amber-900 dark:text-amber-300">
-                        ✨ गूढ़ रहस्य एवं व्यावहारिक दृष्टांत (Deep Insight & Example)
-                      </label>
-                      <textarea
+ <div className="space-y-1">
+ <label className="block text-[11px] font-bold font-serif text-amber-900 dark:text-amber-300">
+                        गूढ़ रहस्य एवं व्यावहारिक दृष्टांत (Deep Insight & Example)
+ </label>
+ <textarea
                         rows={2}
                         value={ksDeepInsightInput}
                         onChange={(e) => setKsDeepInsightInput(e.target.value)}
@@ -7652,13 +7680,13 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                         className="w-full p-2.5 rounded-xl border text-xs font-serif outline-none resize-y"
                       />
-                    </div>
+ </div>
 
-                    <div className="space-y-1">
-                      <label className="block text-[11px] font-bold font-serif text-emerald-900 dark:text-emerald-300">
+ <div className="space-y-1">
+ <label className="block text-[11px] font-bold font-serif text-emerald-900 dark:text-emerald-300">
                         🌿 आज का जीवन सूत्र और अनुशासन (Daily Discipline)
-                      </label>
-                      <textarea
+ </label>
+ <textarea
                         rows={2}
                         value={ksDailyDisciplineInput}
                         onChange={(e) => setKsDailyDisciplineInput(e.target.value)}
@@ -7666,13 +7694,13 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                         className="w-full p-2.5 rounded-xl border text-xs font-serif outline-none resize-y"
                       />
-                    </div>
-                  </div>
+ </div>
+ </div>
                 )}
 
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <label
+ <div className="space-y-1">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <label
                       htmlFor="easy-section-lines"
                       className="block text-xs font-bold font-serif text-amber-950 dark:text-amber-200"
                     >
@@ -7681,15 +7709,15 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         : isKabirSagarSlot
                         ? 'मुख्य संकलित वाणी / दोहे (वैकल्पिक यदि संवाद भरा हो)'
                         : 'मुख्य वाणी/पाठ *'}{' '}
-                      <span className="font-normal opacity-75">(हर नई लाइन अपने आप अलग पंक्ति बनेगी)</span>
-                    </label>
-                    <div className="flex items-center gap-2 flex-wrap">
+ <span className="font-normal opacity-75">(हर नई लाइन अपने आप अलग पंक्ति बनेगी)</span>
+ </label>
+ <div className="flex items-center gap-2 flex-wrap">
                       {sanitizeFeedback && (
-                        <span className="text-[11px] font-bold font-serif text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 px-2.5 py-1 rounded-lg border border-emerald-500/30">
+ <span className="text-[11px] font-bold font-serif text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 px-2.5 py-1 rounded-lg border border-emerald-500/30">
                           {sanitizeFeedback}
-                        </span>
+ </span>
                       )}
-                      <button
+ <button
                         type="button"
                         onClick={() => {
                           const raw = sectionLinesInput.trim();
@@ -7697,23 +7725,23 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           setSectionLinesInput(applySacredFraming(raw, language).full);
                         }}
                         className="px-2 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-900 dark:text-rose-200 text-[11px] font-bold font-serif cursor-pointer"
-                        title="🌹।। सत्यनाम ।।🌹 व ।। साहेब बंदगी साहेब ।। 🙏 फ़्रेम जोड़ें (बिना दोहराव के)"
+                        title="॥ सत्यनाम ॥ व ॥ साहेब बंदगी साहेब ॥ फ़्रेम जोड़ें (बिना दोहराव के)"
                       >
-                        🌹 मंत्र फ़्रेम
-                      </button>
-                      <button
+                        मंत्र फ़्रेम
+ </button>
+ <button
                         type="button"
                         id="admin-sanitize-text-btn"
                         onClick={handleSanitizeFormText}
                         className="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-600/45 text-amber-950 dark:text-amber-200 text-[11px] font-bold font-serif flex items-center gap-1 transition cursor-pointer shadow-2xs"
                         title="सद्गुरु->सतगुरु, सतनाम->सत्यनाम, साहब->साहेब, विराम चिह्न व दोहराए शब्द स्वतः शुद्ध करें"
                       >
-                        <Sparkles className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300 shrink-0" />
-                        <span>✨ वाणी शुद्ध करें</span>
-                      </button>
-                    </div>
-                  </div>
-                  <textarea
+ <Feather className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300 shrink-0" />
+ <span>वाणी शुद्ध करें</span>
+ </button>
+ </div>
+ </div>
+ <textarea
                     id="easy-section-lines"
                     rows={isKabirSagarSlot ? 3 : 6}
                     value={sectionLinesInput}
@@ -7730,23 +7758,23 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     }}
                     className={`w-full p-3 rounded-xl border text-xs sm:text-sm font-serif leading-relaxed outline-none focus:ring-2 focus:ring-amber-500/40 resize-y ${isKabirSagarSlot ? 'min-h-[90px]' : 'min-h-[160px]'}`}
                   />
-                </div>
+ </div>
 
                 {/* Shabdarth & Chintan Commentary Fields (Bijak, Sakhi Sangrah & Slot #1 Nitnem) */}
                 {(isBijakSlot || isSakhiSangrahSlot || selectedSlotId === 'slot-1-nitnem') && (
-                  <div className="p-3 rounded-xl border border-amber-500/35 bg-amber-500/5 space-y-2.5">
-                    <span className="text-xs font-black font-serif text-[#8B2500] dark:text-amber-200 block">
+ <div className="p-3 rounded-xl border border-amber-500/35 bg-amber-500/5 space-y-2.5">
+ <span className="text-xs font-black font-serif text-[#8B2500] dark:text-amber-200 block">
                       {selectedSlotId === 'slot-1-nitnem'
                         ? '📖 नितनेम गुटका साहेब पावन व्याख्या (शब्दार्थ, चिंतन एवं ऑडियो/मीडिया लिंक)'
                         : isSakhiSangrahSlot
                         ? '📖 साखी संग्रह ५-चरणीय पावन व्याख्या (शब्दार्थ, भावार्थ, चिंतन, आचरण एवं समर्पण प्रार्थना)'
                         : '📖 बीजक ५-चरणीय पावन व्याख्या (१. शब्दार्थ से ५. समर्पण प्रार्थना तक)'}
-                    </span>
-                    <div className="space-y-1">
-                      <label className="block text-[11px] font-bold font-serif text-amber-900 dark:text-amber-300">
+ </span>
+ <div className="space-y-1">
+ <label className="block text-[11px] font-bold font-serif text-amber-900 dark:text-amber-300">
                         १. शब्दार्थ (Word-by-Word Meanings — प्रति पंक्ति: शब्द : अर्थ)
-                      </label>
-                      <textarea
+ </label>
+ <textarea
                         rows={2}
                         value={bijakShabdarthInput}
                         onChange={(e) => setBijakShabdarthInput(e.target.value)}
@@ -7754,12 +7782,12 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                         className="w-full p-2.5 rounded-xl border text-xs font-serif outline-none resize-y"
                       />
-                    </div>
-                    <div className="space-y-1">
-                      <label className="block text-[11px] font-bold font-serif text-blue-900 dark:text-blue-300">
+ </div>
+ <div className="space-y-1">
+ <label className="block text-[11px] font-bold font-serif text-blue-900 dark:text-blue-300">
                         💭 ३. दैनिक चिंतन एवं आत्म-मनन (Daily Self-Reflection)
-                      </label>
-                      <textarea
+ </label>
+ <textarea
                         rows={2}
                         value={bijakChintanInput}
                         onChange={(e) => setBijakChintanInput(e.target.value)}
@@ -7767,12 +7795,12 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                         className="w-full p-2.5 rounded-xl border text-xs font-serif outline-none resize-y"
                       />
-                    </div>
-                    <div className="space-y-1">
-                      <label className="block text-[11px] font-bold font-serif text-emerald-900 dark:text-emerald-300">
+ </div>
+ <div className="space-y-1">
+ <label className="block text-[11px] font-bold font-serif text-emerald-900 dark:text-emerald-300">
                         🌿 ४. व्यावहारिक आचरण एवं जीवन उपयोग (Practical Life Application)
-                      </label>
-                      <textarea
+ </label>
+ <textarea
                         rows={2}
                         value={bijakAcharanaInput}
                         onChange={(e) => setBijakAcharanaInput(e.target.value)}
@@ -7780,12 +7808,12 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                         className="w-full p-2.5 rounded-xl border text-xs font-serif outline-none resize-y"
                       />
-                    </div>
-                    <div className="space-y-1">
-                      <label className="block text-[11px] font-bold font-serif text-purple-900 dark:text-purple-300">
-                        🙏 ५. समर्पण एवं पावन प्रार्थना (Prayer of Surrender)
-                      </label>
-                      <textarea
+ </div>
+ <div className="space-y-1">
+ <label className="block text-[11px] font-bold font-serif text-purple-900 dark:text-purple-300">
+                        ५. समर्पण एवं पावन प्रार्थना (Prayer of Surrender)
+ </label>
+ <textarea
                         rows={2}
                         value={bijakSamarpanInput}
                         onChange={(e) => setBijakSamarpanInput(e.target.value)}
@@ -7793,21 +7821,21 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                         className="w-full p-2.5 rounded-xl border text-xs font-serif outline-none resize-y"
                       />
-                    </div>
-                  </div>
+ </div>
+ </div>
                 )}
 
-                <div className="space-y-1">
-                  <label
+ <div className="space-y-1">
+ <label
                     htmlFor="easy-section-bhavarth"
                     className="block text-xs font-bold font-serif text-amber-950 dark:text-amber-200"
                   >
                     {isBijakSlot || isSakhiSangrahSlot
                       ? '📖 २. भावार्थ (Simple Spiritual Meaning)'
                       : 'सरल भावार्थ एवं जीवन संदेश'}{' '}
-                    <span className="font-normal opacity-75">(Renders inside the Bhavarth card)</span>
-                  </label>
-                  <textarea
+ <span className="font-normal opacity-75">(Renders inside the Bhavarth card)</span>
+ </label>
+ <textarea
                     id="easy-section-bhavarth"
                     rows={3}
                     value={sectionBhavarthInput}
@@ -7820,14 +7848,14 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     }}
                     className="w-full p-3 rounded-xl border text-xs sm:text-sm font-serif leading-relaxed outline-none focus:ring-2 focus:ring-amber-500/40 resize-y min-h-[120px]"
                   />
-                </div>
+ </div>
 
                 {(isKabirSagarSlot || selectedSlotId === 'slot-1-nitnem') && (
-                  <div className="space-y-1">
-                    <label className="block text-xs font-bold font-serif text-amber-950 dark:text-amber-200">
+ <div className="space-y-1">
+ <label className="block text-xs font-bold font-serif text-amber-950 dark:text-amber-200">
                       ਪੰਜਾਬੀ ਸਰਲ ਭਾਵਾਰਥ (Punjabi Bhavarth — Optional, auto-transliterates if empty)
-                    </label>
-                    <textarea
+ </label>
+ <textarea
                       rows={selectedSlotId === 'slot-1-nitnem' ? 3 : 2}
                       value={ksSaralBhavarthPbInput}
                       onChange={(e) => setKsSaralBhavarthPbInput(e.target.value)}
@@ -7835,17 +7863,17 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                       style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
                       className="w-full p-2.5 rounded-xl border text-xs font-serif outline-none resize-y"
                     />
-                  </div>
+ </div>
                 )}
 
-                <div className="space-y-1">
-                  <label
+ <div className="space-y-1">
+ <label
                     htmlFor="easy-section-english"
                     className="block text-xs font-bold font-serif text-amber-950 dark:text-amber-200"
                   >
                     English Translation & Meaning <span className="font-normal opacity-75">(Renders in English Translation box)</span>
-                  </label>
-                  <textarea
+ </label>
+ <textarea
                     id="easy-section-english"
                     rows={2}
                     value={sectionEnglishInput}
@@ -7858,26 +7886,26 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     }}
                     className="w-full p-3 rounded-xl border text-xs sm:text-sm font-serif leading-relaxed outline-none focus:ring-2 focus:ring-amber-500/40 resize-y min-h-[110px]"
                   />
-                </div>
+ </div>
 
                 {(selectedSlotId === 'slot-31-audio-library' ||
                   selectedSlotId === 'slot-32-satsang-video' ||
                   selectedSlotId === 'slot-1-nitnem') && (
-                  <div className="p-3 rounded-xl border border-emerald-500/35 bg-emerald-500/5 space-y-2.5">
-                    <div className="flex items-center gap-1.5 text-xs font-bold font-serif text-emerald-800 dark:text-emerald-300">
+ <div className="p-3 rounded-xl border border-emerald-500/35 bg-emerald-500/5 space-y-2.5">
+ <div className="flex items-center gap-1.5 text-xs font-bold font-serif text-emerald-800 dark:text-emerald-300">
                       {selectedSlotId === 'slot-32-satsang-video' ? (
-                        <Video className="w-3.5 h-3.5 shrink-0" />
+ <Video className="w-3.5 h-3.5 shrink-0" />
                       ) : (
-                        <Music className="w-3.5 h-3.5 shrink-0" />
+ <Music className="w-3.5 h-3.5 shrink-0" />
                       )}
-                      <span>
+ <span>
                         {selectedSlotId === 'slot-32-satsang-video'
                           ? 'स्लॉट #32 पावन सत्संग वीडियो जोड़ें (.mp4 / .webm फ़ोन से अपलोड)'
                           : 'स्लॉट #31 ऑडियो भजन जोड़ें (.mp3 / .wav फ़ोन से अपलोड)'}
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                      <input
+ </span>
+ </div>
+ <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+ <input
                         type="text"
                         value={sectionAudioArtistInput}
                         onChange={(e) => setSectionAudioArtistInput(e.target.value)}
@@ -7889,7 +7917,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         }}
                         className="px-2.5 py-2 rounded-lg border text-xs font-serif outline-none"
                       />
-                      <select
+ <select
                         value={sectionAudioCategoryInput}
                         onChange={(e) => setSectionAudioCategoryInput(e.target.value as 'satsang' | 'granth' | 'bhajan')}
                         style={{
@@ -7899,11 +7927,11 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         }}
                         className="px-2.5 py-2 rounded-lg border text-xs font-serif font-bold outline-none cursor-pointer"
                       >
-                        <option value="satsang">सत्संग / प्रवचन</option>
-                        <option value="granth">ग्रंथ पाठ</option>
-                        <option value="bhajan">भजन / आरती</option>
-                      </select>
-                      <input
+ <option value="satsang">सत्संग / प्रवचन</option>
+ <option value="granth">ग्रंथ पाठ</option>
+ <option value="bhajan">भजन / आरती</option>
+ </select>
+ <input
                         type="text"
                         value={sectionAudioDurationInput}
                         onChange={(e) => setSectionAudioDurationInput(e.target.value)}
@@ -7915,25 +7943,25 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         }}
                         className="px-2.5 py-2 rounded-lg border text-xs font-mono outline-none"
                       />
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 items-center">
-                      <label className="min-h-[44px] flex items-center justify-center gap-2 px-3 py-2 rounded-xl border-2 border-dashed border-emerald-600/60 bg-emerald-700 hover:bg-emerald-800 text-white cursor-pointer text-xs font-bold font-serif shadow-xs transition">
-                        <Upload className="w-4 h-4 shrink-0" />
-                        <span className="truncate">
+ </div>
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 items-center">
+ <label className="min-h-[44px] flex items-center justify-center gap-2 px-3 py-2 rounded-xl border-2 border-dashed border-emerald-600/60 bg-emerald-700 hover:bg-emerald-800 text-white cursor-pointer text-xs font-bold font-serif shadow-xs transition">
+ <Upload className="w-4 h-4 shrink-0" />
+ <span className="truncate">
                           {isPinningSlotAudio
                             ? 'ऑफ़लाइन सहेजा जा रहा है...'
                             : '📁 फ़ोन/डिवाइस से फ़ाइल चुनें (Upload Offline File)'}
-                        </span>
-                        <input
+ </span>
+ <input
                           type="file"
                           accept="image/*,audio/*,video/*"
                           className="hidden"
                           onChange={handleSlotAudioFileSelected}
                         />
-                      </label>
-                      <div className="flex items-center gap-1.5">
-                        <Link2 className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-300 shrink-0" />
-                        <input
+ </label>
+ <div className="flex items-center gap-1.5">
+ <Link2 className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-300 shrink-0" />
+ <input
                           type="text"
                           value={sectionAudioUrlInput}
                           onChange={(e) => setSectionAudioUrlInput(e.target.value)}
@@ -7945,43 +7973,43 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           }}
                           className="w-full min-h-[44px] px-2.5 py-2 rounded-lg border text-xs font-mono outline-none"
                         />
-                      </div>
-                    </div>
-                  </div>
+ </div>
+ </div>
+ </div>
                 )}
 
-                <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
-                  <button
+ <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
+ <button
                     type="submit"
                     disabled={isSaving}
                     className="min-h-[42px] px-5 py-2 rounded-xl bg-[#8B2500] hover:bg-amber-700 text-white text-xs sm:text-sm font-bold font-serif flex items-center gap-1.5 shadow-sm transition cursor-pointer disabled:opacity-50"
                   >
                     {editingIndex !== null || editingId ? (
-                      <>
-                        <Save className="w-4 h-4 shrink-0" />
-                        <span>{isSaving ? 'सहेजा जा रहा है...' : 'बदलाव सहेजें'}</span>
-                      </>
+ <>
+ <Save className="w-4 h-4 shrink-0" />
+ <span>{isSaving ? 'सहेजा जा रहा है...' : 'बदलाव सहेजें'}</span>
+ </>
                     ) : (
-                      <>
-                        <Plus className="w-4 h-4 shrink-0" />
-                        <span>{isSaving ? 'जोड़ा जा रहा है...' : '+ नया खंड जोड़ें'}</span>
-                      </>
+ <>
+ <Plus className="w-4 h-4 shrink-0" />
+ <span>{isSaving ? 'जोड़ा जा रहा है...' : '+ नया खंड जोड़ें'}</span>
+ </>
                     )}
-                  </button>
-                </div>
-              </form>
+ </button>
+ </div>
+ </form>
 
               {/* Unified Saved + Built-in Slot Manager List */}
-              <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <h4
+ <div className="space-y-3">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <h4
                     style={{ color: theme.sacredMaroon }}
                     className="text-xs sm:text-sm font-black font-serif"
                   >
                     स्लॉट #{selectedSlotMeta.slotNumber} — जोड़े गए ({itemsList.length}) + मूल पाठ ({displayedBuiltinUnifiedItems.length})
-                  </h4>
+ </h4>
 
-                  <input
+ <input
                     type="text"
                     value={itemSearchQuery}
                     onChange={(e) => {
@@ -7996,16 +8024,16 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     }}
                     className="px-3 py-1.5 rounded-xl border text-xs font-serif outline-none min-w-[180px]"
                   />
-                </div>
+ </div>
 
                 {/* Nitnem Section Filter Pills + 1-Click Duplicate Cleanup */}
                 {selectedSlotId === 'slot-1-nitnem' && (
-                  <div className="p-3 rounded-xl border border-amber-500/30 bg-amber-500/5 space-y-2">
-                    <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <p className="text-xs font-bold font-serif text-amber-900 dark:text-amber-200">
+ <div className="p-3 rounded-xl border border-amber-500/30 bg-amber-500/5 space-y-2">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <p className="text-xs font-bold font-serif text-amber-900 dark:text-amber-200">
                         नितनेम खंड फ़िल्टर (Filter by Section) — {itemsList.length} सेव्ड अध्याय:
-                      </p>
-                      <button
+ </p>
+ <button
                         type="button"
                         onClick={handleRemoveNitnemDuplicates}
                         disabled={isSaving || itemsList.length === 0}
@@ -8015,15 +8043,15 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                             : 'bg-white/90 dark:bg-zinc-900 border-amber-500/45 text-amber-950 dark:text-amber-200 hover:bg-amber-500/15'
                         }`}
                       >
-                        <span>🧹 डुप्लिकेट हटाएं (Remove Duplicate Entries)</span>
+ <span>🧹 डुप्लिकेट हटाएं (Remove Duplicate Entries)</span>
                         {nitnemDuplicateInfo.removedCount > 0 && (
-                          <span className="px-1.5 py-0.5 rounded-md bg-white/25 text-[10px] font-mono">
+ <span className="px-1.5 py-0.5 rounded-md bg-white/25 text-[10px] font-mono">
                             {itemsList.length} → {nitnemDuplicateInfo.cleaned.length}
-                          </span>
+ </span>
                         )}
-                      </button>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
+ </button>
+ </div>
+ <div className="flex flex-wrap gap-1.5">
                       {[
                         { id: 'all', label: 'सभी खण्ड (All)' },
                         { id: 'prabhat-path', label: '१. प्रभात' },
@@ -8034,7 +8062,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                         { id: 'barahmasi', label: '६. बारहमासी' },
                         { id: 'teesa-yantra', label: '७. तीसा यंत्र' },
                       ].map((tab) => (
-                        <button
+ <button
                           key={tab.id}
                           type="button"
                           onClick={() => {
@@ -8051,46 +8079,46 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           }`}
                         >
                           {tab.label}
-                        </button>
+ </button>
                       ))}
-                    </div>
-                  </div>
+ </div>
+ </div>
                 )}
 
                 {visibleDeletedIds.length > 0 && (
-                  <div className="p-2.5 rounded-xl border border-amber-500/40 bg-amber-500/10 flex flex-wrap items-center gap-1.5 text-[11px] font-serif">
-                    <span className="font-bold text-amber-900 dark:text-amber-200">
+ <div className="p-2.5 rounded-xl border border-amber-500/40 bg-amber-500/10 flex flex-wrap items-center gap-1.5 text-[11px] font-serif">
+ <span className="font-bold text-amber-900 dark:text-amber-200">
                       हटाए गए मूल पाठ ({visibleDeletedIds.length}):
-                    </span>
+ </span>
                     {visibleDeletedIds.slice(0, 6).map((delId) => (
-                      <button
+ <button
                         key={delId}
                         type="button"
                         onClick={() => handleRestoreAnyBuiltinItem(delId)}
                         className="px-2 py-0.5 rounded-lg bg-white/80 dark:bg-zinc-900 border border-amber-500/40 text-amber-900 dark:text-amber-200 font-bold cursor-pointer hover:bg-amber-500/20"
                       >
                         ↺ {formatDeletionTombstoneLabel(delId)} बहाल करें
-                      </button>
+ </button>
                     ))}
-                  </div>
+ </div>
                 )}
 
                 {displayedItemsList.length === 0 && displayedBuiltinUnifiedItems.length === 0 ? (
-                  <div className="p-6 text-center rounded-2xl border border-dashed border-amber-500/35 space-y-2">
-                    <BookOpen className="w-8 h-8 mx-auto text-amber-600 opacity-60" />
-                    <p className="text-xs font-serif opacity-80">
+ <div className="p-6 text-center rounded-2xl border border-dashed border-amber-500/35 space-y-2">
+ <BookOpen className="w-8 h-8 mx-auto text-amber-600 opacity-60" />
+ <p className="text-xs font-serif opacity-80">
                       {itemsList.length === 0 && unifiedSlotItems.length === 0
                         ? 'इस स्लॉट में अभी कोई पाठ नहीं है। ऊपर दिए गए बॉक्स में शीर्षक व वाणी लिखकर "+ नया खंड जोड़ें" दबाएं।'
                         : 'इस खोज या फ़िल्टर में कोई पाठ नहीं मिला।'}
-                    </p>
-                  </div>
+ </p>
+ </div>
                 ) : (
-                  <div className="space-y-3">
+ <div className="space-y-3">
                     {displayedItemsList.length > 0 && (
-                      <div className="space-y-2.5">
-                        <p className="text-[11px] font-bold font-serif text-emerald-800 dark:text-emerald-300">
+ <div className="space-y-2.5">
+ <p className="text-[11px] font-bold font-serif text-emerald-800 dark:text-emerald-300">
                           प्रशासक द्वारा जोड़े गए पाठ ({displayedItemsList.length}):
-                        </p>
+ </p>
                         {displayedItemsList.map((item, filteredIdx) => {
                           const realIdx = itemsList.indexOf(item);
                           const parentInfo = selectedSlotId === 'slot-1-nitnem' ? getNitnemParentInfo(item) : null;
@@ -8099,7 +8127,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                               ? item.compositeKey || getNitnemCompositeKey(parentInfo.scope, item.title)
                               : null;
                           return (
-                            <div
+ <div
                               key={compositeKeyLabel || item.id || `${item.title}-${realIdx}`}
                               style={{
                                 backgroundColor: editingIndex === realIdx ? (isDarkMode ? '#241B12' : '#FFFBEB') : theme.cardBg,
@@ -8107,18 +8135,18 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                               }}
                               className="p-3.5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs transition"
                             >
-                              <div className="space-y-1 min-w-0 flex-1">
+ <div className="space-y-1 min-w-0 flex-1">
                                 {parentInfo && (
-                                  <div className="mb-1 flex flex-wrap items-center gap-1.5">
-                                    <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold font-serif bg-amber-600/20 text-amber-900 dark:text-amber-200 border border-amber-600/30">
+ <div className="mb-1 flex flex-wrap items-center gap-1.5">
+ <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold font-serif bg-amber-600/20 text-amber-900 dark:text-amber-200 border border-amber-600/30">
                                       {parentInfo.hi}
-                                    </span>
+ </span>
                                     {compositeKeyLabel && (
-                                      <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-mono bg-stone-500/10 text-stone-700 dark:text-stone-300 border border-stone-500/20">
+ <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-mono bg-stone-500/10 text-stone-700 dark:text-stone-300 border border-stone-500/20">
                                         {compositeKeyLabel}
-                                      </span>
+ </span>
                                     )}
-                                  </div>
+ </div>
                                 )}
                                 {isSakhiSangrahSlot && (() => {
                                   const matchedAngIdx = item.sectionId
@@ -8127,33 +8155,33 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                                   const angIdx = matchedAngIdx >= 0 ? matchedAngIdx : 0;
                                   const angMeta = SAKHI_SANGRAH_ANG_METADATA[angIdx];
                                   return (
-                                    <div className="mb-1 flex flex-wrap items-center gap-1.5">
-                                      <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold font-serif bg-amber-600/20 text-amber-900 dark:text-amber-200 border border-amber-600/30">
+ <div className="mb-1 flex flex-wrap items-center gap-1.5">
+ <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold font-serif bg-amber-600/20 text-amber-900 dark:text-amber-200 border border-amber-600/30">
                                         अंग #{angIdx + 1}: {angMeta.title.hi}
-                                      </span>
-                                    </div>
+ </span>
+ </div>
                                   );
                                 })()}
-                                <div className="flex items-center gap-2 flex-wrap">
-                                  <span className="px-2 py-0.5 rounded text-[11px] font-black bg-[#8B2500] text-white shrink-0">
+ <div className="flex items-center gap-2 flex-wrap">
+ <span className="px-2 py-0.5 rounded text-[11px] font-black bg-[#8B2500] text-white shrink-0">
                                     #{filteredIdx + 1}
-                                  </span>
-                                  <h5 className="font-serif font-bold text-xs sm:text-sm text-amber-950 dark:text-amber-100">
+ </span>
+ <h5 className="font-serif font-bold text-xs sm:text-sm text-amber-950 dark:text-amber-100">
                                     {item.title}
-                                  </h5>
-                                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 shrink-0">
+ </h5>
+ <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 shrink-0">
                                     {item.lines.length} पंक्तियाँ
-                                  </span>
-                                </div>
+ </span>
+ </div>
                                 {item.lines.length > 0 && (
-                                  <p className="text-xs font-serif opacity-80 line-clamp-2 leading-relaxed">
+ <p className="text-xs font-serif opacity-80 line-clamp-2 leading-relaxed">
                                     {item.lines.slice(0, 2).join(' · ')}
-                                  </p>
+ </p>
                                 )}
-                              </div>
+ </div>
 
-                              <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                                <input
+ <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+ <input
                                   type="number"
                                   min={1}
                                   title="क्रम संख्या बदलें (Edit Order #)"
@@ -8172,55 +8200,55 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                                   }}
                                   className="w-12 h-8 px-1.5 rounded-lg border text-xs font-mono font-bold text-center outline-none"
                                 />
-                                <button
+ <button
                                   type="button"
                                   disabled={realIdx === 0 || isSaving}
                                   onClick={() => handleMoveLoadedItem(realIdx, -1)}
                                   title="ऊपर ले जाएं (Move Up)"
                                   className="min-h-[34px] w-8 rounded-lg border border-amber-500/35 hover:bg-amber-500/15 flex items-center justify-center cursor-pointer disabled:opacity-35"
                                 >
-                                  <ArrowUp className="w-3.5 h-3.5" />
-                                </button>
-                                <button
+ <ArrowUp className="w-3.5 h-3.5" />
+ </button>
+ <button
                                   type="button"
                                   disabled={realIdx === itemsList.length - 1 || isSaving}
                                   onClick={() => handleMoveLoadedItem(realIdx, 1)}
                                   title="नीचे ले जाएं (Move Down)"
                                   className="min-h-[34px] w-8 rounded-lg border border-amber-500/35 hover:bg-amber-500/15 flex items-center justify-center cursor-pointer disabled:opacity-35"
                                 >
-                                  <ArrowDown className="w-3.5 h-3.5" />
-                                </button>
-                                <button
+ <ArrowDown className="w-3.5 h-3.5" />
+ </button>
+ <button
                                   type="button"
                                   onClick={() => handleEditLoadedItem(realIdx)}
                                   className="min-h-[36px] px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-600/35 text-amber-950 dark:text-amber-200 text-xs font-bold font-serif flex items-center gap-1.5 transition cursor-pointer"
                                 >
-                                  <Edit2 className="w-3.5 h-3.5" />
-                                  <span>✏️ संपादित करें</span>
-                                </button>
-                                <button
+ <Edit2 className="w-3.5 h-3.5" />
+ <span>✏️ संपादित करें</span>
+ </button>
+ <button
                                   type="button"
                                   onClick={() => handleDeleteLoadedItem(realIdx)}
                                   disabled={isSaving}
                                   className="min-h-[36px] px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-600/30 text-red-700 dark:text-red-300 text-xs font-bold font-serif flex items-center gap-1.5 transition cursor-pointer disabled:opacity-50"
                                 >
-                                  <Trash2 className="w-3.5 h-3.5" />
-                                  <span>🗑️ हटाएं</span>
-                                </button>
-                              </div>
-                            </div>
+ <Trash2 className="w-3.5 h-3.5" />
+ <span>🗑️ हटाएं</span>
+ </button>
+ </div>
+ </div>
                           );
                         })}
-                      </div>
+ </div>
                     )}
 
                     {/* Always-Visible Built-in Preloaded Items for Full Edit / Delete / Restore */}
                     {displayedBuiltinUnifiedItems.length > 0 && (
-                      <div className="p-3.5 rounded-2xl border border-amber-500/30 bg-amber-500/5 space-y-2.5">
-                        <p className="text-xs font-bold font-serif text-amber-900 dark:text-amber-200">
+ <div className="p-3.5 rounded-2xl border border-amber-500/30 bg-amber-500/5 space-y-2.5">
+ <p className="text-xs font-bold font-serif text-amber-900 dark:text-amber-200">
                           ऐप में पहले से लोड मूल पाठ ({displayedBuiltinUnifiedItems.length}) — किसी भी पाठ को संपादित या हटाएं:
-                        </p>
-                        <div className="space-y-2 max-h-96 overflow-y-auto pr-1">
+ </p>
+ <div className="space-y-2 max-h-96 overflow-y-auto pr-1">
                           {displayedBuiltinUnifiedItems.slice(0, visibleUnifiedCount).map((bItem, bIdx) => {
                             const isOverridden = Boolean(slotOverrides[bItem.id]);
                             const isEditingThis = editingBuiltinSource && editingId === bItem.id;
@@ -8235,7 +8263,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                                   })
                                 : null;
                             return (
-                              <div
+ <div
                                 key={bItem.compositeKey || bItem.id || bIdx}
                                 style={{
                                   backgroundColor: isEditingThis ? (isDarkMode ? '#241B12' : '#FFFBEB') : theme.cardBg,
@@ -8243,14 +8271,14 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                                 }}
                                 className="p-2.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                               >
-                                <div className="min-w-0 flex-1">
-                                  <div className="flex items-center gap-1.5 flex-wrap mb-0.5">
+ <div className="min-w-0 flex-1">
+ <div className="flex items-center gap-1.5 flex-wrap mb-0.5">
                                     {bParent && (
-                                      <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold font-serif bg-amber-600/15 text-amber-900 dark:text-amber-200">
+ <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold font-serif bg-amber-600/15 text-amber-900 dark:text-amber-200">
                                         {bParent.hi}
-                                      </span>
+ </span>
                                     )}
-                                    <span
+ <span
                                       className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                                         isOverridden
                                           ? 'bg-blue-500/15 text-blue-800 dark:text-blue-200 border border-blue-500/30'
@@ -8258,94 +8286,94 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                                       }`}
                                     >
                                       {isOverridden ? 'संपादित मूल पाठ' : 'मूल पाठ'}
-                                    </span>
-                                  </div>
-                                  <p className="text-xs font-bold font-serif truncate">{bItem.title.hi}</p>
-                                  <p className="text-[11px] font-serif opacity-75 truncate">
+ </span>
+ </div>
+ <p className="text-xs font-bold font-serif truncate">{bItem.title.hi}</p>
+ <p className="text-[11px] font-serif opacity-75 truncate">
                                     {bItem.lines.hi.length > 0
                                       ? bItem.lines.hi.slice(0, 2).join(' · ')
                                       : 'पाठ संपादन हेतु उपलब्ध'}
-                                  </p>
-                                </div>
-                                <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                                  <button
+ </p>
+ </div>
+ <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+ <button
                                     type="button"
                                     onClick={() => handleEditUnifiedBuiltinItem(bItem)}
                                     className="min-h-[34px] px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-600/35 text-amber-950 dark:text-amber-200 text-xs font-bold font-serif flex items-center gap-1 cursor-pointer"
                                   >
-                                    <Edit2 className="w-3 h-3" />
-                                    <span>✏️ संपादित करें</span>
-                                  </button>
+ <Edit2 className="w-3 h-3" />
+ <span>✏️ संपादित करें</span>
+ </button>
                                   {isOverridden && (
-                                    <button
+ <button
                                       type="button"
                                       onClick={() => handleRestoreAnyBuiltinItem(bItem.id)}
                                       disabled={isSaving}
                                       className="min-h-[34px] px-2.5 py-1 rounded-lg bg-stone-500/10 hover:bg-stone-500/20 border border-stone-500/30 text-xs font-bold font-serif cursor-pointer"
                                     >
                                       ↺ बहाल करें
-                                    </button>
+ </button>
                                   )}
-                                  <button
+ <button
                                     type="button"
                                     onClick={() => handleDeleteAnyBuiltinItem(bItem.id, bItem.title.hi)}
                                     disabled={isSaving}
                                     className="min-h-[34px] px-2.5 py-1 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-600/30 text-red-700 dark:text-red-300 text-xs font-bold font-serif flex items-center gap-1 cursor-pointer"
                                   >
-                                    <Trash2 className="w-3 h-3" />
-                                    <span>🗑️ हटाएं</span>
-                                  </button>
-                                </div>
-                              </div>
+ <Trash2 className="w-3 h-3" />
+ <span>🗑️ हटाएं</span>
+ </button>
+ </div>
+ </div>
                             );
                           })}
-                        </div>
+ </div>
                         {displayedBuiltinUnifiedItems.length > visibleUnifiedCount && (
-                          <div className="text-center pt-1">
-                            <button
+ <div className="text-center pt-1">
+ <button
                               type="button"
                               onClick={() => setVisibleUnifiedCount((prev) => prev + 40)}
                               className="px-4 py-1.5 rounded-xl border border-amber-600/40 bg-amber-500/15 text-xs font-bold font-serif cursor-pointer"
                             >
                               +40 और दिखाएं (शेष {displayedBuiltinUnifiedItems.length - visibleUnifiedCount})
-                            </button>
-                          </div>
+ </button>
+ </div>
                         )}
-                      </div>
+ </div>
                     )}
-                  </div>
+ </div>
                 )}
-              </div>
-            </div>
+ </div>
+ </div>
           ) : (
             /* Secondary Advanced JSON Mode preserving [ { "title": "...", "lines": ["..."] } ] */
-            <div className="space-y-2">
-              <div className="flex items-center justify-between gap-2 flex-wrap">
-                <label
+ <div className="space-y-2">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <label
                   style={{ color: theme.sacredMaroon }}
                   className="text-xs sm:text-sm font-bold font-serif flex items-center gap-1.5"
                 >
-                  <FileJson className="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0" />
-                  <span>JSON कोड मोड — संरचना: [ &#123; "title": "...", "lines": ["..."] &#125; ]</span>
-                </label>
-                <div className="flex items-center gap-2 flex-wrap">
+ <FileJson className="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0" />
+ <span>JSON कोड मोड — संरचना: [ &#123; "title": "...", "lines": ["..."] &#125; ]</span>
+ </label>
+ <div className="flex items-center gap-2 flex-wrap">
                   {sanitizeFeedback && (
-                    <span className="text-[11px] font-bold font-serif text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 px-2.5 py-1 rounded-lg border border-emerald-500/30">
+ <span className="text-[11px] font-bold font-serif text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 px-2.5 py-1 rounded-lg border border-emerald-500/30">
                       {sanitizeFeedback}
-                    </span>
+ </span>
                   )}
-                  <button
+ <button
                     type="button"
                     onClick={handleSanitizeFormText}
                     className="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-600/45 text-amber-950 dark:text-amber-200 text-[11px] font-bold font-serif flex items-center gap-1 transition cursor-pointer shadow-2xs"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300 shrink-0" />
-                    <span>✨ वाणी शुद्ध करें</span>
-                  </button>
-                </div>
-              </div>
+ <Feather className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300 shrink-0" />
+ <span>वाणी शुद्ध करें</span>
+ </button>
+ </div>
+ </div>
 
-              <textarea
+ <textarea
                 value={jsonInput}
                 onChange={(e) => {
                   setJsonInput(e.target.value);
@@ -8360,7 +8388,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                 }}
                 rows={11}
                 spellCheck={false}
-                placeholder={'[\n  {\n    "title": "१. प्रभात (प्रातः) पाठ",\n    "lines": ["साहेब बंदगी साहेब", "सत्यनाम सिमरन"]\n  }\n]'}
+                placeholder={'[\n  {\n "title": "१. प्रभात (प्रातः) पाठ",\n "lines": ["साहेब बंदगी साहेब", "सत्यनाम सिमरन"]\n  }\n]'}
                 style={{
                   backgroundColor: isDarkMode ? '#110E0B' : '#FFFDF8',
                   borderColor: !jsonInput.trim() || validation.valid ? '#16A34A' : '#DC2626',
@@ -8371,38 +8399,38 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
 
               {jsonInput.trim() && (
                 validation.valid ? (
-                  <div className="p-2.5 rounded-xl border border-emerald-600/35 bg-emerald-500/10 text-emerald-900 dark:text-emerald-200 text-xs font-bold font-serif flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>{validation.summaryHi}</span>
-                  </div>
+ <div className="p-2.5 rounded-xl border border-emerald-600/35 bg-emerald-500/10 text-emerald-900 dark:text-emerald-200 text-xs font-bold font-serif flex items-center gap-2">
+ <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+ <span>{validation.summaryHi}</span>
+ </div>
                 ) : (
-                  <div className="p-2.5 rounded-xl border border-red-600/40 bg-red-500/10 text-red-900 dark:text-red-200 text-xs font-bold font-serif flex items-center gap-2">
-                    <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
-                    <span>{validation.errorHi || 'अमान्य JSON प्रारूप'}</span>
-                  </div>
+ <div className="p-2.5 rounded-xl border border-red-600/40 bg-red-500/10 text-red-900 dark:text-red-200 text-xs font-bold font-serif flex items-center gap-2">
+ <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
+ <span>{validation.errorHi || 'अमान्य JSON प्रारूप'}</span>
+ </div>
                 )
               )}
-            </div>
+ </div>
           )}
 
           {/* Purge Confirm Prompt */}
           {showPurgeConfirm && (
-            <div className="p-3.5 rounded-xl border border-red-600/50 bg-red-500/10 space-y-3">
-              <div className="flex items-start gap-2.5">
-                <AlertTriangle className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
-                <p className="text-xs sm:text-sm font-bold font-serif text-red-900 dark:text-red-200">
+ <div className="p-3.5 rounded-xl border border-red-600/50 bg-red-500/10 space-y-3">
+ <div className="flex items-start gap-2.5">
+ <AlertTriangle className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
+ <p className="text-xs sm:text-sm font-bold font-serif text-red-900 dark:text-red-200">
                   क्या आप वाकई सभी {totalSlots} स्लॉट्स का कस्टम डेटा हटाना चाहते हैं? (मूल अंतर्निहित ग्रंथ सुरक्षित रहेंगे)
-                </p>
-              </div>
-              <div className="flex items-center justify-end gap-2">
-                <button
+ </p>
+ </div>
+ <div className="flex items-center justify-end gap-2">
+ <button
                   type="button"
                   onClick={() => setShowPurgeConfirm(false)}
                   className="px-3 py-1.5 rounded-xl border text-xs font-bold font-serif cursor-pointer"
                 >
                   रद्द करें
-                </button>
-                <button
+ </button>
+ <button
                   type="button"
                   onClick={async () => {
                     setIsSaving(true);
@@ -8420,28 +8448,28 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                   className="px-4 py-1.5 rounded-xl bg-red-600 text-white text-xs font-bold font-serif cursor-pointer"
                 >
                   हाँ, सभी रिक्त करें
-                </button>
-              </div>
-            </div>
+ </button>
+ </div>
+ </div>
           )}
 
           {/* Action Buttons inside scrollable content flow at bottom (no mobile keyboard squishing) */}
           {cmsMode !== 'video_studio' && (
-            <div
+ <div
               style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.cardBorder }}
               className="p-3.5 sm:p-4 rounded-2xl border flex flex-wrap items-center justify-between gap-3 mt-6 mb-2"
             >
-              <button
+ <button
                 type="button"
                 onClick={() => setShowPurgeConfirm(true)}
                 className="min-h-[40px] px-3.5 py-2 rounded-xl border border-red-600/45 bg-red-500/10 text-red-800 dark:text-red-300 text-xs font-bold font-serif hover:bg-red-500/20 transition cursor-pointer flex items-center gap-1.5"
               >
-                <Trash2 className="w-4 h-4 shrink-0" />
-                <span>सभी स्लॉट्स रीसेट करें</span>
-              </button>
+ <Trash2 className="w-4 h-4 shrink-0" />
+ <span>सभी स्लॉट्स रीसेट करें</span>
+ </button>
 
-              <div className="flex flex-wrap items-center gap-2">
-                <button
+ <div className="flex flex-wrap items-center gap-2">
+ <button
                   type="button"
                   disabled={isPublishingGitHub}
                   onClick={async () => {
@@ -8474,32 +8502,32 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                   className="min-h-[42px] px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold font-serif flex items-center gap-2 shadow-md transition cursor-pointer disabled:opacity-50"
                 >
                   {isPublishingGitHub ? (
-                    <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+ <Loader2 className="w-4 h-4 animate-spin shrink-0" />
                   ) : (
-                    <Github className="w-4 h-4 shrink-0" />
+ <Github className="w-4 h-4 shrink-0" />
                   )}
-                  <span>{isPublishingGitHub ? 'Publishing...' : 'Publish to GitHub'}</span>
-                </button>
+ <span>{isPublishingGitHub ? 'Publishing...' : 'Publish to GitHub'}</span>
+ </button>
 
-                <button
+ <button
                   type="button"
                   disabled={isSaving || (cmsMode === 'raw' && Boolean(jsonInput.trim()) && !validation.valid)}
                   onClick={handleInject}
                   className="min-h-[42px] px-6 py-2.5 rounded-xl bg-[#8B2500] hover:bg-amber-700 text-white text-xs sm:text-sm font-bold font-serif flex items-center gap-2 shadow-md transition cursor-pointer disabled:opacity-50"
                 >
-                  <Save className="w-4 h-4 shrink-0" />
-                  <span>{isSaving ? 'सहेजा जा रहा है...' : '💾 ऐप में सेव व लागू करें'}</span>
-                </button>
-              </div>
-            </div>
+ <Save className="w-4 h-4 shrink-0" />
+ <span>{isSaving ? 'सहेजा जा रहा है...' : '💾 ऐप में सेव व लागू करें'}</span>
+ </button>
+ </div>
+ </div>
           )}
-          </>
+ </>
           )}
-          </>
+ </>
           )}
-        </div>
-      </div>
-    </div>
+ </div>
+ </div>
+ </div>
   );
 
   if (typeof document !== 'undefined' && document.body) {

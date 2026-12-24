@@ -614,9 +614,9 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
     const wordBreakdown = sakhiItem.wordMeanings[language] || sakhiItem.wordMeanings.hi || [];
 
     return (
-      <div className="space-y-2 relative">
+ <div className="space-y-2 relative">
         {isMainActive && focusRuler && (
-          <div 
+ <div 
             style={{ backgroundColor: rc.accentLight, borderColor: rc.accent }}
             className="absolute left-1 right-1 h-12 top-1/2 -translate-y-1/2 pointer-events-none rounded border-y border-dashed opacity-35 animate-pulse z-0"
           />
@@ -625,7 +625,7 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
         {lines.map((line, lIdx) => {
           const words = line.split(/(\s+)/);
           return (
-            <div key={lIdx} className="flex flex-wrap justify-center items-center gap-y-1 relative z-10">
+ <div key={lIdx} className="flex flex-wrap justify-center items-center gap-y-1 relative z-10">
               {words.map((word, wIdx) => {
                 const cleanWord = word.trim().replace(/[।॥,.\s]/g, '');
                 const glossaryKey = cleanWord 
@@ -637,7 +637,7 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
 
                 if (glossaryKey) {
                   return (
-                    <button
+ <button
                       type="button"
                       key={wIdx}
                       onClick={(e) => {
@@ -651,20 +651,20 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
                       className="cursor-pointer font-serif font-black border-b-2 border-dashed hover:opacity-80 transition px-0.5 rounded-sm hover:bg-amber-500/10 inline-block focus:outline-none focus:ring-1 focus:ring-amber-400"
                     >
                       {word}
-                    </button>
+ </button>
                   );
                 }
 
                 return (
-                  <span key={wIdx} style={{ color: rc.maroon }} className="font-serif font-bold inline-block">
+ <span key={wIdx} style={{ color: rc.maroon }} className="font-serif font-bold inline-block">
                     {word}
-                  </span>
+ </span>
                 );
               })}
-            </div>
+ </div>
           );
         })}
-      </div>
+ </div>
     );
   };
 
@@ -734,7 +734,7 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
   const fl = fLabels[language] || fLabels.hi;
 
   return (
-    <div
+ <div
       id="akhand-path-container"
       style={{
         backgroundColor: rc.cardBg,
@@ -744,7 +744,7 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
       className="rounded-2xl border shadow-xl overflow-hidden flex flex-col transition-all duration-300 relative mx-auto w-full max-w-7xl"
     >
       {/* Akhand Path Header Controls */}
-      <div
+ <div
         style={{
           backgroundColor: rc.bg,
           borderColor: rc.border,
@@ -752,41 +752,41 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
         className="p-4 sm:p-5 border-b space-y-4 relative z-20 backdrop-blur-md shadow-xs"
       >
         {/* Top Header Row with Title, Primary Actions & Explicit Close Button */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex-1 min-w-[240px]">
-            <div className="flex items-center gap-2.5 flex-wrap">
-              <span
+ <div className="flex flex-wrap items-center justify-between gap-3">
+ <div className="flex-1 min-w-[240px]">
+ <div className="flex items-center gap-2.5 flex-wrap">
+ <span
                 style={{ backgroundColor: rc.accentLight, color: rc.maroon, borderColor: rc.borderOrnament }}
                 className="px-2.5 py-0.5 rounded-lg border text-[11px] font-mono font-black tracking-wide shrink-0"
               >
                 {language === 'pb' ? 'ਸਲਾਟ #15' : language === 'hi' ? 'स्लॉट #15' : 'Slot #15'}
-              </span>
-              <h2 className="text-xl sm:text-2xl font-bold font-serif" style={{ color: rc.text }}>
+ </span>
+ <h2 className="text-xl sm:text-2xl font-bold font-serif" style={{ color: rc.text }}>
                 {t.akhandPathTitle}
-              </h2>
-            </div>
-            <p style={{ color: rc.textSecondary }} className="text-xs sm:text-sm leading-relaxed mt-1">
+ </h2>
+ </div>
+ <p style={{ color: rc.textSecondary }} className="text-xs sm:text-sm leading-relaxed mt-1">
               {t.akhandPathSubtitle}
-            </p>
-          </div>
+ </p>
+ </div>
 
-        </div>
+ </div>
 
         {/* Transient Refresh / Action Notification Toast */}
         {refreshToast && (
-          <div
+ <div
             style={{ backgroundColor: rc.stepActive, borderColor: rc.accent, color: rc.maroon }}
             className="py-1.5 px-3 rounded-lg border text-xs font-semibold text-center animate-fadeIn shadow-xs flex items-center justify-center gap-2"
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-600 animate-pulse" />
-            <span>{refreshToast}</span>
-          </div>
+ <Sparkles className="w-3.5 h-3.5 text-amber-600 animate-pulse" />
+ <span>{refreshToast}</span>
+ </div>
         )}
-      </div>
+ </div>
 
       {/* Fixed Moveable Top Bar Controls for Akhand Path (Slot #15) */}
-      <MasterTopbarPortal>
-        <button
+ <MasterTopbarPortal>
+ <button
           id="toggle-akhand-path-btn"
           type="button"
           onClick={handleTogglePlay}
@@ -797,36 +797,36 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
           }`}
         >
           {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-          <span>{isPlaying ? t.pauseRecitation : t.playRecitation}</span>
-        </button>
+ <span>{isPlaying ? t.pauseRecitation : t.playRecitation}</span>
+ </button>
 
         {isPlaying && (
-          <button
+ <button
             id="stop-voice-akhand-path-btn"
             type="button"
             onClick={handleStopVoice}
             className="px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border border-red-400/60 bg-red-600/90 text-white transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1"
           >
-            <VolumeX className="w-3.5 h-3.5" />
-            <span>{language === 'hi' ? 'रोकें' : language === 'pb' ? 'ਰੋਕੋ' : 'Stop'}</span>
-          </button>
+ <VolumeX className="w-3.5 h-3.5" />
+ <span>{language === 'hi' ? 'रोकें' : language === 'pb' ? 'ਰੋਕੋ' : 'Stop'}</span>
+ </button>
         )}
 
-        <select
+ <select
           aria-label={fl.categoryFilter}
           value={selectedCategory}
           onChange={(e) => handleSelectCategory(e.target.value)}
           className="px-2 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border border-amber-500/35 bg-white/95 dark:bg-stone-900 text-amber-950 dark:text-amber-100 max-w-[140px] sm:max-w-[180px] truncate shrink-0 cursor-pointer"
         >
-          <option value="all">{fl.allCategories} ({sakhis.length})</option>
+ <option value="all">{fl.allCategories} ({sakhis.length})</option>
           {categories.map((cat) => (
-            <option key={cat.id} value={cat.id}>
+ <option key={cat.id} value={cat.id}>
               {cat.title} ({cat.count})
-            </option>
+ </option>
           ))}
-        </select>
+ </select>
 
-        <button
+ <button
           id="reset-akhand-path-btn"
           type="button"
           onClick={handleRefreshPath}
@@ -834,21 +834,21 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
           className="px-2 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border border-amber-500/30 bg-white/80 dark:bg-stone-900/70 text-amber-950 dark:text-amber-100 hover:bg-amber-500/15 transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1"
           title={fl.refreshTip}
         >
-          <RotateCcw className={`w-3.5 h-3.5 text-amber-600 ${isRefreshing ? 'animate-spin' : ''}`} />
-          <span>{language === 'hi' ? 'ताज़ा' : language === 'pb' ? 'ਤਾਜ਼ਾ' : 'Reset'}</span>
-        </button>
+ <RotateCcw className={`w-3.5 h-3.5 text-amber-600 ${isRefreshing ? 'animate-spin' : ''}`} />
+ <span>{language === 'hi' ? 'ताज़ा' : language === 'pb' ? 'ਤਾਜ਼ਾ' : 'Reset'}</span>
+ </button>
 
-        <button
+ <button
           id="shuffle-akhand-path-btn"
           type="button"
           onClick={handleRandomSakhiJump}
           className="px-2 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border border-amber-500/30 bg-white/80 dark:bg-stone-900/70 text-amber-950 dark:text-amber-100 hover:bg-amber-500/15 transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1"
           title={fl.shuffleTip}
         >
-          <Shuffle className="w-3.5 h-3.5 text-amber-600" />
-        </button>
+ <Shuffle className="w-3.5 h-3.5 text-amber-600" />
+ </button>
 
-        <button
+ <button
           type="button"
           onClick={() => setContinuousScroll(!continuousScroll)}
           className={`px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1 ${
@@ -857,11 +857,11 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
               : 'bg-white/80 dark:bg-stone-900/70 text-amber-950 dark:text-amber-100 border-amber-500/30'
           }`}
         >
-          <Play className="w-3 h-3" />
-          <span>{language === 'pb' ? 'ਸਕ੍ਰੌਲ' : language === 'en' ? 'Glide' : 'स्क्रॉल'}</span>
-        </button>
+ <Play className="w-3 h-3" />
+ <span>{language === 'pb' ? 'ਸਕ੍ਰੌਲ' : language === 'en' ? 'Glide' : 'स्क्रॉल'}</span>
+ </button>
 
-        <button
+ <button
           type="button"
           onClick={handleToggleAmbient}
           className={`px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1 ${
@@ -870,57 +870,57 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
               : 'bg-white/80 dark:bg-stone-900/70 text-amber-950 dark:text-amber-100 border-amber-500/30'
           }`}
         >
-          <Volume2 className="w-3.5 h-3.5" />
-          <span>{fl.bgDhun}</span>
-        </button>
+ <Volume2 className="w-3.5 h-3.5" />
+ <span>{fl.bgDhun}</span>
+ </button>
 
-        <button
+ <button
           id="export-akhand-path-btn"
           type="button"
           onClick={() => setShowExportModal(true)}
           className="px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-serif font-bold border border-amber-500/35 bg-amber-500/15 text-amber-900 dark:text-amber-200 hover:bg-amber-500/25 transition shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1"
         >
-          <FileText className="w-3.5 h-3.5 text-amber-600" />
-          <span>{fl.textExport}</span>
-        </button>
-      </MasterTopbarPortal>
+ <FileText className="w-3.5 h-3.5 text-amber-600" />
+ <span>{fl.textExport}</span>
+ </button>
+ </MasterTopbarPortal>
 
       {/* Interactive Glossary Popup inside Continuous Stream */}
       {activeGlossaryItem && (
-        <div className="p-4 mx-4 my-2 rounded-2xl border-2 shadow-xl animate-fadeIn relative z-30 text-center space-y-2 bg-amber-500/10 border-amber-500/40">
-          <div className="text-xs font-bold uppercase tracking-widest" style={{ color: rc.accent }}>
+ <div className="p-4 mx-4 my-2 rounded-2xl border-2 shadow-xl animate-fadeIn relative z-30 text-center space-y-2 bg-amber-500/10 border-amber-500/40">
+ <div className="text-xs font-bold uppercase tracking-widest" style={{ color: rc.accent }}>
             {fl.glossaryHeader}
-          </div>
-          <div className="font-serif font-black text-xl" style={{ color: rc.maroon }}>
+ </div>
+ <div className="font-serif font-black text-xl" style={{ color: rc.maroon }}>
             {activeGlossaryItem.word}
-          </div>
-          <p className="text-sm leading-relaxed font-serif" style={{ color: rc.text }}>
+ </div>
+ <p className="text-sm leading-relaxed font-serif" style={{ color: rc.text }}>
             {activeGlossaryItem.meaning}
-          </p>
+ </p>
 
           {/* Cross-language word correspondence */}
           {selectedGlossaryKey?.type === 'data' && activeGlossaryItem.sakhi && (
-            <div className="flex flex-wrap justify-center items-center gap-2 pt-1 text-[11px]">
+ <div className="flex flex-wrap justify-center items-center gap-2 pt-1 text-[11px]">
               {language !== 'pb' && activeGlossaryItem.sakhi.wordMeanings.pb?.[selectedGlossaryKey.index] && (
-                <span className="bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 font-serif">
+ <span className="bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 font-serif">
                   ਪੰਜਾਬੀ: <strong className="font-bold">{activeGlossaryItem.sakhi.wordMeanings.pb[selectedGlossaryKey.index].word}</strong>
-                </span>
+ </span>
               )}
               {language !== 'en' && activeGlossaryItem.sakhi.wordMeanings.en?.[selectedGlossaryKey.index] && (
-                <span className="bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 font-sans">
+ <span className="bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 font-sans">
                   EN: <strong className="font-bold">{activeGlossaryItem.sakhi.wordMeanings.en[selectedGlossaryKey.index].word}</strong>
-                </span>
+ </span>
               )}
               {language !== 'hi' && activeGlossaryItem.sakhi.wordMeanings.hi?.[selectedGlossaryKey.index] && (
-                <span className="bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 font-serif">
+ <span className="bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 font-serif">
                   हिन्दी: <strong className="font-bold">{activeGlossaryItem.sakhi.wordMeanings.hi[selectedGlossaryKey.index].word}</strong>
-                </span>
+ </span>
               )}
-            </div>
+ </div>
           )}
 
-          <div>
-            <button
+ <div>
+ <button
               type="button"
               onClick={() => setSelectedGlossaryKey(null)}
               style={{
@@ -930,13 +930,13 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
               className="px-4 py-1.5 rounded-lg text-xs font-bold mt-1.5 cursor-pointer hover:opacity-90 transition"
             >
               {fl.closeShort}
-            </button>
-          </div>
-        </div>
+ </button>
+ </div>
+ </div>
       )}
 
       {/* Continuous Scrolling Feed of Sakhis with Gesture Support */}
-      <motion.div
+ <motion.div
         ref={containerRef}
         drag="x"
         dragConstraints={{ left: 0, right: 0 }}
@@ -946,20 +946,20 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
         style={{ borderColor: rc.borderOrnament }}
       >
         {filteredSakhis.length === 0 ? (
-          <div className="py-12 text-center space-y-2">
-            <p className="text-base font-semibold" style={{ color: rc.textSecondary }}>
+ <div className="py-12 text-center space-y-2">
+ <p className="text-base font-semibold" style={{ color: rc.textSecondary }}>
               {language === 'hi' ? 'इस श्रेणी में कोई साखी उपलब्ध नहीं है।' : language === 'pb' ? 'ਇਸ ਸ਼੍ਰੇਣੀ ਵਿੱਚ ਕੋਈ ਸਾਖੀ ਨਹੀਂ ਹੈ।' : 'No Sakhis found in this category.'}
-            </p>
-            <button
+ </p>
+ <button
               onClick={() => handleSelectCategory('all')}
               className="px-4 py-2 rounded-xl font-bold text-xs bg-[#8B2500] text-white cursor-pointer"
             >
               {fl.allCategories}
-            </button>
-          </div>
+ </button>
+ </div>
         ) : (
-          <>
-          <PaginationControls
+ <>
+ <PaginationControls
             currentPage={currentPage}
             totalPages={totalPages}
             totalItems={filteredSakhis.length}
@@ -973,7 +973,7 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
             const isActive = activeIndex === globalIdx;
 
             return (
-              <div
+ <div
                 key={sakhi.id}
                 ref={isActive ? activeCardRef : null}
                 id={`akhand-sakhi-${globalIdx}`}
@@ -986,9 +986,9 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
                   isActive ? 'border-2 shadow-md' : 'border-transparent hover:bg-black/5 dark:hover:bg-white/5'
                 }`}
               >
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <div className="flex items-center gap-2">
-                    <span
+ <div className="flex items-center justify-between gap-2 mb-2">
+ <div className="flex items-center gap-2">
+ <span
                       style={{
                         backgroundColor: rc.accentLight,
                         color: rc.maroon,
@@ -996,15 +996,15 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
                       className="px-2.5 py-0.5 rounded-full text-xs font-bold"
                     >
                       #{sakhi.number}
-                    </span>
-                    <span style={{ color: rc.textSecondary }} className="text-xs font-medium">
+ </span>
+ <span style={{ color: rc.textSecondary }} className="text-xs font-medium">
                       {getLocalizedGranthaName(sakhi.grantha, language)} • {sakhi.categoryTitle[language]}
-                    </span>
-                  </div>
+ </span>
+ </div>
 
-                  <div className="flex items-center gap-2">
+ <div className="flex items-center gap-2">
                     {/* Quick Copy Couplet Button */}
-                    <button
+ <button
                       type="button"
                       onClick={(e) => handleQuickCopySakhi(sakhi, e)}
                       title={language === 'hi' ? 'साखी कॉपी करें' : language === 'pb' ? 'ਸਾਖੀ ਕਾਪੀ ਕਰੋ' : 'Copy Sakhi'}
@@ -1014,61 +1014,61 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
                       className="p-1 rounded hover:bg-black/5 transition cursor-pointer text-xs flex items-center gap-1"
                     >
                       {itemCopiedId === sakhi.id ? (
-                        <>
-                          <Check className="w-3.5 h-3.5 text-green-600" />
-                          <span className="text-[10px] text-green-600 font-bold">{language === 'pb' ? 'ਕਾਪੀ ਹੋਇਆ' : language === 'en' ? 'Copied' : 'कॉपी हुआ'}</span>
-                        </>
+ <>
+ <Check className="w-3.5 h-3.5 text-green-600" />
+ <span className="text-[10px] text-green-600 font-bold">{language === 'pb' ? 'ਕਾਪੀ ਹੋਇਆ' : language === 'en' ? 'Copied' : 'कॉपी हुआ'}</span>
+ </>
                       ) : (
-                        <Copy className="w-3.5 h-3.5" />
+ <Copy className="w-3.5 h-3.5" />
                       )}
-                    </button>
+ </button>
 
                     {isActive && (
-                      <span
+ <span
                         style={{ color: rc.accent }}
                         className="text-xs font-bold uppercase tracking-wider flex items-center gap-1 animate-pulse"
                       >
-                        <Volume2 className="w-3.5 h-3.5 animate-bounce" />
-                        <span>{t.activeCouplet}</span>
-                      </span>
+ <Volume2 className="w-3.5 h-3.5 animate-bounce" />
+ <span>{t.activeCouplet}</span>
+ </span>
                     )}
-                  </div>
-                </div>
+ </div>
+ </div>
 
                 {/* Interactive Word Couplet displaying in proper Font Sizes */}
-                <div
+ <div
                   style={{ color: rc.maroon }}
                   className={`font-serif leading-relaxed text-center my-3 transition-all ${fontSizes[localFontSize]}`}
                 >
                   {renderInteractiveCouplet(sakhi, isActive)}
-                </div>
+ </div>
 
                 {/* Bhavarth Box */}
-                <div
+ <div
                   style={{
                     backgroundColor: rc.cardBg,
                     borderColor: rc.border,
                   }}
                   className="p-3.5 rounded-xl border mt-3 text-xs sm:text-sm leading-relaxed font-serif"
                 >
-                  <span style={{ color: rc.accent }} className="font-bold block mb-1">
+ <span style={{ color: rc.accent }} className="font-bold block mb-1">
                     {t.bhavarthLabel}
-                  </span>
-                  <p style={{ color: rc.text }} className="mb-2">{ensureSatguruKabirSaheb(sakhi.bhavarth[language])}</p>
-                  <div className="mt-1.5 pt-1.5 border-t border-dashed flex items-center justify-between text-[11px] font-serif opacity-85" style={{ borderColor: rc.border }}>
-                    <span style={{ color: rc.accent }} className="font-bold flex items-center gap-1.5">
-                      <GoldenRoseFiligreeIcon size={16} />
-                      <span>{language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ' : language === 'en' ? 'Satguru Kabir Saheb' : 'सतगुरु कबीर साहेब'}</span>
-                    </span>
-                    <span className="text-[10px] font-mono italic">Satyanaam Vani</span>
-                  </div>
-                </div>
+ </span>
+ <p style={{ color: rc.text }} className="mb-2">{ensureSatguruKabirSaheb(sakhi.bhavarth[language])}</p>
+ <div className="mt-1.5 pt-1.5 border-t border-dashed flex items-center justify-between text-[11px] font-serif opacity-85" style={{ borderColor: rc.border }}>
+ <span style={{ color: rc.accent }} className="font-bold flex items-center gap-1.5">
+ <GoldenRoseFiligreeIcon size={16} />
+ <span>{language === 'pb' ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ' : language === 'en' ? 'Satguru Kabir Saheb' : 'सतगुरु कबीर साहेब'}</span>
+ </span>
+ <span className="text-[10px] font-mono italic">Satyanaam Vani</span>
+ </div>
+ </div>
 
                 {/* Action Link to Swadhyay Reader & Text Share & Listen */}
-                <div className="flex flex-wrap items-center justify-between gap-2 mt-3 pt-2">
-                  <div className="flex items-center gap-2">
+ <div className="flex flex-wrap items-center justify-between gap-2 mt-3 pt-2">
+ <div className="flex items-center gap-2">
                     {/* Individual Sakhi Voice Play / Stop button */}
-                    <button
+ <button
                       type="button"
                       onClick={() => handlePlaySingleSakhi(globalIdx)}
                       title={isActive && isPlaying ? (language === 'pb' ? 'ਆਵਾਜ਼ ਰੋਕੋ' : language === 'en' ? 'Stop voice' : 'आवाज़ रोकें') : (language === 'pb' ? 'ਇਹ ਸਾਖੀ ਤੇ ਭਾਵਾਰਥ ਸੁਣੋ' : language === 'en' ? 'Listen to this sakhi' : 'यह साखी और भावार्थ सुनें')}
@@ -1080,19 +1080,19 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
                       className="px-2.5 py-1 rounded-lg border text-xs font-bold hover:opacity-90 cursor-pointer flex items-center gap-1 transition active:scale-95 shadow-2xs"
                     >
                       {isActive && isPlaying ? (
-                        <>
-                          <VolumeX className="w-3.5 h-3.5" />
-                          <span>{language === 'hi' ? 'आवाज़ रोकें' : language === 'pb' ? 'ਆਵਾਜ਼ ਰੋਕੋ' : 'Stop Voice'}</span>
-                        </>
+ <>
+ <VolumeX className="w-3.5 h-3.5" />
+ <span>{language === 'hi' ? 'आवाज़ रोकें' : language === 'pb' ? 'ਆਵਾਜ਼ ਰੋਕੋ' : 'Stop Voice'}</span>
+ </>
                       ) : (
-                        <>
-                          <Volume2 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-                          <span>{language === 'hi' ? 'साखी सुनें' : language === 'pb' ? 'ਸਾਖੀ ਸੁਣੋ' : 'Listen'}</span>
-                        </>
+ <>
+ <Volume2 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+ <span>{language === 'hi' ? 'साखी सुनें' : language === 'pb' ? 'ਸਾਖੀ ਸੁਣੋ' : 'Listen'}</span>
+ </>
                       )}
-                    </button>
+ </button>
 
-                    <button
+ <button
                       type="button"
                       onClick={() => {
                         setActiveIndex(globalIdx);
@@ -1102,25 +1102,25 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
                       style={{ color: rc.textSecondary }}
                       className="text-xs font-medium hover:underline cursor-pointer flex items-center gap-1"
                     >
-                      <Share2 className="w-3.5 h-3.5" />
-                      <span className="hidden sm:inline">{language === 'hi' ? 'टेक्स्ट शेयर' : language === 'pb' ? 'ਟੈਕਸਟ ਸ਼ੇਅਰ' : 'Share Text'}</span>
-                    </button>
-                  </div>
+ <Share2 className="w-3.5 h-3.5" />
+ <span className="hidden sm:inline">{language === 'hi' ? 'टेक्स्ट शेयर' : language === 'pb' ? 'ਟੈਕਸਟ ਸ਼ੇਅਰ' : 'Share Text'}</span>
+ </button>
+ </div>
 
-                  <button
+ <button
                     type="button"
                     onClick={() => onSelectSakhi(sakhi)}
                     style={{ color: rc.accent }}
                     className="text-xs font-bold hover:underline cursor-pointer flex items-center gap-1 focus:outline-none"
                   >
-                    <BookOpen className="w-3.5 h-3.5" />
-                    <span>{t.readSakhiBtn} →</span>
-                  </button>
-                </div>
-              </div>
+ <BookOpen className="w-3.5 h-3.5" />
+ <span>{t.readSakhiBtn} →</span>
+ </button>
+ </div>
+ </div>
             );
           })}
-          <PaginationControls
+ <PaginationControls
             currentPage={currentPage}
             totalPages={totalPages}
             totalItems={filteredSakhis.length}
@@ -1129,17 +1129,17 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
             language={language}
             itemLabel={{ hi: 'साखी', pb: 'ਸਾਖੀ', en: 'Sakhis' }}
           />
-          </>
+ </>
         )}
-      </motion.div>
+ </motion.div>
 
       {/* TEXT SHARING EXPORT MODAL */}
       {showExportModal && typeof document !== 'undefined' && createPortal(
-        <div
+ <div
           className="saheb-modal-backdrop bg-black/60 backdrop-blur-xs animate-fadeIn"
           onClick={() => setShowExportModal(false)}
         >
-          <div
+ <div
             onClick={(e) => e.stopPropagation()}
             style={{
               backgroundColor: theme.cardBg,
@@ -1149,38 +1149,38 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
             className="saheb-modal-dialog border shadow-2xl"
           >
             {/* Pinned Modal Header */}
-            <div className="px-4 py-3 flex items-center justify-between border-b shrink-0" style={{ borderColor: theme.cardBorder }}>
-              <div className="flex items-center gap-2 min-w-0">
-                <div className="p-2 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 shrink-0">
-                  <FileText className="w-5 h-5" />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="text-base sm:text-lg font-bold font-serif truncate" style={{ color: theme.sacredMaroon }}>
+ <div className="px-4 py-3 flex items-center justify-between border-b shrink-0" style={{ borderColor: theme.cardBorder }}>
+ <div className="flex items-center gap-2 min-w-0">
+ <div className="p-2 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 shrink-0">
+ <FileText className="w-5 h-5" />
+ </div>
+ <div className="min-w-0">
+ <h3 className="text-base sm:text-lg font-bold font-serif truncate" style={{ color: theme.sacredMaroon }}>
                     {language === 'hi' ? 'साखी पाठ निर्यात व शेयर' : language === 'pb' ? 'ਸਾਖੀ ਪਾਠ ਨਿਰਯਾਤ ਅਤੇ ਸ਼ੇਅਰ' : 'Export & Share Sacred Text'}
-                  </h3>
-                  <p className="text-xs truncate" style={{ color: theme.textSecondary }}>
+ </h3>
+ <p className="text-xs truncate" style={{ color: theme.textSecondary }}>
                     {language === 'hi' ? 'पवित्र साखियों को टेक्स्ट के रूप में डाउनलोड अथवा साझा करें' : language === 'pb' ? 'ਪਵਿੱਤਰ ਸਾਖੀਆਂ ਨੂੰ ਟੈਕਸਟ ਵਜੋਂ ਡਾਊਨਲੋਡ ਜਾਂ ਸਾਂਝਾ ਕਰੋ' : 'Export or share sacred couplets as clean text'}
-                  </p>
-                </div>
-              </div>
-              <button
+ </p>
+ </div>
+ </div>
+ <button
                 type="button"
                 onClick={() => setShowExportModal(false)}
                 className="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition cursor-pointer shrink-0"
               >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
+ <X className="w-5 h-5" />
+ </button>
+ </div>
 
             {/* Scrollable Body */}
-            <div className="saheb-modal-body space-y-4">
+ <div className="saheb-modal-body space-y-4">
               {/* Scope Selection: Current Active Sakhi vs. All Filtered Sakhis */}
-              <div className="space-y-1.5">
-                <label className="text-xs font-bold uppercase tracking-wider" style={{ color: theme.textSecondary }}>
+ <div className="space-y-1.5">
+ <label className="text-xs font-bold uppercase tracking-wider" style={{ color: theme.textSecondary }}>
                   {language === 'hi' ? 'निर्यात की जाने वाली सामग्री' : language === 'pb' ? 'ਨਿਰਯਾਤ ਕੀਤੀ ਜਾਣ ਵਾਲੀ ਸਮੱਗਰੀ' : 'Export Scope'}
-                </label>
-                <div className="grid grid-cols-2 gap-2">
-                  <button
+ </label>
+ <div className="grid grid-cols-2 gap-2">
+ <button
                     type="button"
                     onClick={() => setExportScope('current')}
                     style={{
@@ -1191,9 +1191,9 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
                     className="p-2.5 rounded-xl border text-xs font-bold transition text-center cursor-pointer"
                   >
                     {language === 'hi' ? `वर्तमान साखी (#${currentActiveSakhi.number})` : language === 'pb' ? `ਮੌਜੂਦਾ ਸਾਖੀ (#${currentActiveSakhi.number})` : `Current Sakhi (#${currentActiveSakhi.number})`}
-                  </button>
+ </button>
 
-                  <button
+ <button
                     type="button"
                     onClick={() => setExportScope('all')}
                     style={{
@@ -1204,24 +1204,24 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
                     className="p-2.5 rounded-xl border text-xs font-bold transition text-center cursor-pointer"
                   >
                     {language === 'hi' ? `समस्त साखियाँ (${filteredSakhis.length})` : language === 'pb' ? `ਸਾਰੀਆਂ ਸਾਖੀਆਂ (${filteredSakhis.length})` : `All Sakhis (${filteredSakhis.length})`}
-                  </button>
-                </div>
-              </div>
+ </button>
+ </div>
+ </div>
 
               {/* Live Text Preview Box */}
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-xs font-bold">
-                  <span style={{ color: theme.textSecondary }}>
+ <div className="space-y-1.5">
+ <div className="flex items-center justify-between text-xs font-bold">
+ <span style={{ color: theme.textSecondary }}>
                     {language === 'hi' ? 'टेक्स्ट पूर्वावलोकन' : language === 'pb' ? 'ਟੈਕਸਟ ਝਲਕ' : 'Text Preview'}
-                  </span>
+ </span>
                   {exportCopied && (
-                    <span className="text-green-600 font-bold flex items-center gap-1 animate-fadeIn">
-                      <Check className="w-3.5 h-3.5" />
-                      <span>{language === 'hi' ? 'सफलतापूर्वक कॉपी हुआ!' : language === 'pb' ? 'ਸਫਲਤਾਪੂਰਵਕ ਕਾਪੀ ਹੋਇਆ!' : 'Copied to Clipboard!'}</span>
-                    </span>
+ <span className="text-green-600 font-bold flex items-center gap-1 animate-fadeIn">
+ <Check className="w-3.5 h-3.5" />
+ <span>{language === 'hi' ? 'सफलतापूर्वक कॉपी हुआ!' : language === 'pb' ? 'ਸਫਲਤਾਪੂਰਵਕ ਕਾਪੀ ਹੋਇਆ!' : 'Copied to Clipboard!'}</span>
+ </span>
                   )}
-                </div>
-                <textarea
+ </div>
+ <textarea
                   readOnly
                   value={generateExportText(exportScope)}
                   style={{
@@ -1231,13 +1231,13 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
                   }}
                   className="w-full h-36 p-3 rounded-xl border font-mono text-xs focus:outline-none resize-none select-all"
                 />
-              </div>
-            </div>
+ </div>
+ </div>
 
             {/* Pinned Action Buttons Footer */}
-            <div className="px-4 py-3 border-t grid grid-cols-1 sm:grid-cols-3 gap-2 shrink-0" style={{ borderColor: theme.cardBorder }}>
+ <div className="px-4 py-3 border-t grid grid-cols-1 sm:grid-cols-3 gap-2 shrink-0" style={{ borderColor: theme.cardBorder }}>
               {/* Copy to Clipboard */}
-              <button
+ <button
                 type="button"
                 onClick={handleCopyExportText}
                 style={{
@@ -1247,11 +1247,11 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
                 className="p-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm hover:opacity-95 transition cursor-pointer active:scale-95"
               >
                 {exportCopied ? <Check className="w-4 h-4 text-green-300" /> : <Copy className="w-4 h-4" />}
-                <span>{exportCopied ? (language === 'hi' ? 'कॉपी हो गया' : 'Copied') : (language === 'hi' ? 'टेक्स्ट कॉपी करें' : language === 'pb' ? 'ਕਾਪੀ ਕਰੋ' : 'Copy Text')}</span>
-              </button>
+ <span>{exportCopied ? (language === 'hi' ? 'कॉपी हो गया' : 'Copied') : (language === 'hi' ? 'टेक्स्ट कॉपी करें' : language === 'pb' ? 'ਕਾਪੀ ਕਰੋ' : 'Copy Text')}</span>
+ </button>
 
               {/* Native / WhatsApp Share */}
-              <button
+ <button
                 type="button"
                 onClick={handleNativeShareExport}
                 style={{
@@ -1261,12 +1261,12 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
                 }}
                 className="p-2.5 rounded-xl border font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm hover:opacity-95 transition cursor-pointer active:scale-95"
               >
-                <Share2 className="w-4 h-4" />
-                <span>{language === 'hi' ? 'शेयर करें' : language === 'pb' ? 'ਸਾਂਝਾ ਕਰੋ' : 'Share'}</span>
-              </button>
+ <Share2 className="w-4 h-4" />
+ <span>{language === 'hi' ? 'शेयर करें' : language === 'pb' ? 'ਸਾਂਝਾ ਕਰੋ' : 'Share'}</span>
+ </button>
 
               {/* Download .txt File */}
-              <button
+ <button
                 type="button"
                 onClick={handleDownloadTextFile}
                 style={{
@@ -1276,14 +1276,14 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
                 }}
                 className="p-2.5 rounded-xl border font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm hover:opacity-95 transition cursor-pointer active:scale-95"
               >
-                <Download className="w-4 h-4 text-amber-600" />
-                <span>{language === 'hi' ? 'फ़ाइल डाउनलोड (.txt)' : language === 'pb' ? 'ਫਾਈਲ ਡਾਊਨਲੋਡ' : 'Download .txt'}</span>
-              </button>
-            </div>
-          </div>
-        </div>,
+ <Download className="w-4 h-4 text-amber-600" />
+ <span>{language === 'hi' ? 'फ़ाइल डाउनलोड (.txt)' : language === 'pb' ? 'ਫਾਈਲ ਡਾਊਨਲੋਡ' : 'Download .txt'}</span>
+ </button>
+ </div>
+ </div>
+ </div>,
         document.body
       )}
-    </div>
+ </div>
   );
 };

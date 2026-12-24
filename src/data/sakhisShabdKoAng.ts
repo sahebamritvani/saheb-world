@@ -332,22 +332,22 @@ export const SAKHIS_SHABD_KO_ANG: Sakhi[] = [
         },
         options: {
           hi: [
-            'सदा विनम्र और शीतल वाणी बोलना तथा मन में अहंकार का प्रवेश न होने देना',
-            'केवल एकांत में मौन व्रत धारण कर दूसरों से संवाद पूरी तरह बंद कर देना',
-            'अपने सम्मान की रक्षा के लिए विरोधियों को कठोर शब्दों से उत्तर देना',
-            'केवल बाहरी ग्रंथों के कठिन शब्दों को कंठस्थ करके शास्त्रार्थ करना'
+ 'सदा विनम्र और शीतल वाणी बोलना तथा मन में अहंकार का प्रवेश न होने देना',
+ 'केवल एकांत में मौन व्रत धारण कर दूसरों से संवाद पूरी तरह बंद कर देना',
+ 'अपने सम्मान की रक्षा के लिए विरोधियों को कठोर शब्दों से उत्तर देना',
+ 'केवल बाहरी ग्रंथों के कठिन शब्दों को कंठस्थ करके शास्त्रार्थ करना'
           ],
           pb: [
-            'ਸਦਾ ਨਿਮਰ ਤੇ ਸ਼ੀਤਲ ਬੋਲੀ ਬੋਲਣੀ ਅਤੇ ਮਨ ਵਿੱਚ ਹੰਕਾਰ ਨਾ ਆਉਣ ਦੇਣਾ',
-            'ਕੇਵਲ ਇਕਾਂਤ ਵਿੱਚ ਮੌਨ ਵਰਤ ਰੱਖ ਕੇ ਸਭ ਨਾਲ ਗੱਲਬਾਤ ਬੰਦ ਕਰ ਦੇਣੀ',
-            'ਆਪਣੀ ਸ਼ਾਨ ਬਚਾਉਣ ਲਈ ਵਿਰੋਧੀਆਂ ਨੂੰ ਤਿੱਖੇ ਬੋਲਾਂ ਵਿੱਚ ਜਵਾਬ ਦੇਣਾ',
-            'ਬਾਹਰੀ ਪੁਸਤਕਾਂ ਦੇ ਔਖੇ ਸ਼ਬਦ ਯਾਦ ਕਰਕੇ ਬਹਿਸਾਂ ਵਿੱਚ ਜਿੱਤ ਪ੍ਰਾਪਤ ਕਰਨੀ'
+ 'ਸਦਾ ਨਿਮਰ ਤੇ ਸ਼ੀਤਲ ਬੋਲੀ ਬੋਲਣੀ ਅਤੇ ਮਨ ਵਿੱਚ ਹੰਕਾਰ ਨਾ ਆਉਣ ਦੇਣਾ',
+ 'ਕੇਵਲ ਇਕਾਂਤ ਵਿੱਚ ਮੌਨ ਵਰਤ ਰੱਖ ਕੇ ਸਭ ਨਾਲ ਗੱਲਬਾਤ ਬੰਦ ਕਰ ਦੇਣੀ',
+ 'ਆਪਣੀ ਸ਼ਾਨ ਬਚਾਉਣ ਲਈ ਵਿਰੋਧੀਆਂ ਨੂੰ ਤਿੱਖੇ ਬੋਲਾਂ ਵਿੱਚ ਜਵਾਬ ਦੇਣਾ',
+ 'ਬਾਹਰੀ ਪੁਸਤਕਾਂ ਦੇ ਔਖੇ ਸ਼ਬਦ ਯਾਦ ਕਰਕੇ ਬਹਿਸਾਂ ਵਿੱਚ ਜਿੱਤ ਪ੍ਰਾਪਤ ਕਰਨੀ'
           ],
           en: [
-            'Speak calmly and humbly at all times while keeping arrogance out of the heart',
-            'Stop speaking to others altogether by taking a vow of total silence in isolation',
-            'Respond firmly with sharp words whenever someone challenges your dignity',
-            'Memorize complex verses merely to win philosophical debates'
+ 'Speak calmly and humbly at all times while keeping arrogance out of the heart',
+ 'Stop speaking to others altogether by taking a vow of total silence in isolation',
+ 'Respond firmly with sharp words whenever someone challenges your dignity',
+ 'Memorize complex verses merely to win philosophical debates'
           ]
         },
         correctIndex: 0,
@@ -366,22 +366,22 @@ export const SAKHIS_SHABD_KO_ANG: Sakhi[] = [
         },
         options: {
           hi: [
-            'बाहर के समाज और मित्रों के बीच',
-            'स्वयं मनुष्य के अपने ही अंतःकरण (घट) के भीतर',
-            'केवल तीर्थ स्थलों और ग्रंथों के पन्नों में',
-            'भाग्य और ग्रहों की चाल में'
+ 'बाहर के समाज और मित्रों के बीच',
+ 'स्वयं मनुष्य के अपने ही अंतःकरण (घट) के भीतर',
+ 'केवल तीर्थ स्थलों और ग्रंथों के पन्नों में',
+ 'भाग्य और ग्रहों की चाल में'
           ],
           pb: [
-            'ਬਾਹਰਲੇ ਸਮਾਜ ਅਤੇ ਦੋਸਤਾਂ-ਮਿੱਤਰਾਂ ਦੇ ਵਿਚਕਾਰ',
-            'ਮਨੁੱਖ ਦੇ ਆਪਣੇ ਹੀ ਅੰਦਰਲੇ ਹਿਰਦੇ (ਘਟ) ਦੇ ਅੰਦਰ',
-            'ਕੇਵਲ ਤੀਰਥ ਅਸਥਾਨਾਂ ਅਤੇ ਗ੍ਰੰਥਾਂ ਦੇ ਪੰਨਿਆਂ ਵਿੱਚ',
-            'ਕਿਸਮਤ ਅਤੇ ਗ੍ਰਹਿਆਂ ਦੀ ਚਾਲ ਦੇ ਅੰਦਰ'
+ 'ਬਾਹਰਲੇ ਸਮਾਜ ਅਤੇ ਦੋਸਤਾਂ-ਮਿੱਤਰਾਂ ਦੇ ਵਿਚਕਾਰ',
+ 'ਮਨੁੱਖ ਦੇ ਆਪਣੇ ਹੀ ਅੰਦਰਲੇ ਹਿਰਦੇ (ਘਟ) ਦੇ ਅੰਦਰ',
+ 'ਕੇਵਲ ਤੀਰਥ ਅਸਥਾਨਾਂ ਅਤੇ ਗ੍ਰੰਥਾਂ ਦੇ ਪੰਨਿਆਂ ਵਿੱਚ',
+ 'ਕਿਸਮਤ ਅਤੇ ਗ੍ਰਹਿਆਂ ਦੀ ਚਾਲ ਦੇ ਅੰਦਰ'
           ],
           en: [
-            'Outwardly among society, neighbors, and social circles',
-            'Within one’s very own inner heart and consciousness (Ghat)',
-            'Solely inside distant pilgrimage shrines and sacred pages',
-            'In external destiny and the movement of planets'
+ 'Outwardly among society, neighbors, and social circles',
+ 'Within one’s very own inner heart and consciousness (Ghat)',
+ 'Solely inside distant pilgrimage shrines and sacred pages',
+ 'In external destiny and the movement of planets'
           ]
         },
         correctIndex: 1,
@@ -400,22 +400,22 @@ export const SAKHIS_SHABD_KO_ANG: Sakhi[] = [
         },
         options: {
           hi: [
-            'तुरंत उतनी ही कठोर भाषा में प्रतिउत्तर देकर अपना पक्ष साबित करना चाहिए',
-            'मन के आवेश और अहं को रोककर शांत व शीतल वाणी से संवाद संभालना चाहिए',
-            'उस व्यक्ति से आजीवन के लिए मन में वैर और बदला रखने का निश्चय करना चाहिए',
-            'सबके सामने उस व्यक्ति की पिछली गलतियाँ गिनाकर उसे लज्जित करना चाहिए'
+ 'तुरंत उतनी ही कठोर भाषा में प्रतिउत्तर देकर अपना पक्ष साबित करना चाहिए',
+ 'मन के आवेश और अहं को रोककर शांत व शीतल वाणी से संवाद संभालना चाहिए',
+ 'उस व्यक्ति से आजीवन के लिए मन में वैर और बदला रखने का निश्चय करना चाहिए',
+ 'सबके सामने उस व्यक्ति की पिछली गलतियाँ गिनाकर उसे लज्जित करना चाहिए'
           ],
           pb: [
-            'ਤੁਰੰਤ ਉਹੀ ਕੌੜੀ ਬੋਲੀ ਵਿੱਚ ਜਵਾਬ ਦੇ ਕੇ ਆਪਣਾ ਪੱਖ ਸਹੀ ਸਾਬਤ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ',
-            'ਮਨ ਦੇ ਜੋਸ਼ ਤੇ ਹੰਕਾਰ ਨੂੰ ਰੋਕ ਕੇ ਸ਼ਾਂਤ ਅਤੇ ਸ਼ੀਤਲ ਬੋਲਾਂ ਨਾਲ ਗੱਲ ਸੰਭਾਲਣੀ ਚਾਹੀਦੀ ਹੈ',
-            'ਉਸ ਵਿਅਕਤੀ ਨਾਲ ਸਾਰੀ ਉਮਰ ਲਈ ਮਨ ਵਿੱਚ ਵੈਰ ਅਤੇ ਬਦਲਾ ਰੱਖ ਲੈਣਾ ਚਾਹੀਦਾ ਹੈ',
-            'ਸਭ ਦੇ ਸਾਹਮਣੇ ਉਸ ਦੀਆਂ ਪੁਰਾਣੀਆਂ ਗਲਤੀਆਂ ਗਿਣਾ ਕੇ ਉਸ ਨੂੰ ਸ਼ਰਮਿੰਦਾ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ'
+ 'ਤੁਰੰਤ ਉਹੀ ਕੌੜੀ ਬੋਲੀ ਵਿੱਚ ਜਵਾਬ ਦੇ ਕੇ ਆਪਣਾ ਪੱਖ ਸਹੀ ਸਾਬਤ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ',
+ 'ਮਨ ਦੇ ਜੋਸ਼ ਤੇ ਹੰਕਾਰ ਨੂੰ ਰੋਕ ਕੇ ਸ਼ਾਂਤ ਅਤੇ ਸ਼ੀਤਲ ਬੋਲਾਂ ਨਾਲ ਗੱਲ ਸੰਭਾਲਣੀ ਚਾਹੀਦੀ ਹੈ',
+ 'ਉਸ ਵਿਅਕਤੀ ਨਾਲ ਸਾਰੀ ਉਮਰ ਲਈ ਮਨ ਵਿੱਚ ਵੈਰ ਅਤੇ ਬਦਲਾ ਰੱਖ ਲੈਣਾ ਚਾਹੀਦਾ ਹੈ',
+ 'ਸਭ ਦੇ ਸਾਹਮਣੇ ਉਸ ਦੀਆਂ ਪੁਰਾਣੀਆਂ ਗਲਤੀਆਂ ਗਿਣਾ ਕੇ ਉਸ ਨੂੰ ਸ਼ਰਮਿੰਦਾ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ'
           ],
           en: [
-            'Immediately fire back in equally sharp words to prove superiority',
-            'Restrain inner ego and reply with calm, cooling words that defuse tension',
-            'Hold silent resentment forever while planning subtle retaliation later',
-            'Publicly list all their past mistakes so everyone sees they are wrong'
+ 'Immediately fire back in equally sharp words to prove superiority',
+ 'Restrain inner ego and reply with calm, cooling words that defuse tension',
+ 'Hold silent resentment forever while planning subtle retaliation later',
+ 'Publicly list all their past mistakes so everyone sees they are wrong'
           ]
         },
         correctIndex: 1,
@@ -434,22 +434,22 @@ export const SAKHIS_SHABD_KO_ANG: Sakhi[] = [
         },
         options: {
           hi: [
-            'बाहरी समाज में व्यक्ति सदैव बहुत लोकप्रिय और सम्माननीय बन जाता है',
-            'भीतर विराजमान प्रीतम (परमात्मा) से दूरी बढ़ती है और अंतर्मन अशांत हो जाता है',
-            'आत्म-चिंतन और ध्यान की गहराई अपने आप तीव्र हो जाती है',
-            'मनुष्य को किसी भी सत्संग या आत्म-निरीक्षण की आवश्यकता नहीं रहती'
+ 'बाहरी समाज में व्यक्ति सदैव बहुत लोकप्रिय और सम्माननीय बन जाता है',
+ 'भीतर विराजमान प्रीतम (परमात्मा) से दूरी बढ़ती है और अंतर्मन अशांत हो जाता है',
+ 'आत्म-चिंतन और ध्यान की गहराई अपने आप तीव्र हो जाती है',
+ 'मनुष्य को किसी भी सत्संग या आत्म-निरीक्षण की आवश्यकता नहीं रहती'
           ],
           pb: [
-            'ਬਾਹਰਲੇ ਸਮਾਜ ਵਿੱਚ ਮਨੁੱਖ ਹਮੇਸ਼ਾ ਹਰਮਨਪਿਆਰਾ ਅਤੇ ਸਨਮਾਨਿਤ ਬਣ ਜਾਂਦਾ ਹੈ',
-            'ਅੰਦਰ ਵਸਦੇ ਪ੍ਰੀਤਮ (ਪਰਮਾਤਮਾ) ਨਾਲੋਂ ਦੂਰੀ ਵਧਦੀ ਹੈ ਤੇ ਮਨ ਅਸ਼ਾਂਤ ਹੁੰਦਾ ਹੈ',
-            'ਆਤਮ-ਚਿੰਤਨ ਅਤੇ ਧਿਆਨ ਦੀ ਡੂੰਘਾਈ ਆਪਣੇ ਆਪ ਤੇਜ਼ ਹੋ ਜਾਂਦੀ ਹੈ',
-            'ਮਨੁੱਖ ਨੂੰ ਕਿਸੇ ਸਤਿਸੰਗ ਜਾਂ ਆਤਮ-ਪੜਚੋਲ ਦੀ ਲੋੜ ਨਹੀਂ ਰਹਿੰਦੀ'
+ 'ਬਾਹਰਲੇ ਸਮਾਜ ਵਿੱਚ ਮਨੁੱਖ ਹਮੇਸ਼ਾ ਹਰਮਨਪਿਆਰਾ ਅਤੇ ਸਨਮਾਨਿਤ ਬਣ ਜਾਂਦਾ ਹੈ',
+ 'ਅੰਦਰ ਵਸਦੇ ਪ੍ਰੀਤਮ (ਪਰਮਾਤਮਾ) ਨਾਲੋਂ ਦੂਰੀ ਵਧਦੀ ਹੈ ਤੇ ਮਨ ਅਸ਼ਾਂਤ ਹੁੰਦਾ ਹੈ',
+ 'ਆਤਮ-ਚਿੰਤਨ ਅਤੇ ਧਿਆਨ ਦੀ ਡੂੰਘਾਈ ਆਪਣੇ ਆਪ ਤੇਜ਼ ਹੋ ਜਾਂਦੀ ਹੈ',
+ 'ਮਨੁੱਖ ਨੂੰ ਕਿਸੇ ਸਤਿਸੰਗ ਜਾਂ ਆਤਮ-ਪੜਚੋਲ ਦੀ ਲੋੜ ਨਹੀਂ ਰਹਿੰਦੀ'
           ],
           en: [
-            'One automatically earns deep trust and lasting harmony with everyone',
-            'It creates inner restlessness and veils awareness of the Indwelling Beloved',
-            'Concentration in meditation effortlessly deepens on its own',
-            'The seeker no longer needs Satsang or self-discipline'
+ 'One automatically earns deep trust and lasting harmony with everyone',
+ 'It creates inner restlessness and veils awareness of the Indwelling Beloved',
+ 'Concentration in meditation effortlessly deepens on its own',
+ 'The seeker no longer needs Satsang or self-discipline'
           ]
         },
         correctIndex: 1,
@@ -468,22 +468,22 @@ export const SAKHIS_SHABD_KO_ANG: Sakhi[] = [
         },
         options: {
           hi: [
-            'यह बाहरी मंत्रों की संख्या गिनकर स्वर्ग में स्थान आरक्षित कराती है',
-            'यह पंचाग्नि (काम, क्रोध आदि) को शांत कर सुरति को अहंकार-मुक्त करके प्रीतम से मिलाती है',
-            'यह केवल सांसारिक वाद-विवाद में तर्क जीतने की कला सिखाती है',
-            'यह दूसरों के दोष खोजकर उनकी आलोचना करने की प्रेरणा देती है'
+ 'यह बाहरी मंत्रों की संख्या गिनकर स्वर्ग में स्थान आरक्षित कराती है',
+ 'यह पंचाग्नि (काम, क्रोध आदि) को शांत कर सुरति को अहंकार-मुक्त करके प्रीतम से मिलाती है',
+ 'यह केवल सांसारिक वाद-विवाद में तर्क जीतने की कला सिखाती है',
+ 'यह दूसरों के दोष खोजकर उनकी आलोचना करने की प्रेरणा देती है'
           ],
           pb: [
-            'ਇਹ ਬਾਹਰੀ ਗਿਣਤੀ ਦੇ ਜਾਪ ਨਾਲ ਸਵਰਗ ਵਿੱਚ ਥਾਂ ਪੱਕੀ ਕਰਵਾਉਂਦੀ ਹੈ',
-            'ਇਹ ਪੰਜ ਵਿਕਾਰਾਂ ਦੀ ਅੱਗ ਨੂੰ ਠੰਢਾ ਕਰਕੇ ਸੁਰਤ ਨੂੰ ਹੰਕਾਰ-ਮੁਕਤ ਕਰਕੇ ਪ੍ਰੀਤਮ ਨਾਲ ਮਿਲਾਉਂਦੀ ਹੈ',
-            'ਇਹ ਕੇਵਲ ਦੁਨਿਆਵੀ ਬਹਿਸ ਵਿੱਚ ਤਰਕ ਜਿੱਤਣ ਦੀ ਕਲਾ ਸਿਖਾਉਂਦੀ ਹੈ',
-            'ਇਹ ਦੂਜਿਆਂ ਦੇ ਔਗੁਣ ਲੱਭ ਕੇ ਉਨ੍ਹਾਂ ਦੀ ਆਲੋਚਨਾ ਕਰਨ ਦੀ ਪ੍ਰੇਰਨਾ ਦਿੰਦੀ ਹੈ'
+ 'ਇਹ ਬਾਹਰੀ ਗਿਣਤੀ ਦੇ ਜਾਪ ਨਾਲ ਸਵਰਗ ਵਿੱਚ ਥਾਂ ਪੱਕੀ ਕਰਵਾਉਂਦੀ ਹੈ',
+ 'ਇਹ ਪੰਜ ਵਿਕਾਰਾਂ ਦੀ ਅੱਗ ਨੂੰ ਠੰਢਾ ਕਰਕੇ ਸੁਰਤ ਨੂੰ ਹੰਕਾਰ-ਮੁਕਤ ਕਰਕੇ ਪ੍ਰੀਤਮ ਨਾਲ ਮਿਲਾਉਂਦੀ ਹੈ',
+ 'ਇਹ ਕੇਵਲ ਦੁਨਿਆਵੀ ਬਹਿਸ ਵਿੱਚ ਤਰਕ ਜਿੱਤਣ ਦੀ ਕਲਾ ਸਿਖਾਉਂਦੀ ਹੈ',
+ 'ਇਹ ਦੂਜਿਆਂ ਦੇ ਔਗੁਣ ਲੱਭ ਕੇ ਉਨ੍ਹਾਂ ਦੀ ਆਲੋਚਨਾ ਕਰਨ ਦੀ ਪ੍ਰੇਰਨਾ ਦਿੰਦੀ ਹੈ'
           ],
           en: [
-            'By accumulating counted external chants to reserve a place in heaven',
-            'By cooling the five inner passions and freeing Surat from ego to meet the Beloved within',
-            'By sharpening clever arguments to prevail in intellectual debates',
-            'By training the eye to point out flaws in others’ practice'
+ 'By accumulating counted external chants to reserve a place in heaven',
+ 'By cooling the five inner passions and freeing Surat from ego to meet the Beloved within',
+ 'By sharpening clever arguments to prevail in intellectual debates',
+ 'By training the eye to point out flaws in others’ practice'
           ]
         },
         correctIndex: 1,

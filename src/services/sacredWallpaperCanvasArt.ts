@@ -269,7 +269,7 @@ export function drawRoyalBhojpatraArt(
     width / 2,
     Math.min(width, height) * 0.13,
     Math.min(width, height) * 0.068,
-    'rgba(180, 83, 9, 0.14)'
+ 'rgba(180, 83, 9, 0.14)'
   );
   if (showBorder) {
     drawOrnateDoubleGoldFrame(ctx, width, height, 'rgba(180, 83, 9, 0.62)', '#B45309');
@@ -301,7 +301,7 @@ export function drawImperialMaroonArt(
     width / 2,
     Math.min(width, height) * 0.13,
     Math.min(width, height) * 0.072,
-    'rgba(253, 224, 71, 0.12)'
+ 'rgba(253, 224, 71, 0.12)'
   );
   if (showBorder) {
     drawOrnateDoubleGoldFrame(ctx, width, height, 'rgba(251, 191, 36, 0.72)', '#FDE047');
@@ -341,7 +341,7 @@ export function drawSatlokDivyaDhamArt(
     width / 2,
     Math.min(width, height) * 0.13,
     Math.min(width, height) * 0.068,
-    'rgba(180, 83, 9, 0.13)'
+ 'rgba(180, 83, 9, 0.13)'
   );
   if (showBorder) {
     drawOrnateDoubleGoldFrame(ctx, width, height, 'rgba(180, 83, 9, 0.65)', '#B45309');
@@ -385,7 +385,7 @@ export function drawWhiteLotusSanctuaryArt(
     width / 2,
     Math.min(width, height) * 0.13,
     Math.min(width, height) * 0.068,
-    'rgba(253, 224, 71, 0.11)'
+ 'rgba(253, 224, 71, 0.11)'
   );
   if (showBorder) {
     drawOrnateDoubleGoldFrame(ctx, width, height, 'rgba(251, 191, 36, 0.68)', '#FDE047');
@@ -423,7 +423,7 @@ export function drawKabirChauraKashiArt(
     width / 2,
     Math.min(width, height) * 0.13,
     Math.min(width, height) * 0.072,
-    'rgba(253, 224, 71, 0.12)'
+ 'rgba(253, 224, 71, 0.12)'
   );
   if (showBorder) {
     drawOrnateDoubleGoldFrame(ctx, width, height, 'rgba(245, 158, 11, 0.7)', '#FBBF24');

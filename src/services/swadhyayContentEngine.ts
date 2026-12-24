@@ -1192,7 +1192,7 @@ const ANG_PROFILES: Record<
       blessingPhrase: 'May Satguru Kabir Saheb anchor our awareness eternally in the living Satyanaam Shabd, safe beyond fear and illusion.',
     },
   },
-  'sweet-speech': {
+ 'sweet-speech': {
     hi: {
       angFocus: 'वाणी में शीतलता, विनम्रता और अहंकार-त्याग द्वारा भीतर बसे प्रीतम का सम्मान करना',
       practiceDirective: 'प्रतिक्रिया देने से पहले हम तीन श्वास रुकें और कठिन परिस्थिति में भी केवल शीतल व सम्मानजनक शब्द बोलें।',
@@ -1215,7 +1215,7 @@ const ANG_PROFILES: Record<
       blessingPhrase: 'May Satguru Kabir Saheb bless our speech with cooling grace and our hearts with ego-free peace.',
     },
   },
-  'ego-inner': {
+ 'ego-inner': {
     hi: {
       angFocus: 'बाहरी दोषारोपण छोड़कर भीतर छिपे अहंकार ("आपा") को पहचानना और निर्मल निरहंकारिता धारण करना',
       practiceDirective: 'आज हम दूसरों की त्रुटि गिनने की बजाय अपने क्रोध, श्रेष्ठता-बोध या तुलना के भाव को साक्षी बनकर शांत करें।',
@@ -1330,7 +1330,7 @@ const ANG_PROFILES: Record<
       blessingPhrase: 'May every present moment unfold meaningfully in mindfulness and truth.',
     },
   },
-  'satya-hypocrisy': {
+ 'satya-hypocrisy': {
     hi: {
       angFocus: 'बाह्य आडंबर व दिखावा त्यागकर मन, वचन और कर्म में पारदर्शी सत्य धारण करना',
       practiceDirective: 'आज हम बिना किसी दिखावे या प्रशंसा की अपेक्षा के पूर्ण ईमानदारी से एक कर्तव्य निभाएं।',
@@ -1376,7 +1376,7 @@ const ANG_PROFILES: Record<
       blessingPhrase: 'May uplifting Satsang and clear discernment bless every step of our path.',
     },
   },
-  'prem-bhakti': {
+ 'prem-bhakti': {
     hi: {
       angFocus: 'शुष्क तर्क से ऊपर उठकर निश्छल प्रेम, करुणा और विनम्र समर्पण में प्रवेश करना',
       practiceDirective: 'आज हम बिना किसी शर्त या बदले की अपेक्षा के किसी प्रियजन या सहयोगी के प्रति धैर्य और स्नेह प्रकट करें।',
@@ -1422,7 +1422,7 @@ const ANG_PROFILES: Record<
       blessingPhrase: 'May universal compassion and gentle non-violence guide our hands and hearts.',
     },
   },
-  'yoga-ghat': {
+ 'yoga-ghat': {
     hi: {
       angFocus: 'बाहरी तीर्थों का भटकाव छोड़कर घट के भीतर गूँज रहे सत्य व अनहद की अनुभूति करना',
       practiceDirective: 'आज हम १५ मिनट मौन बैठकर अपनी दृष्टि और ध्यान को बाहर से समेटकर घट के भीतर केंद्रित करें।',
@@ -1445,7 +1445,7 @@ const ANG_PROFILES: Record<
       blessingPhrase: 'May our inner sanctuary shine with awakened stillness and self-realization.',
     },
   },
-  'mind-control': {
+ 'mind-control': {
     hi: {
       angFocus: 'चंचल मन की तरंगों को साक्षी भाव व विवेक से संयमित कर सुरति को शांत रखना',
       practiceDirective: 'क्रोध या चिंता उठने पर हम तुरंत प्रतिक्रिया न देकर ५ गहरे श्वासों तक साक्षी बनकर मन को शांत करें।',
@@ -1510,7 +1510,7 @@ export function buildStep10DynamicMeditation(
 
   const isNigura =
     /nigura|saakat|निगुरा|साकट/.test(
-      `${sakhi.category || ''} ${sakhi.categoryTitle?.hi || ''} ${sakhi.text?.hi || ''}`.toLowerCase()
+ `${sakhi.category || ''} ${sakhi.categoryTitle?.hi || ''} ${sakhi.text?.hi || ''}`.toLowerCase()
     );
 
   const cleanTerm = (term?: string) => (term || '').replace(/\s*\([^)]*\)\s*/g, '').trim();
@@ -1561,16 +1561,16 @@ export function buildStep10DynamicMeditation(
     langKey === 'pb'
       ? [
           term0 ? `ਸਾਖੀ-ਪਾਠ ਤੇ "${term0}" ਦੀ ਪਰਖ` : `ਪਹਿਲੀ ਤੁਕ ਦਾ ਸਹਿਜ ਧਿਆਨ`,
-          `ਸੁਆਸ ਸਥਿਰਤਾ ਤੇ "${angTitle}" ਚੇਤਨਾ`,
+ `ਸੁਆਸ ਸਥਿਰਤਾ ਤੇ "${angTitle}" ਚੇਤਨਾ`,
         ]
       : langKey === 'en'
       ? [
           term0 ? `Still Posture & Mirroring "${term0}"` : `Grounding in the Opening Line`,
-          `Calm Breath & Honest Self-Observation`,
+ `Calm Breath & Honest Self-Observation`,
         ]
       : [
           term0 ? `प्रथम चरण: "${term0}" के दर्पण में आत्म-अवलोकन` : `प्रथम चरण: मूल पंक्ति के साथ स्थिर आसन`,
-          `प्रथम चरण: श्वास-स्थिरता व साखी-पावन स्मरण`,
+ `प्रथम चरण: श्वास-स्थिरता व साखी-पावन स्मरण`,
         ];
 
   const stage1Instruction =
@@ -1597,16 +1597,16 @@ export function buildStep10DynamicMeditation(
     langKey === 'pb'
       ? [
           term1 && term1 !== term0 ? `ਦੂਜਾ ਪੜਾਅ: "${term1}" ਤੇ ਸੁਆਸ-ਸਤਯਨਾਮ` : `ਦੂਜਾ ਪੜਾਅ: ਦੂਜੀ ਤੁਕ ਦਾ ਅੰਦਰੂਨੀ ਮਰਮ`,
-          `ਦੂਜਾ ਪੜਾਅ: "${angTitle}" ਵਿੱਚ ਸੁਰਤ-ਲੈਅ`,
+ `ਦੂਜਾ ਪੜਾਅ: "${angTitle}" ਵਿੱਚ ਸੁਰਤ-ਲੈਅ`,
         ]
       : langKey === 'en'
       ? [
           term1 && term1 !== term0 ? `Stage 2: Breath Rhythm & "${term1}"` : `Stage 2: Breathing Into the Second Line`,
-          `Stage 2: Satyanaam Cadence & Inner Turning`,
+ `Stage 2: Satyanaam Cadence & Inner Turning`,
         ]
       : [
           term1 && term1 !== term0 ? `द्वितीय चरण: "${term1}" एवं श्वास-सत्यनाम लय` : `द्वितीय चरण: दूसरी पंक्ति का अंतरंग धारण`,
-          `द्वितीय चरण: अजपा श्वास एवं विवेक-जागरण`,
+ `द्वितीय चरण: अजपा श्वास एवं विवेक-जागरण`,
         ];
 
   const stage2Instruction =

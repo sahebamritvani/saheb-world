@@ -251,7 +251,7 @@ export const GlobalMode7Controller: React.FC<GlobalMode7ControllerProps> = ({
   if (!isMode7Active) return null;
 
   return (
-    <FloatingAutoScrollBar
+ <FloatingAutoScrollBar
       isActive={isMode7Active}
       isPaused={!isAutoScrolling && nextChapterCountdown === null}
       speed={autoScrollSpeed}

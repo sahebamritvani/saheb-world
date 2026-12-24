@@ -604,11 +604,11 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto space-y-6 pb-12 relative animate-fadeIn select-none">
+ <div className="w-full max-w-4xl mx-auto space-y-6 pb-12 relative animate-fadeIn select-none">
       {/* Falling Flower Petals Shower Effect */}
-      <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden">
+ <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden">
         {fallingPetals.map((petal) => (
-          <motion.div
+ <motion.div
             key={petal.id}
             initial={{ y: -40, opacity: 1, rotate: 0 }}
             animate={{ y: '100vh', opacity: [1, 0.9, 0], rotate: 360 }}
@@ -617,13 +617,13 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
             className="absolute text-xl sm:text-2xl"
           >
             🌸
-          </motion.div>
+ </motion.div>
         ))}
-      </div>
+ </div>
 
       {/* Move Salutation Vani Speaker Action into the Global Movable Settings Top Bar */}
-      <MasterTopbarPortal>
-        <button
+ <MasterTopbarPortal>
+ <button
           type="button"
           id="slot14-topbar-pranam-btn"
           onClick={handlePranamChant}
@@ -636,13 +636,13 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
           title={language === 'pb' ? 'ਨਮਨ ਵਾਣੀ ਸੁਣੋ' : language === 'en' ? 'Listen Salutation Chant' : 'नमन वाणी सुनें'}
           aria-label={language === 'pb' ? 'ਨਮਨ ਵਾਣੀ' : language === 'en' ? 'Salutation Chant' : 'नमन वाणी'}
         >
-          <Volume2 className="w-3.5 h-3.5 shrink-0" />
-          <span>{language === 'pb' ? 'ਨਮਨ ਵਾਣੀ' : language === 'en' ? 'Vani' : 'नमन वाणी'}</span>
-        </button>
-      </MasterTopbarPortal>
+ <Volume2 className="w-3.5 h-3.5 shrink-0" />
+ <span>{language === 'pb' ? 'ਨਮਨ ਵਾਣੀ' : language === 'en' ? 'Vani' : 'नमन वाणी'}</span>
+ </button>
+ </MasterTopbarPortal>
 
       {/* Main Darshan Card */}
-      <div
+ <div
         style={{
           backgroundColor: theme.cardBg,
           borderColor: theme.cardBorder,
@@ -653,8 +653,8 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
 
         {/* Toast Alert */}
         {toastMessage && (
-          <div className="space-y-1.5">
-            <motion.div
+ <div className="space-y-1.5">
+ <motion.div
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
@@ -666,40 +666,40 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
               className="p-3 rounded-2xl border text-center font-bold text-xs sm:text-sm shadow-sm"
             >
               {toastMessage}
-            </motion.div>
-            <div className="p-3 rounded-2xl border border-amber-500/40 bg-amber-500/12 text-amber-950 dark:text-amber-200 text-xs font-serif leading-relaxed text-center shadow-xs">
+ </motion.div>
+ <div className="p-3 rounded-2xl border border-amber-500/40 bg-amber-500/12 text-amber-950 dark:text-amber-200 text-xs font-serif leading-relaxed text-center shadow-xs">
               💡 फोन पर तुरंत सेव हो गया है। इसे APK व सभी साधकों के लिए स्थायी बनाने हेतु '📥 डेटा बैकअप डाउनलोड करें' दबाकर GitHub के src/data/saheb-world-backup.json में अपलोड करें।
-            </div>
-          </div>
+ </div>
+ </div>
         )}
 
         {/* Admin Status Banner (STRICTLY ONLY visible when Admin is authenticated) */}
         {isAdmin && (
-          <div
+ <div
             style={{
               backgroundColor: theme.mode === 'mystic_dark' ? '#1E293B' : '#ECFDF5',
               borderColor: '#10B981',
             }}
             className="p-3.5 sm:p-4 rounded-2xl border-2 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-fadeIn"
           >
-            <div className="flex items-center gap-2.5">
-              <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
-              <div>
-                <h5 className="text-xs sm:text-sm font-black font-serif text-emerald-950 dark:text-emerald-200 flex items-center gap-1.5">
-                  <span>👑 सतगुरु साहेब एडमिन मोड सक्रिय (Admin Authorized)</span>
-                </h5>
-                <p className="text-[0.6875rem] text-emerald-900/80 dark:text-emerald-300/80 font-serif">
+ <div className="flex items-center gap-2.5">
+ <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
+ <div>
+ <h5 className="text-xs sm:text-sm font-black font-serif text-emerald-950 dark:text-emerald-200 flex items-center gap-1.5">
+ <span>👑 सतगुरु साहेब एडमिन मोड सक्रिय (Admin Authorized)</span>
+ </h5>
+ <p className="text-[0.6875rem] text-emerald-900/80 dark:text-emerald-300/80 font-serif">
                   केवल आप (प्रशासक पासकी द्वारा अधिकृत) पावन दर्शन स्वरूप अपलोड व संपादित कर सकते हैं।
-                </p>
-              </div>
-            </div>
-          </div>
+ </p>
+ </div>
+ </div>
+ </div>
         )}
 
         {/* Central Darshan Frame */}
-        <div className="flex flex-col items-center justify-center text-center space-y-4 pt-2">
-          <div className="text-center pt-1 pb-1">
-            <h1
+ <div className="flex flex-col items-center justify-center text-center space-y-4 pt-2">
+ <div className="text-center pt-1 pb-1">
+ <h1
               style={{ color: theme.sacredMaroon }}
               className="text-xl sm:text-2xl md:text-3xl font-black font-serif tracking-wide leading-tight"
             >
@@ -708,12 +708,12 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                 : language === 'en'
                 ? 'Satguru Kabir Saheb Divine Sacred Darshan'
                 : 'सतगुरु कबीर साहेब दिव्य पावन दर्शन'}
-            </h1>
-          </div>
+ </h1>
+ </div>
 
           {/* Hidden File Input strictly gated for Admin */}
           {isAdmin && (
-            <input
+ <input
               type="file"
               ref={fileInputRef}
               onChange={handleFileUpload}
@@ -759,8 +759,8 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
             const activeSlide = visibleSlides[clampedIdx] || null;
 
             return (
-              <div className="w-full flex flex-col items-center space-y-2.5">
-                <div
+ <div className="w-full flex flex-col items-center space-y-2.5">
+ <div
                   style={
                     activeSlide || isAdmin
                       ? { borderColor: theme.accentGold, backgroundColor: theme.bgSecondary }
@@ -773,8 +773,8 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                   }
                 >
                   {activeSlide ? (
-                    <div className="relative w-full h-full rounded-2xl overflow-hidden flex items-center justify-center bg-gradient-to-b from-[#2A180B] via-[#3A2210] to-[#1F1208] shadow-inner border border-amber-500/40">
-                      <OfflineMediaImage
+ <div className="relative w-full h-full rounded-2xl overflow-hidden flex items-center justify-center bg-gradient-to-b from-[#2A180B] via-[#3A2210] to-[#1F1208] shadow-inner border border-amber-500/40">
+ <OfflineMediaImage
                         key={`${activeSlide.id}-${activeSlide.url}`}
                         src={activeSlide.url}
                         fallbackSrc="/images/Satguru_ji_02.webp"
@@ -789,8 +789,8 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                       />
 
                       {visibleSlides.length > 1 && (
-                        <>
-                          <button
+ <>
+ <button
                             type="button"
                             onClick={() => {
                               sacredHaptics.lightTap();
@@ -801,9 +801,9 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                             aria-label="Previous Darshan Image"
                             className="absolute left-2 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] w-10 h-10 rounded-full bg-black/55 hover:bg-black/75 text-amber-200 border border-amber-400/50 flex items-center justify-center shadow-lg transition cursor-pointer"
                           >
-                            <ChevronLeft className="w-5 h-5" />
-                          </button>
-                          <button
+ <ChevronLeft className="w-5 h-5" />
+ </button>
+ <button
                             type="button"
                             onClick={() => {
                               sacredHaptics.lightTap();
@@ -812,70 +812,70 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                             aria-label="Next Darshan Image"
                             className="absolute right-2 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] w-10 h-10 rounded-full bg-black/55 hover:bg-black/75 text-amber-200 border border-amber-400/50 flex items-center justify-center shadow-lg transition cursor-pointer"
                           >
-                            <ChevronRight className="w-5 h-5" />
-                          </button>
-                          <div className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/65 border border-amber-400/45 text-[11px] font-bold font-mono text-amber-100 whitespace-nowrap">
+ <ChevronRight className="w-5 h-5" />
+ </button>
+ <div className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/65 border border-amber-400/45 text-[11px] font-bold font-mono text-amber-100 whitespace-nowrap">
                             {clampedIdx + 1} / {visibleSlides.length}
-                          </div>
-                        </>
+ </div>
+ </>
                       )}
-                    </div>
+ </div>
                   ) : isAdmin ? (
-                    <button
+ <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
                       className="w-full h-full rounded-2xl border-2 border-dashed border-amber-500/55 bg-amber-500/5 hover:bg-amber-500/12 flex flex-col items-center justify-center gap-2.5 p-6 text-center transition cursor-pointer"
                     >
-                      <Upload className="w-7 h-7 text-amber-600 dark:text-amber-400" />
-                      <span className="text-xs sm:text-sm font-serif font-bold text-amber-900 dark:text-amber-200">
+ <Upload className="w-7 h-7 text-amber-600 dark:text-amber-400" />
+ <span className="text-xs sm:text-sm font-serif font-bold text-amber-900 dark:text-amber-200">
                         {language === 'pb'
                           ? 'ਪਾਵਨ ਦਰਸ਼ਨ ਚਿੱਤਰ ਅੱਪਲੋਡ ਕਰੋ (Admin)'
                           : language === 'en'
                           ? 'Upload Sacred Darshan Portrait (Admin)'
                           : 'पावन दर्शन स्वरूप अपलोड करें (Admin)'}
-                      </span>
-                    </button>
+ </span>
+ </button>
                   ) : (
-                    <div
+ <div
                       aria-hidden="true"
                       className="w-full h-full rounded-2xl"
                     />
                   )}
 
                   {activeSlide && (
-                    <div className="absolute inset-0 rounded-3xl ring-1 ring-amber-400/30 pointer-events-none" />
+ <div className="absolute inset-0 rounded-3xl ring-1 ring-amber-400/30 pointer-events-none" />
                   )}
-                </div>
+ </div>
 
                 {/* Localized Caption for Active Slot #14 Portrait */}
                 {activeSlide && activeSlide.isFromSlot14 && (activeSlide.title || activeSlide.subtitle) && (
-                  <div className="w-full max-w-md px-3 text-center space-y-0.5">
+ <div className="w-full max-w-md px-3 text-center space-y-0.5">
                     {activeSlide.title && (
-                      <p
+ <p
                         style={{ color: theme.sacredMaroon }}
                         className="text-sm sm:text-base font-black font-serif leading-snug"
                       >
                         {activeSlide.title}
-                      </p>
+ </p>
                     )}
                     {activeSlide.subtitle && (
-                      <p
+ <p
                         style={{ color: theme.textSecondary }}
                         className="text-xs font-serif opacity-90 leading-relaxed"
                       >
                         {activeSlide.subtitle}
-                      </p>
+ </p>
                     )}
-                  </div>
+ </div>
                 )}
 
                 {/* Thumbnail Switcher Strip when Multiple Slot #14 Portraits Exist */}
                 {visibleSlides.length > 1 && (
-                  <div className="w-full max-w-md flex items-center justify-center gap-2 overflow-x-auto py-1 px-2">
+ <div className="w-full max-w-md flex items-center justify-center gap-2 overflow-x-auto py-1 px-2">
                     {visibleSlides.map((slide, idx) => {
                       const isSel = idx === clampedIdx;
                       return (
-                        <button
+ <button
                           key={slide.id}
                           type="button"
                           onClick={() => {
@@ -889,23 +889,23 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                           }`}
                           title={slide.title || `Darshan ${idx + 1}`}
                         >
-                          <OfflineMediaImage
+ <OfflineMediaImage
                             src={slide.url}
                             fallbackSrc="/images/Satguru_ji_02.webp"
                             alt={slide.title || `Darshan ${idx + 1}`}
                             className="w-full h-full object-contain"
                           />
-                        </button>
+ </button>
                       );
                     })}
-                  </div>
+ </div>
                 )}
-              </div>
+ </div>
             );
           })()}
 
           {/* Sacred Satyanaam Dohas Box directly beneath the Pawan Darshan portrait */}
-          <div
+ <div
             ref={satyanaamDohasRef}
             id="slot14-satyanaam-dohas"
             style={{
@@ -920,7 +920,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
               highlightedSection === 'satyanaam-dohas' ? 'ring-4 ring-amber-400/50' : ''
             }`}
           >
-            <div
+ <div
               onClick={() => {
                 sacredHaptics.lightTap();
                 setShowSatyanaamDohas((prev) => !prev);
@@ -928,8 +928,8 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
               className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b cursor-pointer select-none"
               style={{ borderColor: theme.borderOrnament }}
             >
-              <div className="text-left flex-1 min-w-[200px]">
-                <p
+ <div className="text-left flex-1 min-w-[200px]">
+ <p
                   style={{ color: theme.accentGold }}
                   className="text-[11px] font-bold uppercase tracking-widest"
                 >
@@ -938,31 +938,31 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                     : language === 'en'
                     ? '|| Sacred Satyanaam Vani ||'
                     : '।। पावन सत्यनाम वाणी ।।'}
-                </p>
-                <h2
+ </p>
+ <h2
                   style={{ color: theme.sacredMaroon }}
                   className="text-sm sm:text-base font-serif font-black flex items-center gap-1.5"
                 >
-                  <span>
+ <span>
                     {language === 'pb'
                       ? 'ਸਤਯਨਾਮ ਮਹਿਮਾ ਪਾਵਨ ਦੋਹੇ'
                       : language === 'en'
                       ? 'Sacred Satyanaam Mahima Dohas'
                       : 'सत्यनाम महिमा पावन दोहे'}
-                  </span>
+ </span>
                   {showSatyanaamDohas ? (
-                    <ChevronUp className="w-4 h-4 text-amber-600 shrink-0" />
+ <ChevronUp className="w-4 h-4 text-amber-600 shrink-0" />
                   ) : (
-                    <ChevronDown className="w-4 h-4 text-amber-600 shrink-0" />
+ <ChevronDown className="w-4 h-4 text-amber-600 shrink-0" />
                   )}
-                </h2>
-              </div>
+ </h2>
+ </div>
 
-              <div 
+ <div 
                 className="flex flex-wrap items-center gap-1.5"
                 onClick={(e) => e.stopPropagation()}
               >
-                <button
+ <button
                   type="button"
                   onClick={() =>
                     handleToggleRecite('satyanaam_doha', getSatyanaamCombinedDohasText(language, showSatyanaamBhavarth))
@@ -978,11 +978,11 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                   className="min-h-[38px] px-2.5 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition cursor-pointer"
                 >
                   {speakingSection === 'satyanaam_doha' ? (
-                    <VolumeX className="w-3.5 h-3.5" />
+ <VolumeX className="w-3.5 h-3.5" />
                   ) : (
-                    <Volume2 className="w-3.5 h-3.5" style={{ color: theme.accentGold }} />
+ <Volume2 className="w-3.5 h-3.5" style={{ color: theme.accentGold }} />
                   )}
-                  <span>
+ <span>
                     {speakingSection === 'satyanaam_doha'
                       ? language === 'pb'
                         ? 'ਰੋਕੋ'
@@ -994,14 +994,14 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                       : language === 'en'
                       ? 'Listen'
                       : 'सुनें'}
-                  </span>
-                </button>
+ </span>
+ </button>
 
-                <button
+ <button
                   type="button"
                   onClick={() =>
                     handleCopySacredText(
-                      'satyanaam_doha',
+ 'satyanaam_doha',
                       language === 'pb'
                         ? 'ਸਤਯਨਾਮ ਮਹਿਮਾ ਪਾਵਨ ਦੋਹੇ'
                         : language === 'en'
@@ -1018,11 +1018,11 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                   className="min-h-[38px] px-2.5 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition cursor-pointer"
                 >
                   {copiedSection === 'satyanaam_doha' ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-600" />
+ <Check className="w-3.5 h-3.5 text-emerald-600" />
                   ) : (
-                    <Copy className="w-3.5 h-3.5 text-amber-600" />
+ <Copy className="w-3.5 h-3.5 text-amber-600" />
                   )}
-                  <span>
+ <span>
                     {copiedSection === 'satyanaam_doha'
                       ? language === 'pb'
                         ? 'ਕਾਪੀ ਹੋਇਆ'
@@ -1034,10 +1034,10 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                       : language === 'en'
                       ? 'Copy'
                       : 'कॉपी'}
-                  </span>
-                </button>
+ </span>
+ </button>
 
-                <button
+ <button
                   type="button"
                   onClick={handleShareAllSatyanaamDohasText}
                   style={{
@@ -1054,17 +1054,17 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                       : 'सभी दोहे टेक्स्ट शेयर करें'
                   }
                 >
-                  <Share2 className="w-3.5 h-3.5 text-amber-600" />
-                  <span>
+ <Share2 className="w-3.5 h-3.5 text-amber-600" />
+ <span>
                     {language === 'pb'
                       ? 'ਟੈਕਸਟ ਸ਼ੇਅਰ'
                       : language === 'en'
                       ? 'Share Text'
                       : 'टेक्स्ट शेयर'}
-                  </span>
-                </button>
+ </span>
+ </button>
 
-                <button
+ <button
                   type="button"
                   aria-expanded={showSatyanaamDohas}
                   onClick={() => {
@@ -1084,7 +1084,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                   }
                 >
                   {showSatyanaamDohas ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                  <span>
+ <span>
                     {showSatyanaamDohas
                       ? language === 'pb'
                         ? 'ਸਮੇਟੋ'
@@ -1096,22 +1096,22 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                       : language === 'en'
                       ? 'View Dohas'
                       : 'दोहे देखें'}
-                  </span>
-                </button>
-              </div>
-            </div>
+ </span>
+ </button>
+ </div>
+ </div>
 
-            <AnimatePresence>
+ <AnimatePresence>
               {showSatyanaamDohas && (
-                <motion.div
+ <motion.div
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: 'auto' }}
                   exit={{ opacity: 0, height: 0 }}
                   className="space-y-4 overflow-hidden"
                 >
                   {/* Toggle Bhavarth visibility */}
-                  <div className="flex justify-center">
-                    <button
+ <div className="flex justify-center">
+ <button
                       type="button"
                       onClick={() => {
                         sacredHaptics.lightTap();
@@ -1124,8 +1124,8 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                       }}
                       className="min-h-[36px] px-3.5 py-1 rounded-xl border text-xs font-serif font-bold flex items-center gap-1.5 hover:opacity-90 transition cursor-pointer"
                     >
-                      <BookOpen className="w-3.5 h-3.5 text-amber-600" />
-                      <span>
+ <BookOpen className="w-3.5 h-3.5 text-amber-600" />
+ <span>
                         {showSatyanaamBhavarth
                           ? language === 'pb'
                             ? 'ਭਾਵਾਰਥ ਛੁਪਾਓ'
@@ -1137,19 +1137,19 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                           : language === 'en'
                           ? 'Show Bhavarth'
                           : 'भावार्थ देखो'}
-                      </span>
+ </span>
                       {showSatyanaamBhavarth ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                    </button>
-                  </div>
+ </button>
+ </div>
 
-                  <div className="space-y-4">
+ <div className="space-y-4">
                     {SATYANAAM_SACRED_DOHAS.map((doha, idx) => {
                       const dohaSpeechId = `satyanaam_doha_${doha.id}`;
                       const dohaTextForSpeech = `${doha.lines[language][0]}\n${doha.lines[language][1]}${
                         showSatyanaamBhavarth ? `\n${doha.bhavarth[language]}` : ''
                       }`;
                       return (
-                        <div
+ <div
                           key={doha.id}
                           style={{
                             backgroundColor: theme.cardBg,
@@ -1157,31 +1157,31 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                           }}
                           className="p-4 rounded-2xl border space-y-3 shadow-2xs"
                         >
-                          <p
+ <p
                             style={{ color: theme.textSecondary }}
                             className="text-[11px] font-serif font-bold tracking-wider opacity-85"
                           >
                             {doha.label[language]}
-                          </p>
+ </p>
 
-                          <div
+ <div
                             lang={language === 'pb' ? 'pa' : language}
                             style={{ color: theme.sacredMaroon, textAlign: 'center' }}
                             className="font-serif sacred-verse-typography font-bold text-base sm:text-lg leading-relaxed space-y-1 !text-center select-text"
                           >
-                            <p className="!text-center">{doha.lines[language][0]}</p>
-                            <p className="!text-center">{doha.lines[language][1]}</p>
-                          </div>
+ <p className="!text-center">{doha.lines[language][0]}</p>
+ <p className="!text-center">{doha.lines[language][1]}</p>
+ </div>
 
                           {showSatyanaamBhavarth && (
-                            <div
+ <div
                               style={{
                                 backgroundColor: theme.stepActiveBg,
                                 borderColor: theme.borderOrnament,
                               }}
                               className="p-3 rounded-xl border text-left space-y-1"
                             >
-                              <span
+ <span
                                 style={{ color: theme.accentGold }}
                                 className="text-[11px] font-serif font-black tracking-wide block"
                               >
@@ -1190,19 +1190,19 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                                   : language === 'en'
                                   ? '🕊️ Spiritual Meaning (Bhavarth):'
                                   : '🕊️ भावार्थ:'}
-                              </span>
-                              <p
+ </span>
+ <p
                                 style={{ color: theme.textSecondary }}
                                 className="text-xs sm:text-sm font-serif leading-relaxed"
                               >
                                 {doha.bhavarth[language]}
-                              </p>
-                            </div>
+ </p>
+ </div>
                           )}
 
                           {/* Per-Doha Actions: Listen, Share as Text, Share as Image Card */}
-                          <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-                            <button
+ <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+ <button
                               type="button"
                               onClick={() => handleToggleRecite(dohaSpeechId, dohaTextForSpeech)}
                               style={{
@@ -1216,11 +1216,11 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                               className="min-h-[36px] px-3 py-1 rounded-xl border text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition cursor-pointer"
                             >
                               {speakingSection === dohaSpeechId ? (
-                                <VolumeX className="w-3.5 h-3.5" />
+ <VolumeX className="w-3.5 h-3.5" />
                               ) : (
-                                <Volume2 className="w-3.5 h-3.5" style={{ color: theme.accentGold }} />
+ <Volume2 className="w-3.5 h-3.5" style={{ color: theme.accentGold }} />
                               )}
-                              <span>
+ <span>
                                 {speakingSection === dohaSpeechId
                                   ? language === 'pb'
                                     ? 'ਰੋਕੋ'
@@ -1232,10 +1232,10 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                                   : language === 'en'
                                   ? 'Listen'
                                   : 'सुनें'}
-                              </span>
-                            </button>
+ </span>
+ </button>
 
-                            <button
+ <button
                               type="button"
                               onClick={() => {
                                 sacredHaptics.lightTap();
@@ -1248,17 +1248,17 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                               }}
                               className="min-h-[36px] px-3 py-1 rounded-xl border text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition cursor-pointer"
                             >
-                              <FileText className="w-3.5 h-3.5 text-amber-600" />
-                              <span>
+ <FileText className="w-3.5 h-3.5 text-amber-600" />
+ <span>
                                 {language === 'pb'
                                   ? 'ਟੈਕਸਟ ਸ਼ੇਅਰ'
                                   : language === 'en'
                                   ? 'Share as Text'
                                   : 'टेक्स्ट शेयर'}
-                              </span>
-                            </button>
+ </span>
+ </button>
 
-                            <button
+ <button
                               type="button"
                               onClick={() => {
                                 sacredHaptics.lightTap();
@@ -1271,29 +1271,29 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                               }}
                               className="min-h-[36px] px-3 py-1 rounded-xl border text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition cursor-pointer"
                             >
-                              <ImageIcon className="w-3.5 h-3.5 text-amber-700" />
-                              <span>
+ <ImageIcon className="w-3.5 h-3.5 text-amber-700" />
+ <span>
                                 {language === 'pb'
                                   ? 'ਇਮੇਜ ਕਾਰਡ'
                                   : language === 'en'
                                   ? 'Share as Image'
                                   : 'इमेज शेयर (कार्ड)'}
-                              </span>
-                            </button>
-                          </div>
-                        </div>
+ </span>
+ </button>
+ </div>
+ </div>
                       );
                     })}
-                  </div>
-                </motion.div>
+ </div>
+ </motion.div>
               )}
-            </AnimatePresence>
-          </div>
+ </AnimatePresence>
+ </div>
 
           {/* STRICTLY ADMIN-ONLY Upload, Fit & Reset Controls */}
           {isAdmin && (
-            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-              <button
+ <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+ <button
                 type="button"
                 disabled={isUploading}
                 onClick={() => fileInputRef.current?.click()}
@@ -1304,8 +1304,8 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                 }}
                 className="min-h-[44px] px-4 py-2 rounded-xl border-2 font-bold font-serif text-xs sm:text-sm flex items-center gap-2 hover:scale-105 active:scale-95 transition cursor-pointer shadow-xs disabled:opacity-60"
               >
-                <Upload className="w-4 h-4 text-amber-700" />
-                <span>
+ <Upload className="w-4 h-4 text-amber-700" />
+ <span>
                   {isUploading
                     ? language === 'hi'
                       ? 'अपलोड हो रहा है...'
@@ -1315,12 +1315,12 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                     : language === 'en'
                     ? 'Upload / Change Swaroop'
                     : 'पावन स्वरूप अपलोड / बदलें'}
-                </span>
-              </button>
+ </span>
+ </button>
 
               {portraitState.imageData && (
-                <>
-                  <button
+ <>
+ <button
                     type="button"
                     onClick={() =>
                       handleToggleObjectFit(portraitState.objectFit === 'contain' ? 'cover' : 'contain')
@@ -1333,19 +1333,19 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                     className="min-h-[44px] px-3 py-2 rounded-xl border font-bold text-xs flex items-center gap-1.5 hover:bg-black/5 transition cursor-pointer"
                   >
                     {portraitState.objectFit === 'contain' ? (
-                      <>
-                        <Maximize2 className="w-3.5 h-3.5 text-amber-600" />
-                        <span>{language === 'pb' ? 'ਫ੍ਰੇਮ ਭਰੋ (Cover)' : language === 'en' ? 'Fill Frame' : 'फ़्रेम भरें (Cover)'}</span>
-                      </>
+ <>
+ <Maximize2 className="w-3.5 h-3.5 text-amber-600" />
+ <span>{language === 'pb' ? 'ਫ੍ਰੇਮ ਭਰੋ (Cover)' : language === 'en' ? 'Fill Frame' : 'फ़्रेम भरें (Cover)'}</span>
+ </>
                     ) : (
-                      <>
-                        <Minimize2 className="w-3.5 h-3.5 text-amber-600" />
-                        <span>{language === 'pb' ? 'ਪੂਰਾ ਚਿੱਤਰ (Contain)' : language === 'en' ? 'Fit Full' : 'पूर्ण चित्र (Contain)'}</span>
-                      </>
+ <>
+ <Minimize2 className="w-3.5 h-3.5 text-amber-600" />
+ <span>{language === 'pb' ? 'ਪੂਰਾ ਚਿੱਤਰ (Contain)' : language === 'en' ? 'Fit Full' : 'पूर्ण चित्र (Contain)'}</span>
+ </>
                     )}
-                  </button>
+ </button>
 
-                  <button
+ <button
                     type="button"
                     onClick={handleResetImage}
                     style={{
@@ -1355,23 +1355,23 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                     }}
                     className="min-h-[44px] px-3 py-2 rounded-xl border font-bold text-xs flex items-center gap-1.5 hover:bg-black/5 transition cursor-pointer"
                   >
-                    <RotateCcw className="w-3.5 h-3.5" />
-                    <span>
+ <RotateCcw className="w-3.5 h-3.5" />
+ <span>
                       {language === 'pb'
                         ? 'ਡਿਫ਼ਾਲਟ ਚਿੱਤਰ ਤੇ ਵਾਪਸ ਜਾਓ (Reset to Default)'
                         : language === 'en'
                         ? 'Reset to Default'
                         : 'डिफ़ॉल्ट चित्र पर लौटें (Reset to Default)'}
-                    </span>
-                  </button>
-                </>
+ </span>
+ </button>
+ </>
               )}
-            </div>
+ </div>
           )}
 
           {/* Sacred Mantra & Offer Flowers Actions */}
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <button
+ <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+ <button
               onClick={handleOfferFlowers}
               style={{
                 backgroundColor: theme.buttonPrimaryBg,
@@ -1379,23 +1379,23 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
               }}
               className="px-6 py-3 rounded-2xl font-bold font-serif text-sm sm:text-base flex items-center gap-2.5 shadow-lg hover:scale-105 active:scale-95 transition cursor-pointer"
             >
-              <Flower2 className="w-5 h-5 animate-pulse" />
-              <span>
+ <Flower2 className="w-5 h-5 animate-pulse" />
+ <span>
                 {language === 'pb'
                   ? `ਪੁਸ਼ਪ ਅਰਪਣ ਕਰੋ (${flowerCount})`
                   : language === 'en'
                   ? `Offer Flowers (${flowerCount})`
                   : `पुष्प अर्पण करें (${flowerCount})`}
-              </span>
-            </button>
-          </div>
-        </div>
-      </div>
+ </span>
+ </button>
+ </div>
+ </div>
+ </div>
 
       {/* ===================================================================== */}
       {/* SACRED SHLOKA DHYANAM (श्लोक ध्यानं) WITH SHOW/HIDE & DEEP MEANING    */}
       {/* ===================================================================== */}
-      <div
+ <div
         ref={shlokaDhyanamRef}
         id="slot14-shloka-dhyanam"
         style={{
@@ -1408,34 +1408,34 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
           highlightedSection === 'shloka-dhyanam' ? 'ring-4 ring-amber-400/50' : ''
         }`}
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3.5" style={{ borderColor: theme.cardBorder }}>
-          <div className="flex items-center gap-3">
-            <div
+ <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3.5" style={{ borderColor: theme.cardBorder }}>
+ <div className="flex items-center gap-3">
+ <div
               style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold, color: theme.sacredMaroon }}
               className="w-10 h-10 rounded-2xl border flex items-center justify-center shrink-0"
             >
-              <Sparkles className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 style={{ color: theme.sacredMaroon }} className="text-lg sm:text-xl font-black font-serif">
+ <Sparkles className="w-5 h-5" />
+ </div>
+ <div>
+ <h2 style={{ color: theme.sacredMaroon }} className="text-lg sm:text-xl font-black font-serif">
                 {language === 'pb'
-                  ? '🙏 ਸ਼ਲੋਕ ਧਿਆਨੰ (ਸਤਗੁਰੂ ਸਰੂਪ ਧਿਆਨ)'
+                  ? 'ਸ਼ਲੋਕ ਧਿਆਨੰ (ਸਤਗੁਰੂ ਸਰੂਪ ਧਿਆਨ)'
                   : language === 'en'
-                  ? '🙏 Shloka Dhyanam (Sacred Form Contemplation)'
-                  : '🙏 श्लोक ध्यानं (सतगुरु स्वरूप ध्यान स्तुति)'}
-              </h2>
-              <p className="text-xs font-serif opacity-90" style={{ color: theme.textSecondary }}>
+                  ? 'Shloka Dhyanam (Sacred Form Contemplation)'
+                  : 'श्लोक ध्यानं (सतगुरु स्वरूप ध्यान स्तुति)'}
+ </h2>
+ <p className="text-xs font-serif opacity-90" style={{ color: theme.textSecondary }}>
                 {language === 'pb'
                   ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਸ਼ਵੇਤ-ਮੰਗਲ ਸਰੂਪ ਦਾ ਪਾਵਨ ਧਿਆਨ'
                   : language === 'en'
                   ? 'Meditative invocation of Satguru Kabir Saheb’s pure luminous white form'
                   : 'सतगुरु कबीर साहेब के श्वेत-मंगल, करुणामय दिव्य स्वरूप का पावन ध्यान'}
-              </p>
-            </div>
-          </div>
+ </p>
+ </div>
+ </div>
 
-          <div className="flex items-center gap-2 flex-wrap">
-            <button
+ <div className="flex items-center gap-2 flex-wrap">
+ <button
               type="button"
               onClick={() => handleToggleRecite('dhyan', SHLOKA_DHYANAM_TEXT[language])}
               style={{
@@ -1446,7 +1446,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
               className="min-h-[40px] px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 hover:scale-105 transition cursor-pointer"
             >
               {speakingSection === 'dhyan' ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" style={{ color: theme.accentGold }} />}
-              <span>
+ <span>
                 {speakingSection === 'dhyan'
                   ? language === 'pb'
                     ? 'ਰੋਕੋ'
@@ -1458,14 +1458,14 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                   : language === 'en'
                   ? 'Listen'
                   : 'सुनें'}
-              </span>
-            </button>
+ </span>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={() =>
                 handleCopySacredText(
-                  'dhyan',
+ 'dhyan',
                   language === 'pb' ? 'ਸ਼ਲੋਕ ਧਿਆਨੰ' : language === 'en' ? 'Shloka Dhyanam' : 'श्लोक ध्यानं',
                   SHLOKA_DHYANAM_TEXT[language]
                 )
@@ -1474,7 +1474,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
               className="min-h-[40px] px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 hover:scale-105 transition cursor-pointer"
             >
               {copiedSection === 'dhyan' ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4 text-amber-600" />}
-              <span>
+ <span>
                 {copiedSection === 'dhyan'
                   ? language === 'pb'
                     ? 'ਕਾਪੀ ਹੋਇਆ'
@@ -1486,10 +1486,10 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                   : language === 'en'
                   ? 'Copy'
                   : 'कॉपी'}
-              </span>
-            </button>
+ </span>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.lightTap();
@@ -1503,7 +1503,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
               className="min-h-[40px] px-3.5 py-1.5 rounded-xl border text-xs font-black font-serif flex items-center gap-1.5 hover:scale-105 transition cursor-pointer shadow-xs"
             >
               {showDhyanShloka ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              <span>
+ <span>
                 {showDhyanShloka
                   ? language === 'pb'
                     ? 'ਲੁਕਾਓ'
@@ -1515,32 +1515,32 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                   : language === 'en'
                   ? 'Show Shloka'
                   : 'दिखाओ (Show)'}
-              </span>
-            </button>
-          </div>
-        </div>
+ </span>
+ </button>
+ </div>
+ </div>
 
-        <AnimatePresence>
+ <AnimatePresence>
           {showDhyanShloka && (
-            <motion.div
+ <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               className="space-y-4 overflow-hidden"
             >
-              <div
+ <div
                 style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
                 className="p-4 sm:p-6 rounded-2xl border text-center space-y-3"
               >
-                <p
+ <p
                   style={{ color: theme.sacredMaroon }}
                   className="font-serif font-bold text-sm sm:text-lg leading-loose whitespace-pre-line tracking-wide"
                 >
                   {SHLOKA_DHYANAM_TEXT[language]}
-                </p>
+ </p>
 
-                <div className="pt-2 flex justify-center">
-                  <button
+ <div className="pt-2 flex justify-center">
+ <button
                     type="button"
                     onClick={() => {
                       sacredHaptics.lightTap();
@@ -1553,8 +1553,8 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                     }}
                     className="min-h-[40px] px-4 py-2 rounded-xl border text-xs sm:text-sm font-serif font-bold flex items-center gap-2 hover:scale-105 transition cursor-pointer"
                   >
-                    <BookOpen className="w-4 h-4" />
-                    <span>
+ <BookOpen className="w-4 h-4" />
+ <span>
                       {showDhyanMeaning
                         ? language === 'pb'
                           ? 'ਗਹਿਰਾ ਅਧਿਆਤਮਿਕ ਭਾਵਾਰਥ ਲੁਕਾਓ'
@@ -1566,111 +1566,111 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                         : language === 'en'
                         ? 'Show Deep Spiritual Meaning'
                         : 'गहन आध्यात्मिक भावार्थ दिखाओ'}
-                    </span>
+ </span>
                     {showDhyanMeaning ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                  </button>
-                </div>
-              </div>
+ </button>
+ </div>
+ </div>
 
-              <AnimatePresence>
+ <AnimatePresence>
                 {showDhyanMeaning && (
-                  <motion.div
+ <motion.div
                     initial={{ opacity: 0, y: -6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
                     style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold }}
                     className="p-4 sm:p-5 rounded-2xl border space-y-3 text-left font-serif text-xs sm:text-sm leading-relaxed"
                   >
-                    <h4 style={{ color: theme.sacredMaroon }} className="font-black text-sm sm:text-base flex items-center gap-2">
-                      <span>🪔</span>
-                      <span>
+ <h4 style={{ color: theme.sacredMaroon }} className="font-black text-sm sm:text-base flex items-center gap-2">
+ <span>🪔</span>
+ <span>
                         {language === 'pb'
                           ? 'ਸ਼ਲੋਕ ਧਿਆਨੰ ਦਾ ਗਹਿਰਾ ਅਧਿਆਤਮਿਕ ਭਾਵਾਰਥ:'
                           : language === 'en'
                           ? 'Deep Spiritual Meaning of Shloka Dhyanam:'
                           : 'श्लोक ध्यानं का गहन आध्यात्मिक भावार्थ एवं ध्यान-रहस्य:'}
-                      </span>
-                    </h4>
+ </span>
+ </h4>
                     {language === 'en' ? (
-                      <div className="space-y-2" style={{ color: theme.textSecondary }}>
-                        <p>
-                          <strong>1. Shwetaroop & Shwetambar (Luminous Purity):</strong> White represents the pristine, unstained soul consciousness (<em>Satvik Jyoti</em>) beyond the three gunas and delusion. Contemplating the white-clad Satguru stills restless thoughts and awakens inner clarity.
-                        </p>
-                        <p>
-                          <strong>2. Padmasana, Kundan-Mukut & Tejomaya Vigraha:</strong> Seated stably in lotus posture with radiant crown, garlands of spiritual virtues, and the sacred vertical Tilak (<em>Urdhva Pundra</em> symbolizing upward-rising <em>Surat</em>/awareness), Satguru holds the <em>Yoga-Danda</em> (staff of disciplined restraint).
-                        </p>
-                        <p>
-                          <strong>3. Dhyan Moolam Guru Murti (Essence of Liberation):</strong> True meditation begins by anchoring the mind in Guru’s serene image; worship culminates in surrendering at Guru’s sacred feet; the true mantra is living the Satguru’s spoken truth; and ultimate liberation (<em>Moksha</em>) dawns purely through Guru’s boundless grace.
-                        </p>
-                      </div>
+ <div className="space-y-2" style={{ color: theme.textSecondary }}>
+ <p>
+ <strong>1. Shwetaroop & Shwetambar (Luminous Purity):</strong> White represents the pristine, unstained soul consciousness (<em>Satvik Jyoti</em>) beyond the three gunas and delusion. Contemplating the white-clad Satguru stills restless thoughts and awakens inner clarity.
+ </p>
+ <p>
+ <strong>2. Padmasana, Kundan-Mukut & Tejomaya Vigraha:</strong> Seated stably in lotus posture with radiant crown, garlands of spiritual virtues, and the sacred vertical Tilak (<em>Urdhva Pundra</em> symbolizing upward-rising <em>Surat</em>/awareness), Satguru holds the <em>Yoga-Danda</em> (staff of disciplined restraint).
+ </p>
+ <p>
+ <strong>3. Dhyan Moolam Guru Murti (Essence of Liberation):</strong> True meditation begins by anchoring the mind in Guru’s serene image; worship culminates in surrendering at Guru’s sacred feet; the true mantra is living the Satguru’s spoken truth; and ultimate liberation (<em>Moksha</em>) dawns purely through Guru’s boundless grace.
+ </p>
+ </div>
                     ) : language === 'pb' ? (
-                      <div className="space-y-2" style={{ color: theme.textSecondary }}>
-                        <p>
-                          <strong>੧. ਸ਼ਵੇਤ ਰੂਪ ਅਤੇ ਸ਼ਵੇਤਾਂਬਰ (ਪਰਮ ਪਵਿੱਤਰਤਾ):</strong> ਚਿੱਟਾ ਰੰਗ ਮਾਇਆ ਦੇ ਤਿੰਨਾਂ ਗੁਣਾਂ ਤੋਂ ਪਰੇ ਨਿਰਮਲ, ਅਕਲੰਕ ਆਤਮ-ਜੋਤ ਦਾ ਪ੍ਰਤੀਕ ਹੈ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਸ਼ਵੇਤ ਸ਼ੁਭ੍ਰ ਮੁਕੁਟ, ਪਦਮਾਸਨ ਅਤੇ ਦਇਆ ਦੇ ਸਾਗਰ ਪ੍ਰਸੰਨ ਮੁਖ ਦਾ ਧਿਆਨ ਕਰਨ ਨਾਲ ਮਨ ਦੀ ਚੰਚਲਤਾ ਸ਼ਾਂਤ ਹੁੰਦੀ ਹੈ।
-                        </p>
-                        <p>
-                          <strong>੨. ਸੇਲੀਕੰਠ, ਊਰਧਵ ਤਿਲਕ ਅਤੇ ਯੋਗ-ਦੰਡ:</strong> ਮੱਥੇ ਤੇ ਉੱਪਰ ਵੱਲ ਜਾਂਦਾ ਸ਼ਵੇਤ ਤਿਲਕ ਸਾਡੀ ਸੁਰਤ ਨੂੰ ਸੰਸਾਰ ਤੋਂ ਚੁੱਕ ਕੇ ਦਸਮ ਦੁਆਰ ਵੱਲ ਲੈ ਜਾਣ ਦਾ ਸੰਕੇਤ ਹੈ, ਅਤੇ ਹੱਥ ਵਿੱਚ ਯੋਗ-ਦੰਡ ਇੰਦਰੀਆਂ ਦੇ ਸੰਯਮ ਦਾ ਪ੍ਰਤੀਕ ਹੈ।
-                        </p>
-                        <p>
-                          <strong>੩. ਧਿਆਨ ਮੂਲੰ ਗੁਰੂ ਮੂਰਤਿ:</strong> ਸਾਧਨਾ ਦਾ ਮੂਲ ਸਤਗੁਰੂ ਦੇ ਸਰੂਪ ਦਾ ਧਿਆਨ ਹੈ, ਸੱਚੀ ਪੂਜਾ ਗੁਰੂ-ਚਰਨਾਂ ਵਿੱਚ ਸਮਰਪਣ ਹੈ, ਸੱਚਾ ਮੰਤਰ ਸਤਗੁਰੂ ਦੇ ਉਪਦੇਸ਼ ਤੇ ਚੱਲਣਾ ਹੈ ਅਤੇ ਅੰਤਮ ਮੋਕਸ਼ ਸਤਗੁਰੂ ਦੀ ਕ੍ਰਿਪਾ ਨਾਲ ਹੀ ਪ੍ਰਾਪਤ ਹੁੰਦਾ ਹੈ।
-                        </p>
-                      </div>
+ <div className="space-y-2" style={{ color: theme.textSecondary }}>
+ <p>
+ <strong>੧. ਸ਼ਵੇਤ ਰੂਪ ਅਤੇ ਸ਼ਵੇਤਾਂਬਰ (ਪਰਮ ਪਵਿੱਤਰਤਾ):</strong> ਚਿੱਟਾ ਰੰਗ ਮਾਇਆ ਦੇ ਤਿੰਨਾਂ ਗੁਣਾਂ ਤੋਂ ਪਰੇ ਨਿਰਮਲ, ਅਕਲੰਕ ਆਤਮ-ਜੋਤ ਦਾ ਪ੍ਰਤੀਕ ਹੈ। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਸ਼ਵੇਤ ਸ਼ੁਭ੍ਰ ਮੁਕੁਟ, ਪਦਮਾਸਨ ਅਤੇ ਦਇਆ ਦੇ ਸਾਗਰ ਪ੍ਰਸੰਨ ਮੁਖ ਦਾ ਧਿਆਨ ਕਰਨ ਨਾਲ ਮਨ ਦੀ ਚੰਚਲਤਾ ਸ਼ਾਂਤ ਹੁੰਦੀ ਹੈ।
+ </p>
+ <p>
+ <strong>੨. ਸੇਲੀਕੰਠ, ਊਰਧਵ ਤਿਲਕ ਅਤੇ ਯੋਗ-ਦੰਡ:</strong> ਮੱਥੇ ਤੇ ਉੱਪਰ ਵੱਲ ਜਾਂਦਾ ਸ਼ਵੇਤ ਤਿਲਕ ਸਾਡੀ ਸੁਰਤ ਨੂੰ ਸੰਸਾਰ ਤੋਂ ਚੁੱਕ ਕੇ ਦਸਮ ਦੁਆਰ ਵੱਲ ਲੈ ਜਾਣ ਦਾ ਸੰਕੇਤ ਹੈ, ਅਤੇ ਹੱਥ ਵਿੱਚ ਯੋਗ-ਦੰਡ ਇੰਦਰੀਆਂ ਦੇ ਸੰਯਮ ਦਾ ਪ੍ਰਤੀਕ ਹੈ।
+ </p>
+ <p>
+ <strong>੩. ਧਿਆਨ ਮੂਲੰ ਗੁਰੂ ਮੂਰਤਿ:</strong> ਸਾਧਨਾ ਦਾ ਮੂਲ ਸਤਗੁਰੂ ਦੇ ਸਰੂਪ ਦਾ ਧਿਆਨ ਹੈ, ਸੱਚੀ ਪੂਜਾ ਗੁਰੂ-ਚਰਨਾਂ ਵਿੱਚ ਸਮਰਪਣ ਹੈ, ਸੱਚਾ ਮੰਤਰ ਸਤਗੁਰੂ ਦੇ ਉਪਦੇਸ਼ ਤੇ ਚੱਲਣਾ ਹੈ ਅਤੇ ਅੰਤਮ ਮੋਕਸ਼ ਸਤਗੁਰੂ ਦੀ ਕ੍ਰਿਪਾ ਨਾਲ ਹੀ ਪ੍ਰਾਪਤ ਹੁੰਦਾ ਹੈ।
+ </p>
+ </div>
                     ) : (
-                      <div className="space-y-2" style={{ color: theme.textSecondary }}>
-                        <p>
-                          <strong>१. श्वेतरूप एवं श्वेताम्बर (परम निर्मलता का प्रतीक):</strong> 'श्वेत' वर्ण तीनों गुणों (रज, तम, सत) से परे निर्मल, निष्कलंक आत्म-ज्योति का द्योतक है। श्वेत वस्त्रों, हीरा-मोती मण्डित मुकुट और करुणा के सागर प्रसन्न मुखमण्डल का ध्यान करने से मन के समस्त मलिन विकार धुल जाते हैं और भीतर सात्विक शांति जाग्रत होती है।
-                        </p>
-                        <p>
-                          <strong>२. पद्मासन, भाल ऊर्ध्व तिलक एवं योग-दण्ड:</strong> पद्मासन में स्थिर विराजमान सतगुरु हमें सिखाते हैं कि साधक की बुद्धि और चित्त भी संसार के द्वंद्वों में अडिग रहे। मस्तक पर ऊपर की ओर सुशोभित <strong>ऊर्ध्व तिलक</strong> हमारी <em>सुरति (चेतना)</em> को अधोगति (विषयों) से उठाकर ऊर्ध्वगति (ब्रह्मरंध्र / सत्यनाम) की ओर ले जाने का संकेत है, और हाथों में <strong>योग-दण्ड</strong> संयम व विवेक की शक्ति का प्रतीक है।
-                        </p>
-                        <p>
-                          <strong>३. ध्यान मूलम् गुरु मूर्ति (साधना का चतुःसूत्री सार):</strong> अंत में यह महावाक्य स्पष्ट करता है कि भटकते मन को एकाग्र करने का आधार <em>गुरु की ध्यान-मूर्ति</em> है; सच्ची पूजा <em>गुरु-चरणों की सेवा व नम्रता</em> है; जीवन बदलने वाला सिद्ध मंत्र <em>गुरु का सत्य वचन</em> है; और काल-माया के बंधनों से परम मोक्ष केवल <em>सतगुरु की अपार करुणा व कृपा</em> से ही प्राप्त होता है।
-                        </p>
-                      </div>
+ <div className="space-y-2" style={{ color: theme.textSecondary }}>
+ <p>
+ <strong>१. श्वेतरूप एवं श्वेताम्बर (परम निर्मलता का प्रतीक):</strong> 'श्वेत' वर्ण तीनों गुणों (रज, तम, सत) से परे निर्मल, निष्कलंक आत्म-ज्योति का द्योतक है। श्वेत वस्त्रों, हीरा-मोती मण्डित मुकुट और करुणा के सागर प्रसन्न मुखमण्डल का ध्यान करने से मन के समस्त मलिन विकार धुल जाते हैं और भीतर सात्विक शांति जाग्रत होती है।
+ </p>
+ <p>
+ <strong>२. पद्मासन, भाल ऊर्ध्व तिलक एवं योग-दण्ड:</strong> पद्मासन में स्थिर विराजमान सतगुरु हमें सिखाते हैं कि साधक की बुद्धि और चित्त भी संसार के द्वंद्वों में अडिग रहे। मस्तक पर ऊपर की ओर सुशोभित <strong>ऊर्ध्व तिलक</strong> हमारी <em>सुरति (चेतना)</em> को अधोगति (विषयों) से उठाकर ऊर्ध्वगति (ब्रह्मरंध्र / सत्यनाम) की ओर ले जाने का संकेत है, और हाथों में <strong>योग-दण्ड</strong> संयम व विवेक की शक्ति का प्रतीक है।
+ </p>
+ <p>
+ <strong>३. ध्यान मूलम् गुरु मूर्ति (साधना का चतुःसूत्री सार):</strong> अंत में यह महावाक्य स्पष्ट करता है कि भटकते मन को एकाग्र करने का आधार <em>गुरु की ध्यान-मूर्ति</em> है; सच्ची पूजा <em>गुरु-चरणों की सेवा व नम्रता</em> है; जीवन बदलने वाला सिद्ध मंत्र <em>गुरु का सत्य वचन</em> है; और काल-माया के बंधनों से परम मोक्ष केवल <em>सतगुरु की अपार करुणा व कृपा</em> से ही प्राप्त होता है।
+ </p>
+ </div>
                     )}
-                  </motion.div>
+ </motion.div>
                 )}
-              </AnimatePresence>
-            </motion.div>
+ </AnimatePresence>
+ </motion.div>
           )}
-        </AnimatePresence>
-      </div>
+ </AnimatePresence>
+ </div>
 
       {/* ===================================================================== */}
       {/* SACRED VINTI (विनती) WITH SHOW/HIDE & DEEP SPIRITUAL MEANING         */}
       {/* ===================================================================== */}
-      <div
+ <div
         style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold, color: theme.textPrimary }}
         className="rounded-3xl border-2 p-5 sm:p-7 shadow-xl space-y-4 backdrop-blur-md"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3.5" style={{ borderColor: theme.cardBorder }}>
-          <div className="flex items-center gap-3">
-            <div
+ <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3.5" style={{ borderColor: theme.cardBorder }}>
+ <div className="flex items-center gap-3">
+ <div
               style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold, color: theme.sacredMaroon }}
               className="w-10 h-10 rounded-2xl border flex items-center justify-center shrink-0"
             >
-              <Flower2 className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 style={{ color: theme.sacredMaroon }} className="text-lg sm:text-xl font-black font-serif">
+ <Flower2 className="w-5 h-5" />
+ </div>
+ <div>
+ <h2 style={{ color: theme.sacredMaroon }} className="text-lg sm:text-xl font-black font-serif">
                 {language === 'pb'
-                  ? '🪷 ਪਾਵਨ ਵਿਨਤੀ (ਸਤਗੁਰੂ ਸ਼ਰਣਾਗਤੀ ਪ੍ਰਾਰਥਨਾ)'
+                  ? 'ਪਾਵਨ ਵਿਨਤੀ (ਸਤਗੁਰੂ ਸ਼ਰਣਾਗਤੀ ਪ੍ਰਾਰਥਨਾ)'
                   : language === 'en'
-                  ? '🪷 Sacred Vinti (Prayer of Refuge & Grace)'
-                  : '🪷 पावन विनती (सतगुरु करुणा एवं शरणागति प्रार्थना)'}
-              </h2>
-              <p className="text-xs font-serif opacity-90" style={{ color: theme.textSecondary }}>
+                  ? 'Sacred Vinti (Prayer of Refuge & Grace)'
+                  : 'पावन विनती (सतगुरु करुणा एवं शरणागति प्रार्थना)'}
+ </h2>
+ <p className="text-xs font-serif opacity-90" style={{ color: theme.textSecondary }}>
                 {language === 'pb'
                   ? 'ਸਤਯਨਾਮ ਦੀ ਓਟ, ਕਾਲ-ਜਾਲ ਤੋਂ ਮੁਕਤੀ ਅਤੇ ਸੁਖਧਾਮ ਪ੍ਰਾਪਤੀ ਦੀ ਅਰਦਾਸ'
                   : language === 'en'
                   ? 'Devotional prayer invoking Satyanaam protection and release from illusion'
                   : 'सत्य कबीर गुरु की अपार दया, सत्यनाम के आश्रय एवं जम-जाल से मुक्ति की प्रार्थना'}
-              </p>
-            </div>
-          </div>
+ </p>
+ </div>
+ </div>
 
-          <div className="flex items-center gap-2 flex-wrap">
-            <button
+ <div className="flex items-center gap-2 flex-wrap">
+ <button
               type="button"
               onClick={() => handleToggleRecite('vinti', VINTI_TEXT[language])}
               style={{
@@ -1681,7 +1681,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
               className="min-h-[40px] px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 hover:scale-105 transition cursor-pointer"
             >
               {speakingSection === 'vinti' ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" style={{ color: theme.accentGold }} />}
-              <span>
+ <span>
                 {speakingSection === 'vinti'
                   ? language === 'pb'
                     ? 'ਰੋਕੋ'
@@ -1693,14 +1693,14 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                   : language === 'en'
                   ? 'Listen'
                   : 'सुनें'}
-              </span>
-            </button>
+ </span>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={() =>
                 handleCopySacredText(
-                  'vinti',
+ 'vinti',
                   language === 'pb' ? 'ਪਾਵਨ ਵਿਨਤੀ' : language === 'en' ? 'Sacred Vinti' : 'पावन विनती',
                   VINTI_TEXT[language]
                 )
@@ -1709,7 +1709,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
               className="min-h-[40px] px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 hover:scale-105 transition cursor-pointer"
             >
               {copiedSection === 'vinti' ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4 text-amber-600" />}
-              <span>
+ <span>
                 {copiedSection === 'vinti'
                   ? language === 'pb'
                     ? 'ਕਾਪੀ ਹੋਇਆ'
@@ -1721,10 +1721,10 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                   : language === 'en'
                   ? 'Copy'
                   : 'कॉपी'}
-              </span>
-            </button>
+ </span>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.lightTap();
@@ -1738,7 +1738,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
               className="min-h-[40px] px-3.5 py-1.5 rounded-xl border text-xs font-black font-serif flex items-center gap-1.5 hover:scale-105 transition cursor-pointer shadow-xs"
             >
               {showVinti ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              <span>
+ <span>
                 {showVinti
                   ? language === 'pb'
                     ? 'ਲੁਕਾਓ'
@@ -1750,32 +1750,32 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                   : language === 'en'
                   ? 'Show Vinti'
                   : 'दिखाओ (Show)'}
-              </span>
-            </button>
-          </div>
-        </div>
+ </span>
+ </button>
+ </div>
+ </div>
 
-        <AnimatePresence>
+ <AnimatePresence>
           {showVinti && (
-            <motion.div
+ <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               className="space-y-4 overflow-hidden"
             >
-              <div
+ <div
                 style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
                 className="p-4 sm:p-6 rounded-2xl border text-center space-y-3"
               >
-                <p
+ <p
                   style={{ color: theme.sacredMaroon }}
                   className="font-serif font-bold text-sm sm:text-lg leading-loose whitespace-pre-line tracking-wide"
                 >
                   {VINTI_TEXT[language]}
-                </p>
+ </p>
 
-                <div className="pt-2 flex justify-center">
-                  <button
+ <div className="pt-2 flex justify-center">
+ <button
                     type="button"
                     onClick={() => {
                       sacredHaptics.lightTap();
@@ -1788,8 +1788,8 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                     }}
                     className="min-h-[40px] px-4 py-2 rounded-xl border text-xs sm:text-sm font-serif font-bold flex items-center gap-2 hover:scale-105 transition cursor-pointer"
                   >
-                    <BookOpen className="w-4 h-4" />
-                    <span>
+ <BookOpen className="w-4 h-4" />
+ <span>
                       {showVintiMeaning
                         ? language === 'pb'
                           ? 'ਗਹਿਰਾ ਅਧਿਆਤਮਿਕ ਭਾਵਾਰਥ ਲੁਕਾਓ'
@@ -1801,75 +1801,75 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                         : language === 'en'
                         ? 'Show Deep Spiritual Meaning'
                         : 'गहन आध्यात्मिक भावार्थ दिखाओ'}
-                    </span>
+ </span>
                     {showVintiMeaning ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                  </button>
-                </div>
-              </div>
+ </button>
+ </div>
+ </div>
 
-              <AnimatePresence>
+ <AnimatePresence>
                 {showVintiMeaning && (
-                  <motion.div
+ <motion.div
                     initial={{ opacity: 0, y: -6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
                     style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold }}
                     className="p-4 sm:p-5 rounded-2xl border space-y-3 text-left font-serif text-xs sm:text-sm leading-relaxed"
                   >
-                    <h4 style={{ color: theme.sacredMaroon }} className="font-black text-sm sm:text-base flex items-center gap-2">
-                      <span>✨</span>
-                      <span>
+ <h4 style={{ color: theme.sacredMaroon }} className="font-black text-sm sm:text-base flex items-center gap-2">
+ <span>✨</span>
+ <span>
                         {language === 'pb'
                           ? 'ਪਾਵਨ ਵਿਨਤੀ ਦਾ ਗਹਿਰਾ ਅਧਿਆਤਮਿਕ ਭਾਵਾਰਥ:'
                           : language === 'en'
                           ? 'Deep Spiritual Meaning of Sacred Vinti:'
                           : 'पावन विनती का गहन आध्यात्मिक भावार्थ:'}
-                      </span>
-                    </h4>
+ </span>
+ </h4>
                     {language === 'en' ? (
-                      <div className="space-y-2" style={{ color: theme.textSecondary }}>
-                        <p>
-                          <strong>1. Balapeer & Innocent Spiritual Child (फकीरी भाव):</strong> True seekers approach Satguru like innocent children—free from arrogance and cunning. In that humble state, the entire family is blessed with inner detachment and spiritual grace.
-                        </p>
-                        <p>
-                          <strong>2. Dry River, Hunger & Nakedness (Inner Renewal):</strong> Spiritually, the "dry river" symbolizes a heart parched by worldly stress and doubt—which Satguru revives with the nectar-stream of <em>Bhakti</em>. Feeding spiritual "kheer" (sweet wisdom) and clothing the soul in virtues removes inner poverty and fear.
-                        </p>
-                        <p>
-                          <strong>3. Drinking Subterranean Water & Defeating Kal (सत्यनाम बाण):</strong> A genuine disciple of Satguru draws inner nourishment directly from deep meditative stillness ("paatal ka paani" — deep spiritual source). By chanting <em>Satyanaam</em>, the arrow of truth pierces fear of death (<em>Kal</em>), shatters the net of illusion (<em>Jam-Jaal</em>), and grants entry to the eternal abode of bliss (<em>Sukh-Dham / Satlok</em>).
-                        </p>
-                      </div>
+ <div className="space-y-2" style={{ color: theme.textSecondary }}>
+ <p>
+ <strong>1. Balapeer & Innocent Spiritual Child (फकीरी भाव):</strong> True seekers approach Satguru like innocent children—free from arrogance and cunning. In that humble state, the entire family is blessed with inner detachment and spiritual grace.
+ </p>
+ <p>
+ <strong>2. Dry River, Hunger & Nakedness (Inner Renewal):</strong> Spiritually, the "dry river" symbolizes a heart parched by worldly stress and doubt—which Satguru revives with the nectar-stream of <em>Bhakti</em>. Feeding spiritual "kheer" (sweet wisdom) and clothing the soul in virtues removes inner poverty and fear.
+ </p>
+ <p>
+ <strong>3. Drinking Subterranean Water & Defeating Kal (सत्यनाम बाण):</strong> A genuine disciple of Satguru draws inner nourishment directly from deep meditative stillness ("paatal ka paani" — deep spiritual source). By chanting <em>Satyanaam</em>, the arrow of truth pierces fear of death (<em>Kal</em>), shatters the net of illusion (<em>Jam-Jaal</em>), and grants entry to the eternal abode of bliss (<em>Sukh-Dham / Satlok</em>).
+ </p>
+ </div>
                     ) : language === 'pb' ? (
-                      <div className="space-y-2" style={{ color: theme.textSecondary }}>
-                        <p>
-                          <strong>੧. ਬਾਲਾਪੀਰ ਤੇ ਫ਼ਕੀਰੀ ਦਾ ਭਾਵ:</strong> ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਜਿਹੇ ਸਮਰੱਥ 'ਬਾਲਾਪੀਰ' ਹਨ ਜਿਨ੍ਹਾਂ ਦੀ ਸ਼ਰਨ ਵਿੱਚ ਆ ਕੇ ਪਰਿਵਾਰ ਦੇ ਬੱਚੇ-ਵੱਡੇ ਸਭ ਹਉਮੈ ਛੱਡ ਕੇ ਨਿਰਛਲ ਫ਼ਕੀਰੀ ਤੇ ਨਿਮਰਤਾ ਧਾਰਨ ਕਰਦੇ ਹਨ।
-                        </p>
-                        <p>
-                          <strong>੨. ਸੁੱਕੀ ਨਦੀ, ਭੁੱਖ ਤੇ ਵਸਤਰ (ਆਤਮਿਕ ਪ੍ਰਤੀਕ):</strong> ਮਨੁੱਖ ਦਾ ਖੁਸ਼ਕ ਤੇ ਚਿੰਤਿਤ ਹਿਰਦਾ 'ਸੁੱਕੀ ਨਦੀ' ਵਾਂਗ ਹੈ, ਜਿਸ ਵਿੱਚ ਸਤਗੁਰੂ ਭਗਤੀ ਦਾ ਨੀਰ ਵਹਾ ਦਿੰਦੇ ਹਨ। ਗਿਆਨ-ਭਗਤੀ ਦੀ 'ਖੀਰ' ਨਾਲ ਆਤਮਿਕ ਭੁੱਖ ਮਿਟਾਉਂਦੇ ਹਨ ਅਤੇ ਸਦਗੁਣਾਂ ਦਾ 'ਚੀਰ' (ਵਸਤਰ) ਪਹਿਨਾ ਕੇ ਆਤਮਾ ਦੀ ਇੱਜ਼ਤ ਰੱਖਦੇ ਹਨ।
-                        </p>
-                        <p>
-                          <strong>੩. ਪਾਤਾਲ ਦਾ ਪਾਣੀ ਤੇ ਕਾਲ ਤੇ ਨਿਸ਼ਾਨਾ:</strong> ਸੱਚੇ ਕਬੀਰ-ਬਾਲਕ ਆਪਣੀ ਸੁਰਤ ਨੂੰ ਗਹਿਰੀ ਸਮਾਧੀ (ਅੰਦਰੂਨੀ ਅਥਾਹ ਸਰੋਤ) ਤੋਂ ਤ੍ਰਿਪਤ ਕਰਦੇ ਹਨ। 'ਸਤਯਨਾਮ' ਦੇ ਸਿਮਰਨ ਨਾਲ ਉਹ ਕਾਲ ਦੇ ਭੈਅ ਤੇ ਜਮ ਦੇ ਜਾਲ ਨੂੰ ਕੱਟ ਕੇ ਸਦਾ ਰਹਿਣ ਵਾਲੇ ਸੁਖਧਾਮ (ਸਤਿਲੋਕ) ਨੂੰ ਪ੍ਰਾਪਤ ਕਰਦੇ ਹਨ।
-                        </p>
-                      </div>
+ <div className="space-y-2" style={{ color: theme.textSecondary }}>
+ <p>
+ <strong>੧. ਬਾਲਾਪੀਰ ਤੇ ਫ਼ਕੀਰੀ ਦਾ ਭਾਵ:</strong> ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਅਜਿਹੇ ਸਮਰੱਥ 'ਬਾਲਾਪੀਰ' ਹਨ ਜਿਨ੍ਹਾਂ ਦੀ ਸ਼ਰਨ ਵਿੱਚ ਆ ਕੇ ਪਰਿਵਾਰ ਦੇ ਬੱਚੇ-ਵੱਡੇ ਸਭ ਹਉਮੈ ਛੱਡ ਕੇ ਨਿਰਛਲ ਫ਼ਕੀਰੀ ਤੇ ਨਿਮਰਤਾ ਧਾਰਨ ਕਰਦੇ ਹਨ।
+ </p>
+ <p>
+ <strong>੨. ਸੁੱਕੀ ਨਦੀ, ਭੁੱਖ ਤੇ ਵਸਤਰ (ਆਤਮਿਕ ਪ੍ਰਤੀਕ):</strong> ਮਨੁੱਖ ਦਾ ਖੁਸ਼ਕ ਤੇ ਚਿੰਤਿਤ ਹਿਰਦਾ 'ਸੁੱਕੀ ਨਦੀ' ਵਾਂਗ ਹੈ, ਜਿਸ ਵਿੱਚ ਸਤਗੁਰੂ ਭਗਤੀ ਦਾ ਨੀਰ ਵਹਾ ਦਿੰਦੇ ਹਨ। ਗਿਆਨ-ਭਗਤੀ ਦੀ 'ਖੀਰ' ਨਾਲ ਆਤਮਿਕ ਭੁੱਖ ਮਿਟਾਉਂਦੇ ਹਨ ਅਤੇ ਸਦਗੁਣਾਂ ਦਾ 'ਚੀਰ' (ਵਸਤਰ) ਪਹਿਨਾ ਕੇ ਆਤਮਾ ਦੀ ਇੱਜ਼ਤ ਰੱਖਦੇ ਹਨ।
+ </p>
+ <p>
+ <strong>੩. ਪਾਤਾਲ ਦਾ ਪਾਣੀ ਤੇ ਕਾਲ ਤੇ ਨਿਸ਼ਾਨਾ:</strong> ਸੱਚੇ ਕਬੀਰ-ਬਾਲਕ ਆਪਣੀ ਸੁਰਤ ਨੂੰ ਗਹਿਰੀ ਸਮਾਧੀ (ਅੰਦਰੂਨੀ ਅਥਾਹ ਸਰੋਤ) ਤੋਂ ਤ੍ਰਿਪਤ ਕਰਦੇ ਹਨ। 'ਸਤਯਨਾਮ' ਦੇ ਸਿਮਰਨ ਨਾਲ ਉਹ ਕਾਲ ਦੇ ਭੈਅ ਤੇ ਜਮ ਦੇ ਜਾਲ ਨੂੰ ਕੱਟ ਕੇ ਸਦਾ ਰਹਿਣ ਵਾਲੇ ਸੁਖਧਾਮ (ਸਤਿਲੋਕ) ਨੂੰ ਪ੍ਰਾਪਤ ਕਰਦੇ ਹਨ।
+ </p>
+ </div>
                     ) : (
-                      <div className="space-y-2" style={{ color: theme.textSecondary }}>
-                        <p>
-                          <strong>१. बालापीर एवं निष्कपट फकीरी:</strong> सतगुरु कबीर साहेब बाल-सुलभ सरलता और परम समर्थता के स्वामी हैं। उनकी कृपा से संपूर्ण परिवार में अहंकार व मोह मिटकर संतोष, सेवा और सहज 'फकीरी' (आंतरिक वैराग्य व निर्भयता) का उदय होता है।
-                        </p>
-                        <p>
-                          <strong>२. सूखी नदी, क्षुधा और वस्त्र (गहन आध्यात्मिक प्रतीक):</strong> संसार की चिंता और संशय से सूख चुके हृदय रूपी <em>'सूखी नदी'</em> में सतगुरु भक्ति व प्रेम का अमृत-जल प्रवाहित कर देते हैं। ज्ञान-विवेक रूपी मधुर <em>'खीर'</em> से आत्मा की जन्मों की प्यास बुझाते हैं और सद्गुणों व शील रूपी <em>'चीर'</em> (वस्त्र) पहनाकर जीव की लाज बचाते हैं।
-                        </p>
-                        <p>
-                          <strong>३. पाताल का जल एवं सत्यनाम का अमोघ बाण:</strong> 'सत्य कबीर का बालका, पानी पीवे पताल का' का तात्पर्य है कि सतगुरु का शिष्य उथले दिखावों से नहीं, अपितु गहरी अंतःसाधना के अथाह स्रोत से आत्म-तृप्ति पाता है। <em>'सत्यनाम'</em> के निरंतर भजन से काल (भय/मृत्यु) और माया-मोह का जाल नष्ट हो जाता है तथा साधक सदा आनंदमय <strong>सुखधाम (सतलोक)</strong> का अधिकारी बन जाता है।
-                        </p>
-                      </div>
+ <div className="space-y-2" style={{ color: theme.textSecondary }}>
+ <p>
+ <strong>१. बालापीर एवं निष्कपट फकीरी:</strong> सतगुरु कबीर साहेब बाल-सुलभ सरलता और परम समर्थता के स्वामी हैं। उनकी कृपा से संपूर्ण परिवार में अहंकार व मोह मिटकर संतोष, सेवा और सहज 'फकीरी' (आंतरिक वैराग्य व निर्भयता) का उदय होता है।
+ </p>
+ <p>
+ <strong>२. सूखी नदी, क्षुधा और वस्त्र (गहन आध्यात्मिक प्रतीक):</strong> संसार की चिंता और संशय से सूख चुके हृदय रूपी <em>'सूखी नदी'</em> में सतगुरु भक्ति व प्रेम का अमृत-जल प्रवाहित कर देते हैं। ज्ञान-विवेक रूपी मधुर <em>'खीर'</em> से आत्मा की जन्मों की प्यास बुझाते हैं और सद्गुणों व शील रूपी <em>'चीर'</em> (वस्त्र) पहनाकर जीव की लाज बचाते हैं।
+ </p>
+ <p>
+ <strong>३. पाताल का जल एवं सत्यनाम का अमोघ बाण:</strong> 'सत्य कबीर का बालका, पानी पीवे पताल का' का तात्पर्य है कि सतगुरु का शिष्य उथले दिखावों से नहीं, अपितु गहरी अंतःसाधना के अथाह स्रोत से आत्म-तृप्ति पाता है। <em>'सत्यनाम'</em> के निरंतर भजन से काल (भय/मृत्यु) और माया-मोह का जाल नष्ट हो जाता है तथा साधक सदा आनंदमय <strong>सुखधाम (सतलोक)</strong> का अधिकारी बन जाता है।
+ </p>
+ </div>
                     )}
-                  </motion.div>
+ </motion.div>
                 )}
-              </AnimatePresence>
-            </motion.div>
+ </AnimatePresence>
+ </motion.div>
           )}
-        </AnimatePresence>
-      </div>
+ </AnimatePresence>
+ </div>
 
       {/* ===================================================================== */}
       {/* ELEVATED SACRED DARSHAN GALLERY (CURATED + ADMIN-UPLOADED + LIGHTBOX) */}
@@ -1943,8 +1943,8 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
           safeLightboxIdx !== null ? combinedGalleryItems[safeLightboxIdx] : null;
 
         return (
-          <>
-            <section
+ <>
+ <section
               style={{
                 backgroundColor: theme.cardBg,
                 borderColor: theme.accentGold,
@@ -1953,12 +1953,12 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
               className="rounded-3xl border-2 p-4 sm:p-7 shadow-2xl space-y-5 backdrop-blur-md"
             >
               {/* Royal Gallery Header */}
-              <div
+ <div
                 className="flex flex-wrap items-center justify-between gap-3 border-b pb-4"
                 style={{ borderColor: theme.borderOrnament }}
               >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div
+ <div className="flex items-center gap-3 min-w-0">
+ <div
                     style={{
                       backgroundColor: theme.accentGoldLight,
                       borderColor: theme.accentGold,
@@ -1966,11 +1966,11 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                     }}
                     className="w-10 h-10 rounded-2xl border flex items-center justify-center shadow-xs shrink-0"
                   >
-                    <ImageIcon className="w-5 h-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h3
+ <ImageIcon className="w-5 h-5" />
+ </div>
+ <div className="min-w-0">
+ <div className="flex flex-wrap items-center gap-2">
+ <h3
                         style={{ color: theme.sacredMaroon }}
                         className="font-serif font-black text-base sm:text-xl leading-tight"
                       >
@@ -1979,9 +1979,9 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                           : language === 'en'
                           ? 'Sacred Darshan Gallery'
                           : 'पावन दर्शन चित्र दीर्घा (गैलरी)'}
-                      </h3>
+ </h3>
                       {combinedGalleryItems.length > 0 && (
-                        <span
+ <span
                           style={{
                             backgroundColor: theme.accentGoldLight,
                             borderColor: theme.accentGold,
@@ -1991,10 +1991,10 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                         >
                           {combinedGalleryItems.length}{' '}
                           {language === 'pb' ? 'ਦਰਸ਼ਨ' : language === 'en' ? 'Portraits' : 'दर्शन'}
-                        </span>
+ </span>
                       )}
-                    </div>
-                    <p
+ </div>
+ <p
                       className="text-[11px] sm:text-xs font-serif opacity-85 mt-0.5"
                       style={{ color: theme.textSecondary }}
                     >
@@ -2007,20 +2007,20 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                         : language === 'en'
                         ? 'Tap any sacred portrait to open full-screen Darshan view.'
                         : 'पूर्ण स्क्रीन में दिव्य दर्शन हेतु किसी भी चित्र पर टैप करें।'}
-                    </p>
-                  </div>
-                </div>
+ </p>
+ </div>
+ </div>
 
                 {isAdmin && (
-                  <div className="shrink-0">
-                    <input
+ <div className="shrink-0">
+ <input
                       ref={galleryInputRef}
                       type="file"
                       accept="image/jpeg,image/png,image/webp,image/*"
                       onChange={handleUploadGalleryImage}
                       className="hidden"
                     />
-                    <button
+ <button
                       type="button"
                       disabled={isUploadingGallery}
                       onClick={() => galleryInputRef.current?.click()}
@@ -2030,22 +2030,22 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                       }}
                       className="min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold font-serif flex items-center gap-1.5 shadow-sm hover:opacity-95 active:scale-95 transition cursor-pointer disabled:opacity-60"
                     >
-                      <Upload className="w-3.5 h-3.5" />
-                      <span>
+ <Upload className="w-3.5 h-3.5" />
+ <span>
                         {isUploadingGallery
                           ? 'अपलोड हो रहा है...'
                           : '+ नया चित्र अपलोड (Admin)'}
-                      </span>
-                    </button>
-                  </div>
+ </span>
+ </button>
+ </div>
                 )}
-              </div>
+ </div>
 
               {/* Elevated Archival Card Grid */}
               {combinedGalleryItems.length > 0 && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
                   {combinedGalleryItems.map((item, idx) => (
-                    <div
+ <div
                       key={item.id}
                       style={{
                         backgroundColor: theme.bgSecondary,
@@ -2065,8 +2065,8 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                       }}
                       className="group rounded-2xl border overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex flex-col cursor-pointer"
                     >
-                      <div className="aspect-[4/3] bg-gradient-to-b from-[#2C180B] via-[#3B2110] to-[#1A0E06] overflow-hidden relative flex items-center justify-center p-2">
-                        <OfflineMediaImage
+ <div className="aspect-[4/3] bg-gradient-to-b from-[#2C180B] via-[#3B2110] to-[#1A0E06] overflow-hidden relative flex items-center justify-center p-2">
+ <OfflineMediaImage
                           src={item.mediaUrl}
                           fallbackSrc="/images/Satguru_ji_02.webp"
                           alt={item.title}
@@ -2081,18 +2081,18 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                         />
 
                         {/* Index Pill */}
-                        <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-black/65 border border-amber-400/50 text-[10px] font-bold font-mono text-amber-100">
+ <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-black/65 border border-amber-400/50 text-[10px] font-bold font-mono text-amber-100">
                           #{idx + 1}
-                        </span>
+ </span>
 
                         {/* Hover Zoom Badge */}
-                        <span className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-black/65 border border-amber-400/50 text-amber-200 flex items-center justify-center opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shadow-md">
-                          <Maximize2 className="w-3.5 h-3.5" />
-                        </span>
+ <span className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-black/65 border border-amber-400/50 text-amber-200 flex items-center justify-center opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shadow-md">
+ <Maximize2 className="w-3.5 h-3.5" />
+ </span>
 
                         {/* Admin-Only Delete Control for Firestore Gallery Items */}
                         {isAdmin && item.canDelete && (
-                          <button
+ <button
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
@@ -2101,50 +2101,50 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                             className="absolute top-2.5 right-2.5 p-1.5 rounded-lg bg-red-600/90 hover:bg-red-700 text-white shadow-md cursor-pointer z-10"
                             title="चित्र हटाएं (Admin Only)"
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
+ <Trash2 className="w-3.5 h-3.5" />
+ </button>
                         )}
-                      </div>
+ </div>
 
-                      <div className="p-3.5 space-y-1 flex-1 flex flex-col justify-between">
-                        <div>
-                          <h4
+ <div className="p-3.5 space-y-1 flex-1 flex flex-col justify-between">
+ <div>
+ <h4
                             className="font-serif font-bold text-xs sm:text-sm leading-snug line-clamp-2"
                             style={{ color: theme.sacredMaroon }}
                           >
                             {item.title}
-                          </h4>
+ </h4>
                           {item.description && (
-                            <p
+ <p
                               className="text-[11px] font-serif opacity-80 line-clamp-2 mt-1 leading-relaxed"
                               style={{ color: theme.textSecondary }}
                             >
                               {item.description}
-                            </p>
+ </p>
                           )}
-                        </div>
-                        <div className="pt-2 mt-2 border-t border-amber-500/15 flex items-center justify-between text-[10px] font-serif font-bold" style={{ color: theme.accentGold }}>
-                          <span>
+ </div>
+ <div className="pt-2 mt-2 border-t border-amber-500/15 flex items-center justify-between text-[10px] font-serif font-bold" style={{ color: theme.accentGold }}>
+ <span>
                             {language === 'pb'
                               ? 'ਦਿਵਯ ਦਰਸ਼ਨ'
                               : language === 'en'
                               ? 'View Portrait'
                               : 'पूर्ण दर्शन करें'}
-                          </span>
-                          <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                        </div>
-                      </div>
-                    </div>
+ </span>
+ <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+ </div>
+ </div>
+ </div>
                   ))}
-                </div>
+ </div>
               )}
-            </section>
+ </section>
 
             {/* Full-Screen Sacred Darshan Lightbox Viewer */}
             {typeof document !== 'undefined' && createPortal(
-            <AnimatePresence>
+ <AnimatePresence>
               {activeLightboxItem && safeLightboxIdx !== null && (
-                <motion.div
+ <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
@@ -2155,25 +2155,25 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                   aria-label={activeLightboxItem.title}
                 >
                   {/* Close button */}
-                  <button
+ <button
                     type="button"
                     onClick={() => setLightboxIndex(null)}
                     aria-label="Close gallery preview"
                     className="fixed top-4 right-4 z-[270] w-10 h-10 rounded-full bg-amber-500/20 hover:bg-amber-500/40 text-amber-100 border border-amber-400/50 flex items-center justify-center cursor-pointer transition"
                   >
-                    <X className="w-5 h-5" />
-                  </button>
+ <X className="w-5 h-5" />
+ </button>
 
-                  <motion.div
+ <motion.div
                     initial={{ scale: 0.94, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     exit={{ scale: 0.94, opacity: 0 }}
                     onClick={(e) => e.stopPropagation()}
                     className="relative w-full max-w-4xl flex flex-col items-center gap-3"
                   >
-                    <div className="relative w-full flex items-center justify-center">
+ <div className="relative w-full flex items-center justify-center">
                       {combinedGalleryItems.length > 1 && (
-                        <button
+ <button
                           type="button"
                           onClick={() => {
                             sacredHaptics.lightTap();
@@ -2185,22 +2185,22 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                           aria-label="Previous Portrait"
                           className="absolute left-1 sm:left-3 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-black/80 text-amber-100 border border-amber-400/50 flex items-center justify-center cursor-pointer transition"
                         >
-                          <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
-                        </button>
+ <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+ </button>
                       )}
 
-                      <div className="max-h-[70vh] w-full flex items-center justify-center rounded-2xl border border-amber-400/35 bg-[#120A05] p-2 shadow-2xl">
-                        <OfflineMediaImage
+ <div className="max-h-[70vh] w-full flex items-center justify-center rounded-2xl border border-amber-400/35 bg-[#120A05] p-2 shadow-2xl">
+ <OfflineMediaImage
                           key={`lightbox-${activeLightboxItem.id}`}
                           src={activeLightboxItem.mediaUrl}
                           fallbackSrc="/images/Satguru_ji_02.webp"
                           alt={activeLightboxItem.title}
                           className="max-h-[66vh] max-w-full object-contain rounded-xl"
                         />
-                      </div>
+ </div>
 
                       {combinedGalleryItems.length > 1 && (
-                        <button
+ <button
                           type="button"
                           onClick={() => {
                             sacredHaptics.lightTap();
@@ -2209,38 +2209,38 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                           aria-label="Next Portrait"
                           className="absolute right-1 sm:right-3 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-black/80 text-amber-100 border border-amber-400/50 flex items-center justify-center cursor-pointer transition"
                         >
-                          <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
-                        </button>
+ <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+ </button>
                       )}
-                    </div>
+ </div>
 
-                    <div className="text-center max-w-2xl px-3 space-y-1">
-                      <div className="inline-flex items-center gap-2 text-[11px] font-mono text-amber-300/90">
-                        <span>
+ <div className="text-center max-w-2xl px-3 space-y-1">
+ <div className="inline-flex items-center gap-2 text-[11px] font-mono text-amber-300/90">
+ <span>
                           {safeLightboxIdx + 1} / {combinedGalleryItems.length}
-                        </span>
-                      </div>
-                      <h4 className="text-sm sm:text-lg font-serif font-black text-amber-100 leading-snug">
+ </span>
+ </div>
+ <h4 className="text-sm sm:text-lg font-serif font-black text-amber-100 leading-snug">
                         {activeLightboxItem.title}
-                      </h4>
+ </h4>
                       {activeLightboxItem.description && (
-                        <p className="text-xs sm:text-sm font-serif text-amber-200/80 leading-relaxed">
+ <p className="text-xs sm:text-sm font-serif text-amber-200/80 leading-relaxed">
                           {activeLightboxItem.description}
-                        </p>
+ </p>
                       )}
-                    </div>
-                  </motion.div>
-                </motion.div>
+ </div>
+ </motion.div>
+ </motion.div>
               )}
-            </AnimatePresence>,
+ </AnimatePresence>,
             document.body
             )}
-          </>
+ </>
         );
       })()}
 
       {shareModalTarget && (
-        <QuoteCardModal
+ <QuoteCardModal
           isOpen={true}
           onClose={() => setShareModalTarget(null)}
           sakhi={buildSakhiForDoha(shareModalTarget.doha, shareModalTarget.index)}
@@ -2256,7 +2256,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
           onLanguageChange={(nextLang) => setLanguage(nextLang)}
         />
       )}
-    </div>
+ </div>
   );
 };
 

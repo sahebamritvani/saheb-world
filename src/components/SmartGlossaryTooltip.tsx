@@ -109,12 +109,12 @@ export const SmartGlossaryTooltip: React.FC<SmartGlossaryTooltipProps> = ({
   const literal = term.literalMeaning[language] || term.literalMeaning.hi;
 
   const modalContent = (
-    <AnimatePresence>
-      <div 
+ <AnimatePresence>
+ <div 
         className="saheb-modal-backdrop saheb-modal-top pointer-events-auto"
         onClick={onClose}
       >
-        <motion.div
+ <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 10 }}
@@ -129,52 +129,52 @@ export const SmartGlossaryTooltip: React.FC<SmartGlossaryTooltipProps> = ({
           className="saheb-modal-dialog border-2 shadow-2xl text-left"
         >
           {/* Pinned Top Bar */}
-          <div className="px-4 py-3 flex items-center justify-between gap-2 border-b border-amber-500/20 shrink-0">
-            <div className="flex items-center gap-2">
-              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${badge.color}`}>
+ <div className="px-4 py-3 flex items-center justify-between gap-2 border-b border-amber-500/20 shrink-0">
+ <div className="flex items-center gap-2">
+ <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${badge.color}`}>
                 {badge.label}
-              </span>
-              <span className="text-[10px] font-mono font-bold text-amber-700/80 dark:text-amber-400/80 uppercase">
+ </span>
+ <span className="text-[10px] font-mono font-bold text-amber-700/80 dark:text-amber-400/80 uppercase">
                 {term.transliteration}
-              </span>
-            </div>
+ </span>
+ </div>
 
-            <div className="flex items-center gap-1">
-              <button
+ <div className="flex items-center gap-1">
+ <button
                 type="button"
                 onClick={handleSpeak}
                 className="p-1 rounded-lg hover:bg-amber-500/10 text-amber-700 dark:text-amber-300 transition cursor-pointer"
                 title="उच्चारण सुनें (Listen Pronunciation)"
               >
-                <Volume2 className="w-4 h-4" />
-              </button>
-              <button
+ <Volume2 className="w-4 h-4" />
+ </button>
+ <button
                 type="button"
                 onClick={onClose}
                 className="p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 text-stone-500 dark:text-stone-400 transition cursor-pointer"
                 title="बंद करें (Close)"
               >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
+ <X className="w-4 h-4" />
+ </button>
+ </div>
+ </div>
 
           {/* Word Header */}
-          <div className="flex items-center gap-2 flex-wrap">
-            <h4 
+ <div className="flex items-center gap-2 flex-wrap">
+ <h4 
               style={{ color: theme.sacredMaroon }}
               className="text-lg sm:text-xl font-black font-serif tracking-wide"
             >
               {language === 'pb' ? term.punjabi : term.word}
-            </h4>
+ </h4>
             {language !== 'pb' && (
-              <span className="text-xs font-serif text-amber-800/70 dark:text-amber-300/70">
+ <span className="text-xs font-serif text-amber-800/70 dark:text-amber-300/70">
                 ({term.punjabi})
-              </span>
+ </span>
             )}
 
             {/* 🗣️ Ucharan Shudhata (Pronunciation Guide Speaker) */}
-            <button
+ <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
@@ -184,26 +184,26 @@ export const SmartGlossaryTooltip: React.FC<SmartGlossaryTooltipProps> = ({
               className="px-2.5 py-1 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/20 text-[10px] font-bold flex items-center gap-1 cursor-pointer transition shadow-2xs"
               title="🗣️ शुद्ध उच्चारण सुनें (Listen Clean Pronunciation)"
             >
-              <Volume2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400 font-bold" />
-              <span>{language === 'pb' ? 'ਸ਼ੁੱਧ ਉੱਚਾਰਣ' : language === 'en' ? 'Pronounce' : 'शुद्ध उच्चारण'}</span>
-            </button>
-          </div>
+ <Volume2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400 font-bold" />
+ <span>{language === 'pb' ? 'ਸ਼ੁੱਧ ਉੱਚਾਰਣ' : language === 'en' ? 'Pronounce' : 'शुद्ध उच्चारण'}</span>
+ </button>
+ </div>
 
           {/* Meaning / Definition */}
-          <div className="space-y-1.5">
-            <p className="text-xs font-serif font-bold text-stone-800 dark:text-stone-200 leading-snug">
+ <div className="space-y-1.5">
+ <p className="text-xs font-serif font-bold text-stone-800 dark:text-stone-200 leading-snug">
               {literal}
-            </p>
-            <p className="text-[11px] font-serif leading-relaxed text-stone-600 dark:text-stone-300">
+ </p>
+ <p className="text-[11px] font-serif leading-relaxed text-stone-600 dark:text-stone-300">
               {definition}
-            </p>
-          </div>
+ </p>
+ </div>
 
           {/* ==========================================================
               EXPAND TO CONTEXT: ORIGINAL SCRIPTURAL SOURCE VERSE
              ========================================================== */}
-          <div className="pt-1 border-t border-amber-500/15">
-            <button
+ <div className="pt-1 border-t border-amber-500/15">
+ <button
               type="button"
               onClick={handleToggleContext}
               style={{
@@ -213,21 +213,21 @@ export const SmartGlossaryTooltip: React.FC<SmartGlossaryTooltipProps> = ({
               }}
               className="w-full py-2 px-3 rounded-2xl border text-xs font-bold flex items-center justify-between hover:bg-amber-500/20 transition cursor-pointer"
             >
-              <div className="flex items-center gap-1.5">
-                <Scroll className="w-3.5 h-3.5 text-amber-600" />
-                <span>
+ <div className="flex items-center gap-1.5">
+ <Scroll className="w-3.5 h-3.5 text-amber-600" />
+ <span>
                   {isContextExpanded
                     ? (language === 'pb' ? 'ਮੂਲ ਬਾਣੀ ਸੰਦਰਭ ਸਮੇਟੋ' : language === 'en' ? 'Collapse Context' : 'मूल वाणी संदर्भ समेटें')
                     : (language === 'pb' ? 'ਮੂਲ ਬਾਣੀ ਸੰਦਰਭ ਵੇਖੋ (Expand to Context)' : language === 'en' ? 'Expand to Context (Source Verse)' : 'मूल वाणी संदर्भ देखें (Expand to Context)')}
-                </span>
-              </div>
+ </span>
+ </div>
               {isContextExpanded ? <ChevronUp className="w-4 h-4 text-amber-600" /> : <ChevronDown className="w-4 h-4 text-amber-600" />}
-            </button>
+ </button>
 
             {/* Expanded Source Material Card */}
-            <AnimatePresence>
+ <AnimatePresence>
               {isContextExpanded && verseContext && (
-                <motion.div
+ <motion.div
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: 'auto' }}
                   exit={{ opacity: 0, height: 0 }}
@@ -235,99 +235,99 @@ export const SmartGlossaryTooltip: React.FC<SmartGlossaryTooltipProps> = ({
                   className="mt-2 p-3 sm:p-3.5 rounded-2xl border bg-amber-500/10 border-amber-500/30 space-y-2.5 overflow-hidden text-left"
                 >
                   {/* Source Header */}
-                  <div className="flex items-center justify-between gap-1 text-[10px] font-mono font-bold text-amber-800 dark:text-amber-300">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <Quote className="w-3 h-3 text-amber-600" />
-                      <span>{verseContext.sourceTitle}</span>
+ <div className="flex items-center justify-between gap-1 text-[10px] font-mono font-bold text-amber-800 dark:text-amber-300">
+ <div className="flex items-center gap-1.5 flex-wrap">
+ <Quote className="w-3 h-3 text-amber-600" />
+ <span>{verseContext.sourceTitle}</span>
                       {verseContext.collectionType === 'kaal-ko-ang' && (
-                        <span className="px-1.5 py-0.5 rounded-md text-[9px] font-serif font-black bg-rose-500/20 text-rose-800 dark:text-rose-300 border border-rose-500/30">
+ <span className="px-1.5 py-0.5 rounded-md text-[9px] font-serif font-black bg-rose-500/20 text-rose-800 dark:text-rose-300 border border-rose-500/30">
                           {language === 'pb' ? 'ਕਾਲ ਕੋ ਅੰਗ' : language === 'en' ? 'Kaal Ko Ang' : 'काल को अंग'}
-                        </span>
+ </span>
                       )}
                       {verseContext.collectionType === 'jeevat-mritak-ko-ang' && (
-                        <span className="px-1.5 py-0.5 rounded-md text-[9px] font-serif font-black bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30">
+ <span className="px-1.5 py-0.5 rounded-md text-[9px] font-serif font-black bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30">
                           {language === 'pb' ? 'ਜੀਵਤ ਮ੍ਰਿਤਕ ਕੋ ਅੰਗ' : language === 'en' ? 'Jeevat Mritak Ko Ang' : 'जीवत मृतक को अंग'}
-                        </span>
+ </span>
                       )}
                       {verseContext.collectionType === 'swaarath-ko-ang' && (
-                        <span className="px-1.5 py-0.5 rounded-md text-[9px] font-serif font-black bg-cyan-500/20 text-cyan-800 dark:text-cyan-300 border border-cyan-500/30">
+ <span className="px-1.5 py-0.5 rounded-md text-[9px] font-serif font-black bg-cyan-500/20 text-cyan-800 dark:text-cyan-300 border border-cyan-500/30">
                           {language === 'pb' ? 'ਸਵਾਰਥ ਕੋ ਅੰਗ' : language === 'en' ? 'Swaarath Ko Ang' : 'स्वारथ को अंग'}
-                        </span>
+ </span>
                       )}
                       {verseContext.collectionType === 'parmaarth-ko-ang' && (
-                        <span className="px-1.5 py-0.5 rounded-md text-[9px] font-serif font-black bg-violet-500/20 text-violet-800 dark:text-violet-300 border border-violet-500/30">
+ <span className="px-1.5 py-0.5 rounded-md text-[9px] font-serif font-black bg-violet-500/20 text-violet-800 dark:text-violet-300 border border-violet-500/30">
                           {language === 'pb' ? 'ਪਰਮਾਰਥ ਕੋ ਅੰਗ' : language === 'en' ? 'Parmaarth Ko Ang' : 'परमार्थ को अंग'}
-                        </span>
+ </span>
                       )}
                       {verseContext.collectionType === 'man-ko-ang' && (
-                        <span className="px-1.5 py-0.5 rounded-md text-[9px] font-serif font-black bg-indigo-500/20 text-indigo-800 dark:text-indigo-300 border border-indigo-500/30">
+ <span className="px-1.5 py-0.5 rounded-md text-[9px] font-serif font-black bg-indigo-500/20 text-indigo-800 dark:text-indigo-300 border border-indigo-500/30">
                           {language === 'pb' ? 'ਮਨ ਕੋ ਅੰਗ' : language === 'en' ? 'Man Ko Ang' : 'मन को अंग'}
-                        </span>
+ </span>
                       )}
                       {verseContext.collectionType === 'maya-ko-ang' && (
-                        <span className="px-1.5 py-0.5 rounded-md text-[9px] font-serif font-black bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/30">
+ <span className="px-1.5 py-0.5 rounded-md text-[9px] font-serif font-black bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/30">
                           {language === 'pb' ? 'ਮਾਇਆ ਕੋ ਅੰਗ' : language === 'en' ? 'Maya Ko Ang' : 'माया को अंग'}
-                        </span>
+ </span>
                       )}
                       {verseContext.collectionType === 'moh-ko-ang' && (
-                        <span className="px-1.5 py-0.5 rounded-md text-[9px] font-serif font-black bg-rose-500/20 text-rose-800 dark:text-rose-300 border border-rose-500/30">
+ <span className="px-1.5 py-0.5 rounded-md text-[9px] font-serif font-black bg-rose-500/20 text-rose-800 dark:text-rose-300 border border-rose-500/30">
                           {language === 'pb' ? 'ਮੋਹ ਕੋ ਅੰਗ' : language === 'en' ? 'Moh Ko Ang' : 'मोह को अंग'}
-                        </span>
+ </span>
                       )}
                       {verseContext.collectionType === 'kaam-ko-ang' && (
-                        <span className="px-1.5 py-0.5 rounded-md text-[9px] font-serif font-black bg-red-600/20 text-red-900 dark:text-red-300 border border-red-600/30">
+ <span className="px-1.5 py-0.5 rounded-md text-[9px] font-serif font-black bg-red-600/20 text-red-900 dark:text-red-300 border border-red-600/30">
                           {language === 'pb' ? 'ਕਾਮ ਕੋ ਅੰਗ' : language === 'en' ? 'Kaam Ko Ang' : 'काम को अंग'}
-                        </span>
+ </span>
                       )}
                       {verseContext.collectionType === 'krodh-ko-ang' && (
-                        <span className="px-1.5 py-0.5 rounded-md text-[9px] font-serif font-black bg-orange-600/20 text-orange-900 dark:text-orange-300 border border-orange-600/30">
+ <span className="px-1.5 py-0.5 rounded-md text-[9px] font-serif font-black bg-orange-600/20 text-orange-900 dark:text-orange-300 border border-orange-600/30">
                           {language === 'pb' ? '⚡ ਕ੍ਰੋਧ ਕੋ ਅੰਗ' : language === 'en' ? '⚡ Krodh Ko Ang' : '⚡ क्रोध को अंग'}
-                        </span>
+ </span>
                       )}
                       {verseContext.collectionType === 'lobh-ko-ang' && (
-                        <span className="px-1.5 py-0.5 rounded-md text-[9px] font-serif font-black bg-yellow-600/20 text-yellow-900 dark:text-yellow-300 border border-yellow-600/30">
+ <span className="px-1.5 py-0.5 rounded-md text-[9px] font-serif font-black bg-yellow-600/20 text-yellow-900 dark:text-yellow-300 border border-yellow-600/30">
                           {language === 'pb' ? '💰 ਲੋਭ ਕੋ ਅੰਗ' : language === 'en' ? '💰 Lobh Ko Ang' : '💰 लोभ को अंग'}
-                        </span>
+ </span>
                       )}
-                    </div>
-                    <button
+ </div>
+ <button
                       type="button"
                       onClick={handleSpeakVerseContext}
                       className="p-1 rounded-md hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 flex items-center gap-1 transition cursor-pointer"
                       title="मूल वाणी श्रवण करें"
                     >
-                      <Volume2 className="w-3 h-3" />
-                      <span className="text-[9px] font-serif">{language === 'pb' ? 'ਸਰਵਣ' : language === 'en' ? 'Listen' : 'श्रवण'}</span>
-                    </button>
-                  </div>
+ <Volume2 className="w-3 h-3" />
+ <span className="text-[9px] font-serif">{language === 'pb' ? 'ਸਰਵਣ' : language === 'en' ? 'Listen' : 'श्रवण'}</span>
+ </button>
+ </div>
 
                   {/* Original Verse Couplet */}
-                  <div className="p-2.5 rounded-xl bg-white/70 dark:bg-black/40 border border-amber-500/20">
-                    <p className="font-serif font-black text-xs sm:text-sm leading-relaxed text-amber-950 dark:text-amber-100 whitespace-pre-line text-center italic">
-                      "{verseContext.verseText}"
-                    </p>
+ <div className="p-2.5 rounded-xl bg-white/70 dark:bg-black/40 border border-amber-500/20">
+ <p className="font-serif font-black text-xs sm:text-sm leading-relaxed text-amber-950 dark:text-amber-100 whitespace-pre-line text-center italic">
+ "{verseContext.verseText}"
+ </p>
                     {verseContext.transliteration && language === 'en' && (
-                      <p className="text-[10px] font-sans text-stone-500 dark:text-stone-400 text-center mt-1">
+ <p className="text-[10px] font-sans text-stone-500 dark:text-stone-400 text-center mt-1">
                         {verseContext.transliteration}
-                      </p>
+ </p>
                     )}
-                  </div>
+ </div>
 
                   {/* Spiritual Interpretation of this Source Verse */}
                   {verseContext.bhavarth && (
-                    <div className="text-[11px] font-serif leading-relaxed text-stone-700 dark:text-stone-300 space-y-0.5">
-                      <span className="font-bold text-amber-800 dark:text-amber-400 block text-[10px] uppercase tracking-wider">
+ <div className="text-[11px] font-serif leading-relaxed text-stone-700 dark:text-stone-300 space-y-0.5">
+ <span className="font-bold text-amber-800 dark:text-amber-400 block text-[10px] uppercase tracking-wider">
                         ✨ {language === 'pb' ? 'ਆਤਮਿਕ ਅਰਥ (Spiritual Context)' : language === 'en' ? 'Spiritual Context' : 'आध्यात्मिक संदर्भ व भाव:'}
-                      </span>
-                      <p className="italic">
+ </span>
+ <p className="italic">
                         {verseContext.bhavarth}
-                      </p>
-                    </div>
+ </p>
+ </div>
                   )}
 
                   {/* Quick Action to study matched Sakhi in SwadhyayReader */}
                   {verseContext.matchedSakhi && onSelectSakhi && (
-                    <button
+ <button
                       type="button"
                       onClick={() => {
                         onClose();
@@ -335,19 +335,19 @@ export const SmartGlossaryTooltip: React.FC<SmartGlossaryTooltipProps> = ({
                       }}
                       className="w-full py-1 px-2.5 rounded-xl text-[10px] font-bold bg-[#8B2500] text-white hover:bg-[#7C1D00] transition flex items-center justify-center gap-1 shadow-xs cursor-pointer"
                     >
-                      <ExternalLink className="w-3 h-3" />
-                      <span>{language === 'pb' ? 'ਇਸ ਸਾਖੀ ਦਾ ਪੂਰਨ ਸਵਾਧਿਆਇ ਕਰੋ' : language === 'en' ? 'Study This Sakhi in Swadhyay' : 'इस साखी का पूर्ण स्वाध्याय करें'}</span>
-                    </button>
+ <ExternalLink className="w-3 h-3" />
+ <span>{language === 'pb' ? 'ਇਸ ਸਾਖੀ ਦਾ ਪੂਰਨ ਸਵਾਧਿਆਇ ਕਰੋ' : language === 'en' ? 'Study This Sakhi in Swadhyay' : 'इस साखी का पूर्ण स्वाध्याय करें'}</span>
+ </button>
                   )}
-                </motion.div>
+ </motion.div>
               )}
-            </AnimatePresence>
-          </div>
+ </AnimatePresence>
+ </div>
 
           {/* Pinned Footer Action to open full modal if user wants deep study */}
           {onOpenFullModal && (
-            <div className="px-4 py-3 border-t border-amber-500/20 shrink-0">
-              <button
+ <div className="px-4 py-3 border-t border-amber-500/20 shrink-0">
+ <button
                 type="button"
                 onClick={() => {
                   onClose();
@@ -360,15 +360,15 @@ export const SmartGlossaryTooltip: React.FC<SmartGlossaryTooltipProps> = ({
                 }}
                 className="w-full py-2 px-3 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1.5 hover:opacity-90 transition cursor-pointer"
               >
-                <BookOpen className="w-3.5 h-3.5 text-amber-600" />
-                <span>{language === 'pb' ? 'ਸੰਪੂਰਨ ਵੇਰਵਾ ਤੇ ਗੂੜ੍ਹ ਅਰਥ ਵੇਖੋ' : language === 'en' ? 'View Deep Esoteric Details' : 'संपूर्ण विवरण व गूढ़ रहस्य देखें'}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-amber-600" />
-              </button>
-            </div>
+ <BookOpen className="w-3.5 h-3.5 text-amber-600" />
+ <span>{language === 'pb' ? 'ਸੰਪੂਰਨ ਵੇਰਵਾ ਤੇ ਗੂੜ੍ਹ ਅਰਥ ਵੇਖੋ' : language === 'en' ? 'View Deep Esoteric Details' : 'संपूर्ण विवरण व गूढ़ रहस्य देखें'}</span>
+ <ArrowUpRight className="w-3.5 h-3.5 text-amber-600" />
+ </button>
+ </div>
           )}
-        </motion.div>
-      </div>
-    </AnimatePresence>
+ </motion.div>
+ </div>
+ </AnimatePresence>
   );
 
   if (typeof document !== 'undefined' && document.body) {

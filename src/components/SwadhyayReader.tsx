@@ -105,62 +105,62 @@ interface SwadhyayReaderProps {
 
 // Global Sacred Esoteric Spiritual Glossary for Kabeer Path
 const SACRED_GLOSSARY_OVERRIDE: Record<string, Record<Language, { word: string; meaning: string }>> = {
-  'ਸੁਰਤਿ': {
+ 'ਸੁਰਤਿ': {
     pb: { word: 'ਸੁਰਤਿ-ਨਿਰਤਿ', meaning: 'ਸੁਰਤਿ (ਆਤਮਿਕ ਸੁਰਤ/ਚੇਤਨਾ) ਅਤੇ ਨਿਰਤਿ (ਉਸ ਚੇਤਨਾ ਦਾ ਸੱਚੇ ਸਤਯਨਾਮ ਸ਼ਬਦ ਵਿੱਚ ਸਥਿਰ ਹੋ ਜਾਣਾ)। ਇਹ ਸਿਮਰਨ ਦਾ ਸਰਵਉੱਚ ਗੂੜ੍ਹ ਅਨੁਭਵ ਹੈ।' },
     hi: { word: 'सुरति-निरति', meaning: 'सुरति (आत्मिक चेतना) और निरति (उस चेतना का सत्य शब्द में विलीन होकर स्थिर हो जाना)। यह सत्यनाम स्मरण की सर्वोच्च दिव्य अवस्था है।' },
     en: { word: 'Surati-Nirati', meaning: 'Surati (spiritual consciousness) & Nirati (perfect absorption into the Eternal Sound). The highest state of Satyanaam meditation.' }
   },
-  'सुरति': {
+ 'सुरति': {
     pb: { word: 'ਸੁਰਤਿ-ਨਿਰਤਿ', meaning: 'ਸੁਰਤਿ (ਆਤਮਿਕ ਸੁਰਤ/ਚੇਤਨਾ) ਅਤੇ ਨਿਰਤਿ (ਉਸ ਚੇਤਨਾ ਦਾ ਸੱਚੇ ਸਤਯਨਾਮ ਸ਼ਬਦ ਵਿੱਚ ਸਥਿਰ ਹੋ ਜਾਣਾ)। ਇਹ ਸਿਮਰਨ ਦਾ ਸਰਵਉੱਚ ਗੂੜ੍ਹ ਅਨੁਭਵ ਹੈ।' },
     hi: { word: 'सुरति-निरति', meaning: 'सुरति (आत्मिक चेतना) और निरति (उस चेतना का सत्य शब्द में विलीन होकर स्थिर हो जाना)। यह सत्यनाम स्मरण की सर्वोच्च दिव्य अवस्था है।' },
     en: { word: 'Surati-Nirati', meaning: 'Surati (spiritual consciousness) & Nirati (perfect absorption into the Eternal Sound). The highest state of Satyanaam meditation.' }
   },
-  'ਨਿਰਤਿ': {
+ 'ਨਿਰਤਿ': {
     pb: { word: 'ਸੁਰਤਿ-ਨਿਰਤਿ', meaning: 'ਸੁਰਤਿ (ਆਤਮਿਕ ਸੁਰਤ/ਚੇਤਨਾ) ਅਤੇ ਨਿਰਤਿ (ਉਸ ਚੇਤਨਾ ਦਾ ਸੱਚੇ ਸਤਯਨਾਮ ਸ਼ਬਦ ਵਿੱਚ ਸਥਿਰ ਹੋ ਜਾਣਾ)। ਇਹ ਸਿਮਰਨ ਦਾ ਸਰਵਉੱਚ ਗੂੜ੍ਹ ਅਨੁਭਵ ਹੈ।' },
     hi: { word: 'सुरति-निरति', meaning: 'सुरति (आत्मिक चेतना) और निरति (उस चेतना का सत्य शब्द में विलीन होकर स्थिर हो जाना)। यह सत्यनाम स्मरण की सर्वोच्च दिव्य अवस्था है।' },
     en: { word: 'Surati-Nirati', meaning: 'Surati (spiritual consciousness) & Nirati (perfect absorption into the Eternal Sound). The highest state of Satyanaam meditation.' }
   },
-  'निरति': {
+ 'निरति': {
     pb: { word: 'ਸੁਰਤਿ-ਨਿਰਤਿ', meaning: 'ਸੁਰਤਿ (ਆਤਮਿਕ ਸੁਰਤ/ਚੇਤਨਾ) ਅਤੇ ਨਿਰਤਿ (ਉਸ ਚੇਤਨਾ ਦਾ ਸੱਚੇ ਸਤਯਨਾਮ ਸ਼ਬਦ ਵਿੱਚ ਸਥਿਰ ਹੋ ਜਾਣਾ)। ਇਹ ਸਿਮਰਨ ਦਾ ਸਰਵਉੱਚ ਗੂੜ੍ਹ ਅਨੁਭਵ ਹੈ।' },
     hi: { word: 'सुरति-निरति', meaning: 'सुरति (आत्मिक चेतना) और निरति (उस चेतना का सत्य शब्द में विलीन होकर स्थिर हो जाना)। यह सत्यनाम स्मरण की सर्वोच्च दिव्य अवस्था है।' },
     en: { word: 'Surati-Nirati', meaning: 'Surati (spiritual consciousness) & Nirati (perfect absorption into the Eternal Sound). The highest state of Satyanaam meditation.' }
   },
-  'ਅਨਹਦ': {
+ 'ਅਨਹਦ': {
     pb: { word: 'ਅਨਹਦ ਨਾਦ', meaning: 'ਅਨਾਹਤ ਨਾਦ, ਜੋ ਬਿਨਾਂ ਕਿਸੇ ਚੋਟ ਜਾਂ ਭੌਤਿਕ ਸਾਧਨ ਦੇ ਅੰਦਰੂਨੀ ਆਕਾਸ਼ ਵਿੱਚ ਸਦਾ ਗੂੰਜਦਾ ਰਹਿੰਦਾ ਹੈ। ਇਹ ਪਰਮ ਸਤਗੁਰੂ ਦਾ ਅੰਮ੍ਰਿਤ ਨਾਦ ਹੈ।' },
     hi: { word: 'अनहद नाद', meaning: 'अनाहत नाद, जो बिना किसी आघात या भौतिक साधन के भीतर स्वतः गुंजायमान रहता है। यह सतगुरु का पावन अमृत नाद है।' },
     en: { word: 'Anhad Naad', meaning: 'Anhad (Unstruck Melody) — the eternal spiritual vibration echoing within the soul, free from physical friction.' }
   },
-  'अनहद': {
+ 'अनहद': {
     pb: { word: 'ਅਨਹਦ ਨਾਦ', meaning: 'ਅਨਾਹਤ ਨਾਦ, ਜੋ ਬਿਨਾਂ ਕਿਸੇ ਚੋਟ ਜਾਂ ਭੌਤਿਕ ਸਾਧਨ ਦੇ ਅੰਦਰੂਨੀ ਆਕਾਸ਼ ਵਿੱਚ ਸਦਾ ਗੂੰਜਦਾ ਰਹਿੰਦਾ ਹੈ। ਇਹ ਪਰਮ ਸਤਗੁਰੂ ਦਾ ਅੰਮ੍ਰਿਤ ਨਾਦ ਹੈ।' },
     hi: { word: 'अनहद नाद', meaning: 'अनाहत नाद, जो बिना किसी आघात या भौतिक साधन के भीतर स्वतः गुंजायमान रहता है। यह सतगुरु का पावन अमृत नाद है।' },
     en: { word: 'Anhad Naad', meaning: 'Anhad (Unstruck Melody) — the eternal spiritual vibration echoing within the soul, free from physical friction.' }
   },
-  'ਗਗਨ': {
+ 'ਗਗਨ': {
     pb: { word: 'ਗਗਨ (ਦਸਮ ਦੁਆਰ)', meaning: 'ਅੰਦਰੂਨੀ ਆਕਾਸ਼ ਜਾਂ ਸੁਖਮਨਾ ਦੇ ਉੱਪਰਲਾ ਦਸਮ ਦੁਆਰ, ਜਿੱਥੇ ਆਤਮਾ ਸੱਚੇ ਸ਼ਬਦ ਨਾਲ ਇੱਕਮਿਕ ਹੋ ਕੇ ਅੰਮ੍ਰਿਤ ਰਸ ਦਾ ਪਾਨ ਕਰਦੀ ਹੈ।' },
     hi: { word: 'गगन (दसम द्वार)', meaning: 'भीतरी असीम आकाश या दसम द्वार, जहाँ जीवात्मा सत्य शब्द से मिलकर निरंतर परमात्मा के अमृत रस का पान करती है।' },
     en: { word: 'Gagan (Inner Heavens)', meaning: 'Gagan (Inner Heavens / Dasam Dwar) — the spiritual zenith within where the soul drinks the nectar of Satyanaam.' }
   },
-  'गगन': {
+ 'गगन': {
     pb: { word: 'ਗਗਨ (ਦਸਮ ਦੁਆਰ)', meaning: 'ਅੰਦਰੂਨੀ ਆਕਾਸ਼ ਜਾਂ ਸੁਖਮਨਾ ਦੇ ਉੱਪਰਲਾ ਦਸਮ ਦੁਆਰ, ਜਿੱਥੇ ਆਤਮਾ ਸੱਚੇ ਸ਼ਬਦ ਨਾਲ ਇੱਕਮਿਕ ਹੋ ਕੇ ਅੰਮ੍ਰਿਤ ਰਸ ਦਾ ਪਾਨ ਕਰਦੀ ਹੈ।' },
     hi: { word: 'गगन (दसम द्वार)', meaning: 'भीतरी असीम आकाश या दसम द्वार, जहाँ जीवात्मा सत्य शब्द से मिलकर निरंतर परमात्मा के अमृत रस का पान करती है।' },
     en: { word: 'Gagan (Inner Heavens)', meaning: 'Gagan (Inner Heavens / Dasam Dwar) — the spiritual zenith within where the soul drinks the nectar of Satyanaam.' }
   },
-  'ਤ੍ਰਿਕੁਟੀ': {
+ 'ਤ੍ਰਿਕੁਟੀ': {
     pb: { word: 'ਤ੍ਰਿਕੁਟੀ', meaning: 'ਦੋਹਾਂ ਭਰਵੱਟਿਆਂ ਦੇ ਵਿਚਕਾਰਲਾ ਸਥਾਨ ਜਿੱਥੇ ਇੜਾ, ਪਿੰਗਲਾ ਅਤੇ ਸੁਖਮਨਾ ਨਾੜੀਆਂ ਮਿਲਦੀਆਂ ਹਨ; ਇਹ ਅੰਦਰੂਨੀ ਸਾਧਨਾ ਦਾ ਮਹੱਤਵਪੂਰਨ ਕੇਂਦਰ ਹੈ।' },
     hi: { word: 'त्रिकुटी', meaning: 'भ्रूमध्य (दोनों भौहों के बीच का भीतरी केंद्र) जहाँ इड़ा, पिंगला और सुषुम्ना नाड़ियां मिलती हैं; आंतरिक साधना और एकाग्रता का पवित्र मार्ग।' },
     en: { word: 'Trikuti', meaning: 'Trikuti — the confluence of the three primary inner energy channels (Ida, Pingla, Sushumna); a profound focus center.' }
   },
-  'त्रिकुटी': {
+ 'त्रिकुटी': {
     pb: { word: 'ਤ੍ਰਿਕੁਟੀ', meaning: 'ਦੋਹਾਂ ਭਰਵੱਟਿਆਂ ਦੇ ਵਿਚਕਾਰਲਾ ਸਥਾਨ ਜਿੱਥੇ ਇੜਾ, ਪਿੰਗਲਾ ਅਤੇ ਸੁਖਮਨਾ ਨਾੜੀਆਂ ਮਿਲਦੀਆਂ ਹਨ; ਇਹ ਅੰਦਰੂਨੀ ਸਾਧਨਾ ਦਾ ਮਹੱਤਵਪੂਰਨ ਕੇਂਦਰ ਹੈ।' },
     hi: { word: 'त्रिकुटी', meaning: 'भ्रूमध्य (दोनों भौहों के बीच का भीतरी केंद्र) जहाँ इड़ा, पिंगला और सुषुम्ना नाड़ियां मिलती हैं; आंतरिक साधना और एकाग्रता का पवित्र मार्ग।' },
     en: { word: 'Trikuti', meaning: 'Trikuti — the confluence of the three primary inner energy channels (Ida, Pingla, Sushumna); a profound focus center.' }
   },
-  'ਸੁਖਮਨਾ': {
+ 'ਸੁਖਮਨਾ': {
     pb: { word: 'ਸੁਖਮਨਾ', meaning: 'ਕੇਂਦਰੀ ਪ੍ਰਾਣ ਨਾੜੀ ਜਿਸ ਰਾਹੀਂ ਚੇਤਨਾ ਸੰਸਾਰਿਕ ਵਿਚਾਰਾਂ ਤੋਂ ਮੁਕਤ ਹੋ ਕੇ ਉੱਪਰ ਵੱਲ ਉੱਠਦੀ ਹੈ ਅਤੇ ਦਸਮ ਦੁਆਰ ਵਿੱਚ ਪ੍ਰਵੇਸ਼ ਕਰਦੀ ਹੈ।' },
     hi: { word: 'सुषुम्ना', meaning: 'केंद्रीय प्राण नाड़ी जिसके माध्यम से साधक की चेतना सांसारिक विचारों से मुक्त होकर ऊपर दसम द्वार की ओर गमन करती है।' },
     en: { word: 'Sukhmana (Sushumna)', meaning: 'Sukhmana (Sushumna) — the central spiritual channel through which divine consciousness ascends to the absolute realm.' }
   },
-  'सुषुम्ना': {
+ 'सुषुम्ना': {
     pb: { word: 'ਸੁਖਮਨਾ', meaning: 'ਕੇਂਦਰੀ ਪ੍ਰਾਣ ਨਾੜੀ ਜਿਸ ਰਾਹੀਂ ਚੇਤਨਾ ਸੰਸਾਰਿਕ ਵਿਚਾਰਾਂ ਤੋਂ ਮੁਕਤ ਹੋ ਕੇ ਉੱਪਰ ਵੱਲ ਉੱਠਦੀ ਹੈ ਅਤੇ ਦਸਮ ਦੁਆਰ ਵਿੱਚ ਪ੍ਰਵੇਸ਼ ਕਰਦੀ ਹੈ।' },
     hi: { word: 'सुषुम्ना', meaning: 'केंद्रीय प्राण नाड़ी जिसके माध्यम से साधक की चेतना सांसारिक विचारों से मुक्त होकर ऊपर दसम द्वार की ओर गमन करती है।' },
     en: { word: 'Sukhmana (Sushumna)', meaning: 'Sukhmana (Sushumna) — the central spiritual channel through which divine consciousness ascends to the absolute realm.' }
@@ -593,10 +593,10 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
     const coupletText = (sakhi.text[language] || sakhi.text.hi || '').trim();
     const footerBrand =
       language === 'pb'
-        ? '🌹 ।। ਸਤਯਨਾਮ ।। 🌹 — ਸਾਹੇਬ ਵਰਲਡ (ਸਤਗੁਰੂ ਕਬੀਰ ਸਵਾਧਿਆਇ)\n।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏'
+        ? '॥ ਸਤਯਨਾਮ ॥ — ਸਾਹੇਬ ਵਰਲਡ (ਸਤਗੁਰੂ ਕਬੀਰ ਸਵਾਧਿਆਇ)\n॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥'
         : language === 'en'
-        ? '🌹 || Satyanaam || 🌹 — Saheb World (Satguru Kabir Swadhyay)\n|| Saheb Bandagi Saheb || 🙏'
-        : '🌹 ।। सत्यनाम ।। 🌹 — साहेब वर्ल्ड (सतगुरु कबीर स्वाध्याय)\n।। साहेब बंदगी साहेब ।। 🙏';
+        ? '॥ Satyanaam ॥ — Saheb World (Satguru Kabir Swadhyay)\n॥ Saheb Bandagi Saheb ॥'
+        : '॥ सत्यनाम ॥ — साहेब वर्ल्ड (सतगुरु कबीर स्वाध्याय)\n॥ साहेब बंदगी साहेब ॥';
     const text = `${coupletText}\n\n${footerBrand}`;
 
     let copied = false;
@@ -1168,15 +1168,15 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
   };
   const zenContainerRef = useRef<HTMLDivElement>(null);
   const speedMultiplierMap: Record<string, number> = {
-    '0.2x': 0.2,
-    '0.5x': 0.5,
-    '0.75x': 0.75,
-    '1x': 1.0,
-    '1.5x': 1.5,
-    '2x': 2.0,
-    '2.5x': 2.5,
-    '3x': 3.0,
-    '5x': 5.0
+ '0.2x': 0.2,
+ '0.5x': 0.5,
+ '0.75x': 0.75,
+ '1x': 1.0,
+ '1.5x': 1.5,
+ '2x': 2.0,
+ '2.5x': 2.5,
+ '3x': 3.0,
+ '5x': 5.0
   };
 
   const swadhyayNavRef = useRef({
@@ -1913,23 +1913,23 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
   const renderUnlockNextButton = (stepNum: number) => {
     if (maxUnlockedEightStep === stepNum && stepNum < 11) {
       return (
-        <div className="pt-3 border-t flex justify-end animate-pulse mt-2" style={{ borderColor: rc.border }}>
-          <button
+ <div className="pt-3 border-t flex justify-end animate-pulse mt-2" style={{ borderColor: rc.border }}>
+ <button
             type="button"
             onClick={() => handleUnlockNextEightStep(stepNum)}
             style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
             className="px-4 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer shadow-md hover:scale-102 active:scale-95 transition"
           >
-            <span>
+ <span>
               {language === 'pb'
                 ? `ਚਰਨ ${stepNum} ਪੂਰਾ ਕਰੋ (ਅਗਲਾ ਚਰਨ ਅਨਲੌਕ ਕਰੋ)`
                 : language === 'en'
                 ? `Complete Step ${stepNum} (Unlock Step ${stepNum + 1})`
                 : `चरण ${stepNum} पूरा करें (अगला चरण अनलॉक करें)`}
-            </span>
-            <FastForward className="w-3.5 h-3.5" />
-          </button>
-        </div>
+ </span>
+ <FastForward className="w-3.5 h-3.5" />
+ </button>
+ </div>
       );
     }
     return null;
@@ -1938,23 +1938,23 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
   const renderUnlockNextFiveStepButton = (stepNum: number) => {
     if (maxUnlockedStep === stepNum && stepNum < 5) {
       return (
-        <div className="pt-3 border-t flex justify-end animate-pulse mt-2" style={{ borderColor: rc.border }}>
-          <button
+ <div className="pt-3 border-t flex justify-end animate-pulse mt-2" style={{ borderColor: rc.border }}>
+ <button
             type="button"
             onClick={handleUnlockNextStep}
             style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
             className="px-4 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer shadow-md hover:scale-102 active:scale-95 transition"
           >
-            <span>
+ <span>
               {language === 'pb'
                 ? `ਚਰਨ ${stepNum} ਪੂਰਾ ਕਰੋ (ਅਗਲਾ ਚਰਨ ਅਨਲੌਕ ਕਰੋ)`
                 : language === 'en'
                 ? `Complete Step ${stepNum} (Unlock Step ${stepNum + 1})`
                 : `चरण ${stepNum} पूरा करें (अगला चरण अनलॉक करें)`}
-            </span>
-            <FastForward className="w-3.5 h-3.5" />
-          </button>
-        </div>
+ </span>
+ <FastForward className="w-3.5 h-3.5" />
+ </button>
+ </div>
       );
     }
     return null;
@@ -1962,41 +1962,41 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
 
   const renderLockedStepCard = (stepNum: number) => {
     return (
-      <div
+ <div
         id={`eightstep-card-${stepNum}`}
         style={{ backgroundColor: rc.bg, borderColor: rc.border }}
         className="p-6 rounded-2xl border border-dashed flex flex-col items-center justify-center text-center space-y-2 relative overflow-hidden bg-opacity-75 min-h-[120px]"
       >
-        <div className="w-8 h-8 rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-600 dark:text-amber-400">
-          <Lock className="w-4 h-4" />
-        </div>
-        <div className="space-y-1">
-          <h4 style={{ color: rc.maroon }} className="font-serif font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5">
-            <Lock className="w-3.5 h-3.5 text-amber-600" />
-            <span>
+ <div className="w-8 h-8 rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-600 dark:text-amber-400">
+ <Lock className="w-4 h-4" />
+ </div>
+ <div className="space-y-1">
+ <h4 style={{ color: rc.maroon }} className="font-serif font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5">
+ <Lock className="w-3.5 h-3.5 text-amber-600" />
+ <span>
               {language === 'pb'
                 ? `ਚਰਨ ${stepNum} (ਲੌਕ ਹੈ)`
                 : language === 'en'
                 ? `Step ${stepNum} (Locked)`
                 : `चरण ${stepNum} (लॉक है)`}
-            </span>
-          </h4>
-          <p className="text-xs sm:text-sm font-serif font-bold text-amber-800 dark:text-amber-300">
+ </span>
+ </h4>
+ <p className="text-xs sm:text-sm font-serif font-bold text-amber-800 dark:text-amber-300">
             {language === 'pb'
               ? `ਅਗਲੇ ਵਿੱਚ ਜਾਣ ਲਈ ਪਹਿਲਾਂ ਇਸ ਚਰਨ ਨੂੰ ਪੂਰਾ ਕੀਜੀਏ।`
               : language === 'en'
               ? `To go to the next step, please complete this step first.`
               : `अगले में जाने के लिए पहले इस चरण को पूरा कीजिए।`}
-          </p>
-          <p className="text-[0.6875rem] font-serif" style={{ color: rc.textMuted }}>
+ </p>
+ <p className="text-[0.6875rem] font-serif" style={{ color: rc.textMuted }}>
             {language === 'pb'
               ? `(ਚਰਨ ${stepNum} ਅਨਲੌਕ ਕਰਨ ਲਈ ਪਹਿਲਾਂ ਚਰਨ ${stepNum - 1} ਪੂਰਾ ਕਰੋ)`
               : language === 'en'
               ? `(To unlock Step ${stepNum}, complete Step ${stepNum - 1} first)`
               : `(चरण ${stepNum} अनलॉक करने के लिए पहले चरण ${stepNum - 1} पूरा करें)`}
-          </p>
-        </div>
-      </div>
+ </p>
+ </div>
+ </div>
     );
   };
 
@@ -2040,16 +2040,16 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
     };
 
     return (
-      <div 
+ <div 
         className="sakhi-two-line-doha-block swadhyay-reader-container reader-container-root space-y-3 relative select-none"
         onMouseUp={handleTextSelectionCheck}
         onTouchEnd={handleTextSelectionCheck}
       >
         {/* Play-Verse Button & Line Highlighting Toolbar Header */}
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[0.6875rem] px-3 py-2 bg-amber-500/10 dark:bg-amber-400/10 rounded-2xl border border-amber-500/20">
-          <div className="flex items-center gap-2">
+ <div className="flex flex-wrap items-center justify-between gap-2 text-[0.6875rem] px-3 py-2 bg-amber-500/10 dark:bg-amber-400/10 rounded-2xl border border-amber-500/20">
+ <div className="flex items-center gap-2">
             {/* Dedicated Play-Verse Button (Reads Current Sakhi Verse Aloud using Web Speech API) */}
-            <button
+ <button
               type="button"
               onClick={handlePlayVerseOnly}
               style={{
@@ -2066,104 +2066,104 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
               }
             >
               {isPlayingVerseOnly ? (
-                <>
-                  <VolumeX className="w-3.5 h-3.5 animate-pulse" />
-                  <span>{language === 'pb' ? 'ਦੋਹਾ ਰੋਕੋ' : language === 'en' ? 'Stop Verse' : 'दोहा रोकें'}</span>
-                </>
+ <>
+ <VolumeX className="w-3.5 h-3.5 animate-pulse" />
+ <span>{language === 'pb' ? 'ਦੋਹਾ ਰੋਕੋ' : language === 'en' ? 'Stop Verse' : 'दोहा रोकें'}</span>
+ </>
               ) : (
-                <>
-                  <Play className="w-3.5 h-3.5 fill-current" />
-                  <span>{language === 'pb' ? 'ਪਵਿੱਤਰ ਦੋਹਾ ਸੁਣੋ' : language === 'en' ? 'Play Verse' : 'पावन दोहा सुनें'}</span>
-                </>
+ <>
+ <Play className="w-3.5 h-3.5 fill-current" />
+ <span>{language === 'pb' ? 'ਪਵਿੱਤਰ ਦੋਹਾ ਸੁਣੋ' : language === 'en' ? 'Play Verse' : 'पावन दोहा सुनें'}</span>
+ </>
               )}
-            </button>
+ </button>
 
-            <span className="hidden sm:inline-block text-[0.6875rem] font-medium text-amber-800 dark:text-amber-200">
+ <span className="hidden sm:inline-block text-[0.6875rem] font-medium text-amber-800 dark:text-amber-200">
               {language === 'pb'
                 ? 'ਕਿਸੇ ਵੀ ਸ਼ਬਦ ਜਾਂ ਵਾਕੰਸ਼ ਨੂੰ ਚੁਣ ਕੇ ਸਿਧਾਂਤ ਨੋਟ ਬਣਾਓ'
                 : language === 'en'
                 ? 'Select phrase to save as Siddhant Note'
                 : 'किसी भी शब्द या अंश को चुनकर सिद्धांत नोट बनाएं'}
-            </span>
-          </div>
+ </span>
+ </div>
 
-          <div className="flex items-center gap-2">
+ <div className="flex items-center gap-2">
             {siddhantHighlights.length > 0 && (
-              <span className="text-[0.625rem] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-200 font-mono font-bold">
+ <span className="text-[0.625rem] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-200 font-mono font-bold">
                 {siddhantHighlights.length} {language === 'pb' ? 'ਸਿਧਾਂਤ' : language === 'en' ? 'Siddhant' : 'सिद्धांत'}
-              </span>
+ </span>
             )}
             {hasAnyHighlight && (
-              <button
+ <button
                 type="button"
                 onClick={handleClearAllLineHighlights}
                 className="text-[0.625rem] px-2 py-0.5 rounded-lg bg-red-500/10 text-red-600 dark:text-red-400 hover:bg-red-500/20 transition font-bold cursor-pointer"
               >
                 {language === 'pb' ? 'ਸਭ ਹਟਾਓ' : language === 'en' ? 'Clear Lines' : 'रेखांकन हटाएं'}
-              </button>
+ </button>
             )}
-          </div>
-        </div>
+ </div>
+ </div>
 
         {/* Selected Phrase Toolbar: Save as Siddhant Note in Spiritual Diary */}
         {selectedPhrase && (
-          <div className="p-2.5 bg-gradient-to-r from-amber-500/15 via-amber-600/15 to-amber-700/15 border border-amber-500/40 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-2 animate-fadeIn shadow-xs">
-            <div className="flex items-center gap-2 text-xs font-serif font-bold text-amber-950 dark:text-amber-100 min-w-0 max-w-full">
-              <Sparkles className="w-4 h-4 text-amber-600 shrink-0 animate-pulse" />
-              <span className="truncate">"{selectedPhrase}"</span>
-            </div>
-            <div className="flex items-center gap-2 shrink-0">
-              <button
+ <div className="p-2.5 bg-gradient-to-r from-amber-500/15 via-amber-600/15 to-amber-700/15 border border-amber-500/40 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-2 animate-fadeIn shadow-xs">
+ <div className="flex items-center gap-2 text-xs font-serif font-bold text-amber-950 dark:text-amber-100 min-w-0 max-w-full">
+ <Sparkles className="w-4 h-4 text-amber-600 shrink-0 animate-pulse" />
+ <span className="truncate">"{selectedPhrase}"</span>
+ </div>
+ <div className="flex items-center gap-2 shrink-0">
+ <button
                 type="button"
                 onClick={() => handleSaveSiddhantNote()}
                 className="px-3.5 py-1.5 bg-[#8B2500] hover:bg-[#7C1D00] text-white rounded-xl text-xs font-bold font-serif flex items-center gap-1.5 shadow-sm hover:scale-102 active:scale-95 transition cursor-pointer"
               >
-                <Bookmark className="w-3.5 h-3.5" />
-                <span>
+ <Bookmark className="w-3.5 h-3.5" />
+ <span>
                   {language === 'pb'
                     ? 'ਸਿਧਾਂਤ ਨੋਟ ਵਜੋਂ ਸੁਰੱਖਿਅਤ ਕਰੋ'
                     : language === 'en'
                     ? 'Save as Siddhant Note'
                     : 'सिद्धांत नोट के रूप में सहेजें'}
-                </span>
-              </button>
-              <button
+ </span>
+ </button>
+ <button
                 type="button"
                 onClick={() => setSelectedPhrase('')}
                 className="p-1 hover:bg-black/10 dark:hover:bg-white/10 rounded-lg text-gray-500 cursor-pointer"
                 title="Cancel selection"
               >
-                <X size={14} />
-              </button>
-            </div>
-          </div>
+ <X size={14} />
+ </button>
+ </div>
+ </div>
         )}
 
         {/* Siddhant Saved Notification Toast */}
         {siddhantSavedToast && (
-          <div className="p-2.5 bg-emerald-500/20 border border-emerald-500/40 rounded-2xl flex items-center justify-between gap-2 text-xs font-serif text-emerald-950 dark:text-emerald-100 animate-fadeIn">
-            <div className="flex items-center gap-2 font-bold truncate">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span className="truncate">
+ <div className="p-2.5 bg-emerald-500/20 border border-emerald-500/40 rounded-2xl flex items-center justify-between gap-2 text-xs font-serif text-emerald-950 dark:text-emerald-100 animate-fadeIn">
+ <div className="flex items-center gap-2 font-bold truncate">
+ <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+ <span className="truncate">
                 {language === 'pb'
                   ? `ਸਿਧਾਂਤ ਨੋਟ ਆਤਮਿਕ ਡਾਇਰੀ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੋ ਗਿਆ (ਸਾਖੀ #${sakhi.number})!`
                   : language === 'en'
                   ? `Saved as Siddhant Note in Spiritual Diary (Sakhi #${sakhi.number})!`
                   : `सिद्धांत नोट आध्यात्मिक दैनिकी में सहेज लिया गया (साखी #${sakhi.number})!`}
-              </span>
-            </div>
-            <button
+ </span>
+ </div>
+ <button
               type="button"
               onClick={() => onSaveToDiary(`[सिद्धांत सूत्र]: "${siddhantSavedToast.phrase}"`)}
               className="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[0.6875rem] hover:bg-emerald-700 transition cursor-pointer shrink-0"
             >
               {language === 'pb' ? 'ਡਾਇਰੀ ਵਿੱਚ ਦੇਖੋ' : language === 'en' ? 'Open Diary' : 'दैनिकी में देखें'}
-            </button>
-          </div>
+ </button>
+ </div>
         )}
 
         {focusRuler && (
-          <div 
+ <div 
             style={{ backgroundColor: rc.accentLight, borderColor: rc.accent }}
             className="absolute left-1 right-1 h-12 top-1/2 -translate-y-1/2 pointer-events-none rounded border-y border-dashed opacity-35 animate-pulse z-0"
           />
@@ -2176,7 +2176,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
           const words = processedLine.split(/(\s+)/);
 
           return (
-            <div
+ <div
               key={lIdx}
               style={{
                 direction: 'ltr',
@@ -2189,20 +2189,20 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
               }`}
             >
               {/* Top Action Bar for Line: Badge + Line Label on left, Copy & Theme on right */}
-              <div className="flex items-center justify-between border-b border-amber-500/10 pb-1.5 mb-2.5 text-xs select-none">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[0.625rem] font-bold font-serif opacity-60" style={{ color: rc.textSecondary }}>
+ <div className="flex items-center justify-between border-b border-amber-500/10 pb-1.5 mb-2.5 text-xs select-none">
+ <div className="flex items-center gap-1.5">
+ <span className="text-[0.625rem] font-bold font-serif opacity-60" style={{ color: rc.textSecondary }}>
                     {language === 'pb' ? `ਪੰਕਤੀ ${lIdx + 1}` : language === 'en' ? `Line ${lIdx + 1}` : `चरण ${lIdx + 1}`}
-                  </span>
+ </span>
                   {activeColorKey && (
-                    <span className={`text-[0.5625rem] font-black px-2 py-0.5 rounded-full shadow-xs ${activeStyle?.badge}`}>
+ <span className={`text-[0.5625rem] font-black px-2 py-0.5 rounded-full shadow-xs ${activeStyle?.badge}`}>
                       ✨ {language === 'pb' ? 'ਹਾਈਲਾਈਟਡ' : language === 'en' ? 'Highlighted' : 'रंगीन पावन पंक्ति'}
-                    </span>
+ </span>
                   )}
-                </div>
+ </div>
 
-                <div className="flex items-center gap-1.5">
-                  <button
+ <div className="flex items-center gap-1.5">
+ <button
                     type="button"
                     onClick={() => {
                       navigator.clipboard.writeText(line);
@@ -2214,31 +2214,31 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                     title={language === 'pb' ? 'ਇਹ ਪੰਕਤੀ ਕਾਪੀ ਕਰੋ' : language === 'en' ? 'Copy Line' : 'यह पंक्ति कॉपी करें'}
                     aria-label="Copy line"
                   >
-                    <Copy className="w-3 h-3 text-amber-600 dark:text-amber-400" />
-                    <span style={{ color: rc.maroon }}>{language === 'pb' ? 'ਕਾਪੀ' : language === 'en' ? 'Copy' : 'कॉपी'}</span>
-                  </button>
+ <Copy className="w-3 h-3 text-amber-600 dark:text-amber-400" />
+ <span style={{ color: rc.maroon }}>{language === 'pb' ? 'ਕਾਪੀ' : language === 'en' ? 'Copy' : 'कॉपी'}</span>
+ </button>
 
-                  <button
+ <button
                     type="button"
                     onClick={() => setActiveLinePalette(activeLinePalette === lIdx ? null : lIdx)}
                     className="px-2 py-1 rounded-lg bg-amber-500/10 dark:bg-amber-400/10 hover:bg-amber-500/20 border border-amber-500/30 shadow-2xs hover:scale-105 transition cursor-pointer flex items-center gap-1 text-[0.6875rem] font-bold"
                     title={language === 'pb' ? 'ਰੰਗ/ਹਾਇਲਾਈਟ' : language === 'en' ? 'Highlight Color' : 'रंग/हाइलाइट'}
                     aria-label="Toggle highlight palette"
                   >
-                    <Palette className="w-3 h-3 text-amber-600 dark:text-amber-400" />
-                    <span style={{ color: rc.maroon }}>{language === 'pb' ? 'ਰੰਗ' : language === 'en' ? 'Theme' : 'रंग'}</span>
-                  </button>
-                </div>
-              </div>
+ <Palette className="w-3 h-3 text-amber-600 dark:text-amber-400" />
+ <span style={{ color: rc.maroon }}>{language === 'pb' ? 'ਰੰਗ' : language === 'en' ? 'Theme' : 'रंग'}</span>
+ </button>
+ </div>
+ </div>
 
               {/* Color Palette Popover for line */}
               {activeLinePalette === lIdx && (
-                <div className="my-2 p-2.5 rounded-xl bg-white dark:bg-[#1A140E] border border-amber-500/40 shadow-xl flex items-center justify-center gap-2 animate-fadeIn z-30">
-                  <span className="text-[0.625rem] font-bold text-amber-950 dark:text-amber-100">
+ <div className="my-2 p-2.5 rounded-xl bg-white dark:bg-[#1A140E] border border-amber-500/40 shadow-xl flex items-center justify-center gap-2 animate-fadeIn z-30">
+ <span className="text-[0.625rem] font-bold text-amber-950 dark:text-amber-100">
                     {language === 'hi' ? 'रंग चुनें:' : language === 'pb' ? 'ਰੰਗ ਚੁਣੋ:' : 'Color:'}
-                  </span>
+ </span>
                   {(['saffron', 'emerald', 'rose', 'sky'] as const).map((colorKey) => (
-                    <button
+ <button
                       key={colorKey}
                       type="button"
                       onClick={() => {
@@ -2249,12 +2249,12 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                         colorKey === 'saffron' ? 'bg-amber-300 border-amber-500' :
                         colorKey === 'emerald' ? 'bg-emerald-300 border-emerald-500' :
                         colorKey === 'rose' ? 'bg-rose-300 border-rose-500' :
-                        'bg-sky-300 border-sky-500'
+ 'bg-sky-300 border-sky-500'
                       }`}
                       title={highlightStyles[colorKey].name}
                     />
                   ))}
-                  <button
+ <button
                     type="button"
                     onClick={() => {
                       handleSetLineHighlight(lIdx, 'clear');
@@ -2263,12 +2263,12 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                     className="px-2 py-0.5 rounded-lg text-[0.625rem] font-bold bg-red-500/10 text-red-600 dark:text-red-400 hover:bg-red-500/20 cursor-pointer"
                   >
                     {language === 'pb' ? 'ਹਟਾਓ' : language === 'en' ? 'Remove' : 'हटाएं'}
-                  </button>
-                </div>
+ </button>
+ </div>
               )}
 
               {/* Line Words Rendering with Text Selection enabled */}
-              <div className={`flex flex-wrap items-center gap-y-1.5 leading-[1.8] sm:leading-[1.9] select-text ${
+ <div className={`flex flex-wrap items-center gap-y-1.5 leading-[1.8] sm:leading-[1.9] select-text ${
                 language === 'pb' ? 'justify-end' : 'justify-center'
               }`}>
                 {words.map((word, wIdx) => {
@@ -2301,7 +2301,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
 
                   if (isSpiritualTerm) {
                     return (
-                      <button
+ <button
                         type="button"
                         key={wIdx}
                         onClick={(e) => {
@@ -2349,15 +2349,15 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                             : (language === 'pb' ? `ਸਾਹਿਤਕ ਅਰਥ: ${word} (ਟੈਪ ਕਰੋ)` : language === 'en' ? `Spiritual Term: ${word} (Tap to view definition)` : `साहित्य शब्दार्थ: ${word} (टैप करें)`)
                         }
                       >
-                        <span>{word}</span>
+ <span>{word}</span>
                         {isVisraamWord && <span className="text-[0.625rem] text-amber-600 dark:text-amber-400 font-black ml-0.5 inline-block select-none">॥</span>}
                         {!isVisraamWord && <span className="text-[0.5625rem] opacity-70 text-amber-600 dark:text-amber-400 ml-0.5 inline-block select-none">✦</span>}
-                      </button>
+ </button>
                     );
                   }
 
                   return (
-                    <span 
+ <span 
                       key={wIdx} 
                       style={{ ...activeFontStyle, color: activeStyle ? undefined : rc.maroon }} 
                       className={`${activeFontClass} font-bold inline-block select-text ${
@@ -2373,14 +2373,14 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                     >
                       {word}
                       {isVisraamWord && <span className="text-[0.625rem] text-amber-600 dark:text-amber-400 font-black ml-0.5">॥</span>}
-                    </span>
+ </span>
                   );
                 })}
-              </div>
-            </div>
+ </div>
+ </div>
           );
         })}
-      </div>
+ </div>
     );
   };
 
@@ -2459,8 +2459,8 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
   if (isPageFlipMode) {
     const activePothiSakhi = resolvedSakhis?.[pageFlipIndex] || sakhi;
     return (
-      <div className="w-full h-screen z-50 bg-white dark:bg-zinc-950">
-        <PothiFlipBook
+ <div className="w-full h-screen z-50 bg-white dark:bg-zinc-950">
+ <PothiFlipBook
           pages={pothiPages}
           initialPage={pageFlipIndex}
           granthName={getLocalizedGranthaName(activePothiSakhi.grantha, language)}
@@ -2494,15 +2494,15 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
             }
           }}
         />
-      </div>
+ </div>
     );
   }
 
   return (
-    <div className="w-full">
+ <div className="w-full">
       {!isZenMode && (
-        <MasterTopbarPortal>
-          <select
+ <MasterTopbarPortal>
+ <select
             aria-label={language === 'pb' ? 'ਚਰਨ ਚੁਣੋ' : language === 'en' ? 'Jump to Step' : 'चरण चुनें'}
             value={currentStep}
             onChange={(e) => {
@@ -2529,13 +2529,13 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
               { num: 10, label: language === 'pb' ? '੧੦. ਯੋਗ' : language === 'en' ? '10. Yoga' : '१०. योग' },
               { num: 11, label: language === 'pb' ? '੧੧. ਆਸ਼ੀਰਵਾਦ' : language === 'en' ? '11. Blessing' : '११. आशीर्वाद' },
             ].map((st) => (
-              <option key={st.num} value={st.num} disabled={st.num > maxUnlockedEightStep} className="text-black bg-white">
+ <option key={st.num} value={st.num} disabled={st.num > maxUnlockedEightStep} className="text-black bg-white">
                 📍 {st.label} ({st.num}/11)
-              </option>
+ </option>
             ))}
-          </select>
+ </select>
 
-          <button
+ <button
             type="button"
             onClick={handleToggleMoolvani}
             className={`min-h-[30px] px-2 py-0.5 rounded-lg border text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition ${
@@ -2544,11 +2544,11 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                 : 'bg-amber-500/10 border-amber-500/30 text-amber-900 dark:text-amber-200'
             }`}
           >
-            <Scroll className="w-3 h-3 shrink-0" />
-            <span>{language === 'pb' ? 'ਮੂਲ ਬਾਣੀ' : language === 'en' ? 'Moolvani' : 'मूलवाणी'}</span>
-          </button>
+ <Scroll className="w-3 h-3 shrink-0" />
+ <span>{language === 'pb' ? 'ਮੂਲ ਬਾਣੀ' : language === 'en' ? 'Moolvani' : 'मूलवाणी'}</span>
+ </button>
 
-          <button
+ <button
             type="button"
             onClick={() => {
               sacredHaptics.lightTap();
@@ -2566,11 +2566,11 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                 : 'bg-amber-500/10 border-amber-500/30 text-amber-900 dark:text-amber-200'
             }`}
           >
-            <BookOpen className="w-3 h-3 shrink-0" />
-            <span>{language === 'pb' ? 'ਅਰਥ' : language === 'en' ? 'Meaning' : 'अर्थ'}</span>
-          </button>
+ <BookOpen className="w-3 h-3 shrink-0" />
+ <span>{language === 'pb' ? 'ਅਰਥ' : language === 'en' ? 'Meaning' : 'अर्थ'}</span>
+ </button>
 
-          <button
+ <button
             type="button"
             onClick={() => handleToggleSpeech()}
             className={`min-h-[30px] px-2 py-0.5 rounded-lg border text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition ${
@@ -2580,10 +2580,10 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
             }`}
           >
             {isSpeaking ? <VolumeX className="w-3 h-3 shrink-0" /> : <Volume2 className="w-3 h-3 shrink-0" />}
-            <span>{isSpeaking ? (language === 'pb' ? 'ਰੋਕੋ' : language === 'en' ? 'Stop' : 'रोकें') : (language === 'pb' ? 'ਆਡੀਓ' : language === 'en' ? 'Audio' : 'ऑडियो')}</span>
-          </button>
+ <span>{isSpeaking ? (language === 'pb' ? 'ਰੋਕੋ' : language === 'en' ? 'Stop' : 'रोकें') : (language === 'pb' ? 'ਆਡੀਓ' : language === 'en' ? 'Audio' : 'ऑडियो')}</span>
+ </button>
 
-          <button
+ <button
             type="button"
             onClick={handleToggleAmbient}
             className={`min-h-[30px] px-2 py-0.5 rounded-lg border text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition ${
@@ -2592,10 +2592,10 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                 : 'bg-amber-500/10 border-amber-500/30 text-amber-900 dark:text-amber-200'
             }`}
           >
-            <span>🎵 {fl.bgDhun}</span>
-          </button>
+ <span>🎵 {fl.bgDhun}</span>
+ </button>
 
-          <button
+ <button
             type="button"
             onClick={handleToggleBellSound}
             className={`min-h-[30px] px-2 py-0.5 rounded-lg border text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition ${
@@ -2605,37 +2605,37 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
             }`}
           >
             {bellSoundActive ? <Bell className="w-3 h-3 shrink-0" /> : <BellOff className="w-3 h-3 shrink-0" />}
-            <span>{language === 'pb' ? 'ਘੰਟੀ' : language === 'en' ? 'Bell' : 'घंटी'}</span>
-          </button>
+ <span>{language === 'pb' ? 'ਘੰਟੀ' : language === 'en' ? 'Bell' : 'घंटी'}</span>
+ </button>
 
-          <button
+ <button
             type="button"
             onClick={() => setShowSmartGlossingTool(true)}
             className="min-h-[30px] px-2 py-0.5 rounded-lg border border-amber-500/35 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
           >
-            <Sparkles className="w-3 h-3 shrink-0" />
-            <span>{language === 'pb' ? 'ਸ਼ਬਦਾਰਥ' : language === 'en' ? 'Glossary' : 'शब्दावली'}</span>
-          </button>
+ <Sparkles className="w-3 h-3 shrink-0" />
+ <span>{language === 'pb' ? 'ਸ਼ਬਦਾਰਥ' : language === 'en' ? 'Glossary' : 'शब्दावली'}</span>
+ </button>
 
-          <button
+ <button
             type="button"
             onClick={handleCopyPathUrl}
             className="min-h-[30px] px-2 py-0.5 rounded-lg border border-amber-500/35 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
           >
             {isPathCopied ? <Check className="w-3 h-3 text-emerald-600 shrink-0" /> : <Copy className="w-3 h-3 shrink-0" />}
-            <span>{isPathCopied ? (language === 'pb' ? 'ਕਾਪੀਡ' : language === 'en' ? 'Copied' : 'कॉपी') : (language === 'pb' ? 'ਕਾਪੀ' : language === 'en' ? 'Copy' : 'कॉपी')}</span>
-          </button>
+ <span>{isPathCopied ? (language === 'pb' ? 'ਕਾਪੀਡ' : language === 'en' ? 'Copied' : 'कॉपी') : (language === 'pb' ? 'ਕਾਪੀ' : language === 'en' ? 'Copy' : 'कॉपी')}</span>
+ </button>
 
-          <button
+ <button
             type="button"
             onClick={() => setShowImageGenerator(true)}
             className="min-h-[30px] px-2 py-0.5 rounded-lg border border-amber-500/35 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
           >
-            <ImageIcon className="w-3 h-3 shrink-0" />
-            <span>{language === 'pb' ? 'ਕਾਰਡ' : language === 'en' ? 'Card' : 'कार्ड'}</span>
-          </button>
+ <ImageIcon className="w-3 h-3 shrink-0" />
+ <span>{language === 'pb' ? 'ਕਾਰਡ' : language === 'en' ? 'Card' : 'कार्ड'}</span>
+ </button>
 
-          <button
+ <button
             type="button"
             onClick={handleToggleBookmark}
             className={`min-h-[30px] px-2 py-0.5 rounded-lg border text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition ${
@@ -2644,20 +2644,20 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                 : 'bg-amber-500/10 border-amber-500/30 text-amber-900 dark:text-amber-200'
             }`}
           >
-            <Bookmark className="w-3 h-3 shrink-0" />
-            <span>{language === 'pb' ? 'ਬੁੱਕਮਾਰਕ' : language === 'en' ? 'Save' : 'बुकमार्क'}</span>
-          </button>
+ <Bookmark className="w-3 h-3 shrink-0" />
+ <span>{language === 'pb' ? 'ਬੁੱਕਮਾਰਕ' : language === 'en' ? 'Save' : 'बुकमार्क'}</span>
+ </button>
 
-          <button
+ <button
             type="button"
             onClick={handleResetToTodaySakhi}
             className="min-h-[30px] px-2 py-0.5 rounded-lg border border-amber-500/35 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
           >
-            <RotateCcw className="w-3 h-3 shrink-0" />
-            <span>{language === 'pb' ? 'ਅੱਜ ਦੀ ਸਾਖੀ' : language === 'en' ? 'Today' : 'आज की साखी'}</span>
-          </button>
+ <RotateCcw className="w-3 h-3 shrink-0" />
+ <span>{language === 'pb' ? 'ਅੱਜ ਦੀ ਸਾਖੀ' : language === 'en' ? 'Today' : 'आज की साखी'}</span>
+ </button>
 
-          <button
+ <button
             type="button"
             onClick={() => {
               setIsZenMode(true);
@@ -2669,12 +2669,12 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
             }}
             className="min-h-[30px] px-2 py-0.5 rounded-lg bg-[#8B2500] text-white text-[11px] font-bold font-serif flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
           >
-            <Maximize2 className="w-3 h-3 shrink-0" />
-            <span>{fl.zenModeBtn}</span>
-          </button>
-        </MasterTopbarPortal>
+ <Maximize2 className="w-3 h-3 shrink-0" />
+ <span>{fl.zenModeBtn}</span>
+ </button>
+ </MasterTopbarPortal>
       )}
-      <div
+ <div
         id="swadhyay-reader-container"
         style={{
           backgroundColor: rc.cardBg,
@@ -2685,65 +2685,65 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
       >
       {/* 👈 👉 Swipe Gestures Floating Feedback */}
       {swipeToast && (
-        <div 
+ <div 
           style={{ backgroundColor: rc.stepActive, borderColor: rc.accent, color: rc.maroon }}
           className="fixed top-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-2xl border-2 backdrop-blur-md shadow-2xl flex items-center gap-2 text-xs font-bold font-serif animate-bounce"
         >
           {swipeToast.direction === 'left' ? (
-            <>
-              <span>{language === 'pb' ? 'ਅਗਲੀ ਸਾਖੀ' : language === 'en' ? 'Next Sakhi' : 'अगली साखी'} #{swipeToast.sakhiNum}</span>
-              <ChevronRight className="w-4 h-4 text-amber-600" />
-            </>
+ <>
+ <span>{language === 'pb' ? 'ਅਗਲੀ ਸਾਖੀ' : language === 'en' ? 'Next Sakhi' : 'अगली साखी'} #{swipeToast.sakhiNum}</span>
+ <ChevronRight className="w-4 h-4 text-amber-600" />
+ </>
           ) : (
-            <>
-              <ChevronLeft className="w-4 h-4 text-amber-600" />
-              <span>{language === 'pb' ? 'ਪਿਛਲੀ ਸਾਖੀ' : language === 'en' ? 'Previous Sakhi' : 'पिछली साखी'} #{swipeToast.sakhiNum}</span>
-            </>
+ <>
+ <ChevronLeft className="w-4 h-4 text-amber-600" />
+ <span>{language === 'pb' ? 'ਪਿਛਲੀ ਸਾਖੀ' : language === 'en' ? 'Previous Sakhi' : 'पिछली साखी'} #{swipeToast.sakhiNum}</span>
+ </>
           )}
-        </div>
+ </div>
       )}
 
       {/* ⚠️ Offline Warning Toast */}
       {isOffline && (
-        <div className="bg-amber-600/15 border-b border-amber-600/30 text-amber-900 dark:text-amber-200 px-4 py-2 text-xs font-serif font-bold text-center flex items-center justify-center gap-2 animate-fadeIn">
-          <WifiOff className="w-4 h-4 text-amber-600 animate-pulse" />
-          <span>
+ <div className="bg-amber-600/15 border-b border-amber-600/30 text-amber-900 dark:text-amber-200 px-4 py-2 text-xs font-serif font-bold text-center flex items-center justify-center gap-2 animate-fadeIn">
+ <WifiOff className="w-4 h-4 text-amber-600 animate-pulse" />
+ <span>
             {language === 'pb'
               ? 'ਤੁਸੀਂ ਆਫ਼ਲਾਈਨ ਹੋ। ਕੁਝ ਕਲਾਊਡ-ਸਿੰਕ ਕੀਤੇ ਫੀਚਰ ਸੀਮਿਤ ਹੋ ਸਕਦੇ ਹਨ।'
               : language === 'en'
               ? 'You are reading offline. Some cloud-synced features might be limited.'
               : 'आप ऑफ़लाइन स्वाध्याय कर रहे हैं। कुछ क्लाउड-सिंक्ड और संवादात्मक साधन सीमित हो सकते हैं।'}
-          </span>
-        </div>
+ </span>
+ </div>
       )}
 
 
 
       {/* 🔖 Bookmark Success Toast */}
       {bookmarkToastMessage && (
-        <div className="bg-emerald-600 text-white px-4 py-2 text-xs font-bold font-serif text-center flex items-center justify-center gap-2 animate-fadeIn shadow-inner">
-          <Check className="w-4 h-4 text-white animate-pulse" />
-          <span>{bookmarkToastMessage}</span>
-        </div>
+ <div className="bg-emerald-600 text-white px-4 py-2 text-xs font-bold font-serif text-center flex items-center justify-center gap-2 animate-fadeIn shadow-inner">
+ <Check className="w-4 h-4 text-white animate-pulse" />
+ <span>{bookmarkToastMessage}</span>
+ </div>
       )}
 
 
 
       {/* Smart Reading Progress Session Resume Banner */}
       {lastReadSakhiNo && lastReadSakhiNo !== sakhi.number && (
-        <div
+ <div
           style={{ backgroundColor: rc.accentLight, borderColor: rc.accent }}
           className="mx-4 mt-4 p-3 rounded-xl border border-dashed flex items-center justify-between gap-3 text-xs animate-fadeIn"
         >
-          <div className="flex items-center gap-2">
-            <BookOpen className="w-4 h-4 text-amber-700 animate-pulse" />
-            <span style={{ color: rc.maroon }} className="font-semibold">
+ <div className="flex items-center gap-2">
+ <BookOpen className="w-4 h-4 text-amber-700 animate-pulse" />
+ <span style={{ color: rc.maroon }} className="font-semibold">
               {language === 'pb' 
                 ? `ਪਿਛਲਾ ਅਧੂਰਾ ਪਾਠ: ਸਾਖੀ #${lastReadSakhiNo} 'ਤੇ ਵਾਪਸ ਜਾਓ` 
                 : `पिछला अधूरा पाठ: साखी #${lastReadSakhiNo} पर वापस जाएं`}
-            </span>
-          </div>
-          <button
+ </span>
+ </div>
+ <button
             type="button"
             onClick={() => {
               const found = resolvedSakhis.find(s => s.number === lastReadSakhiNo);
@@ -2760,13 +2760,13 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
             className="px-3 py-1 rounded-lg font-bold transition hover:opacity-95 text-[0.625rem] cursor-pointer"
           >
             {language === 'pb' ? 'ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ' : language === 'en' ? 'Resume' : 'शुरू करें'}
-          </button>
-        </div>
+ </button>
+ </div>
       )}
 
       {/* Main Content Area */}
-      <AnimatePresence mode="wait">
-        <motion.div
+ <AnimatePresence mode="wait">
+ <motion.div
           key={sakhi.number}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -2775,29 +2775,29 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
           className="p-4 sm:p-6 space-y-6"
         >
           {/* Sakhi Identification & Metadata */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-4" style={{ borderColor: rc.border }}>
-          <div className="space-y-0.5">
-            <div className="flex items-center gap-2">
-              <span
+ <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-4" style={{ borderColor: rc.border }}>
+ <div className="space-y-0.5">
+ <div className="flex items-center gap-2">
+ <span
                 style={{ backgroundColor: rc.accentLight, color: rc.maroon }}
                 className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider"
               >
                 {getLocalizedGranthaName(sakhi.grantha, language)} • {sakhi.categoryTitle[language]}
-              </span>
-              <span style={{ color: rc.textSecondary }} className="text-xs font-semibold">
+ </span>
+ <span style={{ color: rc.textSecondary }} className="text-xs font-semibold">
                 {language === 'pb' ? `ਸਾਖੀ #${sakhi.number}` : language === 'en' ? `Sakhi #${sakhi.number}` : `साखी #${sakhi.number}`}
-              </span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-bold font-serif" style={{ color: rc.text }}>
+ </span>
+ </div>
+ <h2 className="text-xl sm:text-2xl font-bold font-serif" style={{ color: rc.text }}>
               {t.stepsHeaderTitle}
-            </h2>
-          </div>
+ </h2>
+ </div>
 
           {/* 📊 Visual Reading Progress Circular Gauge */}
-          <div className="flex items-center gap-2 bg-amber-500/5 px-3 py-1.5 rounded-2xl border" style={{ borderColor: rc.borderOrnament }}>
-            <svg className="w-10 h-10 transform -rotate-90">
+ <div className="flex items-center gap-2 bg-amber-500/5 px-3 py-1.5 rounded-2xl border" style={{ borderColor: rc.borderOrnament }}>
+ <svg className="w-10 h-10 transform -rotate-90">
               {/* Background circle */}
-              <circle
+ <circle
                 cx="20"
                 cy="20"
                 r="16"
@@ -2807,7 +2807,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                 fill="transparent"
               />
               {/* Foreground progress circle */}
-              <circle
+ <circle
                 cx="20"
                 cy="20"
                 r="16"
@@ -2822,33 +2822,33 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                 fill="transparent"
                 className="transition-all duration-500"
               />
-            </svg>
-            <div className="text-left font-serif">
-              <span className="text-[0.625rem] block opacity-60 font-serif leading-none">
+ </svg>
+ <div className="text-left font-serif">
+ <span className="text-[0.625rem] block opacity-60 font-serif leading-none">
                 {language === 'hi' ? 'स्वाध्याय प्रगति' : language === 'pb' ? 'ਪਾਠ ਪ੍ਰਗਤੀ' : 'Reading Progress'}
-              </span>
-              <span className="text-xs font-bold leading-none" style={{ color: rc.maroon }}>
+ </span>
+ <span className="text-xs font-bold leading-none" style={{ color: rc.maroon }}>
                 {currentStep}/11 {language === 'hi' ? 'चरण' : language === 'pb' ? 'ਚਰਨ' : 'Steps'} ({Math.min(100, Math.max(0, Math.round((currentStep / 11) * 100)))}%)
-              </span>
-            </div>
-          </div>
+ </span>
+ </div>
+ </div>
 
-        </div>
+ </div>
 
         {/* Copy confirmation toast */}
         {copiedToast && (
-          <div
+ <div
             style={{ backgroundColor: rc.accent, color: '#FFFFFF' }}
             className="p-2.5 rounded-xl text-center text-xs font-semibold shadow-md animate-fadeIn"
           >
             {t.shareCopiedToast}
-          </div>
+ </div>
         )}
 
         {/* Dynamic Mode Content Rendering */}
-            <div className="space-y-6 animate-fadeIn">
+ <div className="space-y-6 animate-fadeIn">
             {/* STEP 1: मूल पावन वाणी (Open Parchment Flow) */}
-            <div
+ <div
               id="eightstep-card-1"
               style={{
                 backgroundColor: 
@@ -2860,18 +2860,18 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
               }}
               className="px-2 py-4 sm:px-4 sm:py-6 border-b text-center relative space-y-4 animate-fadeIn"
             >
-              <div className="flex flex-wrap items-center justify-between border-b pb-2.5 gap-2" style={{ borderColor: 'rgba(217, 119, 6, 0.25)' }}>
-                <span style={{ color: rc.accent }} className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-amber-600" />
-                  <span>{eightStepData.step1_originalText.title}</span>
-                </span>
+ <div className="flex flex-wrap items-center justify-between border-b pb-2.5 gap-2" style={{ borderColor: 'rgba(217, 119, 6, 0.25)' }}>
+ <span style={{ color: rc.accent }} className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+ <BookOpen className="w-4 h-4 text-amber-600" />
+ <span>{eightStepData.step1_originalText.title}</span>
+ </span>
 
-              </div>
+ </div>
 
               {/* Open Sacred Parchment Typography Flow for Moolvani */}
-              <AnimatePresence mode="wait">
+ <AnimatePresence mode="wait">
                 {showMoolvani ? (
-                  <motion.div
+ <motion.div
                     key={`step1-moolvani-on-${sakhi.number}-${language}`}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -2881,17 +2881,17 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                       (isNightTheme || isFlowTheme) ? '' : 'bg-[#FDF8EE]/60 rounded-2xl'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2 pb-1">
-                      <span className="inline-flex items-center gap-1.5 text-[0.6875rem] font-black text-amber-900 dark:text-amber-300 uppercase tracking-widest">
-                        <Scroll className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
-                        <span>{language === 'pb' ? '☬ ਮੂਲ ਪਾਵਨ ਬਾਣੀ' : language === 'en' ? '☬ Sacred Original Couplet' : '☬ मूल पावन वाणी'}</span>
-                      </span>
-                      <span className="text-[0.625rem] font-mono font-bold text-amber-800 dark:text-amber-300 px-2 py-0.5 rounded bg-amber-500/10">
+ <div className="flex items-center justify-between gap-2 pb-1">
+ <span className="inline-flex items-center gap-1.5 text-[0.6875rem] font-black text-amber-900 dark:text-amber-300 uppercase tracking-widest">
+ <Scroll className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
+ <span>{language === 'pb' ? 'ਮੂਲ ਪਾਵਨ ਬਾਣੀ' : language === 'en' ? 'Sacred Original Couplet' : 'मूल पावन वाणी'}</span>
+ </span>
+ <span className="text-[0.625rem] font-mono font-bold text-amber-800 dark:text-amber-300 px-2 py-0.5 rounded bg-amber-500/10">
                         #{sakhi.number}
-                      </span>
-                    </div>
+ </span>
+ </div>
 
-                    <div 
+ <div 
                       className={`${fontSizes[localFontSize]} ${getLineHeightClass(lineHeight)} ${activeFontClass} font-bold sm:font-black text-center select-none max-w-full`}
                       style={{
                         ...activeFontStyle,
@@ -2901,16 +2901,16 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                       }}
                     >
                       {renderInteractiveCouplet(sakhi.text[language] || sakhi.text.hi)}
-                    </div>
+ </div>
 
                     {sakhi.transliteration && (language === 'en' || showRomanTransliteration) && (
-                      <div className="pt-2 border-t border-amber-700/15 text-xs sm:text-sm font-sans italic text-stone-700 dark:text-stone-300 text-center select-text">
-                        "{sakhi.transliteration}"
-                      </div>
+ <div className="pt-2 border-t border-amber-700/15 text-xs sm:text-sm font-sans italic text-stone-700 dark:text-stone-300 text-center select-text">
+ "{sakhi.transliteration}"
+ </div>
                     )}
                     {sakhi.transliteration && language !== 'en' && (
-                      <div className="pt-1 flex justify-center">
-                        <button
+ <div className="pt-1 flex justify-center">
+ <button
                           type="button"
                           onClick={() => setShowRomanTransliteration((prev) => !prev)}
                           className="px-2.5 py-0.5 rounded-full text-[0.6875rem] font-semibold border border-amber-700/25 bg-amber-500/10 text-amber-900 dark:text-amber-200 hover:bg-amber-500/20 transition cursor-pointer"
@@ -2918,13 +2918,13 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                           {showRomanTransliteration
                             ? (language === 'pb' ? 'ਰੋਮਨ ਉਚਾਰਨ ਛੁਪਾਓ' : 'रोमन उच्चारण छिपाएं')
                             : (language === 'pb' ? 'ਰੋਮਨ ਉਚਾਰਨ ਦਿਖਾਓ' : 'रोमन उच्चारण देखें')}
-                        </button>
-                      </div>
+ </button>
+ </div>
                     )}
-                    <div className="text-center text-amber-700/40 dark:text-amber-400/40 text-xs select-none pt-1">✦</div>
-                  </motion.div>
+ <div className="text-center text-amber-700/40 dark:text-amber-400/40 text-xs select-none pt-1">✦</div>
+ </motion.div>
                 ) : (
-                  <motion.div
+ <motion.div
                     key={`step1-moolvani-off-${sakhi.number}-${language}`}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -2932,48 +2932,48 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                     transition={{ duration: 0.3, ease: 'easeOut' }}
                     className="py-6 px-4 text-center text-xs sm:text-sm text-stone-500 dark:text-stone-400 italic border-b border-[rgba(217,119,6,0.25)] space-y-1.5"
                   >
-                    <EyeOff className="w-5 h-5 mx-auto text-amber-600/70 mb-1" />
-                    <p className="font-bold text-amber-800 dark:text-amber-300 text-sm">
+ <EyeOff className="w-5 h-5 mx-auto text-amber-600/70 mb-1" />
+ <p className="font-bold text-amber-800 dark:text-amber-300 text-sm">
                       {language === 'pb' ? '।। ਮੂਲ ਬਾਣੀ ਛੁਪਾਈ ਗਈ ਹੈ ।।' : language === 'en' ? '|| Moolvani Text Hidden ||' : '।। मूलवाणी दृष्टि से छिपाई गई है ।।'}
-                    </p>
-                  </motion.div>
+ </p>
+ </motion.div>
                 )}
-              </AnimatePresence>
+ </AnimatePresence>
 
               {/* Step 1 Bhavarth / Translation Flow (Respects Settings Tab 2 Bhavarth Toggle) */}
               {showBhavarth && (
-                <div className="pt-2 space-y-2.5 text-left">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <div className="flex items-center gap-1.5">
-                      <BookOpen className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
-                      <span className="text-xs font-black uppercase tracking-wider text-emerald-900 dark:text-emerald-300">
+ <div className="pt-2 space-y-2.5 text-left">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <div className="flex items-center gap-1.5">
+ <BookOpen className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+ <span className="text-xs font-black uppercase tracking-wider text-emerald-900 dark:text-emerald-300">
                         {language === 'pb' ? 'ਪਾਵਨ ਟੀਕਾ ਤੇ ਅਰਥ (ਸਰਲ ਭਾਸ਼ਾ)' : language === 'en' ? 'Sacred Meaning & Translation' : 'पावन अर्थ व टीका (सरल अनुवाद)'}
-                      </span>
-                    </div>
-                  </div>
+ </span>
+ </div>
+ </div>
 
-                  <div className="py-2.5 px-3 border-l-3 border-emerald-600/60 space-y-2">
-                    <p style={activeFontStyle} className={`text-sm sm:text-base ${getLineHeightClass(lineHeight)} sacred-meaning-typography ${activeFontClass} text-stone-800 dark:text-stone-100 font-medium select-text`}>
-                      <span className="font-bold text-emerald-800 dark:text-emerald-300 block mb-1">
+ <div className="py-2.5 px-3 border-l-3 border-emerald-600/60 space-y-2">
+ <p style={activeFontStyle} className={`text-sm sm:text-base ${getLineHeightClass(lineHeight)} sacred-meaning-typography ${activeFontClass} text-stone-800 dark:text-stone-100 font-medium select-text`}>
+ <span className="font-bold text-emerald-800 dark:text-emerald-300 block mb-1">
                         {language === 'pb' ? 'ਸਰਲ ਅਰਥ:' : language === 'en' ? 'Simple Translation:' : 'सरल अर्थ:'}
-                      </span>
+ </span>
                       {getStep1ConciseMeaning(sakhi, language)}
-                    </p>
+ </p>
                     {eightStepData.step1_originalText.recitationGuide && (
-                      <p style={activeFontStyle} className={`text-xs sm:text-sm ${getLineHeightClass(lineHeight)} ${activeFontClass} text-amber-900/85 dark:text-amber-200/90 bg-amber-500/8 px-3 py-2 rounded-xl border border-amber-500/20 select-text`}>
-                        <span className="font-bold block mb-0.5 text-amber-800 dark:text-amber-300">
-                          {language === 'pb' ? '📿 ਉਚਾਰਨ ਤੇ ਪਾਠ-ਵਿਧੀ:' : language === 'en' ? '📿 Recitation & Pause Guide:' : '📿 पाठ-विधि एवं विश्राम संकेत:'}
-                        </span>
+ <p style={activeFontStyle} className={`text-xs sm:text-sm ${getLineHeightClass(lineHeight)} ${activeFontClass} text-amber-900/85 dark:text-amber-200/90 bg-amber-500/8 px-3 py-2 rounded-xl border border-amber-500/20 select-text`}>
+ <span className="font-bold block mb-0.5 text-amber-800 dark:text-amber-300">
+                          {language === 'pb' ? 'ਉਚਾਰਨ ਤੇ ਪਾਠ-ਵਿਧੀ:' : language === 'en' ? 'Recitation & Pause Guide:' : 'पाठ-विधि एवं विश्राम संकेत:'}
+ </span>
                         {eightStepData.step1_originalText.recitationGuide}
-                      </p>
+ </p>
                     )}
-                  </div>
-                </div>
+ </div>
+ </div>
               )}
 
               {/* Interactive Word Meaning Popup Card (Standard Reader Mode) */}
               {activeGlossaryItem && (
-                <div 
+ <div 
                   style={{ 
                     backgroundColor: rc.cardBg, 
                     borderColor: rc.accent, 
@@ -2981,17 +2981,17 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                   }}
                   className="my-3 p-4 rounded-2xl border-2 shadow-lg animate-fadeIn text-center space-y-2 relative max-w-xl mx-auto"
                 >
-                  <div className="flex items-center justify-between border-b pb-2 gap-2" style={{ borderColor: rc.border }}>
-                    <div className="text-[0.6875rem] font-bold uppercase tracking-widest text-left" style={{ color: rc.accent }}>
+ <div className="flex items-center justify-between border-b pb-2 gap-2" style={{ borderColor: rc.border }}>
+ <div className="text-[0.6875rem] font-bold uppercase tracking-widest text-left" style={{ color: rc.accent }}>
                       {fl.glossaryHeader}
-                    </div>
+ </div>
 
                     {/* Language Switch Tabs inside Word Card */}
-                    <div className="flex items-center gap-1">
+ <div className="flex items-center gap-1">
                       {(['hi', 'pb', 'en'] as Language[]).map((lng) => {
                         const isCur = language === lng;
                         return (
-                          <button
+ <button
                             key={lng}
                             type="button"
                             onClick={() => onChangeLanguage && onChangeLanguage(lng)}
@@ -3003,89 +3003,89 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                             className="px-2 py-0.5 rounded text-[0.625rem] font-bold border transition cursor-pointer hover:opacity-90"
                           >
                             {lng === 'hi' ? 'हिन्दी' : lng === 'pb' ? 'ਪੰਜਾਬੀ' : 'EN'}
-                          </button>
+ </button>
                         );
                       })}
-                      <button
+ <button
                         type="button"
                         onClick={() => setSelectedGlossaryKey(null)}
                         className="p-1 rounded-full hover:bg-black/10 transition cursor-pointer ml-1"
                         style={{ color: rc.textSecondary }}
                         title={fl.close}
                       >
-                        <X className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </div>
+ <X className="w-3.5 h-3.5" />
+ </button>
+ </div>
+ </div>
 
-                  <div className={`${activeFontClass} font-black text-xl`} style={{ ...activeFontStyle, color: rc.maroon }}>
+ <div className={`${activeFontClass} font-black text-xl`} style={{ ...activeFontStyle, color: rc.maroon }}>
                     {activeGlossaryItem.word}
-                  </div>
+ </div>
 
-                  <p className={`text-sm leading-relaxed ${activeFontClass}`} style={{ ...activeFontStyle, color: rc.text }}>
+ <p className={`text-sm leading-relaxed ${activeFontClass}`} style={{ ...activeFontStyle, color: rc.text }}>
                     {activeGlossaryItem.meaning}
-                  </p>
+ </p>
 
                   {/* Word equivalents in other languages for true word-to-word comparison */}
                   {selectedGlossaryKey?.type === 'data' && (
-                    <div className="flex flex-wrap justify-center items-center gap-2 pt-1 text-[0.6875rem]">
+ <div className="flex flex-wrap justify-center items-center gap-2 pt-1 text-[0.6875rem]">
                       {language !== 'pb' && sakhi.wordMeanings.pb?.[selectedGlossaryKey.index] && (
-                        <button
+ <button
                           type="button"
                           onClick={() => onChangeLanguage && onChangeLanguage('pb')}
                           className="bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 font-serif cursor-pointer hover:bg-amber-500/20 transition flex items-center gap-1"
                           title="Switch to Punjabi word"
                         >
-                          <span style={{ color: rc.textSecondary }}>ਪੰਜਾਬੀ:</span>
-                          <span className="font-bold" style={{ color: rc.maroon }}>{sakhi.wordMeanings.pb[selectedGlossaryKey.index].word}</span>
-                        </button>
+ <span style={{ color: rc.textSecondary }}>ਪੰਜਾਬੀ:</span>
+ <span className="font-bold" style={{ color: rc.maroon }}>{sakhi.wordMeanings.pb[selectedGlossaryKey.index].word}</span>
+ </button>
                       )}
                       {language !== 'en' && sakhi.wordMeanings.en?.[selectedGlossaryKey.index] && (
-                        <button
+ <button
                           type="button"
                           onClick={() => onChangeLanguage && onChangeLanguage('en')}
                           className="bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 font-sans cursor-pointer hover:bg-amber-500/20 transition flex items-center gap-1"
                           title="Switch to English word"
                         >
-                          <span style={{ color: rc.textSecondary }}>EN:</span>
-                          <span className="font-bold" style={{ color: rc.maroon }}>{sakhi.wordMeanings.en[selectedGlossaryKey.index].word}</span>
-                        </button>
+ <span style={{ color: rc.textSecondary }}>EN:</span>
+ <span className="font-bold" style={{ color: rc.maroon }}>{sakhi.wordMeanings.en[selectedGlossaryKey.index].word}</span>
+ </button>
                       )}
                       {language !== 'hi' && sakhi.wordMeanings.hi?.[selectedGlossaryKey.index] && (
-                        <button
+ <button
                           type="button"
                           onClick={() => onChangeLanguage && onChangeLanguage('hi')}
                           className="bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 font-serif cursor-pointer hover:bg-amber-500/20 transition flex items-center gap-1"
                           title="Switch to Hindi word"
                         >
-                          <span style={{ color: rc.textSecondary }}>हिन्दी:</span>
-                          <span className="font-bold" style={{ color: rc.maroon }}>{sakhi.wordMeanings.hi[selectedGlossaryKey.index].word}</span>
-                        </button>
+ <span style={{ color: rc.textSecondary }}>हिन्दी:</span>
+ <span className="font-bold" style={{ color: rc.maroon }}>{sakhi.wordMeanings.hi[selectedGlossaryKey.index].word}</span>
+ </button>
                       )}
-                    </div>
+ </div>
                   )}
-                </div>
+ </div>
               )}
 
               {renderUnlockNextButton(1)}
-            </div>
+ </div>
 
             {/* STEP 2: विषय संदर्भ एवं आध्यात्मिक पृष्ठभूमि (Context) */}
             {maxUnlockedEightStep < 2 ? renderLockedStepCard(2) : (
-              <div
+ <div
                 id="eightstep-card-2"
                 style={{ backgroundColor: rc.cardBg, borderColor: rc.border }}
                 className="p-5 rounded-2xl border space-y-3 shadow-xs animate-fadeIn"
               >
-                <div className="flex flex-wrap items-center justify-between border-b pb-2.5 gap-2" style={{ borderColor: rc.border }}>
-                  <h3 style={{ color: rc.maroon }} className="text-base sm:text-lg font-bold font-serif flex items-center gap-2">
-                    <BookOpen className="w-5 h-5 text-amber-600" />
-                    <span>{eightStepData.step2_context.title}</span>
-                  </h3>
+ <div className="flex flex-wrap items-center justify-between border-b pb-2.5 gap-2" style={{ borderColor: rc.border }}>
+ <h3 style={{ color: rc.maroon }} className="text-base sm:text-lg font-bold font-serif flex items-center gap-2">
+ <BookOpen className="w-5 h-5 text-amber-600" />
+ <span>{eightStepData.step2_context.title}</span>
+ </h3>
                   
-                  <div className="flex items-center gap-2">
+ <div className="flex items-center gap-2">
                     {/* Play Context Stanza Button */}
-                    <button
+ <button
                       type="button"
                       onClick={() => handlePlayStanza(`${eightStepData.step2_context.title}. ${eightStepData.step2_context.relevanceText}. ${eightStepData.step2_context.spiritualSignificance}`, 'step-2')}
                       style={{
@@ -3097,7 +3097,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                       title="Play Context Verse"
                     >
                       {activePlayingStanzaKey === 'step-2' ? <VolumeX size={13} className="animate-spin text-amber-300" /> : <Volume2 size={13} className="text-amber-600" />}
-                      <span>
+ <span>
                         {activePlayingStanzaKey === 'step-2'
                           ? language === 'pb'
                             ? 'ਰੋਕੋ'
@@ -3109,53 +3109,53 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                           : language === 'en'
                           ? 'Listen'
                           : 'पाठ सुनें'}
-                      </span>
-                    </button>
+ </span>
+ </button>
 
-                    <span style={{ color: rc.accent }} className="text-xs font-bold font-mono bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20">
+ <span style={{ color: rc.accent }} className="text-xs font-bold font-mono bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20">
                       {eightStepData.step2_context.foundationNote}
-                    </span>
-                  </div>
-                </div>
-                <p style={{ ...activeFontStyle, color: rc.text }} className={`text-sm sm:text-base ${getLineHeightClass(lineHeight)} sacred-meaning-typography ${activeFontClass}`}>
+ </span>
+ </div>
+ </div>
+ <p style={{ ...activeFontStyle, color: rc.text }} className={`text-sm sm:text-base ${getLineHeightClass(lineHeight)} sacred-meaning-typography ${activeFontClass}`}>
                   {eightStepData.step2_context.relevanceText}
-                </p>
-                <p style={{ ...activeFontStyle, color: rc.textSecondary }} className={`text-xs italic bg-amber-500/10 p-3 rounded-xl border border-amber-500/20 ${activeFontClass}`}>
+ </p>
+ <p style={{ ...activeFontStyle, color: rc.textSecondary }} className={`text-xs italic bg-amber-500/10 p-3 rounded-xl border border-amber-500/20 ${activeFontClass}`}>
                   ✨ {eightStepData.step2_context.spiritualSignificance}
-                </p>
+ </p>
                 {renderUnlockNextButton(2)}
-              </div>
+ </div>
             )}
 
             {/* STEP 3: शब्दार्थ (Vocabulary) */}
             {maxUnlockedEightStep < 3 ? renderLockedStepCard(3) : (
-              <div
+ <div
                 id="eightstep-card-3"
                 style={{ backgroundColor: rc.cardBg, borderColor: rc.border }}
                 className="p-5 rounded-2xl border space-y-3 shadow-xs animate-fadeIn"
               >
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-b pb-3" style={{ borderColor: rc.border }}>
-                  <div className="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto">
-                    <h3 style={{ color: rc.maroon }} className="text-base sm:text-lg font-bold font-serif flex items-center gap-2">
-                      <Type className="w-5 h-5 text-amber-600 shrink-0" />
-                      <span>{eightStepData.step3_vocabulary.title}</span>
-                    </h3>
+ <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-b pb-3" style={{ borderColor: rc.border }}>
+ <div className="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto">
+ <h3 style={{ color: rc.maroon }} className="text-base sm:text-lg font-bold font-serif flex items-center gap-2">
+ <Type className="w-5 h-5 text-amber-600 shrink-0" />
+ <span>{eightStepData.step3_vocabulary.title}</span>
+ </h3>
                     
                     {/* Toggle Button on Mobile Top Row */}
-                    <button
+ <button
                       type="button"
                       onClick={() => setShowEightStepVocab(!showEightStepVocab)}
                       style={{ backgroundColor: rc.accentLight, color: rc.maroon }}
                       className="px-3 py-1 rounded-xl text-xs font-bold flex items-center gap-1 cursor-pointer hover:opacity-90 transition sm:hidden"
                     >
                       {showEightStepVocab ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-                      <span>{showEightStepVocab ? eightStepData.step3_vocabulary.toggleLabelHide : eightStepData.step3_vocabulary.toggleLabelShow}</span>
-                    </button>
-                  </div>
+ <span>{showEightStepVocab ? eightStepData.step3_vocabulary.toggleLabelHide : eightStepData.step3_vocabulary.toggleLabelShow}</span>
+ </button>
+ </div>
                   
-                  <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
+ <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
                     {/* Play Vocabulary Stanza Button */}
-                    <button
+ <button
                       type="button"
                       onClick={() => handlePlayStanza(eightStepData.step3_vocabulary.words.map((w, idx) => `${idx + 1}. ${w.word}: ${w.meaning}`).join('. '), 'step-3')}
                       style={{
@@ -3167,7 +3167,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                       title="Play Vocabulary Stanza"
                     >
                       {activePlayingStanzaKey === 'step-3' ? <VolumeX size={13} className="animate-spin text-amber-300" /> : <Volume2 size={13} className="text-amber-600" />}
-                      <span>
+ <span>
                         {activePlayingStanzaKey === 'step-3'
                           ? language === 'pb'
                             ? 'ਰੋਕੋ'
@@ -3179,15 +3179,15 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                           : language === 'en'
                           ? 'Listen Glossary'
                           : 'शब्दार्थ सुनें'}
-                      </span>
-                    </button>
+ </span>
+ </button>
 
                     {/* Step 3 Direct Language Switcher Tabs */}
-                    <div className="flex items-center rounded-lg p-0.5 border shadow-2xs" style={{ backgroundColor: rc.bg, borderColor: rc.borderOrnament }}>
+ <div className="flex items-center rounded-lg p-0.5 border shadow-2xs" style={{ backgroundColor: rc.bg, borderColor: rc.borderOrnament }}>
                       {(['hi', 'pb', 'en'] as Language[]).map((lng) => {
                         const isCur = language === lng;
                         return (
-                          <button
+ <button
                             key={lng}
                             type="button"
                             onClick={() => onChangeLanguage && onChangeLanguage(lng)}
@@ -3198,99 +3198,99 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                             className="px-2 py-0.5 rounded text-[0.625rem] font-bold transition hover:opacity-90 cursor-pointer"
                           >
                             {lng === 'hi' ? 'हिन्दी' : lng === 'pb' ? 'ਪੰਜਾਬੀ' : 'EN'}
-                          </button>
+ </button>
                         );
                       })}
-                    </div>
+ </div>
 
-                    <button
+ <button
                       type="button"
                       onClick={() => setShowEightStepVocab(!showEightStepVocab)}
                       style={{ backgroundColor: rc.accentLight, color: rc.maroon }}
                       className="px-3 py-1 rounded-xl text-xs font-bold hidden sm:flex items-center gap-1 cursor-pointer hover:opacity-90 transition"
                     >
                       {showEightStepVocab ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-                      <span>{showEightStepVocab ? eightStepData.step3_vocabulary.toggleLabelHide : eightStepData.step3_vocabulary.toggleLabelShow}</span>
-                    </button>
-                  </div>
-                </div>
+ <span>{showEightStepVocab ? eightStepData.step3_vocabulary.toggleLabelHide : eightStepData.step3_vocabulary.toggleLabelShow}</span>
+ </button>
+ </div>
+ </div>
 
-                <p style={{ color: rc.textSecondary }} className="text-xs italic">
+ <p style={{ color: rc.textSecondary }} className="text-xs italic">
                   {eightStepData.step3_vocabulary.subtitle}
-                </p>
+ </p>
 
                 {showEightStepVocab && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 animate-fadeIn">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 animate-fadeIn">
                     {eightStepData.step3_vocabulary.words.map((item, idx) => (
-                      <div
+ <div
                         key={idx}
                         style={{ backgroundColor: rc.bg, borderColor: rc.borderOrnament }}
                         className="p-3.5 rounded-xl border flex flex-col text-xs space-y-1.5 transition hover:shadow-sm"
                       >
-                        <div className="flex items-start justify-between gap-2">
-                          <span style={{ ...activeFontStyle, color: rc.maroon }} className={`${activeFontClass} font-black text-sm sm:text-base`}>
+ <div className="flex items-start justify-between gap-2">
+ <span style={{ ...activeFontStyle, color: rc.maroon }} className={`${activeFontClass} font-black text-sm sm:text-base`}>
                             {item.word}
-                          </span>
-                          <span className="text-[0.625rem] font-mono px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-800 dark:text-amber-300 font-bold">
+ </span>
+ <span className="text-[0.625rem] font-mono px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-800 dark:text-amber-300 font-bold">
                             #{idx + 1}
-                          </span>
-                        </div>
-                        <p style={{ ...activeFontStyle, color: rc.text }} className={`text-xs sm:text-sm ${getLineHeightClass(lineHeight)} sacred-meaning-typography ${activeFontClass}`}>
+ </span>
+ </div>
+ <p style={{ ...activeFontStyle, color: rc.text }} className={`text-xs sm:text-sm ${getLineHeightClass(lineHeight)} sacred-meaning-typography ${activeFontClass}`}>
                           {item.meaning}
-                        </p>
+ </p>
                         {/* Word-to-word cross-lingual correspondence tags */}
-                        <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[0.625rem] border-t border-amber-500/10">
+ <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[0.625rem] border-t border-amber-500/10">
                           {language !== 'pb' && (aiWordsMultilingual?.pb?.[idx] || sakhi.wordMeanings.pb?.[idx]) && (
-                            <span 
+ <span 
                               onClick={() => onChangeLanguage && onChangeLanguage('pb')}
                               className="px-1.5 py-0.5 rounded bg-amber-500/5 hover:bg-amber-500/15 cursor-pointer font-serif border border-amber-500/10"
                               title="ਪੰਜਾਬੀ ਵਿੱਚ ਦੇਖੋ"
                             >
                               ਪੰਜਾਬੀ: <strong className="font-bold">{(aiWordsMultilingual?.pb?.[idx] || sakhi.wordMeanings.pb[idx]).word}</strong>
-                            </span>
+ </span>
                           )}
                           {language !== 'en' && (aiWordsMultilingual?.en?.[idx] || sakhi.wordMeanings.en?.[idx]) && (
-                            <span 
+ <span 
                               onClick={() => onChangeLanguage && onChangeLanguage('en')}
                               className="px-1.5 py-0.5 rounded bg-amber-500/5 hover:bg-amber-500/15 cursor-pointer font-sans border border-amber-500/10"
                               title="View in English"
                             >
                               EN: <strong className="font-bold">{(aiWordsMultilingual?.en?.[idx] || sakhi.wordMeanings.en[idx]).word} — {(aiWordsMultilingual?.en?.[idx] || sakhi.wordMeanings.en[idx]).meaning}</strong>
-                            </span>
+ </span>
                           )}
                           {language !== 'hi' && (aiWordsMultilingual?.hi?.[idx] || sakhi.wordMeanings.hi?.[idx]) && (
-                            <span 
+ <span 
                               onClick={() => onChangeLanguage && onChangeLanguage('hi')}
                               className="px-1.5 py-0.5 rounded bg-amber-500/5 hover:bg-amber-500/15 cursor-pointer font-serif border border-amber-500/10"
                               title="हिन्दी में देखें"
                             >
                               हिन्दी: <strong className="font-bold">{(aiWordsMultilingual?.hi?.[idx] || sakhi.wordMeanings.hi[idx]).word}</strong>
-                            </span>
+ </span>
                           )}
-                        </div>
-                      </div>
+ </div>
+ </div>
                     ))}
-                  </div>
+ </div>
                 )}
                 {renderUnlockNextButton(3)}
-              </div>
+ </div>
             )}
 
             {/* STEP 4: सरल भावार्थ एवं गहरा अध्ययन (सत्संग) */}
             {maxUnlockedEightStep < 4 ? renderLockedStepCard(4) : (
-              <div
+ <div
                 id="eightstep-card-4"
                 style={{ backgroundColor: rc.cardBg, borderColor: rc.border }}
                 className="p-5 rounded-2xl border space-y-4 shadow-xs animate-fadeIn"
               >
-                <div className="flex flex-wrap items-center justify-between border-b pb-2.5 gap-2" style={{ borderColor: rc.border }}>
-                  <h3 style={{ color: rc.maroon }} className="text-base sm:text-lg font-bold font-serif flex items-center gap-2">
-                    <Lightbulb className="w-5 h-5 text-amber-600" />
-                    <span>{eightStepData.step4_bhavarthSatsang.title}</span>
-                  </h3>
-                  <div className="flex flex-wrap items-center gap-1.5">
+ <div className="flex flex-wrap items-center justify-between border-b pb-2.5 gap-2" style={{ borderColor: rc.border }}>
+ <h3 style={{ color: rc.maroon }} className="text-base sm:text-lg font-bold font-serif flex items-center gap-2">
+ <Lightbulb className="w-5 h-5 text-amber-600" />
+ <span>{eightStepData.step4_bhavarthSatsang.title}</span>
+ </h3>
+ <div className="flex flex-wrap items-center gap-1.5">
                     {/* Play Bhavarth Button */}
-                    <button
+ <button
                       type="button"
                       onClick={() => handlePlayStanza(`${eightStepData.step4_bhavarthSatsang.bhavarth}. ${eightStepData.step4_bhavarthSatsang.deepSatsangGyan}`, 'step-4')}
                       style={{
@@ -3302,46 +3302,46 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                       title="Play Bhavarth Stanza"
                     >
                       {activePlayingStanzaKey === 'step-4' ? <VolumeX size={13} className="animate-spin text-amber-300" /> : <Volume2 size={13} className="text-amber-600" />}
-                      <span>
+ <span>
                         {activePlayingStanzaKey === 'step-4'
                           ? (language === 'pb' ? 'ਰੋਕੋ' : language === 'en' ? 'Stop' : 'रोकें')
                           : (language === 'pb' ? 'ਸਤਿਸੰਗ ਸੁਣੋ' : language === 'en' ? 'Listen Satsang' : 'सत्संग सुनें')}
-                      </span>
-                    </button>
+ </span>
+ </button>
 
                     {/* Satsang Visibility Toggle */}
-                    <button
+ <button
                       type="button"
                       onClick={() => setShowBhavarth(!showBhavarth)}
                       style={{ backgroundColor: showBhavarth ? rc.accentLight : rc.cardBg, color: rc.maroon }}
                       className="px-2.5 py-1 rounded-lg text-[0.625rem] font-bold cursor-pointer transition flex items-center gap-1 border border-amber-500/20"
                     >
                       {showBhavarth ? <Eye className="w-3 h-3 text-amber-600" /> : <EyeOff className="w-3 h-3 text-stone-400" />}
-                      <span>
+ <span>
                         {showBhavarth
                           ? (language === 'pb' ? 'ਵਿਆਖਿਆ ਛੁਪਾਓ' : language === 'en' ? 'Hide Discourse' : 'व्याख्या छिपाएं')
                           : (language === 'pb' ? 'ਵਿਆਖਿਆ ਦਿਖਾਓ' : language === 'en' ? 'Show Discourse' : 'व्याख्या दिखाएं')}
-                      </span>
-                    </button>
+ </span>
+ </button>
 
-                    <button
+ <button
                       type="button"
                       onClick={() => setUnlockedSatsang(!unlockedSatsang)}
                       style={{ backgroundColor: unlockedSatsang ? rc.accentLight : rc.stepActive, color: rc.maroon }}
                       className="px-3 py-1 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer border border-amber-400/30"
                     >
                       {unlockedSatsang ? <Unlock className="w-3.5 h-3.5 text-amber-700" /> : <Lock className="w-3.5 h-3.5" />}
-                      <span>{unlockedSatsang ? (language === 'pb' ? 'ਅਨਲੌਕ ਕੀਤਾ' : language === 'en' ? 'Unlocked' : 'अनलॉक किया') : eightStepData.step4_bhavarthSatsang.unlockLabel}</span>
-                    </button>
-                  </div>
-                </div>
+ <span>{unlockedSatsang ? (language === 'pb' ? 'ਅਨਲੌਕ ਕੀਤਾ' : language === 'en' ? 'Unlocked' : 'अनलॉक किया') : eightStepData.step4_bhavarthSatsang.unlockLabel}</span>
+ </button>
+ </div>
+ </div>
 
                 {unlockedSatsang && (
-                  <div className="space-y-4 pt-1">
+ <div className="space-y-4 pt-1">
                     {/* VISUALLY SEPARATED EXPLANATION / BHAVARTH BLOCK WITH FADE-IN */}
-                    <AnimatePresence mode="wait">
+ <AnimatePresence mode="wait">
                       {showBhavarth ? (
-                        <motion.div
+ <motion.div
                           key={`step4-bhavarth-on-${sakhi.number}-${language}`}
                           initial={{ opacity: 0, y: 8 }}
                           animate={{ opacity: 1, y: 0 }}
@@ -3349,22 +3349,22 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                           transition={{ duration: 0.35, ease: 'easeOut' }}
                           className="p-4 sm:p-5 rounded-2xl border bg-amber-50/40 dark:bg-stone-900/30 border-amber-500/20 space-y-2"
                         >
-                          <div className="flex items-center gap-2 border-b border-amber-500/20 pb-1.5">
-                            <BookOpen className="w-4 h-4 text-amber-700" />
-                            <span className="text-xs font-serif font-black uppercase tracking-wider text-amber-900 dark:text-amber-300">
+ <div className="flex items-center gap-2 border-b border-amber-500/20 pb-1.5">
+ <BookOpen className="w-4 h-4 text-amber-700" />
+ <span className="text-xs font-serif font-black uppercase tracking-wider text-amber-900 dark:text-amber-300">
                               {language === 'pb'
                                 ? '💎 ਅਸਲ ਤੇ ਗੂੜ੍ਹ ਭਾਵਾਰਥ'
                                 : language === 'en'
                                 ? '💎 True & Deep Spiritual Essence'
                                 : '💎 वास्तविक एवं गूढ़ भावार्थ'}
-                            </span>
-                          </div>
-                          <div style={{ ...activeFontStyle, color: rc.text }} className={`text-sm sm:text-base leading-relaxed ${activeFontClass} font-semibold pt-1 whitespace-pre-line`}>
-                            <SmartGlossaryText text={eightStepData.step4_bhavarthSatsang.bhavarth} language={language} />
-                          </div>
-                        </motion.div>
+ </span>
+ </div>
+ <div style={{ ...activeFontStyle, color: rc.text }} className={`text-sm sm:text-base leading-relaxed ${activeFontClass} font-semibold pt-1 whitespace-pre-line`}>
+ <SmartGlossaryText text={eightStepData.step4_bhavarthSatsang.bhavarth} language={language} />
+ </div>
+ </motion.div>
                       ) : (
-                        <motion.div
+ <motion.div
                           key={`step4-bhavarth-off-${sakhi.number}-${language}`}
                           initial={{ opacity: 0, y: 8 }}
                           animate={{ opacity: 1, y: 0 }}
@@ -3373,74 +3373,74 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                           className="py-3 px-3 text-center text-xs text-stone-500 italic border border-dashed border-amber-500/20 rounded-xl bg-amber-500/5 font-serif"
                         >
                           {language === 'pb' ? '।। ਸਤਿਸੰਗ ਵਿਆਖਿਆ ਛੁਪੀ ਹੋਈ ਹੈ ।।' : language === 'en' ? '|| Satsang Discourse is Hidden ||' : '।। सत्संग व्याख्या छिपी हुई है ।।'}
-                        </motion.div>
+ </motion.div>
                       )}
-                    </AnimatePresence>
+ </AnimatePresence>
 
-                    <div style={{ backgroundColor: rc.bg, borderColor: rc.borderOrnament }} className="p-4 sm:p-5 rounded-2xl border space-y-2.5">
-                      <h4 style={{ color: rc.accent }} className="text-xs font-serif font-black uppercase tracking-wider">
+ <div style={{ backgroundColor: rc.bg, borderColor: rc.borderOrnament }} className="p-4 sm:p-5 rounded-2xl border space-y-2.5">
+ <h4 style={{ color: rc.accent }} className="text-xs font-serif font-black uppercase tracking-wider">
                         {language === 'pb'
                           ? '🔥 ਜੀਵਨ ਵਿੱਚ ਉਤਾਰਨ ਯੋਗ ਪ੍ਰੇਰਣਾ'
                           : language === 'en'
                           ? '🔥 Actionable Life Motivation'
                           : '🔥 जीवन में उतारने योग्य प्रेरणा'}
-                      </h4>
-                      <div style={{ ...activeFontStyle, color: rc.textSecondary }} className={`text-sm sm:text-base leading-relaxed ${activeFontClass} whitespace-pre-line`}>
-                        <SmartGlossaryText text={eightStepData.step4_bhavarthSatsang.deepSatsangGyan} language={language} />
-                      </div>
-                    </div>
+ </h4>
+ <div style={{ ...activeFontStyle, color: rc.textSecondary }} className={`text-sm sm:text-base leading-relaxed ${activeFontClass} whitespace-pre-line`}>
+ <SmartGlossaryText text={eightStepData.step4_bhavarthSatsang.deepSatsangGyan} language={language} />
+ </div>
+ </div>
 
                     {eightStepData.step4_bhavarthSatsang.mindMayaAnalysis && (
-                      <div style={{ backgroundColor: rc.bg, borderColor: rc.border }} className="p-4 sm:p-5 rounded-2xl border space-y-2">
-                        <h4 style={{ color: rc.maroon }} className="text-xs font-serif font-black uppercase tracking-wider">
+ <div style={{ backgroundColor: rc.bg, borderColor: rc.border }} className="p-4 sm:p-5 rounded-2xl border space-y-2">
+ <h4 style={{ color: rc.maroon }} className="text-xs font-serif font-black uppercase tracking-wider">
                           {language === 'pb'
                             ? '🧭 ਆਤਮ-ਮੰਥਨ'
                             : language === 'en'
                             ? '🧭 Deep Self-Reflection'
                             : '🧭 आत्म-मंथन'}
-                        </h4>
-                        <p style={{ ...activeFontStyle, color: rc.textMuted }} className={`text-xs sm:text-sm leading-relaxed whitespace-pre-line ${activeFontClass}`}>
+ </h4>
+ <p style={{ ...activeFontStyle, color: rc.textMuted }} className={`text-xs sm:text-sm leading-relaxed whitespace-pre-line ${activeFontClass}`}>
                           {eightStepData.step4_bhavarthSatsang.mindMayaAnalysis}
-                        </p>
-                      </div>
+ </p>
+ </div>
                     )}
-                  </div>
+ </div>
                 )}
                 {renderUnlockNextButton(4)}
-              </div>
+ </div>
             )}
 
             {/* STEP 5: बोध प्रश्न (Comprehension Questions / Quiz) */}
             {maxUnlockedEightStep < 5 ? renderLockedStepCard(5) : (
-              <div
+ <div
                 id="eightstep-card-5"
                 style={{ backgroundColor: rc.cardBg, borderColor: rc.accent }}
                 className="p-6 rounded-3xl border-2 space-y-5 shadow-xl animate-fadeIn"
               >
-                <div className="text-center space-y-1">
-                  <div className="flex flex-wrap items-center justify-center gap-2">
-                    <h3 style={{ color: rc.maroon }} className="text-lg sm:text-xl font-black font-serif flex items-center justify-center gap-2">
-                      <Lightbulb className="w-6 h-6 text-amber-600" />
-                      <span>{elevenStepData.step5_quiz.title}</span>
-                    </h3>
-                    <button
+ <div className="text-center space-y-1">
+ <div className="flex flex-wrap items-center justify-center gap-2">
+ <h3 style={{ color: rc.maroon }} className="text-lg sm:text-xl font-black font-serif flex items-center justify-center gap-2">
+ <Lightbulb className="w-6 h-6 text-amber-600" />
+ <span>{elevenStepData.step5_quiz.title}</span>
+ </h3>
+ <button
                       type="button"
                       onClick={handleReshuffleQuizAttempt}
                       className="px-2.5 py-1 rounded-lg border border-amber-500/35 bg-amber-500/10 hover:bg-amber-500/20 text-[0.6875rem] font-serif font-bold flex items-center gap-1 cursor-pointer transition"
                       style={{ color: rc.maroon }}
                       title={language === 'pb' ? 'ਪ੍ਰਸ਼ਨ ਅਤੇ ਵਿਕਲਪ ਮੁੜ-ਕ੍ਰਮਬੱਧ ਕਰੋ' : language === 'en' ? 'Shuffle question & option order' : 'प्रश्न एवं विकल्पों का क्रम बदलें'}
                     >
-                      <RotateCw className="w-3 h-3" />
-                      <span>{language === 'pb' ? 'ਨਵਾਂ ਕ੍ਰਮ' : language === 'en' ? 'Shuffle Quiz' : 'क्रम बदलें'}</span>
-                    </button>
-                  </div>
-                  <p style={{ color: rc.textSecondary }} className="text-xs italic">{elevenStepData.step5_quiz.subtitle}</p>
+ <RotateCw className="w-3 h-3" />
+ <span>{language === 'pb' ? 'ਨਵਾਂ ਕ੍ਰਮ' : language === 'en' ? 'Shuffle Quiz' : 'क्रम बदलें'}</span>
+ </button>
+ </div>
+ <p style={{ color: rc.textSecondary }} className="text-xs italic">{elevenStepData.step5_quiz.subtitle}</p>
                   {isAiEnriching && (
-                    <p className="text-[0.6875rem] font-serif text-amber-700 dark:text-amber-300 animate-pulse">
+ <p className="text-[0.6875rem] font-serif text-amber-700 dark:text-amber-300 animate-pulse">
                       ✨ {language === 'pb' ? 'ਸਾਖੀ ਅਨੁਸਾਰ AI ਸਵਾਧਿਆਇ ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ...' : language === 'en' ? 'Generating bespoke Sakhi insights...' : 'साखी के अनुरूप दिव्य AI स्वाध्याय तैयार हो रहा है...'}
-                    </p>
+ </p>
                   )}
-                </div>
+ </div>
 
                 {(() => {
                   const qList = elevenStepData.step5_quiz.questions.slice(0, 5);
@@ -3456,12 +3456,12 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                   const correctOpt = correctIdx >= 0 ? optionsList[correctIdx] : optionsList[0];
 
                   return (
-                    <div className="space-y-4 pt-1">
-                      <div className="flex items-center justify-between text-xs font-bold px-1" style={{ color: rc.textSecondary }}>
-                        <span>{language === 'pb' ? `ਪ੍ਰਸ਼ਨ ${safeIdx + 1} / ${totalQ}` : language === 'en' ? `Question ${safeIdx + 1} of ${totalQ}` : `प्रश्न ${safeIdx + 1} / ${totalQ}`}</span>
-                        <div className="flex gap-1">
+ <div className="space-y-4 pt-1">
+ <div className="flex items-center justify-between text-xs font-bold px-1" style={{ color: rc.textSecondary }}>
+ <span>{language === 'pb' ? `ਪ੍ਰਸ਼ਨ ${safeIdx + 1} / ${totalQ}` : language === 'en' ? `Question ${safeIdx + 1} of ${totalQ}` : `प्रश्न ${safeIdx + 1} / ${totalQ}`}</span>
+ <div className="flex gap-1">
                           {qList.map((_, qDotIdx) => (
-                            <button
+ <button
                               key={qDotIdx}
                               onClick={() => setQuizCurrentIdx(qDotIdx)}
                               className={`w-6 h-2 rounded-full transition cursor-pointer ${
@@ -3470,15 +3470,15 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                               title={`Question ${qDotIdx + 1}`}
                             />
                           ))}
-                        </div>
-                      </div>
+ </div>
+ </div>
 
-                      <div className="space-y-4 bg-white/70 dark:bg-zinc-800/70 p-5 rounded-2xl border border-amber-500/20 shadow-xs">
-                        <p className={`text-sm font-bold ${activeFontClass} leading-relaxed`} style={{ ...activeFontStyle, color: rc.text }}>
+ <div className="space-y-4 bg-white/70 dark:bg-zinc-800/70 p-5 rounded-2xl border border-amber-500/20 shadow-xs">
+ <p className={`text-sm font-bold ${activeFontClass} leading-relaxed`} style={{ ...activeFontStyle, color: rc.text }}>
                           {safeIdx + 1}. {q.questionText || q.question}
-                        </p>
+ </p>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                           {optionsList.map((opt, oIdx) => {
                             let btnStyle = { borderColor: rc.border, backgroundColor: rc.bg };
                             let labelColor = rc.maroon;
@@ -3495,7 +3495,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                             }
 
                             return (
-                              <button
+ <button
                                 key={oIdx}
                                 type="button"
                                 disabled={isSubmitted}
@@ -3507,14 +3507,14 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                                 className="p-3 rounded-xl border text-xs text-left transition flex items-start gap-2.5 cursor-pointer hover:shadow-xs"
                                 style={btnStyle}
                               >
-                                <span className="font-bold px-1.5 py-0.5 rounded text-[0.625rem] bg-amber-100 dark:bg-amber-900/50" style={{ color: labelColor }}>
+ <span className="font-bold px-1.5 py-0.5 rounded text-[0.625rem] bg-amber-100 dark:bg-amber-900/50" style={{ color: labelColor }}>
                                   ({optionLabels[oIdx]})
-                                </span>
-                                <span className={`flex-1 ${activeFontClass} leading-snug`} style={{ ...activeFontStyle, color: rc.text }}>{opt.text}</span>
-                              </button>
+ </span>
+ <span className={`flex-1 ${activeFontClass} leading-snug`} style={{ ...activeFontStyle, color: rc.text }}>{opt.text}</span>
+ </button>
                             );
                           })}
-                        </div>
+ </div>
 
                         {isSubmitted && (() => {
                           const selectedOpt = optionsList[selectedOptIdx];
@@ -3527,7 +3527,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                             rawCorrectExplanation.replace(/^[✓✗✔✕❌]\s*[^!|।:]+[!|।:]\s*/, '').trim() || rawCorrectExplanation;
 
                           return (
-                            <div
+ <div
                               style={activeFontStyle}
                               className={`p-3 rounded-xl text-xs ${activeFontClass} animate-fadeIn leading-relaxed ${
                                 selectedOpt?.isCorrect
@@ -3536,27 +3536,27 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                               }`}
                             >
                               {selectedOpt?.isCorrect ? (
-                                <p>
-                                  <strong className="font-black">
+ <p>
+ <strong className="font-black">
                                     {language === 'pb' ? '✓ ਸਹੀ ਉੱਤਰ! ' : language === 'en' ? '✓ Correct! ' : '✓ सही उत्तर! '}
-                                  </strong>
+ </strong>
                                   {cleanCorrectExplanation || cleanSelectedFeedback}
-                                </p>
+ </p>
                               ) : (
-                                <p>
-                                  <strong className="font-black">
+ <p>
+ <strong className="font-black">
                                     {language === 'pb' ? '✗ ਸਹੀ ਉੱਤਰ' : language === 'en' ? '✗ Correct Answer' : '✗ सही उत्तर'} ({optionLabels[correctIdx >= 0 ? correctIdx : 0]}):{' '}
-                                  </strong>
-                                  <span className="font-semibold">{correctOpt?.text}</span>
+ </strong>
+ <span className="font-semibold">{correctOpt?.text}</span>
                                   {cleanCorrectExplanation ? ` — ${cleanCorrectExplanation}` : ''}
-                                </p>
+ </p>
                               )}
-                            </div>
+ </div>
                           );
                         })()}
 
-                        <div className="flex items-center justify-between pt-2">
-                          <button
+ <div className="flex items-center justify-between pt-2">
+ <button
                             type="button"
                             disabled={safeIdx === 0}
                             onClick={() => { sacredHaptics.lightTap(); setQuizCurrentIdx((prev) => Math.max(0, prev - 1)); }}
@@ -3564,17 +3564,17 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                             style={{ borderColor: rc.border, backgroundColor: rc.bg, color: rc.maroon }}
                           >
                             ← {language === 'pb' ? 'ਪਿਛਲਾ' : language === 'en' ? 'Previous' : 'पिछला'}
-                          </button>
+ </button>
 
-                          <span className="text-[0.6875rem] font-bold" style={{ color: rc.textSecondary }}>
+ <span className="text-[0.6875rem] font-bold" style={{ color: rc.textSecondary }}>
                             {language === 'pb'
                               ? `ਸਵਾਲ ${safeIdx + 1} / ${totalQ}`
                               : language === 'en'
                               ? `Q ${safeIdx + 1} of ${totalQ}`
                               : `प्रश्न ${safeIdx + 1} / ${totalQ}`}
-                          </span>
+ </span>
 
-                          <button
+ <button
                             type="button"
                             disabled={safeIdx >= totalQ - 1}
                             onClick={() => { sacredHaptics.lightTap(); setQuizCurrentIdx((prev) => Math.min(totalQ - 1, prev + 1)); }}
@@ -3582,31 +3582,31 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                             style={{ borderColor: rc.border, backgroundColor: rc.accentLight, color: rc.maroon }}
                           >
                             {language === 'pb' ? 'ਅਗਲਾ' : language === 'en' ? 'Next' : 'अगला'} →
-                          </button>
-                        </div>
-                      </div>
-                    </div>
+ </button>
+ </div>
+ </div>
+ </div>
                   );
                 })()}
                 {renderUnlockNextButton(5)}
-              </div>
+ </div>
             )}
 
             {/* STEP 6: आध्यात्मिक रहस्य (Spiritual Insight) */}
             {maxUnlockedEightStep < 6 ? renderLockedStepCard(6) : (
-              <div
+ <div
                 id="eightstep-card-6"
                 style={{ backgroundColor: rc.cardBg, borderColor: rc.border }}
                 className="p-5 rounded-2xl border space-y-3 shadow-xs animate-fadeIn"
               >
-                <div className="flex items-center justify-between border-b pb-2.5" style={{ borderColor: rc.border }}>
-                  <h3 style={{ color: rc.maroon }} className="text-base sm:text-lg font-bold font-serif flex items-center gap-2">
-                    <Sparkles className="w-5 h-5 text-amber-600" />
-                    <span>{elevenStepData.step6_spiritualInsight.title}</span>
-                  </h3>
+ <div className="flex items-center justify-between border-b pb-2.5" style={{ borderColor: rc.border }}>
+ <h3 style={{ color: rc.maroon }} className="text-base sm:text-lg font-bold font-serif flex items-center gap-2">
+ <Sparkles className="w-5 h-5 text-amber-600" />
+ <span>{elevenStepData.step6_spiritualInsight.title}</span>
+ </h3>
                   
-                  <div className="flex items-center gap-2">
-                    <button
+ <div className="flex items-center gap-2">
+ <button
                       type="button"
                       onClick={() => handlePlayStanza(elevenStepData.step6_spiritualInsight.mysticalCoding, 'step-6')}
                       style={{
@@ -3618,7 +3618,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                       title="Play Spiritual Insight"
                     >
                       {activePlayingStanzaKey === 'step-6' ? <VolumeX size={13} className="animate-spin text-amber-300" /> : <Volume2 size={13} className="text-amber-600" />}
-                      <span>
+ <span>
                         {activePlayingStanzaKey === 'step-6'
                           ? language === 'pb'
                             ? 'ਰੋਕੋ'
@@ -3630,194 +3630,194 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                           : language === 'en'
                           ? 'Listen Insight'
                           : 'रहस्य सुनें'}
-                      </span>
-                    </button>
+ </span>
+ </button>
 
-                    <button
+ <button
                       type="button"
                       onClick={() => setUnlockedInsight(!unlockedInsight)}
                       style={{ backgroundColor: unlockedInsight ? rc.accentLight : rc.stepActive, color: rc.maroon }}
                       className="px-3 py-1 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer border border-amber-400/30"
                     >
                       {unlockedInsight ? <Unlock className="w-3.5 h-3.5 text-amber-700" /> : <Lock className="w-3.5 h-3.5" />}
-                      <span>{unlockedInsight ? (language === 'pb' ? 'ਅਨਲੌਕ ਕੀਤਾ' : language === 'en' ? 'Unlocked' : 'अनलॉक किया') : elevenStepData.step6_spiritualInsight.unlockLabel}</span>
-                    </button>
-                  </div>
-                </div>
+ <span>{unlockedInsight ? (language === 'pb' ? 'ਅਨਲੌਕ ਕੀਤਾ' : language === 'en' ? 'Unlocked' : 'अनलॉक किया') : elevenStepData.step6_spiritualInsight.unlockLabel}</span>
+ </button>
+ </div>
+ </div>
 
                 {unlockedInsight && (
-                  <div className="space-y-3 pt-1 animate-fadeIn">
-                    <p style={{ ...activeFontStyle, color: rc.text }} className={`text-sm sm:text-base leading-relaxed ${activeFontClass} whitespace-pre-line`}>
+ <div className="space-y-3 pt-1 animate-fadeIn">
+ <p style={{ ...activeFontStyle, color: rc.text }} className={`text-sm sm:text-base leading-relaxed ${activeFontClass} whitespace-pre-line`}>
                       {elevenStepData.step6_spiritualInsight.mysticalCoding}
-                    </p>
-                  </div>
+ </p>
+ </div>
                 )}
                 {renderUnlockNextButton(6)}
-              </div>
+ </div>
             )}
 
             {/* STEP 7: मुख्य शिक्षा (Core Lesson) */}
             {maxUnlockedEightStep < 7 ? renderLockedStepCard(7) : (
-              <div
+ <div
                 id="eightstep-card-7"
                 style={{ backgroundColor: rc.cardBg, borderColor: rc.border }}
                 className="p-5 rounded-2xl border space-y-3 shadow-xs animate-fadeIn"
               >
-                <div className="flex items-center justify-between border-b pb-2.5" style={{ borderColor: rc.border }}>
-                  <h3 style={{ color: rc.maroon }} className="text-base sm:text-lg font-bold font-serif flex items-center gap-2">
-                    <BookOpen className="w-5 h-5 text-amber-600" />
-                    <span>{elevenStepData.step7_keyLearning.title}</span>
-                  </h3>
-                  <span style={{ color: rc.textSecondary }} className="text-xs font-serif italic">
+ <div className="flex items-center justify-between border-b pb-2.5" style={{ borderColor: rc.border }}>
+ <h3 style={{ color: rc.maroon }} className="text-base sm:text-lg font-bold font-serif flex items-center gap-2">
+ <BookOpen className="w-5 h-5 text-amber-600" />
+ <span>{elevenStepData.step7_keyLearning.title}</span>
+ </h3>
+ <span style={{ color: rc.textSecondary }} className="text-xs font-serif italic">
                     {elevenStepData.step7_keyLearning.subtitle}
-                  </span>
-                </div>
+ </span>
+ </div>
 
-                <div className="space-y-2 pt-1 animate-fadeIn">
+ <div className="space-y-2 pt-1 animate-fadeIn">
                   {elevenStepData.step7_keyLearning.bulletPoints.map((pt, ptIdx) => (
-                    <div
+ <div
                       key={ptIdx}
                       style={{ ...activeFontStyle, backgroundColor: rc.bg, borderColor: rc.borderOrnament }}
                       className={`p-3.5 rounded-xl border text-xs sm:text-sm ${activeFontClass} font-bold text-amber-950 dark:text-amber-100 leading-relaxed`}
                     >
                       {pt}
-                    </div>
+ </div>
                   ))}
-                </div>
+ </div>
                 {renderUnlockNextButton(7)}
-              </div>
+ </div>
             )}
 
             {/* STEP 8: संबंधित वाणियाँ (Cross-references) */}
             {maxUnlockedEightStep < 8 ? renderLockedStepCard(8) : (
-              <div
+ <div
                 id="eightstep-card-8"
                 style={{ backgroundColor: rc.cardBg, borderColor: rc.accent }}
                 className="p-5 sm:p-6 rounded-3xl border-2 space-y-4 shadow-xl animate-fadeIn"
               >
-                <div className="flex flex-wrap items-center justify-between border-b pb-3 gap-2" style={{ borderColor: rc.border }}>
-                  <h3 style={{ color: rc.maroon }} className="text-base sm:text-lg font-bold font-serif flex items-center gap-2 [word-break:keep-all] [overflow-wrap:break-word]">
-                    <Scroll className="w-5 h-5 text-amber-600 shrink-0" />
-                    <span>{elevenStepData.step8_crossReferences.title}</span>
-                  </h3>
-                  <span style={{ color: rc.textSecondary }} className="text-xs font-serif italic [word-break:keep-all] [overflow-wrap:break-word]">
+ <div className="flex flex-wrap items-center justify-between border-b pb-3 gap-2" style={{ borderColor: rc.border }}>
+ <h3 style={{ color: rc.maroon }} className="text-base sm:text-lg font-bold font-serif flex items-center gap-2 [word-break:keep-all] [overflow-wrap:break-word]">
+ <Scroll className="w-5 h-5 text-amber-600 shrink-0" />
+ <span>{elevenStepData.step8_crossReferences.title}</span>
+ </h3>
+ <span style={{ color: rc.textSecondary }} className="text-xs font-serif italic [word-break:keep-all] [overflow-wrap:break-word]">
                     {elevenStepData.step8_crossReferences.subtitle}
-                  </span>
-                </div>
+ </span>
+ </div>
 
-                <div className="space-y-4 pt-1">
+ <div className="space-y-4 pt-1">
                   {elevenStepData.step8_crossReferences.references.slice(0, 2).map((ref, rIdx, arr) => {
                     const cleanContext = ref.context.replace(/^(भावार्थ|ਭਾਵਾਰਥ|Meaning)\s*:\s*/i, '').trim();
                     return (
-                      <div
+ <div
                         key={rIdx}
                         style={{ backgroundColor: rc.bg, borderColor: rc.borderOrnament }}
                         className="p-4 sm:p-5 rounded-2xl border space-y-3 text-left shadow-2xs"
                       >
-                        <div className="flex items-center justify-between gap-2 flex-wrap">
-                          <div style={{ color: rc.accent }} className="text-xs sm:text-sm font-bold font-serif tracking-wide [word-break:keep-all] [overflow-wrap:break-word]">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
+ <div style={{ color: rc.accent }} className="text-xs sm:text-sm font-bold font-serif tracking-wide [word-break:keep-all] [overflow-wrap:break-word]">
                             📜 {ref.source}
-                          </div>
-                          <span className="text-[0.65rem] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/25 shrink-0">
+ </div>
+ <span className="text-[0.65rem] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/25 shrink-0">
                             {rIdx + 1} / {arr.length}
-                          </span>
-                        </div>
+ </span>
+ </div>
 
-                        <div
+ <div
                           style={{ borderColor: rc.border }}
                           className="p-3.5 rounded-xl bg-amber-500/8 border"
                         >
-                          <p style={{ ...activeFontStyle, color: rc.maroon }} className={`text-sm sm:text-base ${activeFontClass} font-bold italic whitespace-pre-line leading-relaxed [word-break:keep-all] [overflow-wrap:break-word]`}>
+ <p style={{ ...activeFontStyle, color: rc.maroon }} className={`text-sm sm:text-base ${activeFontClass} font-bold italic whitespace-pre-line leading-relaxed [word-break:keep-all] [overflow-wrap:break-word]`}>
                             {formatCoupletString(ref.verse, language)}
-                          </p>
-                        </div>
+ </p>
+ </div>
 
-                        <div className="space-y-1">
-                          <span style={{ color: rc.accent }} className="text-[0.7rem] font-bold uppercase tracking-wider block">
+ <div className="space-y-1">
+ <span style={{ color: rc.accent }} className="text-[0.7rem] font-bold uppercase tracking-wider block">
                             {language === 'pb' ? 'ਭਾਵਾਰਥ' : language === 'en' ? 'Parallel Meaning' : 'प्रमाण भावार्थ'}
-                          </span>
-                          <p style={{ ...activeFontStyle, color: rc.text }} className={`text-xs sm:text-sm ${activeFontClass} leading-relaxed [word-break:keep-all] [overflow-wrap:break-word]`}>
+ </span>
+ <p style={{ ...activeFontStyle, color: rc.text }} className={`text-xs sm:text-sm ${activeFontClass} leading-relaxed [word-break:keep-all] [overflow-wrap:break-word]`}>
                             {cleanContext}
-                          </p>
-                        </div>
+ </p>
+ </div>
 
                         {ref.connection && (
-                          <div
+ <div
                             style={{ borderColor: rc.border }}
                             className="pt-2.5 border-t space-y-1"
                           >
-                            <span style={{ color: rc.maroon }} className="text-[0.7rem] font-bold uppercase tracking-wider block">
+ <span style={{ color: rc.maroon }} className="text-[0.7rem] font-bold uppercase tracking-wider block">
                               {language === 'pb' ? 'ਸਾਖੀ ਨਾਲ ਸਟੀਕ ਸਾਂਝ' : language === 'en' ? 'Direct Link to Today’s Sakhi' : 'आज की साखी से सटीक सामंजस्य'}
-                            </span>
-                            <p
+ </span>
+ <p
                               style={{ ...activeFontStyle, color: rc.textSecondary }}
                               className={`text-xs sm:text-sm ${activeFontClass} leading-relaxed [word-break:keep-all] [overflow-wrap:break-word]`}
                             >
                               {ref.connection}
-                            </p>
-                          </div>
+ </p>
+ </div>
                         )}
-                      </div>
+ </div>
                     );
                   })}
-                </div>
+ </div>
                 {renderUnlockNextButton(8)}
-              </div>
+ </div>
             )}
 
             {/* STEP 9: चिंतन प्रश्न (Contemplation) — [दिखाएं / छिपाएं] */}
             {maxUnlockedEightStep < 9 ? renderLockedStepCard(9) : (
-              <div
+ <div
                 id="eightstep-card-9"
                 style={{ backgroundColor: rc.cardBg, borderColor: rc.border }}
                 className="p-5 rounded-2xl border space-y-4 shadow-xs animate-fadeIn"
               >
-                <div className="flex items-center justify-between">
-                  <h3 style={{ color: rc.maroon }} className="text-base sm:text-lg font-bold font-serif flex items-center gap-2">
-                    <Compass className="w-5 h-5 text-amber-600" />
-                    <span>{elevenStepData.step9_contemplation.title}</span>
-                  </h3>
-                  <button
+ <div className="flex items-center justify-between">
+ <h3 style={{ color: rc.maroon }} className="text-base sm:text-lg font-bold font-serif flex items-center gap-2">
+ <Compass className="w-5 h-5 text-amber-600" />
+ <span>{elevenStepData.step9_contemplation.title}</span>
+ </h3>
+ <button
                     type="button"
                     onClick={() => setShowEightStepContemplation(!showEightStepContemplation)}
                     style={{ backgroundColor: rc.accentLight, color: rc.maroon }}
                     className="px-3 py-1 rounded-xl text-xs font-bold flex items-center gap-1 cursor-pointer hover:opacity-90 transition"
                   >
                     {showEightStepContemplation ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-                    <span>
+ <span>
                       {showEightStepContemplation
                         ? (language === 'pb' ? 'ਛੁਪਾਓ' : language === 'en' ? 'Hide' : 'छिपाएं')
                         : (language === 'pb' ? 'ਦਿਖਾਓ' : language === 'en' ? 'Show' : 'दिखाएं')}
-                    </span>
-                  </button>
-                </div>
+ </span>
+ </button>
+ </div>
 
                 {showEightStepContemplation && (
-                  <div className="space-y-3 pt-1 animate-fadeIn">
-                    <div className="space-y-2">
+ <div className="space-y-3 pt-1 animate-fadeIn">
+ <div className="space-y-2">
                       {elevenStepData.step9_contemplation.questions.map((q, qIdx) => (
-                        <div
+ <div
                           key={qIdx}
                           style={{ ...activeFontStyle, backgroundColor: rc.bg, borderColor: rc.borderOrnament }}
                           className={`p-3 rounded-xl border text-xs sm:text-sm ${activeFontClass} font-bold text-amber-950 dark:text-amber-100`}
                         >
                           ❓ {q}
-                        </div>
+ </div>
                       ))}
-                    </div>
+ </div>
 
-                    <div style={{ backgroundColor: rc.bg, borderColor: rc.borderOrnament }} className="p-4 rounded-xl border space-y-2">
-                      <label style={{ color: rc.textSecondary }} className="text-xs font-bold block">
+ <div style={{ backgroundColor: rc.bg, borderColor: rc.borderOrnament }} className="p-4 rounded-xl border space-y-2">
+ <label style={{ color: rc.textSecondary }} className="text-xs font-bold block">
                         {language === 'pb' ? 'ਅਪਣਾ ਸਤਿਸੰਗ ਅਨੁਭਵ ਤੇ ਵਿਚਾਰ ਲਿਖੋ:' : language === 'en' ? 'Write your personal journal reflection:' : 'अपना सत्संग अनुभव व आत्म-निरीक्षण लिखें:'}
-                      </label>
-                      <textarea
+ </label>
+ <textarea
                         value={quickReflection}
                         onChange={(e) => setQuickReflection(e.target.value)}
                         placeholder={fl.reflectionPlaceholder}
                         style={{ ...activeFontStyle, backgroundColor: rc.cardBg, borderColor: rc.border, color: rc.text }}
                         className={`w-full p-3 rounded-xl border text-xs focus:outline-none focus:ring-1 focus:ring-amber-500 h-20 resize-none ${activeFontClass}`}
                       />
-                      <button
+ <button
                         id="save-eightstep-reflection-btn"
                         onClick={handleSaveReflection}
                         disabled={!quickReflection.trim()}
@@ -3825,51 +3825,51 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                         className="px-4 py-2 rounded-xl text-xs font-bold transition disabled:opacity-40 cursor-pointer"
                       >
                         {t.saveReflectionBtn}
-                      </button>
+ </button>
                       {reflectionSavedToast && (
-                        <span style={{ color: rc.accent }} className="text-xs font-bold ml-2">
+ <span style={{ color: rc.accent }} className="text-xs font-bold ml-2">
                           ✓ {t.reflectionSavedToast}
-                        </span>
+ </span>
                       )}
-                    </div>
-                  </div>
+ </div>
+ </div>
                 )}
                 {renderUnlockNextButton(9)}
-              </div>
+ </div>
             )}
 
             {/* STEP 10: श्रवण साधना व सूरत-शब्द योग (Dynamic Sakhi-Anchored Meditation + Guided Timer) */}
             {maxUnlockedEightStep < 10 ? renderLockedStepCard(10) : (
-              <div
+ <div
                 id="eightstep-card-10"
                 style={{ backgroundColor: rc.cardBg, borderColor: rc.accent }}
                 className="p-5 sm:p-6 rounded-3xl border-2 space-y-4 shadow-xl animate-fadeIn text-left"
               >
-                <div className="flex flex-wrap items-center justify-between border-b pb-2.5 gap-2" style={{ borderColor: rc.border }}>
-                  <h3 style={{ color: rc.maroon }} className="text-base sm:text-lg font-bold font-serif flex items-center gap-2">
-                    <Volume2 className="w-5 h-5 text-amber-600 animate-pulse shrink-0" />
-                    <span>{elevenStepData.step10_audioIntegration.title}</span>
-                  </h3>
-                  <span style={{ color: rc.textSecondary }} className="text-xs font-serif italic">
+ <div className="flex flex-wrap items-center justify-between border-b pb-2.5 gap-2" style={{ borderColor: rc.border }}>
+ <h3 style={{ color: rc.maroon }} className="text-base sm:text-lg font-bold font-serif flex items-center gap-2">
+ <Volume2 className="w-5 h-5 text-amber-600 animate-pulse shrink-0" />
+ <span>{elevenStepData.step10_audioIntegration.title}</span>
+ </h3>
+ <span style={{ color: rc.textSecondary }} className="text-xs font-serif italic">
                     {elevenStepData.step10_audioIntegration.subtitle}
-                  </span>
-                </div>
+ </span>
+ </div>
 
-                <div className="p-3.5 sm:p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row items-center justify-between gap-3">
-                  <div className="text-center sm:text-left">
-                    <h4 style={{ ...activeFontStyle, color: rc.maroon }} className={`text-sm font-bold ${activeFontClass}`}>
+ <div className="p-3.5 sm:p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row items-center justify-between gap-3">
+ <div className="text-center sm:text-left">
+ <h4 style={{ ...activeFontStyle, color: rc.maroon }} className={`text-sm font-bold ${activeFontClass}`}>
                       🌸 {elevenStepData.step10_audioIntegration.sadhanaMethodName}
-                    </h4>
-                  </div>
+ </h4>
+ </div>
 
                   {/* Interactive 3-Min Guided Meditation Timer */}
-                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-2xl border border-amber-500/30 bg-white/60 dark:bg-black/30 shrink-0">
-                    <Timer className="w-4 h-4 text-amber-700 dark:text-amber-300" />
-                    <span className="font-mono text-xs sm:text-sm font-black text-amber-950 dark:text-amber-100 min-w-[3.2rem] text-center">
+ <div className="flex items-center gap-2 px-3 py-1.5 rounded-2xl border border-amber-500/30 bg-white/60 dark:bg-black/30 shrink-0">
+ <Timer className="w-4 h-4 text-amber-700 dark:text-amber-300" />
+ <span className="font-mono text-xs sm:text-sm font-black text-amber-950 dark:text-amber-100 min-w-[3.2rem] text-center">
                       {String(Math.floor(step10DhyanSeconds / 60)).padStart(2, '0')}:
                       {String(step10DhyanSeconds % 60).padStart(2, '0')}
-                    </span>
-                    <button
+ </span>
+ <button
                       type="button"
                       onClick={() => {
                         sacredHaptics.lightTap();
@@ -3880,15 +3880,15 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                       className="px-2.5 py-1 rounded-xl text-[0.7rem] font-bold flex items-center gap-1 cursor-pointer hover:opacity-90 transition"
                     >
                       {step10DhyanActive ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-                      <span>
+ <span>
                         {step10DhyanActive
                           ? language === 'pb' ? 'ਰੋਕੋ' : language === 'en' ? 'Pause' : 'रोकें'
                           : step10DhyanSeconds === 0
                           ? language === 'pb' ? 'ਦੁਬਾਰਾ' : language === 'en' ? 'Restart' : 'पुनः'
                           : language === 'pb' ? 'ਧਿਆਨ ਸ਼ੁਰੂ' : language === 'en' ? 'Meditate' : 'ध्यान शुरू'}
-                      </span>
-                    </button>
-                    <button
+ </span>
+ </button>
+ <button
                       type="button"
                       onClick={() => {
                         setStep10DhyanActive(false);
@@ -3897,88 +3897,88 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                       title={language === 'pb' ? 'ਰੀਸੈੱਟ' : language === 'en' ? 'Reset' : 'रीसेट'}
                       className="p-1 rounded-lg hover:bg-amber-500/20 text-amber-900 dark:text-amber-200 cursor-pointer transition"
                     >
-                      <RotateCcw className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
+ <RotateCcw className="w-3.5 h-3.5" />
+ </button>
+ </div>
+ </div>
 
                 {step10DhyanSeconds === 0 && (
-                  <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-center text-xs font-bold text-emerald-800 dark:text-emerald-300">
+ <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-center text-xs font-bold text-emerald-800 dark:text-emerald-300">
                     {language === 'pb'
                       ? '✨ ੩-ਮਿੰਟ ਦਾ ਸੁਰਤ-ਸ਼ਬਦ ਧਿਆਨ ਸਫਲਤਾਪੂਰਵਕ ਸੰਪੰਨ ਹੋਇਆ।'
                       : language === 'en'
                       ? '✨ 3-Minute Surat-Shabd Meditation completed peacefully.'
                       : '✨ ३-मिनट का सूरत-शब्द ध्यान सफलतापूर्वक पूर्ण हुआ।'}
-                  </div>
+ </div>
                 )}
 
-                <div className="space-y-3 pt-1">
+ <div className="space-y-3 pt-1">
                   {elevenStepData.step10_audioIntegration.stages.map((stg) => (
-                    <div
+ <div
                       key={stg.stageNumber}
                       style={{ backgroundColor: rc.bg, borderColor: rc.borderOrnament }}
                       className="p-4 rounded-2xl border space-y-1.5"
                     >
-                      <h5 style={{ ...activeFontStyle, color: rc.maroon }} className={`font-bold text-xs sm:text-sm ${activeFontClass} flex items-center gap-2`}>
-                        <span className="w-5 h-5 rounded-full bg-[#8B2500] text-white flex items-center justify-center text-[0.625rem] font-mono shrink-0">
+ <h5 style={{ ...activeFontStyle, color: rc.maroon }} className={`font-bold text-xs sm:text-sm ${activeFontClass} flex items-center gap-2`}>
+ <span className="w-5 h-5 rounded-full bg-[#8B2500] text-white flex items-center justify-center text-[0.625rem] font-mono shrink-0">
                           {stg.stageNumber}
-                        </span>
-                        <span>{stg.title}</span>
-                      </h5>
-                      <p style={{ ...activeFontStyle, color: rc.text }} className={`text-xs sm:text-sm ${activeFontClass} leading-relaxed pl-7`}>
+ </span>
+ <span>{stg.title}</span>
+ </h5>
+ <p style={{ ...activeFontStyle, color: rc.text }} className={`text-xs sm:text-sm ${activeFontClass} leading-relaxed pl-7`}>
                         {stg.instruction}
-                      </p>
-                    </div>
+ </p>
+ </div>
                   ))}
-                </div>
+ </div>
                 {renderUnlockNextButton(10)}
-              </div>
+ </div>
             )}
 
             {/* STEP 11: सतगुरु कबीर साहेब का आशीर्वाद प्राप्त करें (Blessing & Sacred Certificate) */}
             {maxUnlockedEightStep < 11 ? renderLockedStepCard(11) : (
-              <div
+ <div
                 id="eightstep-card-11"
                 style={{ backgroundColor: rc.stepActive, borderColor: rc.accent }}
                 className="p-6 sm:p-8 rounded-3xl border-2 text-center space-y-5 shadow-2xl animate-fadeIn relative overflow-hidden"
               >
-                <div className="space-y-1">
-                  <span className="text-xs font-serif font-black tracking-widest uppercase text-amber-600 block">
+ <div className="space-y-1">
+ <span className="text-xs font-serif font-black tracking-widest uppercase text-amber-600 block">
                     {language === 'pb'
                       ? '।।ਸਤਯਨਾਮ।। • ੧੧ਵਾਂ ਅੰਤਿਮ ਪਾਵਨ ਸੋਪਾਨ'
                       : language === 'en'
                       ? '|| Satyanaam || • 11th Final Sacred Step'
                       : '।।सत्यनाम।। • ११वाँ अन्तिम पावन सोपान'}
-                  </span>
-                  <h3 style={{ color: rc.maroon }} className="text-xl sm:text-2xl md:text-3xl font-black font-serif flex items-center justify-center gap-2">
-                    <Sparkles className="w-6 h-6 sm:w-7 sm:h-7 text-amber-600 animate-spin" style={{ animationDuration: '8s' }} />
-                    <span>{elevenStepData.step11_blessingCertificate.title}</span>
-                  </h3>
-                  <p style={{ color: rc.textSecondary }} className="text-xs sm:text-sm font-serif italic">
+ </span>
+ <h3 style={{ color: rc.maroon }} className="text-xl sm:text-2xl md:text-3xl font-black font-serif flex items-center justify-center gap-2">
+ <Sparkles className="w-6 h-6 sm:w-7 sm:h-7 text-amber-600 animate-spin" style={{ animationDuration: '8s' }} />
+ <span>{elevenStepData.step11_blessingCertificate.title}</span>
+ </h3>
+ <p style={{ color: rc.textSecondary }} className="text-xs sm:text-sm font-serif italic">
                     {elevenStepData.step11_blessingCertificate.subtitle}
-                  </p>
-                </div>
+ </p>
+ </div>
 
                 {/* Blessing Verse Box */}
-                <div className="p-4 sm:p-5 rounded-2xl bg-amber-500/10 border-2 border-amber-500/30 shadow-inner">
-                  <p style={{ ...activeFontStyle, color: rc.maroon }} className={`text-base sm:text-xl ${activeFontClass} font-black italic whitespace-pre-line leading-relaxed`}>
+ <div className="p-4 sm:p-5 rounded-2xl bg-amber-500/10 border-2 border-amber-500/30 shadow-inner">
+ <p style={{ ...activeFontStyle, color: rc.maroon }} className={`text-base sm:text-xl ${activeFontClass} font-black italic whitespace-pre-line leading-relaxed`}>
                     {elevenStepData.step11_blessingCertificate.blessingVerse}
-                  </p>
-                </div>
+ </p>
+ </div>
 
                 {/* Guru Vachan */}
-                <div style={{ ...activeFontStyle, backgroundColor: rc.cardBg, borderColor: rc.border }} className={`p-4 rounded-2xl border text-xs sm:text-sm ${activeFontClass} space-y-2 text-left sm:text-center leading-relaxed`}>
-                  <p style={{ color: rc.text }} className="font-bold">
+ <div style={{ ...activeFontStyle, backgroundColor: rc.cardBg, borderColor: rc.border }} className={`p-4 rounded-2xl border text-xs sm:text-sm ${activeFontClass} space-y-2 text-left sm:text-center leading-relaxed`}>
+ <p style={{ color: rc.text }} className="font-bold">
                     {elevenStepData.step11_blessingCertificate.guruVachan}
-                  </p>
-                  <p style={{ color: rc.maroon }} className="text-xs sm:text-sm font-black italic pt-1">
+ </p>
+ <p style={{ color: rc.maroon }} className="text-xs sm:text-sm font-black italic pt-1">
                     {elevenStepData.step11_blessingCertificate.samarpanSankalp}
-                  </p>
-                </div>
+ </p>
+ </div>
 
                 {/* Action Buttons: Confetti + Blessing + Certificate Modal */}
-                <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-                  <button
+ <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+ <button
                     onClick={() => {
                       try {
                         confetti({
@@ -3996,11 +3996,11 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                     style={{ backgroundColor: rc.accent, color: '#FFFFFF' }}
                     className="px-6 py-3 rounded-2xl font-black text-sm shadow-md hover:opacity-95 transition flex items-center justify-center gap-2 cursor-pointer active:scale-95"
                   >
-                    <Award className="w-5 h-5 text-amber-200" />
-                    <span>{elevenStepData.step11_blessingCertificate.certificateActionLabel}</span>
-                  </button>
+ <Award className="w-5 h-5 text-amber-200" />
+ <span>{elevenStepData.step11_blessingCertificate.certificateActionLabel}</span>
+ </button>
 
-                  <button
+ <button
                     onClick={() => {
                       try {
                         confetti({
@@ -4021,24 +4021,24 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                     }}
                     className="px-5 py-3 rounded-2xl border font-bold text-sm hover:border-amber-500 transition flex items-center justify-center gap-2 cursor-pointer shadow-xs active:scale-95"
                   >
-                    <HeartHandshake className="w-4 h-4 text-amber-600" />
-                    <span>
+ <HeartHandshake className="w-4 h-4 text-amber-600" />
+ <span>
                       {language === 'pb' ? 'ਸਵਾਧਿਆਇ ਸਮਰਪਣ ਕਰੋ' : language === 'en' ? 'Complete Swadhyay' : 'स्वाध्याय समर्पण करें'}
-                    </span>
-                  </button>
+ </span>
+ </button>
 
-                </div>
-              </div>
+ </div>
+ </div>
             )}
-          </div>
+ </div>
 
           {/* Sequential Next / Previous Sakhi Gesture Navigation Bar */}
-          <div 
+ <div 
             style={{ backgroundColor: rc.bg, borderColor: rc.border }}
             className="p-3.5 rounded-2xl border flex flex-wrap items-center justify-between gap-3 text-xs font-serif"
           >
             {prevSakhi ? (
-              <button
+ <button
                 type="button"
                 onClick={() => {
                   sacredHaptics.lightTap();
@@ -4049,32 +4049,32 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                 className="px-3.5 py-2 rounded-xl border shadow-sm flex items-center gap-1.5 font-bold hover:scale-105 transition cursor-pointer"
                 title="Previous Sakhi (Swipe Right)"
               >
-                <ChevronLeft className="w-4 h-4" />
-                <span>{language === 'pb' ? `ਪਿਛਲੀ #${prevSakhi.number}` : language === 'en' ? `Prev #${prevSakhi.number}` : `पिछली साखी #${prevSakhi.number}`}</span>
-              </button>
+ <ChevronLeft className="w-4 h-4" />
+ <span>{language === 'pb' ? `ਪਿਛਲੀ #${prevSakhi.number}` : language === 'en' ? `Prev #${prevSakhi.number}` : `पिछली साखी #${prevSakhi.number}`}</span>
+ </button>
             ) : <div />}
 
-            <div className="flex items-center gap-2 text-[0.6875rem] opacity-75 font-serif mx-auto relative group">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
-              <span>
+ <div className="flex items-center gap-2 text-[0.6875rem] opacity-75 font-serif mx-auto relative group">
+ <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+ <span>
                 {language === 'pb' 
                   ? '👈 ਸਵਾਈਪ ਕਰੋ (ਅਗਲੀ/ਪਿਛਲੀ ਸਾਖੀ) 👉' 
                   : language === 'en' 
                   ? '👈 Swipe left / right to navigate Sakhis 👉' 
                   : '👈 स्वाइप करके अगली/पिछली साखी पढ़ें 👉'}
-              </span>
-              <button
+ </span>
+ <button
                 type="button"
                 onClick={() => setShowSwipeHelp(true)}
                 className="p-1 rounded-full hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer ml-1 text-amber-600 flex items-center justify-center"
                 title="Swipe Gesture Help Guide"
               >
-                <HelpCircle className="w-3.5 h-3.5" />
-              </button>
-            </div>
+ <HelpCircle className="w-3.5 h-3.5" />
+ </button>
+ </div>
 
             {nextSakhi ? (
-              <button
+ <button
                 type="button"
                 onClick={() => {
                   sacredHaptics.lightTap();
@@ -4085,46 +4085,46 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                 className="px-3.5 py-2 rounded-xl border shadow-sm flex items-center gap-1.5 font-bold hover:scale-105 transition cursor-pointer"
                 title="Next Sakhi (Swipe Left)"
               >
-                <span>{language === 'pb' ? `ਅਗਲੀ #${nextSakhi.number}` : language === 'en' ? `Next #${nextSakhi.number}` : `अगली साखी #${nextSakhi.number}`}</span>
-                <ChevronRight className="w-4 h-4" />
-              </button>
+ <span>{language === 'pb' ? `ਅਗਲੀ #${nextSakhi.number}` : language === 'en' ? `Next #${nextSakhi.number}` : `अगली साखी #${nextSakhi.number}`}</span>
+ <ChevronRight className="w-4 h-4" />
+ </button>
             ) : <div />}
-          </div>
-        </motion.div>
-      </AnimatePresence>
+ </div>
+ </motion.div>
+ </AnimatePresence>
 
-    </div>
+ </div>
 
       {/* =======================================================
           FULLSCREEN DISTRACTION-FREE READING OVERLAY (FOCUS MODE)
          ======================================================= */}
       {isZenMode && (
-        <div
+ <div
           ref={zenContainerRef}
           style={{ backgroundColor: rc.bg }}
           className="fixed top-[80px] inset-x-0 bottom-[36px] z-[100] overflow-y-auto overflow-x-hidden flex flex-col justify-between p-2.5 sm:p-6 select-none transition-all duration-500 animate-fadeIn"
         >
           {/* Distraction-Free Header Bar - Compact sticky top bar with prominent Return CTA */}
-          <div id="swadhyay-zen-topbar" className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 border-b py-2 px-1 backdrop-blur-md min-h-[52px]" style={{ borderColor: rc.border, backgroundColor: rc.bg }}>
-            <div className="flex items-center gap-2 min-w-0">
-              <span
+ <div id="swadhyay-zen-topbar" className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 border-b py-2 px-1 backdrop-blur-md min-h-[52px]" style={{ borderColor: rc.border, backgroundColor: rc.bg }}>
+ <div className="flex items-center gap-2 min-w-0">
+ <span
                 style={{ backgroundColor: rc.accentLight, color: rc.maroon, borderColor: rc.accent }}
                 className="px-2.5 py-1 rounded-full text-[11px] font-black tracking-wide border shadow-xs flex items-center gap-1 truncate"
               >
-                <Sparkles className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                <span className="truncate">{language === 'pb' ? 'ਨਿਰਵਿਕਲਪ ਸਵਾਧਿਆਏ' : language === 'en' ? 'Zen Focus Mode' : 'जेन एकाग्रता स्वाध्याय'}</span>
-              </span>
-              <span className="text-xs font-bold opacity-75 hidden md:inline whitespace-nowrap" style={{ color: rc.textSecondary }}>
+ <Sparkles className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+ <span className="truncate">{language === 'pb' ? 'ਨਿਰਵਿਕਲਪ ਸਵਾਧਿਆਏ' : language === 'en' ? 'Zen Focus Mode' : 'जेन एकाग्रता स्वाध्याय'}</span>
+ </span>
+ <span className="text-xs font-bold opacity-75 hidden md:inline whitespace-nowrap" style={{ color: rc.textSecondary }}>
                 {getLocalizedGranthaName(sakhi.grantha, language)} • #{sakhi.number}
-              </span>
-            </div>
+ </span>
+ </div>
 
             {/* Embedded Compact Toggles + Always-Visible Top Return Button */}
-            <div className="flex flex-wrap items-center gap-1.5 shrink-0 ml-auto">
-              <div className="hidden sm:flex items-center bg-black/5 dark:bg-white/5 rounded-xl p-1 border border-amber-400/20">
-                <Type className="w-3.5 h-3.5 mr-1 ml-1 text-amber-700 shrink-0" />
+ <div className="flex flex-wrap items-center gap-1.5 shrink-0 ml-auto">
+ <div className="hidden sm:flex items-center bg-black/5 dark:bg-white/5 rounded-xl p-1 border border-amber-400/20">
+ <Type className="w-3.5 h-3.5 mr-1 ml-1 text-amber-700 shrink-0" />
                 {['small', 'medium', 'large', 'xl', 'elderly'].map((size) => (
-                  <button
+ <button
                     key={size}
                     type="button"
                     onClick={() => handleSetLocalFontSize(size as any)}
@@ -4136,11 +4136,11 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                     title={`Font Size: ${size}`}
                   >
                     {size === 'small' ? 'A-' : size === 'medium' ? 'A' : size === 'large' ? 'A+' : size === 'xl' ? 'A++' : 'A+++'}
-                  </button>
+ </button>
                 ))}
-              </div>
+ </div>
 
-              <div className="hidden lg:flex items-center bg-black/5 dark:bg-white/5 rounded-xl p-1 border border-amber-400/20">
+ <div className="hidden lg:flex items-center bg-black/5 dark:bg-white/5 rounded-xl p-1 border border-amber-400/20">
                 {[
                   { id: 'default', label: fl.themeMool },
                   { id: 'flow_state', label: fl.themeFlow },
@@ -4148,7 +4148,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                   { id: 'oled', label: fl.themeOled },
                   { id: 'contrast', label: fl.themeEye },
                 ].map((th) => (
-                  <button
+ <button
                     key={th.id}
                     type="button"
                     onClick={() => changeReadingTheme(th.id as any)}
@@ -4159,14 +4159,14 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                     className="px-2 py-1 rounded-lg text-xs font-bold transition cursor-pointer"
                   >
                     {th.label}
-                  </button>
+ </button>
                 ))}
-              </div>
+ </div>
 
               {/* 7-Style Font Selector in Zen Mode */}
-              <div className="flex items-center gap-1 bg-black/5 dark:bg-white/5 rounded-xl px-2 py-1 border border-amber-400/20">
-                <Type className="w-3.5 h-3.5 text-amber-700 shrink-0" />
-                <select
+ <div className="flex items-center gap-1 bg-black/5 dark:bg-white/5 rounded-xl px-2 py-1 border border-amber-400/20">
+ <Type className="w-3.5 h-3.5 text-amber-700 shrink-0" />
+ <select
                   value={fontStyle}
                   onChange={(e) => {
                     sacredHaptics.lightTap();
@@ -4177,15 +4177,15 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                   title={language === 'pb' ? 'ਫੌਂਟ ਸ਼ੈਲੀ' : language === 'en' ? 'Font Style' : 'फॉन्ट शैली'}
                 >
                   {FONT_STYLE_OPTIONS.map((opt) => (
-                    <option key={opt.id} value={opt.id} className="text-black bg-white">
+ <option key={opt.id} value={opt.id} className="text-black bg-white">
                       {opt.icon} {opt.label[lang] || opt.label.hi}
-                    </option>
+ </option>
                   ))}
-                </select>
-              </div>
+ </select>
+ </div>
 
               {/* Exit Focus Mode Button — Guaranteed Top-Visible & 44px Touch Target */}
-              <button
+ <button
                 type="button"
                 onClick={() => {
                   setIsZenMode(false);
@@ -4203,49 +4203,49 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                 className="min-h-[44px] sm:min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md cursor-pointer hover:opacity-90 active:scale-95 transition whitespace-nowrap shrink-0"
                 title="Exit Focus Mode (Esc)"
               >
-                <Minimize2 className="w-4 h-4 shrink-0" />
-                <span>{fl.exitZen}</span>
-              </button>
-            </div>
-          </div>
+ <Minimize2 className="w-4 h-4 shrink-0" />
+ <span>{fl.exitZen}</span>
+ </button>
+ </div>
+ </div>
 
           {/* Central Focus Scripture Display - Spacious Grand Granth Canvas */}
-          <div className="flex-1 flex flex-col justify-center max-w-5xl lg:max-w-6xl mx-auto my-6 sm:my-8 space-y-6 sm:space-y-8 w-full relative px-2 sm:px-6">
+ <div className="flex-1 flex flex-col justify-center max-w-5xl lg:max-w-6xl mx-auto my-6 sm:my-8 space-y-6 sm:space-y-8 w-full relative px-2 sm:px-6">
             {/* Prev / Next Navigation Floating Arrows inside Focus Mode */}
-            <div className="flex items-center justify-between w-full absolute -top-2 left-0 right-0 pointer-events-none px-2 z-20">
+ <div className="flex items-center justify-between w-full absolute -top-2 left-0 right-0 pointer-events-none px-2 z-20">
               {prevSakhi ? (
-                <button
+ <button
                   type="button"
                   onClick={() => onSelectSakhi?.(prevSakhi)}
                   style={{ backgroundColor: rc.cardBg, borderColor: rc.accent, color: rc.maroon }}
                   className="pointer-events-auto p-2 sm:px-3 sm:py-1.5 rounded-2xl border shadow-lg flex items-center gap-1 text-xs font-bold hover:scale-105 transition cursor-pointer"
                   title={language === 'pb' ? 'ਪਿਛਲੀ ਸਾਖੀ' : language === 'en' ? 'Previous Sakhi' : 'पिछली साखी'}
                 >
-                  <ChevronLeft className="w-4 h-4" />
-                  <span className="hidden sm:inline">
+ <ChevronLeft className="w-4 h-4" />
+ <span className="hidden sm:inline">
                     {language === 'pb' ? `ਸਾਖੀ #${prevSakhi.number}` : language === 'en' ? `Sakhi #${prevSakhi.number}` : `साखी #${prevSakhi.number}`}
-                  </span>
-                </button>
+ </span>
+ </button>
               ) : <div />}
 
               {nextSakhi ? (
-                <button
+ <button
                   type="button"
                   onClick={() => onSelectSakhi?.(nextSakhi)}
                   style={{ backgroundColor: rc.cardBg, borderColor: rc.accent, color: rc.maroon }}
                   className="pointer-events-auto p-2 sm:px-3 sm:py-1.5 rounded-2xl border shadow-lg flex items-center gap-1 text-xs font-bold hover:scale-105 transition cursor-pointer"
                   title={language === 'pb' ? 'ਅਗਲੀ ਸਾਖੀ' : language === 'en' ? 'Next Sakhi' : 'अगली साखी'}
                 >
-                  <span className="hidden sm:inline">
+ <span className="hidden sm:inline">
                     {language === 'pb' ? `ਸਾਖੀ #${nextSakhi.number}` : language === 'en' ? `Sakhi #${nextSakhi.number}` : `साखी #${nextSakhi.number}`}
-                  </span>
-                  <ChevronRight className="w-4 h-4" />
-                </button>
+ </span>
+ <ChevronRight className="w-4 h-4" />
+ </button>
               ) : <div />}
-            </div>
+ </div>
 
-            <AnimatePresence mode="wait">
-              <motion.div 
+ <AnimatePresence mode="wait">
+ <motion.div 
                 key={sakhi.number}
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -4254,8 +4254,8 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                 className="text-center space-y-4 pt-8"
               >
                 {/* Zen Mode View Mode Switcher Tabs */}
-                <div className="flex items-center justify-center gap-2 py-2 mb-2">
-                  <button
+ <div className="flex items-center justify-center gap-2 py-2 mb-2">
+ <button
                     type="button"
                     onClick={() => setZenViewTab('moolvani')}
                     style={{
@@ -4265,10 +4265,10 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                     }}
                     className="px-4 py-2 rounded-2xl border text-xs font-serif font-black shadow-sm transition cursor-pointer flex items-center gap-1.5"
                   >
-                    <Scroll className="w-4 h-4" />
-                    <span>{language === 'pb' ? '📜 ਮੂਲ ਬਾਣੀ ਤੇ ਬੋਧ' : language === 'en' ? '📜 Mool Vani & Insight' : '📜 मूलवाणी व बोध'}</span>
-                  </button>
-                  <button
+ <Scroll className="w-4 h-4" />
+ <span>{language === 'pb' ? '📜 ਮੂਲ ਬਾਣੀ ਤੇ ਬੋਧ' : language === 'en' ? '📜 Mool Vani & Insight' : '📜 मूलवाणी व बोध'}</span>
+ </button>
+ <button
                     type="button"
                     onClick={() => setZenViewTab('elevensteps')}
                     style={{
@@ -4278,17 +4278,17 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                     }}
                     className="px-4 py-2 rounded-2xl border text-xs font-serif font-black shadow-sm transition cursor-pointer flex items-center gap-1.5"
                   >
-                    <Compass className="w-4 h-4" />
-                    <span>{language === 'pb' ? '🧭 ੧੧-ਚਰਣੀ ਸਵਾਧਿਆਏ' : language === 'en' ? '🧭 All 11 Swadhyay Steps' : '🧭 सम्पूर्ण ११-चरणीय स्वाध्याय'}</span>
-                  </button>
-                </div>
+ <Compass className="w-4 h-4" />
+ <span>{language === 'pb' ? '🧭 ੧੧-ਚਰਣੀ ਸਵਾਧਿਆਏ' : language === 'en' ? '🧭 All 11 Swadhyay Steps' : '🧭 सम्पूर्ण ११-चरणीय स्वाध्याय'}</span>
+ </button>
+ </div>
 
                 {zenViewTab === 'elevensteps' ? (
-                  <div className="text-left py-2 max-w-5xl mx-auto w-full">
-                    <div className="p-4 mb-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-center text-xs font-serif font-bold text-amber-900 dark:text-amber-200">
+ <div className="text-left py-2 max-w-5xl mx-auto w-full">
+ <div className="p-4 mb-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-center text-xs font-serif font-bold text-amber-900 dark:text-amber-200">
                       {language === 'pb' ? '✨ ਨਿਰਵਿਕਲਪ ਧਿਆਨ ਵਿੱਚ ਸਾਰੇ ੧੧ ਚਰਣ' : language === 'en' ? '✨ All 11 Swadhyay Steps in Zen Focus Mode' : '✨ जेन एकाग्रता मोड में सभी ११ स्वाध्याय सोपान'}
-                    </div>
-                    <ZenElevenStepsViewer
+ </div>
+ <ZenElevenStepsViewer
                       sakhi={sakhi}
                       language={language}
                       eightStepData={eightStepData}
@@ -4302,11 +4302,11 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                       onExitZen={() => setIsZenMode(false)}
                       onReshuffleQuiz={handleReshuffleQuizAttempt}
                     />
-                  </div>
+ </div>
                 ) : (
-                  <>
-                    <div className="flex items-center justify-center gap-2">
-                      <button
+ <>
+ <div className="flex items-center justify-center gap-2">
+ <button
                         type="button"
                         onClick={handleToggleMoolvani}
                         style={{
@@ -4317,19 +4317,19 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                         className="px-3.5 py-1 rounded-full text-xs font-serif font-black border flex items-center gap-1.5 shadow-2xs hover:opacity-90 cursor-pointer transition"
                         title={showMoolvani ? 'मूलवाणी छिपाएं' : 'मूलवाणी दिखाएं'}
                       >
-                        <Scroll className="w-3.5 h-3.5 text-amber-600" />
-                        <span>
+ <Scroll className="w-3.5 h-3.5 text-amber-600" />
+ <span>
                           {showMoolvani
                             ? (language === 'pb' ? '📜 ਮੂਲ ਬਾਣੀ (ਪਵਿੱਤਰ ਪਾਠ)' : language === 'en' ? '📜 Original Moolvani' : '📜 मूलवाणी (पावन गुरु-पाठ)')
                             : (language === 'pb' ? '📜 ਮੂਲ ਬਾਣੀ ਦਿਖਾਓ' : language === 'en' ? '📜 Show Moolvani' : '📜 मूलवाणी दिखाएं')}
-                        </span>
-                      </button>
-                    </div>
+ </span>
+ </button>
+ </div>
 
               {/* Primary Doha / Couplet Box with Parchment Styling & motion.div Fade-in */}
-              <AnimatePresence mode="wait">
+ <AnimatePresence mode="wait">
                 {showMoolvani ? (
-                  <motion.div
+ <motion.div
                     key={`focus-moolvani-on-${sakhi.number}-${language}`}
                     initial={{ opacity: 0, y: 10, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -4339,15 +4339,15 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                     className={`${fontSizes[localFontSize]} ${getLineHeightClass(lineHeight)} ${activeFontClass} p-3.5 xs:p-5 sm:p-10 rounded-3xl border-2 border-[#d6ba8d]/80 dark:border-[#735732]/80 bg-gradient-to-br from-[#fbf6e9] via-[#f7ebd4] to-[#f2dfbf] dark:from-[#2c241c] dark:via-[#221b14] dark:to-[#1a140f] text-[#38200b] dark:text-[#fffdf5] shadow-2xl relative transition-all duration-300 font-bold sm:font-black ring-1 ring-inset ring-[#e8d2a7]/40 dark:ring-[#4a3a24]/40 max-w-full overflow-hidden`}
                   >
                     {/* Antique Corner Flourishes */}
-                    <div className="absolute top-3 left-4 text-amber-700/30 text-sm font-serif select-none">✦</div>
-                    <div className="absolute top-3 right-4 text-amber-700/30 text-sm font-serif select-none">✦</div>
-                    <div className="absolute bottom-3 left-4 text-amber-700/30 text-sm font-serif select-none">✦</div>
-                    <div className="absolute bottom-3 right-4 text-amber-700/30 text-sm font-serif select-none">✦</div>
+ <div className="absolute top-3 left-4 text-amber-700/30 text-sm font-serif select-none">✦</div>
+ <div className="absolute top-3 right-4 text-amber-700/30 text-sm font-serif select-none">✦</div>
+ <div className="absolute bottom-3 left-4 text-amber-700/30 text-sm font-serif select-none">✦</div>
+ <div className="absolute bottom-3 right-4 text-amber-700/30 text-sm font-serif select-none">✦</div>
 
                     {renderInteractiveCouplet(sakhi.text[language] || sakhi.text.hi)}
-                  </motion.div>
+ </motion.div>
                 ) : (
-                  <motion.div
+ <motion.div
                     key={`focus-moolvani-off-${sakhi.number}-${language}`}
                     initial={{ opacity: 0, y: 10, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -4355,19 +4355,19 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                     transition={{ duration: 0.35, ease: 'easeOut' }}
                     className="p-8 rounded-3xl border-2 border-dashed border-amber-500/30 bg-amber-500/5 text-center font-serif text-sm italic space-y-1"
                   >
-                    <p className="font-bold text-amber-800 dark:text-amber-300">
+ <p className="font-bold text-amber-800 dark:text-amber-300">
                       {language === 'pb' ? '।। ਮੂਲ ਬਾਣੀ ਦ੍ਰਿਸ਼ਟੀ ਤੋਂ ਛੁਪਾਈ ਗਈ ਹੈ ।।' : language === 'en' ? '|| Moolvani Text Hidden ||' : '।। मूलवाणी दृष्टि से छिपाई गई है ।।'}
-                    </p>
-                    <p className="text-xs text-stone-500">
+ </p>
+ <p className="text-xs text-stone-500">
                       {language === 'pb' ? 'ਮੂਲ ਬਾਣੀ ਵੇਖਣ ਲਈ ਉੱਪਰ ਦਿੱਤਾ ਬਟਨ ਦਬਾਓ' : language === 'en' ? 'Click above to toggle Moolvani visibility' : 'मूलवाणी देखने हेतु ऊपर बटन दबाएं'}
-                    </p>
-                  </motion.div>
+ </p>
+ </motion.div>
                 )}
-              </AnimatePresence>
+ </AnimatePresence>
 
               {/* Word Meanings Popup in Focus Mode */}
               {activeGlossaryItem && (
-                <div
+ <div
                   style={{
                     backgroundColor: rc.cardBg,
                     borderColor: rc.accent,
@@ -4375,16 +4375,16 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                   }}
                   className="p-4 rounded-2xl border-2 shadow-2xl animate-scaleUp text-center relative z-30 space-y-2 max-w-md mx-auto"
                 >
-                  <div className="flex items-center justify-between border-b pb-1.5 gap-2" style={{ borderColor: rc.border }}>
-                    <div className="text-[0.625rem] font-bold uppercase tracking-widest text-left" style={{ color: rc.accent }}>
+ <div className="flex items-center justify-between border-b pb-1.5 gap-2" style={{ borderColor: rc.border }}>
+ <div className="text-[0.625rem] font-bold uppercase tracking-widest text-left" style={{ color: rc.accent }}>
                       {fl.glossaryHeader}
-                    </div>
+ </div>
                     {/* Multilingual language switcher in Zen Mode */}
-                    <div className="flex items-center gap-1">
+ <div className="flex items-center gap-1">
                       {(['hi', 'pb', 'en'] as Language[]).map((lng) => {
                         const isCur = language === lng;
                         return (
-                          <button
+ <button
                             key={lng}
                             type="button"
                             onClick={() => onChangeLanguage && onChangeLanguage(lng)}
@@ -4396,101 +4396,101 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                             className="px-2 py-0.5 rounded text-[0.625rem] font-bold border transition cursor-pointer hover:opacity-90"
                           >
                             {lng === 'hi' ? 'हिंदी' : lng === 'pb' ? 'ਪੰਜਾਬੀ' : 'EN'}
-                          </button>
+ </button>
                         );
                       })}
-                      <button
+ <button
                         type="button"
                         onClick={() => setSelectedGlossaryKey(null)}
                         className="p-1 rounded-full hover:bg-black/10 transition cursor-pointer ml-1"
                         style={{ color: rc.textSecondary }}
                         title={fl.close}
                       >
-                        <X className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </div>
+ <X className="w-3.5 h-3.5" />
+ </button>
+ </div>
+ </div>
 
-                  <div className={`${activeFontClass} font-black text-xl`} style={{ ...activeFontStyle, color: rc.maroon }}>
+ <div className={`${activeFontClass} font-black text-xl`} style={{ ...activeFontStyle, color: rc.maroon }}>
                     {activeGlossaryItem.word}
-                  </div>
-                  <p className={`text-sm leading-relaxed ${activeFontClass}`} style={{ ...activeFontStyle, color: rc.text }}>
+ </div>
+ <p className={`text-sm leading-relaxed ${activeFontClass}`} style={{ ...activeFontStyle, color: rc.text }}>
                     {activeGlossaryItem.meaning}
-                  </p>
+ </p>
 
                   {/* Cross-lingual word correspondence */}
                   {selectedGlossaryKey?.type === 'data' && (
-                    <div className="flex flex-wrap justify-center items-center gap-2 pt-1 text-[0.6875rem]">
+ <div className="flex flex-wrap justify-center items-center gap-2 pt-1 text-[0.6875rem]">
                       {language !== 'pb' && sakhi.wordMeanings.pb?.[selectedGlossaryKey.index] && (
-                        <button
+ <button
                           type="button"
                           onClick={() => onChangeLanguage && onChangeLanguage('pb')}
                           className="bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 font-serif cursor-pointer hover:bg-amber-500/20 transition"
                         >
                           ਪੰਜਾਬੀ: <strong className="font-bold">{sakhi.wordMeanings.pb[selectedGlossaryKey.index].word}</strong>
-                        </button>
+ </button>
                       )}
                       {language !== 'en' && sakhi.wordMeanings.en?.[selectedGlossaryKey.index] && (
-                        <button
+ <button
                           type="button"
                           onClick={() => onChangeLanguage && onChangeLanguage('en')}
                           className="bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 font-sans cursor-pointer hover:bg-amber-500/20 transition"
                         >
                           EN: <strong className="font-bold">{sakhi.wordMeanings.en[selectedGlossaryKey.index].word}</strong>
-                        </button>
+ </button>
                       )}
                       {language !== 'hi' && sakhi.wordMeanings.hi?.[selectedGlossaryKey.index] && (
-                        <button
+ <button
                           type="button"
                           onClick={() => onChangeLanguage && onChangeLanguage('hi')}
                           className="bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 font-serif cursor-pointer hover:bg-amber-500/20 transition"
                         >
                           हिन्दी: <strong className="font-bold">{sakhi.wordMeanings.hi[selectedGlossaryKey.index].word}</strong>
-                        </button>
+ </button>
                       )}
-                    </div>
+ </div>
                   )}
-                </div>
+ </div>
               )}
 
             {/* Deep Meaning / Bhavarth & Contemplation in Focus Mode */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
-              <div
+ <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+ <div
                 style={{ backgroundColor: rc.cardBg, borderColor: rc.border }}
                 className="p-4.5 rounded-2xl border space-y-1.5 shadow-sm"
               >
-                <div className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5" style={{ color: rc.accent }}>
-                  <Lightbulb className="w-4 h-4 text-amber-600" />
-                  <span>{fl.bhavarthHeading}:</span>
-                </div>
-                <div style={{ ...activeFontStyle, color: rc.text }} className={`text-sm sm:text-base ${activeFontClass} sacred-meaning-typography ${getLineHeightClass(lineHeight)}`}>
-                  <SmartGlossaryText text={enrichBhavarthWithNihAkshar(getStep1ConciseMeaning(sakhi, language), language)} language={language} />
-                </div>
-              </div>
+ <div className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5" style={{ color: rc.accent }}>
+ <Lightbulb className="w-4 h-4 text-amber-600" />
+ <span>{fl.bhavarthHeading}:</span>
+ </div>
+ <div style={{ ...activeFontStyle, color: rc.text }} className={`text-sm sm:text-base ${activeFontClass} sacred-meaning-typography ${getLineHeightClass(lineHeight)}`}>
+ <SmartGlossaryText text={enrichBhavarthWithNihAkshar(getStep1ConciseMeaning(sakhi, language), language)} language={language} />
+ </div>
+ </div>
 
-              <div
+ <div
                 style={{ backgroundColor: rc.cardBg, borderColor: rc.border }}
                 className="p-4.5 rounded-2xl border space-y-1.5 shadow-sm"
               >
-                <div className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5" style={{ color: rc.accent }}>
-                  <Compass className="w-4 h-4 text-amber-600" />
-                  <span>{language === 'pb' ? 'ਚਿੰਤਨ-ਸੂਤਰ' : language === 'en' ? 'Contemplation' : 'चिंतन सूत्र'}:</span>
-                </div>
-                <blockquote style={{ ...activeFontStyle, color: rc.text, borderColor: rc.accent }} className={`text-sm sm:text-base ${activeFontClass} sacred-meaning-typography ${getLineHeightClass(lineHeight)} italic border-l-3 pl-3`}>
-                  "{sakhi.contemplation[language]}"
-                </blockquote>
-              </div>
-            </div>
-          </>
+ <div className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5" style={{ color: rc.accent }}>
+ <Compass className="w-4 h-4 text-amber-600" />
+ <span>{language === 'pb' ? 'ਚਿੰਤਨ-ਸੂਤਰ' : language === 'en' ? 'Contemplation' : 'चिंतन सूत्र'}:</span>
+ </div>
+ <blockquote style={{ ...activeFontStyle, color: rc.text, borderColor: rc.accent }} className={`text-sm sm:text-base ${activeFontClass} sacred-meaning-typography ${getLineHeightClass(lineHeight)} italic border-l-3 pl-3`}>
+ "{sakhi.contemplation[language]}"
+ </blockquote>
+ </div>
+ </div>
+ </>
           )}
-          </motion.div>
-        </AnimatePresence>
-      </div>
+ </motion.div>
+ </AnimatePresence>
+ </div>
 
           {/* Immersive Audio & Exit Controls Footer */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t" style={{ borderColor: rc.border }}>
-            <div className="flex items-center gap-2">
-              <button
+ <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t" style={{ borderColor: rc.border }}>
+ <div className="flex items-center gap-2">
+ <button
                 type="button"
                 onClick={handleToggleAmbient}
                 style={{
@@ -4500,11 +4500,11 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                 }}
                 className="p-2.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 cursor-pointer transition shadow-xs"
               >
-                <Volume2 className="w-4 h-4" />
-                <span>{fl.bgDhun}</span>
-              </button>
+ <Volume2 className="w-4 h-4" />
+ <span>{fl.bgDhun}</span>
+ </button>
 
-              <button
+ <button
                 type="button"
                 onClick={() => handleToggleSpeech()}
                 style={{
@@ -4515,7 +4515,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                 className="p-2.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 cursor-pointer transition shadow-xs"
               >
                 {isSpeaking ? <VolumeX className="w-4 h-4 animate-pulse" /> : <Volume2 className="w-4 h-4" />}
-                <span>
+ <span>
                   {isSpeaking
                     ? language === 'pb'
                       ? 'ਮੌਨ'
@@ -4527,11 +4527,11 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                     : language === 'en'
                     ? 'Listen'
                     : 'पाठ सुनें'}
-                </span>
-              </button>
+ </span>
+ </button>
 
-              <div className="flex items-center gap-1 ml-2">
-                <button
+ <div className="flex items-center gap-1 ml-2">
+ <button
                   type="button"
                   onClick={() => {
                     if (isAkhandScrollActive) {
@@ -4549,32 +4549,32 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                   title="Auto-Scroll"
                 >
                   {isAkhandScrollActive ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-                  <span className="hidden xs:inline">{isAkhandScrollActive ? (language === 'pb' ? 'ਰੋਕੋ' : language === 'en' ? 'Pause' : 'रोकें') : (language === 'pb' ? 'ਸਵੈ-ਸਕਰੋਲ' : language === 'en' ? 'Auto-Scroll' : 'स्वतः स्क्रॉल')}</span>
-                </button>
+ <span className="hidden xs:inline">{isAkhandScrollActive ? (language === 'pb' ? 'ਰੋਕੋ' : language === 'en' ? 'Pause' : 'रोकें') : (language === 'pb' ? 'ਸਵੈ-ਸਕਰੋਲ' : language === 'en' ? 'Auto-Scroll' : 'स्वतः स्क्रॉल')}</span>
+ </button>
 
                 {isAkhandScrollActive && (
-                  <select
+ <select
                     value={scrollSpeed}
                     onChange={(e) => setScrollSpeed(e.target.value as any)}
                     style={{ color: rc.text, borderColor: rc.border, backgroundColor: rc.bg }}
                     className="p-2 rounded-xl border font-bold text-xs cursor-pointer focus:outline-none shadow-xs"
                   >
                     {AUTO_SCROLL_SPEED_PRESETS.map((spd) => (
-                      <option key={spd} value={`${spd}x`}>{`${spd}x`}</option>
+ <option key={spd} value={`${spd}x`}>{`${spd}x`}</option>
                     ))}
-                  </select>
+ </select>
                 )}
-              </div>
+ </div>
 
               {/* Zen Mode Language Switcher */}
-              <div 
+ <div 
                 className="flex items-center rounded-xl p-0.5 border shadow-xs ml-2" 
                 style={{ backgroundColor: rc.cardBg, borderColor: rc.border }}
               >
                 {(['hi', 'pb', 'en'] as Language[]).map((lng) => {
                   const isCur = language === lng;
                   return (
-                    <button
+ <button
                       key={lng}
                       type="button"
                       onClick={() => onChangeLanguage && onChangeLanguage(lng)}
@@ -4586,13 +4586,13 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
                       title={lng === 'hi' ? 'हिन्दी' : lng === 'pb' ? 'ਪੰਜਾਬੀ' : 'English'}
                     >
                       {lng === 'hi' ? 'हिंदी' : lng === 'pb' ? 'ਪੰਜਾਬੀ' : 'EN'}
-                    </button>
+ </button>
                   );
                 })}
-              </div>
-            </div>
+ </div>
+ </div>
 
-            <button
+ <button
               type="button"
               onClick={() => {
                 setIsZenMode(false);
@@ -4609,16 +4609,16 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
               }}
               className="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 shadow-lg hover:opacity-95 transition cursor-pointer"
             >
-              <Minimize2 className="w-4 h-4" />
-              <span>{fl.exitZen}</span>
-            </button>
-          </div>
-        </div>
+ <Minimize2 className="w-4 h-4" />
+ <span>{fl.exitZen}</span>
+ </button>
+ </div>
+ </div>
       )}
       {/* =======================================================
           SACRED QUOTE IMAGE CARD GENERATOR MODAL (MOBILE OPTIMIZED)
          ======================================================= */}
-      <QuoteCardModal
+ <QuoteCardModal
         isOpen={showImageGenerator}
         onClose={() => setShowImageGenerator(false)}
         sakhi={sakhi}
@@ -4628,7 +4628,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
       />
 
       {/* Smart Non-intrusive Glossary Tooltip */}
-      <SmartGlossaryTooltip
+ <SmartGlossaryTooltip
         term={activeSmartTerm}
         targetRect={smartTooltipTargetRect}
         onClose={() => {
@@ -4644,7 +4644,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
       />
 
       {/* Full Sandhukkari Word Detail Modal (when user clicks 'View Details' in the tooltip) */}
-      <SandhukkariGlossaryModal
+ <SandhukkariGlossaryModal
         term={fullSmartModalTerm}
         isOpen={Boolean(fullSmartModalTerm)}
         onClose={() => setFullSmartModalTerm(null)}
@@ -4652,7 +4652,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
       />
 
       {/* Dedicated Smart Glossing Explorer Tool Modal */}
-      <SmartGlossingToolModal
+ <SmartGlossingToolModal
         isOpen={showSmartGlossingTool}
         onClose={() => setShowSmartGlossingTool(false)}
         language={language}
@@ -4660,82 +4660,82 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
 
       {/* ℹ️ Non-Intrusive Swipe Gesture Help Overlay */}
       {showSwipeHelp && typeof document !== 'undefined' && createPortal(
-        <div className="saheb-modal-backdrop z-[110] bg-black/60 backdrop-blur-xs" onClick={() => setShowSwipeHelp(false)}>
-          <div 
+ <div className="saheb-modal-backdrop z-[110] bg-black/60 backdrop-blur-xs" onClick={() => setShowSwipeHelp(false)}>
+ <div 
             style={{ backgroundColor: rc.cardBg, borderColor: rc.accent }}
             className="saheb-modal-dialog border-2 shadow-2xl animate-scaleUp"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-4 py-3 flex justify-between items-center border-b border-amber-500/10 shrink-0">
-              <div className="flex items-center gap-1.5 font-serif font-black text-sm" style={{ color: rc.maroon }}>
-                <Sparkles className="w-4 h-4 text-amber-600" />
-                <span>{language === 'pb' ? 'ਸਵਾਈਪ ਗਾਈਡ' : language === 'en' ? 'Swipe Gestures Guide' : 'स्वाइप (Swipe) संचालन मार्गदर्शिका'}</span>
-              </div>
-              <button onClick={() => setShowSwipeHelp(false)} className="p-1.5 rounded-lg text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 cursor-pointer shrink-0">
+ <div className="px-4 py-3 flex justify-between items-center border-b border-amber-500/10 shrink-0">
+ <div className="flex items-center gap-1.5 font-serif font-black text-sm" style={{ color: rc.maroon }}>
+ <Sparkles className="w-4 h-4 text-amber-600" />
+ <span>{language === 'pb' ? 'ਸਵਾਈਪ ਗਾਈਡ' : language === 'en' ? 'Swipe Gestures Guide' : 'स्वाइप (Swipe) संचालन मार्गदर्शिका'}</span>
+ </div>
+ <button onClick={() => setShowSwipeHelp(false)} className="p-1.5 rounded-lg text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 cursor-pointer shrink-0">
                 ✕
-              </button>
-            </div>
+ </button>
+ </div>
             
-            <div className="saheb-modal-body space-y-3.5 text-xs font-serif leading-relaxed">
-              <div className="flex items-start gap-2.5">
-                <span className="text-lg">👈</span>
-                <div>
-                  <h4 className="font-bold" style={{ color: rc.text }}>
+ <div className="saheb-modal-body space-y-3.5 text-xs font-serif leading-relaxed">
+ <div className="flex items-start gap-2.5">
+ <span className="text-lg">👈</span>
+ <div>
+ <h4 className="font-bold" style={{ color: rc.text }}>
                     {language === 'pb' ? 'ਅਗਲੀ ਸਾਖੀ (ਖੱਬੇ ਪਾਸੇ ਸਵਾਈਪ):' : language === 'en' ? 'Next Sakhi (Swipe Left):' : 'अगली साखी (बाएँ स्वाइप करें):'}
-                  </h4>
-                  <p style={{ color: rc.textSecondary }}>
+ </h4>
+ <p style={{ color: rc.textSecondary }}>
                     {language === 'pb' ? 'ਸਕ੍ਰੀਨ ਨੂੰ ਖੱਬੇ ਪਾਸੇ ਖਿੱਚਣ ਨਾਲ ਅਗਲੀ ਸਾਖੀ ਖੁੱਲ੍ਹੇਗੀ।' : language === 'en' ? 'Drag screen left to open the next spiritual Sakhi.' : 'स्क्रीन को बाएँ की ओर खींचने या सरकाने पर अगली साखी होगी।'}
-                  </p>
-                </div>
-              </div>
+ </p>
+ </div>
+ </div>
 
-              <div className="flex items-start gap-2.5">
-                <span className="text-lg">👉</span>
-                <div>
-                  <h4 className="font-bold" style={{ color: rc.text }}>
+ <div className="flex items-start gap-2.5">
+ <span className="text-lg">👉</span>
+ <div>
+ <h4 className="font-bold" style={{ color: rc.text }}>
                     {language === 'pb' ? 'ਪਿਛਲੀ ਸਾਖੀ (ਸੱਜੇ ਪਾਸੇ ਸਵਾਈਪ):' : language === 'en' ? 'Previous Sakhi (Swipe Right):' : 'पिछली साखी (दाएँ स्वाइप करें):'}
-                  </h4>
-                  <p style={{ color: rc.textSecondary }}>
+ </h4>
+ <p style={{ color: rc.textSecondary }}>
                     {language === 'pb' ? 'ਸਕ੍ਰੀਨ ਨੂੰ ਸੱਜੇ ਪਾਸੇ ਖਿੱਚਣ ਨਾਲ ਪਿਛਲੀ ਸਾਖੀ ਖੁੱਲ੍ਹੇਗੀ।' : language === 'en' ? 'Drag screen right to open the previous spiritual Sakhi.' : 'स्क्रीन को दाएँ की ओर खींचने या सरकाने पर पिछली साखी होगी।'}
-                  </p>
-                </div>
-              </div>
+ </p>
+ </div>
+ </div>
 
-              <div className="flex items-start gap-2.5">
-                <span className="text-lg">↕️</span>
-                <div>
-                  <h4 className="font-bold" style={{ color: rc.text }}>
+ <div className="flex items-start gap-2.5">
+ <span className="text-lg">↕️</span>
+ <div>
+ <h4 className="font-bold" style={{ color: rc.text }}>
                     {language === 'pb' ? 'ਸਕਰੋਲ ਕਰਨਾ (ਉੱਪਰ/ਹੇਠਾਂ):' : language === 'en' ? 'Vertical Scroll (Up/Down):' : 'ऊर्ध्वाधर स्क्रॉल (ऊपर/नीचे):'}
-                  </h4>
-                  <p style={{ color: rc.textSecondary }}>
+ </h4>
+ <p style={{ color: rc.textSecondary }}>
                     {language === 'pb' ? 'ਪਾਠ ਦੇ ਗੂੜ੍ਹ ਰਹੱਸ ਪੜ੍ਹਨ ਲਈ ਉੱਪਰ-ਹੇਠਾਂ ਆਰਾਮ ਨਾਲ ਸਕਰੋਲ ਕਰੋ।' : language === 'en' ? 'Scroll up and down freely to read word meanings and deep spiritual essence.' : 'वाणी के शब्दार्थ और भावार्थ को सहजता से पढ़ने के लिए सामान्य रूप से ऊपर-नीचे स्क्रॉल करें।'}
-                  </p>
-                </div>
-              </div>
-            </div>
+ </p>
+ </div>
+ </div>
+ </div>
 
-            <div className="px-4 py-3 border-t border-amber-500/10 text-center shrink-0">
-              <button 
+ <div className="px-4 py-3 border-t border-amber-500/10 text-center shrink-0">
+ <button 
                 onClick={() => setShowSwipeHelp(false)} 
                 style={{ backgroundColor: rc.accent, color: '#FFFFFF' }}
                 className="w-full py-2.5 rounded-xl text-xs font-bold transition hover:opacity-95 cursor-pointer shadow-sm"
               >
                 {language === 'pb' ? 'ਸਮਝ ਲਿਆ' : language === 'en' ? 'Got It' : 'ठीक है, समझ गए'}
-              </button>
-            </div>
-          </div>
-        </div>,
+ </button>
+ </div>
+ </div>
+ </div>,
         document.body
       )}
 
       {/* 📜 11th Step Sacred Swadhyay Blessing Certificate Modal */}
-      <SwadhyayCertificateModal
+ <SwadhyayCertificateModal
         isOpen={showCertificateModal}
         onClose={() => setShowCertificateModal(false)}
         sakhi={sakhi}
         language={language}
         themeBlessing={elevenStepData.step11_blessingCertificate.oneLineBlessing}
       />
-    </div>
+ </div>
   );
 };

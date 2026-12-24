@@ -71,8 +71,8 @@ export function getLiveShareUrl(): string {
  */
 export function getSharePayloadText(language: string = 'hi'): string {
   if (language === 'pb') {
-    return `🌹।।ਸਤਯਨਾਮ।।🌹
-ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ਜੀ। 🙏
+    return `॥ ਸਤਯਨਾਮ ॥
+ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ਜੀ। 
 
 ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦੀ ਪਾਵਨ ਬਾਣੀ ਅਤੇ ਸਾਖੀਆਂ ਦੇ ਗਹਿਰੇ ਸਵਾਧਿਆਏ ਲਈ 'Saheb World' ਨਾਲ ਜੁੜੋ।
 
@@ -82,13 +82,13 @@ export function getSharePayloadText(language: string = 'hi'): string {
 • ਬੋਧ ਪ੍ਰਸ਼ਨਾਵਲੀ (Quiz) ਤੇ ਧਿਆਨ-ਯੋਗ
 • ੧੧ ਪੜਾਅ ਪੂਰੇ ਕਰਨ 'ਤੇ ਆਪਣੇ ਨਾਮ ਦਾ ਡਿਜੀਟਲ ਸਿੱਧੀ ਪ੍ਰਮਾਣ-ਪੱਤਰ!
 
-🌹 ।। ਸਤਯਨਾਮ ।। 🌹 — Saheb World (ਸਤਗੁਰੂ ਕਬੀਰ ਸਵਾਧਿਆਇ)
-।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏`;
+॥ ਸਤਯਨਾਮ ॥ — Saheb World (ਸਤਗੁਰੂ ਕਬੀਰ ਸਵਾਧਿਆਇ)
+॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥`;
   }
 
   if (language === 'en') {
-    return `🌹||Satyanaam||🌹
-Saheb Bandagi Saheb Ji. 🙏
+    return `॥ Satyanaam ॥
+Saheb Bandagi Saheb Ji. 
 
 Join 'Saheb World' for deep Swadhyay (self-study) of Satguru Kabir Saheb Ji's sacred Vani and Sakhis.
 
@@ -98,13 +98,13 @@ Join 'Saheb World' for deep Swadhyay (self-study) of Satguru Kabir Saheb Ji's sa
 • Self-assessment Quiz & guided meditation yoga
 • Personalized Digital Completion Certificate upon completing all 11 steps!
 
-🌹 || Satyanaam || 🌹 — Saheb World (Satguru Kabir Swadhyay)
-|| Saheb Bandagi Saheb || 🙏`;
+॥ Satyanaam ॥ — Saheb World (Satguru Kabir Swadhyay)
+॥ Saheb Bandagi Saheb ॥`;
   }
 
   // Exact Hindi Devotional Invitation Payload
-  return `🌹।।सत्यनाम।।🌹
-साहेब बंदगी साहेब जी। 🙏
+  return `॥ सत्यनाम ॥
+साहेब बंदगी साहेब जी। 
 
 सतगुरु कबीर साहेब जी की पावन वाणी और साखियों के गहन स्वाध्याय के लिए 'Saheb World' से जुड़ें।
 
@@ -114,8 +114,8 @@ Join 'Saheb World' for deep Swadhyay (self-study) of Satguru Kabir Saheb Ji's sa
 • बोध प्रश्नोत्तरी (Quiz) व ध्यान-योग
 • ११ चरण पूर्ण करने पर अपने नाम का डिजिटल सिद्धि प्रमाण-पत्र!
 
-🌹 ।। सत्यनाम ।। 🌹 — Saheb World (सतगुरु कबीर स्वाध्याय)
-।। साहेब बंदगी साहेब ।। 🙏`;
+॥ सत्यनाम ॥ — Saheb World (सतगुरु कबीर स्वाध्याय)
+॥ साहेब बंदगी साहेब ॥`;
 }
 
 export function getWhatsAppShareUrl(language: string = 'hi'): string {

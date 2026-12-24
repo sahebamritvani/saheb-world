@@ -298,28 +298,28 @@ export const SpiritualDiscipline: React.FC<SpiritualDisciplineProps> = ({
   const isToday = selectedDate === getTodayStr();
 
   return (
-    <div className="max-w-4xl mx-auto p-3 sm:p-6 space-y-6">
+ <div className="max-w-4xl mx-auto p-3 sm:p-6 space-y-6">
       {/* Top Banner */}
-      <div 
+ <div 
         className="p-5 sm:p-7 rounded-3xl border shadow-sm relative overflow-hidden"
         style={{ 
           backgroundColor: theme.stepActiveBg, 
           borderColor: theme.accentGold 
         }}
       >
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 text-xs font-semibold text-amber-800 dark:text-amber-300">
-              <ShieldCheck className="w-4 h-4 text-amber-700" />
-              <span>
+ <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+ <div className="space-y-1">
+ <div className="flex items-center gap-2 text-xs font-semibold text-amber-800 dark:text-amber-300">
+ <ShieldCheck className="w-4 h-4 text-amber-700" />
+ <span>
                 {language === 'pb' ? 'ਕਬੀਰ ਪੰਥ ਮੂਲ ਅਨੁਸ਼ਾਸਨ' : language === 'en' ? 'Kabir Spiritual Code' : 'कबीर पंथ मूल अनुशासन'}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>
+ </span>
+ <span aria-hidden="true">·</span>
+ <span>
                 {language === 'pb' ? 'ਰੋਜ਼ਾਨਾ ਸਾਧਨਾ ਟਰੈਕਰ' : language === 'en' ? 'Daily Vows Tracker' : 'दैनिक साधना ट्रैकर'}
-              </span>
-            </div>
-            <h1 
+ </span>
+ </div>
+ <h1 
               style={{ color: theme.sacredMaroon }}
               className="text-2xl sm:text-3xl font-black font-serif tracking-tight"
             >
@@ -328,60 +328,60 @@ export const SpiritualDiscipline: React.FC<SpiritualDisciplineProps> = ({
                 : language === 'en' 
                 ? 'Panchamrit Vows & Daily Spiritual Discipline' 
                 : 'पंचामृत नेम एवं दैनिक साधना ट्रैकर'}
-            </h1>
-            <p className="text-xs sm:text-sm text-stone-700 dark:text-stone-300 max-w-xl font-medium">
+ </h1>
+ <p className="text-xs sm:text-sm text-stone-700 dark:text-stone-300 max-w-xl font-medium">
               {language === 'pb'
                 ? 'ਸਤਿ, ਦਇਆ, ਨਾਮ-ਸਿਮਰਨ, ਸੰਤੋਖ ਅਤੇ ਗੁਰੂ-ਸੇਵਾ—ਇਹ ੫ ਅੰਮ੍ਰਿਤ ਨੇਮ ਸਾਧਕ ਦੀ ਆਤਮਾ ਨੂੰ ਪਰਮ ਪਵਿੱਤਰ ਬਣਾਉਂਦੇ ਹਨ।'
                 : language === 'en'
                 ? 'Truth, compassion, remembrance, contentment, and Guru seva—the 5 nectar vows that sanctify the seeker\'s life.'
                 : 'सत्य, दया, सुमिरन, संतोष एवं गुरु सेवा—ये ५ अमृत नियम साधक की आत्मा को परम पवित्र और निर्दोष बनाते हैं।'}
-            </p>
-          </div>
+ </p>
+ </div>
 
-          <div className="flex flex-col items-end gap-3 shrink-0">
+ <div className="flex flex-col items-end gap-3 shrink-0">
             {/* Streak Indicator */}
-            <div style={{ backgroundColor: isDarkMode ? '#292018' : '#FFFDF9', borderColor: theme.accentGold }} className="flex items-center gap-3 p-2.5 sm:p-3 rounded-2xl border shadow-xs shrink-0 backdrop-blur-md">
-              <div className="w-9 h-9 rounded-xl bg-amber-500/15 flex items-center justify-center text-amber-600">
-                <Flame className="w-5 h-5 animate-pulse fill-amber-500" />
-              </div>
-              <div>
-                <div className="text-[11px] font-bold uppercase tracking-wider" style={{ color: isDarkMode ? '#E7D7C1' : '#6B4423' }}>
+ <div style={{ backgroundColor: isDarkMode ? '#292018' : '#FFFDF9', borderColor: theme.accentGold }} className="flex items-center gap-3 p-2.5 sm:p-3 rounded-2xl border shadow-xs shrink-0 backdrop-blur-md">
+ <div className="w-9 h-9 rounded-xl bg-amber-500/15 flex items-center justify-center text-amber-600">
+ <Flame className="w-5 h-5 animate-pulse fill-amber-500" />
+ </div>
+ <div>
+ <div className="text-[11px] font-bold uppercase tracking-wider" style={{ color: isDarkMode ? '#E7D7C1' : '#6B4423' }}>
                   {language === 'pb' ? 'ਸਾਧਨਾ ਸਟ੍ਰੀਕ' : language === 'en' ? 'Streak' : 'साधना स्ट्रीक'}
-                </div>
-                <div className="text-sm sm:text-base font-black font-serif" style={{ color: isDarkMode ? '#FEF3C7' : '#5C1616' }}>
+ </div>
+ <div className="text-sm sm:text-base font-black font-serif" style={{ color: isDarkMode ? '#FEF3C7' : '#5C1616' }}>
                   {streakDays} {language === 'pb' ? 'ਦਿਨ ਨਿਰੰਤਰ' : language === 'en' ? 'Days' : 'दिन निरंतर'}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
       {/* Date Navigator & Completion Bar */}
-      <div 
+ <div 
         className="p-4 sm:p-5 rounded-2xl border shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-4 backdrop-blur-md"
         style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder }}
       >
-        <div className="flex items-center gap-2">
-          <button
+ <div className="flex items-center gap-2">
+ <button
             onClick={() => handleDateShift(-1)}
             className="p-2 rounded-xl border border-stone-200 dark:border-stone-800 hover:bg-amber-50 dark:hover:bg-stone-800 transition cursor-pointer"
             title="Previous Day"
           >
-            <ChevronLeft className="w-4 h-4 text-stone-700 dark:text-stone-300" />
-          </button>
+ <ChevronLeft className="w-4 h-4 text-stone-700 dark:text-stone-300" />
+ </button>
 
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50/80 dark:bg-stone-900 border border-amber-200/60 text-xs font-bold text-amber-900 dark:text-amber-300">
-            <CalendarIcon className="w-3.5 h-3.5 text-amber-700" />
-            <span>{selectedDate}</span>
+ <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50/80 dark:bg-stone-900 border border-amber-200/60 text-xs font-bold text-amber-900 dark:text-amber-300">
+ <CalendarIcon className="w-3.5 h-3.5 text-amber-700" />
+ <span>{selectedDate}</span>
             {isToday && (
-              <span className="text-[10px] bg-amber-700 text-white px-2 py-0.5 rounded-md font-semibold">
+ <span className="text-[10px] bg-amber-700 text-white px-2 py-0.5 rounded-md font-semibold">
                 {language === 'pb' ? 'ਅੱਜ' : language === 'en' ? 'Today' : 'आज'}
-              </span>
+ </span>
             )}
-          </div>
+ </div>
 
-          <button
+ <button
             onClick={() => handleDateShift(1)}
             disabled={isToday}
             className={`p-2 rounded-xl border border-stone-200 dark:border-stone-800 transition cursor-pointer ${
@@ -389,36 +389,36 @@ export const SpiritualDiscipline: React.FC<SpiritualDisciplineProps> = ({
             }`}
             title="Next Day"
           >
-            <ChevronRight className="w-4 h-4 text-stone-700 dark:text-stone-300" />
-          </button>
-        </div>
+ <ChevronRight className="w-4 h-4 text-stone-700 dark:text-stone-300" />
+ </button>
+ </div>
 
         {/* Progress Display */}
-        <div className="flex items-center gap-3 w-full sm:w-auto">
-          <div className="text-right">
-            <div className="text-xs font-bold text-stone-700 dark:text-stone-300">
+ <div className="flex items-center gap-3 w-full sm:w-auto">
+ <div className="text-right">
+ <div className="text-xs font-bold text-stone-700 dark:text-stone-300">
               {completedCount} / {DISCIPLINE_ITEMS.length} {language === 'pb' ? 'ਨੇਮ ਸੰਪੰਨ' : language === 'en' ? 'Vows Done' : 'नियम संपन्न'}
-            </div>
-            <div className="text-[10px] text-stone-500 font-medium">
+ </div>
+ <div className="text-[10px] text-stone-500 font-medium">
               {percentage}% {language === 'pb' ? 'ਅਨੁਸ਼ਾਸਨ ਸਕੋਰ' : language === 'en' ? 'Discipline Score' : 'अनुशासन स्कोर'}
-            </div>
-          </div>
+ </div>
+ </div>
 
-          <div className="w-28 sm:w-36 h-3 bg-stone-100 dark:bg-stone-800 rounded-full overflow-hidden border border-stone-200 dark:border-stone-700">
-            <div 
+ <div className="w-28 sm:w-36 h-3 bg-stone-100 dark:bg-stone-800 rounded-full overflow-hidden border border-stone-200 dark:border-stone-700">
+ <div 
               className="h-full bg-gradient-to-r from-amber-600 to-amber-700 rounded-full transition-all duration-500"
               style={{ width: `${percentage}%` }}
             />
-          </div>
-        </div>
-      </div>
+ </div>
+ </div>
+ </div>
 
       {/* Discipline Checklist Items (5 Panchamrit Rules) */}
-      <div className="space-y-3">
+ <div className="space-y-3">
         {DISCIPLINE_ITEMS.map((item) => {
           const isChecked = !!completedMap[item.id];
           return (
-            <div
+ <div
               key={item.id}
               role="button"
               tabIndex={0}
@@ -437,17 +437,17 @@ export const SpiritualDiscipline: React.FC<SpiritualDisciplineProps> = ({
               }}
               className="p-4 sm:p-5 rounded-2xl border-2 transition-all cursor-pointer flex items-start gap-3.5 select-none hover:border-amber-500 shadow-sm"
             >
-              <span className="mt-0.5 shrink-0 transition-transform">
+ <span className="mt-0.5 shrink-0 transition-transform">
                 {isChecked ? (
-                  <CheckCircle2 className="w-6 h-6 text-amber-700 dark:text-amber-400 fill-amber-500/15" />
+ <CheckCircle2 className="w-6 h-6 text-amber-700 dark:text-amber-400 fill-amber-500/15" />
                 ) : (
-                  <Circle className="w-6 h-6 text-amber-700/60 dark:text-amber-400/60 hover:text-amber-600" />
+ <Circle className="w-6 h-6 text-amber-700/60 dark:text-amber-400/60 hover:text-amber-600" />
                 )}
-              </span>
+ </span>
 
-              <div className="space-y-1.5 flex-1 min-w-0">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3
+ <div className="space-y-1.5 flex-1 min-w-0">
+ <div className="flex flex-wrap items-center justify-between gap-2">
+ <h3
                     style={{
                       color: isDarkMode ? '#FDE68A' : '#5C1616',
                     }}
@@ -456,8 +456,8 @@ export const SpiritualDiscipline: React.FC<SpiritualDisciplineProps> = ({
                     }`}
                   >
                     {item.title[language]}
-                  </h3>
-                  <span
+ </h3>
+ <span
                     style={{
                       color: isDarkMode ? '#FBBF24' : '#78350F',
                       backgroundColor: isDarkMode ? 'rgba(245, 158, 11, 0.15)' : '#FEF3C7',
@@ -465,51 +465,51 @@ export const SpiritualDiscipline: React.FC<SpiritualDisciplineProps> = ({
                     className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md"
                   >
                     {language === 'pb' ? 'ਮੂਲ ਪੰਚਾਮ੍ਰਿਤ' : language === 'en' ? 'Panchamrit Rule' : 'मूल पंचामृत'}
-                  </span>
-                </div>
+ </span>
+ </div>
 
-                <p
+ <p
                   style={{ color: isDarkMode ? '#E5DDD3' : '#3E2723' }}
                   className="text-xs sm:text-sm leading-relaxed font-medium"
                 >
                   {item.subtitle[language]}
-                </p>
+ </p>
 
                 {item.sakhiRef && (
-                  <div
+ <div
                     style={{
                       color: isDarkMode ? '#FCD34D' : '#6B1D1D',
                       borderColor: isDarkMode ? 'rgba(245, 158, 11, 0.2)' : 'rgba(180, 120, 40, 0.25)',
                     }}
                     className="pt-2 text-xs font-serif italic border-t mt-2 whitespace-pre-line leading-relaxed"
                   >
-                    "{typeof item.sakhiRef.text === 'string' ? item.sakhiRef.text : (item.sakhiRef.text[language] || item.sakhiRef.text.hi)}"
-                    <div
+ "{typeof item.sakhiRef.text === 'string' ? item.sakhiRef.text : (item.sakhiRef.text[language] || item.sakhiRef.text.hi)}"
+ <div
                       style={{ color: isDarkMode ? '#A8A29E' : '#78716C' }}
                       className="not-italic font-sans text-[10px] mt-1 font-semibold"
                     >
                       · {typeof item.sakhiRef.source === 'string' ? item.sakhiRef.source : (item.sakhiRef.source[language] || item.sakhiRef.source.hi)}
-                    </div>
-                  </div>
+ </div>
+ </div>
                 )}
-              </div>
-            </div>
+ </div>
+ </div>
           );
         })}
-      </div>
+ </div>
 
       {/* Daily Sankalp Box */}
-      <div 
+ <div 
         className="p-5 sm:p-6 rounded-3xl border-2 text-center space-y-3 shadow-xs backdrop-blur-md"
         style={{ 
           backgroundColor: isDarkMode ? '#241B12' : '#FDF8EE', 
           borderColor: theme.accentGold 
         }}
       >
-        <span className="text-xs font-bold text-amber-800 dark:text-amber-300 uppercase tracking-widest block font-serif">
+ <span className="text-xs font-bold text-amber-800 dark:text-amber-300 uppercase tracking-widest block font-serif">
           {language === 'hi' ? '।। सतगुरु कबीर साहेब पावन संकल्प ।।' : language === 'pb' ? '।। ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਸੰਕਲਪ ।।' : '।। Satguru Kabir Saheb Sacred Vow ।।'}
-        </span>
-        <p 
+ </span>
+ <p 
           style={{ color: isDarkMode ? '#FDE68A' : '#5C1616' }}
           className="text-base sm:text-lg font-bold font-serif leading-relaxed max-w-xl mx-auto"
         >
@@ -518,20 +518,20 @@ export const SpiritualDiscipline: React.FC<SpiritualDisciplineProps> = ({
             : language === 'en'
             ? 'O Satguru! May truth dwell on our tongue, compassion in our heart, selfless service in our hands, and Thy holy Satyanaam in our mind.'
             : 'हे सतगुरु! हमारी रसना पर सदा सत्य का वास हो, हृदय में जीव दया हो, हाथों से निष्काम सेवा हो और मन में आपके सत्यनाम का अखंड सुमिरन हो।'}
-        </p>
+ </p>
 
         {sankalpConfirmed && (
-          <div className="p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm font-serif font-bold animate-fadeIn">
+ <div className="p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm font-serif font-bold animate-fadeIn">
             {language === 'pb'
-              ? '🌹 ਪਾਵਨ ਸੰਕਲਪ ਸਤਗੁਰੂ ਚਰਨਾਂ ਵਿੱਚ ਸਮਰਪਿਤ ਹੋਇਆ — ।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏'
+              ? 'ਪਾਵਨ ਸੰਕਲਪ ਸਤਗੁਰੂ ਚਰਨਾਂ ਵਿੱਚ ਸਮਰਪਿਤ ਹੋਇਆ — ॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥'
               : language === 'en'
-              ? '🌹 Sacred Panchamrit Vow consecrated at Satguru’s lotus feet — ।। Saheb Bandagi Saheb ।। 🙏'
-              : '🌹 पावन संकल्प सतगुरु चरणों में समर्पित हुआ — ।। साहेब बंदगी साहेब ।। 🙏'}
-          </div>
+              ? 'Sacred Panchamrit Vow consecrated at Satguru’s lotus feet — ॥ Saheb Bandagi Saheb ॥'
+              : 'पावन संकल्प सतगुरु चरणों में समर्पित हुआ — ॥ साहेब बंदगी साहेब ॥'}
+ </div>
         )}
 
-        <div className="pt-2">
-          <button
+ <div className="pt-2">
+ <button
             type="button"
             onClick={() => {
               sacredHaptics.successVibration();
@@ -552,9 +552,9 @@ export const SpiritualDiscipline: React.FC<SpiritualDisciplineProps> = ({
             className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold font-serif hover:scale-105 active:scale-95 transition shadow-sm cursor-pointer"
           >
             {language === 'pb' ? 'ਸੰਕਲਪ ਦੁਹਰਾਓ ਤੇ ਅਰਪਿਤ ਕਰੋ' : language === 'en' ? 'Reaffirm Sacred Vow' : 'संकल्प दोहराएं एवं समर्पित करें'}
-          </button>
-        </div>
-      </div>
-    </div>
+ </button>
+ </div>
+ </div>
+ </div>
   );
 };

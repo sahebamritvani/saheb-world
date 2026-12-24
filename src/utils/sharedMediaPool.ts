@@ -710,7 +710,7 @@ export function getSharedImagePool(options: {
         });
     const tags = normalizeTagsList(
       it.tags || it.raw?.tags,
-      `${title.hi} ${title.en} ${subtitle.hi} ${subtitle.en}`
+ `${title.hi} ${title.en} ${subtitle.hi} ${subtitle.en}`
     );
 
     upsertPoolItem({
@@ -816,7 +816,7 @@ export function getSharedImagePool(options: {
     const rawFromItem =
       (typeof it.imageUrl === 'string' && it.imageUrl.trim()) ||
       (typeof it.raw?.imageUrl === 'string' && it.raw.imageUrl.trim()) ||
-      '';
+ '';
     if (!rawFromItem || /^data:/i.test(rawFromItem) || (rawFromItem.startsWith('/assets/') && !rawFromItem.startsWith('/assets/aistudio/'))) return;
     const isLegacySatguru1 =
       it.id === 'satguru-ji-01' ||
@@ -847,8 +847,8 @@ export function getSharedImagePool(options: {
     const tags = Array.from(
       new Set([
         ...normalizeTagsList(it.tags || it.raw?.tags, `${title.hi} ${title.en} ${subtitle.hi}`),
-        'wallpaper',
-        'teerth',
+ 'wallpaper',
+ 'teerth',
       ])
     );
 
@@ -934,24 +934,24 @@ export function isSatguruKabirSahebSlot21Image(item: SharedPoolImageItem): boole
     excludedPattern.test(url) ||
     tags.some((t) =>
       [
-        'siddhant',
-        'diagram',
-        'nishan-saheb',
-        'style',
-        'styles',
-        'theme',
-        'themes',
-        'style-theme',
-        'misc',
-        'miscellaneous',
-        'nature',
-        'abstract',
-        'maghar',
-        'smadhi',
-        'samadhi',
-        'flower',
-        'lotus',
-        'temple',
+ 'siddhant',
+ 'diagram',
+ 'nishan-saheb',
+ 'style',
+ 'styles',
+ 'theme',
+ 'themes',
+ 'style-theme',
+ 'misc',
+ 'miscellaneous',
+ 'nature',
+ 'abstract',
+ 'maghar',
+ 'smadhi',
+ 'samadhi',
+ 'flower',
+ 'lotus',
+ 'temple',
       ].includes(t)
     )
   ) {

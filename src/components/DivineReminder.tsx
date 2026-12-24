@@ -53,15 +53,15 @@ export const DivineReminder: React.FC<DivineReminderProps> = ({ language, onOpen
   const verse = currentVerse;
 
   return (
-    <AnimatePresence>
+ <AnimatePresence>
       {isVisible && (
-        <motion.div
+ <motion.div
           initial={{ opacity: 0, y: 50, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.95 }}
           className="fixed bottom-24 right-4 z-40 max-w-[280px] sm:max-w-xs pointer-events-auto"
         >
-          <div
+ <div
             style={{
               backgroundColor: theme.cardBg,
               borderColor: theme.accentGold,
@@ -70,34 +70,34 @@ export const DivineReminder: React.FC<DivineReminderProps> = ({ language, onOpen
             className="rounded-2xl border-2 p-4 space-y-3 relative overflow-hidden"
           >
             {/* Ambient background glow */}
-            <div className="absolute top-0 right-0 w-16 h-16 bg-amber-500/10 rounded-full -mr-8 -mt-8 blur-2xl" />
+ <div className="absolute top-0 right-0 w-16 h-16 bg-amber-500/10 rounded-full -mr-8 -mt-8 blur-2xl" />
             
-            <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-amber-500/20 flex items-center justify-center">
-                <Bell className="w-4 h-4 text-amber-600 animate-bounce" />
-              </div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-amber-700 dark:text-amber-400 font-serif flex-grow">
+ <div className="flex items-center gap-2">
+ <div className="w-7 h-7 rounded-lg bg-amber-500/20 flex items-center justify-center">
+ <Bell className="w-4 h-4 text-amber-600 animate-bounce" />
+ </div>
+ <span className="text-[10px] font-black uppercase tracking-widest text-amber-700 dark:text-amber-400 font-serif flex-grow">
                 {language === 'hi' ? 'दिव्य स्मरण' : language === 'pb' ? 'ਦਿਵਿਆ ਯਾਦ' : 'Divine Reminder'}
-              </span>
-              <button 
+ </span>
+ <button 
                 onClick={() => setIsVisible(false)}
                 className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
               >
                 ✕
-              </button>
-            </div>
+ </button>
+ </div>
 
-            <div className="space-y-1">
-              <p className="text-xs font-serif font-black leading-relaxed italic" style={{ color: theme.textPrimary }}>
-                "{verse.lines[language][0]}<br />
+ <div className="space-y-1">
+ <p className="text-xs font-serif font-black leading-relaxed italic" style={{ color: theme.textPrimary }}>
+ "{verse.lines[language][0]}<br />
                 {verse.lines[language][1]}"
-              </p>
-              <p className="text-[10px] font-serif opacity-70 italic line-clamp-2" style={{ color: theme.textSecondary }}>
+ </p>
+ <p className="text-[10px] font-serif opacity-70 italic line-clamp-2" style={{ color: theme.textSecondary }}>
                 {verse.bhavarth?.[language] || ''}
-              </p>
-            </div>
+ </p>
+ </div>
 
-            <button
+ <button
               onClick={() => {
                 setIsVisible(false);
                 if (onOpenSwadhyay) onOpenSwadhyay(String(verse.id));
@@ -105,12 +105,12 @@ export const DivineReminder: React.FC<DivineReminderProps> = ({ language, onOpen
               style={{ color: theme.sacredMaroon }}
               className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider hover:opacity-80 transition-opacity cursor-pointer group"
             >
-              <span>{language === 'hi' ? 'स्वाध्याय करें' : language === 'pb' ? 'ਸਵਾਧਿਆਏ ਕਰੋ' : 'Start Swadhyay'}</span>
-              <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-            </button>
-          </div>
-        </motion.div>
+ <span>{language === 'hi' ? 'स्वाध्याय करें' : language === 'pb' ? 'ਸਵਾਧਿਆਏ ਕਰੋ' : 'Start Swadhyay'}</span>
+ <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+ </button>
+ </div>
+ </motion.div>
       )}
-    </AnimatePresence>
+ </AnimatePresence>
   );
 };

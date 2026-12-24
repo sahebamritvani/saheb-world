@@ -528,7 +528,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1500);
         notifyStatus(
-          'ok',
+ 'ok',
           language === 'pb'
             ? 'ਵਾਲਪੇਪਰ ਡਾਊਨਲੋਡ ਹੋ ਗਿਆ!'
             : language === 'en'
@@ -584,7 +584,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(dlUrl), 1500);
         notifyStatus(
-          'ok',
+ 'ok',
           language === 'pb'
             ? 'ਸੁਨਹਿਰੀ ਬਾਰਡਰ ਵਾਲਪੇਪਰ ਡਾਊਨਲੋਡ ਹੋ ਗਿਆ!'
             : language === 'en'
@@ -601,7 +601,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
         a.click();
         document.body.removeChild(a);
         notifyStatus(
-          'ok',
+ 'ok',
           language === 'pb'
             ? 'ਵਾਲਪੇਪਰ ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ...'
             : language === 'en'
@@ -610,7 +610,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
         );
       } catch {
         notifyStatus(
-          'err',
+ 'err',
           language === 'pb'
             ? 'ਡਾਊਨਲੋਡ ਵਿੱਚ ਅਸਮਰੱਥ।'
             : language === 'en'
@@ -643,7 +643,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
     try {
       await navigator.clipboard.writeText(txt);
       notifyStatus(
-        'ok',
+ 'ok',
         language === 'pb'
           ? 'ਵੇਰਵਾ ਅਤੇ ਲਿੰਕ ਕਲਿੱਪਬੋਰਡ ਵਿੱਚ ਕਾਪੀ ਹੋ ਗਿਆ!'
           : language === 'en'
@@ -652,7 +652,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
       );
     } catch {
       notifyStatus(
-        'err',
+ 'err',
         language === 'pb'
           ? 'ਕਾਪੀ ਕਰਨ ਵਿੱਚ ਅਸਮਰੱਥ।'
           : language === 'en'
@@ -663,27 +663,27 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
   };
 
   return (
-    <div className="w-full space-y-4 pb-8">
+ <div className="w-full space-y-4 pb-8">
       {/* Compact Top Strip — keeps wallpapers visible immediately on open */}
-      <div
+ <div
         style={{
           backgroundColor: isDarkMode ? '#1E150F' : '#FFFDF9',
           borderColor: 'rgba(217, 119, 6, 0.38)',
         }}
         className="rounded-2xl border px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-sm flex flex-wrap items-center justify-between gap-3"
       >
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-full p-0.5 border border-amber-500/60 overflow-hidden bg-amber-500/15 shrink-0">
-            <OfflineMediaImage
+ <div className="flex items-center gap-3 min-w-0">
+ <div className="w-10 h-10 rounded-full p-0.5 border border-amber-500/60 overflow-hidden bg-amber-500/15 shrink-0">
+ <OfflineMediaImage
               src={wallpapers[0]?.imageUrl || SACRED_OFFLINE_WALLPAPERS[0]?.imageUrl}
               fallbackSrc="/images/saheb_world_logo_main.webp"
               alt="Satguru Kabir Saheb Swaroop"
               className="w-full h-full object-cover rounded-full"
             />
-          </div>
+ </div>
 
-          <div className="min-w-0">
-            <h2
+ <div className="min-w-0">
+ <h2
               style={{ color: theme.sacredMaroon }}
               className="text-sm sm:text-base font-serif font-black leading-snug"
             >
@@ -692,19 +692,19 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
                 : language === 'en'
                 ? 'Satguru Pawan Darshan'
                 : 'सतगुरु पावन दर्शन'}
-            </h2>
-            <p className="text-[11px] sm:text-xs font-serif opacity-80 leading-snug">
+ </h2>
+ <p className="text-[11px] sm:text-xs font-serif opacity-80 leading-snug">
               {language === 'pb'
                 ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਪਾਵਨ HD ਦਰਸ਼ਨ ਤੇ ਵਾਲਪੇਪਰ'
                 : language === 'en'
                 ? 'Sacred HD wallpapers of Satguru Kabir Saheb'
                 : 'सतगुरु कबीर साहेब के पावन HD दर्शन एवं वॉलपेपर'}
-            </p>
-          </div>
-        </div>
+ </p>
+ </div>
+ </div>
 
-        <div className="flex flex-wrap items-center gap-2 ml-auto shrink-0">
-          <button
+ <div className="flex flex-wrap items-center gap-2 ml-auto shrink-0">
+ <button
             type="button"
             onClick={() => {
               sacredHaptics.lightTap();
@@ -718,11 +718,11 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
             className="px-3 py-1.5 rounded-xl border font-serif font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shadow-2xs hover:opacity-90 whitespace-nowrap"
           >
             {imageFitMode === 'cover' ? (
-              <Minimize2 className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+ <Minimize2 className="w-3.5 h-3.5 text-amber-300 shrink-0" />
             ) : (
-              <Maximize2 className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+ <Maximize2 className="w-3.5 h-3.5 text-amber-600 shrink-0" />
             )}
-            <span>
+ <span>
               {imageFitMode === 'cover'
                 ? language === 'pb'
                   ? 'ਪੂਰਾ ਫ੍ਰੇਮ (Cover)'
@@ -734,10 +734,10 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
                 : language === 'en'
                 ? 'Full Image: Contain'
                 : 'पूरा चित्र (Contain)'}
-            </span>
-          </button>
+ </span>
+ </button>
 
-          <button
+ <button
             type="button"
             onClick={() => {
               sacredHaptics.lightTap();
@@ -750,20 +750,20 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
             }}
             className="px-3 py-1.5 rounded-xl border font-serif font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shadow-2xs hover:opacity-90 whitespace-nowrap"
           >
-            <span>🖼️</span>
-            <span>
+ <span>🖼️</span>
+ <span>
               {language === 'pb'
                 ? `ਸੁਨਹਿਰੀ ਬਾਰਡਰ: ${isGoldBorderOn ? 'ਚਾਲੂ' : 'ਬੰਦ'}`
                 : language === 'en'
                 ? `Gold Border: ${isGoldBorderOn ? 'ON' : 'OFF'}`
                 : `सुनहरा बॉर्डर: ${isGoldBorderOn ? 'चालू' : 'बंद'}`}
-            </span>
-          </button>
-        </div>
-      </div>
+ </span>
+ </button>
+ </div>
+ </div>
 
       {/* 3 Dedicated Categories: Sacred Wallpapers, Style & Themes, Miscellaneous Wallpapers */}
-      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl border border-amber-500/35 bg-white/70 dark:bg-stone-900/70 shadow-2xs">
+ <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl border border-amber-500/35 bg-white/70 dark:bg-stone-900/70 shadow-2xs">
         {(
           [
             {
@@ -774,7 +774,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
             {
               key: 'sacred' as WallpaperCategoryKey,
               label: { hi: 'पावन दर्शन वॉलपेपर', pb: 'ਪਾਵਨ ਦਰਸ਼ਨ ਵਾਲਪੇਪਰ', en: 'Sacred Wallpapers' },
-              icon: '🪷',
+              icon: '✦',
             },
             {
               key: 'styles_themes' as WallpaperCategoryKey,
@@ -791,7 +791,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
           const isSelected = selectedCategory === cat.key;
           const count = categoryCounts[cat.key] || 0;
           return (
-            <button
+ <button
               key={cat.key}
               type="button"
               onClick={() => {
@@ -804,9 +804,9 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
                   : 'bg-transparent text-amber-950 dark:text-amber-200 hover:bg-amber-500/15'
               }`}
             >
-              <span>{cat.icon}</span>
-              <span>{cat.label[language]}</span>
-              <span
+ <span>{cat.icon}</span>
+ <span>{cat.label[language]}</span>
+ <span
                 className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono tabular-nums ${
                   isSelected
                     ? 'bg-amber-400/25 text-amber-100 font-bold'
@@ -814,14 +814,14 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
                 }`}
               >
                 {count}
-              </span>
-            </button>
+ </span>
+ </button>
           );
         })}
-      </div>
+ </div>
 
       {statusMsg && (
-        <div
+ <div
           className={`p-3 rounded-xl border text-xs sm:text-sm font-bold font-serif flex items-center gap-2 ${
             statusMsg.type === 'ok'
               ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-900 dark:text-emerald-200'
@@ -829,18 +829,18 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
           }`}
         >
           {statusMsg.type === 'ok' ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0" />
+ <CheckCircle2 className="w-4 h-4 shrink-0" />
           ) : (
-            <AlertTriangle className="w-4 h-4 shrink-0" />
+ <AlertTriangle className="w-4 h-4 shrink-0" />
           )}
-          <span>{statusMsg.text}</span>
-        </div>
+ <span>{statusMsg.text}</span>
+ </div>
       )}
 
       {/* Responsive 1-2 Column Gallery Grid — spacious for both Landscape & Portrait images with contain/cover toggle */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+ <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {filteredWallpapers.map((item) => (
-          <div
+ <div
             key={item.id}
             style={{
               backgroundColor: theme.cardBg,
@@ -850,7 +850,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
             className="rounded-2xl border-2 shadow-md flex flex-col justify-between group overflow-hidden"
           >
             {/* Image Container: object-contain (default) or object-cover */}
-            <div
+ <div
               onClick={() => {
                 sacredHaptics.lightTap();
                 setLightboxItem(item);
@@ -860,7 +860,7 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
               }}
               className="relative cursor-pointer p-3 sm:p-4 flex items-center justify-center min-h-[160px]"
             >
-              <div
+ <div
                 className={`relative w-full flex items-center justify-center transition-all duration-300 ${
                   isGoldBorderOn
                     ? 'border-[3px] border-amber-500 shadow-[0_0_20px_rgba(217,119,6,0.3)] rounded-xl p-4 sm:p-5 bg-amber-50/50 dark:bg-stone-900/80 ring-2 ring-amber-300/60'
@@ -868,21 +868,21 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
                 }`}
               >
                 {isGoldBorderOn && (
-                  <>
-                    <div className="absolute top-1 left-1.5 text-[10px] text-amber-600 dark:text-amber-400 font-serif select-none pointer-events-none">╔═❖</div>
-                    <div className="absolute top-1 right-1.5 text-[10px] text-amber-600 dark:text-amber-400 font-serif select-none pointer-events-none">❖═╗</div>
-                    <div className="absolute bottom-1 left-1.5 text-[10px] text-amber-600 dark:text-amber-400 font-serif select-none pointer-events-none">╚═❖</div>
-                    <div className="absolute bottom-1 right-1.5 text-[10px] text-amber-600 dark:text-amber-400 font-serif select-none pointer-events-none">❖═╝</div>
-                  </>
+ <>
+ <div className="absolute top-1 left-1.5 text-[10px] text-amber-600 dark:text-amber-400 font-serif select-none pointer-events-none">╔═❖</div>
+ <div className="absolute top-1 right-1.5 text-[10px] text-amber-600 dark:text-amber-400 font-serif select-none pointer-events-none">❖═╗</div>
+ <div className="absolute bottom-1 left-1.5 text-[10px] text-amber-600 dark:text-amber-400 font-serif select-none pointer-events-none">╚═❖</div>
+ <div className="absolute bottom-1 right-1.5 text-[10px] text-amber-600 dark:text-amber-400 font-serif select-none pointer-events-none">❖═╝</div>
+ </>
                 )}
-                <div
+ <div
                   className={
                     imageFitMode === 'cover'
                       ? 'w-full aspect-[4/3] overflow-hidden rounded-lg'
                       : 'w-full flex items-center justify-center'
                   }
                 >
-                  <OfflineMediaImage
+ <OfflineMediaImage
                     src={item.imageUrl}
                     fallbackSrc="/images/saheb_world_logo_main.webp"
                     alt={item.title[language] || item.title.hi}
@@ -893,10 +893,10 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
                         : 'w-full h-auto max-h-[380px] sm:max-h-[430px] object-contain block mx-auto rounded-lg'
                     }
                   />
-                </div>
-              </div>
+ </div>
+ </div>
 
-              <button
+ <button
                 type="button"
                 aria-label="Full View"
                 onClick={(e) => {
@@ -906,26 +906,26 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
                 }}
                 className="absolute top-3 right-3 bg-black/55 text-white p-2 rounded-xl backdrop-blur-xs opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer"
               >
-                <Maximize2 className="w-4 h-4" />
-              </button>
-            </div>
+ <Maximize2 className="w-4 h-4" />
+ </button>
+ </div>
 
             {/* Card Content & Action Bar */}
-            <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
-              <div className="space-y-1">
-                <h3
+ <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
+ <div className="space-y-1">
+ <h3
                   style={{ color: theme.sacredMaroon }}
                   className="font-serif font-black text-base sm:text-lg leading-snug break-words"
                 >
                   {item.title[language] || item.title.hi}
-                </h3>
-                <p className="text-xs font-serif opacity-80 leading-relaxed break-words">
+ </h3>
+ <p className="text-xs font-serif opacity-80 leading-relaxed break-words">
                   {item.subtitle[language] || item.subtitle.hi}
-                </p>
-              </div>
+ </p>
+ </div>
 
-              <div className="flex items-center justify-between gap-2 pt-3 border-t border-amber-500/20">
-                <button
+ <div className="flex items-center justify-between gap-2 pt-3 border-t border-amber-500/20">
+ <button
                   type="button"
                   onClick={() => handleDownloadImage(item)}
                   style={{
@@ -935,17 +935,17 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
                   }}
                   className="flex-1 py-2.5 px-4 rounded-xl border font-serif font-bold text-xs inline-flex items-center justify-center gap-1.5 shadow-sm hover:opacity-90 active:scale-95 transition cursor-pointer whitespace-nowrap"
                 >
-                  <Download className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                  <span>
+ <Download className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+ <span>
                     {language === 'pb'
                       ? 'ਵਾਲਪੇਪਰ ਡਾਊਨਲੋਡ'
                       : language === 'en'
                       ? 'Download Wallpaper'
                       : 'वॉलपेपर डाउनलोड करें'}
-                  </span>
-                </button>
+ </span>
+ </button>
 
-                <button
+ <button
                   type="button"
                   onClick={() => handleShareImage(item)}
                   style={{
@@ -957,43 +957,43 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
                   title="Share"
                   aria-label="Share"
                 >
-                  <Share2 className="w-3.5 h-3.5 text-amber-600" />
-                </button>
-              </div>
-            </div>
-          </div>
+ <Share2 className="w-3.5 h-3.5 text-amber-600" />
+ </button>
+ </div>
+ </div>
+ </div>
         ))}
-      </div>
+ </div>
 
       {/* Responsive Portal Lightbox Modal (never clipped by parent transforms) */}
       {lightboxItem &&
         typeof document !== 'undefined' &&
         createPortal(
-          <div
+ <div
             role="dialog"
             aria-modal="true"
             aria-label={lightboxItem.title[language] || lightboxItem.title.hi}
             onClick={() => setLightboxItem(null)}
             className="saheb-modal-backdrop saheb-modal-top bg-black/90 backdrop-blur-md animate-fadeIn"
           >
-            <div
+ <div
               onClick={(e) => e.stopPropagation()}
               className="relative w-full max-w-5xl max-h-[94dvh] rounded-2xl border border-amber-500/45 bg-[#140E0A] text-white shadow-2xl flex flex-col overflow-hidden"
             >
               {/* Sticky Popup Header Bar */}
-              <div className="shrink-0 flex items-center justify-between gap-3 px-4 py-3 border-b border-amber-500/25 bg-black/60">
-                <div className="min-w-0 flex items-center gap-2.5">
+ <div className="shrink-0 flex items-center justify-between gap-3 px-4 py-3 border-b border-amber-500/25 bg-black/60">
+ <div className="min-w-0 flex items-center gap-2.5">
                   {filteredWallpapers.length > 1 && lightboxIndex >= 0 && (
-                    <span className="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/35 text-amber-200 font-mono text-xs tabular-nums shrink-0">
+ <span className="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/35 text-amber-200 font-mono text-xs tabular-nums shrink-0">
                       {lightboxIndex + 1} / {filteredWallpapers.length}
-                    </span>
+ </span>
                   )}
-                  <h3 className="font-serif font-bold text-sm sm:text-base text-amber-50 truncate">
+ <h3 className="font-serif font-bold text-sm sm:text-base text-amber-50 truncate">
                     {lightboxItem.title[language] || lightboxItem.title.hi}
-                  </h3>
-                </div>
+ </h3>
+ </div>
 
-                <button
+ <button
                   type="button"
                   onClick={() => {
                     sacredHaptics.lightTap();
@@ -1002,24 +1002,24 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
                   aria-label="Close"
                   className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-red-600/85 border border-white/25 text-white flex items-center justify-center transition cursor-pointer shrink-0"
                 >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
+ <X className="w-5 h-5" />
+ </button>
+ </div>
 
               {/* Flexible Image Canvas Viewport — contain (default) or cover */}
-              <div className="relative flex-1 min-h-0 flex items-center justify-center p-2.5 sm:p-4 bg-black/50 overflow-hidden">
+ <div className="relative flex-1 min-h-0 flex items-center justify-center p-2.5 sm:p-4 bg-black/50 overflow-hidden">
                 {filteredWallpapers.length > 1 && (
-                  <button
+ <button
                     type="button"
                     onClick={() => handleNavigateLightbox(-1)}
                     aria-label="Previous wallpaper"
                     className="absolute left-2 sm:left-3 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/70 hover:bg-amber-600/90 border border-amber-400/45 text-white flex items-center justify-center transition cursor-pointer shadow-lg"
                   >
-                    <ChevronLeft className="w-5 h-5" />
-                  </button>
+ <ChevronLeft className="w-5 h-5" />
+ </button>
                 )}
 
-                <div
+ <div
                   className={`relative flex items-center justify-center transition-all duration-300 ${
                     imageFitMode === 'cover' ? 'w-full h-[56dvh] sm:h-[64dvh]' : 'max-w-full max-h-full'
                   } ${
@@ -1029,14 +1029,14 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
                   }`}
                 >
                   {isGoldBorderOn && (
-                    <>
-                      <div className="absolute top-1 left-2 text-[11px] text-amber-400 font-serif select-none pointer-events-none">╔═❖</div>
-                      <div className="absolute top-1 right-2 text-[11px] text-amber-400 font-serif select-none pointer-events-none">❖═╗</div>
-                      <div className="absolute bottom-1 left-2 text-[11px] text-amber-400 font-serif select-none pointer-events-none">╚═❖</div>
-                      <div className="absolute bottom-1 right-2 text-[11px] text-amber-400 font-serif select-none pointer-events-none">❖═╝</div>
-                    </>
+ <>
+ <div className="absolute top-1 left-2 text-[11px] text-amber-400 font-serif select-none pointer-events-none">╔═❖</div>
+ <div className="absolute top-1 right-2 text-[11px] text-amber-400 font-serif select-none pointer-events-none">❖═╗</div>
+ <div className="absolute bottom-1 left-2 text-[11px] text-amber-400 font-serif select-none pointer-events-none">╚═❖</div>
+ <div className="absolute bottom-1 right-2 text-[11px] text-amber-400 font-serif select-none pointer-events-none">❖═╝</div>
+ </>
                   )}
-                  <OfflineMediaImage
+ <OfflineMediaImage
                     src={lightboxItem.imageUrl}
                     fallbackSrc="/images/saheb_world_logo_main.webp"
                     alt={lightboxItem.title[language] || lightboxItem.title.hi}
@@ -1046,28 +1046,28 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
                         : 'max-w-full max-h-[calc(94dvh-195px)] w-auto h-auto object-contain block rounded-lg mx-auto'
                     }
                   />
-                </div>
+ </div>
 
                 {filteredWallpapers.length > 1 && (
-                  <button
+ <button
                     type="button"
                     onClick={() => handleNavigateLightbox(1)}
                     aria-label="Next wallpaper"
                     className="absolute right-2 sm:right-3 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/70 hover:bg-amber-600/90 border border-amber-400/45 text-white flex items-center justify-center transition cursor-pointer shadow-lg"
                   >
-                    <ChevronRight className="w-5 h-5" />
-                  </button>
+ <ChevronRight className="w-5 h-5" />
+ </button>
                 )}
-              </div>
+ </div>
 
               {/* Sticky Popup Footer Bar */}
-              <div className="shrink-0 px-3.5 sm:px-4 py-3 border-t border-amber-500/25 bg-black/65 space-y-2.5">
-                <p className="max-h-20 overflow-y-auto text-xs sm:text-sm font-serif text-amber-200/90 text-center break-words px-1">
+ <div className="shrink-0 px-3.5 sm:px-4 py-3 border-t border-amber-500/25 bg-black/65 space-y-2.5">
+ <p className="max-h-20 overflow-y-auto text-xs sm:text-sm font-serif text-amber-200/90 text-center break-words px-1">
                   {lightboxItem.subtitle[language] || lightboxItem.subtitle.hi}
-                </p>
+ </p>
 
-                <div className="flex flex-wrap items-center justify-center gap-2">
-                  <button
+ <div className="flex flex-wrap items-center justify-center gap-2">
+ <button
                     type="button"
                     onClick={() => {
                       sacredHaptics.lightTap();
@@ -1080,11 +1080,11 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
                     }`}
                   >
                     {imageFitMode === 'cover' ? (
-                      <Minimize2 className="w-3.5 h-3.5 text-amber-200 shrink-0" />
+ <Minimize2 className="w-3.5 h-3.5 text-amber-200 shrink-0" />
                     ) : (
-                      <Maximize2 className="w-3.5 h-3.5 text-amber-200 shrink-0" />
+ <Maximize2 className="w-3.5 h-3.5 text-amber-200 shrink-0" />
                     )}
-                    <span>
+ <span>
                       {imageFitMode === 'cover'
                         ? language === 'pb'
                           ? 'ਪੂਰਾ ਫ੍ਰੇਮ (Cover)'
@@ -1096,10 +1096,10 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
                         : language === 'en'
                         ? 'Full Image: Contain'
                         : 'पूरा चित्र (Contain)'}
-                    </span>
-                  </button>
+ </span>
+ </button>
 
-                  <button
+ <button
                     type="button"
                     onClick={() => {
                       sacredHaptics.lightTap();
@@ -1111,45 +1111,45 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
                         : 'bg-white/10 border-amber-400/35 text-amber-100 hover:bg-white/15'
                     }`}
                   >
-                    <span>🖼️</span>
-                    <span>
+ <span>🖼️</span>
+ <span>
                       {language === 'pb'
                         ? `ਸੁਨਹਿਰੀ ਬਾਰਡਰ: ${isGoldBorderOn ? 'ਚਾਲੂ' : 'ਬੰਦ'}`
                         : language === 'en'
                         ? `Gold Border: ${isGoldBorderOn ? 'ON' : 'OFF'}`
                         : `सुनहरा बॉर्डर: ${isGoldBorderOn ? 'चालू' : 'बंद'}`}
-                    </span>
-                  </button>
+ </span>
+ </button>
 
-                  <button
+ <button
                     type="button"
                     onClick={() => handleDownloadImage(lightboxItem)}
                     className="px-4 py-2 rounded-xl border border-amber-500 bg-[#7F1D1D] hover:bg-[#991B1B] text-amber-100 text-xs font-serif font-bold inline-flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap"
                   >
-                    <Download className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                    <span>
+ <Download className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+ <span>
                       {language === 'pb'
                         ? 'ਵਾਲਪੇਪਰ ਡਾਊਨਲੋਡ'
                         : language === 'en'
                         ? 'Download Wallpaper'
                         : 'वॉलपेपर डाउनलोड करें'}
-                    </span>
-                  </button>
+ </span>
+ </button>
 
-                  <button
+ <button
                     type="button"
                     onClick={() => handleShareImage(lightboxItem)}
                     className="px-3.5 py-2 rounded-xl border border-amber-400/35 bg-white/10 hover:bg-white/15 text-amber-100 text-xs font-serif font-bold inline-flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap"
                   >
-                    <Share2 className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                    <span>{language === 'pb' ? 'ਸਾਂਝਾ ਕਰੋ' : language === 'en' ? 'Share' : 'शेयर करें'}</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>,
+ <Share2 className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+ <span>{language === 'pb' ? 'ਸਾਂਝਾ ਕਰੋ' : language === 'en' ? 'Share' : 'शेयर करें'}</span>
+ </button>
+ </div>
+ </div>
+ </div>
+ </div>,
           document.body
         )}
-    </div>
+ </div>
   );
 };

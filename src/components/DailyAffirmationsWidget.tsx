@@ -187,18 +187,18 @@ export const DailyAffirmationsWidget: React.FC<DailyAffirmationsWidgetProps> = (
         : 'सौजन्य: साहेब वर्ल्ड (Saheb World)';
     const footer =
       language === 'pb'
-        ? '।। ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ।। 🙏'
+        ? '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥'
         : language === 'en'
-        ? '|| Saheb Bandagi Saheb || 🙏'
-        : '।। साहेब बंदगी साहेब ।। 🙏';
+        ? '॥ Saheb Bandagi Saheb ॥'
+        : '॥ साहेब बंदगी साहेब ॥';
 
     return (
-      `${header}\n\n` +
-      `✨ ${label} • ${categoryLabel}\n` +
-      `"${text}"\n\n` +
+ `${header}\n\n` +
+ `✨ ${label} • ${categoryLabel}\n` +
+ `"${text}"\n\n` +
       (explanation ? `🌿 ${bhavarthLabel} ${explanation}\n\n` : '') +
-      `${courtesy}\n` +
-      `${footer}`
+ `${courtesy}\n` +
+ `${footer}`
     );
   };
 
@@ -283,7 +283,7 @@ export const DailyAffirmationsWidget: React.FC<DailyAffirmationsWidgetProps> = (
   };
 
   return (
-    <motion.div
+ <motion.div
       id="daily-affirmations-widget"
       initial={{ opacity: 0, y: 22, scale: 0.99 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -296,50 +296,50 @@ export const DailyAffirmationsWidget: React.FC<DailyAffirmationsWidgetProps> = (
       className="rounded-3xl border-2 p-5 sm:p-7 shadow-xl space-y-4 relative overflow-hidden transition-all group"
     >
       {/* Decorative Aura */}
-      <div
+ <div
         className="absolute -right-10 -bottom-10 w-44 h-44 rounded-full blur-2xl opacity-15 pointer-events-none"
         style={{ backgroundColor: theme.accentGold }}
       />
-      <div
+ <div
         className="absolute -left-10 -top-10 w-44 h-44 rounded-full blur-2xl opacity-10 pointer-events-none"
         style={{ backgroundColor: '#10B981' }}
       />
 
       {/* Widget Header */}
-      <div
+ <div
         className="flex flex-wrap items-center justify-between gap-3 border-b pb-3.5"
         style={{ borderColor: theme.cardBorder }}
       >
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div
+ <div className="flex items-center gap-2.5 min-w-0">
+ <div
             style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold }}
             className="w-10 h-10 rounded-2xl border flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-2xs shrink-0"
           >
-            <Sun className="w-5 h-5 animate-pulse text-amber-600" />
-          </div>
-          <div className="min-w-0">
-            <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="font-serif font-black text-base sm:text-lg" style={{ color: theme.sacredMaroon }}>
+ <Sun className="w-5 h-5 animate-pulse text-amber-600" />
+ </div>
+ <div className="min-w-0">
+ <div className="flex items-center gap-2 flex-wrap">
+ <h3 className="font-serif font-black text-base sm:text-lg" style={{ color: theme.sacredMaroon }}>
                 {language === 'pb'
                   ? 'ਨਿਤਨੇਮ ਸਤਿ ਬਚਨ ਸੰਕਲਪ'
                   : language === 'en'
                   ? 'Daily Sacred Affirmations'
                   : 'नित्य पावन संकल्प एवं आत्म-बल'}
-              </h3>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30">
+ </h3>
+ <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30">
                 {language === 'pb' ? 'ਸਤਿ ਬਚਨ' : language === 'en' ? 'Affirmation' : 'सत्य वचन'}
-              </span>
-            </div>
-            <p className="text-xs font-serif font-bold truncate" style={{ color: theme.textSecondary }}>
+ </span>
+ </div>
+ <p className="text-xs font-serif font-bold truncate" style={{ color: theme.textSecondary }}>
               {categoryLabel}
-            </p>
-          </div>
-        </div>
+ </p>
+ </div>
+ </div>
 
         {/* Action Controls Toolbar */}
-        <div className="flex items-center gap-1.5 shrink-0">
+ <div className="flex items-center gap-1.5 shrink-0">
           {/* Listen Button */}
-          <button
+ <button
             type="button"
             onClick={handleToggleAudio}
             style={{
@@ -351,24 +351,24 @@ export const DailyAffirmationsWidget: React.FC<DailyAffirmationsWidgetProps> = (
             title={isPlayingAudio ? 'Stop Audio' : 'Listen Affirmation'}
           >
             {isPlayingAudio ? (
-              <>
-                <VolumeX className="w-4 h-4 animate-pulse" />
-                <span className="text-[11px] hidden sm:inline">
+ <>
+ <VolumeX className="w-4 h-4 animate-pulse" />
+ <span className="text-[11px] hidden sm:inline">
                   {language === 'pb' ? 'ਰੋਕੋ' : language === 'en' ? 'Stop' : 'रोकें'}
-                </span>
-              </>
+ </span>
+ </>
             ) : (
-              <>
-                <Volume2 className="w-4 h-4 text-emerald-600" />
-                <span className="text-[11px] hidden sm:inline">
+ <>
+ <Volume2 className="w-4 h-4 text-emerald-600" />
+ <span className="text-[11px] hidden sm:inline">
                   {language === 'pb' ? 'ਸੁਣੋ' : language === 'en' ? 'Listen' : 'सुनें'}
-                </span>
-              </>
+ </span>
+ </>
             )}
-          </button>
+ </button>
 
           {/* Shuffle Button */}
-          <button
+ <button
             type="button"
             onClick={handleShuffle}
             disabled={isShuffling}
@@ -386,14 +386,14 @@ export const DailyAffirmationsWidget: React.FC<DailyAffirmationsWidgetProps> = (
                 : 'नया संकल्प देखें'
             }
           >
-            <RotateCw className={`w-4 h-4 text-amber-600 ${isShuffling ? 'animate-spin' : ''}`} />
-            <span className="text-[11px] hidden sm:inline">
+ <RotateCw className={`w-4 h-4 text-amber-600 ${isShuffling ? 'animate-spin' : ''}`} />
+ <span className="text-[11px] hidden sm:inline">
               {language === 'pb' ? 'ਬਦਲੋ' : language === 'en' ? 'Shuffle' : 'बदलें'}
-            </span>
-          </button>
+ </span>
+ </button>
 
           {/* Copy Button */}
-          <button
+ <button
             type="button"
             onClick={handleCopy}
             style={{
@@ -411,24 +411,24 @@ export const DailyAffirmationsWidget: React.FC<DailyAffirmationsWidgetProps> = (
             }
           >
             {isCopied ? (
-              <>
-                <Check className="w-4 h-4" />
-                <span className="text-[11px]">
+ <>
+ <Check className="w-4 h-4" />
+ <span className="text-[11px]">
                   {language === 'pb' ? 'ਕਾਪੀ ਹੋ ਗਿਆ' : language === 'en' ? 'Copied' : 'कॉपी हुआ'}
-                </span>
-              </>
+ </span>
+ </>
             ) : (
-              <>
-                <Copy className="w-4 h-4 text-emerald-600" />
-                <span className="text-[11px] hidden sm:inline">
+ <>
+ <Copy className="w-4 h-4 text-emerald-600" />
+ <span className="text-[11px] hidden sm:inline">
                   {language === 'pb' ? 'ਕਾਪੀ' : language === 'en' ? 'Copy' : 'कॉपी'}
-                </span>
-              </>
+ </span>
+ </>
             )}
-          </button>
+ </button>
 
           {/* Share Button */}
-          <button
+ <button
             type="button"
             onClick={handleShare}
             style={{
@@ -445,17 +445,17 @@ export const DailyAffirmationsWidget: React.FC<DailyAffirmationsWidgetProps> = (
                 : 'शेयर करें'
             }
           >
-            <Share2 className="w-4 h-4" />
-            <span className="text-[11px]">
+ <Share2 className="w-4 h-4" />
+ <span className="text-[11px]">
               {language === 'pb' ? 'ਸ਼ੇਅਰ' : language === 'en' ? 'Share' : 'शेयर'}
-            </span>
-          </button>
-        </div>
-      </div>
+ </span>
+ </button>
+ </div>
+ </div>
 
       {/* Main Affirmation Card */}
-      <AnimatePresence mode="wait">
-        <motion.div
+ <AnimatePresence mode="wait">
+ <motion.div
           key={currentAffirmation.id}
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -464,7 +464,7 @@ export const DailyAffirmationsWidget: React.FC<DailyAffirmationsWidgetProps> = (
           style={{ backgroundColor: theme.bgSecondary, borderColor: theme.borderOrnament }}
           className="rounded-2xl border p-4 sm:p-6 space-y-3.5 text-center relative"
         >
-          <span
+ <span
             style={{ color: theme.accentGold }}
             className="text-[11px] uppercase tracking-widest font-black block font-serif"
           >
@@ -473,43 +473,43 @@ export const DailyAffirmationsWidget: React.FC<DailyAffirmationsWidgetProps> = (
               : language === 'en'
               ? '|| Satguru Kabir Sacred Affirmation ||'
               : '।। सतगुरु कबीर पावन संकल्प ।।'}
-          </span>
+ </span>
 
-          <p
+ <p
             style={{ color: theme.sacredMaroon }}
             className="font-serif font-black text-base sm:text-xl md:text-2xl leading-relaxed tracking-wide"
           >
-            "{currentAffirmation.text[language] || currentAffirmation.text.hi}"
-          </p>
+ "{currentAffirmation.text[language] || currentAffirmation.text.hi}"
+ </p>
 
           {currentAffirmation.explanation && (
-            <div style={{ borderColor: theme.cardBorder }} className="pt-3 mt-3 border-t text-left">
-              <div className="flex items-start gap-2">
-                <span className="text-xs font-black text-emerald-600 shrink-0 mt-0.5">
+ <div style={{ borderColor: theme.cardBorder }} className="pt-3 mt-3 border-t text-left">
+ <div className="flex items-start gap-2">
+ <span className="text-xs font-black text-emerald-600 shrink-0 mt-0.5">
                   {language === 'pb'
                     ? 'ਆਤਮਿਕ ਸੇਧ:'
                     : language === 'en'
                     ? 'Spiritual Insight:'
                     : 'आत्मिक प्रेरणा:'}
-                </span>
-                <p
+ </span>
+ <p
                   className="text-xs sm:text-sm leading-relaxed opacity-90 font-serif"
                   style={{ color: theme.textSecondary }}
                 >
                   {currentAffirmation.explanation[language] || currentAffirmation.explanation.hi}
-                </p>
-              </div>
-            </div>
+ </p>
+ </div>
+ </div>
           )}
-        </motion.div>
-      </AnimatePresence>
+ </motion.div>
+ </AnimatePresence>
 
       {/* Daily Vow Completion Check-Button & Streak Counter */}
-      <div
+ <div
         style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
         className="flex flex-wrap items-center justify-between gap-2.5 p-3 rounded-2xl border"
       >
-        <button
+ <button
           id="daily-vow-complete-btn"
           type="button"
           onClick={handleToggleDailyVow}
@@ -520,8 +520,8 @@ export const DailyAffirmationsWidget: React.FC<DailyAffirmationsWidgetProps> = (
           }}
           className="px-3.5 py-2 rounded-xl border text-xs font-bold font-serif flex items-center gap-1.5 transition hover:scale-[1.02] active:scale-95 cursor-pointer shadow-sm"
         >
-          <CheckCircle2 className="w-4 h-4 shrink-0" />
-          <span>
+ <CheckCircle2 className="w-4 h-4 shrink-0" />
+ <span>
             {isCompletedToday
               ? language === 'pb'
                 ? '✓ ਅੱਜ ਦਾ ਸੰਕਲਪ ਪੂਰਾ ਹੋਇਆ'
@@ -533,58 +533,58 @@ export const DailyAffirmationsWidget: React.FC<DailyAffirmationsWidgetProps> = (
               : language === 'en'
               ? 'Mark Today’s Vow Completed ✓'
               : 'आज का संकल्प पूर्ण ✓ (Mark Completed)'}
-          </span>
-        </button>
+ </span>
+ </button>
 
-        <div className="flex items-center gap-2 text-xs font-serif font-bold">
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30">
-            <Flame className="w-3.5 h-3.5 text-amber-600" />
-            <span>
+ <div className="flex items-center gap-2 text-xs font-serif font-bold">
+ <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30">
+ <Flame className="w-3.5 h-3.5 text-amber-600" />
+ <span>
               {language === 'pb'
                 ? `ਲਗਾਤਾਰ: ${vowProgress.streak} ਦਿਨ`
                 : language === 'en'
                 ? `Streak: ${vowProgress.streak}d`
                 : `संकल्प क्रम: ${vowProgress.streak} दिन`}
-            </span>
-          </span>
-        </div>
-      </div>
+ </span>
+ </span>
+ </div>
+ </div>
 
       {/* Footer Reflection Action */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs">
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-          <span className="opacity-75 font-serif" style={{ color: theme.textSecondary }}>
+ <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs">
+ <div className="flex items-center gap-2">
+ <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
+ <span className="opacity-75 font-serif" style={{ color: theme.textSecondary }}>
             {language === 'pb'
               ? 'ਹਰ ਸੁਆਸ ਨਾਲ ਸ਼ਾਂਤੀ ਅਤੇ ਸਤਯਨਾਮ ਦਾ ਅਹਿਸਾਸ ਕਰੋ'
               : language === 'en'
               ? 'Affirm divine peace with each conscious breath'
               : 'प्रत्येक श्वास के साथ सत्य व शांति का अनुभव करें'}
-          </span>
-        </div>
+ </span>
+ </div>
 
         {onOpenDiaryWithVerse && (
-          <button
+ <button
             type="button"
             onClick={handleReflectInJournal}
             style={{ color: theme.accentGold }}
             className="font-bold flex items-center gap-1.5 hover:underline cursor-pointer"
           >
-            <Feather className="w-3.5 h-3.5" />
-            <span>
+ <Feather className="w-3.5 h-3.5" />
+ <span>
               {language === 'pb'
                 ? 'ਡਾਇਰੀ ਵਿੱਚ ਦਰਜ ਕਰੋ'
                 : language === 'en'
                 ? 'Reflect in Journal'
                 : 'डायरी में चिंतन लिखें'}
-            </span>
-          </button>
+ </span>
+ </button>
         )}
-      </div>
+ </div>
 
       {/* Share Toast */}
       {shareToast && (
-        <div
+ <div
           style={{
             backgroundColor: theme.stepActiveBg,
             borderColor: theme.accentGold,
@@ -593,8 +593,8 @@ export const DailyAffirmationsWidget: React.FC<DailyAffirmationsWidgetProps> = (
           className="p-2.5 rounded-xl border text-center text-xs font-bold animate-fadeIn shadow-md"
         >
           {shareToast}
-        </div>
+ </div>
       )}
-    </motion.div>
+ </motion.div>
   );
 };

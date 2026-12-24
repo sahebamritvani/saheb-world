@@ -15,16 +15,16 @@ export const SANTO_SHABDAI_SHABD_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'संतो शब्दई शब्द बखाना ॥ टेक ॥',
-        'शब्द फांस फँसा सब कोई, शब्द नहीं पहचाना ॥'
+ 'संतो शब्दई शब्द बखाना ॥ टेक ॥',
+ 'शब्द फांस फँसा सब कोई, शब्द नहीं पहचाना ॥'
       ],
       pb: [
-        'ਸੰਤੋ ਸ਼ਬਦਈ ਸ਼ਬਦ ਬਖਾਨਾ ॥ ਟੇਕ ॥',
-        'ਸ਼ਬਦ ਫਾਂਸ ਫੰਸਾ ਸਬ ਕੋਈ, ਸ਼ਬਦ ਨਹੀ ਪਹਚਾਨਾ ॥'
+ 'ਸੰਤੋ ਸ਼ਬਦਈ ਸ਼ਬਦ ਬਖਾਨਾ ॥ ਟੇਕ ॥',
+ 'ਸ਼ਬਦ ਫਾਂਸ ਫੰਸਾ ਸਬ ਕੋਈ, ਸ਼ਬਦ ਨਹੀ ਪਹਚਾਨਾ ॥'
       ],
       en: [
-        'Santo shabdai shabd bakhana. || Refrain ||',
-        'Shabd phaans phansa sab koi, shabd nahi pehchana.'
+ 'Santo shabdai shabd bakhana. || Refrain ||',
+ 'Shabd phaans phansa sab koi, shabd nahi pehchana.'
       ]
     },
     bhavarth: {
@@ -43,16 +43,16 @@ export const SANTO_SHABDAI_SHABD_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'प्रथमहिं ब्रह्म स्वं इच्छा ते, पाँचै शब्द उचारा ।',
-        'सोहं, निरंजन, रंरकार, शक्ति और ओंकारा ॥ १ ॥'
+ 'प्रथमहिं ब्रह्म स्वं इच्छा ते, पाँचै शब्द उचारा ।',
+ 'सोहं, निरंजन, रंरकार, शक्ति और ओंकारा ॥ १ ॥'
       ],
       pb: [
-        'ਪ੍ਰਥਮਹਿਂ ਬ੍ਰਹ੍ਮ ਸ੍ਵੰ ਇੱਛਾ ਤੇ, ਪਾਂਚੈ ਸ਼ਬਦ ਉਚਾਰਾ ।',
-        'ਸੋਹੰ, ਨਿਰੰਜਨ, ਰੰਰਕਾਰ, ਸ਼ਕਤਿ ਅੌਰ ਓੰਕਾਰਾ ॥ ੧ ॥'
+ 'ਪ੍ਰਥਮਹਿਂ ਬ੍ਰਹ੍ਮ ਸ੍ਵੰ ਇੱਛਾ ਤੇ, ਪਾਂਚੈ ਸ਼ਬਦ ਉਚਾਰਾ ।',
+ 'ਸੋਹੰ, ਨਿਰੰਜਨ, ਰੰਰਕਾਰ, ਸ਼ਕਤਿ ਅੌਰ ਓੰਕਾਰਾ ॥ ੧ ॥'
       ],
       en: [
-        'Prathamahin brahm swan ichha te, paanchai shabd uchaara.',
-        'Soham, niranjan, rarankaar, shakti aur omkaara. ||1||'
+ 'Prathamahin brahm swan ichha te, paanchai shabd uchaara.',
+ 'Soham, niranjan, rarankaar, shakti aur omkaara. ||1||'
       ]
     },
     bhavarth: {
@@ -71,16 +71,16 @@ export const SANTO_SHABDAI_SHABD_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'पाँचै तत्व प्रकृति तीनों, गुण उपजाया ।',
-        'लोक द्वीप चारों खान, चौरासी लख बनाया ॥ २ ॥'
+ 'पाँचै तत्व प्रकृति तीनों, गुण उपजाया ।',
+ 'लोक द्वीप चारों खान, चौरासी लख बनाया ॥ २ ॥'
       ],
       pb: [
-        'ਪਾਂਚੈ ਤਤ੍ਵ ਪ੍ਰਕ੍ਰਿਤਿ ਤੀਨੋਂ, ਗੁਣ ਉਪਜਾਯਾ ।',
-        'ਲੋਕ ਦ੍ਵੀਪ ਚਾਰੋਂ ਖਾਨ, ਚੌਰਾਸੀ ਲਖ ਬਨਾਯਾ ॥ ੨ ॥'
+ 'ਪਾਂਚੈ ਤਤ੍ਵ ਪ੍ਰਕ੍ਰਿਤਿ ਤੀਨੋਂ, ਗੁਣ ਉਪਜਾਯਾ ।',
+ 'ਲੋਕ ਦ੍ਵੀਪ ਚਾਰੋਂ ਖਾਨ, ਚੌਰਾਸੀ ਲਖ ਬਨਾਯਾ ॥ ੨ ॥'
       ],
       en: [
-        'Paanchai tatwa prakriti teenon, gun upjaaya.',
-        'Lok deep chaaron khaan, chaurasi lakh banaaya. ||2||'
+ 'Paanchai tatwa prakriti teenon, gun upjaaya.',
+ 'Lok deep chaaron khaan, chaurasi lakh banaaya. ||2||'
       ]
     },
     bhavarth: {
@@ -99,16 +99,16 @@ export const SANTO_SHABDAI_SHABD_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'शब्दइ काल कलंदर कहिये, शब्दइ भर्म भुलाया ।',
-        'पाँच शब्द की आशा में, सर्वस मूल गंवाया ॥ ३ ॥'
+ 'शब्दइ काल कलंदर कहिये, शब्दइ भर्म भुलाया ।',
+ 'पाँच शब्द की आशा में, सर्वस मूल गंवाया ॥ ३ ॥'
       ],
       pb: [
-        'ਸ਼ਬਦਈ ਕਾਲ ਕਲੰਦਰ ਕਹਿਯੇ, ਸ਼ਬਦਈ ਭਰਮ ਭੁਲਾਯਾ ।',
-        'ਪਾਂਚ ਸ਼ਬਦ ਕੀ ਆਸ਼ਾ ਮੇਂ, ਸਰਵਸ ਮੂਲ ਗੰਵਾਯਾ ॥ ੩ ॥'
+ 'ਸ਼ਬਦਈ ਕਾਲ ਕਲੰਦਰ ਕਹਿਯੇ, ਸ਼ਬਦਈ ਭਰਮ ਭੁਲਾਯਾ ।',
+ 'ਪਾਂਚ ਸ਼ਬਦ ਕੀ ਆਸ਼ਾ ਮੇਂ, ਸਰਵਸ ਮੂਲ ਗੰਵਾਯਾ ॥ ੩ ॥'
       ],
       en: [
-        'Shabdai kaal kalandar kahiye, shabdai bharm bhulaaya.',
-        'Paanch shabd ki aasha mein, sarvas mool ganwaaya. ||3||'
+ 'Shabdai kaal kalandar kahiye, shabdai bharm bhulaaya.',
+ 'Paanch shabd ki aasha mein, sarvas mool ganwaaya. ||3||'
       ]
     },
     bhavarth: {
@@ -127,16 +127,16 @@ export const SANTO_SHABDAI_SHABD_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'शब्दइ ब्रह्म प्रकाश मेंट के, बैठे मूंदे द्वारा ।',
-        'शब्दइ निरगुण शब्दइ सरगुण, शब्दइ वेद पुकारा ॥ ४ ॥'
+ 'शब्दइ ब्रह्म प्रकाश मेंट के, बैठे मूंदे द्वारा ।',
+ 'शब्दइ निरगुण शब्दइ सरगुण, शब्दइ वेद पुकारा ॥ ४ ॥'
       ],
       pb: [
-        'ਸ਼ਬਦਈ ਬ੍ਰਹ੍ਮ ਪ੍ਰਕਾਸ਼ ਮੈਂਟ ਕੇ, ਬੈਠੇ ਮੂੰਦੇ ਦ੍ਵਾਰਾ ।',
-        'ਸ਼ਬਦਈ ਨਿਰਗੁਣ ਸ਼ਬਦਈ ਸਰਗੁਣ, ਸ਼ਬਦਈ ਵੇਦ ਪੁਕਾਰਾ ॥ ੪ ॥'
+ 'ਸ਼ਬਦਈ ਬ੍ਰਹ੍ਮ ਪ੍ਰਕਾਸ਼ ਮੈਂਟ ਕੇ, ਬੈਠੇ ਮੂੰਦੇ ਦ੍ਵਾਰਾ ।',
+ 'ਸ਼ਬਦਈ ਨਿਰਗੁਣ ਸ਼ਬਦਈ ਸਰਗੁਣ, ਸ਼ਬਦਈ ਵੇਦ ਪੁਕਾਰਾ ॥ ੪ ॥'
       ],
       en: [
-        'Shabdai brahm prakaash ment ke, baithe moonde dwaara.',
-        'Shabdai nirgun shabdai saragun, shabdai ved pukaara. ||4||'
+ 'Shabdai brahm prakaash ment ke, baithe moonde dwaara.',
+ 'Shabdai nirgun shabdai saragun, shabdai ved pukaara. ||4||'
       ]
     },
     bhavarth: {
@@ -155,16 +155,16 @@ export const SANTO_SHABDAI_SHABD_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'शुद्ध ब्रह्म काया के भीतर, बैठ करे स्थाना ।',
-        'ज्ञानी योगी पंडित औ सिद्ध, शब्द में उरझाना ॥ ५ ॥'
+ 'शुद्ध ब्रह्म काया के भीतर, बैठ करे स्थाना ।',
+ 'ज्ञानी योगी पंडित औ सिद्ध, शब्द में उरझाना ॥ ५ ॥'
       ],
       pb: [
-        'ਸ਼ੁੱਧ ਬ੍ਰਹ੍ਮ ਕਾਯਾ ਕੇ ਭੀਤਰ, ਬੈਠ ਕਰੇ ਸ੍ਥਾਨਾ ।',
-        'ਗਿਆਨੀ ਯੋਗੀ ਪੰਡਿਤ ਅੌ ਸਿੱਧ, ਸ਼ਬਦ ਮੇਂ ਉਰਝਾਨਾ ॥ ੫ ॥'
+ 'ਸ਼ੁੱਧ ਬ੍ਰਹ੍ਮ ਕਾਯਾ ਕੇ ਭੀਤਰ, ਬੈਠ ਕਰੇ ਸ੍ਥਾਨਾ ।',
+ 'ਗਿਆਨੀ ਯੋਗੀ ਪੰਡਿਤ ਅੌ ਸਿੱਧ, ਸ਼ਬਦ ਮੇਂ ਉਰਝਾਨਾ ॥ ੫ ॥'
       ],
       en: [
-        'Shuddh brahm kaaya ke bheetar, baith kare sthaana.',
-        'Gyaani yogi pandit au siddh, shabd mein urjhaana. ||5||'
+ 'Shuddh brahm kaaya ke bheetar, baith kare sthaana.',
+ 'Gyaani yogi pandit au siddh, shabd mein urjhaana. ||5||'
       ]
     },
     bhavarth: {
@@ -183,16 +183,16 @@ export const SANTO_SHABDAI_SHABD_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'पाँचइ शब्द पाँच हैं मुद्रा, काया बीच ठिकाना ।',
-        'जो जिहसंक आराधन करता, सो तिहि करत बखाना ॥ ६ ॥'
+ 'पाँचइ शब्द पाँच हैं मुद्रा, काया बीच ठिकाना ।',
+ 'जो जिहसंक आराधन करता, सो तिहि करत बखाना ॥ ६ ॥'
       ],
       pb: [
-        'ਪਾਂਚੈ ਸ਼ਬਦ ਪਾਂਚ ਹੈਂ ਮੁਦ੍ਰਾ, ਕਾਯਾ ਬੀਚ ਠਿਕਾਨਾ ।',
-        'ਜੋ ਜਿਹਸੰਕ ਆਰਾਧਨ ਕਰਤਾ, ਸੋ ਤਿਹਿ ਕਰਤ ਬਖਾਨਾ ॥ ੬ ॥'
+ 'ਪਾਂਚੈ ਸ਼ਬਦ ਪਾਂਚ ਹੈਂ ਮੁਦ੍ਰਾ, ਕਾਯਾ ਬੀਚ ਠਿਕਾਨਾ ।',
+ 'ਜੋ ਜਿਹਸੰਕ ਆਰਾਧਨ ਕਰਤਾ, ਸੋ ਤਿਹਿ ਕਰਤ ਬਖਾਨਾ ॥ ੬ ॥'
       ],
       en: [
-        'Paanchai shabd paanch hain mudra, kaaya beech thikaana.',
-        'Jo jihsank aaraadhan karta, so tihi karat bakhana. ||6||'
+ 'Paanchai shabd paanch hain mudra, kaaya beech thikaana.',
+ 'Jo jihsank aaraadhan karta, so tihi karat bakhana. ||6||'
       ]
     },
     bhavarth: {
@@ -211,16 +211,16 @@ export const SANTO_SHABDAI_SHABD_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'शब्द निरंजन चांचरी मुद्रा, है नैनन के माँही ।',
-        'ताको जाने गोरख योगी, महा तेज तप माँही ॥ ७ ॥'
+ 'शब्द निरंजन चांचरी मुद्रा, है नैनन के माँही ।',
+ 'ताको जाने गोरख योगी, महा तेज तप माँही ॥ ७ ॥'
       ],
       pb: [
-        'ਸ਼ਬਦ ਨਿਰੰਜਨ ਚਾਂਚਰੀ ਮੁਦ੍ਰਾ, ਹੈ ਨੈਨਨ ਕੇ ਮਾਂਹੀ ।',
-        'ਤਾਕੋ ਜਾਣੇ ਗੋਰਖ ਯੋਗੀ, ਮਹਾ ਤੇਜ ਤਪ ਮਾਂਹੀ ॥ ੭ ॥'
+ 'ਸ਼ਬਦ ਨਿਰੰਜਨ ਚਾਂਚਰੀ ਮੁਦ੍ਰਾ, ਹੈ ਨੈਨਨ ਕੇ ਮਾਂਹੀ ।',
+ 'ਤਾਕੋ ਜਾਣੇ ਗੋਰਖ ਯੋਗੀ, ਮਹਾ ਤੇਜ ਤਪ ਮਾਂਹੀ ॥ ੭ ॥'
       ],
       en: [
-        'Shabd niranjan chaanchari mudra, hai nainan ke maanhi.',
-        'Taako jaane gorakh yogi, maha tej tap maanhi. ||7||'
+ 'Shabd niranjan chaanchari mudra, hai nainan ke maanhi.',
+ 'Taako jaane gorakh yogi, maha tej tap maanhi. ||7||'
       ]
     },
     bhavarth: {
@@ -239,16 +239,16 @@ export const SANTO_SHABDAI_SHABD_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'शब्द ओंकार भूचरी मुद्रा, त्रिकुटी है स्थाना ।',
-        'व्यास देव ताहि पहिचाना, चांद सूर्य तिहि जाना ॥ ८ ॥'
+ 'शब्द ओंकार भूचरी मुद्रा, त्रिकुटी है स्थाना ।',
+ 'व्यास देव ताहि पहिचाना, चांद सूर्य तिहि जाना ॥ ८ ॥'
       ],
       pb: [
-        'ਸ਼ਬਦ ਓੰਕਾਰ ਭੂਚਰੀ ਮੁਦ੍ਰਾ, ਤ੍ਰਿਕੁਟੀ ਹੈ ਸ੍ਥਾਨਾ ।',
-        'ਵ੍ਯਾਸ ਦੇਵ ਤਾਹਿ ਪਹਿਚਾਨਾ, ਚਾਂਦ ਸੂਰ੍ਯ ਤਿਹਿ ਜਾਣਾ ॥ ੮ ॥'
+ 'ਸ਼ਬਦ ਓੰਕਾਰ ਭੂਚਰੀ ਮੁਦ੍ਰਾ, ਤ੍ਰਿਕੁਟੀ ਹੈ ਸ੍ਥਾਨਾ ।',
+ 'ਵ੍ਯਾਸ ਦੇਵ ਤਾਹਿ ਪਹਿਚਾਨਾ, ਚਾਂਦ ਸੂਰ੍ਯ ਤਿਹਿ ਜਾਣਾ ॥ ੮ ॥'
       ],
       en: [
-        'Shabd omkaar bhoochari mudra, trikuti hai sthaana.',
-        'Vyaas dev taahi pehchaana, chaand soorya tihi jaana. ||8||'
+ 'Shabd omkaar bhoochari mudra, trikuti hai sthaana.',
+ 'Vyaas dev taahi pehchaana, chaand soorya tihi jaana. ||8||'
       ]
     },
     bhavarth: {
@@ -267,16 +267,16 @@ export const SANTO_SHABDAI_SHABD_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'सोहं शब्द अगोचरी मुद्रा, भंवर गुफा स्थाना ।',
-        'शुकदेव मुनी ताहि पहिचाना, सुन अनहद को काना ॥ ९ ॥'
+ 'सोहं शब्द अगोचरी मुद्रा, भंवर गुफा स्थाना ।',
+ 'शुकदेव मुनी ताहि पहिचाना, सुन अनहद को काना ॥ ९ ॥'
       ],
       pb: [
-        'ਸੋਹੰ ਸ਼ਬਦ ਅਗੋਚਰੀ ਮੁਦ੍ਰਾ, ਭੰਵਰ ਗੁਫਾ ਸ੍ਥਾਨਾ ।',
-        'ਸ਼ੁਕਦੇਵ ਮੁਨੀ ਤਾਹਿ ਪਹਿਚਾਨਾ, ਸੁਨ ਅਨਹਦ ਕੋ ਕਾਨਾ ॥ ੯ ॥'
+ 'ਸੋਹੰ ਸ਼ਬਦ ਅਗੋਚਰੀ ਮੁਦ੍ਰਾ, ਭੰਵਰ ਗੁਫਾ ਸ੍ਥਾਨਾ ।',
+ 'ਸ਼ੁਕਦੇਵ ਮੁਨੀ ਤਾਹਿ ਪਹਿਚਾਨਾ, ਸੁਨ ਅਨਹਦ ਕੋ ਕਾਨਾ ॥ ੯ ॥'
       ],
       en: [
-        'Soham shabd agochari mudra, bhanwar gupha sthaana.',
-        'Shukdev muni taahi pehchaana, sun anhad ko kaana. ||9||'
+ 'Soham shabd agochari mudra, bhanwar gupha sthaana.',
+ 'Shukdev muni taahi pehchaana, sun anhad ko kaana. ||9||'
       ]
     },
     bhavarth: {
@@ -295,16 +295,16 @@ export const SANTO_SHABDAI_SHABD_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'शब्द रंरकार खेचरी मुद्रा, दसवें द्वार ठिकाना ।',
-        'ब्रह्मा विष्णु महेश आदि लो, रंरकार पहिचाना ॥ १० ॥'
+ 'शब्द रंरकार खेचरी मुद्रा, दसवें द्वार ठिकाना ।',
+ 'ब्रह्मा विष्णु महेश आदि लो, रंरकार पहिचाना ॥ १० ॥'
       ],
       pb: [
-        'ਸ਼ਬਦ ਰੰਰਕਾਰ ਖੇਚਰੀ ਮੁਦ੍ਰਾ, ਦਸਵੇਂ ਦ੍ਵਾਰ ਠਿਕਾਨਾ ।',
-        'ਬ੍ਰਹ੍ਮਾ ਵਿਸ਼੍ਣੁ ਮਹੇਸ਼ ਆਦਿ ਲੋ, ਰੰਰਕਾਰ ਪਹਿਚਾਨਾ ॥ ੧੦ ॥'
+ 'ਸ਼ਬਦ ਰੰਰਕਾਰ ਖੇਚਰੀ ਮੁਦ੍ਰਾ, ਦਸਵੇਂ ਦ੍ਵਾਰ ਠਿਕਾਨਾ ।',
+ 'ਬ੍ਰਹ੍ਮਾ ਵਿਸ਼੍ਣੁ ਮਹੇਸ਼ ਆਦਿ ਲੋ, ਰੰਰਕਾਰ ਪਹਿਚਾਨਾ ॥ ੧੦ ॥'
       ],
       en: [
-        'Shabd rarankaar khechari mudra, daswen dwaar thikaana.',
-        'Brahma vishnu mahesh aadi lo, rarankaar pehchaana. ||10||'
+ 'Shabd rarankaar khechari mudra, daswen dwaar thikaana.',
+ 'Brahma vishnu mahesh aadi lo, rarankaar pehchaana. ||10||'
       ]
     },
     bhavarth: {
@@ -323,16 +323,16 @@ export const SANTO_SHABDAI_SHABD_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'शक्ति शब्द ध्यान उनमुनी मुद्रा, बसे आकाश सनेही ।',
-        'झिलमिल झिलमिल जोत दिखावे, जाने जनक विदेही ॥ ११ ॥'
+ 'शक्ति शब्द ध्यान उनमुनी मुद्रा, बसे आकाश सनेही ।',
+ 'झिलमिल झिलमिल जोत दिखावे, जाने जनक विदेही ॥ ११ ॥'
       ],
       pb: [
-        'ਸ਼ਕਤਿ ਸ਼ਬਦ ਧ੍ਯਾਨ ਉਨਮੁਨੀ ਮੁਦ੍ਰਾ, ਬਸੇ ਆਕਾਸ਼ ਸਨੇਹੀ ।',
-        'ਝਿਲਮਿਲ ਝਿਲਮਿਲ ਜੋਤ ਦਿਖਾਵੇ, ਜਾਣੇ ਜਨਕ ਵਿਦੇਹੀ ॥ ੧੧ ॥'
+ 'ਸ਼ਕਤਿ ਸ਼ਬਦ ਧ੍ਯਾਨ ਉਨਮੁਨੀ ਮੁਦ੍ਰਾ, ਬਸੇ ਆਕਾਸ਼ ਸਨੇਹੀ ।',
+ 'ਝਿਲਮਿਲ ਝਿਲਮਿਲ ਜੋਤ ਦਿਖਾਵੇ, ਜਾਣੇ ਜਨਕ ਵਿਦੇਹੀ ॥ ੧੧ ॥'
       ],
       en: [
-        'Shakti shabd dhyaan unmuni mudra, base aakaash snehi.',
-        'Jhilmil jhilmil jot dikhaave, jaane janak videhi. ||11||'
+ 'Shakti shabd dhyaan unmuni mudra, base aakaash snehi.',
+ 'Jhilmil jhilmil jot dikhaave, jaane janak videhi. ||11||'
       ]
     },
     bhavarth: {
@@ -351,16 +351,16 @@ export const SANTO_SHABDAI_SHABD_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'पाँच शब्द पाँच हैं मुद्रा, सो निश्चय कर जाना ।',
-        'आगे पुरुष पुरान निःअक्षर, तिनकी खबर न जाना ॥ १२ ॥'
+ 'पाँच शब्द पाँच हैं मुद्रा, सो निश्चय कर जाना ।',
+ 'आगे पुरुष पुरान निःअक्षर, तिनकी खबर न जाना ॥ १२ ॥'
       ],
       pb: [
-        'ਪਾਂਚ ਸ਼ਬਦ ਪਾਂਚ ਹੈਂ ਮੁਦ੍ਰਾ, ਸੋ ਨਿਸ਼੍ਚਯ ਕਰ ਜਾਨਾ ।',
-        'ਆਗੇ ਪੁਰੁਸ਼ ਪੁਰਾਨ ਨਿਃਅਕਸ਼ਰ, ਤਿਨਕੀ ਖਬਰ ਨ ਜਾਨਾ ॥ ੧੨ ॥'
+ 'ਪਾਂਚ ਸ਼ਬਦ ਪਾਂਚ ਹੈਂ ਮੁਦ੍ਰਾ, ਸੋ ਨਿਸ਼੍ਚਯ ਕਰ ਜਾਨਾ ।',
+ 'ਆਗੇ ਪੁਰੁਸ਼ ਪੁਰਾਨ ਨਿਃਅਕਸ਼ਰ, ਤਿਨਕੀ ਖਬਰ ਨ ਜਾਨਾ ॥ ੧੨ ॥'
       ],
       en: [
-        'Paanch shabd paanch hain mudra, so nishchay kar jaana.',
-        'Aage purush puraan nih-akshar, tinki khabar na jaana. ||12||'
+ 'Paanch shabd paanch hain mudra, so nishchay kar jaana.',
+ 'Aage purush puraan nih-akshar, tinki khabar na jaana. ||12||'
       ]
     },
     bhavarth: {
@@ -379,16 +379,16 @@ export const SANTO_SHABDAI_SHABD_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'नौ नाथ चौरासी सिद्धि लो, पाँच शब्द में अटके ।',
-        'मुद्रा साध रहे घट भीतर, फिर ओंधे मुख लटके ॥ १३ ॥'
+ 'नौ नाथ चौरासी सिद्धि लो, पाँच शब्द में अटके ।',
+ 'मुद्रा साध रहे घट भीतर, फिर ओंधे मुख लटके ॥ १३ ॥'
       ],
       pb: [
-        'ਨੌ ਨਾਥ ਚੌਰਾਸੀ ਸਿੱਧਿ ਲੋ, ਪਾਂਚ ਸ਼ਬਦ ਮੇਂ ਅਟਕੇ ।',
-        'ਮੁਦ੍ਰਾ ਸਾਧ ਰਹੇ ਘਟ ਭੀਤਰ, ਫਿਰ ਓਂਧੇ ਮੁਖ ਲਟਕੇ ॥ ੧੩ ॥'
+ 'ਨੌ ਨਾਥ ਚੌਰਾਸੀ ਸਿੱਧਿ ਲੋ, ਪਾਂਚ ਸ਼ਬਦ ਮੇਂ ਅਟਕੇ ।',
+ 'ਮੁਦ੍ਰਾ ਸਾਧ ਰਹੇ ਘਟ ਭੀਤਰ, ਫਿਰ ਓਂਧੇ ਮੁਖ ਲਟਕੇ ॥ ੧੩ ॥'
       ],
       en: [
-        'Nau naath chaurasi siddhi lo, paanch shabd mein atke.',
-        'Mudra saadh rahe ghat bheetar, phir ondhe mukh latke. ||13||'
+ 'Nau naath chaurasi siddhi lo, paanch shabd mein atke.',
+ 'Mudra saadh rahe ghat bheetar, phir ondhe mukh latke. ||13||'
       ]
     },
     bhavarth: {
@@ -407,16 +407,16 @@ export const SANTO_SHABDAI_SHABD_VERSES: GranthVerse[] = [
     type: 'pada',
     lines: {
       hi: [
-        'पाँच शब्द पाँच है मुद्रा, लोक द्वीप यमजाला ।',
-        'कहैं कबीर अक्षर के आगे, निःअक्षर उजियाला ॥ १४ ॥'
+ 'पाँच शब्द पाँच है मुद्रा, लोक द्वीप यमजाला ।',
+ 'कहैं कबीर अक्षर के आगे, निःअक्षर उजियाला ॥ १४ ॥'
       ],
       pb: [
-        'ਪਾਂਚ ਸ਼ਬਦ ਪਾਂਚ ਹੈ ਮੁਦ੍ਰਾ, ਲੋਕ ਦ੍ਵੀਪ ਯਮਜਾਲਾ ।',
-        'ਕਹੈਂ ਕਬੀਰ ਅਕਸ਼ਰ ਕੇ ਆਗੇ, ਨਿਃਅਕਸ਼ਰ ਉਜਿਯਾਲਾ ॥ ੧੪ ॥'
+ 'ਪਾਂਚ ਸ਼ਬਦ ਪਾਂਚ ਹੈ ਮੁਦ੍ਰਾ, ਲੋਕ ਦ੍ਵੀਪ ਯਮਜਾਲਾ ।',
+ 'ਕਹੈਂ ਕਬੀਰ ਅਕਸ਼ਰ ਕੇ ਆਗੇ, ਨਿਃਅਕਸ਼ਰ ਉਜਿਯਾਲਾ ॥ ੧੪ ॥'
       ],
       en: [
-        'Paanch shabd paanch hai mudra, lok deep yamjaala.',
-        'Kahain kabir akshar ke aage, nih-akshar ujiyaala. ||14||'
+ 'Paanch shabd paanch hai mudra, lok deep yamjaala.',
+ 'Kahain kabir akshar ke aage, nih-akshar ujiyaala. ||14||'
       ]
     },
     bhavarth: {

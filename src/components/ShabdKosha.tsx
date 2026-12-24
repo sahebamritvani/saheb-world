@@ -1302,9 +1302,9 @@ export const ShabdKosha: React.FC<ShabdKoshaProps> = ({
   });
 
   return (
-    <div className="max-w-5xl mx-auto p-3 sm:p-6 space-y-6">
+ <div className="max-w-5xl mx-auto p-3 sm:p-6 space-y-6">
       {/* Top Banner */}
-      <div 
+ <div 
         className="p-5 sm:p-7 rounded-3xl border shadow-md relative overflow-hidden"
         style={{ 
           backgroundColor: theme.stepActiveBg, 
@@ -1312,24 +1312,24 @@ export const ShabdKosha: React.FC<ShabdKoshaProps> = ({
         }}
       >
         {/* Navigation & Close Button Header Bar */}
-        <div className="flex items-center justify-between gap-3 pb-3 border-b border-amber-200/50 mb-3">
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-800 dark:text-amber-300">
-              <BookMarked className="w-4 h-4 text-amber-700" />
-              <span>
+ <div className="flex items-center justify-between gap-3 pb-3 border-b border-amber-200/50 mb-3">
+ <div className="flex items-center gap-2">
+ <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-800 dark:text-amber-300">
+ <BookMarked className="w-4 h-4 text-amber-700" />
+ <span>
                 {language === 'pb' ? 'ਸੰਧੁੱਕੜੀ ਸ਼ਬਦਕੋਸ਼' : language === 'en' ? 'Sacred Kabir Lexicon' : 'संधुक्कड़ी शब्दकोश'}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>
+ </span>
+ <span aria-hidden="true">·</span>
+ <span>
                 {language === 'pb' ? 'ਗੂੜ੍ਹ ਰੂਹਾਨੀ ਅਰਥ' : language === 'en' ? 'Mystical Terminology' : 'गूढ़ आध्यात्मिक अर्थ'}
-              </span>
-            </div>
-          </div>
-        </div>
+ </span>
+ </div>
+ </div>
+ </div>
 
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <h1 
+ <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+ <div className="space-y-1">
+ <h1 
               style={{ color: theme.sacredMaroon }}
               className="text-2xl sm:text-3xl font-black font-serif tracking-tight"
             >
@@ -1338,27 +1338,27 @@ export const ShabdKosha: React.FC<ShabdKoshaProps> = ({
                 : language === 'en' 
                 ? 'Satguru Kabir Shabd-Amrit Kosha (Mystical Glossary)' 
                 : 'सतगुरु कबीर शब्द-अमृत कोश (संधुक्कड़ी शब्दार्थ)'}
-            </h1>
-            <p className="text-xs sm:text-sm text-stone-700 dark:text-stone-300 max-w-xl font-medium">
+ </h1>
+ <p className="text-xs sm:text-sm text-stone-700 dark:text-stone-300 max-w-xl font-medium">
               {language === 'pb'
                 ? 'ਕਬੀਰ ਬਾਣੀ ਵਿੱਚ ਆਉਣ ਵਾਲੇ ਗੂੜ੍ਹ ਰਹੱਸਮਈ ਸ਼ਬਦਾਂ—ਜਿਵੇਂ ਅਨਹਦ ਨਾਦ, ਸੁਰਤਿ-ਨਿਰਤਿ, ਤ੍ਰਿਕੁਟੀ, ਹੰਸ, ਬੀਜਕ—ਦਾ ਪਾਵਨ ਸਰਲ ਅਰਥ।'
                 : language === 'en'
                 ? 'Mystical exposition of esoteric terms in Satguru Kabir Saheb\'s verses: Anhad Naad, Surati, Trikuti, Hans, and Bijak.'
                 : 'सतगुरु कबीर वाणी के गूढ़ आध्यात्मिक शब्दों—जैसे अनहद नाद, सुरति-निरति, त्रिकुटी, हंस, बीजक—का सरल एवं प्रामाणिक भावार्थ।'}
-            </p>
-          </div>
+ </p>
+ </div>
 
-          <div className="text-xs font-bold text-amber-900 dark:text-amber-300 font-serif shrink-0">
+ <div className="text-xs font-bold text-amber-900 dark:text-amber-300 font-serif shrink-0">
             {filteredEntries.length} {language === 'pb' ? 'ਸ਼ਬਦ ਉਪਲਬਧ' : language === 'en' ? 'Terms' : 'शब्द उपलब्ध'}
-          </div>
-        </div>
-      </div>
+ </div>
+ </div>
+ </div>
 
       {/* Search Bar & Categories */}
-      <div className="space-y-3">
-        <div className="relative">
-          <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-          <input
+ <div className="space-y-3">
+ <div className="relative">
+ <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+ <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -1369,14 +1369,14 @@ export const ShabdKosha: React.FC<ShabdKoshaProps> = ({
             }
             className="w-full pl-10 pr-4 py-3 rounded-2xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-xs"
           />
-        </div>
+ </div>
 
         {/* Category Filters */}
-        <div className="flex flex-wrap gap-1.5 p-1.5 bg-amber-50/70 dark:bg-stone-900/40 rounded-2xl border border-amber-200/50">
+ <div className="flex flex-wrap gap-1.5 p-1.5 bg-amber-50/70 dark:bg-stone-900/40 rounded-2xl border border-amber-200/50">
           {categories.map((cat) => {
             const isSelected = activeCategory === cat.id;
             return (
-              <button
+ <button
                 key={cat.id}
                 onClick={() => {
                   sacredHaptics.lightTap();
@@ -1389,16 +1389,16 @@ export const ShabdKosha: React.FC<ShabdKoshaProps> = ({
                 }`}
               >
                 {cat.label[language]}
-              </button>
+ </button>
             );
           })}
-        </div>
-      </div>
+ </div>
+ </div>
 
       {/* Glossary Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+ <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {filteredEntries.map((entry, idx) => (
-          <motion.div
+ <motion.div
             key={entry.id}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -1409,10 +1409,10 @@ export const ShabdKosha: React.FC<ShabdKoshaProps> = ({
               borderColor: theme.cardBorder 
             }}
           >
-            <div className="space-y-3">
+ <div className="space-y-3">
               {/* Header */}
-              <div className="flex items-start justify-between gap-2 border-b pb-2.5 border-stone-100 dark:border-stone-800">
-                <div 
+ <div className="flex items-start justify-between gap-2 border-b pb-2.5 border-stone-100 dark:border-stone-800">
+ <div 
                   onClick={(e) => handleTermTap(e, entry)}
                   className="cursor-pointer group"
                   title={
@@ -1423,75 +1423,75 @@ export const ShabdKosha: React.FC<ShabdKoshaProps> = ({
                       : 'टूलटिप व मूल संदर्भ देखें'
                   }
                 >
-                  <h3 
+ <h3 
                     style={{ color: theme.sacredMaroon }}
                     className="text-lg font-black font-serif tracking-tight group-hover:underline flex items-center gap-1.5"
                   >
-                    <span>{language === 'pb' ? entry.term.pb : entry.term.hi}</span>
-                    <Sparkles className="w-3.5 h-3.5 text-amber-600 opacity-60 group-hover:opacity-100 transition" />
-                  </h3>
-                  <span className="text-[11px] text-stone-500 font-sans font-medium">
+ <span>{language === 'pb' ? entry.term.pb : entry.term.hi}</span>
+ <Sparkles className="w-3.5 h-3.5 text-amber-600 opacity-60 group-hover:opacity-100 transition" />
+ </h3>
+ <span className="text-[11px] text-stone-500 font-sans font-medium">
                     {entry.term.en}
-                  </span>
-                </div>
+ </span>
+ </div>
 
-                <button
+ <button
                   onClick={() => handleCopy(entry)}
                   className="p-1.5 rounded-xl text-stone-500 hover:text-amber-800 hover:bg-amber-50 dark:hover:bg-stone-800 transition cursor-pointer"
                   title="Copy Entry"
                 >
                   {copiedId === entry.id ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
-                </button>
-              </div>
+ </button>
+ </div>
 
               {/* Literal Meaning */}
-              <div className="text-xs text-stone-600 dark:text-stone-400 font-medium">
-                <span className="font-bold text-stone-800 dark:text-stone-200 mr-1.5">
+ <div className="text-xs text-stone-600 dark:text-stone-400 font-medium">
+ <span className="font-bold text-stone-800 dark:text-stone-200 mr-1.5">
                   {language === 'pb' ? 'ਸ਼ਾਬਦਿਕ ਅਰਥ:' : language === 'en' ? 'Literal Meaning:' : 'शाब्दिक अर्थ:'}
-                </span>
+ </span>
                 {entry.literalMeaning[language]}
-              </div>
+ </div>
 
               {/* Mystical Meaning */}
-              <div 
+ <div 
                 className="p-3.5 rounded-2xl border space-y-1"
                 style={{ 
                   backgroundColor: theme.stepActiveBg,
                   borderColor: theme.accentGold 
                 }}
               >
-                <div className="flex items-center gap-1.5">
-                  <Feather className="w-3.5 h-3.5 text-amber-700" />
-                  <span 
+ <div className="flex items-center gap-1.5">
+ <Feather className="w-3.5 h-3.5 text-amber-700" />
+ <span 
                     style={{ color: theme.sacredMaroon }}
                     className="text-[11px] font-black uppercase tracking-wider font-serif"
                   >
                     {language === 'pb' ? 'ਗੂੜ੍ਹ ਰੂਹਾਨੀ ਅਰਥ' : language === 'en' ? 'Esoteric Spiritual Meaning' : 'गूढ़ आध्यात्मिक अर्थ'}
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm font-semibold text-stone-900 dark:text-stone-100 font-serif leading-relaxed">
+ </span>
+ </div>
+ <p className="text-xs sm:text-sm font-semibold text-stone-900 dark:text-stone-100 font-serif leading-relaxed">
                   {entry.mysticalMeaning[language]}
-                </p>
-              </div>
+ </p>
+ </div>
 
               {/* Example Sakhi */}
-              <div className="p-3 rounded-2xl bg-amber-50/70 dark:bg-stone-900/50 border border-amber-200/50 text-center space-y-1">
-                <p 
+ <div className="p-3 rounded-2xl bg-amber-50/70 dark:bg-stone-900/50 border border-amber-200/50 text-center space-y-1">
+ <p 
                   style={{ color: theme.sacredMaroon }}
                   className="text-xs font-bold font-serif leading-relaxed"
                 >
-                  "{entry.exampleSakhi.text}"
-                </p>
-                <div className="text-[10px] text-stone-500 font-serif">
+ "{entry.exampleSakhi.text}"
+ </p>
+ <div className="text-[10px] text-stone-500 font-serif">
                   {entry.exampleSakhi.source}
-                </div>
-              </div>
+ </div>
+ </div>
 
               {/* ==========================================================
                   EXPAND TO CONTEXT: ORIGINAL VERSE FROM KAAL / JEEVAT MRITAK ANG
                  ========================================================== */}
-              <div className="pt-2 border-t border-amber-500/20">
-                <button
+ <div className="pt-2 border-t border-amber-500/20">
+ <button
                   type="button"
                   onClick={() => handleToggleContext(entry)}
                   style={{
@@ -1501,20 +1501,20 @@ export const ShabdKosha: React.FC<ShabdKoshaProps> = ({
                   }}
                   className="w-full py-2 px-3 rounded-2xl border text-xs font-bold flex items-center justify-between hover:bg-amber-500/20 transition cursor-pointer"
                 >
-                  <div className="flex items-center gap-2">
-                    <Scroll className="w-4 h-4 text-amber-700" />
-                    <span>
+ <div className="flex items-center gap-2">
+ <Scroll className="w-4 h-4 text-amber-700" />
+ <span>
                       {expandedContextId === entry.id
                         ? (language === 'pb' ? 'ਮੂਲ ਬਾਣੀ ਸੰਦਰਭ ਸਮੇਟੋ' : language === 'en' ? 'Collapse Context' : 'मूल वाणी संदर्भ समेटें')
                         : (language === 'pb' ? 'ਮੂਲ ਬਾਣੀ ਸੰਦਰਭ ਵੇਖੋ (Expand to Context)' : language === 'en' ? 'Expand to Context (Source Verse)' : 'मूल वाणी संदर्भ देखें (Expand to Context)')}
-                    </span>
-                  </div>
+ </span>
+ </div>
                   {expandedContextId === entry.id ? <ChevronUp className="w-4 h-4 text-amber-600" /> : <ChevronDown className="w-4 h-4 text-amber-600" />}
-                </button>
+ </button>
 
-                <AnimatePresence>
+ <AnimatePresence>
                   {expandedContextId === entry.id && (
-                    <motion.div
+ <motion.div
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: 'auto' }}
                       exit={{ opacity: 0, height: 0 }}
@@ -1524,145 +1524,145 @@ export const ShabdKosha: React.FC<ShabdKoshaProps> = ({
                       {(() => {
                         const ctx = getResolvedContext(entry);
                         return (
-                          <>
-                            <div className="flex items-center justify-between gap-1 text-[11px] font-mono font-bold text-amber-800 dark:text-amber-300">
-                              <div className="flex items-center gap-1.5 flex-wrap">
-                                <Quote className="w-3.5 h-3.5 text-amber-600" />
-                                <span>{ctx.sourceTitle}</span>
+ <>
+ <div className="flex items-center justify-between gap-1 text-[11px] font-mono font-bold text-amber-800 dark:text-amber-300">
+ <div className="flex items-center gap-1.5 flex-wrap">
+ <Quote className="w-3.5 h-3.5 text-amber-600" />
+ <span>{ctx.sourceTitle}</span>
                                 {ctx.collectionType === 'kaal-ko-ang' && (
-                                  <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-rose-500/20 text-rose-800 dark:text-rose-300 border border-rose-500/30">
-                                    {language === 'pb' ? '🚩 ਕਾਲ ਕੋ ਅੰਗ' : language === 'en' ? '🚩 Kaal Ko Ang' : '🚩 काल को अंग'}
-                                  </span>
+ <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-rose-500/20 text-rose-800 dark:text-rose-300 border border-rose-500/30">
+                                    {language === 'pb' ? 'ਕਾਲ ਕੋ ਅੰਗ' : language === 'en' ? 'Kaal Ko Ang' : 'काल को अंग'}
+ </span>
                                 )}
                                 {ctx.collectionType === 'jeevat-mritak-ko-ang' && (
-                                  <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30">
+ <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30">
                                     {language === 'pb' ? '🌿 ਜੀਵਤ ਮ੍ਰਿਤਕ ਕੋ ਅੰਗ' : language === 'en' ? '🌿 Jeevat Mritak Ko Ang' : '🌿 जीवत मृतक को अंग'}
-                                  </span>
+ </span>
                                 )}
                                 {ctx.collectionType === 'swaarath-ko-ang' && (
-                                  <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-cyan-500/20 text-cyan-800 dark:text-cyan-300 border border-cyan-500/30">
+ <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-cyan-500/20 text-cyan-800 dark:text-cyan-300 border border-cyan-500/30">
                                     {language === 'pb' ? '💎 ਸਵਾਰਥ ਕੋ ਅੰਗ' : language === 'en' ? '💎 Swaarath Ko Ang' : '💎 स्वारथ को अंग'}
-                                  </span>
+ </span>
                                 )}
                                 {ctx.collectionType === 'parmaarth-ko-ang' && (
-                                  <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-violet-500/20 text-violet-800 dark:text-violet-300 border border-violet-500/30">
+ <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-violet-500/20 text-violet-800 dark:text-violet-300 border border-violet-500/30">
                                     {language === 'pb' ? '🌸 ਪਰਮਾਰਥ ਕੋ ਅੰਗ' : language === 'en' ? '🌸 Parmaarth Ko Ang' : '🌸 परमार्थ को अंग'}
-                                  </span>
+ </span>
                                 )}
                                 {ctx.collectionType === 'man-ko-ang' && (
-                                  <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-indigo-500/20 text-indigo-800 dark:text-indigo-300 border border-indigo-500/30">
+ <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-indigo-500/20 text-indigo-800 dark:text-indigo-300 border border-indigo-500/30">
                                     {language === 'pb' ? '🧠 ਮਨ ਕੋ ਅੰਗ' : language === 'en' ? '🧠 Man Ko Ang' : '🧠 मन को अंग'}
-                                  </span>
+ </span>
                                 )}
                                 {ctx.collectionType === 'maya-ko-ang' && (
-                                  <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/30">
+ <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/30">
                                     {language === 'pb' ? '✨ ਮਾਇਆ ਕੋ ਅੰਗ' : language === 'en' ? '✨ Maya Ko Ang' : '✨ माया को अंग'}
-                                  </span>
+ </span>
                                 )}
                                 {ctx.collectionType === 'moh-ko-ang' && (
-                                  <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-rose-500/20 text-rose-800 dark:text-rose-300 border border-rose-500/30">
+ <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-rose-500/20 text-rose-800 dark:text-rose-300 border border-rose-500/30">
                                     {language === 'pb' ? '⛓️ ਮੋਹ ਕੋ ਅੰਗ' : language === 'en' ? '⛓️ Moh Ko Ang' : '⛓️ मोह को अंग'}
-                                  </span>
+ </span>
                                 )}
                                 {ctx.collectionType === 'kaam-ko-ang' && (
-                                  <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-red-600/20 text-red-900 dark:text-red-300 border border-red-600/30">
+ <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-red-600/20 text-red-900 dark:text-red-300 border border-red-600/30">
                                     {language === 'pb' ? '🔥 ਕਾਮ ਕੋ ਅੰਗ' : language === 'en' ? '🔥 Kaam Ko Ang' : '🔥 काम को अंग'}
-                                  </span>
+ </span>
                                 )}
                                 {ctx.collectionType === 'krodh-ko-ang' && (
-                                  <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-orange-600/20 text-orange-900 dark:text-orange-300 border border-orange-600/30">
+ <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-orange-600/20 text-orange-900 dark:text-orange-300 border border-orange-600/30">
                                     {language === 'pb' ? '⚡ ਕ੍ਰੋਧ ਕੋ ਅੰਗ' : language === 'en' ? '⚡ Krodh Ko Ang' : '⚡ क्रोध को अंग'}
-                                  </span>
+ </span>
                                 )}
                                 {ctx.collectionType === 'lobh-ko-ang' && (
-                                  <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-yellow-600/20 text-yellow-900 dark:text-yellow-300 border border-yellow-600/30">
+ <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-yellow-600/20 text-yellow-900 dark:text-yellow-300 border border-yellow-600/30">
                                     {language === 'pb' ? '💰 ਲੋਭ ਕੋ ਅੰਗ' : language === 'en' ? '💰 Lobh Ko Ang' : '💰 लोभ को अंग'}
-                                  </span>
+ </span>
                                 )}
-                              </div>
+ </div>
 
-                              <button
+ <button
                                 type="button"
                                 onClick={() => handleSpeakVerse(ctx.verseText)}
                                 className="p-1.5 rounded-lg hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 flex items-center gap-1 transition cursor-pointer"
                                 title="मूल वाणी श्रवण करें"
                               >
-                                <Volume2 className="w-3.5 h-3.5" />
-                                <span className="text-[10px] font-serif">{language === 'pb' ? 'ਸਰਵਣ' : language === 'en' ? 'Listen' : 'श्रवण'}</span>
-                              </button>
-                            </div>
+ <Volume2 className="w-3.5 h-3.5" />
+ <span className="text-[10px] font-serif">{language === 'pb' ? 'ਸਰਵਣ' : language === 'en' ? 'Listen' : 'श्रवण'}</span>
+ </button>
+ </div>
 
                             {/* Verse Text Couplet */}
-                            <div className="p-3 rounded-xl bg-white/80 dark:bg-black/40 border border-amber-500/25">
-                              <p className="font-serif font-black text-xs sm:text-sm leading-relaxed text-amber-950 dark:text-amber-100 whitespace-pre-line text-center italic">
-                                "{ctx.verseText}"
-                              </p>
+ <div className="p-3 rounded-xl bg-white/80 dark:bg-black/40 border border-amber-500/25">
+ <p className="font-serif font-black text-xs sm:text-sm leading-relaxed text-amber-950 dark:text-amber-100 whitespace-pre-line text-center italic">
+ "{ctx.verseText}"
+ </p>
                               {ctx.transliteration && language === 'en' && (
-                                <p className="text-[10px] font-sans text-stone-500 dark:text-stone-400 text-center mt-1">
+ <p className="text-[10px] font-sans text-stone-500 dark:text-stone-400 text-center mt-1">
                                   {ctx.transliteration}
-                                </p>
+ </p>
                               )}
-                            </div>
+ </div>
 
                             {/* Spiritual Context Bhavarth */}
                             {ctx.bhavarth && (
-                              <div className="text-[11px] font-serif leading-relaxed text-stone-700 dark:text-stone-300 space-y-1">
-                                <span className="font-bold text-amber-800 dark:text-amber-400 block text-[10px] uppercase tracking-wider">
+ <div className="text-[11px] font-serif leading-relaxed text-stone-700 dark:text-stone-300 space-y-1">
+ <span className="font-bold text-amber-800 dark:text-amber-400 block text-[10px] uppercase tracking-wider">
                                   ✨ {language === 'pb' ? 'ਗੂੜ੍ਹ ਅਰਥ ਤੇ ਸੰਦਰਭ:' : language === 'en' ? 'Spiritual Context:' : 'गूढ़ आध्यात्मिक संदर्भ व भाव:'}
-                                </span>
-                                <p className="italic">
+ </span>
+ <p className="italic">
                                   {ctx.bhavarth}
-                                </p>
-                              </div>
+ </p>
+ </div>
                             )}
 
                             {/* Study in Swadhyay button */}
                             {onOpenSwadhyay && (
-                              <button
+ <button
                                 type="button"
                                 onClick={() => onOpenSwadhyay(entry.term.hi)}
                                 className="w-full py-1.5 px-3 rounded-xl text-[11px] font-bold bg-[#8B2500] text-white hover:bg-[#7C1D00] transition flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
                               >
-                                <ExternalLink className="w-3.5 h-3.5" />
-                                <span>{language === 'pb' ? 'ਇਸ ਸਾਖੀ ਦਾ ਸਵਾਧਿਆਏ ਕਰੋ' : language === 'en' ? 'Contemplate in Swadhyay' : 'इस साखी का स्वाध्याय करें'}</span>
-                              </button>
+ <ExternalLink className="w-3.5 h-3.5" />
+ <span>{language === 'pb' ? 'ਇਸ ਸਾਖੀ ਦਾ ਸਵਾਧਿਆਏ ਕਰੋ' : language === 'en' ? 'Contemplate in Swadhyay' : 'इस साखी का स्वाध्याय करें'}</span>
+ </button>
                             )}
-                          </>
+ </>
                         );
                       })()}
-                    </motion.div>
+ </motion.div>
                   )}
-                </AnimatePresence>
-              </div>
-            </div>
+ </AnimatePresence>
+ </div>
+ </div>
 
             {/* Bottom Actions */}
             {onOpenSwadhyay && (
-              <div className="pt-2 border-t border-stone-100 dark:border-stone-800 flex items-center justify-end">
-                <button
+ <div className="pt-2 border-t border-stone-100 dark:border-stone-800 flex items-center justify-end">
+ <button
                   onClick={() => onOpenSwadhyay(entry.term.hi)}
                   className="text-[11px] font-bold text-amber-800 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
                 >
-                  <span>{language === 'pb' ? 'ਸਵਾਧਿਆਏ ਵਿੱਚ ਖੋਜੋ' : language === 'en' ? 'Search in Swadhyay' : 'स्वाध्याय में खोजें'}</span>
-                  <ArrowRight className="w-3 h-3" />
-                </button>
-              </div>
+ <span>{language === 'pb' ? 'ਸਵਾਧਿਆਏ ਵਿੱਚ ਖੋਜੋ' : language === 'en' ? 'Search in Swadhyay' : 'स्वाध्याय में खोजें'}</span>
+ <ArrowRight className="w-3 h-3" />
+ </button>
+ </div>
             )}
-          </motion.div>
+ </motion.div>
         ))}
-      </div>
+ </div>
 
       {/* ==========================================================
           SMART TOOLTIP POPOVER WITH 'EXPAND TO CONTEXT' IN SHABDKOSHA
          ========================================================== */}
       {typeof document !== 'undefined' && createPortal(
-      <AnimatePresence>
+ <AnimatePresence>
         {activeTooltip && (
-          <div 
+ <div 
             className="saheb-modal-backdrop z-[180] pointer-events-auto bg-black/30 backdrop-blur-[2px]"
             onClick={() => setActiveTooltip(null)}
           >
-            <motion.div
+ <motion.div
               initial={{ opacity: 0, scale: 0.94, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 15 }}
@@ -1677,172 +1677,172 @@ export const ShabdKosha: React.FC<ShabdKoshaProps> = ({
               className="saheb-modal-dialog border-2 shadow-2xl text-left relative"
             >
               {/* Tooltip Header */}
-              <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-amber-500/20 shrink-0">
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 shrink-0">
+ <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-amber-500/20 shrink-0">
+ <div className="flex items-center gap-2 min-w-0">
+ <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 shrink-0">
                     {language === 'pb' ? 'ਸੰਧੁੱਕੜੀ ਸ਼ਬਦਾਰਥ' : language === 'en' ? 'Sacred Glossary' : 'संधुक्कड़ी शब्दार्थ'}
-                  </span>
-                  <span className="text-[11px] font-mono font-bold text-amber-700/80 dark:text-amber-400/80 truncate">
+ </span>
+ <span className="text-[11px] font-mono font-bold text-amber-700/80 dark:text-amber-400/80 truncate">
                     {activeTooltip.entry.term.en}
-                  </span>
-                </div>
+ </span>
+ </div>
 
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <button
+ <div className="flex items-center gap-1.5 shrink-0">
+ <button
                     type="button"
                     onClick={() => handleSpeakVerse(`${activeTooltip.entry.term.hi}. ${activeTooltip.entry.literalMeaning[language]}. ${activeTooltip.entry.mysticalMeaning[language]}`)}
                     className="p-1.5 rounded-lg hover:bg-amber-500/15 text-amber-700 dark:text-amber-300 transition cursor-pointer"
                     title="उच्चारण सुनें"
                   >
-                    <Volume2 className="w-4 h-4" />
-                  </button>
-                  <button
+ <Volume2 className="w-4 h-4" />
+ </button>
+ <button
                     type="button"
                     onClick={() => setActiveTooltip(null)}
                     className="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 text-stone-500 dark:text-stone-400 transition cursor-pointer"
                     title="बंद करें"
                   >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
+ <X className="w-4 h-4" />
+ </button>
+ </div>
+ </div>
 
               {/* Scrollable Tooltip Body */}
-              <div className="saheb-modal-body space-y-4">
+ <div className="saheb-modal-body space-y-4">
               {/* Term Title & Transliteration */}
-              <div>
-                <h3 
+ <div>
+ <h3 
                   style={{ color: theme.sacredMaroon }}
                   className="text-xl sm:text-2xl font-black font-serif tracking-tight"
                 >
                   {language === 'pb' ? activeTooltip.entry.term.pb : activeTooltip.entry.term.hi}
-                </h3>
-                <p className="text-xs text-stone-500 font-sans mt-0.5">
+ </h3>
+ <p className="text-xs text-stone-500 font-sans mt-0.5">
                   {activeTooltip.entry.term.en}
-                </p>
-              </div>
+ </p>
+ </div>
 
               {/* Meanings */}
-              <div className="space-y-2 text-xs sm:text-sm font-serif">
-                <div className="p-3 rounded-2xl bg-amber-50/60 dark:bg-stone-900/40 border border-amber-200/40">
-                  <span className="font-bold text-stone-800 dark:text-stone-200 mr-1.5">
+ <div className="space-y-2 text-xs sm:text-sm font-serif">
+ <div className="p-3 rounded-2xl bg-amber-50/60 dark:bg-stone-900/40 border border-amber-200/40">
+ <span className="font-bold text-stone-800 dark:text-stone-200 mr-1.5">
                     {language === 'pb' ? 'ਸ਼ਾਬਦਿਕ ਅਰਥ:' : language === 'en' ? 'Literal:' : 'शाब्दिक अर्थ:'}
-                  </span>
-                  <span className="text-stone-700 dark:text-stone-300">
+ </span>
+ <span className="text-stone-700 dark:text-stone-300">
                     {activeTooltip.entry.literalMeaning[language]}
-                  </span>
-                </div>
+ </span>
+ </div>
 
-                <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30">
-                  <span className="font-bold text-amber-900 dark:text-amber-200 block text-xs uppercase tracking-wider mb-1">
+ <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30">
+ <span className="font-bold text-amber-900 dark:text-amber-200 block text-xs uppercase tracking-wider mb-1">
                     ✨ {language === 'pb' ? 'ਗੂੜ੍ਹ ਰੂਹਾਨੀ ਅਰਥ:' : language === 'en' ? 'Esoteric Meaning:' : 'गूढ़ आध्यात्मिक अर्थ:'}
-                  </span>
-                  <p className="text-stone-900 dark:text-stone-100 font-semibold leading-relaxed">
+ </span>
+ <p className="text-stone-900 dark:text-stone-100 font-semibold leading-relaxed">
                     {activeTooltip.entry.mysticalMeaning[language]}
-                  </p>
-                </div>
-              </div>
+ </p>
+ </div>
+ </div>
 
               {/* EXPAND TO CONTEXT: DIRECT ORIGINAL SCRIPTURAL SOURCE VERSE */}
-              <div className="p-4 rounded-2xl border-2 bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-transparent border-amber-500/40 space-y-3">
-                <div className="flex items-center justify-between gap-1 text-[11px] font-mono font-bold text-amber-800 dark:text-amber-300">
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <Quote className="w-3.5 h-3.5 text-amber-600" />
-                    <span>{activeTooltip.context.sourceTitle}</span>
+ <div className="p-4 rounded-2xl border-2 bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-transparent border-amber-500/40 space-y-3">
+ <div className="flex items-center justify-between gap-1 text-[11px] font-mono font-bold text-amber-800 dark:text-amber-300">
+ <div className="flex items-center gap-1.5 flex-wrap">
+ <Quote className="w-3.5 h-3.5 text-amber-600" />
+ <span>{activeTooltip.context.sourceTitle}</span>
                     {activeTooltip.context.collectionType === 'kaal-ko-ang' && (
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-rose-500/20 text-rose-800 dark:text-rose-300 border border-rose-500/30">
-                        {language === 'pb' ? '🚩 ਕਾਲ ਕੋ ਅੰਗ' : language === 'en' ? '🚩 Kaal Ko Ang' : '🚩 काल को अंग'}
-                      </span>
+ <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-rose-500/20 text-rose-800 dark:text-rose-300 border border-rose-500/30">
+                        {language === 'pb' ? 'ਕਾਲ ਕੋ ਅੰਗ' : language === 'en' ? 'Kaal Ko Ang' : 'काल को अंग'}
+ </span>
                     )}
                     {activeTooltip.context.collectionType === 'jeevat-mritak-ko-ang' && (
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30">
+ <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30">
                         {language === 'pb' ? '🌿 ਜੀਵਤ ਮ੍ਰਿਤਕ ਕੋ ਅੰਗ' : language === 'en' ? '🌿 Jeevat Mritak Ko Ang' : '🌿 जीवत मृतक को अंग'}
-                      </span>
+ </span>
                     )}
                     {activeTooltip.context.collectionType === 'swaarath-ko-ang' && (
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-cyan-500/20 text-cyan-800 dark:text-cyan-300 border border-cyan-500/30">
+ <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-cyan-500/20 text-cyan-800 dark:text-cyan-300 border border-cyan-500/30">
                         {language === 'pb' ? '💎 ਸਵਾਰਥ ਕੋ ਅੰਗ' : language === 'en' ? '💎 Swaarath Ko Ang' : '💎 स्वारथ को अंग'}
-                      </span>
+ </span>
                     )}
                     {activeTooltip.context.collectionType === 'parmaarth-ko-ang' && (
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-violet-500/20 text-violet-800 dark:text-violet-300 border border-violet-500/30">
+ <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-violet-500/20 text-violet-800 dark:text-violet-300 border border-violet-500/30">
                         {language === 'pb' ? '🌸 ਪਰਮਾਰਥ ਕੋ ਅੰਗ' : language === 'en' ? '🌸 Parmaarth Ko Ang' : '🌸 परमार्थ को अंग'}
-                      </span>
+ </span>
                     )}
                     {activeTooltip.context.collectionType === 'man-ko-ang' && (
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-indigo-500/20 text-indigo-800 dark:text-indigo-300 border border-indigo-500/30">
+ <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-indigo-500/20 text-indigo-800 dark:text-indigo-300 border border-indigo-500/30">
                         {language === 'pb' ? '🧠 ਮਨ ਕੋ ਅੰਗ' : language === 'en' ? '🧠 Man Ko Ang' : '🧠 मन को अंग'}
-                      </span>
+ </span>
                     )}
                     {activeTooltip.context.collectionType === 'maya-ko-ang' && (
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/30">
+ <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/30">
                         {language === 'pb' ? '✨ ਮਾਇਆ ਕੋ ਅੰਗ' : language === 'en' ? '✨ Maya Ko Ang' : '✨ माया को अंग'}
-                      </span>
+ </span>
                     )}
                     {activeTooltip.context.collectionType === 'moh-ko-ang' && (
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-rose-500/20 text-rose-800 dark:text-rose-300 border border-rose-500/30">
+ <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-rose-500/20 text-rose-800 dark:text-rose-300 border border-rose-500/30">
                         {language === 'pb' ? '⛓️ ਮੋਹ ਕੋ ਅੰਗ' : language === 'en' ? '⛓️ Moh Ko Ang' : '⛓️ मोह को अंग'}
-                      </span>
+ </span>
                     )}
                     {activeTooltip.context.collectionType === 'kaam-ko-ang' && (
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-red-600/20 text-red-900 dark:text-red-300 border border-red-600/30">
+ <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-red-600/20 text-red-900 dark:text-red-300 border border-red-600/30">
                         {language === 'pb' ? '🔥 ਕਾਮ ਕੋ ਅੰਗ' : language === 'en' ? '🔥 Kaam Ko Ang' : '🔥 काम को अंग'}
-                      </span>
+ </span>
                     )}
                     {activeTooltip.context.collectionType === 'krodh-ko-ang' && (
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-orange-600/20 text-orange-900 dark:text-orange-300 border border-orange-600/30">
+ <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-orange-600/20 text-orange-900 dark:text-orange-300 border border-orange-600/30">
                         {language === 'pb' ? '⚡ ਕ੍ਰੋਧ ਕੋ ਅੰਗ' : language === 'en' ? '⚡ Krodh Ko Ang' : '⚡ क्रोध को अंग'}
-                      </span>
+ </span>
                     )}
                     {activeTooltip.context.collectionType === 'lobh-ko-ang' && (
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-yellow-600/20 text-yellow-900 dark:text-yellow-300 border border-yellow-600/30">
+ <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-yellow-600/20 text-yellow-900 dark:text-yellow-300 border border-yellow-600/30">
                         {language === 'pb' ? '💰 ਲੋਭ ਕੋ ਅੰਗ' : language === 'en' ? '💰 Lobh Ko Ang' : '💰 लोभ को अंग'}
-                      </span>
+ </span>
                     )}
-                  </div>
+ </div>
 
-                  <button
+ <button
                     type="button"
                     onClick={() => handleSpeakVerse(activeTooltip.context.verseText)}
                     className="p-1 rounded-md hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 flex items-center gap-1 transition cursor-pointer"
                     title="मूल वाणी श्रवण करें"
                   >
-                    <Volume2 className="w-3.5 h-3.5" />
-                    <span className="text-[10px] font-serif">{language === 'pb' ? 'ਸਰਵਣ' : language === 'en' ? 'Listen' : 'श्रवण'}</span>
-                  </button>
-                </div>
+ <Volume2 className="w-3.5 h-3.5" />
+ <span className="text-[10px] font-serif">{language === 'pb' ? 'ਸਰਵਣ' : language === 'en' ? 'Listen' : 'श्रवण'}</span>
+ </button>
+ </div>
 
                 {/* Original Couplet Verse */}
-                <div className="p-3.5 rounded-xl bg-white/90 dark:bg-black/50 border border-amber-500/30 shadow-xs">
-                  <p className="font-serif font-black text-sm sm:text-base leading-relaxed text-amber-950 dark:text-amber-100 whitespace-pre-line text-center italic">
-                    "{activeTooltip.context.verseText}"
-                  </p>
+ <div className="p-3.5 rounded-xl bg-white/90 dark:bg-black/50 border border-amber-500/30 shadow-xs">
+ <p className="font-serif font-black text-sm sm:text-base leading-relaxed text-amber-950 dark:text-amber-100 whitespace-pre-line text-center italic">
+ "{activeTooltip.context.verseText}"
+ </p>
                   {activeTooltip.context.transliteration && language === 'en' && (
-                    <p className="text-[11px] font-sans text-stone-500 dark:text-stone-400 text-center mt-1.5">
+ <p className="text-[11px] font-sans text-stone-500 dark:text-stone-400 text-center mt-1.5">
                       {activeTooltip.context.transliteration}
-                    </p>
+ </p>
                   )}
-                </div>
+ </div>
 
                 {/* Spiritual Context Bhavarth */}
                 {activeTooltip.context.bhavarth && (
-                  <div className="text-xs font-serif leading-relaxed text-stone-700 dark:text-stone-300 space-y-1">
-                    <span className="font-bold text-amber-800 dark:text-amber-400 block text-[10px] uppercase tracking-wider">
+ <div className="text-xs font-serif leading-relaxed text-stone-700 dark:text-stone-300 space-y-1">
+ <span className="font-bold text-amber-800 dark:text-amber-400 block text-[10px] uppercase tracking-wider">
                       ✨ {language === 'pb' ? 'ਮੂਲ ਅੰਗ ਸੰਦਰਭ ਤੇ ਰਹੱਸ:' : language === 'en' ? 'Original Source Context:' : 'मूल अंग संदर्भ व आध्यात्मिक भाव:'}
-                    </span>
-                    <p className="italic leading-relaxed">
+ </span>
+ <p className="italic leading-relaxed">
                       {activeTooltip.context.bhavarth}
-                    </p>
-                  </div>
+ </p>
+ </div>
                 )}
-              </div>
+ </div>
 
-              </div>
+ </div>
 
               {/* Pinned Action buttons footer */}
-              <div className="px-4 py-3 border-t border-amber-500/20 flex items-center gap-2 shrink-0">
+ <div className="px-4 py-3 border-t border-amber-500/20 flex items-center gap-2 shrink-0">
                 {onOpenSwadhyay && (
-                  <button
+ <button
                     type="button"
                     onClick={() => {
                       setActiveTooltip(null);
@@ -1850,25 +1850,25 @@ export const ShabdKosha: React.FC<ShabdKoshaProps> = ({
                     }}
                     className="flex-1 py-2.5 px-3 rounded-2xl text-xs font-bold bg-amber-700 hover:bg-amber-800 text-white transition flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
                   >
-                    <BookOpen className="w-3.5 h-3.5" />
-                    <span>{language === 'pb' ? 'ਸਵਾਧਿਆਏ ਵਿੱਚ ਖੋਜੋ' : language === 'en' ? 'Open in Swadhyay' : 'स्वाध्याय में खोजें'}</span>
-                  </button>
+ <BookOpen className="w-3.5 h-3.5" />
+ <span>{language === 'pb' ? 'ਸਵਾਧਿਆਏ ਵਿੱਚ ਖੋਜੋ' : language === 'en' ? 'Open in Swadhyay' : 'स्वाध्याय में खोजें'}</span>
+ </button>
                 )}
 
-                <button
+ <button
                   type="button"
                   onClick={() => setActiveTooltip(null)}
                   className="py-2.5 px-4 rounded-2xl text-xs font-bold border border-stone-300 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 transition cursor-pointer"
                 >
                   {language === 'pb' ? 'ਬੰਦ ਕਰੋ' : language === 'en' ? 'Close' : 'बंद करें'}
-                </button>
-              </div>
-            </motion.div>
-          </div>
+ </button>
+ </div>
+ </motion.div>
+ </div>
         )}
-      </AnimatePresence>,
+ </AnimatePresence>,
       document.body
       )}
-    </div>
+ </div>
   );
 };

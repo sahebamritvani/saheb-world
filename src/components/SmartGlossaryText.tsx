@@ -77,7 +77,7 @@ export const SmartGlossaryText: React.FC<SmartGlossaryTextProps> = ({
           result.push(text.substring(lastIndex, startIndex));
         }
         result.push(
-          <span
+ <span
             key={`gloss-${startIndex}`}
             onClick={(e) => {
               e.stopPropagation();
@@ -93,9 +93,9 @@ export const SmartGlossaryText: React.FC<SmartGlossaryTextProps> = ({
             }}
             className="cursor-pointer font-bold border-b-2 border-dotted hover:bg-amber-500/15 dark:hover:bg-amber-400/20 px-0.5 rounded transition-colors inline-block whitespace-nowrap align-baseline group relative select-text"
           >
-            <span>{matchedStr}</span>
-            <span className="text-[9px] opacity-60 group-hover:opacity-100 text-amber-600 dark:text-amber-400 ml-0.5 inline-block select-none">✦</span>
-          </span>
+ <span>{matchedStr}</span>
+ <span className="text-[9px] opacity-60 group-hover:opacity-100 text-amber-600 dark:text-amber-400 ml-0.5 inline-block select-none">✦</span>
+ </span>
         );
         lastIndex = endIndex;
       }
@@ -109,13 +109,13 @@ export const SmartGlossaryText: React.FC<SmartGlossaryTextProps> = ({
   };
 
   return (
-    <>
-      <span className={className} style={style}>
+ <>
+ <span className={className} style={style}>
         {renderGlossedContent()}
-      </span>
+ </span>
 
       {/* Non-intrusive compact tooltip */}
-      <SmartGlossaryTooltip
+ <SmartGlossaryTooltip
         term={activeTooltipTerm}
         targetRect={tooltipTargetRect}
         onClose={() => {
@@ -130,12 +130,12 @@ export const SmartGlossaryText: React.FC<SmartGlossaryTextProps> = ({
       />
 
       {/* Optional Full Deep-dive Modal if user clicks 'View Details' in the tooltip */}
-      <SandhukkariGlossaryModal
+ <SandhukkariGlossaryModal
         term={fullModalTerm}
         isOpen={Boolean(fullModalTerm)}
         onClose={() => setFullModalTerm(null)}
         language={language}
       />
-    </>
+ </>
   );
 };

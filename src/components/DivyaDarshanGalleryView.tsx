@@ -132,54 +132,54 @@ const SacredEmblemArtwork: React.FC<{
 }> = ({ type, className = 'w-44 h-44' }) => {
   if (type === 'jyoti') {
     return (
-      <svg viewBox="0 0 180 180" className={className} aria-hidden="true">
-        <defs>
-          <radialGradient id="jyotiGlow" cx="50%" cy="48%" r="50%">
-            <stop offset="0%" stopColor="#FEF08A" />
-            <stop offset="55%" stopColor="#F59E0B" />
-            <stop offset="100%" stopColor="#7F1D1D" stopOpacity="0.15" />
-          </radialGradient>
-        </defs>
-        <circle cx="90" cy="90" r="82" fill="url(#jyotiGlow)" stroke="#D97706" strokeWidth="2.5" />
-        <path d="M90 28 C112 62, 114 96, 90 116 C66 96, 68 62, 90 28 Z" fill="#F59E0B" stroke="#92400E" strokeWidth="2" />
-        <path d="M90 48 C102 68, 102 88, 90 102 C78 88, 78 68, 90 48 Z" fill="#FEF9C3" />
-        <ellipse cx="90" cy="126" rx="44" ry="14" fill="#92400E" stroke="#F59E0B" strokeWidth="2" />
-        <path d="M52 126 Q90 156 128 126" fill="#78350F" />
-      </svg>
+ <svg viewBox="0 0 180 180" className={className} aria-hidden="true">
+ <defs>
+ <radialGradient id="jyotiGlow" cx="50%" cy="48%" r="50%">
+ <stop offset="0%" stopColor="#FEF08A" />
+ <stop offset="55%" stopColor="#F59E0B" />
+ <stop offset="100%" stopColor="#7F1D1D" stopOpacity="0.15" />
+ </radialGradient>
+ </defs>
+ <circle cx="90" cy="90" r="82" fill="url(#jyotiGlow)" stroke="#D97706" strokeWidth="2.5" />
+ <path d="M90 28 C112 62, 114 96, 90 116 C66 96, 68 62, 90 28 Z" fill="#F59E0B" stroke="#92400E" strokeWidth="2" />
+ <path d="M90 48 C102 68, 102 88, 90 102 C78 88, 78 68, 90 48 Z" fill="#FEF9C3" />
+ <ellipse cx="90" cy="126" rx="44" ry="14" fill="#92400E" stroke="#F59E0B" strokeWidth="2" />
+ <path d="M52 126 Q90 156 128 126" fill="#78350F" />
+ </svg>
     );
   }
   if (type === 'satyalok') {
     return (
-      <svg viewBox="0 0 180 180" className={className} aria-hidden="true">
-        <circle cx="90" cy="90" r="82" fill="#FFFBEB" stroke="#D97706" strokeWidth="3" />
-        <circle cx="90" cy="90" r="64" fill="none" stroke="#B45309" strokeWidth="1.5" strokeDasharray="4 4" />
-        <circle cx="90" cy="90" r="44" fill="#FEF3C7" stroke="#D97706" strokeWidth="2" />
-        <circle cx="90" cy="90" r="22" fill="#F59E0B" />
-        <text x="90" y="96" textAnchor="middle" fill="#6B1D1D" fontSize="14" fontWeight="bold" fontFamily="serif">
+ <svg viewBox="0 0 180 180" className={className} aria-hidden="true">
+ <circle cx="90" cy="90" r="82" fill="#FFFBEB" stroke="#D97706" strokeWidth="3" />
+ <circle cx="90" cy="90" r="64" fill="none" stroke="#B45309" strokeWidth="1.5" strokeDasharray="4 4" />
+ <circle cx="90" cy="90" r="44" fill="#FEF3C7" stroke="#D97706" strokeWidth="2" />
+ <circle cx="90" cy="90" r="22" fill="#F59E0B" />
+ <text x="90" y="96" textAnchor="middle" fill="#6B1D1D" fontSize="14" fontWeight="bold" fontFamily="serif">
           सत्यनाम
-        </text>
-      </svg>
+ </text>
+ </svg>
     );
   }
   if (type === 'chouka') {
     return (
-      <svg viewBox="0 0 180 180" className={className} aria-hidden="true">
-        <rect x="14" y="14" width="152" height="152" rx="20" fill="#FFFDF7" stroke="#B45309" strokeWidth="3" />
-        <rect x="28" y="28" width="124" height="124" rx="12" fill="none" stroke="#D97706" strokeWidth="2" />
-        <polygon points="90,34 146,90 90,146 34,90" fill="#FEF3C7" stroke="#6B1D1D" strokeWidth="2" />
-        <circle cx="90" cy="90" r="22" fill="#6B1D1D" stroke="#F59E0B" strokeWidth="2" />
-        <circle cx="90" cy="90" r="8" fill="#FDE68A" />
-      </svg>
+ <svg viewBox="0 0 180 180" className={className} aria-hidden="true">
+ <rect x="14" y="14" width="152" height="152" rx="20" fill="#FFFDF7" stroke="#B45309" strokeWidth="3" />
+ <rect x="28" y="28" width="124" height="124" rx="12" fill="none" stroke="#D97706" strokeWidth="2" />
+ <polygon points="90,34 146,90 90,146 34,90" fill="#FEF3C7" stroke="#6B1D1D" strokeWidth="2" />
+ <circle cx="90" cy="90" r="22" fill="#6B1D1D" stroke="#F59E0B" strokeWidth="2" />
+ <circle cx="90" cy="90" r="8" fill="#FDE68A" />
+ </svg>
     );
   }
   return (
-    <svg viewBox="0 0 180 180" className={className} aria-hidden="true">
-      <circle cx="90" cy="90" r="82" fill="#FFFBEB" stroke="#D97706" strokeWidth="3" />
-      <path d="M90 36 C106 60, 108 88, 90 108 C72 88, 74 60, 90 36 Z" fill="#F59E0B" stroke="#92400E" strokeWidth="1.5" />
-      <path d="M90 108 C114 96, 134 74, 136 52 C116 56, 98 76, 90 108 Z" fill="#FBBF24" stroke="#92400E" strokeWidth="1.5" />
-      <path d="M90 108 C66 96, 46 74, 44 52 C64 56, 82 76, 90 108 Z" fill="#FBBF24" stroke="#92400E" strokeWidth="1.5" />
-      <path d="M40 124 Q90 144 140 124" fill="none" stroke="#0E7490" strokeWidth="3" strokeLinecap="round" />
-    </svg>
+ <svg viewBox="0 0 180 180" className={className} aria-hidden="true">
+ <circle cx="90" cy="90" r="82" fill="#FFFBEB" stroke="#D97706" strokeWidth="3" />
+ <path d="M90 36 C106 60, 108 88, 90 108 C72 88, 74 60, 90 36 Z" fill="#F59E0B" stroke="#92400E" strokeWidth="1.5" />
+ <path d="M90 108 C114 96, 134 74, 136 52 C116 56, 98 76, 90 108 Z" fill="#FBBF24" stroke="#92400E" strokeWidth="1.5" />
+ <path d="M90 108 C66 96, 46 74, 44 52 C64 56, 82 76, 90 108 Z" fill="#FBBF24" stroke="#92400E" strokeWidth="1.5" />
+ <path d="M40 124 Q90 144 140 124" fill="none" stroke="#0E7490" strokeWidth="3" strokeLinecap="round" />
+ </svg>
   );
 };
 
@@ -351,7 +351,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
     if (!file) return;
     if (!file.type.startsWith('image/')) {
       notifyStatus(
-        'err',
+ 'err',
         language === 'pb'
           ? 'ਕਿਰਪਾ ਕਰਕੇ ਸਿਰਫ਼ ਚਿੱਤਰ ਫ਼ਾਈਲ ਚੁਣੋ।'
           : language === 'en'
@@ -382,7 +382,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
         setLocalItems((prev) => [entry, ...prev]);
         sacredHaptics.mediumTap();
         notifyStatus(
-          'ok',
+ 'ok',
           language === 'pb'
             ? 'ਚਿੱਤਰ ਸਫਲਤਾਪੂਰਵਕ ਗੈਲਰੀ ਵਿੱਚ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ।'
             : language === 'en'
@@ -399,7 +399,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
     const raw = urlInput.trim();
     if (!/^https?:\/\//i.test(raw)) {
       notifyStatus(
-        'err',
+ 'err',
         language === 'pb'
           ? 'ਕਿਰਪਾ ਕਰਕੇ ਸਹੀ HTTPS ਚਿੱਤਰ ਲਿੰਕ ਦਰਜ ਕਰੋ।'
           : language === 'en'
@@ -428,7 +428,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
       setShowAddUrlBox(false);
       sacredHaptics.mediumTap();
       notifyStatus(
-        'ok',
+ 'ok',
         language === 'pb'
           ? 'ਪਾਵਨ ਚਿੱਤਰ ਸਫਲਤਾਪੂਰਵਕ ਜੋੜਿਆ ਗਿਆ!'
           : language === 'en'
@@ -445,7 +445,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
       setLocalItems((prev) => prev.filter((item) => item.id !== id));
       if (lightboxItem?.id === id) setLightboxItem(null);
       notifyStatus(
-        'ok',
+ 'ok',
         language === 'pb'
           ? 'ਚਿੱਤਰ ਗੈਲਰੀ ਤੋਂ ਹਟਾਇਆ ਗਿਆ।'
           : language === 'en'
@@ -491,7 +491,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
             document.body.removeChild(a);
             setTimeout(() => URL.revokeObjectURL(dlUrl), 1500);
             notifyStatus(
-              'ok',
+ 'ok',
               language === 'pb'
                 ? 'ਚਿੱਤਰ ਡਾਊਨਲੋਡ ਹੋ ਗਿਆ!'
                 : language === 'en'
@@ -503,7 +503,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
         }
       } catch {}
       notifyStatus(
-        'err',
+ 'err',
         language === 'pb'
           ? 'ਇਹ ਪ੍ਰਤੀਕ ਡਾਊਨਲੋਡ ਲਈ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।'
           : language === 'en'
@@ -524,7 +524,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
           a.click();
           document.body.removeChild(a);
           notifyStatus(
-            'ok',
+ 'ok',
             language === 'pb'
               ? 'ਚਿੱਤਰ ਡਾਊਨਲੋਡ ਹੋ ਗਿਆ!'
               : language === 'en'
@@ -545,7 +545,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1500);
         notifyStatus(
-          'ok',
+ 'ok',
           language === 'pb'
             ? 'ਚਿੱਤਰ ਡਾਊਨਲੋਡ ਹੋ ਗਿਆ!'
             : language === 'en'
@@ -601,7 +601,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(dlUrl), 1500);
         notifyStatus(
-          'ok',
+ 'ok',
           language === 'pb'
             ? 'ਸੁਨਹਿਰੀ ਬਾਰਡਰ ਵਾਲਾ ਚਿੱਤਰ ਡਾਊਨਲੋਡ ਹੋ ਗਿਆ!'
             : language === 'en'
@@ -618,7 +618,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
         a.click();
         document.body.removeChild(a);
         notifyStatus(
-          'ok',
+ 'ok',
           language === 'pb'
             ? 'ਚਿੱਤਰ ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ...'
             : language === 'en'
@@ -627,7 +627,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
         );
       } catch {
         notifyStatus(
-          'err',
+ 'err',
           language === 'pb'
             ? 'ਡਾਊਨਲੋਡ ਵਿੱਚ ਅਸਮਰੱਥ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।'
             : language === 'en'
@@ -662,7 +662,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
     try {
       await navigator.clipboard.writeText(txt);
       notifyStatus(
-        'ok',
+ 'ok',
         language === 'pb'
           ? 'ਵੇਰਵਾ ਅਤੇ ਲਿੰਕ ਕਲਿੱਪਬੋਰਡ ਵਿੱਚ ਕਾਪੀ ਹੋ ਗਿਆ!'
           : language === 'en'
@@ -671,7 +671,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
       );
     } catch {
       notifyStatus(
-        'err',
+ 'err',
         language === 'pb'
           ? 'ਸਾਂਝਾ ਕਰਨ ਵਿੱਚ ਅਸਮਰੱਥ।'
           : language === 'en'
@@ -682,18 +682,18 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
   };
 
   return (
-    <div className="w-full space-y-5 pb-8 animate-fadeIn">
+ <div className="w-full space-y-5 pb-8 animate-fadeIn">
       {/* Top Action & Upload Strip */}
-      <div
+ <div
         style={{
           backgroundColor: isDarkMode ? '#1E150F' : '#FFFDF9',
           borderColor: 'rgba(217, 119, 6, 0.38)',
         }}
         className="rounded-2xl border p-3.5 sm:p-4 shadow-sm space-y-3"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="min-w-0">
-            <h2
+ <div className="flex flex-wrap items-center justify-between gap-3">
+ <div className="min-w-0">
+ <h2
               style={{ color: theme.sacredMaroon }}
               className="text-sm sm:text-base font-serif font-black leading-snug"
             >
@@ -702,19 +702,19 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
                 : language === 'en'
                 ? 'Satguru Kabir Divya Darshan & Teerth Wallpaper Gallery'
                 : 'सतगुरु कबीर दिव्य दर्शन, तीर्थ वॉलपेपर एवं चित्र दीर्घा'}
-            </h2>
-            <p className="text-[11px] sm:text-xs font-serif opacity-80 leading-snug">
+ </h2>
+ <p className="text-[11px] sm:text-xs font-serif opacity-80 leading-snug">
               {language === 'pb'
                 ? 'ਬਿਨਾਂ ਕ੍ਰੌਪ ਕੀਤੇ ਸੁਰੱਖਿਅਤ ਫ੍ਰੇਮ ਵਿੱਚ ਪਾਵਨ ਦਰਸ਼ਨ, ਤੀਰਥ ਵਾਲਪੇਪਰ ਤੇ ਨਿੱਜੀ ਅੱਪਲੋਡ'
                 : language === 'en'
                 ? 'Uncropped HD sacred darshan, migrated Teerth wallpapers, and local gallery uploads'
                 : 'बिना क्रॉप किए सुरक्षित फ्रेम में पावन दर्शन, तीर्थ वॉलपेपर एवं निजी अपलोड'}
-            </p>
-          </div>
+ </p>
+ </div>
 
-          <div className="flex flex-wrap items-center gap-2 ml-auto">
+ <div className="flex flex-wrap items-center gap-2 ml-auto">
             {onClose && (
-              <button
+ <button
                 type="button"
                 onClick={() => {
                   sacredHaptics.lightTap();
@@ -728,18 +728,18 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
                 className="px-3 py-1.5 rounded-xl border font-serif font-black text-xs flex items-center gap-1.5 cursor-pointer shadow-xs hover:opacity-95 active:scale-95 transition"
                 title={language === 'pb' ? 'ਵਾਪਸ' : language === 'en' ? 'Back' : 'वापस जाएँ'}
               >
-                <X className="w-3.5 h-3.5 shrink-0 text-amber-700 dark:text-amber-400" />
-                <span>{language === 'pb' ? 'ਵਾਪਸ' : language === 'en' ? 'Back' : 'वापस जाएँ'}</span>
-              </button>
+ <X className="w-3.5 h-3.5 shrink-0 text-amber-700 dark:text-amber-400" />
+ <span>{language === 'pb' ? 'ਵਾਪਸ' : language === 'en' ? 'Back' : 'वापस जाएँ'}</span>
+ </button>
             )}
-            <input
+ <input
               ref={fileInputRef}
               type="file"
               accept="image/*"
               className="hidden"
               onChange={handleFileUpload}
             />
-            <button
+ <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
               style={{
@@ -749,17 +749,17 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
               }}
               className="px-3 py-1.5 rounded-xl border font-serif font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs hover:opacity-95"
             >
-              <Upload className="w-3.5 h-3.5 shrink-0" />
-              <span>
+ <Upload className="w-3.5 h-3.5 shrink-0" />
+ <span>
                 {language === 'pb'
                   ? 'ਚਿੱਤਰ ਅੱਪਲੋਡ'
                   : language === 'en'
                   ? 'Upload Photo'
                   : 'चित्र अपलोड करें'}
-              </span>
-            </button>
+ </span>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.lightTap();
@@ -772,13 +772,13 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
               }}
               className="px-3 py-1.5 rounded-xl border font-serif font-bold text-xs flex items-center gap-1.5 cursor-pointer hover:opacity-90"
             >
-              <Link2 className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-              <span>
+ <Link2 className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+ <span>
                 {language === 'pb' ? 'URL ਜੋੜੋ' : language === 'en' ? 'Add URL' : 'लिंक जोड़ें'}
-              </span>
-            </button>
+ </span>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.lightTap();
@@ -799,11 +799,11 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
               }
             >
               {imageFitMode === 'cover' ? (
-                <Minimize2 className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+ <Minimize2 className="w-3.5 h-3.5 text-amber-300 shrink-0" />
               ) : (
-                <Maximize2 className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+ <Maximize2 className="w-3.5 h-3.5 text-amber-600 shrink-0" />
               )}
-              <span>
+ <span>
                 {imageFitMode === 'cover'
                   ? language === 'pb'
                     ? 'ਪੂਰਾ ਫ੍ਰੇਮ (Cover)'
@@ -815,10 +815,10 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
                   : language === 'en'
                   ? 'Full Image: Contain'
                   : 'पूरा चित्र (Contain)'}
-              </span>
-            </button>
+ </span>
+ </button>
 
-            <button
+ <button
               type="button"
               onClick={() => {
                 sacredHaptics.lightTap();
@@ -831,24 +831,24 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
               }}
               className="px-3 py-1.5 rounded-xl border font-serif font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shadow-2xs hover:opacity-90 whitespace-nowrap"
             >
-              <span>🖼️</span>
-              <span>
+ <span>🖼️</span>
+ <span>
                 {language === 'pb'
                   ? `ਸੁਨਹਿਰੀ ਬਾਰਡਰ: ${isGoldBorderOn ? 'ਚਾਲੂ' : 'ਬੰਦ'}`
                   : language === 'en'
                   ? `Gold Border: ${isGoldBorderOn ? 'ON' : 'OFF'}`
                   : `सुनहरा बॉर्डर: ${isGoldBorderOn ? 'चालू' : 'बंद'}`}
-              </span>
-            </button>
-          </div>
-        </div>
+ </span>
+ </button>
+ </div>
+ </div>
 
         {showAddUrlBox && (
-          <form
+ <form
             onSubmit={handleAddUrlPhoto}
             className="pt-2.5 border-t border-amber-500/20 grid grid-cols-1 sm:grid-cols-12 gap-2"
           >
-            <input
+ <input
               type="text"
               value={titleInput}
               onChange={(e) => setTitleInput(e.target.value)}
@@ -866,7 +866,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
               }}
               className="sm:col-span-4 px-3 py-2 rounded-xl border text-xs font-serif outline-none"
             />
-            <input
+ <input
               type="url"
               value={urlInput}
               onChange={(e) => setUrlInput(e.target.value)}
@@ -878,18 +878,18 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
               }}
               className="sm:col-span-6 px-3 py-2 rounded-xl border text-xs font-mono outline-none"
             />
-            <button
+ <button
               type="submit"
               className="sm:col-span-2 px-3 py-2 rounded-xl bg-[#8B2500] text-white text-xs font-serif font-bold flex items-center justify-center gap-1 cursor-pointer"
             >
-              <ImagePlus className="w-3.5 h-3.5" />
-              <span>{language === 'pb' ? 'ਜੋੜੋ' : language === 'en' ? 'Add' : 'जोड़ें'}</span>
-            </button>
-          </form>
+ <ImagePlus className="w-3.5 h-3.5" />
+ <span>{language === 'pb' ? 'ਜੋੜੋ' : language === 'en' ? 'Add' : 'जोड़ें'}</span>
+ </button>
+ </form>
         )}
 
         {statusMsg && (
-          <div
+ <div
             className={`p-3 rounded-xl border text-xs sm:text-sm font-bold font-serif flex items-center gap-2 ${
               statusMsg.type === 'ok'
                 ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-900 dark:text-emerald-200'
@@ -897,18 +897,18 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
             }`}
           >
             {statusMsg.type === 'ok' ? (
-              <CheckCircle2 className="w-4 h-4 shrink-0" />
+ <CheckCircle2 className="w-4 h-4 shrink-0" />
             ) : (
-              <AlertTriangle className="w-4 h-4 shrink-0" />
+ <AlertTriangle className="w-4 h-4 shrink-0" />
             )}
-            <span>{statusMsg.text}</span>
-          </div>
+ <span>{statusMsg.text}</span>
+ </div>
         )}
-      </div>
+ </div>
 
       {/* Filter Tabs: सभी चित्र | दिव्य दर्शन | तीर्थ वॉलपेपर */}
-      <div className="flex items-center justify-center gap-2 flex-wrap">
-        <button
+ <div className="flex items-center justify-center gap-2 flex-wrap">
+ <button
           type="button"
           onClick={() => {
             sacredHaptics.lightTap();
@@ -926,9 +926,9 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
             : language === 'en'
             ? `All Images (${galleryList.length})`
             : `सभी चित्र (${galleryList.length})`}
-        </button>
+ </button>
 
-        <button
+ <button
           type="button"
           onClick={() => {
             sacredHaptics.lightTap();
@@ -946,9 +946,9 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
             : language === 'en'
             ? `Divine Darshan (${darshanCount})`
             : `दिव्य दर्शन (${darshanCount})`}
-        </button>
+ </button>
 
-        <button
+ <button
           type="button"
           onClick={() => {
             sacredHaptics.lightTap();
@@ -966,13 +966,13 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
             : language === 'en'
             ? `Teerth Wallpapers (${teerthWallpaperCount})`
             : `तीर्थ वॉलपेपर (${teerthWallpaperCount})`}
-        </button>
-      </div>
+ </button>
+ </div>
 
       {/* Gallery Grid — Strictly Uncropped object-contain Safe Frames */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {filteredGalleryList.map((item) => (
-          <div
+ <div
             key={item.id}
             style={{
               backgroundColor: theme.cardBg,
@@ -981,7 +981,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
             }}
             className="rounded-2xl border-2 shadow-md flex flex-col justify-between group overflow-hidden"
           >
-            <div
+ <div
               onClick={() => {
                 sacredHaptics.lightTap();
                 setLightboxItem(item);
@@ -991,7 +991,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
               }}
               className="relative cursor-pointer p-3 sm:p-4 flex items-center justify-center min-h-[190px]"
             >
-              <div
+ <div
                 className={`relative w-full flex items-center justify-center transition-all duration-300 ${
                   isGoldBorderOn
                     ? 'border-[3px] border-amber-500 shadow-[0_0_20px_rgba(217,119,6,0.3)] rounded-xl p-4 bg-amber-50/50 dark:bg-stone-900/80 ring-2 ring-amber-300/60'
@@ -999,31 +999,31 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
                 }`}
               >
                 {isGoldBorderOn && (
-                  <>
-                    <div className="absolute top-1 left-1.5 text-[10px] text-amber-600 dark:text-amber-400 font-serif select-none pointer-events-none">
+ <>
+ <div className="absolute top-1 left-1.5 text-[10px] text-amber-600 dark:text-amber-400 font-serif select-none pointer-events-none">
                       ╔═❖
-                    </div>
-                    <div className="absolute top-1 right-1.5 text-[10px] text-amber-600 dark:text-amber-400 font-serif select-none pointer-events-none">
+ </div>
+ <div className="absolute top-1 right-1.5 text-[10px] text-amber-600 dark:text-amber-400 font-serif select-none pointer-events-none">
                       ❖═╗
-                    </div>
-                    <div className="absolute bottom-1 left-1.5 text-[10px] text-amber-600 dark:text-amber-400 font-serif select-none pointer-events-none">
+ </div>
+ <div className="absolute bottom-1 left-1.5 text-[10px] text-amber-600 dark:text-amber-400 font-serif select-none pointer-events-none">
                       ╚═❖
-                    </div>
-                    <div className="absolute bottom-1 right-1.5 text-[10px] text-amber-600 dark:text-amber-400 font-serif select-none pointer-events-none">
+ </div>
+ <div className="absolute bottom-1 right-1.5 text-[10px] text-amber-600 dark:text-amber-400 font-serif select-none pointer-events-none">
                       ❖═╝
-                    </div>
-                  </>
+ </div>
+ </>
                 )}
 
                 {item.imageUrl ? (
-                  <div
+ <div
                     className={
                       imageFitMode === 'cover'
                         ? 'w-full aspect-[4/3] overflow-hidden rounded-lg'
                         : 'w-full flex items-center justify-center'
                     }
                   >
-                    <OfflineMediaImage
+ <OfflineMediaImage
                       src={item.imageUrl}
                       fallbackSrc="/images/saheb_world_logo_main.webp"
                       alt={item.title[language] || item.title.hi}
@@ -1034,13 +1034,13 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
                           : 'w-full h-auto max-h-[520px] object-contain block mx-auto rounded-lg'
                       }
                     />
-                  </div>
+ </div>
                 ) : item.sacredSvgType ? (
-                  <SacredEmblemArtwork type={item.sacredSvgType} />
+ <SacredEmblemArtwork type={item.sacredSvgType} />
                 ) : null}
-              </div>
+ </div>
 
-              <button
+ <button
                 type="button"
                 aria-label="Full View"
                 onClick={(e) => {
@@ -1050,35 +1050,35 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
                 }}
                 className="absolute top-3 right-3 bg-black/55 text-white p-2 rounded-xl backdrop-blur-xs opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer"
               >
-                <Maximize2 className="w-4 h-4" />
-              </button>
-            </div>
+ <Maximize2 className="w-4 h-4" />
+ </button>
+ </div>
 
-            <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
-              <div className="space-y-1">
-                <div className="flex items-center gap-1.5 flex-wrap">
+ <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
+ <div className="space-y-1">
+ <div className="flex items-center gap-1.5 flex-wrap">
                   {item.tags.some((t) => t === 'teerth' || t === 'wallpaper') && (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold font-serif bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30">
+ <span className="px-2 py-0.5 rounded-full text-[10px] font-bold font-serif bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30">
                       {language === 'pb' ? 'ਤੀਰਥ ਵਾਲਪੇਪਰ' : language === 'en' ? 'Teerth Wallpaper' : 'तीर्थ वॉलपेपर'}
-                    </span>
+ </span>
                   )}
-                </div>
-                <h3
+ </div>
+ <h3
                   style={{ color: theme.sacredMaroon }}
                   className="font-serif font-black text-base leading-snug break-words"
                 >
                   {item.title[language] || item.title.hi}
-                </h3>
+ </h3>
                 {(item.subtitle[language] || item.subtitle.hi) && (
-                  <p className="text-xs font-serif opacity-80 leading-relaxed break-words">
+ <p className="text-xs font-serif opacity-80 leading-relaxed break-words">
                     {item.subtitle[language] || item.subtitle.hi}
-                  </p>
+ </p>
                 )}
-              </div>
+ </div>
 
-              <div className="flex items-center justify-between gap-2 pt-3 border-t border-amber-500/20">
+ <div className="flex items-center justify-between gap-2 pt-3 border-t border-amber-500/20">
                 {item.imageUrl ? (
-                  <button
+ <button
                     type="button"
                     onClick={() => handleDownloadImage(item)}
                     style={{
@@ -1088,17 +1088,17 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
                     }}
                     className="flex-1 py-2 px-3 rounded-xl border font-serif font-bold text-xs inline-flex items-center justify-center gap-1.5 shadow-sm hover:opacity-90 active:scale-95 transition cursor-pointer whitespace-nowrap"
                   >
-                    <Download className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                    <span>
+ <Download className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+ <span>
                       {language === 'pb'
                         ? 'ਡਾਊਨਲੋਡ'
                         : language === 'en'
                         ? 'Download'
                         : 'डाउनलोड करें'}
-                    </span>
-                  </button>
+ </span>
+ </button>
                 ) : (
-                  <button
+ <button
                     type="button"
                     onClick={() => setLightboxItem(item)}
                     style={{
@@ -1108,12 +1108,12 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
                     }}
                     className="flex-1 py-2 px-3 rounded-xl border font-serif font-bold text-xs inline-flex items-center justify-center gap-1.5 shadow-sm hover:opacity-90 transition cursor-pointer whitespace-nowrap"
                   >
-                    <Maximize2 className="w-3.5 h-3.5 shrink-0" />
-                    <span>{language === 'pb' ? 'ਦਰਸ਼ਨ ਕਰੋ' : language === 'en' ? 'View' : 'दर्शन करें'}</span>
-                  </button>
+ <Maximize2 className="w-3.5 h-3.5 shrink-0" />
+ <span>{language === 'pb' ? 'ਦਰਸ਼ਨ ਕਰੋ' : language === 'en' ? 'View' : 'दर्शन करें'}</span>
+ </button>
                 )}
 
-                <button
+ <button
                   type="button"
                   onClick={() => handleShareImage(item)}
                   style={{
@@ -1125,55 +1125,55 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
                   title="Share"
                   aria-label="Share"
                 >
-                  <Share2 className="w-3.5 h-3.5 text-amber-600" />
-                </button>
+ <Share2 className="w-3.5 h-3.5 text-amber-600" />
+ </button>
 
                 {item.source === 'local' && (
-                  <button
+ <button
                     type="button"
                     onClick={() => handleDeleteLocal(item.id)}
                     className="py-2 px-3 rounded-xl border border-red-500/35 bg-red-500/10 text-red-700 dark:text-red-300 font-serif font-bold text-xs inline-flex items-center justify-center hover:bg-red-500/20 transition cursor-pointer shrink-0"
                     title="Delete"
                     aria-label="Delete"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
+ <Trash2 className="w-3.5 h-3.5" />
+ </button>
                 )}
-              </div>
-            </div>
-          </div>
+ </div>
+ </div>
+ </div>
         ))}
-      </div>
+ </div>
 
       {/* Responsive Portal Lightbox Modal (never clipped by parent transforms) */}
       {lightboxItem &&
         typeof document !== 'undefined' &&
         createPortal(
-          <div
+ <div
             role="dialog"
             aria-modal="true"
             aria-label={lightboxItem.title[language] || lightboxItem.title.hi}
             onClick={() => setLightboxItem(null)}
             className="saheb-modal-backdrop saheb-modal-top bg-black/90 backdrop-blur-md animate-fadeIn"
           >
-            <div
+ <div
               onClick={(e) => e.stopPropagation()}
               className="relative w-full max-w-5xl max-h-[94dvh] rounded-2xl border border-amber-500/45 bg-[#140E0A] text-white shadow-2xl flex flex-col overflow-hidden"
             >
               {/* Sticky Header */}
-              <div className="shrink-0 flex items-center justify-between gap-3 px-4 py-3 border-b border-amber-500/25 bg-black/60">
-                <div className="min-w-0 flex items-center gap-2.5">
+ <div className="shrink-0 flex items-center justify-between gap-3 px-4 py-3 border-b border-amber-500/25 bg-black/60">
+ <div className="min-w-0 flex items-center gap-2.5">
                   {filteredGalleryList.length > 1 && lightboxIndex >= 0 && (
-                    <span className="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/35 text-amber-200 font-mono text-xs tabular-nums shrink-0">
+ <span className="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/35 text-amber-200 font-mono text-xs tabular-nums shrink-0">
                       {lightboxIndex + 1} / {filteredGalleryList.length}
-                    </span>
+ </span>
                   )}
-                  <h3 className="font-serif font-bold text-sm sm:text-base text-amber-50 truncate">
+ <h3 className="font-serif font-bold text-sm sm:text-base text-amber-50 truncate">
                     {lightboxItem.title[language] || lightboxItem.title.hi}
-                  </h3>
-                </div>
+ </h3>
+ </div>
 
-                <button
+ <button
                   type="button"
                   onClick={() => {
                     sacredHaptics.lightTap();
@@ -1182,24 +1182,24 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
                   aria-label="Close"
                   className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-red-600/85 border border-white/25 text-white flex items-center justify-center transition cursor-pointer shrink-0"
                 >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
+ <X className="w-5 h-5" />
+ </button>
+ </div>
 
               {/* Main Image Viewport */}
-              <div className="relative flex-1 min-h-0 flex items-center justify-center p-2.5 sm:p-4 bg-black/50 overflow-hidden">
+ <div className="relative flex-1 min-h-0 flex items-center justify-center p-2.5 sm:p-4 bg-black/50 overflow-hidden">
                 {filteredGalleryList.length > 1 && (
-                  <button
+ <button
                     type="button"
                     onClick={() => handleNavigateLightbox(-1)}
                     aria-label="Previous image"
                     className="absolute left-2 sm:left-3 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/70 hover:bg-amber-600/90 border border-amber-400/45 text-white flex items-center justify-center transition cursor-pointer shadow-lg"
                   >
-                    <ChevronLeft className="w-5 h-5" />
-                  </button>
+ <ChevronLeft className="w-5 h-5" />
+ </button>
                 )}
 
-                <div
+ <div
                   className={`relative flex items-center justify-center transition-all duration-300 ${
                     imageFitMode === 'cover' ? 'w-full h-[56dvh] sm:h-[64dvh]' : 'max-w-full max-h-full'
                   } ${
@@ -1209,7 +1209,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
                   }`}
                 >
                   {lightboxItem.imageUrl ? (
-                    <OfflineMediaImage
+ <OfflineMediaImage
                       src={lightboxItem.imageUrl}
                       fallbackSrc="/images/saheb_world_logo_main.webp"
                       alt={lightboxItem.title[language] || lightboxItem.title.hi}
@@ -1220,32 +1220,32 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
                       }
                     />
                   ) : lightboxItem.sacredSvgType ? (
-                    <SacredEmblemArtwork type={lightboxItem.sacredSvgType} className="w-64 h-64 sm:w-72 sm:h-72" />
+ <SacredEmblemArtwork type={lightboxItem.sacredSvgType} className="w-64 h-64 sm:w-72 sm:h-72" />
                   ) : null}
-                </div>
+ </div>
 
                 {filteredGalleryList.length > 1 && (
-                  <button
+ <button
                     type="button"
                     onClick={() => handleNavigateLightbox(1)}
                     aria-label="Next image"
                     className="absolute right-2 sm:right-3 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/70 hover:bg-amber-600/90 border border-amber-400/45 text-white flex items-center justify-center transition cursor-pointer shadow-lg"
                   >
-                    <ChevronRight className="w-5 h-5" />
-                  </button>
+ <ChevronRight className="w-5 h-5" />
+ </button>
                 )}
-              </div>
+ </div>
 
               {/* Sticky Footer Controls */}
-              <div className="shrink-0 px-3.5 sm:px-4 py-3 border-t border-amber-500/25 bg-black/65 space-y-2.5">
+ <div className="shrink-0 px-3.5 sm:px-4 py-3 border-t border-amber-500/25 bg-black/65 space-y-2.5">
                 {(lightboxItem.subtitle[language] || lightboxItem.subtitle.hi) && (
-                  <p className="max-h-20 overflow-y-auto text-xs sm:text-sm font-serif text-amber-200/90 text-center break-words px-1">
+ <p className="max-h-20 overflow-y-auto text-xs sm:text-sm font-serif text-amber-200/90 text-center break-words px-1">
                     {lightboxItem.subtitle[language] || lightboxItem.subtitle.hi}
-                  </p>
+ </p>
                 )}
 
-                <div className="flex flex-wrap items-center justify-center gap-2">
-                  <button
+ <div className="flex flex-wrap items-center justify-center gap-2">
+ <button
                     type="button"
                     onClick={() => {
                       sacredHaptics.lightTap();
@@ -1258,11 +1258,11 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
                     }`}
                   >
                     {imageFitMode === 'cover' ? (
-                      <Minimize2 className="w-3.5 h-3.5 text-amber-200 shrink-0" />
+ <Minimize2 className="w-3.5 h-3.5 text-amber-200 shrink-0" />
                     ) : (
-                      <Maximize2 className="w-3.5 h-3.5 text-amber-200 shrink-0" />
+ <Maximize2 className="w-3.5 h-3.5 text-amber-200 shrink-0" />
                     )}
-                    <span>
+ <span>
                       {imageFitMode === 'cover'
                         ? language === 'pb'
                           ? 'ਪੂਰਾ ਫ੍ਰੇਮ (Cover)'
@@ -1274,10 +1274,10 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
                         : language === 'en'
                         ? 'Full Image: Contain'
                         : 'पूरा चित्र (Contain)'}
-                    </span>
-                  </button>
+ </span>
+ </button>
 
-                  <button
+ <button
                     type="button"
                     onClick={() => {
                       sacredHaptics.lightTap();
@@ -1289,45 +1289,45 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
                         : 'bg-white/10 border-amber-400/35 text-amber-100 hover:bg-white/15'
                     }`}
                   >
-                    <span>🖼️</span>
-                    <span>
+ <span>🖼️</span>
+ <span>
                       {language === 'pb'
                         ? `ਸੁਨਹਿਰੀ ਬਾਰਡਰ: ${isGoldBorderOn ? 'ਚਾਲੂ' : 'ਬੰਦ'}`
                         : language === 'en'
                         ? `Gold Border: ${isGoldBorderOn ? 'ON' : 'OFF'}`
                         : `सुनहरा बॉर्डर: ${isGoldBorderOn ? 'चालू' : 'बंद'}`}
-                    </span>
-                  </button>
+ </span>
+ </button>
 
-                  <button
+ <button
                     type="button"
                     onClick={() => handleDownloadImage(lightboxItem)}
                     className="px-4 py-2 rounded-xl border border-amber-500 bg-[#7F1D1D] hover:bg-[#991B1B] text-amber-100 text-xs font-serif font-bold inline-flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap"
                   >
-                    <Download className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                    <span>
+ <Download className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+ <span>
                       {language === 'pb'
                         ? 'ਡਾਊਨਲੋਡ'
                         : language === 'en'
                         ? 'Download'
                         : 'डाउनलोड करें'}
-                    </span>
-                  </button>
+ </span>
+ </button>
 
-                  <button
+ <button
                     type="button"
                     onClick={() => handleShareImage(lightboxItem)}
                     className="px-3.5 py-2 rounded-xl border border-amber-400/35 bg-white/10 hover:bg-white/15 text-amber-100 text-xs font-serif font-bold inline-flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap"
                   >
-                    <Share2 className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                    <span>{language === 'pb' ? 'ਸਾਂਝਾ ਕਰੋ' : language === 'en' ? 'Share' : 'शेयर करें'}</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>,
+ <Share2 className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+ <span>{language === 'pb' ? 'ਸਾਂਝਾ ਕਰੋ' : language === 'en' ? 'Share' : 'शेयर करें'}</span>
+ </button>
+ </div>
+ </div>
+ </div>
+ </div>,
           document.body
         )}
-    </div>
+ </div>
   );
 };
