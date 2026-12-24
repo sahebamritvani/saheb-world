@@ -78,17 +78,22 @@ export const DailyHukamnamaCard: React.FC<DailyHukamnamaCardProps> = ({
   const isPb = language === 'pb';
   const isEn = language === 'en';
 
-  const moolLines: string[] = isPb 
-    ? verse.moolGurmukhi 
-    : isEn && verse.moolRoman?.length 
-    ? verse.moolRoman 
-    : verse.moolDevanagari;
+  const safeGurmukhi: string[] = Array.isArray(verse?.moolGurmukhi) ? verse.moolGurmukhi : [];
+  const safeDevanagari: string[] = Array.isArray(verse?.moolDevanagari) ? verse.moolDevanagari : [];
+  const safeRoman: string[] = Array.isArray(verse?.moolRoman) ? verse.moolRoman : [];
 
-  const bhavarthText = isPb 
-    ? verse.bhavarth?.pb 
-    : isEn 
-    ? verse.bhavarth?.en 
-    : verse.bhavarth?.hi;
+  const moolLines: string[] = isPb
+    ? safeGurmukhi.length ? safeGurmukhi : safeDevanagari
+    : isEn && safeRoman.length
+    ? safeRoman
+    : safeDevanagari;
+
+  const bhavarthText =
+    (isPb
+      ? verse?.bhavarth?.pb
+      : isEn
+      ? verse?.bhavarth?.en
+      : verse?.bhavarth?.hi) || verse?.bhavarth?.hi || '';
 
   const sanitizeSacredLine = (line: string): string =>
     (line || '').replace(/([।॥])\s*[।॥]/g, '$1').trim();
@@ -140,8 +145,8 @@ export const DailyHukamnamaCard: React.FC<DailyHukamnamaCardProps> = ({
 
     const shareText =
  `${header}\n${sub}\n\n` +
- `${verse.moolGurmukhi.join('\n')}\n\n` +
- `${verse.moolDevanagari.join('\n')}\n\n` +
+ `${safeGurmukhi.join('\n')}\n\n` +
+ `${safeDevanagari.join('\n')}\n\n` +
  `${bhavarthLabel}\n${bhavarthText}\n\n` +
  `${discLabel}\n\n` +
  `${footer}\nSaheb World`;
@@ -160,7 +165,7 @@ export const DailyHukamnamaCard: React.FC<DailyHukamnamaCardProps> = ({
         })
         .catch(() => {});
     } else {
-      navigator.clipboard.writeText(shareText);
+      navigator.clipboard?.writeText?.(shareText).catch(() => {});
       setShareCopied(true);
       setTimeout(() => setShareCopied(false), 2500);
     }
@@ -256,7 +261,7 @@ export const DailyHukamnamaCard: React.FC<DailyHukamnamaCardProps> = ({
         >
           {language === 'pb' ? (
  <div className="space-y-1 text-center">
-              {verse.moolGurmukhi.map((line: string, idx: number) => (
+              {(safeGurmukhi.length ? safeGurmukhi : safeDevanagari).map((line: string, idx: number) => (
  <p
                   key={idx}
                   style={{ color: theme.sacredMaroon }}
@@ -268,9 +273,9 @@ export const DailyHukamnamaCard: React.FC<DailyHukamnamaCardProps> = ({
  </div>
           ) : isEn ? (
  <div className="space-y-2.5 text-center">
-              {verse.moolRoman && verse.moolRoman.length > 0 && (
+              {safeRoman.length > 0 && (
  <div className="space-y-1">
-                  {verse.moolRoman.map((line: string, idx: number) => (
+                  {safeRoman.map((line: string, idx: number) => (
  <p
                       key={idx}
                       style={{ color: theme.sacredMaroon }}
@@ -282,7 +287,7 @@ export const DailyHukamnamaCard: React.FC<DailyHukamnamaCardProps> = ({
  </div>
               )}
  <div className="pt-2 border-t space-y-1" style={{ borderColor: theme.cardBorder }}>
-                {verse.moolDevanagari.map((line: string, idx: number) => (
+                {safeDevanagari.map((line: string, idx: number) => (
  <p
                     key={`en-dev-${idx}`}
                     style={{ color: theme.textPrimary }}
@@ -295,7 +300,7 @@ export const DailyHukamnamaCard: React.FC<DailyHukamnamaCardProps> = ({
  </div>
           ) : (
  <div className="space-y-1 text-center">
-              {verse.moolDevanagari.map((line: string, idx: number) => (
+              {safeDevanagari.map((line: string, idx: number) => (
  <p
                   key={idx}
                   style={{ color: theme.sacredMaroon }}

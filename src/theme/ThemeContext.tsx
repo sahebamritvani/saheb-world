@@ -1720,7 +1720,7 @@ export const SpiritualThemeProvider: React.FC<{ children: React.ReactNode }> = (
               }}
             >
  <img
-                src="/images/saheb_world_logo_main.webp"
+                src="/Saheb_World_icon.jpg"
                 alt=""
                 style={{
                   width: '380px',

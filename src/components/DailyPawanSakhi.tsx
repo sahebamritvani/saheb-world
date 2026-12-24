@@ -125,7 +125,7 @@ interface DailyPawanSakhiProps {
 }
 
 export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
-  sakhi,
+  sakhi: rawSakhi,
   language,
   selectedDate,
   onSelectDate,
@@ -149,6 +149,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
   onOpenWallpaperWithHukamnama,
   isCustomSakhiActive = false
 }) => {
+  const sakhi = rawSakhi || STARTER_SAKHIS[0];
   const { theme, isDarkMode, fontSize, lineHeight, fontFamily, isSahajMode, setIsSahajMode, globalWallpaper } = useAppTheme();
   const activeFontClass = fontFamily === 'sans' ? 'font-saral font-sans' : 'font-granth font-serif';
   const { language: contextLang, setLanguage, t: contextT } = useLanguage();
@@ -340,7 +341,10 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
     if (typeof window !== 'undefined') {
       try {
         const saved = localStorage.getItem('sahebworld_show_kal_chintan');
-        if (saved !== null) return JSON.parse(saved);
+        if (saved !== null) {
+          const parsed = JSON.parse(saved);
+          return typeof parsed === 'boolean' ? parsed : true;
+        }
       } catch {}
     }
     return true;
@@ -361,7 +365,10 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
     if (typeof window !== 'undefined') {
       try {
         const stored = localStorage.getItem('sahebworld_kal_chintan_reflections');
-        if (stored) return JSON.parse(stored);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          return Array.isArray(parsed) ? parsed : [];
+        }
       } catch {}
     }
     return [];
@@ -668,7 +675,11 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
   const [bookmarkedSlots, setBookmarkedSlots] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem('sahebworld_bookmarked_slots');
-      return saved ? JSON.parse(saved) : ['slot-1-nitnem', 'slot-8-sggs'];
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return Array.isArray(parsed) ? parsed : ['slot-1-nitnem', 'slot-8-sggs'];
+      }
+      return ['slot-1-nitnem', 'slot-8-sggs'];
     } catch {
       return ['slot-1-nitnem', 'slot-8-sggs'];
     }
@@ -860,23 +871,23 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
         raag: 'Bani',
         ang: 1,
         title: {
-          pb: sakhi.categoryTitle.pb,
-          hi: sakhi.categoryTitle.hi,
-          en: sakhi.categoryTitle.en,
+          pb: sakhi.categoryTitle?.pb || sakhi.categoryTitle?.hi || '',
+          hi: sakhi.categoryTitle?.hi || '',
+          en: sakhi.categoryTitle?.en || sakhi.categoryTitle?.hi || '',
         },
-        moolGurmukhi: [sakhi.text.pb || sakhi.text.hi],
-        moolDevanagari: [sakhi.text.hi],
-        moolRoman: [sakhi.transliteration || sakhi.text.en],
+        moolGurmukhi: [sakhi.text?.pb || sakhi.text?.hi || ''],
+        moolDevanagari: [sakhi.text?.hi || ''],
+        moolRoman: [sakhi.transliteration || sakhi.text?.en || sakhi.text?.hi || ''],
         shabdarth: [],
         bhavarth: {
-          pb: sakhi.bhavarth.pb,
-          hi: sakhi.bhavarth.hi,
-          en: sakhi.bhavarth.en,
+          pb: sakhi.bhavarth?.pb || sakhi.bhavarth?.hi || '',
+          hi: sakhi.bhavarth?.hi || '',
+          en: sakhi.bhavarth?.en || sakhi.bhavarth?.hi || '',
         },
         chintan: {
-          pb: sakhi.contemplation.pb,
-          hi: sakhi.contemplation.hi,
-          en: sakhi.contemplation.en,
+          pb: sakhi.contemplation?.pb || sakhi.contemplation?.hi || '',
+          hi: sakhi.contemplation?.hi || '',
+          en: sakhi.contemplation?.en || sakhi.contemplation?.hi || '',
         },
         acharana: {
           pb: sakhi.practicalApplication?.pb || '',
@@ -928,7 +939,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
               </span>
               <span aria-hidden="true" className="opacity-40">·</span>
               <span className={`truncate py-0.5 ${card.accentClass}`}>
-                {card.kicker[language] || card.kicker.hi}
+                {card?.kicker?.[language] || card?.kicker?.hi || ''}
               </span>
               {isLoaded && slotStatus && (
                 <>
@@ -968,13 +979,13 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
               className="font-serif font-black text-xs sm:text-sm leading-[1.75] py-0.5 tracking-tight transition line-clamp-2"
               style={{ color: theme.sacredMaroon }}
             >
-              {card.title[language] || card.title.hi}
+              {card?.title?.[language] || card?.title?.hi || ''}
             </h5>
             <p
               className="text-[11px] opacity-85 mt-0.5 line-clamp-2 font-serif leading-[1.7]"
               style={{ color: theme.textSecondary }}
             >
-              {card.description[language] || card.description.hi}
+              {card?.description?.[language] || card?.description?.hi || ''}
             </p>
           </div>
         </div>
@@ -984,7 +995,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
           className="mt-2.5 pt-2 border-t w-full flex items-center justify-between text-[11px] font-bold leading-[1.6]"
         >
           <span className={`font-serif py-0.5 ${card.accentClass}`}>
-            {card.actionLabel[language] || card.actionLabel.hi}
+            {card?.actionLabel?.[language] || card?.actionLabel?.hi || ''}
           </span>
           <ChevronRight
             size={13}
@@ -1098,9 +1109,10 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
   // Compute all available sakhi categories with counts
   const allCategories = useMemo(() => {
     const catMap = new Map<string, { id: string; title: string; count: number }>();
-    sakhisList.forEach((s) => {
+    (sakhisList || []).forEach((s) => {
+      if (!s) return;
       const id = s.category || 'other';
-      const title = s.categoryTitle[language] || s.categoryTitle.hi || id;
+      const title = s.categoryTitle?.[language] || s.categoryTitle?.hi || id;
       if (!catMap.has(id)) {
         catMap.set(id, { id, title, count: 1 });
       } else {
@@ -1480,7 +1492,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                         #{s.slotNumber}
  </span>
  <span className="font-serif font-bold truncate" style={{ color: theme.sacredMaroon }}>
-                        {s.title[language] || s.title.hi}
+                        {s?.title?.[language] || s?.title?.hi || ''}
  </span>
  </div>
  <ChevronRight className="w-3.5 h-3.5 text-amber-600 shrink-0" />
@@ -1510,7 +1522,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                         {v.raag} • Ang {v.ang}
  </span>
  <span className="font-serif font-bold truncate" style={{ color: theme.sacredMaroon }}>
-                        {v.title[language] || v.title.hi}
+                        {v?.title?.[language] || v?.title?.hi || ''}
  </span>
  </div>
  <ChevronRight className="w-3.5 h-3.5 text-amber-600 shrink-0" />
@@ -1541,7 +1553,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                         #{sk.number}
  </span>
  <span className="font-serif font-bold truncate" style={{ color: theme.sacredMaroon }}>
-                        {sk.text[language] || sk.text.hi}
+                        {sk?.text?.[language] || sk?.text?.hi || ''}
  </span>
  </div>
  <ChevronRight className="w-3.5 h-3.5 text-amber-600 shrink-0" />
@@ -2097,7 +2109,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 className="px-2 py-0.5 rounded-lg text-[0.6875rem] font-semibold hover:opacity-85 transition cursor-pointer flex items-center gap-1 border border-amber-400/20 shrink-0"
               >
  <Layers className="w-3 h-3 text-amber-600" />
- <span>{sakhi.categoryTitle[language] || sakhi.categoryTitle.hi}</span>
+ <span>{sakhi?.categoryTitle?.[language] || sakhi?.categoryTitle?.hi || ''}</span>
  </button>
 
               {isCustomSakhiActive ? (
@@ -2385,7 +2397,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                 }}
                 className={`text-sm sm:text-base ${resolveLineHeightClass(lineHeight)} ${activeFontClass} break-words p-3 rounded-xl border`}
               >
-                {sakhi.bhavarth[language] || sakhi.bhavarth.hi}
+                {sakhi?.bhavarth?.[language] || sakhi?.bhavarth?.hi || ''}
  </p>
             )}
  </div>
@@ -2704,7 +2716,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
               style={{ color: theme.textPrimary }}
               className="text-xs font-serif font-semibold truncate"
             >
-              {dailyVowSummary.text[language] || dailyVowSummary.text.hi}
+              {dailyVowSummary?.text?.[language] || dailyVowSummary?.text?.hi || ''}
  </p>
  </div>
  </button>
@@ -2888,7 +2900,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
  <React.Fragment key={cat.id}>
                     {idx > 0 && <span aria-hidden="true" className="opacity-40">·</span>}
  <span>
-                      {cat.shortTitle[language] || cat.shortTitle.hi} ({count})
+                      {cat?.shortTitle?.[language] || cat?.shortTitle?.hi || ''} ({count})
  </span>
  </React.Fragment>
                 );
@@ -3149,11 +3161,11 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                         #{item.number}
  </span>
  <span className="text-[0.6875rem] font-semibold truncate" style={{ color: theme.textSecondary }}>
-                        {item.categoryTitle[language]}
+                        {item?.categoryTitle?.[language] || item?.categoryTitle?.hi || ''}
  </span>
  </div>
  <p className="font-serif text-xs sm:text-sm font-bold line-clamp-2" style={{ color: theme.sacredMaroon }}>
-                      {item.text[language]}
+                      {item?.text?.[language] || item?.text?.hi || ''}
  </p>
  </div>
 
@@ -3216,10 +3228,10 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
  </h3>
  <p className="text-xs truncate" style={{ color: theme.textSecondary }}>
                     {language === 'hi'
-                      ? `साखी #${sakhi.number} - ${sakhi.categoryTitle.hi}`
+                      ? `साखी #${sakhi.number} - ${sakhi?.categoryTitle?.hi || ''}`
                       : language === 'pb'
-                      ? `ਸਾਖੀ #${sakhi.number} - ${sakhi.categoryTitle.pb || sakhi.categoryTitle.hi}`
-                      : `Sakhi #${sakhi.number} - ${sakhi.categoryTitle.en || sakhi.categoryTitle.hi}`}
+                      ? `ਸਾਖੀ #${sakhi.number} - ${sakhi?.categoryTitle?.pb || sakhi?.categoryTitle?.hi || ''}`
+                      : `Sakhi #${sakhi.number} - ${sakhi?.categoryTitle?.en || sakhi?.categoryTitle?.hi || ''}`}
  </p>
  </div>
  </div>

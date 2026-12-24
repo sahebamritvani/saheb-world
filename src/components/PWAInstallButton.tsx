@@ -44,13 +44,13 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
       }`}
     >
  <img
-        src="/pwa-maskable-512x512.png"
+        src="/Saheb_World_icon.jpg"
         onError={(e) => {
-          e.currentTarget.src = '/images/saheb_world_logo_main.webp';
+          e.currentTarget.src = '/pwa-512x512.png';
         }}
         alt=""
         aria-hidden="true"
-        className="w-5 h-5 rounded-md object-contain shrink-0 bg-[#FAF4E6]"
+        className="w-5 h-5 rounded-full object-cover shrink-0 bg-[#FAF4E6]"
       />
  <span>{label}</span>
  </button>

@@ -22,42 +22,42 @@
   },
   "icons": [
     {
-      "src": "/images/saheb_world_logo_main.webp",
+      "src": "/Saheb_World_icon.jpg",
       "sizes": "512x512",
-      "type": "image/webp",
+      "type": "image/jpeg",
       "purpose": "any"
     },
     {
-      "src": "/pwa-192x192.webp",
+      "src": "/pwa-192x192.png",
       "sizes": "192x192",
-      "type": "image/webp",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/pwa-512x512.webp",
+      "src": "/pwa-512x512.png",
       "sizes": "512x512",
-      "type": "image/webp",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/pwa-maskable-512x512.webp",
+      "src": "/pwa-maskable-512x512.png",
       "sizes": "512x512",
-      "type": "image/webp",
+      "type": "image/png",
       "purpose": "maskable"
     }
   ],
   "screenshots": [
     {
-      "src": "/images/saheb_world_logo_main.webp",
+      "src": "/Saheb_World_icon.jpg",
       "sizes": "512x512",
-      "type": "image/webp",
+      "type": "image/jpeg",
       "form_factor": "narrow",
       "label": "Saheb World Mobile Swadhyay View"
     },
     {
-      "src": "/pwa-512x512.webp",
+      "src": "/pwa-512x512.png",
       "sizes": "512x512",
-      "type": "image/webp",
+      "type": "image/png",
       "form_factor": "wide",
       "label": "Saheb World Wide Granth Library Dashboard"
     }

@@ -5,19 +5,19 @@
 
 export const APP_ASSETS = {
   // Brand & Application Icons
-  masterLauncher: '/images/saheb_world_logo_main.webp',
-  appIcon: '/images/saheb_world_logo_main.webp',
-  logo: '/images/saheb_world_logo_main.webp',
-  icon: '/images/saheb_world_logo_main.webp',
-  touchIcon: '/images/saheb_world_logo_main.webp',
+  masterLauncher: '/Saheb_World_icon.jpg',
+  appIcon: '/Saheb_World_icon.jpg',
+  logo: '/Saheb_World_icon.jpg',
+  icon: '/Saheb_World_icon.jpg',
+  touchIcon: '/apple-touch-icon.png',
 
   // PWA Web App Icons
-  pwa192: '/pwa-192x192.webp',
-  pwa512: '/pwa-512x512.webp',
-  pwaMaskable192: '/pwa-maskable-192x192.webp',
-  pwaMaskable: '/pwa-maskable-512x512.webp',
-  appleTouchIcon: '/apple-touch-icon.webp',
-  manifest: '/manifest.webmanifest',
+  pwa192: '/pwa-192x192.png',
+  pwa512: '/pwa-512x512.png',
+  pwaMaskable192: '/pwa-maskable-192x192.png',
+  pwaMaskable: '/pwa-maskable-512x512.png',
+  appleTouchIcon: '/apple-touch-icon.png',
+  manifest: '/manifest.json',
 
   // Sacred Temple & Darshan Portraits (Neutral)
   portraits: {

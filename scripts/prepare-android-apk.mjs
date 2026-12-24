@@ -148,6 +148,19 @@ async function generateAndroidIcons(sourceIcon) {
     const outDir = path.join(RES_DIR, folder);
     ensureDir(outDir);
 
+    // Remove any default Capacitor .webp launcher icons to prevent Android resource collisions
+    for (const staleWebp of [
+      'ic_launcher.webp',
+      'ic_launcher_round.webp',
+      'ic_launcher_foreground.webp',
+      'ic_launcher_background.webp',
+    ]) {
+      const stalePath = path.join(outDir, staleWebp);
+      if (fs.existsSync(stalePath)) {
+        fs.unlinkSync(stalePath);
+      }
+    }
+
     const legacyBg = buildGoldenCreamBackgroundSvg(launcher, launcher, 68);
 
     // 1. Legacy Rounded-Square Launcher Icon (warm golden-cream full-bleed + centered emblem)
@@ -161,6 +174,7 @@ async function generateAndroidIcons(sourceIcon) {
         `</svg>`
     );
 
+    const legacyOut = path.join(outDir, 'ic_launcher.png');
     await sharp(legacyBg)
       .ensureAlpha()
       .composite([
@@ -168,7 +182,7 @@ async function generateAndroidIcons(sourceIcon) {
         { input: roundedMask, blend: 'dest-in' },
       ])
       .png({ compressionLevel: 9 })
-      .toFile(path.join(outDir, 'ic_launcher.png'));
+      .toFile(legacyOut);
 
     // 2. Round Launcher Icon (fills circle seamlessly with zero white gaps or clipping)
     const roundArtSize = Math.round(launcher * 0.93);
@@ -180,6 +194,7 @@ async function generateAndroidIcons(sourceIcon) {
         `</svg>`
     );
 
+    const roundOut = path.join(outDir, 'ic_launcher_round.png');
     await sharp(legacyBg)
       .ensureAlpha()
       .composite([
@@ -187,7 +202,7 @@ async function generateAndroidIcons(sourceIcon) {
         { input: circleMask, blend: 'dest-in' },
       ])
       .png({ compressionLevel: 9 })
-      .toFile(path.join(outDir, 'ic_launcher_round.png'));
+      .toFile(roundOut);
 
     // 3. Android Adaptive Foreground Layer (108dp transparent canvas)
     // Emblem sized cleanly to 70% of 108dp canvas (~75.6dp) and paired with a 6% inset
@@ -197,6 +212,7 @@ async function generateAndroidIcons(sourceIcon) {
     const pad = Math.round((foreground - artSize) / 2);
     const adaptiveEmblem = await createCircularEmblemBuffer(sourceIcon, artSize);
 
+    const fgOut = path.join(outDir, 'ic_launcher_foreground.png');
     await sharp({
       create: {
         width: foreground,
@@ -207,7 +223,14 @@ async function generateAndroidIcons(sourceIcon) {
     })
       .composite([{ input: adaptiveEmblem, top: pad, left: pad }])
       .png({ compressionLevel: 9 })
-      .toFile(path.join(outDir, 'ic_launcher_foreground.png'));
+      .toFile(fgOut);
+
+    for (const generatedPath of [legacyOut, roundOut, fgOut]) {
+      const stat = fs.statSync(generatedPath);
+      if (!stat.isFile() || stat.size === 0) {
+        throw new Error(`Generated Android icon is empty: ${generatedPath}`);
+      }
+    }
   }
 
   // Write Adaptive Icon XML, Warm Golden-Cream Radial Background Drawable & Fallback Color

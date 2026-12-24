@@ -96,16 +96,16 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
               className="absolute z-10 w-[190px] h-[190px] sm:w-[220px] sm:h-[220px] rounded-full border-[4px] shadow-2xl flex items-center justify-center overflow-hidden"
             >
  <img 
-                src="/images/saheb_world_logo_main.webp" 
+                src="/Saheb_World_icon.jpg" 
                 onError={(e) => {
                   const imgEl = e.currentTarget;
                   if (!imgEl.dataset.localFallback) {
                     imgEl.dataset.localFallback = '1';
-                    imgEl.src = '/images/saheb_world_logo_main.webp';
+                    imgEl.src = '/pwa-512x512.png';
                   }
                 }}
                 alt="Saheb World - Satguru Kabir Saheb"
-                className="w-full h-full object-cover scale-[1.03] select-none"
+                className="w-full h-full object-cover select-none"
               />
  </div>
 

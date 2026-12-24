@@ -46,6 +46,17 @@ function getDateCacheKey(date: Date): string {
   return `${HUKAMNAMA_CACHE_KEY_PREFIX}${y}-${m}-${day}`;
 }
 
+function isValidHukamnamaVerse(v: unknown): v is SggsKabirVerse {
+  if (!v || typeof v !== 'object') return false;
+  const candidate = v as Partial<SggsKabirVerse>;
+  return (
+    Array.isArray(candidate.moolDevanagari) &&
+    candidate.moolDevanagari.length > 0 &&
+    Array.isArray(candidate.moolGurmukhi) &&
+    candidate.moolGurmukhi.length > 0
+  );
+}
+
 /**
  * Synchronous getter returning cached daily Hukamnama for today or lightweight fallback
  * while the async SGGS bundle loads on demand.
@@ -55,7 +66,10 @@ export function getDailyHukamnama(date: Date = new Date()): SggsKabirVerse {
     try {
       const cached = localStorage.getItem(getDateCacheKey(date));
       if (cached) {
-        return JSON.parse(cached) as SggsKabirVerse;
+        const parsed = JSON.parse(cached);
+        if (isValidHukamnamaVerse(parsed)) {
+          return parsed;
+        }
       }
     } catch {}
   }
@@ -80,7 +94,7 @@ export async function getDailyHukamnamaAsync(date: Date = new Date()): Promise<S
     isRawItemDeleted(
       { id: v.id, title: v.title?.hi || v.moolDevanagari?.[0] || '' },
       deletedSet8,
- 'slot-8-sggs',
+      'slot-8-sggs',
       idx
     );
 
@@ -88,8 +102,8 @@ export async function getDailyHukamnamaAsync(date: Date = new Date()): Promise<S
     try {
       const cached = localStorage.getItem(getDateCacheKey(date));
       if (cached) {
-        const parsed = JSON.parse(cached) as SggsKabirVerse;
-        if (parsed && !isVerseDeleted(parsed, 0)) {
+        const parsed = JSON.parse(cached);
+        if (isValidHukamnamaVerse(parsed) && !isVerseDeleted(parsed, 0)) {
           return parsed;
         }
       }

@@ -217,16 +217,9 @@ export const Layout: React.FC<LayoutProps> = ({
   const longPressTimerRef = useRef<number | null>(null);
   const isLongPressingRef = useRef<boolean>(false);
 
-  // Draggable floating positions (Scroll Pill + Saheb Assistant)
+  // Draggable floating position for Quick Scroll Pill
   const scrollPillDrag = useDraggablePosition({
     storageKey: 'sahebworld_scroll_pill_pos',
-    dragThreshold: 6,
-    margin: 6,
-    topOffset: 42,
-    bottomOffset: 40,
-  });
-  const assistantDrag = useDraggablePosition({
-    storageKey: 'sahebworld_assistant_btn_pos',
     dragThreshold: 6,
     margin: 6,
     topOffset: 42,
@@ -2255,9 +2248,9 @@ export const Layout: React.FC<LayoutProps> = ({
           }}
           className={`border-b select-none ${globalWallpaper ? 'backdrop-blur-md' : ''}`}
         >
- <div className="py-1 sm:py-1.5 px-2 xs:px-3 sm:px-5 relative flex items-center justify-between gap-1.5 sm:gap-2 min-h-[38px] sm:min-h-[42px] w-full">
+ <div className="py-1.5 px-2.5 sm:px-5 relative flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-2 gap-y-1.5 min-h-[40px] w-full">
             {/* Left: Sidebar Toggle & App Brand */}
- <div className="z-10 flex items-center gap-1.5 sm:gap-2 shrink-0">
+ <div className="order-1 z-10 flex items-center gap-1.5 sm:gap-2 min-w-0 max-w-[58%] sm:max-w-none lg:shrink-0">
  <button
                 id="header-sidebar-toggle-btn"
                 onClick={() => setIsSidebarOpen(true)}
@@ -2274,35 +2267,35 @@ export const Layout: React.FC<LayoutProps> = ({
 
  <div
                 id="header-brand-link"
-                className="flex items-center gap-1.5 cursor-pointer select-none group shrink-0"
+                className="flex items-center gap-1.5 cursor-pointer select-none group min-w-0"
                 title="Saheb World"
                 onClick={handleHeaderBrandTap}
               >
  <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden shrink-0 shadow-2xs border border-amber-600/45 bg-[#FFFDF8]">
  <img
-                    src="/images/saheb_world_logo_main.webp"
+                    src="/Saheb_World_icon.jpg"
                     onError={(e) => {
                       const imgEl = e.currentTarget;
                       if (!imgEl.dataset.localFallback) {
                         imgEl.dataset.localFallback = '1';
-                        imgEl.src = '/pwa-maskable-512x512.webp';
+                        imgEl.src = '/pwa-512x512.png';
                       }
                     }}
                     alt={t.appName}
-                    className="w-full h-full object-cover scale-[1.03]"
+                    className="w-full h-full object-cover"
                   />
  </div>
  <span
                   style={{ color: theme.sacredMaroon }}
-                  className="text-xs sm:text-sm font-black font-serif tracking-tight drop-shadow-xs whitespace-nowrap"
+                  className="text-xs sm:text-sm font-black font-serif tracking-tight drop-shadow-xs truncate leading-[1.6] py-0.5"
                 >
                   {t.appName}
  </span>
  </div>
  </div>
 
-            {/* Center: Trilingual Switcher (Top Satyanaam Banner stays uniquely in universal sticky top bar) */}
-            <div className="flex-1 flex items-center justify-center px-1 min-w-0">
+            {/* Center: Trilingual Switcher (Wraps cleanly onto its own row on <lg screens so appName never collides) */}
+            <div className="order-3 lg:order-2 w-full lg:w-auto lg:flex-1 flex items-center justify-center pt-1 lg:pt-0 border-t border-amber-500/20 lg:border-t-0 px-1 min-w-0">
               <div className="flex items-center gap-0.5 rounded-full p-0.5 border border-amber-600/35 bg-amber-500/10 shrink-0">
                 {(['hi', 'pb', 'en'] as const).map((lang) => (
                   <button
@@ -2312,7 +2305,7 @@ export const Layout: React.FC<LayoutProps> = ({
                       sacredHaptics.lightTap();
                       onSelectLanguage(lang);
                     }}
-                    className={`px-2 sm:px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-serif font-bold leading-[1.6] transition-all cursor-pointer ${
+                    className={`px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-serif font-bold leading-[1.6] transition-all cursor-pointer ${
                       language === lang
                         ? 'bg-amber-800 text-amber-50 shadow-xs'
                         : 'text-amber-900 dark:text-amber-200 hover:bg-amber-500/20'
@@ -2326,7 +2319,7 @@ export const Layout: React.FC<LayoutProps> = ({
             </div>
 
             {/* Right: Install App, Seeker Profile, Settings & Fullscreen Buttons */}
- <div className="z-10 shrink-0 flex items-center gap-1 sm:gap-1.5 justify-end justify-self-end">
+ <div className="order-2 lg:order-3 z-10 shrink-0 flex items-center gap-1 sm:gap-1.5 justify-end justify-self-end">
             {/* Install App Button — Hidden only in standalone display mode */}
             {!(pwaStandalone || isAppInstalled) && (
  <button
@@ -2347,13 +2340,13 @@ export const Layout: React.FC<LayoutProps> = ({
                 aria-label={language === 'pb' ? 'ਐਪ ਇੰਸਟਾਲ ਕਰੋ' : language === 'en' ? 'Install App' : 'ऐप इंस्टॉल करें'}
               >
  <img
-                  src="/images/saheb_world_logo_main.webp"
+                  src="/Saheb_World_icon.jpg"
                   onError={(e) => {
-                    e.currentTarget.src = '/pwa-maskable-512x512.webp';
+                    e.currentTarget.src = '/pwa-512x512.png';
                   }}
                   alt=""
                   aria-hidden="true"
-                  className="w-4 h-4 rounded-[4px] object-contain shrink-0 bg-[#FAF4E6]"
+                  className="w-4 h-4 rounded-full object-cover shrink-0 bg-[#FAF4E6]"
                 />
  <span className="text-[10px] sm:text-[0.6875rem] font-bold font-serif whitespace-nowrap sm:hidden">
                   {language === 'pb' ? 'ਇੰਸਟਾਲ' : language === 'en' ? 'Install' : 'इंस्टॉल'}
@@ -2729,12 +2722,12 @@ export const Layout: React.FC<LayoutProps> = ({
                     style={{ borderColor: isDarkMode ? '#C28A2B' : '#B47B1B' }}
                   >
                     <img
-                      src="/images/saheb_world_logo_main.webp"
+                      src="/Saheb_World_icon.jpg"
                       onError={(e) => {
-                        e.currentTarget.src = '/pwa-maskable-512x512.webp';
+                        e.currentTarget.src = '/pwa-512x512.png';
                       }}
                       alt={t.appName}
-                      className="w-full h-full object-cover scale-[1.03]"
+                      className="w-full h-full object-cover"
                     />
                   </div>
                   <div className="flex flex-col min-w-0">
@@ -3799,92 +3792,6 @@ export const Layout: React.FC<LayoutProps> = ({
         )}
  </AnimatePresence>
 
-      {/* Floating Movable Quick-Access 100% Offline Saheb Assistant Official Golden Emblem Button */}
-      {!effectiveZenMode &&
-        currentView !== 'nature-wallpaper' &&
-        currentView !== 'vani-card-maker' && (
- <button
-          id="floating-saheb-assistant-btn"
-          ref={(node) => {
-            assistantDrag.elementRef.current = node;
-          }}
-          type="button"
-          onPointerDown={(e) => {
-            assistantDrag.beginDrag(e.clientX, e.clientY, e.pointerId, e.currentTarget);
-          }}
-          onPointerMove={(e) => {
-            const btnEl = e.currentTarget;
-            const pid = e.pointerId;
-            assistantDrag.moveDrag(e.clientX, e.clientY, () => {
-              try {
-                btnEl.setPointerCapture(pid);
-              } catch {}
-            });
-          }}
-          onPointerUp={(e) => {
-            try {
-              if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-                e.currentTarget.releasePointerCapture(e.pointerId);
-              }
-            } catch {}
-            assistantDrag.endDrag();
-          }}
-          onPointerCancel={(e) => {
-            try {
-              if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-                e.currentTarget.releasePointerCapture(e.pointerId);
-              }
-            } catch {}
-            assistantDrag.endDrag();
-          }}
-          onClick={() => {
-            if (assistantDrag.consumeSuppressedClick()) return;
-            sacredHaptics.lightTap();
-            setShowSahebAssistantModal(true);
-          }}
-          style={{
-            backgroundColor: '#7C1D00',
-            borderColor: '#F59E0B',
-            color: '#FFFBEB',
-            ...(assistantDrag.position
-              ? {
-                  left: `${assistantDrag.position.x}px`,
-                  top: `${assistantDrag.position.y}px`,
-                  bottom: 'auto',
-                  right: 'auto',
-                }
-              : {}),
-          }}
-          className={`fixed z-[45] w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border-2 shadow-xl flex items-center justify-center transition-transform select-none touch-none print:hidden ${
-            assistantDrag.position
-              ? ''
-              : `left-3 sm:left-5 ${
-                  currentView === 'nitnem-gutka'
-                    ? 'bottom-[112px] sm:bottom-[116px]'
-                    : 'bottom-14'
-                }`
-          } ${assistantDrag.isDragging ? 'cursor-grabbing ring-2 ring-amber-300/80 scale-105' : 'cursor-grab hover:scale-105 active:scale-95'}`}
-          title={
-            language === 'pb'
-              ? 'ਸਾਹੇਬ ਸਵਾਧਿਆਏ ਸਹਾਇਕ (ਖਿਸਕਾਓ ਜਾਂ ਟੈਪ ਕਰੋ)'
-              : language === 'en'
-              ? 'Saheb Assistant (Tap to open, drag to move)'
-              : 'साहेब स्वाध्याय सहायक (खोलने हेतु टैप करें, ड्रैग करके कहीं भी रखें)'
-          }
-          aria-label="Saheb Assistant"
-        >
- <img
-            src="/images/saheb_world_logo_main.webp"
-            onError={(e) => {
-              e.currentTarget.src = '/pwa-maskable-512x512.webp';
-            }}
-            alt="Saheb World"
-            draggable={false}
-            className="w-full h-full object-cover scale-[1.03] pointer-events-none select-none"
-          />
- </button>
-      )}
-
       {/* Simplified Public PWA Install App Modal */}
  <AnimatePresence>
         {showInstallModal && !pwaStandalone && (
@@ -3963,12 +3870,12 @@ export const Layout: React.FC<LayoutProps> = ({
  <div className="flex flex-col items-center justify-center gap-2">
  <div className="w-20 h-20 rounded-[22px] overflow-hidden border-2 border-amber-500/60 bg-[#FAF4E6] shadow-lg flex items-center justify-center">
  <img
-                        src="/images/saheb_world_logo_main.webp"
+                        src="/Saheb_World_icon.jpg"
                         onError={(e) => {
-                          e.currentTarget.src = '/pwa-maskable-512x512.webp';
+                          e.currentTarget.src = '/pwa-512x512.png';
                         }}
                         alt="Saheb World App Icon"
-                        className="w-full h-full object-cover scale-[1.03]"
+                        className="w-full h-full object-cover"
                       />
  </div>
  <div className="space-y-1">
@@ -4004,9 +3911,9 @@ export const Layout: React.FC<LayoutProps> = ({
                       className="w-full min-h-[48px] py-3.5 px-4 rounded-xl font-black font-serif text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg hover:brightness-105 active:scale-[0.98] transition cursor-pointer"
                     >
  <img
-                        src="/images/saheb_world_logo_main.webp"
+                        src="/Saheb_World_icon.jpg"
                         onError={(e) => {
-                          e.currentTarget.src = '/pwa-maskable-512x512.webp';
+                          e.currentTarget.src = '/pwa-512x512.png';
                         }}
                         alt=""
                         aria-hidden="true"
@@ -4255,9 +4162,12 @@ export const Layout: React.FC<LayoutProps> = ({
           >
  <div className="flex items-center gap-2.5 min-w-0">
  <img
-                src="/pwa-maskable-192x192.webp"
+                src="/Saheb_World_icon.jpg"
+                onError={(e) => {
+                  e.currentTarget.src = '/pwa-maskable-192x192.png';
+                }}
                 alt="Saheb World"
-                className="w-10 h-10 rounded-xl border border-amber-500/35 shrink-0 bg-[#FAF4E6] object-contain"
+                className="w-10 h-10 rounded-xl border border-amber-500/35 shrink-0 bg-[#FAF4E6] object-cover"
               />
  <div className="min-w-0 text-left">
  <p
@@ -4292,9 +4202,9 @@ export const Layout: React.FC<LayoutProps> = ({
                 className="min-h-[44px] px-3 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-serif font-bold text-xs flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
               >
  <img
-                  src="/images/saheb_world_logo_main.webp"
+                  src="/Saheb_World_icon.jpg"
                   onError={(e) => {
-                    e.currentTarget.src = '/pwa-maskable-512x512.webp';
+                    e.currentTarget.src = '/pwa-512x512.png';
                   }}
                   alt=""
                   aria-hidden="true"

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'saheb-world-v1.6.0';
+const CACHE_NAME = 'saheb-world-v1.6.1';
 const MEDIA_CACHE_NAME = 'saheb-world-media-v1';
 const MEDIA_MAX_ENTRIES = 300;
 const PRESERVED_CACHES = new Set([
@@ -11,7 +11,9 @@ const PRESERVED_CACHES = new Set([
 const PRECACHE_URLS = [
   '/',
   '/index.html',
+  '/manifest.json',
   '/manifest.webmanifest',
+  '/Saheb_World_icon.jpg',
   '/images/saheb_world_logo_main.webp',
   '/images/seal_01.webp',
   '/images/seal_02.webp',

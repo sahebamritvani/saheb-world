@@ -4,79 +4,93 @@ const fs = require('fs');
 
 async function generateIcons() {
   const publicDir = path.join(__dirname, '..', 'public');
-  // Use authentic portrait as the master source
-  const sourceImage = path.join(publicDir, 'kabir_saheb_divya_swaroop.png');
+  const sourceImage = path.join(publicDir, 'Saheb_World_icon.jpg');
 
-  console.log('Generating authentic PWA icons from:', sourceImage);
+  if (!fs.existsSync(sourceImage)) {
+    throw new Error(`Master icon not found at ${sourceImage}`);
+  }
 
-  // 1. Standard 512x512 PNG
-  await sharp(sourceImage)
-    .resize(512, 512, { fit: 'cover' })
-    .png({ quality: 95, compressionLevel: 9 })
-    .toFile(path.join(publicDir, 'pwa-512x512.png'));
-  console.log('✓ Created pwa-512x512.png (512x512 true PNG)');
+  console.log('Generating authentic PWA & touch icons from:', sourceImage);
 
-  // 2. Standard 192x192 PNG
-  await sharp(sourceImage)
-    .resize(192, 192, { fit: 'cover' })
-    .png({ quality: 95, compressionLevel: 9 })
-    .toFile(path.join(publicDir, 'pwa-192x192.png'));
-  console.log('✓ Created pwa-192x192.png (192x192 true PNG)');
+  // Helper to build full-bleed PNG & WebP variants
+  const standardSizes = [
+    { file: 'pwa-512x512.png', size: 512, format: 'png' },
+    { file: 'pwa-512x512.webp', size: 512, format: 'webp' },
+    { file: 'icon-512.png', size: 512, format: 'png' },
+    { file: '512x512.png', size: 512, format: 'png' },
+    { file: 'icon.png', size: 512, format: 'png' },
+    { file: 'app_logo.png', size: 512, format: 'png' },
+    { file: 'pwa-192x192.png', size: 192, format: 'png' },
+    { file: 'pwa-192x192.webp', size: 192, format: 'webp' },
+    { file: 'icon-192.png', size: 192, format: 'png' },
+    { file: 'pwa-144x144.png', size: 144, format: 'png' },
+    { file: 'pwa-96x96.png', size: 96, format: 'png' },
+    { file: 'pwa-72x72.png', size: 72, format: 'png' },
+    { file: 'pwa-48x48.png', size: 48, format: 'png' },
+    { file: 'apple-touch-icon.png', size: 180, format: 'png' },
+    { file: 'apple-touch-icon.webp', size: 180, format: 'webp' },
+    { file: 'favicon-32x32.png', size: 32, format: 'png' },
+    { file: 'favicon-16x16.png', size: 16, format: 'png' },
+    { file: 'favicon.png', size: 48, format: 'png' },
+    { file: 'favicon.ico', size: 48, format: 'png' },
+  ];
 
-  // 3. Apple Touch Icon 180x180 PNG
-  await sharp(sourceImage)
-    .resize(180, 180, { fit: 'cover' })
-    .png({ quality: 95, compressionLevel: 9 })
-    .toFile(path.join(publicDir, 'apple-touch-icon.png'));
-  console.log('✓ Created apple-touch-icon.png (180x180 true PNG)');
-
-  // 4. App Logo 512x512 PNG
-  await sharp(sourceImage)
-    .resize(512, 512, { fit: 'cover' })
-    .png({ quality: 95, compressionLevel: 9 })
-    .toFile(path.join(publicDir, 'app_logo.png'));
-  console.log('✓ Created app_logo.png (512x512 true PNG)');
-
-  // 5. icon.png 512x512 PNG
-  await sharp(sourceImage)
-    .resize(512, 512, { fit: 'cover' })
-    .png({ quality: 95, compressionLevel: 9 })
-    .toFile(path.join(publicDir, 'icon.png'));
-  console.log('✓ Created icon.png (512x512 true PNG)');
-
-  // 6. Maskable 512x512 icon (with standard 15% safe padding as required by Android adaptive icons)
-  // Inner image size: 410x410 centered on 512x512 background
-  const innerResized = await sharp(sourceImage)
-    .resize(410, 410, { fit: 'cover' })
-    .toBuffer();
-
-  await sharp({
-    create: {
-      width: 512,
-      height: 512,
-      channels: 4,
-      background: { r: 139, g: 69, b: 19, alpha: 1 } // Deep sacred amber theme #8B4513
+  for (const { file, size, format } of standardSizes) {
+    const pipeline = sharp(sourceImage).resize(size, size, {
+      fit: 'cover',
+      position: 'centre',
+      kernel: sharp.kernel.lanczos3,
+    });
+    if (format === 'webp') {
+      await pipeline.webp({ quality: 92 }).toFile(path.join(publicDir, file));
+    } else {
+      await pipeline.png({ compressionLevel: 9 }).toFile(path.join(publicDir, file));
     }
-  })
-    .composite([
-      {
-        input: innerResized,
-        top: 51,
-        left: 51
-      }
-    ])
-    .png({ quality: 95, compressionLevel: 9 })
-    .toFile(path.join(publicDir, 'pwa-maskable-512x512.png'));
-  console.log('✓ Created pwa-maskable-512x512.png (512x512 with safe-zone padding)');
+    console.log(`✓ Created ${file} (${size}x${size})`);
+  }
 
-  // 7. Favicon 48x48 PNG / ICO
-  await sharp(sourceImage)
-    .resize(48, 48, { fit: 'cover' })
-    .png()
-    .toFile(path.join(publicDir, 'favicon.ico'));
-  console.log('✓ Created favicon.ico');
+  // Maskable variants (80% circular emblem centered inside warm sandalwood-parchment safe-zone)
+  for (const size of [512, 192]) {
+    const innerSize = Math.round(size * 0.8);
+    const pad = Math.round((size - innerSize) / 2);
+    const half = innerSize / 2;
+    const circleMask = Buffer.from(
+      `<svg width="${innerSize}" height="${innerSize}" xmlns="http://www.w3.org/2000/svg"><circle cx="${half}" cy="${half}" r="${(half * 0.98).toFixed(2)}" fill="white"/></svg>`
+    );
 
-  console.log('All PWA icons generated successfully!');
+    const innerBuffer = await sharp(sourceImage)
+      .resize(innerSize, innerSize, {
+        fit: 'cover',
+        position: 'centre',
+        kernel: sharp.kernel.lanczos3,
+      })
+      .ensureAlpha()
+      .composite([{ input: circleMask, blend: 'dest-in' }])
+      .png()
+      .toBuffer();
+
+    const base = sharp({
+      create: {
+        width: size,
+        height: size,
+        channels: 4,
+        background: { r: 245, g: 229, b: 189, alpha: 1 },
+      },
+    }).composite([{ input: innerBuffer, top: pad, left: pad }]);
+
+    await base
+      .clone()
+      .png({ compressionLevel: 9 })
+      .toFile(path.join(publicDir, `pwa-maskable-${size}x${size}.png`));
+    await base
+      .clone()
+      .webp({ quality: 92 })
+      .toFile(path.join(publicDir, `pwa-maskable-${size}x${size}.webp`));
+
+    console.log(`✓ Created pwa-maskable-${size}x${size}.{png,webp}`);
+  }
+
+  console.log('All PWA & touch icons generated cleanly from Saheb_World_icon.jpg!');
 }
 
 generateIcons().catch((err) => {
