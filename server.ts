@@ -1206,6 +1206,42 @@ ${cleanSakhi}
       });
     });
   } else {
+    const publicDir = path.resolve(process.cwd(), 'public');
+    app.use(
+      '/images',
+      express.static(path.join(publicDir, 'images'), {
+        maxAge: '1d',
+        etag: true,
+        lastModified: true,
+        setHeaders: (res) => {
+          res.setHeader('Cache-Control', 'public, max-age=86400');
+        },
+      })
+    );
+    app.use(
+      '/assets',
+      express.static(path.join(publicDir, 'assets'), {
+        maxAge: '1d',
+        etag: true,
+        lastModified: true,
+        setHeaders: (res) => {
+          res.setHeader('Cache-Control', 'public, max-age=86400');
+        },
+      })
+    );
+    app.use(
+      express.static(publicDir, {
+        index: false,
+        maxAge: '1h',
+        etag: true,
+        lastModified: true,
+        setHeaders: (res, filePath) => {
+          if (/\.(png|jpe?g|webp|ico|svg)$/i.test(filePath)) {
+            res.setHeader('Cache-Control', 'public, max-age=86400');
+          }
+        },
+      })
+    );
     app.get('/version.json', (_req, res) => {
       res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
       res.setHeader('Pragma', 'no-cache');

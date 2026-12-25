@@ -31,40 +31,29 @@ function isHeaderElementVisible(el: HTMLElement | null): el is HTMLElement {
 function measureTopBarOffset(isFullscreen: boolean): number {
   if (typeof window === 'undefined' || typeof document === 'undefined') return 42;
 
-  const zenBar = document.getElementById('nitnem-zen-topbar') || document.getElementById('swadhyay-zen-topbar');
-  if (isHeaderElementVisible(zenBar)) {
-    const r = zenBar.getBoundingClientRect();
-    return Math.max(8, Math.min(200, Math.round(r.bottom) + 6));
+  const visibleBottoms: number[] = [];
+  const candidateIds = [
+    'nitnem-zen-topbar',
+    'swadhyay-zen-topbar',
+    'master-screen-header-stack',
+    'sacred-home-header-stack',
+    'fullscreen-top-return-bar',
+    'universal-sacred-sticky-top-bar',
+  ];
+
+  for (const id of candidateIds) {
+    const el = document.getElementById(id);
+    if (isHeaderElementVisible(el)) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom > 0 && r.bottom < window.innerHeight * 0.6) {
+        visibleBottoms.push(Math.round(r.bottom));
+      }
+    }
   }
 
-  const nitnemFullscreenBar = document.getElementById('nitnem-fullscreen-topbar');
-  if (isHeaderElementVisible(nitnemFullscreenBar)) {
-    const r = nitnemFullscreenBar.getBoundingClientRect();
-    return Math.max(8, Math.min(240, Math.round(r.bottom) + 6));
-  }
-
-  const masterHeader = document.getElementById('master-screen-header-stack');
-  if (isHeaderElementVisible(masterHeader)) {
-    const r = masterHeader.getBoundingClientRect();
-    return Math.max(isFullscreen ? 12 : 44, Math.min(240, Math.round(r.bottom) + 10));
-  }
-
-  const fullscreenBar = document.getElementById('fullscreen-top-return-bar');
-  if (isHeaderElementVisible(fullscreenBar)) {
-    const r = fullscreenBar.getBoundingClientRect();
-    return Math.max(12, Math.min(200, Math.round(r.bottom) + 10));
-  }
-
-  const homeHeader = document.getElementById('sacred-home-header-stack');
-  if (isHeaderElementVisible(homeHeader)) {
-    const r = homeHeader.getBoundingClientRect();
-    return Math.max(44, Math.min(240, Math.round(r.bottom) + 10));
-  }
-
-  const stickyTopBar = document.getElementById('universal-sacred-sticky-top-bar');
-  if (isHeaderElementVisible(stickyTopBar)) {
-    const r = stickyTopBar.getBoundingClientRect();
-    return Math.max(44, Math.min(180, Math.round(r.bottom) + 10));
+  if (visibleBottoms.length > 0) {
+    const lowestBottom = Math.max(...visibleBottoms);
+    return Math.max(isFullscreen ? 12 : 44, Math.min(260, lowestBottom + 8));
   }
 
   return isFullscreen ? 62 : 48;

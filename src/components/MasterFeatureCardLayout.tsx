@@ -210,6 +210,8 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
     return true;
   });
 
+  const headerRef = useRef<HTMLElement>(null);
+  const [headerHeight, setHeaderHeight] = useState<number>(118);
   const movingBarRef = useRef<HTMLDivElement>(null);
   const [barCanLeft, setBarCanLeft] = useState(false);
   const [barCanRight, setBarCanRight] = useState(false);
@@ -344,6 +346,31 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
     }
   }, [isZenActive, currentView]);
 
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el || typeof window === 'undefined') return;
+    const syncHeight = () => {
+      const rect = el.getBoundingClientRect();
+      const nextHeight = Math.max(44, Math.ceil(rect.height));
+      setHeaderHeight((prev) => (Math.abs(prev - nextHeight) > 1 ? nextHeight : prev));
+      document.documentElement.style.setProperty('--master-header-height', `${nextHeight + (isZenActive ? 0 : isFullscreenActive ? 6 : 10)}px`);
+    };
+    syncHeight();
+    const rafId = requestAnimationFrame(syncHeight);
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(syncHeight);
+      ro.observe(el);
+    }
+    window.addEventListener('resize', syncHeight, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      ro?.disconnect();
+      window.removeEventListener('resize', syncHeight);
+      document.documentElement.style.removeProperty('--master-header-height');
+    };
+  }, [currentView, language, isZenActive, isFullscreenActive]);
+
   // Find metadata from catalog if not explicitly passed
   const cardInCatalog = ALL_DASHBOARD_CARDS.find((c) => {
     if (c.action.kind === 'view' && c.action.view === currentView) return true;
@@ -386,18 +413,24 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
   })();
 
   const headerBar = (
- <header
+    <div
+      style={{
+        top: isFullscreenActive ? '52px' : '0px',
+      }}
+      className={`fixed inset-x-0 z-[195] pointer-events-none print:hidden ${
+        isZenActive ? 'px-0' : 'px-2 xs:px-3 sm:px-4 pt-1.5'
+      }`}
+    >
+      <header
+        ref={headerRef}
         id="master-screen-header-stack"
         style={{
-          position: 'sticky',
-          top: isFullscreenActive ? '52px' : '0px',
-          zIndex: 190,
           backgroundColor: isDarkMode ? 'rgba(28, 20, 15, 0.98)' : 'rgba(253, 248, 238, 0.98)',
-          borderColor: 'rgba(217, 119, 6, 0.4)',
+          borderColor: 'rgba(217, 119, 6, 0.45)',
         }}
-        className={`sticky ${isFullscreenActive ? 'top-[52px]' : 'top-0'} z-[190] ${
-          isZenActive ? 'rounded-none border-x-0 border-t-0 mb-2 px-2.5 py-1.5' : 'rounded-2xl border px-3 py-2 mb-3'
-        } border-b shadow-md backdrop-blur-md flex flex-col gap-1.5 transition-all w-full max-w-full overflow-hidden`}
+        className={`pointer-events-auto max-w-5xl mx-auto ${
+          isZenActive ? 'rounded-none border-x-0 border-t-0 px-2.5 py-1.5' : 'rounded-2xl border px-2.5 sm:px-3 py-1.5 sm:py-2'
+        } border-b shadow-md backdrop-blur-md flex flex-col gap-1.5 transition-all w-full overflow-hidden`}
       >
         {/* Consolidated Line 1: Back + Single Centered ॥ सत्यनाम ॥ + Slot Title (generous line-height prevents matra clipping) */}
         {!isZenActive && (
@@ -610,20 +643,27 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
  </button>
           )}
  </div>
- </header>
+    </header>
+    </div>
   );
 
   if (isZenActive) {
     return (
- <div className="w-full">
+      <div
+        style={{ paddingTop: `${headerHeight + 4}px` }}
+        className="w-full pb-28"
+      >
         {headerBar}
- <div className="w-full">{children}</div>
- </div>
+        <div className="w-full">{children}</div>
+      </div>
     );
   }
 
   return (
- <div className={`w-full max-w-5xl mx-auto pb-36 transition-all duration-300 ${className}`}>
+    <div
+      style={{ paddingTop: `${headerHeight + (isFullscreenActive ? 6 : 12)}px` }}
+      className={`w-full max-w-5xl mx-auto pb-40 transition-all duration-300 ${className}`}
+    >
       {headerBar}
 
       {/* =========================================================================

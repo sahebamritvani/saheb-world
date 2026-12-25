@@ -36,6 +36,7 @@ export const SacredEightFolderGallery: React.FC<SacredEightFolderGalleryProps> =
 }) => {
   const { theme, isDarkMode } = useAppTheme();
   const [activeCat, setActiveCat] = useState<SacredFolderCategory>(defaultCategory);
+  const [visibleLimit, setVisibleLimit] = useState<number>(12);
   const [previewItem, setPreviewItem] = useState<FolderWallpaperItem | null>(null);
   const [safeBoxScale, setSafeBoxScale] = useState<number>(100);
   const [safeBoxPadding, setSafeBoxPadding] = useState<number>(16);
@@ -70,6 +71,11 @@ export const SacredEightFolderGallery: React.FC<SacredEightFolderGalleryProps> =
     () => allItems.filter((item) => item.category === activeCat),
     [allItems, activeCat]
   );
+  const displayedItems = useMemo(
+    () => visibleItems.slice(0, visibleLimit),
+    [visibleItems, visibleLimit]
+  );
+  const remainingCount = Math.max(0, visibleItems.length - displayedItems.length);
 
   const activeCategoryMeta = EIGHT_SACRED_CATEGORIES.find((c) => c.id === activeCat);
 
@@ -303,6 +309,7 @@ export const SacredEightFolderGallery: React.FC<SacredEightFolderGalleryProps> =
               onClick={() => {
                 sacredHaptics.lightTap();
                 setActiveCat(cat.id);
+                setVisibleLimit(12);
               }}
               style={{
                 backgroundColor: isActive ? theme.buttonPrimaryBg : theme.bgSecondary,
@@ -393,75 +400,101 @@ export const SacredEightFolderGallery: React.FC<SacredEightFolderGalleryProps> =
           </p>
         </div>
       ) : (
-        <div
-          className={
-            embedded
-              ? 'grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-[380px] overflow-y-auto pr-1'
-              : 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3'
-          }
-        >
-          {visibleItems.map((item) => {
-            const isSelected = selectedImgSrc === item.imgSrc;
-            const itemTitle = getItemTitle(item);
-            return (
-              <div
-                key={item.id}
-                onClick={() => {
-                  sacredHaptics.lightTap();
-                  if (mode === 'studio' && onSelectItem) {
-                    onSelectItem(item);
-                  } else {
-                    setPreviewItem(item);
-                  }
-                }}
-                style={{
-                  borderColor: isSelected ? '#D97706' : isDarkMode ? 'rgba(197,155,39,0.45)' : 'rgba(180,123,27,0.4)',
-                  backgroundColor: isDarkMode ? '#211710' : '#FAF3E2',
-                }}
-                className={`rounded-2xl border-2 overflow-hidden flex flex-col cursor-pointer transition-all hover:scale-[1.02] hover:shadow-md ${
-                  isSelected ? 'ring-2 ring-amber-500' : ''
-                }`}
-              >
-                {/* Clean Unobstructed Thumbnail — ZERO overlaid text on image */}
-                <div className="aspect-[4/3] bg-[#F4E8CA] dark:bg-[#160F0A] overflow-hidden flex items-center justify-center">
-                  <img
-                    src={item.imgSrc}
-                    alt={itemTitle}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                {/* Localized Caption strictly BELOW image */}
-                <div className="p-2 flex items-center justify-between gap-1 border-t border-amber-600/20 min-h-[42px]">
-                  <span
-                    className="text-[11px] font-serif font-bold line-clamp-2 leading-[1.35]"
-                    style={{ color: theme.sacredMaroon }}
-                    title={itemTitle}
-                  >
-                    {itemTitle}
-                  </span>
-                  <div className="flex items-center gap-0.5 shrink-0">
-                    {isSelected && <Check className="w-3.5 h-3.5 text-emerald-600" />}
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        sacredHaptics.lightTap();
-                        setPreviewItem(item);
-                      }}
-                      className="p-1 rounded-md hover:bg-amber-500/20 cursor-pointer"
-                      aria-label={`Preview ${itemTitle}`}
-                      title={language === 'pb' ? 'ਝਲਕ' : language === 'en' ? 'Preview' : 'पूर्वावलोकन'}
+        <>
+          <div
+            className={
+              embedded
+                ? 'grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-[380px] overflow-y-auto pr-1'
+                : 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3'
+            }
+          >
+            {displayedItems.map((item) => {
+              const isSelected = selectedImgSrc === item.imgSrc;
+              const itemTitle = getItemTitle(item);
+              return (
+                <div
+                  key={item.id}
+                  onClick={() => {
+                    sacredHaptics.lightTap();
+                    if (mode === 'studio' && onSelectItem) {
+                      onSelectItem(item);
+                    } else {
+                      setPreviewItem(item);
+                    }
+                  }}
+                  style={{
+                    borderColor: isSelected ? '#D97706' : isDarkMode ? 'rgba(197,155,39,0.45)' : 'rgba(180,123,27,0.4)',
+                    backgroundColor: isDarkMode ? '#211710' : '#FAF3E2',
+                  }}
+                  className={`rounded-2xl border-2 overflow-hidden flex flex-col cursor-pointer transition-all hover:scale-[1.02] hover:shadow-md ${
+                    isSelected ? 'ring-2 ring-amber-500' : ''
+                  }`}
+                >
+                  {/* Clean Unobstructed Thumbnail — ZERO overlaid text on image */}
+                  <div className="aspect-[4/3] bg-[#F4E8CA] dark:bg-[#160F0A] overflow-hidden flex items-center justify-center">
+                    <img
+                      src={item.imgSrc}
+                      alt={itemTitle}
+                      loading="lazy"
+                      decoding="async"
+                      fetchPriority="low"
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                  {/* Localized Caption strictly BELOW image */}
+                  <div className="p-2 flex items-center justify-between gap-1 border-t border-amber-600/20 min-h-[42px]">
+                    <span
+                      className="text-[11px] font-serif font-bold line-clamp-2 leading-[1.35]"
+                      style={{ color: theme.sacredMaroon }}
+                      title={itemTitle}
                     >
-                      <Eye className="w-3 h-3 text-amber-700 dark:text-amber-300" />
-                    </button>
+                      {itemTitle}
+                    </span>
+                    <div className="flex items-center gap-0.5 shrink-0">
+                      {isSelected && <Check className="w-3.5 h-3.5 text-emerald-600" />}
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          sacredHaptics.lightTap();
+                          setPreviewItem(item);
+                        }}
+                        className="p-1 rounded-md hover:bg-amber-500/20 cursor-pointer"
+                        aria-label={`Preview ${itemTitle}`}
+                        title={language === 'pb' ? 'ਝਲਕ' : language === 'en' ? 'Preview' : 'पूर्वावलोकन'}
+                      >
+                        <Eye className="w-3 h-3 text-amber-700 dark:text-amber-300" />
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+          {remainingCount > 0 && (
+            <div className="flex justify-center pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  sacredHaptics.lightTap();
+                  setVisibleLimit((prev) => prev + 12);
+                }}
+                style={{
+                  borderColor: 'rgba(197, 155, 39, 0.55)',
+                  color: theme.sacredMaroon,
+                  backgroundColor: isDarkMode ? 'rgba(255,255,255,0.04)' : '#FFF9EC',
+                }}
+                className="px-4 py-2 rounded-xl border text-xs font-serif font-black cursor-pointer hover:bg-amber-500/15 transition-colors"
+              >
+                {language === 'pb'
+                  ? `ਹੋਰ ਚਿੱਤਰ ਵੇਖੋ (${remainingCount} ਬਾਕੀ)`
+                  : language === 'en'
+                  ? `Show More Images (${remainingCount} remaining)`
+                  : `और पावन चित्र देखें (${remainingCount} शेष)`}
+              </button>
+            </div>
+          )}
+        </>
       )}
 
       {/* Preview Modal (Soft Silk-Sandalwood Fade for Protected OR Safe Inner Box for styles/) */}

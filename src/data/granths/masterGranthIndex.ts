@@ -499,7 +499,7 @@ export const MASTER_GRANTH_CATALOG: MasterGranth[] = [
       en: '32 Sacred Stanzas on Inner Ascension & Chakras',
     },
     category: 'rahasya',
-    iconName: 'Flower2',
+    iconName: 'Sparkles',
     bannerColor: 'from-amber-700 to-orange-900',
     accentColor: 'text-amber-700',
     totalChapters: 1,

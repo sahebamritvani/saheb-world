@@ -357,6 +357,8 @@ export interface RenderSakhiCardOptions {
   aspectRatio?: '4:5' | '1:1';
   showBorder?: boolean;
   borderStyle?: CardBorderStyle;
+  showSatyanaamHeader?: boolean;
+  showSahebBandagiFooter?: boolean;
   showWatermark?: boolean;
   watermarkText?: string;
   pureBackgroundOnly?: boolean;
@@ -473,6 +475,8 @@ export function renderSakhiCardToCanvas(
     customBgImage,
     showBorder = true,
     borderStyle = 'royal-double-gold',
+    showSatyanaamHeader = true,
+    showSahebBandagiFooter = true,
     showWatermark = true,
     watermarkText,
     pureBackgroundOnly = false,
@@ -564,29 +568,33 @@ export function renderSakhiCardToCanvas(
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
-  // Top Sacred Frame
-  ctx.font = `700 40px ${CANVAS_FONT_STACK}`;
-  ctx.fillStyle = '#FCD34D';
-  ctx.shadowColor = 'rgba(0,0,0,0.65)';
-  ctx.shadowBlur = 12;
-  ctx.fillText(framed.top, width / 2, effectiveBorderStyle === 'no-border' ? 116 : 132);
+  // Top Sacred Frame (optional)
+  if (showSatyanaamHeader) {
+    ctx.font = `700 40px ${CANVAS_FONT_STACK}`;
+    ctx.fillStyle = '#FCD34D';
+    ctx.shadowColor = 'rgba(0,0,0,0.65)';
+    ctx.shadowBlur = 12;
+    ctx.fillText(framed.top, width / 2, effectiveBorderStyle === 'no-border' ? 116 : 132);
 
-  // Ornamental hairline beneath top frame
-  ctx.shadowBlur = 0;
-  ctx.strokeStyle = 'rgba(252, 211, 77, 0.45)';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(width * 0.28, effectiveBorderStyle === 'no-border' ? 162 : 178);
-  ctx.lineTo(width * 0.72, effectiveBorderStyle === 'no-border' ? 162 : 178);
-  ctx.stroke();
+    // Ornamental hairline beneath top frame
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = 'rgba(252, 211, 77, 0.45)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(width * 0.28, effectiveBorderStyle === 'no-border' ? 162 : 178);
+    ctx.lineTo(width * 0.72, effectiveBorderStyle === 'no-border' ? 162 : 178);
+    ctx.stroke();
+  }
 
-  // Bottom Sacred Frame (generous spacing above ornate golden corner border)
-  const bottomY = height - (showWatermark ? 142 : 108);
-  ctx.font = `700 36px ${CANVAS_FONT_STACK}`;
-  ctx.fillStyle = '#FCD34D';
-  ctx.shadowColor = 'rgba(0,0,0,0.65)';
-  ctx.shadowBlur = 12;
-  ctx.fillText(framed.bottom, width / 2, bottomY);
+  // Bottom Sacred Frame (optional, generous spacing above ornate golden corner border)
+  const bottomY = height - (showSahebBandagiFooter ? (showWatermark ? 142 : 108) : 92);
+  if (showSahebBandagiFooter) {
+    ctx.font = `700 36px ${CANVAS_FONT_STACK}`;
+    ctx.fillStyle = '#FCD34D';
+    ctx.shadowColor = 'rgba(0,0,0,0.65)';
+    ctx.shadowBlur = 12;
+    ctx.fillText(framed.bottom, width / 2, bottomY);
+  }
 
   // Optional Watermark / Brand Signature above closing frame with clean breathing room
   ctx.shadowBlur = 0;
@@ -599,20 +607,30 @@ export function renderSakhiCardToCanvas(
         : language === 'en'
         ? 'Courtesy: Saheb World'
         : 'सौजन्य: साहेब वर्ल्ड';
-    ctx.fillText(watermarkText?.trim() || defaultBrand, width / 2, bottomY - 52);
+    const wmY = showSahebBandagiFooter ? bottomY - 52 : height - (effectiveBorderStyle === 'no-border' ? 68 : 96);
+    ctx.fillText(watermarkText?.trim() || defaultBrand, width / 2, wmY);
   }
 
   // Ornamental hairline above bottom frame
-  ctx.strokeStyle = 'rgba(252, 211, 77, 0.35)';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(width * 0.28, bottomY - 48);
-  ctx.lineTo(width * 0.72, bottomY - 48);
-  ctx.stroke();
+  if (showSahebBandagiFooter || showWatermark) {
+    const hairlineY = showSahebBandagiFooter ? bottomY - 48 : height - (effectiveBorderStyle === 'no-border' ? 104 : 132);
+    ctx.strokeStyle = 'rgba(252, 211, 77, 0.35)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(width * 0.28, hairlineY);
+    ctx.lineTo(width * 0.72, hairlineY);
+    ctx.stroke();
+  }
 
   // 5. Measure & Auto-Fit Mool Sakhi + Commentary inside vertical safe zone
-  const safeTop = effectiveBorderStyle === 'no-border' ? 204 : 228;
-  const safeBottom = bottomY - 82;
+  const safeTop = showSatyanaamHeader
+    ? (effectiveBorderStyle === 'no-border' ? 204 : 228)
+    : (effectiveBorderStyle === 'no-border' ? 108 : 134);
+  const safeBottom = showSahebBandagiFooter
+    ? bottomY - 82
+    : showWatermark
+    ? height - (effectiveBorderStyle === 'no-border' ? 124 : 154)
+    : height - (effectiveBorderStyle === 'no-border' ? 88 : 118);
   const safeHeight = safeBottom - safeTop;
 
   let sakhiFontSize = framed.body.length > 160 ? 38 : framed.body.length > 100 ? 44 : 50;

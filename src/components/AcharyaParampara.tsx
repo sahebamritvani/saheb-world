@@ -32,9 +32,9 @@ import {
   purifyCommentaryText,
   strictNumericalCompare,
 } from '../utils/sahebDataStore';
-const FOUR_YUGA_BANNER_URL = '/assets/aistudio/Sahebji_21_5abd1af6.jpg';
-const FOUR_YUGA_BANNER_FALLBACK_URL = '/assets/aistudio/Charoyug_05_13924185.jpg';
-const VANSH_GURUS_CHART_URL = '/assets/aistudio/Sahebji_22_a4cbc2c0.jpg';
+const FOUR_YUGA_BANNER_URL = '/images/satguru/Sahebji_21.webp';
+const FOUR_YUGA_BANNER_FALLBACK_URL = '/images/satguru/Charoyug_01.webp';
+const VANSH_GURUS_CHART_URL = '/images/satguru/Sahebji_22.webp';
 
 interface AcharyaParamparaProps {
   language: Language;

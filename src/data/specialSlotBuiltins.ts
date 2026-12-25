@@ -303,23 +303,6 @@ export interface BuiltinGalleryFrameDef {
 
 export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
   {
-    id: '21_media_0_1',
-    order: 1,
-    mediaType: 'image',
-    imageUrl: '/assets/aistudio/Charoyug_05_13924185.jpg',
-    tags: ['charo-yug', 'darshan', 'teerth', 'wallpaper', 'acharya-parampara', 'sacred'],
-    title: {
-      hi: 'चारों युगों में सतगुरु कबीर साहेब दिव्य प्रकटन',
-      pb: 'ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਿਵਯ ਪ੍ਰਗਟਨ',
-      en: 'Divine Manifestation of Satguru Kabir Saheb Across Four Yugas',
-    },
-    subtitle: {
-      hi: 'सतयुग में सतसुकृत साहेब, त्रेतायुग में मुनीन्द्र नाम साहेब, द्वापरयुग में करुणामय नाम साहेब और कलियुग में कबीर साहेब — चारों युगों में सत्यनाम की अखंड अमर ज्योति।',
-      pb: 'ਸਤਯੁਗ ਵਿੱਚ ਸਤਸੁਕ੍ਰਿਤ ਸਾਹੇਬ, ਤ੍ਰੇਤਾਯੁਗ ਵਿੱਚ ਮੁਨਿੰਦਰ ਨਾਮ ਸਾਹੇਬ, ਦੁਆਪਰਯੁਗ ਵਿੱਚ ਕਰੁਣਾਮਯ ਨਾਮ ਸਾਹੇਬ ਤੇ ਕਲਯੁਗ ਵਿੱਚ ਕਬੀਰ ਸਾਹੇਬ — ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਯਨਾਮ ਦੀ ਅਖੰਡ ਅਮਰ ਜੋਤੀ।',
-      en: 'Satsukrit Saheb in Satyuga, Munindra Naam Saheb in Tretayuga, Karunamaya Naam Saheb in Dwaparayuga, and Satguru Kabir Saheb in Kaliyuga — the eternal unbroken flame of Satyanaam across all four ages.',
-    },
-  },
-  {
     id: 'charo_yug_sahebji_01',
     order: 2,
     mediaType: 'image',
@@ -408,7 +391,7 @@ export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
     id: 'sahebji-20',
     order: 7,
     mediaType: 'image',
-    imageUrl: '/assets/aistudio/Sahebji_21_5abd1af6.jpg',
+    imageUrl: '/images/satguru/Sahebji_21.webp',
     tags: ['darshan', 'acharya-parampara', 'charo-yug', 'teerth', 'wallpaper', 'sacred'],
     title: {
       hi: 'चारों युग, सतगुरु कबीर साहेब, धनी धर्मदास साहेब एवं १६ वंशगुरु दर्शन',
@@ -425,7 +408,7 @@ export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
     id: 'sahebji-22-vansh-gurus',
     order: 7.2,
     mediaType: 'image',
-    imageUrl: '/assets/aistudio/Sahebji_22_a4cbc2c0.jpg',
+    imageUrl: '/images/satguru/Sahebji_22.webp',
     tags: ['darshan', 'acharya-parampara', 'teerth', 'wallpaper', 'sacred'],
     title: {
       hi: 'कबीर पंथ — १६ वंशगुरु पावन दर्शन',
@@ -442,7 +425,7 @@ export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
     id: 'sahebji-33-kamal-hans',
     order: 7.4,
     mediaType: 'image',
-    imageUrl: '/assets/aistudio/Sahebji_33_74c519ea.jpg',
+    imageUrl: '/images/satguru/Sahebji_33.webp',
     tags: ['darshan', 'teerth', 'wallpaper', 'sacred'],
     title: {
       hi: 'सतगुरु कबीर साहेब — श्वेत कमल एवं हंस सरोवर पावन स्वरूप',
@@ -459,7 +442,7 @@ export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
     id: 'sahebji-vat-vriksh',
     order: 7.6,
     mediaType: 'image',
-    imageUrl: '/assets/aistudio/Sahebji_abed2609.jpg',
+    imageUrl: '/images/satguru/Sahebji.webp',
     tags: ['darshan', 'teerth', 'wallpaper', 'sacred'],
     title: {
       hi: 'सतगुरु कबीर साहेब — पावन वटवृक्ष एवं प्रभात सरिता ध्यान स्वरूप',

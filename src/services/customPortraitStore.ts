@@ -73,8 +73,77 @@ function resolveDisplayUrlFromBlob(blob: Blob | null | undefined, updatedAt?: st
   return nextUrl;
 }
 
-function isObsoleteSlot14Image(_imageData?: string | null, _fileName?: string | null): boolean {
-  return false;
+function isObsoleteSlot14Image(imageData?: string | null, fileName?: string | null): boolean {
+  const combined = `${imageData || ''} ${fileName || ''}`;
+  return /Charoyug_05_13924185|sm_charoyug_01|local-charoyug-01|charoyug-01/i.test(combined);
+}
+
+/**
+ * Conservative visual signature check specifically matching the removed maroon 2x2 Charo-Yug poster
+ * (4 corners + center cross all deep maroon + warm gold top header band). Never matches unrelated portraits.
+ */
+async function isRemovedMaroonCharoyugPoster(src: string | Blob | null | undefined): Promise<boolean> {
+  if (!src || typeof document === 'undefined' || typeof Image === 'undefined') return false;
+  return new Promise((resolve) => {
+    const img = new Image();
+    let tempUrl: string | null = null;
+    const cleanup = () => {
+      if (tempUrl) {
+        try {
+          URL.revokeObjectURL(tempUrl);
+        } catch {}
+      }
+    };
+    img.onload = () => {
+      try {
+        const w = 64;
+        const h = 84;
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          cleanup();
+          resolve(false);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, w, h);
+        const sample = (x: number, y: number) => {
+          const d = ctx.getImageData(x, y, 1, 1).data;
+          return { r: d[0], g: d[1], b: d[2] };
+        };
+        const isDeepMaroon = (p: { r: number; g: number; b: number }) =>
+          p.r >= 55 && p.r <= 145 && p.g <= 55 && p.b <= 55 && p.r - p.g >= 35;
+
+        const cornersMaroon =
+          isDeepMaroon(sample(6, 8)) &&
+          isDeepMaroon(sample(w - 7, 8)) &&
+          isDeepMaroon(sample(6, h - 9)) &&
+          isDeepMaroon(sample(w - 7, h - 9)) &&
+          isDeepMaroon(sample(Math.floor(w / 2), Math.floor(h * 0.56)));
+
+        const topGoldBar = sample(Math.floor(w / 2), Math.floor(h * 0.14));
+        const hasWarmGoldBanner =
+          topGoldBar.r >= 150 && topGoldBar.g >= 110 && topGoldBar.b <= 125;
+
+        cleanup();
+        resolve(cornersMaroon && hasWarmGoldBanner);
+      } catch {
+        cleanup();
+        resolve(false);
+      }
+    };
+    img.onerror = () => {
+      cleanup();
+      resolve(false);
+    };
+    if (src instanceof Blob) {
+      tempUrl = URL.createObjectURL(src);
+      img.src = tempUrl;
+    } else {
+      img.src = src;
+    }
+  });
 }
 
 function readLocalState(): DarshanPortraitState {
@@ -380,6 +449,15 @@ export async function ensureDarshanPortraitHydratedFromIdb(forceNotify = false):
         imageListeners.forEach((l) => l(currentState.imageData));
         stateListeners.forEach((l) => l(currentState));
       }
+
+      const checkSource = idbRecord.imageBlob || idbRecord.imageData || idbRecord.thumbnailData;
+      if (checkSource) {
+        isRemovedMaroonCharoyugPoster(checkSource).then((matched) => {
+          if (matched) {
+            resetAdminDarshanPortrait().catch(() => {});
+          }
+        }).catch(() => {});
+      }
       return currentState;
     }
 
@@ -430,10 +508,16 @@ function initCloudAndOfflineHydration() {
           updatedAt?: { toDate?: () => Date } | string;
           updatedBy?: string;
         };
-        if (data?.imageData && isObsoleteSlot14Image(data.imageData)) {
+        if (
+          data?.imageData &&
+          (isObsoleteSlot14Image(data.imageData) ||
+            (data.imageData.startsWith('data:image/') &&
+              (await isRemovedMaroonCharoyugPoster(data.imageData))))
+        ) {
           if (isFirebaseAdminSessionActive()) {
             deleteDoc(docRef).catch(() => {});
           }
+          resetAdminDarshanPortrait().catch(() => {});
           return;
         }
         if (data?.imageData && typeof data.imageData === 'string') {

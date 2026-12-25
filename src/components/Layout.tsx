@@ -58,7 +58,6 @@ import {
   Crown,
   Play,
   BookMarked,
-  Flower2,
   Star,
   Maximize2,
   Home,
@@ -2267,10 +2266,10 @@ export const Layout: React.FC<LayoutProps> = ({
       <div
         className={
           isFullscreen
-            ? 'pt-[52px] pb-[36px] flex flex-col flex-1 w-full min-h-screen'
+            ? 'pt-[52px] pb-[40px] flex flex-col flex-1 w-full min-h-screen'
             : currentView === 'daily'
-            ? 'pt-[46px] pb-[36px] flex flex-col flex-1 w-full min-h-screen'
-            : 'pt-0 pb-[36px] flex flex-col flex-1 w-full min-h-screen'
+            ? 'pt-[46px] pb-[40px] flex flex-col flex-1 w-full min-h-screen'
+            : 'pt-0 pb-[40px] flex flex-col flex-1 w-full min-h-screen'
         }
       >
       {/* Fullscreen Compact Top Return Bar - 3-column grid keeps Satyanaam centered with zero overlap */}
@@ -2358,8 +2357,8 @@ export const Layout: React.FC<LayoutProps> = ({
         </div>
       )}
 
-      {/* Single Sticky Top Movable Settings Bar — Home screen only (Font Size, Theme Toggle, Single Language Selector) */}
-      {!isFullscreen && currentView === 'daily' && (() => {
+      {/* Single Fixed Top Movable Settings Bar — Home screen (Normal + Fullscreen): User Settings, Bhavarth, A-/A+, Theme, Language */}
+      {currentView === 'daily' && !effectiveZenMode && (() => {
         const fontSteps = ['small', 'normal', 'medium', 'large', 'xlarge', 'xl', 'elderly'] as const;
         const currentFontIdx = Math.max(0, fontSteps.indexOf(fontSize));
         const decreaseFont = () => {
@@ -2377,7 +2376,7 @@ export const Layout: React.FC<LayoutProps> = ({
               backgroundColor: isDarkMode ? 'rgba(26, 19, 13, 0.96)' : 'rgba(253, 248, 238, 0.97)',
               borderColor: 'rgba(217, 119, 6, 0.48)',
             }}
-            className="sticky top-[46px] z-40 w-full border-b backdrop-blur-md shadow-xs select-none print:hidden"
+            className={`fixed ${isFullscreen ? 'top-[52px]' : 'top-[46px]'} inset-x-0 z-[195] w-full border-b backdrop-blur-md shadow-xs select-none print:hidden`}
           >
             <div className="max-w-5xl mx-auto px-1.5 sm:px-3 py-1 flex items-center w-full min-w-0">
               {homeBarCanLeft && (
@@ -3168,10 +3167,10 @@ export const Layout: React.FC<LayoutProps> = ({
         )}
  </AnimatePresence>
 
-      {/* Main App Body - Generous top/bottom reader clearance so sticky bars & floating controls never overlap */}
- <main className={`flex-1 w-full max-w-full mx-auto px-2 xs:px-3 sm:px-4 overflow-x-clip transition-all duration-300 ${currentView === 'daily' ? 'py-2 sm:py-4 pb-28 sm:pb-28' : 'pt-24 pb-36'}`}>
+      {/* Main App Body - Top/bottom clearance for fixed Top Bar & fixed Foot Bar across Home & Slots 1–60 */}
+      <main className={`flex-1 w-full max-w-full mx-auto px-2 xs:px-3 sm:px-4 overflow-x-clip transition-all duration-300 ${currentView === 'daily' ? 'pt-[48px] sm:pt-[52px] pb-32' : 'pt-0 pb-40'}`}>
         {children}
- </main>
+      </main>
 
       {/* Global Sacred In-App Notification Banner (visible across all views & modals) */}
  <AnimatePresence>
@@ -4309,59 +4308,134 @@ export const Layout: React.FC<LayoutProps> = ({
         )}
  </AnimatePresence>
 
-      {/* Universal Frozen Bottom Sticky Bar (36px height, z-[210], Cream #FDF8EE, Gold top border) — ALL Slots #1–#60, Nitnem, Zen & Fullscreen */}
- <div
+      {/* Universal Fixed Bottom Foot Bar (40px height, z-[210], Cream #FDF8EE, Gold top border) — ALL Slots #1–#60, Home, Nitnem, Zen & Fullscreen */}
+      <div
         id="universal-sacred-sticky-bottom-bar"
         style={{
           backgroundColor: isDarkMode ? '#1E150F' : '#FDF8EE',
           borderColor: '#D97706',
           color: isDarkMode ? '#FDE68A' : '#6B1D1D',
         }}
-        className="fixed bottom-0 inset-x-0 z-[210] h-[36px] border-t grid grid-cols-[auto_1fr_auto] items-center gap-2 px-3 select-none print:hidden shadow-xs"
+        className="fixed bottom-0 inset-x-0 z-[210] h-[40px] border-t grid grid-cols-[auto_1fr_auto] items-center gap-1.5 sm:gap-2 px-2 sm:px-3 select-none print:hidden shadow-md"
       >
- <span
-          id="sticky-bar-version-label"
-          data-admin-version-trigger="true"
-          onClick={handleVersionFooterTap}
-          style={{ touchAction: 'manipulation' }}
-          className="text-[10px] font-mono opacity-55 hover:opacity-85 transition select-none cursor-pointer px-1.5 py-1 leading-none shrink-0"
-          title="v1.0.0"
-          aria-label="Version 1.0.0"
-        >
-          v1.0.0
- </span>
- <div className="flex items-center justify-center min-w-0 overflow-hidden">
-   <div className="hidden md:flex items-center justify-center gap-2 whitespace-nowrap">
-     <SahebBandagiFooter
-       language={language}
-       size="xs"
-       color={isDarkMode ? '#FDE68A' : '#6B1D1D'}
-       text={
-         language === 'pb'
-           ? '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥ • ॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥ • ॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥'
-           : language === 'en'
-           ? '॥ Saheb Bandagi Saheb ॥ • ॥ Saheb Bandagi Saheb ॥ • ॥ Saheb Bandagi Saheb ॥'
-           : '॥ साहेब बंदगी साहेब ॥ • ॥ साहेब बंदगी साहेब ॥ • ॥ साहेब बंदगी साहेब ॥'
-       }
-     />
-   </div>
-   <div className="flex md:hidden items-center justify-center min-w-0">
-     <SahebBandagiFooter
-       language={language}
-       size="xs"
-       color={isDarkMode ? '#FDE68A' : '#6B1D1D'}
-       text={
-         language === 'pb'
-           ? '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥ (3x)'
-           : language === 'en'
-           ? '॥ Saheb Bandagi Saheb ॥ (3x)'
-           : '॥ साहेब बंदगी साहेब ॥ (3x)'
-       }
-     />
-   </div>
- </div>
- <div className="w-8 sm:w-10 shrink-0" aria-hidden="true" />
- </div>
- </StyledAppContainer>
+        {/* Left: Hidden 7-tap Admin Version Trigger + Quick Dhun Audio Control */}
+        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <span
+            id="sticky-bar-version-label"
+            data-admin-version-trigger="true"
+            onClick={handleVersionFooterTap}
+            style={{ touchAction: 'manipulation' }}
+            className="text-[10px] font-mono opacity-60 hover:opacity-95 transition select-none cursor-pointer px-1.5 py-1 leading-none shrink-0"
+            title="v1.0.0"
+            aria-label="Version 1.0.0"
+          >
+            v1.0.0
+          </span>
+          <button
+            id="sticky-footbar-dhun-toggle"
+            type="button"
+            onClick={() => {
+              sacredHaptics.lightTap();
+              onToggleDhun();
+            }}
+            style={
+              isDhunPlaying
+                ? { backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText, borderColor: '#D97706' }
+                : {
+                    backgroundColor: isDarkMode ? '#2C1E16' : '#FFFDF9',
+                    color: isDarkMode ? '#FDE68A' : '#6B1D1D',
+                    borderColor: 'rgba(217, 119, 6, 0.45)',
+                  }
+            }
+            className="h-[26px] px-1.5 sm:px-2 rounded-lg border flex items-center gap-1 text-[10px] font-serif font-black cursor-pointer transition active:scale-95 shrink-0"
+            title={t.dhunTitle}
+            aria-label={t.dhunTitle}
+          >
+            {isDhunPlaying ? <Volume2 className="w-3 h-3 shrink-0" /> : <VolumeX className="w-3 h-3 shrink-0" />}
+            <span className="hidden sm:inline whitespace-nowrap">
+              {language === 'pb' ? 'ਧੁਨ' : language === 'en' ? 'Dhun' : 'धुन'}
+            </span>
+          </button>
+        </div>
+
+        {/* Center: Clean Sacred Salutation */}
+        <div className="flex items-center justify-center min-w-0 overflow-hidden px-1">
+          <div className="hidden md:flex items-center justify-center gap-2 whitespace-nowrap">
+            <SahebBandagiFooter
+              language={language}
+              size="xs"
+              color={isDarkMode ? '#FDE68A' : '#6B1D1D'}
+              text={
+                language === 'pb'
+                  ? '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥ • ॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥ • ॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥'
+                  : language === 'en'
+                  ? '॥ Saheb Bandagi Saheb ॥ • ॥ Saheb Bandagi Saheb ॥ • ॥ Saheb Bandagi Saheb ॥'
+                  : '॥ साहेब बंदगी साहेब ॥ • ॥ साहेब बंदगी साहेब ॥ • ॥ साहेब बंदगी साहेब ॥'
+              }
+            />
+          </div>
+          <div className="flex md:hidden items-center justify-center min-w-0">
+            <SahebBandagiFooter
+              language={language}
+              size="xs"
+              color={isDarkMode ? '#FDE68A' : '#6B1D1D'}
+              text={
+                language === 'pb'
+                  ? '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥'
+                  : language === 'en'
+                  ? '॥ Saheb Bandagi Saheb ॥'
+                  : '॥ साहेब बंदगी साहेब ॥'
+              }
+            />
+          </div>
+        </div>
+
+        {/* Right: Quick User Guide & User Settings shortcuts across all 60 Slots */}
+        <div className="flex items-center gap-1 shrink-0">
+          <button
+            id="sticky-footbar-guide-btn"
+            type="button"
+            onClick={() => {
+              sacredHaptics.lightTap();
+              setAboutModalSection('guide');
+            }}
+            style={{
+              backgroundColor: isDarkMode ? '#2C1E16' : '#FFFDF9',
+              color: isDarkMode ? '#FDE68A' : '#6B1D1D',
+              borderColor: 'rgba(217, 119, 6, 0.45)',
+            }}
+            className="h-[26px] px-1.5 sm:px-2 rounded-lg border flex items-center gap-1 text-[10px] font-serif font-black cursor-pointer transition hover:opacity-90 active:scale-95 shrink-0"
+            title={language === 'pb' ? 'ਮਾਰਗਦਰਸ਼ਿਕਾ' : language === 'en' ? 'User Guide' : 'मार्गदर्शिका'}
+            aria-label={language === 'pb' ? 'ਮਾਰਗਦਰਸ਼ਿਕਾ' : language === 'en' ? 'User Guide' : 'मार्गदर्शिका'}
+          >
+            <HelpCircle className="w-3 h-3 text-amber-700 dark:text-amber-300 shrink-0" />
+            <span className="hidden lg:inline whitespace-nowrap">
+              {language === 'pb' ? 'ਮਾਰਗਦਰਸ਼ਿਕਾ' : language === 'en' ? 'Guide' : 'मार्गदर्शिका'}
+            </span>
+          </button>
+          <button
+            id="sticky-footbar-settings-btn"
+            type="button"
+            onClick={() => {
+              sacredHaptics.lightTap();
+              onOpenSettings();
+            }}
+            style={{
+              backgroundColor: isDarkMode ? '#3A281A' : '#FFF7E6',
+              color: isDarkMode ? '#FDE68A' : '#6B1D1D',
+              borderColor: 'rgba(217, 119, 6, 0.55)',
+            }}
+            className="h-[26px] px-1.5 sm:px-2 rounded-lg border flex items-center gap-1 text-[10px] font-serif font-black cursor-pointer transition hover:opacity-90 active:scale-95 shrink-0"
+            title={language === 'pb' ? 'ਯੂਜ਼ਰ ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'User Settings' : 'यूज़र सेटिंग्स'}
+            aria-label={language === 'pb' ? 'ਯੂਜ਼ਰ ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'User Settings' : 'यूज़र सेटिंग्स'}
+          >
+            <Settings className="w-3 h-3 text-amber-700 dark:text-amber-300 shrink-0" />
+            <span className="hidden sm:inline whitespace-nowrap">
+              {language === 'pb' ? 'ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'Settings' : 'सेटिंग्स'}
+            </span>
+          </button>
+        </div>
+      </div>
+    </StyledAppContainer>
   );
 };

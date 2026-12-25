@@ -44,7 +44,6 @@ import {
   Bell,
   Play,
   Crown,
-  Flower2,
   Edit3,
   Save,
   CheckCircle2,

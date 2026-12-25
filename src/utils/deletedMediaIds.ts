@@ -1,25 +1,32 @@
 export const DELETED_MEDIA_IDS_STORAGE_KEY = 'saheb_world_deleted_media_ids_v1';
 
+const PERMANENT_DELETED_MEDIA_TOKENS = new Set<string>([
+  'sm_charoyug_01',
+  'local-charoyug-01',
+  'charoyug-01',
+  '21_media_0_1',
+  '/assets/aistudio/charoyug_05_13924185.jpg',
+]);
+
+function matchesPermanentlyRemovedMediaUrl(candidate: string): boolean {
+  return /charoyug_05_13924185/i.test(candidate);
+}
+
 function normalizeToken(value?: string | null): string {
   return typeof value === 'string' ? value.trim() : '';
 }
 
 export function getDeletedMediaIds(): string[] {
-  if (typeof window === 'undefined') return [];
+  if (typeof window === 'undefined') return Array.from(PERMANENT_DELETED_MEDIA_TOKENS);
   try {
     const raw = localStorage.getItem(DELETED_MEDIA_IDS_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return Array.from(
-      new Set(
-        parsed
-          .map((v) => (typeof v === 'string' ? v.trim() : ''))
-          .filter(Boolean)
-      )
-    );
+    const parsed = raw ? JSON.parse(raw) : [];
+    const stored = Array.isArray(parsed)
+      ? parsed.map((v) => (typeof v === 'string' ? v.trim() : '')).filter(Boolean)
+      : [];
+    return Array.from(new Set([...PERMANENT_DELETED_MEDIA_TOKENS, ...stored]));
   } catch {
-    return [];
+    return Array.from(PERMANENT_DELETED_MEDIA_TOKENS);
   }
 }
 
@@ -77,13 +84,15 @@ export function isMediaItemDeleted(item?: {
 } | null): boolean {
   if (!item) return true;
   const deletedSet = getDeletedMediaIdSet();
-  if (deletedSet.size === 0) return false;
 
   const candidates = [item.id, item.mediaUrl, item.imageUrl, item.url]
     .map(normalizeToken)
     .filter(Boolean);
 
   for (const candidate of candidates) {
+    if (matchesPermanentlyRemovedMediaUrl(candidate)) {
+      return true;
+    }
     if (deletedSet.has(candidate) || deletedSet.has(candidate.toLowerCase())) {
       return true;
     }

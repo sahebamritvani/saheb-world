@@ -4698,14 +4698,24 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
  </button>
 
                     {portraitState.imageData && (
+ <>
  <button
-                        type="button"
-                        onClick={handleAdminResetPortrait}
-                        className="min-h-[40px] py-2 px-3 rounded-xl border border-stone-300 dark:border-zinc-700 text-xs font-bold font-serif hover:bg-black/5 transition cursor-pointer flex items-center gap-1"
-                      >
+                          type="button"
+                          onClick={handleAdminResetPortrait}
+                          className="min-h-[40px] py-2 px-3 rounded-xl border border-stone-300 dark:border-zinc-700 text-xs font-bold font-serif hover:bg-black/5 transition cursor-pointer flex items-center gap-1"
+                        >
  <RotateCcw className="w-3.5 h-3.5" />
  <span>डिफ़ॉल्ट चित्र पर लौटें</span>
  </button>
+ <button
+                          type="button"
+                          onClick={handleAdminResetPortrait}
+                          className="min-h-[40px] py-2 px-3 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold font-serif transition cursor-pointer flex items-center gap-1 shadow-xs"
+                        >
+ <Trash2 className="w-3.5 h-3.5" />
+ <span>स्थायी रूप से हटाएं</span>
+ </button>
+ </>
                     )}
  </div>
  </div>

@@ -805,7 +805,7 @@ export const PothiFlipBook: React.FC<PothiFlipBookProps> = ({
  <div 
       ref={containerRef}
       className={`w-full h-full flex flex-col items-stretch transition-all duration-300 relative ${
-        isFullscreen ? 'fixed top-[36px] inset-x-0 bottom-[36px] z-50 bg-white dark:bg-zinc-950 text-black dark:text-white overflow-hidden' : 'bg-white dark:bg-zinc-950'
+        isFullscreen ? 'fixed top-[52px] inset-x-0 bottom-[40px] z-[200] bg-white dark:bg-zinc-950 text-black dark:text-white overflow-hidden' : 'bg-white dark:bg-zinc-950'
       }`}
     >
       {/* Responsive 3D Pothi Top Bar: Zero mobile overlap between Title/Page and Language/Actions */}

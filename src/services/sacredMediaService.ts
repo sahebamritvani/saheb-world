@@ -52,13 +52,15 @@ export interface SacredMediaItem {
 export function isObsoleteMediaUrl(url?: string): boolean {
   return Boolean(
     url &&
-      /Satguru(?:_ji)?[_\s-]*0?1(?=[._/?#-]|$)|Satguru%20_?0?1|satguru[-_\s]+01/i.test(url)
+      /Charoyug_05_13924185|Satguru(?:_ji)?[_\s-]*0?1(?=[._/?#-]|$)|Satguru%20_?0?1|satguru[-_\s]+01/i.test(url)
   );
 }
 
 export function isObsoleteSacredMediaItem(it?: Partial<SacredMediaItem> | null): boolean {
   if (!it) return true;
-  if (it.id && /^(sm_)?satguru[-_]?(ji[-_]?)?0?1$/i.test(it.id.trim())) return true;
+  if (it.id && /^(?:(?:sm_)?satguru[-_]?(?:ji[-_]?)?0?1|(?:sm_)?charoyug[-_]?0?1|21_media_0_1)$/i.test(it.id.trim())) {
+    return true;
+  }
   if (isObsoleteMediaUrl(it.mediaUrl)) return true;
   const url = String(it.mediaUrl || '');
   const isCharoyug = /Charoyug_0[15]/i.test(url);
@@ -83,24 +85,6 @@ type MediaListener = (items: SacredMediaItem[]) => void;
 const listeners = new Set<MediaListener>();
 
 export const CANONICAL_CLOUD_IMAGES: SacredMediaItem[] = [
-  {
-    id: 'sm_charoyug_01',
-    mediaType: 'image',
-    title: 'चारों युगों में सतगुरु कबीर साहेब दिव्य प्रकटन',
-    titlePb: 'ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਿਵਯ ਪ੍ਰਗਟਨ',
-    titleEn: 'Divine Manifestation of Satguru Kabir Saheb Across Four Yugas',
-    description: 'सतयुग में सतसुकृत साहेब, त्रेतायुग में मुनीन्द्र नाम साहेब, द्वापरयुग में करुणामय नाम साहेब और कलियुग में कबीर साहेब — चारों युगों में सत्यनाम की अखंड अमर ज्योति।',
-    descriptionPb: 'ਸਤਯੁਗ ਵਿੱਚ ਸਤਸੁਕ੍ਰਿਤ ਸਾਹੇਬ, ਤ੍ਰੇਤਾਯੁਗ ਵਿੱਚ ਮੁਨਿੰਦਰ ਨਾਮ ਸਾਹੇਬ, ਦੁਆਪਰਯੁਗ ਵਿੱਚ ਕਰੁਣਾਮਯ ਨਾਮ ਸਾਹੇਬ ਤੇ ਕਲਯੁਗ ਵਿੱਚ ਕਬੀਰ ਸਾਹੇਬ — ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਯਨਾਮ ਦੀ ਅਖੰਡ ਅਮਰ ਜੋਤੀ।',
-    descriptionEn: 'Satsukrit Saheb in Satyuga, Munindra Naam Saheb in Tretayuga, Karunamaya Naam Saheb in Dwaparayuga, and Satguru Kabir Saheb in Kaliyuga — the eternal unbroken flame of Satyanaam across all four ages.',
-    category: 'दिव्य दर्शन',
-    tags: ['darshan', 'charo-yug', 'teerth', 'wallpaper', 'sacred'],
-    speakerOrArtist: 'सतगुरु कबीर साहेब',
-    duration: '',
-    mediaUrl: '/assets/aistudio/Charoyug_05_13924185.jpg',
-    createdAt: new Date('2026-12-22T09:55:00Z').toISOString(),
-    updatedAt: new Date('2026-12-22T09:55:00Z').toISOString(),
-    updatedBy: 'smongia76@gmail.com',
-  },
   {
     id: 'sm_charo_yug_sahebji_01',
     mediaType: 'image',
@@ -204,7 +188,7 @@ export const CANONICAL_CLOUD_IMAGES: SacredMediaItem[] = [
     tags: ['darshan', 'acharya-parampara', 'charo-yug', 'teerth', 'wallpaper', 'sacred'],
     speakerOrArtist: 'सतगुरु कबीर साहेब',
     duration: '',
-    mediaUrl: '/assets/aistudio/Sahebji_21_5abd1af6.jpg',
+    mediaUrl: '/images/satguru/Sahebji_21.webp',
     createdAt: new Date('2026-12-22T09:54:00Z').toISOString(),
     updatedAt: new Date('2026-12-22T09:54:00Z').toISOString(),
     updatedBy: 'smongia76@gmail.com',
@@ -222,7 +206,7 @@ export const CANONICAL_CLOUD_IMAGES: SacredMediaItem[] = [
     tags: ['darshan', 'acharya-parampara', 'teerth', 'wallpaper', 'sacred'],
     speakerOrArtist: 'कबीर पंथ आचार्य परंपरा',
     duration: '',
-    mediaUrl: '/assets/aistudio/Sahebji_22_a4cbc2c0.jpg',
+    mediaUrl: '/images/satguru/Sahebji_22.webp',
     createdAt: new Date('2026-12-22T09:53:00Z').toISOString(),
     updatedAt: new Date('2026-12-22T09:53:00Z').toISOString(),
     updatedBy: 'smongia76@gmail.com',
@@ -240,7 +224,7 @@ export const CANONICAL_CLOUD_IMAGES: SacredMediaItem[] = [
     tags: ['darshan', 'teerth', 'wallpaper', 'sacred'],
     speakerOrArtist: 'सतगुरु कबीर साहेब',
     duration: '',
-    mediaUrl: '/assets/aistudio/Sahebji_33_74c519ea.jpg',
+    mediaUrl: '/images/satguru/Sahebji_33.webp',
     createdAt: new Date('2026-12-22T09:52:00Z').toISOString(),
     updatedAt: new Date('2026-12-22T09:52:00Z').toISOString(),
     updatedBy: 'smongia76@gmail.com',
@@ -258,7 +242,7 @@ export const CANONICAL_CLOUD_IMAGES: SacredMediaItem[] = [
     tags: ['darshan', 'teerth', 'wallpaper', 'sacred'],
     speakerOrArtist: 'सतगुरु कबीर साहेब',
     duration: '',
-    mediaUrl: '/assets/aistudio/Sahebji_abed2609.jpg',
+    mediaUrl: '/images/satguru/Sahebji.webp',
     createdAt: new Date('2026-12-22T09:51:00Z').toISOString(),
     updatedAt: new Date('2026-12-22T09:51:00Z').toISOString(),
     updatedBy: 'smongia76@gmail.com',
@@ -276,7 +260,7 @@ export const CANONICAL_CLOUD_IMAGES: SacredMediaItem[] = [
     tags: ['teerth', 'wallpaper', 'samadhi', 'bandhavgarh', 'sacred'],
     speakerOrArtist: 'पावन तीर्थ दर्शन',
     duration: '',
-    mediaUrl: '/assets/aistudio/Dharamdas_aaminmata_smadhi_2d1b68f2.jpg',
+    mediaUrl: '/images/satguru/Dharamdas_aaminmata_smadhi.webp',
     createdAt: new Date('2026-12-22T09:50:00Z').toISOString(),
     updatedAt: new Date('2026-12-22T09:50:00Z').toISOString(),
     updatedBy: 'smongia76@gmail.com',
@@ -294,7 +278,7 @@ export const CANONICAL_CLOUD_IMAGES: SacredMediaItem[] = [
     tags: ['teerth', 'wallpaper', 'maghar', 'samadhi', 'sacred'],
     speakerOrArtist: 'पावन तीर्थ दर्शन',
     duration: '',
-    mediaUrl: '/assets/aistudio/Maghar_smadhi_sthal_03_8cdf008f.jpg',
+    mediaUrl: '/images/satguru/Maghar_smadhi_sthal_03.webp',
     createdAt: new Date('2026-12-22T09:49:00Z').toISOString(),
     updatedAt: new Date('2026-12-22T09:49:00Z').toISOString(),
     updatedBy: 'smongia76@gmail.com',
@@ -312,7 +296,7 @@ export const CANONICAL_CLOUD_IMAGES: SacredMediaItem[] = [
     tags: ['teerth', 'wallpaper', 'maghar', 'samadhi', 'sacred'],
     speakerOrArtist: 'पावन तीर्थ दर्शन',
     duration: '',
-    mediaUrl: '/assets/aistudio/Magarh_samadhi_sthal_01_9844512f.jpg',
+    mediaUrl: '/images/satguru/Magarh_samadhi_sthal_01.webp',
     createdAt: new Date('2026-12-22T09:48:00Z').toISOString(),
     updatedAt: new Date('2026-12-22T09:48:00Z').toISOString(),
     updatedBy: 'smongia76@gmail.com',
@@ -330,7 +314,7 @@ export const CANONICAL_CLOUD_IMAGES: SacredMediaItem[] = [
     tags: ['teerth', 'wallpaper', 'jagannath-puri', 'mandir', 'sacred'],
     speakerOrArtist: 'पावन तीर्थ दर्शन',
     duration: '',
-    mediaUrl: '/assets/aistudio/Jagannath_puri_math_04_2065dee0.jpg',
+    mediaUrl: '/images/satguru/Jagannath_puri_math_04.webp',
     createdAt: new Date('2026-12-22T09:47:00Z').toISOString(),
     updatedAt: new Date('2026-12-22T09:47:00Z').toISOString(),
     updatedBy: 'smongia76@gmail.com',
@@ -348,7 +332,7 @@ export const CANONICAL_CLOUD_IMAGES: SacredMediaItem[] = [
     tags: ['teerth', 'wallpaper', 'jagannath-puri', 'mandir', 'sacred'],
     speakerOrArtist: 'पावन तीर्थ दर्शन',
     duration: '',
-    mediaUrl: '/assets/aistudio/Jagannath_puri_math_02_314a7044.jpg',
+    mediaUrl: '/images/satguru/Jagannath_puri_math_03.webp',
     createdAt: new Date('2026-12-22T09:46:00Z').toISOString(),
     updatedAt: new Date('2026-12-22T09:46:00Z').toISOString(),
     updatedBy: 'smongia76@gmail.com',
@@ -605,7 +589,7 @@ function initCloudSubscription(): void {
 
         if (isFirebaseAdminReady()) {
           rawMapped.forEach((it) => {
-            if (isObsoleteSacredMediaItem(it) && /^[a-zA-Z0-9_-]{1,128}$/.test(it.id)) {
+            if ((isObsoleteSacredMediaItem(it) || isMediaItemDeleted(it)) && /^[a-zA-Z0-9_-]{1,128}$/.test(it.id)) {
               deleteDoc(doc(db, SACRED_MEDIA_COLLECTION, it.id)).catch(() => {});
             }
           });

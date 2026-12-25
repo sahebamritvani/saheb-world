@@ -6,9 +6,14 @@ import {
   Copy,
   Download,
   Eye,
+  EyeOff,
   Feather,
   FileJson,
+  FolderOpen,
+  Image as ImageIcon,
   Loader2,
+  Moon,
+  Palette,
   PenSquare,
   Plus,
   RotateCcw,
@@ -16,11 +21,18 @@ import {
   Scroll,
   ScrollText,
   Search,
+  Settings,
+  Sparkles,
+  Sun,
   Trash2,
   Upload,
+  Volume2,
+  VolumeX,
+  Wand2,
   X,
 } from 'lucide-react';
 import { useAppTheme } from '../theme/ThemeContext';
+import { useLanguage } from '../context/LanguageContext';
 import { Language } from '../types';
 import {
   ADMIN_GRANTH_SLOTS,
@@ -37,15 +49,45 @@ import {
   exportAllAdminOverridesJsonString,
   getSlotBuiltinOverrides,
   getSlotItems,
+  getSlotMediaImages,
   purifyCommentaryText,
   restoreBuiltinItem,
   SahebSlotItem,
+  saveSlotMediaImages,
+  SlotMediaImageItem,
   updateOrDeleteAnyItem,
 } from '../utils/sahebDataStore';
 import {
   downloadFullSahebWorldBackup,
   restoreFullSahebWorldBackup,
 } from '../services/fullBackupRestore';
+import { satyanaamAudio, DHUN_STATE_EVENT } from '../services/audioDhun';
+import { sacredHaptics } from '../services/haptics';
+import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
+import { KabirVaniCardMaker } from './KabirVaniCardMaker';
+import { NatureWallpaperEngine } from './NatureWallpaperEngine';
+import { AdminSakhiCardGenerator } from './AdminSakhiCardGenerator';
+import { SacredEightFolderGallery } from './SacredEightFolderGallery';
+import {
+  EIGHT_SACRED_CATEGORIES,
+  FolderWallpaperItem,
+  SacredFolderCategory,
+  getDiscoveredFolderWallpapers,
+} from '../utils/folderWallpapers';
+import {
+  DarshanPortraitState,
+  getCustomDarshanState,
+  publishAdminDarshanPortrait,
+  resetAdminDarshanPortrait,
+  subscribeToCustomPortraitState,
+} from '../services/customPortraitStore';
+import {
+  deleteAdminSacredMedia,
+  SacredMediaItem,
+  subscribeToSacredMedia,
+} from '../services/sacredMediaService';
+import { addDeletedMediaId } from '../utils/deletedMediaIds';
+import { OfflineMediaImage } from './OfflineMediaImage';
 
 interface MiniDuplicateSahebEditorProps {
   language: Language;
@@ -53,6 +95,8 @@ interface MiniDuplicateSahebEditorProps {
   onSlotChanged?: (slotId: AdminGranthSlotId) => void;
   onNotify?: (message: string, isError?: boolean) => void;
 }
+
+type MiniWorkspaceTab = 'slots' | 'card_studio' | 'wallpaper_engine' | 'sakhi_publisher' | 'darshan_media';
 
 interface EditorDraft {
   id: string;
@@ -75,7 +119,7 @@ interface EditorDraft {
 }
 
 const PREWARM_SLOT_NUMBERS = [
-  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 19, 21, 22, 23, 40, 58, 60,
+  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 21, 22, 23, 29, 40, 43, 48, 55, 58, 60,
 ];
 
 function createDraftFromItem(item: SahebSlotItem): EditorDraft {
@@ -170,8 +214,20 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
   onSlotChanged,
   onNotify,
 }) => {
-  const { theme, isDarkMode } = useAppTheme();
+  const { theme, isDarkMode, toggleDarkMode, fontSize, setFontSize } = useAppTheme();
+  const { setLanguage } = useLanguage();
   const importFileInputRef = useRef<HTMLInputElement | null>(null);
+  const darshanUploadRef = useRef<HTMLInputElement | null>(null);
+
+  const [workspaceTab, setWorkspaceTab] = useState<MiniWorkspaceTab>('slots');
+  const [isDhunPlaying, setIsDhunPlaying] = useState<boolean>(() => satyanaamAudio.getIsPlaying());
+  const [showBhavarthGlobal, setShowBhavarthGlobal] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('sahebworld_show_bhavarth') !== 'false';
+    } catch {
+      return true;
+    }
+  });
 
   const [activeSlotId, setActiveSlotId] = useState<AdminGranthSlotId>(initialSlotId);
   const [slotLayoutMode, setSlotLayoutMode] = useState<'order' | 'categories'>('order');
@@ -198,6 +254,15 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
   const [pasteImportText, setPasteImportText] = useState('');
   const [localBanner, setLocalBanner] = useState<{ text: string; isError?: boolean } | null>(null);
 
+  // Mirrored Media & Slot #14 Darshan Management State
+  const [showDraftFolderPicker, setShowDraftFolderPicker] = useState(false);
+  const [draftFolderCat, setDraftFolderCat] = useState<SacredFolderCategory>('satguru');
+  const discoveredWallpapers = useMemo(() => getDiscoveredFolderWallpapers(), []);
+  const [darshanState, setDarshanState] = useState<DarshanPortraitState>(() => getCustomDarshanState());
+  const [slot14MediaList, setSlot14MediaList] = useState<SlotMediaImageItem[]>(() => getSlotMediaImages(14));
+  const [cloudMediaItems, setCloudMediaItems] = useState<SacredMediaItem[]>([]);
+  const [isDarshanBusy, setIsDarshanBusy] = useState(false);
+
   const emitBanner = useCallback(
     (text: string, isError = false) => {
       setLocalBanner({ text, isError });
@@ -208,6 +273,135 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
     },
     [onNotify]
   );
+
+  useEffect(() => {
+    const syncDhun = (e: Event) => {
+      const detail = (e as CustomEvent<{ isPlaying?: boolean }>).detail;
+      setIsDhunPlaying(typeof detail?.isPlaying === 'boolean' ? detail.isPlaying : satyanaamAudio.getIsPlaying());
+    };
+    window.addEventListener(DHUN_STATE_EVENT, syncDhun as EventListener);
+    return () => window.removeEventListener(DHUN_STATE_EVENT, syncDhun as EventListener);
+  }, []);
+
+  useEffect(() => {
+    const unsubPortrait = subscribeToCustomPortraitState(setDarshanState);
+    const unsubMedia = subscribeToSacredMedia(setCloudMediaItems);
+    const syncSlot14 = () => setSlot14MediaList(getSlotMediaImages(14));
+    window.addEventListener('sahebworld-slot-updated', syncSlot14);
+    window.addEventListener('saheb_admin_slots_updated', syncSlot14);
+    return () => {
+      unsubPortrait();
+      unsubMedia();
+      window.removeEventListener('sahebworld-slot-updated', syncSlot14);
+      window.removeEventListener('saheb_admin_slots_updated', syncSlot14);
+    };
+  }, []);
+
+  const FONT_SCALE_ORDER: Array<'small' | 'normal' | 'medium' | 'large' | 'xlarge' | 'xl' | 'elderly'> = [
+    'small', 'normal', 'medium', 'large', 'xlarge', 'xl', 'elderly',
+  ];
+
+  const adjustMiniFontSize = (delta: -1 | 1) => {
+    sacredHaptics.lightTap();
+    const curIdx = Math.max(0, FONT_SCALE_ORDER.indexOf(fontSize));
+    const nextIdx = Math.max(0, Math.min(FONT_SCALE_ORDER.length - 1, curIdx + delta));
+    setFontSize(FONT_SCALE_ORDER[nextIdx]);
+  };
+
+  const toggleMiniBhavarth = () => {
+    sacredHaptics.lightTap();
+    setShowBhavarthGlobal((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('sahebworld_show_bhavarth', String(next));
+        window.dispatchEvent(
+          new CustomEvent('sahebworld_bhavarth_changed', { detail: { show: next, showBhavarth: next } })
+        );
+      } catch {}
+      return next;
+    });
+  };
+
+  const handleMiniDarshanUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setIsDarshanBusy(true);
+    try {
+      const res = await publishAdminDarshanPortrait(file, 'contain');
+      if (res.savedLocally) {
+        emitBanner(
+          language === 'pb'
+            ? '✓ ਸਲੋਟ #14 ਦਰਸ਼ਨ ਚਿੱਤਰ ਅੱਪਲੋਡ ਹੋ ਗਿਆ!'
+            : language === 'en'
+            ? '✓ Slot #14 Darshan portrait uploaded!'
+            : '✓ स्लॉट #14 दर्शन चित्र सफलतापूर्वक अपलोड हो गया!'
+        );
+      } else {
+        emitBanner(res.error || 'Upload failed', true);
+      }
+    } finally {
+      setIsDarshanBusy(false);
+    }
+  };
+
+  const handleMiniPermanentResetDarshan = async () => {
+    setIsDarshanBusy(true);
+    try {
+      await resetAdminDarshanPortrait();
+      emitBanner(
+        language === 'pb'
+          ? '✓ ਸਲੋਟ #14 ਕਸਟਮ ਦਰਸ਼ਨ ਚਿੱਤਰ ਹਟਾ ਦਿੱਤਾ ਗਿਆ।'
+          : language === 'en'
+          ? '✓ Slot #14 custom portrait permanently removed.'
+          : '✓ स्लॉट #14 कस्टम दर्शन चित्र स्थायी रूप से हटा दिया गया।'
+      );
+    } finally {
+      setIsDarshanBusy(false);
+    }
+  };
+
+  const handleMiniDeleteSlot14Item = async (item: SlotMediaImageItem) => {
+    setIsDarshanBusy(true);
+    try {
+      addDeletedMediaId(item.id);
+      if (item.imageUrl) addDeletedMediaId(item.imageUrl);
+      const next = slot14MediaList.filter((x) => x.id !== item.id);
+      await saveSlotMediaImages(14, next);
+      setSlot14MediaList(next);
+      emitBanner(
+        language === 'pb'
+          ? '✓ ਦਰਸ਼ਨ ਸਲਾਈਡ ਸਥਾਈ ਤੌਰ ਤੇ ਹਟਾਈ ਗਈ।'
+          : language === 'en'
+          ? '✓ Darshan item permanently deleted.'
+          : '✓ दर्शन स्लाइड स्थायी रूप से हटाई गई।'
+      );
+    } finally {
+      setIsDarshanBusy(false);
+    }
+  };
+
+  const handleMiniDeleteCloudMedia = async (item: SacredMediaItem) => {
+    setIsDarshanBusy(true);
+    try {
+      addDeletedMediaId(item.id);
+      if (item.mediaUrl) addDeletedMediaId(item.mediaUrl);
+      const res = await deleteAdminSacredMedia(item.id);
+      if (res.success) {
+        emitBanner(
+          language === 'pb'
+            ? '✓ ਮੀਡੀਆ ਆਈਟਮ ਸਥਾਈ ਤੌਰ ਤੇ ਹਟਾਈ ਗਈ।'
+            : language === 'en'
+            ? '✓ Cloud media item permanently removed.'
+            : '✓ मीडिया आइटम स्थायी रूप से हटाया गया।'
+        );
+      } else {
+        emitBanner(res.error || 'Delete failed', true);
+      }
+    } finally {
+      setIsDarshanBusy(false);
+    }
+  };
 
   const activeSlotMeta: AdminGranthSlotDefinition = useMemo(
     () => ADMIN_GRANTH_SLOTS.find((s) => s.id === activeSlotId) || ADMIN_GRANTH_SLOTS[0],
@@ -733,7 +927,396 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
   };
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3 relative">
+      {/* Mirrored Sticky Top Bar (Slot # Badge + Single Centered Satyanaam + Global User Settings/A-A+/Theme/Language) */}
+      <div
+        id="mini-saheb-sticky-top-bar"
+        style={{
+          backgroundColor: isDarkMode ? 'rgba(28, 20, 15, 0.98)' : 'rgba(253, 248, 238, 0.98)',
+          borderColor: 'rgba(217, 119, 6, 0.5)',
+        }}
+        className="sticky top-0 z-30 rounded-2xl border px-3 py-2 shadow-md backdrop-blur-md space-y-1.5"
+      >
+        <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2 border-b border-amber-500/20 pb-1.5">
+          <button
+            type="button"
+            onClick={() => {
+              sacredHaptics.lightTap();
+              setWorkspaceTab('slots');
+            }}
+            className="min-h-[30px] px-2.5 py-0.5 rounded-lg border border-amber-500/40 bg-amber-500/10 text-[11px] font-black font-serif cursor-pointer whitespace-nowrap"
+            style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
+          >
+            {language === 'pb' ? '੧–੬੦ ਸਲੋਟ' : language === 'en' ? 'Slots 1–60' : '१–६० स्लॉट'}
+          </button>
+
+          <div className="flex items-center justify-center min-w-0">
+            <SatyanaamBanner
+              language={language}
+              size="xs"
+              color={isDarkMode ? '#FDE68A' : '#6B1D1D'}
+            />
+          </div>
+
+          <span className="text-[10px] font-black font-serif px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/35 whitespace-nowrap">
+            {workspaceTab === 'slots'
+              ? `Slot #${activeSlotMeta.slotNumber}`
+              : workspaceTab === 'card_studio'
+              ? 'Slot #48'
+              : workspaceTab === 'wallpaper_engine'
+              ? 'Slot #55'
+              : workspaceTab === 'darshan_media'
+              ? 'Slot #14'
+              : 'Studio'}
+          </span>
+        </div>
+
+        {/* Mirrored Horizontally Scrollable User Settings | Bhavarth | A- A+ | Theme | Language */}
+        <div className="overflow-x-auto whitespace-nowrap no-scrollbar flex items-center justify-start md:justify-center gap-1.5 py-0.5">
+          <button
+            type="button"
+            onClick={() => {
+              sacredHaptics.lightTap();
+              window.dispatchEvent(new CustomEvent('sahebworld_open_settings', { detail: { tab: 'reading' } }));
+            }}
+            style={{
+              backgroundColor: isDarkMode ? '#3A281A' : '#FFF7E6',
+              borderColor: 'rgba(217, 119, 6, 0.55)',
+              color: isDarkMode ? '#FDE68A' : '#6B1D1D',
+            }}
+            className="min-h-[28px] px-2 py-0.5 rounded-lg border flex items-center gap-1 text-[10px] font-serif font-black cursor-pointer shrink-0"
+          >
+            <Settings className="w-3 h-3 shrink-0" />
+            <span>{language === 'pb' ? 'ਯੂਜ਼ਰ ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'User Settings' : 'यूज़र सेटिंग्स'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleMiniBhavarth}
+            style={{
+              backgroundColor: showBhavarthGlobal
+                ? (isDarkMode ? '#B45309' : '#8B2500')
+                : (isDarkMode ? '#2C1E16' : '#FFFDF9'),
+              borderColor: showBhavarthGlobal ? '#D97706' : 'rgba(217, 119, 6, 0.45)',
+              color: showBhavarthGlobal ? '#FFFFFF' : (isDarkMode ? '#FDE68A' : '#6B1D1D'),
+            }}
+            className="min-h-[28px] px-2 py-0.5 rounded-lg border flex items-center gap-1 text-[10px] font-serif font-black cursor-pointer shrink-0"
+          >
+            {showBhavarthGlobal ? <Eye className="w-3 h-3 shrink-0" /> : <EyeOff className="w-3 h-3 shrink-0" />}
+            <span>{language === 'pb' ? 'ਭਾਵਾਰਥ' : language === 'en' ? 'Meaning' : 'भावार्थ'}</span>
+          </button>
+
+          <div
+            style={{
+              backgroundColor: isDarkMode ? '#241A14' : '#FDF3E0',
+              borderColor: 'rgba(217, 119, 6, 0.4)',
+            }}
+            className="flex items-center border rounded-lg p-0.5 shrink-0"
+          >
+            <button
+              type="button"
+              onClick={() => adjustMiniFontSize(-1)}
+              disabled={fontSize === 'small'}
+              style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
+              className="px-1.5 py-0.5 rounded text-[10px] font-black font-serif disabled:opacity-35 cursor-pointer"
+            >
+              A−
+            </button>
+            <span className="w-[1px] h-3 bg-amber-500/30" />
+            <button
+              type="button"
+              onClick={() => adjustMiniFontSize(1)}
+              disabled={fontSize === 'elderly'}
+              style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
+              className="px-1.5 py-0.5 rounded text-[10px] font-black font-serif disabled:opacity-35 cursor-pointer"
+            >
+              A+
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              sacredHaptics.lightTap();
+              toggleDarkMode();
+            }}
+            style={{
+              backgroundColor: isDarkMode ? '#2C1E16' : '#FFFDF9',
+              borderColor: 'rgba(217, 119, 6, 0.45)',
+              color: isDarkMode ? '#FDE68A' : '#6B1D1D',
+            }}
+            className="min-h-[28px] px-2 py-0.5 rounded-lg border flex items-center justify-center cursor-pointer shrink-0"
+            aria-label="Toggle theme"
+          >
+            {isDarkMode ? <Sun className="w-3.5 h-3.5 text-amber-300" /> : <Moon className="w-3.5 h-3.5 text-amber-700" />}
+          </button>
+
+          <div
+            style={{
+              backgroundColor: isDarkMode ? '#241A14' : '#FDF3E0',
+              borderColor: 'rgba(217, 119, 6, 0.4)',
+            }}
+            className="flex items-center border rounded-lg p-0.5 shrink-0"
+          >
+            {(['hi', 'pb', 'en'] as Language[]).map((lng) => {
+              const isSelected = language === lng;
+              const lbl = lng === 'hi' ? 'हिंदी' : lng === 'pb' ? 'ਪੰਜਾਬੀ' : 'EN';
+              return (
+                <button
+                  key={lng}
+                  type="button"
+                  onClick={() => {
+                    sacredHaptics.lightTap();
+                    setLanguage(lng);
+                  }}
+                  style={{
+                    backgroundColor: isSelected ? (isDarkMode ? '#D97706' : '#6B1D1D') : 'transparent',
+                    color: isSelected ? '#FFFFFF' : (isDarkMode ? '#F5F5F5' : '#451A03'),
+                  }}
+                  className="px-2 py-0.5 rounded text-[10px] font-serif font-black cursor-pointer"
+                >
+                  {lbl}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Workspace Studio Mode Switcher matching Main App Capabilities */}
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+          {([
+            {
+              id: 'slots',
+              Icon: BookOpen,
+              label: language === 'pb' ? 'ਸਲੋਟ ਸੰਪਾਦਕ (੧–੬੦)' : language === 'en' ? 'Slot Editor (1–60)' : 'स्लॉट संपादक (१–६०)',
+            },
+            {
+              id: 'card_studio',
+              Icon: Palette,
+              label: language === 'pb' ? 'ਕਾਰਡ ਸਟੂਡੀਓ (#48)' : language === 'en' ? 'Card Studio (#48)' : 'कार्ड स्टूडियो (#48)',
+            },
+            {
+              id: 'wallpaper_engine',
+              Icon: Sparkles,
+              label: language === 'pb' ? 'ਵਾਲਪੇਪਰ ਇੰਜਣ (#55)' : language === 'en' ? 'Wallpaper Engine (#55)' : 'वॉलपेपर इंजन (#55)',
+            },
+            {
+              id: 'sakhi_publisher',
+              Icon: Wand2,
+              label: language === 'pb' ? 'ਸਾਖੀ ਕਾਰਡ ਪਬਲਿਸ਼ਰ' : language === 'en' ? 'Sakhi Publisher' : 'साखी कार्ड पब्लिशर',
+            },
+            {
+              id: 'darshan_media',
+              Icon: ImageIcon,
+              label: language === 'pb' ? 'ਦਿਵਯ ਦਰਸ਼ਨ (#14) ਤੇ ਮੀਡੀਆ' : language === 'en' ? 'Darshan (#14) & Media' : 'दिव्य दर्शन (#14) एवं मीडिया',
+            },
+          ] as const).map(({ id, Icon, label }) => {
+            const active = workspaceTab === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => {
+                  sacredHaptics.lightTap();
+                  setWorkspaceTab(id);
+                }}
+                className={`min-h-[30px] px-2.5 py-1 rounded-xl border text-[11px] font-black font-serif flex items-center gap-1.5 shrink-0 cursor-pointer transition ${
+                  active
+                    ? 'bg-[#8B2500] text-white border-[#D97706] shadow-xs'
+                    : 'bg-amber-500/10 border-amber-500/35 text-amber-950 dark:text-amber-200 hover:bg-amber-500/20'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5 shrink-0" />
+                <span>{label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Embedded Main-App Studios inside Mini Saheb World */}
+      {workspaceTab === 'card_studio' && (
+        <div className="rounded-2xl border border-amber-500/40 p-2 sm:p-3 bg-white/70 dark:bg-zinc-950/60">
+          <KabirVaniCardMaker
+            language={language}
+            onSelectLanguage={setLanguage}
+            onNavigateView={(view) => {
+              if (view === 'nature-wallpaper') setWorkspaceTab('wallpaper_engine');
+              else setWorkspaceTab('slots');
+            }}
+            onClose={() => setWorkspaceTab('slots')}
+          />
+        </div>
+      )}
+
+      {workspaceTab === 'wallpaper_engine' && (
+        <div className="rounded-2xl border border-amber-500/40 p-2 sm:p-3 bg-white/70 dark:bg-zinc-950/60">
+          <NatureWallpaperEngine
+            language={language}
+            onLanguageChange={setLanguage}
+            onClose={() => setWorkspaceTab('slots')}
+          />
+        </div>
+      )}
+
+      {workspaceTab === 'sakhi_publisher' && (
+        <AdminSakhiCardGenerator
+          language={language}
+          onLanguageChange={setLanguage}
+          onPublished={() =>
+            emitBanner(
+              language === 'pb'
+                ? '✓ ਸਾਖੀ ਕਾਰਡ ਗੈਲਰੀ ਵਿੱਚ ਪ੍ਰਕਾਸ਼ਿਤ ਹੋ ਗਿਆ!'
+                : language === 'en'
+                ? '✓ Sakhi Card published to Sacred Gallery!'
+                : '✓ साखी कार्ड पावन गैलरी में प्रकाशित हो गया!'
+            )
+          }
+        />
+      )}
+
+      {workspaceTab === 'darshan_media' && (
+        <div className="space-y-4">
+          {/* Slot #14 Darshan Portrait Management */}
+          <div
+            style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
+            className="rounded-2xl border-2 p-4 space-y-3"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm font-black font-serif" style={{ color: theme.sacredMaroon }}>
+                {language === 'pb'
+                  ? 'ਸਲੋਟ #14 • ਦਿਵਯ ਦਰਸ਼ਨ ਸਰੂਪ ਪ੍ਰਬੰਧਨ'
+                  : language === 'en'
+                  ? 'Slot #14 • Divine Darshan Portrait Controls'
+                  : 'स्लॉट #14 • दिव्य दर्शन स्वरूप प्रबंधन'}
+              </h3>
+              <div className="flex flex-wrap items-center gap-2">
+                <input
+                  ref={darshanUploadRef}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,image/*"
+                  onChange={handleMiniDarshanUpload}
+                  className="hidden"
+                />
+                <button
+                  type="button"
+                  disabled={isDarshanBusy}
+                  onClick={() => darshanUploadRef.current?.click()}
+                  className="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold font-serif flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                >
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>{language === 'pb' ? 'ਨਵਾਂ ਚਿੱਤਰ' : language === 'en' ? 'Upload Portrait' : 'नया चित्र अपलोड करें'}</span>
+                </button>
+                {darshanState.imageData && (
+                  <button
+                    type="button"
+                    disabled={isDarshanBusy}
+                    onClick={handleMiniPermanentResetDarshan}
+                    className="px-3 py-1.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold font-serif flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    <span>{language === 'pb' ? 'ਸਥਾਈ ਤੌਰ ਤੇ ਹਟਾਓ' : language === 'en' ? 'Permanent Delete' : 'स्थायी रूप से हटाएं'}</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4">
+              <div className="w-28 h-28 rounded-2xl overflow-hidden border-2 border-amber-500/60 bg-stone-900/10 shrink-0">
+                <img
+                  src={darshanState.imageData || '/images/satguru/Charoyug_01.webp'}
+                  alt="Slot 14 Darshan"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="text-xs font-serif space-y-1 flex-1 min-w-[200px]">
+                <p className="font-bold">
+                  {darshanState.imageData
+                    ? (language === 'pb' ? 'ਕਸਟਮ ਦਰਸ਼ਨ ਸਰੂਪ ਸਰਗਰਮ' : language === 'en' ? 'Custom Darshan Portrait Active' : 'कस्टम दर्शन स्वरूप सक्रिय')
+                    : (language === 'pb' ? 'ਮੂਲ ਸਾਫ਼ ਚਾਰ-ਜੁੱਗ ਸਰੂਪ ਸਰਗਰਮ' : language === 'en' ? 'Default Clean Charo-Yug Portrait Active' : 'डिफ़ॉल्ट पावन चारो युग स्वरूप सक्रिय')}
+                </p>
+                <p className="opacity-75">
+                  {language === 'pb'
+                    ? `ਸਲੋਟ #14 ਸਲਾਈਡਾਂ: ${slot14MediaList.length} • ਕਲਾਉਡ ਮੀਡੀਆ: ${cloudMediaItems.length}`
+                    : language === 'en'
+                    ? `Slot #14 Slides: ${slot14MediaList.length} • Cloud Media: ${cloudMediaItems.length}`
+                    : `स्लॉट #14 स्लाइड्स: ${slot14MediaList.length} • क्लाउड मीडिया: ${cloudMediaItems.length}`}
+                </p>
+              </div>
+            </div>
+
+            {slot14MediaList.length > 0 && (
+              <div className="space-y-2 pt-2 border-t border-amber-500/25">
+                <p className="text-xs font-black font-serif" style={{ color: theme.sacredMaroon }}>
+                  {language === 'pb' ? 'ਸਲੋਟ #14 ਸਲਾਈਡ ਗੈਲਰੀ' : language === 'en' ? 'Slot #14 Media Slides' : 'स्लॉट #14 मीडिया स्लाइड गैलरी'}
+                </p>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  {slot14MediaList.map((m) => (
+                    <div key={m.id} className="rounded-xl border border-amber-500/35 overflow-hidden bg-white/80 dark:bg-zinc-900/80 flex flex-col">
+                      <div className="aspect-video bg-stone-900/10 overflow-hidden">
+                        <OfflineMediaImage src={m.imageUrl} alt={m.title?.hi || m.id} className="w-full h-full object-cover" />
+                      </div>
+                      <div className="p-2 flex items-center justify-between gap-1">
+                        <span className="text-[10px] font-bold font-serif truncate">
+                          {m.title?.[language] || m.title?.hi || m.id}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleMiniDeleteSlot14Item(m)}
+                          className="p-1 rounded-lg bg-rose-700 hover:bg-rose-800 text-white cursor-pointer shrink-0"
+                          title={language === 'pb' ? 'ਹਟਾਓ' : language === 'en' ? 'Delete' : 'हटाएं'}
+                        >
+                          <Trash2 className="w-3 h-3" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {cloudMediaItems.length > 0 && (
+              <div className="space-y-2 pt-2 border-t border-amber-500/25">
+                <p className="text-xs font-black font-serif" style={{ color: theme.sacredMaroon }}>
+                  {language === 'pb' ? 'ਕਲਾਉਡ ਪਾਵਨ ਗੈਲਰੀ' : language === 'en' ? 'Cloud Sacred Gallery' : 'क्लाउड पावन गैलरी'}
+                </p>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  {cloudMediaItems.slice(0, 16).map((c) => (
+                    <div key={c.id} className="rounded-xl border border-amber-500/35 overflow-hidden bg-white/80 dark:bg-zinc-900/80 flex flex-col">
+                      <div className="aspect-video bg-stone-900/10 overflow-hidden">
+                        <OfflineMediaImage src={c.mediaUrl} alt={c.title} className="w-full h-full object-cover" />
+                      </div>
+                      <div className="p-2 flex items-center justify-between gap-1">
+                        <span className="text-[10px] font-bold font-serif truncate">
+                          {c.titleEn && language === 'en' ? c.titleEn : c.titlePb && language === 'pb' ? c.titlePb : c.title}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleMiniDeleteCloudMedia(c)}
+                          className="p-1 rounded-lg bg-rose-700 hover:bg-rose-800 text-white cursor-pointer shrink-0"
+                          title={language === 'pb' ? 'ਹਟਾਓ' : language === 'en' ? 'Delete' : 'हटाएं'}
+                        >
+                          <Trash2 className="w-3 h-3" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* 8 Auto-Discovered Sacred Folders (132 Images) Gallery */}
+          <SacredEightFolderGallery
+            language={language}
+            mode="gallery"
+            embedded
+          />
+        </div>
+      )}
+
+      {workspaceTab === 'slots' && (
+      <>
       {/* Mini Saheb World Decorated Sanctuary Header & 1-Click JSON Toolbar */}
       <div
         style={{
@@ -1534,30 +2117,82 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
                       )}
  </div>
 
-                    {/* Media / Wallpaper Fields */}
+                    {/* Media / Wallpaper Fields + 8-Folder 132-Image Quick Picker */}
                     {isMediaSlot && (
- <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
- <div>
- <label className="block text-[10px] font-bold font-serif opacity-75">Image Path / URL</label>
- <input
-                            type="text"
-                            value={draft.imageUrl}
-                            onChange={(e) => setDraft({ ...draft, imageUrl: e.target.value })}
-                            style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
-                            className="w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono outline-none"
-                          />
- </div>
- <div>
- <label className="block text-[10px] font-bold font-serif opacity-75">Tags (comma separated)</label>
- <input
-                            type="text"
-                            value={draft.tags}
-                            onChange={(e) => setDraft({ ...draft, tags: e.target.value })}
-                            style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
-                            className="w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono outline-none"
-                          />
- </div>
- </div>
+                      <div className="space-y-2 pt-1">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          <div>
+                            <div className="flex items-center justify-between mb-0.5">
+                              <label className="block text-[10px] font-bold font-serif opacity-75">Image Path / URL</label>
+                              <button
+                                type="button"
+                                onClick={() => setShowDraftFolderPicker((v) => !v)}
+                                className="text-[10px] font-bold font-serif text-[#8B2500] dark:text-amber-300 flex items-center gap-1 hover:underline cursor-pointer"
+                              >
+                                <FolderOpen className="w-3 h-3" />
+                                <span>{language === 'pb' ? '੮ ਫੋਲਡਰ ਚੁਣੋ' : language === 'en' ? '8 Folders' : '८ फ़ोल्डर से चुनें'}</span>
+                              </button>
+                            </div>
+                            <input
+                              type="text"
+                              value={draft.imageUrl}
+                              onChange={(e) => setDraft({ ...draft, imageUrl: e.target.value })}
+                              style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
+                              className="w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono outline-none"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[10px] font-bold font-serif opacity-75">Tags (comma separated)</label>
+                            <input
+                              type="text"
+                              value={draft.tags}
+                              onChange={(e) => setDraft({ ...draft, tags: e.target.value })}
+                              style={{ backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF', borderColor: theme.cardBorder, color: theme.textPrimary }}
+                              className="w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono outline-none"
+                            />
+                          </div>
+                        </div>
+
+                        {showDraftFolderPicker && (
+                          <div className="p-2.5 rounded-xl border border-amber-500/40 bg-amber-500/5 space-y-2">
+                            <div className="flex flex-wrap gap-1">
+                              {EIGHT_SACRED_CATEGORIES.map((cat) => (
+                                <button
+                                  key={cat.id}
+                                  type="button"
+                                  onClick={() => setDraftFolderCat(cat.id)}
+                                  className={`px-2 py-0.5 rounded text-[10px] font-bold font-serif border cursor-pointer ${
+                                    draftFolderCat === cat.id
+                                      ? 'bg-[#8B2500] text-white border-[#8B2500]'
+                                      : 'border-amber-500/35 text-amber-950 dark:text-amber-200'
+                                  }`}
+                                >
+                                  {cat.icon} {cat.title[language]}
+                                </button>
+                              ))}
+                            </div>
+                            <div className="grid grid-cols-4 sm:grid-cols-6 gap-1.5 max-h-40 overflow-y-auto custom-scrollbar">
+                              {discoveredWallpapers
+                                .filter((w: FolderWallpaperItem) => w.category === draftFolderCat)
+                                .slice(0, 18)
+                                .map((w: FolderWallpaperItem) => (
+                                  <button
+                                    key={w.id}
+                                    type="button"
+                                    onClick={() => {
+                                      setDraft({ ...draft, imageUrl: w.imgSrc });
+                                      setShowDraftFolderPicker(false);
+                                    }}
+                                    className="rounded-lg overflow-hidden border border-amber-500/35 hover:ring-2 hover:ring-amber-400 cursor-pointer"
+                                    title={w.localizedTitles?.[language] || w.title}
+                                  >
+                                    <img src={w.imgSrc} alt={w.title} className="w-full aspect-square object-cover" />
+                                  </button>
+                                ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
                     )}
  </div>
                 )}
@@ -1661,6 +2296,75 @@ export const MiniDuplicateSahebEditor: React.FC<MiniDuplicateSahebEditorProps> =
           )}
  </div>
  </div>
+      </>
+      )}
+
+      {/* Mirrored Sticky Foot Bar matching Main App Foot Bar (v1.0.0 + Dhun | ॥ साहेब बंदगी साहेब ॥ | User Settings) */}
+      <footer
+        id="mini-saheb-sticky-foot-bar"
+        style={{
+          backgroundColor: isDarkMode ? 'rgba(20, 14, 10, 0.96)' : 'rgba(255, 251, 242, 0.96)',
+          borderColor: 'rgba(217, 119, 6, 0.48)',
+        }}
+        className="sticky bottom-0 z-30 h-[40px] rounded-2xl border grid grid-cols-[auto_1fr_auto] items-center gap-2 px-3 shadow-md backdrop-blur-md"
+      >
+        {/* Left: Version + Dhun */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          <span
+            className="text-[10px] font-mono font-bold opacity-80"
+            style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
+          >
+            v1.0.0
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              sacredHaptics.lightTap();
+              satyanaamAudio.toggleDhun();
+            }}
+            style={{
+              backgroundColor: isDhunPlaying
+                ? (isDarkMode ? '#B45309' : '#8B2500')
+                : (isDarkMode ? '#2C1E16' : '#FFF7E6'),
+              borderColor: 'rgba(217, 119, 6, 0.5)',
+              color: isDhunPlaying ? '#FFFFFF' : (isDarkMode ? '#FDE68A' : '#6B1D1D'),
+            }}
+            className="h-[26px] px-2 rounded-lg border flex items-center gap-1 text-[10px] font-serif font-bold cursor-pointer shrink-0"
+            aria-label={language === 'pb' ? 'ਧੁਨ' : language === 'en' ? 'Dhun' : 'धुन'}
+          >
+            {isDhunPlaying ? <Volume2 className="w-3 h-3 shrink-0" /> : <VolumeX className="w-3 h-3 shrink-0" />}
+            <span>{language === 'pb' ? 'ਧੁਨ' : language === 'en' ? 'Dhun' : 'धुन'}</span>
+          </button>
+        </div>
+
+        {/* Center: Pure Sacred Salutation */}
+        <div className="flex items-center justify-center min-w-0">
+          <SahebBandagiFooter
+            language={language}
+            color={isDarkMode ? '#FDE68A' : '#6B1D1D'}
+          />
+        </div>
+
+        {/* Right: Quick User Settings */}
+        <div className="flex items-center gap-1 shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              sacredHaptics.lightTap();
+              window.dispatchEvent(new CustomEvent('sahebworld_open_settings', { detail: { tab: 'reading' } }));
+            }}
+            style={{
+              backgroundColor: isDarkMode ? '#2C1E16' : '#FFF7E6',
+              borderColor: 'rgba(217, 119, 6, 0.5)',
+              color: isDarkMode ? '#FDE68A' : '#6B1D1D',
+            }}
+            className="h-[26px] px-2 rounded-lg border flex items-center gap-1 text-[10px] font-serif font-bold cursor-pointer shrink-0"
+          >
+            <Settings className="w-3 h-3 shrink-0" />
+            <span>{language === 'pb' ? 'ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'Settings' : 'सेटिंग्स'}</span>
+          </button>
+        </div>
+      </footer>
  </div>
   );
 };

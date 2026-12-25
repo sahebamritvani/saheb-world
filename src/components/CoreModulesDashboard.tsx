@@ -15,7 +15,6 @@ import {
   ArrowRight,
   Heart,
   MapPin,
-  Flower2,
   Atom
 } from 'lucide-react';
 import { Language, AppView, SACRED_BRANDING } from '../types';

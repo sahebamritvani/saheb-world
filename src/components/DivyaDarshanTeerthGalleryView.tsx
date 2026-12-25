@@ -49,7 +49,7 @@ export interface TeerthItem {
  */
 export function normalizeOfflineWallpaperUrl(rawUrl: string): string {
   const trimmed = String(rawUrl || '').trim();
-  if (!trimmed) return '';
+  if (!trimmed || /Charoyug_05_13924185/i.test(trimmed)) return '';
   if (/^data:/i.test(trimmed) || (trimmed.startsWith('/assets/') && !trimmed.startsWith('/assets/aistudio/'))) return '';
   return mapCloudinaryToLocalAsset(trimmed);
 }
@@ -58,21 +58,6 @@ export function normalizeOfflineWallpaperUrl(rawUrl: string): string {
  * Permanent app-wide 100% offline local wallpaper list visible identically to every user.
  */
 export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
-  {
-    id: 'charoyug-01',
-    title: {
-      hi: 'चारों युगों में सतगुरु कबीर साहेब दिव्य प्रकटन',
-      pb: 'ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਿਵਯ ਪ੍ਰਗਟਨ',
-      en: 'Divine Manifestation of Satguru Kabir Saheb Across Four Yugas',
-    },
-    subtitle: {
-      hi: 'सतयुग में सतसुकृत साहेब, त्रेतायुग में मुनीन्द्र नाम साहेब, द्वापरयुग में करुणामय नाम साहेब और कलियुग में कबीर साहेब — चारों युगों में सत्यनाम की अखंड अमर ज्योति।',
-      pb: 'ਸਤਯੁਗ ਵਿੱਚ ਸਤਸੁਕ੍ਰਿਤ ਸਾਹੇਬ, ਤ੍ਰੇਤਾਯੁਗ ਵਿੱਚ ਮੁਨਿੰਦਰ ਨਾਮ ਸਾਹੇਬ, ਦੁਆਪਰਯੁਗ ਵਿੱਚ ਕਰੁਣਾਮਯ ਨਾਮ ਸਾਹੇਬ ਤੇ ਕਲਯੁਗ ਵਿੱਚ ਕਬੀਰ ਸਾਹੇਬ — ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਯਨਾਮ ਦੀ ਅਖੰਡ ਅਮਰ ਜੋਤੀ।',
-      en: 'Satsukrit Saheb in Satyuga, Munindra Naam Saheb in Tretayuga, Karunamaya Naam Saheb in Dwaparayuga, and Satguru Kabir Saheb in Kaliyuga — the eternal unbroken flame of Satyanaam across all four ages.',
-    },
-    imageUrl: '/assets/aistudio/Charoyug_05_13924185.jpg',
-    order: 0,
-  },
   {
     id: 'charo_yug_sahebji_01',
     title: {
@@ -160,7 +145,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਸਿਖਰ ਉੱਤੇ ਚਹੁੰ ਯੁਗਾਂ ਦੇ ਦਿਵਯ ਸਰੂਪ, ਵਿਚਕਾਰ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਤੇ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਅਤੇ ਹੇਠਾਂ ਕਬੀਰ ਪੰਥ ਦੇ ੧੬ ਪਾਵਨ ਵੰਸ਼ਗੁਰੂਆਂ ਦੀ ਅਖੰਡ ਪਰੰਪਰਾ ਝਾਕੀ।',
       en: 'A sacred lineage chart depicting the Four Yugas above, Satguru Kabir Saheb blessing Dhani Dharamdas Saheb at the center, and the 16 Vansh Gurus of Kabir Panth below.',
     },
-    imageUrl: '/assets/aistudio/Sahebji_21_5abd1af6.jpg',
+    imageUrl: '/images/satguru/Sahebji_21.webp',
     order: 6,
   },
   {
@@ -175,7 +160,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਚੂੜਾਮਣੀ ਨਾਮ ਸਾਹੇਬ ਜੀ ਤੋਂ ਲੈ ਕੇ ਉਦਿਤਮੁਨੀ ਨਾਮ ਸਾਹੇਬ ਜੀ ਤੱਕ ਕਬੀਰ ਪੰਥ ਦੇ ਸਮੁੱਚੇ ੧੬ ਪਾਵਨ ਵੰਸ਼ਗੁਰੂਆਂ ਦਾ ਸਜਾਵਟੀ ਚਿੱਤਰ ਸੰਗ੍ਰਹਿ।',
       en: 'A complete ornate 16-portrait gallery honoring the sacred Vansh Gurus of Kabir Panth, from Chudamani Naam Saheb Ji through Uditmuni Naam Saheb Ji.',
     },
-    imageUrl: '/assets/aistudio/Sahebji_22_a4cbc2c0.jpg',
+    imageUrl: '/images/satguru/Sahebji_22.webp',
     order: 6.2,
   },
   {
@@ -190,7 +175,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਪ੍ਰਭਾਤ ਸੂਰਜ ਚੜ੍ਹਨ, ਸ਼ਾਂਤ ਸਰੋਵਰ, ਚਿੱਟੇ ਹੰਸਾਂ ਅਤੇ ਖਿੜੇ ਹੋਏ ਸ਼ਵੇਤ ਕਮਲ ਉੱਤੇ ਬਿਰਾਜਮਾਨ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦਾ ਦਿਵਯ ਆਸ਼ੀਰਵਾਦ ਸਰੂਪ।',
       en: 'A serene dawn darshan of Satguru Kabir Saheb seated in blessing upon a blooming white lotus amidst tranquil waters and white swans.',
     },
-    imageUrl: '/assets/aistudio/Sahebji_33_74c519ea.jpg',
+    imageUrl: '/images/satguru/Sahebji_33.webp',
     order: 6.4,
   },
   {
@@ -205,7 +190,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਪਾਵਨ ਵਟਵ੍ਰਿਕਸ਼ ਦੀ ਛਾਂ, ਪ੍ਰਭਾਤ ਨਦੀ, ਜਗਦੇ ਦੀਵੇ ਅਤੇ ਖੱਡੀਆਂ ਦੇ ਸ਼ਾਂਤ ਵਾਤਾਵਰਣ ਵਿੱਚ ਸਤਯਨਾਮ ਧਿਆਨ ਤੇ ਉਪਦੇਸ਼ ਦਿੰਦੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦਾ ਦਿਵਯ ਸਰੂਪ।',
       en: 'A radiant sunrise darshan of Satguru Kabir Saheb seated in quiet grace beneath a sacred banyan tree beside weaving looms, lotus river, and a glowing diya.',
     },
-    imageUrl: '/assets/aistudio/Sahebji_abed2609.jpg',
+    imageUrl: '/images/satguru/Sahebji.webp',
     order: 6.6,
   },
   {
@@ -220,7 +205,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੇ ਪਰਮ ਸ਼ਿਸ਼ ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਅਤੇ ਮਾਤਾ ਆਮਿਨੀ ਦੇਵੀ ਜੀ ਦੇ ਪਾਵਨ ਜੋੜੇ ਸਮਾਧੀ ਮੰਦਰ ਦਾ ਸ਼ਾਂਤ ਪ੍ਰਭਾਤ ਦਰਸ਼ਨ।',
       en: 'A peaceful morning view of the twin white-domed Samadhi shrines dedicated to Dhani Dharamdas Saheb and Mata Amini Devi.',
     },
-    imageUrl: '/assets/aistudio/Dharamdas_aaminmata_smadhi_2d1b68f2.jpg',
+    imageUrl: '/images/satguru/Dharamdas_aaminmata_smadhi.webp',
     order: 6.7,
   },
   {
@@ -235,7 +220,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਸੰਤ ਕਬੀਰ ਨਗਰ (ਮਗਹਰ) ਸਥਿਤ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦੀ ਪਾਵਨ ਨਿਰਵਾਣ ਸਥਲੀ ਅਤੇ ਸਾਂਝੀਵਾਲਤਾ ਦੇ ਪ੍ਰਤੀਕ ਦੋਵਾਂ ਸ਼ਵੇਤ ਗੁੰਬਦ ਸਮਾਰਕਾਂ ਦਾ ਸਾਫ਼ ਪ੍ਰਭਾਤ ਦਰਸ਼ਨ।',
       en: 'A clear misty morning aerial view of both white-domed shrines at Maghar Samadhi Sthal (Sant Kabir Nirvana Sthali), standing side by side as timeless symbols of unity.',
     },
-    imageUrl: '/assets/aistudio/Maghar_smadhi_sthal_03_8cdf008f.jpg',
+    imageUrl: '/images/satguru/Maghar_smadhi_sthal_03.webp',
     order: 6.75,
   },
   {
@@ -250,7 +235,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਸਜਾਵਟੀ ਸੁਨਹਿਰੀ ਜਾਲੀਦਾਰ ਮੇਹਰਾਬ ਵਿੱਚ ਸਜੇ ਮਗਹਰ ਪਾਵਨ ਸਮਾਧੀ ਸਥਲ (ਨਿਰਵਾਣ ਸਥਲੀ) ਦੇ ਦਿਵਯ ਪ੍ਰਭਾਤ ਸਮਾਰਕ ਦਰਸ਼ਨ।',
       en: 'An ornate golden-arch framed morning view of the historic twin white-domed shrines at Maghar Samadhi Sthal.',
     },
-    imageUrl: '/assets/aistudio/Magarh_samadhi_sthal_01_9844512f.jpg',
+    imageUrl: '/images/satguru/Magarh_samadhi_sthal_01.webp',
     order: 6.8,
   },
   {
@@ -265,7 +250,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਉੜੀਸਾ ਸਥਿਤ ਇਤਿਹਾਸਕ ਕਬੀਰ ਚੌਰਾ ਮੱਠ, ਜਗਨਨਾਥ ਪੁਰੀ ਦਾ ਸੁਨਹਿਰੀ ਕਲਸ਼ ਵਾਲਾ ਪਾਵਨ ਸ਼ਵੇਤ ਮੰਦਰ ਅਤੇ ਬਾਹਰ ਸਜੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦੇ ਚਿੱਤਰ ਦਰਸ਼ਨ।',
       en: 'Exterior view of the historic white-domed Kabir Chaura Math in Jagannath Puri, Odisha, crowned with a golden kalash and inscribed plaque.',
     },
-    imageUrl: '/assets/aistudio/Jagannath_puri_math_04_2065dee0.jpg',
+    imageUrl: '/images/satguru/Jagannath_puri_math_04.webp',
     order: 6.85,
   },
   {
@@ -280,7 +265,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਚਿੱਟੇ ਵਸਤਰ, ਗੇਂਦੇ ਦੇ ਫੁੱਲਾਂ ਦੀਆਂ ਮਾਲਾਵਾਂ, ਜਗਦੇ ਦੀਵੇ, ਕਲਸ਼ ਅਤੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦੇ ਪਾਵਨ ਸਰੂਪਾਂ ਨਾਲ ਸਜੀ ਜਗਨਨਾਥ ਪੁਰੀ ਮੱਠ ਦੀ ਪਵਿੱਤਰ ਗੱਦੀ ਦੇ ਅੰਦਰੂਨੀ ਦਰਸ਼ਨ।',
       en: 'Inner sanctum darshan of the sacred Gaddi at Kabir Chaura Math, Jagannath Puri, adorned with white satin, marigold garlands, brass lota, glowing diya, and portraits of Satguru Kabir Saheb.',
     },
-    imageUrl: '/assets/aistudio/Jagannath_puri_math_02_314a7044.jpg',
+    imageUrl: '/images/satguru/Jagannath_puri_math_03.webp',
     order: 6.9,
   },
   {

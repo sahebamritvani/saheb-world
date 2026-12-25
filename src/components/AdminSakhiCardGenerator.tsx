@@ -41,6 +41,12 @@ import {
 } from '../services/sacredMediaService';
 import { OfflineMediaImage } from './OfflineMediaImage';
 import { resolveOfflineMediaUrl } from '../services/offlineMediaStore';
+import {
+  EIGHT_SACRED_CATEGORIES,
+  FolderWallpaperItem,
+  SacredFolderCategory,
+  getDiscoveredFolderWallpapers,
+} from '../utils/folderWallpapers';
 
 interface AdminSakhiCardGeneratorProps {
   language: Language;
@@ -169,12 +175,20 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
   });
 
   // Default to 100% offline Sakhi-matched contextual artwork engine
-  const [bgSourceMode, setBgSourceMode] = useState<'contextual' | 'ai_scene' | 'gallery' | 'upload'>('contextual');
+  const [bgSourceMode, setBgSourceMode] = useState<'contextual' | 'folders' | 'ai_scene' | 'gallery' | 'upload'>('contextual');
   const [contextualSelection, setContextualSelection] = useState<ContextualSceneSelection>('auto');
 
-  // Border & Watermark toggles (both ON by default, toggleable independently or via 1-tap presets)
+  // 8 Auto-Discovered Sacred Folders (132 Images)
+  const discoveredWallpapers = useMemo(() => getDiscoveredFolderWallpapers(), []);
+  const [activeFolderCat, setActiveFolderCat] = useState<SacredFolderCategory>('satguru');
+  const [folderVisibleLimit, setFolderVisibleLimit] = useState<number>(12);
+  const [selectedFolderImgUrl, setSelectedFolderImgUrl] = useState<string>('');
+
+  // Border & 3 Independent Mantra / Branding Switches
   const [showBorder, setShowBorder] = useState<boolean>(true);
   const [borderStyle, setBorderStyle] = useState<CardBorderStyle>('royal-double-gold');
+  const [showSatyanaamHeader, setShowSatyanaamHeader] = useState<boolean>(true);
+  const [showSahebBandagiFooter, setShowSahebBandagiFooter] = useState<boolean>(true);
   const [showWatermark, setShowWatermark] = useState<boolean>(true);
   const [watermarkText, setWatermarkText] = useState<string>('');
 
@@ -187,6 +201,19 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
   const [isGeneratingAi, setIsGeneratingAi] = useState<boolean>(false);
   const [isPublishing, setIsPublishing] = useState<boolean>(false);
   const [statusMessage, setStatusMessage] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
+
+  const folderItemsInCategory = useMemo(
+    () => discoveredWallpapers.filter((it) => it.category === activeFolderCat),
+    [discoveredWallpapers, activeFolderCat]
+  );
+
+  const handleSelectFolderImage = (item: FolderWallpaperItem) => {
+    setSelectedFolderImgUrl(item.imgSrc);
+    setBgSourceMode('folders');
+    if (item.hasBakedMantra) {
+      setShowSatyanaamHeader(false);
+    }
+  };
 
   // Filter full built-in Sakhi database for quick selection
   const filteredSakhis = useMemo(() => {
@@ -223,10 +250,12 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
     return () => unsub();
   }, []);
 
-  // Load selected Gallery or Custom Upload image safely for Canvas composition
+  // Load selected 8-Folder, Gallery, or Custom Upload image safely for Canvas composition
   useEffect(() => {
     const targetUrl =
-      bgSourceMode === 'gallery'
+      bgSourceMode === 'folders'
+        ? selectedFolderImgUrl
+        : bgSourceMode === 'gallery'
         ? selectedGalleryUrl
         : bgSourceMode === 'upload'
         ? uploadedBgUrl
@@ -260,7 +289,7 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
     return () => {
       cancelled = true;
     };
-  }, [bgSourceMode, selectedGalleryUrl, uploadedBgUrl]);
+  }, [bgSourceMode, selectedFolderImgUrl, selectedGalleryUrl, uploadedBgUrl]);
 
   const buildRenderOptions = useCallback(
     (pureBackgroundOnly = false) => ({
@@ -269,10 +298,15 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
       language,
       visualScene,
       contextualSceneId: bgSourceMode === 'contextual' ? activeContextualSceneId : undefined,
-      customBgImage: bgSourceMode === 'gallery' || bgSourceMode === 'upload' ? loadedBgImg : null,
+      customBgImage:
+        bgSourceMode === 'folders' || bgSourceMode === 'gallery' || bgSourceMode === 'upload'
+          ? loadedBgImg
+          : null,
       aspectRatio,
       showBorder,
       borderStyle,
+      showSatyanaamHeader,
+      showSahebBandagiFooter,
       showWatermark,
       watermarkText,
       pureBackgroundOnly,
@@ -288,6 +322,8 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
       aspectRatio,
       showBorder,
       borderStyle,
+      showSatyanaamHeader,
+      showSahebBandagiFooter,
       showWatermark,
       watermarkText,
     ]
@@ -572,13 +608,13 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
 
         {/* Segmented Language Switcher inside Card Studio */}
         {onLanguageChange && (
- <div className="flex items-center gap-1 p-1 rounded-xl border border-amber-500/40 bg-amber-500/10">
+          <div className="flex items-center gap-1 p-1 rounded-xl border border-amber-500/40 bg-amber-500/10">
             {([
-              { id: 'hi', label: 'हिंदी (HI)' },
-              { id: 'pb', label: 'ਪੰਜਾਬੀ (PA)' },
-              { id: 'en', label: 'English (EN)' },
+              { id: 'hi', label: 'हिंदी' },
+              { id: 'pb', label: 'ਪੰਜਾਬੀ' },
+              { id: 'en', label: 'English' },
             ] as const).map((opt) => (
- <button
+              <button
                 key={opt.id}
                 type="button"
                 onClick={() => onLanguageChange(opt.id)}
@@ -589,9 +625,9 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
                 }`}
               >
                 {opt.label}
- </button>
+              </button>
             ))}
- </div>
+          </div>
         )}
  </div>
 
@@ -717,53 +753,123 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
             )}
  </div>
 
-          {/* Border & Watermark Controls (1-Tap Modes + Independent Toggles) */}
- <div className="p-3 rounded-xl border-2 border-amber-500/45 bg-amber-500/8 space-y-2.5">
- <div className="flex items-center justify-between gap-2 flex-wrap">
- <span className="text-xs font-black font-serif text-[#8B2500] dark:text-amber-200">
-                🖼️ बॉर्डर एवं वॉटरमार्क नियंत्रण (With / Without)
- </span>
- <div className="flex flex-wrap gap-1.5">
- <button
+          {/* Border & 3 Independent Mantra / Branding Switches */}
+          <div className="p-3 rounded-xl border-2 border-amber-500/45 bg-amber-500/8 space-y-2.5">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <span className="text-xs font-black font-serif text-[#8B2500] dark:text-amber-200">
+                {language === 'pb'
+                  ? 'ਬਾਰਡਰ, ਮੰਤਰ ਤੇ ਵਾਟਰਮਾਰਕ ਕੰਟਰੋਲ'
+                  : language === 'en'
+                  ? 'Border, Mantra & Watermark Controls'
+                  : 'बॉर्डर, मंत्र एवं वॉटरमार्क नियंत्रण'}
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                <button
                   type="button"
                   onClick={() => {
                     setShowBorder(true);
+                    setShowSatyanaamHeader(true);
+                    setShowSahebBandagiFooter(true);
                     setShowWatermark(true);
                     if (borderStyle === 'no-border') setBorderStyle('royal-double-gold');
                   }}
                   className={`px-2.5 py-1 rounded-lg text-[10.5px] font-bold font-serif border transition cursor-pointer flex items-center gap-1 ${
-                    showBorder && showWatermark
+                    showBorder && showWatermark && showSatyanaamHeader && showSahebBandagiFooter
                       ? 'bg-[#8B2500] text-white border-[#8B2500] shadow-xs'
                       : 'bg-white/80 dark:bg-zinc-900 border-amber-500/40 text-amber-950 dark:text-amber-200'
                   }`}
                 >
- <ShieldCheck className="w-3 h-3" />
- <span>बॉर्डर + वॉटरमार्क सहित</span>
- </button>
- <button
+                  <ShieldCheck className="w-3 h-3" />
+                  <span>{language === 'pb' ? 'ਸਭ ਚਾਲੂ' : language === 'en' ? 'All On' : 'सभी चालू'}</span>
+                </button>
+                <button
                   type="button"
                   onClick={() => {
                     setShowBorder(false);
+                    setShowSatyanaamHeader(false);
+                    setShowSahebBandagiFooter(false);
                     setShowWatermark(false);
                   }}
                   className={`px-2.5 py-1 rounded-lg text-[10.5px] font-bold font-serif border transition cursor-pointer flex items-center gap-1 ${
-                    !showBorder && !showWatermark
+                    !showBorder && !showWatermark && !showSatyanaamHeader && !showSahebBandagiFooter
                       ? 'bg-emerald-700 text-white border-emerald-700 shadow-xs'
                       : 'bg-white/80 dark:bg-zinc-900 border-amber-500/40 text-amber-950 dark:text-amber-200'
                   }`}
                 >
- <ShieldOff className="w-3 h-3" />
- <span>बिना बॉर्डर व वॉटरमार्क</span>
- </button>
- </div>
- </div>
+                  <ShieldOff className="w-3 h-3" />
+                  <span>{language === 'pb' ? 'ਸਭ ਸਾਫ਼' : language === 'en' ? 'Clean View' : 'पूर्ण साफ़'}</span>
+                </button>
+              </div>
+            </div>
 
- <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {/* Border Toggle */}
- <div className="p-2 rounded-lg border border-amber-500/30 bg-white/75 dark:bg-zinc-900/75 space-y-1.5">
- <div className="flex items-center justify-between gap-2">
- <span className="text-[11px] font-bold font-serif">बॉर्डर (Frame)</span>
- <button
+            {/* 3 Independent ON/OFF Mantra & Branding Toggles */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button
+                type="button"
+                onClick={() => setShowSatyanaamHeader((v) => !v)}
+                className={`px-2.5 py-2 rounded-lg border text-[11px] font-bold font-serif flex items-center justify-between gap-2 cursor-pointer transition ${
+                  showSatyanaamHeader
+                    ? 'bg-[#8B2500] text-white border-[#8B2500]'
+                    : 'bg-white/75 dark:bg-zinc-900/75 border-amber-500/30 text-amber-950 dark:text-amber-200'
+                }`}
+              >
+                <span className="truncate">
+                  {language === 'pb' ? '॥ ਸਤਯਨਾਮ ॥' : language === 'en' ? '॥ Satyanaam ॥' : '॥ सत्यनाम ॥'}
+                </span>
+                <span className="text-[10px] opacity-90 shrink-0">
+                  {showSatyanaamHeader
+                    ? (language === 'pb' ? 'ਚਾਲੂ' : language === 'en' ? 'ON' : 'चालू')
+                    : (language === 'pb' ? 'ਬੰਦ' : language === 'en' ? 'OFF' : 'बंद')}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowSahebBandagiFooter((v) => !v)}
+                className={`px-2.5 py-2 rounded-lg border text-[11px] font-bold font-serif flex items-center justify-between gap-2 cursor-pointer transition ${
+                  showSahebBandagiFooter
+                    ? 'bg-[#8B2500] text-white border-[#8B2500]'
+                    : 'bg-white/75 dark:bg-zinc-900/75 border-amber-500/30 text-amber-950 dark:text-amber-200'
+                }`}
+              >
+                <span className="truncate">
+                  {language === 'pb' ? '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥' : language === 'en' ? '॥ Saheb Bandagi ॥' : '॥ साहेब बंदगी साहेब ॥'}
+                </span>
+                <span className="text-[10px] opacity-90 shrink-0">
+                  {showSahebBandagiFooter
+                    ? (language === 'pb' ? 'ਚਾਲੂ' : language === 'en' ? 'ON' : 'चालू')
+                    : (language === 'pb' ? 'ਬੰਦ' : language === 'en' ? 'OFF' : 'बंद')}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowWatermark((v) => !v)}
+                className={`px-2.5 py-2 rounded-lg border text-[11px] font-bold font-serif flex items-center justify-between gap-2 cursor-pointer transition ${
+                  showWatermark
+                    ? 'bg-[#8B2500] text-white border-[#8B2500]'
+                    : 'bg-white/75 dark:bg-zinc-900/75 border-amber-500/30 text-amber-950 dark:text-amber-200'
+                }`}
+              >
+                <span className="truncate">
+                  {language === 'pb' ? 'ਸਾਹੇਬ ਵਰਲਡ ਮੋਹਰ' : language === 'en' ? 'Saheb World Seal' : 'साहेब वर्ल्ड सील'}
+                </span>
+                <span className="text-[10px] opacity-90 shrink-0">
+                  {showWatermark
+                    ? (language === 'pb' ? 'ਚਾਲੂ' : language === 'en' ? 'ON' : 'चालू')
+                    : (language === 'pb' ? 'ਬੰਦ' : language === 'en' ? 'OFF' : 'बंद')}
+                </span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {/* Border Style Selector */}
+              <div className="p-2 rounded-lg border border-amber-500/30 bg-white/75 dark:bg-zinc-900/75 space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold font-serif">
+                    {language === 'pb' ? 'ਸੁਨਹਿਰੀ ਬਾਰਡਰ' : language === 'en' ? 'Border Frame' : 'स्वर्ण बॉर्डर'}
+                  </span>
+                  <button
                     type="button"
                     onClick={() => setShowBorder((v) => !v)}
                     className={`px-2.5 py-0.5 rounded-md text-[10px] font-bold transition cursor-pointer ${
@@ -772,13 +878,15 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
                         : 'bg-stone-300 dark:bg-zinc-700 text-stone-800 dark:text-stone-200'
                     }`}
                   >
-                    {showBorder ? 'चालू (With Border)' : 'बंद (No Border)'}
- </button>
- </div>
+                    {showBorder
+                      ? (language === 'pb' ? 'ਚਾਲੂ' : language === 'en' ? 'With Border' : 'चालू')
+                      : (language === 'pb' ? 'ਬੰਦ' : language === 'en' ? 'No Border' : 'बंद')}
+                  </button>
+                </div>
                 {showBorder && (
- <div className="flex flex-wrap gap-1">
+                  <div className="flex flex-wrap gap-1">
                     {ACTIVE_BORDER_OPTIONS.map((b) => (
- <button
+                      <button
                         key={b.id}
                         type="button"
                         onClick={() => setBorderStyle(b.id)}
@@ -789,57 +897,51 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
                         }`}
                       >
                         {b.name[language]}
- </button>
+                      </button>
                     ))}
- </div>
+                  </div>
                 )}
- </div>
+              </div>
 
-              {/* Watermark Toggle */}
- <div className="p-2 rounded-lg border border-amber-500/30 bg-white/75 dark:bg-zinc-900/75 space-y-1.5">
- <div className="flex items-center justify-between gap-2">
- <span className="text-[11px] font-bold font-serif">वॉटरमार्क (Watermark)</span>
- <button
-                    type="button"
-                    onClick={() => setShowWatermark((v) => !v)}
-                    className={`px-2.5 py-0.5 rounded-md text-[10px] font-bold transition cursor-pointer ${
-                      showWatermark
-                        ? 'bg-[#8B2500] text-white'
-                        : 'bg-stone-300 dark:bg-zinc-700 text-stone-800 dark:text-stone-200'
-                    }`}
-                  >
-                    {showWatermark ? 'चालू (With Watermark)' : 'बंद (No Watermark)'}
- </button>
- </div>
-                {showWatermark && (
- <input
-                    type="text"
-                    value={watermarkText}
-                    onChange={(e) => setWatermarkText(e.target.value)}
-                    placeholder="साहेब वर्ल्ड • सतगुरु कबीर साहेब (वैकल्पिक)"
-                    style={{
-                      backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF',
-                      borderColor: theme.cardBorder,
-                      color: theme.textPrimary,
-                    }}
-                    className="w-full px-2 py-1 rounded border text-[10.5px] font-serif outline-none"
-                  />
-                )}
- </div>
- </div>
- </div>
+              {/* Optional Watermark Custom Text */}
+              <div className="p-2 rounded-lg border border-amber-500/30 bg-white/75 dark:bg-zinc-900/75 space-y-1.5">
+                <span className="text-[11px] font-bold font-serif block">
+                  {language === 'pb' ? 'ਵਾਟਰਮਾਰਕ ਲਿਖਤ' : language === 'en' ? 'Seal Text' : 'वॉटरमार्क पाठ'}
+                </span>
+                <input
+                  type="text"
+                  disabled={!showWatermark}
+                  value={watermarkText}
+                  onChange={(e) => setWatermarkText(e.target.value)}
+                  placeholder={language === 'pb' ? 'ਸਾਹੇਬ ਵਰਲਡ • ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ' : language === 'en' ? 'Saheb World • Satguru Kabir Saheb' : 'साहेब वर्ल्ड • सतगुरु कबीर साहेब'}
+                  style={{
+                    backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF',
+                    borderColor: theme.cardBorder,
+                    color: theme.textPrimary,
+                  }}
+                  className="w-full px-2 py-1 rounded border text-[10.5px] font-serif outline-none disabled:opacity-50"
+                />
+              </div>
+            </div>
+          </div>
 
-          {/* Background Artwork Controls */}
- <div className="p-3 rounded-xl border border-amber-500/35 bg-white/60 dark:bg-zinc-900/55 space-y-2.5">
- <div className="flex items-center justify-between gap-2 flex-wrap">
- <span className="text-xs font-bold font-serif text-[#8B2500] dark:text-amber-300 flex items-center gap-1.5">
- <ImageIcon className="w-3.5 h-3.5" />
- <span>पृष्ठभूमि चित्र इंजन (साखी आधारित 100% ऑफ़लाइन कलाकृति)</span>
- </span>
+          {/* Background Artwork Controls (including 8 Auto-Discovered Folders — 132 Images) */}
+          <div className="p-3 rounded-xl border border-amber-500/35 bg-white/60 dark:bg-zinc-900/55 space-y-2.5">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <span className="text-xs font-bold font-serif text-[#8B2500] dark:text-amber-300 flex items-center gap-1.5">
+                <ImageIcon className="w-3.5 h-3.5" />
+                <span>
+                  {language === 'pb'
+                    ? 'ਪਿਛੋਕੜ ਚਿੱਤਰ ਅਤੇ ੮ ਪਾਵਨ ਫੋਲਡਰ'
+                    : language === 'en'
+                    ? 'Background Engine & 8 Sacred Folders'
+                    : 'पृष्ठभूमि चित्र एवं ८ पावन फ़ोल्डर'}
+                </span>
+              </span>
 
- <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1">
                 {(['1:1', '4:5'] as const).map((ratio) => (
- <button
+                  <button
                     key={ratio}
                     type="button"
                     onClick={() => setAspectRatio(ratio)}
@@ -850,13 +952,13 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
                     }`}
                   >
                     {ratio}
- </button>
+                  </button>
                 ))}
- </div>
- </div>
+              </div>
+            </div>
 
- <div className="flex flex-wrap gap-1.5">
- <button
+            <div className="flex flex-wrap gap-1.5">
+              <button
                 type="button"
                 onClick={() => setBgSourceMode('contextual')}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
@@ -865,9 +967,29 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
                     : 'border-stone-300 dark:border-zinc-700'
                 }`}
               >
-                🪄 साखी-ऑटो दृश्य (100% ऑफ़लाइन)
- </button>
- <button
+                {language === 'pb' ? '✨ ਸਾਖੀ-ਆਟੋ ਦ੍ਰਿਸ਼' : language === 'en' ? '✨ Auto Sakhi Scene' : '✨ साखी-ऑटो दृश्य'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setBgSourceMode('folders');
+                  if (!selectedFolderImgUrl && folderItemsInCategory[0]?.imgSrc) {
+                    handleSelectFolderImage(folderItemsInCategory[0]);
+                  }
+                }}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
+                  bgSourceMode === 'folders'
+                    ? 'bg-emerald-700 text-white border-emerald-700'
+                    : 'border-stone-300 dark:border-zinc-700'
+                }`}
+              >
+                {language === 'pb'
+                  ? `📁 ੮ ਫੋਲਡਰ (${discoveredWallpapers.length})`
+                  : language === 'en'
+                  ? `📁 8 Folders (${discoveredWallpapers.length})`
+                  : `📁 ८ फ़ोल्डर (${discoveredWallpapers.length})`}
+              </button>
+              <button
                 type="button"
                 onClick={() => setBgSourceMode('ai_scene')}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
@@ -876,9 +998,9 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
                     : 'border-stone-300 dark:border-zinc-700'
                 }`}
               >
-                🎨 कलात्मक थीम
- </button>
- <button
+                {language === 'pb' ? '🎨 ਕਲਾਤਮਕ ਥੀਮ' : language === 'en' ? '🎨 Art Themes' : '🎨 कलात्मक थीम'}
+              </button>
+              <button
                 type="button"
                 onClick={() => {
                   setBgSourceMode('gallery');
@@ -893,9 +1015,9 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
                     : 'border-stone-300 dark:border-zinc-700'
                 }`}
               >
-                🖼️ गैलरी ({galleryImages.length})
- </button>
- <button
+                {language === 'pb' ? `🖼️ ਗੈਲਰੀ (${galleryImages.length})` : language === 'en' ? `🖼️ Cloud (${galleryImages.length})` : `🖼️ गैलरी (${galleryImages.length})`}
+              </button>
+              <button
                 type="button"
                 onClick={() => bgFileInputRef.current?.click()}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer flex items-center gap-1 ${
@@ -904,27 +1026,87 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
                     : 'border-stone-300 dark:border-zinc-700'
                 }`}
               >
- <Upload className="w-3 h-3" />
- <span>अपना चित्र चुनें</span>
- </button>
- <input
+                <Upload className="w-3 h-3" />
+                <span>{language === 'pb' ? 'ਆਪਣੀ ਫ਼ੋਟੋ' : language === 'en' ? 'Upload Photo' : 'अपना चित्र चुनें'}</span>
+              </button>
+              <input
                 ref={bgFileInputRef}
                 type="file"
                 accept="image/jpeg,image/png,image/webp,image/*"
                 onChange={handleUploadBgFile}
                 className="hidden"
               />
- </div>
+            </div>
+
+            {bgSourceMode === 'folders' && (
+              <div className="space-y-2 pt-1">
+                <div className="flex flex-wrap gap-1.5">
+                  {EIGHT_SACRED_CATEGORIES.map((cat) => (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveFolderCat(cat.id);
+                        setFolderVisibleLimit(12);
+                      }}
+                      className={`px-2 py-1 rounded-lg text-[10px] font-bold font-serif border cursor-pointer transition ${
+                        activeFolderCat === cat.id
+                          ? 'bg-[#8B2500] text-white border-[#8B2500]'
+                          : 'border-amber-500/35 text-amber-950 dark:text-amber-200 hover:bg-amber-500/10'
+                      }`}
+                    >
+                      {cat.icon} {cat.title[language]}
+                    </button>
+                  ))}
+                </div>
+                <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                  {folderItemsInCategory.slice(0, folderVisibleLimit).map((item) => {
+                    const isPicked = selectedFolderImgUrl === item.imgSrc;
+                    const title = item.localizedTitles?.[language] || item.localizedTitles?.hi || item.title;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => handleSelectFolderImage(item)}
+                        className={`rounded-xl overflow-hidden border-2 text-left cursor-pointer transition ${
+                          isPicked
+                            ? 'border-amber-500 ring-2 ring-amber-400/50'
+                            : 'border-amber-500/25 hover:border-amber-500/60'
+                        }`}
+                      >
+                        <div className="aspect-square bg-stone-900/10 overflow-hidden">
+                          <img src={item.imgSrc} alt={title} loading="lazy" className="w-full h-full object-cover" />
+                        </div>
+                        <p className="px-1.5 py-1 text-[10px] font-bold font-serif truncate bg-white/90 dark:bg-zinc-900/90">
+                          {title}
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
+                {folderItemsInCategory.length > folderVisibleLimit && (
+                  <button
+                    type="button"
+                    onClick={() => setFolderVisibleLimit((n) => n + 12)}
+                    className="w-full py-1.5 rounded-lg border border-amber-500/40 text-[11px] font-bold font-serif text-[#8B2500] dark:text-amber-300 hover:bg-amber-500/10 cursor-pointer"
+                  >
+                    {language === 'pb'
+                      ? `ਹੋਰ ਦਿਖਾਓ (${folderItemsInCategory.length - folderVisibleLimit} ਬਾਕੀ)`
+                      : language === 'en'
+                      ? `Load more (${folderItemsInCategory.length - folderVisibleLimit} remaining)`
+                      : `और दिखाएँ (${folderItemsInCategory.length - folderVisibleLimit} शेष)`}
+                  </button>
+                )}
+              </div>
+            )}
 
             {bgSourceMode === 'contextual' && (
- <div className="space-y-1.5 pt-1">
- <p className="text-[10.5px] font-bold font-serif text-emerald-800 dark:text-emerald-300">
-                  ✨ सक्रिय दृश्य:{' '}
-                  {CONTEXTUAL_SCENES[activeContextualSceneId].name[language]}
-                  {contextualSelection === 'auto' ? ' (साखी शब्दों से स्वतः पहचाना गया)' : ' (मैनुअल चयन)'}
- </p>
- <div className="flex flex-wrap gap-1.5">
- <button
+              <div className="space-y-1.5 pt-1">
+                <p className="text-[10.5px] font-bold font-serif text-emerald-800 dark:text-emerald-300">
+                  ✨ {CONTEXTUAL_SCENES[activeContextualSceneId].name[language]}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  <button
                     type="button"
                     onClick={() => setContextualSelection('auto')}
                     className={`px-2 py-1 rounded-lg text-[10px] font-bold font-serif border transition cursor-pointer ${
@@ -933,10 +1115,10 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
                         : 'border-emerald-500/35 text-emerald-900 dark:text-emerald-200'
                     }`}
                   >
-                    ✨ ऑटो (साखी के अनुसार)
- </button>
+                    ✨ {language === 'pb' ? 'ਆਟੋ' : language === 'en' ? 'Auto' : 'ऑटो'}
+                  </button>
                   {(Object.keys(CONTEXTUAL_SCENES) as ContextualSceneId[]).map((sceneKey) => (
- <button
+                    <button
                       key={sceneKey}
                       type="button"
                       onClick={() => setContextualSelection(sceneKey)}
@@ -947,16 +1129,16 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
                       }`}
                     >
                       {CONTEXTUAL_SCENES[sceneKey].name[language]}
- </button>
+                    </button>
                   ))}
- </div>
- </div>
+                </div>
+              </div>
             )}
 
             {bgSourceMode === 'ai_scene' && (
- <div className="flex flex-wrap gap-1.5 pt-1">
+              <div className="flex flex-wrap gap-1.5 pt-1">
                 {ATMOSPHERIC_SCENES.map((sc) => (
- <button
+                  <button
                     key={sc.id}
                     type="button"
                     onClick={() =>
@@ -973,15 +1155,15 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
                     }`}
                   >
                     {sc.label[language]}
- </button>
+                  </button>
                 ))}
- </div>
+              </div>
             )}
 
             {bgSourceMode === 'gallery' && galleryImages.length > 0 && (
- <div className="flex gap-2 overflow-x-auto py-1">
+              <div className="flex gap-2 overflow-x-auto py-1">
                 {galleryImages.slice(0, 14).map((g) => (
- <button
+                  <button
                     key={g.id}
                     type="button"
                     onClick={() => setSelectedGalleryUrl(g.mediaUrl)}
@@ -992,17 +1174,17 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
                     }`}
                     title={g.title}
                   >
- <OfflineMediaImage
+                    <OfflineMediaImage
                       src={g.mediaUrl}
                       fallbackSrc="/images/satguru/Charoyug_01.webp"
                       alt={g.title}
                       className="w-full h-full object-cover"
                     />
- </button>
+                  </button>
                 ))}
- </div>
+              </div>
             )}
- </div>
+          </div>
 
           {/* Active Language Title + Commentary Editor + Optional AI refinement */}
  <div className="p-3 rounded-xl border border-amber-500/35 bg-amber-500/5 space-y-2.5">
@@ -1097,56 +1279,64 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
  </span>
  </div>
 
- <div className="grid grid-cols-1 gap-2">
- <button
-              type="button"
-              id="sakhi-card-download-btn"
-              onClick={handleDownloadPng}
-              className="w-full min-h-[42px] px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold font-serif flex items-center justify-center gap-2 shadow-sm transition cursor-pointer"
-            >
- <Download className="w-4 h-4 shrink-0" />
- <span>
-                ⬇️ कार्ड डाउनलोड करें (PNG • {showBorder ? 'बॉर्डर' : 'बिना बॉर्डर'}/{showWatermark ? 'वॉटरमार्क' : 'साफ़'})
- </span>
- </button>
-
- <button
-              type="button"
-              id="sakhi-art-download-btn"
-              onClick={handleDownloadPureArtworkPng}
-              className="w-full min-h-[40px] px-4 py-2 rounded-xl border-2 border-amber-600/50 bg-amber-500/10 hover:bg-amber-500/20 text-amber-950 dark:text-amber-200 text-xs font-bold font-serif flex items-center justify-center gap-2 transition cursor-pointer"
-            >
- <ImageIcon className="w-4 h-4 shrink-0" />
- <span>
-                🎨 केवल साखी पृष्ठभूमि इमेज डाउनलोड (Pure Art PNG)
- </span>
- </button>
-
- <button
-              type="button"
-              id="sakhi-card-publish-firebase-btn"
-              disabled={isPublishing || !sakhiInput.trim()}
-              onClick={handlePublishToFirebase}
-              className="w-full min-h-[42px] px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold font-serif flex items-center justify-center gap-2 shadow-sm transition cursor-pointer disabled:opacity-55"
-            >
- <Flame className="w-4 h-4 shrink-0" />
- <span>
-                {isPublishing
-                  ? language === 'pb'
-                    ? 'ਗੈਲਰੀ ਵਿੱਚ ਸੇਵ ਹੋ ਰਿਹਾ ਹੈ...'
+            <div className="grid grid-cols-1 gap-2">
+              <button
+                type="button"
+                id="sakhi-card-download-btn"
+                onClick={handleDownloadPng}
+                className="w-full min-h-[42px] px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold font-serif flex items-center justify-center gap-2 shadow-sm transition cursor-pointer"
+              >
+                <Download className="w-4 h-4 shrink-0" />
+                <span>
+                  {language === 'pb'
+                    ? 'ਐੱਚ.ਡੀ. ਕਾਰਡ ਡਾਊਨਲੋਡ ਕਰੋ'
                     : language === 'en'
-                    ? 'Publishing to Firebase Gallery...'
-                    : 'Firebase गैलरी में लाइव हो रहा है...'
-                  : language === 'pb'
-                  ? '🔥 ਐਪ ਗੈਲਰੀ (Firebase) ਵਿੱਚ ਲਾਈਵ ਕਰੋ'
-                  : language === 'en'
-                  ? '🔥 Publish Live to App Gallery (Firebase)'
-                  : '🔥 ऐप गैलरी (Firebase) में लाइव करें'}
- </span>
- </button>
- </div>
- </div>
- </div>
- </div>
-  );
+                    ? 'Download HD Sakhi Card'
+                    : 'एचडी कार्ड डाउनलोड करें'}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                id="sakhi-art-download-btn"
+                onClick={handleDownloadPureArtworkPng}
+                className="w-full min-h-[40px] px-4 py-2 rounded-xl border-2 border-amber-600/50 bg-amber-500/10 hover:bg-amber-500/20 text-amber-950 dark:text-amber-200 text-xs font-bold font-serif flex items-center justify-center gap-2 transition cursor-pointer"
+              >
+                <ImageIcon className="w-4 h-4 shrink-0" />
+                <span>
+                  {language === 'pb'
+                    ? 'ਕੇਵਲ ਸਾਖੀ ਪਿਛੋਕੜ ਚਿੱਤਰ ਡਾਊਨਲੋਡ'
+                    : language === 'en'
+                    ? 'Download Pure Background Art'
+                    : 'केवल साखी पृष्ठभूमि चित्र डाउनलोड करें'}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                id="sakhi-card-publish-firebase-btn"
+                disabled={isPublishing || !sakhiInput.trim()}
+                onClick={handlePublishToFirebase}
+                className="w-full min-h-[42px] px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold font-serif flex items-center justify-center gap-2 shadow-sm transition cursor-pointer disabled:opacity-55"
+              >
+                <Flame className="w-4 h-4 shrink-0" />
+                <span>
+                  {isPublishing
+                    ? language === 'pb'
+                      ? 'ਗੈਲਰੀ ਵਿੱਚ ਸੇਵ ਹੋ ਰਿਹਾ ਹੈ...'
+                      : language === 'en'
+                      ? 'Publishing to Sacred Gallery...'
+                      : 'पावन गैलरी में लाइव हो रहा है...'
+                    : language === 'pb'
+                    ? 'ਪਾਵਨ ਗੈਲਰੀ ਵਿੱਚ ਲਾਈਵ ਕਰੋ'
+                    : language === 'en'
+                    ? 'Publish Live to Sacred Gallery'
+                    : 'पावन गैलरी में लाइव करें'}
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
 };

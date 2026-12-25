@@ -50,21 +50,6 @@ export const PRIMARY_APP_LOGO_PATH = '/images/saheb_world_logo_main.webp';
 
 export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   {
-    id: 'local-charoyug-01',
-    url: '/assets/aistudio/Charoyug_05_13924185.jpg',
-    title: {
-      hi: 'चारों युगों में सतगुरु कबीर साहेब दिव्य प्रकटन',
-      pb: 'ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਿਵਯ ਪ੍ਰਗਟਨ',
-      en: 'Divine Manifestation of Satguru Kabir Saheb Across Four Yugas',
-    },
-    description: {
-      hi: 'सतयुग में सतसुकृत साहेब, त्रेतायुग में मुनीन्द्र नाम साहेब, द्वापरयुग में करुणामय नाम साहेब और कलियुग में कबीर साहेब — चारों युगों में सत्यनाम की अखंड अमर ज्योति।',
-      pb: 'ਸਤਯੁਗ ਵਿੱਚ ਸਤਸੁਕ੍ਰਿਤ ਸਾਹੇਬ, ਤ੍ਰੇਤਾਯੁਗ ਵਿੱਚ ਮੁਨਿੰਦਰ ਨਾਮ ਸਾਹੇਬ, ਦੁਆਪਰਯੁਗ ਵਿੱਚ ਕਰੁਣਾਮਯ ਨਾਮ ਸਾਹੇਬ ਤੇ ਕਲਯੁਗ ਵਿੱਚ ਕਬੀਰ ਸਾਹੇਬ — ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਯਨਾਮ ਦੀ ਅਖੰਡ ਅਮਰ ਜੋਤੀ।',
-      en: 'Satsukrit Saheb in Satyuga, Munindra Naam Saheb in Tretayuga, Karunamaya Naam Saheb in Dwaparayuga, and Satguru Kabir Saheb in Kaliyuga — the eternal flame of Satyanaam across all four ages.',
-    },
-    category: 'चारों युग / मुख्य दर्शन',
-  },
-  {
     id: 'charo_yug_sahebji_01',
     url: '/images/satguru/Charoyug_01.webp',
     title: {
@@ -141,7 +126,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-sahebji-20',
-    url: '/assets/aistudio/Sahebji_21_5abd1af6.jpg',
+    url: '/images/satguru/Sahebji_21.webp',
     title: {
       hi: 'चारों युग, सतगुरु कबीर साहेब, धनी धर्मदास साहेब एवं १६ वंशगुरु दर्शन',
       pb: 'ਚਹੁੰ ਯੁਗ, ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ, ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਤੇ ੧੬ ਵੰਸ਼ਗੁਰੂ ਦਰਸ਼ਨ',
@@ -156,7 +141,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-sahebji-22-vansh-gurus',
-    url: '/assets/aistudio/Sahebji_22_a4cbc2c0.jpg',
+    url: '/images/satguru/Sahebji_22.webp',
     title: {
       hi: 'कबीर पंथ — १६ वंशगुरु पावन दर्शन',
       pb: 'ਕਬੀਰ ਪੰਥ — ੧੬ ਵੰਸ਼ਗੁਰੂ ਪਾਵਨ ਦਰਸ਼ਨ',
@@ -171,7 +156,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-sahebji-33-lotus',
-    url: '/assets/aistudio/Sahebji_33_74c519ea.jpg',
+    url: '/images/satguru/Sahebji_33.webp',
     title: {
       hi: 'सतगुरु कबीर साहेब — श्वेत कमल एवं हंस सरोवर पावन स्वरूप',
       pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ — ਸ਼ਵੇਤ ਕਮਲ ਅਤੇ ਹੰਸ ਸਰੋਵਰ ਪਾਵਨ ਸਰੂਪ',
@@ -186,7 +171,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-sahebji-vat-vriksh',
-    url: '/assets/aistudio/Sahebji_abed2609.jpg',
+    url: '/images/satguru/Sahebji.webp',
     title: {
       hi: 'सतगुरु कबीर साहेब — पावन वटवृक्ष एवं प्रभात सरिता ध्यान स्वरूप',
       pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ — ਪਾਵਨ ਵਟਵ੍ਰਿਕਸ਼ ਅਤੇ ਪ੍ਰਭਾਤ ਨਦੀ ਧਿਆਨ ਸਰੂਪ',
@@ -201,7 +186,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-dharamdas-aaminmata-samadhi',
-    url: '/assets/aistudio/Dharamdas_aaminmata_smadhi_2d1b68f2.jpg',
+    url: '/images/satguru/Dharamdas_aaminmata_smadhi.webp',
     title: {
       hi: 'धनी धर्मदास साहेब एवं माता आमिनी देवी पावन समाधि स्थल',
       pb: 'ਧਨੀ ਧਰਮਦਾਸ ਸਾਹੇਬ ਅਤੇ ਮਾਤਾ ਆਮਿਨੀ ਦੇਵੀ ਪਾਵਨ ਸਮਾਧੀ ਸਥਲ',
@@ -216,7 +201,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-maghar-samadhi-aerial',
-    url: '/assets/aistudio/Maghar_smadhi_sthal_03_8cdf008f.jpg',
+    url: '/images/satguru/Maghar_smadhi_sthal_03.webp',
     title: {
       hi: 'मगहर पावन समाधि स्थल — प्रभात विहंगम दर्शन',
       pb: 'ਮਗਹਰ ਪਾਵਨ ਸਮਾਧੀ ਸਥਲ — ਪ੍ਰਭਾਤ ਵਿਹੰਗਮ ਦਰਸ਼ਨ',
@@ -231,7 +216,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-maghar-samadhi-gold-arch',
-    url: '/assets/aistudio/Magarh_samadhi_sthal_01_9844512f.jpg',
+    url: '/images/satguru/Magarh_samadhi_sthal_01.webp',
     title: {
       hi: 'मगहर पावन समाधि स्थल — स्वर्णिम मेहराब दर्शन',
       pb: 'ਮਗਹਰ ਪਾਵਨ ਸਮਾਧੀ ਸਥਲ — ਸੁਨਹਿਰੀ ਮੇਹਰਾਬ ਦਰਸ਼ਨ',
@@ -246,7 +231,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-jagannath-puri-math-exterior',
-    url: '/assets/aistudio/Jagannath_puri_math_04_2065dee0.jpg',
+    url: '/images/satguru/Jagannath_puri_math_04.webp',
     title: {
       hi: 'कबीर चौरा मठ, जगन्नाथ पुरी — पावन बाह्य दर्शन',
       pb: 'ਕਬੀਰ ਚੌਰਾ ਮੱਠ, ਜਗਨਨਾਥ ਪੁਰੀ — ਪਾਵਨ ਬਾਹਰੀ ਦਰਸ਼ਨ',
@@ -261,7 +246,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-jagannath-puri-math-sanctum',
-    url: '/assets/aistudio/Jagannath_puri_math_02_314a7044.jpg',
+    url: '/images/satguru/Jagannath_puri_math_03.webp',
     title: {
       hi: 'कबीर चौरा मठ, जगन्नाथ पुरी — पावन गर्भगृह एवं गद्दी दर्शन',
       pb: 'ਕਬੀਰ ਚੌਰਾ ਮੱਠ, ਜਗਨਨਾਥ ਪੁਰੀ — ਪਾਵਨ ਗਰਭਗ੍ਰਹਿ ਤੇ ਗੱਦੀ ਦਰਸ਼ਨ',
@@ -643,21 +628,50 @@ export async function saveOfflineMediaFile(
  */
 export function mapCloudinaryToLocalAsset(
   rawUrl: string | undefined | null,
-  fallbackLocalPath = '/assets/aistudio/Charoyug_05_13924185.jpg'
+  fallbackLocalPath = '/images/satguru/Charoyug_01.webp'
 ): string {
   if (!rawUrl || typeof rawUrl !== 'string') return '';
   const trimmed = rawUrl.trim();
   if (!trimmed) return '';
 
+  // Permanently block removed obsolete Charoyug_05_13924185 asset
+  if (/Charoyug_05_13924185/i.test(trimmed)) {
+    return '';
+  }
+
   // Remap missing legacy image paths to the authentic bundled artworks
   if (/Satguru(?:_ji)?[_\s-]*0?1(?=[._/?#-]|$)/i.test(trimmed)) {
-    return '/assets/aistudio/Charoyug_05_13924185.jpg';
+    return '/images/satguru/Charoyug_01.webp';
   }
   if (/Charoyug_01/i.test(trimmed)) {
-    return '/assets/aistudio/Charoyug_05_13924185.jpg';
+    return '/images/satguru/Charoyug_01.webp';
   }
-  if (/Sahebji_20/i.test(trimmed)) {
-    return '/assets/aistudio/Sahebji_21_5abd1af6.jpg';
+  if (/Sahebji_20|Sahebji_21_5abd1af6/i.test(trimmed)) {
+    return '/images/satguru/Sahebji_21.webp';
+  }
+  if (/Sahebji_22_a4cbc2c0/i.test(trimmed)) {
+    return '/images/satguru/Sahebji_22.webp';
+  }
+  if (/Sahebji_33_74c519ea/i.test(trimmed)) {
+    return '/images/satguru/Sahebji_33.webp';
+  }
+  if (/Sahebji_abed2609/i.test(trimmed)) {
+    return '/images/satguru/Sahebji.webp';
+  }
+  if (/Dharamdas_aaminmata_smadhi_2d1b68f2/i.test(trimmed)) {
+    return '/images/satguru/Dharamdas_aaminmata_smadhi.webp';
+  }
+  if (/Maghar_smadhi_sthal_03_8cdf008f/i.test(trimmed)) {
+    return '/images/satguru/Maghar_smadhi_sthal_03.webp';
+  }
+  if (/Magarh_samadhi_sthal_01_9844512f/i.test(trimmed)) {
+    return '/images/satguru/Magarh_samadhi_sthal_01.webp';
+  }
+  if (/Jagannath_puri_math_04_2065dee0/i.test(trimmed)) {
+    return '/images/satguru/Jagannath_puri_math_04.webp';
+  }
+  if (/Jagannath_puri_math_02_314a7044/i.test(trimmed)) {
+    return '/images/satguru/Jagannath_puri_math_03.webp';
   }
   if (/Satguru_ji_04/i.test(trimmed)) {
     return '/images/satguru/Satguruji_04.webp';
@@ -766,7 +780,7 @@ export async function resolveOfflineMediaUrl(rawUrl: string | undefined | null):
  */
 export function useOfflineMediaUrl(
   rawUrl: string | undefined | null,
-  fallbackUrl = '/assets/aistudio/Charoyug_05_13924185.jpg'
+  fallbackUrl = '/images/satguru/Charoyug_01.webp'
 ): string {
   const [resolved, setResolved] = useState<string>(() => {
     const sync = getSyncOfflineMediaUrl(rawUrl);

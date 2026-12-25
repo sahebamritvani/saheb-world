@@ -8,6 +8,7 @@ import {
   purifyCommentaryText,
 } from './sahebDataStore';
 import { stripSmartPasteTags } from './textSanitizer';
+import { isMediaItemDeleted } from './deletedMediaIds';
 
 export interface SharedPoolImageItem {
   id: string;
@@ -40,22 +41,6 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   title: { hi: string; pb: string; en: string };
   subtitle: { hi: string; pb: string; en: string };
 }> = [
-  {
-    id: 'charoyug-01',
-    order: 0,
-    imageUrl: '/assets/aistudio/Charoyug_05_13924185.jpg',
-    tags: ['darshan', 'wallpaper', 'teerth', 'charo-yug', 'sacred'],
-    title: {
-      hi: 'चारों युगों में सतगुरु कबीर साहेब दिव्य प्रकटन',
-      pb: 'ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਿਵਯ ਪ੍ਰਗਟਨ',
-      en: 'Divine Manifestation of Satguru Kabir Saheb Across Four Yugas',
-    },
-    subtitle: {
-      hi: 'सतयुग में सतसुकृत साहेब, त्रेतायुग में मुनीन्द्र नाम साहेब, द्वापरयुग में करुणामय नाम साहेब और कलियुग में कबीर साहेब — चारों युगों में सत्यनाम की अखंड अमर ज्योति।',
-      pb: 'ਸਤਯੁਗ ਵਿੱਚ ਸਤਸੁਕ੍ਰਿਤ ਸਾਹੇਬ, ਤ੍ਰੇਤਾਯੁਗ ਵਿੱਚ ਮੁਨਿੰਦਰ ਨਾਮ ਸਾਹੇਬ, ਦੁਆਪਰਯੁਗ ਵਿੱਚ ਕਰੁਣਾਮਯ ਨਾਮ ਸਾਹੇਬ ਤੇ ਕਲਯੁਗ ਵਿੱਚ ਕਬੀਰ ਸਾਹੇਬ — ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਤਯਨਾਮ ਦੀ ਅਖੰਡ ਅਮਰ ਜੋਤੀ।',
-      en: 'Satsukrit Saheb in Satyuga, Munindra Naam Saheb in Tretayuga, Karunamaya Naam Saheb in Dwaparayuga, and Satguru Kabir Saheb in Kaliyuga — the eternal unbroken flame of Satyanaam across all four ages.',
-    },
-  },
   {
     id: 'charo_yug_sahebji_01',
     order: 1,
@@ -139,7 +124,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'sahebji-20',
     order: 6,
-    imageUrl: '/assets/aistudio/Sahebji_21_5abd1af6.jpg',
+    imageUrl: '/images/satguru/Sahebji_21.webp',
     tags: ['darshan', 'wallpaper', 'teerth', 'acharya-parampara', 'charo-yug', 'sacred'],
     title: {
       hi: 'चारों युग, सतगुरु कबीर साहेब, धनी धर्मदास साहेब एवं १६ वंशगुरु दर्शन',
@@ -155,7 +140,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'sahebji-22-vansh-gurus',
     order: 6.2,
-    imageUrl: '/assets/aistudio/Sahebji_22_a4cbc2c0.jpg',
+    imageUrl: '/images/satguru/Sahebji_22.webp',
     tags: ['darshan', 'wallpaper', 'teerth', 'acharya-parampara', 'sacred'],
     title: {
       hi: 'कबीर पंथ — १६ वंशगुरु पावन दर्शन',
@@ -171,7 +156,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'sahebji-33-kamal-hans',
     order: 6.4,
-    imageUrl: '/assets/aistudio/Sahebji_33_74c519ea.jpg',
+    imageUrl: '/images/satguru/Sahebji_33.webp',
     tags: ['darshan', 'wallpaper', 'teerth', 'sacred'],
     title: {
       hi: 'सतगुरु कबीर साहेब — श्वेत कमल एवं हंस सरोवर पावन स्वरूप',
@@ -187,7 +172,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'sahebji-vat-vriksh',
     order: 6.6,
-    imageUrl: '/assets/aistudio/Sahebji_abed2609.jpg',
+    imageUrl: '/images/satguru/Sahebji.webp',
     tags: ['darshan', 'wallpaper', 'teerth', 'sacred'],
     title: {
       hi: 'सतगुरु कबीर साहेब — पावन वटवृक्ष एवं प्रभात सरिता ध्यान स्वरूप',
@@ -203,7 +188,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'dharamdas-aaminmata-samadhi',
     order: 6.7,
-    imageUrl: '/assets/aistudio/Dharamdas_aaminmata_smadhi_2d1b68f2.jpg',
+    imageUrl: '/images/satguru/Dharamdas_aaminmata_smadhi.webp',
     tags: ['teerth', 'wallpaper', 'samadhi', 'bandhavgarh', 'sacred'],
     title: {
       hi: 'धनी धर्मदास साहेब एवं माता आमिनी देवी पावन समाधि स्थल',
@@ -219,7 +204,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'maghar-samadhi-aerial',
     order: 6.75,
-    imageUrl: '/assets/aistudio/Maghar_smadhi_sthal_03_8cdf008f.jpg',
+    imageUrl: '/images/satguru/Maghar_smadhi_sthal_03.webp',
     tags: ['teerth', 'wallpaper', 'maghar', 'samadhi', 'sacred'],
     title: {
       hi: 'मगहर पावन समाधि स्थल — प्रभात विहंगम दर्शन',
@@ -235,7 +220,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'maghar-samadhi-gold-arch',
     order: 6.8,
-    imageUrl: '/assets/aistudio/Magarh_samadhi_sthal_01_9844512f.jpg',
+    imageUrl: '/images/satguru/Magarh_samadhi_sthal_01.webp',
     tags: ['teerth', 'wallpaper', 'maghar', 'samadhi', 'sacred'],
     title: {
       hi: 'मगहर पावन समाधि स्थल — स्वर्णिम मेहराब दर्शन',
@@ -251,7 +236,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'jagannath-puri-math-exterior',
     order: 6.85,
-    imageUrl: '/assets/aistudio/Jagannath_puri_math_04_2065dee0.jpg',
+    imageUrl: '/images/satguru/Jagannath_puri_math_04.webp',
     tags: ['teerth', 'wallpaper', 'jagannath-puri', 'mandir', 'sacred'],
     title: {
       hi: 'कबीर चौरा मठ, जगन्नाथ पुरी — पावन बाह्य दर्शन',
@@ -267,7 +252,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'jagannath-puri-math-sanctum',
     order: 6.9,
-    imageUrl: '/assets/aistudio/Jagannath_puri_math_02_314a7044.jpg',
+    imageUrl: '/images/satguru/Jagannath_puri_math_03.webp',
     tags: ['teerth', 'wallpaper', 'jagannath-puri', 'mandir', 'sacred'],
     title: {
       hi: 'कबीर चौरा मठ, जगन्नाथ पुरी — पावन गर्भगृह एवं गद्दी दर्शन',
@@ -649,6 +634,7 @@ export function getSharedImagePool(options: {
 
   const upsertPoolItem = (candidate: SharedPoolImageItem) => {
     if (isProtectedLogoOrSeal(candidate)) return;
+    if (isMediaItemDeleted({ id: candidate.id, imageUrl: candidate.imageUrl })) return;
     const rawUrlKey = candidate.imageUrl ? mapCloudinaryToLocalAsset(candidate.imageUrl).toLowerCase() : '';
     const dedupeKey = rawUrlKey || `id::${candidate.id}`;
     const existing = mergedByKey.get(dedupeKey);
@@ -658,7 +644,6 @@ export function getSharedImagePool(options: {
     }
 
     const mergedTags = Array.from(new Set([...existing.tags, ...candidate.tags]));
-    // Prefer Slot #21 primary records (e.g. 21_media_0_1) for title/subtitle, otherwise keep earlier source
     const preferCandidate =
       (candidate.source === 'slot21' && existing.source !== 'slot21') ||
       (candidate.source === 'cloud' && existing.source === 'builtin');
@@ -670,7 +655,7 @@ export function getSharedImagePool(options: {
     });
   };
 
-  // 1. Slot #21 unified items (includes 21_media_0_1, admin-injected Slot 21 images, & SVG builtins)
+  // 1. Slot #21 unified items (includes admin-injected Slot 21 images & SVG builtins)
   const slot21StoreItems = getSlotItems(21);
   const seenSlot21Ids = new Set<string>();
   slot21StoreItems.forEach((it, idx) => {
@@ -680,10 +665,11 @@ export function getSharedImagePool(options: {
       (typeof it.imageUrl === 'string' && it.imageUrl.trim()) ||
       (typeof it.raw?.imageUrl === 'string' && it.raw.imageUrl.trim()) ||
       (it.lines.hi.join(' ').match(/(offline-media:\/\/[^\s]+|data:image\/[^\s]+|https?:\/\/[^\s]+\.(?:png|jpe?g|webp|gif))/i)?.[1] || '');
+    if (isMediaItemDeleted({ id: it.id, imageUrl: rawCandidateFromItem })) return;
     const isLegacySatguru1 =
       it.id === 'satguru-ji-01' ||
       /Satguru(?:_ji)?[_\s-]*0?1(?=[._/?#-]|$)|Satguru%20_?0?1/i.test(rawCandidateFromItem);
-    const rawUrlCandidate = isLegacySatguru1 ? '/assets/aistudio/Charoyug_05_13924185.jpg' : rawCandidateFromItem;
+    const rawUrlCandidate = isLegacySatguru1 ? '/images/satguru/Charoyug_01.webp' : rawCandidateFromItem;
     const optimizedUrl = rawUrlCandidate ? mapCloudinaryToLocalAsset(rawUrlCandidate) : undefined;
     const svgType = (it.raw?.sacredSvgType as SharedPoolImageItem['sacredSvgType']) || undefined;
     if (!optimizedUrl && !svgType) return;
@@ -818,15 +804,17 @@ export function getSharedImagePool(options: {
       (typeof it.raw?.imageUrl === 'string' && it.raw.imageUrl.trim()) ||
  '';
     if (!rawFromItem || /^data:/i.test(rawFromItem) || (rawFromItem.startsWith('/assets/') && !rawFromItem.startsWith('/assets/aistudio/'))) return;
+    if (isMediaItemDeleted({ id: it.id, imageUrl: rawFromItem })) return;
     const isLegacySatguru1 =
       it.id === 'satguru-ji-01' ||
       /Satguru(?:_ji)?[_\s-]*0?1(?=[._/?#-]|$)|Satguru%20_?0?1/i.test(rawFromItem);
     const charoyugSeed = SACRED_WALLPAPER_POOL_SEED[0];
     const effectiveId = isLegacySatguru1 ? charoyugSeed.id : it.id;
     const rawUrlCandidate = isLegacySatguru1
-      ? '/assets/aistudio/Charoyug_05_13924185.jpg'
+      ? '/images/satguru/Charoyug_01.webp'
       : rawFromItem;
     const optimizedUrl = mapCloudinaryToLocalAsset(rawUrlCandidate);
+    if (!optimizedUrl) return;
     seenSlot60Ids.add(it.id);
     seenSlot60Ids.add(effectiveId);
 

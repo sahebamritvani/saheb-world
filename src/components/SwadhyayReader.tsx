@@ -4102,7 +4102,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
  <div
           ref={zenContainerRef}
           style={{ backgroundColor: rc.bg }}
-          className="fixed top-[80px] inset-x-0 bottom-[36px] z-[100] overflow-y-auto overflow-x-hidden flex flex-col justify-between p-2.5 sm:p-6 select-none transition-all duration-500 animate-fadeIn"
+          className="fixed top-[80px] inset-x-0 bottom-[40px] z-[100] overflow-y-auto overflow-x-hidden flex flex-col justify-between p-2.5 sm:p-6 select-none transition-all duration-500 animate-fadeIn"
         >
           {/* Distraction-Free Header Bar - Compact sticky top bar with prominent Return CTA */}
  <div id="swadhyay-zen-topbar" className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 border-b py-2 px-1 backdrop-blur-md min-h-[52px]" style={{ borderColor: rc.border, backgroundColor: rc.bg }}>

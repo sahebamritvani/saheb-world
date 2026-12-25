@@ -57,6 +57,33 @@ import {
   doesImageHaveBakedSatyanaam,
 } from '../services/sacredWallpaperCanvasArt';
 
+const cardImgCache = new Map<string, HTMLImageElement>();
+
+async function getCachedCardImage(src: string): Promise<HTMLImageElement | null> {
+  const existing = cardImgCache.get(src);
+  if (existing && existing.complete && existing.naturalWidth > 0) {
+    return existing;
+  }
+  const img = new Image();
+  if (!src.startsWith('data:')) {
+    img.crossOrigin = 'anonymous';
+  }
+  await new Promise<void>((resolve) => {
+    img.onload = () => resolve();
+    img.onerror = () => resolve();
+    img.src = src;
+  });
+  if (img.complete && img.naturalWidth > 0) {
+    if (cardImgCache.size >= 16) {
+      const oldest = cardImgCache.keys().next().value;
+      if (oldest) cardImgCache.delete(oldest);
+    }
+    cardImgCache.set(src, img);
+    return img;
+  }
+  return null;
+}
+
 interface KabirVaniCardMakerProps {
   language: Language;
   onSelectLanguage?: (lang: Language) => void;
@@ -732,15 +759,9 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
       let photoLoaded = false;
       if (activePhoto.imgSrc) {
         try {
-          const img = new Image();
-          img.crossOrigin = 'anonymous';
-          await new Promise<void>((resolve) => {
-            img.onload = () => resolve();
-            img.onerror = () => resolve();
-            img.src = activePhoto.imgSrc;
-          });
+          const img = await getCachedCardImage(activePhoto.imgSrc);
 
-          if (img.complete && img.naturalWidth > 0) {
+          if (img && img.complete && img.naturalWidth > 0) {
             photoLoaded = true;
             if (isProtectedPhoto) {
               // Silk-sandalwood parchment card: ZERO text overlays sacred Swaroop / Anami / Lok images!

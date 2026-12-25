@@ -162,6 +162,33 @@ export const SACRED_WALLPAPER_CATEGORIES: {
   },
 ];
 
+const wallpaperImgCache = new Map<string, HTMLImageElement>();
+
+async function getCachedWallpaperImage(src: string): Promise<HTMLImageElement | null> {
+  const existing = wallpaperImgCache.get(src);
+  if (existing && existing.complete && existing.naturalWidth > 0) {
+    return existing;
+  }
+  const img = new Image();
+  if (!src.startsWith('data:')) {
+    img.crossOrigin = 'anonymous';
+  }
+  await new Promise<void>((resolve) => {
+    img.onload = () => resolve();
+    img.onerror = () => resolve();
+    img.src = src;
+  });
+  if (img.complete && img.naturalWidth > 0) {
+    if (wallpaperImgCache.size >= 16) {
+      const oldest = wallpaperImgCache.keys().next().value;
+      if (oldest) wallpaperImgCache.delete(oldest);
+    }
+    wallpaperImgCache.set(src, img);
+    return img;
+  }
+  return null;
+}
+
 export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
   language,
   onLanguageChange,
@@ -473,15 +500,9 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
 
     if (customPhotoSrc) {
       try {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        await new Promise<void>((resolve) => {
-          img.onload = () => resolve();
-          img.onerror = () => resolve();
-          img.src = customPhotoSrc;
-        });
+        const img = await getCachedWallpaperImage(customPhotoSrc);
 
-        if (img.complete && img.naturalWidth > 0) {
+        if (img && img.complete && img.naturalWidth > 0) {
           isLoaded = true;
           if (isProtectedSwaroopImg && textMode !== 'none') {
             // Warm silk-sandalwood parchment card: ZERO text ever sits on the sacred image!
@@ -862,7 +883,10 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
   };
 
   useEffect(() => {
-    renderWallpaperCanvas();
+    const timer = window.setTimeout(() => {
+      renderWallpaperCanvas();
+    }, 45);
+    return () => window.clearTimeout(timer);
   }, [
     selectedPreset,
     customPhotoSrc,

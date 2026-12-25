@@ -58,7 +58,9 @@ import {
   SAHEB_SLOT_UPDATED_EVENT,
   SlotMediaImageItem,
   getSlotMediaImages,
+  saveSlotMediaImages,
 } from '../utils/sahebDataStore';
+import { addDeletedMediaId } from '../utils/deletedMediaIds';
 import { speechReciter } from '../services/audioDhun';
 import { sacredHaptics } from '../services/haptics';
 import {
@@ -596,10 +598,57 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
     if (!isAdmin) return;
     const res = await deleteAdminSacredMedia(mediaId);
     if (res.success) {
-      showToast('✓ चित्र गैलरी से हटाया गया');
+      showToast(
+        language === 'pb'
+          ? '✓ ਚਿੱਤਰ ਗੈਲਰੀ ਤੋਂ ਸਥਾਈ ਤੌਰ ਤੇ ਹਟਾਇਆ ਗਿਆ'
+          : language === 'en'
+          ? '✓ Image permanently deleted from Gallery'
+          : '✓ चित्र गैलरी से स्थायी रूप से हटाया गया'
+      );
     } else {
       showToast(res.error || 'चित्र हटाने में त्रुटि');
     }
+  };
+
+  const handleDeleteSlot14SlideOrPortrait = async (slide: {
+    id: string;
+    url: string;
+    isFromSlot14: boolean;
+  }) => {
+    if (!isAdmin) return;
+    if (!slide.isFromSlot14) {
+      await resetAdminDarshanPortrait();
+      if (slide.url) addDeletedMediaId(slide.url);
+      showToast(
+        language === 'pb'
+          ? '✓ ਸਲਾਟ #14 ਪਾਵਨ ਸਰੂਪ ਸਥਾਈ ਤੌਰ ਤੇ ਹਟਾਇਆ ਗਿਆ'
+          : language === 'en'
+          ? '✓ Slot #14 Darshan Portrait permanently deleted'
+          : '✓ स्लॉट #14 पावन दर्शन चित्र स्थायी रूप से हटाया गया'
+      );
+      return;
+    }
+
+    const cleanId = slide.id.replace(/^slot14-/, '');
+    const targetItem = slot14Images.find((it) => it.id === cleanId);
+    if (targetItem) {
+      addDeletedMediaId(targetItem.id, targetItem.imageUrl);
+    } else if (slide.url) {
+      addDeletedMediaId(cleanId, slide.url);
+    }
+    const nextList = slot14Images
+      .filter((it) => it.id !== cleanId)
+      .map((it, idx) => ({ ...it, order: idx + 1 }));
+    setSlot14Images(nextList);
+    saveSlotMediaImages(14, nextList);
+    setActiveDarshanSlideIdx(0);
+    showToast(
+      language === 'pb'
+        ? '✓ ਚਿੱਤਰ ਸਲਾਟ #14 ਤੋਂ ਸਥਾਈ ਤੌਰ ਤੇ ਹਟਾਇਆ ਗਿਆ'
+        : language === 'en'
+        ? '✓ Image permanently deleted from Slot #14'
+        : '✓ चित्र स्लॉट #14 से स्थायी रूप से हटाया गया'
+    );
   };
 
   return (
@@ -786,6 +835,28 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                           activeSlide.objectFit === 'cover' ? 'object-cover' : 'object-contain'
                         } rounded-xl select-none cursor-zoom-in`}
                       />
+
+                      {isAdmin && (
+ <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            sacredHaptics.mediumTap();
+                            handleDeleteSlot14SlideOrPortrait(activeSlide);
+                          }}
+                          title={
+                            language === 'pb'
+                              ? 'ਇਸ ਚਿੱਤਰ ਨੂੰ ਸਥਾਈ ਤੌਰ ਤੇ ਹਟਾਓ (Admin)'
+                              : language === 'en'
+                              ? 'Permanently delete this Darshan image (Admin)'
+                              : 'इस चित्र को स्थायी रूप से हटाएं (Admin)'
+                          }
+                          className="absolute top-2.5 right-2.5 z-20 px-2.5 py-1.5 rounded-xl bg-rose-700/95 hover:bg-rose-800 text-white text-[11px] font-bold font-serif flex items-center gap-1 shadow-lg border border-rose-300/40 cursor-pointer"
+                        >
+ <Trash2 className="w-3.5 h-3.5" />
+ <span>{language === 'pb' ? 'ਹਟਾਓ' : language === 'en' ? 'Delete' : 'हटाएं'}</span>
+ </button>
+                      )}
 
                       {visibleSlides.length > 1 && (
  <>
@@ -1901,7 +1972,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                 : `पावन दर्शन ${idx + 1}`),
             description: img.subtitle?.[language] || img.subtitle?.hi || '',
             source: 'slot14',
-            canDelete: false,
+            canDelete: isAdmin,
           });
         });
 
@@ -2089,13 +2160,21 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
  <Maximize2 className="w-3.5 h-3.5" />
  </span>
 
-                        {/* Admin-Only Delete Control for Firestore Gallery Items */}
+                        {/* Admin-Only Permanent Delete Control for Slot #14 & Firestore Gallery Items */}
                         {isAdmin && item.canDelete && (
  <button
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
-                              handleDeleteGalleryImage(item.id);
+                              if (item.source === 'slot14') {
+                                handleDeleteSlot14SlideOrPortrait({
+                                  id: item.id,
+                                  url: item.mediaUrl,
+                                  isFromSlot14: true,
+                                });
+                              } else {
+                                handleDeleteGalleryImage(item.id);
+                              }
                             }}
                             className="absolute top-2.5 right-2.5 p-1.5 rounded-lg bg-red-600/90 hover:bg-red-700 text-white shadow-md cursor-pointer z-10"
                             title="चित्र हटाएं (Admin Only)"
