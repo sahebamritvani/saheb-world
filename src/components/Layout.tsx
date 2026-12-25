@@ -1,6 +1,7 @@
 import React, { Suspense, lazy, useState, useEffect, useRef } from 'react';
 import { 
   Sun, 
+  Moon,
   BookOpen, 
   HelpCircle, 
   Scroll, 
@@ -134,6 +135,9 @@ export const Layout: React.FC<LayoutProps> = ({
   const {
     theme,
     isDarkMode,
+    toggleDarkMode,
+    fontSize,
+    setFontSize,
     isSahajMode,
     setIsSahajMode,
     globalWallpaper,
@@ -2136,40 +2140,66 @@ export const Layout: React.FC<LayoutProps> = ({
 
   return (
  <StyledAppContainer theme={theme} $transparentBg={!!globalWallpaper}>
-      {/* Universal Frozen Top Sticky Bar (36px height, z-[210], Cream #FDF8EE, Gold bottom border) — Home screen only; Slots 1–60 consolidate Satyanaam into their single sticky header */}
+      {/* Clean Single Top Header (46px height, z-[210], Cream #FDF8EE, Gold bottom border) — Left ≡ menu + ONE centered "॥ सत्यनाम ॥" */}
       {!isFullscreen && currentView === 'daily' && (
- <div
+        <header
           id="universal-sacred-sticky-top-bar"
           style={{
-            backgroundColor: isDarkMode ? '#1E150F' : '#FDF8EE',
-            borderColor: '#D97706',
+            backgroundColor: isDarkMode ? '#1A130D' : '#FDF8EE',
+            borderColor: '#C59B27',
             color: isDarkMode ? '#FDE68A' : '#6B1D1D',
           }}
-          className="fixed top-0 inset-x-0 z-[210] h-[36px] border-b flex items-center justify-center px-3 select-none print:hidden shadow-xs"
+          className="fixed top-0 inset-x-0 z-[210] h-[46px] border-b flex items-center justify-center px-3 select-none print:hidden shadow-xs"
         >
- <div className="flex items-center justify-center min-w-0">
- <SatyanaamBanner
+          <button
+            id="header-sidebar-toggle-btn"
+            type="button"
+            onClick={() => {
+              sacredHaptics.lightTap();
+              setIsSidebarOpen(true);
+            }}
+            style={{
+              color: isDarkMode ? '#FDE68A' : '#6B1D1D',
+              borderColor: 'rgba(197, 155, 39, 0.55)',
+              backgroundColor: isDarkMode ? 'rgba(255, 255, 255, 0.05)' : 'rgba(255, 253, 247, 0.9)',
+            }}
+            className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg border flex items-center justify-center hover:opacity-90 active:scale-95 transition cursor-pointer shrink-0 shadow-2xs"
+            title={language === 'pb' ? 'ਸਾਰੇ ਫੀਚਰਸ ਤੇ ਗ੍ਰੰਥਾਲਯ' : language === 'en' ? 'All Features & Sacred Library' : 'समस्त पावन फीचर्स एवं ग्रन्थालय'}
+            aria-label={language === 'hi' ? 'समस्त फीचर्स मेनू खोलें' : language === 'pb' ? 'ਸਾਰੇ ਫੀਚਰਸ ਮੇਨੂ ਖੋਲ੍ਹੋ' : 'Open All Features Menu'}
+          >
+            <Menu className="w-4 h-4 text-amber-700 dark:text-amber-300" />
+          </button>
+
+          <div
+            id="header-brand-link"
+            onClick={handleHeaderBrandTap}
+            className="flex items-center justify-center gap-2 min-w-0 cursor-pointer px-10"
+            title="Saheb World"
+          >
+            <span className="hidden sm:inline-block w-8 h-[1px] bg-gradient-to-r from-transparent via-amber-600/70 to-amber-500/80" aria-hidden="true" />
+            <SatyanaamBanner
               language={language}
-              size="xs"
+              size="sm"
               color={isDarkMode ? '#FDE68A' : '#6B1D1D'}
             />
- </div>
- </div>
+            <span className="hidden sm:inline-block w-8 h-[1px] bg-gradient-to-l from-transparent via-amber-600/70 to-amber-500/80" aria-hidden="true" />
+          </div>
+        </header>
       )}
 
       {/* Global Mode #7 Auto-Scroll & Breathing Top Floating Bar */}
- <GlobalMode7Controller
+      <GlobalMode7Controller
         language={language}
         currentView={currentView}
         isFullscreen={isFullscreen}
       />
 
- <div
+      <div
         className={
           isFullscreen
             ? 'pt-[52px] pb-[36px] flex flex-col flex-1 w-full min-h-screen'
             : currentView === 'daily'
-            ? 'pt-[36px] pb-[36px] flex flex-col flex-1 w-full min-h-screen'
+            ? 'pt-[46px] pb-[36px] flex flex-col flex-1 w-full min-h-screen'
             : 'pt-0 pb-[36px] flex flex-col flex-1 w-full min-h-screen'
         }
       >
@@ -2246,55 +2276,84 @@ export const Layout: React.FC<LayoutProps> = ({
  </div>
       )}
 
-      {/* Sacred Top Header - Shown on Daily Dashboard; Card Screens use unified MasterFeatureCardLayout */}
-      {!isFullscreen && currentView === 'daily' && (
- <SacredHeaderContainer id="sacred-home-header-stack" theme={theme} $translucent={!!globalWallpaper}>
-        {/* ================= BAR 1: TOP UTILITY & BRAND BAR ================= */}
- <div
-          id="sacred-bar-1-top"
-          style={{
-            backgroundColor: globalWallpaper
-              ? (isDarkMode ? 'rgba(24, 19, 14, 0.94)' : 'rgba(245, 228, 196, 0.96)')
-              : theme.stepActiveBg,
-            borderColor: theme.cardBorder,
-          }}
-          className={`border-b select-none ${globalWallpaper ? 'backdrop-blur-md' : ''}`}
-        >
- <div className="py-1.5 px-2.5 sm:px-5 relative flex flex-wrap xl:flex-nowrap items-center justify-between gap-x-3 gap-y-1.5 min-h-[40px] w-full">
-            {/* Left: Sidebar Toggle & App Brand */}
- <div className="order-1 z-10 flex items-center gap-2 min-w-0 flex-1 xl:flex-none xl:shrink-0">
- <button
-                id="header-sidebar-toggle-btn"
-                onClick={() => setIsSidebarOpen(true)}
-                style={{ color: theme.sacredMaroon, borderColor: theme.accentGold, backgroundColor: theme.cardBg }}
-                className="h-7 sm:h-7.5 px-2 sm:px-2.5 rounded-lg border flex items-center gap-1.5 hover:opacity-90 transition cursor-pointer shrink-0 shadow-2xs hover:scale-105"
-                title={language === 'pb' ? 'ਸਾਰੇ ਫੀਚਰਸ ਤੇ ਗ੍ਰੰਥਾਲਯ' : language === 'en' ? 'All Features & Sacred Library' : 'समस्त पावन फीचर्स एवं ग्रन्थालय'}
-                aria-label={language === 'hi' ? 'समस्त फीचर्स मेनू खोलें' : language === 'pb' ? 'ਸਾਰੇ ਫੀਚਰਸ ਮੇਨੂ ਖੋਲ੍ਹੋ' : 'Open All Features Menu'}
+      {/* Single Sticky Top Movable Settings Bar — Home screen only (Font Size, Theme Toggle, Single Language Selector) */}
+      {!isFullscreen && currentView === 'daily' && (() => {
+        const fontSteps = ['small', 'normal', 'medium', 'large', 'xlarge', 'xl', 'elderly'] as const;
+        const currentFontIdx = Math.max(0, fontSteps.indexOf(fontSize));
+        const decreaseFont = () => {
+          sacredHaptics.lightTap();
+          if (currentFontIdx > 0) setFontSize(fontSteps[currentFontIdx - 1]);
+        };
+        const increaseFont = () => {
+          sacredHaptics.lightTap();
+          if (currentFontIdx < fontSteps.length - 1) setFontSize(fontSteps[currentFontIdx + 1]);
+        };
+        return (
+          <div
+            id="sacred-home-header-stack"
+            style={{
+              backgroundColor: isDarkMode ? 'rgba(26, 19, 13, 0.96)' : 'rgba(248, 240, 222, 0.97)',
+              borderColor: 'rgba(197, 155, 39, 0.5)',
+            }}
+            className="sticky top-[46px] z-40 w-full border-b backdrop-blur-md shadow-2xs select-none print:hidden"
+          >
+            <div className="max-w-5xl mx-auto px-3 sm:px-5 py-1.5 flex items-center justify-center gap-2 sm:gap-3 overflow-x-auto scrollbar-none flex-nowrap">
+              {/* Font Size (अ- / अ+) */}
+              <div
+                className="flex items-center gap-1 rounded-full p-0.5 border border-amber-600/35 shrink-0"
+                style={{ backgroundColor: isDarkMode ? 'rgba(255,255,255,0.06)' : 'rgba(255,253,247,0.9)' }}
               >
- <Menu className="w-3.5 h-3.5 text-amber-700 shrink-0" />
- <span className="text-[0.6875rem] sm:text-xs font-bold font-serif hidden sm:inline">
-                  {language === 'pb' ? 'ਸਾਰੇ ਫੀਚਰਸ' : language === 'en' ? 'All Features' : 'समस्त फीचर्स'}
- </span>
- </button>
-
- <div
-                id="header-brand-link"
-                className="flex items-center gap-1.5 cursor-pointer select-none group min-w-0"
-                title="Saheb World"
-                onClick={handleHeaderBrandTap}
-              >
- <span
-                  style={{ color: theme.sacredMaroon }}
-                  className="text-xs sm:text-sm font-black font-serif tracking-tight drop-shadow-xs truncate whitespace-nowrap leading-[1.65] py-0.5"
+                <button
+                  type="button"
+                  onClick={decreaseFont}
+                  disabled={currentFontIdx === 0}
+                  className="px-2.5 py-0.5 rounded-full text-xs font-bold font-serif leading-[1.75] transition cursor-pointer hover:bg-amber-500/20 disabled:opacity-40 whitespace-nowrap"
+                  style={{ color: isDarkMode ? '#FDE68A' : '#5C1B1B' }}
+                  title={language === 'pb' ? 'ਅੱਖਰ ਛੋਟੇ ਕਰੋ' : language === 'en' ? 'Decrease Font Size' : 'अक्षर छोटे करें'}
+                  aria-label="Decrease font size"
                 >
-                  {t?.appName || 'साहेब वर्ल्ड'}
- </span>
- </div>
- </div>
+                  अ-
+                </button>
+                <span className="w-[1px] h-3.5 bg-amber-600/25" aria-hidden="true" />
+                <button
+                  type="button"
+                  onClick={increaseFont}
+                  disabled={currentFontIdx >= fontSteps.length - 1}
+                  className="px-2.5 py-0.5 rounded-full text-xs font-bold font-serif leading-[1.75] transition cursor-pointer hover:bg-amber-500/20 disabled:opacity-40 whitespace-nowrap"
+                  style={{ color: isDarkMode ? '#FDE68A' : '#5C1B1B' }}
+                  title={language === 'pb' ? 'ਅੱਖਰ ਵੱਡੇ ਕਰੋ' : language === 'en' ? 'Increase Font Size' : 'अक्षर बड़े करें'}
+                  aria-label="Increase font size"
+                >
+                  अ+
+                </button>
+              </div>
 
-            {/* Center: Trilingual Switcher (Wraps cleanly onto its own centered row on <xl screens so appName never collides) */}
-            <div className="order-3 xl:order-2 w-full xl:w-auto xl:flex-1 flex items-center justify-center pt-1.5 xl:pt-0 border-t border-amber-500/20 xl:border-t-0 px-1 min-w-0">
-              <div className="flex items-center gap-0.5 rounded-full p-0.5 border border-amber-600/35 bg-amber-500/10 shrink-0">
+              {/* Light / Dark Theme Toggle */}
+              <button
+                type="button"
+                id="home-theme-toggle-btn"
+                onClick={() => {
+                  sacredHaptics.lightTap();
+                  toggleDarkMode();
+                }}
+                style={{
+                  borderColor: 'rgba(197, 155, 39, 0.45)',
+                  backgroundColor: isDarkMode ? 'rgba(255,255,255,0.06)' : 'rgba(255,253,247,0.9)',
+                  color: isDarkMode ? '#FDE68A' : '#5C1B1B',
+                }}
+                className="px-2.5 py-0.5 rounded-full border flex items-center gap-1.5 text-xs font-bold font-serif leading-[1.75] hover:bg-amber-500/15 active:scale-95 transition cursor-pointer shrink-0 whitespace-nowrap"
+                title={isDarkMode ? (language === 'pb' ? 'ਰੌਸ਼ਨੀ ਮੋਡ' : language === 'en' ? 'Light Mode' : 'दिन / प्रकाश मोड') : (language === 'pb' ? 'ਰਾਤ ਮੋਡ' : language === 'en' ? 'Dark Mode' : 'रात्रि / डार्क मोड')}
+                aria-label="Toggle Light or Dark theme"
+              >
+                {isDarkMode ? <Sun className="w-3.5 h-3.5 text-amber-300 shrink-0" /> : <Moon className="w-3.5 h-3.5 text-amber-800 shrink-0" />}
+                <span>{isDarkMode ? (language === 'pb' ? 'ਪ੍ਰਕਾਸ਼' : language === 'en' ? 'Light' : 'प्रकाश') : (language === 'pb' ? 'ਰਾਤ' : language === 'en' ? 'Dark' : 'डार्क')}</span>
+              </button>
+
+              {/* Single Trilingual Language Switcher (हिन्दी | ਪੰਜਾਬੀ | EN) */}
+              <div
+                className="flex items-center gap-0.5 rounded-full p-0.5 border border-amber-600/35 shrink-0"
+                style={{ backgroundColor: isDarkMode ? 'rgba(255,255,255,0.06)' : 'rgba(255,253,247,0.9)' }}
+              >
                 {(['hi', 'pb', 'en'] as const).map((lang) => (
                   <button
                     key={lang}
@@ -2303,10 +2362,10 @@ export const Layout: React.FC<LayoutProps> = ({
                       sacredHaptics.lightTap();
                       onSelectLanguage(lang);
                     }}
-                    className={`px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-serif font-bold leading-[1.65] transition-all cursor-pointer whitespace-nowrap ${
+                    className={`px-2.5 sm:px-3 py-0.5 rounded-full text-xs font-serif font-bold leading-[1.75] transition-all cursor-pointer whitespace-nowrap ${
                       language === lang
                         ? 'bg-amber-800 text-amber-50 shadow-xs'
-                        : 'text-amber-900 dark:text-amber-200 hover:bg-amber-500/20'
+                        : 'text-amber-950 dark:text-amber-200 hover:bg-amber-500/20'
                     }`}
                     title={lang === 'hi' ? 'हिन्दी' : lang === 'pb' ? 'ਪੰਜਾਬੀ' : 'English'}
                   >
@@ -2315,366 +2374,9 @@ export const Layout: React.FC<LayoutProps> = ({
                 ))}
               </div>
             </div>
-
-            {/* Right: Install App, Seeker Profile, Settings & Fullscreen Buttons */}
- <div className="order-2 xl:order-3 z-10 shrink-0 flex items-center gap-1 sm:gap-1.5 justify-end">
-            {/* Install App Button — Hidden only in standalone display mode */}
-            {!(pwaStandalone || isAppInstalled) && (
- <button
-                type="button"
-                id="header-install-app-btn"
-                onClick={() => {
-                  sacredHaptics.lightTap();
-                  setInstallGuideMessage(null);
-                  setShowInstallModal(true);
-                }}
-                style={{
-                  backgroundColor: theme.buttonPrimaryBg,
-                  color: theme.buttonPrimaryText,
-                  borderColor: theme.accentGold,
-                }}
-                className="h-7 sm:h-7.5 px-1.5 sm:px-2.5 rounded-lg border flex items-center gap-1 transition cursor-pointer hover:brightness-105 active:scale-95 shadow-2xs shrink-0"
-                title={language === 'pb' ? 'ਐਪ ਇੰਸਟਾਲ ਕਰੋ' : language === 'en' ? 'Install App' : 'ऐप इंस्टॉल करें'}
-                aria-label={language === 'pb' ? 'ਐਪ ਇੰਸਟਾਲ ਕਰੋ' : language === 'en' ? 'Install App' : 'ऐप इंस्टॉल करें'}
-              >
- <img
-                  src="/Saheb_World_icon.jpg"
-                  onError={(e) => {
-                    e.currentTarget.src = '/pwa-512x512.png';
-                  }}
-                  alt=""
-                  aria-hidden="true"
-                  className="w-4 h-4 rounded-full object-cover shrink-0 bg-[#FAF4E6]"
-                />
- <span className="text-[10px] sm:text-[0.6875rem] font-bold font-serif whitespace-nowrap sm:hidden">
-                  {language === 'pb' ? 'ਇੰਸਟਾਲ' : language === 'en' ? 'Install' : 'इंस्टॉल'}
- </span>
- <span className="text-[10px] sm:text-[0.6875rem] font-bold font-serif whitespace-nowrap hidden sm:inline">
-                  {language === 'pb' ? 'ਐਪ ਇੰਸਟਾਲ ਕਰੋ' : language === 'en' ? 'Install App' : 'ऐप इंस्टॉल करें'}
- </span>
- </button>
-            )}
-
-            {/* Seeker Profile Button */}
- <button
-              type="button"
-              id="header-quick-seeker-profile-btn"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                setShowSeekerProfileModal(true);
-              }}
-              style={{
-                borderColor: theme.accentGold,
-                backgroundColor: theme.cardBg,
-                color: theme.sacredMaroon,
-              }}
-              className="w-7 h-7 sm:w-7.5 sm:h-7.5 rounded-lg border flex items-center justify-center transition cursor-pointer hover:scale-105 shadow-2xs shrink-0"
-              title={language === 'pb' ? '👤 ਸਾਧਕ ਪ੍ਰੋਫ਼ਾਈਲ ਤੇ ਕਲਾਉਡ ਸਿੰਕ' : language === 'en' ? '👤 Seeker Profile & Cloud Sync' : '👤 साधक प्रोफ़ाइल व क्लाउड सिंक'}
-              aria-label="Seeker Profile & Cloud Sync"
-            >
- <UserCheck className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
- </button>
-
-            {/* Settings Button */}
- <button
-              type="button"
-              id="header-quick-settings-btn"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                onOpenSettings();
-              }}
-              style={{
-                borderColor: theme.accentGold,
-                backgroundColor: theme.cardBg,
-                color: theme.sacredMaroon,
-              }}
-              className="w-7 h-7 sm:w-7.5 sm:h-7.5 rounded-lg border flex items-center justify-center transition cursor-pointer hover:scale-105 shadow-2xs shrink-0"
-              title={language === 'pb' ? '⚙️ ਸੈਟਿੰਗਜ਼' : language === 'en' ? '⚙️ Settings' : '⚙️ सेटिंग्स'}
-              aria-label="Settings"
-            >
- <Settings className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
- </button>
-
-            {/* Exit / Close Trigger Button */}
- <button
-              type="button"
-              id="header-exit-trigger-btn"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                setShowExitConfirmModal(true);
-              }}
-              style={{
-                borderColor: theme.accentGold,
-                backgroundColor: theme.cardBg,
-                color: theme.sacredMaroon,
-              }}
-              className="h-7 sm:h-7.5 px-2 sm:px-2.5 rounded-lg border flex items-center gap-1.5 transition cursor-pointer hover:scale-105 shadow-2xs shrink-0"
-              title={language === 'pb' ? 'ਬਾਹਰ ਜਾਓ (Exit App)' : language === 'en' ? 'Exit App' : 'बाहर जाएं (Exit App)'}
-              aria-label="Exit App"
-            >
- <LogOut className="w-3.5 h-3.5 text-rose-700 dark:text-rose-400 shrink-0" />
- <span className="text-[0.6875rem] font-bold font-serif whitespace-nowrap">
-                {language === 'pb' ? 'ਬਾਹਰ' : language === 'en' ? 'Exit' : 'बाहर'}
- </span>
- </button>
-
-            {/* Majestic Fullscreen Toggle Button - Hidden in standalone / installed PWA / Android TWA / Capacitor mode */}
-            {!pwaStandalone && !isCapacitorAndroid() && (
- <button
-                type="button"
-                onClick={toggleAppFullscreen}
-                style={{
-                  color: theme.sacredMaroon,
-                  borderColor: theme.accentGold,
-                  backgroundColor: theme.cardBg,
-                }}
-                className="h-7 sm:h-7.5 px-2 sm:px-2.5 rounded-lg border flex items-center gap-1.5 hover:opacity-95 transition-all cursor-pointer shadow-2xs hover:scale-105 active:scale-95 shrink-0"
-                title={
-                  isFullscreen
-                    ? (language === 'pb' ? 'ਛੋਟੀ ਸਕ੍ਰੀਨ' : language === 'en' ? 'Normal Screen' : 'सामान्य स्क्रीन')
-                    : (language === 'pb' ? 'ਪੂਰੀ ਸਕ੍ਰੀਨ' : language === 'en' ? 'Full Screen' : 'पूरी स्क्रीन')
-                }
-                aria-label={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
-              >
-                {isFullscreen ? (
- <Minimize2 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
-                ) : (
- <Maximize2 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
-                )}
- <span className="text-[0.6875rem] font-bold font-serif whitespace-nowrap hidden sm:inline">
-                  {isFullscreen 
-                    ? (language === 'pb' ? 'ਛੋਟੀ ਸਕ੍ਰੀਨ' : language === 'en' ? 'Normal Screen' : 'सामान्य स्क्रीन') 
-                    : (language === 'pb' ? 'ਪੂਰੀ ਸਕ੍ਰੀਨ' : language === 'en' ? 'Full Screen' : 'पूरी स्क्रीन')
-                  }
- </span>
- </button>
-            )}
- </div>
- </div>
- </div>
-
-        {/* ================= BAR 2: AKHAND SATYANAAM & PLAY DHUN (MOVEABLE) ================= */}
- <div 
-          className={`relative group/bar2 select-none border-b z-30 ${globalWallpaper ? 'backdrop-blur-md' : ''}`}
-          style={{ 
-            borderColor: theme.accentGold, 
-            backgroundColor: globalWallpaper
-              ? (isDarkMode ? 'rgba(24, 19, 14, 0.93)' : 'rgba(245, 228, 196, 0.95)')
-              : theme.stepActiveBg 
-          }}
-        >
-          {/* Left Move Arrow Button */}
- <button
-            type="button"
-            onClick={() => scrollBar2('left')}
-            className={`absolute left-1 top-1/2 -translate-y-1/2 z-40 h-6.5 w-6.5 sm:h-7 sm:w-7 rounded-full bg-amber-500/25 hover:bg-amber-500/45 text-amber-900 dark:text-amber-100 flex items-center justify-center transition-all cursor-pointer backdrop-blur-md border border-amber-500/50 shadow-md active:scale-90 hover:scale-110 ${
-              bar2CanScrollLeft ? 'opacity-100 shadow-amber-500/20' : 'opacity-40 hover:opacity-80'
-            }`}
-            title={language === 'pb' ? 'ਖੱਬੇ ਪਾਸੇ ਖਿਸਕਾਓ (Move Left) ◄' : language === 'en' ? 'Move Left ◄' : 'बाईं ओर खिसकाएं (Move Left) ◄'}
-            aria-label="Move bar left"
-          >
- <ChevronLeft className="w-3.5 h-3.5 drop-shadow-xs" />
- </button>
-
-          {/* Moveable Horizontal Container */}
- <div
-            id="persistent-akhand-satyanaam-banner"
-            ref={bar2ScrollRef}
-            onMouseDown={handleBar2MouseDown}
-            onTouchStart={handleBar2TouchStart}
-            onTouchMove={handleBar2TouchMove}
-            onTouchEnd={handleBar2TouchEnd}
-            onTouchCancel={handleBar2TouchEnd}
-            onWheel={handleBar2Wheel}
-            onScroll={updateBar2ScrollBounds}
-            className={`py-1 px-8 sm:px-10 relative overflow-x-auto scrollbar-none flex items-center justify-between gap-2.5 sm:gap-3.5 flex-nowrap scroll-smooth touch-pan-x min-h-[36px] sm:min-h-[38px] select-none ${
-              isDraggingBar2 ? 'cursor-grabbing select-none' : 'cursor-grab'
-            }`}
-            title={language === 'pb' ? 'ਖਿਸਕਾਉਣ ਯੋਗ ਪੱਟੀ (ਖੱਬੇ-ਸੱਜੇ ਘਸੀਟੋ ਜਾਂ ਕਲਿੱਕ ਕਰੋ)' : language === 'en' ? 'Moveable Bar (Drag, Slide, or Click Arrows to Move)' : 'खिसकाने योग्य पट्टी (बाएं-दाएं स्लाइड, ड्रैग या तीरों से खिसकाएं)'}
-          >
-            {/* Left: Sacred Feather Emblem & Akhand Satyanaam Title */}
- <div 
-              onClick={() => { if (bar2MovedDistance > 6) return; handleNavClick('dhun'); }} 
-              className="flex items-center gap-1.5 cursor-pointer group shrink-0"
-              title={language === 'pb' ? 'ਅਖੰਡ ਸਤ੍ਯਨਾਮ ਧੁਨ ਤੇ ਸਿਮਰਨ' : language === 'en' ? 'Akhand Satyanaam Dhun & Simran' : 'अखंड सत्यनाम धुन एवं सुमिरन'}
-            >
- <div className="relative flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-amber-500/25 border border-amber-500/50 text-xs sm:text-sm shadow-2xs group-hover:scale-105 transition-transform">
- <Feather className="w-3.5 h-3.5 text-amber-800 dark:text-amber-300" />
-                {isDhunPlaying && (
- <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-xs" />
-                )}
- </div>
- <div className="flex items-center gap-1">
- <span
-                  style={{ color: theme.sacredMaroon }}
-                  className="text-xs sm:text-sm font-black font-serif tracking-normal sm:tracking-wider drop-shadow-xs whitespace-nowrap"
-                >
-                  {language === 'pb' ? '।। ਅਖੰਡ ਸਤਯਨਾਮ ।।' : language === 'en' ? '।। Akhand Satyanaam ।।' : '।। अखंड सत्यनाम ।।'}
- </span>
- <span className="text-[0.53rem] sm:text-[9.5px] px-1 py-0.5 rounded-md font-black font-serif bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/40 hidden xs:inline-block shadow-2xs">
-                  {language === 'pb' ? 'ਪਾਵਨ ਸਿਮਰਨ' : language === 'en' ? 'Sacred Chanting' : 'पावन सुमिरन'}
- </span>
- </div>
- </div>
-
-            {/* Center: Gliding Sacred Mahamantra Ticker (Static & Solid) */}
- <div 
-              onClick={() => { if (bar2MovedDistance > 6) return; handleNavClick('dhun'); }}
-              className="flex items-center justify-center text-center overflow-hidden px-1.5 cursor-pointer shrink-0 min-w-[220px] sm:min-w-[280px] max-w-[380px]"
-              title={language === 'pb' ? 'ਅਖੰਡ ਸਿਮਰਨ ਤੇ ਅਮਰ ਲੋਕ ਧਾਮ' : language === 'en' ? 'Eternal Remembrance & Amar Lok' : 'अखंड सुमिरन एवं अमर लोक धाम'}
-            >
- <div className="relative overflow-hidden w-full py-0.5 text-center">
- <span 
-                  style={{ color: theme.sacredMaroon }}
-                  className="text-[10.5px] sm:text-xs font-bold font-serif tracking-normal sm:tracking-wider opacity-90 hover:opacity-100 transition drop-shadow-2xs inline-block whitespace-nowrap"
-                >
-                  {language === 'pb' 
-                    ? 'ਸਤਯ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਸੁਖਦਾਈ • ਅਖੰਡ ਸਿਮਰਨ • ਅਮਰ ਲੋਕ ਧਾਮ'
-                    : language === 'en'
-                    ? 'Sat Satguru Kabir Saheb Sukhdayi • Eternal Satyanaam Remembrance • Amar Lok'
-                    : 'सत्य सतगुरु कबीर साहेब सुखदाई • अखंड सुमिरन • अमर लोक धाम'}
- </span>
- </div>
- </div>
-
-            {/* Right: Direct Play Dhun Toggle with Animated Sound Wave Visualizer & Quick Action Buttons */}
- <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
- <button
-                id="banner-dhun-audio-visualizer-btn"
-                onClick={onToggleDhun}
-                style={{
-                  borderColor: isDhunPlaying ? theme.accentGold : theme.cardBorder,
-                  backgroundColor: isDhunPlaying ? theme.stepActiveBg : theme.cardBg,
-                }}
-                className={`px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md border flex items-center gap-1.5 cursor-pointer transition-all hover:scale-105 shadow-2xs shrink-0 ${
-                  isDhunPlaying ? 'ring-1.5 ring-amber-500/60' : ''
-                }`}
-                title={
-                  isDhunPlaying
-                    ? (language === 'pb' ? 'ਅਖੰਡ ਸਤਯਨਾਮ ਧੁਨ ਰੋਕੋ' : language === 'en' ? 'Pause Akhand Satyanaam Dhun' : 'अखंड सत्यनाम धुन रोकें')
-                    : (language === 'pb' ? 'ਅਖੰਡ ਸਤਯਨਾਮ ਧੁਨ ਚਲਾਓ' : language === 'en' ? 'Play Akhand Satyanaam Dhun' : 'अखंड सत्यनाम धुन प्रारंभ करें')
-                }
-              >
-                {/* 5-Bar Animated Audio Equalizer Visualizer */}
- <div 
-                  className="flex items-end gap-[2px] h-3 sm:h-3.5 w-4 sm:w-5 justify-center" 
-                  title={
-                    isDhunPlaying
-                      ? (language === 'pb' ? 'ਆਡੀਓ ਤਰੰਗਾਂ ਚਾਲੂ ਹਨ' : language === 'en' ? 'Audio Wave Active' : 'ध्वनि तरंगे सक्रिय')
-                      : (language === 'pb' ? 'ਆਡੀਓ ਸ਼ਾਂਤ' : language === 'en' ? 'Audio Paused' : 'ऑडियो शांत')
-                  }
-                >
- <span 
-                    className={`w-[2px] rounded-full transition-all duration-300 ${
-                      isDhunPlaying 
-                        ? 'bg-amber-600 animate-[bounce_0.6s_infinite_alternate]' 
-                        : 'h-1.5 bg-amber-400/40'
-                    }`} 
-                    style={{ height: isDhunPlaying ? '85%' : '35%', animationDelay: '0ms' }}
-                  />
- <span 
-                    className={`w-[2px] rounded-full transition-all duration-300 ${
-                      isDhunPlaying 
-                        ? 'bg-amber-700 animate-[bounce_0.8s_infinite_alternate]' 
-                        : 'h-2 bg-amber-400/40'
-                    }`} 
-                    style={{ height: isDhunPlaying ? '100%' : '55%', animationDelay: '150ms' }}
-                  />
- <span 
-                    className={`w-[2px] rounded-full transition-all duration-300 ${
-                      isDhunPlaying 
-                        ? 'bg-amber-500 animate-[bounce_0.5s_infinite_alternate]' 
-                        : 'h-2.5 bg-amber-400/40'
-                    }`} 
-                    style={{ height: isDhunPlaying ? '70%' : '40%', animationDelay: '300ms' }}
-                  />
- <span 
-                    className={`w-[2px] rounded-full transition-all duration-300 ${
-                      isDhunPlaying 
-                        ? 'bg-amber-700 animate-[bounce_0.7s_infinite_alternate]' 
-                        : 'h-1.5 bg-amber-400/40'
-                    }`} 
-                    style={{ height: isDhunPlaying ? '90%' : '50%', animationDelay: '200ms' }}
-                  />
- <span 
-                    className={`w-[2px] rounded-full transition-all duration-300 ${
-                      isDhunPlaying 
-                        ? 'bg-amber-600 animate-[bounce_0.9s_infinite_alternate]' 
-                        : 'h-1 bg-amber-400/40'
-                    }`} 
-                    style={{ height: isDhunPlaying ? '75%' : '30%', animationDelay: '100ms' }}
-                  />
- </div>
-
- <span 
-                  style={{ color: theme.sacredMaroon }}
-                  className="text-[0.6875rem] font-bold font-serif whitespace-nowrap flex items-center gap-1"
-                >
-                  {isDhunPlaying ? (
- <>
- <Volume2 className="w-3 h-3 text-amber-700 animate-pulse" />
- <span>{language === 'pb' ? 'ਧੁਨ ਚਾਲੂ' : language === 'en' ? 'Live' : 'धुन चालू'}</span>
- </>
-                  ) : (
- <>
- <Play className="w-2.5 h-2.5 text-amber-800 fill-amber-800" />
- <span>{language === 'pb' ? 'ਅਖੰਡ ਧੁਨ' : language === 'en' ? 'Play Dhun' : 'सत्यनाम धुन'}</span>
- </>
-                  )}
- </span>
- </button>
-
- </div>
- </div>
-
-          {/* Right Move Arrow Button */}
- <button
-            type="button"
-            onClick={() => scrollBar2('right')}
-            className={`absolute right-1 top-1/2 -translate-y-1/2 z-40 h-6.5 w-6.5 sm:h-7 sm:w-7 rounded-full bg-amber-500/25 hover:bg-amber-500/45 text-amber-900 dark:text-amber-100 flex items-center justify-center transition-all cursor-pointer backdrop-blur-md border border-amber-500/50 shadow-md active:scale-90 hover:scale-110 ${
-              bar2CanScrollRight ? 'opacity-100 shadow-amber-500/20' : 'opacity-40 hover:opacity-80'
-            }`}
-            title={language === 'pb' ? 'ਸੱਜੇ ਪਾਸੇ ਖਿਸਕਾਓ (Move Right) ►' : language === 'en' ? 'Move Right ►' : 'दायीं ओर खिसकाएं (Move Right) ►'}
-            aria-label="Move bar right"
-          >
- <ChevronRight className="w-3.5 h-3.5 drop-shadow-xs" />
- </button>
-
-          {/* Move Indicator Dots / Quick Glide Controls */}
- <div className="flex items-center justify-center gap-1.5 pb-0.5 -mt-0.5 select-none">
- <span className="text-[0.53rem] font-bold text-amber-800/70 dark:text-amber-200/70 tracking-wider flex items-center gap-0.5">
- <span>⇄</span>
- <span>{language === 'pb' ? 'ਖਿਸਕਾਓ' : language === 'en' ? 'Move' : 'खिसकाएं'}</span>
- </span>
- <button
-              type="button"
-              onClick={() => scrollBar2('start')}
-              className={`h-1 rounded-full transition-all cursor-pointer ${
-                !bar2CanScrollLeft ? 'w-3.5 bg-amber-600 dark:bg-amber-400' : 'w-1.5 bg-amber-400/40 hover:bg-amber-500'
-              }`}
-              title={language === 'pb' ? '੧. ਅਖੰਡ ਸਤ੍ਯਨਾਮ' : language === 'en' ? '1. Akhand Satyanaam' : '१. अखंड सत्यनाम'}
-            />
- <button
-              type="button"
-              onClick={() => scrollBar2('center')}
-              className={`h-1 rounded-full transition-all cursor-pointer ${
-                bar2CanScrollLeft && bar2CanScrollRight ? 'w-3.5 bg-amber-600 dark:bg-amber-400' : 'w-1.5 bg-amber-400/40 hover:bg-amber-500'
-              }`}
-              title={language === 'pb' ? '੨. ਪਾਵਨ ਮਹਾਮੰਤਰ' : language === 'en' ? '2. Sacred Mahamantra' : '२. पावन महामंत्र'}
-            />
- <button
-              type="button"
-              onClick={() => scrollBar2('end')}
-              className={`h-1 rounded-full transition-all cursor-pointer ${
-                !bar2CanScrollRight ? 'w-3.5 bg-amber-600 dark:bg-amber-400' : 'w-1.5 bg-amber-400/40 hover:bg-amber-500'
-              }`}
-              title={language === 'pb' ? '੩. ਪਾਵਨ ਧੁਨ ਤੇ ਸ਼ਬਦ' : language === 'en' ? '3. Dhun & Verses' : '३. पावन धुन एवं पद'}
-            />
- </div>
- </div>
-
- </SacredHeaderContainer>
-      )}
+          </div>
+        );
+      })()}
 
       {/* Sidebar Drawer */}
  <AnimatePresence>
@@ -3408,7 +3110,7 @@ export const Layout: React.FC<LayoutProps> = ({
               : theme.cardBg,
             borderColor: theme.accentGold,
           }}
-          className={`w-full border-t select-none print:hidden mt-auto pb-16 ${globalWallpaper ? 'backdrop-blur-md' : ''}`}
+          className={`w-full border-t select-none print:hidden mt-auto pb-20 ${globalWallpaper ? 'backdrop-blur-md' : ''}`}
         >
  <div className="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
             {/* Left: Quick Dhun Audio ("सत्यनाम पावन धुन") directly above Bottom Sticky Bar */}

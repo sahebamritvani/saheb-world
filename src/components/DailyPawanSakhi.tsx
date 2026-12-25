@@ -62,7 +62,6 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sakhi, Language, SACRED_BRANDING, AppView, SggsKabirVerse } from '../types';
-import { SahebBandagiFooter } from './SacredIcons';
 import { formatCoupletString, formatCoupletIntoTwoLines } from '../utils/textSanitizer';
 import { SACRED_SHARE_TEMPLATE, buildStandardShareText } from '../services/shareTemplate';
 import { translations, formatSakhiShareText } from '../data/translations';
@@ -76,7 +75,6 @@ const HaziriModal = lazy(() => import('./HaziriModal').then((m) => ({ default: m
 const DailySadhanaQuizModal = lazy(() => import('./DailySadhanaQuizModal').then((m) => ({ default: m.DailySadhanaQuizModal })));
 import { getDailyAffirmation } from '../data/dailyAffirmations';
 import { analytics } from '../services/analytics';
-import { DailyHukamnamaCard } from './DailyHukamnamaCard';
 import { SacredDedicationCard } from './SacredDedicationCard';
 import { sacredHaptics } from '../services/haptics';
 import { getHaziriState, markTodayHaziri, subscribeToHaziri, HaziriState } from '../services/haziriStore';
@@ -682,7 +680,6 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
   };
 
   // All 60 Dashboard Cards Directory State & Category Filter Pills
-  const [dashboardCardSearch, setDashboardCardSearch] = useState<string>('');
   const [activeDirectoryFilter, setActiveDirectoryFilter] = useState<'all' | 'nitnem_aarti' | 'sggs' | 'sakhi_bijak' | 'bhajan_shabad' | 'bookmarked'>('all');
   const [adminSlotStatuses, setAdminSlotStatuses] = useState<Partial<Record<AdminGranthSlotId, SlotStatusInfo>>>({});
 
@@ -737,8 +734,12 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
     }
   }, [slotStoreMod, sakhiStoreRev]);
 
+  // Unified Global Search across 60 Slots, Shabads, Angs, and Sakhis
+  const [globalSearchInput, setGlobalSearchInput] = useState<string>('');
+  const [showGlobalDropdown, setShowGlobalDropdown] = useState<boolean>(false);
+
   const filteredDashboardCards = useMemo(() => {
-    const q = dashboardCardSearch.trim().toLowerCase();
+    const q = globalSearchInput.trim().toLowerCase();
     return ALL_DASHBOARD_CARDS.filter((card) => {
       if (isSahajMode) {
         const mappedView =
@@ -761,7 +762,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
       if (!q) return true;
       const haystack = [
         String(card?.slotNumber ?? ''),
- `#${card?.slotNumber ?? ''}`,
+        `#${card?.slotNumber ?? ''}`,
         card?.title?.hi || '',
         card?.title?.pb || '',
         card?.title?.en || '',
@@ -776,11 +777,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [dashboardCardSearch, activeDirectoryFilter, bookmarkedSlots, isSahajMode]);
-
-  // Global Search across 60 Slots, Shabads, Angs, and Sakhis
-  const [globalSearchInput, setGlobalSearchInput] = useState<string>('');
-  const [showGlobalDropdown, setShowGlobalDropdown] = useState<boolean>(false);
+  }, [globalSearchInput, activeDirectoryFilter, bookmarkedSlots, isSahajMode]);
 
   const globalSearchResults = useMemo(() => {
     const query = globalSearchInput.trim().toLowerCase();
@@ -867,21 +864,6 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
     }
   };
 
-  // Subtle 7-Tap Secret Owner Trigger on Footer Version text
-  const homeVersionTapTimestampsRef = React.useRef<number[]>([]);
-  const handleHomeVersionTap = (e?: React.MouseEvent) => {
-    e?.stopPropagation();
-    const now = Date.now();
-    const recent = homeVersionTapTimestampsRef.current.filter((ts) => now - ts <= 4000);
-    recent.push(now);
-    homeVersionTapTimestampsRef.current = recent;
-    if (recent.length >= 7) {
-      homeVersionTapTimestampsRef.current = [];
-      sacredHaptics.mediumTap();
-      window.dispatchEvent(new CustomEvent(OPEN_ADMIN_LOGIN_EVENT));
-    }
-  };
-
   const [showDeepStudy, setShowDeepStudy] = useState<boolean>(false);
 
   const handleMakeWallpaper = () => {
@@ -943,86 +925,79 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
           background: isDarkMode
             ? 'linear-gradient(160deg, #241911 0%, #1C130D 65%, #170F0A 100%)'
             : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 65%, #F4E2B8 100%)',
-          borderColor: isDarkMode ? 'rgba(194, 138, 43, 0.65)' : 'rgba(180, 123, 27, 0.6)',
+          borderColor: isDarkMode ? 'rgba(197, 155, 39, 0.7)' : 'rgba(180, 123, 27, 0.65)',
         }}
-        className={`p-3.5 sm:p-4 rounded-2xl border-2 ${card.hoverBorderClass} transition-all duration-200 hover:scale-[1.015] active:scale-[0.985] cursor-pointer flex flex-col justify-between h-full group text-left shadow-sm hover:shadow-md relative overflow-hidden`}
+        className="aspect-square p-2.5 sm:p-3 rounded-2xl border-2 hover:border-amber-600 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex flex-col items-center justify-between text-center group shadow-xs hover:shadow-md relative overflow-hidden"
       >
-        <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C28A2B' : '#B47B1B' }} className="pointer-events-none absolute top-1.5 left-1.5 w-2.5 h-2.5 border-t-2 border-l-2 rounded-tl-xs opacity-65" />
-        <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C28A2B' : '#B47B1B' }} className="pointer-events-none absolute top-1.5 right-1.5 w-2.5 h-2.5 border-t-2 border-r-2 rounded-tr-xs opacity-65" />
-        <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C28A2B' : '#B47B1B' }} className="pointer-events-none absolute bottom-1.5 left-1.5 w-2.5 h-2.5 border-b-2 border-l-2 rounded-bl-xs opacity-65" />
-        <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C28A2B' : '#B47B1B' }} className="pointer-events-none absolute bottom-1.5 right-1.5 w-2.5 h-2.5 border-b-2 border-r-2 rounded-br-xs opacity-65" />
+        {/* Subtle Gold Corner Brackets */}
+        <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute top-1.5 left-1.5 w-2 h-2 border-t border-l rounded-tl-xs opacity-60" />
+        <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute top-1.5 right-1.5 w-2 h-2 border-t border-r rounded-tr-xs opacity-60" />
+        <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute bottom-1.5 left-1.5 w-2 h-2 border-b border-l rounded-bl-xs opacity-60" />
+        <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute bottom-1.5 right-1.5 w-2 h-2 border-b border-r rounded-br-xs opacity-60" />
 
-        <div className="space-y-2 w-full">
-          {/* Header: Slot #, Kicker, Bookmark Star, Clean Book/Scroll/Feather Icon */}
-          <div className="flex items-center justify-between gap-1.5">
-            <div className="flex items-center gap-1.5 text-[11px] font-bold font-serif min-w-0 truncate leading-[1.6]">
-              <span className="font-mono tabular-nums opacity-75" style={{ color: theme.textSecondary }}>
-                #{paddedNum}
-              </span>
-              <span aria-hidden="true" className="opacity-40">·</span>
-              <span className={`truncate py-0.5 ${card.accentClass}`}>
-                {card?.kicker?.[language] || card?.kicker?.hi || ''}
-              </span>
-              {isLoaded && slotStatus && (
-                <>
-                  <span aria-hidden="true" className="opacity-40">·</span>
-                  <span className="text-emerald-700 dark:text-emerald-300 tabular-nums shrink-0">
-                    ✓ {slotStatus.itemCount}
-                  </span>
-                </>
-              )}
-            </div>
-
-            <div className="flex items-center gap-1 shrink-0">
-              <button
-                type="button"
-                onClick={(e) => handleToggleBookmark(card.slotId, e)}
-                className="p-1 rounded-full hover:bg-amber-500/20 transition cursor-pointer"
-                title={isBookmarked ? 'Remove bookmark' : 'Bookmark slot'}
-                aria-label="Bookmark slot"
-              >
-                <Bookmark
-                  className={`w-3.5 h-3.5 ${
-                    isBookmarked
-                      ? 'fill-amber-600 text-amber-600 dark:fill-amber-400 dark:text-amber-400'
-                      : 'text-amber-800/45 dark:text-amber-300/45 hover:text-amber-600'
-                  }`}
-                />
-              </button>
-              {renderDashboardCardIcon(
-                card.icon,
-                `w-4 h-4 shrink-0 transition-transform group-hover:scale-110 ${card.accentClass}`
-              )}
-            </div>
-          </div>
-
-          <div>
-            <h5
-              className="font-serif font-black text-xs sm:text-sm leading-[1.75] py-0.5 tracking-tight transition line-clamp-2"
-              style={{ color: theme.sacredMaroon }}
-            >
-              {card?.title?.[language] || card?.title?.hi || ''}
-            </h5>
-            <p
-              className="text-[11px] opacity-85 mt-0.5 line-clamp-2 font-serif leading-[1.7]"
-              style={{ color: theme.textSecondary }}
-            >
-              {card?.description?.[language] || card?.description?.hi || ''}
-            </p>
-          </div>
+        {/* Top row: Slot number & Bookmark */}
+        <div className="w-full flex items-center justify-between gap-1 z-10">
+          <span
+            style={{ color: isDarkMode ? '#FDE68A' : '#7C4D12', backgroundColor: isDarkMode ? 'rgba(197,155,39,0.18)' : 'rgba(197,155,39,0.16)' }}
+            className="text-[10px] font-mono font-bold tabular-nums px-1.5 py-0.5 rounded-md border border-amber-600/30 leading-none"
+          >
+            {paddedNum}
+          </span>
+          <button
+            type="button"
+            onClick={(e) => handleToggleBookmark(card.slotId, e)}
+            className="p-0.5 rounded-full hover:bg-amber-500/20 transition cursor-pointer"
+            title={isBookmarked ? 'Remove bookmark' : 'Bookmark slot'}
+            aria-label="Bookmark slot"
+          >
+            <Bookmark
+              className={`w-3.5 h-3.5 ${
+                isBookmarked
+                  ? 'fill-amber-600 text-amber-600 dark:fill-amber-400 dark:text-amber-400'
+                  : 'text-amber-800/40 dark:text-amber-300/40 hover:text-amber-600'
+              }`}
+            />
+          </button>
         </div>
 
+        {/* Center: Uniform Royal Gold Lotus / Scroll Line-Art */}
         <div
-          style={{ borderColor: isDarkMode ? 'rgba(194, 138, 43, 0.32)' : 'rgba(180, 123, 27, 0.28)' }}
-          className="mt-2.5 pt-2 border-t w-full flex items-center justify-between text-[11px] font-bold leading-[1.6]"
+          className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border flex items-center justify-center shrink-0 transition-transform group-hover:scale-110"
+          style={{
+            borderColor: isDarkMode ? 'rgba(197, 155, 39, 0.5)' : 'rgba(180, 123, 27, 0.45)',
+            backgroundColor: isDarkMode ? 'rgba(197, 155, 39, 0.12)' : 'rgba(255, 253, 247, 0.85)',
+          }}
         >
-          <span className={`font-serif py-0.5 ${card.accentClass}`}>
-            {card?.actionLabel?.[language] || card?.actionLabel?.hi || ''}
-          </span>
-          <ChevronRight
-            size={13}
-            className={`${card.accentClass} group-hover:translate-x-1 transition-transform shrink-0`}
-          />
+          <svg
+            viewBox="0 0 32 32"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="w-5 h-5 sm:w-6 sm:h-6 text-amber-700 dark:text-amber-300"
+            aria-hidden="true"
+          >
+            <path d="M16 6c-2.5 3.5-3.2 7.2 0 11 3.2-3.8 2.5-7.5 0-11z" />
+            <path d="M16 17c-4.5-1.5-8.2-.2-9.5 3.5 3.5 1 7.2-.2 9.5-3.5z" />
+            <path d="M16 17c4.5-1.5 8.2-.2 9.5 3.5-3.5 1-7.2-.2-9.5-3.5z" />
+            <path d="M8.5 23.5c2.2 1.2 4.8 1.8 7.5 1.8s5.3-.6 7.5-1.8" />
+          </svg>
+        </div>
+
+        {/* Bottom: Exact Short Title */}
+        <div className="w-full min-w-0 space-y-0.5">
+          <h5
+            className="font-serif font-black text-[11px] sm:text-xs leading-[1.55] line-clamp-2 px-0.5"
+            style={{ color: theme.sacredMaroon }}
+          >
+            {card?.title?.[language] || card?.title?.hi || ''}
+          </h5>
+          {isLoaded && slotStatus && (
+            <span className="inline-block text-[9px] font-bold text-emerald-700 dark:text-emerald-300 tabular-nums leading-none">
+              ✓ {slotStatus.itemCount}
+            </span>
+          )}
         </div>
       </div>
     );
@@ -1697,290 +1672,60 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
         )}
  </div>
 
-      {/* 2. HERO DARSHAN & TODAY'S AMRIT VANI CARD */}
- <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
-        {/* Unobstructed Sacred Swaroop Banner - ZERO TEXT OVERLAP ON SWAROOP */}
+      {/* 2. 3 LARGE ROYAL GOLD-BORDERED FEATURED CARDS (Exact Mockup Layout) */}
+      <div className="space-y-3">
+        {/* Featured Card 1: Nitnem Gutka Saheb (Slot 1) */}
         <div
+          id="featured-card-nitnem-slot-1"
           style={{
             background: isDarkMode
-              ? 'linear-gradient(160deg, #241911 0%, #1C130D 100%)'
-              : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 60%, #F4E2B8 100%)',
-            borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
+              ? 'linear-gradient(155deg, #2A1D13 0%, #1C130D 60%, #160F0A 100%)'
+              : 'linear-gradient(155deg, #FFFDF7 0%, #F9EFD4 58%, #F1DDB0 100%)',
+            borderColor: isDarkMode ? '#C59B27' : '#B47B1B',
           }}
-          className="md:col-span-5 rounded-3xl border-2 p-3 sm:p-4 shadow-md flex flex-col items-center justify-center text-center group relative overflow-hidden"
+          className="rounded-3xl border-2 p-4 sm:p-5 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4 relative overflow-hidden"
         >
-          <div className="w-full aspect-[4/3] sm:aspect-square max-h-[300px] rounded-2xl overflow-hidden relative border border-amber-500/35 shadow-inner bg-gradient-to-b from-[#FFFDF7] to-[#F5E6C8] dark:from-[#251B12] dark:to-[#17100A] flex items-center justify-center">
-            <img
-              src="/images/Satguruji_04.webp"
-              onError={(e) => {
-                const el = e.currentTarget;
-                if (!el.dataset.fallback) {
-                  el.dataset.fallback = '1';
-                  el.src = '/images/charo_yug_sahebji_01.webp';
-                }
+          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute top-2 left-2 w-3.5 h-3.5 border-t-2 border-l-2 rounded-tl-sm opacity-70" />
+          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute top-2 right-2 w-3.5 h-3.5 border-t-2 border-r-2 rounded-tr-sm opacity-70" />
+          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute bottom-2 left-2 w-3.5 h-3.5 border-b-2 border-l-2 rounded-bl-sm opacity-70" />
+          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute bottom-2 right-2 w-3.5 h-3.5 border-b-2 border-r-2 rounded-br-sm opacity-70" />
+
+          <div className="flex items-center gap-3.5 min-w-0 flex-1 text-center sm:text-left flex-col sm:flex-row">
+            <div
+              style={{
+                borderColor: isDarkMode ? 'rgba(197, 155, 39, 0.6)' : 'rgba(180, 123, 27, 0.55)',
+                backgroundColor: isDarkMode ? 'rgba(197, 155, 39, 0.14)' : '#FFFDF8',
               }}
-              alt="Satguru Kabir Saheb Sacred Swaroop"
-              className="w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-105"
-            />
-          </div>
-          <div className="mt-2.5 space-y-0.5 select-none">
-            <h4 className="text-xs sm:text-sm font-serif font-black tracking-wide leading-[1.7] py-0.5" style={{ color: theme.sacredMaroon }}>
-              {language === 'pb' ? 'ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ' : language === 'en' ? 'Bandichhor Satguru Kabir Saheb' : 'बंदीछोड़ सतगुरु कबीर साहेब'}
-            </h4>
-            <p className="text-[10px] sm:text-[11px] font-serif text-amber-800/80 dark:text-amber-300/80 leading-[1.6]">
-              {language === 'pb' ? 'ਪਾਵਨ ਦਰਸ਼ਨ • ਅਮਰ ਲੋਕ ਧਾਮ' : language === 'en' ? 'Holy Darshan • Amar Lok' : 'पावन स्वरूप दर्शन • अमर लोक धाम'}
-            </p>
-          </div>
-        </div>
-
-        {/* Today's Amrit Vani / आज की अमृत वाणी Card */}
-        <div
-          style={{
-            background: isDarkMode
-              ? 'linear-gradient(160deg, #241911 0%, #1C130D 100%)'
-              : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 60%, #F4E2B8 100%)',
-            borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
-          }}
-          className="md:col-span-7 rounded-3xl border-2 p-4 sm:p-5 shadow-md flex flex-col justify-between relative overflow-hidden"
-        >
-          <div>
-            {/* Header: Title + Date Navigator */}
-            <div className="flex items-center justify-between border-b pb-2.5 mb-2.5" style={{ borderColor: theme.cardBorder }}>
-              <div className="flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0" />
-                <h3 className="text-sm sm:text-base font-serif font-black leading-[1.7] py-0.5" style={{ color: theme.sacredMaroon }}>
-                  {language === 'pb' ? 'ਅੱਜ ਦੀ ਅੰਮ੍ਰਿਤ ਬਾਣੀ' : language === 'en' ? "Today's Amrit Vani" : 'आज की अमृत वाणी'}
-                </h3>
-              </div>
- <div className="flex items-center gap-1.5 flex-wrap">
-                {/* Date shift controls */}
- <div className="inline-flex items-center gap-0.5 rounded-lg bg-amber-500/10 border border-amber-500/30 p-0.5 text-xs">
- <button
-                    type="button"
-                    onClick={() => shiftDailyDateBy(-1)}
-                    className="p-1 rounded hover:bg-amber-500/20 text-amber-900 dark:text-amber-200 cursor-pointer"
-                    title={language === 'pb' ? 'ਪਿਛਲੀ ਸਾਖੀ' : language === 'en' ? 'Previous' : 'पिछली'}
-                  >
- <ChevronLeft className="w-3 h-3" />
- </button>
- <button
-                    type="button"
-                    onClick={() => {
-                      try {
-                        const inp = datePickerRef.current as (HTMLInputElement & { showPicker?: () => void }) | null;
-                        if (inp?.showPicker) inp.showPicker();
-                        else inp?.click();
-                      } catch {
-                        datePickerRef.current?.click();
-                      }
-                    }}
-                    className="px-1.5 py-0.5 text-[11px] font-serif font-bold text-amber-900 dark:text-amber-100 cursor-pointer"
-                  >
-                    {shortDateFormatted}
- </button>
- <input
-                    ref={datePickerRef}
-                    type="date"
-                    max={todayIsoValue}
-                    value={dateIsoValue}
-                    onChange={(e) => {
-                      if (!e.target.value || !onSelectDate) return;
-                      const [yy, mm, dd] = e.target.value.split('-').map(Number);
-                      if (yy && mm && dd) {
-                        sacredHaptics.lightTap();
-                        onSelectDate(new Date(yy, mm - 1, dd));
-                      }
-                    }}
-                    className="sr-only"
-                    aria-label="Select Sakhi Date"
-                  />
- <button
-                    type="button"
-                    disabled={isToday}
-                    onClick={() => shiftDailyDateBy(1)}
-                    className="p-1 rounded hover:bg-amber-500/20 text-amber-900 dark:text-amber-200 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
-                    title={language === 'pb' ? 'ਅਗਲੀ ਸਾਖੀ' : language === 'en' ? 'Next' : 'अगली'}
-                  >
- <ChevronRight className="w-3 h-3" />
- </button>
- </div>
- <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-[10px] font-mono font-bold text-amber-900 dark:text-amber-200">
-                  #{sakhi.number}
- </span>
- </div>
- </div>
-
-            {/* Sacred Couplet Display */}
- <div className="my-2 p-3 sm:p-4 rounded-2xl bg-amber-500/10 dark:bg-amber-400/5 border border-amber-500/25 text-center">
- <div className="text-sm sm:text-base md:text-lg font-serif font-black leading-[1.7] whitespace-pre-line" style={{ color: theme.textPrimary }}>
-                {formatCoupletString(sakhi?.text?.[language] || sakhi?.text?.hi || '')}
- </div>
- </div>
-
-            {/* Bhavarth */}
- <div className="my-2 p-2.5 sm:p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-amber-600/15">
- <span className="text-[10px] font-serif font-black uppercase tracking-wider block text-amber-800 dark:text-amber-300 mb-0.5 leading-[1.6]">
-                {language === 'pb' ? 'ਭਾਵਾਰਥ' : language === 'en' ? 'Spiritual Meaning' : 'भावार्थ'}
- </span>
- <p className="text-xs sm:text-[13px] font-serif leading-[1.7] line-clamp-3" style={{ color: theme.textSecondary }}>
-                {sakhi?.bhavarth?.[language] || sakhi?.bhavarth?.hi || ''}
- </p>
- </div>
-
-            {/* Expandable Deep Study Accordion (Word Meanings, Quiz & Notes) */}
- <div className="pt-1">
- <button
-                type="button"
-                onClick={() => {
-                  sacredHaptics.lightTap();
-                  setShowDeepStudy(!showDeepStudy);
-                }}
-                className="text-[11px] font-serif font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1 hover:underline cursor-pointer"
-              >
- <span>{showDeepStudy ? '▼' : '►'}</span>
- <span>
-                  {language === 'pb'
-                    ? 'ਵਿਸਤ੍ਰਿਤ ਅਧਿਐਨ (ਸ਼ਬਦਾਰਥ, ਪ੍ਰਸ਼ਨੋਤਰੀ ਤੇ ਡਾਇਰੀ)'
-                    : language === 'en'
-                    ? 'Deep Study (Word Meanings, Quiz & Diary)'
-                    : 'गहन अध्ययन (शब्दार्थ, प्रश्नोत्तरी व चिंतन)'}
- </span>
- </button>
-
- <AnimatePresence>
-                {showDeepStudy && (
- <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    className="overflow-hidden space-y-2 mt-2 pt-2 border-t"
-                    style={{ borderColor: theme.cardBorder }}
-                  >
-                    {/* Word Meanings */}
-                    {Array.isArray(sakhi?.wordMeanings?.[language]) && sakhi.wordMeanings[language].length > 0 && (
- <div className="p-2.5 rounded-xl bg-amber-500/5 border border-amber-500/20 text-xs font-serif">
- <span className="font-bold text-amber-900 dark:text-amber-200 block mb-1">
-                          {language === 'pb' ? 'ਸ਼ਬਦਾਰਥ:' : language === 'en' ? 'Word Meanings:' : 'शब्दार्थ:'}
- </span>
- <div className="flex flex-wrap gap-1.5">
-                          {sakhi.wordMeanings[language].map((wm, idx) => (
- <span key={idx} className="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-amber-500/15">
- <strong>{wm?.word || ''}</strong>: {wm?.meaning || ''}
- </span>
-                          ))}
- </div>
- </div>
-                    )}
-
-                    {/* Quiz & Diary Action Buttons */}
- <div className="flex items-center gap-2 pt-1">
- <button
-                        type="button"
-                        onClick={() => {
-                          sacredHaptics.lightTap();
-                          setShowDailyQuizModal(true);
-                        }}
-                        style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold, color: theme.sacredMaroon }}
-                        className="flex-1 py-1.5 px-2.5 rounded-xl border text-xs font-serif font-bold flex items-center justify-center gap-1 cursor-pointer hover:scale-102 transition"
-                      >
- <HelpCircle className="w-3.5 h-3.5 text-amber-600" />
- <span>{language === 'pb' ? 'ਪ੍ਰਸ਼ਨੋਤਰੀ ਖੇਡੋ' : language === 'en' ? 'Daily Quiz' : 'दैनिक प्रश्नोत्तरी'}</span>
- </button>
- <button
-                        type="button"
-                        onClick={() => {
-                          sacredHaptics.lightTap();
-                          setShowKalChintan(!showKalChintan);
-                        }}
-                        style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold, color: theme.sacredMaroon }}
-                        className="flex-1 py-1.5 px-2.5 rounded-xl border text-xs font-serif font-bold flex items-center justify-center gap-1 cursor-pointer hover:scale-102 transition"
-                      >
- <Edit3 className="w-3.5 h-3.5 text-amber-600" />
- <span>{language === 'pb' ? 'ਚਿੰਤਨ ਡਾਇਰੀ' : language === 'en' ? 'Reflection Diary' : 'चिंतन डायरी'}</span>
- </button>
- </div>
- </motion.div>
-                )}
- </AnimatePresence>
- </div>
- </div>
-
-          {/* Quick Action Buttons: Share & Make Wallpaper + Audio Player */}
- <div className="flex items-center gap-2 pt-2.5 border-t mt-2" style={{ borderColor: theme.cardBorder }}>
- <button
-              type="button"
-              onClick={() => {
-                sacredHaptics.lightTap();
-                setShowCardModal(true);
-              }}
-              style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
-              className="flex-1 min-h-[40px] py-2 px-3 rounded-xl font-serif font-bold text-xs flex items-center justify-center gap-1.5 transition shadow-xs cursor-pointer active:scale-95"
+              className="w-14 h-14 rounded-2xl border-2 flex items-center justify-center shrink-0 shadow-xs"
             >
- <Share2 className="w-3.5 h-3.5" />
- <span>{language === 'pb' ? 'ਸ਼ੇਅਰ ਕਰੋ' : language === 'en' ? 'Share' : 'शेयर'}</span>
- </button>
-
- <button
-              type="button"
-              onClick={handleMakeWallpaper}
-              style={{ borderColor: theme.accentGold, color: theme.sacredMaroon, backgroundColor: theme.stepActiveBg }}
-              className="flex-1 min-h-[40px] py-2 px-3 rounded-xl font-serif font-bold text-xs flex items-center justify-center gap-1.5 border transition shadow-xs cursor-pointer active:scale-95 hover:bg-amber-500/20"
-            >
- <ImageIcon className="w-3.5 h-3.5 text-amber-600" />
- <span>{language === 'pb' ? 'ਵਾਲਪੇਪਰ ਬਣਾਓ' : language === 'en' ? 'Make Wallpaper' : 'वॉलपेपर बनाएं'}</span>
- </button>
-
- <button
-              type="button"
-              onClick={handleToggleSpeech}
-              style={{ borderColor: theme.accentGold, backgroundColor: isSpeaking ? theme.accentGold : theme.cardBg }}
-              className="min-h-[40px] w-10 rounded-xl border flex items-center justify-center transition shadow-xs cursor-pointer active:scale-95 shrink-0"
-              title={isSpeaking ? 'Pause' : 'Listen'}
-              aria-label="Audio Reciter"
-            >
-              {isSpeaking ? <VolumeX className="w-4 h-4 text-white" /> : <Volume2 className="w-4 h-4 text-amber-700 dark:text-amber-300" />}
- </button>
- </div>
- </div>
- </div>
-
-      {/* 3. CONTINUE READING & 4 QUICK DEVOTIONAL TILES */}
- <div className="space-y-3">
-        {/* Continue Reading Strip */}
-        <div
-          onClick={handleResumeReading}
-          style={{
-            background: isDarkMode
-              ? 'linear-gradient(160deg, #271B12 0%, #1E140D 100%)'
-              : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 60%, #F4E2B8 100%)',
-            borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
-          }}
-          className="rounded-2xl border-2 p-3 sm:p-3.5 shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:shadow-md transition group active:scale-[0.99]"
-        >
-          <div className="flex items-center gap-3 min-w-0 flex-1">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-700 text-white flex items-center justify-center shadow-xs shrink-0 group-hover:scale-105 transition-transform">
-              <BookOpen className="w-4.5 h-4.5 text-amber-100" />
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8 text-amber-700 dark:text-amber-300" aria-hidden="true">
+                <path d="M16 5c-2.6 3.8-3.4 7.8 0 12 3.4-4.2 2.6-8.2 0-12z" />
+                <path d="M16 17c-5-1.6-8.8-.2-10.2 3.8 3.8 1.2 7.6-.2 10.2-3.8z" />
+                <path d="M16 17c5-1.6 8.8-.2 10.2 3.8-3.8 1.2-7.6-.2-10.2-3.8z" />
+                <path d="M7.5 24.5c2.5 1.4 5.4 2 8.5 2s6-.6 8.5-2" />
+              </svg>
             </div>
-            <div className="min-w-0 flex-1">
-              <span className="text-[10px] sm:text-[11px] font-serif font-black uppercase tracking-wider block text-amber-800 dark:text-amber-300 truncate leading-[1.6]">
-                {language === 'pb' ? 'ਜਿੱਥੇ ਛੱਡਿਆ ਸੀ ਉੱਥੋਂ ਪੜ੍ਹੋ' : language === 'en' ? 'Continue Reading' : 'जहाँ छोड़ा था वहाँ से पढ़ें'}
+            <div className="min-w-0 space-y-1">
+              <span className="inline-block text-[10px] font-serif font-black px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-900 dark:text-amber-200 border border-amber-500/35 leading-[1.5]">
+                {language === 'pb' ? 'ਸਲੋਟ 1 • ਨਿਤਨੇਮ' : language === 'en' ? 'Slot 1 • Daily Nitnem' : 'स्लॉट 1 • नित्य पाठ'}
               </span>
-              <h4 className="text-xs sm:text-sm font-serif font-black truncate leading-[1.7] py-0.5" style={{ color: theme.sacredMaroon }}>
-                {lastReadState?.title || 'Saheb World'} — {lastReadState?.subtitle || ''}
-              </h4>
+              <h3 className="font-serif font-black text-base sm:text-lg leading-[1.7] py-0.5" style={{ color: theme.sacredMaroon }}>
+                {language === 'pb'
+                  ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ (ਸਲੋਟ 1)'
+                  : language === 'en'
+                  ? 'Satguru Kabir Saheb Nitnem Gutka Saheb (Slot 1)'
+                  : 'सतगुरु कबीर साहेब नितनेम गुटका साहेब (स्लॉट 1)'}
+              </h3>
+              <p className="text-xs font-serif opacity-85 leading-[1.65]" style={{ color: theme.textSecondary }}>
+                {language === 'pb'
+                  ? 'ਬੰਦੀਛੋੜ ਵੰਦਨਾ, ਪ੍ਰਭਾਤ ਪਾਠ, ਮਧਿਆਹਨ, ਸੰਧਿਆ, ਰਾਤਰੀ ਤੇ ਆਰਤੀ'
+                  : language === 'en'
+                  ? 'Bandichhor Vandana, Prabhat, Madhyahan, Sandhya, Ratri & Aarti'
+                  : 'बंदीछोड़ वंदना, प्रभात पाठ, मध्याह्न, संध्या, रात्रि एवं आरती संग्रह'}
+              </p>
             </div>
           </div>
-          <div className="flex items-center gap-1 shrink-0">
-            <span className="text-xs font-serif font-bold text-amber-700 dark:text-amber-300 hidden xs:inline leading-[1.6]">
-              {language === 'pb' ? 'ਜਾਰੀ ਰੱਖੋ' : language === 'en' ? 'Resume' : 'आगे पढ़ें'}
-            </span>
-            <ChevronRight className="w-4 h-4 text-amber-700 dark:text-amber-300 group-hover:translate-x-1 transition-transform" />
-          </div>
-        </div>
 
-        {/* 4 Quick-Access Feature Cards — Royal Sandalwood & Gold + Clean Book/Scroll/Feather Line Icons */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3">
-          {/* Card 1: Nitnem Gutka Saheb (Slot 1) */}
           <button
             type="button"
             onClick={() => {
@@ -1988,121 +1733,155 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
               if (onNavigateView) onNavigateView('nitnem-gutka');
             }}
             style={{
-              background: isDarkMode
-                ? 'linear-gradient(160deg, #241911 0%, #1C130D 100%)'
-                : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 65%, #F4E2B8 100%)',
-              borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
+              background: 'linear-gradient(135deg, #D97706 0%, #B45309 100%)',
+              color: '#FFFDF7',
+              borderColor: '#FDE68A',
             }}
-            className="rounded-2xl border-2 p-3 text-left shadow-xs hover:shadow-md transition-all hover:scale-[1.01] flex flex-col justify-between gap-2 cursor-pointer group active:scale-95 relative overflow-hidden"
+            className="min-h-[44px] px-5 py-2 rounded-2xl border font-serif font-black text-sm flex items-center gap-2 shadow-md hover:brightness-110 active:scale-95 transition cursor-pointer shrink-0 whitespace-nowrap"
           >
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-serif font-black px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-900 dark:text-amber-200 border border-amber-500/35">
-                Slot #1
-              </span>
-              <BookOpen className="w-4 h-4 text-amber-700 dark:text-amber-400" />
-            </div>
-            <div>
-              <h4 className="font-serif font-black text-xs sm:text-sm leading-[1.75] py-0.5 line-clamp-2" style={{ color: theme.sacredMaroon }}>
-                {language === 'pb' ? 'ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ' : language === 'en' ? 'Nitnem Gutka Saheb' : 'नितनेम गुटका साहेब'}
-              </h4>
-              <p className="text-[10px] sm:text-[11px] font-serif text-amber-800/80 dark:text-amber-300/80 leading-[1.6] line-clamp-1 mt-0.5">
-                {language === 'pb' ? 'ਨਿਤਨੇਮ ਤੇ ਪਾਵਨ ਪਾਠ' : language === 'en' ? 'Daily Prayer & Recitations' : 'नित्य पाठ एवं संग्रह'}
-              </p>
-            </div>
+            <Play className="w-4 h-4 fill-current" />
+            <span>{language === 'pb' ? 'ਸ਼ੁਰੂ ਕਰੋ / Start' : language === 'en' ? 'Start Recitation' : 'प्रारंभ करें / Start'}</span>
           </button>
+        </div>
 
-          {/* Card 2: Sri Guru Granth Sahib Vani (Slot 8) */}
+        {/* Featured Cards 2 & 3 side-by-side on sm+ */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {/* Featured Card 2: Sri Guru Granth Sahib Vani (Slot 8) */}
           <button
             type="button"
+            id="featured-card-sggs-slot-8"
             onClick={() => {
               sacredHaptics.lightTap();
               if (onNavigateView) onNavigateView('sggs-kabir-bani');
             }}
             style={{
               background: isDarkMode
-                ? 'linear-gradient(160deg, #241911 0%, #1C130D 100%)'
-                : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 65%, #F4E2B8 100%)',
-              borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
+                ? 'linear-gradient(155deg, #271B12 0%, #1C130D 100%)'
+                : 'linear-gradient(155deg, #FFFDF7 0%, #F9EFD4 60%, #F1DDB0 100%)',
+              borderColor: isDarkMode ? '#C59B27' : '#B47B1B',
             }}
-            className="rounded-2xl border-2 p-3 text-left shadow-xs hover:shadow-md transition-all hover:scale-[1.01] flex flex-col justify-between gap-2 cursor-pointer group active:scale-95 relative overflow-hidden"
+            className="rounded-3xl border-2 p-4 sm:p-5 shadow-md text-left flex items-center gap-3.5 hover:scale-[1.01] active:scale-[0.985] transition cursor-pointer group relative overflow-hidden"
           >
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-serif font-black px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-900 dark:text-amber-200 border border-amber-500/35">
-                Slot #8
+            <div
+              style={{
+                borderColor: isDarkMode ? 'rgba(197, 155, 39, 0.55)' : 'rgba(180, 123, 27, 0.5)',
+                backgroundColor: isDarkMode ? 'rgba(197, 155, 39, 0.14)' : '#FFFDF8',
+              }}
+              className="w-12 h-12 rounded-2xl border-2 flex items-center justify-center shrink-0"
+            >
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="w-7 h-7 text-amber-700 dark:text-amber-300" aria-hidden="true">
+                <path d="M16 5c-2.6 3.8-3.4 7.8 0 12 3.4-4.2 2.6-8.2 0-12z" />
+                <path d="M16 17c-5-1.6-8.8-.2-10.2 3.8 3.8 1.2 7.6-.2 10.2-3.8z" />
+                <path d="M16 17c5-1.6 8.8-.2 10.2 3.8-3.8 1.2-7.6-.2-10.2-3.8z" />
+                <path d="M7.5 24.5c2.5 1.4 5.4 2 8.5 2s6-.6 8.5-2" />
+              </svg>
+            </div>
+            <div className="min-w-0 flex-1 space-y-0.5">
+              <span className="text-[10px] font-serif font-black text-amber-800 dark:text-amber-300 block leading-[1.5]">
+                {language === 'pb' ? 'ਸਲੋਟ 8 • 17 ਰਾਗ' : language === 'en' ? 'Slot 8 • 17 Raags' : 'स्लॉट 8 • 17 राग'}
               </span>
-              <ScrollText className="w-4 h-4 text-amber-700 dark:text-amber-400" />
-            </div>
-            <div>
-              <h4 className="font-serif font-black text-xs sm:text-sm leading-[1.75] py-0.5 line-clamp-2" style={{ color: theme.sacredMaroon }}>
-                {language === 'pb' ? 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਬਾਣੀ' : language === 'en' ? 'SGGS Kabir Vani' : 'श्री गुरु ग्रंथ साहिब वाणी'}
+              <h4 className="font-serif font-black text-sm sm:text-base leading-[1.65]" style={{ color: theme.sacredMaroon }}>
+                {language === 'pb'
+                  ? 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਬਾਣੀ (ਸਲੋਟ 8 — ਸਿਰੀ ਰਾਗ ਅੰਗ 92 ਤੇ 17 ਰਾਗ)'
+                  : language === 'en'
+                  ? 'Sri Guru Granth Sahib Vani (Slot 8 — Sri Raag Ang 92 & 17 Raags)'
+                  : 'श्री गुरु ग्रंथ साहिब वाणी (स्लॉट 8 — श्री राग अंग 92 व 17 राग)'}
               </h4>
-              <p className="text-[10px] sm:text-[11px] font-serif text-amber-800/80 dark:text-amber-300/80 leading-[1.6] line-clamp-1 mt-0.5">
-                {language === 'pb' ? '੧੮ ਰਾਗ • ਅੰਗ ੯੨ ਤੋਂ ੧੩੭੭' : language === 'en' ? '18 Raags • Ang 92-1377' : '18 राग • अंग 92 से 1377'}
-              </p>
             </div>
+            <ChevronRight className="w-5 h-5 text-amber-700 dark:text-amber-300 shrink-0 group-hover:translate-x-1 transition-transform" />
           </button>
 
-          {/* Card 3: Sakhi & Vani Wallpaper Studio */}
-          <button
-            type="button"
-            onClick={() => {
-              sacredHaptics.lightTap();
-              if (onNavigateView) onNavigateView('nature-wallpaper');
-            }}
+          {/* Featured Card 3: Sakhi & Vani Card & Wallpaper Generator (Slots 48 & 55) */}
+          <div
+            id="featured-card-wallpaper-studio"
             style={{
               background: isDarkMode
-                ? 'linear-gradient(160deg, #241911 0%, #1C130D 100%)'
-                : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 65%, #F4E2B8 100%)',
-              borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
+                ? 'linear-gradient(155deg, #271B12 0%, #1C130D 100%)'
+                : 'linear-gradient(155deg, #FFFDF7 0%, #F9EFD4 60%, #F1DDB0 100%)',
+              borderColor: isDarkMode ? '#C59B27' : '#B47B1B',
             }}
-            className="rounded-2xl border-2 p-3 text-left shadow-xs hover:shadow-md transition-all hover:scale-[1.01] flex flex-col justify-between gap-2 cursor-pointer group active:scale-95 relative overflow-hidden"
+            className="rounded-3xl border-2 p-4 sm:p-5 shadow-md flex flex-col justify-between gap-3 relative overflow-hidden"
           >
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-serif font-black px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-900 dark:text-amber-200 border border-amber-500/35">
-                Studio
-              </span>
-              <Feather className="w-4 h-4 text-amber-700 dark:text-amber-400" />
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div
+                style={{
+                  borderColor: isDarkMode ? 'rgba(197, 155, 39, 0.55)' : 'rgba(180, 123, 27, 0.5)',
+                  backgroundColor: isDarkMode ? 'rgba(197, 155, 39, 0.14)' : '#FFFDF8',
+                }}
+                className="w-12 h-12 rounded-2xl border-2 flex items-center justify-center shrink-0"
+              >
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="w-7 h-7 text-amber-700 dark:text-amber-300" aria-hidden="true">
+                  <path d="M16 5c-2.6 3.8-3.4 7.8 0 12 3.4-4.2 2.6-8.2 0-12z" />
+                  <path d="M16 17c-5-1.6-8.8-.2-10.2 3.8 3.8 1.2 7.6-.2 10.2-3.8z" />
+                  <path d="M16 17c5-1.6 8.8-.2 10.2 3.8-3.8 1.2-7.6-.2-10.2-3.8z" />
+                  <path d="M7.5 24.5c2.5 1.4 5.4 2 8.5 2s6-.6 8.5-2" />
+                </svg>
+              </div>
+              <div className="min-w-0 flex-1 space-y-0.5">
+                <span className="text-[10px] font-serif font-black text-amber-800 dark:text-amber-300 block leading-[1.5]">
+                  {language === 'pb' ? 'ਸਲੋਟ 48 ਤੇ 55' : language === 'en' ? 'Slots 48 & 55' : 'स्लॉट 48 व 55'}
+                </span>
+                <h4 className="font-serif font-black text-sm sm:text-base leading-[1.65]" style={{ color: theme.sacredMaroon }}>
+                  {language === 'pb'
+                    ? 'ਸਾਖੀ ਅਤੇ ਬਾਣੀ ਕਾਰਡ ਤੇ ਵਾਲਪੇਪਰ ਜਨਰੇਟਰ (ਸਲੋਟ 48 ਤੇ 55)'
+                    : language === 'en'
+                    ? 'Sakhi & Vani Card & Wallpaper Generator (Slots 48 & 55)'
+                    : 'साखी एवं वाणी कार्ड व वॉलपेपर जनरेटर (स्लॉट 48 व 55)'}
+                </h4>
+              </div>
             </div>
-            <div>
-              <h4 className="font-serif font-black text-xs sm:text-sm leading-[1.75] py-0.5 line-clamp-2" style={{ color: theme.sacredMaroon }}>
-                {language === 'pb' ? 'ਵਾਲਪੇਪਰ ਸਟੂਡੀਓ' : language === 'en' ? 'Wallpaper Studio' : 'वॉलपेपर स्टूडियो'}
-              </h4>
-              <p className="text-[10px] sm:text-[11px] font-serif text-amber-800/80 dark:text-amber-300/80 leading-[1.6] line-clamp-1 mt-0.5">
-                {language === 'pb' ? 'ਕੁਦਰਤ ਤੇ ਬਾਣੀ ਵਾਲਪੇਪਰ' : language === 'en' ? 'Nature & Vani Wallpapers' : 'कुदरत व वाणी वॉलपेपर'}
-              </p>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  sacredHaptics.lightTap();
+                  if (onNavigateView) onNavigateView('vani-card-maker');
+                }}
+                style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
+                className="flex-1 py-1.5 px-3 rounded-xl font-serif font-bold text-xs cursor-pointer hover:opacity-95 active:scale-95 transition whitespace-nowrap"
+              >
+                {language === 'pb' ? 'ਕਾਰਡ ਮੇਕਰ (#48)' : language === 'en' ? 'Card Maker (#48)' : 'कार्ड मेकर (#48)'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  sacredHaptics.lightTap();
+                  if (onNavigateView) onNavigateView('nature-wallpaper');
+                }}
+                style={{ borderColor: theme.accentGold, color: theme.sacredMaroon, backgroundColor: theme.stepActiveBg }}
+                className="flex-1 py-1.5 px-3 rounded-xl border font-serif font-bold text-xs cursor-pointer hover:bg-amber-500/20 active:scale-95 transition whitespace-nowrap"
+              >
+                {language === 'pb' ? 'ਵਾਲਪੇਪਰ (#55)' : language === 'en' ? 'Wallpaper (#55)' : 'वॉलपेपर (#55)'}
+              </button>
             </div>
-          </button>
+          </div>
+        </div>
 
-          {/* Card 4: Sacred Swaroop Gallery (Slot 14) */}
-          <button
-            type="button"
-            onClick={() => {
-              sacredHaptics.lightTap();
-              if (onNavigateView) onNavigateView('divine-darshan');
-            }}
-            style={{
-              background: isDarkMode
-                ? 'linear-gradient(160deg, #241911 0%, #1C130D 100%)'
-                : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 65%, #F4E2B8 100%)',
-              borderColor: isDarkMode ? '#C28A2B' : '#B47B1B',
-            }}
-            className="rounded-2xl border-2 p-3 text-left shadow-xs hover:shadow-md transition-all hover:scale-[1.01] flex flex-col justify-between gap-2 cursor-pointer group active:scale-95 relative overflow-hidden"
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-serif font-black px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-900 dark:text-amber-200 border border-amber-500/35">
-                Slot #14
+        {/* Compact Continue Reading Strip */}
+        <div
+          onClick={handleResumeReading}
+          style={{
+            background: isDarkMode
+              ? 'linear-gradient(160deg, #241911 0%, #1C130D 100%)'
+              : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 60%, #F4E2B8 100%)',
+            borderColor: isDarkMode ? '#C59B27' : '#B47B1B',
+          }}
+          className="rounded-2xl border p-3 shadow-xs flex items-center justify-between gap-3 cursor-pointer hover:shadow-md transition group active:scale-[0.99]"
+        >
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            <div className="w-8 h-8 rounded-xl bg-amber-700 text-white flex items-center justify-center shadow-xs shrink-0">
+              <BookOpen className="w-4 h-4 text-amber-100" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <span className="text-[10px] font-serif font-black uppercase tracking-wider block text-amber-800 dark:text-amber-300 truncate leading-[1.5]">
+                {language === 'pb' ? 'ਜਿੱਥੇ ਛੱਡਿਆ ਸੀ ਉੱਥੋਂ ਪੜ੍ਹੋ' : language === 'en' ? 'Continue Reading' : 'जहाँ छोड़ा था वहाँ से पढ़ें'}
               </span>
-              <Scroll className="w-4 h-4 text-amber-700 dark:text-amber-400" />
-            </div>
-            <div>
-              <h4 className="font-serif font-black text-xs sm:text-sm leading-[1.75] py-0.5 line-clamp-2" style={{ color: theme.sacredMaroon }}>
-                {language === 'pb' ? 'ਦਿਵਯ ਪਾਵਨ ਦਰਸ਼ਨ' : language === 'en' ? 'Sacred Swaroop Gallery' : 'दिव्य स्वरूप गैलरी'}
+              <h4 className="text-xs sm:text-sm font-serif font-black truncate leading-[1.6]" style={{ color: theme.sacredMaroon }}>
+                {lastReadState?.title || 'Saheb World'} — {lastReadState?.subtitle || ''}
               </h4>
-              <p className="text-[10px] sm:text-[11px] font-serif text-amber-800/80 dark:text-amber-300/80 leading-[1.6] line-clamp-1 mt-0.5">
-                {language === 'pb' ? 'ਪਾਵਨ ਦਰਸ਼ਨ ਤੇ ਤੀਰਥ' : language === 'en' ? 'Holy Darshan & Teerth' : 'पावन दर्शन एवं तीर्थ'}
-              </p>
             </div>
-          </button>
+          </div>
+          <ChevronRight className="w-4 h-4 text-amber-700 dark:text-amber-300 group-hover:translate-x-1 transition-transform shrink-0" />
         </div>
       </div>
 
@@ -2127,13 +1906,14 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black font-serif bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/35 shrink-0">
                   Slot #13
  </span>
- <h2 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-base sm:text-lg">
-                  {language === 'pb' ? 'ਦੈਨਿਕ ਪਾਵਨ ਸਾਖੀ (ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਅੰਮ੍ਰਿਤ ਬਚਨ)' : language === 'en' ? 'Daily Pawan Sakhi (Bandichhor Satguru Kabir Saheb Amrit Vachan)' : 'दैनिक पावन साखी (बंदीछोड़ सतगुरु कबीर साहेब का अमृत वचन)'}
+ <h2 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-base sm:text-lg leading-[1.7]">
+                  {language === 'pb'
+                    ? `ਦੈਨਿਕ ਪਾਵਨ ਸਾਖੀ (ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਾ ਅੰਮ੍ਰਿਤ ਵਚਨ) • ਰੋਜ਼ਾਨਾ 12:00 AM स्वतः ਪਰਿਵਰਤਨ • ${sakhi.categoryTitle?.pb || 'ਸਾਧੂ ਕੋ ਅੰਗ'}`
+                    : language === 'en'
+                    ? `Daily Pawan Sakhi (Bandichhor Satguru Kabir Saheb Amrit Vachan) • Auto-updates daily at 12:00 AM • ${sakhi.categoryTitle?.en || 'Sadhu Ko Ang'}`
+                    : `दैनिक पावन साखी (बंदीछोड़ सतगुरु कबीर साहेब का अमृत वचन) • दैनिक 12:00 AM स्वतः परिवर्तन • ${sakhi.categoryTitle?.hi || 'साधु को अंग'}`}
  </h2>
  </div>
- <p className="text-xs font-serif font-bold text-amber-900/80 dark:text-amber-200/80 mt-0.5">
-                {language === 'pb' ? `ਰੋਜ਼ਾਨਾ 12:00 AM स्वतः ਪਰਿਵਰਤਨ • ${sakhi.categoryTitle?.pb || 'ਗੁਰੂ ਪਰਖ ਕੋ ਅੰਗ'}` : language === 'en' ? `Auto-updates daily at 12:00 AM • ${sakhi.categoryTitle?.en || 'Guru Parakh Ko Ang'}` : `दैनिक 12:00 AM स्वतः परिवर्तन • ${sakhi.categoryTitle?.hi || 'गुरु पारख को अंग'}`}
- </p>
  </div>
 
             {/* Interactive Date Navigator for Swadhyay of Any Date (e.g. 1 दिस॰ 2026 | आज) */}
@@ -2307,22 +2087,85 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
  <span className="text-[0.6875rem]">{language === 'hi' ? 'प्रश्नोत्तरी' : language === 'pb' ? 'ਕੁਇਜ਼' : 'Quiz'}</span>
  </button>
 
-              {/* Blessing */}
- <button
-                id="daily-open-blessing-btn"
-                onClick={onOpenBlessing}
-                title={t.blessingBtn}
+              {/* Share Button (merged from Amrit Vani) */}
+              <button
+                type="button"
+                id="daily-share-card-btn"
+                onClick={() => {
+                  sacredHaptics.lightTap();
+                  setShowCardModal(true);
+                }}
                 style={{
-                  backgroundColor: theme.accentGoldLight,
+                  backgroundColor: theme.buttonPrimaryBg,
+                  color: theme.buttonPrimaryText,
+                }}
+                className="px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 transition shadow-xs hover:opacity-95 active:scale-95 cursor-pointer shrink-0"
+              >
+                <Share2 className="w-3.5 h-3.5" />
+                <span className="text-[0.6875rem]">{language === 'pb' ? 'ਸ਼ੇਅਰ' : language === 'en' ? 'Share' : 'शेयर'}</span>
+              </button>
+
+              {/* Make Wallpaper Button (merged from Amrit Vani) */}
+              <button
+                type="button"
+                id="daily-make-wallpaper-btn"
+                onClick={handleMakeWallpaper}
+                style={{
+                  backgroundColor: theme.stepActiveBg,
                   borderColor: theme.accentGold,
                   color: theme.sacredMaroon,
                 }}
-                className="p-1.5 rounded-xl border text-xs font-semibold flex items-center justify-center transition shadow-xs hover:opacity-95 cursor-pointer shrink-0"
+                className="px-2.5 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1 transition shadow-xs hover:scale-105 active:scale-95 cursor-pointer shrink-0"
               >
- <Feather className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
- </button>
+                <ImageIcon className="w-3.5 h-3.5 text-amber-600" />
+                <span className="text-[0.6875rem]">{language === 'pb' ? 'ਵਾਲਪੇਪਰ' : language === 'en' ? 'Wallpaper' : 'वॉलपेपर'}</span>
+              </button>
+
+              {/* Shabadarth / Word Meanings Toggle */}
+              <button
+                type="button"
+                id="daily-shabadarth-toggle-btn"
+                onClick={() => {
+                  sacredHaptics.lightTap();
+                  setShowDeepStudy(!showDeepStudy);
+                }}
+                style={{
+                  backgroundColor: theme.bgSecondary,
+                  borderColor: theme.borderOrnament,
+                  color: theme.sacredMaroon,
+                }}
+                className="px-2.5 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1 transition shadow-xs hover:opacity-95 cursor-pointer shrink-0"
+              >
+                <BookOpen className="w-3.5 h-3.5 text-amber-600" />
+                <span className="text-[0.6875rem]">{language === 'pb' ? 'ਸ਼ਬਦਾਰਥ' : language === 'en' ? 'Meanings' : 'शब्दार्थ'}</span>
+              </button>
  </div>
  </div>
+
+          {/* Expandable Shabadarth (merged from Amrit Vani) */}
+          <AnimatePresence>
+            {showDeepStudy && Array.isArray(sakhi?.wordMeanings?.[language]) && sakhi.wordMeanings[language].length > 0 && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                className="overflow-hidden"
+              >
+                <div className="p-3 rounded-2xl bg-amber-500/8 border border-amber-500/25 text-xs font-serif">
+                  <span className="font-bold text-amber-900 dark:text-amber-200 block mb-1.5">
+                    {language === 'pb' ? 'ਸ਼ਬਦਾਰਥ:' : language === 'en' ? 'Word Meanings:' : 'शब्दार्थ:'}
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {sakhi.wordMeanings[language].map((wm, idx) => (
+                      <span key={idx} className="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-amber-500/20">
+                        <strong>{wm?.word || ''}</strong>: {wm?.meaning || ''}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           {/* Quick Toast notifications */}
           {refreshNotification && (
@@ -2798,18 +2641,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
  </div>
  </div>
 
-      {/* Daily Hukamnama Card (Automatic 12:00 AM change without repetition) — Positioned after Darshan, Gutka & Daily Sakhi Cards */}
- <DailyHukamnamaCard
-        language={lang}
-        onLanguageChange={setLanguage}
-        onOpenFullView={() => {
-          if (onNavigateView) {
-            onNavigateView('hukamnama');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-        }}
-        onOpenWallpaperEngine={onOpenWallpaperWithHukamnama}
-      />
+      {/* Unified Daily Sakhi card above already covers daily rotating vani */}
 
       {/* Compact Today's Vow Check-Pill ("आज का संकल्प") */}
  <div
@@ -2926,7 +2758,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
  <div className="min-w-0">
  <div className="flex items-center gap-2 flex-wrap">
  <h3 className="text-lg sm:text-xl font-black font-serif tracking-tight leading-[1.7] py-0.5" style={{ color: theme.sacredMaroon }}>
-                  {language === 'pb' ? 'ਸਾਹੇਬ ਵਰਲਡ ਸਮੁੱਚੇ ਪਾਵਨ ਫੀਚਰਸ ਤੇ ਗ੍ਰੰਥਾਵਲੀ' : language === 'en' ? 'Saheb World Sacred Granths & Features' : 'साहेब वर्ल्ड समग्र ग्रन्थालय एवं समस्त फीचर्स'}
+                  {language === 'pb' ? 'ਸਲੋਟ 1 ਤੋਂ 60 (Slot 1–60)' : language === 'en' ? 'Slots 1 to 60 (Slot 1–60)' : 'स्लॉट 1 से 60 (Slot 1–60)'}
  </h3>
  <span
    style={{
@@ -3050,55 +2882,25 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
  </div>
         ) : (
  <div className="space-y-5">
-            {/* Search & Category Filter Toolbar */}
+            {/* Category Filter Toolbar (Search is unified in the single top search bar) */}
  <div className="space-y-3">
- <div className="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
- <div className="relative flex-1">
- <Search
-                    className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 opacity-60 pointer-events-none"
-                    style={{ color: theme.textSecondary }}
-                  />
- <input
-                    id="dashboard-cards-search-input"
-                    type="text"
-                    value={dashboardCardSearch}
-                    onChange={(e) => setDashboardCardSearch(e.target.value)}
-                    placeholder={
-                      language === 'pb'
-                        ? 'ਪਾਵਨ ਗ੍ਰੰਥਾਂ ਤੇ ਸਾਧਨਾ ਕਾਰਡਾਂ ਵਿੱਚੋਂ ਖੋਜੋ (ਜਿਵੇਂ: ਬੀਜਕ, ਕਾਰਡ ਮੇਕਰ, ਸੰਕਲਪ, #55)...'
-                        : language === 'en'
-                        ? 'Search all scriptures & sadhana cards (e.g., Bijak, Card Maker, Sankalp, #55)...'
-                        : 'समस्त पावन ग्रन्थों व साधना कार्ड्स में खोजें (जैसे: बीजक, कार्ड मेकर, संकल्प, #55)...'
-                    }
-                    style={{
-                      backgroundColor: theme.bgSecondary,
-                      borderColor: theme.cardBorder,
-                      color: theme.textPrimary,
-                    }}
-                    className="w-full min-h-[44px] pl-10 pr-10 py-2 rounded-xl border text-xs sm:text-sm font-serif outline-none focus:ring-2 focus:ring-amber-500/40"
-                  />
-                  {dashboardCardSearch && (
- <button
-                      type="button"
-                      onClick={() => setDashboardCardSearch('')}
-                      aria-label={language === 'pb' ? 'ਖੋਜ ਸਾਫ਼ ਕਰੋ' : language === 'en' ? 'Clear search' : 'खोज साफ़ करें'}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg hover:bg-black/10 dark:hover:bg-white/10 cursor-pointer"
-                    >
- <X className="w-3.5 h-3.5" />
- </button>
-                  )}
- </div>
-
- <div
-                  className="text-xs font-semibold font-serif tabular-nums whitespace-nowrap shrink-0 self-end sm:self-center px-1"
-                  style={{ color: theme.textSecondary }}
-                >
+ <div className="flex items-center justify-between gap-2">
+ <span className="text-xs font-semibold font-serif tabular-nums whitespace-nowrap" style={{ color: theme.textSecondary }}>
                   {language === 'pb'
                     ? `ਦਿੱਖ ਰਹੇ ਕਾਰਡ: ${filteredDashboardCards.length} / ${ALL_DASHBOARD_CARDS.length}`
                     : language === 'en'
                     ? `Showing ${filteredDashboardCards.length} / ${ALL_DASHBOARD_CARDS.length} cards`
                     : `प्रदर्शित कार्ड्स: ${filteredDashboardCards.length} / ${ALL_DASHBOARD_CARDS.length}`}
- </div>
+ </span>
+                {globalSearchInput && (
+                  <button
+                    type="button"
+                    onClick={() => setGlobalSearchInput('')}
+                    className="text-xs font-serif font-bold text-amber-800 dark:text-amber-300 hover:underline cursor-pointer"
+                  >
+                    {language === 'pb' ? 'ਖੋਜ ਸਾਫ਼ ਕਰੋ' : language === 'en' ? 'Clear search' : 'खोज साफ़ करें'}
+                  </button>
+                )}
  </div>
 
               {/* Category Filter Pills (All 1-60, Nitnem & Aarti, SGGS Vani, Sakhi & Bijak, Bhajan & Shabad, Bookmarked) */}
@@ -3151,7 +2953,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
                   type="button"
                   onClick={() => {
                     sacredHaptics.lightTap();
-                    setDashboardCardSearch('');
+                    setGlobalSearchInput('');
                     setActiveDirectoryFilter('all');
                   }}
                   style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
@@ -3161,8 +2963,8 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
  </button>
  </div>
             ) : (
-              /* Clean 60 Slots Responsive Grid */
- <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 animate-fadeIn">
+              /* Neat Symmetrical 4-Column Square Grid for Slots 1–60 */
+ <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 animate-fadeIn">
                 {filteredDashboardCards.map((card) => renderSlotCard(card))}
  </div>
             )}
@@ -3184,29 +2986,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
         }}
       />
 
-      {/* ========================================================================= */}
-      {/* SACRED DEDICATION FOOTER: ॥ साहेब बंदगी साहेब ॥ & Subtle Version Text     */}
-      {/* ========================================================================= */}
- <div
-        id="home-sacred-devotional-footer"
-        style={{ borderColor: theme.cardBorder }}
-        className="py-6 sm:py-8 text-center space-y-2 select-none border-t mt-4"
-      >
- <SahebBandagiFooter language={language} size="md" color={theme.sacredMaroon} />
- <div className="pt-1 flex items-center justify-center gap-2">
- <span
-            id="home-version-label"
-            data-admin-version-trigger="true"
-            onClick={handleHomeVersionTap}
-            style={{ color: theme.textMuted, touchAction: 'manipulation' }}
-            className="text-[10px] font-mono opacity-50 hover:opacity-90 transition select-none cursor-pointer px-2 py-1 leading-none"
-            title="v1.0.0"
-            aria-label="Version 1.0.0"
-          >
-            v1.0.0
- </span>
- </div>
- </div>
+      {/* Single v1.0.0 & Saheb Bandagi footer is rendered once inside Layout.tsx bottom bar */}
 
       {/* SAKHI CATEGORIES EXPLORATION MODAL */}
       {showCategorySelector && typeof document !== 'undefined' && createPortal(
