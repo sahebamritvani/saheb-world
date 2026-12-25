@@ -2273,26 +2273,31 @@ export const Layout: React.FC<LayoutProps> = ({
             : 'pt-0 pb-[36px] flex flex-col flex-1 w-full min-h-screen'
         }
       >
-      {/* Fullscreen Compact Top Return Bar - Solid z-[210] bar with dead-center Satyanaam */}
+      {/* Fullscreen Compact Top Return Bar - 3-column grid keeps Satyanaam centered with zero overlap */}
       {isFullscreen && (
- <div
+        <div
           id="fullscreen-top-return-bar"
           style={{
             backgroundColor: isDarkMode ? '#1E150F' : '#FDF8EE',
             borderColor: '#D97706',
           }}
-          className="fixed top-0 inset-x-0 z-[210] h-[52px] border-b px-2.5 sm:px-4 flex items-center justify-center shadow-md select-none w-full overflow-hidden print:hidden"
+          className="fixed top-0 inset-x-0 z-[210] h-[52px] border-b px-2 sm:px-4 grid grid-cols-[minmax(8px,1fr)_auto_minmax(8px,1fr)] items-center gap-1.5 sm:gap-3 shadow-md select-none w-full overflow-hidden print:hidden"
         >
- <div className="flex items-center justify-center min-w-0 px-16 overflow-hidden">
- <SatyanaamBanner
+          {/* Left balancing column */}
+          <div className="min-w-0" aria-hidden="true" />
+
+          {/* Single Centered ॥ सत्यनाम ॥ */}
+          <div className="flex items-center justify-center min-w-0 shrink-0 px-1">
+            <SatyanaamBanner
               language={language}
               size="xs"
               color={isDarkMode ? '#FDE68A' : '#6B1D1D'}
             />
- </div>
+          </div>
 
- <div className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 flex items-center gap-1 sm:gap-1.5 shrink-0">
- <button
+          {/* Right Action Cluster — cleanly aligned right, never overlapping Satyanaam */}
+          <div className="justify-self-end flex items-center gap-1 sm:gap-1.5 min-w-0">
+            <button
               type="button"
               onClick={handleShareApp}
               style={{
@@ -2300,13 +2305,13 @@ export const Layout: React.FC<LayoutProps> = ({
                 backgroundColor: theme.cardBg,
                 color: theme.sacredMaroon,
               }}
-              className="hidden sm:flex w-8 h-8 rounded-full border items-center justify-center shadow-2xs hover:scale-105 active:scale-95 transition cursor-pointer shrink-0"
+              className="hidden md:flex w-8 h-8 rounded-full border items-center justify-center shadow-2xs hover:scale-105 active:scale-95 transition cursor-pointer shrink-0"
               title={language === 'pb' ? 'ਐਪ ਸ਼ੇਅਰ ਕਰੋ' : language === 'en' ? 'Share App' : 'ऐप शेयर करें'}
               aria-label="Share App"
             >
- <Share2 className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
- </button>
- <button
+              <Share2 className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
+            </button>
+            <button
               type="button"
               onClick={() => {
                 sacredHaptics.lightTap();
@@ -2317,33 +2322,40 @@ export const Layout: React.FC<LayoutProps> = ({
                 backgroundColor: theme.cardBg,
                 color: theme.sacredMaroon,
               }}
-              className="hidden sm:flex w-8 h-8 rounded-full border items-center justify-center shadow-2xs hover:scale-105 active:scale-95 transition cursor-pointer shrink-0"
+              className="hidden md:flex w-8 h-8 rounded-full border items-center justify-center shadow-2xs hover:scale-105 active:scale-95 transition cursor-pointer shrink-0"
               title={language === 'pb' ? 'ਸਾਧਕ ਪ੍ਰੋਫ਼ਾਈਲ ਤੇ ਕਲਾਉਡ ਸਿੰਕ' : language === 'en' ? 'Seeker Profile & Cloud Sync' : 'साधक प्रोफ़ाइल व क्लाउड सिंक'}
               aria-label="Seeker Profile"
             >
- <UserCheck className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
- </button>
- <button
+              <UserCheck className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
+            </button>
+            <button
               type="button"
               onClick={exitAppFullscreen}
               style={{
                 backgroundColor: theme.buttonPrimaryBg,
                 color: theme.buttonPrimaryText,
               }}
-              className="min-h-[36px] sm:min-h-[38px] px-2.5 sm:px-3.5 py-1 rounded-xl font-bold font-serif text-[11px] sm:text-xs flex items-center gap-1.5 shadow-sm hover:opacity-95 active:scale-95 transition cursor-pointer whitespace-nowrap shrink-0"
+              className="min-h-[34px] sm:min-h-[36px] px-2 sm:px-3 py-1 rounded-xl font-bold font-serif text-[10px] sm:text-xs flex items-center gap-1 sm:gap-1.5 shadow-sm hover:opacity-95 active:scale-95 transition cursor-pointer whitespace-nowrap shrink-0"
               aria-label="Exit Full Screen and Return"
             >
- <Minimize2 className="w-3.5 h-3.5 shrink-0" />
- <span>
+              <Minimize2 className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden sm:inline">
                 {language === 'pb'
                   ? 'ਆਮ ਸਕ੍ਰੀਨ (ਵਾਪਸ ਆਓ)'
                   : language === 'en'
                   ? 'Normal Screen (Return)'
                   : 'सामान्य स्क्रीन (वापस आएँ)'}
- </span>
- </button>
- </div>
- </div>
+              </span>
+              <span className="sm:hidden">
+                {language === 'pb'
+                  ? 'ਆਮ ਸਕ੍ਰੀਨ'
+                  : language === 'en'
+                  ? 'Normal'
+                  : 'सामान्य स्क्रीन'}
+              </span>
+            </button>
+          </div>
+        </div>
       )}
 
       {/* Single Sticky Top Movable Settings Bar — Home screen only (Font Size, Theme Toggle, Single Language Selector) */}
@@ -4305,23 +4317,50 @@ export const Layout: React.FC<LayoutProps> = ({
           borderColor: '#D97706',
           color: isDarkMode ? '#FDE68A' : '#6B1D1D',
         }}
-        className="fixed bottom-0 inset-x-0 z-[210] h-[36px] border-t flex items-center justify-between px-3 select-none print:hidden shadow-xs"
+        className="fixed bottom-0 inset-x-0 z-[210] h-[36px] border-t grid grid-cols-[auto_1fr_auto] items-center gap-2 px-3 select-none print:hidden shadow-xs"
       >
  <span
           id="sticky-bar-version-label"
           data-admin-version-trigger="true"
           onClick={handleVersionFooterTap}
           style={{ touchAction: 'manipulation' }}
-          className="text-[10px] font-mono opacity-50 hover:opacity-80 transition select-none cursor-pointer px-1.5 py-1 leading-none shrink-0"
+          className="text-[10px] font-mono opacity-55 hover:opacity-85 transition select-none cursor-pointer px-1.5 py-1 leading-none shrink-0"
           title="v1.0.0"
           aria-label="Version 1.0.0"
         >
           v1.0.0
  </span>
- <div className="flex-1 flex justify-center">
- <SahebBandagiFooter language={language} size="sm" color={isDarkMode ? '#FDE68A' : '#6B1D1D'} />
+ <div className="flex items-center justify-center min-w-0 overflow-hidden">
+   <div className="hidden md:flex items-center justify-center gap-2 whitespace-nowrap">
+     <SahebBandagiFooter
+       language={language}
+       size="xs"
+       color={isDarkMode ? '#FDE68A' : '#6B1D1D'}
+       text={
+         language === 'pb'
+           ? '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥ • ॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥ • ॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥'
+           : language === 'en'
+           ? '॥ Saheb Bandagi Saheb ॥ • ॥ Saheb Bandagi Saheb ॥ • ॥ Saheb Bandagi Saheb ॥'
+           : '॥ साहेब बंदगी साहेब ॥ • ॥ साहेब बंदगी साहेब ॥ • ॥ साहेब बंदगी साहेब ॥'
+       }
+     />
+   </div>
+   <div className="flex md:hidden items-center justify-center min-w-0">
+     <SahebBandagiFooter
+       language={language}
+       size="xs"
+       color={isDarkMode ? '#FDE68A' : '#6B1D1D'}
+       text={
+         language === 'pb'
+           ? '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥ (3x)'
+           : language === 'en'
+           ? '॥ Saheb Bandagi Saheb ॥ (3x)'
+           : '॥ साहेब बंदगी साहेब ॥ (3x)'
+       }
+     />
+   </div>
  </div>
- <div className="w-10 shrink-0" />
+ <div className="w-8 sm:w-10 shrink-0" aria-hidden="true" />
  </div>
  </StyledAppContainer>
   );

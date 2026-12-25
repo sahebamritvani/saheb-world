@@ -623,7 +623,7 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
   }
 
   return (
- <div className={`w-full max-w-5xl mx-auto pb-4 transition-all duration-300 ${className}`}>
+ <div className={`w-full max-w-5xl mx-auto pb-36 transition-all duration-300 ${className}`}>
       {headerBar}
 
       {/* =========================================================================

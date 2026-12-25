@@ -2802,12 +2802,12 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
       style={{ overflowAnchor: 'none' }}
       className={`overflow-y-auto overscroll-y-auto touch-pan-y transition-colors duration-300 ${currentThemeStyle.wrapperBg} ${
         isZenMode && viewMode === 'reading'
-          ? 'w-full min-h-[calc(100dvh-120px)] p-0 pb-6 bg-[#FDF8EE] dark:bg-[#14100C]'
+          ? 'w-full min-h-[calc(100dvh-120px)] p-0 pb-36 bg-[#FDF8EE] dark:bg-[#14100C]'
           : isFullscreen
-          ? 'fixed top-[52px] inset-x-0 bottom-[36px] z-40 overflow-y-auto p-0 pb-14'
+          ? 'fixed top-[52px] inset-x-0 bottom-[36px] z-40 overflow-y-auto p-0 pb-36'
           : viewMode === 'reading'
-          ? 'w-full p-0 pb-6 sm:pb-8'
-          : 'rounded-3xl p-3 sm:p-6 pb-8'
+          ? 'w-full p-0 pb-36'
+          : 'rounded-3xl p-3 sm:p-6 pb-36'
       }`}
     >
       {/* Compact quick actions inside fixed top bar */}
@@ -4292,10 +4292,10 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                 >
  <div className={`${
                     isZenMode
-                      ? 'max-w-3xl mx-auto space-y-4 pb-6 pt-3 sm:pt-4 px-3 sm:px-6'
-                      : isPureVaniMode
-                      ? 'max-w-3xl mx-auto space-y-5 pb-24 pt-3 sm:pt-4 px-3 sm:px-6'
-                      : 'space-y-5 pb-6 pt-3 sm:pt-4 px-3 sm:px-4'
+                      ? 'max-w-3xl mx-auto space-y-4 pb-36 pt-16 sm:pt-20 px-3 sm:px-6'
+                      : isPureVaniMode || isAutoPlaying || isFullscreen
+                      ? 'max-w-3xl mx-auto space-y-5 pb-36 pt-24 px-3 sm:px-6'
+                      : 'space-y-5 pb-36 pt-6 sm:pt-8 px-3 sm:px-4'
                   }`}>
                     {/* Top Sacred Section Header Card */}
                     {isZenMode ? (
@@ -4881,83 +4881,6 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
  <p style={{ color: theme.textPrimary }} className="text-sm sm:text-base font-serif font-bold leading-relaxed">
                           {currentSection.lifeMessage[language] || currentSection.lifeMessage.hi}
  </p>
- </div>
-                    )}
-
-                    {/* Compact Inline Page Number + Prev/Next Path Switcher directly ABOVE "अगला उप-अध्याय" */}
-                    {!isPureVaniMode && versesList.length > 0 && (
- <div
-                        id="nitnem-inline-page-path-nav"
-                        style={{
-                          backgroundColor: theme.cardBg,
-                          borderColor: theme.accentGold,
-                          color: theme.textPrimary,
-                        }}
-                        className="mt-4 mb-3 p-2.5 sm:p-3 rounded-2xl border shadow-sm flex items-center justify-between gap-2"
-                      >
- <button
-                          type="button"
-                          onClick={handlePrevSection}
-                          disabled={currentOverallIndex <= 0}
-                          style={
-                            currentOverallIndex > 0
-                              ? {
-                                  backgroundColor: theme.bgSecondary,
-                                  borderColor: theme.accentGold,
-                                  color: theme.sacredMaroon,
-                                }
-                              : undefined
-                          }
-                          className={`min-h-[40px] flex items-center justify-center gap-1 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold font-serif transition cursor-pointer shrink-0 whitespace-nowrap ${
-                            currentOverallIndex <= 0
-                              ? 'opacity-35 cursor-not-allowed bg-gray-100 dark:bg-zinc-800 text-gray-400'
-                              : 'border hover:opacity-90 active:scale-95 shadow-2xs'
-                          }`}
-                        >
- <ChevronLeft size={15} />
- <span>{rt.prevPath || 'पिछला पाठ'}</span>
- </button>
-
- <div className="text-center min-w-0 flex-1 px-1">
- <span
-                            style={{ color: theme.accentGold }}
-                            className="text-[11px] font-mono font-black tracking-wide block truncate"
-                          >
-                            {language === 'pb'
-                              ? `ਪੰਨਾ ${Math.max(0, currentOverallIndex) + 1} / ${canonicalSections.length}`
-                              : language === 'en'
-                              ? `Page ${Math.max(0, currentOverallIndex) + 1} / ${canonicalSections.length}`
-                              : `पन्ना ${Math.max(0, currentOverallIndex) + 1} / ${canonicalSections.length}`}
- </span>
- <p
-                            style={{ color: theme.textPrimary }}
-                            className="text-[11px] sm:text-xs font-serif font-bold truncate"
-                          >
-                            {currentSection?.title?.[language] || currentSection?.title?.hi || ''}
- </p>
- </div>
-
- <button
-                          type="button"
-                          onClick={handleNextSection}
-                          disabled={currentOverallIndex >= canonicalSections.length - 1}
-                          style={
-                            currentOverallIndex < canonicalSections.length - 1
-                              ? {
-                                  backgroundColor: theme.buttonPrimaryBg,
-                                  color: theme.buttonPrimaryText,
-                                }
-                              : undefined
-                          }
-                          className={`min-h-[40px] flex items-center justify-center gap-1 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold font-serif transition cursor-pointer shrink-0 whitespace-nowrap ${
-                            currentOverallIndex >= canonicalSections.length - 1
-                              ? 'opacity-35 cursor-not-allowed bg-gray-100 dark:bg-zinc-800 text-gray-400'
-                              : 'hover:opacity-95 active:scale-95 shadow-xs'
-                          }`}
-                        >
- <span>{rt?.nextPath || 'अगला पाठ'}</span>
- <ChevronRight size={15} />
- </button>
  </div>
                     )}
 

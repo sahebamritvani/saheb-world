@@ -909,7 +909,9 @@ export const PothiFlipBook: React.FC<PothiFlipBookProps> = ({
         ref={scrollAreaRef}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="flex-1 w-full overflow-y-auto px-3 sm:px-6 py-4 bg-amber-50/20 dark:bg-zinc-950 flex flex-col justify-between"
+        className={`flex-1 w-full overflow-y-auto px-3 sm:px-6 ${
+          isFullscreen ? 'pt-24 pb-36' : 'pt-8 pb-36'
+        } bg-amber-50/20 dark:bg-zinc-950 flex flex-col justify-between`}
       >
  <PothiErrorBoundary fallback={Fallback3DView}>
  <div className="w-full max-w-3xl sm:max-w-4xl mx-auto my-auto space-y-4">

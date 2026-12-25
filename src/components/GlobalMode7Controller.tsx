@@ -46,28 +46,28 @@ function measureTopBarOffset(isFullscreen: boolean): number {
   const masterHeader = document.getElementById('master-screen-header-stack');
   if (isHeaderElementVisible(masterHeader)) {
     const r = masterHeader.getBoundingClientRect();
-    return Math.max(isFullscreen ? 8 : 40, Math.min(220, Math.round(r.bottom) + 4));
+    return Math.max(isFullscreen ? 12 : 44, Math.min(240, Math.round(r.bottom) + 10));
   }
 
   const fullscreenBar = document.getElementById('fullscreen-top-return-bar');
   if (isHeaderElementVisible(fullscreenBar)) {
     const r = fullscreenBar.getBoundingClientRect();
-    return Math.max(8, Math.min(180, Math.round(r.bottom) + 6));
+    return Math.max(12, Math.min(200, Math.round(r.bottom) + 10));
   }
 
   const homeHeader = document.getElementById('sacred-home-header-stack');
   if (isHeaderElementVisible(homeHeader)) {
     const r = homeHeader.getBoundingClientRect();
-    return Math.max(40, Math.min(220, Math.round(r.bottom) + 4));
+    return Math.max(44, Math.min(240, Math.round(r.bottom) + 10));
   }
 
   const stickyTopBar = document.getElementById('universal-sacred-sticky-top-bar');
   if (isHeaderElementVisible(stickyTopBar)) {
     const r = stickyTopBar.getBoundingClientRect();
-    return Math.max(40, Math.min(160, Math.round(r.bottom) + 4));
+    return Math.max(44, Math.min(180, Math.round(r.bottom) + 10));
   }
 
-  return isFullscreen ? 56 : 40;
+  return isFullscreen ? 62 : 48;
 }
 
 export const GlobalMode7Controller: React.FC<GlobalMode7ControllerProps> = ({
