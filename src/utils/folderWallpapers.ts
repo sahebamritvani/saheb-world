@@ -6,6 +6,7 @@ export type SacredFolderCategory =
   | 'styles'
   | 'nature'
   | 'mandala'
+  | 'geometric'
   | 'garden'
   | 'lok';
 
@@ -17,7 +18,7 @@ export interface FolderWallpaperItem {
   protectSwaroop: boolean;
 }
 
-export const SEVEN_SACRED_CATEGORIES: {
+export const EIGHT_SACRED_CATEGORIES: {
   id: SacredFolderCategory;
   folder: string;
   icon: string;
@@ -74,6 +75,16 @@ export const SEVEN_SACRED_CATEGORIES: {
     },
   },
   {
+    id: 'geometric',
+    folder: 'geometric',
+    icon: '✨',
+    title: {
+      hi: 'दिव्य ज्यामितीय पैटर्न',
+      pb: 'ਦਿਵਯ ਜਿਆਮਿਤੀ ਪੈਟਰਨ',
+      en: 'Sacred Geometric Patterns',
+    },
+  },
+  {
     id: 'garden',
     folder: 'garden',
     icon: '🌸',
@@ -95,6 +106,9 @@ export const SEVEN_SACRED_CATEGORIES: {
   },
 ];
 
+// Alias for backwards compatibility
+export const SEVEN_SACRED_CATEGORIES = EIGHT_SACRED_CATEGORIES;
+
 const rawGlob = import.meta.glob('/public/images/**/*.{webp,png,jpg,jpeg}', {
   eager: true,
   query: '?url',
@@ -111,7 +125,7 @@ export function getDiscoveredFolderWallpapers(): FolderWallpaperItem[] {
     .forEach((fullPath) => {
       if (fullPath.includes('charo_yug_sahebji.webp')) return;
 
-      const matchedCat = SEVEN_SACRED_CATEGORIES.find((cat) =>
+      const matchedCat = EIGHT_SACRED_CATEGORIES.find((cat) =>
         fullPath.includes(`/public/images/${cat.folder}/`)
       );
       if (!matchedCat) return;
