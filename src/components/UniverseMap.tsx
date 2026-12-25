@@ -26,6 +26,7 @@ import { Language, SACRED_BRANDING } from '../types';
 import { translations } from '../data/translations';
 import { useAppTheme } from '../theme/ThemeContext';
 import { sacredHaptics } from '../services/haptics';
+import { getDiscoveredFolderWallpapers } from '../utils/folderWallpapers';
 
 interface UniverseMapProps {
   language: Language;
@@ -584,6 +585,11 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
     setJourneyActive(false);
   };
 
+  const anamiBrahmandImages = useMemo(
+    () => getDiscoveredFolderWallpapers().filter((item) => item.category === 'anami_brahmand'),
+    []
+  );
+
   return (
  <div className="space-y-4 sm:space-y-6 pb-16 max-w-5xl mx-auto px-3 sm:px-6 py-2 sm:py-4 relative z-10 pointer-events-auto">
       {/* Top Banner */}
@@ -624,6 +630,46 @@ export const UniverseMap: React.FC<UniverseMapProps> = ({ language, onClose }) =
  </div>
  </div>
  </div>
+
+      {/* Auto-linked anami_brahmand Sacred Darshan — ZERO text overlapping sacred images */}
+      {anamiBrahmandImages.length > 0 && (
+        <div
+          id="slot-45-anami-brahmand-darshan"
+          style={{ borderColor: theme.accentGold, backgroundColor: '#FAF1DC' }}
+          className="rounded-3xl border-2 p-3 sm:p-4 shadow-md"
+        >
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {anamiBrahmandImages.map((img) => (
+              <figure
+                key={img.id}
+                style={{ border: '3px double #C59B27', backgroundColor: '#FAF1DC' }}
+                className="rounded-2xl overflow-hidden shadow-sm flex flex-col"
+              >
+                <div className="relative bg-[#F5E8C7] overflow-hidden">
+                  <img
+                    src={img.imgSrc}
+                    alt={img.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full max-h-[280px] object-contain mx-auto block"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none h-8 w-full absolute bottom-0 inset-x-0"
+                    style={{
+                      background:
+                        'linear-gradient(to bottom, rgba(250, 241, 220, 0) 0%, #FAF1DC 100%)',
+                    }}
+                  />
+                </div>
+                <figcaption className="px-3 pb-2.5 pt-1 text-center text-xs font-serif font-bold text-[#6B1D1D]">
+                  {img.title}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Header Section */}
  <div className="text-center space-y-2">

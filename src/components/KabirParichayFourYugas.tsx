@@ -536,8 +536,45 @@ export const KabirParichayFourYugas: React.FC<KabirParichayFourYugasProps> = ({
           backgroundColor: theme.cardBg,
           borderColor: theme.accentGold 
         }}
-        className="rounded-3xl border-2 shadow-xl p-5 sm:p-7 relative overflow-hidden"
+        className="rounded-3xl border-2 shadow-xl p-5 sm:p-7 relative overflow-hidden space-y-5"
       >
+        {/* Clean Unobstructed Charo Yug Darshan — ZERO text overlapping the sacred image */}
+        <figure
+          id="slot-38-charo-yug-darshan"
+          style={{ border: '3px double #C59B27', backgroundColor: '#FAF1DC' }}
+          className="rounded-2xl overflow-hidden shadow-md max-w-3xl mx-auto"
+        >
+          <div className="relative bg-[#4A120A] overflow-hidden">
+            <img
+              src="/images/satguru/Charoyug_01.webp"
+              alt={
+                language === 'pb'
+                  ? 'ਚਾਰੋਂ ਯੁਗ — ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਿਵਯ ਦਰਸ਼ਨ'
+                  : language === 'en'
+                  ? 'Charo Yug — Satguru Kabir Saheb Sacred Darshan'
+                  : 'चारों युग — सतगुरु कबीर साहेब दिव्य दर्शन'
+              }
+              loading="lazy"
+              decoding="async"
+              className="w-full max-h-[380px] object-contain mx-auto block"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none h-8 w-full absolute bottom-0 inset-x-0"
+              style={{
+                background: 'linear-gradient(to bottom, rgba(250, 241, 220, 0) 0%, #FAF1DC 100%)',
+              }}
+            />
+          </div>
+          <figcaption className="px-4 py-2 text-center text-xs sm:text-sm font-serif font-black text-[#6B1D1D]">
+            {language === 'pb'
+              ? '॥ ਸਤਯਨਾਮ ॥ ਚਾਰੇ ਯੁਗਾਂ ਦੇ ਪਾਵਨ ਸਰੂਪ — ਸਤਸੁਕ੍ਰਿਤ, ਮੁਨੀਂਦਰ, ਕਰੁਣਾਮਯ ਤੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ'
+              : language === 'en'
+              ? '॥ Satyanaam ॥ Sacred Forms Across Four Yugas — Sat Sukrit, Munindra, Karunamay & Satguru Kabir Saheb'
+              : '॥ सत्यनाम ॥ चारों युगों के पावन स्वरूप — सतसुकृत, मुनीन्द्र, करुणामय एवं सतगुरु कबीर साहेब'}
+          </figcaption>
+        </figure>
+
  <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
  <div className="space-y-1.5 max-w-2xl">
  <div className="flex items-center gap-2">

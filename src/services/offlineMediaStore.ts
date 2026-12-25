@@ -66,7 +66,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'charo_yug_sahebji_01',
-    url: '/images/charo_yug_sahebji_01.webp',
+    url: '/images/satguru/Charoyug_01.webp',
     title: {
       hi: 'चारों युगों में साहेब जी के पावन दर्शन',
       pb: 'ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਸਾਹੇਬ ਜੀ ਦੇ ਪਾਵਨ ਦਰਸ਼ਨ',
@@ -81,7 +81,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-satguru-02',
-    url: '/images/Satguru_ji_02.webp',
+    url: '/images/satguru/Satguru ji_02.webp',
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन २ — करुणा एवं भक्ति स्वरूप',
       pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੨ — ਕਰੁਣਾ ਤੇ ਭਗਤੀ ਸਰੂਪ',
@@ -96,7 +96,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-satguru-03',
-    url: '/images/Satguru_ji_03.webp',
+    url: '/images/satguru/Satguru ji_03.webp',
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन ३ — परम पावन स्वरूप झांकी',
       pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੩ — ਪਰਮ ਪਾਵਨ ਸਰੂਪ ਝਾਕੀ',
@@ -111,7 +111,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-satguru-04',
-    url: '/images/Satguruji_04.webp',
+    url: '/images/satguru/Satguruji_04.webp',
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन ४ — अनंत ज्ञान एवं ध्यान स्वरूप',
       pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੪ — ਅਨੰਤ ਗਿਆਨ ਤੇ ਧਿਆਨ ਸਰੂਪ',
@@ -126,7 +126,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-satguru-05',
-    url: '/images/Satguru_ji_05.webp',
+    url: '/images/satguru/Satguru ji_05.webp',
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन ५ — पावन साधना कक्ष झांकी',
       pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ ੫ — ਪਾਵਨ ਸਾਧਨਾ ਕਕਸ਼ ਝਾਕੀ',
@@ -276,7 +276,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-ulta-variksh',
-    url: '/images/Ulta_variksh.webp',
+    url: '/images/nature/Ulta_variksh.webp',
     title: {
       hi: 'उल्टा वृक्ष — सतगुरु कबीर साहेब मूल सिद्धांत चित्रण',
       pb: 'ਉਲਟਾ ਰੁੱਖ — ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਮੂਲ ਸਿਧਾਂਤ ਚਿੱਤਰਣ',
@@ -351,7 +351,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-sahebji-26',
-    url: '/images/Sahebji_26.webp',
+    url: '/images/satguru/Sahebji_26.webp',
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दिव्य स्वरूप',
       pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਿਵਯ ਸਰੂਪ',
@@ -366,7 +366,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-mansarovar-white-swan',
-    url: '/images/Mansarovar_White_Swan.webp',
+    url: '/images/styles/Mansarovar_&_White_Swan.webp',
     title: {
       hi: 'मानसरोवर एवं श्वेत हंस — सुरति तत्व चित्रण',
       pb: 'ਮਾਨਸਰੋਵਰ ਤੇ ਚਿੱਟਾ ਹੰਸ — ਸੁਰਤਿ ਤੱਤ ਚਿੱਤਰਣ',
@@ -381,7 +381,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-beautiful-scene',
-    url: '/images/Beautiful_scene.webp',
+    url: '/images/nature/Beautiful_scene.webp',
     title: {
       hi: 'कुदरत का पावन सौंदर्य — शांत प्रकृति दृश्य',
       pb: 'ਕੁਦਰਤ ਦਾ ਪਾਵਨ ਸੁਹੱਪਣ — ਸ਼ਾਂਤ ਕੁਦਰਤ ਦ੍ਰਿਸ਼',
@@ -396,7 +396,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-beautiful-nature-scene-01',
-    url: '/images/Beautiful_nature_scene_01.webp',
+    url: '/images/nature/Beautiful_nature_scene_01.webp',
     title: {
       hi: 'पावन प्राकृतिक छटा — विविध वॉलपेपर',
       pb: 'ਪਾਵਨ ਕੁਦਰਤੀ ਛਟਾ — ਵਿਵਿਧ ਵਾਲਪੇਪਰ',
@@ -411,7 +411,7 @@ export const BUNDLED_LOCAL_IMAGES: readonly BundledLocalImageMeta[] = [
   },
   {
     id: 'local-nishan-saheb-01',
-    url: '/images/Nishan_Saheb_01.webp',
+    url: '/images/satguru/Nishan_Saheb_01.webp',
     title: {
       hi: 'पावन निशान साहेब — सत्यनाम ध्वज',
       pb: 'ਪਾਵਨ ਨਿਸ਼ਾਨ ਸਾਹੇਬ — ਸਤਯਨਾਮ ਧਵਜ',
@@ -660,7 +660,7 @@ export function mapCloudinaryToLocalAsset(
     return '/assets/aistudio/Sahebji_21_5abd1af6.jpg';
   }
   if (/Satguru_ji_04/i.test(trimmed)) {
-    return '/images/Satguruji_04.webp';
+    return '/images/satguru/Satguruji_04.webp';
   }
 
   if (!/cloudinary\.com/i.test(trimmed)) {
@@ -672,16 +672,16 @@ export function mapCloudinaryToLocalAsset(
   if (lower.includes('seal_01')) return '/images/seal_01.webp';
   if (lower.includes('seal_02')) return '/images/seal_02.webp';
   if (lower.includes('seal_03')) return '/images/seal_03.webp';
-  if (lower.includes('charo_yug_sahebji_01')) return '/images/charo_yug_sahebji_01.webp';
-  if (lower.includes('charoyug_01') || lower.includes('charoyug_05')) return '/assets/aistudio/Charoyug_05_13924185.jpg';
-  if (lower.includes('satguru_ji_02')) return '/images/Satguru_ji_02.webp';
-  if (lower.includes('satguru_ji_03')) return '/images/Satguru_ji_03.webp';
-  if (lower.includes('satguruji_04') || lower.includes('satguru_ji_04')) return '/images/Satguruji_04.webp';
-  if (lower.includes('satguru_ji_05')) return '/images/Satguru_ji_05.webp';
-  if (lower.includes('sahebji_20') || lower.includes('sahebji_21')) return '/assets/aistudio/Sahebji_21_5abd1af6.jpg';
-  if (lower.includes('sahebji_22')) return '/assets/aistudio/Sahebji_22_a4cbc2c0.jpg';
-  if (lower.includes('sahebji_33')) return '/assets/aistudio/Sahebji_33_74c519ea.jpg';
-  if (lower.includes('ulta_variksh')) return '/images/Ulta_variksh.webp';
+  if (lower.includes('charo_yug_sahebji') || lower.includes('charoyug_01')) return '/images/satguru/Charoyug_01.webp';
+  if (lower.includes('charoyug_05')) return '/images/satguru/Charoyug_05.webp';
+  if (lower.includes('satguru_ji_02')) return '/images/satguru/Satguru ji_02.webp';
+  if (lower.includes('satguru_ji_03')) return '/images/satguru/Satguru ji_03.webp';
+  if (lower.includes('satguruji_04') || lower.includes('satguru_ji_04')) return '/images/satguru/Satguruji_04.webp';
+  if (lower.includes('satguru_ji_05')) return '/images/satguru/Satguru ji_05.webp';
+  if (lower.includes('sahebji_20') || lower.includes('sahebji_21')) return '/images/satguru/Sahebji_21.webp';
+  if (lower.includes('sahebji_22')) return '/images/satguru/Sahebji_22.webp';
+  if (lower.includes('sahebji_33')) return '/images/satguru/Sahebji_33.webp';
+  if (lower.includes('ulta_variksh')) return '/images/nature/Ulta_variksh.webp';
 
   // Placeholder / audio / video Cloudinary links have no offline image equivalent
   if (

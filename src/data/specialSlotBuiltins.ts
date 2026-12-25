@@ -323,7 +323,7 @@ export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
     id: 'charo_yug_sahebji_01',
     order: 2,
     mediaType: 'image',
-    imageUrl: '/images/charo_yug_sahebji_01.webp',
+    imageUrl: '/images/satguru/Charoyug_01.webp',
     tags: ['charo-yug', 'darshan', 'teerth', 'wallpaper'],
     title: {
       hi: 'चारों युगों में साहेब जी के पावन दर्शन',
@@ -340,7 +340,7 @@ export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
     id: 'satguru-ji-02',
     order: 3,
     mediaType: 'image',
-    imageUrl: '/images/Satguru_ji_02.webp',
+    imageUrl: '/images/satguru/Satguru ji_02.webp',
     tags: ['darshan', 'wallpaper', 'teerth'],
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन २ — करुणा एवं भक्ति स्वरूप',
@@ -357,7 +357,7 @@ export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
     id: 'satguru-ji-03',
     order: 4,
     mediaType: 'image',
-    imageUrl: '/images/Satguru_ji_03.webp',
+    imageUrl: '/images/satguru/Satguru ji_03.webp',
     tags: ['darshan', 'wallpaper', 'teerth'],
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन ३ — परम पावन स्वरूप झांकी',
@@ -374,7 +374,7 @@ export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
     id: 'satguru-ji-04',
     order: 5,
     mediaType: 'image',
-    imageUrl: '/images/Satguruji_04.webp',
+    imageUrl: '/images/satguru/Satguruji_04.webp',
     tags: ['darshan', 'wallpaper', 'teerth'],
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन ४ — अनंत ज्ञान एवं ध्यान स्वरूप',
@@ -391,7 +391,7 @@ export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
     id: 'satguru-ji-05',
     order: 6,
     mediaType: 'image',
-    imageUrl: '/images/Satguru_ji_05.webp',
+    imageUrl: '/images/satguru/Satguru ji_05.webp',
     tags: ['darshan', 'wallpaper', 'teerth'],
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन ५ — पावन साधना कक्ष झांकी',
@@ -476,7 +476,7 @@ export const BUILTIN_GALLERY_FRAMES: BuiltinGalleryFrameDef[] = [
     id: 'ulta-variksh',
     order: 8,
     mediaType: 'image',
-    imageUrl: '/images/Ulta_variksh.webp',
+    imageUrl: '/images/nature/Ulta_variksh.webp',
     tags: ['darshan', 'teerth', 'wallpaper', 'siddhant'],
     title: {
       hi: 'उल्टा वृक्ष — सतगुरु कबीर साहेब मूल सिद्धांत चित्रण',

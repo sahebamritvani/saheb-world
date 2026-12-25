@@ -23,6 +23,7 @@ import { getLocalizedGranthaName, formatSakhiShareText } from '../data/translati
 import { formatCoupletIntoTwoLines, ensureSatguruKabirSaheb } from '../utils/textSanitizer';
 import { SACRED_SHARE_TEMPLATE, buildStandardShareText } from '../services/shareTemplate';
 import { SatyanaamBanner, SahebBandagiFooter, GoldenRoseFiligreeIcon } from './SacredIcons';
+import { SacredEightFolderGallery } from './SacredEightFolderGallery';
 import {
   drawSatyanaamBannerOnCanvas,
   drawSahebBandagiFooterOnCanvas,
@@ -160,7 +161,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਪਾਵਨ ਧਿਆਨ ਸਰੂਪ ਤੇ ਸੁਨਹਿਰੀ ਬਾਰਡਰ',
       en: 'Sacred Meditation Swaroop & Golden Lattice',
     },
-    imgSrc: '/images/Satguruji_04.webp',
+    imgSrc: '/images/satguru/Satguruji_04.webp',
     hasSacredSwaroop: true,
     accentColor: '#FDE047',
     borderColor: '#F97316',
@@ -180,7 +181,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਪਾਵਨ ਸਾਹੇਬ ਸਰੂਪ ਤੇ ਸੁਨਹਿਰੀ ਆਭਾ',
       en: 'Sacred Saheb Swaroop & Golden Aura',
     },
-    imgSrc: '/images/Sahebji_26.webp',
+    imgSrc: '/images/satguru/Sahebji_26.webp',
     hasSacredSwaroop: true,
     accentColor: '#FDE047',
     borderColor: '#F59E0B',
@@ -200,7 +201,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਸਤਯੁਗ, ਤ੍ਰੇਤਾ, ਦੁਆਪਰ ਤੇ ਕਲਿਯੁਗ ਅਵਤਰਣ',
       en: 'Satyug, Treta, Dwapar & Kaliyug Darshan',
     },
-    imgSrc: '/images/charo_yug_sahebji.webp',
+    imgSrc: '/images/satguru/Charoyug_01.webp',
     hasSacredSwaroop: true,
     accentColor: '#FDE047',
     borderColor: '#FACC15',
@@ -220,7 +221,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਦਿਵਯ ਪੁਸ਼ਪ ਅਰਪਣ ਤੇ ਸੁਨਹਿਰੀ ਆਭਾ',
       en: 'Blooming Rose Sanctuary & Golden Glow',
     },
-    imgSrc: '/images/Rose_flower_garden_01.webp',
+    imgSrc: '/images/garden/Rose_flower_garden_01.webp',
     accentColor: '#FDE047',
     borderColor: '#F59E0B',
     innerBorderColor: 'rgba(245, 158, 11, 0.45)',
@@ -239,7 +240,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਸ਼ਵੇਤ ਸਤਯਧਵਜ ਤੇ ਪਾਵਨ ਆਭਾ',
       en: 'Pure White Flag of Truth & Grace',
     },
-    imgSrc: '/images/Nishan_Saheb_01.webp',
+    imgSrc: '/images/satguru/Nishan_Saheb_01.webp',
     accentColor: '#86EFAC',
     borderColor: '#34D399',
     innerBorderColor: 'rgba(52, 211, 153, 0.45)',
@@ -258,7 +259,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਸੁਨਹਿਰੀ ਕਿਰਨਾਂ ਤੇ ਪਾਵਨ ਛਾਂ',
       en: 'Golden Forest Rays & Sacred Shade',
     },
-    imgSrc: '/images/Vat_variksh_01.webp',
+    imgSrc: '/images/nature/Vat_variksh_01.webp',
     accentColor: '#FDE047',
     borderColor: '#FACC15',
     innerBorderColor: 'rgba(250, 204, 21, 0.45)',
@@ -277,7 +278,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਬ੍ਰਹਮ ਮੁਹੂਰਤ ਦੀਆਂ ਸ਼ਾਂਤ ਸੁਨਹਿਰੀ ਕਿਰਨਾਂ',
       en: 'Serene Golden Morning Horizon',
     },
-    imgSrc: '/images/Sunrise_01.webp',
+    imgSrc: '/images/nature/Sunrise_01.webp',
     accentColor: '#FDE047',
     borderColor: '#FACC15',
     innerBorderColor: 'rgba(250, 204, 21, 0.45)',
@@ -296,7 +297,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਨਿਰਮਲ ਜਲ ਤੇ ਸ਼ਾਂਤ ਸੰਧਿਆ',
       en: 'Tranquil River Reflections at Dusk',
     },
-    imgSrc: '/images/sacred_river_twilight_wallpaper.webp',
+    imgSrc: '/images/nature/sacred_river_twilight_wallpaper.webp',
     accentColor: '#86EFAC',
     borderColor: '#34D399',
     innerBorderColor: 'rgba(52, 211, 153, 0.45)',
@@ -315,7 +316,7 @@ export const SACRED_CARD_PHOTO_BACKGROUNDS: SacredCardPhotoBg[] = [
       pb: 'ਸ਼ੁੱਧ ਸ਼ਵੇਤ ਤੇ ਗੁਲਾਬ ਫੁੱਲਾਂ ਦੀ ਸੁੰਦਰਤਾ',
       en: 'Pure White & Rose Blossoms in Morning Dew',
     },
-    imgSrc: '/images/Rose_and_white_flowers_garden_02.webp',
+    imgSrc: '/images/garden/Rose_and_white_flowers_garden_02.webp',
     accentColor: '#86EFAC',
     borderColor: '#34D399',
     innerBorderColor: 'rgba(52, 211, 153, 0.45)',
@@ -432,6 +433,7 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
   const [isCustomMode, setIsCustomMode] = useState<boolean>(false);
   const [copiedFull, setCopiedFull] = useState<boolean>(false);
   const [copiedVerse, setCopiedVerse] = useState<boolean>(false);
+  const [selectedFolderImg, setSelectedFolderImg] = useState<string | undefined>(undefined);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -1000,8 +1002,30 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
 
   return (
  <div className="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 animate-fadeIn">
-
-
+      {/* 8 Sacred Categories Folder Studio (lazy-loaded, silk-sandalwood parchment fade & styles/ safe inner box) */}
+      <SacredEightFolderGallery
+        language={language}
+        mode="studio"
+        defaultCategory="styles"
+        selectedImgSrc={selectedFolderImg}
+        sampleVani={quoteText}
+        sampleBhavarth={bhavarthText}
+        onSelectItem={(item) => {
+          setSelectedFolderImg(item.imgSrc);
+          setPrefs((prev) => ({
+            ...prev,
+            bgMode: 'photo',
+          }));
+          setStatusMessage(
+            language === 'pb'
+              ? `✓ ਚੁਣਿਆ ਗਿਆ: ${item.title}`
+              : language === 'en'
+              ? `✓ Selected: ${item.title}`
+              : `✓ चुना गया: ${item.title}`
+          );
+          setTimeout(() => setStatusMessage(null), 2600);
+        }}
+      />
       {/* Header */}
  <div
         style={{

@@ -93,7 +93,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#ECFDF5',
     secondary: '#A7F3D0',
     accent: '#FDE047',
-    imageSrc: '/images/Vat_variksh_01.webp',
+    imageSrc: '/images/nature/Vat_variksh_01.webp',
   },
   jagannath_puri_math: {
     id: 'jagannath_puri_math',
@@ -110,7 +110,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFEDD5',
     secondary: '#FDE68A',
     accent: '#F59E0B',
-    imageSrc: '/images/Sahebji_26.webp',
+    imageSrc: '/images/satguru/Sahebji_26.webp',
     hasSacredSwaroop: true,
   },
   neeru_teela_entrance: {
@@ -120,7 +120,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#FDE68A',
     accent: '#FACC15',
-    imageSrc: '/images/Satguruji_04.webp',
+    imageSrc: '/images/satguru/Satguruji_04.webp',
     hasSacredSwaroop: true,
   },
   kabirchaura_charan_paduka: {
@@ -130,7 +130,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#FDE68A',
     accent: '#FBBF24',
-    imageSrc: '/images/charo_yug_sahebji.webp',
+    imageSrc: '/images/satguru/Charoyug_01.webp',
     hasSacredSwaroop: true,
   },
   maghar_sunset_samadhi: {
@@ -140,7 +140,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#FDE68A',
     accent: '#F97316',
-    imageSrc: '/images/Satguruji_04.webp',
+    imageSrc: '/images/satguru/Satguruji_04.webp',
     hasSacredSwaroop: true,
   },
   kabirchaura_campus_shikhara: {
@@ -150,7 +150,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#BAE6FD',
     accent: '#FACC15',
-    imageSrc: '/images/Sahebji_26.webp',
+    imageSrc: '/images/satguru/Sahebji_26.webp',
     hasSacredSwaroop: true,
   },
   kabir_mandir_satsang_garbhagriha: {
@@ -168,7 +168,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#FDE68A',
     accent: '#F59E0B',
-    imageSrc: '/images/Rose_flower_garden_01.webp',
+    imageSrc: '/images/garden/Rose_flower_garden_01.webp',
   },
   kabir_inner_sanctum_door: {
     id: 'kabir_inner_sanctum_door',
@@ -177,7 +177,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#A7F3D0',
     accent: '#FDE047',
-    imageSrc: '/images/Nishan_Saheb_01.webp',
+    imageSrc: '/images/satguru/Nishan_Saheb_01.webp',
   },
   tapovan_golden_sunrise_banyan: {
     id: 'tapovan_golden_sunrise_banyan',
@@ -186,7 +186,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#FDE68A',
     accent: '#FACC15',
-    imageSrc: '/images/Vat_variksh_01.webp',
+    imageSrc: '/images/nature/Vat_variksh_01.webp',
   },
   divine_banyan_portal_light: {
     id: 'divine_banyan_portal_light',
@@ -195,7 +195,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#A7F3D0',
     accent: '#FDE047',
-    imageSrc: '/images/Beautiful_nature_scene_01.webp',
+    imageSrc: '/images/nature/Beautiful_nature_scene_01.webp',
   },
   sacred_hillside_nature_grove: {
     id: 'sacred_hillside_nature_grove',
@@ -204,7 +204,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFDF7',
     secondary: '#BAE6FD',
     accent: '#FDE047',
-    imageSrc: '/images/Mountain_01.webp',
+    imageSrc: '/images/nature/Mountain_01.webp',
   },
   satyanaam_celestial_palace: {
     id: 'satyanaam_celestial_palace',
@@ -229,7 +229,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFFBEB',
     secondary: '#FDE68A',
     accent: '#F59E0B',
-    imageSrc: '/images/Satguruji_04.webp',
+    imageSrc: '/images/satguru/Satguruji_04.webp',
     hasSacredSwaroop: true,
   },
   rose_arch_garden: {
@@ -239,7 +239,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FFF1F2',
     secondary: '#FDA4AF',
     accent: '#FDE047',
-    imageSrc: '/images/Rose_and_white_flowers_garden_02.webp',
+    imageSrc: '/images/garden/Rose_and_white_flowers_garden_02.webp',
   },
   golden_kamal_sarovar_dawn: {
     id: 'golden_kamal_sarovar_dawn',
@@ -248,7 +248,7 @@ export const CARD_THEMES: Record<string, CardThemeItem> = {
     text: '#FEF9C3',
     secondary: '#FDE68A',
     accent: '#FACC15',
-    imageSrc: '/images/Sunrise_01.webp',
+    imageSrc: '/images/nature/Sunrise_01.webp',
   },
   reflection_lotus_lake: {
     id: 'reflection_lotus_lake',

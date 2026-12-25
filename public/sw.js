@@ -1,4 +1,4 @@
-const CACHE_NAME = 'saheb-world-v1.6.1';
+const CACHE_NAME = 'saheb-world-v1.6.2';
 const MEDIA_CACHE_NAME = 'saheb-world-media-v1';
 const MEDIA_MAX_ENTRIES = 300;
 const PRESERVED_CACHES = new Set([
@@ -18,10 +18,10 @@ const PRECACHE_URLS = [
   '/images/seal_01.webp',
   '/images/seal_02.webp',
   '/images/seal_03.webp',
-  '/images/Satguruji_04.webp',
-  '/images/Sahebji_26.webp',
-  '/images/charo_yug_sahebji_01.webp',
-  '/images/Vat_variksh_01.webp',
+  '/images/satguru/Satguruji_04.webp',
+  '/images/satguru/Sahebji_26.webp',
+  '/images/satguru/Charoyug_01.webp',
+  '/images/nature/Vat_variksh_01.webp',
   '/pwa-192x192.webp',
   '/pwa-512x512.webp',
   '/pwa-maskable-192x192.webp',

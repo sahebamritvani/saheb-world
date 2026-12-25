@@ -22,6 +22,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { Sakhi, Language, SACRED_BRANDING } from '../types';
+import { SacredEightFolderGallery } from './SacredEightFolderGallery';
 import { translations, getLocalizedGranthaName } from '../data/translations';
 import { sakhisDatabase } from '../data/sakhis';
 import { ADMIN_SLOTS_UPDATED_EVENT, getInjectedSggsVerses, getResolvedSakhisList } from '../services/adminSlotInjectorStore';
@@ -1383,6 +1384,27 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
 
   return (
  <div className="space-y-6 max-w-7xl mx-auto pb-24">
+      {/* 8 Sacred Categories Folder Selector (lazy-loaded, safe inner box for styles/, silk-sandalwood fade for sacred images) */}
+      <SacredEightFolderGallery
+        language={activeLang}
+        mode="studio"
+        defaultCategory="anami_brahmand"
+        selectedImgSrc={customPhotoSrc || undefined}
+        sampleVani={customText}
+        sampleBhavarth={customBhavarth}
+        onSelectItem={(item) => {
+          setCustomPhotoSrc(item.imgSrc);
+          setSelectedPreset('custom_photo' as WallpaperPreset);
+          setToastMessage(
+            activeLang === 'pb'
+              ? `✓ ਚਿੱਤਰ ਚੁਣਿਆ ਗਿਆ: ${item.title}`
+              : activeLang === 'en'
+              ? `✓ Selected sacred image: ${item.title}`
+              : `✓ पावन चित्र चुना गया: ${item.title}`
+          );
+          setTimeout(() => setToastMessage(null), 2600);
+        }}
+      />
       {/* Header Banner */}
  <div
         style={{

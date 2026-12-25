@@ -5643,7 +5643,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     type="text"
                     value={newMediaUrl}
                     onChange={(e) => setNewMediaUrl(e.target.value)}
-                    placeholder="/images/Satguru_ji_02.webp या offline-media://..."
+                    placeholder="/images/satguru/Satguru ji_02.webp या offline-media://..."
                     className="flex-1 min-h-[40px] px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-xs font-mono outline-none"
                     style={{ color: theme.textPrimary }}
                   />

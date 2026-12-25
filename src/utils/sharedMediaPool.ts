@@ -59,7 +59,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'charo_yug_sahebji_01',
     order: 1,
-    imageUrl: '/images/charo_yug_sahebji_01.webp',
+    imageUrl: '/images/satguru/Charoyug_01.webp',
     tags: ['darshan', 'wallpaper', 'teerth', 'charo-yug'],
     title: {
       hi: 'चारों युगों में साहेब जी के पावन दर्शन',
@@ -75,7 +75,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'satguru-ji-02',
     order: 2,
-    imageUrl: '/images/Satguru_ji_02.webp',
+    imageUrl: '/images/satguru/Satguru ji_02.webp',
     tags: ['darshan', 'wallpaper', 'teerth'],
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन २ — करुणा एवं भक्ति स्वरूप',
@@ -91,7 +91,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'satguru-ji-03',
     order: 3,
-    imageUrl: '/images/Satguru_ji_03.webp',
+    imageUrl: '/images/satguru/Satguru ji_03.webp',
     tags: ['darshan', 'wallpaper', 'teerth'],
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन ३ — परम पावन स्वरूप झांकी',
@@ -107,7 +107,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'satguru-ji-04',
     order: 4,
-    imageUrl: '/images/Satguruji_04.webp',
+    imageUrl: '/images/satguru/Satguruji_04.webp',
     tags: ['darshan', 'wallpaper', 'teerth'],
     title: {
       hi: 'सतगुरु कबीर साहेब — पावन ध्यान स्वरूप',
@@ -123,7 +123,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'satguru-ji-05',
     order: 5,
-    imageUrl: '/images/Satguru_ji_05.webp',
+    imageUrl: '/images/satguru/Satguru ji_05.webp',
     tags: ['darshan', 'wallpaper', 'teerth'],
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दर्शन ५ — पावन साधना कक्ष झांकी',
@@ -283,7 +283,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'ulta-variksh',
     order: 7,
-    imageUrl: '/images/Ulta_variksh.webp',
+    imageUrl: '/images/nature/Ulta_variksh.webp',
     tags: ['wallpaper', 'teerth', 'misc', 'miscellaneous', 'siddhant'],
     title: {
       hi: 'उल्टा वृक्ष — सतगुरु कबीर साहेब मूल सिद्धांत चित्रण',
@@ -299,7 +299,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'sahebji-26',
     order: 8,
-    imageUrl: '/images/Sahebji_26.webp',
+    imageUrl: '/images/satguru/Sahebji_26.webp',
     tags: ['darshan', 'wallpaper', 'teerth', 'sacred'],
     title: {
       hi: 'सतगुरु कबीर साहेब पावन दिव्य स्वरूप',
@@ -315,7 +315,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'mansarovar-white-swan',
     order: 9,
-    imageUrl: '/images/Mansarovar_White_Swan.webp',
+    imageUrl: '/images/styles/Mansarovar_&_White_Swan.webp',
     tags: ['wallpaper', 'teerth', 'style-theme', 'styles-themes', 'nature'],
     title: {
       hi: 'मानसरोवर एवं श्वेत हंस — सुरति तत्व चित्रण',
@@ -331,7 +331,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'beautiful-nature-scene',
     order: 10,
-    imageUrl: '/images/Beautiful_scene.webp',
+    imageUrl: '/images/nature/Beautiful_scene.webp',
     tags: ['wallpaper', 'teerth', 'style-theme', 'styles-themes', 'nature'],
     title: {
       hi: 'कुदरत का पावन सौंदर्य — शांत प्रकृति दृश्य',
@@ -347,7 +347,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'beautiful-nature-scene-01',
     order: 11,
-    imageUrl: '/images/Beautiful_nature_scene_01.webp',
+    imageUrl: '/images/nature/Beautiful_nature_scene_01.webp',
     tags: ['wallpaper', 'teerth', 'misc', 'miscellaneous', 'nature'],
     title: {
       hi: 'पावन प्राकृतिक छटा — विविध वॉलपेपर',
@@ -363,7 +363,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'nishan-saheb-01',
     order: 12,
-    imageUrl: '/images/Nishan_Saheb_01.webp',
+    imageUrl: '/images/satguru/Nishan_Saheb_01.webp',
     tags: ['wallpaper', 'teerth', 'misc', 'miscellaneous', 'nishan-saheb'],
     title: {
       hi: 'पावन निशान साहेब — सत्यनाम ध्वज',
@@ -379,7 +379,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'sunrise-01',
     order: 13,
-    imageUrl: '/images/Sunrise_01.webp',
+    imageUrl: '/images/nature/Sunrise_01.webp',
     tags: ['wallpaper', 'teerth', 'style-theme', 'styles-themes', 'sunrise'],
     title: {
       hi: 'अरुणोदय प्रभात — प्रथम स्वर्ण किरण',
@@ -395,7 +395,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'sunrise-02',
     order: 14,
-    imageUrl: '/images/Sunrise_02.webp',
+    imageUrl: '/images/nature/Sunrise_02.webp',
     tags: ['wallpaper', 'teerth', 'style-theme', 'styles-themes', 'sunrise'],
     title: {
       hi: 'दिव्य सूर्योदय — अमरलोक प्रकाश',
@@ -411,7 +411,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'sunrise-03',
     order: 15,
-    imageUrl: '/images/Sunrise_03.webp',
+    imageUrl: '/images/nature/Sunrise_03.webp',
     tags: ['wallpaper', 'teerth', 'style-theme', 'styles-themes', 'sunrise'],
     title: {
       hi: 'स्वर्ण प्रभात — शांत चेतना',
@@ -427,7 +427,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'vat-variksh-01',
     order: 16,
-    imageUrl: '/images/Vat_variksh_01.webp',
+    imageUrl: '/images/nature/Vat_variksh_01.webp',
     tags: ['wallpaper', 'teerth', 'style-theme', 'styles-themes', 'vat-variksh'],
     title: {
       hi: 'पावन वटवृक्ष — विशालता एवं स्थिरता',
@@ -443,7 +443,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'sacred-river-twilight',
     order: 17,
-    imageUrl: '/images/sacred_river_twilight_wallpaper.webp',
+    imageUrl: '/images/nature/sacred_river_twilight_wallpaper.webp',
     tags: ['wallpaper', 'teerth', 'style-theme', 'styles-themes', 'river'],
     title: {
       hi: 'पावन सरिता संध्या — शांत जलधारा',
@@ -459,7 +459,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'waterfall-02',
     order: 18,
-    imageUrl: '/images/Waterfall_02.webp',
+    imageUrl: '/images/nature/Waterfall_02.webp',
     tags: ['wallpaper', 'teerth', 'style-theme', 'styles-themes', 'waterfall'],
     title: {
       hi: 'पावन झरना — अमृतधारा प्रवाह',
@@ -475,7 +475,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'waterfall-04',
     order: 19,
-    imageUrl: '/images/Waterfall_04.webp',
+    imageUrl: '/images/nature/Waterfall_04.webp',
     tags: ['wallpaper', 'teerth', 'style-theme', 'styles-themes', 'waterfall'],
     title: {
       hi: 'स्वर्णिम झरना — दिव्य प्रपात दृश्य',
@@ -491,7 +491,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'mountain-01',
     order: 20,
-    imageUrl: '/images/Mountain_01.webp',
+    imageUrl: '/images/nature/Mountain_01.webp',
     tags: ['wallpaper', 'teerth', 'style-theme', 'styles-themes', 'mountain'],
     title: {
       hi: 'हिमाच्छादित पर्वत — अडिग साधना शिखर',
@@ -507,7 +507,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'rose-and-white-flowers-garden-02',
     order: 21,
-    imageUrl: '/images/Rose_and_white_flowers_garden_02.webp',
+    imageUrl: '/images/garden/Rose_and_white_flowers_garden_02.webp',
     tags: ['wallpaper', 'teerth', 'style-theme', 'styles-themes', 'flower-garden'],
     title: {
       hi: 'गुलाब व श्वेत पुष्प कुंज — पावन उपवन',
@@ -523,7 +523,7 @@ export const SACRED_WALLPAPER_POOL_SEED: Array<{
   {
     id: 'rose-flower-garden-01',
     order: 22,
-    imageUrl: '/images/Rose_flower_garden_01.webp',
+    imageUrl: '/images/garden/Rose_flower_garden_01.webp',
     tags: ['wallpaper', 'teerth', 'style-theme', 'styles-themes', 'flower-garden'],
     title: {
       hi: 'दिव्य गुलाब उपवन — सुगंधित भक्ति',

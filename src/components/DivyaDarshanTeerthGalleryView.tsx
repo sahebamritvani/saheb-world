@@ -85,7 +85,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਸਤਯੁਗ, ਤ੍ਰੇਤਾ, ਦੁਆਪਰ ਅਤੇ ਕਲਯੁਗ — ਚਹੁੰ ਯੁਗਾਂ ਵਿੱਚ ਵਿਆਪਕ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦੀ ਅਖੰਡ ਮਹਿਮਾ, ਸਤਯਨਾਮ ਉਪਦੇਸ਼ ਅਤੇ ਅਟੱਲ ਮਾਰਗਦਰਸ਼ਨ ਦਾ ਪਾਵਨ ਚਿੱਤਰਣ।',
       en: 'A divine portrayal of Satguru Kabir Saheb Ji’s eternal glory, Satyanaam grace, and timeless spiritual guidance spanning across Satyuga, Tretayuga, Dwaparayuga, and Kaliyuga.',
     },
-    imageUrl: '/images/charo_yug_sahebji_01.webp',
+    imageUrl: '/images/satguru/Charoyug_01.webp',
     order: 1,
   },
   {
@@ -100,7 +100,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਦਇਆ, ਖਿਮਾ, ਸ਼ੀਲ ਅਤੇ ਸਤਯਨਾਮ ਸਿਮਰਨ ਦੀ ਪ੍ਰੇਰਨਾ ਦਿੰਦੇ ਹੋਏ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦਾ ਸ਼ਾਂਤ, ਕਰੁਣਾਮਯ ਅਤੇ ਪਾਵਨ ਸਰੂਪ।',
       en: 'A serene and compassionate portrayal of Satguru Kabir Saheb inspiring mercy, forgiveness, humility, and steady Satyanaam remembrance.',
     },
-    imageUrl: '/images/Satguru_ji_02.webp',
+    imageUrl: '/images/satguru/Satguru ji_02.webp',
     order: 2,
   },
   {
@@ -115,7 +115,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਅਮਰਲੋਕ ਦੇ ਦਾਤਾ ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦਾ ਤੇਜੱਸਵੀ ਅਤੇ ਕਲਿਆਣਕਾਰੀ ਸਰੂਪ, ਜੋ ਸਾਧਕ ਦੇ ਹਿਰਦੇ ਵਿੱਚ ਸ਼ਾਂਤੀ ਤੇ ਨਿਰਭੈਤਾ ਭਰਦਾ ਹੈ।',
       en: 'A radiant darshan of Bandichhod Satguru Kabir Saheb, Bestower of Amarlok, awakening inner stillness and fearless devotion within the seeker.',
     },
-    imageUrl: '/images/Satguru_ji_03.webp',
+    imageUrl: '/images/satguru/Satguru ji_03.webp',
     order: 3,
   },
   {
@@ -130,7 +130,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਸਤਯਨਾਮ ਸਾਰਸ਼ਬਦ ਦੇ ਪ੍ਰਕਾਸ਼ ਅਤੇ ਅੰਤਰਮੁਖੀ ਸੁਰਤਿ-ਧਿਆਨ ਦੀ ਸਾਧਨਾ ਨੂੰ ਸਮਰਪਿਤ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦਾ ਦਿਵਯ ਦਰਸ਼ਨ ਵਾਲਪੇਪਰ।',
       en: 'A luminous meditation wallpaper of Satguru Kabir Saheb dedicated to inner Surat-Shabd awareness and the radiant truth of Satyanaam.',
     },
-    imageUrl: '/images/Satguruji_04.webp',
+    imageUrl: '/images/satguru/Satguruji_04.webp',
     order: 4,
   },
   {
@@ -145,7 +145,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਪ੍ਰਭਾਤ-ਸੰਧਿਆ ਨਿਤਨੇਮ, ਚੌਕਾ ਆਰਤੀ ਅਤੇ ਸ਼ਾਂਤ ਸਤਯਨਾਮ ਧਿਆਨ ਕਕਸ਼ ਲਈ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦੀ ਪਾਵਨ ਭਗਤੀਮਈ ਝਾਕੀ।',
       en: 'A devotional sanctuary wallpaper of Satguru Kabir Saheb ideal for daily Nitnem, Chouka Aarti, and peaceful Satyanaam contemplation.',
     },
-    imageUrl: '/images/Satguru_ji_05.webp',
+    imageUrl: '/images/satguru/Satguru ji_05.webp',
     order: 5,
   },
   {
@@ -295,7 +295,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਅਮਰਲੋਕ ਦੇ ਸਤਯਨਾਮ ਰੂਪੀ ਪਰਮ ਮੂਲ ਤੋਂ ਉਤਪੰਨ ਸ੍ਰਿਸ਼ਟੀ ਅਤੇ ਸੁਰਤਿ-ਮਾਰਗ ਦੇ ਗਹਿਰੇ ਅਧਿਆਤਮ ਨੂੰ ਦਰਸਾਉਂਦਾ ਪਰੰਪਰਾਗਤ ਉਲਟਾ ਰੁੱਖ ਤੱਤ-ਗਿਆਨ ਚਿੱਤਰ।',
       en: 'The traditional Kabir Panth metaphysical illustration of the Inverted Tree, depicting creation rooted above in Amarlok and the ascent of consciousness through Satyanaam.',
     },
-    imageUrl: '/images/Ulta_variksh.webp',
+    imageUrl: '/images/nature/Ulta_variksh.webp',
     order: 7,
   },
   {
@@ -310,7 +310,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਸਤਯਨਾਮ ਸਾਰ ਉਪਦੇਸ਼ ਦਾਤਾ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦਾ ਪਾਵਨ ਦਿਵਯ ਸਰੂਪ ਦਰਸ਼ਨ।',
       en: 'A divine sacred wallpaper of Satguru Kabir Saheb, bestower of the eternal truth of Satyanaam.',
     },
-    imageUrl: '/images/Sahebji_26.webp',
+    imageUrl: '/images/satguru/Sahebji_26.webp',
     order: 8,
   },
   {
@@ -325,7 +325,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਨਿਰਮਲ ਸੁਰਤਿ ਰੂਪੀ ਹੰਸ ਅਤੇ ਸਤਯਨਾਮ ਦੇ ਮਾਨਸਰੋਵਰ ਵਿੱਚ ਮੋਤੀ ਚੁਗਣ ਦਾ ਪਾਵਨ ਅਧਿਆਤਮਕ ਪ੍ਰਤੀਕ।',
       en: 'The spiritual allegory of the pure soul as a white swan diving in the sacred lake of Mansarovar and partaking of pearls of truth.',
     },
-    imageUrl: '/images/Mansarovar_White_Swan.webp',
+    imageUrl: '/images/styles/Mansarovar_&_White_Swan.webp',
     order: 9,
   },
   {
@@ -340,7 +340,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਸਾਹਿਬ ਦੀ ਬੇਮਿਸਾਲ ਕੁਦਰਤ ਦਾ ਦਿਵਯ ਸ਼ਾਂਤ ਦ੍ਰਿਸ਼, ਜੋ ਅੰਤਰਮਨ ਵਿੱਚ ਸ਼ਾਂਤੀ ਤੇ ਸਹਿਜ ਧਿਆਨ ਜਗਾਉਂਦਾ ਹੈ।',
       en: 'A serene spiritual landscape celebrating the timeless harmony and quietude of nature.',
     },
-    imageUrl: '/images/Beautiful_scene.webp',
+    imageUrl: '/images/nature/Beautiful_scene.webp',
     order: 10,
   },
   {
@@ -355,7 +355,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਸਤਯਨਾਮ ਧਿਆਨ, ਮੋਬਾਈਲ ਹੋਮ ਸਕ੍ਰੀਨ ਤੇ ਸ਼ਾਂਤ ਵਾਤਾਵਰਣ ਲਈ ਪਾਵਨ ਕੁਦਰਤੀ ਛਟਾ।',
       en: 'A contemplative natural wallpaper for peaceful daily remembrance and meditation.',
     },
-    imageUrl: '/images/Beautiful_nature_scene_01.webp',
+    imageUrl: '/images/nature/Beautiful_nature_scene_01.webp',
     order: 11,
   },
   {
@@ -370,7 +370,7 @@ export const SACRED_OFFLINE_WALLPAPERS: TeerthItem[] = [
       pb: 'ਸੱਚ, ਅਹਿੰਸਾ, ਦਇਆ ਅਤੇ ਸਤਯਨਾਮ ਦੀ ਅਖੰਡ ਜਿੱਤ ਦਾ ਪਾਵਨ ਪ੍ਰਤੀਕ ਨਿਸ਼ਾਨ ਸਾਹੇਬ।',
       en: 'The sacred Nishan Saheb flag symbolizing the triumph of truth, compassion, and eternal Satyanaam.',
     },
-    imageUrl: '/images/Nishan_Saheb_01.webp',
+    imageUrl: '/images/satguru/Nishan_Saheb_01.webp',
     order: 12,
   },
 ];

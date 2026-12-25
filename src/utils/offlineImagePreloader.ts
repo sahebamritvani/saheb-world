@@ -19,10 +19,10 @@ export async function prewarmSahebWorldMediaCache(): Promise<void> {
  '/images/seal_01.webp',
  '/images/seal_02.webp',
  '/images/seal_03.webp',
- '/images/charo_yug_sahebji_01.webp',
- '/images/Satguruji_04.webp',
- '/images/Sahebji_26.webp',
- '/images/Vat_variksh_01.webp',
+ '/images/satguru/Charoyug_01.webp',
+ '/images/satguru/Satguruji_04.webp',
+ '/images/satguru/Sahebji_26.webp',
+ '/images/nature/Vat_variksh_01.webp',
     ];
     for (const url of imageUrls) {
       try {

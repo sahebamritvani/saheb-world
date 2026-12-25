@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { sacredHaptics } from '../services/haptics';
 import { UnifiedDohaCard } from './UnifiedDohaCard';
+import { getDiscoveredFolderWallpapers } from '../utils/folderWallpapers';
 
 interface SatyaNaamMahaMargdarshikaProps {
   language: Language;
@@ -29,6 +30,10 @@ export const SatyaNaamMahaMargdarshika: React.FC<SatyaNaamMahaMargdarshikaProps>
   const { theme } = useAppTheme();
   const [activeTab, setActiveTab] = useState<'darshan' | 'comparison' | 'dialogue'>('darshan');
   const [expandedId, setExpandedId] = useState<string | null>('mool-arth');
+  const anamiBrahmandImages = React.useMemo(
+    () => getDiscoveredFolderWallpapers().filter((item) => item.category === 'anami_brahmand'),
+    []
+  );
 
   const getTranslated = (obj: any) => {
     if (!obj) return '';
@@ -69,6 +74,46 @@ export const SatyaNaamMahaMargdarshika: React.FC<SatyaNaamMahaMargdarshikaProps>
 
  </div>
  </div>
+
+      {/* Auto-linked anami_brahmand Sacred Darshan — ZERO text overlapping sacred images */}
+      {anamiBrahmandImages.length > 0 && (
+        <div
+          id="slot-11-anami-brahmand-darshan"
+          style={{ borderColor: theme.accentGold, backgroundColor: '#FAF1DC' }}
+          className="rounded-3xl border-2 p-3 sm:p-4 shadow-md space-y-3"
+        >
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {anamiBrahmandImages.map((img) => (
+              <figure
+                key={img.id}
+                style={{ border: '3px double #C59B27', backgroundColor: '#FAF1DC' }}
+                className="rounded-2xl overflow-hidden shadow-sm flex flex-col"
+              >
+                <div className="relative bg-[#F5E8C7] overflow-hidden">
+                  <img
+                    src={img.imgSrc}
+                    alt={img.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full max-h-[280px] object-contain mx-auto block"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none h-8 w-full absolute bottom-0 inset-x-0"
+                    style={{
+                      background:
+                        'linear-gradient(to bottom, rgba(250, 241, 220, 0) 0%, #FAF1DC 100%)',
+                    }}
+                  />
+                </div>
+                <figcaption className="px-3 pb-2.5 pt-1 text-center text-xs font-serif font-bold text-[#6B1D1D]">
+                  {img.title}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Modern 3-Tab Navigator */}
  <div 

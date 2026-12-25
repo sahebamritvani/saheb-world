@@ -1532,7 +1532,7 @@ export function normalizeRawRecordToSlotItem(
       : {}),
     ...((raw.id === 'satguru-ji-01' ||
       (typeof raw.imageUrl === 'string' && /Satguru(?:_ji)?[_\s-]*0?1(?=[._/?#-]|$)/i.test(raw.imageUrl)))
-      ? { imageUrl: '/images/Charoyug_01.webp' }
+      ? { imageUrl: '/images/satguru/Charoyug_01.webp' }
       : typeof raw.imageUrl === 'string' && raw.imageUrl.trim()
       ? { imageUrl: mapCloudinaryToLocalAsset(raw.imageUrl.trim()) }
       : {}),

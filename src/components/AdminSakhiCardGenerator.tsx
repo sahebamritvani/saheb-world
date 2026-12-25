@@ -994,7 +994,7 @@ export const AdminSakhiCardGenerator: React.FC<AdminSakhiCardGeneratorProps> = (
                   >
  <OfflineMediaImage
                       src={g.mediaUrl}
-                      fallbackSrc="/images/Charoyug_01.webp"
+                      fallbackSrc="/images/satguru/Charoyug_01.webp"
                       alt={g.title}
                       className="w-full h-full object-cover"
                     />

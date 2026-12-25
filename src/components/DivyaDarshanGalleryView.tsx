@@ -19,6 +19,7 @@ import { Language } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
 import { sacredHaptics } from '../services/haptics';
 import { OfflineMediaImage } from './OfflineMediaImage';
+import { SacredEightFolderGallery } from './SacredEightFolderGallery';
 import { mapCloudinaryToLocalAsset, resolveOfflineMediaUrl } from '../services/offlineMediaStore';
 import { SacredMediaItem, subscribeToSacredMedia } from '../services/sacredMediaService';
 import {
@@ -683,6 +684,12 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
 
   return (
  <div className="w-full space-y-5 pb-8 animate-fadeIn">
+      {/* 8 Sacred Categories Folder Gallery (lazy-loaded, zero text overlay on sacred Swaroop/Anami/Lok) */}
+      <SacredEightFolderGallery
+        language={language}
+        mode="gallery"
+        defaultCategory="satguru"
+      />
       {/* Top Action & Upload Strip */}
  <div
         style={{
@@ -870,7 +877,7 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
               type="url"
               value={urlInput}
               onChange={(e) => setUrlInput(e.target.value)}
-              placeholder="/images/Satguru_ji_02.webp"
+              placeholder="/images/satguru/Satguru ji_02.webp"
               style={{
                 backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF',
                 borderColor: theme.cardBorder,
