@@ -21,16 +21,17 @@ import {
   Trash2 as TrashIcon,
   CheckCircle2,
 } from 'lucide-react';
-import { Sakhi, Language, SACRED_BRANDING } from '../types';
+import { Sakhi, Language } from '../types';
 import { SacredEightFolderGallery } from './SacredEightFolderGallery';
-import { translations, getLocalizedGranthaName } from '../data/translations';
+import { getDiscoveredFolderWallpapers, FolderWallpaperItem } from '../utils/folderWallpapers';
+import { getLocalizedGranthaName } from '../data/translations';
 import { sakhisDatabase } from '../data/sakhis';
 import { ADMIN_SLOTS_UPDATED_EVENT, getInjectedSggsVerses, getResolvedSakhisList } from '../services/adminSlotInjectorStore';
 import { RAW_CLEARED_TOMBSTONE, SAHEB_SLOT_UPDATED_EVENT, getSlotDeletedIds, isRawItemDeleted } from '../utils/sahebDataStore';
 import { SggsKabirVerse, FALLBACK_HUKAMNAMA_VERSE } from '../data/sggsKabirMetadata';
 import { satyanaamAudio } from '../services/audioDhun';
 import { downloadOrShareImage, triggerBlobDownload, GeneratedCardResult } from '../services/quoteCardGenerator';
-import { autoCorrectSacredText, formatCoupletString, formatCoupletIntoTwoLines, ensureSatguruKabirSaheb } from '../utils/textSanitizer';
+import { formatCoupletString, formatCoupletIntoTwoLines, ensureSatguruKabirSaheb, autoCorrectSacredText } from '../utils/textSanitizer';
 import { SACRED_SHARE_TEMPLATE, buildStandardShareText } from '../services/shareTemplate';
 import { useAppTheme } from '../theme/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -39,8 +40,8 @@ import {
   drawProceduralWallpaper,
   drawReadabilityVignette,
   drawOrnateDoubleGoldFrame,
+  doesImageHaveBakedSatyanaam,
 } from '../services/sacredWallpaperCanvasArt';
-import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
 import { drawSatyanaamBannerOnCanvas, drawSahebBandagiFooterOnCanvas, preloadSacredCanvasEmblems } from '../utils/sacredCanvasEmblems';
 
 interface NatureWallpaperEngineProps {
@@ -174,14 +175,24 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const photoFileInputRef = useRef<HTMLInputElement | null>(null);
 
-  // States - Default to Lahartara Sacred Pond
-  const [selectedCategory, setSelectedCategory] = useState<WallpaperCategory>('dhams');
-  const [selectedPreset, setSelectedPreset] = useState<WallpaperPreset>('lahartara_pond');
+  const discoveredFolders = React.useMemo(() => getDiscoveredFolderWallpapers(), []);
+  const defaultDiscoveredItem: FolderWallpaperItem | undefined =
+    discoveredFolders.find((item) => item.category === 'nature') || discoveredFolders[0];
+
+  // States - Default to first verified folder photo so preview is rich & instant
+  const [selectedPreset, setSelectedPreset] = useState<WallpaperPreset>('custom_photo');
   const [customPhotoSrc, setCustomPhotoSrc] = useState<string | null>(() => {
     if (typeof window !== 'undefined') {
-      return localStorage.getItem('sahebworld_custom_wallpaper_photo');
+      const saved = localStorage.getItem('sahebworld_custom_wallpaper_photo');
+      if (saved) return saved;
     }
-    return null;
+    return defaultDiscoveredItem?.imgSrc || null;
+  });
+  const [isUserUploadedPhoto, setIsUserUploadedPhoto] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      return Boolean(localStorage.getItem('sahebworld_custom_wallpaper_photo'));
+    }
+    return false;
   });
 
   const [aspectRatio, setAspectRatio] = useState<'1:1' | '4:5' | '9:16' | '16:9'>('9:16');
@@ -189,9 +200,9 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
     initialHukamnama?.verse ? 'sggs' : 'sakhi'
   );
   const [customImageFit, setCustomImageFit] = useState<'fit' | 'fill'>('fit');
-  const [customZoom, setCustomZoom] = useState<number>(1.0);
-  const [customOffsetX, setCustomOffsetX] = useState<number>(0);
-  const [customOffsetY, setCustomOffsetY] = useState<number>(0);
+  const [customZoom] = useState<number>(1.0);
+  const [customOffsetX] = useState<number>(0);
+  const [customOffsetY] = useState<number>(0);
   const [resolvedSakhis, setResolvedSakhis] = useState<Sakhi[]>(() =>
     getResolvedSakhisList(sakhisDatabase)
   );
@@ -201,12 +212,12 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
   const [selectedSalokId, setSelectedSalokId] = useState<string>(
     initialHukamnama?.verse?.id || 'sggs-salok-1'
   );
-  const [customTitle, setCustomTitle] = useState<string>('।। सत्यनाम ।।');
+  const [customTitle, setCustomTitle] = useState<string>('॥ सत्यनाम ॥');
   const [customText, setCustomText] = useState<string>(
- 'कबीर मेरी सिमरनी रसना ऊपरि रामु ॥\nआदि जुगादी सगल भगत ता को सुखु बिस्रामु ॥'
+    'कबीर मेरी सिमरनी रसना ऊपरि रामु ॥\nआदि जुगादी सगल भगत ता को सुखु बिस्रामु ॥'
   );
   const [customBhavarth, setCustomBhavarth] = useState<string>(
- 'मेरी रसना पर निरंतर राम नाम का वास है, यही मेरी सच्ची सिमरनी है। युगांतरों से समस्त भक्तों ने इसी से परम सुख पाया है।'
+    'मेरी रसना पर निरंतर राम नाम का वास है, यही मेरी सच्ची सिमरनी है। युगांतरों से समस्त भक्तों ने इसी से परम सुख पाया है।'
   );
 
   const [overlayOpacity, setOverlayOpacity] = useState<number>(0.55);
@@ -215,6 +226,11 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
   const [showCornerOrnaments, setShowCornerOrnaments] = useState<boolean>(true);
   const [verseFontSize, setVerseFontSize] = useState<number>(40);
   const [bhavarthFontSize, setBhavarthFontSize] = useState<number>(22);
+  const [showSatyanaamHeader, setShowSatyanaamHeader] = useState<boolean>(() => {
+    const src = typeof window !== 'undefined' ? localStorage.getItem('sahebworld_custom_wallpaper_photo') || defaultDiscoveredItem?.imgSrc : defaultDiscoveredItem?.imgSrc;
+    return !doesImageHaveBakedSatyanaam(src);
+  });
+  const [showSahebBandagiFooter, setShowSahebBandagiFooter] = useState<boolean>(true);
   const [showBranding, setShowBranding] = useState<boolean>(true);
 
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
@@ -318,7 +334,6 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
 
   const currentSakhi: Sakhi = resolvedSakhis.find((s: Sakhi) => s.id === selectedSakhiId) || resolvedSakhis[0] || sakhisDatabase[0];
   const currentSalok = sggsVerses.find((v) => v.id === selectedSalokId) || sggsVerses[0] || FALLBACK_HUKAMNAMA_VERSE;
-  const t = translations[activeLang] || translations.hi;
 
   const handleCustomPhotoSelected = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -350,7 +365,9 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
           offCtx.drawImage(img, 0, 0, w, h);
           const resizedData = offscreen.toDataURL('image/jpeg', 0.88);
           setCustomPhotoSrc(resizedData);
+          setIsUserUploadedPhoto(true);
           setSelectedPreset('custom_photo');
+          setShowSatyanaamHeader(true);
           try {
             localStorage.setItem('sahebworld_custom_wallpaper_photo', resizedData);
           } catch {}
@@ -368,467 +385,6 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
     };
     reader.readAsDataURL(file);
   };
-
-  const presetsList: PresetItem[] = [
-    // 🏛️ श्रेणी १: पावन धाम एवं तीर्थ स्थल (Sacred Kabir Dhams & Sthals)
-    {
-      id: 'lahartara_pond',
-      category: 'dhams',
-      title:
-        activeLang === 'pb'
-          ? 'ਸ਼ਵੇਤ ਕਮਲ ਤੇ ਸਤਿਲੋਕ ਮਹਿਰਾਬ'
-          : activeLang === 'en'
-          ? 'White Lotus & Satyalok Arches'
-          : 'श्वेत कमल व सत्यलोक मेहराब',
-      sub:
-        activeLang === 'pb'
-          ? 'ਨਿਰਮਲ ਜਲ, ਸ਼ਵੇਤ ਮਹਿਰਾਬ ਤੇ ਖਿੜੇ ਕਮਲ'
-          : activeLang === 'en'
-          ? 'Tranquil Floating Lotuses & White Marble Arches'
-          : 'प्राकट्य नीर, पावन श्वेत मेहराब एवं कमल',
-      useProceduralCanvas: true,
-      accent: '#38BDF8',
-      previewGradient: 'linear-gradient(135deg, #01121C 0%, #042838 50%, #0A4C5D 100%)',
-    },
-    {
-      id: 'maghar_dham',
-      category: 'dhams',
-      title:
-        activeLang === 'pb'
-          ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ — ਪਾਵਨ ਧਿਆਨ ਸਰੂਪ'
-          : activeLang === 'en'
-          ? 'Satguru Kabir Saheb — Sacred Meditation Swaroop'
-          : 'सतगुरु कबीर साहेब — पावन ध्यान स्वरूप',
-      sub:
-        activeLang === 'pb'
-          ? 'ਪਾਵਨ ਧਿਆਨ ਸਰੂਪ ਤੇ ਸੁਨਹਿਰੀ ਬਾਰਡਰ'
-          : activeLang === 'en'
-          ? 'Sacred Meditation Swaroop & Golden Lattice'
-          : 'पावन ध्यान स्वरूप व स्वर्ण फ्रेम',
-      useProceduralCanvas: true,
-      accent: '#F59E0B',
-      previewGradient: 'linear-gradient(135deg, #1C0D05 0%, #481E09 50%, #B4571A 100%)',
-    },
-    {
-      id: 'kabir_chaura_kashi',
-      category: 'dhams',
-      title:
-        activeLang === 'pb'
-          ? 'ਕਬੀਰ ਚੌਰਾ ਮਠ ਮੂਲਗੱਦੀ'
-          : activeLang === 'en'
-          ? 'Kabir Chaura Math, Kashi'
-          : 'कबीर चौरा मठ मूलगादी',
-      sub:
-        activeLang === 'pb'
-          ? 'ਪਾਵਨ ਬਰਗਦ ਛਾਂ, ਸ਼ਵੇਤ ਮੰਦਿਰ ਤੇ ਸੁਨਹਿਰੀ ਫ੍ਰੇਮ'
-          : activeLang === 'en'
-          ? 'Sunlit Banyan Canopy & White Marble Shrine'
-          : 'पावन वट छाया, श्वेत मंदिर व स्वर्ण फ्रेम',
-      useProceduralCanvas: true,
-      accent: '#FBBF24',
-      previewGradient: 'linear-gradient(135deg, #160904 0%, #39170A 50%, #682912 100%)',
-    },
-    {
-      id: 'bandhavgarh_forest',
-      category: 'dhams',
-      title:
-        activeLang === 'pb'
-          ? 'ਪਾਵਨ ਪਰਬਤ ਕਬੀਰ ਆਸ਼ਰਮ'
-          : activeLang === 'en'
-          ? 'Misty Mountain Kabir Ashram'
-          : 'पावन पर्वत कबीर आश्रम',
-      sub:
-        activeLang === 'pb'
-          ? 'ਪਰਬਤ ਵਾਦੀ ਤੇ ਪ੍ਰਭਾਤ ਸੁਨਹਿਰੀ ਮਹਿਰਾਬ ਆਸ਼ਰਮ'
-          : activeLang === 'en'
-          ? 'Misty Hills Dawn Kabir Ashram & Golden Arch'
-          : 'धुंध-छादित पर्वत व प्रभात कबीर आश्रम',
-      useProceduralCanvas: true,
-      accent: '#34D399',
-      previewGradient: 'linear-gradient(135deg, #041A12 0%, #0D3B26 50%, #14532D 100%)',
-    },
-    {
-      id: 'kabir_inner_sanctum_door',
-      category: 'dhams',
-      title:
-        activeLang === 'pb'
-          ? 'ਪਾਵਨ ਸਮਾਧੀ ਤੇ ਅੰਦਰੂਨੀ ਦਰਸ਼ਨ'
-          : activeLang === 'en'
-          ? 'Sacred Samadhi & Inner Sanctum'
-          : 'पावन समाधि एवं अंतःकक्ष',
-      sub:
-        activeLang === 'pb'
-          ? 'ਸਤਗੁਰੂ ਦਰਸ਼ਨ, ਪੁਸ਼ਪ ਅਰਪਨ ਤੇ ਅਖੰਡ ਦੀਪ'
-          : activeLang === 'en'
-          ? 'Satguru Darshan, Floral Offering & Eternal Diya'
-          : 'सतगुरु दर्शन, पुष्प अर्पण व अखंड दीप',
-      useProceduralCanvas: true,
-      accent: '#F59E0B',
-      previewGradient: 'linear-gradient(135deg, #1F1008 0%, #4D2614 50%, #9E4F28 100%)',
-    },
-    {
-      id: 'satlok_divya_dham',
-      category: 'dhams',
-      title:
-        activeLang === 'pb'
-          ? 'ਸਤਿਲੋਕ ਦਿਵਯ ਧਾਮ'
-          : activeLang === 'en'
-          ? 'Satyalok Divya Dham'
-          : 'सत्यलोक दिव्य धाम',
-      sub:
-        activeLang === 'pb'
-          ? 'ਸੁਨਹਿਰੀ ਪ੍ਰਕਾਸ਼ ਮਹਿਲ ਤੇ ਦਿਵਯ ਸੋਪਾਨ'
-          : activeLang === 'en'
-          ? 'Celestial Golden Palace & Radiant Steps'
-          : 'स्वर्णिम प्रकाश महल व अनंत दिव्य सोपान',
-      useProceduralCanvas: true,
-      accent: '#F59E0B',
-      previewGradient: 'linear-gradient(135deg, #2B1704 0%, #92400E 50%, #FDE68A 100%)',
-    },
-    {
-      id: 'satyanaam_celestial_palace',
-      category: 'dhams',
-      title:
-        activeLang === 'pb'
-          ? 'ਸਤਯਨਾਮ — ਸੁਨਹਿਰੀ ਸਤਿਲੋਕ ਮਹਿਲ'
-          : activeLang === 'en'
-          ? 'Satyanaam — Golden Satyalok Palace'
-          : 'सत्यनाम — स्वर्णिम सत्यलोक महल',
-      sub:
-        activeLang === 'pb'
-          ? 'ਸੁਨਹਿਰੀ ਸੂਰਜ ਮੰਡਲ, ਝਰਨੇ ਤੇ ਕਮਲ ਮਾਰਗ'
-          : activeLang === 'en'
-          ? 'Golden Satyanaam Sun Halo & Celestial Palace'
-          : 'स्वर्ण सूर्य आभा, निर्झर व कमल सोपान',
-      useProceduralCanvas: true,
-      accent: '#FACC15',
-      previewGradient: 'linear-gradient(135deg, #2B1A06 0%, #9A6418 50%, #FDE68A 100%)',
-    },
-    {
-      id: 'satyanaam_rainbow_temples',
-      category: 'dhams',
-      title:
-        activeLang === 'pb'
-          ? 'ਸਤਯਨਾਮ — ਸਤਰੰਗੀ ਸ਼ਵੇਤ ਧਾਮ'
-          : activeLang === 'en'
-          ? 'Satyanaam — Celestial Rainbow Dham'
-          : 'सत्यनाम — इंद्रधनुषी श्वेत धाम',
-      sub:
-        activeLang === 'pb'
-          ? 'ਸ਼ਵੇਤ ਮੰਦਿਰ, ਸਤਰੰਗੀ ਕਿਰਨਾਂ ਤੇ ਕਮਲ ਝਰਨੇ'
-          : activeLang === 'en'
-          ? 'White Marble Sanctuaries & Rainbow Skies'
-          : 'श्वेत मंदिर शिखर, इंद्रधनुषी आभा व कमल सरोवर',
-      useProceduralCanvas: true,
-      accent: '#38BDF8',
-      previewGradient: 'linear-gradient(135deg, #1E293B 0%, #0284C7 50%, #FDE68A 100%)',
-    },
-    {
-      id: 'satyanaam_cosmic_mandir',
-      category: 'dhams',
-      title:
-        activeLang === 'pb'
-          ? 'ਸਤਯਨਾਮ — ਦਿਵਯ ਪ੍ਰਕਾਸ਼ ਮੰਦਿਰ'
-          : activeLang === 'en'
-          ? 'Satyanaam — Cosmic Golden Mandir'
-          : 'सत्यनाम — दिव्य प्रकाश मंदिर',
-      sub:
-        activeLang === 'pb'
-          ? 'ਬ੍ਰਹਮੰਡੀ ਪ੍ਰਕਾਸ਼, ਸੁਨਹਿਰੀ ਕਲਸ਼ ਤੇ ਧਿਆਨ ਮਾਰਗ'
-          : activeLang === 'en'
-          ? 'Radiant Cosmic Temple & Golden Lotus River'
-          : 'अनंत दिव्य प्रकाश, स्वर्ण मंदिर व कमल सरिता',
-      useProceduralCanvas: true,
-      accent: '#F59E0B',
-      previewGradient: 'linear-gradient(135deg, #2D1804 0%, #B45309 50%, #FEF08A 100%)',
-    },
-
-    // ✦ श्रेणी २: पुष्प उद्यान एवं कमल (Flowers & Sacred Gardens)
-    {
-      id: 'white_lotus_sanctuary',
-      category: 'gardens',
-      title:
-        activeLang === 'pb'
-          ? 'ਸ਼ਵੇਤ ਕਮਲ ਸਰੋਵਰ'
-          : activeLang === 'en'
-          ? 'White Lotus Sanctuary'
-          : 'श्वेत कमल सरोवर',
-      sub:
-        activeLang === 'pb'
-          ? 'ਨਿਰਮਲ ਜਲ ਤੇ ਖਿੜੇ ਸ਼ਵੇਤ ਕਮਲ ਤੇ ਮਹਿਰਾਬ'
-          : activeLang === 'en'
-          ? 'Pure White Blooming Lotuses & White Arches'
-          : 'निर्मल सरोवर व सत्यलोक मेहराब दर्शन',
-      useProceduralCanvas: true,
-      accent: '#34D399',
-      previewGradient: 'linear-gradient(135deg, #04221C 0%, #073B30 50%, #0D5C4B 100%)',
-    },
-    {
-      id: 'parijat_rose_garden',
-      category: 'gardens',
-      title:
-        activeLang === 'pb'
-          ? 'ਪਾਰਿਜਾਤ ਤੇ ਗੁਲਾਬ ਮੰਦਿਰ ਬਗ਼ੀਚਾ'
-          : activeLang === 'en'
-          ? 'Parijat & Rose Temple Garden'
-          : 'पारिजात व गुलाब मंदिर उद्यान',
-      sub:
-        activeLang === 'pb'
-          ? 'ਤਾਜ਼ੇ ਸ਼ਵੇਤ ਪਾਰਿਜਾਤ ਤੇ ਗੁਲਾਬੀ ਗੁਲਾਬ ਫੁੱਲ'
-          : activeLang === 'en'
-          ? 'Sunlit White Parijat Jasmine & Soft Pink Roses'
-          : 'सुगंधित पारिजात, गुलाबी गुलाब व प्रभात किरणें',
-      useProceduralCanvas: true,
-      accent: '#E11D48',
-      previewGradient: 'linear-gradient(135deg, #1B070D 0%, #3B0D19 50%, #4A101E 100%)',
-    },
-    {
-      id: 'rose_arch_garden',
-      category: 'gardens',
-      title:
-        activeLang === 'pb'
-          ? 'ਗੁਲਾਬ ਪੁਸ਼ਪ ਮਹਿਰਾਬ ਬਗ਼ੀਚਾ'
-          : activeLang === 'en'
-          ? 'Sunlit Rose Archway Garden'
-          : 'गुलाब पुष्प मेहराब उद्यान',
-      sub:
-        activeLang === 'pb'
-          ? 'ਰੰਗ-ਬਿਰੰਗੇ ਗੁਲਾਬ, ਪੱਥਰ ਪਗਡੰਡੀ ਤੇ ਸਵੇਰ ਦੀ ਧੁੱਪ'
-          : activeLang === 'en'
-          ? 'Blooming Rose Trellis Path & Morning Sunlight'
-          : 'सतरंगी गुलाब कुंज, पावन पथ व सुनहरी किरणें',
-      useProceduralCanvas: true,
-      accent: '#FB7185',
-      previewGradient: 'linear-gradient(135deg, #2A0812 0%, #881337 50%, #FB7185 100%)',
-    },
-    {
-      id: 'golden_kamal_sarovar_dawn',
-      category: 'gardens',
-      title:
-        activeLang === 'pb'
-          ? 'ਸੁਨਹਿਰੀ ਪ੍ਰਭਾਤ ਕਮਲ ਸਰੋਵਰ'
-          : activeLang === 'en'
-          ? 'Golden Sunlight Lotus Pond'
-          : 'स्वर्ण प्रभात कमल सरोवर',
-      sub:
-        activeLang === 'pb'
-          ? 'ਸਵੇਰ ਦੀ ਸੁਨਹਿਰੀ ਧੁੱਪ ਵਿੱਚ ਖਿੜੇ ਸ਼ਵੇਤ ਕਮਲ'
-          : activeLang === 'en'
-          ? 'Morning Sunbeams over White Lotus Pond'
-          : 'प्रभात स्वर्ण किरणों में खिले पावन श्वेत कमल',
-      useProceduralCanvas: true,
-      accent: '#FACC15',
-      previewGradient: 'linear-gradient(135deg, #062216 0%, #14532D 50%, #CA8A04 100%)',
-    },
-    {
-      id: 'reflection_lotus_lake',
-      category: 'gardens',
-      title:
-        activeLang === 'pb'
-          ? 'ਪਾਵਨ ਪ੍ਰਤਿਬਿੰਬ ਸ਼ਵੇਤ ਕਮਲ ਝੀਲ'
-          : activeLang === 'en'
-          ? 'Mirror Reflection Lotus Lake'
-          : 'पावन प्रतिबिंब श्वेत कमल झील',
-      sub:
-        activeLang === 'pb'
-          ? 'ਸ਼ਾਂਤ ਜਲ ਪ੍ਰਤਿਬਿੰਬ ਤੇ ਹਰੀਆਂ ਟਾਹਣੀਆਂ'
-          : activeLang === 'en'
-          ? 'White Lotuses Reflected in Still Pond Water'
-          : 'निर्मल सरोवर जल पर श्वेत कमल प्रतिबिंब',
-      useProceduralCanvas: true,
-      accent: '#34D399',
-      previewGradient: 'linear-gradient(135deg, #052E16 0%, #15803D 50%, #86EFAC 100%)',
-    },
-    {
-      id: 'radiant_white_lotus_bloom',
-      category: 'gardens',
-      title:
-        activeLang === 'pb'
-          ? 'ਖਿੜਿਆ ਹੋਇਆ ਸ਼ਵੇਤ ਕਮਲ ਦਰਸ਼ਨ'
-          : activeLang === 'en'
-          ? 'Radiant Blooming White Lotus'
-          : 'प्रफुल्लित श्वेत कमल दर्शन',
-      sub:
-        activeLang === 'pb'
-          ? 'ਸ਼ੁੱਧ ਸ਼ਵੇਤ ਕਮਲ ਦਲ ਤੇ ਹਰਿਆਲੀ'
-          : activeLang === 'en'
-          ? 'Pure Luminous White Lotus on Emerald Leaves'
-          : 'हरित पत्तों पर दैदीप्यमान शुद्ध श्वेत कमल',
-      useProceduralCanvas: true,
-      accent: '#34D399',
-      previewGradient: 'linear-gradient(135deg, #022C22 0%, #059669 50%, #D1FAE5 100%)',
-    },
-
-    // 🌿 श्रेणी ३: शांत प्रकृति (Serene Nature)
-    {
-      id: 'tapovan_golden_sunrise_banyan',
-      category: 'nature',
-      title:
-        activeLang === 'pb'
-          ? 'ਤਪੋਵਨ ਸੁਨਹਿਰੀ ਜੰਗਲ ਝਰਨਾ'
-          : activeLang === 'en'
-          ? 'Sunlit Forest Cascade & Pool'
-          : 'तपोवन स्वर्णिम वन प्रपात',
-      sub:
-        activeLang === 'pb'
-          ? 'ਸੁਨਹਿਰੀ ਕਿਰਨਾਂ, ਸ਼ਵੇਤ ਫੁੱਲ ਤੇ ਨਿਰਮਲ ਝਰਨਾ'
-          : activeLang === 'en'
-          ? 'Golden Sunbeams, White Blossoms & Emerald Cascade'
-          : 'स्वर्ण किरणें, श्वेत पुष्प व निर्मल जलप्रपात',
-      useProceduralCanvas: true,
-      accent: '#FACC15',
-      previewGradient: 'linear-gradient(135deg, #241103 0%, #63320B 50%, #E08226 100%)',
-    },
-    {
-      id: 'sacred_hillside_nature_grove',
-      category: 'nature',
-      title:
-        activeLang === 'pb'
-          ? 'ਹਰਾ ਪਰਬਤ ਝਰਨਾ'
-          : activeLang === 'en'
-          ? 'Emerald Mountain Waterfall'
-          : 'हरित पर्वत झरना',
-      sub:
-        activeLang === 'pb'
-          ? 'ਹਰੀਆਂ ਪਹਾੜੀਆਂ ਤੇ ਨਿਰਮਲ ਝਰਨਾ ਧਾਰਾ'
-          : activeLang === 'en'
-          ? 'Lush Green Hills & Flowing Cascade'
-          : 'हरियाली, पर्वत शृंखला व स्वच्छ निर्झर धारा',
-      useProceduralCanvas: true,
-      accent: '#38BDF8',
-      previewGradient: 'linear-gradient(135deg, #041724 0%, #0A3654 50%, #156B9E 100%)',
-    },
-    {
-      id: 'brahma_muhurta_dawn',
-      category: 'nature',
-      title:
-        activeLang === 'pb'
-          ? 'ਬ੍ਰਹਮ ਮੁਹੂਰਤ ਸੂਰਜ-ਉਦੇ'
-          : activeLang === 'en'
-          ? 'Brahma Muhurta Dawn'
-          : 'ब्रह्म मुहूर्त सूर्योदय',
-      sub:
-        activeLang === 'pb'
-          ? 'ਸੁਨਹਿਰੀ ਪ੍ਰਭਾਤ, ਜੰਗਲ ਤੇ ਸ਼ਾਂਤ ਝਰਨਾ'
-          : activeLang === 'en'
-          ? 'Golden Sunrise Rays & Tranquil Nature'
-          : 'धुंध-छादित प्रभात, स्वर्णिम किरणें व जलधारा',
-      useProceduralCanvas: true,
-      accent: '#FAD074',
-      previewGradient: 'linear-gradient(135deg, #100726 0%, #2D1148 50%, #B45309 100%)',
-    },
-    {
-      id: 'banyan_ghat',
-      category: 'nature',
-      title: t.themeBanyanGhat,
-      sub:
-        activeLang === 'pb'
-          ? 'ਪਾਵਨ ਬਰਗਦ ਛਾਂ ਤੇ ਸ਼ਵੇਤ ਮੰਦਿਰ'
-          : activeLang === 'en'
-          ? 'Sacred Banyan Shade & White Temple'
-          : 'पावन वट वृक्ष छाया व श्वेत मंदिर',
-      useProceduralCanvas: true,
-      accent: '#FACC15',
-      previewGradient: 'linear-gradient(135deg, #1A120B 0%, #442D15 50%, #8A5B20 100%)',
-    },
-    {
-      id: 'misty_emerald_waterfall_lake',
-      category: 'nature',
-      title:
-        activeLang === 'pb'
-          ? 'ਨੀਲ-ਹਰੀ ਵਾਦੀ ਝਰਨਾ ਤੇ ਸਰੋਵਰ'
-          : activeLang === 'en'
-          ? 'Misty Emerald Waterfall & Lake'
-          : 'नील-हरित वादी झरना व सरोवर',
-      sub:
-        activeLang === 'pb'
-          ? 'ਧੁੰਦ ਵਾਲੀਆਂ ਪਹਾੜੀਆਂ, ਝਰਨਾ ਤੇ ਸ਼ਾਂਤ ਝੀਲ'
-          : activeLang === 'en'
-          ? 'Misty Green Valley Cascade & Tranquil Lake'
-          : 'धुंध से ढकी हरित वादियाँ, प्रपात व शांत जल',
-      useProceduralCanvas: true,
-      accent: '#38BDF8',
-      previewGradient: 'linear-gradient(135deg, #042F2E 0%, #0F766E 50%, #5EEAD4 100%)',
-    },
-
-    // 💠 श्रेणी ४: दिव्य ज्यामितीय पैटर्न (Sacred Geometric Patterns)
-    {
-      id: 'ashtakamal_mandala',
-      category: 'geometry',
-      title:
-        activeLang === 'pb'
-          ? 'ਸਤਿਲੋਕ ਸੁਨਹਿਰੀ ਪ੍ਰਤੀਕ'
-          : activeLang === 'en'
-          ? 'Satyalok Golden Medallion'
-          : 'सत्यलोक स्वर्ण प्रतीक',
-      sub:
-        activeLang === 'pb'
-          ? '।। ਸਤਯਨਾਮ ।। ਸੁਨਹਿਰੀ ਫ੍ਰੇਮ ਤੇ ਸ਼ਵੇਤ ਕਮਲ'
-          : activeLang === 'en'
-          ? 'Sacred Golden Frame & Trilingual Emblem'
-          : '।। सत्यनाम ।। स्वर्ण फ्रेम व त्रिभाषी प्रतीक',
-      useProceduralCanvas: true,
-      accent: '#FACC15',
-      previewGradient: 'linear-gradient(135deg, #1A0606 0%, #2D0A0A 50%, #421010 100%)',
-    },
-    {
-      id: 'royal_arch_lattice',
-      category: 'geometry',
-      title:
-        activeLang === 'pb'
-          ? 'ਸੁਨਹਿਰੀ ਜਾਲ ਤੇ ਸਤਿਲੋਕ ਮਹਿਲ'
-          : activeLang === 'en'
-          ? 'Celestial Palace & Royal Frame'
-          : 'स्वर्ण जाल व सत्यलोक महल',
-      sub:
-        activeLang === 'pb'
-          ? 'ਸਤਿਲੋਕ ਸੁਨਹਿਰੀ ਮਹਿਲ ਤੇ ਦਿਵਯ ਪ੍ਰਕਾਸ਼'
-          : activeLang === 'en'
-          ? 'Satyalok Celestial Gold Architecture'
-          : 'सत्यलोक स्वर्ण महल व दिव्य प्रकाश सोपान',
-      useProceduralCanvas: true,
-      accent: '#F59E0B',
-      previewGradient: 'linear-gradient(135deg, #180B05 0%, #35160A 50%, #522210 100%)',
-    },
-    {
-      id: 'royal_bhojpatra',
-      category: 'geometry',
-      title:
-        activeLang === 'pb'
-          ? 'ਸ਼ਾਹੀ ਭੋਜਪੱਤਰ ਕਰੀਮ'
-          : activeLang === 'en'
-          ? 'Royal Bhojpatra Cream'
-          : 'शाही भोजपत्र क्रीम',
-      sub:
-        activeLang === 'pb'
-          ? 'ਸੁਨਹਿਰੀ ਤੇ ਪ੍ਰਾਚੀਨ ਭੋਜਪੱਤਰ'
-          : activeLang === 'en'
-          ? 'Royal Cream & Gold'
-          : 'स्वर्ण एवं प्राचीन भोजपत्र',
-      useProceduralCanvas: true,
-      accent: '#FACC15',
-      previewGradient: 'linear-gradient(135deg, #FAF3E0 0%, #F5E6C4 50%, #EBD5A0 100%)',
-    },
-    {
-      id: 'sacred_framed_white_lotus',
-      category: 'geometry',
-      title:
-        activeLang === 'pb'
-          ? 'ਸੁਨਹਿਰੀ ਫ੍ਰੇਮ — ਦਿਵਯ ਸ਼ਵੇਤ ਕਮਲ'
-          : activeLang === 'en'
-          ? 'Golden Framed Luminous Lotus'
-          : 'स्वर्ण फ्रेम — दिव्य श्वेत कमल',
-      sub:
-        activeLang === 'pb'
-          ? 'ਸੁਨਹਿਰੀ ਬਾਰਡਰ ਤੇ ਨਿਰਮਲ ਜਲ ਤੇ ਦਿਵਯ ਕਮਲ'
-          : activeLang === 'en'
-          ? 'Delicate Golden Border & Glowing White Lotus'
-          : 'पारंपरिक स्वर्ण बॉर्डर व दैदीप्यमान श्वेत कमल',
-      useProceduralCanvas: true,
-      accent: '#FACC15',
-      previewGradient: 'linear-gradient(135deg, #FEFCE8 0%, #FDE68A 50%, #D97706 100%)',
-    },
-  ];
 
   // Render wallpaper on Canvas whenever controls change
   const renderWallpaperCanvas = async () => {
@@ -855,9 +411,12 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
     ctx.clearRect(0, 0, width, height);
     await preloadSacredCanvasEmblems();
 
-    const presetObj = presetsList.find((p) => p.id === selectedPreset) || presetsList[0];
+    const activeFolderItem = customPhotoSrc
+      ? discoveredFolders.find((item) => item.imgSrc === customPhotoSrc)
+      : undefined;
+    const isProtectedSwaroopImg = Boolean(activeFolderItem?.protectSwaroop);
 
-    // 1. Draw Background: Custom Photo OR Image Asset OR 100% Offline Procedural Sacred Art
+    // 1. Draw Background: Protected Swaroop Sandalwood Parchment OR Photo OR Procedural Art
     let isLoaded = false;
 
     const drawImageWithSmartFit = (
@@ -871,7 +430,6 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
       const canvasRatio = width / height;
 
       if (fitMode === 'fit') {
-        // Draw soft blurred ambient backdrop so framed portrait/square photos never crop or leave blank bars
         let bgW = width;
         let bgH = height;
         if (imgRatio > canvasRatio) {
@@ -911,7 +469,9 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
       ctx.drawImage(img, dx, dy, dw, dh);
     };
 
-    if (selectedPreset === 'custom_photo' && customPhotoSrc) {
+    let protectedSplitBottomY = 0;
+
+    if (customPhotoSrc) {
       try {
         const img = new Image();
         img.crossOrigin = 'anonymous';
@@ -923,24 +483,45 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
 
         if (img.complete && img.naturalWidth > 0) {
           isLoaded = true;
-          drawImageWithSmartFit(img, customImageFit, customZoom, customOffsetX, customOffsetY);
-        }
-      } catch {
-        isLoaded = false;
-      }
-    } else if (presetObj.imgSrc && !presetObj.useProceduralCanvas) {
-      try {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        await new Promise<void>((resolve) => {
-          img.onload = () => resolve();
-          img.onerror = () => resolve();
-          img.src = presetObj.imgSrc!;
-        });
+          if (isProtectedSwaroopImg && textMode !== 'none') {
+            // Warm silk-sandalwood parchment card: ZERO text ever sits on the sacred image!
+            ctx.fillStyle = '#FAF1DC';
+            ctx.fillRect(0, 0, width, height);
 
-        if (img.complete && img.naturalWidth > 0) {
-          isLoaded = true;
-          drawImageWithSmartFit(img, customImageFit);
+            const framePad = showCornerOrnaments ? Math.round(Math.min(width, height) * 0.048) : 20;
+            const zoneH = Math.round(height * (aspectRatio === '16:9' ? 0.50 : 0.44));
+            const zoneW = width - framePad * 2;
+            const imgRatio = img.naturalWidth / img.naturalHeight;
+            const boxRatio = zoneW / zoneH;
+            let dw = zoneW;
+            let dh = zoneH;
+            if (imgRatio > boxRatio) {
+              dw = zoneW;
+              dh = zoneW / imgRatio;
+            } else {
+              dh = zoneH;
+              dw = zoneH * imgRatio;
+            }
+            const dx = framePad + (zoneW - dw) / 2;
+            const dy = framePad + (zoneH - dh) / 2;
+            ctx.fillStyle = '#F5E8C7';
+            ctx.fillRect(framePad, framePad, zoneW, zoneH);
+            ctx.drawImage(img, dx, dy, dw, dh);
+
+            // Soft silk-sandalwood lower-edge fade ONLY at the bottom seam into warm parchment
+            const seamH = Math.max(48, Math.round(zoneH * 0.16));
+            const seamTop = framePad + zoneH - seamH;
+            const fadeGrad = ctx.createLinearGradient(0, seamTop, 0, framePad + zoneH);
+            fadeGrad.addColorStop(0, 'rgba(250, 241, 220, 0)');
+            fadeGrad.addColorStop(0.65, 'rgba(250, 241, 220, 0.82)');
+            fadeGrad.addColorStop(1, '#FAF1DC');
+            ctx.fillStyle = fadeGrad;
+            ctx.fillRect(framePad, seamTop, zoneW, seamH + 4);
+
+            protectedSplitBottomY = framePad + zoneH + 14;
+          } else {
+            drawImageWithSmartFit(img, customImageFit, customZoom, customOffsetX, customOffsetY);
+          }
         }
       } catch {
         isLoaded = false;
@@ -948,55 +529,64 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
     }
 
     if (!isLoaded) {
-      // 100% Offline Procedural Sacred Canvas Art (respects Border On/Off toggle)
       drawProceduralWallpaper(ctx, selectedPreset, width, height, showCornerOrnaments);
     }
 
     if (textMode !== 'none') {
-      // 2. High-Contrast Gentle Readability Vignette
-      drawReadabilityVignette(ctx, width, height, overlayOpacity);
+      const isParchment = isLoaded && isProtectedSwaroopImg;
+      const primaryInk = isParchment ? '#3A1A0A' : '#FFFFFF';
+      const accentInk = isParchment ? '#7C1D00' : accentColor;
+      const frameInk = isParchment ? '#C59B27' : accentColor;
 
-      // 3. Ornate Double-Line Golden Corner Frame (respects Border On/Off toggle)
-      if (showCornerOrnaments) {
-        drawOrnateDoubleGoldFrame(ctx, width, height, accentColor, accentColor);
+      if (!isParchment) {
+        drawReadabilityVignette(ctx, width, height, overlayOpacity);
       }
 
-      // 4. HEADER BRANDING (TOP CENTER) — Prominent ॥ सत्यनाम ॥ on every generated wallpaper
-      drawSatyanaamBannerOnCanvas(ctx, width / 2, height * 0.08, {
-        language: activeLang,
-        color: '#FFFFFF',
-        fontSize: 34,
-        shadow: true,
-        iconScale: 0.95,
-        maxWidth: width - 120,
-      });
+      // Ornate Double-Line Golden Corner Frame (respects Border On/Off toggle)
+      if (showCornerOrnaments) {
+        drawOrnateDoubleGoldFrame(ctx, width, height, frameInk, frameInk);
+      }
 
-      ctx.direction = 'ltr';
-      ctx.font = 'bold 26px "Noto Serif Devanagari", "Gurmukhi MN", Georgia, serif';
-      ctx.fillStyle = accentColor;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(
-        activeLang === 'pb'
-          ? 'ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ'
-          : activeLang === 'en'
-          ? 'Bandichhod Satguru Kabir Saheb'
-          : 'बंदीछोड़ सतगुरु कबीर साहेब',
-        width / 2,
-        height * 0.125,
-        width - 160
-      );
+      // Optional Top ॥ सत्यनाम ॥ Mantra Header
+      if (showSatyanaamHeader) {
+        const bannerY = isParchment ? protectedSplitBottomY + 26 : height * 0.08;
+        drawSatyanaamBannerOnCanvas(ctx, width / 2, bannerY, {
+          language: activeLang,
+          color: isParchment ? '#7C1D00' : '#FFFFFF',
+          fontSize: isParchment ? 30 : 34,
+          shadow: !isParchment,
+          iconScale: 0.9,
+          maxWidth: width - 120,
+        });
 
-      // Subtle clean hairline beneath header (no stray floating dot/symbol above Vani)
-      ctx.save();
-      ctx.strokeStyle = accentColor;
-      ctx.globalAlpha = 0.35;
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(width * 0.3, height * 0.155);
-      ctx.lineTo(width * 0.7, height * 0.155);
-      ctx.stroke();
-      ctx.restore();
+        if (!isParchment) {
+          ctx.direction = 'ltr';
+          ctx.font = 'bold 26px "Noto Serif Devanagari", "Gurmukhi MN", Georgia, serif';
+          ctx.fillStyle = accentInk;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(
+            activeLang === 'pb'
+              ? 'ਬੰਦੀਛੋੜ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ'
+              : activeLang === 'en'
+              ? 'Bandichhod Satguru Kabir Saheb'
+              : 'बंदीछोड़ सतगुरु कबीर साहेब',
+            width / 2,
+            height * 0.125,
+            width - 160
+          );
+
+          ctx.save();
+          ctx.strokeStyle = accentInk;
+          ctx.globalAlpha = 0.35;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(width * 0.3, height * 0.155);
+          ctx.lineTo(width * 0.7, height * 0.155);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
 
       // 5. TEXT CONTENT SELECTION & PREPARATION
       let verseText = '';
@@ -1041,18 +631,32 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
       }
 
       // Badge Title (only if categoryBadge is provided)
+      const badgeY = isParchment
+        ? protectedSplitBottomY + (showSatyanaamHeader ? 68 : 22)
+        : showSatyanaamHeader
+        ? height * 0.195
+        : height * 0.105;
       if (categoryBadge) {
-        ctx.fillStyle = accentColor;
-        ctx.font = 'bold 24px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
+        ctx.fillStyle = accentInk;
+        ctx.font = 'bold 22px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(categoryBadge, width / 2, height * 0.195, width - 160);
+        ctx.fillText(categoryBadge, width / 2, badgeY, width - 160);
       }
 
-      // 6. MEASURE VERSE & BHAVARTH FIRST SO 9:16 & 1:1 ARE PERFECTLY CENTERED (No empty lower-half gap)
-      const safeBandTop = height * (categoryBadge ? 0.235 : 0.205);
-      const footerReservedTop = showBranding ? height - 172 : height - 120;
-      const safeBandHeight = Math.max(240, footerReservedTop - safeBandTop);
+      // 6. MEASURE VERSE & BHAVARTH FIRST SO ALL RATIOS ARE PERFECTLY CENTERED
+      const safeBandTop = isParchment
+        ? badgeY + (categoryBadge ? 34 : 12)
+        : showSatyanaamHeader
+        ? height * (categoryBadge ? 0.235 : 0.205)
+        : height * (categoryBadge ? 0.145 : 0.10);
+      const footerReservedTop =
+        showBranding && showSahebBandagiFooter
+          ? height - 168
+          : showBranding || showSahebBandagiFooter
+          ? height - 126
+          : height - 74;
+      const safeBandHeight = Math.max(200, footerReservedTop - safeBandTop);
 
       const rawLines = verseText
         .split('\n')
@@ -1060,14 +664,16 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
         .filter(Boolean);
 
       const maxVerseWidth = width - 160;
-      let effectiveVerseFontSize = rawLines.length > 3
+      let effectiveVerseFontSize = isParchment
+        ? Math.min(verseFontSize, 34)
+        : rawLines.length > 3
         ? Math.max(22, Math.min(verseFontSize, 32))
         : verseFontSize;
       let visibleVerseLines: string[] = [];
       let verseLineHeight = effectiveVerseFontSize * 1.48;
 
       if (rawLines.length > 0) {
-        for (let testSize = effectiveVerseFontSize; testSize >= 20; testSize -= 1) {
+        for (let testSize = effectiveVerseFontSize; testSize >= 18; testSize -= 1) {
           ctx.font = `bold italic ${testSize}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif`;
           if (rawLines.every((l) => ctx.measureText(l).width <= maxVerseWidth)) {
             effectiveVerseFontSize = testSize;
@@ -1097,30 +703,30 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
         });
         const maxVerseDisplayLines = aspectRatio === '9:16' ? 8 : 5;
         visibleVerseLines = wrappedVerseLines.slice(0, maxVerseDisplayLines);
-        verseLineHeight = effectiveVerseFontSize * (visibleVerseLines.length > 4 ? 1.38 : 1.54);
+        verseLineHeight = effectiveVerseFontSize * (visibleVerseLines.length > 4 ? 1.38 : 1.52);
       }
 
       const verseBlockHeight = visibleVerseLines.length > 0
-        ? visibleVerseLines.length * verseLineHeight + 52
+        ? visibleVerseLines.length * verseLineHeight + 48
         : 0;
 
       // Measure Bhavarth card height
       const boxW = width - 160;
       const boxX = 80;
       const bhavarthLabel = activeLang === 'pb' ? 'ਭਾਵਾਰਥ:' : activeLang === 'en' ? 'Essence:' : 'भावार्थ:';
-      const titleHeight = 46;
-      const topPadding = 22;
-      const bottomPadding = 24;
-      const maxAllowedBoxH = Math.max(140, safeBandHeight - verseBlockHeight - (aspectRatio === '9:16' ? 120 : 48));
+      const titleHeight = 42;
+      const topPadding = 18;
+      const bottomPadding = 20;
+      const maxAllowedBoxH = Math.max(115, safeBandHeight - verseBlockHeight - (aspectRatio === '9:16' ? 76 : 36));
 
-      let curBhavarthFontSize = bhavarthFontSize;
+      let curBhavarthFontSize = isParchment ? Math.min(bhavarthFontSize, 24) : bhavarthFontSize;
       let bLines: string[] = [];
-      let bLineHeight = curBhavarthFontSize * 1.56;
+      let bLineHeight = curBhavarthFontSize * 1.52;
       let finalBoxH = 0;
 
       if (bhavarthText) {
         const bWords = bhavarthText.split(/\s+/).filter(Boolean);
-        while (curBhavarthFontSize >= 14) {
+        while (curBhavarthFontSize >= 13) {
           ctx.font = `${curBhavarthFontSize}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif`;
           bLines = [];
           let curLine = '';
@@ -1134,10 +740,10 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
             }
           }
           if (curLine) bLines.push(curLine);
-          bLineHeight = curBhavarthFontSize * 1.56;
+          bLineHeight = curBhavarthFontSize * 1.52;
           const totalContentH = topPadding + titleHeight + (bLines.length * bLineHeight) + bottomPadding;
-          if (totalContentH <= maxAllowedBoxH || curBhavarthFontSize <= 14) {
-            finalBoxH = Math.min(maxAllowedBoxH, Math.max(120, totalContentH));
+          if (totalContentH <= maxAllowedBoxH || curBhavarthFontSize <= 13) {
+            finalBoxH = Math.min(maxAllowedBoxH, Math.max(108, totalContentH));
             break;
           }
           curBhavarthFontSize -= 1;
@@ -1145,7 +751,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
       }
 
       const middleGap = verseBlockHeight > 0 && finalBoxH > 0
-        ? Math.min(aspectRatio === '9:16' ? 92 : 42, Math.max(24, (safeBandHeight - verseBlockHeight - finalBoxH) * 0.36))
+        ? Math.min(aspectRatio === '9:16' ? 56 : 32, Math.max(16, (safeBandHeight - verseBlockHeight - finalBoxH) * 0.34))
         : 0;
       const totalGroupH = verseBlockHeight + middleGap + finalBoxH;
       let currentY = safeBandTop + Math.max(0, (safeBandHeight - totalGroupH) / 2);
@@ -1153,10 +759,12 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
       // Draw Verse lines
       if (visibleVerseLines.length > 0) {
         currentY += verseLineHeight * 0.5;
-        ctx.fillStyle = '#FFFFFF';
+        ctx.fillStyle = primaryInk;
         ctx.font = `bold italic ${effectiveVerseFontSize}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif`;
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
-        ctx.shadowBlur = 12;
+        if (!isParchment) {
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
+          ctx.shadowBlur = 12;
+        }
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
@@ -1165,18 +773,18 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
           currentY += verseLineHeight;
         });
 
-        ctx.font = 'bold 24px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
-        ctx.fillStyle = accentColor;
-        ctx.fillText(SACRED_SHARE_TEMPLATE.attribution[activeLang], width / 2, currentY + 14, maxVerseWidth);
-        currentY += 52 - verseLineHeight * 0.5;
+        ctx.font = 'bold 23px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
+        ctx.fillStyle = accentInk;
+        ctx.fillText(SACRED_SHARE_TEMPLATE.attribution[activeLang], width / 2, currentY + 12, maxVerseWidth);
+        currentY += 48 - verseLineHeight * 0.5;
         ctx.shadowBlur = 0;
       }
 
       // Draw Bhavarth Card Box
       if (bhavarthText && finalBoxH > 0) {
         const boxY = Math.min(footerReservedTop - finalBoxH, currentY + middleGap);
-        ctx.fillStyle = `rgba(12, 10, 8, ${glassCardOpacity})`;
-        ctx.strokeStyle = accentColor;
+        ctx.fillStyle = isParchment ? 'rgba(255, 251, 240, 0.92)' : `rgba(12, 10, 8, ${glassCardOpacity})`;
+        ctx.strokeStyle = isParchment ? 'rgba(197, 155, 39, 0.65)' : accentColor;
         ctx.lineWidth = 2;
         if (typeof ctx.roundRect === 'function') {
           ctx.beginPath();
@@ -1188,13 +796,13 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
           ctx.strokeRect(boxX, boxY, boxW, finalBoxH);
         }
 
-        ctx.fillStyle = accentColor;
-        ctx.font = 'bold 24px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
+        ctx.fillStyle = isParchment ? '#7C1D00' : accentColor;
+        ctx.font = 'bold 22px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(bhavarthLabel, width / 2, boxY + topPadding + 20, boxW - 48);
+        ctx.fillText(bhavarthLabel, width / 2, boxY + topPadding + 18, boxW - 48);
 
-        ctx.fillStyle = '#FEF08A';
+        ctx.fillStyle = isParchment ? '#5C3A21' : '#FEF08A';
         ctx.font = `${curBhavarthFontSize}px "Noto Serif Devanagari", "Noto Serif Gurmukhi", Georgia, serif`;
         const bBodyTop = boxY + topPadding + titleHeight;
         const bBodyH = finalBoxH - topPadding - titleHeight - bottomPadding;
@@ -1206,7 +814,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
         });
       }
 
-      // 8. FOOTER BRANDING with generous bottom padding so footer lines NEVER touch or overlap lower border
+      // 8. INDEPENDENT FOOTER CONTROLS (Saheb World Seal/Watermark & ॥ साहेब बंदगी साहेब ॥)
       if (showBranding) {
         const footerL1 =
           activeLang === 'pb'
@@ -1217,20 +825,22 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
 
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillStyle = accentColor;
-        ctx.font = 'bold 22px "Noto Sans Devanagari", "Noto Sans Gurmukhi", sans-serif';
-        ctx.fillText(footerL1, width / 2, height - 134, width - 160);
+        ctx.fillStyle = isParchment ? '#8A6524' : accentColor;
+        ctx.font = 'bold 21px "Noto Sans Devanagari", "Noto Sans Gurmukhi", sans-serif';
+        ctx.fillText(footerL1, width / 2, showSahebBandagiFooter ? height - 130 : height - 80, width - 160);
       }
 
-      drawSahebBandagiFooterOnCanvas(ctx, width / 2, height - 76, {
-        language: activeLang,
-        color: '#FFFFFF',
-        fontSize: 26,
-        shadow: true,
-        iconScale: 0.82,
-        align: 'center',
-        maxWidth: width - 120,
-      });
+      if (showSahebBandagiFooter) {
+        drawSahebBandagiFooterOnCanvas(ctx, width / 2, height - 76, {
+          language: activeLang,
+          color: isParchment ? '#7C1D00' : '#FFFFFF',
+          fontSize: 25,
+          shadow: !isParchment,
+          iconScale: 0.82,
+          align: 'center',
+          maxWidth: width - 120,
+        });
+      }
     }
 
     // Save canvas as Blob URL for immediate preview
@@ -1246,7 +856,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
           fileName: `SahebWorld_Nature_Wallpaper_${Date.now()}.png`,
         });
       },
- 'image/png',
+      'image/png',
       0.95
     );
   };
@@ -1273,6 +883,8 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
     showCornerOrnaments,
     verseFontSize,
     bhavarthFontSize,
+    showSatyanaamHeader,
+    showSahebBandagiFooter,
     showBranding,
     activeLang,
     sggsVerses,
@@ -1281,21 +893,24 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
   const handleResetSettings = () => {
     try {
       sacredHaptics.lightTap();
-      setSelectedCategory('dhams');
-      setSelectedPreset('lahartara_pond');
-      setCustomPhotoSrc(null);
       try {
         localStorage.removeItem('sahebworld_custom_wallpaper_photo');
       } catch {}
+      setIsUserUploadedPhoto(false);
+      setCustomPhotoSrc(defaultDiscoveredItem?.imgSrc || null);
+      setSelectedPreset('custom_photo');
       setAspectRatio('9:16');
       setTextMode('sakhi');
       setOverlayOpacity(0.55);
       setGlassCardOpacity(0.85);
       setVerseFontSize(40);
       setBhavarthFontSize(22);
-      setAccentColor('#38BDF8');
+      setAccentColor('#FACC15');
       setShowCornerOrnaments(true);
-      setCustomTitle('।। सत्यनाम ।।');
+      setShowSatyanaamHeader(!doesImageHaveBakedSatyanaam(defaultDiscoveredItem?.imgSrc));
+      setShowSahebBandagiFooter(true);
+      setShowBranding(true);
+      setCustomTitle('॥ सत्यनाम ॥');
       setCustomText('कबीर मेरी सिमरनी रसना ऊपरि रामु ॥\nआदि जुगादी सगल भगत ता को सुखु बिस्रामु ॥');
       setCustomBhavarth('मेरी रसना पर निरंतर राम नाम का वास है, यही मेरी सच्ची सिमरनी है। युगांतरों से समस्त भक्तों ने इसी से परम सुख पाया है।');
       setToastMessage(
@@ -1383,28 +998,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
   };
 
   return (
- <div className="space-y-6 max-w-7xl mx-auto pb-24">
-      {/* 8 Sacred Categories Folder Selector (lazy-loaded, safe inner box for styles/, silk-sandalwood fade for sacred images) */}
-      <SacredEightFolderGallery
-        language={activeLang}
-        mode="studio"
-        defaultCategory="anami_brahmand"
-        selectedImgSrc={customPhotoSrc || undefined}
-        sampleVani={customText}
-        sampleBhavarth={customBhavarth}
-        onSelectItem={(item) => {
-          setCustomPhotoSrc(item.imgSrc);
-          setSelectedPreset('custom_photo' as WallpaperPreset);
-          setToastMessage(
-            activeLang === 'pb'
-              ? `✓ ਚਿੱਤਰ ਚੁਣਿਆ ਗਿਆ: ${item.title}`
-              : activeLang === 'en'
-              ? `✓ Selected sacred image: ${item.title}`
-              : `✓ पावन चित्र चुना गया: ${item.title}`
-          );
-          setTimeout(() => setToastMessage(null), 2600);
-        }}
-      />
+ <div className="space-y-6 max-w-7xl mx-auto pb-6">
       {/* Header Banner */}
  <div
         style={{
@@ -1467,10 +1061,10 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
 
  <p className="text-xs sm:text-base text-amber-100/90 max-w-3xl leading-relaxed">
             {activeLang === 'pb'
-              ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀਆਂ ਪਾਵਨ ਸਾਖੀਆਂ, ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦੇ ਸਲੋਕ ਅਤੇ ਸਤਯਨਾਮ ਮਹਾਂਮੰਤਰ ਦੇ ਕੁਦਰਤੀ ਵਾਲਪੇਪਰ ਤਿਆਰ ਕਰੋ। ਮੋਬਾਈਲ (9:16), ਡੀਪੀ (1:1) ਤੇ ਡੈਸਕਟਾਪ (16:9) ਲਈ HD ਡਾਊਨਲੋਡ ਕਰੋ।'
+              ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀਆਂ ਪਾਵਨ ਸਾਖੀਆਂ, ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦੇ ਸਲੋਕ ਅਤੇ ਸਤਯਨਾਮ ਮਹਾਂਮੰਤਰ ਦੇ ਕੁਦਰਤੀ ਵਾਲਪੇਪਰ ਤਿਆਰ ਕਰੋ। ਮੋਬਾਈਲ (9:16), ਪ੍ਰੋਫਾਈਲ ਚਿੱਤਰ (1:1) ਤੇ ਡੈਸਕਟਾਪ (16:9) ਲਈ ਡਾਊਨਲੋਡ ਕਰੋ।'
               : activeLang === 'en'
               ? 'Create HD nature wallpapers of Satguru Kabir Saheb Sacred Sakhis, Sri Guru Granth Sahib Saloks, and Satyanaam Mantra for Mobile Lockscreen (9:16), DP (1:1), or Desktop (16:9).'
-              : 'सतगुरु कबीर साहेब की पावन साखियों, श्री गुरु ग्रंथ साहिब के सलोक एवं सत्यनाम महामंत्र के प्राकृतिक वॉलपेपर तैयार करें। मोबाइल लॉक-स्क्रीन (9:16), प्रोफाइल डीपी (1:1) व डेस्कटॉप (16:9) के लिए HD डाउनलोड करें।'}
+              : 'सतगुरु कबीर साहेब की पावन साखियों, श्री गुरु ग्रंथ साहिब के सलोक एवं सत्यनाम महामंत्र के प्राकृतिक वॉलपेपर तैयार करें। मोबाइल (9:16), प्रोफ़ाइल चित्र (1:1) व डेस्कटॉप (16:9) के लिए डाउनलोड करें।'}
  </p>
  </div>
  </div>
@@ -1482,25 +1076,25 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
           style={{ backgroundColor: theme.cardBg, borderColor: theme.cardBorder, color: theme.textPrimary }}
           className="lg:col-span-7 space-y-5 p-5 sm:p-6 rounded-3xl border backdrop-blur-md shadow-lg text-xs"
         >
-          {/* SECTION 1: PRESET BACKGROUND & CUSTOM PHOTO SELECTOR */}
+          {/* SECTION 1: UNIFIED 8 AUTO-DISCOVERED CATEGORIES (132 IMAGES) + CUSTOM PHOTO UPLOAD */}
  <div className="space-y-3">
- <div className="flex items-center justify-between">
+ <div className="flex items-center justify-between gap-2">
  <label className="font-bold text-sm font-serif text-amber-950 dark:text-amber-200 flex items-center gap-2">
  <ImageIcon className="w-4 h-4 text-amber-600" />
  <span>
                   {activeLang === 'pb'
-                    ? '੧. ਪਾਵਨ ਧਾਮ, ਕੁਦਰਤ ਥੀਮ ਜਾਂ ਫੋਟੋ ਚੁਣੋ:'
+                    ? '੧. ੮ ਪਾਵਨ ਸ਼੍ਰੇਣੀਆਂ (੧੩੨ ਚਿੱਤਰ) ਜਾਂ ਆਪਣੀ ਫੋਟੋ ਚੁਣੋ:'
                     : activeLang === 'en'
-                    ? '1. Select Sacred Dham, Nature Theme or Photo:'
-                    : '१. पावन धाम, प्राकृतिक थीम या फ़ोटो चुनें:'}
+                    ? '1. Select from 8 Sacred Categories (132 Images) or Upload Photo:'
+                    : '१. ८ पावन श्रेणियाँ (१३२ चित्र) या अपनी फ़ोटो चुनें:'}
  </span>
  </label>
- <span className="text-[10px] text-amber-700 dark:text-amber-300 font-semibold bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
+ <span className="text-[10px] text-amber-700 dark:text-amber-300 font-semibold bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20 shrink-0">
                 {activeLang === 'pb'
-                  ? '100% ਆਫਲਾਈਨ ਕੈਨਵਸ HD'
+                  ? '੧੦੦% ਆਫਲਾਈਨ'
                   : activeLang === 'en'
-                  ? '100% Offline Canvas HD'
-                  : '100% ऑफ़लाइन कैनवास HD'}
+                  ? '100% Offline HD'
+                  : '१००% ऑफ़लाइन'}
  </span>
  </div>
 
@@ -1522,43 +1116,31 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
  <Camera className="w-4 h-4 text-amber-600 shrink-0" />
  <span className="truncate">
                   {activeLang === 'pb'
-                    ? '📸 ਆਪਣੀ ਗੈਲਰੀ ਚੋਂ ਧਾਮ/ਚਿੱਤਰ ਅਪਲੋਡ ਕਰੋ'
+                    ? '📸 ਆਪਣੀ ਗੈਲਰੀ ਤੋਂ ਫੋਟੋ ਅਪਲੋਡ ਕਰੋ'
                     : activeLang === 'en'
-                    ? '📸 Upload Dham/Photo from Gallery'
-                    : '📸 अपनी गैलरी से धाम/चित्र अपलोड करें'}
+                    ? '📸 Upload Photo from Gallery'
+                    : '📸 अपनी गैलरी से फ़ोटो अपलोड करें'}
  </span>
  </button>
 
-              {customPhotoSrc && (
+              {isUserUploadedPhoto && customPhotoSrc && (
  <div className="flex items-center gap-1.5">
- <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedPreset('custom_photo');
-                      sacredHaptics.lightTap();
-                    }}
-                    className={`py-2 px-3 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
-                      selectedPreset === 'custom_photo'
-                        ? 'bg-amber-600 text-white border-amber-600 shadow-md ring-2 ring-amber-400/50'
-                        : 'border-amber-500/40 text-amber-900 dark:text-amber-200 hover:bg-amber-500/10'
-                    }`}
-                  >
+ <span className="py-2 px-3 rounded-xl border text-xs font-bold flex items-center gap-1.5 bg-amber-600 text-white border-amber-600 shadow-xs">
  <CheckCircle2 className="w-3.5 h-3.5 text-white" />
  <span>
-                      {activeLang === 'pb' ? 'ਮੇਰੀ ਫੋਟੋ' : activeLang === 'en' ? 'My Photo' : 'कस्टम चित्र'}
+                      {activeLang === 'pb' ? 'ਮੇਰੀ ਫੋਟੋ' : activeLang === 'en' ? 'My Photo' : 'मेरा चित्र'}
  </span>
- </button>
+ </span>
  <button
                     type="button"
-                    title={activeLang === 'pb' ? 'ਫੋਟੋ ਹਟਾਓ' : activeLang === 'en' ? 'Remove custom photo' : 'कस्टम फ़ोटो हटाएं'}
+                    title={activeLang === 'pb' ? 'ਫੋਟੋ ਹਟਾਓ' : activeLang === 'en' ? 'Remove custom photo' : 'अपना चित्र हटाएं'}
                     onClick={() => {
                       try {
                         localStorage.removeItem('sahebworld_custom_wallpaper_photo');
                       } catch {}
-                      setCustomPhotoSrc(null);
-                      if (selectedPreset === 'custom_photo') {
-                        setSelectedPreset('lahartara_pond');
-                      }
+                      setIsUserUploadedPhoto(false);
+                      setCustomPhotoSrc(defaultDiscoveredItem?.imgSrc || null);
+                      setShowSatyanaamHeader(!doesImageHaveBakedSatyanaam(defaultDiscoveredItem?.imgSrc));
                       sacredHaptics.lightTap();
                     }}
                     className="p-2 rounded-xl border border-red-500/30 text-red-500 hover:bg-red-500/10 transition cursor-pointer"
@@ -1569,87 +1151,33 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
               )}
  </div>
 
-            {/* 4 Curated Category Tabs */}
- <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-1">
-              {SACRED_WALLPAPER_CATEGORIES.map((cat) => {
-                const isCatActive = selectedCategory === cat.id && selectedPreset !== 'custom_photo';
-                return (
- <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => {
-                      setSelectedCategory(cat.id);
-                      sacredHaptics.lightTap();
-                      const firstInCat = presetsList.find((p) => p.category === cat.id);
-                      if (firstInCat && (selectedPreset === 'custom_photo' || !presetsList.some((p) => p.id === selectedPreset && p.category === cat.id))) {
-                        setSelectedPreset(firstInCat.id);
-                        setAccentColor(firstInCat.accent);
-                      }
-                    }}
-                    className={`py-2 px-2 rounded-xl text-[11px] font-bold border transition text-center flex items-center justify-center gap-1.5 cursor-pointer ${
-                      isCatActive
-                        ? 'bg-[#8B2500] text-white border-[#8B2500] shadow-sm font-semibold'
-                        : 'border-black/10 dark:border-white/10 text-stone-700 dark:text-stone-300 hover:bg-black/5 dark:hover:bg-white/5'
-                    }`}
-                  >
- <span>{cat.icon}</span>
- <span className="truncate">{cat.title[activeLang] || cat.title.hi}</span>
- </button>
+            {/* Unified 8 Auto-Discovered Categories Selector (132 Verified Sacred Images) */}
+            <SacredEightFolderGallery
+              language={activeLang}
+              mode="studio"
+              embedded
+              defaultCategory="anami_brahmand"
+              selectedImgSrc={customPhotoSrc || undefined}
+              sampleVani={customText}
+              sampleBhavarth={customBhavarth}
+              onSelectItem={(item) => {
+                setIsUserUploadedPhoto(false);
+                setCustomPhotoSrc(item.imgSrc);
+                setSelectedPreset('custom_photo');
+                const autoHideHeader =
+                  item.protectSwaroop || item.hasBakedMantra || doesImageHaveBakedSatyanaam(item.imgSrc);
+                setShowSatyanaamHeader(!autoHideHeader);
+                const localizedTitle = item.localizedTitles?.[activeLang] || item.title;
+                setToastMessage(
+                  activeLang === 'pb'
+                    ? `✓ ਚਿੱਤਰ ਚੁਣਿਆ ਗਿਆ: ${localizedTitle}`
+                    : activeLang === 'en'
+                    ? `✓ Selected image: ${localizedTitle}`
+                    : `✓ पावन चित्र चुना गया: ${localizedTitle}`
                 );
-              })}
- </div>
-
-            {/* Presets Grid for Active Category */}
- <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-              {presetsList
-                .filter((p) => p.category === selectedCategory)
-                .map((preset) => {
-                  const isSelected = selectedPreset === preset.id;
-                  return (
- <button
-                      key={preset.id}
-                      type="button"
-                      onClick={() => {
-                        setSelectedPreset(preset.id as WallpaperPreset);
-                        setAccentColor(preset.accent);
-                        sacredHaptics.lightTap();
-                      }}
-                      className={`p-2.5 rounded-2xl border text-left transition cursor-pointer flex items-center gap-3 relative overflow-hidden ${
-                        isSelected
-                          ? 'border-amber-600 ring-2 ring-amber-500/50 bg-amber-500/10 shadow-sm'
-                          : 'border-black/10 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/5'
-                      }`}
-                    >
-                      {/* Visual Thumbnail */}
- <div
-                        className="w-12 h-12 rounded-xl shrink-0 border border-amber-500/40 shadow-inner overflow-hidden flex items-center justify-center bg-black/50"
-                        style={{
-                          backgroundImage: preset.imgSrc
-                            ? `url(${preset.imgSrc})`
-                            : preset.previewGradient,
-                          backgroundSize: 'cover',
-                          backgroundPosition: 'center',
-                        }}
-                      />
-
- <div className="min-w-0 flex-1 pr-6">
- <strong className="block text-xs font-serif font-bold text-amber-950 dark:text-amber-100 truncate">
-                          {preset.title}
- </strong>
- <span className="text-[10px] text-gray-500 dark:text-gray-400 block truncate mt-0.5 leading-tight">
-                          {preset.sub}
- </span>
- </div>
-
-                      {isSelected && (
- <span className="absolute top-2 right-2 p-1 rounded-full bg-[#8B2500] text-white shadow-xs">
- <Check className="w-3 h-3" />
- </span>
-                      )}
- </button>
-                  );
-                })}
- </div>
+                setTimeout(() => setToastMessage(null), 2600);
+              }}
+            />
  </div>
 
           {/* SECTION 2: ASPECT RATIO */}
@@ -1658,10 +1186,10 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
  <Maximize2 className="w-4 h-4 text-amber-600" />
  <span>
                 {activeLang === 'pb'
-                  ? '੨. ਚਿੱਤਰ ਆਕਾਰ (Aspect Ratio):'
+                  ? '੨. ਚਿੱਤਰ ਅਨੁਪਾਤ:'
                   : activeLang === 'en'
                   ? '2. Canvas Aspect Ratio:'
-                  : '२. चित्र आकार (Aspect Ratio):'}
+                  : '२. चित्र अनुपात:'}
  </span>
  </label>
 
@@ -1692,10 +1220,10 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                   label: '🖼️ 1:1',
                   desc:
                     activeLang === 'pb'
-                      ? 'ਪ੍ਰੋਫਾਈਲ DP'
+                      ? 'ਪ੍ਰੋਫਾਈਲ ਚਿੱਤਰ'
                       : activeLang === 'en'
-                      ? 'Profile DP / Square Post'
-                      : 'प्रोफ़ाइल DP / व्हाट्सएप',
+                      ? 'Square / Profile'
+                      : 'प्रोफ़ाइल चित्र',
                 },
                 {
                   id: '16:9',
@@ -1711,7 +1239,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
  <button
                   key={rObj.id}
                   type="button"
-                  onClick={() => setAspectRatio(rObj.id as any)}
+                  onClick={() => setAspectRatio(rObj.id as '1:1' | '4:5' | '9:16' | '16:9')}
                   className={`p-2.5 rounded-2xl border text-center transition cursor-pointer ${
                     aspectRatio === rObj.id
                       ? 'bg-[#8B2500] text-white border-[#8B2500] shadow-md font-bold'
@@ -1740,10 +1268,10 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                   id: 'fill' as const,
                   label:
                     activeLang === 'pb'
-                      ? '⛶ ਫੁੱਲ ਕਵਰ (Full Fill)'
+                      ? '⛶ ਪੂਰਾ ਫ੍ਰੇਮ'
                       : activeLang === 'en'
                       ? '⛶ Full Cover Fill'
-                      : '⛶ फुल कवर (Full Fill)',
+                      : '⛶ पूर्ण फ़्रेम',
                 },
               ].map((fitOpt) => (
  <button
@@ -1797,7 +1325,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                   textMode === 'sggs' ? 'bg-[#8B2500] text-white shadow-xs' : 'text-gray-700 dark:text-gray-300'
                 }`}
               >
-                {activeLang === 'pb' ? 'SGGS ਸਲੋਕ' : activeLang === 'en' ? 'SGGS Salok' : 'SGGS सलोक'}
+                {activeLang === 'pb' ? 'ਗੁਰਬਾਣੀ ਸਲੋਕ' : activeLang === 'en' ? 'SGGS Salok' : 'गुरबाणी सलोक'}
  </button>
 
  <button
@@ -1817,7 +1345,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                   textMode === 'none' ? 'bg-[#8B2500] text-white shadow-xs' : 'text-gray-700 dark:text-gray-300'
                 }`}
               >
-                {activeLang === 'pb' ? '🚫 ਬਿਨਾਂ ਪਾਠ' : activeLang === 'en' ? '🚫 Text-Free HD' : '🚫 बिना पाठ (साफ़ चित्र)'}
+                {activeLang === 'pb' ? '🚫 ਬਿਨਾਂ ਪਾਠ' : activeLang === 'en' ? '🚫 Text-Free HD' : '🚫 बिना पाठ (शुद्ध चित्र)'}
  </button>
  </div>
 
@@ -1827,10 +1355,10 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
  <span>✨</span>
  <span>
                     {activeLang === 'pb'
-                      ? 'ਸਾਫ਼ HD ਵਾਲਪੇਪਰ ਮੋਡ: ਬਿਨਾਂ ਕਿਸੇ ਪਾਠ, ਵਿਗਨੇਟ ਜਾਂ ਵਾਟਰਮਾਰਕ ਦੇ ਸ਼ੁੱਧ ਚਿੱਤਰ।'
+                      ? 'ਸ਼ੁੱਧ ਵਾਲਪੇਪਰ ਮੋਡ: ਬਿਨਾਂ ਕਿਸੇ ਪਾਠ ਜਾਂ ਵਾਟਰਮਾਰਕ ਦੇ ਸ਼ੁੱਧ ਚਿੱਤਰ ਡਾਊਨਲੋਡ ਹੋਵੇਗਾ।'
                       : activeLang === 'en'
                       ? 'Text-Free HD Mode: 100% clean wallpaper without text, vignettes, or watermarks.'
-                      : 'साफ़ HD वॉलपेपर मोड: बिना किसी पाठ, विग्नेट अथवा वॉटरमार्क के १००% शुद्ध चित्र डाउनलोड होगा।'}
+                      : 'शुद्ध वॉलपेपर मोड: बिना किसी पाठ या वॉटरमार्क के १००% शुद्ध चित्र डाउनलोड होगा।'}
  </span>
  </p>
  </div>
@@ -1890,7 +1418,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
  <div className="space-y-2">
  <div>
  <label className="block text-[11px] font-bold text-amber-900 dark:text-amber-300 mb-1">
-                    {activeLang === 'pb' ? 'ਸਿਰਲੇਖ (Header Label - ਵਿਕਲਪਿਕ):' : activeLang === 'en' ? 'Header Label (Optional):' : 'शीर्षक (Header Label - ऐच्छिक):'}
+                    {activeLang === 'pb' ? 'ਸਿਰਲੇਖ (ਵਿਕਲਪਿਕ):' : activeLang === 'en' ? 'Header Label (Optional):' : 'शीर्षक (ऐच्छिक):'}
  </label>
  <input
                     type="text"
@@ -1903,7 +1431,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
 
  <div>
  <label className="block text-[11px] font-bold text-amber-900 dark:text-amber-300 mb-1">
-                    {activeLang === 'pb' ? 'ਮੂਲ ਸਾਖੀ / ਦੋਹਾ (2 ਸਤਰਾਂ - ਵਿਕਲਪਿਕ):' : activeLang === 'en' ? 'Original Sakhi / Couplet (Optional):' : 'मूल साखी / दोहा (2 पंक्तियाँ - ऐच्छिक):'}
+                    {activeLang === 'pb' ? 'ਮੂਲ ਸਾਖੀ / ਦੋਹਾ (ਵਿਕਲਪਿਕ):' : activeLang === 'en' ? 'Original Sakhi / Couplet (Optional):' : 'मूल साखी / दोहा (ऐच्छिक):'}
  </label>
  <textarea
                     rows={2}
@@ -1916,7 +1444,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
 
  <div>
  <label className="block text-[11px] font-bold text-amber-900 dark:text-amber-300 mb-1">
-                    {activeLang === 'pb' ? 'ਭਾਵਾਰਥ (Spiritual Essence - ਵਿਕਲਪਿਕ):' : activeLang === 'en' ? 'Spiritual Essence (Optional):' : 'भावार्थ (Spiritual Essence - ऐच्छिक):'}
+                    {activeLang === 'pb' ? 'ਭਾਵਾਰਥ (ਵਿਕਲਪਿਕ):' : activeLang === 'en' ? 'Spiritual Essence (Optional):' : 'भावार्थ (ऐच्छिक):'}
  </label>
  <textarea
                     rows={2}
@@ -1946,7 +1474,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
  <div>
  <div className="flex justify-between text-[11px] font-bold mb-1">
- <span>{activeLang === 'pb' ? 'ਡਾਰਕ ਵਿਗਨੇਟ ਛਾਂ:' : activeLang === 'en' ? 'Dark Vignette Shade:' : 'डार्क विग्नेट छाया:'}</span>
+ <span>{activeLang === 'pb' ? 'ਗੂੜ੍ਹਾ ਪਰਛਾਵਾਂ:' : activeLang === 'en' ? 'Dark Vignette Shade:' : 'गहरा आवरण छाया:'}</span>
  <span>{Math.round(overlayOpacity * 100)}%</span>
  </div>
  <input
@@ -2009,34 +1537,100 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
  </div>
  </div>
 
-            {/* Branding Toggle */}
+            {/* 3 Independent Sacred Mantra & Branding Toggles */}
+ <div className="space-y-2 mt-3">
+ {/* 1. ॥ सत्यनाम ॥ Top Sacred Header ON/OFF */}
  <div
-              className="flex items-center justify-between p-3.5 rounded-2xl border mt-3"
-              style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
-            >
+                className="flex items-center justify-between p-3 rounded-2xl border"
+                style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
+              >
  <span className="text-xs sm:text-sm font-serif font-bold text-amber-950 dark:text-amber-200">
-                {activeLang === 'pb'
-                  ? 'ਐਪ ਦਾ ਨਾਮ ਅਤੇ ਵਾਟਰਮਾਰਕ ਦਿਖਾਓ'
-                  : activeLang === 'en'
-                  ? 'Show "Saheb World" Branding & Watermark'
-                  : 'ऐप का नाम एवं वाटरमार्क दिखाएं'}
+                  {activeLang === 'pb'
+                    ? '॥ ਸਤਯਨਾਮ ॥ (ਸਿਖਰ ਪਾਵਨ ਮੰਤਰ)'
+                    : activeLang === 'en'
+                    ? '॥ Satyanaam ॥ (Top Sacred Header)'
+                    : '॥ सत्यनाम ॥ (शीर्ष पावन मंत्र)'}
  </span>
  <button
-                type="button"
-                onClick={() => {
-                  sacredHaptics.lightTap();
-                  setShowBranding((prev) => !prev);
-                }}
-                className={`w-12 h-6 rounded-full transition-colors relative p-1 cursor-pointer ${
-                  showBranding ? 'bg-[#6B1D1D]' : 'bg-gray-400 dark:bg-gray-600'
-                }`}
-              >
- <div
-                  className={`w-4 h-4 rounded-full bg-white transition-transform ${
-                    showBranding ? 'translate-x-6' : 'translate-x-0'
+                  type="button"
+                  aria-pressed={showSatyanaamHeader}
+                  onClick={() => {
+                    sacredHaptics.lightTap();
+                    setShowSatyanaamHeader((prev) => !prev);
+                  }}
+                  className={`w-12 h-6 rounded-full transition-colors relative p-1 cursor-pointer shrink-0 ${
+                    showSatyanaamHeader ? 'bg-[#6B1D1D]' : 'bg-gray-400 dark:bg-gray-600'
                   }`}
-                />
+                >
+ <div
+                    className={`w-4 h-4 rounded-full bg-white transition-transform ${
+                      showSatyanaamHeader ? 'translate-x-6' : 'translate-x-0'
+                    }`}
+                  />
  </button>
+ </div>
+
+ {/* 2. ॥ साहेब बंदगी साहेब ॥ Bottom Sacred Salutation ON/OFF */}
+ <div
+                className="flex items-center justify-between p-3 rounded-2xl border"
+                style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
+              >
+ <span className="text-xs sm:text-sm font-serif font-bold text-amber-950 dark:text-amber-200">
+                  {activeLang === 'pb'
+                    ? '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥ (ਚਰਨ ਵੰਦਨਾ)'
+                    : activeLang === 'en'
+                    ? '॥ Saheb Bandagi Saheb ॥ (Bottom Salutation)'
+                    : '॥ साहेब बंदगी साहेब ॥ (चरण वंदना)'}
+ </span>
+ <button
+                  type="button"
+                  aria-pressed={showSahebBandagiFooter}
+                  onClick={() => {
+                    sacredHaptics.lightTap();
+                    setShowSahebBandagiFooter((prev) => !prev);
+                  }}
+                  className={`w-12 h-6 rounded-full transition-colors relative p-1 cursor-pointer shrink-0 ${
+                    showSahebBandagiFooter ? 'bg-[#6B1D1D]' : 'bg-gray-400 dark:bg-gray-600'
+                  }`}
+                >
+ <div
+                    className={`w-4 h-4 rounded-full bg-white transition-transform ${
+                      showSahebBandagiFooter ? 'translate-x-6' : 'translate-x-0'
+                    }`}
+                  />
+ </button>
+ </div>
+
+ {/* 3. Saheb World Watermark / Seal ON/OFF */}
+ <div
+                className="flex items-center justify-between p-3 rounded-2xl border"
+                style={{ backgroundColor: theme.bgSecondary, borderColor: theme.cardBorder }}
+              >
+ <span className="text-xs sm:text-sm font-serif font-bold text-amber-950 dark:text-amber-200">
+                  {activeLang === 'pb'
+                    ? 'ਸਾਹੇਬ ਵਰਲਡ (ਵਾਟਰਮਾਰਕ ਤੇ ਮੋਹਰ)'
+                    : activeLang === 'en'
+                    ? 'Saheb World (Watermark & Seal)'
+                    : 'साहेब वर्ल्ड (वाटरमार्क एवं सील)'}
+ </span>
+ <button
+                  type="button"
+                  aria-pressed={showBranding}
+                  onClick={() => {
+                    sacredHaptics.lightTap();
+                    setShowBranding((prev) => !prev);
+                  }}
+                  className={`w-12 h-6 rounded-full transition-colors relative p-1 cursor-pointer shrink-0 ${
+                    showBranding ? 'bg-[#6B1D1D]' : 'bg-gray-400 dark:bg-gray-600'
+                  }`}
+                >
+ <div
+                    className={`w-4 h-4 rounded-full bg-white transition-transform ${
+                      showBranding ? 'translate-x-6' : 'translate-x-0'
+                    }`}
+                  />
+ </button>
+ </div>
  </div>
 
             {/* Accent Color Selection & Frame Toggle */}
@@ -2192,15 +1786,15 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
  <span>
                   {Boolean(globalWallpaper && (globalWallpaper === selectedPreset || (selectedPreset === 'custom_photo' && globalWallpaper === customPhotoSrc)))
                     ? activeLang === 'pb'
-                      ? 'ਵਾਲਪੇਪਰ ਹਟਾਓ (Remove Global)'
+                      ? 'ਪੂਰੇ ਐਪ ਤੋਂ ਹਟਾਓ'
                       : activeLang === 'en'
                       ? 'Remove Global Wallpaper'
-                      : 'वॉलपेपर हटाएं (Remove Global)'
+                      : 'पूरे ऐप से हटाएं'
                     : activeLang === 'pb'
-                    ? 'ਪੂਰੇ ਐਪ ਤੇ ਲਗਾਓ (Apply Globally)'
+                    ? 'ਪੂਰੇ ਐਪ ਤੇ ਲਾਗੂ ਕਰੋ'
                     : activeLang === 'en'
                     ? 'Apply Across Entire App'
-                    : 'पूरे ऐप पर लगाएं (Apply Globally)'}
+                    : 'पूरे ऐप पर लागू करें'}
  </span>
  </button>
 
@@ -2213,10 +1807,10 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
  <Download className="w-4.5 h-4.5" />
  <span>
                   {activeLang === 'pb'
-                    ? 'HD ਵਾਲਪੇਪਰ ਡਾਊਨਲੋਡ ਕਰੋ (PNG)'
+                    ? 'ਉੱਚ ਗੁਣਵੱਤਾ ਵਾਲਪੇਪਰ ਡਾਊਨਲੋਡ ਕਰੋ'
                     : activeLang === 'en'
                     ? 'Download HD Wallpaper (PNG)'
-                    : 'HD वॉलपेपर डाउनलोड करें (PNG)'}
+                    : 'उच्च गुणवत्ता वॉलपेपर डाउनलोड करें'}
  </span>
  </button>
 
@@ -2243,7 +1837,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
  <p className="leading-relaxed">
                 {activeLang === 'pb' ? (
  <>
- <strong>ਮੋਬਾਈਲ ਲੌਕ-ਸਕ੍ਰੀਨ ਸੁਝਾਅ:</strong> ਡਾਊਨਲੋਡ ਕੀਤੇ ਚਿੱਤਰ ਨੂੰ ਆਪਣੇ ਫ਼ੋਨ ਦੀ ਗੈਲਰੀ ਵਿੱਚ ਖੋਲ੍ਹੋ ਅਤੇ "Set as Wallpaper" ਚੁਣੋ।
+ <strong>ਮੋਬਾਈਲ ਲੌਕ-ਸਕ੍ਰੀਨ ਸੁਝਾਅ:</strong> ਡਾਊਨਲੋਡ ਕੀਤੇ ਚਿੱਤਰ ਨੂੰ ਆਪਣੇ ਫ਼ੋਨ ਦੀ ਗੈਲਰੀ ਵਿੱਚ ਖੋਲ੍ਹੋ ਅਤੇ ਵਾਲਪੇਪਰ ਵਜੋਂ ਸੈੱਟ ਕਰੋ।
  </>
                 ) : activeLang === 'en' ? (
  <>
@@ -2251,7 +1845,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
  </>
                 ) : (
  <>
- <strong>मोबाइल लॉक-स्क्रीन टिप:</strong> डाउनलोड किए गए चित्र को अपने फ़ोन की Gallery में खोलें और "Set as Wallpaper" चुनें।
+ <strong>मोबाइल लॉक-स्क्रीन सुझाव:</strong> डाउनलोड किए गए चित्र को अपने फ़ोन की गैलरी में खोलें और वॉलपेपर के रूप में लगाएं।
  </>
                 )}
  </p>

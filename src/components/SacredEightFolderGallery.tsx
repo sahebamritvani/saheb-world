@@ -13,6 +13,7 @@ import { sacredHaptics } from '../services/haptics';
 interface SacredEightFolderGalleryProps {
   language: Language;
   mode: 'gallery' | 'studio';
+  embedded?: boolean;
   selectedImgSrc?: string;
   onSelectItem?: (item: FolderWallpaperItem) => void;
   defaultCategory?: SacredFolderCategory;
@@ -25,12 +26,13 @@ interface SacredEightFolderGalleryProps {
 export const SacredEightFolderGallery: React.FC<SacredEightFolderGalleryProps> = ({
   language,
   mode,
+  embedded = false,
   selectedImgSrc,
   onSelectItem,
   defaultCategory = 'anami_brahmand',
   sampleVani,
   sampleBhavarth,
-  watermarkText = 'Saheb World',
+  watermarkText,
 }) => {
   const { theme, isDarkMode } = useAppTheme();
   const [activeCat, setActiveCat] = useState<SacredFolderCategory>(defaultCategory);
@@ -39,6 +41,13 @@ export const SacredEightFolderGallery: React.FC<SacredEightFolderGalleryProps> =
   const [safeBoxPadding, setSafeBoxPadding] = useState<number>(16);
 
   const allItems = useMemo(() => getDiscoveredFolderWallpapers(), []);
+
+  const getItemTitle = (item: FolderWallpaperItem): string =>
+    item.localizedTitles?.[language] || item.localizedTitles?.hi || item.title;
+
+  const resolvedWatermark =
+    watermarkText ||
+    (language === 'pb' ? 'ਸਾਹੇਬ ਵਰਲਡ' : language === 'en' ? 'Saheb World' : 'साहेब वर्ल्ड');
 
   const categoryCounts = useMemo(() => {
     const counts: Record<SacredFolderCategory, number> = {
@@ -89,6 +98,7 @@ export const SacredEightFolderGallery: React.FC<SacredEightFolderGalleryProps> =
   const renderComposedPreview = (item: FolderWallpaperItem) => {
     const isProtected = item.protectSwaroop;
     const isStyleFrame = item.category === 'styles';
+    const itemTitle = getItemTitle(item);
 
     if (isProtected) {
       // Sacred Swaroop / Anami Brahmand / Lok: ZERO text over the sacred image!
@@ -106,7 +116,7 @@ export const SacredEightFolderGallery: React.FC<SacredEightFolderGalleryProps> =
           <div className="relative bg-[#F5E8C7] overflow-hidden">
             <img
               src={item.imgSrc}
-              alt={item.title}
+              alt={itemTitle}
               loading="lazy"
               className="w-full max-h-[340px] object-contain mx-auto block"
             />
@@ -151,8 +161,8 @@ export const SacredEightFolderGallery: React.FC<SacredEightFolderGalleryProps> =
                 ? '॥ Saheb Bandagi Saheb ॥'
                 : '॥ साहेब बंदगी साहेब ॥'}
             </p>
-            <span className="inline-block text-[10px] font-serif tracking-widest uppercase text-[#8A6524] opacity-80">
-              {watermarkText}
+            <span className="inline-block text-[10px] font-serif tracking-widest text-[#8A6524] opacity-80">
+              {resolvedWatermark}
             </span>
           </div>
         </div>
@@ -210,8 +220,8 @@ export const SacredEightFolderGallery: React.FC<SacredEightFolderGalleryProps> =
                 ? '॥ Saheb Bandagi Saheb ॥'
                 : '॥ साहेब बंदगी साहेब ॥'}
             </p>
-            <span className="text-[9px] font-serif tracking-widest uppercase text-[#8A6524] opacity-80 mt-0.5">
-              {watermarkText}
+            <span className="text-[9px] font-serif tracking-widest text-[#8A6524] opacity-80 mt-0.5">
+              {resolvedWatermark}
             </span>
           </div>
         </div>
@@ -224,10 +234,10 @@ export const SacredEightFolderGallery: React.FC<SacredEightFolderGalleryProps> =
         className="rounded-3xl overflow-hidden shadow-xl max-w-md mx-auto w-full"
         style={{ border: '2px solid #C59B27', backgroundColor: isDarkMode ? '#1C130D' : '#FFFDF6' }}
       >
-        <img src={item.imgSrc} alt={item.title} loading="lazy" className="w-full max-h-[380px] object-contain mx-auto block" />
+        <img src={item.imgSrc} alt={itemTitle} loading="lazy" className="w-full max-h-[380px] object-contain mx-auto block" />
         <div className="p-3 text-center">
           <p className="text-xs font-serif font-bold" style={{ color: theme.sacredMaroon }}>
-            {item.title}
+            {itemTitle}
           </p>
         </div>
       </div>
@@ -237,44 +247,50 @@ export const SacredEightFolderGallery: React.FC<SacredEightFolderGalleryProps> =
   return (
     <section
       id={`eight-sacred-folders-${mode}`}
-      style={{
-        backgroundColor: isDarkMode ? 'rgba(28, 19, 13, 0.92)' : '#FFFDF7',
-        borderColor: isDarkMode ? '#C59B27' : '#B47B1B',
-      }}
-      className="rounded-3xl border-2 p-4 sm:p-5 shadow-md space-y-4"
+      style={
+        embedded
+          ? undefined
+          : {
+              backgroundColor: isDarkMode ? 'rgba(28, 19, 13, 0.92)' : '#FFFDF7',
+              borderColor: isDarkMode ? '#C59B27' : '#B47B1B',
+            }
+      }
+      className={embedded ? 'space-y-3' : 'rounded-3xl border-2 p-4 sm:p-5 shadow-md space-y-4'}
     >
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3" style={{ borderColor: theme.cardBorder }}>
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div
-            style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold }}
-            className="w-9 h-9 rounded-xl border flex items-center justify-center shrink-0"
-          >
-            <Layers className="w-4 h-4 text-amber-700 dark:text-amber-300" />
+      {/* Header (shown in full gallery/standalone card mode) */}
+      {!embedded && (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3" style={{ borderColor: theme.cardBorder }}>
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div
+              style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold }}
+              className="w-9 h-9 rounded-xl border flex items-center justify-center shrink-0"
+            >
+              <Layers className="w-4 h-4 text-amber-700 dark:text-amber-300" />
+            </div>
+            <div className="min-w-0">
+              <h3 className="text-sm sm:text-base font-serif font-black leading-[1.6]" style={{ color: theme.sacredMaroon }}>
+                {language === 'pb'
+                  ? '੮ ਪਾਵਨ ਸ਼੍ਰੇਣੀਆਂ ਅਤੇ ਚਿੱਤਰ ਸੰਗ੍ਰਹਿ'
+                  : language === 'en'
+                  ? '8 Sacred Categories & Folder Collection'
+                  : '८ पावन श्रेणियाँ एवं चित्र संग्रह'}
+              </h3>
+              <p className="text-[11px] font-serif leading-[1.5]" style={{ color: theme.textSecondary }}>
+                {language === 'pb'
+                  ? `ਕੁੱਲ ${allItems.length} ਪਾਵਨ ਚਿੱਤਰ • ੮ ਫੋਲਡਰ`
+                  : language === 'en'
+                  ? `${allItems.length} verified sacred images across 8 folders`
+                  : `कुल ${allItems.length} प्रमाणित पावन चित्र • ८ फ़ोल्डर`}
+              </p>
+            </div>
           </div>
-          <div className="min-w-0">
-            <h3 className="text-sm sm:text-base font-serif font-black leading-[1.6]" style={{ color: theme.sacredMaroon }}>
-              {language === 'pb'
-                ? '੮ ਪਾਵਨ ਸ਼੍ਰੇਣੀਆਂ ਤੇ ਆਟੋ-ਖੋਜਿਤ ਵਾਲਪੇਪਰ'
-                : language === 'en'
-                ? '8 Sacred Categories & Folder Collection'
-                : '८ पावन श्रेणियाँ एवं स्वतः-खोजित संग्रह'}
-            </h3>
-            <p className="text-[11px] font-serif leading-[1.5]" style={{ color: theme.textSecondary }}>
-              {language === 'pb'
-                ? `ਕੁੱਲ ${allItems.length} ਪਾਵਨ ਚਿੱਤਰ • loading="lazy"`
-                : language === 'en'
-                ? `${allItems.length} verified sacred images across 8 folders`
-                : `कुल ${allItems.length} प्रमाणित पावन चित्र • ८ फ़ोल्डर`}
-            </p>
-          </div>
+          {activeCategoryMeta && (
+            <span className="text-[11px] font-serif font-bold px-2.5 py-1 rounded-full border border-amber-600/35 bg-amber-500/10 text-amber-900 dark:text-amber-200">
+              {activeCategoryMeta.title[language] || activeCategoryMeta.title.hi} ({categoryCounts[activeCat]})
+            </span>
+          )}
         </div>
-        {activeCategoryMeta && (
-          <span className="text-[11px] font-serif font-bold px-2.5 py-1 rounded-full border border-amber-600/35 bg-amber-500/10 text-amber-900 dark:text-amber-200">
-            {activeCategoryMeta.title[language] || activeCategoryMeta.title.hi} ({categoryCounts[activeCat]})
-          </span>
-        )}
-      </div>
+      )}
 
       {/* 8 Trilingual Category Tabs */}
       <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
@@ -335,15 +351,15 @@ export const SacredEightFolderGallery: React.FC<SacredEightFolderGalleryProps> =
             <SlidersHorizontal className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
             <span>
               {language === 'pb'
-                ? 'ਸੈਂਟਰਲ ਸੇਫ ਇਨਰ ਬਾਕਸ ਕੰਟਰੋਲ (styles/)'
+                ? 'ਸਜਾਵਟੀ ਫ੍ਰੇਮ ਸੁਰੱਖਿਅਤ ਬਾਕਸ ਕੰਟਰੋਲ'
                 : language === 'en'
-                ? 'Central Safe Inner Box Controls (styles/)'
-                : 'केंद्रीय सुरक्षित आंतरिक बॉक्स नियंत्रण (styles/)'}
+                ? 'Central Safe Inner Box Controls'
+                : 'सजावटी फ्रेम सुरक्षित बॉक्स नियंत्रण'}
             </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px] font-serif">
             <label className="flex items-center justify-between gap-2" style={{ color: theme.textSecondary }}>
-              <span>{language === 'pb' ? 'ਫੌਂਟ ਸਕੇਲ' : language === 'en' ? 'Font Scale' : 'फ़ॉन्ट स्केल'}: {safeBoxScale}%</span>
+              <span>{language === 'pb' ? 'ਫੌਂਟ ਸਕੇਲ' : language === 'en' ? 'Font Scale' : 'फ़ॉन्ट आकार'}: {safeBoxScale}%</span>
               <input
                 type="range"
                 min={70}
@@ -354,7 +370,7 @@ export const SacredEightFolderGallery: React.FC<SacredEightFolderGalleryProps> =
               />
             </label>
             <label className="flex items-center justify-between gap-2" style={{ color: theme.textSecondary }}>
-              <span>{language === 'pb' ? 'ਬਾਕਸ ਪੈਡਿੰਗ' : language === 'en' ? 'Box Padding' : 'बॉक्स पैडिंग'}: {safeBoxPadding}px</span>
+              <span>{language === 'pb' ? 'ਬਾਕਸ ਪੈਡਿੰਗ' : language === 'en' ? 'Box Padding' : 'बॉक्स दूरी'}: {safeBoxPadding}</span>
               <input
                 type="range"
                 min={10}
@@ -377,9 +393,16 @@ export const SacredEightFolderGallery: React.FC<SacredEightFolderGalleryProps> =
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3">
+        <div
+          className={
+            embedded
+              ? 'grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-[380px] overflow-y-auto pr-1'
+              : 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3'
+          }
+        >
           {visibleItems.map((item) => {
             const isSelected = selectedImgSrc === item.imgSrc;
+            const itemTitle = getItemTitle(item);
             return (
               <div
                 key={item.id}
@@ -403,22 +426,22 @@ export const SacredEightFolderGallery: React.FC<SacredEightFolderGalleryProps> =
                 <div className="aspect-[4/3] bg-[#F4E8CA] dark:bg-[#160F0A] overflow-hidden flex items-center justify-center">
                   <img
                     src={item.imgSrc}
-                    alt={item.title}
+                    alt={itemTitle}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-contain"
                   />
                 </div>
-                {/* Caption strictly BELOW image */}
-                <div className="p-2 flex items-center justify-between gap-1.5 border-t border-amber-600/20">
+                {/* Localized Caption strictly BELOW image */}
+                <div className="p-2 flex items-center justify-between gap-1 border-t border-amber-600/20 min-h-[42px]">
                   <span
-                    className="text-[11px] font-serif font-bold truncate leading-[1.45]"
+                    className="text-[11px] font-serif font-bold line-clamp-2 leading-[1.35]"
                     style={{ color: theme.sacredMaroon }}
-                    title={item.title}
+                    title={itemTitle}
                   >
-                    {item.title}
+                    {itemTitle}
                   </span>
-                  <div className="flex items-center gap-1 shrink-0">
+                  <div className="flex items-center gap-0.5 shrink-0">
                     {isSelected && <Check className="w-3.5 h-3.5 text-emerald-600" />}
                     <button
                       type="button"
@@ -428,7 +451,7 @@ export const SacredEightFolderGallery: React.FC<SacredEightFolderGalleryProps> =
                         setPreviewItem(item);
                       }}
                       className="p-1 rounded-md hover:bg-amber-500/20 cursor-pointer"
-                      aria-label={`Preview ${item.title}`}
+                      aria-label={`Preview ${itemTitle}`}
                       title={language === 'pb' ? 'ਝਲਕ' : language === 'en' ? 'Preview' : 'पूर्वावलोकन'}
                     >
                       <Eye className="w-3 h-3 text-amber-700 dark:text-amber-300" />
@@ -459,7 +482,7 @@ export const SacredEightFolderGallery: React.FC<SacredEightFolderGalleryProps> =
               <div className="flex items-center gap-2 min-w-0">
                 <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
                 <h4 className="text-sm font-serif font-black truncate" style={{ color: theme.sacredMaroon }}>
-                  {previewItem.title}
+                  {getItemTitle(previewItem)}
                 </h4>
               </div>
               <button

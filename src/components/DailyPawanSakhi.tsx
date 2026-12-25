@@ -1489,10 +1489,10 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
               onFocus={() => setShowGlobalDropdown(true)}
               placeholder={
                 language === 'hi'
-                  ? 'समस्त 60 स्लॉट, शब्द, अंग व साखी खोजें (उदा: 92, बीजक, सिरीराग, गुरु)...'
+                  ? 'समस्त 60 स्लॉट, शब्द, अंग व साखी खोजें (उदा: बीजक, गुरु, साखी)...'
                   : language === 'pb'
-                  ? 'ਸਾਰੇ 60 ਸਲੋਟ, ਸ਼ਬਦ, ਅੰਗ ਤੇ ਸਾਖੀ ਖੋਜੋ (ਜਿਵੇਂ: 92, ਬੀਜਕ, ਸਿਰੀਰਾਗ, ਗੁਰੂ)...'
-                  : 'Search across all 60 Slots, Shabads, Angs & Sakhis (e.g. 92, Bijak, Sri Raag)...'
+                  ? 'ਸਾਰੇ 60 ਸਲੋਟ, ਸ਼ਬਦ, ਅੰਗ ਤੇ ਸਾਖੀ ਖੋਜੋ (ਜਿਵੇਂ: ਬੀਜਕ, ਗੁਰੂ, ਸਾਖੀ)...'
+                  : 'Search across all 60 Slots, Shabads, Angs & Sakhis (e.g. Bijak, Guru, Sakhi)...'
               }
               className="w-full pl-9 pr-8 py-2 rounded-xl border-none focus:ring-2 focus:ring-amber-500 bg-black/5 dark:bg-white/5 text-xs sm:text-sm font-medium placeholder-gray-500"
               style={{ color: theme.textPrimary }}
@@ -1729,7 +1729,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
             className="min-h-[44px] px-5 py-2 rounded-2xl border font-serif font-black text-sm flex items-center gap-2 shadow-md hover:brightness-110 active:scale-95 transition cursor-pointer shrink-0 whitespace-nowrap"
           >
             <Play className="w-4 h-4 fill-current" />
-            <span>{language === 'pb' ? 'ਸ਼ੁਰੂ ਕਰੋ / Start' : language === 'en' ? 'Start Recitation' : 'प्रारंभ करें / Start'}</span>
+            <span>{language === 'pb' ? 'ਸ਼ੁਰੂ ਕਰੋ' : language === 'en' ? 'Start Recitation' : 'प्रारंभ करें'}</span>
           </button>
         </div>
 
@@ -1767,14 +1767,14 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
             </div>
             <div className="min-w-0 flex-1 space-y-0.5">
               <span className="text-[10px] font-serif font-black text-amber-800 dark:text-amber-300 block leading-[1.5]">
-                {language === 'pb' ? 'ਸਲੋਟ 8 • 17 ਰਾਗ' : language === 'en' ? 'Slot 8 • 17 Raags' : 'स्लॉट 8 • 17 राग'}
+                {language === 'pb' ? 'ਸਲੋਟ 8 • ਪਾਵਨ ਬਾਣੀ' : language === 'en' ? 'Slot 8 • Sacred Vani' : 'स्लॉट 8 • पावन वाणी'}
               </span>
               <h4 className="font-serif font-black text-sm sm:text-base leading-[1.65]" style={{ color: theme.sacredMaroon }}>
                 {language === 'pb'
-                  ? 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਬਾਣੀ (ਸਲੋਟ 8 — ਸਿਰੀ ਰਾਗ ਅੰਗ 92 ਤੇ 17 ਰਾਗ)'
+                  ? 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਬਾਣੀ (ਸਲੋਟ 8)'
                   : language === 'en'
-                  ? 'Sri Guru Granth Sahib Vani (Slot 8 — Sri Raag Ang 92 & 17 Raags)'
-                  : 'श्री गुरु ग्रंथ साहिब वाणी (स्लॉट 8 — श्री राग अंग 92 व 17 राग)'}
+                  ? 'Sri Guru Granth Sahib Vani (Slot 8)'
+                  : 'श्री गुरु ग्रंथ साहिब वाणी (स्लॉट 8)'}
               </h4>
             </div>
             <ChevronRight className="w-5 h-5 text-amber-700 dark:text-amber-300 shrink-0 group-hover:translate-x-1 transition-transform" />

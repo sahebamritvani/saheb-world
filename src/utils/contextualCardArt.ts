@@ -169,9 +169,9 @@ export const STICKER_ICONS: Array<{
   {
     id: 'golden-rose',
     name: {
-      hi: 'स्वर्ण गुलाब',
-      pb: 'ਸੁਨਹਿਰੀ ਗੁਲਾਬ',
-      en: 'Golden Rose',
+      hi: 'शाही स्वर्ण कमल',
+      pb: 'ਸ਼ਾਹੀ ਸੁਨਹਿਰੀ ਕਮਲ',
+      en: 'Royal Gold Lotus',
     },
   },
   {
