@@ -43,6 +43,7 @@ import {
   sortSlotShabadsNumerically,
 } from '../utils/sahebDataStore';
 import bundledSahebWorldBackup from '../data/saheb-world-backup.json';
+import { mergeDeletedMediaIds } from '../utils/deletedMediaIds';
 
 const LEGACY_ADMIN_IDB_NAME = 'sahebworld_admin_injector_db';
 const GALLERY_IDB_NAME = 'sahebworld_divya_gallery_db';
@@ -1017,6 +1018,10 @@ export async function restoreFullSahebWorldBackup(
       messagePb: '',
       messageEn: '',
     };
+  }
+
+  if (!Array.isArray(parsed) && Array.isArray((parsed as Record<string, unknown>).deletedMediaIds)) {
+    mergeDeletedMediaIds((parsed as Record<string, unknown>).deletedMediaIds);
   }
 
   await hydrateSahebMasterStore();

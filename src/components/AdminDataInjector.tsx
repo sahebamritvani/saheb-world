@@ -164,6 +164,8 @@ import {
   mapCloudinaryToLocalAsset,
   saveOfflineMediaFile,
 } from '../services/offlineMediaStore';
+import { getDiscoveredFolderWallpapers } from '../utils/folderWallpapers';
+import { addDeletedMediaId } from '../utils/deletedMediaIds';
 import { OfflineMediaImage } from './OfflineMediaImage';
 import {
   isAdminAuthenticated,
@@ -195,6 +197,26 @@ import {
   resetToBundledBackup,
   restoreFullSahebWorldBackup,
 } from '../services/fullBackupRestore';
+
+const DEFAULT_SMART_PASTE_TEMPLATE = `[SLOT: 14]
+[CHAPTER: 1]
+[ORDER: 1]
+[TITLE_HI: सतगुरु कबीर साहेब पावन दर्शन]
+[TITLE_PA: ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਪਾਵਨ ਦਰਸ਼ਨ]
+[TITLE_EN: Satguru Kabir Saheb Sacred Darshan]
+[BODY_HI]
+मूल वाणी यहाँ लिखें...
+[BODY_PA]
+ਮੂਲ ਬਾਣੀ ਇੱਥੇ ਲਿਖੋ...
+[BODY_EN]
+Enter sacred verse here...
+[BHAVARTH_HI]
+सरल हिंदी भावार्थ...
+[BHAVARTH_PA]
+ਸਰਲ ਪੰਜਾਬੀ ਭਾਵਾਰਥ...
+[BHAVARTH_EN]
+Pure English essence...
+===NEXT===`;
 
 interface AdminDataInjectorProps {
   isOpen: boolean;
@@ -842,13 +864,14 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
     setIsAnalyzingBulk(true);
     try {
       const entries = selectedBulkBundledUrls.map((url) => {
+        const discovered = discoveredFolderWallpapers.find((w) => w.imgSrc === url);
         const meta = BUNDLED_LOCAL_IMAGES.find((b) => b.url === url);
         return {
           url,
-          titleHi: meta?.title.hi || 'सतगुरु कबीर साहेब पावन दर्शन',
-          titlePb: meta?.title.pb || '',
-          titleEn: meta?.title.en || '',
-          descriptionHi: meta?.category || 'बंडल की गई ऑफ़लाइन पावन छवि',
+          titleHi: discovered?.title || meta?.title.hi || 'सतगुरु कबीर साहेब पावन दर्शन',
+          titlePb: meta?.title.pb || discovered?.title || '',
+          titleEn: discovered?.title || meta?.title.en || '',
+          descriptionHi: discovered?.category || meta?.category || 'बंडल की गई ऑफ़लाइन पावन छवि',
           category: 'दिव्य दर्शन',
           tags: ['darshan', 'teerth', 'wallpaper'],
         };
@@ -985,7 +1008,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
   const [showPurgeConfirm, setShowPurgeConfirm] = useState<boolean>(false);
   const [isSaving, setIsSaving] = useState<boolean>(false);
   const [showSmartPasteBox, setShowSmartPasteBox] = useState<boolean>(false);
-  const [smartPasteInput, setSmartPasteInput] = useState<string>('');
+  const [smartPasteInput, setSmartPasteInput] = useState<string>(DEFAULT_SMART_PASTE_TEMPLATE);
   const [isSmartSaving, setIsSmartSaving] = useState<boolean>(false);
   const [slot33SubMode, setSlot33SubMode] = useState<Slot33SubMode>('sakhi_11step');
   const [smartPasteMismatchInfo, setSmartPasteMismatchInfo] = useState<SmartPasteSlotMismatchInfo | null>(null);
@@ -1021,6 +1044,13 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
   const [isUploadingMediaFile, setIsUploadingMediaFile] = useState<boolean>(false);
   const [showBundledPicker, setShowBundledPicker] = useState<boolean>(false);
   const [showOfflineMediaPanelForSlot, setShowOfflineMediaPanelForSlot] = useState<boolean>(false);
+  const discoveredFolderWallpapers = useMemo(() => {
+    try {
+      return getDiscoveredFolderWallpapers();
+    } catch {
+      return [];
+    }
+  }, []);
 
   useEffect(() => {
     try {
@@ -1124,12 +1154,16 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
   };
 
   const handleRemoveMediaImage = (index: number) => {
+    const target = slotMediaImages[index];
+    if (target) {
+      addDeletedMediaId(target.id, target.imageUrl);
+    }
     const nextList = slotMediaImages.filter((_, i) => i !== index);
     nextList.forEach((it, idx) => { it.order = idx + 1; });
     if (editingMediaIndex === index) setEditingMediaIndex(null);
     setSlotMediaImages(nextList);
     saveSlotMediaImages(selectedSlotId, nextList);
-    setToastMessage('✓ छवि हटाई गई!');
+    setToastMessage('✓ छवि स्थायी रूप से हटाई/छुपाई गई!');
     window.setTimeout(() => setToastMessage(null), 2500);
     refreshStatuses();
     refreshUnifiedSlotState(selectedSlotMeta.slotNumber);
@@ -1347,9 +1381,11 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
 
   const handleStudioDelete = async (mediaId: string) => {
     if (!isAdmin) return;
+    const target = studioItems.find((it) => it.id === mediaId);
+    addDeletedMediaId(mediaId, target?.mediaUrl);
     const res = await deleteAdminSacredMedia(mediaId);
     if (res.success) {
-      setAdminNotice('✓ सामग्री क्लाउड से हटाई गई');
+      setAdminNotice('✓ सामग्री स्थायी रूप से हटाई/छुपाई गई');
       setTimeout(() => setAdminNotice(null), 3000);
     } else {
       setAdminNotice(`✗ ${res.error}`);
@@ -4125,6 +4161,79 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
  </button>
  </div>
 
+          {/* Prominent GitHub Export / Import JSON Toolbar */}
+          <div
+            style={{
+              backgroundColor: isDarkMode ? 'rgba(6, 95, 70, 0.20)' : 'rgba(236, 253, 245, 0.96)',
+              borderColor: '#059669',
+            }}
+            className="p-3 rounded-2xl border-2 flex flex-wrap items-center justify-between gap-2 shadow-xs"
+          >
+            <span className="text-[11px] sm:text-xs font-black font-serif text-emerald-950 dark:text-emerald-200 flex items-center gap-1.5">
+              <FileJson className="w-4 h-4 text-emerald-600 shrink-0" />
+              <span>Export / Import Data (GitHub APK Sync)</span>
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  try {
+                    const jsonStr = exportAllAdminOverridesJsonString();
+                    navigator.clipboard?.writeText(jsonStr);
+                    setToastMessage('✓ JSON क्लिपबोर्ड पर कॉपी हो गया! GitHub में पेस्ट करें।');
+                    window.setTimeout(() => setToastMessage(null), 3000);
+                  } catch (err) {
+                    setToastMessage(`✗ कॉपी त्रुटि: ${err instanceof Error ? err.message : String(err)}`);
+                  }
+                }}
+                className="min-h-[36px] px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] sm:text-xs font-bold font-serif flex items-center gap-1.5 shadow-xs transition cursor-pointer"
+              >
+                <Copy className="w-3.5 h-3.5 shrink-0" />
+                <span>Export Data (Copy JSON)</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  try {
+                    const jsonStr = exportAllAdminOverridesJsonString();
+                    const blob = new Blob([jsonStr], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'admin_overrides.json';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    setToastMessage('✓ admin_overrides.json डाउनलोड हो गया!');
+                    window.setTimeout(() => setToastMessage(null), 3000);
+                  } catch (err) {
+                    setToastMessage(`✗ डाउनलोड त्रुटि: ${err instanceof Error ? err.message : String(err)}`);
+                  }
+                }}
+                className="min-h-[36px] px-3 py-1.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-[11px] sm:text-xs font-bold font-serif flex items-center gap-1.5 shadow-xs transition cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5 shrink-0" />
+                <span>Download .json</span>
+              </button>
+              <label
+                className={`min-h-[36px] px-3 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-[11px] sm:text-xs font-bold font-serif flex items-center gap-1.5 shadow-xs transition ${
+                  isRestoringBackup || isBackingUp ? 'opacity-60 pointer-events-none' : 'cursor-pointer'
+                }`}
+              >
+                <input
+                  type="file"
+                  accept=".json,.JSON,application/json,text/json"
+                  onChange={handleImportJsonBackup}
+                  disabled={isRestoringBackup || isBackingUp}
+                  className="hidden"
+                />
+                <Upload className="w-3.5 h-3.5 shrink-0" />
+                <span>Import JSON</span>
+              </label>
+            </div>
+          </div>
+
           {injectorViewMode === 'mini_editor' && (
  <MiniDuplicateSahebEditor
               language={language}
@@ -5081,16 +5190,18 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
  </button>
                     )}
  </div>
- <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
-                    {BUNDLED_LOCAL_IMAGES.slice(0, 6).map((b) => {
-                      const active = selectedBulkBundledUrls.includes(b.url);
+ <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 max-h-48 overflow-y-auto pr-1">
+                    {discoveredFolderWallpapers.map((item) => {
+                      const active = selectedBulkBundledUrls.includes(item.imgSrc);
                       return (
  <button
-                          key={b.id}
+                          key={item.id}
                           type="button"
                           onClick={() =>
                             setSelectedBulkBundledUrls((prev) =>
-                              prev.includes(b.url) ? prev.filter((u) => u !== b.url) : [...prev, b.url]
+                              prev.includes(item.imgSrc)
+                                ? prev.filter((u) => u !== item.imgSrc)
+                                : [...prev, item.imgSrc]
                             )
                           }
                           className={`p-1.5 rounded-xl border text-left transition cursor-pointer ${
@@ -5100,12 +5211,13 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           }`}
                         >
  <img
-                            src={b.url}
-                            alt={b.title.hi}
+                            src={item.imgSrc}
+                            alt={item.title}
+                            loading="lazy"
                             className="w-full h-12 object-cover rounded-lg mb-1 bg-stone-900"
                           />
  <p className="text-[10px] font-serif font-bold truncate" style={{ color: theme.textPrimary }}>
-                            {b.title.hi}
+                            {item.title}
  </p>
  </button>
                       );
@@ -5396,7 +5508,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
  </div>
           )}
 
-          {activeTemplateType === 'no_paste' && activeNoPasteNote ? (
+          {activeTemplateType === 'no_paste' && activeNoPasteNote && selectedSlotMeta.slotNumber !== 55 ? (
  <div
               style={{
                 backgroundColor: isDarkMode ? 'rgba(217, 119, 6, 0.08)' : '#FFFDF7',
@@ -5419,7 +5531,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
  </div>
           ) : (
  <>
-          {[14, 21, 40, 48, 60].includes(selectedSlotMeta.slotNumber) ? (
+          {[14, 21, 40, 48, 55, 60].includes(selectedSlotMeta.slotNumber) ? (
  <div
               style={{
                 backgroundColor: isDarkMode ? 'rgba(16, 185, 129, 0.08)' : 'rgba(236, 253, 245, 0.85)',
@@ -5452,7 +5564,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     { id: 'slot-21-damakheda-index' as AdminGranthSlotId, num: 21, short: 'दिव्य गैलरी #21' },
                     { id: 'slot-40-acharya-parampara' as AdminGranthSlotId, num: 40, short: 'आचार्य #40' },
                     { id: 'slot-48-vani-card-maker' as AdminGranthSlotId, num: 48, short: 'कार्ड मेकर #48' },
-                    { id: 'slot-60-teerth-darshan' as AdminGranthSlotId, num: 60, short: 'वॉलपेपर #60' },
+                    { id: 'slot-55-nature-wallpaper' as AdminGranthSlotId, num: 55, short: 'वॉलपेपर #55' },
                   ].map((s) => (
  <button
                       key={s.id}
@@ -5586,25 +5698,25 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                   >
  <ImageIcon className="w-4 h-4 shrink-0" />
  <span>
-                      🖼️ बंडल्ड `/images/` चुनें ({BUNDLED_LOCAL_IMAGES.length})
+                      🖼️ बंडल्ड `/images/` चुनें ({discoveredFolderWallpapers.length})
  </span>
                     {showBundledPicker ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
  </button>
  </div>
 
                 {showBundledPicker && (
- <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-2.5 rounded-xl border border-emerald-500/35 bg-white/90 dark:bg-zinc-950 max-h-56 overflow-y-auto">
-                    {BUNDLED_LOCAL_IMAGES.map((item) => {
-                      const isPicked = newMediaUrl === item.url;
+ <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-2.5 rounded-xl border border-emerald-500/35 bg-white/90 dark:bg-zinc-950 max-h-64 overflow-y-auto">
+                    {discoveredFolderWallpapers.map((item) => {
+                      const isPicked = newMediaUrl === item.imgSrc;
                       return (
  <button
                           key={item.id}
                           type="button"
                           onClick={() => {
-                            setNewMediaUrl(item.url);
-                            if (!newMediaTitleHi.trim()) setNewMediaTitleHi(item.title.hi);
-                            if (!newMediaTitlePb.trim()) setNewMediaTitlePb(item.title.pb);
-                            if (!newMediaTitleEn.trim()) setNewMediaTitleEn(item.title.en);
+                            setNewMediaUrl(item.imgSrc);
+                            if (!newMediaTitleHi.trim()) setNewMediaTitleHi(item.title);
+                            if (!newMediaTitlePb.trim()) setNewMediaTitlePb(item.title);
+                            if (!newMediaTitleEn.trim()) setNewMediaTitleEn(item.title);
                             setShowBundledPicker(false);
                           }}
                           className={`p-1.5 rounded-lg border text-left transition cursor-pointer ${
@@ -5614,14 +5726,15 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                           }`}
                         >
  <img
-                            src={item.url}
-                            alt={item.title.hi}
+                            src={item.imgSrc}
+                            alt={item.title}
+                            loading="lazy"
                             className="w-full h-14 object-contain rounded bg-stone-900 mb-1"
                           />
  <p className="text-[10px] font-bold font-serif truncate" style={{ color: theme.textPrimary }}>
-                            {item.title.hi}
+                            {item.title}
  </p>
- <p className="text-[9px] font-mono opacity-60 truncate">{item.url}</p>
+ <p className="text-[9px] font-mono opacity-60 truncate">{item.imgSrc}</p>
  </button>
                       );
                     })}
@@ -5708,7 +5821,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                   { id: 'slot-14-divine-darshan' as AdminGranthSlotId, label: 'Slot #14 दर्शन' },
                   { id: 'slot-21-damakheda-index' as AdminGranthSlotId, label: 'Slot #21 दिव्य गैलरी' },
                   { id: 'slot-48-vani-card-maker' as AdminGranthSlotId, label: 'Slot #48 कार्ड मेकर' },
-                  { id: 'slot-60-teerth-darshan' as AdminGranthSlotId, label: 'Slot #60 वॉलपेपर' },
+                  { id: 'slot-55-nature-wallpaper' as AdminGranthSlotId, label: 'Slot #55 वॉलपेपर' },
                 ].map((target) => (
  <button
                     key={target.id}
@@ -5810,6 +5923,17 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
  <div className="flex items-center gap-1.5 flex-wrap shrink-0">
  <button
                   type="button"
+                  onClick={() => {
+                    setSmartPasteInput(DEFAULT_SMART_PASTE_TEMPLATE);
+                    setShowSmartPasteBox(true);
+                  }}
+                  className="px-2.5 py-1 rounded-lg border border-emerald-600/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-900 dark:text-emerald-200 text-[11px] font-bold font-serif cursor-pointer flex items-center gap-1"
+                >
+ <FileJson className="w-3 h-3" />
+ <span>टेम्पलेट भरें</span>
+ </button>
+ <button
+                  type="button"
                   onClick={handleLoadExistingIntoSmartPaste}
                   className="px-2.5 py-1 rounded-lg border border-amber-600/40 bg-white/80 dark:bg-stone-900/80 hover:bg-amber-500/15 text-[#8B2500] dark:text-amber-200 text-[11px] font-bold font-serif cursor-pointer flex items-center gap-1"
                 >
@@ -5843,7 +5967,7 @@ export const AdminDataInjector: React.FC<AdminDataInjectorProps> = ({
                     if (smartPasteMismatchInfo) setSmartPasteMismatchInfo(null);
                     if (smartPasteConflictInfo) setSmartPasteConflictInfo(null);
                   }}
-                  placeholder={activeArchetypeMeta?.getPlaceholder(selectedSlotMeta.slotNumber) || ''}
+                  placeholder={activeArchetypeMeta?.getPlaceholder(selectedSlotMeta.slotNumber) || DEFAULT_SMART_PASTE_TEMPLATE}
                   style={{
                     backgroundColor: isDarkMode ? '#14110E' : '#FFFFFF',
                     borderColor: theme.cardBorder,

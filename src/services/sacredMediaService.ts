@@ -20,6 +20,7 @@ import { sanitizeSacredText } from '../utils/textSanitizer';
 import { purifyCommentaryText } from '../utils/sahebDataStore';
 import { mapCloudinaryToLocalAsset, saveOfflineMediaFile } from './offlineMediaStore';
 import { pinAudioBlobForOffline, pinAudioForOffline } from './offlineAudioCache';
+import { addDeletedMediaId, isMediaItemDeleted } from '../utils/deletedMediaIds';
 
 function normalizeMediaCommentary(text: string, lang: 'hi' | 'pb' | 'en' = 'hi'): string {
   const purified = purifyCommentaryText(text, lang);
@@ -455,16 +456,19 @@ function readLocalCache(): SacredMediaItem[] {
     if (Array.isArray(parsed) && parsed.length > 0) {
       const canonicalById = new Map(CANONICAL_CLOUD_IMAGES.map((c) => [c.id, c]));
       const cleaned = parsed
-        .filter((it: SacredMediaItem) => !isObsoleteSacredMediaItem(it))
-        .map((it: SacredMediaItem) => canonicalById.get(it.id) || it);
+        .filter((it: SacredMediaItem) => !isObsoleteSacredMediaItem(it) && !isMediaItemDeleted(it))
+        .map((it: SacredMediaItem) => canonicalById.get(it.id) || it)
+        .filter((it: SacredMediaItem) => !isMediaItemDeleted(it));
       const existingIds = new Set(cleaned.map((it: SacredMediaItem) => it.id));
-      const missingCanonical = CANONICAL_CLOUD_IMAGES.filter((c) => !existingIds.has(c.id));
+      const missingCanonical = CANONICAL_CLOUD_IMAGES.filter(
+        (c) => !existingIds.has(c.id) && !isMediaItemDeleted(c)
+      );
       const merged = [...missingCanonical, ...cleaned];
-      return merged.length > 0 ? merged : CANONICAL_CLOUD_IMAGES;
+      return merged;
     }
-    return CANONICAL_CLOUD_IMAGES;
+    return CANONICAL_CLOUD_IMAGES.filter((c) => !isMediaItemDeleted(c));
   } catch {
-    return CANONICAL_CLOUD_IMAGES;
+    return CANONICAL_CLOUD_IMAGES.filter((c) => !isMediaItemDeleted(c));
   }
 }
 
@@ -607,12 +611,16 @@ function initCloudSubscription(): void {
           });
         }
 
-        const items = rawMapped.filter((it) => !isObsoleteSacredMediaItem(it));
+        const items = rawMapped.filter((it) => !isObsoleteSacredMediaItem(it) && !isMediaItemDeleted(it));
 
         // Ensure Charoyug and all newly bundled canonical images remain available even before Firestore re-syncs
         const presentCanonicalIds = new Set(items.map((it) => it.id));
         const missingCanonical = CANONICAL_CLOUD_IMAGES.filter(
-          (c) => !presentCanonicalIds.has(c.id) && !c.tags?.includes('seal') && !c.tags?.includes('emblem')
+          (c) =>
+            !presentCanonicalIds.has(c.id) &&
+            !c.tags?.includes('seal') &&
+            !c.tags?.includes('emblem') &&
+            !isMediaItemDeleted(c)
         );
         if (missingCanonical.length > 0) {
           notifyAll([...missingCanonical, ...items]);
@@ -630,7 +638,7 @@ function initCloudSubscription(): void {
 }
 
 export function getSacredMediaCache(): SacredMediaItem[] {
-  return cachedItems;
+  return cachedItems.filter((it) => !isMediaItemDeleted(it));
 }
 
 export async function refreshLiveSacredMediaFromFirestore(): Promise<SacredMediaItem[]> {
@@ -663,21 +671,19 @@ export async function refreshLiveSacredMediaFromFirestore(): Promise<SacredMedia
           updatedBy: String(data.updatedBy || ''),
         };
       })
-      .filter((it) => !isObsoleteSacredMediaItem(it));
+      .filter((it) => !isObsoleteSacredMediaItem(it) && !isMediaItemDeleted(it));
 
     const mergedById = new Map<string, SacredMediaItem>();
     for (const item of [...liveItems, ...cachedItems]) {
-      if (item?.id && !isObsoleteSacredMediaItem(item) && !mergedById.has(item.id)) {
+      if (item?.id && !isObsoleteSacredMediaItem(item) && !isMediaItemDeleted(item) && !mergedById.has(item.id)) {
         mergedById.set(item.id, item);
       }
     }
     const merged = Array.from(mergedById.values());
-    if (merged.length > 0) {
-      notifyAll(merged);
-    }
+    notifyAll(merged);
     return merged;
   } catch {
-    return cachedItems;
+    return getSacredMediaCache();
   }
 }
 
@@ -694,13 +700,13 @@ export function restoreSacredMediaCacheFromBackup(items: SacredMediaItem[]): num
   if (!Array.isArray(items) || items.length === 0) return 0;
   const byId = new Map<string, SacredMediaItem>();
   for (const existing of cachedItems) {
-    if (existing && existing.id) {
+    if (existing && existing.id && !isMediaItemDeleted(existing)) {
       byId.set(existing.id, existing);
     }
   }
   let addedOrUpdated = 0;
   for (const item of items) {
-    if (!item || typeof item !== 'object' || !item.id || !item.mediaUrl) continue;
+    if (!item || typeof item !== 'object' || !item.id || !item.mediaUrl || isMediaItemDeleted(item)) continue;
     byId.set(item.id, item);
     addedOrUpdated++;
   }
@@ -933,26 +939,33 @@ export async function publishAdminSacredMedia(input: MediaPublishInput): Promise
 }
 
 export async function deleteAdminSacredMedia(mediaId: string): Promise<{ success: boolean; error?: string }> {
-  if (!isAdminAuthenticated() || !isFirebaseAdminReady()) {
+  if (!isAdminAuthenticated()) {
     return {
       success: false,
       error: 'केवल अधिकृत एडमिन ही सामग्री हटा सकते हैं।',
     };
   }
-  if (!/^[a-zA-Z0-9_-]{1,128}$/.test(mediaId)) {
+  const cleanId = String(mediaId || '').trim();
+  if (!cleanId) {
     return { success: false, error: 'Invalid media ID.' };
   }
-  try {
-    await deleteDoc(doc(db, SACRED_MEDIA_COLLECTION, mediaId));
-    notifyAll(cachedItems.filter((it) => it.id !== mediaId));
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent('saheb-data-updated', { detail: { slotId: 'sacred_media' } }));
-    }
-    return { success: true };
-  } catch (error: any) {
-    handleFirestoreError(error, OperationType.DELETE, `${SACRED_MEDIA_COLLECTION}/${mediaId}`);
-    return { success: false, error: error?.message || 'हटाने में त्रुटि हुई।' };
+
+  const targetItem = cachedItems.find((it) => it.id === cleanId);
+  addDeletedMediaId(cleanId, targetItem?.mediaUrl);
+  notifyAll(cachedItems.filter((it) => it.id !== cleanId && !isMediaItemDeleted(it)));
+
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('saheb-data-updated', { detail: { slotId: 'sacred_media' } }));
   }
+
+  if (isFirebaseAdminReady() && /^[a-zA-Z0-9_-]{1,128}$/.test(cleanId)) {
+    try {
+      await deleteDoc(doc(db, SACRED_MEDIA_COLLECTION, cleanId));
+    } catch (error: any) {
+      handleFirestoreError(error, OperationType.DELETE, `${SACRED_MEDIA_COLLECTION}/${cleanId}`);
+    }
+  }
+  return { success: true };
 }
 
 export interface BulkGalleryImageInput {

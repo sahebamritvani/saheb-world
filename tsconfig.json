@@ -29,6 +29,7 @@
     "dist",
     "dev-dist",
     "android",
+    "app",
     "public",
     "scripts"
   ]

@@ -16,6 +16,7 @@ import {
   mapCloudinaryToLocalAsset,
   sanitizeSerializedCloudinaryStrings,
 } from '../services/offlineMediaStore';
+import { getDeletedMediaIds, isMediaItemDeleted } from './deletedMediaIds';
 
 import {
   ADMIN_SLOTS_UPDATED_EVENT,
@@ -3355,10 +3356,13 @@ export function getAllAdminOverridesPayload(): SahebAdminOverridesPayload {
       ? ((bundledAdminOverrides as Record<string, unknown>).images as unknown[])
       : undefined;
 
+  const deletedMediaIds = getDeletedMediaIds();
+
   return {
     version: 1,
     updatedAt: latestUpdatedAt || Date.now(),
     ...(bundledImages ? { images: bundledImages } : {}),
+    ...(deletedMediaIds.length > 0 ? { deletedMediaIds } : {}),
     slots,
   };
 }
@@ -3398,8 +3402,13 @@ export function getSlotMediaImages(slotOrId: number | string): SlotMediaImageIte
     const normalizedUrl = mapCloudinaryToLocalAsset(rawUrl);
     if (!normalizedUrl) return;
 
+    const itemId = String(item.id || `${slotId}-img-${idx + 1}`);
+    if (isMediaItemDeleted({ id: itemId, imageUrl: normalizedUrl }) || isMediaItemDeleted({ id: itemId, imageUrl: rawUrl })) {
+      return;
+    }
+
     images.push({
-      id: String(item.id || `${slotId}-img-${idx + 1}`),
+      id: itemId,
       order: extractOrderNumber(item, idx),
       mediaType: 'image',
       imageUrl: normalizedUrl,
