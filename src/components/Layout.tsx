@@ -3904,30 +3904,69 @@ export const Layout: React.FC<LayoutProps> = ({
  </Suspense>
       )}
 
-      {/* Floating Saheb Assistant (साहेब सहायक) Button cleanly positioned at bottom-14 left-3 z-40 */}
-      {!effectiveZenMode && !showSahebAssistantModal && (
-        <button
-          type="button"
-          id="floating-saheb-assistant-btn"
-          onClick={() => {
-            sacredHaptics.lightTap();
-            setShowSahebAssistantModal(true);
-          }}
-          style={{
-            backgroundColor: isDarkMode ? 'rgba(58, 40, 26, 0.78)' : 'rgba(107, 29, 29, 0.78)',
-            borderColor: 'rgba(217, 119, 6, 0.75)',
-            color: '#FFFDF7',
-          }}
-          className="fixed bottom-14 left-3 z-40 p-2 sm:px-2.5 sm:py-1.5 rounded-full border backdrop-blur-md shadow-md flex items-center gap-1 text-[11px] font-serif font-bold opacity-85 hover:opacity-100 hover:scale-105 active:scale-95 transition-all cursor-pointer print:hidden"
-          aria-label={language === 'pb' ? 'ਸਾਹੇਬ ਸਹਾਇਕ' : language === 'en' ? 'Saheb Assistant' : 'साहेब सहायक'}
-          title={language === 'pb' ? 'ਸਾਹੇਬ ਸਹਾਇਕ' : language === 'en' ? 'Saheb Assistant' : 'साहेब सहायक'}
-        >
-          <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-          <span className="hidden sm:inline whitespace-nowrap">
-            {language === 'pb' ? 'ਸਾਹੇਬ ਸਹਾਇਕ' : language === 'en' ? 'Saheb Assistant' : 'साहेब सहायक'}
-          </span>
-        </button>
-      )}
+      {/* Floating Saheb Assistant (साहेब सहायक) Button cleanly positioned and draggable */}
+      {!effectiveZenMode && !showSahebAssistantModal && (() => {
+        const assistantDrag = useDraggablePosition({
+          storageKey: 'sahebworld_floating_assistant_pos',
+          topOffset: 55,
+          bottomOffset: 50,
+        });
+
+        return (
+          <button
+            ref={assistantDrag.elementRef as React.RefObject<HTMLButtonElement>}
+            type="button"
+            id="floating-saheb-assistant-btn"
+            onPointerDown={(e) => {
+              assistantDrag.beginDrag(e.clientX, e.clientY, e.pointerId, e.currentTarget);
+              e.currentTarget.setPointerCapture(e.pointerId);
+            }}
+            onPointerMove={(e) => {
+              assistantDrag.moveDrag(e.clientX, e.clientY);
+            }}
+            onPointerUp={(e) => {
+              try {
+                e.currentTarget.releasePointerCapture(e.pointerId);
+              } catch {}
+              assistantDrag.endDrag();
+            }}
+            onPointerCancel={() => {
+              assistantDrag.endDrag();
+            }}
+            onClick={() => {
+              if (assistantDrag.consumeSuppressedClick()) return;
+              sacredHaptics.lightTap();
+              setShowSahebAssistantModal(true);
+            }}
+            style={{
+              ...(assistantDrag.position
+                ? {
+                    left: `${assistantDrag.position.x}px`,
+                    top: `${assistantDrag.position.y}px`,
+                    bottom: 'auto',
+                    right: 'auto',
+                  }
+                : {
+                    left: '12px',
+                    bottom: '56px',
+                  }),
+              backgroundColor: isDarkMode ? 'rgba(58, 40, 26, 0.92)' : 'rgba(107, 29, 29, 0.92)',
+              borderColor: 'rgba(217, 119, 6, 0.85)',
+              color: '#FFFDF7',
+              touchAction: 'none',
+              cursor: assistantDrag.isDragging ? 'grabbing' : 'grab',
+            }}
+            className="fixed z-40 p-2 sm:px-2.5 sm:py-1.5 rounded-full border backdrop-blur-md shadow-lg flex items-center gap-1 text-[11px] font-serif font-bold opacity-90 hover:opacity-100 hover:scale-105 active:scale-95 transition-all print:hidden"
+            aria-label={language === 'pb' ? 'ਸਾਹੇਬ ਸਹਾਇਕ' : language === 'en' ? 'Saheb Assistant' : 'साहेब सहायक'}
+            title={language === 'pb' ? 'ਸਾਹੇਬ ਸਹਾਇਕ (ਖਿੱਚ ਕੇ ਮੂਵ ਕਰੋ)' : language === 'en' ? 'Saheb Assistant (Draggable)' : 'साहेब सहायक (खींचकर कहीं भी रखें)'}
+          >
+            <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+            <span className="hidden sm:inline whitespace-nowrap">
+              {language === 'pb' ? 'ਸਾਹੇਬ ਸਹਾਇਕ' : language === 'en' ? 'Saheb Assistant' : 'साहेब सहायक'}
+            </span>
+          </button>
+        );
+      })()}
 
       {/* 100% Offline Saheb Swadhyay Assistant Modal */}
       {showSahebAssistantModal && (
