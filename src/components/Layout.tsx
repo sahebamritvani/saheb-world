@@ -4308,7 +4308,7 @@ export const Layout: React.FC<LayoutProps> = ({
         )}
  </AnimatePresence>
 
-      {/* Universal Fixed Bottom Foot Bar (40px height, z-[210], Cream #FDF8EE, Gold top border) — ALL Slots #1–#60, Home, Nitnem, Zen & Fullscreen */}
+        {/* Universal Fixed Bottom Foot Bar (40px height, z-[210], Cream #FDF8EE, Gold top border) — ALL Slots #1–#60, Home, Nitnem, Zen & Fullscreen */}
       <div
         id="universal-sacred-sticky-bottom-bar"
         style={{
@@ -4318,44 +4318,19 @@ export const Layout: React.FC<LayoutProps> = ({
         }}
         className="fixed bottom-0 inset-x-0 z-[210] h-[40px] border-t grid grid-cols-[auto_1fr_auto] items-center gap-1.5 sm:gap-2 px-2 sm:px-3 select-none print:hidden shadow-md"
       >
-        {/* Left: Hidden 7-tap Admin Version Trigger + Quick Dhun Audio Control */}
-        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        {/* Left: Hidden 7-tap Admin Version Trigger ONLY (no Dhun speaker icon here per user request) */}
+        <div className="flex items-center gap-1 shrink-0">
           <span
             id="sticky-bar-version-label"
             data-admin-version-trigger="true"
             onClick={handleVersionFooterTap}
             style={{ touchAction: 'manipulation' }}
-            className="text-[10px] font-mono opacity-60 hover:opacity-95 transition select-none cursor-pointer px-1.5 py-1 leading-none shrink-0"
+            className="text-[10px] font-mono opacity-70 hover:opacity-95 transition select-none cursor-pointer px-1.5 py-1 leading-none shrink-0 font-bold"
             title="v1.0.0"
             aria-label="Version 1.0.0"
           >
             v1.0.0
           </span>
-          <button
-            id="sticky-footbar-dhun-toggle"
-            type="button"
-            onClick={() => {
-              sacredHaptics.lightTap();
-              onToggleDhun();
-            }}
-            style={
-              isDhunPlaying
-                ? { backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText, borderColor: '#D97706' }
-                : {
-                    backgroundColor: isDarkMode ? '#2C1E16' : '#FFFDF9',
-                    color: isDarkMode ? '#FDE68A' : '#6B1D1D',
-                    borderColor: 'rgba(217, 119, 6, 0.45)',
-                  }
-            }
-            className="h-[26px] px-1.5 sm:px-2 rounded-lg border flex items-center gap-1 text-[10px] font-serif font-black cursor-pointer transition active:scale-95 shrink-0"
-            title={t.dhunTitle}
-            aria-label={t.dhunTitle}
-          >
-            {isDhunPlaying ? <Volume2 className="w-3 h-3 shrink-0" /> : <VolumeX className="w-3 h-3 shrink-0" />}
-            <span className="hidden sm:inline whitespace-nowrap">
-              {language === 'pb' ? 'ਧੁਨ' : language === 'en' ? 'Dhun' : 'धुन'}
-            </span>
-          </button>
         </div>
 
         {/* Center: Clean Sacred Salutation */}
@@ -4367,10 +4342,10 @@ export const Layout: React.FC<LayoutProps> = ({
               color={isDarkMode ? '#FDE68A' : '#6B1D1D'}
               text={
                 language === 'pb'
-                  ? '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥ • ॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥ • ॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥'
+                  ? '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥'
                   : language === 'en'
-                  ? '॥ Saheb Bandagi Saheb ॥ • ॥ Saheb Bandagi Saheb ॥ • ॥ Saheb Bandagi Saheb ॥'
-                  : '॥ साहेब बंदगी साहेब ॥ • ॥ साहेब बंदगी साहेब ॥ • ॥ साहेब बंदगी साहेब ॥'
+                  ? '॥ Saheb Bandagi Saheb ॥'
+                  : '॥ साहेब बंदगी साहेब ॥'
               }
             />
           </div>
@@ -4390,7 +4365,7 @@ export const Layout: React.FC<LayoutProps> = ({
           </div>
         </div>
 
-        {/* Right: Quick User Guide & User Settings shortcuts across all 60 Slots */}
+        {/* Right: ONLY the '?' (User Guide / Help) icon button */}
         <div className="flex items-center gap-1 shrink-0">
           <button
             id="sticky-footbar-guide-btn"
@@ -4404,34 +4379,13 @@ export const Layout: React.FC<LayoutProps> = ({
               color: isDarkMode ? '#FDE68A' : '#6B1D1D',
               borderColor: 'rgba(217, 119, 6, 0.45)',
             }}
-            className="h-[26px] px-1.5 sm:px-2 rounded-lg border flex items-center gap-1 text-[10px] font-serif font-black cursor-pointer transition hover:opacity-90 active:scale-95 shrink-0"
+            className="h-[26px] px-2 rounded-lg border flex items-center gap-1 text-[10px] font-serif font-black cursor-pointer transition hover:opacity-90 active:scale-95 shrink-0"
             title={language === 'pb' ? 'ਮਾਰਗਦਰਸ਼ਿਕਾ' : language === 'en' ? 'User Guide' : 'मार्गदर्शिका'}
             aria-label={language === 'pb' ? 'ਮਾਰਗਦਰਸ਼ਿਕਾ' : language === 'en' ? 'User Guide' : 'मार्गदर्शिका'}
           >
-            <HelpCircle className="w-3 h-3 text-amber-700 dark:text-amber-300 shrink-0" />
-            <span className="hidden lg:inline whitespace-nowrap">
-              {language === 'pb' ? 'ਮਾਰਗਦਰਸ਼ਿਕਾ' : language === 'en' ? 'Guide' : 'मार्गदर्शिका'}
-            </span>
-          </button>
-          <button
-            id="sticky-footbar-settings-btn"
-            type="button"
-            onClick={() => {
-              sacredHaptics.lightTap();
-              onOpenSettings();
-            }}
-            style={{
-              backgroundColor: isDarkMode ? '#3A281A' : '#FFF7E6',
-              color: isDarkMode ? '#FDE68A' : '#6B1D1D',
-              borderColor: 'rgba(217, 119, 6, 0.55)',
-            }}
-            className="h-[26px] px-1.5 sm:px-2 rounded-lg border flex items-center gap-1 text-[10px] font-serif font-black cursor-pointer transition hover:opacity-90 active:scale-95 shrink-0"
-            title={language === 'pb' ? 'ਯੂਜ਼ਰ ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'User Settings' : 'यूज़र सेटिंग्स'}
-            aria-label={language === 'pb' ? 'ਯੂਜ਼ਰ ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'User Settings' : 'यूज़र सेटिंग्स'}
-          >
-            <Settings className="w-3 h-3 text-amber-700 dark:text-amber-300 shrink-0" />
+            <HelpCircle className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300 shrink-0" />
             <span className="hidden sm:inline whitespace-nowrap">
-              {language === 'pb' ? 'ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'Settings' : 'सेटिंग्स'}
+              {language === 'pb' ? 'ਮਾਰਗਦਰਸ਼ਿਕਾ' : language === 'en' ? 'Guide' : 'मार्गदर्शिका'}
             </span>
           </button>
         </div>
