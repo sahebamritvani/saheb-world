@@ -144,35 +144,45 @@ function drawFallbackRoseOrnament(
   ctx.save();
   ctx.translate(cx, cy);
   if (flip) ctx.scale(-1, 1);
-  const r = size * 0.28;
+  const r = size * 0.34;
 
-  // Ambient halo
-  const halo = ctx.createRadialGradient(0, 0, r * 0.2, 0, 0, r * 1.9);
-  halo.addColorStop(0, 'rgba(255, 243, 176, 0.75)');
-  halo.addColorStop(1, 'rgba(212, 175, 55, 0)');
+  // Soft gold halo
+  const halo = ctx.createRadialGradient(0, 0, r * 0.15, 0, 0, r * 1.45);
+  halo.addColorStop(0, 'rgba(255, 248, 220, 0.65)');
+  halo.addColorStop(1, 'rgba(201, 150, 43, 0)');
   ctx.fillStyle = halo;
   ctx.beginPath();
-  ctx.arc(0, 0, r * 1.9, 0, Math.PI * 2);
+  ctx.arc(0, 0, r * 1.45, 0, Math.PI * 2);
   ctx.fill();
 
-  // Golden Filigree Scroll
-  ctx.strokeStyle = '#d4af37';
-  ctx.lineWidth = Math.max(1.5, size * 0.055);
+  // Royal gold lotus line-art
+  ctx.strokeStyle = '#c9962b';
+  ctx.lineWidth = Math.max(1.2, size * 0.042);
+  ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
+
+  // Center petal
   ctx.beginPath();
-  ctx.moveTo(-size * 0.34, size * 0.22);
-  ctx.quadraticCurveTo(0, size * 0.42, size * 0.34, size * 0.16);
+  ctx.moveTo(0, -r * 0.9);
+  ctx.quadraticCurveTo(-r * 0.36, -r * 0.05, 0, r * 0.45);
+  ctx.quadraticCurveTo(r * 0.36, -r * 0.05, 0, -r * 0.9);
   ctx.stroke();
 
-  // Crimson Rosebud
-  const rg = ctx.createRadialGradient(-r * 0.2, -r * 0.2, r * 0.1, 0, 0, r);
-  rg.addColorStop(0, '#fda4af');
-  rg.addColorStop(0.45, '#e11d48');
-  rg.addColorStop(1, '#881337');
-  ctx.fillStyle = rg;
+  // Left & right petals
   ctx.beginPath();
-  ctx.arc(0, -size * 0.05, r, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.moveTo(0, r * 0.45);
+  ctx.quadraticCurveTo(-r * 0.72, r * 0.1, -r * 0.58, -r * 0.45);
+  ctx.quadraticCurveTo(-r * 0.25, -r * 0.1, 0, r * 0.45);
+  ctx.moveTo(0, r * 0.45);
+  ctx.quadraticCurveTo(r * 0.72, r * 0.1, r * 0.58, -r * 0.45);
+  ctx.quadraticCurveTo(r * 0.25, -r * 0.1, 0, r * 0.45);
+  ctx.stroke();
+
+  // Delicate base arc
+  ctx.beginPath();
+  ctx.moveTo(-r * 0.7, r * 0.72);
+  ctx.quadraticCurveTo(0, r * 0.92, r * 0.7, r * 0.72);
+  ctx.stroke();
   ctx.restore();
 }
 
@@ -186,42 +196,36 @@ function drawFallbackBandagiHands(
   ctx.save();
   ctx.translate(cx, cy);
   if (flip) ctx.scale(-1, 1);
-  const r = size * 0.42;
+  const r = size * 0.4;
 
-  // Sunburst halo
-  const halo = ctx.createRadialGradient(0, -size * 0.05, r * 0.1, 0, -size * 0.05, r * 1.2);
-  halo.addColorStop(0, 'rgba(255, 251, 235, 0.92)');
-  halo.addColorStop(0.6, 'rgba(253, 230, 138, 0.45)');
-  halo.addColorStop(1, 'rgba(212, 175, 55, 0)');
+  // Soft radiant halo
+  const halo = ctx.createRadialGradient(0, 0, r * 0.1, 0, 0, r * 1.25);
+  halo.addColorStop(0, 'rgba(255, 251, 235, 0.85)');
+  halo.addColorStop(0.55, 'rgba(245, 213, 122, 0.35)');
+  halo.addColorStop(1, 'rgba(201, 150, 43, 0)');
   ctx.fillStyle = halo;
   ctx.beginPath();
-  ctx.arc(0, -size * 0.05, r * 1.2, 0, Math.PI * 2);
+  ctx.arc(0, 0, r * 1.25, 0, Math.PI * 2);
   ctx.fill();
 
-  // Ivory-gold folded hands
-  const palmGrad = ctx.createLinearGradient(0, -r * 0.8, 0, r * 0.5);
-  palmGrad.addColorStop(0, '#fffdf9');
-  palmGrad.addColorStop(1, '#ca9239');
-  ctx.fillStyle = palmGrad;
-  ctx.strokeStyle = '#8b5a10';
-  ctx.lineWidth = Math.max(1, size * 0.025);
+  // Radiant four-point golden light star (✦)
+  const starGrad = ctx.createLinearGradient(-r, -r, r, r);
+  starGrad.addColorStop(0, '#fff3b0');
+  starGrad.addColorStop(0.5, '#d4a02c');
+  starGrad.addColorStop(1, '#8b6508');
+  ctx.fillStyle = starGrad;
   ctx.beginPath();
-  ctx.moveTo(0, -r * 0.78);
-  ctx.lineTo(-r * 0.36, r * 0.42);
-  ctx.lineTo(r * 0.36, r * 0.42);
+  ctx.moveTo(0, -r * 0.95);
+  ctx.quadraticCurveTo(r * 0.16, -r * 0.16, r * 0.95, 0);
+  ctx.quadraticCurveTo(r * 0.16, r * 0.16, 0, r * 0.95);
+  ctx.quadraticCurveTo(-r * 0.16, r * 0.16, -r * 0.95, 0);
+  ctx.quadraticCurveTo(-r * 0.16, -r * 0.16, 0, -r * 0.95);
   ctx.closePath();
   ctx.fill();
-  ctx.stroke();
 
-  // Gold cuff
-  ctx.fillStyle = '#d4af37';
-  ctx.fillRect(-r * 0.34, r * 0.4, r * 0.68, r * 0.22);
-
-  // Crimson roses
-  ctx.fillStyle = '#e11d48';
+  ctx.fillStyle = '#fffbeb';
   ctx.beginPath();
-  ctx.arc(-r * 0.45, r * 0.52, r * 0.22, 0, Math.PI * 2);
-  ctx.arc(r * 0.45, r * 0.52, r * 0.22, 0, Math.PI * 2);
+  ctx.arc(0, 0, Math.max(1.2, r * 0.14), 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 }

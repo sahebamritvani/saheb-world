@@ -3,7 +3,6 @@ import { Palette } from 'lucide-react';
 import { Language } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
 import { sacredHaptics } from '../services/haptics';
-import { SatyanaamBanner, SahebBandagiFooter } from './SacredIcons';
 
 interface SacredDedicationCardProps {
   language: Language;
@@ -196,15 +195,13 @@ export const SacredDedicationCard: React.FC<SacredDedicationCardProps> = ({
  </p>
  </div>
 
-        {/* Closing Salutation & Optional Card Maker Action */}
- <div
-          style={{ borderColor: innerBorder }}
-          className="pt-3 border-t max-w-xl mx-auto flex flex-col items-center gap-3 w-full"
-        >
- <SahebBandagiFooter language={language} size="md" color={maroonText} />
-
-          {!isModal && onOpenCardMaker && (
- <button
+        {/* Optional Card Maker Action (Saheb Bandagi salutation lives once in the fixed bottom bar) */}
+        {!isModal && onOpenCardMaker && (
+          <div
+            style={{ borderColor: innerBorder }}
+            className="pt-3 border-t max-w-xl mx-auto flex flex-col items-center gap-3 w-full"
+          >
+            <button
               type="button"
               id="dedication-open-card-maker-btn"
               onClick={() => {
@@ -218,11 +215,11 @@ export const SacredDedicationCard: React.FC<SacredDedicationCardProps> = ({
               }}
               className="min-h-[40px] px-4 py-2 rounded-xl border text-xs font-serif font-bold inline-flex items-center gap-2 shadow-xs hover:opacity-95 active:scale-95 transition cursor-pointer"
             >
- <Palette className="w-3.5 h-3.5 text-amber-300 shrink-0" />
- <span>{copy.cardMakerCta}</span>
- </button>
-          )}
- </div>
+              <Palette className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+              <span>{copy.cardMakerCta}</span>
+            </button>
+          </div>
+        )}
  </div>
  </section>
   );

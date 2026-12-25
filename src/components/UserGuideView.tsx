@@ -44,22 +44,22 @@ export const UserGuideView: React.FC<UserGuideViewProps> = ({
 
   const labels = {
     hi: {
-      title: 'साहेब वर्ल्ड उपयोगकर्ता मार्गदर्शिका (User Guide)',
+      title: 'साहेब वर्ल्ड उपयोगकर्ता मार्गदर्शिका',
       subtitle: 'सतगुरु कबीर साहेब की पावन वाणी, स्वाध्याय और नितनेम पाठ की संपूर्ण उपयोग विधि',
       searchPlaceholder: 'मार्गदर्शिका में खोजें (उदा. 11 चरण, नितनेम, प्रमाण-पत्र)...',
       allTopics: 'सभी प्रमुख विषय',
-      tipsTitle: 'साधक के लिए विशेष सुझाव (Spiritual Tips)',
+      tipsTitle: 'साधक के लिए विशेष सुझाव',
       satgurHeading: '॥ सत्यनाम ॥',
       salutation: '॥ साहेब बंदगी साहेब ॥',
       expandAll: 'सभी खोलें',
       collapseAll: 'सभी समेटें'
     },
     pb: {
-      title: 'ਸਾਹੇਬ ਵਰਲਡ ਉਪਭੋਗਤਾ ਮਾਰਗਦਰਸ਼ਿਕਾ (User Guide)',
+      title: 'ਸਾਹੇਬ ਵਰਲਡ ਉਪਭੋਗਤਾ ਮਾਰਗਦਰਸ਼ਿਕਾ',
       subtitle: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦੀ ਪਵਿੱਤਰ ਬਾਣੀ, ਸਵਾਧਿਆਏ ਅਤੇ ਨਿੱਤਨੇਮ ਪਾਠ ਦੀ ਸੰਪੂਰਨ ਵਰਤੋਂ ਵਿਧੀ',
       searchPlaceholder: 'ਮਾਰਗਦਰਸ਼ਿਕਾ ਵਿੱਚ ਖੋਜੋ (ਜਿਵੇਂ ੧੧ ਚਰਣ, ਨਿੱਤਨੇਮ, ਪ੍ਰਮਾਣ-ਪੱਤਰ)...',
       allTopics: 'ਸਾਰੇ ਪ੍ਰਮੁੱਖ ਵਿਸ਼ੇ',
-      tipsTitle: 'ਸਾਧਕ ਲਈ ਵਿਸ਼ੇਸ਼ ਸੁਝਾਅ (Spiritual Tips)',
+      tipsTitle: 'ਸਾਧਕ ਲਈ ਵਿਸ਼ੇਸ਼ ਸੁਝਾਅ',
       satgurHeading: '॥ ਸਤਯਨਾਮ ॥',
       salutation: '॥ ਸਾਹੇਬ ਬੰਦਗੀ ਸਾਹੇਬ ॥',
       expandAll: 'ਸਾਰੇ ਖੋਲ੍ਹੋ',

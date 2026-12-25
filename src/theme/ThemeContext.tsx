@@ -285,7 +285,7 @@ export const GLOBAL_NATURE_PRESETS: GlobalNaturePreset[] = [
     previewBg: satyanaamCosmicMandirGradient,
   },
 
-  // 🌸 श्रेणी २: पुष्प उद्यान एवं कमल (Flowers & Sacred Gardens)
+  // ✦ श्रेणी २: पुष्प उद्यान एवं कमल (Flowers & Sacred Gardens)
   {
     id: 'white_lotus_sanctuary',
     category: 'gardens',

@@ -2379,15 +2379,15 @@ export const Layout: React.FC<LayoutProps> = ({
             }}
             className="sticky top-[46px] z-40 w-full border-b backdrop-blur-md shadow-xs select-none print:hidden"
           >
-            <div className="max-w-5xl mx-auto px-2 sm:px-4 py-1 flex items-center w-full min-w-0">
+            <div className="max-w-5xl mx-auto px-1.5 sm:px-3 py-1 flex items-center w-full min-w-0">
               {homeBarCanLeft && (
                 <button
                   type="button"
                   onClick={() => scrollHomeBar(-1)}
                   aria-label="Scroll toolbar left"
-                  className="shrink-0 mr-1 h-6 w-6 rounded-full bg-amber-500/20 hover:bg-amber-500/35 text-amber-900 dark:text-amber-100 border border-amber-500/40 flex items-center justify-center cursor-pointer transition active:scale-90"
+                  className="shrink-0 mr-1 h-5 w-5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 text-amber-900 dark:text-amber-100 border border-amber-500/40 flex items-center justify-center cursor-pointer transition active:scale-90"
                 >
-                  <ChevronLeft className="w-3.5 h-3.5" />
+                  <ChevronLeft className="w-3 h-3" />
                 </button>
               )}
 
@@ -2395,7 +2395,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 id="home-global-movable-settings-bar"
                 ref={homeBarRef}
                 onScroll={syncHomeBarArrows}
-                className="overflow-x-auto whitespace-nowrap no-scrollbar flex items-center justify-start sm:justify-center gap-1.5 sm:gap-2 py-1 flex-1 min-w-0 scroll-smooth touch-pan-x"
+                className="overflow-x-auto whitespace-nowrap no-scrollbar flex items-center justify-start md:justify-center gap-1 sm:gap-1.5 py-0.5 pr-1 flex-1 min-w-0 scroll-smooth touch-pan-x"
               >
                 {/* Global User Settings Button (same as all slots) */}
                 <button
@@ -2410,10 +2410,10 @@ export const Layout: React.FC<LayoutProps> = ({
                     borderColor: 'rgba(217, 119, 6, 0.6)',
                     color: isDarkMode ? '#FDE68A' : '#6B1D1D',
                   }}
-                  className="min-h-[34px] px-2.5 py-1 rounded-xl border flex items-center justify-center gap-1 leading-[1.65] hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[11px] font-serif font-black"
+                  className="min-h-[30px] px-1.5 sm:px-2.5 py-0.5 rounded-lg border flex items-center justify-center gap-1 leading-[1.5] hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[10px] sm:text-[11px] font-serif font-black"
                   title={language === 'pb' ? 'ਯੂਜ਼ਰ ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'User Settings' : 'यूज़र सेटिंग्स'}
                 >
-                  <Settings className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
+                  <Settings className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
                   <span>{language === 'pb' ? 'ਯੂਜ਼ਰ ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'User Settings' : 'यूज़र सेटिंग्स'}</span>
                 </button>
 
@@ -2430,10 +2430,10 @@ export const Layout: React.FC<LayoutProps> = ({
                     borderColor: homeBhavarthGlobal ? '#D97706' : 'rgba(217, 119, 6, 0.45)',
                     color: homeBhavarthGlobal ? '#FFFFFF' : (isDarkMode ? '#FDE68A' : '#6B1D1D'),
                   }}
-                  className="min-h-[34px] px-2.5 py-1 rounded-xl border flex items-center justify-center gap-1 leading-[1.65] hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[11px] font-serif font-black whitespace-nowrap"
+                  className="min-h-[30px] px-1.5 sm:px-2.5 py-0.5 rounded-lg border flex items-center justify-center gap-1 leading-[1.5] hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[10px] sm:text-[11px] font-serif font-black whitespace-nowrap"
                   title={language === 'pb' ? 'ਭਾਵਾਰਥ ਦਿਖਾਓ/ਛੁਪਾਓ' : language === 'en' ? 'Show/Hide Bhavarth' : 'भावार्थ दिखाएँ/छुपाएँ'}
                 >
-                  {homeBhavarthGlobal ? <Eye className="w-3.5 h-3.5 shrink-0" /> : <EyeOff className="w-3.5 h-3.5 shrink-0" />}
+                  {homeBhavarthGlobal ? <Eye className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" /> : <EyeOff className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />}
                   <span>{language === 'pb' ? 'ਭਾਵਾਰਥ' : language === 'en' ? 'Meaning' : 'भावार्थ'}</span>
                 </button>
 
@@ -2443,7 +2443,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     backgroundColor: isDarkMode ? '#241A14' : '#FDF3E0',
                     borderColor: 'rgba(217, 119, 6, 0.4)',
                   }}
-                  className="flex items-center border rounded-xl p-0.5 shadow-2xs shrink-0"
+                  className="flex items-center border rounded-lg p-0.5 shadow-2xs shrink-0"
                   aria-label="Font size controls"
                 >
                   <button
@@ -2451,18 +2451,18 @@ export const Layout: React.FC<LayoutProps> = ({
                     onClick={decreaseFont}
                     disabled={currentFontIdx === 0}
                     style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
-                    className="min-h-[28px] px-2 py-0.5 rounded-lg text-[10px] font-black font-serif leading-[1.5] hover:bg-amber-500/20 disabled:opacity-35 transition cursor-pointer"
+                    className="min-h-[26px] px-1.5 py-0.5 rounded-md text-[10px] font-black font-serif leading-[1.4] hover:bg-amber-500/20 disabled:opacity-35 transition cursor-pointer"
                     title={language === 'pb' ? 'ਅੱਖਰ ਛੋਟੇ ਕਰੋ' : language === 'en' ? 'Decrease text size' : 'अक्षर छोटे करें'}
                   >
                     A−
                   </button>
-                  <span className="w-[1px] h-3.5 bg-amber-500/30" />
+                  <span className="w-[1px] h-3 bg-amber-500/30" />
                   <button
                     type="button"
                     onClick={increaseFont}
                     disabled={currentFontIdx >= fontSteps.length - 1}
                     style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
-                    className="min-h-[28px] px-2 py-0.5 rounded-lg text-[10px] font-black font-serif leading-[1.5] hover:bg-amber-500/20 disabled:opacity-35 transition cursor-pointer"
+                    className="min-h-[26px] px-1.5 py-0.5 rounded-md text-[10px] font-black font-serif leading-[1.4] hover:bg-amber-500/20 disabled:opacity-35 transition cursor-pointer"
                     title={language === 'pb' ? 'ਅੱਖਰ ਵੱਡੇ ਕਰੋ' : language === 'en' ? 'Increase text size' : 'अक्षर बड़े करें'}
                   >
                     A+
@@ -2482,7 +2482,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     borderColor: 'rgba(217, 119, 6, 0.45)',
                     color: isDarkMode ? '#FDE68A' : '#6B1D1D',
                   }}
-                  className="min-h-[34px] px-2.5 py-1 rounded-xl border flex items-center justify-center gap-1 hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[10px] font-serif font-black"
+                  className="min-h-[30px] px-1.5 sm:px-2 py-0.5 rounded-lg border flex items-center justify-center hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[10px] font-serif font-black"
                   title={isDarkMode ? (language === 'en' ? 'Light Reading Mode' : 'दिन पठन मोड') : (language === 'en' ? 'Dark Reading Mode' : 'रात्रि पठन मोड')}
                   aria-label="Toggle reading theme"
                 >
@@ -2495,7 +2495,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     backgroundColor: isDarkMode ? '#241A14' : '#FDF3E0',
                     borderColor: 'rgba(217, 119, 6, 0.4)',
                   }}
-                  className="flex items-center border rounded-xl p-0.5 shadow-2xs shrink-0"
+                  className="flex items-center border rounded-lg p-0.5 shadow-2xs shrink-0"
                 >
                   {(['hi', 'pb', 'en'] as Language[]).map((lng) => {
                     const isSelected = language === lng;
@@ -2512,7 +2512,7 @@ export const Layout: React.FC<LayoutProps> = ({
                           backgroundColor: isSelected ? (isDarkMode ? '#D97706' : '#6B1D1D') : 'transparent',
                           color: isSelected ? '#FFFFFF' : (isDarkMode ? '#F5F5F5' : '#451A03'),
                         }}
-                        className={`min-h-[28px] px-2 py-0.5 rounded-lg transition-all cursor-pointer flex items-center justify-center text-[10px] font-serif font-black leading-[1.6] ${isSelected ? 'shadow-xs' : 'hover:opacity-85'}`}
+                        className={`min-h-[26px] px-1.5 sm:px-2 py-0.5 rounded-md transition-all cursor-pointer flex items-center justify-center text-[10px] font-serif font-black leading-[1.5] ${isSelected ? 'shadow-xs' : 'hover:opacity-85'}`}
                       >
                         {label}
                       </button>
@@ -2526,9 +2526,9 @@ export const Layout: React.FC<LayoutProps> = ({
                   type="button"
                   onClick={() => scrollHomeBar(1)}
                   aria-label="Scroll toolbar right"
-                  className="shrink-0 ml-1 h-6 w-6 rounded-full bg-amber-500/20 hover:bg-amber-500/35 text-amber-900 dark:text-amber-100 border border-amber-500/40 flex items-center justify-center cursor-pointer transition active:scale-90"
+                  className="shrink-0 ml-1 h-5 w-5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 text-amber-900 dark:text-amber-100 border border-amber-500/40 flex items-center justify-center cursor-pointer transition active:scale-90"
                 >
-                  <ChevronRight className="w-3.5 h-3.5" />
+                  <ChevronRight className="w-3 h-3" />
                 </button>
               )}
             </div>
@@ -3268,7 +3268,7 @@ export const Layout: React.FC<LayoutProps> = ({
               : theme.cardBg,
             borderColor: theme.accentGold,
           }}
-          className={`w-full border-t select-none print:hidden mt-auto pb-20 ${globalWallpaper ? 'backdrop-blur-md' : ''}`}
+          className={`w-full border-t select-none print:hidden mt-auto pb-24 ${globalWallpaper ? 'backdrop-blur-md' : ''}`}
         >
  <div className="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
             {/* Left: Quick Dhun Audio ("सत्यनाम पावन धुन") directly above Bottom Sticky Bar */}
@@ -3337,7 +3337,7 @@ export const Layout: React.FC<LayoutProps> = ({
               onClick={() => setAboutModalSection('guide')}
               className="cursor-pointer hover:underline font-bold text-amber-900 dark:text-amber-400 text-[0.5625rem] font-sans"
             >
-              {language === 'pb' ? 'ਮਾਰਗਦਰਸ਼ਿਕਾ (User Guide)' : language === 'en' ? 'User Guide' : 'उपयोगकर्ता मार्गदर्शिका (User Guide)'}
+              {language === 'pb' ? 'ਮਾਰਗਦਰਸ਼ਿਕਾ' : language === 'en' ? 'User Guide' : 'उपयोगकर्ता मार्गदर्शिका'}
  </button>
  <span className="opacity-40 select-none">•</span>
  <button
@@ -3346,7 +3346,7 @@ export const Layout: React.FC<LayoutProps> = ({
               onClick={() => setAboutModalSection('about')}
               className="cursor-pointer hover:underline font-bold text-amber-900 dark:text-amber-400 text-[0.5625rem] font-sans"
             >
-              {language === 'pb' ? 'ਸਾਡੇ ਬਾਰੇ (About Us)' : language === 'en' ? 'About Us' : 'हमारे बारे में (About Us)'}
+              {language === 'pb' ? 'ਸਾਡੇ ਬਾਰੇ' : language === 'en' ? 'About Us' : 'हमारे बारे में'}
  </button>
  <span className="opacity-40 select-none">•</span>
  <button
@@ -3355,7 +3355,7 @@ export const Layout: React.FC<LayoutProps> = ({
               onClick={() => setAboutModalSection('disclaimer')}
               className="cursor-pointer hover:underline font-bold text-amber-900 dark:text-amber-400 text-[0.5625rem] font-sans"
             >
-              {language === 'pb' ? 'ਅਸਵੀਕਾਰਤਾ (Disclaimer)' : language === 'en' ? 'Disclaimer' : 'अस्वीकरण (Disclaimer)'}
+              {language === 'pb' ? 'ਅਸਵੀਕਾਰਤਾ' : language === 'en' ? 'Disclaimer' : 'अस्वीकरण'}
  </button>
  <span className="opacity-40 select-none">•</span>
  <button
@@ -3364,7 +3364,7 @@ export const Layout: React.FC<LayoutProps> = ({
               onClick={() => setAboutModalSection('privacy')}
               className="cursor-pointer hover:underline font-bold text-amber-900 dark:text-amber-400 text-[0.5625rem] font-sans"
             >
-              {language === 'pb' ? 'ਗੋਪਨੀਯਤਾ ਨੀਤੀ (Privacy Policy)' : language === 'en' ? 'Privacy Policy' : 'गोपनीयता नीति (Privacy Policy)'}
+              {language === 'pb' ? 'ਗੋਪਨੀਯਤਾ ਨੀਤੀ' : language === 'en' ? 'Privacy Policy' : 'गोपनीयता नीति'}
  </button>
  </div>
  </div>
@@ -3411,8 +3411,8 @@ export const Layout: React.FC<LayoutProps> = ({
             scrollPillDrag.endDrag();
           }}
           style={{
-            backgroundColor: '#7C1D00',
-            borderColor: '#F59E0B',
+            backgroundColor: isDarkMode ? 'rgba(42, 26, 16, 0.72)' : 'rgba(124, 29, 0, 0.74)',
+            borderColor: 'rgba(245, 158, 11, 0.75)',
             color: '#FFFBEB',
             ...(scrollPillDrag.position
               ? {
@@ -3423,13 +3423,13 @@ export const Layout: React.FC<LayoutProps> = ({
                 }
               : {}),
           }}
-          className={`fixed z-[45] flex flex-col items-center gap-0.5 p-0.5 rounded-full border-[1.5px] shadow-xl select-none print:hidden touch-none ${
+          className={`fixed z-40 flex flex-col items-center gap-0.5 p-0.5 rounded-full border backdrop-blur-md shadow-md select-none print:hidden touch-none ${
             scrollPillDrag.position
               ? ''
               : currentView === 'nitnem-gutka'
-              ? 'bottom-[112px] sm:bottom-[116px] right-2.5 sm:right-3.5'
-              : 'bottom-14 right-2.5 sm:right-3.5'
-          } ${scrollPillDrag.isDragging ? 'cursor-grabbing ring-2 ring-amber-300/80 scale-105 opacity-95' : 'cursor-grab opacity-90 hover:opacity-100'}`}
+              ? 'bottom-[112px] sm:bottom-[116px] right-3'
+              : 'bottom-14 right-3'
+          } ${scrollPillDrag.isDragging ? 'cursor-grabbing ring-2 ring-amber-300/80 scale-105 opacity-95' : 'cursor-grab opacity-80 hover:opacity-100'}`}
           title={
             language === 'pb'
               ? 'ਖਿਸਕਾਉਣ ਯੋਗ ਸਕ੍ਰੌਲ ਬਟਨ'
@@ -3489,7 +3489,7 @@ export const Layout: React.FC<LayoutProps> = ({
               if (scrollPillDrag.hasMoved()) return;
               scrollToTop();
             }}
-            className={`w-8 h-8 min-w-[32px] min-h-[32px] rounded-full flex items-center justify-center transition-all cursor-pointer text-[#FFFBEB] shrink-0 active:scale-95 ${
+            className={`w-7 h-7 min-w-[28px] min-h-[28px] rounded-full flex items-center justify-center transition-all cursor-pointer text-[#FFFBEB] shrink-0 active:scale-95 ${
               continuousScrollDir === 'up'
                 ? 'bg-amber-400 text-stone-950 font-bold ring-2 ring-amber-300 animate-pulse'
                 : 'hover:bg-amber-400/25'
@@ -3503,7 +3503,7 @@ export const Layout: React.FC<LayoutProps> = ({
             }
             aria-label="Scroll Up"
           >
- <ChevronUp size={15} strokeWidth={2.8} className="shrink-0" />
+ <ChevronUp size={13} strokeWidth={2.6} className="shrink-0" />
  </button>
 
           {/* Active Glide Center Pause Button */}
@@ -3574,7 +3574,7 @@ export const Layout: React.FC<LayoutProps> = ({
               if (scrollPillDrag.hasMoved()) return;
               scrollToBottom();
             }}
-            className={`w-8 h-8 min-w-[32px] min-h-[32px] rounded-full flex items-center justify-center transition-all cursor-pointer text-[#FFFBEB] shrink-0 active:scale-95 ${
+            className={`w-7 h-7 min-w-[28px] min-h-[28px] rounded-full flex items-center justify-center transition-all cursor-pointer text-[#FFFBEB] shrink-0 active:scale-95 ${
               continuousScrollDir === 'down'
                 ? 'bg-amber-400 text-stone-950 font-bold ring-2 ring-amber-300 animate-pulse'
                 : 'hover:bg-amber-400/25'
@@ -3588,7 +3588,7 @@ export const Layout: React.FC<LayoutProps> = ({
             }
             aria-label="Scroll Down"
           >
- <ChevronDown size={15} strokeWidth={2.8} className="shrink-0" />
+ <ChevronDown size={13} strokeWidth={2.6} className="shrink-0" />
  </button>
  </aside>
       )}
@@ -3905,7 +3905,7 @@ export const Layout: React.FC<LayoutProps> = ({
  </Suspense>
       )}
 
-      {/* Floating Saheb Assistant (साहेब सहायक) Button cleanly positioned at bottom-20 left-3 z-40 */}
+      {/* Floating Saheb Assistant (साहेब सहायक) Button cleanly positioned at bottom-14 left-3 z-40 */}
       {!effectiveZenMode && !showSahebAssistantModal && (
         <button
           type="button"
@@ -3915,16 +3915,16 @@ export const Layout: React.FC<LayoutProps> = ({
             setShowSahebAssistantModal(true);
           }}
           style={{
-            backgroundColor: isDarkMode ? '#3A281A' : '#6B1D1D',
-            borderColor: '#D97706',
+            backgroundColor: isDarkMode ? 'rgba(58, 40, 26, 0.78)' : 'rgba(107, 29, 29, 0.78)',
+            borderColor: 'rgba(217, 119, 6, 0.75)',
             color: '#FFFDF7',
           }}
-          className="fixed bottom-20 left-3 z-40 px-3 py-2 rounded-full border-2 shadow-lg flex items-center gap-1.5 text-xs font-serif font-black hover:scale-105 active:scale-95 transition-all cursor-pointer print:hidden"
+          className="fixed bottom-14 left-3 z-40 p-2 sm:px-2.5 sm:py-1.5 rounded-full border backdrop-blur-md shadow-md flex items-center gap-1 text-[11px] font-serif font-bold opacity-85 hover:opacity-100 hover:scale-105 active:scale-95 transition-all cursor-pointer print:hidden"
           aria-label={language === 'pb' ? 'ਸਾਹੇਬ ਸਹਾਇਕ' : language === 'en' ? 'Saheb Assistant' : 'साहेब सहायक'}
-          title={language === 'pb' ? 'ਸਾਹੇਬ ਸਹਾਇਕ (100% ਆਫ਼ਲਾਈਨ)' : language === 'en' ? 'Saheb Assistant (Offline)' : 'साहेब सहायक (ऑफ़लाइन स्वाध्याय सहायक)'}
+          title={language === 'pb' ? 'ਸਾਹੇਬ ਸਹਾਇਕ' : language === 'en' ? 'Saheb Assistant' : 'साहेब सहायक'}
         >
-          <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
-          <span className="whitespace-nowrap">
+          <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+          <span className="hidden sm:inline whitespace-nowrap">
             {language === 'pb' ? 'ਸਾਹੇਬ ਸਹਾਇਕ' : language === 'en' ? 'Saheb Assistant' : 'साहेब सहायक'}
           </span>
         </button>

@@ -3858,7 +3858,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
  <div className="p-3.5 sm:p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row items-center justify-between gap-3">
  <div className="text-center sm:text-left">
  <h4 style={{ ...activeFontStyle, color: rc.maroon }} className={`text-sm font-bold ${activeFontClass}`}>
-                      🌸 {elevenStepData.step10_audioIntegration.sadhanaMethodName}
+                      ✦ {elevenStepData.step10_audioIntegration.sadhanaMethodName}
  </h4>
  </div>
 

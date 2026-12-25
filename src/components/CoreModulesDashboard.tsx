@@ -248,7 +248,7 @@ export const CoreModulesDashboard: React.FC<CoreModulesDashboardProps> = ({
             style={{ left: `${petal.left}%` }}
             className="absolute text-xl sm:text-2xl"
           >
-            🌸
+            ✦
  </motion.div>
         ))}
  </div>

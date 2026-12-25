@@ -16,8 +16,7 @@ import {
   Award,
   Heart,
   Quote,
-  ArrowLeft,
-  Flower2
+  ArrowLeft
 } from 'lucide-react';
 import { Language, SACRED_BRANDING } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
@@ -637,7 +636,7 @@ export const KabirParichayFourYugas: React.FC<KabirParichayFourYugasProps> = ({
               className="mt-6 p-5 sm:p-6 rounded-3xl border-2 border-dashed relative overflow-hidden shadow-inner"
             >
  <div className="absolute -right-6 -bottom-6 opacity-5 pointer-events-none">
- <Flower2 className="w-24 h-24" />
+ <Sparkles className="w-24 h-24" />
  </div>
  <h3 
                 style={{ color: theme.sacredMaroon }}

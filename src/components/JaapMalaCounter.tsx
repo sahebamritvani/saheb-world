@@ -290,7 +290,7 @@ export const JaapMalaCounter: React.FC<JaapMalaCounterProps> = ({
 
       {isCompletedToast && (
  <div className="mt-2 p-2 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 rounded-xl text-emerald-800 dark:text-emerald-200 text-xs font-serif text-center animate-bounce">
-          🌸 {labels.roundDone}
+          ✦ {labels.roundDone}
  </div>
       )}
  </div>

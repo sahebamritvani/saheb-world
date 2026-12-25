@@ -37,7 +37,7 @@ export const EIGHT_SACRED_CATEGORIES: {
   {
     id: 'satguru',
     folder: 'satguru',
-    icon: '🙏',
+    icon: '✦',
     title: {
       hi: 'सतगुरु कबीर साहेब दर्शन',
       pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਦਰਸ਼ਨ',
@@ -87,7 +87,7 @@ export const EIGHT_SACRED_CATEGORIES: {
   {
     id: 'garden',
     folder: 'garden',
-    icon: '🌸',
+    icon: '✦',
     title: {
       hi: 'पुष्प उपवन एवं उद्यान',
       pb: 'ਫੁੱਲ ਬਗ਼ੀਚਾ ਅਤੇ ਉਦਿਆਨ',

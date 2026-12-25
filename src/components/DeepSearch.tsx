@@ -121,7 +121,7 @@ export const DeepSearch: React.FC<DeepSearchProps> = ({
     { id: 'prem-bhakti', title: { hi: 'प्रेम व विरह भक्ति', pb: 'ਪ੍ਰੇਮ ਤੇ ਬਿਰਹਾ ਭਗਤੀ', en: 'Prem-Bhakti' }, icon: '❤️' },
     { id: 'maya-kaya', title: { hi: 'माया व काया पारख', pb: 'ਮਾਇਆ ਤੇ ਕਾਇਆ ਪਰਖ', en: 'Maya & Body' }, icon: '🌪️' },
     { id: 'satya-aacharan', title: { hi: 'सत्य आचरण व विवेक', pb: 'ਸੱਚਾ ਆਚਰਨ ਤੇ ਬਿਬੇਕ', en: 'Truthful Conduct' }, icon: '⚖️' },
-    { id: 'sadhu-sangati', title: { hi: 'साधु संगति व सत्संग', pb: 'ਸਾਧੂ ਸੰਗਤ ਤੇ ਸਤਿਸੰਗ', en: 'Holy Satsang' }, icon: '🌸' },
+    { id: 'sadhu-sangati', title: { hi: 'साधु संगति व सत्संग', pb: 'ਸਾਧੂ ਸੰਗਤ ਤੇ ਸਤਿਸੰਗ', en: 'Holy Satsang' }, icon: '✦' },
     { id: 'antar-sumiran', title: { hi: 'अंतर्मुखी ध्यान व सूरत-शब्द', pb: 'ਅੰਤਰਮੁਖੀ ਧਿਆਨ', en: 'Inner Meditation' }, icon: '🧘' },
     { id: 'creation-truth', title: { hi: 'सृष्टि रचना व अमरलोक', pb: 'ਸ੍ਰਿਸ਼ਟੀ ਰਚਨਾ ਤੇ ਅਮਰਲੋਕ', en: 'Creation & Satlok' }, icon: '🌌' },
   ];

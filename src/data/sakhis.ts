@@ -1402,7 +1402,7 @@ export function evaluateSpiritualRank(score: number) {
         pb: 'ਸਾਖੀ ਦੇ ਰੂਹਾਨੀ ਸੁਨੇਹੇ ਦੀ ਤੁਹਾਡੀ ਸਮਝ ਬਹੁਤ ਡੂੰਘੀ ਹੈ। ਸਵਾਧਿਆਏ ਨੂੰ ਜੀਵਨ ਵਿੱਚ ਨਿਰੰਤਰ ਜਾਰੀ ਰੱਖੋ।',
         en: 'Your spiritual grasp of the Sakhi is admirable. Continue to nurture this deep contemplative practice in daily living.',
       },
-      badge: '🌸',
+      badge: '✦',
     };
   }
   if (score >= 3) {

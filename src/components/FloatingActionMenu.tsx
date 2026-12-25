@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
-  Flower2, 
+  Sparkles, 
   Settings, 
   Search, 
   Timer, 
@@ -228,7 +228,7 @@ export const FloatingActionMenu: React.FC<FloatingActionMenuProps> = ({
   const menuActions = [
     {
       id: 'offer-flowers',
-      icon: <Flower2 className="w-5 h-5 text-rose-500 animate-pulse shrink-0" aria-hidden="true" />,
+      icon: <Sparkles className="w-5 h-5 text-amber-500 animate-pulse shrink-0" aria-hidden="true" />,
       label: labels.flowers,
       color: 'bg-rose-500/15 border-rose-500/40 text-rose-800 dark:text-rose-200 hover:bg-rose-500/25 focus:ring-2 focus:ring-rose-500',
       onClick: () => {
@@ -463,7 +463,7 @@ export const FloatingActionMenu: React.FC<FloatingActionMenuProps> = ({
               transition={{ duration: 0.18 }}
               className="flex items-center justify-center text-amber-200 min-w-[24px] min-h-[24px]"
             >
- <Flower2 className="w-6 h-6 sm:w-7 sm:h-7 animate-pulse group-hover:rotate-12 transition-transform drop-shadow-md" aria-hidden="true" />
+ <Sparkles className="w-6 h-6 sm:w-7 sm:h-7 animate-pulse group-hover:rotate-12 transition-transform drop-shadow-md" aria-hidden="true" />
  </motion.div>
           )}
  </AnimatePresence>

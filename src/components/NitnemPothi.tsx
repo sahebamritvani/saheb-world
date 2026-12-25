@@ -18,7 +18,6 @@ import {
   X,
   Sun,
   Moon,
-  Flower2,
   Type
 } from 'lucide-react';
 import { Language, NitnemSection, ReaderFontSize, SACRED_BRANDING } from '../types';
@@ -1177,7 +1176,7 @@ export const NitnemPothi: React.FC<{
               ) : (
  <>
  <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-[#8B4513]">
- <Flower2 className="w-6 h-6" />
+ <Sparkles className="w-6 h-6" />
  </div>
  <p className="text-sm sm:text-base font-serif font-black text-[#3D2817] max-w-lg mx-auto leading-relaxed">
                     {completionBlessingText}

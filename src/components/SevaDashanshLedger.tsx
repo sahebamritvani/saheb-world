@@ -116,7 +116,7 @@ export const SevaDashanshLedger: React.FC<SevaDashanshLedgerProps> = ({ onClose 
               type === 'seva' ? 'bg-amber-600 text-white border-amber-600' : 'border-stone-300 dark:border-zinc-700'
             }`}
           >
-            🤲 निष्काम सेवा (Seva Hours)
+            ✦ निष्काम सेवा (Seva Hours)
  </button>
  <button
             type="button"

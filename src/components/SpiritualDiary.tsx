@@ -27,7 +27,6 @@ import {
   Compass,
   Award,
   Sun,
-  Flower2,
   Printer,
   BookOpen,
   Volume2,
@@ -604,7 +603,7 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
     const newDiaryFromGratitude: DiaryEntry = {
       id: 'diary-grat-' + Date.now(),
       date: new Date().toISOString(),
-      notes: `[🌸 ${language === 'pb' ? 'ਤ੍ਰਿਵਿਧ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ)' : language === 'en' ? 'Threefold Gratitude' : 'त्रिविध कृतज्ञता (आभार)'}]\n1. ${item1}\n2. ${item2}\n3. ${item3}`,
+      notes: `[✦ ${language === 'pb' ? 'ਤ੍ਰਿਵਿਧ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ)' : language === 'en' ? 'Threefold Gratitude' : 'त्रिविध कृतज्ञता (आभार)'}]\n1. ${item1}\n2. ${item2}\n3. ${item3}`,
       categoryTag: language === 'hi' ? 'कृतज्ञता (आभार)' : language === 'pb' ? 'ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ)' : 'Gratitude',
       mood: 'blissful',
       gratitude3: [item1, item2, item3],
@@ -671,7 +670,7 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
   const handleCopyGratitudeLog = async (log: GratitudeLogEntry) => {
     sacredHaptics.lightTap();
     const formatted = `।। ${SACRED_BRANDING.header[language]} ।।\n` +
- `🌸 ${language === 'pb' ? 'ਤ੍ਰਿਵਿਧ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ)' : language === 'en' ? 'Threefold Gratitude Log' : 'त्रिविध कृतज्ञता (आभार)'}\n` +
+ `✦ ${language === 'pb' ? 'ਤ੍ਰਿਵਿਧ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ)' : language === 'en' ? 'Threefold Gratitude Log' : 'त्रिविध कृतज्ञता (आभार)'}\n` +
  `📅 ${new Date(log.date).toLocaleDateString()}\n\n` +
  `1️⃣ सतगुरु कृपा: ${log.items[0]}\n` +
  `2️⃣ श्वास व जीवन: ${log.items[1]}\n` +
@@ -726,7 +725,7 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
   const handleShareGratitudeLog = async (log: GratitudeLogEntry) => {
     sacredHaptics.lightTap();
     const formatted = `।। ${SACRED_BRANDING.header[language]} ।।\n` +
- `🌸 ${language === 'pb' ? 'ਤ੍ਰਿਵਿਧ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ)' : language === 'en' ? 'Threefold Gratitude Log' : 'त्रिविध कृतज्ञता (आभार)'}\n` +
+ `✦ ${language === 'pb' ? 'ਤ੍ਰਿਵਿਧ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ)' : language === 'en' ? 'Threefold Gratitude Log' : 'त्रिविध कृतज्ञता (आभार)'}\n` +
  `📅 ${new Date(log.date).toLocaleDateString()}\n\n` +
  `1️⃣ सतगुरु कृपा: ${log.items[0]}\n` +
  `2️⃣ श्वास व जीवन: ${log.items[1]}\n` +
@@ -972,7 +971,7 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
  </div>
  </div>
 
-        {/* Section Navigation Switcher: [📝 आत्म-चिंतन] vs [🌸 त्रिविध कृतज्ञता (आभार)] vs [✨ सिद्धांत विचार] */}
+        {/* Section Navigation Switcher: [📝 आत्म-चिंतन] vs [✦ त्रिविध कृतज्ञता (आभार)] vs [✨ सिद्धांत विचार] */}
  <div 
           style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.cardBorder }}
           className="p-1.5 rounded-2xl border flex items-center gap-1.5 max-w-2xl shadow-xs flex-wrap sm:flex-nowrap backdrop-blur-md print:hidden"
@@ -1005,7 +1004,7 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
             }}
             className="flex-1 py-2 px-2.5 rounded-xl text-xs font-bold font-serif flex items-center justify-center gap-1.5 transition cursor-pointer shadow-2xs relative whitespace-nowrap"
           >
- <Flower2 className="w-3.5 h-3.5 text-pink-300 animate-pulse shrink-0" />
+ <Sparkles className="w-3.5 h-3.5 text-amber-300 animate-pulse shrink-0" />
  <span>{language === 'pb' ? 'ਤ੍ਰਿਵਿਧ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ)' : language === 'en' ? 'Threefold Gratitude' : 'त्रिविध कृतज्ञता (आभार)'}</span>
  </button>
 
@@ -1043,9 +1042,9 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
  <div className="flex items-center gap-3">
  <div 
                     style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold }}
-                    className="w-12 h-12 rounded-2xl border flex items-center justify-center text-rose-600 shadow-2xs shrink-0"
+                    className="w-12 h-12 rounded-2xl border flex items-center justify-center text-amber-600 shadow-2xs shrink-0"
                   >
- <Flower2 className="w-6 h-6 animate-spin" style={{ animationDuration: '14s' }} />
+ <Sparkles className="w-6 h-6 animate-spin" style={{ animationDuration: '14s' }} />
  </div>
  <div>
  <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-lg sm:text-xl">
@@ -1254,8 +1253,8 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
                       }}
                       className="px-6 py-2.5 rounded-xl text-xs font-bold shadow-md transition hover:scale-105 active:scale-95 cursor-pointer flex items-center gap-2"
                     >
- <Flower2 className="w-4 h-4 text-pink-300 animate-pulse" />
- <span>{language === 'pb' ? '🌸 ਤ੍ਰਿਵਿਧ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ) ਸਮਰਪਿਤ ਕਰੋ' : language === 'en' ? '🌸 Log Threefold Gratitude (Bloom Flower)' : '🌸 त्रिविध कृतज्ञता (आभार) समर्पित करें'}</span>
+ <Sparkles className="w-4 h-4 text-amber-300 animate-pulse" />
+ <span>{language === 'pb' ? '✦ ਤ੍ਰਿਵਿਧ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ) ਸਮਰਪਿਤ ਕਰੋ' : language === 'en' ? '✦ Log Threefold Gratitude (Bloom Flower)' : '✦ त्रिविध कृतज्ञता (आभार) समर्पित करें'}</span>
  </button>
  </div>
  </div>
@@ -1265,14 +1264,14 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
             {/* Gratitude Logs History Grid */}
  <div className="space-y-4">
  <h4 style={{ color: theme.sacredMaroon }} className="font-serif font-black text-base flex items-center gap-2">
- <Flower2 className="w-4 h-4 text-pink-500" />
+ <Sparkles className="w-4 h-4 text-amber-500" />
  <span>{language === 'pb' ? 'ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ) ਇਤਿਹਾਸ' : language === 'en' ? 'Gratitude Reflections History' : 'पावन कृतज्ञता (आभार) इतिहास'}</span>
  <span className="text-xs font-mono font-bold text-amber-600">({filteredGratitudeLogs.length})</span>
  </h4>
 
               {filteredGratitudeLogs.length === 0 ? (
  <div className="p-8 text-center space-y-2 border border-dashed rounded-2xl" style={{ borderColor: theme.cardBorder }}>
- <Flower2 className="w-8 h-8 mx-auto opacity-40 text-pink-500" />
+ <Sparkles className="w-8 h-8 mx-auto opacity-40 text-amber-500" />
  <p style={{ color: theme.textSecondary }} className="text-xs font-serif">
                     {language === 'pb'
                       ? 'ਅਜੇ ਕੋਈ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ) ਦਰਜ ਨਹੀਂ ਹੈ। ਉੱਪਰ ਕਲਿੱਕ ਕਰਕੇ ਅੱਜ ਦੇ ੩ ਆਭਾਰ ਬਿੰਦੂ ਦਰਜ ਕਰੋ।'
@@ -1295,7 +1294,7 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
  <div className="space-y-2.5">
  <div className="flex items-center justify-between text-xs">
  <span className="px-2.5 py-0.5 rounded-full font-black text-[10px] uppercase tracking-wider bg-rose-500/15 text-rose-800 dark:text-rose-300 border border-rose-500/30 flex items-center gap-1">
- <Flower2 className="w-3 h-3 text-rose-600" />
+ <Sparkles className="w-3 h-3 text-amber-600" />
  <span>{language === 'pb' ? 'ਤ੍ਰਿਵਿਧ ਕ੍ਰਿਤੱਗਤਾ (ਆਭਾਰ)' : language === 'en' ? 'Threefold Gratitude' : 'त्रिविध कृतज्ञता (आभार)'}</span>
  </span>
 
@@ -1332,7 +1331,7 @@ export const SpiritualDiary: React.FC<SpiritualDiaryProps> = ({
                           }}
                           className="text-[10px] font-bold text-rose-700 dark:text-rose-300 hover:underline flex items-center gap-1 cursor-pointer"
                         >
- <Flower2 className="w-3.5 h-3.5" />
+ <Sparkles className="w-3.5 h-3.5" />
  <span>{language === 'pb' ? 'ਅਸੀਸ ਫੁੱਲ ਖਿੜਾਓ' : language === 'en' ? 'Bloom Blessing' : 'पुष्प दर्शन'}</span>
  </button>
 

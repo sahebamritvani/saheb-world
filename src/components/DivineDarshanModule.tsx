@@ -4,8 +4,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { 
   ArrowLeft, 
   Volume2, 
-  VolumeX,
-  Flower2, 
+  VolumeX, 
   ShieldCheck,
   Upload,
   RotateCcw,
@@ -616,7 +615,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
             style={{ left: `${petal.left}%` }}
             className="absolute text-xl sm:text-2xl"
           >
-            🌸
+            ✦
  </motion.div>
         ))}
  </div>
@@ -1379,7 +1378,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
               }}
               className="px-6 py-3 rounded-2xl font-bold font-serif text-sm sm:text-base flex items-center gap-2.5 shadow-lg hover:scale-105 active:scale-95 transition cursor-pointer"
             >
- <Flower2 className="w-5 h-5 animate-pulse" />
+ <Sparkles className="w-5 h-5 animate-pulse" />
  <span>
                 {language === 'pb'
                   ? `ਪੁਸ਼ਪ ਅਰਪਣ ਕਰੋ (${flowerCount})`
@@ -1649,7 +1648,7 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
               style={{ backgroundColor: theme.stepActiveBg, borderColor: theme.accentGold, color: theme.sacredMaroon }}
               className="w-10 h-10 rounded-2xl border flex items-center justify-center shrink-0"
             >
- <Flower2 className="w-5 h-5" />
+ <Sparkles className="w-5 h-5" />
  </div>
  <div>
  <h2 style={{ color: theme.sacredMaroon }} className="text-lg sm:text-xl font-black font-serif">

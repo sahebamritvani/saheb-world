@@ -1198,7 +1198,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
  <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-1">
               {[
                 { id: 'dhams', icon: '🏛️', hi: 'पावन धाम', pb: 'ਪਾਵਨ ਧਾਮ', en: 'Dhams' },
-                { id: 'gardens', icon: '🌸', hi: 'पुष्प उद्यान', pb: 'ਫੁੱਲ ਬਗ਼ੀਚਾ', en: 'Gardens' },
+                { id: 'gardens', icon: '✦', hi: 'पुष्प उद्यान', pb: 'ਫੁੱਲ ਬਗ਼ੀਚਾ', en: 'Gardens' },
                 { id: 'nature', icon: '🌿', hi: 'शांत प्रकृति', pb: 'ਸ਼ਾਂਤ ਕੁਦਰਤ', en: 'Nature' },
                 { id: 'geometry', icon: '💠', hi: 'दिव्य ज्यामिति', pb: 'ਦਿਵਯ ਜਿਆਮਿਤੀ', en: 'Geometry' },
               ].map((cat) => {

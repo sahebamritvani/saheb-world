@@ -383,7 +383,7 @@ export const CommunityBoard: React.FC<CommunityBoardProps> = ({ language }) => {
     sacredHaptics.lightTap();
     const text =
  `॥ साहेब बंदगी साहेब ॥\n\n` +
- `🌸 ${reflection.authorName} (${reflection.date}):\n\n` +
+ `✦ ${reflection.authorName} (${reflection.date}):\n\n` +
  `"${reflection.text[language] || reflection.text.hi}"\n\n` +
  `॥ सत्यनाम ॥ — Saheb World (सतगुरु कबीर स्वाध्याय)\n॥ साहेब बंदगी साहेब ॥`;
 

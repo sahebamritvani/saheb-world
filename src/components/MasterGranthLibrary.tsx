@@ -45,7 +45,6 @@ import {
   Settings,
   Moon,
   MessageCircle,
-  Flower2,
   Atom,
   ChevronDown,
   ChevronUp
@@ -2661,7 +2660,7 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                 className="w-full flex items-center justify-between cursor-pointer p-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition text-left"
               >
  <div className="flex items-center gap-2">
- <Flower2 className="w-5 h-5 text-amber-700 dark:text-amber-300 shrink-0" />
+ <Sparkles className="w-5 h-5 text-amber-700 dark:text-amber-300 shrink-0" />
  <span className="font-serif font-black text-sm sm:text-base text-amber-900 dark:text-amber-200">
                     {language === 'pb'
                       ? 'ਮੂਲਾਧਾਰ ਤੋਂ ਅਨਾਮੀ ਧਾਮ: ੧੯ ਅਧਿਆਤਮਕ ਪੜਾਅ ਸਾਰਣੀ'

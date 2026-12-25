@@ -51,7 +51,7 @@ export const UprightRoseFiligreeSvg: React.FC<{
 
   return (
  <span
-      data-saheb-badge="icon-rose"
+      data-saheb-badge="icon-lotus"
       aria-hidden="true"
       className={`inline-flex items-center justify-center shrink-0 select-none ${className}`}
       style={{ width: px, height: px }}
@@ -61,16 +61,17 @@ export const UprightRoseFiligreeSvg: React.FC<{
 };
 
 export const GoldenRoseFiligreeIcon = UprightRoseFiligreeSvg;
+export const RoyalGoldLotusIcon = UprightRoseFiligreeSvg;
 
 export const BandagiHandsRoseIcon: React.FC<{
   flip?: boolean;
   className?: string;
   size?: number | string;
-}> = ({ flip = false, className = '', size = 26 }) => {
+}> = ({ flip = false, className = '', size = 24 }) => {
   const uid = useId();
   const px = resolveIconSizePx(size);
   const svgHtml = buildBandagiHandsRoseSvg({
-    idPrefix: `bandagi-${uid}`,
+    idPrefix: `star-${uid}`,
     flip,
     width: px,
     height: px,
@@ -78,7 +79,7 @@ export const BandagiHandsRoseIcon: React.FC<{
 
   return (
  <span
-      data-saheb-badge="icon-bandagi"
+      data-saheb-badge="icon-star"
       aria-hidden="true"
       className={`inline-flex items-center justify-center shrink-0 select-none ${className}`}
       style={{ width: px, height: px }}
@@ -88,6 +89,7 @@ export const BandagiHandsRoseIcon: React.FC<{
 };
 
 export const BandagiLotusHandsIcon = BandagiHandsRoseIcon;
+export const RadiantLightStarIcon = BandagiHandsRoseIcon;
 
 export const SatyanaamBanner: React.FC<{
   language?: Language;

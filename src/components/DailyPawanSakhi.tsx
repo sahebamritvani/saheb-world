@@ -531,27 +531,27 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
 
       if (completed < 5) {
         target = 5;
-        milestoneTitle = language === 'hi' ? 'श्रावक साधक (Shravan Seeker)' : language === 'pb' ? 'ਸ਼੍ਰਾਵਕ ਸਾਧਕ' : 'Shravan Seeker';
+        milestoneTitle = language === 'hi' ? 'श्रावक साधक' : language === 'pb' ? 'ਸ਼੍ਰਾਵਕ ਸਾਧਕ' : 'Shravan Seeker';
         milestoneDesc = language === 'hi' ? 'आपकी आध्यात्मिक यात्रा का पावन आरम्भ हो चुका है।' : language === 'pb' ? 'ਤੁਹਾਡੀ ਅਧਿਆਤਮਕ ਯਾਤਰਾ ਦੀ ਸ਼ੁਰੂਆਤ ਹੋ ਚੁੱਕੀ ਹੈ।' : 'Your sacred spiritual journey has commenced.';
         progress = (completed / 5) * 100;
       } else if (completed < 15) {
         target = 15;
-        milestoneTitle = language === 'hi' ? 'सत्संग अनुरागी (Satsangi Seeker)' : language === 'pb' ? 'ਸਤਿਸੰਗ ਅਨੁਰਾਗੀ' : 'Satsangi Seeker';
+        milestoneTitle = language === 'hi' ? 'सत्संग अनुरागी' : language === 'pb' ? 'ਸਤਿਸੰਗ ਅਨੁਰਾਗੀ' : 'Satsangi Seeker';
         milestoneDesc = language === 'hi' ? 'आपके हृदय में गुरु वाणी का प्रेम अंकुरित हो रहा है।' : language === 'pb' ? 'ਤੁਹਾਡੇ ਹਿਰਦੇ ਵਿਚ ਗੁਰੂ ਬਾਣੀ ਦਾ ਪ੍ਰੇਮ ਪੁੰਗਰ ਰਿਹਾ ਹੈ।' : 'The love for Guru’s word is dawning in your heart.';
         progress = ((completed - 5) / 10) * 100;
       } else if (completed < 30) {
         target = 30;
-        milestoneTitle = language === 'hi' ? 'पारखी हंस (Parakhi Hans)' : language === 'pb' ? 'ਪਾਰਖੀ ਹੰਸ' : 'Parakhi Hans';
+        milestoneTitle = language === 'hi' ? 'पारखी हंस' : language === 'pb' ? 'ਪਾਰਖੀ ਹੰਸ' : 'Parakhi Hans';
         milestoneDesc = language === 'hi' ? 'आपमें सत्य और असत्य का भेद करने वाली पारखी दृष्टि जाग्रत हो रही है।' : language === 'pb' ? 'ਤੁਹਾਡੇ ਅੰਦਰ ਸੱਚ ਤੇ ਝੂਠ ਦਾ ਨਿਰਣਾ ਕਰਨ ਵਾਲੀ ਪਾਰਖੀ ਦ੍ਰਿਸ਼ਟੀ ਜਾਗ ਰਹੀ ਹੈ।' : 'You are developing the discriminative vision of truth.';
         progress = ((completed - 15) / 15) * 100;
       } else if (completed < 50) {
         target = 50;
-        milestoneTitle = language === 'hi' ? 'शून्य साधक (Shunya Yogi)' : language === 'pb' ? 'ਸੁੰਨ ਸਾਧਕ' : 'Shunya Yogi';
+        milestoneTitle = language === 'hi' ? 'शून्य साधक' : language === 'pb' ? 'ਸੁੰਨ ਸਾਧਕ' : 'Shunya Yogi';
         milestoneDesc = language === 'hi' ? 'आपकी चेतना संसार से सिमटकर शून्य समाधि की ओर अग्रसर है।' : language === 'pb' ? 'ਤੁਹਾਡੀ ਚੇਤਨਾ ਸੰਸਾਰ ਤੋਂ ਸਿਮਟ ਕੇ ਸੁੰਨ ਸਮਾਧੀ ਵੱਲ ਵੱਧ ਰਹੀ ਹੈ।' : 'Your consciousness is ascending toward the silent state.';
         progress = ((completed - 30) / 20) * 100;
       } else {
         target = 100;
-        milestoneTitle = language === 'hi' ? 'सहज सिद्ध (Sahaj Siddha)' : language === 'pb' ? 'ਸਹਿਜ ਸਿੱਧ' : 'Sahaj Siddha';
+        milestoneTitle = language === 'hi' ? 'सहज सिद्ध' : language === 'pb' ? 'ਸਹਿਜ ਸਿੱਧ' : 'Sahaj Siddha';
         milestoneDesc = language === 'hi' ? 'सत्यनाम के साथ पूर्ण एकाकार अवस्था। भवसागर से मुक्ति।' : language === 'pb' ? 'ਸਤਯਨਾਮ ਨਾਲ ਪੂਰਨ ਇਕਮਿਕਤਾ। ਭਵਸਾਗਰ ਤੋਂ ਮੁਕਤੀ।' : 'Perfect unity with Satyanaam. Complete liberation from worldly illusions.';
         progress = 100;
       }
@@ -660,23 +660,12 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
   };
 
   // --- FEATURES SECTION COLLAPSIBLE & CATEGORY TOGGLES ---
-  const [isFeaturesSectionCollapsed, setIsFeaturesSectionCollapsed] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem('saheb_features_section_collapsed') === 'true';
-    } catch {
-      return false;
-    }
-  });
+  // Always render Slots 1–60 expanded by default in the symmetrical 4-column grid.
+  const [isFeaturesSectionCollapsed, setIsFeaturesSectionCollapsed] = useState<boolean>(false);
 
   const toggleFeaturesSection = () => {
     sacredHaptics.lightTap();
-    setIsFeaturesSectionCollapsed(prev => {
-      const next = !prev;
-      try {
-        localStorage.setItem('saheb_features_section_collapsed', String(next));
-      } catch {}
-      return next;
-    });
+    setIsFeaturesSectionCollapsed((prev) => !prev);
   };
 
   // All 60 Dashboard Cards Directory State & Category Filter Pills
@@ -927,19 +916,19 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
             : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 65%, #F4E2B8 100%)',
           borderColor: isDarkMode ? 'rgba(197, 155, 39, 0.7)' : 'rgba(180, 123, 27, 0.65)',
         }}
-        className="aspect-square p-2.5 sm:p-3 rounded-2xl border-2 hover:border-amber-600 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex flex-col items-center justify-between text-center group shadow-xs hover:shadow-md relative overflow-hidden"
+        className="aspect-square p-1.5 sm:p-3 rounded-xl sm:rounded-2xl border-[1.5px] sm:border-2 hover:border-amber-600 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex flex-col items-center justify-between text-center group shadow-xs hover:shadow-md relative overflow-hidden"
       >
         {/* Subtle Gold Corner Brackets */}
-        <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute top-1.5 left-1.5 w-2 h-2 border-t border-l rounded-tl-xs opacity-60" />
-        <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute top-1.5 right-1.5 w-2 h-2 border-t border-r rounded-tr-xs opacity-60" />
-        <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute bottom-1.5 left-1.5 w-2 h-2 border-b border-l rounded-bl-xs opacity-60" />
-        <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute bottom-1.5 right-1.5 w-2 h-2 border-b border-r rounded-br-xs opacity-60" />
+        <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute top-1 left-1 sm:top-1.5 sm:left-1.5 w-1.5 h-1.5 sm:w-2 sm:h-2 border-t border-l rounded-tl-xs opacity-60" />
+        <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute top-1 right-1 sm:top-1.5 sm:right-1.5 w-1.5 h-1.5 sm:w-2 sm:h-2 border-t border-r rounded-tr-xs opacity-60" />
+        <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute bottom-1 left-1 sm:bottom-1.5 sm:left-1.5 w-1.5 h-1.5 sm:w-2 sm:h-2 border-b border-l rounded-bl-xs opacity-60" />
+        <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute bottom-1 right-1 sm:bottom-1.5 sm:right-1.5 w-1.5 h-1.5 sm:w-2 sm:h-2 border-b border-r rounded-br-xs opacity-60" />
 
         {/* Top row: Slot number & Bookmark */}
-        <div className="w-full flex items-center justify-between gap-1 z-10">
+        <div className="w-full flex items-center justify-between gap-0.5 sm:gap-1 z-10">
           <span
             style={{ color: isDarkMode ? '#FDE68A' : '#7C4D12', backgroundColor: isDarkMode ? 'rgba(197,155,39,0.18)' : 'rgba(197,155,39,0.16)' }}
-            className="text-[10px] font-mono font-bold tabular-nums px-1.5 py-0.5 rounded-md border border-amber-600/30 leading-none"
+            className="text-[8.5px] sm:text-[10px] font-mono font-bold tabular-nums px-1 sm:px-1.5 py-0.5 rounded sm:rounded-md border border-amber-600/30 leading-none"
           >
             {paddedNum}
           </span>
@@ -951,7 +940,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
             aria-label="Bookmark slot"
           >
             <Bookmark
-              className={`w-3.5 h-3.5 ${
+              className={`w-3 h-3 sm:w-3.5 sm:h-3.5 ${
                 isBookmarked
                   ? 'fill-amber-600 text-amber-600 dark:fill-amber-400 dark:text-amber-400'
                   : 'text-amber-800/40 dark:text-amber-300/40 hover:text-amber-600'
@@ -962,7 +951,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
 
         {/* Center: Uniform Royal Gold Lotus / Scroll Line-Art */}
         <div
-          className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border flex items-center justify-center shrink-0 transition-transform group-hover:scale-110"
+          className="w-7 h-7 sm:w-11 sm:h-11 rounded-full border flex items-center justify-center shrink-0 transition-transform group-hover:scale-110"
           style={{
             borderColor: isDarkMode ? 'rgba(197, 155, 39, 0.5)' : 'rgba(180, 123, 27, 0.45)',
             backgroundColor: isDarkMode ? 'rgba(197, 155, 39, 0.12)' : 'rgba(255, 253, 247, 0.85)',
@@ -975,7 +964,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
             strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="w-5 h-5 sm:w-6 sm:h-6 text-amber-700 dark:text-amber-300"
+            className="w-4 h-4 sm:w-6 sm:h-6 text-amber-700 dark:text-amber-300"
             aria-hidden="true"
           >
             <path d="M16 6c-2.5 3.5-3.2 7.2 0 11 3.2-3.8 2.5-7.5 0-11z" />
@@ -988,7 +977,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
         {/* Bottom: Exact Short Title */}
         <div className="w-full min-w-0 space-y-0.5">
           <h5
-            className="font-serif font-black text-[11px] sm:text-xs leading-[1.55] line-clamp-2 px-0.5"
+            className="font-serif font-black text-[9.5px] sm:text-xs leading-[1.35] sm:leading-[1.55] line-clamp-2 px-0.5"
             style={{ color: theme.sacredMaroon }}
           >
             {card?.title?.[language] || card?.title?.hi || ''}
@@ -2758,7 +2747,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
  <div className="min-w-0">
  <div className="flex items-center gap-2 flex-wrap">
  <h3 className="text-lg sm:text-xl font-black font-serif tracking-tight leading-[1.7] py-0.5" style={{ color: theme.sacredMaroon }}>
-                  {language === 'pb' ? 'ਸਲੋਟ 1 ਤੋਂ 60 (Slot 1–60)' : language === 'en' ? 'Slots 1 to 60 (Slot 1–60)' : 'स्लॉट 1 से 60 (Slot 1–60)'}
+                  {language === 'pb' ? 'ਸਲੋਟ 1 ਤੋਂ 60' : language === 'en' ? 'Slots 1 to 60' : 'स्लॉट 1 से 60'}
  </h3>
  <span
    style={{
@@ -2964,7 +2953,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
  </div>
             ) : (
               /* Neat Symmetrical 4-Column Square Grid for Slots 1–60 */
- <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 animate-fadeIn">
+ <div className="grid grid-cols-4 gap-1.5 sm:gap-3 animate-fadeIn">
                 {filteredDashboardCards.map((card) => renderSlotCard(card))}
  </div>
             )}

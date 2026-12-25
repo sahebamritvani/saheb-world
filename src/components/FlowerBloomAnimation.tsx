@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { Flower2, Sparkles, X, Heart } from 'lucide-react';
+import {  Sparkles, X, Heart } from 'lucide-react';
 import { Language, SACRED_BRANDING } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
 import { sacredHaptics } from '../services/haptics';
@@ -90,7 +90,7 @@ export const FlowerBloomAnimation: React.FC<FlowerBloomAnimationProps> = ({
                 transition={{ duration: 1.8, ease: 'easeOut' }}
                 className="absolute text-xl pointer-events-none"
               >
-                🌸
+                ✦
  </motion.div>
             ))}
 
@@ -108,7 +108,7 @@ export const FlowerBloomAnimation: React.FC<FlowerBloomAnimationProps> = ({
               transition={{ type: 'spring', damping: 12, stiffness: 100 }}
               className="w-20 h-20 rounded-full border-2 border-amber-500/40 bg-gradient-to-tr from-amber-500/20 to-rose-400/20 flex items-center justify-center shadow-lg"
             >
- <Flower2 className="w-12 h-12 text-rose-500 animate-pulse" />
+ <Sparkles className="w-12 h-12 text-amber-500 animate-pulse" />
  </motion.div>
  </div>
 

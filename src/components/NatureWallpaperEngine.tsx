@@ -71,7 +71,7 @@ export type WallpaperPreset =
   | 'satyanaam_celestial_palace'
   | 'satyanaam_rainbow_temples'
   | 'satyanaam_cosmic_mandir'
-  // 🌸 श्रेणी २: पुष्प उद्यान एवं कमल (Flowers & Sacred Gardens)
+  // ✦ श्रेणी २: पुष्प उद्यान एवं कमल (Flowers & Sacred Gardens)
   | 'white_lotus_sanctuary'
   | 'parijat_rose_garden'
   | 'rose_arch_garden'
@@ -134,7 +134,7 @@ export const SACRED_WALLPAPER_CATEGORIES: {
   },
   {
     id: 'gardens',
-    icon: '🌸',
+    icon: '✦',
     title: {
       hi: 'पुष्प उद्यान एवं कमल',
       pb: 'ਫੁੱਲ ਬਗ਼ੀਚਾ ਤੇ ਕਮਲ',
@@ -543,7 +543,7 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
       previewGradient: 'linear-gradient(135deg, #2D1804 0%, #B45309 50%, #FEF08A 100%)',
     },
 
-    // 🌸 श्रेणी २: पुष्प उद्यान एवं कमल (Flowers & Sacred Gardens)
+    // ✦ श्रेणी २: पुष्प उद्यान एवं कमल (Flowers & Sacred Gardens)
     {
       id: 'white_lotus_sanctuary',
       category: 'gardens',

@@ -526,7 +526,7 @@ export const GyanChakra: React.FC<GyanChakraProps> = ({
     sacredHaptics.lightTap();
     const b = currentBhushan;
     const meaningLabel = language === 'pb' ? 'ਭਾਵਾਰਥ' : language === 'en' ? 'Meaning' : 'भावार्थ';
-    const shareText = `${SACRED_BRANDING.header[language]}\n\n✨ ${language === 'pb' ? 'ਆਤਮਾ ਦੇ ੧੬ ਭੂਸ਼ਣ (ਗਿਆਨ-ਚੱਕਰ)' : language === 'en' ? '16 Jewels of the Soul (Gyan-Chakra)' : 'आत्मा के १६ भूषण (ज्ञान-चक्र)'} ✨\n\n💎 ${b.order}. ${t(b.name)}\n📍 ${t(b.pillarTitle)}\n\n📜 ${language === 'pb' ? 'ਪਾਵਨ ਸਾਖੀ' : language === 'en' ? 'Sacred Sakhi' : 'पावन साखी'}:\n"${formatCoupletString(b.sakhi.text)}"\n\n🌸 ${meaningLabel}: ${t(b.sakhi.meaning)}\n\n💡 ${language === 'pb' ? 'ਅਧਿਆਤਮਕ ਰਹੱਸ' : language === 'en' ? 'Spiritual Essence' : 'आध्यात्मिक रहस्य'}:\n${t(b.relationship)}\n\n🌱 ${language === 'pb' ? 'ਦੈਨਿਕ ਸਾਧਨਾ ਅਭਿਆਸ' : language === 'en' ? 'Daily Sadhana Practice' : 'दैनिक साधना अभ्यास'}:\n${t(b.dailyPractice)}\n\n${SACRED_BRANDING.footer[language]}`;
+    const shareText = `${SACRED_BRANDING.header[language]}\n\n✨ ${language === 'pb' ? 'ਆਤਮਾ ਦੇ ੧੬ ਭੂਸ਼ਣ (ਗਿਆਨ-ਚੱਕਰ)' : language === 'en' ? '16 Jewels of the Soul (Gyan-Chakra)' : 'आत्मा के १६ भूषण (ज्ञान-चक्र)'} ✨\n\n💎 ${b.order}. ${t(b.name)}\n📍 ${t(b.pillarTitle)}\n\n📜 ${language === 'pb' ? 'ਪਾਵਨ ਸਾਖੀ' : language === 'en' ? 'Sacred Sakhi' : 'पावन साखी'}:\n"${formatCoupletString(b.sakhi.text)}"\n\n✦ ${meaningLabel}: ${t(b.sakhi.meaning)}\n\n💡 ${language === 'pb' ? 'ਅਧਿਆਤਮਕ ਰਹੱਸ' : language === 'en' ? 'Spiritual Essence' : 'आध्यात्मिक रहस्य'}:\n${t(b.relationship)}\n\n🌱 ${language === 'pb' ? 'ਦੈਨਿਕ ਸਾਧਨਾ ਅਭਿਆਸ' : language === 'en' ? 'Daily Sadhana Practice' : 'दैनिक साधना अभ्यास'}:\n${t(b.dailyPractice)}\n\n${SACRED_BRANDING.footer[language]}`;
 
     try {
       if (navigator.share) {

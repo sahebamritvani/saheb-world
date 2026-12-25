@@ -4,7 +4,6 @@ import confetti from 'canvas-confetti';
 import {
   Sparkles,
   ArrowLeft,
-  Flower2,
   Volume2,
   ShieldCheck,
   ChevronDown,
@@ -591,7 +590,7 @@ export const RosePetalShower: React.FC<RosePetalShowerProps> = ({
               }}
               className="flex-1 min-h-[44px] px-4 py-2 rounded-xl font-bold text-xs sm:text-sm shadow-md hover:opacity-95 transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
             >
- <Flower2 className="w-4 h-4 text-pink-200 shrink-0" />
+ <Sparkles className="w-4 h-4 text-amber-200 shrink-0" />
  <span>
                 {language === 'pb'
                   ? 'ਫੁੱਲ ਮੁੜ ਭੇਟ ਕਰੋ'

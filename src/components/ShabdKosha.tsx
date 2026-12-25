@@ -1546,7 +1546,7 @@ export const ShabdKosha: React.FC<ShabdKoshaProps> = ({
                                 )}
                                 {ctx.collectionType === 'parmaarth-ko-ang' && (
  <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-violet-500/20 text-violet-800 dark:text-violet-300 border border-violet-500/30">
-                                    {language === 'pb' ? '🌸 ਪਰਮਾਰਥ ਕੋ ਅੰਗ' : language === 'en' ? '🌸 Parmaarth Ko Ang' : '🌸 परमार्थ को अंग'}
+                                    {language === 'pb' ? '✦ ਪਰਮਾਰਥ ਕੋ ਅੰਗ' : language === 'en' ? '✦ Parmaarth Ko Ang' : '✦ परमार्थ को अंग'}
  </span>
                                 )}
                                 {ctx.collectionType === 'man-ko-ang' && (
@@ -1766,7 +1766,7 @@ export const ShabdKosha: React.FC<ShabdKoshaProps> = ({
                     )}
                     {activeTooltip.context.collectionType === 'parmaarth-ko-ang' && (
  <span className="px-2 py-0.5 rounded-md text-[10px] font-serif font-black bg-violet-500/20 text-violet-800 dark:text-violet-300 border border-violet-500/30">
-                        {language === 'pb' ? '🌸 ਪਰਮਾਰਥ ਕੋ ਅੰਗ' : language === 'en' ? '🌸 Parmaarth Ko Ang' : '🌸 परमार्थ को अंग'}
+                        {language === 'pb' ? '✦ ਪਰਮਾਰਥ ਕੋ ਅੰਗ' : language === 'en' ? '✦ Parmaarth Ko Ang' : '✦ परमार्थ को अंग'}
  </span>
                     )}
                     {activeTooltip.context.collectionType === 'man-ko-ang' && (

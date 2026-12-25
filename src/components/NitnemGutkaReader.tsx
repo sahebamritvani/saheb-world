@@ -45,7 +45,6 @@ import {
   Languages,
   Type,
   Pin,
-  Flower2,
   ScrollText
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -4947,7 +4946,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                             style={{ backgroundColor: theme.stepActiveBg, color: theme.sacredMaroon, borderColor: theme.accentGold }}
                             className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-xs font-bold font-serif"
                           >
- <Flower2 size={15} />
+ <Sparkles size={15} />
  <span>
                               {language === 'pb'
                                 ? 'ਪਾਵਨ ਨਿਤਨੇਮ ਪਾਠ ਸੰਪੰਨ'
@@ -4976,7 +4975,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                                   : 'hover:opacity-95'
                               }`}
                             >
-                              {haziriMarkedToday ? <CheckCircle2 size={18} /> : <Flower2 size={18} />}
+                              {haziriMarkedToday ? <CheckCircle2 size={18} /> : <Sparkles size={18} />}
  <span>
                                 {haziriMarkedToday
                                   ? (language === 'pb'

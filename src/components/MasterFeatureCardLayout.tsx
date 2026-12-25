@@ -471,7 +471,7 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
             id="master-global-movable-settings-bar"
             ref={movingBarRef}
             onScroll={syncMovingBarArrows}
-            className="overflow-x-auto whitespace-nowrap no-scrollbar flex items-center gap-1.5 sm:gap-2 py-1 flex-1 min-w-0 scroll-smooth touch-pan-x"
+            className="overflow-x-auto whitespace-nowrap no-scrollbar flex items-center justify-start md:justify-center gap-1 sm:gap-1.5 py-0.5 pr-1 flex-1 min-w-0 scroll-smooth touch-pan-x"
           >
             {/* Global User Settings Button (Opens full Settings Modal across Slots 1–60 & Zen Mode) */}
  <button
@@ -486,10 +486,10 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
                 borderColor: 'rgba(217, 119, 6, 0.6)',
                 color: isDarkMode ? '#FDE68A' : '#6B1D1D',
               }}
-              className="min-h-[34px] px-2.5 py-1 rounded-xl border flex items-center justify-center gap-1 leading-[1.65] hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[11px] font-serif font-black"
+              className="min-h-[30px] px-1.5 sm:px-2.5 py-0.5 rounded-lg border flex items-center justify-center gap-1 leading-[1.5] hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[10px] sm:text-[11px] font-serif font-black"
               title={language === 'pb' ? 'ਯੂਜ਼ਰ ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'User Settings' : 'यूज़र सेटिंग्स'}
             >
- <Settings className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
+ <Settings className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
  <span>{language === 'pb' ? 'ਯੂਜ਼ਰ ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'User Settings' : 'यूज़र सेटिंग्स'}</span>
  </button>
 
@@ -506,10 +506,10 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
                 borderColor: showBhavarthGlobal ? '#D97706' : 'rgba(217, 119, 6, 0.45)',
                 color: showBhavarthGlobal ? '#FFFFFF' : (isDarkMode ? '#FDE68A' : '#6B1D1D'),
               }}
-              className="min-h-[34px] px-2.5 py-1 rounded-xl border flex items-center justify-center gap-1 leading-[1.65] hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[11px] font-serif font-black whitespace-nowrap"
+              className="min-h-[30px] px-1.5 sm:px-2.5 py-0.5 rounded-lg border flex items-center justify-center gap-1 leading-[1.5] hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[10px] sm:text-[11px] font-serif font-black whitespace-nowrap"
               title={language === 'pb' ? 'ਭਾਵਾਰਥ ਦਿਖਾਓ/ਛੁਪਾਓ' : language === 'en' ? 'Show/Hide Bhavarth' : 'भावार्थ दिखाएँ/छुपाएँ'}
             >
-              {showBhavarthGlobal ? <Eye className="w-3.5 h-3.5 shrink-0" /> : <EyeOff className="w-3.5 h-3.5 shrink-0" />}
+              {showBhavarthGlobal ? <Eye className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" /> : <EyeOff className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />}
  <span>{language === 'pb' ? 'ਭਾਵਾਰਥ' : language === 'en' ? 'Meaning' : 'भावार्थ'}</span>
  </button>
 
@@ -519,7 +519,7 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
                 backgroundColor: isDarkMode ? '#241A14' : '#FDF3E0',
                 borderColor: 'rgba(217, 119, 6, 0.4)',
               }}
-              className="flex items-center border rounded-xl p-0.5 shadow-2xs shrink-0"
+              className="flex items-center border rounded-lg p-0.5 shadow-2xs shrink-0"
               aria-label="Font size controls"
             >
  <button
@@ -527,18 +527,18 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
                 onClick={() => adjustFontSize(-1)}
                 disabled={fontSize === 'small'}
                 style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
-                className="min-h-[28px] px-2 py-0.5 rounded-lg text-[10px] font-black font-serif leading-[1.5] hover:bg-amber-500/20 disabled:opacity-35 transition cursor-pointer"
+                className="min-h-[26px] px-1.5 py-0.5 rounded-md text-[10px] font-black font-serif leading-[1.4] hover:bg-amber-500/20 disabled:opacity-35 transition cursor-pointer"
                 title={language === 'pb' ? 'ਅੱਖਰ ਛੋਟੇ ਕਰੋ' : language === 'en' ? 'Decrease text size' : 'अक्षर छोटे करें'}
               >
                 A−
  </button>
- <span className="w-[1px] h-3.5 bg-amber-500/30" />
+ <span className="w-[1px] h-3 bg-amber-500/30" />
  <button
                 type="button"
                 onClick={() => adjustFontSize(1)}
                 disabled={fontSize === 'elderly'}
                 style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
-                className="min-h-[28px] px-2 py-0.5 rounded-lg text-[10px] font-black font-serif leading-[1.5] hover:bg-amber-500/20 disabled:opacity-35 transition cursor-pointer"
+                className="min-h-[26px] px-1.5 py-0.5 rounded-md text-[10px] font-black font-serif leading-[1.4] hover:bg-amber-500/20 disabled:opacity-35 transition cursor-pointer"
                 title={language === 'pb' ? 'ਅੱਖਰ ਵੱਡੇ ਕਰੋ' : language === 'en' ? 'Increase text size' : 'अक्षर बड़े करें'}
               >
                 A+
@@ -557,7 +557,7 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
                 borderColor: 'rgba(217, 119, 6, 0.45)',
                 color: isDarkMode ? '#FDE68A' : '#6B1D1D',
               }}
-              className="min-h-[34px] px-2.5 py-1 rounded-xl border flex items-center justify-center gap-1 hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[10px] font-serif font-black"
+              className="min-h-[30px] px-1.5 sm:px-2 py-0.5 rounded-lg border flex items-center justify-center hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[10px] font-serif font-black"
               title={isDarkMode ? (language === 'en' ? 'Light Reading Mode' : 'दिन पठन मोड') : (language === 'en' ? 'Dark Reading Mode' : 'रात्रि पठन मोड')}
               aria-label="Toggle reading theme"
             >
@@ -570,7 +570,7 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
                 backgroundColor: isDarkMode ? '#241A14' : '#FDF3E0',
                 borderColor: 'rgba(217, 119, 6, 0.4)',
               }}
-              className="flex items-center border rounded-xl p-0.5 shadow-2xs shrink-0"
+              className="flex items-center border rounded-lg p-0.5 shadow-2xs shrink-0"
             >
               {(['hi', 'pb', 'en'] as Language[]).map((lng) => {
                 const isSelected = language === lng;
@@ -587,7 +587,7 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
                       backgroundColor: isSelected ? (isDarkMode ? '#D97706' : '#6B1D1D') : 'transparent',
                       color: isSelected ? '#FFFFFF' : (isDarkMode ? '#F5F5F5' : '#451A03'),
                     }}
-                    className={`min-h-[28px] px-2 py-0.5 rounded-lg transition-all cursor-pointer flex items-center justify-center text-[10px] font-serif font-black leading-[1.6] ${isSelected ? 'shadow-xs' : 'hover:opacity-85'}`}
+                    className={`min-h-[26px] px-1.5 sm:px-2 py-0.5 rounded-md transition-all cursor-pointer flex items-center justify-center text-[10px] font-serif font-black leading-[1.5] ${isSelected ? 'shadow-xs' : 'hover:opacity-85'}`}
                   >
                     {label}
  </button>

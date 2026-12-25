@@ -302,7 +302,7 @@ export const SpiritualGrowthDashboard: React.FC<SpiritualGrowthDashboardProps> =
     { step: 7, title: language === 'hi' ? 'सुरति-शब्द योग साधना' : language === 'pb' ? 'ਸੁਰਤਿ-ਸ਼ਬਦ ਯੋਗ ਸਾਧਨਾ' : 'Surat-Shabad Meditation', icon: '🧘', desc: language === 'pb' ? 'ਅੰਦਰੂਨੀ ਅਨਹਦ ਧਿਆਨ ਸਾਧਨਾ' : language === 'en' ? 'Inner Anhad Surat-Shabad meditation' : 'आंतरिक अनहद ध्यान साधना' },
     { step: 8, title: language === 'hi' ? 'व्यवहारिक जीवन आचरण' : language === 'pb' ? 'ਵਿਵਹਾਰਕ ਆਚਰਣ' : 'Practical Conduct', icon: '🌿', desc: language === 'pb' ? 'ਰੋਜ਼ਾਨਾ ਜੀਵਨ ਵਿੱਚ ਕਬੀਰ ਉਪਦੇਸ਼' : language === 'en' ? 'Practical daily conduct & application' : 'दैनिक जीवन में कबीर उपदेश' },
     { step: 9, title: language === 'hi' ? 'आत्म-निरीक्षण प्रश्नोत्तरी' : language === 'pb' ? 'ਆਤਮ-ਨਿਰੀਖਣ' : 'Self-Introspection', icon: '🧭', desc: language === 'pb' ? 'ਵਿਵੇਕ ਪਰਖ ਤੇ ਆਤਮ-ਸਮੀਖਿਆ' : language === 'en' ? 'Self-introspection & knowledge quiz' : 'विवेक परीक्षण व आत्म-समीक्षा' },
-    { step: 10, title: language === 'hi' ? 'सतगुरु आशीर्वाद व संकल्प' : language === 'pb' ? 'ਸਤਗੁਰੂ ਆਸ਼ੀਰਵਾਦ' : 'Blessings & Pledge', icon: '🌸', desc: language === 'pb' ? 'ਪਾਵਨ ਸੰਕਲਪ ਅਤੇ ਗੁਰੂ-ਕ੍ਰਿਪਾ' : language === 'en' ? 'Sacred resolve & Satguru blessings' : 'पावन संकल्प ग्रहण व गुरु-कृपा' },
+    { step: 10, title: language === 'hi' ? 'सतगुरु आशीर्वाद व संकल्प' : language === 'pb' ? 'ਸਤਗੁਰੂ ਆਸ਼ੀਰਵਾਦ' : 'Blessings & Pledge', icon: '✦', desc: language === 'pb' ? 'ਪਾਵਨ ਸੰਕਲਪ ਅਤੇ ਗੁਰੂ-ਕ੍ਰਿਪਾ' : language === 'en' ? 'Sacred resolve & Satguru blessings' : 'पावन संकल्प ग्रहण व गुरु-कृपा' },
   ];
 
   // --- DAILY SADHANA JOURNAL STATE ---
@@ -1366,7 +1366,7 @@ export const SpiritualGrowthDashboard: React.FC<SpiritualGrowthDashboardProps> =
                     style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
                     className="w-full sm:w-auto px-5 py-2.5 rounded-2xl font-black text-xs transition shadow-md hover:scale-105 cursor-pointer flex items-center justify-center gap-1.5 shrink-0"
                   >
- <span>🌸 {language === 'hi' ? 'कर्मा लेखा-जोखा सहेजें' : language === 'pb' ? 'ਕਰਮ ਲੇਖਾ-ਜੋਖਾ ਸੰਭਾਲੋ' : 'Save Daily Assessment'}</span>
+ <span>✦ {language === 'hi' ? 'कर्मा लेखा-जोखा सहेजें' : language === 'pb' ? 'ਕਰਮ ਲੇਖਾ-ਜੋਖਾ ਸੰਭਾਲੋ' : 'Save Daily Assessment'}</span>
  </button>
  </div>
  </div>
@@ -1496,7 +1496,7 @@ export const SpiritualGrowthDashboard: React.FC<SpiritualGrowthDashboardProps> =
                 level: 'Level 6',
                 desc: language === 'pb' ? 'ਸਾਰੇ ੧੦ ਪੜਾਵਾਂ ਦਾ ਨਿਸ਼ਠਾ ਨਾਲ ਅਭਿਆਸ ਸੰਪੂਰਨ' : language === 'en' ? 'Completed all 10 sacred contemplation steps' : 'समस्त १० सोपानों का निष्ठापूर्वक अभ्यास पूर्ण',
                 unlocked: stats.maxUnlockedStep >= 10,
-                icon: '🌸',
+                icon: '✦',
               },
             ].map((mb, idx) => (
  <div

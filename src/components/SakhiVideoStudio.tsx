@@ -1324,7 +1324,7 @@ export const SakhiVideoStudio: React.FC<SakhiVideoStudioProps> = ({ language }) 
                   { id: 'satyalok', label: '✨ Satyalok White Light' },
                   { id: 'lotus_lake', label: 'White Lotus Lake' },
                   { id: 'sunrise', label: '🌅 Brahma Muhurta Sunrise' },
-                  { id: 'parijat', label: '🌸 Parijat Garden' },
+                  { id: 'parijat', label: '✦ Parijat Garden' },
                 ].map((th) => (
  <button
                     key={th.id}

@@ -454,7 +454,7 @@ export const DainikChintan: React.FC<DainikChintanProps> = ({
     const bottom = SACRED_BRANDING.footer[language];
 
     const shareText = `${top}
-🌸 *${language === 'hi' ? 'आज का पावन दैनिक चिंतन' : language === 'pb' ? 'ਅੱਜ ਦਾ ਪਾਵਨ ਦੈਨਿਕ ਚਿੰਤਨ' : "Today's Sacred Daily Contemplation"}* 🌸
+✦ *${language === 'hi' ? 'आज का पावन दैनिक चिंतन' : language === 'pb' ? 'ਅੱਜ ਦਾ ਪਾਵਨ ਦੈਨਿਕ ਚਿੰਤਨ' : "Today's Sacred Daily Contemplation"}* ✦
 
 📌 *${selectedChintan.title[language]}*
 [${selectedChintan.categoryTitle[language]}]
@@ -541,7 +541,7 @@ ${bottom}`;
                   style={{ backgroundColor: theme.accentGoldLight, color: theme.sacredMaroon }}
                   className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border border-amber-400/30"
                 >
-                  🌸 DAINIK CHINTAN
+                  ✦ DAINIK CHINTAN
  </span>
  <span className="text-xs font-semibold" style={{ color: theme.textSecondary }}>
                   {selectedChintan.categoryTitle[language]}

@@ -11,7 +11,6 @@ import {
   Volume2, 
   VolumeX, 
   Compass, 
-  Flower2, 
   Flame,
   ArrowRight,
   ArrowLeft
@@ -101,7 +100,7 @@ export const KarNainonDeedarModal: React.FC<KarNainonDeedarModalProps> = ({
         >
  <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
  <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-300 flex items-center justify-center font-bold border border-amber-500/30 shrink-0">
- <Flower2 className="w-4 h-4 text-amber-500 animate-pulse" />
+ <Sparkles className="w-4 h-4 text-amber-500 animate-pulse" />
  </div>
  <div className="min-w-0">
  <div className="flex items-center gap-1.5">
@@ -351,10 +350,10 @@ export const KarNainonDeedarModal: React.FC<KarNainonDeedarModalProps> = ({
  </span>
  <h3 className="text-xl sm:text-2xl font-black font-serif" style={{ color: theme.sacredMaroon }}>
                   {language === 'pb' 
-                    ? '🌸 ਮੂਲਾਧਾਰ ਤੋਂ ਅਨਾਮੀ ਪਦ ਤੱਕ ੧੯ ਪ੍ਰਮੁੱਖ ਸੋਪਾਨ ਤਾਲਿਕਾ' 
+                    ? '✦ ਮੂਲਾਧਾਰ ਤੋਂ ਅਨਾਮੀ ਪਦ ਤੱਕ ੧੯ ਪ੍ਰਮੁੱਖ ਸੋਪਾਨ ਤਾਲਿਕਾ' 
                     : language === 'en' 
-                    ? '🌸 19 Key Spiritual Stages: From Muladhar to Anami Dham' 
-                    : '🌸 मूलाधार से अनामी पद तक १९ प्रमुख सोपान तालिका'}
+                    ? '✦ 19 Key Spiritual Stages: From Muladhar to Anami Dham' 
+                    : '✦ मूलाधार से अनामी पद तक १९ प्रमुख सोपान तालिका'}
  </h3>
  <p className="text-xs sm:text-sm font-serif max-w-xl mx-auto" style={{ color: theme.textSecondary }}>
                   {language === 'pb'
