@@ -2,7 +2,9 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   Award,
   Baby,
+  Check,
   ChevronRight,
+  Copy,
   Flame,
   Home,
   ShieldCheck,
@@ -19,6 +21,15 @@ import {
   ensureSlotBuiltinsLoaded,
   getSlotItems,
 } from '../utils/sahebDataStore';
+import {
+  SOLAH_SUKH_BHAVARTH,
+  SOLAH_SUKH_FOOTERS,
+  SOLAH_SUKH_FULL_TEXT,
+  SOLAH_SUKH_HEADERS,
+  SOLAH_SUKH_IMAGE_URL,
+  SOLAH_SUKH_ITEMS,
+  SOLAH_SUKH_META,
+} from '../data/solahSukhData';
 
 interface KabirSanskarsAndBaalVatikaViewProps {
   language: Language;
@@ -548,7 +559,8 @@ export const KabirSanskarsAndBaalVatikaView: React.FC<KabirSanskarsAndBaalVatika
   language,
 }) => {
   const { theme } = useAppTheme();
-  const [activeTab, setActiveTab] = useState<'sanskar' | 'baal_vatika'>('sanskar');
+  const [activeTab, setActiveTab] = useState<'sanskar' | 'baal_vatika' | 'solah_sukh'>('sanskar');
+  const [solahSukhCopied, setSolahSukhCopied] = useState<boolean>(false);
   const [slotUpdateTick, setSlotUpdateTick] = useState(0);
 
   useEffect(() => {
@@ -766,6 +778,29 @@ export const KabirSanskarsAndBaalVatikaView: React.FC<KabirSanskarsAndBaalVatika
                 : language === 'en'
                 ? 'Baal Kabir Vatika'
                 : 'बाल कबीर वाटिका'}
+ </span>
+ </button>
+
+ <button
+            type="button"
+            onClick={() => {
+              sacredHaptics.lightTap();
+              setActiveTab('solah_sukh');
+            }}
+            style={{
+              backgroundColor: activeTab === 'solah_sukh' ? theme.buttonPrimaryBg : theme.cardBg,
+              color: activeTab === 'solah_sukh' ? theme.buttonPrimaryText : theme.textPrimary,
+              borderColor: activeTab === 'solah_sukh' ? theme.accentGold : theme.cardBorder,
+            }}
+            className="min-h-[44px] px-5 py-2.5 rounded-2xl border-2 text-xs sm:text-sm font-bold font-serif shadow-sm hover:opacity-95 transition cursor-pointer flex items-center gap-2"
+          >
+ <Sparkles className="w-4 h-4 shrink-0" />
+ <span>
+              {language === 'pb'
+                ? 'ਸੋਲ੍ਹਾਂ ਸੁੱਖ (16)'
+                : language === 'en'
+                ? 'Solah Sukh (16)'
+                : 'सोलह सुख वाणी'}
  </span>
  </button>
  </div>
@@ -1055,6 +1090,167 @@ export const KabirSanskarsAndBaalVatikaView: React.FC<KabirSanskarsAndBaalVatika
             );
           })}
  </div>
+      )}
+
+      {/* Tab 3: सोलह सुख (Solah Sukh Antique Sandalwood-Parchment Card & Illustration) */}
+      {activeTab === 'solah_sukh' && (
+        <div className="space-y-5">
+          {/* Featured Antique Sandalwood-Parchment Card with Subtle Golden Lotus Watermark */}
+          <div
+            className="relative rounded-3xl border-[3px] border-[#C99B3B] bg-gradient-to-br from-[#FBF4E2] via-[#F4E6C6] to-[#EAD3A4] p-5 sm:p-8 shadow-xl overflow-hidden text-[#3E1C0C]"
+          >
+            {/* Inner Double-Gold Frame */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-2.5 sm:inset-3.5 rounded-2xl border border-[#B8862B]/65"
+            />
+            {/* Subtle Watermarked Golden Lotus SVG */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 240 160"
+              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-64 sm:w-80 h-auto opacity-[0.13]"
+              fill="none"
+            >
+              <path d="M120 18 C102 58 102 96 120 122 C138 96 138 58 120 18 Z" fill="#C99B3B" />
+              <path d="M120 122 C84 96 68 62 78 36 C100 56 112 88 120 122 Z" fill="#C99B3B" opacity="0.88" />
+              <path d="M120 122 C156 96 172 62 162 36 C140 56 128 88 120 122 Z" fill="#C99B3B" opacity="0.88" />
+              <path d="M120 122 C66 110 38 82 36 58 C68 66 96 92 120 122 Z" fill="#B8862B" opacity="0.7" />
+              <path d="M120 122 C174 110 202 82 204 58 C172 66 144 92 120 122 Z" fill="#B8862B" opacity="0.7" />
+              <path d="M62 132 Q120 148 178 132" stroke="#9C6E1F" strokeWidth="2.5" strokeLinecap="round" />
+            </svg>
+
+            <div className="relative z-10 max-w-3xl mx-auto text-center space-y-4">
+              {/* Top Copy Button */}
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#7A4B12]">
+                  {SOLAH_SUKH_META.title[lk]}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    sacredHaptics.lightTap();
+                    const bhavLabel = lk === 'pb' ? 'ਭਾਵਅਰਥ' : lk === 'en' ? 'Essence' : 'भावार्थ';
+                    const full = `${SOLAH_SUKH_HEADERS[lk]}\n\n${SOLAH_SUKH_FULL_TEXT[lk]}\n\n${bhavLabel}: ${SOLAH_SUKH_BHAVARTH[lk]}\n\n${SOLAH_SUKH_FOOTERS[lk]}`;
+                    navigator.clipboard?.writeText(full).catch(() => {});
+                    setSolahSukhCopied(true);
+                    window.setTimeout(() => setSolahSukhCopied(false), 1800);
+                  }}
+                  className="px-3 py-1.5 rounded-xl border border-[#B8862B] bg-[#FFFBF0]/85 hover:bg-[#FFFBF0] text-[#5C1A0B] text-xs font-bold font-serif flex items-center gap-1.5 cursor-pointer shadow-xs shrink-0"
+                >
+                  {solahSukhCopied ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>
+                    {solahSukhCopied
+                      ? lk === 'en' ? 'Copied' : lk === 'pb' ? 'ਕਾਪੀ ਹੋਇਆ' : 'कॉपी हुआ'
+                      : lk === 'en' ? 'Copy Full Vani' : lk === 'pb' ? 'ਪੂਰੀ ਬਾਣੀ ਕਾਪੀ ਕਰੋ' : 'सोलह सुख कॉपी करें'}
+                  </span>
+                </button>
+              </div>
+
+              {/* Centered Satyanaam Banner */}
+              <p
+                lang={lk === 'pb' ? 'pa' : lk}
+                className="text-xl sm:text-2xl font-serif font-black tracking-wide text-[#5C1A0B]"
+              >
+                {SOLAH_SUKH_HEADERS[lk]}
+              </p>
+
+              {/* Complete Trilingual Solah Sukh Verses */}
+              <div
+                lang={lk === 'pb' ? 'pa' : lk}
+                className="text-sm sm:text-base font-serif font-bold leading-relaxed sm:leading-[1.95] text-[#3B190B] whitespace-pre-line select-text px-2"
+              >
+                {SOLAH_SUKH_FULL_TEXT[lk]}
+              </div>
+
+              {/* Bhavarth / Summary Box */}
+              <div className="mt-2 p-3.5 sm:p-4 rounded-2xl border border-[#C99B3B]/65 bg-[#FFFBF2]/75 text-center space-y-1">
+                <p className="text-[11px] font-serif font-black uppercase tracking-wider text-[#7A350E]">
+                  {lk === 'pb' ? 'ਭਾਵਅਰਥ' : lk === 'en' ? 'Essence' : 'भावार्थ'}
+                </p>
+                <p
+                  lang={lk === 'pb' ? 'pa' : lk}
+                  className="text-xs sm:text-sm font-serif leading-relaxed text-[#4A2612]"
+                >
+                  {SOLAH_SUKH_BHAVARTH[lk]}
+                </p>
+              </div>
+
+              {/* Centered Saheb Bandagi Footer */}
+              <p
+                lang={lk === 'pb' ? 'pa' : lk}
+                className="pt-2 text-base sm:text-lg font-serif font-black tracking-wide text-[#5C1A0B]"
+              >
+                {SOLAH_SUKH_FOOTERS[lk]}
+              </p>
+            </div>
+          </div>
+
+          <div
+            style={{ backgroundColor: theme.cardBg, borderColor: theme.accentGold }}
+            className="rounded-3xl border-2 p-4 sm:p-6 shadow-md space-y-4"
+          >
+            <div className="space-y-1 min-w-0">
+              <h3 style={{ color: theme.sacredMaroon }} className="text-lg sm:text-xl font-black font-serif">
+                {lk === 'pb'
+                  ? 'ਸੋਲਹ ਸੁਖ — ਪਾਵਨ ਚਿੱਤਰ ਤੇ ਵਿਸਥਾਰ ਸਹਿਤ ਭਾਵਅਰਥ'
+                  : lk === 'en'
+                  ? 'Solah Sukh — Sacred Illustration & Verse-by-Verse Meaning'
+                  : 'सोलह सुख — पावन चित्र एवं प्रत्येक सुख का भावार्थ'}
+              </h3>
+              <p style={{ color: theme.textSecondary }} className="text-xs sm:text-sm font-serif leading-relaxed">
+                {SOLAH_SUKH_META.subtitle[lk]}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              {/* Sacred Image Card — Zero Overlaid Text */}
+              <div className="lg:col-span-5">
+                <div
+                  style={{ borderColor: theme.accentGold }}
+                  className="rounded-2xl border-2 overflow-hidden bg-[#FDF8EE] shadow-md"
+                >
+                  <img
+                    src={SOLAH_SUKH_IMAGE_URL}
+                    alt={SOLAH_SUKH_META.title[lk]}
+                    loading="lazy"
+                    className="w-full h-auto object-contain block"
+                  />
+                </div>
+              </div>
+
+              {/* Trilingual 16 Verses & Bhavarth */}
+              <div className="lg:col-span-7 space-y-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {SOLAH_SUKH_ITEMS.map((item) => (
+                    <div
+                      key={item.num}
+                      style={{
+                        backgroundColor: theme.stepActiveBg,
+                        borderColor: theme.cardBorder,
+                      }}
+                      className="p-3 rounded-2xl border space-y-1 shadow-2xs"
+                    >
+                      <p style={{ color: theme.sacredMaroon }} className="text-sm font-black font-serif leading-snug">
+                        {item.num}. {item.line[lk]}
+                      </p>
+                      <p style={{ color: theme.textSecondary }} className="text-xs font-serif leading-relaxed">
+                        {item.bhavarth[lk]}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+                <div
+                  style={{ borderColor: theme.accentGold }}
+                  className="p-4 rounded-2xl border-2 bg-amber-500/10 text-center"
+                >
+                  <p style={{ color: theme.sacredMaroon }} className="text-sm sm:text-base font-black font-serif whitespace-pre-line leading-relaxed">
+                    {SOLAH_SUKH_META.closingCouplet[lk]}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       )}
 
       {/* Footer Branding */}

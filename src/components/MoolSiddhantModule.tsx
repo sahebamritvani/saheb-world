@@ -455,6 +455,32 @@ export const MoolSiddhantModule: React.FC<MoolSiddhantModuleProps> = ({
               }}
             />
 
+            {/* Attached Ulta Vriksh (Inverted Cosmic Tree) Sacred Illustration — Zero Overlaid Text */}
+            <div
+              style={{
+                borderColor: isWatered ? '#10B981' : '#D97706',
+                boxShadow: isWatered
+                  ? '0 0 28px rgba(16, 185, 129, 0.32), 0 8px 24px rgba(180, 123, 27, 0.22)'
+                  : '0 8px 24px rgba(180, 123, 27, 0.18)',
+              }}
+              className="relative w-full max-w-2xl rounded-2xl border-2 overflow-hidden bg-[#FDF8EE] transition-all duration-700"
+            >
+              <img
+                src="/assets/aistudio/Ulta_variksh_651ff7b3.webp"
+                alt={
+                  activeLang === 'pb'
+                    ? 'ਊਰਧਵ ਮੂਲ ਰੁੱਖ — ਸਤਯਨਾਮ ਮੂਲ'
+                    : activeLang === 'en'
+                    ? 'Ulta Vriksh — Roots in Satyanaam Above'
+                    : 'ऊर्ध्व मूल वृक्ष — उल्टा वृक्ष (सत्यनाम मूल)'
+                }
+                loading="lazy"
+                className={`w-full h-auto object-contain block transition-all duration-700 ${
+                  isWatered ? 'brightness-110 saturate-115 scale-[1.015]' : 'brightness-100'
+                }`}
+              />
+            </div>
+
             {/* High-Contrast Cream Philosophy Footer Box (Zero dark-on-dark bug) */}
  <div
               style={{

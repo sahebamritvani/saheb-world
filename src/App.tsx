@@ -99,6 +99,7 @@ const VairagyaChetawaniReader = lazy(() => import('./components/VairagyaChetawan
 const ChaukaAartiStepGuide = lazy(() => import('./components/ChaukaAartiStepGuide').then(m => ({ default: m.ChaukaAartiStepGuide })));
 const DisciplesAndSaintsLives = lazy(() => import('./components/DisciplesAndSaintsLives').then(m => ({ default: m.DisciplesAndSaintsLives })));
 const InnerPeaceRemedyView = lazy(() => import('./components/InnerPeaceRemedyView').then(m => ({ default: m.InnerPeaceRemedyView })));
+const NityaKarmaSumiranbodhView = lazy(() => import('./components/NityaKarmaSumiranbodhView').then(m => ({ default: m.NityaKarmaSumiranbodhView })));
 import { MasterFeatureCardLayout } from './components/MasterFeatureCardLayout';
 import { getStarterDailySakhi, loadFullSakhisModule } from './data/sakhiStarterData';
 import { ALL_DASHBOARD_CARDS } from './data/dashboardCardsCatalog';
@@ -1342,16 +1343,23 @@ function MainApp() {
         />
       )}
 
-      {/* View 8: Saheb Jantri (Spiritual Calendar) */}
+      {/* View 8 / Slot #43: Nitya Karma Sumiranbodh (Bodhsagar Vidhi & Bhavarth) */}
       {currentView === 'jantri' && (
-        <SpiritualCalendar
+        <NityaKarmaSumiranbodhView
           language={language}
           onClose={() => {
             setCurrentView('daily');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          onOpenNitnem={() => {
-            handleOpenSlot1Section('poonam-vandana');
+          onOpenKabirSagar={() => {
+            setInitialGranthId('kabir-sagar');
+            setActiveGranthSlug('kabir-sagar');
+            setCurrentView('grantha');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          onOpenJantri={() => {
+            setCurrentView('kabir-calendar');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
         />
       )}
@@ -1581,7 +1589,13 @@ function MainApp() {
         <FamilySatsangChecklist onClose={() => handleSelectView('daily')} />
       )}
       {currentView === 'kabir-calendar' && (
-        <KabirPanthCalendar onClose={() => handleSelectView('daily')} />
+        <SpiritualCalendar
+          language={language}
+          onClose={() => handleSelectView('daily')}
+          onOpenNitnem={() => {
+            handleOpenSlot1Section('poonam-vandana');
+          }}
+        />
       )}
       {currentView === 'chetavani-anthology' && (
         <VairagyaChetawaniReader onClose={() => handleSelectView('daily')} />

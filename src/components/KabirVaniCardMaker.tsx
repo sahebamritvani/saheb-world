@@ -25,6 +25,13 @@ import { SACRED_SHARE_TEMPLATE, buildStandardShareText } from '../services/share
 import { SatyanaamBanner, SahebBandagiFooter, GoldenRoseFiligreeIcon } from './SacredIcons';
 import { SacredEightFolderGallery } from './SacredEightFolderGallery';
 import {
+  SOLAH_SUKH_BHAVARTH,
+  SOLAH_SUKH_FOOTERS,
+  SOLAH_SUKH_FULL_TEXT,
+  SOLAH_SUKH_HEADERS,
+  SOLAH_SUKH_IMAGE_URL,
+} from '../data/solahSukhData';
+import {
   drawSatyanaamBannerOnCanvas,
   drawSahebBandagiFooterOnCanvas,
   preloadSacredCanvasEmblems,
@@ -53,7 +60,7 @@ interface KabirVaniCardMakerProps {
   onClose: () => void;
 }
 
-type CardThemeId = 'saffron-sunset' | 'pure-white-gold' | 'royal-maroon' | 'serene-lotus';
+type CardThemeId = 'sandalwood-solah-sukh' | 'saffron-sunset' | 'pure-white-gold' | 'royal-maroon' | 'serene-lotus';
 
 interface CardThemeConfig {
   id: CardThemeId;
@@ -69,6 +76,22 @@ interface CardThemeConfig {
 }
 
 const CARD_THEMES: CardThemeConfig[] = [
+  {
+    id: 'sandalwood-solah-sukh',
+    name: {
+      hi: 'चंदन-पत्र (स्वर्ण कमल)',
+      pb: 'ਚੰਦਨ-ਪੱਤਰ (ਸੁਨਹਿਰੀ ਕਮਲ)',
+      en: 'Sandalwood Parchment (Lotus)',
+    },
+    bgGradient: ['#FBF4E2', '#F4E6C6', '#EAD3A4'],
+    previewBgClass: 'bg-gradient-to-br from-[#FBF4E2] via-[#F4E6C6] to-[#EAD3A4]',
+    borderColor: '#C99B3B',
+    innerBorderColor: 'rgba(184, 134, 43, 0.55)',
+    textColor: '#3B190B',
+    accentColor: '#6B1D1D',
+    mutedColor: '#5C2C12',
+    badgeBg: 'rgba(201, 155, 59, 0.14)',
+  },
   {
     id: 'saffron-sunset',
     name: {
@@ -382,11 +405,11 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
         const storedBorder: CardBorderStyle = parsed.borderStyle || 'royal-double-gold';
         return {
           senderName: typeof parsed.senderName === 'string' ? parsed.senderName : '',
-          selectedTheme: parsed.selectedTheme || 'saffron-sunset',
+          selectedTheme: parsed.selectedTheme || 'sandalwood-solah-sukh',
           bgMode:
             parsed.bgMode === 'contextual' || parsed.bgMode === 'photo' || parsed.bgMode === 'gradient'
               ? parsed.bgMode
-              : 'contextual',
+              : 'gradient',
           contextualScene: parsed.contextualScene || 'auto',
           borderStyle: storedBorder,
           lastActiveBorderStyle:
@@ -401,14 +424,14 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
           aspectRatio:
             parsed.aspectRatio === '4:5' || parsed.aspectRatio === '9:16' || parsed.aspectRatio === '16:9'
               ? parsed.aspectRatio
-              : '1:1',
+              : '4:5',
         };
       }
     } catch {}
     return {
       senderName: '',
-      selectedTheme: 'saffron-sunset',
-      bgMode: 'contextual',
+      selectedTheme: 'sandalwood-solah-sukh',
+      bgMode: 'gradient',
       contextualScene: 'auto',
       borderStyle: 'royal-double-gold',
       lastActiveBorderStyle: 'royal-double-gold',
@@ -417,19 +440,19 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
       cardsGeneratedCount: 0,
       showBranding: true,
       showBhavarth: true,
-      aspectRatio: '1:1',
+      aspectRatio: '4:5',
     };
   });
 
   const [resolvedSakhis] = useState<Sakhi[]>(() => getResolvedSakhisList(sakhisDatabase));
-  const [sourceMode, setSourceMode] = useState<'presets' | 'sakhi' | 'custom'>('presets');
+  const [sourceMode, setSourceMode] = useState<'solah-sukh' | 'presets' | 'sakhi' | 'custom'>('solah-sukh');
   const [selectedSakhiId, setSelectedSakhiId] = useState<string>(
     () => getResolvedSakhisList(sakhisDatabase)[0]?.id || 'sakhi-1'
   );
   const [studioTab, setStudioTab] = useState<'card' | 'text'>('card');
   const [selectedPresetIdx, setSelectedPresetIdx] = useState<number>(0);
-  const [quoteText, setQuoteText] = useState<string>(() => PRELOADED_QUOTES[language][0]);
-  const [bhavarthText, setBhavarthText] = useState<string>('');
+  const [quoteText, setQuoteText] = useState<string>(() => SOLAH_SUKH_FULL_TEXT[language] || SOLAH_SUKH_FULL_TEXT.hi);
+  const [bhavarthText, setBhavarthText] = useState<string>(() => SOLAH_SUKH_BHAVARTH[language] || SOLAH_SUKH_BHAVARTH.hi);
   const [isCustomMode, setIsCustomMode] = useState<boolean>(false);
   const [copiedFull, setCopiedFull] = useState<boolean>(false);
   const [copiedVerse, setCopiedVerse] = useState<boolean>(false);
@@ -443,7 +466,11 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
     resolvedSakhis.find((s) => s.id === selectedSakhiId) || resolvedSakhis[0] || sakhisDatabase[0];
 
   useEffect(() => {
-    if (sourceMode === 'sakhi' && selectedSakhi) {
+    if (sourceMode === 'solah-sukh') {
+      const lk: Language = language === 'pb' || language === 'en' ? language : 'hi';
+      setQuoteText(SOLAH_SUKH_FULL_TEXT[lk]);
+      setBhavarthText(SOLAH_SUKH_BHAVARTH[lk]);
+    } else if (sourceMode === 'sakhi' && selectedSakhi) {
       setQuoteText(selectedSakhi.text[language] || selectedSakhi.text.hi);
       setBhavarthText(ensureSatguruKabirSaheb(selectedSakhi.bhavarth[language] || selectedSakhi.bhavarth.hi));
     } else if (!isCustomMode && sourceMode === 'presets') {
@@ -701,10 +728,46 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
       ctx.fillRect(0, 0, width, height);
 
       const rad = ctx.createRadialGradient(width / 2, height * 0.45, 40, width / 2, height * 0.45, Math.max(width, height) * 0.55);
-      rad.addColorStop(0, 'rgba(255,255,255,0.12)');
+      rad.addColorStop(0, 'rgba(255,255,255,0.16)');
       rad.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = rad;
       ctx.fillRect(0, 0, width, height);
+
+      // Subtle watermarked golden lotus for antique sandalwood-parchment template
+      if (activeTheme.id === 'sandalwood-solah-sukh') {
+        ctx.save();
+        ctx.translate(width / 2, height * 0.48);
+        const lotusScale = Math.min(width, height) / 480;
+        ctx.scale(lotusScale, lotusScale);
+        ctx.globalAlpha = 0.13;
+        ctx.fillStyle = '#C99B3B';
+        // Center petal
+        ctx.beginPath();
+        ctx.moveTo(0, -102);
+        ctx.bezierCurveTo(-24, -46, -24, 16, 0, 52);
+        ctx.bezierCurveTo(24, 16, 24, -46, 0, -102);
+        ctx.fill();
+        // Side petals
+        const drawSidePetal = (dir: number, tx: number, ty: number, spread: number) => {
+          ctx.beginPath();
+          ctx.moveTo(0, 52);
+          ctx.bezierCurveTo(dir * spread, 16, dir * (spread + 20), ty - 16, dir * tx, ty);
+          ctx.bezierCurveTo(dir * (spread - 10), ty + 24, dir * 18, 28, 0, 52);
+          ctx.fill();
+        };
+        drawSidePetal(-1, 62, -62, 54);
+        drawSidePetal(1, 62, -62, 54);
+        ctx.globalAlpha = 0.1;
+        drawSidePetal(-1, 118, -18, 84);
+        drawSidePetal(1, 118, -18, 84);
+        ctx.strokeStyle = '#9C6E1F';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(-88, 66);
+        ctx.quadraticCurveTo(0, 88, 88, 66);
+        ctx.stroke();
+        ctx.restore();
+      }
     }
 
     // Selected Traditional Border Frame (completely omitted when borderStyle === 'no-border')
@@ -746,9 +809,14 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
     const safeBandBottom = footerDividerY - 24;
     const safeBandH = Math.max(220, safeBandBottom - safeBandTop);
 
-    // Main quote text
-    const [line1, line2] = formatCoupletIntoTwoLines(quoteText.trim() || PRELOADED_QUOTES[language][0], language);
-    const seedLines = [line1, line2].filter(Boolean);
+    // Main quote text (preserve all multi-line verses when Solah Sukh / long poem is active)
+    const rawQuoteTrimmed = quoteText.trim() || PRELOADED_QUOTES[language][0];
+    const rawLines = rawQuoteTrimmed.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+    const isMultiLineVani = sourceMode === 'solah-sukh' || rawLines.length > 3;
+    const [line1, line2] = isMultiLineVani
+      ? ['', '']
+      : formatCoupletIntoTwoLines(rawQuoteTrimmed, language);
+    const seedLines = isMultiLineVani ? rawLines : [line1, line2].filter(Boolean);
 
     const wrapLine = (txt: string, maxW: number): string[] => {
       if (ctx.measureText(txt).width <= maxW) return [txt];
@@ -768,18 +836,23 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
       return out;
     };
 
-    let fontSizePx = useSplitSwaroop ? 34 : isStory ? 50 : 46;
+    let fontSizePx = isMultiLineVani
+      ? (isStory ? 31 : isPortrait ? 27 : 24)
+      : (useSplitSwaroop ? 34 : isStory ? 50 : 46);
     ctx.font = `bold ${fontSizePx}px Georgia, "Noto Serif Devanagari", "Noto Serif Gurmukhi", serif`;
     for (const sl of seedLines) {
-      while (ctx.measureText(sl).width > maxVerseWidth && fontSizePx > 24) {
+      const minFont = isMultiLineVani ? 16 : 24;
+      while (ctx.measureText(sl).width > maxVerseWidth && fontSizePx > minFont) {
         fontSizePx -= 1;
         ctx.font = `bold ${fontSizePx}px Georgia, "Noto Serif Devanagari", "Noto Serif Gurmukhi", serif`;
       }
     }
 
-    const dohaLines = seedLines.flatMap((sl) => wrapLine(sl, maxVerseWidth)).slice(0, isStory ? 6 : 4);
-    const lineHeight = fontSizePx * 1.54;
-    const totalVerseH = dohaLines.length * lineHeight + 48;
+    const dohaLines = seedLines
+      .flatMap((sl) => wrapLine(sl, maxVerseWidth))
+      .slice(0, isMultiLineVani ? 24 : isStory ? 6 : 4);
+    const lineHeight = fontSizePx * (isMultiLineVani ? 1.48 : 1.54);
+    const totalVerseH = dohaLines.length * lineHeight + (isMultiLineVani ? 20 : 48);
 
     // Optional Bhavarth measurement
     const activeBhavarth = prefs.showBhavarth ? bhavarthText.trim() : '';
@@ -835,11 +908,13 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
     }
     ctx.shadowBlur = 0;
 
-    // Attribution Line right below Doha
-    const attributionText = SACRED_SHARE_TEMPLATE.attribution[language];
-    ctx.fillStyle = currentAccentColor;
-    ctx.font = `bold ${useSplitSwaroop ? 22 : 26}px Georgia, "Noto Serif Devanagari", "Noto Serif Gurmukhi", serif`;
-    ctx.fillText(attributionText, contentCenterX, startY + 12, maxVerseWidth);
+    // Attribution Line right below Doha (omit on Solah Sukh full Vani card)
+    if (sourceMode !== 'solah-sukh') {
+      const attributionText = SACRED_SHARE_TEMPLATE.attribution[language];
+      ctx.fillStyle = currentAccentColor;
+      ctx.font = `bold ${useSplitSwaroop ? 22 : 26}px Georgia, "Noto Serif Devanagari", "Noto Serif Gurmukhi", serif`;
+      ctx.fillText(attributionText, contentCenterX, startY + 12, maxVerseWidth);
+    }
 
     if (activeBhavarth && bLines.length > 0 && bhavarthBoxH > 0) {
       const boxY = Math.min(safeBandBottom - bhavarthBoxH, startY + 46 + midGap);
@@ -1167,6 +1242,52 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                     className="px-2.5 py-1 rounded-lg border text-[11px] font-serif font-bold cursor-pointer transition whitespace-nowrap"
                   >
                     {ui.writeOwn}
+ </button>
+ <button
+                    type="button"
+                    onClick={() => {
+                      sacredHaptics.lightTap();
+                      const lk: Language = language === 'pb' || language === 'en' ? language : 'hi';
+                      setSourceMode('solah-sukh');
+                      setIsCustomMode(false);
+                      setQuoteText(SOLAH_SUKH_FULL_TEXT[lk]);
+                      setBhavarthText(SOLAH_SUKH_BHAVARTH[lk]);
+                      setPrefs((prev) => ({
+                        ...prev,
+                        bgMode: 'gradient',
+                        selectedTheme: 'sandalwood-solah-sukh',
+                        showBhavarth: true,
+                      }));
+                    }}
+                    style={
+                      sourceMode === 'solah-sukh'
+                        ? { backgroundColor: '#6B1D1D', color: '#FDE68A', borderColor: '#C99B3B' }
+                        : {
+                            backgroundColor: isDarkMode ? 'rgba(217,119,6,0.22)' : '#FDF3DC',
+                            color: isDarkMode ? '#FDE68A' : '#6B1D1D',
+                            borderColor: '#D97706',
+                          }
+                    }
+                    className="px-2.5 py-1 rounded-lg border text-[11px] font-serif font-bold cursor-pointer transition whitespace-nowrap hover:opacity-90"
+                  >
+                    {language === 'pb' ? '✦ ਸੋਲਹ ਸੁਖ' : language === 'en' ? '✦ Solah Sukh' : '✦ सोलह सुख'}
+ </button>
+ <button
+                    type="button"
+                    onClick={() => {
+                      sacredHaptics.lightTap();
+                      setSelectedFolderImg(SOLAH_SUKH_IMAGE_URL);
+                      setPrefs((prev) => ({ ...prev, bgMode: 'photo' }));
+                    }}
+                    style={{
+                      backgroundColor: theme.bgSecondary,
+                      color: theme.textPrimary,
+                      borderColor: theme.cardBorder,
+                    }}
+                    className="px-2 py-1 rounded-lg border text-[10px] font-serif font-bold cursor-pointer transition whitespace-nowrap hover:opacity-90"
+                    title="Solah Sukh Illustration"
+                  >
+                    {language === 'pb' ? 'ਚਿੱਤਰ' : language === 'en' ? 'Img' : 'चित्र'}
  </button>
  </div>
  </div>
@@ -1760,7 +1881,9 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                 className="p-4 sm:p-5 rounded-2xl border space-y-3 font-serif text-left"
               >
  <div className="flex items-center justify-between border-b border-amber-500/20 pb-2 text-xs font-bold text-amber-800 dark:text-amber-300">
- <span>{SACRED_SHARE_TEMPLATE.header[language]}</span>
+ <span className="font-bold">
+   {sourceMode === 'solah-sukh' ? SOLAH_SUKH_HEADERS[language] : SACRED_SHARE_TEMPLATE.header[language]}
+ </span>
                   {sourceMode === 'sakhi' && selectedSakhi && (
  <span>
                       {language === 'pb'
@@ -1919,6 +2042,23 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
  <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/32 to-black/52 pointer-events-none" />
                     )}
 
+                    {/* Subtle Watermarked Golden Lotus for Antique Sandalwood-Parchment Template */}
+                    {prefs.bgMode === 'gradient' && activeTheme.id === 'sandalwood-solah-sukh' && (
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 240 160"
+                        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[62%] h-auto opacity-[0.14] z-[1]"
+                        fill="none"
+                      >
+                        <path d="M120 18 C102 58 102 96 120 122 C138 96 138 58 120 18 Z" fill="#C99B3B" />
+                        <path d="M120 122 C84 96 68 62 78 36 C100 56 112 88 120 122 Z" fill="#C99B3B" opacity="0.88" />
+                        <path d="M120 122 C156 96 172 62 162 36 C140 56 128 88 120 122 Z" fill="#C99B3B" opacity="0.88" />
+                        <path d="M120 122 C66 110 38 82 36 58 C68 66 96 92 120 122 Z" fill="#B8862B" opacity="0.7" />
+                        <path d="M120 122 C174 110 202 82 204 58 C172 66 144 92 120 122 Z" fill="#B8862B" opacity="0.7" />
+                        <path d="M62 132 Q120 148 178 132" stroke="#9C6E1F" strokeWidth="2.5" strokeLinecap="round" />
+                      </svg>
+                    )}
+
                     {/* Border Style Overlay (Completely hidden when borderStyle === 'no-border') */}
                     {prefs.borderStyle !== 'no-border' && (
  <svg
@@ -2041,55 +2181,82 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
  </div>
                           )}
 
- <div className="space-y-1">
- <p
-                              style={{ color: pTextColor }}
-                              className={`${
-                                isSplitPreview ? 'text-xs sm:text-sm' : 'text-sm sm:text-base md:text-lg'
-                              } font-serif font-bold leading-relaxed whitespace-pre-line break-words drop-shadow-md`}
-                            >
-                              {l1}
- </p>
-                            {l2 && (
- <p
-                                style={{ color: pTextColor }}
-                                className={`${
-                                  isSplitPreview ? 'text-xs sm:text-sm' : 'text-sm sm:text-base md:text-lg'
-                                } font-serif font-bold leading-relaxed whitespace-pre-line break-words drop-shadow-md`}
-                              >
-                                {l2}
- </p>
-                            )}
- </div>
- <p style={{ color: pAccentColor }} className="text-[11px] sm:text-xs font-serif font-bold">
-                            {SACRED_SHARE_TEMPLATE.attribution[language]}
- </p>
-                          {prefs.showBhavarth && bhavarthText.trim() && (
- <p
-                              style={{ color: pMutedColor, borderColor: pInnerBorderColor }}
-                              className="text-[10px] sm:text-[11px] font-serif italic line-clamp-3 px-2 py-1.5 rounded-lg bg-black/35 border leading-snug"
-                            >
-                              {bhavarthText}
- </p>
-                          )}
- </div>
- </div>
+  <div className="space-y-1">
+    {(sourceMode === 'solah-sukh' || (quoteText || '').split(/\r?\n/).filter((x) => x.trim()).length > 3) ? (
+      <p
+        style={{ color: pTextColor }}
+        className="text-[9.5px] sm:text-[10.5px] font-serif font-bold leading-[1.48] whitespace-pre-line break-words px-1"
+      >
+        {(quoteText || '').trim() || SOLAH_SUKH_FULL_TEXT[language]}
+      </p>
+    ) : (
+      <>
+        <p
+          style={{ color: pTextColor }}
+          className={`${
+            isSplitPreview ? 'text-xs sm:text-sm' : 'text-sm sm:text-base md:text-lg'
+          } font-serif font-bold leading-relaxed whitespace-pre-line break-words ${
+            prefs.bgMode === 'gradient' && activeTheme.id === 'sandalwood-solah-sukh' ? '' : 'drop-shadow-md'
+          }`}
+        >
+          {l1}
+        </p>
+        {l2 && (
+          <p
+            style={{ color: pTextColor }}
+            className={`${
+              isSplitPreview ? 'text-xs sm:text-sm' : 'text-sm sm:text-base md:text-lg'
+            } font-serif font-bold leading-relaxed whitespace-pre-line break-words ${
+              prefs.bgMode === 'gradient' && activeTheme.id === 'sandalwood-solah-sukh' ? '' : 'drop-shadow-md'
+            }`}
+          >
+            {l2}
+          </p>
+        )}
+      </>
+    )}
+  </div>
+  {sourceMode !== 'solah-sukh' && (
+    <p style={{ color: pAccentColor }} className="text-[11px] sm:text-xs font-serif font-bold">
+      {SACRED_SHARE_TEMPLATE.attribution[language]}
+    </p>
+  )}
+  {prefs.showBhavarth && bhavarthText.trim() && (
+    <p
+      style={{ color: pMutedColor, borderColor: pInnerBorderColor }}
+      className={`text-[9.5px] sm:text-[10.5px] font-serif italic line-clamp-3 px-2 py-1 rounded-lg border leading-snug ${
+        prefs.bgMode === 'gradient' && activeTheme.id === 'sandalwood-solah-sukh'
+          ? 'bg-[#FFFBF2]/75'
+          : 'bg-black/35'
+      }`}
+    >
+      {bhavarthText}
+    </p>
+  )}
+  </div>
+  </div>
 
- <div
-                        className="pt-2 border-t space-y-1 shrink-0"
-                        style={{ borderColor: pInnerBorderColor }}
-                      >
-                        {courtesyLine && (
- <p style={{ color: pAccentColor }} className="text-[11px] sm:text-xs font-serif font-black">
-                            {courtesyLine}
- </p>
-                        )}
-                        {prefs.showBranding && (
- <div className="flex justify-center pt-0.5">
- <SahebBandagiFooter language={language} size="sm" color={pMutedColor} />
- </div>
-                        )}
- </div>
+  <div
+    className="pt-1.5 border-t space-y-0.5 shrink-0"
+    style={{ borderColor: pInnerBorderColor }}
+  >
+    {courtesyLine && (
+      <p style={{ color: pAccentColor }} className="text-[10px] sm:text-[11px] font-serif font-black">
+        {courtesyLine}
+      </p>
+    )}
+    {prefs.showBranding && (
+      <div className="flex justify-center pt-0.5">
+        {sourceMode === 'solah-sukh' ? (
+          <p style={{ color: pAccentColor }} className="text-[11px] sm:text-xs font-serif font-black tracking-wide">
+            {SOLAH_SUKH_FOOTERS[language]}
+          </p>
+        ) : (
+          <SahebBandagiFooter language={language} size="sm" color={pMutedColor} />
+        )}
+      </div>
+    )}
+  </div>
  </div>
  </div>
                 );

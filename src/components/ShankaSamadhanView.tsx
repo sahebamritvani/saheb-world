@@ -371,6 +371,32 @@ export const ShankaSamadhanView: React.FC<ShankaSamadhanViewProps> = ({ language
  </button>
           ))}
  </div>
+
+        {/* Direct Saheb Assistant (साहेब सहायक) Launcher inside Slot #23 */}
+        <div className="pt-2 flex justify-center">
+          <button
+            type="button"
+            onClick={() => {
+              sacredHaptics.lightTap();
+              window.dispatchEvent(new CustomEvent('sahebworld_open_saheb_assistant'));
+            }}
+            style={{
+              backgroundColor: theme.buttonPrimaryBg,
+              color: theme.buttonPrimaryText,
+              borderColor: theme.accentGold,
+            }}
+            className="px-4 py-2 rounded-2xl border-2 text-xs sm:text-sm font-black font-serif flex items-center gap-2 shadow-sm hover:opacity-95 active:scale-95 transition cursor-pointer"
+          >
+            <Sparkles className="w-4 h-4 shrink-0" />
+            <span>
+              {language === 'pb'
+                ? 'ਸਾਹੇਬ ਸਹਾਇਕ ਖੋਲ੍ਹੋ (100% ਆਫ਼ਲਾਈਨ ਸਵਾਧਿਆਏ)'
+                : language === 'en'
+                ? 'Open Saheb Assistant (Offline Swadhyay)'
+                : 'साहेब सहायक खोलें (ऑफ़लाइन स्वाध्याय सहायक)'}
+            </span>
+          </button>
+        </div>
  </div>
 
       {/* Category Filter */}

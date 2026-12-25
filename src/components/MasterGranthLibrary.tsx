@@ -3076,6 +3076,36 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
 
               {showKabirSagarOverview && (
  <div className="space-y-4 animate-fadeIn">
+                    {/* Cross-link to Slot #43 Nitya Karma Sumiranbodh (Bodhsagar Vidhi) */}
+                    <div className="p-3 rounded-xl border border-[#C99B3B]/60 bg-gradient-to-r from-[#FBF4E2] to-[#F3E5C2] dark:from-amber-950/35 dark:to-amber-900/20 flex flex-wrap items-center justify-between gap-2.5">
+                      <div className="min-w-0">
+                        <p className="text-xs sm:text-sm font-serif font-black text-[#6B1D1D] dark:text-amber-200">
+                          {language === 'pb'
+                            ? 'ਨਿਤਯ ਕਰਮ ਸੁਮਿਰਨਬੋਧ (ਬੋਧਸਾਗਰ ਵਿਧੀ · ਸਲਾਟ #43)'
+                            : language === 'en'
+                            ? 'Nitya Karma Sumiranbodh (Bodhsagar Vidhi · Slot #43)'
+                            : 'नित्य कर्म सुमिरनबोध (बोधसागर विधि · स्लॉट #43)'}
+                        </p>
+                        <p className="text-[11px] font-serif opacity-85 text-[#4A2612] dark:text-amber-100/80">
+                          {language === 'pb'
+                            ? 'ਪ੍ਰਾਤਃ ਜਾਗਰਣ, ਕਰਮ-ਸਿਮਰਨ, ਸੰਧਿਆ ਆਰਤੀ ਅਤੇ ਰਾਤਰੀ ਸਮਰਪਣ ਦੀ ਦੈਨਿਕ ਵਿਧੀ ਤੇ ਭਾਵਅਰਥ।'
+                            : language === 'en'
+                            ? 'Step-by-step daily remembrance method from morning awakening to evening surrender.'
+                            : 'प्रातः जागरण, कर्म-सुमिरन, संध्या आरती एवं रात्रि समर्पण की दैनिक विधि एवं भावार्थ।'}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          window.dispatchEvent(
+                            new CustomEvent('sahebworld_navigate_view', { detail: { view: 'jantri' } })
+                          );
+                        }}
+                        className="px-3.5 py-1.5 rounded-xl bg-[#6B1D1D] hover:bg-[#541515] text-amber-100 border border-[#C99B3B] text-xs font-serif font-bold cursor-pointer shrink-0 transition"
+                      >
+                        {language === 'pb' ? 'ਸੁਮਿਰਨਬੋਧ ਖੋਲ੍ਹੋ →' : language === 'en' ? 'Open Slot #43 →' : 'सुमिरनबोध खोलें →'}
+                      </button>
+                    </div>
  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {/* 1. पावन ग्रंथ परिचय */}
  <div className="p-3.5 rounded-xl border bg-[#FFFBF2] dark:bg-amber-950/20 space-y-1.5" style={{ borderColor: themeStyle.border }}>

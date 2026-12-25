@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useState, useEffect, useRef } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useRef, useCallback } from 'react';
 import { 
   Sun, 
   Moon,
@@ -68,7 +68,10 @@ import {
   LogOut,
   Pause,
   Quote,
-  Bell
+  Bell,
+  Eye,
+  EyeOff,
+  Sparkles
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { QRCodeSVG } from 'qrcode.react';
@@ -158,6 +161,73 @@ export const Layout: React.FC<LayoutProps> = ({
   const [showAdminLoginModal, setShowAdminLoginModal] = useState(false);
   const [showSeekerProfileModal, setShowSeekerProfileModal] = useState(false);
   const [showSahebAssistantModal, setShowSahebAssistantModal] = useState(false);
+  const [homeBhavarthGlobal, setHomeBhavarthGlobal] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('sahebworld_show_bhavarth') !== 'false';
+    } catch {
+      return true;
+    }
+  });
+  const homeBarRef = useRef<HTMLDivElement>(null);
+  const [homeBarCanLeft, setHomeBarCanLeft] = useState(false);
+  const [homeBarCanRight, setHomeBarCanRight] = useState(false);
+
+  const syncHomeBarArrows = useCallback(() => {
+    const el = homeBarRef.current;
+    if (!el) return;
+    setHomeBarCanLeft(el.scrollLeft > 4);
+    setHomeBarCanRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  const scrollHomeBar = (dir: -1 | 1) => {
+    const el = homeBarRef.current;
+    if (!el) return;
+    sacredHaptics.lightTap();
+    el.scrollBy({ left: dir * 180, behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    const onBhavarth = (e: Event) => {
+      const detail = (e as CustomEvent<{ show?: boolean; showBhavarth?: boolean }>).detail;
+      if (typeof detail?.show === 'boolean') {
+        setHomeBhavarthGlobal(detail.show);
+      } else if (typeof detail?.showBhavarth === 'boolean') {
+        setHomeBhavarthGlobal(detail.showBhavarth);
+      } else {
+        try {
+          setHomeBhavarthGlobal(localStorage.getItem('sahebworld_show_bhavarth') !== 'false');
+        } catch {}
+      }
+    };
+    window.addEventListener('sahebworld_bhavarth_changed', onBhavarth as EventListener);
+    window.addEventListener('storage', onBhavarth);
+    return () => {
+      window.removeEventListener('sahebworld_bhavarth_changed', onBhavarth as EventListener);
+      window.removeEventListener('storage', onBhavarth);
+    };
+  }, []);
+
+  useEffect(() => {
+    syncHomeBarArrows();
+    window.addEventListener('resize', syncHomeBarArrows);
+    return () => window.removeEventListener('resize', syncHomeBarArrows);
+  }, [syncHomeBarArrows, currentView, language, fontSize]);
+
+  const toggleHomeBhavarth = () => {
+    sacredHaptics.lightTap();
+    setHomeBhavarthGlobal((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('sahebworld_show_bhavarth', String(next));
+        window.dispatchEvent(
+          new CustomEvent('sahebworld_bhavarth_changed', {
+            detail: { show: next, showBhavarth: next },
+          })
+        );
+      } catch {}
+      return next;
+    });
+  };
   const [showExitConfirmModal, setShowExitConfirmModal] = useState(false);
   const [showSessionClosedScreen, setShowSessionClosedScreen] = useState(false);
   const [inAppNotification, setInAppNotification] = useState<InAppNotificationPayload | null>(null);
@@ -1564,9 +1634,9 @@ export const Layout: React.FC<LayoutProps> = ({
           slotNumber: 29,
           view: 'kabir-calendar' as AppView,
           label: {
-            hi: 'कबीर पंथिक पर्व, मेला एवं उत्सव कैलेंडर',
-            pb: 'ਕਬੀਰ ਪੰਥਕ ਪर्व, ਮੇਲਾ ਤੇ ਉਤਸਵ ਕੈਲੰਡਰ',
-            en: 'Kabir Panth Parva, Mela & Utsav Calendar',
+            hi: 'साहेब जंत्री एवं पर्व कैलेंडर (बहु-वर्षीय)',
+            pb: 'ਸਾਹੇਬ ਜੰਤਰੀ ਤੇ ਪੁਰਬ ਕੈਲੰਡਰ',
+            en: 'Saheb Jantri & Parva Calendar',
           },
           icon: Scroll,
         },
@@ -1870,9 +1940,9 @@ export const Layout: React.FC<LayoutProps> = ({
           slotNumber: 43,
           view: 'jantri',
           label: {
-            hi: 'साहेब जंत्री (आध्यात्मिक कैलेंडर)',
-            pb: 'ਸਾਹੇਬ ਜੰਤਰੀ (ਰੂਹਾਨੀ ਕੈਲੰਡਰ)',
-            en: 'Spiritual Jantri Calendar',
+            hi: 'नित्य कर्म सुमिरनबोध (बोधसागर विधि)',
+            pb: 'ਨਿੱਤ ਕਰਮ ਸਿਮਰਨਬੋਧ (ਬੋਧਸਾਗਰ ਵਿਧੀ)',
+            en: 'Nitya Karma Sumiranbodh (Bodhsagar)',
           },
           icon: Scroll,
         },
@@ -2292,87 +2362,163 @@ export const Layout: React.FC<LayoutProps> = ({
           <div
             id="sacred-home-header-stack"
             style={{
-              backgroundColor: isDarkMode ? 'rgba(26, 19, 13, 0.96)' : 'rgba(248, 240, 222, 0.97)',
-              borderColor: 'rgba(197, 155, 39, 0.5)',
+              backgroundColor: isDarkMode ? 'rgba(26, 19, 13, 0.96)' : 'rgba(253, 248, 238, 0.97)',
+              borderColor: 'rgba(217, 119, 6, 0.48)',
             }}
-            className="sticky top-[46px] z-40 w-full border-b backdrop-blur-md shadow-2xs select-none print:hidden"
+            className="sticky top-[46px] z-40 w-full border-b backdrop-blur-md shadow-xs select-none print:hidden"
           >
-            <div className="max-w-5xl mx-auto px-3 sm:px-5 py-1.5 flex items-center justify-center gap-2 sm:gap-3 overflow-x-auto scrollbar-none flex-nowrap">
-              {/* Font Size (अ- / अ+) */}
-              <div
-                className="flex items-center gap-1 rounded-full p-0.5 border border-amber-600/35 shrink-0"
-                style={{ backgroundColor: isDarkMode ? 'rgba(255,255,255,0.06)' : 'rgba(255,253,247,0.9)' }}
-              >
+            <div className="max-w-5xl mx-auto px-2 sm:px-4 py-1 flex items-center w-full min-w-0">
+              {homeBarCanLeft && (
                 <button
                   type="button"
-                  onClick={decreaseFont}
-                  disabled={currentFontIdx === 0}
-                  className="px-2.5 py-0.5 rounded-full text-xs font-bold font-serif leading-[1.75] transition cursor-pointer hover:bg-amber-500/20 disabled:opacity-40 whitespace-nowrap"
-                  style={{ color: isDarkMode ? '#FDE68A' : '#5C1B1B' }}
-                  title={language === 'pb' ? 'ਅੱਖਰ ਛੋਟੇ ਕਰੋ' : language === 'en' ? 'Decrease Font Size' : 'अक्षर छोटे करें'}
-                  aria-label="Decrease font size"
+                  onClick={() => scrollHomeBar(-1)}
+                  aria-label="Scroll toolbar left"
+                  className="shrink-0 mr-1 h-6 w-6 rounded-full bg-amber-500/20 hover:bg-amber-500/35 text-amber-900 dark:text-amber-100 border border-amber-500/40 flex items-center justify-center cursor-pointer transition active:scale-90"
                 >
-                  अ-
+                  <ChevronLeft className="w-3.5 h-3.5" />
                 </button>
-                <span className="w-[1px] h-3.5 bg-amber-600/25" aria-hidden="true" />
+              )}
+
+              <div
+                id="home-global-movable-settings-bar"
+                ref={homeBarRef}
+                onScroll={syncHomeBarArrows}
+                className="overflow-x-auto whitespace-nowrap no-scrollbar flex items-center justify-start sm:justify-center gap-1.5 sm:gap-2 py-1 flex-1 min-w-0 scroll-smooth touch-pan-x"
+              >
+                {/* Global User Settings Button (same as all slots) */}
                 <button
                   type="button"
-                  onClick={increaseFont}
-                  disabled={currentFontIdx >= fontSteps.length - 1}
-                  className="px-2.5 py-0.5 rounded-full text-xs font-bold font-serif leading-[1.75] transition cursor-pointer hover:bg-amber-500/20 disabled:opacity-40 whitespace-nowrap"
-                  style={{ color: isDarkMode ? '#FDE68A' : '#5C1B1B' }}
-                  title={language === 'pb' ? 'ਅੱਖਰ ਵੱਡੇ ਕਰੋ' : language === 'en' ? 'Increase Font Size' : 'अक्षर बड़े करें'}
-                  aria-label="Increase font size"
+                  id="home-topbar-user-settings-btn"
+                  onClick={() => {
+                    sacredHaptics.lightTap();
+                    onOpenSettings();
+                  }}
+                  style={{
+                    backgroundColor: isDarkMode ? '#3A281A' : '#FFF7E6',
+                    borderColor: 'rgba(217, 119, 6, 0.6)',
+                    color: isDarkMode ? '#FDE68A' : '#6B1D1D',
+                  }}
+                  className="min-h-[34px] px-2.5 py-1 rounded-xl border flex items-center justify-center gap-1 leading-[1.65] hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[11px] font-serif font-black"
+                  title={language === 'pb' ? 'ਯੂਜ਼ਰ ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'User Settings' : 'यूज़र सेटिंग्स'}
                 >
-                  अ+
+                  <Settings className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
+                  <span>{language === 'pb' ? 'ਯੂਜ਼ਰ ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'User Settings' : 'यूज़र सेटिंग्स'}</span>
                 </button>
-              </div>
 
-              {/* Light / Dark Theme Toggle */}
-              <button
-                type="button"
-                id="home-theme-toggle-btn"
-                onClick={() => {
-                  sacredHaptics.lightTap();
-                  toggleDarkMode();
-                }}
-                style={{
-                  borderColor: 'rgba(197, 155, 39, 0.45)',
-                  backgroundColor: isDarkMode ? 'rgba(255,255,255,0.06)' : 'rgba(255,253,247,0.9)',
-                  color: isDarkMode ? '#FDE68A' : '#5C1B1B',
-                }}
-                className="px-2.5 py-0.5 rounded-full border flex items-center gap-1.5 text-xs font-bold font-serif leading-[1.75] hover:bg-amber-500/15 active:scale-95 transition cursor-pointer shrink-0 whitespace-nowrap"
-                title={isDarkMode ? (language === 'pb' ? 'ਰੌਸ਼ਨੀ ਮੋਡ' : language === 'en' ? 'Light Mode' : 'दिन / प्रकाश मोड') : (language === 'pb' ? 'ਰਾਤ ਮੋਡ' : language === 'en' ? 'Dark Mode' : 'रात्रि / डार्क मोड')}
-                aria-label="Toggle Light or Dark theme"
-              >
-                {isDarkMode ? <Sun className="w-3.5 h-3.5 text-amber-300 shrink-0" /> : <Moon className="w-3.5 h-3.5 text-amber-800 shrink-0" />}
-                <span>{isDarkMode ? (language === 'pb' ? 'ਪ੍ਰਕਾਸ਼' : language === 'en' ? 'Light' : 'प्रकाश') : (language === 'pb' ? 'ਰਾਤ' : language === 'en' ? 'Dark' : 'डार्क')}</span>
-              </button>
+                {/* Quick Global Bhavarth Show/Hide Toggle (same as all slots) */}
+                <button
+                  type="button"
+                  id="home-topbar-bhavarth-toggle-btn"
+                  onClick={toggleHomeBhavarth}
+                  aria-pressed={homeBhavarthGlobal}
+                  style={{
+                    backgroundColor: homeBhavarthGlobal
+                      ? (isDarkMode ? '#B45309' : '#8B2500')
+                      : (isDarkMode ? '#2C1E16' : '#FFFDF9'),
+                    borderColor: homeBhavarthGlobal ? '#D97706' : 'rgba(217, 119, 6, 0.45)',
+                    color: homeBhavarthGlobal ? '#FFFFFF' : (isDarkMode ? '#FDE68A' : '#6B1D1D'),
+                  }}
+                  className="min-h-[34px] px-2.5 py-1 rounded-xl border flex items-center justify-center gap-1 leading-[1.65] hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[11px] font-serif font-black whitespace-nowrap"
+                  title={language === 'pb' ? 'ਭਾਵਾਰਥ ਦਿਖਾਓ/ਛੁਪਾਓ' : language === 'en' ? 'Show/Hide Bhavarth' : 'भावार्थ दिखाएँ/छुपाएँ'}
+                >
+                  {homeBhavarthGlobal ? <Eye className="w-3.5 h-3.5 shrink-0" /> : <EyeOff className="w-3.5 h-3.5 shrink-0" />}
+                  <span>{language === 'pb' ? 'ਭਾਵਾਰਥ' : language === 'en' ? 'Meaning' : 'भावार्थ'}</span>
+                </button>
 
-              {/* Single Trilingual Language Switcher (हिन्दी | ਪੰਜਾਬੀ | EN) */}
-              <div
-                className="flex items-center gap-0.5 rounded-full p-0.5 border border-amber-600/35 shrink-0"
-                style={{ backgroundColor: isDarkMode ? 'rgba(255,255,255,0.06)' : 'rgba(255,253,247,0.9)' }}
-              >
-                {(['hi', 'pb', 'en'] as const).map((lang) => (
+                {/* Quick Font Size Controls (A− / A+) */}
+                <div
+                  style={{
+                    backgroundColor: isDarkMode ? '#241A14' : '#FDF3E0',
+                    borderColor: 'rgba(217, 119, 6, 0.4)',
+                  }}
+                  className="flex items-center border rounded-xl p-0.5 shadow-2xs shrink-0"
+                  aria-label="Font size controls"
+                >
                   <button
-                    key={lang}
                     type="button"
-                    onClick={() => {
-                      sacredHaptics.lightTap();
-                      onSelectLanguage(lang);
-                    }}
-                    className={`px-2.5 sm:px-3 py-0.5 rounded-full text-xs font-serif font-bold leading-[1.75] transition-all cursor-pointer whitespace-nowrap ${
-                      language === lang
-                        ? 'bg-amber-800 text-amber-50 shadow-xs'
-                        : 'text-amber-950 dark:text-amber-200 hover:bg-amber-500/20'
-                    }`}
-                    title={lang === 'hi' ? 'हिन्दी' : lang === 'pb' ? 'ਪੰਜਾਬੀ' : 'English'}
+                    onClick={decreaseFont}
+                    disabled={currentFontIdx === 0}
+                    style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
+                    className="min-h-[28px] px-2 py-0.5 rounded-lg text-[10px] font-black font-serif leading-[1.5] hover:bg-amber-500/20 disabled:opacity-35 transition cursor-pointer"
+                    title={language === 'pb' ? 'ਅੱਖਰ ਛੋਟੇ ਕਰੋ' : language === 'en' ? 'Decrease text size' : 'अक्षर छोटे करें'}
                   >
-                    {lang === 'hi' ? 'हिन्दी' : lang === 'pb' ? 'ਪੰਜਾਬੀ' : 'EN'}
+                    A−
                   </button>
-                ))}
+                  <span className="w-[1px] h-3.5 bg-amber-500/30" />
+                  <button
+                    type="button"
+                    onClick={increaseFont}
+                    disabled={currentFontIdx >= fontSteps.length - 1}
+                    style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }}
+                    className="min-h-[28px] px-2 py-0.5 rounded-lg text-[10px] font-black font-serif leading-[1.5] hover:bg-amber-500/20 disabled:opacity-35 transition cursor-pointer"
+                    title={language === 'pb' ? 'ਅੱਖਰ ਵੱਡੇ ਕਰੋ' : language === 'en' ? 'Increase text size' : 'अक्षर बड़े करें'}
+                  >
+                    A+
+                  </button>
+                </div>
+
+                {/* Day / Night Theme Toggle */}
+                <button
+                  type="button"
+                  id="home-theme-toggle-btn"
+                  onClick={() => {
+                    sacredHaptics.lightTap();
+                    toggleDarkMode();
+                  }}
+                  style={{
+                    backgroundColor: isDarkMode ? '#2C1E16' : '#FFFDF9',
+                    borderColor: 'rgba(217, 119, 6, 0.45)',
+                    color: isDarkMode ? '#FDE68A' : '#6B1D1D',
+                  }}
+                  className="min-h-[34px] px-2.5 py-1 rounded-xl border flex items-center justify-center gap-1 hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[10px] font-serif font-black"
+                  title={isDarkMode ? (language === 'en' ? 'Light Reading Mode' : 'दिन पठन मोड') : (language === 'en' ? 'Dark Reading Mode' : 'रात्रि पठन मोड')}
+                  aria-label="Toggle reading theme"
+                >
+                  {isDarkMode ? <Sun className="w-3.5 h-3.5 text-amber-300 shrink-0" /> : <Moon className="w-3.5 h-3.5 text-amber-700 shrink-0" />}
+                </button>
+
+                {/* Uniform 3-Language Toggle Buttons (हिन्दी | ਪੰਜਾਬੀ | EN) */}
+                <div
+                  style={{
+                    backgroundColor: isDarkMode ? '#241A14' : '#FDF3E0',
+                    borderColor: 'rgba(217, 119, 6, 0.4)',
+                  }}
+                  className="flex items-center border rounded-xl p-0.5 shadow-2xs shrink-0"
+                >
+                  {(['hi', 'pb', 'en'] as Language[]).map((lng) => {
+                    const isSelected = language === lng;
+                    const label = lng === 'hi' ? 'हिंदी' : lng === 'pb' ? 'ਪੰਜਾਬੀ' : 'EN';
+                    return (
+                      <button
+                        key={lng}
+                        type="button"
+                        onClick={() => {
+                          sacredHaptics.lightTap();
+                          onSelectLanguage(lng);
+                        }}
+                        style={{
+                          backgroundColor: isSelected ? (isDarkMode ? '#D97706' : '#6B1D1D') : 'transparent',
+                          color: isSelected ? '#FFFFFF' : (isDarkMode ? '#F5F5F5' : '#451A03'),
+                        }}
+                        className={`min-h-[28px] px-2 py-0.5 rounded-lg transition-all cursor-pointer flex items-center justify-center text-[10px] font-serif font-black leading-[1.6] ${isSelected ? 'shadow-xs' : 'hover:opacity-85'}`}
+                      >
+                        {label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
+
+              {homeBarCanRight && (
+                <button
+                  type="button"
+                  onClick={() => scrollHomeBar(1)}
+                  aria-label="Scroll toolbar right"
+                  className="shrink-0 ml-1 h-6 w-6 rounded-full bg-amber-500/20 hover:bg-amber-500/35 text-amber-900 dark:text-amber-100 border border-amber-500/40 flex items-center justify-center cursor-pointer transition active:scale-90"
+                >
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              )}
             </div>
           </div>
         );
@@ -3010,8 +3156,8 @@ export const Layout: React.FC<LayoutProps> = ({
         )}
  </AnimatePresence>
 
-      {/* Main App Body - Generous bottom clearance so floating emblem & scroll controls never overlap footer navigation across Slots 1-60 */}
- <main className={`flex-1 w-full max-w-full mx-auto px-2 xs:px-3 sm:px-4 py-2 sm:py-4 overflow-x-clip transition-all duration-300 ${currentView === 'daily' ? 'pb-24 sm:pb-24' : 'pb-36 sm:pb-36'}`}>
+      {/* Main App Body - Generous top/bottom reader clearance so sticky bars & floating controls never overlap */}
+ <main className={`flex-1 w-full max-w-full mx-auto px-2 xs:px-3 sm:px-4 overflow-x-clip transition-all duration-300 ${currentView === 'daily' ? 'py-2 sm:py-4 pb-28 sm:pb-28' : 'pt-24 pb-36'}`}>
         {children}
  </main>
 
@@ -3745,6 +3891,31 @@ export const Layout: React.FC<LayoutProps> = ({
             language={language}
           />
  </Suspense>
+      )}
+
+      {/* Floating Saheb Assistant (साहेब सहायक) Button cleanly positioned at bottom-20 left-3 z-40 */}
+      {!effectiveZenMode && !showSahebAssistantModal && (
+        <button
+          type="button"
+          id="floating-saheb-assistant-btn"
+          onClick={() => {
+            sacredHaptics.lightTap();
+            setShowSahebAssistantModal(true);
+          }}
+          style={{
+            backgroundColor: isDarkMode ? '#3A281A' : '#6B1D1D',
+            borderColor: '#D97706',
+            color: '#FFFDF7',
+          }}
+          className="fixed bottom-20 left-3 z-40 px-3 py-2 rounded-full border-2 shadow-lg flex items-center gap-1.5 text-xs font-serif font-black hover:scale-105 active:scale-95 transition-all cursor-pointer print:hidden"
+          aria-label={language === 'pb' ? 'ਸਾਹੇਬ ਸਹਾਇਕ' : language === 'en' ? 'Saheb Assistant' : 'साहेब सहायक'}
+          title={language === 'pb' ? 'ਸਾਹੇਬ ਸਹਾਇਕ (100% ਆਫ਼ਲਾਈਨ)' : language === 'en' ? 'Saheb Assistant (Offline)' : 'साहेब सहायक (ऑफ़लाइन स्वाध्याय सहायक)'}
+        >
+          <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
+          <span className="whitespace-nowrap">
+            {language === 'pb' ? 'ਸਾਹੇਬ ਸਹਾਇਕ' : language === 'en' ? 'Saheb Assistant' : 'साहेब सहायक'}
+          </span>
+        </button>
       )}
 
       {/* 100% Offline Saheb Swadhyay Assistant Modal */}

@@ -156,6 +156,91 @@ function isPurnimaEvent(e: JantriEvent): boolean {
   );
 }
 
+const JANTRI_SUPPORTED_YEARS = [2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035];
+const SYNODIC_MONTH_MS = 29.530588853 * 86400000;
+const BASE_FULL_MOON_MS = Date.UTC(2026, 0, 3, 10, 3); // Verified Purnima anchor (Jan 3, 2026)
+
+function generateLunarEventsForYear(targetYear: number): JantriEvent[] {
+  if (targetYear === 2026 || targetYear === 2027) return [];
+  const results: JantriEvent[] = [];
+  const yearStartMs = Date.UTC(targetYear, 0, 1);
+  const yearEndMs = Date.UTC(targetYear, 11, 31, 23, 59, 59);
+  const firstK = Math.floor((yearStartMs - BASE_FULL_MOON_MS) / SYNODIC_MONTH_MS) - 1;
+
+  for (let k = firstK; k <= firstK + 15; k++) {
+    const fmMs = BASE_FULL_MOON_MS + k * SYNODIC_MONTH_MS;
+    const nmMs = fmMs - SYNODIC_MONTH_MS / 2;
+    const ekShuklaMs = fmMs - 4 * 86400000;
+    const ekKrishnaMs = nmMs - 4 * 86400000;
+
+    const addIfInYear = (ms: number, ev: Omit<JantriEvent, 'date'>) => {
+      if (ms < yearStartMs || ms > yearEndMs) return;
+      const d = new Date(ms);
+      const key = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+      results.push({ ...ev, date: key });
+    };
+
+    const fmDate = new Date(fmMs);
+    const isMayJune = fmDate.getUTCMonth() === 4 && fmDate.getUTCDate() >= 25 || fmDate.getUTCMonth() === 5;
+    addIfInYear(fmMs, {
+      type: 'purnima',
+      isPurnima: true,
+      title: {
+        hi: 'पूर्णिमा (पूनो चौका आरती)',
+        pb: 'ਪੂਰਨਮਾਸ਼ੀ (ਪੂਨੋ ਚੌਕਾ ਆਰਤੀ)',
+        en: 'Purnima (Poono Chouka Aarti)',
+      },
+      description: {
+        hi: 'मासिक पूर्णिमा चौका आरती एवं पूनो महात्म्य पाठ दिवस (खगोलीय गणना आधारित)।',
+        pb: 'ਮਾਸਿਕ ਪੂਰਨਮਾਸ਼ੀ ਚੌਕਾ ਆਰਤੀ ਤੇ ਪੂਨੋ ਮਹਾਤਮਯ ਪਾਠ ਦਿਵਸ।',
+        en: 'Monthly Purnima Chouka Aarti & Poono Mahatmya recitation (astronomical cycle).',
+      },
+    });
+    if (isMayJune && fmDate.getUTCMonth() === 5) {
+      addIfInYear(fmMs, {
+        type: 'jayanti',
+        isMain: true,
+        isPurnima: true,
+        title: {
+          hi: 'सतगुरु कबीर प्रकट दिवस (अनुमानित)',
+          pb: 'ਸਤਗੁਰੂ ਕਬੀਰ ਪ੍ਰਗਟ ਦਿਵਸ',
+          en: 'Satguru Kabir Prakatya Divas (est.)',
+        },
+        description: {
+          hi: 'ज्येष्ठ पूर्णिमा पावन प्राकट्य दिवस उत्सव।',
+          pb: 'ਜੇਠ ਪੂਰਨਮਾਸ਼ੀ ਪਾਵਨ ਪ੍ਰਗਟ ਦਿਵਸ ਉਤਸਵ।',
+          en: 'Jyeshtha Purnima sacred manifestation festival.',
+        },
+      });
+    }
+    addIfInYear(nmMs, {
+      type: 'amavasya',
+      title: { hi: 'अमावस्या', pb: 'ਮੱਸਿਆ', en: 'Amavasya' },
+    });
+    addIfInYear(ekShuklaMs, {
+      type: 'ekadashi',
+      title: { hi: 'शुक्ल एकादशी', pb: 'ਸ਼ੁਕਲ ਏਕਾਦਸ਼ੀ', en: 'Shukla Ekadashi' },
+    });
+    addIfInYear(ekKrishnaMs, {
+      type: 'ekadashi',
+      title: { hi: 'कृष्ण एकादशी', pb: 'ਕ੍ਰਿਸ਼ਨ ਏਕਾਦਸ਼ੀ', en: 'Krishna Ekadashi' },
+    });
+  }
+
+  // Monthly Sangrand (solar ingress approximate mid-month)
+  const sangrandDays = [14, 13, 14, 14, 15, 15, 16, 17, 17, 17, 16, 16];
+  sangrandDays.forEach((day, m) => {
+    const key = `${targetYear}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    results.push({
+      date: key,
+      type: 'sangrand',
+      title: { hi: 'संग्रांद (संक्रांति)', pb: 'ਸੰਗਰਾਂਦ', en: 'Sangrand (Sankranti)' },
+    });
+  });
+
+  return results;
+}
+
 export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, onOpenNitnem }) => {
   const t = translations[language];
   const { theme, isDarkMode } = useAppTheme();
@@ -317,10 +402,14 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
     return { injectedEvents: events, injectedFestivals: festivals };
   }, [slotTick]);
 
-  const allEvents = useMemo(() => [...allJantriEvents, ...injectedEvents], [injectedEvents]);
-
   const month = currentDate.getMonth();
   const year = currentDate.getFullYear();
+
+  const generatedYearEvents = useMemo(() => generateLunarEventsForYear(year), [year]);
+  const allEvents = useMemo(
+    () => [...allJantriEvents, ...generatedYearEvents, ...injectedEvents],
+    [generatedYearEvents, injectedEvents]
+  );
 
   const daysInMonth = new Date(year, month + 1, 0).getDate();
   const firstDayOfMonth = new Date(year, month, 1).getDay();
@@ -531,7 +620,7 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
     });
   }, [selectedDateStr, language]);
 
-  const matrixYear = year === 2027 ? 2027 : 2026;
+  const matrixYear = year;
   const monthlyGridData = useMemo(
     () =>
       Array.from({ length: 12 }, (_, monthIdx) => {
@@ -858,6 +947,28 @@ export const SpiritualCalendar: React.FC<SpiritualCalendarProps> = ({ language, 
             >
               {monthNames[language][month]} {year}
  </h2>
+ <select
+              aria-label="Select Year"
+              value={year}
+              onChange={(e) => {
+                const nextY = Number(e.target.value);
+                if (!Number.isFinite(nextY)) return;
+                sacredHaptics.lightTap();
+                setCurrentDate(new Date(nextY, month, 1));
+              }}
+              style={{
+                backgroundColor: theme.cardBg,
+                borderColor: theme.accentGold,
+                color: theme.sacredMaroon,
+              }}
+              className="h-9 px-2 rounded-xl border text-xs sm:text-sm font-serif font-bold tabular-nums cursor-pointer"
+            >
+              {JANTRI_SUPPORTED_YEARS.map((yOpt) => (
+                <option key={yOpt} value={yOpt}>
+                  {yOpt}
+                </option>
+              ))}
+ </select>
  <button
               type="button"
               onClick={nextMonth}
