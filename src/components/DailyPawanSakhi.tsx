@@ -68,7 +68,6 @@ import { useAppTheme, SAHAJ_CORE_VIEWS, resolveLineHeightNumeric, resolveLineHei
 import { useLanguage } from '../context/LanguageContext';
 import { speechReciter, satyanaamAudio } from '../services/audioDhun';
 import { STARTER_SAKHIS, loadFullSakhisModule } from '../data/sakhiStarterData';
-import { SGGS_KABIR_VERSES_COLLECTION } from '../data/sggsKabirBaniData';
 const QuoteCardModal = lazy(() => import('./QuoteCardModal').then((m) => ({ default: m.QuoteCardModal })));
 const HaziriModal = lazy(() => import('./HaziriModal').then((m) => ({ default: m.HaziriModal })));
 const DailySadhanaQuizModal = lazy(() => import('./DailySadhanaQuizModal').then((m) => ({ default: m.DailySadhanaQuizModal })));
@@ -724,6 +723,24 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
   // Unified Global Search across 60 Slots, Shabads, Angs, and Sakhis
   const [globalSearchInput, setGlobalSearchInput] = useState<string>('');
   const [showGlobalDropdown, setShowGlobalDropdown] = useState<boolean>(false);
+  const [sggsVersesCache, setSggsVersesCache] = useState<SggsKabirVerse[] | null>(null);
+
+  useEffect(() => {
+    if (!globalSearchInput.trim() || sggsVersesCache !== null) return;
+    let cancelled = false;
+    import('../data/sggsKabirBaniData')
+      .then((mod) => {
+        if (!cancelled) {
+          setSggsVersesCache(mod.SGGS_KABIR_VERSES_COLLECTION || []);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setSggsVersesCache([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [globalSearchInput, sggsVersesCache]);
 
   const filteredDashboardCards = useMemo(() => {
     const q = globalSearchInput.trim().toLowerCase();
@@ -777,8 +794,8 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
       return text.includes(query);
     }).slice(0, 4);
 
-    // 2. SGGS Shabads & Angs match
-    const matchingSggs = (SGGS_KABIR_VERSES_COLLECTION || []).filter((verse) => {
+    // 2. SGGS Shabads & Angs match (lazy-loaded on search)
+    const matchingSggs = (sggsVersesCache || []).filter((verse) => {
       if (!verse) return false;
       const text = `${verse.ang ?? ''} ang ${verse.raag || ''} ${verse.title?.hi || ''} ${verse.title?.pb || ''} ${verse.title?.en || ''} ${Array.isArray(verse.moolDevanagari) ? verse.moolDevanagari.join(' ') : ''}`.toLowerCase();
       return text.includes(query);
@@ -797,7 +814,7 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
       sakhis: matchingSakhis,
       totalCount: matchingSlots.length + matchingSggs.length + matchingSakhis.length,
     };
-  }, [globalSearchInput, sakhisList]);
+  }, [globalSearchInput, sakhisList, sggsVersesCache]);
 
   // Continue Reading last read state
   const lastReadState = useMemo(() => {

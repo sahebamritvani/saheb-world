@@ -1,6 +1,7 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import * as esbuild from 'esbuild';
+import fs from 'fs';
 import path from 'path';
 import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
@@ -71,6 +72,53 @@ function devBundleHeavyDataPlugin(): Plugin {
   };
 }
 
+function publicImagesManifestPlugin(): Plugin {
+  const virtualId = 'virtual:public-images-list';
+  const resolvedId = '\0' + virtualId;
+  const imageExtRe = /\.(?:webp|png|jpe?g)$/i;
+
+  const scanImages = (): string[] => {
+    const publicDir = path.resolve(process.cwd(), 'public');
+    const imagesRoot = path.join(publicDir, 'images');
+    if (!fs.existsSync(imagesRoot)) return [];
+
+    const results: string[] = [];
+    const walk = (dir: string) => {
+      let entries: fs.Dirent[];
+      try {
+        entries = fs.readdirSync(dir, { withFileTypes: true });
+      } catch {
+        return;
+      }
+      for (const entry of entries) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          walk(full);
+        } else if (entry.isFile() && imageExtRe.test(entry.name)) {
+          const rel = path.relative(publicDir, full).split(path.sep).join('/');
+          results.push(`/public/${rel}`);
+        }
+      }
+    };
+    walk(imagesRoot);
+    return results;
+  };
+
+  return {
+    name: 'public-images-manifest',
+    resolveId(id) {
+      if (id === virtualId) return resolvedId;
+      return null;
+    },
+    load(id) {
+      if (id === resolvedId) {
+        return `export const publicImagePaths = ${JSON.stringify(scanImages())};`;
+      }
+      return null;
+    },
+  };
+}
+
 export default defineConfig(({ command }) => {
   const appVersion = process.env.VITE_APP_VERSION || '1.0.0';
   const appVersionCode = Number(process.env.VITE_APP_VERSION_CODE || 1);
@@ -88,6 +136,7 @@ export default defineConfig(({ command }) => {
       __BUILD_ID__: JSON.stringify(buildId),
     },
     plugins: [
+      publicImagesManifestPlugin(),
       devBundleHeavyDataPlugin(),
       react(),
       tailwindcss(),
@@ -117,9 +166,27 @@ export default defineConfig(({ command }) => {
         manifest: false,
         includeAssets: [],
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,jpg,jpeg,svg,webp,woff2}'],
-          globIgnores: ['**/.aistudio/**', '**/assets/aistudio/**', '**/standalone-codesandbox.html', '**/version.json'],
-          maximumFileSizeToCacheInBytes: 15 * 1024 * 1024,
+          // Keep precache strictly to the tiny core app-shell so SW install NEVER fires
+          // hundreds of parallel requests ("Rate exceeded" / HTTP 429). Lazy JS chunks,
+          // fonts, and images are cached smoothly on-demand via runtimeCaching below.
+          globPatterns: [
+            'index.html',
+            'manifest.json',
+            'Saheb_World_icon.jpg',
+            'favicon-16x16.png',
+            'favicon-32x32.png',
+            'apple-touch-icon.png',
+            'pwa-192x192.png',
+            'pwa-512x512.png',
+          ],
+          globIgnores: [
+            '**/.aistudio/**',
+            '**/assets/**',
+            '**/images/**',
+            '**/standalone-codesandbox.html',
+            '**/version.json',
+          ],
+          maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           cleanupOutdatedCaches: true,
           clientsClaim: true,
           skipWaiting: true,

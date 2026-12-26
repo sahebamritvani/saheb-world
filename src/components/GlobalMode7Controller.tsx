@@ -90,11 +90,13 @@ export const GlobalMode7Controller: React.FC<GlobalMode7ControllerProps> = ({
   const countdownTimerRef = useRef<number | null>(null);
   const transitionTimersRef = useRef<number[]>([]);
   const isTransitioningRef = useRef<boolean>(false);
+  const [isTransitioning, setIsTransitioning] = useState<boolean>(false);
 
   const clearTransitionTimers = useCallback(() => {
     transitionTimersRef.current.forEach((id) => window.clearTimeout(id));
     transitionTimersRef.current = [];
     isTransitioningRef.current = false;
+    setIsTransitioning(false);
   }, []);
 
   const clearCountdownTimer = useCallback(() => {
@@ -137,16 +139,15 @@ export const GlobalMode7Controller: React.FC<GlobalMode7ControllerProps> = ({
     if (!isMode7Active || typeof window === 'undefined') return;
 
     const updateOffset = () => {
-      setTopOffsetPx(measureTopBarOffset(isFullscreen));
+      const next = measureTopBarOffset(isFullscreen);
+      setTopOffsetPx((prev) => (Math.abs(next - prev) >= 4 ? next : prev));
     };
 
     updateOffset();
     const rafId = window.requestAnimationFrame(updateOffset);
-    const t1 = window.setTimeout(updateOffset, 120);
-    const t2 = window.setTimeout(updateOffset, 320);
+    const t1 = window.setTimeout(updateOffset, 150);
 
     window.addEventListener('resize', updateOffset, { passive: true });
-    window.addEventListener('scroll', updateOffset, { passive: true, capture: true });
     window.addEventListener('sahebworld:fullscreen-change', updateOffset);
     document.addEventListener('fullscreenchange', updateOffset);
 
@@ -170,9 +171,7 @@ export const GlobalMode7Controller: React.FC<GlobalMode7ControllerProps> = ({
     return () => {
       window.cancelAnimationFrame(rafId);
       window.clearTimeout(t1);
-      window.clearTimeout(t2);
       window.removeEventListener('resize', updateOffset);
-      window.removeEventListener('scroll', updateOffset, true);
       window.removeEventListener('sahebworld:fullscreen-change', updateOffset);
       document.removeEventListener('fullscreenchange', updateOffset);
       ro?.disconnect();
@@ -200,26 +199,28 @@ export const GlobalMode7Controller: React.FC<GlobalMode7ControllerProps> = ({
       clearCountdownTimer();
       clearTransitionTimers();
       isTransitioningRef.current = true;
-      suppressUpwardScrollDetection(1300);
-      suppressAutoScrollEndDetection(1200);
+      setIsTransitioning(true);
+      suppressUpwardScrollDetection(1500);
+      suppressAutoScrollEndDetection(1400);
 
       nav.goToNextChapter();
 
-      const alignToNewVaniStart = () => {
-        suppressUpwardScrollDetection(1000);
-        suppressAutoScrollEndDetection(900);
+      // Single calm settle after React commits the new chapter DOM, then pause briefly
+      // at the first line of the new Vani before resuming smooth rAF scrolling.
+      const tAlign = window.setTimeout(() => {
+        suppressUpwardScrollDetection(1200);
+        suppressAutoScrollEndDetection(1100);
         const preferred = chapterNavigatorRef.current?.preferredContainerRef?.current || null;
         scrollActiveReaderToVaniStart(preferred, 'instant');
-      };
+      }, 90);
 
-      const t0 = window.setTimeout(alignToNewVaniStart, 40);
-      const t1 = window.setTimeout(alignToNewVaniStart, 140);
-      const t2 = window.setTimeout(() => {
-        alignToNewVaniStart();
+      const tResume = window.setTimeout(() => {
         isTransitioningRef.current = false;
+        setIsTransitioning(false);
         setScrollRunKey((k) => k + 1);
-      }, 260);
-      transitionTimersRef.current = [t0, t1, t2];
+      }, 480);
+
+      transitionTimersRef.current = [tAlign, tResume];
     } else {
       clearCountdownTimer();
       clearTransitionTimers();
@@ -237,6 +238,7 @@ export const GlobalMode7Controller: React.FC<GlobalMode7ControllerProps> = ({
     isActive:
       isMode7Active &&
       isAutoScrolling &&
+      !isTransitioning &&
       nextChapterCountdown === null &&
       !isScrollYielded,
     speedMultiplier: autoScrollSpeed,

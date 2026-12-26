@@ -38,9 +38,15 @@ if (typeof window !== 'undefined') {
     }
   });
 
-  // Clean recovery if a dynamic Vite chunk fails to load after a new deployment (production only)
-  window.addEventListener('vite:preloadError', () => {
-    if (!import.meta.env.PROD) return;
+  // Clean recovery if a dynamic Vite chunk fails to load after a new deployment (production non-preview only)
+  window.addEventListener('vite:preloadError', (event: Event) => {
+    const isPreviewHost =
+      window.location.hostname.startsWith('ais-dev-') ||
+      window.location.hostname.startsWith('ais-pre-');
+    if (!import.meta.env.PROD || isPreviewHost) return;
+    const payload = (event as Event & { payload?: unknown })?.payload;
+    const msg = String((payload as { message?: unknown })?.message || payload || '');
+    if (/\b429\b|rate exceeded|too many requests|rate limit/i.test(msg)) return;
     clearStaleStaticCaches({ includeScriptureCache: false })
       .catch(() => {})
       .finally(() => {
@@ -56,8 +62,7 @@ const isAiStudioPreview =
     !import.meta.env.PROD);
 
 // In dev/shared AI Studio preview proxy hosts (ais-dev-*, ais-pre-*), never register /sw.js
-// (avoids 289-entry parallel Workbox precache bursts triggering "Rate exceeded").
-// Also unregister any stale previously-installed Service Workers and clear shell caches so preview stays fast and clean.
+// and unregister any stale previously-installed Service Workers so preview stays fast and free of rate limits.
 if (typeof window !== 'undefined' && isAiStudioPreview) {
   try {
     clearStaleStaticCaches({ includeScriptureCache: false }).catch(() => {});

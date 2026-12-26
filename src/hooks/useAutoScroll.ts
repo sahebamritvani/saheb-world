@@ -351,7 +351,21 @@ export function useAutoScroll({
     accumulatedPxRef.current = 0;
     completedRef.current = false;
 
-    if (!isActive) return;
+    if (typeof document !== 'undefined') {
+      if (isActive && !isPageFlipMode) {
+        document.body.setAttribute('data-auto-scrolling', 'true');
+      } else {
+        document.body.removeAttribute('data-auto-scrolling');
+      }
+    }
+
+    if (!isActive) {
+      return () => {
+        if (typeof document !== 'undefined') {
+          document.body.removeAttribute('data-auto-scrolling');
+        }
+      };
+    }
 
     if (isPageFlipMode) {
       const baseIntervalMs = 6000;
@@ -360,113 +374,186 @@ export function useAutoScroll({
       timerRef.current = window.setInterval(() => {
         onPageFlipNextRef.current?.();
       }, flipIntervalMs);
-    } else {
-      const stepIntervalMs = 20; // 50 updates per second
-      const basePxPerStep = 0.75; // ~37.5 px/second at 1.0x
-      const effectiveMultiplier = Math.max(0.1, Math.min(speedMultiplier || 1.0, 10.0));
-      const deltaPx = basePxPerStep * effectiveMultiplier;
-      const runStartedAt = Date.now();
-      const shortChapterHoldMs = Math.max(1500, Math.round(3200 / Math.max(0.4, Math.min(effectiveMultiplier, 4))));
 
-      timerRef.current = window.setInterval(() => {
-        if (completedRef.current) return;
-        if (isContentLoadingRef.current?.()) return;
-
-        const nowPerf = typeof performance !== 'undefined' ? performance.now() : 0;
-        const canCheckEnd = nowPerf >= suppressEndDetectionUntil;
-        const hasWaitedShortHold = Date.now() - runStartedAt >= shortChapterHoldMs;
-
-        accumulatedPxRef.current += deltaPx;
-        const shouldScrollThisTick = accumulatedPxRef.current >= 1;
-        let pxToScroll = 0;
-        if (shouldScrollThisTick) {
-          pxToScroll = Math.floor(accumulatedPxRef.current);
-          accumulatedPxRef.current -= pxToScroll;
+      return () => {
+        if (timerRef.current !== null) {
+          window.clearInterval(timerRef.current);
+          timerRef.current = null;
         }
+        accumulatedPxRef.current = 0;
+      };
+    }
 
-        const stopAndComplete = () => {
-          if (completedRef.current) return;
-          completedRef.current = true;
-          if (timerRef.current !== null) {
-            window.clearInterval(timerRef.current);
-            timerRef.current = null;
-          }
-          onCompleteRef.current?.();
-        };
+    // Smooth requestAnimationFrame scrolling (~38 px/sec at 1.0x)
+    const basePxPerSec = 38;
+    const effectiveMultiplier = Math.max(0.1, Math.min(speedMultiplier || 1.0, 10.0));
+    const pxPerSec = basePxPerSec * effectiveMultiplier;
+    const runStartedAt = Date.now();
+    const shortChapterHoldMs = Math.max(2600, Math.round(5200 / Math.max(0.5, Math.min(effectiveMultiplier, 3))));
+    const endDwellMs = 1100; // Calm resting pause on the final verse before switching
 
-        const isVaniVerseEndInReadingZone = (
-          containerBottomPx: number,
-          currentScrollTop: number
-        ): boolean => {
-          if (!canCheckEnd) return false;
-          const vaniEndEl = document.querySelector<HTMLElement>('[data-vani-verse-end="true"]');
-          if (!vaniEndEl) return false;
-          const rect = vaniEndEl.getBoundingClientRect();
-          if (rect.height <= 0 || rect.bottom <= 0) return false;
-          const viewportH = window.innerHeight || 720;
-          const comfortableCutoff = Math.min(containerBottomPx - 16, viewportH * 0.72);
-          const endReached = rect.bottom <= comfortableCutoff && rect.top < comfortableCutoff - 24;
-          if (!endReached) return false;
-          // Ensure we either actively scrolled down or gave a brief readable pause on short Vanis
-          return currentScrollTop > 12 || hasWaitedShortHold;
-        };
+    let rafId: number | null = null;
+    let lastFrameTs: number | null = null;
+    let endDwellStartedAt: number | null = null;
+    let virtualScrollTop: number | null = null;
+    let lastTrackedTarget: HTMLElement | Window | null = null;
 
-        const target = resolveActiveScrollContainer(containerRef?.current || null);
-        if (!target) return;
+    const stopAndComplete = () => {
+      if (completedRef.current) return;
+      completedRef.current = true;
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      onCompleteRef.current?.();
+    };
 
-        if (target !== window) {
-          const el = target as HTMLElement;
-          const currentScrollBottom = el.clientHeight + el.scrollTop;
-          const totalScrollHeight = el.scrollHeight;
-          const hasScrollable = totalScrollHeight > el.clientHeight + 20;
-          const containerRect = el.getBoundingClientRect();
+    const isVaniFullyReadInZone = (
+      containerBottomPx: number,
+      currentScrollTop: number,
+      hasWaitedShortHold: boolean
+    ): boolean => {
+      const vaniEndEl = document.querySelector<HTMLElement>('[data-vani-verse-end="true"]');
+      if (!vaniEndEl) return false;
+      const rect = vaniEndEl.getBoundingClientRect();
+      if (rect.height <= 0 || rect.bottom <= 0) return false;
+      const viewportH = window.innerHeight || 720;
+      // Wait until the bottom of the Vani card comfortably clears into the upper half
+      // of the viewport (so the entire final verse is read, never cutting off early).
+      const endReadingCutoff = Math.min(containerBottomPx - 40, viewportH * 0.46);
+      const endReached = rect.bottom <= endReadingCutoff;
+      if (!endReached) return false;
+      return currentScrollTop > 24 || hasWaitedShortHold;
+    };
 
-          if (
-            canCheckEnd &&
-            (isVaniVerseEndInReadingZone(containerRect.bottom, el.scrollTop) ||
-              (hasScrollable && currentScrollBottom >= totalScrollHeight - 36 && (el.scrollTop > 12 || hasWaitedShortHold)) ||
-              (!hasScrollable && hasWaitedShortHold))
-          ) {
+    const step = (ts: number) => {
+      if (completedRef.current) return;
+
+      if (lastFrameTs === null) {
+        lastFrameTs = ts;
+        rafId = window.requestAnimationFrame(step);
+        return;
+      }
+
+      const dtMs = Math.min(50, Math.max(0, ts - lastFrameTs));
+      lastFrameTs = ts;
+
+      if (isContentLoadingRef.current?.()) {
+        rafId = window.requestAnimationFrame(step);
+        return;
+      }
+
+      const nowPerf = typeof performance !== 'undefined' ? performance.now() : ts;
+      const canCheckEnd = nowPerf >= suppressEndDetectionUntil;
+      const hasWaitedShortHold = Date.now() - runStartedAt >= shortChapterHoldMs;
+
+      const target = resolveActiveScrollContainer(containerRef?.current || null);
+      if (!target) {
+        rafId = window.requestAnimationFrame(step);
+        return;
+      }
+
+      if (target !== lastTrackedTarget) {
+        lastTrackedTarget = target;
+        virtualScrollTop = null;
+        endDwellStartedAt = null;
+      }
+
+      if (target !== window) {
+        const el = target as HTMLElement;
+        const currentTop = el.scrollTop;
+        const totalScrollHeight = el.scrollHeight;
+        const hasScrollable = totalScrollHeight > el.clientHeight + 20;
+        const containerRect = el.getBoundingClientRect();
+        const atAbsoluteBottom = hasScrollable && currentTop + el.clientHeight >= totalScrollHeight - 10;
+
+        const reachedEnd =
+          canCheckEnd &&
+          (isVaniFullyReadInZone(containerRect.bottom, currentTop, hasWaitedShortHold) ||
+            atAbsoluteBottom ||
+            (!hasScrollable && hasWaitedShortHold));
+
+        if (reachedEnd) {
+          if (!hasScrollable) {
             stopAndComplete();
-          } else if (shouldScrollThisTick && hasScrollable) {
+            return;
+          }
+          if (endDwellStartedAt === null) {
+            endDwellStartedAt = ts;
+          } else if (ts - endDwellStartedAt >= endDwellMs) {
+            stopAndComplete();
+            return;
+          }
+        } else {
+          endDwellStartedAt = null;
+          if (hasScrollable) {
+            // Track exact floating-point position so motion stays silky at all speeds
+            if (virtualScrollTop === null || Math.abs(currentTop - virtualScrollTop) > 4) {
+              virtualScrollTop = currentTop;
+            }
+            virtualScrollTop += pxPerSec * (dtMs / 1000);
+            const maxTop = Math.max(0, totalScrollHeight - el.clientHeight);
+            if (virtualScrollTop > maxTop) virtualScrollTop = maxTop;
+
             lastProgrammaticAtRef.current = nowPerf;
-            el.scrollTop += pxToScroll;
+            el.scrollTop = virtualScrollTop;
             lastScrollTopMapRef.current.set(el, el.scrollTop);
           }
-          return;
         }
 
-        const rootEl = document.getElementById('root');
-        const docEl = document.documentElement;
-        const bodyEl = document.body;
+        rafId = window.requestAnimationFrame(step);
+        return;
+      }
 
-        const scrollTop =
-          window.scrollY ||
-          window.pageYOffset ||
-          docEl?.scrollTop ||
-          bodyEl?.scrollTop ||
-          0;
-        const clientHeight = window.innerHeight || docEl?.clientHeight || 0;
-        const scrollHeight = Math.max(
-          docEl?.scrollHeight || 0,
-          bodyEl?.scrollHeight || 0,
-          rootEl?.scrollHeight || 0
-        );
+      const rootEl = document.getElementById('root');
+      const docEl = document.documentElement;
+      const bodyEl = document.body;
 
-        const hasScrollableContent = scrollHeight > clientHeight + 25;
+      const currentTop =
+        window.scrollY ||
+        window.pageYOffset ||
+        docEl?.scrollTop ||
+        bodyEl?.scrollTop ||
+        0;
+      const clientHeight = window.innerHeight || docEl?.clientHeight || 0;
+      const scrollHeight = Math.max(
+        docEl?.scrollHeight || 0,
+        bodyEl?.scrollHeight || 0,
+        rootEl?.scrollHeight || 0
+      );
 
-        if (
-          canCheckEnd &&
-          (isVaniVerseEndInReadingZone(clientHeight, scrollTop) ||
-            (hasScrollableContent && scrollTop + clientHeight >= scrollHeight - 36 && (scrollTop > 12 || hasWaitedShortHold)) ||
-            (!hasScrollableContent && hasWaitedShortHold))
-        ) {
+      const hasScrollableContent = scrollHeight > clientHeight + 25;
+      const atAbsoluteBottom = hasScrollableContent && currentTop + clientHeight >= scrollHeight - 10;
+
+      const reachedEnd =
+        canCheckEnd &&
+        (isVaniFullyReadInZone(clientHeight, currentTop, hasWaitedShortHold) ||
+          atAbsoluteBottom ||
+          (!hasScrollableContent && hasWaitedShortHold));
+
+      if (reachedEnd) {
+        if (!hasScrollableContent) {
           stopAndComplete();
-        } else if (shouldScrollThisTick && hasScrollableContent) {
+          return;
+        }
+        if (endDwellStartedAt === null) {
+          endDwellStartedAt = ts;
+        } else if (ts - endDwellStartedAt >= endDwellMs) {
+          stopAndComplete();
+          return;
+        }
+      } else {
+        endDwellStartedAt = null;
+        if (hasScrollableContent) {
+          if (virtualScrollTop === null || Math.abs(currentTop - virtualScrollTop) > 4) {
+            virtualScrollTop = currentTop;
+          }
+          virtualScrollTop += pxPerSec * (dtMs / 1000);
+          const maxTop = Math.max(0, scrollHeight - clientHeight);
+          if (virtualScrollTop > maxTop) virtualScrollTop = maxTop;
+
           lastProgrammaticAtRef.current = nowPerf;
-          window.scrollBy(0, pxToScroll);
-          if (docEl && docEl.scrollTop !== undefined) docEl.scrollTop += pxToScroll;
-          if (bodyEl && bodyEl.scrollTop !== undefined) bodyEl.scrollTop += pxToScroll;
+          window.scrollTo({ top: virtualScrollTop, behavior: 'auto' });
           const newTop =
             window.scrollY ||
             window.pageYOffset ||
@@ -475,15 +562,26 @@ export function useAutoScroll({
             0;
           lastScrollTopMapRef.current.set(window, newTop);
         }
-      }, stepIntervalMs);
-    }
+      }
+
+      rafId = window.requestAnimationFrame(step);
+    };
+
+    rafId = window.requestAnimationFrame(step);
 
     return () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
       if (timerRef.current !== null) {
         window.clearInterval(timerRef.current);
         timerRef.current = null;
       }
       accumulatedPxRef.current = 0;
+      if (typeof document !== 'undefined') {
+        document.body.removeAttribute('data-auto-scrolling');
+      }
     };
   }, [isActive, speedMultiplier, runKey, isPageFlipMode, containerRef]);
 }

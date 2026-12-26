@@ -14,6 +14,11 @@ function isChunkLoadError(err: unknown): boolean {
   return /Failed to fetch dynamically imported module|Importing a module script failed|Outdated Optimize Dep|Loading chunk|error loading dynamically imported module/i.test(msg);
 }
 
+function isRateLimitError(err: unknown): boolean {
+  const msg = err instanceof Error ? err.message : String(err ?? '');
+  return /\b429\b|rate exceeded|too many requests|rate limit/i.test(msg);
+}
+
 function lazyWithRetry<T extends React.ComponentType<any>>(
   factory: () => Promise<{ default: T }>
 ): React.LazyExoticComponent<T> {
@@ -29,11 +34,16 @@ function lazyWithRetry<T extends React.ComponentType<any>>(
       }
       return mod;
     } catch (firstErr) {
-      await new Promise((resolve) => setTimeout(resolve, 350));
+      await new Promise((resolve) => setTimeout(resolve, isRateLimitError(firstErr) ? 2000 : 1200));
       try {
         return await factory();
       } catch (secondErr) {
-        if (typeof window !== 'undefined' && isChunkLoadError(secondErr ?? firstErr)) {
+        const combinedErr = secondErr ?? firstErr;
+        if (
+          typeof window !== 'undefined' &&
+          isChunkLoadError(combinedErr) &&
+          !isRateLimitError(combinedErr)
+        ) {
           try {
             const last = Number(window.sessionStorage.getItem(CHUNK_RELOAD_KEY) || '0');
             if (!last || Date.now() - last > CHUNK_RELOAD_COOLDOWN_MS) {

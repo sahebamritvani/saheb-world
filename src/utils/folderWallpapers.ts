@@ -1,3 +1,4 @@
+import { publicImagePaths } from 'virtual:public-images-list';
 import { Language } from '../types';
 
 export type SacredFolderCategory =
@@ -111,11 +112,7 @@ export const EIGHT_SACRED_CATEGORIES: {
 // Alias for backwards compatibility
 export const SEVEN_SACRED_CATEGORIES = EIGHT_SACRED_CATEGORIES;
 
-const rawGlob = import.meta.glob('/public/images/**/*.{webp,png,jpg,jpeg}', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-});
+// Paths come from virtual:public-images-list so /public/images files are never duplicated into dist/assets.
 
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
@@ -384,7 +381,7 @@ function buildLocalizedTitles(
 export function getDiscoveredFolderWallpapers(): FolderWallpaperItem[] {
   const items: FolderWallpaperItem[] = [];
   try {
-    Object.keys(rawGlob || {})
+    [...(publicImagePaths || [])]
       .sort(collator.compare)
       .forEach((fullPath) => {
         if (!fullPath || fullPath.includes('charo_yug_sahebji.webp')) return;

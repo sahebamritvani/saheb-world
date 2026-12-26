@@ -1671,9 +1671,23 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
   }, [currentSection.id, canonicalSections]);
 
   // Hard instant top-lock when switching chapters (prevents up-then-down snap bug)
+  const activeReadingModeRef = useRef(activeReadingMode);
+  useEffect(() => {
+    activeReadingModeRef.current = activeReadingMode;
+  }, [activeReadingMode]);
+
   const lockReaderToTopInstant = useCallback(() => {
     topLockTimersRef.current.forEach((id) => window.clearTimeout(id));
     topLockTimersRef.current = [];
+
+    // During Mode #7 Auto-Scroll, GlobalMode7Controller positions smoothly at the
+    // first line of the new Vani once; fighting it with delayed scroll-to-0 jumps
+    // causes jarring vertical shaking.
+    if (activeReadingModeRef.current === 'autoplay') {
+      setActiveVerseIndex(0);
+      setScrollProgressPercent(0);
+      return;
+    }
 
     const forceZeroAll = () => {
       const candidates: Array<HTMLElement | null> = [

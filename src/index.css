@@ -165,6 +165,13 @@
   scroll-snap-stop: normal;
 }
 
+body[data-auto-scrolling="true"],
+body[data-auto-scrolling="true"] #root,
+body[data-auto-scrolling="true"] .nitnem-smooth-scroll-viewport {
+  scroll-behavior: auto !important;
+  scroll-snap-type: none !important;
+}
+
 .nitnem-smooth-scroll-viewport::-webkit-scrollbar {
   width: 8px;
 }
