@@ -277,36 +277,12 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
 
   const galleryList: SharedPoolImageItem[] = useMemo(() => {
     void syncTick;
-    return getSlot21SatguruDarshanImages({ cloudMedia, localItems });
+    return getSlot21SatguruDarshanImages({ cloudMedia, localItems }).filter(
+      (item) => item.source === 'local' || item.source === 'cloud'
+    );
   }, [cloudMedia, localItems, syncTick]);
 
-  const teerthWallpaperCount = useMemo(
-    () =>
-      galleryList.filter((item) =>
-        item.tags.some((t) => t === 'teerth' || t === 'wallpaper')
-      ).length,
-    [galleryList]
-  );
-
-  const darshanCount = useMemo(
-    () =>
-      galleryList.filter(
-        (item) => item.tags.includes('darshan') || !item.tags.some((t) => t === 'teerth' || t === 'wallpaper')
-      ).length,
-    [galleryList]
-  );
-
-  const filteredGalleryList = useMemo(() => {
-    if (activeFilter === 'all') return galleryList;
-    if (activeFilter === 'teerth') {
-      return galleryList.filter((item) =>
-        item.tags.some((t) => t === 'teerth' || t === 'wallpaper')
-      );
-    }
-    return galleryList.filter(
-      (item) => item.tags.includes('darshan') || !item.tags.some((t) => t === 'teerth' || t === 'wallpaper')
-    );
-  }, [activeFilter, galleryList]);
+  const filteredGalleryList = galleryList;
 
   const lightboxIndex = lightboxItem
     ? filteredGalleryList.findIndex((w) => w.id === lightboxItem.id)
@@ -799,10 +775,10 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
               className="px-3 py-1.5 rounded-xl border font-serif font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shadow-2xs hover:opacity-90 whitespace-nowrap"
               title={
                 language === 'pb'
-                  ? 'ਪੂਰਾ ਚਿੱਤਰ (Contain) ਜਾਂ ਪੂਰਾ ਫ੍ਰੇਮ (Cover)'
+                  ? 'ਪੂਰਾ ਚਿੱਤਰ ਜਾਂ ਪੂਰਾ ਫ੍ਰੇਮ ਚੁਣੋ'
                   : language === 'en'
                   ? 'Toggle Full Image (Contain) vs Full Frame Fill (Cover)'
-                  : 'पूरा चित्र (Contain) या पूरा फ्रेम भरें (Cover) चुनें'
+                  : 'पूरा चित्र या पूरा फ्रेम भरें चुनें'
               }
             >
               {imageFitMode === 'cover' ? (
@@ -813,15 +789,15 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
  <span>
                 {imageFitMode === 'cover'
                   ? language === 'pb'
-                    ? 'ਪੂਰਾ ਫ੍ਰੇਮ (Cover)'
+                    ? 'ਪੂਰਾ ਫ੍ਰੇਮ'
                     : language === 'en'
                     ? 'Fill Frame: Cover'
-                    : 'पूरा फ्रेम भरें (Cover)'
+                    : 'पूरा फ्रेम भरें'
                   : language === 'pb'
-                  ? 'ਪੂਰਾ ਚਿੱਤਰ (Contain)'
+                  ? 'ਪੂਰਾ ਚਿੱਤਰ'
                   : language === 'en'
                   ? 'Full Image: Contain'
-                  : 'पूरा चित्र (Contain)'}
+                  : 'पूरा चित्र'}
  </span>
  </button>
 
@@ -913,72 +889,10 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
         )}
  </div>
 
-      {/* Filter Tabs: सभी चित्र | दिव्य दर्शन | तीर्थ वॉलपेपर */}
- <div className="flex items-center justify-center gap-2 flex-wrap">
- <button
-          type="button"
-          onClick={() => {
-            sacredHaptics.lightTap();
-            setActiveFilter('all');
-          }}
-          style={{
-            backgroundColor: activeFilter === 'all' ? theme.buttonPrimaryBg : theme.cardBg,
-            color: activeFilter === 'all' ? theme.buttonPrimaryText : theme.textPrimary,
-            borderColor: theme.accentGold,
-          }}
-          className="px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold font-serif transition cursor-pointer"
-        >
-          {language === 'pb'
-            ? `ਸਾਰੇ ਚਿੱਤਰ (${galleryList.length})`
-            : language === 'en'
-            ? `All Images (${galleryList.length})`
-            : `सभी चित्र (${galleryList.length})`}
- </button>
-
- <button
-          type="button"
-          onClick={() => {
-            sacredHaptics.lightTap();
-            setActiveFilter('darshan');
-          }}
-          style={{
-            backgroundColor: activeFilter === 'darshan' ? theme.buttonPrimaryBg : theme.cardBg,
-            color: activeFilter === 'darshan' ? theme.buttonPrimaryText : theme.textPrimary,
-            borderColor: theme.accentGold,
-          }}
-          className="px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold font-serif transition cursor-pointer"
-        >
-          {language === 'pb'
-            ? `ਦਿਵਯ ਦਰਸ਼ਨ (${darshanCount})`
-            : language === 'en'
-            ? `Divine Darshan (${darshanCount})`
-            : `दिव्य दर्शन (${darshanCount})`}
- </button>
-
- <button
-          type="button"
-          onClick={() => {
-            sacredHaptics.lightTap();
-            setActiveFilter('teerth');
-          }}
-          style={{
-            backgroundColor: activeFilter === 'teerth' ? theme.buttonPrimaryBg : theme.cardBg,
-            color: activeFilter === 'teerth' ? theme.buttonPrimaryText : theme.textPrimary,
-            borderColor: theme.accentGold,
-          }}
-          className="px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold font-serif transition cursor-pointer"
-        >
-          {language === 'pb'
-            ? `ਤੀਰਥ ਵਾਲਪੇਪਰ (${teerthWallpaperCount})`
-            : language === 'en'
-            ? `Teerth Wallpapers (${teerthWallpaperCount})`
-            : `तीर्थ वॉलपेपर (${teerthWallpaperCount})`}
- </button>
- </div>
-
-      {/* Gallery Grid — Strictly Uncropped object-contain Safe Frames */}
- <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {filteredGalleryList.map((item) => (
+      {/* Custom User-Uploaded Photos Section (only shown when user uploads/adds custom images; 8 Sacred Folders above holds all 132 curated images) */}
+      {filteredGalleryList.length > 0 && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {filteredGalleryList.map((item) => (
  <div
             key={item.id}
             style={{
@@ -1150,7 +1064,8 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
  </div>
  </div>
         ))}
- </div>
+        </div>
+      )}
 
       {/* Responsive Portal Lightbox Modal (never clipped by parent transforms) */}
       {lightboxItem &&
@@ -1272,15 +1187,15 @@ export const DivyaDarshanGalleryView: React.FC<DivyaDarshanGalleryViewProps> = (
  <span>
                       {imageFitMode === 'cover'
                         ? language === 'pb'
-                          ? 'ਪੂਰਾ ਫ੍ਰੇਮ (Cover)'
+                          ? 'ਪੂਰਾ ਫ੍ਰੇਮ'
                           : language === 'en'
                           ? 'Fill Frame: Cover'
-                          : 'पूरा फ्रेम भरें (Cover)'
+                          : 'पूरा फ्रेम भरें'
                         : language === 'pb'
-                        ? 'ਪੂਰਾ ਚਿੱਤਰ (Contain)'
+                        ? 'ਪੂਰਾ ਚਿੱਤਰ'
                         : language === 'en'
                         ? 'Full Image: Contain'
-                        : 'पूरा चित्र (Contain)'}
+                        : 'पूरा चित्र'}
  </span>
  </button>
 

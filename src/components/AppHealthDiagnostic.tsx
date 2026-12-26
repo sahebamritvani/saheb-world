@@ -224,7 +224,14 @@ export const AppHealthDiagnostic: React.FC<HealthDiagnosticProps> = ({ language,
     },
     {
       label: t.localStorageLabel,
-      value: `${(JSON.stringify(localStorage).length / 1024).toFixed(2)} KB ${t.localStorageUsed}`,
+      value: `${(() => {
+        try {
+          if (typeof window === 'undefined' || !window.localStorage) return '0.00';
+          return (JSON.stringify(window.localStorage).length / 1024).toFixed(2);
+        } catch {
+          return '0.00';
+        }
+      })()} KB ${t.localStorageUsed}`,
       icon: Database,
       color: 'text-purple-600',
       bg: 'bg-purple-50 dark:bg-purple-950/40'

@@ -383,34 +383,37 @@ function buildLocalizedTitles(
 
 export function getDiscoveredFolderWallpapers(): FolderWallpaperItem[] {
   const items: FolderWallpaperItem[] = [];
+  try {
+    Object.keys(rawGlob || {})
+      .sort(collator.compare)
+      .forEach((fullPath) => {
+        if (!fullPath || fullPath.includes('charo_yug_sahebji.webp')) return;
 
-  Object.keys(rawGlob)
-    .sort(collator.compare)
-    .forEach((fullPath) => {
-      if (fullPath.includes('charo_yug_sahebji.webp')) return;
+        const matchedCat = EIGHT_SACRED_CATEGORIES.find((cat) =>
+          fullPath.includes(`/public/images/${cat.folder}/`)
+        );
+        if (!matchedCat) return;
 
-      const matchedCat = EIGHT_SACRED_CATEGORIES.find((cat) =>
-        fullPath.includes(`/public/images/${cat.folder}/`)
-      );
-      if (!matchedCat) return;
+        const fileName = fullPath.split('/').pop() || '';
+        const localizedTitles = buildLocalizedTitles(fileName, matchedCat.id);
+        const protectSwaroop =
+          matchedCat.id === 'satguru' ||
+          matchedCat.id === 'anami_brahmand' ||
+          matchedCat.id === 'lok';
 
-      const fileName = fullPath.split('/').pop() || '';
-      const localizedTitles = buildLocalizedTitles(fileName, matchedCat.id);
-      const protectSwaroop =
-        matchedCat.id === 'satguru' ||
-        matchedCat.id === 'anami_brahmand' ||
-        matchedCat.id === 'lok';
-
-      items.push({
-        id: `${matchedCat.id}_${fileName}`,
-        category: matchedCat.id,
-        title: localizedTitles.hi,
-        localizedTitles,
-        imgSrc: fullPath.replace(/^\/public/, ''),
-        protectSwaroop,
-        hasBakedMantra: protectSwaroop || BAKED_MANTRA_RE.test(fileName),
+        items.push({
+          id: `${matchedCat.id}_${fileName}`,
+          category: matchedCat.id,
+          title: localizedTitles.hi,
+          localizedTitles,
+          imgSrc: fullPath.replace(/^\/public/, ''),
+          protectSwaroop,
+          hasBakedMantra: protectSwaroop || BAKED_MANTRA_RE.test(fileName),
+        });
       });
-    });
+  } catch {
+    return [];
+  }
 
   return items;
 }

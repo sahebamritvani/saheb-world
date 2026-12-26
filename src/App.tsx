@@ -5,19 +5,64 @@
  */
 
 import React, { useState, useEffect, useMemo, Suspense, lazy } from 'react';
+
+const CHUNK_RELOAD_KEY = 'sahebworld_chunk_retry_once';
+const CHUNK_RELOAD_COOLDOWN_MS = 15000;
+
+function isChunkLoadError(err: unknown): boolean {
+  const msg = err instanceof Error ? err.message : String(err ?? '');
+  return /Failed to fetch dynamically imported module|Importing a module script failed|Outdated Optimize Dep|Loading chunk|error loading dynamically imported module/i.test(msg);
+}
+
+function lazyWithRetry<T extends React.ComponentType<any>>(
+  factory: () => Promise<{ default: T }>
+): React.LazyExoticComponent<T> {
+  return lazy(async () => {
+    try {
+      const mod = await factory();
+      if (typeof window !== 'undefined') {
+        try {
+          window.sessionStorage.removeItem(CHUNK_RELOAD_KEY);
+        } catch {
+          // ignore storage errors
+        }
+      }
+      return mod;
+    } catch (firstErr) {
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      try {
+        return await factory();
+      } catch (secondErr) {
+        if (typeof window !== 'undefined' && isChunkLoadError(secondErr ?? firstErr)) {
+          try {
+            const last = Number(window.sessionStorage.getItem(CHUNK_RELOAD_KEY) || '0');
+            if (!last || Date.now() - last > CHUNK_RELOAD_COOLDOWN_MS) {
+              window.sessionStorage.setItem(CHUNK_RELOAD_KEY, String(Date.now()));
+              window.location.reload();
+              return new Promise<{ default: T }>(() => {});
+            }
+          } catch {
+            // ignore storage errors and fall through to ErrorBoundary
+          }
+        }
+        throw secondErr;
+      }
+    }
+  });
+}
 import { SpiritualThemeProvider, useAppTheme, SAHAJ_CORE_VIEWS } from './theme/ThemeContext';
 import { LanguageProvider, useLanguage, getScriptDirection } from './context/LanguageContext';
 import { Layout } from './components/Layout';
 import { DailyPawanSakhi } from './components/DailyPawanSakhi';
 import { SacredLoader } from './components/SacredLoader';
-const RosePetalShower = lazy(() => import('./components/RosePetalShower').then((m) => ({ default: m.RosePetalShower })));
-const SettingsModal = lazy(() => import('./components/SettingsModal').then((m) => ({ default: m.SettingsModal })));
+const RosePetalShower = lazyWithRetry(() => import('./components/RosePetalShower').then((m) => ({ default: m.RosePetalShower })));
+const SettingsModal = lazyWithRetry(() => import('./components/SettingsModal').then((m) => ({ default: m.SettingsModal })));
 import type { SettingsTabId } from './components/SettingsModal';
 import { SplashScreen } from './components/SplashScreen';
 import { NetworkStatusIndicator } from './components/NetworkStatusIndicator';
 import { SacredMaryadaModal } from './components/SacredMaryadaModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
-const AdminDataInjector = lazy(() => import('./components/AdminDataInjector').then((m) => ({ default: m.AdminDataInjector })));
+const AdminDataInjector = lazyWithRetry(() => import('./components/AdminDataInjector').then((m) => ({ default: m.AdminDataInjector })));
 import {
   ADMIN_SLOTS_UPDATED_EVENT,
   CONSOLIDATED_INJECTED_STORAGE_KEY,
@@ -34,72 +79,72 @@ import { isAdminAuthenticated, isAdminInjectorBuildEnabled } from './services/ad
 
 const GlobalSahebBadgeReplacer: React.FC<{ language: string }> = () => null;
 
-const SwadhyayReader = lazy(() => import('./components/SwadhyayReader').then(m => ({ default: m.SwadhyayReader })));
-const AkhandPath = lazy(() => import('./components/AkhandPath').then(m => ({ default: m.AkhandPath })));
-const MasterGranthLibrary = lazy(() => import('./components/MasterGranthLibrary').then(m => ({ default: m.MasterGranthLibrary })));
-const NitnemGutkaReader = lazy(() => import('./components/NitnemGutkaReader').then(m => ({ default: m.NitnemGutkaReader })));
-const SpiritualDiary = lazy(() => import('./components/SpiritualDiary').then(m => ({ default: m.SpiritualDiary })));
-const SpiritualCalendar = lazy(() => import('./components/SpiritualCalendar').then(m => ({ default: m.SpiritualCalendar })));
-const MantraTracker = lazy(() => import('./components/MantraTracker').then(m => ({ default: m.MantraTracker })));
-const AudioLibrary = lazy(() => import('./components/AudioLibrary').then(m => ({ default: m.AudioLibrary })));
-const UniverseMap = lazy(() => import('./components/UniverseMap').then(m => ({ default: m.UniverseMap })));
-const AatmaBhushanModule = lazy(() => import('./components/AatmaBhushanModule').then(m => ({ default: m.AatmaBhushanModule })));
-const KabirParichayFourYugas = lazy(() => import('./components/KabirParichayFourYugas').then(m => ({ default: m.KabirParichayFourYugas })));
-const DeepSearch = lazy(() => import('./components/DeepSearch').then(m => ({ default: m.DeepSearch })));
-const MeditationTimer = lazy(() => import('./components/MeditationTimer').then(m => ({ default: m.MeditationTimer })));
-const CommunityBoard = lazy(() => import('./components/CommunityBoard').then(m => ({ default: m.CommunityBoard })));
-const AppHealthDiagnostic = lazy(() => import('./components/AppHealthDiagnostic').then(m => ({ default: m.AppHealthDiagnostic })));
-const SatyanaamDhunPlayer = lazy(() => import('./components/SatyanaamDhunPlayer').then(m => ({ default: m.SatyanaamDhunPlayer })));
-const SatyaNaamMahaMargdarshika = lazy(() => import('./components/SatyaNaamMahaMargdarshika').then(m => ({ default: m.SatyaNaamMahaMargdarshika })));
-const SacredAshrams = lazy(() => import('./components/SacredAshrams').then(m => ({ default: m.SacredAshrams })));
-const AutoCorrectTool = lazy(() => import('./components/AutoCorrectTool').then(m => ({ default: m.AutoCorrectTool })));
-const UlatvasiQuiz = lazy(() => import('./components/UlatvasiQuiz').then(m => ({ default: m.UlatvasiQuiz })));
-const UlatvasiLibrary = lazy(() => import('./components/UlatvasiLibrary').then(m => ({ default: m.UlatvasiLibrary })));
-const DainikChintan = lazy(() => import('./components/DainikChintan').then(m => ({ default: m.DainikChintan })));
-const GuruJiDasSutraView = lazy(() => import('./components/GuruJiDasSutraView').then(m => ({ default: m.GuruJiDasSutraView })));
-const DiscourseEngine = lazy(() => import('./components/DiscourseEngine').then(m => ({ default: m.DiscourseEngine })));
-const DivineGuidance = lazy(() => import('./components/DivineGuidance').then(m => ({ default: m.DivineGuidance })));
-const SpiritualDiscipline = lazy(() => import('./components/SpiritualDiscipline').then(m => ({ default: m.SpiritualDiscipline })));
-const SacredLeelas = lazy(() => import('./components/SacredLeelas').then(m => ({ default: m.SacredLeelas })));
-const AartiSanctuary = lazy(() => import('./components/AartiSanctuary').then(m => ({ default: m.AartiSanctuary })));
-const ShabdKosha = lazy(() => import('./components/ShabdKosha').then(m => ({ default: m.ShabdKosha })));
-const SatsangVideoLibrary = lazy(() => import('./components/SatsangVideoLibrary').then(m => ({ default: m.SatsangVideoLibrary })));
-const DailySadhanaGoal = lazy(() => import('./components/DailySadhanaGoal').then(m => ({ default: m.DailySadhanaGoal })));
-const SpiritualGrowthDashboard = lazy(() => import('./components/SpiritualGrowthDashboard').then(m => ({ default: m.SpiritualGrowthDashboard })));
-const BhajanRepository = lazy(() => import('./components/BhajanRepository').then(m => ({ default: m.BhajanRepository })));
-const DamakhedaGranthIndexView = lazy(() => import('./components/DamakhedaGranthIndexView').then(m => ({ default: m.DamakhedaGranthIndexView })));
-const AcharyaParampara = lazy(() => import('./components/AcharyaParampara').then(m => ({ default: m.AcharyaParampara })));
-const DivineDarshanModule = lazy(() => import('./components/DivineDarshanModule').then(m => ({ default: m.DivineDarshanModule })));
-const SggsKabirBaniEngine = lazy(() => import('./components/SggsKabirBaniEngine').then(m => ({ default: m.SggsKabirBaniEngine })));
-const NatureWallpaperEngine = lazy(() => import('./components/NatureWallpaperEngine').then(m => ({ default: m.NatureWallpaperEngine })));
-const DailyHukamnamaView = lazy(() => import('./components/DailyHukamnamaView').then(m => ({ default: m.DailyHukamnamaView })));
-const ChetawaniSaarang = lazy(() => import('./components/ChetawaniSaarang').then(m => ({ default: m.ChetawaniSaarang })));
-const DohaMemoryTrainer = lazy(() => import('./components/DohaMemoryTrainer').then(m => ({ default: m.DohaMemoryTrainer })));
-const MoolSiddhantModule = lazy(() => import('./components/MoolSiddhantModule').then(m => ({ default: m.MoolSiddhantModule })));
-const KabirVaniCardMaker = lazy(() => import('./components/KabirVaniCardMaker').then(m => ({ default: m.KabirVaniCardMaker })));
-const SatvikSankalpTracker = lazy(() => import('./components/SatvikSankalpTracker').then(m => ({ default: m.SatvikSankalpTracker })));
-const KabirGyanQuiz = lazy(() => import('./components/KabirGyanQuiz').then(m => ({ default: m.KabirGyanQuiz })));
-const RehatnamaView = lazy(() => import('./components/RehatnamaView').then(m => ({ default: m.RehatnamaView })));
-const SatyanaamPanaceaView = lazy(() => import('./components/SatyanaamPanaceaView').then(m => ({ default: m.SatyanaamPanaceaView })));
-const AmritvaniSangrahView = lazy(() => import('./components/AmritvaniSangrahView').then(m => ({ default: m.AmritvaniSangrahView })));
-const DivyaDarshanGalleryView = lazy(() => import('./components/DivyaDarshanGalleryView').then(m => ({ default: m.DivyaDarshanGalleryView })));
-const KabirSanskarsAndBaalVatikaView = lazy(() => import('./components/KabirSanskarsAndBaalVatikaView').then(m => ({ default: m.KabirSanskarsAndBaalVatikaView })));
-const ChoukaAartiMangalView = lazy(() => import('./components/ChoukaAartiMangalView').then(m => ({ default: m.ChoukaAartiMangalView })));
-const ShankaSamadhanView = lazy(() => import('./components/ShankaSamadhanView').then(m => ({ default: m.ShankaSamadhanView })));
-const SantoShabdaiBhajanBooklet = lazy(() => import('./components/SantoShabdaiBhajanBooklet').then(m => ({ default: m.SantoShabdaiBhajanBooklet })));
-const SakhiMemorizationDiary = lazy(() => import('./components/SakhiMemorizationDiary').then(m => ({ default: m.SakhiMemorizationDiary })));
-const AkhandRadioPlayer = lazy(() => import('./components/AkhandRadioPlayer').then(m => ({ default: m.AkhandRadioPlayer })));
-const PrashnaChakraGuidance = lazy(() => import('./components/PrashnaChakraGuidance').then(m => ({ default: m.PrashnaChakraGuidance })));
-const SattvicDietGuide = lazy(() => import('./components/SattvicDietGuide').then(m => ({ default: m.SattvicDietGuide })));
-const AjapaJaapPacer = lazy(() => import('./components/AjapaJaapPacer').then(m => ({ default: m.AjapaJaapPacer })));
-const SevaDashanshLedger = lazy(() => import('./components/SevaDashanshLedger').then(m => ({ default: m.SevaDashanshLedger })));
-const FamilySatsangChecklist = lazy(() => import('./components/FamilySatsangChecklist').then(m => ({ default: m.FamilySatsangChecklist })));
-const KabirPanthCalendar = lazy(() => import('./components/KabirPanthCalendar').then(m => ({ default: m.KabirPanthCalendar })));
-const VairagyaChetawaniReader = lazy(() => import('./components/VairagyaChetawaniReader').then(m => ({ default: m.VairagyaChetawaniReader })));
-const ChaukaAartiStepGuide = lazy(() => import('./components/ChaukaAartiStepGuide').then(m => ({ default: m.ChaukaAartiStepGuide })));
-const DisciplesAndSaintsLives = lazy(() => import('./components/DisciplesAndSaintsLives').then(m => ({ default: m.DisciplesAndSaintsLives })));
-const InnerPeaceRemedyView = lazy(() => import('./components/InnerPeaceRemedyView').then(m => ({ default: m.InnerPeaceRemedyView })));
-const NityaKarmaSumiranbodhView = lazy(() => import('./components/NityaKarmaSumiranbodhView').then(m => ({ default: m.NityaKarmaSumiranbodhView })));
+const SwadhyayReader = lazyWithRetry(() => import('./components/SwadhyayReader').then(m => ({ default: m.SwadhyayReader })));
+const AkhandPath = lazyWithRetry(() => import('./components/AkhandPath').then(m => ({ default: m.AkhandPath })));
+const MasterGranthLibrary = lazyWithRetry(() => import('./components/MasterGranthLibrary').then(m => ({ default: m.MasterGranthLibrary })));
+const NitnemGutkaReader = lazyWithRetry(() => import('./components/NitnemGutkaReader').then(m => ({ default: m.NitnemGutkaReader })));
+const SpiritualDiary = lazyWithRetry(() => import('./components/SpiritualDiary').then(m => ({ default: m.SpiritualDiary })));
+const SpiritualCalendar = lazyWithRetry(() => import('./components/SpiritualCalendar').then(m => ({ default: m.SpiritualCalendar })));
+const MantraTracker = lazyWithRetry(() => import('./components/MantraTracker').then(m => ({ default: m.MantraTracker })));
+const AudioLibrary = lazyWithRetry(() => import('./components/AudioLibrary').then(m => ({ default: m.AudioLibrary })));
+const UniverseMap = lazyWithRetry(() => import('./components/UniverseMap').then(m => ({ default: m.UniverseMap })));
+const AatmaBhushanModule = lazyWithRetry(() => import('./components/AatmaBhushanModule').then(m => ({ default: m.AatmaBhushanModule })));
+const KabirParichayFourYugas = lazyWithRetry(() => import('./components/KabirParichayFourYugas').then(m => ({ default: m.KabirParichayFourYugas })));
+const DeepSearch = lazyWithRetry(() => import('./components/DeepSearch').then(m => ({ default: m.DeepSearch })));
+const MeditationTimer = lazyWithRetry(() => import('./components/MeditationTimer').then(m => ({ default: m.MeditationTimer })));
+const CommunityBoard = lazyWithRetry(() => import('./components/CommunityBoard').then(m => ({ default: m.CommunityBoard })));
+const AppHealthDiagnostic = lazyWithRetry(() => import('./components/AppHealthDiagnostic').then(m => ({ default: m.AppHealthDiagnostic })));
+const SatyanaamDhunPlayer = lazyWithRetry(() => import('./components/SatyanaamDhunPlayer').then(m => ({ default: m.SatyanaamDhunPlayer })));
+const SatyaNaamMahaMargdarshika = lazyWithRetry(() => import('./components/SatyaNaamMahaMargdarshika').then(m => ({ default: m.SatyaNaamMahaMargdarshika })));
+const SacredAshrams = lazyWithRetry(() => import('./components/SacredAshrams').then(m => ({ default: m.SacredAshrams })));
+const AutoCorrectTool = lazyWithRetry(() => import('./components/AutoCorrectTool').then(m => ({ default: m.AutoCorrectTool })));
+const UlatvasiQuiz = lazyWithRetry(() => import('./components/UlatvasiQuiz').then(m => ({ default: m.UlatvasiQuiz })));
+const UlatvasiLibrary = lazyWithRetry(() => import('./components/UlatvasiLibrary').then(m => ({ default: m.UlatvasiLibrary })));
+const DainikChintan = lazyWithRetry(() => import('./components/DainikChintan').then(m => ({ default: m.DainikChintan })));
+const GuruJiDasSutraView = lazyWithRetry(() => import('./components/GuruJiDasSutraView').then(m => ({ default: m.GuruJiDasSutraView })));
+const DiscourseEngine = lazyWithRetry(() => import('./components/DiscourseEngine').then(m => ({ default: m.DiscourseEngine })));
+const DivineGuidance = lazyWithRetry(() => import('./components/DivineGuidance').then(m => ({ default: m.DivineGuidance })));
+const SpiritualDiscipline = lazyWithRetry(() => import('./components/SpiritualDiscipline').then(m => ({ default: m.SpiritualDiscipline })));
+const SacredLeelas = lazyWithRetry(() => import('./components/SacredLeelas').then(m => ({ default: m.SacredLeelas })));
+const AartiSanctuary = lazyWithRetry(() => import('./components/AartiSanctuary').then(m => ({ default: m.AartiSanctuary })));
+const ShabdKosha = lazyWithRetry(() => import('./components/ShabdKosha').then(m => ({ default: m.ShabdKosha })));
+const SatsangVideoLibrary = lazyWithRetry(() => import('./components/SatsangVideoLibrary').then(m => ({ default: m.SatsangVideoLibrary })));
+const DailySadhanaGoal = lazyWithRetry(() => import('./components/DailySadhanaGoal').then(m => ({ default: m.DailySadhanaGoal })));
+const SpiritualGrowthDashboard = lazyWithRetry(() => import('./components/SpiritualGrowthDashboard').then(m => ({ default: m.SpiritualGrowthDashboard })));
+const BhajanRepository = lazyWithRetry(() => import('./components/BhajanRepository').then(m => ({ default: m.BhajanRepository })));
+const DamakhedaGranthIndexView = lazyWithRetry(() => import('./components/DamakhedaGranthIndexView').then(m => ({ default: m.DamakhedaGranthIndexView })));
+const AcharyaParampara = lazyWithRetry(() => import('./components/AcharyaParampara').then(m => ({ default: m.AcharyaParampara })));
+const DivineDarshanModule = lazyWithRetry(() => import('./components/DivineDarshanModule').then(m => ({ default: m.DivineDarshanModule })));
+const SggsKabirBaniEngine = lazyWithRetry(() => import('./components/SggsKabirBaniEngine').then(m => ({ default: m.SggsKabirBaniEngine })));
+const NatureWallpaperEngine = lazyWithRetry(() => import('./components/NatureWallpaperEngine').then(m => ({ default: m.NatureWallpaperEngine })));
+const DailyHukamnamaView = lazyWithRetry(() => import('./components/DailyHukamnamaView').then(m => ({ default: m.DailyHukamnamaView })));
+const ChetawaniSaarang = lazyWithRetry(() => import('./components/ChetawaniSaarang').then(m => ({ default: m.ChetawaniSaarang })));
+const DohaMemoryTrainer = lazyWithRetry(() => import('./components/DohaMemoryTrainer').then(m => ({ default: m.DohaMemoryTrainer })));
+const MoolSiddhantModule = lazyWithRetry(() => import('./components/MoolSiddhantModule').then(m => ({ default: m.MoolSiddhantModule })));
+const KabirVaniCardMaker = lazyWithRetry(() => import('./components/KabirVaniCardMaker').then(m => ({ default: m.KabirVaniCardMaker })));
+const SatvikSankalpTracker = lazyWithRetry(() => import('./components/SatvikSankalpTracker').then(m => ({ default: m.SatvikSankalpTracker })));
+const KabirGyanQuiz = lazyWithRetry(() => import('./components/KabirGyanQuiz').then(m => ({ default: m.KabirGyanQuiz })));
+const RehatnamaView = lazyWithRetry(() => import('./components/RehatnamaView').then(m => ({ default: m.RehatnamaView })));
+const SatyanaamPanaceaView = lazyWithRetry(() => import('./components/SatyanaamPanaceaView').then(m => ({ default: m.SatyanaamPanaceaView })));
+const AmritvaniSangrahView = lazyWithRetry(() => import('./components/AmritvaniSangrahView').then(m => ({ default: m.AmritvaniSangrahView })));
+const DivyaDarshanGalleryView = lazyWithRetry(() => import('./components/DivyaDarshanGalleryView').then(m => ({ default: m.DivyaDarshanGalleryView })));
+const KabirSanskarsAndBaalVatikaView = lazyWithRetry(() => import('./components/KabirSanskarsAndBaalVatikaView').then(m => ({ default: m.KabirSanskarsAndBaalVatikaView })));
+const ChoukaAartiMangalView = lazyWithRetry(() => import('./components/ChoukaAartiMangalView').then(m => ({ default: m.ChoukaAartiMangalView })));
+const ShankaSamadhanView = lazyWithRetry(() => import('./components/ShankaSamadhanView').then(m => ({ default: m.ShankaSamadhanView })));
+const SantoShabdaiBhajanBooklet = lazyWithRetry(() => import('./components/SantoShabdaiBhajanBooklet').then(m => ({ default: m.SantoShabdaiBhajanBooklet })));
+const SakhiMemorizationDiary = lazyWithRetry(() => import('./components/SakhiMemorizationDiary').then(m => ({ default: m.SakhiMemorizationDiary })));
+const AkhandRadioPlayer = lazyWithRetry(() => import('./components/AkhandRadioPlayer').then(m => ({ default: m.AkhandRadioPlayer })));
+const PrashnaChakraGuidance = lazyWithRetry(() => import('./components/PrashnaChakraGuidance').then(m => ({ default: m.PrashnaChakraGuidance })));
+const SattvicDietGuide = lazyWithRetry(() => import('./components/SattvicDietGuide').then(m => ({ default: m.SattvicDietGuide })));
+const AjapaJaapPacer = lazyWithRetry(() => import('./components/AjapaJaapPacer').then(m => ({ default: m.AjapaJaapPacer })));
+const SevaDashanshLedger = lazyWithRetry(() => import('./components/SevaDashanshLedger').then(m => ({ default: m.SevaDashanshLedger })));
+const FamilySatsangChecklist = lazyWithRetry(() => import('./components/FamilySatsangChecklist').then(m => ({ default: m.FamilySatsangChecklist })));
+const KabirPanthCalendar = lazyWithRetry(() => import('./components/KabirPanthCalendar').then(m => ({ default: m.KabirPanthCalendar })));
+const VairagyaChetawaniReader = lazyWithRetry(() => import('./components/VairagyaChetawaniReader').then(m => ({ default: m.VairagyaChetawaniReader })));
+const ChaukaAartiStepGuide = lazyWithRetry(() => import('./components/ChaukaAartiStepGuide').then(m => ({ default: m.ChaukaAartiStepGuide })));
+const DisciplesAndSaintsLives = lazyWithRetry(() => import('./components/DisciplesAndSaintsLives').then(m => ({ default: m.DisciplesAndSaintsLives })));
+const InnerPeaceRemedyView = lazyWithRetry(() => import('./components/InnerPeaceRemedyView').then(m => ({ default: m.InnerPeaceRemedyView })));
+const NityaKarmaSumiranbodhView = lazyWithRetry(() => import('./components/NityaKarmaSumiranbodhView').then(m => ({ default: m.NityaKarmaSumiranbodhView })));
 import { MasterFeatureCardLayout } from './components/MasterFeatureCardLayout';
 import { getStarterDailySakhi, loadFullSakhisModule } from './data/sakhiStarterData';
 import { ALL_DASHBOARD_CARDS } from './data/dashboardCardsCatalog';

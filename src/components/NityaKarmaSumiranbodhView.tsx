@@ -379,9 +379,6 @@ export const NityaKarmaSumiranbodhView: React.FC<NityaKarmaSumiranbodhViewProps>
           }}
           className="p-4 sm:p-5 rounded-2xl border-2 text-center space-y-2"
         >
-          <p className="text-xs font-serif font-bold text-amber-800 dark:text-amber-300">
-            ॥ सत्यनाम ॥
-          </p>
           <p
             style={{ color: isDarkMode ? '#FEF3C7' : '#5C1B1B' }}
             className="text-base sm:text-lg font-black font-serif whitespace-pre-line leading-relaxed"

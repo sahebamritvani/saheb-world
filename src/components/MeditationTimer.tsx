@@ -94,20 +94,29 @@ export const MeditationTimer: React.FC<MeditationTimerProps> = ({ language, onOp
   }, []);
 
   const startAudio = () => {
+    if (typeof window === 'undefined') return;
     if (!audioCtxRef.current) {
-      const AudioContextClass = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      audioCtxRef.current = new AudioContextClass();
-      masterGainRef.current = audioCtxRef.current.createGain();
-      masterGainRef.current.connect(audioCtxRef.current.destination);
+      try {
+        const AudioContextClass =
+          window.AudioContext ||
+          (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+        if (!AudioContextClass) return;
+        audioCtxRef.current = new AudioContextClass();
+        masterGainRef.current = audioCtxRef.current.createGain();
+        masterGainRef.current.connect(audioCtxRef.current.destination);
+      } catch {
+        return;
+      }
     }
     if (audioCtxRef.current.state === 'suspended') {
       audioCtxRef.current.resume().catch(() => {});
     }
-    
+
     const ctx = audioCtxRef.current;
-    const gain = masterGainRef.current!;
+    const gain = masterGainRef.current;
+    if (!ctx || !gain) return;
     gain.gain.setValueAtTime(volume, ctx.currentTime);
-    
+
     stopAudio();
 
     if (selectedSound === 'none') return;
@@ -534,7 +543,7 @@ export const MeditationTimer: React.FC<MeditationTimerProps> = ({ language, onOp
  </div>
 
       {/* CELEBRATORY MILESTONE MODAL */}
-      {typeof document !== 'undefined' && createPortal(
+      {typeof document !== 'undefined' && document.body && createPortal(
  <>
  <AnimatePresence>
         {showMilestoneModal && (

@@ -36,21 +36,39 @@ export const MantraTracker: React.FC<MantraTrackerProps> = ({ language: propLang
 
   // Load saved data
   useEffect(() => {
-    const savedCount = localStorage.getItem('sahebworld_mantra_total');
-    const savedSessions = localStorage.getItem('sahebworld_mantra_sessions');
-    const savedGoal = localStorage.getItem('sahebworld_mantra_goal');
-    const savedBeads = localStorage.getItem('sahebworld_mantra_beads');
+    try {
+      if (typeof window === 'undefined' || !window.localStorage) return;
+      const savedCount = localStorage.getItem('sahebworld_mantra_total');
+      const savedSessions = localStorage.getItem('sahebworld_mantra_sessions');
+      const savedGoal = localStorage.getItem('sahebworld_mantra_goal');
+      const savedBeads = localStorage.getItem('sahebworld_mantra_beads');
 
-    if (savedCount) setTotalMalas(parseInt(savedCount));
-    if (savedSessions) setSessions(JSON.parse(savedSessions));
-    if (savedGoal) setDailyGoal(parseInt(savedGoal));
-    if (savedBeads) setBeadProgress(parseInt(savedBeads));
+      if (savedCount) {
+        const parsedCount = parseInt(savedCount, 10);
+        if (Number.isFinite(parsedCount)) setTotalMalas(parsedCount);
+      }
+      if (savedSessions) {
+        const parsedSessions = JSON.parse(savedSessions);
+        if (Array.isArray(parsedSessions)) setSessions(parsedSessions);
+      }
+      if (savedGoal) {
+        const parsedGoal = parseInt(savedGoal, 10);
+        if (Number.isFinite(parsedGoal)) setDailyGoal(parsedGoal);
+      }
+      if (savedBeads) {
+        const parsedBeads = parseInt(savedBeads, 10);
+        if (Number.isFinite(parsedBeads)) setBeadProgress(parsedBeads);
+      }
+    } catch {}
   }, []);
 
   const saveToStorage = (count: number, sess: MantraSession[], beads: number) => {
-    localStorage.setItem('sahebworld_mantra_total', String(count));
-    localStorage.setItem('sahebworld_mantra_sessions', JSON.stringify(sess));
-    localStorage.setItem('sahebworld_mantra_beads', String(beads));
+    try {
+      if (typeof window === 'undefined' || !window.localStorage) return;
+      localStorage.setItem('sahebworld_mantra_total', String(count));
+      localStorage.setItem('sahebworld_mantra_sessions', JSON.stringify(sess));
+      localStorage.setItem('sahebworld_mantra_beads', String(beads));
+    } catch {}
   };
 
   const handleIncrementBead = () => {
@@ -344,7 +362,7 @@ export const MantraTracker: React.FC<MantraTrackerProps> = ({ language: propLang
  </div>
 
       {/* Dedicated Spiritual Preferences & Nitya Vani Settings Modal */}
-      {typeof document !== 'undefined' && createPortal(
+      {typeof document !== 'undefined' && document.body && createPortal(
  <>
  <AnimatePresence>
         {showSpiritualPrefsModal && (

@@ -710,15 +710,15 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
  <span>
               {imageFitMode === 'cover'
                 ? language === 'pb'
-                  ? 'ਪੂਰਾ ਫ੍ਰੇਮ (Cover)'
+                  ? 'ਪੂਰਾ ਫ੍ਰੇਮ'
                   : language === 'en'
                   ? 'Fill Frame: Cover'
-                  : 'पूरा फ्रेम भरें (Cover)'
+                  : 'पूरा फ्रेम भरें'
                 : language === 'pb'
-                ? 'ਪੂਰਾ ਚਿੱਤਰ (Contain)'
+                ? 'ਪੂਰਾ ਚਿੱਤਰ'
                 : language === 'en'
                 ? 'Full Image: Contain'
-                : 'पूरा चित्र (Contain)'}
+                : 'पूरा चित्र'}
  </span>
  </button>
 
@@ -1072,15 +1072,15 @@ export const DivyaDarshanTeerthGalleryView: React.FC<TeerthGalleryViewProps> = (
  <span>
                       {imageFitMode === 'cover'
                         ? language === 'pb'
-                          ? 'ਪੂਰਾ ਫ੍ਰੇਮ (Cover)'
+                          ? 'ਪੂਰਾ ਫ੍ਰੇਮ'
                           : language === 'en'
                           ? 'Fill Frame: Cover'
-                          : 'पूरा फ्रेम भरें (Cover)'
+                          : 'पूरा फ्रेम भरें'
                         : language === 'pb'
-                        ? 'ਪੂਰਾ ਚਿੱਤਰ (Contain)'
+                        ? 'ਪੂਰਾ ਚਿੱਤਰ'
                         : language === 'en'
                         ? 'Full Image: Contain'
-                        : 'पूरा चित्र (Contain)'}
+                        : 'पूरा चित्र'}
  </span>
  </button>
 

@@ -431,7 +431,8 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
   const [readingHistory, setReadingHistory] = useState<ReadingHistoryItem[]>(() => {
     try {
       const saved = localStorage.getItem('sahebworld_reading_history');
-      return saved ? JSON.parse(saved) : [];
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed.filter((item) => item && typeof item === 'object') : [];
     } catch (e) {
       return [];
     }
@@ -1052,9 +1053,10 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
     };
 
     const handleAutoScrollSpeed = (e: Event) => {
-      const speed = (e as CustomEvent).detail?.speed;
-      if (speed !== undefined) {
-        setAutoScrollSpeed(speed);
+      const detail = (e as CustomEvent).detail;
+      if (detail?.fromContext) return;
+      if (detail?.speed !== undefined) {
+        setAutoScrollSpeed(detail.speed);
       }
     };
 
@@ -4279,7 +4281,9 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
                                 #{idx + 1}
  </span>
  <span className="text-xs font-serif font-black text-amber-700 dark:text-amber-300 truncate">
-                                {item.granthTitle[language] || item.granthTitle.hi}
+                                {typeof item?.granthTitle === 'string'
+                                  ? item.granthTitle
+                                  : item?.granthTitle?.[language] || item?.granthTitle?.hi || ''}
  </span>
                               {isCurrent && (
  <span className="px-2 py-0.5 rounded-full text-[0.625rem] font-bold bg-green-600 text-white shrink-0">
@@ -4289,7 +4293,9 @@ export const MasterGranthLibrary: React.FC<MasterGranthLibraryProps> = ({
  </div>
 
  <h5 className="font-serif font-bold text-xs sm:text-sm text-amber-900 dark:text-amber-100 truncate">
-                              📖 {item.chapterTitle[language] || item.chapterTitle.hi}
+                              📖 {typeof item?.chapterTitle === 'string'
+                                ? item.chapterTitle
+                                : item?.chapterTitle?.[language] || item?.chapterTitle?.hi || ''}
  </h5>
 
  <span className="text-[0.625rem] font-mono opacity-60 block">

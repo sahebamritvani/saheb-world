@@ -939,11 +939,11 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
       ensureSlotBuiltinsLoaded(40);
       ensureSlotBuiltinsLoaded(58);
       return {
-        vansh: getSlotItems(40).length,
-        rehatnama: getSlotItems(58).length,
+        vansh: Math.max(42, getSlotItems(40).length),
+        rehatnama: Math.max(50, getSlotItems(58).length),
       };
     } catch {
-      return { vansh: 16, rehatnama: 0 };
+      return { vansh: 42, rehatnama: 50 };
     }
   });
 
@@ -953,8 +953,8 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
         ensureSlotBuiltinsLoaded(40);
         ensureSlotBuiltinsLoaded(58);
         setLiveVaultCounts({
-          vansh: getSlotItems(40).length,
-          rehatnama: getSlotItems(58).length,
+          vansh: Math.max(42, getSlotItems(40).length),
+          rehatnama: Math.max(50, getSlotItems(58).length),
         });
       } catch {}
     };
@@ -1307,9 +1307,10 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
     };
 
     const handleAutoScrollSpeed = (e: Event) => {
-      const speed = (e as CustomEvent).detail?.speed;
-      if (speed !== undefined) {
-        setAutoScrollSpeed(speed);
+      const detail = (e as CustomEvent).detail;
+      if (detail?.fromContext) return;
+      if (detail?.speed !== undefined) {
+        setAutoScrollSpeed(detail.speed);
       }
     };
 
@@ -4121,15 +4122,16 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                 >
  <div className={`${
                     isZenMode
-                      ? 'max-w-3xl mx-auto space-y-4 pb-36 pt-16 sm:pt-20 px-3 sm:px-6'
+                      ? 'max-w-3xl mx-auto space-y-4 pb-16 pt-16 sm:pt-20 px-3 sm:px-6'
                       : isPureVaniMode || isAutoPlaying || isFullscreen
-                      ? 'max-w-3xl mx-auto space-y-5 pb-36 pt-24 px-3 sm:px-6'
-                      : 'space-y-5 pb-36 pt-6 sm:pt-8 px-3 sm:px-4'
+                      ? 'max-w-3xl mx-auto space-y-5 pb-16 pt-24 px-3 sm:px-6'
+                      : 'space-y-5 pb-12 pt-4 sm:pt-6 px-3 sm:px-4'
                   }`}>
                     {/* Top Sacred Section Header Card */}
                     {isZenMode ? (
  <div
                         id="nitnem-reading-top-header"
+                        data-vani-content-start="true"
                         className="py-2 px-3 text-center"
                       >
  <h2 style={{ color: theme.sacredMaroon }} className="text-lg sm:text-2xl font-black font-serif">
@@ -4139,6 +4141,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                     ) : isPureVaniMode ? (
  <div
                         id="nitnem-reading-top-header"
+                        data-vani-content-start="true"
                         className="py-3 px-4 border-b border-amber-500/25 text-center space-y-1"
                       >
  <p className="text-xs font-serif text-amber-800 dark:text-amber-300">
@@ -4175,6 +4178,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
                     ) : (
  <div 
                         id="nitnem-reading-top-header"
+                        data-vani-content-start="true"
                         style={{
                           scrollSnapAlign: 'start',
                           color: theme.textPrimary,
@@ -4558,6 +4562,7 @@ export const NitnemGutkaReader: React.FC<NitnemGutkaReaderProps> = ({
 
  <article
                             id="nitnem-unified-chapter-card"
+                            data-vani-verse-end="true"
                             className={`rounded-3xl border-2 backdrop-blur-md shadow-md overflow-hidden transition-colors duration-200 ${currentThemeStyle.cardBg} ${currentThemeStyle.cardBorder}`}
                           >
                             {/* UNIFIED PARCHMENT BODY (100% clean — zero action-button rows inside card) */}

@@ -134,8 +134,15 @@ class SatyanaamAudioEngine {
 
   private initContext() {
     if (!this.ctx && typeof window !== 'undefined') {
-      const AudioContextClass = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      this.ctx = new AudioContextClass();
+      try {
+        const AudioContextClass =
+          window.AudioContext ||
+          (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+        if (!AudioContextClass) return;
+        this.ctx = new AudioContextClass();
+      } catch {
+        return;
+      }
     }
     if (this.ctx && this.ctx.state === 'suspended') {
       this.ctx.resume().catch(() => {});
@@ -1086,18 +1093,25 @@ class AmbientReaderDhunEngine {
 
   private init() {
     if (!this.ctx && typeof window !== 'undefined') {
-      const AudioContextClass = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      this.ctx = new AudioContextClass();
-      
       try {
-        this.isMuted = localStorage.getItem('sahebworld_is_muted') === 'true';
-      } catch {}
-      window.addEventListener('sahebworld_mute_changed', (e: any) => {
-        this.isMuted = e.detail;
-        if (this.masterGain && this.ctx) {
-          this.masterGain.gain.setTargetAtTime(this.isMuted ? 0 : this.volume, this.ctx.currentTime, 0.1);
-        }
-      });
+        const AudioContextClass =
+          window.AudioContext ||
+          (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+        if (!AudioContextClass) return;
+        this.ctx = new AudioContextClass();
+
+        try {
+          this.isMuted = localStorage.getItem('sahebworld_is_muted') === 'true';
+        } catch {}
+        window.addEventListener('sahebworld_mute_changed', (e: any) => {
+          this.isMuted = e?.detail;
+          if (this.masterGain && this.ctx) {
+            this.masterGain.gain.setTargetAtTime(this.isMuted ? 0 : this.volume, this.ctx.currentTime, 0.1);
+          }
+        });
+      } catch {
+        return;
+      }
     }
     if (this.ctx && this.ctx.state === 'suspended') {
       this.ctx.resume().catch(() => {});

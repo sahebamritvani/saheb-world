@@ -1,7 +1,6 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { RotateCcw, Home, RefreshCw, BookOpen } from 'lucide-react';
 import { Language } from '../types';
-import { SatyanaamBanner } from './SacredIcons';
 
 interface Props {
   children: ReactNode;
@@ -95,8 +94,7 @@ export class ErrorBoundary extends Component<Props, State> {
  </div>
 
  <div className="space-y-1 flex flex-col items-center">
- <SatyanaamBanner language={lang} size="md" color="#8C2818" />
- <p className="text-xs opacity-75">{subtitle}</p>
+ <p className="text-sm font-bold leading-relaxed">{subtitle}</p>
  </div>
 
  <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-left font-serif leading-relaxed">

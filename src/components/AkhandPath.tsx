@@ -42,14 +42,15 @@ interface AkhandPathProps {
 }
 
 export const AkhandPath: React.FC<AkhandPathProps> = ({
-  sakhis,
+  sakhis = [],
   language,
   onSelectSakhi,
   onOpenBlessing,
   onClose,
 }) => {
   const { theme, speechRate: speed, setSpeechRate: setSpeed, registerChapterNavigator } = useAppTheme();
-  const t = translations[language];
+  const t = translations[language] || translations.hi;
+  const safeSakhis = Array.isArray(sakhis) ? sakhis : [];
 
   // --- CATEGORIES STATE ---
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -57,9 +58,10 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
   // Compute distinct categories with localized titles and counts
   const categories = useMemo(() => {
     const map = new Map<string, { id: string; title: string; count: number }>();
-    sakhis.forEach((s) => {
+    safeSakhis.forEach((s) => {
+      if (!s) return;
       const catId = s.category || 'other';
-      const catTitle = s.categoryTitle[language] || s.categoryTitle.hi || catId;
+      const catTitle = s.categoryTitle?.[language] || s.categoryTitle?.hi || catId;
       if (!map.has(catId)) {
         map.set(catId, { id: catId, title: catTitle, count: 1 });
       } else {
@@ -67,13 +69,13 @@ export const AkhandPath: React.FC<AkhandPathProps> = ({
       }
     });
     return Array.from(map.values()).sort((a, b) => b.count - a.count);
-  }, [sakhis, language]);
+  }, [safeSakhis, language]);
 
   // Filter sakhis based on selected category
   const filteredSakhis = useMemo(() => {
-    if (selectedCategory === 'all') return sakhis;
-    return sakhis.filter((s) => s.category === selectedCategory);
-  }, [sakhis, selectedCategory]);
+    if (selectedCategory === 'all') return safeSakhis;
+    return safeSakhis.filter((s) => s?.category === selectedCategory);
+  }, [safeSakhis, selectedCategory]);
 
   const SAKHIS_PER_PAGE = 25;
   const [activeIndex, setActiveIndex] = useState(0);

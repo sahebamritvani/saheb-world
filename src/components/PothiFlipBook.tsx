@@ -34,7 +34,6 @@ import { Language, ReaderCustomTheme, ReaderFontSize } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
 import { speechReciter } from '../services/audioDhun';
 import { devanagariToGurmukhi, devanagariToRoman } from '../utils/textSanitizer';
-import { SatyanaamBanner } from './SacredIcons';
 import {
   stripLeadingInvocationBanner,
   stripSingleTrailingBandagiBanner,
@@ -352,13 +351,6 @@ export const PothiAngPage = forwardRef<HTMLDivElement, {
  </button>
           )}
  </div>
-
-        {/* Sacred Opening Invocation on Ang 1 (always visible, including Arambh Vandna) */}
-        {pageData.angNumber === 1 && (
- <div className="text-center pt-1 flex justify-center">
- <SatyanaamBanner language={language} size="xs" color="#92400E" />
- </div>
-        )}
 
         {/* Unified Multi-Stanza Pothi Body (with inline Bhavarth under each stanza when ON) */}
  <div className={isMultiStanzaPage ? 'space-y-4 py-1' : 'space-y-3 py-2 my-auto'}>

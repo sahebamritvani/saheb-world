@@ -581,12 +581,17 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
     reader.readAsDataURL(file);
   };
 
-  const detectedSceneId = detectContextualScene(quoteText || PRELOADED_QUOTES[language][0]);
+  const detectedSceneId = detectContextualScene(
+    quoteText || PRELOADED_QUOTES[language]?.[0] || PRELOADED_QUOTES.hi?.[0] || ''
+  );
   const activeContextualSceneId =
     prefs.contextualScene === 'auto' ? detectedSceneId : prefs.contextualScene;
-  const activeContextualMeta = CONTEXTUAL_SCENES[activeContextualSceneId];
-  const activeTheme = CARD_THEMES.find((t) => t.id === prefs.selectedTheme) || CARD_THEMES[0];
-  const matchedFolderItem = discoveredFolders.find((item) => item.imgSrc === selectedFolderImg);
+  const activeContextualMeta =
+    CONTEXTUAL_SCENES[activeContextualSceneId] ||
+    CONTEXTUAL_SCENES[detectedSceneId] ||
+    Object.values(CONTEXTUAL_SCENES)[0];
+  const activeTheme = (CARD_THEMES || []).find((t) => t?.id === prefs.selectedTheme) || CARD_THEMES[0];
+  const matchedFolderItem = (discoveredFolders || []).find((item) => item?.imgSrc === selectedFolderImg);
   const resolvedPhotoSrc = selectedFolderImg || defaultFolderItem?.imgSrc || '';
   const activePhotoMeta: SacredCardPhotoBg = {
     id: matchedFolderItem?.id || 'custom-photo',
@@ -620,7 +625,7 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
     drawContextualSceneOnCanvas(ctx, bgCanvas.width, activeContextualSceneId);
   }, [prefs.bgMode, activeContextualSceneId]);
 
-  const ui = {
+  const uiMap = {
     hi: {
       title: 'कबीर वाणी कार्ड मेकर',
       subtitle: 'पावन दोहे, साखी या अपनी शुभकामनाओं के साथ सुंदर आध्यात्मिक कार्ड बनाएं, डाउनलोड करें और शेयर करें।',
@@ -654,7 +659,7 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
       livePreview: 'ਕਾਰਡ ਝਲਕ',
       downloadBtn: 'ਕਾਰਡ ਡਾਊਨਲੋਡ ਕਰੋ',
       shareBtn: 'ਸਾਂਝਾ ਕਰੋ',
-      whatsappBtn: 'ਵਟਸਐਪ ਤੇ ਭੇਜੋ',
+      whatsappBtn: 'ਵਟਸਐਪ \'ਤੇ ਭੇਜੋ',
       resetBtn: 'ਰੀਸੈੱਟ',
       createdLabel: 'ਬਣਾਏ ਗਏ ਕਾਰਡ:',
       downloadedToast: 'ਪਾਵਨ ਬਾਣੀ ਕਾਰਡ ਸਫਲਤਾਪੂਰਵਕ ਡਾਊਨਲੋਡ ਹੋ ਗਿਆ!',
@@ -662,11 +667,11 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
       defaultCourtesy: 'ਸੌਜਨਯ: ਸਾਹੇਬ ਵਰਲਡ',
     },
     en: {
-      title: 'Kabir Vani Greeting Card Maker',
-      subtitle: 'Create, customize, download, and share devotional greeting cards with sacred couplets and your personal courtesy.',
-      selectQuote: '1. Choose a Sacred Quote or Write Your Own',
-      writeOwn: 'Write Custom Quote',
-      customPlaceholder: 'Type your Kabir Doha, Sakhi, or spiritual greeting here...',
+      title: 'Kabir Vani Card Studio',
+      subtitle: 'Design, customize, and share devotional greeting cards with Satguru Kabir Saheb’s sacred verses.',
+      selectQuote: '1. Select Sacred Verse or Write Custom',
+      writeOwn: 'Write Custom Verse',
+      customPlaceholder: 'Enter a couplet, Sakhi, or spiritual greeting here...',
       yourName: '2. Your Name (Displayed at bottom of card)',
       namePlaceholder: 'e.g., Ananya Sharma',
       courtesyPrefix: 'Courtesy:',
@@ -681,7 +686,8 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
       sharedToast: 'Card shared!',
       defaultCourtesy: 'Courtesy: Saheb World',
     },
-  }[language];
+  };
+  const ui = uiMap[language] || uiMap.hi;
 
   const courtesyLine = prefs.senderName.trim()
     ? `${ui.courtesyPrefix} ${prefs.senderName.trim()}`
@@ -967,7 +973,8 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
     const safeBandH = Math.max(200, safeBandBottom - safeBandTop);
 
     // Main quote text (preserve all multi-line verses when Solah Sukh / long poem is active)
-    const rawQuoteTrimmed = quoteText.trim() || PRELOADED_QUOTES[language][0];
+    const rawQuoteTrimmed =
+      (quoteText || '').trim() || PRELOADED_QUOTES[language]?.[0] || PRELOADED_QUOTES.hi?.[0] || '';
     const rawLines = rawQuoteTrimmed.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
     const isMultiLineVani = sourceMode === 'solah-sukh' || rawLines.length > 3;
     const [line1, line2] = isMultiLineVani
@@ -2063,7 +2070,7 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                 onClick={() => {
                   setIsCustomMode(false);
                   setSelectedPresetIdx(0);
-                  setQuoteText(PRELOADED_QUOTES[language][0]);
+                  setQuoteText(PRELOADED_QUOTES[language]?.[0] || PRELOADED_QUOTES.hi?.[0] || '');
                 }}
                 style={{
                   backgroundColor: theme.bgSecondary,
@@ -2097,10 +2104,10 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
  </span>
  <span style={{ color: theme.textSecondary }} className="text-xs font-serif truncate max-w-[220px]">
               {prefs.bgMode === 'contextual'
-                ? activeContextualMeta.name[language] || activeContextualMeta.name.hi
+                ? activeContextualMeta?.name?.[language] || activeContextualMeta?.name?.hi || ''
                 : prefs.bgMode === 'photo'
-                ? activePhoto.name[language] || activePhoto.name.hi
-                : activeTheme.name[language] || activeTheme.name.hi}
+                ? activePhoto?.name?.[language] || activePhoto?.name?.hi || ''
+                : activeTheme?.name?.[language] || activeTheme?.name?.hi || ''}
  </span>
  </div>
 
@@ -2113,7 +2120,9 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
               >
  <div className="flex items-center justify-between border-b border-amber-500/20 pb-2 text-xs font-bold text-amber-800 dark:text-amber-300">
  <span className="font-bold">
-   {sourceMode === 'solah-sukh' ? SOLAH_SUKH_HEADERS[language] : SACRED_SHARE_TEMPLATE.header[language]}
+   {sourceMode === 'solah-sukh'
+     ? SOLAH_SUKH_HEADERS[language] || SOLAH_SUKH_HEADERS.hi
+     : SACRED_SHARE_TEMPLATE?.header?.[language] || SACRED_SHARE_TEMPLATE?.header?.hi || ''}
  </span>
                   {sourceMode === 'sakhi' && selectedSakhi && (
  <span>
@@ -2126,10 +2135,10 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                   )}
  </div>
  <p style={{ color: theme.textPrimary }} className="text-sm sm:text-base font-bold whitespace-pre-line leading-relaxed">
-                  {quoteText.trim() || PRELOADED_QUOTES[language][0]}
+                  {(quoteText || '').trim() || PRELOADED_QUOTES[language]?.[0] || PRELOADED_QUOTES.hi?.[0] || ''}
  </p>
  <p style={{ color: isDarkMode ? '#FDE68A' : '#6B1D1D' }} className="text-xs font-bold">
-                  {SACRED_SHARE_TEMPLATE.attribution[language]}
+                  {SACRED_SHARE_TEMPLATE?.attribution?.[language] || SACRED_SHARE_TEMPLATE?.attribution?.hi || ''}
  </p>
                 {prefs.showBhavarth && bhavarthText.trim() && (
  <div className="pt-2 border-t border-amber-500/15 space-y-1">
@@ -2153,7 +2162,7 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                   type="button"
                   onClick={async () => {
                     const txt = formatSakhiShareText(
-                      quoteText.trim() || PRELOADED_QUOTES[language][0],
+                      (quoteText || '').trim() || PRELOADED_QUOTES[language]?.[0] || PRELOADED_QUOTES.hi?.[0] || '',
                       bhavarthText,
  '',
                       language,
@@ -2179,7 +2188,7 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                   type="button"
                   onClick={async () => {
                     try {
-                      await navigator.clipboard.writeText(quoteText.trim() || PRELOADED_QUOTES[language][0]);
+                      await navigator.clipboard.writeText((quoteText || '').trim() || PRELOADED_QUOTES[language]?.[0] || PRELOADED_QUOTES.hi?.[0] || '');
                       setCopiedVerse(true);
                       showToast(language === 'pb' ? 'ਸਾਖੀ ਕਾਪੀ ਹੋ ਗਈ!' : language === 'en' ? 'Verse copied!' : 'साखी कॉपी हो गई!');
                       setTimeout(() => setCopiedVerse(false), 2500);
@@ -2240,7 +2249,7 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                     ? 'max-w-[560px] aspect-video'
                     : 'max-w-[460px] aspect-square';
                 const [l1, l2] = formatCoupletIntoTwoLines(
-                  quoteText.trim() || PRELOADED_QUOTES[language][0],
+                  (quoteText || '').trim() || PRELOADED_QUOTES[language]?.[0] || PRELOADED_QUOTES.hi?.[0] || '',
                   language
                 );
 
@@ -2360,7 +2369,7 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                           <div className="space-y-1">
                             {(sourceMode === 'solah-sukh' || (quoteText || '').split(/\r?\n/).filter((x) => x.trim()).length > 3) ? (
                               <p style={{ color: pTextColor }} className="text-[9px] sm:text-[10px] font-serif font-bold leading-[1.45] whitespace-pre-line break-words">
-                                {(quoteText || '').trim() || SOLAH_SUKH_FULL_TEXT[language]}
+                                {(quoteText || '').trim() || SOLAH_SUKH_FULL_TEXT[language] || SOLAH_SUKH_FULL_TEXT.hi}
                               </p>
                             ) : (
                               <>
@@ -2399,9 +2408,9 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                                 prefs.aspectRatio === '9:16' ? 'w-full h-[38%]' : 'w-full h-[42%]'
                               }`}
                             >
-                              <img
-                                src={activePhoto.imgSrc}
-                                alt={activePhoto.name[language] || activePhoto.name.hi}
+                                <img
+                                  src={activePhoto?.imgSrc || ''}
+                                  alt={activePhoto?.name?.[language] || activePhoto?.name?.hi || ''}
                                 className="w-full h-full object-contain mx-auto block"
                                 onError={(e) => {
                                   (e.currentTarget as HTMLElement).style.display = 'none';
@@ -2475,7 +2484,7 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                                   style={{ color: pTextColor }}
                                   className="text-[9.5px] sm:text-[10.5px] font-serif font-bold leading-[1.48] whitespace-pre-line break-words px-1"
                                 >
-                                  {(quoteText || '').trim() || SOLAH_SUKH_FULL_TEXT[language]}
+                                  {(quoteText || '').trim() || SOLAH_SUKH_FULL_TEXT[language] || SOLAH_SUKH_FULL_TEXT.hi}
                                 </p>
                               ) : (
                                 <>
@@ -2505,9 +2514,9 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                               )}
                             </div>
                             {sourceMode !== 'solah-sukh' && (
-                              <p style={{ color: pAccentColor }} className="text-[11px] sm:text-xs font-serif font-bold">
-                                {SACRED_SHARE_TEMPLATE.attribution[language]}
-                              </p>
+                                <p style={{ color: pAccentColor }} className="text-[11px] sm:text-xs font-serif font-bold">
+                                  {SACRED_SHARE_TEMPLATE?.attribution?.[language] || SACRED_SHARE_TEMPLATE?.attribution?.hi || ''}
+                                </p>
                             )}
                             {prefs.showBhavarth && bhavarthText.trim() && (
                               <p
@@ -2536,9 +2545,9 @@ export const KabirVaniCardMaker: React.FC<KabirVaniCardMakerProps> = ({
                               {prefs.showSahebBandagiFooter && (
                                 <div className="flex justify-center pt-0.5">
                                   {sourceMode === 'solah-sukh' ? (
-                                    <p style={{ color: pAccentColor }} className="text-[11px] sm:text-xs font-serif font-black tracking-wide">
-                                      {SOLAH_SUKH_FOOTERS[language]}
-                                    </p>
+                                      <p style={{ color: pAccentColor }} className="text-[11px] sm:text-xs font-serif font-black tracking-wide">
+                                        {SOLAH_SUKH_FOOTERS[language] || SOLAH_SUKH_FOOTERS.hi}
+                                      </p>
                                   ) : (
                                     <SahebBandagiFooter
                                       language={language}

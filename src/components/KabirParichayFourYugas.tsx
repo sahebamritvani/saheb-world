@@ -567,10 +567,10 @@ export const KabirParichayFourYugas: React.FC<KabirParichayFourYugasProps> = ({
           </div>
           <figcaption className="px-4 py-2 text-center text-xs sm:text-sm font-serif font-black text-[#6B1D1D]">
             {language === 'pb'
-              ? '॥ ਸਤਯਨਾਮ ॥ ਚਾਰੇ ਯੁਗਾਂ ਦੇ ਪਾਵਨ ਸਰੂਪ — ਸਤਸੁਕ੍ਰਿਤ, ਮੁਨੀਂਦਰ, ਕਰੁਣਾਮਯ ਤੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ'
+              ? 'ਚਾਰੇ ਯੁਗਾਂ ਦੇ ਪਾਵਨ ਸਰੂਪ — ਸਤਸੁਕ੍ਰਿਤ, ਮੁਨੀਂਦਰ, ਕਰੁਣਾਮਯ ਤੇ ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ'
               : language === 'en'
-              ? '॥ Satyanaam ॥ Sacred Forms Across Four Yugas — Sat Sukrit, Munindra, Karunamay & Satguru Kabir Saheb'
-              : '॥ सत्यनाम ॥ चारों युगों के पावन स्वरूप — सतसुकृत, मुनीन्द्र, करुणामय एवं सतगुरु कबीर साहेब'}
+              ? 'Sacred Forms Across Four Yugas — Sat Sukrit, Munindra, Karunamay & Satguru Kabir Saheb'
+              : 'चारों युगों के पावन स्वरूप — सतसुकृत, मुनीन्द्र, करुणामय एवं सतगुरु कबीर साहेब'}
           </figcaption>
         </figure>
 

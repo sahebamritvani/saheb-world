@@ -327,7 +327,7 @@ export const SatyanaamPanaceaView: React.FC<SatyanaamPanaceaViewProps> = ({
                     {activeLang === 'pb' ? 'ਸ਼੍ਵੇਤ ਪ੍ਰਕਾਸ਼' : activeLang === 'en' ? 'Divine Light' : 'श्वेत दिव्य प्रकाश'}
  </span>
  <span className="text-lg sm:text-2xl font-serif font-black my-1 text-stone-950">
-                    {activeLang === 'pb' ? '॥ ਸਤਯਨਾਮ ॥' : activeLang === 'en' ? '|| Satyanaam ||' : '॥ सत्यनाम ॥'}
+                    {activeLang === 'pb' ? 'ਸਾਰਸ਼ਬਦ' : activeLang === 'en' ? 'Saar Shabd' : 'सारशब्द'}
  </span>
  <span className="text-[11px] font-serif text-stone-800 font-bold">
                     {activeLang === 'pb' ? 'ਸਰਬ ਰੋਗ ਨਿਵਾਰਕ' : activeLang === 'en' ? 'Supreme Panacea' : 'सर्व रोग निवारक'}

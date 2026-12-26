@@ -1655,7 +1655,7 @@ export const ShabdKosha: React.FC<ShabdKoshaProps> = ({
       {/* ==========================================================
           SMART TOOLTIP POPOVER WITH 'EXPAND TO CONTEXT' IN SHABDKOSHA
          ========================================================== */}
-      {typeof document !== 'undefined' && createPortal(
+      {typeof document !== 'undefined' && document.body && createPortal(
  <AnimatePresence>
         {activeTooltip && (
  <div 
@@ -1683,14 +1683,14 @@ export const ShabdKosha: React.FC<ShabdKoshaProps> = ({
                     {language === 'pb' ? 'ਸੰਧੁੱਕੜੀ ਸ਼ਬਦਾਰਥ' : language === 'en' ? 'Sacred Glossary' : 'संधुक्कड़ी शब्दार्थ'}
  </span>
  <span className="text-[11px] font-mono font-bold text-amber-700/80 dark:text-amber-400/80 truncate">
-                    {activeTooltip.entry.term.en}
+                    {activeTooltip.entry?.term?.en || ''}
  </span>
  </div>
 
  <div className="flex items-center gap-1.5 shrink-0">
  <button
                     type="button"
-                    onClick={() => handleSpeakVerse(`${activeTooltip.entry.term.hi}. ${activeTooltip.entry.literalMeaning[language]}. ${activeTooltip.entry.mysticalMeaning[language]}`)}
+                    onClick={() => handleSpeakVerse(`${activeTooltip.entry?.term?.hi || ''}. ${activeTooltip.entry?.literalMeaning?.[language] || activeTooltip.entry?.literalMeaning?.hi || ''}. ${activeTooltip.entry?.mysticalMeaning?.[language] || activeTooltip.entry?.mysticalMeaning?.hi || ''}`)}
                     className="p-1.5 rounded-lg hover:bg-amber-500/15 text-amber-700 dark:text-amber-300 transition cursor-pointer"
                     title="उच्चारण सुनें"
                   >
@@ -1715,10 +1715,10 @@ export const ShabdKosha: React.FC<ShabdKoshaProps> = ({
                   style={{ color: theme.sacredMaroon }}
                   className="text-xl sm:text-2xl font-black font-serif tracking-tight"
                 >
-                  {language === 'pb' ? activeTooltip.entry.term.pb : activeTooltip.entry.term.hi}
+                  {language === 'pb' ? activeTooltip.entry?.term?.pb || activeTooltip.entry?.term?.hi || '' : activeTooltip.entry?.term?.hi || ''}
  </h3>
  <p className="text-xs text-stone-500 font-sans mt-0.5">
-                  {activeTooltip.entry.term.en}
+                  {activeTooltip.entry?.term?.en || ''}
  </p>
  </div>
 
@@ -1729,7 +1729,7 @@ export const ShabdKosha: React.FC<ShabdKoshaProps> = ({
                     {language === 'pb' ? 'ਸ਼ਾਬਦਿਕ ਅਰਥ:' : language === 'en' ? 'Literal:' : 'शाब्दिक अर्थ:'}
  </span>
  <span className="text-stone-700 dark:text-stone-300">
-                    {activeTooltip.entry.literalMeaning[language]}
+                    {activeTooltip.entry?.literalMeaning?.[language] || activeTooltip.entry?.literalMeaning?.hi || ''}
  </span>
  </div>
 
@@ -1738,7 +1738,7 @@ export const ShabdKosha: React.FC<ShabdKoshaProps> = ({
                     ✨ {language === 'pb' ? 'ਗੂੜ੍ਹ ਰੂਹਾਨੀ ਅਰਥ:' : language === 'en' ? 'Esoteric Meaning:' : 'गूढ़ आध्यात्मिक अर्थ:'}
  </span>
  <p className="text-stone-900 dark:text-stone-100 font-semibold leading-relaxed">
-                    {activeTooltip.entry.mysticalMeaning[language]}
+                    {activeTooltip.entry?.mysticalMeaning?.[language] || activeTooltip.entry?.mysticalMeaning?.hi || ''}
  </p>
  </div>
  </div>

@@ -68,8 +68,6 @@ import {
   Pause,
   Quote,
   Bell,
-  Eye,
-  EyeOff,
   Sparkles
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -160,13 +158,6 @@ export const Layout: React.FC<LayoutProps> = ({
   const [showAdminLoginModal, setShowAdminLoginModal] = useState(false);
   const [showSeekerProfileModal, setShowSeekerProfileModal] = useState(false);
   const [showSahebAssistantModal, setShowSahebAssistantModal] = useState(false);
-  const [homeBhavarthGlobal, setHomeBhavarthGlobal] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem('sahebworld_show_bhavarth') !== 'false';
-    } catch {
-      return true;
-    }
-  });
   const homeBarRef = useRef<HTMLDivElement>(null);
   const [homeBarCanLeft, setHomeBarCanLeft] = useState(false);
   const [homeBarCanRight, setHomeBarCanRight] = useState(false);
@@ -186,47 +177,10 @@ export const Layout: React.FC<LayoutProps> = ({
   };
 
   useEffect(() => {
-    const onBhavarth = (e: Event) => {
-      const detail = (e as CustomEvent<{ show?: boolean; showBhavarth?: boolean }>).detail;
-      if (typeof detail?.show === 'boolean') {
-        setHomeBhavarthGlobal(detail.show);
-      } else if (typeof detail?.showBhavarth === 'boolean') {
-        setHomeBhavarthGlobal(detail.showBhavarth);
-      } else {
-        try {
-          setHomeBhavarthGlobal(localStorage.getItem('sahebworld_show_bhavarth') !== 'false');
-        } catch {}
-      }
-    };
-    window.addEventListener('sahebworld_bhavarth_changed', onBhavarth as EventListener);
-    window.addEventListener('storage', onBhavarth);
-    return () => {
-      window.removeEventListener('sahebworld_bhavarth_changed', onBhavarth as EventListener);
-      window.removeEventListener('storage', onBhavarth);
-    };
-  }, []);
-
-  useEffect(() => {
     syncHomeBarArrows();
     window.addEventListener('resize', syncHomeBarArrows);
     return () => window.removeEventListener('resize', syncHomeBarArrows);
   }, [syncHomeBarArrows, currentView, language, fontSize]);
-
-  const toggleHomeBhavarth = () => {
-    sacredHaptics.lightTap();
-    setHomeBhavarthGlobal((prev) => {
-      const next = !prev;
-      try {
-        localStorage.setItem('sahebworld_show_bhavarth', String(next));
-        window.dispatchEvent(
-          new CustomEvent('sahebworld_bhavarth_changed', {
-            detail: { show: next, showBhavarth: next },
-          })
-        );
-      } catch {}
-      return next;
-    });
-  };
   const [showExitConfirmModal, setShowExitConfirmModal] = useState(false);
   const [showSessionClosedScreen, setShowSessionClosedScreen] = useState(false);
   const [inAppNotification, setInAppNotification] = useState<InAppNotificationPayload | null>(null);
@@ -436,8 +390,23 @@ export const Layout: React.FC<LayoutProps> = ({
       sacredHaptics.lightTap();
       setShowSahebAssistantModal(true);
     };
+    const handleResetToHome = () => {
+      setShowSahebAssistantModal(false);
+      setIsSidebarOpen(false);
+      setAboutModalSection(null);
+      setShowAdminLoginModal(false);
+      setShowSeekerProfileModal(false);
+      setShowShareAppModal(false);
+      setShowInstallModal(false);
+    };
     window.addEventListener('sahebworld_open_saheb_assistant', handleOpenAssistant);
-    return () => window.removeEventListener('sahebworld_open_saheb_assistant', handleOpenAssistant);
+    window.addEventListener('sahebworld:emergency-reset', handleResetToHome);
+    window.addEventListener('sahebworld_reset_to_daily', handleResetToHome);
+    return () => {
+      window.removeEventListener('sahebworld_open_saheb_assistant', handleOpenAssistant);
+      window.removeEventListener('sahebworld:emergency-reset', handleResetToHome);
+      window.removeEventListener('sahebworld_reset_to_daily', handleResetToHome);
+    };
   }, []);
 
   useEffect(() => {
@@ -447,6 +416,8 @@ export const Layout: React.FC<LayoutProps> = ({
   }, [isFullscreen]);
 
   const handleHeaderBrandTap = () => {
+    setShowSahebAssistantModal(false);
+    setIsSidebarOpen(false);
     onSelectView('daily');
   };
 
@@ -2199,6 +2170,7 @@ export const Layout: React.FC<LayoutProps> = ({
     : sidebarSections;
 
   const handleNavClick = (view: AppView) => {
+    setShowSahebAssistantModal(false);
     if (isSahajMode && !SAHAJ_CORE_VIEWS.includes(view)) {
       setIsSahajMode(false);
     }
@@ -2253,6 +2225,25 @@ export const Layout: React.FC<LayoutProps> = ({
             />
             <span className="hidden sm:inline-block w-8 h-[1px] bg-gradient-to-l from-transparent via-amber-600/70 to-amber-500/80" aria-hidden="true" />
           </div>
+
+          <button
+            id="header-exit-app-btn"
+            type="button"
+            onClick={() => {
+              sacredHaptics.lightTap();
+              setShowExitConfirmModal(true);
+            }}
+            style={{
+              color: isDarkMode ? '#FDE68A' : '#6B1D1D',
+              borderColor: 'rgba(197, 155, 39, 0.55)',
+              backgroundColor: isDarkMode ? 'rgba(255, 255, 255, 0.05)' : 'rgba(255, 253, 247, 0.9)',
+            }}
+            className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg border flex items-center justify-center hover:opacity-90 active:scale-95 transition cursor-pointer shrink-0 shadow-2xs"
+            title={language === 'pb' ? 'ਬਾਹਰ ਜਾਓ' : language === 'en' ? 'Exit Saheb World' : 'बाहर जाएं'}
+            aria-label={language === 'pb' ? 'ਸਾਹੇਬ ਵਰਲਡ ਤੋਂ ਬਾਹਰ ਜਾਓ' : language === 'en' ? 'Exit Saheb World' : 'साहेब वर्ल्ड से बाहर जाएं'}
+          >
+            <LogOut className="w-4 h-4 text-amber-700 dark:text-amber-300" />
+          </button>
         </header>
       )}
 
@@ -2396,6 +2387,54 @@ export const Layout: React.FC<LayoutProps> = ({
                 onScroll={syncHomeBarArrows}
                 className="overflow-x-auto whitespace-nowrap no-scrollbar flex items-center justify-start md:justify-center gap-1 sm:gap-1.5 py-0.5 pr-1 flex-1 min-w-0 scroll-smooth touch-pan-x"
               >
+                {/* Saheb Assistant (✦) inside Top Movable Settings Bar */}
+                <button
+                  type="button"
+                  id="home-topbar-saheb-assistant-btn"
+                  onClick={() => {
+                    sacredHaptics.lightTap();
+                    setShowSahebAssistantModal(true);
+                  }}
+                  style={{
+                    backgroundColor: isDarkMode ? '#3A281A' : '#8B2500',
+                    borderColor: 'rgba(217, 119, 6, 0.75)',
+                    color: '#FFFDF7',
+                  }}
+                  className="min-h-[30px] px-2 sm:px-2.5 py-0.5 rounded-lg border flex items-center justify-center gap-1 leading-[1.5] hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[10px] sm:text-[11px] font-serif font-black"
+                  title={language === 'pb' ? 'ਸਾਹੇਬ ਸਹਾਇਕ' : language === 'en' ? 'Saheb Assistant' : 'साहेब सहायक'}
+                >
+                  <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-300 shrink-0" />
+                  <span>{language === 'pb' ? 'ਸਾਹੇਬ ਸਹਾਇਕ' : language === 'en' ? 'Assistant' : 'साहेब सहायक'}</span>
+                </button>
+
+                {/* Satyanaam Dhun Audio Toggle inside Top Movable Settings Bar */}
+                <button
+                  type="button"
+                  id="home-topbar-dhun-toggle-btn"
+                  onClick={() => {
+                    sacredHaptics.lightTap();
+                    onToggleDhun();
+                  }}
+                  aria-pressed={isDhunPlaying}
+                  style={{
+                    backgroundColor: isDhunPlaying
+                      ? (isDarkMode ? '#B45309' : '#8B2500')
+                      : (isDarkMode ? '#2C1E16' : '#FFFDF9'),
+                    borderColor: isDhunPlaying ? '#D97706' : 'rgba(217, 119, 6, 0.45)',
+                    color: isDhunPlaying ? '#FFFFFF' : (isDarkMode ? '#FDE68A' : '#6B1D1D'),
+                  }}
+                  className="min-h-[30px] px-1.5 sm:px-2.5 py-0.5 rounded-lg border flex items-center justify-center gap-1 leading-[1.5] hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[10px] sm:text-[11px] font-serif font-black whitespace-nowrap"
+                  title={
+                    isDhunPlaying
+                      ? (language === 'pb' ? 'ਸਤਯਨਾਮ ਧੁਨ ਰੋਕੋ' : language === 'en' ? 'Pause Satyanaam Dhun' : 'सत्यनाम धुन रोकें')
+                      : (language === 'pb' ? 'ਸਤਯਨਾਮ ਧੁਨ ਚਲਾਓ' : language === 'en' ? 'Play Satyanaam Dhun' : 'सत्यनाम धुन सुनें')
+                  }
+                  aria-label="Satyanaam Dhun"
+                >
+                  {isDhunPlaying ? <Volume2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" /> : <VolumeX className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />}
+                  <span>{language === 'pb' ? 'ਸਤਯਨਾਮ ਧੁਨ' : language === 'en' ? 'Satyanaam Dhun' : 'सत्यनाम धुन'}</span>
+                </button>
+
                 {/* Global User Settings Button (same as all slots) */}
                 <button
                   type="button"
@@ -2414,26 +2453,6 @@ export const Layout: React.FC<LayoutProps> = ({
                 >
                   <Settings className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
                   <span>{language === 'pb' ? 'ਯੂਜ਼ਰ ਸੈਟਿੰਗਜ਼' : language === 'en' ? 'User Settings' : 'यूज़र सेटिंग्स'}</span>
-                </button>
-
-                {/* Quick Global Bhavarth Show/Hide Toggle (same as all slots) */}
-                <button
-                  type="button"
-                  id="home-topbar-bhavarth-toggle-btn"
-                  onClick={toggleHomeBhavarth}
-                  aria-pressed={homeBhavarthGlobal}
-                  style={{
-                    backgroundColor: homeBhavarthGlobal
-                      ? (isDarkMode ? '#B45309' : '#8B2500')
-                      : (isDarkMode ? '#2C1E16' : '#FFFDF9'),
-                    borderColor: homeBhavarthGlobal ? '#D97706' : 'rgba(217, 119, 6, 0.45)',
-                    color: homeBhavarthGlobal ? '#FFFFFF' : (isDarkMode ? '#FDE68A' : '#6B1D1D'),
-                  }}
-                  className="min-h-[30px] px-1.5 sm:px-2.5 py-0.5 rounded-lg border flex items-center justify-center gap-1 leading-[1.5] hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[10px] sm:text-[11px] font-serif font-black whitespace-nowrap"
-                  title={language === 'pb' ? 'ਭਾਵਾਰਥ ਦਿਖਾਓ/ਛੁਪਾਓ' : language === 'en' ? 'Show/Hide Bhavarth' : 'भावार्थ दिखाएँ/छुपाएँ'}
-                >
-                  {homeBhavarthGlobal ? <Eye className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" /> : <EyeOff className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />}
-                  <span>{language === 'pb' ? 'ਭਾਵਾਰਥ' : language === 'en' ? 'Meaning' : 'भावार्थ'}</span>
                 </button>
 
                 {/* Quick Font Size Controls (A− / A+) */}
@@ -3168,7 +3187,7 @@ export const Layout: React.FC<LayoutProps> = ({
  </AnimatePresence>
 
       {/* Main App Body - Top/bottom clearance for fixed Top Bar & fixed Foot Bar across Home & Slots 1–60 */}
-      <main className={`flex-1 w-full max-w-full mx-auto px-2 xs:px-3 sm:px-4 overflow-x-clip transition-all duration-300 ${currentView === 'daily' ? 'pt-[48px] sm:pt-[52px] pb-32' : 'pt-0 pb-40'}`}>
+      <main className={`flex-1 w-full max-w-full mx-auto px-2 xs:px-3 sm:px-4 overflow-x-clip transition-all duration-300 ${currentView === 'daily' ? 'pt-[48px] sm:pt-[52px] pb-12' : 'pt-0 pb-12'}`}>
         {children}
       </main>
 
@@ -3257,118 +3276,7 @@ export const Layout: React.FC<LayoutProps> = ({
 
 
 
-      {/* Natural Bottom Sacred Footer - Hidden in Full-Screen Reading Mode (except Home) & Nitnem Gutka View */}
-      {(!isFullscreen || currentView === 'daily') && !effectiveZenMode && currentView !== 'nitnem-gutka' && (
- <footer
-          id="sacred-foot-bar"
-          style={{
-            backgroundColor: globalWallpaper
-              ? (isDarkMode ? 'rgba(18, 16, 14, 0.78)' : 'rgba(255, 253, 249, 0.84)')
-              : theme.cardBg,
-            borderColor: theme.accentGold,
-          }}
-          className={`w-full border-t select-none print:hidden mt-auto pb-24 ${globalWallpaper ? 'backdrop-blur-md' : ''}`}
-        >
- <div className="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
-            {/* Left: Quick Dhun Audio ("सत्यनाम पावन धुन") directly above Bottom Sticky Bar */}
- <div className="flex items-center gap-1.5">
- <button
-                id="footbar-dhun-toggle"
-                type="button"
-                onClick={onToggleDhun}
-                className="px-2.5 py-1.5 rounded-lg text-xs font-bold font-serif flex items-center gap-1.5 transition-all cursor-pointer border shadow-xs"
-                style={
-                  isDhunPlaying
-                    ? { backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText, borderColor: theme.accentGold }
-                    : { backgroundColor: theme.bgSecondary, color: theme.sacredMaroon, borderColor: theme.cardBorder }
-                }
-                aria-label={
-                  isDhunPlaying
-                    ? language === 'pb'
-                      ? 'ਧੁਨ ਰੋਕੋ'
-                      : language === 'en'
-                      ? 'Pause Dhun'
-                      : 'धुन बंद करें'
-                    : language === 'pb'
-                    ? 'ਧੁਨ ਚਲਾਓ'
-                    : language === 'en'
-                    ? 'Play Dhun'
-                    : 'धुन बजाएं'
-                }
-              >
-                {isDhunPlaying ? <Volume2 size={13} /> : <VolumeX size={13} />}
- <span>{t.dhunTitle}</span>
- </button>
- </div>
 
- <span className="text-xs sm:text-sm font-black font-serif tracking-wide opacity-80" style={{ color: theme.sacredMaroon }}>
-              साहेब वर्ल्ड • Saheb World
- </span>
- </div>
-
-        {/* Footbar Branding Details in Page Flow (No duplicate Saheb Bandagi line) */}
- <div 
-          style={{ color: theme.sacredMaroon, backgroundColor: 'rgba(0,0,0,0.03)' }}
-          className="w-full text-center py-2.5 px-4 border-t border-black/5 dark:border-white/5"
-        >
- <p className="w-full max-w-full mx-auto px-1 text-[0.6875rem] sm:text-xs font-black tracking-normal opacity-75 font-serif whitespace-normal break-words leading-relaxed">
-            {t?.footerDescription || ''}
- </p>
- <div
-            style={{ color: theme.textMuted }}
-            className="text-[0.625rem] sm:text-xs font-serif flex items-center justify-center gap-2 pt-1.5 flex-wrap"
-          >
- <span className="font-black text-amber-900 dark:text-amber-200 tracking-wide">साहेब वर्ल्ड • Saheb World</span>
- <span className="opacity-40 select-none">•</span>
- <span className="font-bold tracking-tighter uppercase font-sans text-[0.5625rem] opacity-75">{t.pwaTag}</span>
- <span className="opacity-40 select-none">•</span>
- <button
-              type="button"
-              onClick={onOpenSettings}
-              className="cursor-pointer hover:underline font-bold text-amber-900 dark:text-amber-400 text-[0.5625rem] font-sans"
-            >
-              {t.themeLanguageSettings}
- </button>
- <span className="opacity-40 select-none">•</span>
- <button
-              id="footer-user-guide-btn"
-              type="button"
-              onClick={() => setAboutModalSection('guide')}
-              className="cursor-pointer hover:underline font-bold text-amber-900 dark:text-amber-400 text-[0.5625rem] font-sans"
-            >
-              {language === 'pb' ? 'ਮਾਰਗਦਰਸ਼ਿਕਾ' : language === 'en' ? 'User Guide' : 'उपयोगकर्ता मार्गदर्शिका'}
- </button>
- <span className="opacity-40 select-none">•</span>
- <button
-              id="footer-about-us-btn"
-              type="button"
-              onClick={() => setAboutModalSection('about')}
-              className="cursor-pointer hover:underline font-bold text-amber-900 dark:text-amber-400 text-[0.5625rem] font-sans"
-            >
-              {language === 'pb' ? 'ਸਾਡੇ ਬਾਰੇ' : language === 'en' ? 'About Us' : 'हमारे बारे में'}
- </button>
- <span className="opacity-40 select-none">•</span>
- <button
-              id="footer-disclaimer-btn"
-              type="button"
-              onClick={() => setAboutModalSection('disclaimer')}
-              className="cursor-pointer hover:underline font-bold text-amber-900 dark:text-amber-400 text-[0.5625rem] font-sans"
-            >
-              {language === 'pb' ? 'ਅਸਵੀਕਾਰਤਾ' : language === 'en' ? 'Disclaimer' : 'अस्वीकरण'}
- </button>
- <span className="opacity-40 select-none">•</span>
- <button
-              id="footer-privacy-policy-btn"
-              type="button"
-              onClick={() => setAboutModalSection('privacy')}
-              className="cursor-pointer hover:underline font-bold text-amber-900 dark:text-amber-400 text-[0.5625rem] font-sans"
-            >
-              {language === 'pb' ? 'ਗੋਪਨੀਯਤਾ ਨੀਤੀ' : language === 'en' ? 'Privacy Policy' : 'गोपनीयता नीति'}
- </button>
- </div>
- </div>
- </footer>
-      )}
 
       {/* 🧭 Compact, Movable Floating Scroll Up/Down Control */}
       {showScrollControls && !effectiveZenMode && (
@@ -3904,69 +3812,7 @@ export const Layout: React.FC<LayoutProps> = ({
  </Suspense>
       )}
 
-      {/* Floating Saheb Assistant (साहेब सहायक) Button cleanly positioned and draggable */}
-      {!effectiveZenMode && !showSahebAssistantModal && (() => {
-        const assistantDrag = useDraggablePosition({
-          storageKey: 'sahebworld_floating_assistant_pos',
-          topOffset: 55,
-          bottomOffset: 50,
-        });
 
-        return (
-          <button
-            ref={assistantDrag.elementRef as React.RefObject<HTMLButtonElement>}
-            type="button"
-            id="floating-saheb-assistant-btn"
-            onPointerDown={(e) => {
-              assistantDrag.beginDrag(e.clientX, e.clientY, e.pointerId, e.currentTarget);
-              e.currentTarget.setPointerCapture(e.pointerId);
-            }}
-            onPointerMove={(e) => {
-              assistantDrag.moveDrag(e.clientX, e.clientY);
-            }}
-            onPointerUp={(e) => {
-              try {
-                e.currentTarget.releasePointerCapture(e.pointerId);
-              } catch {}
-              assistantDrag.endDrag();
-            }}
-            onPointerCancel={() => {
-              assistantDrag.endDrag();
-            }}
-            onClick={() => {
-              if (assistantDrag.consumeSuppressedClick()) return;
-              sacredHaptics.lightTap();
-              setShowSahebAssistantModal(true);
-            }}
-            style={{
-              ...(assistantDrag.position
-                ? {
-                    left: `${assistantDrag.position.x}px`,
-                    top: `${assistantDrag.position.y}px`,
-                    bottom: 'auto',
-                    right: 'auto',
-                  }
-                : {
-                    left: '12px',
-                    bottom: '56px',
-                  }),
-              backgroundColor: isDarkMode ? 'rgba(58, 40, 26, 0.92)' : 'rgba(107, 29, 29, 0.92)',
-              borderColor: 'rgba(217, 119, 6, 0.85)',
-              color: '#FFFDF7',
-              touchAction: 'none',
-              cursor: assistantDrag.isDragging ? 'grabbing' : 'grab',
-            }}
-            className="fixed z-40 p-2 sm:px-2.5 sm:py-1.5 rounded-full border backdrop-blur-md shadow-lg flex items-center gap-1 text-[11px] font-serif font-bold opacity-90 hover:opacity-100 hover:scale-105 active:scale-95 transition-all print:hidden"
-            aria-label={language === 'pb' ? 'ਸਾਹੇਬ ਸਹਾਇਕ' : language === 'en' ? 'Saheb Assistant' : 'साहेब सहायक'}
-            title={language === 'pb' ? 'ਸਾਹੇਬ ਸਹਾਇਕ (ਖਿੱਚ ਕੇ ਮੂਵ ਕਰੋ)' : language === 'en' ? 'Saheb Assistant (Draggable)' : 'साहेब सहायक (खींचकर कहीं भी रखें)'}
-          >
-            <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-            <span className="hidden sm:inline whitespace-nowrap">
-              {language === 'pb' ? 'ਸਾਹੇਬ ਸਹਾਇਕ' : language === 'en' ? 'Saheb Assistant' : 'साहेब सहायक'}
-            </span>
-          </button>
-        );
-      })()}
 
       {/* 100% Offline Saheb Swadhyay Assistant Modal */}
       {showSahebAssistantModal && (
@@ -4172,9 +4018,6 @@ export const Layout: React.FC<LayoutProps> = ({
  </div>
 
  <div className="space-y-2">
- <div className="flex justify-center pb-1">
- <SatyanaamBanner language={language} size="sm" color={isDarkMode ? '#FDE68A' : '#B45309'} />
- </div>
  <h3
                   style={{ color: theme.sacredMaroon }}
                   className="text-base sm:text-lg font-serif font-black leading-snug"
@@ -4194,7 +4037,8 @@ export const Layout: React.FC<LayoutProps> = ({
  </p>
  </div>
 
- <div className="grid grid-cols-2 gap-3 pt-2">
+ <div className="space-y-2.5 pt-2">
+ <div className="grid grid-cols-2 gap-3">
  <button
                   type="button"
                   onClick={() => {
@@ -4236,9 +4080,55 @@ export const Layout: React.FC<LayoutProps> = ({
                     backgroundColor: '#6B1D1D',
                     color: '#FFFFFF',
                   }}
-                  className="py-3 rounded-xl font-serif font-black text-sm hover:bg-[#521313] active:scale-95 transition cursor-pointer shadow-md"
+                  className="py-3 rounded-xl font-serif font-black text-sm hover:bg-[#521313] active:scale-95 transition cursor-pointer shadow-md flex items-center justify-center gap-1.5"
                 >
-                  {language === 'pb' ? 'ਬਾਹਰ ਜਾਓ' : language === 'en' ? 'Exit App' : 'बाहर जाएं'}
+                  <LogOut className="w-4 h-4 shrink-0" />
+                  <span>{language === 'pb' ? 'ਬਾਹਰ ਜਾਓ' : language === 'en' ? 'Exit App' : 'बाहर जाएं'}</span>
+ </button>
+ </div>
+
+ <button
+                type="button"
+                onClick={() => {
+                  sacredHaptics.lightTap();
+                  setShowExitConfirmModal(false);
+                  if (currentView !== 'daily') {
+                    onSelectView('daily');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  } else {
+                    setShowSessionClosedScreen(true);
+                  }
+                }}
+                style={{
+                  borderColor: theme.accentGold,
+                  color: theme.sacredMaroon,
+                  backgroundColor: theme.stepActiveBg,
+                }}
+                className="w-full py-2.5 px-4 rounded-xl border font-serif font-bold text-xs sm:text-sm hover:opacity-90 active:scale-[0.98] transition cursor-pointer flex items-center justify-center gap-1.5"
+              >
+                {currentView !== 'daily' ? (
+                  <>
+                    <Home className="w-4 h-4 shrink-0" />
+                    <span>
+                      {language === 'pb'
+                        ? 'ਮੁੱਖ ਪੰਨੇ ਤੇ ਜਾਓ'
+                        : language === 'en'
+                        ? 'Go to Home Page'
+                        : 'मुख्य पृष्ठ पर जाएं'}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <Feather className="w-4 h-4 shrink-0" />
+                    <span>
+                      {language === 'pb'
+                        ? 'ਸਾਧਨਾ ਵਿਸ਼ਰਾਮ ਮੋਡ'
+                        : language === 'en'
+                        ? 'Rest / Session Closed Screen'
+                        : 'साधना विश्राम स्क्रीन'}
+                    </span>
+                  </>
+                )}
  </button>
  </div>
  </motion.div>
@@ -4264,25 +4154,22 @@ export const Layout: React.FC<LayoutProps> = ({
  </div>
 
  <div className="space-y-3 max-w-md mx-auto">
- <div className="flex justify-center pb-1">
- <SatyanaamBanner language={language} size="md" color={isDarkMode ? '#FDE68A' : '#B45309'} />
- </div>
  <h1 className="text-2xl sm:text-3xl font-serif font-black tracking-wide">
                 {language === 'pb' ? 'ਸਾਧਨਾ ਵਿਸ਼ਰਾਮ' : language === 'en' ? 'Session Closed' : 'साधना विश्राम'}
  </h1>
  <p className="text-sm sm:text-base font-serif leading-relaxed opacity-90 px-4">
                 {language === 'pb'
-                  ? 'ਤੁਹਾਡਾ ਸਵਾਧਿਆਇ ਸੁਰੱਖਿਅਤ ਹੈ। ਹੁਣ ਤੁਸੀਂ ਫ਼ੋਨ ਦਾ Home ਬਟਨ ਦਬਾ ਸਕਦੇ ਹੋ।'
+                  ? 'ਤੁਹਾਡਾ ਸਵਾਧਿਆਇ ਸੁਰੱਖਿਅਤ ਹੈ। ਹੁਣ ਤੁਸੀਂ ਫ਼ੋਨ ਦਾ Home ਬਟਨ ਦਬਾ ਸਕਦੇ ਹੋ ਜਾਂ ਐਪ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ।'
                   : language === 'en'
-                  ? 'Your Swadhyay progress is safely saved. You may now press your phone\'s Home button.'
-                  : 'आपका स्वाध्याय सुरक्षित है। अब आप फ़ोन का Home बटन दबा सकते हैं।'}
+                  ? 'Your Swadhyay progress is safely saved. You may now press your phone\'s Home button or close this tab.'
+                  : 'आपका स्वाध्याय सुरक्षित है। अब आप फ़ोन का Home बटन दबा सकते हैं या यह टैब बंद कर सकते हैं।'}
  </p>
  <div className="pt-2 flex justify-center">
  <SahebBandagiFooter language={language} size="md" color={isDarkMode ? '#FDE68A' : '#92400E'} />
  </div>
  </div>
 
- <div className="pt-6">
+ <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-md px-4">
  <button
                 type="button"
                 onClick={() => {
@@ -4294,15 +4181,58 @@ export const Layout: React.FC<LayoutProps> = ({
                   color: '#FFFFFF',
                   borderColor: '#D97706',
                 }}
-                className="px-8 py-3.5 rounded-2xl border-2 font-serif font-black text-base hover:bg-[#521313] active:scale-95 transition cursor-pointer shadow-xl flex items-center gap-2 mx-auto"
+                className="w-full sm:w-auto px-6 py-3.5 rounded-2xl border-2 font-serif font-black text-sm sm:text-base hover:bg-[#521313] active:scale-95 transition cursor-pointer shadow-xl flex items-center justify-center gap-2 whitespace-nowrap"
               >
- <RefreshCw className="w-4 h-4" />
+ <RefreshCw className="w-4 h-4 shrink-0" />
  <span>
                   {language === 'pb'
                     ? 'ਸਾਹੇਬ ਵਰਲਡ ਵਿੱਚ ਮੁੜ ਪ੍ਰਵੇਸ਼ ਕਰੋ'
                     : language === 'en'
                     ? 'Re-enter Saheb World'
                     : 'साहेब वर्ल्ड में पुनः प्रवेश करें'}
+ </span>
+ </button>
+ <button
+                type="button"
+                onClick={() => {
+                  sacredHaptics.mediumTap();
+                  try {
+                    const cap = (window as any).Capacitor;
+                    if (cap?.Plugins?.App?.exitApp) {
+                      cap.Plugins.App.exitApp();
+                      return;
+                    }
+                  } catch {}
+                  try {
+                    const navApp = (navigator as any).app;
+                    if (navApp?.exitApp) {
+                      navApp.exitApp();
+                      return;
+                    }
+                  } catch {}
+                  try {
+                    window.close();
+                  } catch {}
+                  try {
+                    if (window.history.length > 1) {
+                      window.history.back();
+                    }
+                  } catch {}
+                }}
+                style={{
+                  backgroundColor: isDarkMode ? 'rgba(255,255,255,0.08)' : '#FFFDF8',
+                  color: isDarkMode ? '#FDE68A' : '#6B1D1D',
+                  borderColor: '#C59B27',
+                }}
+                className="w-full sm:w-auto px-6 py-3.5 rounded-2xl border-2 font-serif font-black text-sm sm:text-base hover:opacity-90 active:scale-95 transition cursor-pointer shadow-md flex items-center justify-center gap-2 whitespace-nowrap"
+              >
+ <LogOut className="w-4 h-4 shrink-0" />
+ <span>
+                  {language === 'pb'
+                    ? 'ਬਾਹਰ ਜਾਓ'
+                    : language === 'en'
+                    ? 'Exit App'
+                    : 'बाहर जाएं'}
  </span>
  </button>
  </div>

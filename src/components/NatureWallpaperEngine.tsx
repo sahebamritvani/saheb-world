@@ -209,16 +209,20 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
   // States - Default to first verified folder photo so preview is rich & instant
   const [selectedPreset, setSelectedPreset] = useState<WallpaperPreset>('custom_photo');
   const [customPhotoSrc, setCustomPhotoSrc] = useState<string | null>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('sahebworld_custom_wallpaper_photo');
-      if (saved) return saved;
-    }
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        const saved = localStorage.getItem('sahebworld_custom_wallpaper_photo');
+        if (saved) return saved;
+      }
+    } catch {}
     return defaultDiscoveredItem?.imgSrc || null;
   });
   const [isUserUploadedPhoto, setIsUserUploadedPhoto] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      return Boolean(localStorage.getItem('sahebworld_custom_wallpaper_photo'));
-    }
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        return Boolean(localStorage.getItem('sahebworld_custom_wallpaper_photo'));
+      }
+    } catch {}
     return false;
   });
 
@@ -254,8 +258,15 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
   const [verseFontSize, setVerseFontSize] = useState<number>(40);
   const [bhavarthFontSize, setBhavarthFontSize] = useState<number>(22);
   const [showSatyanaamHeader, setShowSatyanaamHeader] = useState<boolean>(() => {
-    const src = typeof window !== 'undefined' ? localStorage.getItem('sahebworld_custom_wallpaper_photo') || defaultDiscoveredItem?.imgSrc : defaultDiscoveredItem?.imgSrc;
-    return !doesImageHaveBakedSatyanaam(src);
+    try {
+      const src =
+        typeof window !== 'undefined' && window.localStorage
+          ? localStorage.getItem('sahebworld_custom_wallpaper_photo') || defaultDiscoveredItem?.imgSrc
+          : defaultDiscoveredItem?.imgSrc;
+      return !doesImageHaveBakedSatyanaam(src);
+    } catch {
+      return !doesImageHaveBakedSatyanaam(defaultDiscoveredItem?.imgSrc);
+    }
   });
   const [showSahebBandagiFooter, setShowSahebBandagiFooter] = useState<boolean>(true);
   const [showBranding, setShowBranding] = useState<boolean>(true);
@@ -1403,8 +1414,12 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                   onChange={(e) => setSelectedSakhiId(e.target.value)}
                   className="w-full p-2.5 rounded-xl border border-black/15 dark:border-white/15 bg-white dark:bg-zinc-900 text-amber-950 dark:text-amber-100 font-serif text-xs"
                 >
-                  {resolvedSakhis.map((s: Sakhi) => {
-                    const [l1, l2] = formatCoupletIntoTwoLines(s.text[activeLang] || s.text.hi, activeLang);
+                  {(resolvedSakhis || []).map((s: Sakhi) => {
+                    if (!s) return null;
+                    const [l1, l2] = formatCoupletIntoTwoLines(
+                      s.text?.[activeLang] || s.text?.hi || '',
+                      activeLang
+                    );
                     return (
  <option key={s.id} value={s.id}>
                         #{s.number} • {l1} / {l2}
@@ -1429,9 +1444,9 @@ export const NatureWallpaperEngine: React.FC<NatureWallpaperEngineProps> = ({
                   onChange={(e) => setSelectedSalokId(e.target.value)}
                   className="w-full p-2.5 rounded-xl border border-black/15 dark:border-white/15 bg-white dark:bg-zinc-900 text-amber-950 dark:text-amber-100 font-serif text-xs"
                 >
-                  {sggsVerses.map((s) => (
+                  {(sggsVerses || []).map((s) => (
  <option key={s.id} value={s.id}>
-                      {(s.title[activeLang] || s.title.pb)} ({activeLang === 'pb' ? 'ਅੰਗ' : activeLang === 'en' ? 'Ang' : 'अंग'} {s.ang})
+                      {(s?.title?.[activeLang] || s?.title?.pb || s?.title?.hi || '')} ({activeLang === 'pb' ? 'ਅੰਗ' : activeLang === 'en' ? 'Ang' : 'अंग'} {s?.ang || ''})
  </option>
                   ))}
  </select>

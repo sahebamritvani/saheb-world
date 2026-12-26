@@ -322,7 +322,7 @@ function dataUrlToBlob(dataUrl: string): Blob | null {
 
 function createCompactThumbnailFromSource(src: string | Blob): Promise<string | null> {
   return new Promise((resolve) => {
-    if (typeof document === 'undefined') {
+    if (typeof document === 'undefined' || typeof Image === 'undefined') {
       resolve(null);
       return;
     }

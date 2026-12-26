@@ -294,17 +294,14 @@ export const SlotSacredArtwork: React.FC<SlotSacredArtworkProps> = ({
   const safeSlotId = Math.min(60, Math.max(1, Math.round(slotId) || 1));
 
   const cardMeta = useMemo(
-    () => ALL_DASHBOARD_CARDS.find((c) => c.slotNumber === safeSlotId),
+    () => (ALL_DASHBOARD_CARDS || []).find((c) => c?.slotNumber === safeSlotId),
     [safeSlotId]
   );
 
   const spec = MOTIF_CONFIG_BY_SLOT[safeSlotId] || MOTIF_CONFIG_BY_SLOT[1];
   const resolvedTitle =
     customTitle ||
-    (cardMeta ? cardMeta.title[language] || cardMeta.title.hi : `Slot #${safeSlotId}`);
-
-  const invocation =
-    language === 'pb' ? '॥ ਸਤਯਨਾਮ ॥' : language === 'en' ? '॥ Satyanaam ॥' : '॥ सत्यनाम ॥';
+    (cardMeta ? cardMeta.title?.[language] || cardMeta.title?.hi : `Slot #${safeSlotId}`);
 
   const bgGradStart = isDarkMode ? '#271A10' : '#FFFDF7';
   const bgGradMid = isDarkMode ? '#1C130C' : '#FBF1DB';
@@ -761,7 +758,7 @@ export const SlotSacredArtwork: React.FC<SlotSacredArtworkProps> = ({
       <svg
         viewBox="0 0 880 186"
         role="img"
-        aria-label={`${resolvedTitle} — ${spec.caption[language]}`}
+        aria-label={`${resolvedTitle} — ${spec?.caption?.[language] || spec?.caption?.hi || ''}`}
         className={`w-full h-auto block select-none ${compact ? 'max-h-[140px]' : 'max-h-[175px]'}`}
       >
         <defs>
@@ -836,19 +833,6 @@ export const SlotSacredArtwork: React.FC<SlotSacredArtworkProps> = ({
           </g>
         ))}
 
-        {/* Top Invocation Cartouche ("॥ सत्यनाम ॥") */}
-        <text
-          x="440"
-          y="28"
-          textAnchor="middle"
-          fill={maroonInk}
-          fontSize="13.5"
-          fontWeight="800"
-          fontFamily="serif"
-        >
-          {invocation}
-        </text>
-
         {/* Theme-Matched Bespoke Centerpiece */}
         {renderCenterMotif()}
 
@@ -870,17 +854,10 @@ export const SlotSacredArtwork: React.FC<SlotSacredArtworkProps> = ({
       >
         <div className="flex items-center gap-2 min-w-0">
           <span
-            style={{ color: theme.sacredMaroon }}
-            className="text-xs font-black font-serif tabular-nums shrink-0 leading-[1.65]"
-          >
-            Slot #{safeSlotId}
-          </span>
-          <span aria-hidden="true" className="opacity-45">·</span>
-          <span
             style={{ color: subInk }}
             className="text-xs font-bold font-serif truncate leading-[1.7] py-0.5"
           >
-            {spec.caption[language]}
+            {spec?.caption?.[language] || spec?.caption?.hi || ''}
           </span>
         </div>
         <span

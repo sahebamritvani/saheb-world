@@ -74,7 +74,6 @@ const HaziriModal = lazy(() => import('./HaziriModal').then((m) => ({ default: m
 const DailySadhanaQuizModal = lazy(() => import('./DailySadhanaQuizModal').then((m) => ({ default: m.DailySadhanaQuizModal })));
 import { getDailyAffirmation } from '../data/dailyAffirmations';
 import { analytics } from '../services/analytics';
-import { SacredDedicationCard } from './SacredDedicationCard';
 import { sacredHaptics } from '../services/haptics';
 import { getHaziriState, markTodayHaziri, subscribeToHaziri, HaziriState } from '../services/haziriStore';
 import {
@@ -802,15 +801,26 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
 
   // Continue Reading last read state
   const lastReadState = useMemo(() => {
+    const pickText = (val: unknown, fallback: string): string => {
+      if (typeof val === 'string') return val.trim() || fallback;
+      if (val && typeof val === 'object') {
+        const obj = val as Record<string, unknown>;
+        const localized = obj[language] ?? obj.hi ?? obj.pb ?? obj.en;
+        if (typeof localized === 'string' && localized.trim()) return localized.trim();
+      }
+      return fallback;
+    };
     try {
       const histRaw = localStorage.getItem('sahebworld_reading_history');
       if (histRaw) {
         const hist = JSON.parse(histRaw);
-        if (Array.isArray(hist) && hist.length > 0) {
+        if (Array.isArray(hist) && hist.length > 0 && hist[0] && typeof hist[0] === 'object') {
           const item = hist[0];
+          const fallbackTitle = language === 'pb' ? 'ਪਾਵਨ ਗ੍ਰੰਥ' : language === 'en' ? 'Sacred Granth' : 'पावन ग्रन्थ';
+          const fallbackSubtitle = language === 'pb' ? 'ਅਧਿਆਇ' : language === 'en' ? 'Chapter' : 'पावन अध्याय';
           return {
-            title: item.granthTitle || (language === 'pb' ? 'ਪਾਵਨ ਗ੍ਰੰਥ' : language === 'en' ? 'Sacred Granth' : 'पावन ग्रन्थ'),
-            subtitle: item.chapterTitle || (language === 'pb' ? 'ਅਧਿਆਇ' : language === 'en' ? 'Chapter' : 'पावन अध्याय'),
+            title: pickText(item.granthTitle, fallbackTitle),
+            subtitle: pickText(item.chapterTitle, fallbackSubtitle),
             type: 'granth' as const,
             slug: item.granthSlug,
             chapterId: item.chapterId,
@@ -820,10 +830,11 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
       const nitnemRaw = localStorage.getItem('sahebworld_last_read_nitnem');
       if (nitnemRaw) {
         const nitnem = JSON.parse(nitnemRaw);
-        if (nitnem?.title) {
+        const nitnemTitle = pickText(nitnem?.title, '');
+        if (nitnemTitle) {
           return {
             title: language === 'pb' ? 'ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ (Slot #1)' : language === 'en' ? 'Nitnem Gutka Saheb (Slot #1)' : 'नितनेम गुटका साहेब (Slot #1)',
-            subtitle: `${nitnem.title} • ${language === 'pb' ? `ਪੰਨਾ ${Number(nitnem.verseIndex || 0) + 1}` : language === 'en' ? `Page ${Number(nitnem.verseIndex || 0) + 1}` : `पृष्ठ ${Number(nitnem.verseIndex || 0) + 1}`}`,
+            subtitle: `${nitnemTitle} • ${language === 'pb' ? `ਪੰਨਾ ${Number(nitnem.verseIndex || 0) + 1}` : language === 'en' ? `Page ${Number(nitnem.verseIndex || 0) + 1}` : `पृष्ठ ${Number(nitnem.verseIndex || 0) + 1}`}`,
             type: 'nitnem' as const,
           };
         }
@@ -1108,7 +1119,10 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
     return Array.from(catMap.values()).sort((a, b) => b.count - a.count);
   }, [language, sakhisList]);
 
-  const activeDate = selectedDate || new Date();
+  const activeDate =
+    selectedDate instanceof Date && !Number.isNaN(selectedDate.getTime())
+      ? selectedDate
+      : new Date();
   const isToday = useMemo(() => {
     const today = new Date();
     return (
@@ -1660,51 +1674,46 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
         )}
  </div>
 
-      {/* 2. 3 LARGE ROYAL GOLD-BORDERED FEATURED CARDS (Exact Mockup Layout) */}
-      <div className="space-y-3">
+      {/* 2. UNIFORM ROYAL GOLD-BORDERED FEATURED CARDS (2x2 Symmetrical Grid) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {/* Featured Card 1: Nitnem Gutka Saheb (Slot 1) */}
         <div
           id="featured-card-nitnem-slot-1"
           style={{
             background: isDarkMode
-              ? 'linear-gradient(155deg, #2A1D13 0%, #1C130D 60%, #160F0A 100%)'
-              : 'linear-gradient(155deg, #FFFDF7 0%, #F9EFD4 58%, #F1DDB0 100%)',
+              ? 'linear-gradient(155deg, #271B12 0%, #1C130D 100%)'
+              : 'linear-gradient(155deg, #FFFDF7 0%, #F9EFD4 60%, #F1DDB0 100%)',
             borderColor: isDarkMode ? '#C59B27' : '#B47B1B',
           }}
-          className="rounded-3xl border-2 p-4 sm:p-5 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4 relative overflow-hidden"
+          className="rounded-3xl border-2 p-4 sm:p-5 shadow-md flex flex-col justify-between gap-3.5 relative overflow-hidden h-full"
         >
-          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute top-2 left-2 w-3.5 h-3.5 border-t-2 border-l-2 rounded-tl-sm opacity-70" />
-          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute top-2 right-2 w-3.5 h-3.5 border-t-2 border-r-2 rounded-tr-sm opacity-70" />
-          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute bottom-2 left-2 w-3.5 h-3.5 border-b-2 border-l-2 rounded-bl-sm opacity-70" />
-          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute bottom-2 right-2 w-3.5 h-3.5 border-b-2 border-r-2 rounded-br-sm opacity-70" />
+          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute top-2 left-2 w-3.5 h-3.5 border-t-2 border-l-2 rounded-tl-sm opacity-60" />
+          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute top-2 right-2 w-3.5 h-3.5 border-t-2 border-r-2 rounded-tr-sm opacity-60" />
+          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute bottom-2 left-2 w-3.5 h-3.5 border-b-2 border-l-2 rounded-bl-sm opacity-60" />
+          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute bottom-2 right-2 w-3.5 h-3.5 border-b-2 border-r-2 rounded-br-sm opacity-60" />
 
-          <div className="flex items-center gap-3.5 min-w-0 flex-1 text-center sm:text-left flex-col sm:flex-row">
+          <div className="flex items-start gap-3.5 min-w-0">
             <div
               style={{
-                borderColor: isDarkMode ? 'rgba(197, 155, 39, 0.6)' : 'rgba(180, 123, 27, 0.55)',
+                borderColor: isDarkMode ? 'rgba(197, 155, 39, 0.55)' : 'rgba(180, 123, 27, 0.5)',
                 backgroundColor: isDarkMode ? 'rgba(197, 155, 39, 0.14)' : '#FFFDF8',
               }}
-              className="w-14 h-14 rounded-2xl border-2 flex items-center justify-center shrink-0 shadow-xs"
+              className="w-12 h-12 rounded-2xl border-2 flex items-center justify-center shrink-0 shadow-xs"
             >
-              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8 text-amber-700 dark:text-amber-300" aria-hidden="true">
-                <path d="M16 5c-2.6 3.8-3.4 7.8 0 12 3.4-4.2 2.6-8.2 0-12z" />
-                <path d="M16 17c-5-1.6-8.8-.2-10.2 3.8 3.8 1.2 7.6-.2 10.2-3.8z" />
-                <path d="M16 17c5-1.6 8.8-.2 10.2 3.8-3.8 1.2-7.6-.2-10.2-3.8z" />
-                <path d="M7.5 24.5c2.5 1.4 5.4 2 8.5 2s6-.6 8.5-2" />
-              </svg>
+              <BookOpen className="w-6 h-6 text-amber-700 dark:text-amber-300" aria-hidden="true" />
             </div>
-            <div className="min-w-0 space-y-1">
-              <span className="inline-block text-[10px] font-serif font-black px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-900 dark:text-amber-200 border border-amber-500/35 leading-[1.5]">
+            <div className="min-w-0 flex-1 space-y-1">
+              <span className="inline-block text-[10px] font-serif font-black px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-900 dark:text-amber-200 border border-amber-500/35 leading-[1.45]">
                 {language === 'pb' ? 'ਸਲੋਟ 1 • ਨਿਤਨੇਮ' : language === 'en' ? 'Slot 1 • Daily Nitnem' : 'स्लॉट 1 • नित्य पाठ'}
               </span>
-              <h3 className="font-serif font-black text-base sm:text-lg leading-[1.7] py-0.5" style={{ color: theme.sacredMaroon }}>
+              <h3 className="font-serif font-black text-sm sm:text-base leading-[1.55]" style={{ color: theme.sacredMaroon }}>
                 {language === 'pb'
                   ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਨਿਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ (ਸਲੋਟ 1)'
                   : language === 'en'
                   ? 'Satguru Kabir Saheb Nitnem Gutka Saheb (Slot 1)'
                   : 'सतगुरु कबीर साहेब नितनेम गुटका साहेब (स्लॉट 1)'}
               </h3>
-              <p className="text-xs font-serif opacity-85 leading-[1.65]" style={{ color: theme.textSecondary }}>
+              <p className="text-xs font-serif opacity-85 leading-[1.55] line-clamp-2" style={{ color: theme.textSecondary }}>
                 {language === 'pb'
                   ? 'ਬੰਦੀਛੋੜ ਵੰਦਨਾ, ਪ੍ਰਭਾਤ ਪਾਠ, ਮਧਿਆਹਨ, ਸੰਧਿਆ, ਰਾਤਰੀ ਤੇ ਆਰਤੀ'
                   : language === 'en'
@@ -1720,156 +1729,196 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
               sacredHaptics.lightTap();
               if (onNavigateView) onNavigateView('nitnem-gutka');
             }}
-            style={{
-              background: 'linear-gradient(135deg, #D97706 0%, #B45309 100%)',
-              color: '#FFFDF7',
-              borderColor: '#FDE68A',
-            }}
-            className="min-h-[44px] px-5 py-2 rounded-2xl border font-serif font-black text-sm flex items-center gap-2 shadow-md hover:brightness-110 active:scale-95 transition cursor-pointer shrink-0 whitespace-nowrap"
+            style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
+            className="w-full min-h-[40px] py-2 px-3 rounded-xl font-serif font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs hover:opacity-95 active:scale-[0.98] transition cursor-pointer whitespace-nowrap"
           >
-            <Play className="w-4 h-4 fill-current" />
+            <Play className="w-3.5 h-3.5 fill-current shrink-0" />
             <span>{language === 'pb' ? 'ਸ਼ੁਰੂ ਕਰੋ' : language === 'en' ? 'Start Recitation' : 'प्रारंभ करें'}</span>
           </button>
         </div>
 
-        {/* Featured Cards 2 & 3 side-by-side on sm+ */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {/* Featured Card 2: Sri Guru Granth Sahib Vani (Slot 8) */}
-          <button
-            type="button"
-            id="featured-card-sggs-slot-8"
-            onClick={() => {
-              sacredHaptics.lightTap();
-              if (onNavigateView) onNavigateView('sggs-kabir-bani');
-            }}
-            style={{
-              background: isDarkMode
-                ? 'linear-gradient(155deg, #271B12 0%, #1C130D 100%)'
-                : 'linear-gradient(155deg, #FFFDF7 0%, #F9EFD4 60%, #F1DDB0 100%)',
-              borderColor: isDarkMode ? '#C59B27' : '#B47B1B',
-            }}
-            className="rounded-3xl border-2 p-4 sm:p-5 shadow-md text-left flex items-center gap-3.5 hover:scale-[1.01] active:scale-[0.985] transition cursor-pointer group relative overflow-hidden"
-          >
+        {/* Featured Card 2: Sri Guru Granth Sahib Vani (Slot 8) */}
+        <div
+          id="featured-card-sggs-slot-8"
+          style={{
+            background: isDarkMode
+              ? 'linear-gradient(155deg, #271B12 0%, #1C130D 100%)'
+              : 'linear-gradient(155deg, #FFFDF7 0%, #F9EFD4 60%, #F1DDB0 100%)',
+            borderColor: isDarkMode ? '#C59B27' : '#B47B1B',
+          }}
+          className="rounded-3xl border-2 p-4 sm:p-5 shadow-md flex flex-col justify-between gap-3.5 relative overflow-hidden h-full"
+        >
+          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute top-2 left-2 w-3.5 h-3.5 border-t-2 border-l-2 rounded-tl-sm opacity-60" />
+          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute top-2 right-2 w-3.5 h-3.5 border-t-2 border-r-2 rounded-tr-sm opacity-60" />
+          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute bottom-2 left-2 w-3.5 h-3.5 border-b-2 border-l-2 rounded-bl-sm opacity-60" />
+          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute bottom-2 right-2 w-3.5 h-3.5 border-b-2 border-r-2 rounded-br-sm opacity-60" />
+
+          <div className="flex items-start gap-3.5 min-w-0">
             <div
               style={{
                 borderColor: isDarkMode ? 'rgba(197, 155, 39, 0.55)' : 'rgba(180, 123, 27, 0.5)',
                 backgroundColor: isDarkMode ? 'rgba(197, 155, 39, 0.14)' : '#FFFDF8',
               }}
-              className="w-12 h-12 rounded-2xl border-2 flex items-center justify-center shrink-0"
+              className="w-12 h-12 rounded-2xl border-2 flex items-center justify-center shrink-0 shadow-xs"
             >
-              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="w-7 h-7 text-amber-700 dark:text-amber-300" aria-hidden="true">
-                <path d="M16 5c-2.6 3.8-3.4 7.8 0 12 3.4-4.2 2.6-8.2 0-12z" />
-                <path d="M16 17c-5-1.6-8.8-.2-10.2 3.8 3.8 1.2 7.6-.2 10.2-3.8z" />
-                <path d="M16 17c5-1.6 8.8-.2 10.2 3.8-3.8 1.2-7.6-.2-10.2-3.8z" />
-                <path d="M7.5 24.5c2.5 1.4 5.4 2 8.5 2s6-.6 8.5-2" />
-              </svg>
+              <ScrollText className="w-6 h-6 text-amber-700 dark:text-amber-300" aria-hidden="true" />
             </div>
-            <div className="min-w-0 flex-1 space-y-0.5">
-              <span className="text-[10px] font-serif font-black text-amber-800 dark:text-amber-300 block leading-[1.5]">
+            <div className="min-w-0 flex-1 space-y-1">
+              <span className="inline-block text-[10px] font-serif font-black px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-900 dark:text-amber-200 border border-amber-500/35 leading-[1.45]">
                 {language === 'pb' ? 'ਸਲੋਟ 8 • ਪਾਵਨ ਬਾਣੀ' : language === 'en' ? 'Slot 8 • Sacred Vani' : 'स्लॉट 8 • पावन वाणी'}
               </span>
-              <h4 className="font-serif font-black text-sm sm:text-base leading-[1.65]" style={{ color: theme.sacredMaroon }}>
+              <h4 className="font-serif font-black text-sm sm:text-base leading-[1.55]" style={{ color: theme.sacredMaroon }}>
                 {language === 'pb'
                   ? 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਬਾਣੀ (ਸਲੋਟ 8)'
                   : language === 'en'
                   ? 'Sri Guru Granth Sahib Vani (Slot 8)'
                   : 'श्री गुरु ग्रंथ साहिब वाणी (स्लॉट 8)'}
               </h4>
+              <p className="text-xs font-serif opacity-85 leading-[1.55] line-clamp-2" style={{ color: theme.textSecondary }}>
+                {language === 'pb'
+                  ? 'ਸਤਗੁਰੂ ਕਬੀਰ ਸਾਹੇਬ ਜੀ ਦੇ ਪਾਵਨ ਸ਼ਬਦ ਤੇ ਸਲੋਕ ਸੰਗ੍ਰਹਿ'
+                  : language === 'en'
+                  ? 'Sacred Shabads & Saloks of Satguru Kabir Saheb'
+                  : 'सतगुरु कबीर साहेब जी के पावन शब्द एवं सलोक संग्रह'}
+              </p>
             </div>
-            <ChevronRight className="w-5 h-5 text-amber-700 dark:text-amber-300 shrink-0 group-hover:translate-x-1 transition-transform" />
-          </button>
+          </div>
 
-          {/* Featured Card 3: Sakhi & Vani Card & Wallpaper Generator (Slots 48 & 55) */}
-          <div
-            id="featured-card-wallpaper-studio"
-            style={{
-              background: isDarkMode
-                ? 'linear-gradient(155deg, #271B12 0%, #1C130D 100%)'
-                : 'linear-gradient(155deg, #FFFDF7 0%, #F9EFD4 60%, #F1DDB0 100%)',
-              borderColor: isDarkMode ? '#C59B27' : '#B47B1B',
+          <button
+            type="button"
+            onClick={() => {
+              sacredHaptics.lightTap();
+              if (onNavigateView) onNavigateView('sggs-kabir-bani');
             }}
-            className="rounded-3xl border-2 p-4 sm:p-5 shadow-md flex flex-col justify-between gap-3 relative overflow-hidden"
+            style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
+            className="w-full min-h-[40px] py-2 px-3 rounded-xl font-serif font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs hover:opacity-95 active:scale-[0.98] transition cursor-pointer whitespace-nowrap"
           >
-            <div className="flex items-center gap-3.5 min-w-0">
-              <div
-                style={{
-                  borderColor: isDarkMode ? 'rgba(197, 155, 39, 0.55)' : 'rgba(180, 123, 27, 0.5)',
-                  backgroundColor: isDarkMode ? 'rgba(197, 155, 39, 0.14)' : '#FFFDF8',
-                }}
-                className="w-12 h-12 rounded-2xl border-2 flex items-center justify-center shrink-0"
-              >
-                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="w-7 h-7 text-amber-700 dark:text-amber-300" aria-hidden="true">
-                  <path d="M16 5c-2.6 3.8-3.4 7.8 0 12 3.4-4.2 2.6-8.2 0-12z" />
-                  <path d="M16 17c-5-1.6-8.8-.2-10.2 3.8 3.8 1.2 7.6-.2 10.2-3.8z" />
-                  <path d="M16 17c5-1.6 8.8-.2 10.2 3.8-3.8 1.2-7.6-.2-10.2-3.8z" />
-                  <path d="M7.5 24.5c2.5 1.4 5.4 2 8.5 2s6-.6 8.5-2" />
-                </svg>
-              </div>
-              <div className="min-w-0 flex-1 space-y-0.5">
-                <span className="text-[10px] font-serif font-black text-amber-800 dark:text-amber-300 block leading-[1.5]">
-                  {language === 'pb' ? 'ਸਲੋਟ 48 ਤੇ 55' : language === 'en' ? 'Slots 48 & 55' : 'स्लॉट 48 व 55'}
-                </span>
-                <h4 className="font-serif font-black text-sm sm:text-base leading-[1.65]" style={{ color: theme.sacredMaroon }}>
-                  {language === 'pb'
-                    ? 'ਸਾਖੀ ਅਤੇ ਬਾਣੀ ਕਾਰਡ ਤੇ ਵਾਲਪੇਪਰ ਜਨਰੇਟਰ (ਸਲੋਟ 48 ਤੇ 55)'
-                    : language === 'en'
-                    ? 'Sakhi & Vani Card & Wallpaper Generator (Slots 48 & 55)'
-                    : 'साखी एवं वाणी कार्ड व वॉलपेपर जनरेटर (स्लॉट 48 व 55)'}
-                </h4>
-              </div>
+            <span>{language === 'pb' ? 'ਬਾਣੀ ਖੋਲ੍ਹੋ' : language === 'en' ? 'Open Vani' : 'वाणी खोलें'}</span>
+            <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+          </button>
+        </div>
+
+        {/* Featured Card 3: Sakhi & Vani Card & Wallpaper Generator (Slots 48 & 55) */}
+        <div
+          id="featured-card-wallpaper-studio"
+          style={{
+            background: isDarkMode
+              ? 'linear-gradient(155deg, #271B12 0%, #1C130D 100%)'
+              : 'linear-gradient(155deg, #FFFDF7 0%, #F9EFD4 60%, #F1DDB0 100%)',
+            borderColor: isDarkMode ? '#C59B27' : '#B47B1B',
+          }}
+          className="rounded-3xl border-2 p-4 sm:p-5 shadow-md flex flex-col justify-between gap-3.5 relative overflow-hidden h-full"
+        >
+          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute top-2 left-2 w-3.5 h-3.5 border-t-2 border-l-2 rounded-tl-sm opacity-60" />
+          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute top-2 right-2 w-3.5 h-3.5 border-t-2 border-r-2 rounded-tr-sm opacity-60" />
+          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute bottom-2 left-2 w-3.5 h-3.5 border-b-2 border-l-2 rounded-bl-sm opacity-60" />
+          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute bottom-2 right-2 w-3.5 h-3.5 border-b-2 border-r-2 rounded-br-sm opacity-60" />
+
+          <div className="flex items-start gap-3.5 min-w-0">
+            <div
+              style={{
+                borderColor: isDarkMode ? 'rgba(197, 155, 39, 0.55)' : 'rgba(180, 123, 27, 0.5)',
+                backgroundColor: isDarkMode ? 'rgba(197, 155, 39, 0.14)' : '#FFFDF8',
+              }}
+              className="w-12 h-12 rounded-2xl border-2 flex items-center justify-center shrink-0 shadow-xs"
+            >
+              <Layers className="w-6 h-6 text-amber-700 dark:text-amber-300" aria-hidden="true" />
             </div>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  sacredHaptics.lightTap();
-                  if (onNavigateView) onNavigateView('vani-card-maker');
-                }}
-                style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
-                className="flex-1 py-1.5 px-3 rounded-xl font-serif font-bold text-xs cursor-pointer hover:opacity-95 active:scale-95 transition whitespace-nowrap"
-              >
-                {language === 'pb' ? 'ਕਾਰਡ ਮੇਕਰ (#48)' : language === 'en' ? 'Card Maker (#48)' : 'कार्ड मेकर (#48)'}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  sacredHaptics.lightTap();
-                  if (onNavigateView) onNavigateView('nature-wallpaper');
-                }}
-                style={{ borderColor: theme.accentGold, color: theme.sacredMaroon, backgroundColor: theme.stepActiveBg }}
-                className="flex-1 py-1.5 px-3 rounded-xl border font-serif font-bold text-xs cursor-pointer hover:bg-amber-500/20 active:scale-95 transition whitespace-nowrap"
-              >
-                {language === 'pb' ? 'ਵਾਲਪੇਪਰ (#55)' : language === 'en' ? 'Wallpaper (#55)' : 'वॉलपेपर (#55)'}
-              </button>
+            <div className="min-w-0 flex-1 space-y-1">
+              <span className="inline-block text-[10px] font-serif font-black px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-900 dark:text-amber-200 border border-amber-500/35 leading-[1.45]">
+                {language === 'pb' ? 'ਸਲੋਟ 48 ਤੇ 55' : language === 'en' ? 'Slots 48 & 55' : 'स्लॉट 48 व 55'}
+              </span>
+              <h4 className="font-serif font-black text-sm sm:text-base leading-[1.55]" style={{ color: theme.sacredMaroon }}>
+                {language === 'pb'
+                  ? 'ਸਾਖੀ ਅਤੇ ਬਾਣੀ ਕਾਰਡ ਤੇ ਵਾਲਪੇਪਰ ਜਨਰੇਟਰ (ਸਲੋਟ 48 ਤੇ 55)'
+                  : language === 'en'
+                  ? 'Sakhi & Vani Card & Wallpaper Generator (Slots 48 & 55)'
+                  : 'साखी एवं वाणी कार्ड व वॉलपेपर जनरेटर (स्लॉट 48 व 55)'}
+              </h4>
+              <p className="text-xs font-serif opacity-85 leading-[1.55] line-clamp-2" style={{ color: theme.textSecondary }}>
+                {language === 'pb'
+                  ? 'ਪਾਵਨ ਬਾਣੀ ਦੇ ਸੁੰਦਰ ਕਾਰਡ ਅਤੇ ਕੁਦਰਤੀ ਵਾਲਪੇਪਰ ਬਣਾਓ'
+                  : language === 'en'
+                  ? 'Create sacred Vani quote cards & serene wallpapers'
+                  : 'पावन वाणी के सुंदर कार्ड एवं प्राकृतिक वॉलपेपर बनाएं'}
+              </p>
             </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                sacredHaptics.lightTap();
+                if (onNavigateView) onNavigateView('vani-card-maker');
+              }}
+              style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
+              className="flex-1 min-h-[40px] py-2 px-2.5 rounded-xl font-serif font-bold text-xs cursor-pointer hover:opacity-95 active:scale-[0.98] transition whitespace-nowrap shadow-xs"
+            >
+              {language === 'pb' ? 'ਕਾਰਡ ਮੇਕਰ (#48)' : language === 'en' ? 'Card Maker (#48)' : 'कार्ड मेकर (#48)'}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                sacredHaptics.lightTap();
+                if (onNavigateView) onNavigateView('nature-wallpaper');
+              }}
+              style={{ borderColor: theme.accentGold, color: theme.sacredMaroon, backgroundColor: theme.stepActiveBg }}
+              className="flex-1 min-h-[40px] py-2 px-2.5 rounded-xl border font-serif font-bold text-xs cursor-pointer hover:bg-amber-500/20 active:scale-[0.98] transition whitespace-nowrap"
+            >
+              {language === 'pb' ? 'ਵਾਲਪੇਪਰ (#55)' : language === 'en' ? 'Wallpaper (#55)' : 'वॉलपेपर (#55)'}
+            </button>
           </div>
         </div>
 
-        {/* Compact Continue Reading Strip */}
+        {/* Featured Card 4: Continue Reading */}
         <div
-          onClick={handleResumeReading}
+          id="featured-card-continue-reading"
           style={{
             background: isDarkMode
-              ? 'linear-gradient(160deg, #241911 0%, #1C130D 100%)'
-              : 'linear-gradient(160deg, #FFFDF6 0%, #FAF0D7 60%, #F4E2B8 100%)',
+              ? 'linear-gradient(155deg, #271B12 0%, #1C130D 100%)'
+              : 'linear-gradient(155deg, #FFFDF7 0%, #F9EFD4 60%, #F1DDB0 100%)',
             borderColor: isDarkMode ? '#C59B27' : '#B47B1B',
           }}
-          className="rounded-2xl border p-3 shadow-xs flex items-center justify-between gap-3 cursor-pointer hover:shadow-md transition group active:scale-[0.99]"
+          className="rounded-3xl border-2 p-4 sm:p-5 shadow-md flex flex-col justify-between gap-3.5 relative overflow-hidden h-full"
         >
-          <div className="flex items-center gap-3 min-w-0 flex-1">
-            <div className="w-8 h-8 rounded-xl bg-amber-700 text-white flex items-center justify-center shadow-xs shrink-0">
-              <BookOpen className="w-4 h-4 text-amber-100" />
+          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute top-2 left-2 w-3.5 h-3.5 border-t-2 border-l-2 rounded-tl-sm opacity-60" />
+          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute top-2 right-2 w-3.5 h-3.5 border-t-2 border-r-2 rounded-tr-sm opacity-60" />
+          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute bottom-2 left-2 w-3.5 h-3.5 border-b-2 border-l-2 rounded-bl-sm opacity-60" />
+          <span aria-hidden="true" style={{ borderColor: isDarkMode ? '#C59B27' : '#B47B1B' }} className="pointer-events-none absolute bottom-2 right-2 w-3.5 h-3.5 border-b-2 border-r-2 rounded-br-sm opacity-60" />
+
+          <div className="flex items-start gap-3.5 min-w-0">
+            <div
+              style={{
+                borderColor: isDarkMode ? 'rgba(197, 155, 39, 0.55)' : 'rgba(180, 123, 27, 0.5)',
+                backgroundColor: isDarkMode ? 'rgba(197, 155, 39, 0.14)' : '#FFFDF8',
+              }}
+              className="w-12 h-12 rounded-2xl border-2 flex items-center justify-center shrink-0 shadow-xs"
+            >
+              <Bookmark className="w-6 h-6 text-amber-700 dark:text-amber-300" aria-hidden="true" />
             </div>
-            <div className="min-w-0 flex-1">
-              <span className="text-[10px] font-serif font-black uppercase tracking-wider block text-amber-800 dark:text-amber-300 truncate leading-[1.5]">
+            <div className="min-w-0 flex-1 space-y-1">
+              <span className="inline-block text-[10px] font-serif font-black px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-900 dark:text-amber-200 border border-amber-500/35 leading-[1.45]">
                 {language === 'pb' ? 'ਜਿੱਥੇ ਛੱਡਿਆ ਸੀ ਉੱਥੋਂ ਪੜ੍ਹੋ' : language === 'en' ? 'Continue Reading' : 'जहाँ छोड़ा था वहाँ से पढ़ें'}
               </span>
-              <h4 className="text-xs sm:text-sm font-serif font-black truncate leading-[1.6]" style={{ color: theme.sacredMaroon }}>
-                {lastReadState?.title || 'Saheb World'} — {lastReadState?.subtitle || ''}
+              <h4 className="font-serif font-black text-sm sm:text-base leading-[1.55] line-clamp-2" style={{ color: theme.sacredMaroon }}>
+                {lastReadState?.title || 'Saheb World'}
               </h4>
+              <p className="text-xs font-serif opacity-85 leading-[1.55] line-clamp-2" style={{ color: theme.textSecondary }}>
+                {lastReadState?.subtitle || ''}
+              </p>
             </div>
           </div>
-          <ChevronRight className="w-4 h-4 text-amber-700 dark:text-amber-300 group-hover:translate-x-1 transition-transform shrink-0" />
+
+          <button
+            type="button"
+            onClick={handleResumeReading}
+            style={{ backgroundColor: theme.buttonPrimaryBg, color: theme.buttonPrimaryText }}
+            className="w-full min-h-[40px] py-2 px-3 rounded-xl font-serif font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs hover:opacity-95 active:scale-[0.98] transition cursor-pointer whitespace-nowrap"
+          >
+            <span>{language === 'pb' ? 'ਮੁੜ ਪੜ੍ਹੋ' : language === 'en' ? 'Resume Reading' : 'पुनः पढ़ें'}</span>
+            <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+          </button>
         </div>
       </div>
 
@@ -2959,20 +3008,6 @@ export const DailyPawanSakhi: React.FC<DailyPawanSakhiProps> = ({
  </div>
         )}
  </section>
-
-      {/* ========================================================================= */}
-      {/* HOME SCREEN FOOTER CARD: पावन समर्पण एवं वसुधैव कुटुम्बकम्              */}
-      {/* ========================================================================= */}
- <SacredDedicationCard
-        language={language}
-        variant="home"
-        onOpenCardMaker={() => {
-          if (onNavigateView) {
-            onNavigateView('vani-card-maker');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-        }}
-      />
 
       {/* Single v1.0.0 & Saheb Bandagi footer is rendered once inside Layout.tsx bottom bar */}
 

@@ -289,12 +289,6 @@ export const AmritvaniSangrahView: React.FC<AmritvaniSangrahViewProps> = ({ lang
         }}
         className="rounded-3xl border-2 p-5 sm:p-7 shadow-lg space-y-3 text-center"
       >
- <div
-          style={{ color: theme.sacredMaroon }}
-          className="text-xs sm:text-sm font-black font-serif tracking-wide"
-        >
-          {language === 'pb' ? '॥ ਸਤਯਨਾਮ ॥' : language === 'en' ? '॥ Satyanaam ॥' : '॥ सत्यनाम ॥'}
- </div>
  <h2
           style={{ color: theme.sacredMaroon }}
           className="text-xl sm:text-3xl font-black font-serif leading-tight"

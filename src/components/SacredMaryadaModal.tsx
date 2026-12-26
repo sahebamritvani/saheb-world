@@ -10,7 +10,8 @@ import {
   ChevronDown,
   ChevronUp,
   ExternalLink,
-  BookOpen
+  BookOpen,
+  Flame
 } from 'lucide-react';
 import { Language, SACRED_BRANDING } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
@@ -293,7 +294,9 @@ export const SacredMaryadaModal: React.FC<SacredMaryadaModalProps> = ({
             {/* Respectful Core Disclaimer Callout Box */}
  <div className="p-4 rounded-2xl bg-amber-500/10 dark:bg-amber-500/5 border-2 border-amber-500/40 text-center space-y-2">
  <div className="flex justify-center">
-   <BookOpen className="w-6 h-6 text-amber-700 dark:text-amber-300" />
+   <div className="w-11 h-11 rounded-full bg-amber-500/15 border border-amber-500/40 flex items-center justify-center shadow-xs">
+     <Flame className="w-5 h-5 text-amber-700 dark:text-amber-300" />
+   </div>
  </div>
  <p className="font-serif font-black text-sm sm:text-base text-amber-900 dark:text-amber-200 leading-relaxed">
                 {language === 'pb' 

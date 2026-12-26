@@ -665,13 +665,6 @@ export const BrahmandDarshanChart: React.FC<BrahmandDarshanChartProps> = ({
         <span aria-hidden="true" className="pointer-events-none absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-amber-600/50 rounded-br-sm" />
 
         <div className="text-center space-y-3 max-w-3xl mx-auto">
-          <div
-            style={{ color: theme.sacredMaroon }}
-            className="text-sm sm:text-base font-black font-serif tracking-wide leading-[1.7] py-0.5"
-          >
-            {language === 'pb' ? '॥ ਸਤਯਨਾਮ ॥' : language === 'en' ? '॥ Satyanaam ॥' : '॥ सत्यनाम ॥'}
-          </div>
-
           <h2
             style={{ color: primaryInk }}
             className="text-base sm:text-xl font-black font-serif leading-[1.7] py-0.5"
@@ -865,7 +858,7 @@ export const BrahmandDarshanChart: React.FC<BrahmandDarshanChartProps> = ({
                 <circle cx="0" cy="0" r="18" fill="none" stroke="#D97706" strokeWidth="0.9" strokeDasharray="3 3" />
               </g>
 
-              {/* Centered Satyanaam Invocation Above Axis */}
+              {/* Centered Cosmic Apex Label Above Axis */}
               <text
                 x="445"
                 y="77"
@@ -875,7 +868,7 @@ export const BrahmandDarshanChart: React.FC<BrahmandDarshanChartProps> = ({
                 fontWeight="800"
                 fontFamily="serif"
               >
-                {language === 'pb' ? '॥ ਸਤਯਨਾਮ ॥' : language === 'en' ? '॥ Satyanaam ॥' : '॥ सत्यनाम ॥'}
+                {language === 'pb' ? 'ਅਨਾਮੀ · ਸਤਿਪੁਰੁਸ਼' : language === 'en' ? 'Anami · Satlok' : 'अनामी · सतलोक'}
               </text>
 
               {/* Central Creation Sutra Ribbon inside SVG */}

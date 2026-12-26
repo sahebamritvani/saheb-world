@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { AppView, Language } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
 import {
-  scrollActiveReaderToTop,
+  scrollActiveReaderToVaniStart,
+  suppressAutoScrollEndDetection,
   suppressUpwardScrollDetection,
   useAutoScroll,
 } from '../hooks/useAutoScroll';
@@ -87,6 +88,14 @@ export const GlobalMode7Controller: React.FC<GlobalMode7ControllerProps> = ({
   const [topOffsetPx, setTopOffsetPx] = useState<number>(() => measureTopBarOffset(isFullscreen));
 
   const countdownTimerRef = useRef<number | null>(null);
+  const transitionTimersRef = useRef<number[]>([]);
+  const isTransitioningRef = useRef<boolean>(false);
+
+  const clearTransitionTimers = useCallback(() => {
+    transitionTimersRef.current.forEach((id) => window.clearTimeout(id));
+    transitionTimersRef.current = [];
+    isTransitioningRef.current = false;
+  }, []);
 
   const clearCountdownTimer = useCallback(() => {
     if (countdownTimerRef.current !== null) {
@@ -102,8 +111,9 @@ export const GlobalMode7Controller: React.FC<GlobalMode7ControllerProps> = ({
       setScrollRunKey((k) => k + 1);
     } else {
       clearCountdownTimer();
+      clearTransitionTimers();
     }
-  }, [isMode7Active, isAutoScrolling, clearCountdownTimer]);
+  }, [isMode7Active, isAutoScrolling, clearCountdownTimer, clearTransitionTimers]);
 
   // Breathing 4-phase rhythm timer (only active while Breathing Guide is ON)
   useEffect(() => {
@@ -173,46 +183,49 @@ export const GlobalMode7Controller: React.FC<GlobalMode7ControllerProps> = ({
   useEffect(() => {
     return () => {
       clearCountdownTimer();
+      clearTransitionTimers();
     };
-  }, [clearCountdownTimer]);
+  }, [clearCountdownTimer, clearTransitionTimers]);
 
   const handleUserScrollUp = useCallback(() => {
     clearCountdownTimer();
+    clearTransitionTimers();
     pauseMode7AutoScroll();
-  }, [clearCountdownTimer, pauseMode7AutoScroll]);
+  }, [clearCountdownTimer, clearTransitionTimers, pauseMode7AutoScroll]);
 
   const handleCompleteScroll = useCallback(() => {
+    if (isTransitioningRef.current) return;
     const nav = chapterNavigatorRef.current;
     if (nav && nav.hasNextChapter()) {
       clearCountdownTimer();
-      setNextChapterCountdown(3);
+      clearTransitionTimers();
+      isTransitioningRef.current = true;
+      suppressUpwardScrollDetection(1300);
+      suppressAutoScrollEndDetection(1200);
 
-      let remaining = 3;
-      countdownTimerRef.current = window.setInterval(() => {
-        remaining -= 1;
-        if (remaining > 0) {
-          setNextChapterCountdown(remaining);
-          return;
-        }
-        clearCountdownTimer();
-        suppressUpwardScrollDetection(800);
-        scrollActiveReaderToTop(nav.preferredContainerRef?.current || null);
-        nav.goToNextChapter();
-        window.setTimeout(() => {
-          suppressUpwardScrollDetection(750);
-          scrollActiveReaderToTop(nav.preferredContainerRef?.current || null);
-        }, 90);
-        window.setTimeout(() => {
-          suppressUpwardScrollDetection(650);
-          scrollActiveReaderToTop(nav.preferredContainerRef?.current || null);
-        }, 280);
+      nav.goToNextChapter();
+
+      const alignToNewVaniStart = () => {
+        suppressUpwardScrollDetection(1000);
+        suppressAutoScrollEndDetection(900);
+        const preferred = chapterNavigatorRef.current?.preferredContainerRef?.current || null;
+        scrollActiveReaderToVaniStart(preferred, 'instant');
+      };
+
+      const t0 = window.setTimeout(alignToNewVaniStart, 40);
+      const t1 = window.setTimeout(alignToNewVaniStart, 140);
+      const t2 = window.setTimeout(() => {
+        alignToNewVaniStart();
+        isTransitioningRef.current = false;
         setScrollRunKey((k) => k + 1);
-      }, 1000);
+      }, 260);
+      transitionTimersRef.current = [t0, t1, t2];
     } else {
       clearCountdownTimer();
+      clearTransitionTimers();
       pauseMode7AutoScroll();
     }
-  }, [chapterNavigatorRef, clearCountdownTimer, pauseMode7AutoScroll]);
+  }, [chapterNavigatorRef, clearCountdownTimer, clearTransitionTimers, pauseMode7AutoScroll]);
 
   const navHandle = chapterNavigatorRef.current;
   const isPageFlipMode =

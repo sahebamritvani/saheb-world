@@ -84,10 +84,10 @@ export const UserGuideView: React.FC<UserGuideViewProps> = ({
     {
       id: 'swadhyay-11-steps',
       icon: Compass,
-      badge: 'मुख्य साधना',
+      badge: { hi: 'मुख्य साधना', pb: 'ਮੁੱਖ ਸਾਧਨਾ', en: 'Core Practice' },
       title: {
-        hi: '१. पावन ११-चरणीय स्वाध्याय पद्धति (11-Step Swadhyay)',
-        pb: '੧. ਪਵਿੱਤਰ ੧੧-ਚਰਣੀ ਸਵਾਧਿਆਏ ਪੱਧਤੀ (11-Step Swadhyay)',
+        hi: '१. पावन ११-चरणीय स्वाध्याय पद्धति',
+        pb: '੧. ਪਵਿੱਤਰ ੧੧-ਚਰਣੀ ਸਵਾਧਿਆਏ ਵਿਧੀ',
         en: '1. Sacred 11-Step Swadhyay Paddhati'
       },
       summary: {
@@ -272,10 +272,10 @@ export const UserGuideView: React.FC<UserGuideViewProps> = ({
     {
       id: 'nitnem-gutka',
       icon: BookOpen,
-      badge: 'नित्य नियम',
+      badge: { hi: 'नित्य नियम', pb: 'ਨਿੱਤ ਨੇਮ', en: 'Daily Prayers' },
       title: {
-        hi: '२. नितनेम गुटका साहेब (Nitnem Gutka Reader)',
-        pb: '੨. ਨਿੱਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ (Nitnem Gutka Reader)',
+        hi: '२. नितनेम गुटका साहेब',
+        pb: '੨. ਨਿੱਤਨੇਮ ਗੁਟਕਾ ਸਾਹੇਬ',
         en: '2. Nitnem Gutka Sacred Daily Prayers'
       },
       summary: {
@@ -345,10 +345,10 @@ export const UserGuideView: React.FC<UserGuideViewProps> = ({
     {
       id: 'zen-focus-mode',
       icon: Sparkles,
-      badge: 'एकाग्रता',
+      badge: { hi: 'एकाग्रता', pb: 'ਇਕਾਗਰਤਾ', en: 'Focus Mode' },
       title: {
-        hi: '३. जेन एकाग्रता मोड (Zen Focus Mode)',
-        pb: '੩. ਜ਼ੈਨ ਇਕਾਗਰਤਾ ਮੋਡ (Zen Focus Mode)',
+        hi: '३. ज़ेन एकाग्रता मोड',
+        pb: '੩. ਜ਼ੈਨ ਇਕਾਗਰਤਾ ਮੋਡ',
         en: '3. Zen Focus Mode'
       },
       summary: {
@@ -403,10 +403,10 @@ export const UserGuideView: React.FC<UserGuideViewProps> = ({
     {
       id: 'certificate-guide',
       icon: Award,
-      badge: 'सिद्धि प्रमाण',
+      badge: { hi: 'सिद्धि प्रमाण', pb: 'ਸਿੱਧੀ ਪ੍ਰਮਾਣ', en: 'Certificate' },
       title: {
-        hi: '४. पावन स्वाध्याय सिद्धि प्रमाण-पत्र (Certificate)',
-        pb: '੪. ਪਵਿੱਤਰ ਸਵਾਧਿਆਏ ਸਿੱਧੀ ਪ੍ਰਮਾਣ-ਪੱਤਰ (Certificate)',
+        hi: '४. पावन स्वाध्याय सिद्धि प्रमाण-पत्र',
+        pb: '੪. ਪਵਿੱਤਰ ਸਵਾਧਿਆਏ ਸਿੱਧੀ ਪ੍ਰਮਾਣ-ਪੱਤਰ',
         en: '4. Swadhyay Completion Certificate'
       },
       summary: {
@@ -461,11 +461,11 @@ export const UserGuideView: React.FC<UserGuideViewProps> = ({
     {
       id: 'quick-scroll-guide',
       icon: ChevronsUp,
-      badge: 'नेविगेशन',
+      badge: { hi: 'नेविगेशन', pb: 'ਨੈਵੀਗੇਸ਼ਨ', en: 'Navigation' },
       title: {
-        hi: '५. फ्लोटिंग क्विक-स्क्रॉल नेविगेशन (Quick Scroll)',
-        pb: '੫. ਫਲੋਟਿੰਗ ਕੁਇਕ-ਸਕ੍ਰੌਲ ਨੈਵੀਗੇਸ਼ਨ (Quick Scroll)',
-        en: '5. Floating Quick Scroll Navigation'
+        hi: '५. त्वरित स्क्रॉल नेविगेशन',
+        pb: '੫. ਤੁਰੰਤ ਸਕ੍ਰੌਲ ਨੈਵੀਗੇਸ਼ਨ',
+        en: '5. Quick Scroll Navigation'
       },
       summary: {
         hi: 'मोबाइल स्क्रीन पर अंगूठे की सहज पहुँच में ऊपर और नीचे जाने की सुलभ सुविधा।',
@@ -514,10 +514,10 @@ export const UserGuideView: React.FC<UserGuideViewProps> = ({
     {
       id: 'app-sharing-offline',
       icon: Share2,
-      badge: 'साझा व ऑफलाइन',
+      badge: { hi: 'साझा व ऑफ़लाइन', pb: 'ਸਾਂਝਾ ਤੇ ਆਫ਼ਲਾਈਨ', en: 'Share & Offline' },
       title: {
-        hi: '६. ऐप शेयर व ऑफलाइन उपयोग (Share & Offline PWA)',
-        pb: '੬. ਐਪ ਸ਼ੇਅਰ ਤੇ ਆਫਲਾਈਨ ਵਰਤੋਂ (Share & Offline)',
+        hi: '६. ऐप शेयर व ऑफ़लाइन उपयोग',
+        pb: '੬. ਐਪ ਸ਼ੇਅਰ ਤੇ ਆਫ਼ਲਾਈਨ ਵਰਤੋਂ',
         en: '6. Share App & Offline PWA Usage'
       },
       summary: {
@@ -635,7 +635,7 @@ export const UserGuideView: React.FC<UserGuideViewProps> = ({
               }`}
             >
  <Icon size={14} style={{ color: isAct ? theme.buttonPrimaryText : theme.accentGold }} />
- <span>{tp.badge}</span>
+ <span>{tp.badge[language] || tp.badge.hi}</span>
  </button>
           );
         })}

@@ -12,7 +12,10 @@ import {
   CheckCircle2,
   Bookmark,
   Eye,
-  EyeOff
+  EyeOff,
+  Sparkles,
+  Volume2,
+  VolumeX
 } from 'lucide-react';
 import { Language, AppView, SACRED_BRANDING } from '../types';
 import { useAppTheme } from '../theme/ThemeContext';
@@ -21,6 +24,7 @@ import { ALL_DASHBOARD_CARDS } from '../data/dashboardCardsCatalog';
 import { useOnlineStatus } from '../hooks/usePWAInstall';
 import { SlotSacredArtwork } from './SlotSacredArtwork';
 import { SatyanaamBanner } from './SacredIcons';
+import { satyanaamAudio, DHUN_STATE_EVENT } from '../services/audioDhun';
 
 export interface MasterFeatureCardLayoutProps {
   currentView: AppView;
@@ -207,8 +211,15 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
       const saved = localStorage.getItem('sahebworld_fullscreen');
       if (saved !== null) return saved === '1';
     } catch {}
-    return true;
+    return false;
   });
+  const [isDhunPlaying, setIsDhunPlaying] = useState<boolean>(() => Boolean(satyanaamAudio?.getIsAnyPlaying?.()));
+
+  useEffect(() => {
+    const syncDhun = () => setIsDhunPlaying(Boolean(satyanaamAudio?.getIsAnyPlaying?.()));
+    window.addEventListener(DHUN_STATE_EVENT, syncDhun);
+    return () => window.removeEventListener(DHUN_STATE_EVENT, syncDhun);
+  }, []);
 
   const headerRef = useRef<HTMLElement>(null);
   const [headerHeight, setHeaderHeight] = useState<number>(118);
@@ -372,7 +383,8 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
   }, [currentView, language, isZenActive, isFullscreenActive]);
 
   // Find metadata from catalog if not explicitly passed
-  const cardInCatalog = ALL_DASHBOARD_CARDS.find((c) => {
+  const cardInCatalog = (ALL_DASHBOARD_CARDS || []).find((c) => {
+    if (!c?.action) return false;
     if (c.action.kind === 'view' && c.action.view === currentView) return true;
     if (c.action.kind === 'swadhyay' && (currentView === 'swadhyay' || currentView === 'quiz')) return true;
     if (c.action.kind === 'akhand-path' && currentView === 'akhand-path') return true;
@@ -382,7 +394,7 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
     return false;
   });
 
-  const activeSlotNumber = slotNumber || cardInCatalog?.slotNumber || VIEW_SLOT_FALLBACKS[currentView];
+  const activeSlotNumber = slotNumber || cardInCatalog?.slotNumber || VIEW_SLOT_FALLBACKS?.[currentView];
 
   // Resolve Title
   const resolvedTitle = (() => {
@@ -416,9 +428,10 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
     <div
       style={{
         top: isFullscreenActive ? '52px' : '0px',
+        paddingTop: 'env(safe-area-inset-top, 0px)',
       }}
       className={`fixed inset-x-0 z-[195] pointer-events-none print:hidden ${
-        isZenActive ? 'px-0' : 'px-2 xs:px-3 sm:px-4 pt-1.5'
+        isZenActive ? 'px-0' : 'px-2 xs:px-3 sm:px-4'
       }`}
     >
       <header
@@ -506,6 +519,53 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
             onScroll={syncMovingBarArrows}
             className="overflow-x-auto whitespace-nowrap no-scrollbar flex items-center justify-start md:justify-center gap-1 sm:gap-1.5 py-0.5 pr-1 flex-1 min-w-0 scroll-smooth touch-pan-x"
           >
+            {/* Saheb Assistant (✦) inside Top Movable Settings Bar across Slots 1–60 */}
+ <button
+              type="button"
+              id="master-topbar-saheb-assistant-btn"
+              onClick={() => {
+                sacredHaptics.lightTap();
+                window.dispatchEvent(new CustomEvent('sahebworld_open_saheb_assistant'));
+              }}
+              style={{
+                backgroundColor: isDarkMode ? '#3A281A' : '#8B2500',
+                borderColor: 'rgba(217, 119, 6, 0.75)',
+                color: '#FFFDF7',
+              }}
+              className="min-h-[30px] px-2 sm:px-2.5 py-0.5 rounded-lg border flex items-center justify-center gap-1 leading-[1.5] hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[10px] sm:text-[11px] font-serif font-black"
+              title={language === 'pb' ? 'ਸਾਹੇਬ ਸਹਾਇਕ' : language === 'en' ? 'Saheb Assistant' : 'साहेब सहायक'}
+            >
+ <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-300 shrink-0" />
+ <span>{language === 'pb' ? 'ਸਾਹੇਬ ਸਹਾਇਕ' : language === 'en' ? 'Assistant' : 'साहेब सहायक'}</span>
+ </button>
+
+            {/* Satyanaam Dhun Audio (Speaker) Toggle inside Top Movable Settings Bar */}
+ <button
+              type="button"
+              id="master-topbar-dhun-toggle-btn"
+              onClick={() => {
+                sacredHaptics.lightTap();
+                satyanaamAudio.toggleDhun();
+              }}
+              aria-pressed={isDhunPlaying}
+              style={{
+                backgroundColor: isDhunPlaying
+                  ? (isDarkMode ? '#B45309' : '#8B2500')
+                  : (isDarkMode ? '#2C1E16' : '#FFFDF9'),
+                borderColor: isDhunPlaying ? '#D97706' : 'rgba(217, 119, 6, 0.45)',
+                color: isDhunPlaying ? '#FFFFFF' : (isDarkMode ? '#FDE68A' : '#6B1D1D'),
+              }}
+              className="min-h-[30px] px-1.5 sm:px-2 py-0.5 rounded-lg border flex items-center justify-center gap-1 leading-[1.5] hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0 text-[10px] sm:text-[11px] font-serif font-black"
+              title={
+                isDhunPlaying
+                  ? (language === 'pb' ? 'ਸਤਯਨਾਮ ਧੁਨ ਰੋਕੋ' : language === 'en' ? 'Pause Satyanaam Dhun' : 'सत्यनाम धुन रोकें')
+                  : (language === 'pb' ? 'ਸਤਯਨਾਮ ਧੁਨ ਚਲਾਓ' : language === 'en' ? 'Play Satyanaam Dhun' : 'सत्यनाम धुन सुनें')
+              }
+              aria-label="Satyanaam Dhun Audio"
+            >
+              {isDhunPlaying ? <Volume2 className="w-3.5 h-3.5 shrink-0" /> : <VolumeX className="w-3.5 h-3.5 shrink-0" />}
+ </button>
+
             {/* Global User Settings Button (Opens full Settings Modal across Slots 1–60 & Zen Mode) */}
  <button
               type="button"
@@ -651,7 +711,7 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
     return (
       <div
         style={{ paddingTop: `${headerHeight + 4}px` }}
-        className="w-full pb-28"
+        className="w-full pb-12"
       >
         {headerBar}
         <div className="w-full">{children}</div>
@@ -661,8 +721,8 @@ export const MasterFeatureCardLayout: React.FC<MasterFeatureCardLayoutProps> = (
 
   return (
     <div
-      style={{ paddingTop: `${headerHeight + (isFullscreenActive ? 6 : 12)}px` }}
-      className={`w-full max-w-5xl mx-auto pb-40 transition-all duration-300 ${className}`}
+      style={{ paddingTop: `${headerHeight + (isFullscreenActive ? 6 : 8)}px` }}
+      className={`w-full max-w-5xl mx-auto pb-12 transition-all duration-300 ${className}`}
     >
       {headerBar}
 
@@ -750,7 +810,7 @@ export const MasterTopbarPortal: React.FC<{ children: React.ReactNode }> = ({ ch
     };
   }, []);
 
-  if (!target || !target.isConnected) return null;
+  if (typeof document === 'undefined' || !target || !target.isConnected) return null;
   return createPortal(children, target);
 };
 

@@ -45,32 +45,58 @@ export const SOLAH_SUKH_BHAVARTH: Record<Language, string> = {
 };
 
 export const SOLAH_SUKH_FULL_TEXT: Record<Language, string> = {
-  hi: `पहला सुख निरोगी काया । दूजा सुख घर में हो माया ॥
-तीजा सुख कुलवंती नारी । चौथा सुख सुत आज्ञाकारी ॥
-पाँचवा सुख सदन हो अपना । छठा सुख सिर कोई ऋण ना ॥
-सातवाँ सुख चले व्यापारा । आठवाँ सुख हो सबका प्यारा ॥
-नौवाँ सुख भाई औ' बहन हो । दसवाँ सुख न बैरी स्वजन हो ॥
-ग्यारहवाँ मित्र हितैषी सच्चा । बारहवाँ सुख पड़ोसी अच्छा ॥
-तेरहवाँ सुख उत्तम हो शिक्षा । चौदहवाँ सुख सतगुरु से दीक्षा ॥
-पंद्रहवाँ सुख हो साधु समागम । सोलहवाँ सुख संतोष बसे मन ॥
-सोलह सुख ये होते भाविक जन । जो पावै सोइ धन्य हो जीवन ॥`,
-  pb: `ਪਹਿਲਾ ਸੁਖ ਨਿਰੋਗੀ ਕਾਇਆ । ਦੂਜਾ ਸੁਖ ਘਰ ਮੇਂ ਹੋ ਮਾਇਆ ॥
-ਤੀਜਾ ਸੁਖ ਕੁਲਵੰਤੀ ਨਾਰੀ । ਚੌਥਾ ਸੁਖ ਸੁਤ ਆਗਿਆਕਾਰੀ ॥
-ਪੰਜਵਾਂ ਸੁਖ ਸਦਨ ਹੋ ਅਪਨਾ । ਛੇਵਾਂ ਸੁਖ ਸਿਰ ਕੋਈ ਰਿਣ ਨਾ ॥
-ਸੱਤਵਾਂ ਸੁਖ ਚਲੇ ਵਪਾਰਾ । ਅੱਠਵਾਂ ਸੁਖ ਹੋ ਸਭ ਕਾ ਪਿਆਰਾ ॥
-ਨੌਵਾਂ ਸੁਖ ਭਾਈ ਔ' ਭੈਣ ਹੋ । ਦਸਵਾਂ ਸੁਖ ਨ ਬੈਰੀ ਸਵਜਨ ਹੋ ॥
-ਗਿਆਰ੍ਹਵਾਂ ਮਿੱਤਰ ਹਿਤੈਸ਼ੀ ਸੱਚਾ । ਬਾਰ੍ਹਵਾਂ ਸੁਖ ਪੜੋਸੀ ਅੱਛਾ ॥
-ਤੇਰ੍ਹਵਾਂ ਸੁਖ ਉੱਤਮ ਹੋ ਸਿੱਖਿਆ । ਚੌਦ੍ਹਵਾਂ ਸੁਖ ਸਤਗੁਰੂ ਸੇ ਦੀਖਿਆ ॥
-ਪੰਦਰ੍ਹਵਾਂ ਸੁਖ ਹੋ ਸਾਧੂ ਸਮਾਗਮ । ਸੋਲ੍ਹਵਾਂ ਸੁਖ ਸੰਤੋਖ ਬਸੇ ਮਨ ॥
-ਸੋਲਹ ਸੁਖ ਇਹ ਹੋਤੇ ਭਾਵਿਕ ਜਨ । ਜੋ ਪਾਵੈ ਸੋਈ ਧੰਨ ਹੋ ਜੀਵਨ ॥`,
-  en: `1. A healthy, disease-free body; 2. Honest prosperity at home;
-3. A virtuous life partner; 4. Respectful, obedient children;
-5. A home of one's own; 6. A life completely free of debt;
-7. Smooth, righteous livelihood; 8. Being loved and respected by all;
-9. Affectionate brothers and sisters; 10. Harmony without enmity among kin;
-11. A true, well-wishing friend; 12. Good, supportive neighbors;
-13. Noble, uplifting education; 14. Sacred initiation from Satguru;
-15. Company of true saints (Satsang); 16. Deep contentment within the heart.
+  hi: `पहला सुख निरोगी काया ।
+दूजा सुख घर में हो माया ॥
+तीजा सुख कुलवंती नारी ।
+चौथा सुख सुत आज्ञाकारी ॥
+पाँचवा सुख सदन हो अपना ।
+छठा सुख सिर कोई ऋण ना ॥
+सातवाँ सुख चले व्यापारा ।
+आठवाँ सुख हो सबका प्यारा ॥
+नौवाँ सुख भाई औ' बहन हो ।
+दसवाँ सुख न बैरी स्वजन हो ॥
+ग्यारहवाँ मित्र हितैषी सच्चा ।
+बारहवाँ सुख पड़ोसी अच्छा ॥
+तेरहवाँ सुख उत्तम हो शिक्षा ।
+चौदहवाँ सुख सतगुरु से दीक्षा ॥
+पंद्रहवाँ सुख हो साधु समागम ।
+सोलहवाँ सुख संतोष बसे मन ॥
+सोलह सुख ये होते भाविक जन ।
+जो पावै सोइ धन्य हो जीवन ॥`,
+  pb: `ਪਹਿਲਾ ਸੁਖ ਨਿਰੋਗੀ ਕਾਇਆ ।
+ਦੂਜਾ ਸੁਖ ਘਰ ਮੇਂ ਹੋ ਮਾਇਆ ॥
+ਤੀਜਾ ਸੁਖ ਕੁਲਵੰਤੀ ਨਾਰੀ ।
+ਚੌਥਾ ਸੁਖ ਸੁਤ ਆਗਿਆਕਾਰੀ ॥
+ਪੰਜਵਾਂ ਸੁਖ ਸਦਨ ਹੋ ਅਪਨਾ ।
+ਛੇਵਾਂ ਸੁਖ ਸਿਰ ਕੋਈ ਰਿਣ ਨਾ ॥
+ਸੱਤਵਾਂ ਸੁਖ ਚਲੇ ਵਪਾਰਾ ।
+ਅੱਠਵਾਂ ਸੁਖ ਹੋ ਸਭ ਕਾ ਪਿਆਰਾ ॥
+ਨੌਵਾਂ ਸੁਖ ਭਾਈ ਔ' ਭੈਣ ਹੋ ।
+ਦਸਵਾਂ ਸੁਖ ਨ ਬੈਰੀ ਸਵਜਨ ਹੋ ॥
+ਗਿਆਰ੍ਹਵਾਂ ਮਿੱਤਰ ਹਿਤੈਸ਼ੀ ਸੱਚਾ ।
+ਬਾਰ੍ਹਵਾਂ ਸੁਖ ਪੜੋਸੀ ਅੱਛਾ ॥
+ਤੇਰ੍ਹਵਾਂ ਸੁਖ ਉੱਤਮ ਹੋ ਸਿੱਖਿਆ ।
+ਚੌਦ੍ਹਵਾਂ ਸੁਖ ਸਤਗੁਰੂ ਸੇ ਦੀਖਿਆ ॥
+ਪੰਦਰ੍ਹਵਾਂ ਸੁਖ ਹੋ ਸਾਧੂ ਸਮਾਗਮ ।
+ਸੋਲ੍ਹਵਾਂ ਸੁਖ ਸੰਤੋਖ ਬਸੇ ਮਨ ॥
+ਸੋਲਹ ਸੁਖ ਇਹ ਹੋਤੇ ਭਾਵਿਕ ਜਨ ।
+ਜੋ ਪਾਵੈ ਸੋਈ ਧੰਨ ਹੋ ਜੀਵਨ ॥`,
+  en: `1. A healthy, disease-free body.
+2. Honest prosperity at home.
+3. A virtuous life partner.
+4. Respectful, obedient children.
+5. A home of one's own.
+6. A life completely free of debt.
+7. Smooth, righteous livelihood.
+8. Being loved and respected by all.
+9. Affectionate brothers and sisters.
+10. Harmony without enmity among kin.
+11. A true, well-wishing friend.
+12. Good, supportive neighbors.
+13. Noble, uplifting education.
+14. Sacred initiation from Satguru.
+15. Company of true saints (Satsang).
+16. Deep contentment within the heart.
 Those blessed with these sixteen joys lead a truly fulfilled life.`,
 };
 

@@ -130,7 +130,6 @@ export const SatyanaamBanner: React.FC<{
       className={`inline-flex items-center justify-center select-none max-w-full ${className}`}
     >
       <span
-        data-saheb-badge="satyanaam"
         className={`inline-flex items-center justify-center gap-2 sm:gap-3 font-serif font-bold tracking-wide whitespace-nowrap ${
           customBrightColor ? '' : 'text-[#8b6508] dark:text-[#f6d365]'
         } ${textSizeClass}`}
@@ -191,7 +190,6 @@ export const SahebBandagiFooter: React.FC<{
       className={`inline-flex items-center justify-center select-none max-w-full ${className}`}
     >
       <span
-        data-saheb-badge="bandagi"
         className={`inline-flex items-center justify-center gap-2 sm:gap-3 font-serif font-bold tracking-wide whitespace-nowrap ${
           customBrightColor ? '' : 'text-[#8b6508] dark:text-[#f6d365]'
         } ${textSizeClass}`}

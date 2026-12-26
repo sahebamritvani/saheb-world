@@ -1405,12 +1405,12 @@ export const DivineDarshanModule: React.FC<DivineDarshanModuleProps> = ({
                     {portraitState.objectFit === 'contain' ? (
  <>
  <Maximize2 className="w-3.5 h-3.5 text-amber-600" />
- <span>{language === 'pb' ? 'ਫ੍ਰੇਮ ਭਰੋ (Cover)' : language === 'en' ? 'Fill Frame' : 'फ़्रेम भरें (Cover)'}</span>
+ <span>{language === 'pb' ? 'ਫ੍ਰੇਮ ਭਰੋ' : language === 'en' ? 'Fill Frame' : 'फ़्रेम भरें'}</span>
  </>
                     ) : (
  <>
  <Minimize2 className="w-3.5 h-3.5 text-amber-600" />
- <span>{language === 'pb' ? 'ਪੂਰਾ ਚਿੱਤਰ (Contain)' : language === 'en' ? 'Fit Full' : 'पूर्ण चित्र (Contain)'}</span>
+ <span>{language === 'pb' ? 'ਪੂਰਾ ਚਿੱਤਰ' : language === 'en' ? 'Fit Full' : 'पूर्ण चित्र'}</span>
  </>
                     )}
  </button>

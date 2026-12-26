@@ -1023,7 +1023,7 @@ export const SpiritualThemeProvider: React.FC<{ children: React.ReactNode }> = (
     setAutoScrollSpeedState(clamped);
     if (typeof window !== 'undefined') {
       safeStorageSet('sahebworld_autoscroll_speed', String(clamped));
-      window.dispatchEvent(new CustomEvent('sahebworld_autoscroll_speed_changed', { detail: { speed: clamped } }));
+      window.dispatchEvent(new CustomEvent('sahebworld_autoscroll_speed_changed', { detail: { speed: clamped, fromContext: true } }));
     }
   };
 
@@ -1701,10 +1701,68 @@ export const SpiritualThemeProvider: React.FC<{ children: React.ReactNode }> = (
   );
 };
 
-export function useAppTheme() {
+const FALLBACK_THEME_CONTEXT: ThemeContextType = {
+  theme: themes.bhojpatra,
+  themeMode: 'bhojpatra',
+  setThemeMode: () => {},
+  isDarkMode: false,
+  toggleDarkMode: () => {},
+  fontSize: 'normal',
+  setFontSize: () => {},
+  lineHeight: 'medium',
+  setLineHeight: () => {},
+  widthMode: 'medium',
+  setWidthMode: () => {},
+  fontFamily: 'serif',
+  setFontFamily: () => {},
+  fontStyle: 'bhakti',
+  setFontStyle: () => {},
+  isSahajMode: false,
+  setIsSahajMode: () => {},
+  isAutoNightMode: false,
+  setIsAutoNightMode: () => {},
+  isMuted: false,
+  setIsMuted: () => {},
+  speechRate: 1.0,
+  setSpeechRate: () => {},
+  readingFramework: 'scroll',
+  setReadingFramework: () => {},
+  activeReadingMode: 'scroll',
+  autoScrollActive: false,
+  setAutoScrollActive: () => {},
+  isAutoScrolling: false,
+  setIsAutoScrolling: () => {},
+  autoScrollSpeed: 1.0,
+  setAutoScrollSpeed: () => {},
+  isBreathingActive: false,
+  setIsBreathingActive: () => {},
+  toggleBreathingActive: () => {},
+  keepScreenAwake: true,
+  setKeepScreenAwake: () => {},
+  isWakeLockHeldByMode7: false,
+  startMode7AutoScroll: () => {},
+  pauseMode7AutoScroll: () => {},
+  resumeMode7AutoScroll: () => {},
+  toggleMode7PlayPause: () => {},
+  stopMode7AutoScroll: () => {},
+  chapterNavigatorRef: { current: null },
+  registerChapterNavigator: () => () => {},
+  chapterNavigatorVersion: 0,
+  zenModeActive: false,
+  setZenModeActive: () => {},
+  larivaarModeActive: false,
+  setLarivaarModeActive: () => {},
+  visraamModeActive: false,
+  setVisraamModeActive: () => {},
+  globalWallpaper: null,
+  setGlobalWallpaper: () => {},
+  getWallpaperCss: () => null,
+};
+
+export function useAppTheme(): ThemeContextType {
   const ctx = useContext(ThemeContext);
   if (!ctx) {
-    throw new Error('useAppTheme must be used within a SpiritualThemeProvider');
+    return FALLBACK_THEME_CONTEXT;
   }
   return ctx;
 }

@@ -13,10 +13,17 @@ interface AutoScrollOptions {
 }
 
 let suppressUpwardPauseUntil = 0;
+let suppressEndDetectionUntil = 0;
 
 export function suppressUpwardScrollDetection(ms = 650) {
   if (typeof performance !== 'undefined') {
     suppressUpwardPauseUntil = Math.max(suppressUpwardPauseUntil, performance.now() + ms);
+  }
+}
+
+export function suppressAutoScrollEndDetection(ms = 850) {
+  if (typeof performance !== 'undefined') {
+    suppressEndDetectionUntil = Math.max(suppressEndDetectionUntil, performance.now() + ms);
   }
 }
 
@@ -119,6 +126,60 @@ export function scrollActiveReaderToTop(
 }
 
 /**
+ * Positions the viewport right at the start of the active Vani text
+ * (below the sticky header & floating auto-scroll bar) so next-chapter transitions
+ * never jump back to the blank top banner.
+ */
+export function scrollActiveReaderToVaniStart(
+  preferredEl?: HTMLElement | null,
+  behavior: ScrollBehavior = 'instant'
+) {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  suppressUpwardScrollDetection(950);
+  suppressAutoScrollEndDetection(850);
+
+  const startEl = document.querySelector<HTMLElement>('[data-vani-content-start="true"]');
+  if (!startEl) {
+    scrollActiveReaderToTop(preferredEl, behavior);
+    return;
+  }
+
+  const headerStack = document.getElementById('master-screen-header-stack');
+  const fsBar = document.getElementById('fullscreen-top-return-bar');
+  const autoScrollBar = document.getElementById('global-mode7-topbar');
+  const headerBottom = headerStack ? headerStack.getBoundingClientRect().bottom : 0;
+  const fsBottom = fsBar ? fsBar.getBoundingClientRect().bottom : 0;
+  const autoBottom = autoScrollBar ? autoScrollBar.getBoundingClientRect().bottom : 0;
+  const stickyClearance = Math.max(headerBottom, fsBottom, autoBottom, 56) + 8;
+
+  const target = resolveActiveScrollContainer(preferredEl);
+  if (target && target !== window) {
+    const el = target as HTMLElement;
+    const containerRect = el.getBoundingClientRect();
+    const startRect = startEl.getBoundingClientRect();
+    const desiredTop = Math.max(0, el.scrollTop + (startRect.top - Math.max(containerRect.top, stickyClearance)));
+    try {
+      el.scrollTo({ top: desiredTop, behavior });
+    } catch {
+      el.scrollTop = desiredTop;
+    }
+    if (behavior === 'instant') {
+      el.scrollTop = desiredTop;
+    }
+    return;
+  }
+
+  const currentY = window.scrollY || window.pageYOffset || document.documentElement?.scrollTop || 0;
+  const startTop = startEl.getBoundingClientRect().top;
+  const desiredY = Math.max(0, currentY + startTop - stickyClearance);
+  try {
+    window.scrollTo({ top: desiredY, behavior });
+  } catch {
+    window.scrollTo(0, desiredY);
+  }
+}
+
+/**
  * Robust Cross-Platform Auto Scroll Hook for Saheb World
  *
  * Works seamlessly across:
@@ -164,6 +225,13 @@ export function useAutoScroll({
   useEffect(() => {
     isContentLoadingRef.current = isContentLoading;
   }, [isContentLoading]);
+
+  // Reset previous scroll position baseline whenever a new chapter/run starts
+  useEffect(() => {
+    lastScrollTopMapRef.current = new WeakMap();
+    completedRef.current = false;
+    accumulatedPxRef.current = 0;
+  }, [runKey]);
 
   // Manual upward scroll detection -> pause Mode #7 immediately
   useEffect(() => {
@@ -297,18 +365,24 @@ export function useAutoScroll({
       const basePxPerStep = 0.75; // ~37.5 px/second at 1.0x
       const effectiveMultiplier = Math.max(0.1, Math.min(speedMultiplier || 1.0, 10.0));
       const deltaPx = basePxPerStep * effectiveMultiplier;
+      const runStartedAt = Date.now();
+      const shortChapterHoldMs = Math.max(1500, Math.round(3200 / Math.max(0.4, Math.min(effectiveMultiplier, 4))));
 
       timerRef.current = window.setInterval(() => {
         if (completedRef.current) return;
         if (isContentLoadingRef.current?.()) return;
 
-        accumulatedPxRef.current += deltaPx;
-        if (accumulatedPxRef.current < 1) {
-          return;
-        }
+        const nowPerf = typeof performance !== 'undefined' ? performance.now() : 0;
+        const canCheckEnd = nowPerf >= suppressEndDetectionUntil;
+        const hasWaitedShortHold = Date.now() - runStartedAt >= shortChapterHoldMs;
 
-        const pxToScroll = Math.floor(accumulatedPxRef.current);
-        accumulatedPxRef.current -= pxToScroll;
+        accumulatedPxRef.current += deltaPx;
+        const shouldScrollThisTick = accumulatedPxRef.current >= 1;
+        let pxToScroll = 0;
+        if (shouldScrollThisTick) {
+          pxToScroll = Math.floor(accumulatedPxRef.current);
+          accumulatedPxRef.current -= pxToScroll;
+        }
 
         const stopAndComplete = () => {
           if (completedRef.current) return;
@@ -320,6 +394,23 @@ export function useAutoScroll({
           onCompleteRef.current?.();
         };
 
+        const isVaniVerseEndInReadingZone = (
+          containerBottomPx: number,
+          currentScrollTop: number
+        ): boolean => {
+          if (!canCheckEnd) return false;
+          const vaniEndEl = document.querySelector<HTMLElement>('[data-vani-verse-end="true"]');
+          if (!vaniEndEl) return false;
+          const rect = vaniEndEl.getBoundingClientRect();
+          if (rect.height <= 0 || rect.bottom <= 0) return false;
+          const viewportH = window.innerHeight || 720;
+          const comfortableCutoff = Math.min(containerBottomPx - 16, viewportH * 0.72);
+          const endReached = rect.bottom <= comfortableCutoff && rect.top < comfortableCutoff - 24;
+          if (!endReached) return false;
+          // Ensure we either actively scrolled down or gave a brief readable pause on short Vanis
+          return currentScrollTop > 12 || hasWaitedShortHold;
+        };
+
         const target = resolveActiveScrollContainer(containerRef?.current || null);
         if (!target) return;
 
@@ -328,11 +419,17 @@ export function useAutoScroll({
           const currentScrollBottom = el.clientHeight + el.scrollTop;
           const totalScrollHeight = el.scrollHeight;
           const hasScrollable = totalScrollHeight > el.clientHeight + 20;
+          const containerRect = el.getBoundingClientRect();
 
-          if (hasScrollable && currentScrollBottom >= totalScrollHeight - 8) {
+          if (
+            canCheckEnd &&
+            (isVaniVerseEndInReadingZone(containerRect.bottom, el.scrollTop) ||
+              (hasScrollable && currentScrollBottom >= totalScrollHeight - 36 && (el.scrollTop > 12 || hasWaitedShortHold)) ||
+              (!hasScrollable && hasWaitedShortHold))
+          ) {
             stopAndComplete();
-          } else {
-            lastProgrammaticAtRef.current = performance.now();
+          } else if (shouldScrollThisTick && hasScrollable) {
+            lastProgrammaticAtRef.current = nowPerf;
             el.scrollTop += pxToScroll;
             lastScrollTopMapRef.current.set(el, el.scrollTop);
           }
@@ -358,10 +455,15 @@ export function useAutoScroll({
 
         const hasScrollableContent = scrollHeight > clientHeight + 25;
 
-        if (hasScrollableContent && scrollTop + clientHeight >= scrollHeight - 8) {
+        if (
+          canCheckEnd &&
+          (isVaniVerseEndInReadingZone(clientHeight, scrollTop) ||
+            (hasScrollableContent && scrollTop + clientHeight >= scrollHeight - 36 && (scrollTop > 12 || hasWaitedShortHold)) ||
+            (!hasScrollableContent && hasWaitedShortHold))
+        ) {
           stopAndComplete();
-        } else {
-          lastProgrammaticAtRef.current = performance.now();
+        } else if (shouldScrollThisTick && hasScrollableContent) {
+          lastProgrammaticAtRef.current = nowPerf;
           window.scrollBy(0, pxToScroll);
           if (docEl && docEl.scrollTop !== undefined) docEl.scrollTop += pxToScroll;
           if (bodyEl && bodyEl.scrollTop !== undefined) bodyEl.scrollTop += pxToScroll;

@@ -50,10 +50,6 @@ export const SatyaNaamMahaMargdarshika: React.FC<SatyaNaamMahaMargdarshikaProps>
         }}
         className="rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden border-2 backdrop-blur-md"
       >
- <div className="absolute -right-4 -bottom-4 text-3xl sm:text-5xl font-serif font-black opacity-10 pointer-events-none select-none">
-          ॥ सत्यनाम ॥
- </div>
-        
  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative z-10">
  <div className="space-y-2">
  <div className="flex items-center gap-2 flex-wrap">

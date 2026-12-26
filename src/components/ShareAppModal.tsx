@@ -399,7 +399,7 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({
     }
   };
 
-  if (typeof document === 'undefined') return null;
+  if (typeof document === 'undefined' || !document.body) return null;
 
   return createPortal(
  <div

@@ -2041,6 +2041,7 @@ export const SwadhyayReader: React.FC<SwadhyayReaderProps> = ({
 
     return (
  <div 
+        data-vani-content-start="true"
         className="sakhi-two-line-doha-block swadhyay-reader-container reader-container-root space-y-3 relative select-none"
         onMouseUp={handleTextSelectionCheck}
         onTouchEnd={handleTextSelectionCheck}
